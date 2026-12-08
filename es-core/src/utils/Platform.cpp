@@ -196,12 +196,16 @@ namespace Utils
 			    }
 			    else if (errno != EINTR)
 			    {
-			      n = 0; // somebody else reaped it
-			      break;
+			      // The exit status is unavailable, not a successful game launch.
+			      return 1;
 			    }
 			  }
 
-			  return WEXITSTATUS(n);
+			  if (WIFEXITED(n))
+			    return WEXITSTATUS(n);
+			  if (WIFSIGNALED(n))
+			    return 128 + WTERMSIG(n);
+			  return 1;
 			}
 
 			// fork the current process
