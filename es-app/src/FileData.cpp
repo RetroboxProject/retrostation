@@ -760,6 +760,14 @@ std::string FileData::getMessageFromExitCode(int exitCode)
 
 bool FileData::launchGame(Window* window, LaunchGameOptions options)
 {
+	// Keep the running session intact when launchGame is called directly, for
+	// example from the screensaver rather than through ViewController.
+	if (mRunningGame != nullptr)
+	{
+		LOG(LogWarning) << "A game is already running; refusing another launch";
+		return false;
+	}
+
 	LOG(LogInfo) << "Attempting to launch game...";
 
 	FileData* gameToUpdate = getSourceFileData();

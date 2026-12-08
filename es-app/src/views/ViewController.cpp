@@ -528,6 +528,14 @@ static const int RETURN_HOLD = 250;
 
 void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions)
 {
+	// Check before downloads, save synchronization, or transition animations.
+	// The active session must finish before another launch starts.
+	if (FileData::GetRunningGame() != nullptr)
+	{
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("A GAME IS ALREADY RUNNING"), _("OK"), nullptr));
+		return;
+	}
+
 	// RomM game not downloaded yet : download it, then launch it the same way
 	if (game != nullptr && game->getType() == GAME && game->isRemote())
 	{
