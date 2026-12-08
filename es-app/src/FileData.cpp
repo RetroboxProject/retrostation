@@ -789,6 +789,16 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	if (command.empty())
 		return false;
 
+	// setupSaveState() stores the restoration information on the selected state.
+	// Keep a private copy for this launch: refreshing the repository destroys its
+	// states, so a borrowed pointer cannot safely be used for finalization.
+	std::unique_ptr<SaveState> launchSaveState;
+	if (options.saveStateInfo != nullptr)
+	{
+		launchSaveState.reset(new SaveState(*options.saveStateInfo));
+		options.saveStateInfo = launchSaveState.get();
+	}
+
 	// Retrobox: the in-game overlay draws its menu like ours
 	RetroboxMenuTheme::exportMenuTheme();
 
@@ -826,6 +836,15 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	
 	Romm::setGameRunning(true); // RomM background work waits while the game runs
 	int exitCode = process.run();
+	return finishGameLaunch(window, options, gameToUpdate, system, hideWindow, tstart, p2kConv, exitCode);
+}
+
+// Run on the UI thread after the launched process has ended. The arguments and
+// their pointees currently remain alive because launchGame waits synchronously;
+// an asynchronous caller will need to own them for the entire session.
+bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileData* gameToUpdate,
+	SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode)
+{
 	Romm::setGameRunning(false);
 	
 	// Resume watchers when returning to ES

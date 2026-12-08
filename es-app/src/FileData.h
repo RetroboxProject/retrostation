@@ -7,6 +7,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <memory>
+#include <ctime>
 #include <vector>
 #include <stack>
 #include "KeyboardMapping.h"
@@ -196,6 +197,8 @@ public:
 	std::string getSortName() const;
 
 private:
+	bool finishGameLaunch(Window* window, LaunchGameOptions options, FileData* gameToUpdate,
+		SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode);
 	std::string getKeyboardMappingFilePath();
 	std::string getMessageFromExitCode(int exitCode);
 	MetaDataList mMetadata;
