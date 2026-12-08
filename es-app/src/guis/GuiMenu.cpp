@@ -53,6 +53,10 @@
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiWifi.h"
 #include "guis/GuiBluetoothPair.h"
+#if defined(HAVE_NETWORKMANAGER)
+#include "guis/GuiNetworkSettings.h"
+#include "NetworkManagerClient.h"
+#endif
 #include "guis/GuiBluetoothDevices.h"
 #include "scrapers/ThreadedScraper.h"
 #include "FileSorts.h"
@@ -194,6 +198,12 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 			addEntry(_("CONFIGURE INPUT"), true, [this] { openConfigInput(); }, "iconControllers");
 
 		addEntry(_("SOUND SETTINGS").c_str(), true, [this] { openSoundSettings(); }, "iconSound");
+
+#if defined(HAVE_NETWORKMANAGER)
+		if (NetworkManager::isAvailable())
+			addEntry(_("NETWORK SETTINGS").c_str(), true, [window] { window->pushGui(new GuiNetworkSettings(window)); }, "iconNetwork");
+#endif
+
 		addEntry(_("GAME COLLECTION SETTINGS").c_str(), true, [this] { openCollectionSystemSettings(); }, "iconAdvanced");
 
 		if (!ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
@@ -229,11 +239,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 			addEntry(_("UNLOCK USER INTERFACE MODE").c_str(), true, [this] { exitKidMode(); }, "iconAdvanced");
 	}
 
-#ifdef WIN32
 	addEntry(_("QUIT"), !Settings::getInstance()->getBool("ShowOnlyExit") || !Settings::getInstance()->getBool("ShowExit"), [this] { openQuitMenu(); }, "iconQuit");
-#else
-	addEntry(_("QUIT").c_str(), true, [this] { openQuitMenu(); }, "iconQuit");
-#endif
 
 	addChild(&mMenu);
 	addVersionInfo();
@@ -1473,55 +1479,106 @@ void GuiMenu::openSystemSettings()
 	// language choice
 	auto language_choice = std::make_shared<OptionListComponent<std::string> >(window, _("LANGUAGE"), false);
 
-	std::string language = SystemConf::getInstance()->get("system.language");
-	if (language.empty())
-		language = "en_US";
+	// retrobox: "auto" follows the system language; only an explicit choice is stored
+	std::string language = SystemConf::getInstance()->getStored("system.language");
+	if (language == "auto")
+		language.clear();
+
+	// retrobox: in console mode the language is the system's (its locale), which the system
+	// settings program reads and sets: only the languages the system has a locale for are
+	// offered, the system's is the one selected, and there is no "auto"
+	bool systemLanguage = false;
+	std::vector<std::string> systemLanguages;
+#if !WIN32
+	if (ApiSystem::getInstance()->hasConsoleSettings())
+	{
+		systemLanguages = ApiSystem::getInstance()->getSystemLanguages();
+		if (!systemLanguages.empty())
+		{
+			systemLanguage = true;
+			language = ApiSystem::getInstance()->getSystemLanguage();
+		}
+	}
+#endif
+
+	bool languageListed = false;
+	auto addLanguage = [&](const std::string& name, const std::string& code, bool selected)
+	{
+		if (systemLanguage && std::find(systemLanguages.cbegin(), systemLanguages.cend(), code) == systemLanguages.cend())
+			return;
+
+		if (systemLanguage)
+			selected = (code == language);
+
+		languageListed = languageListed || selected;
+		language_choice->add(name, code, selected);
+	};
+
+	if (!systemLanguage)
+		language_choice->add(_("AUTO") + " (" + SystemConf::getInstance()->get("system.language") + ")", "auto", language.empty());
 
 	if(EsLocale::isRTL()) {
-	  language_choice->add("العربية", "ar_YE", language == "ar_YE");
+	  addLanguage("العربية", "ar_YE", language == "ar_YE");
 	} else {
 	  // force rtl processing
-	  language_choice->add(Font::processRTLText("العربية"), "ar_YE", language == "ar_YE");
+	  addLanguage(Font::processRTLText("العربية"), "ar_YE", language == "ar_YE");
 	}
-	language_choice->add("CATALÀ",               "ca_ES", language == "ca_ES");
-	language_choice->add("ČEŠTINA",                "cs_CZ", language == "cs_CZ");
-	language_choice->add("CYMRAEG",              "cy_GB", language == "cy_GB");
-	language_choice->add("DEUTSCH", 	     "de_DE", language == "de_DE");
-	language_choice->add("ΕΛΛΗΝΙΚΆ",                "el_GR", language == "el_GR");
-	language_choice->add("ENGLISH (US)", 	     "en_US", language == "en_US" || language == "en");
-	language_choice->add("ENGLISH (UK)", 	     "en_GB", language == "en_GB");
-	language_choice->add("ESPAÑOL", 	     "es_ES", language == "es_ES" || language == "es");
-	language_choice->add("ESPAÑOL MEXICANO",     "es_MX", language == "es_MX");
-	language_choice->add("EUSKARA",               "eu_ES", language == "eu_ES");
-	language_choice->add("SUOMI",                "fi_FI", language == "fi_FI");
-	language_choice->add("FRANÇAIS",             "fr_FR", language == "fr_FR" || language == "fr");
-	language_choice->add("GALEGO",               "gl_ES", language == "gl_ES");
-	language_choice->add(Font::processRTLText("עברית"), "he_IL", language == "he_IL");
-	language_choice->add("HRVATSKI",            "hu_HU", language == "hu_HU");
-	language_choice->add("BAHASA INDONESIA",     "id_ID", language == "id_ID");
-	language_choice->add("ITALIANO",             "it_IT", language == "it_IT");
-	language_choice->add("日本語", 	     "ja_JP", language == "ja_JP");
-	language_choice->add("한국어",   	     "ko_KR", language == "ko_KR" || language == "ko");
-	language_choice->add("NORSK BOKMÅL",     "nb_NO", language == "nb_NO");
-	language_choice->add("NEDERLANDS",                "nl_NL", language == "nl_NL");
-	language_choice->add("NORSK NYNORSK",            "nn_NO", language == "nn_NO");
-	language_choice->add("OCCITAN",              "oc_FR", language == "oc_FR");
-	language_choice->add("POLSKI",               "pl_PL", language == "pl_PL");
-	language_choice->add("PORTUGUÊS BRASILEIRO", "pt_BR", language == "pt_BR");
-	language_choice->add("PORTUGUÊS",   "pt_PT", language == "pt_PT");
-	language_choice->add("ROMÂNĂ",               "ro_RO", language == "ro_RO");
-	language_choice->add("РУССКИЙ",              "ru_RU", language == "ru_RU");
-	language_choice->add("SLOVENČINA", 	     "sk_SK", language == "sk_SK");
-	language_choice->add("SVENSKA", 	     "sv_SE", language == "sv_SE");
-	language_choice->add("TÜRKÇE",  	     "tr_TR", language == "tr_TR");
-	language_choice->add("УКРАЇНСЬКА",           "uk_UA", language == "uk_UA");
-	language_choice->add("TIẾNG VIỆT",           "vi_VN", language == "vi_VN");
-	language_choice->add("简体中文", 	     "zh_CN", language == "zh_CN");
-	language_choice->add("正體中文", 	     "zh_TW", language == "zh_TW");
+	addLanguage("CATALÀ",               "ca_ES", language == "ca_ES");
+	addLanguage("ČEŠTINA",                "cs_CZ", language == "cs_CZ");
+	addLanguage("CYMRAEG",              "cy_GB", language == "cy_GB");
+	addLanguage("DEUTSCH", 	     "de_DE", language == "de_DE");
+	addLanguage("ΕΛΛΗΝΙΚΆ",                "el_GR", language == "el_GR");
+	addLanguage("ENGLISH (US)", 	     "en_US", language == "en_US" || language == "en");
+	addLanguage("ENGLISH (UK)", 	     "en_GB", language == "en_GB");
+	addLanguage("ESPAÑOL", 	     "es_ES", language == "es_ES" || language == "es");
+	addLanguage("ESPAÑOL MEXICANO",     "es_MX", language == "es_MX");
+	addLanguage("EUSKARA",               "eu_ES", language == "eu_ES");
+	addLanguage("SUOMI",                "fi_FI", language == "fi_FI");
+	addLanguage("FRANÇAIS",             "fr_FR", language == "fr_FR" || language == "fr");
+	addLanguage("GALEGO",               "gl_ES", language == "gl_ES");
+	addLanguage(Font::processRTLText("עברית"), "he_IL", language == "he_IL");
+	addLanguage("HRVATSKI",            "hu_HU", language == "hu_HU");
+	addLanguage("BAHASA INDONESIA",     "id_ID", language == "id_ID");
+	addLanguage("ITALIANO",             "it_IT", language == "it_IT");
+	addLanguage("日本語", 	     "ja_JP", language == "ja_JP");
+	addLanguage("한국어",   	     "ko_KR", language == "ko_KR" || language == "ko");
+	addLanguage("NORSK BOKMÅL",     "nb_NO", language == "nb_NO");
+	addLanguage("NEDERLANDS",                "nl_NL", language == "nl_NL");
+	addLanguage("NORSK NYNORSK",            "nn_NO", language == "nn_NO");
+	addLanguage("OCCITAN",              "oc_FR", language == "oc_FR");
+	addLanguage("POLSKI",               "pl_PL", language == "pl_PL");
+	addLanguage("PORTUGUÊS BRASILEIRO", "pt_BR", language == "pt_BR");
+	addLanguage("PORTUGUÊS",   "pt_PT", language == "pt_PT");
+	addLanguage("ROMÂNĂ",               "ro_RO", language == "ro_RO");
+	addLanguage("РУССКИЙ",              "ru_RU", language == "ru_RU");
+	addLanguage("SLOVENČINA", 	     "sk_SK", language == "sk_SK");
+	addLanguage("SVENSKA", 	     "sv_SE", language == "sv_SE");
+	addLanguage("TÜRKÇE",  	     "tr_TR", language == "tr_TR");
+	addLanguage("УКРАЇНСЬКА",           "uk_UA", language == "uk_UA");
+	addLanguage("TIẾNG VIỆT",           "vi_VN", language == "vi_VN");
+	addLanguage("简体中文", 	     "zh_CN", language == "zh_CN");
+	addLanguage("正體中文", 	     "zh_TW", language == "zh_TW");
+
+	// a system language EmulationStation has no translation for: shown by its code
+	if (systemLanguage && !languageListed)
+		language_choice->add(language, language, true);
 
 	s->addWithLabel(_("LANGUAGE (REGION)"), language_choice);
-	s->addSaveFunc([window, language_choice, language, s]
+	s->addSaveFunc([window, language_choice, language, s, systemLanguage]
 	{
+		if (systemLanguage && language_choice->changed())
+		{
+			// the system's language first: the session starts with it again. EmulationStation
+			// takes it too, so that it changes when EmulationStation starts again
+			auto result = ApiSystem::getInstance()->setSystemLanguage(language_choice->getSelected());
+			if (result.second != 0)
+			{
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+				return;
+			}
+			s->setVariable("reboot", true);
+		}
+
 		if (language_choice->changed() && SystemConf::getInstance()->set("system.language", language_choice->getSelected()))
 		{
 			FileSorts::reset();
@@ -1535,19 +1592,28 @@ void GuiMenu::openSystemSettings()
 	});
 
 	// Keyboard layout & variant
+	// retrobox: the keyboard layout is the system's. On a desktop it belongs to the desktop
+	// session; in console mode (EmulationStation is the only screen) it is offered here when
+	// the machine has a system settings program, which reads and sets it.
 #if !WIN32
+	if (ApiSystem::getInstance()->hasConsoleSettings())
+	{
+	const std::string keyboardCmd = ApiSystem::getInstance()->getRetroboxSystemCommand() + " keyboard";
 
-	std::string curLayout = SystemConf::getInstance()->get("system.kblayout");
-	if (curLayout.empty()) curLayout = "us";
-
-	std::string curVariant = SystemConf::getInstance()->get("system.kbvariant");
-	if (curVariant.empty()) curVariant = "none";
+	std::string curLayout = "us";
+	std::string curVariant = "none";
+	for (const auto& current : getScriptOutput(keyboardCmd + " get"))
+	{
+		curLayout = current.first;
+		if (!current.second.empty()) curVariant = current.second;
+		break;
+	}
 
 	auto keyboard_layout = std::make_shared<OptionListComponent<std::string>>(window, _("KEYBOARD LAYOUT"), false);
 	auto keyboard_variant = std::make_shared<OptionListComponent<std::string>>(window, _("KEYBOARD VARIANT"), false);
 
 	// Populate Layouts
-	auto layouts = getScriptOutput("/usr/bin/batocera-keyboard list-layouts");
+	auto layouts = getScriptOutput(keyboardCmd + " list-layouts");
 	bool layoutFound = false;
 
 	for (const auto& l : layouts)
@@ -1561,12 +1627,12 @@ void GuiMenu::openSystemSettings()
 	}
 
 	// Populate Variants
-	auto populateVariants = [keyboard_variant, curVariant](std::string layoutCode) {
+	auto populateVariants = [keyboard_variant, curVariant, keyboardCmd](std::string layoutCode) {
 		keyboard_variant->clear();
 		bool noneSelected = (curVariant == "none" || curVariant.empty());
 		keyboard_variant->add(_("NONE"), "none", noneSelected);
 
-		auto variants = getScriptOutput("/usr/bin/batocera-keyboard list-variants " + layoutCode);
+		auto variants = getScriptOutput(keyboardCmd + " list-variants \"" + layoutCode + "\"");
 		bool variantFound = false;
 		for (const auto& v : variants)
 		{
@@ -1584,11 +1650,11 @@ void GuiMenu::openSystemSettings()
 	populateVariants(curLayout);
 
 	// Callback for layout change
-	keyboard_layout->setSelectedChangedCallback([populateVariants, keyboard_variant](std::string newLayout) {
+	keyboard_layout->setSelectedChangedCallback([populateVariants, keyboard_variant, keyboardCmd](std::string newLayout) {
 		keyboard_variant->clear();
 		keyboard_variant->add(_("NONE"), "none", true);
 
-		auto variants = getScriptOutput("/usr/bin/batocera-keyboard list-variants " + newLayout);
+		auto variants = getScriptOutput(keyboardCmd + " list-variants \"" + newLayout + "\"");
 		for (const auto& v : variants)
 		{
 			keyboard_variant->add(v.second, v.first, false);
@@ -1602,22 +1668,21 @@ void GuiMenu::openSystemSettings()
 	s->addWithDescription(_("KEYBOARD LAYOUT"), kbHelpText, keyboard_layout);
 	s->addWithDescription(_("KEYBOARD VARIANT"), kbHelpText, keyboard_variant);
 
-	s->addSaveFunc([keyboard_layout, keyboard_variant, s] {
+	s->addSaveFunc([keyboard_layout, keyboard_variant, s, window] {
 		if (keyboard_layout->changed() || keyboard_variant->changed())
 		{
 			std::string selLayout = keyboard_layout->getSelected();
 			std::string selVariant = keyboard_variant->getSelected();
 
-			std::string cmd = "/usr/bin/batocera-keyboard set \"" + selLayout + "\" \"" + selVariant + "\"";
-			if (system(cmd.c_str()) == 0) {
-				SystemConf::getInstance()->set("system.kblayout", selLayout);
-				SystemConf::getInstance()->set("system.kbvariant", selVariant);
-
-				// Trigger the standard "Reboot Required" notification on menu exit
+			// the system's keyboard, which the session reads when it starts again
+			auto result = ApiSystem::getInstance()->setSystemKeyboard(selLayout, selVariant);
+			if (result.second == 0)
 				s->setVariable("reboot", true);
-			}
+			else
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
 		}
 	});
+	}
 #endif
 
 	// Timezone
@@ -1636,10 +1701,16 @@ void GuiMenu::openSystemSettings()
 				tzChoices->add(_(Utils::String::toUpper(tz).c_str()), tz, currentTZ == tz);
 
 			s->addWithLabel(_("TIME ZONE"), tzChoices);
-			s->addSaveFunc([tzChoices]
+			// retrobox: the system's time zone, set at once by the system settings program
+			Window* tzWindow = mWindow;
+			s->addSaveFunc([tzChoices, tzWindow]
 			{
-				if (SystemConf::getInstance()->set("system.timezone", tzChoices->getSelected()))
-					ApiSystem::getInstance()->setTimezone(tzChoices->getSelected());
+				if (!tzChoices->changed())
+					return;
+
+				auto result = ApiSystem::getInstance()->setSystemTimezone(tzChoices->getSelected());
+				if (result.second != 0)
+					tzWindow->pushGui(new GuiMsgBox(tzWindow, result.first, _("OK"), nullptr));
 			});
 		}
 	}
@@ -1791,6 +1862,88 @@ void GuiMenu::openSystemSettings()
 				SystemConf::getInstance()->set("system.battery.chargemode", mode == "auto" ? "" : mode);
 				ApiSystem::getInstance()->setBatteryChargeMode(mode);
 			}
+		});
+	}
+#endif
+
+	// retrobox: console mode's main screen and its resolution, as batocera's VIDEO OUTPUT and
+	// VIDEO MODE. They are saved with the system settings program ("display set"); nothing
+	// changes while the menu is open: when it is left the session starts over and applies them
+	// before Retrobox starts ("display restart"), as batocera does
+#if !WIN32
+	if (ApiSystem::getInstance()->hasConsoleDisplaySettings())
+	{
+		const std::string displayCmd = ApiSystem::getInstance()->getRetroboxSystemCommand() + " display";
+
+		// the saved choice ("<output> <mode>", auto for either)
+		std::string curOutput = "auto";
+		std::string curMode = "auto";
+		for (const auto& current : getScriptOutput(displayCmd + " get"))
+		{
+			curOutput = current.first;
+			if (!current.second.empty()) curMode = current.second;
+			break;
+		}
+
+		auto display_output = std::make_shared<OptionListComponent<std::string>>(window, _("VIDEO OUTPUT"), false);
+		auto display_mode = std::make_shared<OptionListComponent<std::string>>(window, _("VIDEO MODE"), false);
+
+		display_output->add(_("AUTO"), "auto", curOutput == "auto");
+		bool outputFound = (curOutput == "auto");
+		for (const auto& o : getScriptOutput(displayCmd + " outputs"))
+		{
+			if (o.first == "Error:") continue; // the program's reason, not an output
+
+			bool isSelected = (o.first == curOutput);
+			if (isSelected) outputFound = true;
+			display_output->add(o.second.empty() ? o.first : o.second, o.first, isSelected);
+		}
+		if (!outputFound)
+			display_output->add(curOutput, curOutput, true); // saved for a screen that is not connected now
+
+		// the modes of the selected output (AUTO: the one in use), the saved one selected
+		auto populateModes = [display_mode, displayCmd](const std::string& output, const std::string& selected)
+		{
+			display_mode->clear();
+			display_mode->add(_("AUTO"), "auto", selected == "auto");
+
+			bool modeFound = (selected == "auto");
+			for (const auto& m : getScriptOutput(displayCmd + " modes \"" + output + "\""))
+			{
+				if (m.first == "Error:") continue;
+
+				bool isSelected = (m.first == selected);
+				if (isSelected) modeFound = true;
+				display_mode->add(m.second.empty() ? m.first : m.second, m.first, isSelected);
+			}
+			if (!modeFound)
+				display_mode->add(selected, selected, true);
+
+			display_mode->invalidate();
+		};
+		populateModes(curOutput, curMode);
+
+		// another output has other modes: the new one starts on AUTO
+		display_output->setSelectedChangedCallback([populateModes](std::string newOutput) {
+			populateModes(newOutput, "auto");
+		});
+
+		s->addWithDescription(_("VIDEO OUTPUT"), _("Sets the main screen. The other screens are turned off."), display_output);
+		s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. The session restarts to apply it."), display_mode);
+		s->addSaveFunc([display_output, display_mode, curOutput, curMode, s, window]
+		{
+			std::string newOutput = display_output->getSelected();
+			std::string newMode = display_mode->getSelected();
+			if (newOutput.empty()) newOutput = "auto";
+			if (newMode.empty()) newMode = "auto";
+			if (newOutput == curOutput && newMode == curMode)
+				return;
+
+			auto result = ApiSystem::getInstance()->setSystemDisplay(newOutput, newMode);
+			if (result.second != 0)
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+			else
+				s->setVariable("restartsession", true);
 		});
 	}
 #endif
@@ -2368,6 +2521,17 @@ void GuiMenu::openSystemSettings()
 	auto pthis = this;
 	s->onFinalize([s, pthis, window]
 	{
+		// retrobox: a new main screen or video mode starts the session over, which applies it
+		// before Retrobox starts
+		if (s->getVariable("restartsession"))
+		{
+			auto result = ApiSystem::getInstance()->restartSession();
+			if (result.second == 0)
+				return;
+
+			window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+		}
+
 		if (s->getVariable("exitreboot") && Settings::getInstance()->getBool("ExitOnRebootRequired"))
 		{
 			Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT);
@@ -4949,13 +5113,13 @@ void GuiMenu::openQuitMenu()
 
 void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool animate)
 {
-#ifdef WIN32
 	if (!quickAccessMenu && Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
 	{
-		Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT);
+		window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
+			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
+			_("NO"), nullptr));
 		return;
 	}
-#endif
 
 	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str());
 	s->setCloseButton("select");
@@ -5127,7 +5291,6 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 			_("NO"), nullptr));
 	}, "iconFastShutdown");
 
-#ifdef WIN32
 	if (Settings::getInstance()->getBool("ShowExit"))
 	{
 		s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
@@ -5136,7 +5299,6 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 				_("NO"), nullptr));
 		}, "iconQuit");
 	}
-#endif
 
 	if (quickAccessMenu && animate)
 		s->getMenu().animateTo(Vector2f((Renderer::getScreenWidth() - s->getMenu().getSize().x()) / 2, (Renderer::getScreenHeight() - s->getMenu().getSize().y()) / 2));

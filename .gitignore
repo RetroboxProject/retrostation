@@ -53,3 +53,7 @@ CPackSourceConfig.cmake
 /.vs/
 *.sqlite
 .DS_Store
+
+locale/
+locale/*
+build.sh

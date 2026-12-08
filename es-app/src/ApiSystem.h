@@ -343,7 +343,7 @@ public:
 	virtual std::string getRunningArchitecture();
 	virtual std::string getRunningBoard();
 
-	std::vector<PacmanPackage> getBatoceraStorePackages();
+	std::vector<PacmanPackage> getBatoceraStorePackages(std::vector<std::string>* errors = nullptr);
 	std::pair<std::string, int> installBatoceraStorePackage(std::string name, const std::function<void(const std::string)>& func = nullptr);
 	std::pair<std::string, int> uninstallBatoceraStorePackage(std::string name, const std::function<void(const std::string)>& func = nullptr);
 	void updateBatoceraStorePackageList();
@@ -387,11 +387,41 @@ public:
 	virtual std::vector<std::string> getRetroachievementsSoundsList();
 	virtual std::vector<std::string> getVideoFilterList(const std::string& systemName, const std::string& emulator, const std::string& core);
 	virtual std::vector<std::string> getShaderList(const std::string& systemName, const std::string& emulator, const std::string& core);
-	virtual std::string getSevenZipCommand() { return "7zr"; }
+	virtual std::string getSevenZipCommand();
 
 	virtual std::vector<std::string> getTimezones();
 	virtual std::string getCurrentTimezone();
 	virtual bool setTimezone(std::string tz);
+
+	// retrobox: console mode's time zone and keyboard layout (the system settings program)
+	bool hasConsoleSettings();
+	std::string getRetroboxSystemCommand();
+	// both return the last output line (the reason, when it fails) and the exit status
+	std::pair<std::string, int> setSystemTimezone(const std::string& tz);
+	std::pair<std::string, int> setSystemKeyboard(const std::string& layout, const std::string& variant);
+	// retrobox: console mode's language (the system's locale): the languages the system
+	// has a locale for (es_ES...), the current one (en_US when none) and setting it
+	std::vector<std::string> getSystemLanguages();
+	std::string getSystemLanguage();
+	std::pair<std::string, int> setSystemLanguage(const std::string& language);
+	// retrobox: console mode's main screen and its resolution (the system settings program's
+	// "display"): whether the session's outputs can be read and set, saving a choice (an output
+	// and a mode, "auto" for either) and starting the session over, which applies it
+	bool hasConsoleDisplaySettings();
+	std::pair<std::string, int> setSystemDisplay(const std::string& output, const std::string& mode);
+	std::pair<std::string, int> restartSession();
+	// retrobox: a new main screen or mode is only on trial when the session starts on it: what
+	// it is ("<output> <mode>", empty when nothing waits for an answer), keeping it, and
+	// dropping it (the session starts over on the one kept before). Without an answer the
+	// system settings program drops it by itself after a while
+	std::string getPendingSystemDisplay();
+	std::pair<std::string, int> confirmSystemDisplay();
+	std::pair<std::string, int> revertSystemDisplay();
+	// retrobox: XDP's DNS over TLS (a drop-in of systemd-resolved), toggled from the
+	// network settings through retrobox-xdp-dns (retrobox-system-settings):
+	// 1 on, 0 off, -1 when this machine has no retrobox-xdp-dns
+	int getXdpDnsState();
+	std::pair<std::string, int> setXdpDns(bool enable);
 
 	virtual std::vector<PadInfo> getPadsInfo();
 	virtual std::string getHostsName();

@@ -158,10 +158,17 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/ZaparooSupport.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/LibretroRatio.h # batocera
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Win32ApiSystem.h # batocera
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/BluezApiSystem.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/BluezBluetooth.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/NetworkManagerClient.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkSettings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkWifi.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/RetroboxMenuTheme.h # retrobox
 )
 
 set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileData.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/RetroboxMenuTheme.cpp # retrobox
 	${CMAKE_CURRENT_SOURCE_DIR}/src/FileTag.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileSorts.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
@@ -282,6 +289,11 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/ZaparooSupport.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/LibretroRatio.cpp # batocera
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Win32ApiSystem.cpp # batocera
+	${CMAKE_CURRENT_SOURCE_DIR}/src/BluezApiSystem.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/BluezBluetooth.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/NetworkManagerClient.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkSettings.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiNetworkWifi.cpp
 )
 
 #-------------------------------------------------------------------------------

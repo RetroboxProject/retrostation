@@ -19,6 +19,8 @@ public:
     bool saveSystemConf();
 
     std::string get(const std::string &name);
+	// retrobox: the value as stored, without resolving "auto" (system.language)
+	std::string getStored(const std::string &name);
 	std::vector<std::string> getKeysStartingWith(const std::string &prefix);
     bool set(const std::string &name, const std::string &value);
 

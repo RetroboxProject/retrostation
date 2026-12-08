@@ -20,6 +20,10 @@
 #include "resources/Font.h"
 #include "utils/StringUtil.h"
 
+#if defined(HAVE_BLUEZ)
+#include "BluezBluetooth.h"
+#endif
+
 #include <sstream>
 #include <algorithm>
 
@@ -193,6 +197,29 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	{
 		addGroup(_("BLUETOOTH"));
 
+#if defined(HAVE_BLUEZ) && !defined(BATOCERA)
+		// Bluetooth enable: the switch is the power state of the adapter itself, as BlueZ reports it
+		bool btPowered = Bluez::isPowered();
+		auto enable_bt = std::make_shared<SwitchComponent>(mWindow);
+		enable_bt->setState(btPowered);
+		addWithLabel(_("ENABLE BLUETOOTH"), enable_bt, autoSel == 2);
+		enable_bt->setOnChangedCallback([this, window, enable_bt, btPowered]
+		{
+			bool btEnabled = enable_bt->getState();
+			if (btEnabled != btPowered)
+			{
+				if (btEnabled)
+					ApiSystem::getInstance()->enableBluetooth();
+				else
+					ApiSystem::getInstance()->disableBluetooth();
+
+				Window* parent = window;
+				delete this;
+				openControllersSettings(parent, 2);
+			}
+		});
+#endif
+
 #if defined(BATOCERA)
 		// Bluetooth enable
 		bool baseBtEnabled = SystemConf::getInstance()->getBool("controllers.bluetooth.enabled");
@@ -238,7 +265,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 		// PAIR A BLUETOOTH CONTROLLER
 		addEntry(_("PAIR BLUETOOTH PADS AUTOMATICALLY"), false, [window] { ThreadedBluetooth::start(window); });
 
-#if defined(BATOCERA) || defined(WIN32)
+#if defined(BATOCERA) || defined(WIN32) || defined(HAVE_BLUEZ)
 		// PAIR A BLUETOOTH CONTROLLER OR BT AUDIO DEVICE
 		addEntry(_("PAIR A BLUETOOTH DEVICE MANUALLY"), false, [window]
 		{

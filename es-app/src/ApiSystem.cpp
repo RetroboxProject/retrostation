@@ -42,6 +42,7 @@
 #define WEXITSTATUS(x) x
 #include "Win32ApiSystem.h"
 #else
+#include "BluezApiSystem.h"
 #include <sys/statvfs.h>
 #include <ifaddrs.h>
 #include <netinet/in.h>
@@ -49,6 +50,25 @@
 #include <fcntl.h>
 #include <arpa/inet.h>
 #endif
+
+// Retrobox keeps its scripts in its own tree, not in /usr/bin: retrobox-core
+// exports RETROBOX_ROOTDIR (and installs to /opt/retrobox by default).
+static std::string retroboxScript(const std::string& name)
+{
+	const char* root = getenv("RETROBOX_ROOTDIR");
+	return std::string(root != nullptr && *root != '\0' ? root : "/opt/retrobox") + "/bin/" + name;
+}
+
+// The 7-Zip command line tool goes by different names: 7zr (p7zip, 7zip in Debian),
+// 7za (p7zip), 7zz (7zip in Fedora) or 7z.
+static std::string findSevenZip()
+{
+	for (const char* name : { "7zr", "7za", "7zz", "7z" })
+		if (Utils::FileSystem::exists(std::string("/usr/bin/") + name))
+			return name;
+
+	return "";
+}
 
 /*
 #define script_config "batocera-config"; // canupdate, overscan enable, overscan disable, storage 'X', storage current, storage list, forgetBT, getRootPassword, lsoutputs
@@ -87,6 +107,8 @@ ApiSystem *ApiSystem::getInstance()
 	{
 #if WIN32
 		ApiSystem::instance = new Win32ApiSystem();
+#elif defined(HAVE_BLUEZ)
+		ApiSystem::instance = new BluezApiSystem();
 #else
 		ApiSystem::instance = new ApiSystem();
 #endif
@@ -597,8 +619,11 @@ bool ApiSystem::launchKodi(Window *window)
 {
 	LOG(LogDebug) << "ApiSystem::launchKodi";
 
+	// retrobox-kodi-launch, not retrobox-launch: Kodi is a frontend, not a game, so it gets no
+	// game session and the overlay stays closed over it. It installs or updates Kodi if asked,
+	// writes its controller configuration and runs retrobox-kodi, which starts the right Kodi
 	std::string commandline = InputManager::getInstance()->configureEmulators();
-	std::string command = "batocera-kodi " + commandline;
+	std::string command = "\"" + retroboxScript("retrobox-kodi-launch") + "\" " + commandline;
 
 	ApiSystem::launchExternalWindow_before(window);
 
@@ -838,9 +863,10 @@ std::vector<BiosSystem> ApiSystem::getBiosInformations(const std::string system)
 	BiosSystem current;
 	bool isCurrent = false;
 
-	std::string cmd = "batocera-systems";
+	// retrobox-bios prints what batocera-systems does, from the systems' own declarations
+	std::string cmd = "\"" + retroboxScript("retrobox-bios") + "\"";
 	if (!system.empty())
-		cmd += " --filter " + system;
+		cmd += " --filter \"" + system + "\"";
 
 	auto systems = executeEnumerationScript(cmd);
 	for (auto line : systems)
@@ -2266,8 +2292,8 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 #endif
 		break;
 	case ApiSystem::KODI:
-		executables.push_back("kodi");
-		break;
+		// retrobox-kodi finds the Kodi to start: the Flatpak first, then a native one
+		return executeScript("\"" + retroboxScript("retrobox-kodi") + "\" --check");
 	case ApiSystem::WIFI:
 		executables.push_back("batocera-wifi");
 		break;
@@ -2278,8 +2304,7 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		executables.push_back("batocera-resolution");
 		break;
 	case ApiSystem::BIOSINFORMATION:
-		executables.push_back("batocera-systems");
-		break;
+		return Utils::FileSystem::exists(retroboxScript("retrobox-bios"));
 	case ApiSystem::DISKFORMAT:
 		executables.push_back("batocera-format");
 		break;
@@ -2303,14 +2328,14 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		executables.push_back("batocera-padsinfo");
 		break;
 	case ApiSystem::EVMAPY:
-		executables.push_back("evmapy");
+		//executables.push_back("evmapy");
+		return true;
 		break;
 	case ApiSystem::BATOCERAPREGAMELISTSHOOK:
 		executables.push_back("batocera-preupdate-gamelists-hook");
 		break;
 	case ApiSystem::TIMEZONES:
-		executables.push_back("batocera-timezone");
-		break;
+		return hasConsoleSettings();
 	case ApiSystem::AUDIODEVICE:
 		executables.push_back("batocera-audio");
 		break;		
@@ -2330,7 +2355,7 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		executables.push_back("batocera-upgrade-torrent");
 		break;
 	case ApiSystem::SUSPEND:
-		return (Utils::FileSystem::exists("/usr/sbin/pm-suspend") && Utils::FileSystem::exists("/usr/bin/pm-is-supported") && executeScript("/usr/bin/pm-is-supported --suspend"));
+		return (Utils::FileSystem::exists("/usr/bin/systemctl"));
 	case ApiSystem::VERSIONINFO:
 		executables.push_back("batocera-version");
 		break;
@@ -2353,8 +2378,20 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		return true;
 
 	for (auto executable : executables)
-		if (!Utils::FileSystem::exists("/usr/bin/" + executable))
+	{
+		if (executable == "batocera-store")
+		{
+			if (!Utils::FileSystem::exists(retroboxScript("retrobox-store")))
+				return false;
+		}
+		else if (executable == "7zr")
+		{
+			if (findSevenZip().empty())
+				return false;
+		}
+		else if (!Utils::FileSystem::exists("/usr/bin/" + executable))
 			return false;
+	}
 
 	return true;
 }
@@ -2533,17 +2570,20 @@ std::vector<std::string> ApiSystem::extractPdfImages(const std::string& fileName
 }
 
 
-std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages()
+// errors: the <error repository="..."> of the listing, a repository that could not be read
+std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages(std::vector<std::string>* errors)
 {
 	std::vector<PacmanPackage> packages;
 
 	LOG(LogDebug) << "ApiSystem::getBatoceraStorePackages";
 
-	auto res = executeEnumerationScript("batocera-store list");
+	auto res = executeEnumerationScript("\"" + retroboxScript("retrobox-store") + "\" list");
 	std::string data = Utils::String::join(res, "\n");
 	if (data.empty())
 	{
 		LOG(LogError) << "Package list is empty";
+		if (errors != nullptr)
+			errors->push_back(_("The list of content could not be read."));
 		return packages;
 	}
 
@@ -2560,6 +2600,15 @@ std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages()
 	{
 		LOG(LogError) << "Could not find <packages> node";
 		return packages;
+	}
+
+	for (pugi::xml_node errorNode = root.child("error"); errorNode; errorNode = errorNode.next_sibling("error"))
+	{
+		std::string repository = errorNode.attribute("repository").as_string();
+		std::string message = errorNode.text().get();
+		LOG(LogError) << "Content repository " << repository << ": " << message;
+		if (errors != nullptr)
+			errors->push_back(repository.empty() ? message : repository + ": " + message);
 	}
 
 	for (pugi::xml_node pkgNode = root.child("package"); pkgNode; pkgNode = pkgNode.next_sibling("package"))
@@ -2608,18 +2657,18 @@ std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages()
 
 std::pair<std::string, int> ApiSystem::installBatoceraStorePackage(std::string name, const std::function<void(const std::string)>& func)
 {
-	return executeScript("batocera-store install \"" + name + "\"", func);
+	return executeScript("\"" + retroboxScript("retrobox-store") + "\" install \"" + name + "\"", func);
 }
 
 std::pair<std::string, int> ApiSystem::uninstallBatoceraStorePackage(std::string name, const std::function<void(const std::string)>& func)
 {
-	return executeScript("batocera-store remove \"" + name + "\"", func);
+	return executeScript("\"" + retroboxScript("retrobox-store") + "\" remove \"" + name + "\"", func);
 }
 
 void ApiSystem::refreshBatoceraStorePackageList()
 {
-	executeScript("batocera-store refresh");
-	executeScript("batocera-store clean-all");
+	executeScript("\"" + retroboxScript("retrobox-store") + "\" refresh");
+	executeScript("\"" + retroboxScript("retrobox-store") + "\" clean-all");
 }
 
 void ApiSystem::callBatoceraPreGameListsHook()
@@ -2629,7 +2678,12 @@ void ApiSystem::callBatoceraPreGameListsHook()
 
 void ApiSystem::updateBatoceraStorePackageList()
 {
-	executeScript("batocera-store update");
+	executeScript("\"" + retroboxScript("retrobox-store") + "\" update");
+}
+
+std::string ApiSystem::getSevenZipCommand()
+{
+	return findSevenZip();
 }
 
 std::vector<std::string> ApiSystem::getShaderList(const std::string& systemName, const std::string& emulator, const std::string& core)
@@ -2737,16 +2791,129 @@ std::vector<std::string> ApiSystem::getTimezones()
 	return ret;
 }
 
+// retrobox: console mode (no way to quit EmulationStation: ShowExit off) offers the
+// system's time zone and keyboard layout when the machine has a system settings program
+// (retrobox-system-settings, provided by what makes it a console): Retrobox writes its path
+// into RetroboxSystemSettings before EmulationStation starts, empty when there is none
+bool ApiSystem::hasConsoleSettings()
+{
+	std::string program = Settings::getInstance()->getString("RetroboxSystemSettings");
+	return !Settings::getInstance()->getBool("ShowExit") && !program.empty() &&
+		Utils::FileSystem::exists(program);
+}
+
+std::string ApiSystem::getRetroboxSystemCommand()
+{
+	return "\"" + Settings::getInstance()->getString("RetroboxSystemSettings") + "\"";
+}
+
+std::pair<std::string, int> ApiSystem::setSystemTimezone(const std::string& tz)
+{
+	return executeScript(getRetroboxSystemCommand() + " timezone set \"" + tz + "\"", nullptr);
+}
+
+std::pair<std::string, int> ApiSystem::setSystemKeyboard(const std::string& layout, const std::string& variant)
+{
+	return executeScript(getRetroboxSystemCommand() + " keyboard set \"" + layout + "\" \"" + variant + "\"", nullptr);
+}
+
+std::vector<std::string> ApiSystem::getSystemLanguages()
+{
+	std::vector<std::string> languages;
+	for (auto line : executeEnumerationScript(getRetroboxSystemCommand() + " locale list"))
+	{
+		auto code = Utils::String::trim(line.substr(0, line.find(' ')));
+		if (!code.empty())
+			languages.push_back(code);
+	}
+	return languages;
+}
+
+std::string ApiSystem::getSystemLanguage()
+{
+	for (auto line : executeEnumerationScript(getRetroboxSystemCommand() + " locale get"))
+	{
+		auto code = Utils::String::trim(line);
+		if (!code.empty())
+			return code;
+	}
+	return "en_US";
+}
+
+std::pair<std::string, int> ApiSystem::setSystemLanguage(const std::string& language)
+{
+	return executeScript(getRetroboxSystemCommand() + " locale set \"" + language + "\"", nullptr);
+}
+
+// retrobox: XDP's DNS over TLS (dns.xdp.es), a drop-in of systemd-resolved that
+// retrobox-xdp-dns (retrobox-system-settings) writes and removes; NetworkManager is
+// left alone. status prints "on" or "off" and exits 0; a machine without
+// retrobox-xdp-dns in the PATH makes the shell exit 127, and the toggle is not offered.
+int ApiSystem::getXdpDnsState()
+{
+	auto status = executeScript("retrobox-xdp-dns status 2>/dev/null", nullptr);
+	if (status.second != 0)
+		return -1;
+
+	return Utils::String::trim(status.first) == "on" ? 1 : 0;
+}
+
+std::pair<std::string, int> ApiSystem::setXdpDns(bool enable)
+{
+	// the last output line is the reason when it fails (the scripts' convention)
+	return executeScript(std::string("retrobox-xdp-dns ") + (enable ? "on" : "off") + " 2>&1", nullptr);
+}
+
+bool ApiSystem::hasConsoleDisplaySettings()
+{
+	if (!hasConsoleSettings())
+		return false;
+
+	// asked once: it runs the program
+	static int supported = -1;
+	if (supported < 0)
+		supported = executeScript(getRetroboxSystemCommand() + " display available", nullptr).second == 0 ? 1 : 0;
+
+	return supported == 1;
+}
+
+std::pair<std::string, int> ApiSystem::setSystemDisplay(const std::string& output, const std::string& mode)
+{
+	return executeScript(getRetroboxSystemCommand() + " display set \"" + output + "\" \"" + mode + "\"", nullptr);
+}
+
+std::pair<std::string, int> ApiSystem::restartSession()
+{
+	return executeScript(getRetroboxSystemCommand() + " display restart", nullptr);
+}
+
+std::string ApiSystem::getPendingSystemDisplay()
+{
+	if (!hasConsoleSettings())
+		return "";
+
+	std::string pending;
+	auto result = executeScript(getRetroboxSystemCommand() + " display pending 2>/dev/null",
+		[&pending](const std::string& line) { if (pending.empty()) pending = Utils::String::trim(line); });
+
+	return result.second == 0 ? pending : "";
+}
+
+std::pair<std::string, int> ApiSystem::confirmSystemDisplay()
+{
+	return executeScript(getRetroboxSystemCommand() + " display confirm", nullptr);
+}
+
+std::pair<std::string, int> ApiSystem::revertSystemDisplay()
+{
+	return executeScript(getRetroboxSystemCommand() + " display revert", nullptr);
+}
+
 std::string ApiSystem::getCurrentTimezone()
 {
 	LOG(LogInfo) << "ApiSystem::getCurrentTimezone";
-	auto cmd = executeEnumerationScript("batocera-timezone get");
-	std::string tz = Utils::String::join(cmd, "");
-	remove_if(tz.begin(), tz.end(), isspace);
-	if (tz.empty()) {
-		cmd = executeEnumerationScript("batocera-timezone detect");
-		tz = Utils::String::join(cmd, "");
-	}
+	auto cmd = executeEnumerationScript(getRetroboxSystemCommand() + " timezone get");
+	std::string tz = Utils::String::trim(Utils::String::join(cmd, ""));
 	return tz;
 }
 
@@ -2754,7 +2921,7 @@ bool ApiSystem::setTimezone(std::string tz)
 {
 	if (tz.empty())
 		return false;
-	return executeScript("batocera-timezone set \"" + tz + "\"");
+	return setSystemTimezone(tz).second == 0;
 }
 
 std::vector<PadInfo> ApiSystem::getPadsInfo()
@@ -2850,7 +3017,7 @@ bool ApiSystem::emuKill()
 void ApiSystem::suspend()
 {
 	LOG(LogDebug) << "ApiSystem::suspend";
-	executeScript("/usr/bin/batocera-shutdown gui");
+	executeScript("/usr/bin/systemctl suspend");
 }
 
 void ApiSystem::replugControllers_sindenguns()

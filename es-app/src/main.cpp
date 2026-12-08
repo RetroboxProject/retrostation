@@ -7,6 +7,9 @@
 #ifdef BATOCERA
 #include "controlcenter/ControlCenterApp.h"
 #endif
+#if defined(__linux__)
+#include <unistd.h>
+#endif
 #include "services/HttpServerThread.h"
 #include "guis/GuiDetectDevice.h"
 #include "guis/GuiMsgBox.h"
@@ -21,9 +24,11 @@
 #include "utils/Platform.h"
 #include "PowerSaver.h"
 #include "Settings.h"
+#include "RetroboxMenuTheme.h"
 #include "SystemData.h"
 #include "SystemScreenSaver.h"
 #include <SDL_events.h>
+#include <SDL_hints.h>
 #include <SDL_main.h>
 #include <SDL_timer.h>
 #include <iostream>
@@ -69,7 +74,23 @@ static std::string gControlCenterScreen;
 
 bool parseArgs(int argc, char* argv[])
 {
+#if defined(__linux__)
+	// argv[0] is just "retrobox-emulationstation" when started through $PATH
+	// (and a symlink is not resolved), so ask the kernel where the binary is.
+	{
+		char exe[4096];
+		const ssize_t len = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+		if (len > 0)
+		{
+			exe[len] = '\0';
+			Paths::setExePath(exe);
+		}
+		else
+			Paths::setExePath(argv[0]);
+	}
+#else
 	Paths::setExePath(argv[0]);
+#endif
 
 	// We need to process --home before any call to Settings::getInstance(), because settings are loaded from homepath
 	for (int i = 1; i < argc; i++)
@@ -369,10 +390,15 @@ int setLocale(char * argv1)
 #if WIN32
 	std::locale::global(std::locale("en-US"));
 #else
+	// retrobox: an explicit language wins; "auto" (empty) leaves the system's locale alone
+	std::string wanted = SystemConf::getInstance()->getStored("system.language");
+	if (wanted == "auto")
+		wanted.clear();
+
 	if (Utils::FileSystem::exists("./locale/lang")) // for local builds
-		EsLocale::init("", "./locale/lang");	
+		EsLocale::init(wanted, "./locale/lang");	
 	else
-		EsLocale::init("", "/usr/share/locale");	
+		EsLocale::init(wanted, "/usr/share/locale");	
 #endif
 
 	setlocale(LC_TIME, "");
@@ -487,6 +513,57 @@ void launchStartupGame()
 	}	
 }
 
+// Retrobox: while a controller's hotkey is held, its other buttons and its
+// d-pad belong to the hotkey's shortcuts (retrobox-inputd opens the overlay on
+// Hotkey+B), not to the menus: their presses are dropped, as RetroArch does
+// while its hotkey is held, so Hotkey+B does not launch the selected game.
+// Releases always go through, so nothing stays held here. A hotkey held for
+// longer than HOTKEY_SHORTCUT_MS no longer counts: its release may never come
+// (the overlay grabs the controllers while it is open).
+static const Uint32 HOTKEY_SHORTCUT_MS = 2000;
+
+static bool isHotkeyShortcut(const SDL_Event& event)
+{
+	static std::map<SDL_JoystickID, Uint32> hotkeyDown;
+
+	SDL_JoystickID which;
+	Input input;
+	switch (event.type)
+	{
+	case SDL_JOYBUTTONDOWN:
+	case SDL_JOYBUTTONUP:
+		which = event.jbutton.which;
+		input = Input(which, TYPE_BUTTON, event.jbutton.button, event.jbutton.state == SDL_PRESSED, false);
+		break;
+	case SDL_JOYHATMOTION:
+		which = event.jhat.which;
+		input = Input(which, TYPE_HAT, event.jhat.hat, event.jhat.value, false);
+		break;
+	case SDL_JOYDEVICEREMOVED:
+		hotkeyDown.erase(event.jdevice.which);
+		return false;
+	default:
+		return false;
+	}
+
+	InputConfig* config = InputManager::getInstance()->getInputConfigByDevice(which);
+	if (config == nullptr)
+		return false;
+
+	if (config->isMappedTo("hotkey", input))
+	{
+		if (input.value != 0)
+			hotkeyDown[which] = SDL_GetTicks();
+		else
+			hotkeyDown.erase(which);
+
+		return false;
+	}
+
+	auto down = hotkeyDown.find(which);
+	return input.value != 0 && down != hotkeyDown.cend() && SDL_GetTicks() - down->second < HOTKEY_SHORTCUT_MS;
+}
+
 // #include "utils/MathExpr.h"
 
 int main(int argc, char* argv[])
@@ -597,6 +674,12 @@ int main(int argc, char* argv[])
 	threadPool->queueWorkItem([] { HttpReq::resetCookies(); });
 	threadPool->start();
 
+	// Without a way to quit EmulationStation (ShowExit off, Retrobox's console mode), the
+	// window manager can't close it either (Alt+F4): SDL then sends no SDL_QUIT when its
+	// only window is asked to close. A signal (SIGTERM, a log out) still ends it.
+	if (!Settings::getInstance()->getBool("ShowExit"))
+		SDL_SetHint("SDL_QUIT_ON_LAST_WINDOW_CLOSE", "0");
+
 	Window window;
 	ViewController::init(&window);
 
@@ -689,6 +772,11 @@ int main(int argc, char* argv[])
 		ViewController::get()->goToStart(true);
 	}
 
+	// Retrobox: the overlay draws its menu like ours from the start, and
+	// follows the settings (confirm button, 12-hour clock, help) as they are saved
+	RetroboxMenuTheme::exportMenuTheme();
+	Settings::getInstance()->setSavedCallback(RetroboxMenuTheme::exportMenuTheme);
+
 	threadPool->wait();
 	delete threadPool;
 
@@ -696,6 +784,37 @@ int main(int argc, char* argv[])
 
 	// Create a flag in  temporary directory to signal READY state
 	ApiSystem::getInstance()->setReadyFlag();
+
+#if !WIN32
+	// retrobox: the session has just started on a new main screen or video mode (console mode's
+	// VIDEO OUTPUT and VIDEO MODE): it is kept only if it is confirmed here, as batocera asks.
+	// Without an answer (a screen that shows nothing) the previous one comes back by itself
+	if (errorMsg == NULL)
+	{
+		std::string pendingDisplay = ApiSystem::getInstance()->getPendingSystemDisplay();
+		if (!pendingDisplay.empty())
+		{
+			Window* pWindow = &window;
+			auto msgBox = new GuiMsgBox(pWindow,
+				_("KEEP THIS VIDEO OUTPUT AND MODE?") + "\n" + pendingDisplay + "\n\n" +
+				_("WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."),
+				_("KEEP"), [pWindow]
+				{
+					auto result = ApiSystem::getInstance()->confirmSystemDisplay();
+					if (result.second != 0)
+						pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
+				},
+				_("REVERT"), [pWindow]
+				{
+					auto result = ApiSystem::getInstance()->revertSystemDisplay();
+					if (result.second != 0)
+						pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
+				}, ICON_QUESTION);
+			msgBox->setDefaultButton(1); // a stray press of the accept button must not keep a mode nobody saw
+			window.pushGui(msgBox);
+		}
+	}
+#endif
 
 	// Play music
 	AudioManager::getInstance()->init();
@@ -802,6 +921,10 @@ int main(int argc, char* argv[])
 			  if(eventTaken)
 			    continue;
 #endif
+				// Retrobox: the hotkey's shortcuts are not the menus'
+				if (isHotkeyShortcut(event))
+					continue;
+
 
 				TRYCATCH("InputManager::parseEvent", InputManager::getInstance()->parseEvent(event, &window));
 
@@ -885,6 +1008,9 @@ int main(int argc, char* argv[])
 
 		Renderer::swapBuffers();		
 	}
+
+	// Retrobox: the themes go away from here on
+	Settings::getInstance()->setSavedCallback(nullptr);
 
 	if (Utils::Platform::isFastShutdown())
 		Settings::getInstance()->setBool("IgnoreGamelist", true);

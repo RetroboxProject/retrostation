@@ -7,6 +7,7 @@
 #include <vector>
 #include <set>
 #include "utils/Delegate.h"
+#include <functional>
 
 // Non-cached settings macros
 #define DEFINE_BOOL_SETTING(XX) static bool XX() { return Settings::getInstance()->getBool(#XX); }; static bool set##XX(bool val) { return Settings::getInstance()->setBool(#XX, val); };
@@ -60,6 +61,8 @@ public:
 
 	void loadFile();
 	bool saveFile();
+	// called after each save (Retrobox: the overlay's menu theme)
+	void setSavedCallback(std::function<void()> callback) { mSavedCallback = callback; }
 
 	SettingType getSettingType(const std::string& name);
 	std::vector<std::string> getSettingsNames();
@@ -69,6 +72,7 @@ public:
 	int getInt(const std::string& name);
 	float getFloat(const std::string& name);
 	std::string getString(const std::string& name);
+	std::string getDefaultString(const std::string& name);
 
 	bool setBool(const std::string& name, bool value);
 	bool setInt(const std::string& name, int value);
@@ -132,6 +136,7 @@ public:
 
 private:
 	static Settings* sInstance;
+	std::function<void()> mSavedCallback;
 
 	Settings();
 

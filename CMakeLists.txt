@@ -234,6 +234,18 @@ if(NOT WIN32)
 	else()
 	  MESSAGE("udev not found. guns will be disabled")
 	endif()
+
+	# Bluetooth goes through BlueZ over D-Bus, using sd-bus (libsystemd). Optional: without
+	# it the Bluetooth entries keep calling the batocera-bluetooth script.
+	if(PKG_CONFIG_FOUND)
+	  pkg_check_modules(SDBUS QUIET libsystemd)
+	endif()
+	if(SDBUS_FOUND)
+	  MESSAGE("sd-bus found. Bluetooth through BlueZ and network through NetworkManager enabled")
+	  add_definitions(-DHAVE_BLUEZ -DHAVE_NETWORKMANAGER)
+	else()
+	  MESSAGE("sd-bus not found. Bluetooth will use the batocera-bluetooth script")
+	endif()
 	
 	if(ENABLE_TTS)
 	  MESSAGE("tts enabled")
@@ -340,6 +352,7 @@ set(COMMON_INCLUDE_DIRS
     ${FREETYPE_INCLUDE_DIRS}
     ${FreeImage_INCLUDE_DIRS}
     ${FRIBIDI_INCLUDE_DIRS}
+    ${SDBUS_INCLUDE_DIRS}
     # batocera / background musics
     ${SDLMIXER_INCLUDE_DIR}
     # batocera / customisations    
@@ -442,6 +455,12 @@ set(COMMON_LIBRARIES
 if(UDEV_FOUND)
  LIST(APPEND COMMON_LIBRARIES
     ${UDEV_LIBRARY}
+      )
+endif()
+
+if(SDBUS_FOUND)
+ LIST(APPEND COMMON_LIBRARIES
+    ${SDBUS_LIBRARIES}
       )
 endif()
 

@@ -39,6 +39,7 @@
 #include "resources/TextureData.h"
 #include "views/gamelist/GameNameFormatter.h"
 #include "watchers/WatchersManager.h"
+#include "RetroboxMenuTheme.h"
 #ifdef BATOCERA
 #include "views/ViewController.h"
 #include <mutex>
@@ -779,6 +780,9 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	std::string command = getlaunchCommand(options);
 	if (command.empty())
 		return false;
+
+	// Retrobox: the in-game overlay draws its menu like ours
+	RetroboxMenuTheme::exportMenuTheme();
 
 #ifdef BATOCERA
 	AudioManager::getInstance()->prepareGameLaunch();

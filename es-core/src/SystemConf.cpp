@@ -7,6 +7,7 @@
 #include "Settings.h"
 #include "Paths.h"
 
+#include <cstdlib>
 #include <set>
 #include <regex>
 #include <string>
@@ -19,6 +20,35 @@ static std::string mapSettingsName(const std::string& name)
 		return "Language";
 
 	return name;
+}
+
+// retrobox: language used when "system.language" is not set explicitly ("auto"):
+// the first usable locale of the environment (LANGUAGE, LC_ALL, LC_MESSAGES, LANG).
+static std::string detectSystemLanguage()
+{
+	for (const char* var : { "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG" })
+	{
+		const char* value = getenv(var);
+		if (value == nullptr)
+			continue;
+
+		// LANGUAGE is a colon-separated list of preferences
+		for (const std::string& token : Utils::String::split(value, ':'))
+		{
+			std::string code = token.substr(0, token.find_first_of(".@"));
+			if (code.empty() || code == "C" || code == "POSIX")
+				continue;
+
+			return code;
+		}
+	}
+
+	return "en_US";
+}
+
+static bool isAutoLanguage(const std::string& value)
+{
+	return value.empty() || value == "auto";
 }
 
 SystemConf *SystemConf::sInstance = NULL;
@@ -208,11 +238,11 @@ bool SystemConf::saveSystemConf()
 	return true;
 }
 
-std::string SystemConf::get(const std::string &name) 
+std::string SystemConf::getStored(const std::string &name)
 {
 	if (mSystemConfFile.empty())
 		return Settings::getInstance()->getString(mapSettingsName(name));
-	
+
 	auto it = confMap.find(name);
 	if (it != confMap.cend())
 		return it->second;
@@ -221,7 +251,18 @@ std::string SystemConf::get(const std::string &name)
 	if (dit != defaults.cend())
 		return dit->second;
 
-    return "";
+	return "";
+}
+
+std::string SystemConf::get(const std::string &name) 
+{
+	std::string value = getStored(name);
+
+	// retrobox: an unset language means "follow the system", not a fixed default
+	if (name == "system.language" && isAutoLanguage(value))
+		return detectSystemLanguage();
+
+	return value;
 }
 
 std::vector<std::string> SystemConf::getKeysStartingWith(const std::string &prefix)

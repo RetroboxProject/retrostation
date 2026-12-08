@@ -38,6 +38,7 @@
 #include "VolumeControl.h"
 #include "guis/GuiNetPlay.h"
 #include "Gamelist.h"
+#include "RetroboxMenuTheme.h"
 
 ViewController* ViewController::sInstance = nullptr;
 
@@ -497,23 +498,18 @@ bool ViewController::checkLaunchOptions(FileData* game, LaunchGameOptions option
 	return true;
 }
 
-std::shared_future<bool> ViewController::checkMissingBiosAsync(FileData* game)
+bool ViewController::hasMissingBios(FileData* game)
 {
 	if (!Settings::getInstance()->getBool("CheckBiosesAtLaunch") || !ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::BIOSINFORMATION))
-		return std::shared_future<bool>();
+		return false;
 
-	auto sourceSystemName = game->getSourceFileData()->getSystem()->getName();
+	auto bios = ApiSystem::getInstance()->getBiosInformations(game->getSourceFileData()->getSystem()->getName());
 	auto systemName = game->getSystem()->getName();
+	auto it = std::find_if(bios.cbegin(), bios.cend(), [&systemName](const BiosSystem& x) { return x.name == systemName; });
+	if (it == bios.cend())
+		return false;
 
-	return std::async(std::launch::async, [sourceSystemName, systemName]
-	{
-		auto bios = ApiSystem::getInstance()->getBiosInformations(sourceSystemName);
-		auto it = std::find_if(bios.cbegin(), bios.cend(), [&systemName](const BiosSystem& x) { return x.name == systemName; });
-		if (it == bios.cend())
-			return false;
-
-		return std::find_if(it->bios.cbegin(), it->bios.cend(), [](const BiosFile& x) { return x.status == "MISSING"; }) != it->bios.cend();
-	}).share();
+	return std::find_if(it->bios.cbegin(), it->bios.cend(), [](const BiosFile& x) { return x.status == "MISSING"; }) != it->bios.cend();
 }
 
 void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize)
@@ -643,11 +639,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	else if (options.netPlayMode == DISABLED && Settings::getInstance()->getBool("NetPlayAutomaticallyCreateLobby"))
 		options.netPlayMode = SERVER;
 	
-	// runs during the launch transition
-	std::shared_future<bool> missingBios;
-	if (allowCheckLaunchOptions)
-		missingBios = checkMissingBiosAsync(game);
-
 	// stop zooming once the game art fills the screen, keeping its aspect ratio
 	float zoom = 1.0f;
 	if (targetSize.x() > 0 && targetSize.y() > 0)
@@ -657,6 +648,14 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	origCamera.translation() = -mCurrentView->getPosition();
 
 	center += mCurrentView->getPosition();
+
+	// Ask before starting the transition; accepting then launches it exactly once.
+	if (allowCheckLaunchOptions && hasMissingBios(game))
+	{
+		promptMissingBios(game, options, center, targetSize);
+		return;
+	}
+
 	stopAnimation(1); // make sure the fade in isn't still playing
 	mWindow->stopNotificationPopups(); // make sure we disable any existing info popup
 	mLockInput = true;
@@ -697,14 +696,8 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		// fade out, launch game, fade back in
 		auto fadeFunc = [this](float t) { mFadeOpacity = Math::lerp(0.0f, 1.0f, t); };
 
-		setAnimation(new LambdaAnimation(fadeFunc, fadeDuration), 0, [this, game, fadeFunc, options, center, targetSize, missingBios]
+		setAnimation(new LambdaAnimation(fadeFunc, fadeDuration), 0, [this, game, fadeFunc, options]
 		{
-			if (missingBios.valid() && missingBios.get())
-			{
-				setAnimation(new LambdaAnimation(fadeFunc, 800), 0, [this, game, options, center, targetSize] { GuiComponent::isLaunchTransitionRunning = false; mLockInput = false; mWindow->closeSplashScreen(); promptMissingBios(game, options, center, targetSize); }, true, 3);
-				return;
-			}
-
 			if (doLaunchGame(game, options))
 			{
 				GuiComponent::isLaunchTransitionRunning = false;
@@ -723,14 +716,8 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	{
 		int slideDuration = (transition_style == "fast slide") ? 750 : 1500; // Halve the duration for fast slide
 		// move camera to zoom in on center + fade out, launch game, come back in
-		setAnimation(new LaunchAnimation(mCamera, mFadeOpacity, center, slideDuration, zoom), 0, [this, origCamera, center, targetSize, zoom, game, options, missingBios]
+		setAnimation(new LaunchAnimation(mCamera, mFadeOpacity, center, slideDuration, zoom), 0, [this, origCamera, center, zoom, game, options]
 		{			
-			if (missingBios.valid() && missingBios.get())
-			{
-				setAnimation(new LaunchAnimation(mCamera, origCamera, mFadeOpacity, center, 600, zoom), 0, [this, game, options, center, targetSize] { GuiComponent::isLaunchTransitionRunning = false; mLockInput = false; mWindow->closeSplashScreen(); promptMissingBios(game, options, center, targetSize); }, true, 3);
-				return;
-			}
-
 			if (doLaunchGame(game, options))
 			{
 				GuiComponent::isLaunchTransitionRunning = false;
@@ -747,14 +734,8 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	} 
 	else // instant
 	{			
-		setAnimation(new LaunchAnimation(mCamera, mFadeOpacity, center, 10, zoom), 0, [this, origCamera, center, targetSize, zoom, game, options, missingBios]
+		setAnimation(new LaunchAnimation(mCamera, mFadeOpacity, center, 10, zoom), 0, [this, origCamera, center, zoom, game, options]
 		{			
-			if (missingBios.valid() && missingBios.get())
-			{
-				setAnimation(new LaunchAnimation(mCamera, origCamera, mFadeOpacity, center, 10, zoom), 0, [this, game, options, center, targetSize] { GuiComponent::isLaunchTransitionRunning = false; mLockInput = false; mWindow->closeSplashScreen(); promptMissingBios(game, options, center, targetSize); }, true, 3);
-				return;
-			}
-
 			if (doLaunchGame(game, options))
 			{
 				GuiComponent::isLaunchTransitionRunning = false;
@@ -1402,6 +1383,9 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 		mCurrentView->onShow();
 
 	updateHelpPrompts();
+
+	// Retrobox: the overlay follows the theme just loaded
+	RetroboxMenuTheme::exportMenuTheme();
 }
 
 std::vector<HelpPrompt> ViewController::getHelpPrompts()

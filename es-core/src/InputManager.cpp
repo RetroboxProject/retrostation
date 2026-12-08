@@ -781,7 +781,8 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 			return false;
 
 #if !WIN32
-		if (ev.key.keysym.sym == SDLK_F4)
+		// F4 quits, unless quitting is not offered (ShowExit off)
+		if (ev.key.keysym.sym == SDLK_F4 && Settings::getInstance()->getBool("ShowExit"))
 		{
 			SDL_Event* quit = new SDL_Event();
 			quit->type = SDL_QUIT;

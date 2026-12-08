@@ -50,7 +50,7 @@ public:
 	void OnContentInstalled(int contentType, std::string contentName, bool success) override;
 
 private:
-	static std::vector<PacmanPackage> queryPackages();
+	static std::vector<PacmanPackage> queryPackages(std::vector<std::string>* errors = nullptr);
 	void loadPackagesAsync(bool updatePackageList = false, bool refreshOnly = true);
 	void loadList(bool updatePackageList, bool restoreIndex = true);
 	void processPackage(PacmanPackage package);

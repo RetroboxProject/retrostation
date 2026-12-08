@@ -250,10 +250,10 @@ void GuiBatoceraStore::loadList(bool updatePackageList, bool restoreIndex)
 	mReloadList = 0;
 }
 
-std::vector<PacmanPackage> GuiBatoceraStore::queryPackages()
+std::vector<PacmanPackage> GuiBatoceraStore::queryPackages(std::vector<std::string>* errors)
 {
 	auto systemNames = SystemData::getKnownSystemNames();
-	auto packages = ApiSystem::getInstance()->getBatoceraStorePackages();
+	auto packages = ApiSystem::getInstance()->getBatoceraStorePackages(errors);
 
 	std::vector<PacmanPackage> copy;
 	for (auto& package : packages)
@@ -286,9 +286,11 @@ std::vector<PacmanPackage> GuiBatoceraStore::queryPackages()
 void GuiBatoceraStore::loadPackagesAsync(bool updatePackageList, bool refreshOnly)
 {
 	Window* window = mWindow;
+	// a repository that can't be read (the server is down or blocked) is said, not just empty
+	auto errors = std::make_shared<std::vector<std::string>>();
 
 	mWindow->pushGui(new GuiLoading<std::vector<PacmanPackage>>(mWindow, _("PLEASE WAIT"),
-		[this,  updatePackageList, refreshOnly](auto gui)
+		[this,  updatePackageList, refreshOnly, errors](auto gui)
 		{	
 			if (updatePackageList)
 				if (refreshOnly)
@@ -296,12 +298,15 @@ void GuiBatoceraStore::loadPackagesAsync(bool updatePackageList, bool refreshOnl
 				else
 					ApiSystem::getInstance()->updateBatoceraStorePackageList();
 
-			return queryPackages();
+			return queryPackages(errors.get());
 		},
-		[this, updatePackageList](std::vector<PacmanPackage> packages)
+		[this, window, updatePackageList, errors](std::vector<PacmanPackage> packages)
 		{		
 			mPackages = packages;
 			loadList(updatePackageList);
+
+			if (!errors->empty())
+				window->pushGui(new GuiMsgBox(window, Utils::String::join(*errors, "\n"), _("OK"), nullptr));
 		}
 		));
 }

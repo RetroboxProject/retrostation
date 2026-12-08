@@ -36,11 +36,15 @@ std::shared_ptr<SaveStateConfig> SaveStateConfig::Default()
 		_default->firstslot = 0;
 		_default->romGroup = 1; // should be computed (but always 1)
 		_default->slotGroup = 2; // should be computed (but always 2)
-		_default->incremental = true;
+		// Retrobox: the slots are fixed, the overlay's (0 to 9) and its "Save and
+		// quit" (the auto one): a game starts from the state chosen, given as a
+		// file, with no new slot and no renumbering, and the auto state is
+		// never copied over or restored
+		_default->incremental = false;
 		_default->autosave = true;
 		_default->autosave_file = "{{romfilename}}.state.auto";			
 		_default->autosave_image = "{{romfilename}}.state.auto.png";
-		_default->racommands = true;
+		_default->racommands = false;
 
 		_default->SetupRegEx();
 	}

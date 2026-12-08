@@ -72,7 +72,8 @@ std::string SaveState::setupSaveState(FileData* game, const std::string& command
 	std::string cmd = command;
 
 	// Savestate has core information ? Setup correct emulator/core
-	if (slot >= -1 && this->config != nullptr && !config->isActiveConfig(game) && !racommands)
+	// Retrobox: the default configuration names no emulator (keep the game's)
+	if (slot >= -1 && this->config != nullptr && !config->emulator.empty() && !config->isActiveConfig(game) && !racommands)
 	{
 		cmd = _changeCommandlineArgument(cmd, "-emulator", config->emulator);
 		cmd = _changeCommandlineArgument(cmd, "-core", config->core);

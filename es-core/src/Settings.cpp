@@ -153,7 +153,7 @@ void Settings::setDefaults()
 	mBoolMap["ShowOnlyExit"] = true;
 	mBoolMap["FullscreenBorderless"] = true;
 #else
-	mBoolMap["ShowOnlyExit"] = false;
+	mBoolMap["ShowOnlyExit"] = true;
 	mBoolMap["FullscreenBorderless"] = false;
 #endif
 	mBoolMap["TTS"] = false;
@@ -169,7 +169,8 @@ void Settings::setDefaults()
 	mBoolMap["ShowControllerBattery"] = Settings::_ShowControllerBattery;
     mIntMap["SystemVolume"] = 95;
     mBoolMap["Overscan"] = false;
-    mStringMap["Language"] = "en_US";
+    mStringMap["Language"] = ""; // retrobox: empty = auto (system language)
+    mStringMap["RetroboxSystemSettings"] = ""; // retrobox: console mode's system settings program, set by Retrobox
     mStringMap["INPUT P1"] = "DEFAULT";
     mStringMap["INPUT P2"] = "DEFAULT";
     mStringMap["INPUT P3"] = "DEFAULT";
@@ -183,7 +184,7 @@ void Settings::setDefaults()
 
 	mBoolMap["PublicWebAccess"] = false;	
 	mBoolMap["FirstJoystickOnly"] = false;
-    mBoolMap["EnableSounds"] = false;
+    mBoolMap["EnableSounds"] = true;
 	mBoolMap["ShowHelpPrompts"] = true;
 	mBoolMap["ScrapeRatings"] = true;
 	mBoolMap["ScrapeNames"] = true;	
@@ -492,6 +493,9 @@ bool Settings::saveFile()
 	Scripting::fireEvent("config-changed");
 	Scripting::fireEvent("settings-changed");
 
+	if (mSavedCallback)
+		mSavedCallback();
+
 	return true;
 }
 
@@ -561,6 +565,12 @@ bool Settings::setMethodName(const std::string& name, type value) \
 SETTINGS_GETSET(bool, mBoolMap, getBool, setBool, false);
 SETTINGS_GETSET(int, mIntMap, getInt, setInt, 0);
 SETTINGS_GETSET(float, mFloatMap, getFloat, setFloat, 0.0f);
+
+std::string Settings::getDefaultString(const std::string& name)
+{
+	auto it = mDefaultStringMap.find(name);
+	return it == mDefaultStringMap.cend() ? "" : it->second;
+}
 
 std::string Settings::getString(const std::string& name)
 {

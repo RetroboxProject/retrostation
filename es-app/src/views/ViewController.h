@@ -7,7 +7,6 @@
 #include "GuiComponent.h"
 #include <vector>
 #include <functional>
-#include <future>
 
 class IGameListView;
 class ISimpleGameListView;
@@ -123,7 +122,7 @@ private:
 	void playViewTransition(bool forceImmediate);
 	bool doLaunchGame(FileData* game, LaunchGameOptions options);
 	bool checkLaunchOptions(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
-	std::shared_future<bool> checkMissingBiosAsync(FileData* game);
+	bool hasMissingBios(FileData* game);
 	void promptMissingBios(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
 	int getSystemId(SystemData* system);
 	void changeVolume(int increment);
