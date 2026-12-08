@@ -3,6 +3,7 @@
 #define ES_CORE_WINDOW_FOCUS_H
 
 #include "AudioManager.h"
+#include "math/Transform4x4f.h"
 #include "renderers/Renderer.h"
 
 #include <SDL_events.h>
