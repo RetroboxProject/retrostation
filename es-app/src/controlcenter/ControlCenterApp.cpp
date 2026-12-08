@@ -19,7 +19,7 @@
 #include "Window.h"
 
 #include <SDL.h>
-#include <pugixml/src/pugixml.hpp>
+#include <pugixml.hpp>
 #include <algorithm>
 #include <cstring>
 #include <thread>

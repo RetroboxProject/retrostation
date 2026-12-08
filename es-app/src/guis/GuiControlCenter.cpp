@@ -16,7 +16,7 @@
 #include "ThemeData.h"
 #include "Window.h"
 
-#include <pugixml/src/pugixml.hpp>
+#include <pugixml.hpp>
 #include <qrcodegen/qrcodegen.hpp>
 #include <rapidjson/document.h>
 #include <cstdio>

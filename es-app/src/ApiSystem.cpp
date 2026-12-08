@@ -30,7 +30,7 @@
 #include <algorithm>
 #include <fstream>
 #include <SDL.h>
-#include <pugixml/src/pugixml.hpp>
+#include <pugixml.hpp>
 #include <rapidjson/rapidjson.h>
 #include <rapidjson/pointer.h>
 
