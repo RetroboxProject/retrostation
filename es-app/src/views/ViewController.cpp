@@ -479,6 +479,54 @@ bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 	return false;
 }
 
+static const int RETURN_HOLD = 250;
+
+// Complete the UI side of a launch after the game session has been finalized.
+// This is still called synchronously; a future asynchronous session must first
+// arrange safe ownership of the controller and game before invoking it later.
+void ViewController::finishLaunchTransition(FileData* game, bool reloadGames, LaunchReturnStyle style,
+	const Transform4x4f& originalCamera, const Vector3f& center, float zoom)
+{
+	if (reloadGames)
+	{
+		GuiComponent::isLaunchTransitionRunning = false;
+		Window* window = mWindow;
+		window->postToUiThread([window]() { reloadAllGames(window, false); });
+		return;
+	}
+
+	if (style == LaunchReturnStyle::Popup)
+	{
+		GuiLaunchScreen::close();
+		GuiComponent::isLaunchTransitionRunning = false;
+		mLockInput = false;
+		if (mCurrentView)
+			mCurrentView->onShow();
+	}
+	else
+	{
+		auto finished = [this] {
+			GuiComponent::isLaunchTransitionRunning = false;
+			mLockInput = false;
+			mWindow->closeSplashScreen();
+		};
+
+		if (style == LaunchReturnStyle::Fade)
+		{
+			auto fade = [this](float t) { mFadeOpacity = Math::lerp(0.0f, 1.0f, t); };
+			setAnimation(new LambdaAnimation(fade, 800), 0, finished, true, 3);
+		}
+		else
+		{
+			const int duration = style == LaunchReturnStyle::Slide ? 600 : 10;
+			const int hold = style == LaunchReturnStyle::Slide ? RETURN_HOLD : 0;
+			setAnimation(new LaunchAnimation(mCamera, originalCamera, mFadeOpacity, center, duration, zoom), hold, finished, true, 3);
+		}
+	}
+
+	onFileChanged(game, FILE_METADATA_CHANGED);
+}
+
 bool ViewController::checkLaunchOptions(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize)
 {
 #ifdef _RPI_
@@ -524,7 +572,6 @@ void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options
 }
 
 // textures are dropped while a game runs and fade back in, so stay zoomed until the view is drawn again
-static const int RETURN_HOLD = 250;
 
 void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions)
 {
@@ -685,23 +732,8 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			mWindow->render();
 			Renderer::swapBuffers();
 
-			if (doLaunchGame(game, options))
-			{
-				GuiComponent::isLaunchTransitionRunning = false;
-				Window* w = mWindow;
-				mWindow->postToUiThread([w]() { reloadAllGames(w, false); });
-			}
-			else
-			{
-				GuiLaunchScreen::close();
-				GuiComponent::isLaunchTransitionRunning = false;
-				mLockInput = false;
-
-				if (mCurrentView)
-					mCurrentView->onShow();
-
-				this->onFileChanged(game, FILE_METADATA_CHANGED);
-			}
+			const bool reloadGames = doLaunchGame(game, options);
+			finishLaunchTransition(game, reloadGames, LaunchReturnStyle::Popup, origCamera, center, zoom);
 
 			mWindow->normalizeNextUpdate();
 			return;
@@ -746,20 +778,10 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		// fade out, launch game, fade back in
 		auto fadeFunc = [this](float t) { mFadeOpacity = Math::lerp(0.0f, 1.0f, t); };
 
-		setAnimation(new LambdaAnimation(fadeFunc, fadeDuration), 0, [this, game, fadeFunc, options]
+		setAnimation(new LambdaAnimation(fadeFunc, fadeDuration), 0, [this, game, options]
 		{
-			if (doLaunchGame(game, options))
-			{
-				GuiComponent::isLaunchTransitionRunning = false;
-
-				Window* w = mWindow;
-				mWindow->postToUiThread([w]() { reloadAllGames(w, false); });
-			}
-			else
-			{
-				setAnimation(new LambdaAnimation(fadeFunc, 800), 0, [this] { GuiComponent::isLaunchTransitionRunning = false; mLockInput = false; mWindow->closeSplashScreen(); }, true, 3);
-				this->onFileChanged(game, FILE_METADATA_CHANGED);
-			}
+			const bool reloadGames = doLaunchGame(game, options);
+			finishLaunchTransition(game, reloadGames, LaunchReturnStyle::Fade, mCamera, Vector3f::Zero(), 1.0f);
 		});
 	} 
 	else if (transition_style == "slide" || transition_style == "fast slide")
@@ -768,36 +790,16 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		// move camera to zoom in on center + fade out, launch game, come back in
 		setAnimation(new LaunchAnimation(mCamera, mFadeOpacity, center, slideDuration, zoom), 0, [this, origCamera, center, zoom, game, options]
 		{			
-			if (doLaunchGame(game, options))
-			{
-				GuiComponent::isLaunchTransitionRunning = false;
-
-				Window* w = mWindow;
-				mWindow->postToUiThread([w]() { reloadAllGames(w, false); });
-			}
-			else
-			{
-				setAnimation(new LaunchAnimation(mCamera, origCamera, mFadeOpacity, center, 600, zoom), RETURN_HOLD, [this] { GuiComponent::isLaunchTransitionRunning = false; mLockInput = false; mWindow->closeSplashScreen(); }, true, 3);
-				this->onFileChanged(game, FILE_METADATA_CHANGED);
-			}
+			const bool reloadGames = doLaunchGame(game, options);
+			finishLaunchTransition(game, reloadGames, LaunchReturnStyle::Slide, origCamera, center, zoom);
 		});
 	} 
 	else // instant
 	{			
 		setAnimation(new LaunchAnimation(mCamera, mFadeOpacity, center, 10, zoom), 0, [this, origCamera, center, zoom, game, options]
 		{			
-			if (doLaunchGame(game, options))
-			{
-				GuiComponent::isLaunchTransitionRunning = false;
-
-				Window* w = mWindow;
-				mWindow->postToUiThread([w]() { reloadAllGames(w, false); });
-			}
-			else
-			{
-				setAnimation(new LaunchAnimation(mCamera, origCamera, mFadeOpacity, center, 10, zoom), 0, [this] { GuiComponent::isLaunchTransitionRunning = false; mLockInput = false; mWindow->closeSplashScreen(); }, true, 3);
-				this->onFileChanged(game, FILE_METADATA_CHANGED);
-			}
+			const bool reloadGames = doLaunchGame(game, options);
+			finishLaunchTransition(game, reloadGames, LaunchReturnStyle::Instant, origCamera, center, zoom);
 		});
 	}
 

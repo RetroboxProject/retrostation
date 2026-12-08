@@ -121,6 +121,9 @@ private:
 
 	void playViewTransition(bool forceImmediate);
 	bool doLaunchGame(FileData* game, LaunchGameOptions options);
+	enum class LaunchReturnStyle { Popup, Fade, Slide, Instant };
+	void finishLaunchTransition(FileData* game, bool reloadGames, LaunchReturnStyle style,
+		const Transform4x4f& originalCamera, const Vector3f& center, float zoom);
 	bool checkLaunchOptions(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
 	bool hasMissingBios(FileData* game);
 	void promptMissingBios(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
