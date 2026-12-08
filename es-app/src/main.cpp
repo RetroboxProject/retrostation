@@ -37,6 +37,7 @@
 #include <SystemConf.h>
 #include "ApiSystem.h"
 #include "AudioManager.h"
+#include "WindowFocus.h"
 #include "NetworkThread.h"
 #include "scrapers/ThreadedScraper.h"
 #include "ThreadedHasher.h"
@@ -928,6 +929,9 @@ int main(int argc, char* argv[])
 
 				TRYCATCH("InputManager::parseEvent", InputManager::getInstance()->parseEvent(event, &window));
 
+				// the window stops playing and drawing while it is not focused
+				WindowFocus::handleEvent(event);
+
 				if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_RESIZED && Settings::getInstance()->getBool("Windowed"))
 				{
 					if (Renderer::onScreenSizeChanged(event.window.data1, event.window.data2))
@@ -991,7 +995,23 @@ int main(int argc, char* argv[])
 			deltaTime = 1000;
 
 		TRYCATCH("Window.update" ,window.update(deltaTime))	
-		TRYCATCH("Window.render", window.render())
+		if (WindowFocus::hasFocus())
+		{
+			if (AudioManager::isInitialized())
+				AudioManager::getInstance()->setSuspended(false);
+
+			TRYCATCH("Window.render", window.render())
+		}
+		else
+		{
+			// nothing is drawn nor played while the window is not focused, and there is
+			// no point in spinning fast either
+			if (AudioManager::isInitialized())
+				AudioManager::getInstance()->setSuspended(true);
+
+			WindowFocus::drawBlank(false);
+			SDL_Delay(30);
+		}
 
 		int fpsLimit = Settings::FpsLimit();
 		if (fpsLimit > 0)

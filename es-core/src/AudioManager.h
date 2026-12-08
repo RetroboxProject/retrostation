@@ -83,6 +83,40 @@ public:
 	void changeSource();
 
 	void togglePause();
+
+	// Silences what ES plays while its window is not focused. The music is paused rather
+	// than stopped, so it goes on where it was. A stream kept on purpose through the games
+	// (see prepareGameLaunch) is left alone.
+	void setSuspended(bool suspended)
+	{
+		if (!suspended && !mSuspended)
+			return; // nothing to undo
+
+		std::unique_lock<std::recursive_mutex> lock(mSongLock);
+
+		if (suspended)
+		{
+			if (mStreaming && mKeepStreaming)
+				return;
+
+			if (isSongPlaying() && !getMusicInfo().paused)
+			{
+				togglePause();
+				mPausedByFocus = true;
+			}
+
+			mSuspended = true;
+		}
+		else
+		{
+			if (mPausedByFocus && getMusicInfo().paused)
+				togglePause();
+
+			mPausedByFocus = false;
+			mSuspended = false;
+		}
+	}
+
 	void nextSong();
 	void previousSong();
 
@@ -135,6 +169,8 @@ private:
 	MusicService* mStreamService;
 	std::string mCurrentSongImage;
 	std::string mStreamError;
+	bool mSuspended = false;		// the window is not focused: nothing plays
+	bool mPausedByFocus = false;	// the music was paused because of that, and only then it is resumed
 };
 
 #endif // ES_CORE_AUDIO_MANAGER_H

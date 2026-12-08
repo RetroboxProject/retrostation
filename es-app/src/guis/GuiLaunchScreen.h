@@ -1,0 +1,96 @@
+#pragma once
+#ifndef ES_APP_GUIS_GUI_LAUNCH_SCREEN_H
+#define ES_APP_GUIS_GUI_LAUNCH_SCREEN_H
+
+#include "components/NinePatchComponent.h"
+#include "components/TextComponent.h"
+#include "renderers/Renderer.h"
+#include "utils/StringUtil.h"
+#include "FileData.h"
+#include "GuiComponent.h"
+#include "LocaleES.h"
+#include "SystemData.h"
+#include "ThemeData.h"
+#include "WindowFocus.h"
+#include <algorithm>
+#include <memory>
+
+// The popup shown while a game starts, after ES-DE's launch screen: the name of the game
+// and of its system, centered over the (dimmed) game list. There is no zoom into the game
+// art and no fade to black: the popup stays until the emulator takes the focus, and it is
+// closed right then (see WindowFocus).
+class GuiLaunchScreen : public GuiComponent
+{
+public:
+	GuiLaunchScreen(Window* window, FileData* game) : GuiComponent(window), mBackground(window, ":/frame.png")
+	{
+		auto theme = ThemeData::getMenuTheme();
+
+		mBackground.setImagePath(theme->Background.path);
+		mBackground.setEdgeColor(theme->Background.color);
+		mBackground.setCenterColor(theme->Background.centerColor);
+		mBackground.setCornerSize(theme->Background.cornerSize);
+		mBackground.setPostProcessShader(theme->Background.menuShader);
+
+		const std::string name = Utils::String::toUpper(game->getName());
+		const std::string systemName = Utils::String::toUpper(game->getSourceFileData()->getSystem()->getFullName());
+
+		mTitle = std::make_shared<TextComponent>(window, _("LAUNCHING GAME"), Font::get(FONT_SIZE_SMALL), theme->Text.color, ALIGN_CENTER);
+		mName = std::make_shared<TextComponent>(window, name, Font::get(FONT_SIZE_LARGE), theme->Text.color, ALIGN_CENTER);
+		mSystem = std::make_shared<TextComponent>(window, systemName, theme->Text.font, theme->Text.color, ALIGN_CENTER);
+
+		const float screenWidth = (float)Renderer::getScreenWidth();
+		const float screenHeight = (float)Renderer::getScreenHeight();
+		const float width = screenWidth * (Renderer::isVerticalScreen() ? 0.80f : 0.55f);
+		const float padding = std::min(screenWidth, screenHeight) * 0.04f;
+
+		// the rows are stacked, and each one wraps when its text is wider than the popup
+		float y = padding;
+		auto addRow = [&](const std::shared_ptr<TextComponent>& text, float gap)
+		{
+			text->setSize(width - 2 * padding, 0);
+			text->setPosition(padding, y);
+			y += text->getSize().y() + gap;
+		};
+
+		addRow(mTitle, padding * 0.5f);
+		addRow(mName, padding * 0.25f);
+		addRow(mSystem, padding);
+
+		setSize(width, y);
+		setPosition((screenWidth - width) / 2.0f, (screenHeight - y) / 2.0f);
+
+		addChild(&mBackground);
+		addChild(mTitle.get());
+		addChild(mName.get());
+		addChild(mSystem.get());
+
+		// WindowFocus closes the popup by itself as soon as the window loses the focus
+		WindowFocus::setLaunchScreen([this] { delete this; });
+	}
+
+	~GuiLaunchScreen() override
+	{
+		WindowFocus::setLaunchScreen(nullptr);
+	}
+
+	// Closes the popup, if it is up
+	static void close()
+	{
+		WindowFocus::closeLaunchScreen();
+	}
+
+	void onSizeChanged() override
+	{
+		GuiComponent::onSizeChanged();
+		mBackground.fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
+	}
+
+private:
+	NinePatchComponent mBackground;
+	std::shared_ptr<TextComponent> mTitle;
+	std::shared_ptr<TextComponent> mName;
+	std::shared_ptr<TextComponent> mSystem;
+};
+
+#endif // ES_APP_GUIS_GUI_LAUNCH_SCREEN_H

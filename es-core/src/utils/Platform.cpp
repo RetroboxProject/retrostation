@@ -27,6 +27,8 @@
 #include "Paths.h"
 #include <fstream>
 #include <string>
+#include <errno.h>
+#include "WindowFocus.h"
 #include "renderers/Renderer.h"
 
 // #define DEVTEST
@@ -63,7 +65,8 @@ namespace Utils
 			if (command.empty())
 				return 1;
 
-			if (window != nullptr)
+			// the launch popup stays up instead of the splash screen
+			if (window != nullptr && !WindowFocus::isLaunchScreenShown())
 				window->renderSplashScreen();
 
 			std::string cmd_utf8 = command;
@@ -165,7 +168,39 @@ namespace Utils
 			  cmdOutput = "((((" + cmd_utf8 + " 2> /dev/null ; echo $? >&3) | head -300 > /dev/null) 3>&1) | (read xs; exit $xs))";
 
 			if (waitForExit) {
-			  int n = system(cmdOutput.c_str());
+			  // system() would block the UI thread until the game ends, and with it the
+			  // window events: no popup to close, no mute, no black screen. Run the shell
+			  // here instead and wait in small steps, letting the window handle its events
+			  // in between. Without a window there is nothing to handle: just wait.
+			  int n = 0;
+			  pid_t child = fork();
+			  if (child < 0)
+			    return 1;
+
+			  if (child == 0)
+			  {
+			    execl("/bin/sh", "sh", "-c", cmdOutput.c_str(), (char *) NULL);
+			    _exit(127); // execl failed
+			  }
+
+			  for (;;)
+			  {
+			    pid_t done = waitpid(child, &n, window != nullptr ? WNOHANG : 0);
+			    if (done == child)
+			      break;
+
+			    if (done == 0)
+			    {
+			      WindowFocus::pumpWhileGameRuns();
+			      usleep(20000);
+			    }
+			    else if (errno != EINTR)
+			    {
+			      n = 0; // somebody else reaped it
+			      break;
+			    }
+			  }
+
 			  return WEXITSTATUS(n);
 			}
 

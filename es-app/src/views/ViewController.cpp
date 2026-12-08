@@ -38,6 +38,7 @@
 #include "VolumeControl.h"
 #include "guis/GuiNetPlay.h"
 #include "Gamelist.h"
+#include "guis/GuiLaunchScreen.h"
 #include "RetroboxMenuTheme.h"
 
 ViewController* ViewController::sInstance = nullptr;
@@ -658,6 +659,47 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 
 	stopAnimation(1); // make sure the fade in isn't still playing
 	mWindow->stopNotificationPopups(); // make sure we disable any existing info popup
+
+	// ES-DE style: a popup with the game and the system over the game list, instead of
+	// zooming into the game art or fading out. The popup goes away as soon as the window
+	// loses the focus, that is, when the emulator shows up (see WindowFocus). Picking one
+	// of the old styles as the game transition explicitly keeps them working.
+	{
+		const std::string popupStyle = Settings::GameTransitionStyle();
+		if (popupStyle.empty() || popupStyle == "auto" || popupStyle == "popup")
+		{
+			mLockInput = true;
+			GuiComponent::isLaunchTransitionRunning = true;
+
+			mWindow->pushGui(new GuiLaunchScreen(mWindow, game));
+
+			// the launch blocks the UI thread until the game is over, so draw the popup first
+			mWindow->render();
+			Renderer::swapBuffers();
+
+			if (doLaunchGame(game, options))
+			{
+				GuiComponent::isLaunchTransitionRunning = false;
+				Window* w = mWindow;
+				mWindow->postToUiThread([w]() { reloadAllGames(w, false); });
+			}
+			else
+			{
+				GuiLaunchScreen::close();
+				GuiComponent::isLaunchTransitionRunning = false;
+				mLockInput = false;
+
+				if (mCurrentView)
+					mCurrentView->onShow();
+
+				this->onFileChanged(game, FILE_METADATA_CHANGED);
+			}
+
+			mWindow->normalizeNextUpdate();
+			return;
+		}
+	}
+
 	mLockInput = true;
 
 	GuiComponent::isLaunchTransitionRunning = true;
