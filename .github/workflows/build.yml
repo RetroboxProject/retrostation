@@ -1,0 +1,215 @@
+name: Build packages
+
+# Builds retrostation (.deb and .rpm, amd64 and arm64 each) on the two latest Ubuntu
+# LTS, the two latest stable Debian and the two latest Fedora, smoke-tests each
+# package in a clean container and publishes them.
+#
+# * a push to master publishes the continuous pre-release (tag "continuous", made
+#   again on each push): version <last release>.<UTC timestamp>, which installs
+#   over the last release and over the previous build (.github/scripts);
+# * this workflow run by hand with a version (e.g. v0.3 or v0.3.1) publishes a
+#   release of that tag (tick "prerelease" for a pre-release);
+# * run by hand with no version, it only builds and tests.
+#
+# The distributions are resolved on every run (scripts/resolve-matrix.py), so
+# the workflow never needs editing when a new one is released.
+#
+# ScreenScraper: when the repository secret SCREENSCRAPER_DEV_LOGIN
+# ("devid=<ID>&devpassword=<PASSWORD>") exists, every build compiles the
+# ScreenScraper scraper in (scripts/build.sh) and the smoke test requires it.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Tag to publish (e.g. v0.2.2). Empty = build only.'
+        required: false
+        type: string
+        default: ''
+      prerelease:
+        description: 'Mark the release as pre-release'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # What to build: the distributions, the version and whether ScreenScraper is on.
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      version: ${{ steps.version.outputs.version }}
+      screenscraper: ${{ steps.screenscraper.outputs.screenscraper }}
+    steps:
+      - name: Check out (full history, for version detection)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Resolve distributions
+        id: matrix
+        run: scripts/resolve-matrix.py
+
+      # The version is passed to every builder: the one asked for by hand, else
+      # the continuous one (the last release's number plus the UTC timestamp).
+      - name: Choose the version
+        id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          if [[ -n "${REQUESTED}" ]]; then
+            if [[ ! "${REQUESTED}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+              echo "Invalid version: ${REQUESTED}" >&2
+              exit 1
+            fi
+            version="${REQUESTED#v}"
+          else
+            version="$(.github/scripts/continuous-version.sh)"
+          fi
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "version: ${version}"
+
+      # Only whether the login exists matters here, never its value.
+      - name: Check the ScreenScraper secret
+        id: screenscraper
+        env:
+          SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
+        run: |
+          screenscraper=0
+          if [[ -n "${SCREENSCRAPER_DEV_LOGIN:-}" ]]; then screenscraper=1; fi
+          echo "screenscraper=${screenscraper}" >> "${GITHUB_OUTPUT}"
+          echo "ScreenScraper support: ${screenscraper}"
+
+  build:
+    needs: resolve
+    name: build (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
+    steps:
+      - name: Bootstrap (git)
+        run: |
+          if command -v apt-get >/dev/null 2>&1; then
+            apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git ca-certificates
+          else
+            dnf install -y git
+          fi
+
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Install build dependencies
+        run: scripts/install-build-deps.sh
+
+      # The secret is masked as a whole by GitHub; mask its two values too, in
+      # case a compiler error prints the command line with the login in it.
+      - name: Mask the ScreenScraper login
+        env:
+          SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
+        run: |
+          [[ -n "${SCREENSCRAPER_DEV_LOGIN}" ]] || exit 0
+          IFS='&' read -ra parts <<<"${SCREENSCRAPER_DEV_LOGIN}"
+          for part in "${parts[@]}"; do
+            echo "::add-mask::${part#*=}"
+          done
+
+      - name: Build
+        env:
+          SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
+        run: scripts/build.sh
+
+      - name: Package
+        env:
+          PKG_VERSION: ${{ needs.resolve.outputs.version }}
+          KIND: ${{ matrix.kind }}
+        run: scripts/build-"${KIND}".sh . dist
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: pkg-${{ matrix.name }}
+          path: |
+            dist/*.deb
+            dist/*.rpm
+          if-no-files-found: error
+
+  # Install each package in a clean container, which proves that its
+  # dependencies resolve from the distro repositories alone.
+  test:
+    needs: [resolve, build]
+    name: test (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
+    steps:
+      - name: Check out (for the test script only)
+        uses: actions/checkout@v7
+
+      - name: Download the package
+        uses: actions/download-artifact@v8
+        with:
+          name: pkg-${{ matrix.name }}
+          path: pkg
+
+      - name: Install and check
+        env:
+          GLOB: ${{ matrix.glob }}
+          EXPECT_SCREENSCRAPER: ${{ needs.resolve.outputs.screenscraper }}
+        run: |
+          file="$(find pkg -name "${GLOB}" | head -n1)"
+          bash tests/smoke.sh "${file}"
+
+  # The continuous pre-release of a push, or the release asked for by hand.
+  publish:
+    if: github.event_name == 'push' || inputs.version != ''
+    needs: [resolve, build, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - name: Check out (for the publishing script only)
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Download the packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: pkg-*
+          path: dist
+          merge-multiple: true
+
+      - name: Publish the continuous pre-release
+        if: inputs.version == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: .github/scripts/publish-release.sh continuous dist "${VERSION}"
+
+      - name: Publish the GitHub Release
+        if: inputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+          PRERELEASE: ${{ inputs.prerelease && '--prerelease' || '' }}
+        run: .github/scripts/publish-release.sh tag "${TAG}" dist ${PRERELEASE}

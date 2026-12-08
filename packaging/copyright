@@ -1,0 +1,20 @@
+Retrostation, the EmulationStation frontend of Retrobox
+https://github.com/RetroboxProject/retrostation
+
+Retrostation is a fork of batocera-emulationstation, itself a fork of
+EmulationStation by Alec Lofquist. It is distributed under the MIT licence
+(licenses/batocera-emulationstation.LICENSE.md); the Retrobox changes are
+under the same terms.
+
+The tree bundles third-party code and fonts under their own licences. Their
+notices are in /usr/share/doc/retrostation/licenses/:
+
+  id3v2lib   BSD-2-Clause      id3v2lib.LICENSE
+  nanosvg    Zlib              nanosvg.NOTICE
+  rcheevos   MIT               rcheevos.LICENSE
+  Open Sans  Apache-2.0        opensans_license.txt
+  Ubuntu     Ubuntu-font-1.0   ubuntu_licence.txt
+
+httplib and miniz-cpp (MIT), miniz (Unlicense), md5 (RSA-MD), gettext.h
+(LGPL-2.1-or-later) and the remaining small sources and fonts (SIL OFL-1.1,
+Apache-2.0) keep the licence stated in their own headers or font files.
