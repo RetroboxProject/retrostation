@@ -23,7 +23,14 @@ class GuiLaunchScreen : public GuiComponent
 {
 public:
 	// animate: opens exactly like the Start menu (see GuiMenu): it fades and scales in while moving to its place
-	GuiLaunchScreen(Window* window, FileData* game, bool animate = false) : GuiComponent(window), mBackground(window, ":/frame.png")
+	GuiLaunchScreen(Window* window, FileData* game, bool animate = false)
+		: GuiLaunchScreen(window, _("LAUNCHING GAME"), game->getName(), game->getSourceFileData()->getSystem()->getFullName(), animate)
+	{
+	}
+
+	// The same popup with another title and texts, as for a game that is being closed
+	GuiLaunchScreen(Window* window, const std::string& title, const std::string& gameName, const std::string& systemFullName, bool animate = false)
+		: GuiComponent(window), mBackground(window, ":/frame.png")
 	{
 		auto theme = ThemeData::getMenuTheme();
 
@@ -33,10 +40,10 @@ public:
 		mBackground.setCornerSize(theme->Background.cornerSize);
 		mBackground.setPostProcessShader(theme->Background.menuShader);
 
-		const std::string name = Utils::String::toUpper(game->getName());
-		const std::string systemName = Utils::String::toUpper(game->getSourceFileData()->getSystem()->getFullName());
+		const std::string name = Utils::String::toUpper(gameName);
+		const std::string systemName = Utils::String::toUpper(systemFullName);
 
-		mTitle = std::make_shared<TextComponent>(window, _("LAUNCHING GAME"), Font::get(FONT_SIZE_SMALL), theme->Text.color, ALIGN_CENTER);
+		mTitle = std::make_shared<TextComponent>(window, Utils::String::toUpper(title), Font::get(FONT_SIZE_SMALL), theme->Text.color, ALIGN_CENTER);
 		mName = std::make_shared<TextComponent>(window, name, Font::get(FONT_SIZE_LARGE), theme->Text.color, ALIGN_CENTER);
 		mSystem = std::make_shared<TextComponent>(window, systemName, theme->Text.font, theme->Text.color, ALIGN_CENTER);
 

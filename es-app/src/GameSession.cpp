@@ -8,6 +8,8 @@
 #include "SystemData.h"
 #include "Window.h"
 #include "WindowFocus.h"
+#include "guis/GuiLaunchScreen.h"
+#include "LocaleES.h"
 #include "utils/FileSystemUtil.h"
 
 #include <SDL.h>
@@ -73,6 +75,9 @@ namespace
 	};
 
 	PendingReload sPending;
+
+	// the popup of a game that is closing goes by itself after this long, whatever happens
+	const int END_POPUP_TIMEOUT_MS = 15000;
 
 	// Where Retrobox's other programs look for what ES publishes (the same directory as session.json)
 	std::string runtimeDir()
@@ -212,6 +217,8 @@ namespace
 		std::function<void()> failed = std::move(sCurrent->failed);
 		sCurrent->ending = false;
 		sCurrent->then = nullptr;
+
+		GuiLaunchScreen::close();
 
 		if (failed)
 			failed();
@@ -481,6 +488,17 @@ bool GameSession::quitThen(std::function<void()> then, std::function<void()> fai
 		return true; // the game is already on its way out
 
 	sCurrent->ending = true;
+
+	// the popup of a launch, saying the game is closing: it goes when the game is over
+	// (see ViewController::onGameSessionFinished), or when it did not quit
+	{
+		FileData* game = resolveGame(sCurrent->data.systemName, sCurrent->data.path);
+		const std::string systemName = game != nullptr ? game->getSourceFileData()->getSystem()->getFullName() : sCurrent->data.systemName;
+
+		auto* popup = new GuiLaunchScreen(sCurrent->data.window, _("CLOSING GAME"), runningGameName(), systemName, true);
+		popup->setAutoClose(END_POPUP_TIMEOUT_MS);
+		sCurrent->data.window->pushGui(popup);
+	}
 
 	// emuKill waits for the game to be gone: not on the UI thread. The end itself is
 	// seen by the thread that waits for the process; this one only reports a game that stays.
