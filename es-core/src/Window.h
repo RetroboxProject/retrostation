@@ -159,6 +159,7 @@ private:
 	ScreenSaver*	mScreenSaver;	
 	bool			mRenderScreenSaver;
 	float			mFadeFromBlack;
+	bool			mHadFocus = true; // to notice the focus coming back
 
 	std::vector<GuiComponent*> mScreenExtras;
 	std::vector<GuiComponent*> mGuiStack;

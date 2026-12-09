@@ -174,7 +174,6 @@ namespace
 		if (focused)
 		{
 			window->reactivateGui();
-			window->fadeFromBlack();
 		}
 		else
 			window->suspendGui();
@@ -219,9 +218,6 @@ namespace
 
 		// from here on the lists can be rebuilt again
 		sCurrent.reset();
-
-		// ES is back: it shows up from black (the fade waits until the window is in front)
-		session->data.window->fadeFromBlack();
 
 		ViewController::get()->onGameSessionFinished(game);
 

@@ -553,6 +553,13 @@ void Window::update(int deltaTime)
 	if (mScreenSaver)
 		mScreenSaver->update(deltaTime);
 
+	// whatever took the screen away (a game, in Home mode), ES shows up from black
+	// when it is back, and only then: it is the one place that sees every way back
+	const bool hasFocus = WindowFocus::hasFocus();
+	if (hasFocus && !mHadFocus)
+		fadeFromBlack();
+	mHadFocus = hasFocus;
+
 	// it only runs while the window is shown: nothing is seen of it otherwise
 	if (mFadeFromBlack > 0.0f && WindowFocus::hasFocus())
 		mFadeFromBlack = std::max(0.0f, mFadeFromBlack - (float)deltaTime / FADE_FROM_BLACK_TIME);

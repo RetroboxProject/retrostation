@@ -34,8 +34,10 @@ std::shared_ptr<Sound> Sound::getFromTheme(const std::shared_ptr<ThemeData>& the
 	const ThemeData::ThemeElement* elem = theme->getElement(view, element, "sound");
 	if (!elem || !elem->has("path"))
 	{
-		LOG(LogInfo) << "   (missing)";
-		return get("");
+		// the theme has none: the default one of the frontend, if there is a file for it
+		// (resources/sounds/<element>.wav), else silence
+		LOG(LogInfo) << "   (missing: default)";
+		return get(":/sounds/" + element + ".wav");
 	}
 
 	return get(elem->get<std::string>("path"));

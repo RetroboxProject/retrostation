@@ -92,6 +92,9 @@ public:
 		if (!suspended && !mSuspended)
 			return; // nothing to undo
 
+		if (suspended && mSuspended && mPausedByFocus)
+			return; // already silent: this is asked on every frame while a game is open
+
 		std::unique_lock<std::recursive_mutex> lock(mSongLock);
 
 		if (suspended)

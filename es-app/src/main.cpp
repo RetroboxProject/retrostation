@@ -1015,8 +1015,10 @@ int main(int argc, char* argv[])
 		TRYCATCH("Window.update" ,window.update(deltaTime))	
 		if (WindowFocus::hasFocus())
 		{
+			// the music stays off while a game is open, even with ES in front; the
+			// sounds of the navigation are not music and go on
 			if (AudioManager::isInitialized())
-				AudioManager::getInstance()->setSuspended(false);
+				AudioManager::getInstance()->setSuspended(GameSession::isActive());
 
 			TRYCATCH("Window.render", window.render())
 		}
