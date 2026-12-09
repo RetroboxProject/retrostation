@@ -422,9 +422,17 @@ void GameSession::resume()
 
 	last = now;
 
-	const std::string command = Settings::getInstance()->getString("HomeResumeCommand");
+	std::string command = Settings::getInstance()->getString("HomeResumeCommand");
 	if (command.empty())
 		return;
+
+	// a bare command name is one of Retrobox's scripts, which are not in ES' PATH
+	if (command.find_first_of("/ ") == std::string::npos)
+	{
+		const std::string script = retroboxScript(command);
+		if (Utils::FileSystem::exists(script))
+			command = "\"" + script + "\"";
+	}
 
 	LOG(LogInfo) << "Bringing the running game back: " << command;
 
