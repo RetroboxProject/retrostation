@@ -517,8 +517,9 @@ void launchStartupGame()
 
 // Retrobox: while a controller's hotkey is held, its other buttons and its
 // d-pad belong to the hotkey's shortcuts (retrobox-inputd opens the overlay on
-// Hotkey+B), not to the menus: their presses are dropped, as RetroArch does
-// while its hotkey is held, so Hotkey+B does not launch the selected game.
+// Hotkey+A, and the Home mode's Hotkey+B, which takes the running game back),
+// not to the menus: their presses are dropped, as RetroArch does while its
+// hotkey is held, so Hotkey+B does not launch the selected game.
 // Releases always go through, so nothing stays held here. A hotkey held for
 // longer than HOTKEY_SHORTCUT_MS no longer counts: its release may never come
 // (the overlay grabs the controllers while it is open).

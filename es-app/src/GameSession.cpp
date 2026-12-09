@@ -386,7 +386,8 @@ bool GameSession::isResumeChord(const SDL_Event& event)
 
 	// The button is let go: the chord is complete if the hotkey is still held. Acting on
 	// the release, not the press, keeps the game from seeing the press go by as it gets
-	// the focus back (Hotkey+B is RetroArch's menu).
+	// the focus back: with the hotkey still held in the game it would take that press for a
+	// shortcut of its own (Hotkey+B is the one that comes back here), and the two would trade places.
 	const bool complete = chord.armed && chord.hotkey;
 	chord.armed = false;
 
