@@ -17,6 +17,7 @@
 #include <atomic>
 #include <cerrno>
 #include <cstdio>
+#include <chrono>
 #include <cstdlib>
 #include <fstream>
 #include <map>
@@ -40,6 +41,7 @@ namespace
 	{
 		std::mutex mutex;
 		bool cancelled = false;
+		std::atomic<bool> exited{false}; // the process is gone (the UI thread has not seen it yet)
 	};
 
 	struct Session
@@ -49,6 +51,11 @@ namespace
 		pid_t pid = -1;
 		std::shared_ptr<Watch> watch;
 		bool finished = false;
+
+		// the game is being asked to quit for what comes next (see GameSession::quitThen)
+		bool ending = false;
+		std::function<void()> then;
+		std::function<void()> failed;
 	};
 
 	// UI thread only
@@ -143,6 +150,9 @@ namespace
 		std::shared_ptr<Session> session = sCurrent;
 		session->finished = true;
 
+		// what was waiting for the game to quit runs once everything else is settled
+		std::function<void()> then = std::move(session->then);
+
 		WindowFocus::setFocusListener(nullptr);
 
 		LaunchGameOptions options = session->data.options;
@@ -179,6 +189,25 @@ namespace
 			sPending = PendingReload();
 			ViewController::reloadAllGames(reload.window, reload.deleteCurrentGui, reload.doCallExternalTriggers, reload.updateGameLists);
 		}
+
+		if (then)
+			then();
+	}
+
+	// On the UI thread: the game was asked to quit and it did not
+	void onEndFailed(unsigned int id)
+	{
+		if (!sCurrent || sCurrent->id != id || sCurrent->finished || !sCurrent->ending)
+			return;
+
+		LOG(LogWarning) << "The game did not quit when asked to";
+
+		std::function<void()> failed = std::move(sCurrent->failed);
+		sCurrent->ending = false;
+		sCurrent->then = nullptr;
+
+		if (failed)
+			failed();
 	}
 }
 
@@ -244,6 +273,8 @@ bool GameSession::start(Data&& data, const Utils::Platform::ProcessStartInfo& pr
 			else if (WIFSIGNALED(status))
 				exitCode = 128 + WTERMSIG(status);
 		}
+
+		watch->exited = true;
 
 		std::lock_guard<std::mutex> lock(watch->mutex);
 		if (watch->cancelled)
@@ -392,10 +423,71 @@ void GameSession::resume()
 	info.run();
 }
 
+FileData* GameSession::findGame(const std::string& systemName, const std::string& path)
+{
+	return resolveGame(systemName, path);
+}
+
+std::string GameSession::runningGameName()
+{
+	if (!sCurrent)
+		return "";
+
+	FileData* game = resolveGame(sCurrent->data.systemName, sCurrent->data.path);
+	if (game != nullptr)
+		return game->getName();
+
+	return Utils::FileSystem::getFileName(sCurrent->data.path);
+}
+
+bool GameSession::isEnding()
+{
+	return sCurrent && !sCurrent->finished && sCurrent->ending;
+}
+
+bool GameSession::quitThen(std::function<void()> then, std::function<void()> failed)
+{
+	if (!sCurrent || sCurrent->finished)
+		return false;
+
+	sCurrent->then = std::move(then);
+	sCurrent->failed = std::move(failed);
+
+	if (sCurrent->ending)
+		return true; // the game is already on its way out
+
+	sCurrent->ending = true;
+
+	// emuKill waits for the game to be gone: not on the UI thread. The end itself is
+	// seen by the thread that waits for the process; this one only reports a game that stays.
+	std::thread([watch = sCurrent->watch, id = sCurrent->id, window = sCurrent->data.window]
+	{
+		ApiSystem::getInstance()->emuKill();
+
+		for (int i = 0; i < 100 && !watch->exited; i++)
+			std::this_thread::sleep_for(std::chrono::milliseconds(50));
+
+		if (watch->exited)
+			return;
+
+		std::lock_guard<std::mutex> lock(watch->mutex);
+		if (watch->cancelled)
+			return;
+
+		window->postToUiThread([id] { onEndFailed(id); });
+	}).detach();
+
+	return true;
+}
+
 void GameSession::shutdown(Window* window)
 {
 	if (!sCurrent)
 		return;
+
+	// nothing new starts while ES closes
+	sCurrent->then = nullptr;
+	sCurrent->failed = nullptr;
 
 	LOG(LogInfo) << "ES is closing with a game running: asking it to quit";
 	ApiSystem::getInstance()->emuKill();
@@ -431,6 +523,10 @@ bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }
 bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
 bool GameSession::isResumeChord(const SDL_Event&) { return false; }
 void GameSession::resume() {}
+FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
+std::string GameSession::runningGameName() { return ""; }
+bool GameSession::isEnding() { return false; }
+bool GameSession::quitThen(std::function<void()>, std::function<void()>) { return false; }
 void GameSession::shutdown(Window*) {}
 
 #endif

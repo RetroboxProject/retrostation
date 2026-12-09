@@ -1,4 +1,5 @@
 #include "SystemScreenSaver.h"
+#include "GameSession.h"
 
 #ifdef _RPI_
 #include "components/VideoPlayerComponent.h"
@@ -554,7 +555,8 @@ void SystemScreenSaver::launchGame()
 		if (view != nullptr)
 			view->setCursor(mCurrentGame);
 
-		if (Settings::getInstance()->getBool("ScreenSaverControls") && !mCurrentGame->isRemote())
+		// with a game running (Home mode) the launch would be refused: show the game in its list instead
+		if (Settings::getInstance()->getBool("ScreenSaverControls") && !mCurrentGame->isRemote() && !GameSession::isActive())
 			mCurrentGame->launchGame(mWindow);
 		else
 			ViewController::get()->goToGameList(mCurrentGame->getSystem());

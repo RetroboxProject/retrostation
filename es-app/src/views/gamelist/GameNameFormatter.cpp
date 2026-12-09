@@ -10,9 +10,11 @@
 #include "SaveStateRepository.h"
 #include "CollectionSystemManager.h"
 #include "FileTag.h"
+#include "GameSession.h"
 
 #define FOLDERICON	 _U("\uF07C ")
 #define FAVORITEICON _U("\uF006 ")
+#define PLAYICON	 _U("\uF04B") // the game that runs (Home mode)
 
 #define CHEEVOSICON _U("\uF091")
 #define SAVESTATE	_U("\uF0C7")
@@ -201,6 +203,9 @@ std::string GameNameFormatter::getDisplayName(FileData* fd, bool showFolderIcon,
 
 	std::vector<std::string> before;
 	std::vector<std::string> after;
+
+	if (tagIcons && fd->getType() == GAME && GameSession::isRunningGame(fd))
+		before.push_back(PLAYICON);
 
 	if (tagIcons && (mShowTags == 0 || mShowTags == 1))
 	{

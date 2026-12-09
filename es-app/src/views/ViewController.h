@@ -123,6 +123,9 @@ private:
 	static ViewController* sInstance;
 
 	void playViewTransition(bool forceImmediate);
+
+	// Home mode: another game is asked for while one runs (see GameSession::quitThen)
+	void askToReplaceRunningGame(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions);
 	bool doLaunchGame(FileData* game, LaunchGameOptions options);
 	enum class LaunchReturnStyle { Popup, Fade, Slide, Instant };
 	void finishLaunchTransition(FileData* game, bool reloadGames, LaunchReturnStyle style,

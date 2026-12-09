@@ -7,6 +7,7 @@
 
 #include <SDL_events.h>
 #include <ctime>
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -65,6 +66,21 @@ public:
 
 	// Brings the game back to the front, with the command of the setting HomeResumeCommand
 	static void resume();
+
+	// The game of the active session in the lists as they are now (null if it is gone)
+	static FileData* findGame(const std::string& systemName, const std::string& path);
+
+	// Its name for messages; empty without a session
+	static std::string runningGameName();
+
+	// The game is being asked to quit (see quitThen)
+	static bool isEnding();
+
+	// Asks the running game to quit, without blocking the UI thread, and calls `then` on it
+	// once the game is over and its end has been handled (lists rebuilt included). If the
+	// game does not quit, `then` is dropped and `failed` is called instead. While it is
+	// ending, another call only replaces what comes next. False without a session.
+	static bool quitThen(std::function<void()> then, std::function<void()> failed);
 
 	// ES is closing: ends the game, waits a little for the session to finish and, if it
 	// does not, leaves it alone (nothing will touch the window afterwards)

@@ -482,6 +482,59 @@ bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 
 static const int RETURN_HOLD = 250;
 
+// Home mode, a game is running and another one is asked for: quit the first (without blocking
+// ES) and start the second when it is over. The new game is kept by its system and path: the
+// lists are rebuilt when the first one ends.
+void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions)
+{
+	FileData* source = game->getSourceFileData();
+	const std::string systemName = source->getSystemName();
+	const std::string path = source->getPath();
+	const std::string newName = source->getName();
+
+	// the state the new game starts from is not the lists' to lend once they are rebuilt
+	std::shared_ptr<SaveState> state;
+	if (options.saveStateInfo != nullptr)
+		state = std::make_shared<SaveState>(*options.saveStateInfo);
+
+	options.saveStateInfo = nullptr;
+
+	const std::string text = _("A GAME IS ALREADY RUNNING") + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
+		_("QUIT IT AND START THE NEW ONE?") + "\r\n" + newName;
+
+	mWindow->pushGui(new GuiMsgBox(mWindow, text,
+		_("YES"), [this, systemName, path, options, state, center, targetSize, allowCheckLaunchOptions]() mutable
+		{
+			Window* window = mWindow;
+
+			auto next = [systemName, path, options, state, center, targetSize, allowCheckLaunchOptions]() mutable
+			{
+				ViewController* controller = ViewController::get();
+				if (controller == nullptr)
+					return;
+
+				FileData* found = GameSession::findGame(systemName, path);
+				if (found == nullptr)
+				{
+					controller->mWindow->pushGui(new GuiMsgBox(controller->mWindow, _("THE GAME IS NOT AVAILABLE"), _("OK"), nullptr, ICON_ERROR));
+					return;
+				}
+
+				options.saveStateInfo = state.get();
+				controller->launch(found, options, center, targetSize, allowCheckLaunchOptions);
+			};
+
+			auto failed = [window]
+			{
+				window->pushGui(new GuiMsgBox(window, _("THE RUNNING GAME DID NOT QUIT"), _("OK"), nullptr, ICON_ERROR));
+			};
+
+			if (!GameSession::quitThen(next, failed))
+				next(); // it ended while the question was open
+		},
+		_("NO"), nullptr));
+}
+
 // In Home mode, how long the launch popup stays if the game's window does not take the focus
 static const int LAUNCH_POPUP_TIMEOUT = 10000;
 
@@ -594,6 +647,19 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 {
 	// Check before downloads, save synchronization, or transition animations.
 	// The active session must finish before another launch starts.
+	if (game != nullptr && GameSession::isActive())
+	{
+		// the game that runs: the way to it is the resume, not a second launch
+		if (GameSession::isRunningGame(game))
+		{
+			GameSession::resume();
+			return;
+		}
+
+		askToReplaceRunningGame(game, options, center, targetSize, allowCheckLaunchOptions);
+		return;
+	}
+
 	if (FileData::GetRunningGame() != nullptr)
 	{
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("A GAME IS ALREADY RUNNING"), _("OK"), nullptr));
@@ -765,6 +831,9 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 				// the launch is handled by onGameSessionFinished.
 				if (reloadGames)
 					GameSession::deferReload(mWindow, false, false, false);
+
+				// the lists show which game runs
+				onFileChanged(game, FILE_SORTED);
 
 				GuiComponent::isLaunchTransitionRunning = false;
 				mLockInput = false;
