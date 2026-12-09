@@ -469,34 +469,24 @@ void MetaDataList::resetChangedFlag()
 	mWasChanged = false;
 }
 
-void MetaDataList::importScrappedMetadata(const MetaDataList& source, int type, bool mediaOnly)
+void MetaDataList::importScrappedMetadata(const MetaDataList& source, const std::set<MetaDataId>& ids)
 {
-	bool scapeNames = Settings::getInstance()->getBool("ScrapeNames");
-	bool scrapeDescription = Settings::getInstance()->getBool("ScrapeDescription");
+	const bool scrapeNames = Settings::getInstance()->getBool("ScrapeNames");
+	const bool scrapeDescription = Settings::getInstance()->getBool("ScrapeDescription");
 
 	for (auto mdd : getMDD())
 	{
-		if (mdd.isStatistic && mdd.id != MetaDataId::ScraperId)
+		// The id of the game in the scraper is bookkeeping of any scrape
+		const bool isScraperId = (mdd.id == MetaDataId::ScraperId);
+
+		if (mdd.isStatistic && !isScraperId)
 			continue;
 
-		// A media-only source (SteamGridDB alone) must not blank the fields it knows nothing about
-		if (mediaOnly && (mdd.type != MD_PATH || source.get(mdd.id).empty()))
+		if (!isScraperId && ids.count(mdd.id) == 0)
 			continue;
 
 		if (mdd.id == MetaDataId::KidGame || mdd.id == MetaDataId::Tags) // Not scrapped yet
 			continue;
-
-		if (mdd.id == MetaDataId::Name && !scapeNames)
-		{
-			if (!get(mdd.id).empty())
-				continue;
-		}
-
-		if (mdd.id == MetaDataId::Desc && !scrapeDescription)
-		{
-			if (!get(mdd.id).empty())
-				continue;
-		}
 
 		if (mdd.id == MetaDataId::Region || mdd.id == MetaDataId::Language) // Not scrapped
 			continue;
@@ -504,37 +494,14 @@ void MetaDataList::importScrappedMetadata(const MetaDataList& source, int type, 
 		if (mdd.id == MetaDataId::Favorite || mdd.id == MetaDataId::Hidden || mdd.id == MetaDataId::Emulator || mdd.id == MetaDataId::Core)
 			continue;
 
-		if (mdd.id == MetaDataId::Image && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::IMAGE) != MetaDataImportType::Types::IMAGE))
-			continue;		
-
-		if (mdd.id == MetaDataId::Thumbnail && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::THUMB) != MetaDataImportType::Types::THUMB))
+		if (mdd.id == MetaDataId::Name && !scrapeNames && !get(mdd.id).empty())
 			continue;
 
-		if (mdd.id == MetaDataId::Marquee && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::MARQUEE) != MetaDataImportType::Types::MARQUEE))
+		if (mdd.id == MetaDataId::Desc && !scrapeDescription && !get(mdd.id).empty())
 			continue;
 
-		if (mdd.id == MetaDataId::Video && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::VIDEO) != MetaDataImportType::Types::VIDEO))
-			continue;
-
-		if (mdd.id == MetaDataId::TitleShot && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::TITLESHOT) != MetaDataImportType::Types::TITLESHOT))
-			continue;
-
-		if (mdd.id == MetaDataId::FanArt && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::FANART) != MetaDataImportType::Types::FANART))
-			continue;
-
-		if (mdd.id == MetaDataId::BoxBack && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::BOXBACK) != MetaDataImportType::Types::BOXBACK))
-			continue;
-
-		if (mdd.id == MetaDataId::Map && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::MAP) != MetaDataImportType::Types::MAP))
-			continue;
-
-		if (mdd.id == MetaDataId::Manual && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::MANUAL) != MetaDataImportType::Types::MANUAL))
-			continue;
-
-		if (mdd.id == MetaDataId::Cartridge && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::CARTRIDGE) != MetaDataImportType::Types::CARTRIDGE))
-			continue;
-
-		if (mdd.id == MetaDataId::Icon && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::ICON) != MetaDataImportType::Types::ICON))
+		// A scraper that does not know a value must not blank the one the game has
+		if (source.get(mdd.id).empty())
 			continue;
 
 		if (mdd.id == MetaDataId::Rating && source.getFloat(mdd.id) < 0)
@@ -543,7 +510,7 @@ void MetaDataList::importScrappedMetadata(const MetaDataList& source, int type, 
 		set(mdd.id, source.get(mdd.id));
 	}
 
-	if (Utils::String::startsWith(source.getName(), "ZZZ(notgame)"))
+	if (ids.count(MetaDataId::Name) != 0 && Utils::String::startsWith(source.getName(), "ZZZ(notgame)"))
 		set(MetaDataId::Hidden, "true");
 }
 

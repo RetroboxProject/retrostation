@@ -2,20 +2,24 @@
 
 #include <thread>
 #include "Scraper.h"
-#include "ScrapeMode.h"
+#include "ScrapePlan.h"
 #include "components/AsyncNotificationComponent.h"
 
-// Scrapes one game at a time following a scrape mode: first the metadata scraper (if the mode has one),
-// then the image scraper (if it has one) and finally the download of all the media found.
+// Scrapes one game at a time following the scrape plan: each scraper of the plan runs in turn and
+// contributes the resources the plan takes from it; then all the media found are downloaded.
 class ScraperThread
 {
 public:
-	ScraperThread(int threadId, const ScrapeMode* mode);
+	explicit ScraperThread(int threadId);
 	void run(const ScraperSearchParams& params);
 	int updateState();
 
 	ScraperSearchParams& getSearchParams() { return mSearch; }
 	ScraperSearchResult& getResult() { return mResult; }
+
+	// True when at least one scraper identified the game
+	bool wasFound() const { return mFound; }
+	const std::vector<std::string>& getProviders() const { return mProviders; }
 
 	int getError() { return mErrorStatus; }
 	std::string getErrorString() { return mStatusString; }
@@ -23,9 +27,7 @@ public:
 	int mThreadId;
 
 private:
-	enum class Stage { Metadata, Images };
-
-	void startImageSearch();
+	void startNextSearch();
 	void startDownload();
 
 	void acceptResult(ScraperSearchResult& result)
@@ -42,9 +44,9 @@ private:
 		mStatusString = statusString;
 	}
 
-	
-	const ScrapeMode* mMode;
-	Stage mStage;
+	std::vector<std::string> mProviders; // scrapers of the plan that know the system of the game
+	size_t mNextProvider;
+	bool mFound;
 
 	int mStatus;
 	int mErrorStatus;
@@ -70,7 +72,7 @@ public:
 	static std::string formatGameName(FileData* game);
 
 private:
-	ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, const ScrapeMode* mode, int threadCount);
+	ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, int threadCount);
 	~ThreadedScraper();
 
 	void Process();
@@ -79,7 +81,6 @@ private:
 	Window* mWindow;
 	AsyncNotificationComponent* mWndNotification;
 	
-	const ScrapeMode* mMode;
 	std::string		mCurrentGame;
 
 	std::vector<std::string> mErrors;

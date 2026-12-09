@@ -34,12 +34,12 @@ struct ScraperSearchParams
 	bool overWriteMedias;
 	std::string nameOverride;
 
-	// Restricts a manual search to a single scraper (empty: every enabled scraper).
+	// The scraper a manual search is restricted to (see ScrapePlan)
 	std::string scraperFilter;
 
-	// Media that another scraper provides in the current scrape mode: they are dropped from
-	// the results of this search so that they are neither downloaded nor imported.
-	std::set<MetaDataId> skipMedia;
+	// What this search is meant to provide: the resources the scrape plan takes from this scraper.
+	// Whatever else the scraper offers is neither downloaded nor imported. Empty: no restriction.
+	std::set<MetaDataId> ownedIds;
 
 	// The user explicitly picked the media: replace the existing files regardless of the
 	// "overwrite medias" setting.
@@ -70,12 +70,9 @@ struct ScraperSearchResult
 	std::string		p2k;
 	std::string		scraper;
 
-	// True when the result only carries media (no text metadata): importing it must leave
-	// the name, description, etc. of the game untouched.
-	bool			mediaOnly = false;
-
-	// Media that the scrape mode accepts (MetaDataImportType), see MetaDataList::importScrappedMetadata
-	int				importTypes = MetaDataImportType::Types::ALL;
+	// The fields of the result that are imported into the game. Everything else the scraper
+	// returned is ignored, so that each resource comes only from the source the user chose.
+	std::set<MetaDataId> importIds;
 
 	std::map<MetaDataId, ScraperSearchItem> urls;
 
@@ -88,11 +85,11 @@ struct ScraperSearchResult
 		return false;
 	}
 
-	// Removes the given media (urls and already downloaded paths) from the result.
-	void dropMedia(const std::set<MetaDataId>& ids);
+	// Limits what is imported to the given resources: the media of the others will not be downloaded.
+	void restrictTo(const std::set<MetaDataId>& ids);
 
-	// Copies the given media (urls and already downloaded paths) from another result.
-	void importMedia(const ScraperSearchResult& other, const std::set<MetaDataId>& ids);
+	// Adds what another result imports (fields, media urls or already downloaded paths) to this one.
+	void merge(const ScraperSearchResult& other);
 
 	std::unique_ptr<MDResolveHandle> resolveMetaDataAssets(const ScraperSearchParams& search);
 };
@@ -276,15 +273,13 @@ public:
 
 	static std::vector<std::pair<std::string, Scraper*>> scrapers;
 	
-	// Without name: the scraper that provides the metadata of the current scrape mode (see ScrapeMode)
-	static Scraper* getScraper(const std::string name = "");
+	static Scraper* getScraper(const std::string name);
 	static std::string getScraperName(Scraper* scraper);
 	
 	static int getScraperIndex(const std::string& name);
 	static std::string getScraperNameFromIndex(int index);
 
 	static std::vector<std::string> getScraperList();
-	static bool isValidConfiguredScraper();
 
 	//About the same as "~/.emulationstation/downloaded_images/[system_name]/[game_name].[url's extension]".
 	//Will create the "downloaded_images" and "subdirectory" directories if they do not exist.
@@ -296,9 +291,6 @@ public:
 	// False for scrapers that only provide media (like SteamGridDB): they can't identify a game
 	// by themselves nor fill its text metadata, so they never take part in a plain game search.
 	virtual bool providesMetadata() { return true; }
-
-	// True when a media-only scraper can complement this scraper (see ScrapeMode).
-	virtual bool canCombineWithImageScraper() { return providesMetadata(); }
 
 	std::unique_ptr<ScraperSearchHandle> search(const ScraperSearchParams& params);
 

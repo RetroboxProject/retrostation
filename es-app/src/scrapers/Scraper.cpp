@@ -16,7 +16,6 @@
 #include "HfsDBScraper.h"
 #include "IGDBScraper.h"
 #include "SteamGridDBScraper.h"
-#include "ScrapeMode.h"
 #include "utils/Uri.h"
 
 #define OVERQUOTA_RETRY_DELAY 15000
@@ -39,7 +38,7 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
 	{ "IGDB", new IGDBScraper() },
 	{ "ArcadeDB", new ArcadeDBScraper() },
 
-	// Media-only scraper: always last, it only ever complements another scraper (see ScrapeMode)
+	// Media-only scraper: it cannot identify a game on its own
 	{ "SteamGridDB", new SteamGridDBScraper() }
 };
 
@@ -70,24 +69,12 @@ std::string Scraper::getScraperNameFromIndex(int index)
 }
 
 Scraper* Scraper::getScraper(const std::string name)
-{	
-	if (name.empty())
-	{
-		// The "Scraper" setting holds a scrape mode: the scraper of reference is the one that provides the metadata
-		const ScrapeMode* mode = ScrapeMode::current();
-		return mode == nullptr ? nullptr : mode->getMetadataScraper();
-	}
-
+{
 	for (auto scrap : Scraper::scrapers)
 		if (scrap.first == name)
 			return scrap.second;
 
 	return nullptr;
-}
-
-bool Scraper::isValidConfiguredScraper()
-{
-	return ScrapeMode::current() != nullptr;
 }
 
 bool Scraper::isMediaSupported(const Scraper::ScraperMediaSource& md)
@@ -301,27 +288,39 @@ std::unique_ptr<MDResolveHandle> ScraperSearchResult::resolveMetaDataAssets(cons
 	return std::unique_ptr<MDResolveHandle>(new MDResolveHandle(*this, search));
 }
 
-void ScraperSearchResult::dropMedia(const std::set<MetaDataId>& ids)
+void ScraperSearchResult::restrictTo(const std::set<MetaDataId>& ids)
 {
-	for (auto id : ids)
+	importIds = ids;
+
+	for (auto it = urls.begin(); it != urls.end(); )
 	{
-		urls.erase(id);
-		mdl.set(id, "");
+		if (ids.count(it->first) == 0)
+			it = urls.erase(it);
+		else
+			++it;
 	}
 }
 
-void ScraperSearchResult::importMedia(const ScraperSearchResult& other, const std::set<MetaDataId>& ids)
+void ScraperSearchResult::merge(const ScraperSearchResult& other)
 {
-	for (auto id : ids)
+	for (auto id : other.importIds)
 	{
 		auto url = other.urls.find(id);
 		if (url != other.urls.cend() && !url->second.url.empty())
 			urls[id] = url->second;
 
-		std::string path = other.mdl.get(id);
-		if (!path.empty())
-			mdl.set(id, path);
+		std::string value = other.mdl.get(id);
+		if (!value.empty())
+			mdl.set(id, value);
+
+		importIds.insert(id);
 	}
+
+	if (p2k.empty())
+		p2k = other.p2k;
+
+	if (scraper.empty())
+		scraper = other.scraper;
 }
 
 // When a media is replaced by one with another extension (box.jpg -> box.png), the old file is left behind:

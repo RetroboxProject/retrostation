@@ -414,10 +414,10 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 			ManualScrape::start(mWindow, scraperParams, [game, scraperParams](const ScraperSearchResult& result)
 			{
 				game->importP2k(result.p2k);
-				game->getMetadata().importScrappedMetadata(result.mdl, result.importTypes, result.mediaOnly);
+				game->getMetadata().importScrappedMetadata(result.mdl, result.importIds);
 
-				// A scrape that only brings images says nothing about the language of the game
-				if (!result.mediaOnly)
+				// The language and region come from the name of the game: only if the name was scraped
+				if (result.importIds.count(MetaDataId::Name) != 0)
 					game->detectLanguageAndRegion(true);
 
 				game->getMetadata().setScrapeDate(result.scraper);

@@ -32,6 +32,7 @@ namespace SteamGridDB
 		{
 			switch (kind)
 			{
+			case AssetKind::Hero: return "heroes";
 			case AssetKind::Logo: return "logos";
 			case AssetKind::Icon: return "icons";
 			default: return "grids";
@@ -119,7 +120,7 @@ namespace SteamGridDB
 
 	const std::vector<AssetKind>& getAllKinds()
 	{
-		static const std::vector<AssetKind> kinds = { AssetKind::Grid, AssetKind::Icon, AssetKind::Logo };
+		static const std::vector<AssetKind> kinds = { AssetKind::Grid, AssetKind::Hero, AssetKind::Icon, AssetKind::Logo };
 		return kinds;
 	}
 
@@ -127,25 +128,25 @@ namespace SteamGridDB
 	{
 		switch (kind)
 		{
+		case AssetKind::Hero: return MetaDataId::Image;
 		case AssetKind::Logo: return MetaDataId::Marquee;
 		case AssetKind::Icon: return MetaDataId::Icon;
 		default: return MetaDataId::Thumbnail;
 		}
 	}
 
-	const char* getEnabledSetting(AssetKind kind)
+	bool getKind(MetaDataId id, AssetKind& kind)
 	{
-		switch (kind)
+		for (auto candidate : getAllKinds())
 		{
-		case AssetKind::Logo: return "ScrapeSteamGridDBLogo";
-		case AssetKind::Icon: return "ScrapeSteamGridDBIcon";
-		default: return "ScrapeSteamGridDBBox";
+			if (getMetadataId(candidate) == id)
+			{
+				kind = candidate;
+				return true;
+			}
 		}
-	}
 
-	bool isEnabled(AssetKind kind)
-	{
-		return Settings::getInstance()->getBool(getEnabledSetting(kind));
+		return false;
 	}
 
 	bool hasApiKey()

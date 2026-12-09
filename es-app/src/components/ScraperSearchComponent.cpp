@@ -1,5 +1,5 @@
 #include "components/ScraperSearchComponent.h"
-#include "scrapers/ScrapeMode.h"
+#include "scrapers/ScrapePlan.h"
 
 #include "components/ComponentList.h"
 #include "components/DateTimeEditComponent.h"
@@ -288,61 +288,20 @@ void ScraperSearchComponent::search(const ScraperSearchParams& params)
 	mMDResolveHandle.reset();
 	updateInfoPane();
 
-	auto excludedScrapers = Utils::String::split(Settings::getInstance()->getString("DisabledManualScrapers"), ';');
+	// A manual search is always for one scraper of the scrape plan: the one that provides the resources
+	auto scraper = Scraper::getScraper(params.scraperFilter);
 
-	for (auto scraperName : Scraper::getScraperList())
-	{
-		auto scraper = Scraper::getScraper(scraperName);
-		if (scraper == nullptr || !scraper->isSupportedPlatform(params.system))
-			continue;
+	ScraperSearch* ss = new ScraperSearch();
+	ss->name = params.scraperFilter;
+	ss->params = params;
+	ss->params.isManualScrape = true;
 
-		// Image-only scrapers (SteamGridDB) have their own screens: they can't identify a game on their own
-		if (!scraper->providesMetadata())
-			continue;
+	if (scraper != nullptr && params.nameOverride.empty() && scraper->isSupportedPlatform(params.system))
+		ss->searchHandle = std::make_unique<ScraperAsyncRequestsBuilder>(scraper, ss);
+	else if (scraper != nullptr)
+		ss->searchHandle = scraper->search(params);
 
-		if (!params.scraperFilter.empty() && params.scraperFilter != scraperName)
-			continue;
-
-		if (params.scraperFilter.empty() && std::find(excludedScrapers.cbegin(), excludedScrapers.cend(), scraperName) != excludedScrapers.cend())
-			continue;		
-
-		ScraperSearch* ss = new ScraperSearch();
-		ss->name = scraperName;
-		ss->params = params;
-		ss->params.isManualScrape = true;			
-		if (params.nameOverride.empty())
-			ss->searchHandle = std::make_unique<ScraperAsyncRequestsBuilder>(scraper, ss);
-		else
-			ss->searchHandle = scraper->search(ss->params);
-
-		mScrapEngines.push_back(ss);
-	}
-	
-	if (mScrapEngines.size() == 0)
-	{
-		// The scraper that was asked for explicitly, otherwise the metadata scraper of the current mode
-		std::string scraperName = params.scraperFilter;
-		if (scraperName.empty())
-		{
-			auto mode = ScrapeMode::current();
-			if (mode != nullptr && mode->getMetadataScraper() != nullptr)
-				scraperName = Scraper::getScraperName(mode->getMetadataScraper());
-		}
-
-		auto scraper = Scraper::getScraper(scraperName);
-
-		ScraperSearch* ss = new ScraperSearch();
-		ss->name = scraperName;
-		ss->params = params;
-		ss->params.isManualScrape = true;
-
-		if (params.nameOverride.empty() && scraper != nullptr && scraper->isSupportedPlatform(params.system))
-			ss->searchHandle = std::make_unique<ScraperAsyncRequestsBuilder>(scraper, ss);		
-		else if (scraper != nullptr)
-			ss->searchHandle = scraper->search(params);
-
-		mScrapEngines.push_back(ss);
-	}
+	mScrapEngines.push_back(ss);
 
 	updateBusyAnim();
 }
@@ -402,7 +361,7 @@ void ScraperSearchComponent::onSearchDone(bool isReallyFinished)
 	if (isReallyFinished && !hasResults)
 	{
 		// Check if the scraper used is still valid
-		if (!Scraper::isValidConfiguredScraper())
+		if (Scraper::getScraper(mInitialSearch.scraperFilter) == nullptr)
 		{
 			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::toUpper("Configured scraper is no longer available.\nPlease change the scraping source in the settings."),
 				"FINISH", mSkipCallback));
@@ -617,8 +576,9 @@ void ScraperSearchComponent::returnResult(ScraperSearchResult result)
 	mBlockAccept = true;
 	mBusyAnim.setText(_("Downloading"));
 
-	// Media that another scraper provides in the current mode are neither downloaded nor imported
-	result.dropMedia(mInitialSearch.skipMedia);
+	// Only what the scrape plan takes from this scraper is downloaded and imported
+	if (!mInitialSearch.ownedIds.empty())
+		result.restrictTo(mInitialSearch.ownedIds);
 
 	// resolve metadata image before returning
 	if (result.hasMedia())

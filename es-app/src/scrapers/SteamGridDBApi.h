@@ -22,6 +22,7 @@ namespace SteamGridDB
 	enum class AssetKind
 	{
 		Grid, // game cover (vertical grid)  -> <thumbnail>, "-thumb"
+		Hero, // wide banner                 -> <image>,     "-image"
 		Logo, // transparent game logo       -> <marquee>,   "-marquee"
 		Icon  // square game icon            -> <icon>,      "-icon"
 	};
@@ -52,9 +53,8 @@ namespace SteamGridDB
 	// Where each kind ends up in the gamelist (-thumb / -marquee / -icon)
 	MetaDataId getMetadataId(AssetKind kind);
 
-	// Switch of Settings -> Scraper -> Resources: does the user want this kind of artwork?
-	const char* getEnabledSetting(AssetKind kind);
-	bool isEnabled(AssetKind kind);
+	// The kind of artwork SteamGridDB provides for a resource of the gamelist, if any
+	bool getKind(MetaDataId id, AssetKind& kind);
 
 	bool hasApiKey();
 

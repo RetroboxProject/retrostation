@@ -8,12 +8,11 @@
 
 class Window;
 
-// Scrape of a single game, driven by the user.
+// Scrape of a single game, driven by the user and following the scrape plan (see ScrapePlan).
 //
-// The user chooses what to scrape (every mode of ScrapeMode, or a search over all the metadata
-// scrapers), picks the game among the results, and for SteamGridDB also the game and each image.
-// The result is complete: its media are already downloaded, and "importTypes" / "mediaOnly" say
-// how MetaDataList::importScrappedMetadata has to import it.
+// Each scraper of the plan runs in turn: the user picks the game among its results, and for
+// SteamGridDB also the game and each image. The result carries what the plan takes from all of them,
+// with the media already downloaded; "importIds" says which resources have to be imported.
 //
 // "onDone" is called only if something was scraped; cancelling any screen cancels the scrape.
 namespace ManualScrape

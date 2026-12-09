@@ -66,6 +66,9 @@ void GuiSteamGridDbPicker::computeLayout()
 	case SteamGridDB::AssetKind::Grid:
 		mColumns = 4; mRows = 2; mTileAspect = 2.0f / 3.0f;
 		break;
+	case SteamGridDB::AssetKind::Hero:
+		mColumns = 2; mRows = 4; mTileAspect = 3.1f;
+		break;
 	case SteamGridDB::AssetKind::Icon:
 		mColumns = 6; mRows = 3; mTileAspect = 1.0f;
 		break;

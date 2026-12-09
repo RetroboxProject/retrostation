@@ -5,6 +5,7 @@
 #include <map>
 #include <vector>
 #include <functional>
+#include <set>
 #include <string>
 
 #include "utils/TimeUtil.h"
@@ -176,9 +177,8 @@ public:
 	
 	const bool exists(const std::string& key) const;
 
-	// type: mask of MetaDataImportType, the media to import (see ScrapeMode::getImportTypes)
-	// mediaOnly: the source has no text metadata (it comes from a media-only scraper): keep the one of the game
-	void importScrappedMetadata(const MetaDataList& source, int type = MetaDataImportType::Types::ALL, bool mediaOnly = false);
+	// Imports the resources listed in "ids" from a scraper result; the rest of the game is kept as it is.
+	void importScrappedMetadata(const MetaDataList& source, const std::set<MetaDataId>& ids);
 
 	std::string getRelativeRootPath();
 

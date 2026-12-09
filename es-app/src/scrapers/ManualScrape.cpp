@@ -1,5 +1,6 @@
 #include "scrapers/ManualScrape.h"
 
+#include <chrono>
 #include <memory>
 #include <thread>
 
@@ -12,7 +13,7 @@
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSettings.h"
 #include "guis/GuiSteamGridDbPicker.h"
-#include "scrapers/ScrapeMode.h"
+#include "scrapers/ScrapePlan.h"
 #include "scrapers/SteamGridDBApi.h"
 #include "utils/StringUtil.h"
 
@@ -20,8 +21,7 @@ namespace
 {
 	using SteamGridDB::AssetKind;
 
-	// Entry of the "search in all the scrapers" choice: not a ScrapeMode, the usual manual search
-	const char* const ALL_SOURCES = "*";
+	const char* const STEAMGRIDDB = "SteamGridDB";
 
 	struct Choice
 	{
@@ -42,12 +42,21 @@ namespace
 
 			menu->addWithDescription(choice.label, choice.description, nullptr, [menu, id, onChoose]
 			{
+				// Closing the menu destroys this very function and everything it captured: keep what is needed afterwards
+				const std::string picked = id;
+				const auto callback = onChoose;
+
 				menu->close();
-				onChoose(id);
+				callback(picked);
 			}, "", id == defaultId, true);
 		}
 
 		window->pushGui(menu);
+	}
+
+	void showError(Window* window, const std::string& message)
+	{
+		window->pushGui(new GuiMsgBox(window, message));
 	}
 
 	std::string getKindTitle(AssetKind kind)
@@ -55,6 +64,7 @@ namespace
 		switch (kind)
 		{
 		case AssetKind::Grid: return _("BOX ART");
+		case AssetKind::Hero: return _("IMAGE");
 		case AssetKind::Logo: return _("LOGO");
 		case AssetKind::Icon: return _("ICON");
 		}
@@ -62,69 +72,88 @@ namespace
 		return "";
 	}
 
-	// Everything the SteamGridDB screens need to go through the steps
-	struct ImageFlow
+	// The scrape in progress: the scrapers of the plan run one after the other and add what they bring to "result"
+	struct Chain
 	{
 		Window* window = nullptr;
 		ScraperSearchParams params;
+		std::vector<std::string> providers;
+		size_t next = 0;
+		std::string identifiedName; // name the game has in the scraper that identified it
+		ScraperSearchResult result;
+		ManualScrape::DoneFunc onDone;
+	};
+
+	typedef std::shared_ptr<Chain> ChainPtr;
+
+	void runNextProvider(ChainPtr chain);
+
+	// The scraper brought its part: go on with the next one
+	void providerDone(ChainPtr chain, const ScraperSearchResult& part)
+	{
+		if (chain->identifiedName.empty())
+			chain->identifiedName = part.mdl.getName();
+
+		chain->result.merge(part);
+		runNextProvider(chain);
+	}
+
+	// ---------------------------------------------------------------------------------------------------------------------
+	// SteamGridDB: game list (when there is more than one) -> grid of images per resource -> download
+	// ---------------------------------------------------------------------------------------------------------------------
+
+	struct ImageFlow
+	{
+		ChainPtr chain;
+		std::set<MetaDataId> owned;
 		std::vector<AssetKind> kinds;
 		size_t next = 0;
 		SteamGridDB::Game game;
-		ScraperSearchResult result;
-		std::function<void(bool, const ScraperSearchResult&)> onDone; // (anything picked, result)
+		ScraperSearchResult picked;
 	};
 
 	typedef std::shared_ptr<ImageFlow> FlowPtr;
 
 	void askNextImage(FlowPtr flow);
 
-	void showError(Window* window, const std::string& message)
-	{
-		window->pushGui(new GuiMsgBox(window, message));
-	}
-
-	// Downloads the picked images; the result comes back with the files in place
+	// Downloads the picked images, replacing the ones the game had
 	void downloadImages(FlowPtr flow)
 	{
-		if (!flow->result.hasMedia())
+		if (!flow->picked.hasMedia())
 		{
-			flow->onDone(false, flow->result);
+			runNextProvider(flow->chain);
 			return;
 		}
 
-		flow->window->pushGui(new GuiLoading<ScraperSearchResult>(flow->window, _("DOWNLOADING"),
-			[flow](IGuiLoadingHandler* gui)
+		flow->chain->window->pushGui(new GuiLoading<ScraperSearchResult>(flow->chain->window, _("DOWNLOADING"),
+			[flow](IGuiLoadingHandler*)
 			{
-				// Picked by hand: replace whatever the game had
-				ScraperSearchParams params = flow->params;
+				ScraperSearchParams params = flow->chain->params;
 				params.forceOverwrite = true;
 
-				auto handle = flow->result.resolveMetaDataAssets(params);
+				auto handle = flow->picked.resolveMetaDataAssets(params);
 				while (handle->status() == ASYNC_IN_PROGRESS)
-				{
-					gui->setText(_("DOWNLOADING") + " " + Utils::String::toUpper(handle->getCurrentItem()));
 					std::this_thread::sleep_for(std::chrono::milliseconds(50));
-				}
 
 				ScraperSearchResult resolved = handle->getResult();
 				if (handle->status() == ASYNC_ERROR)
-					resolved.scraper.clear(); // marks the failure
+					resolved.importIds.clear(); // marks the failure
 
 				return resolved;
 			},
 			[flow](ScraperSearchResult resolved)
 			{
-				if (resolved.scraper.empty())
+				if (resolved.importIds.empty())
 				{
-					showError(flow->window, _("THE IMAGES COULD NOT BE DOWNLOADED"));
+					showError(flow->chain->window, _("THE IMAGES COULD NOT BE DOWNLOADED"));
 					return;
 				}
 
-				flow->onDone(true, resolved);
+				providerDone(flow->chain, resolved);
 			}));
 	}
 
-	// One kind of image: fetch the candidates, show the grid, remember the pick, go on with the next kind
+	// One resource: fetch the candidates, show the grid, remember the pick, go on with the next one
 	void askNextImage(FlowPtr flow)
 	{
 		if (flow->next >= flow->kinds.size())
@@ -134,6 +163,7 @@ namespace
 		}
 
 		const AssetKind kind = flow->kinds[flow->next++];
+		Window* window = flow->chain->window;
 
 		struct Fetched
 		{
@@ -141,36 +171,37 @@ namespace
 			std::string error;
 		};
 
-		flow->window->pushGui(new GuiLoading<Fetched>(flow->window, _("SEARCHING") + " " + getKindTitle(kind),
+		window->pushGui(new GuiLoading<Fetched>(window, _("SEARCHING") + " " + getKindTitle(kind),
 			[flow, kind](IGuiLoadingHandler*)
 			{
 				Fetched fetched;
 				SteamGridDB::fetchAssets(kind, flow->game.id, fetched.assets, fetched.error);
 				return fetched;
 			},
-			[flow, kind](Fetched fetched)
+			[flow, kind, window](Fetched fetched)
 			{
 				if (!fetched.error.empty())
 				{
-					showError(flow->window, fetched.error);
+					showError(window, fetched.error);
 					return;
 				}
 
-				// Nothing for this kind: not worth an interruption, go on with the rest
+				// Nothing for this one: not worth an interruption, go on with the rest
 				if (fetched.assets.empty())
 				{
 					askNextImage(flow);
 					return;
 				}
 
-				flow->window->pushGui(new GuiSteamGridDbPicker(flow->window, getKindTitle(kind), SteamGridDB::describeGame(flow->game),
+				window->pushGui(new GuiSteamGridDbPicker(window, getKindTitle(kind), SteamGridDB::describeGame(flow->game),
 					kind, fetched.assets,
 					[flow, kind](GuiSteamGridDbPicker::Result result, const SteamGridDB::Asset& picked)
 					{
 						switch (result)
 						{
 						case GuiSteamGridDbPicker::Result::Picked:
-							flow->result.urls[SteamGridDB::getMetadataId(kind)] = ScraperSearchItem(picked.url);
+							flow->picked.urls[SteamGridDB::getMetadataId(kind)] = ScraperSearchItem(picked.url);
+							flow->picked.importIds.insert(SteamGridDB::getMetadataId(kind));
 							askNextImage(flow);
 							break;
 
@@ -185,30 +216,24 @@ namespace
 			}));
 	}
 
-	// Game found: images of every kind that is switched on
+	// Game found: the images of every resource that the plan takes from SteamGridDB
 	void startPicking(FlowPtr flow, const SteamGridDB::Game& game)
 	{
 		flow->game = game;
-		flow->result = ScraperSearchResult("SteamGridDB");
-		flow->result.mediaOnly = true;
-		flow->result.mdl.set(MetaDataId::Name, game.name);
+		flow->picked = ScraperSearchResult(STEAMGRIDDB);
+		flow->picked.mdl.set(MetaDataId::Name, game.name);
 
 		for (auto kind : SteamGridDB::getAllKinds())
-			if (SteamGridDB::isEnabled(kind))
+			if (flow->owned.count(SteamGridDB::getMetadataId(kind)) != 0)
 				flow->kinds.push_back(kind);
-
-		if (flow->kinds.empty())
-		{
-			showError(flow->window, _("ALL THE STEAMGRIDDB IMAGES ARE DISABLED IN THE SCRAPER RESOURCES"));
-			return;
-		}
 
 		askNextImage(flow);
 	}
 
-	// SteamGridDB: game search -> (game list when there is more than one) -> grid of images per kind -> download
-	void runImageFlow(Window* window, const ScraperSearchParams& params, const std::function<void(bool, const ScraperSearchResult&)>& onDone)
+	void runImageProvider(ChainPtr chain)
 	{
+		Window* window = chain->window;
+
 		if (!SteamGridDB::hasApiKey())
 		{
 			showError(window, _("STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."));
@@ -216,17 +241,21 @@ namespace
 		}
 
 		auto flow = std::make_shared<ImageFlow>();
-		flow->window = window;
-		flow->params = params;
-		flow->onDone = onDone;
+		flow->chain = chain;
+		flow->owned = ScrapePlan::getOwned(STEAMGRIDDB);
+
+		// The game identified by another scraper is searched with the name it has there, unless the user searched by hand
+		std::string nameOverride = chain->params.nameOverride;
+		if (nameOverride.empty())
+			nameOverride = chain->identifiedName;
+
+		const std::string term = SteamGridDB::getSearchTerm(chain->params.game, nameOverride);
 
 		struct Found
 		{
 			std::vector<SteamGridDB::Game> games;
 			std::string error;
 		};
-
-		const std::string term = SteamGridDB::getSearchTerm(params.game, params.nameOverride);
 
 		window->pushGui(new GuiLoading<Found>(window, _("SEARCHING") + " STEAMGRIDDB",
 			[term](IGuiLoadingHandler*)
@@ -236,17 +265,17 @@ namespace
 				SteamGridDB::rankGames(found.games, term);
 				return found;
 			},
-			[flow, term](Found found)
+			[flow, term, window](Found found)
 			{
 				if (!found.error.empty())
 				{
-					showError(flow->window, found.error);
+					showError(window, found.error);
 					return;
 				}
 
 				if (found.games.empty())
 				{
-					showError(flow->window, _("NO GAME FOUND IN STEAMGRIDDB FOR") + " \"" + term + "\"");
+					showError(window, _("NO GAME FOUND IN STEAMGRIDDB FOR") + " \"" + term + "\"");
 					return;
 				}
 
@@ -264,125 +293,71 @@ namespace
 				for (size_t i = 0; i < games->size(); i++)
 					choices.push_back({ std::to_string(i), Utils::String::toUpper((*games)[i].name), SteamGridDB::describeGame((*games)[i]) });
 
-				showChoices(flow->window, _("SELECT THE GAME"), choices, "0", [flow, games](const std::string& id)
+				showChoices(window, _("SELECT THE GAME"), choices, "0", [flow, games](const std::string& id)
 				{
 					startPicking(flow, (*games)[std::stoi(id)]);
 				});
 			}));
 	}
 
-	void finish(const ScrapeMode* mode, ScraperSearchResult result, const ManualScrape::DoneFunc& onDone)
-	{
-		result.importTypes = mode->getImportTypes();
-		result.scraper = mode->getScrapeDateName(); // the name the scrape date is recorded under
-		onDone(result);
-	}
+	// ---------------------------------------------------------------------------------------------------------------------
 
-	// The metadata search of a mode, restricted to its scraper and without the media the image scraper provides
-	void runMetadataSearch(Window* window, ScraperSearchParams params, const ScrapeMode* mode, const std::function<void(const ScraperSearchResult&)>& onResult)
+	void runNextProvider(ChainPtr chain)
 	{
-		params.scraperFilter = Scraper::getScraperName(mode->getMetadataScraper());
-		params.skipMedia = mode->getImageScraperMedia();
-
-		window->pushGui(new GuiGameScraper(window, params, onResult));
-	}
-
-	void runMode(Window* window, ScraperSearchParams params, const ScrapeMode* mode, const ManualScrape::DoneFunc& onDone)
-	{
-		// ScreenScraper (or any other metadata scraper), optionally completed with the images
-		if (!mode->isImagesOnly())
+		if (chain->next >= chain->providers.size())
 		{
-			const bool withImages = mode->usesImageScraper();
-
-			runMetadataSearch(window, params, mode, [window, params, mode, withImages, onDone](const ScraperSearchResult& metadata)
+			if (!chain->result.importIds.empty())
 			{
-				if (!withImages)
-				{
-					finish(mode, metadata, onDone);
-					return;
-				}
-
-				// The game is identified: the same name is the right one in SteamGridDB, unless the user searched by hand
-				ScraperSearchParams imageParams = params;
-				if (imageParams.nameOverride.empty() && !metadata.mdl.get(MetaDataId::Name).empty())
-					imageParams.nameOverride = metadata.mdl.get(MetaDataId::Name);
-
-				runImageFlow(window, imageParams, [window, mode, metadata, onDone](bool picked, const ScraperSearchResult& images)
-				{
-					ScraperSearchResult merged = metadata;
-					if (picked)
-						merged.importMedia(images, mode->getImageScraperMedia());
-
-					finish(mode, merged, onDone);
-				});
-			});
+				chain->result.scraper = ScrapePlan::getScrapeDateName();
+				chain->onDone(chain->result);
+			}
 
 			return;
 		}
 
-		// SteamGridDB alone: the game keeps all its other data
-		runImageFlow(window, params, [mode, onDone](bool picked, const ScraperSearchResult& images)
+		const std::string provider = chain->providers[chain->next++];
+
+		if (provider == STEAMGRIDDB)
 		{
-			if (picked)
-				finish(mode, images, onDone);
-		});
-	}
+			runImageProvider(chain);
+			return;
+		}
 
-	// Search in every manual scraper, as it always was
-	void runAllSources(Window* window, const ScraperSearchParams& params, const ManualScrape::DoneFunc& onDone)
-	{
-		window->pushGui(new GuiGameScraper(window, params, [onDone](const ScraperSearchResult& result)
+		// A scraper that identifies the game: the user picks it among the results
+		ScraperSearchParams params = chain->params;
+		params.scraperFilter = provider;
+		params.ownedIds = ScrapePlan::getOwned(provider);
+
+		chain->window->pushGui(new GuiGameScraper(chain->window, params, [chain](const ScraperSearchResult& found)
 		{
-			ScraperSearchResult imported = result;
-
-			// Import what the settings ask from the scraper that won the search
-			auto mode = ScrapeMode::find(result.scraper);
-			if (mode != nullptr)
-				imported.importTypes = mode->getImportTypes();
-
-			onDone(imported);
+			providerDone(chain, found);
 		}));
 	}
 }
 
 void ManualScrape::start(Window* window, const ScraperSearchParams& params, const DoneFunc& onDone)
 {
-	const auto& modes = ScrapeMode::getAll();
-	const ScrapeMode* current = ScrapeMode::current();
-
-	if (current == nullptr)
+	if (ScrapePlan::isEmpty())
 	{
-		showError(window, _("NO SCRAPER IS AVAILABLE IN THIS BUILD"));
+		showError(window, _("NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"));
 		return;
 	}
 
-	ScraperSearchParams search = params;
-	search.isManualScrape = true;
+	// The scrapers read their options from the settings
+	ScrapePlan::applyLegacySettings();
 
-	// A single mode, or the user doesn't want to be asked: the one selected in the scraper settings
-	if (modes.size() < 2 || !Settings::getInstance()->getBool("ScraperAskMode"))
+	auto chain = std::make_shared<Chain>();
+	chain->window = window;
+	chain->params = params;
+	chain->params.isManualScrape = true;
+	chain->providers = ScrapePlan::getProviders(params.system);
+	chain->onDone = onDone;
+
+	if (chain->providers.empty())
 	{
-		runMode(window, search, current, onDone);
+		showError(window, _("NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"));
 		return;
 	}
 
-	std::vector<Choice> choices;
-	for (const auto& mode : modes)
-		choices.push_back({ mode.getId(), mode.getLabel(), mode.getDescription() });
-
-	// Every metadata scraper at once, the way manual scrapes worked before the modes
-	choices.push_back({ ALL_SOURCES, _("ALL SOURCES"), _("Search in every enabled scraper and pick the result by hand") });
-
-	showChoices(window, _("SCRAPE"), choices, current->getId(), [window, search, onDone](const std::string& id)
-	{
-		if (id == ALL_SOURCES)
-		{
-			runAllSources(window, search, onDone);
-			return;
-		}
-
-		auto mode = ScrapeMode::find(id);
-		if (mode != nullptr)
-			runMode(window, search, mode, onDone);
-	});
+	runNextProvider(chain);
 }

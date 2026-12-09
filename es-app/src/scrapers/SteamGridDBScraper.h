@@ -5,12 +5,11 @@
 #include "scrapers/Scraper.h"
 #include "scrapers/SteamGridDBApi.h"
 
-// Media-only scraper: covers, icons and logos from SteamGridDB.
+// Media-only scraper: banners, covers, icons and logos from SteamGridDB.
 //
-// It never provides text metadata, so it is always used next to (or instead of) another scraper through a
-// ScrapeMode. This class is the automatic path, used by the multi-game scrape: the best matching game is
-// picked and so is its best rated picture of every kind. The single-game scrape lets the user choose the
-// game and the pictures instead (see GuiSteamGridDbScrape).
+// It never provides text metadata. This class is the automatic path, used by the multi-game scrape: the
+// best matching game is picked and so is its best rated picture of every kind the scrape plan takes from
+// SteamGridDB. The single-game scrape lets the user choose the game and the pictures instead (see ManualScrape).
 class SteamGridDBScraper : public Scraper
 {
 public:
@@ -32,7 +31,7 @@ class SteamGridDBSearchRequest : public ScraperHttpRequest
 {
 public:
 	SteamGridDBSearchRequest(std::queue<std::unique_ptr<ScraperRequest>>& requestsWrite, std::vector<ScraperSearchResult>& resultsWrite,
-		const std::string& searchTerm, HttpReqOptions options = SteamGridDB::requestOptions());
+		const std::string& searchTerm, const std::set<MetaDataId>& wanted, HttpReqOptions options = SteamGridDB::requestOptions());
 
 protected:
 	bool process(const std::string& response, std::vector<ScraperSearchResult>& results) override;
@@ -40,6 +39,7 @@ protected:
 private:
 	std::queue<std::unique_ptr<ScraperRequest>>* mRequestQueue;
 	std::string mSearchTerm;
+	std::set<MetaDataId> mWanted; // resources the scrape plan takes from SteamGridDB (empty: all)
 };
 
 // Step 2 of the automatic path: the pictures of the game (one request per wanted kind, chained)

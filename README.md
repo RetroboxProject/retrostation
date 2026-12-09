@@ -228,14 +228,19 @@ If at least one game in a system has an image specified, ES will use the detaile
 
 You can also edit metadata within ES by using the metadata editor - just find the game you wish to edit on the gamelist, press Select, and choose "EDIT THIS GAME'S METADATA."
 
+### Scraper resources
+
+Every resource of a game (name, description, release date, rating, image, box art, logo, icon, video, manual...) has its own source in `SCRAPER` -> `RESOURCES`: one of the scrapers that can provide it, or `NONE` to leave it alone. For example, the description can come from ScreenScraper and the box art from SteamGridDB. For the main image, box art and logo, ScreenScraper lists each kind of picture (screenshot, mix v1, mix v2, 2D box...) as a source of its own. Resources that only one scraper provides list just that one.
+
+The same choices drive the multi-game scrape and the single-game scrape: each scraper involved runs in turn and only brings the resources assigned to it.
+
 ### SteamGridDB
 
-Besides the metadata scrapers, EmulationStation can fetch the box art, the logo and the icon of a game from [SteamGridDB](https://www.steamgriddb.com/).
+[SteamGridDB](https://www.steamgriddb.com/) provides the main image (banner), box art, logo and icon of a game.
 
 * Put your API key in `SCRAPER` -> `ACCOUNTS` -> `STEAMGRIDDB` (SteamGridDB profile -> Preferences -> API).
-* In `SCRAPER` -> `SCRAPE`, `SCRAPE FROM` lists the scrape modes: a scraper alone, a scraper plus SteamGridDB images (for example `ScreenScraper + SteamGridDB`), or `SteamGridDB (images only)`, which leaves the rest of the game untouched. The `RESOURCES` tab chooses what is scraped from each source.
-* When a single game is scraped the mode is asked (unless `ASK WHAT TO SCRAPE` is off). SteamGridDB shows a list when several games share the name, then a grid with the images for each kind. Images chosen this way replace the previous ones.
-* The box art is stored with the same file name suffix as other covers (`-thumb`), the logo as `-marquee` and the icon as `-icon` (the `<icon>` tag of the gamelist).
+* When a single game is scraped, SteamGridDB shows a list if several games share the name, then a grid with the images for each resource taken from it. Images chosen this way replace the previous ones.
+* The banner is stored with the `-image` suffix, the box art with `-thumb` (like the other covers), the logo with `-marquee` and the icon with `-icon` (the `<icon>` tag of the gamelist).
 
 A command-line version of the scraper is also provided - just run emulationstation with `--scrape` *(currently broken)*.
 

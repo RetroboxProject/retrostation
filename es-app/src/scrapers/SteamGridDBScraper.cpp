@@ -11,9 +11,10 @@ const std::set<Scraper::ScraperMediaSource>& SteamGridDBScraper::getSupportedMed
 {
 	static std::set<ScraperMediaSource> mdds =
 	{
-		ScraperMediaSource::Box2d,   // grids  -> box
-		ScraperMediaSource::Marquee, // logos  -> logo
-		ScraperMediaSource::Icon     // icons  -> icon
+		ScraperMediaSource::Screenshot, // heroes -> image
+		ScraperMediaSource::Box2d,      // grids  -> box
+		ScraperMediaSource::Marquee,    // logos  -> logo
+		ScraperMediaSource::Icon        // icons  -> icon
 	};
 
 	return mdds;
@@ -41,14 +42,14 @@ void SteamGridDBScraper::generateRequests(const ScraperSearchParams& params, std
 	if (!hasApiKey())
 		throw std::runtime_error(_("STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."));
 
-	requests.push(std::unique_ptr<ScraperRequest>(new SteamGridDBSearchRequest(requests, results, getSearchTerm(params.game, params.nameOverride))));
+	requests.push(std::unique_ptr<ScraperRequest>(new SteamGridDBSearchRequest(requests, results, getSearchTerm(params.game, params.nameOverride), params.ownedIds)));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
 
 SteamGridDBSearchRequest::SteamGridDBSearchRequest(std::queue<std::unique_ptr<ScraperRequest>>& requestsWrite, std::vector<ScraperSearchResult>& resultsWrite,
-	const std::string& searchTerm, HttpReqOptions options)
-	: ScraperHttpRequest(resultsWrite, searchUrl(searchTerm), &options), mRequestQueue(&requestsWrite), mSearchTerm(searchTerm)
+	const std::string& searchTerm, const std::set<MetaDataId>& wanted, HttpReqOptions options)
+	: ScraperHttpRequest(resultsWrite, searchUrl(searchTerm), &options), mRequestQueue(&requestsWrite), mSearchTerm(searchTerm), mWanted(wanted)
 {
 }
 
@@ -72,7 +73,7 @@ bool SteamGridDBSearchRequest::process(const std::string& response, std::vector<
 
 	std::vector<AssetKind> kinds;
 	for (auto kind : getAllKinds())
-		if (isEnabled(kind))
+		if (mWanted.empty() || mWanted.count(getMetadataId(kind)) != 0)
 			kinds.push_back(kind);
 
 	if (!kinds.empty())
@@ -100,7 +101,6 @@ SteamGridDBAssetsRequest::SteamGridDBAssetsRequest(std::vector<ScraperSearchResu
 bool SteamGridDBAssetsRequest::process(const std::string& response, std::vector<ScraperSearchResult>& results)
 {
 	ScraperSearchResult result("SteamGridDB");
-	result.mediaOnly = true;
 	result.mdl.set(MetaDataId::Name, mGame.name);
 
 	for (size_t i = 0; i < mKinds.size(); i++)
@@ -123,7 +123,12 @@ bool SteamGridDBAssetsRequest::process(const std::string& response, std::vector<
 	}
 
 	if (result.hasMedia())
+	{
+		for (const auto& url : result.urls)
+			result.importIds.insert(url.first);
+
 		results.push_back(result);
+	}
 
 	return true;
 }

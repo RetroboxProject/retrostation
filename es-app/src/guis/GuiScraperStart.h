@@ -11,7 +11,6 @@ template<typename T>
 class OptionListComponent;
 class SwitchComponent;
 class SystemData;
-class ScrapeMode;
 
 typedef std::function<bool(FileData*)> FilterFunc;
 
@@ -37,22 +36,13 @@ private:
 	void loadResourcesPage();
 	void loadAccountsPage();
 
-	// Rows of the resources page
-	void addScreenScraperSources(Scraper* scraper, bool boxFromImageScraper, bool logoFromImageScraper);
-	void addSteamGridDBResources();
-	void addMetadataOptions(const ScrapeMode* mode);
-	void addMediaSwitches(Scraper* scraper);
-	void addManualScrapeOptions();
+	void addScraperOptions();
 
-	// Rebuilds the page after the UI is done handling the event that asked for it
-	void reloadLater();
-
-	std::queue<ScraperSearchParams> getSearches(std::vector<SystemData*> systems, const ScrapeMode* mode, FilterFunc mediaSelector, FilterFunc dateSelector, IGuiLoadingHandler* handler = nullptr);
+	std::queue<ScraperSearchParams> getSearches(std::vector<SystemData*> systems, FilterFunc mediaSelector, FilterFunc dateSelector, IGuiLoadingHandler* handler = nullptr);
 
 	std::shared_ptr<OptionListComponent<FilterFunc>> mDateFilters;
 	std::shared_ptr<OptionListComponent<FilterFunc>> mFilters;
 	std::shared_ptr<OptionListComponent<SystemData*>> mSystems;
-	std::shared_ptr<OptionListComponent<std::string>> mModes;
 
 	bool mOverwriteMedias;
 };

@@ -564,15 +564,13 @@ void GuiMetaDataEd::fetchDone(const ScraperSearchResult& result)
 		if (key == "rating" && result.mdl.getFloat(MetaDataId::Rating) < 0)
 			continue;
 		
-		// A scrape that only brings images leaves the text of the game alone
-		bool isMedia = key == "image" || key == "thumbnail" || key == "marquee" || key == "icon" || key == "fanart" || key == "titleshot" ||
-			key == "manual" || key == "map" || key == "video" || key == "magazine";
+		// Only the resources the scrape plan took from the scrapers: the rest of the game stays as it is
+		bool imported = false;
+		for (const auto& decl : MetaDataList::getMDD())
+			if (decl.key == key && result.importIds.count(decl.id) != 0)
+				imported = true;
 
-		if (result.mediaOnly && !isMedia)
-			continue;
-
-		// Don't override medias when scrap result has nothing
-		if ((key == "image" || key == "thumbnail" || key == "marquee" || key == "icon" || key == "fanart" || key == "titleshot" || key == "manual" || key == "map" || key == "video" || key == "magazine") && result.mdl.get(key).empty())
+		if (!imported || result.mdl.get(key).empty())
 			continue;
 
 		mEditors.at(i)->setValue(result.mdl.get(key));
