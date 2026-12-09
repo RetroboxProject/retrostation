@@ -33,6 +33,10 @@ private:
 
 	ScraperSearchParams mSearchParams;
 
+	// The accepted result is reported once this screen is gone (see update): the callback can open other screens
+	std::function<void(const ScraperSearchResult&)> mDoneFunc;
+	ScraperSearchResult mAcceptedResult;
+
 	std::function<void()> mCancelFunc;
 };
 

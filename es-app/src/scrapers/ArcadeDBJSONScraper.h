@@ -19,6 +19,9 @@ public:
 	bool isSupportedPlatform(SystemData* system) override;
 
 	const std::set<ScraperMediaSource>& getSupportedMedias() override;
+
+	// Arcade databases are matched by ROM name, so images from a title-based service would not line up
+	bool canCombineWithImageScraper() override { return false; }
 };
 
 class ArcadeDBJSONRequest : public ScraperHttpRequest

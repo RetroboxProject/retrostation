@@ -251,6 +251,11 @@ void Settings::setDefaults()
 	mStringMap["ScrapperThumbSrc"] = "box-2D";
 	mStringMap["ScrapperLogoSrc"] = "wheel";
 	mBoolMap["ScrapeVideos"] = false;
+	mBoolMap["ScrapeSteamGridDBBox"] = true;
+	mBoolMap["ScrapeSteamGridDBLogo"] = true;
+	mBoolMap["ScrapeSteamGridDBIcon"] = true;
+	mBoolMap["ScraperAskMode"] = true;
+	mStringMap["SteamGridDBApiKey"] = "";
 	mBoolMap["ScrapeShortTitle"] = false;
 
 	mBoolMap["ScreenSaverDateTime"] = false;

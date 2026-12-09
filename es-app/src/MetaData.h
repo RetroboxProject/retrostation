@@ -78,6 +78,7 @@ enum MetaDataId
 	Bezel = 41,
 	Tags = 42,
 	MultiDisk = 43,
+	Icon = 44,
 
 	// Important : Control value
 	MetaDataIdCount
@@ -97,8 +98,9 @@ namespace MetaDataImportType
 		CARTRIDGE = 128,
 		TITLESHOT = 256,
 		BOXBACK = 512,
+		ICON = 1024,
 
-		ALL = IMAGE | THUMB | VIDEO | MARQUEE | FANART | MANUAL | MAP | CARTRIDGE | TITLESHOT | BOXBACK
+		ALL = IMAGE | THUMB | VIDEO | MARQUEE | FANART | MANUAL | MAP | CARTRIDGE | TITLESHOT | BOXBACK | ICON
 	};
 }
 
@@ -174,7 +176,9 @@ public:
 	
 	const bool exists(const std::string& key) const;
 
-	void importScrappedMetadata(const MetaDataList& source);
+	// type: mask of MetaDataImportType, the media to import (see ScrapeMode::getImportTypes)
+	// mediaOnly: the source has no text metadata (it comes from a media-only scraper): keep the one of the game
+	void importScrappedMetadata(const MetaDataList& source, int type = MetaDataImportType::Types::ALL, bool mediaOnly = false);
 
 	std::string getRelativeRootPath();
 

@@ -722,6 +722,7 @@ void cleanupGamelist(SystemData* system)
 				case MetaDataId::Image: suffix = "image"; break;
 				case MetaDataId::Thumbnail: suffix = "thumb"; break;
 				case MetaDataId::Marquee: suffix = "marquee"; break;
+				case MetaDataId::Icon: suffix = "icon"; break;
 				case MetaDataId::Video: suffix = "video"; folder = "/videos/"; ext = ".mp4"; break;
 				case MetaDataId::FanArt: suffix = "fanart"; break;
 				case MetaDataId::BoxBack: suffix = "boxback"; break;

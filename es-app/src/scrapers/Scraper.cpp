@@ -15,6 +15,8 @@
 #include <SDL_timer.h>
 #include "HfsDBScraper.h"
 #include "IGDBScraper.h"
+#include "SteamGridDBScraper.h"
+#include "ScrapeMode.h"
 #include "utils/Uri.h"
 
 #define OVERQUOTA_RETRY_DELAY 15000
@@ -35,7 +37,10 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
 #endif
 
 	{ "IGDB", new IGDBScraper() },
-	{ "ArcadeDB", new ArcadeDBScraper() }
+	{ "ArcadeDB", new ArcadeDBScraper() },
+
+	// Media-only scraper: always last, it only ever complements another scraper (see ScrapeMode)
+	{ "SteamGridDB", new SteamGridDBScraper() }
 };
 
 std::string Scraper::getScraperName(Scraper* scraper)
@@ -66,12 +71,15 @@ std::string Scraper::getScraperNameFromIndex(int index)
 
 Scraper* Scraper::getScraper(const std::string name)
 {	
-	auto scraper = name;
-	if(scraper.empty())
-		scraper = Settings::getInstance()->getString("Scraper");
-	
+	if (name.empty())
+	{
+		// The "Scraper" setting holds a scrape mode: the scraper of reference is the one that provides the metadata
+		const ScrapeMode* mode = ScrapeMode::current();
+		return mode == nullptr ? nullptr : mode->getMetadataScraper();
+	}
+
 	for (auto scrap : Scraper::scrapers)
-		if (scrap.first == scraper)
+		if (scrap.first == name)
 			return scrap.second;
 
 	return nullptr;
@@ -79,106 +87,7 @@ Scraper* Scraper::getScraper(const std::string name)
 
 bool Scraper::isValidConfiguredScraper()
 {
-	return getScraper() != nullptr;
-}
-
-bool Scraper::hasAnyMedia(FileData* file)
-{
-	if (isMediaSupported(ScraperMediaSource::Screenshot) || isMediaSupported(ScraperMediaSource::Box2d) || isMediaSupported(ScraperMediaSource::Box3d) || isMediaSupported(ScraperMediaSource::Mix) || isMediaSupported(ScraperMediaSource::TitleShot) || isMediaSupported(ScraperMediaSource::FanArt))
-		if (!Settings::getInstance()->getString("ScrapperImageSrc").empty() && !file->getMetadata(MetaDataId::Image).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Image)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Box2d) || isMediaSupported(ScraperMediaSource::Box3d))
-		if (!Settings::getInstance()->getString("ScrapperThumbSrc").empty() && !file->getMetadata(MetaDataId::Thumbnail).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Thumbnail)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Wheel) || isMediaSupported(ScraperMediaSource::Marquee))
-		if (!Settings::getInstance()->getString("ScrapperLogoSrc").empty() && !file->getMetadata(MetaDataId::Marquee).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Marquee)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Manual))
-		if (Settings::getInstance()->getBool("ScrapeManual") && !file->getMetadata(MetaDataId::Manual).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Manual)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Map))
-		if (Settings::getInstance()->getBool("ScrapeMap") && !file->getMetadata(MetaDataId::Map).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Map)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::FanArt))
-		if (Settings::getInstance()->getBool("ScrapeFanart") && !file->getMetadata(MetaDataId::FanArt).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::FanArt)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Video))
-		if (Settings::getInstance()->getBool("ScrapeVideos") && !file->getMetadata(MetaDataId::Video).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Video)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::BoxBack))
-		if (Settings::getInstance()->getBool("ScrapeBoxBack") && !file->getMetadata(MetaDataId::BoxBack).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::BoxBack)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::TitleShot))
-		if (Settings::getInstance()->getBool("ScrapeTitleShot") && !file->getMetadata(MetaDataId::TitleShot).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::TitleShot)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Cartridge))
-		if (Settings::getInstance()->getBool("ScrapeCartridge") && !file->getMetadata(MetaDataId::Cartridge).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Cartridge)))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Bezel_16_9))
-		if (Settings::getInstance()->getBool("ScrapeBezel") && !file->getMetadata(MetaDataId::Bezel).empty() && Utils::FileSystem::exists(file->getMetadata(MetaDataId::Bezel)))
-			return true;
-	
-	return false;
-}
-
-bool Scraper::hasMissingMedia(FileData* file)
-{
-	if (isMediaSupported(ScraperMediaSource::Screenshot) || isMediaSupported(ScraperMediaSource::Box2d) || isMediaSupported(ScraperMediaSource::Box3d) || isMediaSupported(ScraperMediaSource::Mix) || isMediaSupported(ScraperMediaSource::TitleShot) || isMediaSupported(ScraperMediaSource::FanArt))
-		if (!Settings::getInstance()->getString("ScrapperImageSrc").empty() && (file->getMetadata(MetaDataId::Image).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Image))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Box2d) || isMediaSupported(ScraperMediaSource::Box3d))
-		if (!Settings::getInstance()->getString("ScrapperThumbSrc").empty() && (file->getMetadata(MetaDataId::Thumbnail).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Thumbnail))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Wheel) || isMediaSupported(ScraperMediaSource::Marquee))
-		if (!Settings::getInstance()->getString("ScrapperLogoSrc").empty() && (file->getMetadata(MetaDataId::Marquee).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Marquee))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Manual))
-		if (Settings::getInstance()->getBool("ScrapeManual") && (file->getMetadata(MetaDataId::Manual).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Manual))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Map))
-		if (Settings::getInstance()->getBool("ScrapeMap") && (file->getMetadata(MetaDataId::Map).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Map))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::FanArt))
-		if (Settings::getInstance()->getBool("ScrapeFanart") && (file->getMetadata(MetaDataId::FanArt).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::FanArt))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Video))
-		if (Settings::getInstance()->getBool("ScrapeVideos") && (file->getMetadata(MetaDataId::Video).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Video))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::BoxBack))
-		if (Settings::getInstance()->getBool("ScrapeBoxBack") && (file->getMetadata(MetaDataId::BoxBack).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::BoxBack))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::TitleShot))
-		if (Settings::getInstance()->getBool("ScrapeTitleShot") && (file->getMetadata(MetaDataId::TitleShot).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::TitleShot))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Cartridge))
-		if (Settings::getInstance()->getBool("ScrapeCartridge") && (file->getMetadata(MetaDataId::Cartridge).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Cartridge))))
-			return true;
-
-	if (isMediaSupported(ScraperMediaSource::Bezel_16_9))
-		if (Settings::getInstance()->getBool("ScrapeBezel") && (file->getMetadata(MetaDataId::Bezel).empty() || !Utils::FileSystem::exists(file->getMetadata(MetaDataId::Bezel))))
-			return true;
-	
-
-	return false;
+	return ScrapeMode::current() != nullptr;
 }
 
 bool Scraper::isMediaSupported(const Scraper::ScraperMediaSource& md)
@@ -392,12 +301,47 @@ std::unique_ptr<MDResolveHandle> ScraperSearchResult::resolveMetaDataAssets(cons
 	return std::unique_ptr<MDResolveHandle>(new MDResolveHandle(*this, search));
 }
 
+void ScraperSearchResult::dropMedia(const std::set<MetaDataId>& ids)
+{
+	for (auto id : ids)
+	{
+		urls.erase(id);
+		mdl.set(id, "");
+	}
+}
+
+void ScraperSearchResult::importMedia(const ScraperSearchResult& other, const std::set<MetaDataId>& ids)
+{
+	for (auto id : ids)
+	{
+		auto url = other.urls.find(id);
+		if (url != other.urls.cend() && !url->second.url.empty())
+			urls[id] = url->second;
+
+		std::string path = other.mdl.get(id);
+		if (!path.empty())
+			mdl.set(id, path);
+	}
+}
+
+// When a media is replaced by one with another extension (box.jpg -> box.png), the old file is left behind:
+// remove it, but only if it is the same media slot of the same game (same file name without extension)
+static void removeReplacedMedia(const std::string& previousFile, const std::string& newFile)
+{
+	if (previousFile.empty() || previousFile == newFile || !Utils::FileSystem::exists(previousFile))
+		return;
+
+	if (Utils::FileSystem::getStem(previousFile) == Utils::FileSystem::getStem(newFile) &&
+		Utils::FileSystem::getParent(previousFile) == Utils::FileSystem::getParent(newFile))
+		Utils::FileSystem::removeFile(previousFile);
+}
+
 // metadata resolving stuff
 MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const ScraperSearchParams& search) : mResult(result)
 {
 	mPercent = -1;
 
-	bool overWriteMedias = Settings::getInstance()->getBool("ScrapeOverWrite") && search.overWriteMedias;
+	bool overWriteMedias = search.forceOverwrite || (Settings::getInstance()->getBool("ScrapeOverWrite") && search.overWriteMedias);
 
 	for (auto& url : result.urls)
 	{
@@ -419,6 +363,7 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 		switch (url.first)
 		{
 		case MetaDataId::Video: suffix = "video";  resize = false; break;
+		case MetaDataId::Icon: suffix = "icon"; break;
 		case MetaDataId::FanArt: suffix = "fanart"; resize = false; break;
 		case MetaDataId::BoxBack: suffix = "boxback"; resize = false; break;
 		case MetaDataId::BoxArt: suffix = "box"; resize = false; break;
@@ -446,17 +391,22 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 			continue;
 		}
 
+		std::string previousFile = search.game->getMetadata(url.first);
+
 		mFuncs.push_back(new ResolvePair(
 			[this, url, resourcePath, resize] 
 			{ 
 				return downloadImageAsync(url.second.url, resourcePath, resize); 
 			},
-			[this, url](ImageDownloadHandle* result)
+			[this, url, previousFile](ImageDownloadHandle* result)
 			{
 				auto finalFile = result->getImageFileName();
 
 				if (Utils::FileSystem::getFileSize(finalFile) > 0)
+				{
 					mResult.mdl.set(url.first, finalFile);
+					removeReplacedMedia(previousFile, finalFile);
+				}
 
 				if (mResult.urls.find(url.first) != mResult.urls.cend())
 					mResult.urls[url.first].url = "";
@@ -785,6 +735,7 @@ std::string Scraper::getSaveAsPath(FileData* game, const MetaDataId metadataId, 
 	{
 	case MetaDataId::Thumbnail: suffix = "thumb"; break;
 	case MetaDataId::Marquee: suffix = "marquee"; break;
+	case MetaDataId::Icon: suffix = "icon"; break;
 	case MetaDataId::Video: suffix = "video"; folder = "videos"; break;
 	case MetaDataId::FanArt: suffix = "fanart"; break;
 	case MetaDataId::BoxBack: suffix = "boxback"; break;

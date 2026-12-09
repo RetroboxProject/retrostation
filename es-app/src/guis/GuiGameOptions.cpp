@@ -28,7 +28,7 @@
 #include "guis/GuiImageViewer.h"
 #include "views/SystemView.h"
 #include "GuiGameAchievements.h"
-#include "guis/GuiGameScraper.h"
+#include "scrapers/ManualScrape.h"
 #include "SaveStateRepository.h"
 #include "guis/GuiSaveState.h"
 #include "guis/GuiRommSaves.h"
@@ -411,19 +411,21 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 			scraperParams.game = game;
 			scraperParams.system = game->getSourceFileData()->getSystem();
 
-			GuiGameScraper* scr = new GuiGameScraper(mWindow, scraperParams, [game, scraperParams](const ScraperSearchResult& result)
+			ManualScrape::start(mWindow, scraperParams, [game, scraperParams](const ScraperSearchResult& result)
 			{
 				game->importP2k(result.p2k);
-				game->getMetadata().importScrappedMetadata(result.mdl);
-				game->detectLanguageAndRegion(true);
+				game->getMetadata().importScrappedMetadata(result.mdl, result.importTypes, result.mediaOnly);
+
+				// A scrape that only brings images says nothing about the language of the game
+				if (!result.mediaOnly)
+					game->detectLanguageAndRegion(true);
+
 				game->getMetadata().setScrapeDate(result.scraper);
 
 				updateGamelist(scraperParams.system);
 
 				ViewController::get()->onFileChanged(game, FILE_METADATA_CHANGED);
 			});
-
-			mWindow->pushGui(scr);
 
 			close();
 		});

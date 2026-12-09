@@ -2,12 +2,15 @@
 
 #include <thread>
 #include "Scraper.h"
+#include "ScrapeMode.h"
 #include "components/AsyncNotificationComponent.h"
 
+// Scrapes one game at a time following a scrape mode: first the metadata scraper (if the mode has one),
+// then the image scraper (if it has one) and finally the download of all the media found.
 class ScraperThread
 {
 public:
-	ScraperThread(int threadId);
+	ScraperThread(int threadId, const ScrapeMode* mode);
 	void run(const ScraperSearchParams& params);
 	int updateState();
 
@@ -20,6 +23,11 @@ public:
 	int mThreadId;
 
 private:
+	enum class Stage { Metadata, Images };
+
+	void startImageSearch();
+	void startDownload();
+
 	void acceptResult(ScraperSearchResult& result)
 	{
 		mResult = result;
@@ -35,6 +43,9 @@ private:
 	}
 
 	
+	const ScrapeMode* mMode;
+	Stage mStage;
+
 	int mStatus;
 	int mErrorStatus;
 	std::string mStatusString;
@@ -59,7 +70,7 @@ public:
 	static std::string formatGameName(FileData* game);
 
 private:
-	ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, int threadCount);
+	ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, const ScrapeMode* mode, int threadCount);
 	~ThreadedScraper();
 
 	void Process();
@@ -68,6 +79,7 @@ private:
 	Window* mWindow;
 	AsyncNotificationComponent* mWndNotification;
 	
+	const ScrapeMode* mMode;
 	std::string		mCurrentGame;
 
 	std::vector<std::string> mErrors;

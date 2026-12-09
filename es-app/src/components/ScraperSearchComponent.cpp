@@ -1,4 +1,5 @@
 #include "components/ScraperSearchComponent.h"
+#include "scrapers/ScrapeMode.h"
 
 #include "components/ComponentList.h"
 #include "components/DateTimeEditComponent.h"
@@ -295,7 +296,14 @@ void ScraperSearchComponent::search(const ScraperSearchParams& params)
 		if (scraper == nullptr || !scraper->isSupportedPlatform(params.system))
 			continue;
 
-		if (std::find(excludedScrapers.cbegin(), excludedScrapers.cend(), scraperName) != excludedScrapers.cend())
+		// Image-only scrapers (SteamGridDB) have their own screens: they can't identify a game on their own
+		if (!scraper->providesMetadata())
+			continue;
+
+		if (!params.scraperFilter.empty() && params.scraperFilter != scraperName)
+			continue;
+
+		if (params.scraperFilter.empty() && std::find(excludedScrapers.cbegin(), excludedScrapers.cend(), scraperName) != excludedScrapers.cend())
 			continue;		
 
 		ScraperSearch* ss = new ScraperSearch();
@@ -312,7 +320,15 @@ void ScraperSearchComponent::search(const ScraperSearchParams& params)
 	
 	if (mScrapEngines.size() == 0)
 	{
-		std::string scraperName = Settings::getInstance()->getString("Scraper");
+		// The scraper that was asked for explicitly, otherwise the metadata scraper of the current mode
+		std::string scraperName = params.scraperFilter;
+		if (scraperName.empty())
+		{
+			auto mode = ScrapeMode::current();
+			if (mode != nullptr && mode->getMetadataScraper() != nullptr)
+				scraperName = Scraper::getScraperName(mode->getMetadataScraper());
+		}
+
 		auto scraper = Scraper::getScraper(scraperName);
 
 		ScraperSearch* ss = new ScraperSearch();
@@ -322,8 +338,8 @@ void ScraperSearchComponent::search(const ScraperSearchParams& params)
 
 		if (params.nameOverride.empty() && scraper != nullptr && scraper->isSupportedPlatform(params.system))
 			ss->searchHandle = std::make_unique<ScraperAsyncRequestsBuilder>(scraper, ss);		
-		else
-			ss->searchHandle = Scraper::getScraper(ss->name)->search(params);
+		else if (scraper != nullptr)
+			ss->searchHandle = scraper->search(params);
 
 		mScrapEngines.push_back(ss);
 	}
@@ -600,6 +616,9 @@ void ScraperSearchComponent::returnResult(ScraperSearchResult result)
 {
 	mBlockAccept = true;
 	mBusyAnim.setText(_("Downloading"));
+
+	// Media that another scraper provides in the current mode are neither downloaded nor imported
+	result.dropMedia(mInitialSearch.skipMedia);
 
 	// resolve metadata image before returning
 	if (result.hasMedia())

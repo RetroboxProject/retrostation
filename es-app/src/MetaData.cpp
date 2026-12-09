@@ -22,7 +22,8 @@ static std::map<std::string, int> KnowScrapersIds =
 	{ "ScreenScraper", 0 },
 	{ "TheGamesDB", 1 },
 	{ "HfsDB", 2 },
-	{ "ArcadeDB", 3 }
+	{ "ArcadeDB", 3 },
+	{ "SteamGridDB", 4 }
 };
 
 void MetaDataList::initMetadata()
@@ -51,6 +52,7 @@ void MetaDataList::initMetadata()
 		{ Video,            "video",       MD_PATH,                "",                 false,      _("Video"),                _("enter path to video"),		 false },
 		{ Marquee,          "marquee",     MD_PATH,                "",                 false,      _("Logo"),                 _("enter path to logo"),	     true },
 		{ Thumbnail,        "thumbnail",   MD_PATH,                "",                 false,      _("Box"),				  _("enter path to box"),		 false },
+		{ Icon,             "icon",        MD_PATH,                "",                 false,      _("Icon"),                 _("enter path to icon"),		 true },
 
 		{ FanArt,           "fanart",      MD_PATH,                "",                 false,      _("Fan art"),              _("enter path to fan art"),	 true },
 		{ TitleShot,        "titleshot",   MD_PATH,                "",                 false,      _("Title shot"),           _("enter path to title shot"), true },
@@ -467,49 +469,18 @@ void MetaDataList::resetChangedFlag()
 	mWasChanged = false;
 }
 
-void MetaDataList::importScrappedMetadata(const MetaDataList& source)
+void MetaDataList::importScrappedMetadata(const MetaDataList& source, int type, bool mediaOnly)
 {
-	int type = MetaDataImportType::Types::ALL;
-
-	if (Settings::getInstance()->getString("Scraper") == "ScreenScraper")
-	{
-		if (Settings::getInstance()->getString("ScrapperImageSrc").empty())
-			type &= ~MetaDataImportType::Types::IMAGE;
-
-		if (Settings::getInstance()->getString("ScrapperThumbSrc").empty())
-			type &= ~MetaDataImportType::Types::THUMB;
-
-		if (Settings::getInstance()->getString("ScrapperLogoSrc").empty())
-			type &= ~MetaDataImportType::Types::MARQUEE;
-
-		if (!Settings::getInstance()->getBool("ScrapeVideos"))
-			type &= ~MetaDataImportType::Types::VIDEO;
-
-		if (!Settings::getInstance()->getBool("ScrapeFanart"))
-			type &= ~MetaDataImportType::Types::FANART;
-
-		if (!Settings::getInstance()->getBool("ScrapeBoxBack"))
-			type &= ~MetaDataImportType::Types::BOXBACK;
-
-		if (!Settings::getInstance()->getBool("ScrapeTitleShot"))
-			type &= ~MetaDataImportType::Types::TITLESHOT;
-
-		if (!Settings::getInstance()->getBool("ScrapeMap"))
-			type &= ~MetaDataImportType::Types::MAP;
-
-		if (!Settings::getInstance()->getBool("ScrapeManual"))
-			type &= ~MetaDataImportType::Types::MANUAL;
-
-		if (!Settings::getInstance()->getBool("ScrapeCartridge"))
-			type &= ~MetaDataImportType::Types::CARTRIDGE;		
-	}
-
 	bool scapeNames = Settings::getInstance()->getBool("ScrapeNames");
 	bool scrapeDescription = Settings::getInstance()->getBool("ScrapeDescription");
 
 	for (auto mdd : getMDD())
 	{
 		if (mdd.isStatistic && mdd.id != MetaDataId::ScraperId)
+			continue;
+
+		// A media-only source (SteamGridDB alone) must not blank the fields it knows nothing about
+		if (mediaOnly && (mdd.type != MD_PATH || source.get(mdd.id).empty()))
 			continue;
 
 		if (mdd.id == MetaDataId::KidGame || mdd.id == MetaDataId::Tags) // Not scrapped yet
@@ -561,6 +532,9 @@ void MetaDataList::importScrappedMetadata(const MetaDataList& source)
 			continue;
 
 		if (mdd.id == MetaDataId::Cartridge && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::CARTRIDGE) != MetaDataImportType::Types::CARTRIDGE))
+			continue;
+
+		if (mdd.id == MetaDataId::Icon && (source.get(mdd.id).empty() || (type & MetaDataImportType::Types::ICON) != MetaDataImportType::Types::ICON))
 			continue;
 
 		if (mdd.id == MetaDataId::Rating && source.getFloat(mdd.id) < 0)

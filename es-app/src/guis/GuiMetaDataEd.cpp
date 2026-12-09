@@ -9,6 +9,7 @@
 #include "components/TextComponent.h"
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiGameScraper.h"
+#include "scrapers/ManualScrape.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiTextEditPopup.h"
 #include "resources/Font.h"
@@ -544,8 +545,8 @@ void GuiMetaDataEd::fetch()
 {
 //	mScraperParams.nameOverride = mScraperParams.game->getName();
 
-	GuiGameScraper* scr = new GuiGameScraper(mWindow, mScraperParams, std::bind(&GuiMetaDataEd::fetchDone, this, std::placeholders::_1));
-	mWindow->pushGui(scr);
+	// The screens of the scrape outlive the first one: the editor is told when the result is ready
+	ManualScrape::start(mWindow, mScraperParams, std::bind(&GuiMetaDataEd::fetchDone, this, std::placeholders::_1));
 }
 
 void GuiMetaDataEd::fetchDone(const ScraperSearchResult& result)
@@ -563,8 +564,15 @@ void GuiMetaDataEd::fetchDone(const ScraperSearchResult& result)
 		if (key == "rating" && result.mdl.getFloat(MetaDataId::Rating) < 0)
 			continue;
 		
+		// A scrape that only brings images leaves the text of the game alone
+		bool isMedia = key == "image" || key == "thumbnail" || key == "marquee" || key == "icon" || key == "fanart" || key == "titleshot" ||
+			key == "manual" || key == "map" || key == "video" || key == "magazine";
+
+		if (result.mediaOnly && !isMedia)
+			continue;
+
 		// Don't override medias when scrap result has nothing
-		if ((key == "image" || key == "thumbnail" || key == "marquee" || key == "fanart" || key == "titleshot" || key == "manual" || key == "map" || key == "video" || key == "magazine") && result.mdl.get(key).empty())
+		if ((key == "image" || key == "thumbnail" || key == "marquee" || key == "icon" || key == "fanart" || key == "titleshot" || key == "manual" || key == "map" || key == "video" || key == "magazine") && result.mdl.get(key).empty())
 			continue;
 
 		mEditors.at(i)->setValue(result.mdl.get(key));

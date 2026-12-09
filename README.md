@@ -228,6 +228,15 @@ If at least one game in a system has an image specified, ES will use the detaile
 
 You can also edit metadata within ES by using the metadata editor - just find the game you wish to edit on the gamelist, press Select, and choose "EDIT THIS GAME'S METADATA."
 
+### SteamGridDB
+
+Besides the metadata scrapers, EmulationStation can fetch the box art, the logo and the icon of a game from [SteamGridDB](https://www.steamgriddb.com/).
+
+* Put your API key in `SCRAPER` -> `ACCOUNTS` -> `STEAMGRIDDB` (SteamGridDB profile -> Preferences -> API).
+* In `SCRAPER` -> `SCRAPE`, `SCRAPE FROM` lists the scrape modes: a scraper alone, a scraper plus SteamGridDB images (for example `ScreenScraper + SteamGridDB`), or `SteamGridDB (images only)`, which leaves the rest of the game untouched. The `RESOURCES` tab chooses what is scraped from each source.
+* When a single game is scraped the mode is asked (unless `ASK WHAT TO SCRAPE` is off). SteamGridDB shows a list when several games share the name, then a grid with the images for each kind. Images chosen this way replace the previous ones.
+* The box art is stored with the same file name suffix as other covers (`-thumb`), the logo as `-marquee` and the icon as `-icon` (the `<icon>` tag of the gamelist).
+
 A command-line version of the scraper is also provided - just run emulationstation with `--scrape` *(currently broken)*.
 
 The switch `--ignore-gamelist` can be used to ignore the gamelist and force ES to use the non-detailed view.

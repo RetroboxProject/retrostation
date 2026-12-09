@@ -6,6 +6,9 @@
 #include "FileData.h"
 #include "SystemData.h"
 #include "scrapers/ThreadedScraper.h"
+#include "scrapers/ScrapeMode.h"
+#include "scrapers/SteamGridDBApi.h"
+#include "utils/StringUtil.h"
 #include "LocaleES.h"
 #include "GuiLoading.h"
 #include "views/gamelist/IGameListView.h"
@@ -14,7 +17,7 @@ GuiScraperStart::GuiScraperStart(Window* window)
 	: GuiSettings(window, _("SCRAPER"), true)
 {
 	addTab(_("SCRAPE"));
-	addTab(_("OPTIONS"));
+	addTab(_("RESOURCES"));
 	addTab(_("ACCOUNTS"));
 	setOnTabIndexChanged([&] { loadActivePage(); });
 
@@ -42,7 +45,7 @@ void GuiScraperStart::loadActivePage()
 		loadScrapPage();
 		break;
 	case 1:
-		loadSettingsPage();
+		loadResourcesPage();
 		break;
 	case 2:
 		loadAccountsPage();
@@ -52,45 +55,56 @@ void GuiScraperStart::loadActivePage()
 	mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
 }
 
+void GuiScraperStart::reloadLater()
+{
+	mWindow->postToUiThread([this] { loadActivePage(); });
+}
+
 void GuiScraperStart::loadScrapPage() 
 {
 	mOverwriteMedias = true;
 
-	std::string scraperName = Settings::getInstance()->getString("Scraper");
+	const ScrapeMode* mode = ScrapeMode::current();
+	if (mode == nullptr)
+	{
+		addGroup(_("SOURCE"));
+		addEntry(_("NO SCRAPER IS AVAILABLE IN THIS BUILD"), false, nullptr);
+		return;
+	}
 
-	// scrape from
-	auto scraper_list = std::make_shared< OptionListComponent< std::string > >(mWindow, _("SCRAPING DATABASE"), false);
+	// Scrape from: a scraper, or a scraper completed with SteamGridDB images
+	mModes = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SCRAPE FROM"), false);
+	for (const auto& available : ScrapeMode::getAll())
+		mModes->add(available.getLabel(), available.getId(), available.getId() == mode->getId());
 
-	// Select either the first entry of the one read from the settings, just in case the scraper from settings has vanished.
-	for (auto engine : Scraper::getScraperList())
-		scraper_list->add(engine, engine, engine == scraperName);
-
+	if (!mModes->hasSelection())
+		mModes->selectFirstItem();
 
 	addGroup(_("SOURCE"));
-	addWithLabel(_("SCRAPE FROM"), scraper_list);
+	addWithDescription(_("SCRAPE FROM"), mode->getDescription(), mModes);
 
-	if (!scraper_list->hasSelection())
+	mModes->setSelectedChangedCallback([this](const std::string& value)
 	{
-		scraper_list->selectFirstItem();
-		scraperName = scraper_list->getSelected();
-	}	
+		Settings::getInstance()->setString("Scraper", value);
+		reloadLater();
+	});
 
 	addGroup(_("FILTERS"));
 
-	auto scraper = Scraper::getScraper(scraperName);
-
-	// Media Filter
+	// Media filter: the media checked are the ones the mode scrapes (see the resources tab)
 	int mediaIdx = Settings::ScraperMediaFilter();
 	if (mediaIdx < 0 || mediaIdx > 2)
 		mediaIdx = 1;
 
 	mFilters = std::make_shared< OptionListComponent<FilterFunc> >(mWindow, _("GAMES TO SCRAPE FOR"), false);
 	mFilters->add(_("ALL"), [](FileData*) -> bool { return true; }, mediaIdx == 0);
-	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = false; return scraper->hasMissingMedia(g); }, mediaIdx == 1);
-	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, scraper](FileData* g) -> bool { mOverwriteMedias = true; return !scraper->hasAnyMedia(g); }, mediaIdx == 2);
+	mFilters->add(_("GAMES MISSING ANY MEDIA"), [this, mode](FileData* g) -> bool { mOverwriteMedias = false; return mode->hasMissingMedia(g); }, mediaIdx == 1);
+	mFilters->add(_("GAMES MISSING ALL MEDIA"), [this, mode](FileData* g) -> bool { mOverwriteMedias = true; return !mode->hasAnyMedia(g); }, mediaIdx == 2);
 	addWithLabel(_("GAMES TO SCRAPE FOR"), mFilters);
 
-	// Date Filter
+	// Date filter
+	const std::string dateName = mode->getScrapeDateName();
+
 	auto now = Utils::Time::now();
 	auto isOlderThan = [now](const std::string& scraper, FileData* f, int days)
 	{
@@ -107,12 +121,12 @@ void GuiScraperStart::loadScrapPage()
 
 	mDateFilters = std::make_shared< OptionListComponent<FilterFunc> >(mWindow, _("IGNORE RECENTLY SCRAPED GAMES"), false);
 	mDateFilters->add(_("NO"), [](FileData*) -> bool { return true; }, idx == 0);
-	mDateFilters->add(_("LAST DAY"), [this, scraperName, isOlderThan](FileData* g) -> bool { return isOlderThan(scraperName, g, 1); }, idx == 1);
-	mDateFilters->add(_("LAST WEEK"), [this, scraperName, isOlderThan](FileData* g) -> bool { return isOlderThan(scraperName, g, 7); }, idx == 2);
-	mDateFilters->add(_("LAST 15 DAYS"), [this, scraperName, isOlderThan](FileData* g) -> bool { return isOlderThan(scraperName, g, 15); }, idx == 3);
-	mDateFilters->add(_("LAST MONTH"), [this, scraperName, isOlderThan](FileData* g) -> bool { return isOlderThan(scraperName, g, 31); }, idx == 4);
-	mDateFilters->add(_("LAST 3 MONTHS"), [this, scraperName, isOlderThan](FileData* g) -> bool { return isOlderThan(scraperName, g, 90); }, idx == 5);
-	mDateFilters->add(_("LAST YEAR"), [this, scraperName, isOlderThan](FileData* g) -> bool { return isOlderThan(scraperName, g, 365); }, idx == 6);
+	mDateFilters->add(_("LAST DAY"), [dateName, isOlderThan](FileData* g) -> bool { return isOlderThan(dateName, g, 1); }, idx == 1);
+	mDateFilters->add(_("LAST WEEK"), [dateName, isOlderThan](FileData* g) -> bool { return isOlderThan(dateName, g, 7); }, idx == 2);
+	mDateFilters->add(_("LAST 15 DAYS"), [dateName, isOlderThan](FileData* g) -> bool { return isOlderThan(dateName, g, 15); }, idx == 3);
+	mDateFilters->add(_("LAST MONTH"), [dateName, isOlderThan](FileData* g) -> bool { return isOlderThan(dateName, g, 31); }, idx == 4);
+	mDateFilters->add(_("LAST 3 MONTHS"), [dateName, isOlderThan](FileData* g) -> bool { return isOlderThan(dateName, g, 90); }, idx == 5);
+	mDateFilters->add(_("LAST YEAR"), [dateName, isOlderThan](FileData* g) -> bool { return isOlderThan(dateName, g, 365); }, idx == 6);
 	addWithLabel(_("IGNORE RECENTLY SCRAPED GAMES"), mDateFilters);
 
 	addSaveFunc([this]
@@ -121,7 +135,7 @@ void GuiScraperStart::loadScrapPage()
 		Settings::setRecentlyScrappedFilter(mDateFilters->getSelectedIndex());
 	});
 
-	// System Filter
+	// System filter
 	std::string currentSystem;
 
 	if (ViewController::get()->getState().viewing == ViewController::GAME_LIST)
@@ -144,29 +158,49 @@ void GuiScraperStart::loadScrapPage()
 	mSystems = std::make_shared<OptionListComponent<SystemData*>>(mWindow, _("SYSTEMS INCLUDED"), true);
 
 	for (auto system : SystemData::sSystemVector)
-		if (system->isGameSystem() && !system->isCollection() && !system->hasPlatformId(PlatformIds::PLATFORM_IGNORE) && scraper->isSupportedPlatform(system))
+		if (system->isGameSystem() && !system->isCollection() && !system->hasPlatformId(PlatformIds::PLATFORM_IGNORE) && mode->supportsSystem(system))
 			mSystems->add(system->getFullName(), system, currentSystem.empty() ? !system->getPlatformIds().empty() : system->getName() == currentSystem && !system->getPlatformIds().empty());
 
 	addWithLabel(_("SYSTEMS INCLUDED"), mSystems);
 
 	mMenu.clearButtons();
 	mMenu.addButton(_("SCRAPE NOW"), _("START"), std::bind(&GuiScraperStart::pressedStart, this));
-
-	scraper_list->setSelectedChangedCallback([this, scraperName, scraper_list](std::string value) { Settings::getInstance()->setString("Scraper", value); });
 }
 
-void GuiScraperStart::loadSettingsPage() 
+// What is scraped, from which source and what is replaced. The rows depend on the scrape mode, and the
+// media a scraper can't provide are not offered at all.
+void GuiScraperStart::loadResourcesPage() 
 {
-	auto scrap = Scraper::getScraper();
-	if (scrap == nullptr)
+	const ScrapeMode* mode = ScrapeMode::current();
+	if (mode == nullptr)
 		return;
 
-	addGroup(_("SETTINGS"));
+	Scraper* metadataScraper = mode->getMetadataScraper();
+	Scraper* imageScraper = mode->getImageScraper();
 
-	std::string scraper = Scraper::getScraperName(scrap);
+	if (metadataScraper != nullptr)
+	{
+		addGroup(Utils::String::toUpper(Scraper::getScraperName(metadataScraper)));
 
+		const std::set<MetaDataId> imageMedia = mode->getImageScraperMedia();
+		addScreenScraperSources(metadataScraper, imageMedia.count(MetaDataId::Thumbnail) != 0, imageMedia.count(MetaDataId::Marquee) != 0);
+		addMetadataOptions(mode);
+		addMediaSwitches(metadataScraper);
+	}
+
+	if (imageScraper != nullptr)
+		addSteamGridDBResources();
+
+	addSwitch(_("OVERWRITE MEDIAS"), "ScrapeOverWrite", true);
+
+	addManualScrapeOptions();
+}
+
+// Type lists of ScreenScraper-like providers: image, box and logo each come in several flavours
+void GuiScraperStart::addScreenScraperSources(Scraper* scrap, bool boxFromImageScraper, bool logoFromImageScraper)
+{
 	std::string imageSourceName = Settings::getInstance()->getString("ScrapperImageSrc");
-	auto imageSource = std::make_shared< OptionListComponent<std::string> >(mWindow, _("IMAGE SOURCE"), false);
+	std::shared_ptr<OptionListComponent<std::string>> imageSource;
 
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Screenshot) ||
 		scrap->isMediaSupported(Scraper::ScraperMediaSource::Box2d) ||
@@ -175,7 +209,7 @@ void GuiScraperStart::loadSettingsPage()
 		scrap->isMediaSupported(Scraper::ScraperMediaSource::FanArt) ||
 		scrap->isMediaSupported(Scraper::ScraperMediaSource::TitleShot))
 	{
-		// Image source : <image> tag
+		imageSource = std::make_shared< OptionListComponent<std::string> >(mWindow, _("IMAGE SOURCE"), false);
 
 		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Screenshot))
 			imageSource->add(_("SCREENSHOT"), "ss", imageSourceName == "ss");
@@ -207,9 +241,9 @@ void GuiScraperStart::loadSettingsPage()
 		addSaveFunc([imageSource] { Settings::getInstance()->setString("ScrapperImageSrc", imageSource->getSelected()); });
 	}
 
-	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Box2d) || scrap->isMediaSupported(Scraper::ScraperMediaSource::Box3d))
+	// Box source: <thumbnail> tag
+	if (!boxFromImageScraper && (scrap->isMediaSupported(Scraper::ScraperMediaSource::Box2d) || scrap->isMediaSupported(Scraper::ScraperMediaSource::Box3d)))
 	{
-		// Box source : <thumbnail> tag
 		std::string thumbSourceName = Settings::getInstance()->getString("ScrapperThumbSrc");
 		auto thumbSource = std::make_shared< OptionListComponent<std::string> >(mWindow, _("BOX SOURCE"), false);
 		thumbSource->add(_("NONE"), "", thumbSourceName.empty());
@@ -217,7 +251,7 @@ void GuiScraperStart::loadSettingsPage()
 		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Box2d))
 			thumbSource->add(_("BOX 2D"), "box-2D", thumbSourceName == "box-2D");
 
-		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Box3d))//if (scraper == "HfsDB")
+		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Box3d))
 			thumbSource->add(_("BOX 3D"), "box-3D", thumbSourceName == "box-3D");
 
 		if (!thumbSource->hasSelection())
@@ -226,7 +260,9 @@ void GuiScraperStart::loadSettingsPage()
 		addWithLabel(_("BOX SOURCE"), thumbSource);
 		addSaveFunc([thumbSource] { Settings::getInstance()->setString("ScrapperThumbSrc", thumbSource->getSelected()); });
 
-		imageSource->setSelectedChangedCallback([this, scrap, thumbSource](std::string value)
+		// The box can't be both the image and the box
+		if (imageSource != nullptr)
+			imageSource->setSelectedChangedCallback([scrap, thumbSource](std::string value)
 			{
 				if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Box2d))
 				{
@@ -246,21 +282,21 @@ void GuiScraperStart::loadSettingsPage()
 			});
 	}
 
-	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Marquee) || scrap->isMediaSupported(Scraper::ScraperMediaSource::Wheel) || scrap->isMediaSupported(Scraper::ScraperMediaSource::WheelHD))
+	// Logo source: <marquee> tag
+	if (!logoFromImageScraper && (scrap->isMediaSupported(Scraper::ScraperMediaSource::Marquee) || scrap->isMediaSupported(Scraper::ScraperMediaSource::Wheel) || scrap->isMediaSupported(Scraper::ScraperMediaSource::WheelHD)))
 	{
-		// Logo source : <marquee> tag
 		std::string logoSourceName = Settings::getInstance()->getString("ScrapperLogoSrc");
 
 		auto logoSource = std::make_shared< OptionListComponent<std::string> >(mWindow, _("LOGO SOURCE"), false);
 		logoSource->add(_("NONE"), "", logoSourceName.empty());
 
 		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Wheel))
+		{
 			logoSource->add(_("HD WHEEL"), "wheel-hd", logoSourceName == "wheel-hd");
-
-		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Wheel))
 			logoSource->add(_("WHEEL"), "wheel", logoSourceName == "wheel");
+		}
 
-		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Marquee)) // if (scraper == "HfsDB")
+		if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Marquee))
 			logoSource->add(_("MARQUEE"), "marquee", logoSourceName == "marquee");
 
 		if (!logoSource->hasSelection())
@@ -269,6 +305,21 @@ void GuiScraperStart::loadSettingsPage()
 		addWithLabel(_("LOGO SOURCE"), logoSource);
 		addSaveFunc([logoSource] { Settings::getInstance()->setString("ScrapperLogoSrc", logoSource->getSelected()); });
 	}
+}
+
+void GuiScraperStart::addSteamGridDBResources()
+{
+	addGroup(_("STEAMGRIDDB IMAGES"));
+
+	addSwitch(_("BOX ART"), _("Cover of the game, same file name as the other covers"), "ScrapeSteamGridDBBox", true, nullptr);
+	addSwitch(_("LOGO"), _("Logo of the game, stored as the marquee"), "ScrapeSteamGridDBLogo", true, nullptr);
+	addSwitch(_("ICON"), _("Square icon, stored with the -icon suffix"), "ScrapeSteamGridDBIcon", true, nullptr);
+}
+
+// Text of the game and the options that depend on the scraper providing it
+void GuiScraperStart::addMetadataOptions(const ScrapeMode* mode)
+{
+	Scraper* scrap = mode->getMetadataScraper();
 
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Region))
 	{
@@ -285,16 +336,16 @@ void GuiScraperStart::loadSettingsPage()
 
 	addSwitch(_("OVERWRITE NAMES"), "ScrapeNames", true);
 	addSwitch(_("OVERWRITE DESCRIPTIONS"), "ScrapeDescription", true);
-	addSwitch(_("OVERWRITE MEDIAS"), "ScrapeOverWrite", true);
-
-	addGroup(_("SCRAPE FOR"));
 
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::ShortTitle))
 		addSwitch(_("SHORT NAME"), "ScrapeShortTitle", true);
 
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Ratings))
 		addSwitch(_("COMMUNITY RATING"), "ScrapeRatings", true);
+}
 
+void GuiScraperStart::addMediaSwitches(Scraper* scrap)
+{
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Video))
 		addSwitch(_("VIDEO"), "ScrapeVideos", true);
 
@@ -310,34 +361,28 @@ void GuiScraperStart::loadSettingsPage()
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Map))
 		addSwitch(_("MAP"), "ScrapeMap", true);
 
-	/*
-	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::TitleShot))
-	addSwitch(_("SCRAPE TITLESHOT"), "ScrapeTitleShot", true);
-
-	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Cartridge))
-	addSwitch(_("SCRAPE CARTRIDGE"), "ScrapeCartridge", true);
-	*/
-
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::Manual))
 		addSwitch(_("MANUAL"), "ScrapeManual", true);
 
 	if (scrap->isMediaSupported(Scraper::ScraperMediaSource::PadToKey))
 		addSwitch(_("PADTOKEY SETTINGS"), "ScrapePadToKey", true);
+}
 
-
+void GuiScraperStart::addManualScrapeOptions()
+{
 	addGroup(_("MANUAL SCRAPE"));
+
+	addSwitch(_("ASK WHAT TO SCRAPE"), _("Choose the scrape mode each time a single game is scraped"), "ScraperAskMode", true, nullptr);
 
 	auto excludedScrapers = Utils::String::split(Settings::getInstance()->getString("DisabledManualScrapers"), ';');
 
-	// scrape from
 	auto scraper_list = std::make_shared<OptionListComponent<std::string>>(mWindow, _("INCLUDED SCRAPERS"), true);
 
-	// Select either the first entry of the one read from the settings, just in case the scraper from settings has vanished.
 	for (auto engine : Scraper::getScraperList())
 		scraper_list->add(engine, engine, std::find(excludedScrapers.cbegin(), excludedScrapers.cend(), engine) == excludedScrapers.cend());
 
 	addWithLabel(_("INCLUDED SCRAPERS"), scraper_list);
-	addSaveFunc([this, scraper_list]
+	addSaveFunc([scraper_list]
 		{
 			Utils::String::stringVector scraperNames = scraper_list->getSelectedObjects();
 
@@ -359,6 +404,9 @@ void GuiScraperStart::loadAccountsPage()
 	addGroup(_("IGDB"));
 	addInputTextConfigRow(_("CLIENT ID"), "IGDBClientID", false, true);
 	addInputTextConfigRow(_("CLIENT SECRET"), "IGDBSecret", true, true);
+
+	addGroup(_("STEAMGRIDDB"));
+	addInputTextConfigRow(_("API KEY"), SteamGridDB::API_KEY_SETTING, true, true);
 }
 
 void GuiScraperStart::pressedStart()
@@ -397,7 +445,7 @@ void GuiScraperStart::start()
 	mWindow->pushGui(new GuiLoading<std::queue<ScraperSearchParams>>(mWindow, _("PLEASE WAIT"),
 		[this](IGuiLoadingHandler* gui)
 		{
-			return getSearches(mSystems->getSelectedObjects(), mFilters->getSelected(), mDateFilters->getSelected(), gui);
+			return getSearches(mSystems->getSelectedObjects(), ScrapeMode::current(), mFilters->getSelected(), mDateFilters->getSelected(), gui);
 		},
 		[this](std::queue<ScraperSearchParams> searches)
 		{
@@ -411,7 +459,7 @@ void GuiScraperStart::start()
 		}));
 }
 
-std::queue<ScraperSearchParams> GuiScraperStart::getSearches(std::vector<SystemData*> systems, FilterFunc mediaSelector, FilterFunc dateSelector, IGuiLoadingHandler* handler)
+std::queue<ScraperSearchParams> GuiScraperStart::getSearches(std::vector<SystemData*> systems, const ScrapeMode* mode, FilterFunc mediaSelector, FilterFunc dateSelector, IGuiLoadingHandler* handler)
 {
 	std::queue<ScraperSearchParams> queue;
 

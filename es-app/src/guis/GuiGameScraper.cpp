@@ -44,7 +44,12 @@ GuiGameScraper::GuiGameScraper(Window* window, ScraperSearchParams params, std::
 
 	BuildButtonGrid(false);
 
-	mSearch->setAcceptCallback([this, doneFunc](const ScraperSearchResult& result) { doneFunc(result); close(); });
+	mSearch->setAcceptCallback([this, doneFunc](const ScraperSearchResult& result)
+	{
+		mDoneFunc = doneFunc;
+		mAcceptedResult = result;
+		close();
+	});
 	mSearch->setCancelCallback([&] { delete this; });
 	mSearch->setSearchStartingCallback([&] { BuildButtonGrid(false); });
 	mSearch->setSearchDoneCallback([&] { BuildButtonGrid(true); });
@@ -116,8 +121,18 @@ void GuiGameScraper::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
-	if(mClose)
+	if (mClose)
+	{
+		// Closed before reporting: what the callback opens must end up on top of the screens, not under this one
+		auto doneFunc = mDoneFunc;
+		auto result = mAcceptedResult;
+
+		PowerSaver::resume();
 		delete this;
+
+		if (doneFunc != nullptr)
+			doneFunc(result);
+	}
 }
 
 std::vector<HelpPrompt> GuiGameScraper::getHelpPrompts()

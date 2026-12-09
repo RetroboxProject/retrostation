@@ -12,8 +12,8 @@
 ThreadedScraper* ThreadedScraper::mInstance = nullptr;
 bool ThreadedScraper::mPaused = false;
 
-ThreadedScraper::ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, int threadCount)
-	: mSearchQueue(searches), mWindow(window)
+ThreadedScraper::ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, const ScrapeMode* mode, int threadCount)
+	: mSearchQueue(searches), mWindow(window), mMode(mode)
 {
 	mExitCode = ASYNC_IN_PROGRESS;
 	mTotal = (int) mSearchQueue.size();
@@ -30,7 +30,7 @@ void ThreadedScraper::Process()
 		if (mSearchQueue.size() == 0)
 			break;
 
-		ScraperThread* thread = new ScraperThread(i);
+		ScraperThread* thread = new ScraperThread(i, mMode);
 		mScraperThreads.push_back(thread);
 		ProcessNextGame(thread);
 	}
@@ -69,9 +69,11 @@ std::string ThreadedScraper::formatGameName(FileData* game)
 	return "["+game->getSystemName()+"] " + game->getName();
 }
 
-ScraperThread::ScraperThread(int threadId)
+ScraperThread::ScraperThread(int threadId, const ScrapeMode* mode)
 {
 	mThreadId = threadId;
+	mMode = mode;
+	mStage = Stage::Metadata;
 	mErrorStatus = 0;
 	mStatus = ASYNC_IN_PROGRESS;
 }
@@ -85,7 +87,36 @@ void ScraperThread::run(const ScraperSearchParams& params)
 	mSearch = params;
 	mMDResolveHandle.reset();
 
-	mSearchHandle = Scraper::getScraper()->search(params);
+	// The media of the image scraper are not taken from the metadata scraper
+	mSearch.skipMedia = mMode->getImageScraperMedia();
+
+	Scraper* metadataScraper = mMode->getMetadataScraper();
+	if (metadataScraper != nullptr)
+	{
+		mStage = Stage::Metadata;
+		mSearchHandle = metadataScraper->search(mSearch);
+	}
+	else
+		startImageSearch();
+}
+
+void ScraperThread::startImageSearch()
+{
+	mStage = Stage::Images;
+	mSearchHandle = mMode->getImageScraper()->search(mSearch);
+}
+
+void ScraperThread::startDownload()
+{
+	mResult.importTypes = mMode->getImportTypes();
+
+	if (mResult.hasMedia())
+		mMDResolveHandle = mResult.resolveMetaDataAssets(mSearch);
+	else
+	{
+		mStatus = ASYNC_DONE;
+		mErrorStatus = 0;
+	}
 }
 
 int ScraperThread::updateState()
@@ -101,23 +132,44 @@ int ScraperThread::updateState()
 
 		mSearchHandle.reset();
 
-		if (status == ASYNC_DONE)
+		if (status == ASYNC_ERROR)
+			processError(httpCode, statusString);
+		else if (status == ASYNC_DONE && mStage == Stage::Metadata)
 		{
-			if (results.size() > 0)
+			if (!results.empty())
 			{
-				if (results[0].hasMedia())
-					mMDResolveHandle = results[0].resolveMetaDataAssets(mSearch);
-				else
-					acceptResult(results[0]);
+				mResult = results[0];
+				mResult.dropMedia(mSearch.skipMedia);
+			}
+
+			if (mMode->usesImageScraper())
+			{
+				// A game that the metadata scraper did not identify can still get the media of the image scraper
+				if (results.empty())
+					mResult.mediaOnly = true;
+
+				startImageSearch();
 			}
 			else
-			{
-				mStatus = ASYNC_DONE;
-				mErrorStatus = 0;
-			}
+				startDownload();
 		}
-		else if (status == ASYNC_ERROR)
-			processError(httpCode, statusString);
+		else if (status == ASYNC_DONE)
+		{
+			// Image stage: add the media of the image scraper to what the metadata scraper found
+			if (!results.empty())
+			{
+				mResult.importMedia(results[0], mMode->getImageScraperMedia());
+
+				if (mMode->isImagesOnly())
+				{
+					mResult.mdl.set(MetaDataId::Name, results[0].mdl.getName());
+					mResult.scraper = results[0].scraper;
+					mResult.mediaOnly = true;
+				}
+			}
+
+			startDownload();
+		}
 	}
 
 	if (mMDResolveHandle && mMDResolveHandle->status() != ASYNC_IN_PROGRESS)
@@ -235,23 +287,28 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 	LOG(LogDebug) << "ThreadedScraper::acceptResult >>";
 
 	ScraperSearchResult& result = thread.getResult();
-	if (result.mdl.getName().empty())
+	const std::string dateName = mMode->getScrapeDateName();
+
+	// Nothing was found: remember that the game was looked for
+	if (result.mdl.getName().empty() && !result.mediaOnly)
 	{		
-		auto scraperName = Scraper::getScraperName(Scraper::getScraper());
-		thread.getSearchParams().game->getMetadata().setScrapeDate(scraperName);
+		thread.getSearchParams().game->getMetadata().setScrapeDate(dateName);
 		return;
 	}
 
 	ScraperSearchParams& search = thread.getSearchParams();
 	auto game = search.game;
 
-	mWindow->postToUiThread([game, result]()
+	mWindow->postToUiThread([game, result, dateName]()
 	{
 		LOG(LogDebug) << "ThreadedScraper::importScrappedMetadata";
 		game->importP2k(result.p2k);
-		game->getMetadata().importScrappedMetadata(result.mdl);
-		game->detectLanguageAndRegion(true);
-		game->getMetadata().setScrapeDate(result.scraper);
+		game->getMetadata().importScrappedMetadata(result.mdl, result.importTypes, result.mediaOnly);
+
+		if (!result.mediaOnly)
+			game->detectLanguageAndRegion(true);
+
+		game->getMetadata().setScrapeDate(result.scraper.empty() ? dateName : result.scraper);
 
 		LOG(LogDebug) << "ThreadedScraper::saveToGamelistRecovery";
 		saveToGamelistRecovery(game);
@@ -265,8 +322,12 @@ void ThreadedScraper::start(Window* window, const std::queue<ScraperSearchParams
 	if (ThreadedScraper::mInstance != nullptr)
 		return;
 
+	const ScrapeMode* mode = ScrapeMode::current();
+	if (mode == nullptr)
+		return;
+
 	std::string error;
-	int threadCount = Scraper::getScraper()->getThreadCount(error);
+	int threadCount = mode->getThreadCount(error);
 	if (threadCount < 0)
 	{
 		window->pushGui(new GuiMsgBox(window, _("AN ERROR OCCURRED") + std::string(" :\r\n") + error));
@@ -276,7 +337,7 @@ void ThreadedScraper::start(Window* window, const std::queue<ScraperSearchParams
 	if (threadCount == 0)
 		threadCount = 1;
 
-	ThreadedScraper::mInstance = new ThreadedScraper(window, searches, threadCount);
+	ThreadedScraper::mInstance = new ThreadedScraper(window, searches, mode, threadCount);
 
 	try
 	{
