@@ -323,10 +323,17 @@ void GuiSteamGridDbPicker::render(const Transform4x4f& parentTrans)
 
 	for (size_t i = 0; i < mTiles.size(); i++)
 	{
-		const Vector4f& rect = mTileRects[i];
+		// The preview keeps the aspect of the image: what is drawn around it follows the image, not the cell
+		Vector4f rect = mTileRects[i];
 
-		// Frame behind every preview so transparent logos and icons can be seen, and the cursor on the selected one
-		Renderer::drawRect(rect.x(), rect.y(), rect.z(), rect.w(), (theme->Text.selectorColor & 0xFFFFFF00) | 0x30);
+		const Vector2f imageSize = mTiles[i]->getSize();
+		if (imageSize.x() > 0 && imageSize.y() > 0)
+		{
+			const Vector3f pos = mTiles[i]->getPosition();
+			rect = Vector4f(pos.x() - imageSize.x() / 2, pos.y() - imageSize.y() / 2, imageSize.x(), imageSize.y());
+		}
+
+		mTiles[i]->render(trans);
 
 		if ((int) i == mCursor)
 		{
@@ -338,8 +345,6 @@ void GuiSteamGridDbPicker::render(const Transform4x4f& parentTrans)
 			Renderer::drawRect(rect.x() - border, rect.y(), border, rect.w(), color);
 			Renderer::drawRect(rect.x() + rect.z(), rect.y(), border, rect.w(), color);
 		}
-
-		mTiles[i]->render(trans);
 	}
 }
 
