@@ -98,6 +98,33 @@ namespace
 		return runtimeDir() + "/home.json";
 	}
 
+	// Runs one of Retrobox's commands without waiting for it. A bare command name (with or without
+	// arguments) is one of Retrobox's scripts, which are not in ES' PATH: it is looked for in their directory.
+	void runRetroboxCommand(std::string command)
+	{
+		if (command.empty())
+			return;
+
+		const size_t space = command.find(' ');
+		const std::string name = command.substr(0, space);
+		if (name.find('/') == std::string::npos)
+		{
+			const std::string script = retroboxScript(name);
+			if (Utils::FileSystem::exists(script))
+				command = "\"" + script + "\"" + (space == std::string::npos ? "" : command.substr(space));
+		}
+
+		Utils::Platform::ProcessStartInfo info(command);
+		info.waitForExit = false;
+		info.showWindow = false;
+		info.window = nullptr;
+
+		// the game's captured output is in the default files: do not overwrite it
+		info.stderrFilename = "es_resume_stderr.log";
+		info.stdoutFilename = "es_resume_stdout.log";
+		info.run();
+	}
+
 	// Tells whoever maps the controllers for the game (retrobox-inputd) whether ES is the
 	// window in front, so it does not also feed ES with the game's keys
 	void writeHomeState(bool focused)
@@ -139,6 +166,9 @@ namespace
 			return;
 
 		writeHomeState(focused);
+
+		// the game waits while ES is in front (the command reads what was just written)
+		runRetroboxCommand(Settings::getInstance()->getString("HomePauseCommand"));
 
 		Window* window = sCurrent->data.window;
 		if (focused)
@@ -429,29 +459,8 @@ void GameSession::resume()
 
 	last = now;
 
-	std::string command = Settings::getInstance()->getString("HomeResumeCommand");
-	if (command.empty())
-		return;
-
-	// a bare command name is one of Retrobox's scripts, which are not in ES' PATH
-	if (command.find_first_of("/ ") == std::string::npos)
-	{
-		const std::string script = retroboxScript(command);
-		if (Utils::FileSystem::exists(script))
-			command = "\"" + script + "\"";
-	}
-
-	LOG(LogInfo) << "Bringing the running game back: " << command;
-
-	Utils::Platform::ProcessStartInfo info(command);
-	info.waitForExit = false;
-	info.showWindow = false;
-	info.window = nullptr;
-
-	// the game's captured output is in the default files: do not overwrite it
-	info.stderrFilename = "es_resume_stderr.log";
-	info.stdoutFilename = "es_resume_stdout.log";
-	info.run();
+	LOG(LogInfo) << "Bringing the running game back";
+	runRetroboxCommand(Settings::getInstance()->getString("HomeResumeCommand"));
 }
 
 FileData* GameSession::findGame(const std::string& systemName, const std::string& path)
