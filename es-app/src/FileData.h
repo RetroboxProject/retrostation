@@ -152,6 +152,13 @@ public:
 
 	bool		launchGame(Window* window, LaunchGameOptions options = LaunchGameOptions());
 
+	// Home mode (see GameSession): the end of a game that ran while ES stayed alive. Called on the
+	// UI thread with the game looked up again, and exactly once per session.
+	bool		finishAsyncSession(Window* window, LaunchGameOptions options, int exitCode, time_t tstart, const std::string& p2kConv);
+
+	// The same for a game that is not in the lists any more: only what does not need the game
+	static void finishOrphanedSession(Window* window, int exitCode, const std::string& p2kConv);
+
 	static void resetSettings();
 	
 	virtual const MetaDataList& getMetadata() const { return mMetadata; }
@@ -198,9 +205,9 @@ public:
 
 private:
 	bool finishGameLaunch(Window* window, LaunchGameOptions options, FileData* gameToUpdate,
-		SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode);
+		SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode, bool windowKept = false);
 	std::string getKeyboardMappingFilePath();
-	std::string getMessageFromExitCode(int exitCode);
+	static std::string getMessageFromExitCode(int exitCode);
 	MetaDataList mMetadata;
 
 protected:	

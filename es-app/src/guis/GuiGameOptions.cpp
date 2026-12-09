@@ -1,3 +1,4 @@
+#include "GameSession.h"
 #include "GuiGameOptions.h"
 #include "guis/GuiRommDownload.h"
 #include "romm/RommDownloader.h"
@@ -255,6 +256,12 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 		{
 			mMenu.addEntry(isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game]
 			{
+				if (GameSession::isRunningGame(game))
+				{
+					mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+					return;
+				}
+
 				mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
 					[this, game]
 				{
@@ -532,6 +539,11 @@ void GuiGameOptions::deleteGame(FileData* file)
 
 	auto sourceFile = file->getSourceFileData();
 
+	// the running game is still in use, and its entry is needed to end the session
+	// (the menus tell the user before getting here)
+	if (GameSession::isRunningGame(sourceFile))
+		return;
+
 	auto sys = sourceFile->getSystem();
 	if (sys->isGroupChildSystem())
 		sys = sys->getParentGroupSystem();
@@ -574,7 +586,16 @@ void GuiGameOptions::openMetaDataEd()
 	if (file->getType() == GAME)
 	{
 		auto sourceFile = file->getSourceFileData();
-		deleteBtnFunc = [sourceFile] { GuiGameOptions::deleteGame(sourceFile); };
+		deleteBtnFunc = [this, sourceFile]
+		{
+			if (GameSession::isRunningGame(sourceFile))
+			{
+				mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+				return;
+			}
+
+			GuiGameOptions::deleteGame(sourceFile);
+		};
 	}
 
 	SystemData* system = file->getSystem();

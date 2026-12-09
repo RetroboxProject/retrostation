@@ -15,6 +15,7 @@
 #include "guis/GuiMsgBox.h"
 #include "utils/FileSystemUtil.h"
 #include "views/ViewController.h"
+#include "GameSession.h"
 #include "CollectionSystemManager.h"
 #include "EmulationStation.h"
 #include "InputManager.h"
@@ -922,8 +923,19 @@ int main(int argc, char* argv[])
 			  if(eventTaken)
 			    continue;
 #endif
+				// Home mode: Hotkey + the resume button brings the running game back
+				if (GameSession::isResumeChord(event))
+				{
+					GameSession::resume();
+					continue;
+				}
+
 				// Retrobox: the hotkey's shortcuts are not the menus'
 				if (isHotkeyShortcut(event))
+					continue;
+
+				// Home mode: ES is behind a running game, whose inputs are not ES'
+				if (GameSession::dropsInputWhileAway(event))
 					continue;
 
 
@@ -1028,6 +1040,9 @@ int main(int argc, char* argv[])
 
 		Renderer::swapBuffers();		
 	}
+
+	// Home mode: a game may still be running behind ES
+	GameSession::shutdown(&window);
 
 	// Retrobox: the themes go away from here on
 	Settings::getInstance()->setSavedCallback(nullptr);

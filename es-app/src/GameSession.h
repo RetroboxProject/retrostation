@@ -1,0 +1,74 @@
+#pragma once
+#ifndef ES_APP_GAME_SESSION_H
+#define ES_APP_GAME_SESSION_H
+
+#include "FileData.h"
+#include "utils/Platform.h"
+
+#include <SDL_events.h>
+#include <ctime>
+#include <memory>
+#include <string>
+
+class Window;
+
+// A game that runs while EmulationStation stays alive behind it ("Home mode", setting
+// HomeMode). ES is not blocked by the game: a thread waits for the process and tells the
+// UI thread when it is over, and ES can be brought back to the front while the game runs.
+//
+// What a session keeps is copied, never borrowed: the game is identified by its system's
+// name and its path, and looked up again when the session ends, because the lists may be
+// rebuilt in between (see deferReload). Everything here runs on the UI thread, except the
+// thread that waits for the process, which only posts to the UI thread.
+//
+// Not available on Windows: homeModeEnabled() is false there.
+class GameSession
+{
+public:
+	struct Data
+	{
+		Data() : window(nullptr), startTime(0) {}
+
+		Window* window;
+		std::string systemName;
+		std::string path; // of the source game
+		LaunchGameOptions options; // saveStateInfo is not used: see saveState
+		std::unique_ptr<SaveState> saveState; // private copy of the state the game started from
+		std::string p2kConv;
+		time_t startTime;
+	};
+
+	// The setting is on and this platform can do it
+	static bool homeModeEnabled();
+
+	// A session exists, from the start of the process until its end has been handled
+	static bool isActive();
+
+	// Whether this is the game of the active session (a game that runs cannot be deleted)
+	static bool isRunningGame(FileData* game);
+
+	// Starts the process and registers the session. Returns false when the process could
+	// not be started: nothing is registered then and the caller ends the launch itself.
+	static bool start(Data&& data, const Utils::Platform::ProcessStartInfo& process);
+
+	// While a session is active the game lists must not be rebuilt: the reload is kept and
+	// done when the session ends. Returns true when it was kept.
+	static bool deferReload(Window* window, bool deleteCurrentGui, bool doCallExternalTriggers, bool updateGameLists);
+
+	// While ES is not in front of a running game, the presses of its inputs are dropped
+	// (releases still go through, so nothing stays held).
+	static bool dropsInputWhileAway(const SDL_Event& event);
+
+	// Hotkey + the resume button (setting HomeResumeButton, "b" by default), seen as the
+	// button is let go with the hotkey still held. True for the event that completes it.
+	static bool isResumeChord(const SDL_Event& event);
+
+	// Brings the game back to the front, with the command of the setting HomeResumeCommand
+	static void resume();
+
+	// ES is closing: ends the game, waits a little for the session to finish and, if it
+	// does not, leaves it alone (nothing will touch the window afterwards)
+	static void shutdown(Window* window);
+};
+
+#endif // ES_APP_GAME_SESSION_H

@@ -74,6 +74,29 @@ public:
 		WindowFocus::setLaunchScreen(nullptr);
 	}
 
+	// Home mode: the popup closes by itself after this long, in case the game's window never takes
+	// the focus (0: it stays until it does)
+	void setAutoClose(int milliseconds)
+	{
+		mAutoCloseMs = milliseconds;
+	}
+
+	void update(int deltaTime) override
+	{
+		GuiComponent::update(deltaTime);
+
+		if (mAutoCloseMs <= 0 || mAutoCloseRequested)
+			return;
+
+		mElapsedMs += deltaTime;
+		if (mElapsedMs >= mAutoCloseMs)
+		{
+			// not from here: the window is going through its stack
+			mAutoCloseRequested = true;
+			mWindow->postToUiThread([] { WindowFocus::closeLaunchScreen(); });
+		}
+	}
+
 	// Closes the popup, if it is up
 	static void close()
 	{
@@ -87,6 +110,10 @@ public:
 	}
 
 private:
+	int mAutoCloseMs = 0;
+	int mElapsedMs = 0;
+	bool mAutoCloseRequested = false;
+
 	NinePatchComponent mBackground;
 	std::shared_ptr<TextComponent> mTitle;
 	std::shared_ptr<TextComponent> mName;

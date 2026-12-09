@@ -21,6 +21,8 @@ namespace WindowFocus
 	{
 		bool focused = true;
 		std::function<void()> closeLaunchScreen;
+		// Called after every focus change, once it has been applied (see GameSession)
+		std::function<void(bool)> onChanged;
 	};
 
 	inline State& state()
@@ -78,6 +80,17 @@ namespace WindowFocus
 		// the launch popup only lives until the emulator takes the focus
 		if (!focused)
 			closeLaunchScreen();
+
+		// work on a copy: the listener may replace itself
+		std::function<void(bool)> changed = s.onChanged;
+		if (changed)
+			changed(focused);
+	}
+
+	// Whoever wants to know when the focus changes (null removes it)
+	inline void setFocusListener(const std::function<void(bool)>& listener)
+	{
+		state().onChanged = listener;
 	}
 
 	// Returns true when the event is a focus change, which it has already applied

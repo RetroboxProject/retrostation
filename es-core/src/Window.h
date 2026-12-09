@@ -92,6 +92,10 @@ public:
 	void unregisterPostedFunctions(void* data);
 	void reactivateGui();
 
+	// Hides every component as deinit() does, but keeps the renderer and the resources:
+	// for a window that stays alive behind a running game.
+	void suspendGui();
+
 	void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
 
 	std::shared_ptr<BatteryIndicatorComponent>	getBatteryIndicator() { return mBatteryIndicator; }
@@ -112,10 +116,12 @@ public:
 	void processStorageRequest(std::string line);
 	void setReloadGamelistsCallback(const std::function<void()>& func);
 
+	// Runs what postToUiThread queued; update() does it every frame (see GameSession::shutdown)
+	void processPostedFunctions();
+
 private:
 	std::vector<GuiComponent*> hitTest(int x, int y);
 
-	void processPostedFunctions();
 	void renderSindenBorders();
 
 	std::vector<AsyncNotificationComponent*> mAsyncNotificationComponent;

@@ -60,6 +60,36 @@ namespace Utils
 #endif
 		}
 
+#ifndef WIN32
+		std::string ProcessStartInfo::buildShellCommand() const
+		{
+			// getting the output when in a pipe is not easy...
+			// https://stackoverflow.com/questions/1221833/pipe-output-and-capture-exit-status-in-bash
+			std::string cmdOutput = "((((" + command + " 2> " + Utils::FileSystem::combine(Paths::getLogPath(), stderrFilename) + " ; echo $? >&3) | head -300 > " + Utils::FileSystem::combine(Paths::getLogPath(), stdoutFilename) + ") 3>&1) | (read xs; exit $xs))";
+			if (!Log::enabled())
+			  cmdOutput = "((((" + command + " 2> /dev/null ; echo $? >&3) | head -300 > /dev/null) 3>&1) | (read xs; exit $xs))";
+
+			return cmdOutput;
+		}
+
+		pid_t ProcessStartInfo::spawn() const
+		{
+			if (command.empty())
+				return -1;
+
+			const std::string cmdOutput = buildShellCommand();
+
+			pid_t child = fork();
+			if (child == 0)
+			{
+				execl("/bin/sh", "sh", "-c", cmdOutput.c_str(), (char *) NULL);
+				_exit(127); // execl failed
+			}
+
+			return child;
+		}
+#endif
+
 		int ProcessStartInfo::run() const
 		{
 			if (command.empty())
@@ -161,11 +191,7 @@ namespace Utils
 
 			return 1;
 #else
-			// getting the output when in a pipe is not easy...
-			// https://stackoverflow.com/questions/1221833/pipe-output-and-capture-exit-status-in-bash
-			std::string cmdOutput = "((((" + cmd_utf8 + " 2> " + Utils::FileSystem::combine(Paths::getLogPath(), stderrFilename) + " ; echo $? >&3) | head -300 > " + Utils::FileSystem::combine(Paths::getLogPath(), stdoutFilename) + ") 3>&1) | (read xs; exit $xs))";
-			if (!Log::enabled())
-			  cmdOutput = "((((" + cmd_utf8 + " 2> /dev/null ; echo $? >&3) | head -300 > /dev/null) 3>&1) | (read xs; exit $xs))";
+			const std::string cmdOutput = buildShellCommand();
 
 			if (waitForExit) {
 			  // system() would block the UI thread until the game ends, and with it the

@@ -1,4 +1,5 @@
 #include "FileData.h"
+#include "GameSession.h"
 #include "romm/RommPlaySessions.h"
 #include "romm/RommSaves.h"
 #include "guis/GuiRommSaves.h"
@@ -789,6 +790,9 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	if (command.empty())
 		return false;
 
+	// Home mode: ES stays alive behind the game (see GameSession)
+	const bool home = GameSession::homeModeEnabled();
+
 	// setupSaveState() stores the restoration information on the selected state.
 	// Keep a private copy for this launch: refreshing the repository destroys its
 	// states, so a borrowed pointer cannot safely be used for finalization.
@@ -808,8 +812,10 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	AudioManager::getInstance()->deinit();
 	VolumeControl::getInstance()->deinit();
 
-	bool hideWindow = Settings::getInstance()->getBool("HideWindow");
-	window->deinit(hideWindow);
+	// ES has to stay usable behind a game in Home mode, so its window is never hidden nor emptied then
+	bool hideWindow = !home && Settings::getInstance()->getBool("HideWindow");
+	if (!home)
+		window->deinit(hideWindow);
 	
 	const std::string rom = Utils::FileSystem::getEscapedPath(getPath());
 	const std::string basename = Utils::FileSystem::getStem(getPath());
@@ -835,15 +841,71 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	process.window = hideWindow ? NULL : window;
 	
 	Romm::setGameRunning(true); // RomM background work waits while the game runs
+
+	if (home)
+	{
+		// Nothing here is borrowed from the lists: the session identifies the game by its
+		// system and path, and looks it up again when the game is over.
+		GameSession::Data data;
+		data.window = window;
+		data.systemName = system->getName();
+		data.path = gameToUpdate->getPath();
+		data.options = options;
+		data.options.saveStateInfo = nullptr;
+		if (options.saveStateInfo != nullptr)
+			data.saveState.reset(new SaveState(*options.saveStateInfo));
+		data.p2kConv = p2kConv;
+		data.startTime = tstart;
+
+		// the end of the launch happens later, when the process is over
+		if (GameSession::start(std::move(data), process))
+			return true;
+
+		// the process could not be started: end the launch here, as a game that failed at once
+		return finishGameLaunch(window, options, gameToUpdate, system, hideWindow, tstart, p2kConv, 1, true);
+	}
+
 	int exitCode = process.run();
 	return finishGameLaunch(window, options, gameToUpdate, system, hideWindow, tstart, p2kConv, exitCode);
+}
+
+bool FileData::finishAsyncSession(Window* window, LaunchGameOptions options, int exitCode, time_t tstart, const std::string& p2kConv)
+{
+	FileData* source = getSourceFileData();
+	return source->finishGameLaunch(window, options, source, source->getSystem(), false, tstart, p2kConv, exitCode, true);
+}
+
+void FileData::finishOrphanedSession(Window* window, int exitCode, const std::string& p2kConv)
+{
+	Romm::setGameRunning(false);
+	WatchersManager::resume();
+
+	mRunningGame = nullptr;
+
+	Utils::FileSystem::FileSystemCache::reset();
+
+	if (!p2kConv.empty())
+		Utils::FileSystem::removeFile(p2kConv);
+
+	Scripting::fireEvent("game-end");
+
+	VolumeControl::getInstance()->init();
+	AudioManager::getInstance()->init();
+
+	window->normalizeNextUpdate();
+	window->reactivateGui();
+
+	AudioManager::getInstance()->playRandomMusic();
+
+	if (exitCode >= 200 && exitCode <= 300)
+		window->pushGui(new GuiMsgBox(window, _("AN ERROR OCCURRED") + ":\r\n" + getMessageFromExitCode(exitCode), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 }
 
 // Run on the UI thread after the launched process has ended. The arguments and
 // their pointees currently remain alive because launchGame waits synchronously;
 // an asynchronous caller will need to own them for the entire session.
 bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileData* gameToUpdate,
-	SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode)
+	SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode, bool windowKept)
 {
 	Romm::setGameRunning(false);
 	
@@ -878,7 +940,11 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 
 	Scripting::fireEvent("game-end");
 
-	if (!hideWindow && Settings::getInstance()->getBool("HideWindowFullReinit"))
+	if (windowKept)
+	{
+		// Home mode: the window and its resources were never released
+	}
+	else if (!hideWindow && Settings::getInstance()->getBool("HideWindowFullReinit"))
 	{
 		ResourceManager::getInstance()->reloadAll();
 		window->deinit();

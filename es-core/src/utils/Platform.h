@@ -3,6 +3,9 @@
 #define ES_CORE_PLATFORM_H
 
 #include <string>
+#ifndef WIN32
+#include <sys/types.h>
+#endif
 
 #ifdef WIN32
 #include <Windows.h>
@@ -34,6 +37,16 @@ namespace Utils
 			ProcessStartInfo(const std::string& cmd);
 
 			int run() const;
+
+#ifndef WIN32
+			// The shell command run() hands to /bin/sh: it captures the logs and carries the
+			// exit status of the command through the last stage of the pipe.
+			std::string buildShellCommand() const;
+
+			// Starts buildShellCommand() in a child without waiting for it. Returns the
+			// child's pid, or -1 when fork() failed. The caller must reap the child.
+			pid_t spawn() const;
+#endif
 
 			std::string command;			
 			bool waitForExit;

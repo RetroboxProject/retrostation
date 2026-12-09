@@ -1,4 +1,5 @@
 #include "Window.h"
+#include "WindowFocus.h"
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -183,6 +184,17 @@ void Window::reactivateGui()
 
 	if (peekGui())
 		peekGui()->updateHelpPrompts();
+}
+
+void Window::suspendGui()
+{
+	resetMenuBackgroundShader();
+
+	for (auto extra : mScreenExtras)
+		extra->onHide();
+
+	for (auto i = mGuiStack.cbegin(); i != mGuiStack.cend(); i++)
+		(*i)->onHide();
 }
 
 void Window::deinit(bool deinitRenderer)
@@ -767,7 +779,8 @@ void Window::render()
 	Renderer::setMatrix(transform);
 
 	unsigned int screensaverTime = (unsigned int)Settings::ScreenSaverTime();
-	if (mTimeSinceLastInput >= screensaverTime && screensaverTime != 0)
+	// not while the window is away behind a game: nothing of it is shown then
+	if (mTimeSinceLastInput >= screensaverTime && screensaverTime != 0 && WindowFocus::hasFocus())
 		startScreenSaver();
 
 	// Render notifications

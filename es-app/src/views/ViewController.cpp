@@ -39,6 +39,7 @@
 #include "guis/GuiNetPlay.h"
 #include "Gamelist.h"
 #include "guis/GuiLaunchScreen.h"
+#include "GameSession.h"
 #include "RetroboxMenuTheme.h"
 
 ViewController* ViewController::sInstance = nullptr;
@@ -481,6 +482,22 @@ bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 
 static const int RETURN_HOLD = 250;
 
+// In Home mode, how long the launch popup stays if the game's window does not take the focus
+static const int LAUNCH_POPUP_TIMEOUT = 10000;
+
+void ViewController::onGameSessionFinished(FileData* game)
+{
+	GuiLaunchScreen::close();
+	GuiComponent::isLaunchTransitionRunning = false;
+	mLockInput = false;
+
+	if (mCurrentView)
+		mCurrentView->onShow();
+
+	if (game != nullptr)
+		onFileChanged(game, FILE_METADATA_CHANGED);
+}
+
 // Complete the UI side of a launch after the game session has been finalized.
 // This is still called synchronously; a future asynchronous session must first
 // arrange safe ownership of the controller and game before invoking it later.
@@ -721,18 +738,40 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	// of the old styles as the game transition explicitly keeps them working.
 	{
 		const std::string popupStyle = Settings::GameTransitionStyle();
-		if (popupStyle.empty() || popupStyle == "auto" || popupStyle == "popup")
+
+		// Home mode always uses the popup: the other styles are built around a game that blocks ES
+		const bool home = GameSession::homeModeEnabled();
+		if (home || popupStyle.empty() || popupStyle == "auto" || popupStyle == "popup")
 		{
 			mLockInput = true;
 			GuiComponent::isLaunchTransitionRunning = true;
 
-			mWindow->pushGui(new GuiLaunchScreen(mWindow, game));
+			auto popup = new GuiLaunchScreen(mWindow, game);
+			if (home)
+				popup->setAutoClose(LAUNCH_POPUP_TIMEOUT);
 
-			// the launch blocks the UI thread until the game is over, so draw the popup first
+			mWindow->pushGui(popup);
+
+			// the launch may block the UI thread until the game is over, so draw the popup first
 			mWindow->render();
 			Renderer::swapBuffers();
 
 			const bool reloadGames = doLaunchGame(game, options);
+
+			if (GameSession::isActive())
+			{
+				// Home mode: the game runs on its own, ES stays alive behind it. The popup closes
+				// when the game takes the focus (or after a while if it does not) and the end of
+				// the launch is handled by onGameSessionFinished.
+				if (reloadGames)
+					GameSession::deferReload(mWindow, false, false, false);
+
+				GuiComponent::isLaunchTransitionRunning = false;
+				mLockInput = false;
+				mWindow->normalizeNextUpdate();
+				return;
+			}
+
 			finishLaunchTransition(game, reloadGames, LaunchReturnStyle::Popup, origCamera, center, zoom);
 
 			mWindow->normalizeNextUpdate();
@@ -1495,6 +1534,10 @@ void ViewController::onScreenSaverDeactivate()
 void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool doCallExternalTriggers, bool updateGameLists)
 {
 	if (sInstance == nullptr)
+		return;
+
+	// The running game belongs to the lists that are about to be rebuilt: wait for it to end
+	if (GameSession::deferReload(window, deleteCurrentGui, doCallExternalTriggers, updateGameLists))
 		return;
 
 	bool parseGamelistOnly = Settings::ParseGamelistOnly();

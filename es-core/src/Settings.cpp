@@ -363,6 +363,12 @@ void Settings::setDefaults()
 
 	mBoolMap["HideWindowFullReinit"] = false;
 
+	// Home mode: ES stays alive behind the running game and can be brought back to the front
+	// (see GameSession). Off: the game blocks ES, as it always did.
+	mBoolMap["HomeMode"] = false;
+	mStringMap["HomeResumeButton"] = "b"; // with the hotkey, to go back to the game from ES
+	mStringMap["HomeResumeCommand"] = "retrobox-resume"; // brings the game's window to the front
+
 	mIntMap["WindowWidth"]   = 0;
 	mIntMap["WindowHeight"]  = 0;
 	mIntMap["ScreenWidth"]   = 0;

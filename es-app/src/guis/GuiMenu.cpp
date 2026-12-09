@@ -1073,6 +1073,14 @@ void GuiMenu::openDeveloperSettings()
 	s->addSaveFunc([hideWindowScreen] { Settings::getInstance()->setBool("HideWindow", hideWindowScreen->getState()); });
 #endif
 
+#ifndef WIN32
+	// Home mode: ES stays alive behind the running game (needs retrobox-resume to come back to it)
+	auto homeMode = std::make_shared<SwitchComponent>(mWindow);
+	homeMode->setState(Settings::getInstance()->getBool("HomeMode"));
+	s->addWithLabel(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), homeMode);
+	s->addSaveFunc([homeMode] { Settings::getInstance()->setBool("HomeMode", homeMode->getState()); });
+#endif
+
 #if defined(WIN32) && !defined(_DEBUG)
 	// full exit
 	auto fullExitMenu = std::make_shared<SwitchComponent>(mWindow);

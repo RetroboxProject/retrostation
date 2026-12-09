@@ -1,4 +1,5 @@
 #include "GuiGamelistOptions.h"
+#include "GameSession.h"
 #include "guis/GuiGamelistFilter.h"
 #include "scrapers/Scraper.h"
 #include "views/gamelist/IGameListView.h"
@@ -481,6 +482,13 @@ void GuiGamelistOptions::openMetaDataEd()
 		deleteBtnFunc = [this, file, system]
 		{
 			auto pThis = this;
+
+			// the running game is still in use, and its entry is needed to end the session
+			if (GameSession::isRunningGame(file))
+			{
+				mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+				return;
+			}
 
 			CollectionSystemManager::get()->deleteCollectionFiles(file);
 			file->deleteGameFiles();

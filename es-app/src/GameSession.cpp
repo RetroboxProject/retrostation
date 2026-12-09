@@ -1,0 +1,436 @@
+#include "GameSession.h"
+
+#include "views/ViewController.h"
+#include "ApiSystem.h"
+#include "InputManager.h"
+#include "Log.h"
+#include "Settings.h"
+#include "SystemData.h"
+#include "Window.h"
+#include "WindowFocus.h"
+#include "utils/FileSystemUtil.h"
+
+#include <SDL.h>
+
+#ifndef WIN32
+
+#include <atomic>
+#include <cerrno>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <map>
+#include <mutex>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <thread>
+#include <unistd.h>
+
+namespace
+{
+	// How long ES waits for a game to quit when ES itself is closing
+	const Uint32 SHUTDOWN_WAIT_MS = 10000;
+
+	// Axis values beyond this are a push, not noise
+	const int AXIS_PUSH = 8192;
+
+	// Shared with the thread that waits for the process. The thread posts under the lock
+	// and shutdown() cancels under it, so nothing is posted to a window that is gone.
+	struct Watch
+	{
+		std::mutex mutex;
+		bool cancelled = false;
+	};
+
+	struct Session
+	{
+		GameSession::Data data;
+		unsigned int id = 0;
+		pid_t pid = -1;
+		std::shared_ptr<Watch> watch;
+		bool finished = false;
+	};
+
+	// UI thread only
+	std::shared_ptr<Session> sCurrent;
+	unsigned int sNextId = 1;
+
+	struct PendingReload
+	{
+		bool pending = false;
+		Window* window = nullptr;
+		bool deleteCurrentGui = false;
+		bool doCallExternalTriggers = false;
+		bool updateGameLists = false;
+	};
+
+	PendingReload sPending;
+
+	// Where Retrobox's other programs look for what ES publishes (the same directory as session.json)
+	std::string runtimeDir()
+	{
+		const char* explicitDir = getenv("RETROBOX_RUNTIME_DIR");
+		if (explicitDir != nullptr && *explicitDir != '\0')
+			return explicitDir;
+
+		const char* xdg = getenv("XDG_RUNTIME_DIR");
+		if (xdg != nullptr && xdg[0] == '/')
+			return std::string(xdg) + "/retrobox";
+
+		return "/tmp/retrobox-" + std::to_string((long)getuid());
+	}
+
+	std::string homeFile()
+	{
+		return runtimeDir() + "/home.json";
+	}
+
+	// Tells whoever maps the controllers for the game (retrobox-inputd) whether ES is the
+	// window in front, so it does not also feed ES with the game's keys
+	void writeHomeState(bool focused)
+	{
+		const std::string dir = runtimeDir();
+		Utils::FileSystem::createDirectory(dir);
+
+		const std::string file = homeFile();
+		const std::string temporary = file + ".tmp";
+		{
+			std::ofstream out(temporary, std::ios::trunc);
+			out << "{\"version\":1,\"pid\":" << (long)getpid() << ",\"focused\":" << (focused ? "true" : "false") << "}\n";
+			if (!out)
+				return;
+		}
+
+		if (rename(temporary.c_str(), file.c_str()) != 0)
+			unlink(temporary.c_str());
+	}
+
+	void removeHomeState()
+	{
+		unlink(homeFile().c_str());
+	}
+
+	FileData* resolveGame(const std::string& systemName, const std::string& path)
+	{
+		SystemData* system = SystemData::getSystem(systemName);
+		if (system == nullptr || system->getRootFolder() == nullptr)
+			return nullptr;
+
+		FileData* game = system->getRootFolder()->FindByPath(path);
+		return (game != nullptr && game->getType() == GAME) ? game : nullptr;
+	}
+
+	void onFocusChanged(bool focused)
+	{
+		if (!sCurrent || sCurrent->finished)
+			return;
+
+		writeHomeState(focused);
+
+		Window* window = sCurrent->data.window;
+		if (focused)
+			window->reactivateGui();
+		else
+			window->suspendGui();
+	}
+
+	// On the UI thread, once the process is over: ends the launch exactly once
+	void onProcessExit(unsigned int id, int exitCode)
+	{
+		if (!sCurrent || sCurrent->id != id || sCurrent->finished)
+			return;
+
+		std::shared_ptr<Session> session = sCurrent;
+		session->finished = true;
+
+		WindowFocus::setFocusListener(nullptr);
+
+		LaunchGameOptions options = session->data.options;
+		options.saveStateInfo = session->data.saveState.get();
+
+		// the lists may have been rebuilt, or the game removed: look it up again
+		FileData* game = resolveGame(session->data.systemName, session->data.path);
+
+		try
+		{
+			if (game != nullptr)
+				game->finishAsyncSession(session->data.window, options, exitCode, session->data.startTime, session->data.p2kConv);
+			else
+			{
+				LOG(LogWarning) << "The game of the session is gone from the lists: " << session->data.path;
+				FileData::finishOrphanedSession(session->data.window, exitCode, session->data.p2kConv);
+			}
+		}
+		catch (...)
+		{
+			LOG(LogError) << "The end of the game session failed";
+		}
+
+		removeHomeState();
+
+		// from here on the lists can be rebuilt again
+		sCurrent.reset();
+
+		ViewController::get()->onGameSessionFinished(game);
+
+		if (sPending.pending)
+		{
+			const PendingReload reload = sPending;
+			sPending = PendingReload();
+			ViewController::reloadAllGames(reload.window, reload.deleteCurrentGui, reload.doCallExternalTriggers, reload.updateGameLists);
+		}
+	}
+}
+
+bool GameSession::homeModeEnabled()
+{
+	return Settings::getInstance()->getBool("HomeMode");
+}
+
+bool GameSession::isActive()
+{
+	return sCurrent != nullptr;
+}
+
+bool GameSession::isRunningGame(FileData* game)
+{
+	if (!sCurrent || game == nullptr)
+		return false;
+
+	FileData* source = game->getSourceFileData();
+	return source != nullptr && source->getSystem() != nullptr &&
+		source->getSystem()->getName() == sCurrent->data.systemName && source->getPath() == sCurrent->data.path;
+}
+
+bool GameSession::start(Data&& data, const Utils::Platform::ProcessStartInfo& process)
+{
+	if (sCurrent)
+		return false;
+
+	const pid_t pid = process.spawn();
+	if (pid < 0)
+	{
+		LOG(LogError) << "Could not start the game process";
+		return false;
+	}
+
+	auto session = std::make_shared<Session>();
+	session->data = std::move(data);
+	session->id = sNextId++;
+	session->pid = pid;
+	session->watch = std::make_shared<Watch>();
+	sCurrent = session;
+
+	// ES is in front until the game's window takes the focus
+	writeHomeState(false);
+	WindowFocus::setFocusListener([](bool focused) { onFocusChanged(focused); });
+
+	std::thread([watch = session->watch, pid, id = session->id, window = session->data.window]
+	{
+		int status = 0;
+		pid_t result;
+		do
+		{
+			result = waitpid(pid, &status, 0);
+		}
+		while (result < 0 && errno == EINTR);
+
+		// same reading of the status as the synchronous launch: a status that cannot be known is a failure
+		int exitCode = 1;
+		if (result == pid)
+		{
+			if (WIFEXITED(status))
+				exitCode = WEXITSTATUS(status);
+			else if (WIFSIGNALED(status))
+				exitCode = 128 + WTERMSIG(status);
+		}
+
+		std::lock_guard<std::mutex> lock(watch->mutex);
+		if (watch->cancelled)
+			return;
+
+		window->postToUiThread([id, exitCode] { onProcessExit(id, exitCode); });
+	}).detach();
+
+	return true;
+}
+
+bool GameSession::deferReload(Window* window, bool deleteCurrentGui, bool doCallExternalTriggers, bool updateGameLists)
+{
+	if (!sCurrent)
+		return false;
+
+	sPending.pending = true;
+	sPending.window = window;
+	sPending.deleteCurrentGui |= deleteCurrentGui;
+	sPending.doCallExternalTriggers |= doCallExternalTriggers;
+	sPending.updateGameLists |= updateGameLists;
+
+	LOG(LogInfo) << "A game is running: the reload of the game lists waits for it to end";
+	return true;
+}
+
+bool GameSession::dropsInputWhileAway(const SDL_Event& event)
+{
+	if (!sCurrent || WindowFocus::hasFocus())
+		return false;
+
+	switch (event.type)
+	{
+	case SDL_KEYDOWN:
+	case SDL_JOYBUTTONDOWN:
+	case SDL_CONTROLLERBUTTONDOWN:
+	case SDL_MOUSEBUTTONDOWN:
+	case SDL_FINGERDOWN:
+		return true;
+
+	case SDL_JOYHATMOTION:
+		return event.jhat.value != SDL_HAT_CENTERED;
+
+	case SDL_JOYAXISMOTION:
+		return event.jaxis.value > AXIS_PUSH || event.jaxis.value < -AXIS_PUSH;
+	}
+
+	return false;
+}
+
+bool GameSession::isResumeChord(const SDL_Event& event)
+{
+	struct Chord
+	{
+		bool hotkey = false;
+		bool armed = false;
+	};
+
+	static std::map<SDL_JoystickID, Chord> chords;
+
+	if (event.type == SDL_JOYDEVICEREMOVED)
+	{
+		chords.erase(event.jdevice.which);
+		return false;
+	}
+
+	if (event.type != SDL_JOYBUTTONDOWN && event.type != SDL_JOYBUTTONUP)
+		return false;
+
+	if (!sCurrent)
+	{
+		chords.clear();
+		return false;
+	}
+
+	const SDL_JoystickID which = event.jbutton.which;
+	InputConfig* config = InputManager::getInstance()->getInputConfigByDevice(which);
+	if (config == nullptr)
+		return false;
+
+	const bool pressed = event.jbutton.state == SDL_PRESSED;
+	const Input input = Input(which, TYPE_BUTTON, event.jbutton.button, pressed, false);
+	Chord& chord = chords[which];
+
+	if (config->isMappedTo("hotkey", input))
+	{
+		chord.hotkey = pressed;
+		if (!pressed)
+			chord.armed = false;
+
+		return false;
+	}
+
+	const std::string button = Settings::getInstance()->getString("HomeResumeButton");
+	if (button.empty() || !config->isMappedTo(button, input))
+	{
+		// anything else pressed in between is another shortcut
+		if (pressed)
+			chord.armed = false;
+
+		return false;
+	}
+
+	if (pressed)
+	{
+		chord.armed = chord.hotkey;
+		return false;
+	}
+
+	// The button is let go: the chord is complete if the hotkey is still held. Acting on
+	// the release, not the press, keeps the game from seeing the press go by as it gets
+	// the focus back (Hotkey+B is RetroArch's menu).
+	const bool complete = chord.armed && chord.hotkey;
+	chord.armed = false;
+
+	return complete && WindowFocus::hasFocus();
+}
+
+void GameSession::resume()
+{
+	static Uint32 last = 0;
+
+	if (!sCurrent)
+		return;
+
+	const Uint32 now = SDL_GetTicks();
+	if (last != 0 && now - last < 1000)
+		return;
+
+	last = now;
+
+	const std::string command = Settings::getInstance()->getString("HomeResumeCommand");
+	if (command.empty())
+		return;
+
+	LOG(LogInfo) << "Bringing the running game back: " << command;
+
+	Utils::Platform::ProcessStartInfo info(command);
+	info.waitForExit = false;
+	info.showWindow = false;
+	info.window = nullptr;
+
+	// the game's captured output is in the default files: do not overwrite it
+	info.stderrFilename = "es_resume_stderr.log";
+	info.stdoutFilename = "es_resume_stdout.log";
+	info.run();
+}
+
+void GameSession::shutdown(Window* window)
+{
+	if (!sCurrent)
+		return;
+
+	LOG(LogInfo) << "ES is closing with a game running: asking it to quit";
+	ApiSystem::getInstance()->emuKill();
+
+	const Uint32 start = SDL_GetTicks();
+	while (sCurrent && SDL_GetTicks() - start < SHUTDOWN_WAIT_MS)
+	{
+		window->processPostedFunctions();
+		SDL_Delay(20);
+	}
+
+	if (!sCurrent)
+		return;
+
+	LOG(LogWarning) << "The game did not quit in time: it is left running";
+
+	{
+		std::lock_guard<std::mutex> lock(sCurrent->watch->mutex);
+		sCurrent->watch->cancelled = true;
+	}
+
+	WindowFocus::setFocusListener(nullptr);
+	removeHomeState();
+}
+
+#else // WIN32: a game always blocks ES there
+
+bool GameSession::homeModeEnabled() { return false; }
+bool GameSession::isActive() { return false; }
+bool GameSession::isRunningGame(FileData*) { return false; }
+bool GameSession::start(Data&&, const Utils::Platform::ProcessStartInfo&) { return false; }
+bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }
+bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
+bool GameSession::isResumeChord(const SDL_Event&) { return false; }
+void GameSession::resume() {}
+void GameSession::shutdown(Window*) {}
+
+#endif
