@@ -3011,7 +3011,9 @@ std::string ApiSystem::getHostsName()
 bool ApiSystem::emuKill()
 {
 	LOG(LogDebug) << "ApiSystem::emuKill";
-	return executeScript("batocera-es-swissknife --emukill");
+	// retrobox-emukill ends the running game the way the window's X button does and falls back
+	// to signals; with ES in front (Home mode) it knows not to close the frontend
+	return executeScript("\"" + retroboxScript("retrobox-emukill") + "\"");
 }
 
 void ApiSystem::suspend()
