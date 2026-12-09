@@ -45,9 +45,9 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 	auto ctlBehavior = std::make_shared< OptionListComponent<std::string> >(mWindow, _("SCREENSAVER TYPE"), false);
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
-		ctlBehavior->addRange({ "dim", "black", "random video", "slideshow", "suspend" }, ssBehavior);
+		ctlBehavior->addRange({ "dim", "black", "fade", "random video", "slideshow", "suspend" }, ssBehavior);
 	else
-		ctlBehavior->addRange({ "dim", "black", "random video", "slideshow" }, ssBehavior);
+		ctlBehavior->addRange({ "dim", "black", "fade", "random video", "slideshow" }, ssBehavior);
 
 	addWithLabel(_("SCREENSAVER TYPE"), ctlBehavior, selectItem == 1);
 	ctlBehavior->setSelectedChangedCallback([this](const std::string& name)

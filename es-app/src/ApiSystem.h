@@ -137,6 +137,9 @@ struct KeyboardtopadDevice
   std::vector<KeyboardtopadKey> keys;
 };
 
+// Path of one of Retrobox' scripts (RETROBOX_ROOTDIR/bin, /opt/retrobox/bin by default)
+std::string retroboxScript(const std::string& name);
+
 class ApiSystem : public IPdfHandler, public IExternalActivity
 {
 public:

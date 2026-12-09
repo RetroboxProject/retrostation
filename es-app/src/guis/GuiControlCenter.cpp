@@ -1,3 +1,4 @@
+#include "ApiSystem.h"
 #include "guis/GuiControlCenter.h"
 
 #include "controlcenter/CcShell.h"
@@ -2046,13 +2047,13 @@ bool GuiControlCenter::input(InputConfig* config, Input input)
 	if (config->getDeviceId() != DEVICE_MOUSE)
 		mShowFocus = true;
 
-	// The card holds the pads while it has the focus, hotkeygen and evmapy don't see them :
+	// The card holds the pads while it has the focus, the hotkey daemon doesn't see them :
 	// hotkey + start still quits the game, once the card is gone
 	if (config->isMappedTo("hotkey", input))
 		mHotkeyDown = input.value != 0;
 	else if (mHotkeyDown && input.value != 0 && config->isMappedTo("start", input))
 	{
-		mCloseActions.push_back("batocera-es-swissknife --emupid >/dev/null && hotkeygen --send exit");
+		mCloseActions.push_back("\"" + retroboxScript("retrobox-emukill") + "\"");
 		close();
 		return true;
 	}

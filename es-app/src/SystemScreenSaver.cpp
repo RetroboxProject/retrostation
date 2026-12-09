@@ -40,6 +40,8 @@ SystemScreenSaver::SystemScreenSaver(Window* window) :
 	mGamesWithImagesLoaded(false),
 	mState(STATE_INACTIVE),
 	mOpacity(0.0f),
+	mBlack(false),
+	mBlackAlpha(1.0f),
 	mTimer(0),
 	mSystemName(""),
 	mGameName(""),
@@ -75,7 +77,7 @@ bool SystemScreenSaver::isScreenSaverActive()
 int SystemScreenSaver::getNextUpdateTimeout()
 {
 	// Fades and video require continuous rendering.
-	if (mState != STATE_SCREENSAVER_ACTIVE || mVideoScreensaver)
+	if (mState != STATE_SCREENSAVER_ACTIVE || mVideoScreensaver || mBlackAlpha < 1.0f)
 		return 0;
 
 	// Black/dim periodically wake for polling-based input such as lightguns.
@@ -100,6 +102,11 @@ void SystemScreenSaver::startScreenSaver()
 	std::string screensaver_behavior = Settings::getInstance()->getString("ScreenSaverBehavior");
 
 	bool loadingNext = mLoadingNext;
+
+	// With a game running behind ES nothing else makes sense (no video nor sound, no suspending the game):
+	// the screen goes black, fading
+	if (GameSession::isActive())
+		screensaver_behavior = "fade";
 
 	if (mState == STATE_INACTIVE)
 		Scripting::fireEvent("screensaver-start", screensaver_behavior);
@@ -226,6 +233,9 @@ void SystemScreenSaver::startScreenSaver()
 	// No videos. Just use a standard screensaver
 	mState = STATE_SCREENSAVER_ACTIVE;
 	mCurrentGame = NULL;
+
+	mBlack = (screensaver_behavior != "dim");
+	mBlackAlpha = (screensaver_behavior == "fade" && PowerSaver::getMode() != PowerSaver::INSTANT) ? 0.0f : 1.0f;
 }
 
 void SystemScreenSaver::stopScreenSaver()
@@ -262,6 +272,7 @@ void SystemScreenSaver::stopScreenSaver()
 
 	// we need this to loop through different videos
 	mState = STATE_INACTIVE;
+	mBlack = false;
 	PowerSaver::runningScreenSaver(false);
 
 	// Exiting screen saver -> Restore sound
@@ -323,10 +334,12 @@ void SystemScreenSaver::renderScreenSaver()
 	}
 	else if (mState != STATE_INACTIVE)
 	{
-		std::string screensaver_behavior = Settings::getInstance()->getString("ScreenSaverBehavior");
-
 		Renderer::setMatrix(Transform4x4f::Identity());
-		unsigned char color = screensaver_behavior == "dim" ? 0x000000A0 : 0x000000FF;
+		unsigned int color = mBlack ? 0x000000FF : 0x000000A0;
+
+		// "fade" (also forced while a game runs) darkens progressively
+		if (mBlack && mBlackAlpha < 1.0f)
+			color = (unsigned int)(mBlackAlpha * 255.0f);
 		Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), color, color);
 	}
 }
@@ -521,6 +534,9 @@ void SystemScreenSaver::update(int deltaTime)
 	}
 	else if (mState == STATE_SCREENSAVER_ACTIVE)
 	{
+		if (mBlack && mBlackAlpha < 1.0f)
+			mBlackAlpha = std::min(1.0f, mBlackAlpha + (float)deltaTime / FADE_TIME);
+
 		// Update the timer that swaps the videos
 		mTimer += deltaTime;
 		if (mTimer >= mVideoChangeTime)

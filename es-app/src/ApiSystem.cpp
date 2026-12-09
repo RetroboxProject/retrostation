@@ -53,7 +53,7 @@
 
 // Retrobox keeps its scripts in its own tree, not in /usr/bin: retrobox-core
 // exports RETROBOX_ROOTDIR (and installs to /opt/retrobox by default).
-static std::string retroboxScript(const std::string& name)
+std::string retroboxScript(const std::string& name)
 {
 	const char* root = getenv("RETROBOX_ROOTDIR");
 	return std::string(root != nullptr && *root != '\0' ? root : "/opt/retrobox") + "/bin/" + name;
@@ -93,7 +93,6 @@ static std::string findSevenZip()
 #define script_preupdategamelists "batocera-preupdate-gamelists-hook";
 #define script_timezones "batocera-timezone"; // get, detect, set "X"
 #define script_padsinfos "batocera-padsinfo";
-#define script_swissknife "batocera-es-swissknife"; // --emukill"
 */
 
 ApiSystem::ApiSystem() { }

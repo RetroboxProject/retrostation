@@ -22,7 +22,8 @@
 class GuiLaunchScreen : public GuiComponent
 {
 public:
-	GuiLaunchScreen(Window* window, FileData* game) : GuiComponent(window), mBackground(window, ":/frame.png")
+	// animate: opens exactly like the Start menu (see GuiMenu): it fades and scales in while moving to its place
+	GuiLaunchScreen(Window* window, FileData* game, bool animate = false) : GuiComponent(window), mBackground(window, ":/frame.png")
 	{
 		auto theme = ThemeData::getMenuTheme();
 
@@ -58,7 +59,11 @@ public:
 		addRow(mSystem, padding);
 
 		setSize(width, y);
-		setPosition((screenWidth - width) / 2.0f, (screenHeight - y) / 2.0f);
+		const Vector2f target((screenWidth - width) / 2.0f, (screenHeight - y) / 2.0f);
+		if (animate)
+			animateTo(target);
+		else
+			setPosition(target.x(), target.y());
 
 		addChild(&mBackground);
 		addChild(mTitle.get());

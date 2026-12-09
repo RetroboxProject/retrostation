@@ -812,7 +812,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			mLockInput = true;
 			GuiComponent::isLaunchTransitionRunning = true;
 
-			auto popup = new GuiLaunchScreen(mWindow, game);
+			auto popup = new GuiLaunchScreen(mWindow, game, home);
 			if (home)
 				popup->setAutoClose(LAUNCH_POPUP_TIMEOUT);
 

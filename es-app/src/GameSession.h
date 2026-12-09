@@ -42,6 +42,10 @@ public:
 	// The setting is on and this platform can do it
 	static bool homeModeEnabled();
 
+	// Whether EmulationStation runs in one of Retrobox's own sessions (labwc, Openbox), the only
+	// ones the Home mode is offered in
+	static bool isSupportedSession();
+
 	// A session exists, from the start of the process until its end has been handled
 	static bool isActive();
 

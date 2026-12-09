@@ -19,6 +19,7 @@
 #include <cstdio>
 #include <chrono>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <map>
 #include <mutex>
@@ -136,7 +137,10 @@ namespace
 
 		Window* window = sCurrent->data.window;
 		if (focused)
+		{
 			window->reactivateGui();
+			window->fadeFromBlack();
+		}
 		else
 			window->suspendGui();
 	}
@@ -181,6 +185,9 @@ namespace
 		// from here on the lists can be rebuilt again
 		sCurrent.reset();
 
+		// ES is back: it shows up from black (the fade waits until the window is in front)
+		session->data.window->fadeFromBlack();
+
 		ViewController::get()->onGameSessionFinished(game);
 
 		if (sPending.pending)
@@ -211,9 +218,17 @@ namespace
 	}
 }
 
+bool GameSession::isSupportedSession()
+{
+	// retrobox-system-settings' sessions export it: they are the ones where a window can be
+	// brought to the front (wmctrl on Openbox, wlrctl on labwc)
+	const char* session = getenv("RETROBOX_SESSION");
+	return session != nullptr && (strcmp(session, "labwc") == 0 || strcmp(session, "openbox") == 0);
+}
+
 bool GameSession::homeModeEnabled()
 {
-	return Settings::getInstance()->getBool("HomeMode");
+	return isSupportedSession() && Settings::getInstance()->getBool("HomeMode");
 }
 
 bool GameSession::isActive()
@@ -516,6 +531,7 @@ void GameSession::shutdown(Window* window)
 
 #else // WIN32: a game always blocks ES there
 
+bool GameSession::isSupportedSession() { return false; }
 bool GameSession::homeModeEnabled() { return false; }
 bool GameSession::isActive() { return false; }
 bool GameSession::isRunningGame(FileData*) { return false; }

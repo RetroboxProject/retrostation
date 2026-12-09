@@ -45,6 +45,8 @@ public:
 		virtual FileData* getCurrentGame() = 0;
 		virtual void launchGame() = 0;
 		virtual void resetCounts() = 0;
+		// true while the screensaver hides everything behind black (so leaving it fades back in)
+		virtual bool isBlackScreen() { return false; }
 	};
 
 	Window();
@@ -87,6 +89,12 @@ public:
 	void startScreenSaver();
 	bool cancelScreenSaver();
 	void renderScreenSaver();
+
+	// Shows the window from black: a black layer over everything that fades away. Used when
+	// ES comes back (focus regained, game over, black screensaver left).
+	void fadeFromBlack();
+	bool isFadingFromBlack() const { return mFadeFromBlack > 0.0f; }
+	bool isScreenSaverRendering() const { return mRenderScreenSaver; }
 
 	void postToUiThread(const std::function<void()>& func, void* data = nullptr);
 	void unregisterPostedFunctions(void* data);
@@ -150,6 +158,7 @@ private:
 	ImageComponent* mBackgroundOverlay;
 	ScreenSaver*	mScreenSaver;	
 	bool			mRenderScreenSaver;
+	float			mFadeFromBlack;
 
 	std::vector<GuiComponent*> mScreenExtras;
 	std::vector<GuiComponent*> mGuiStack;

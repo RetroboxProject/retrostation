@@ -1,5 +1,8 @@
 #include "Window.h"
 #include "WindowFocus.h"
+#include <algorithm>
+
+#define FADE_FROM_BLACK_TIME (500.0f)
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -35,7 +38,7 @@
 #endif
 
 Window::Window() : mNormalizeNextUpdate(false), mFrameTimeElapsed(0), mFrameCountElapsed(0), mAverageDeltaTime(10),
-  mAllowSleep(true), mSleeping(false), mTimeSinceLastInput(0), mScreenSaver(NULL), mRenderScreenSaver(false), mClockElapsed(0), mMouseCapture(nullptr), mMenuBackgroundShaderTextureCache(-1)
+  mAllowSleep(true), mSleeping(false), mTimeSinceLastInput(0), mScreenSaver(NULL), mRenderScreenSaver(false), mFadeFromBlack(0.0f), mClockElapsed(0), mMouseCapture(nullptr), mMenuBackgroundShaderTextureCache(-1)
 {			
 	mTransitionOffset = 0;
 
@@ -245,7 +248,7 @@ void Window::input(InputConfig* config, Input input)
 
 	if (mScreenSaver) 
 	{
-		if (mScreenSaver->isScreenSaverActive() && Settings::getInstance()->getBool("ScreenSaverControls") &&
+		if (mScreenSaver->isScreenSaverActive() && !mScreenSaver->isBlackScreen() && Settings::getInstance()->getBool("ScreenSaverControls") &&
 			((Settings::getInstance()->getString("ScreenSaverBehavior") == "slideshow") || 			
 			(Settings::getInstance()->getString("ScreenSaverBehavior") == "random video")))
 		{
@@ -550,6 +553,10 @@ void Window::update(int deltaTime)
 	if (mScreenSaver)
 		mScreenSaver->update(deltaTime);
 
+	// it only runs while the window is shown: nothing is seen of it otherwise
+	if (mFadeFromBlack > 0.0f && WindowFocus::hasFocus())
+		mFadeFromBlack = std::max(0.0f, mFadeFromBlack - (float)deltaTime / FADE_FROM_BLACK_TIME);
+
 	// update pads 
 	if (mControllerActivity)
 		mControllerActivity->update(deltaTime);
@@ -815,6 +822,13 @@ void Window::render()
 				onSleep();
 			}
 		}
+	}
+
+	// Fade from black: over everything but the screensaver's own fade (that one is black anyway)
+	if (mFadeFromBlack > 0.0f)
+	{
+		Renderer::setMatrix(Transform4x4f::Identity());
+		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), (unsigned int)(mFadeFromBlack * 255.0f));
 	}
 
 	// Render calibration dark background & text
@@ -1125,7 +1139,9 @@ bool Window::cancelScreenSaver()
 	mTimeSinceLastInput = 0;
 
 	if (mScreenSaver && mRenderScreenSaver)
-	{		
+	{
+		const bool wasBlack = mScreenSaver->isBlackScreen();
+
 		mScreenSaver->stopScreenSaver();
 		mRenderScreenSaver = false;
 		mScreenSaver->resetCounts();
@@ -1136,6 +1152,9 @@ bool Window::cancelScreenSaver()
 
 		for (auto extra : mScreenExtras)
 			extra->onScreenSaverDeactivate();
+
+		if (wasBlack)
+			fadeFromBlack();
 
 		ret = true;
 	}
@@ -1149,6 +1168,11 @@ bool Window::cancelScreenSaver()
 	}
 
 	return ret;
+}
+
+void Window::fadeFromBlack()
+{
+	mFadeFromBlack = 1.0f;
 }
 
 void Window::renderScreenSaver()

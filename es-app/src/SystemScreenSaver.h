@@ -92,6 +92,8 @@ public:
 
 	virtual FileData* getCurrentGame();
 	virtual void launchGame();
+	bool isBlackScreen() override { return mBlack; }
+
 	inline virtual void resetCounts() { mGamesWithVideosLoaded = false; mGamesWithImagesLoaded = false; mGamesWithImages.clear(); mGamesWithVideos.clear(); };
 
 private:
@@ -122,6 +124,8 @@ private:
 	Window*			mWindow;
 	STATE			mState;
 	float			mOpacity;
+	bool			mBlack;
+	float			mBlackAlpha;
 	int				mTimer;
 	FileData*		mCurrentGame;
 	std::string		mGameName;

@@ -39,7 +39,7 @@ static std::atomic<int> sToggleRequests(0);
 static std::atomic<int> sHideRequests(0);
 static std::atomic<bool> sQuitRequested(false);
 
-// exists while the card shows : hotkeygen hides it before sending keys meant for the game
+// exists while the card shows : it is hidden before keys meant for the game are sent
 static const char* SHOWN_FILE = "/var/run/batocera-controlcenter.shown";
 static int sWakePipe[2] = { -1, -1 };
 
@@ -98,7 +98,7 @@ static bool anyKeyDown(int fd)
 }
 
 // EVIOCGRAB is per fd: grabbing SDL's own fds hides the pads from ES and the emulator.
-// A held button delays the grab, else hotkeygen never sees the hotkey released.
+// A held button delays the grab, else the hotkey is never seen released.
 static bool grabJoysticks(std::set<int>& grabbed)
 {
 	std::set<std::string> paths;
@@ -161,12 +161,6 @@ static void ungrabJoysticks(std::set<int>& grabbed)
 		ioctl(fd, EVIOCGRAB, (void*)0);
 
 	grabbed.clear();
-}
-
-static bool isGameRunning()
-{
-	std::string state = CcShell::capture("curl -s --max-time 1 http://127.0.0.1:1234/runningGame", 2000);
-	return !state.empty() && state.find("NO GAME RUNNING") == std::string::npos;
 }
 
 static time_t fileTime(const std::string& path)
@@ -499,7 +493,6 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 	std::set<int> grabbed;
 
 	bool hidden = startHidden;
-	bool pausedGame = false;
 	unsigned int lastToggle = 0;
 	unsigned int lastRender = 0;
 
@@ -522,13 +515,6 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 		Utils::FileSystem::writeAllText(SHOWN_FILE, "");
 		grabTime = SDL_GetTicks() + grabDelay;
 
-		// batocera.conf may have changed since this process started
-		if (CcShell::capture("batocera-settings-get controlcenter.pause", 2000) == "1" && isGameRunning())
-		{
-			// a toggle, sent again on hide
-			CcShell::capture("hotkeygen --send pause", 2000);
-			pausedGame = true;
-		}
 	};
 
 	auto hide = [&]()
@@ -541,11 +527,6 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 
 		// keys sent now would reach this window, so wait for the game to get the focus back
 		std::string cmds = gui->takeCloseActions();
-		if (pausedGame)
-		{
-			cmds = cmds.empty() ? "hotkeygen --send pause" : "hotkeygen --send pause; " + cmds;
-			pausedGame = false;
-		}
 		if (!cmds.empty())
 			CcShell::spawn("sleep 0.3; " + cmds);
 	};
@@ -592,7 +573,7 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 			while (SDL_PollEvent(&event));
 		}
 
-		// one press can arrive twice, through hotkeygen and ES
+		// one press can arrive twice, through the hotkey daemon and ES
 		if (sToggleRequests > 0)
 		{
 			sToggleRequests = 0;
@@ -658,8 +639,6 @@ int runControlCenter(int argc, char* argv[], const std::string& xmlArg, const st
 
 	ungrabJoysticks(grabbed);
 	Utils::FileSystem::removeFile(SHOWN_FILE);
-	if (pausedGame)
-		CcShell::capture("hotkeygen --send pause", 2000);
 
 	while (window.peekGui() != nullptr)
 		delete window.peekGui();

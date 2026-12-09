@@ -1,4 +1,5 @@
 #include "guis/GuiMenu.h"
+#include "GameSession.h"
 #include "guis/GuiRommSettings.h"
 #include "romm/RommConfig.h"
 
@@ -1074,11 +1075,15 @@ void GuiMenu::openDeveloperSettings()
 #endif
 
 #ifndef WIN32
-	// Home mode: ES stays alive behind the running game (needs retrobox-resume to come back to it)
-	auto homeMode = std::make_shared<SwitchComponent>(mWindow);
-	homeMode->setState(Settings::getInstance()->getBool("HomeMode"));
-	s->addWithLabel(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), homeMode);
-	s->addSaveFunc([homeMode] { Settings::getInstance()->setBool("HomeMode", homeMode->getState()); });
+	// Home mode: ES stays alive behind the running game (needs retrobox-resume to come back to it);
+	// only in Retrobox's own sessions, where a window can be brought to the front
+	if (GameSession::isSupportedSession())
+	{
+		auto homeMode = std::make_shared<SwitchComponent>(mWindow);
+		homeMode->setState(Settings::getInstance()->getBool("HomeMode"));
+		s->addWithLabel(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), homeMode);
+		s->addSaveFunc([homeMode] { Settings::getInstance()->setBool("HomeMode", homeMode->getState()); });
+	}
 #endif
 
 #if defined(WIN32) && !defined(_DEBUG)

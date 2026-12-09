@@ -866,6 +866,7 @@ int main(int argc, char* argv[])
 
 		bool ps_standby =
 			!screenSaverWait &&
+			!window.isFadingFromBlack() &&
 			PowerSaver::getState() &&
 			(int)SDL_GetTicks() - ps_time > PowerSaver::getMode();
 
@@ -927,7 +928,11 @@ int main(int argc, char* argv[])
 				// Home mode: Hotkey + the resume button brings the running game back
 				if (GameSession::isResumeChord(event))
 				{
-					GameSession::resume();
+					// the black screensaver is left first, to the menu: any button does that, not the game
+					if (window.isScreenSaverRendering())
+						window.cancelScreenSaver();
+					else
+						GameSession::resume();
 					continue;
 				}
 
