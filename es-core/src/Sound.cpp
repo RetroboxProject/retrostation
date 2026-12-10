@@ -100,6 +100,8 @@ void Sound::play()
 		return;
 
 	mPlayingChannel = Mix_PlayChannel(-1, mSampleData, 0);
+	if (mPlayingChannel < 0)
+		LOG(LogWarning) << "Cannot play \"" << mPath << "\": " << Mix_GetError();
 }
 
 bool Sound::isPlaying() const

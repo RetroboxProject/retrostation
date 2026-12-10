@@ -153,6 +153,45 @@ namespace
 		unlink(homeFile().c_str());
 	}
 
+	// The popup of a game that is closing is up (it goes when ES has the focus back, if
+	// nothing is waiting for the game to be gone, or when the process ends)
+	bool sClosingPopup = false;
+
+	// The launcher says (launch.json) that the game is on its way out, whoever asked
+	bool sLauncherEnding = false;
+	unsigned int sLastLauncherPoll = 0;
+
+	void showClosingPopup(Window* window, const std::string& text)
+	{
+		if (sClosingPopup || WindowFocus::isLaunchScreenShown() || !WindowFocus::hasFocus())
+			return;
+
+		auto* popup = new GuiLaunchScreen(window, text);
+		popup->setAutoClose(END_POPUP_TIMEOUT_MS);
+		window->pushGui(popup);
+		sClosingPopup = true;
+	}
+
+	// The phase the launcher published in launch.json ("starting", "running", "ending"), or ""
+	std::string launcherPhase()
+	{
+		std::ifstream file(runtimeDir() + "/launch.json");
+		if (!file)
+			return "";
+
+		const std::string text((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+		size_t key = text.find("\"phase\"");
+		if (key == std::string::npos)
+			return "";
+
+		size_t open = text.find('"', text.find(':', key) + 1);
+		if (open == std::string::npos)
+			return "";
+
+		size_t close = text.find('"', open + 1);
+		return close == std::string::npos ? "" : text.substr(open + 1, close - open - 1);
+	}
+
 	FileData* resolveGame(const std::string& systemName, const std::string& path)
 	{
 		SystemData* system = SystemData::getSystem(systemName);
@@ -178,6 +217,13 @@ namespace
 		{
 			window->reactivateGui();
 			sGuiSuspended = false;
+
+			// ES is in front and usable: the game is going down on its own, with nothing to wait for
+			if (sClosingPopup && !sCurrent->then)
+			{
+				sClosingPopup = false;
+				GuiLaunchScreen::close();
+			}
 		}
 		else
 		{
@@ -199,6 +245,10 @@ namespace
 		std::function<void()> then = std::move(session->then);
 
 		WindowFocus::setFocusListener(nullptr);
+		sClosingPopup = false;
+		sLauncherEnding = false;
+
+		const unsigned int exitStart = SDL_GetTicks();
 
 		LaunchGameOptions options = session->data.options;
 		options.saveStateInfo = session->data.saveState.get();
@@ -222,6 +272,13 @@ namespace
 		}
 
 		removeHomeState();
+
+		// the GUI was left hidden if the window never got the focus back: it is shown now,
+		// once (finishing the game does not do it when ES stayed alive behind it)
+		if (sGuiSuspended)
+			session->data.window->reactivateGui();
+
+		LOG(LogInfo) << "Game session finished in " << (SDL_GetTicks() - exitStart) << " ms";
 
 		// from here on the lists can be rebuilt again
 		sCurrent.reset();
@@ -451,6 +508,9 @@ static bool isHotkeyChord(const SDL_Event& event, const char* setting, std::map<
 	const bool complete = chord.armed && chord.hotkey;
 	chord.armed = false;
 
+	if (complete)
+		LOG(LogInfo) << "Hotkey + " << setting << " (" << button << "), ES in front: " << WindowFocus::hasFocus();
+
 	return complete && WindowFocus::hasFocus();
 }
 
@@ -464,6 +524,27 @@ bool GameSession::isCloseChord(const SDL_Event& event)
 {
 	static std::map<SDL_JoystickID, HotkeyChord> chords;
 	return isHotkeyChord(event, "HomeCloseButton", chords);
+}
+
+void GameSession::pollLauncher()
+{
+	if (!sCurrent || sCurrent->finished || sLauncherEnding)
+		return;
+
+	// a few times a second is plenty, and it is a small file
+	const unsigned int now = SDL_GetTicks();
+	if (now - sLastLauncherPoll < 150)
+		return;
+
+	sLastLauncherPoll = now;
+
+	if (launcherPhase() != "ending")
+		return;
+
+	// the emulator quit by itself, or something else closed it: ES knows as the launcher does
+	sLauncherEnding = true;
+	LOG(LogInfo) << "The launcher says the game is ending";
+	showClosingPopup(sCurrent->data.window, _("CLOSING GAME..."));
 }
 
 void GameSession::closeGame()
@@ -527,16 +608,9 @@ bool GameSession::quitThen(std::function<void()> then, std::function<void()> fai
 
 	sCurrent->ending = true;
 
-	// the popup of a launch, saying the game is closing: it goes when the game is over
-	// (see ViewController::onGameSessionFinished), or when it did not quit
-	{
-		FileData* game = resolveGame(sCurrent->data.systemName, sCurrent->data.path);
-		const std::string systemName = game != nullptr ? game->getSourceFileData()->getSystem()->getFullName() : sCurrent->data.systemName;
-
-		auto* popup = new GuiLaunchScreen(sCurrent->data.window, _("CLOSING GAME"), runningGameName(), systemName, true);
-		popup->setAutoClose(END_POPUP_TIMEOUT_MS);
-		sCurrent->data.window->pushGui(popup);
-	}
+	// the popup of a game that is closing: it goes when ES has the focus back (unless another
+	// game waits for this one to be gone), or when the game is over, or when it did not quit
+	showClosingPopup(sCurrent->data.window, sCurrent->then ? _("CLOSING PREVIOUS GAME...") : _("CLOSING GAME..."));
 
 	// emuKill waits for the game to be gone: not on the UI thread. The end itself is
 	// seen by the thread that waits for the process; this one only reports a game that stays.
@@ -605,6 +679,7 @@ bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
 bool GameSession::isResumeChord(const SDL_Event&) { return false; }
 bool GameSession::isCloseChord(const SDL_Event&) { return false; }
 void GameSession::closeGame() {}
+void GameSession::pollLauncher() {}
 void GameSession::resume() {}
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
 std::string GameSession::runningGameName() { return ""; }

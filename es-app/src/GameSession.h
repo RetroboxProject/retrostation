@@ -74,6 +74,10 @@ public:
 	// Asks the running game to quit, from wherever ES is (a no-op without a session)
 	static void closeGame();
 
+	// Follows what the launcher publishes in launch.json: when it says the game is ending, the
+	// closing popup is up (if ES is in front). Called often; it does its work a few times a second.
+	static void pollLauncher();
+
 	// Brings the game back to the front, with the command of the setting HomeResumeCommand
 	static void resume();
 

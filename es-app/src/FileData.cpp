@@ -992,7 +992,9 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 		saveToGamelistRecovery(gameToUpdate);
 	}
 
-	window->reactivateGui();
+	// ES kept alive behind the game has its GUI shown by the session, when the focus is back
+	if (!windowKept)
+		window->reactivateGui();
 
 	if (system != nullptr && system->getTheme() != nullptr)
 		AudioManager::getInstance()->changePlaylist(system->getTheme(), true);

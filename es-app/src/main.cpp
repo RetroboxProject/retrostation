@@ -1019,6 +1019,8 @@ int main(int argc, char* argv[])
 		if(deltaTime < 0)
 			deltaTime = 1000;
 
+		GameSession::pollLauncher();
+
 		TRYCATCH("Window.update" ,window.update(deltaTime))	
 		if (WindowFocus::hasFocus())
 		{
