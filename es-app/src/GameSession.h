@@ -68,6 +68,12 @@ public:
 	// button is let go with the hotkey still held. True for the event that completes it.
 	static bool isResumeChord(const SDL_Event& event);
 
+	// Hotkey + the close button (setting HomeCloseButton, "x" by default): same shape
+	static bool isCloseChord(const SDL_Event& event);
+
+	// Asks the running game to quit, from wherever ES is (a no-op without a session)
+	static void closeGame();
+
 	// Brings the game back to the front, with the command of the setting HomeResumeCommand
 	static void resume();
 

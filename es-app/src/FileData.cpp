@@ -809,8 +809,13 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 #ifdef BATOCERA
 	AudioManager::getInstance()->prepareGameLaunch();
 #endif
-	AudioManager::getInstance()->deinit();
-	VolumeControl::getInstance()->deinit();
+	// In Home mode ES stays alive behind the game, and its sounds with it (the music is
+	// paused by the session): the audio is kept open, as the sound server shares it
+	if (!home)
+	{
+		AudioManager::getInstance()->deinit();
+		VolumeControl::getInstance()->deinit();
+	}
 
 	// ES has to stay usable behind a game in Home mode, so its window is never hidden nor emptied then
 	bool hideWindow = !home && Settings::getInstance()->getBool("HideWindow");
@@ -954,8 +959,11 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 	else
 		window->init(hideWindow);
 	
-	VolumeControl::getInstance()->init();
-	AudioManager::getInstance()->init();
+	if (!windowKept)
+	{
+		VolumeControl::getInstance()->init();
+		AudioManager::getInstance()->init();
+	}
 
 	window->normalizeNextUpdate();
 

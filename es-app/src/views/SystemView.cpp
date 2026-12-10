@@ -492,6 +492,7 @@ bool SystemView::input(InputConfig* config, Input input)
 		if (config->isMappedTo(BUTTON_OK, input))
 		{
 			mCarousel.stopScrolling();
+			Sound::get(":/sounds/select.wav")->play();
 			ViewController::get()->goToGameList(getSelected());
 			return true;
 		}

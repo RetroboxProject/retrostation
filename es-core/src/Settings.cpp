@@ -368,6 +368,7 @@ void Settings::setDefaults()
 	// (see GameSession). Off: the game blocks ES, as it always did.
 	mBoolMap["HomeMode"] = false;
 	mStringMap["HomeResumeButton"] = "b"; // with the hotkey, to go back to the game from ES
+	mStringMap["HomeCloseButton"] = "x"; // with the hotkey, to close the running game from ES
 	mStringMap["HomePauseCommand"] = "retrobox-suspend sync"; // pauses the game while ES is in front
 	mStringMap["HomeResumeCommand"] = "retrobox-resume"; // brings the game's window to the front
 

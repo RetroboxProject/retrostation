@@ -65,6 +65,9 @@ namespace
 	std::shared_ptr<Session> sCurrent;
 	unsigned int sNextId = 1;
 
+	// ES's GUI was told it is hidden (the focus went) and not yet that it is back
+	bool sGuiSuspended = false;
+
 	struct PendingReload
 	{
 		bool pending = false;
@@ -174,9 +177,13 @@ namespace
 		if (focused)
 		{
 			window->reactivateGui();
+			sGuiSuspended = false;
 		}
 		else
+		{
 			window->suspendGui();
+			sGuiSuspended = true;
+		}
 	}
 
 	// On the UI thread, once the process is over: ends the launch exactly once
@@ -219,7 +226,12 @@ namespace
 		// from here on the lists can be rebuilt again
 		sCurrent.reset();
 
-		ViewController::get()->onGameSessionFinished(game);
+		// the view shows itself again only if it was hidden: when the window came back
+		// before the process was gone it already did (and played its animation)
+		const bool reshow = sGuiSuspended;
+		sGuiSuspended = false;
+
+		ViewController::get()->onGameSessionFinished(game, reshow);
 
 		if (sPending.pending)
 		{
@@ -373,15 +385,15 @@ bool GameSession::dropsInputWhileAway(const SDL_Event& event)
 	return false;
 }
 
-bool GameSession::isResumeChord(const SDL_Event& event)
+struct HotkeyChord
 {
-	struct Chord
-	{
-		bool hotkey = false;
-		bool armed = false;
-	};
+	bool hotkey = false;
+	bool armed = false;
+};
 
-	static std::map<SDL_JoystickID, Chord> chords;
+// Hotkey + the button named by a setting; chords is the state of that one shortcut
+static bool isHotkeyChord(const SDL_Event& event, const char* setting, std::map<SDL_JoystickID, HotkeyChord>& chords)
+{
 
 	if (event.type == SDL_JOYDEVICEREMOVED)
 	{
@@ -405,7 +417,7 @@ bool GameSession::isResumeChord(const SDL_Event& event)
 
 	const bool pressed = event.jbutton.state == SDL_PRESSED;
 	const Input input = Input(which, TYPE_BUTTON, event.jbutton.button, pressed, false);
-	Chord& chord = chords[which];
+	HotkeyChord& chord = chords[which];
 
 	if (config->isMappedTo("hotkey", input))
 	{
@@ -416,7 +428,7 @@ bool GameSession::isResumeChord(const SDL_Event& event)
 		return false;
 	}
 
-	const std::string button = Settings::getInstance()->getString("HomeResumeButton");
+	const std::string button = Settings::getInstance()->getString(setting);
 	if (button.empty() || !config->isMappedTo(button, input))
 	{
 		// anything else pressed in between is another shortcut
@@ -440,6 +452,27 @@ bool GameSession::isResumeChord(const SDL_Event& event)
 	chord.armed = false;
 
 	return complete && WindowFocus::hasFocus();
+}
+
+bool GameSession::isResumeChord(const SDL_Event& event)
+{
+	static std::map<SDL_JoystickID, HotkeyChord> chords;
+	return isHotkeyChord(event, "HomeResumeButton", chords);
+}
+
+bool GameSession::isCloseChord(const SDL_Event& event)
+{
+	static std::map<SDL_JoystickID, HotkeyChord> chords;
+	return isHotkeyChord(event, "HomeCloseButton", chords);
+}
+
+void GameSession::closeGame()
+{
+	if (!sCurrent || sCurrent->finished)
+		return;
+
+	LOG(LogInfo) << "Closing the running game";
+	quitThen(nullptr, nullptr);
 }
 
 void GameSession::resume()
@@ -570,6 +603,8 @@ bool GameSession::start(Data&&, const Utils::Platform::ProcessStartInfo&) { retu
 bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }
 bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
 bool GameSession::isResumeChord(const SDL_Event&) { return false; }
+bool GameSession::isCloseChord(const SDL_Event&) { return false; }
+void GameSession::closeGame() {}
 void GameSession::resume() {}
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
 std::string GameSession::runningGameName() { return ""; }

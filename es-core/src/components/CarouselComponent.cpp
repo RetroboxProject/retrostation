@@ -227,8 +227,8 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 	if (mLastCursor == mCursor)
 		return;
 
-	if (!mScrollSound.empty())
-		Sound::get(mScrollSound)->play();
+	// the theme's sound, or the default one of the frontend (see Sound::getFromTheme)
+	Sound::get(mScrollSound.empty() ? ":/sounds/systembrowse.wav" : mScrollSound)->play();
 
 	ensureLogos();
 

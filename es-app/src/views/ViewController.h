@@ -112,7 +112,7 @@ public:
 	static void reloadAllGames(Window* window, bool deleteCurrentGui = false, bool doCallExternalTriggers = false, bool updateGameLists = false);
 
 	// Home mode (see GameSession): the game that ran behind ES is over and its end has been handled
-	void onGameSessionFinished(FileData* game);
+	void onGameSessionFinished(FileData* game, bool reshow = true);
 
 	void setActiveView(std::shared_ptr<GuiComponent> view);
 	

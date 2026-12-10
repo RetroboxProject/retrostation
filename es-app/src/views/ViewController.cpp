@@ -538,13 +538,13 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 // In Home mode, how long the launch popup stays if the game's window does not take the focus
 static const int LAUNCH_POPUP_TIMEOUT = 10000;
 
-void ViewController::onGameSessionFinished(FileData* game)
+void ViewController::onGameSessionFinished(FileData* game, bool reshow)
 {
 	GuiLaunchScreen::close();
 	GuiComponent::isLaunchTransitionRunning = false;
 	mLockInput = false;
 
-	if (mCurrentView)
+	if (mCurrentView && reshow)
 		mCurrentView->onShow();
 
 	if (game != nullptr)

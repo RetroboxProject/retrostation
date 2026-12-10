@@ -936,6 +936,13 @@ int main(int argc, char* argv[])
 					continue;
 				}
 
+				// Hotkey + the close button closes the running game, wherever ES is
+				if (GameSession::isCloseChord(event))
+				{
+					GameSession::closeGame();
+					continue;
+				}
+
 				// Retrobox: the hotkey's shortcuts are not the menus'
 				if (isHotkeyShortcut(event))
 					continue;
