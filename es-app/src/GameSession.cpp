@@ -9,6 +9,7 @@
 #include "Window.h"
 #include "WindowFocus.h"
 #include "guis/GuiLaunchScreen.h"
+#include "guis/GuiMsgBox.h"
 #include "LocaleES.h"
 #include "utils/FileSystemUtil.h"
 
@@ -556,6 +557,23 @@ void GameSession::closeGame()
 	quitThen(nullptr, nullptr);
 }
 
+void GameSession::confirmClose(Window* window)
+{
+	static bool asking = false;
+
+	if (!sCurrent || sCurrent->finished || sCurrent->ending)
+		return;
+
+	// pressed again with the question up
+	if (asking && dynamic_cast<GuiMsgBox*>(window->peekGui()) != nullptr)
+		return;
+
+	asking = true;
+	window->pushGui(new GuiMsgBox(window, _("CLOSE THE RUNNING GAME?") + "\r\n" + runningGameName(),
+		_("YES"), [] { asking = false; closeGame(); },
+		_("NO"), [] { asking = false; }));
+}
+
 void GameSession::resume()
 {
 	static Uint32 last = 0;
@@ -679,6 +697,7 @@ bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
 bool GameSession::isResumeChord(const SDL_Event&) { return false; }
 bool GameSession::isCloseChord(const SDL_Event&) { return false; }
 void GameSession::closeGame() {}
+void GameSession::confirmClose(Window*) {}
 void GameSession::pollLauncher() {}
 void GameSession::resume() {}
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }

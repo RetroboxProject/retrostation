@@ -32,6 +32,11 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/EmulationStation.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileData.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GameSession.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTask.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskProcess.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskTerminal.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/SystemUpdate.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskApp.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/FileTag.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileSorts.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/MetaData.h
@@ -175,6 +180,11 @@ set(ES_HEADERS
 set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileData.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/GameSession.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTask.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskProcess.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskTerminal.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/SystemUpdate.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskApp.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/RetroboxMenuTheme.cpp # retrobox
 	${CMAKE_CURRENT_SOURCE_DIR}/src/FileTag.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileSorts.cpp

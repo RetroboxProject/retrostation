@@ -7,6 +7,7 @@
 #ifdef BATOCERA
 #include "controlcenter/ControlCenterApp.h"
 #endif
+#include "tasks/TaskApp.h"
 #if defined(__linux__)
 #include <unistd.h>
 #endif
@@ -67,6 +68,7 @@
 static std::string gPlayVideo;
 static int gPlayVideoDuration = 0;
 static bool enable_startup_game = true;
+static bool gTask = false;
 #ifdef BATOCERA
 static bool gControlCenter = false;
 static bool gControlCenterHidden = false;
@@ -281,6 +283,12 @@ bool parseArgs(int argc, char* argv[])
 		else if (strcmp(argv[i], "--force-kiosk") == 0)
 		{
 			Settings::getInstance()->setBool("ForceKiosk", true);
+		}
+		else if (strcmp(argv[i], "--task") == 0)
+		{
+			// the task screen alone: what follows is its own (see runTask)
+			gTask = true;
+			break;
 		}
 		else if (strcmp(argv[i], "--force-kid") == 0)
 		{
@@ -642,7 +650,7 @@ int main(int argc, char* argv[])
 
 	//start the logger, the control center keeps its own log
 #ifdef BATOCERA
-	Log::init(gControlCenter ? "es_controlcenter" : "es_log");
+	Log::init(gControlCenter ? "es_controlcenter" : (gTask ? "es_task" : "es_log"));
 #else
 	Log::init();
 #endif
@@ -659,6 +667,9 @@ int main(int argc, char* argv[])
 	if (gControlCenter)
 		return runControlCenter(argc, argv, gControlCenterXml, gControlCenterScreen, gControlCenterHidden);
 #endif
+
+	if (gTask)
+		return runTask(argc, argv);
 
 #if !WIN32
 	if(enable_startup_game) {
@@ -936,10 +947,10 @@ int main(int argc, char* argv[])
 					continue;
 				}
 
-				// Hotkey + the close button closes the running game, wherever ES is
+				// Hotkey + the close button asks to close the running game, wherever ES is
 				if (GameSession::isCloseChord(event))
 				{
-					GameSession::closeGame();
+					GameSession::confirmClose(&window);
 					continue;
 				}
 

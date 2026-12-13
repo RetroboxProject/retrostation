@@ -1,0 +1,554 @@
+#include "guis/GuiTask.h"
+
+#include "Log.h"
+#include "LocaleES.h"
+#include "ThemeData.h"
+#include "Window.h"
+#include "components/ButtonComponent.h"
+#include "components/MenuComponent.h"
+#include "guis/GuiTextEditPopupKeyboard.h"
+#include "renderers/Renderer.h"
+#include "resources/Font.h"
+#include "utils/FileSystemUtil.h"
+#include "utils/StringUtil.h"
+
+#include <SDL_keyboard.h>
+#include <SDL_keycode.h>
+#include <algorithm>
+#include <cmath>
+
+namespace
+{
+	// The least letters per row of the output box: the font shrinks to fit them, so what
+	// installers print rarely wraps
+	const size_t MIN_COLUMNS = 100;
+
+	// Line height, relative to the font's
+	const float LINE_SPACING = 1.1f;
+
+	// The output of a task is plain text: a fixed-width font keeps its columns
+	std::string monospaceFont()
+	{
+		static const char* const candidates[] = {
+			"/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+			"/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+			"/usr/share/fonts/truetype/liberation2/LiberationMono-Regular.ttf",
+			"/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf",
+			"/usr/share/fonts/truetype/ubuntu/UbuntuMono-R.ttf",
+			"/usr/share/fonts/truetype/freefont/FreeMono.ttf",
+			"/usr/share/fonts/dejavu-sans-mono-fonts/DejaVuSansMono.ttf",
+			"/usr/share/fonts/TTF/DejaVuSansMono.ttf",
+		};
+
+		for (const char* path : candidates)
+			if (Utils::FileSystem::exists(path))
+				return path;
+
+		return Font::getDefaultPath();
+	}
+
+	std::string withLabel(const std::string& text, const std::string& label)
+	{
+		return Utils::String::replace(text, "%s", label);
+	}
+}
+
+// The output box: the last rows of the scrollback, or the ones above them when scrolled
+class TaskOutputComponent : public GuiComponent
+{
+public:
+	TaskOutputComponent(Window* window, const TaskTerminal& terminal)
+		: GuiComponent(window), mTerminal(terminal), mText(window)
+	{
+		mText.setHorizontalAlignment(ALIGN_LEFT);
+		mText.setVerticalAlignment(ALIGN_TOP);
+		mText.setLineSpacing(LINE_SPACING);
+		mText.setUppercase(false);
+		mText.setColor(0xE8E8E8FF);
+		addChild(&mText);
+	}
+
+	// Rows the output is scrolled up from its end (0: following it)
+	void scrollBy(int rows)
+	{
+		const size_t total = mTerminal.rowCount(mColumns);
+		const size_t most = total > mRows ? total - mRows : 0;
+		const long next = (long)mScroll + rows;
+		mScroll = (size_t)std::max<long>(0, std::min<long>(next, (long)most));
+		mDirty = true;
+	}
+
+	int page() const { return (int)std::max<size_t>(mRows, 2) - 1; }
+
+	// The output grew
+	void changed()
+	{
+		// following the end unless the user scrolled up
+		mDirty = true;
+	}
+
+	void onSizeChanged() override
+	{
+		GuiComponent::onSizeChanged();
+
+		if (mSize.x() <= 0 || mSize.y() <= 0)
+			return;
+
+		auto menuTheme = ThemeData::getMenuTheme();
+		const std::string path = monospaceFont();
+
+		// the biggest font that still fits the least columns: measure one at a known size
+		const int probe = 100;
+		auto probeFont = Font::get(probe, path);
+		const float advance = std::max(1.0f, probeFont->sizeText("MMMMMMMMMM").x() / 10.0f);
+
+		const float usable = mSize.x() - 2.0f * padding();
+		float size = (float)probe * usable / ((float)(MIN_COLUMNS + 2) * advance);
+		size = std::min(size, menuTheme->Text.font->getHeight() * 0.9f);
+		size = std::max(size, 8.0f);
+
+		mFont = Font::get((int)std::floor(size), path);
+
+		const float cell = std::max(1.0f, mFont->sizeText("MMMMMMMMMM").x() / 10.0f);
+		mColumns = std::max<size_t>(MIN_COLUMNS, (size_t)(usable / cell));
+
+		const float lineHeight = mFont->getHeight(LINE_SPACING);
+		mRows = std::max<size_t>(1, (size_t)((mSize.y() - 2.0f * padding()) / lineHeight));
+
+		mText.setFont(mFont);
+		mText.setPosition(padding(), padding());
+		mText.setSize(usable, mSize.y() - 2.0f * padding());
+		mDirty = true;
+	}
+
+	void update(int deltaTime) override
+	{
+		GuiComponent::update(deltaTime);
+
+		if (!mDirty || mFont == nullptr)
+			return;
+
+		mDirty = false;
+
+		const size_t total = mTerminal.rowCount(mColumns);
+		const size_t most = total > mRows ? total - mRows : 0;
+		mScroll = std::min(mScroll, most);
+
+		const size_t first = most - mScroll;
+		std::string text;
+		for (const TaskTerminal::Row& row : mTerminal.rows(mColumns, first, mRows, total))
+		{
+			if (!text.empty())
+				text += '\n';
+
+			text += TaskTerminal::toUtf8(mTerminal.line(row.line), row.start, row.end);
+		}
+
+		mText.setText(text);
+	}
+
+	void render(const Transform4x4f& parentTrans) override
+	{
+		Transform4x4f trans = parentTrans * getTransform();
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x000000B4);
+
+		GuiComponent::renderChildren(trans);
+	}
+
+private:
+	float padding() const { return Renderer::getScreenWidth() * 0.006f; }
+
+	const TaskTerminal& mTerminal;
+	TextComponent mText;
+	std::shared_ptr<Font> mFont;
+	size_t mColumns = MIN_COLUMNS;
+	size_t mRows = 10;
+	size_t mScroll = 0;
+	bool mDirty = true;
+};
+
+GuiTask::GuiTask(Window* window, const Options& options)
+	: GuiComponent(window), mOptions(options), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 3))
+{
+	auto theme = ThemeData::getMenuTheme();
+
+	mBackground.setImagePath(theme->Background.path);
+	mBackground.setEdgeColor(theme->Background.color);
+	mBackground.setCenterColor(theme->Background.centerColor);
+	mBackground.setCornerSize(theme->Background.cornerSize);
+	mBackground.setPostProcessShader(theme->Background.menuShader);
+
+	mMessage = std::make_shared<TextComponent>(window, "", theme->Text.font, theme->Text.color, ALIGN_CENTER);
+	mMessage->setPadding(Vector4f(Renderer::getScreenWidth() * 0.015f, 0, Renderer::getScreenWidth() * 0.015f, 0));
+
+	mOutput = std::make_shared<TaskOutputComponent>(window, mTerminal);
+
+	mGrid.setEntry(mMessage, Vector2i(0, 0), false, false);
+	mGrid.setEntry(mOutput, Vector2i(0, 1), false, true);
+
+	addChild(&mBackground);
+	addChild(&mGrid);
+
+	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+
+	// downloads start by themselves, the rest ask first
+	if (mOptions.download)
+		start();
+	else
+		setPhase(Phase::Ask);
+}
+
+GuiTask::~GuiTask()
+{
+	// stops the command and everything it started (it waits for that)
+	mProcess.reset();
+}
+
+std::string GuiTask::message() const
+{
+	const std::string& label = mOptions.label;
+
+	if (mOptions.update)
+	{
+		switch (mPhase)
+		{
+		case Phase::Ask: return _("UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO DATE.");
+		case Phase::Running: return _("UPDATING THE SYSTEM...");
+		case Phase::Failed: return _("COULD NOT UPDATE THE SYSTEM");
+		case Phase::Done: return _("THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED.");
+		}
+	}
+
+	if (mOptions.download)
+	{
+		if (mPhase == Phase::Failed)
+			return withLabel(_("COULD NOT DOWNLOAD %s"), label);
+
+		return withLabel(_("DOWNLOADING %s..."), label);
+	}
+
+	if (mOptions.reinstall)
+	{
+		switch (mPhase)
+		{
+		case Phase::Ask: return withLabel(_("INSTALL %s AGAIN? IT WILL BE UPDATED."), label);
+		case Phase::Running: return withLabel(_("INSTALLING %s AGAIN..."), label);
+		case Phase::Failed: return withLabel(_("COULD NOT UPDATE %s"), label);
+		case Phase::Done: return withLabel(_("%s IS UP TO DATE"), label);
+		}
+	}
+
+	switch (mPhase)
+	{
+	case Phase::Ask: return withLabel(_("%s IS NOT INSTALLED. INSTALL IT NOW?"), label);
+	case Phase::Running: return withLabel(_("INSTALLING %s..."), label);
+	case Phase::Failed: return withLabel(_("COULD NOT INSTALL %s"), label);
+	case Phase::Done: return withLabel(_("%s IS INSTALLED"), label);
+	}
+
+	return "";
+}
+
+void GuiTask::setPhase(Phase phase)
+{
+	mPhase = phase;
+	mMessage->setText(message());
+
+	// the buttons of the step
+	if (mButtonGrid != nullptr)
+	{
+		mGrid.removeEntry(mButtonGrid);
+		mButtonGrid = nullptr;
+	}
+
+	std::vector<std::shared_ptr<ButtonComponent>> buttons;
+	switch (phase)
+	{
+	case Phase::Ask:
+		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("YES"), _("YES"), [this] { start(); }));
+		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("NO"), _("NO"), [this] { finish(EXIT_DECLINED); }));
+		break;
+
+	case Phase::Failed:
+		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("OK"), _("OK"), [this] { finish(EXIT_FAILED); }));
+		break;
+
+	case Phase::Done:
+		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("OK"), _("OK"), [this] { finish(EXIT_INSTALLED); }));
+		break;
+
+	case Phase::Running:
+		break;
+	}
+
+	if (!buttons.empty())
+	{
+		mButtonGrid = makeButtonGrid(mWindow, buttons);
+		mGrid.setEntry(mButtonGrid, Vector2i(0, 2), true, false, Vector2i(1, 1), GridFlags::BORDER_TOP);
+		mGrid.setCursorTo(mButtonGrid);
+	}
+
+	layout();
+}
+
+void GuiTask::onSizeChanged()
+{
+	GuiComponent::onSizeChanged();
+	layout();
+}
+
+// The panel takes the screen but for a margin; the message and the buttons take what they
+// need and the output the rest
+void GuiTask::layout()
+{
+	const float width = (float)Renderer::getScreenWidth();
+	const float height = (float)Renderer::getScreenHeight();
+
+	const float marginX = width * 0.04f;
+	const float marginY = height * 0.05f;
+
+	mBackground.setPosition(marginX, marginY);
+	mBackground.setSize(width - 2.0f * marginX, height - 2.0f * marginY);
+
+	mGrid.setPosition(marginX, marginY);
+	mGrid.setSize(width - 2.0f * marginX, height - 2.0f * marginY);
+
+	mMessage->setSize(mGrid.getSize().x(), 0);
+	const float messageHeight = std::max(ThemeData::getMenuTheme()->Text.font->getHeight() * 1.3f, mMessage->getSize().y() * 1.225f);
+
+	const float buttonsHeight = mButtonGrid != nullptr ? mButtonGrid->getSize().y() : 4.0f;
+
+	mGrid.setRowHeight(0, messageHeight, false);
+	mGrid.setRowHeight(2, buttonsHeight, false);
+	mGrid.setRowHeight(1, mGrid.getSize().y() - messageHeight - buttonsHeight, true);
+}
+
+void GuiTask::start()
+{
+	setPhase(Phase::Running);
+
+	mProcess.reset(new TaskProcess(mWindow,
+		[this](const std::string& text) { onOutput(text); },
+		[this](int status) { onExit(status); }));
+
+	if (!mProcess->start(mOptions.command, mOptions.log, 100, 24))
+	{
+		mProcess.reset();
+		fail(_("THE INSTALLER COULD NOT BE RUN."));
+	}
+}
+
+void GuiTask::onOutput(const std::string& text)
+{
+	mTerminal.feed(text);
+	mOutput->changed();
+}
+
+// What a finished command means: done (to be confirmed), the end of a download, or a failure
+void GuiTask::onExit(int status)
+{
+	mProcess.reset();
+
+	if (status == 0 && !mOptions.check.empty() && !Utils::FileSystem::exists(mOptions.check))
+	{
+		fail(withLabel(_("THE INSTALLER FINISHED, BUT %s IS NOT THERE."), mOptions.check));
+		return;
+	}
+
+	if (status != 0)
+	{
+		fail(Utils::String::replace(_("THE INSTALLER ENDED WITH STATUS %s."), "%s", std::to_string(status)));
+		return;
+	}
+
+	if (mOptions.download)
+	{
+		finish(EXIT_INSTALLED);
+		return;
+	}
+
+	setPhase(Phase::Done);
+}
+
+void GuiTask::fail(const std::string& line)
+{
+	mTerminal.feed("\r\n" + line + "\r\n" + withLabel(_("LOG: %s"), mOptions.log) + "\r\n");
+	mOutput->changed();
+	setPhase(Phase::Failed);
+}
+
+// Leaves the screen: the command (if it still runs) is stopped, then whoever asked is told
+void GuiTask::finish(int status)
+{
+	if (mClosing)
+		return;
+
+	mClosing = true;
+
+	auto onClose = mOptions.onClose;
+	delete this;
+
+	if (onClose)
+		onClose(status);
+}
+
+int GuiTask::quitStatus() const
+{
+	switch (mPhase)
+	{
+	case Phase::Done: return EXIT_INSTALLED;
+	case Phase::Ask: return EXIT_DECLINED;
+	default: return EXIT_FAILED;
+	}
+}
+
+// Back says no to the question and cancels a download
+void GuiTask::back()
+{
+	if (mPhase == Phase::Ask)
+		finish(EXIT_DECLINED);
+	else if (mPhase == Phase::Running && mOptions.download)
+		finish(EXIT_DECLINED);
+}
+
+// A line for the command, typed on the on-screen keyboard (a password, an answer)
+void GuiTask::typeLine()
+{
+	if (mPhase != Phase::Running || mProcess == nullptr)
+		return;
+
+	mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("TYPE FOR THE INSTALLER"), "",
+		[this](const std::string& line)
+		{
+			if (mProcess != nullptr)
+				mProcess->write(line + "\r");
+		}, false));
+}
+
+void GuiTask::textInput(const char* text)
+{
+	if (mPhase == Phase::Running && mProcess != nullptr && text != nullptr)
+		mProcess->write(text);
+}
+
+bool GuiTask::input(InputConfig* config, Input input)
+{
+	const bool pressed = input.value != 0;
+
+	// the keyboard goes to the command, as in a terminal
+	if (mPhase == Phase::Running && mProcess != nullptr && config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY)
+	{
+		if (pressed)
+		{
+			const SDL_Keymod modifiers = SDL_GetModState();
+			const int key = input.id;
+
+			if ((modifiers & KMOD_CTRL) && key >= 'a' && key <= 'z')
+			{
+				mProcess->write(std::string(1, (char)(key & 0x1f)));
+				return true;
+			}
+
+			switch (key)
+			{
+			case SDLK_RETURN:
+			case SDLK_KP_ENTER:
+				mProcess->write("\r");
+				return true;
+
+			case SDLK_BACKSPACE:
+				mProcess->write("\x7f");
+				return true;
+
+			case SDLK_TAB:
+				mProcess->write("\t");
+				return true;
+
+			case SDLK_PAGEUP:
+				mOutput->scrollBy(mOutput->page());
+				return true;
+
+			case SDLK_PAGEDOWN:
+				mOutput->scrollBy(-mOutput->page());
+				return true;
+
+			case SDLK_UP:
+				mOutput->scrollBy(1);
+				return true;
+
+			case SDLK_DOWN:
+				mOutput->scrollBy(-1);
+				return true;
+
+			case SDLK_ESCAPE:
+				back();
+				return true;
+
+			default:
+				break;
+			}
+		}
+
+		// letters arrive as text input; the keys of the frontend's own mapping are not for it now
+		return true;
+	}
+
+	if (pressed)
+	{
+		if (config->isMappedLike("up", input))
+		{
+			mOutput->scrollBy(1);
+			return true;
+		}
+
+		if (config->isMappedLike("down", input))
+		{
+			mOutput->scrollBy(-1);
+			return true;
+		}
+
+		if (config->isMappedTo("pageup", input))
+		{
+			mOutput->scrollBy(mOutput->page());
+			return true;
+		}
+
+		if (config->isMappedTo("pagedown", input))
+		{
+			mOutput->scrollBy(-mOutput->page());
+			return true;
+		}
+
+		if (config->isMappedTo(BUTTON_BACK, input))
+		{
+			back();
+			return true;
+		}
+
+		if (config->isMappedTo("x", input) && mPhase == Phase::Running)
+		{
+			typeLine();
+			return true;
+		}
+	}
+
+	return GuiComponent::input(config, input);
+}
+
+std::vector<HelpPrompt> GuiTask::getHelpPrompts()
+{
+	std::vector<HelpPrompt> prompts;
+
+	prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
+
+	if (mPhase == Phase::Running)
+		prompts.push_back(HelpPrompt("x", _("TYPE")));
+	else
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
+
+	if (mPhase == Phase::Ask || (mPhase == Phase::Running && mOptions.download))
+		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
+
+	return prompts;
+}

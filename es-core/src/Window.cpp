@@ -19,6 +19,7 @@
 #include "LocaleES.h"
 #include "AudioManager.h"
 #include <SDL_events.h>
+#include <SDL_timer.h>
 #include "ThemeData.h"
 #include <mutex>
 #include "components/AsyncNotificationComponent.h"
@@ -560,6 +561,20 @@ void Window::update(int deltaTime)
 		fadeFromBlack();
 	mHadFocus = hasFocus;
 
+	// the black of a game that is starting: it goes on until the game has the screen
+	if (mHoldBlack)
+	{
+		mFadeToBlack = std::min(1.0f, mFadeToBlack + (float)deltaTime / FADE_FROM_BLACK_TIME);
+
+		// the game that never shows up: ES comes back (the time only counts while it has the focus)
+		if (hasFocus && mHoldBlackTimeout > 0)
+		{
+			mHoldBlackElapsed += deltaTime;
+			if (mHoldBlackElapsed >= mHoldBlackTimeout)
+				releaseBlack();
+		}
+	}
+
 	// it only runs while the window is shown: nothing is seen of it otherwise
 	if (mFadeFromBlack > 0.0f && WindowFocus::hasFocus())
 		mFadeFromBlack = std::max(0.0f, mFadeFromBlack - (float)deltaTime / FADE_FROM_BLACK_TIME);
@@ -831,11 +846,12 @@ void Window::render()
 		}
 	}
 
-	// Fade from black: over everything but the screensaver's own fade (that one is black anyway)
-	if (mFadeFromBlack > 0.0f)
+	// Fade from (or to) black: over everything but the screensaver's own fade (that one is black anyway)
+	const float black = std::max(mFadeFromBlack, mHoldBlack ? mFadeToBlack : 0.0f);
+	if (black > 0.0f)
 	{
 		Renderer::setMatrix(Transform4x4f::Identity());
-		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), (unsigned int)(mFadeFromBlack * 255.0f));
+		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), (unsigned int)(black * 255.0f));
 	}
 
 	// Render calibration dark background & text
@@ -1179,7 +1195,41 @@ bool Window::cancelScreenSaver()
 
 void Window::fadeFromBlack()
 {
+	mHoldBlack = false;
+	mFadeToBlack = 0.0f;
 	mFadeFromBlack = 1.0f;
+}
+
+void Window::fadeToBlackNow(int timeoutMs)
+{
+	mHoldBlack = true;
+	mFadeToBlack = 0.0f;
+	mHoldBlackElapsed = 0;
+	mHoldBlackTimeout = timeoutMs;
+	mFadeFromBlack = 0.0f;
+
+	unsigned int last = SDL_GetTicks();
+	while (mFadeToBlack < 1.0f)
+	{
+		const unsigned int now = SDL_GetTicks();
+		update((int)(now - last));
+		last = now;
+
+		render();
+		Renderer::swapBuffers();
+		SDL_Delay(2);
+	}
+}
+
+// ES shows up again from the black it was held in, unless it already does (the focus came back)
+void Window::releaseBlack()
+{
+	if (!mHoldBlack)
+		return;
+
+	mHoldBlack = false;
+	mFadeFromBlack = std::max(mFadeFromBlack, mFadeToBlack);
+	mFadeToBlack = 0.0f;
 }
 
 void Window::renderScreenSaver()

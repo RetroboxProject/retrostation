@@ -79,6 +79,8 @@
 #include <string>
 #include <utility>
 #include <array>
+#include "guis/GuiTask.h"
+#include "tasks/SystemUpdate.h"
 #include <memory>
 #include <sstream>
 #include <cstdio>
@@ -1250,6 +1252,25 @@ void GuiMenu::openDeveloperSettings()
 void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 {
 	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
+
+	// the system's own updater, in a system session of Retrobox that has one
+	const std::vector<std::string> systemUpdater = SystemUpdate::command();
+	if (!systemUpdater.empty())
+	{
+		updateGui->addGroup(_("SYSTEM"));
+		updateGui->addEntry(_("UPDATE THE SYSTEM"), true, [this, systemUpdater]
+		{
+			if (!checkNetwork())
+				return;
+
+			GuiTask::Options options;
+			options.label = "Retrobox";
+			options.command = systemUpdater;
+			options.log = SystemUpdate::logFile();
+			options.update = true;
+			mWindow->pushGui(new GuiTask(mWindow, options));
+		});
+	}
 
 	updateGui->addGroup(_("DOWNLOADS"));
 

@@ -94,6 +94,13 @@ public:
 	// ES comes back (focus regained, game over, black screensaver left).
 	void fadeFromBlack();
 	bool isFadingFromBlack() const { return mFadeFromBlack > 0.0f; }
+
+	// Fades the screen to black, at the pace it fades back in, and keeps it black: the wait of
+	// a game that is starting. It is shown again (from black) when the window gets the focus
+	// back, with releaseBlack, or after timeoutMs with the window focused and nothing taking
+	// over (0: never). The fade is drawn right here, so what follows (the launch) may block.
+	void fadeToBlackNow(int timeoutMs);
+	void releaseBlack();
 	bool isScreenSaverRendering() const { return mRenderScreenSaver; }
 
 	void postToUiThread(const std::function<void()>& func, void* data = nullptr);
@@ -159,6 +166,10 @@ private:
 	ScreenSaver*	mScreenSaver;	
 	bool			mRenderScreenSaver;
 	float			mFadeFromBlack;
+	float			mFadeToBlack = 0.0f;
+	bool			mHoldBlack = false;
+	int				mHoldBlackElapsed = 0;
+	int				mHoldBlackTimeout = 0;
 	bool			mHadFocus = true; // to notice the focus coming back
 
 	std::vector<GuiComponent*> mScreenExtras;

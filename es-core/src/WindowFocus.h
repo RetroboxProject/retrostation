@@ -36,7 +36,7 @@ namespace WindowFocus
 		return state().focused;
 	}
 
-	// The launch popup registers here how to close itself (see GuiLaunchScreen)
+	// The popup of a game that is closing registers here how to close itself (see GuiLaunchScreen)
 	inline void setLaunchScreen(const std::function<void()>& close)
 	{
 		state().closeLaunchScreen = close;
@@ -77,7 +77,7 @@ namespace WindowFocus
 		if (AudioManager::isInitialized())
 			AudioManager::getInstance()->setSuspended(!focused);
 
-		// the launch popup only lives until the emulator takes the focus
+		// the popup of a closing game does not outlive the focus
 		if (!focused)
 			closeLaunchScreen();
 
@@ -134,8 +134,7 @@ namespace WindowFocus
 				redraw = true;
 		}
 
-		// the popup stays as it is until the focus goes away
-		if (redraw && !isLaunchScreenShown())
+		if (redraw)
 			drawBlank(true);
 
 		// a quit request is for the main loop to see once the game is over

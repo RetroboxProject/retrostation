@@ -535,12 +535,13 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 		_("NO"), nullptr));
 }
 
-// In Home mode, how long the launch popup stays if the game's window does not take the focus
-static const int LAUNCH_POPUP_TIMEOUT = 10000;
+// In Home mode, how long the screen stays black if the game's window does not take the focus
+static const int LAUNCH_BLACK_TIMEOUT = 10000;
 
 void ViewController::onGameSessionFinished(FileData* game, bool reshow)
 {
 	GuiLaunchScreen::close();
+	mWindow->releaseBlack(); // a game that did not get to show up
 	GuiComponent::isLaunchTransitionRunning = false;
 	mLockInput = false;
 
@@ -567,7 +568,7 @@ void ViewController::finishLaunchTransition(FileData* game, bool reloadGames, La
 
 	if (style == LaunchReturnStyle::Popup)
 	{
-		GuiLaunchScreen::close();
+		mWindow->releaseBlack();
 		GuiComponent::isLaunchTransitionRunning = false;
 		mLockInput = false;
 		if (mCurrentView)
@@ -798,10 +799,9 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	stopAnimation(1); // make sure the fade in isn't still playing
 	mWindow->stopNotificationPopups(); // make sure we disable any existing info popup
 
-	// ES-DE style: a popup with the game and the system over the game list, instead of
-	// zooming into the game art or fading out. The popup goes away as soon as the window
-	// loses the focus, that is, when the emulator shows up (see WindowFocus). Picking one
-	// of the old styles as the game transition explicitly keeps them working.
+	// The screen fades to black and waits there, instead of zooming into the game art or
+	// fading out. ES shows up from black when the window gets the focus back (see Window).
+	// Picking one of the old styles as the game transition explicitly keeps them working.
 	{
 		const std::string popupStyle = Settings::GameTransitionStyle();
 
@@ -812,23 +812,16 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			mLockInput = true;
 			GuiComponent::isLaunchTransitionRunning = true;
 
-			auto popup = new GuiLaunchScreen(mWindow, _("STARTING..."));
-			if (home)
-				popup->setAutoClose(LAUNCH_POPUP_TIMEOUT);
-
-			mWindow->pushGui(popup);
-
-			// the launch may block the UI thread until the game is over, so draw the popup first
-			mWindow->render();
-			Renderer::swapBuffers();
+			// the launch may block the UI thread until the game is over: the fade is drawn first
+			mWindow->fadeToBlackNow(home ? LAUNCH_BLACK_TIMEOUT : 0);
 
 			const bool reloadGames = doLaunchGame(game, options);
 
 			if (GameSession::isActive())
 			{
-				// Home mode: the game runs on its own, ES stays alive behind it. The popup closes
-				// when the game takes the focus (or after a while if it does not) and the end of
-				// the launch is handled by onGameSessionFinished.
+				// Home mode: the game runs on its own, ES stays alive behind it. The black stays
+				// until the game takes the focus (or lifts after a while if it does not) and the end
+				// of the launch is handled by onGameSessionFinished.
 				if (reloadGames)
 					GameSession::deferReload(mWindow, false, false, false);
 

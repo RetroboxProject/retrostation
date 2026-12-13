@@ -74,6 +74,9 @@ public:
 	// Asks the running game to quit, from wherever ES is (a no-op without a session)
 	static void closeGame();
 
+	// Asks whether to close the running game, and closes it on a yes (Hotkey + the close button)
+	static void confirmClose(Window* window);
+
 	// Follows what the launcher publishes in launch.json: when it says the game is ending, the
 	// closing popup is up (if ES is in front). Called often; it does its work a few times a second.
 	static void pollLauncher();

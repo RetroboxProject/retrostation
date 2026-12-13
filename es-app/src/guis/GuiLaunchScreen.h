@@ -9,9 +9,9 @@
 #include "WindowFocus.h"
 #include <string>
 
-// The small popup of a game that is starting or closing: a spinner and one line of text, in
-// the font of the theme's menus (see BusyComponent). It stays until the emulator takes the
-// focus, and it is closed right then (see WindowFocus).
+// The small popup of a game that is closing: a spinner and one line of text, in the font of
+// the theme's menus (see BusyComponent). It is closed when the game is gone, or by itself
+// when the window loses the focus (see WindowFocus).
 class GuiLaunchScreen : public GuiComponent
 {
 public:
@@ -30,8 +30,7 @@ public:
 		WindowFocus::setLaunchScreen(nullptr);
 	}
 
-	// Home mode: the popup closes by itself after this long, in case the game's window never takes
-	// the focus (0: it stays until it does)
+	// The popup closes by itself after this long, in case the game stays (0: it does not)
 	void setAutoClose(int milliseconds)
 	{
 		mAutoCloseMs = milliseconds;
