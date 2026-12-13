@@ -219,12 +219,12 @@ namespace
 			window->reactivateGui();
 			sGuiSuspended = false;
 
-			// ES is in front and usable: the game is going down on its own, with nothing to wait for
-			if (sClosingPopup && !sCurrent->then)
-			{
-				sClosingPopup = false;
-				GuiLaunchScreen::close();
-			}
+			// the focus loss took the closing popup down: if the game is still on its way out (it
+			// quit by itself, or something else closed it, with the game in front and not ES) it
+			// is up again, as it would be had ES closed the game
+			sClosingPopup = false;
+			if (sCurrent->ending || sLauncherEnding)
+				showClosingPopup(window, sCurrent->then ? _("CLOSING PREVIOUS GAME...") : _("CLOSING GAME..."));
 		}
 		else
 		{
