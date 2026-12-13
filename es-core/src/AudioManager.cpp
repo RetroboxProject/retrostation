@@ -458,6 +458,11 @@ void AudioManager::playMusic(const std::string& path)
 
 	mCurrentMusicPath = path;
 	Mix_HookMusicFinished(AudioManager::musicEnd_callback);
+
+	// A song that just started plays, whatever the window was told before: if it must be silent
+	// (a game is open) the next setSuspended(true) pauses it, which it would not do while it
+	// believed the music was already paused by the focus
+	mPausedByFocus = false;
 }
 
 void AudioManager::musicEnd_callback()
