@@ -624,6 +624,9 @@ bool ApiSystem::launchKodi(Window *window)
 	std::string commandline = InputManager::getInstance()->configureEmulators();
 	std::string command = "\"" + retroboxScript("retrobox-kodi-launch") + "\" " + commandline;
 
+	// L1+R1 (or Ctrl+Shift) held as Kodi starts: it is offered to be installed again
+	InputManager::getInstance()->updateReinstallRequest();
+
 	ApiSystem::launchExternalWindow_before(window);
 
 	int exitCode = system(command.c_str());

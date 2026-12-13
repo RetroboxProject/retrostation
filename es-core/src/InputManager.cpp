@@ -20,6 +20,7 @@
 #include "renderers/Renderer.h"
 #include <fstream>
 #include <set>
+#include <cstdlib>
 
 #ifdef HAVE_UDEV
 #include <libudev.h>
@@ -1559,4 +1560,57 @@ void InputManager::sendMouseClick(Window* window, int button)
 {
 	window->input(getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, button, true, false));
 	window->input(getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, button, false, false));
+}
+
+// Whether the controller has the input mapped to this name down right now
+static bool isNamedInputDown(SDL_Joystick* joystick, InputConfig* config, const char* name, int deadZone)
+{
+	Input input;
+	if (joystick == nullptr || config == nullptr || !config->getInputByName(name, &input))
+		return false;
+
+	switch (input.type)
+	{
+	case TYPE_BUTTON:
+		return SDL_JoystickGetButton(joystick, input.id) != 0;
+	case TYPE_HAT:
+		return (SDL_JoystickGetHat(joystick, input.id) & input.value) != 0;
+	case TYPE_AXIS:
+		{
+		const int axis = SDL_JoystickGetAxis(joystick, input.id);
+		return input.value > 0 ? axis > deadZone : axis < -deadZone;
+	}
+	default:
+		return false;
+	}
+}
+
+bool InputManager::isReinstallChordHeld()
+{
+	const SDL_Keymod modifiers = SDL_GetModState();
+	if ((modifiers & KMOD_CTRL) && (modifiers & KMOD_SHIFT))
+		return true;
+
+	for (const auto& joystick : mJoysticks)
+	{
+		auto config = mInputConfigs.find(joystick.first);
+		if (config == mInputConfigs.end())
+			continue;
+
+		if (isNamedInputDown(joystick.second, config->second, "pageup", DEADZONE) && isNamedInputDown(joystick.second, config->second, "pagedown", DEADZONE))
+			return true;
+	}
+
+	return false;
+}
+
+void InputManager::updateReinstallRequest()
+{
+	if (isReinstallChordHeld())
+	{
+		LOG(LogInfo) << "The reinstall chord is held: the launcher will offer to install the emulator again";
+		setenv("RETROBOX_REINSTALL_EMULATOR", "1", 1);
+	}
+	else
+		unsetenv("RETROBOX_REINSTALL_EMULATOR");
 }
