@@ -1529,6 +1529,9 @@ msgstr ""
 msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
 #, c-format
 msgid "CONTROLLER #%i"
 msgstr ""

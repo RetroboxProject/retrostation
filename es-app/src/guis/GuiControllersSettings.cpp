@@ -9,6 +9,7 @@
 #include "ThreadedBluetooth.h"
 #include "guis/GuiBluetoothDevices.h"
 #include "guis/GuiKeyboardtopads.h"
+#include "GameSession.h"
 
 #include "guis/GuiMsgBox.h"
 #include "GuiLoading.h"
@@ -497,6 +498,14 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 #endif
 
 	addGroup(controllers_group_label);
+
+	// The running game keeps the order it was launched with (Home mode), so it cannot be changed
+	// until it is over. This has to stay the last group: nothing after it would be added.
+	if (GameSession::isActive())
+	{
+		addEntry(_("NOT AVAILABLE WHILE A GAME IS RUNNING"));
+		return;
+	}
 
 	// Here we go; for each player
 	std::list<int> alreadyTaken = std::list<int>();
