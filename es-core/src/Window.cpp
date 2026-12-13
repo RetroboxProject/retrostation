@@ -3,6 +3,8 @@
 #include <algorithm>
 
 #define FADE_FROM_BLACK_TIME (500.0f)
+// the black of a game that is starting comes quicker than the way back from it
+#define FADE_TO_BLACK_TIME (200.0f)
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -545,7 +547,10 @@ void Window::update(int deltaTime)
 		}
 	}
 
-	mTimeSinceLastInput += deltaTime;
+	// the idle time is ES's own: it does not run while the window is away behind a game
+	const bool hasFocus = WindowFocus::hasFocus();
+	if (hasFocus)
+		mTimeSinceLastInput += deltaTime;
 
 	if (peekGui())
 		peekGui()->update(deltaTime);
@@ -556,15 +561,22 @@ void Window::update(int deltaTime)
 
 	// whatever took the screen away (a game, in Home mode), ES shows up from black
 	// when it is back, and only then: it is the one place that sees every way back
-	const bool hasFocus = WindowFocus::hasFocus();
-	if (hasFocus && !mHadFocus)
-		fadeFromBlack();
+	if (hasFocus != mHadFocus)
+	{
+		// the count starts again from zero on both sides of the change (a screensaver
+		// that was on goes off, so it does not show up the moment the window is back)
+		cancelScreenSaver();
+		mTimeSinceLastInput = 0;
+
+		if (hasFocus)
+			fadeFromBlack();
+	}
 	mHadFocus = hasFocus;
 
 	// the black of a game that is starting: it goes on until the game has the screen
 	if (mHoldBlack)
 	{
-		mFadeToBlack = std::min(1.0f, mFadeToBlack + (float)deltaTime / FADE_FROM_BLACK_TIME);
+		mFadeToBlack = std::min(1.0f, mFadeToBlack + (float)deltaTime / FADE_TO_BLACK_TIME);
 
 		// the game that never shows up: ES comes back (the time only counts while it has the focus)
 		if (hasFocus && mHoldBlackTimeout > 0)
