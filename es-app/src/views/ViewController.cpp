@@ -668,8 +668,16 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		return;
 	}
 
-	// L1+R1 (or Ctrl+Shift) held: the game's emulator is offered to be updated and the game is not launched
-	if (game != nullptr && game->getType() == GAME && !game->isRemote() && EmulatorUpdate::handleLaunch(mWindow, game->getEmulator(true)))
+	// The game's emulator is offered to be installed when it is missing, or to be updated (L1+R1, or
+	// Ctrl+Shift, held): the game is not launched now, and it is once the emulator got installed
+	static bool emulatorOffered = false;
+	if (!emulatorOffered && game != nullptr && game->getType() == GAME && !game->isRemote() &&
+		EmulatorUpdate::handleLaunch(mWindow, game->getEmulator(true), [this, game, options, center, targetSize, allowCheckLaunchOptions]
+		{
+			emulatorOffered = true;
+			launch(game, options, center, targetSize, allowCheckLaunchOptions);
+			emulatorOffered = false;
+		}))
 		return;
 
 	// RomM game not downloaded yet : download it, then launch it the same way

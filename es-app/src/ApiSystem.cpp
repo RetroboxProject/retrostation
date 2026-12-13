@@ -619,8 +619,15 @@ bool ApiSystem::launchKodi(Window *window)
 {
 	LOG(LogDebug) << "ApiSystem::launchKodi";
 
-	// L1+R1 (or Ctrl+Shift) held: Kodi is offered to be updated, and not started
-	if (EmulatorUpdate::handleLaunch(window, "kodi"))
+	// Kodi is offered to be installed when it is missing, or to be updated (L1+R1, or Ctrl+Shift,
+	// held), and it is not started now: it is, once it is installed
+	static bool offered = false;
+	if (!offered && EmulatorUpdate::handleLaunch(window, "kodi", [window]
+	{
+		offered = true;
+		ApiSystem::getInstance()->launchKodi(window);
+		offered = false;
+	}))
 		return true;
 
 	// retrobox-kodi-launch, not retrobox-launch: Kodi is a frontend, not a game, so it gets no

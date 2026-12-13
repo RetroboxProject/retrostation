@@ -12,7 +12,9 @@
 
 #include <cstdio>
 #include <cstring>
+#include <set>
 #include <sys/wait.h>
+#include <vector>
 
 namespace
 {
@@ -57,20 +59,17 @@ namespace
 	{
 		window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, ICON_ERROR));
 	}
-}
 
-namespace EmulatorUpdate
-{
-	bool handleLaunch(Window* window, const std::string& emulator)
+	// Emulators found installed: asked once per run, as asking starts Python
+	std::set<std::string>& knownInstalled()
 	{
-		if (window == nullptr || !InputManager::getInstance()->isReinstallChordHeld())
-			return false;
+		static std::set<std::string> emulators;
+		return emulators;
+	}
 
-		// no Retrobox, no update: the chord means nothing
-		const std::string retrobox = retroboxScript("retrobox");
-		if (!Utils::FileSystem::isRegularFile(retrobox))
-			return false;
-
+	// L1+R1 held: the emulator is offered to be updated, and the game is not started
+	bool updateEmulator(Window* window, const std::string& retrobox, const std::string& emulator)
+	{
 		LOG(LogInfo) << "The update chord is held: updating the emulator '" << emulator << "' instead of launching";
 
 		if (!isPlainName(emulator))
@@ -108,5 +107,69 @@ namespace EmulatorUpdate
 		options.command = { retrobox, "--update-emulator", emulator };
 		window->pushGui(new GuiTask(window, options));
 		return true;
+	}
+
+	// The emulator is missing: it is offered to be installed, and `proceed` starts the game once it is
+	bool installEmulator(Window* window, const std::string& retrobox, const std::string& emulator, const std::function<void()>& proceed)
+	{
+		// anything odd means there is nothing to offer: the launch goes on, and fails its usual way
+		if (!isPlainName(emulator) || knownInstalled().count(emulator) != 0)
+			return false;
+
+		std::vector<std::string> lines;
+		int status = -1;
+		const std::string quoted = Utils::FileSystem::getEscapedPath(retrobox);
+		if (!runCommand(quoted + " --emulator-install-info " + emulator + " 2>/dev/null", lines, status))
+			return false;
+
+		if (status != 0)
+		{
+			// 1: it is installed, or Retrobox has no installer for it. Other: it could not tell
+			if (status == 1)
+				knownInstalled().insert(emulator);
+
+			return false;
+		}
+
+		if (lines.size() < 3 || lines[0].empty() || lines[1].empty() || lines[2].empty())
+			return false;
+
+		LOG(LogInfo) << "The emulator '" << emulator << "' is missing: offering to install it";
+
+		GuiTask::Options options;
+		options.label = lines[0];
+		options.log = lines[1];
+		options.command = { retrobox, "--install-emulator", lines[2] };
+		options.onClose = [emulator, proceed](int result)
+		{
+			if (result != GuiTask::EXIT_INSTALLED)
+				return;
+
+			knownInstalled().insert(emulator);
+			if (proceed)
+				proceed();
+		};
+
+		window->pushGui(new GuiTask(window, options));
+		return true;
+	}
+}
+
+namespace EmulatorUpdate
+{
+	bool handleLaunch(Window* window, const std::string& emulator, const std::function<void()>& proceed)
+	{
+		if (window == nullptr)
+			return false;
+
+		// no Retrobox, nothing to offer
+		const std::string retrobox = retroboxScript("retrobox");
+		if (!Utils::FileSystem::isRegularFile(retrobox))
+			return false;
+
+		if (InputManager::getInstance()->isReinstallChordHeld())
+			return updateEmulator(window, retrobox, emulator);
+
+		return installEmulator(window, retrobox, emulator, proceed);
 	}
 }

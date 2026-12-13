@@ -2,24 +2,32 @@
 #ifndef ES_APP_TASKS_EMULATOR_UPDATE_H
 #define ES_APP_TASKS_EMULATOR_UPDATE_H
 
+#include <functional>
 #include <string>
 
 class Window;
 
-// Updating an emulator, asked for by holding L1 and R1 (or Ctrl and Shift) as a game or Kodi is
-// started. Frontend business alone: no launcher takes part, and nothing is launched.
+// Installing or updating the emulator of a game (or Kodi) as it is started. Frontend business
+// alone: no launcher takes part.
 //
 // Retrobox is what knows how an emulator is installed. Its command (`retrobox`, in
-// RETROBOX_ROOTDIR/bin) is asked about the game's emulator (`--update-emulator-info NAME` prints
-// the name to show and the log file, or fails when it has no installer for it) and runs the update
-// (`--update-emulator NAME`) on the task screen (see GuiTask). Without that command the chord
-// means nothing, and the launch goes on.
+// RETROBOX_ROOTDIR/bin) is asked about the emulator and the work is run on the task screen (see
+// GuiTask):
+//   - L1 and R1 (or Ctrl and Shift) held: the emulator is offered to be updated
+//     (`--update-emulator-info NAME` prints the name to show and the log file, or fails when
+//     there is no installer for it; `--update-emulator NAME` does it), and nothing is launched.
+//   - the emulator is missing (`--emulator-install-info NAME` prints the name, the log file and
+//     the installer): it is offered to be installed (`--install-emulator INSTALLER`), and the
+//     game starts once it is.
+// Without that command nothing is offered and the launch goes on.
 namespace EmulatorUpdate
 {
-	// Takes over the launch of a game or Kodi when the chord is held and Retrobox is there:
-	// the update is offered (or why it can't be done is said) and true is returned, so that
-	// the caller launches nothing. `emulator` is the emulator's name, as in the systems' yaml.
-	bool handleLaunch(Window* window, const std::string& emulator);
+	// Takes over the launch of a game or Kodi when there is something to offer: the update (the
+	// chord is held, see above) or the install of a missing emulator, and true is returned, so
+	// that the caller launches nothing for now. `proceed` launches it (it is called once the
+	// emulator got installed, never after an update). `emulator` is the emulator's name, as in
+	// the systems' yaml.
+	bool handleLaunch(Window* window, const std::string& emulator, const std::function<void()>& proceed);
 }
 
 #endif // ES_APP_TASKS_EMULATOR_UPDATE_H
