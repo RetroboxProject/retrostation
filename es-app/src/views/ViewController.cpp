@@ -32,6 +32,7 @@
 #include "guis/GuiImageViewer.h"
 #include "ApiSystem.h"
 #include "guis/GuiMsgBox.h"
+#include "tasks/EmulatorUpdate.h"
 #include "utils/ThreadPool.h"
 #include <SDL_timer.h>
 #include "TextToSpeech.h"
@@ -666,6 +667,10 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("A GAME IS ALREADY RUNNING"), _("OK"), nullptr));
 		return;
 	}
+
+	// L1+R1 (or Ctrl+Shift) held: the game's emulator is offered to be updated and the game is not launched
+	if (game != nullptr && game->getType() == GAME && !game->isRemote() && EmulatorUpdate::handleLaunch(mWindow, game->getEmulator(true)))
+		return;
 
 	// RomM game not downloaded yet : download it, then launch it the same way
 	if (game != nullptr && game->getType() == GAME && game->isRemote())

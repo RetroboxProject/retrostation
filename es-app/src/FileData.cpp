@@ -790,9 +790,6 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	if (command.empty())
 		return false;
 
-	// L1+R1 (or Ctrl+Shift) held as the game starts: the launcher offers to install its emulator again
-	InputManager::getInstance()->updateReinstallRequest();
-
 	// Home mode: ES stays alive behind the game (see GameSession)
 	const bool home = GameSession::homeModeEnabled();
 

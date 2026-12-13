@@ -9,8 +9,7 @@
 //       [--download | --reinstall | --update] -- COMMAND [ARGUMENT...]
 //
 // Retrobox's launcher runs it when the emulator a game needs is not installed (it asks whether to
-// install it, runs the installer and shows what it prints; with --reinstall the emulator is there,
-// and it offers to install it again, to update it), and before the frontend starts, for the
+// install it, runs the installer and shows what it prints), and before the frontend starts, for the
 // default content (--download runs the command right away and closes when it succeeds).
 //
 // Exit status: 0 installed (launch the game), 10 declined (or download cancelled), 11 install

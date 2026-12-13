@@ -5,6 +5,7 @@
 #include "AudioManager.h"
 #include "VolumeControl.h"
 #include "InputManager.h"
+#include "tasks/EmulatorUpdate.h"
 #include "EmulationStation.h"
 #include "SystemConf.h"
 #include "Sound.h"
@@ -618,14 +619,15 @@ bool ApiSystem::launchKodi(Window *window)
 {
 	LOG(LogDebug) << "ApiSystem::launchKodi";
 
+	// L1+R1 (or Ctrl+Shift) held: Kodi is offered to be updated, and not started
+	if (EmulatorUpdate::handleLaunch(window, "kodi"))
+		return true;
+
 	// retrobox-kodi-launch, not retrobox-launch: Kodi is a frontend, not a game, so it gets no
 	// game session and the overlay stays closed over it. It installs or updates Kodi if asked,
 	// writes its controller configuration and runs retrobox-kodi, which starts the right Kodi
 	std::string commandline = InputManager::getInstance()->configureEmulators();
 	std::string command = "\"" + retroboxScript("retrobox-kodi-launch") + "\" " + commandline;
-
-	// L1+R1 (or Ctrl+Shift) held as Kodi starts: it is offered to be installed again
-	InputManager::getInstance()->updateReinstallRequest();
 
 	ApiSystem::launchExternalWindow_before(window);
 

@@ -36,6 +36,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskProcess.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskTerminal.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/SystemUpdate.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/EmulatorUpdate.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskApp.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/FileTag.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileSorts.h
@@ -184,6 +185,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskProcess.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskTerminal.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/SystemUpdate.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/EmulatorUpdate.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskApp.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/RetroboxMenuTheme.cpp # retrobox
 	${CMAKE_CURRENT_SOURCE_DIR}/src/FileTag.cpp

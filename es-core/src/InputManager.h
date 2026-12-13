@@ -71,11 +71,9 @@ public:
 	void sendMouseClick(Window* window, int button);
 	InputConfig* getInputConfigByDevice(int deviceId);
 
-	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now.
-	// Retrobox's launcher is told through RETROBOX_REINSTALL_EMULATOR (see updateReinstallRequest)
+	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now:
+	// what asks for an emulator to be updated instead of launching it (see EmulatorUpdate)
 	bool isReinstallChordHeld();
-	// Sets or clears RETROBOX_REINSTALL_EMULATOR in this process, for what is started next
-	void updateReinstallRequest();
 
 private:
 	InputManager();

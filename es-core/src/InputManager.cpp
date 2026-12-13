@@ -20,7 +20,6 @@
 #include "renderers/Renderer.h"
 #include <fstream>
 #include <set>
-#include <cstdlib>
 
 #ifdef HAVE_UDEV
 #include <libudev.h>
@@ -1602,15 +1601,4 @@ bool InputManager::isReinstallChordHeld()
 	}
 
 	return false;
-}
-
-void InputManager::updateReinstallRequest()
-{
-	if (isReinstallChordHeld())
-	{
-		LOG(LogInfo) << "The reinstall chord is held: the launcher will offer to install the emulator again";
-		setenv("RETROBOX_REINSTALL_EMULATOR", "1", 1);
-	}
-	else
-		unsetenv("RETROBOX_REINSTALL_EMULATOR");
 }
