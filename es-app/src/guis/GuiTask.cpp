@@ -151,7 +151,7 @@ public:
 	{
 		Transform4x4f trans = parentTrans * getTransform();
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x000000B4);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010F0);
 
 		GuiComponent::renderChildren(trans);
 	}
@@ -298,30 +298,39 @@ void GuiTask::onSizeChanged()
 	layout();
 }
 
-// The panel takes the screen but for a margin; the message and the buttons take what they
-// need and the output the rest
+// The question is a small dialog; once the command runs the panel grows to hold its output.
+// The message and the buttons take what they need and the output the rest
 void GuiTask::layout()
 {
 	const float width = (float)Renderer::getScreenWidth();
 	const float height = (float)Renderer::getScreenHeight();
 
-	const float marginX = width * 0.04f;
-	const float marginY = height * 0.05f;
+	const float marginX = width * 0.14f;
+	const float panelWidth = width - 2.0f * marginX;
+
+	// the message wraps to the width of the panel
+	mMessage->setSize(panelWidth, 0);
+	const float messageHeight = std::max(ThemeData::getMenuTheme()->Text.font->getHeight() * 1.3f, mMessage->getSize().y() * 1.225f);
+	const float buttonsHeight = mButtonGrid != nullptr ? mButtonGrid->getSize().y() : 4.0f;
+
+	const bool showOutput = mPhase != Phase::Ask;
+	mOutput->setVisible(showOutput);
+
+	float panelHeight = height * 0.9f;
+	if (!showOutput)
+		panelHeight = std::min(panelHeight, messageHeight + buttonsHeight + height * 0.04f);
+
+	const float marginY = (height - panelHeight) / 2.0f;
 
 	mBackground.setPosition(marginX, marginY);
-	mBackground.setSize(width - 2.0f * marginX, height - 2.0f * marginY);
+	mBackground.setSize(panelWidth, panelHeight);
 
 	mGrid.setPosition(marginX, marginY);
-	mGrid.setSize(width - 2.0f * marginX, height - 2.0f * marginY);
-
-	mMessage->setSize(mGrid.getSize().x(), 0);
-	const float messageHeight = std::max(ThemeData::getMenuTheme()->Text.font->getHeight() * 1.3f, mMessage->getSize().y() * 1.225f);
-
-	const float buttonsHeight = mButtonGrid != nullptr ? mButtonGrid->getSize().y() : 4.0f;
+	mGrid.setSize(panelWidth, panelHeight);
 
 	mGrid.setRowHeight(0, messageHeight, false);
 	mGrid.setRowHeight(2, buttonsHeight, false);
-	mGrid.setRowHeight(1, mGrid.getSize().y() - messageHeight - buttonsHeight, true);
+	mGrid.setRowHeight(1, showOutput ? panelHeight - messageHeight - buttonsHeight : 0.0f, true);
 }
 
 void GuiTask::start()
@@ -540,7 +549,8 @@ std::vector<HelpPrompt> GuiTask::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 
-	prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
+	if (mPhase != Phase::Ask)
+		prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
 
 	if (mPhase == Phase::Running)
 		prompts.push_back(HelpPrompt("x", _("TYPE")));

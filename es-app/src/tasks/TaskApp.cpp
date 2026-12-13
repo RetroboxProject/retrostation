@@ -4,13 +4,17 @@
 #include "InputManager.h"
 #include "Log.h"
 #include "Settings.h"
+#include "ThemeData.h"
 #include "Window.h"
 #include "guis/GuiTask.h"
 #include "renderers/Renderer.h"
+#include "resources/Font.h"
+#include "utils/FileSystemUtil.h"
 
 #include <SDL.h>
 #include <algorithm>
 #include <csignal>
+#include <map>
 #include <cstring>
 
 namespace
@@ -88,6 +92,55 @@ namespace
 		const int kinds = (options.download ? 1 : 0) + (options.reinstall ? 1 : 0) + (options.update ? 1 : 0);
 		return !options.label.empty() && !options.log.empty() && !options.command.empty() && kinds <= 1;
 	}
+
+	// The screen is drawn like the frontend's menus: with the menu style of the selected theme
+	// (nothing else of the theme is used). Leaked: the menu theme points at it for the whole run.
+	void loadTheme()
+	{
+		std::string path = ThemeData::getThemeFromCurrentSet("task");
+		if (path.empty())
+			return;
+
+		if (!Utils::FileSystem::exists(path))
+			path = Utils::FileSystem::getParent(Utils::FileSystem::getParent(path)) + "/theme.xml";
+
+		if (!Utils::FileSystem::exists(path))
+			return;
+
+		std::map<std::string, std::string> variables;
+		variables["screen.width"] = std::to_string(Renderer::getScreenWidth());
+		variables["screen.height"] = std::to_string(Renderer::getScreenHeight());
+		variables["screen.ratio"] = Renderer::getAspectRatio();
+		variables["screen.vertical"] = Renderer::isVerticalScreen() ? "true" : "false";
+		variables["global.help"] = "false";
+		variables["global.clock"] = "false";
+		variables["global.cheevos"] = "false";
+		variables["global.netplay"] = "false";
+		variables["system.name"] = "task";
+		variables["system.theme"] = "task";
+		variables["system.fullName"] = "";
+		variables["system.collection"] = "false";
+		variables["system.cheevos"] = "false";
+		variables["system.netplay"] = "false";
+		variables["system.savestates"] = "false";
+		variables["system.showSystemName"] = "false";
+		variables["system.sortedBy"] = "";
+
+		ThemeData* theme = new ThemeData();
+		try
+		{
+			theme->loadFile("task", variables, path);
+		}
+		catch (std::exception& e)
+		{
+			LOG(LogError) << "Task: theme " << path << ": " << e.what();
+			delete theme;
+			return;
+		}
+
+		Font::OnThemeChanged();
+		ThemeData::setDefaultTheme(theme);
+	}
 }
 
 int runTask(int argc, char* argv[])
@@ -121,6 +174,8 @@ int runTask(int argc, char* argv[])
 	// a/b must be settled before the input configs load
 	InputConfig::AssignActionButtons();
 	InputManager::getInstance()->init();
+
+	loadTheme();
 
 	// what the installer asks for (a password) is typed
 	SDL_StartTextInput();
