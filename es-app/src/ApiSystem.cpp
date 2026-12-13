@@ -805,7 +805,7 @@ void ApiSystem::setBatteryChargeMode(const std::string& mode)
 
 std::vector<std::string> ApiSystem::getCustomRunners() 
 {
-	return executeEnumerationScript("batocera-wine-runners");
+	return executeEnumerationScript("\"" + retroboxScript("retrobox-wine-runners") + "\"");
 }
 
 std::vector<std::string> ApiSystem::getAvailableBackupDevices() 
