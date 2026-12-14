@@ -1,4 +1,6 @@
 #include "views/Wallpaper.h"
+#include "views/ImagoPalette.h"
+#include "views/MainTabs.h"
 
 #include "Settings.h"
 #include "Paths.h"
@@ -148,6 +150,7 @@ void WallpaperView::reload()
 {
 	mMode = mode();
 	mFixed = Settings::getInstance()->getString("WallpaperFixed");
+	mColorId = Settings::getInstance()->getString("WallpaperColor");
 	mFadeMs = nearestStep(fadeSteps(), atoi(Settings::getInstance()->getString("WallpaperFade").c_str()), 1000);
 	mIntervalMs = nearestStep(intervalSteps(), atoi(Settings::getInstance()->getString("WallpaperInterval").c_str()), 60) * 1000;
 	mKenBurns = Settings::getInstance()->getBool("WallpaperKenBurns") && (mMode == Mode::Random || mMode == Mode::Alphabetical);
@@ -305,7 +308,7 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 
 	if (!mHasCurrent)
 	{
-		renderDefault(trans, mSize.x(), mSize.y());
+		renderDefault(trans, mSize.x(), mSize.y(), mColorId);
 		return;
 	}
 
@@ -321,22 +324,31 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 // ---------------------------------------------------------------------------------------------
 // the default background
 
-void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float height)
+void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float height, const std::string& colorId)
 {
-	auto theme = ThemeData::getMenuTheme();
-	unsigned int base = theme->Background.color | 0xFF;
+	unsigned int base = menuPanelColor() | 0xFF;
 
 	unsigned int top = blendRgb(base, 255, 0.10f);
 	unsigned int bottom = blendRgb(base, 0, 0.55f);
 
+	// one of the colors of imago: its gradient, light above and dark below
+	const ImagoColor* color = imagoColor(colorId);
+	if (color != nullptr)
+	{
+		top = color->light;
+		bottom = color->dark;
+		auto average = [&](unsigned int shift) { return (((color->light >> shift) & 0xFF) + ((color->dark >> shift) & 0xFF)) / 2; };
+		base = (average(24) << 24) | (average(16) << 16) | (average(8) << 8) | 0xFF;
+	}
+
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0, 0, width, height, top, bottom, true);
 
-	// the squares of the imago wallpaper, as it has them: columns 88 apart (on a screen of 1280x720; the
-	// pitch grows with the height), the squares of the middle ones the biggest and those towards the
-	// sides smaller, each centered on its place, the same at both sides of the middle. The columns and rows
-	// are as many as fill the screen, so it is the same on any size.
-	static const float SIZES[] = { 72, 68, 66, 62, 58, 54, 50 }; // by the distance to the middle
+	// the squares of the imago wallpaper (the same sizes, columns 88 apart on a screen of 1280x720; the
+	// pitch grows with the height) but the other way round: the small ones in the middle and the big ones
+	// towards the sides, each centered on its place, the same at both sides of the middle. The columns and
+	// rows are as many as fill the screen, so it is the same on any size.
+	static const float SIZES[] = { 50, 54, 58, 62, 66, 68, 72 }; // by the distance to the middle
 	float scale = height / 720.0f;
 	float pitch = 88.0f * scale;
 	int columns = std::max(1, (int)(width / pitch));

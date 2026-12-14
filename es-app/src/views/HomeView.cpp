@@ -7,6 +7,7 @@
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiFileBrowser.h"
+#include "views/ImagoPalette.h"
 #include "Paths.h"
 #include "views/UIModeController.h"
 #include "utils/FileSystemUtil.h"
@@ -1053,6 +1054,15 @@ void HomeView::openWallpaperMenu()
 		{ _("CYCLE AT RANDOM"), "random" },
 		{ _("CYCLE IN ORDER"), "alphabetical" } }, "WallpaperMode", true);
 
+	// the color of the default background: the one of the menu, or one of the colors of imago
+	std::vector<std::pair<std::string, std::string>> colors;
+	colors.push_back(std::make_pair(_("MENU COLOR"), std::string("menu")));
+	int colorCount = 0;
+	const ImagoColor* palette = imagoColors(colorCount);
+	for (int i = 0; i < colorCount; i++)
+		colors.push_back(std::make_pair(_(palette[i].label), std::string(palette[i].id)));
+	s->addOptionList(_("DEFAULT BACKGROUND COLOR"), colors, "WallpaperColor", true);
+
 	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this, s]
 	{
 		HomeView* self = this;
@@ -1327,6 +1337,25 @@ void HomeView::update(int deltaTime)
 
 	mWallpaper->update(deltaTime);
 	mMarqueeMs += deltaTime;
+
+	// the dashboard and the apps are two panes, one below the other
+	if (inDashboard() != mPaneDashboard)
+	{
+		mPaneDashboard = inDashboard();
+		mPaneStyle = Settings::getInstance()->getString("SectionTransition");
+		mPaneAnimating = mPaneStyle == "slide" || mPaneStyle == "fade";
+		mPaneProgress = 0;
+	}
+
+	if (mPaneAnimating)
+	{
+		mPaneProgress += deltaTime / (mPaneStyle == "slide" ? 280.0f : 320.0f);
+		if (mPaneProgress >= 1.0f)
+		{
+			mPaneProgress = 1.0f;
+			mPaneAnimating = false;
+		}
+	}
 	mStatus->update(deltaTime);
 
 	// the clock of the corner is only there when Home has no clock of its own (or by the setting)
@@ -1350,7 +1379,7 @@ void HomeView::update(int deltaTime)
 // ---------------------------------------------------------------------------------------------
 // drawing
 
-void HomeView::renderChips(const Transform4x4f& trans)
+void HomeView::renderChips(const Transform4x4f& trans, bool dashboard)
 {
 	Renderer::setMatrix(trans);
 
@@ -1360,7 +1389,7 @@ void HomeView::renderChips(const Transform4x4f& trans)
 		Section& section = mSections[i];
 		bool selected = i == mSection;
 
-		if (section.dashboard || inDashboard())
+		if (section.dashboard || dashboard)
 			continue;
 
 		// rendering a text leaves the matrix of the text behind
@@ -1370,7 +1399,7 @@ void HomeView::renderChips(const Transform4x4f& trans)
 		section.text->render(trans);
 	}
 
-	if (mEdit && inDashboard())
+	if (mEdit && dashboard)
 	{
 		mEditHint->setColor(ThemeData::getMenuTheme()->Text.color);
 		mEditHint->render(trans);
@@ -1391,7 +1420,7 @@ void HomeView::renderDrawer(const Transform4x4f& trans)
 	Vector2f cell = drawerCell();
 	int cols = columns();
 
-	Renderer::pushClipRect(Renderer::Rect(view.x, view.y, view.w, view.h));
+	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
 	for (int i = 0; i < (int)mItems.size(); i++)
 	{
@@ -1481,13 +1510,13 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 
 	if (picture)
 	{
-		Renderer::pushClipRect(Renderer::Rect((int)(x + inset), (int)(y + inset), (int)(w - 2 * inset), (int)(h - 2 * inset)));
+		Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset), (int)(tileTrans.translation().y() + inset), (int)(w - 2 * inset), (int)(h - 2 * inset)));
 		view.icon->render(tileTrans);
 		Renderer::popClipRect();
 
-		float fade = std::min(w, h) * 0.14f;
+		float fade = std::min(w, h) * 0.12f;
 		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
-		const unsigned int dark = 0x000000A0, none = 0x00000000;
+		const unsigned int dark = 0x00000060, none = 0x00000000;
 
 		Renderer::setMatrix(tileTrans);
 		Renderer::drawRect(x0, y0, iw, fade, dark, none, true);
@@ -1528,7 +1557,7 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	view.label->setPosition(inset + edge - offset, titleY);
 	view.label->setColor(0xFFFFFFFF);
 
-	Renderer::pushClipRect(Renderer::Rect((int)(x + inset + edge), (int)(y + titleY), (int)availW, (int)titleH));
+	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)(tileTrans.translation().y() + titleY), (int)availW, (int)titleH));
 	view.label->render(tileTrans);
 	Renderer::popClipRect();
 
@@ -1626,7 +1655,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 	Renderer::Rect view = viewport();
 	float cell = cellSize();
 
-	Renderer::pushClipRect(Renderer::Rect(view.x, view.y, view.w, view.h));
+	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mCells.size() && i < (int)mTileViews.size(); i++)
 	{
@@ -1659,14 +1688,50 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	// the wallpaper chosen for Home (by default, a composition of the colors of the menu)
 	mWallpaper->render(trans);
 
-	renderChips(trans);
+	auto pane = [&](bool dashboard, const Transform4x4f& t)
+	{
+		renderChips(t, dashboard);
 
-	if (inDashboard())
-		renderDashboard(trans);
+		if (dashboard)
+			renderDashboard(t);
+		else
+		{
+			mEmpty->setText(_("NO APPS"));
+			renderDrawer(t);
+		}
+	};
+
+	if (!mPaneAnimating)
+		pane(inDashboard(), trans);
 	else
 	{
-		mEmpty->setText(_("NO APPS"));
-		renderDrawer(trans);
+		// the apps are below the dashboard: going to them, the dashboard goes up and they come from
+		// below; coming back, the other way round
+		float p = mPaneProgress * mPaneProgress * (3.0f - 2.0f * mPaneProgress);
+		bool toApps = !inDashboard();
+
+		if (mPaneStyle == "slide")
+		{
+			float H = mSize.y();
+			float dir = toApps ? 1.0f : -1.0f;
+
+			Transform4x4f out = trans;
+			out.translate(Vector3f(0, -dir * p * H, 0));
+			Transform4x4f in = trans;
+			in.translate(Vector3f(0, dir * (1.0f - p) * H, 0));
+
+			pane(toApps, out); // the one that goes out: the dashboard if going to the apps
+			pane(!toApps, in);
+		}
+		else
+		{
+			bool outgoing = p < 0.5f;
+			pane(outgoing ? toApps : !toApps, trans);
+
+			float alpha = outgoing ? p * 2.0f : (1.0f - p) * 2.0f;
+			Renderer::setMatrix(trans);
+			Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000000 | (unsigned char)(alpha * 255), 0x00000000 | (unsigned char)(alpha * 255));
+		}
 	}
 
 	renderDock(trans);

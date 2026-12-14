@@ -91,6 +91,9 @@ void ViewController::saveState()
 ViewController::ViewController(Window* window)
 	: GuiComponent(window), mTab(TAB_LIBRARY), mCurrentView(nullptr), mCamera(Transform4x4f::Identity()), mFadeOpacity(0), mLockInput(false)
 {
+	mFromTab = TAB_LIBRARY;
+	mTabProgress = 1.0f;
+	mTabAnimating = false;
 	mSystemListView = nullptr;
 	mState.viewing = NOTHING;	
 	mState.system = nullptr;
@@ -130,6 +133,16 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 	}
 }
 
+void ViewController::startTabTransition(MainTab from, MainTab to)
+{
+	std::string style = Settings::getInstance()->getString("SectionTransition");
+	mTabAnimating = (style == "slide" || style == "fade") && tabsEnabled();
+	mTabStyle = style;
+	mFromTab = from;
+	mTabProgress = 0;
+	(void)to;
+}
+
 void ViewController::goToTab(MainTab tab)
 {
 	if (!tabsEnabled() || (tab == TAB_GAME && !GameSession::isActive()))
@@ -145,7 +158,9 @@ void ViewController::goToTab(MainTab tab)
 		leaving->onHide();
 	}
 
+	MainTab previous = mTab;
 	mTab = tab;
+	startTabTransition(previous, tab);
 
 	auto entering = getTabView(tab);
 	if (entering != nullptr)
@@ -1297,6 +1312,24 @@ void ViewController::update(int deltaTime)
 			view->update(deltaTime);
 	}
 
+	if (mTabAnimating)
+	{
+		// the one that goes out keeps moving while it does
+		if (mFromTab != TAB_LIBRARY && mFromTab != mTab)
+		{
+			auto view = getTabView(mFromTab);
+			if (view)
+				view->update(deltaTime);
+		}
+
+		mTabProgress += deltaTime / (mTabStyle == "slide" ? 280.0f : 320.0f);
+		if (mTabProgress >= 1.0f)
+		{
+			mTabProgress = 1.0f;
+			mTabAnimating = false;
+		}
+	}
+
 	updateSelf(deltaTime);
 
 	if (mDeferPlayViewTransitionTo != nullptr)
@@ -1311,8 +1344,17 @@ void ViewController::update(int deltaTime)
 	}
 }
 
-void ViewController::render(const Transform4x4f& parentTrans)
+// One of the sections, as the main screen draws it
+void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans)
 {
+	if (tab != TAB_LIBRARY)
+	{
+		auto view = getTabView(tab);
+		if (view)
+			view->render(parentTrans);
+		return;
+	}
+
 	Transform4x4f trans = mCamera * parentTrans;
 	Transform4x4f transInverse;
 	transInverse.invert(trans);
@@ -1321,13 +1363,7 @@ void ViewController::render(const Transform4x4f& parentTrans)
 	Vector3f viewStart = transInverse.translation();
 	Vector3f viewEnd = transInverse * Vector3f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0);
 
-	if (mTab != TAB_LIBRARY && tabsEnabled())
-	{
-		auto view = getTabView(mTab);
-		if (view)
-			view->render(parentTrans);
-	}
-	else if (!isAnimationPlaying(0) && mCurrentView != nullptr)
+	if (!isAnimationPlaying(0) && mCurrentView != nullptr)
 	{
 		mCurrentView->render(trans);
 	}
@@ -1348,6 +1384,45 @@ void ViewController::render(const Transform4x4f& parentTrans)
 				it->second->render(trans);
 		}
 	}
+}
+
+// Between two sections only those two are drawn (the one that is between Home and the Game view is not):
+// sliding, the one that goes out and the one that comes in, side by side; fading, the one that goes out
+// to dark and then the one that comes in from it
+void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
+{
+	MainTab to = tabsEnabled() ? mTab : TAB_LIBRARY;
+	float p = mTabProgress * mTabProgress * (3.0f - 2.0f * mTabProgress);
+
+	if (mTabStyle == "slide")
+	{
+		float W = (float)Renderer::getScreenWidth();
+		float dir = to > mFromTab ? 1.0f : -1.0f; // towards where the one that comes in is
+
+		Transform4x4f out = parentTrans;
+		out.translate(Vector3f(-dir * p * W, 0, 0));
+		Transform4x4f in = parentTrans;
+		in.translate(Vector3f(dir * (1.0f - p) * W, 0, 0));
+
+		renderTabView(mFromTab, out);
+		renderTabView(to, in);
+		return;
+	}
+
+	bool outgoing = p < 0.5f;
+	renderTabView(outgoing ? mFromTab : to, parentTrans);
+
+	float alpha = outgoing ? p * 2.0f : (1.0f - p) * 2.0f;
+	Renderer::setMatrix(parentTrans);
+	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x00000000 | (unsigned char)(alpha * 255), 0x00000000 | (unsigned char)(alpha * 255));
+}
+
+void ViewController::render(const Transform4x4f& parentTrans)
+{
+	if (mTabAnimating && tabsEnabled())
+		renderTabTransition(parentTrans);
+	else
+		renderTabView(tabsEnabled() ? mTab : TAB_LIBRARY, parentTrans);
 
 	// the help bar is outside the camera, so it fades out instead of zooming with the view at launch
 	if(mWindow->peekGui() == this)

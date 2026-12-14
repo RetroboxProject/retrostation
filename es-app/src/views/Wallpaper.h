@@ -42,7 +42,8 @@ public:
 	static Mode mode();
 
 	// The composition of the default background, also usable under other things
-	static void renderDefault(const Transform4x4f& trans, float width, float height);
+	// (the color: the id of one of the colors of imago, or none for the one of the menu)
+	static void renderDefault(const Transform4x4f& trans, float width, float height, const std::string& colorId = "");
 
 private:
 	struct Layer
@@ -63,6 +64,7 @@ private:
 
 	Mode mMode;
 	std::string mFixed;
+	std::string mColorId;
 	int mFadeMs;
 	int mIntervalMs;
 	bool mKenBurns;

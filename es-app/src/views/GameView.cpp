@@ -1,4 +1,5 @@
 #include "views/GameView.h"
+#include "views/ImagoPalette.h"
 
 #include "guis/GuiImageViewer.h"
 #include "guis/GuiMetaDataEd.h"
@@ -33,22 +34,6 @@ namespace
 	const char* GLYPH_CLOSE = "\xef\x80\x8d";
 	const char* GLYPH_EDIT = "\xef\x81\x80";
 
-	// The colors of the folders of the imago theme (the light and the dark stop of each gradient)
-	const unsigned int FOLDER_COLORS[][2] = {
-		{ 0xFF2626FF, 0xBF1F1FFF }, // vivid red
-		{ 0xFF8019FF, 0xC06113FF }, // vivid orange
-		{ 0xFCC10DFF, 0xBC900DFF }, // amber yellow
-		{ 0x12E45DFF, 0x10AB47FF }, // spring green
-		{ 0x0F99FFFF, 0x0D73BFFF }, // azure blue
-		{ 0x0F71FFFF, 0x0D56BFFF }, // royal blue
-		{ 0x295295FF, 0x224071FF }, // navy blue
-		{ 0x7532FEFF, 0x5828BEFF }, // electric violet
-		{ 0xD612FFFF, 0xA20FC1FF }, // neon magenta
-		{ 0x647684FF, 0x4C5965FF }, // slate gray
-		{ 0x435F7CFF, 0x354A5DFF }, // dusk blue
-		{ 0xBEC9D4FF, 0x8F969FFF }, // silver
-		{ 0xE60DE6FF, 0xAC0DACFF }  // pure magenta
-	};
 	const char* GLYPH_BOOK = "\xef\x80\xad";
 
 	const unsigned int CLOSE_RED = 0xC62828FF;
@@ -364,9 +349,11 @@ void GameView::buildBackground()
 {
 	mBlur.reset();
 
-	int pick = rand() % (int)(sizeof(FOLDER_COLORS) / sizeof(FOLDER_COLORS[0]));
-	mColorLight = FOLDER_COLORS[pick][0];
-	mColorDark = FOLDER_COLORS[pick][1];
+	int count = 0;
+	const ImagoColor* colors = imagoColors(count);
+	int pick = rand() % count;
+	mColorLight = colors[pick].light;
+	mColorDark = colors[pick].dark;
 
 	if (mGame == nullptr)
 		return;

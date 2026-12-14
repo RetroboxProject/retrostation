@@ -138,7 +138,7 @@ private:
 	static FileData* findGame(const std::string& system, const std::string& path);
 
 	// drawing
-	void renderChips(const Transform4x4f& trans);
+	void renderChips(const Transform4x4f& trans, bool dashboard);
 	void renderDrawer(const Transform4x4f& trans);
 	void renderDashboard(const Transform4x4f& trans);
 	void renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h);
@@ -174,6 +174,12 @@ private:
 
 	float mScroll;
 	float mMarqueeMs = 0;
+
+	// the move between the dashboard and the apps, which are below it
+	bool mPaneDashboard = true;
+	bool mPaneAnimating = false;
+	float mPaneProgress = 1.0f;
+	std::string mPaneStyle;
 	float mClockElapsed;
 	time_t mNow;
 

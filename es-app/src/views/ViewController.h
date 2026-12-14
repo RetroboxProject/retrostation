@@ -151,6 +151,16 @@ private:
 	void showLibrary();
 	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
 
+	// The move between the three sections (Home, the library, the Game view, in that order): a slide
+	// towards the side they are in, or a fade; it is not drawn if the setting says so
+	void startTabTransition(MainTab from, MainTab to);
+	void renderTabView(MainTab tab, const Transform4x4f& parentTrans);
+	void renderTabTransition(const Transform4x4f& parentTrans);
+	MainTab mFromTab;
+	float mTabProgress; // 0 to 1
+	bool mTabAnimating;
+	std::string mTabStyle;
+
 	std::shared_ptr<HomeView> mHomeView;
 	std::shared_ptr<GameView> mGameView;
 	MainTab mTab;

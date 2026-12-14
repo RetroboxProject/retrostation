@@ -200,6 +200,8 @@ void Settings::setDefaults()
 	mBoolMap["HomeClockWithWidgets"] = false;
 	mStringMap["WallpaperMode"] = "default";
 	mStringMap["WallpaperFixed"] = "";
+	mStringMap["WallpaperColor"] = "menu";
+	mStringMap["SectionTransition"] = "slide";
 	mStringMap["WallpaperFade"] = "1000";
 	mStringMap["WallpaperInterval"] = "60";
 	mBoolMap["WallpaperKenBurns"] = false;
