@@ -1,5 +1,6 @@
 #include "GameSession.h"
 #include "GuiGameOptions.h"
+#include "views/HomeView.h"
 #include "guis/GuiRommDownload.h"
 #include "romm/RommDownloader.h"
 #include "guis/GuiGamelistFilter.h"
@@ -468,6 +469,14 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 				}
 			}
 		}
+
+		// a shortcut to the game on the Home tab's dashboard
+		if (game->getType() == GAME && !game->isRemote())
+			mMenu.addEntry(_("PIN TO HOME"), false, [this, game]
+			{
+				HomeView::pinShortcut(mWindow, game->getSourceFileData());
+				close();
+			});
 
 		if (game->getType() == FOLDER)
 			mMenu.addEntry(_("EDIT FOLDER METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this));

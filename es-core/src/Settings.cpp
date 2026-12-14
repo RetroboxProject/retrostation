@@ -196,6 +196,7 @@ void Settings::setDefaults()
 	mBoolMap["QuickSystemSelect"] = true;
 	mBoolMap["MainTabs"] = true;
 	mBoolMap["HomeAppsList"] = false;
+	mStringMap["HomeTiles"] = "";
 	mBoolMap["MoveCarousel"] = true;
 	mBoolMap["SaveGamelistsOnExit"] = true;
 	mStringMap["ShowBattery"] = "text";

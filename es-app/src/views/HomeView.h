@@ -5,16 +5,19 @@
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
+#include "views/HomeLayout.h"
 
+#include <ctime>
 #include <memory>
 #include <string>
 #include <vector>
 
 class FileData;
 
-// The Home tab. For now it holds the drawer with every app (the games of the "apps" and "linuxapps"
-// systems), as a grid of icons or as a list. It is drawn with the menu style of the theme, so any
-// theme gets something that fits.
+// The Home tab. A row of sections along the top switches between the dashboard (tiles: widgets and
+// shortcuts to games and apps) and the drawer with every app, as a grid or a list, filtered by
+// category (all, apps, web apps, Linux apps). Everything is drawn with the menu style of the
+// theme, so any theme gets something that fits. The tiles are edited from the Select menu.
 class HomeView : public GuiComponent
 {
 public:
@@ -35,34 +38,114 @@ public:
 	// The systems the apps come from
 	static const std::vector<std::string>& appSystems();
 
+	// Adds a 1x1 shortcut to the dashboard (what "pin to Home" does from the game lists)
+	static void pinShortcut(Window* window, FileData* game);
+
 private:
+	enum class Category { All, Apps, Web, Linux };
+
 	struct Item
 	{
 		FileData* game;
 		std::string name;
+		Category category;
 		std::unique_ptr<ImageComponent> icon;
 		std::unique_ptr<TextComponent> label;
 		std::unique_ptr<TextComponent> initial; // stands for the icon when there is none
 	};
 
+	// One entry of the row on the top: the dashboard or a category of the drawer
+	struct Section
+	{
+		bool dashboard;
+		Category category;
+		std::string label;
+		std::unique_ptr<TextComponent> text;
+		float x, w;
+	};
+
+	// What a tile of the dashboard draws
+	struct TileView
+	{
+		FileData* game;
+		std::string name;
+		std::unique_ptr<ImageComponent> icon;
+		std::unique_ptr<TextComponent> label;
+		std::unique_ptr<TextComponent> initial;
+		std::unique_ptr<TextComponent> big;   // the time, the day
+		std::unique_ptr<TextComponent> small; // the date, the weekday
+	};
+
+	// loading
 	void reload();
+	void reloadTiles();
+	void saveTiles();
+	void buildSections();
 	void relayout();
-	void move(int dx, int dy);
-	void launchSelected(int index);
+	void relayoutDrawer();
+	void relayoutTiles();
+	void refreshClock();
+
+	// state
+	bool inDashboard() const { return mSections.empty() || mSections[mSection].dashboard; }
+	void selectSection(int index);
 	void ensureVisible();
-
-	Vector2f cellSize() const;
-	int columns() const;
-	Renderer::Rect viewport() const;
-	int itemAt(int x, int y) const;
-	float contentHeight() const;
 	void clampScroll();
+	void move(int dx, int dy);
 
-	std::vector<Item> mItems;
+	// geometry
+	Renderer::Rect viewport() const;
+	float chipHeight() const;
+	float cellSize() const;          // dashboard: one cell
+	Vector2f drawerCell() const;
+	int columns() const;
+	float contentExtent() const;     // the scrolled dimension
+	int itemAt(int x, int y) const;  // drawer
+	int tileAt(int x, int y) const;  // dashboard
+	int sectionAt(int x, int y) const;
+
+	// actions
+	void activate(int index);
+	void openMenu();
+	void openTileMenu();
+	void openWidgetPicker();
+	void openShortcutPicker();
+	void addTile(const HomeLayout::Tile& tile);
+	void removeSelectedTile();
+	void resizeSelectedTile(int dw, int dh);
+	void moveSelectedTile(int delta);
+	void setEditMode(bool edit);
+	void launchGame(FileData* game);
+	static FileData* findGame(const std::string& system, const std::string& path);
+
+	// drawing
+	void renderChips(const Transform4x4f& trans);
+	void renderDrawer(const Transform4x4f& trans);
+	void renderDashboard(const Transform4x4f& trans);
+	void renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h);
+	void renderAnalogClock(const Transform4x4f& trans, float cx, float cy, float radius, unsigned int color);
+
+	std::vector<Section> mSections;
+	int mSection;
+
+	// the drawer
+	std::vector<Item> mAllItems;
+	std::vector<Item*> mItems; // those of the category shown
 	std::unique_ptr<TextComponent> mEmpty;
 	int mSelected;
 	bool mList;
+
+	// the dashboard
+	std::vector<HomeLayout::Tile> mTiles;
+	std::vector<HomeLayout::Cell> mCells;
+	std::vector<TileView> mTileViews;
+	int mTileSelected;
+	bool mEdit;
+	std::unique_ptr<TextComponent> mEditHint;
+
 	float mScroll;
+	float mClockElapsed;
+	time_t mNow;
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
 	bool mPressed;
