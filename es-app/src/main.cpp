@@ -971,6 +971,10 @@ int main(int argc, char* argv[])
 			  if(eventTaken)
 			    continue;
 #endif
+				// Retrobox: the hotkey's shortcuts are not the menus' (it has to see every event, the hotkey's
+				// release among them, which a shortcut below takes: else the buttons would be dropped for 2 s)
+				const bool hotkeyShortcutKey = isHotkeyShortcut(event);
+
 				// Home mode: the hotkey's shortcuts of ES, which is in front of the game: they do not act with a
 				// menu open, and the black screensaver is left first (any button does that, not the game)
 				{
@@ -986,8 +990,7 @@ int main(int argc, char* argv[])
 					}
 				}
 
-				// Retrobox: the hotkey's shortcuts are not the menus'
-				if (isHotkeyShortcut(event))
+				if (hotkeyShortcutKey)
 					continue;
 
 				// Home mode: ES is behind a running game, whose inputs are not ES'

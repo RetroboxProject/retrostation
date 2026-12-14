@@ -202,6 +202,13 @@ void ViewController::goToStart(bool forceImmediate)
 
 	if (home)
 	{
+		// The library's first screen is already where it goes: its fade (which moves the camera halfway
+		// through) would be cut by the one of the tab, leaving the camera elsewhere, and black the first
+		// time the library is shown
+		if (mCurrentView != nullptr)
+			mCamera.translation() = -mCurrentView->getPosition();
+		cancelAnimation(0);
+
 		goToTab(TAB_HOME);
 		mTabAnimating = false; // no move at the start
 		mFadeOpacity = 0;
