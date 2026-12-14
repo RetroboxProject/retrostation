@@ -5,6 +5,7 @@
 #include "renderers/Renderer.h"
 #include "FileData.h"
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include <vector>
 #include <functional>
 
@@ -57,6 +58,12 @@ public:
 	void goToSystemView(SystemData* system, bool forceImmediate = false);
 	void goToSystemView(std::string& systemName, bool forceImmediate = false, ViewMode mode = SYSTEM_SELECT);
 	void goToStart(bool forceImmediate = false);
+
+	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the
+	// navigation above works on: any of those calls brings it back to the front.
+	void goToTab(MainTab tab);
+	MainTab getTab() const { return mTab; }
+	bool tabsEnabled() const;
 	void ReloadAndGoToStart();
 
 	void onFileChanged(FileData* file, FileChangeType change);
@@ -135,6 +142,15 @@ private:
 	void promptMissingBios(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize);
 	int getSystemId(SystemData* system);
 	void changeVolume(int increment);
+
+	void updateTabs();
+	void showLibrary();
+	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
+
+	std::shared_ptr<MainTabBar> mTabBar;
+	std::shared_ptr<TabPlaceholderView> mHomeView;
+	std::shared_ptr<TabPlaceholderView> mGameView;
+	MainTab mTab;
 
 	std::shared_ptr<GuiComponent> mCurrentView;
 	std::map< SystemData*, std::shared_ptr<IGameListView> > mGameListViews;

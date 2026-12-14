@@ -219,6 +219,10 @@ namespace
 			window->reactivateGui();
 			sGuiSuspended = false;
 
+			// a game that is minimized is looked at in the Game tab
+			if (ViewController::hasInstance() && !sCurrent->ending && !sLauncherEnding)
+				ViewController::get()->goToTab(TAB_GAME);
+
 			// the focus loss took the closing popup down: if the game is still on its way out (it
 			// quit by itself, or something else closed it, with the game in front and not ES) it
 			// is up again, as it would be had ES closed the game
