@@ -100,6 +100,7 @@ public:
 	// back, with releaseBlack, or after timeoutMs with the window focused and nothing taking
 	// over (0: never). The fade is drawn right here, so what follows (the launch) may block.
 	void fadeToBlackNow(int timeoutMs);
+	bool isInputBlocked() const;
 	void releaseBlack();
 	bool isScreenSaverRendering() const { return mRenderScreenSaver; }
 

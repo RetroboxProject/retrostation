@@ -4,7 +4,7 @@
 
 #define FADE_FROM_BLACK_TIME (500.0f)
 // the black of a game that is starting comes quicker than the way back from it
-#define FADE_TO_BLACK_TIME (200.0f)
+#define FADE_TO_BLACK_TIME (100.0f)
 
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
@@ -230,9 +230,16 @@ void Window::textInput(const char* text)
 		peekGui()->textInput(text);
 }
 
+// ES does not take input while it is not in front (a game has the screen), nor while the black of a
+// game that is starting is held: the pads reach it anyway, and what is pressed is for the game
+bool Window::isInputBlocked() const
+{
+	return mHoldBlack || !WindowFocus::hasFocus();
+}
+
 void Window::input(InputConfig* config, Input input)
 {
-	if (config == nullptr)
+	if (config == nullptr || isInputBlocked())
 		return;
 	
 	if (config->getDeviceIndex() >= 0 && Settings::getInstance()->getBool("FirstJoystickOnly"))
@@ -1487,7 +1494,7 @@ std::vector<GuiComponent*> Window::hitTest(int x, int y)
 void Window::processMouseWheel(int delta)
 {
 	GuiComponent* gui = peekGui();
-	if (!gui)
+	if (!gui || isInputBlocked())
 		return;
 
 	auto hits = hitTest(mLastMousePoint.x(), mLastMousePoint.y());
@@ -1511,6 +1518,9 @@ void Window::processMouseWheel(int delta)
 
 void Window::processMouseMove(int x, int y, bool touchScreen)
 {
+	if (isInputBlocked())
+		return;
+
 	if (!touchScreen && (mLastShowCursor != -2 || x != 0 || y != 0))
 	{
 #if WIN32
@@ -1548,6 +1558,9 @@ void Window::processMouseMove(int x, int y, bool touchScreen)
 
 bool Window::processMouseButton(int button, bool down, int x, int y)
 {
+	if (isInputBlocked())
+		return false;
+
 	auto point = Renderer::physicalScreenToRotatedScreen(x, y);
 
 	mLastMousePoint.x() = point.x(); mLastMousePoint.y() = point.y();

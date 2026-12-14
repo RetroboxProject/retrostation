@@ -669,16 +669,21 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	}
 
 	// The game's emulator is offered to be installed when it is missing, or to be updated (L1+R1, or
-	// Ctrl+Shift, held): the game is not launched now, and it is once the emulator got installed
-	static bool emulatorOffered = false;
-	if (!emulatorOffered && game != nullptr && game->getType() == GAME && !game->isRemote() &&
-		EmulatorUpdate::handleLaunch(mWindow, game->getEmulator(true), [this, game, options, center, targetSize, allowCheckLaunchOptions]
+	// Ctrl+Shift, held): the game is not launched now, and it is once the emulator got installed.
+	// Asked once the screen is already going black: asking takes a moment
+	auto offerEmulator = [&]() -> bool
+	{
+		static bool offered = false;
+		if (offered || game == nullptr || game->getType() != GAME || game->isRemote())
+			return false;
+
+		return EmulatorUpdate::handleLaunch(mWindow, game->getEmulator(true), [this, game, options, center, targetSize, allowCheckLaunchOptions]
 		{
-			emulatorOffered = true;
+			offered = true;
 			launch(game, options, center, targetSize, allowCheckLaunchOptions);
-			emulatorOffered = false;
-		}))
-		return;
+			offered = false;
+		});
+	};
 
 	// RomM game not downloaded yet : download it, then launch it the same way
 	if (game != nullptr && game->getType() == GAME && game->isRemote())
@@ -828,6 +833,16 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			// the launch may block the UI thread until the game is over: the fade is drawn first
 			mWindow->fadeToBlackNow(home ? LAUNCH_BLACK_TIMEOUT : 0);
 
+			// there is something to do first (an install, an update): ES comes back from the black
+			if (offerEmulator())
+			{
+				GuiComponent::isLaunchTransitionRunning = false;
+				mLockInput = false;
+				mWindow->fadeFromBlack();
+				mWindow->normalizeNextUpdate();
+				return;
+			}
+
 			const bool reloadGames = doLaunchGame(game, options);
 
 			if (GameSession::isActive())
@@ -853,6 +868,9 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			return;
 		}
 	}
+
+	if (offerEmulator())
+		return;
 
 	mLockInput = true;
 
