@@ -7,6 +7,33 @@
 #include "Window.h"
 
 #include <algorithm>
+#include <cmath>
+
+static float luma(unsigned int rgba, unsigned int under)
+{
+	float a = (rgba & 0xFF) / 255.0f;
+	auto channel = [&](int shift) { return (((rgba >> shift) & 0xFF) * a + ((under >> shift) & 0xFF) * (1.0f - a)) / 255.0f; };
+	return 0.299f * channel(24) + 0.587f * channel(16) + 0.114f * channel(8);
+}
+
+unsigned int menuSelectionColor()
+{
+	unsigned int color = ThemeData::getMenuTheme()->Text.selectorColor;
+	return (color & 0xFF) >= 0x80 ? color : 0xFFFFFF30;
+}
+
+unsigned int menuSelectionTextColor()
+{
+	auto theme = ThemeData::getMenuTheme();
+	unsigned int background = menuSelectionColor();
+	unsigned int text = (background & 0xFF) >= 0x80 ? theme->Text.selectedColor : theme->Text.color;
+
+	// over the dark base the views are drawn on
+	if (fabsf(luma(background, 0x101010FF) - luma(text, 0x101010FF)) >= 0.35f)
+		return text;
+
+	return luma(background, 0x101010FF) > 0.5f ? 0x000000FF : 0xFFFFFFFF;
+}
 
 static std::string tabLabel(MainTab tab)
 {
@@ -24,6 +51,12 @@ float MainTabBar::getBarHeight()
 	return std::max(32.0f, Renderer::getScreenHeight() * 0.055f);
 }
 
+// Compact and centered, so the corners stay free for what themes draw there (title, clock, network)
+float MainTabBar::getBarWidth()
+{
+	return std::max(std::min(Renderer::getScreenWidth() * 0.45f, (float)Renderer::getScreenWidth()), std::min(360.0f, (float)Renderer::getScreenWidth()));
+}
+
 MainTabBar::MainTabBar(Window* window) : GuiComponent(window), mSelected(TAB_LIBRARY), mPressed(-1)
 {
 	for (int i = 0; i < MAIN_TAB_COUNT; i++)
@@ -31,8 +64,8 @@ MainTabBar::MainTabBar(Window* window) : GuiComponent(window), mSelected(TAB_LIB
 
 	mTabs[TAB_GAME].available = false;
 
-	setPosition(0, 0);
-	setSize((float)Renderer::getScreenWidth(), getBarHeight());
+	setPosition((Renderer::getScreenWidth() - getBarWidth()) / 2, 0);
+	setSize(getBarWidth(), getBarHeight());
 	rebuild();
 }
 
@@ -106,7 +139,7 @@ void MainTabBar::rebuild()
 		tab.text->setText(tabLabel((MainTab)i));
 		tab.text->setHorizontalAlignment(ALIGN_CENTER);
 		tab.text->setVerticalAlignment(ALIGN_CENTER);
-		tab.text->setColor((MainTab)i == mSelected ? theme->Text.selectedColor : theme->Text.color);
+		tab.text->setColor((MainTab)i == mSelected ? menuSelectionTextColor() : theme->Text.color);
 		tab.text->setPosition(tab.x, 0);
 		tab.text->setSize(tab.w, mSize.y());
 	}
@@ -140,10 +173,10 @@ void MainTabBar::render(const Transform4x4f& parentTrans)
 
 		if ((MainTab)i == mSelected)
 		{
-			Renderer::drawRect(tab.x, 0.0f, tab.w, mSize.y(), withOpacity(theme->Text.selectorColor & 0xFFFFFF00 | 0x40));
+			Renderer::drawRect(tab.x, 0.0f, tab.w, mSize.y(), withOpacity(menuSelectionColor()));
 
 			float line = std::max(2.0f, mSize.y() * 0.07f);
-			Renderer::drawRect(tab.x, mSize.y() - line, tab.w, line, withOpacity(theme->Text.selectedColor));
+			Renderer::drawRect(tab.x, mSize.y() - line, tab.w, line, withOpacity(menuSelectionTextColor()));
 		}
 
 		tab.text->setOpacity(opacity);
@@ -154,7 +187,7 @@ void MainTabBar::render(const Transform4x4f& parentTrans)
 int MainTabBar::tabAt(float screenX) const
 {
 	for (int i = 0; i < MAIN_TAB_COUNT; i++)
-		if (mTabs[i].available && screenX >= mTabs[i].x && screenX < mTabs[i].x + mTabs[i].w)
+		if (mTabs[i].available && screenX - getPosition().x() >= mTabs[i].x && screenX - getPosition().x() < mTabs[i].x + mTabs[i].w)
 			return i;
 
 	return -1;

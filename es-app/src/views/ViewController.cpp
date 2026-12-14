@@ -124,7 +124,7 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 	{
 	case TAB_HOME:
 		if (!mHomeView)
-			mHomeView = std::make_shared<TabPlaceholderView>(mWindow, _("HOME"));
+			mHomeView = std::make_shared<HomeView>(mWindow);
 		return mHomeView;
 
 	case TAB_GAME:
@@ -184,7 +184,8 @@ void ViewController::updateTabs()
 	if (game && mGameView)
 		mGameView->setLine(GameSession::runningGameName());
 
-	mTabBar->setSize((float)Renderer::getScreenWidth(), MainTabBar::getBarHeight());
+	mTabBar->setPosition((Renderer::getScreenWidth() - MainTabBar::getBarWidth()) / 2, 0);
+	mTabBar->setSize(MainTabBar::getBarWidth(), MainTabBar::getBarHeight());
 }
 
 void ViewController::goToStart(bool forceImmediate)

@@ -6,6 +6,7 @@
 #include "FileData.h"
 #include "GuiComponent.h"
 #include "views/MainTabs.h"
+#include "views/HomeView.h"
 #include <vector>
 #include <functional>
 
@@ -148,7 +149,7 @@ private:
 	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
 
 	std::shared_ptr<MainTabBar> mTabBar;
-	std::shared_ptr<TabPlaceholderView> mHomeView;
+	std::shared_ptr<HomeView> mHomeView;
 	std::shared_ptr<TabPlaceholderView> mGameView;
 	MainTab mTab;
 

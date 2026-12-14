@@ -19,6 +19,11 @@ enum MainTab
 	MAIN_TAB_COUNT
 };
 
+// What marks the selected entry, taken from the theme's menu style the way the menus do, and made
+// readable: a theme's selector can be transparent or close to its selected text color
+unsigned int menuSelectionColor();
+unsigned int menuSelectionTextColor();
+
 // The strip along the top of the screen. It is drawn over the views, outside their camera, with the
 // colors and the font of the theme's menu style; it takes touch and mouse clicks.
 class MainTabBar : public GuiComponent
@@ -28,6 +33,7 @@ public:
 	~MainTabBar();
 
 	static float getBarHeight();
+	static float getBarWidth();
 
 	void setSelected(MainTab tab);
 	MainTab getSelected() const { return mSelected; }
