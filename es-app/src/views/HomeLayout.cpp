@@ -102,6 +102,8 @@ namespace HomeLayout
 				out += ';';
 
 			out += std::string(kindName(tile.kind)) + '|' + escape(tile.system) + '|' + escape(tile.path) + '|' + std::to_string(tile.w) + '|' + std::to_string(tile.h);
+			if (!tile.art.empty())
+				out += '|' + escape(tile.art);
 		}
 		return out;
 	}
@@ -159,7 +161,7 @@ namespace HomeLayout
 		for (const std::string& entry : split(text, ';'))
 		{
 			std::vector<std::string> fields = split(entry, '|');
-			if (fields.size() != 5)
+			if (fields.size() != 5 && fields.size() != 6)
 				continue;
 
 			Tile tile;
@@ -170,6 +172,8 @@ namespace HomeLayout
 			tile.path = unescape(fields[2]);
 			tile.w = atoi(fields[3].c_str());
 			tile.h = atoi(fields[4].c_str());
+			if (fields.size() == 6)
+				tile.art = unescape(fields[5]);
 			clampSize(tile);
 
 			if (tile.kind == Kind::Shortcut && (tile.system.empty() || tile.path.empty()))

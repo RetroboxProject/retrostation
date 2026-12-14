@@ -80,6 +80,10 @@ public:
 	// closing popup is up (if ES is in front). Called often; it does its work a few times a second.
 	static void pollLauncher();
 
+	// ES just got the focus back without being asked to, and waits to see whether the game is going away:
+	// the window stays black meanwhile
+	static bool focusGraceActive();
+
 	// Brings the game back to the front, with the command of the setting HomeResumeCommand
 	static void resume();
 

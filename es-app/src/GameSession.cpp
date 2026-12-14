@@ -165,6 +165,13 @@ namespace
 	bool sLauncherEnding = false;
 	unsigned int sLastLauncherPoll = 0;
 
+	// ES got the focus back without being asked to (nobody ran retrobox-home): the game may just have
+	// quit by itself, and the launcher says so a moment later. The window stays black until it does,
+	// or until it is sure that the game is still there, so the screen ES had does not show in between.
+	bool sFocusGrace = false;
+	unsigned int sFocusGraceStart = 0;
+	const unsigned int FOCUS_GRACE_MS = 450;
+
 	void showClosingPopup(Window* window, const std::string& text)
 	{
 		if (sClosingPopup || WindowFocus::isLaunchScreenShown() || !WindowFocus::hasFocus())
@@ -224,6 +231,17 @@ namespace
 		return fresh ? section : std::string();
 	}
 
+	// ES is in front of a running game: it shows itself, on the screen that was asked for (a game that
+	// is minimized is looked at in the Game tab, unless retrobox-home asked for Home)
+	void showFrontend(Window* window, const std::string& section)
+	{
+		window->reactivateGui();
+		sGuiSuspended = false;
+
+		if (ViewController::hasInstance() && !sCurrent->ending && !sLauncherEnding)
+			ViewController::get()->goToTab(section == "home" ? TAB_HOME : TAB_GAME);
+	}
+
 	void onFocusChanged(bool focused)
 	{
 		if (!sCurrent || sCurrent->finished)
@@ -237,23 +255,33 @@ namespace
 		Window* window = sCurrent->data.window;
 		if (focused)
 		{
-			window->reactivateGui();
-			sGuiSuspended = false;
-
-			// a game that is minimized is looked at in the Game tab, unless the shortcut that brought ES
-			// to the front (retrobox-home) asked for Home
-			if (ViewController::hasInstance() && !sCurrent->ending && !sLauncherEnding)
-				ViewController::get()->goToTab(takeRequestedSection() == "home" ? TAB_HOME : TAB_GAME);
-
-			// the focus loss took the closing popup down: if the game is still on its way out (it
-			// quit by itself, or something else closed it, with the game in front and not ES) it
-			// is up again, as it would be had ES closed the game
+			// the focus loss took the closing popup down
 			sClosingPopup = false;
+
+			const std::string section = takeRequestedSection();
+			if (!sCurrent->ending && !sLauncherEnding && launcherPhase() == "ending")
+				sLauncherEnding = true;
+
 			if (sCurrent->ending || sLauncherEnding)
+			{
+				// the game is on its way out (it quit by itself, or something else closed it, with the
+				// game in front and not ES): the popup is up again, as it would be had ES closed it
+				window->reactivateGui();
+				sGuiSuspended = false;
 				showClosingPopup(window, sCurrent->then ? _("CLOSING PREVIOUS GAME...") : _("CLOSING GAME..."));
+			}
+			else if (section.empty())
+			{
+				// not asked for: wait a moment to see whether the game is going away (see sFocusGrace)
+				sFocusGrace = true;
+				sFocusGraceStart = SDL_GetTicks();
+			}
+			else
+				showFrontend(window, section);
 		}
 		else
 		{
+			sFocusGrace = false;
 			window->suspendGui();
 			sGuiSuspended = true;
 		}
@@ -267,6 +295,7 @@ namespace
 
 		std::shared_ptr<Session> session = sCurrent;
 		session->finished = true;
+		sFocusGrace = false;
 
 		// what was waiting for the game to quit runs once everything else is settled
 		std::function<void()> then = std::move(session->then);
@@ -578,9 +607,40 @@ GameSession::HotkeyShortcut GameSession::hotkeyShortcut(const SDL_Event& event)
 	return ::hotkeyShortcut(event, chords);
 }
 
+bool GameSession::focusGraceActive()
+{
+	return sFocusGrace;
+}
+
 void GameSession::pollLauncher()
 {
-	if (!sCurrent || sCurrent->finished || sLauncherEnding)
+	if (!sCurrent || sCurrent->finished)
+	{
+		sFocusGrace = false;
+		return;
+	}
+
+	if (sFocusGrace)
+	{
+		Window* window = sCurrent->data.window;
+		if (launcherPhase() == "ending")
+		{
+			sFocusGrace = false;
+			sLauncherEnding = true;
+			LOG(LogInfo) << "The launcher says the game is ending";
+			window->reactivateGui();
+			sGuiSuspended = false;
+			showClosingPopup(window, _("CLOSING GAME..."));
+		}
+		else if (SDL_GetTicks() - sFocusGraceStart >= FOCUS_GRACE_MS)
+		{
+			sFocusGrace = false;
+			showFrontend(window, std::string());
+		}
+		return;
+	}
+
+	if (sLauncherEnding)
 		return;
 
 	// a few times a second is plenty, and it is a small file
@@ -769,6 +829,7 @@ GameSession::HotkeyShortcut GameSession::hotkeyShortcut(const SDL_Event&) { retu
 void GameSession::closeGame() {}
 void GameSession::confirmClose(Window*) {}
 void GameSession::pollLauncher() {}
+bool GameSession::focusGraceActive() { return false; }
 void GameSession::resume() {}
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
 FileData* GameSession::runningGame() { return nullptr; }

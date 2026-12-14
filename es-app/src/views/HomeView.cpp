@@ -63,7 +63,7 @@ HomeView::HomeView(Window* window)
 	mEditHint->setText(_("EDITING TILES"));
 
 	for (int i = 0; i < DOCK_COUNT; i++)
-		mDockIcon[i] = std::unique_ptr<TextComponent>(new TextComponent(window));
+		mDockIcon[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
@@ -103,7 +103,7 @@ Renderer::Rect HomeView::dockRect() const
 {
 	float h = dockHeight();
 	float w = h * 1.5f * DOCK_COUNT;
-	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.92f - h), (int)w, (int)h);
+	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.935f - h), (int)w, (int)h);
 }
 
 int HomeView::dockAt(int x, int y) const
@@ -362,19 +362,24 @@ void HomeView::relayout()
 
 void HomeView::relayoutDock()
 {
-	// the glyphs of the icon font of the app, in the color of the menu text
-	static const char* glyphs[DOCK_COUNT] = { "\xef\x80\x89", "\xef\x84\x9b", "\xef\x83\x89", "\xef\x80\x91" };
+	// Remix Icon's, which a theme can replace with the icons of its menu (menuIcons, the same element
+	// that carries the icons of the main menu: the names are iconDockApps, iconDockLibrary,
+	// iconDockSettings and iconDockPower); they are drawn in the color of the menu text
+	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockSettings", "iconDockPower" };
+	static const char* defaults[DOCK_COUNT] = { ":/dock/apps.svg", ":/dock/library.svg", ":/dock/settings.svg", ":/dock/power.svg" };
+
+	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / DOCK_COUNT;
+	float side = dock.h * 0.58f;
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
-		mDockIcon[i]->setFont(Font::get((int)(dock.h * 0.5f), ":/fontawesome-webfont.ttf"));
-		mDockIcon[i]->setText(glyphs[i]);
-		mDockIcon[i]->setHorizontalAlignment(ALIGN_CENTER);
-		mDockIcon[i]->setVerticalAlignment(ALIGN_CENTER);
-		mDockIcon[i]->setPosition(dock.x + i * cell, (float)dock.y);
-		mDockIcon[i]->setSize(cell, (float)dock.h);
+		std::string path = theme->getMenuIcon(themeNames[i]);
+		mDockIcon[i]->setImage(path.empty() ? defaults[i] : path);
+		mDockIcon[i]->setMaxSize(side, side);
+		mDockIcon[i]->setOrigin(0.5f, 0.5f);
+		mDockIcon[i]->setPosition(dock.x + (i + 0.5f) * cell, dock.y + dock.h / 2.0f);
 	}
 }
 
@@ -396,6 +401,55 @@ static std::string iconOf(FileData* game)
 	if (image.empty())
 		image = game->getMarqueePath();
 	return image;
+}
+
+// What a game offers as the picture of a tile: each image of its media that exists (see FileData::getFileMedias)
+std::vector<HomeView::Art> HomeView::artworkOf(FileData* game)
+{
+	std::vector<Art> choices;
+	if (game == nullptr)
+		return choices;
+
+	FileData* source = game->getSourceFileData();
+	for (const MetaDataDecl& decl : MetaDataList::getMDD())
+	{
+		if (decl.type != MetaDataType::MD_PATH || decl.id == MetaDataId::Video || decl.id == MetaDataId::Manual || decl.id == MetaDataId::Magazine)
+			continue;
+
+		std::string path = source->getMetadata().get(decl.key);
+		if (path.empty() || !Utils::FileSystem::isImage(path) || !Utils::FileSystem::exists(path))
+			continue;
+
+		bool seen = false;
+		for (const Art& art : choices)
+			seen |= art.path == path;
+
+		if (!seen)
+			choices.push_back({ Utils::String::toUpper(decl.displayName), path });
+	}
+
+	return choices;
+}
+
+// The picture a tile of a game or an app shows: the one chosen for it if the game still has it, else the usual one
+std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, bool app, bool& custom)
+{
+	custom = false;
+	if (game == nullptr)
+		return "";
+
+	if (!tile.art.empty())
+		for (const Art& art : artworkOf(game))
+			if (art.path == tile.art)
+			{
+				custom = true;
+				return art.path;
+			}
+
+	if (app)
+		return iconOf(game);
+
+	return !game->getImagePath().empty() ? game->getImagePath() : iconOf(game);
 }
 
 void HomeView::relayoutDrawer()
@@ -485,79 +539,24 @@ void HomeView::relayoutTiles()
 		};
 
 		view.game = nullptr;
+		view.cover = false;
 
-		switch (tile.kind)
+		// A game or an app in the way of the one that is running: its picture covers the tile (an app's
+		// icon stays whole, unless a picture was chosen for it), with what it is up on the left and the
+		// name down on the left (it moves when it does not fit, see renderRunning)
+		auto cover = [&](const std::string& head, bool app)
 		{
-		case HomeLayout::Kind::Shortcut:
-		{
-			view.game = findGame(tile.system, tile.path);
-			view.name = view.game ? view.game->getName() : Utils::FileSystem::getStem(tile.path);
-
-			float labelH = std::min(cell * 0.3f, h * 0.28f);
-			float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
-
-			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-			std::string image = view.game ? iconOf(view.game) : "";
-			if (!image.empty())
-				view.icon->setImage(image);
-			view.icon->setMaxSize(side, side);
-			view.icon->setOrigin(0.5f, 0.5f);
-			view.icon->setPosition(w / 2, pad + side / 2);
-
-			view.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-			view.label->setFont(theme->TextSmall.font);
-			view.label->setText(view.name);
-			view.label->setHorizontalAlignment(ALIGN_CENTER);
-			view.label->setVerticalAlignment(ALIGN_CENTER);
-			view.label->setPosition(pad, h - labelH);
-			view.label->setSize(w - 2 * pad, labelH);
-
-			if (image.empty())
-			{
-				view.initial = text(side * 0.5f, (w - side) / 2, pad, side, side, ALIGN_CENTER);
-				view.initial->setFont(Font::get((int)std::max(8.0f, side * 0.5f), theme->Title.font->getPath()));
-				view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
-			}
-			break;
-		}
-
-		case HomeLayout::Kind::NowPlaying:
-		{
-			// an app, a game or nothing
-			bool active = GameSession::isActive();
-			FileData* running = active ? GameSession::runningGame() : nullptr;
-			bool app = running != nullptr && isAppFile(running);
-
-			view.game = running;
-			view.name = active ? GameSession::runningGameName() : _("NOTHING RUNNING");
-
 			float inset = cell * 0.03f;
 			float edge = cell * 0.06f;
 
-			std::string image;
-			if (!active)
-				image = ":/nowplaying.svg";
-			else if (running != nullptr)
-				image = app ? iconOf(running) : (!running->getImagePath().empty() ? running->getImagePath() : iconOf(running));
+			bool custom = false;
+			std::string image = tileArtwork(tile, view.game, app, custom);
+			view.cover = !image.empty() && (!app || custom);
 
 			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 			if (!image.empty())
 				view.icon->setImage(image);
 			view.icon->setOrigin(0.5f, 0.5f);
-
-			if (!active)
-			{
-				// nothing: the generic icon and what it says
-				float labelH = std::min(cell * 0.3f, h * 0.28f);
-				float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
-				view.icon->setMaxSize(side * 0.7f, side * 0.7f);
-				view.icon->setPosition(w / 2, pad + side / 2);
-
-				view.label = text(theme->TextSmall.font->getSize(), pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
-				view.label->setFont(theme->TextSmall.font);
-				view.label->setText(view.name);
-				break;
-			}
 
 			float headSize = std::max(9.0f, std::min(cell * 0.14f, h * 0.12f));
 			float titleSize = std::max(10.0f, std::min(cell * 0.19f, h * 0.17f));
@@ -566,15 +565,15 @@ void HomeView::relayoutTiles()
 			// at the top, with more weight (the font the theme gives to titles): what it is
 			view.small = text(headSize, inset + edge, inset + edge * 0.6f, w - 2 * (inset + edge), headH, ALIGN_LEFT);
 			view.small->setFont(Font::get((int)headSize, theme->Title.font->getPath()));
-			view.small->setText(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"));
+			view.small->setText(head);
 
-			// at the bottom: the name; if it does not fit, it moves (see renderTile)
+			// at the bottom: the name; if it does not fit, it moves
 			view.label = text(titleSize, 0, 0, 10, titleH, ALIGN_LEFT);
 			view.label->setText(view.name);
 			float textWidth = view.label->getFont()->sizeText(view.name).x();
 			view.label->setSize(textWidth + 4, titleH);
 
-			if (!app && !image.empty())
+			if (view.cover)
 			{
 				// the picture covers the tile (a little more, so the edges are cut), and what is
 				// outside is cropped when drawn
@@ -594,6 +593,50 @@ void HomeView::relayoutTiles()
 					view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
 				}
 			}
+		};
+
+		switch (tile.kind)
+		{
+		case HomeLayout::Kind::Shortcut:
+		{
+			view.game = findGame(tile.system, tile.path);
+			view.name = view.game ? view.game->getName() : Utils::FileSystem::getStem(tile.path);
+
+			bool app = view.game != nullptr && isAppFile(view.game);
+			std::string head = app || view.game == nullptr || view.game->getSystem() == nullptr ? _("APP") : Utils::String::toUpper(view.game->getSystem()->getFullName());
+			cover(head, app);
+			break;
+		}
+
+		case HomeLayout::Kind::NowPlaying:
+		{
+			// an app, a game or nothing
+			bool active = GameSession::isActive();
+			FileData* running = active ? GameSession::runningGame() : nullptr;
+			bool app = running != nullptr && isAppFile(running);
+
+			view.game = running;
+			view.name = active ? GameSession::runningGameName() : _("NOTHING RUNNING");
+
+			if (!active)
+			{
+				// nothing: the generic icon and what it says
+				view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+				view.icon->setImage(":/nowplaying.svg");
+				view.icon->setOrigin(0.5f, 0.5f);
+
+				float labelH = std::min(cell * 0.3f, h * 0.28f);
+				float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
+				view.icon->setMaxSize(side * 0.7f, side * 0.7f);
+				view.icon->setPosition(w / 2, pad + side / 2);
+
+				view.label = text(theme->TextSmall.font->getSize(), pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
+				view.label->setFont(theme->TextSmall.font);
+				view.label->setText(view.name);
+				break;
+			}
+
+			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), app);
 
 			mMarqueeMs = 0;
 			break;
@@ -858,8 +901,139 @@ void HomeView::activate(int index)
 
 void HomeView::setEditMode(bool edit)
 {
+	if (!edit && mTileMode != TileMode::None)
+		endTileMode(false);
+
 	mEdit = edit;
 	updateHelpPrompts();
+}
+
+// The tiles changed (not saved yet): the cells, the views and the scroll follow
+void HomeView::applyTiles()
+{
+	mCells = HomeLayout::place(mTiles);
+	relayoutTiles();
+	refreshClock();
+	clampScroll();
+	ensureVisible();
+}
+
+// The game a tile shows (a shortcut's, or what is running), if any
+FileData* HomeView::gameOfTile(int index) const
+{
+	if (index < 0 || index >= (int)mTiles.size())
+		return nullptr;
+
+	const HomeLayout::Tile& tile = mTiles[index];
+	if (tile.kind == HomeLayout::Kind::Shortcut)
+		return findGame(tile.system, tile.path);
+
+	if (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
+		return GameSession::runningGame();
+
+	return nullptr;
+}
+
+// Moving, resizing or choosing the picture of the selected tile: the changes show at once and are kept
+// with A; B puts everything back
+void HomeView::startTileMode(TileMode mode)
+{
+	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+		return;
+
+	if (mode == TileMode::Artwork)
+	{
+		mArtChoices.clear();
+		mArtChoices.push_back({ _("DEFAULT"), "" });
+		for (const Art& art : artworkOf(gameOfTile(mTileSelected)))
+			mArtChoices.push_back(art);
+
+		if (mArtChoices.size() < 2)
+		{
+			mWindow->displayNotificationMessage(_("THIS TILE HAS NO OTHER PICTURES"));
+			return;
+		}
+
+		mArtIndex = 0;
+		for (int i = 1; i < (int)mArtChoices.size(); i++)
+			if (mArtChoices[i].path == mTiles[mTileSelected].art)
+				mArtIndex = i;
+	}
+
+	mTilesBackup = mTiles;
+	mTileSelectedBackup = mTileSelected;
+	mTileMode = mode;
+	updateEditHint();
+	ViewController::get()->updateHelpPrompts();
+}
+
+void HomeView::endTileMode(bool keep)
+{
+	if (mTileMode == TileMode::None)
+		return;
+
+	mTileMode = TileMode::None;
+
+	if (keep)
+		saveTiles();
+	else
+	{
+		mTiles = mTilesBackup;
+		mTileSelected = mTileSelectedBackup;
+		applyTiles();
+	}
+
+	updateEditHint();
+	ViewController::get()->updateHelpPrompts();
+}
+
+void HomeView::updateEditHint()
+{
+	switch (mTileMode)
+	{
+	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
+	case TileMode::Resize:  mEditHint->setText(_("RESIZING THE TILE")); break;
+	case TileMode::Artwork:
+		mEditHint->setText(_("PICTURE") + ": " + mArtChoices[mArtIndex].label + " (" + std::to_string(mArtIndex + 1) + "/" + std::to_string(mArtChoices.size()) + ")");
+		break;
+	default:                mEditHint->setText(_("EDITING TILES")); break;
+	}
+}
+
+// The input while a tile is being moved, resized or given a picture
+bool HomeView::tileModeInput(InputConfig* config, Input input)
+{
+	using HomeLayout::Direction;
+
+	if (config->isMappedTo(BUTTON_OK, input)) { endTileMode(true); return true; }
+	if (config->isMappedTo(BUTTON_BACK, input)) { endTileMode(false); return true; }
+
+	int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
+	int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
+
+	switch (mTileMode)
+	{
+	case TileMode::Move:
+		if (dx != 0 || dy != 0)
+			moveSelectedTile(dx < 0 ? Direction::Left : dx > 0 ? Direction::Right : dy < 0 ? Direction::Up : Direction::Down);
+		break;
+
+	case TileMode::Resize:
+		if (dx != 0 || dy != 0)
+			resizeSelectedTile(dx, dy);
+		break;
+
+	case TileMode::Artwork:
+		if (dx != 0 || dy != 0)
+			cycleArtwork(dx != 0 ? dx : dy);
+		break;
+
+	default:
+		break;
+	}
+
+	// nothing else gets through meanwhile
+	return true;
 }
 
 void HomeView::addTile(const HomeLayout::Tile& tile)
@@ -894,6 +1068,7 @@ void HomeView::removeSelectedTile()
 	clampScroll();
 }
 
+// Wider with right, narrower with left, taller with down, shorter with up
 void HomeView::resizeSelectedTile(int dw, int dh)
 {
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
@@ -903,41 +1078,51 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 	HomeLayout::Tile before = tile;
 	tile.w += dw;
 	tile.h += dh;
-
-	// the height goes around: after the tallest, the shortest
-	if (dh > 0 && tile.h > std::min(HomeLayout::MAX_SIZE, HomeLayout::ROWS))
-		tile.h = 1;
-
 	HomeLayout::clampSize(tile);
 
 	// the now playing tile keeps a shape between 1:2 and 2:1
 	if (tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
-	{
 		tile = before;
-		return;
-	}
 
-	mCells = HomeLayout::place(mTiles);
-	saveTiles();
-	relayoutTiles();
-	refreshClock();
-	clampScroll();
-	ensureVisible();
+	if (tile.w != before.w || tile.h != before.h)
+		applyTiles();
 }
 
-void HomeView::moveSelectedTile(int delta)
+// The tile takes the place of the one next to it in that direction (the order of the tiles is what the layout
+// goes by); where that changes nothing on the screen, it goes on to the next one
+void HomeView::moveSelectedTile(HomeLayout::Direction direction)
 {
-	int target = mTileSelected + delta;
-	if (mTileSelected < 0 || target < 0 || target >= (int)mTiles.size())
+	for (int attempt = 0; attempt < 8 && mTileSelected >= 0 && mTileSelected < (int)mCells.size(); attempt++)
+	{
+		HomeLayout::Cell was = mCells[mTileSelected];
+		int target = HomeLayout::navigate(mCells, mTileSelected, direction);
+		if (target < 0 || target >= (int)mTiles.size())
+			return;
+
+		HomeLayout::Tile tile = mTiles[mTileSelected];
+		mTiles.erase(mTiles.begin() + mTileSelected);
+		mTiles.insert(mTiles.begin() + target, tile);
+		mTileSelected = target;
+		mCells = HomeLayout::place(mTiles);
+
+		const HomeLayout::Cell& now = mCells[mTileSelected];
+		if (now.col != was.col || now.row != was.row)
+			break;
+	}
+
+	applyTiles();
+}
+
+void HomeView::cycleArtwork(int delta)
+{
+	if (mArtChoices.empty() || mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
-	std::swap(mTiles[mTileSelected], mTiles[target]);
-	mTileSelected = target;
-	mCells = HomeLayout::place(mTiles);
-	saveTiles();
-	relayoutTiles();
-	refreshClock();
-	ensureVisible();
+	int count = (int)mArtChoices.size();
+	mArtIndex = (mArtIndex + delta + count) % count;
+	mTiles[mTileSelected].art = mArtChoices[mArtIndex].path;
+	updateEditHint();
+	applyTiles();
 }
 
 void HomeView::pinShortcut(Window* window, FileData* game)
@@ -1215,12 +1400,12 @@ void HomeView::openTileMenu()
 		});
 	};
 
-	add(_("WIDER"), [this] { resizeSelectedTile(1, 0); });
-	add(_("NARROWER"), [this] { resizeSelectedTile(-1, 0); });
-	add(_("TALLER"), [this] { resizeSelectedTile(0, 1); });
-	add(_("SHORTER"), [this] { resizeSelectedTile(0, -1); });
-	add(_("MOVE EARLIER"), [this] { moveSelectedTile(-1); });
-	add(_("MOVE LATER"), [this] { moveSelectedTile(1); });
+	add(_("MOVE"), [this] { startTileMode(TileMode::Move); });
+	add(_("RESIZE"), [this] { startTileMode(TileMode::Resize); });
+
+	if (gameOfTile(mTileSelected) != nullptr)
+		add(_("CHANGE THE PICTURE"), [this] { startTileMode(TileMode::Artwork); });
+
 	if (mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying)
 		add(_("REMOVE"), [this] { removeSelectedTile(); });
 
@@ -1234,6 +1419,9 @@ bool HomeView::input(InputConfig* config, Input input)
 {
 	if (input.value == 0)
 		return false;
+
+	if (mTileMode != TileMode::None)
+		return tileModeInput(config, input);
 
 	if (config->isMappedLike("up", input)) { move(0, -1); return true; }
 	if (config->isMappedLike("down", input)) { move(0, 1); return true; }
@@ -1274,12 +1462,6 @@ bool HomeView::input(InputConfig* config, Input input)
 
 	if (inDashboard() && mEdit)
 	{
-		// the shoulders and the face buttons edit the tile instead of changing the section
-		if (config->isMappedTo("pageup", input)) { resizeSelectedTile(-1, 0); return true; }
-		if (config->isMappedTo("pagedown", input)) { resizeSelectedTile(1, 0); return true; }
-		if (config->isMappedTo("y", input)) { resizeSelectedTile(0, 1); return true; }
-		if (config->isMappedTo("x", input)) { removeSelectedTile(); return true; }
-
 		if (config->isMappedTo(BUTTON_BACK, input))
 		{
 			setEditMode(false);
@@ -1307,13 +1489,17 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 
-	if (inDashboard() && mEdit)
+	if (inDashboard() && mEdit && mTileMode != TileMode::None)
 	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE MENU")));
-		prompts.push_back(HelpPrompt("lr", _("WIDTH")));
-		prompts.push_back(HelpPrompt("y", _("HEIGHT")));
-		if (mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying)
-			prompts.push_back(HelpPrompt("x", _("REMOVE")));
+		prompts.clear();
+		prompts.push_back(HelpPrompt(mTileMode == TileMode::Artwork ? "left/right" : "up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : mTileMode == TileMode::Resize ? _("RESIZE") : _("CHOOSE")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("CONFIRM")));
+		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
+		return prompts;
+	}
+	else if (inDashboard() && mEdit)
+	{
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS")));
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("DONE")));
 	}
 	else
@@ -1497,12 +1683,15 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 // What the tile of the running game or app shows: the picture covers it, cropped, with a light fade to
 // dark along the four inner edges; up on the left what it is, down on the left the name (it moves
 // when it does not fit)
-void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked)
+void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked, unsigned int textColor)
 {
 	float cell = cellSize();
 	float inset = cell * 0.03f;
 	float edge = cell * 0.06f;
-	bool picture = view.game != nullptr && !isAppFile(view.game) && !view.initial && view.icon->hasImage();
+	bool picture = view.cover && !view.initial && view.icon->hasImage();
+
+	// over a picture, white (the edges are darkened); else the color of the tile's text
+	const unsigned int ink = picture ? 0xFFFFFFFF : textColor;
 
 	if (picture)
 	{
@@ -1524,14 +1713,17 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	{
 		Renderer::setMatrix(tileTrans);
 		Renderer::drawRect(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), 0xFFFFFF18);
-		view.initial->setColor(0xFFFFFFFF);
+		view.initial->setColor(ink);
 		view.initial->render(tileTrans);
 	}
 	else
 		view.icon->render(tileTrans);
 
-	view.small->setColor(0xFFFFFFFF);
+	// what it is: only as wide as the tile
+	view.small->setColor(ink);
+	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)tileTrans.translation().y(), (int)std::max(1.0f, w - 2 * (inset + edge)), (int)h));
 	view.small->render(tileTrans);
+	Renderer::popClipRect();
 
 	// the name: still if it fits; if not, it waits, moves until its end is seen, waits and starts again
 	float availW = w - 2 * (inset + edge);
@@ -1551,7 +1743,7 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	}
 
 	view.label->setPosition(inset + edge - offset, titleY);
-	view.label->setColor(0xFFFFFFFF);
+	view.label->setColor(ink);
 
 	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)(tileTrans.translation().y() + titleY), (int)availW, (int)titleH));
 	view.label->render(tileTrans);
@@ -1595,7 +1787,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	case HomeLayout::Kind::NowPlaying:
 		if (GameSession::isActive())
 		{
-			renderRunning(tileTrans, view, x, y, w, h, marked);
+			renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
 			break;
 		}
 		// nothing running: as a shortcut
@@ -1605,17 +1797,8 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		break;
 
 	case HomeLayout::Kind::Shortcut:
-		if (view.initial)
-		{
-			Renderer::drawRect(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), 0xFFFFFF18);
-			view.initial->setColor(textColor);
-			view.initial->render(tileTrans);
-		}
-		else
-			view.icon->render(tileTrans);
-
-		view.label->setColor(textColor);
-		view.label->render(tileTrans);
+		// as the tile of what is running
+		renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
 		break;
 
 	case HomeLayout::Kind::AnalogClock:
@@ -1633,11 +1816,19 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		break;
 	}
 
+	// while a tile is being moved, resized or given a picture, the others step back
+	const bool editing = mTileMode != TileMode::None;
+	if (editing && !selected)
+	{
+		Renderer::setMatrix(tileTrans);
+		Renderer::drawRect(inset, inset, w - 2 * inset, h - 2 * inset, 0x000000A0);
+	}
+
 	// while editing, every tile is outlined and the selected one stands out
 	if (mEdit)
 	{
 		unsigned int outline = selected ? menuSelectionTextColor() : 0xFFFFFF60;
-		float line = std::max(2.0f, cellSize() * (selected ? 0.025f : 0.012f));
+		float line = std::max(2.0f, cellSize() * (selected ? (editing ? 0.045f : 0.025f) : 0.012f));
 		Renderer::setMatrix(tileTrans);
 		Renderer::drawRect(inset, inset, w - 2 * inset, line, outline);
 		Renderer::drawRect(inset, h - inset - line, w - 2 * inset, line, outline);
@@ -1757,7 +1948,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		if (selected || current)
 			drawPanel(dock.x + i * cell + pad * 0.5f, (float)dock.y, cell - pad, (float)dock.h, selected ? menuSelectionColor() : 0xFFFFFF28, dock.h * 0.28f);
 
-		mDockIcon[i]->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
+		mDockIcon[i]->setColorShift(selected ? menuSelectionTextColor() : theme->Text.color);
 		mDockIcon[i]->render(trans);
 	}
 }
@@ -1835,7 +2026,9 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	mWindow->releaseMouseCapture();
 	mPressed = false;
 
-	if (!mDragging)
+	if (!mDragging && mTileMode != TileMode::None)
+		endTileMode(true);
+	else if (!mDragging)
 	{
 		int section = sectionAt(x, y);
 		int dock = dockAt(x, y);

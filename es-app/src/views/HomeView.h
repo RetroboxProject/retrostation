@@ -72,6 +72,7 @@ private:
 	struct TileView
 	{
 		FileData* game;
+		bool cover; // the picture covers the tile (a game's), instead of an icon in the middle
 		std::string name;
 		std::unique_ptr<ImageComponent> icon;
 		std::unique_ptr<TextComponent> label;
@@ -91,7 +92,7 @@ private:
 	void refreshRunning();
 	void relayoutDock();
 	void renderDock(const Transform4x4f& trans);
-	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked);
+	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked, unsigned int textColor);
 
 	// loading
 	void reload();
@@ -131,9 +132,26 @@ private:
 	void openShortcutPicker();
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
-	void resizeSelectedTile(int dw, int dh);
-	void moveSelectedTile(int delta);
 	void setEditMode(bool edit);
+
+	// editing one tile: moving it, resizing it or choosing its picture, with the effect shown at once
+	enum class TileMode { None, Move, Resize, Artwork };
+	struct Art
+	{
+		std::string label;
+		std::string path;
+	};
+	void startTileMode(TileMode mode);
+	void endTileMode(bool keep);
+	bool tileModeInput(InputConfig* config, Input input);
+	void updateEditHint();
+	void applyTiles();
+	void resizeSelectedTile(int dw, int dh);
+	void moveSelectedTile(HomeLayout::Direction direction);
+	void cycleArtwork(int delta);
+	FileData* gameOfTile(int index) const;
+	static std::vector<Art> artworkOf(FileData* game);
+	static std::string tileArtwork(const HomeLayout::Tile& tile, FileData* game, bool app, bool& custom);
 	void launchGame(FileData* game);
 	static FileData* findGame(const std::string& system, const std::string& path);
 
@@ -160,10 +178,15 @@ private:
 	std::vector<TileView> mTileViews;
 	int mTileSelected;
 	bool mEdit;
+	TileMode mTileMode = TileMode::None;
+	std::vector<HomeLayout::Tile> mTilesBackup;
+	int mTileSelectedBackup = 0;
+	std::vector<Art> mArtChoices;
+	int mArtIndex = 0;
 	std::unique_ptr<TextComponent> mEditHint;
 
 	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
-	std::unique_ptr<TextComponent> mDockIcon[DOCK_COUNT];
+	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];
 	FileData* mRunning;
 	std::string mRunningKey;
 	std::unique_ptr<WallpaperView> mWallpaper;

@@ -25,6 +25,7 @@ namespace HomeLayout
 		Kind kind;
 		std::string system; // shortcuts only
 		std::string path;   // shortcuts only
+		std::string art;    // the picture of the game chosen for the tile (a file of its media); empty: the usual one
 		int w, h;
 
 		bool sameShortcut(const std::string& otherSystem, const std::string& otherPath) const
@@ -46,7 +47,7 @@ namespace HomeLayout
 	// What is shown when nothing has been saved yet
 	std::vector<Tile> defaults();
 
-	// The text kept in the setting: `kind|system|path|w|h` entries joined by ';' (the separators and '%' inside a value are escaped)
+	// The text kept in the setting: `kind|system|path|w|h[|art]` entries joined by ';' (the separators and '%' inside a value are escaped; `art` is left out when empty)
 	std::string serialize(const std::vector<Tile>& tiles);
 	std::vector<Tile> parse(const std::string& text);
 

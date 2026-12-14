@@ -1065,7 +1065,7 @@ int main(int argc, char* argv[])
 		GameSession::pollLauncher();
 
 		TRYCATCH("Window.update" ,window.update(deltaTime))	
-		if (WindowFocus::hasFocus())
+		if (WindowFocus::hasFocus() && !GameSession::focusGraceActive())
 		{
 			// the music stays off while a game is open, even with ES in front; the
 			// sounds of the navigation are not music and go on

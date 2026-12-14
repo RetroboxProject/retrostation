@@ -1320,6 +1320,8 @@ BATOCERA 5.24 - Add images to menuitems
 * `*` - type: PATH. 
   - Element name must be the image name in the list : iconSystem, iconUpdates, iconControllers, iconGames, iconUI, iconSound, iconNetwork, iconScraper, iconAdvanced, iconQuit, iconRetroachievements, iconKodi, iconRestart, iconShutdown, iconFastShutdown
 
+RETROSTATION - The dock of the Home screen draws its four icons from this element too (they are tinted with the color of the menu text, so a white or single-color icon is best): `iconDockApps`, `iconDockLibrary`, `iconDockSettings` and `iconDockPower`. A theme that does not define them gets the ones of the application, and an EmulationStation that does not know them ignores them, so the same theme works with both.
+
 #### controllerActivity
 
 BATOCERA 5.24 - controllerActivity element must be defined in screen view 

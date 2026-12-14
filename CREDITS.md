@@ -31,3 +31,6 @@ Resources
 
 Open Sans font
 	http://www.google.com/fonts/specimen/Open+Sans
+
+Remix Icon (the icons of the dock of the Home screen, resources/dock; Apache License 2.0, version 4.2.0)
+	https://remixicon.com
