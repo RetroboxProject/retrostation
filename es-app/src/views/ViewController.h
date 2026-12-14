@@ -6,6 +6,7 @@
 #include "FileData.h"
 #include "GuiComponent.h"
 #include "views/MainTabs.h"
+#include "views/GameView.h"
 #include "views/HomeView.h"
 #include <vector>
 #include <functional>
@@ -62,6 +63,8 @@ public:
 
 	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the
 	// navigation above works on: any of those calls brings it back to the front.
+	// The main screen is made of Home, the library (systems and game lists) and, with a game open,
+	// the Game view. Start and the dock of Home move between them.
 	void goToTab(MainTab tab);
 	MainTab getTab() const { return mTab; }
 	bool tabsEnabled() const;
@@ -148,9 +151,8 @@ private:
 	void showLibrary();
 	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
 
-	std::shared_ptr<MainTabBar> mTabBar;
 	std::shared_ptr<HomeView> mHomeView;
-	std::shared_ptr<TabPlaceholderView> mGameView;
+	std::shared_ptr<GameView> mGameView;
 	MainTab mTab;
 
 	std::shared_ptr<GuiComponent> mCurrentView;

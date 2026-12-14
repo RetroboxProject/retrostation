@@ -600,6 +600,14 @@ FileData* GameSession::findGame(const std::string& systemName, const std::string
 	return resolveGame(systemName, path);
 }
 
+FileData* GameSession::runningGame()
+{
+	if (!sCurrent)
+		return nullptr;
+
+	return resolveGame(sCurrent->data.systemName, sCurrent->data.path);
+}
+
 std::string GameSession::runningGameName()
 {
 	if (!sCurrent)
@@ -705,6 +713,7 @@ void GameSession::confirmClose(Window*) {}
 void GameSession::pollLauncher() {}
 void GameSession::resume() {}
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
+FileData* GameSession::runningGame() { return nullptr; }
 std::string GameSession::runningGameName() { return ""; }
 bool GameSession::isEnding() { return false; }
 bool GameSession::quitThen(std::function<void()>, std::function<void()>) { return false; }

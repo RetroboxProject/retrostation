@@ -1,0 +1,101 @@
+#pragma once
+#ifndef ES_APP_VIEWS_GAME_VIEW_H
+#define ES_APP_VIEWS_GAME_VIEW_H
+
+#include "GuiComponent.h"
+#include "components/ImageComponent.h"
+#include "components/TextComponent.h"
+
+#include <memory>
+#include <string>
+#include <vector>
+
+class FileData;
+class ISimpleGameListView;
+
+// The Game view, shown while a game is open (it is where ES goes when the game is minimized). Over the
+// background its game list has, it shows what the game is, in order of weight: the logo and the
+// description, the data of the game at a side, a button to resume it (with a small red one to close it)
+// and, along the bottom, a gallery with all its media: the video and the manual, if it has them, and
+// every image, which open in the viewers of the game menu.
+class GameView : public GuiComponent
+{
+public:
+	GameView(Window* window);
+
+	bool input(InputConfig* config, Input input) override;
+	void update(int deltaTime) override;
+	void render(const Transform4x4f& parentTrans) override;
+	void onShow() override;
+	void onSizeChanged() override;
+
+	std::vector<HelpPrompt> getHelpPrompts() override;
+
+	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	void onMouseMove(int x, int y) override;
+	bool onMouseWheel(int delta) override;
+
+private:
+	enum class Focus { Actions, Gallery };
+	enum class Kind { Image, Video, Manual };
+
+	struct Thumb
+	{
+		Kind kind;
+		std::string path;
+		std::unique_ptr<ImageComponent> image;
+	};
+
+	struct Fact
+	{
+		std::unique_ptr<TextComponent> label;
+		std::unique_ptr<TextComponent> value;
+	};
+
+	void reload();
+	void relayout();
+	void ensureThumbVisible();
+	void clampScroll();
+
+	// geometry (screen coordinates)
+	Renderer::Rect galleryRect() const;
+	Renderer::Rect resumeRect() const;
+	Renderer::Rect closeRect() const;
+	float thumbWidth() const;
+	int thumbAt(int x, int y) const;
+
+	void resume();
+	void askClose();
+	void openThumb(int index);
+
+	void renderPanels(const Transform4x4f& trans);
+	void renderActions(const Transform4x4f& trans);
+	void renderGallery(const Transform4x4f& trans);
+
+	FileData* mGame;
+	std::string mGameName;
+	std::shared_ptr<ISimpleGameListView> mBackdrop;
+
+	std::unique_ptr<ImageComponent> mLogo;
+	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none
+	std::unique_ptr<TextComponent> mDescription;
+	std::vector<Fact> mFacts;
+	std::unique_ptr<TextComponent> mResumeText;
+	std::unique_ptr<TextComponent> mCloseText;
+	std::unique_ptr<TextComponent> mEmpty;
+
+	std::vector<Thumb> mThumbs;
+
+	Focus mFocus;
+	int mAction; // 0 resume, 1 close
+	int mThumb;
+	float mScroll;
+	float mClockElapsed;
+
+	bool mPressed;
+	bool mDragging;
+	int mPressX;
+	float mPressScroll;
+};
+
+#endif // ES_APP_VIEWS_GAME_VIEW_H

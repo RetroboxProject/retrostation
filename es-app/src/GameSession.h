@@ -87,6 +87,9 @@ public:
 	// The game of the active session in the lists as they are now (null if it is gone)
 	static FileData* findGame(const std::string& systemName, const std::string& path);
 
+	// The game of the active session, in the lists as they are now (null without a session or if it is gone)
+	static FileData* runningGame();
+
 	// Its name for messages; empty without a session
 	static std::string runningGameName();
 

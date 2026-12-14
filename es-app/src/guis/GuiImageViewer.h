@@ -15,6 +15,8 @@ public:
 	static void showCbz(Window* window, const std::string imagePath);
 	static void showImage(Window* window, const std::string imagePath, bool zoomSingleFile = false);
 	static void showImages(Window* window, std::vector<std::string>& images);
+	// ... opened on one of them
+	static void showImages(Window* window, std::vector<std::string>& images, const std::string& selected);
 
 	GuiImageViewer(Window* window, bool linearSmooth = false);
 	~GuiImageViewer();
@@ -35,6 +37,7 @@ protected:
 	std::string mPdf;
 
 	Utils::ThreadPool* mPdfThreads;
+	std::string mInitialImage;
 };
 
 class GuiVideoViewer : public GuiComponent

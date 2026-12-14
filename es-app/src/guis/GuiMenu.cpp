@@ -156,6 +156,32 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 	// SYSTEM SETTINGS >
 	// QUIT >
 
+	// Where the main screen can go from here: not offered in Home, which has its own ways (the dock)
+	if (ViewController::hasInstance() && ViewController::get()->tabsEnabled() && ViewController::get()->getTab() != TAB_HOME)
+	{
+		MainTab tab = ViewController::get()->getTab();
+
+		if (GameSession::isActive() && tab != TAB_GAME)
+			addEntry(_("OPEN GAME"), false, [this]
+			{
+				delete this;
+				ViewController::get()->goToTab(TAB_GAME);
+			}, "iconGame");
+
+		addEntry(_("HOME"), false, [this]
+		{
+			delete this;
+			ViewController::get()->goToTab(TAB_HOME);
+		}, "iconHome");
+
+		if (tab == TAB_GAME)
+			addEntry(_("GAMES LIBRARY"), false, [this]
+			{
+				delete this;
+				ViewController::get()->goToTab(TAB_LIBRARY);
+			}, "iconGames");
+	}
+
 	// KODI
 #ifdef _ENABLE_KODI_
 	if (SystemConf::getInstance()->getBool("kodi.enabled", true) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::KODI))

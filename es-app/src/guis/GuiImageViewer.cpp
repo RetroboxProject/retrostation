@@ -425,6 +425,9 @@ void GuiImageViewer::loadImages(std::vector<std::string>& images)
 			mGrid.add("", images[i], std::to_string(i + 1));
 
 		window->pushGui(this);
+
+		if (!mInitialImage.empty())
+			setCursor(mInitialImage);
 	});
 }
 
@@ -688,6 +691,17 @@ void GuiImageViewer::showPdf(Window* window, const std::string imagePath)
 void GuiImageViewer::showImages(Window* window, std::vector<std::string>& images)
 {
 	auto imgViewer = new GuiImageViewer(window, false);
+	imgViewer->loadImages(images);
+}
+
+void GuiImageViewer::showImages(Window* window, std::vector<std::string>& images, const std::string& selected)
+{
+	auto imgViewer = new GuiImageViewer(window, false);
+	// the images of the grid are known by their number in the list
+	for (size_t i = 0; i < images.size(); i++)
+		if (images[i] == selected)
+			imgViewer->mInitialImage = std::to_string(i + 1);
+
 	imgViewer->loadImages(images);
 }
 

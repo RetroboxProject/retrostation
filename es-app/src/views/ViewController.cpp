@@ -91,13 +91,6 @@ void ViewController::saveState()
 ViewController::ViewController(Window* window)
 	: GuiComponent(window), mTab(TAB_LIBRARY), mCurrentView(nullptr), mCamera(Transform4x4f::Identity()), mFadeOpacity(0), mLockInput(false)
 {
-	mTabBar = std::make_shared<MainTabBar>(window);
-	mTabBar->setOnSelect([this](MainTab tab)
-	{
-		if (!mLockInput)
-			goToTab(tab);
-	});
-
 	mSystemListView = nullptr;
 	mState.viewing = NOTHING;	
 	mState.system = nullptr;
@@ -129,7 +122,7 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 
 	case TAB_GAME:
 		if (!mGameView)
-			mGameView = std::make_shared<TabPlaceholderView>(mWindow, _("GAME"));
+			mGameView = std::make_shared<GameView>(mWindow);
 		return mGameView;
 
 	default:
@@ -153,7 +146,6 @@ void ViewController::goToTab(MainTab tab)
 	}
 
 	mTab = tab;
-	mTabBar->setSelected(tab);
 
 	auto entering = getTabView(tab);
 	if (entering != nullptr)
@@ -172,20 +164,11 @@ void ViewController::showLibrary()
 		goToTab(TAB_LIBRARY);
 }
 
-// The Game tab exists while a game is open, and the tab shown is not left standing on a tab that is gone
+// The Game view exists while a game is open: when the game is over, it is not left standing there
 void ViewController::updateTabs()
 {
-	bool game = GameSession::isActive();
-	mTabBar->setTabAvailable(TAB_GAME, game);
-
-	if (mTab == TAB_GAME && !game)
+	if (mTab == TAB_GAME && !GameSession::isActive())
 		goToTab(TAB_LIBRARY);
-
-	if (game && mGameView)
-		mGameView->setLine(GameSession::runningGameName());
-
-	mTabBar->setPosition((Renderer::getScreenWidth() - MainTabBar::getBarWidth()) / 2, 0);
-	mTabBar->setSize(MainTabBar::getBarWidth(), MainTabBar::getBarHeight());
 }
 
 void ViewController::goToStart(bool forceImmediate)
@@ -1291,22 +1274,6 @@ bool ViewController::input(InputConfig* config, Input input)
 //	if(UIModeController::getInstance()->listen(config, input))	// check if UI mode has changed due to passphrase completion
 //		return true;
 
-	// L2/R2 move between the tabs, except on the library, where they have their own uses
-	if (tabsEnabled() && mTab != TAB_LIBRARY && input.value != 0)
-	{
-		if (config->isMappedLike("l2", input))
-		{
-			goToTab(mTabBar->neighbour(-1));
-			return true;
-		}
-
-		if (config->isMappedLike("r2", input))
-		{
-			goToTab(mTabBar->neighbour(1));
-			return true;
-		}
-	}
-
 	auto view = getTabView(mTab);
 	if (view)
 		return view->input(config, input);
@@ -1385,12 +1352,6 @@ void ViewController::render(const Transform4x4f& parentTrans)
 	// the help bar is outside the camera, so it fades out instead of zooming with the view at launch
 	if(mWindow->peekGui() == this)
 		mWindow->renderHelpPromptsEarly(parentTrans, mLockInput ? (unsigned char)((1.0f - sqrtf(mFadeOpacity)) * 255) : 255);
-
-	if (tabsEnabled())
-	{
-		mTabBar->setOpacity(mLockInput ? (unsigned char)((1.0f - sqrtf(mFadeOpacity)) * 255) : 255);
-		mTabBar->render(parentTrans);
-	}
 
 	// fade out
 	if (mFadeOpacity)
@@ -1693,7 +1654,6 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 
 	mHomeView.reset();
 	mGameView.reset();
-	mTabBar->onThemeChanged();
 
 	// Retrobox: the overlay follows the theme just loaded
 	RetroboxMenuTheme::exportMenuTheme();
@@ -1731,7 +1691,6 @@ void ViewController::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 
 	mHomeView.reset();
 	mGameView.reset();
-	mTabBar->onThemeChanged();
 }
 
 
@@ -1871,10 +1830,6 @@ bool ViewController::hitTest(int x, int y, Transform4x4f& parentTransform, std::
 		if (mCurrentView != nullptr)
 			mCurrentView->hitTest(x, y, trans, pResult);
 	}
-
-	// the bar is over the views: it is last, so it is the first to be asked
-	if (tabsEnabled())
-		ret |= mTabBar->hitTest(x, y, parentTransform, pResult);
 
 	return ret;
 }

@@ -136,6 +136,16 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 	if (iconPath.empty() && iconName == "iconCloud")
 		iconPath = ":/cloud.svg"; // themes may set their own
 
+	// the entries that move between the sections of the main screen get one when the theme draws
+	// icons in its menus
+	if (iconPath.empty() && !theme->getMenuIcon("iconQuit").empty())
+	{
+		if (iconName == "iconHome")
+			iconPath = ":/home.svg";
+		else if (iconName == "iconGame")
+			iconPath = ":/game.svg";
+	}
+
 	if (!iconPath.empty())
 	{
 		// icon

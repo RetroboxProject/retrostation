@@ -52,6 +52,10 @@ public:
 
 	virtual bool input(InputConfig* config, Input input) override;
 	virtual void update(int deltaTime) override;
+	// What is behind the carousel, drawn on its own: the extras and the static backgrounds of the
+	// selected system, as they are when the carousel is shown (parentTrans is the origin of the screen)
+	void	 renderBackground(const Transform4x4f& parentTrans);
+
 	virtual void render(const Transform4x4f& parentTrans) override;
 
 	// Help
@@ -108,6 +112,7 @@ private:
 	TextComponent						mSystemInfo;
 
 	std::vector<GuiComponent*>			mStaticBackgrounds;
+	bool								mBackdropOnly = false;
 	std::vector<SystemViewData>			mEntries;
 
 	float			mCamOffset;

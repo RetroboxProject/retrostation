@@ -14,10 +14,12 @@
 
 class FileData;
 
-// The Home tab. A row of sections along the top switches between the dashboard (tiles: widgets and
-// shortcuts to games and apps) and the drawer with every app, as a grid or a list, filtered by
-// category (all, apps, web apps, Linux apps). Everything is drawn with the menu style of the
-// theme, so any theme gets something that fits. The tiles are edited from the Select menu.
+// The Home view: the dashboard (tiles: widgets and shortcuts to games and apps, and a fixed card
+// that goes to the game that is open) and, one step in, the drawer with every app, as a grid or a
+// list, filtered by category (all, apps, web apps, Linux apps; a row of chips along the top). A dock
+// along the bottom opens the drawer, the library, the Start menu and the power options. It is drawn
+// over the background of the systems' view, with the menu style of the theme, so any theme gets
+// something that fits. The tiles are edited from the Select menu.
 class HomeView : public GuiComponent
 {
 public:
@@ -75,6 +77,25 @@ private:
 		std::unique_ptr<TextComponent> big;   // the time, the day
 		std::unique_ptr<TextComponent> small; // the date, the weekday
 	};
+
+	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_START, DOCK_POWER, DOCK_COUNT };
+
+	// the dock and the card of the running game
+	bool hasCard() const;
+	float cardWidth() const;
+	float dockHeight() const;
+	Renderer::Rect tilesArea() const;
+	Renderer::Rect cardRect() const;
+	Renderer::Rect dockRect() const;
+	int dockAt(int x, int y) const;
+	bool cardAt(int x, int y) const;
+	void activateDock(int index);
+	void openApps();
+	void refreshRunning();
+	void relayoutCard();
+	void relayoutDock();
+	void renderCard(const Transform4x4f& trans);
+	void renderDock(const Transform4x4f& trans);
 
 	// loading
 	void reload();
@@ -142,6 +163,19 @@ private:
 	int mTileSelected;
 	bool mEdit;
 	std::unique_ptr<TextComponent> mEditHint;
+
+	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
+	std::unique_ptr<TextComponent> mDockIcon[DOCK_COUNT];
+	std::unique_ptr<TextComponent> mCardLabel;
+	std::unique_ptr<TextComponent> mCardName;
+	std::unique_ptr<TextComponent> mCardHint;
+	std::unique_ptr<ImageComponent> mCardImage;
+	FileData* mRunning;
+	bool mHadGame;
+	bool mDockFocus;
+	bool mCardFocus;
+	int mDock;
+	int mLastDrawer;
 
 	float mScroll;
 	float mClockElapsed;

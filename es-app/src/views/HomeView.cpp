@@ -3,6 +3,10 @@
 #include "guis/GuiSettings.h"
 #include "views/ViewController.h"
 #include "views/MainTabs.h"
+#include "views/SystemView.h"
+#include "GameSession.h"
+#include "guis/GuiMenu.h"
+#include "views/UIModeController.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "utils/TimeUtil.h"
@@ -43,7 +47,7 @@ static std::string categoryLabel(bool dashboard, int category)
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")),
-	mTileSelected(0), mEdit(false), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
+	mTileSelected(0), mEdit(false), mRunning(nullptr), mHadGame(false), mDockFocus(false), mCardFocus(false), mDock(0), mLastDrawer(1), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
 	mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
@@ -53,6 +57,14 @@ HomeView::HomeView(Window* window)
 
 	mEditHint = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEditHint->setText(_("EDITING TILES"));
+
+	for (int i = 0; i < DOCK_COUNT; i++)
+		mDockIcon[i] = std::unique_ptr<TextComponent>(new TextComponent(window));
+
+	mCardLabel = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mCardName = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mCardHint = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mCardImage = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -64,16 +76,74 @@ HomeView::HomeView(Window* window)
 
 float HomeView::chipHeight() const
 {
-	return MainTabBar::getBarHeight() * 0.8f;
+	return mainTopInset() * 0.8f / 1.1f;
 }
 
 // The area under the row of sections and over the help bar
 Renderer::Rect HomeView::viewport() const
 {
-	int top = (int)(MainTabBar::getBarHeight() * 1.1f + chipHeight() + MainTabBar::getBarHeight() * 0.25f);
-	int bottom = (int)(mSize.y() * 0.08f);
+	int top = (int)(mainTopInset() + chipHeight() + mainTopInset() * 0.25f / 1.1f);
+	int bottom = (int)(mSize.y() * 0.08f + dockHeight() + mSize.y() * 0.025f);
 	int margin = (int)(mSize.x() * 0.03f);
 	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
+}
+
+// ---------------------------------------------------------------------------------------------
+// the card of the running game and the dock
+
+float HomeView::dockHeight() const
+{
+	return std::max(40.0f, mSize.y() * 0.075f);
+}
+
+// The bar of icons, over the help bar
+Renderer::Rect HomeView::dockRect() const
+{
+	float h = dockHeight();
+	float w = h * 1.5f * DOCK_COUNT;
+	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.92f - h), (int)w, (int)h);
+}
+
+bool HomeView::hasCard() const
+{
+	return GameSession::isActive();
+}
+
+float HomeView::cardWidth() const
+{
+	return hasCard() ? cellSize() * 1.7f : 0.0f;
+}
+
+Renderer::Rect HomeView::cardRect() const
+{
+	Renderer::Rect view = viewport();
+	return Renderer::Rect(view.x, view.y, (int)(cardWidth() - cellSize() * 0.06f), view.h);
+}
+
+// Where the tiles of the dashboard are: the card is fixed at the left, they scroll beside it
+Renderer::Rect HomeView::tilesArea() const
+{
+	Renderer::Rect view = viewport();
+	int card = (int)cardWidth();
+	return Renderer::Rect(view.x + card, view.y, std::max(1, view.w - card), view.h);
+}
+
+int HomeView::dockAt(int x, int y) const
+{
+	Renderer::Rect dock = dockRect();
+	if (x < dock.x || x >= dock.x + dock.w || y < dock.y || y >= dock.y + dock.h)
+		return -1;
+
+	return std::min(DOCK_COUNT - 1, (x - dock.x) * DOCK_COUNT / dock.w);
+}
+
+bool HomeView::cardAt(int x, int y) const
+{
+	if (!hasCard() || !inDashboard())
+		return false;
+
+	Renderer::Rect card = cardRect();
+	return x >= card.x && x < card.x + card.w && y >= card.y && y < card.y + card.h;
 }
 
 float HomeView::cellSize() const
@@ -112,7 +182,7 @@ float HomeView::contentExtent() const
 
 void HomeView::clampScroll()
 {
-	float visible = inDashboard() ? (float)viewport().w : (float)viewport().h;
+	float visible = inDashboard() ? (float)tilesArea().w : (float)viewport().h;
 	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, contentExtent() - visible));
 }
 
@@ -224,7 +294,7 @@ void HomeView::buildSections()
 
 	add(true, Category::All);
 
-	if (categories > 1)
+	if (categories != 1)
 		add(false, Category::All);
 
 	for (int c = 1; c <= 3; c++)
@@ -254,6 +324,11 @@ void HomeView::selectSection(int index)
 	mSection = index;
 	mScroll = 0;
 	mSelected = 0;
+	mDockFocus = false;
+	mCardFocus = false;
+
+	if (!mSections[index].dashboard)
+		mLastDrawer = index;
 
 	mItems.clear();
 	if (!mSections[mSection].dashboard)
@@ -273,9 +348,17 @@ void HomeView::relayout()
 	// the row of sections
 	float x = (float)viewport().x;
 	float pad = chipHeight() * 0.45f;
-	float y = MainTabBar::getBarHeight() * 1.1f;
+	float y = mainTopInset();
 	for (Section& section : mSections)
 	{
+		// the dashboard has no chip: the dock takes the way to the drawer
+		if (section.dashboard)
+		{
+			section.x = x;
+			section.w = 0;
+			continue;
+		}
+
 		section.text->setFont(theme->Text.font);
 		section.text->setText(section.label);
 		section.text->setHorizontalAlignment(ALIGN_CENTER);
@@ -301,10 +384,68 @@ void HomeView::relayout()
 
 	relayoutDrawer();
 	relayoutTiles();
+	relayoutCard();
+	relayoutDock();
 	refreshClock();
 
 	clampScroll();
 	ensureVisible();
+}
+
+void HomeView::relayoutDock()
+{
+	// the glyphs of the icon font of the app, in the color of the menu text
+	static const char* glyphs[DOCK_COUNT] = { "\xef\x80\x89", "\xef\x84\x9b", "\xef\x83\x89", "\xef\x80\x91" };
+	Renderer::Rect dock = dockRect();
+	float cell = (float)dock.w / DOCK_COUNT;
+
+	for (int i = 0; i < DOCK_COUNT; i++)
+	{
+		mDockIcon[i]->setFont(Font::get((int)(dock.h * 0.5f), ":/fontawesome-webfont.ttf"));
+		mDockIcon[i]->setText(glyphs[i]);
+		mDockIcon[i]->setHorizontalAlignment(ALIGN_CENTER);
+		mDockIcon[i]->setVerticalAlignment(ALIGN_CENTER);
+		mDockIcon[i]->setPosition(dock.x + i * cell, (float)dock.y);
+		mDockIcon[i]->setSize(cell, (float)dock.h);
+	}
+}
+
+// The card is laid out from its own corner: a label, the cover, the name and what pressing does
+void HomeView::relayoutCard()
+{
+	auto theme = ThemeData::getMenuTheme();
+	Renderer::Rect card = cardRect();
+	float pad = card.w * 0.07f;
+	float labelH = card.h * 0.1f;
+	float hintH = card.h * 0.12f;
+	float nameH = card.h * 0.2f;
+	float side = std::max(8.0f, std::min(card.w - 2 * pad, card.h - labelH - hintH - nameH - 2 * pad));
+
+	mCardLabel->setFont(theme->TextSmall.font);
+	mCardLabel->setText(_("NOW PLAYING"));
+	mCardLabel->setHorizontalAlignment(ALIGN_CENTER);
+	mCardLabel->setVerticalAlignment(ALIGN_CENTER);
+	mCardLabel->setPosition(pad, pad * 0.5f);
+	mCardLabel->setSize(card.w - 2 * pad, labelH);
+
+	mCardImage->setOrigin(0.5f, 0.0f);
+	mCardImage->setPosition(card.w / 2, pad * 0.5f + labelH);
+	mCardImage->setMaxSize(side, side);
+
+	mCardName->setFont(theme->Text.font);
+	mCardName->setHorizontalAlignment(ALIGN_CENTER);
+	mCardName->setVerticalAlignment(ALIGN_CENTER);
+	mCardName->setPosition(pad, pad * 0.5f + labelH + side);
+	mCardName->setSize(card.w - 2 * pad, nameH);
+
+	mCardHint->setFont(theme->TextSmall.font);
+	mCardHint->setText(_("OPEN"));
+	mCardHint->setHorizontalAlignment(ALIGN_CENTER);
+	mCardHint->setVerticalAlignment(ALIGN_CENTER);
+	mCardHint->setPosition(pad, card.h - hintH - pad * 0.5f);
+	mCardHint->setSize(card.w - 2 * pad, hintH);
+
+	refreshRunning();
 }
 
 static std::string iconOf(FileData* game)
@@ -490,10 +631,61 @@ void HomeView::refreshClock()
 	}
 }
 
+// What the card shows: the game that is open, and its cover
+void HomeView::refreshRunning()
+{
+	mRunning = GameSession::runningGame();
+	mCardName->setText(GameSession::runningGameName());
+
+	std::string image = mRunning ? iconOf(mRunning) : "";
+	mCardImage->setImage(image);
+
+	Renderer::Rect card = cardRect();
+	float pad = card.w * 0.07f;
+	float side = std::max(8.0f, std::min(card.w - 2 * pad, card.h * 0.55f));
+	mCardImage->setMaxSize(side, side);
+}
+
 void HomeView::onShow()
 {
 	GuiComponent::onShow();
+	mDockFocus = false;
+	mCardFocus = false;
 	reload();
+}
+
+// The drawer, from the dock or from anywhere
+void HomeView::openApps()
+{
+	mDockFocus = false;
+	mCardFocus = false;
+	mEdit = false;
+	selectSection(std::min(std::max(mLastDrawer, 1), std::max(1, (int)mSections.size() - 1)));
+}
+
+void HomeView::activateDock(int index)
+{
+	Window* window = mWindow;
+
+	switch (index)
+	{
+	case DOCK_APPS:
+		openApps();
+		break;
+
+	case DOCK_LIBRARY:
+		ViewController::get()->goToTab(TAB_LIBRARY);
+		break;
+
+	case DOCK_START:
+		if (!UIModeController::getInstance()->isUIModeKid())
+			window->pushGui(new GuiMenu(window));
+		break;
+
+	case DOCK_POWER:
+		GuiMenu::openQuitMenu_static(window);
+		break;
+	}
 }
 
 void HomeView::onSizeChanged()
@@ -518,8 +710,8 @@ void HomeView::ensureVisible()
 
 		if (left < mScroll)
 			mScroll = left;
-		else if (right > mScroll + viewport().w)
-			mScroll = right - viewport().w;
+		else if (right > mScroll + tilesArea().w)
+			mScroll = right - tilesArea().w;
 	}
 	else
 	{
@@ -540,10 +732,45 @@ void HomeView::ensureVisible()
 
 void HomeView::move(int dx, int dy)
 {
+	// the dock is under the content
+	if (mDockFocus)
+	{
+		if (dx != 0)
+			mDock = std::min(std::max(mDock + dx, 0), (int)DOCK_COUNT - 1);
+		else if (dy < 0)
+			mDockFocus = false;
+		return;
+	}
+
+	bool dockAllowed = !(inDashboard() && mEdit);
+
 	if (inDashboard())
 	{
-		if (mCells.empty())
+		if (mCardFocus)
+		{
+			if (dy > 0 && dockAllowed)
+			{
+				mCardFocus = false;
+				mDockFocus = true;
+			}
+			else if (dx > 0 && !mCells.empty())
+				mCardFocus = false;
 			return;
+		}
+
+		if (mCells.empty())
+		{
+			if (dy > 0 && dockAllowed)
+				mDockFocus = true;
+			return;
+		}
+
+		// the card is at the left of the tiles that are in the first column
+		if (dx < 0 && hasCard() && !mEdit && mCells[mTileSelected].col == 0)
+		{
+			mCardFocus = true;
+			return;
+		}
 
 		HomeLayout::Direction direction = dx < 0 ? HomeLayout::Direction::Left : dx > 0 ? HomeLayout::Direction::Right : dy < 0 ? HomeLayout::Direction::Up : HomeLayout::Direction::Down;
 		int target = HomeLayout::navigate(mCells, mTileSelected, direction);
@@ -552,11 +779,17 @@ void HomeView::move(int dx, int dy)
 			mTileSelected = target;
 			ensureVisible();
 		}
+		else if (dy > 0 && dockAllowed)
+			mDockFocus = true;
 		return;
 	}
 
 	if (mItems.empty())
+	{
+		if (dy > 0)
+			mDockFocus = true;
 		return;
+	}
 
 	int cols = columns();
 	int count = (int)mItems.size();
@@ -573,7 +806,11 @@ void HomeView::move(int dx, int dy)
 			if (dy > 0 && mSelected / cols < (count - 1) / cols)
 				target = count - 1;
 			else
+			{
 				target = mSelected;
+				if (dy > 0)
+					mDockFocus = true;
+			}
 		}
 	}
 
@@ -871,8 +1108,30 @@ bool HomeView::input(InputConfig* config, Input input)
 
 	if (config->isMappedTo(BUTTON_OK, input))
 	{
-		activate(inDashboard() ? mTileSelected : mSelected);
+		if (mDockFocus)
+			activateDock(mDock);
+		else if (mCardFocus && !mEdit)
+			ViewController::get()->goToTab(TAB_GAME);
+		else
+			activate(inDashboard() ? mTileSelected : mSelected);
 		return true;
+	}
+
+	if (mDockFocus || (mCardFocus && !mEdit))
+	{
+		if (config->isMappedTo(BUTTON_BACK, input) && mDockFocus)
+		{
+			mDockFocus = false;
+			return true;
+		}
+
+		if (config->isMappedTo("select", input))
+		{
+			openMenu();
+			return true;
+		}
+
+		return false;
 	}
 
 	if (config->isMappedTo("select", input))
@@ -898,8 +1157,12 @@ bool HomeView::input(InputConfig* config, Input input)
 		return false;
 	}
 
-	if (config->isMappedTo("pageup", input)) { selectSection(mSection - 1); return true; }
-	if (config->isMappedTo("pagedown", input)) { selectSection(mSection + 1); return true; }
+	// the chips are the categories of the drawer
+	if (!inDashboard())
+	{
+		if (config->isMappedTo("pageup", input)) { selectSection(std::max(1, mSection - 1)); return true; }
+		if (config->isMappedTo("pagedown", input)) { selectSection(mSection + 1); return true; }
+	}
 
 	if (!inDashboard())
 	{
@@ -938,10 +1201,10 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	}
 	else
 	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("LAUNCH")));
-		prompts.push_back(HelpPrompt("lr", _("SECTION")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : (mCardFocus ? _("OPEN GAME") : _("LAUNCH"))));
 		if (!inDashboard())
 		{
+			prompts.push_back(HelpPrompt("lr", _("SECTION")));
 			prompts.push_back(HelpPrompt("y", mList ? _("GRID") : _("LIST")));
 			prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 		}
@@ -960,6 +1223,16 @@ void HomeView::update(int deltaTime)
 	{
 		mClockElapsed = 0;
 		refreshClock();
+		refreshRunning();
+	}
+
+	// a game that starts or ends changes the room the dashboard has
+	if (hasCard() != mHadGame)
+	{
+		mHadGame = hasCard();
+		if (!mHadGame)
+			mCardFocus = false;
+		relayout();
 	}
 }
 
@@ -970,11 +1243,14 @@ void HomeView::renderChips(const Transform4x4f& trans)
 {
 	Renderer::setMatrix(trans);
 
-	float y = MainTabBar::getBarHeight() * 1.1f;
+	float y = mainTopInset();
 	for (int i = 0; i < (int)mSections.size(); i++)
 	{
 		Section& section = mSections[i];
 		bool selected = i == mSection;
+
+		if (section.dashboard || inDashboard())
+			continue;
 
 		// rendering a text leaves the matrix of the text behind
 		Renderer::setMatrix(trans);
@@ -1020,7 +1296,7 @@ void HomeView::renderDrawer(const Transform4x4f& trans)
 		cellTrans.translate(Vector3f(x, y, 0));
 		Renderer::setMatrix(cellTrans);
 
-		bool selected = i == mSelected;
+		bool selected = i == mSelected && !mDockFocus;
 		float inset = cell.y() * 0.04f;
 
 		Renderer::drawRect(inset, inset, cell.x() - 2 * inset, cell.y() - 2 * inset, selected ? menuSelectionColor() : 0xFFFFFF10);
@@ -1094,7 +1370,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	tileTrans.translate(Vector3f(x, y, 0));
 	Renderer::setMatrix(tileTrans);
 
-	bool marked = selected;
+	bool marked = selected && !mDockFocus && !mCardFocus;
 	Renderer::drawRect(inset, inset, w - 2 * inset, h - 2 * inset, marked ? menuSelectionColor() : 0xFFFFFF14);
 
 	unsigned int textColor = marked ? menuSelectionTextColor() : theme->Text.color;
@@ -1145,7 +1421,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 
 void HomeView::renderDashboard(const Transform4x4f& trans)
 {
-	Renderer::Rect view = viewport();
+	Renderer::Rect view = tilesArea();
 	float cell = cellSize();
 
 	Renderer::pushClipRect(Renderer::Rect(view.x, view.y, view.w, view.h));
@@ -1178,14 +1454,83 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 
+	// the same background as the systems' view, so the screens look like parts of one thing
+	auto systems = ViewController::get()->getSystemListView();
+	if (systems != nullptr)
+		systems->renderBackground(parentTrans);
+
 	renderChips(trans);
 
 	if (inDashboard())
+	{
 		renderDashboard(trans);
+		renderCard(trans);
+	}
 	else
 	{
 		mEmpty->setText(_("NO APPS"));
 		renderDrawer(trans);
+	}
+
+	renderDock(trans);
+}
+
+// The game that is open, always at the left of the dashboard
+void HomeView::renderCard(const Transform4x4f& trans)
+{
+	if (!hasCard())
+		return;
+
+	auto theme = ThemeData::getMenuTheme();
+	Renderer::Rect card = cardRect();
+	bool selected = mCardFocus && !mDockFocus;
+
+	Transform4x4f cardTrans = trans;
+	cardTrans.translate(Vector3f((float)card.x, (float)card.y, 0));
+	Renderer::setMatrix(cardTrans);
+	Renderer::drawRect(0, 0, (float)card.w, (float)card.h, selected ? menuSelectionColor() : 0xFFFFFF14);
+
+	unsigned int color = selected ? menuSelectionTextColor() : theme->Text.color;
+
+	mCardLabel->setColor(color);
+	mCardName->setColor(color);
+	mCardHint->setColor(color);
+
+	if (mCardImage->hasImage())
+		mCardImage->render(cardTrans);
+
+	mCardLabel->render(cardTrans);
+	mCardName->render(cardTrans);
+
+	// what pressing does, as a small pill
+	Renderer::setMatrix(cardTrans);
+	Vector2f hint = mCardHint->getSize();
+	float pillW = std::min(hint.x(), theme->TextSmall.font->sizeText(_("OPEN")).x() + hint.y());
+	Renderer::drawRect(mCardHint->getPosition().x() + (hint.x() - pillW) / 2, mCardHint->getPosition().y(), pillW, hint.y(), selected ? 0x00000030 : 0xFFFFFF18);
+	mCardHint->render(cardTrans);
+}
+
+void HomeView::renderDock(const Transform4x4f& trans)
+{
+	auto theme = ThemeData::getMenuTheme();
+	Renderer::Rect dock = dockRect();
+	float cell = (float)dock.w / DOCK_COUNT;
+	float pad = dock.h * 0.12f;
+
+	Renderer::setMatrix(trans);
+	Renderer::drawRect((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, 0x00000050);
+
+	for (int i = 0; i < DOCK_COUNT; i++)
+	{
+		bool selected = mDockFocus && i == mDock;
+		bool current = i == DOCK_APPS && !inDashboard();
+
+		Renderer::setMatrix(trans);
+		if (selected || current)
+			Renderer::drawRect(dock.x + i * cell + pad * 0.5f, (float)dock.y, cell - pad, (float)dock.h, selected ? menuSelectionColor() : 0xFFFFFF28);
+
+		mDockIcon[i]->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
+		mDockIcon[i]->render(trans);
 	}
 }
 
@@ -1194,7 +1539,10 @@ void HomeView::render(const Transform4x4f& parentTrans)
 
 int HomeView::sectionAt(int x, int y) const
 {
-	float top = MainTabBar::getBarHeight() * 1.1f;
+	if (inDashboard())
+		return -1;
+
+	float top = mainTopInset();
 	if (y < top || y >= top + chipHeight())
 		return -1;
 
@@ -1222,7 +1570,7 @@ int HomeView::itemAt(int x, int y) const
 
 int HomeView::tileAt(int x, int y) const
 {
-	Renderer::Rect view = viewport();
+	Renderer::Rect view = tilesArea();
 	if (x < view.x || x >= view.x + view.w || y < view.y || y >= view.y + view.h)
 		return -1;
 
@@ -1262,7 +1610,15 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (!mDragging)
 	{
 		int section = sectionAt(x, y);
-		if (section >= 0)
+		int dock = dockAt(x, y);
+		if (dock >= 0)
+		{
+			mDock = dock;
+			activateDock(dock);
+		}
+		else if (cardAt(x, y) && !mEdit)
+			ViewController::get()->goToTab(TAB_GAME);
+		else if (section >= 0)
 		{
 			if (!mEdit)
 				selectSection(section);
@@ -1272,6 +1628,8 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			int tile = tileAt(x, y);
 			if (tile >= 0)
 			{
+				mDockFocus = false;
+				mCardFocus = false;
 				mTileSelected = tile;
 				activate(tile);
 			}

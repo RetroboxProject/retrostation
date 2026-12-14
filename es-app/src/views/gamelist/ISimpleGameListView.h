@@ -61,6 +61,9 @@ public:
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 	virtual bool onAction(const std::string& action) override;
 
+	// What is behind the list, drawn on its own: the background and the extras under the list
+	void renderBackdrop(const Transform4x4f& parentTrans);
+
 	const std::vector<GuiComponent*>& getThemeExtras() const { return mThemeExtras; }
 
 protected:	

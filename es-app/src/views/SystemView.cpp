@@ -895,6 +895,22 @@ void SystemView::render(const Transform4x4f& parentTrans)
 	renderExtras(trans, minMax.second, INT16_MAX);
 }
 
+void SystemView::renderBackground(const Transform4x4f& parentTrans)
+{
+	if (mEntries.size() == 0)
+		return;
+
+	// the same extras the carousel is drawn over (the ones above it are decoration of the carousel)
+	float limit = std::min(mCarousel.getZIndex(), mSystemInfo.getZIndex());
+
+	mBackdropOnly = true;
+	renderExtras(parentTrans, INT16_MIN, limit);
+	mBackdropOnly = false;
+
+	for (auto sb : mStaticBackgrounds)
+		sb->render(parentTrans);
+}
+
 std::vector<HelpPrompt> SystemView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mCarousel.getHelpPrompts();
@@ -1291,6 +1307,10 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 		for (GuiComponent* extra : mEntries.at(index).backgroundExtras)
 		{
 			if (extra->getZIndex() < lower || extra->getZIndex() >= upper)
+				continue;
+
+			// on its own, only what covers the screen is the background (not panels, lines or texts)
+			if (mBackdropOnly && (extra->getSize().x() < mSize.x() * 0.9f || extra->getSize().y() < mSize.y() * 0.9f))
 				continue;
 
 			// ExtrasFadeOpacity : Apply opacity only on elements that are not common with the original view

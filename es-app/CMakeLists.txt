@@ -159,6 +159,7 @@ set(ES_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/DetailedContainer.h	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/GameNameFormatter.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeLayout.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GameView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MainTabs.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/SystemView.h
@@ -309,6 +310,7 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/DetailedContainer.cpp	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/GameNameFormatter.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeLayout.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GameView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MainTabs.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/SystemView.cpp
