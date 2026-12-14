@@ -971,22 +971,19 @@ int main(int argc, char* argv[])
 			  if(eventTaken)
 			    continue;
 #endif
-				// Home mode: Hotkey + the resume button brings the running game back
-				if (GameSession::isResumeChord(event))
+				// Home mode: the hotkey's shortcuts of ES, which is in front of the game: they do not act with a
+				// menu open, and the black screensaver is left first (any button does that, not the game)
 				{
-					// the black screensaver is left first, to the menu: any button does that, not the game
-					if (window.isScreenSaverRendering())
-						window.cancelScreenSaver();
-					else
-						GameSession::resume();
-					continue;
-				}
+					GameSession::HotkeyShortcut shortcut = GameSession::hotkeyShortcut(event);
+					if (shortcut != GameSession::HotkeyShortcut::None)
+					{
+						if (window.isScreenSaverRendering())
+							window.cancelScreenSaver();
+						else if (window.peekGui() == ViewController::get())
+							ViewController::get()->goToTab(shortcut == GameSession::HotkeyShortcut::Home ? TAB_HOME : TAB_GAME);
 
-				// Hotkey + the close button asks to close the running game, wherever ES is
-				if (GameSession::isCloseChord(event))
-				{
-					GameSession::confirmClose(&window);
-					continue;
+						continue;
+					}
 				}
 
 				// Retrobox: the hotkey's shortcuts are not the menus'

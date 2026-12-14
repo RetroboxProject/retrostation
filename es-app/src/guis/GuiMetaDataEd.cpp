@@ -1,4 +1,5 @@
 #include "guis/GuiMetaDataEd.h"
+#include "GameSession.h"
 
 #include "components/ButtonComponent.h"
 #include "components/ComponentList.h"
@@ -365,7 +366,8 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 	if (!scraperParams.system->hasPlatformId(PlatformIds::PLATFORM_IGNORE))
 		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("SCRAPE"), _("SCRAPE"), std::bind(&GuiMetaDataEd::fetch, this)));
 
-	if(mDeleteFunc)
+	// what is running cannot be deleted
+	if (mDeleteFunc && !(file != nullptr && GameSession::isRunningGame(file)))
 	{
 		auto deleteFileAndSelf = [&] { mDeleteFunc(); delete this; };
 		auto deleteBtnFunc = [this, deleteFileAndSelf] { mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"), deleteFileAndSelf, _("NO"), nullptr)); };

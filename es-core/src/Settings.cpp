@@ -202,6 +202,7 @@ void Settings::setDefaults()
 	mStringMap["WallpaperFixed"] = "";
 	mStringMap["WallpaperColor"] = "menu";
 	mStringMap["SectionTransition"] = "slide";
+	mStringMap["StartupSection"] = "home";
 	mStringMap["WallpaperFade"] = "1000";
 	mStringMap["WallpaperInterval"] = "60";
 	mBoolMap["WallpaperKenBurns"] = false;
@@ -378,8 +379,8 @@ void Settings::setDefaults()
 	// Home mode: ES stays alive behind the running game and can be brought back to the front
 	// (see GameSession). Off: the game blocks ES, as it always did.
 	mBoolMap["HomeMode"] = false;
-	mStringMap["HomeResumeButton"] = "b"; // with the hotkey, to go back to the game from ES
-	mStringMap["HomeCloseButton"] = "x"; // with the hotkey, to close the running game from ES
+	mStringMap["HomeHomeButton"] = "a"; // with the hotkey, to go to Home from ES
+	mStringMap["HomeNowPlayingButton"] = "b"; // with the hotkey, to go to the Now playing screen from ES
 	mStringMap["HomePauseCommand"] = "retrobox-suspend sync"; // pauses the game while ES is in front
 	mStringMap["HomeResumeCommand"] = "retrobox-resume"; // brings the game's window to the front
 

@@ -23,6 +23,15 @@ enum MainTab
 unsigned int menuSelectionColor();
 unsigned int menuSelectionTextColor();
 
+// The times of the move between sections (ms). A fade is the one of the game lists: to dark, a wait, back
+constexpr float SECTION_SLIDE_TIME = 280.0f;
+constexpr float SECTION_FADE_OUT = 240.0f;
+constexpr float SECTION_FADE_WAIT = 320.0f;
+constexpr float SECTION_FADE_IN = 240.0f;
+
+// how dark it is (0 to 1) after those ms of a fade
+float sectionFadeOpacity(float elapsed);
+
 // What panels (the dock, the indicators, those of the game) are drawn with: the color of the background
 // of the menus, with its own transparency (which a theme can change), and corners rounded by the size
 // of the screen

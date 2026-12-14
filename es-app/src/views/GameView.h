@@ -16,9 +16,10 @@ class ISimpleGameListView;
 
 // The Game view, shown while a game is open (it is where ES goes when the game is minimized). Over the
 // background its game list has, it shows what the game is, in order of weight: the logo and the
-// description, the data of the game at a side, a button to resume it (with a small red one to close it)
-// and, along the bottom, a gallery with all its media: the video and the manual, if it has them, and
-// every image, which open in the viewers of the game menu.
+// description (it scrolls by itself when it does not fit, and by hand), the data of the game at a side,
+// shortcuts to the manual, the video and the favorites, a button to resume it (and one to close it) and,
+// along the bottom, a gallery with all its media: the video and the manual, if it has them, and every
+// image, which open in the viewers of the game menu. Its options (Select) have the metadata editor.
 class GameView : public GuiComponent
 {
 public:
@@ -37,7 +38,7 @@ public:
 	bool onMouseWheel(int delta) override;
 
 private:
-	enum class Focus { Actions, Gallery };
+	enum class Focus { Icons, Actions, Gallery };
 	enum class Kind { Image, Video, Manual };
 
 	struct Thumb
@@ -62,19 +63,29 @@ private:
 	Renderer::Rect galleryRect() const;
 	Renderer::Rect resumeRect() const;
 	Renderer::Rect closeRect() const;
-	Renderer::Rect editRect() const;
+	Renderer::Rect iconRect(int index) const;
+	Renderer::Rect descriptionRect() const;
+	float panelTop() const;
+	bool iconEnabled(int index) const;
+	int thumbOfKind(Kind kind) const;
 	float thumbWidth() const;
 	int thumbAt(int x, int y) const;
 
 	void resume();
 	void askClose();
 	void editMetadata();
+	void openMenu();
+	void toggleFavorite();
+	void scrollDescription(float delta, bool byHand);
+	float descriptionMax() const;
 	void buildBackground();
 	void openThumb(int index);
 
 	void renderPanels(const Transform4x4f& trans);
 	void renderActions(const Transform4x4f& trans);
 	void renderGallery(const Transform4x4f& trans);
+	void renderIcons(const Transform4x4f& trans);
+	void renderDescription(const Transform4x4f& trans);
 
 	FileData* mGame;
 	std::string mGameName;
@@ -83,7 +94,6 @@ private:
 	unsigned int mColorLight;
 	unsigned int mColorDark;
 	std::unique_ptr<StatusCluster> mStatus;
-	std::unique_ptr<TextComponent> mEditText;
 
 	std::unique_ptr<ImageComponent> mLogo;
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none
@@ -96,10 +106,23 @@ private:
 	std::vector<Thumb> mThumbs;
 
 	Focus mFocus;
-	int mAction; // 0 resume, 1 close, 2 edit
+	int mAction; // 0 resume, 1 close
+	int mIcon;   // 0 manual, 1 video, 2 favorite
 	int mThumb;
 	float mScroll;
 	float mClockElapsed;
+
+	// the description: how far it is scrolled, and the automatic scroll (a pause at each end, and one
+	// after the person has touched it)
+	float mDescScroll;
+	int mDescPhase; // 0 waits at the top, 1 scrolls, 2 waits at the bottom
+	int mDescTimer;
+	int mDescIdle;
+	int mMouseX;
+	int mMouseY;
+	int mDragTarget; // 0 nothing, 1 the gallery, 2 the description
+	int mPressY;
+	float mPressDescScroll;
 
 	bool mPressed;
 	bool mDragging;

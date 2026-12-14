@@ -178,7 +178,7 @@ private:
 	// the move between the dashboard and the apps, which are below it
 	bool mPaneDashboard = true;
 	bool mPaneAnimating = false;
-	float mPaneProgress = 1.0f;
+	float mPaneProgress = 0; // ms since the move began
 	std::string mPaneStyle;
 	float mClockElapsed;
 	time_t mNow;

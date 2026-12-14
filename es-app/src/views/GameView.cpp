@@ -3,6 +3,8 @@
 
 #include "guis/GuiImageViewer.h"
 #include "guis/GuiMetaDataEd.h"
+#include "guis/GuiSettings.h"
+#include "CollectionSystemManager.h"
 #include "ImageIO.h"
 #include "Settings.h"
 #include "resources/ResourceManager.h"
@@ -32,12 +34,26 @@ namespace
 	// glyphs of the icon font of the app
 	const char* GLYPH_PLAY = "\xef\x81\x8b";
 	const char* GLYPH_CLOSE = "\xef\x80\x8d";
-	const char* GLYPH_EDIT = "\xef\x81\x80";
+	const char* GLYPH_FILM = "\xef\x80\x88";
+	const char* GLYPH_STAR = "\xef\x80\x85";
+	const char* GLYPH_STAR_EMPTY = "\xef\x80\x86";
 
 	const char* GLYPH_BOOK = "\xef\x80\xad";
 
-	const unsigned int CLOSE_RED = 0xC62828FF;
-	const unsigned int CLOSE_RED_FOCUSED = 0xEF5350FF;
+	const unsigned int CLOSE_RED = 0x7B2323FF;
+	const unsigned int CLOSE_RED_FOCUSED = 0xE53935FF;
+
+	// automatic scroll of the description (pixels per second at 720 lines), and its pauses
+	const float DESC_SPEED = 22.0f;
+	const int DESC_PAUSE = 2500;
+	const int DESC_IDLE = 5000;
+
+	// black or white, whichever is seen over the color
+	unsigned int contrastOf(unsigned int rgba)
+	{
+		float luma = (0.299f * ((rgba >> 24) & 0xFF) + 0.587f * ((rgba >> 16) & 0xFF) + 0.114f * ((rgba >> 8) & 0xFF)) / 255.0f;
+		return luma > 0.55f ? 0x000000FF : 0xFFFFFFFF;
+	}
 
 	// The year of a release date ("19911023T000000"): the month and the day are not always there
 	std::string releaseYear(const std::string& date)
@@ -60,7 +76,8 @@ namespace
 }
 
 GameView::GameView(Window* window)
-	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
+	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(2), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
+	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0), mPressDescScroll(0),
 	mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
@@ -70,7 +87,6 @@ GameView::GameView(Window* window)
 	mResumeText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCloseText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mEditText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
@@ -99,19 +115,62 @@ Renderer::Rect GameView::resumeRect() const
 	return Renderer::Rect(margin + (int)(mSize.x() * 0.015f), bottom - h - (int)(mSize.y() * 0.015f), w, h);
 }
 
-// small, beside the resume button, and as high as the half of it
+// beside the resume button, as high as it is
 Renderer::Rect GameView::closeRect() const
 {
 	Renderer::Rect resume = resumeRect();
-	int side = (int)(resume.h * 0.62f);
-	return Renderer::Rect(resume.x + resume.w + (int)(resume.h * 0.25f), resume.y + (resume.h - side) / 2, side, side);
+	return Renderer::Rect(resume.x + resume.w + (int)(resume.h * 0.3f), resume.y, (int)(resume.h * 1.4f), resume.h);
 }
 
-// the same as the close one, at its right
-Renderer::Rect GameView::editRect() const
+// a little lower than the status indicators, which are at the top of the screen
+float GameView::panelTop() const
 {
-	Renderer::Rect close = closeRect();
-	return Renderer::Rect(close.x + close.w + (int)(close.w * 0.4f), close.y, close.w, close.h);
+	return mainTopInset() + mSize.y() * 0.025f;
+}
+
+// the shortcuts (manual, video, favorite): at the top right of the panel of the logo
+Renderer::Rect GameView::iconRect(int index) const
+{
+	int side = (int)(mSize.y() * 0.065f);
+	int gap = (int)(side * 0.25f);
+	int right = (int)(mSize.x() * 0.04f + mSize.x() * 0.55f - mSize.x() * 0.015f);
+	return Renderer::Rect(right - (3 - index) * side - (2 - index) * gap, (int)(panelTop() + mSize.x() * 0.015f), side, side);
+}
+
+// what the description has: the box under the logo, up to the buttons
+Renderer::Rect GameView::descriptionRect() const
+{
+	float W = mSize.x(), H = mSize.y();
+	float pad = W * 0.015f;
+	float top = panelTop();
+	float logoH = (resumeRect().y - H * 0.02f - top) * 0.34f;
+	float y = top + pad + logoH + H * 0.02f;
+	float bottom = resumeRect().y - H * 0.02f - pad;
+	return Renderer::Rect((int)(W * 0.04f + pad), (int)y, (int)(W * 0.55f - 2 * pad), (int)std::max(10.0f, bottom - y));
+}
+
+bool GameView::iconEnabled(int index) const
+{
+	if (mGame == nullptr)
+		return false;
+
+	if (index == 0)
+		return thumbOfKind(Kind::Manual) >= 0;
+	if (index == 1)
+		return thumbOfKind(Kind::Video) >= 0;
+
+	// only games go to the favorites, not the apps
+	SystemData* system = mGame->getSourceFileData()->getSystem();
+	return system != nullptr && system->isGameSystem();
+}
+
+int GameView::thumbOfKind(Kind kind) const
+{
+	for (int i = 0; i < (int)mThumbs.size(); i++)
+		if (mThumbs[i].kind == kind)
+			return i;
+
+	return -1;
 }
 
 float GameView::thumbWidth() const
@@ -160,6 +219,13 @@ void GameView::ensureThumbVisible()
 // What the view shows is the game that is open; it is read again when that changes
 void GameView::reload()
 {
+	if (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName)
+	{
+		mDescScroll = 0;
+		mDescPhase = 0;
+		mDescTimer = DESC_PAUSE;
+	}
+
 	mGame = GameSession::runningGame();
 	mGameName = GameSession::runningGameName();
 
@@ -201,6 +267,8 @@ void GameView::reload()
 	mThumb = std::min(mThumb, std::max(0, (int)mThumbs.size() - 1));
 	if (mThumbs.empty() && mFocus == Focus::Gallery)
 		mFocus = Focus::Actions;
+	if (mFocus == Focus::Icons && !iconEnabled(mIcon))
+		mFocus = Focus::Actions;
 
 	relayout();
 }
@@ -212,10 +280,12 @@ void GameView::relayout()
 	float W = mSize.x(), H = mSize.y();
 	float margin = W * 0.04f;
 	float pad = W * 0.015f;
-	float top = mainTopInset();
+	float top = panelTop();
 	float leftW = W * 0.55f;
 	float rightX = margin + leftW + W * 0.03f;
 	float rightW = W - margin - rightX;
+	// what the shortcuts take at the right of the logo
+	float iconsW = (margin + leftW - pad) - iconRect(0).x + pad;
 
 	Renderer::Rect resume = resumeRect();
 	float panelBottom = resume.y - H * 0.02f;
@@ -233,24 +303,27 @@ void GameView::relayout()
 	mLogo->setImage(logo);
 	mLogo->setOrigin(0.0f, 0.0f);
 	mLogo->setPosition(margin + pad, top + pad);
-	mLogo->setMaxSize(leftW - 2 * pad, logoH);
+	mLogo->setMaxSize(leftW - 2 * pad - iconsW, logoH);
 
 	mTitle->setFont(theme->Title.font);
 	mTitle->setText(mGameName);
 	mTitle->setHorizontalAlignment(ALIGN_LEFT);
 	mTitle->setVerticalAlignment(ALIGN_CENTER);
 	mTitle->setPosition(margin + pad, top + pad);
-	mTitle->setSize(leftW - 2 * pad, logoH);
+	mTitle->setSize(leftW - 2 * pad - iconsW, logoH);
 
-	// the description follows what the logo takes
-	float descTop = top + pad + logoH + H * 0.02f;
+	// the description follows what the logo takes: its text is as long as it needs, and the view
+	// scrolls it inside its box
+	Renderer::Rect desc = descriptionRect();
+	float bar = W * 0.006f;
 	mDescription->setFont(theme->Text.font);
 	mDescription->setText(mGame != nullptr ? mGame->getMetadata(MetaDataId::Desc) : "");
 	mDescription->setHorizontalAlignment(ALIGN_LEFT);
 	mDescription->setVerticalAlignment(ALIGN_TOP);
-	mDescription->setPosition(margin + pad, descTop);
-	mDescription->setSize(leftW - 2 * pad, std::max(10.0f, panelBottom - pad - descTop));
-	mDescription->setAutoScroll(TextComponent::AutoScrollType::VERTICAL);
+	mDescription->setPosition((float)desc.x, (float)desc.y);
+	mDescription->setSize(desc.w - bar * 3.0f, 0);
+	mDescription->setAutoScroll(TextComponent::AutoScrollType::NONE);
+	mDescScroll = std::min(mDescScroll, descriptionMax());
 
 	// the data, at the side; the release is only a year
 	std::vector<std::pair<std::string, std::string>> facts;
@@ -302,20 +375,12 @@ void GameView::relayout()
 	mResumeText->setPosition((float)resume.x, (float)resume.y);
 	mResumeText->setSize((float)resume.w, (float)resume.h);
 
-	mCloseText->setFont(Font::get((int)(close.h * 0.5f), ":/fontawesome-webfont.ttf"));
+	mCloseText->setFont(Font::get((int)(close.h * 0.45f), ":/fontawesome-webfont.ttf"));
 	mCloseText->setText(GLYPH_CLOSE);
 	mCloseText->setHorizontalAlignment(ALIGN_CENTER);
 	mCloseText->setVerticalAlignment(ALIGN_CENTER);
 	mCloseText->setPosition((float)close.x, (float)close.y);
 	mCloseText->setSize((float)close.w, (float)close.h);
-
-	Renderer::Rect edit = editRect();
-	mEditText->setFont(Font::get((int)(edit.h * 0.5f), ":/fontawesome-webfont.ttf"));
-	mEditText->setText(GLYPH_EDIT);
-	mEditText->setHorizontalAlignment(ALIGN_CENTER);
-	mEditText->setVerticalAlignment(ALIGN_CENTER);
-	mEditText->setPosition((float)edit.x, (float)edit.y);
-	mEditText->setSize((float)edit.w, (float)edit.h);
 
 	// the gallery: the images are fitted into boxes of the same size
 	Renderer::Rect gallery = galleryRect();
@@ -418,6 +483,10 @@ void GameView::onShow()
 	GuiComponent::onShow();
 	mFocus = Focus::Actions;
 	mAction = 0;
+	mDescScroll = 0;
+	mDescPhase = 0;
+	mDescTimer = DESC_PAUSE;
+	mDescIdle = 0;
 	reload();
 }
 
@@ -459,6 +528,52 @@ void GameView::editMetadata()
 		}, nullptr, file));
 }
 
+// The options of the view (Select): what the metadata editor is, as it is in the game lists
+void GameView::openMenu()
+{
+	auto s = new GuiSettings(mWindow, _("NOW PLAYING"));
+
+	if (mGame != nullptr)
+		s->addEntry(_("EDIT METADATA"), false, [this, s]
+		{
+			GameView* self = this;
+			s->close();
+			self->editMetadata();
+		});
+
+	s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
+	{
+		GameView* self = this;
+		s->close();
+		self->askClose();
+	});
+
+	mWindow->pushGui(s);
+}
+
+void GameView::toggleFavorite()
+{
+	if (!iconEnabled(2))
+		return;
+
+	CollectionSystemManager::get()->toggleGameInCollection(mGame->getSourceFileData(), "Favorites");
+}
+
+// How much of the text is below the box
+float GameView::descriptionMax() const
+{
+	return std::max(0.0f, mDescription->getSize().y() - descriptionRect().h);
+}
+
+// byHand: the person did it, so the automatic scroll waits for a while
+void GameView::scrollDescription(float delta, bool byHand)
+{
+	mDescScroll = std::min(std::max(mDescScroll + delta, 0.0f), descriptionMax());
+
+	if (byHand)
+		mDescIdle = DESC_IDLE;
+}
+
 void GameView::openThumb(int index)
 {
 	if (index < 0 || index >= (int)mThumbs.size())
@@ -494,12 +609,42 @@ bool GameView::input(InputConfig* config, Input input)
 	if (input.value == 0)
 		return false;
 
+	if (config->isMappedTo("select", input))
+	{
+		openMenu();
+		return true;
+	}
+
+	if (config->isMappedTo("x", input))
+	{
+		askClose();
+		return true;
+	}
+
+	// the shoulders turn the pages of the description
+	if (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input))
+	{
+		float page = descriptionRect().h * 0.8f;
+		scrollDescription(config->isMappedTo("pageup", input) ? -page : page, true);
+		return true;
+	}
+
 	if (config->isMappedLike("left", input) || config->isMappedLike("right", input))
 	{
 		int d = config->isMappedLike("left", input) ? -1 : 1;
 
 		if (mFocus == Focus::Actions)
-			mAction = std::min(std::max(mAction + d, 0), 2);
+			mAction = std::min(std::max(mAction + d, 0), 1);
+		else if (mFocus == Focus::Icons)
+		{
+			// the ones that are not there are skipped
+			for (int i = mIcon + d; i >= 0 && i <= 2; i += d)
+				if (iconEnabled(i))
+				{
+					mIcon = i;
+					break;
+				}
+		}
 		else if (!mThumbs.empty())
 		{
 			mThumb = std::min(std::max(mThumb + d, 0), (int)mThumbs.size() - 1);
@@ -510,7 +655,9 @@ bool GameView::input(InputConfig* config, Input input)
 
 	if (config->isMappedLike("down", input))
 	{
-		if (mFocus == Focus::Actions && !mThumbs.empty())
+		if (mFocus == Focus::Icons)
+			mFocus = Focus::Actions;
+		else if (mFocus == Focus::Actions && !mThumbs.empty())
 			mFocus = Focus::Gallery;
 		return true;
 	}
@@ -519,6 +666,16 @@ bool GameView::input(InputConfig* config, Input input)
 	{
 		if (mFocus == Focus::Gallery)
 			mFocus = Focus::Actions;
+		else if (mFocus == Focus::Actions)
+		{
+			for (int i = 2; i >= 0; i--)
+				if (iconEnabled(i))
+				{
+					mIcon = iconEnabled(mIcon) ? mIcon : i;
+					mFocus = Focus::Icons;
+					break;
+				}
+		}
 		return true;
 	}
 
@@ -526,12 +683,17 @@ bool GameView::input(InputConfig* config, Input input)
 	{
 		if (mFocus == Focus::Gallery)
 			openThumb(mThumb);
+		else if (mFocus == Focus::Icons)
+		{
+			if (mIcon == 2)
+				toggleFavorite();
+			else
+				openThumb(thumbOfKind(mIcon == 0 ? Kind::Manual : Kind::Video));
+		}
 		else if (mAction == 0)
 			resume();
-		else if (mAction == 1)
-			askClose();
 		else
-			editMetadata();
+			askClose();
 		return true;
 	}
 
@@ -545,17 +707,57 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 
 	if (mFocus == Focus::Gallery)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
+	else if (mFocus == Focus::Icons)
+		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 2 ? _("FAVORITE") : (mIcon == 0 ? _("MANUAL") : _("VIDEO"))));
+	else if (mAction == 0)
+		prompts.push_back(HelpPrompt(BUTTON_OK, GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME")));
 	else
-		prompts.push_back(HelpPrompt(BUTTON_OK, mAction == 0 ? _("RESUME") : (mAction == 1 ? _("CLOSE GAME") : _("EDIT METADATA"))));
+		prompts.push_back(HelpPrompt(BUTTON_OK, GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
 
+	if (mDescription->getSize().y() > descriptionRect().h)
+		prompts.push_back(HelpPrompt("lr", _("SCROLL TEXT")));
+
+	prompts.push_back(HelpPrompt("x", GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
 	return prompts;
 }
 
 void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
-	mDescription->update(deltaTime);
 	mStatus->update(deltaTime);
+
+	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
+	float max = descriptionMax();
+	if (max <= 0)
+		mDescScroll = 0;
+	else if (mDescIdle > 0)
+		mDescIdle -= deltaTime;
+	else if (mDescPhase == 1)
+	{
+		mDescScroll += DESC_SPEED * (mSize.y() / 720.0f) * deltaTime / 1000.0f;
+		if (mDescScroll >= max)
+		{
+			mDescScroll = max;
+			mDescPhase = 2;
+			mDescTimer = DESC_PAUSE;
+		}
+	}
+	else
+	{
+		mDescTimer -= deltaTime;
+		if (mDescTimer <= 0)
+		{
+			if (mDescPhase == 0)
+				mDescPhase = 1;
+			else
+			{
+				mDescPhase = 0;
+				mDescScroll = 0;
+				mDescTimer = DESC_PAUSE;
+			}
+		}
+	}
 
 	// another game, or the same one found again after the lists were rebuilt
 	mClockElapsed += deltaTime;
@@ -575,7 +777,7 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	auto theme = ThemeData::getMenuTheme();
 	float W = mSize.x(), H = mSize.y();
 	float margin = W * 0.04f;
-	float top = mainTopInset();
+	float top = panelTop();
 	float leftW = W * 0.55f;
 	float rightX = margin + leftW + W * 0.03f;
 	float rightW = W - margin - rightX;
@@ -595,7 +797,7 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	}
 }
 
-// A rounded button; when it has the focus, with a frame of the color of its text
+// A rounded button; the one that has the focus is bigger, with a frame that stands out from its fill
 static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, unsigned int frame, float line)
 {
 	float radius = r.h * 0.22f;
@@ -603,39 +805,100 @@ static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, u
 	{
 		float o = line * 1.5f;
 		drawPanel(r.x - o, r.y - o, r.w + 2 * o, r.h + 2 * o, frame, radius + o);
+		drawPanel(r.x - o + line, r.y - o + line, r.w + 2 * (o - line), r.h + 2 * (o - line), fill, radius + o - line);
+		return;
 	}
 	drawPanel((float)r.x, (float)r.y, (float)r.w, (float)r.h, fill, radius);
 }
 
 void GameView::renderActions(const Transform4x4f& trans)
 {
+	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect resume = resumeRect();
 	Renderer::Rect close = closeRect();
-	Renderer::Rect edit = editRect();
 	bool resumeFocus = mFocus == Focus::Actions && mAction == 0;
 	bool closeFocus = mFocus == Focus::Actions && mAction == 1;
-	bool editFocus = mFocus == Focus::Actions && mAction == 2;
 	float line = std::max(2.0f, mSize.y() * 0.004f);
 
-	// the one that matters most: filled with the color of the selection
-	Renderer::setMatrix(trans);
-	drawButton(resume, menuSelectionColor(), resumeFocus, menuSelectionTextColor(), line);
+	unsigned int selection = menuSelectionColor();
+	unsigned int neutral = withAlpha(theme->Text.color, 0x30);
 
-	mResumeText->setColor(menuSelectionTextColor());
+	// the selected one is the color of the selection, with a frame; the other is quiet
+	Renderer::setMatrix(trans);
+	drawButton(resume, resumeFocus ? selection : neutral, resumeFocus, contrastOf(selection), line);
+
+	mResumeText->setColor(resumeFocus ? menuSelectionTextColor() : theme->Text.color);
 	mResumeText->render(trans);
 
 	Renderer::setMatrix(trans);
 	drawButton(close, closeFocus ? CLOSE_RED_FOCUSED : CLOSE_RED, closeFocus, 0xFFFFFFFF, line);
 
-	mCloseText->setColor(0xFFFFFFFF);
+	mCloseText->setColor(closeFocus ? 0xFFFFFFFF : 0xFFFFFFC0);
 	mCloseText->render(trans);
+}
 
-	// edit the metadata: with the color of the selection
-	Renderer::setMatrix(trans);
-	drawButton(edit, withAlpha(menuSelectionColor(), editFocus ? 0xFF : 0xA0), editFocus, menuSelectionTextColor(), line);
+// the shortcuts: manual, video and favorite
+void GameView::renderIcons(const Transform4x4f& trans)
+{
+	auto theme = ThemeData::getMenuTheme();
+	unsigned int selection = menuSelectionColor();
+	float line = std::max(2.0f, mSize.y() * 0.004f);
+	bool favorite = mGame != nullptr && mGame->getSourceFileData()->getFavorite();
 
-	mEditText->setColor(menuSelectionTextColor());
-	mEditText->render(trans);
+	for (int i = 0; i < 3; i++)
+	{
+		Renderer::Rect r = iconRect(i);
+		bool enabled = iconEnabled(i);
+		bool focus = enabled && mFocus == Focus::Icons && mIcon == i;
+
+		Renderer::setMatrix(trans);
+		drawButton(r, focus ? selection : withAlpha(theme->Text.color, enabled ? 0x30 : 0x14), focus, contrastOf(selection), line);
+
+		const char* glyph = i == 0 ? GLYPH_BOOK : (i == 1 ? GLYPH_FILM : (favorite ? GLYPH_STAR : GLYPH_STAR_EMPTY));
+
+		TextComponent text(mWindow);
+		text.setFont(Font::get((int)(r.h * 0.5f), ":/fontawesome-webfont.ttf"));
+		text.setText(glyph);
+		text.setHorizontalAlignment(ALIGN_CENTER);
+		text.setVerticalAlignment(ALIGN_CENTER);
+		text.setPosition((float)r.x, (float)r.y);
+		text.setSize((float)r.w, (float)r.h);
+
+		// a star that is a favorite is gold
+		unsigned int color = focus ? menuSelectionTextColor() : (i == 2 && favorite ? 0xFFC83CFF : theme->Text.color);
+		text.setColor(withAlpha(color, enabled ? 0xFF : 0x50));
+		text.render(trans);
+	}
+}
+
+// The description inside its box, moved up by what it is scrolled; with a bar when it does not fit
+void GameView::renderDescription(const Transform4x4f& trans)
+{
+	auto theme = ThemeData::getMenuTheme();
+	Renderer::Rect box = descriptionRect();
+
+	// (the clip is in the screen: what the view is moved by while it slides goes in it)
+	Vector3f move = trans.translation();
+	Renderer::pushClipRect(Renderer::Rect(box.x + (int)move.x(), box.y + (int)move.y(), box.w, box.h));
+
+	mDescription->setPosition((float)box.x, box.y - mDescScroll);
+	mDescription->setColor(theme->Text.color);
+	mDescription->render(trans);
+
+	Renderer::popClipRect();
+
+	float max = descriptionMax();
+	if (max > 0)
+	{
+		float bar = mSize.x() * 0.006f;
+		float x = box.x + box.w - bar;
+		float total = mDescription->getSize().y();
+		float thumb = std::max(box.h * 0.12f, box.h * box.h / total);
+
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(x, (float)box.y, bar, (float)box.h, withAlpha(theme->Text.color, 0x28));
+		Renderer::drawRect(x, box.y + (box.h - thumb) * (mDescScroll / max), bar, thumb, withAlpha(theme->Text.color, 0xB0));
+	}
 }
 
 void GameView::renderGallery(const Transform4x4f& trans)
@@ -649,7 +912,11 @@ void GameView::renderGallery(const Transform4x4f& trans)
 	float step = boxW + mSize.x() * 0.012f;
 	float line = std::max(2.0f, mSize.y() * 0.005f);
 
-	Renderer::pushClipRect(Renderer::Rect(gallery.x, gallery.y, gallery.w, gallery.h));
+	// (the clip is in the screen: what the view is moved by while it slides goes in it; the room at
+	// the sides is for the frame of the selected one)
+	Vector3f move = trans.translation();
+	int room = (int)(line * 2);
+	Renderer::pushClipRect(Renderer::Rect(gallery.x - room + (int)move.x(), gallery.y + (int)move.y(), gallery.w + 2 * room, gallery.h));
 
 	for (int i = 0; i < (int)mThumbs.size(); i++)
 	{
@@ -704,6 +971,20 @@ void GameView::renderGallery(const Transform4x4f& trans)
 	}
 
 	Renderer::popClipRect();
+
+	// the bar of the gallery, under it, when the media does not fit
+	float content = mThumbs.size() * step - mSize.x() * 0.012f;
+	if (content > gallery.w)
+	{
+		float barH = std::max(3.0f, mSize.y() * 0.008f);
+		float barY = gallery.y + gallery.h + mSize.y() * 0.012f;
+		float thumb = std::max(gallery.w * 0.1f, gallery.w * gallery.w / content);
+		float max = content - gallery.w;
+
+		Renderer::setMatrix(trans);
+		drawPanel((float)gallery.x, barY, (float)gallery.w, barH, withAlpha(theme->Text.color, 0x28), barH / 2);
+		drawPanel(gallery.x + (gallery.w - thumb) * (mScroll / max), barY, thumb, barH, withAlpha(theme->Text.color, 0xB0), barH / 2);
+	}
 }
 
 void GameView::render(const Transform4x4f& parentTrans)
@@ -738,8 +1019,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 		mTitle->render(trans);
 	}
 
-	mDescription->setColor(theme->Text.color);
-	mDescription->render(trans);
+	renderDescription(trans);
 
 	for (Fact& fact : mFacts)
 	{
@@ -749,6 +1029,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 		fact.value->render(trans);
 	}
 
+	renderIcons(trans);
 	renderActions(trans);
 	renderGallery(trans);
 	mStatus->render(trans);
@@ -762,12 +1043,25 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 	if (button != 1)
 		return false;
 
+	auto inside = [](const Renderer::Rect& r, int px, int py) { return px >= r.x && px < r.x + r.w && py >= r.y && py < r.y + r.h; };
+
 	if (pressed)
 	{
 		mPressed = true;
 		mDragging = false;
 		mPressX = x;
+		mPressY = y;
 		mPressScroll = mScroll;
+		mPressDescScroll = mDescScroll;
+
+		// what moves with the drag: the gallery sideways, the description up and down
+		mDragTarget = 0;
+		Renderer::Rect gallery = galleryRect();
+		if (inside(Renderer::Rect(gallery.x, gallery.y, gallery.w, gallery.h + (int)(mSize.y() * 0.04f)), x, y))
+			mDragTarget = 1;
+		else if (inside(descriptionRect(), x, y))
+			mDragTarget = 2;
+
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -780,27 +1074,31 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (!mDragging)
 	{
-		Renderer::Rect rResume = resumeRect();
-		Renderer::Rect rClose = closeRect();
-		Renderer::Rect rEdit = editRect();
+		for (int i = 0; i < 3; i++)
+			if (iconEnabled(i) && inside(iconRect(i), x, y))
+			{
+				mFocus = Focus::Icons;
+				mIcon = i;
+				if (i == 2)
+					toggleFavorite();
+				else
+					openThumb(thumbOfKind(i == 0 ? Kind::Manual : Kind::Video));
 
-		if (x >= rResume.x && x < rResume.x + rResume.w && y >= rResume.y && y < rResume.y + rResume.h)
+				mDragging = false;
+				return true;
+			}
+
+		if (inside(resumeRect(), x, y))
 		{
 			mFocus = Focus::Actions;
 			mAction = 0;
 			resume();
 		}
-		else if (x >= rClose.x && x < rClose.x + rClose.w && y >= rClose.y && y < rClose.y + rClose.h)
+		else if (inside(closeRect(), x, y))
 		{
 			mFocus = Focus::Actions;
 			mAction = 1;
 			askClose();
-		}
-		else if (x >= rEdit.x && x < rEdit.x + rEdit.w && y >= rEdit.y && y < rEdit.y + rEdit.h)
-		{
-			mFocus = Focus::Actions;
-			mAction = 2;
-			editMetadata();
 		}
 		else
 		{
@@ -815,26 +1113,45 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 	}
 
 	mDragging = false;
+	mDragTarget = 0;
 	return true;
 }
 
-void GameView::onMouseMove(int x, int /*y*/)
+void GameView::onMouseMove(int x, int y)
 {
+	mMouseX = x;
+	mMouseY = y;
+
 	if (!mPressed)
 		return;
 
-	if (!mDragging && std::fabs((float)(x - mPressX)) > std::max(8.0f, mSize.y() * 0.015f))
+	float threshold = std::max(8.0f, mSize.y() * 0.015f);
+	if (!mDragging && ((mDragTarget == 1 && std::fabs((float)(x - mPressX)) > threshold) || (mDragTarget == 2 && std::fabs((float)(y - mPressY)) > threshold)))
 		mDragging = true;
 
-	if (mDragging)
+	if (mDragging && mDragTarget == 1)
 	{
 		mScroll = mPressScroll - (float)(x - mPressX);
 		clampScroll();
+	}
+	else if (mDragging && mDragTarget == 2)
+	{
+		mDescScroll = mPressDescScroll - (float)(y - mPressY);
+		mDescScroll = std::min(std::max(mDescScroll, 0.0f), descriptionMax());
+		mDescIdle = DESC_IDLE;
 	}
 }
 
 bool GameView::onMouseWheel(int delta)
 {
+	// over the description it moves that, and anywhere else the gallery
+	Renderer::Rect box = descriptionRect();
+	if (mMouseX >= box.x && mMouseX < box.x + box.w && mMouseY >= box.y && mMouseY < box.y + box.h)
+	{
+		scrollDescription(-delta * mSize.y() * 0.06f, true);
+		return true;
+	}
+
 	mScroll -= delta * thumbWidth() * 0.5f;
 	clampScroll();
 	return true;

@@ -1,6 +1,7 @@
 #include "views/HomeView.h"
 
 #include "guis/GuiSettings.h"
+#include "components/OptionListComponent.h"
 #include "views/ViewController.h"
 #include "views/MainTabs.h"
 #include "views/SystemView.h"
@@ -1020,6 +1021,21 @@ void HomeView::openMenu()
 					pinShortcut(window, self->mItems[self->mSelected]->game);
 			});
 
+		// the categories of the drawer
+		if (mSections.size() > 2)
+		{
+			auto category = std::make_shared<OptionListComponent<int>>(mWindow, _("CATEGORY"), false);
+			for (int i = 1; i < (int)mSections.size(); i++)
+				category->add(mSections[i].label, i, i == mSection);
+
+			s->addWithLabel(_("CATEGORY"), category);
+			s->addSaveFunc([this, category]
+			{
+				if (category->getSelected() != mSection)
+					selectSection(category->getSelected());
+			});
+		}
+
 		s->addEntry(mList ? _("SHOW AS GRID") : _("SHOW AS LIST"), false, [this, s]
 		{
 			HomeView* self = this;
@@ -1273,25 +1289,9 @@ bool HomeView::input(InputConfig* config, Input input)
 		return false;
 	}
 
-	// the chips are the categories of the drawer
+	// the categories and the look of the drawer are in the options (Select), as in the game lists
 	if (!inDashboard())
 	{
-		if (config->isMappedTo("pageup", input)) { selectSection(std::max(1, mSection - 1)); return true; }
-		if (config->isMappedTo("pagedown", input)) { selectSection(mSection + 1); return true; }
-	}
-
-	if (!inDashboard())
-	{
-		if (config->isMappedTo("y", input))
-		{
-			mList = !mList;
-			Settings::getInstance()->setBool("HomeAppsList", mList);
-			Settings::getInstance()->saveFile();
-			mScroll = 0;
-			relayout();
-			return true;
-		}
-
 		if (config->isMappedTo(BUTTON_BACK, input))
 		{
 			selectSection(0);
@@ -1321,8 +1321,6 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : _("LAUNCH")));
 		if (!inDashboard())
 		{
-			prompts.push_back(HelpPrompt("lr", _("SECTION")));
-			prompts.push_back(HelpPrompt("y", mList ? _("GRID") : _("LIST")));
 			prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 		}
 	}
@@ -1349,12 +1347,10 @@ void HomeView::update(int deltaTime)
 
 	if (mPaneAnimating)
 	{
-		mPaneProgress += deltaTime / (mPaneStyle == "slide" ? 280.0f : 320.0f);
-		if (mPaneProgress >= 1.0f)
-		{
-			mPaneProgress = 1.0f;
+		mPaneProgress += deltaTime;
+		float total = mPaneStyle == "slide" ? SECTION_SLIDE_TIME : SECTION_FADE_OUT + SECTION_FADE_WAIT + SECTION_FADE_IN;
+		if (mPaneProgress >= total)
 			mPaneAnimating = false;
-		}
 	}
 	mStatus->update(deltaTime);
 
@@ -1707,7 +1703,8 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	{
 		// the apps are below the dashboard: going to them, the dashboard goes up and they come from
 		// below; coming back, the other way round
-		float p = mPaneProgress * mPaneProgress * (3.0f - 2.0f * mPaneProgress);
+		float t = std::min(1.0f, mPaneProgress / SECTION_SLIDE_TIME);
+		float p = t * t * (3.0f - 2.0f * t);
 		bool toApps = !inDashboard();
 
 		if (mPaneStyle == "slide")
@@ -1725,17 +1722,20 @@ void HomeView::render(const Transform4x4f& parentTrans)
 		}
 		else
 		{
-			bool outgoing = p < 0.5f;
-			pane(outgoing ? toApps : !toApps, trans);
-
-			float alpha = outgoing ? p * 2.0f : (1.0f - p) * 2.0f;
-			Renderer::setMatrix(trans);
-			Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000000 | (unsigned char)(alpha * 255), 0x00000000 | (unsigned char)(alpha * 255));
+			// as the game lists fade: the one that goes out to dark, a wait, the one that comes in
+			pane(mPaneProgress < SECTION_FADE_OUT ? toApps : !toApps, trans);
 		}
 	}
 
 	renderDock(trans);
 	mStatus->render(trans);
+
+	if (mPaneAnimating && mPaneStyle != "slide")
+	{
+		unsigned int dark = 0x00000000 | (unsigned char)(sectionFadeOpacity(mPaneProgress) * 255);
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), dark, dark);
+	}
 }
 
 void HomeView::renderDock(const Transform4x4f& trans)

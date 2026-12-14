@@ -4505,6 +4505,7 @@ void GuiMenu::openUISettings()
 	s->addEntry(_("SCREENSAVER SETTINGS"), true, std::bind(&GuiMenu::openScreensaverOptions, this));
 	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
 	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
+	s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
 	s->addOptionList(_("SECTION TRANSITION"), { { _("slide"), "slide" },{ _("fade"), "fade" },{ _("instant"), "instant" } }, "SectionTransition", true);
 
 	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", false);
@@ -5176,7 +5177,7 @@ void GuiMenu::openNetworkSettings(bool selectWifiEnable)
 
 void GuiMenu::openQuitMenu()
 {
-  GuiMenu::openQuitMenu_static(mWindow);
+  GuiMenu::openQuitMenu_static(mWindow, false, false);
 }
 
 void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool animate)
@@ -5189,7 +5190,8 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 		return;
 	}
 
-	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str());
+	// (the quit menu slides in as the Start menu does, when it is opened from Home)
+	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, animate && !quickAccessMenu);
 	s->setCloseButton("select");
 
 

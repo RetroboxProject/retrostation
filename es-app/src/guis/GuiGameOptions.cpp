@@ -259,7 +259,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 			{
 				if (GameSession::isRunningGame(game))
 				{
-					mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+					mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
 					return;
 				}
 
@@ -601,7 +601,7 @@ void GuiGameOptions::openMetaDataEd()
 		{
 			if (GameSession::isRunningGame(sourceFile))
 			{
-				mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+				mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
 				return;
 			}
 

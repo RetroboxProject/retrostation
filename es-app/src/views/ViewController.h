@@ -60,6 +60,7 @@ public:
 	void goToSystemView(SystemData* system, bool forceImmediate = false);
 	void goToSystemView(std::string& systemName, bool forceImmediate = false, ViewMode mode = SYSTEM_SELECT);
 	void goToStart(bool forceImmediate = false);
+	void goToStartLibrary(bool forceImmediate);
 
 	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the
 	// navigation above works on: any of those calls brings it back to the front.
@@ -157,7 +158,7 @@ private:
 	void renderTabView(MainTab tab, const Transform4x4f& parentTrans);
 	void renderTabTransition(const Transform4x4f& parentTrans);
 	MainTab mFromTab;
-	float mTabProgress; // 0 to 1
+	float mTabProgress; // ms since the move began
 	bool mTabAnimating;
 	std::string mTabStyle;
 

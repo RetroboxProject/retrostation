@@ -1,6 +1,7 @@
 #include "GameSession.h"
 
 #include "views/ViewController.h"
+#include "views/HomeView.h"
 #include "ApiSystem.h"
 #include "InputManager.h"
 #include "Log.h"
@@ -26,6 +27,8 @@
 #include <fstream>
 #include <map>
 #include <mutex>
+#include <ctime>
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <thread>
@@ -203,6 +206,24 @@ namespace
 		return (game != nullptr && game->getType() == GAME) ? game : nullptr;
 	}
 
+	// The section the shortcut that brought ES to the front asked for ("home" or "now-playing"), written
+	// by retrobox-home next to home.json; it is read once, and a file that is not fresh is not heard
+	std::string takeRequestedSection()
+	{
+		const std::string file = runtimeDir() + "/home-section";
+		std::string section;
+		{
+			std::ifstream in(file);
+			std::getline(in, section);
+		}
+
+		struct stat st;
+		const bool fresh = stat(file.c_str(), &st) == 0 && difftime(time(nullptr), st.st_mtime) < 5.0;
+		unlink(file.c_str());
+
+		return fresh ? section : std::string();
+	}
+
 	void onFocusChanged(bool focused)
 	{
 		if (!sCurrent || sCurrent->finished)
@@ -219,9 +240,10 @@ namespace
 			window->reactivateGui();
 			sGuiSuspended = false;
 
-			// a game that is minimized is looked at in the Game tab
+			// a game that is minimized is looked at in the Game tab, unless the shortcut that brought ES
+			// to the front (retrobox-home) asked for Home
 			if (ViewController::hasInstance() && !sCurrent->ending && !sLauncherEnding)
-				ViewController::get()->goToTab(TAB_GAME);
+				ViewController::get()->goToTab(takeRequestedSection() == "home" ? TAB_HOME : TAB_GAME);
 
 			// the focus loss took the closing popup down: if the game is still on its way out (it
 			// quit by itself, or something else closed it, with the game in front and not ES) it
@@ -450,32 +472,40 @@ bool GameSession::dropsInputWhileAway(const SDL_Event& event)
 struct HotkeyChord
 {
 	bool hotkey = false;
-	bool armed = false;
+	bool dedicated = false; // the hotkey is a button of its own (Home/Guide), not Select
+	bool alone = false;     // nothing was pressed since the hotkey went down
+	GameSession::HotkeyShortcut armed = GameSession::HotkeyShortcut::None;
 };
 
-// Hotkey + the button named by a setting; chords is the state of that one shortcut
-static bool isHotkeyChord(const SDL_Event& event, const char* setting, std::map<SDL_JoystickID, HotkeyChord>& chords)
+// What the hotkey does while ES is in front, per controller:
+// - a tap of a dedicated hotkey (Home/Guide, not a button of the games) goes to Home;
+// - Hotkey + A (setting HomeHomeButton) goes to Home too, and it is the way when the hotkey is Select;
+// - Hotkey + B (setting HomeNowPlayingButton) goes to the Now playing screen.
+// They act when the button is let go, not when it goes down: the game must not see the press go by as it
+// gets the focus back (with the hotkey still held it would take it for a shortcut of its own).
+static GameSession::HotkeyShortcut hotkeyShortcut(const SDL_Event& event, std::map<SDL_JoystickID, HotkeyChord>& chords)
 {
+	using Shortcut = GameSession::HotkeyShortcut;
 
 	if (event.type == SDL_JOYDEVICEREMOVED)
 	{
 		chords.erase(event.jdevice.which);
-		return false;
+		return Shortcut::None;
 	}
 
 	if (event.type != SDL_JOYBUTTONDOWN && event.type != SDL_JOYBUTTONUP)
-		return false;
+		return Shortcut::None;
 
 	if (!sCurrent)
 	{
 		chords.clear();
-		return false;
+		return Shortcut::None;
 	}
 
 	const SDL_JoystickID which = event.jbutton.which;
 	InputConfig* config = InputManager::getInstance()->getInputConfigByDevice(which);
 	if (config == nullptr)
-		return false;
+		return Shortcut::None;
 
 	const bool pressed = event.jbutton.state == SDL_PRESSED;
 	const Input input = Input(which, TYPE_BUTTON, event.jbutton.button, pressed, false);
@@ -483,52 +513,65 @@ static bool isHotkeyChord(const SDL_Event& event, const char* setting, std::map<
 
 	if (config->isMappedTo("hotkey", input))
 	{
-		chord.hotkey = pressed;
-		if (!pressed)
-			chord.armed = false;
+		if (pressed)
+		{
+			chord.dedicated = !config->isMappedTo("select", input);
+			chord.alone = true;
+			chord.armed = Shortcut::None;
+		}
+		else
+		{
+			const bool tap = chord.hotkey && chord.alone && chord.dedicated && WindowFocus::hasFocus();
+			chord.alone = false;
+			chord.armed = Shortcut::None;
+			chord.hotkey = false;
+			return tap ? Shortcut::Home : Shortcut::None;
+		}
 
-		return false;
+		chord.hotkey = pressed;
+		return Shortcut::None;
 	}
 
-	const std::string button = Settings::getInstance()->getString(setting);
-	if (button.empty() || !config->isMappedTo(button, input))
-	{
-		// anything else pressed in between is another shortcut
-		if (pressed)
-			chord.armed = false;
+	// anything else pressed in between is another shortcut
+	if (pressed)
+		chord.alone = false;
 
-		return false;
+	Shortcut wanted = Shortcut::None;
+	const std::string home = Settings::getInstance()->getString("HomeHomeButton");
+	const std::string nowPlaying = Settings::getInstance()->getString("HomeNowPlayingButton");
+	if (!home.empty() && config->isMappedTo(home, input))
+		wanted = Shortcut::Home;
+	else if (!nowPlaying.empty() && config->isMappedTo(nowPlaying, input))
+		wanted = Shortcut::NowPlaying;
+
+	if (wanted == Shortcut::None)
+	{
+		if (pressed)
+			chord.armed = Shortcut::None;
+
+		return Shortcut::None;
 	}
 
 	if (pressed)
 	{
-		chord.armed = chord.hotkey;
-		return false;
+		chord.armed = chord.hotkey ? wanted : Shortcut::None;
+		return Shortcut::None;
 	}
 
-	// The button is let go: the chord is complete if the hotkey is still held. Acting on
-	// the release, not the press, keeps the game from seeing the press go by as it gets
-	// the focus back: with the hotkey still held in the game it would take that press for a
-	// shortcut of its own (Hotkey+B is the one that comes back here), and the two would trade places.
-	const bool complete = chord.armed && chord.hotkey;
-	chord.armed = false;
+	// let go with the hotkey still held: the chord is complete
+	const Shortcut complete = (chord.hotkey && chord.armed == wanted) ? wanted : Shortcut::None;
+	chord.armed = Shortcut::None;
 
-	if (complete)
-		LOG(LogInfo) << "Hotkey + " << setting << " (" << button << "), ES in front: " << WindowFocus::hasFocus();
+	if (complete != Shortcut::None)
+		LOG(LogInfo) << "Hotkey shortcut " << (int)complete << ", ES in front: " << WindowFocus::hasFocus();
 
-	return complete && WindowFocus::hasFocus();
+	return WindowFocus::hasFocus() ? complete : Shortcut::None;
 }
 
-bool GameSession::isResumeChord(const SDL_Event& event)
+GameSession::HotkeyShortcut GameSession::hotkeyShortcut(const SDL_Event& event)
 {
 	static std::map<SDL_JoystickID, HotkeyChord> chords;
-	return isHotkeyChord(event, "HomeResumeButton", chords);
-}
-
-bool GameSession::isCloseChord(const SDL_Event& event)
-{
-	static std::map<SDL_JoystickID, HotkeyChord> chords;
-	return isHotkeyChord(event, "HomeCloseButton", chords);
+	return ::hotkeyShortcut(event, chords);
 }
 
 void GameSession::pollLauncher()
@@ -573,7 +616,7 @@ void GameSession::confirmClose(Window* window)
 		return;
 
 	asking = true;
-	window->pushGui(new GuiMsgBox(window, _("CLOSE THE RUNNING GAME?") + "\r\n" + runningGameName(),
+	window->pushGui(new GuiMsgBox(window, (runningIsApp() ? _("CLOSE THE RUNNING APP?") : _("CLOSE THE RUNNING GAME?")) + "\r\n" + runningGameName(),
 		_("YES"), [] { asking = false; closeGame(); },
 		_("NO"), [] { asking = false; }));
 }
@@ -606,6 +649,18 @@ FileData* GameSession::runningGame()
 		return nullptr;
 
 	return resolveGame(sCurrent->data.systemName, sCurrent->data.path);
+}
+
+bool GameSession::runningIsApp()
+{
+	if (!sCurrent)
+		return false;
+
+	for (const std::string& name : HomeView::appSystems())
+		if (sCurrent->data.systemName == name)
+			return true;
+
+	return false;
 }
 
 std::string GameSession::runningGameName()
@@ -706,14 +761,14 @@ bool GameSession::isRunningGame(FileData*) { return false; }
 bool GameSession::start(Data&&, const Utils::Platform::ProcessStartInfo&) { return false; }
 bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }
 bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
-bool GameSession::isResumeChord(const SDL_Event&) { return false; }
-bool GameSession::isCloseChord(const SDL_Event&) { return false; }
+GameSession::HotkeyShortcut GameSession::hotkeyShortcut(const SDL_Event&) { return HotkeyShortcut::None; }
 void GameSession::closeGame() {}
 void GameSession::confirmClose(Window*) {}
 void GameSession::pollLauncher() {}
 void GameSession::resume() {}
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
 FileData* GameSession::runningGame() { return nullptr; }
+bool GameSession::runningIsApp() { return false; }
 std::string GameSession::runningGameName() { return ""; }
 bool GameSession::isEnding() { return false; }
 bool GameSession::quitThen(std::function<void()>, std::function<void()>) { return false; }

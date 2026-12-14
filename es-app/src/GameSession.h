@@ -64,17 +64,16 @@ public:
 	// (releases still go through, so nothing stays held).
 	static bool dropsInputWhileAway(const SDL_Event& event);
 
-	// Hotkey + the resume button (setting HomeResumeButton, "b" by default), seen as the
-	// button is let go with the hotkey still held. True for the event that completes it.
-	static bool isResumeChord(const SDL_Event& event);
-
-	// Hotkey + the close button (setting HomeCloseButton, "x" by default): same shape
-	static bool isCloseChord(const SDL_Event& event);
+	// What the hotkey asks for while ES is in front of a running game (see GameSession.cpp): a tap of a
+	// dedicated hotkey, or Hotkey + A (setting HomeHomeButton), goes Home; Hotkey + B (HomeNowPlayingButton)
+	// goes to the Now playing screen. The result is the one the event completes.
+	enum class HotkeyShortcut { None, Home, NowPlaying };
+	static HotkeyShortcut hotkeyShortcut(const SDL_Event& event);
 
 	// Asks the running game to quit, from wherever ES is (a no-op without a session)
 	static void closeGame();
 
-	// Asks whether to close the running game, and closes it on a yes (Hotkey + the close button)
+	// Asks whether to close the running game, and closes it on a yes
 	static void confirmClose(Window* window);
 
 	// Follows what the launcher publishes in launch.json: when it says the game is ending, the
@@ -89,6 +88,9 @@ public:
 
 	// The game of the active session, in the lists as they are now (null without a session or if it is gone)
 	static FileData* runningGame();
+
+	// What runs is an app (web or Linux), not a game
+	static bool runningIsApp();
 
 	// Its name for messages; empty without a session
 	static std::string runningGameName();

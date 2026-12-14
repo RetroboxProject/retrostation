@@ -92,7 +92,7 @@ ViewController::ViewController(Window* window)
 	: GuiComponent(window), mTab(TAB_LIBRARY), mCurrentView(nullptr), mCamera(Transform4x4f::Identity()), mFadeOpacity(0), mLockInput(false)
 {
 	mFromTab = TAB_LIBRARY;
-	mTabProgress = 1.0f;
+	mTabProgress = 0;
 	mTabAnimating = false;
 	mSystemListView = nullptr;
 	mState.viewing = NOTHING;	
@@ -140,6 +140,8 @@ void ViewController::startTabTransition(MainTab from, MainTab to)
 	mTabStyle = style;
 	mFromTab = from;
 	mTabProgress = 0;
+	if (mTabAnimating && mTabStyle != "slide")
+		cancelAnimation(0); // (what a game list fade was doing)
 	(void)to;
 }
 
@@ -186,7 +188,24 @@ void ViewController::updateTabs()
 		goToTab(TAB_LIBRARY);
 }
 
+// The first time, ES starts in Home (StartupSection "library" starts where the library is)
 void ViewController::goToStart(bool forceImmediate)
+{
+	static bool first = true;
+	bool home = first && tabsEnabled() && Settings::getInstance()->getString("StartupSection") != "library";
+	first = false;
+
+	goToStartLibrary(forceImmediate);
+
+	if (home)
+	{
+		goToTab(TAB_HOME);
+		mTabAnimating = false; // no move at the start
+		mFadeOpacity = 0;
+	}
+}
+
+void ViewController::goToStartLibrary(bool forceImmediate)
 {
 	bool startOnGamelist = Settings::getInstance()->getBool("StartupOnGameList");
 
@@ -583,7 +602,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 
 	options.saveStateInfo = nullptr;
 
-	const std::string text = _("A GAME IS ALREADY RUNNING") + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
+	const std::string text = (GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING")) + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
 		_("QUIT IT AND START THE NEW ONE?") + "\r\n" + newName;
 
 	mWindow->pushGui(new GuiMsgBox(mWindow, text,
@@ -610,7 +629,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 
 			auto failed = [window]
 			{
-				window->pushGui(new GuiMsgBox(window, _("THE RUNNING GAME DID NOT QUIT"), _("OK"), nullptr, ICON_ERROR));
+				window->pushGui(new GuiMsgBox(window, (GameSession::runningIsApp() ? _("THE RUNNING APP DID NOT QUIT") : _("THE RUNNING GAME DID NOT QUIT")), _("OK"), nullptr, ICON_ERROR));
 			};
 
 			if (!GameSession::quitThen(next, failed))
@@ -747,7 +766,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 
 	if (FileData::GetRunningGame() != nullptr)
 	{
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("A GAME IS ALREADY RUNNING"), _("OK"), nullptr));
+		mWindow->pushGui(new GuiMsgBox(mWindow, GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING"), _("OK"), nullptr));
 		return;
 	}
 
@@ -1322,11 +1341,21 @@ void ViewController::update(int deltaTime)
 				view->update(deltaTime);
 		}
 
-		mTabProgress += deltaTime / (mTabStyle == "slide" ? 280.0f : 320.0f);
-		if (mTabProgress >= 1.0f)
+		// (the time that has gone; a fade is the same as the one between the screens of the game lists)
+		mTabProgress += deltaTime;
+		if (mTabStyle == "slide")
 		{
-			mTabProgress = 1.0f;
-			mTabAnimating = false;
+			if (mTabProgress >= SECTION_SLIDE_TIME)
+				mTabAnimating = false;
+		}
+		else
+		{
+			mFadeOpacity = sectionFadeOpacity(mTabProgress);
+			if (mTabProgress >= SECTION_FADE_OUT + SECTION_FADE_WAIT + SECTION_FADE_IN)
+			{
+				mTabAnimating = false;
+				mFadeOpacity = 0;
+			}
 		}
 	}
 
@@ -1387,15 +1416,16 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 }
 
 // Between two sections only those two are drawn (the one that is between Home and the Game view is not):
-// sliding, the one that goes out and the one that comes in, side by side; fading, the one that goes out
-// to dark and then the one that comes in from it
+// sliding, the one that goes out and the one that comes in, side by side; fading, as it is done between
+// the screens of the game lists: the one that goes out to dark, a wait, and the one that comes in
 void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 {
 	MainTab to = tabsEnabled() ? mTab : TAB_LIBRARY;
-	float p = mTabProgress * mTabProgress * (3.0f - 2.0f * mTabProgress);
 
 	if (mTabStyle == "slide")
 	{
+		float t = std::min(1.0f, mTabProgress / SECTION_SLIDE_TIME);
+		float p = t * t * (3.0f - 2.0f * t);
 		float W = (float)Renderer::getScreenWidth();
 		float dir = to > mFromTab ? 1.0f : -1.0f; // towards where the one that comes in is
 
@@ -1409,12 +1439,8 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 		return;
 	}
 
-	bool outgoing = p < 0.5f;
-	renderTabView(outgoing ? mFromTab : to, parentTrans);
-
-	float alpha = outgoing ? p * 2.0f : (1.0f - p) * 2.0f;
-	Renderer::setMatrix(parentTrans);
-	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x00000000 | (unsigned char)(alpha * 255), 0x00000000 | (unsigned char)(alpha * 255));
+	// (the dark is drawn over everything by render())
+	renderTabView(mTabProgress < SECTION_FADE_OUT ? mFromTab : to, parentTrans);
 }
 
 void ViewController::render(const Transform4x4f& parentTrans)

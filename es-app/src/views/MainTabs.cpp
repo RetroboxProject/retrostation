@@ -68,3 +68,15 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 	else
 		Renderer::drawRoundRect(x, y, w, h, radius, color);
 }
+
+float sectionFadeOpacity(float elapsed)
+{
+	if (elapsed < SECTION_FADE_OUT)
+		return elapsed / SECTION_FADE_OUT;
+
+	if (elapsed < SECTION_FADE_OUT + SECTION_FADE_WAIT)
+		return 1.0f;
+
+	float back = (elapsed - SECTION_FADE_OUT - SECTION_FADE_WAIT) / SECTION_FADE_IN;
+	return std::max(0.0f, 1.0f - back);
+}
