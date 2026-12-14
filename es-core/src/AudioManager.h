@@ -120,6 +120,14 @@ public:
 		}
 	}
 
+	// A game takes the screen: the music fades to silence in `ms` and stops for good (a stream
+	// too, unless it was kept on purpose for the games), and nothing starts it again until
+	// allowMusic(true). The sounds of ES are not touched: they are not music.
+	void fadeOutAndHold(int ms);
+	void allowMusic(bool allowed);
+	bool musicAllowed() const { return mMusicAllowed; }
+	void updateFade(int deltaMs); // the fade goes on with the frames
+
 	void nextSong();
 	void previousSong();
 
@@ -172,6 +180,10 @@ private:
 	MusicService* mStreamService;
 	std::string mCurrentSongImage;
 	std::string mStreamError;
+	bool mMusicAllowed = true;		// false while a game is open: the music stays off
+	int mFadeTotal = 0;				// the fade out in course (ms), and what is left of it
+	int mFadeLeft = 0;
+	int mFadeStreamBase = 0;
 	bool mSuspended = false;		// the window is not focused: nothing plays
 	bool mPausedByFocus = false;	// the music was paused because of that, and only then it is resumed
 };

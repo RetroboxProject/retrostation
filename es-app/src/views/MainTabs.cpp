@@ -80,3 +80,15 @@ float sectionFadeOpacity(float elapsed)
 	float back = (elapsed - SECTION_FADE_OUT - SECTION_FADE_WAIT) / SECTION_FADE_IN;
 	return std::max(0.0f, 1.0f - back);
 }
+
+std::string sectionTransitionStyle()
+{
+	if (Settings::PowerSaverMode() == "instant")
+		return "instant";
+
+	const std::string style = Settings::TransitionStyle();
+	if (style == "instant" || style == "fade")
+		return style;
+
+	return "slide";
+}

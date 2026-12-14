@@ -979,7 +979,7 @@ int main(int argc, char* argv[])
 					{
 						if (window.isScreenSaverRendering())
 							window.cancelScreenSaver();
-						else if (window.peekGui() == ViewController::get())
+						else if (window.peekGui() == ViewController::get() && ViewController::get()->tabsEnabled())
 							ViewController::get()->goToTab(shortcut == GameSession::HotkeyShortcut::Home ? TAB_HOME : TAB_GAME);
 
 						continue;

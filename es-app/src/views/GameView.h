@@ -62,7 +62,6 @@ private:
 	// geometry (screen coordinates)
 	Renderer::Rect galleryRect() const;
 	Renderer::Rect resumeRect() const;
-	Renderer::Rect closeRect() const;
 	Renderer::Rect iconRect(int index) const;
 	Renderer::Rect descriptionRect() const;
 	float panelTop() const;
@@ -100,13 +99,12 @@ private:
 	std::unique_ptr<TextComponent> mDescription;
 	std::vector<Fact> mFacts;
 	std::unique_ptr<TextComponent> mResumeText;
-	std::unique_ptr<TextComponent> mCloseText;
 	std::unique_ptr<TextComponent> mEmpty;
 
 	std::vector<Thumb> mThumbs;
 
 	Focus mFocus;
-	int mAction; // 0 resume, 1 close
+	int mAction; // 0 resume (the only one)
 	int mIcon;   // 0 manual, 1 video, 2 favorite
 	int mThumb;
 	float mScroll;

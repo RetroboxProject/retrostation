@@ -28,6 +28,10 @@ public:
 	~GuiLaunchScreen() override
 	{
 		WindowFocus::setLaunchScreen(nullptr);
+
+		// what was under the black of the popup shows up again quickly, as the black of a game that
+		// starts goes on quickly: the other way round
+		mWindow->fadeFromBlack(END_FADE_MS);
 	}
 
 	// The popup closes by itself after this long, in case the game stays (0: it does not)
@@ -61,10 +65,16 @@ public:
 
 	void render(const Transform4x4f& parentTrans) override
 	{
+		// black under the text and the spinner: the screen behind does not show
+		Renderer::setMatrix(Transform4x4f::Identity());
+		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x000000FF);
+
 		mBusy.render(parentTrans);
 	}
 
 private:
+	static constexpr float END_FADE_MS = 150.0f;
+
 	int mAutoCloseMs = 0;
 	int mElapsedMs = 0;
 	bool mAutoCloseRequested = false;

@@ -562,6 +562,9 @@ void Window::update(int deltaTime)
 	if (peekGui())
 		peekGui()->update(deltaTime);
 
+	if (AudioManager::isInitialized())
+		AudioManager::getInstance()->updateFade(deltaTime);
+
 	// Update the screensaver
 	if (mScreenSaver)
 		mScreenSaver->update(deltaTime);
@@ -596,7 +599,7 @@ void Window::update(int deltaTime)
 
 	// it only runs while the window is shown: nothing is seen of it otherwise
 	if (mFadeFromBlack > 0.0f && WindowFocus::hasFocus())
-		mFadeFromBlack = std::max(0.0f, mFadeFromBlack - (float)deltaTime / FADE_FROM_BLACK_TIME);
+		mFadeFromBlack = std::max(0.0f, mFadeFromBlack - (float)deltaTime / mFadeFromBlackTime);
 
 	// update pads 
 	if (mControllerActivity)
@@ -1212,8 +1215,9 @@ bool Window::cancelScreenSaver()
 	return ret;
 }
 
-void Window::fadeFromBlack()
+void Window::fadeFromBlack(float milliseconds)
 {
+	mFadeFromBlackTime = milliseconds > 0 ? milliseconds : FADE_FROM_BLACK_TIME;
 	mHoldBlack = false;
 	mFadeToBlack = 0.0f;
 	mFadeFromBlack = 1.0f;

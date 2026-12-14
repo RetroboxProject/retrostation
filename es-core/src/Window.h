@@ -92,7 +92,7 @@ public:
 
 	// Shows the window from black: a black layer over everything that fades away. Used when
 	// ES comes back (focus regained, game over, black screensaver left).
-	void fadeFromBlack();
+	void fadeFromBlack(float milliseconds = 0); // 0: the usual time
 	bool isFadingFromBlack() const { return mFadeFromBlack > 0.0f; }
 
 	// Fades the screen to black, at the pace it fades back in, and keeps it black: the wait of
@@ -167,6 +167,7 @@ private:
 	ScreenSaver*	mScreenSaver;	
 	bool			mRenderScreenSaver;
 	float			mFadeFromBlack;
+	float			mFadeFromBlackTime = 500.0f;
 	float			mFadeToBlack = 0.0f;
 	bool			mHoldBlack = false;
 	int				mHoldBlackElapsed = 0;

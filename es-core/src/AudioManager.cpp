@@ -240,6 +240,9 @@ bool AudioManager::songWasPlayedRecently(const std::string& song)
 
 void AudioManager::playRandomMusic(bool continueIfPlaying)
 {
+    if (!mMusicAllowed)
+        return;
+
     if (!Settings::BackgroundMusic())
         return;
 
@@ -432,7 +435,7 @@ static std::string decode_text_frame(const ID3v2_TextFrameData* data)
 
 void AudioManager::playMusic(const std::string& path)
 {
-	if (!mInitialized)
+	if (!mInitialized || !mMusicAllowed)
 		return;
 
 	// free the previous music
@@ -474,6 +477,60 @@ void AudioManager::musicEnd_callback()
 	}
 
 	AudioManager::getInstance()->playRandomMusic(false);
+}
+
+void AudioManager::allowMusic(bool allowed)
+{
+	mMusicAllowed = allowed;
+	if (allowed)
+		mFadeLeft = mFadeTotal = 0;
+}
+
+void AudioManager::fadeOutAndHold(int ms)
+{
+	mMusicAllowed = false;
+
+	// a stream the user wants through the games goes on, at its volume of the games
+	const bool keepStream = mStreaming && mStreamService != nullptr && Settings::getInstance()->getBool("audio.stream_in_games");
+	if (keepStream || !mInitialized)
+		return;
+
+	if (ms <= 0)
+	{
+		stopMusic(false);
+		return;
+	}
+
+	mFadeTotal = mFadeLeft = ms;
+	if (mStreaming && mStreamService != nullptr)
+		mFadeStreamBase = streamVolume(Settings::getInstance()->getInt("MusicVolume"));
+	else if (mCurrentMusic != nullptr)
+	{
+		// it ends by itself, and the end does not start another song
+		Mix_HookMusicFinished(nullptr);
+		Mix_FadeOutMusic(ms);
+	}
+}
+
+void AudioManager::updateFade(int deltaMs)
+{
+	if (mFadeLeft <= 0)
+		return;
+
+	mFadeLeft = std::max(0, mFadeLeft - deltaMs);
+
+	if (mStreaming && mStreamService != nullptr)
+		mStreamService->setVolume(mFadeStreamBase * mFadeLeft / std::max(1, mFadeTotal));
+
+	if (mFadeLeft > 0)
+		return;
+
+	// silent: it stops for good (the stream is paused, and left at its volume for the next time)
+	mFadeTotal = 0;
+	auto stream = mStreaming ? mStreamService : nullptr;
+	stopMusic(false);
+	if (stream != nullptr)
+		stream->setVolume(mFadeStreamBase);
 }
 
 void AudioManager::stopMusic(bool fadeOut)

@@ -201,7 +201,6 @@ void Settings::setDefaults()
 	mStringMap["WallpaperMode"] = "default";
 	mStringMap["WallpaperFixed"] = "";
 	mStringMap["WallpaperColor"] = "menu";
-	mStringMap["SectionTransition"] = "slide";
 	mStringMap["StartupSection"] = "home";
 	mStringMap["WallpaperFade"] = "1000";
 	mStringMap["WallpaperInterval"] = "60";

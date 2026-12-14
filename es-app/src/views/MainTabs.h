@@ -29,6 +29,10 @@ constexpr float SECTION_FADE_OUT = 240.0f;
 constexpr float SECTION_FADE_WAIT = 320.0f;
 constexpr float SECTION_FADE_IN = 240.0f;
 
+// How the sections change: "slide", "fade" or "instant", from the list transition of the appearance
+// options (it is the one setting of ES for this; "auto" and "fade & slide" slide)
+std::string sectionTransitionStyle();
+
 // how dark it is (0 to 1) after those ms of a fade
 float sectionFadeOpacity(float elapsed);
 

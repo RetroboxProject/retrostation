@@ -1340,8 +1340,8 @@ void HomeView::update(int deltaTime)
 	if (inDashboard() != mPaneDashboard)
 	{
 		mPaneDashboard = inDashboard();
-		mPaneStyle = Settings::getInstance()->getString("SectionTransition");
-		mPaneAnimating = mPaneStyle == "slide" || mPaneStyle == "fade";
+		mPaneStyle = sectionTransitionStyle();
+		mPaneAnimating = mPaneStyle != "instant";
 		mPaneProgress = 0;
 	}
 

@@ -27,6 +27,9 @@
 #include "guis/GuiDetectDevice.h"
 #include "SystemConf.h"
 #include "AudioManager.h"
+
+// how long the music takes to fade to silence when a game is chosen
+static const int MUSIC_FADE_OUT_MS = 350;
 #include "FileSorts.h"
 #include "CollectionSystemManager.h"
 #include "guis/GuiImageViewer.h"
@@ -135,8 +138,8 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 
 void ViewController::startTabTransition(MainTab from, MainTab to)
 {
-	std::string style = Settings::getInstance()->getString("SectionTransition");
-	mTabAnimating = (style == "slide" || style == "fade") && tabsEnabled();
+	std::string style = sectionTransitionStyle();
+	mTabAnimating = style != "instant" && tabsEnabled();
 	mTabStyle = style;
 	mFromTab = from;
 	mTabProgress = 0;
@@ -641,6 +644,20 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 // In Home mode, how long the screen stays black if the game's window does not take the focus
 static const int LAUNCH_BLACK_TIMEOUT = 10000;
 
+// The music of ES plays again (it was off while a game was open)
+void ViewController::resumeMusic()
+{
+	if (!AudioManager::isInitialized())
+		return;
+
+	AudioManager::getInstance()->allowMusic(true);
+
+	if ((getState().viewing == GAME_LIST || getState().viewing == SYSTEM_SELECT) && getState().getSystem() != nullptr && getState().getSystem()->getTheme() != nullptr)
+		AudioManager::getInstance()->changePlaylist(getState().getSystem()->getTheme(), true);
+	else
+		AudioManager::getInstance()->playRandomMusic(false);
+}
+
 void ViewController::onGameSessionFinished(FileData* game, bool reshow)
 {
 	GuiLaunchScreen::close();
@@ -932,12 +949,17 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			mLockInput = true;
 			GuiComponent::isLaunchTransitionRunning = true;
 
+			// the music fades to silence while the screen goes black, and stops for good
+			if (home && AudioManager::isInitialized())
+				AudioManager::getInstance()->fadeOutAndHold(MUSIC_FADE_OUT_MS);
+
 			// the launch may block the UI thread until the game is over: the fade is drawn first
 			mWindow->fadeToBlackNow(home ? LAUNCH_BLACK_TIMEOUT : 0);
 
 			// there is something to do first (an install, an update): ES comes back from the black
 			if (offerEmulator())
 			{
+				resumeMusic();
 				GuiComponent::isLaunchTransitionRunning = false;
 				mLockInput = false;
 				mWindow->fadeFromBlack();
@@ -946,6 +968,10 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			}
 
 			const bool reloadGames = doLaunchGame(game, options);
+
+			// the game did not start: the music is back
+			if (home && !GameSession::isActive())
+				resumeMusic();
 
 			if (GameSession::isActive())
 			{

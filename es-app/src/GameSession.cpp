@@ -317,6 +317,10 @@ namespace
 
 		ViewController::get()->onGameSessionFinished(game, reshow);
 
+		// the music comes back, unless another game is about to start
+		if (!then)
+			ViewController::get()->resumeMusic();
+
 		if (sPending.pending)
 		{
 			const PendingReload reload = sPending;
@@ -469,11 +473,15 @@ bool GameSession::dropsInputWhileAway(const SDL_Event& event)
 	return false;
 }
 
+// How long the hotkey is held alone before the overlay opens (retrobox-inputd); a tap is shorter
+static const unsigned int HOTKEY_HOLD_MS = 600;
+
 struct HotkeyChord
 {
 	bool hotkey = false;
 	bool dedicated = false; // the hotkey is a button of its own (Home/Guide), not Select
 	bool alone = false;     // nothing was pressed since the hotkey went down
+	unsigned int downAt = 0; // when it went down (ms)
 	GameSession::HotkeyShortcut armed = GameSession::HotkeyShortcut::None;
 };
 
@@ -496,12 +504,6 @@ static GameSession::HotkeyShortcut hotkeyShortcut(const SDL_Event& event, std::m
 	if (event.type != SDL_JOYBUTTONDOWN && event.type != SDL_JOYBUTTONUP)
 		return Shortcut::None;
 
-	if (!sCurrent)
-	{
-		chords.clear();
-		return Shortcut::None;
-	}
-
 	const SDL_JoystickID which = event.jbutton.which;
 	InputConfig* config = InputManager::getInstance()->getInputConfigByDevice(which);
 	if (config == nullptr)
@@ -517,11 +519,13 @@ static GameSession::HotkeyShortcut hotkeyShortcut(const SDL_Event& event, std::m
 		{
 			chord.dedicated = !config->isMappedTo("select", input);
 			chord.alone = true;
+			chord.downAt = SDL_GetTicks();
 			chord.armed = Shortcut::None;
 		}
 		else
 		{
-			const bool tap = chord.hotkey && chord.alone && chord.dedicated && WindowFocus::hasFocus();
+			// let go before the overlay opens (the input daemon opens it at HOTKEY_HOLD_MS)
+			const bool tap = chord.hotkey && chord.alone && chord.dedicated && WindowFocus::hasFocus() && SDL_GetTicks() - chord.downAt < HOTKEY_HOLD_MS;
 			chord.alone = false;
 			chord.armed = Shortcut::None;
 			chord.hotkey = false;
@@ -541,8 +545,8 @@ static GameSession::HotkeyShortcut hotkeyShortcut(const SDL_Event& event, std::m
 	const std::string nowPlaying = Settings::getInstance()->getString("HomeNowPlayingButton");
 	if (!home.empty() && config->isMappedTo(home, input))
 		wanted = Shortcut::Home;
-	else if (!nowPlaying.empty() && config->isMappedTo(nowPlaying, input))
-		wanted = Shortcut::NowPlaying;
+	else if (!nowPlaying.empty() && config->isMappedTo(nowPlaying, input) && sCurrent)
+		wanted = Shortcut::NowPlaying; // (there is no screen of a game without one)
 
 	if (wanted == Shortcut::None)
 	{

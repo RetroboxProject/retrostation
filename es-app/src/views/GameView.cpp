@@ -33,27 +33,19 @@ namespace
 {
 	// glyphs of the icon font of the app
 	const char* GLYPH_PLAY = "\xef\x81\x8b";
-	const char* GLYPH_CLOSE = "\xef\x80\x8d";
 	const char* GLYPH_FILM = "\xef\x80\x88";
 	const char* GLYPH_STAR = "\xef\x80\x85";
 	const char* GLYPH_STAR_EMPTY = "\xef\x80\x86";
 
 	const char* GLYPH_BOOK = "\xef\x80\xad";
 
-	const unsigned int CLOSE_RED = 0x7B2323FF;
-	const unsigned int CLOSE_RED_FOCUSED = 0xE53935FF;
 
 	// automatic scroll of the description (pixels per second at 720 lines), and its pauses
 	const float DESC_SPEED = 22.0f;
 	const int DESC_PAUSE = 2500;
 	const int DESC_IDLE = 5000;
 
-	// black or white, whichever is seen over the color
-	unsigned int contrastOf(unsigned int rgba)
-	{
-		float luma = (0.299f * ((rgba >> 24) & 0xFF) + 0.587f * ((rgba >> 16) & 0xFF) + 0.114f * ((rgba >> 8) & 0xFF)) / 255.0f;
-		return luma > 0.55f ? 0x000000FF : 0xFFFFFFFF;
-	}
+
 
 	// The year of a release date ("19911023T000000"): the month and the day are not always there
 	std::string releaseYear(const std::string& date)
@@ -73,6 +65,13 @@ namespace
 	{
 		return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
 	}
+
+	// The fill of a button: the color of the text, faint; stronger when the button is selected
+	unsigned int buttonFill(bool selected, bool enabled = true)
+	{
+		const unsigned int text = ThemeData::getMenuTheme()->Text.color;
+		return withAlpha(text, !enabled ? 0x14 : (selected ? 0x78 : 0x30));
+	}
 }
 
 GameView::GameView(Window* window)
@@ -85,7 +84,6 @@ GameView::GameView(Window* window)
 	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mDescription = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mResumeText = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mCloseText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
 
@@ -113,13 +111,6 @@ Renderer::Rect GameView::resumeRect() const
 		bottom = (int)(mSize.y() * 0.92f);
 
 	return Renderer::Rect(margin + (int)(mSize.x() * 0.015f), bottom - h - (int)(mSize.y() * 0.015f), w, h);
-}
-
-// beside the resume button, as high as it is
-Renderer::Rect GameView::closeRect() const
-{
-	Renderer::Rect resume = resumeRect();
-	return Renderer::Rect(resume.x + resume.w + (int)(resume.h * 0.3f), resume.y, (int)(resume.h * 1.4f), resume.h);
 }
 
 // a little lower than the status indicators, which are at the top of the screen
@@ -367,20 +358,12 @@ void GameView::relayout()
 	}
 
 	// the buttons
-	Renderer::Rect close = closeRect();
 	mResumeText->setFont(theme->Text.font);
 	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + _("RESUME"));
 	mResumeText->setHorizontalAlignment(ALIGN_CENTER);
 	mResumeText->setVerticalAlignment(ALIGN_CENTER);
 	mResumeText->setPosition((float)resume.x, (float)resume.y);
 	mResumeText->setSize((float)resume.w, (float)resume.h);
-
-	mCloseText->setFont(Font::get((int)(close.h * 0.45f), ":/fontawesome-webfont.ttf"));
-	mCloseText->setText(GLYPH_CLOSE);
-	mCloseText->setHorizontalAlignment(ALIGN_CENTER);
-	mCloseText->setVerticalAlignment(ALIGN_CENTER);
-	mCloseText->setPosition((float)close.x, (float)close.y);
-	mCloseText->setSize((float)close.w, (float)close.h);
 
 	// the gallery: the images are fitted into boxes of the same size
 	Renderer::Rect gallery = galleryRect();
@@ -634,7 +617,7 @@ bool GameView::input(InputConfig* config, Input input)
 		int d = config->isMappedLike("left", input) ? -1 : 1;
 
 		if (mFocus == Focus::Actions)
-			mAction = std::min(std::max(mAction + d, 0), 1);
+			(void)d; // (the only action is to resume)
 		else if (mFocus == Focus::Icons)
 		{
 			// the ones that are not there are skipped
@@ -690,10 +673,8 @@ bool GameView::input(InputConfig* config, Input input)
 			else
 				openThumb(thumbOfKind(mIcon == 0 ? Kind::Manual : Kind::Video));
 		}
-		else if (mAction == 0)
-			resume();
 		else
-			askClose();
+			resume();
 		return true;
 	}
 
@@ -709,10 +690,8 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
 	else if (mFocus == Focus::Icons)
 		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 2 ? _("FAVORITE") : (mIcon == 0 ? _("MANUAL") : _("VIDEO"))));
-	else if (mAction == 0)
-		prompts.push_back(HelpPrompt(BUTTON_OK, GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME")));
 	else
-		prompts.push_back(HelpPrompt(BUTTON_OK, GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME")));
 
 	if (mDescription->getSize().y() > descriptionRect().h)
 		prompts.push_back(HelpPrompt("lr", _("SCROLL TEXT")));
@@ -805,6 +784,9 @@ static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, u
 	{
 		float o = line * 1.5f;
 		drawPanel(r.x - o, r.y - o, r.w + 2 * o, r.h + 2 * o, frame, radius + o);
+		// the inside: the panel again (opaque, so the frame is a frame and not a block), then the fill
+		const unsigned int panel = (ThemeData::getMenuTheme()->Background.color & 0xFFFFFF00) | 0xFF;
+		drawPanel(r.x - o + line, r.y - o + line, r.w + 2 * (o - line), r.h + 2 * (o - line), panel, radius + o - line);
 		drawPanel(r.x - o + line, r.y - o + line, r.w + 2 * (o - line), r.h + 2 * (o - line), fill, radius + o - line);
 		return;
 	}
@@ -815,33 +797,22 @@ void GameView::renderActions(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect resume = resumeRect();
-	Renderer::Rect close = closeRect();
-	bool resumeFocus = mFocus == Focus::Actions && mAction == 0;
-	bool closeFocus = mFocus == Focus::Actions && mAction == 1;
+	bool focus = mFocus == Focus::Actions;
 	float line = std::max(2.0f, mSize.y() * 0.004f);
 
-	unsigned int selection = menuSelectionColor();
-	unsigned int neutral = withAlpha(theme->Text.color, 0x30);
-
-	// the selected one is the color of the selection, with a frame; the other is quiet
+	// the selected one has a frame of the color of the text, and its fill is a stronger shade of the one
+	// it has when it is not
 	Renderer::setMatrix(trans);
-	drawButton(resume, resumeFocus ? selection : neutral, resumeFocus, contrastOf(selection), line);
+	drawButton(resume, buttonFill(focus), focus, theme->Text.color, line);
 
-	mResumeText->setColor(resumeFocus ? menuSelectionTextColor() : theme->Text.color);
+	mResumeText->setColor(theme->Text.color);
 	mResumeText->render(trans);
-
-	Renderer::setMatrix(trans);
-	drawButton(close, closeFocus ? CLOSE_RED_FOCUSED : CLOSE_RED, closeFocus, 0xFFFFFFFF, line);
-
-	mCloseText->setColor(closeFocus ? 0xFFFFFFFF : 0xFFFFFFC0);
-	mCloseText->render(trans);
 }
 
 // the shortcuts: manual, video and favorite
 void GameView::renderIcons(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
-	unsigned int selection = menuSelectionColor();
 	float line = std::max(2.0f, mSize.y() * 0.004f);
 	bool favorite = mGame != nullptr && mGame->getSourceFileData()->getFavorite();
 
@@ -852,7 +823,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		bool focus = enabled && mFocus == Focus::Icons && mIcon == i;
 
 		Renderer::setMatrix(trans);
-		drawButton(r, focus ? selection : withAlpha(theme->Text.color, enabled ? 0x30 : 0x14), focus, contrastOf(selection), line);
+		drawButton(r, buttonFill(focus, enabled), focus, theme->Text.color, line);
 
 		const char* glyph = i == 0 ? GLYPH_BOOK : (i == 1 ? GLYPH_FILM : (favorite ? GLYPH_STAR : GLYPH_STAR_EMPTY));
 
@@ -865,7 +836,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		text.setSize((float)r.w, (float)r.h);
 
 		// a star that is a favorite is gold
-		unsigned int color = focus ? menuSelectionTextColor() : (i == 2 && favorite ? 0xFFC83CFF : theme->Text.color);
+		unsigned int color = (i == 2 && favorite) ? 0xFFC83CFF : theme->Text.color;
 		text.setColor(withAlpha(color, enabled ? 0xFF : 0x50));
 		text.render(trans);
 	}
@@ -1093,12 +1064,6 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 			mFocus = Focus::Actions;
 			mAction = 0;
 			resume();
-		}
-		else if (inside(closeRect(), x, y))
-		{
-			mFocus = Focus::Actions;
-			mAction = 1;
-			askClose();
 		}
 		else
 		{
