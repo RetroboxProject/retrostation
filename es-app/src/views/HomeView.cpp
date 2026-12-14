@@ -1785,7 +1785,9 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	switch (tile.kind)
 	{
 	case HomeLayout::Kind::NowPlaying:
-		if (GameSession::isActive())
+		// (the views are built for what was running at the time: a game that starts or ends between the
+		// building and this has the tile drawn as it was built, until it is built again)
+		if (GameSession::isActive() && view.small)
 		{
 			renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
 			break;
@@ -1798,7 +1800,8 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 
 	case HomeLayout::Kind::Shortcut:
 		// as the tile of what is running
-		renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
+		if (view.small && view.label && view.icon)
+			renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
 		break;
 
 	case HomeLayout::Kind::AnalogClock:
