@@ -8,6 +8,8 @@
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiFileBrowser.h"
+#include "guis/GuiTileArtPicker.h"
+#include "scrapers/TileArtScrape.h"
 #include "views/ImagoPalette.h"
 #include "Paths.h"
 #include "views/UIModeController.h"
@@ -28,6 +30,11 @@
 #include <cmath>
 
 static const float PI = 3.14159265f;
+
+static unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
+{
+	return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
+}
 
 const std::vector<std::string>& HomeView::appSystems()
 {
@@ -61,6 +68,11 @@ HomeView::HomeView(Window* window)
 
 	mEditHint = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEditHint->setText(_("EDITING TILES"));
+
+	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mTitle->setText(_("HOME"));
+	mInfoName = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mInfoDetail = std::unique_ptr<TextComponent>(new TextComponent(window));
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 		mDockIcon[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
@@ -179,6 +191,7 @@ void HomeView::reloadTiles()
 	mTiles = saved.empty() ? HomeLayout::defaults() : HomeLayout::parse(saved);
 	HomeLayout::ensureNowPlaying(mTiles);
 	mCells = HomeLayout::place(mTiles);
+	HomeLayout::fix(mTiles); // each tile keeps the place it has: they only move when the user moves them
 	mTileSelected = std::min(std::max(mTileSelected, 0), std::max(0, (int)mTiles.size() - 1));
 }
 
@@ -291,19 +304,34 @@ void HomeView::selectSection(int index)
 	if (index < 0 || index >= (int)mSections.size() || index == mSection)
 		return;
 
+	const bool wasDashboard = mSections[mSection].dashboard;
+	const bool toDashboard = mSections[index].dashboard;
+
 	mSection = index;
-	mScroll = 0;
-	mSelected = 0;
 	mDockFocus = false;
 
-	if (!mSections[index].dashboard)
+	if (!toDashboard)
 		mLastDrawer = index;
 
-	mItems.clear();
-	if (!mSections[mSection].dashboard)
+	// the dashboard and the drawer have their own scroll; the one that goes out stays as it is while it does
+	// (what it showed does not go empty or back to the top before it is gone)
+	if (wasDashboard != toDashboard)
+	{
+		float own = mScroll;
+		mScroll = toDashboard ? mHiddenScroll : 0;
+		mHiddenScroll = own;
+	}
+	else
+		mScroll = 0;
+
+	if (!toDashboard)
+	{
+		mSelected = 0;
+		mItems.clear();
 		for (Item& item : mAllItems)
 			if (mSections[mSection].category == Category::All || mSections[mSection].category == item.category)
 				mItems.push_back(&item);
+	}
 
 	relayout();
 	updateHelpPrompts();
@@ -345,6 +373,15 @@ void HomeView::relayout()
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
 	mEditHint->setSize((float)viewport().w, chipHeight());
+
+	// the name of the dashboard, where the chips of the drawer are
+	mTitle->setFont(Font::get((int)std::max(12.0f, chipHeight() * 0.62f), theme->Title.font->getPath()));
+	mTitle->setHorizontalAlignment(ALIGN_LEFT);
+	mTitle->setVerticalAlignment(ALIGN_CENTER);
+	mTitle->setPosition((float)viewport().x + chipHeight() * 0.1f, y);
+	mTitle->setSize((float)viewport().w * 0.5f, chipHeight());
+
+	relayoutInfo();
 
 	mEmpty->setFont(theme->Text.font);
 	mEmpty->setColor(theme->Text.color);
@@ -403,7 +440,7 @@ static std::string iconOf(FileData* game)
 	return image;
 }
 
-// What a game offers as the picture of a tile: each image of its media that exists (see FileData::getFileMedias)
+// What a game offers as the picture of a tile: each image of its media that exists, and those downloaded for tiles
 std::vector<HomeView::Art> HomeView::artworkOf(FileData* game)
 {
 	std::vector<Art> choices;
@@ -427,6 +464,10 @@ std::vector<HomeView::Art> HomeView::artworkOf(FileData* game)
 		if (!seen)
 			choices.push_back({ Utils::String::toUpper(decl.displayName), path });
 	}
+
+	// and what was scraped from SteamGridDB for the tiles
+	for (const TileArtScrape::Picture& picture : TileArtScrape::savedPictures(game))
+		choices.push_back({ picture.label, picture.path });
 
 	return choices;
 }
@@ -512,6 +553,7 @@ void HomeView::relayoutDrawer()
 
 void HomeView::relayoutTiles()
 {
+	mInfoKey = "?"; // (the views are rebuilt: what is shown about the tile is read again)
 	auto theme = ThemeData::getMenuTheme();
 	float cell = cellSize();
 
@@ -544,7 +586,7 @@ void HomeView::relayoutTiles()
 		// A game or an app in the way of the one that is running: its picture covers the tile (an app's
 		// icon stays whole, unless a picture was chosen for it), with what it is up on the left and the
 		// name down on the left (it moves when it does not fit, see renderRunning)
-		auto cover = [&](const std::string& head, bool app)
+		auto cover = [&](const std::string& head, bool app, bool labels)
 		{
 			float inset = cell * 0.03f;
 			float edge = cell * 0.06f;
@@ -582,7 +624,7 @@ void HomeView::relayoutTiles()
 			}
 			else
 			{
-				float side = std::max(8.0f, std::min(w - 2 * pad, h - headH - titleH - 4 * edge));
+				float side = labels ? std::max(8.0f, std::min(w - 2 * pad, h - headH - titleH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * pad - 2 * inset);
 				view.icon->setMaxSize(side, side);
 				view.icon->setPosition(w / 2, h / 2);
 
@@ -604,7 +646,8 @@ void HomeView::relayoutTiles()
 
 			bool app = view.game != nullptr && isAppFile(view.game);
 			std::string head = app || view.game == nullptr || view.game->getSystem() == nullptr ? _("APP") : Utils::String::toUpper(view.game->getSystem()->getFullName());
-			cover(head, app);
+			// what a shortcut is goes at the foot of the screen (see refreshInfo), not over the tile
+			cover(head, app, false);
 			break;
 		}
 
@@ -636,7 +679,7 @@ void HomeView::relayoutTiles()
 				break;
 			}
 
-			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), app);
+			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), app, true);
 
 			mMarqueeMs = 0;
 			break;
@@ -656,6 +699,164 @@ void HomeView::relayoutTiles()
 			break;
 		}
 	}
+}
+
+// ---------------------------------------------------------------------------------------------
+// what the selected shortcut is, at the foot of the screen, and the scroll bar
+
+static std::string yearOf(FileData* game)
+{
+	std::string date = game->getSourceFileData()->getMetadata().get(MetaDataId::ReleaseDate);
+	if (date.size() < 4)
+		return "";
+
+	for (int i = 0; i < 4; i++)
+		if (date[i] < '0' || date[i] > '9')
+			return "";
+
+	return date.substr(0, 4) == "0000" ? "" : date.substr(0, 4);
+}
+
+// Fits a text to a width: what does not fit is cut, with an ellipsis
+static std::string fitText(const std::shared_ptr<Font>& font, const std::string& text, float width)
+{
+	if (font->sizeText(text).x() <= width)
+		return text;
+
+	std::string cut = text;
+	while (!cut.empty() && font->sizeText(cut + "...").x() > width)
+		cut = Utils::String::trim(cut.substr(0, Utils::String::prevCursor(cut, cut.size())));
+
+	return cut + "...";
+}
+
+void HomeView::relayoutInfo()
+{
+	auto theme = ThemeData::getMenuTheme();
+	Renderer::Rect dock = dockRect();
+	float pad = dock.h * 0.12f;
+
+	// the room left of the dock
+	float x = (float)viewport().x + mSize.y() * 0.01f;
+	float w = std::max(10.0f, (float)dock.x - pad - x - mSize.x() * 0.02f);
+
+	float nameH = std::max(14.0f, mSize.y() * 0.04f);
+	float detailH = std::max(10.0f, mSize.y() * 0.026f);
+	float top = dock.y + dock.h / 2.0f - (nameH + detailH) / 2.0f;
+
+	mInfoName->setFont(Font::get((int)(nameH * 0.78f), theme->Title.font->getPath()));
+	mInfoName->setHorizontalAlignment(ALIGN_LEFT);
+	mInfoName->setVerticalAlignment(ALIGN_CENTER);
+	mInfoName->setPosition(x, top);
+	mInfoName->setSize(w, nameH);
+
+	mInfoDetail->setFont(theme->TextSmall.font);
+	mInfoDetail->setHorizontalAlignment(ALIGN_LEFT);
+	mInfoDetail->setVerticalAlignment(ALIGN_CENTER);
+	mInfoDetail->setPosition(x, top + nameH);
+	mInfoDetail->setSize(w, detailH);
+
+	mInfoKey.clear();
+	refreshInfo();
+}
+
+// The name, the console and the year of the pinned game (or the kind of app) that has the cursor
+void HomeView::refreshInfo()
+{
+	FileData* game = nullptr;
+	if (inDashboard() && !mDockFocus && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTileSelected < (int)mTileViews.size() &&
+		mTiles[mTileSelected].kind == HomeLayout::Kind::Shortcut)
+		game = mTileViews[mTileSelected].game;
+
+	std::string key = game ? game->getSystemName() + "|" + game->getPath() : "";
+	if (key == mInfoKey)
+		return;
+
+	mInfoKey = key;
+	if (game == nullptr)
+	{
+		mInfoName->setText("");
+		mInfoDetail->setText("");
+		return;
+	}
+
+	std::string detail;
+	if (isAppFile(game))
+		detail = _("APP");
+	else
+	{
+		if (game->getSystem() != nullptr)
+			detail = Utils::String::toUpper(game->getSystem()->getFullName());
+
+		std::string year = yearOf(game);
+		if (!year.empty())
+			detail += (detail.empty() ? "" : "  -  ") + year;
+	}
+
+	mInfoName->setText(fitText(mInfoName->getFont(), game->getName(), mInfoName->getSize().x()));
+	mInfoDetail->setText(fitText(mInfoDetail->getFont(), detail, mInfoDetail->getSize().x()));
+}
+
+void HomeView::renderInfo(const Transform4x4f& trans)
+{
+	refreshInfo();
+	if (mInfoKey.empty())
+		return;
+
+	auto theme = ThemeData::getMenuTheme();
+	mInfoName->setColor(theme->Text.color);
+	mInfoDetail->setColor(withAlpha(theme->Text.color, 0xB0));
+	mInfoName->render(trans);
+	mInfoDetail->render(trans);
+}
+
+// Under the tiles, over the dock: only when the dashboard is wider than the screen
+Renderer::Rect HomeView::scrollbarRect() const
+{
+	Renderer::Rect view = viewport();
+	int height = (int)std::max(4.0f, mSize.y() * 0.008f);
+	return Renderer::Rect(view.x, view.y + view.h + (int)(mSize.y() * 0.009f), view.w, height);
+}
+
+bool HomeView::scrollbarAt(int x, int y) const
+{
+	if (!inDashboard() || contentExtent() <= (float)viewport().w)
+		return false;
+
+	// (generous: it is touched with a finger)
+	Renderer::Rect bar = scrollbarRect();
+	int slack = (int)(mSize.y() * 0.02f);
+	return x >= bar.x && x < bar.x + bar.w && y >= bar.y - slack && y < bar.y + bar.h + slack;
+}
+
+void HomeView::scrollbarTo(int x)
+{
+	Renderer::Rect bar = scrollbarRect();
+	float visible = (float)viewport().w, extent = contentExtent();
+	float thumb = std::max((float)bar.h * 3.0f, bar.w * visible / extent);
+	float t = (x - bar.x - thumb / 2.0f) / std::max(1.0f, bar.w - thumb);
+
+	mScroll = std::min(std::max(t, 0.0f), 1.0f) * (extent - visible);
+	clampScroll();
+}
+
+void HomeView::renderScrollbar(const Transform4x4f& trans)
+{
+	if (!inDashboard() && !mPaneAnimating)
+		return;
+
+	float visible = (float)viewport().w, extent = contentExtent();
+	if (extent <= visible)
+		return;
+
+	auto theme = ThemeData::getMenuTheme();
+	Renderer::Rect bar = scrollbarRect();
+	float thumb = std::max((float)bar.h * 3.0f, bar.w * visible / extent);
+	float position = (mScroll / (extent - visible)) * (bar.w - thumb);
+
+	Renderer::setMatrix(trans);
+	drawPanel((float)bar.x, (float)bar.y, (float)bar.w, (float)bar.h, withAlpha(theme->Text.color, 0x28), bar.h / 2.0f);
+	drawPanel(bar.x + position, (float)bar.y, thumb, (float)bar.h, withAlpha(theme->Text.color, mBarDrag ? 0xE0 : 0xB0), bar.h / 2.0f);
 }
 
 void HomeView::refreshClock()
@@ -941,25 +1142,7 @@ void HomeView::startTileMode(TileMode mode)
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
-	if (mode == TileMode::Artwork)
-	{
-		mArtChoices.clear();
-		mArtChoices.push_back({ _("DEFAULT"), "" });
-		for (const Art& art : artworkOf(gameOfTile(mTileSelected)))
-			mArtChoices.push_back(art);
-
-		if (mArtChoices.size() < 2)
-		{
-			mWindow->displayNotificationMessage(_("THIS TILE HAS NO OTHER PICTURES"));
-			return;
-		}
-
-		mArtIndex = 0;
-		for (int i = 1; i < (int)mArtChoices.size(); i++)
-			if (mArtChoices[i].path == mTiles[mTileSelected].art)
-				mArtIndex = i;
-	}
-
+	HomeLayout::fix(mTiles);
 	mTilesBackup = mTiles;
 	mTileSelectedBackup = mTileSelected;
 	mTileMode = mode;
@@ -993,9 +1176,6 @@ void HomeView::updateEditHint()
 	{
 	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
 	case TileMode::Resize:  mEditHint->setText(_("RESIZING THE TILE")); break;
-	case TileMode::Artwork:
-		mEditHint->setText(_("PICTURE") + ": " + mArtChoices[mArtIndex].label + " (" + std::to_string(mArtIndex + 1) + "/" + std::to_string(mArtChoices.size()) + ")");
-		break;
 	default:                mEditHint->setText(_("EDITING TILES")); break;
 	}
 }
@@ -1023,11 +1203,6 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 			resizeSelectedTile(dx, dy);
 		break;
 
-	case TileMode::Artwork:
-		if (dx != 0 || dy != 0)
-			cycleArtwork(dx != 0 ? dx : dy);
-		break;
-
 	default:
 		break;
 	}
@@ -1038,9 +1213,11 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 
 void HomeView::addTile(const HomeLayout::Tile& tile)
 {
+	HomeLayout::fix(mTiles);
 	mTiles.push_back(tile);
 	mTileSelected = (int)mTiles.size() - 1;
 	mCells = HomeLayout::place(mTiles);
+	HomeLayout::fix(mTiles);
 	saveTiles();
 	relayoutTiles();
 	refreshClock();
@@ -1059,6 +1236,8 @@ void HomeView::removeSelectedTile()
 		return;
 	}
 
+	// what is around it stays where it is: there is a gap now
+	HomeLayout::fix(mTiles);
 	mTiles.erase(mTiles.begin() + mTileSelected);
 	mCells = HomeLayout::place(mTiles);
 	mTileSelected = std::min(mTileSelected, std::max(0, (int)mTiles.size() - 1));
@@ -1084,45 +1263,85 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 	if (tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
 		tile = before;
 
-	if (tile.w != before.w || tile.h != before.h)
+	if (tile.w == before.w && tile.h == before.h)
+		return;
+
+	// it grows from its top left corner, and not over another tile or out of the grid: every tile stays where it is
+	std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
+	for (size_t i = 0; i < mTiles.size(); i++)
+		if (cells[i].col != mTiles[i].col || cells[i].row != mTiles[i].row)
+		{
+			tile = before;
+			return;
+		}
+
+	applyTiles();
+}
+
+// One cell in that direction, if there is room (or a tile that can take the place it leaves)
+void HomeView::moveSelectedTile(HomeLayout::Direction direction)
+{
+	int dcol = direction == HomeLayout::Direction::Left ? -1 : direction == HomeLayout::Direction::Right ? 1 : 0;
+	int drow = direction == HomeLayout::Direction::Up ? -1 : direction == HomeLayout::Direction::Down ? 1 : 0;
+
+	if (HomeLayout::move(mTiles, mTileSelected, dcol, drow))
 		applyTiles();
 }
 
-// The tile takes the place of the one next to it in that direction (the order of the tiles is what the layout
-// goes by); where that changes nothing on the screen, it goes on to the next one
-void HomeView::moveSelectedTile(HomeLayout::Direction direction)
+// The picture of the tile: a preview of each one the game has (the usual one, those of its media, those scraped
+// from SteamGridDB before) and a last option that scrapes another
+void HomeView::openArtworkPicker()
 {
-	for (int attempt = 0; attempt < 8 && mTileSelected >= 0 && mTileSelected < (int)mCells.size(); attempt++)
-	{
-		HomeLayout::Cell was = mCells[mTileSelected];
-		int target = HomeLayout::navigate(mCells, mTileSelected, direction);
-		if (target < 0 || target >= (int)mTiles.size())
-			return;
-
-		HomeLayout::Tile tile = mTiles[mTileSelected];
-		mTiles.erase(mTiles.begin() + mTileSelected);
-		mTiles.insert(mTiles.begin() + target, tile);
-		mTileSelected = target;
-		mCells = HomeLayout::place(mTiles);
-
-		const HomeLayout::Cell& now = mCells[mTileSelected];
-		if (now.col != was.col || now.row != was.row)
-			break;
-	}
-
-	applyTiles();
-}
-
-void HomeView::cycleArtwork(int delta)
-{
-	if (mArtChoices.empty() || mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+	FileData* game = gameOfTile(mTileSelected);
+	if (game == nullptr || mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
-	int count = (int)mArtChoices.size();
-	mArtIndex = (mArtIndex + delta + count) % count;
-	mTiles[mTileSelected].art = mArtChoices[mArtIndex].path;
-	updateEditHint();
-	applyTiles();
+	const HomeLayout::Tile tile = mTiles[mTileSelected];
+	const bool app = isAppFile(game);
+
+	std::vector<GuiTileArtPicker::Entry> entries;
+	HomeLayout::Tile usual = tile;
+	usual.art.clear();
+	bool custom = false;
+	entries.push_back({ _("DEFAULT"), tileArtwork(usual, game, app, custom), "" });
+
+	int current = 0;
+	for (const Art& art : artworkOf(game))
+	{
+		if (art.path == tile.art)
+			current = (int)entries.size();
+
+		entries.push_back({ art.label, art.path, art.path });
+	}
+
+	GuiTileArtPicker::Entry scrape = { "STEAMGRIDDB", "", "" };
+	scrape.scrape = true;
+	entries.push_back(scrape);
+
+	Window* window = mWindow;
+	const std::string name = game->getName();
+
+	// the tile is looked for again when the choice is made: the dashboard may have changed meanwhile
+	auto choose = [this, tile](const std::string& art)
+	{
+		for (int i = 0; i < (int)mTiles.size(); i++)
+			if (mTiles[i].kind == tile.kind && mTiles[i].system == tile.system && mTiles[i].path == tile.path)
+			{
+				mTiles[i].art = art;
+				saveTiles();
+				applyTiles();
+				return;
+			}
+	};
+
+	window->pushGui(new GuiTileArtPicker(window, _("CHANGE THE PICTURE"), name, entries, current,
+		[window, entries, choose, game](GuiTileArtPicker::Result result, int picked)
+		{
+			if (result == GuiTileArtPicker::Result::Picked && picked >= 0 && picked < (int)entries.size())
+				choose(entries[picked].value);
+			else if (result == GuiTileArtPicker::Result::Scrape)
+				TileArtScrape::start(window, game, choose);
+		}));
 }
 
 void HomeView::pinShortcut(Window* window, FileData* game)
@@ -1153,7 +1372,7 @@ void HomeView::pinShortcut(Window* window, FileData* game)
 // The menu of the Select button
 void HomeView::openMenu()
 {
-	auto s = new GuiSettings(mWindow, _("HOME"));
+	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
 
 	if (inDashboard())
 	{
@@ -1404,7 +1623,7 @@ void HomeView::openTileMenu()
 	add(_("RESIZE"), [this] { startTileMode(TileMode::Resize); });
 
 	if (gameOfTile(mTileSelected) != nullptr)
-		add(_("CHANGE THE PICTURE"), [this] { startTileMode(TileMode::Artwork); });
+		add(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
 
 	if (mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying)
 		add(_("REMOVE"), [this] { removeSelectedTile(); });
@@ -1492,7 +1711,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	if (inDashboard() && mEdit && mTileMode != TileMode::None)
 	{
 		prompts.clear();
-		prompts.push_back(HelpPrompt(mTileMode == TileMode::Artwork ? "left/right" : "up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : mTileMode == TileMode::Resize ? _("RESIZE") : _("CHOOSE")));
+		prompts.push_back(HelpPrompt("up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : _("RESIZE")));
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("CONFIRM")));
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
 		return prompts;
@@ -1581,6 +1800,12 @@ void HomeView::renderChips(const Transform4x4f& trans, bool dashboard)
 		section.text->render(trans);
 	}
 
+	if (dashboard)
+	{
+		mTitle->setColor(ThemeData::getMenuTheme()->Text.color);
+		mTitle->render(trans);
+	}
+
 	if (mEdit && dashboard)
 	{
 		mEditHint->setColor(ThemeData::getMenuTheme()->Text.color);
@@ -1601,13 +1826,14 @@ void HomeView::renderDrawer(const Transform4x4f& trans)
 	Renderer::Rect view = viewport();
 	Vector2f cell = drawerCell();
 	int cols = columns();
+	const float scroll = inDashboard() ? mHiddenScroll : mScroll; // (it is the one going out)
 
 	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
 	for (int i = 0; i < (int)mItems.size(); i++)
 	{
 		float x = view.x + (float)((i % cols)) * cell.x();
-		float y = view.y + (float)(i / cols) * cell.y() - mScroll;
+		float y = view.y + (float)(i / cols) * cell.y() - scroll;
 
 		if (y + cell.y() < view.y || y > view.y + view.h)
 			continue;
@@ -1683,7 +1909,7 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 // What the tile of the running game or app shows: the picture covers it, cropped, with a light fade to
 // dark along the four inner edges; up on the left what it is, down on the left the name (it moves
 // when it does not fit)
-void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked, unsigned int textColor)
+void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool labels, float radius)
 {
 	float cell = cellSize();
 	float inset = cell * 0.03f;
@@ -1695,12 +1921,16 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 
 	if (picture)
 	{
-		Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset), (int)(tileTrans.translation().y() + inset), (int)(w - 2 * inset), (int)(h - 2 * inset)));
+		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
+
+		// the picture and the shading of its edges stay inside the rounded tile
+		Renderer::setMatrix(tileTrans);
+		std::vector<Renderer::Vertex> shape = Renderer::createRoundRect(x0, y0, iw, ih, radius);
+		Renderer::setStencil(shape.data(), shape.size());
+
 		view.icon->render(tileTrans);
-		Renderer::popClipRect();
 
 		float fade = std::min(w, h) * 0.12f;
-		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
 		const unsigned int dark = 0x00000060, none = 0x00000000;
 
 		Renderer::setMatrix(tileTrans);
@@ -1708,16 +1938,21 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 		Renderer::drawRect(x0, y0 + ih - fade, iw, fade, none, dark, true);
 		Renderer::drawRect(x0, y0, fade, ih, dark, none);
 		Renderer::drawRect(x0 + iw - fade, y0, fade, ih, none, dark);
+
+		Renderer::disableStencil();
 	}
 	else if (view.initial)
 	{
 		Renderer::setMatrix(tileTrans);
-		Renderer::drawRect(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), 0xFFFFFF18);
+		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), 0xFFFFFF18, radius);
 		view.initial->setColor(ink);
 		view.initial->render(tileTrans);
 	}
 	else
 		view.icon->render(tileTrans);
+
+	if (!labels)
+		return;
 
 	// what it is: only as wide as the tile
 	view.small->setColor(ink);
@@ -1748,17 +1983,6 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)(tileTrans.translation().y() + titleY), (int)availW, (int)titleH));
 	view.label->render(tileTrans);
 	Renderer::popClipRect();
-
-	// the picture hides the fill that marks the selection: a frame does
-	if (marked)
-	{
-		float line = std::max(3.0f, cell * 0.03f);
-		Renderer::setMatrix(tileTrans);
-		Renderer::drawRect(inset, inset, w - 2 * inset, line, menuSelectionColor());
-		Renderer::drawRect(inset, h - inset - line, w - 2 * inset, line, menuSelectionColor());
-		Renderer::drawRect(inset, inset, line, h - 2 * inset, menuSelectionColor());
-		Renderer::drawRect(w - inset - line, inset, line, h - 2 * inset, menuSelectionColor());
-	}
 }
 
 void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h)
@@ -1768,6 +1992,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	TileView& view = mTileViews[index];
 	bool selected = index == mTileSelected;
 	float inset = cellSize() * 0.03f;
+	float radius = cellSize() * 0.06f; // the corners: a little rounded
 
 	Transform4x4f tileTrans = trans;
 	tileTrans.translate(Vector3f(x, y, 0));
@@ -1777,10 +2002,9 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	bool idle = tile.kind == HomeLayout::Kind::NowPlaying && !GameSession::isActive();
 
 	// with nothing running, the tile has a color of its own
-	unsigned int fill = marked ? menuSelectionColor() : (idle ? 0x35506BFF : 0xFFFFFF14);
-	Renderer::drawRect(inset, inset, w - 2 * inset, h - 2 * inset, fill);
+	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, idle ? 0x35506BFF : 0xFFFFFF14, radius);
 
-	unsigned int textColor = marked ? menuSelectionTextColor() : (idle ? 0xFFFFFFFF : theme->Text.color);
+	unsigned int textColor = idle ? 0xFFFFFFFF : theme->Text.color;
 
 	switch (tile.kind)
 	{
@@ -1789,7 +2013,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		// building and this has the tile drawn as it was built, until it is built again)
 		if (GameSession::isActive() && view.small)
 		{
-			renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
+			renderRunning(tileTrans, view, x, y, w, h, textColor, true, radius);
 			break;
 		}
 		// nothing running: as a shortcut
@@ -1799,9 +2023,9 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		break;
 
 	case HomeLayout::Kind::Shortcut:
-		// as the tile of what is running
+		// as the tile of what is running, but without words: they are at the foot of the screen
 		if (view.small && view.label && view.icon)
-			renderRunning(tileTrans, view, x, y, w, h, marked, textColor);
+			renderRunning(tileTrans, view, x, y, w, h, textColor, false, radius);
 		break;
 
 	case HomeLayout::Kind::AnalogClock:
@@ -1819,24 +2043,23 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		break;
 	}
 
-	// while a tile is being moved, resized or given a picture, the others step back
+	// while a tile is being moved or resized, the others step back
 	const bool editing = mTileMode != TileMode::None;
 	if (editing && !selected)
 	{
 		Renderer::setMatrix(tileTrans);
-		Renderer::drawRect(inset, inset, w - 2 * inset, h - 2 * inset, 0x000000A0);
+		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, 0x000000A0, radius);
 	}
 
-	// while editing, every tile is outlined and the selected one stands out
-	if (mEdit)
+	// the cursor: an outline, in the color of the text, over the tile; while editing every tile is outlined, faintly
+	if (marked || mEdit)
 	{
-		unsigned int outline = selected ? menuSelectionTextColor() : 0xFFFFFF60;
-		float line = std::max(2.0f, cellSize() * (selected ? (editing ? 0.045f : 0.025f) : 0.012f));
+		bool strong = marked || (mEdit && selected);
+		float line = std::max(2.0f, cellSize() * (strong ? (editing ? 0.045f : 0.03f) : 0.012f));
+		unsigned int outline = strong ? theme->Text.color : 0xFFFFFF60;
+
 		Renderer::setMatrix(tileTrans);
-		Renderer::drawRect(inset, inset, w - 2 * inset, line, outline);
-		Renderer::drawRect(inset, h - inset - line, w - 2 * inset, line, outline);
-		Renderer::drawRect(inset, inset, line, h - 2 * inset, outline);
-		Renderer::drawRect(w - inset - line, inset, line, h - 2 * inset, outline);
+		Renderer::drawSolidRectangle(inset, inset, w - 2 * inset, h - 2 * inset, 0x00000000, outline, line, radius);
 	}
 }
 
@@ -1844,13 +2067,14 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 {
 	Renderer::Rect view = viewport();
 	float cell = cellSize();
+	const float scroll = inDashboard() ? mScroll : mHiddenScroll; // (the other is the one going out)
 
 	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mCells.size() && i < (int)mTileViews.size(); i++)
 	{
 		const HomeLayout::Cell& place = mCells[i];
-		float x = view.x + place.col * cell - mScroll;
+		float x = view.x + place.col * cell - scroll;
 		float y = view.y + place.row * cell;
 		float w = place.w * cell, h = place.h * cell;
 
@@ -1921,7 +2145,9 @@ void HomeView::render(const Transform4x4f& parentTrans)
 		}
 	}
 
+	renderScrollbar(trans);
 	renderDock(trans);
+	renderInfo(trans);
 	mStatus->render(trans);
 
 	if (mPaneAnimating && mPaneStyle != "slide")
@@ -1938,20 +2164,32 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / DOCK_COUNT;
 	float pad = dock.h * 0.12f;
+	float radius = dock.h * 0.35f;
 
+	// it stands out from the wallpaper: a soft shadow all around, and the panel
 	Renderer::setMatrix(trans);
-	drawPanel((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, menuPanelColor(), dock.h * 0.35f);
+	drawShadow((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, radius, dock.h * 0.6f, 0.4f);
+	drawPanel((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, menuPanelColor(), radius);
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		bool selected = mDockFocus && i == mDock;
 		bool current = i == DOCK_APPS && !inDashboard();
 
-		Renderer::setMatrix(trans);
-		if (selected || current)
-			drawPanel(dock.x + i * cell + pad * 0.5f, (float)dock.y, cell - pad, (float)dock.h, selected ? menuSelectionColor() : 0xFFFFFF28, dock.h * 0.28f);
+		float bx = dock.x + i * cell + pad * 0.5f, bw = cell - pad, by = (float)dock.y, bh = (float)dock.h;
+		float buttonRadius = dock.h * 0.28f;
 
-		mDockIcon[i]->setColorShift(selected ? menuSelectionTextColor() : theme->Text.color);
+		Renderer::setMatrix(trans);
+		if (selected)
+		{
+			// as the buttons of the Game view: bigger, a stronger fill, and a frame in the color of the text
+			float line = std::max(2.0f, dock.h * 0.045f), o = line * 1.5f;
+			Renderer::drawSolidRectangle(bx - o, by - o, bw + 2 * o, bh + 2 * o, 0xFFFFFF30, theme->Text.color, line, buttonRadius + o);
+		}
+		else if (current)
+			drawPanel(bx, by, bw, bh, 0xFFFFFF28, buttonRadius);
+
+		mDockIcon[i]->setColorShift(theme->Text.color);
 		mDockIcon[i]->render(trans);
 	}
 }
@@ -2019,6 +2257,12 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		mPressX = x;
 		mPressY = y;
 		mPressScroll = mScroll;
+		mBarDrag = scrollbarAt(x, y);
+		if (mBarDrag)
+		{
+			mDragging = true;
+			scrollbarTo(x);
+		}
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -2028,6 +2272,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 
 	mWindow->releaseMouseCapture();
 	mPressed = false;
+	mBarDrag = false;
 
 	if (!mDragging && mTileMode != TileMode::None)
 		endTileMode(true);
@@ -2051,7 +2296,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			if (tile >= 0)
 			{
 				mDockFocus = false;
-							mTileSelected = tile;
+				mTileSelected = tile;
 				activate(tile);
 			}
 		}
@@ -2074,6 +2319,12 @@ void HomeView::onMouseMove(int x, int y)
 {
 	if (!mPressed)
 		return;
+
+	if (mBarDrag)
+	{
+		scrollbarTo(x);
+		return;
+	}
 
 	// the dashboard scrolls sideways, the drawer up and down; a press that travels is a scroll, not a tap
 	float travelled = inDashboard() ? (float)(x - mPressX) : (float)(y - mPressY);

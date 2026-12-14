@@ -172,6 +172,27 @@ namespace
 	unsigned int sFocusGraceStart = 0;
 	const unsigned int FOCUS_GRACE_MS = 450;
 
+	// The overlay (retrobox-overlay) is on screen over ES: it takes the focus, and ES is still the window in
+	// front for whoever pauses and maps the game, so that is not a loss of the focus to the game.
+	bool sOverlayCover = false;
+	unsigned int sOverlayGoneAt = 0;
+
+	// The overlay says it runs in overlay.lock (its pid, held with flock for as long as it runs; the file stays
+	// when it is gone, so the pid is checked to be a live overlay; the lock itself is not taken: that would make
+	// an overlay that starts at that moment believe another one is up)
+	bool overlayRunning()
+	{
+		std::ifstream file(runtimeDir() + "/overlay.lock");
+		long pid = 0;
+		if (!(file >> pid) || pid <= 1)
+			return false;
+
+		std::ifstream comm("/proc/" + std::to_string(pid) + "/comm");
+		std::string name;
+		std::getline(comm, name);
+		return name.rfind("retrobox-overl", 0) == 0;
+	}
+
 	void showClosingPopup(Window* window, const std::string& text)
 	{
 		if (sClosingPopup || WindowFocus::isLaunchScreenShown() || !WindowFocus::hasFocus())
@@ -247,6 +268,22 @@ namespace
 		if (!sCurrent || sCurrent->finished)
 			return;
 
+		// the overlay over ES: nothing changes (the game stays paused, ES stays where it was)
+		if (!focused && overlayRunning())
+		{
+			LOG(LogInfo) << "The overlay has the focus over ES";
+			sOverlayCover = true;
+			sOverlayGoneAt = 0;
+			return;
+		}
+
+		if (focused && sOverlayCover)
+		{
+			sOverlayCover = false;
+			return;
+		}
+
+		sOverlayCover = false;
 		writeHomeState(focused);
 
 		// the game waits while ES is in front (the command reads what was just written)
@@ -296,6 +333,7 @@ namespace
 		std::shared_ptr<Session> session = sCurrent;
 		session->finished = true;
 		sFocusGrace = false;
+		sOverlayCover = false;
 
 		// what was waiting for the game to quit runs once everything else is settled
 		std::function<void()> then = std::move(session->then);
@@ -617,7 +655,26 @@ void GameSession::pollLauncher()
 	if (!sCurrent || sCurrent->finished)
 	{
 		sFocusGrace = false;
+		sOverlayCover = false;
 		return;
+	}
+
+	// the overlay is gone and the focus did not come back to ES (the game took it, or what was asked of the overlay
+	// ended the game): it is a loss of the focus after all
+	if (sOverlayCover)
+	{
+		const unsigned int now = SDL_GetTicks();
+		if (overlayRunning())
+			sOverlayGoneAt = 0;
+		else if (WindowFocus::hasFocus())
+			sOverlayCover = false;
+		else if (sOverlayGoneAt == 0)
+			sOverlayGoneAt = now;
+		else if (now - sOverlayGoneAt > 500)
+		{
+			sOverlayCover = false;
+			onFocusChanged(false);
+		}
 	}
 
 	if (sFocusGrace)

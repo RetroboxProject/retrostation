@@ -69,6 +69,25 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		Renderer::drawRoundRect(x, y, w, h, radius, color);
 }
 
+// Rings around the shape, each a little further and weaker than the one before. They are only outside of it,
+// so a panel that is see-through is not darker for it.
+void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength)
+{
+	const int rings = 10;
+	const float step = reach / (float)rings;
+
+	for (int i = 1; i <= rings; i++)
+	{
+		float fall = 1.0f - ((float)i - 0.5f) / (float)rings;
+		unsigned char alpha = (unsigned char)std::min(255.0f, 255.0f * strength * fall * fall);
+		if (alpha == 0)
+			continue;
+
+		float grow = step * (float)i;
+		Renderer::drawSolidRectangle(x - grow, y - grow, w + 2 * grow, h + 2 * grow, 0x00000000, 0x00000000 | alpha, step + 0.5f, radius + grow);
+	}
+}
+
 float sectionFadeOpacity(float elapsed)
 {
 	if (elapsed < SECTION_FADE_OUT)

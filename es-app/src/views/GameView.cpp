@@ -455,7 +455,8 @@ void GameView::buildBackground()
 	mBlur->setImage(texture);
 
 	// covers the screen
-	float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h);
+	// (a good deal bigger than that: only the middle of the picture, and softer)
+	float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h) * 1.6f;
 	mBlur->setOrigin(0.5f, 0.5f);
 	mBlur->setResize((float)w * cover, (float)h * cover);
 	mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
@@ -514,7 +515,7 @@ void GameView::editMetadata()
 // The options of the view (Select): what the metadata editor is, as it is in the game lists
 void GameView::openMenu()
 {
-	auto s = new GuiSettings(mWindow, _("NOW PLAYING"));
+	auto s = new GuiSettings(mWindow, _("NOW PLAYING"), "", nullptr, true);
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]
@@ -766,12 +767,16 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	unsigned int panel = menuPanelColor();
 	float radius = H * 0.02f;
 
+	const float reach = H * 0.03f;
+
 	Renderer::setMatrix(trans);
+	drawShadow(margin, top, leftW, bottom - top, radius, reach);
 	drawPanel(margin, top, leftW, bottom - top, panel, radius);
 
 	if (!mFacts.empty())
 	{
 		float last = mFacts.back().value->getPosition().y() + mFacts.back().value->getSize().y();
+		drawShadow(rightX, top, rightW, last - top + W * 0.015f, radius, reach);
 		drawPanel(rightX, top, rightW, last - top + W * 0.015f, panel, radius);
 	}
 }
@@ -780,6 +785,7 @@ void GameView::renderPanels(const Transform4x4f& trans)
 static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, unsigned int frame, float line)
 {
 	float radius = r.h * 0.22f;
+	drawShadow((float)r.x, (float)r.y, (float)r.w, (float)r.h, radius, r.h * 0.3f, 0.3f);
 	if (focus)
 	{
 		float o = line * 1.5f;
@@ -901,6 +907,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 		bool selected = mFocus == Focus::Gallery && i == mThumb;
 
 		Renderer::setMatrix(trans);
+		drawShadow(x, y, boxW, boxH, 0.0f, line * 4.0f, 0.3f);
 		if (selected)
 			Renderer::drawRect(x - line, y - line, boxW + 2 * line, boxH + 2 * line, menuSelectionColor());
 		Renderer::drawRect(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8));

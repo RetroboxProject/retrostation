@@ -92,7 +92,12 @@ private:
 	void refreshRunning();
 	void relayoutDock();
 	void renderDock(const Transform4x4f& trans);
-	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked, unsigned int textColor);
+	void renderInfo(const Transform4x4f& trans);
+	void renderScrollbar(const Transform4x4f& trans);
+	Renderer::Rect scrollbarRect() const;
+	bool scrollbarAt(int x, int y) const;
+	void scrollbarTo(int x);
+	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool labels, float radius);
 
 	// loading
 	void reload();
@@ -103,6 +108,8 @@ private:
 	void relayoutDrawer();
 	void relayoutTiles();
 	void refreshClock();
+	void refreshInfo();
+	void relayoutInfo();
 
 	// state
 	bool inDashboard() const { return mSections.empty() || mSections[mSection].dashboard; }
@@ -135,7 +142,7 @@ private:
 	void setEditMode(bool edit);
 
 	// editing one tile: moving it, resizing it or choosing its picture, with the effect shown at once
-	enum class TileMode { None, Move, Resize, Artwork };
+	enum class TileMode { None, Move, Resize };
 	struct Art
 	{
 		std::string label;
@@ -148,7 +155,7 @@ private:
 	void applyTiles();
 	void resizeSelectedTile(int dw, int dh);
 	void moveSelectedTile(HomeLayout::Direction direction);
-	void cycleArtwork(int delta);
+	void openArtworkPicker();
 	FileData* gameOfTile(int index) const;
 	static std::vector<Art> artworkOf(FileData* game);
 	static std::string tileArtwork(const HomeLayout::Tile& tile, FileData* game, bool app, bool& custom);
@@ -181,9 +188,13 @@ private:
 	TileMode mTileMode = TileMode::None;
 	std::vector<HomeLayout::Tile> mTilesBackup;
 	int mTileSelectedBackup = 0;
-	std::vector<Art> mArtChoices;
-	int mArtIndex = 0;
 	std::unique_ptr<TextComponent> mEditHint;
+	std::unique_ptr<TextComponent> mTitle;      // what the dashboard is called, at the top
+	std::unique_ptr<TextComponent> mInfoName;   // what the selected shortcut is, at the foot of the screen
+	std::unique_ptr<TextComponent> mInfoDetail;
+	std::string mInfoKey;
+	bool mBarDrag = false;
+	float mHiddenScroll = 0; // the scroll of the pane (dashboard or drawer) that is not the one in view
 
 	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
 	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];

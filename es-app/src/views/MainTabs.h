@@ -43,6 +43,10 @@ unsigned int menuPanelColor();
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
+// A soft shadow around a panel, centered on it (no offset): `reach` is how far it spreads and `strength`
+// (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
+void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength = 0.35f);
+
 // The room kept free along the top of Home and Game, where themes draw their header
 float mainTopInset();
 

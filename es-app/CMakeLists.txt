@@ -77,6 +77,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSettings.h    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSteamGridDbPicker.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.h		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistFilter.h
@@ -147,6 +148,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScrapePlan.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ManualScrape.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/TileArtScrape.h
 
     # Views
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/BasicGameListView.h
@@ -233,6 +235,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSettings.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSteamGridDbPicker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.cpp		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.cpp	
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistFilter.cpp
@@ -300,6 +303,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScrapePlan.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ManualScrape.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/TileArtScrape.cpp
 
     # Views
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/gamelist/BasicGameListView.cpp

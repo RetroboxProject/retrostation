@@ -102,8 +102,10 @@ namespace HomeLayout
 				out += ';';
 
 			out += std::string(kindName(tile.kind)) + '|' + escape(tile.system) + '|' + escape(tile.path) + '|' + std::to_string(tile.w) + '|' + std::to_string(tile.h);
-			if (!tile.art.empty())
+			if (!tile.art.empty() || tile.col >= 0)
 				out += '|' + escape(tile.art);
+			if (tile.col >= 0 && tile.row >= 0)
+				out += '|' + std::to_string(tile.col) + '|' + std::to_string(tile.row);
 		}
 		return out;
 	}
@@ -161,7 +163,7 @@ namespace HomeLayout
 		for (const std::string& entry : split(text, ';'))
 		{
 			std::vector<std::string> fields = split(entry, '|');
-			if (fields.size() != 5 && fields.size() != 6)
+			if (fields.size() != 5 && fields.size() != 6 && fields.size() != 8)
 				continue;
 
 			Tile tile;
@@ -172,8 +174,13 @@ namespace HomeLayout
 			tile.path = unescape(fields[2]);
 			tile.w = atoi(fields[3].c_str());
 			tile.h = atoi(fields[4].c_str());
-			if (fields.size() == 6)
+			if (fields.size() >= 6)
 				tile.art = unescape(fields[5]);
+			if (fields.size() == 8)
+			{
+				tile.col = atoi(fields[6].c_str());
+				tile.row = atoi(fields[7].c_str());
+			}
 			clampSize(tile);
 
 			if (tile.kind == Kind::Shortcut && (tile.system.empty() || tile.path.empty()))
@@ -184,43 +191,138 @@ namespace HomeLayout
 		return tiles;
 	}
 
+	static bool fits(const std::set<std::pair<int, int>>& used, int col, int row, int w, int h)
+	{
+		if (col < 0 || row < 0 || row + h > ROWS || col + w > MAX_COLUMNS)
+			return false;
+
+		for (int dx = 0; dx < w; dx++)
+			for (int dy = 0; dy < h; dy++)
+				if (used.count(std::make_pair(col + dx, row + dy)) != 0)
+					return false;
+
+		return true;
+	}
+
+	static void take(std::set<std::pair<int, int>>& used, int col, int row, int w, int h)
+	{
+		for (int dx = 0; dx < w; dx++)
+			for (int dy = 0; dy < h; dy++)
+				used.insert(std::make_pair(col + dx, row + dy));
+	}
+
 	std::vector<Cell> place(const std::vector<Tile>& tiles)
 	{
 		std::set<std::pair<int, int>> used;
-		std::vector<Cell> cells;
+		std::vector<Cell> cells(tiles.size(), Cell{ -1, -1, 1, 1 });
 
-		for (const Tile& tile : tiles)
+		auto size = [](const Tile& tile, int& w, int& h)
 		{
-			int w = std::min(std::max(tile.w, 1), MAX_SIZE);
-			int h = std::min(std::max(tile.h, 1), ROWS);
+			w = std::min(std::max(tile.w, 1), MAX_SIZE);
+			h = std::min(std::max(tile.h, 1), ROWS);
+		};
 
-			for (int col = 0;; col++)
+		// the ones that know where they go
+		for (size_t i = 0; i < tiles.size(); i++)
+		{
+			int w, h;
+			size(tiles[i], w, h);
+
+			if (tiles[i].col >= 0 && tiles[i].row >= 0 && fits(used, tiles[i].col, tiles[i].row, w, h))
 			{
-				bool placed = false;
-				for (int row = 0; row + h <= ROWS && !placed; row++)
-				{
-					bool free = true;
-					for (int dx = 0; dx < w && free; dx++)
-						for (int dy = 0; dy < h && free; dy++)
-							free = used.count(std::make_pair(col + dx, row + dy)) == 0;
-
-					if (!free)
-						continue;
-
-					for (int dx = 0; dx < w; dx++)
-						for (int dy = 0; dy < h; dy++)
-							used.insert(std::make_pair(col + dx, row + dy));
-
-					Cell cell = { col, row, w, h };
-					cells.push_back(cell);
-					placed = true;
-				}
-
-				if (placed)
-					break;
+				take(used, tiles[i].col, tiles[i].row, w, h);
+				cells[i] = Cell{ tiles[i].col, tiles[i].row, w, h };
 			}
 		}
+
+		// the rest, where there is room
+		for (size_t i = 0; i < tiles.size(); i++)
+		{
+			if (cells[i].col >= 0)
+				continue;
+
+			int w, h;
+			size(tiles[i], w, h);
+
+			bool placed = false;
+			for (int col = 0; col + w <= MAX_COLUMNS && !placed; col++)
+				for (int row = 0; row + h <= ROWS && !placed; row++)
+					if (fits(used, col, row, w, h))
+					{
+						take(used, col, row, w, h);
+						cells[i] = Cell{ col, row, w, h };
+						placed = true;
+					}
+
+			// a full grid (it cannot be, with the tiles the user can add): after the last column
+			if (!placed)
+				cells[i] = Cell{ MAX_COLUMNS, 0, w, h };
+		}
 		return cells;
+	}
+
+	void fix(std::vector<Tile>& tiles)
+	{
+		std::vector<Cell> cells = place(tiles);
+		for (size_t i = 0; i < tiles.size(); i++)
+		{
+			tiles[i].col = cells[i].col;
+			tiles[i].row = cells[i].row;
+		}
+	}
+
+	bool move(std::vector<Tile>& tiles, int index, int dcol, int drow)
+	{
+		if (index < 0 || index >= (int)tiles.size())
+			return false;
+
+		fix(tiles);
+		std::vector<Cell> cells = place(tiles);
+		const Cell from = cells[index];
+		const int col = from.col + dcol, row = from.row + drow;
+
+		if (col < 0 || row < 0 || row + from.h > ROWS || col + from.w > MAX_COLUMNS)
+			return false;
+
+		// what is in the way
+		std::vector<int> blocking;
+		for (int i = 0; i < (int)cells.size(); i++)
+		{
+			if (i == index)
+				continue;
+
+			const Cell& o = cells[i];
+			if (col < o.col + o.w && o.col < col + from.w && row < o.row + o.h && o.row < row + from.h)
+				blocking.push_back(i);
+		}
+
+		if (blocking.empty())
+		{
+			tiles[index].col = col;
+			tiles[index].row = row;
+			return true;
+		}
+
+		// one tile: it takes the place that was left, if it fits there
+		if (blocking.size() != 1)
+			return false;
+
+		const int other = blocking[0];
+		const Cell& o = cells[other];
+		std::set<std::pair<int, int>> used;
+		for (int i = 0; i < (int)cells.size(); i++)
+			if (i != index && i != other)
+				take(used, cells[i].col, cells[i].row, cells[i].w, cells[i].h);
+
+		take(used, col, row, from.w, from.h);
+		if (!fits(used, from.col, from.row, o.w, o.h))
+			return false;
+
+		tiles[index].col = col;
+		tiles[index].row = row;
+		tiles[other].col = from.col;
+		tiles[other].row = from.row;
+		return true;
 	}
 
 	int navigate(const std::vector<Cell>& cells, int current, Direction direction)
