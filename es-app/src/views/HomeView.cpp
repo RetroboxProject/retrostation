@@ -521,18 +521,19 @@ void HomeView::relayoutTiles()
 
 		case HomeLayout::Kind::NowPlaying:
 		{
-			// an app, a game or nothing: the picture, or the initials of an app, and the name
-			FileData* running = GameSession::isActive() ? GameSession::runningGame() : nullptr;
+			// an app, a game or nothing
+			bool active = GameSession::isActive();
+			FileData* running = active ? GameSession::runningGame() : nullptr;
 			bool app = running != nullptr && isAppFile(running);
 
 			view.game = running;
-			view.name = GameSession::isActive() ? GameSession::runningGameName() : _("NOTHING RUNNING");
+			view.name = active ? GameSession::runningGameName() : _("NOTHING RUNNING");
 
-			float labelH = std::min(cell * 0.3f, h * 0.28f);
-			float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
+			float inset = cell * 0.03f;
+			float edge = cell * 0.06f;
 
 			std::string image;
-			if (!GameSession::isActive())
+			if (!active)
 				image = ":/nowplaying.svg";
 			else if (running != nullptr)
 				image = app ? iconOf(running) : (!running->getImagePath().empty() ? running->getImagePath() : iconOf(running));
@@ -542,32 +543,57 @@ void HomeView::relayoutTiles()
 				view.icon->setImage(image);
 			view.icon->setOrigin(0.5f, 0.5f);
 
-			if (GameSession::isActive() && !app && !image.empty())
+			if (!active)
 			{
-				// the picture of a game takes the whole tile, with the name over it
-				view.icon->setMaxSize(w - 2 * pad, h - labelH - 2 * pad);
-				view.icon->setPosition(w / 2, pad + (h - labelH - 2 * pad) / 2);
+				// nothing: the generic icon and what it says
+				float labelH = std::min(cell * 0.3f, h * 0.28f);
+				float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
+				view.icon->setMaxSize(side * 0.7f, side * 0.7f);
+				view.icon->setPosition(w / 2, pad + side / 2);
+
+				view.label = text(theme->TextSmall.font->getSize(), pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
+				view.label->setFont(theme->TextSmall.font);
+				view.label->setText(view.name);
+				break;
+			}
+
+			float headSize = std::max(9.0f, std::min(cell * 0.14f, h * 0.12f));
+			float titleSize = std::max(10.0f, std::min(cell * 0.19f, h * 0.17f));
+			float headH = headSize * 1.6f, titleH = titleSize * 1.6f;
+
+			// at the top, with more weight (the font the theme gives to titles): what it is
+			view.small = text(headSize, inset + edge, inset + edge * 0.6f, w - 2 * (inset + edge), headH, ALIGN_LEFT);
+			view.small->setFont(Font::get((int)headSize, theme->Title.font->getPath()));
+			view.small->setText(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"));
+
+			// at the bottom: the name; if it does not fit, it moves (see renderTile)
+			view.label = text(titleSize, 0, 0, 10, titleH, ALIGN_LEFT);
+			view.label->setText(view.name);
+			float textWidth = view.label->getFont()->sizeText(view.name).x();
+			view.label->setSize(textWidth + 4, titleH);
+
+			if (!app && !image.empty())
+			{
+				// the picture covers the tile (a little more, so the edges are cut), and what is
+				// outside is cropped when drawn
+				view.icon->setMinSize((w - 2 * inset) * 1.1f, (h - 2 * inset) * 1.1f);
+				view.icon->setPosition(w / 2, h / 2);
 			}
 			else
 			{
-				view.icon->setMaxSize(side * (GameSession::isActive() ? 1.0f : 0.7f), side * (GameSession::isActive() ? 1.0f : 0.7f));
-				view.icon->setPosition(w / 2, pad + side / 2);
+				float side = std::max(8.0f, std::min(w - 2 * pad, h - headH - titleH - 4 * edge));
+				view.icon->setMaxSize(side, side);
+				view.icon->setPosition(w / 2, h / 2);
+
+				if (image.empty())
+				{
+					view.initial = text(side * 0.5f, (w - side) / 2, (h - side) / 2, side, side, ALIGN_CENTER);
+					view.initial->setFont(Font::get((int)std::max(8.0f, side * 0.5f), theme->Title.font->getPath()));
+					view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
+				}
 			}
 
-			view.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-			view.label->setFont(theme->TextSmall.font);
-			view.label->setText(view.name);
-			view.label->setHorizontalAlignment(ALIGN_CENTER);
-			view.label->setVerticalAlignment(ALIGN_CENTER);
-			view.label->setPosition(pad, h - labelH);
-			view.label->setSize(w - 2 * pad, labelH);
-
-			if (image.empty())
-			{
-				view.initial = text(side * 0.5f, (w - side) / 2, pad, side, side, ALIGN_CENTER);
-				view.initial->setFont(Font::get((int)std::max(8.0f, side * 0.5f), theme->Title.font->getPath()));
-				view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
-			}
+			mMarqueeMs = 0;
 			break;
 		}
 
@@ -1300,6 +1326,7 @@ void HomeView::update(int deltaTime)
 	GuiComponent::update(deltaTime);
 
 	mWallpaper->update(deltaTime);
+	mMarqueeMs += deltaTime;
 	mStatus->update(deltaTime);
 
 	// the clock of the corner is only there when Home has no clock of its own (or by the setting)
@@ -1338,7 +1365,7 @@ void HomeView::renderChips(const Transform4x4f& trans)
 
 		// rendering a text leaves the matrix of the text behind
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(section.x, y, section.w, chipHeight(), selected ? menuSelectionColor() : 0xFFFFFF14);
+		drawPanel(section.x, y, section.w, chipHeight(), selected ? menuSelectionColor() : 0xFFFFFF14, chipHeight() * 0.3f);
 		section.text->setColor(selected ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
 		section.text->render(trans);
 	}
@@ -1442,6 +1469,81 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 	Renderer::drawRect(cx - radius * 0.04f, cy - radius * 0.04f, radius * 0.08f, radius * 0.08f, color);
 }
 
+// What the tile of the running game or app shows: the picture covers it, cropped, with a light fade to
+// dark along the four inner edges; up on the left what it is, down on the left the name (it moves
+// when it does not fit)
+void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked)
+{
+	float cell = cellSize();
+	float inset = cell * 0.03f;
+	float edge = cell * 0.06f;
+	bool picture = view.game != nullptr && !isAppFile(view.game) && !view.initial && view.icon->hasImage();
+
+	if (picture)
+	{
+		Renderer::pushClipRect(Renderer::Rect((int)(x + inset), (int)(y + inset), (int)(w - 2 * inset), (int)(h - 2 * inset)));
+		view.icon->render(tileTrans);
+		Renderer::popClipRect();
+
+		float fade = std::min(w, h) * 0.14f;
+		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
+		const unsigned int dark = 0x000000A0, none = 0x00000000;
+
+		Renderer::setMatrix(tileTrans);
+		Renderer::drawRect(x0, y0, iw, fade, dark, none, true);
+		Renderer::drawRect(x0, y0 + ih - fade, iw, fade, none, dark, true);
+		Renderer::drawRect(x0, y0, fade, ih, dark, none);
+		Renderer::drawRect(x0 + iw - fade, y0, fade, ih, none, dark);
+	}
+	else if (view.initial)
+	{
+		Renderer::setMatrix(tileTrans);
+		Renderer::drawRect(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), 0xFFFFFF18);
+		view.initial->setColor(0xFFFFFFFF);
+		view.initial->render(tileTrans);
+	}
+	else
+		view.icon->render(tileTrans);
+
+	view.small->setColor(0xFFFFFFFF);
+	view.small->render(tileTrans);
+
+	// the name: still if it fits; if not, it waits, moves until its end is seen, waits and starts again
+	float availW = w - 2 * (inset + edge);
+	float textW = view.label->getSize().x() - 4;
+	float titleH = view.label->getSize().y();
+	float titleY = h - inset - edge * 0.6f - titleH;
+	float offset = 0;
+
+	if (textW > availW)
+	{
+		const float pause = 1500.0f;
+		float distance = textW - availW + edge;
+		float speed = std::max(30.0f, cell * 0.5f) / 1000.0f; // px per ms
+		float travel = distance / speed;
+		float t = std::fmod(mMarqueeMs, pause + travel + pause);
+		offset = t <= pause ? 0 : std::min(distance, (t - pause) * speed);
+	}
+
+	view.label->setPosition(inset + edge - offset, titleY);
+	view.label->setColor(0xFFFFFFFF);
+
+	Renderer::pushClipRect(Renderer::Rect((int)(x + inset + edge), (int)(y + titleY), (int)availW, (int)titleH));
+	view.label->render(tileTrans);
+	Renderer::popClipRect();
+
+	// the picture hides the fill that marks the selection: a frame does
+	if (marked)
+	{
+		float line = std::max(3.0f, cell * 0.03f);
+		Renderer::setMatrix(tileTrans);
+		Renderer::drawRect(inset, inset, w - 2 * inset, line, menuSelectionColor());
+		Renderer::drawRect(inset, h - inset - line, w - 2 * inset, line, menuSelectionColor());
+		Renderer::drawRect(inset, inset, line, h - 2 * inset, menuSelectionColor());
+		Renderer::drawRect(w - inset - line, inset, line, h - 2 * inset, menuSelectionColor());
+	}
+}
+
 void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h)
 {
 	auto theme = ThemeData::getMenuTheme();
@@ -1466,6 +1568,17 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	switch (tile.kind)
 	{
 	case HomeLayout::Kind::NowPlaying:
+		if (GameSession::isActive())
+		{
+			renderRunning(tileTrans, view, x, y, w, h, marked);
+			break;
+		}
+		// nothing running: as a shortcut
+		view.icon->render(tileTrans);
+		view.label->setColor(textColor);
+		view.label->render(tileTrans);
+		break;
+
 	case HomeLayout::Kind::Shortcut:
 		if (view.initial)
 		{
@@ -1568,7 +1681,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	float pad = dock.h * 0.12f;
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, 0x00000050);
+	drawPanel((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, menuPanelColor(), dock.h * 0.35f);
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -1577,7 +1690,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 		Renderer::setMatrix(trans);
 		if (selected || current)
-			Renderer::drawRect(dock.x + i * cell + pad * 0.5f, (float)dock.y, cell - pad, (float)dock.h, selected ? menuSelectionColor() : 0xFFFFFF28);
+			drawPanel(dock.x + i * cell + pad * 0.5f, (float)dock.y, cell - pad, (float)dock.h, selected ? menuSelectionColor() : 0xFFFFFF28, dock.h * 0.28f);
 
 		mDockIcon[i]->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
 		mDockIcon[i]->render(trans);

@@ -39,3 +39,32 @@ float mainTopInset()
 	// room for what themes draw along the top (title, clock, network)
 	return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f;
 }
+
+unsigned int menuPanelColor()
+{
+	unsigned int color = ThemeData::getMenuTheme()->Background.color;
+
+	// a menu with the plain white of a theme that has no color of its own is dark underneath
+	if ((color & 0xFFFFFF00) == 0xFFFFFF00)
+		color = 0x24242C00 | (color & 0xFF);
+
+	return color;
+}
+
+// a part of the height, but never sharper than what a panel of that height can have
+float panelRadius(float height)
+{
+	return std::max(4.0f, std::min(height * 0.3f, Renderer::getScreenHeight() * 0.022f));
+}
+
+void drawPanel(float x, float y, float w, float h, unsigned int color, float radius)
+{
+	if (radius < 0)
+		radius = panelRadius(h);
+
+	radius = std::min(radius, std::min(w, h) / 2);
+	if (radius < 1.0f)
+		Renderer::drawRect(x, y, w, h, color);
+	else
+		Renderer::drawRoundRect(x, y, w, h, radius, color);
+}

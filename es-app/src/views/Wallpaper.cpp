@@ -330,19 +330,34 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	unsigned int bottom = blendRgb(base, 0, 0.55f);
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0, 0, width, height, top, bottom);
+	Renderer::drawRect(0, 0, width, height, top, bottom, true);
 
-	// the grid of squares of the imago wallpaper: a little lighter than the page
-	float pitch = height / 8.0f;
-	float square = pitch * 0.8f;
-	float margin = (pitch - square) / 2;
-	unsigned int tint = (blendRgb(base, 255, 0.22f) & 0xFFFFFF00) | 0x40;
+	// the squares of the imago wallpaper, as it has them: columns 88 apart (on a screen of 1280x720; the
+	// pitch grows with the height), the squares of the middle ones the biggest and those towards the
+	// sides smaller, each centered on its place, the same at both sides of the middle. The columns and rows
+	// are as many as fill the screen, so it is the same on any size.
+	static const float SIZES[] = { 72, 68, 66, 62, 58, 54, 50 }; // by the distance to the middle
+	float scale = height / 720.0f;
+	float pitch = 88.0f * scale;
+	int columns = std::max(1, (int)(width / pitch));
+	int rows = std::max(1, (int)(height / pitch));
 
-	for (float y = margin; y < height; y += pitch)
-		for (float x = margin; x < width; x += pitch)
-			Renderer::drawRect(x, y, square, square, tint);
+	// the rows are centered on the screen, the columns too
+	float offsetX = (width - columns * pitch) / 2;
+	float offsetY = (height - rows * pitch) / 2;
 
-	// and its darker fade, at the right
-	unsigned int dark = blendRgb(base, 0, 0.8f) & 0xFFFFFF00;
-	Renderer::drawRect(width * 0.55f, 0, width * 0.45f, height, dark, dark | 0xA0, true);
+	// lighter than the page, and see-through like the original
+	unsigned int tint = (blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80;
+
+	for (int row = 0; row < rows; row++)
+		for (int column = 0; column < columns; column++)
+		{
+			float distance = std::fabs(column + 0.5f - columns / 2.0f);
+			int index = std::min(6, (int)distance);
+			float side = SIZES[index] * scale;
+
+			float cx = offsetX + (column + 0.5f) * pitch;
+			float cy = offsetY + (row + 0.5f) * pitch;
+			Renderer::drawRect(cx - side / 2, cy - side / 2, side, side, tint);
+		}
 }

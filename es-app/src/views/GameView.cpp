@@ -595,70 +595,57 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	float bottom = resumeRect().y + resumeRect().h + H * 0.02f;
 
 	// the color the menus have behind their text, so the text is as readable as in them
-	unsigned int panel = withAlpha(theme->Background.color, 0xB8);
+	unsigned int panel = menuPanelColor();
+	float radius = H * 0.02f;
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(margin, top, leftW, bottom - top, panel);
+	drawPanel(margin, top, leftW, bottom - top, panel, radius);
 
 	if (!mFacts.empty())
 	{
 		float last = mFacts.back().value->getPosition().y() + mFacts.back().value->getSize().y();
-		Renderer::drawRect(rightX, top, rightW, last - top + W * 0.015f, panel);
+		drawPanel(rightX, top, rightW, last - top + W * 0.015f, panel, radius);
 	}
+}
+
+// A rounded button; when it has the focus, with a frame of the color of its text
+static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, unsigned int frame, float line)
+{
+	float radius = r.h * 0.22f;
+	if (focus)
+	{
+		float o = line * 1.5f;
+		drawPanel(r.x - o, r.y - o, r.w + 2 * o, r.h + 2 * o, frame, radius + o);
+	}
+	drawPanel((float)r.x, (float)r.y, (float)r.w, (float)r.h, fill, radius);
 }
 
 void GameView::renderActions(const Transform4x4f& trans)
 {
 	Renderer::Rect resume = resumeRect();
 	Renderer::Rect close = closeRect();
+	Renderer::Rect edit = editRect();
 	bool resumeFocus = mFocus == Focus::Actions && mAction == 0;
 	bool closeFocus = mFocus == Focus::Actions && mAction == 1;
+	bool editFocus = mFocus == Focus::Actions && mAction == 2;
 	float line = std::max(2.0f, mSize.y() * 0.004f);
 
 	// the one that matters most: filled with the color of the selection
 	Renderer::setMatrix(trans);
-	Renderer::drawRect((float)resume.x, (float)resume.y, (float)resume.w, (float)resume.h, menuSelectionColor());
-	if (resumeFocus)
-	{
-		unsigned int outline = menuSelectionTextColor();
-		float o = line * 1.5f;
-		Renderer::drawRect(resume.x - o, resume.y - o, resume.w + 2 * o, o, outline);
-		Renderer::drawRect(resume.x - o, (float)resume.y + resume.h, resume.w + 2 * o, o, outline);
-		Renderer::drawRect(resume.x - o, (float)resume.y, o, (float)resume.h, outline);
-		Renderer::drawRect((float)resume.x + resume.w, (float)resume.y, o, (float)resume.h, outline);
-	}
+	drawButton(resume, menuSelectionColor(), resumeFocus, menuSelectionTextColor(), line);
 
 	mResumeText->setColor(menuSelectionTextColor());
 	mResumeText->render(trans);
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect((float)close.x, (float)close.y, (float)close.w, (float)close.h, closeFocus ? CLOSE_RED_FOCUSED : CLOSE_RED);
-	if (closeFocus)
-	{
-		float o = line * 1.5f;
-		Renderer::drawRect(close.x - o, close.y - o, close.w + 2 * o, o, 0xFFFFFFFF);
-		Renderer::drawRect(close.x - o, (float)close.y + close.h, close.w + 2 * o, o, 0xFFFFFFFF);
-		Renderer::drawRect(close.x - o, (float)close.y, o, (float)close.h, 0xFFFFFFFF);
-		Renderer::drawRect((float)close.x + close.w, (float)close.y, o, (float)close.h, 0xFFFFFFFF);
-	}
+	drawButton(close, closeFocus ? CLOSE_RED_FOCUSED : CLOSE_RED, closeFocus, 0xFFFFFFFF, line);
 
 	mCloseText->setColor(0xFFFFFFFF);
 	mCloseText->render(trans);
 
-	// edit the metadata: like the close one but with the color of the selection
-	Renderer::Rect edit = editRect();
-	bool editFocus = mFocus == Focus::Actions && mAction == 2;
+	// edit the metadata: with the color of the selection
 	Renderer::setMatrix(trans);
-	Renderer::drawRect((float)edit.x, (float)edit.y, (float)edit.w, (float)edit.h, withAlpha(menuSelectionColor(), editFocus ? 0xFF : 0xA0));
-	if (editFocus)
-	{
-		float o = line * 1.5f;
-		unsigned int outline = menuSelectionTextColor();
-		Renderer::drawRect(edit.x - o, edit.y - o, edit.w + 2 * o, o, outline);
-		Renderer::drawRect(edit.x - o, (float)edit.y + edit.h, edit.w + 2 * o, o, outline);
-		Renderer::drawRect(edit.x - o, (float)edit.y, o, (float)edit.h, outline);
-		Renderer::drawRect((float)edit.x + edit.w, (float)edit.y, o, (float)edit.h, outline);
-	}
+	drawButton(edit, withAlpha(menuSelectionColor(), editFocus ? 0xFF : 0xA0), editFocus, menuSelectionTextColor(), line);
 
 	mEditText->setColor(menuSelectionTextColor());
 	mEditText->render(trans);
@@ -750,7 +737,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 	else
 	{
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), mColorLight, mColorDark);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), mColorLight, mColorDark, true);
 	}
 
 	renderPanels(trans);

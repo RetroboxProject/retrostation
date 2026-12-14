@@ -23,6 +23,13 @@ enum MainTab
 unsigned int menuSelectionColor();
 unsigned int menuSelectionTextColor();
 
+// What panels (the dock, the indicators, those of the game) are drawn with: the color of the background
+// of the menus, with its own transparency (which a theme can change), and corners rounded by the size
+// of the screen
+unsigned int menuPanelColor();
+float panelRadius(float height);
+void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
+
 // The room kept free along the top of Home and Game, where themes draw their header
 float mainTopInset();
 

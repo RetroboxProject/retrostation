@@ -91,6 +91,7 @@ private:
 	void refreshRunning();
 	void relayoutDock();
 	void renderDock(const Transform4x4f& trans);
+	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, bool marked);
 
 	// loading
 	void reload();
@@ -172,6 +173,7 @@ private:
 	int mLastDrawer;
 
 	float mScroll;
+	float mMarqueeMs = 0;
 	float mClockElapsed;
 	time_t mNow;
 

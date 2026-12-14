@@ -1,4 +1,5 @@
 #include "views/StatusCluster.h"
+#include "views/MainTabs.h"
 
 #include "Settings.h"
 #include "ThemeData.h"
@@ -122,13 +123,12 @@ void StatusCluster::render(const Transform4x4f& parentTrans)
 	if (mPillW <= 0)
 		return;
 
-	auto theme = ThemeData::getMenuTheme();
-	float y = Renderer::getScreenHeight() * 0.02f;
+	float y = Renderer::getScreenHeight() * 0.008f;
 
 	Transform4x4f t = trans;
 	t.translate(Vector3f(0, y, 0));
 	Renderer::setMatrix(t);
-	Renderer::drawRect(mPillX, 0, mPillW, mHeight, (theme->Background.color & 0xFFFFFF00) | 0xB0);
+	drawPanel(mPillX, 0, mPillW, mHeight, menuPanelColor(), mHeight * 0.4f);
 
 	if (mBatteryIcon->isVisible()) mBatteryIcon->render(t);
 	if (mBatteryText->isVisible()) mBatteryText->render(t);
