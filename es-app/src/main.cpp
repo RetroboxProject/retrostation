@@ -579,6 +579,37 @@ static bool isHotkeyShortcut(const SDL_Event& event)
 
 // #include "utils/MathExpr.h"
 
+#if defined(__linux__)
+#include <dlfcn.h>
+
+// When the X server goes away (the session ends, the server dies), Xlib calls exit() from inside a
+// call of the renderer, so the static objects are destroyed under it (the textures of the renderer
+// among them) and the process ends with "double free or corruption". There is nothing left to
+// save at that point: the process leaves at once.
+static int xConnectionLost(void*)
+{
+	static const char message[] = "The connection to the X server was lost; exiting.\n";
+	if (write(STDERR_FILENO, message, sizeof(message) - 1) < 0)
+	{
+		// nothing to do
+	}
+	_exit(1);
+	return 0;
+}
+
+static void installXIOErrorHandler()
+{
+	typedef int (*IOErrorHandler)(void*);
+	typedef IOErrorHandler (*SetIOErrorHandler)(IOErrorHandler);
+
+	SetIOErrorHandler setter = (SetIOErrorHandler)dlsym(RTLD_DEFAULT, "XSetIOErrorHandler");
+	if (setter != nullptr)
+		setter(xConnectionLost);
+}
+#else
+static void installXIOErrorHandler() { }
+#endif
+
 int main(int argc, char* argv[])
 {
 	// Utils::MathExpr::performUnitTests();
@@ -706,6 +737,8 @@ int main(int argc, char* argv[])
 		LOG(LogError) << "Window failed to initialize!";
 		return 1;
 	}
+
+	installXIOErrorHandler();
 
 	Renderer::setWindowResizable(false);
 

@@ -48,6 +48,7 @@ namespace HomeLayout
 		case Kind::Shortcut: return "shortcut";
 		case Kind::AnalogClock: return "analog";
 		case Kind::Date: return "date";
+		case Kind::NowPlaying: return "playing";
 		default: return "digital";
 		}
 	}
@@ -58,6 +59,7 @@ namespace HomeLayout
 		else if (name == "digital") kind = Kind::DigitalClock;
 		else if (name == "analog") kind = Kind::AnalogClock;
 		else if (name == "date") kind = Kind::Date;
+		else if (name == "playing") kind = Kind::NowPlaying;
 		else return false;
 
 		return true;
@@ -83,10 +85,11 @@ namespace HomeLayout
 
 	std::vector<Tile> defaults()
 	{
-		std::vector<Tile> tiles(3);
+		std::vector<Tile> tiles(4);
 		tiles[0].kind = Kind::DigitalClock; tiles[0].w = 3; tiles[0].h = 1;
 		tiles[1].kind = Kind::AnalogClock;  tiles[1].w = 2; tiles[1].h = 2;
 		tiles[2].kind = Kind::Date;         tiles[2].w = 1; tiles[2].h = 1;
+		tiles[3].kind = Kind::NowPlaying;   tiles[3].w = 2; tiles[3].h = 1;
 		return tiles;
 	}
 
@@ -107,6 +110,44 @@ namespace HomeLayout
 	{
 		tile.w = std::min(std::max(tile.w, 1), MAX_SIZE);
 		tile.h = std::min(std::max(tile.h, 1), std::min(MAX_SIZE, ROWS));
+	}
+
+	bool validShape(const Tile& tile)
+	{
+		return tile.w <= 2 * tile.h && tile.h <= 2 * tile.w;
+	}
+
+	void ensureNowPlaying(std::vector<Tile>& tiles)
+	{
+		bool found = false;
+		for (size_t i = 0; i < tiles.size(); i++)
+		{
+			if (tiles[i].kind != Kind::NowPlaying)
+				continue;
+
+			// only one, in a shape it can have
+			if (found)
+			{
+				tiles.erase(tiles.begin() + i--);
+				continue;
+			}
+
+			found = true;
+			if (!validShape(tiles[i]))
+			{
+				tiles[i].w = 2;
+				tiles[i].h = 1;
+			}
+		}
+
+		if (!found)
+		{
+			Tile tile;
+			tile.kind = Kind::NowPlaying;
+			tile.w = 2;
+			tile.h = 1;
+			tiles.push_back(tile);
+		}
 	}
 
 	std::vector<Tile> parse(const std::string& text)

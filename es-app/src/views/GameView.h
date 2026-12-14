@@ -4,6 +4,7 @@
 
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
+#include "views/StatusCluster.h"
 #include "components/TextComponent.h"
 
 #include <memory>
@@ -61,11 +62,14 @@ private:
 	Renderer::Rect galleryRect() const;
 	Renderer::Rect resumeRect() const;
 	Renderer::Rect closeRect() const;
+	Renderer::Rect editRect() const;
 	float thumbWidth() const;
 	int thumbAt(int x, int y) const;
 
 	void resume();
 	void askClose();
+	void editMetadata();
+	void buildBackground();
 	void openThumb(int index);
 
 	void renderPanels(const Transform4x4f& trans);
@@ -74,7 +78,12 @@ private:
 
 	FileData* mGame;
 	std::string mGameName;
-	std::shared_ptr<ISimpleGameListView> mBackdrop;
+	// the background: the main image blurred, or a color when it has none
+	std::unique_ptr<ImageComponent> mBlur;
+	unsigned int mColorLight;
+	unsigned int mColorDark;
+	std::unique_ptr<StatusCluster> mStatus;
+	std::unique_ptr<TextComponent> mEditText;
 
 	std::unique_ptr<ImageComponent> mLogo;
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none
@@ -87,7 +96,7 @@ private:
 	std::vector<Thumb> mThumbs;
 
 	Focus mFocus;
-	int mAction; // 0 resume, 1 close
+	int mAction; // 0 resume, 1 close, 2 edit
 	int mThumb;
 	float mScroll;
 	float mClockElapsed;

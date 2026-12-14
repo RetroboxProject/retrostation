@@ -197,6 +197,12 @@ void Settings::setDefaults()
 	mBoolMap["MainTabs"] = true;
 	mBoolMap["HomeAppsList"] = false;
 	mStringMap["HomeTiles"] = "";
+	mBoolMap["HomeClockWithWidgets"] = false;
+	mStringMap["WallpaperMode"] = "default";
+	mStringMap["WallpaperFixed"] = "";
+	mStringMap["WallpaperFade"] = "1000";
+	mStringMap["WallpaperInterval"] = "60";
+	mBoolMap["WallpaperKenBurns"] = false;
 	mBoolMap["MoveCarousel"] = true;
 	mBoolMap["SaveGamelistsOnExit"] = true;
 	mStringMap["ShowBattery"] = "text";

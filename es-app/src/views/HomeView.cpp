@@ -6,6 +6,8 @@
 #include "views/SystemView.h"
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
+#include "guis/GuiFileBrowser.h"
+#include "Paths.h"
 #include "views/UIModeController.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
@@ -47,7 +49,7 @@ static std::string categoryLabel(bool dashboard, int category)
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")),
-	mTileSelected(0), mEdit(false), mRunning(nullptr), mHadGame(false), mDockFocus(false), mCardFocus(false), mDock(0), mLastDrawer(1), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
+	mTileSelected(0), mEdit(false), mRunning(nullptr), mDockFocus(false), mDock(0), mLastDrawer(1), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
 	mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
@@ -61,10 +63,8 @@ HomeView::HomeView(Window* window)
 	for (int i = 0; i < DOCK_COUNT; i++)
 		mDockIcon[i] = std::unique_ptr<TextComponent>(new TextComponent(window));
 
-	mCardLabel = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mCardName = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mCardHint = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mCardImage = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
+	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -104,30 +104,6 @@ Renderer::Rect HomeView::dockRect() const
 	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.92f - h), (int)w, (int)h);
 }
 
-bool HomeView::hasCard() const
-{
-	return GameSession::isActive();
-}
-
-float HomeView::cardWidth() const
-{
-	return hasCard() ? cellSize() * 1.7f : 0.0f;
-}
-
-Renderer::Rect HomeView::cardRect() const
-{
-	Renderer::Rect view = viewport();
-	return Renderer::Rect(view.x, view.y, (int)(cardWidth() - cellSize() * 0.06f), view.h);
-}
-
-// Where the tiles of the dashboard are: the card is fixed at the left, they scroll beside it
-Renderer::Rect HomeView::tilesArea() const
-{
-	Renderer::Rect view = viewport();
-	int card = (int)cardWidth();
-	return Renderer::Rect(view.x + card, view.y, std::max(1, view.w - card), view.h);
-}
-
 int HomeView::dockAt(int x, int y) const
 {
 	Renderer::Rect dock = dockRect();
@@ -135,15 +111,6 @@ int HomeView::dockAt(int x, int y) const
 		return -1;
 
 	return std::min(DOCK_COUNT - 1, (x - dock.x) * DOCK_COUNT / dock.w);
-}
-
-bool HomeView::cardAt(int x, int y) const
-{
-	if (!hasCard() || !inDashboard())
-		return false;
-
-	Renderer::Rect card = cardRect();
-	return x >= card.x && x < card.x + card.w && y >= card.y && y < card.y + card.h;
 }
 
 float HomeView::cellSize() const
@@ -182,7 +149,7 @@ float HomeView::contentExtent() const
 
 void HomeView::clampScroll()
 {
-	float visible = inDashboard() ? (float)tilesArea().w : (float)viewport().h;
+	float visible = inDashboard() ? (float)viewport().w : (float)viewport().h;
 	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, contentExtent() - visible));
 }
 
@@ -208,6 +175,7 @@ void HomeView::reloadTiles()
 
 	// nothing saved: the default layout; a layout emptied on purpose is saved as "-"
 	mTiles = saved.empty() ? HomeLayout::defaults() : HomeLayout::parse(saved);
+	HomeLayout::ensureNowPlaying(mTiles);
 	mCells = HomeLayout::place(mTiles);
 	mTileSelected = std::min(std::max(mTileSelected, 0), std::max(0, (int)mTiles.size() - 1));
 }
@@ -325,7 +293,6 @@ void HomeView::selectSection(int index)
 	mScroll = 0;
 	mSelected = 0;
 	mDockFocus = false;
-	mCardFocus = false;
 
 	if (!mSections[index].dashboard)
 		mLastDrawer = index;
@@ -384,7 +351,6 @@ void HomeView::relayout()
 
 	relayoutDrawer();
 	relayoutTiles();
-	relayoutCard();
 	relayoutDock();
 	refreshClock();
 
@@ -410,42 +376,14 @@ void HomeView::relayoutDock()
 	}
 }
 
-// The card is laid out from its own corner: a label, the cover, the name and what pressing does
-void HomeView::relayoutCard()
+// An app, not a game: it is in one of the systems of the apps
+static bool isAppFile(FileData* file)
 {
-	auto theme = ThemeData::getMenuTheme();
-	Renderer::Rect card = cardRect();
-	float pad = card.w * 0.07f;
-	float labelH = card.h * 0.1f;
-	float hintH = card.h * 0.12f;
-	float nameH = card.h * 0.2f;
-	float side = std::max(8.0f, std::min(card.w - 2 * pad, card.h - labelH - hintH - nameH - 2 * pad));
+	for (const std::string& name : HomeView::appSystems())
+		if (file->getSystemName() == name)
+			return true;
 
-	mCardLabel->setFont(theme->TextSmall.font);
-	mCardLabel->setText(_("NOW PLAYING"));
-	mCardLabel->setHorizontalAlignment(ALIGN_CENTER);
-	mCardLabel->setVerticalAlignment(ALIGN_CENTER);
-	mCardLabel->setPosition(pad, pad * 0.5f);
-	mCardLabel->setSize(card.w - 2 * pad, labelH);
-
-	mCardImage->setOrigin(0.5f, 0.0f);
-	mCardImage->setPosition(card.w / 2, pad * 0.5f + labelH);
-	mCardImage->setMaxSize(side, side);
-
-	mCardName->setFont(theme->Text.font);
-	mCardName->setHorizontalAlignment(ALIGN_CENTER);
-	mCardName->setVerticalAlignment(ALIGN_CENTER);
-	mCardName->setPosition(pad, pad * 0.5f + labelH + side);
-	mCardName->setSize(card.w - 2 * pad, nameH);
-
-	mCardHint->setFont(theme->TextSmall.font);
-	mCardHint->setText(_("OPEN"));
-	mCardHint->setHorizontalAlignment(ALIGN_CENTER);
-	mCardHint->setVerticalAlignment(ALIGN_CENTER);
-	mCardHint->setPosition(pad, card.h - hintH - pad * 0.5f);
-	mCardHint->setSize(card.w - 2 * pad, hintH);
-
-	refreshRunning();
+	return false;
 }
 
 static std::string iconOf(FileData* game)
@@ -581,6 +519,58 @@ void HomeView::relayoutTiles()
 			break;
 		}
 
+		case HomeLayout::Kind::NowPlaying:
+		{
+			// an app, a game or nothing: the picture, or the initials of an app, and the name
+			FileData* running = GameSession::isActive() ? GameSession::runningGame() : nullptr;
+			bool app = running != nullptr && isAppFile(running);
+
+			view.game = running;
+			view.name = GameSession::isActive() ? GameSession::runningGameName() : _("NOTHING RUNNING");
+
+			float labelH = std::min(cell * 0.3f, h * 0.28f);
+			float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
+
+			std::string image;
+			if (!GameSession::isActive())
+				image = ":/nowplaying.svg";
+			else if (running != nullptr)
+				image = app ? iconOf(running) : (!running->getImagePath().empty() ? running->getImagePath() : iconOf(running));
+
+			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+			if (!image.empty())
+				view.icon->setImage(image);
+			view.icon->setOrigin(0.5f, 0.5f);
+
+			if (GameSession::isActive() && !app && !image.empty())
+			{
+				// the picture of a game takes the whole tile, with the name over it
+				view.icon->setMaxSize(w - 2 * pad, h - labelH - 2 * pad);
+				view.icon->setPosition(w / 2, pad + (h - labelH - 2 * pad) / 2);
+			}
+			else
+			{
+				view.icon->setMaxSize(side * (GameSession::isActive() ? 1.0f : 0.7f), side * (GameSession::isActive() ? 1.0f : 0.7f));
+				view.icon->setPosition(w / 2, pad + side / 2);
+			}
+
+			view.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
+			view.label->setFont(theme->TextSmall.font);
+			view.label->setText(view.name);
+			view.label->setHorizontalAlignment(ALIGN_CENTER);
+			view.label->setVerticalAlignment(ALIGN_CENTER);
+			view.label->setPosition(pad, h - labelH);
+			view.label->setSize(w - 2 * pad, labelH);
+
+			if (image.empty())
+			{
+				view.initial = text(side * 0.5f, (w - side) / 2, pad, side, side, ALIGN_CENTER);
+				view.initial->setFont(Font::get((int)std::max(8.0f, side * 0.5f), theme->Title.font->getPath()));
+				view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
+			}
+			break;
+		}
+
 		case HomeLayout::Kind::DigitalClock:
 			view.big = text(std::min(h * 0.4f, w * 0.2f), 0, h * 0.1f, w, h * 0.5f, ALIGN_CENTER);
 			view.small = text(std::min(h * 0.14f, w * 0.07f), 0, h * 0.6f, w, h * 0.3f, ALIGN_CENTER);
@@ -631,26 +621,24 @@ void HomeView::refreshClock()
 	}
 }
 
-// What the card shows: the game that is open, and its cover
+// What the now playing tile shows follows what is running: it is built again when that changes
 void HomeView::refreshRunning()
 {
 	mRunning = GameSession::runningGame();
-	mCardName->setText(GameSession::runningGameName());
 
-	std::string image = mRunning ? iconOf(mRunning) : "";
-	mCardImage->setImage(image);
+	std::string key = GameSession::isActive() ? ("1|" + GameSession::runningGameName() + "|" + (mRunning ? mRunning->getPath() : "")) : "0";
+	if (key == mRunningKey)
+		return;
 
-	Renderer::Rect card = cardRect();
-	float pad = card.w * 0.07f;
-	float side = std::max(8.0f, std::min(card.w - 2 * pad, card.h * 0.55f));
-	mCardImage->setMaxSize(side, side);
+	mRunningKey = key;
+	relayoutTiles();
+	refreshClock();
 }
 
 void HomeView::onShow()
 {
 	GuiComponent::onShow();
 	mDockFocus = false;
-	mCardFocus = false;
 	reload();
 }
 
@@ -658,7 +646,6 @@ void HomeView::onShow()
 void HomeView::openApps()
 {
 	mDockFocus = false;
-	mCardFocus = false;
 	mEdit = false;
 	selectSection(std::min(std::max(mLastDrawer, 1), std::max(1, (int)mSections.size() - 1)));
 }
@@ -710,8 +697,8 @@ void HomeView::ensureVisible()
 
 		if (left < mScroll)
 			mScroll = left;
-		else if (right > mScroll + tilesArea().w)
-			mScroll = right - tilesArea().w;
+		else if (right > mScroll + viewport().w)
+			mScroll = right - viewport().w;
 	}
 	else
 	{
@@ -746,29 +733,10 @@ void HomeView::move(int dx, int dy)
 
 	if (inDashboard())
 	{
-		if (mCardFocus)
-		{
-			if (dy > 0 && dockAllowed)
-			{
-				mCardFocus = false;
-				mDockFocus = true;
-			}
-			else if (dx > 0 && !mCells.empty())
-				mCardFocus = false;
-			return;
-		}
-
 		if (mCells.empty())
 		{
 			if (dy > 0 && dockAllowed)
 				mDockFocus = true;
-			return;
-		}
-
-		// the card is at the left of the tiles that are in the first column
-		if (dx < 0 && hasCard() && !mEdit && mCells[mTileSelected].col == 0)
-		{
-			mCardFocus = true;
 			return;
 		}
 
@@ -843,6 +811,15 @@ void HomeView::activate(int index)
 			openTileMenu();
 		else if (mTiles[index].kind == HomeLayout::Kind::Shortcut)
 			launchGame(mTileViews[index].game);
+		else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
+		{
+			// a game: its view; an app: back to the app
+			FileData* running = GameSession::runningGame();
+			if (running != nullptr && isAppFile(running))
+				GameSession::resume();
+			else
+				ViewController::get()->goToTab(TAB_GAME);
+		}
 
 		return;
 	}
@@ -873,6 +850,13 @@ void HomeView::removeSelectedTile()
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
+	// it can be moved and resized, but there is always one
+	if (mTiles[mTileSelected].kind == HomeLayout::Kind::NowPlaying)
+	{
+		mWindow->displayNotificationMessage(_("THIS TILE CANNOT BE REMOVED"));
+		return;
+	}
+
 	mTiles.erase(mTiles.begin() + mTileSelected);
 	mCells = HomeLayout::place(mTiles);
 	mTileSelected = std::min(mTileSelected, std::max(0, (int)mTiles.size() - 1));
@@ -888,6 +872,7 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 		return;
 
 	HomeLayout::Tile& tile = mTiles[mTileSelected];
+	HomeLayout::Tile before = tile;
 	tile.w += dw;
 	tile.h += dh;
 
@@ -896,6 +881,14 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 		tile.h = 1;
 
 	HomeLayout::clampSize(tile);
+
+	// the now playing tile keeps a shape between 1:2 and 2:1
+	if (tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
+	{
+		tile = before;
+		return;
+	}
+
 	mCells = HomeLayout::place(mTiles);
 	saveTiles();
 	relayoutTiles();
@@ -973,6 +966,8 @@ void HomeView::openMenu()
 			self->openShortcutPicker();
 		});
 
+		s->addSwitch(_("CLOCK IN THE CORNER WITH CLOCK WIDGETS"), "HomeClockWithWidgets", true);
+
 		s->addEntry(_("RESET TILES"), false, [this, s]
 		{
 			HomeView* self = this;
@@ -1009,6 +1004,92 @@ void HomeView::openMenu()
 			self->relayout();
 		});
 	}
+
+	// the wallpaper is the same in the dashboard and in the apps
+	s->addEntry(_("WALLPAPERS"), true, [this, s]
+	{
+		HomeView* self = this;
+		s->close();
+		self->openWallpaperMenu();
+	});
+
+	mWindow->pushGui(s);
+}
+
+// The settings of the background: which one, or how they cycle
+void HomeView::openWallpaperMenu()
+{
+	auto s = new GuiSettings(mWindow, _("WALLPAPERS"));
+
+	s->addOptionList(_("BACKGROUND"), {
+		{ _("DEFAULT"), "default" },
+		{ _("A FIXED WALLPAPER"), "fixed" },
+		{ _("CYCLE AT RANDOM"), "random" },
+		{ _("CYCLE IN ORDER"), "alphabetical" } }, "WallpaperMode", true);
+
+	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this, s]
+	{
+		HomeView* self = this;
+		s->close();
+		self->openWallpaperPicker();
+	});
+
+	std::vector<std::pair<std::string, std::string>> fades;
+	for (int ms : WallpaperView::fadeSteps())
+		fades.push_back(std::make_pair(WallpaperView::fadeLabel(ms), std::to_string(ms)));
+	s->addOptionList(_("FADE BETWEEN WALLPAPERS"), fades, "WallpaperFade", true);
+
+	std::vector<std::pair<std::string, std::string>> times;
+	for (int seconds : WallpaperView::intervalSteps())
+		times.push_back(std::make_pair(WallpaperView::intervalLabel(seconds), std::to_string(seconds)));
+	s->addOptionList(_("TIME EACH WALLPAPER STAYS"), times, "WallpaperInterval", true);
+
+	s->addSwitch(_("KEN BURNS EFFECT (WHEN CYCLING)"), "WallpaperKenBurns", true);
+
+	WallpaperView* wallpaper = mWallpaper.get();
+	s->onFinalize([wallpaper] { wallpaper->reload(); });
+
+	mWindow->pushGui(s);
+}
+
+// The wallpapers of the folders; any other image can be chosen too. What is kept is the absolute path.
+void HomeView::openWallpaperPicker()
+{
+	auto s = new GuiSettings(mWindow, _("CHOOSE THE WALLPAPER"));
+	Window* window = mWindow;
+	WallpaperView* wallpaper = mWallpaper.get();
+
+	auto choose = [wallpaper](const std::string& path)
+	{
+		Settings::getInstance()->setString("WallpaperFixed", path);
+		if (WallpaperView::mode() == WallpaperView::Mode::Default)
+			Settings::getInstance()->setString("WallpaperMode", "fixed");
+		Settings::getInstance()->saveFile();
+		wallpaper->reload();
+	};
+
+	for (const std::string& file : WallpaperView::files())
+	{
+		std::string path = file;
+		s->addEntry(Utils::FileSystem::getStem(file), false, [s, choose, path]
+		{
+			auto done = choose;
+			std::string chosen = path;
+			s->close();
+			done(chosen);
+		}, "", false, Settings::getInstance()->getString("WallpaperFixed") == file);
+	}
+
+	s->addEntry(_("ANOTHER IMAGE..."), true, [window, choose]
+	{
+		std::string current = Settings::getInstance()->getString("WallpaperFixed");
+		std::string start = Utils::FileSystem::exists(current) ? Utils::FileSystem::getParent(current) : Paths::getHomePath();
+		window->pushGui(new GuiFileBrowser(window, start, current, GuiFileBrowser::IMAGES, [choose](const std::string& path)
+		{
+			if (!path.empty())
+				choose(path);
+		}, _("CHOOSE THE WALLPAPER")));
+	});
 
 	mWindow->pushGui(s);
 }
@@ -1088,7 +1169,8 @@ void HomeView::openTileMenu()
 	add(_("SHORTER"), [this] { resizeSelectedTile(0, -1); });
 	add(_("MOVE EARLIER"), [this] { moveSelectedTile(-1); });
 	add(_("MOVE LATER"), [this] { moveSelectedTile(1); });
-	add(_("REMOVE"), [this] { removeSelectedTile(); });
+	if (mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying)
+		add(_("REMOVE"), [this] { removeSelectedTile(); });
 
 	mWindow->pushGui(s);
 }
@@ -1110,14 +1192,12 @@ bool HomeView::input(InputConfig* config, Input input)
 	{
 		if (mDockFocus)
 			activateDock(mDock);
-		else if (mCardFocus && !mEdit)
-			ViewController::get()->goToTab(TAB_GAME);
 		else
 			activate(inDashboard() ? mTileSelected : mSelected);
 		return true;
 	}
 
-	if (mDockFocus || (mCardFocus && !mEdit))
+	if (mDockFocus)
 	{
 		if (config->isMappedTo(BUTTON_BACK, input) && mDockFocus)
 		{
@@ -1196,12 +1276,13 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE MENU")));
 		prompts.push_back(HelpPrompt("lr", _("WIDTH")));
 		prompts.push_back(HelpPrompt("y", _("HEIGHT")));
-		prompts.push_back(HelpPrompt("x", _("REMOVE")));
+		if (mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying)
+			prompts.push_back(HelpPrompt("x", _("REMOVE")));
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("DONE")));
 	}
 	else
 	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : (mCardFocus ? _("OPEN GAME") : _("LAUNCH"))));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : _("LAUNCH")));
 		if (!inDashboard())
 		{
 			prompts.push_back(HelpPrompt("lr", _("SECTION")));
@@ -1218,6 +1299,17 @@ void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
+	mWallpaper->update(deltaTime);
+	mStatus->update(deltaTime);
+
+	// the clock of the corner is only there when Home has no clock of its own (or by the setting)
+	bool clockWidget = false;
+	for (const HomeLayout::Tile& tile : mTiles)
+		if (tile.kind == HomeLayout::Kind::DigitalClock || tile.kind == HomeLayout::Kind::AnalogClock)
+			clockWidget = true;
+
+	mStatus->setClockVisible(!clockWidget || Settings::getInstance()->getBool("HomeClockWithWidgets") || !inDashboard());
+
 	mClockElapsed += deltaTime;
 	if (mClockElapsed >= 1000)
 	{
@@ -1226,14 +1318,6 @@ void HomeView::update(int deltaTime)
 		refreshRunning();
 	}
 
-	// a game that starts or ends changes the room the dashboard has
-	if (hasCard() != mHadGame)
-	{
-		mHadGame = hasCard();
-		if (!mHadGame)
-			mCardFocus = false;
-		relayout();
-	}
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1370,13 +1454,18 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	tileTrans.translate(Vector3f(x, y, 0));
 	Renderer::setMatrix(tileTrans);
 
-	bool marked = selected && !mDockFocus && !mCardFocus;
-	Renderer::drawRect(inset, inset, w - 2 * inset, h - 2 * inset, marked ? menuSelectionColor() : 0xFFFFFF14);
+	bool marked = selected && !mDockFocus;
+	bool idle = tile.kind == HomeLayout::Kind::NowPlaying && !GameSession::isActive();
 
-	unsigned int textColor = marked ? menuSelectionTextColor() : theme->Text.color;
+	// with nothing running, the tile has a color of its own
+	unsigned int fill = marked ? menuSelectionColor() : (idle ? 0x35506BFF : 0xFFFFFF14);
+	Renderer::drawRect(inset, inset, w - 2 * inset, h - 2 * inset, fill);
+
+	unsigned int textColor = marked ? menuSelectionTextColor() : (idle ? 0xFFFFFFFF : theme->Text.color);
 
 	switch (tile.kind)
 	{
+	case HomeLayout::Kind::NowPlaying:
 	case HomeLayout::Kind::Shortcut:
 		if (view.initial)
 		{
@@ -1421,7 +1510,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 
 void HomeView::renderDashboard(const Transform4x4f& trans)
 {
-	Renderer::Rect view = tilesArea();
+	Renderer::Rect view = viewport();
 	float cell = cellSize();
 
 	Renderer::pushClipRect(Renderer::Rect(view.x, view.y, view.w, view.h));
@@ -1454,18 +1543,13 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 
-	// the same background as the systems' view, so the screens look like parts of one thing
-	auto systems = ViewController::get()->getSystemListView();
-	if (systems != nullptr)
-		systems->renderBackground(parentTrans);
+	// the wallpaper chosen for Home (by default, a composition of the colors of the menu)
+	mWallpaper->render(trans);
 
 	renderChips(trans);
 
 	if (inDashboard())
-	{
 		renderDashboard(trans);
-		renderCard(trans);
-	}
 	else
 	{
 		mEmpty->setText(_("NO APPS"));
@@ -1473,41 +1557,7 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	}
 
 	renderDock(trans);
-}
-
-// The game that is open, always at the left of the dashboard
-void HomeView::renderCard(const Transform4x4f& trans)
-{
-	if (!hasCard())
-		return;
-
-	auto theme = ThemeData::getMenuTheme();
-	Renderer::Rect card = cardRect();
-	bool selected = mCardFocus && !mDockFocus;
-
-	Transform4x4f cardTrans = trans;
-	cardTrans.translate(Vector3f((float)card.x, (float)card.y, 0));
-	Renderer::setMatrix(cardTrans);
-	Renderer::drawRect(0, 0, (float)card.w, (float)card.h, selected ? menuSelectionColor() : 0xFFFFFF14);
-
-	unsigned int color = selected ? menuSelectionTextColor() : theme->Text.color;
-
-	mCardLabel->setColor(color);
-	mCardName->setColor(color);
-	mCardHint->setColor(color);
-
-	if (mCardImage->hasImage())
-		mCardImage->render(cardTrans);
-
-	mCardLabel->render(cardTrans);
-	mCardName->render(cardTrans);
-
-	// what pressing does, as a small pill
-	Renderer::setMatrix(cardTrans);
-	Vector2f hint = mCardHint->getSize();
-	float pillW = std::min(hint.x(), theme->TextSmall.font->sizeText(_("OPEN")).x() + hint.y());
-	Renderer::drawRect(mCardHint->getPosition().x() + (hint.x() - pillW) / 2, mCardHint->getPosition().y(), pillW, hint.y(), selected ? 0x00000030 : 0xFFFFFF18);
-	mCardHint->render(cardTrans);
+	mStatus->render(trans);
 }
 
 void HomeView::renderDock(const Transform4x4f& trans)
@@ -1570,7 +1620,7 @@ int HomeView::itemAt(int x, int y) const
 
 int HomeView::tileAt(int x, int y) const
 {
-	Renderer::Rect view = tilesArea();
+	Renderer::Rect view = viewport();
 	if (x < view.x || x >= view.x + view.w || y < view.y || y >= view.y + view.h)
 		return -1;
 
@@ -1616,8 +1666,6 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			mDock = dock;
 			activateDock(dock);
 		}
-		else if (cardAt(x, y) && !mEdit)
-			ViewController::get()->goToTab(TAB_GAME);
 		else if (section >= 0)
 		{
 			if (!mEdit)
@@ -1629,8 +1677,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			if (tile >= 0)
 			{
 				mDockFocus = false;
-				mCardFocus = false;
-				mTileSelected = tile;
+							mTileSelected = tile;
 				activate(tile);
 			}
 		}

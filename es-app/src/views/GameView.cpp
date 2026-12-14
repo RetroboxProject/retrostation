@@ -1,6 +1,12 @@
 #include "views/GameView.h"
 
 #include "guis/GuiImageViewer.h"
+#include "guis/GuiMetaDataEd.h"
+#include "ImageIO.h"
+#include "Settings.h"
+#include "resources/ResourceManager.h"
+#include "resources/TextureResource.h"
+#include <cstdlib>
 #include "views/MainTabs.h"
 #include "views/SystemView.h"
 #include "views/ViewController.h"
@@ -25,6 +31,24 @@ namespace
 	// glyphs of the icon font of the app
 	const char* GLYPH_PLAY = "\xef\x81\x8b";
 	const char* GLYPH_CLOSE = "\xef\x80\x8d";
+	const char* GLYPH_EDIT = "\xef\x81\x80";
+
+	// The colors of the folders of the imago theme (the light and the dark stop of each gradient)
+	const unsigned int FOLDER_COLORS[][2] = {
+		{ 0xFF2626FF, 0xBF1F1FFF }, // vivid red
+		{ 0xFF8019FF, 0xC06113FF }, // vivid orange
+		{ 0xFCC10DFF, 0xBC900DFF }, // amber yellow
+		{ 0x12E45DFF, 0x10AB47FF }, // spring green
+		{ 0x0F99FFFF, 0x0D73BFFF }, // azure blue
+		{ 0x0F71FFFF, 0x0D56BFFF }, // royal blue
+		{ 0x295295FF, 0x224071FF }, // navy blue
+		{ 0x7532FEFF, 0x5828BEFF }, // electric violet
+		{ 0xD612FFFF, 0xA20FC1FF }, // neon magenta
+		{ 0x647684FF, 0x4C5965FF }, // slate gray
+		{ 0x435F7CFF, 0x354A5DFF }, // dusk blue
+		{ 0xBEC9D4FF, 0x8F969FFF }, // silver
+		{ 0xE60DE6FF, 0xAC0DACFF }  // pure magenta
+	};
 	const char* GLYPH_BOOK = "\xef\x80\xad";
 
 	const unsigned int CLOSE_RED = 0xC62828FF;
@@ -51,7 +75,7 @@ namespace
 }
 
 GameView::GameView(Window* window)
-	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mThumb(0), mScroll(0), mClockElapsed(0),
+	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
 	mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
@@ -61,6 +85,8 @@ GameView::GameView(Window* window)
 	mResumeText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCloseText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mEditText = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	reload();
@@ -94,6 +120,13 @@ Renderer::Rect GameView::closeRect() const
 	Renderer::Rect resume = resumeRect();
 	int side = (int)(resume.h * 0.62f);
 	return Renderer::Rect(resume.x + resume.w + (int)(resume.h * 0.25f), resume.y + (resume.h - side) / 2, side, side);
+}
+
+// the same as the close one, at its right
+Renderer::Rect GameView::editRect() const
+{
+	Renderer::Rect close = closeRect();
+	return Renderer::Rect(close.x + close.w + (int)(close.w * 0.4f), close.y, close.w, close.h);
 }
 
 float GameView::thumbWidth() const
@@ -147,16 +180,11 @@ void GameView::reload()
 
 	mThumbs.clear();
 	mFacts.clear();
-	mBackdrop.reset();
+	buildBackground();
 
 	if (mGame != nullptr)
 	{
 		FileData* source = mGame->getSourceFileData();
-
-		// the background is the one the game list of its system has
-		SystemData* system = source->getSystem();
-		if (system != nullptr && ViewController::hasInstance())
-			mBackdrop = std::dynamic_pointer_cast<ISimpleGameListView>(ViewController::get()->getGameListView(system, true));
 
 		std::string video = mGame->getVideoPath();
 		if (!video.empty() && Utils::FileSystem::exists(video))
@@ -296,6 +324,14 @@ void GameView::relayout()
 	mCloseText->setPosition((float)close.x, (float)close.y);
 	mCloseText->setSize((float)close.w, (float)close.h);
 
+	Renderer::Rect edit = editRect();
+	mEditText->setFont(Font::get((int)(edit.h * 0.5f), ":/fontawesome-webfont.ttf"));
+	mEditText->setText(GLYPH_EDIT);
+	mEditText->setHorizontalAlignment(ALIGN_CENTER);
+	mEditText->setVerticalAlignment(ALIGN_CENTER);
+	mEditText->setPosition((float)edit.x, (float)edit.y);
+	mEditText->setSize((float)edit.w, (float)edit.h);
+
 	// the gallery: the images are fitted into boxes of the same size
 	Renderer::Rect gallery = galleryRect();
 	float boxW = thumbWidth(), boxH = gallery.h * 0.92f;
@@ -320,6 +356,74 @@ void GameView::relayout()
 
 	clampScroll();
 	ensureThumbVisible();
+}
+
+// The background is always the same kind: the main image blurred (a tiny copy of it, stretched with
+// smoothing) or, when the game has no image, a gradient of a color of the folders of the imago theme.
+void GameView::buildBackground()
+{
+	mBlur.reset();
+
+	int pick = rand() % (int)(sizeof(FOLDER_COLORS) / sizeof(FOLDER_COLORS[0]));
+	mColorLight = FOLDER_COLORS[pick][0];
+	mColorDark = FOLDER_COLORS[pick][1];
+
+	if (mGame == nullptr)
+		return;
+
+	std::string path = mGame->getImagePath();
+	if (path.empty() || !Utils::FileSystem::exists(path))
+		return;
+
+	ResourceData data = ResourceManager::getInstance()->getFileData(path);
+	if (data.ptr == nullptr || data.length == 0)
+		return;
+
+	size_t width = 0, height = 0;
+	MaxSizeInfo maxSize(256, 256);
+	unsigned char* pixels = ImageIO::loadFromMemoryRGBA32(data.ptr.get(), data.length, width, height, &maxSize);
+	if (pixels == nullptr || width == 0 || height == 0)
+	{
+		delete[] pixels;
+		return;
+	}
+
+	// down to about 24 pixels wide, by averaging the boxes
+	size_t block = std::max<size_t>(1, width / 24);
+	size_t w = std::max<size_t>(1, width / block), h = std::max<size_t>(1, height / block);
+	std::vector<unsigned char> small(w * h * 4);
+
+	for (size_t y = 0; y < h; y++)
+		for (size_t x = 0; x < w; x++)
+		{
+			unsigned long sum[4] = { 0, 0, 0, 0 };
+			unsigned long count = 0;
+			for (size_t dy = 0; dy < block && y * block + dy < height; dy++)
+				for (size_t dx = 0; dx < block && x * block + dx < width; dx++)
+				{
+					const unsigned char* p = pixels + ((y * block + dy) * width + x * block + dx) * 4;
+					for (int c = 0; c < 4; c++)
+						sum[c] += p[c];
+					count++;
+				}
+
+			for (int c = 0; c < 4; c++)
+				small[(y * w + x) * 4 + c] = (unsigned char)(sum[c] / std::max(1ul, count));
+		}
+
+	delete[] pixels;
+
+	auto texture = TextureResource::get("", false, true);
+	texture->initFromPixels(small.data(), w, h);
+
+	mBlur = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+	mBlur->setImage(texture);
+
+	// covers the screen
+	float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h);
+	mBlur->setOrigin(0.5f, 0.5f);
+	mBlur->setResize((float)w * cover, (float)h * cover);
+	mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
 }
 
 void GameView::onShow()
@@ -347,6 +451,25 @@ void GameView::resume()
 void GameView::askClose()
 {
 	GameSession::confirmClose(mWindow);
+}
+
+// The same dialog as the one of the game list; the game that runs cannot be deleted from it
+void GameView::editMetadata()
+{
+	if (mGame == nullptr)
+		return;
+
+	FileData* file = mGame;
+	ScraperSearchParams params;
+	params.game = file;
+	params.system = file->getSystem();
+
+	mWindow->pushGui(new GuiMetaDataEd(mWindow, &file->getMetadata(), file->getMetadata().getMDD(), params,
+		Utils::FileSystem::getFileName(file->getPath()), [this, file]
+		{
+			ViewController::get()->onFileChanged(file, FILE_METADATA_CHANGED);
+			reload();
+		}, nullptr, file));
 }
 
 void GameView::openThumb(int index)
@@ -389,7 +512,7 @@ bool GameView::input(InputConfig* config, Input input)
 		int d = config->isMappedLike("left", input) ? -1 : 1;
 
 		if (mFocus == Focus::Actions)
-			mAction = std::min(std::max(mAction + d, 0), 1);
+			mAction = std::min(std::max(mAction + d, 0), 2);
 		else if (!mThumbs.empty())
 		{
 			mThumb = std::min(std::max(mThumb + d, 0), (int)mThumbs.size() - 1);
@@ -418,8 +541,10 @@ bool GameView::input(InputConfig* config, Input input)
 			openThumb(mThumb);
 		else if (mAction == 0)
 			resume();
-		else
+		else if (mAction == 1)
 			askClose();
+		else
+			editMetadata();
 		return true;
 	}
 
@@ -434,7 +559,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (mFocus == Focus::Gallery)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
 	else
-		prompts.push_back(HelpPrompt(BUTTON_OK, mAction == 0 ? _("RESUME") : _("CLOSE GAME")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mAction == 0 ? _("RESUME") : (mAction == 1 ? _("CLOSE GAME") : _("EDIT METADATA"))));
 
 	return prompts;
 }
@@ -443,6 +568,7 @@ void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 	mDescription->update(deltaTime);
+	mStatus->update(deltaTime);
 
 	// another game, or the same one found again after the lists were rebuilt
 	mClockElapsed += deltaTime;
@@ -518,6 +644,24 @@ void GameView::renderActions(const Transform4x4f& trans)
 
 	mCloseText->setColor(0xFFFFFFFF);
 	mCloseText->render(trans);
+
+	// edit the metadata: like the close one but with the color of the selection
+	Renderer::Rect edit = editRect();
+	bool editFocus = mFocus == Focus::Actions && mAction == 2;
+	Renderer::setMatrix(trans);
+	Renderer::drawRect((float)edit.x, (float)edit.y, (float)edit.w, (float)edit.h, withAlpha(menuSelectionColor(), editFocus ? 0xFF : 0xA0));
+	if (editFocus)
+	{
+		float o = line * 1.5f;
+		unsigned int outline = menuSelectionTextColor();
+		Renderer::drawRect(edit.x - o, edit.y - o, edit.w + 2 * o, o, outline);
+		Renderer::drawRect(edit.x - o, (float)edit.y + edit.h, edit.w + 2 * o, o, outline);
+		Renderer::drawRect(edit.x - o, (float)edit.y, o, (float)edit.h, outline);
+		Renderer::drawRect((float)edit.x + edit.w, (float)edit.y, o, (float)edit.h, outline);
+	}
+
+	mEditText->setColor(menuSelectionTextColor());
+	mEditText->render(trans);
 }
 
 void GameView::renderGallery(const Transform4x4f& trans)
@@ -596,14 +740,17 @@ void GameView::render(const Transform4x4f& parentTrans)
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 
-	// the background of the game list of the system of the game, as it has it
-	if (mBackdrop != nullptr)
-		mBackdrop->renderBackdrop(parentTrans);
-	else if (ViewController::hasInstance())
+	// always the same: the main image blurred, or a color
+	if (mBlur != nullptr)
 	{
-		auto systems = ViewController::get()->getSystemListView();
-		if (systems != nullptr)
-			systems->renderBackground(parentTrans);
+		mBlur->render(trans);
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000070);
+	}
+	else
+	{
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), mColorLight, mColorDark);
 	}
 
 	renderPanels(trans);
@@ -630,6 +777,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 
 	renderActions(trans);
 	renderGallery(trans);
+	mStatus->render(trans);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -660,6 +808,7 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 	{
 		Renderer::Rect rResume = resumeRect();
 		Renderer::Rect rClose = closeRect();
+		Renderer::Rect rEdit = editRect();
 
 		if (x >= rResume.x && x < rResume.x + rResume.w && y >= rResume.y && y < rResume.y + rResume.h)
 		{
@@ -672,6 +821,12 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 			mFocus = Focus::Actions;
 			mAction = 1;
 			askClose();
+		}
+		else if (x >= rEdit.x && x < rEdit.x + rEdit.w && y >= rEdit.y && y < rEdit.y + rEdit.h)
+		{
+			mFocus = Focus::Actions;
+			mAction = 2;
+			editMetadata();
 		}
 		else
 		{

@@ -4,6 +4,8 @@
 
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
+#include "views/StatusCluster.h"
+#include "views/Wallpaper.h"
 #include "components/TextComponent.h"
 #include "views/HomeLayout.h"
 
@@ -81,20 +83,13 @@ private:
 	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_START, DOCK_POWER, DOCK_COUNT };
 
 	// the dock and the card of the running game
-	bool hasCard() const;
-	float cardWidth() const;
 	float dockHeight() const;
-	Renderer::Rect tilesArea() const;
-	Renderer::Rect cardRect() const;
 	Renderer::Rect dockRect() const;
 	int dockAt(int x, int y) const;
-	bool cardAt(int x, int y) const;
 	void activateDock(int index);
 	void openApps();
 	void refreshRunning();
-	void relayoutCard();
 	void relayoutDock();
-	void renderCard(const Transform4x4f& trans);
 	void renderDock(const Transform4x4f& trans);
 
 	// loading
@@ -130,6 +125,8 @@ private:
 	void openMenu();
 	void openTileMenu();
 	void openWidgetPicker();
+	void openWallpaperMenu();
+	void openWallpaperPicker();
 	void openShortcutPicker();
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
@@ -166,14 +163,11 @@ private:
 
 	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
 	std::unique_ptr<TextComponent> mDockIcon[DOCK_COUNT];
-	std::unique_ptr<TextComponent> mCardLabel;
-	std::unique_ptr<TextComponent> mCardName;
-	std::unique_ptr<TextComponent> mCardHint;
-	std::unique_ptr<ImageComponent> mCardImage;
 	FileData* mRunning;
-	bool mHadGame;
+	std::string mRunningKey;
+	std::unique_ptr<WallpaperView> mWallpaper;
+	std::unique_ptr<StatusCluster> mStatus;
 	bool mDockFocus;
-	bool mCardFocus;
 	int mDock;
 	int mLastDrawer;
 

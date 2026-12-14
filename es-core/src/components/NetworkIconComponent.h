@@ -21,6 +21,9 @@ public:
 	void applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties) override;
 
 	void OnWatcherChanged(IWatcher* component) override;
+
+	// for when it is not in a theme
+	void setIcons(const std::string& network, const std::string& planeMode) { mNetworkIcon = network; mPlanemodeIcon = planeMode; mDirty = true; }
 	
 private:
 	bool mConnected;

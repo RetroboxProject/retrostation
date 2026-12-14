@@ -14,7 +14,8 @@ namespace HomeLayout
 		Shortcut,     // an app or a game: `system` and `path` tell which
 		DigitalClock,
 		AnalogClock,
-		Date
+		Date,
+		NowPlaying    // what is running: always one, it can be moved and resized but not removed
 	};
 
 	struct Tile
@@ -51,6 +52,12 @@ namespace HomeLayout
 
 	// Size limits: a tile is between 1x1 and MAX_SIZE x min(MAX_SIZE, ROWS)
 	void clampSize(Tile& tile);
+
+	// The now playing tile is at most twice as wide as tall, or the other way round
+	bool validShape(const Tile& tile);
+
+	// Adds the now playing tile if the layout has none (it cannot be removed)
+	void ensureNowPlaying(std::vector<Tile>& tiles);
 
 	// Places the tiles in the first free spot scanning column by column, in order
 	std::vector<Cell> place(const std::vector<Tile>& tiles);
