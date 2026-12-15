@@ -197,7 +197,6 @@ void Settings::setDefaults()
 	mBoolMap["MainTabs"] = true;
 	mBoolMap["HomeAppsList"] = false;
 	mStringMap["HomeTiles"] = "";
-	mBoolMap["HomeClockWithWidgets"] = false;
 	mStringMap["WallpaperMode"] = "default";
 	mStringMap["WallpaperFixed"] = "";
 	mStringMap["WallpaperColor"] = "menu";

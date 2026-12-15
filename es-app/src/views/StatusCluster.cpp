@@ -12,7 +12,7 @@
 #include <algorithm>
 
 StatusCluster::StatusCluster(Window* window)
-	: GuiComponent(window), mClockVisible(true), mElapsed(1000), mHeight(0), mPillX(0), mPillW(0)
+	: GuiComponent(window), mElapsed(1000), mHeight(0)
 {
 	mBatteryIcon = std::unique_ptr<BatteryIconComponent>(new BatteryIconComponent(window));
 	mBatteryText = std::unique_ptr<BatteryTextComponent>(new BatteryTextComponent(window));
@@ -57,15 +57,12 @@ void StatusCluster::update(int deltaTime)
 	layout();
 }
 
-// From the right edge: the clock, the network, the percentage and the battery, those that show
+// From the right corner: the clock, the network, the percentage and the battery, those that show
 void StatusCluster::layout()
 {
 	float W = (float)Renderer::getScreenWidth();
 	float gap = mHeight * 0.4f;
-	float pad = mHeight * 0.5f;
-	float right = W - W * 0.03f - pad;
-	float x = right;
-	bool any = false;
+	float x = W - W * 0.02f;
 
 	auto textWidth = [](TextComponent* text)
 	{
@@ -78,10 +75,9 @@ void StatusCluster::layout()
 		item->setPosition(x, 0);
 		item->setSize(width, mHeight);
 		x -= gap;
-		any = true;
 	};
 
-	if (mClockVisible && !mClock->getValue().empty())
+	if (!mClock->getValue().empty())
 	{
 		mClock->setVerticalAlignment(ALIGN_CENTER);
 		place(mClock.get(), textWidth(mClock.get()));
@@ -94,7 +90,6 @@ void StatusCluster::layout()
 		x -= w;
 		mNetwork->setPosition(x, mHeight / 2);
 		x -= gap;
-		any = true;
 	}
 
 	if (mBatteryText->isVisible() && !mBatteryText->getValue().empty())
@@ -110,28 +105,18 @@ void StatusCluster::layout()
 		x -= w;
 		mBatteryIcon->setPosition(x, mHeight / 2);
 		x -= gap;
-		any = true;
 	}
-
-	mPillW = any ? (right - x - gap) + 2 * pad : 0;
-	mPillX = right + pad - mPillW;
 }
 
 void StatusCluster::render(const Transform4x4f& parentTrans)
 {
 	Transform4x4f trans = parentTrans * getTransform();
-	if (mPillW <= 0)
-		return;
-
-	float y = Renderer::getScreenHeight() * 0.008f;
+	float y = Renderer::getScreenHeight() * 0.012f;
 
 	Transform4x4f t = trans;
 	t.translate(Vector3f(0, y, 0));
-	Renderer::setMatrix(t);
-	drawPanel(mPillX, 0, mPillW, mHeight, menuPanelColor(), mHeight * 0.4f);
-
 	if (mBatteryIcon->isVisible()) mBatteryIcon->render(t);
 	if (mBatteryText->isVisible()) mBatteryText->render(t);
 	if (mNetwork->isVisible()) mNetwork->render(t);
-	if (mClockVisible) mClock->render(t);
+	if (!mClock->getValue().empty()) mClock->render(t);
 }

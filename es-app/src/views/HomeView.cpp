@@ -173,7 +173,7 @@ Vector2f HomeView::drawerCell() const
 float HomeView::contentExtent() const
 {
 	if (inDashboard())
-		return HomeLayout::columnCount(mCells) * cellSize();
+		return std::max(HomeLayout::columnCount(mCells), mTileSelected < 0 ? mCursorCol + 1 : 0) * cellSize();
 
 	int cols = columns();
 	int rows = ((int)mItems.size() + cols - 1) / cols;
@@ -211,7 +211,26 @@ void HomeView::reloadTiles()
 	HomeLayout::ensureNowPlaying(mTiles);
 	mCells = HomeLayout::place(mTiles);
 	HomeLayout::fix(mTiles); // each tile keeps the place it has: they only move when the user moves them
-	mTileSelected = std::min(std::max(mTileSelected, 0), std::max(0, (int)mTiles.size() - 1));
+	if (mTileSelected < 0)
+		mTileSelected = tileAtCell(mCursorCol, mCursorRow); // still an empty cell, unless a tile came to it
+	else
+		mTileSelected = std::min(mTileSelected, std::max(0, (int)mTiles.size() - 1));
+}
+
+// The tile that has a cell (-1 if it is empty)
+int HomeView::tileAtCell(int col, int row) const
+{
+	for (int i = 0; i < (int)mCells.size(); i++)
+		if (col >= mCells[i].col && col < mCells[i].col + mCells[i].w && row >= mCells[i].row && row < mCells[i].row + mCells[i].h)
+			return i;
+
+	return -1;
+}
+
+// The cursor goes on empty cells too, up to two columns past the last one with a tile
+int HomeView::lastCursorColumn() const
+{
+	return std::min(HomeLayout::MAX_COLUMNS - 1, HomeLayout::columnCount(mCells) + 1);
 }
 
 void HomeView::saveTiles()
@@ -978,12 +997,12 @@ void HomeView::ensureVisible()
 {
 	if (inDashboard())
 	{
-		if (mTileSelected < 0 || mTileSelected >= (int)mCells.size())
+		if (mTileSelected >= (int)mCells.size())
 			return;
 
 		float cell = cellSize();
-		float left = mCells[mTileSelected].col * cell;
-		float right = left + mCells[mTileSelected].w * cell;
+		float left = mTileSelected < 0 ? mCursorCol * cell : mCells[mTileSelected].col * cell;
+		float right = mTileSelected < 0 ? left + cell : left + mCells[mTileSelected].w * cell;
 
 		if (left < mScroll)
 			mScroll = left;
@@ -1023,22 +1042,37 @@ void HomeView::move(int dx, int dy)
 
 	if (inDashboard())
 	{
-		if (mCells.empty())
+		// the box the cursor is in: its cell, or the tile that has it; a step goes out of the box
+		HomeLayout::Cell box = { mCursorCol, mCursorRow, 1, 1 };
+		if (mTileSelected >= 0 && mTileSelected < (int)mCells.size())
 		{
-			if (dy > 0 && dockAllowed)
+			box = mCells[mTileSelected];
+
+			// the tile was chosen some other way (a touch, a new tile): the cursor goes to its first cell
+			if (mCursorCol < box.col || mCursorCol >= box.col + box.w || mCursorRow < box.row || mCursorRow >= box.row + box.h)
+			{
+				mCursorCol = box.col;
+				mCursorRow = box.row;
+			}
+		}
+
+		int nextCol = dx < 0 ? box.col - 1 : dx > 0 ? box.col + box.w : mCursorCol;
+		int nextRow = dy < 0 ? box.row - 1 : dy > 0 ? box.row + box.h : mCursorRow;
+
+		if (nextRow >= HomeLayout::ROWS)
+		{
+			if (dockAllowed)
 				mDockFocus = true;
 			return;
 		}
 
-		HomeLayout::Direction direction = dx < 0 ? HomeLayout::Direction::Left : dx > 0 ? HomeLayout::Direction::Right : dy < 0 ? HomeLayout::Direction::Up : HomeLayout::Direction::Down;
-		int target = HomeLayout::navigate(mCells, mTileSelected, direction);
-		if (target >= 0)
-		{
-			mTileSelected = target;
-			ensureVisible();
-		}
-		else if (dy > 0 && dockAllowed)
-			mDockFocus = true;
+		if (nextCol < 0 || nextRow < 0 || nextCol > lastCursorColumn())
+			return;
+
+		mCursorCol = nextCol;
+		mCursorRow = nextRow;
+		mTileSelected = tileAtCell(nextCol, nextRow);
+		ensureVisible();
 		return;
 	}
 
@@ -1094,7 +1128,14 @@ void HomeView::activate(int index)
 {
 	if (inDashboard())
 	{
-		if (index < 0 || index >= (int)mTiles.size())
+		if (index < 0)
+		{
+			// an empty cell: what can be put in it
+			openFreeCellMenu();
+			return;
+		}
+
+		if (index >= (int)mTiles.size())
 			return;
 
 		if (mTiles[index].kind == HomeLayout::Kind::Shortcut)
@@ -1230,9 +1271,33 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 	return true;
 }
 
-void HomeView::addTile(const HomeLayout::Tile& tile)
+void HomeView::addTile(const HomeLayout::Tile& wanted)
 {
+	HomeLayout::Tile tile = wanted;
 	HomeLayout::fix(mTiles);
+
+	// on the empty cell of the cursor, if the tile fits around it (it may take the cells to the left or above too)
+	if (mTileSelected < 0)
+	{
+		bool done = false;
+		for (int up = 0; up < tile.h && !done; up++)
+			for (int left = 0; left < tile.w && !done; left++)
+			{
+				std::vector<HomeLayout::Tile> test = mTiles;
+				HomeLayout::Tile candidate = tile;
+				candidate.col = mCursorCol - left;
+				candidate.row = mCursorRow - up;
+				test.push_back(candidate);
+
+				std::vector<HomeLayout::Cell> cells = HomeLayout::place(test);
+				if (cells.back().col == candidate.col && cells.back().row == candidate.row)
+				{
+					tile = candidate;
+					done = true;
+				}
+			}
+	}
+
 	mTiles.push_back(tile);
 	mTileSelected = (int)mTiles.size() - 1;
 	mCells = HomeLayout::place(mTiles);
@@ -1258,43 +1323,64 @@ void HomeView::removeSelectedTile()
 	// what is around it stays where it is: there is a gap now
 	HomeLayout::fix(mTiles);
 	mTiles.erase(mTiles.begin() + mTileSelected);
+	const HomeLayout::Cell freed = mCells[mTileSelected];
 	mCells = HomeLayout::place(mTiles);
-	mTileSelected = std::min(mTileSelected, std::max(0, (int)mTiles.size() - 1));
+	mCursorCol = freed.col;
+	mCursorRow = freed.row;
+	mTileSelected = -1; // the cursor stays on the cell that was left
 	saveTiles();
 	relayoutTiles();
 	refreshClock();
 	clampScroll();
 }
 
-// Wider with right, narrower with left, taller with down, shorter with up
+// Wider with right, narrower with left, taller with down, shorter with up. It grows from its top left corner; if there is
+// no room on the right or below (another tile, the end of the grid) it takes the cells on the left or above instead
 void HomeView::resizeSelectedTile(int dw, int dh)
 {
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
-	HomeLayout::Tile& tile = mTiles[mTileSelected];
-	HomeLayout::Tile before = tile;
-	tile.w += dw;
-	tile.h += dh;
-	HomeLayout::clampSize(tile);
+	const HomeLayout::Tile before = mTiles[mTileSelected];
 
-	// the now playing tile keeps a shape between 1:2 and 2:1
-	if (tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
+	// the tile with a size, and a place, tried: false (and nothing changed) if the shape is wrong or it would push anything
+	auto attempt = [&](int dcol, int drow)
+	{
+		HomeLayout::Tile& tile = mTiles[mTileSelected];
 		tile = before;
+		tile.w += dw;
+		tile.h += dh;
+		tile.col += dcol;
+		tile.row += drow;
+		HomeLayout::clampSize(tile);
 
-	if (tile.w == before.w && tile.h == before.h)
-		return;
+		bool valid = tile.col >= 0 && tile.row >= 0 && (tile.w != before.w || tile.h != before.h);
 
-	// it grows from its top left corner, and not over another tile or out of the grid: every tile stays where it is
-	std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
-	for (size_t i = 0; i < mTiles.size(); i++)
-		if (cells[i].col != mTiles[i].col || cells[i].row != mTiles[i].row)
+		// the now playing tile keeps a shape between 1:2 and 2:1
+		if (valid && tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
+			valid = false;
+
+		// every tile stays where it is
+		if (valid)
 		{
-			tile = before;
-			return;
+			std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
+			for (size_t i = 0; i < mTiles.size() && valid; i++)
+				if (cells[i].col != mTiles[i].col || cells[i].row != mTiles[i].row)
+					valid = false;
 		}
 
-	applyTiles();
+		if (!valid)
+			tile = before;
+
+		return valid;
+	};
+
+	bool changed = attempt(0, 0);
+	if (!changed && (dw > 0 || dh > 0))
+		changed = attempt(dw > 0 ? -1 : 0, dh > 0 ? -1 : 0);
+
+	if (changed)
+		applyTiles();
 }
 
 // One cell in that direction, if there is room (or a tile that can take the place it leaves)
@@ -1410,8 +1496,6 @@ void HomeView::openMenu()
 			self->openShortcutPicker();
 		});
 
-		s->addSwitch(_("CLOCK IN THE CORNER WITH CLOCK WIDGETS"), "HomeClockWithWidgets", true);
-
 		s->addEntry(_("RESET TILES"), false, [this, s]
 		{
 			HomeView* self = this;
@@ -1419,6 +1503,8 @@ void HomeView::openMenu()
 			Settings::getInstance()->saveFile();
 			s->close();
 			self->mTileSelected = 0;
+			self->mCursorCol = 0;
+			self->mCursorRow = 0;
 			self->mScroll = 0;
 			self->reloadTiles();
 			self->relayoutTiles();
@@ -1618,10 +1704,25 @@ void HomeView::openShortcutPicker()
 	mWindow->pushGui(s);
 }
 
+// What can be put in the empty cell under the cursor
+void HomeView::openFreeCellMenu()
+{
+	auto menu = new GuiSideMenu(mWindow, _("EMPTY CELL"));
+	menu->addEntry(_("ADD WIDGET"), [this] { openWidgetPicker(); });
+	menu->addEntry(_("ADD APP SHORTCUT"), [this] { openShortcutPicker(); });
+	menu->open();
+}
+
 // What can be done to the selected tile: the menu that comes in from the right when A is held over it
 void HomeView::openTileMenu()
 {
-	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+	if (mTileSelected < 0)
+	{
+		openFreeCellMenu();
+		return;
+	}
+
+	if (mTileSelected >= (int)mTiles.size())
 		return;
 
 	FileData* game = gameOfTile(mTileSelected);
@@ -1724,8 +1825,9 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	}
 	else
 	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : (Settings::getInstance()->getBool("GameInfoOnPress") && inDashboard() ? _("INFO") : _("LAUNCH"))));
-		if (inDashboard() && !mDockFocus)
+		const bool freeCell = inDashboard() && !mDockFocus && mTileSelected < 0;
+		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (Settings::getInstance()->getBool("GameInfoOnPress") && inDashboard() ? _("INFO") : _("LAUNCH"))));
+		if (inDashboard() && !mDockFocus && !freeCell)
 			prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS (HOLD)")));
 		if (!inDashboard())
 		{
@@ -1755,10 +1857,11 @@ void HomeView::update(int deltaTime)
 		if (mHoldMs >= 500)
 		{
 			const int tile = tileAt(mPressX, mPressY);
-			if (tile >= 0)
+			if (tile >= 0 || freeCellAt(mPressX, mPressY))
 			{
 				mDockFocus = false;
-				mTileSelected = tile;
+				if (tile >= 0)
+					mTileSelected = tile;
 				mPressed = false;
 				mHoldMs = 0;
 				mWindow->releaseMouseCapture();
@@ -1788,14 +1891,6 @@ void HomeView::update(int deltaTime)
 			mPaneAnimating = false;
 	}
 	mStatus->update(deltaTime);
-
-	// the clock of the corner is only there when Home has no clock of its own (or by the setting)
-	bool clockWidget = false;
-	for (const HomeLayout::Tile& tile : mTiles)
-		if (tile.kind == HomeLayout::Kind::DigitalClock || tile.kind == HomeLayout::Kind::AnalogClock)
-			clockWidget = true;
-
-	mStatus->setClockVisible(!clockWidget || Settings::getInstance()->getBool("HomeClockWithWidgets") || !inDashboard());
 
 	mClockElapsed += deltaTime;
 	if (mClockElapsed >= 1000)
@@ -2114,6 +2209,21 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		renderTile(trans, i, x, y, w, h);
 	}
 
+	// the cursor on an empty cell: the same outline as on a tile, over a faint cell
+	if (inDashboard() && mTileSelected < 0 && !mDockFocus && mTileMode == TileMode::None)
+	{
+		auto theme = ThemeData::getMenuTheme();
+		float inset = cell * 0.03f;
+		float x = view.x + mCursorCol * cell - scroll;
+		float y = view.y + mCursorRow * cell;
+
+		Transform4x4f cellTrans = trans;
+		cellTrans.translate(Vector3f(x, y, 0));
+		Renderer::setMatrix(cellTrans);
+		drawPanel(inset, inset, cell - 2 * inset, cell - 2 * inset, faint(lightScheme() ? 0x0C : 0x0A), uiRadius());
+		drawOutline(inset, inset, cell - 2 * inset, cell - 2 * inset, theme->Text.color, uiLine(), uiRadius());
+	}
+
 	Renderer::popClipRect();
 
 	if (mTiles.empty())
@@ -2260,6 +2370,26 @@ int HomeView::itemAt(int x, int y) const
 	return (col < cols && index >= 0 && index < (int)mItems.size()) ? index : -1;
 }
 
+// Puts the cursor on the empty cell at a point of the screen, if there is one in reach of the cursor
+bool HomeView::freeCellAt(int x, int y)
+{
+	Renderer::Rect view = viewport();
+	if (x < view.x || x >= view.x + view.w || y < view.y || y >= view.y + view.h)
+		return false;
+
+	float cell = cellSize();
+	int col = (int)((x - view.x + mScroll) / cell);
+	int row = (int)((y - view.y) / cell);
+
+	if (row >= HomeLayout::ROWS || col > lastCursorColumn() || tileAtCell(col, row) >= 0)
+		return false;
+
+	mCursorCol = col;
+	mCursorRow = row;
+	mTileSelected = -1;
+	return true;
+}
+
 int HomeView::tileAt(int x, int y) const
 {
 	Renderer::Rect view = viewport();
@@ -2330,6 +2460,11 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 				mDockFocus = false;
 				mTileSelected = tile;
 				activate(tile);
+			}
+			else if (freeCellAt(x, y))
+			{
+				mDockFocus = false;
+				activate(-1);
 			}
 		}
 		else

@@ -141,6 +141,10 @@ private:
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
 	void openGameInfo(FileData* game);
+	void openFreeCellMenu();
+	int tileAtCell(int col, int row) const;
+	bool freeCellAt(int x, int y);
+	int lastCursorColumn() const;
 
 	// editing one tile: moving it, resizing it or choosing its picture, with the effect shown at once
 	enum class TileMode { None, Move, Resize };
@@ -184,7 +188,9 @@ private:
 	std::vector<HomeLayout::Tile> mTiles;
 	std::vector<HomeLayout::Cell> mCells;
 	std::vector<TileView> mTileViews;
-	int mTileSelected;
+	int mTileSelected;          // -1: the cursor is on an empty cell
+	int mCursorCol = 0;         // where the cursor is: a cell of the selected tile, or the empty one
+	int mCursorRow = 0;
 	MultiStateInput mOKButton;
 	int mHoldMs = 0;
 	TileMode mTileMode = TileMode::None;
