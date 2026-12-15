@@ -1392,6 +1392,18 @@ bool ViewController::input(InputConfig* config, Input input)
 	return false;
 }
 
+void ViewController::renderStatusBar(const Transform4x4f& trans)
+{
+	if (mStatusBar != nullptr)
+		mStatusBar->render(trans);
+}
+
+void ViewController::updateStatusBar(int deltaTime)
+{
+	if (mStatusBar != nullptr)
+		mStatusBar->update(deltaTime);
+}
+
 void ViewController::update(int deltaTime)
 {
 	mSize = Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());

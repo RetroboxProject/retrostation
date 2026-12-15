@@ -75,6 +75,10 @@ public:
 	void showGameInfo(FileData* game);
 	void closeGameInfo();
 	bool tabsEnabled() const;
+
+	// For the screens that open over the main ones (the gallery, the statistics): the same status bar
+	void renderStatusBar(const Transform4x4f& trans);
+	void updateStatusBar(int deltaTime);
 	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)
 	void ReloadAndGoToStart();
 

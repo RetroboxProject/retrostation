@@ -5,6 +5,8 @@
 #include "views/ViewController.h"
 #include "views/MainTabs.h"
 #include "views/SystemView.h"
+#include "views/GalleryView.h"
+#include "views/StatsView.h"
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiFileBrowser.h"
@@ -446,8 +448,8 @@ void HomeView::relayoutDock()
 	// Remix Icon's, which a theme can replace with the icons of its menu (menuIcons, the same element
 	// that carries the icons of the main menu: the names are iconDockApps, iconDockLibrary,
 	// iconDockSettings and iconDockPower); they are drawn in the color of the menu text
-	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/dock/apps.svg", ":/dock/library.svg", ":/dock/screenshots.svg", ":/dock/settings.svg", ":/dock/power.svg" };
+	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
+	static const char* defaults[DOCK_COUNT] = { ":/dock/apps.svg", ":/dock/library.svg", ":/dock/screenshots.svg", ":/dock/stats.svg", ":/dock/settings.svg", ":/dock/power.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
@@ -595,6 +597,31 @@ void HomeView::relayoutDrawer()
 	}
 }
 
+// The game played last (not an app): the one the continue tile goes on with
+FileData* HomeView::lastPlayedGame() const
+{
+	FileData* last = nullptr;
+	std::string lastTime;
+
+	for (SystemData* system : SystemData::sSystemVector)
+	{
+		if (system->isCollection() || system->isHomeOnly())
+			continue;
+
+		for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
+		{
+			const std::string& played = game->getMetadata().get(MetaDataId::LastPlayed);
+			if (!played.empty() && played > lastTime)
+			{
+				lastTime = played;
+				last = game;
+			}
+		}
+	}
+
+	return last;
+}
+
 void HomeView::relayoutTiles()
 {
 	mInfoKey = "?"; // (the views are rebuilt: what is shown about the tile is read again)
@@ -681,8 +708,37 @@ void HomeView::relayoutTiles()
 			}
 		};
 
+		// nothing to show (nothing running, nothing played yet): the generic icon and what it says
+		auto idleTile = [&]()
+		{
+			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+			view.icon->setImage(":/nowplaying.svg");
+			view.icon->setOrigin(0.5f, 0.5f);
+
+			float labelH = std::min(cell * 0.3f, h * 0.28f);
+			float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
+			view.icon->setMaxSize(side * 0.7f, side * 0.7f);
+			view.icon->setPosition(w / 2, pad + side / 2);
+
+			view.label = text(theme->TextSmall.font->getSize(), pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
+			view.label->setFont(theme->TextSmall.font);
+			view.label->setText(view.name);
+		};
+
 		switch (tile.kind)
 		{
+		case HomeLayout::Kind::Continue:
+		{
+			view.game = lastPlayedGame();
+			view.name = view.game != nullptr ? view.game->getName() : _("NOTHING PLAYED YET");
+
+			if (view.game == nullptr)
+				idleTile();
+			else
+				cover(_("CONTINUE"), false, false);
+			break;
+		}
+
 		case HomeLayout::Kind::Shortcut:
 		{
 			view.game = findGame(tile.system, tile.path);
@@ -707,19 +763,7 @@ void HomeView::relayoutTiles()
 
 			if (!active)
 			{
-				// nothing: the generic icon and what it says
-				view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-				view.icon->setImage(":/nowplaying.svg");
-				view.icon->setOrigin(0.5f, 0.5f);
-
-				float labelH = std::min(cell * 0.3f, h * 0.28f);
-				float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
-				view.icon->setMaxSize(side * 0.7f, side * 0.7f);
-				view.icon->setPosition(w / 2, pad + side / 2);
-
-				view.label = text(theme->TextSmall.font->getSize(), pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
-				view.label->setFont(theme->TextSmall.font);
-				view.label->setText(view.name);
+				idleTile();
 				break;
 			}
 
@@ -809,7 +853,7 @@ void HomeView::refreshInfo()
 {
 	FileData* game = nullptr;
 	if (inDashboard() && !mDockFocus && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTileSelected < (int)mTileViews.size() &&
-		mTiles[mTileSelected].kind == HomeLayout::Kind::Shortcut)
+		(mTiles[mTileSelected].kind == HomeLayout::Kind::Shortcut || mTiles[mTileSelected].kind == HomeLayout::Kind::Continue))
 		game = mTileViews[mTileSelected].game;
 
 	std::string key = game ? game->getSystemName() + "|" + game->getPath() : "";
@@ -984,7 +1028,18 @@ void HomeView::onShow()
 		mLoaded = true;
 		mSourceStamp = stamp;
 		reload();
+		return;
 	}
+
+	// a game was played meanwhile: the tile that continues it shows the new one
+	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
+		if (mTiles[i].kind == HomeLayout::Kind::Continue)
+		{
+			if (mTileViews[i].game != lastPlayedGame())
+				relayoutTiles();
+
+			break;
+		}
 }
 
 // The drawer, from the dock or from anywhere
@@ -1009,19 +1064,12 @@ void HomeView::activateDock(int index)
 		break;
 
 	case DOCK_SCREENSHOTS:
-	{
-		// the screenshots are a system of their own, that is not in the list of systems
-		SystemData* screenshots = nullptr;
-		for (SystemData* system : SystemData::sSystemVector)
-			if (system->hasPlatformId(PlatformIds::IMAGEVIEWER))
-				screenshots = system;
-
-		if (screenshots != nullptr)
-			ViewController::get()->goToGameList(screenshots);
-		else
-			window->displayNotificationMessage(_("THERE ARE NO SCREENSHOTS"));
+		GalleryView::open(window);
 		break;
-	}
+
+	case DOCK_STATS:
+		StatsView::open(window);
+		break;
 
 	case DOCK_START:
 		if (!UIModeController::getInstance()->isUIModeKid())
@@ -1188,7 +1236,7 @@ void HomeView::activate(int index)
 		if (index >= (int)mTiles.size())
 			return;
 
-		if (mTiles[index].kind == HomeLayout::Kind::Shortcut)
+		if (mTiles[index].kind == HomeLayout::Kind::Shortcut || mTiles[index].kind == HomeLayout::Kind::Continue)
 		{
 			FileData* game = mTileViews[index].game;
 			if (game != nullptr && !isAppFile(game) && Settings::getInstance()->getBool("GameInfoOnPress"))
@@ -1238,6 +1286,9 @@ FileData* HomeView::gameOfTile(int index) const
 	const HomeLayout::Tile& tile = mTiles[index];
 	if (tile.kind == HomeLayout::Kind::Shortcut)
 		return findGame(tile.system, tile.path);
+
+	if (tile.kind == HomeLayout::Kind::Continue && index < (int)mTileViews.size())
+		return mTileViews[index].game;
 
 	if (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
 		return GameSession::runningGame();
@@ -1729,6 +1780,7 @@ void HomeView::openWidgetPicker(GuiSettings* parent)
 	add(_("DIGITAL CLOCK"), HomeLayout::Kind::DigitalClock, 3, 1);
 	add(_("ANALOG CLOCK"), HomeLayout::Kind::AnalogClock, 2, 2);
 	add(_("DATE"), HomeLayout::Kind::Date, 1, 1);
+	add(_("CONTINUE PLAYING"), HomeLayout::Kind::Continue, 2, 2);
 
 	mWindow->pushGui(s);
 }
@@ -1786,13 +1838,13 @@ void HomeView::openTileMenu()
 
 	auto menu = new GuiSideMenu(mWindow, game != nullptr ? Utils::String::toUpper(game->getName()) : _("TILE"));
 
-	if (game != nullptr && kind == HomeLayout::Kind::Shortcut && !isAppFile(game) && ViewController::get()->tabsEnabled())
+	if (game != nullptr && (kind == HomeLayout::Kind::Shortcut || kind == HomeLayout::Kind::Continue) && !isAppFile(game) && ViewController::get()->tabsEnabled())
 		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
 
 	menu->addEntry(_("MOVE"), [this] { startTileMode(TileMode::Move); });
 	menu->addEntry(_("RESIZE"), [this] { startTileMode(TileMode::Resize); });
 
-	if (game != nullptr)
+	if (game != nullptr && kind != HomeLayout::Kind::Continue)
 		menu->addEntry(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
 
 	if (kind != HomeLayout::Kind::NowPlaying)
@@ -2205,6 +2257,20 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	Renderer::popClipRect();
 }
 
+// The solid color of each widget, taken from the color sets of imago (deep blue, GameCube purple, pink, aqua green)
+static unsigned int widgetColor(HomeLayout::Kind kind)
+{
+	switch (kind)
+	{
+	case HomeLayout::Kind::NowPlaying: return 0x0C3C9AFF;
+	case HomeLayout::Kind::DigitalClock:
+	case HomeLayout::Kind::AnalogClock: return 0x4B36A8FF;
+	case HomeLayout::Kind::Date: return 0xB0346FFF;
+	case HomeLayout::Kind::Continue: return 0x0A8F82FF;
+	default: return 0;
+	}
+}
+
 void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h)
 {
 	auto theme = ThemeData::getMenuTheme();
@@ -2219,12 +2285,11 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	Renderer::setMatrix(tileTrans);
 
 	bool marked = selected && !mDockFocus;
-	bool idle = tile.kind == HomeLayout::Kind::NowPlaying && !GameSession::isActive();
+	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
+	const unsigned int widget = widgetColor(tile.kind);
+	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
-	// with nothing running, the tile has a color of its own
-	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, idle ? 0x35506BFF : faint(lightScheme() ? 0x1C : 0x14), radius);
-
-	unsigned int textColor = idle ? 0xFFFFFFFF : theme->Text.color;
+	unsigned int textColor = widget != 0 ? 0xFFFFFFFF : theme->Text.color;
 
 	switch (tile.kind)
 	{
@@ -2243,9 +2308,17 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		break;
 
 	case HomeLayout::Kind::Shortcut:
+	case HomeLayout::Kind::Continue:
 		// as the tile of what is running, but without words: they are at the foot of the screen
 		if (view.small && view.label && view.icon)
 			renderRunning(tileTrans, view, x, y, w, h, textColor, false, radius);
+		else if (view.icon && view.label)
+		{
+			// (nothing played yet)
+			view.icon->render(tileTrans);
+			view.label->setColor(textColor);
+			view.label->render(tileTrans);
+		}
 		break;
 
 	case HomeLayout::Kind::AnalogClock:

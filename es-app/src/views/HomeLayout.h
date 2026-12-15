@@ -16,7 +16,8 @@ namespace HomeLayout
 		DigitalClock,
 		AnalogClock,
 		Date,
-		NowPlaying    // what is running: always one, it can be moved and resized but not removed
+		NowPlaying,   // what is running: always one, it can be moved and resized but not removed
+		Continue      // the game that was played last, to go on with it
 	};
 
 	struct Tile

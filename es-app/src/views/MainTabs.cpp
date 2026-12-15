@@ -53,6 +53,11 @@ unsigned int menuPanelColor()
 	return color;
 }
 
+unsigned int faintText(unsigned int alpha)
+{
+	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
+}
+
 bool lightScheme()
 {
 	const unsigned int text = ThemeData::getMenuTheme()->Text.color;

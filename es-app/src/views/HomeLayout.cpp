@@ -49,6 +49,7 @@ namespace HomeLayout
 		case Kind::AnalogClock: return "analog";
 		case Kind::Date: return "date";
 		case Kind::NowPlaying: return "playing";
+		case Kind::Continue: return "continue";
 		default: return "digital";
 		}
 	}
@@ -60,6 +61,7 @@ namespace HomeLayout
 		else if (name == "analog") kind = Kind::AnalogClock;
 		else if (name == "date") kind = Kind::Date;
 		else if (name == "playing") kind = Kind::NowPlaying;
+		else if (name == "continue") kind = Kind::Continue;
 		else return false;
 
 		return true;

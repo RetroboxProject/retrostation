@@ -82,7 +82,7 @@ private:
 		std::unique_ptr<TextComponent> small; // the date, the weekday
 	};
 
-	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_START, DOCK_POWER, DOCK_COUNT };
+	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_STATS, DOCK_START, DOCK_POWER, DOCK_COUNT };
 
 	// the dock and the card of the running game
 	float dockHeight() const;
@@ -143,6 +143,7 @@ private:
 	void openGameInfo(FileData* game);
 	void openFreeCellMenu();
 	void applyTitle();
+	FileData* lastPlayedGame() const;
 	void stepDirection(int dx, int dy);
 	int tileAtCell(int col, int row) const;
 	bool freeCellAt(int x, int y);

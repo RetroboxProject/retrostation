@@ -41,6 +41,9 @@ float sectionFadeOpacity(float elapsed);
 // of the screen
 unsigned int menuPanelColor();
 
+// The color of the text of the menus with that opacity (0 to 255): what is laid over a page to make a surface
+unsigned int faintText(unsigned int alpha);
+
 // A theme with a light scheme (dark text on light menus): by the color of the text of the menus
 bool lightScheme();
 float panelRadius(float height);

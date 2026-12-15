@@ -28,7 +28,7 @@ StatusBar::StatusBar(Window* window)
 	mClock = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mNetwork->setIcons(":/network.svg", ":/network.svg");
 
-	mHeight = std::max(20.0f, Renderer::getScreenHeight() * 0.036f);
+	mHeight = std::max(20.0f, Renderer::getScreenHeight() * 0.045f);
 
 	mPads->setTextures(":/status/gamepad.svg", ":/status/gun.svg", ":/status/wheel.svg");
 	mPads->setSpacing(mHeight * 0.3f);
@@ -95,7 +95,7 @@ void StatusBar::layout()
 	const float W = (float)Renderer::getScreenWidth();
 	const float gap = mHeight * 0.4f;
 	const float margin = W * 0.012f;
-	const float top = Renderer::getScreenHeight() * 0.014f;
+	const float top = Renderer::getScreenHeight() * 0.012f;
 
 	auto textWidth = [](TextComponent* text, const char* widest)
 	{
