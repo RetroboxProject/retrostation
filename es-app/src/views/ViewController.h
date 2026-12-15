@@ -68,6 +68,11 @@ public:
 	// the Game view. Start and the dock of Home move between them.
 	void goToTab(MainTab tab);
 	MainTab getTab() const { return mTab; }
+
+	// What a game is: the Game view shows it, with a button to play it, and back returns to where it was
+	// asked from (Home or the library)
+	void showGameInfo(FileData* game);
+	void closeGameInfo();
 	bool tabsEnabled() const;
 	void ReloadAndGoToStart();
 
@@ -136,6 +141,9 @@ private:
 	static ViewController* sInstance;
 
 	void playViewTransition(bool forceImmediate);
+
+	MainTab mInfoReturn = TAB_HOME;
+	bool mShowingInfo = false;
 
 	// Home mode: another game is asked for while one runs (see GameSession::quitThen)
 	void askToReplaceRunningGame(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions);

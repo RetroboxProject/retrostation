@@ -10,7 +10,6 @@
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiTileArtPicker.h"
 #include "guis/GuiSideMenu.h"
-#include "views/GameView.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/ImagoPalette.h"
 #include "Paths.h"
@@ -1107,8 +1106,7 @@ void HomeView::activate(int index)
 // What a game is: its info, with a button to play it
 void HomeView::openGameInfo(FileData* game)
 {
-	if (game != nullptr)
-		GameView::showInfo(mWindow, game);
+	ViewController::get()->showGameInfo(game);
 }
 
 // The tiles changed (not saved yet): the cells, the views and the scroll follow
@@ -1606,7 +1604,7 @@ void HomeView::openTileMenu()
 
 	auto menu = new GuiSideMenu(mWindow, game != nullptr ? Utils::String::toUpper(game->getName()) : _("TILE"));
 
-	if (game != nullptr && kind == HomeLayout::Kind::Shortcut && !isAppFile(game))
+	if (game != nullptr && kind == HomeLayout::Kind::Shortcut && !isAppFile(game) && ViewController::get()->tabsEnabled())
 		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
 
 	menu->addEntry(_("MOVE"), [this] { startTileMode(TileMode::Move); });

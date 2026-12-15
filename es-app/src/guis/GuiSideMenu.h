@@ -8,8 +8,9 @@
 #include "GuiComponent.h"
 #include "components/MenuComponent.h"
 
-// A short menu that comes in from the right edge, as the options of a game do: a title and some entries.
-// Choosing an entry closes the menu and then runs what it does; back closes it.
+// A menu that comes in from the right edge (or fills the screen with full screen menus): a title and its
+// entries. Choosing an entry through addEntry() closes the menu and then runs what it does; back or
+// select close it. The options of a game are built on it.
 class GuiSideMenu : public GuiComponent
 {
 public:
@@ -19,13 +20,17 @@ public:
 
 	// lays it out and puts it on the screen (after the entries are in)
 	void open();
+	void close();
 
 	bool input(InputConfig* config, Input input) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 
-private:
+protected:
+	// sizes the menu and starts its entrance; for the ones that are put on the screen by someone else
+	void layout();
+
 	MenuComponent mMenu;
 };
 

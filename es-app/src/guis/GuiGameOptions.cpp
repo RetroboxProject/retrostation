@@ -1,7 +1,6 @@
 #include "GameSession.h"
 #include "GuiGameOptions.h"
 #include "views/HomeView.h"
-#include "views/GameView.h"
 #include "guis/GuiRommDownload.h"
 #include "romm/RommDownloader.h"
 #include "guis/GuiGamelistFilter.h"
@@ -36,8 +35,7 @@
 #include "guis/GuiRommSaves.h"
 #include "SystemConf.h"
 
-GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(window),
-	mMenu(window, game->getName()), mReloadAll(false)
+GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(window, game->getName()), mReloadAll(false)
 {
 	mHasAdvancedGameOptions = false;
 
@@ -67,7 +65,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 
 	// the info of a game has its manual, its video and its pictures, and a button to play it: the menu
 	// does not need those entries (what it keeps is not in the info)
-	const bool hasInfo = game->getType() == GAME && !isImageViewer;
+	const bool hasInfo = game->getType() == GAME && !isImageViewer && ViewController::get()->tabsEnabled();
 	if (hasInfo)
 	{
 		hasManual = false;
@@ -164,12 +162,11 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 
 		if (hasInfo)
 		{
-			mMenu.addEntry(_("INFO"), false, [window, game, this]
+			mMenu.addEntry(_("INFO"), false, [game, this]
 			{
-				Window* w = window;
 				FileData* g = game;
 				this->close();
-				GameView::showInfo(w, g);
+				ViewController::get()->showGameInfo(g);
 			});
 		}
 
@@ -514,28 +511,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 		});
 	}
 
-	if (Renderer::ScreenSettings::fullScreenMenus())
-	{
-		mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
-
-		mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.85f);
-		setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-		mMenu.animateTo(Vector2f((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2));
-	}
-	else
-	{
-		float w = Math::min(Renderer::getScreenWidth() * 0.5, ThemeData::getMenuTheme()->Text.font->sizeText("S").x() * 33.0f);
-		w = Math::max(w, Renderer::getScreenWidth() / 3.0f);
-
-		mMenu.setSize(w, Renderer::getScreenHeight() + 2);
-		/*mMenu.animateTo(
-			Vector2f(-w, -1),
-			Vector2f(-1, -1), AnimateFlags::OPACITY | AnimateFlags::POSITION);
-			*/
-		mMenu.animateTo(
-			Vector2f(Renderer::getScreenWidth(), -1),
-			Vector2f(Renderer::getScreenWidth() - w -1, -1), AnimateFlags::OPACITY | AnimateFlags::POSITION);
-	}
+	layout();
 }
 
 GuiGameOptions::~GuiGameOptions()
@@ -643,12 +619,6 @@ void GuiGameOptions::openMetaDataEd()
 
 bool GuiGameOptions::input(InputConfig* config, Input input)
 {
-	if ((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("select", input)) && input.value)
-	{
-		close();
-		return true;
-	}
-
 	if (mHasAdvancedGameOptions && config->isMappedTo("x", input) && input.value)
 	{
 		GuiMenu::popGameConfigurationGui(mWindow, mGame);
@@ -656,7 +626,7 @@ bool GuiGameOptions::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	return mMenu.input(config, input);
+	return GuiSideMenu::input(config, input);
 }
 
 HelpStyle GuiGameOptions::getHelpStyle()
@@ -668,8 +638,7 @@ HelpStyle GuiGameOptions::getHelpStyle()
 
 std::vector<HelpPrompt> GuiGameOptions::getHelpPrompts()
 {
-	auto prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("CLOSE"), [&] { close(); }));
+	auto prompts = GuiSideMenu::getHelpPrompts();
 
 	if (mHasAdvancedGameOptions)
 	{
@@ -722,27 +691,5 @@ void GuiGameOptions::deleteCollection()
 
 }
 
-void GuiGameOptions::close()
-{
-	delete this;
-}
 
-bool GuiGameOptions::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
-{
-	if (pResult)
-		pResult->push_back(this);
 
-	GuiComponent::hitTest(x, y, parentTransform, pResult);
-	return true;
-}
-
-bool GuiGameOptions::onMouseClick(int button, bool pressed, int x, int y)
-{
-	if (pressed && button == 1 && !mMenu.isMouseOver())
-	{
-		close();
-		return true;
-	}
-
-	return (button == 1);
-}

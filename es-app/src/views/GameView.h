@@ -26,11 +26,10 @@ public:
 	// the view of the game that is open (it is a tab)
 	explicit GameView(Window* window);
 
-	// the same view for any game, as a popup over whatever is on screen, with a button to play it
-	GameView(Window* window, FileData* game);
-
-	// what a game is: its info (opens the popup, which closes itself)
-	static void showInfo(Window* window, FileData* game);
+	// The tab shows the game that is open; with an info game it shows that one instead (what any game is,
+	// with a button to play it), until it is left. Null goes back to the open game.
+	void setInfoGame(FileData* game);
+	bool isInfo() const { return mInfo; }
 
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
@@ -63,7 +62,6 @@ private:
 
 	void reload();
 	bool isOpenGame() const;
-	void closePopup(bool play);
 	void relayout();
 	void ensureThumbVisible();
 	void clampScroll();
@@ -131,10 +129,8 @@ private:
 	int mPressY;
 	float mPressDescScroll;
 
-	// info of a game that is not the open one: a popup that ends with its own button or with back
+	// the info of a game that is not the open one
 	bool mInfo;
-	bool mClosing;
-	bool mPlay;
 
 	bool mPressed;
 	bool mDragging;

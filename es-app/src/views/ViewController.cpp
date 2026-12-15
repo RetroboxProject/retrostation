@@ -150,7 +150,11 @@ void ViewController::startTabTransition(MainTab from, MainTab to)
 
 void ViewController::goToTab(MainTab tab)
 {
-	if (!tabsEnabled() || (tab == TAB_GAME && !GameSession::isActive()))
+	// the Game view of any other way is the one of the open game, not an info
+	if (tab == TAB_GAME && !mShowingInfo && mGameView != nullptr)
+		mGameView->setInfoGame(nullptr);
+
+	if (!tabsEnabled() || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
 
 	if (tab == mTab)
@@ -187,8 +191,34 @@ void ViewController::showLibrary()
 // The Game view exists while a game is open: when the game is over, it is not left standing there
 void ViewController::updateTabs()
 {
-	if (mTab == TAB_GAME && !GameSession::isActive())
+	if (mTab == TAB_GAME && !GameSession::isActive() && !(mGameView != nullptr && mGameView->isInfo()))
 		goToTab(TAB_LIBRARY);
+}
+
+void ViewController::showGameInfo(FileData* game)
+{
+	if (game == nullptr || !tabsEnabled())
+		return;
+
+	auto view = std::static_pointer_cast<GameView>(getTabView(TAB_GAME));
+	view->setInfoGame(game->getSourceFileData());
+
+	if (mTab != TAB_GAME)
+		mInfoReturn = mTab;
+
+	mShowingInfo = true;
+	goToTab(TAB_GAME);
+	mShowingInfo = false;
+}
+
+void ViewController::closeGameInfo()
+{
+	// the open game is a Game view of its own: back to where the info was asked from
+	const MainTab back = mInfoReturn == TAB_GAME ? TAB_HOME : mInfoReturn;
+	if (mGameView != nullptr)
+		mGameView->setInfoGame(nullptr);
+
+	goToTab(back);
 }
 
 // The first time, ES starts in Home (StartupSection "library" starts where the library is)

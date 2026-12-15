@@ -77,7 +77,7 @@ namespace
 GameView::GameView(Window* window)
 	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(2), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
 	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0), mPressDescScroll(0),
-	mInfo(false), mClosing(false), mPlay(false), mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
+	mInfo(false), mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
 	mLogo = std::unique_ptr<ImageComponent>(new ImageComponent(window));
@@ -91,20 +91,20 @@ GameView::GameView(Window* window)
 	reload();
 }
 
-GameView::GameView(Window* window, FileData* game) : GameView(window)
+void GameView::setInfoGame(FileData* game)
 {
-	mInfo = true;
-	mGame = game;
-	mGameName = game->getName();
-	reload();
-}
-
-void GameView::showInfo(Window* window, FileData* game)
-{
-	if (game == nullptr)
+	if (game == nullptr && !mInfo)
 		return;
 
-	window->pushGui(new GameView(window, game->getSourceFileData()));
+	mInfo = game != nullptr;
+	mGame = game;
+	mGameName = game != nullptr ? game->getName() : "";
+	mFocus = Focus::Actions;
+	mDescScroll = 0;
+	mDescPhase = 0;
+	mDescTimer = DESC_PAUSE;
+	mDescIdle = 0;
+	reload();
 }
 
 // the game of this view is the one that is running (the info of a game is not always)
@@ -508,10 +508,11 @@ void GameView::onSizeChanged()
 // ---------------------------------------------------------------------------------------------
 // actions
 
+// The open game comes back; any other is launched (from here: the view is what is left on the screen)
 void GameView::resume()
 {
-	if (mInfo)
-		closePopup(true);
+	if (mInfo && !isOpenGame())
+		ViewController::get()->launch(mGame);
 	else
 		GameSession::resume();
 }
@@ -521,13 +522,6 @@ void GameView::askClose()
 	// the info of a game that is not open has nothing to close
 	if (!mInfo || isOpenGame())
 		GameSession::confirmClose(mWindow);
-}
-
-// The popup is over when it has been left: it goes in update(), out of its own input
-void GameView::closePopup(bool play)
-{
-	mClosing = true;
-	mPlay = play;
 }
 
 // The same dialog as the one of the game list; the game that runs cannot be deleted from it
@@ -639,7 +633,7 @@ bool GameView::input(InputConfig* config, Input input)
 
 	if (mInfo && config->isMappedTo(BUTTON_BACK, input))
 	{
-		closePopup(false);
+		ViewController::get()->closeGameInfo();
 		return true;
 	}
 
@@ -755,27 +749,6 @@ void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
-	if (mClosing)
-	{
-		// what it was for, once it is out of the way: the popup does not outlive this
-		FileData* game = mGame;
-		const bool play = mPlay;
-		Window* window = mWindow;
-		const bool open = isOpenGame();
-
-		delete this;
-
-		if (play && game != nullptr)
-		{
-			if (open)
-				GameSession::resume();
-			else
-				ViewController::get()->launch(game);
-		}
-		(void)window;
-		return;
-	}
-
 	mStatus->update(deltaTime);
 
 	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
@@ -812,10 +785,15 @@ void GameView::update(int deltaTime)
 
 	// another game, or the same one found again after the lists were rebuilt
 	mClockElapsed += deltaTime;
-	if (mClockElapsed >= 1000 && !mInfo)
+	if (mClockElapsed >= 1000)
 	{
 		mClockElapsed = 0;
-		if (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName)
+
+		// the game of the info is now the one that is open: this is the view of that game
+		if (mInfo && isOpenGame())
+			mInfo = false;
+
+		if (!mInfo && (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName))
 			reload();
 	}
 }
@@ -1115,13 +1093,6 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (!mDragging)
 	{
-		// the popup is left by touching what is around it
-		if (mInfo && !inside(Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()), x, y))
-		{
-			closePopup(false);
-			return true;
-		}
-
 		for (int i = 0; i < 3; i++)
 			if (iconEnabled(i) && inside(iconRect(i), x, y))
 			{
