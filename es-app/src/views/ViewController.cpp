@@ -17,6 +17,8 @@
 #include "views/gamelist/VideoGameListView.h"
 #include "views/gamelist/CarouselGameListView.h"
 #include "views/SystemView.h"
+#include "views/StatsView.h"
+#include "views/GalleryView.h"
 #include "views/UIModeController.h"
 #include "FileFilterIndex.h"
 #include "Log.h"
@@ -129,6 +131,16 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 		if (!mHomeView)
 			mHomeView = std::make_shared<HomeView>(mWindow);
 		return mHomeView;
+
+	case TAB_STATS:
+		if (!mStatsView)
+			mStatsView = std::make_shared<StatsView>(mWindow);
+		return mStatsView;
+
+	case TAB_GALLERY:
+		if (!mGalleryView)
+			mGalleryView = std::make_shared<GalleryView>(mWindow);
+		return mGalleryView;
 
 	case TAB_GAME:
 		if (!mGameView)
@@ -1394,53 +1406,23 @@ bool ViewController::input(InputConfig* config, Input input)
 
 MainScreen ViewController::getScreen() const
 {
-	if (mPushedScreen != SCREEN_HOME)
-		return mPushedScreen;
-
 	switch (mTab)
 	{
 	case TAB_LIBRARY: return SCREEN_LIBRARY;
 	case TAB_GAME: return SCREEN_GAME;
+	case TAB_STATS: return SCREEN_STATS;
+	case TAB_GALLERY: return SCREEN_GALLERY;
 	default: break;
 	}
 
 	return mHomeView && mHomeView->inApps() ? SCREEN_APPS : SCREEN_HOME;
 }
 
-void ViewController::registerScreen(MainScreen screen, const std::function<void()>& close)
-{
-	mPushedScreen = screen;
-	mPushedClose = close;
-}
-
-void ViewController::unregisterScreen(MainScreen screen)
-{
-	if (mPushedScreen == screen)
-	{
-		mPushedScreen = SCREEN_HOME;
-		mPushedClose = nullptr;
-	}
-}
-
-// Whatever hangs from Home goes away: the gallery or the statistics are closed, the apps give way to the tiles
+// The apps give way to the tiles
 void ViewController::closeScreen()
 {
-	if (mPushedScreen != SCREEN_HOME && mPushedClose)
-		mPushedClose();
-	else if (mHomeView && mHomeView->inApps())
+	if (mTab == TAB_HOME && mHomeView && mHomeView->inApps())
 		mHomeView->showDashboard();
-}
-
-void ViewController::renderStatusBar(const Transform4x4f& trans)
-{
-	if (mStatusBar != nullptr)
-		mStatusBar->render(trans);
-}
-
-void ViewController::updateStatusBar(int deltaTime)
-{
-	if (mStatusBar != nullptr)
-		mStatusBar->update(deltaTime);
 }
 
 void ViewController::update(int deltaTime)
@@ -1566,12 +1548,21 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 		float t = std::min(1.0f, mTabProgress / SECTION_SLIDE_TIME);
 		float p = t * t * (3.0f - 2.0f * t);
 		float W = (float)Renderer::getScreenWidth();
+		float H = (float)Renderer::getScreenHeight();
 		float dir = to > mFromTab ? 1.0f : -1.0f; // towards where the one that comes in is
 
+		// what hangs below Home comes up from under it, and goes back down
+		const bool vertical = (belowHome(to) && mFromTab == TAB_HOME) || (belowHome(mFromTab) && to == TAB_HOME);
+		if (vertical)
+			dir = belowHome(to) ? 1.0f : -1.0f;
+
+		const Vector3f outMove = vertical ? Vector3f(0, -dir * p * H, 0) : Vector3f(-dir * p * W, 0, 0);
+		const Vector3f inMove = vertical ? Vector3f(0, dir * (1.0f - p) * H, 0) : Vector3f(dir * (1.0f - p) * W, 0, 0);
+
 		Transform4x4f out = parentTrans;
-		out.translate(Vector3f(-dir * p * W, 0, 0));
+		out.translate(outMove);
 		Transform4x4f in = parentTrans;
-		in.translate(Vector3f(dir * (1.0f - p) * W, 0, 0));
+		in.translate(inMove);
 
 		renderTabView(mFromTab, out);
 		renderTabView(to, in);
@@ -1906,6 +1897,8 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 
 	mHomeView.reset();
 	mGameView.reset();
+	mStatsView.reset();
+	mGalleryView.reset();
 
 	// Retrobox: the overlay follows the theme just loaded
 	RetroboxMenuTheme::exportMenuTheme();
@@ -1943,6 +1936,8 @@ void ViewController::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 
 	mHomeView.reset();
 	mGameView.reset();
+	mStatsView.reset();
+	mGalleryView.reset();
 }
 
 

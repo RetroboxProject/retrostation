@@ -511,7 +511,7 @@ bool SystemView::input(InputConfig* config, Input input)
 
 		if (config->isMappedTo("select", input))
 		{
-			GuiMenu::openQuitMenu_static(mWindow, true);
+			GuiMenu::openQuitMenu_static(mWindow, true, true, false); // (no way out of ES or to turn off from here)
 			return true;
 		}
 

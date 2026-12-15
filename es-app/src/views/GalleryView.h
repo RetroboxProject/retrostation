@@ -6,7 +6,6 @@
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
-#include "views/SlideIn.h"
 #include "views/Wallpaper.h"
 
 #include <map>
@@ -22,11 +21,11 @@ class SystemData;
 class GalleryView : public GuiComponent
 {
 public:
-	// Opens it over what is on screen
-	static void open(Window* window);
+	explicit GalleryView(Window* window);
 
-	~GalleryView() override;
+	static bool hasScreenshots();
 
+	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
@@ -41,8 +40,6 @@ private:
 		FileData* file;
 	};
 
-	explicit GalleryView(Window* window);
-
 	void load();
 	void relayout();
 	void move(int dx, int dy);
@@ -50,7 +47,7 @@ private:
 	void openMenu();
 	void confirmDelete();
 	void deleteSelected();
-	void startClose();
+	void close();
 	ImageComponent* thumbnail(int index);
 
 	std::vector<Entry> mEntries;
@@ -71,8 +68,6 @@ private:
 	float mTarget;
 	int mHeldDx, mHeldDy, mHeldMs;
 	MultiStateInput mOKButton;
-	SlideIn mSlide;
-	bool mDeleting;
 };
 
 #endif

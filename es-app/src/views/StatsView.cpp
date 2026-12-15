@@ -1,9 +1,7 @@
 #include "views/StatsView.h"
 
 #include "guis/GuiSettings.h"
-#include "guis/GuiMenu.h"
 #include "views/MainTabs.h"
-#include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -67,11 +65,6 @@ namespace
 	}
 }
 
-void StatsView::open(Window* window)
-{
-	window->pushGui(new StatsView(window));
-}
-
 // How many entries the lists can have
 static const int TOP_STEPS[] = { 5, 10, 25, 50, 100 };
 
@@ -80,11 +73,9 @@ static const int REPEAT_RATE = 85;
 
 StatsView::StatsView(Window* window)
 	: GuiComponent(window), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0), mScroll(0), mTarget(0),
-	mHeldDy(0), mHeldMs(0), mDeleting(false)
+	mHeldDy(0), mHeldMs(0)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	setTag("screen");
-	ViewController::get()->registerScreen(SCREEN_STATS, [this] { startClose(); }); // (Window keeps it on screen under the menus that open over it)
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
 	for (SystemData* system : SystemData::sSystemVector)
@@ -94,22 +85,25 @@ StatsView::StatsView(Window* window)
 	rebuild();
 }
 
-StatsView::~StatsView()
-{
-	ViewController::get()->unregisterScreen(SCREEN_STATS);
-}
-
-void StatsView::startClose()
+// Back to Home, which is where the statistics hang from
+void StatsView::close()
 {
 	mHeldDy = 0;
-	mSlide.close();
+	ViewController::get()->goToTab(TAB_HOME);
+}
+
+// What was played may have changed since it was last shown
+void StatsView::onShow()
+{
+	GuiComponent::onShow();
+	mHeldDy = 0;
+	rebuild();
 }
 
 // The menu of Select, as the one of Home: the filter and how many entries the lists have; both are kept
 void StatsView::openOptions()
 {
 	auto s = new GuiSettings(mWindow, _("STATISTICS"), "", nullptr, true);
-	s->setTag("popup"); // (the statistics stay on screen under it)
 
 	std::vector<std::pair<std::string, std::string>> systems;
 	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));
@@ -354,16 +348,6 @@ void StatsView::scrollBy(int lines)
 
 bool StatsView::input(InputConfig* config, Input input)
 {
-	if (mSlide.closing())
-		return true;
-
-	// the menu of Start opens here too, without what is of the library
-	if (config->isMappedTo("start", input) && input.value != 0 && !UIModeController::getInstance()->isUIModeKid())
-	{
-		mWindow->pushGui(new GuiMenu(mWindow));
-		return true;
-	}
-
 	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
 	if (dy != 0)
 	{
@@ -389,7 +373,7 @@ bool StatsView::input(InputConfig* config, Input input)
 
 		if (config->isMappedTo(BUTTON_BACK, input))
 		{
-			startClose();
+			close();
 			return true;
 		}
 	}
@@ -400,19 +384,10 @@ bool StatsView::input(InputConfig* config, Input input)
 void StatsView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
-	ViewController::get()->updateStatusBar(deltaTime);
 
 	// the repeat ends when something else has the input (its release would not come here)
-	if (mWindow->peekGui() != this)
+	if (mWindow->peekGui() != ViewController::get())
 		mHeldDy = 0;
-
-	mSlide.update(deltaTime);
-	if (mSlide.finished() && !mDeleting)
-	{
-		mDeleting = true;
-		mWindow->postToUiThread([this] { delete this; });
-		return;
-	}
 
 	if (mHeldDy != 0)
 	{
@@ -432,9 +407,7 @@ void StatsView::update(int deltaTime)
 
 void StatsView::render(const Transform4x4f& parentTrans)
 {
-	const Transform4x4f fixed = parentTrans * getTransform();
-	Transform4x4f trans = fixed;
-	trans.translate(Vector3f(0.0f, mSlide.offset(mSize.y()), 0.0f));
+	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 
@@ -480,7 +453,6 @@ void StatsView::render(const Transform4x4f& parentTrans)
 		Renderer::drawRect(mSize.x() - mSize.x() * 0.015f, barY, barW, barH, ThemeData::getMenuTheme()->Text.color & 0xFFFFFFA0);
 	}
 
-	ViewController::get()->renderStatusBar(fixed);
 }
 
 std::vector<HelpPrompt> StatsView::getHelpPrompts()

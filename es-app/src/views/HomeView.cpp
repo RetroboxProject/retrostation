@@ -1023,8 +1023,8 @@ void HomeView::onShow()
 	GuiComponent::onShow();
 
 	// (a direction that was held when Home went away has no release to end it)
+	// (what has the cursor, the dock or a tile, stays as it was left)
 	mHeldDx = mHeldDy = 0;
-	mDockFocus = false;
 
 	const size_t stamp = sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
@@ -1068,11 +1068,14 @@ void HomeView::activateDock(int index)
 		break;
 
 	case DOCK_SCREENSHOTS:
-		GalleryView::open(window);
+		if (GalleryView::hasScreenshots())
+			ViewController::get()->goToTab(TAB_GALLERY);
+		else
+			window->displayNotificationMessage(_("THERE ARE NO SCREENSHOTS"));
 		break;
 
 	case DOCK_STATS:
-		StatsView::open(window);
+		ViewController::get()->goToTab(TAB_STATS);
 		break;
 
 	case DOCK_START:
@@ -1669,6 +1672,9 @@ void HomeView::openMenu()
 		else
 			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("HOME NAME"), current, set, false));
 	});
+
+	// the same quick access as the menu of Select of the systems (the song, the screensaver, the manual, the plane mode)
+	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openMenu(); });
 
 	mWindow->pushGui(s);
 }

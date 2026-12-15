@@ -5192,23 +5192,10 @@ void GuiMenu::openQuitMenu()
   GuiMenu::openQuitMenu_static(mWindow, false, false);
 }
 
-void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool animate)
+// What is quick to reach from the menus of Select: the song that plays, the screensaver, the manual and the plane
+// mode. `reopen` shows the menu again when one of them changes it (the song).
+void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen)
 {
-	if (!quickAccessMenu && Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
-	{
-		window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
-			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
-			_("NO"), nullptr));
-		return;
-	}
-
-	// (the quit menu slides in as the Start menu does, when it is opened from Home)
-	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, animate && !quickAccessMenu);
-	s->setCloseButton("select");
-
-
-	if (quickAccessMenu)
-	{
     		s->addGroup(_("QUICK ACCESS"));
             if (AudioManager::getInstance()->isSongPlaying())
             {
@@ -5230,15 +5217,14 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
                     s->addWithDescription(_("SKIP TO THE NEXT SONG"),
                                           _("NOW PLAYING") + ": " + songName,
                                           nullptr,
-                                          [s, window, streaming, musicService]()
+                                          [s, window, streaming, musicService, reopen]()
                                           {
-                                              Window* w = window;
                                               std::string trackId = streaming ? musicService->getStatus().trackId : "";
                                               AudioManager::getInstance()->playRandomMusic(false);
                                               if (streaming)
                                                   musicService->waitForTrackChange(trackId);
                                               delete s;
-                                              GuiMenu::openQuitMenu_static(w, true, false);
+                                              reopen();
                                           },
                                           "iconSound");
 
@@ -5268,14 +5254,13 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
                         {
                             s->addWithDescription(_("REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"), "",
                                               nullptr,
-                                              [s, window, currentSongPath, fileNameWithoutExt]()
+                                              [s, window, currentSongPath, fileNameWithoutExt, reopen]()
                                               {
-                                                  Window* w = window;
-                                                  if (FavoriteMusicManager::getInstance().removeSongFromFavorites(currentSongPath, fileNameWithoutExt, window))
+                                                      if (FavoriteMusicManager::getInstance().removeSongFromFavorites(currentSongPath, fileNameWithoutExt, window))
                                                   {
                                                       AudioManager::getInstance()->playRandomMusic(true);
                                                       delete s;
-                                                      GuiMenu::openQuitMenu_static(w, true, false);
+                                                      reopen();
                                                   }
                                               },
                                               "iconSound");
@@ -5284,15 +5269,14 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
                         {
                             s->addWithDescription(_("SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"), "",
                                               nullptr,
-                                              [s, window, currentSongPath, fileNameWithoutExt]()
+                                              [s, window, currentSongPath, fileNameWithoutExt, reopen]()
                                               {
-                                                  Window* w = window;
-                                                  if (FavoriteMusicManager::getInstance().saveSongToFavorites(currentSongPath, fileNameWithoutExt, window))
+                                                      if (FavoriteMusicManager::getInstance().saveSongToFavorites(currentSongPath, fileNameWithoutExt, window))
                                                   {
                                                       Settings::getInstance()->saveFile();
                                                       AudioManager::getInstance()->playRandomMusic(true);
                                                       delete s;
-                                                      GuiMenu::openQuitMenu_static(w, true, false);
+                                                      reopen();
                                                   }
                                               },
                                               "iconSound");
@@ -5341,45 +5325,67 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 					}, "iconPlanemode");
 			}
 		}
+	
+}
+
+void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool animate, bool withQuit)
+{
+	if (!quickAccessMenu && Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
+	{
+		window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
+			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
+			_("NO"), nullptr));
+		return;
 	}
+
+	// (the quit menu slides in as the Start menu does, when it is opened from Home)
+	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, animate && !quickAccessMenu);
+	s->setCloseButton("select");
+
 
 	if (quickAccessMenu)
-		s->addGroup(_("QUIT"));
+		addQuickAccessEntries(s, window, [window, withQuit] { openQuitMenu_static(window, true, false, withQuit); });
 
-	s->addEntry(_("RESTART SYSTEM"), false, [window] {
-		window->pushGui(new GuiMsgBox(window, _("REALLY RESTART?"),
-			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); },
-			_("NO"), nullptr));
-	}, "iconRestart");
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
+	if (withQuit)
 	{
-		s->addEntry(_("SUSPEND SYSTEM"), false, [window, s] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY SUSPEND ?"),
-				_("YES"), [s] { s->close(); ApiSystem::getInstance()->suspend(); },
+		if (quickAccessMenu)
+			s->addGroup(_("QUIT"));
+
+		s->addEntry(_("RESTART SYSTEM"), false, [window] {
+			window->pushGui(new GuiMsgBox(window, _("REALLY RESTART?"),
+				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); },
+				_("NO"), nullptr));
+		}, "iconRestart");
+
+		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
+		{
+			s->addEntry(_("SUSPEND SYSTEM"), false, [window, s] {
+				window->pushGui(new GuiMsgBox(window, _("REALLY SUSPEND ?"),
+					_("YES"), [s] { s->close(); ApiSystem::getInstance()->suspend(); },
+					_("NO"), nullptr));
+			}, "iconFastShutdown");
+		}
+
+		s->addEntry(_("SHUTDOWN SYSTEM"), false, [window] {
+			window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN?"),
+				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::SHUTDOWN); },
+				_("NO"), nullptr));
+		}, "iconShutdown");
+
+		s->addWithDescription(_("FAST SHUTDOWN SYSTEM"),_("Shutdown without saving metadata."), nullptr, [window] {
+			window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN WITHOUT SAVING METADATA?"),
+				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::FAST_SHUTDOWN); },
 				_("NO"), nullptr));
 		}, "iconFastShutdown");
-	}
 
-	s->addEntry(_("SHUTDOWN SYSTEM"), false, [window] {
-		window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN?"),
-			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::SHUTDOWN); },
-			_("NO"), nullptr));
-	}, "iconShutdown");
-
-	s->addWithDescription(_("FAST SHUTDOWN SYSTEM"),_("Shutdown without saving metadata."), nullptr, [window] {
-		window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN WITHOUT SAVING METADATA?"),
-			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::FAST_SHUTDOWN); },
-			_("NO"), nullptr));
-	}, "iconFastShutdown");
-
-	if (Settings::getInstance()->getBool("ShowExit"))
-	{
-		s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
-				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
-				_("NO"), nullptr));
-		}, "iconQuit");
+		if (Settings::getInstance()->getBool("ShowExit"))
+		{
+			s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
+				window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
+					_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
+					_("NO"), nullptr));
+			}, "iconQuit");
+		}
 	}
 
 	if (quickAccessMenu && animate)

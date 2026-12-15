@@ -4,9 +4,7 @@
 #include "guis/GuiImageViewer.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSideMenu.h"
-#include "guis/GuiMenu.h"
 #include "views/MainTabs.h"
-#include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -27,27 +25,22 @@
 static const int REPEAT_DELAY = 380;
 static const int REPEAT_RATE = 85;
 
-void GalleryView::open(Window* window)
+// Whether there is any screenshot to show
+bool GalleryView::hasScreenshots()
 {
-	GalleryView* view = new GalleryView(window);
-	if (view->mEntries.empty())
-	{
-		delete view;
-		window->displayNotificationMessage(_("THERE ARE NO SCREENSHOTS"));
-		return;
-	}
+	for (SystemData* system : SystemData::sSystemVector)
+		if (system->hasPlatformId(PlatformIds::IMAGEVIEWER) && !system->getRootFolder()->getFilesRecursive(GAME).empty())
+			return true;
 
-	window->pushGui(view);
+	return false;
 }
 
 GalleryView::GalleryView(Window* window)
 	: GuiComponent(window), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0), mScroll(0), mTarget(0),
-	mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK"), mDeleting(false)
+	mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK")
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
-	setTag("screen");
-	ViewController::get()->registerScreen(SCREEN_GALLERY, [this] { startClose(); }); // (Window keeps it on screen under the menus that open over it)
 	mName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -183,15 +176,32 @@ void GalleryView::move(int dx, int dy)
 	refreshName();
 }
 
-GalleryView::~GalleryView()
-{
-	ViewController::get()->unregisterScreen(SCREEN_GALLERY);
-}
-
-void GalleryView::startClose()
+// Back to Home, which is where the gallery hangs from
+void GalleryView::close()
 {
 	mHeldDx = mHeldDy = 0;
-	mSlide.close();
+	ViewController::get()->goToTab(TAB_HOME);
+}
+
+// The screenshots may have changed since it was last shown: the cursor stays on the same one if it is still there
+void GalleryView::onShow()
+{
+	GuiComponent::onShow();
+	mHeldDx = mHeldDy = 0;
+
+	const std::string current = mEntries.empty() ? "" : mEntries[mSelected].path;
+	mEntries.clear();
+	mThumbs.clear();
+	load();
+
+	mSelected = 0;
+	for (int i = 0; i < (int)mEntries.size(); i++)
+		if (mEntries[i].path == current)
+			mSelected = i;
+
+	mTarget = std::min(mTarget, (float)std::max(0, mSelected / std::max(1, mColumns)));
+	mScroll = std::min(mScroll, mTarget);
+	refreshName();
 }
 
 // Holding A: what can be done with the capture
@@ -201,7 +211,6 @@ void GalleryView::openMenu()
 		return;
 
 	auto menu = new GuiSideMenu(mWindow, mEntries[mSelected].name);
-	menu->setTag("popup"); // (what is under it stays on screen)
 	menu->addEntry(_("OPEN"), [this]
 	{
 		std::vector<std::string> images;
@@ -238,7 +247,7 @@ void GalleryView::deleteSelected()
 
 	if (mEntries.empty())
 	{
-		startClose();
+		close();
 		return;
 	}
 
@@ -250,16 +259,6 @@ void GalleryView::deleteSelected()
 
 bool GalleryView::input(InputConfig* config, Input input)
 {
-	if (mSlide.closing())
-		return true;
-
-	// the menu of Start opens here too, without what is of the library
-	if (config->isMappedTo("start", input) && input.value != 0 && !UIModeController::getInstance()->isUIModeKid())
-	{
-		mWindow->pushGui(new GuiMenu(mWindow));
-		return true;
-	}
-
 	if (mOKButton.isShortPressed(config, input) && !mEntries.empty())
 	{
 		std::vector<std::string> images;
@@ -293,7 +292,7 @@ bool GalleryView::input(InputConfig* config, Input input)
 
 	if (config->isMappedTo(BUTTON_BACK, input))
 	{
-		startClose();
+		close();
 		return true;
 	}
 
@@ -303,21 +302,12 @@ bool GalleryView::input(InputConfig* config, Input input)
 void GalleryView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
-	ViewController::get()->updateStatusBar(deltaTime);
 
 	// the repeat ends when something else has the input (its release would not come here)
-	if (mWindow->peekGui() != this)
+	if (mWindow->peekGui() != ViewController::get())
 		mHeldDx = mHeldDy = 0;
 
-	mSlide.update(deltaTime);
-	if (mSlide.finished() && !mDeleting)
-	{
-		mDeleting = true;
-		mWindow->postToUiThread([this] { delete this; });
-		return;
-	}
-
-	if (mOKButton.isLongPressed(deltaTime) && !mSlide.closing())
+	if (mOKButton.isLongPressed(deltaTime) && mWindow->peekGui() == ViewController::get())
 	{
 		openMenu();
 		return;
@@ -348,9 +338,7 @@ void GalleryView::update(int deltaTime)
 
 void GalleryView::render(const Transform4x4f& parentTrans)
 {
-	const Transform4x4f fixed = parentTrans * getTransform();
-	Transform4x4f trans = fixed;
-	trans.translate(Vector3f(0.0f, mSlide.offset(mSize.y()), 0.0f));
+	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 
@@ -413,7 +401,6 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 		mCount->render(trans);
 	}
 
-	ViewController::get()->renderStatusBar(fixed);
 }
 
 std::vector<HelpPrompt> GalleryView::getHelpPrompts()

@@ -5,7 +5,6 @@
 #include "GuiComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
-#include "views/SlideIn.h"
 #include "views/Wallpaper.h"
 
 #include <memory>
@@ -21,10 +20,9 @@ class SystemData;
 class StatsView : public GuiComponent
 {
 public:
-	static void open(Window* window);
+	explicit StatsView(Window* window);
 
-	~StatsView() override;
-
+	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
@@ -38,14 +36,12 @@ private:
 		float radius;
 	};
 
-	explicit StatsView(Window* window);
-
 	void rebuild();
 	void addBox(float x, float y, float w, float h, unsigned int color);
 	void addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color, bool title = false);
 	void openOptions();
 	void scrollBy(int lines);
-	void startClose();
+	void close();
 
 	std::vector<SystemData*> mSystems; // those with games
 	int mFilter;                       // 0 is all of them
@@ -58,8 +54,6 @@ private:
 	float mAreaY, mAreaH, mContentH, mLine;
 	float mScroll, mTarget;
 	int mHeldDy, mHeldMs;
-	SlideIn mSlide;
-	bool mDeleting;
 	std::unique_ptr<WallpaperView> mWallpaper;
 };
 

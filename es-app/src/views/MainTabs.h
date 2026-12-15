@@ -9,17 +9,19 @@
 #include <string>
 #include <vector>
 
-// The three sections the main screen is made of (see ViewController): Start moves between them
+// The sections the main screen is made of (see ViewController)
 enum MainTab
 {
 	TAB_HOME = 0,    // tiles, widgets and the apps
 	TAB_LIBRARY = 1, // the systems and the game lists
 	TAB_GAME = 2,    // the game that is open (only while there is one)
+	TAB_STATS = 3,   // the statistics of what is played: below Home
+	TAB_GALLERY = 4, // the gallery of screenshots: below Home
 	MAIN_TAB_COUNT
 };
 
 // What the person is looking at, finer than the tabs: Home is the tiles; the apps, the statistics and the gallery of
-// screenshots are views of their own that hang from it (they come up from below it), and the library and the game
+// screenshots are views of their own that hang from it (they come up from below it, as tabs), and the library and the game
 // are the other two tabs. The menu of Start opens in all of them and leaves out what belongs to the library.
 enum MainScreen
 {
@@ -30,6 +32,9 @@ enum MainScreen
 	SCREEN_LIBRARY,
 	SCREEN_GAME
 };
+
+// The sections that hang below Home: they come up from under it (a fade is the same for all of them)
+inline bool belowHome(MainTab tab) { return tab == TAB_STATS || tab == TAB_GALLERY; }
 
 // What marks the selected entry, taken from the theme's menu style the way the menus do, and made
 // readable: a theme's selector can be transparent or close to its selected text color

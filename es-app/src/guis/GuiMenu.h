@@ -32,7 +32,10 @@ public:
 
         bool input(InputConfig* config, Input input) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
-        static void openQuitMenu_static(Window *window, bool quickAccessMenu = false, bool animate = true);
+        static void openQuitMenu_static(Window *window, bool quickAccessMenu = false, bool animate = true, bool withQuit = true);
+
+        // The entries of the quick access menu, to add to another menu of Select
+        static void addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen);
 
         static void popSystemConfigurationGui(Window* mWindow, SystemData *systemData);
         static void popGameConfigurationGui(Window* mWindow, FileData* fileData);
