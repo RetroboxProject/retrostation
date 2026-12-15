@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <random>
 
 namespace
 {
@@ -278,7 +279,7 @@ namespace
 	void circuit(Batch& batch, const Area& area)
 	{
 		const float step = area.pitch * 0.5f;
-		const float thickness = std::max(2.0f, 3.0f * area.scale);
+		const float thickness = std::max(1.5f, 2.0f * area.scale);
 		const float pad = thickness * 2.6f;
 		const int columns = (int)(area.width / step) + 1, rows = (int)(area.height / step) + 1;
 		const int traces = std::max(8, columns * rows / 34);
@@ -321,6 +322,145 @@ namespace
 			}
 		}
 	}
+
+	// an arc of a circle as a thin ribbon
+	void arc(Batch& batch, const Area& area, float cx, float cy, float radius, float from, float to, float thickness, float alpha)
+	{
+		const int steps = 10;
+		std::vector<Renderer::Vertex> shape;
+		for (int i = 0; i <= steps; i++)
+		{
+			float angle = from + (to - from) * i / steps;
+			float c = std::cos(angle), s = std::sin(angle);
+			shape.push_back(area.vertex(cx + c * (radius + thickness / 2), cy + s * (radius + thickness / 2), alpha));
+			shape.push_back(area.vertex(cx + c * (radius - thickness / 2), cy + s * (radius - thickness / 2), alpha));
+		}
+
+		batch.strip(shape);
+	}
+
+	// The circuit of "circuit_loop_svg_py": a grid of tiles, each with wires to some of its four sides, where
+	// the wires of two neighbours always meet (the grid is built from the edges between tiles, so no wire
+	// ends in the middle of nowhere). A tile is straight (two opposite wires), has curved corners (every
+	// pair of perpendicular wires is joined by a quarter circle, which also makes the junctions of three and
+	// four) or is a pad (one wire). The circuit is chosen once for the session and is the same afterwards.
+	enum Side { UP = 8, DOWN = 4, LEFT = 2, RIGHT = 1 };
+
+	struct CircuitGrid
+	{
+		int columns = 0, rows = 0;
+		std::vector<unsigned char> masks;
+	};
+
+	const CircuitGrid& circuitGrid(int columns, int rows)
+	{
+		static const uint32_t seed = std::random_device()();
+		static CircuitGrid grid;
+
+		if (grid.columns != columns || grid.rows != rows)
+		{
+			const float density = 0.55f;
+			Random random(seed);
+
+			// horizontal[r][c] links (r, c) with (r, c + 1); vertical[r][c] links (r, c) with (r + 1, c)
+			std::vector<bool> horizontal((size_t)rows * columns), vertical((size_t)rows * columns);
+			for (size_t i = 0; i < horizontal.size(); i++)
+				horizontal[i] = random.unit() < density;
+			for (size_t i = 0; i < vertical.size(); i++)
+				vertical[i] = random.unit() < density;
+
+			grid.columns = columns;
+			grid.rows = rows;
+			grid.masks.assign((size_t)rows * columns, 0);
+
+			for (int row = 0; row < rows; row++)
+				for (int col = 0; col < columns; col++)
+				{
+					unsigned char mask = 0;
+					if (row > 0 && vertical[(size_t)(row - 1) * columns + col])
+						mask |= UP;
+					if (row < rows - 1 && vertical[(size_t)row * columns + col])
+						mask |= DOWN;
+					if (col > 0 && horizontal[(size_t)row * columns + col - 1])
+						mask |= LEFT;
+					if (col < columns - 1 && horizontal[(size_t)row * columns + col])
+						mask |= RIGHT;
+					grid.masks[(size_t)row * columns + col] = mask;
+				}
+		}
+
+		return grid;
+	}
+
+	void circuitLoop(Batch& batch, const Area& area)
+	{
+		const float tile = area.pitch * 0.5f;
+		const float half = tile / 2;
+		const float thickness = std::max(1.5f, 2.0f * area.scale);
+		const float padRadius = tile * 0.25f;
+		const float alpha = 1.4f; // thin lines need more strength than the shapes
+
+		const int columns = (int)(area.width / tile) + 2, rows = (int)(area.height / tile) + 2;
+		const CircuitGrid& grid = circuitGrid(columns, rows);
+
+		// the circuit is centered on the screen
+		const float offsetX = (area.width - columns * tile) / 2, offsetY = (area.height - rows * tile) / 2;
+
+		static const int FLAGS[4] = { UP, DOWN, LEFT, RIGHT };
+		static const float VX[4] = { 0, 0, -1, 1 };
+		static const float VY[4] = { -1, 1, 0, 0 };
+
+		for (int row = 0; row < rows; row++)
+			for (int col = 0; col < columns; col++)
+			{
+				const int mask = grid.masks[(size_t)row * columns + col];
+				if (mask == 0)
+					continue;
+
+				const float cx = offsetX + (col + 0.5f) * tile, cy = offsetY + (row + 0.5f) * tile;
+
+				int sides[4], count = 0;
+				for (int i = 0; i < 4; i++)
+					if (mask & FLAGS[i])
+						sides[count++] = i;
+
+				if (count == 1)
+				{
+					// a pad with its wire
+					int i = sides[0];
+					line(batch, area, cx + VX[i] * half, cy + VY[i] * half, cx + VX[i] * padRadius, cy + VY[i] * padRadius, thickness, alpha);
+					ring(batch, area, cx, cy, padRadius + thickness / 2, thickness, alpha);
+					continue;
+				}
+
+				// two opposite wires: straight
+				if (count == 2 && (mask == (UP | DOWN) || mask == (LEFT | RIGHT)))
+				{
+					int a = sides[0], b = sides[1];
+					line(batch, area, cx + VX[a] * half, cy + VY[a] * half, cx + VX[b] * half, cy + VY[b] * half, thickness, alpha);
+					continue;
+				}
+
+				// every pair of perpendicular wires: a quarter circle around the corner they share
+				for (int i = 0; i < count; i++)
+					for (int j = i + 1; j < count; j++)
+					{
+						int a = sides[i], b = sides[j];
+						if (VX[a] * VX[b] + VY[a] * VY[b] != 0)
+							continue;
+
+						float ccx = cx + (VX[a] + VX[b]) * half, ccy = cy + (VY[a] + VY[b]) * half;
+						float from = std::atan2(-VY[b], -VX[b]), to = std::atan2(-VY[a], -VX[a]);
+
+						// the short way round
+						float delta = to - from;
+						while (delta > PI) delta -= 2 * PI;
+						while (delta < -PI) delta += 2 * PI;
+
+						arc(batch, area, ccx, ccy, half, from, from + delta, thickness, alpha);
+					}
+			}
+	}
 }
 
 namespace WallpaperPatterns
@@ -334,6 +474,7 @@ namespace WallpaperPatterns
 			{ "triangles", "TRIANGLES" },
 			{ "waves", "WAVES" },
 			{ "circuit", "CIRCUIT" },
+			{ "circuitloop", "CIRCUIT LOOP" },
 			{ "none", "NONE" } };
 		return patterns;
 	}
@@ -362,6 +503,8 @@ namespace WallpaperPatterns
 			waves(batch, area);
 		else if (id == "circuit")
 			circuit(batch, area);
+		else if (id == "circuitloop")
+			circuitLoop(batch, area);
 		else
 			squares(batch, area);
 
