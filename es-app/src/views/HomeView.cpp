@@ -1021,6 +1021,9 @@ size_t HomeView::sourceStamp() const
 void HomeView::onShow()
 {
 	GuiComponent::onShow();
+
+	// (a direction that was held when Home went away has no release to end it)
+	mHeldDx = mHeldDy = 0;
 	mDockFocus = false;
 
 	const size_t stamp = sourceStamp();
@@ -1875,7 +1878,9 @@ bool HomeView::input(InputConfig* config, Input input)
 
 	if (input.value == 0)
 	{
-		if ((dx != 0 || dy != 0) && dx == mHeldDx && dy == mHeldDy)
+		// (the release of a hat or an axis matches every direction of it, not only the one that was pressed: any
+		// release of a direction ends the repeat, or a light tap could leave it running)
+		if (dx != 0 || dy != 0)
 			mHeldDx = mHeldDy = 0;
 
 		return false;

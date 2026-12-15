@@ -266,8 +266,8 @@ bool GalleryView::input(InputConfig* config, Input input)
 			mHeldDy = dy;
 			mHeldMs = -REPEAT_DELAY;
 		}
-		else if (mHeldDx == dx && mHeldDy == dy)
-			mHeldDx = mHeldDy = 0;
+		else
+			mHeldDx = mHeldDy = 0; // (the release of a hat or an axis matches all of its directions)
 
 		return true;
 	}
@@ -288,6 +288,10 @@ void GalleryView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 	ViewController::get()->updateStatusBar(deltaTime);
+
+	// the repeat ends when something else has the input (its release would not come here)
+	if (mWindow->peekGui() != this)
+		mHeldDx = mHeldDy = 0;
 
 	mSlide.update(deltaTime);
 	if (mSlide.finished() && !mDeleting)
