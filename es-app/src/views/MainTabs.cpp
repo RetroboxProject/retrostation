@@ -168,10 +168,24 @@ std::string sectionTransitionStyle()
 
 void drawEdgeFades(float width, float height)
 {
-	const unsigned int text = ThemeData::getMenuTheme()->Text.color;
-	const unsigned int opposite = (~text) & 0xFFFFFF00;
+	// black for dark menus, a light grey for light ones (by the color the menus have behind their text)
+	const unsigned int panel = menuPanelColor();
+	const float luminance = (0.299f * (panel >> 24 & 0xFF) + 0.587f * (panel >> 16 & 0xFF) + 0.114f * (panel >> 8 & 0xFF)) / 255.0f;
+	const unsigned int rgb = luminance < 0.5f ? 0x00000000 : 0xE6E6E600;
 
-	const float top = height * 0.17f, bottom = height * 0.24f;
-	Renderer::drawRect(0.0f, 0.0f, width, top, opposite | 0xE0, opposite, true);
-	Renderer::drawRect(0.0f, height - bottom, width, bottom, opposite, opposite | 0xF0, true);
+	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
+	const float fade = height * 0.15f;
+	const float strongest = 0.55f;
+	const int steps = 8;
+
+	for (int i = 0; i < steps; i++)
+	{
+		const float t0 = (float)i / steps, t1 = (float)(i + 1) / steps;
+		const float a0 = strongest * (1.0f - t0) * (1.0f - t0), a1 = strongest * (1.0f - t1) * (1.0f - t1);
+		const unsigned int c0 = rgb | (unsigned int)(a0 * 255.0f), c1 = rgb | (unsigned int)(a1 * 255.0f);
+
+		// the top, from the edge in; the bottom, from the inside out to the edge
+		Renderer::drawRect(0.0f, t0 * fade, width, (t1 - t0) * fade, c0, c1, true);
+		Renderer::drawRect(0.0f, height - t1 * fade, width, (t1 - t0) * fade, c1, c0, true);
+	}
 }
