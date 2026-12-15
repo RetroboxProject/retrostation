@@ -331,7 +331,10 @@ void GameView::relayout()
 	// scrolls it inside its box
 	Renderer::Rect desc = descriptionRect();
 	float bar = W * 0.006f;
-	mDescription->setFont(theme->Text.font);
+	// for a screen seen from the couch: the description is a little larger than the text of the menus, and the data
+	// (labels and values) are as large as it is
+	auto readingFont = Font::get((int)(theme->Text.font->getSize() * 1.2f), theme->Text.font->getPath());
+	mDescription->setFont(readingFont);
 	mDescription->setText(mGame != nullptr ? mGame->getMetadata(MetaDataId::Desc) : "");
 	mDescription->setHorizontalAlignment(ALIGN_LEFT);
 	mDescription->setVerticalAlignment(ALIGN_TOP);
@@ -357,8 +360,8 @@ void GameView::relayout()
 
 	mFacts.clear();
 	float y = top + pad;
-	float labelH = theme->TextSmall.font->getHeight();
-	float valueH = theme->TextSmall.font->getHeight() * 1.2f;
+	float labelH = readingFont->getHeight();
+	float valueH = readingFont->getHeight() * 1.1f;
 	for (auto& fact : facts)
 	{
 		if (fact.second.empty())
@@ -366,13 +369,13 @@ void GameView::relayout()
 
 		Fact entry;
 		entry.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-		entry.label->setFont(theme->TextSmall.font);
+		entry.label->setFont(readingFont);
 		entry.label->setText(Utils::String::toUpper(fact.first));
 		entry.label->setPosition(rightX + pad, y);
 		entry.label->setSize(rightW - 2 * pad, labelH);
 
 		entry.value = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-		entry.value->setFont(theme->TextSmall.font);
+		entry.value->setFont(readingFont);
 		entry.value->setText(fact.second);
 		entry.value->setPosition(rightX + pad, y + labelH);
 		entry.value->setSize(rightW - 2 * pad, valueH);

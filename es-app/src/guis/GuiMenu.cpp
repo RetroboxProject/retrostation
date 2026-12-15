@@ -143,6 +143,7 @@
 
 GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str())
 {
+	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	// MAIN MENU
 	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 
@@ -5341,6 +5342,8 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 	// (the quit menu slides in as the Start menu does, when it is opened from Home)
 	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, animate && !quickAccessMenu);
 	s->setCloseButton("select");
+	if (quickAccessMenu)
+		s->setTag("statusmenu");
 
 
 	if (quickAccessMenu)
@@ -6375,3 +6378,11 @@ void GuiMenu::openUnmountDriveSettings()
 	mWindow->pushGui(s);
 }
 #endif
+
+// (the menus of Start and Select show the indicators of the system over the library)
+void GuiMenu::render(const Transform4x4f& parentTrans)
+{
+	GuiComponent::render(parentTrans);
+	if (getTag() == "statusmenu" && ViewController::hasInstance())
+		ViewController::get()->renderStatusBar(parentTrans);
+}

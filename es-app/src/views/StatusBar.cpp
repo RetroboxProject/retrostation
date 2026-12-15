@@ -141,10 +141,18 @@ void StatusBar::layout()
 
 void StatusBar::render(const Transform4x4f& parentTrans)
 {
+	render(parentTrans, true);
+}
+
+void StatusBar::render(const Transform4x4f& parentTrans, bool indicators)
+{
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 
 	mPads->render(trans);
+
+	if (!indicators)
+		return;
 
 	if (mBatteryIcon->isVisible()) mBatteryIcon->render(trans);
 	if (mBatteryText->isVisible()) mBatteryText->render(trans);

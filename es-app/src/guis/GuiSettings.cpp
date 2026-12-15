@@ -465,3 +465,11 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 
 	return (button == 1);
 }
+
+// (the menus of Start and Select show the indicators of the system over the library)
+void GuiSettings::render(const Transform4x4f& parentTrans)
+{
+	GuiComponent::render(parentTrans);
+	if (getTag() == "statusmenu" && ViewController::hasInstance())
+		ViewController::get()->renderStatusBar(parentTrans);
+}

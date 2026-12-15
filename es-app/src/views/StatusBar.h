@@ -24,6 +24,9 @@ public:
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 
+	// With `indicators` false only the controllers are drawn (no clock, network or battery)
+	void render(const Transform4x4f& parentTrans, bool indicators);
+
 private:
 	void layout();
 

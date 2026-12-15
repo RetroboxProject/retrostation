@@ -1418,6 +1418,12 @@ MainScreen ViewController::getScreen() const
 	return mHomeView && mHomeView->inApps() ? SCREEN_APPS : SCREEN_HOME;
 }
 
+void ViewController::renderStatusBar(const Transform4x4f& trans)
+{
+	if (tabsEnabled() && mStatusBar != nullptr && mTab == TAB_LIBRARY)
+		mStatusBar->render(trans, true);
+}
+
 // The apps give way to the tiles
 void ViewController::closeScreen()
 {
@@ -1582,14 +1588,11 @@ void ViewController::render(const Transform4x4f& parentTrans)
 
 	if (tabsEnabled() && mStatusBar != nullptr)
 	{
-		// Home and Game have their own fades under their elements; the library gets them over the theme
-		if (mTab == TAB_LIBRARY)
-		{
-			Renderer::setMatrix(parentTrans);
-			drawEdgeFades((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-		}
+		// The library shows no clock or indicators of the system (the controllers are always there): the menus of Start and
+		// Select draw them over it (renderStatusBar). Home and the rest have them always.
+		const bool indicators = mTab != TAB_LIBRARY;
 
-		mStatusBar->render(parentTrans);
+		mStatusBar->render(parentTrans, indicators);
 	}
 
 	// the help bar is outside the camera, so it fades out instead of zooming with the view at launch

@@ -30,7 +30,9 @@ class GuiMenu : public GuiComponent
 public:
         GuiMenu(Window* window, bool animate = true);
 
-        bool input(InputConfig* config, Input input) override;        
+        bool input(InputConfig* config, Input input) override;
+
+        void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
         static void openQuitMenu_static(Window *window, bool quickAccessMenu = false, bool animate = true, bool withQuit = true);
 

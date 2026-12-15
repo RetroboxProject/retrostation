@@ -80,6 +80,9 @@ public:
 	MainScreen getScreen() const;
 	void closeScreen(); // the apps give way to the tiles of Home
 
+	// The menus of Start and Select draw the controllers, clock and indicators over the library, which has none
+	void renderStatusBar(const Transform4x4f& trans);
+
 	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)
 	void ReloadAndGoToStart();
 
