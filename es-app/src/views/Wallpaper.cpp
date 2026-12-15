@@ -35,6 +35,17 @@ namespace
 		return low + (high - low) * ((float)rand() / (float)RAND_MAX);
 	}
 
+	unsigned int lerpRgba(unsigned int a, unsigned int b, float t)
+	{
+		auto channel = [&](unsigned int shift)
+		{
+			float x = (float)((a >> shift) & 0xFF), y = (float)((b >> shift) & 0xFF);
+			return (unsigned int)(x + (y - x) * t);
+		};
+
+		return (channel(24) << 24) | (channel(16) << 16) | (channel(8) << 8) | channel(0);
+	}
+
 	float ease(float t)
 	{
 		t = std::min(std::max(t, 0.0f), 1.0f);
@@ -360,8 +371,18 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	float offsetX = (width - columns * pitch) / 2;
 	float offsetY = (height - rows * pitch) / 2;
 
-	// lighter than the page, and see-through like the original (darker, on a light page)
-	unsigned int tint = light ? ((blendRgb(base, 0, 0.14f) & 0xFFFFFF00) | 0x70) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80);
+	// The squares fade across the screen: the brightest in the middle, darker towards the sides (within
+	// limits). Lighter than the page, and see-through like the original; darker than it on a light page,
+	// where the ones at the sides are not as dark as they were.
+	const unsigned int middleTint = light ? ((blendRgb(base, 0, 0.04f) & 0xFFFFFF00) | 0x40) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80);
+	const unsigned int sideTint = light ? ((blendRgb(base, 0, 0.09f) & 0xFFFFFF00) | 0x62) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x34);
+
+	// how far from the middle (0) to a side (1) a place of the screen is
+	auto tintAt = [&](float x)
+	{
+		float t = std::min(1.0f, std::fabs(x - width / 2) / (width / 2));
+		return lerpRgba(middleTint, sideTint, t * t);
+	};
 
 	for (int row = 0; row < rows; row++)
 		for (int column = 0; column < columns; column++)
@@ -372,6 +393,7 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 
 			float cx = offsetX + (column + 0.5f) * pitch;
 			float cy = offsetY + (row + 0.5f) * pitch;
-			Renderer::drawRect(cx - side / 2, cy - side / 2, side, side, tint);
+			// a gradient inside each square, so the fade has no steps between them
+			Renderer::drawRect(cx - side / 2, cy - side / 2, side, side, tintAt(cx - side / 2), tintAt(cx + side / 2), false);
 		}
 }

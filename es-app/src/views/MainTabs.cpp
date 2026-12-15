@@ -136,8 +136,10 @@ void drawShadow(float x, float y, float w, float h, float radius, float reach, f
 	const int rings = 10;
 	const float step = reach / (float)rings;
 
-	// dark under a dark theme, light under a light one
-	const unsigned int rgb = lightScheme() ? 0xF0F0F000 : 0x00000000;
+	// always dark; much fainter under a light theme, where a shadow is only a hint
+	const unsigned int rgb = 0x00000000;
+	if (lightScheme())
+		strength *= 0.4f;
 
 	for (int i = 1; i <= rings; i++)
 	{
