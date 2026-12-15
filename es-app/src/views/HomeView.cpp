@@ -2103,6 +2103,8 @@ void HomeView::render(const Transform4x4f& parentTrans)
 
 	// the wallpaper chosen for Home (by default, a composition of the colors of the menu)
 	mWallpaper->render(trans);
+	Renderer::setMatrix(trans);
+	drawEdgeFades(mSize.x(), mSize.y());
 
 	auto pane = [&](bool dashboard, const Transform4x4f& t)
 	{

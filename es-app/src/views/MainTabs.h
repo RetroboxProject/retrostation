@@ -47,6 +47,10 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 // `uiRadius()`. The stroke is as thick in the corners as along the sides (a ring, not a rounded box inside another).
 float uiLine();
 float uiRadius();
+
+// The top and the bottom of Home and Game fade into the color opposite to the text of the menus (dark
+// for light text): drawn over the background and under everything else
+void drawEdgeFades(float width, float height);
 void drawOutline(float x, float y, float w, float h, unsigned int color, float line = -1, float radius = -1);
 
 // A soft shadow around a panel, centered on it (no offset): `reach` is how far it spreads and `strength`

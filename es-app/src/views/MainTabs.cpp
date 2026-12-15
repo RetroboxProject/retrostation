@@ -1,3 +1,4 @@
+#include <chrono>
 #include "views/MainTabs.h"
 
 #include "renderers/Renderer.h"
@@ -72,7 +73,7 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 
 float uiLine()
 {
-	return std::max(3.0f, Renderer::getScreenHeight() * 0.0045f);
+	return std::max(4.0f, Renderer::getScreenHeight() * 0.0065f);
 }
 
 float uiRadius()
@@ -89,7 +90,14 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 
 	radius = std::min(radius, std::min(w, h) / 2);
 	const float inner = std::max(0.0f, radius - line);
-	const unsigned int c = Renderer::convertColor(color);
+
+	// the cursor breathes between the color and a dimmer shade of it, so it is found at a glance
+	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	const float mix = 0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1);
+	const float keep = 1.0f - 0.38f * mix;
+	const unsigned int shaded = (((unsigned int)((color >> 24 & 0xFF) * keep)) << 24) | (((unsigned int)((color >> 16 & 0xFF) * keep)) << 16) |
+		(((unsigned int)((color >> 8 & 0xFF) * keep)) << 8) | (color & 0xFF);
+	const unsigned int c = Renderer::convertColor(shaded);
 
 	// around the four corners (the same centers for both edges of the stroke), from the top left
 	const int steps = radius < 1.0f ? 1 : 6;
@@ -156,4 +164,14 @@ std::string sectionTransitionStyle()
 		return style;
 
 	return "slide";
+}
+
+void drawEdgeFades(float width, float height)
+{
+	const unsigned int text = ThemeData::getMenuTheme()->Text.color;
+	const unsigned int opposite = (~text) & 0xFFFFFF00;
+
+	const float top = height * 0.17f, bottom = height * 0.24f;
+	Renderer::drawRect(0.0f, 0.0f, width, top, opposite | 0xE0, opposite, true);
+	Renderer::drawRect(0.0f, height - bottom, width, bottom, opposite, opposite | 0xF0, true);
 }

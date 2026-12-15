@@ -1027,6 +1027,9 @@ void GameView::render(const Transform4x4f& parentTrans)
 		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), mColorLight, mColorDark, true);
 	}
 
+	Renderer::setMatrix(trans);
+	drawEdgeFades(mSize.x(), mSize.y());
+
 	renderPanels(trans);
 
 	// by weight: the logo (or the title), the description, then the data
