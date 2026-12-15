@@ -87,23 +87,12 @@ float uiRadius()
 	return std::max(4.0f, Renderer::getScreenHeight() * 0.014f);
 }
 
-void drawOutline(float x, float y, float w, float h, unsigned int color, float line, float radius)
+// One ring: the stroke is `line` thick, the same in the corners as along the sides
+static void drawRing(float x, float y, float w, float h, unsigned int color, float line, float radius)
 {
-	if (line < 0)
-		line = uiLine();
-	if (radius < 0)
-		radius = uiRadius();
-
 	radius = std::min(radius, std::min(w, h) / 2);
 	const float inner = std::max(0.0f, radius - line);
-
-	// the cursor breathes between the color and a dimmer shade of it, so it is found at a glance
-	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
-	const float mix = 0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1);
-	const float keep = 1.0f - 0.38f * mix;
-	const unsigned int shaded = (((unsigned int)((color >> 24 & 0xFF) * keep)) << 24) | (((unsigned int)((color >> 16 & 0xFF) * keep)) << 16) |
-		(((unsigned int)((color >> 8 & 0xFF) * keep)) << 8) | (color & 0xFF);
-	const unsigned int c = Renderer::convertColor(shaded);
+	const unsigned int c = Renderer::convertColor(color);
 
 	// around the four corners (the same centers for both edges of the stroke), from the top left
 	const int steps = radius < 1.0f ? 1 : 6;
@@ -127,6 +116,35 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 
 	Renderer::bindTexture(0);
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
+}
+
+// The ring of the cursor, in two tones: the color given, between two thin rings of the opposite one, so it is
+// seen over anything, light or dark (a picture, a panel, the page). It breathes between the color and a
+// dimmer shade of it.
+void drawOutline(float x, float y, float w, float h, unsigned int color, float line, float radius)
+{
+	if (line < 0)
+		line = uiLine();
+	if (radius < 0)
+		radius = uiRadius();
+
+	radius = std::min(radius, std::min(w, h) / 2);
+
+	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	const float mix = 0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1);
+	const float keep = 1.0f - 0.38f * mix;
+	const unsigned int shaded = (((unsigned int)((color >> 24 & 0xFF) * keep)) << 24) | (((unsigned int)((color >> 16 & 0xFF) * keep)) << 16) |
+		(((unsigned int)((color >> 8 & 0xFF) * keep)) << 8) | (color & 0xFF);
+
+	// the opposite of the color: dark for a light one, light for a dark one
+	const float luminance = (0.299f * (color >> 24 & 0xFF) + 0.587f * (color >> 16 & 0xFF) + 0.114f * (color >> 8 & 0xFF)) / 255.0f;
+	const unsigned int contrast = (luminance < 0.5f ? 0xFFFFFF00 : 0x00000000) | (color & 0xFF);
+	const float halo = std::max(1.5f, line * 0.4f);
+
+	// the main ring is `line` thick; the thin ones are outside it and inside it
+	drawRing(x - halo, y - halo, w + 2 * halo, h + 2 * halo, contrast, halo, radius + halo);
+	drawRing(x + line, y + line, w - 2 * line, h - 2 * line, contrast, halo, std::max(0.0f, radius - line));
+	drawRing(x, y, w, h, shaded, line, radius);
 }
 
 // Rings around the shape, each a little further and weaker than the one before. They are only outside of it,

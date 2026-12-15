@@ -1929,8 +1929,8 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 	Renderer::drawRect(cx - radius * 0.04f, cy - radius * 0.04f, radius * 0.08f, radius * 0.08f, color);
 }
 
-// What the tile of the running game or app shows: the picture covers it, cropped, with a light fade to
-// dark along the four inner edges; up on the left what it is, down on the left the name (it moves
+// What the tile of the running game or app shows: the picture covers it, cropped (with a light fade to
+// dark above and below when it has words); up on the left what it is, down on the left the name (it moves
 // when it does not fit)
 void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool labels, float radius)
 {
@@ -1956,11 +1956,14 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 		float fade = std::min(w, h) * 0.12f;
 		const unsigned int dark = 0x00000060, none = 0x00000000;
 
-		Renderer::setMatrix(tileTrans);
-		Renderer::drawRect(x0, y0, iw, fade, dark, none, true);
-		Renderer::drawRect(x0, y0 + ih - fade, iw, fade, none, dark, true);
-		Renderer::drawRect(x0, y0, fade, ih, dark, none);
-		Renderer::drawRect(x0 + iw - fade, y0, fade, ih, none, dark);
+		// only the tile that has words over its picture is shaded (above and below, where they are): the
+		// cursor already marks the edges of the others
+		if (labels)
+		{
+			Renderer::setMatrix(tileTrans);
+			Renderer::drawRect(x0, y0, iw, fade, dark, none, true);
+			Renderer::drawRect(x0, y0 + ih - fade, iw, fade, none, dark, true);
+		}
 
 		Renderer::disableStencil();
 	}
