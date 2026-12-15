@@ -1360,8 +1360,17 @@ std::string SystemData::getConfigPath()
 	return "/etc/emulationstation/es_systems.cfg"; // Backward compatibility with Retropie
 }
 
+bool SystemData::isHomeOnly()
+{
+	const std::string& name = getName();
+	return name == "apps" || name == "webapps" || name == "linuxapps" || hasPlatformId(PlatformIds::IMAGEVIEWER);
+}
+
 bool SystemData::isVisible()
 {
+	if (isHomeOnly())
+		return false;
+
 	if (mIsCollectionSystem)
 	{
 		if (mMetadata.name != "favorites" && !UIModeController::getInstance()->isUIModeFull() && getGameCountInfo()->totalGames == 0)

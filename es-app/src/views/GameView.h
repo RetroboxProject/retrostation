@@ -4,7 +4,6 @@
 
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
-#include "views/StatusCluster.h"
 #include "components/TextComponent.h"
 
 #include <memory>
@@ -99,7 +98,6 @@ private:
 	std::unique_ptr<ImageComponent> mBlur;
 	unsigned int mColorLight;
 	unsigned int mColorDark;
-	std::unique_ptr<StatusCluster> mStatus;
 
 	std::unique_ptr<ImageComponent> mLogo;
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none

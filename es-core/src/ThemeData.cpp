@@ -2281,9 +2281,14 @@ const std::shared_ptr<ThemeData>& ThemeData::getDefault()
 	return theme;
 }
 
+bool ThemeData::sStatusElementsHidden = false;
+
 GuiComponent* ThemeData::createExtraComponent(Window* window, const ThemeElement& elem, bool forceLoad)
 {
 	GuiComponent* comp = nullptr;
+
+	if (sStatusElementsHidden && (elem.type == "clock" || elem.type == "networkIcon" || elem.type == "batteryIcon" || elem.type == "batteryText"))
+		return nullptr;
 
 	if (elem.type == "container" || elem.type == "control")
 		comp = new GuiComponent(window);

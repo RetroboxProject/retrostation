@@ -111,6 +111,7 @@ public:
 	// Hides every component as deinit() does, but keeps the renderer and the resources:
 	// for a window that stays alive behind a running game.
 	void suspendGui();
+	void setStatusHidden(bool hidden) { mStatusHidden = hidden; }
 
 	void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
 
@@ -203,6 +204,7 @@ private:
 	bool mNormalizeNextUpdate;
 
 	bool mAllowSleep;
+	bool mStatusHidden = false; // the frontend draws the controllers, clock and battery itself
 	bool mSleeping;
 	unsigned int mTimeSinceLastInput;
 

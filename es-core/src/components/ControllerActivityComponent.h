@@ -38,6 +38,9 @@ public:
 
 	virtual void applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties) override;
 
+	// The glyphs of a controller, a gun and a wheel, set by the code and not by a theme
+	void setTextures(const std::string& pad, const std::string& gun, const std::string& wheel);
+
 	void setSpacing(float spacing) { mSpacing = spacing; }
 	void setHorizontalAlignment(Alignment align) { mHorizontalAlignment = align; }
 	

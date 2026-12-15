@@ -818,14 +818,17 @@ void Window::render()
 	}
 
 	// clock 
-	if (Settings::DrawClock() && mClock && (mGuiStack.size() < 2 || !Renderer::ScreenSettings::fullScreenMenus()))
-		mClock->render(transform);
+	if (!mStatusHidden)
+	{
+		if (Settings::DrawClock() && mClock && (mGuiStack.size() < 2 || !Renderer::ScreenSettings::fullScreenMenus()))
+			mClock->render(transform);
 
-	if (Settings::ShowControllerActivity() && mControllerActivity != nullptr && (mGuiStack.size() < 2 || !Renderer::isSmallScreen()))
-		mControllerActivity->render(transform);
+		if (Settings::ShowControllerActivity() && mControllerActivity != nullptr && (mGuiStack.size() < 2 || !Renderer::isSmallScreen()))
+			mControllerActivity->render(transform);
 
-	if (mBatteryIndicator != nullptr && (mGuiStack.size() < 2 || !Renderer::ScreenSettings::fullScreenMenus()))
-		mBatteryIndicator->render(transform);
+		if (mBatteryIndicator != nullptr && (mGuiStack.size() < 2 || !Renderer::ScreenSettings::fullScreenMenus()))
+			mBatteryIndicator->render(transform);
+	}
 
 	Renderer::setMatrix(transform);
 

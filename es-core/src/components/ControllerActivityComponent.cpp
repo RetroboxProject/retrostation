@@ -90,6 +90,13 @@ void ControllerActivityComponent::init()
 	updateBatteryInfo();
 }
 
+void ControllerActivityComponent::setTextures(const std::string& pad, const std::string& gun, const std::string& wheel)
+{
+	mPadTexture = TextureResource::get(pad, false, true);
+	mGunTexture = TextureResource::get(gun, false, true);
+	mWheelTexture = TextureResource::get(wheel, false, true);
+}
+
 void ControllerActivityComponent::setColorShift(unsigned int color)
 {
 	mColorShift = color;

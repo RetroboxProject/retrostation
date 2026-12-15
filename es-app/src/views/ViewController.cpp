@@ -100,6 +100,10 @@ ViewController::ViewController(Window* window)
 	mSystemListView = nullptr;
 	mState.viewing = NOTHING;	
 	mState.system = nullptr;
+
+	// before any view is built from a theme: the frontend draws the clock, battery and network itself
+	ThemeData::setStatusElementsHidden(tabsEnabled());
+	window->setStatusHidden(tabsEnabled());
 }
 
 ViewController::~ViewController()
@@ -1312,6 +1316,10 @@ void ViewController::changeVolume(int increment)
 
 bool ViewController::input(InputConfig* config, Input input)
 {
+	// the controllers on the screen light up with their buttons
+	if (mStatusBar != nullptr)
+		mStatusBar->input(config, input);
+
 	if (mLockInput)
 		return true;
 
@@ -1387,6 +1395,17 @@ bool ViewController::input(InputConfig* config, Input input)
 void ViewController::update(int deltaTime)
 {
 	mSize = Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());
+
+	// the frontend draws the controllers, battery, network and clock itself on the main screens (not the themes)
+	const bool ownStatus = tabsEnabled();
+	ThemeData::setStatusElementsHidden(ownStatus);
+	mWindow->setStatusHidden(ownStatus);
+	if (ownStatus)
+	{
+		if (mStatusBar == nullptr)
+			mStatusBar.reset(new StatusBar(mWindow));
+		mStatusBar->update(deltaTime);
+	}
 
 	updateTabs();
 
@@ -1518,6 +1537,18 @@ void ViewController::render(const Transform4x4f& parentTrans)
 		renderTabTransition(parentTrans);
 	else
 		renderTabView(tabsEnabled() ? mTab : TAB_LIBRARY, parentTrans);
+
+	if (tabsEnabled() && mStatusBar != nullptr)
+	{
+		// Home and Game have their own fades under their elements; the library gets them over the theme
+		if (mTab == TAB_LIBRARY)
+		{
+			Renderer::setMatrix(parentTrans);
+			drawEdgeFades((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+		}
+
+		mStatusBar->render(parentTrans);
+	}
 
 	// the help bar is outside the camera, so it fades out instead of zooming with the view at launch
 	if(mWindow->peekGui() == this)

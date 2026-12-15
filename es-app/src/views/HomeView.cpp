@@ -10,6 +10,8 @@
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiTileArtPicker.h"
 #include "guis/GuiSideMenu.h"
+#include "guis/GuiTextEditPopup.h"
+#include "guis/GuiTextEditPopupKeyboard.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/ImagoPalette.h"
 #include "views/WallpaperPatterns.h"
@@ -56,6 +58,10 @@ static unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
 	return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
 }
 
+// the directions that are held: the time before they repeat and the time between repeats
+static const int HOLD_REPEAT_DELAY = 380;
+static const int HOLD_REPEAT_RATE = 85;
+
 const std::vector<std::string>& HomeView::appSystems()
 {
 	static const std::vector<std::string> systems = { "apps", "webapps", "linuxapps" };
@@ -97,7 +103,6 @@ HomeView::HomeView(Window* window)
 		mDockIcon[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
-	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -413,6 +418,7 @@ void HomeView::relayout()
 	mEditHint->setSize((float)viewport().w, chipHeight());
 
 	// the name of the dashboard, where the chips of the drawer are
+	applyTitle();
 	mTitle->setFont(Font::get((int)std::max(12.0f, chipHeight() * 0.62f), theme->Title.font->getPath()));
 	mTitle->setHorizontalAlignment(ALIGN_LEFT);
 	mTitle->setVerticalAlignment(ALIGN_CENTER);
@@ -440,8 +446,8 @@ void HomeView::relayoutDock()
 	// Remix Icon's, which a theme can replace with the icons of its menu (menuIcons, the same element
 	// that carries the icons of the main menu: the names are iconDockApps, iconDockLibrary,
 	// iconDockSettings and iconDockPower); they are drawn in the color of the menu text
-	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/dock/apps.svg", ":/dock/library.svg", ":/dock/settings.svg", ":/dock/power.svg" };
+	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockSettings", "iconDockPower" };
+	static const char* defaults[DOCK_COUNT] = { ":/dock/apps.svg", ":/dock/library.svg", ":/dock/screenshots.svg", ":/dock/settings.svg", ":/dock/power.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
@@ -945,6 +951,13 @@ void HomeView::refreshRunning()
 	refreshClock();
 }
 
+// The name of Home at the top of the dashboard: the one the user gave it, or "HOME"
+void HomeView::applyTitle()
+{
+	const std::string name = Settings::getInstance()->getString("HomeTitle");
+	mTitle->setText(name.empty() ? _("HOME") : name);
+}
+
 // A cheap summary of where the apps come from, to tell whether they have to be loaded again
 size_t HomeView::sourceStamp() const
 {
@@ -994,6 +1007,21 @@ void HomeView::activateDock(int index)
 	case DOCK_LIBRARY:
 		ViewController::get()->goToTab(TAB_LIBRARY);
 		break;
+
+	case DOCK_SCREENSHOTS:
+	{
+		// the screenshots are a system of their own, that is not in the list of systems
+		SystemData* screenshots = nullptr;
+		for (SystemData* system : SystemData::sSystemVector)
+			if (system->hasPlatformId(PlatformIds::IMAGEVIEWER))
+				screenshots = system;
+
+		if (screenshots != nullptr)
+			ViewController::get()->goToGameList(screenshots);
+		else
+			window->displayNotificationMessage(_("THERE ARE NO SCREENSHOTS"));
+		break;
+	}
 
 	case DOCK_START:
 		if (!UIModeController::getInstance()->isUIModeKid())
@@ -1263,6 +1291,19 @@ void HomeView::updateEditHint()
 	}
 }
 
+// One step in a direction: the cursor, or the tile that is being moved or resized
+void HomeView::stepDirection(int dx, int dy)
+{
+	using HomeLayout::Direction;
+
+	if (inDashboard() && mTileMode == TileMode::Move)
+		moveSelectedTile(dx < 0 ? Direction::Left : dx > 0 ? Direction::Right : dy < 0 ? Direction::Up : Direction::Down);
+	else if (inDashboard() && mTileMode == TileMode::Resize)
+		resizeSelectedTile(dx, dy);
+	else
+		move(dx, dy);
+}
+
 // The input while a tile is being moved, resized or given a picture
 bool HomeView::tileModeInput(InputConfig* config, Input input)
 {
@@ -1271,33 +1312,15 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 	if (config->isMappedTo(BUTTON_OK, input)) { endTileMode(true); return true; }
 	if (config->isMappedTo(BUTTON_BACK, input)) { endTileMode(false); return true; }
 
-	// the other corner of the tile
-	if (mTileMode == TileMode::Resize && config->isMappedTo("y", input))
+	// the corner of the tile that the directions pull: L1 the top left one, R1 the bottom right one
+	if (mTileMode == TileMode::Resize && (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)))
 	{
-		mResizeFromStart = !mResizeFromStart;
+		mResizeFromStart = config->isMappedTo("pageup", input);
 		updateEditHint();
-		ViewController::get()->updateHelpPrompts();
 		return true;
 	}
 
-	int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
-	int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
-
-	switch (mTileMode)
-	{
-	case TileMode::Move:
-		if (dx != 0 || dy != 0)
-			moveSelectedTile(dx < 0 ? Direction::Left : dx > 0 ? Direction::Right : dy < 0 ? Direction::Up : Direction::Down);
-		break;
-
-	case TileMode::Resize:
-		if (dx != 0 || dy != 0)
-			resizeSelectedTile(dx, dy);
-		break;
-
-	default:
-		break;
-	}
+	// (the directions are in input(): they repeat)
 
 	// nothing else gets through meanwhile
 	return true;
@@ -1514,19 +1537,9 @@ void HomeView::openMenu()
 	if (inDashboard())
 	{
 		// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
-		s->addEntry(_("ADD WIDGET"), true, [this, s]
-		{
-			HomeView* self = this;
-			s->close();
-			self->openWidgetPicker();
-		});
-
-		s->addEntry(_("ADD APP SHORTCUT"), true, [this, s]
-		{
-			HomeView* self = this;
-			s->close();
-			self->openShortcutPicker();
-		});
+		// the submenus open over this one: B in them comes back here (what they add closes this one too)
+		s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
+		s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); });
 
 		s->addEntry(_("RESET TILES"), false, [this, s]
 		{
@@ -1583,11 +1596,23 @@ void HomeView::openMenu()
 	}
 
 	// the wallpaper is the same in the dashboard and in the apps
-	s->addEntry(_("WALLPAPERS"), true, [this, s]
+	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); });
+
+	// what Home is called at the top of the dashboard
+	s->addEntry(_("HOME NAME"), true, [this]
 	{
-		HomeView* self = this;
-		s->close();
-		self->openWallpaperMenu();
+		auto set = [this](const std::string& name)
+		{
+			Settings::getInstance()->setString("HomeTitle", name);
+			Settings::getInstance()->saveFile();
+			applyTitle();
+		};
+
+		const std::string current = Settings::getInstance()->getString("HomeTitle");
+		if (Settings::getInstance()->getBool("UseOSK"))
+			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("HOME NAME"), current, set, false));
+		else
+			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("HOME NAME"), current, set, false));
 	});
 
 	mWindow->pushGui(s);
@@ -1619,12 +1644,7 @@ void HomeView::openWallpaperMenu()
 		patterns.push_back(std::make_pair(_(pattern.label), std::string(pattern.id)));
 	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true);
 
-	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this, s]
-	{
-		HomeView* self = this;
-		s->close();
-		self->openWallpaperPicker();
-	});
+	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this] { openWallpaperPicker(); });
 
 	std::vector<std::pair<std::string, std::string>> fades;
 	for (int ms : WallpaperView::fadeSteps())
@@ -1686,13 +1706,13 @@ void HomeView::openWallpaperPicker()
 	mWindow->pushGui(s);
 }
 
-void HomeView::openWidgetPicker()
+void HomeView::openWidgetPicker(GuiSettings* parent)
 {
 	auto s = new GuiSettings(mWindow, _("ADD WIDGET"));
 
-	auto add = [this, s](const std::string& label, HomeLayout::Kind kind, int w, int h)
+	auto add = [this, s, parent](const std::string& label, HomeLayout::Kind kind, int w, int h)
 	{
-		s->addEntry(label, false, [this, s, kind, w, h]
+		s->addEntry(label, false, [this, s, parent, kind, w, h]
 		{
 			HomeView* self = this;
 			HomeLayout::Tile tile;
@@ -1700,6 +1720,8 @@ void HomeView::openWidgetPicker()
 			tile.w = w;
 			tile.h = h;
 			s->close();
+			if (parent != nullptr)
+				parent->close(); // (the menu under the picker: it is still there)
 			self->addTile(tile);
 		});
 	};
@@ -1711,14 +1733,14 @@ void HomeView::openWidgetPicker()
 	mWindow->pushGui(s);
 }
 
-void HomeView::openShortcutPicker()
+void HomeView::openShortcutPicker(GuiSettings* parent)
 {
 	auto s = new GuiSettings(mWindow, _("ADD APP SHORTCUT"));
 
 	for (Item& item : mAllItems)
 	{
 		FileData* game = item.game;
-		s->addEntry(item.name, false, [this, s, game]
+		s->addEntry(item.name, false, [this, s, parent, game]
 		{
 			HomeView* self = this;
 			HomeLayout::Tile tile;
@@ -1726,6 +1748,8 @@ void HomeView::openShortcutPicker()
 			tile.system = game->getSystemName();
 			tile.path = game->getPath();
 			s->close();
+			if (parent != nullptr)
+				parent->close();
 			self->addTile(tile);
 		});
 	}
@@ -1792,16 +1816,32 @@ bool HomeView::input(InputConfig* config, Input input)
 		return true;
 	}
 
+	// the directions repeat while they are held, as in the game lists
+	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
+	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
+
 	if (input.value == 0)
+	{
+		if ((dx != 0 || dy != 0) && dx == mHeldDx && dy == mHeldDy)
+			mHeldDx = mHeldDy = 0;
+
 		return false;
+	}
+
+	if (dx != 0 || dy != 0)
+	{
+		mHeldDx = dx;
+		mHeldDy = dy;
+		mHeldMs = -HOLD_REPEAT_DELAY;
+		stepDirection(dx, dy);
+		return true;
+	}
+
+	// anything else that is pressed ends the repeat
+	mHeldDx = mHeldDy = 0;
 
 	if (mTileMode != TileMode::None)
 		return tileModeInput(config, input);
-
-	if (config->isMappedLike("up", input)) { move(0, -1); return true; }
-	if (config->isMappedLike("down", input)) { move(0, 1); return true; }
-	if (config->isMappedLike("left", input)) { move(-1, 0); return true; }
-	if (config->isMappedLike("right", input)) { move(1, 0); return true; }
 
 	if (config->isMappedTo(BUTTON_OK, input))
 		return true;
@@ -1852,7 +1892,10 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 		prompts.clear();
 		prompts.push_back(HelpPrompt("up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : _("RESIZE")));
 		if (mTileMode == TileMode::Resize)
-			prompts.push_back(HelpPrompt("y", _("OTHER CORNER")));
+		{
+			prompts.push_back(HelpPrompt("l", _("TOP LEFT CORNER")));
+			prompts.push_back(HelpPrompt("r", _("BOTTOM RIGHT CORNER")));
+		}
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("CONFIRM")));
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
 		return prompts;
@@ -1876,6 +1919,22 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+
+	// a direction that is held: it goes on after a moment (and stops if something else took the input)
+	if (mHeldDx != 0 || mHeldDy != 0)
+	{
+		if (mWindow->peekGui() != ViewController::get())
+			mHeldDx = mHeldDy = 0;
+		else
+		{
+			mHeldMs += deltaTime;
+			while (mHeldMs >= HOLD_REPEAT_RATE && (mHeldDx != 0 || mHeldDy != 0))
+			{
+				mHeldMs -= HOLD_REPEAT_RATE;
+				stepDirection(mHeldDx, mHeldDy);
+			}
+		}
+	}
 
 	// holding A over a tile opens its menu
 	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && inDashboard() && !mDockFocus)
@@ -1924,7 +1983,6 @@ void HomeView::update(int deltaTime)
 		if (mPaneProgress >= total)
 			mPaneAnimating = false;
 	}
-	mStatus->update(deltaTime);
 
 	mClockElapsed += deltaTime;
 	if (mClockElapsed >= 1000)
@@ -2324,7 +2382,6 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	renderScrollbar(trans);
 	renderDock(trans);
 	renderInfo(trans);
-	mStatus->render(trans);
 
 	if (mPaneAnimating && mPaneStyle != "slide")
 	{

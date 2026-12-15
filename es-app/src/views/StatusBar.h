@@ -1,0 +1,41 @@
+#pragma once
+#ifndef ES_APP_VIEWS_STATUS_BAR_H
+#define ES_APP_VIEWS_STATUS_BAR_H
+
+#include "GuiComponent.h"
+#include "components/BatteryIconComponent.h"
+#include "components/BatteryTextComponent.h"
+#include "components/ControllerActivityComponent.h"
+#include "components/NetworkIconComponent.h"
+#include "components/TextComponent.h"
+
+#include <memory>
+
+// What is always at the top of the main screens (Home, Game, library), whatever the theme: the controllers on the
+// left, growing to the right, and on the right the battery, the network and the clock, each in a place of its
+// own so that one that is missing does not move the others. The colors are the same for every theme: they follow
+// whether the menus are light or dark.
+class StatusBar : public GuiComponent
+{
+public:
+	StatusBar(Window* window);
+
+	bool input(InputConfig* config, Input input) override;
+	void update(int deltaTime) override;
+	void render(const Transform4x4f& parentTrans) override;
+
+private:
+	void layout();
+
+	std::unique_ptr<ControllerActivityComponent> mPads;
+	std::unique_ptr<BatteryIconComponent> mBatteryIcon;
+	std::unique_ptr<BatteryTextComponent> mBatteryText;
+	std::unique_ptr<NetworkIconComponent> mNetwork;
+	std::unique_ptr<TextComponent> mClock;
+	float mElapsed;
+	float mHeight;
+	bool mLight; // the colors are the ones of this scheme
+	bool mStyled = false;
+};
+
+#endif // ES_APP_VIEWS_STATUS_BAR_H

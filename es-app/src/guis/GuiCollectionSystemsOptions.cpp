@@ -34,7 +34,7 @@ void GuiCollectionSystemsOptions::initializeMenu()
 		std::string man;
 		for (auto system : SystemData::sSystemVector)
 		{
-			if (system->isCollection()/* || system->isGroupChildSystem()*/)
+			if (system->isCollection() || system->isHomeOnly())
 				continue;
 
 			if (man != system->getSystemMetadata().manufacturer)
@@ -49,7 +49,7 @@ void GuiCollectionSystemsOptions::initializeMenu()
 	else
 	{
 		for (auto system : SystemData::sSystemVector)
-			if (!system->isCollection()/* && !system->isGroupChildSystem()*/)
+			if (!system->isCollection() && !system->isHomeOnly())
 				displayedSystems->add(system->getFullName(), system, std::find(hiddenSystems.cbegin(), hiddenSystems.cend(), system->getName()) == hiddenSystems.cend(), false);
 	}
 
@@ -62,7 +62,7 @@ void GuiCollectionSystemsOptions::initializeMenu()
 
 		for (auto system : SystemData::sSystemVector)
 		{
-			if (system->isCollection()/* || system->isGroupChildSystem()*/)
+			if (system->isCollection() || system->isHomeOnly())
 				continue;
 
 			if (std::find(sys.cbegin(), sys.cend(), system) == sys.cend())

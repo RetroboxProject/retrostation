@@ -85,7 +85,6 @@ GameView::GameView(Window* window)
 	mDescription = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mResumeText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mStatus = std::unique_ptr<StatusCluster>(new StatusCluster(window));
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	reload();
@@ -749,7 +748,6 @@ void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
-	mStatus->update(deltaTime);
 
 	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
 	float max = descriptionMax();
@@ -1054,7 +1052,6 @@ void GameView::render(const Transform4x4f& parentTrans)
 	renderIcons(trans);
 	renderActions(trans);
 	renderGallery(trans);
-	mStatus->render(trans);
 }
 
 // ---------------------------------------------------------------------------------------------

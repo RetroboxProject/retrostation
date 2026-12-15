@@ -99,6 +99,9 @@ public:
 	inline const std::string& getThemeFolder() const { return mMetadata.themeFolder; }
 	inline SystemEnvironmentData* getSystemEnvData() const { return mEnvData; }
 	inline const std::set<PlatformIds::PlatformId>& getPlatformIds() const { return mEnvData->mPlatformIds; }
+	// The apps and the screenshots belong to Home: they are not in the library (the systems list, the collections)
+	bool isHomeOnly();
+
 	inline bool hasPlatformId(PlatformIds::PlatformId id) { if (!mEnvData) return false; return mEnvData->mPlatformIds.find(id) != mEnvData->mPlatformIds.cend(); }
 	inline const SystemMetadata& getSystemMetadata() const { return mMetadata; }
 

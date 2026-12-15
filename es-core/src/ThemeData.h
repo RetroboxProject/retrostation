@@ -377,6 +377,10 @@ public:
 		ALL_EXTRAS = 1 + 2 + 4
 	};
 
+	// The clock, battery and network of the theme are not made when the frontend draws its own
+	static void setStatusElementsHidden(bool hidden) { sStatusElementsHidden = hidden; }
+	static bool sStatusElementsHidden;
+
 	static std::vector<GuiComponent*> makeExtras(const std::shared_ptr<ThemeData>& theme, const std::string& view, Window* window, bool forceLoad = false, ExtraImportType type = ExtraImportType::ALL_EXTRAS);
 
 	static const std::shared_ptr<ThemeData>& getDefault();
@@ -458,6 +462,8 @@ private:
 	bool findPropertyFromBaseClass(const std::string& typeName, const std::string& propertyName, ElementPropertyType& type);
 
 	static GuiComponent* createExtraComponent(Window* window, const ThemeElement& elem, bool forceLoad = false);
+
+
 	static void applySelfTheme(GuiComponent* comp, const ThemeElement& elem);
 
 	std::string resolveSystemVariable(const std::string& systemThemeFolder, const std::string& path);

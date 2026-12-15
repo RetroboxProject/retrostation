@@ -350,8 +350,8 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	// The shapes fade across the screen: the brightest in the middle, darker towards the sides (within
 	// limits). Lighter than the page, and see-through like the original; darker than it on a light page,
 	// where the ones at the sides are not as dark as they were.
-	const unsigned int middleTint = light ? ((blendRgb(base, 0, 0.04f) & 0xFFFFFF00) | 0x40) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80);
-	const unsigned int sideTint = light ? ((blendRgb(base, 0, 0.09f) & 0xFFFFFF00) | 0x62) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x34);
+	const unsigned int middleTint = light ? ((blendRgb(base, 0, 0.05f) & 0xFFFFFF00) | 0x52) : ((blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x98);
+	const unsigned int sideTint = light ? ((blendRgb(base, 0, 0.10f) & 0xFFFFFF00) | 0x76) : ((blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x46);
 
 	WallpaperPatterns::render(trans, Settings::getInstance()->getString("WallpaperPattern"), width, height, middleTint, sideTint);
 }

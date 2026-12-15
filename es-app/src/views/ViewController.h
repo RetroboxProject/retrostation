@@ -8,6 +8,7 @@
 #include "views/MainTabs.h"
 #include "views/GameView.h"
 #include "views/HomeView.h"
+#include "views/StatusBar.h"
 #include <vector>
 #include <functional>
 
@@ -169,6 +170,7 @@ private:
 	void renderTabTransition(const Transform4x4f& parentTrans);
 	MainTab mFromTab;
 	float mTabProgress; // ms since the move began
+	std::unique_ptr<StatusBar> mStatusBar; // controllers, battery, network and clock: on every main screen, whatever the theme
 	bool mTabAnimating;
 	std::string mTabStyle;
 

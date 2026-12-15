@@ -5,7 +5,6 @@
 #include "GuiComponent.h"
 #include "MultiStateInput.h"
 #include "components/ImageComponent.h"
-#include "views/StatusCluster.h"
 #include "views/Wallpaper.h"
 #include "components/TextComponent.h"
 #include "views/HomeLayout.h"
@@ -16,6 +15,7 @@
 #include <vector>
 
 class FileData;
+class GuiSettings;
 
 // The Home view: the dashboard (tiles: widgets and shortcuts to games and apps, and a fixed card
 // that goes to the game that is open) and, one step in, the drawer with every app, as a grid or a
@@ -82,7 +82,7 @@ private:
 		std::unique_ptr<TextComponent> small; // the date, the weekday
 	};
 
-	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_START, DOCK_POWER, DOCK_COUNT };
+	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_START, DOCK_POWER, DOCK_COUNT };
 
 	// the dock and the card of the running game
 	float dockHeight() const;
@@ -134,14 +134,16 @@ private:
 	void activate(int index);
 	void openMenu();
 	void openTileMenu();
-	void openWidgetPicker();
+	void openWidgetPicker(GuiSettings* parent = nullptr);
 	void openWallpaperMenu();
 	void openWallpaperPicker();
-	void openShortcutPicker();
+	void openShortcutPicker(GuiSettings* parent = nullptr);
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
 	void openGameInfo(FileData* game);
 	void openFreeCellMenu();
+	void applyTitle();
+	void stepDirection(int dx, int dy);
 	int tileAtCell(int col, int row) const;
 	bool freeCellAt(int x, int y);
 	int lastCursorColumn() const;
@@ -197,6 +199,8 @@ private:
 	TileMode mTileMode = TileMode::None;
 	std::vector<HomeLayout::Tile> mTilesBackup;
 	int mTileSelectedBackup = 0;
+	int mHeldDx = 0, mHeldDy = 0; // the direction held (it repeats, as in the game lists)
+	int mHeldMs = 0;
 	bool mResizeFromStart = false; // resizing by the top left corner (left and up grow it) and not by the bottom right one
 	bool mLoaded = false;
 	size_t mSourceStamp = 0;      // what the apps were loaded from: they are loaded again only when it changes
@@ -213,7 +217,6 @@ private:
 	FileData* mRunning;
 	std::string mRunningKey;
 	std::unique_ptr<WallpaperView> mWallpaper;
-	std::unique_ptr<StatusCluster> mStatus;
 	bool mDockFocus;
 	int mDock;
 	int mLastDrawer;

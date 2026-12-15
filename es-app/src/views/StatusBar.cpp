@@ -1,0 +1,151 @@
+#include "views/StatusBar.h"
+#include "views/MainTabs.h"
+
+#include "Settings.h"
+#include "ThemeData.h"
+#include "Window.h"
+#include "renderers/Renderer.h"
+#include "resources/Font.h"
+#include <ctime>
+
+#include <algorithm>
+
+namespace
+{
+	// the same whatever the theme: light text on dark menus and dark on light ones
+	unsigned int statusColor(bool light) { return light ? 0x2E2E2EFF : 0xF0F0F0FF; }
+	unsigned int activityColor(bool light) { return light ? 0x2563D8FF : 0x8DB4FFFF; }
+	unsigned int hotkeyColor(bool light) { return light ? 0xC83C3CFF : 0xFF9B9BFF; }
+}
+
+StatusBar::StatusBar(Window* window)
+	: GuiComponent(window), mElapsed(1000), mHeight(0), mLight(false)
+{
+	mPads = std::unique_ptr<ControllerActivityComponent>(new ControllerActivityComponent(window));
+	mBatteryIcon = std::unique_ptr<BatteryIconComponent>(new BatteryIconComponent(window));
+	mBatteryText = std::unique_ptr<BatteryTextComponent>(new BatteryTextComponent(window));
+	mNetwork = std::unique_ptr<NetworkIconComponent>(new NetworkIconComponent(window));
+	mClock = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mNetwork->setIcons(":/network.svg", ":/network.svg");
+
+	mHeight = std::max(20.0f, Renderer::getScreenHeight() * 0.036f);
+
+	mPads->setTextures(":/status/gamepad.svg", ":/status/gun.svg", ":/status/wheel.svg");
+	mPads->setSpacing(mHeight * 0.3f);
+	mPads->setSize(Renderer::getScreenWidth() * 0.4f, mHeight);
+
+	mBatteryIcon->setMaxSize(mHeight * 1.4f, mHeight * 0.7f);
+	mNetwork->setMaxSize(mHeight * 0.9f, mHeight * 0.7f);
+
+	setSize((float)Renderer::getScreenWidth(), mHeight);
+}
+
+bool StatusBar::input(InputConfig* config, Input input)
+{
+	return mPads->input(config, input);
+}
+
+void StatusBar::update(int deltaTime)
+{
+	GuiComponent::update(deltaTime);
+
+	// (the colors follow the scheme of the menus, which can change with the theme)
+	const bool light = lightScheme();
+	if (!mStyled || light != mLight)
+	{
+		mStyled = true;
+		mLight = light;
+		auto theme = ThemeData::getMenuTheme();
+		const unsigned int color = statusColor(light);
+		mBatteryText->setFont(theme->TextSmall.font);
+		mBatteryText->setColor(color);
+		mClock->setFont(theme->TextSmall.font);
+		mClock->setColor(color);
+		mBatteryIcon->setColorShift(color);
+		mNetwork->setColorShift(color);
+		mPads->setColorShift(color);
+		mPads->setActivityColor(activityColor(light));
+		mPads->setHotkeyColor(hotkeyColor(light));
+		mElapsed = 1000;
+	}
+
+	mPads->update(deltaTime);
+	mBatteryIcon->update(deltaTime);
+	mBatteryText->update(deltaTime);
+	mNetwork->update(deltaTime);
+
+	mElapsed += deltaTime;
+	if (mElapsed >= 1000)
+	{
+		mElapsed = 0;
+		time_t now = time(nullptr);
+		struct tm local = *localtime(&now);
+		char buffer[32];
+		strftime(buffer, sizeof(buffer), Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", &local);
+		mClock->setText(buffer);
+	}
+
+	layout();
+}
+
+// From the right edge: the clock, the network and the battery, each in its own place (a missing one leaves its
+// place empty); the controllers from the left edge
+void StatusBar::layout()
+{
+	const float W = (float)Renderer::getScreenWidth();
+	const float gap = mHeight * 0.4f;
+	const float margin = W * 0.012f;
+	const float top = Renderer::getScreenHeight() * 0.014f;
+
+	auto textWidth = [](TextComponent* text, const char* widest)
+	{
+		return text->getFont()->sizeText(widest).x();
+	};
+
+	float x = W - margin;
+
+	// the clock: wide enough for the widest time
+	const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockMode12") ? "00:00 PM" : "00:00");
+	x -= clockWidth;
+	mClock->setVerticalAlignment(ALIGN_CENTER);
+	mClock->setHorizontalAlignment(ALIGN_RIGHT);
+	mClock->setPosition(x, top);
+	mClock->setSize(clockWidth, mHeight);
+	x -= gap;
+
+	// the network
+	const float networkWidth = mHeight * 0.9f;
+	x -= networkWidth;
+	mNetwork->setOrigin(0, 0.5f);
+	mNetwork->setPosition(x, top + mHeight / 2);
+	x -= gap;
+
+	// the battery: its percentage and its icon
+	const float textW = textWidth(mBatteryText.get(), "100%");
+	x -= textW;
+	mBatteryText->setVerticalAlignment(ALIGN_CENTER);
+	mBatteryText->setHorizontalAlignment(ALIGN_RIGHT);
+	mBatteryText->setPosition(x, top);
+	mBatteryText->setSize(textW, mHeight);
+	x -= gap * 0.5f;
+
+	const float iconWidth = mHeight * 1.4f;
+	x -= iconWidth;
+	mBatteryIcon->setOrigin(0, 0.5f);
+	mBatteryIcon->setPosition(x, top + mHeight / 2);
+
+	mPads->setPosition(margin, top);
+}
+
+void StatusBar::render(const Transform4x4f& parentTrans)
+{
+	Transform4x4f trans = parentTrans * getTransform();
+	Renderer::setMatrix(trans);
+
+	mPads->render(trans);
+
+	if (mBatteryIcon->isVisible()) mBatteryIcon->render(trans);
+	if (mBatteryText->isVisible()) mBatteryText->render(trans);
+	if (mNetwork->isVisible()) mNetwork->render(trans);
+	if (!mClock->getValue().empty()) mClock->render(trans);
+}
