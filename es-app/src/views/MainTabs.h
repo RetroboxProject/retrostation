@@ -18,6 +18,19 @@ enum MainTab
 	MAIN_TAB_COUNT
 };
 
+// What the person is looking at, finer than the tabs: Home is the tiles; the apps, the statistics and the gallery of
+// screenshots are views of their own that hang from it (they come up from below it), and the library and the game
+// are the other two tabs. The menu of Start opens in all of them and leaves out what belongs to the library.
+enum MainScreen
+{
+	SCREEN_HOME = 0,
+	SCREEN_APPS,
+	SCREEN_STATS,
+	SCREEN_GALLERY,
+	SCREEN_LIBRARY,
+	SCREEN_GAME
+};
+
 // What marks the selected entry, taken from the theme's menu style the way the menus do, and made
 // readable: a theme's selector can be transparent or close to its selected text color
 unsigned int menuSelectionColor();

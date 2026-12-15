@@ -76,6 +76,13 @@ public:
 	void closeGameInfo();
 	bool tabsEnabled() const;
 
+	// The view in front, and the views that hang from Home (the apps, the statistics, the gallery). Those of Home
+	// that are pushed on the window register while they are open, with what closes them.
+	MainScreen getScreen() const;
+	void registerScreen(MainScreen screen, const std::function<void()>& close);
+	void unregisterScreen(MainScreen screen);
+	void closeScreen(); // back to the tiles of Home
+
 	// For the screens that open over the main ones (the gallery, the statistics): the same status bar
 	void renderStatusBar(const Transform4x4f& trans);
 	void updateStatusBar(int deltaTime);
@@ -174,6 +181,8 @@ private:
 	void renderTabTransition(const Transform4x4f& parentTrans);
 	MainTab mFromTab;
 	float mTabProgress; // ms since the move began
+	MainScreen mPushedScreen = SCREEN_HOME; // the gallery or the statistics, while open
+	std::function<void()> mPushedClose;
 	std::unique_ptr<StatusBar> mStatusBar; // controllers, battery, network and clock: on every main screen, whatever the theme
 	bool mTabAnimating;
 	std::string mTabStyle;

@@ -1392,6 +1392,45 @@ bool ViewController::input(InputConfig* config, Input input)
 	return false;
 }
 
+MainScreen ViewController::getScreen() const
+{
+	if (mPushedScreen != SCREEN_HOME)
+		return mPushedScreen;
+
+	switch (mTab)
+	{
+	case TAB_LIBRARY: return SCREEN_LIBRARY;
+	case TAB_GAME: return SCREEN_GAME;
+	default: break;
+	}
+
+	return mHomeView && mHomeView->inApps() ? SCREEN_APPS : SCREEN_HOME;
+}
+
+void ViewController::registerScreen(MainScreen screen, const std::function<void()>& close)
+{
+	mPushedScreen = screen;
+	mPushedClose = close;
+}
+
+void ViewController::unregisterScreen(MainScreen screen)
+{
+	if (mPushedScreen == screen)
+	{
+		mPushedScreen = SCREEN_HOME;
+		mPushedClose = nullptr;
+	}
+}
+
+// Whatever hangs from Home goes away: the gallery or the statistics are closed, the apps give way to the tiles
+void ViewController::closeScreen()
+{
+	if (mPushedScreen != SCREEN_HOME && mPushedClose)
+		mPushedClose();
+	else if (mHomeView && mHomeView->inApps())
+		mHomeView->showDashboard();
+}
+
 void ViewController::renderStatusBar(const Transform4x4f& trans)
 {
 	if (mStatusBar != nullptr)

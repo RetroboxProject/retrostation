@@ -4,7 +4,9 @@
 #include "guis/GuiImageViewer.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSideMenu.h"
+#include "guis/GuiMenu.h"
 #include "views/MainTabs.h"
+#include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -44,7 +46,8 @@ GalleryView::GalleryView(Window* window)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
-	setTag("screen"); // (Window keeps it on screen under the menus that open over it)
+	setTag("screen");
+	ViewController::get()->registerScreen(SCREEN_GALLERY, [this] { startClose(); }); // (Window keeps it on screen under the menus that open over it)
 	mName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -180,6 +183,11 @@ void GalleryView::move(int dx, int dy)
 	refreshName();
 }
 
+GalleryView::~GalleryView()
+{
+	ViewController::get()->unregisterScreen(SCREEN_GALLERY);
+}
+
 void GalleryView::startClose()
 {
 	mHeldDx = mHeldDy = 0;
@@ -244,6 +252,13 @@ bool GalleryView::input(InputConfig* config, Input input)
 {
 	if (mSlide.closing())
 		return true;
+
+	// the menu of Start opens here too, without what is of the library
+	if (config->isMappedTo("start", input) && input.value != 0 && !UIModeController::getInstance()->isUIModeKid())
+	{
+		mWindow->pushGui(new GuiMenu(mWindow));
+		return true;
+	}
 
 	if (mOKButton.isShortPressed(config, input) && !mEntries.empty())
 	{

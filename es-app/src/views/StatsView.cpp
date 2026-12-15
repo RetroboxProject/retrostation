@@ -1,7 +1,9 @@
 #include "views/StatsView.h"
 
 #include "guis/GuiSettings.h"
+#include "guis/GuiMenu.h"
 #include "views/MainTabs.h"
+#include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -81,7 +83,8 @@ StatsView::StatsView(Window* window)
 	mHeldDy(0), mHeldMs(0), mDeleting(false)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	setTag("screen"); // (Window keeps it on screen under the menus that open over it)
+	setTag("screen");
+	ViewController::get()->registerScreen(SCREEN_STATS, [this] { startClose(); }); // (Window keeps it on screen under the menus that open over it)
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
 	for (SystemData* system : SystemData::sSystemVector)
@@ -89,6 +92,11 @@ StatsView::StatsView(Window* window)
 			mSystems.push_back(system);
 
 	rebuild();
+}
+
+StatsView::~StatsView()
+{
+	ViewController::get()->unregisterScreen(SCREEN_STATS);
 }
 
 void StatsView::startClose()
@@ -348,6 +356,13 @@ bool StatsView::input(InputConfig* config, Input input)
 {
 	if (mSlide.closing())
 		return true;
+
+	// the menu of Start opens here too, without what is of the library
+	if (config->isMappedTo("start", input) && input.value != 0 && !UIModeController::getInstance()->isUIModeKid())
+	{
+		mWindow->pushGui(new GuiMenu(mWindow));
+		return true;
+	}
 
 	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
 	if (dy != 0)

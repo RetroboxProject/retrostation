@@ -40,6 +40,10 @@ public:
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
 
+	// Whether the apps are in front (the drawer), and back to the tiles
+	bool inApps() const { return !mSections.empty() && !mSections[mSection].dashboard; }
+	void showDashboard() { mDockFocus = false; selectSection(0); }
+
 	// The systems the apps come from
 	static const std::vector<std::string>& appSystems();
 

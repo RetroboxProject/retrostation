@@ -23,6 +23,8 @@ class StatsView : public GuiComponent
 public:
 	static void open(Window* window);
 
+	~StatsView() override;
+
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
