@@ -36,6 +36,8 @@ public:
 		SteamGridDB::AssetKind kind, const std::vector<SteamGridDB::Asset>& assets, const DoneFunc& onDone);
 
 	bool input(InputConfig* config, Input input) override;
+	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
@@ -49,6 +51,7 @@ private:
 
 	void moveCursor(int dx, int dy);
 	void changePage(int delta);
+	int tileAt(int x, int y) const;
 
 	int pageCount() const;
 	int selectedAssetIndex() const { return mPage * mColumns * mRows + mCursor; }

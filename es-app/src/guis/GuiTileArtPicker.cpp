@@ -235,6 +235,39 @@ bool GuiTileArtPicker::input(InputConfig* config, Input input)
 	return GuiComponent::input(config, input);
 }
 
+// A tap on a picture selects it; a tap on the selected one chooses it
+bool GuiTileArtPicker::onMouseClick(int button, bool pressed, int x, int y)
+{
+	if (button != 1 || mFinished)
+		return false;
+
+	if (!pressed)
+		return true;
+
+	const float lx = x - getPosition().x(), ly = y - getPosition().y();
+	for (int i = 0; i < tilesInPage(); i++)
+	{
+		const Vector4f& rect = mRects[i];
+		if (lx < rect.x() || lx >= rect.x() + rect.z() || ly < rect.y() || ly >= rect.y() + rect.w())
+			continue;
+
+		if (i == mCursor)
+			finish(mEntries[entryIndex()].scrape ? Result::Scrape : Result::Picked);
+		else
+			mCursor = i;
+
+		break;
+	}
+
+	return true;
+}
+
+bool GuiTileArtPicker::onMouseWheel(int delta)
+{
+	changePage(delta < 0 ? 1 : -1);
+	return true;
+}
+
 // The result is reported from update(), out of the input handling: the callback opens the next screen
 void GuiTileArtPicker::update(int deltaTime)
 {

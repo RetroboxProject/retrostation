@@ -5,6 +5,7 @@
 #include "LocaleES.h"
 #include "ThemeData.h"
 #include "renderers/Renderer.h"
+#include "views/MainTabs.h"
 #include "utils/StringUtil.h"
 
 namespace
@@ -143,7 +144,7 @@ void GuiSteamGridDbPicker::loadPage()
 		image->setAllowFading(false);
 		image->setOrigin(0.5f, 0.5f);
 		image->setPosition(rect.x() + rect.z() / 2, rect.y() + rect.w() / 2);
-		image->setMaxSize(rect.z() - 6, rect.w() - 6);
+		image->setMaxSize(rect.z() - 2 * uiLine() - 6, rect.w() - 2 * uiLine() - 6);
 		image->setImage(asset.thumbUrl.empty() ? asset.url : asset.thumbUrl);
 
 		mTiles.push_back(image);
@@ -312,38 +313,71 @@ void GuiSteamGridDbPicker::update(int deltaTime)
 		onDone(result, picked);
 }
 
+// A tap on a picture selects it; a tap on the selected one chooses it
+bool GuiSteamGridDbPicker::onMouseClick(int button, bool pressed, int x, int y)
+{
+	if (button != 1 || mFinished)
+		return false;
+
+	if (!pressed)
+		return true;
+
+	const int tile = tileAt(x, y);
+	if (tile < 0)
+		return true;
+
+	if (tile == mCursor)
+		finish(Result::Picked);
+	else
+	{
+		mCursor = tile;
+		updateDetails();
+	}
+
+	return true;
+}
+
+bool GuiSteamGridDbPicker::onMouseWheel(int delta)
+{
+	changePage(delta < 0 ? 1 : -1);
+	return true;
+}
+
+int GuiSteamGridDbPicker::tileAt(int x, int y) const
+{
+	const float lx = x - getPosition().x(), ly = y - getPosition().y();
+	for (size_t i = 0; i < mTiles.size(); i++)
+	{
+		const Vector4f& rect = mTileRects[i];
+		if (lx >= rect.x() && lx < rect.x() + rect.z() && ly >= rect.y() && ly < rect.y() + rect.w())
+			return (int)i;
+	}
+
+	return -1;
+}
+
 void GuiSteamGridDbPicker::render(const Transform4x4f& parentTrans)
 {
 	Transform4x4f trans = parentTrans * getTransform();
 	renderChildren(trans);
 
-	Renderer::setMatrix(trans);
-
 	auto theme = ThemeData::getMenuTheme();
 
 	for (size_t i = 0; i < mTiles.size(); i++)
 	{
-		// The preview keeps the aspect of the image: what is drawn around it follows the image, not the cell
-		Vector4f rect = mTileRects[i];
+		// each picture on a cell of its own, all the same; the cursor is the outline of the cell
+		const Vector4f& rect = mTileRects[i];
+		const bool selected = (int) i == mCursor;
 
-		const Vector2f imageSize = mTiles[i]->getSize();
-		if (imageSize.x() > 0 && imageSize.y() > 0)
-		{
-			const Vector3f pos = mTiles[i]->getPosition();
-			rect = Vector4f(pos.x() - imageSize.x() / 2, pos.y() - imageSize.y() / 2, imageSize.x(), imageSize.y());
-		}
+		Renderer::setMatrix(trans);
+		drawPanel(rect.x(), rect.y(), rect.z(), rect.w(), selected ? 0xFFFFFF30 : 0xFFFFFF14, uiRadius());
 
 		mTiles[i]->render(trans);
 
-		if ((int) i == mCursor)
+		if (selected)
 		{
-			const float border = 4.0f;
-			const unsigned int color = theme->Text.selectorColor | 0xFF;
-
-			Renderer::drawRect(rect.x() - border, rect.y() - border, rect.z() + border * 2, border, color);
-			Renderer::drawRect(rect.x() - border, rect.y() + rect.w(), rect.z() + border * 2, border, color);
-			Renderer::drawRect(rect.x() - border, rect.y(), border, rect.w(), color);
-			Renderer::drawRect(rect.x() + rect.z(), rect.y(), border, rect.w(), color);
+			Renderer::setMatrix(trans);
+			drawOutline(rect.x(), rect.y(), rect.z(), rect.w(), theme->Text.color);
 		}
 	}
 }

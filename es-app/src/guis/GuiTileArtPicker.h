@@ -38,6 +38,8 @@ public:
 	GuiTileArtPicker(Window* window, const std::string& title, const std::string& subtitle, const std::vector<Entry>& entries, int current, const DoneFunc& onDone);
 
 	bool input(InputConfig* config, Input input) override;
+	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
