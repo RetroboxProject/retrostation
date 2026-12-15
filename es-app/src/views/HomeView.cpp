@@ -12,6 +12,7 @@
 #include "guis/GuiSideMenu.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/ImagoPalette.h"
+#include "views/WallpaperPatterns.h"
 #include "Paths.h"
 #include "views/UIModeController.h"
 #include "utils/FileSystemUtil.h"
@@ -1493,6 +1494,12 @@ void HomeView::openWallpaperMenu()
 	for (int i = 0; i < colorCount; i++)
 		colors.push_back(std::make_pair(_(palette[i].label), std::string(palette[i].id)));
 	s->addOptionList(_("DEFAULT BACKGROUND COLOR"), colors, "WallpaperColor", true);
+
+	// the shapes over it
+	std::vector<std::pair<std::string, std::string>> patterns;
+	for (const WallpaperPatterns::Pattern& pattern : WallpaperPatterns::all())
+		patterns.push_back(std::make_pair(_(pattern.label), std::string(pattern.id)));
+	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true);
 
 	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this, s]
 	{

@@ -11,6 +11,7 @@
 #include "utils/StringUtil.h"
 #include "LocaleES.h"
 
+#include "views/WallpaperPatterns.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -33,17 +34,6 @@ namespace
 	float randomFloat(float low, float high)
 	{
 		return low + (high - low) * ((float)rand() / (float)RAND_MAX);
-	}
-
-	unsigned int lerpRgba(unsigned int a, unsigned int b, float t)
-	{
-		auto channel = [&](unsigned int shift)
-		{
-			float x = (float)((a >> shift) & 0xFF), y = (float)((b >> shift) & 0xFF);
-			return (unsigned int)(x + (y - x) * t);
-		};
-
-		return (channel(24) << 24) | (channel(16) << 16) | (channel(8) << 8) | channel(0);
 	}
 
 	float ease(float t)
@@ -357,43 +347,11 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0, 0, width, height, top, bottom, true);
 
-	// the squares of the imago wallpaper (the same sizes, columns 88 apart on a screen of 1280x720; the
-	// pitch grows with the height) but the other way round: the small ones in the middle and the big ones
-	// towards the sides, each centered on its place, the same at both sides of the middle. The columns and
-	// rows are as many as fill the screen, so it is the same on any size.
-	static const float SIZES[] = { 50, 54, 58, 62, 66, 68, 72 }; // by the distance to the middle
-	float scale = height / 720.0f;
-	float pitch = 88.0f * scale;
-	int columns = std::max(1, (int)(width / pitch));
-	int rows = std::max(1, (int)(height / pitch));
-
-	// the rows are centered on the screen, the columns too
-	float offsetX = (width - columns * pitch) / 2;
-	float offsetY = (height - rows * pitch) / 2;
-
-	// The squares fade across the screen: the brightest in the middle, darker towards the sides (within
+	// The shapes fade across the screen: the brightest in the middle, darker towards the sides (within
 	// limits). Lighter than the page, and see-through like the original; darker than it on a light page,
 	// where the ones at the sides are not as dark as they were.
 	const unsigned int middleTint = light ? ((blendRgb(base, 0, 0.04f) & 0xFFFFFF00) | 0x40) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80);
 	const unsigned int sideTint = light ? ((blendRgb(base, 0, 0.09f) & 0xFFFFFF00) | 0x62) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x34);
 
-	// how far from the middle (0) to a side (1) a place of the screen is
-	auto tintAt = [&](float x)
-	{
-		float t = std::min(1.0f, std::fabs(x - width / 2) / (width / 2));
-		return lerpRgba(middleTint, sideTint, t * t);
-	};
-
-	for (int row = 0; row < rows; row++)
-		for (int column = 0; column < columns; column++)
-		{
-			float distance = std::fabs(column + 0.5f - columns / 2.0f);
-			int index = std::min(6, (int)distance);
-			float side = SIZES[index] * scale;
-
-			float cx = offsetX + (column + 0.5f) * pitch;
-			float cy = offsetY + (row + 0.5f) * pitch;
-			// a gradient inside each square, so the fade has no steps between them
-			Renderer::drawRect(cx - side / 2, cy - side / 2, side, side, tintAt(cx - side / 2), tintAt(cx + side / 2), false);
-		}
+	WallpaperPatterns::render(trans, Settings::getInstance()->getString("WallpaperPattern"), width, height, middleTint, sideTint);
 }
