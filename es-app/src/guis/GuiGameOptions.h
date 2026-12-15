@@ -22,9 +22,10 @@ public:
 
 	static std::vector<std::string> gridSizes;
 
+	// Takes a game out of its list and deletes its files (the gallery of screenshots uses it too)
+	static void deleteGame(FileData* file);
 
 private:
-	static void deleteGame(FileData* file);
 
 	inline void addSaveFunc(const std::function<void()>& func) { mSaveFuncs.push_back(func); };		
 	void openMetaDataEd();

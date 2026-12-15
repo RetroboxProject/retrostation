@@ -28,14 +28,15 @@ StatusBar::StatusBar(Window* window)
 	mClock = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mNetwork->setIcons(":/network.svg", ":/network.svg");
 
-	mHeight = std::max(20.0f, Renderer::getScreenHeight() * 0.045f);
+	mHeight = std::max(22.0f, Renderer::getScreenHeight() * 0.036f);
 
 	mPads->setTextures(":/status/gamepad.svg", ":/status/gun.svg", ":/status/wheel.svg");
 	mPads->setSpacing(mHeight * 0.3f);
 	mPads->setSize(Renderer::getScreenWidth() * 0.4f, mHeight);
 
-	mBatteryIcon->setMaxSize(mHeight * 1.4f, mHeight * 0.7f);
-	mNetwork->setMaxSize(mHeight * 0.9f, mHeight * 0.7f);
+	// everything is as tall as the controllers: the glyphs, the texts and the icons
+	mBatteryIcon->setMaxSize(mHeight * 1.7f, mHeight);
+	mNetwork->setMaxSize(mHeight, mHeight);
 
 	setSize((float)Renderer::getScreenWidth(), mHeight);
 }
@@ -57,9 +58,10 @@ void StatusBar::update(int deltaTime)
 		mLight = light;
 		auto theme = ThemeData::getMenuTheme();
 		const unsigned int color = statusColor(light);
-		mBatteryText->setFont(theme->TextSmall.font);
+		auto font = Font::get((int)(mHeight * 0.8f), theme->Text.font->getPath());
+		mBatteryText->setFont(font);
 		mBatteryText->setColor(color);
-		mClock->setFont(theme->TextSmall.font);
+		mClock->setFont(font);
 		mClock->setColor(color);
 		mBatteryIcon->setColorShift(color);
 		mNetwork->setColorShift(color);
@@ -114,7 +116,7 @@ void StatusBar::layout()
 	x -= gap;
 
 	// the network
-	const float networkWidth = mHeight * 0.9f;
+	const float networkWidth = mHeight;
 	x -= networkWidth;
 	mNetwork->setOrigin(0, 0.5f);
 	mNetwork->setPosition(x, top + mHeight / 2);
@@ -129,7 +131,7 @@ void StatusBar::layout()
 	mBatteryText->setSize(textW, mHeight);
 	x -= gap * 0.5f;
 
-	const float iconWidth = mHeight * 1.4f;
+	const float iconWidth = mHeight * 1.7f;
 	x -= iconWidth;
 	mBatteryIcon->setOrigin(0, 0.5f);
 	mBatteryIcon->setPosition(x, top + mHeight / 2);

@@ -5,6 +5,8 @@
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
+#include "MultiStateInput.h"
+#include "views/SlideIn.h"
 #include "views/Wallpaper.h"
 
 #include <map>
@@ -12,6 +14,7 @@
 #include <string>
 #include <vector>
 
+class FileData;
 class SystemData;
 
 // A photo gallery of the screenshots: thumbnails in a grid, like the tiles of Home, and under them the full
@@ -33,6 +36,7 @@ private:
 		std::string path;
 		std::string name;
 		long modified;
+		FileData* file;
 	};
 
 	explicit GalleryView(Window* window);
@@ -41,6 +45,10 @@ private:
 	void relayout();
 	void move(int dx, int dy);
 	void refreshName();
+	void openMenu();
+	void confirmDelete();
+	void deleteSelected();
+	void startClose();
 	ImageComponent* thumbnail(int index);
 
 	std::vector<Entry> mEntries;
@@ -60,6 +68,9 @@ private:
 	float mScroll;  // in rows, it follows mTarget
 	float mTarget;
 	int mHeldDx, mHeldDy, mHeldMs;
+	MultiStateInput mOKButton;
+	SlideIn mSlide;
+	bool mDeleting;
 };
 
 #endif

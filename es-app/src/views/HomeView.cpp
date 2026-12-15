@@ -611,7 +611,8 @@ FileData* HomeView::lastPlayedGame() const
 		for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
 		{
 			const std::string& played = game->getMetadata().get(MetaDataId::LastPlayed);
-			if (!played.empty() && played > lastTime)
+			// (a game that was never played has the date ES gives it)
+			if (played.compare(0, 4, "1971") >= 0 && played > lastTime)
 			{
 				lastTime = played;
 				last = game;

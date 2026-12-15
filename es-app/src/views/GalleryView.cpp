@@ -1,6 +1,9 @@
 #include "views/GalleryView.h"
 
+#include "guis/GuiGameOptions.h"
 #include "guis/GuiImageViewer.h"
+#include "guis/GuiMsgBox.h"
+#include "guis/GuiSideMenu.h"
 #include "views/MainTabs.h"
 #include "views/ViewController.h"
 #include "FileData.h"
@@ -37,7 +40,7 @@ void GalleryView::open(Window* window)
 
 GalleryView::GalleryView(Window* window)
 	: GuiComponent(window), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0), mScroll(0), mTarget(0),
-	mHeldDx(0), mHeldDy(0), mHeldMs(0)
+	mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK"), mDeleting(false)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -66,6 +69,7 @@ void GalleryView::load()
 			entry.path = file->getPath();
 			entry.name = Utils::FileSystem::getFileName(entry.path);
 			entry.modified = (long)Utils::FileSystem::getFileModificationDate(entry.path).getTime();
+			entry.file = file;
 			mEntries.push_back(entry);
 		}
 	}
@@ -175,8 +179,81 @@ void GalleryView::move(int dx, int dy)
 	refreshName();
 }
 
+void GalleryView::startClose()
+{
+	mHeldDx = mHeldDy = 0;
+	mSlide.close();
+}
+
+// Holding A: what can be done with the capture
+void GalleryView::openMenu()
+{
+	if (mEntries.empty())
+		return;
+
+	auto menu = new GuiSideMenu(mWindow, mEntries[mSelected].name);
+	menu->setTag("popup"); // (what is under it stays on screen)
+	menu->addEntry(_("OPEN"), [this]
+	{
+		std::vector<std::string> images;
+		for (const Entry& entry : mEntries)
+			images.push_back(entry.path);
+
+		GuiImageViewer::showImages(mWindow, images, mEntries[mSelected].path);
+	});
+	menu->addEntry(_("DELETE"), [this] { confirmDelete(); });
+	menu->open();
+}
+
+void GalleryView::confirmDelete()
+{
+	mWindow->pushGui(new GuiMsgBox(mWindow, _("DELETE THIS SCREENSHOT?") + "\n" + mEntries[mSelected].name,
+		_("YES"), [this] { deleteSelected(); }, _("NO"), nullptr));
+}
+
+void GalleryView::deleteSelected()
+{
+	if (mEntries.empty())
+		return;
+
+	const Entry entry = mEntries[mSelected];
+	if (entry.file != nullptr)
+		GuiGameOptions::deleteGame(entry.file);
+
+	// (a file that the list did not take away)
+	if (Utils::FileSystem::exists(entry.path, false))
+		Utils::FileSystem::removeFile(entry.path);
+
+	mEntries.erase(mEntries.begin() + mSelected);
+	mThumbs.clear();
+
+	if (mEntries.empty())
+	{
+		startClose();
+		return;
+	}
+
+	mSelected = std::min(mSelected, (int)mEntries.size() - 1);
+	mTarget = std::min(mTarget, (float)std::max(0, mSelected / mColumns));
+	mScroll = std::min(mScroll, mTarget);
+	refreshName();
+}
+
 bool GalleryView::input(InputConfig* config, Input input)
 {
+	if (mSlide.closing())
+		return true;
+
+	if (mOKButton.isShortPressed(config, input) && !mEntries.empty())
+	{
+		std::vector<std::string> images;
+		for (const Entry& entry : mEntries)
+			images.push_back(entry.path);
+
+		GuiImageViewer::showImages(mWindow, images, mEntries[mSelected].path);
+		return true;
+	}
+
 	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
 	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
 
@@ -200,17 +277,7 @@ bool GalleryView::input(InputConfig* config, Input input)
 
 	if (config->isMappedTo(BUTTON_BACK, input))
 	{
-		delete this;
-		return true;
-	}
-
-	if (config->isMappedTo(BUTTON_OK, input) && !mEntries.empty())
-	{
-		std::vector<std::string> images;
-		for (const Entry& entry : mEntries)
-			images.push_back(entry.path);
-
-		GuiImageViewer::showImages(mWindow, images, mEntries[mSelected].path);
+		startClose();
 		return true;
 	}
 
@@ -221,6 +288,20 @@ void GalleryView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 	ViewController::get()->updateStatusBar(deltaTime);
+
+	mSlide.update(deltaTime);
+	if (mSlide.finished() && !mDeleting)
+	{
+		mDeleting = true;
+		mWindow->postToUiThread([this] { delete this; });
+		return;
+	}
+
+	if (mOKButton.isLongPressed(deltaTime) && !mSlide.closing())
+	{
+		openMenu();
+		return;
+	}
 
 	if (mHeldDx != 0 || mHeldDy != 0)
 	{
@@ -247,7 +328,9 @@ void GalleryView::update(int deltaTime)
 
 void GalleryView::render(const Transform4x4f& parentTrans)
 {
-	Transform4x4f trans = parentTrans * getTransform();
+	const Transform4x4f fixed = parentTrans * getTransform();
+	Transform4x4f trans = fixed;
+	trans.translate(Vector3f(0.0f, mSlide.offset(mSize.y()), 0.0f));
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 
@@ -310,7 +393,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 		mCount->render(trans);
 	}
 
-	ViewController::get()->renderStatusBar(trans);
+	ViewController::get()->renderStatusBar(fixed);
 }
 
 std::vector<HelpPrompt> GalleryView::getHelpPrompts()
