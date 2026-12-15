@@ -42,8 +42,6 @@ private:
 	void addBox(float x, float y, float w, float h, unsigned int color);
 	void addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color, bool title = false);
 	void openOptions();
-	void chooseSystem();
-	void chooseTop();
 	void scrollBy(int lines);
 	void startClose();
 

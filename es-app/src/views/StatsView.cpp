@@ -1,12 +1,13 @@
 #include "views/StatsView.h"
 
-#include "guis/GuiSideMenu.h"
+#include "guis/GuiSettings.h"
 #include "views/MainTabs.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
 #include "LocaleES.h"
 #include "MetaData.h"
+#include "Settings.h"
 #include "SystemData.h"
 #include "ThemeData.h"
 #include "Window.h"
@@ -95,53 +96,30 @@ void StatsView::startClose()
 	mSlide.close();
 }
 
+// The menu of Select, as the one of Home: the filter and how many entries the lists have; both are kept
 void StatsView::openOptions()
 {
-	const std::string scope = mFilter == 0 ? _("ALL SYSTEMS") : Utils::String::toUpper(mSystems[mFilter - 1]->getFullName());
+	auto s = new GuiSettings(mWindow, _("STATISTICS"), "", nullptr, true);
+	s->setTag("popup"); // (the statistics stay on screen under it)
 
-	auto menu = new GuiSideMenu(mWindow, _("STATISTICS"));
-	menu->setTag("popup"); // (what is under it stays on screen)
-	menu->addEntry(_("SYSTEM") + ": " + scope, [this] { chooseSystem(); });
-	menu->addEntry(_("SHOW") + ": " + _("TOP") + " " + std::to_string(mTop), [this] { chooseTop(); });
-	menu->open();
-}
+	std::vector<std::pair<std::string, std::string>> systems;
+	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));
+	for (SystemData* system : mSystems)
+		systems.push_back(std::make_pair(Utils::String::toUpper(system->getFullName()), system->getName()));
+	s->addOptionList(_("SYSTEM"), systems, "StatsSystem", true);
 
-void StatsView::chooseSystem()
-{
-	auto menu = new GuiSideMenu(mWindow, _("SYSTEM"));
-	menu->setTag("popup"); // (what is under it stays on screen)
-
-	auto entry = [&](int index, const std::string& name)
-	{
-		menu->addEntry((index == mFilter ? "* " : "") + name, [this, index]
-		{
-			mFilter = index;
-			mTarget = mScroll = 0;
-			rebuild();
-		});
-	};
-
-	entry(0, _("ALL SYSTEMS"));
-	for (size_t i = 0; i < mSystems.size(); i++)
-		entry((int)i + 1, Utils::String::toUpper(mSystems[i]->getFullName()));
-
-	menu->open();
-}
-
-void StatsView::chooseTop()
-{
-	auto menu = new GuiSideMenu(mWindow, _("SHOW"));
-	menu->setTag("popup"); // (what is under it stays on screen)
-
+	std::vector<std::pair<std::string, std::string>> tops;
 	for (int top : TOP_STEPS)
-		menu->addEntry((top == mTop ? "* " : "") + _("TOP") + " " + std::to_string(top), [this, top]
-		{
-			mTop = top;
-			mTarget = mScroll = 0;
-			rebuild();
-		});
+		tops.push_back(std::make_pair(_("TOP") + " " + std::to_string(top), std::to_string(top)));
+	s->addOptionList(_("ENTRIES IN THE LISTS"), tops, "StatsTop", true);
 
-	menu->open();
+	s->onFinalize([this]
+	{
+		mTarget = mScroll = 0;
+		rebuild();
+	});
+
+	mWindow->pushGui(s);
 }
 
 void StatsView::addBox(float x, float y, float w, float h, unsigned int color)
@@ -167,6 +145,15 @@ void StatsView::addText(const std::string& text, float x, float y, float w, floa
 // Everything is worked out again when the options change: it is a handful of numbers
 void StatsView::rebuild()
 {
+	// what was chosen in the menu (a system that is not there any more means all of them)
+	mFilter = 0;
+	const std::string chosen = Settings::getInstance()->getString("StatsSystem");
+	for (size_t i = 0; i < mSystems.size(); i++)
+		if (mSystems[i]->getName() == chosen)
+			mFilter = (int)i + 1;
+
+	mTop = std::max(1, atoi(Settings::getInstance()->getString("StatsTop").c_str()));
+
 	mBoxes.clear();
 	mTexts.clear();
 	mScrollBoxes.clear();

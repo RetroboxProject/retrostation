@@ -203,6 +203,8 @@ void Settings::setDefaults()
 	mStringMap["WallpaperPattern"] = "squares";
 	mStringMap["StartupSection"] = "home";
 	mStringMap["WallpaperFade"] = "1000";
+	mStringMap["StatsSystem"] = "";
+	mStringMap["StatsTop"] = "5";
 	mStringMap["WallpaperInterval"] = "60";
 	mBoolMap["WallpaperKenBurns"] = false;
 	mBoolMap["MoveCarousel"] = true;
