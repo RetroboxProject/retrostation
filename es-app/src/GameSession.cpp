@@ -260,7 +260,11 @@ namespace
 		sGuiSuspended = false;
 
 		if (ViewController::hasInstance() && !sCurrent->ending && !sLauncherEnding)
+		{
+			// the screen of the frontend is there as soon as it has the focus: no transition to wait for
 			ViewController::get()->goToTab(section == "home" ? TAB_HOME : TAB_GAME);
+			ViewController::get()->finishTabTransition();
+		}
 	}
 
 	void onFocusChanged(bool focused)

@@ -86,15 +86,17 @@ namespace
 			mVertices.insert(mVertices.end(), shape.begin(), shape.end());
 		}
 
-		void flush()
+		// (kept: the same shapes are drawn again every frame)
+		void draw() const
 		{
 			if (mVertices.empty())
 				return;
 
 			Renderer::bindTexture(0);
 			Renderer::drawTriangleStrips(mVertices.data(), (unsigned int)mVertices.size());
-			mVertices.clear();
 		}
+
+		void clear() { mVertices.clear(); }
 
 	private:
 		std::vector<Renderer::Vertex> mVertices;
@@ -484,31 +486,46 @@ namespace WallpaperPatterns
 		if (id == "none")
 			return;
 
-		Area area;
-		area.width = width;
-		area.height = height;
-		area.scale = height / 720.0f;
-		area.pitch = 88.0f * area.scale;
-		area.middle = middle;
-		area.side = side;
+		// the shapes only change with the size, the pattern and the colors: they are built once, not each frame
+		static Batch batch;
+		static std::string builtId;
+		static float builtWidth = -1, builtHeight = -1;
+		static unsigned int builtMiddle = 0, builtSide = 0;
 
-		Batch batch;
-		if (id == "rings")
-			rings(batch, area);
-		else if (id == "hexagons")
-			hexagons(batch, area);
-		else if (id == "triangles")
-			triangles(batch, area);
-		else if (id == "waves")
-			waves(batch, area);
-		else if (id == "circuit")
-			circuit(batch, area);
-		else if (id == "circuitloop")
-			circuitLoop(batch, area);
-		else
-			squares(batch, area);
+		if (id != builtId || width != builtWidth || height != builtHeight || middle != builtMiddle || side != builtSide)
+		{
+			builtId = id;
+			builtWidth = width;
+			builtHeight = height;
+			builtMiddle = middle;
+			builtSide = side;
+			batch.clear();
+
+			Area area;
+			area.width = width;
+			area.height = height;
+			area.scale = height / 720.0f;
+			area.pitch = 88.0f * area.scale;
+			area.middle = middle;
+			area.side = side;
+
+			if (id == "rings")
+				rings(batch, area);
+			else if (id == "hexagons")
+				hexagons(batch, area);
+			else if (id == "triangles")
+				triangles(batch, area);
+			else if (id == "waves")
+				waves(batch, area);
+			else if (id == "circuit")
+				circuit(batch, area);
+			else if (id == "circuitloop")
+				circuitLoop(batch, area);
+			else
+				squares(batch, area);
+		}
 
 		Renderer::setMatrix(trans);
-		batch.flush();
+		batch.draw();
 	}
 }

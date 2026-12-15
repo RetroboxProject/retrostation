@@ -159,6 +159,7 @@ private:
 	void updateEditHint();
 	void applyTiles();
 	void resizeSelectedTile(int dw, int dh);
+	size_t sourceStamp() const;
 	void moveSelectedTile(HomeLayout::Direction direction);
 	void openArtworkPicker();
 	FileData* gameOfTile(int index) const;
@@ -196,6 +197,9 @@ private:
 	TileMode mTileMode = TileMode::None;
 	std::vector<HomeLayout::Tile> mTilesBackup;
 	int mTileSelectedBackup = 0;
+	bool mResizeFromStart = false; // resizing by the top left corner (left and up grow it) and not by the bottom right one
+	bool mLoaded = false;
+	size_t mSourceStamp = 0;      // what the apps were loaded from: they are loaded again only when it changes
 	std::unique_ptr<TextComponent> mEditHint;
 	std::unique_ptr<TextComponent> mTitle;      // what the dashboard is called, at the top
 	std::unique_ptr<TextComponent> mInfoName;   // what the selected shortcut is, at the foot of the screen

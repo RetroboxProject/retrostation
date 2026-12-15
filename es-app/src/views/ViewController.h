@@ -74,6 +74,7 @@ public:
 	void showGameInfo(FileData* game);
 	void closeGameInfo();
 	bool tabsEnabled() const;
+	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)
 	void ReloadAndGoToStart();
 
 	void onFileChanged(FileData* file, FileChangeType change);

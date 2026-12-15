@@ -151,7 +151,7 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 // so a panel that is see-through is not darker for it.
 void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength)
 {
-	const int rings = 10;
+	const int rings = 5;
 	const float step = reach / (float)rings;
 
 	// always dark; much fainter under a light theme, where a shadow is only a hint
@@ -205,14 +205,31 @@ void drawEdgeFades(float width, float height)
 	const float strongest = 0.7f;
 	const int steps = 8;
 
-	for (int i = 0; i < steps; i++)
-	{
-		const float t0 = (float)i / steps, t1 = (float)(i + 1) / steps;
-		const float a0 = strongest * (1.0f - t0) * (1.0f - t0), a1 = strongest * (1.0f - t1) * (1.0f - t1);
-		const unsigned int c0 = rgb | (unsigned int)(a0 * 255.0f), c1 = rgb | (unsigned int)(a1 * 255.0f);
+	// both ramps in one draw: a strip of rows (the colors go from one row to the next)
+	std::vector<Renderer::Vertex> top, bottom;
+	top.reserve(2 * (steps + 1));
+	bottom.reserve(2 * (steps + 1));
 
-		// the top, from the edge in; the bottom, from the inside out to the edge
-		Renderer::drawRect(0.0f, t0 * fade, width, (t1 - t0) * fade, c0, c1, true);
-		Renderer::drawRect(0.0f, height - t1 * fade, width, (t1 - t0) * fade, c1, c0, true);
-	}
+	auto row = [&](std::vector<Renderer::Vertex>& rows, float y, float t)
+	{
+		const unsigned int c = Renderer::convertColor(rgb | (unsigned int)(strongest * (1.0f - t) * (1.0f - t) * 255.0f));
+		rows.push_back(Renderer::Vertex(Vector2f(0.0f, y), Vector2f(0, 0), c));
+		rows.push_back(Renderer::Vertex(Vector2f(width, y), Vector2f(0, 0), c));
+	};
+
+	// the top, from the edge in; the bottom, from the inside out to the edge
+	for (int i = 0; i <= steps; i++)
+		row(top, (float)i / steps * fade, (float)i / steps);
+
+	for (int i = steps; i >= 0; i--)
+		row(bottom, height - (float)i / steps * fade, (float)i / steps);
+
+	// joined by repeating the last vertex of the first and the first of the second
+	std::vector<Renderer::Vertex> strip = top;
+	strip.push_back(top.back());
+	strip.push_back(bottom.front());
+	strip.insert(strip.end(), bottom.begin(), bottom.end());
+
+	Renderer::bindTexture(0);
+	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 }

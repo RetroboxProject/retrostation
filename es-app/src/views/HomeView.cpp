@@ -945,11 +945,33 @@ void HomeView::refreshRunning()
 	refreshClock();
 }
 
+// A cheap summary of where the apps come from, to tell whether they have to be loaded again
+size_t HomeView::sourceStamp() const
+{
+	size_t stamp = SystemData::sSystemVector.size();
+	for (const std::string& name : appSystems())
+	{
+		SystemData* system = SystemData::getSystem(name);
+		if (system != nullptr && system->getRootFolder() != nullptr)
+			stamp = stamp * 31 + system->getRootFolder()->getChildren().size() + 1;
+	}
+
+	return stamp;
+}
+
+// Coming back to Home costs nothing when nothing changed (the running game is followed by refreshRunning)
 void HomeView::onShow()
 {
 	GuiComponent::onShow();
 	mDockFocus = false;
-	reload();
+
+	const size_t stamp = sourceStamp();
+	if (!mLoaded || stamp != mSourceStamp)
+	{
+		mLoaded = true;
+		mSourceStamp = stamp;
+		reload();
+	}
 }
 
 // The drawer, from the dock or from anywhere
@@ -1206,6 +1228,7 @@ void HomeView::startTileMode(TileMode mode)
 	mTilesBackup = mTiles;
 	mTileSelectedBackup = mTileSelected;
 	mTileMode = mode;
+	mResizeFromStart = false;
 	updateEditHint();
 	ViewController::get()->updateHelpPrompts();
 }
@@ -1235,7 +1258,7 @@ void HomeView::updateEditHint()
 	switch (mTileMode)
 	{
 	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
-	case TileMode::Resize:  mEditHint->setText(_("RESIZING THE TILE")); break;
+	case TileMode::Resize:  mEditHint->setText(mResizeFromStart ? _("RESIZING THE TILE: TOP LEFT CORNER") : _("RESIZING THE TILE: BOTTOM RIGHT CORNER")); break;
 	default:                break;
 	}
 }
@@ -1247,6 +1270,15 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 
 	if (config->isMappedTo(BUTTON_OK, input)) { endTileMode(true); return true; }
 	if (config->isMappedTo(BUTTON_BACK, input)) { endTileMode(false); return true; }
+
+	// the other corner of the tile
+	if (mTileMode == TileMode::Resize && config->isMappedTo("y", input))
+	{
+		mResizeFromStart = !mResizeFromStart;
+		updateEditHint();
+		ViewController::get()->updateHelpPrompts();
+		return true;
+	}
 
 	int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
 	int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
@@ -1334,53 +1366,53 @@ void HomeView::removeSelectedTile()
 	clampScroll();
 }
 
-// Wider with right, narrower with left, taller with down, shorter with up. It grows from its top left corner; if there is
-// no room on the right or below (another tile, the end of the grid) it takes the cells on the left or above instead
+// By the bottom right corner (the usual): right is wider, left narrower, down taller, up shorter. By the top left one:
+// left is wider, right narrower, up taller, down shorter, and the tile keeps its bottom right corner where it is.
+// Nothing moves that is not the tile: no growing over another tile, or out of the grid
 void HomeView::resizeSelectedTile(int dw, int dh)
 {
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
 	const HomeLayout::Tile before = mTiles[mTileSelected];
+	HomeLayout::Tile& tile = mTiles[mTileSelected];
 
-	// the tile with a size, and a place, tried: false (and nothing changed) if the shape is wrong or it would push anything
-	auto attempt = [&](int dcol, int drow)
+	// how much each side grows
+	const int growW = mResizeFromStart ? -dw : dw;
+	const int growH = mResizeFromStart ? -dh : dh;
+
+	tile.w += growW;
+	tile.h += growH;
+	HomeLayout::clampSize(tile);
+
+	bool valid = tile.w == before.w + growW && tile.h == before.h + growH;
+
+	if (valid && mResizeFromStart)
 	{
-		HomeLayout::Tile& tile = mTiles[mTileSelected];
+		tile.col -= growW;
+		tile.row -= growH;
+		valid = tile.col >= 0 && tile.row >= 0;
+	}
+
+	// the now playing tile keeps a shape between 1:2 and 2:1
+	if (valid && tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
+		valid = false;
+
+	if (valid)
+	{
+		std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
+		for (size_t i = 0; i < mTiles.size() && valid; i++)
+			if (cells[i].col != mTiles[i].col || cells[i].row != mTiles[i].row)
+				valid = false;
+	}
+
+	if (!valid)
+	{
 		tile = before;
-		tile.w += dw;
-		tile.h += dh;
-		tile.col += dcol;
-		tile.row += drow;
-		HomeLayout::clampSize(tile);
+		return;
+	}
 
-		bool valid = tile.col >= 0 && tile.row >= 0 && (tile.w != before.w || tile.h != before.h);
-
-		// the now playing tile keeps a shape between 1:2 and 2:1
-		if (valid && tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
-			valid = false;
-
-		// every tile stays where it is
-		if (valid)
-		{
-			std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
-			for (size_t i = 0; i < mTiles.size() && valid; i++)
-				if (cells[i].col != mTiles[i].col || cells[i].row != mTiles[i].row)
-					valid = false;
-		}
-
-		if (!valid)
-			tile = before;
-
-		return valid;
-	};
-
-	bool changed = attempt(0, 0);
-	if (!changed && (dw > 0 || dh > 0))
-		changed = attempt(dw > 0 ? -1 : 0, dh > 0 ? -1 : 0);
-
-	if (changed)
-		applyTiles();
+	applyTiles();
 }
 
 // One cell in that direction, if there is room (or a tile that can take the place it leaves)
@@ -1819,6 +1851,8 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	{
 		prompts.clear();
 		prompts.push_back(HelpPrompt("up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : _("RESIZE")));
+		if (mTileMode == TileMode::Resize)
+			prompts.push_back(HelpPrompt("y", _("OTHER CORNER")));
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("CONFIRM")));
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
 		return prompts;

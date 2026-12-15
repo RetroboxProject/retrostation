@@ -148,6 +148,12 @@ void ViewController::startTabTransition(MainTab from, MainTab to)
 	(void)to;
 }
 
+void ViewController::finishTabTransition()
+{
+	mTabAnimating = false;
+	mFadeOpacity = 0;
+}
+
 void ViewController::goToTab(MainTab tab)
 {
 	// the Game view of any other way is the one of the open game, not an info
