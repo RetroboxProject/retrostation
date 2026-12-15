@@ -299,7 +299,7 @@ void GuiTileArtPicker::render(const Transform4x4f& parentTrans)
 		const bool selected = (int)i == mCursor;
 
 		Renderer::setMatrix(trans);
-		drawPanel(rect.x(), rect.y(), rect.z(), rect.w(), selected ? 0xFFFFFF30 : 0xFFFFFF14, rect.w() * 0.06f);
+		drawPanel(rect.x(), rect.y(), rect.z(), rect.w(), selected ? 0xFFFFFF30 : 0xFFFFFF14, uiRadius());
 
 		if (mEntries[mPage * perPage() + i].scrape)
 		{
@@ -317,9 +317,8 @@ void GuiTileArtPicker::render(const Transform4x4f& parentTrans)
 
 		if (selected)
 		{
-			const float line = std::max(3.0f, mSize.y() * 0.005f);
 			Renderer::setMatrix(trans);
-			Renderer::drawSolidRectangle(rect.x() - line, rect.y() - line, rect.z() + 2 * line, rect.w() + 2 * line, 0x00000000, theme->Text.color, line, rect.w() * 0.06f + line);
+			drawOutline(rect.x(), rect.y(), rect.z(), rect.w(), theme->Text.color);
 		}
 	}
 }

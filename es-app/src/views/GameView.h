@@ -23,7 +23,14 @@ class ISimpleGameListView;
 class GameView : public GuiComponent
 {
 public:
-	GameView(Window* window);
+	// the view of the game that is open (it is a tab)
+	explicit GameView(Window* window);
+
+	// the same view for any game, as a popup over whatever is on screen, with a button to play it
+	GameView(Window* window, FileData* game);
+
+	// what a game is: its info (opens the popup, which closes itself)
+	static void showInfo(Window* window, FileData* game);
 
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
@@ -55,6 +62,8 @@ private:
 	};
 
 	void reload();
+	bool isOpenGame() const;
+	void closePopup(bool play);
 	void relayout();
 	void ensureThumbVisible();
 	void clampScroll();
@@ -121,6 +130,11 @@ private:
 	int mDragTarget; // 0 nothing, 1 the gallery, 2 the description
 	int mPressY;
 	float mPressDescScroll;
+
+	// info of a game that is not the open one: a popup that ends with its own button or with back
+	bool mInfo;
+	bool mClosing;
+	bool mPlay;
 
 	bool mPressed;
 	bool mDragging;

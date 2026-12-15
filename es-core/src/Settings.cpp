@@ -220,6 +220,7 @@ void Settings::setDefaults()
 	mBoolMap["InvertButtons"] = false;
 
 	mBoolMap["GameOptionsAtNorth"] = false;
+	mBoolMap["GameInfoOnPress"] = false;
 	mBoolMap["LoadEmptySystems"] = false;
 	mBoolMap["HideUniqueGroups"] = true;
 	mBoolMap["DrawGunCrosshair"] = true;

@@ -3,6 +3,7 @@
 #define ES_APP_VIEWS_HOME_VIEW_H
 
 #include "GuiComponent.h"
+#include "MultiStateInput.h"
 #include "components/ImageComponent.h"
 #include "views/StatusCluster.h"
 #include "views/Wallpaper.h"
@@ -21,7 +22,7 @@ class FileData;
 // list, filtered by category (all, apps, web apps, Linux apps; a row of chips along the top). A dock
 // along the bottom opens the drawer, the library, the Start menu and the power options. It is drawn
 // over the background of the systems' view, with the menu style of the theme, so any theme gets
-// something that fits. The tiles are edited from the Select menu.
+// something that fits. The tiles are edited from the menu that holding A opens over one.
 class HomeView : public GuiComponent
 {
 public:
@@ -139,7 +140,7 @@ private:
 	void openShortcutPicker();
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
-	void setEditMode(bool edit);
+	void openGameInfo(FileData* game);
 
 	// editing one tile: moving it, resizing it or choosing its picture, with the effect shown at once
 	enum class TileMode { None, Move, Resize };
@@ -184,7 +185,8 @@ private:
 	std::vector<HomeLayout::Cell> mCells;
 	std::vector<TileView> mTileViews;
 	int mTileSelected;
-	bool mEdit;
+	MultiStateInput mOKButton;
+	int mHoldMs = 0;
 	TileMode mTileMode = TileMode::None;
 	std::vector<HomeLayout::Tile> mTilesBackup;
 	int mTileSelectedBackup = 0;

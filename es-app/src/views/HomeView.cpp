@@ -9,6 +9,8 @@
 #include "guis/GuiMenu.h"
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiTileArtPicker.h"
+#include "guis/GuiSideMenu.h"
+#include "views/GameView.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/ImagoPalette.h"
 #include "Paths.h"
@@ -58,7 +60,7 @@ static std::string categoryLabel(bool dashboard, int category)
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")),
-	mTileSelected(0), mEdit(false), mRunning(nullptr), mDockFocus(false), mDock(0), mLastDrawer(1), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
+	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mLastDrawer(1), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
 	mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
@@ -67,7 +69,6 @@ HomeView::HomeView(Window* window)
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
 
 	mEditHint = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mEditHint->setText(_("EDITING TILES"));
 
 	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mTitle->setText(_("HOME"));
@@ -918,7 +919,6 @@ void HomeView::onShow()
 void HomeView::openApps()
 {
 	mDockFocus = false;
-	mEdit = false;
 	selectSection(std::min(std::max(mLastDrawer, 1), std::max(1, (int)mSections.size() - 1)));
 }
 
@@ -1001,7 +1001,7 @@ void HomeView::move(int dx, int dy)
 		return;
 	}
 
-	bool dockAllowed = !(inDashboard() && mEdit);
+	bool dockAllowed = !(inDashboard() && mTileMode != TileMode::None);
 
 	if (inDashboard())
 	{
@@ -1079,10 +1079,14 @@ void HomeView::activate(int index)
 		if (index < 0 || index >= (int)mTiles.size())
 			return;
 
-		if (mEdit)
-			openTileMenu();
-		else if (mTiles[index].kind == HomeLayout::Kind::Shortcut)
-			launchGame(mTileViews[index].game);
+		if (mTiles[index].kind == HomeLayout::Kind::Shortcut)
+		{
+			FileData* game = mTileViews[index].game;
+			if (game != nullptr && !isAppFile(game) && Settings::getInstance()->getBool("GameInfoOnPress"))
+				openGameInfo(game);
+			else
+				launchGame(game);
+		}
 		else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
 		{
 			// a game: its view; an app: back to the app
@@ -1100,13 +1104,11 @@ void HomeView::activate(int index)
 		launchGame(mItems[index]->game);
 }
 
-void HomeView::setEditMode(bool edit)
+// What a game is: its info, with a button to play it
+void HomeView::openGameInfo(FileData* game)
 {
-	if (!edit && mTileMode != TileMode::None)
-		endTileMode(false);
-
-	mEdit = edit;
-	updateHelpPrompts();
+	if (game != nullptr)
+		GameView::showInfo(mWindow, game);
 }
 
 // The tiles changed (not saved yet): the cells, the views and the scroll follow
@@ -1176,7 +1178,7 @@ void HomeView::updateEditHint()
 	{
 	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
 	case TileMode::Resize:  mEditHint->setText(_("RESIZING THE TILE")); break;
-	default:                mEditHint->setText(_("EDITING TILES")); break;
+	default:                break;
 	}
 }
 
@@ -1376,13 +1378,6 @@ void HomeView::openMenu()
 
 	if (inDashboard())
 	{
-		s->addEntry(mEdit ? _("DONE EDITING TILES") : _("EDIT TILES"), false, [this, s]
-		{
-			HomeView* self = this;
-			self->setEditMode(!self->mEdit);
-			s->close();
-		});
-
 		// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
 		s->addEntry(_("ADD WIDGET"), true, [this, s]
 		{
@@ -1600,35 +1595,30 @@ void HomeView::openShortcutPicker()
 	mWindow->pushGui(s);
 }
 
-// What can be done to the selected tile in edit mode
+// What can be done to the selected tile: the menu that comes in from the right when A is held over it
 void HomeView::openTileMenu()
 {
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
-	auto s = new GuiSettings(mWindow, _("TILE"));
+	FileData* game = gameOfTile(mTileSelected);
+	const HomeLayout::Kind kind = mTiles[mTileSelected].kind;
 
-	auto add = [this, s](const std::string& label, const std::function<void()>& action)
-	{
-		s->addEntry(label, false, [s, action]
-		{
-			// the entry (and so `action`) dies with the menu: what runs afterwards is a copy
-			std::function<void()> run = action;
-			s->close();
-			run();
-		});
-	};
+	auto menu = new GuiSideMenu(mWindow, game != nullptr ? Utils::String::toUpper(game->getName()) : _("TILE"));
 
-	add(_("MOVE"), [this] { startTileMode(TileMode::Move); });
-	add(_("RESIZE"), [this] { startTileMode(TileMode::Resize); });
+	if (game != nullptr && kind == HomeLayout::Kind::Shortcut && !isAppFile(game))
+		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
 
-	if (gameOfTile(mTileSelected) != nullptr)
-		add(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
+	menu->addEntry(_("MOVE"), [this] { startTileMode(TileMode::Move); });
+	menu->addEntry(_("RESIZE"), [this] { startTileMode(TileMode::Resize); });
 
-	if (mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying)
-		add(_("REMOVE"), [this] { removeSelectedTile(); });
+	if (game != nullptr)
+		menu->addEntry(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
 
-	mWindow->pushGui(s);
+	if (kind != HomeLayout::Kind::NowPlaying)
+		menu->addEntry(_("REMOVE"), [this] { removeSelectedTile(); });
+
+	menu->open();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1636,6 +1626,16 @@ void HomeView::openTileMenu()
 
 bool HomeView::input(InputConfig* config, Input input)
 {
+	// A is short (launch, or the info) or long (the menu of the tile, from update())
+	if (mTileMode == TileMode::None && mOKButton.isShortPressed(config, input))
+	{
+		if (mDockFocus)
+			activateDock(mDock);
+		else
+			activate(inDashboard() ? mTileSelected : mSelected);
+		return true;
+	}
+
 	if (input.value == 0)
 		return false;
 
@@ -1648,13 +1648,7 @@ bool HomeView::input(InputConfig* config, Input input)
 	if (config->isMappedLike("right", input)) { move(1, 0); return true; }
 
 	if (config->isMappedTo(BUTTON_OK, input))
-	{
-		if (mDockFocus)
-			activateDock(mDock);
-		else
-			activate(inDashboard() ? mTileSelected : mSelected);
 		return true;
-	}
 
 	if (mDockFocus)
 	{
@@ -1679,17 +1673,6 @@ bool HomeView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (inDashboard() && mEdit)
-	{
-		if (config->isMappedTo(BUTTON_BACK, input))
-		{
-			setEditMode(false);
-			return true;
-		}
-
-		return false;
-	}
-
 	// the categories and the look of the drawer are in the options (Select), as in the game lists
 	if (!inDashboard())
 	{
@@ -1708,7 +1691,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 
-	if (inDashboard() && mEdit && mTileMode != TileMode::None)
+	if (inDashboard() && mTileMode != TileMode::None)
 	{
 		prompts.clear();
 		prompts.push_back(HelpPrompt("up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : _("RESIZE")));
@@ -1716,14 +1699,11 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
 		return prompts;
 	}
-	else if (inDashboard() && mEdit)
-	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS")));
-		prompts.push_back(HelpPrompt(BUTTON_BACK, _("DONE")));
-	}
 	else
 	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : _("LAUNCH")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : (Settings::getInstance()->getBool("GameInfoOnPress") && inDashboard() ? _("INFO") : _("LAUNCH"))));
+		if (inDashboard() && !mDockFocus)
+			prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS (HOLD)")));
 		if (!inDashboard())
 		{
 			prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
@@ -1737,6 +1717,33 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+
+	// holding A over a tile opens its menu
+	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && inDashboard() && !mDockFocus)
+	{
+		openTileMenu();
+		return;
+	}
+
+	// the same with a finger that stays on a tile
+	if (mPressed && !mDragging && !mBarDrag && inDashboard() && mTileMode == TileMode::None)
+	{
+		mHoldMs += deltaTime;
+		if (mHoldMs >= 500)
+		{
+			const int tile = tileAt(mPressX, mPressY);
+			if (tile >= 0)
+			{
+				mDockFocus = false;
+				mTileSelected = tile;
+				mPressed = false;
+				mHoldMs = 0;
+				mWindow->releaseMouseCapture();
+				openTileMenu();
+				return;
+			}
+		}
+	}
 
 	mWallpaper->update(deltaTime);
 	mMarqueeMs += deltaTime;
@@ -1806,7 +1813,7 @@ void HomeView::renderChips(const Transform4x4f& trans, bool dashboard)
 		mTitle->render(trans);
 	}
 
-	if (mEdit && dashboard)
+	if (mTileMode != TileMode::None && dashboard)
 	{
 		mEditHint->setColor(ThemeData::getMenuTheme()->Text.color);
 		mEditHint->render(trans);
@@ -1992,7 +1999,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	TileView& view = mTileViews[index];
 	bool selected = index == mTileSelected;
 	float inset = cellSize() * 0.03f;
-	float radius = cellSize() * 0.06f; // the corners: a little rounded
+	float radius = uiRadius(); // the corners: a little rounded
 
 	Transform4x4f tileTrans = trans;
 	tileTrans.translate(Vector3f(x, y, 0));
@@ -2052,14 +2059,11 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	}
 
 	// the cursor: an outline, in the color of the text, over the tile; while editing every tile is outlined, faintly
-	if (marked || mEdit)
+	if (marked || editing)
 	{
-		bool strong = marked || (mEdit && selected);
-		float line = std::max(2.0f, cellSize() * (strong ? (editing ? 0.045f : 0.03f) : 0.012f));
-		unsigned int outline = strong ? theme->Text.color : 0xFFFFFF60;
-
+		bool strong = marked || (editing && selected);
 		Renderer::setMatrix(tileTrans);
-		Renderer::drawSolidRectangle(inset, inset, w - 2 * inset, h - 2 * inset, 0x00000000, outline, line, radius);
+		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : 0xFFFFFF60, uiLine(), radius);
 	}
 }
 
@@ -2177,14 +2181,14 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		bool current = i == DOCK_APPS && !inDashboard();
 
 		float bx = dock.x + i * cell + pad * 0.5f, bw = cell - pad, by = (float)dock.y, bh = (float)dock.h;
-		float buttonRadius = dock.h * 0.28f;
+		float buttonRadius = uiRadius();
 
 		Renderer::setMatrix(trans);
 		if (selected)
 		{
-			// as the buttons of the Game view: bigger, a stronger fill, and a frame in the color of the text
-			float line = std::max(2.0f, dock.h * 0.045f), o = line * 1.5f;
-			Renderer::drawSolidRectangle(bx - o, by - o, bw + 2 * o, bh + 2 * o, 0xFFFFFF30, theme->Text.color, line, buttonRadius + o);
+			// as the buttons of the Game view: a stronger fill and the outline every cursor has
+			drawPanel(bx, by, bw, bh, 0xFFFFFF30, buttonRadius);
+			drawOutline(bx, by, bw, bh, theme->Text.color, uiLine(), buttonRadius);
 		}
 		else if (current)
 			drawPanel(bx, by, bw, bh, 0xFFFFFF28, buttonRadius);
@@ -2253,6 +2257,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (pressed)
 	{
 		mPressed = true;
+		mHoldMs = 0;
 		mDragging = false;
 		mPressX = x;
 		mPressY = y;
@@ -2287,8 +2292,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		}
 		else if (section >= 0)
 		{
-			if (!mEdit)
-				selectSection(section);
+			selectSection(section);
 		}
 		else if (inDashboard())
 		{

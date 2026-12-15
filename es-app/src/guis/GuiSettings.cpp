@@ -38,19 +38,29 @@ GuiSettings::GuiSettings(Window* window,
 	
 	if (animate)
 	{
+		// placed like the others for now; the animation starts with the first frame, when the entries are in
+		mPendingAnimation = true;
+	}
+	if (Renderer::ScreenSettings::fullScreenMenus())
+		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
+	else
+		mMenu.setPosition((mSize.x() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
+}
+
+void GuiSettings::update(int deltaTime)
+{
+	if (mPendingAnimation)
+	{
+		mPendingAnimation = false;
+
 		// the same as the main menu comes in with
 		if (Renderer::ScreenSettings::fullScreenMenus())
 			mMenu.animateTo(Vector2f((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2));
 		else
 			mMenu.animateTo(Vector2f((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f));
 	}
-	else
-	{
-		if (Renderer::ScreenSettings::fullScreenMenus())
-			mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-		else
-			mMenu.setPosition((mSize.x() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
-	}	
+
+	GuiComponent::update(deltaTime);
 }
 
 void GuiSettings::setOnTabIndexChanged(const std::function<void()>& callback)

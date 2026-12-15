@@ -1,6 +1,7 @@
 #include "GameSession.h"
 #include "GuiGameOptions.h"
 #include "views/HomeView.h"
+#include "views/GameView.h"
 #include "guis/GuiRommDownload.h"
 #include "romm/RommDownloader.h"
 #include "guis/GuiGamelistFilter.h"
@@ -63,6 +64,16 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 	bool hasAlternateMedias = game->getSourceFileData()->getFileMedias().size() > 0;
 	bool hasCheevos = game->hasCheevos();
 	bool hasZaparoo = Zaparoo::isZaparooEnabled();
+
+	// the info of a game has its manual, its video and its pictures, and a button to play it: the menu
+	// does not need those entries (what it keeps is not in the info)
+	const bool hasInfo = game->getType() == GAME && !isImageViewer;
+	if (hasInfo)
+	{
+		hasManual = false;
+		hasVideo = false;
+		hasAlternateMedias = false;
+	}
 
 	if (hasManual || hasMap || hasCheevos || hasMagazine || hasVideo || hasAlternateMedias)
 	{
@@ -151,6 +162,17 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 	{
 		mMenu.addGroup(_("GAME"));
 
+		if (hasInfo)
+		{
+			mMenu.addEntry(_("INFO"), false, [window, game, this]
+			{
+				Window* w = window;
+				FileData* g = game;
+				this->close();
+				GameView::showInfo(w, g);
+			});
+		}
+
 		if (SaveStateRepository::isEnabled(game))
 		{
 			mMenu.addEntry(_("SAVESTATES"), false, [window, game, this]
@@ -175,7 +197,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiComponent(wi
 					open();
 			});
 		}
-		else
+		else if (!hasInfo)
 		{
 			mMenu.addEntry(isImageViewer ? _("OPEN") : _("LAUNCH"), false, [window, game, this]
 			{

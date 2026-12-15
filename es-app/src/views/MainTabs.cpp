@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <vector>
 
 static float luma(unsigned int rgba, unsigned int under)
 {
@@ -67,6 +68,51 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		Renderer::drawRect(x, y, w, h, color);
 	else
 		Renderer::drawRoundRect(x, y, w, h, radius, color);
+}
+
+float uiLine()
+{
+	return std::max(3.0f, Renderer::getScreenHeight() * 0.0045f);
+}
+
+float uiRadius()
+{
+	return std::max(4.0f, Renderer::getScreenHeight() * 0.014f);
+}
+
+void drawOutline(float x, float y, float w, float h, unsigned int color, float line, float radius)
+{
+	if (line < 0)
+		line = uiLine();
+	if (radius < 0)
+		radius = uiRadius();
+
+	radius = std::min(radius, std::min(w, h) / 2);
+	const float inner = std::max(0.0f, radius - line);
+	const unsigned int c = Renderer::convertColor(color);
+
+	// around the four corners (the same centers for both edges of the stroke), from the top left
+	const int steps = radius < 1.0f ? 1 : 6;
+	const float cx[4] = { x + radius, x + w - radius, x + w - radius, x + radius };
+	const float cy[4] = { y + radius, y + radius, y + h - radius, y + h - radius };
+	const float start[4] = { (float)M_PI, 1.5f * (float)M_PI, 0.0f, 0.5f * (float)M_PI };
+
+	std::vector<Renderer::Vertex> strip;
+	for (int corner = 0; corner < 4; corner++)
+		for (int i = 0; i <= steps; i++)
+		{
+			float angle = start[corner] + ((float)M_PI / 2.0f) * (float)i / (float)steps;
+			float dx = std::cos(angle), dy = std::sin(angle);
+			strip.push_back(Renderer::Vertex(Vector2f(cx[corner] + dx * radius, cy[corner] + dy * radius), Vector2f(0, 0), c));
+			strip.push_back(Renderer::Vertex(Vector2f(cx[corner] + dx * inner, cy[corner] + dy * inner), Vector2f(0, 0), c));
+		}
+
+	// closed: back to the first pair
+	strip.push_back(strip[0]);
+	strip.push_back(strip[1]);
+
+	Renderer::bindTexture(0);
+	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 }
 
 // Rings around the shape, each a little further and weaker than the one before. They are only outside of it,

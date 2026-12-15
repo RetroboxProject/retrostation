@@ -1158,6 +1158,11 @@ void GuiMenu::openDeveloperSettings()
 			s->setVariable("reloadAll", true);
 	});
 
+	auto infoOnPress = std::make_shared<SwitchComponent>(mWindow);
+	infoOnPress->setState(Settings::getInstance()->getBool("GameInfoOnPress"));
+	s->addWithDescription(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), infoOnPress);
+	s->addSaveFunc([infoOnPress] { Settings::getInstance()->setBool("GameInfoOnPress", infoOnPress->getState()); });
+
 	auto firstJoystickOnly = std::make_shared<SwitchComponent>(mWindow);
 	firstJoystickOnly->setState(Settings::getInstance()->getBool("FirstJoystickOnly"));
 	s->addWithLabel(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), firstJoystickOnly);

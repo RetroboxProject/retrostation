@@ -77,7 +77,7 @@ namespace
 GameView::GameView(Window* window)
 	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(2), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
 	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0), mPressDescScroll(0),
-	mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
+	mInfo(false), mClosing(false), mPlay(false), mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
 	mLogo = std::unique_ptr<ImageComponent>(new ImageComponent(window));
@@ -89,6 +89,28 @@ GameView::GameView(Window* window)
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	reload();
+}
+
+GameView::GameView(Window* window, FileData* game) : GameView(window)
+{
+	mInfo = true;
+	mGame = game;
+	mGameName = game->getName();
+	reload();
+}
+
+void GameView::showInfo(Window* window, FileData* game)
+{
+	if (game == nullptr)
+		return;
+
+	window->pushGui(new GameView(window, game->getSourceFileData()));
+}
+
+// the game of this view is the one that is running (the info of a game is not always)
+bool GameView::isOpenGame() const
+{
+	return mGame != nullptr && GameSession::isActive() && GameSession::isRunningGame(mGame);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -210,15 +232,18 @@ void GameView::ensureThumbVisible()
 // What the view shows is the game that is open; it is read again when that changes
 void GameView::reload()
 {
-	if (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName)
+	if (!mInfo)
 	{
-		mDescScroll = 0;
-		mDescPhase = 0;
-		mDescTimer = DESC_PAUSE;
-	}
+		if (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName)
+		{
+			mDescScroll = 0;
+			mDescPhase = 0;
+			mDescTimer = DESC_PAUSE;
+		}
 
-	mGame = GameSession::runningGame();
-	mGameName = GameSession::runningGameName();
+		mGame = GameSession::runningGame();
+		mGameName = GameSession::runningGameName();
+	}
 
 	mThumbs.clear();
 	mFacts.clear();
@@ -359,7 +384,7 @@ void GameView::relayout()
 
 	// the buttons
 	mResumeText->setFont(theme->Text.font);
-	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + _("RESUME"));
+	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + (!mInfo || isOpenGame() ? _("RESUME") : _("PLAY")));
 	mResumeText->setHorizontalAlignment(ALIGN_CENTER);
 	mResumeText->setVerticalAlignment(ALIGN_CENTER);
 	mResumeText->setPosition((float)resume.x, (float)resume.y);
@@ -485,12 +510,24 @@ void GameView::onSizeChanged()
 
 void GameView::resume()
 {
-	GameSession::resume();
+	if (mInfo)
+		closePopup(true);
+	else
+		GameSession::resume();
 }
 
 void GameView::askClose()
 {
-	GameSession::confirmClose(mWindow);
+	// the info of a game that is not open has nothing to close
+	if (!mInfo || isOpenGame())
+		GameSession::confirmClose(mWindow);
+}
+
+// The popup is over when it has been left: it goes in update(), out of its own input
+void GameView::closePopup(bool play)
+{
+	mClosing = true;
+	mPlay = play;
 }
 
 // The same dialog as the one of the game list; the game that runs cannot be deleted from it
@@ -515,7 +552,7 @@ void GameView::editMetadata()
 // The options of the view (Select): what the metadata editor is, as it is in the game lists
 void GameView::openMenu()
 {
-	auto s = new GuiSettings(mWindow, _("NOW PLAYING"), "", nullptr, true);
+	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW PLAYING"), "", nullptr, true);
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]
@@ -525,12 +562,13 @@ void GameView::openMenu()
 			self->editMetadata();
 		});
 
-	s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
-	{
-		GameView* self = this;
-		s->close();
-		self->askClose();
-	});
+	if (!mInfo || isOpenGame())
+		s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
+		{
+			GameView* self = this;
+			s->close();
+			self->askClose();
+		});
 
 	mWindow->pushGui(s);
 }
@@ -596,6 +634,12 @@ bool GameView::input(InputConfig* config, Input input)
 	if (config->isMappedTo("select", input))
 	{
 		openMenu();
+		return true;
+	}
+
+	if (mInfo && config->isMappedTo(BUTTON_BACK, input))
+	{
+		closePopup(false);
 		return true;
 	}
 
@@ -692,12 +736,17 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	else if (mFocus == Focus::Icons)
 		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 2 ? _("FAVORITE") : (mIcon == 0 ? _("MANUAL") : _("VIDEO"))));
 	else
-		prompts.push_back(HelpPrompt(BUTTON_OK, GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : (GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME"))));
 
 	if (mDescription->getSize().y() > descriptionRect().h)
 		prompts.push_back(HelpPrompt("lr", _("SCROLL TEXT")));
 
-	prompts.push_back(HelpPrompt("x", GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
+	if (!mInfo || isOpenGame())
+		prompts.push_back(HelpPrompt("x", GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
+
+	if (mInfo)
+		prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+
 	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
 	return prompts;
 }
@@ -705,6 +754,28 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+
+	if (mClosing)
+	{
+		// what it was for, once it is out of the way: the popup does not outlive this
+		FileData* game = mGame;
+		const bool play = mPlay;
+		Window* window = mWindow;
+		const bool open = isOpenGame();
+
+		delete this;
+
+		if (play && game != nullptr)
+		{
+			if (open)
+				GameSession::resume();
+			else
+				ViewController::get()->launch(game);
+		}
+		(void)window;
+		return;
+	}
+
 	mStatus->update(deltaTime);
 
 	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
@@ -741,7 +812,7 @@ void GameView::update(int deltaTime)
 
 	// another game, or the same one found again after the lists were rebuilt
 	mClockElapsed += deltaTime;
-	if (mClockElapsed >= 1000)
+	if (mClockElapsed >= 1000 && !mInfo)
 	{
 		mClockElapsed = 0;
 		if (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName)
@@ -781,22 +852,14 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	}
 }
 
-// A rounded button; the one that has the focus is bigger, with a frame that stands out from its fill
+// A rounded button; the one that has the focus has the outline every cursor has
 static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, unsigned int frame, float line)
 {
-	float radius = r.h * 0.22f;
+	float radius = uiRadius();
 	drawShadow((float)r.x, (float)r.y, (float)r.w, (float)r.h, radius, r.h * 0.3f, 0.3f);
-	if (focus)
-	{
-		float o = line * 1.5f;
-		drawPanel(r.x - o, r.y - o, r.w + 2 * o, r.h + 2 * o, frame, radius + o);
-		// the inside: the panel again (opaque, so the frame is a frame and not a block), then the fill
-		const unsigned int panel = (ThemeData::getMenuTheme()->Background.color & 0xFFFFFF00) | 0xFF;
-		drawPanel(r.x - o + line, r.y - o + line, r.w + 2 * (o - line), r.h + 2 * (o - line), panel, radius + o - line);
-		drawPanel(r.x - o + line, r.y - o + line, r.w + 2 * (o - line), r.h + 2 * (o - line), fill, radius + o - line);
-		return;
-	}
 	drawPanel((float)r.x, (float)r.y, (float)r.w, (float)r.h, fill, radius);
+	if (focus)
+		drawOutline((float)r.x, (float)r.y, (float)r.w, (float)r.h, frame, uiLine(), radius);
 }
 
 void GameView::renderActions(const Transform4x4f& trans)
@@ -1052,6 +1115,13 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (!mDragging)
 	{
+		// the popup is left by touching what is around it
+		if (mInfo && !inside(Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()), x, y))
+		{
+			closePopup(false);
+			return true;
+		}
+
 		for (int i = 0; i < 3; i++)
 			if (iconEnabled(i) && inside(iconRect(i), x, y))
 			{
