@@ -774,10 +774,23 @@ void Window::render()
 			}
 			else
 			{
+				// a screen that opens over the main ones (the gallery, the statistics) stays under what opens over it
+				// (the lists of options too, which are not in the middle)
+				GuiComponent* screen = nullptr;
+				for (size_t i = mGuiStack.size() - 1; i-- > 1;)
+					if (mGuiStack[i]->getTag() == "screen")
+					{
+						screen = mGuiStack[i];
+						break;
+					}
+
+				if (screen != nullptr)
+					screen->render(transform);
+
 				if ((top->isKindOf<GuiMsgBox>() || top->getTag() == "popup") && mGuiStack.size() > 2)
 				{
 					auto& middle = mGuiStack.at(mGuiStack.size() - 2);
-					if (middle != bottom)
+					if (middle != bottom && middle != screen)
 						middle->render(transform);
 				}
 

@@ -44,6 +44,7 @@ GalleryView::GalleryView(Window* window)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
+	setTag("screen"); // (Window keeps it on screen under the menus that open over it)
 	mName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));

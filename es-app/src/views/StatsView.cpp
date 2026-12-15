@@ -81,6 +81,7 @@ StatsView::StatsView(Window* window)
 	mHeldDy(0), mHeldMs(0), mDeleting(false)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	setTag("screen"); // (Window keeps it on screen under the menus that open over it)
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
 	for (SystemData* system : SystemData::sSystemVector)
