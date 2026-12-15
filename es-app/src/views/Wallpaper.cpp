@@ -328,8 +328,10 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 {
 	unsigned int base = menuPanelColor() | 0xFF;
 
-	unsigned int top = blendRgb(base, 255, 0.10f);
-	unsigned int bottom = blendRgb(base, 0, 0.55f);
+	// a light theme: a light page, almost white above, with the squares darker than it
+	const bool light = lightScheme();
+	unsigned int top = light ? blendRgb(base, 255, 0.60f) : blendRgb(base, 255, 0.10f);
+	unsigned int bottom = light ? blendRgb(base, 255, 0.25f) : blendRgb(base, 0, 0.55f);
 
 	// one of the colors of imago: its gradient, light above and dark below
 	const ImagoColor* color = imagoColor(colorId);
@@ -358,8 +360,8 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	float offsetX = (width - columns * pitch) / 2;
 	float offsetY = (height - rows * pitch) / 2;
 
-	// lighter than the page, and see-through like the original
-	unsigned int tint = (blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80;
+	// lighter than the page, and see-through like the original (darker, on a light page)
+	unsigned int tint = light ? ((blendRgb(base, 0, 0.14f) & 0xFFFFFF00) | 0x70) : ((blendRgb(base, 255, 0.16f) & 0xFFFFFF00) | 0x80);
 
 	for (int row = 0; row < rows; row++)
 		for (int column = 0; column < columns; column++)

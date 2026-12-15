@@ -32,6 +32,24 @@
 
 static const float PI = 3.14159265f;
 
+// What is laid over the page to make a surface: the color of the text, faint (so white over a dark page, and
+// dark over a light one)
+static unsigned int faint(unsigned int alpha)
+{
+	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
+}
+
+// The dock: the color of the menus, a little darker than the page on a light theme (the shadow is light there)
+static unsigned int dockColor()
+{
+	unsigned int color = menuPanelColor();
+	if (!lightScheme())
+		return color;
+
+	auto darker = [&](unsigned int shift) { return (unsigned int)(((color >> shift) & 0xFF) * 0.90f); };
+	return (darker(24) << 24) | (darker(16) << 16) | (darker(8) << 8) | (color & 0xFF);
+}
+
 static unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
 {
 	return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
@@ -1800,7 +1818,7 @@ void HomeView::renderChips(const Transform4x4f& trans, bool dashboard)
 
 		// rendering a text leaves the matrix of the text behind
 		Renderer::setMatrix(trans);
-		drawPanel(section.x, y, section.w, chipHeight(), selected ? menuSelectionColor() : 0xFFFFFF14, chipHeight() * 0.3f);
+		drawPanel(section.x, y, section.w, chipHeight(), selected ? menuSelectionColor() : faint(0x14), chipHeight() * 0.3f);
 		section.text->setColor(selected ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
 		section.text->render(trans);
 	}
@@ -1852,14 +1870,14 @@ void HomeView::renderDrawer(const Transform4x4f& trans)
 		bool selected = i == mSelected && !mDockFocus;
 		float inset = cell.y() * 0.04f;
 
-		Renderer::drawRect(inset, inset, cell.x() - 2 * inset, cell.y() - 2 * inset, selected ? menuSelectionColor() : 0xFFFFFF10);
+		Renderer::drawRect(inset, inset, cell.x() - 2 * inset, cell.y() - 2 * inset, selected ? menuSelectionColor() : faint(0x10));
 
 		item.label->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
 
 		if (item.initial)
 		{
 			// a plain square with the initial, where an icon would be
-			Renderer::drawRect(item.initial->getPosition().x(), item.initial->getPosition().y(), item.initial->getSize().x(), item.initial->getSize().y(), 0xFFFFFF18);
+			Renderer::drawRect(item.initial->getPosition().x(), item.initial->getPosition().y(), item.initial->getSize().x(), item.initial->getSize().y(), faint(0x18));
 			item.initial->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
 			item.initial->render(cellTrans);
 		}
@@ -1949,7 +1967,7 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	else if (view.initial)
 	{
 		Renderer::setMatrix(tileTrans);
-		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), 0xFFFFFF18, radius);
+		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), faint(0x18), radius);
 		view.initial->setColor(ink);
 		view.initial->render(tileTrans);
 	}
@@ -2007,7 +2025,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	bool idle = tile.kind == HomeLayout::Kind::NowPlaying && !GameSession::isActive();
 
 	// with nothing running, the tile has a color of its own
-	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, idle ? 0x35506BFF : 0xFFFFFF14, radius);
+	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, idle ? 0x35506BFF : faint(lightScheme() ? 0x1C : 0x14), radius);
 
 	unsigned int textColor = idle ? 0xFFFFFFFF : theme->Text.color;
 
@@ -2061,7 +2079,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	{
 		bool strong = marked || (editing && selected);
 		Renderer::setMatrix(tileTrans);
-		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : 0xFFFFFF60, uiLine(), radius);
+		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : faint(0x60), uiLine(), radius);
 	}
 }
 
@@ -2172,8 +2190,8 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 	// it stands out from the wallpaper: a soft shadow all around, and the panel
 	Renderer::setMatrix(trans);
-	drawShadow((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, radius, dock.h * 0.6f, 0.4f);
-	drawPanel((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, menuPanelColor(), radius);
+	drawShadow((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, radius, dock.h * 0.6f, 0.17f);
+	drawPanel((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, dockColor(), radius);
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -2187,11 +2205,11 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		if (selected)
 		{
 			// as the buttons of the Game view: a stronger fill and the outline every cursor has
-			drawPanel(bx, by, bw, bh, 0xFFFFFF30, buttonRadius);
+			drawPanel(bx, by, bw, bh, faint(0x30), buttonRadius);
 			drawOutline(bx, by, bw, bh, theme->Text.color, uiLine(), buttonRadius);
 		}
 		else if (current)
-			drawPanel(bx, by, bw, bh, 0xFFFFFF28, buttonRadius);
+			drawPanel(bx, by, bw, bh, faint(0x28), buttonRadius);
 
 		mDockIcon[i]->setColorShift(theme->Text.color);
 		mDockIcon[i]->render(trans);

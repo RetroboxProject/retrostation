@@ -53,6 +53,12 @@ unsigned int menuPanelColor()
 	return color;
 }
 
+bool lightScheme()
+{
+	const unsigned int text = ThemeData::getMenuTheme()->Text.color;
+	return (0.299f * (text >> 24 & 0xFF) + 0.587f * (text >> 16 & 0xFF) + 0.114f * (text >> 8 & 0xFF)) / 255.0f < 0.5f;
+}
+
 // a part of the height, but never sharper than what a panel of that height can have
 float panelRadius(float height)
 {
@@ -130,6 +136,9 @@ void drawShadow(float x, float y, float w, float h, float radius, float reach, f
 	const int rings = 10;
 	const float step = reach / (float)rings;
 
+	// dark under a dark theme, light under a light one
+	const unsigned int rgb = lightScheme() ? 0xF0F0F000 : 0x00000000;
+
 	for (int i = 1; i <= rings; i++)
 	{
 		float fall = 1.0f - ((float)i - 0.5f) / (float)rings;
@@ -138,7 +147,7 @@ void drawShadow(float x, float y, float w, float h, float radius, float reach, f
 			continue;
 
 		float grow = step * (float)i;
-		Renderer::drawSolidRectangle(x - grow, y - grow, w + 2 * grow, h + 2 * grow, 0x00000000, 0x00000000 | alpha, step + 0.5f, radius + grow);
+		Renderer::drawSolidRectangle(x - grow, y - grow, w + 2 * grow, h + 2 * grow, 0x00000000, rgb | alpha, step + 0.5f, radius + grow);
 	}
 }
 
@@ -168,10 +177,8 @@ std::string sectionTransitionStyle()
 
 void drawEdgeFades(float width, float height)
 {
-	// black for dark menus, a light grey for light ones (by the color the menus have behind their text)
-	const unsigned int panel = menuPanelColor();
-	const float luminance = (0.299f * (panel >> 24 & 0xFF) + 0.587f * (panel >> 16 & 0xFF) + 0.114f * (panel >> 8 & 0xFF)) / 255.0f;
-	const unsigned int rgb = luminance < 0.5f ? 0x00000000 : 0xE6E6E600;
+	// black for dark menus, a light grey for light ones (by the color of the text of the menus)
+	const unsigned int rgb = lightScheme() ? 0xE6E6E600 : 0x00000000;
 
 	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
 	const float fade = height * 0.20f;

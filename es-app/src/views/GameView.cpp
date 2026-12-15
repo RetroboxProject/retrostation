@@ -834,7 +834,7 @@ void GameView::renderPanels(const Transform4x4f& trans)
 static void drawButton(const Renderer::Rect& r, unsigned int fill, bool focus, unsigned int frame, float line)
 {
 	float radius = uiRadius();
-	drawShadow((float)r.x, (float)r.y, (float)r.w, (float)r.h, radius, r.h * 0.3f, 0.3f);
+	drawShadow((float)r.x, (float)r.y, (float)r.w, (float)r.h, radius, r.h * 0.3f, 0.13f);
 	drawPanel((float)r.x, (float)r.y, (float)r.w, (float)r.h, fill, radius);
 	if (focus)
 		drawOutline((float)r.x, (float)r.y, (float)r.w, (float)r.h, frame, uiLine(), radius);
@@ -948,7 +948,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 		bool selected = mFocus == Focus::Gallery && i == mThumb;
 
 		Renderer::setMatrix(trans);
-		drawShadow(x, y, boxW, boxH, 0.0f, line * 4.0f, 0.3f);
+		drawShadow(x, y, boxW, boxH, 0.0f, line * 4.0f, 0.13f);
 		if (selected)
 			Renderer::drawRect(x - line, y - line, boxW + 2 * line, boxH + 2 * line, menuSelectionColor());
 		Renderer::drawRect(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8));

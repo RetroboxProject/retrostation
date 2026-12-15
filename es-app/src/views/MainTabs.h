@@ -40,6 +40,9 @@ float sectionFadeOpacity(float elapsed);
 // of the menus, with its own transparency (which a theme can change), and corners rounded by the size
 // of the screen
 unsigned int menuPanelColor();
+
+// A theme with a light scheme (dark text on light menus): by the color of the text of the menus
+bool lightScheme();
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
@@ -55,7 +58,7 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 
 // A soft shadow around a panel, centered on it (no offset): `reach` is how far it spreads and `strength`
 // (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
-void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength = 0.35f);
+void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength = 0.16f);
 
 // The room kept free along the top of Home and Game, where themes draw their header
 float mainTopInset();
