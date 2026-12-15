@@ -174,8 +174,8 @@ void drawEdgeFades(float width, float height)
 	const unsigned int rgb = luminance < 0.5f ? 0x00000000 : 0xE6E6E600;
 
 	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
-	const float fade = height * 0.15f;
-	const float strongest = 0.55f;
+	const float fade = height * 0.20f;
+	const float strongest = 0.7f;
 	const int steps = 8;
 
 	for (int i = 0; i < steps; i++)
