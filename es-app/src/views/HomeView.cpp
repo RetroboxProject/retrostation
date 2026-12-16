@@ -45,17 +45,6 @@ static unsigned int faint(unsigned int alpha)
 	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
 }
 
-// The dock: the color of the menus, a little darker than the page on a light theme (the shadow is light there)
-static unsigned int dockColor()
-{
-	unsigned int color = menuPanelColor();
-	if (!lightScheme())
-		return color;
-
-	auto darker = [&](unsigned int shift) { return (unsigned int)(((color >> shift) & 0xFF) * 0.90f); };
-	return (darker(24) << 24) | (darker(16) << 16) | (darker(8) << 8) | (color & 0xFF);
-}
-
 static unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
 {
 	return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
@@ -2490,6 +2479,13 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	}
 }
 
+// The color of each circle of the dock, from the same sets as the widgets (deep blue, aqua green, pink, GameCube purple)
+static unsigned int dockIconColor(int dock)
+{
+	static const unsigned int colors[] = { 0x0C3C9AFF, 0x0A8F82FF, 0xB0346FFF, 0x4B36A8FF, 0x0C3C9AFF, 0xB0346FFF };
+	return colors[dock % 6];
+}
+
 void HomeView::renderDock(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
@@ -2512,20 +2508,16 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 		Renderer::setMatrix(trans);
 		drawShadow(bx, by, d, d, d / 2, d * 0.5f, selected ? 0.26f : 0.17f);
-		drawPanel(bx, by, d, d, dockColor(), d / 2);
+		drawPanel(bx, by, d, d, dockIconColor(i), d / 2);
 
-		if (current)
-			drawPanel(bx, by, d, d, faint(0x28), d / 2);
-
+		// the outline every cursor has; a fainter one on the section that is open
 		if (selected)
-		{
-			// the outline every cursor has
-			drawPanel(bx, by, d, d, faint(0x30), d / 2);
-			drawOutline(bx, by, d, d, theme->Text.color, uiLine(), d / 2);
-		}
+			drawOutline(bx, by, d, d, 0xFFFFFFFF, uiLine(), d / 2);
+		else if (current)
+			drawOutline(bx, by, d, d, 0xFFFFFF99, uiLine(), d / 2);
 
 		mDockIcon[i]->setPosition(cx, cy);
-		mDockIcon[i]->setColorShift(theme->Text.color);
+		mDockIcon[i]->setColorShift(0xFFFFFFFF);
 		mDockIcon[i]->render(trans);
 	}
 }
