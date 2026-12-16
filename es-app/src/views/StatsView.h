@@ -5,7 +5,6 @@
 #include "GuiComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
-#include "views/Wallpaper.h"
 
 #include <memory>
 #include <string>
@@ -61,7 +60,6 @@ private:
 	int mPressY = 0;
 	float mPressScroll = 0;
 	int mHeldDy, mHeldMs;
-	std::unique_ptr<WallpaperView> mWallpaper;
 };
 
 #endif

@@ -2095,7 +2095,8 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 	float cell = cellSize();
 	const float scroll = mShownScroll;
 
-	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
+	// the tiles are shown over the whole width of the screen: they begin at the margin and glide under the edges
+	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), view.y + (int)trans.translation().y(), (int)mSize.x(), view.h));
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mCells.size() && i < (int)mTileViews.size(); i++)
 	{
@@ -2108,7 +2109,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		float w = place.w * cell, h = place.h * cell;
 		float scaleX = place.w > 0 ? shown.w / place.w : 1.0f, scaleY = place.h > 0 ? shown.h / place.h : 1.0f;
 
-		if (x + w * std::max(1.0f, scaleX) < view.x || x > view.x + view.w)
+		if (x + w * std::max(1.0f, scaleX) < 0.0f || x > mSize.x())
 			continue;
 
 		renderTile(trans, i, x, y, w, h, scaleX, scaleY);

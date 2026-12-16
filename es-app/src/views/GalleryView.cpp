@@ -55,7 +55,6 @@ GalleryView::GalleryView(Window* window)
 	mHeaderCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("THERE ARE NO SCREENSHOTS"));
-	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
 	load();
 	relayout();
@@ -761,11 +760,11 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
-
-	mWallpaper->render(trans);
-	Renderer::setMatrix(trans);
-	drawEdgeFades(mSize.x(), mSize.y());
+	// the same gradient of grays as Apps: from dark gray to black, or from very light gray to a less light one under a light scheme
+	if (lightScheme())
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0xF0F0F0FF, 0xD2D2D2FF, true);
+	else
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x2E2E2EFF, 0x000000FF, true);
 
 	auto theme = ThemeData::getMenuTheme();
 	const float radius = uiRadius();

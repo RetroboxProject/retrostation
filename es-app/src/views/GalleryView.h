@@ -6,7 +6,6 @@
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
-#include "views/Wallpaper.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -102,7 +101,6 @@ private:
 	std::unique_ptr<TextComponent> mHeader;      // the title of a group
 	std::unique_ptr<TextComponent> mHeaderCount; // and how many captures it has
 	std::unique_ptr<TextComponent> mEmpty;
-	std::unique_ptr<WallpaperView> mWallpaper;
 
 	int mSelected;
 	int mColumns;
