@@ -68,7 +68,13 @@ public:
 	// The main screen is made of Home, the library (systems and game lists) and, with a game open,
 	// the Game view. Start and the dock of Home move between them.
 	void goToTab(MainTab tab);
+	void returnFromMenu();
 	MainTab getTab() const { return mTab; }
+
+	// The menu of Start gives back the view it was opened from when it goes away, whatever it did meanwhile
+	// (reloading the themes or the games rebuilds the views and leaves the library in front)
+	static void menuOpened();
+	static void menuClosed();
 
 	// What a game is: the Game view shows it, with a button to play it, and back returns to where it was
 	// asked from (Home or the library)

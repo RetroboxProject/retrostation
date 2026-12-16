@@ -249,7 +249,7 @@ void StatsView::rebuild()
 
 	// the lists: they scroll in the room that is left under the numbers
 	mAreaY = rowOneY + rowOneH + gap;
-	mAreaH = H - H * 0.13f - mAreaY;
+	mAreaH = H - H * 0.085f - mAreaY;
 
 	std::vector<GameStat> byTime = games;
 	std::stable_sort(byTime.begin(), byTime.end(), [](const GameStat& a, const GameStat& b) { return a.seconds > b.seconds; });
@@ -287,7 +287,8 @@ void StatsView::rebuild()
 	mLine = H * 0.06f;
 	const float headH = H * 0.07f;
 	const float lineText = std::min(mLine * 0.5f, W * 0.017f);
-	const float panelH = headH + rows * mLine + mLine * 0.3f;
+	// the panels reach the foot of the area (more when the lists are longer: then they scroll)
+	const float panelH = std::max(headH + rows * mLine + mLine * 0.3f, mAreaH);
 	mContentH = panelH;
 
 	auto panel = [&](int i, const std::string& head)
@@ -379,6 +380,55 @@ bool StatsView::input(InputConfig* config, Input input)
 	}
 
 	return GuiComponent::input(config, input);
+}
+
+bool StatsView::onMouseClick(int button, bool pressed, int x, int y)
+{
+	(void)x;
+	if (button != 1)
+		return false;
+
+	if (pressed)
+	{
+		mPressed = true;
+		mDragging = false;
+		mPressY = y;
+		mPressScroll = mScroll;
+		mWindow->setMouseCapture(this);
+		return true;
+	}
+
+	if (!mPressed)
+		return false;
+
+	mWindow->releaseMouseCapture();
+	mPressed = false;
+	mDragging = false;
+	return true;
+}
+
+void StatsView::onMouseMove(int x, int y)
+{
+	(void)x;
+	if (!mPressed)
+		return;
+
+	// a press that travels is a scroll
+	const float travelled = (float)(y - mPressY);
+	if (!mDragging && std::fabs(travelled) > std::max(8.0f, mSize.y() * 0.015f))
+		mDragging = true;
+
+	if (mDragging)
+	{
+		// the lists go with the finger
+		mTarget = mScroll = std::min(std::max(mPressScroll - travelled, 0.0f), std::max(0.0f, mContentH - mAreaH));
+	}
+}
+
+bool StatsView::onMouseWheel(int delta)
+{
+	scrollBy(-delta);
+	return true;
 }
 
 void StatsView::update(int deltaTime)

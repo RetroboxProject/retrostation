@@ -217,6 +217,36 @@ void ViewController::showLibrary()
 }
 
 // The Game view exists while a game is open: when the game is over, it is not left standing there
+static int sMenuOrigin = -1;      // the tab the menu was opened from (-1: there is no menu)
+static bool sMenuClosed = false;  // the menu went away: the view it came from is to be given back
+
+void ViewController::menuOpened()
+{
+	if (sInstance != nullptr && sMenuOrigin < 0)
+		sMenuOrigin = (int)sInstance->mTab;
+
+	sMenuClosed = false;
+}
+
+void ViewController::menuClosed()
+{
+	sMenuClosed = sMenuOrigin >= 0;
+}
+
+// (the first frame with the views in front and no menu over them)
+void ViewController::returnFromMenu()
+{
+	if (!sMenuClosed || mWindow->peekGui() != this)
+		return;
+
+	const MainTab origin = (MainTab)sMenuOrigin;
+	sMenuOrigin = -1;
+	sMenuClosed = false;
+
+	if (origin != TAB_GAME && origin != mTab && tabsEnabled())
+		goToTab(origin);
+}
+
 void ViewController::updateTabs()
 {
 	if (mTab == TAB_GAME && !GameSession::isActive() && !(mGameView != nullptr && mGameView->isInfo()))
@@ -1441,6 +1471,8 @@ void ViewController::closeScreen()
 
 void ViewController::update(int deltaTime)
 {
+	returnFromMenu();
+
 	mSize = Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 
 	// the frontend draws the controllers, battery, network and clock itself on the main screens (not the themes)

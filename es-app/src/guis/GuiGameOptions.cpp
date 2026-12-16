@@ -67,7 +67,9 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 	// the info of a game has its manual, its video and its pictures, and a button to play it: the menu
 	// does not need those entries (what it keeps is not in the info)
-	const bool hasInfo = game->getType() == GAME && !isImageViewer && ViewController::get()->tabsEnabled();
+	// an app is not a game: it is edited here (its data, its pictures, its options), and not much else
+	const bool isApp = AppsView::isApp(game);
+	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::get()->tabsEnabled();
 	if (hasInfo)
 	{
 		hasManual = false;
@@ -172,7 +174,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			});
 		}
 
-		if (SaveStateRepository::isEnabled(game))
+		if (!isApp && SaveStateRepository::isEnabled(game))
 		{
 			mMenu.addEntry(_("SAVESTATES"), false, [window, game, this]
 			{
@@ -205,7 +207,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			});
 		}
 
-		if (game->isNetplaySupported())
+		if (!isApp && game->isNetplaySupported())
 		{
 			mMenu.addEntry(_("START A NETPLAY GAME"), false, [window, game, this]
 				{
@@ -240,7 +242,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		}
 
 		SystemData* all = SystemData::getSystem("all");
-		if (all != nullptr && game != nullptr && game->getType() != FOLDER && !isImageViewer)
+		if (all != nullptr && game != nullptr && game->getType() != FOLDER && !isImageViewer && !isApp)
 		{
 			mMenu.addEntry(_("FIND SIMILAR GAMES..."), false, [this, game, all]
 			{
@@ -274,7 +276,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				GuiRommDownload::downloadThenRun(window, game, [window] { window->displayNotificationMessage(_("GAME DOWNLOADED")); });
 			});
 		}
-		else if (UIModeController::getInstance()->isUIModeFull())
+		else if (!isApp && UIModeController::getInstance()->isUIModeFull())
 		{
 			mMenu.addEntry(isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game]
 			{
@@ -334,7 +336,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	}
 
 	bool isCustomCollection = (mSystem->isCollection() && game->getType() == FOLDER && CollectionSystemManager::get()->isCustomCollection(mSystem->getName()));
-	bool isAppendableToCollection = (game->getType() == GAME) && (mSystem->isGameSystem() || mSystem->isGroupSystem());
+	bool isAppendableToCollection = (game->getType() == GAME) && !isApp && (mSystem->isGameSystem() || mSystem->isGroupSystem());
 
 	if (UIModeController::getInstance()->isUIModeFull())
 	{
@@ -465,7 +467,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			close();
 		});
 
-		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
+		if (!isApp && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
 		{
 			if (game->hasKeyboardMapping())
 			{

@@ -8,7 +8,12 @@
 #include "MultiStateInput.h"
 #include "views/Wallpaper.h"
 
+#include <atomic>
+#include <condition_variable>
 #include <map>
+#include <mutex>
+#include <set>
+#include <thread>
 #include <memory>
 #include <string>
 #include <vector>
@@ -22,6 +27,7 @@ class GalleryView : public GuiComponent
 {
 public:
 	explicit GalleryView(Window* window);
+	~GalleryView() override;
 
 	static bool hasScreenshots();
 
@@ -49,6 +55,18 @@ private:
 	void deleteSelected();
 	void close();
 	ImageComponent* thumbnail(int index);
+
+	// The thumbnails are small pictures kept in the cache folder, made one by one in a thread of their own: the
+	// screenshots are big and decoding twenty of them to fill the first screen would stop everything
+	std::string thumbnailPath(const Entry& entry) const;
+	void workerLoop();
+
+	std::thread mWorker;
+	std::mutex mLock;
+	std::condition_variable mWake;
+	std::vector<std::pair<std::string, std::string>> mJobs; // the picture and where its thumbnail goes; the newest asked goes first
+	std::set<std::string> mQueued, mDone, mFailed;
+	bool mStop = false;
 
 	std::vector<Entry> mEntries;
 	std::map<int, std::unique_ptr<ImageComponent>> mThumbs;

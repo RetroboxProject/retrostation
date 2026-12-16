@@ -5,6 +5,7 @@
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
+#include "MultiStateInput.h"
 
 #include <memory>
 #include <string>
@@ -113,6 +114,11 @@ private:
 	int mHeldDx, mHeldDy, mHeldMs; // the direction held (it repeats, as in the game lists)
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
+	// holding A (or a finger) over an app opens the menu that edits it
+	void openAppMenu();
+	MultiStateInput mOKButton;
+	int mHoldMs = 0;
+	bool mAppMenuOpen = false;
 	bool mPressed;
 	bool mDragging;
 	int mPressX, mPressY;

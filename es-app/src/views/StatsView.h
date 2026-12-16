@@ -24,6 +24,9 @@ public:
 
 	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
+	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	void onMouseMove(int x, int y) override;
+	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
@@ -53,6 +56,10 @@ private:
 	bool mScrolling;                   // what is being added scrolls
 	float mAreaY, mAreaH, mContentH, mLine;
 	float mScroll, mTarget;
+	// touch and mouse: a press that travels scrolls the lists
+	bool mPressed = false, mDragging = false;
+	int mPressY = 0;
+	float mPressScroll = 0;
 	int mHeldDy, mHeldMs;
 	std::unique_ptr<WallpaperView> mWallpaper;
 };

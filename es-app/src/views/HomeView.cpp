@@ -27,7 +27,6 @@
 #include "FileData.h"
 #include "SystemData.h"
 #include "Settings.h"
-#include "Log.h"
 #include "InputConfig.h"
 #include "LocaleES.h"
 #include "ThemeData.h"
@@ -475,11 +474,15 @@ FileData* HomeView::lastPlayedGame() const
 	return last;
 }
 
-void HomeView::relayoutTiles()
+void HomeView::relayoutTiles(bool reuse)
 {
 	mInfoKey = "?"; // (the views are rebuilt: what is shown about the tile is read again)
 	auto theme = ThemeData::getMenuTheme();
 	float cell = cellSize();
+
+	std::vector<TileView> old;
+	if (reuse)
+		old = std::move(mTileViews);
 
 	mTileViews.clear();
 	mTileViews.resize(mTiles.size());
@@ -489,6 +492,23 @@ void HomeView::relayoutTiles()
 		const HomeLayout::Tile& tile = mTiles[i];
 		TileView& view = mTileViews[i];
 		const HomeLayout::Cell& place = mCells[i];
+
+		// (a view is the same for a tile of the same size: where it is does not matter, it is placed when it is drawn)
+		const std::string key = HomeLayout::identity(tile) + "|" + std::to_string(place.w) + "x" + std::to_string(place.h) + "|" + std::to_string((int)(cell * 100));
+		bool reused = false;
+		for (TileView& before : old)
+			if (!before.key.empty() && before.key == key)
+			{
+				view = std::move(before);
+				before.key.clear();
+				reused = true;
+				break;
+			}
+
+		if (reused)
+			continue;
+
+		view.key = key;
 
 		float w = place.w * cell, h = place.h * cell;
 		float pad = cell * 0.08f;
@@ -1056,7 +1076,7 @@ void HomeView::openGameInfo(FileData* game)
 void HomeView::applyTiles()
 {
 	mCells = HomeLayout::place(mTiles);
-	relayoutTiles();
+	relayoutTiles(true);
 	refreshClock();
 	clampScroll();
 	ensureVisible();
@@ -1092,7 +1112,7 @@ void HomeView::startTileMode(TileMode mode)
 	mTilesBackup = mTiles;
 	mTileSelectedBackup = mTileSelected;
 	mTileMode = mode;
-	mResizeFromStart = false;
+	mResizeFromLeft = mResizeFromTop = false;
 	updateEditHint();
 	ViewController::get()->updateHelpPrompts();
 }
@@ -1122,7 +1142,7 @@ void HomeView::updateEditHint()
 	switch (mTileMode)
 	{
 	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
-	case TileMode::Resize:  mEditHint->setText(mResizeFromStart ? _("RESIZING THE TILE: TOP LEFT CORNER") : _("RESIZING THE TILE: BOTTOM RIGHT CORNER")); break;
+	case TileMode::Resize:  mEditHint->setText(mResizeFromLeft && mResizeFromTop ? _("RESIZING THE TILE: TOP LEFT CORNER") : !mResizeFromLeft && !mResizeFromTop ? _("RESIZING THE TILE: BOTTOM RIGHT CORNER") : _("RESIZING THE TILE")); break;
 	default:                break;
 	}
 }
@@ -1151,7 +1171,7 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 	// the corner of the tile that the directions pull: L1 the top left one, R1 the bottom right one
 	if (mTileMode == TileMode::Resize && (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)))
 	{
-		mResizeFromStart = config->isMappedTo("pageup", input);
+		mResizeFromLeft = mResizeFromTop = config->isMappedTo("pageup", input);
 		updateEditHint();
 		return true;
 	}
@@ -1233,9 +1253,11 @@ void HomeView::removeSelectedTile()
 	clampScroll();
 }
 
-// By the bottom right corner (the usual): right is wider, left narrower, down taller, up shorter. By the top left one:
-// left is wider, right narrower, up taller, down shorter, and the tile keeps its bottom right corner where it is.
-// Nothing moves that is not the tile: no growing over another tile, or out of the grid
+// A direction pulls the side it points to: right and down the right and bottom sides (wider, taller), unless the tile
+// is pulled by the left or top ones, and then left and up make it wider and taller and the opposite ones narrower. A
+// tile that is one cell wide (or tall) cannot be narrower: the direction that does not grow it takes the other side
+// (left from 1x1 makes it wider by the left one, and right makes it wider by the right one), without a button for it.
+// L1 and R1 set the corner for both. Nothing moves that is not the tile: no growing over another tile, or out of the grid
 void HomeView::resizeSelectedTile(int dw, int dh)
 {
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
@@ -1244,9 +1266,16 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 	const HomeLayout::Tile before = mTiles[mTileSelected];
 	HomeLayout::Tile& tile = mTiles[mTileSelected];
 
+	// at one cell the side is the one the direction points to
+	if (dw != 0 && tile.w <= 1)
+		mResizeFromLeft = dw < 0;
+	if (dh != 0 && tile.h <= 1)
+		mResizeFromTop = dh < 0;
+	updateEditHint();
+
 	// how much each side grows
-	const int growW = mResizeFromStart ? -dw : dw;
-	const int growH = mResizeFromStart ? -dh : dh;
+	const int growW = mResizeFromLeft ? -dw : dw;
+	const int growH = mResizeFromTop ? -dh : dh;
 
 	tile.w += growW;
 	tile.h += growH;
@@ -1254,10 +1283,12 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 
 	bool valid = tile.w == before.w + growW && tile.h == before.h + growH;
 
-	if (valid && mResizeFromStart)
+	if (valid)
 	{
-		tile.col -= growW;
-		tile.row -= growH;
+		if (mResizeFromLeft)
+			tile.col -= growW;
+		if (mResizeFromTop)
+			tile.row -= growH;
 		valid = tile.col >= 0 && tile.row >= 0;
 	}
 
@@ -1523,14 +1554,16 @@ void HomeView::openWidgetPicker(GuiSettings* parent)
 	{
 		s->addEntry(label, false, [this, s, parent, kind, w, h]
 		{
+			// (closing the picker destroys this very lambda: what it needs afterwards is copied first)
 			HomeView* self = this;
+			GuiSettings* under = parent;
 			HomeLayout::Tile tile;
 			tile.kind = kind;
 			tile.w = w;
 			tile.h = h;
 			s->close();
-			if (parent != nullptr)
-				parent->close(); // (the menu under the picker: it is still there)
+			if (under != nullptr)
+				under->close(); // (the menu under the picker: it is still there)
 			self->addTile(tile);
 		});
 	};
@@ -1552,14 +1585,16 @@ void HomeView::openShortcutPicker(GuiSettings* parent)
 	{
 		s->addEntry(game->getName(), false, [this, s, parent, game]
 		{
+			// (closing the picker destroys this very lambda: what it needs afterwards is copied first)
 			HomeView* self = this;
+			GuiSettings* under = parent;
 			HomeLayout::Tile tile;
 			tile.kind = HomeLayout::Kind::Shortcut;
 			tile.system = game->getSystemName();
 			tile.path = game->getPath();
 			s->close();
-			if (parent != nullptr)
-				parent->close();
+			if (under != nullptr)
+				under->close();
 			self->addTile(tile);
 		});
 	}

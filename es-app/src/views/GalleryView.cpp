@@ -18,8 +18,11 @@
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
+#include "Paths.h"
+#include <FreeImage.h>
 #include <algorithm>
 #include <cmath>
+#include <functional>
 
 // The directions that are held repeat, as in the game lists
 static const int REPEAT_DELAY = 380;
@@ -50,6 +53,85 @@ GalleryView::GalleryView(Window* window)
 	load();
 	relayout();
 	refreshName();
+}
+
+GalleryView::~GalleryView()
+{
+	{
+		std::unique_lock<std::mutex> lock(mLock);
+		mStop = true;
+		mJobs.clear();
+	}
+
+	mWake.notify_all();
+	if (mWorker.joinable())
+		mWorker.join();
+}
+
+// Where the thumbnail of a screenshot is (it changes with the file, so a replaced picture is made again)
+std::string GalleryView::thumbnailPath(const Entry& entry) const
+{
+	const size_t hash = std::hash<std::string>()(entry.path + "|" + std::to_string(entry.modified));
+	return Paths::getUserEmulationStationPath() + "/cache/gallery/" + std::to_string(hash) + ".jpg";
+}
+
+// Makes the thumbnails that are asked for, the last asked first (what is on the screen)
+void GalleryView::workerLoop()
+{
+	for (;;)
+	{
+		std::pair<std::string, std::string> job;
+		{
+			std::unique_lock<std::mutex> lock(mLock);
+			mWake.wait(lock, [this] { return mStop || !mJobs.empty(); });
+			if (mStop)
+				return;
+
+			job = mJobs.back();
+			mJobs.pop_back();
+		}
+
+		bool made = false;
+		FREE_IMAGE_FORMAT format = FIF_UNKNOWN;
+#if WIN32
+		format = FreeImage_GetFileTypeU(Utils::String::convertToWideString(job.first).c_str(), 0);
+		FIBITMAP* image = format == FIF_UNKNOWN ? nullptr : FreeImage_LoadU(format, Utils::String::convertToWideString(job.first).c_str());
+#else
+		format = FreeImage_GetFileType(job.first.c_str(), 0);
+		FIBITMAP* image = format == FIF_UNKNOWN ? nullptr : FreeImage_Load(format, job.first.c_str());
+#endif
+		if (image != nullptr)
+		{
+			const int width = (int)FreeImage_GetWidth(image), height = (int)FreeImage_GetHeight(image);
+			const int side = 480; // enough for a cell at 1080p, and light
+			const float ratio = std::min(1.0f, (float)side / (float)std::max(1, std::max(width, height)));
+
+			FIBITMAP* small = FreeImage_Rescale(image, std::max(1, (int)(width * ratio)), std::max(1, (int)(height * ratio)), FILTER_BILINEAR);
+			FreeImage_Unload(image);
+
+			if (small != nullptr)
+			{
+				FIBITMAP* flat = FreeImage_ConvertTo24Bits(small);
+				FreeImage_Unload(small);
+
+				if (flat != nullptr)
+				{
+#if WIN32
+					made = FreeImage_SaveU(FIF_JPEG, flat, Utils::String::convertToWideString(job.second).c_str(), JPEG_QUALITYGOOD) != 0;
+#else
+					made = FreeImage_Save(FIF_JPEG, flat, job.second.c_str(), JPEG_QUALITYGOOD) != 0;
+#endif
+					FreeImage_Unload(flat);
+				}
+			}
+		}
+
+		std::unique_lock<std::mutex> lock(mLock);
+		// (a picture that could not be made small is shown as it is: its thumbnail is itself)
+		mDone.insert(job.second);
+		if (!made)
+			mFailed.insert(job.second);
+	}
 }
 
 // The files of the screenshots system, the newest first
@@ -122,10 +204,46 @@ ImageComponent* GalleryView::thumbnail(int index)
 	if (it != mThumbs.end())
 		return it->second.get();
 
+	// the small one, if it is made (else it is asked for, and the cell is empty until then)
+	std::string source = thumbnailPath(mEntries[index]);
+	{
+		std::unique_lock<std::mutex> lock(mLock);
+
+		if (mFailed.count(source) != 0)
+			source = mEntries[index].path;
+		else if (mDone.count(source) == 0)
+		{
+			if (mQueued.count(source) != 0 || !Utils::FileSystem::exists(source))
+			{
+				if (mQueued.insert(source).second)
+				{
+					Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(source));
+					mJobs.push_back(std::make_pair(mEntries[index].path, source));
+
+					if (!mWorker.joinable())
+						mWorker = std::thread(&GalleryView::workerLoop, this);
+
+					mWake.notify_one();
+				}
+				else
+				{
+					// asked already (maybe when it was on the screen before): it goes first again
+					auto found = std::find_if(mJobs.begin(), mJobs.end(), [&source](const std::pair<std::string, std::string>& job) { return job.second == source; });
+					if (found != mJobs.end())
+						std::rotate(found, found + 1, mJobs.end());
+				}
+
+				return nullptr;
+			}
+
+			mDone.insert(source);
+		}
+	}
+
 	// a picture covers its cell, and what is outside it is cropped when drawn
 	std::unique_ptr<ImageComponent> image(new ImageComponent(mWindow));
 	image->setOrigin(0.5f, 0.5f);
-	image->setImage(mEntries[index].path, false, MaxSizeInfo(mCell * 1.2f, mCell * 1.2f));
+	image->setImage(source, false, MaxSizeInfo(mCell * 1.2f, mCell * 1.2f));
 	image->setMinSize(mCell, mCell);
 	image->setPosition(mCell / 2, mCell / 2);
 
@@ -376,9 +494,12 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 			drawPanel(0, 0, mCell, mCell, faintText(0x18), radius);
 
 			ImageComponent* image = thumbnail(index);
-			Renderer::pushClipRect(Renderer::Rect((int)cellTrans.translation().x(), (int)cellTrans.translation().y(), (int)mCell, (int)mCell));
-			image->render(cellTrans);
-			Renderer::popClipRect();
+			if (image != nullptr)
+			{
+				Renderer::pushClipRect(Renderer::Rect((int)cellTrans.translation().x(), (int)cellTrans.translation().y(), (int)mCell, (int)mCell));
+				image->render(cellTrans);
+				Renderer::popClipRect();
+			}
 
 			if (index == mSelected)
 			{

@@ -9,6 +9,7 @@
 #include "ThemeData.h"
 #include "Window.h"
 #include "components/OptionListComponent.h"
+#include "guis/GuiGameOptions.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
 #include "scrapers/TileArtScrape.h"
@@ -92,7 +93,7 @@ static std::string categoryLabel(int category)
 
 AppsView::AppsView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0),
-	mScroll(0), mShownScroll(0), mHeldDx(0), mHeldDy(0), mHeldMs(0), mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
+	mScroll(0), mShownScroll(0), mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK"), mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs it
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -456,36 +457,17 @@ void AppsView::openMenu()
 {
 	auto s = new GuiSettings(mWindow, _("APPS"), "", nullptr, true);
 
-	// the options of the app that has the cursor and of what runs it, as those of a game and its system
+	// only what is of everything here: how it looks and what runs the apps (what edits one app is in the menu that
+	// holding A opens over it, as in the lists of games)
 	if (!mItems.empty() && mSelected >= 0 && mSelected < (int)mItems.size())
 	{
-		FileData* app = mItems[mSelected]->game->getSourceFileData();
-		SystemData* runner = app->getSystem();
+		SystemData* runner = mItems[mSelected]->game->getSourceFileData()->getSystem();
 
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS) && (runner->hasFeatures() || runner->hasEmulatorSelection()))
 		{
 			s->addGroup(_("OPTIONS"));
-			s->addEntry(_("APP OPTIONS"), true, [this, app] { GuiMenu::popGameConfigurationGui(mWindow, app); });
 			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });
 		}
-
-		// an icon and a banner, from SteamGridDB or from a file (what the apps have in place of the scrapers of games)
-		s->addEntry(_("SCRAPE APP"), false, [this, s, app]
-		{
-			// (closing the menu destroys this very lambda: what it needs is copied first)
-			Window* window = mWindow;
-			AppsView* self = this;
-			FileData* target = app;
-			s->close();
-			TileArtScrape::scrapeApp(window, target, [self] { self->relayout(); });
-		});
-
-		s->addEntry(_("PIN TO HOME"), false, [this, s, app]
-		{
-			Window* window = mWindow;
-			s->close();
-			HomeView::pinShortcut(window, app);
-		});
 	}
 
 	s->addGroup(_("LOOK"));
@@ -536,11 +518,30 @@ void AppsView::openMenu()
 	mWindow->pushGui(s);
 }
 
+// What edits the app that has the cursor (its data, its pictures, its own options of the runner, the shortcut on Home):
+// the menu of the lists of games
+void AppsView::openAppMenu()
+{
+	if (mItems.empty() || mSelected < 0 || mSelected >= (int)mItems.size())
+		return;
+
+	mHeldDx = mHeldDy = 0;
+	mAppMenuOpen = true;
+	mWindow->pushGui(new GuiGameOptions(mWindow, mItems[mSelected]->game));
+}
+
 // ---------------------------------------------------------------------------------------------
 // input
 
 bool AppsView::input(InputConfig* config, Input input)
 {
+	// A is short (launch) or long (the menu of the app, from update())
+	if (mOKButton.isShortPressed(config, input))
+	{
+		activate(mSelected);
+		return true;
+	}
+
 	// the directions repeat while they are held, as in the game lists
 	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
 	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
@@ -567,10 +568,7 @@ bool AppsView::input(InputConfig* config, Input input)
 	mHeldDx = mHeldDy = 0;
 
 	if (config->isMappedTo(BUTTON_OK, input))
-	{
-		activate(mSelected);
-		return true;
-	}
+		return true; // (it is short or long: see above and update())
 
 	if (config->isMappedTo(BUTTON_BACK, input))
 	{
@@ -611,6 +609,39 @@ std::vector<HelpPrompt> AppsView::getHelpPrompts()
 void AppsView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+
+	// back from the menu of an app: its name or its pictures may have changed
+	if (mAppMenuOpen && mWindow->peekGui() == ViewController::get())
+	{
+		mAppMenuOpen = false;
+		reload();
+	}
+
+	// holding A over an app opens its menu
+	if (mOKButton.isLongPressed(deltaTime) && mWindow->peekGui() == ViewController::get())
+	{
+		openAppMenu();
+		return;
+	}
+
+	// the same with a finger that stays on an app
+	if (mPressed && !mDragging)
+	{
+		mHoldMs += deltaTime;
+		if (mHoldMs >= 500)
+		{
+			const int index = itemAt(mPressX, mPressY);
+			if (index >= 0)
+			{
+				mSelected = index;
+				mPressed = false;
+				mHoldMs = 0;
+				mWindow->releaseMouseCapture();
+				openAppMenu();
+				return;
+			}
+		}
+	}
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	if (mHeldDx != 0 || mHeldDy != 0)
@@ -772,6 +803,7 @@ bool AppsView::onMouseClick(int button, bool pressed, int x, int y)
 	{
 		mPressed = true;
 		mDragging = false;
+		mHoldMs = 0;
 		mPressX = x;
 		mPressY = y;
 		mPressScroll = mScroll;

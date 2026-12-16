@@ -143,9 +143,15 @@
 #define fake_gettext_resolution_max_1K  _("maximum 1920x1080")
 #define fake_gettext_resolution_max_640 _("maximum 640x480")
 
+GuiMenu::~GuiMenu()
+{
+	ViewController::menuClosed();
+}
+
 GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str())
 {
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
+	ViewController::menuOpened();
 	// MAIN MENU
 	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 

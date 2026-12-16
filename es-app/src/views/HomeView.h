@@ -46,6 +46,7 @@ private:
 	// What a tile of the dashboard draws
 	struct TileView
 	{
+		std::string key; // what the view was made for (the tile, its size and the size of a cell): the same key is the same view
 		FileData* game;
 		bool cover; // the picture covers the tile (a game's), instead of an icon in the middle
 		std::string name;
@@ -78,7 +79,8 @@ private:
 	void reloadTiles();
 	void saveTiles();
 	void relayout();
-	void relayoutTiles();
+	// "reuse": the views of the tiles that did not change stay as they are (moving or resizing one: the others do not flicker)
+	void relayoutTiles(bool reuse = false);
 	void refreshClock();
 	void refreshInfo();
 	void relayoutInfo();
@@ -157,7 +159,8 @@ private:
 	int mTileSelectedBackup = 0;
 	int mHeldDx = 0, mHeldDy = 0; // the direction held (it repeats, as in the game lists)
 	int mHeldMs = 0;
-	bool mResizeFromStart = false; // resizing by the top left corner (left and up grow it) and not by the bottom right one
+	// the sides that a direction pulls when resizing: the left one (and not the right one) and the top one (and not the bottom one)
+	bool mResizeFromLeft = false, mResizeFromTop = false;
 	bool mLoaded = false;
 	size_t mSourceStamp = 0;      // what the apps were loaded from: they are loaded again only when it changes
 	std::unique_ptr<TextComponent> mEditHint;
