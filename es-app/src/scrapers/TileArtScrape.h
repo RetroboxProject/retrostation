@@ -35,7 +35,12 @@ namespace TileArtScrape
 
 	// The user picks the game and then the picture among those of SteamGridDB (icons or heroes; box art where
 	// there are no icons); it is downloaded and "onSaved" gets its path. Nothing is called if it is cancelled.
-	void start(Window* window, FileData* game, const std::function<void(const std::string& path)>& onSaved);
+	// "only" ("icon" or "banner") asks for that kind alone (and no box art in place of an icon)
+	void start(Window* window, FileData* game, const std::function<void(const std::string& path)>& onSaved, const std::string& only = "");
+
+	// What the apps have instead of the scrapers of games: the person picks an icon or a banner, from SteamGridDB or
+	// from a file, and it is saved in the media folder as <app>_icon or <app>_banner. "onDone" is called after saving.
+	void scrapeApp(Window* window, FileData* app, const std::function<void()>& onDone);
 }
 
 #endif // ES_APP_SCRAPERS_TILE_ART_SCRAPE_H

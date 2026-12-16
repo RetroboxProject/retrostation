@@ -11,6 +11,7 @@
 #include "components/OptionListComponent.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
+#include "scrapers/TileArtScrape.h"
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
 #include "utils/FileSystemUtil.h"
@@ -43,7 +44,12 @@ bool AppsView::isApp(FileData* file)
 
 std::string AppsView::iconOf(FileData* game)
 {
-	std::string image = game->getThumbnailPath();
+	// the icon that was given to the app (scraped from SteamGridDB or taken from a file) goes first
+	std::string image = TileArtScrape::picturePath(game, "icon");
+	if (!image.empty())
+		return image;
+
+	image = game->getThumbnailPath();
 	if (image.empty())
 		image = game->getImagePath();
 	if (image.empty())
@@ -462,6 +468,17 @@ void AppsView::openMenu()
 			s->addEntry(_("APP OPTIONS"), true, [this, app] { GuiMenu::popGameConfigurationGui(mWindow, app); });
 			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });
 		}
+
+		// an icon and a banner, from SteamGridDB or from a file (what the apps have in place of the scrapers of games)
+		s->addEntry(_("SCRAPE APP"), false, [this, s, app]
+		{
+			// (closing the menu destroys this very lambda: what it needs is copied first)
+			Window* window = mWindow;
+			AppsView* self = this;
+			FileData* target = app;
+			s->close();
+			TileArtScrape::scrapeApp(window, target, [self] { self->relayout(); });
+		});
 
 		s->addEntry(_("PIN TO HOME"), false, [this, s, app]
 		{

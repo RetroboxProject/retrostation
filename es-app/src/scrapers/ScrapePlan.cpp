@@ -7,6 +7,7 @@
 #include "Settings.h"
 #include "SystemData.h"
 #include "scrapers/SteamGridDBApi.h"
+#include "views/AppsView.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
@@ -414,6 +415,11 @@ namespace ScrapePlan
 
 	bool supportsSystem(SystemData* system)
 	{
+		// The apps have no game to find: they are given an icon and a banner one by one (TileArtScrape::scrapeApp)
+		const auto& apps = AppsView::appSystems();
+		if (system != nullptr && std::find(apps.begin(), apps.end(), system->getName()) != apps.end())
+			return false;
+
 		return !getProviders(system).empty();
 	}
 }

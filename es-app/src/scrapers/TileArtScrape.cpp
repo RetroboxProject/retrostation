@@ -10,6 +10,7 @@
 #include "LocaleES.h"
 #include "Paths.h"
 #include "Window.h"
+#include "guis/GuiFileBrowser.h"
 #include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSettings.h"
@@ -29,7 +30,7 @@ namespace
 		switch (kind)
 		{
 		case AssetKind::Icon: return "icon";
-		case AssetKind::Hero: return "hero";
+		case AssetKind::Hero: return "banner";
 		case AssetKind::Grid: return "cover";
 		case AssetKind::Logo: return "logo";
 		}
@@ -91,6 +92,7 @@ namespace
 		Window* window = nullptr;
 		FileData* game = nullptr;
 		SteamGridDB::Game found;
+		std::string only; // "icon" or "banner" when only that kind is wanted (the apps): "" for any
 		std::function<void(const std::string&)> onSaved;
 	};
 
@@ -206,23 +208,36 @@ namespace
 	void fetchPictures(FlowPtr flow)
 	{
 		const std::string gameId = flow->found.id;
+		const std::string only = flow->only;
 
 		flow->window->pushGui(new GuiLoading<Fetched>(flow->window, _("SEARCHING") + " " + _("PICTURES"),
-			[gameId](IGuiLoadingHandler*)
+			[gameId, only](IGuiLoadingHandler*)
 			{
 				Fetched fetched;
 				std::string error;
 
-				SteamGridDB::fetchAssets(AssetKind::Icon, gameId, fetched.icons, error);
-				if (!error.empty())
+				if (only != "banner")
 				{
-					fetched.error = error;
-					return fetched;
+					SteamGridDB::fetchAssets(AssetKind::Icon, gameId, fetched.icons, error);
+					if (!error.empty())
+					{
+						fetched.error = error;
+						return fetched;
+					}
 				}
 
-				SteamGridDB::fetchAssets(AssetKind::Hero, gameId, fetched.heroes, error);
-				// box art stands in for the icons that are not there
-				if (fetched.icons.empty())
+				if (only != "icon")
+				{
+					SteamGridDB::fetchAssets(AssetKind::Hero, gameId, fetched.heroes, error);
+					if (!error.empty())
+					{
+						fetched.error = error;
+						return fetched;
+					}
+				}
+
+				// box art stands in for the icons that are not there (not for the apps: they have an icon and a banner, nothing else)
+				if (only.empty() && fetched.icons.empty())
 					SteamGridDB::fetchAssets(AssetKind::Grid, gameId, fetched.covers, error);
 
 				return fetched;
@@ -338,7 +353,7 @@ std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 	return pictures;
 }
 
-void TileArtScrape::start(Window* window, FileData* game, const std::function<void(const std::string& path)>& onSaved)
+void TileArtScrape::start(Window* window, FileData* game, const std::function<void(const std::string& path)>& onSaved, const std::string& only)
 {
 	if (game == nullptr)
 		return;
@@ -352,6 +367,7 @@ void TileArtScrape::start(Window* window, FileData* game, const std::function<vo
 	auto flow = std::make_shared<Flow>();
 	flow->window = window;
 	flow->game = game;
+	flow->only = only;
 	flow->onSaved = onSaved;
 
 	const std::string term = SteamGridDB::getSearchTerm(game, "");
@@ -404,4 +420,93 @@ void TileArtScrape::start(Window* window, FileData* game, const std::function<vo
 				fetchPictures(flow);
 			});
 		}));
+}
+
+// ---------------------------------------------------------------------------------------------
+// the apps: an icon and a banner, from SteamGridDB or from a file, and nothing from the scrapers of games
+
+namespace
+{
+	// Puts a picture of the person in the media folder as the icon or banner of the app (the one that was there goes)
+	std::string saveFromFile(FileData* app, const std::string& kind, const std::string& source)
+	{
+		const std::string dir = TileArtScrape::mediaDir(app->getSystemName());
+		const std::string stem = Utils::FileSystem::getStem(app->getPath()) + "_" + kind;
+
+		Utils::FileSystem::createDirectory(dir);
+
+		const std::string old = TileArtScrape::picturePath(app, kind);
+		std::string extension = Utils::String::toLower(Utils::FileSystem::getExtension(source));
+		if (extension.size() < 2 || extension.size() > 5)
+			extension = ".png";
+
+		const std::string target = dir + "/" + stem + extension;
+		if (target != source && !Utils::FileSystem::copyFile(source, target))
+			return "";
+
+		// whatever else there was for it (another extension, or a hero downloaded for the tiles)
+		for (const std::string& file : Utils::FileSystem::getDirContent(dir))
+		{
+			const std::string name = Utils::FileSystem::getStem(file);
+			if (file != target && Utils::FileSystem::isImage(file) && (name == stem || (kind == "banner" && name == Utils::FileSystem::getStem(app->getPath()) + "_hero")))
+				Utils::FileSystem::removeFile(file);
+		}
+
+		(void) old;
+		return target;
+	}
+}
+
+void TileArtScrape::scrapeApp(Window* window, FileData* app, const std::function<void()>& onDone)
+{
+	if (app == nullptr)
+		return;
+
+	const auto describe = [app](const std::string& kind)
+	{
+		return picturePath(app, kind).empty() ? _("NOT SAVED") : _("SAVED");
+	};
+
+	const std::vector<Choice> kinds = {
+		{ "icon", _("ICON"), describe("icon") },
+		{ "banner", _("BANNER"), describe("banner") }
+	};
+
+	showChoices(window, _("SCRAPE APP"), kinds, [window, app, onDone](const std::string& kind)
+	{
+		const std::vector<Choice> sources = {
+			{ "steamgriddb", "STEAMGRIDDB", "" },
+			{ "file", _("FROM A FILE"), "" }
+		};
+
+		showChoices(window, kind == "icon" ? _("ICON") : _("BANNER"), sources, [window, app, onDone, kind](const std::string& source)
+		{
+			const auto saved = [onDone](const std::string&)
+			{
+				if (onDone)
+					onDone();
+			};
+
+			if (source == "steamgriddb")
+			{
+				start(window, app, saved, kind);
+				return;
+			}
+
+			const std::string current = picturePath(app, kind);
+			const std::string folder = Utils::FileSystem::exists(current) ? Utils::FileSystem::getParent(current) : Paths::getHomePath();
+
+			window->pushGui(new GuiFileBrowser(window, folder, current, GuiFileBrowser::IMAGES, [window, app, kind, saved](const std::string& path)
+			{
+				if (path.empty())
+					return;
+
+				const std::string target = saveFromFile(app, kind, path);
+				if (target.empty())
+					showError(window, _("THE IMAGE COULD NOT BE SAVED"));
+				else
+					saved(target);
+			}, kind == "icon" ? _("CHOOSE THE ICON") : _("CHOOSE THE BANNER")));
+		});
+	});
 }

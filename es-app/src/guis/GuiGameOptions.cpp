@@ -30,6 +30,8 @@
 #include "views/SystemView.h"
 #include "GuiGameAchievements.h"
 #include "scrapers/ManualScrape.h"
+#include "scrapers/TileArtScrape.h"
+#include "views/AppsView.h"
 #include "SaveStateRepository.h"
 #include "guis/GuiSaveState.h"
 #include "guis/GuiRommSaves.h"
@@ -425,6 +427,19 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	{
 		mMenu.addGroup(_("OPTIONS"));
 
+		// (the apps have no game to find: they are given an icon and a banner)
+		if (AppsView::isApp(game))
+		{
+			mMenu.addEntry(_("SCRAPE APP"), false, [this, game]
+			{
+				// (closing the menu destroys this very lambda: what it needs is copied first)
+				Window* window = mWindow;
+				FileData* target = game;
+				close();
+				TileArtScrape::scrapeApp(window, target, [target] { ViewController::get()->onFileChanged(target, FILE_METADATA_CHANGED); });
+			});
+		}
+		else
 		mMenu.addEntry(_("SCRAPE"), false, [this, game]
 		{
 			ScraperSearchParams scraperParams;
