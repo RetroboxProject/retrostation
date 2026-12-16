@@ -16,6 +16,7 @@
 #include "HfsDBScraper.h"
 #include "IGDBScraper.h"
 #include "SteamGridDBScraper.h"
+#include "LibretroThumbnailsScraper.h"
 #include "utils/Uri.h"
 
 #define OVERQUOTA_RETRY_DELAY 15000
@@ -39,7 +40,8 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
 	{ "ArcadeDB", new ArcadeDBScraper() },
 
 	// Media-only scraper: it cannot identify a game on its own
-	{ "SteamGridDB", new SteamGridDBScraper() }
+	{ "SteamGridDB", new SteamGridDBScraper() },
+	{ "Libretro", new LibretroThumbnailsScraper() }
 };
 
 std::string Scraper::getScraperName(Scraper* scraper)

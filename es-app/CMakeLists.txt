@@ -147,6 +147,8 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.h    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBApi.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsApi.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScrapePlan.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ManualScrape.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/TileArtScrape.h
@@ -307,6 +309,8 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScreenScraper.cpp	
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBApi.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/SteamGridDBScraper.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsApi.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/LibretroThumbnailsScraper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ScrapePlan.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/ManualScrape.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/scrapers/TileArtScrape.cpp

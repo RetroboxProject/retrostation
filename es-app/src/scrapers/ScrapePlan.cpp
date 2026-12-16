@@ -18,6 +18,7 @@ namespace
 	const char* const SETTING_PREFIX = "ScrapeFrom";
 	const char* const IGDB = "IGDB";
 	const char* const STEAMGRIDDB = "SteamGridDB";
+	const char* const LIBRETRO = "Libretro";
 
 	// A kind of picture a scraper may be asked for
 	struct Picture
@@ -100,10 +101,10 @@ namespace
 			id == MetaDataId::Map || id == MetaDataId::TitleShot || id == MetaDataId::Cartridge || id == MetaDataId::Bezel;
 	}
 
-	// IGDB and SteamGridDB return what they have; the other scrapers look for the picture the settings ask for
+	// IGDB, SteamGridDB and libretro return what they have; the other scrapers look for the picture the settings ask for
 	bool honorsPictureChoice(const std::string& provider)
 	{
-		return provider != IGDB && provider != STEAMGRIDDB;
+		return provider != IGDB && provider != STEAMGRIDDB && provider != LIBRETRO;
 	}
 
 	bool supportsAny(Scraper* scraper, const std::vector<Media>& media)
