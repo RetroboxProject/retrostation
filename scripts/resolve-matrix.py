@@ -7,9 +7,9 @@ editing when a distribution is released:
   - Fedora:  the latest release and the previous one
 
 Releases come from endoflife.date and only count once their release date has
-passed and their container image exists (checked with `docker manifest
-inspect`), so a release announced but not yet on the registry is skipped and
-the previous ones are used instead.
+passed and their container image exists (asked to the registry), so a release
+announced but not yet on the registry is skipped and the previous ones are used
+instead.
 
 Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64).
 
@@ -26,9 +26,10 @@ $GITHUB_OUTPUT when set, and always prints the result to stderr.
 """
 import json
 import os
-import subprocess
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
 
@@ -75,12 +76,67 @@ def ref(name):
     return f"{REGISTRY}/{name}" if REGISTRY else name
 
 
+def registry_split(image):
+    """(host, repository, tag) of an image reference."""
+    name, _, tag = image.rpartition(":")
+    first, _, rest = name.partition("/")
+    if rest and ("." in first or ":" in first):
+        return first, rest, tag
+    return "registry-1.docker.io", name if "/" in name else f"library/{name}", tag
+
+
+def manifest_status(host, repo, tag, token=None):
+    """HTTP status of the manifest of an image (and the `WWW-Authenticate` header of a refusal)."""
+    request = urllib.request.Request(
+        f"https://{host}/v2/{repo}/manifests/{tag}", method="HEAD",
+        headers={"Accept": ", ".join([
+            "application/vnd.oci.image.index.v1+json",
+            "application/vnd.docker.distribution.manifest.list.v2+json",
+            "application/vnd.oci.image.manifest.v1+json",
+            "application/vnd.docker.distribution.manifest.v2+json"])})
+    if token:
+        request.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, ""
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers.get("WWW-Authenticate", "")
+
+
+def anonymous_token(challenge, repo):
+    """A pull token from the realm a registry names in its `WWW-Authenticate` challenge."""
+    parts = challenge.partition(" ")[2].split(",")
+    fields = dict(part.strip().split("=", 1) for part in parts if "=" in part)
+    realm = fields["realm"].strip('"')
+    query = urllib.parse.urlencode({"service": fields.get("service", "").strip('"'),
+                                    "scope": f"repository:{repo}:pull"})
+    with urllib.request.urlopen(f"{realm}?{query}", timeout=30) as response:
+        answer = json.load(response)
+    return answer.get("token") or answer.get("access_token")
+
+
 def image_exists(image):
+    """Whether the registry has the image. Only a 404 says it has not: any other failure stops the
+    script (a registry that does not answer must not look like a release without an image)."""
     if os.environ.get("SKIP_IMAGE_CHECK") == "1":
         return True
-    return subprocess.run(["docker", "manifest", "inspect", image],
-                          stdout=subprocess.DEVNULL,
-                          stderr=subprocess.DEVNULL).returncode == 0
+    host, repo, tag = registry_split(image)
+    for attempt in range(4):
+        try:
+            status, challenge = manifest_status(host, repo, tag)
+            if status == 401 and challenge.lower().startswith("bearer"):
+                token = anonymous_token(challenge, repo)
+                status, challenge = manifest_status(host, repo, tag, token)
+        except (OSError, KeyError, ValueError) as error:
+            status, challenge = 0, str(error)
+        if status == 200:
+            return True
+        if status == 404:
+            return False
+        print(f"resolve-matrix: {image}: HTTP {status} {challenge} (attempt {attempt + 1})",
+              file=sys.stderr)
+        time.sleep(2 * (attempt + 1))
+    sys.exit(f"resolve-matrix: cannot tell if {image} exists")
 
 
 def pick(entries, count, image_of):
