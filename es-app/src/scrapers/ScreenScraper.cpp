@@ -820,7 +820,7 @@ void ScreenScraperRequest::processGame(const pugi::xml_document& xmldoc, std::ve
 			// media folder of the frontend. Only a screenshot, never the title screen that "ss" falls back to.
 			if (Settings::getInstance()->getBool("ScrapeFrontScreenshot"))
 			{
-				pugi::xml_node art = findMedia(media_list, { "ss" }, romlang, region);
+				pugi::xml_node art = findMedia(media_list, std::vector<std::string>{ "ss" }, romlang, region);
 				if (art)
 					result.urls[MetaDataId::FrontScreenshot] = ScraperSearchItem(ensureUrl(art.text().get()), art.attribute("format") ? "." + std::string(art.attribute("format").value()) : "");
 				else
@@ -829,7 +829,7 @@ void ScreenScraperRequest::processGame(const pugi::xml_document& xmldoc, std::ve
 
 			if (Settings::getInstance()->getBool("ScrapeFrontMedia"))
 			{
-				pugi::xml_node art = findMedia(media_list, { "support-2D", "support-3D" }, romlang, region);
+				pugi::xml_node art = findMedia(media_list, std::vector<std::string>{ "support-2D", "support-3D" }, romlang, region);
 				if (art)
 					result.urls[MetaDataId::FrontMedia] = ScraperSearchItem(ensureUrl(art.text().get()), art.attribute("format") ? "." + std::string(art.attribute("format").value()) : "");
 				else
