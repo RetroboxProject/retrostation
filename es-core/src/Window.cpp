@@ -16,7 +16,7 @@
 #include "Scripting.h"
 #include <algorithm>
 #include <iomanip>
-#include "guis/GuiInfoPopup.h"
+#include "TextToSpeech.h"
 #include "SystemConf.h"
 #include "LocaleES.h"
 #include "AudioManager.h"
@@ -345,13 +345,7 @@ void Window::displayNotificationMessage(std::string message, int duration, const
 	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
 	if (duration <= 0)
-	{
-		duration = Settings::getInstance()->getInt("audio.display_titles_time");
-		if (duration <= 2 || duration > 120)
-			duration = 10;
-
-		duration *= 1000;
-	}
+		duration = 4000;
 
 	NotificationMessage msg;
 	msg.message = message;
@@ -360,91 +354,92 @@ void Window::displayNotificationMessage(std::string message, int duration, const
 	mNotificationMessages.push_back(msg);
 }
 
-
-void Window::processNotificationMessages()
+// Every notification is an OSD toast: a leading icon-font glyph in the message becomes its icon
+AsyncNotificationComponent* Window::showOsd(const std::string& tag, const std::string& icon, const std::string& title, const std::string& text, int duration, int percent, const std::string& image)
 {
 	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
-	if (mNotificationMessages.empty())
-		return;
-	
-	NotificationMessage msg = mNotificationMessages.back();
-	mNotificationMessages.pop_back();
+	AsyncNotificationComponent* osd = nullptr;
+	if (!tag.empty())
+		for (auto child : mAsyncNotificationComponent)
+			if (child->getTag() == tag && !child->isClosing())
+				osd = child;
+
+	if (osd != nullptr)
+		osd->refresh(duration);
+	else
+	{
+		osd = new AsyncNotificationComponent(this, false);
+		osd->setTag(tag);
+		osd->setToast(duration);
+		mAsyncNotificationComponent.push_back(osd);
+
+		if (mAsyncNotificationComponent.size() == 1)
+			PowerSaver::pause();
+	}
+
+	osd->setIcon(icon);
+	osd->setImage(image);
+	osd->updateTitle(title);
+	osd->updateText(text);
+	osd->updatePercent(percent);
+	return osd;
+}
+
+void Window::processNotificationMessages()
+{
+	NotificationMessage msg;
+
+	{
+		std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
+
+		if (mNotificationMessages.empty())
+			return;
+
+		msg = mNotificationMessages.front();
+		mNotificationMessages.erase(mNotificationMessages.begin());
+	}
 
 	LOG(LogDebug) << "Notification message :" << msg.message.c_str();
-	
-	if (mNotificationPopups.size() == 0)
-		PowerSaver::pause();
 
-	auto infoPopup = new GuiInfoPopup(this, msg.message, msg.duration, msg.image);
-	mNotificationPopups.push_back(infoPopup);
+	TextToSpeech::getInstance()->say(msg.message, true);
 
-	layoutNotificationPopups();
+	// icon-font glyphs live in the private use area (U+F000..U+F8FF)
+	std::string icon = _U("\uF05A"); // information
+	std::string text = Utils::String::trim(msg.message);
+	if (text.size() > 3 && (unsigned char)text[0] == 0xEF && (unsigned char)text[1] >= 0x80 && (unsigned char)text[1] <= 0xA3)
+	{
+		icon = text.substr(0, 3);
+		text = Utils::String::trim(text.substr(3));
+	}
+
+	// the controller glyph of the icon font is replaced by the one of the menus (same as the dock)
+	std::string image = msg.image;
+	if (image.empty() && icon == _U("\uF11B"))
+	{
+		image = ":/dock/controller.svg";
+		icon.clear();
+	}
+
+	showOsd("", icon, "", text, msg.duration, -1, image);
 }
 
+// closes the toasts right away (for instance before a game starts)
 void Window::stopNotificationPopups()
 {
-	if (mNotificationPopups.size() == 0)
-		return;
+	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
-	for (auto ip : mNotificationPopups)
-		delete ip;
-
-	mNotificationPopups.clear();
-	PowerSaver::resume();
-}
-
-void Window::updateNotificationPopups(int deltaTime)
-{
-	bool changed = false;
-
-	for (int i = mNotificationPopups.size() - 1 ; i >= 0 ; i--)
-	{
-		mNotificationPopups[i]->update(deltaTime);
-
-		if (!mNotificationPopups[i]->isRunning())
+	bool removed = false;
+	for (int i = (int)mAsyncNotificationComponent.size() - 1; i >= 0; i--)
+		if (mAsyncNotificationComponent[i]->isToast())
 		{
-			delete mNotificationPopups[i];
-
-			auto it = mNotificationPopups.begin();
-			std::advance(it, i);
-			mNotificationPopups.erase(it);
-
-			changed = true;
-		}
-		else if (mNotificationPopups[i]->getFadeOut() != 0)
-			changed = true;
-	}
-
-	if (changed)
-	{
-		if (mNotificationPopups.size() == 0)
-			PowerSaver::resume();
-		else
-			layoutNotificationPopups();
-	}
-}
-
-void Window::layoutNotificationPopups()
-{
-	float posY = Renderer::getScreenHeight() * 0.02f;
-	int paddingY = (int)posY;
-
-	for (auto popup : mNotificationPopups)
-	{
-		float fadingOut = popup->getFadeOut();
-		if (fadingOut != 0)
-		{
-			// cubic ease in
-			fadingOut = fadingOut - 1;
-			fadingOut = Math::lerp(0, 1, fadingOut*fadingOut*fadingOut + 1);
-
-			posY -= (popup->getSize().y() + paddingY) * fadingOut;
+			delete mAsyncNotificationComponent[i];
+			mAsyncNotificationComponent.erase(mAsyncNotificationComponent.begin() + i);
+			removed = true;
 		}
 
-		popup->setPosition(popup->getPosition().x(), posY, 0);
-		posY += popup->getSize().y() + paddingY;
-	}
+	if (removed && mAsyncNotificationComponent.empty())
+		PowerSaver::resume();
 }
 
 void Window::processSongTitleNotifications()
@@ -464,22 +459,12 @@ void Window::processSongTitleNotifications()
 			std::string songName = AudioManager::getInstance()->getSongName();
 			if (!songName.empty())
 			{
-				std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
+				int duration = Settings::getInstance()->getInt("audio.display_titles_time");
+				if (duration <= 2 || duration > 120)
+					duration = 10;
 
-				for (int i = mNotificationPopups.size() - 1; i >= 0; i--)
-				{
-					if (mNotificationPopups[i]->getMessage().find(_U("\uF028")) != std::string::npos)
-					{
-						delete mNotificationPopups[i];
-
-						auto it = mNotificationPopups.begin();
-						std::advance(it, i);
-						mNotificationPopups.erase(it);
-					}
-				}
-
-				lock.unlock();
-				displayNotificationMessage(_U("\uF028  ") + songName, -1, AudioManager::getInstance()->getSongImage()); // _("Now playing: ") + 
+				// the same toast is reused, so the last track replaces the previous one
+				showOsd("music", _U("\uF001"), _("NOW PLAYING"), songName, duration * 1000, -1, AudioManager::getInstance()->getSongImage());
 			}
 		}
 
@@ -632,7 +617,6 @@ void Window::update(int deltaTime)
 		mBatteryIndicator->update(deltaTime);
 
 	updateAsyncNotifications(deltaTime);
-	updateNotificationPopups(deltaTime);
 
 	AudioManager::update(deltaTime);
 }
@@ -863,9 +847,6 @@ void Window::render()
 	// Render notifications
 	if (!mRenderScreenSaver)
 	{
-		for (auto popup : mNotificationPopups)
-			popup->render(transform);
-
 		renderAsyncNotifications(transform);
 	}
 
@@ -878,9 +859,6 @@ void Window::render()
 		for (auto extra : mScreenExtras)
 			extra->render(transform);
 	}
-
-	if (mVolumeInfo && Settings::VolumePopup())
-		mVolumeInfo->render(transform);
 
 	if (mTimeSinceLastInput >= screensaverTime && screensaverTime != 0)
 	{
@@ -1306,22 +1284,28 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 
 #define PADDING_H  (Renderer::getScreenWidth()*0.01)
 
-	float posY = Renderer::getScreenHeight() * 0.02f;
+	// the corner is a global appearance setting
+	const bool left = Settings::getInstance()->getString("OsdPosition") == "topleft";
+	const float side = Renderer::getScreenWidth() * 0.01f;
+
+	// below the status bar (clock, network, battery)
+	float posY = Renderer::getScreenHeight() * 0.07f;
 
 	bool first = true;
 	for (auto child : mAsyncNotificationComponent)
-	{		
-		float posX = Renderer::getScreenWidth()*0.99f - child->getSize().x();
+	{
+		const float width = child->getSize().x();
+		const float posX = left ? side : Renderer::getScreenWidth() - side - width;
 
 		float offset = child->getSize().y() + PADDING_H;
 
 		float fadingOut = child->getFading();
 		if (fadingOut != 0)
 		{
-			// cubic ease in
+			// cubic ease
 			fadingOut = fadingOut - 1;
 			fadingOut = Math::lerp(0, 1, fadingOut*fadingOut*fadingOut + 1);
-						
+
 			if (child->isClosing())
 			{
 				child->setPosition(posX, posY - (offset * fadingOut), 0);
@@ -1329,16 +1313,20 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 
 				auto sz = child->getSize();
 				Renderer::pushClipRect(Vector2i(
-					(int)trans.translation()[0] + posX - PADDING_H, 
-					(int)trans.translation()[1] + (first ? 0 : posY)), 
+					(int)trans.translation()[0] + posX - PADDING_H,
+					(int)trans.translation()[1] + (first ? 0 : posY)),
 					Vector2i(
-					(int)sz.x() + 2 * PADDING_H, 
+					(int)sz.x() + 2 * PADDING_H,
 					(int)sz.y() + (first ? posY : 0)));
 			}
-			else 
-				child->setPosition(posX + (child->getSize().x() * (1.0 - fadingOut)), posY, 0);
+			else
+			{
+				// slides in from the side it is on
+				const float slide = width * (1.0f - fadingOut);
+				child->setPosition(left ? posX - slide : posX + slide, posY, 0);
+			}
 		}
-		else 
+		else
 			child->setPosition(posX, posY, 0);
 
 		child->render(trans);

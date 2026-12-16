@@ -4419,6 +4419,8 @@ void GuiMenu::openUISettings()
 
 	s->addGroup(_("APPEARANCE"));
 
+	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
+
 	if (system != nullptr && !themeSets.empty())
 	{
 		auto selectedSet = themeSets.find(Settings::getInstance()->getString("ThemeSet"));

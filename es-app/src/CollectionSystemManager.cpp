@@ -1,7 +1,7 @@
+#include "Window.h"
 #include "Sound.h"
 #include "CollectionSystemManager.h"
 
-#include "guis/GuiInfoPopup.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "views/gamelist/IGameListView.h"

@@ -20,7 +20,6 @@ class TextCache;
 class Transform4x4f;
 struct HelpStyle;
 class TextureResource;
-class GuiInfoPopup;
 class AsyncNotificationComponent;
 class ThemeData;
 class TextComponent;
@@ -119,6 +118,9 @@ public:
 
 	AsyncNotificationComponent* createAsyncNotificationComponent(bool actionLine = false);
 
+	// OSD toast: with a tag, a toast that is already on screen is updated instead of stacking another one
+	AsyncNotificationComponent* showOsd(const std::string& tag, const std::string& icon, const std::string& title, const std::string& text, int duration, int percent = -1, const std::string& image = "");
+
 	bool isCalibratingGun() { return mCalibrationText != nullptr; }
 	void setGunCalibrationState(bool isCalibrating);
 
@@ -152,10 +154,6 @@ private:
 	};
 
 	std::vector<PostedFunction> mFunctions;
-
-	std::vector<GuiInfoPopup*> mNotificationPopups;
-	void updateNotificationPopups(int deltaTime);
-	void layoutNotificationPopups();
 
 	void processNotificationMessages();
 	void processSongTitleNotifications();

@@ -1,11 +1,13 @@
 #include "AsyncNotificationComponent.h"
 #include "ThemeData.h"
-#include "components/ComponentGrid.h"
+#include "components/ImageComponent.h"
 #include "components/NinePatchComponent.h"
 #include "components/TextComponent.h"
 #include "LocaleES.h"
 #include "Window.h"
-#include <SDL_timer.h>
+#include "resources/ResourceManager.h"
+#include "utils/FileSystemUtil.h"
+#include <algorithm>
 
 #define PADDING_PX  (Renderer::getScreenWidth()*0.01)
 
@@ -15,25 +17,25 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	mRunning = true;
 	mFadeTime = 0;
 	mFadeOut = 0;
+	mFadeOutOpacity = 255;
 	mPercent = -1;
 	mClosing = false;
+	mDirty = true;
+	mDuration = 0;
+	mLife = 0;
+	mBarX = mBarY = mBarW = mBarH = 0;
 
 	auto theme = ThemeData::getMenuTheme();
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
-	float width = theme->TextSmall.font->sizeText("TEXT FOR SIZE CALCULATION TEST").x(); // Renderer::getScreenWidth() * 0.14f;											
+	mMinTextWidth = theme->TextSmall.font->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
 
-	mTitle = std::make_shared<TextComponent>(mWindow, "", theme->TextSmall.font, theme->TextSmall.color, ALIGN_LEFT);
-	mGameName = std::make_shared<TextComponent>(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT);
+	mLines[0] = new TextComponent(mWindow, "", theme->TextSmall.font, theme->TextSmall.color, ALIGN_LEFT);
+	mLines[1] = new TextComponent(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT);
+	mLines[2] = actionLine ? new TextComponent(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT) : nullptr;
 
-	if (actionLine)
-		mAction = std::make_shared<TextComponent>(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT);
-
-	Vector2f fullSize(width + 2 * PADDING_PX, 2 * PADDING_PX + mTitle->getSize().y() + mGameName->getSize().y() + (mAction == nullptr ? 0 : mAction->getSize().y()));
-	Vector2f gridSize(width, mTitle->getSize().y() + mGameName->getSize().y() + (mAction == nullptr ? 0 : mAction->getSize().y()));
-
-	setSize(fullSize);
-	mFullSize = fullSize;
+	mIcon = new TextComponent(mWindow, "", Font::get((int)(Renderer::getScreenHeight() * 0.045f)), theme->TextSmall.color, ALIGN_CENTER);
+	mImage = nullptr;
 
 	mFrame = new NinePatchComponent(window);
 	mFrame->setImagePath(theme->Background.path);
@@ -41,54 +43,66 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	mFrame->setCenterColor(theme->Background.centerColor);
 	mFrame->setCornerSize(theme->Background.cornerSize);
 	mFrame->setPostProcessShader(theme->Background.menuShader, false);
-	mFrame->fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
+
+	mFrame->setExtraType(ExtraType::EXTRACHILDREN);
+	mIcon->setExtraType(ExtraType::EXTRACHILDREN);
 	addChild(mFrame);
+	addChild(mIcon);
 
-	mGrid = new ComponentGrid(window, Vector2i(1, mAction == nullptr ? 2 : 3));
-	mGrid->setPosition((fullSize.x() - gridSize.x()) / 2.0, (fullSize.y() - gridSize.y()) / 2.0);
-	mGrid->setSize(gridSize);
-	mGrid->setEntry(mTitle, Vector2i(0, 0), false, true);
-	mGrid->setEntry(mGameName, Vector2i(0, 1), false, true);
+	for (auto line : mLines)
+		if (line != nullptr)
+		{
+			line->setExtraType(ExtraType::EXTRACHILDREN);
+			addChild(line);
+		}
 
-	if (mAction != nullptr)
-		mGrid->setEntry(mAction, Vector2i(0, 2), false, true);
-
-	addChild(mGrid);
-
-	float posX = Renderer::getScreenWidth()*0.5f - mSize.x()*0.5f;
-	float posY = Renderer::getScreenHeight() * 0.02f;
-
-	// FCA TopRight
-	posX = Renderer::getScreenWidth()*0.99f - mSize.x();
-	posY = Renderer::getScreenHeight() * 0.02f;
-
-	setPosition(posX, posY, 0);
+	layout();
 	setOpacity(200);
-}
-
-void AsyncNotificationComponent::close()
-{
-	mClosing = true;	
-	mFadeTime = -1;
 }
 
 AsyncNotificationComponent::~AsyncNotificationComponent()
 {
-	delete mFrame;
-	delete mGrid;	
+	// children flagged as extra are deleted by GuiComponent
+}
+
+void AsyncNotificationComponent::close()
+{
+	mClosing = true;
+	mFadeTime = -1;
+}
+
+void AsyncNotificationComponent::setToast(int duration)
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+
+	mDuration = duration;
+	mLife = 0;
+	mMinTextWidth = 0;
+	mDirty = true;
+}
+
+void AsyncNotificationComponent::refresh(int duration)
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+
+	mDuration = duration;
+	mLife = 0;
 }
 
 void AsyncNotificationComponent::updateText(const std::string text, const std::string action)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 
-	mNextGameName = text;
-	mNextAction = action;
+	mNextLines[1] = text;
+	mNextLines[2] = action;
 }
 
 void AsyncNotificationComponent::updatePercent(int percent)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
+
+	if ((percent >= 0) != (mPercent >= 0))
+		mDirty = true;
 
 	mPercent = percent;
 }
@@ -97,7 +111,148 @@ void AsyncNotificationComponent::updateTitle(const std::string text)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 
-	mNextTitle = text;
+	mNextLines[0] = text;
+}
+
+void AsyncNotificationComponent::setIcon(const std::string& glyph)
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+
+	mNextIcon = glyph;
+}
+
+void AsyncNotificationComponent::setImage(const std::string& path)
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+
+	mNextImage = path;
+}
+
+// Sizes everything to the current content. Called with the lock held (or from the constructor).
+void AsyncNotificationComponent::layout()
+{
+	auto theme = ThemeData::getMenuTheme();
+
+	const float screenW = Renderer::getScreenWidth();
+	const float screenH = Renderer::getScreenHeight();
+	const float pad = PADDING_PX;
+	const float maxText = screenW * 0.30f;
+
+	// image, when there is a valid one, takes the place of the icon
+	if (mImage == nullptr && !mShownImage.empty())
+	{
+		mImage = new ImageComponent(mWindow);
+		mImage->setExtraType(ExtraType::EXTRACHILDREN);
+		addChild(mImage);
+	}
+
+	bool hasImage = mImage != nullptr && !mShownImage.empty();
+	if (mImage != nullptr)
+	{
+		if (hasImage)
+		{
+			mImage->setImage(mShownImage);
+
+			// the controller icon is a white shape: it takes the color of the icons
+			if (mShownImage.compare(0, 2, ":/") == 0)
+				mImage->setColorShift(theme->TextSmall.color);
+		}
+		mImage->setVisible(hasImage);
+	}
+
+	const bool hasIcon = !hasImage && !mIcon->getValue().empty();
+	mIcon->setVisible(hasIcon);
+
+	float lineH = theme->TextSmall.font->getHeight();
+
+	float textW = 0;
+	float textH = 0;
+	for (auto line : mLines)
+	{
+		if (line == nullptr || line->getValue().empty())
+			continue;
+
+		line->setSize(0, 0);
+		line->setText(line->getValue());
+		if (line->getSize().x() > maxText)
+			line->setSize(maxText, 0);
+
+		textW = std::max(textW, line->getSize().x());
+		textH += line->getSize().y();
+	}
+
+	textW = std::max(textW, mMinTextWidth);
+
+	mBarH = mPercent >= 0 ? std::max(2.0f, lineH * 0.25f) : 0;
+	if (mPercent >= 0)
+		textH += mBarH + lineH * 0.15f;
+
+	float iconW = 0;
+	float iconH = 0;
+	if (hasImage)
+	{
+		if (mShownImage.compare(0, 2, ":/") == 0)
+		{
+			// a vector icon of the app: as big as the icon glyphs
+			iconW = iconH = mIcon->getFont()->getHeight() * 1.1f;
+			mImage->setSize(iconW, iconH);
+		}
+		else
+		{
+			iconW = iconH = std::max(screenH * 0.08f, lineH * 2.5f);
+			mImage->setMaxSize(iconW, iconH);
+		}
+	}
+	else if (hasIcon)
+	{
+		mIcon->setSize(0, 0);
+		mIcon->setText(mIcon->getValue());
+		iconW = std::max(mIcon->getSize().x(), mIcon->getFont()->getHeight() * 1.05f);
+		iconH = mIcon->getSize().y();
+	}
+
+	const float gap = (iconW > 0) ? pad : 0;
+	const float contentH = std::max(textH, iconH);
+
+	Vector2f fullSize(2 * pad + iconW + gap + textW, 2 * pad + contentH);
+	setSize(fullSize);
+	mFullSize = fullSize;
+
+	mFrame->fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
+
+	if (hasImage)
+	{
+		mImage->setOrigin(0.5f, 0.5f);
+		mImage->setPosition(pad + iconW / 2.0f, fullSize.y() / 2.0f);
+	}
+	else if (hasIcon)
+	{
+		mIcon->setSize(iconW, iconH);
+		mIcon->setPosition(pad, (fullSize.y() - iconH) / 2.0f);
+	}
+
+	const float x = pad + iconW + gap;
+	float y = (fullSize.y() - textH) / 2.0f;
+	for (auto line : mLines)
+	{
+		if (line == nullptr || line->getValue().empty())
+		{
+			if (line != nullptr)
+				line->setVisible(false);
+
+			continue;
+		}
+
+		line->setVisible(true);
+		line->setPosition(x, y);
+		y += line->getSize().y();
+	}
+
+	mBarX = x;
+	mBarY = y + lineH * 0.15f;
+	mBarW = textW;
+
+	mDirty = false;
 }
 
 void AsyncNotificationComponent::render(const Transform4x4f& parentTrans)
@@ -106,50 +261,66 @@ void AsyncNotificationComponent::render(const Transform4x4f& parentTrans)
 
 	Transform4x4f trans = parentTrans * getTransform();
 
-	if (mGameName != nullptr && mNextGameName != mGameName->getText())
-		mGameName->setText(mNextGameName);
+	// apply what the other threads asked for
+	for (int i = 0; i < LINES; i++)
+		if (mLines[i] != nullptr && mNextLines[i] != mLines[i]->getValue())
+		{
+			mLines[i]->setText(mNextLines[i]);
+			mDirty = true;
+		}
 
-	if (mAction != nullptr && mNextAction != mAction->getText())
-		mAction->setText(mNextAction);
+	if (mNextIcon != mIcon->getValue())
+	{
+		mIcon->setText(mNextIcon);
+		mDirty = true;
+	}
 
-	if (mTitle != nullptr && mNextTitle != mTitle->getText())
-		mTitle->setText(mNextTitle);
+	if (mNextImage != mShownImage && (mNextImage.empty() || ResourceManager::getInstance()->fileExists(mNextImage) || Utils::FileSystem::exists(mNextImage)))
+	{
+		mShownImage = mNextImage;
+		mDirty = true;
+	}
+
+	if (mDirty)
+		layout();
 
 	mFrame->render(trans);
 
-	auto lastControl = mGameName;
-	if (mAction != nullptr)
-		lastControl = mAction;
+	if (mImage != nullptr && mImage->isVisible())
+		mImage->render(trans);
 
-	float x = mGrid->getPosition().x() + lastControl->getPosition().x();
-	float y = mGrid->getPosition().y() + lastControl->getPosition().y();
-	float w = lastControl->getSize().x();
-	float h = lastControl->getSize().y();
+	if (mIcon->isVisible())
+		mIcon->render(trans);
 
-	h /= 10.0;
-	y += lastControl->getSize().y();
-
-	Renderer::setMatrix(trans);
+	for (auto line : mLines)
+		if (line != nullptr && line->isVisible())
+			line->render(trans);
 
 	if (mPercent >= 0)
 	{
-		float percent = mPercent / 100.0;
-		if (percent < 0)
-			percent = 0;
-		else if (percent > 1)
-			percent = 1;
-
 		auto theme = ThemeData::getMenuTheme();
-		auto color = theme->Text.color & 0xFFFFFF00 | (unsigned char)((theme->Text.color & 0xFF) * (getOpacity() / 255.0));
-		Renderer::drawRect(x, y, (w*percent), h, color);
-	}
+		const unsigned char opacity = getOpacity();
 
-	mGrid->render(trans);
+		const float percent = std::min(std::max(mPercent / 100.0f, 0.0f), 1.0f);
+		const unsigned int track = (theme->Text.color & 0xFFFFFF00) | (unsigned char)((theme->Text.color & 0xFF) * (opacity / 255.0f) * 0.3f);
+		const unsigned int fill = (theme->Text.color & 0xFFFFFF00) | (unsigned char)((theme->Text.color & 0xFF) * (opacity / 255.0f));
+
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(mBarX, mBarY, mBarW, mBarH, track);
+		Renderer::drawRect(mBarX, mBarY, mBarW * percent, mBarH, fill);
+	}
 }
 
 void AsyncNotificationComponent::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+
+	if (mDuration > 0 && !mClosing)
+	{
+		mLife += deltaTime;
+		if (mLife >= mDuration)
+			close();
+	}
 
 	// compute fade effects
 
@@ -163,7 +334,7 @@ void AsyncNotificationComponent::update(int deltaTime)
 		mFadeTime += deltaTime;
 
 	int alpha = 200;
-	int duration = 500;
+	int duration = 400;
 
 	if (mClosing)
 	{
@@ -191,5 +362,5 @@ void AsyncNotificationComponent::update(int deltaTime)
 			mFadeOut = 0;
 	}
 
-	setOpacity((unsigned char)alpha);
+	setOpacity((unsigned char)std::max(0, std::min(255, alpha)));
 }

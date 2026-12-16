@@ -1,13 +1,17 @@
 #pragma once
 
 #include <mutex>
+#include <string>
 #include "GuiComponent.h"
 
-class ComponentGrid;
+class ImageComponent;
 class NinePatchComponent;
 class TextComponent;
 class Window;
 
+// Base of every on-screen notification (OSD): downloads, scrapers, volume, track changes,
+// controllers connecting... Icon (or image) on the left, up to three lines of text and an
+// optional progress bar. It sits on the corner chosen in the "OsdPosition" setting.
 class AsyncNotificationComponent : public GuiComponent
 {
 	friend class Window;
@@ -24,34 +28,59 @@ public:
 	void updateText(const std::string text, const std::string action = "");
 	void updatePercent(int percent);
 
+	// glyph of the icon font shown on the left, or an image that takes its place
+	void setIcon(const std::string& glyph);
+	void setImage(const std::string& path);
+
+	// a toast closes by itself after the given time (ms), and is only as wide as its text
+	void setToast(int duration);
+	// shows it again for a full duration (used when the same toast gets new data)
+	void refresh(int duration);
+
+	void setTag(const std::string& tag) { mTag = tag; }
+	const std::string& getTag() const { return mTag; }
+	bool isToast() const { return mDuration > 0; }
+
 	float getFading() { return mFadeOut; }
 	bool isClosing() { return mClosing; };
 	bool isRunning() { return mRunning; };
 	Vector2f getFullSize() { return mFullSize; };
 
 	void close();
-	
+
 private:
-	std::shared_ptr<TextComponent> mTitle;
-	std::shared_ptr<TextComponent> mGameName;
-	std::shared_ptr<TextComponent> mAction;
+	void layout();
 
-	std::string mNextGameName;
-	std::string mNextTitle;
-	std::string mNextAction;
+	static const int LINES = 3;
 
-	ComponentGrid* mGrid;
+	TextComponent* mIcon;
+	ImageComponent* mImage;
+	TextComponent* mLines[LINES]; // title, text, action
 	NinePatchComponent* mFrame;
 
-	std::mutex					mMutex;
+	std::string mNextLines[LINES];
+	std::string mNextIcon;
+	std::string mNextImage;
+	std::string mShownImage;
+	std::string mTag;
+
+	std::mutex mMutex;
 
 	int mPercent;
+	bool mDirty;
+	float mMinTextWidth;
+	float mBarY;
+	float mBarW;
+	float mBarH;
+	float mBarX;
 
-	bool                mRunning;
-	bool				mClosing;
-	float				mFadeOut;
-	int                 mFadeTime;
-	int                 mFadeOutOpacity;
+	bool mRunning;
+	bool mClosing;
+	float mFadeOut;
+	int mFadeTime;
+	int mFadeOutOpacity;
+	int mDuration;
+	int mLife;
 
-	Vector2f			mFullSize;
+	Vector2f mFullSize;
 };
