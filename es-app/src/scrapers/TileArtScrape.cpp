@@ -1,6 +1,7 @@
 #include "scrapers/TileArtScrape.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <chrono>
 #include <memory>
 #include <thread>
@@ -104,7 +105,7 @@ namespace
 	// The file the picture is saved in (without the extension, which the download settles)
 	std::string targetOf(FileData* game, AssetKind kind)
 	{
-		return TileArtScrape::picturesDir(game->getSystemName()) + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + suffixOf(kind);
+		return TileArtScrape::mediaDir(game->getSystemName()) + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + suffixOf(kind);
 	}
 
 	void download(FlowPtr flow, AssetKind kind, const SteamGridDB::Asset& asset)
@@ -239,9 +240,66 @@ namespace
 	}
 }
 
-std::string TileArtScrape::picturesDir(const std::string& systemName)
+std::string TileArtScrape::mediaDir(const std::string& systemName)
 {
-	return Paths::getHomePath() + "/.local/share/retrobox/frontend/pictures/" + systemName;
+	const std::string base = Paths::getHomePath() + "/.local/share/retrobox/frontend/";
+
+	// (what was kept in "pictures" is where the media are now, once)
+	static bool moved = false;
+	if (!moved)
+	{
+		moved = true;
+		if (Utils::FileSystem::isDirectory(base + "pictures") && !Utils::FileSystem::exists(base + "media"))
+			rename((base + "pictures").c_str(), (base + "media").c_str());
+	}
+
+	return base + "media/" + systemName;
+}
+
+// The first file of the game with one of the suffixes, in the order given
+static std::string findPicture(FileData* game, const std::vector<std::string>& suffixes)
+{
+	if (game == nullptr)
+		return "";
+
+	const std::string dir = TileArtScrape::mediaDir(game->getSystemName());
+	if (!Utils::FileSystem::isDirectory(dir))
+		return "";
+
+	const std::string stem = Utils::FileSystem::getStem(game->getPath());
+	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
+	std::vector<std::string> files(list.begin(), list.end());
+	std::sort(files.begin(), files.end());
+
+	for (const std::string& suffix : suffixes)
+		for (const std::string& file : files)
+			if (Utils::FileSystem::getStem(file) == stem + "_" + suffix && Utils::FileSystem::isImage(file))
+				return file;
+
+	return "";
+}
+
+std::string TileArtScrape::picturePath(FileData* game, const std::string& kind)
+{
+	if (kind == "icon")
+		return findPicture(game, { "icon" });
+
+	if (kind == "banner")
+		return findPicture(game, { "banner", "hero" });
+
+	return "";
+}
+
+std::string TileArtScrape::pictureKind(FileData* game, const std::string& path)
+{
+	if (path.empty())
+		return "";
+
+	for (const char* kind : { "icon", "banner" })
+		if (picturePath(game, kind) == path)
+			return kind;
+
+	return "";
 }
 
 std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
@@ -250,7 +308,7 @@ std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 	if (game == nullptr)
 		return pictures;
 
-	const std::string dir = picturesDir(game->getSystemName());
+	const std::string dir = mediaDir(game->getSystemName());
 	if (!Utils::FileSystem::isDirectory(dir))
 		return pictures;
 

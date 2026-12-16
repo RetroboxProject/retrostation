@@ -44,7 +44,7 @@ public:
 
 private:
 	enum class Focus { Icons, Actions, Gallery };
-	enum class Kind { Image, Video, Manual };
+	enum class Kind { Image, Video };
 
 	struct Thumb
 	{
@@ -72,7 +72,6 @@ private:
 	Renderer::Rect descriptionRect() const;
 	float panelTop() const;
 	bool iconEnabled(int index) const;
-	int thumbOfKind(Kind kind) const;
 	float thumbWidth() const;
 	int thumbAt(int x, int y) const;
 
@@ -110,7 +109,9 @@ private:
 
 	Focus mFocus;
 	int mAction; // 0 resume (the only one)
-	int mIcon;   // 0 manual, 1 video, 2 favorite
+	int mIcon;   // 0 manual, 1 favorite
+	std::string mManual; // the manual of the game, if it has one: a button of its own, not part of the gallery
+	void openManual();
 	int mThumb;
 	float mScroll;
 	float mClockElapsed;

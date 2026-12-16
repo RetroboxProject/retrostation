@@ -1,10 +1,17 @@
 #include "views/HomeLayout.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdlib>
+#include <fstream>
+#include <map>
 #include <set>
+#include <sstream>
 #include <utility>
+
+#include "Paths.h"
+#include "utils/FileSystemUtil.h"
 
 namespace HomeLayout
 {
@@ -376,4 +383,311 @@ namespace HomeLayout
 
 		return columns;
 	}
+
+	// ---------------------------------------------------------------------------------------------
+	// the files of the tiles
+
+	std::string tilesDir()
+	{
+		return Paths::getHomePath() + "/.local/share/retrobox/frontend/home/tiles";
+	}
+
+	static const char* widgetName(Kind kind)
+	{
+		switch (kind)
+		{
+		case Kind::DigitalClock: return "digital-clock";
+		case Kind::AnalogClock: return "analog-clock";
+		case Kind::Date: return "date";
+		case Kind::NowPlaying: return "now-playing";
+		case Kind::Continue: return "continue";
+		default: return "";
+		}
+	}
+
+	static bool widgetFromName(const std::string& name, Kind& kind)
+	{
+		for (Kind candidate : { Kind::DigitalClock, Kind::AnalogClock, Kind::Date, Kind::NowPlaying, Kind::Continue })
+			if (name == widgetName(candidate))
+			{
+				kind = candidate;
+				return true;
+			}
+
+		return false;
+	}
+
+	std::string identity(const Tile& tile)
+	{
+		if (tile.kind == Kind::Shortcut)
+			return "app:" + tile.system + "/" + Utils::FileSystem::getFileName(tile.path);
+
+		return std::string("widget:") + widgetName(tile.kind);
+	}
+
+	static std::string trim(const std::string& text)
+	{
+		size_t begin = text.find_first_not_of(" \t\r");
+		if (begin == std::string::npos)
+			return "";
+
+		return text.substr(begin, text.find_last_not_of(" \t\r") - begin + 1);
+	}
+
+	// A whole number and nothing else
+	static bool toInt(const std::string& text, int& value)
+	{
+		if (text.empty() || text.size() > 6)
+			return false;
+
+		for (size_t i = 0; i < text.size(); i++)
+			if (!(isdigit((unsigned char)text[i]) || (i == 0 && text[i] == '-' && text.size() > 1)))
+				return false;
+
+		value = atoi(text.c_str());
+		return true;
+	}
+
+	// The file is a list of "key: value" lines (comments with #, values may be quoted). The error is empty when it is right.
+	static bool parseTile(const std::string& content, Tile& tile, std::string& error)
+	{
+		std::map<std::string, std::string> fields;
+		std::istringstream lines(content);
+		std::string line;
+
+		while (std::getline(lines, line))
+		{
+			line = trim(line);
+			if (line.empty() || line[0] == '#' || line == "---")
+				continue;
+
+			size_t colon = line.find(':');
+			if (colon == std::string::npos || colon == 0)
+			{
+				error = "not a key: value line";
+				return false;
+			}
+
+			std::string key = trim(line.substr(0, colon));
+			std::string value = trim(line.substr(colon + 1));
+			if (value.size() >= 2 && (value.front() == '"' || value.front() == '\'') && value.back() == value.front())
+				value = value.substr(1, value.size() - 2);
+
+			if (fields.count(key))
+			{
+				error = "repeated field " + key;
+				return false;
+			}
+
+			fields[key] = value;
+		}
+
+		auto get = [&](const char* key) { auto it = fields.find(key); return it == fields.end() ? std::string() : it->second; };
+
+		const std::string type = get("type");
+		if (type == "widget")
+		{
+			if (!widgetFromName(get("name"), tile.kind))
+			{
+				error = "unknown widget";
+				return false;
+			}
+		}
+		else if (type == "app")
+		{
+			tile.kind = Kind::Shortcut;
+			tile.system = get("platform");
+			tile.path = get("filename");
+			if (tile.system.empty() || tile.path.empty() || tile.path.find('/') != std::string::npos)
+			{
+				error = "platform or filename is missing or wrong";
+				return false;
+			}
+
+			tile.picture = get("picture");
+			if (!tile.picture.empty() && tile.picture != "icon" && tile.picture != "banner")
+			{
+				error = "picture is neither icon nor banner";
+				return false;
+			}
+
+			tile.art = get("art");
+		}
+		else
+		{
+			error = "type is neither app nor widget";
+			return false;
+		}
+
+		if (!toInt(get("width"), tile.w) || !toInt(get("height"), tile.h) || tile.w < 1 || tile.w > MAX_SIZE || tile.h < 1 || tile.h > std::min(MAX_SIZE, ROWS))
+		{
+			error = "width or height is missing or out of range";
+			return false;
+		}
+
+		// orig: col, row (as "2, 1" or "[2, 1]")
+		std::string orig = get("orig");
+		if (!orig.empty() && orig.front() == '[' && orig.back() == ']')
+			orig = orig.substr(1, orig.size() - 2);
+
+		size_t comma = orig.find(',');
+		if (comma == std::string::npos || !toInt(trim(orig.substr(0, comma)), tile.col) || !toInt(trim(orig.substr(comma + 1)), tile.row) ||
+			tile.col < 0 || tile.row < 0 || tile.row + tile.h > ROWS || tile.col + tile.w > MAX_COLUMNS)
+		{
+			error = "orig is missing or outside the grid";
+			return false;
+		}
+
+		if (tile.kind == Kind::NowPlaying && !validShape(tile))
+		{
+			error = "the shape is not one the now playing tile can have";
+			return false;
+		}
+
+		return true;
+	}
+
+	std::vector<Tile> load(const std::string& dir, const Resolver& resolve, std::vector<std::string>* removed)
+	{
+		struct Entry
+		{
+			Tile tile;
+			std::string file;
+		};
+
+		std::vector<Entry> valid;
+		std::vector<std::string> files;
+
+		if (Utils::FileSystem::isDirectory(dir))
+			for (const std::string& file : Utils::FileSystem::getDirContent(dir))
+				if (file.size() > 4 && file.compare(file.size() - 4, 4, ".yml") == 0)
+					files.push_back(file);
+
+		std::sort(files.begin(), files.end());
+
+		auto drop = [&](const std::string& file)
+		{
+			Utils::FileSystem::removeFile(file);
+			if (removed != nullptr)
+				removed->push_back(Utils::FileSystem::getFileName(file));
+		};
+
+		for (const std::string& file : files)
+		{
+			std::ifstream in(file);
+			std::stringstream content;
+			content << in.rdbuf();
+
+			Entry entry;
+			entry.file = file;
+			std::string error;
+			if (!in || !parseTile(content.str(), entry.tile, error))
+			{
+				drop(file);
+				continue;
+			}
+
+			valid.push_back(entry);
+		}
+
+		// the one that begins first (leftmost, then topmost) keeps its place; between equals, the last by name
+		std::stable_sort(valid.begin(), valid.end(), [](const Entry& a, const Entry& b)
+		{
+			if (a.tile.col != b.tile.col) return a.tile.col < b.tile.col;
+			if (a.tile.row != b.tile.row) return a.tile.row < b.tile.row;
+			return a.file > b.file;
+		});
+
+		std::vector<Tile> tiles;
+		std::set<std::pair<int, int>> used;
+		std::set<std::string> seen;
+
+		for (Entry& entry : valid)
+		{
+			Tile& tile = entry.tile;
+			if (tile.kind == Kind::Shortcut)
+			{
+				// (the file name is kept if the game is not there now)
+				std::string path = resolve ? resolve(tile.system, tile.path) : "";
+				if (!path.empty())
+					tile.path = path;
+			}
+
+			if (!fits(used, tile.col, tile.row, tile.w, tile.h) || !seen.insert(identity(tile)).second)
+			{
+				drop(entry.file);
+				continue;
+			}
+
+			for (int c = 0; c < tile.w; c++)
+				for (int r = 0; r < tile.h; r++)
+					used.insert({ tile.col + c, tile.row + r });
+
+			tiles.push_back(tile);
+		}
+
+		return tiles;
+	}
+
+	static std::string fileSafe(const std::string& text)
+	{
+		std::string out;
+		for (char c : text)
+			out += (isalnum((unsigned char)c) || c == '.' || c == '-' || c == '_') ? c : '_';
+
+		return out;
+	}
+
+	bool save(const std::string& dir, const std::vector<Tile>& tiles)
+	{
+		if (!Utils::FileSystem::isDirectory(dir) && !Utils::FileSystem::createDirectory(dir))
+			return false;
+
+		// the places the tiles take (the ones that have none go where there is room)
+		const std::vector<Cell> cells = place(tiles);
+		std::set<std::string> written;
+		bool ok = true;
+
+		for (size_t i = 0; i < tiles.size(); i++)
+		{
+			const Tile& tile = tiles[i];
+			std::string name;
+			std::ostringstream out;
+
+			if (tile.kind == Kind::Shortcut)
+			{
+				name = "app-" + fileSafe(tile.system) + "-" + fileSafe(Utils::FileSystem::getFileName(tile.path)) + ".yml";
+				out << "type: app\nplatform: " << tile.system << "\nfilename: " << Utils::FileSystem::getFileName(tile.path) << "\n";
+			}
+			else
+			{
+				name = std::string("widget-") + widgetName(tile.kind) + ".yml";
+				out << "type: widget\nname: " << widgetName(tile.kind) << "\n";
+			}
+
+			out << "width: " << tile.w << "\nheight: " << tile.h << "\norig: [" << cells[i].col << ", " << cells[i].row << "]\n";
+			if (tile.kind == Kind::Shortcut)
+			{
+				if (!tile.picture.empty())
+					out << "picture: " << tile.picture << "\n";
+				if (!tile.art.empty())
+					out << "art: \"" << tile.art << "\"\n";
+			}
+
+			if (!written.insert(name).second)
+				continue;
+
+			std::ofstream file(dir + "/" + name, std::ios::trunc);
+			file << out.str();
+			ok = file.good() && ok;
+		}
+
+		// the files of tiles that are no more
+		for (const std::string& file : Utils::FileSystem::getDirContent(dir))
+			if (file.size() > 4 && file.compare(file.size() - 4, 4, ".yml") == 0 && !written.count(Utils::FileSystem::getFileName(file)))
+				Utils::FileSystem::removeFile(file);
+
+		return ok;
+	}
+
 }

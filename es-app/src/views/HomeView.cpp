@@ -199,12 +199,51 @@ FileData* HomeView::findGame(const std::string& systemName, const std::string& p
 	return nullptr;
 }
 
+// The path of the game of a system that has a file name (the tiles of the files keep only that)
+static std::string pathOfFile(const std::string& platform, const std::string& filename)
+{
+	SystemData* system = SystemData::getSystem(platform);
+	if (system == nullptr)
+		return "";
+
+	for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
+		if (Utils::FileSystem::getFileName(game->getPath()) == filename)
+			return game->getPath();
+
+	return "";
+}
+
+// The tiles saved. When there is no folder of them yet, what was in the setting "HomeTiles" (or the default layout)
+// goes to it first
+static std::vector<HomeLayout::Tile> loadSavedTiles(std::vector<std::string>* removed)
+{
+	const std::string dir = HomeLayout::tilesDir();
+
+	if (!Utils::FileSystem::isDirectory(dir))
+	{
+		const std::string saved = Settings::getInstance()->getString("HomeTiles");
+
+		// nothing saved: the default layout; a layout emptied on purpose was saved as "-"
+		std::vector<HomeLayout::Tile> tiles = saved.empty() ? HomeLayout::defaults() : HomeLayout::parse(saved);
+		HomeLayout::ensureNowPlaying(tiles);
+
+		if (HomeLayout::save(dir, tiles) && !saved.empty())
+		{
+			Settings::getInstance()->setString("HomeTiles", "");
+			Settings::getInstance()->saveFile();
+		}
+	}
+
+	return HomeLayout::load(dir, pathOfFile, removed);
+}
+
 void HomeView::reloadTiles()
 {
-	std::string saved = Settings::getInstance()->getString("HomeTiles");
+	std::vector<std::string> removed;
+	mTiles = loadSavedTiles(&removed);
+	if (!removed.empty())
+		mWindow->displayNotificationMessage(std::to_string(removed.size()) + " " + _("TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"));
 
-	// nothing saved: the default layout; a layout emptied on purpose is saved as "-"
-	mTiles = saved.empty() ? HomeLayout::defaults() : HomeLayout::parse(saved);
 	HomeLayout::ensureNowPlaying(mTiles);
 	mCells = HomeLayout::place(mTiles);
 	HomeLayout::fix(mTiles); // each tile keeps the place it has: they only move when the user moves them
@@ -232,9 +271,7 @@ int HomeView::lastCursorColumn() const
 
 void HomeView::saveTiles()
 {
-	std::string text = HomeLayout::serialize(mTiles);
-	Settings::getInstance()->setString("HomeTiles", text.empty() ? "-" : text);
-	Settings::getInstance()->saveFile();
+	HomeLayout::save(HomeLayout::tilesDir(), mTiles);
 }
 
 void HomeView::reload()
@@ -523,6 +560,17 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 				custom = true;
 				return art.path;
 			}
+
+	// the kind of picture the tile asks for, among those of the media of the frontend
+	if (!tile.picture.empty())
+	{
+		std::string picture = TileArtScrape::picturePath(game, tile.picture);
+		if (!picture.empty())
+		{
+			custom = true;
+			return picture;
+		}
+	}
 
 	if (app)
 		return iconOf(game);
@@ -1377,6 +1425,14 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 
 void HomeView::addTile(const HomeLayout::Tile& wanted)
 {
+	// there are no two tiles for the same thing
+	for (const HomeLayout::Tile& other : mTiles)
+		if (HomeLayout::identity(other) == HomeLayout::identity(wanted))
+		{
+			mWindow->displayNotificationMessage(_("THERE IS ALREADY A TILE FOR THIS ON HOME"));
+			return;
+		}
+
 	HomeLayout::Tile tile = wanted;
 	HomeLayout::fix(mTiles);
 
@@ -1511,13 +1567,15 @@ void HomeView::openArtworkPicker()
 	std::vector<GuiTileArtPicker::Entry> entries;
 	HomeLayout::Tile usual = tile;
 	usual.art.clear();
+	usual.picture.clear();
 	bool custom = false;
 	entries.push_back({ _("DEFAULT"), tileArtwork(usual, game, app, custom), "" });
 
 	int current = 0;
+	const std::string chosen = !tile.art.empty() ? tile.art : (tile.picture.empty() ? "" : TileArtScrape::picturePath(game, tile.picture));
 	for (const Art& art : artworkOf(game))
 	{
-		if (art.path == tile.art)
+		if (!chosen.empty() && art.path == chosen)
 			current = (int)entries.size();
 
 		entries.push_back({ art.label, art.path, art.path });
@@ -1531,12 +1589,14 @@ void HomeView::openArtworkPicker()
 	const std::string name = game->getName();
 
 	// the tile is looked for again when the choice is made: the dashboard may have changed meanwhile
-	auto choose = [this, tile](const std::string& art)
+	auto choose = [this, tile, game](const std::string& art)
 	{
 		for (int i = 0; i < (int)mTiles.size(); i++)
 			if (mTiles[i].kind == tile.kind && mTiles[i].system == tile.system && mTiles[i].path == tile.path)
 			{
-				mTiles[i].art = art;
+				// a picture of the media of the frontend is kept as its kind; another one, as the file
+				mTiles[i].picture = TileArtScrape::pictureKind(game, art);
+				mTiles[i].art = mTiles[i].picture.empty() ? art : "";
 				saveTiles();
 				applyTiles();
 				return;
@@ -1555,8 +1615,8 @@ void HomeView::openArtworkPicker()
 
 void HomeView::pinShortcut(Window* window, FileData* game)
 {
-	std::string saved = Settings::getInstance()->getString("HomeTiles");
-	std::vector<HomeLayout::Tile> tiles = saved.empty() ? HomeLayout::defaults() : HomeLayout::parse(saved);
+	std::vector<HomeLayout::Tile> tiles = loadSavedTiles(nullptr);
+	HomeLayout::ensureNowPlaying(tiles);
 
 	for (const HomeLayout::Tile& tile : tiles)
 		if (tile.sameShortcut(game->getSystemName(), game->getPath()))
@@ -1571,9 +1631,7 @@ void HomeView::pinShortcut(Window* window, FileData* game)
 	tile.path = game->getPath();
 	tiles.push_back(tile);
 
-	std::string text = HomeLayout::serialize(tiles);
-	Settings::getInstance()->setString("HomeTiles", text);
-	Settings::getInstance()->saveFile();
+	HomeLayout::save(HomeLayout::tilesDir(), tiles);
 
 	window->displayNotificationMessage(_("PINNED TO HOME"));
 }
@@ -1593,8 +1651,9 @@ void HomeView::openMenu()
 		s->addEntry(_("RESET TILES"), false, [this, s]
 		{
 			HomeView* self = this;
-			Settings::getInstance()->setString("HomeTiles", "");
-			Settings::getInstance()->saveFile();
+			std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
+			HomeLayout::ensureNowPlaying(fresh);
+			HomeLayout::save(HomeLayout::tilesDir(), fresh);
 			s->close();
 			self->mTileSelected = 0;
 			self->mCursorCol = 0;

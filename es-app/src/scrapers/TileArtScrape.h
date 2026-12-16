@@ -10,7 +10,7 @@ class FileData;
 class Window;
 
 // The pictures of the tiles of Home that come from SteamGridDB: scraped on demand, kept in
-// ~/.local/share/retrobox/frontend/pictures/<system>/<name of the game>_<icon|hero|cover>.<extension>,
+// ~/.local/share/retrobox/frontend/media/<system>/<name of the game>_<icon|hero|cover>.<extension>,
 // and offered again (with what the game has scraped) the next time a picture is chosen for a tile.
 namespace TileArtScrape
 {
@@ -20,8 +20,14 @@ namespace TileArtScrape
 		std::string path;
 	};
 
-	// Where the pictures of a system are kept
-	std::string picturesDir(const std::string& systemName);
+	// Where the media of a system are kept (what was in "pictures" before is moved here)
+	std::string mediaDir(const std::string& systemName);
+
+	// The file of a kind of picture of a game ("icon" or "banner"; a banner may be a hero) if it has one, or ""
+	std::string picturePath(FileData* game, const std::string& kind);
+
+	// The kind ("icon" or "banner") of a file of the media of the game; "" if it is another file
+	std::string pictureKind(FileData* game, const std::string& path);
 
 	// The pictures already downloaded for a game
 	std::vector<Picture> savedPictures(FileData* game);

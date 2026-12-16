@@ -75,7 +75,7 @@ namespace
 }
 
 GameView::GameView(Window* window)
-	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(2), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
+	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(1), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
 	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0), mPressDescScroll(0),
 	mInfo(false), mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
 {
@@ -140,13 +140,13 @@ float GameView::panelTop() const
 	return mainTopInset() + mSize.y() * 0.025f;
 }
 
-// the shortcuts (manual, video, favorite): at the top right of the panel of the logo
+// the shortcuts (manual, favorite): at the top right of the panel of the logo
 Renderer::Rect GameView::iconRect(int index) const
 {
 	int side = (int)(mSize.y() * 0.065f);
 	int gap = (int)(side * 0.25f);
 	int right = (int)(mSize.x() * 0.04f + mSize.x() * 0.55f - mSize.x() * 0.015f);
-	return Renderer::Rect(right - (3 - index) * side - (2 - index) * gap, (int)(panelTop() + mSize.x() * 0.015f), side, side);
+	return Renderer::Rect(right - (2 - index) * side - (1 - index) * gap, (int)(panelTop() + mSize.x() * 0.015f), side, side);
 }
 
 // what the description has: the box under the logo, up to the buttons
@@ -167,22 +167,17 @@ bool GameView::iconEnabled(int index) const
 		return false;
 
 	if (index == 0)
-		return thumbOfKind(Kind::Manual) >= 0;
-	if (index == 1)
-		return thumbOfKind(Kind::Video) >= 0;
+		return !mManual.empty();
 
 	// only games go to the favorites, not the apps
 	SystemData* system = mGame->getSourceFileData()->getSystem();
 	return system != nullptr && system->isGameSystem();
 }
 
-int GameView::thumbOfKind(Kind kind) const
+void GameView::openManual()
 {
-	for (int i = 0; i < (int)mThumbs.size(); i++)
-		if (mThumbs[i].kind == kind)
-			return i;
-
-	return -1;
+	if (!mManual.empty())
+		GuiImageViewer::showPdf(mWindow, mManual);
 }
 
 float GameView::thumbWidth() const
@@ -245,6 +240,7 @@ void GameView::reload()
 	}
 
 	mThumbs.clear();
+	mManual.clear();
 	mFacts.clear();
 	buildBackground();
 
@@ -261,14 +257,10 @@ void GameView::reload()
 			mThumbs.push_back(std::move(thumb));
 		}
 
+		// (the manual is a button, the video is the first of the gallery)
 		std::string manual = mGame->getMetadata(MetaDataId::Manual);
 		if (!manual.empty() && Utils::FileSystem::exists(manual))
-		{
-			Thumb thumb;
-			thumb.kind = Kind::Manual;
-			thumb.path = manual;
-			mThumbs.push_back(std::move(thumb));
-		}
+			mManual = manual;
 
 		for (const std::string& path : source->getFileMedias())
 		{
@@ -360,8 +352,24 @@ void GameView::relayout()
 
 	mFacts.clear();
 	float y = top + pad;
-	float labelH = readingFont->getHeight();
-	float valueH = readingFont->getHeight() * 1.1f;
+
+	// as large as the description, unless they do not fit over the gallery: then as large as they can be
+	int shown = 0;
+	for (auto& fact : facts)
+		if (!fact.second.empty())
+			shown++;
+
+	const float available = (float)(resumeRect().y + resumeRect().h) + pad - y;
+	auto factFont = readingFont;
+	for (float scale = 1.0f; scale >= 0.6f; scale -= 0.05f)
+	{
+		factFont = Font::get((int)(readingFont->getSize() * scale), readingFont->getPath());
+		if (shown * (factFont->getHeight() * 2.1f + H * 0.012f) <= available)
+			break;
+	}
+
+	float labelH = factFont->getHeight();
+	float valueH = factFont->getHeight() * 1.1f;
 	for (auto& fact : facts)
 	{
 		if (fact.second.empty())
@@ -369,13 +377,13 @@ void GameView::relayout()
 
 		Fact entry;
 		entry.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-		entry.label->setFont(readingFont);
+		entry.label->setFont(factFont);
 		entry.label->setText(Utils::String::toUpper(fact.first));
 		entry.label->setPosition(rightX + pad, y);
 		entry.label->setSize(rightW - 2 * pad, labelH);
 
 		entry.value = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-		entry.value->setFont(readingFont);
+		entry.value->setFont(factFont);
 		entry.value->setText(fact.second);
 		entry.value->setPosition(rightX + pad, y + labelH);
 		entry.value->setSize(rightW - 2 * pad, valueH);
@@ -571,7 +579,7 @@ void GameView::openMenu()
 
 void GameView::toggleFavorite()
 {
-	if (!iconEnabled(2))
+	if (!iconEnabled(1))
 		return;
 
 	CollectionSystemManager::get()->toggleGameInCollection(mGame->getSourceFileData(), "Favorites");
@@ -603,10 +611,6 @@ void GameView::openThumb(int index)
 	{
 	case Kind::Video:
 		GuiVideoViewer::playVideo(mWindow, thumb.path);
-		break;
-
-	case Kind::Manual:
-		GuiImageViewer::showPdf(mWindow, thumb.path);
 		break;
 
 	default:
@@ -662,7 +666,7 @@ bool GameView::input(InputConfig* config, Input input)
 		else if (mFocus == Focus::Icons)
 		{
 			// the ones that are not there are skipped
-			for (int i = mIcon + d; i >= 0 && i <= 2; i += d)
+			for (int i = mIcon + d; i >= 0 && i <= 1; i += d)
 				if (iconEnabled(i))
 				{
 					mIcon = i;
@@ -692,7 +696,7 @@ bool GameView::input(InputConfig* config, Input input)
 			mFocus = Focus::Actions;
 		else if (mFocus == Focus::Actions)
 		{
-			for (int i = 2; i >= 0; i--)
+			for (int i = 1; i >= 0; i--)
 				if (iconEnabled(i))
 				{
 					mIcon = iconEnabled(mIcon) ? mIcon : i;
@@ -709,10 +713,10 @@ bool GameView::input(InputConfig* config, Input input)
 			openThumb(mThumb);
 		else if (mFocus == Focus::Icons)
 		{
-			if (mIcon == 2)
+			if (mIcon == 1)
 				toggleFavorite();
 			else
-				openThumb(thumbOfKind(mIcon == 0 ? Kind::Manual : Kind::Video));
+				openManual();
 		}
 		else
 			resume();
@@ -730,7 +734,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (mFocus == Focus::Gallery)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
 	else if (mFocus == Focus::Icons)
-		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 2 ? _("FAVORITE") : (mIcon == 0 ? _("MANUAL") : _("VIDEO"))));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 1 ? _("FAVORITE") : _("MANUAL")));
 	else
 		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : (GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME"))));
 
@@ -857,14 +861,14 @@ void GameView::renderActions(const Transform4x4f& trans)
 	mResumeText->render(trans);
 }
 
-// the shortcuts: manual, video and favorite
+// the shortcuts: manual and favorite
 void GameView::renderIcons(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
 	float line = std::max(2.0f, mSize.y() * 0.004f);
 	bool favorite = mGame != nullptr && mGame->getSourceFileData()->getFavorite();
 
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 2; i++)
 	{
 		Renderer::Rect r = iconRect(i);
 		bool enabled = iconEnabled(i);
@@ -873,7 +877,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		Renderer::setMatrix(trans);
 		drawButton(r, buttonFill(focus, enabled), focus, theme->Text.color, line);
 
-		const char* glyph = i == 0 ? GLYPH_BOOK : (i == 1 ? GLYPH_FILM : (favorite ? GLYPH_STAR : GLYPH_STAR_EMPTY));
+		const char* glyph = i == 0 ? GLYPH_BOOK : (favorite ? GLYPH_STAR : GLYPH_STAR_EMPTY);
 
 		TextComponent text(mWindow);
 		text.setFont(Font::get((int)(r.h * 0.5f), ":/fontawesome-webfont.ttf"));
@@ -884,7 +888,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		text.setSize((float)r.w, (float)r.h);
 
 		// a star that is a favorite is gold
-		unsigned int color = (i == 2 && favorite) ? 0xFFC83CFF : theme->Text.color;
+		unsigned int color = (i == 1 && favorite) ? 0xFFC83CFF : theme->Text.color;
 		text.setColor(withAlpha(color, enabled ? 0xFF : 0x50));
 		text.render(trans);
 	}
@@ -960,7 +964,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 			thumb.image->render(trans);
 		}
 
-		// a video and a manual say what they are over their picture
+		// a video says what it is over its picture
 		if (thumb.kind != Kind::Image)
 		{
 			Renderer::setMatrix(trans);
@@ -969,7 +973,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 
 			TextComponent glyph(mWindow);
 			glyph.setFont(Font::get((int)(badge * 0.55f), ":/fontawesome-webfont.ttf"));
-			glyph.setText(thumb.kind == Kind::Video ? GLYPH_PLAY : GLYPH_BOOK);
+			glyph.setText(GLYPH_PLAY);
 			glyph.setColor(0xFFFFFFFF);
 			glyph.setHorizontalAlignment(ALIGN_CENTER);
 			glyph.setVerticalAlignment(ALIGN_CENTER);
@@ -979,7 +983,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 
 			TextComponent label(mWindow);
 			label.setFont(theme->TextSmall.font);
-			label.setText(thumb.kind == Kind::Video ? _("VIDEO") : _("MANUAL"));
+			label.setText(_("VIDEO"));
 			label.setColor(0xFFFFFFFF);
 			label.setHorizontalAlignment(ALIGN_CENTER);
 			label.setPosition(x, y + boxH - theme->TextSmall.font->getHeight() * 1.2f);
@@ -1096,15 +1100,15 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (!mDragging)
 	{
-		for (int i = 0; i < 3; i++)
+		for (int i = 0; i < 2; i++)
 			if (iconEnabled(i) && inside(iconRect(i), x, y))
 			{
 				mFocus = Focus::Icons;
 				mIcon = i;
-				if (i == 2)
+				if (i == 1)
 					toggleFavorite();
 				else
-					openThumb(thumbOfKind(i == 0 ? Kind::Manual : Kind::Video));
+					openManual();
 
 				mDragging = false;
 				return true;

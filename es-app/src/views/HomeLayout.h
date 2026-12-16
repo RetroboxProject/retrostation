@@ -2,12 +2,13 @@
 #ifndef ES_APP_VIEWS_HOME_LAYOUT_H
 #define ES_APP_VIEWS_HOME_LAYOUT_H
 
+#include <functional>
 #include <string>
 #include <vector>
 
 // The model of the Home tab's dashboard: tiles of 1x1 up to 3x3 cells on a grid with a fixed number
 // of rows that grows to the right (up to MAX_COLUMNS), with gaps where the user wants them, saved in the
-// setting "HomeTiles" of es_settings.cfg. No drawing here.
+// one YAML file per tile in ~/.local/share/retrobox/frontend/home/tiles (see load and save). No drawing here.
 namespace HomeLayout
 {
 	enum class Kind
@@ -28,6 +29,7 @@ namespace HomeLayout
 		std::string system; // shortcuts only
 		std::string path;   // shortcuts only
 		std::string art;    // the picture of the game chosen for the tile (a file of its media); empty: the usual one
+		std::string picture; // or the kind of picture of its media to show: "icon" or "banner" (empty: the usual one)
 		int w, h;
 		int col = -1;       // where it is (its top left cell); -1: wherever there is room
 		int row = -1;
@@ -52,10 +54,28 @@ namespace HomeLayout
 	// What is shown when nothing has been saved yet
 	std::vector<Tile> defaults();
 
-	// The text kept in the setting: `kind|system|path|w|h[|art[|col|row]]` entries joined by ';' (the separators and '%' inside a value are escaped;
+	// The text the layout used to be kept in, in the setting "HomeTiles" (read to move it to the files): `kind|system|path|w|h[|art[|col|row]]` entries joined by ';' (the separators and '%' inside a value are escaped;
 	// `art` is left out when empty, unless the place follows; entries without a place are put wherever there is room)
 	std::string serialize(const std::vector<Tile>& tiles);
 	std::vector<Tile> parse(const std::string& text);
+
+	// Where the files of the tiles are
+	std::string tilesDir();
+
+	// Turns the file name of a shortcut (without folder) into the path the game has; "" when it is not found
+	typedef std::function<std::string(const std::string& platform, const std::string& filename)> Resolver;
+
+	// The tiles in the folder. A file that is not right (not valid YAML of the kind, a field missing or out of
+	// range) is deleted; so is every tile that takes cells another one has, or that is a second one for the
+	// same thing (a widget, or a game or an app), keeping the one that begins first (leftmost, then topmost), or
+	// else the last one by file name. `removed` gets the names of the files deleted.
+	std::vector<Tile> load(const std::string& dir, const Resolver& resolve, std::vector<std::string>* removed = nullptr);
+
+	// Writes the tiles (a file each, the old files of tiles that are no more are deleted); false if it failed
+	bool save(const std::string& dir, const std::vector<Tile>& tiles);
+
+	// What a tile refers to: two tiles with the same identity are for the same thing ("" is none)
+	std::string identity(const Tile& tile);
 
 	// Size limits: a tile is between 1x1 and MAX_SIZE x min(MAX_SIZE, ROWS)
 	void clampSize(Tile& tile);
