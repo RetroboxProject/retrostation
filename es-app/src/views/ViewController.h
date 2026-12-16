@@ -186,6 +186,7 @@ private:
 	std::shared_ptr<HomeView> mHomeView;
 	std::shared_ptr<GuiComponent> mStatsView;   // below Home
 	std::shared_ptr<GuiComponent> mGalleryView; // below Home
+	std::shared_ptr<GuiComponent> mAppsView; // below Home
 	std::shared_ptr<GameView> mGameView;
 	MainTab mTab;
 

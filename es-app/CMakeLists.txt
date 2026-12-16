@@ -165,6 +165,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GameView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatusBar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GalleryView.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/AppsView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatsView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.h
@@ -324,6 +325,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GameView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatusBar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GalleryView.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/AppsView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatsView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.cpp

@@ -19,6 +19,7 @@
 #include "views/SystemView.h"
 #include "views/StatsView.h"
 #include "views/GalleryView.h"
+#include "views/AppsView.h"
 #include "views/UIModeController.h"
 #include "FileFilterIndex.h"
 #include "Log.h"
@@ -141,6 +142,11 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 		if (!mGalleryView)
 			mGalleryView = std::make_shared<GalleryView>(mWindow);
 		return mGalleryView;
+
+	case TAB_APPS:
+		if (!mAppsView)
+			mAppsView = std::make_shared<AppsView>(mWindow);
+		return mAppsView;
 
 	case TAB_GAME:
 		if (!mGameView)
@@ -993,7 +999,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	}
 
 	// (a game launched from Home gives Home back when it is over, even if its Game view was the last place)
-	mLaunchOrigin = mTab == TAB_HOME ? TAB_HOME : TAB_LIBRARY;
+	mLaunchOrigin = (mTab == TAB_HOME || mTab == TAB_APPS) ? TAB_HOME : TAB_LIBRARY;
 
 	stopAnimation(1); // make sure the fade in isn't still playing
 	mWindow->stopNotificationPopups(); // make sure we disable any existing info popup
@@ -1415,10 +1421,11 @@ MainScreen ViewController::getScreen() const
 	case TAB_GAME: return SCREEN_GAME;
 	case TAB_STATS: return SCREEN_STATS;
 	case TAB_GALLERY: return SCREEN_GALLERY;
+	case TAB_APPS: return SCREEN_APPS;
 	default: break;
 	}
 
-	return mHomeView && mHomeView->inApps() ? SCREEN_APPS : SCREEN_HOME;
+	return SCREEN_HOME;
 }
 
 void ViewController::renderStatusBar(const Transform4x4f& trans)
@@ -1427,11 +1434,9 @@ void ViewController::renderStatusBar(const Transform4x4f& trans)
 		mStatusBar->render(trans, true);
 }
 
-// The apps give way to the tiles
+// (what hangs below Home just goes back to it: nothing else to close)
 void ViewController::closeScreen()
 {
-	if (mTab == TAB_HOME && mHomeView && mHomeView->inApps())
-		mHomeView->showDashboard();
 }
 
 void ViewController::update(int deltaTime)
@@ -1905,6 +1910,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	mGameView.reset();
 	mStatsView.reset();
 	mGalleryView.reset();
+	mAppsView.reset();
 
 	// Retrobox: the overlay follows the theme just loaded
 	RetroboxMenuTheme::exportMenuTheme();
@@ -1944,6 +1950,7 @@ void ViewController::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 	mGameView.reset();
 	mStatsView.reset();
 	mGalleryView.reset();
+	mAppsView.reset();
 }
 
 

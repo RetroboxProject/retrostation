@@ -18,9 +18,8 @@ class FileData;
 class GuiSettings;
 
 // The Home view: the dashboard (tiles: widgets and shortcuts to games and apps, and a fixed card
-// that goes to the game that is open) and, one step in, the drawer with every app, as a grid or a
-// list, filtered by category (all, apps, web apps, Linux apps; a row of chips along the top). A dock
-// along the bottom opens the drawer, the library, the Start menu and the power options. It is drawn
+// that goes to the game that is open). A dock along the bottom opens the apps (a section of their own,
+// see AppsView), the library, the Start menu and the power options. It is drawn
 // over the background of the systems' view, with the menu style of the theme, so any theme gets
 // something that fits. The tiles are edited from the menu that holding A opens over one.
 class HomeView : public GuiComponent
@@ -40,39 +39,10 @@ public:
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
 
-	// Whether the apps are in front (the drawer), and back to the tiles
-	bool inApps() const { return !mSections.empty() && !mSections[mSection].dashboard; }
-	void showDashboard() { mDockFocus = false; selectSection(0); }
-
-	// The systems the apps come from
-	static const std::vector<std::string>& appSystems();
-
 	// Adds a 1x1 shortcut to the dashboard (what "pin to Home" does from the game lists)
 	static void pinShortcut(Window* window, FileData* game);
 
 private:
-	enum class Category { All, Apps, Web, Linux };
-
-	struct Item
-	{
-		FileData* game;
-		std::string name;
-		Category category;
-		std::unique_ptr<ImageComponent> icon;
-		std::unique_ptr<TextComponent> label;
-		std::unique_ptr<TextComponent> initial; // stands for the icon when there is none
-	};
-
-	// One entry of the row on the top: the dashboard or a category of the drawer
-	struct Section
-	{
-		bool dashboard;
-		Category category;
-		std::string label;
-		std::unique_ptr<TextComponent> text;
-		float x, w;
-	};
-
 	// What a tile of the dashboard draws
 	struct TileView
 	{
@@ -93,7 +63,6 @@ private:
 	Renderer::Rect dockRect() const;
 	int dockAt(int x, int y) const;
 	void activateDock(int index);
-	void openApps();
 	void refreshRunning();
 	void relayoutDock();
 	void renderDock(const Transform4x4f& trans);
@@ -108,17 +77,13 @@ private:
 	void reload();
 	void reloadTiles();
 	void saveTiles();
-	void buildSections();
 	void relayout();
-	void relayoutDrawer();
 	void relayoutTiles();
 	void refreshClock();
 	void refreshInfo();
 	void relayoutInfo();
 
 	// state
-	bool inDashboard() const { return mSections.empty() || mSections[mSection].dashboard; }
-	void selectSection(int index);
 	void ensureVisible();
 	void clampScroll();
 	void move(int dx, int dy);
@@ -127,12 +92,8 @@ private:
 	Renderer::Rect viewport() const;
 	float chipHeight() const;
 	float cellSize() const;          // dashboard: one cell
-	Vector2f drawerCell() const;
-	int columns() const;
 	float contentExtent() const;     // the scrolled dimension
-	int itemAt(int x, int y) const;  // drawer
 	int tileAt(int x, int y) const;  // dashboard
-	int sectionAt(int x, int y) const;
 
 	// actions
 	void activate(int index);
@@ -176,21 +137,11 @@ private:
 	static FileData* findGame(const std::string& system, const std::string& path);
 
 	// drawing
-	void renderChips(const Transform4x4f& trans, bool dashboard);
-	void renderDrawer(const Transform4x4f& trans);
 	void renderDashboard(const Transform4x4f& trans);
 	void renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h, float scaleX = 1.0f, float scaleY = 1.0f);
 	void renderAnalogClock(const Transform4x4f& trans, float cx, float cy, float radius, unsigned int color);
 
-	std::vector<Section> mSections;
-	int mSection;
-
-	// the drawer
-	std::vector<Item> mAllItems;
-	std::vector<Item*> mItems; // those of the category shown
 	std::unique_ptr<TextComponent> mEmpty;
-	int mSelected;
-	bool mList;
 
 	// the dashboard
 	std::vector<HomeLayout::Tile> mTiles;
@@ -220,7 +171,6 @@ private:
 	struct TileAnim { float col, row, w, h; };
 	std::vector<TileAnim> mTileAnim;
 	void animate(int deltaTime);
-	float mHiddenScroll = 0; // the scroll of the pane (dashboard or drawer) that is not the one in view
 
 	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
 	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];
@@ -229,16 +179,10 @@ private:
 	std::unique_ptr<WallpaperView> mWallpaper;
 	bool mDockFocus;
 	int mDock;
-	int mLastDrawer;
 
 	float mScroll;
 	float mMarqueeMs = 0;
 
-	// the move between the dashboard and the apps, which are below it
-	bool mPaneDashboard = true;
-	bool mPaneAnimating = false;
-	float mPaneProgress = 0; // ms since the move began
-	std::string mPaneStyle;
 	float mClockElapsed;
 	time_t mNow;
 

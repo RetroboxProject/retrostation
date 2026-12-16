@@ -6,6 +6,7 @@
 #include "views/MainTabs.h"
 #include "views/SystemView.h"
 #include "views/GalleryView.h"
+#include "views/AppsView.h"
 #include "views/StatsView.h"
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
@@ -54,34 +55,14 @@ static unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
 static const int HOLD_REPEAT_DELAY = 380;
 static const int HOLD_REPEAT_RATE = 85;
 
-const std::vector<std::string>& HomeView::appSystems()
-{
-	static const std::vector<std::string> systems = { "apps", "webapps", "linuxapps" };
-	return systems;
-}
-
-static std::string categoryLabel(bool dashboard, int category)
-{
-	if (dashboard)
-		return _("TILES");
-
-	switch (category)
-	{
-	case 1: return _("APPS");
-	case 2: return _("WEB APPS");
-	case 3: return _("LINUX APPS");
-	default: return _("ALL");
-	}
-}
-
 HomeView::HomeView(Window* window)
-	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")),
-	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mLastDrawer(1), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
+	: GuiComponent(window),
+	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
 	mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
 {
 	// before setSize(): the layout it triggers needs them
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mEmpty->setText(_("NO APPS"));
+	mEmpty->setText(_("NO TILES: PRESS SELECT TO ADD SOME"));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
 
 	mEditHint = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -148,39 +129,15 @@ float HomeView::cellSize() const
 	return (float)viewport().h / (float)HomeLayout::ROWS;
 }
 
-int HomeView::columns() const
-{
-	if (mList)
-		return 1;
-
-	float wanted = std::max(140.0f, mSize.y() * 0.24f);
-	return std::max(1, (int)(viewport().w / wanted));
-}
-
-Vector2f HomeView::drawerCell() const
-{
-	if (mList)
-		return Vector2f((float)viewport().w, std::max(48.0f, mSize.y() * 0.09f));
-
-	float w = (float)viewport().w / (float)columns();
-	return Vector2f(w, w * 0.95f);
-}
-
-// The size of what scrolls: the height of the drawer, the width of the dashboard
+// The size of what scrolls: the width of the dashboard
 float HomeView::contentExtent() const
 {
-	if (inDashboard())
-		return std::max(HomeLayout::columnCount(mCells), mTileSelected < 0 ? mCursorCol + 1 : 0) * cellSize();
-
-	int cols = columns();
-	int rows = ((int)mItems.size() + cols - 1) / cols;
-	return rows * drawerCell().y();
+	return std::max(HomeLayout::columnCount(mCells), mTileSelected < 0 ? mCursorCol + 1 : 0) * cellSize();
 }
 
 void HomeView::clampScroll()
 {
-	float visible = inDashboard() ? (float)viewport().w : (float)viewport().h;
-	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, contentExtent() - visible));
+	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, contentExtent() - (float)viewport().w));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -276,138 +233,8 @@ void HomeView::saveTiles()
 
 void HomeView::reload()
 {
-	std::string selectedPath = (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
-
-	mItems.clear();
-	mAllItems.clear();
-
-	for (const std::string& name : appSystems())
-	{
-		SystemData* system = SystemData::getSystem(name);
-		if (system == nullptr)
-			continue;
-
-		for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME, true))
-		{
-			Item item;
-			item.game = game;
-			item.name = game->getName();
-
-			// by the system, and the .webapp files of any of them are web apps
-			if (name == "linuxapps")
-				item.category = Category::Linux;
-			else if (name == "webapps" || Utils::String::toLower(Utils::FileSystem::getExtension(game->getPath())) == ".webapp")
-				item.category = Category::Web;
-			else
-				item.category = Category::Apps;
-
-			mAllItems.push_back(std::move(item));
-		}
-	}
-
-	std::sort(mAllItems.begin(), mAllItems.end(), [](const Item& a, const Item& b)
-	{
-		return Utils::String::toLower(a.name) < Utils::String::toLower(b.name);
-	});
-
 	reloadTiles();
-	buildSections();
 	relayout();
-
-	for (int i = 0; i < (int)mItems.size(); i++)
-		if (mItems[i]->game->getPath() == selectedPath)
-			mSelected = i;
-}
-
-// The row on the top: the dashboard, then the categories that have apps ("all" only if there is more than one)
-void HomeView::buildSections()
-{
-	std::string current = (mSection >= 0 && mSection < (int)mSections.size()) ? mSections[mSection].label : "";
-
-	bool present[4] = { false, false, false, false };
-	int categories = 0;
-	for (const Item& item : mAllItems)
-		if (!present[(int)item.category])
-		{
-			present[(int)item.category] = true;
-			categories++;
-		}
-
-	mSections.clear();
-
-	auto add = [this](bool dashboard, Category category)
-	{
-		Section section;
-		section.dashboard = dashboard;
-		section.category = category;
-		section.label = categoryLabel(dashboard, (int)category);
-		section.text = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-		section.x = 0;
-		section.w = 0;
-		mSections.push_back(std::move(section));
-	};
-
-	add(true, Category::All);
-
-	if (categories != 1)
-		add(false, Category::All);
-
-	for (int c = 1; c <= 3; c++)
-		if (present[c])
-			add(false, (Category)c);
-
-	mSection = 0;
-	for (int i = 0; i < (int)mSections.size(); i++)
-		if (mSections[i].label == current)
-			mSection = i;
-
-	// the items of the category shown
-	mItems.clear();
-	if (!mSections[mSection].dashboard)
-		for (Item& item : mAllItems)
-			if (mSections[mSection].category == Category::All || mSections[mSection].category == item.category)
-				mItems.push_back(&item);
-
-	mSelected = std::min(mSelected, std::max(0, (int)mItems.size() - 1));
-}
-
-void HomeView::selectSection(int index)
-{
-	if (index < 0 || index >= (int)mSections.size() || index == mSection)
-		return;
-
-	const bool wasDashboard = mSections[mSection].dashboard;
-	const bool toDashboard = mSections[index].dashboard;
-
-	mSection = index;
-	mDockFocus = false;
-
-	if (!toDashboard)
-		mLastDrawer = index;
-
-	// the dashboard and the drawer have their own scroll; the one that goes out stays as it is while it does
-	// (what it showed does not go empty or back to the top before it is gone)
-	if (wasDashboard != toDashboard)
-	{
-		float own = mShownScroll;
-		mScroll = toDashboard ? mHiddenScroll : 0;
-		mShownScroll = mScroll;
-		mHiddenScroll = own;
-	}
-	else
-		mScroll = mShownScroll = 0;
-
-	if (!toDashboard)
-	{
-		mSelected = 0;
-		mItems.clear();
-		for (Item& item : mAllItems)
-			if (mSections[mSection].category == Category::All || mSections[mSection].category == item.category)
-				mItems.push_back(&item);
-	}
-
-	relayout();
-	updateHelpPrompts();
 }
 
 // Builds the texts, icons and positions for the current size
@@ -415,31 +242,7 @@ void HomeView::relayout()
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	// the row of sections
-	float x = (float)viewport().x;
-	float pad = chipHeight() * 0.45f;
 	float y = mainTopInset();
-	for (Section& section : mSections)
-	{
-		// the dashboard has no chip: the dock takes the way to the drawer
-		if (section.dashboard)
-		{
-			section.x = x;
-			section.w = 0;
-			continue;
-		}
-
-		section.text->setFont(theme->Text.font);
-		section.text->setText(section.label);
-		section.text->setHorizontalAlignment(ALIGN_CENTER);
-		section.text->setVerticalAlignment(ALIGN_CENTER);
-
-		section.x = x;
-		section.w = theme->Text.font->sizeText(section.label).x() + 2 * pad;
-		section.text->setPosition(section.x, y);
-		section.text->setSize(section.w, chipHeight());
-		x += section.w + pad * 0.3f;
-	}
 
 	mEditHint->setFont(theme->TextSmall.font);
 	mEditHint->setHorizontalAlignment(ALIGN_RIGHT);
@@ -462,7 +265,6 @@ void HomeView::relayout()
 	mEmpty->setPosition(0, mSize.y() * 0.45f);
 	mEmpty->setSize(mSize.x(), mSize.y() * 0.1f);
 
-	relayoutDrawer();
 	relayoutTiles();
 	relayoutDock();
 	refreshClock();
@@ -492,26 +294,6 @@ void HomeView::relayoutDock()
 		mDockIcon[i]->setOrigin(0.5f, 0.5f);
 		mDockIcon[i]->setPosition(dock.x + (i + 0.5f) * cell, dock.y + dock.h / 2.0f);
 	}
-}
-
-// An app, not a game: it is in one of the systems of the apps
-static bool isAppFile(FileData* file)
-{
-	for (const std::string& name : HomeView::appSystems())
-		if (file->getSystemName() == name)
-			return true;
-
-	return false;
-}
-
-static std::string iconOf(FileData* game)
-{
-	std::string image = game->getThumbnailPath();
-	if (image.empty())
-		image = game->getImagePath();
-	if (image.empty())
-		image = game->getMarqueePath();
-	return image;
 }
 
 // What a game offers as the picture of a tile: each image of its media that exists, and those downloaded for tiles
@@ -573,67 +355,9 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 	}
 
 	if (app)
-		return iconOf(game);
+		return AppsView::iconOf(game);
 
-	return !game->getImagePath().empty() ? game->getImagePath() : iconOf(game);
-}
-
-void HomeView::relayoutDrawer()
-{
-	auto theme = ThemeData::getMenuTheme();
-	Vector2f cell = drawerCell();
-
-	for (Item& item : mAllItems)
-	{
-		item.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-		item.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-		item.initial.reset();
-
-		std::string image = iconOf(item.game);
-		float pad = cell.y() * 0.08f;
-		float side;
-
-		if (mList)
-		{
-			side = cell.y() - 2 * pad;
-			item.icon->setPosition(pad + side / 2, cell.y() / 2);
-
-			item.label->setHorizontalAlignment(ALIGN_LEFT);
-			item.label->setVerticalAlignment(ALIGN_CENTER);
-			item.label->setPosition(pad * 3 + side, 0);
-			item.label->setSize(cell.x() - side - pad * 4, cell.y());
-		}
-		else
-		{
-			float labelH = cell.y() * 0.2f;
-			side = std::min(cell.x(), cell.y() - labelH) - 2 * pad;
-			item.icon->setPosition(cell.x() / 2, pad + side / 2);
-
-			item.label->setHorizontalAlignment(ALIGN_CENTER);
-			item.label->setVerticalAlignment(ALIGN_CENTER);
-			item.label->setPosition(pad, cell.y() - labelH);
-			item.label->setSize(cell.x() - 2 * pad, labelH);
-		}
-
-		if (!image.empty())
-			item.icon->setImage(image);
-		item.icon->setMaxSize(side, side);
-		item.icon->setOrigin(0.5f, 0.5f);
-
-		item.label->setFont(theme->TextSmall.font);
-		item.label->setText(item.name);
-
-		if (image.empty())
-		{
-			item.initial = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-			item.initial->setFont(Font::get((int)(side * 0.5f), theme->Title.font->getPath()));
-			item.initial->setText(item.name.empty() ? "?" : item.name.substr(0, 1));
-			item.initial->setHorizontalAlignment(ALIGN_CENTER);
-			item.initial->setVerticalAlignment(ALIGN_CENTER);
-			item.initial->setPosition(mList ? pad : (cell.x() - side) / 2, pad);
-			item.initial->setSize(side, side);
-		}
-	}
+	return !game->getImagePath().empty() ? game->getImagePath() : AppsView::iconOf(game);
 }
 
 // The game played last (not an app): the one the continue tile goes on with
@@ -784,7 +508,7 @@ void HomeView::relayoutTiles()
 			view.game = findGame(tile.system, tile.path);
 			view.name = view.game ? view.game->getName() : Utils::FileSystem::getStem(tile.path);
 
-			bool app = view.game != nullptr && isAppFile(view.game);
+			bool app = view.game != nullptr && AppsView::isApp(view.game);
 			std::string head = app || view.game == nullptr || view.game->getSystem() == nullptr ? _("APP") : Utils::String::toUpper(view.game->getSystem()->getFullName());
 			// what a shortcut is goes at the foot of the screen (see refreshInfo), not over the tile
 			cover(head, app, false);
@@ -796,7 +520,7 @@ void HomeView::relayoutTiles()
 			// an app, a game or nothing
 			bool active = GameSession::isActive();
 			FileData* running = active ? GameSession::runningGame() : nullptr;
-			bool app = running != nullptr && isAppFile(running);
+			bool app = running != nullptr && AppsView::isApp(running);
 
 			view.game = running;
 			view.name = active ? GameSession::runningGameName() : _("NOTHING RUNNING");
@@ -892,7 +616,7 @@ void HomeView::relayoutInfo()
 void HomeView::refreshInfo()
 {
 	FileData* game = nullptr;
-	if (inDashboard() && !mDockFocus && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTileSelected < (int)mTileViews.size() &&
+	if (!mDockFocus && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTileSelected < (int)mTileViews.size() &&
 		(mTiles[mTileSelected].kind == HomeLayout::Kind::Shortcut || mTiles[mTileSelected].kind == HomeLayout::Kind::Continue))
 		game = mTileViews[mTileSelected].game;
 
@@ -909,7 +633,7 @@ void HomeView::refreshInfo()
 	}
 
 	std::string detail;
-	if (isAppFile(game))
+	if (AppsView::isApp(game))
 		detail = _("APP");
 	else
 	{
@@ -948,7 +672,7 @@ Renderer::Rect HomeView::scrollbarRect() const
 
 bool HomeView::scrollbarAt(int x, int y) const
 {
-	if (!inDashboard() || contentExtent() <= (float)viewport().w)
+	if (contentExtent() <= (float)viewport().w)
 		return false;
 
 	// (generous: it is touched with a finger)
@@ -970,9 +694,6 @@ void HomeView::scrollbarTo(int x)
 
 void HomeView::renderScrollbar(const Transform4x4f& trans)
 {
-	if (!inDashboard() && !mPaneAnimating)
-		return;
-
 	float visible = (float)viewport().w, extent = contentExtent();
 	if (extent <= visible)
 		return;
@@ -1042,11 +763,11 @@ void HomeView::applyTitle()
 	mTitle->setText(name.empty() ? _("HOME") : name);
 }
 
-// A cheap summary of where the apps come from, to tell whether they have to be loaded again
+// What the tiles depend on: Home loads them again only when the apps or the systems change
 size_t HomeView::sourceStamp() const
 {
 	size_t stamp = SystemData::sSystemVector.size();
-	for (const std::string& name : appSystems())
+	for (const std::string& name : AppsView::appSystems())
 	{
 		SystemData* system = SystemData::getSystem(name);
 		if (system != nullptr && system->getRootFolder() != nullptr)
@@ -1085,13 +806,6 @@ void HomeView::onShow()
 		}
 }
 
-// The drawer, from the dock or from anywhere
-void HomeView::openApps()
-{
-	mDockFocus = false;
-	selectSection(std::min(std::max(mLastDrawer, 1), std::max(1, (int)mSections.size() - 1)));
-}
-
 void HomeView::activateDock(int index)
 {
 	Window* window = mWindow;
@@ -1099,7 +813,7 @@ void HomeView::activateDock(int index)
 	switch (index)
 	{
 	case DOCK_APPS:
-		openApps();
+		ViewController::get()->goToTab(TAB_APPS);
 		break;
 
 	case DOCK_LIBRARY:
@@ -1139,33 +853,17 @@ void HomeView::onSizeChanged()
 
 void HomeView::ensureVisible()
 {
-	if (inDashboard())
-	{
-		if (mTileSelected >= (int)mCells.size())
-			return;
+	if (mTileSelected >= (int)mCells.size())
+		return;
 
-		float cell = cellSize();
-		float left = mTileSelected < 0 ? mCursorCol * cell : mCells[mTileSelected].col * cell;
-		float right = mTileSelected < 0 ? left + cell : left + mCells[mTileSelected].w * cell;
+	float cell = cellSize();
+	float left = mTileSelected < 0 ? mCursorCol * cell : mCells[mTileSelected].col * cell;
+	float right = mTileSelected < 0 ? left + cell : left + mCells[mTileSelected].w * cell;
 
-		if (left < mScroll)
-			mScroll = left;
-		else if (right > mScroll + viewport().w)
-			mScroll = right - viewport().w;
-	}
-	else
-	{
-		if (mItems.empty())
-			return;
-
-		float cellH = drawerCell().y();
-		float top = (mSelected / columns()) * cellH;
-
-		if (top < mScroll)
-			mScroll = top;
-		else if (top + cellH > mScroll + viewport().h)
-			mScroll = top + cellH - viewport().h;
-	}
+	if (left < mScroll)
+		mScroll = left;
+	else if (right > mScroll + viewport().w)
+		mScroll = right - viewport().w;
 
 	clampScroll();
 }
@@ -1182,79 +880,39 @@ void HomeView::move(int dx, int dy)
 		return;
 	}
 
-	bool dockAllowed = !(inDashboard() && mTileMode != TileMode::None);
+	bool dockAllowed = mTileMode == TileMode::None;
 
-	if (inDashboard())
+	// the box the cursor is in: its cell, or the tile that has it; a step goes out of the box
+	HomeLayout::Cell box = { mCursorCol, mCursorRow, 1, 1 };
+	if (mTileSelected >= 0 && mTileSelected < (int)mCells.size())
 	{
-		// the box the cursor is in: its cell, or the tile that has it; a step goes out of the box
-		HomeLayout::Cell box = { mCursorCol, mCursorRow, 1, 1 };
-		if (mTileSelected >= 0 && mTileSelected < (int)mCells.size())
+		box = mCells[mTileSelected];
+
+		// the tile was chosen some other way (a touch, a new tile): the cursor goes to its first cell
+		if (mCursorCol < box.col || mCursorCol >= box.col + box.w || mCursorRow < box.row || mCursorRow >= box.row + box.h)
 		{
-			box = mCells[mTileSelected];
-
-			// the tile was chosen some other way (a touch, a new tile): the cursor goes to its first cell
-			if (mCursorCol < box.col || mCursorCol >= box.col + box.w || mCursorRow < box.row || mCursorRow >= box.row + box.h)
-			{
-				mCursorCol = box.col;
-				mCursorRow = box.row;
-			}
+			mCursorCol = box.col;
+			mCursorRow = box.row;
 		}
-
-		int nextCol = dx < 0 ? box.col - 1 : dx > 0 ? box.col + box.w : mCursorCol;
-		int nextRow = dy < 0 ? box.row - 1 : dy > 0 ? box.row + box.h : mCursorRow;
-
-		if (nextRow >= HomeLayout::ROWS)
-		{
-			if (dockAllowed)
-				mDockFocus = true;
-			return;
-		}
-
-		if (nextCol < 0 || nextRow < 0 || nextCol > lastCursorColumn())
-			return;
-
-		mCursorCol = nextCol;
-		mCursorRow = nextRow;
-		mTileSelected = tileAtCell(nextCol, nextRow);
-		ensureVisible();
-		return;
 	}
 
-	if (mItems.empty())
+	int nextCol = dx < 0 ? box.col - 1 : dx > 0 ? box.col + box.w : mCursorCol;
+	int nextRow = dy < 0 ? box.row - 1 : dy > 0 ? box.row + box.h : mCursorRow;
+
+	if (nextRow >= HomeLayout::ROWS)
 	{
-		if (dy > 0)
+		if (dockAllowed)
 			mDockFocus = true;
 		return;
 	}
 
-	int cols = columns();
-	int count = (int)mItems.size();
-	int target = mSelected;
+	if (nextCol < 0 || nextRow < 0 || nextCol > lastCursorColumn())
+		return;
 
-	if (dx != 0)
-		target = std::min(std::max(mSelected + dx, 0), count - 1);
-	else if (dy != 0)
-	{
-		target = mSelected + dy * cols;
-		if (target < 0 || target >= count)
-		{
-			// the last row can be shorter: going down from above it lands on the last item
-			if (dy > 0 && mSelected / cols < (count - 1) / cols)
-				target = count - 1;
-			else
-			{
-				target = mSelected;
-				if (dy > 0)
-					mDockFocus = true;
-			}
-		}
-	}
-
-	if (target != mSelected)
-	{
-		mSelected = target;
-		ensureVisible();
-	}
+	mCursorCol = nextCol;
+	mCursorRow = nextRow;
+	mTileSelected = tileAtCell(nextCol, nextRow);
+	ensureVisible();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1270,41 +928,33 @@ void HomeView::launchGame(FileData* game)
 
 void HomeView::activate(int index)
 {
-	if (inDashboard())
+	if (index < 0)
 	{
-		if (index < 0)
-		{
-			// an empty cell: what can be put in it
-			openFreeCellMenu();
-			return;
-		}
-
-		if (index >= (int)mTiles.size())
-			return;
-
-		if (mTiles[index].kind == HomeLayout::Kind::Shortcut || mTiles[index].kind == HomeLayout::Kind::Continue)
-		{
-			FileData* game = mTileViews[index].game;
-			if (game != nullptr && !isAppFile(game) && Settings::getInstance()->getBool("GameInfoOnPress"))
-				openGameInfo(game);
-			else
-				launchGame(game);
-		}
-		else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
-		{
-			// a game: its view; an app: back to the app
-			FileData* running = GameSession::runningGame();
-			if (running != nullptr && isAppFile(running))
-				GameSession::resume();
-			else
-				ViewController::get()->goToTab(TAB_GAME);
-		}
-
+		// an empty cell: what can be put in it
+		openFreeCellMenu();
 		return;
 	}
 
-	if (index >= 0 && index < (int)mItems.size())
-		launchGame(mItems[index]->game);
+	if (index >= (int)mTiles.size())
+		return;
+
+	if (mTiles[index].kind == HomeLayout::Kind::Shortcut || mTiles[index].kind == HomeLayout::Kind::Continue)
+	{
+		FileData* game = mTileViews[index].game;
+		if (game != nullptr && !AppsView::isApp(game) && Settings::getInstance()->getBool("GameInfoOnPress"))
+			openGameInfo(game);
+		else
+			launchGame(game);
+	}
+	else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
+	{
+		// a game: its view; an app: back to the app
+		FileData* running = GameSession::runningGame();
+		if (running != nullptr && AppsView::isApp(running))
+			GameSession::resume();
+		else
+			ViewController::get()->goToTab(TAB_GAME);
+	}
 }
 
 // What a game is: its info, with a button to play it
@@ -1393,9 +1043,9 @@ void HomeView::stepDirection(int dx, int dy)
 {
 	using HomeLayout::Direction;
 
-	if (inDashboard() && mTileMode == TileMode::Move)
+	if (mTileMode == TileMode::Move)
 		moveSelectedTile(dx < 0 ? Direction::Left : dx > 0 ? Direction::Right : dy < 0 ? Direction::Up : Direction::Down);
-	else if (inDashboard() && mTileMode == TileMode::Resize)
+	else if (mTileMode == TileMode::Resize)
 		resizeSelectedTile(dx, dy);
 	else
 		move(dx, dy);
@@ -1562,7 +1212,7 @@ void HomeView::openArtworkPicker()
 		return;
 
 	const HomeLayout::Tile tile = mTiles[mTileSelected];
-	const bool app = isAppFile(game);
+	const bool app = AppsView::isApp(game);
 
 	std::vector<GuiTileArtPicker::Entry> entries;
 	HomeLayout::Tile usual = tile;
@@ -1641,82 +1291,28 @@ void HomeView::openMenu()
 {
 	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
 
-	if (inDashboard())
+	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
+	// the submenus open over this one: B in them comes back here (what they add closes this one too)
+	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
+	s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); });
+
+	s->addEntry(_("RESET TILES"), false, [this, s]
 	{
-		// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
-		// the submenus open over this one: B in them comes back here (what they add closes this one too)
-		s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
-		s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); });
+		HomeView* self = this;
+		std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
+		HomeLayout::ensureNowPlaying(fresh);
+		HomeLayout::save(HomeLayout::tilesDir(), fresh);
+		s->close();
+		self->mTileSelected = 0;
+		self->mCursorCol = 0;
+		self->mCursorRow = 0;
+		self->mScroll = 0;
+		self->reloadTiles();
+		self->relayoutTiles();
+		self->refreshClock();
+	});
 
-		s->addEntry(_("RESET TILES"), false, [this, s]
-		{
-			HomeView* self = this;
-			std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
-			HomeLayout::ensureNowPlaying(fresh);
-			HomeLayout::save(HomeLayout::tilesDir(), fresh);
-			s->close();
-			self->mTileSelected = 0;
-			self->mCursorCol = 0;
-			self->mCursorRow = 0;
-			self->mScroll = 0;
-			self->reloadTiles();
-			self->relayoutTiles();
-			self->refreshClock();
-		});
-	}
-	else
-	{
-		if (!mItems.empty())
-			s->addEntry(_("PIN TO HOME"), false, [this, s]
-			{
-				HomeView* self = this;
-				Window* window = mWindow;
-				s->close();
-				if (self->mSelected >= 0 && self->mSelected < (int)self->mItems.size())
-					pinShortcut(window, self->mItems[self->mSelected]->game);
-			});
 
-		// the options of the highlighted app and of what runs it, as those of a game and its system
-		if (!mItems.empty() && mSelected >= 0 && mSelected < (int)mItems.size() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
-		{
-			FileData* app = mItems[mSelected]->game->getSourceFileData();
-			SystemData* runner = app->getSystem();
-			if (runner->hasFeatures() || runner->hasEmulatorSelection())
-			{
-				s->addGroup(_("OPTIONS"));
-				s->addEntry(_("APP OPTIONS"), true, [this, app] { GuiMenu::popGameConfigurationGui(mWindow, app); });
-				s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });
-			}
-		}
-
-		// the categories of the drawer
-		if (mSections.size() > 2)
-		{
-			auto category = std::make_shared<OptionListComponent<int>>(mWindow, _("CATEGORY"), false);
-			for (int i = 1; i < (int)mSections.size(); i++)
-				category->add(mSections[i].label, i, i == mSection);
-
-			s->addWithLabel(_("CATEGORY"), category);
-			s->addSaveFunc([this, category]
-			{
-				if (category->getSelected() != mSection)
-					selectSection(category->getSelected());
-			});
-		}
-
-		s->addEntry(mList ? _("SHOW AS GRID") : _("SHOW AS LIST"), false, [this, s]
-		{
-			HomeView* self = this;
-			s->close();
-			self->mList = !self->mList;
-			Settings::getInstance()->setBool("HomeAppsList", self->mList);
-			Settings::getInstance()->saveFile();
-			self->mScroll = self->mShownScroll = 0;
-			self->relayout();
-		});
-	}
-
-	// the wallpaper is the same in the dashboard and in the apps
 	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); });
 
 	// what Home is called at the top of the dashboard
@@ -1862,10 +1458,10 @@ void HomeView::openShortcutPicker(GuiSettings* parent)
 {
 	auto s = new GuiSettings(mWindow, _("ADD APP SHORTCUT"));
 
-	for (Item& item : mAllItems)
+	const std::vector<FileData*> apps = AppsView::apps();
+	for (FileData* game : apps)
 	{
-		FileData* game = item.game;
-		s->addEntry(item.name, false, [this, s, parent, game]
+		s->addEntry(game->getName(), false, [this, s, parent, game]
 		{
 			HomeView* self = this;
 			HomeLayout::Tile tile;
@@ -1879,7 +1475,7 @@ void HomeView::openShortcutPicker(GuiSettings* parent)
 		});
 	}
 
-	if (mAllItems.empty())
+	if (apps.empty())
 		s->addEntry(_("NO APPS"), false, [s] { s->close(); });
 
 	mWindow->pushGui(s);
@@ -1911,7 +1507,7 @@ void HomeView::openTileMenu()
 
 	auto menu = new GuiSideMenu(mWindow, game != nullptr ? Utils::String::toUpper(game->getName()) : _("TILE"));
 
-	if (game != nullptr && (kind == HomeLayout::Kind::Shortcut || kind == HomeLayout::Kind::Continue) && !isAppFile(game) && ViewController::get()->tabsEnabled())
+	if (game != nullptr && (kind == HomeLayout::Kind::Shortcut || kind == HomeLayout::Kind::Continue) && !AppsView::isApp(game) && ViewController::get()->tabsEnabled())
 		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
 
 	menu->addEntry(_("MOVE"), [this] { startTileMode(TileMode::Move); });
@@ -1937,7 +1533,7 @@ bool HomeView::input(InputConfig* config, Input input)
 		if (mDockFocus)
 			activateDock(mDock);
 		else
-			activate(inDashboard() ? mTileSelected : mSelected);
+			activate(mTileSelected);
 		return true;
 	}
 
@@ -1996,16 +1592,6 @@ bool HomeView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	// the categories and the look of the drawer are in the options (Select), as in the game lists
-	if (!inDashboard())
-	{
-		if (config->isMappedTo(BUTTON_BACK, input))
-		{
-			selectSection(0);
-			return true;
-		}
-	}
-
 	return false;
 }
 
@@ -2014,7 +1600,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 
-	if (inDashboard() && mTileMode != TileMode::None)
+	if (mTileMode != TileMode::None)
 	{
 		prompts.clear();
 		prompts.push_back(HelpPrompt("up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : _("RESIZE")));
@@ -2029,14 +1615,10 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	}
 	else
 	{
-		const bool freeCell = inDashboard() && !mDockFocus && mTileSelected < 0;
-		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (Settings::getInstance()->getBool("GameInfoOnPress") && inDashboard() ? _("INFO") : _("LAUNCH"))));
-		if (inDashboard() && !mDockFocus && !freeCell)
+		const bool freeCell = !mDockFocus && mTileSelected < 0;
+		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (Settings::getInstance()->getBool("GameInfoOnPress") ? _("INFO") : _("LAUNCH"))));
+		if (!mDockFocus && !freeCell)
 			prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS (HOLD)")));
-		if (!inDashboard())
-		{
-			prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-		}
 	}
 
 	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
@@ -2100,14 +1682,14 @@ void HomeView::update(int deltaTime)
 	}
 
 	// holding A over a tile opens its menu
-	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && inDashboard() && !mDockFocus)
+	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && !mDockFocus)
 	{
 		openTileMenu();
 		return;
 	}
 
 	// the same with a finger that stays on a tile
-	if (mPressed && !mDragging && !mBarDrag && inDashboard() && mTileMode == TileMode::None)
+	if (mPressed && !mDragging && !mBarDrag && mTileMode == TileMode::None)
 	{
 		mHoldMs += deltaTime;
 		if (mHoldMs >= 500)
@@ -2130,23 +1712,6 @@ void HomeView::update(int deltaTime)
 	mWallpaper->update(deltaTime);
 	mMarqueeMs += deltaTime;
 
-	// the dashboard and the apps are two panes, one below the other
-	if (inDashboard() != mPaneDashboard)
-	{
-		mPaneDashboard = inDashboard();
-		mPaneStyle = sectionTransitionStyle();
-		mPaneAnimating = mPaneStyle != "instant";
-		mPaneProgress = 0;
-	}
-
-	if (mPaneAnimating)
-	{
-		mPaneProgress += deltaTime;
-		float total = mPaneStyle == "slide" ? SECTION_SLIDE_TIME : SECTION_FADE_OUT + SECTION_FADE_WAIT + SECTION_FADE_IN;
-		if (mPaneProgress >= total)
-			mPaneAnimating = false;
-	}
-
 	mClockElapsed += deltaTime;
 	if (mClockElapsed >= 1000)
 	{
@@ -2159,93 +1724,6 @@ void HomeView::update(int deltaTime)
 
 // ---------------------------------------------------------------------------------------------
 // drawing
-
-void HomeView::renderChips(const Transform4x4f& trans, bool dashboard)
-{
-	Renderer::setMatrix(trans);
-
-	float y = mainTopInset();
-	for (int i = 0; i < (int)mSections.size(); i++)
-	{
-		Section& section = mSections[i];
-		bool selected = i == mSection;
-
-		if (section.dashboard || dashboard)
-			continue;
-
-		// rendering a text leaves the matrix of the text behind
-		Renderer::setMatrix(trans);
-		drawPanel(section.x, y, section.w, chipHeight(), selected ? menuSelectionColor() : faint(0x14), chipHeight() * 0.3f);
-		section.text->setColor(selected ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
-		section.text->render(trans);
-	}
-
-	if (dashboard)
-	{
-		mTitle->setColor(ThemeData::getMenuTheme()->Text.color);
-		mTitle->render(trans);
-	}
-
-	if (mTileMode != TileMode::None && dashboard)
-	{
-		mEditHint->setColor(ThemeData::getMenuTheme()->Text.color);
-		mEditHint->render(trans);
-	}
-}
-
-void HomeView::renderDrawer(const Transform4x4f& trans)
-{
-	auto theme = ThemeData::getMenuTheme();
-
-	if (mItems.empty())
-	{
-		mEmpty->render(trans);
-		return;
-	}
-
-	Renderer::Rect view = viewport();
-	Vector2f cell = drawerCell();
-	int cols = columns();
-	const float scroll = inDashboard() ? mHiddenScroll : mShownScroll; // (it is the one going out)
-
-	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
-
-	for (int i = 0; i < (int)mItems.size(); i++)
-	{
-		float x = view.x + (float)((i % cols)) * cell.x();
-		float y = view.y + (float)(i / cols) * cell.y() - scroll;
-
-		if (y + cell.y() < view.y || y > view.y + view.h)
-			continue;
-
-		Item& item = *mItems[i];
-
-		Transform4x4f cellTrans = trans;
-		cellTrans.translate(Vector3f(x, y, 0));
-		Renderer::setMatrix(cellTrans);
-
-		bool selected = i == mSelected && !mDockFocus;
-		float inset = cell.y() * 0.04f;
-
-		Renderer::drawRect(inset, inset, cell.x() - 2 * inset, cell.y() - 2 * inset, selected ? menuSelectionColor() : faint(0x10));
-
-		item.label->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
-
-		if (item.initial)
-		{
-			// a plain square with the initial, where an icon would be
-			Renderer::drawRect(item.initial->getPosition().x(), item.initial->getPosition().y(), item.initial->getSize().x(), item.initial->getSize().y(), faint(0x18));
-			item.initial->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
-			item.initial->render(cellTrans);
-		}
-		else
-			item.icon->render(cellTrans);
-
-		item.label->render(cellTrans);
-	}
-
-	Renderer::popClipRect();
-}
 
 void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy, float radius, unsigned int color)
 {
@@ -2470,7 +1948,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 {
 	Renderer::Rect view = viewport();
 	float cell = cellSize();
-	const float scroll = inDashboard() ? mShownScroll : mHiddenScroll; // (the other is the one going out)
+	const float scroll = mShownScroll;
 
 	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
@@ -2492,7 +1970,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 	}
 
 	// the cursor on an empty cell: the same outline as on a tile, over a faint cell
-	if (inDashboard() && mTileSelected < 0 && !mDockFocus && mTileMode == TileMode::None)
+	if (mTileSelected < 0 && !mDockFocus && mTileMode == TileMode::None)
 	{
 		auto theme = ThemeData::getMenuTheme();
 		float inset = cell * 0.03f;
@@ -2526,59 +2004,10 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	Renderer::setMatrix(trans);
 	drawEdgeFades(mSize.x(), mSize.y());
 
-	auto pane = [&](bool dashboard, const Transform4x4f& t)
-	{
-		renderChips(t, dashboard);
-
-		if (dashboard)
-			renderDashboard(t);
-		else
-		{
-			mEmpty->setText(_("NO APPS"));
-			renderDrawer(t);
-		}
-	};
-
-	if (!mPaneAnimating)
-		pane(inDashboard(), trans);
-	else
-	{
-		// the apps are below the dashboard: going to them, the dashboard goes up and they come from
-		// below; coming back, the other way round
-		float t = std::min(1.0f, mPaneProgress / SECTION_SLIDE_TIME);
-		float p = t * t * (3.0f - 2.0f * t);
-		bool toApps = !inDashboard();
-
-		if (mPaneStyle == "slide")
-		{
-			float H = mSize.y();
-			float dir = toApps ? 1.0f : -1.0f;
-
-			Transform4x4f out = trans;
-			out.translate(Vector3f(0, -dir * p * H, 0));
-			Transform4x4f in = trans;
-			in.translate(Vector3f(0, dir * (1.0f - p) * H, 0));
-
-			pane(toApps, out); // the one that goes out: the dashboard if going to the apps
-			pane(!toApps, in);
-		}
-		else
-		{
-			// as the game lists fade: the one that goes out to dark, a wait, the one that comes in
-			pane(mPaneProgress < SECTION_FADE_OUT ? toApps : !toApps, trans);
-		}
-	}
-
+	renderDashboard(trans);
 	renderScrollbar(trans);
 	renderDock(trans);
 	renderInfo(trans);
-
-	if (mPaneAnimating && mPaneStyle != "slide")
-	{
-		unsigned int dark = 0x00000000 | (unsigned char)(sectionFadeOpacity(mPaneProgress) * 255);
-		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), dark, dark);
-	}
 }
 
 // The color of each circle of the dock, from the same sets as the widgets (deep blue, aqua green, pink, GameCube purple; the settings in orange and the power in red)
@@ -2600,7 +2029,6 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		bool selected = mDockFocus && i == mDock;
-		bool current = i == DOCK_APPS && !inDashboard();
 
 		// the one under the cursor rises a little
 		float d = selected ? diameter * 1.1f : diameter;
@@ -2612,11 +2040,9 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		drawShadow(bx, by, d, d, d / 2, d * 0.5f, selected ? 0.26f : 0.17f);
 		drawPanel(bx, by, d, d, dockIconColor(i), d / 2);
 
-		// the outline every cursor has; a fainter one on the section that is open
+		// the outline every cursor has
 		if (selected)
 			drawOutline(bx, by, d, d, 0xFFFFFFFF, uiLine(), d / 2);
-		else if (current)
-			drawOutline(bx, by, d, d, 0xFFFFFF99, uiLine(), d / 2);
 
 		mDockIcon[i]->setPosition(cx, cy);
 		mDockIcon[i]->setColorShift(0xFFFFFFFF);
@@ -2626,37 +2052,6 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 // ---------------------------------------------------------------------------------------------
 // touch and mouse
-
-int HomeView::sectionAt(int x, int y) const
-{
-	if (inDashboard())
-		return -1;
-
-	float top = mainTopInset();
-	if (y < top || y >= top + chipHeight())
-		return -1;
-
-	for (int i = 0; i < (int)mSections.size(); i++)
-		if (x >= mSections[i].x && x < mSections[i].x + mSections[i].w)
-			return i;
-
-	return -1;
-}
-
-int HomeView::itemAt(int x, int y) const
-{
-	Renderer::Rect view = viewport();
-	if (x < view.x || x >= view.x + view.w || y < view.y || y >= view.y + view.h)
-		return -1;
-
-	Vector2f cell = drawerCell();
-	int cols = columns();
-	int col = (int)((x - view.x) / cell.x());
-	int row = (int)((y - view.y + mScroll) / cell.y());
-	int index = row * cols + col;
-
-	return (col < cols && index >= 0 && index < (int)mItems.size()) ? index : -1;
-}
 
 // Puts the cursor on the empty cell at a point of the screen, if there is one in reach of the cursor
 bool HomeView::freeCellAt(int x, int y)
@@ -2729,18 +2124,13 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		endTileMode(true);
 	else if (!mDragging)
 	{
-		int section = sectionAt(x, y);
 		int dock = dockAt(x, y);
 		if (dock >= 0)
 		{
 			mDock = dock;
 			activateDock(dock);
 		}
-		else if (section >= 0)
-		{
-			selectSection(section);
-		}
-		else if (inDashboard())
+		else
 		{
 			int tile = tileAt(x, y);
 			if (tile >= 0)
@@ -2753,15 +2143,6 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			{
 				mDockFocus = false;
 				activate(-1);
-			}
-		}
-		else
-		{
-			int index = itemAt(x, y);
-			if (index >= 0)
-			{
-				mSelected = index;
-				activate(index);
 			}
 		}
 	}
@@ -2781,8 +2162,8 @@ void HomeView::onMouseMove(int x, int y)
 		return;
 	}
 
-	// the dashboard scrolls sideways, the drawer up and down; a press that travels is a scroll, not a tap
-	float travelled = inDashboard() ? (float)(x - mPressX) : (float)(y - mPressY);
+	// the dashboard scrolls sideways; a press that travels is a scroll, not a tap
+	const float travelled = (float)(x - mPressX);
 
 	if (!mDragging && std::fabs(travelled) > std::max(8.0f, mSize.y() * 0.015f))
 		mDragging = true;
@@ -2797,7 +2178,7 @@ void HomeView::onMouseMove(int x, int y)
 
 bool HomeView::onMouseWheel(int delta)
 {
-	mScroll -= delta * (inDashboard() ? cellSize() : drawerCell().y()) * 0.5f;
+	mScroll -= delta * cellSize() * 0.5f;
 	clampScroll();
 	return true;
 }

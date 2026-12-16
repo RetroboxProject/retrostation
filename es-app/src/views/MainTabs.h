@@ -12,11 +12,12 @@
 // The sections the main screen is made of (see ViewController)
 enum MainTab
 {
-	TAB_HOME = 0,    // tiles, widgets and the apps
+	TAB_HOME = 0,    // tiles and widgets
 	TAB_LIBRARY = 1, // the systems and the game lists
 	TAB_GAME = 2,    // the game that is open (only while there is one)
 	TAB_STATS = 3,   // the statistics of what is played: below Home
 	TAB_GALLERY = 4, // the gallery of screenshots: below Home
+	TAB_APPS = 5,    // the apps: below Home
 	MAIN_TAB_COUNT
 };
 
@@ -34,7 +35,7 @@ enum MainScreen
 };
 
 // The sections that hang below Home: they come up from under it (a fade is the same for all of them)
-inline bool belowHome(MainTab tab) { return tab == TAB_STATS || tab == TAB_GALLERY; }
+inline bool belowHome(MainTab tab) { return tab == TAB_STATS || tab == TAB_GALLERY || tab == TAB_APPS; }
 
 // What marks the selected entry, taken from the theme's menu style the way the menus do, and made
 // readable: a theme's selector can be transparent or close to its selected text color

@@ -40,6 +40,7 @@
 #include "SystemConf.h"
 #include "ApiSystem.h"
 #include "views/HomeView.h"
+#include "views/AppsView.h"
 #include "InputManager.h"
 #include "AudioManager.h"
 #include "FavoriteMusicManager.h"
@@ -5476,7 +5477,7 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 	std::string currentCore = fileData != nullptr ? fileData->getCore(false) : systemData->getCore(false);
 
 	// what runs an app is not an emulator
-	const auto& appSystems = HomeView::appSystems();
+	const auto& appSystems = AppsView::appSystems();
 	const bool forApps = std::find(appSystems.begin(), appSystems.end(), systemData->getName()) != appSystems.end();
 	const std::string runnerLabel = forApps ? _("Runner") : _("Emulator");
 

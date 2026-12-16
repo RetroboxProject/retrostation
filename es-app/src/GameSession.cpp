@@ -2,6 +2,7 @@
 
 #include "views/ViewController.h"
 #include "views/HomeView.h"
+#include "views/AppsView.h"
 #include "ApiSystem.h"
 #include "InputManager.h"
 #include "Log.h"
@@ -781,7 +782,7 @@ bool GameSession::runningIsApp()
 	if (!sCurrent)
 		return false;
 
-	for (const std::string& name : HomeView::appSystems())
+	for (const std::string& name : AppsView::appSystems())
 		if (sCurrent->data.systemName == name)
 			return true;
 
