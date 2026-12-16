@@ -90,8 +90,6 @@ HomeView::HomeView(Window* window)
 
 	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 	mDockRing->setIsLinear(true);
-	mDockGlow = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-	mDockGlow->setIsLinear(true);
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
@@ -356,17 +354,6 @@ void HomeView::relayoutDock()
 			"<circle cx=\"1000\" cy=\"1000\" r=\"1000\" fill=\"url(#g)\"/></svg>"));
 		mDockShadow[i]->setResize((float)(2 * (int)std::round(d)), (float)(2 * (int)std::round(d)));
 		mDockShadow[i]->setOrigin(0.5f, 0.5f);
-	}
-
-	// the glow of an icon that is touched or under the mouse: the shadow turned white
-	{
-		const float d = diameter * lift;
-		mDockGlow->setImage(write("glow_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d * 2) + "\" height=\"" + px(d * 2) + "\" viewBox=\"0 0 2000 2000\"><defs><radialGradient id=\"g\" cx=\"1000\" cy=\"1000\" r=\"1000\" gradientUnits=\"userSpaceOnUse\">"
-			"<stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.9\"/><stop offset=\"0.6\" stop-color=\"#ffffff\" stop-opacity=\"0.5\"/>"
-			"<stop offset=\"0.7\" stop-color=\"#ffffff\" stop-opacity=\"0.22\"/><stop offset=\"0.85\" stop-color=\"#ffffff\" stop-opacity=\"0.06\"/>"
-			"<stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"1000\" cy=\"1000\" r=\"1000\" fill=\"url(#g)\"/></svg>"));
-		mDockGlow->setResize((float)(2 * (int)std::round(d)), (float)(2 * (int)std::round(d)));
-		mDockGlow->setOrigin(0.5f, 0.5f);
 	}
 
 	// the ring of the cursor: a dark halo on each side of a white stroke, all of it outside of the circle (units: 1000 = the diameter)
@@ -1826,7 +1813,7 @@ void HomeView::update(int deltaTime)
 	// how lit each icon of the dock is: much when it is pressed, some under the mouse, and it fades when it is let go
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
-		const float target = i == mDockPressed ? 1.0f : i == mDockHover ? 0.5f : 0.0f;
+		const float target = i == mDockPressed ? 0.8f : i == mDockHover ? 0.4f : 0.0f;
 		mDockLight[i] += (target - mDockLight[i]) * std::min(1.0f, deltaTime / (target > mDockLight[i] ? 60.0f : 220.0f));
 	}
 
@@ -2200,12 +2187,12 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
-		bool selected = mDockFocus && i == mDock;
-		const bool pressed = i == mDockPressed;
+		// a press on an icon shows the cursor of the keyboard and the pad, as if it was chosen with them
+		bool selected = (mDockFocus && i == mDock) || i == mDockPressed;
 		const float light = mDockLight[i];
 
-		// the one under the cursor or the mouse rises a little (and one that is pressed goes back down)
-		const bool raised = !pressed && (selected || i == mDockHover);
+		// the one under the cursor rises a little
+		const bool raised = selected;
 		float cx = dock.x + (i + 0.5f) * cell;
 		float cy = dock.y + dock.h / 2.0f - (raised ? dock.h * 0.04f : 0.0f);
 		(void) diameter;
@@ -2217,14 +2204,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		mDockShadow[variant]->setColorShift(0xFFFFFF00 | fade);
 		mDockShadow[variant]->render(trans);
 
-		// the glow behind the circle, and the circle itself a little lighter
-		if (light > 0.01f)
-		{
-			mDockGlow->setPosition(cx, cy);
-			mDockGlow->setColorShift(0xFFFFFF00 | (unsigned int)(255.0f * std::min(1.0f, light * 0.85f)));
-			mDockGlow->render(trans);
-		}
-
+		// the circle is lighter under the mouse, and more when it is pressed
 		unsigned int tint = dockIconColor(i);
 		for (int shift = 24; shift >= 8; shift -= 8)
 		{
