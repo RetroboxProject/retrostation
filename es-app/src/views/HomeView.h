@@ -37,6 +37,7 @@ public:
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
+	void onMouseLeave() override;
 	bool onMouseWheel(int delta) override;
 
 	// Adds a 1x1 shortcut to the dashboard (what "pin to Home" does from the game lists)
@@ -179,7 +180,11 @@ private:
 	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];
 	// The shapes behind the icons are pictures drawn with smooth edges (the geometry of the renderer has jagged ones);
 	// index 0 is the circle at rest, 1 the one under the cursor (which has the ring)
-	std::unique_ptr<ImageComponent> mDockDisc[2], mDockShadow[2], mDockRing;
+	std::unique_ptr<ImageComponent> mDockDisc[2], mDockShadow[2], mDockRing, mDockGlow;
+	// feedback of the pointer: the icon under the mouse, the one that is pressed, and how lit each one is (it eases to its target)
+	int mDockHover = -1;
+	int mDockPressed = -1;
+	float mDockLight[DOCK_COUNT] = {};
 	FileData* mRunning;
 	std::string mRunningKey;
 	std::unique_ptr<WallpaperView> mWallpaper;

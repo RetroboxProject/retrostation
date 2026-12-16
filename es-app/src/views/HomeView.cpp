@@ -90,6 +90,8 @@ HomeView::HomeView(Window* window)
 
 	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 	mDockRing->setIsLinear(true);
+	mDockGlow = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+	mDockGlow->setIsLinear(true);
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
@@ -120,7 +122,7 @@ Renderer::Rect HomeView::viewport() const
 
 float HomeView::dockHeight() const
 {
-	return std::max(40.0f, mSize.y() * 0.075f);
+	return std::max(48.0f, mSize.y() * 0.09f);
 }
 
 // The bar of icons, over the help bar
@@ -354,6 +356,17 @@ void HomeView::relayoutDock()
 			"<circle cx=\"1000\" cy=\"1000\" r=\"1000\" fill=\"url(#g)\"/></svg>"));
 		mDockShadow[i]->setResize((float)(2 * (int)std::round(d)), (float)(2 * (int)std::round(d)));
 		mDockShadow[i]->setOrigin(0.5f, 0.5f);
+	}
+
+	// the glow of an icon that is touched or under the mouse: the shadow turned white
+	{
+		const float d = diameter * lift;
+		mDockGlow->setImage(write("glow_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d * 2) + "\" height=\"" + px(d * 2) + "\" viewBox=\"0 0 2000 2000\"><defs><radialGradient id=\"g\" cx=\"1000\" cy=\"1000\" r=\"1000\" gradientUnits=\"userSpaceOnUse\">"
+			"<stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.9\"/><stop offset=\"0.6\" stop-color=\"#ffffff\" stop-opacity=\"0.5\"/>"
+			"<stop offset=\"0.7\" stop-color=\"#ffffff\" stop-opacity=\"0.22\"/><stop offset=\"0.85\" stop-color=\"#ffffff\" stop-opacity=\"0.06\"/>"
+			"<stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"1000\" cy=\"1000\" r=\"1000\" fill=\"url(#g)\"/></svg>"));
+		mDockGlow->setResize((float)(2 * (int)std::round(d)), (float)(2 * (int)std::round(d)));
+		mDockGlow->setOrigin(0.5f, 0.5f);
 	}
 
 	// the ring of the cursor: a dark halo on each side of a white stroke, all of it outside of the circle (units: 1000 = the diameter)
@@ -1810,6 +1823,13 @@ void HomeView::update(int deltaTime)
 	GuiComponent::update(deltaTime);
 	animate(deltaTime);
 
+	// how lit each icon of the dock is: much when it is pressed, some under the mouse, and it fades when it is let go
+	for (int i = 0; i < DOCK_COUNT; i++)
+	{
+		const float target = i == mDockPressed ? 1.0f : i == mDockHover ? 0.5f : 0.0f;
+		mDockLight[i] += (target - mDockLight[i]) * std::min(1.0f, deltaTime / (target > mDockLight[i] ? 60.0f : 220.0f));
+	}
+
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	if (mHeldDx != 0 || mHeldDy != 0)
 	{
@@ -2181,21 +2201,39 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		bool selected = mDockFocus && i == mDock;
+		const bool pressed = i == mDockPressed;
+		const float light = mDockLight[i];
 
-		// the one under the cursor rises a little
+		// the one under the cursor or the mouse rises a little (and one that is pressed goes back down)
+		const bool raised = !pressed && (selected || i == mDockHover);
 		float cx = dock.x + (i + 0.5f) * cell;
-		float cy = dock.y + dock.h / 2.0f - (selected ? dock.h * 0.04f : 0.0f);
+		float cy = dock.y + dock.h / 2.0f - (raised ? dock.h * 0.04f : 0.0f);
 		(void) diameter;
 
-		const int variant = selected ? 1 : 0;
+		const int variant = raised ? 1 : 0;
 		const unsigned int fade = (unsigned int)(255.0f * std::min(1.0f, (selected ? 1.5f : 1.0f) * shadowFactor * 0.19f));
 
 		mDockShadow[variant]->setPosition(cx, cy);
 		mDockShadow[variant]->setColorShift(0xFFFFFF00 | fade);
 		mDockShadow[variant]->render(trans);
 
+		// the glow behind the circle, and the circle itself a little lighter
+		if (light > 0.01f)
+		{
+			mDockGlow->setPosition(cx, cy);
+			mDockGlow->setColorShift(0xFFFFFF00 | (unsigned int)(255.0f * std::min(1.0f, light * 0.85f)));
+			mDockGlow->render(trans);
+		}
+
+		unsigned int tint = dockIconColor(i);
+		for (int shift = 24; shift >= 8; shift -= 8)
+		{
+			const float channel = (float)((tint >> shift) & 0xFF);
+			tint = (tint & ~(0xFFu << shift)) | ((unsigned int)(channel + (255.0f - channel) * 0.4f * light) << shift);
+		}
+
 		mDockDisc[variant]->setPosition(cx, cy);
-		mDockDisc[variant]->setColorShift(dockIconColor(i));
+		mDockDisc[variant]->setColorShift(tint);
 		mDockDisc[variant]->render(trans);
 
 		// the outline every cursor has
@@ -2266,6 +2304,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		mPressY = y;
 		mPressScroll = mScroll;
 		mBarDrag = scrollbarAt(x, y);
+		mDockPressed = mBarDrag ? -1 : dockAt(x, y);
 		if (mBarDrag)
 		{
 			mDragging = true;
@@ -2281,6 +2320,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	mWindow->releaseMouseCapture();
 	mPressed = false;
 	mBarDrag = false;
+	mDockPressed = -1;
 
 	if (!mDragging && mTileMode != TileMode::None)
 		endTileMode(true);
@@ -2290,6 +2330,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		if (dock >= 0)
 		{
 			mDock = dock;
+			mDockHover = -1;
 			activateDock(dock);
 		}
 		else
@@ -2313,10 +2354,22 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	return true;
 }
 
+void HomeView::onMouseLeave()
+{
+	GuiComponent::onMouseLeave();
+	mDockHover = -1;
+}
+
 void HomeView::onMouseMove(int x, int y)
 {
+	mDockHover = dockAt(x, y);
+
 	if (!mPressed)
 		return;
+
+	// a press that slides off its icon is not a tap on it any more
+	if (mDockPressed >= 0 && mDockPressed != mDockHover)
+		mDockPressed = -1;
 
 	if (mBarDrag)
 	{

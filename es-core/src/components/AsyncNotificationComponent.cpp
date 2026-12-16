@@ -79,6 +79,9 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 
 	layout();
 	setOpacity(200);
+
+	// (the texts that scroll only move while they are shown)
+	onShow();
 }
 
 AsyncNotificationComponent::~AsyncNotificationComponent()
@@ -199,18 +202,19 @@ void AsyncNotificationComponent::layout()
 	float textW = 0;
 	float textH = 0;
 	float valueW = 0;
+	Vector2f fitted[LINES];
 	for (auto line : mLines)
 	{
 		if (line == nullptr || line->getValue().empty() || (mMeter && line != mLines[1]))
 			continue;
 
-		line->setSize(0, 0);
-		line->setText(line->getValue());
-		if (line->getSize().x() > maxText)
-			line->setSize(maxText, 0);
+		// (sized by hand: a text that has not changed is not measured again by the line)
+		Vector2f natural = line->getFont()->sizeText(line->getValue(), 1.5f);
+		natural[0] = std::min(natural.x(), maxText);
+		fitted[line == mLines[0] ? 0 : line == mLines[1] ? 1 : 2] = natural;
 
-		textW = std::max(textW, line->getSize().x());
-		textH += line->getSize().y();
+		textW = std::max(textW, natural.x());
+		textH += natural.y();
 	}
 
 	valueW = textW;
@@ -252,6 +256,16 @@ void AsyncNotificationComponent::layout()
 	Vector2f fullSize(2 * pad + iconW + gap + textW, 2 * pad + contentH);
 	setSize(fullSize);
 	mFullSize = fullSize;
+
+	// (once the toast has its size, which sets again the size of the lines inside)
+	for (int i = 0; i < LINES; i++)
+		if (mLines[i] != nullptr && !mLines[i]->getValue().empty() && !(mMeter && i != 1))
+		{
+			// a long text line stays on one line and scrolls sideways (the title is only cut)
+			const float full = mLines[i]->getFont()->sizeText(mLines[i]->getValue(), 1.5f).x();
+			mLines[i]->setAutoScroll(i != 0 && full > maxText);
+			mLines[i]->setSize(fitted[i].x(), fitted[i].y());
+		}
 
 	mFrame->fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
 
