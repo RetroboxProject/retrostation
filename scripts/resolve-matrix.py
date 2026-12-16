@@ -17,6 +17,9 @@ Environment (all optional, for testing):
   EOL_API              base URL of the API (file:// works), default https://endoflife.date/api
   TODAY                YYYY-MM-DD, default today (UTC)
   SKIP_IMAGE_CHECK=1   do not query the registry
+  IMAGE_REGISTRY       where the images come from, default public.ecr.aws/docker/library (the
+                       official images, mirrored: Docker Hub refuses the pulls of the runners
+                       from time to time); empty for Docker Hub itself
 
 Writes `matrix` (JSON for fromJSON) and `distros` (text for the job summary) to
 $GITHUB_OUTPUT when set, and always prints the result to stderr.
@@ -64,6 +67,14 @@ def released(entries):
     return sorted(out, key=lambda e: version_key(str(e["cycle"])), reverse=True)
 
 
+REGISTRY = os.environ.get("IMAGE_REGISTRY", "public.ecr.aws/docker/library").rstrip("/")
+
+
+def ref(name):
+    """The image `name` (as it is on Docker Hub) on the registry that is used."""
+    return f"{REGISTRY}/{name}" if REGISTRY else name
+
+
 def image_exists(image):
     if os.environ.get("SKIP_IMAGE_CHECK") == "1":
         return True
@@ -100,20 +111,20 @@ def main():
     include, labels = [], []
 
     debian = pick(released(fetch("debian")), 2,
-                  lambda e: f"debian:{str(e['codename']).lower()}")
+                  lambda e: ref(f"debian:{str(e['codename']).lower()}"))
     for e in debian:
-        include += targets(f"debian-{e['cycle']}", f"debian:{str(e['codename']).lower()}", "deb")
+        include += targets(f"debian-{e['cycle']}", ref(f"debian:{str(e['codename']).lower()}"), "deb")
     labels.append("Debian " + " / ".join(str(e["cycle"]) for e in reversed(debian)))
 
     ubuntu = pick([e for e in released(fetch("ubuntu")) if e.get("lts") is True], 2,
-                  lambda e: f"ubuntu:{e['cycle']}")
+                  lambda e: ref(f"ubuntu:{e['cycle']}"))
     for e in ubuntu:
-        include += targets(f"ubuntu-{e['cycle']}", f"ubuntu:{e['cycle']}", "deb")
+        include += targets(f"ubuntu-{e['cycle']}", ref(f"ubuntu:{e['cycle']}"), "deb")
     labels.append("Ubuntu " + " / ".join(str(e["cycle"]) for e in reversed(ubuntu)))
 
-    fedora = pick(released(fetch("fedora")), 2, lambda e: f"fedora:{e['cycle']}")
+    fedora = pick(released(fetch("fedora")), 2, lambda e: ref(f"fedora:{e['cycle']}"))
     for e in fedora:
-        include += targets(f"fedora-{e['cycle']}", f"fedora:{e['cycle']}", "rpm")
+        include += targets(f"fedora-{e['cycle']}", ref(f"fedora:{e['cycle']}"), "rpm")
     labels.append("Fedora " + " / ".join(str(e["cycle"]) for e in reversed(fedora)))
 
     matrix = json.dumps({"include": include}, separators=(",", ":"))
