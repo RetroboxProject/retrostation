@@ -174,6 +174,9 @@ private:
 
 	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
 	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];
+	// The shapes behind the icons are pictures drawn with smooth edges (the geometry of the renderer has jagged ones);
+	// index 0 is the circle at rest, 1 the one under the cursor (which has the ring)
+	std::unique_ptr<ImageComponent> mDockDisc[2], mDockShadow[2], mDockRing;
 	FileData* mRunning;
 	std::string mRunningKey;
 	std::unique_ptr<WallpaperView> mWallpaper;

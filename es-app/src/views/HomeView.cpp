@@ -27,6 +27,7 @@
 #include "FileData.h"
 #include "SystemData.h"
 #include "Settings.h"
+#include "Log.h"
 #include "InputConfig.h"
 #include "LocaleES.h"
 #include "ThemeData.h"
@@ -35,6 +36,7 @@
 #include "resources/Font.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 
 static const float PI = 3.14159265f;
@@ -73,7 +75,21 @@ HomeView::HomeView(Window* window)
 	mInfoDetail = std::unique_ptr<TextComponent>(new TextComponent(window));
 
 	for (int i = 0; i < DOCK_COUNT; i++)
+	{
 		mDockIcon[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+		mDockIcon[i]->setIsLinear(true);
+	}
+
+	for (int i = 0; i < 2; i++)
+	{
+		mDockDisc[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+		mDockDisc[i]->setIsLinear(true);
+		mDockShadow[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+		mDockShadow[i]->setIsLinear(true);
+	}
+
+	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+	mDockRing->setIsLinear(true);
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
@@ -284,7 +300,80 @@ void HomeView::relayoutDock()
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / DOCK_COUNT;
-	float side = dock.h * 0.46f;
+	float side = dock.h * 0.56f;
+
+	// the pictures of the circles, sized for this dock (the SVGs are written once for each size)
+	const float diameter = dock.h * 0.92f;
+	const float line = uiLine();
+	const float halo = std::max(1.5f, line * 0.4f);
+	const float outer = 2 * halo + line;
+	const float lift = 1.1f;
+
+	const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
+	Utils::FileSystem::createDirectory(folder);
+
+	const auto write = [&folder](const std::string& name, const std::string& svg)
+	{
+		const std::string path = folder + "/" + name + ".svg";
+		if (!Utils::FileSystem::exists(path))
+		{
+			FILE* file = fopen(path.c_str(), "wb");
+			if (file != nullptr)
+			{
+				fwrite(svg.data(), 1, svg.size(), file);
+				fclose(file);
+			}
+		}
+		return path;
+	};
+
+	const std::string tag = std::to_string((int)std::round(diameter * 10)) + "_" + std::to_string((int)std::round(line * 10));
+
+	// everything is drawn in a box whose side is 1000 units, the circle in the middle
+	const auto px = [](float value) { return std::to_string((int)std::round(value)); };
+	const auto num = [](float value) { return std::to_string((int)std::round(value)); };
+
+	for (int i = 0; i < 2; i++)
+	{
+		const float d = i == 1 ? diameter * lift : diameter;
+
+		// the circle, white so that the color of each icon tints it
+		mDockDisc[i]->setImage(write("disc_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d) + "\" height=\"" + px(d) + "\" viewBox=\"0 0 1000 1000\"><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"#ffffff\"/></svg>"));
+		mDockDisc[i]->setResize((float)std::round(d), (float)std::round(d));
+		mDockDisc[i]->setOrigin(0.5f, 0.5f);
+
+		// the soft shadow: a gradient from the edge of the circle outwards (it is only outside of it, the circle covers the rest)
+		mDockShadow[i]->setImage(write("shadow_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d * 2) + "\" height=\"" + px(d * 2) + "\" viewBox=\"0 0 2000 2000\"><defs><radialGradient id=\"g\" cx=\"1000\" cy=\"1000\" r=\"1000\" gradientUnits=\"userSpaceOnUse\">"
+			"<stop offset=\"0.5\" stop-color=\"#000000\" stop-opacity=\"1\"/><stop offset=\"0.6\" stop-color=\"#000000\" stop-opacity=\"0.8\"/>"
+			"<stop offset=\"0.7\" stop-color=\"#000000\" stop-opacity=\"0.4\"/><stop offset=\"0.8\" stop-color=\"#000000\" stop-opacity=\"0.15\"/>"
+			"<stop offset=\"0.9\" stop-color=\"#000000\" stop-opacity=\"0.03\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0\"/></radialGradient></defs>"
+			"<circle cx=\"1000\" cy=\"1000\" r=\"1000\" fill=\"url(#g)\"/></svg>"));
+		mDockShadow[i]->setResize((float)(2 * (int)std::round(d)), (float)(2 * (int)std::round(d)));
+		mDockShadow[i]->setOrigin(0.5f, 0.5f);
+	}
+
+	// the ring of the cursor: a dark halo on each side of a white stroke, all of it outside of the circle (units: 1000 = the diameter)
+	{
+		const float d = diameter * lift;
+		const float u = 1000.0f / d; // units for one pixel
+		const float h = halo * u, l = line * u, o = outer * u;
+		const float size = 1000.0f + 2 * o;
+		const float middle = 500.0f + h + l / 2; // radius of the middle of the main stroke
+
+		std::string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(size / u) + "\" height=\"" + px(size / u) + "\" viewBox=\"0 0 " + num(size) + " " + num(size) + "\" fill=\"none\">";
+		const auto ring = [&](float radius, float width, const char* color)
+		{
+			svg += "<circle cx=\"" + num(size / 2) + "\" cy=\"" + num(size / 2) + "\" r=\"" + std::to_string(radius) + "\" stroke=\"" + color + "\" stroke-width=\"" + std::to_string(width) + "\"/>";
+		};
+		ring(500.0f + h / 2, h, "#000000");
+		ring(middle, l, "#ffffff");
+		ring(500.0f + h + l + h / 2, h, "#000000");
+		svg += "</svg>";
+
+		mDockRing->setImage(write("ring2_" + tag, svg));
+		mDockRing->setResize((float)std::round(size / u), (float)std::round(size / u));
+		mDockRing->setOrigin(0.5f, 0.5f);
+	}
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -2023,26 +2112,42 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / DOCK_COUNT;
 
-	// the icons float over the wallpaper, each in a circle of its own with a soft shadow
+	// the icons float over the wallpaper, each in a circle of its own with a soft shadow (all of it pictures with smooth edges)
 	const float diameter = dock.h * 0.92f;
+
+	// how dark a shadow is under a light scheme, and the pulse of the ring (the same as the other cursors)
+	const float shadowFactor = lightScheme() ? 0.4f : 1.0f;
+	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
+	const unsigned int shade = (unsigned int)(255.0f * keep);
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		bool selected = mDockFocus && i == mDock;
 
 		// the one under the cursor rises a little
-		float d = selected ? diameter * 1.1f : diameter;
 		float cx = dock.x + (i + 0.5f) * cell;
 		float cy = dock.y + dock.h / 2.0f - (selected ? dock.h * 0.04f : 0.0f);
-		float bx = cx - d / 2, by = cy - d / 2;
+		(void) diameter;
 
-		Renderer::setMatrix(trans);
-		drawShadow(bx, by, d, d, d / 2, d * 0.5f, selected ? 0.26f : 0.17f);
-		drawPanel(bx, by, d, d, dockIconColor(i), d / 2);
+		const int variant = selected ? 1 : 0;
+		const unsigned int fade = (unsigned int)(255.0f * std::min(1.0f, (selected ? 1.5f : 1.0f) * shadowFactor * 0.19f));
+
+		mDockShadow[variant]->setPosition(cx, cy);
+		mDockShadow[variant]->setColorShift(0xFFFFFF00 | fade);
+		mDockShadow[variant]->render(trans);
+
+		mDockDisc[variant]->setPosition(cx, cy);
+		mDockDisc[variant]->setColorShift(dockIconColor(i));
+		mDockDisc[variant]->render(trans);
 
 		// the outline every cursor has
 		if (selected)
-			drawOutline(bx, by, d, d, 0xFFFFFFFF, uiLine(), d / 2);
+		{
+			mDockRing->setPosition(cx, cy);
+			mDockRing->setColorShift((shade << 24) | (shade << 16) | (shade << 8) | 0xFF);
+			mDockRing->render(trans);
+		}
 
 		mDockIcon[i]->setPosition(cx, cy);
 		mDockIcon[i]->setColorShift(0xFFFFFFFF);
