@@ -312,10 +312,11 @@ void HomeView::relayoutDock()
 	const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
 	Utils::FileSystem::createDirectory(folder);
 
+	// (a file that is missing, damaged or left by an older version is written again)
 	const auto write = [&folder](const std::string& name, const std::string& svg)
 	{
 		const std::string path = folder + "/" + name + ".svg";
-		if (!Utils::FileSystem::exists(path))
+		if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)
 		{
 			FILE* file = fopen(path.c_str(), "wb");
 			if (file != nullptr)
@@ -323,6 +324,8 @@ void HomeView::relayoutDock()
 				fwrite(svg.data(), 1, svg.size(), file);
 				fclose(file);
 			}
+			else
+				LOG(LogError) << "Cannot write the dock picture " << path;
 		}
 		return path;
 	};
