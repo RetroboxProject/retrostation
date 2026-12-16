@@ -8,14 +8,14 @@ Building
 
 EmulationStation uses some C++11 code, which means you'll need to use at least g++-4.7 on Linux, or Visual Studio 2015 on Windows, to compile.
 
-EmulationStation has a few dependencies. For building, you'll need CMake, SDL2, FreeImage, FreeType, cURL, RapidJSON, LibVLC, SDLMixer.  You also should probably install the `fonts-droid` package which contains fallback fonts for Chinese/Japanese/Korean characters, but ES will still work fine without it (this package is only used at run-time). Your distro may also offer a "system developer" group of packages that includes essential compilation tools, it is recommended to install that first.
+EmulationStation has a few dependencies. For building, you'll need CMake, SDL2, FreeImage, FreeType, cURL, RapidJSON, LibVLC, SDLMixer.  You also should probably install the `fonts-droid` package which contains fallback fonts for Chinese/Japanese/Korean characters and `fonts-noto-core` (Noto Sans, used as fallback and for the bold of the notifications), but ES will still work fine without it (this package is only used at run-time). Your distro may also offer a "system developer" group of packages that includes essential compilation tools, it is recommended to install that first.
 
 **On Debian/Ubuntu:**
 All of this can be easily installed with `apt-get`:
 ```bash
 sudo apt-get install libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype6-dev \
   libcurl4-openssl-dev rapidjson-dev libasound2-dev libgl1-mesa-dev build-essential \
-  libboost-all-dev cmake fonts-droid-fallback libvlc-dev libvlccore-dev vlc-bin libint-dev gettext
+  libboost-all-dev cmake fonts-droid-fallback fonts-noto-core libvlc-dev libvlccore-dev vlc-bin libint-dev gettext
 ```
 **On Fedora:**
 All of this can be easily installed with `dnf` (with rpmfusion activated) :

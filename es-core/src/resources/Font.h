@@ -72,6 +72,10 @@ public:
 	int getSize() const;
 	inline const std::string& getPath() const { return mPath; }
 
+	// Noto Sans (package fonts-noto-core): fallback for missing glyphs and the bold used by notifications.
+	// Empty when it is not installed.
+	static std::string getNotoSansPath(bool bold);
+
 	inline static const char* getDefaultPath() { return FONT_PATH_REGULAR; }
 
 	static std::shared_ptr<Font> getFromTheme(const ThemeData::ThemeElement* elem, unsigned int properties, const std::shared_ptr<Font>& orig, bool menu = false);

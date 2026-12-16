@@ -36,5 +36,5 @@ void VolumeInfoComponent::update(int deltaTime)
 	const std::string icon = volume == 0 ? _U("") : volume < 50 ? _U("") : _U("");
 	const std::string text = volume == 0 ? _("MUTED") : std::to_string(volume) + "%";
 
-	mWindow->showOsd("volume", icon, _("VOLUME"), text, VISIBLE_TIME, volume);
+	mWindow->showOsd("volume", icon, "", text, VISIBLE_TIME, volume, "", true);
 }

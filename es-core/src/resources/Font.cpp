@@ -275,6 +275,23 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	}
 }
 
+std::string Font::getNotoSansPath(bool bold)
+{
+	static const char* dirs[] = {
+		"/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto",
+		"/usr/share/fonts/google-noto", "/usr/share/fonts/google-noto-vf", "/usr/share/fonts/TTF", "/usr/share/fonts/noto-sans" };
+
+	const std::string file = bold ? "NotoSans-Bold.ttf" : "NotoSans-Regular.ttf";
+	for (auto dir : dirs)
+	{
+		const std::string path = std::string(dir) + "/" + file;
+		if (Utils::FileSystem::exists(path))
+			return path;
+	}
+
+	return "";
+}
+
 std::vector<std::string> getFallbackFontPaths()
 {
 	std::vector<std::string> fallbackFonts = 
@@ -285,6 +302,11 @@ std::vector<std::string> getFallbackFontPaths()
 		":/Vazirmatn-Regular.ttf", // arabic
 		":/Rubik-Regular.ttf" // hebrew (https://fontmeme.com/polices/police-rubik-hebrew public domain)
 	};
+
+	// last resort for what the other ones do not have (Latin extended, Cyrillic, Greek...)
+	const std::string noto = Font::getNotoSansPath(false);
+	if (!noto.empty())
+		fallbackFonts.push_back(noto);
 
 	std::vector<std::string> paths;
 

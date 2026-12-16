@@ -355,7 +355,7 @@ void Window::displayNotificationMessage(std::string message, int duration, const
 }
 
 // Every notification is an OSD toast: a leading icon-font glyph in the message becomes its icon
-AsyncNotificationComponent* Window::showOsd(const std::string& tag, const std::string& icon, const std::string& title, const std::string& text, int duration, int percent, const std::string& image)
+AsyncNotificationComponent* Window::showOsd(const std::string& tag, const std::string& icon, const std::string& title, const std::string& text, int duration, int percent, const std::string& image, bool meter)
 {
 	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
@@ -378,6 +378,7 @@ AsyncNotificationComponent* Window::showOsd(const std::string& tag, const std::s
 			PowerSaver::pause();
 	}
 
+	osd->setMeter(meter);
 	osd->setIcon(icon);
 	osd->setImage(image);
 	osd->updateTitle(title);

@@ -24,13 +24,34 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	mDuration = 0;
 	mLife = 0;
 	mBarX = mBarY = mBarW = mBarH = 0;
+	mMeter = false;
 
 	auto theme = ThemeData::getMenuTheme();
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
 	mMinTextWidth = theme->TextSmall.font->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
+	mStdTextWidth = mMinTextWidth;
 
-	mLines[0] = new TextComponent(mWindow, "", theme->TextSmall.font, theme->TextSmall.color, ALIGN_LEFT);
+	// the title is bold: the bold of the same font when it has one, else Noto Sans Bold, else the normal font
+	std::shared_ptr<Font> titleFont = theme->TextSmall.font;
+	{
+		std::string path = theme->TextSmall.font->getPath();
+		std::string bold;
+		const size_t pos = path.find("Regular");
+		if (pos != std::string::npos)
+		{
+			bold = path;
+			bold.replace(pos, 7, "Bold");
+		}
+
+		if (bold.empty() || !ResourceManager::getInstance()->fileExists(bold))
+			bold = Font::getNotoSansPath(true);
+
+		if (!bold.empty() && ResourceManager::getInstance()->fileExists(bold))
+			titleFont = Font::get(theme->TextSmall.font->getSize(), bold);
+	}
+
+	mLines[0] = new TextComponent(mWindow, "", titleFont, theme->TextSmall.color, ALIGN_LEFT);
 	mLines[1] = new TextComponent(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT);
 	mLines[2] = actionLine ? new TextComponent(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT) : nullptr;
 
@@ -77,7 +98,17 @@ void AsyncNotificationComponent::setToast(int duration)
 
 	mDuration = duration;
 	mLife = 0;
-	mMinTextWidth = 0;
+
+	// every toast has at least the same width, which is the one of the volume meter
+	mMinTextWidth = mStdTextWidth = Renderer::getScreenWidth() * 0.2f;
+	mDirty = true;
+}
+
+void AsyncNotificationComponent::setMeter(bool meter)
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+
+	mMeter = meter;
 	mDirty = true;
 }
 
@@ -167,9 +198,10 @@ void AsyncNotificationComponent::layout()
 
 	float textW = 0;
 	float textH = 0;
+	float valueW = 0;
 	for (auto line : mLines)
 	{
-		if (line == nullptr || line->getValue().empty())
+		if (line == nullptr || line->getValue().empty() || (mMeter && line != mLines[1]))
 			continue;
 
 		line->setSize(0, 0);
@@ -181,10 +213,13 @@ void AsyncNotificationComponent::layout()
 		textH += line->getSize().y();
 	}
 
-	textW = std::max(textW, mMinTextWidth);
+	valueW = textW;
+	textW = mMeter ? mStdTextWidth : std::max(textW, mMinTextWidth);
 
 	mBarH = mPercent >= 0 ? std::max(2.0f, lineH * 0.25f) : 0;
-	if (mPercent >= 0)
+	if (mMeter)
+		textH = std::max(textH, lineH); // the bar goes beside the value
+	else if (mPercent >= 0)
 		textH += mBarH + lineH * 0.15f;
 
 	float iconW = 0;
@@ -235,7 +270,7 @@ void AsyncNotificationComponent::layout()
 	float y = (fullSize.y() - textH) / 2.0f;
 	for (auto line : mLines)
 	{
-		if (line == nullptr || line->getValue().empty())
+		if (line == nullptr || line->getValue().empty() || (mMeter && line != mLines[1]))
 		{
 			if (line != nullptr)
 				line->setVisible(false);
@@ -244,13 +279,29 @@ void AsyncNotificationComponent::layout()
 		}
 
 		line->setVisible(true);
+		if (mMeter)
+		{
+			// the value at the right, centered with the bar
+			line->setPosition(x + textW - valueW, (fullSize.y() - line->getSize().y()) / 2.0f);
+			continue;
+		}
+
 		line->setPosition(x, y);
 		y += line->getSize().y();
 	}
 
-	mBarX = x;
-	mBarY = y + lineH * 0.15f;
-	mBarW = textW;
+	if (mMeter)
+	{
+		mBarX = x;
+		mBarW = std::max(0.0f, textW - valueW - pad);
+		mBarY = (fullSize.y() - mBarH) / 2.0f;
+	}
+	else
+	{
+		mBarX = x;
+		mBarY = y + lineH * 0.15f;
+		mBarW = textW;
+	}
 
 	mDirty = false;
 }

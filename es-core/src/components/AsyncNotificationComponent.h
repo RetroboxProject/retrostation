@@ -34,6 +34,8 @@ public:
 
 	// a toast closes by itself after the given time (ms), and is only as wide as its text
 	void setToast(int duration);
+	// meter layout (volume): only the icon, a bar and the value in the text line, at the width of a normal notification
+	void setMeter(bool meter);
 	// shows it again for a full duration (used when the same toast gets new data)
 	void refresh(int duration);
 
@@ -69,6 +71,8 @@ private:
 	int mPercent;
 	bool mDirty;
 	float mMinTextWidth;
+	float mStdTextWidth;
+	bool mMeter;
 	float mBarY;
 	float mBarW;
 	float mBarH;

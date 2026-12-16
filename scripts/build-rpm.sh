@@ -46,6 +46,7 @@ License:        MIT AND BSD-2-Clause AND Zlib AND Unlicense AND RSA-MD AND LGPL-
 URL:            https://github.com/RetroboxProject/retrostation
 ExclusiveArch:  x86_64 aarch64
 Requires:       retrobox-core
+Requires:       font(notosans)
 Recommends:     bluez
 Recommends:     NetworkManager
 Recommends:     NetworkManager-wifi

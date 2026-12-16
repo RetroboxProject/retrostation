@@ -119,7 +119,7 @@ public:
 	AsyncNotificationComponent* createAsyncNotificationComponent(bool actionLine = false);
 
 	// OSD toast: with a tag, a toast that is already on screen is updated instead of stacking another one
-	AsyncNotificationComponent* showOsd(const std::string& tag, const std::string& icon, const std::string& title, const std::string& text, int duration, int percent = -1, const std::string& image = "");
+	AsyncNotificationComponent* showOsd(const std::string& tag, const std::string& icon, const std::string& title, const std::string& text, int duration, int percent = -1, const std::string& image = "", bool meter = false);
 
 	bool isCalibratingGun() { return mCalibrationText != nullptr; }
 	void setGunCalibrationState(bool isCalibrating);
