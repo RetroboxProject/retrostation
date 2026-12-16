@@ -214,7 +214,7 @@ void ViewController::showLibrary()
 void ViewController::updateTabs()
 {
 	if (mTab == TAB_GAME && !GameSession::isActive() && !(mGameView != nullptr && mGameView->isInfo()))
-		goToTab(TAB_LIBRARY);
+		goToTab(mLaunchOrigin == TAB_HOME ? TAB_HOME : TAB_LIBRARY);
 }
 
 void ViewController::showGameInfo(FileData* game)
@@ -991,6 +991,9 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		promptMissingBios(game, options, center, targetSize);
 		return;
 	}
+
+	// (a game launched from Home gives Home back when it is over, even if its Game view was the last place)
+	mLaunchOrigin = mTab == TAB_HOME ? TAB_HOME : TAB_LIBRARY;
 
 	stopAnimation(1); // make sure the fade in isn't still playing
 	mWindow->stopNotificationPopups(); // make sure we disable any existing info popup

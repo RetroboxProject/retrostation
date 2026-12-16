@@ -90,14 +90,15 @@ void StatusBar::update(int deltaTime)
 	layout();
 }
 
-// From the right edge: the clock, the network and the battery, each in its own place (a missing one leaves its
-// place empty); the controllers from the left edge
+// Laid out as the status line of the overlay's menu: from the right edge, the battery's percentage and its icon, the
+// network and the time (so the time is the leftmost); one that is missing takes no room. The controllers from the
+// left edge
 void StatusBar::layout()
 {
 	const float W = (float)Renderer::getScreenWidth();
-	const float gap = mHeight * 0.4f;
 	const float margin = W * 0.012f;
 	const float top = Renderer::getScreenHeight() * 0.012f;
+	const float gap = mHeight * 0.6f;
 
 	auto textWidth = [](TextComponent* text, const char* widest)
 	{
@@ -105,36 +106,49 @@ void StatusBar::layout()
 	};
 
 	float x = W - margin;
+	bool first = true;
+	auto next = [&](float width)
+	{
+		if (!first)
+			x -= gap;
+		first = false;
+		x -= width;
+	};
+
+	if (mBatteryIcon->isVisible())
+	{
+		if (mBatteryText->isVisible())
+		{
+			const float textW = textWidth(mBatteryText.get(), "100%");
+			next(textW);
+			mBatteryText->setVerticalAlignment(ALIGN_CENTER);
+			mBatteryText->setHorizontalAlignment(ALIGN_RIGHT);
+			mBatteryText->setPosition(x, top);
+			mBatteryText->setSize(textW, mHeight);
+			x -= mHeight * 0.25f;
+			first = true; // the icon is close to its percentage
+		}
+
+		const float iconWidth = mHeight * 1.7f;
+		next(iconWidth);
+		mBatteryIcon->setOrigin(0, 0.5f);
+		mBatteryIcon->setPosition(x, top + mHeight / 2);
+	}
+
+	if (mNetwork->isVisible())
+	{
+		next(mHeight);
+		mNetwork->setOrigin(0, 0.5f);
+		mNetwork->setPosition(x, top + mHeight / 2);
+	}
 
 	// the clock: wide enough for the widest time
 	const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockMode12") ? "00:00 PM" : "00:00");
-	x -= clockWidth;
+	next(clockWidth);
 	mClock->setVerticalAlignment(ALIGN_CENTER);
 	mClock->setHorizontalAlignment(ALIGN_RIGHT);
 	mClock->setPosition(x, top);
 	mClock->setSize(clockWidth, mHeight);
-	x -= gap;
-
-	// the network
-	const float networkWidth = mHeight;
-	x -= networkWidth;
-	mNetwork->setOrigin(0, 0.5f);
-	mNetwork->setPosition(x, top + mHeight / 2);
-	x -= gap;
-
-	// the battery: its percentage and its icon
-	const float textW = textWidth(mBatteryText.get(), "100%");
-	x -= textW;
-	mBatteryText->setVerticalAlignment(ALIGN_CENTER);
-	mBatteryText->setHorizontalAlignment(ALIGN_RIGHT);
-	mBatteryText->setPosition(x, top);
-	mBatteryText->setSize(textW, mHeight);
-	x -= gap * 0.5f;
-
-	const float iconWidth = mHeight * 1.7f;
-	x -= iconWidth;
-	mBatteryIcon->setOrigin(0, 0.5f);
-	mBatteryIcon->setPosition(x, top + mHeight / 2);
 
 	mPads->setPosition(margin, top);
 }

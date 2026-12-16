@@ -39,6 +39,7 @@
 
 #include "SystemConf.h"
 #include "ApiSystem.h"
+#include "views/HomeView.h"
 #include "InputManager.h"
 #include "AudioManager.h"
 #include "FavoriteMusicManager.h"
@@ -5472,9 +5473,14 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 	std::string currentEmulator = fileData != nullptr ? fileData->getEmulator(false) : systemData->getEmulator(false);
 	std::string currentCore = fileData != nullptr ? fileData->getCore(false) : systemData->getCore(false);
 
+	// what runs an app is not an emulator
+	const auto& appSystems = HomeView::appSystems();
+	const bool forApps = std::find(appSystems.begin(), appSystems.end(), systemData->getName()) != appSystems.end();
+	const std::string runnerLabel = forApps ? _("Runner") : _("Emulator");
+
 	if (systemData->hasEmulatorSelection())
 	{
-		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, _("Emulator"), false);
+		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, runnerLabel, false);
 		emulChoice->add(_("AUTO"), "", false);
 		for (auto& emul : systemData->getEmulators())
 		{
@@ -5525,7 +5531,7 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 
 		});
 
-		systemConfiguration->addWithLabel(_("Emulator"), emulChoice);
+		systemConfiguration->addWithLabel(runnerLabel, emulChoice);
 	}
 
 	auto customFeatures = systemData->getCustomFeatures(currentEmulator, currentCore);

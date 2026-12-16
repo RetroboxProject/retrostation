@@ -9,6 +9,7 @@
 #include "views/StatsView.h"
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
+#include "ApiSystem.h"
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiTileArtPicker.h"
 #include "guis/GuiSideMenu.h"
@@ -454,7 +455,7 @@ void HomeView::relayoutDock()
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / DOCK_COUNT;
-	float side = dock.h * 0.58f;
+	float side = dock.h * 0.46f;
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -1626,6 +1627,19 @@ void HomeView::openMenu()
 					pinShortcut(window, self->mItems[self->mSelected]->game);
 			});
 
+		// the options of the highlighted app and of what runs it, as those of a game and its system
+		if (!mItems.empty() && mSelected >= 0 && mSelected < (int)mItems.size() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
+		{
+			FileData* app = mItems[mSelected]->game->getSourceFileData();
+			SystemData* runner = app->getSystem();
+			if (runner->hasFeatures() || runner->hasEmulatorSelection())
+			{
+				s->addGroup(_("OPTIONS"));
+				s->addEntry(_("APP OPTIONS"), true, [this, app] { GuiMenu::popGameConfigurationGui(mWindow, app); });
+				s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });
+			}
+		}
+
 		// the categories of the drawer
 		if (mSections.size() > 2)
 		{
@@ -2481,32 +2495,36 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / DOCK_COUNT;
-	float pad = dock.h * 0.12f;
-	float radius = dock.h * 0.35f;
 
-	// it stands out from the wallpaper: a soft shadow all around, and the panel
-	Renderer::setMatrix(trans);
-	drawShadow((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, radius, dock.h * 0.6f, 0.17f);
-	drawPanel((float)dock.x - pad, (float)dock.y - pad, (float)dock.w + 2 * pad, (float)dock.h + 2 * pad, dockColor(), radius);
+	// the icons float over the wallpaper, each in a circle of its own with a soft shadow
+	const float diameter = dock.h * 0.92f;
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		bool selected = mDockFocus && i == mDock;
 		bool current = i == DOCK_APPS && !inDashboard();
 
-		float bx = dock.x + i * cell + pad * 0.5f, bw = cell - pad, by = (float)dock.y, bh = (float)dock.h;
-		float buttonRadius = uiRadius();
+		// the one under the cursor rises a little
+		float d = selected ? diameter * 1.1f : diameter;
+		float cx = dock.x + (i + 0.5f) * cell;
+		float cy = dock.y + dock.h / 2.0f - (selected ? dock.h * 0.04f : 0.0f);
+		float bx = cx - d / 2, by = cy - d / 2;
 
 		Renderer::setMatrix(trans);
+		drawShadow(bx, by, d, d, d / 2, d * 0.5f, selected ? 0.26f : 0.17f);
+		drawPanel(bx, by, d, d, dockColor(), d / 2);
+
+		if (current)
+			drawPanel(bx, by, d, d, faint(0x28), d / 2);
+
 		if (selected)
 		{
-			// as the buttons of the Game view: a stronger fill and the outline every cursor has
-			drawPanel(bx, by, bw, bh, faint(0x30), buttonRadius);
-			drawOutline(bx, by, bw, bh, theme->Text.color, uiLine(), buttonRadius);
+			// the outline every cursor has
+			drawPanel(bx, by, d, d, faint(0x30), d / 2);
+			drawOutline(bx, by, d, d, theme->Text.color, uiLine(), d / 2);
 		}
-		else if (current)
-			drawPanel(bx, by, bw, bh, faint(0x28), buttonRadius);
 
+		mDockIcon[i]->setPosition(cx, cy);
 		mDockIcon[i]->setColorShift(theme->Text.color);
 		mDockIcon[i]->render(trans);
 	}

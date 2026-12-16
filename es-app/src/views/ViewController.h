@@ -153,6 +153,7 @@ private:
 	void playViewTransition(bool forceImmediate);
 
 	MainTab mInfoReturn = TAB_HOME;
+	MainTab mLaunchOrigin = TAB_LIBRARY; // where the game that runs was launched from: where its end leads back to
 	bool mShowingInfo = false;
 
 	// Home mode: another game is asked for while one runs (see GameSession::quitThen)
