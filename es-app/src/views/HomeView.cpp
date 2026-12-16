@@ -352,12 +352,13 @@ void HomeView::selectSection(int index)
 	// (what it showed does not go empty or back to the top before it is gone)
 	if (wasDashboard != toDashboard)
 	{
-		float own = mScroll;
+		float own = mShownScroll;
 		mScroll = toDashboard ? mHiddenScroll : 0;
+		mShownScroll = mScroll;
 		mHiddenScroll = own;
 	}
 	else
-		mScroll = 0;
+		mScroll = mShownScroll = 0;
 
 	if (!toDashboard)
 	{
@@ -1651,7 +1652,7 @@ void HomeView::openMenu()
 			self->mList = !self->mList;
 			Settings::getInstance()->setBool("HomeAppsList", self->mList);
 			Settings::getInstance()->saveFile();
-			self->mScroll = 0;
+			self->mScroll = self->mShownScroll = 0;
 			self->relayout();
 		});
 	}
@@ -1983,9 +1984,45 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	return prompts;
 }
 
+// The scroll and the tiles go after where they have to be: an exponential approach, the same at any frame rate
+void HomeView::animate(int deltaTime)
+{
+	const float follow = 1.0f - std::exp(-(float)deltaTime / 70.0f);
+
+	if (std::fabs(mScroll - mShownScroll) < 0.5f)
+		mShownScroll = mScroll;
+	else
+		mShownScroll += (mScroll - mShownScroll) * follow;
+
+	// (the tiles are new, or they are not the same ones: they are where they go)
+	if (mTileAnim.size() != mCells.size())
+	{
+		mTileAnim.clear();
+		for (const HomeLayout::Cell& place : mCells)
+			mTileAnim.push_back({ (float)place.col, (float)place.row, (float)place.w, (float)place.h });
+
+		return;
+	}
+
+	const float tileFollow = 1.0f - std::exp(-(float)deltaTime / 55.0f);
+	auto approach = [&](float& value, float target)
+	{
+		value = std::fabs(target - value) < 0.002f ? target : value + (target - value) * tileFollow;
+	};
+
+	for (int i = 0; i < (int)mCells.size(); i++)
+	{
+		approach(mTileAnim[i].col, (float)mCells[i].col);
+		approach(mTileAnim[i].row, (float)mCells[i].row);
+		approach(mTileAnim[i].w, (float)mCells[i].w);
+		approach(mTileAnim[i].h, (float)mCells[i].h);
+	}
+}
+
 void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+	animate(deltaTime);
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	if (mHeldDx != 0 || mHeldDy != 0)
@@ -2110,7 +2147,7 @@ void HomeView::renderDrawer(const Transform4x4f& trans)
 	Renderer::Rect view = viewport();
 	Vector2f cell = drawerCell();
 	int cols = columns();
-	const float scroll = inDashboard() ? mHiddenScroll : mScroll; // (it is the one going out)
+	const float scroll = inDashboard() ? mHiddenScroll : mShownScroll; // (it is the one going out)
 
 	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
@@ -2286,7 +2323,7 @@ static unsigned int widgetColor(HomeLayout::Kind kind)
 	}
 }
 
-void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h)
+void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h, float scaleX, float scaleY)
 {
 	auto theme = ThemeData::getMenuTheme();
 	const HomeLayout::Tile& tile = mTiles[index];
@@ -2297,6 +2334,8 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 
 	Transform4x4f tileTrans = trans;
 	tileTrans.translate(Vector3f(x, y, 0));
+	if (scaleX != 1.0f || scaleY != 1.0f)
+		tileTrans.scale(Vector3f(scaleX, scaleY, 1.0f));
 	Renderer::setMatrix(tileTrans);
 
 	bool marked = selected && !mDockFocus;
@@ -2372,21 +2411,25 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 {
 	Renderer::Rect view = viewport();
 	float cell = cellSize();
-	const float scroll = inDashboard() ? mScroll : mHiddenScroll; // (the other is the one going out)
+	const float scroll = inDashboard() ? mShownScroll : mHiddenScroll; // (the other is the one going out)
 
 	Renderer::pushClipRect(Renderer::Rect(view.x + (int)trans.translation().x(), view.y + (int)trans.translation().y(), view.w, view.h));
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mCells.size() && i < (int)mTileViews.size(); i++)
 	{
 		const HomeLayout::Cell& place = mCells[i];
-		float x = view.x + place.col * cell - scroll;
-		float y = view.y + place.row * cell;
-		float w = place.w * cell, h = place.h * cell;
 
-		if (x + w < view.x || x > view.x + view.w)
+		// where it is now, on its way to its place, and how much of its size it has (it is drawn whole, scaled)
+		const TileAnim shown = i < (int)mTileAnim.size() ? mTileAnim[i] : TileAnim{ (float)place.col, (float)place.row, (float)place.w, (float)place.h };
+		float x = view.x + shown.col * cell - scroll;
+		float y = view.y + shown.row * cell;
+		float w = place.w * cell, h = place.h * cell;
+		float scaleX = place.w > 0 ? shown.w / place.w : 1.0f, scaleY = place.h > 0 ? shown.h / place.h : 1.0f;
+
+		if (x + w * std::max(1.0f, scaleX) < view.x || x > view.x + view.w)
 			continue;
 
-		renderTile(trans, i, x, y, w, h);
+		renderTile(trans, i, x, y, w, h, scaleX, scaleY);
 	}
 
 	// the cursor on an empty cell: the same outline as on a tile, over a faint cell
@@ -2479,10 +2522,10 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	}
 }
 
-// The color of each circle of the dock, from the same sets as the widgets (deep blue, aqua green, pink, GameCube purple)
+// The color of each circle of the dock, from the same sets as the widgets (deep blue, aqua green, pink, GameCube purple; the settings in orange and the power in red)
 static unsigned int dockIconColor(int dock)
 {
-	static const unsigned int colors[] = { 0x0C3C9AFF, 0x0A8F82FF, 0xB0346FFF, 0x4B36A8FF, 0x0C3C9AFF, 0xB0346FFF };
+	static const unsigned int colors[] = { 0x0C3C9AFF, 0x0A8F82FF, 0xB0346FFF, 0x4B36A8FF, 0xE07A10FF, 0xC62828FF };
 	return colors[dock % 6];
 }
 
@@ -2689,6 +2732,7 @@ void HomeView::onMouseMove(int x, int y)
 	{
 		mScroll = mPressScroll - travelled;
 		clampScroll();
+		mShownScroll = mScroll; // (it goes with the finger)
 	}
 }
 

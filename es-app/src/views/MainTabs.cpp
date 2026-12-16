@@ -123,8 +123,8 @@ static void drawRing(float x, float y, float w, float h, unsigned int color, flo
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 }
 
-// The ring of the cursor, in two tones: the color given, between two thin rings of the opposite one, so it is
-// seen over anything, light or dark (a picture, a panel, the page). It breathes between the color and a
+// The ring of the cursor, around the shape without covering it, in two tones: the color given, between two thin
+// rings of the opposite one, so it is seen over anything, light or dark (a picture, a panel, the page). It breathes between the color and a
 // dimmer shade of it.
 void drawOutline(float x, float y, float w, float h, unsigned int color, float line, float radius)
 {
@@ -146,10 +146,12 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 	const unsigned int contrast = (luminance < 0.5f ? 0xFFFFFF00 : 0x00000000) | (color & 0xFF);
 	const float halo = std::max(1.5f, line * 0.4f);
 
-	// the main ring is `line` thick; the thin ones are outside it and inside it
-	drawRing(x - halo, y - halo, w + 2 * halo, h + 2 * halo, contrast, halo, radius + halo);
-	drawRing(x + line, y + line, w - 2 * line, h - 2 * line, contrast, halo, std::max(0.0f, radius - line));
-	drawRing(x, y, w, h, shaded, line, radius);
+	// the main ring is `line` thick, with a thin one on each side; all of it is outside of the shape, which is
+	// not covered
+	const float inner = halo, mainAt = halo + line, outer = halo + line + halo;
+	drawRing(x - inner, y - inner, w + 2 * inner, h + 2 * inner, contrast, halo, radius + inner);
+	drawRing(x - mainAt, y - mainAt, w + 2 * mainAt, h + 2 * mainAt, shaded, line, radius + mainAt);
+	drawRing(x - outer, y - outer, w + 2 * outer, h + 2 * outer, contrast, halo, radius + outer);
 }
 
 // Rings around the shape, each a little further and weaker than the one before. They are only outside of it,

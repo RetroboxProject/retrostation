@@ -260,7 +260,9 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 		}
 #endif
 
-		addEntry(_("SCRAPER").c_str(), true, [this] { openScraperSettings(); }, "iconScraper");
+		// the scraper is only for the games: the library has it, not Home, the stats or the others
+		if (!ViewController::get()->tabsEnabled() || ViewController::get()->getTab() == TAB_LIBRARY)
+			addEntry(_("SCRAPER").c_str(), true, [this] { openScraperSettings(); }, "iconScraper");
 
 		if (SystemConf::getInstance()->getBool(Romm::CONF_ENABLED, false))
 			addEntry(_("ROMM").c_str(), true, [this] { GuiRommSettings::open(mWindow); }, "iconCloud");

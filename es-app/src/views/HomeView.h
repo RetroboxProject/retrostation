@@ -179,7 +179,7 @@ private:
 	void renderChips(const Transform4x4f& trans, bool dashboard);
 	void renderDrawer(const Transform4x4f& trans);
 	void renderDashboard(const Transform4x4f& trans);
-	void renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h);
+	void renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h, float scaleX = 1.0f, float scaleY = 1.0f);
 	void renderAnalogClock(const Transform4x4f& trans, float cx, float cy, float radius, unsigned int color);
 
 	std::vector<Section> mSections;
@@ -215,6 +215,11 @@ private:
 	std::unique_ptr<TextComponent> mInfoDetail;
 	std::string mInfoKey;
 	bool mBarDrag = false;
+	float mShownScroll = 0;  // the scroll that is drawn: it goes after mScroll, not to jump
+	// where each tile is drawn (in cells): it goes after its place, so one that moves or changes its size does it smoothly
+	struct TileAnim { float col, row, w, h; };
+	std::vector<TileAnim> mTileAnim;
+	void animate(int deltaTime);
 	float mHiddenScroll = 0; // the scroll of the pane (dashboard or drawer) that is not the one in view
 
 	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
