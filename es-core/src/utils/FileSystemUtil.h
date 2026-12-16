@@ -68,6 +68,8 @@ namespace Utils
 		stringList	readAllLines(const std::string& fileName);
 		std::vector<char> readAllBytes(const std::string& fileName);
 
+		// forget what is known about a file that was written by other means (a "does not exist" answer would stay)
+		void		forgetFile(const std::string& fileName);
 		void		writeAllText(const std::string& fileName, const std::string& text);
 		bool		copyFile(const std::string& src, const std::string& dst);
 		void		deleteDirectoryFiles(const std::string& path, bool deleteDirectory = false);

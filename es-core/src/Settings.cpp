@@ -383,6 +383,7 @@ void Settings::setDefaults()
 	// (see GameSession). Off: the game blocks ES, as it always did.
 	mBoolMap["HomeMode"] = false;
 	mStringMap["HomeHomeButton"] = "a"; // with the hotkey, to go to Home from ES
+	mStringMap["GalleryGroup"] = "none"; // how the screenshots are grouped: none, game or date
 	mStringMap["OsdPosition"] = "topright"; // corner of the screen for notifications: topright or topleft
 	mStringMap["HomeNowPlayingButton"] = "b"; // with the hotkey, to go to the Now playing screen from ES
 	mStringMap["HomePauseCommand"] = "retrobox-suspend sync"; // pauses the game while ES is in front

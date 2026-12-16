@@ -1,7 +1,11 @@
 #include "Sound.h"
 #include "views/GalleryView.h"
 
+#include "guis/GuiGalleryCalendar.h"
 #include "guis/GuiGameOptions.h"
+#include "guis/GuiMenu.h"
+#include "guis/GuiSettings.h"
+#include "Settings.h"
 #include "guis/GuiImageViewer.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSideMenu.h"
@@ -47,6 +51,8 @@ GalleryView::GalleryView(Window* window)
 
 	mName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mHeader = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mHeaderCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("THERE ARE NO SCREENSHOTS"));
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
@@ -127,6 +133,9 @@ void GalleryView::workerLoop()
 			}
 		}
 
+		if (made)
+			Utils::FileSystem::forgetFile(job.second); // (it was asked for before it existed)
+
 		std::unique_lock<std::mutex> lock(mLock);
 		// (a picture that could not be made small is shown as it is: its thumbnail is itself)
 		mDone.insert(job.second);
@@ -150,6 +159,10 @@ void GalleryView::load()
 			entry.name = Utils::FileSystem::getFileName(entry.path);
 			entry.modified = (long)Utils::FileSystem::getFileModificationDate(entry.path).getTime();
 			entry.file = file;
+
+			const time_t when = (time_t)entry.modified;
+			tm local = *localtime(&when);
+			entry.day = (local.tm_year + 1900) * 10000 + (local.tm_mon + 1) * 100 + local.tm_mday;
 			mEntries.push_back(entry);
 		}
 	}
@@ -191,12 +204,213 @@ void GalleryView::relayout()
 	mCount->setPosition(W * 0.03f, H - bottomSpace + H * 0.01f + nameH);
 	mCount->setSize(W * 0.94f, nameH * 0.7f);
 
+	mHeader->setFont(theme->Title.font);
+	mHeader->setColor(theme->Text.color);
+	mHeader->setHorizontalAlignment(ALIGN_LEFT);
+	mHeader->setVerticalAlignment(ALIGN_CENTER);
+	mHeaderCount->setFont(theme->TextSmall.font);
+	mHeaderCount->setColor(faintText(0xA0));
+	mHeaderCount->setHorizontalAlignment(ALIGN_RIGHT);
+	mHeaderCount->setVerticalAlignment(ALIGN_CENTER);
+
 	mEmpty->setFont(theme->Text.font);
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
 	mEmpty->setPosition(0, H * 0.45f);
 	mEmpty->setSize(W, H * 0.1f);
 
 	mThumbs.clear();
+	regroup(mEntries.empty() || mSelected >= (int)mEntries.size() ? "" : mEntries[mSelected].path);
+}
+
+// The name of a capture without what the emulator adds to it (the date and the time: "Game-20261216-203055")
+static std::string gameStem(const std::string& fileName)
+{
+	std::string stem = Utils::FileSystem::getStem(fileName);
+
+	for (int i = 0; i < 2; i++)
+	{
+		const size_t dash = stem.rfind('-');
+		if (dash == std::string::npos || dash == 0 || stem.size() - dash - 1 < 4)
+			break;
+
+		bool digits = true;
+		for (size_t j = dash + 1; j < stem.size(); j++)
+			digits = digits && stem[j] >= '0' && stem[j] <= '9';
+
+		if (!digits)
+			break;
+
+		stem = stem.substr(0, dash);
+	}
+
+	return stem;
+}
+
+GalleryView::Group GalleryView::group() const
+{
+	const std::string value = Settings::getInstance()->getString("GalleryGroup");
+	return value == "game" ? Group::GAME : value == "date" ? Group::DATE : Group::NONE;
+}
+
+// Puts the captures in order for the way they are grouped (by game, by day, or all together) and makes the rows:
+// the headers of the groups and the rows of thumbnails. The cursor stays on the capture it had.
+void GalleryView::regroup(const std::string& keepPath)
+{
+	const Group mode = group();
+
+	if (mode == Group::GAME)
+	{
+		// the games of the library, to put the name and the console of each capture (built once, it is a lot of files)
+		if (!mGameNamesBuilt)
+		{
+			mGameNamesBuilt = true;
+			mGameNames.clear();
+
+			for (SystemData* system : SystemData::sSystemVector)
+			{
+				if (system->isCollection() || system->hasPlatformId(PlatformIds::IMAGEVIEWER))
+					continue;
+
+				for (FileData* file : system->getRootFolder()->getFilesRecursive(GAME))
+					mGameNames.insert(std::make_pair(Utils::String::toLower(Utils::FileSystem::getStem(file->getPath())), file->getName() + " (" + system->getFullName() + ")"));
+			}
+		}
+
+		for (Entry& entry : mEntries)
+		{
+			const std::string stem = gameStem(entry.name);
+			auto found = mGameNames.find(Utils::String::toLower(stem));
+			entry.game = found != mGameNames.end() ? found->second : stem;
+		}
+
+		std::stable_sort(mEntries.begin(), mEntries.end(), [](const Entry& a, const Entry& b)
+		{
+			const std::string ga = Utils::String::toLower(a.game), gb = Utils::String::toLower(b.game);
+			if (ga != gb)
+				return ga < gb;
+
+			return a.modified != b.modified ? a.modified > b.modified : a.name < b.name;
+		});
+	}
+	else
+	{
+		std::stable_sort(mEntries.begin(), mEntries.end(), [](const Entry& a, const Entry& b)
+		{
+			return a.modified != b.modified ? a.modified > b.modified : a.name < b.name;
+		});
+	}
+
+	mSelected = 0;
+	for (int i = 0; i < (int)mEntries.size(); i++)
+		if (mEntries[i].path == keepPath)
+			mSelected = i;
+
+	// the rows
+	mRowList.clear();
+	mRowOf.assign(mEntries.size(), 0);
+	mThumbs.clear();
+
+	const float headerH = mSize.y() * 0.055f;
+	float y = 0;
+	std::string key;
+	int headerIndex = -1;
+	int inGroup = 0;
+
+	const auto closeGroup = [&]
+	{
+		if (headerIndex >= 0)
+			mRowList[headerIndex].total = std::to_string(inGroup);
+	};
+
+	for (int i = 0; i < (int)mEntries.size();)
+	{
+		const Entry& entry = mEntries[i];
+
+		std::string wanted;
+		std::string title;
+		if (mode == Group::GAME)
+			wanted = title = entry.game;
+		else if (mode == Group::DATE)
+		{
+			wanted = std::to_string(entry.day);
+
+			tm local = {};
+			local.tm_year = entry.day / 10000 - 1900;
+			local.tm_mon = (entry.day / 100) % 100 - 1;
+			local.tm_mday = entry.day % 100;
+			local.tm_hour = 12;
+			mktime(&local);
+
+			char buffer[96];
+			strftime(buffer, sizeof(buffer), "%A %d %B %Y", &local);
+			title = Utils::String::toUpper(buffer);
+		}
+
+		if (mode != Group::NONE && (headerIndex < 0 || wanted != key))
+		{
+			closeGroup();
+			key = wanted;
+			inGroup = 0;
+
+			Row header = { true, title, "", 0, 0, y, headerH };
+			mRowList.push_back(header);
+			headerIndex = (int)mRowList.size() - 1;
+			y += headerH;
+		}
+
+		// the row: up to a row of thumbnails of the same group
+		int count = 0;
+		while (i + count < (int)mEntries.size() && count < mColumns)
+		{
+			const Entry& next = mEntries[i + count];
+			if (mode == Group::GAME && next.game != key)
+				break;
+			if (mode == Group::DATE && std::to_string(next.day) != key)
+				break;
+
+			mRowOf[i + count] = (int)mRowList.size();
+			count++;
+		}
+
+		Row row = { false, "", "", i, count, y, mCell + mGap };
+		mRowList.push_back(row);
+		y += mCell + mGap;
+		inGroup += count;
+		i += count;
+	}
+
+	closeGroup();
+	mContentH = y;
+
+	mTarget = std::min(mTarget, std::max(0.0f, mContentH - mRows * (mCell + mGap)));
+	ensureVisible();
+	mScroll = std::min(mScroll, mTarget);
+	refreshName();
+}
+
+// The rows scroll so that the one with the cursor (and the header of its group, when it is the first one) is in sight
+void GalleryView::ensureVisible()
+{
+	if (mEntries.empty() || mSelected < 0 || mSelected >= (int)mEntries.size())
+	{
+		mTarget = 0;
+		return;
+	}
+
+	const int index = mRowOf[mSelected];
+	float top = mRowList[index].y;
+	if (index > 0 && mRowList[index - 1].header)
+		top = mRowList[index - 1].y;
+
+	const float bottom = mRowList[index].y + mCell;
+	const float view = mRows * (mCell + mGap) - mGap;
+
+	if (top < mTarget)
+		mTarget = top;
+	else if (bottom > mTarget + view)
+		mTarget = bottom - view;
+
+	mTarget = std::max(0.0f, std::min(mTarget, std::max(0.0f, mContentH - view - mGap)));
 }
 
 ImageComponent* GalleryView::thumbnail(int index)
@@ -265,20 +479,39 @@ void GalleryView::refreshName()
 void GalleryView::move(int dx, int dy)
 {
 	const int count = (int)mEntries.size();
-	int next = mSelected + dx + dy * mColumns;
+	if (count == 0)
+		return;
+
+	int next = mSelected;
 
 	if (dx != 0)
 	{
-		// along the row, and from one row to the next
-		next = std::min(std::max(next, 0), count - 1);
+		// along the row, and from one row to the next (and from a group to the next)
+		next = std::min(std::max(mSelected + dx, 0), count - 1);
 	}
-	else if (next < 0 || next >= count)
+	else if (dy != 0)
 	{
-		// down from the last row: the last one; up from the first: stay
-		if (next < 0 || mSelected / mColumns == (count - 1) / mColumns)
+		// the row above or below (the headers of the groups are skipped), in the same column when it has it
+		const int rowIndex = mRowOf[mSelected];
+		const int column = mSelected - mRowList[rowIndex].first;
+
+		int other = rowIndex + dy;
+		while (other >= 0 && other < (int)mRowList.size() && mRowList[other].header)
+			other += dy;
+
+		if (other < 0)
 			return;
 
-		next = count - 1;
+		if (other >= (int)mRowList.size())
+		{
+			// down from the last row: the last one
+			if (mSelected == count - 1)
+				return;
+
+			next = count - 1;
+		}
+		else
+			next = mRowList[other].first + std::min(column, mRowList[other].count - 1);
 	}
 
 	if (next == mSelected)
@@ -287,12 +520,7 @@ void GalleryView::move(int dx, int dy)
 	mSelected = next;
 	Sound::navigation(Sound::Nav::Scroll);
 
-	const int row = mSelected / mColumns;
-	if (row < mTarget)
-		mTarget = (float)row;
-	else if (row > mTarget + mRows - 1)
-		mTarget = (float)(row - mRows + 1);
-
+	ensureVisible();
 	refreshName();
 }
 
@@ -314,14 +542,8 @@ void GalleryView::onShow()
 	mThumbs.clear();
 	load();
 
-	mSelected = 0;
-	for (int i = 0; i < (int)mEntries.size(); i++)
-		if (mEntries[i].path == current)
-			mSelected = i;
-
-	mTarget = std::min(mTarget, (float)std::max(0, mSelected / std::max(1, mColumns)));
-	mScroll = std::min(mScroll, mTarget);
-	refreshName();
+	mGameNamesBuilt = false; // (the library may have changed too)
+	regroup(current);
 }
 
 // Holding A: what can be done with the capture
@@ -363,18 +585,17 @@ void GalleryView::deleteSelected()
 		Utils::FileSystem::removeFile(entry.path);
 
 	mEntries.erase(mEntries.begin() + mSelected);
-	mThumbs.clear();
 
 	if (mEntries.empty())
 	{
+		mThumbs.clear();
 		close();
 		return;
 	}
 
-	mSelected = std::min(mSelected, (int)mEntries.size() - 1);
-	mTarget = std::min(mTarget, (float)std::max(0, mSelected / mColumns));
-	mScroll = std::min(mScroll, mTarget);
-	refreshName();
+	// the same place, or the one that was after it
+	const int keep = std::min(mSelected, (int)mEntries.size() - 1);
+	regroup(mEntries[keep].path);
 }
 
 bool GalleryView::input(InputConfig* config, Input input)
@@ -416,7 +637,80 @@ bool GalleryView::input(InputConfig* config, Input input)
 		return true;
 	}
 
+	if (config->isMappedTo("select", input))
+	{
+		openOptions();
+		return true;
+	}
+
+	if (config->isMappedTo("y", input) && !mEntries.empty())
+	{
+		openCalendar();
+		return true;
+	}
+
 	return GuiComponent::input(config, input);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Select: how the captures are grouped, and the way to a date
+
+void GalleryView::openOptions()
+{
+	mHeldDx = mHeldDy = 0;
+
+	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
+
+	s->addGroup(_("LOOK"));
+	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true);
+
+	s->onFinalize([this]
+	{
+		regroup(mEntries.empty() ? "" : mEntries[mSelected].path);
+	});
+
+	if (!mEntries.empty())
+	{
+		s->addGroup(_("NAVIGATION"));
+		s->addEntry(_("GO TO DATE"), false, [this, s]
+		{
+			GalleryView* self = this;
+			s->close();
+			self->openCalendar();
+		});
+	}
+
+	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
+
+	mWindow->pushGui(s);
+}
+
+// The calendar: the days that have captures have a dot; choosing one goes to its first capture
+void GalleryView::openCalendar()
+{
+	if (mEntries.empty())
+		return;
+
+	mHeldDx = mHeldDy = 0;
+
+	std::set<int> days;
+	for (const Entry& entry : mEntries)
+		days.insert(entry.day);
+
+	mWindow->pushGui(new GuiGalleryCalendar(mWindow, days, mEntries[mSelected].day, [this](int day) { goToDay(day); }));
+}
+
+void GalleryView::goToDay(int day)
+{
+	for (int i = 0; i < (int)mEntries.size(); i++)
+		if (mEntries[i].day == day)
+		{
+			mSelected = i;
+			ensureVisible();
+			refreshName();
+			Sound::navigation(Sound::Nav::Select);
+			return;
+		}
 }
 
 void GalleryView::update(int deltaTime)
@@ -446,12 +740,19 @@ void GalleryView::update(int deltaTime)
 	// the rows glide to where they have to be
 	const float step = std::min(1.0f, deltaTime / 90.0f);
 	mScroll += (mTarget - mScroll) * step;
-	if (fabsf(mTarget - mScroll) < 0.002f)
+	if (fabsf(mTarget - mScroll) < 0.5f)
 		mScroll = mTarget;
 
 	// only what is on screen keeps its picture
-	const int first = std::max(0, (int)floorf(mScroll) * mColumns);
-	const int last = (int)(ceilf(mScroll) + mRows + 1) * mColumns;
+	const float view = mRows * (mCell + mGap);
+	int first = (int)mEntries.size(), last = 0;
+	for (const Row& row : mRowList)
+		if (!row.header && row.y + row.h >= mScroll - (mCell + mGap) && row.y <= mScroll + view + (mCell + mGap))
+		{
+			first = std::min(first, row.first);
+			last = std::max(last, row.first + row.count);
+		}
+
 	for (auto it = mThumbs.begin(); it != mThumbs.end();)
 		it = (it->first < first - mColumns || it->first > last + mColumns) ? mThumbs.erase(it) : std::next(it);
 }
@@ -468,25 +769,40 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 
 	auto theme = ThemeData::getMenuTheme();
 	const float radius = uiRadius();
-	const float shown = mRows + 1.0f;
-	const int firstRow = std::max(0, (int)floorf(mScroll));
-	const int lastRow = (int)ceilf(mScroll + shown);
 
 	// the cells are cut at the band the rows glide in
 	const float bandTop = mTop - mGap * 0.5f;
 	const float bandH = mRows * (mCell + mGap);
 	Renderer::pushClipRect(Renderer::Rect((int)(trans.translation().x()), (int)(trans.translation().y() + bandTop), (int)mSize.x(), (int)bandH));
 
-	for (int row = firstRow; row <= lastRow; row++)
-	{
-		for (int col = 0; col < mColumns; col++)
-		{
-			const int index = row * mColumns + col;
-			if (index >= (int)mEntries.size())
-				break;
+	const float gridW = mColumns * mCell + (mColumns - 1) * mGap;
 
+	for (const Row& row : mRowList)
+	{
+		const float rowY = mTop + row.y - mScroll;
+		if (rowY + row.h < bandTop || rowY > bandTop + bandH)
+			continue;
+
+		if (row.header)
+		{
+			// the title of the group at the left and how many captures it has at the right
+			mHeader->setText(row.text);
+			mHeader->setPosition(mLeft, rowY);
+			mHeader->setSize(gridW * 0.8f, row.h - mGap * 0.4f);
+			mHeader->render(trans);
+
+			mHeaderCount->setText(row.total);
+			mHeaderCount->setPosition(mLeft + gridW * 0.8f, rowY);
+			mHeaderCount->setSize(gridW * 0.2f, row.h - mGap * 0.4f);
+			mHeaderCount->render(trans);
+			continue;
+		}
+
+		for (int col = 0; col < row.count; col++)
+		{
+			const int index = row.first + col;
 			const float x = mLeft + col * (mCell + mGap);
-			const float y = mTop + (row - mScroll) * (mCell + mGap);
+			const float y = rowY;
 
 			Transform4x4f cellTrans = trans;
 			cellTrans.translate(Vector3f(x, y, 0));
@@ -531,6 +847,8 @@ std::vector<HelpPrompt> GalleryView::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
+	prompts.push_back(HelpPrompt("y", _("DATE")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 	return prompts;
 }

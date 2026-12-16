@@ -44,9 +44,31 @@ private:
 		std::string name;
 		long modified;
 		FileData* file;
+		int day;          // year * 10000 + month * 100 + day, of the capture
+		std::string game; // the game it is of ("Name (Console)"), for the groups
 	};
 
+	// What is on the screen is a list of rows: the headers of the groups and the rows of thumbnails
+	struct Row
+	{
+		bool header;
+		std::string text;
+		std::string total; // (headers) how many captures the group has
+		int first;   // the first capture of a row of thumbnails
+		int count;   // how many it has
+		float y;     // from the top of the content
+		float h;
+	};
+
+	enum class Group { NONE, GAME, DATE };
+
 	void load();
+	void regroup(const std::string& keepPath);
+	void ensureVisible();
+	void openOptions();
+	void openCalendar();
+	void goToDay(int day);
+	Group group() const;
 	void relayout();
 	void move(int dx, int dy);
 	void refreshName();
@@ -69,9 +91,16 @@ private:
 	bool mStop = false;
 
 	std::vector<Entry> mEntries;
+	std::vector<Row> mRowList;
+	std::vector<int> mRowOf; // the row of each capture
+	float mContentH = 0;
+	std::map<std::string, std::string> mGameNames; // file name without extension (lower case) -> "Name (Console)"
+	bool mGameNamesBuilt = false;
 	std::map<int, std::unique_ptr<ImageComponent>> mThumbs;
 	std::unique_ptr<TextComponent> mName;
 	std::unique_ptr<TextComponent> mCount;
+	std::unique_ptr<TextComponent> mHeader;      // the title of a group
+	std::unique_ptr<TextComponent> mHeaderCount; // and how many captures it has
 	std::unique_ptr<TextComponent> mEmpty;
 	std::unique_ptr<WallpaperView> mWallpaper;
 
@@ -82,7 +111,7 @@ private:
 	float mGap;
 	float mLeft;
 	float mTop;
-	float mScroll;  // in rows, it follows mTarget
+	float mScroll;  // in pixels, it follows mTarget
 	float mTarget;
 	int mHeldDx, mHeldDy, mHeldMs;
 	MultiStateInput mOKButton;

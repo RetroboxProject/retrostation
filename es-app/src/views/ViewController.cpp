@@ -244,6 +244,12 @@ void ViewController::menuClosed()
 	sMenuClosed = sMenuOrigin >= 0;
 }
 
+void ViewController::menuNavigated()
+{
+	sMenuOrigin = -1;
+	sMenuClosed = false;
+}
+
 // (the first frame with the views in front and no menu over them)
 void ViewController::returnFromMenu()
 {

@@ -323,6 +323,7 @@ void HomeView::relayoutDock()
 			{
 				fwrite(svg.data(), 1, svg.size(), file);
 				fclose(file);
+				Utils::FileSystem::forgetFile(path); // (it was asked for before it existed: the first start did not draw them)
 			}
 			else
 				LOG(LogError) << "Cannot write the dock picture " << path;

@@ -79,6 +79,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSteamGridDbPicker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSideMenu.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGalleryCalendar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.h		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistFilter.h
@@ -244,6 +245,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSteamGridDbPicker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSideMenu.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGalleryCalendar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.cpp		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.cpp	
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistFilter.cpp

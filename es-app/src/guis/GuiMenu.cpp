@@ -180,12 +180,14 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 			addEntry(_("OPEN GAME"), false, [this]
 			{
 				delete this;
+				ViewController::menuNavigated();
 				ViewController::get()->goToTab(TAB_GAME);
 			}, "iconGame");
 
 		addEntry(_("HOME"), false, [this]
 		{
 			delete this;
+			ViewController::menuNavigated();
 			ViewController::get()->closeScreen(); // (the statistics, the gallery or the apps)
 			ViewController::get()->goToTab(TAB_HOME);
 		}, "iconHome");
@@ -194,6 +196,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 			addEntry(_("GAMES LIBRARY"), false, [this]
 			{
 				delete this;
+				ViewController::menuNavigated();
 				ViewController::get()->goToTab(TAB_LIBRARY);
 			}, "iconGames");
 	}

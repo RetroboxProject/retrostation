@@ -1426,6 +1426,11 @@ namespace Utils
 			return buffer.str();
 		}
 
+		void forgetFile(const std::string& fileName)
+		{
+			FileCache::remove(getGenericPath(fileName));
+		}
+
 		void writeAllText(const std::string& fileName, const std::string& text)
 		{
 #if defined(_WIN32)
