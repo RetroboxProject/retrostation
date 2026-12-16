@@ -1,5 +1,7 @@
 #include "scrapers/LibretroThumbnailsScraper.h"
 
+#include <algorithm>
+
 #include "FileData.h"
 #include "Log.h"
 #include "SystemData.h"
@@ -48,8 +50,11 @@ void LibretroThumbnailsScraper::generateRequests(const ScraperSearchParams& para
 	add(params.game->getName());
 
 	// the pictures that the scrape plan takes from here (all of them if it does not say)
+	job.owned = params.ownedIds;
+
+	// (a screenshot of the game is also the one that the media folder of the frontend asks for)
 	for (Kind kind : getAllKinds())
-		if (params.ownedIds.empty() || params.ownedIds.count(getMetadataId(kind)) != 0)
+		if (job.owned.empty() || job.owned.count(getMetadataId(kind)) != 0 || (kind == Kind::Snap && job.owned.count(MetaDataId::FrontScreenshot) != 0))
 			job.kinds.push_back(kind);
 
 	std::vector<Kind> missing;
@@ -195,9 +200,20 @@ void MatchRequest::update()
 			if (result.mdl.get(MetaDataId::Name).empty())
 				result.mdl.set(MetaDataId::Name, found[i].name);
 
+			const std::string url = getPictureUrl(*mJob.system, mJob.kinds[i], found[i].name);
+
+			auto add = [&result, &url](MetaDataId id)
+			{
+				result.urls[id] = ScraperSearchItem(url, ".png");
+				result.importIds.insert(id);
+			};
+
 			const MetaDataId id = getMetadataId(mJob.kinds[i]);
-			result.urls[id] = ScraperSearchItem(getPictureUrl(*mJob.system, mJob.kinds[i], found[i].name), ".png");
-			result.importIds.insert(id);
+			if (mJob.owned.empty() || mJob.owned.count(id) != 0)
+				add(id);
+
+			if (mJob.kinds[i] == Kind::Snap && mJob.owned.count(MetaDataId::FrontScreenshot) != 0)
+				add(MetaDataId::FrontScreenshot);
 		}
 
 	if (result.hasMedia())

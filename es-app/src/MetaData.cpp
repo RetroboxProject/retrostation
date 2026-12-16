@@ -54,6 +54,10 @@ void MetaDataList::initMetadata()
 		{ Thumbnail,        "thumbnail",   MD_PATH,                "",                 false,      _("Box"),				  _("enter path to box"),		 false },
 		{ Icon,             "icon",        MD_PATH,                "",                 false,      _("Icon"),                 _("enter path to icon"),		 true },
 
+		// Not serialized, not editable and not imported: their files are in the media folder of the frontend (a scrape puts them there)
+		{ FrontScreenshot,  "frontscreenshot", MD_PATH,            "",                 true,       _("Screenshot"),           _("enter path to screenshot"), false },
+		{ FrontMedia,       "frontmedia",  MD_PATH,                "",                 true,       _("Physical media"),       _("enter path to physical media"), false },
+
 		{ FanArt,           "fanart",      MD_PATH,                "",                 false,      _("Fan art"),              _("enter path to fan art"),	 true },
 		{ TitleShot,        "titleshot",   MD_PATH,                "",                 false,      _("Title shot"),           _("enter path to title shot"), true },
 		{ Manual,			"manual",	   MD_PATH,                "",                 false,      _("Manual"),               _("enter path to manual"),     true },
@@ -213,7 +217,7 @@ void MetaDataList::loadFromXML(MetaDataListType type, pugi::xml_node& node, Syst
 			continue;
 		}
 
-		if (mdd.id == MetaDataId::GenreIds)
+		if (mdd.id == MetaDataId::GenreIds || mdd.id == MetaDataId::FrontScreenshot || mdd.id == MetaDataId::FrontMedia)
 			continue;
 
 		if (value == mdd.defaultValue)
@@ -292,8 +296,8 @@ void MetaDataList::appendToXML(pugi::xml_node& parent, bool ignoreDefaults, cons
 			continue;
 		}
 
-		// Don't save GenreIds
-		if (mddIter->id == MetaDataId::GenreIds)
+		// Don't save GenreIds, nor the media of the frontend
+		if (mddIter->id == MetaDataId::GenreIds || mddIter->id == MetaDataId::FrontScreenshot || mddIter->id == MetaDataId::FrontMedia)
 			continue;
 
 		auto idx = mIndices[mddIter->id];

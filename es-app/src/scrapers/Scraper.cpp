@@ -16,6 +16,7 @@
 #include "HfsDBScraper.h"
 #include "IGDBScraper.h"
 #include "SteamGridDBScraper.h"
+#include "TileArtScrape.h"
 #include "LibretroThumbnailsScraper.h"
 #include "utils/Uri.h"
 
@@ -374,6 +375,8 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 		case MetaDataId::Magazine: suffix = "magazine"; resize = false;  break;
 		case MetaDataId::Map: suffix = "map"; resize = false; break;
 		case MetaDataId::Cartridge: suffix = "cartridge"; break;
+		case MetaDataId::FrontScreenshot: suffix = "screenshot"; break;
+		case MetaDataId::FrontMedia: suffix = "media"; break;
 		case MetaDataId::Bezel: suffix = "bezel"; resize = false; break;
 		}
 
@@ -407,6 +410,12 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 				{
 					mResult.mdl.set(url.first, finalFile);
 					removeReplacedMedia(previousFile, finalFile);
+
+					// (the media folder of the frontend has no gamelist that says which file is the one: only one is left)
+					if (url.first == MetaDataId::FrontScreenshot || url.first == MetaDataId::FrontMedia)
+						for (const std::string& file : Utils::FileSystem::getDirContent(Utils::FileSystem::getParent(finalFile)))
+							if (file != finalFile && Utils::FileSystem::getStem(file) == Utils::FileSystem::getStem(finalFile))
+								Utils::FileSystem::removeFile(file);
 				}
 
 				if (mResult.urls.find(url.first) != mResult.urls.cend())
@@ -748,6 +757,16 @@ std::string Scraper::getSaveAsPath(FileData* game, const MetaDataId metadataId, 
 	case MetaDataId::Map: suffix = "map"; break;
 	case MetaDataId::Cartridge: suffix = "cartridge"; break;
 	case MetaDataId::Bezel: suffix = "bezel"; break;
+	}
+
+	// What the frontend keeps in its own media folder: ~/.local/share/retrobox/frontend/media/<system>/<game>_<kind>
+	if (metadataId == MetaDataId::FrontScreenshot || metadataId == MetaDataId::FrontMedia)
+	{
+		const std::string folder = TileArtScrape::mediaDir(game->getSystemName());
+		Utils::FileSystem::createDirectory(folder);
+
+		const std::string kind = metadataId == MetaDataId::FrontScreenshot ? "screenshot" : "media";
+		return folder + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + kind + extension;
 	}
 
 	auto system = game->getSourceFileData()->getSystem();

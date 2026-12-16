@@ -81,6 +81,10 @@ enum MetaDataId
 	MultiDisk = 43,
 	Icon = 44,
 
+	// Media that the scrapers save in the folder of the media of the frontend, not in the gamelist (see TileArtScrape)
+	FrontScreenshot = 45,
+	FrontMedia = 46,
+
 	// Important : Control value
 	MetaDataIdCount
 };

@@ -6,6 +6,7 @@
 #include "scrapers/Scraper.h"
 
 #include <memory>
+#include <set>
 
 // Media-only scraper: the screenshot, the front of the box, the logo and the title screen of a game from the
 // libretro-thumbnails collection. There is no account and no limit of requests.
@@ -36,6 +37,7 @@ namespace LibretroScrape
 		FileData* game;
 		std::vector<std::string> names;       // the names to look for, the best first
 		std::vector<Libretro::Kind> kinds;    // the pictures wanted
+		std::set<MetaDataId> owned;           // the resources the scrape plan takes from here (empty: all)
 	};
 
 	typedef std::queue<std::unique_ptr<ScraperRequest>> Queue;

@@ -78,7 +78,9 @@ namespace
 			{ { MetaDataId::Manual,    "Manual",    _("MANUAL"),       Group::Extras }, { Media::Manual },     {}, "ScrapeManual" },
 			{ { MetaDataId::Map,       "Map",       _("MAP"),          Group::Extras }, { Media::Map },        {}, "ScrapeMap" },
 			{ { MetaDataId::TitleShot, "TitleShot", _("TITLE SCREEN"), Group::Extras }, { Media::TitleShot },  {}, "ScrapeTitleShot" },
-			{ { MetaDataId::Cartridge, "Cartridge", _("CARTRIDGE"),    Group::Extras }, { Media::Cartridge },  {}, "ScrapeCartridge" },
+			// These two are kept in the media folder of the frontend, apart from the image of the game (see TileArtScrape)
+			{ { MetaDataId::FrontScreenshot, "FrontScreenshot", _("SCREENSHOT"),      Group::Extras }, { Media::Screenshot }, {}, "ScrapeFrontScreenshot" },
+			{ { MetaDataId::FrontMedia,      "FrontMedia",      _("PHYSICAL MEDIA"),  Group::Extras }, { Media::Cartridge },  {}, "ScrapeFrontMedia" },
 			{ { MetaDataId::Bezel,     "Bezel",     _("BEZEL (16:9)"), Group::Extras }, { Media::Bezel_16_9 }, {}, "ScrapeBezel" }
 		};
 
@@ -98,7 +100,8 @@ namespace
 	{
 		return id == MetaDataId::Image || id == MetaDataId::Thumbnail || id == MetaDataId::Marquee || id == MetaDataId::Icon ||
 			id == MetaDataId::Video || id == MetaDataId::FanArt || id == MetaDataId::BoxBack || id == MetaDataId::Manual ||
-			id == MetaDataId::Map || id == MetaDataId::TitleShot || id == MetaDataId::Cartridge || id == MetaDataId::Bezel;
+			id == MetaDataId::Map || id == MetaDataId::TitleShot || id == MetaDataId::Cartridge || id == MetaDataId::Bezel ||
+			id == MetaDataId::FrontScreenshot || id == MetaDataId::FrontMedia;
 	}
 
 	// IGDB, SteamGridDB and libretro return what they have; the other scrapers look for the picture the settings ask for

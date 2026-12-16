@@ -214,6 +214,7 @@ const std::set<Scraper::ScraperMediaSource>& ScreenScraperScraper::getSupportedM
 		ScraperMediaSource::Ratings,
 		ScraperMediaSource::PadToKey,
 		ScraperMediaSource::Bezel_16_9,
+		ScraperMediaSource::Cartridge,
 		ScraperMediaSource::Region
 	};
 
@@ -815,6 +816,26 @@ void ScreenScraperRequest::processGame(const pugi::xml_document& xmldoc, std::ve
 				}
 			}		
 			
+			// The screenshot and the physical media (cartridge, disc) apart from the image of the game: they are for the
+			// media folder of the frontend. Only a screenshot, never the title screen that "ss" falls back to.
+			if (Settings::getInstance()->getBool("ScrapeFrontScreenshot"))
+			{
+				pugi::xml_node art = findMedia(media_list, { "ss" }, romlang, region);
+				if (art)
+					result.urls[MetaDataId::FrontScreenshot] = ScraperSearchItem(ensureUrl(art.text().get()), art.attribute("format") ? "." + std::string(art.attribute("format").value()) : "");
+				else
+					LOG(LogDebug) << "Failed to find media XML node for screenshot";
+			}
+
+			if (Settings::getInstance()->getBool("ScrapeFrontMedia"))
+			{
+				pugi::xml_node art = findMedia(media_list, { "support-2D", "support-3D" }, romlang, region);
+				if (art)
+					result.urls[MetaDataId::FrontMedia] = ScraperSearchItem(ensureUrl(art.text().get()), art.attribute("format") ? "." + std::string(art.attribute("format").value()) : "");
+				else
+					LOG(LogDebug) << "Failed to find media XML node for physical media";
+			}
+
 			if (Settings::getInstance()->getBool("ScrapeBezel"))
 			{
 				ripList = getRipList("bezel-16-9");

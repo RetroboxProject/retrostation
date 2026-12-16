@@ -287,6 +287,10 @@ std::string TileArtScrape::picturePath(FileData* game, const std::string& kind)
 	if (kind == "banner")
 		return findPicture(game, { "banner", "hero" });
 
+	// what a scrape of ScreenScraper or libretro leaves: a screenshot and the physical media (the cartridge, the disc)
+	if (kind == "screenshot" || kind == "media")
+		return findPicture(game, { kind });
+
 	return "";
 }
 
@@ -323,7 +327,12 @@ std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 		if (stem.compare(0, prefix.size(), prefix) != 0 || !Utils::FileSystem::isImage(file))
 			continue;
 
-		pictures.push_back({ Utils::String::toUpper(stem.substr(prefix.size())) + " (STEAMGRIDDB)", file });
+		// (the pictures of the scrapers of games are not for the tiles)
+		const std::string suffix = stem.substr(prefix.size());
+		if (suffix == "screenshot" || suffix == "media")
+			continue;
+
+		pictures.push_back({ Utils::String::toUpper(suffix) + " (STEAMGRIDDB)", file });
 	}
 
 	return pictures;
