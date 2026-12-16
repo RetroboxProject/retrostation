@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "CollectionSystemManager.h"
 
 #include "guis/GuiInfoPopup.h"
@@ -694,6 +695,7 @@ bool CollectionSystemManager::toggleGameInCollection(FileData* file, const std::
 		}
 
 		sourceSystem->addToIndex(sourceFile);
+		Sound::navigation(Sound::Nav::Favorite);
 		saveToGamelistRecovery(sourceFile);
 		refreshCollectionSystems(sourceFile);
 

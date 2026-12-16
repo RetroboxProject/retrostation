@@ -113,6 +113,7 @@ public:
 
 protected:
 	void onCursorChanged(const CursorState& state) override;
+	void onScroll(int amt) override;
 
 	virtual int onBeforeScroll(int cursor, int direction) override
 	{ 

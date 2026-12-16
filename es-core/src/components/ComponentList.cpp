@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "components/ComponentList.h"
 #include "LocaleES.h"
 #include "TextToSpeech.h"
@@ -206,6 +207,12 @@ void ComponentList::update(int deltaTime)
 				it->component->update(deltaTime);
 		}
 	}
+}
+
+// every step through a menu sounds
+void ComponentList::onScroll(int /*amt*/)
+{
+	Sound::navigation(Sound::Nav::Scroll);
 }
 
 void ComponentList::onCursorChanged(const CursorState& state)

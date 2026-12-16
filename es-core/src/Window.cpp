@@ -20,6 +20,7 @@
 #include "SystemConf.h"
 #include "LocaleES.h"
 #include "AudioManager.h"
+#include "Sound.h"
 #include <SDL_events.h>
 #include <SDL_timer.h>
 #include "ThemeData.h"
@@ -309,8 +310,30 @@ void Window::input(InputConfig* config, Input input)
 		if (mControllerActivity != nullptr)
 			mControllerActivity->input(config, input);
 
-		if (peekGui())
-			peekGui()->input(config, input); // this is where the majority of inputs will be consumed: the GuiComponent Stack
+		GuiComponent* top = peekGui();
+		if (top != nullptr)
+		{
+			// (the component may close itself and be gone after its input: what is needed is read first)
+			const bool ownSounds = top->ownsNavigationSounds();
+			const bool handled = top->input(config, input); // this is where the majority of inputs will be consumed: the GuiComponent Stack
+
+			if (input.value != 0 && Settings::getInstance()->getBool("EnableSounds"))
+			{
+				if (!ownSounds)
+				{
+					// the menus and the popups: choosing, going back, and the options that change with left and right
+					// (up and down sound in the lists themselves)
+					if (handled && config->isMappedTo(BUTTON_BACK, input))
+						Sound::navigation(Sound::Nav::Back);
+					else if (handled && config->isMappedTo(BUTTON_OK, input))
+						Sound::navigation(Sound::Nav::Select);
+					else if (handled && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))
+						Sound::navigation(Sound::Nav::Scroll);
+				}
+				else if (handled && peekGui() != top && (config->isMappedTo("select", input) || config->isMappedTo("start", input) || config->isMappedTo(BUTTON_OK, input)))
+					Sound::navigation(Sound::Nav::Select); // a menu opened over a view
+			}
+		}
 	}
 }
 

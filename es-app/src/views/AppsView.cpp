@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "views/AppsView.h"
 
 #include "ApiSystem.h"
@@ -264,6 +265,7 @@ void AppsView::selectSection(int index)
 	if (index < 0 || index >= (int)mSections.size() || index == mSection)
 		return;
 
+	Sound::navigation(Sound::Nav::SystemBrowse);
 	mSection = index;
 	mSelected = 0;
 	mScroll = mShownScroll = 0;
@@ -433,6 +435,7 @@ void AppsView::move(int dx, int dy)
 	{
 		mSelected = target;
 		ensureVisible();
+		Sound::navigation(Sound::Nav::Scroll);
 	}
 }
 
@@ -442,6 +445,7 @@ void AppsView::activate(int index)
 		return;
 
 	// (what ends the app leads back to Home: see ViewController::launch)
+	Sound::navigation(Sound::Nav::Launch);
 	ViewController::get()->launch(mItems[index]->game);
 }
 

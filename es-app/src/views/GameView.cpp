@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "views/GameView.h"
 #include "views/ImagoPalette.h"
 #include "scrapers/TileArtScrape.h"
@@ -665,6 +666,7 @@ bool GameView::input(InputConfig* config, Input input)
 	{
 		float page = descriptionRect().h * 0.8f;
 		scrollDescription(config->isMappedTo("pageup", input) ? -page : page, true);
+		Sound::navigation(Sound::Nav::Scroll);
 		return true;
 	}
 
@@ -689,6 +691,7 @@ bool GameView::input(InputConfig* config, Input input)
 			mThumb = std::min(std::max(mThumb + d, 0), (int)mThumbs.size() - 1);
 			ensureThumbVisible();
 		}
+		Sound::navigation(Sound::Nav::Scroll);
 		return true;
 	}
 
@@ -698,6 +701,7 @@ bool GameView::input(InputConfig* config, Input input)
 			mFocus = Focus::Actions;
 		else if (mFocus == Focus::Actions && !mThumbs.empty())
 			mFocus = Focus::Gallery;
+		Sound::navigation(Sound::Nav::Scroll);
 		return true;
 	}
 
@@ -715,6 +719,7 @@ bool GameView::input(InputConfig* config, Input input)
 					break;
 				}
 		}
+		Sound::navigation(Sound::Nav::Scroll);
 		return true;
 	}
 
@@ -730,7 +735,10 @@ bool GameView::input(InputConfig* config, Input input)
 				openManual();
 		}
 		else
+		{
+			Sound::navigation(Sound::Nav::Launch);
 			resume();
+		}
 		return true;
 	}
 

@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "views/StatsView.h"
 
 #include "guis/GuiSettings.h"
@@ -344,7 +345,10 @@ void StatsView::rebuild()
 void StatsView::scrollBy(int lines)
 {
 	const float maxScroll = std::max(0.0f, mContentH - mAreaH);
+	const float before = mTarget;
 	mTarget = std::min(std::max(mTarget + lines * mLine, 0.0f), maxScroll);
+	if (mTarget != before)
+		Sound::navigation(Sound::Nav::Scroll);
 }
 
 bool StatsView::input(InputConfig* config, Input input)

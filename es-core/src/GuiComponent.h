@@ -57,6 +57,10 @@ public:
 
 	virtual void	textInput(const char* text);
 	virtual bool	input(InputConfig* config, Input input);
+
+	// The views of the main screen play their own sounds of moving; the menus and popups over them get them from
+	// the Window (the step forward, the step back)
+	virtual bool	ownsNavigationSounds() const { return false; }
 	virtual void	update(int deltaTime);
 	virtual void	render(const Transform4x4f& parentTrans);
 

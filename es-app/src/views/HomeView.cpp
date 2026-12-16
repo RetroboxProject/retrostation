@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "views/HomeView.h"
 
 #include "guis/GuiSettings.h"
@@ -1030,7 +1031,10 @@ void HomeView::move(int dx, int dy)
 void HomeView::launchGame(FileData* game)
 {
 	if (game != nullptr)
+	{
+		Sound::navigation(Sound::Nav::Launch);
 		ViewController::get()->launch(game);
+	}
 	else
 		mWindow->displayNotificationMessage(_("THIS SHORTCUT IS NOT AVAILABLE"));
 }
@@ -1152,12 +1156,25 @@ void HomeView::stepDirection(int dx, int dy)
 {
 	using HomeLayout::Direction;
 
+	// it sounds when something moved: the cursor, the dock, or the tile that is being moved or resized
+	const auto state = [this]
+	{
+		std::string key = std::to_string(mCursorCol) + "," + std::to_string(mCursorRow) + "," + std::to_string(mTileSelected) + "," + std::to_string(mDock) + "," + std::to_string(mDockFocus);
+		if (mTileSelected >= 0 && mTileSelected < (int)mTiles.size())
+			key += "," + std::to_string(mTiles[mTileSelected].col) + "," + std::to_string(mTiles[mTileSelected].row) + "," + std::to_string(mTiles[mTileSelected].w) + "," + std::to_string(mTiles[mTileSelected].h);
+		return key;
+	};
+	const std::string before = state();
+
 	if (mTileMode == TileMode::Move)
 		moveSelectedTile(dx < 0 ? Direction::Left : dx > 0 ? Direction::Right : dy < 0 ? Direction::Up : Direction::Down);
 	else if (mTileMode == TileMode::Resize)
 		resizeSelectedTile(dx, dy);
 	else
 		move(dx, dy);
+
+	if (state() != before)
+		Sound::navigation(Sound::Nav::Scroll);
 }
 
 // The input while a tile is being moved, resized or given a picture

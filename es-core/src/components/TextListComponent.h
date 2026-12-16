@@ -124,7 +124,7 @@ public:
 	Delegate<ILongMouseClickEvent> longMouseClick;
 
 protected:
-	virtual void onScroll(int /*amt*/) { if (!mScrollSound.empty()) Sound::get(mScrollSound)->play(); }
+	virtual void onScroll(int /*amt*/) { if (!mScrollSound.empty()) Sound::get(mScrollSound)->play(); else Sound::navigation(Sound::Nav::Scroll); }
 	virtual void onCursorChanged(const CursorState& state);
 
 private:

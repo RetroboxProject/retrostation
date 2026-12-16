@@ -1,4 +1,5 @@
 #include "views/ViewController.h"
+#include "Sound.h"
 #include "guis/GuiRommDownload.h"
 #include "guis/GuiRommSaves.h"
 #include "SaveStateRepository.h"
@@ -158,6 +159,8 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 	}
 }
 
+static bool sQuietTabs = false; // (the views come back to where they were after a reload: nothing to sound)
+
 void ViewController::startTabTransition(MainTab from, MainTab to)
 {
 	std::string style = sectionTransitionStyle();
@@ -198,6 +201,14 @@ void ViewController::goToTab(MainTab tab)
 	MainTab previous = mTab;
 	mTab = tab;
 	startTabTransition(previous, tab);
+
+	// a step deeper (Home, the library, then the rest) is forward, a step out is back, and between the sections of the
+	// same depth it is a browse
+	if (!sQuietTabs)
+	{
+		const auto depth = [](MainTab t) { return t == TAB_HOME ? 0 : t == TAB_LIBRARY ? 1 : 2; };
+		Sound::navigation(depth(tab) > depth(previous) ? Sound::Nav::Select : depth(tab) < depth(previous) ? Sound::Nav::Back : Sound::Nav::SystemBrowse);
+	}
 
 	auto entering = getTabView(tab);
 	if (entering != nullptr)
@@ -244,7 +255,11 @@ void ViewController::returnFromMenu()
 	sMenuClosed = false;
 
 	if (origin != TAB_GAME && origin != mTab && tabsEnabled())
+	{
+		sQuietTabs = true;
 		goToTab(origin);
+		sQuietTabs = false;
+	}
 }
 
 void ViewController::updateTabs()
@@ -416,6 +431,7 @@ void ViewController::goToNextGameList()
 	assert(mState.viewing == GAME_LIST);
 	SystemData* system = getState().getSystem();
 	assert(system);
+	Sound::navigation(Sound::Nav::QuickSysSelect);
 	goToGameList(system->getNext());
 }
 
@@ -424,6 +440,7 @@ void ViewController::goToPrevGameList()
 	assert(mState.viewing == GAME_LIST);
 	SystemData* system = getState().getSystem();
 	assert(system);
+	Sound::navigation(Sound::Nav::QuickSysSelect);
 	goToGameList(system->getPrev());
 }
 

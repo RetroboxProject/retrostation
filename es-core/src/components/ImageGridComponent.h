@@ -366,7 +366,7 @@ public:
 
 protected:
 	virtual void onCursorChanged(const CursorState& state) override;
-	virtual void onScroll(int /*amt*/) { if (!mScrollSound.empty()) Sound::get(mScrollSound)->play(); }
+	virtual void onScroll(int /*amt*/) { if (!mScrollSound.empty()) Sound::get(mScrollSound)->play(); else Sound::navigation(Sound::Nav::Scroll); }
 
 private:
 	void		resetGrid();

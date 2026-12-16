@@ -27,6 +27,14 @@ std::shared_ptr<Sound> Sound::get(const std::string& path)
 	return sound;
 }
 
+void Sound::navigation(Nav sound)
+{
+	static const char* const files[] = { ":/sounds/systembrowse.wav", ":/sounds/quicksysselect.wav", ":/sounds/select.wav", ":/sounds/back.wav",
+		":/sounds/scroll.wav", ":/sounds/favorite.wav", ":/sounds/launch.wav" };
+
+	Sound::get(files[(int)sound])->play();
+}
+
 std::shared_ptr<Sound> Sound::getFromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element)
 {
 	LOG(LogInfo) << " req sound [" << view << "." << element << "]";

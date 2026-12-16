@@ -1,3 +1,4 @@
+#include "Sound.h"
 #include "views/GalleryView.h"
 
 #include "guis/GuiGameOptions.h"
@@ -284,6 +285,7 @@ void GalleryView::move(int dx, int dy)
 		return;
 
 	mSelected = next;
+	Sound::navigation(Sound::Nav::Scroll);
 
 	const int row = mSelected / mColumns;
 	if (row < mTarget)

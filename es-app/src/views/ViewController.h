@@ -100,6 +100,7 @@ public:
 	void launch(FileData* game, Vector3f centerCameraOn = Vector3f(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f, 0), Vector2f targetSize = Vector2f::Zero()) { launch(game, LaunchGameOptions(), centerCameraOn, targetSize); }
 
 	bool input(InputConfig* config, Input input) override;
+	bool ownsNavigationSounds() const override { return true; } // (the views play their own)
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 
