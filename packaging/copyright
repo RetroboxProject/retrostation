@@ -13,7 +13,7 @@ notices are in /usr/share/doc/retrostation/licenses/:
   nanosvg    Zlib              nanosvg.NOTICE
   rcheevos   MIT               rcheevos.LICENSE
   Open Sans  Apache-2.0        opensans_license.txt
-  Ubuntu     Ubuntu-font-1.0   ubuntu_licence.txt
+  Noto Sans  OFL-1.1           notosans_licence.txt
 
 httplib and miniz-cpp (MIT), miniz (Unlicense), md5 (RSA-MD), gettext.h
 (LGPL-2.1-or-later) and the remaining small sources and fonts (SIL OFL-1.1,

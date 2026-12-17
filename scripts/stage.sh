@@ -61,7 +61,7 @@ mkdir -p "${LIC}"
 install -m 644 "${REPO_ROOT}/packaging/copyright" "${DOC}/copyright"
 install -m 644 "${SRC}/LICENSE.md"                           "${LIC}/batocera-emulationstation.LICENSE.md"
 install -m 644 "${SRC}/opensans_license.txt"                 "${LIC}/opensans_license.txt"
-install -m 644 "${SRC}/ubuntu_licence.txt"                   "${LIC}/ubuntu_licence.txt"
+install -m 644 "${SRC}/notosans_licence.txt"                 "${LIC}/notosans_licence.txt"
 install -m 644 "${SRC}/external/id3v2lib/LICENSE"            "${LIC}/id3v2lib.LICENSE"
 install -m 644 "${SRC}/external/libcheevos/rcheevos/LICENSE" "${LIC}/rcheevos.LICENSE"
 # nanosvg keeps its licence in the header: copy the first comment block.
