@@ -42,11 +42,7 @@ GuiInstallInternal::GuiInstallInternal(Window* window, const std::string& device
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	mBackground.setImagePath(theme->Background.path);
-	mBackground.setEdgeColor(theme->Background.color);
-	mBackground.setCenterColor(theme->Background.centerColor);
-	mBackground.setCornerSize(theme->Background.cornerSize);
-	mBackground.setPostProcessShader(theme->Background.menuShader);
+	mBackground.applyMenuBackground(theme->Background);
 
 	mTitle = std::make_shared<TextComponent>(window, _("INSTALL TO INTERNAL STORAGE"), theme->Title.font, theme->Title.color, ALIGN_CENTER);
 	mMessage = std::make_shared<TextComponent>(window, _("DO NOT TURN OFF THIS DEVICE") + "\n" + _("MIGRATION IN PROGRESS"), theme->Text.font, theme->Text.color, ALIGN_CENTER);

@@ -173,11 +173,7 @@ GuiTask::GuiTask(Window* window, const Options& options)
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	mBackground.setImagePath(theme->Background.path);
-	mBackground.setEdgeColor(theme->Background.color);
-	mBackground.setCenterColor(theme->Background.centerColor);
-	mBackground.setCornerSize(theme->Background.cornerSize);
-	mBackground.setPostProcessShader(theme->Background.menuShader);
+	mBackground.applyMenuBackground(theme->Background);
 
 	mMessage = std::make_shared<TextComponent>(window, "", theme->Text.font, theme->Text.color, ALIGN_CENTER);
 	mMessage->setPadding(Vector4f(Renderer::getScreenWidth() * 0.015f, 0, Renderer::getScreenWidth() * 0.015f, 0));

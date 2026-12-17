@@ -2,14 +2,9 @@
 #ifndef ES_CORE_GUIS_GUI_TEXT_EDIT_POPUP_H
 #define ES_CORE_GUIS_GUI_TEXT_EDIT_POPUP_H
 
-#include "components/ComponentGrid.h"
-#include "components/NinePatchComponent.h"
-#include "GuiComponent.h"
+#include "guis/GuiTextEditPopupBase.h"
 
-class TextComponent;
-class TextEditComponent;
-
-class GuiTextEditPopup : public GuiComponent
+class GuiTextEditPopup : public GuiTextEditPopupBase
 {
 public:
 	GuiTextEditPopup(Window* window, const std::string& title, const std::string& initValue, 
@@ -20,14 +15,7 @@ public:
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:
-	NinePatchComponent mBackground;
-	ComponentGrid mGrid;
-
-	std::shared_ptr<TextComponent> mTitle;
-	std::shared_ptr<TextEditComponent> mText;
 	std::shared_ptr<ComponentGrid> mButtonGrid;
-
-	bool mMultiLine;
 };
 
 #endif // ES_CORE_GUIS_GUI_TEXT_EDIT_POPUP_H

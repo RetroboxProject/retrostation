@@ -1,4 +1,4 @@
-#include "GuiComponent.h"
+#include "guis/GuiTextEditPopupBase.h"
 
 #include "components/NinePatchComponent.h"
 #include "components/ButtonComponent.h"
@@ -7,7 +7,7 @@
 #include "components/TextComponent.h"
 #include <functional>
 
-class GuiTextEditPopupKeyboard : public GuiComponent
+class GuiTextEditPopupKeyboard : public GuiTextEditPopupBase
 {
 public:
 	GuiTextEditPopupKeyboard(Window* window, const std::string& title, const std::string& initValue,
@@ -41,16 +41,10 @@ private:
 	void shiftKeys();
 	void altKeys();
 
-	NinePatchComponent mBackground;
-	ComponentGrid mGrid;
-
-	std::shared_ptr<TextComponent> mTitle;
-	std::shared_ptr<TextEditComponent> mText;
 	std::shared_ptr<ComponentGrid> mKeyboardGrid;
 	
 	std::function<void(const std::string&)> mOkCallback;
 
-	bool mMultiLine;
 	bool mShift = false;	
 	bool mAlt = false;
 };

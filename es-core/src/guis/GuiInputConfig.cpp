@@ -100,11 +100,7 @@ GuiInputConfig::GuiInputConfig(Window* window, InputConfig* target, bool reconfi
 	initInputConfigStructure(target);
 
 	auto theme = ThemeData::getMenuTheme();
-	mBackground.setImagePath(theme->Background.path);
-	mBackground.setEdgeColor(theme->Background.color);
-	mBackground.setCenterColor(theme->Background.centerColor);
-	mBackground.setCornerSize(theme->Background.cornerSize);
-	mBackground.setPostProcessShader(theme->Background.menuShader);
+	mBackground.applyMenuBackground(theme->Background);
 
 	mGrid.setSeparatorColor(theme->Text.separatorColor);
 

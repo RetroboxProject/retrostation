@@ -12,11 +12,7 @@ GuiGridPicker::GuiGridPicker(Window* window, const std::string& title, const std
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	mBox.setImagePath(theme->Background.path);
-	mBox.setEdgeColor(theme->Background.color);
-	mBox.setCenterColor(theme->Background.centerColor);
-	mBox.setCornerSize(theme->Background.cornerSize);
-	mBox.setPostProcessShader(theme->Background.menuShader);
+	mBox.applyMenuBackground(theme->Background);
 	addChild(&mBox);
 
 	mTitle.setFont(theme->Text.font);

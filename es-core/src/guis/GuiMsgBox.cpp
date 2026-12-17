@@ -30,11 +30,7 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 
 	TextToSpeech::getInstance()->say(text);
 
-	mBackground.setImagePath(theme->Background.path);
-	mBackground.setEdgeColor(theme->Background.color);
-	mBackground.setCenterColor(theme->Background.centerColor);
-	mBackground.setCornerSize(theme->Background.cornerSize);
-	mBackground.setPostProcessShader(theme->Background.menuShader);
+	mBackground.applyMenuBackground(theme->Background);
 
 	float width = Renderer::getScreenWidth() * 0.6f; // max width
 	float minWidth = Renderer::getScreenWidth() * 0.3f; // minimum width

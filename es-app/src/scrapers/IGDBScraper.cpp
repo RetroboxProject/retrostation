@@ -153,7 +153,7 @@ void IGDBScraper::generateRequests(const ScraperSearchParams& params, std::queue
 	const std::string cleanName = searchName(params);
 
 	std::string data = "fields id, name, platforms.name, genres.name, game_modes.name, multiplayer_modes.offlinemax, release_dates.date, release_dates.region, release_dates.platform, cover.*, screenshots.*, artworks.*, url, summary, aggregated_rating, involved_companies.company.name, involved_companies.developer, involved_companies.publisher ;";
-	data += " search \"" + cleanName + "\";" +
+	data += " search \"" + cleanName + "\";";
 	data += " limit 10;";
 
 	std::string url = "https://api.igdb.com/v4/games";

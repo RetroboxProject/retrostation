@@ -110,7 +110,7 @@ namespace
 		return TileArtScrape::mediaDir(game->getSystemName()) + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + suffixOf(kind);
 	}
 
-	void download(FlowPtr flow, AssetKind kind, const SteamGridDB::Asset& asset)
+	void download(const FlowPtr& flow, AssetKind kind, const SteamGridDB::Asset& asset)
 	{
 		const std::string base = targetOf(flow->game, kind);
 		std::string extension = Utils::String::toLower(Utils::FileSystem::getExtension(asset.url));
@@ -149,7 +149,7 @@ namespace
 			}));
 	}
 
-	void pick(FlowPtr flow, AssetKind kind, const std::vector<SteamGridDB::Asset>& assets)
+	void pick(const FlowPtr& flow, AssetKind kind, const std::vector<SteamGridDB::Asset>& assets)
 	{
 		flow->window->pushGui(new GuiSteamGridDbPicker(flow->window, titleOf(kind), SteamGridDB::describeGame(flow->found), kind, assets,
 			[flow, kind](GuiSteamGridDbPicker::Result result, const SteamGridDB::Asset& picked)
@@ -160,7 +160,7 @@ namespace
 	}
 
 	// The kinds of picture there are for the game: icons and heroes; box art where there are no icons
-	void offer(FlowPtr flow, const Fetched& fetched)
+	void offer(const FlowPtr& flow, const Fetched& fetched)
 	{
 		struct Kind
 		{
@@ -205,7 +205,7 @@ namespace
 		});
 	}
 
-	void fetchPictures(FlowPtr flow)
+	void fetchPictures(const FlowPtr& flow)
 	{
 		const std::string gameId = flow->found.id;
 		const std::string only = flow->only;

@@ -350,6 +350,15 @@ void NinePatchComponent::setCenterColor(unsigned int centerColor)
 	updateColors();
 }
 
+void NinePatchComponent::applyMenuBackground(const MenuBackground& background)
+{
+	setImagePath(background.path);
+	setEdgeColor(background.color);
+	setCenterColor(background.centerColor);
+	setCornerSize(background.cornerSize);
+	setPostProcessShader(background.menuShader);
+}
+
 void NinePatchComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)
 {
 	GuiComponent::applyTheme(theme, view, element, properties);

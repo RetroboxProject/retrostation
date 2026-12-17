@@ -98,31 +98,11 @@ std::vector<std::vector<const char*>> kbKr{
 
 GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::string& title, const std::string& initValue,
 	const std::function<void(const std::string&)>& okCallback, bool multiLine, const std::string acceptBtnText)
-	: GuiComponent(window), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 6)), mMultiLine(multiLine)
+	: GuiTextEditPopupBase(window, title, initValue, multiLine, 6)
 {
-	setTag("popup");
-
 	mOkCallback = okCallback;
 
-	auto theme = ThemeData::getMenuTheme();
-	mBackground.setImagePath(theme->Background.path);
-	mBackground.setEdgeColor(theme->Background.color);
-	mBackground.setCenterColor(theme->Background.centerColor);
-	mBackground.setCornerSize(theme->Background.cornerSize);
-	mBackground.setPostProcessShader(theme->Background.menuShader);
-
-	addChild(&mBackground);
-	addChild(&mGrid);
-
-	mTitle = std::make_shared<TextComponent>(mWindow, Utils::String::toUpper(title), theme->Title.font, theme->Title.color, ALIGN_CENTER);
-	
 	mKeyboardGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(kbUs[0].size(), kbUs.size() / BUTTON_LAYER_SIZE));
-
-	mText = std::make_shared<TextEditComponent>(mWindow);
-	mText->setValue(initValue);
-
-	if (!multiLine)
-		mText->setCursor(initValue.size());
 
 	// Header
 	mGrid.setEntry(mTitle, Vector2i(0, 0), false, true);

@@ -57,6 +57,9 @@ public:
 
 	void setPostProcessShader(const Renderer::ShaderInfo& shader, bool cacheable = true);
 
+	// Applies the menu background (image, colors, corners, shader) of the current theme
+	void applyMenuBackground(const MenuBackground& background);
+
 	std::shared_ptr<TextureResource> getTexture() { return mTexture; };
 
 private:
