@@ -103,6 +103,9 @@ public:
 	void releaseBlack();
 	bool isScreenSaverRendering() const { return mRenderScreenSaver; }
 
+	// The size in pixels of the font of the clock: what no text of the notifications is smaller than
+	int getClockFontSize() const;
+
 	void postToUiThread(const std::function<void()>& func, void* data = nullptr);
 	void unregisterPostedFunctions(void* data);
 	void reactivateGui();

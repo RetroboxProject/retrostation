@@ -557,8 +557,23 @@ struct HotkeyChord
 	GameSession::HotkeyShortcut armed = GameSession::HotkeyShortcut::None;
 };
 
+// Whether this button is the hotkey and nothing else: a button of its own (Home, Guide) and not one that
+// has another function in ES (Select, Start, a face button...), which never does anything by itself as the hotkey
+static bool isDedicatedHotkey(InputConfig* config, const Input& input)
+{
+	static const char* const functions[] = { "a", "b", "x", "y", "start", "select", "up", "down", "left", "right",
+		"pageup", "pagedown", "l2", "r2", "l3", "r3" };
+
+	for (const char* name : functions)
+		if (config->isMappedTo(name, input))
+			return false;
+
+	return true;
+}
+
 // What the hotkey does while ES is in front, per controller:
-// - a tap of a dedicated hotkey (Home/Guide, not a button of the games) goes to Home;
+// - a tap of a dedicated hotkey (Home/Guide, not a button of the games) is the Tap shortcut: main.cpp turns it
+//   into the Now playing screen (the app itself, for an app) with something open, or the games from Home;
 // - Hotkey + A (setting HomeHomeButton) goes to Home too, and it is the way when the hotkey is Select;
 // - Hotkey + B (setting HomeNowPlayingButton) goes to the Now playing screen.
 // They act when the button is let go, not when it goes down: the game must not see the press go by as it
@@ -589,7 +604,7 @@ static GameSession::HotkeyShortcut hotkeyShortcut(const SDL_Event& event, std::m
 	{
 		if (pressed)
 		{
-			chord.dedicated = !config->isMappedTo("select", input);
+			chord.dedicated = isDedicatedHotkey(config, input);
 			chord.alone = true;
 			chord.downAt = SDL_GetTicks();
 			chord.armed = Shortcut::None;
@@ -601,7 +616,7 @@ static GameSession::HotkeyShortcut hotkeyShortcut(const SDL_Event& event, std::m
 			chord.alone = false;
 			chord.armed = Shortcut::None;
 			chord.hotkey = false;
-			return tap ? Shortcut::Home : Shortcut::None;
+			return tap ? Shortcut::Tap : Shortcut::None;
 		}
 
 		chord.hotkey = pressed;

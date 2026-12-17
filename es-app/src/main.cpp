@@ -984,7 +984,24 @@ int main(int argc, char* argv[])
 						if (window.isScreenSaverRendering())
 							window.cancelScreenSaver();
 						else if (window.peekGui() == ViewController::get() && ViewController::get()->tabsEnabled())
-							ViewController::get()->goToTab(shortcut == GameSession::HotkeyShortcut::Home ? TAB_HOME : TAB_GAME);
+						{
+							ViewController* views = ViewController::get();
+							if (shortcut == GameSession::HotkeyShortcut::Tap)
+							{
+								// something open: its screen, or the app itself; nothing open: from Home, the games
+								if (GameSession::isActive())
+								{
+									if (GameSession::runningIsApp())
+										GameSession::resume();
+									else
+										views->goToTab(TAB_GAME);
+								}
+								else if (views->getTab() == TAB_HOME)
+									views->goToTab(TAB_LIBRARY);
+							}
+							else
+								views->goToTab(shortcut == GameSession::HotkeyShortcut::Home ? TAB_HOME : TAB_GAME);
+						}
 
 						continue;
 					}

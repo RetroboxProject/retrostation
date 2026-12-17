@@ -70,6 +70,11 @@ Window::~Window()
 	delete mHelp;
 }
 
+int Window::getClockFontSize() const
+{
+	return mClock ? mClock->getFont()->getSize() : 0;
+}
+
 void Window::pushGui(GuiComponent* gui)
 {
 	resetMenuBackgroundShader();

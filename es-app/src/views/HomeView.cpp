@@ -1948,9 +1948,6 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 
 		view.icon->render(tileTrans);
 
-		// the light and shade go over the picture, not under it
-		drawVolume(mWindow, tileTrans, x0, y0, iw, ih, radius);
-
 		float fade = std::min(w, h) * 0.12f;
 		const unsigned int dark = 0x00000060, none = 0x00000000;
 
@@ -1974,6 +1971,9 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	}
 	else
 		view.icon->render(tileTrans);
+
+	// the light and shade of the tile go over what it shows (a picture, an icon), never under it, and under the words
+	drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
 	if (!labels)
 		return;
@@ -2043,9 +2043,11 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	const unsigned int widget = widgetColor(tile.kind);
 	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
-	{
+	// (the tiles that show a picture have it over what they show: see renderRunning)
+	const bool showsRunning = (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive() && view.small) ||
+		((tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue) && view.small && view.label && view.icon);
+	if (!showsRunning)
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
-	}
 
 	unsigned int textColor = widget != 0 ? 0xFFFFFFFF : theme->Text.color;
 

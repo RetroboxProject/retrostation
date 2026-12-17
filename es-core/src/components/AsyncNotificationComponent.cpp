@@ -8,8 +8,25 @@
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
 #include <algorithm>
+#include <cmath>
 
 #define PADDING_PX  (Renderer::getScreenWidth()*0.01)
+
+namespace
+{
+	// A font of this path and size in pixels (the sizes of the fonts are scaled when they are made)
+	std::shared_ptr<Font> fontOf(const std::string& path, int pixels)
+	{
+		const float scale = std::max(0.01f, Renderer::ScreenSettings::fontScale());
+		return Font::get((int)std::ceil(pixels / scale), path);
+	}
+
+	// The font, or the same one at the least size in pixels
+	std::shared_ptr<Font> atLeast(const std::shared_ptr<Font>& font, int pixels)
+	{
+		return font->getSize() >= pixels ? font : fontOf(font->getPath(), pixels);
+	}
+}
 
 AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool actionLine)
 	: GuiComponent(window)
@@ -28,14 +45,17 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 
 	auto theme = ThemeData::getMenuTheme();
 
+	// the text is never smaller than the one of the clock, whatever the theme says
+	const std::shared_ptr<Font> bodyFont = atLeast(theme->TextSmall.font, window->getClockFontSize());
+
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
-	mMinTextWidth = theme->TextSmall.font->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
+	mMinTextWidth = bodyFont->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
 	mStdTextWidth = mMinTextWidth;
 
 	// the title is bold: the bold of the same font when it has one, else Noto Sans Bold, else the normal font
-	std::shared_ptr<Font> titleFont = theme->TextSmall.font;
+	std::shared_ptr<Font> titleFont = bodyFont;
 	{
-		std::string path = theme->TextSmall.font->getPath();
+		std::string path = bodyFont->getPath();
 		std::string bold;
 		const size_t pos = path.find("Regular");
 		if (pos != std::string::npos)
@@ -48,12 +68,12 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 			bold = Font::getNotoSansPath(true);
 
 		if (!bold.empty() && ResourceManager::getInstance()->fileExists(bold))
-			titleFont = Font::get(theme->TextSmall.font->getSize(), bold);
+			titleFont = fontOf(bold, bodyFont->getSize());
 	}
 
 	mLines[0] = new TextComponent(mWindow, "", titleFont, theme->TextSmall.color, ALIGN_LEFT);
-	mLines[1] = new TextComponent(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT);
-	mLines[2] = actionLine ? new TextComponent(mWindow, "", theme->TextSmall.font, theme->Text.color, ALIGN_LEFT) : nullptr;
+	mLines[1] = new TextComponent(mWindow, "", bodyFont, theme->Text.color, ALIGN_LEFT);
+	mLines[2] = actionLine ? new TextComponent(mWindow, "", bodyFont, theme->Text.color, ALIGN_LEFT) : nullptr;
 
 	mIcon = new TextComponent(mWindow, "", Font::get((int)(Renderer::getScreenHeight() * 0.045f)), theme->TextSmall.color, ALIGN_CENTER);
 	mImage = nullptr;
@@ -197,7 +217,7 @@ void AsyncNotificationComponent::layout()
 	const bool hasIcon = !hasImage && !mIcon->getValue().empty();
 	mIcon->setVisible(hasIcon);
 
-	float lineH = theme->TextSmall.font->getHeight();
+	float lineH = mLines[1]->getFont()->getHeight();
 
 	float textW = 0;
 	float textH = 0;

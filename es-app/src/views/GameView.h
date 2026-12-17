@@ -106,7 +106,7 @@ private:
 	std::vector<Fact> mFacts;
 	std::unique_ptr<TextComponent> mResumeText;
 	std::unique_ptr<TextComponent> mEmpty;
-	std::unique_ptr<ImageComponent> mStar;     // the star of the favorites (the one of the imago theme)
+	std::unique_ptr<ImageComponent> mIconImages[3]; // the pictures of the icons: manual, favorite (the star of the imago theme), achievements
 
 	std::vector<Thumb> mThumbs;
 

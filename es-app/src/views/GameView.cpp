@@ -38,8 +38,6 @@ namespace
 	const char* GLYPH_PLAY = "\xef\x81\x8b";
 	const char* GLYPH_FILM = "\xef\x80\x88";
 
-	const char* GLYPH_BOOK = "\xef\x80\xad";
-	const char* GLYPH_TROPHY = "\xef\x82\x91";
 
 
 	// automatic scroll of the description (pixels per second at 720 lines), and its pauses
@@ -922,35 +920,25 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		Renderer::setMatrix(trans);
 		drawButton(mWindow, trans, r, marked ? (focus ? 0xF0A820FF : 0xE09A18FF) : buttonFill(focus, enabled), focus, theme->Text.color, line, true);
 
-		if (i == 1)
+		// the icons are pictures (white, tinted), centered on the circle by their own shape: the glyphs of a font
+		// have their own space above and below and never sit at the center of it
+		if (mIconImages[i] == nullptr)
 		{
-			// the star is the one of the imago theme
-			if (mStar == nullptr)
-			{
-				mStar.reset(new ImageComponent(mWindow));
-				mStar->setIsLinear(true);
-				mStar->setImage(":/star_inset.svg");
-				mStar->setOrigin(0.5f, 0.5f);
-			}
+			static const char* const files[] = { ":/dock/manual.svg", ":/star_inset.svg", ":/dock/trophy.svg" };
 
-			mStar->setResize(r.w * 0.62f, r.h * 0.62f);
-			mStar->setPosition(r.x + r.w / 2.0f, r.y + r.h / 2.0f);
-			mStar->setColorShift(marked ? 0xFFFFFFFF : withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
-			mStar->render(trans);
-			continue;
+			mIconImages[i].reset(new ImageComponent(mWindow));
+			mIconImages[i]->setIsLinear(true);
+			mIconImages[i]->setImage(files[i]);
+			mIconImages[i]->setOrigin(0.5f, 0.5f);
 		}
 
-		const char* glyph = i == 0 ? GLYPH_BOOK : GLYPH_TROPHY;
-
-		TextComponent text(mWindow);
-		text.setFont(Font::get((int)(r.h * 0.5f), ":/fontawesome-webfont.ttf"));
-		text.setText(glyph);
-		text.setHorizontalAlignment(ALIGN_CENTER);
-		text.setVerticalAlignment(ALIGN_CENTER);
-		text.setPosition((float)r.x, (float)r.y);
-		text.setSize((float)r.w, (float)r.h);
-		text.setColor(withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
-		text.render(trans);
+		// (the star is drawn larger: its shape is lighter than the others')
+		const float fill = i == 1 ? 0.62f : 0.52f;
+		mIconImages[i]->setResize(r.w * fill, r.h * fill);
+		// (the book spans a little lower than the middle of its picture: it is moved up to the center of the circle)
+		mIconImages[i]->setPosition(r.x + r.w / 2.0f, r.y + r.h / 2.0f - (i == 0 ? r.h * fill / 24.0f : 0.0f));
+		mIconImages[i]->setColorShift(marked ? 0xFFFFFFFF : withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
+		mIconImages[i]->render(trans);
 	}
 }
 

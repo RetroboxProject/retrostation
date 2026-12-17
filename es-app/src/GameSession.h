@@ -64,10 +64,11 @@ public:
 	// (releases still go through, so nothing stays held).
 	static bool dropsInputWhileAway(const SDL_Event& event);
 
-	// What the hotkey asks for while ES is in front of a running game (see GameSession.cpp): a tap of a
-	// dedicated hotkey, or Hotkey + A (setting HomeHomeButton), goes Home; Hotkey + B (HomeNowPlayingButton)
-	// goes to the Now playing screen. The result is the one the event completes.
-	enum class HotkeyShortcut { None, Home, NowPlaying };
+	// What the hotkey asks for while ES is in front (see GameSession.cpp): a tap of a dedicated hotkey (a
+	// button that does nothing else) is Tap, which the caller reads against what is open; Hotkey + A (setting
+	// HomeHomeButton) goes Home; Hotkey + B (HomeNowPlayingButton) goes to the Now playing screen. The result
+	// is the one the event completes.
+	enum class HotkeyShortcut { None, Tap, Home, NowPlaying };
 	static HotkeyShortcut hotkeyShortcut(const SDL_Event& event);
 
 	// Asks the running game to quit, from wherever ES is (a no-op without a session)
