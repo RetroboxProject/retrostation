@@ -171,10 +171,13 @@ namespace
 		X509_gmtime_adj(X509_getm_notAfter(certificate), 24 * 3600);
 		X509_set_pubkey(certificate, key);
 
-		X509_NAME* name = X509_get_subject_name(certificate);
+		// (a name of our own: X509_get_subject_name is const in the newest OpenSSL)
+		X509_NAME* name = X509_NAME_new();
 		X509_NAME_add_entry_by_txt(name, "O", MBSTRING_ASC, (const unsigned char*)"Retrobox", -1, -1, 0);
 		X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC, (const unsigned char*)"Retrobox", -1, -1, 0);
+		X509_set_subject_name(certificate, name);
 		X509_set_issuer_name(certificate, name);
+		X509_NAME_free(name);
 
 		// the name browsers check: the address itself
 		X509V3_CTX extensions;
