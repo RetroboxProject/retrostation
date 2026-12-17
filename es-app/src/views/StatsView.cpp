@@ -121,9 +121,9 @@ void StatsView::openOptions()
 	mWindow->pushGui(s);
 }
 
-void StatsView::addBox(float x, float y, float w, float h, unsigned int color)
+void StatsView::addBox(float x, float y, float w, float h, unsigned int color, bool volume)
 {
-	(mScrolling ? mScrollBoxes : mBoxes).push_back({ x, y, w, h, color, uiRadius() });
+	(mScrolling ? mScrollBoxes : mBoxes).push_back({ x, y, w, h, color, uiRadius(), volume });
 }
 
 void StatsView::addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color, bool title)
@@ -199,7 +199,7 @@ void StatsView::rebuild()
 	const float W = mSize.x(), H = mSize.y();
 	const float margin = W * 0.03f;
 	const float gap = H * 0.025f;
-	const float top = H * 0.115f;
+	const float top = H * 0.095f;
 	const float chooserH = H * 0.06f;
 	const float rowOneY = top + chooserH + gap;
 	const float rowOneH = H * 0.2f;
@@ -229,7 +229,7 @@ void StatsView::rebuild()
 	for (int i = 0; i < 3; i++)
 	{
 		const float x = col(i);
-		addBox(x, rowOneY, colW, rowOneH, bigs[i].color);
+		addBox(x, rowOneY, colW, rowOneH, bigs[i].color, true);
 		addText(bigs[i].head, x + colW * 0.06f, rowOneY + rowOneH * 0.08f, colW * 0.88f, rowOneH * 0.2f, rowOneH * 0.14f, ALIGN_LEFT, white, true);
 		addText(bigs[i].value, x + colW * 0.06f, rowOneY + rowOneH * 0.28f, colW * 0.88f, rowOneH * 0.42f, rowOneH * 0.34f, ALIGN_LEFT, white, true);
 		addText(bigs[i].foot, x + colW * 0.06f, rowOneY + rowOneH * 0.72f, colW * 0.88f, rowOneH * 0.18f, rowOneH * 0.12f, ALIGN_LEFT, 0xFFFFFFC8);
@@ -245,7 +245,7 @@ void StatsView::rebuild()
 
 	// the lists: they scroll in the room that is left under the numbers
 	mAreaY = rowOneY + rowOneH + gap;
-	mAreaH = H - H * 0.085f - mAreaY;
+	mAreaH = H - H * 0.105f - mAreaY;
 
 	std::vector<GameStat> byTime = games;
 	std::stable_sort(byTime.begin(), byTime.end(), [](const GameStat& a, const GameStat& b) { return a.seconds > b.seconds; });
@@ -289,7 +289,7 @@ void StatsView::rebuild()
 
 	auto panel = [&](int i, const std::string& head)
 	{
-		addBox(col(i), 0, colW, panelH, (text & 0xFFFFFF00) | (lightScheme() ? 0x1C : 0x14));
+		addBox(col(i), 0, colW, panelH, (text & 0xFFFFFF00) | (lightScheme() ? 0x1C : 0x14), true);
 		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, headH * 0.5f, ALIGN_LEFT, text, true);
 	};
 
@@ -440,7 +440,11 @@ void StatsView::render(const Transform4x4f& parentTrans)
 	{
 		Renderer::setMatrix(t);
 		if (box.h > uiLine() * 3 && box.w > uiLine() * 3 && box.radius > 0 && box.h > box.radius * 1.5f)
+		{
 			drawPanel(box.x, box.y, box.w, box.h, box.color, box.radius);
+			if (box.volume)
+				drawVolume(mWindow, t, box.x, box.y, box.w, box.h, box.radius);
+		}
 		else
 			Renderer::drawRect(box.x, box.y, box.w, box.h, box.color);
 	};

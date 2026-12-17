@@ -68,6 +68,10 @@ bool lightScheme();
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
+// Light and shade over a shape that was drawn with drawPanel (a highlight along the top, a shadow along the bottom and a
+// thin rim), so that it looks a little solid. Drawn with `trans`, over the fill and under whatever goes on the shape.
+void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius);
+
 // The background of the views of the tabs (Apps, Gallery, Stats): a gradient of grays that follows the scheme
 void drawViewBackground(float width, float height);
 

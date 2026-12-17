@@ -5,6 +5,11 @@
 #include "ThemeData.h"
 #include "LocaleES.h"
 #include "Window.h"
+#include "components/ImageComponent.h"
+#include "Paths.h"
+#include "utils/FileSystemUtil.h"
+#include <map>
+#include <memory>
 
 #include <algorithm>
 #include <cmath>
@@ -248,4 +253,73 @@ void drawEdgeFades(float width, float height)
 
 	Renderer::bindTexture(0);
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
+}
+
+// (one window, so one set of pictures) A picture of light and shade for a shape of this size: a highlight along the top, a shadow along the bottom and a thin
+// rim that is light above and dark below. It goes over the fill of the shape, under what is drawn on it.
+static std::map<std::string, std::unique_ptr<ImageComponent>> volumes;
+
+static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
+{
+	// Sizes are rounded up to a multiple of 4 so that many shapes share one picture; the picture is then resized to the real size
+	const auto quantize = [](float v) { return std::max(4, ((int)std::ceil(v) + 3) / 4 * 4); };
+	const int pw = quantize(w), ph = quantize(h);
+	const int pr = std::max(0, (int)std::round(std::min(radius * pw / std::max(w, 1.0f), std::min(pw, ph) / 2.0f)));
+	const std::string key = std::to_string(pw) + "x" + std::to_string(ph) + "_" + std::to_string(pr) + (lightScheme() ? "l" : "d");
+
+	auto found = volumes.find(key);
+	if (found != volumes.end())
+	{
+		found->second->setResize(w, h);
+		return found->second.get();
+	}
+
+	// Only a few shapes are in use at any time; when the sizes change a lot (editing the tiles, say) start again
+	// instead of keeping every picture. The caller uses the picture straight away, so none is in use here.
+	if (volumes.size() >= 24)
+		volumes.clear();
+
+	const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
+	Utils::FileSystem::createDirectory(folder);
+	const std::string path = folder + "/volume_" + key + ".svg";
+
+	// under a light scheme the highlight is hardly seen, so the shade does more of the work
+	const std::string top = lightScheme() ? "0.32" : "0.24", bottom = lightScheme() ? "0.10" : "0.13";
+	const std::string size = std::to_string(pw) + "\" height=\"" + std::to_string(ph);
+	const std::string rect = "x=\"0.75\" y=\"0.75\" width=\"" + std::to_string(pw - 1.5f) + "\" height=\"" + std::to_string(ph - 1.5f) + "\" rx=\"" + std::to_string(std::max(0.0f, pr - 0.75f)) + "\"";
+
+	const std::string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + size + "\" viewBox=\"0 0 " + std::to_string(pw) + " " + std::to_string(ph) + "\">"
+		"<defs><linearGradient id=\"v\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
+		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"" + top + "\"/><stop offset=\"0.25\" stop-color=\"#ffffff\" stop-opacity=\"0.07\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
+		"<stop offset=\"0.55\" stop-color=\"#000000\" stop-opacity=\"0.0\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"" + bottom + "\"/></linearGradient>"
+		"<linearGradient id=\"r\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
+		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.6\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
+		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.35\"/></linearGradient></defs>"
+		"<rect " + rect + " fill=\"url(#v)\"/><rect " + rect + " fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/></svg>";
+
+	if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)
+	{
+		FILE* file = fopen(path.c_str(), "wb");
+		if (file != nullptr)
+		{
+			fwrite(svg.data(), 1, svg.size(), file);
+			fclose(file);
+			Utils::FileSystem::forgetFile(path);
+		}
+	}
+
+	auto image = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+	image->setIsLinear(true);
+	image->setImage(path);
+	image->setResize(w, h);
+	image->setOrigin(0.0f, 0.0f);
+	return (volumes[key] = std::move(image)).get();
+}
+
+void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius)
+{
+	ImageComponent* volume = volumeFor(window, w, h, std::min(radius, std::min(w, h) / 2));
+	volume->setPosition(x, y);
+	volume->render(trans);
+	Renderer::setMatrix(trans);
 }

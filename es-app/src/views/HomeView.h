@@ -181,9 +181,6 @@ private:
 	// The shapes behind the icons are pictures drawn with smooth edges (the geometry of the renderer has jagged ones);
 	// index 0 is the circle at rest, 1 the one under the cursor (which has the ring)
 	std::unique_ptr<ImageComponent> mDockDisc[2], mDockShadow[2], mDockRing;
-	// Light and shade laid over a shape (a circle or a rounded rectangle) so that it looks a little solid; one picture for each size
-	ImageComponent* volumeFor(float w, float h, float radius);
-	std::map<std::string, std::unique_ptr<ImageComponent>> mVolumes;
 	// feedback of the pointer: the icon under the mouse, the one that is pressed, and how light each one is (it eases to its target)
 	int mDockHover = -1;
 	int mDockPressed = -1;
