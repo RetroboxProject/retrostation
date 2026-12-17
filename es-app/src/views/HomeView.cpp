@@ -615,7 +615,7 @@ void HomeView::relayoutTiles(bool reuse)
 			}
 			else
 			{
-				float side = labels ? std::max(8.0f, std::min(w - 2 * pad, h - headH - titleH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * pad - 2 * inset);
+				float side = labels ? std::max(8.0f, std::min(w - 2 * pad, h - headH - titleH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
 				view.icon->setMaxSize(side, side);
 				view.icon->setPosition(w / 2, h / 2);
 
@@ -1968,6 +1968,16 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), faint(0x18), radius);
 		view.initial->setColor(ink);
 		view.initial->render(tileTrans);
+	}
+	else if (!labels && view.icon->hasImage())
+	{
+		// the icon of a shortcut fills the tile: a whole square (as the ones of SteamGridDB) follows its corners
+		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
+		Renderer::setMatrix(tileTrans);
+		std::vector<Renderer::Vertex> shape = Renderer::createRoundRect(x0, y0, iw, ih, radius);
+		Renderer::setStencil(shape.data(), shape.size());
+		view.icon->render(tileTrans);
+		Renderer::disableStencil();
 	}
 	else
 		view.icon->render(tileTrans);
