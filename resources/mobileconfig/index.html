@@ -198,7 +198,7 @@ button:disabled { opacity: .45; cursor: default; }
       control = el("span", { "class": "switch" }, [box, el("span")]);
     } else if (f.type === "secret") {
       var pill = el("span", { "class": "pill " + (f.set ? "on" : "off"), text: f.set ? data.ui.isSet : data.ui.notSet });
-      var input = el("input", { type: "password", id: id, autocomplete: "new-password", autocapitalize: "none", spellcheck: "false" });
+      var input = el("input", { type: "password", id: id, autocomplete: "new-password", autocapitalize: "none", autocorrect: "off", spellcheck: "false" });
       input.placeholder = f.set ? data.ui.keep : "";
       input.value = edits[f.name] || "";
       var clear = el("button", { type: "button", "class": "link", text: clears[f.name] ? data.ui.undo : data.ui.clear });
@@ -207,7 +207,7 @@ button:disabled { opacity: .45; cursor: default; }
       clear.addEventListener("click", function () { clears[f.name] = !clears[f.name]; delete edits[f.name]; render(); });
       control = el("div", { "class": "line" }, [input, pill].concat(f.set || clears[f.name] ? [clear] : []));
     } else {
-      var text = el("input", { type: "text", id: id, autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
+      var text = el("input", { type: "text", id: id, autocomplete: "off", autocapitalize: "none", autocorrect: "off", spellcheck: "false" });
       text.value = Object.prototype.hasOwnProperty.call(edits, f.name) ? edits[f.name] : f.value;
       text.addEventListener("input", function () { edits[f.name] = text.value; row.classList.toggle("dirty", isDirty(f)); refreshState(); });
       control = text;
@@ -221,6 +221,14 @@ button:disabled { opacity: .45; cursor: default; }
 
   function render() {
     if (!data) return;
+    if (data.sections.length === 0) {
+      $("sections").textContent = "";
+      $("page").textContent = "";
+      $("page").appendChild(el("div", { "class": "closed", text: data.ui.empty }));
+      $("changes").hidden = true;
+      $("apply").disabled = true; $("cancel").disabled = true;
+      return;
+    }
     var s = data.sections[section];
     tabs($("sections"), data.sections.map(function (x) { return x.title; }), section, function (i) { section = i; group = 0; render(); });
 

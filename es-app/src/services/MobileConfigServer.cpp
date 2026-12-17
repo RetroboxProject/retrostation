@@ -3,14 +3,11 @@
 #include "httplib.h"
 
 #include "LocaleES.h"
+#include "services/MobileConfigSchema.h"
 #include "Log.h"
-#include "RetroAchievements.h"
-#include "Settings.h"
-#include "SystemConf.h"
-#include "ThreadedHasher.h"
+#include "services/MobileConfigSchema.h"
 #include "Window.h"
 #include "resources/ResourceManager.h"
-#include "scrapers/SteamGridDBApi.h"
 
 #include <openssl/bn.h>
 #include <openssl/ec.h>
@@ -36,66 +33,6 @@ namespace
 {
 	// How long the UI thread has to answer what a request asks of it
 	const std::chrono::seconds UI_TIMEOUT(5);
-
-	// The longest text of a field
-	const size_t MAX_VALUE_LENGTH = 256;
-
-	enum class Store { Settings, SystemConf };
-	enum class Kind { Switch, Text, Secret };
-
-	// What the page can set: its name in the page, where it is kept and how it is edited
-	struct FieldDef
-	{
-		const char* name;
-		Store store;
-		const char* key;
-		Kind kind;
-	};
-
-	const std::vector<FieldDef>& fieldDefs()
-	{
-		static const std::vector<FieldDef> defs =
-		{
-			{ "retroachievements.enabled",  Store::SystemConf, "global.retroachievements",          Kind::Switch },
-			{ "retroachievements.username", Store::SystemConf, "global.retroachievements.username", Kind::Text },
-			{ "retroachievements.password", Store::SystemConf, "global.retroachievements.password", Kind::Secret },
-			{ "screenscraper.username",     Store::Settings,   "ScreenScraperUser",                 Kind::Text },
-			{ "screenscraper.password",     Store::Settings,   "ScreenScraperPass",                 Kind::Secret },
-			{ "igdb.client_id",             Store::Settings,   "IGDBClientID",                      Kind::Text },
-			{ "igdb.client_secret",         Store::Settings,   "IGDBSecret",                        Kind::Secret },
-			{ "steamgriddb.api_key",        Store::Settings,   SteamGridDB::API_KEY_SETTING,        Kind::Secret }
-		};
-
-		return defs;
-	}
-
-	const FieldDef* findField(const std::string& name)
-	{
-		for (const FieldDef& def : fieldDefs())
-			if (name == def.name)
-				return &def;
-
-		return nullptr;
-	}
-
-	std::string readValue(const FieldDef& def)
-	{
-		return def.store == Store::Settings ? Settings::getInstance()->getString(def.key) : SystemConf::getInstance()->get(def.key);
-	}
-
-	// Returns whether it changed
-	bool writeValue(const FieldDef& def, const std::string& value)
-	{
-		if (readValue(def) == value)
-			return false;
-
-		if (def.store == Store::Settings)
-			Settings::getInstance()->setString(def.key, value);
-		else
-			SystemConf::getInstance()->set(def.key, value);
-
-		return true;
-	}
 
 	std::string randomHex(size_t bytes)
 	{
@@ -125,15 +62,6 @@ namespace
 			diff |= (unsigned char)(a[i] ^ b[i]);
 
 		return diff == 0;
-	}
-
-	// A text a person typed: nothing in it that is not a letter, a digit, a sign or a space
-	bool validText(const std::string& text)
-	{
-		if (text.size() > MAX_VALUE_LENGTH)
-			return false;
-
-		return std::none_of(text.begin(), text.end(), [](char c) { return (unsigned char)c < 0x20 || c == 0x7F; });
 	}
 
 	// A self-signed certificate for this address and a key, both made now and only for this opening
@@ -262,301 +190,38 @@ namespace
 		return false;
 	}
 
-	rapidjson::Value text(rapidjson::Document::AllocatorType& a, const std::string& value)
-	{
-		return rapidjson::Value(value.c_str(), (rapidjson::SizeType)value.size(), a);
-	}
-
-	// What the page shows: the texts, and what can be set with what it has now (never a secret: only whether it has one)
-	std::string describeConfig()
-	{
-		rapidjson::Document doc(rapidjson::kObjectType);
-		auto& a = doc.GetAllocator();
-
-		rapidjson::Value ui(rapidjson::kObjectType);
-		ui.AddMember("title", text(a, _("Configure from your phone")), a);
-		ui.AddMember("apply", text(a, _("Save & apply")), a);
-		ui.AddMember("cancel", text(a, _("Cancel")), a);
-		ui.AddMember("changes", text(a, _("Unapplied changes")), a);
-		ui.AddMember("applied", text(a, _("Applied")), a);
-		ui.AddMember("nothing", text(a, _("There is nothing to apply.")), a);
-		ui.AddMember("applying", text(a, _("Applying...")), a);
-		ui.AddMember("isSet", text(a, _("Set")), a);
-		ui.AddMember("notSet", text(a, _("Not set")), a);
-		ui.AddMember("keep", text(a, _("Leave empty to keep it")), a);
-		ui.AddMember("clear", text(a, _("Clear")), a);
-		ui.AddMember("cleared", text(a, _("Will be cleared")), a);
-		ui.AddMember("undo", text(a, _("Undo")), a);
-		ui.AddMember("closed", text(a, _("The page is closed: open the screen of the code again.")), a);
-		ui.AddMember("error", text(a, _("The changes were not applied")), a);
-		doc.AddMember("ui", ui, a);
-
-		rapidjson::Value sections(rapidjson::kArrayType);
-
-		auto field = [&](const char* name, const std::string& label, const std::string& help)
-		{
-			const FieldDef* def = findField(name);
-			rapidjson::Value f(rapidjson::kObjectType);
-			f.AddMember("name", text(a, name), a);
-			f.AddMember("label", text(a, label), a);
-			f.AddMember("help", text(a, help), a);
-
-			if (def->kind == Kind::Switch)
-			{
-				f.AddMember("type", "switch", a);
-				f.AddMember("value", SystemConf::getInstance()->getBool(def->key), a);
-			}
-			else if (def->kind == Kind::Secret)
-			{
-				f.AddMember("type", "secret", a);
-				f.AddMember("set", !readValue(*def).empty(), a);
-			}
-			else
-			{
-				f.AddMember("type", "text", a);
-				f.AddMember("value", text(a, readValue(*def)), a);
-			}
-
-			return f;
-		};
-
-		auto group = [&](const std::string& title, std::vector<rapidjson::Value>& fields)
-		{
-			rapidjson::Value g(rapidjson::kObjectType);
-			g.AddMember("title", text(a, title), a);
-			rapidjson::Value list(rapidjson::kArrayType);
-			for (rapidjson::Value& f : fields)
-				list.PushBack(f, a);
-			g.AddMember("fields", list, a);
-			return g;
-		};
-
-		auto section = [&](const char* id, const std::string& title, std::vector<rapidjson::Value>& groups)
-		{
-			rapidjson::Value s(rapidjson::kObjectType);
-			s.AddMember("id", text(a, id), a);
-			s.AddMember("title", text(a, title), a);
-			rapidjson::Value list(rapidjson::kArrayType);
-			for (rapidjson::Value& g : groups)
-				list.PushBack(g, a);
-			s.AddMember("groups", list, a);
-			sections.PushBack(s, a);
-		};
-
-		// Accounts
-		{
-			std::vector<rapidjson::Value> fields, groups;
-			fields.push_back(field("retroachievements.enabled", _("Enable RetroAchievements"), _("The account is checked when you apply.")));
-			fields.push_back(field("retroachievements.username", _("Username"), ""));
-			fields.push_back(field("retroachievements.password", _("Password"), ""));
-			groups.push_back(group("RetroAchievements", fields));
-			section("accounts", _("Accounts"), groups);
-		}
-
-		// Scrapers
-		{
-			std::vector<rapidjson::Value> groups;
-
-			std::vector<rapidjson::Value> screenscraper;
-			screenscraper.push_back(field("screenscraper.username", _("Username"), ""));
-			screenscraper.push_back(field("screenscraper.password", _("Password"), ""));
-			groups.push_back(group("ScreenScraper", screenscraper));
-
-			std::vector<rapidjson::Value> igdb;
-			igdb.push_back(field("igdb.client_id", _("Client ID"), ""));
-			igdb.push_back(field("igdb.client_secret", _("Client secret"), ""));
-			groups.push_back(group("IGDB", igdb));
-
-			std::vector<rapidjson::Value> steamgriddb;
-			steamgriddb.push_back(field("steamgriddb.api_key", _("API key"), _("In your SteamGridDB profile, under Preferences, API.")));
-			groups.push_back(group("SteamGridDB", steamgriddb));
-
-			section("scrapers", _("Scrapers"), groups);
-		}
-
-		doc.AddMember("sections", sections, a);
-		return toJson(doc);
-	}
-
-	// What the page asked for, checked
-	struct Changes
-	{
-		std::map<std::string, std::string> values; // a text, or "1" and "0" for a switch
-		std::vector<std::string> cleared;          // the secrets to empty
-	};
-
-	// Reads the body of /api/apply. Returns what is wrong, or nothing.
-	std::string parseChanges(const std::string& body, Changes& changes)
-	{
-		rapidjson::Document doc;
-		doc.Parse(body.c_str());
-		if (doc.HasParseError() || !doc.IsObject())
-			return "The request is not valid";
-
-		if (doc.HasMember("changes") && doc["changes"].IsObject())
-		{
-			for (auto it = doc["changes"].MemberBegin(); it != doc["changes"].MemberEnd(); ++it)
-			{
-				const FieldDef* def = findField(it->name.GetString());
-				if (def == nullptr)
-					return "Unknown setting";
-
-				if (def->kind == Kind::Switch)
-				{
-					if (!it->value.IsBool())
-						return "The value is not valid";
-
-					changes.values[def->name] = it->value.GetBool() ? "1" : "0";
-				}
-				else
-				{
-					if (!it->value.IsString() || !validText(it->value.GetString()))
-						return "The value is not valid";
-
-					// a secret left empty is not a change
-					if (def->kind == Kind::Secret && std::string(it->value.GetString()).empty())
-						continue;
-
-					changes.values[def->name] = it->value.GetString();
-				}
-			}
-		}
-
-		if (doc.HasMember("clear") && doc["clear"].IsArray())
-		{
-			for (auto& item : doc["clear"].GetArray())
-			{
-				const FieldDef* def = item.IsString() ? findField(item.GetString()) : nullptr;
-				if (def == nullptr || def->kind != Kind::Secret)
-					return "Unknown setting";
-
-				changes.cleared.push_back(def->name);
-			}
-		}
-
-		return "";
-	}
-
-	// What RetroAchievements will have once the changes are applied, and whether its account has to be checked first
-	struct AccountPlan
-	{
-		bool enabled = false;
-		bool check = false;
-		std::string username;
-		std::string password;
-	};
-
-	std::string newValueOf(const char* name, const Changes& changes)
-	{
-		if (std::find(changes.cleared.begin(), changes.cleared.end(), name) != changes.cleared.end())
-			return "";
-
-		auto found = changes.values.find(name);
-		return found != changes.values.end() ? found->second : readValue(*findField(name));
-	}
-
-	AccountPlan planAccount(const Changes& changes)
-	{
-		AccountPlan plan;
-		const bool wasEnabled = SystemConf::getInstance()->getBool("global.retroachievements");
-
-		auto enabled = changes.values.find("retroachievements.enabled");
-		plan.enabled = enabled != changes.values.end() ? enabled->second == "1" : wasEnabled;
-		plan.username = newValueOf("retroachievements.username", changes);
-		plan.password = newValueOf("retroachievements.password", changes);
-
-		plan.check = plan.enabled && (!wasEnabled ||
-			plan.username != readValue(*findField("retroachievements.username")) ||
-			plan.password != readValue(*findField("retroachievements.password")) ||
-			SystemConf::getInstance()->get("global.retroachievements.token").empty());
-
-		return plan;
-	}
-
-	// In the UI thread: writes the changes, and saves them if there are any. Returns how many settings changed.
-	int writeChanges(Window* window, const Changes& changes, const AccountPlan& plan, const std::string& token)
-	{
-		int count = 0;
-		const bool wasEnabled = SystemConf::getInstance()->getBool("global.retroachievements");
-
-		for (const FieldDef& def : fieldDefs())
-		{
-			const bool cleared = std::find(changes.cleared.begin(), changes.cleared.end(), def.name) != changes.cleared.end();
-			auto found = changes.values.find(def.name);
-			if (!cleared && found == changes.values.end())
-				continue;
-
-			if (def.kind == Kind::Switch)
-			{
-				if (SystemConf::getInstance()->setBool(def.key, found->second == "1"))
-					count++;
-			}
-			else if (writeValue(def, cleared ? "" : found->second))
-				count++;
-		}
-
-		// RetroAchievements works with the token its account gave, as in its menu
-		if (plan.check)
-			SystemConf::getInstance()->set("global.retroachievements.token", token);
-		else if (!plan.enabled)
-			SystemConf::getInstance()->set("global.retroachievements.token", "");
-
-		if (count > 0)
-		{
-			Settings::getInstance()->saveFile();
-			SystemConf::getInstance()->saveSystemConf();
-		}
-
-		if (plan.enabled && !wasEnabled && !ThreadedHasher::isRunning())
-			ThreadedHasher::start(window, ThreadedHasher::HASH_CHEEVOS_MD5, false, true);
-
-		return count;
-	}
-
-	// The answer to /api/apply. Sets the status of the response when it is not 200.
+	// The answer to /api/apply. Sets the status of the response when it is not 200. What is set, and how, is the schema's
+	// (MobileConfigSchema.h): here only who does what in which thread.
 	std::string applyChanges(const std::shared_ptr<MobileConfigState>& state, const std::string& body, int& status)
 	{
-		Changes changes;
-		const std::string wrong = parseChanges(body, changes);
-		if (!wrong.empty())
-		{
-			status = 400;
-			return errorJson(wrong);
-		}
-
-		// what RetroAchievements will have, asked in the UI thread: the settings are only touched there
-		AccountPlan plan;
-		if (!onUiThread<AccountPlan>(state, [changes] { return planAccount(changes); }, plan))
+		// the request, understood against what the frontend shows now (UI thread)
+		MobileConfig::Plan plan;
+		if (!onUiThread<MobileConfig::Plan>(state, [body] { return MobileConfig::prepare(body); }, plan))
 		{
 			status = 503;
 			return errorJson("busy");
 		}
 
-		// its account is checked here, in the thread of the request, not to stop the screen while the network answers
-		std::string token;
-		if (plan.check)
+		if (!plan.error.empty())
 		{
-			if (plan.username.empty() || plan.password.empty())
-			{
-				status = 422;
-				return errorJson(_("Enter the username and the password of RetroAchievements."));
-			}
+			status = plan.status;
+			return errorJson(plan.error);
+		}
 
-			std::string tokenOrError;
-			if (!RetroAchievements::testAccount(plan.username, plan.password, tokenOrError))
-			{
-				status = 422;
-				return errorJson(_("UNABLE TO ACTIVATE RETROACHIEVEMENTS:") + " " + tokenOrError);
-			}
-
-			token = tokenOrError;
+		// the checks of the groups (an account is asked to the network) here, in the thread of the request,
+		// not to stop the screen while the network answers
+		const std::string why = MobileConfig::check(plan);
+		if (!why.empty())
+		{
+			status = 422;
+			return errorJson(why);
 		}
 
 		int count = 0;
 		Window* window = state->window;
-		const bool done = onUiThread<int>(state, [state, window, changes, plan, token]
+		const bool done = onUiThread<int>(state, [state, window, plan]() mutable
 		{
-			const int changed = writeChanges(window, changes, plan, token);
+			const int changed = MobileConfig::commit(window, plan);
 			if (state->onApplied)
 				state->onApplied(changed);
 
@@ -732,7 +397,7 @@ std::string MobileConfigServer::start(const std::string& address)
 		}
 
 		std::string json;
-		const bool answered = onUiThread<std::string>(state, [] { return describeConfig(); }, json);
+		const bool answered = onUiThread<std::string>(state, [] { return MobileConfig::describe(); }, json);
 		if (!answered)
 		{
 			res.status = 503;
