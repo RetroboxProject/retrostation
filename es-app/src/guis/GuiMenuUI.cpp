@@ -100,34 +100,8 @@ struct ThemeConfigOption
 	std::shared_ptr<OptionListComponent<std::string>> component;
 };
 
-void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme)
+static std::shared_ptr<OptionListComponent<std::string>> addGamelistStyleOption(Window* mWindow, GuiSettings* themeconfig, SystemData* system, const std::shared_ptr<ThemeData>& theme, const std::string& systemTheme, bool showGridFeatures)
 {
-	if (theme_set != nullptr && Settings::getInstance()->getString("ThemeSet") != theme_set->getSelected())
-	{
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"), _("OK")));
-		return;
-	}
-
-	Window* window = mWindow;
-
-	auto system = ViewController::get()->getState().getSystem();
-	auto theme = system->getTheme();
-
-	auto themeconfig = new GuiSettings(mWindow, (systemTheme.empty() ? _("THEME CONFIGURATION") : _("VIEW CUSTOMIZATION")).c_str());
-
-	auto themeSubSets = theme->getSubSets();
-
-	std::string viewName;
-	bool showGridFeatures = true;
-	if (!systemTheme.empty())
-	{
-		auto glv = ViewController::get()->getGameListView(system);
-		viewName = glv->getName();
-		std::string baseType = theme->getCustomViewBaseType(viewName);
-
-		showGridFeatures = (viewName == "grid" || baseType == "grid");
-	}
-
 	// gamelist_style
 	std::shared_ptr<OptionListComponent<std::string>> gamelist_style = nullptr;
 
@@ -177,6 +151,11 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 			themeconfig->addWithLabel(_("GAMELIST VIEW STYLE"), gamelist_style);
 	}
 
+	return gamelist_style;
+}
+
+static std::shared_ptr<OptionListComponent<std::string>> addGridSizeOption(Window* mWindow, GuiSettings* themeconfig, SystemData* system, const std::shared_ptr<ThemeData>& theme, const std::string& systemTheme, bool showGridFeatures)
+{
 	// Default grid size
 	std::shared_ptr<OptionListComponent<std::string>> mGridSize = nullptr;
 	if (showGridFeatures && system != NULL && theme->hasView("grid"))
@@ -205,10 +184,11 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 		themeconfig->addWithLabel(_("DEFAULT GRID SIZE"), mGridSize);
 	}
 
+	return mGridSize;
+}
 
-
-	std::map<std::string, ThemeConfigOption> options;
-
+static void addThemeSubsets(Window* mWindow, GuiSettings* themeconfig, SystemData* system, const std::shared_ptr<ThemeData>& theme, const std::vector<Subset>& themeSubSets, const std::string& systemTheme, const std::string& viewName, std::map<std::string, ThemeConfigOption>& options)
+{
 	auto subsetNames = theme->getSubSetNames(viewName);
 
 	// push appliesTo at end of list
@@ -362,8 +342,10 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 			options[!perSystemSettingName.empty() ? perSystemSettingName : settingName] = opt;
 		}
 	}
+}
 
-
+static void addSystemGamelistOptions(Window* mWindow, GuiSettings* themeconfig, SystemData* system, const std::string& systemTheme)
+{
 	if (!systemTheme.empty())
 	{
 		themeconfig->addGroup(_("GAMELIST OPTIONS"));
@@ -660,6 +642,47 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 			});
 		}
 	}
+}
+
+void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme)
+{
+	if (theme_set != nullptr && Settings::getInstance()->getString("ThemeSet") != theme_set->getSelected())
+	{
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"), _("OK")));
+		return;
+	}
+
+	Window* window = mWindow;
+
+	auto system = ViewController::get()->getState().getSystem();
+	auto theme = system->getTheme();
+
+	auto themeconfig = new GuiSettings(mWindow, (systemTheme.empty() ? _("THEME CONFIGURATION") : _("VIEW CUSTOMIZATION")).c_str());
+
+	auto themeSubSets = theme->getSubSets();
+
+	std::string viewName;
+	bool showGridFeatures = true;
+	if (!systemTheme.empty())
+	{
+		auto glv = ViewController::get()->getGameListView(system);
+		viewName = glv->getName();
+		std::string baseType = theme->getCustomViewBaseType(viewName);
+
+		showGridFeatures = (viewName == "grid" || baseType == "grid");
+	}
+
+	// gamelist_style
+	const auto gamelist_style = addGamelistStyleOption(mWindow, themeconfig, system, theme, systemTheme, showGridFeatures);
+
+	// Default grid size
+	const auto mGridSize = addGridSizeOption(mWindow, themeconfig, system, theme, systemTheme, showGridFeatures);
+
+	std::map<std::string, ThemeConfigOption> options;
+
+	addThemeSubsets(mWindow, themeconfig, system, theme, themeSubSets, systemTheme, viewName, options);
+
+	addSystemGamelistOptions(mWindow, themeconfig, system, systemTheme);
 
 	if (systemTheme.empty())
 	{

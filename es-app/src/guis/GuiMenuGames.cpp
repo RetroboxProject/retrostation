@@ -1170,80 +1170,8 @@ void GuiMenu::popGameConfigurationGui(Window* mWindow, FileData* fileData)
 		fileData);
 }
 
-void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine)
+void GuiMenu::addEmulatorVideoOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore, const CustomFeatures& customFeatures)
 {
-	// The system configuration
-	GuiSettings* systemConfiguration = new GuiSettings(mWindow, title.c_str());
-
-	if (fileData != nullptr)
-		systemConfiguration->setSubTitle(systemData->getFullName());
-
-	std::string currentEmulator = fileData != nullptr ? fileData->getEmulator(false) : systemData->getEmulator(false);
-	std::string currentCore = fileData != nullptr ? fileData->getCore(false) : systemData->getCore(false);
-
-	// what runs an app is not an emulator
-	const auto& appSystems = AppsView::appSystems();
-	const bool forApps = std::find(appSystems.begin(), appSystems.end(), systemData->getName()) != appSystems.end();
-	const std::string runnerLabel = forApps ? _("Runner") : _("Emulator");
-
-	if (systemData->hasEmulatorSelection())
-	{
-		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, runnerLabel, false);
-		emulChoice->add(_("AUTO"), "", false);
-		for (auto& emul : systemData->getEmulators())
-		{
-			if (emul.cores.size() == 0)
-				emulChoice->add(emul.name, emul.name, emul.name == currentEmulator);
-			else
-			{
-				for (auto& core : emul.cores)
-				{
-					bool selected = (emul.name == currentEmulator && core.name == currentCore);
-
-					if (emul.name == core.name)
-						emulChoice->add(emul.name, emul.name + "/" + core.name, selected);
-					else
-						emulChoice->add(emul.name + ": " + Utils::String::replace(core.name, "_", " "), emul.name + "/" + core.name, selected);
-				}
-			}
-		}
-
-		if (!emulChoice->hasSelection())
-			emulChoice->selectFirstItem();
-
-		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice](std::string s)
-		{
-			std::string newEmul;
-			std::string newCore;
-
-			auto values = Utils::String::split(emulChoice->getSelected(), '/');
-			if (values.size() > 0)
-				newEmul = values[0];
-
-			if (values.size() > 1)
-				newCore = values[1];
-
-			if (fileData != nullptr)
-			{
-				fileData->setEmulator(newEmul);
-				fileData->setCore(newCore);
-			}
-			else
-			{
-				SystemConf::getInstance()->set(configName + ".emulator", newEmul);
-				SystemConf::getInstance()->set(configName + ".core", newCore);
-			}
-
-			popSpecificConfigurationGui(mWindow, title, configName, systemData, fileData);
-			delete systemConfiguration;
-
-		});
-
-		systemConfiguration->addWithLabel(runnerLabel, emulChoice);
-	}
-
-	auto customFeatures = systemData->getCustomFeatures(currentEmulator, currentCore);
-
 	// Screen ratio choice
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::ratio))
 	{
@@ -1343,7 +1271,10 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		systemConfiguration->addWithLabel(_("INTEGER SCALING (PIXEL PERFECT)"), integerscale_enabled);
 		systemConfiguration->addSaveFunc([integerscale_enabled, configName] { SystemConf::getInstance()->set(configName + ".integerscale", integerscale_enabled->getSelected()); });
 	}
+}
 
+void GuiMenu::addEmulatorDecorationOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore)
+{
 	// decorations
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS) && systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::decoration))
 	{
@@ -1414,7 +1345,10 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 #endif
 		}
 	}
+}
 
+void GuiMenu::addEmulatorColorOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore)
+{
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::latency_reduction))
 		systemConfiguration->addEntry(_("LATENCY REDUCTION"), true, [mWindow, configName] { openLatencyReductionConfiguration(mWindow, configName); });
 
@@ -1566,7 +1500,10 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 			systemConfiguration->addSaveFunc([colorizations_choices, configName] { SystemConf::getInstance()->set(configName + "-renderer.colorization", colorizations_choices->getSelected()); });
 		}
 	}
+}
 
+void GuiMenu::addEmulatorSystemOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore)
+{
 	// ps2 full boot
 	if (systemData->isFeatureSupported(currentEmulator, currentCore, EmulatorFeatures::fullboot))
 	{
@@ -1628,7 +1565,10 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 			systemConfiguration->addSaveFunc([internalresolution, configName] { SystemConf::getInstance()->set(configName + ".internalresolution", internalresolution->getSelected()); });
 		}
 	}
+}
 
+void GuiMenu::addEmulatorControlOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, FileData* fileData, const std::string& currentEmulator, const std::string& currentCore, const CustomFeatures& customFeatures)
+{
 	// Load per-game / per-emulator / per-system custom features
 	addFeatures(customFeatures, mWindow, systemConfiguration, configName, systemData->getName(), currentEmulator.empty() ? systemData->getEmulator(true) : currentEmulator, currentCore.empty() ? systemData->getCore(true) : currentCore, _("SETTINGS"), true);
 
@@ -1668,6 +1608,87 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		});
 	}
 #endif
+}
+
+void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine)
+{
+	// The system configuration
+	GuiSettings* systemConfiguration = new GuiSettings(mWindow, title.c_str());
+
+	if (fileData != nullptr)
+		systemConfiguration->setSubTitle(systemData->getFullName());
+
+	std::string currentEmulator = fileData != nullptr ? fileData->getEmulator(false) : systemData->getEmulator(false);
+	std::string currentCore = fileData != nullptr ? fileData->getCore(false) : systemData->getCore(false);
+
+	// what runs an app is not an emulator
+	const auto& appSystems = AppsView::appSystems();
+	const bool forApps = std::find(appSystems.begin(), appSystems.end(), systemData->getName()) != appSystems.end();
+	const std::string runnerLabel = forApps ? _("Runner") : _("Emulator");
+
+	if (systemData->hasEmulatorSelection())
+	{
+		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, runnerLabel, false);
+		emulChoice->add(_("AUTO"), "", false);
+		for (auto& emul : systemData->getEmulators())
+		{
+			if (emul.cores.size() == 0)
+				emulChoice->add(emul.name, emul.name, emul.name == currentEmulator);
+			else
+			{
+				for (auto& core : emul.cores)
+				{
+					bool selected = (emul.name == currentEmulator && core.name == currentCore);
+
+					if (emul.name == core.name)
+						emulChoice->add(emul.name, emul.name + "/" + core.name, selected);
+					else
+						emulChoice->add(emul.name + ": " + Utils::String::replace(core.name, "_", " "), emul.name + "/" + core.name, selected);
+				}
+			}
+		}
+
+		if (!emulChoice->hasSelection())
+			emulChoice->selectFirstItem();
+
+		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice](std::string s)
+		{
+			std::string newEmul;
+			std::string newCore;
+
+			auto values = Utils::String::split(emulChoice->getSelected(), '/');
+			if (values.size() > 0)
+				newEmul = values[0];
+
+			if (values.size() > 1)
+				newCore = values[1];
+
+			if (fileData != nullptr)
+			{
+				fileData->setEmulator(newEmul);
+				fileData->setCore(newCore);
+			}
+			else
+			{
+				SystemConf::getInstance()->set(configName + ".emulator", newEmul);
+				SystemConf::getInstance()->set(configName + ".core", newCore);
+			}
+
+			popSpecificConfigurationGui(mWindow, title, configName, systemData, fileData);
+			delete systemConfiguration;
+
+		});
+
+		systemConfiguration->addWithLabel(runnerLabel, emulChoice);
+	}
+
+	auto customFeatures = systemData->getCustomFeatures(currentEmulator, currentCore);
+
+	addEmulatorVideoOptions(mWindow, systemConfiguration, configName, systemData, currentEmulator, currentCore, customFeatures);
+	addEmulatorDecorationOptions(mWindow, systemConfiguration, configName, systemData, currentEmulator, currentCore);
+	addEmulatorColorOptions(mWindow, systemConfiguration, configName, systemData, currentEmulator, currentCore);
+	addEmulatorSystemOptions(mWindow, systemConfiguration, configName, systemData, currentEmulator, currentCore);
+	addEmulatorControlOptions(mWindow, systemConfiguration, configName, systemData, fileData, currentEmulator, currentCore, customFeatures);
 
 	mWindow->pushGui(systemConfiguration);
 }

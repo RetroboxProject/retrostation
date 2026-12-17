@@ -386,11 +386,9 @@ void GuiMenu::openMultiScreensSettings()
 	window->pushGui(s);
 }
 
-void GuiMenu::openDeveloperSettings()
+void GuiMenu::addDeveloperVideoSettings(GuiSettings* s)
 {
-	Window *window = mWindow;
-
-	auto s = new GuiSettings(mWindow, _("FRONTEND DEVELOPER OPTIONS").c_str());
+	Window* window = mWindow;
 
 	s->addGroup(_("VIDEO OPTIONS"));
 
@@ -494,6 +492,11 @@ void GuiMenu::openDeveloperSettings()
 		}
 	});
 #endif
+}
+
+void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 	s->addGroup(_("TOOLS"));
 
@@ -655,7 +658,10 @@ void GuiMenu::openDeveloperSettings()
 
 			ViewController::reloadAllGames(mWindow, false);
 		});
+}
 
+void GuiMenu::addDeveloperDisplaySettings(GuiSettings* s)
+{
 	s->addGroup(_("DISPLAY SETTINGS"));
 
 	auto menuFontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("MENU FONT SCALE"), false);
@@ -679,9 +685,10 @@ void GuiMenu::openDeveloperSettings()
 	isSmallScreen->addRange({ { _("AUTO"), "" },{ "YES", "true" },{ "NO", "false" } }, Settings::getInstance()->getString("ForceSmallScreen"));
 	s->addWithLabel(_("FORCE SMALL SCREEN THEMING"), isSmallScreen);
 	s->addSaveFunc([s, isSmallScreen] { if (Settings::getInstance()->setString("ForceSmallScreen", isSmallScreen->getSelected())) s->setVariable("reboot", true); });
+}
 
-
-
+void GuiMenu::addDeveloperDataSettings(GuiSettings* s)
+{
 	s->addGroup(_("DATA MANAGEMENT"));
 
 	// ExcludeMultiDiskContent
@@ -716,6 +723,11 @@ void GuiMenu::openDeveloperSettings()
 	local_art->setState(Settings::getInstance()->getBool("LocalArt"));
 	s->addWithDescription(_("SEARCH FOR LOCAL ART"), _("If no image is specified in the gamelist, try to find media with the same filename to use."), local_art);
 	s->addSaveFunc([local_art] { Settings::getInstance()->setBool("LocalArt", local_art->getState()); });
+}
+
+void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 	s->addGroup(_("USER INTERFACE"));
 
@@ -856,7 +868,10 @@ void GuiMenu::openDeveloperSettings()
 	s->addWithLabel(_("SHOW NETWORK INDICATOR"), networkIndicator);
 	s->addSaveFunc([networkIndicator] { Settings::getInstance()->setBool("ShowNetworkIndicator", networkIndicator->getState()); });
 #endif
+}
 
+void GuiMenu::addDeveloperOptimizationSettings(GuiSettings* s)
+{
 	s->addGroup(_("OPTIMIZATIONS"));
 
 	// preload UI
@@ -911,6 +926,20 @@ void GuiMenu::openDeveloperSettings()
 	s->addSaveFunc([optimizeVideo] { Settings::getInstance()->setBool("OptimizeVideo", optimizeVideo->getState()); });
 
 	s->addSwitch(_("USE FILESYSTEM CACHE"), "UseFileCache", true, [s] { Utils::FileSystem::FileSystemCache::reset(); });
+}
+
+void GuiMenu::openDeveloperSettings()
+{
+	Window *window = mWindow;
+
+	auto s = new GuiSettings(mWindow, _("FRONTEND DEVELOPER OPTIONS").c_str());
+
+	addDeveloperVideoSettings(s);
+	addDeveloperToolSettings(s);
+	addDeveloperDisplaySettings(s);
+	addDeveloperDataSettings(s);
+	addDeveloperInterfaceSettings(s);
+	addDeveloperOptimizationSettings(s);
 
 	s->onFinalize([s, window]
 	{

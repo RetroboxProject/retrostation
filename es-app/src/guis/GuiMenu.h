@@ -84,6 +84,12 @@ private:
         void openMultiScreensSettings();
         void openDmdSettings();
         void openDeveloperSettings();
+        void addDeveloperVideoSettings(GuiSettings* s);
+        void addDeveloperToolSettings(GuiSettings* s);
+        void addDeveloperDisplaySettings(GuiSettings* s);
+        void addDeveloperDataSettings(GuiSettings* s);
+        void addDeveloperInterfaceSettings(GuiSettings* s);
+        void addDeveloperOptimizationSettings(GuiSettings* s);
         void openNetplaySettings(); 
         void openRetroachievementsSettings();
         void openMissingBiosSettings();
@@ -106,6 +112,11 @@ private:
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
         static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
 	static void popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine = false);
+	static void addEmulatorVideoOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore, const CustomFeatures& customFeatures);
+	static void addEmulatorDecorationOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore);
+	static void addEmulatorColorOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore);
+	static void addEmulatorSystemOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore);
+	static void addEmulatorControlOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, FileData* fileData, const std::string& currentEmulator, const std::string& currentCore, const CustomFeatures& customFeatures);
 
 	static void openLatencyReductionConfiguration(Window* mWindow, std::string configName);
 
