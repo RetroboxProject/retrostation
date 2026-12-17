@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_HOME_VIEW_H
 #define ES_APP_VIEWS_HOME_VIEW_H
 
+#include "views/PointerScroll.h"
 #include "GuiComponent.h"
 #include "MultiStateInput.h"
 #include "components/ImageComponent.h"
@@ -154,7 +155,6 @@ private:
 	int mCursorCol = 0;         // where the cursor is: a cell of the selected tile, or the empty one
 	int mCursorRow = 0;
 	MultiStateInput mOKButton;
-	int mHoldMs = 0;
 	TileMode mTileMode = TileMode::None;
 	std::vector<HomeLayout::Tile> mTilesBackup;
 	int mTileSelectedBackup = 0;
@@ -199,10 +199,7 @@ private:
 	struct tm mLocal; // mNow in local time, worked out once a second
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
-	bool mPressed;
-	bool mDragging;
-	int mPressX, mPressY;
-	float mPressScroll;
+	PointerScroll mPointer;
 };
 
 #endif // ES_APP_VIEWS_HOME_VIEW_H

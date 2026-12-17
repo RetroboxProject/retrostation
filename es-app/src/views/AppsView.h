@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_APPS_VIEW_H
 #define ES_APP_VIEWS_APPS_VIEW_H
 
+#include "views/PointerScroll.h"
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
@@ -117,12 +118,8 @@ private:
 	// holding A (or a finger) over an app opens the menu that edits it
 	void openAppMenu();
 	MultiStateInput mOKButton;
-	int mHoldMs = 0;
 	bool mAppMenuOpen = false;
-	bool mPressed;
-	bool mDragging;
-	int mPressX, mPressY;
-	float mPressScroll;
+	PointerScroll mPointer;
 };
 
 #endif // ES_APP_VIEWS_APPS_VIEW_H

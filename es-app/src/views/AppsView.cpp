@@ -103,7 +103,7 @@ static std::string categoryLabel(int category)
 
 AppsView::AppsView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0),
-	mScroll(0), mShownScroll(0), mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK"), mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
+	mScroll(0), mShownScroll(0), mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK")
 {
 	// before setSize(): the layout it triggers needs it
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -638,21 +638,16 @@ void AppsView::update(int deltaTime)
 	}
 
 	// the same with a finger that stays on an app
-	if (mPressed && !mDragging)
+	if (mPointer.longPress(deltaTime))
 	{
-		mHoldMs += deltaTime;
-		if (mHoldMs >= 500)
+		const int index = itemAt(mPointer.pressX, mPointer.pressY);
+		if (index >= 0)
 		{
-			const int index = itemAt(mPressX, mPressY);
-			if (index >= 0)
-			{
-				mSelected = index;
-				mPressed = false;
-				mHoldMs = 0;
-				mWindow->releaseMouseCapture();
-				openAppMenu();
-				return;
-			}
+			mSelected = index;
+			mPointer.cancel();
+			mWindow->releaseMouseCapture();
+			openAppMenu();
+			return;
 		}
 	}
 
@@ -810,23 +805,17 @@ bool AppsView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed)
 	{
-		mPressed = true;
-		mDragging = false;
-		mHoldMs = 0;
-		mPressX = x;
-		mPressY = y;
-		mPressScroll = mScroll;
+		mPointer.press(x, y, mScroll);
 		mWindow->setMouseCapture(this);
 		return true;
 	}
 
-	if (!mPressed)
+	if (!mPointer.pressed)
 		return false;
 
 	mWindow->releaseMouseCapture();
-	mPressed = false;
 
-	if (!mDragging)
+	if (mPointer.release())
 	{
 		const int section = sectionAt(x, y);
 		if (section >= 0)
@@ -842,24 +831,14 @@ bool AppsView::onMouseClick(int button, bool pressed, int x, int y)
 		}
 	}
 
-	mDragging = false;
 	return true;
 }
 
 void AppsView::onMouseMove(int x, int y)
 {
-	(void)x;
-	if (!mPressed)
-		return;
-
 	// a press that travels is a scroll, not a tap
-	const float travelled = (float)(y - mPressY);
-	if (!mDragging && std::fabs(travelled) > std::max(8.0f, mSize.y() * 0.015f))
-		mDragging = true;
-
-	if (mDragging)
+	if (mPointer.drag(x, y, false, mSize.y(), mScroll))
 	{
-		mScroll = mPressScroll - travelled;
 		clampScroll();
 		mShownScroll = mScroll; // (it goes with the finger)
 	}

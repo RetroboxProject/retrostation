@@ -387,44 +387,32 @@ bool StatsView::input(InputConfig* config, Input input)
 
 bool StatsView::onMouseClick(int button, bool pressed, int x, int y)
 {
-	(void)x;
 	if (button != 1)
 		return false;
 
 	if (pressed)
 	{
-		mPressed = true;
-		mDragging = false;
-		mPressY = y;
-		mPressScroll = mScroll;
+		mPointer.press(x, y, mScroll);
 		mWindow->setMouseCapture(this);
 		return true;
 	}
 
-	if (!mPressed)
+	if (!mPointer.pressed)
 		return false;
 
 	mWindow->releaseMouseCapture();
-	mPressed = false;
-	mDragging = false;
+	mPointer.release();
 	return true;
 }
 
 void StatsView::onMouseMove(int x, int y)
 {
-	(void)x;
-	if (!mPressed)
-		return;
-
 	// a press that travels is a scroll
-	const float travelled = (float)(y - mPressY);
-	if (!mDragging && std::fabs(travelled) > std::max(8.0f, mSize.y() * 0.015f))
-		mDragging = true;
-
-	if (mDragging)
+	float scroll = mScroll;
+	if (mPointer.drag(x, y, false, mSize.y(), scroll))
 	{
 		// the lists go with the finger
-		mTarget = mScroll = std::min(std::max(mPressScroll - travelled, 0.0f), std::max(0.0f, mContentH - mAreaH));
+		mTarget = mScroll = std::min(std::max(scroll, 0.0f), std::max(0.0f, mContentH - mAreaH));
 	}
 }
 

@@ -61,8 +61,7 @@ static const int HOLD_REPEAT_RATE = 85;
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window),
-	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
-	mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
+	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr))
 {
 	mLocal = *localtime(&mNow);
 
@@ -1886,23 +1885,18 @@ void HomeView::update(int deltaTime)
 	}
 
 	// the same with a finger that stays on a tile
-	if (mPressed && !mDragging && !mBarDrag && mTileMode == TileMode::None)
+	if (!mBarDrag && mTileMode == TileMode::None && mPointer.longPress(deltaTime))
 	{
-		mHoldMs += deltaTime;
-		if (mHoldMs >= 500)
+		const int tile = tileAt(mPointer.pressX, mPointer.pressY);
+		if (tile >= 0 || freeCellAt(mPointer.pressX, mPointer.pressY))
 		{
-			const int tile = tileAt(mPressX, mPressY);
-			if (tile >= 0 || freeCellAt(mPressX, mPressY))
-			{
-				mDockFocus = false;
-				if (tile >= 0)
-					mTileSelected = tile;
-				mPressed = false;
-				mHoldMs = 0;
-				mWindow->releaseMouseCapture();
-				openTileMenu();
-				return;
-			}
+			mDockFocus = false;
+			if (tile >= 0)
+				mTileSelected = tile;
+			mPointer.cancel();
+			mWindow->releaseMouseCapture();
+			openTileMenu();
+			return;
 		}
 	}
 
@@ -2322,34 +2316,29 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed)
 	{
-		mPressed = true;
-		mHoldMs = 0;
-		mDragging = false;
-		mPressX = x;
-		mPressY = y;
-		mPressScroll = mScroll;
+		mPointer.press(x, y, mScroll);
 		mBarDrag = scrollbarAt(x, y);
 		mDockPressed = mBarDrag ? -1 : dockAt(x, y);
 		if (mBarDrag)
 		{
-			mDragging = true;
+			mPointer.dragging = true;
 			scrollbarTo(x);
 		}
 		mWindow->setMouseCapture(this);
 		return true;
 	}
 
-	if (!mPressed)
+	if (!mPointer.pressed)
 		return false;
 
 	mWindow->releaseMouseCapture();
-	mPressed = false;
 	mBarDrag = false;
 	mDockPressed = -1;
 
-	if (!mDragging && mTileMode != TileMode::None)
+	const bool tap = mPointer.release();
+	if (tap && mTileMode != TileMode::None)
 		endTileMode(true);
-	else if (!mDragging)
+	else if (tap)
 	{
 		int dock = dockAt(x, y);
 		if (dock >= 0)
@@ -2375,7 +2364,6 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		}
 	}
 
-	mDragging = false;
 	return true;
 }
 
@@ -2389,7 +2377,7 @@ void HomeView::onMouseMove(int x, int y)
 {
 	mDockHover = dockAt(x, y);
 
-	if (!mPressed)
+	if (!mPointer.pressed)
 		return;
 
 	// a press that slides off its icon is not a tap on it any more
@@ -2403,14 +2391,8 @@ void HomeView::onMouseMove(int x, int y)
 	}
 
 	// the dashboard scrolls sideways; a press that travels is a scroll, not a tap
-	const float travelled = (float)(x - mPressX);
-
-	if (!mDragging && std::fabs(travelled) > std::max(8.0f, mSize.y() * 0.015f))
-		mDragging = true;
-
-	if (mDragging)
+	if (mPointer.drag(x, y, true, mSize.y(), mScroll))
 	{
-		mScroll = mPressScroll - travelled;
 		clampScroll();
 		mShownScroll = mScroll; // (it goes with the finger)
 	}

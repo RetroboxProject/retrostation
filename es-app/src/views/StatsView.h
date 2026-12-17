@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_STATS_VIEW_H
 #define ES_APP_VIEWS_STATS_VIEW_H
 
+#include "views/PointerScroll.h"
 #include "GuiComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
@@ -56,9 +57,7 @@ private:
 	float mAreaY, mAreaH, mContentH, mLine;
 	float mScroll, mTarget;
 	// touch and mouse: a press that travels scrolls the lists
-	bool mPressed = false, mDragging = false;
-	int mPressY = 0;
-	float mPressScroll = 0;
+	PointerScroll mPointer;
 	int mHeldDy, mHeldMs;
 };
 
