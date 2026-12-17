@@ -145,11 +145,13 @@ static HttpReqOptions getHttpOptions()
 {
 	HttpReqOptions options;
 
-	std::string ret = "Retrobox";
+	// (without the key of the build the user agent is the default one, as it always was: the login of the account
+	// (doRequest.php) is the one that must not get another)
 #ifdef CHEEVOS_DEV_LOGIN
-	ret = Utils::String::extractString(CHEEVOS_DEV_LOGIN, "z=", "&");
+	std::string ret = Utils::String::extractString(CHEEVOS_DEV_LOGIN, "z=", "&");
+	ret =  ret + "/" + Utils::String::replace(RESOURCE_VERSION_STRING, ",", ".");
+	options.userAgent = ret;
 #endif
-	options.userAgent = ret + "/" + Utils::String::replace(RESOURCE_VERSION_STRING, ",", ".");
 
 	return options;
 }
