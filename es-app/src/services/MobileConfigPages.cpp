@@ -1,18 +1,15 @@
 // The settings that "configure from your phone" offers (see MobileConfigSchema.h for how they are declared).
 //
-// Each page is a function that adds its groups to the schema, and does it only if the menu of the frontend that has those
-// settings is shown now, asking the menu (GuiMenu) and not repeating what it says. To offer another setting: a line
-// with its field in the group of the menu that has it; another menu: another function here, named in buildSchema().
-// The titles and labels are the ones of the menus (the same texts, so they are already translated).
+// Each page is a function that adds its groups to the schema, whatever the menus of the frontend show (they do not decide
+// what the phone can set). To offer another setting: a line with its field in a group; another group: another function
+// here, named in buildSchema(). The titles and labels are the ones of the menus (the same texts, so already translated).
 
 #include "services/MobileConfigSchema.h"
 
-#include "ApiSystem.h"
 #include "LocaleES.h"
 #include "RetroAchievements.h"
 #include "ThreadedHasher.h"
 #include "SystemConf.h"
-#include "guis/GuiMenu.h"
 #include "scrapers/SteamGridDBApi.h"
 
 namespace MobileConfig
@@ -34,16 +31,16 @@ namespace MobileConfig
 			return Field{ id, Kind::Switch, store, key, label, help };
 		}
 
-		// GAME SETTINGS > RETROACHIEVEMENTS (the menu's own place in Batocera: the group ACCOUNTS of the game settings)
-		void addGameSettings(Schema& schema)
-		{
-			if (!GuiMenu::showsGameSettings() || !ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
-				return;
+		// The section of the games: their accounts (RetroAchievements and the scrapers')
+		const char* const GAMES = "games";
 
+		// GAMES > RETROACHIEVEMENTS
+		void addRetroAchievements(Schema& schema)
+		{
 			const std::string enabled = "retroachievements.enabled", username = "retroachievements.username", password = "retroachievements.password";
 			const char* const tokenKey = "global.retroachievements.token";
 
-			Group& group = schema.group("games", _("GAME SETTINGS"), _("RETROACHIEVEMENTS"));
+			Group& group = schema.group(GAMES, _("GAME SETTINGS"), _("RETROACHIEVEMENTS"));
 			group.fields.push_back(toggle(enabled, Store::SystemConf, "global.retroachievements", _("RETROACHIEVEMENTS"), _("The account is checked when you apply.")));
 			group.fields.push_back(text(username, Store::SystemConf, "global.retroachievements.username", _("USERNAME")));
 			group.fields.push_back(secret(password, Store::SystemConf, "global.retroachievements.password", _("PASSWORD")));
@@ -78,21 +75,18 @@ namespace MobileConfig
 			};
 		}
 
-		// SCRAPER > ACCOUNTS
-		void addScraper(Schema& schema)
+		// GAMES > SCREENSCRAPER, IGDB, STEAMGRIDDB (the accounts of the scraper)
+		void addScraperAccounts(Schema& schema)
 		{
-			if (!GuiMenu::isFullUI())
-				return;
-
-			Group& screenscraper = schema.group("scraper", _("SCRAPER"), _("SCREENSCRAPER"));
+			Group& screenscraper = schema.group(GAMES, _("GAME SETTINGS"), _("SCREENSCRAPER"));
 			screenscraper.fields.push_back(text("screenscraper.username", Store::Settings, "ScreenScraperUser", _("USERNAME")));
 			screenscraper.fields.push_back(secret("screenscraper.password", Store::Settings, "ScreenScraperPass", _("PASSWORD")));
 
-			Group& igdb = schema.group("scraper", _("SCRAPER"), _("IGDB"));
+			Group& igdb = schema.group(GAMES, _("GAME SETTINGS"), _("IGDB"));
 			igdb.fields.push_back(text("igdb.client_id", Store::Settings, "IGDBClientID", _("CLIENT ID")));
 			igdb.fields.push_back(secret("igdb.client_secret", Store::Settings, "IGDBSecret", _("CLIENT SECRET")));
 
-			Group& steamgriddb = schema.group("scraper", _("SCRAPER"), _("STEAMGRIDDB"));
+			Group& steamgriddb = schema.group(GAMES, _("GAME SETTINGS"), _("STEAMGRIDDB"));
 			steamgriddb.fields.push_back(secret("steamgriddb.api_key", Store::Settings, SteamGridDB::API_KEY_SETTING, _("API KEY")));
 		}
 	}
@@ -100,8 +94,8 @@ namespace MobileConfig
 	Schema buildSchema()
 	{
 		Schema schema;
-		addGameSettings(schema);
-		addScraper(schema);
+		addRetroAchievements(schema);
+		addScraperAccounts(schema);
 		return schema;
 	}
 }

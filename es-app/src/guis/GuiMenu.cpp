@@ -148,36 +148,12 @@ GuiMenu::~GuiMenu()
 	ViewController::menuClosed();
 }
 
-bool GuiMenu::isFullUI()
-{
-	return !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
-}
-
-// In Home and in the game that runs, what has to do with the library (games, collections, emulators) is not offered
-// (the apps, the statistics and the gallery are views of their own, outside the library)
-static bool isLibraryless()
-{
-	return ViewController::hasInstance() && ViewController::get()->tabsEnabled() && ViewController::get()->getScreen() != SCREEN_LIBRARY;
-}
-
-bool GuiMenu::showsGameSettings()
-{
-	if (!isFullUI() || isLibraryless())
-		return false;
-
-#if BATOCERA
-	return true;
-#else
-	return ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS);
-#endif
-}
-
 GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str())
 {
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	ViewController::menuOpened();
 	// MAIN MENU
-	const bool isFullUI = GuiMenu::isFullUI();
+	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 
 	// KODI >
 	// GAMES SETTINGS >
@@ -193,7 +169,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 	// is not offered; the scraper is, as it is of use in the three sections
 	// (the apps, the statistics and the gallery are views of their own, outside the library)
 	const MainScreen screen = ViewController::hasInstance() ? ViewController::get()->getScreen() : SCREEN_LIBRARY;
-	const bool inLibraryless = isLibraryless();
+	bool inLibraryless = ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_LIBRARY;
 
 	// Where the main screen can go from here: not offered in Home, which has its own ways (the dock)
 	if (ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_HOME)
@@ -250,7 +226,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 	if (isFullUI)
 	{
 #if BATOCERA
-		if (showsGameSettings())
+		if (!inLibraryless)
 			addEntry(_("GAME SETTINGS").c_str(), true, [this] { openGamesSettings(); }, "iconGames");
 		addEntry(GuiControllersSettings::getControllersSettingsLabel(), true, [window] { GuiControllersSettings::openControllersSettings(window); }, "iconControllers");
 		addEntry(_("USER INTERFACE SETTINGS").c_str(), true, [this] { openUISettings(); }, "iconUI");
@@ -261,7 +237,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::WIFI))
 			addEntry(_("NETWORK SETTINGS").c_str(), true, [this] { openNetworkSettings(); }, "iconNetwork");
 #else
-		if (showsGameSettings())
+		if (!inLibraryless && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
 			addEntry(_("GAME SETTINGS").c_str(), true, [this] { openGamesSettings(); }, "iconGames");
 
 		addEntry(_("USER INTERFACE SETTINGS").c_str(), true, [this] { openUISettings(); }, "iconUI");

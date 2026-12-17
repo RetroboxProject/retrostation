@@ -15,8 +15,8 @@ class Window;
 // has these settings), with groups (the groups or tabs of that menu), with fields, each bound to the setting it edits.
 // Adding a setting that is edited as a text, a secret or a switch is one line in MobileConfigPages.cpp; what is special
 // about a group (RetroAchievements checks the account before it keeps it) is a hook of that group, not a case in the server.
-// A group that its menu does not show is not declared at all (the pages ask the menu: see GuiMenu::showsGameSettings), so
-// the page never offers what the frontend hides, and refuses it if a request asks for it.
+// The page offers its settings whether or not the frontend's menus show them now (the point of the page is to reach what is
+// hard to do with a controller); what a request may ask for is only what is declared here.
 namespace MobileConfig
 {
 	enum class Store { Settings, SystemConf }; // es_settings.cfg (Settings) or the system's configuration (SystemConf)
@@ -90,7 +90,7 @@ namespace MobileConfig
 		const Field* find(const std::string& id) const;
 	};
 
-	// The settings the frontend offers now (UI thread): the pages in MobileConfigPages.cpp, each only if its menu is shown
+	// The settings of the page (UI thread): the pages of MobileConfigPages.cpp
 	Schema buildSchema();
 
 	// What the page shows (UI thread): its texts, the sections and what each field has (a secret only says whether it is set)

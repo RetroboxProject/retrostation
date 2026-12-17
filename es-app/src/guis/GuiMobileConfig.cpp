@@ -156,16 +156,10 @@ void GuiMobileConfig::render(const Transform4x4f& parentTrans)
 	status.setVerticalAlignment(ALIGN_CENTER);
 	status.render(trans);
 
-	// (the address without its token, for who types it: the token is in the code)
-	std::string shown = mServer->url();
-	const size_t token = shown.find("?t=");
-	if (token != std::string::npos)
-		shown = shown.substr(0, token);
-
-	TextComponent address(mWindow, shown, smallFont, faintText(0x90), ALIGN_CENTER);
-	address.setPosition(0, H * 0.855f);
-	address.setSize(W, H * 0.04f);
-	address.setVerticalAlignment(ALIGN_CENTER);
+	// the whole address, token included, to type or copy it in a computer: the one without the token is refused
+	TextComponent address(mWindow, mServer->url(), smallFont, faintText(0xB0), ALIGN_CENTER);
+	address.setPosition(W * 0.05f, H * 0.855f);
+	address.setSize(W * 0.9f, 0);
 	address.render(trans);
 }
 

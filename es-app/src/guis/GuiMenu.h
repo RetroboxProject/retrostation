@@ -35,12 +35,6 @@ public:
 
         void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
-        // What the main menu offers, for who else has to follow it (the page "configure from your phone" shows a menu's
-        // settings only while the menu is shown): the full interface (not the kid's or the kiosk's)...
-        static bool isFullUI();
-        // ...and the entry GAME SETTINGS (not in Home nor in the tabs outside the library, and only where the system has them)
-        static bool showsGameSettings();
-
         static void openQuitMenu_static(Window *window, bool quickAccessMenu = false, bool animate = true, bool withQuit = true);
 
         // The entries of the quick access menu, to add to another menu of Select
