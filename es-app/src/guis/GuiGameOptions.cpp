@@ -276,9 +276,9 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				GuiRommDownload::downloadThenRun(window, game, [window] { window->displayNotificationMessage(_("GAME DOWNLOADED")); });
 			});
 		}
-		else if (!isApp && UIModeController::getInstance()->isUIModeFull())
+		else if (!(isApp && AppsView::isKodi(game)) && UIModeController::getInstance()->isUIModeFull()) // (Kodi is hidden, not deleted)
 		{
-			mMenu.addEntry(isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game]
+			mMenu.addEntry(isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp]
 			{
 				if (GameSession::isRunningGame(game))
 				{
@@ -286,7 +286,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					return;
 				}
 
-				mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
+				mWindow->pushGui(new GuiMsgBox(mWindow, isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
 					[this, game]
 				{
 					deleteGame(game);
@@ -432,6 +432,15 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		// (the apps have no game to find: they are given an icon and a banner)
 		if (AppsView::isApp(game))
 		{
+			// hidden from the drawer of apps (the tile of Home stays)
+			mMenu.addEntry(game->getHidden() ? _("SHOW IN THE APPS") : _("HIDE FROM THE APPS"), false, [this, game]
+			{
+				FileData* target = game->getSourceFileData();
+				target->setMetadata(MetaDataId::Hidden, target->getHidden() ? "false" : "true");
+				updateGamelist(target->getSystem());
+				close();
+			});
+
 			mMenu.addEntry(_("SCRAPE APP"), false, [this, game]
 			{
 				// (closing the menu destroys this very lambda: what it needs is copied first)
@@ -573,6 +582,17 @@ void GuiGameOptions::deleteGame(FileData* file)
 	auto sys = sourceFile->getSystem();
 	if (sys->isGroupChildSystem())
 		sys = sys->getParentGroupSystem();
+
+	// Kodi is one more app that cannot be deleted
+	if (AppsView::isApp(sourceFile) && AppsView::isKodi(sourceFile))
+		return;
+
+	// an app takes with it its pictures and its tile of Home
+	if (AppsView::isApp(sourceFile))
+	{
+		TileArtScrape::removePictures(sourceFile);
+		HomeView::unpinShortcut(sourceFile);
+	}
 
 	CollectionSystemManager::get()->deleteCollectionFiles(sourceFile);
 	Romm::onGameDeleting(sourceFile);

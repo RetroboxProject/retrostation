@@ -196,6 +196,7 @@ void Settings::setDefaults()
 	mBoolMap["QuickSystemSelect"] = true;
 	mBoolMap["MainTabs"] = true;
 	mBoolMap["HomeAppsList"] = false;
+	mBoolMap["AppsShowHidden"] = false;
 	mStringMap["AppsColumns"] = "0"; // apps in a row of the grid of the apps ("0": as many as fit)
 	mStringMap["HomeTiles"] = "";
 	mStringMap["WallpaperMode"] = "default";

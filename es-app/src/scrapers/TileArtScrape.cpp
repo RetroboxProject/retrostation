@@ -321,6 +321,27 @@ std::string TileArtScrape::pictureKind(FileData* game, const std::string& path)
 	return "";
 }
 
+void TileArtScrape::removePictures(FileData* game)
+{
+	if (game == nullptr)
+		return;
+
+	const std::string dir = mediaDir(game->getSystemName());
+	if (!Utils::FileSystem::isDirectory(dir))
+		return;
+
+	// <name>_<kind>: other names that start the same ("App" and "App_2") are not touched
+	const std::string stem = Utils::FileSystem::getStem(game->getPath());
+	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
+	for (const std::string& file : list)
+	{
+		const std::string name = Utils::FileSystem::getStem(file);
+		for (const char* kind : { "icon", "banner", "hero", "cover", "screenshot", "media" })
+			if (name == stem + "_" + kind && Utils::FileSystem::isImage(file))
+				Utils::FileSystem::removeFile(file);
+	}
+}
+
 std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 {
 	std::vector<Picture> pictures;

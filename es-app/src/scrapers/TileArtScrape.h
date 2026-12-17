@@ -30,6 +30,9 @@ namespace TileArtScrape
 	// The kind ("icon" or "banner") of a file of the media of the game; "" if it is another file
 	std::string pictureKind(FileData* game, const std::string& path);
 
+	// Deletes the pictures of a game that are in the media folder (an app that is deleted leaves none)
+	void removePictures(FileData* game);
+
 	// The pictures already downloaded for a game
 	std::vector<Picture> savedPictures(FileData* game);
 

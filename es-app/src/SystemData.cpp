@@ -101,6 +101,24 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 		std::unordered_map<std::string, FileData*> fileMap;
 		fileMap[mEnvData->mStartPath] = mRootFolder;
 
+		// Kodi is one more app: its entry is made here, in the folder of the apps, before it is read
+#ifdef _ENABLE_KODI_
+		if (getName() == "apps" && !mEnvData->mStartPath.empty())
+		{
+			const std::string kodi = Utils::FileSystem::combine(mEnvData->mStartPath, "Kodi.kodi");
+			if (!Utils::FileSystem::exists(kodi))
+			{
+				Utils::FileSystem::createDirectory(mEnvData->mStartPath);
+				FILE* file = fopen(kodi.c_str(), "w");
+				if (file != nullptr)
+				{
+					fputs("Kodi\n", file);
+					fclose(file);
+				}
+			}
+		}
+#endif
+
 		int indexDepth = getIndexDirectoryDepth();
 		if (!Settings::ParseGamelistOnly())
 		{

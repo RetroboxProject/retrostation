@@ -50,6 +50,9 @@ public:
 	// Every app, by name
 	static std::vector<FileData*> apps();
 
+	// Kodi, one more app: the entry Kodi.kodi of the apps. It cannot be deleted, only hidden
+	static bool isKodi(FileData* file);
+
 private:
 	enum class Category { All, Apps, Web, Linux };
 
@@ -58,6 +61,7 @@ private:
 		FileData* game;
 		std::string name;
 		Category category;
+		bool hidden = false;
 		std::unique_ptr<ImageComponent> icon;
 		std::unique_ptr<TextComponent> label;
 		std::unique_ptr<TextComponent> initial; // stands for the icon when there is none
@@ -73,7 +77,8 @@ private:
 	};
 
 	// loading
-	void reload();
+	// keepPath: the app the cursor was on, when its file may be gone (its menu deleted it)
+	void reload(const std::string& keepPath = "");
 	void buildSections();
 	void fillItems();
 	void relayout();
@@ -122,6 +127,7 @@ private:
 	void openAppMenu();
 	MultiStateInput mOKButton;
 	bool mAppMenuOpen = false;
+	std::string mMenuPath; // the app of the menu that is open: it may be deleted there
 	PointerScroll mPointer;
 };
 

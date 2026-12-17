@@ -6,6 +6,7 @@
 #include "InputConfig.h"
 #include "LocaleES.h"
 #include "Settings.h"
+#include "SystemConf.h"
 #include "SystemData.h"
 #include "ThemeData.h"
 #include "Window.h"
@@ -31,6 +32,11 @@ const std::vector<std::string>& AppsView::appSystems()
 {
 	static const std::vector<std::string> systems = { "apps", "webapps", "linuxapps" };
 	return systems;
+}
+
+bool AppsView::isKodi(FileData* file)
+{
+	return Utils::String::toLower(Utils::FileSystem::getExtension(file->getPath())) == ".kodi";
 }
 
 bool AppsView::isApp(FileData* file)
@@ -67,7 +73,7 @@ std::vector<FileData*> AppsView::apps()
 		if (system == nullptr)
 			continue;
 
-		for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME, true))
+		for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
 			list.push_back(game);
 	}
 
@@ -177,17 +183,27 @@ size_t AppsView::sourceStamp()
 	return stamp;
 }
 
-void AppsView::reload()
+void AppsView::reload(const std::string& keepPath)
 {
-	const std::string selectedPath = (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
+	const std::string selectedPath = !keepPath.empty() ? keepPath : (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
+	const bool showHidden = Settings::getInstance()->getBool("AppsShowHidden");
+	const bool kodiEnabled = SystemConf::getInstance()->getBool("kodi.enabled", true);
 
 	mItems.clear();
 	mAllItems.clear();
 
 	for (FileData* game : apps())
 	{
+		// hidden from the drawer (the tiles of Home keep them), unless the Select menu shows them
+		if (game->getHidden() && !showHidden)
+			continue;
+
+		if (isKodi(game) && !kodiEnabled)
+			continue;
+
 		Item item;
 		item.game = game;
+		item.hidden = game->getHidden();
 		item.name = game->getName();
 
 		// by the system, and the .webapp files of any of them are web apps
@@ -359,6 +375,13 @@ void AppsView::relayoutItems()
 		item.label->setFont(theme->TextSmall.font);
 		item.label->setText(item.name);
 
+		// the hidden ones, when they are shown, are dimmed
+		if (item.hidden)
+		{
+			item.icon->setOpacity(110);
+			item.label->setOpacity(110);
+		}
+
 		if (image.empty())
 		{
 			item.initial = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
@@ -483,6 +506,9 @@ void AppsView::openMenu()
 
 	s->addGroup(_("LOOK"));
 
+	// the apps that were hidden from the drawer (each one is hidden or shown in its own menu, holding A)
+	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); });
+
 	// the categories
 	if (mSections.size() > 1)
 	{
@@ -538,6 +564,7 @@ void AppsView::openAppMenu()
 
 	mHeld.release();
 	mAppMenuOpen = true;
+	mMenuPath = mItems[mSelected]->game->getPath();
 	mWindow->pushGui(new GuiGameOptions(mWindow, mItems[mSelected]->game));
 }
 
@@ -623,7 +650,9 @@ void AppsView::update(int deltaTime)
 	if (mAppMenuOpen && mWindow->peekGui() == ViewController::get())
 	{
 		mAppMenuOpen = false;
-		reload();
+		const std::string path = mMenuPath;
+		mMenuPath.clear();
+		reload(path);
 	}
 
 	// holding A over an app opens its menu

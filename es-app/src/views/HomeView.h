@@ -46,6 +46,9 @@ public:
 	// Adds a 1x1 shortcut to the dashboard (what "pin to Home" does from the game lists)
 	static void pinShortcut(Window* window, FileData* game);
 
+	// Takes the shortcuts of a game off the dashboard (the game is going to be deleted)
+	static void unpinShortcut(FileData* game);
+
 private:
 	// What a tile of the dashboard draws
 	struct TileView

@@ -1455,6 +1455,21 @@ void HomeView::pinShortcut(Window* window, FileData* game)
 	window->displayNotificationMessage(_("PINNED TO HOME"));
 }
 
+void HomeView::unpinShortcut(FileData* game)
+{
+	std::vector<HomeLayout::Tile> tiles = loadSavedTiles(nullptr);
+	HomeLayout::ensureNowPlaying(tiles);
+
+	const size_t before = tiles.size();
+	tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [game](const HomeLayout::Tile& tile)
+	{
+		return tile.sameShortcut(game->getSystemName(), game->getPath());
+	}), tiles.end());
+
+	if (tiles.size() != before)
+		HomeLayout::save(HomeLayout::tilesDir(), tiles);
+}
+
 // The menu of the Select button
 void HomeView::openMenu()
 {
