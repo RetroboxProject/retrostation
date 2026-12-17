@@ -28,7 +28,7 @@
 #include "ZaparooSupport.h"
 #include "guis/GuiImageViewer.h"
 #include "views/SystemView.h"
-#include "GuiGameAchievements.h"
+#include "GuiAchievementsPage.h"
 #include "scrapers/ManualScrape.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/AppsView.h"
@@ -144,7 +144,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 				mMenu.addWithDescription(_("VIEW THIS GAME'S ACHIEVEMENTS"), msg, nullptr, [window, game, this]
 				{
-					GuiGameAchievements::show(window, Utils::String::toInteger(game->getMetadata(MetaDataId::CheevosId)));
+					GuiAchievementsPage::show(window, game);
 					close();
 				}, "", false, true);
 			}
@@ -152,7 +152,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				mMenu.addEntry(_("VIEW THIS GAME'S ACHIEVEMENTS"), false, [window, game, this]
 				{
-					GuiGameAchievements::show(window, Utils::String::toInteger(game->getMetadata(MetaDataId::CheevosId)));
+					GuiAchievementsPage::show(window, game);
 					close();
 				});
 			}

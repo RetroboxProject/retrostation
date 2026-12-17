@@ -59,7 +59,7 @@ struct GameInfoAndUserProgress
 	std::string UserCompletion;
 	std::string UserCompletionHardcore;
 
-	std::string getImageUrl(const std::string& image = "");
+	std::string getImageUrl(const std::string& image = "") const;
 };
 
 

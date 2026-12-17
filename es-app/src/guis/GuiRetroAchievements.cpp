@@ -8,7 +8,7 @@
 #include "Settings.h"
 #include "GuiLoading.h"
 #include "components/MultiLineMenuEntry.h"
-#include "GuiGameAchievements.h"
+#include "GuiAchievementsPage.h"
 #include "SystemData.h"
 #include "FileData.h"
 #include "views/ViewController.h"
@@ -313,7 +313,7 @@ GuiRetroAchievements::GuiRetroAchievements(Window* window, RetroAchievementInfo 
 		if (!game.id.empty())
 		{			
 			int gameId = Utils::String::toInteger(game.id);
-			row.makeAcceptInputHandler([this, gameId] { GuiGameAchievements::show(mWindow, gameId); });
+			row.makeAcceptInputHandler([this, gameId] { GuiAchievementsPage::show(mWindow, gameId); });
 
 			//std::string longmsg = game.name + "\n" + game.achievements + " achievements\n" + game.points + " points\nLast played : " + game.lastplayed;
 		}

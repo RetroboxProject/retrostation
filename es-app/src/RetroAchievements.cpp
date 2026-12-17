@@ -174,7 +174,7 @@ std::string RetroAchievements::getApiUrl(const std::string& method, const std::s
 #endif
 }
 
-std::string GameInfoAndUserProgress::getImageUrl(const std::string& image)
+std::string GameInfoAndUserProgress::getImageUrl(const std::string& image) const
 {
 	if (image.empty())
 		return "http://i.retroachievements.org" + ImageIcon;

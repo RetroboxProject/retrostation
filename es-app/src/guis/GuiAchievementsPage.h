@@ -24,6 +24,9 @@ public:
 	// Asks for the achievements of the game and opens the page with them
 	static void show(Window* window, FileData* game);
 
+	// The same, for a game of RetroAchievements that may not be in the library (the list of the games of the account)
+	static void show(Window* window, int gameId);
+
 	bool input(InputConfig* config, Input input) override;
 	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
@@ -52,6 +55,7 @@ private:
 	void jumpSection(int direction);
 	void ensureVisible();
 	void scrollBy(int rows);
+	void launchGame();
 	float areaTop() const;
 	float areaHeight() const;
 	std::string fit(const std::shared_ptr<Font>& font, const std::string& text, float width) const;
@@ -60,6 +64,8 @@ private:
 	std::string mSummary;
 	int mWon = 0, mWonHardcore = 0, mCount = 0;
 	std::shared_ptr<RetroAchievementProgress> mProgress;
+	std::shared_ptr<WebImageComponent> mCover;
+	FileData* mFile = nullptr; // the game of the library, to play it from here
 	std::vector<Item> mItems;
 	int mCursor = -1;
 	float mContentH = 0;

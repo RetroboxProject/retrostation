@@ -21,7 +21,7 @@
 #include "ApiSystem.h"
 #include "guis/GuiImageViewer.h"
 #include "views/SystemView.h"
-#include "GuiGameAchievements.h"
+#include "GuiAchievementsPage.h"
 #include "guis/GuiGameOptions.h"
 #include "views/gamelist/ISimpleGameListView.h"
 

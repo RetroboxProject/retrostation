@@ -28,7 +28,7 @@
 #include "utils/Randomizer.h"
 #include "BindingManager.h"
 #include "guis/GuiImageViewer.h"
-#include "guis/GuiGameAchievements.h"
+#include "guis/GuiAchievementsPage.h"
 
 ISimpleGameListView::ISimpleGameListView(Window* window, FolderData* root, bool temporary) : IGameListView(window, root),
 	mHeaderText(window), mHeaderImage(window), mBackground(window), mFolderPath(window), mOnExitPopup(nullptr), mLastParentFolderData(nullptr),
@@ -879,7 +879,7 @@ bool ISimpleGameListView::onAction(const std::string& action)
 		{
 			auto path = Utils::String::toInteger(game->getMetadata(MetaDataId::CheevosId));
 			if (path != 0)
-				GuiGameAchievements::show(mWindow, path);
+				GuiAchievementsPage::show(mWindow, path);
 		}
 
 		return true;

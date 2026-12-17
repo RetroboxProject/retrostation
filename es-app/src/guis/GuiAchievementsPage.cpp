@@ -32,7 +32,17 @@ bool GuiAchievementsPage::isAvailable(FileData* game)
 
 void GuiAchievementsPage::show(Window* window, FileData* game)
 {
-	const int gameId = Utils::String::toInteger(game->getMetadata(MetaDataId::CheevosId));
+	show(window, Utils::String::toInteger(game->getMetadata(MetaDataId::CheevosId)));
+}
+
+void GuiAchievementsPage::show(Window* window, int gameId)
+{
+	// the web API asks for the key of the player (retroachievements.org > Settings > Keys)
+	if (!RetroAchievements::hasWebApi())
+	{
+		window->pushGui(new GuiMsgBox(window, _("THE ACHIEVEMENTS NEED YOUR WEB API KEY") + "\r\n" + _("RETROACHIEVEMENTS SETTINGS"), _("OK")));
+		return;
+	}
 
 	window->pushGui(new GuiLoading<GameInfoAndUserProgress>(window, _("PLEASE WAIT"),
 		[gameId](auto)
@@ -55,6 +65,14 @@ GuiAchievementsPage::GuiAchievementsPage(Window* window, const GameInfoAndUserPr
 
 	mTitle = Utils::String::toUpper(info.Title);
 	mCount = (int)info.Achievements.size();
+
+	// the game of the library (to play it from here) and its picture
+	mFile = GuiRetroAchievements::getFileData(std::to_string(info.ID));
+	if (!info.getImageUrl().empty())
+	{
+		mCover = std::make_shared<WebImageComponent>(mWindow);
+		mCover->setImage(info.getImageUrl());
+	}
 
 	std::vector<Item> won, left;
 	int points = 0, total = 0;
@@ -114,7 +132,7 @@ GuiAchievementsPage::GuiAchievementsPage(Window* window, const GameInfoAndUserPr
 			break;
 		}
 
-	mSummary = std::to_string(mWon) + " / " + std::to_string(mCount) + "   -   " + std::to_string(points) + " / " + std::to_string(total) + " " + _("POINTS");
+	mSummary = std::to_string(mWon) + " / " + std::to_string(mCount) + "  (" + std::to_string(mWonHardcore) + " " + _("HARDCORE MODE") + ")   -   " + std::to_string(points) + " / " + std::to_string(total) + " " + _("POINTS");
 
 	if (mCount > 0)
 	{
@@ -333,6 +351,12 @@ bool GuiAchievementsPage::input(InputConfig* config, Input input)
 		return true;
 	}
 
+	if (config->isMappedTo("x", input) && mFile != nullptr)
+	{
+		launchGame();
+		return true;
+	}
+
 	if (config->isMappedTo(BUTTON_BACK, input))
 	{
 		Sound::navigation(Sound::Nav::Back);
@@ -353,6 +377,9 @@ void GuiAchievementsPage::update(int deltaTime)
 	mScroll += (mTarget - mScroll) * step;
 	if (std::fabs(mTarget - mScroll) < 0.5f)
 		mScroll = mTarget;
+
+	if (mCover != nullptr)
+		mCover->update(deltaTime);
 
 	// the badges that are shown are the ones that load
 	for (Item& item : mItems)
@@ -375,9 +402,22 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 	const std::string fontPath = theme->Text.font->getPath();
 	auto titleFont = Font::get((int)(H * 0.042f), fontPath);
 	auto summaryFont = Font::get((int)(H * 0.03f), fontPath);
-	TextComponent title(mWindow, fit(titleFont, mTitle, W - 2 * margin), titleFont, color);
-	title.setPosition(margin, H * 0.085f);
-	title.setSize(W - 2 * margin, H * 0.06f);
+	// the picture of the game, at the left of its name
+	const float coverSide = H * 0.115f;
+	float textX = margin;
+	if (mCover != nullptr)
+	{
+		mCover->setOrigin(0, 0);
+		mCover->setPosition(margin, H * 0.078f);
+		mCover->setMaxSize(coverSide, coverSide);
+		mCover->render(trans);
+		textX = margin + coverSide + W * 0.012f;
+		Renderer::setMatrix(trans);
+	}
+
+	TextComponent title(mWindow, fit(titleFont, mTitle, W - margin - textX), titleFont, color);
+	title.setPosition(textX, H * 0.085f);
+	title.setSize(W - margin - textX, H * 0.06f);
 	title.setVerticalAlignment(ALIGN_CENTER);
 	title.render(trans);
 
@@ -393,15 +433,15 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 	}
 
 	TextComponent summary(mWindow, mSummary, summaryFont, (color & 0xFFFFFF00) | 0xC8);
-	summary.setPosition(margin, panelY);
-	summary.setSize(W * 0.5f, panelH);
+	summary.setPosition(textX, panelY);
+	summary.setSize(W * 0.6f - textX, panelH);
 	summary.setVerticalAlignment(ALIGN_CENTER);
 	summary.render(trans);
 
 	if (mProgress != nullptr)
 	{
-		mProgress->setPosition(W * 0.58f, panelY + panelH * 0.1f);
-		mProgress->setSize(W - margin - W * 0.58f, panelH * 0.8f);
+		mProgress->setPosition(W * 0.62f, panelY + panelH * 0.1f);
+		mProgress->setSize(W - margin - W * 0.62f, panelH * 0.8f);
 		mProgress->render(trans);
 	}
 
@@ -463,11 +503,25 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 	}
 }
 
+// Back to the views and play the game that is open here
+void GuiAchievementsPage::launchGame()
+{
+	FileData* file = mFile;
+	Window* window = mWindow;
+
+	while (window->peekGui() != nullptr && window->peekGui() != ViewController::get())
+		delete window->peekGui();
+
+	ViewController::get()->launch(file);
+}
+
 std::vector<HelpPrompt> GuiAchievementsPage::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
 	prompts.push_back(HelpPrompt("left/right", _("SECTION")));
+	if (mFile != nullptr)
+		prompts.push_back(HelpPrompt("x", _("LAUNCH")));
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 	return prompts;
 }
