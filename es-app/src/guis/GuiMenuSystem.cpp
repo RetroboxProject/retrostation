@@ -970,17 +970,9 @@ static std::vector<std::pair<std::string, std::string>> getScriptOutput(const st
 }
 #endif
 
-void GuiMenu::openSystemSettings()
+void GuiMenu::addLanguageSettings(GuiSettings* s)
 {
-	Window *window = mWindow;
-
-	auto s = new GuiSettings(mWindow, _("SYSTEM SETTINGS").c_str());
-	bool isFullUI = UIModeController::getInstance()->isUIModeFull();
-
-	s->addGroup(_("SYSTEM"));
-
-	// System informations
-	s->addEntry(_("INFORMATION"), true, [this] { openSystemInformations(); });
+	Window* window = mWindow;
 
 	// language choice
 	auto language_choice = std::make_shared<OptionListComponent<std::string> >(window, _("LANGUAGE"), false);
@@ -1096,6 +1088,11 @@ void GuiMenu::openSystemSettings()
 			s->setVariable("reloadGuiMenu", true);
 		}
 	});
+}
+
+void GuiMenu::addKeyboardSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 	// Keyboard layout & variant
 	// retrobox: the keyboard layout is the system's. On a desktop it belongs to the desktop
@@ -1190,7 +1187,10 @@ void GuiMenu::openSystemSettings()
 	});
 	}
 #endif
+}
 
+void GuiMenu::addTimezoneSettings(GuiSettings* s)
+{
 	// Timezone
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::TIMEZONES))
 	{
@@ -1220,6 +1220,11 @@ void GuiMenu::openSystemSettings()
 			});
 		}
 	}
+}
+
+void GuiMenu::addGeneralSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 	// Clock time format (14:42 or 2:42 pm)
 	s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true);
@@ -1280,6 +1285,11 @@ void GuiMenu::openSystemSettings()
 			}
 		}
 	});
+}
+
+void GuiMenu::addKodiAndRommSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 	// KODI SETTINGS
 #ifdef _ENABLE_KODI_
@@ -1300,7 +1310,10 @@ void GuiMenu::openSystemSettings()
 	{
 		window->postToUiThread([window] { GuiRommSettings::onIntegrationToggled(window); });
 	});
+}
 
+void GuiMenu::addBrightnessSettings(GuiSettings* s)
+{
 #ifdef BATOCERA
 	s->addGroup(_("HARDWARE"));
 #endif
@@ -1371,6 +1384,11 @@ void GuiMenu::openSystemSettings()
 		});
 	}
 #endif
+}
+
+void GuiMenu::addDisplaySettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 	// retrobox: console mode's main screen and its resolution, as batocera's VIDEO OUTPUT and
 	// VIDEO MODE. They are saved with the system settings program ("display set"); nothing
@@ -1493,7 +1511,10 @@ void GuiMenu::openSystemSettings()
 	    s->addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("es.resolution", videoModeOptionList->getSelected()); });
 	}
 #endif
+}
 
+void GuiMenu::addAudioSettings(GuiSettings* s)
+{
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::AUDIODEVICE))
 	{
 		{
@@ -1614,7 +1635,10 @@ void GuiMenu::openSystemSettings()
 			});
 		}
 	}
+}
 
+void GuiMenu::addBootAndBiosSettings(GuiSettings* s)
+{
 #ifdef BATOCERA
 	// video rotation
 	auto optionsRotation = std::make_shared<OptionListComponent<std::string> >(mWindow, _("SCREEN ROTATION"), false);
@@ -1717,6 +1741,11 @@ void GuiMenu::openSystemSettings()
 		}
 	}
 #endif
+}
+
+void GuiMenu::addDeviceSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
 
 #if ODROIDGOA || GAMEFORCE || RK3326
 	// multimedia keys
@@ -1860,6 +1889,12 @@ void GuiMenu::openSystemSettings()
 			}
 		});
 	}
+}
+
+void GuiMenu::addStorageAndAdvancedSettings(GuiSettings* s)
+{
+	Window* window = mWindow;
+	const bool isFullUI = UIModeController::getInstance()->isUIModeFull();
 
 #ifdef BATOCERA
 	s->addEntry(_("DMD"), true, [this] { openDmdSettings(); });
@@ -2019,6 +2054,31 @@ void GuiMenu::openSystemSettings()
 			s->addEntry(_("SERVICES"), true, [this] { openServicesSettings(); });
 	}
 #endif
+}
+
+void GuiMenu::openSystemSettings()
+{
+	Window *window = mWindow;
+
+	auto s = new GuiSettings(mWindow, _("SYSTEM SETTINGS").c_str());
+	bool isFullUI = UIModeController::getInstance()->isUIModeFull();
+
+	s->addGroup(_("SYSTEM"));
+
+	// System informations
+	s->addEntry(_("INFORMATION"), true, [this] { openSystemInformations(); });
+
+	addLanguageSettings(s);
+	addKeyboardSettings(s);
+	addTimezoneSettings(s);
+	addGeneralSettings(s);
+	addKodiAndRommSettings(s);
+	addBrightnessSettings(s);
+	addDisplaySettings(s);
+	addAudioSettings(s);
+	addBootAndBiosSettings(s);
+	addDeviceSettings(s);
+	addStorageAndAdvancedSettings(s);
 
 	// Developer options
 	if (isFullUI)

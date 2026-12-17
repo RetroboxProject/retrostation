@@ -61,6 +61,17 @@ private:
         void openUpdatesSettings(bool selectTorrentService = false);
         
         void openSystemSettings();
+        void addLanguageSettings(GuiSettings* s);
+        void addKeyboardSettings(GuiSettings* s);
+        void addTimezoneSettings(GuiSettings* s);
+        void addGeneralSettings(GuiSettings* s);
+        void addKodiAndRommSettings(GuiSettings* s);
+        void addBrightnessSettings(GuiSettings* s);
+        void addDisplaySettings(GuiSettings* s);
+        void addAudioSettings(GuiSettings* s);
+        void addBootAndBiosSettings(GuiSettings* s);
+        void addDeviceSettings(GuiSettings* s);
+        void addStorageAndAdvancedSettings(GuiSettings* s);
         void openGamesSettings();       
         void openNetworkSettings(bool selectWifiEnable = false);        
 #if !WIN32
