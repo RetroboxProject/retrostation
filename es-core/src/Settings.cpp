@@ -440,7 +440,6 @@ void Settings::setDefaults()
 	mBoolMap["global.netplay"] = false;
 
 	mBoolMap["kodi.enabled"] = false;
-	mBoolMap["kodi.atstartup"] = false;
 	mBoolMap["wifi.enabled"] = false;
 #endif
 

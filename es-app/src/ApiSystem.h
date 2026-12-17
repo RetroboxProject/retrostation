@@ -157,7 +157,6 @@ public:
 		RESOLUTION = 3,
 		BIOSINFORMATION = 4,
 		NETPLAY = 5,
-		KODI = 6,
 		GAMESETTINGS = 7,
 		DECORATIONS = 8,
 		SHADERS = 9,
@@ -233,7 +232,6 @@ public:
     virtual std::string torrentStatus();
     virtual std::pair<std::string, int> torrentUpdateSystem(const std::function<void(const std::string)>& func = nullptr);
 
-    virtual bool launchKodi(Window *window);
     bool launchFileManager(Window *window);
 
 #ifdef BATOCERA

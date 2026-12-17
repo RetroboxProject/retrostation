@@ -63,6 +63,11 @@ public:
 	void setAutoScroll(AutoScrollType value);
 	void setAutoScroll(bool scroll);
 
+	// A text that scrolls sideways: the wait before it starts (ms) and a factor of its speed (1: the one of the
+	// themes). The speed it has, in pixels per second, is what the time to read all of it is made from.
+	void setMarquee(int startDelay, float speedFactor);
+	float getMarqueeSpeed() const;
+
 	unsigned int getColor() { return mColor; }
 
 	std::string getOriginalThemeText() { return mSourceText; }
@@ -128,6 +133,7 @@ private:
 
 	int mAutoScrollDelay;
 	int mAutoScrollSpeed;
+	float mMarqueeSpeedFactor = 1.0f;
 
 	unsigned int mBonusColor;
 	bool mHasBonusColor;

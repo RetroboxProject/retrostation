@@ -278,12 +278,22 @@ void AsyncNotificationComponent::layout()
 	mFullSize = fullSize;
 
 	// (once the toast has its size, which sets again the size of the lines inside)
+	mReadTime = 0;
 	for (int i = 0; i < LINES; i++)
 		if (mLines[i] != nullptr && !mLines[i]->getValue().empty() && !(mMeter && i != 1))
 		{
 			// a long text line stays on one line and scrolls sideways (the title is only cut)
 			const float full = mLines[i]->getFont()->sizeText(mLines[i]->getValue(), 1.5f).x();
 			mLines[i]->setAutoScroll(i != 0 && full > maxText);
+
+			// the text starts to move 1 second after the toast appears (no more wait than the one of the loop), a bit
+			// faster than the ones of the lists, and the toast stays what it takes to read it to the end
+			if (i != 0 && full > maxText)
+			{
+				mLines[i]->setMarquee(0, 1.6f);
+				const float textWidth = mLines[i]->getFont()->sizeText(mLines[i]->getValue()).x();
+				mReadTime = std::max(mReadTime, 1000 + (int)(textWidth * 1000.0f / mLines[i]->getMarqueeSpeed()));
+			}
 			mLines[i]->setSize(fitted[i].x(), fitted[i].y());
 		}
 
@@ -403,7 +413,8 @@ void AsyncNotificationComponent::update(int deltaTime)
 	if (mDuration > 0 && !mClosing)
 	{
 		mLife += deltaTime;
-		if (mLife >= mDuration)
+		// (a text that scrolls is read to the end, and then there are 3 seconds more)
+		if (mLife >= std::max(mDuration, mReadTime > 0 ? mReadTime + 3000 : 0))
 			close();
 	}
 

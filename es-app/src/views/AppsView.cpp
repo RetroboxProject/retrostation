@@ -6,7 +6,6 @@
 #include "InputConfig.h"
 #include "LocaleES.h"
 #include "Settings.h"
-#include "SystemConf.h"
 #include "SystemData.h"
 #include "ThemeData.h"
 #include "Window.h"
@@ -32,11 +31,6 @@ const std::vector<std::string>& AppsView::appSystems()
 {
 	static const std::vector<std::string> systems = { "apps", "webapps", "linuxapps" };
 	return systems;
-}
-
-bool AppsView::isKodi(FileData* file)
-{
-	return Utils::String::toLower(Utils::FileSystem::getExtension(file->getPath())) == ".kodi";
 }
 
 bool AppsView::isApp(FileData* file)
@@ -187,7 +181,6 @@ void AppsView::reload(const std::string& keepPath)
 {
 	const std::string selectedPath = !keepPath.empty() ? keepPath : (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
 	const bool showHidden = Settings::getInstance()->getBool("AppsShowHidden");
-	const bool kodiEnabled = SystemConf::getInstance()->getBool("kodi.enabled", true);
 
 	mItems.clear();
 	mAllItems.clear();
@@ -196,9 +189,6 @@ void AppsView::reload(const std::string& keepPath)
 	{
 		// hidden from the drawer (the tiles of Home keep them), unless the Select menu shows them
 		if (game->getHidden() && !showHidden)
-			continue;
-
-		if (isKodi(game) && !kodiEnabled)
 			continue;
 
 		Item item;

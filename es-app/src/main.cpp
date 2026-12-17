@@ -779,22 +779,6 @@ int main(int argc, char* argv[])
 
 	SystemConf* systemConf = SystemConf::getInstance();
 
-#ifdef _ENABLE_KODI_
-	if (systemConf->getBool("kodi.enabled", true) && systemConf->getBool("kodi.atstartup"))
-	{
-		if (splashScreen)
-			window.closeSplashScreen();
-
-		ApiSystem::getInstance()->launchKodi(&window);
-
-		if (splashScreen)
-		{
-			window.renderSplashScreen("");
-			splashScreen = false;
-		}
-	}
-#endif
-
 	// preload what we can right away instead of waiting for the user to select it
 	// this makes for no delays when accessing content, but a longer startup time
 	ViewController::get()->preload();

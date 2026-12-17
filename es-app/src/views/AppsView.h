@@ -50,9 +50,6 @@ public:
 	// Every app, by name
 	static std::vector<FileData*> apps();
 
-	// Kodi, one more app: the entry Kodi.kodi of the apps. It cannot be deleted, only hidden
-	static bool isKodi(FileData* file);
-
 private:
 	enum class Category { All, Apps, Web, Linux };
 

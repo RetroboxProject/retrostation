@@ -85,6 +85,7 @@ private:
 	int mFadeOutOpacity;
 	int mDuration;
 	int mLife;
+	int mReadTime = 0; // what its scrolling texts need to be read to the end (ms)
 
 	Vector2f mFullSize;
 };

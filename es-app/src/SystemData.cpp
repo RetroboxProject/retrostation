@@ -101,12 +101,20 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 		std::unordered_map<std::string, FileData*> fileMap;
 		fileMap[mEnvData->mStartPath] = mRootFolder;
 
-		// Kodi is one more app: its entry is made here, in the folder of the apps, before it is read
+		// Kodi is one more app: with the integration on its entry is made here (it is made again if it was
+		// deleted), and with it off the entry goes, before the folder is read
 #ifdef _ENABLE_KODI_
 		if (getName() == "apps" && !mEnvData->mStartPath.empty())
 		{
 			const std::string kodi = Utils::FileSystem::combine(mEnvData->mStartPath, "Kodi.kodi");
-			if (!Utils::FileSystem::exists(kodi))
+			const bool exists = Utils::FileSystem::exists(kodi);
+
+			if (!SystemConf::getInstance()->getBool("kodi.enabled", true))
+			{
+				if (exists)
+					Utils::FileSystem::removeFile(kodi);
+			}
+			else if (!exists)
 			{
 				Utils::FileSystem::createDirectory(mEnvData->mStartPath);
 				FILE* file = fopen(kodi.c_str(), "w");

@@ -75,9 +75,6 @@ bool Win32ApiSystem::isScriptingSupported(ScriptId script)
 	if (script == ApiSystem::NETPLAY)
 		return !getSevenZipCommand().empty();
 
-	if (script == ApiSystem::KODI)
-		return Utils::FileSystem::exists(Paths::getKodiPath());
-
 	if (script == ApiSystem::THEMESDOWNLOADER)
 		return true;
 
@@ -1037,24 +1034,6 @@ bool Win32ApiSystem::canLocalUpdate()
 	// Without this surcharge the implementation spams a cmd.exe (popen) on the UI thread on each menu opening,
 	// which slows down the menu on Windows for nothing.
 	return false;
-}
-
-bool Win32ApiSystem::launchKodi(Window *window)
-{
-	std::string command = Paths::getKodiPath();
-	if (!Utils::FileSystem::exists(command))
-		return false;
-		
-	if (!Utils::String::startsWith(command, "C:\\Program Files"))
-		command = "\"" + command + "\" -p";
-	else 
-		command = "\"" + command + "\"";
-
-	ApiSystem::launchExternalWindow_before(window);
-	int ret = Utils::Platform::ProcessStartInfo(command).run();
-	ApiSystem::launchExternalWindow_after(window);
-
-	return ret;
 }
 
 void Win32ApiSystem::setReadyFlag(bool ready)

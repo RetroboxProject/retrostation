@@ -276,7 +276,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				GuiRommDownload::downloadThenRun(window, game, [window] { window->displayNotificationMessage(_("GAME DOWNLOADED")); });
 			});
 		}
-		else if (!(isApp && AppsView::isKodi(game)) && UIModeController::getInstance()->isUIModeFull()) // (Kodi is hidden, not deleted)
+		else if (UIModeController::getInstance()->isUIModeFull())
 		{
 			mMenu.addEntry(isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp]
 			{
@@ -582,10 +582,6 @@ void GuiGameOptions::deleteGame(FileData* file)
 	auto sys = sourceFile->getSystem();
 	if (sys->isGroupChildSystem())
 		sys = sys->getParentGroupSystem();
-
-	// Kodi is one more app that cannot be deleted
-	if (AppsView::isApp(sourceFile) && AppsView::isKodi(sourceFile))
-		return;
 
 	// an app takes with it its pictures and its tile of Home
 	if (AppsView::isApp(sourceFile))

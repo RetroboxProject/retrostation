@@ -78,7 +78,6 @@ static std::string findSevenZip()
 #define script_sync "batocera-sync"; // sync
 #define script_install "batocera-install"; // listDisks, listArchs, install X Y
 #define script_scraper "batocera-scraper";
-#define script_kodi "batocera-kodi";
 #define script_wifi "batocera-wifi"; // scanlist, list, enable X Y, disable
 #define script_bluetooth "batocera-bluetooth"; // trust, list, remove 
 #define script_resolution "batocera-resolution"; // listModes
@@ -614,53 +613,6 @@ void ApiSystem::launchControlcenter() {
   system("batocera-controlcenter");
 }
 #endif
-
-bool ApiSystem::launchKodi(Window *window) 
-{
-	LOG(LogDebug) << "ApiSystem::launchKodi";
-
-	// Kodi is offered to be installed when it is missing, or to be updated (L1+R1, or Ctrl+Shift,
-	// held), and it is not started now: it is, once it is installed
-	static bool offered = false;
-	if (!offered && EmulatorUpdate::handleLaunch(window, "kodi", [window]
-	{
-		offered = true;
-		ApiSystem::getInstance()->launchKodi(window);
-		offered = false;
-	}))
-		return true;
-
-	// retrobox-kodi-launch, not retrobox-launch: Kodi is a frontend, not a game, so it gets no
-	// game session and the overlay stays closed over it. It installs or updates Kodi if asked,
-	// writes its controller configuration and runs retrobox-kodi, which starts the right Kodi
-	std::string commandline = InputManager::getInstance()->configureEmulators();
-	std::string command = "\"" + retroboxScript("retrobox-kodi-launch") + "\" " + commandline;
-
-	ApiSystem::launchExternalWindow_before(window);
-
-	int exitCode = system(command.c_str());
-
-	// WIFEXITED returns a nonzero value if the child process terminated normally with exit or _exit.
-	// https://www.gnu.org/software/libc/manual/html_node/Process-Completion-Status.html
-	if (WIFEXITED(exitCode))
-		exitCode = WEXITSTATUS(exitCode);
-
-	ApiSystem::launchExternalWindow_after(window);
-
-	// handle end of kodi
-	switch (exitCode) 
-	{
-	case 10: // reboot code
-		Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT);
-		return true;
-		
-	case 11: // shutdown code
-		Utils::Platform::quitES(Utils::Platform::QuitMode::SHUTDOWN);
-		return true;
-	}
-
-	return exitCode == 0;
-}
 
 bool ApiSystem::launchFileManager(Window *window) 
 {
@@ -2300,9 +2252,6 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 	case ApiSystem::RETROACHIVEMENTS:
 		// the login of the emulators needs nothing of the build; what asks the web API has its own check (RetroAchievements::hasWebApi)
 		return true;
-	case ApiSystem::KODI:
-		// retrobox-kodi finds the Kodi to start: the Flatpak first, then a native one
-		return executeScript("\"" + retroboxScript("retrobox-kodi") + "\" --check");
 	case ApiSystem::WIFI:
 		executables.push_back("batocera-wifi");
 		break;

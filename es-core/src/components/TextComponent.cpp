@@ -457,7 +457,7 @@ void TextComponent::update(int deltaTime)
 		{
 			// loop
 			// pixels per second ( based on nes-mini font at 1920x1080 to produce a speed of 200 )
-			const float speed = mFont->sizeText("ABCDEFGHIJKLMNOPQRSTUVWXYZ").x() * 0.247f;
+			const float speed = getMarqueeSpeed();
 			const float delay = 1000;
 			const float scrollLength = textLength;
 			const float returnLength = speed * 1.5f;
@@ -522,6 +522,20 @@ void TextComponent::update(int deltaTime)
 		mMarqueeOffset = 0;
 		mMarqueeOffset2 = 0;
 	}
+}
+
+void TextComponent::setMarquee(int startDelay, float speedFactor)
+{
+	// (the wait of 1 second of the loop is always there: this one is what is added to it, before the first turn)
+	mAutoScrollDelay = startDelay;
+	mMarqueeSpeedFactor = speedFactor;
+	mMarqueeTime = -mAutoScrollDelay + mAutoScrollSpeed;
+}
+
+float TextComponent::getMarqueeSpeed() const
+{
+	// pixels per second ( based on nes-mini font at 1920x1080 to produce a speed of 200 )
+	return mFont->sizeText("ABCDEFGHIJKLMNOPQRSTUVWXYZ").x() * 0.247f * mMarqueeSpeedFactor;
 }
 
 void TextComponent::onShow()
