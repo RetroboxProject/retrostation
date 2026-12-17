@@ -30,8 +30,6 @@
 #include <functional>
 
 // The directions that are held repeat, as in the game lists
-static const int REPEAT_DELAY = 380;
-static const int REPEAT_RATE = 85;
 
 static unsigned int sLibraryRevision = 0;
 
@@ -52,7 +50,7 @@ bool GalleryView::hasScreenshots()
 
 GalleryView::GalleryView(Window* window)
 	: GuiComponent(window), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0), mScroll(0), mTarget(0),
-	mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK")
+	mOKButton("OK")
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -565,7 +563,7 @@ void GalleryView::move(int dx, int dy)
 // Back to Home, which is where the gallery hangs from
 void GalleryView::close()
 {
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 	ViewController::get()->goToTab(TAB_HOME);
 }
 
@@ -573,7 +571,7 @@ void GalleryView::close()
 void GalleryView::onShow()
 {
 	GuiComponent::onShow();
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
 	const std::string current = mEntries.empty() ? "" : mEntries[mSelected].path;
 	stashThumbs();
@@ -655,12 +653,10 @@ bool GalleryView::input(InputConfig* config, Input input)
 		if (input.value != 0)
 		{
 			move(dx, dy);
-			mHeldDx = dx;
-			mHeldDy = dy;
-			mHeldMs = -REPEAT_DELAY;
+			mHeld.press(dx, dy);
 		}
 		else
-			mHeldDx = mHeldDy = 0; // (the release of a hat or an axis matches all of its directions)
+			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
 
 		return true;
 	}
@@ -766,7 +762,7 @@ bool GalleryView::onMouseWheel(int delta)
 
 void GalleryView::openOptions()
 {
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
 
@@ -800,7 +796,7 @@ void GalleryView::openCalendar()
 	if (mEntries.empty())
 		return;
 
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
 	std::set<int> days;
 	for (const Entry& entry : mEntries)
@@ -828,7 +824,7 @@ void GalleryView::update(int deltaTime)
 
 	// the repeat ends when something else has the input (its release would not come here)
 	if (mWindow->peekGui() != ViewController::get())
-		mHeldDx = mHeldDy = 0;
+		mHeld.release();
 
 	if (mOKButton.isLongPressed(deltaTime) && mWindow->peekGui() == ViewController::get())
 	{
@@ -851,15 +847,7 @@ void GalleryView::update(int deltaTime)
 		}
 	}
 
-	if (mHeldDx != 0 || mHeldDy != 0)
-	{
-		mHeldMs += deltaTime;
-		while (mHeldMs >= REPEAT_RATE)
-		{
-			mHeldMs -= REPEAT_RATE;
-			move(mHeldDx, mHeldDy);
-		}
-	}
+	mHeld.update(deltaTime, true, [this](int dx, int dy) { move(dx, dy); });
 
 	// the rows glide to where they have to be
 	const float step = std::min(1.0f, deltaTime / 90.0f);

@@ -6,6 +6,7 @@
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
+#include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 
 #include <atomic>
@@ -126,7 +127,7 @@ private:
 	float mTop;
 	float mScroll;  // in pixels, it follows mTarget
 	float mTarget;
-	int mHeldDx, mHeldDy, mHeldMs;
+	HeldDirection mHeld;
 	MultiStateInput mOKButton;
 	PointerScroll mPointer;
 };

@@ -26,8 +26,6 @@
 #include <cmath>
 
 // the directions that are held: the time before they repeat and the time between repeats
-static const int HOLD_REPEAT_DELAY = 380;
-static const int HOLD_REPEAT_RATE = 85;
 
 const std::vector<std::string>& AppsView::appSystems()
 {
@@ -103,7 +101,7 @@ static std::string categoryLabel(int category)
 
 AppsView::AppsView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0),
-	mScroll(0), mShownScroll(0), mHeldDx(0), mHeldDy(0), mHeldMs(0), mOKButton("OK")
+	mScroll(0), mShownScroll(0), mOKButton("OK")
 {
 	// before setSize(): the layout it triggers needs it
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -166,7 +164,7 @@ void AppsView::clampScroll()
 // ---------------------------------------------------------------------------------------------
 // loading
 
-size_t AppsView::sourceStamp() const
+size_t AppsView::sourceStamp()
 {
 	size_t stamp = SystemData::sSystemVector.size();
 	for (const std::string& name : appSystems())
@@ -386,7 +384,7 @@ void AppsView::onShow()
 	GuiComponent::onShow();
 
 	// (a direction that was held when it went away has no release to end it)
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
 	const size_t stamp = sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
@@ -538,7 +536,7 @@ void AppsView::openAppMenu()
 	if (mItems.empty() || mSelected < 0 || mSelected >= (int)mItems.size())
 		return;
 
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 	mAppMenuOpen = true;
 	mWindow->pushGui(new GuiGameOptions(mWindow, mItems[mSelected]->game));
 }
@@ -563,13 +561,11 @@ bool AppsView::input(InputConfig* config, Input input)
 	{
 		if (input.value != 0)
 		{
-			mHeldDx = dx;
-			mHeldDy = dy;
-			mHeldMs = -HOLD_REPEAT_DELAY;
+			mHeld.press(dx, dy);
 			move(dx, dy);
 		}
 		else
-			mHeldDx = mHeldDy = 0; // (the release of a hat or an axis matches all of its directions)
+			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
 
 		return true;
 	}
@@ -578,7 +574,7 @@ bool AppsView::input(InputConfig* config, Input input)
 		return false;
 
 	// anything else that is pressed ends the repeat
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
 	if (config->isMappedTo(BUTTON_OK, input))
 		return true; // (it is short or long: see above and update())
@@ -652,20 +648,7 @@ void AppsView::update(int deltaTime)
 	}
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
-	if (mHeldDx != 0 || mHeldDy != 0)
-	{
-		if (mWindow->peekGui() != ViewController::get())
-			mHeldDx = mHeldDy = 0;
-		else
-		{
-			mHeldMs += deltaTime;
-			while (mHeldMs >= HOLD_REPEAT_RATE && (mHeldDx != 0 || mHeldDy != 0))
-			{
-				mHeldMs -= HOLD_REPEAT_RATE;
-				move(mHeldDx, mHeldDy);
-			}
-		}
-	}
+	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { move(dx, dy); });
 
 	// the scroll goes after where it has to be: an exponential approach, the same at any frame rate
 	if (std::fabs(mScroll - mShownScroll) < 0.5f)

@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_APPS_VIEW_H
 #define ES_APP_VIEWS_APPS_VIEW_H
 
+#include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
@@ -36,6 +37,9 @@ public:
 
 	// The systems the apps come from
 	static const std::vector<std::string>& appSystems();
+
+	// Changes when the apps or the systems do: what the views that show the apps compare to know they have to load them again
+	static size_t sourceStamp();
 
 	// An app, not a game: it is in one of the systems of the apps
 	static bool isApp(FileData* file);
@@ -72,7 +76,6 @@ private:
 	void reload();
 	void buildSections();
 	void fillItems();
-	size_t sourceStamp() const;
 	void relayout();
 	void relayoutItems();
 
@@ -112,7 +115,7 @@ private:
 	float mScroll;
 	float mShownScroll; // the scroll that is drawn: it goes after mScroll, not to jump
 
-	int mHeldDx, mHeldDy, mHeldMs; // the direction held (it repeats, as in the game lists)
+	HeldDirection mHeld; // the direction held (it repeats, as in the game lists)
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
 	// holding A (or a finger) over an app opens the menu that edits it

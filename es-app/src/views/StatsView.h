@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_STATS_VIEW_H
 #define ES_APP_VIEWS_STATS_VIEW_H
 
+#include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
 #include "components/TextComponent.h"
@@ -58,7 +59,7 @@ private:
 	float mScroll, mTarget;
 	// touch and mouse: a press that travels scrolls the lists
 	PointerScroll mPointer;
-	int mHeldDy, mHeldMs;
+	HeldDirection mHeld;
 };
 
 #endif

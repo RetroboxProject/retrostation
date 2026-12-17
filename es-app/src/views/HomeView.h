@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_HOME_VIEW_H
 #define ES_APP_VIEWS_HOME_VIEW_H
 
+#include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
 #include "MultiStateInput.h"
@@ -131,7 +132,6 @@ private:
 	void updateEditHint();
 	void applyTiles();
 	void resizeSelectedTile(int dw, int dh);
-	size_t sourceStamp() const;
 	void moveSelectedTile(HomeLayout::Direction direction);
 	void openArtworkPicker();
 	FileData* gameOfTile(int index) const;
@@ -158,8 +158,7 @@ private:
 	TileMode mTileMode = TileMode::None;
 	std::vector<HomeLayout::Tile> mTilesBackup;
 	int mTileSelectedBackup = 0;
-	int mHeldDx = 0, mHeldDy = 0; // the direction held (it repeats, as in the game lists)
-	int mHeldMs = 0;
+	HeldDirection mHeld; // the direction held (it repeats, as in the game lists)
 	// the sides that a direction pulls when resizing: the left one (and not the right one) and the top one (and not the bottom one)
 	bool mResizeFromLeft = false, mResizeFromTop = false;
 	bool mLoaded = false;

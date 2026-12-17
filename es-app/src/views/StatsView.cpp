@@ -69,12 +69,8 @@ namespace
 // How many entries the lists can have
 static const int TOP_STEPS[] = { 5, 10, 25, 50, 100 };
 
-static const int REPEAT_DELAY = 380;
-static const int REPEAT_RATE = 85;
-
 StatsView::StatsView(Window* window)
-	: GuiComponent(window), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0), mScroll(0), mTarget(0),
-	mHeldDy(0), mHeldMs(0)
+	: GuiComponent(window), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0), mScroll(0), mTarget(0)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
@@ -88,7 +84,7 @@ StatsView::StatsView(Window* window)
 // Back to Home, which is where the statistics hang from
 void StatsView::close()
 {
-	mHeldDy = 0;
+	mHeld.release();
 	ViewController::get()->goToTab(TAB_HOME);
 }
 
@@ -96,7 +92,7 @@ void StatsView::close()
 void StatsView::onShow()
 {
 	GuiComponent::onShow();
-	mHeldDy = 0;
+	mHeld.release();
 	rebuild();
 }
 
@@ -358,11 +354,10 @@ bool StatsView::input(InputConfig* config, Input input)
 		if (input.value != 0)
 		{
 			scrollBy(dy);
-			mHeldDy = dy;
-			mHeldMs = -REPEAT_DELAY;
+			mHeld.press(0, dy);
 		}
 		else
-			mHeldDy = 0; // (the release of a hat or an axis matches all of its directions)
+			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
 
 		return true;
 	}
@@ -427,18 +422,7 @@ void StatsView::update(int deltaTime)
 	GuiComponent::update(deltaTime);
 
 	// the repeat ends when something else has the input (its release would not come here)
-	if (mWindow->peekGui() != ViewController::get())
-		mHeldDy = 0;
-
-	if (mHeldDy != 0)
-	{
-		mHeldMs += deltaTime;
-		while (mHeldMs >= REPEAT_RATE)
-		{
-			mHeldMs -= REPEAT_RATE;
-			scrollBy(mHeldDy);
-		}
-	}
+	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int, int dy) { scrollBy(dy); });
 
 	const float step = std::min(1.0f, deltaTime / 90.0f);
 	mScroll += (mTarget - mScroll) * step;

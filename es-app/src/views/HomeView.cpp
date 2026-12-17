@@ -56,8 +56,6 @@ static unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
 }
 
 // the directions that are held: the time before they repeat and the time between repeats
-static const int HOLD_REPEAT_DELAY = 380;
-static const int HOLD_REPEAT_RATE = 85;
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window),
@@ -921,20 +919,6 @@ void HomeView::applyTitle()
 	mTitle->setText(name.empty() ? _("HOME") : name);
 }
 
-// What the tiles depend on: Home loads them again only when the apps or the systems change
-size_t HomeView::sourceStamp() const
-{
-	size_t stamp = SystemData::sSystemVector.size();
-	for (const std::string& name : AppsView::appSystems())
-	{
-		SystemData* system = SystemData::getSystem(name);
-		if (system != nullptr && system->getRootFolder() != nullptr)
-			stamp = stamp * 31 + system->getRootFolder()->getChildren().size() + 1;
-	}
-
-	return stamp;
-}
-
 // Coming back to Home costs nothing when nothing changed (the running game is followed by refreshRunning)
 void HomeView::onShow()
 {
@@ -942,9 +926,9 @@ void HomeView::onShow()
 
 	// (a direction that was held when Home went away has no release to end it)
 	// (what has the cursor, the dock or a tile, stays as it was left)
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
-	const size_t stamp = sourceStamp();
+	const size_t stamp = AppsView::sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
 	{
 		mLoaded = true;
@@ -1735,22 +1719,20 @@ bool HomeView::input(InputConfig* config, Input input)
 		// (the release of a hat or an axis matches every direction of it, not only the one that was pressed: any
 		// release of a direction ends the repeat, or a light tap could leave it running)
 		if (dx != 0 || dy != 0)
-			mHeldDx = mHeldDy = 0;
+			mHeld.release();
 
 		return false;
 	}
 
 	if (dx != 0 || dy != 0)
 	{
-		mHeldDx = dx;
-		mHeldDy = dy;
-		mHeldMs = -HOLD_REPEAT_DELAY;
+		mHeld.press(dx, dy);
 		stepDirection(dx, dy);
 		return true;
 	}
 
 	// anything else that is pressed ends the repeat
-	mHeldDx = mHeldDy = 0;
+	mHeld.release();
 
 	if (mTileMode != TileMode::None)
 		return tileModeInput(config, input);
@@ -1862,20 +1844,7 @@ void HomeView::update(int deltaTime)
 	}
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
-	if (mHeldDx != 0 || mHeldDy != 0)
-	{
-		if (mWindow->peekGui() != ViewController::get())
-			mHeldDx = mHeldDy = 0;
-		else
-		{
-			mHeldMs += deltaTime;
-			while (mHeldMs >= HOLD_REPEAT_RATE && (mHeldDx != 0 || mHeldDy != 0))
-			{
-				mHeldMs -= HOLD_REPEAT_RATE;
-				stepDirection(mHeldDx, mHeldDy);
-			}
-		}
-	}
+	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { stepDirection(dx, dy); });
 
 	// holding A over a tile opens its menu
 	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && !mDockFocus)
