@@ -66,6 +66,7 @@ private:
         void addTimezoneSettings(GuiSettings* s);
         void addGeneralSettings(GuiSettings* s);
         void addKodiAndRommSettings(GuiSettings* s);
+        void addMobileConfigSettings(GuiSettings* s);
         void addBrightnessSettings(GuiSettings* s);
         void addDisplaySettings(GuiSettings* s);
         void addAudioSettings(GuiSettings* s);

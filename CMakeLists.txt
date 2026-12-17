@@ -199,6 +199,9 @@ find_package(SDL2MIXER REQUIRED)
 # batocera / customisations
 find_package(SDL2 REQUIRED)
 find_package(CURL REQUIRED)
+# the phone configuration page is served over HTTPS (services/MobileConfigServer.cpp): httplib with OpenSSL
+find_package(OpenSSL REQUIRED)
+add_definitions(-DCPPHTTPLIB_OPENSSL_SUPPORT)
 find_package(VLC REQUIRED)
 find_package(RapidJSON REQUIRED)
 
@@ -358,6 +361,7 @@ set(COMMON_INCLUDE_DIRS
     # batocera / customisations    
     ${SDL2_INCLUDE_DIR}
     ${CURL_INCLUDE_DIR}
+    ${OPENSSL_INCLUDE_DIR}
     ${VLC_INCLUDE_DIR}
     ${RAPIDJSON_INCLUDE_DIRS}
     ${CMAKE_CURRENT_SOURCE_DIR}/external
@@ -445,6 +449,7 @@ set(COMMON_LIBRARIES
     ${SDLMIXER_LIBRARY}
     # batocera / customisations    
     ${CURL_LIBRARIES}
+    ${OPENSSL_LIBRARIES}
     ${VLC_LIBRARIES}
     pugixml
     nanosvg 

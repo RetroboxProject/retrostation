@@ -1,5 +1,6 @@
 #include "guis/GuiMenu.h"
 #include "GameSession.h"
+#include "guis/GuiMobileConfig.h"
 #include "guis/GuiRommSettings.h"
 #include "romm/RommConfig.h"
 
@@ -1316,6 +1317,17 @@ void GuiMenu::addGeneralSettings(GuiSettings* s)
 	});
 }
 
+// The page to set what is hard to type with a controller from a phone (its QR code): only where retrobox-system-settings
+// is, which opens the page's port in the firewall
+void GuiMenu::addMobileConfigSettings(GuiSettings* s)
+{
+	if (!GuiMobileConfig::isAvailable())
+		return;
+
+	Window* window = mWindow;
+	s->addEntry(_("CONFIGURE FROM YOUR PHONE"), true, [window] { GuiMobileConfig::show(window); });
+}
+
 void GuiMenu::addKodiAndRommSettings(GuiSettings* s)
 {
 	Window* window = mWindow;
@@ -2102,6 +2114,7 @@ void GuiMenu::openSystemSettings()
 	addTimezoneSettings(s);
 	addGeneralSettings(s);
 	addKodiAndRommSettings(s);
+	addMobileConfigSettings(s);
 	addBrightnessSettings(s);
 	addDisplaySettings(s);
 	addAudioSettings(s);

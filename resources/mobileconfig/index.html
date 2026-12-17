@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Retrobox</title>
+<style>
+/* The look follows LuCI (OpenWrt): a header with the name and the count of unapplied changes, tabs for the
+   sections, tabs inside them for the groups, rows of label and control, and the actions at the foot. */
+:root {
+  --bg: #f1f3f5; --card: #ffffff; --line: #d5dae0; --text: #1f2933; --muted: #66707d;
+  --bar: #20262e; --bar-text: #f4f6f8; --accent: #2f7de1; --accent-text: #ffffff;
+  --ok: #2e9e4a; --warn: #e0820a; --bad: #c8372d; --field: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171b; --card: #1d2227; --line: #2f373f; --text: #e6eaee; --muted: #94a0ad;
+    --bar: #0d0f12; --bar-text: #f4f6f8; --accent: #4b93f0; --accent-text: #0b1118;
+    --ok: #46b865; --warn: #f0a03a; --bad: #ee6a60; --field: #12161a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); min-height: 100vh;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  display: flex; flex-direction: column;
+}
+header { background: var(--bar); color: var(--bar-text); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; max-width: 880px; margin: 0 auto; width: 100%; }
+.brand { font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; }
+.brand small { font-weight: 400; opacity: .7; margin-left: .5em; }
+#changes {
+  background: var(--warn); color: #1a1205; border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600;
+  white-space: nowrap;
+}
+#changes[hidden] { display: none; }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; max-width: 880px; margin: 0 auto; padding: 0 8px; width: 100%; }
+nav.tabs button {
+  background: none; border: 0; color: var(--bar-text); opacity: .7; font: inherit; padding: 10px 16px; cursor: pointer;
+  border-bottom: 3px solid transparent; white-space: nowrap;
+}
+nav.tabs button[aria-selected="true"] { opacity: 1; border-bottom-color: var(--accent); font-weight: 600; }
+main { flex: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 16px 16px 120px; }
+h2 { margin: .2em 0 .6em; font-size: 1.3rem; }
+.subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.subtabs button {
+  background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px;
+  font: inherit; cursor: pointer; min-height: 40px;
+}
+.subtabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+fieldset { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 16px; margin: 0; }
+legend { padding: 0 6px; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.row { display: grid; grid-template-columns: 220px 1fr; gap: 6px 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row > label { font-weight: 600; padding-top: 9px; }
+.row .help { grid-column: 2; color: var(--muted); font-size: .88rem; margin-top: -2px; }
+.row.dirty > label::after { content: " *"; color: var(--warn); }
+input[type="text"], input[type="password"] {
+  width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; color: var(--text); background: var(--field);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.line input { flex: 1 1 200px; }
+.pill { font-size: .8rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.on { color: var(--ok); border-color: var(--ok); }
+.pill.off { color: var(--warn); border-color: var(--warn); }
+.link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 8px 4px; text-decoration: underline; }
+.switch { position: relative; display: inline-block; width: 54px; height: 32px; margin-top: 4px; }
+.switch input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; background: var(--line); border-radius: 32px; transition: background .15s; }
+.switch span::after { content: ""; position: absolute; width: 24px; height: 24px; left: 4px; top: 4px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + span { background: var(--ok); }
+.switch input:checked + span::after { transform: translateX(22px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer {
+  position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; max-width: 880px; margin: 0 auto; }
+#message { flex: 1; font-size: .92rem; min-width: 0; }
+#message.ok { color: var(--ok); } #message.bad { color: var(--bad); }
+button.btn { font: inherit; min-height: 44px; padding: 8px 20px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+.closed { text-align: center; padding: 48px 16px; color: var(--muted); }
+@media (max-width: 600px) {
+  .row { grid-template-columns: 1fr; padding: 12px 0; }
+  .row > label { padding-top: 0; }
+  .row .help { grid-column: 1; }
+  .actions { flex-wrap: wrap; }
+  #message { flex-basis: 100%; }
+  button.btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">Retrobox<small id="subtitle"></small></div><div id="changes" hidden></div></div>
+  <nav class="tabs" id="sections" role="tablist"></nav>
+</header>
+<main id="page"></main>
+<footer>
+  <div class="actions">
+    <div id="message" role="status" aria-live="polite"></div>
+    <button class="btn" id="cancel" type="button"></button>
+    <button class="btn primary" id="apply" type="button"></button>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var token = new URLSearchParams(location.search).get("t") || "";
+  var data = null;            // what /api/config says
+  var edits = {};             // name -> new value (text, secret or boolean)
+  var clears = {};            // name -> true: a secret to empty
+  var section = 0, group = 0; // what is shown
+  var closed = false;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      if (k === "text") node.textContent = props[k];
+      else if (k === "class") node.className = props[k];
+      else node.setAttribute(k, props[k]);
+    });
+    (children || []).forEach(function (c) { node.appendChild(c); });
+    return node;
+  }
+  function allFields() {
+    var list = [];
+    data.sections.forEach(function (s) { s.groups.forEach(function (g) { g.fields.forEach(function (f) { list.push(f); }); }); });
+    return list;
+  }
+  function isDirty(f) {
+    if (f.type === "secret") return !!clears[f.name] || (edits[f.name] || "") !== "";
+    return Object.prototype.hasOwnProperty.call(edits, f.name) && edits[f.name] !== f.value;
+  }
+  function dirtyCount() { return allFields().filter(isDirty).length; }
+
+  function api(path, options) {
+    options = options || {};
+    options.headers = Object.assign({ "X-Token": token }, options.headers || {});
+    return fetch(path, options).then(function (r) {
+      return r.text().then(function (text) {
+        var body = null;
+        try { body = JSON.parse(text); } catch (e) { body = null; }
+        return { status: r.status, body: body };
+      });
+    });
+  }
+
+  function showClosed() {
+    closed = true;
+    $("sections").textContent = "";
+    $("changes").hidden = true;
+    $("apply").disabled = true; $("cancel").disabled = true;
+    $("page").textContent = "";
+    $("page").appendChild(el("div", { "class": "closed", text: data ? data.ui.closed : "The page is closed: open the screen of the code again." }));
+  }
+
+  function setMessage(text, kind) {
+    var m = $("message");
+    m.textContent = text || "";
+    m.className = kind || "";
+  }
+
+  function refreshState() {
+    var count = dirtyCount();
+    var badge = $("changes");
+    badge.hidden = count === 0;
+    badge.textContent = data.ui.changes + ": " + count;
+    $("apply").disabled = count === 0 || closed;
+    $("cancel").disabled = count === 0 || closed;
+  }
+
+  function tabs(container, items, current, onPick) {
+    container.textContent = "";
+    items.forEach(function (title, i) {
+      var b = el("button", { type: "button", role: "tab", "aria-selected": i === current ? "true" : "false", text: title });
+      b.addEventListener("click", function () { onPick(i); });
+      container.appendChild(b);
+    });
+  }
+
+  function fieldRow(f, id) {
+    var row = el("div", { "class": "row" });
+    row.appendChild(el("label", { "for": id, text: f.label }));
+    var control;
+
+    if (f.type === "switch") {
+      var box = el("input", { type: "checkbox", id: id });
+      box.checked = Object.prototype.hasOwnProperty.call(edits, f.name) ? edits[f.name] : f.value;
+      box.addEventListener("change", function () { edits[f.name] = box.checked; row.classList.toggle("dirty", isDirty(f)); refreshState(); });
+      control = el("span", { "class": "switch" }, [box, el("span")]);
+    } else if (f.type === "secret") {
+      var pill = el("span", { "class": "pill " + (f.set ? "on" : "off"), text: f.set ? data.ui.isSet : data.ui.notSet });
+      var input = el("input", { type: "password", id: id, autocomplete: "new-password", autocapitalize: "none", spellcheck: "false" });
+      input.placeholder = f.set ? data.ui.keep : "";
+      input.value = edits[f.name] || "";
+      var clear = el("button", { type: "button", "class": "link", text: clears[f.name] ? data.ui.undo : data.ui.clear });
+      if (clears[f.name]) { pill.className = "pill off"; pill.textContent = data.ui.cleared; input.disabled = true; }
+      input.addEventListener("input", function () { edits[f.name] = input.value; row.classList.toggle("dirty", isDirty(f)); refreshState(); });
+      clear.addEventListener("click", function () { clears[f.name] = !clears[f.name]; delete edits[f.name]; render(); });
+      control = el("div", { "class": "line" }, [input, pill].concat(f.set || clears[f.name] ? [clear] : []));
+    } else {
+      var text = el("input", { type: "text", id: id, autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
+      text.value = Object.prototype.hasOwnProperty.call(edits, f.name) ? edits[f.name] : f.value;
+      text.addEventListener("input", function () { edits[f.name] = text.value; row.classList.toggle("dirty", isDirty(f)); refreshState(); });
+      control = text;
+    }
+
+    row.appendChild(control);
+    if (f.help) row.appendChild(el("div", { "class": "help", text: f.help }));
+    row.classList.toggle("dirty", isDirty(f));
+    return row;
+  }
+
+  function render() {
+    if (!data) return;
+    var s = data.sections[section];
+    tabs($("sections"), data.sections.map(function (x) { return x.title; }), section, function (i) { section = i; group = 0; render(); });
+
+    var page = $("page");
+    page.textContent = "";
+    page.appendChild(el("h2", { text: s.title }));
+
+    if (s.groups.length > 1) {
+      var sub = el("div", { "class": "subtabs", role: "tablist" });
+      tabs(sub, s.groups.map(function (x) { return x.title; }), group, function (i) { group = i; render(); });
+      page.appendChild(sub);
+    }
+
+    var g = s.groups[Math.min(group, s.groups.length - 1)];
+    var set = el("fieldset", {}, [el("legend", { text: g.title })]);
+    g.fields.forEach(function (f, i) { set.appendChild(fieldRow(f, "f-" + section + "-" + group + "-" + i)); });
+    page.appendChild(set);
+    refreshState();
+  }
+
+  function load() {
+    return api("/api/config").then(function (r) {
+      if (r.status !== 200 || !r.body) { if (data) showClosed(); else { data = null; showClosed(); } return; }
+      var first = data === null;
+      data = r.body;
+      if (first) {
+        document.title = "Retrobox - " + data.ui.title;
+        $("subtitle").textContent = data.ui.title;
+        $("apply").textContent = data.ui.apply;
+        $("cancel").textContent = data.ui.cancel;
+      }
+      render();
+    }).catch(function () { if (!closed) showClosed(); });
+  }
+
+  $("cancel").addEventListener("click", function () { edits = {}; clears = {}; setMessage(""); render(); });
+
+  $("apply").addEventListener("click", function () {
+    var changes = {}, clear = [];
+    allFields().forEach(function (f) {
+      if (!isDirty(f)) return;
+      if (f.type === "secret") { if (clears[f.name]) clear.push(f.name); else changes[f.name] = edits[f.name]; }
+      else changes[f.name] = edits[f.name];
+    });
+    $("apply").disabled = true;
+    setMessage(data.ui.applying, "");
+    api("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ changes: changes, clear: clear }) })
+      .then(function (r) {
+        if (r.status === 200 && r.body && r.body.ok) {
+          edits = {}; clears = {};
+          return load().then(function () { setMessage(data.ui.applied + " (" + r.body.changed + ")", "ok"); });
+        }
+        setMessage((r.body && r.body.error) || data.ui.error, "bad");
+        refreshState();
+      })
+      .catch(function () { showClosed(); });
+  });
+
+  load();
+  // the page lives while the screen of the code is open: it notices when that is over
+  setInterval(function () { if (!closed) api("/api/config").then(function (r) { if (r.status !== 200) showClosed(); }).catch(showClosed); }, 5000);
+})();
+</script>
+</body>
+</html>
