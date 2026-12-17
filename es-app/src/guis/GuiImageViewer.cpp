@@ -591,7 +591,11 @@ bool GuiImageViewer::input(InputConfig* config, Input input)
 				}
 			}
 			else
-				mWindow->pushGui(new ZoomableImageComponent(mWindow, path));
+			{
+				// (the images of the grid are known by a key, not by their path)
+				const std::string image = mGrid.getImage(path);
+				mWindow->pushGui(new ZoomableImageComponent(mWindow, image.empty() ? path : image));
+			}
 		}
 
 		return true;
@@ -611,8 +615,7 @@ std::vector<HelpPrompt> GuiImageViewer::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("CLOSE"), [&] { delete this; }));
 	
-	if (!mPdf.empty())
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("ZOOM")));
+	prompts.push_back(HelpPrompt(BUTTON_OK, _("ZOOM")));
 
 	return prompts;
 }
