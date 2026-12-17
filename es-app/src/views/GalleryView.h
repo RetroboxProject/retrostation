@@ -6,6 +6,7 @@
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
+#include "views/PointerScroll.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -32,6 +33,9 @@ public:
 
 	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
+	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	void onMouseMove(int x, int y) override;
+	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
@@ -73,6 +77,9 @@ private:
 	void move(int dx, int dy);
 	void refreshName();
 	void openMenu();
+	void openViewer();
+	float maxScroll() const;
+	int itemAt(int x, int y) const;
 	void confirmDelete();
 	void deleteSelected();
 	void close();
@@ -114,6 +121,7 @@ private:
 	float mTarget;
 	int mHeldDx, mHeldDy, mHeldMs;
 	MultiStateInput mOKButton;
+	PointerScroll mPointer;
 };
 
 #endif

@@ -7,9 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "GuiComponent.h"
-#include "components/NinePatchComponent.h"
-#include "components/TextComponent.h"
+#include "guis/GuiGridPicker.h"
 #include "components/WebImageComponent.h"
 #include "scrapers/SteamGridDBApi.h"
 
@@ -19,7 +17,7 @@
 //   X         skip this kind of image (the flow goes on with the next one)
 //   B         cancel the whole scrape
 //   L / R     previous / next page
-class GuiSteamGridDbPicker : public GuiComponent
+class GuiSteamGridDbPicker : public GuiGridPicker
 {
 public:
 	enum class Result
@@ -36,47 +34,26 @@ public:
 		SteamGridDB::AssetKind kind, const std::vector<SteamGridDB::Asset>& assets, const DoneFunc& onDone);
 
 	bool input(InputConfig* config, Input input) override;
-	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
-	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
+protected:
+	int itemCount() const override { return (int)mAssets.size(); }
+	void buildCells(int count) override;
+	void renderCell(const Transform4x4f& trans, int cell, const Vector4f& rect) override;
+	void activate() override { finish(Result::Picked); }
+	void cancel() override { finish(Result::Cancelled); }
+	void report() override;
+	void cursorChanged() override;
+
 private:
-	// Tiles of the grid per page and their shape depend on the kind of image
-	void computeLayout();
-	void loadPage();
-	void updateDetails();
 	void finish(Result result);
 
-	void moveCursor(int dx, int dy);
-	void changePage(int delta);
-	int tileAt(int x, int y) const;
-
-	int pageCount() const;
-	int selectedAssetIndex() const { return mPage * mColumns * mRows + mCursor; }
-	int tilesInPage() const;
-
-	SteamGridDB::AssetKind mKind;
 	std::vector<SteamGridDB::Asset> mAssets;
 	DoneFunc mOnDone;
-
-	int mColumns;
-	int mRows;
-	float mTileAspect; // width / height
-	int mPage;
-	int mCursor; // tile inside the page
-
-	NinePatchComponent mBox;
-	TextComponent mTitle;
-	TextComponent mSubtitle;
-	TextComponent mDetails;
+	Result mResult = Result::Cancelled;
 
 	std::vector<std::shared_ptr<WebImageComponent>> mTiles;
-	std::vector<Vector4f> mTileRects; // x, y, w, h of each tile, relative to the popup
-
-	Result mResult;
-	bool mFinished;
 };
 
 #endif // ES_APP_GUIS_GUI_STEAMGRIDDB_PICKER_H

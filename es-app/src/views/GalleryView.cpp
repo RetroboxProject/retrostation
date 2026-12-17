@@ -381,7 +381,7 @@ void GalleryView::regroup(const std::string& keepPath)
 	closeGroup();
 	mContentH = y;
 
-	mTarget = std::min(mTarget, std::max(0.0f, mContentH - mRows * (mCell + mGap)));
+	mTarget = std::min(mTarget, maxScroll());
 	ensureVisible();
 	mScroll = std::min(mScroll, mTarget);
 	refreshName();
@@ -409,7 +409,13 @@ void GalleryView::ensureVisible()
 	else if (bottom > mTarget + view)
 		mTarget = bottom - view;
 
-	mTarget = std::max(0.0f, std::min(mTarget, std::max(0.0f, mContentH - view - mGap)));
+	mTarget = std::max(0.0f, std::min(mTarget, maxScroll()));
+}
+
+// How far the rows can go up: the last one ends at the bottom of the band they glide in
+float GalleryView::maxScroll() const
+{
+	return std::max(0.0f, mContentH - mRows * (mCell + mGap));
 }
 
 ImageComponent* GalleryView::thumbnail(int index)
@@ -545,6 +551,16 @@ void GalleryView::onShow()
 	regroup(current);
 }
 
+// All the captures in the viewer, on the one with the cursor
+void GalleryView::openViewer()
+{
+	std::vector<std::string> images;
+	for (const Entry& entry : mEntries)
+		images.push_back(entry.path);
+
+	GuiImageViewer::showImages(mWindow, images, mEntries[mSelected].path);
+}
+
 // Holding A: what can be done with the capture
 void GalleryView::openMenu()
 {
@@ -552,14 +568,7 @@ void GalleryView::openMenu()
 		return;
 
 	auto menu = new GuiSideMenu(mWindow, mEntries[mSelected].name);
-	menu->addEntry(_("OPEN"), [this]
-	{
-		std::vector<std::string> images;
-		for (const Entry& entry : mEntries)
-			images.push_back(entry.path);
-
-		GuiImageViewer::showImages(mWindow, images, mEntries[mSelected].path);
-	});
+	menu->addEntry(_("OPEN"), [this] { openViewer(); });
 	menu->addEntry(_("DELETE"), [this] { confirmDelete(); });
 	menu->open();
 }
@@ -601,11 +610,7 @@ bool GalleryView::input(InputConfig* config, Input input)
 {
 	if (mOKButton.isShortPressed(config, input) && !mEntries.empty())
 	{
-		std::vector<std::string> images;
-		for (const Entry& entry : mEntries)
-			images.push_back(entry.path);
-
-		GuiImageViewer::showImages(mWindow, images, mEntries[mSelected].path);
+		openViewer();
 		return true;
 	}
 
@@ -649,6 +654,78 @@ bool GalleryView::input(InputConfig* config, Input input)
 	}
 
 	return GuiComponent::input(config, input);
+}
+
+// ---------------------------------------------------------------------------------------------
+// touch and mouse
+
+// The capture under a point of the screen, or -1 (the band the rows glide in, not the headers of the groups)
+int GalleryView::itemAt(int x, int y) const
+{
+	const float bandTop = mTop - mGap * 0.5f;
+	if (y < bandTop || y >= bandTop + mRows * (mCell + mGap))
+		return -1;
+
+	for (const Row& row : mRowList)
+	{
+		const float rowY = mTop + row.y - mScroll;
+		if (row.header || y < rowY || y >= rowY + mCell)
+			continue;
+
+		const float inRow = x - mLeft;
+		const int col = (int)(inRow / (mCell + mGap));
+		if (inRow < 0 || col >= row.count || inRow - col * (mCell + mGap) >= mCell)
+			return -1;
+
+		return row.first + col;
+	}
+
+	return -1;
+}
+
+bool GalleryView::onMouseClick(int button, bool pressed, int x, int y)
+{
+	if (button != 1)
+		return false;
+
+	if (pressed)
+	{
+		mPointer.press(x, y, mScroll);
+		mWindow->setMouseCapture(this);
+		return true;
+	}
+
+	if (!mPointer.pressed)
+		return false;
+
+	mWindow->releaseMouseCapture();
+
+	// a tap opens the capture
+	if (mPointer.release())
+	{
+		const int index = itemAt(x, y);
+		if (index >= 0)
+		{
+			mSelected = index;
+			refreshName();
+			openViewer();
+		}
+	}
+
+	return true;
+}
+
+void GalleryView::onMouseMove(int x, int y)
+{
+	// a press that travels is a scroll, not a tap: the rows go with the finger
+	if (mPointer.drag(x, y, false, mSize.y(), mScroll))
+		mTarget = mScroll = std::max(0.0f, std::min(mScroll, maxScroll()));
+}
+
+bool GalleryView::onMouseWheel(int delta)
+{
+	mTarget = std::max(0.0f, std::min(mTarget - delta * (mCell + mGap) * 0.5f, maxScroll()));
+	return true;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -724,6 +801,21 @@ void GalleryView::update(int deltaTime)
 	{
 		openMenu();
 		return;
+	}
+
+	// the same with a finger that stays on a capture
+	if (mPointer.longPress(deltaTime))
+	{
+		const int index = itemAt(mPointer.pressX, mPointer.pressY);
+		if (index >= 0)
+		{
+			mSelected = index;
+			refreshName();
+			mPointer.cancel();
+			mWindow->releaseMouseCapture();
+			openMenu();
+			return;
+		}
 	}
 
 	if (mHeldDx != 0 || mHeldDy != 0)

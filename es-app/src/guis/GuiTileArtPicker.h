@@ -7,10 +7,8 @@
 #include <string>
 #include <vector>
 
-#include "GuiComponent.h"
+#include "guis/GuiGridPicker.h"
 #include "components/ImageComponent.h"
-#include "components/NinePatchComponent.h"
-#include "components/TextComponent.h"
 
 // Popup to choose the picture of a tile of Home: a preview of each picture the game has (the usual one first),
 // and a last option to scrape another one from SteamGridDB.
@@ -18,7 +16,7 @@
 //   A         the picture under the cursor (or, on the last option, go and scrape one)
 //   B         cancel
 //   L / R     previous / next page
-class GuiTileArtPicker : public GuiComponent
+class GuiTileArtPicker : public GuiGridPicker
 {
 public:
 	struct Entry
@@ -37,43 +35,26 @@ public:
 	// "current": the entry that is the picture now, where the cursor starts
 	GuiTileArtPicker(Window* window, const std::string& title, const std::string& subtitle, const std::vector<Entry>& entries, int current, const DoneFunc& onDone);
 
-	bool input(InputConfig* config, Input input) override;
-	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	bool onMouseWheel(int delta) override;
-	void update(int deltaTime) override;
-	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
+protected:
+	int itemCount() const override { return (int)mEntries.size(); }
+	void buildCells(int count) override;
+	void renderCell(const Transform4x4f& trans, int cell, const Vector4f& rect) override;
+	void activate() override { finish(mEntries[selectedItem()].scrape ? Result::Scrape : Result::Picked); }
+	void cancel() override { finish(Result::Cancelled); }
+	void report() override;
+	void cursorChanged() override;
+
 private:
-	void layout();
-	void loadPage();
-	void moveCursor(int dx, int dy);
-	void changePage(int delta);
-	int perPage() const { return mColumns * mRows; }
-	int pageCount() const;
-	int entryIndex() const { return mPage * perPage() + mCursor; }
-	int tilesInPage() const;
 	void finish(Result result);
 
 	std::vector<Entry> mEntries;
 	DoneFunc mOnDone;
-
-	int mColumns = 4;
-	int mRows = 3;
-	int mPage = 0;
-	int mCursor = 0;
-
-	NinePatchComponent mBox;
-	TextComponent mTitle;
-	TextComponent mSubtitle;
-	TextComponent mDetails;
+	Result mResult = Result::Cancelled;
 
 	std::vector<std::shared_ptr<ImageComponent>> mImages;
 	std::vector<std::shared_ptr<TextComponent>> mLabels;
-	std::vector<Vector4f> mRects; // x, y, w, h of each cell of a page, relative to the popup
-
-	Result mResult = Result::Cancelled;
-	bool mFinished = false;
 };
 
 #endif // ES_APP_GUIS_GUI_TILE_ART_PICKER_H
