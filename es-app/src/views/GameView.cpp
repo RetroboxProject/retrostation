@@ -13,6 +13,7 @@
 #include "resources/TextureResource.h"
 #include <cstdlib>
 #include "views/MainTabs.h"
+#include "guis/GuiAchievementsPage.h"
 #include "views/SystemView.h"
 #include "views/ViewController.h"
 #include "views/gamelist/ISimpleGameListView.h"
@@ -36,10 +37,9 @@ namespace
 	// glyphs of the icon font of the app
 	const char* GLYPH_PLAY = "\xef\x81\x8b";
 	const char* GLYPH_FILM = "\xef\x80\x88";
-	const char* GLYPH_STAR = "\xef\x80\x85";
-	const char* GLYPH_STAR_EMPTY = "\xef\x80\x86";
 
 	const char* GLYPH_BOOK = "\xef\x80\xad";
+	const char* GLYPH_TROPHY = "\xef\x82\x91";
 
 
 	// automatic scroll of the description (pixels per second at 720 lines), and its pauses
@@ -148,7 +148,8 @@ Renderer::Rect GameView::iconRect(int index) const
 	int side = (int)(mSize.y() * 0.065f);
 	int gap = (int)(side * 0.25f);
 	int right = (int)(mSize.x() * 0.04f + mSize.x() * 0.55f - mSize.x() * 0.015f);
-	return Renderer::Rect(right - (2 - index) * side - (1 - index) * gap, (int)(panelTop() + mSize.x() * 0.015f), side, side);
+	const int last = iconCount() - 1;
+	return Renderer::Rect(right - (last - index) * (side + gap) - side, (int)(panelTop() + mSize.x() * 0.015f), side, side);
 }
 
 // what the description has: the box under the logo, up to the buttons
@@ -163,17 +164,31 @@ Renderer::Rect GameView::descriptionRect() const
 	return Renderer::Rect((int)(W * 0.04f + pad), (int)y, (int)(W * 0.55f - 2 * pad), (int)std::max(10.0f, bottom - y));
 }
 
+int GameView::iconCount() const
+{
+	return mGame != nullptr && GuiAchievementsPage::isAvailable(mGame) ? 3 : 2;
+}
+
 bool GameView::iconEnabled(int index) const
 {
-	if (mGame == nullptr)
+	if (mGame == nullptr || index >= iconCount())
 		return false;
 
 	if (index == 0)
 		return !mManual.empty();
 
+	if (index == 2)
+		return true;
+
 	// only games go to the favorites, not the apps
 	SystemData* system = mGame->getSourceFileData()->getSystem();
 	return system != nullptr && system->isGameSystem();
+}
+
+void GameView::openAchievements()
+{
+	if (iconEnabled(2))
+		GuiAchievementsPage::show(mWindow, mGame);
 }
 
 void GameView::openManual()
@@ -679,7 +694,7 @@ bool GameView::input(InputConfig* config, Input input)
 		else if (mFocus == Focus::Icons)
 		{
 			// the ones that are not there are skipped
-			for (int i = mIcon + d; i >= 0 && i <= 1; i += d)
+			for (int i = mIcon + d; i >= 0 && i < iconCount(); i += d)
 				if (iconEnabled(i))
 				{
 					mIcon = i;
@@ -711,7 +726,7 @@ bool GameView::input(InputConfig* config, Input input)
 			mFocus = Focus::Actions;
 		else if (mFocus == Focus::Actions)
 		{
-			for (int i = 1; i >= 0; i--)
+			for (int i = iconCount() - 1; i >= 0; i--)
 				if (iconEnabled(i))
 				{
 					mIcon = iconEnabled(mIcon) ? mIcon : i;
@@ -731,6 +746,8 @@ bool GameView::input(InputConfig* config, Input input)
 		{
 			if (mIcon == 1)
 				toggleFavorite();
+			else if (mIcon == 2)
+				openAchievements();
 			else
 				openManual();
 		}
@@ -753,7 +770,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (mFocus == Focus::Gallery)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
 	else if (mFocus == Focus::Icons)
-		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 1 ? _("FAVORITE") : _("MANUAL")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 1 ? _("FAVORITE") : mIcon == 2 ? _("ACHIEVEMENTS") : _("MANUAL")));
 	else
 		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : (GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME"))));
 
@@ -894,16 +911,36 @@ void GameView::renderIcons(const Transform4x4f& trans)
 	float line = std::max(2.0f, mSize.y() * 0.004f);
 	bool favorite = mGame != nullptr && mGame->getSourceFileData()->getFavorite();
 
-	for (int i = 0; i < 2; i++)
+	for (int i = 0; i < iconCount(); i++)
 	{
 		Renderer::Rect r = iconRect(i);
 		bool enabled = iconEnabled(i);
 		bool focus = enabled && mFocus == Focus::Icons && mIcon == i;
+		const bool marked = i == 1 && favorite;
 
+		// a favorite is all of dark yellow, with a white glyph
 		Renderer::setMatrix(trans);
-		drawButton(mWindow, trans, r, buttonFill(focus, enabled), focus, theme->Text.color, line, true);
+		drawButton(mWindow, trans, r, marked ? (focus ? 0xF0A820FF : 0xE09A18FF) : buttonFill(focus, enabled), focus, theme->Text.color, line, true);
 
-		const char* glyph = i == 0 ? GLYPH_BOOK : (favorite ? GLYPH_STAR : GLYPH_STAR_EMPTY);
+		if (i == 1)
+		{
+			// the star is the one of the imago theme
+			if (mStar == nullptr)
+			{
+				mStar.reset(new ImageComponent(mWindow));
+				mStar->setIsLinear(true);
+				mStar->setImage(":/star_inset.svg");
+				mStar->setOrigin(0.5f, 0.5f);
+			}
+
+			mStar->setResize(r.w * 0.62f, r.h * 0.62f);
+			mStar->setPosition(r.x + r.w / 2.0f, r.y + r.h / 2.0f);
+			mStar->setColorShift(marked ? 0xFFFFFFFF : withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
+			mStar->render(trans);
+			continue;
+		}
+
+		const char* glyph = i == 0 ? GLYPH_BOOK : GLYPH_TROPHY;
 
 		TextComponent text(mWindow);
 		text.setFont(Font::get((int)(r.h * 0.5f), ":/fontawesome-webfont.ttf"));
@@ -912,10 +949,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		text.setVerticalAlignment(ALIGN_CENTER);
 		text.setPosition((float)r.x, (float)r.y);
 		text.setSize((float)r.w, (float)r.h);
-
-		// a star that is a favorite is gold
-		unsigned int color = (i == 1 && favorite) ? 0xFFC83CFF : theme->Text.color;
-		text.setColor(withAlpha(color, enabled ? 0xFF : 0x50));
+		text.setColor(withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
 		text.render(trans);
 	}
 }
@@ -1126,13 +1160,15 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (!mDragging)
 	{
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < iconCount(); i++)
 			if (iconEnabled(i) && inside(iconRect(i), x, y))
 			{
 				mFocus = Focus::Icons;
 				mIcon = i;
 				if (i == 1)
 					toggleFavorite();
+				else if (i == 2)
+					openAchievements();
 				else
 					openManual();
 

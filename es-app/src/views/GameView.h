@@ -72,6 +72,8 @@ private:
 	Renderer::Rect descriptionRect() const;
 	float panelTop() const;
 	bool iconEnabled(int index) const;
+	int iconCount() const;   // the achievements are only there when RetroAchievements is on and signed in
+	void openAchievements();
 	float thumbWidth() const;
 	int thumbAt(int x, int y) const;
 
@@ -104,12 +106,13 @@ private:
 	std::vector<Fact> mFacts;
 	std::unique_ptr<TextComponent> mResumeText;
 	std::unique_ptr<TextComponent> mEmpty;
+	std::unique_ptr<ImageComponent> mStar;     // the star of the favorites (the one of the imago theme)
 
 	std::vector<Thumb> mThumbs;
 
 	Focus mFocus;
 	int mAction; // 0 resume (the only one)
-	int mIcon;   // 0 manual, 1 favorite
+	int mIcon;   // 0 manual, 1 favorite, 2 achievements
 	std::string mManual; // the manual of the game, if it has one: a button of its own, not part of the gallery
 	void openManual();
 	int mThumb;
