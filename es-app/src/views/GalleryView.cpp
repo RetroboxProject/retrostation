@@ -33,6 +33,13 @@
 static const int REPEAT_DELAY = 380;
 static const int REPEAT_RATE = 85;
 
+static unsigned int sLibraryRevision = 0;
+
+void GalleryView::libraryChanged()
+{
+	sLibraryRevision++;
+}
+
 // Whether there is any screenshot to show
 bool GalleryView::hasScreenshots()
 {
@@ -218,6 +225,7 @@ void GalleryView::relayout()
 	mEmpty->setSize(W, H * 0.1f);
 
 	mThumbs.clear();
+	mStash.clear(); // (the cells have another size)
 	regroup(mEntries.empty() || mSelected >= (int)mEntries.size() ? "" : mEntries[mSelected].path);
 }
 
@@ -256,13 +264,15 @@ GalleryView::Group GalleryView::group() const
 void GalleryView::regroup(const std::string& keepPath)
 {
 	const Group mode = group();
+	stashThumbs();
 
 	if (mode == Group::GAME)
 	{
-		// the games of the library, to put the name and the console of each capture (built once, it is a lot of files)
-		if (!mGameNamesBuilt)
+		// the games of the library, to put the name and the console of each capture (built again only when the library changes, it is a lot of files)
+		if (!mGameNamesBuilt || mNamesRevision != sLibraryRevision)
 		{
 			mGameNamesBuilt = true;
+			mNamesRevision = sLibraryRevision;
 			mGameNames.clear();
 
 			for (SystemData* system : SystemData::sSystemVector)
@@ -307,7 +317,7 @@ void GalleryView::regroup(const std::string& keepPath)
 	// the rows
 	mRowList.clear();
 	mRowOf.assign(mEntries.size(), 0);
-	mThumbs.clear();
+	restoreThumbs();
 
 	const float headerH = mSize.y() * 0.055f;
 	float y = 0;
@@ -416,6 +426,29 @@ void GalleryView::ensureVisible()
 float GalleryView::maxScroll() const
 {
 	return std::max(0.0f, mContentH - mRows * (mCell + mGap));
+}
+
+// The pictures of the thumbnails are kept by file while the captures change place (grouping them another way,
+// showing the gallery again), so that they are not loaded again: the ones that are still there get them back
+void GalleryView::stashThumbs()
+{
+	for (auto& thumb : mThumbs)
+		if (thumb.first < (int)mEntries.size())
+			mStash[thumbnailPath(mEntries[thumb.first])] = std::move(thumb.second);
+
+	mThumbs.clear();
+}
+
+void GalleryView::restoreThumbs()
+{
+	for (int i = 0; i < (int)mEntries.size(); i++)
+	{
+		auto kept = mStash.find(thumbnailPath(mEntries[i]));
+		if (kept != mStash.end())
+			mThumbs[i] = std::move(kept->second);
+	}
+
+	mStash.clear();
 }
 
 ImageComponent* GalleryView::thumbnail(int index)
@@ -543,11 +576,10 @@ void GalleryView::onShow()
 	mHeldDx = mHeldDy = 0;
 
 	const std::string current = mEntries.empty() ? "" : mEntries[mSelected].path;
+	stashThumbs();
 	mEntries.clear();
-	mThumbs.clear();
 	load();
 
-	mGameNamesBuilt = false; // (the library may have changed too)
 	regroup(current);
 }
 
@@ -592,11 +624,12 @@ void GalleryView::deleteSelected()
 	if (Utils::FileSystem::exists(entry.path, false))
 		Utils::FileSystem::removeFile(entry.path);
 
+	stashThumbs(); // (the ones after it change index)
 	mEntries.erase(mEntries.begin() + mSelected);
 
 	if (mEntries.empty())
 	{
-		mThumbs.clear();
+		mStash.clear();
 		close();
 		return;
 	}

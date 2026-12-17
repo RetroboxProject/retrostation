@@ -31,6 +31,9 @@ public:
 
 	static bool hasScreenshots();
 
+	// The library changed (a game was added, renamed or taken away): the names of the games are made again
+	static void libraryChanged();
+
 	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
@@ -84,6 +87,8 @@ private:
 	void deleteSelected();
 	void close();
 	ImageComponent* thumbnail(int index);
+	void stashThumbs();
+	void restoreThumbs();
 
 	// The thumbnails are small pictures kept in the cache folder, made one by one in a thread of their own: the
 	// screenshots are big and decoding twenty of them to fill the first screen would stop everything
@@ -103,7 +108,9 @@ private:
 	float mContentH = 0;
 	std::map<std::string, std::string> mGameNames; // file name without extension (lower case) -> "Name (Console)"
 	bool mGameNamesBuilt = false;
+	unsigned int mNamesRevision = 0;
 	std::map<int, std::unique_ptr<ImageComponent>> mThumbs;
+	std::map<std::string, std::unique_ptr<ImageComponent>> mStash; // the pictures kept while the captures are put in another order
 	std::unique_ptr<TextComponent> mName;
 	std::unique_ptr<TextComponent> mCount;
 	std::unique_ptr<TextComponent> mHeader;      // the title of a group
