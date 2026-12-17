@@ -33,6 +33,15 @@ private:
 	void openControllersSpecificSettings_sindengun();
 	void openControllersSpecificSettings_wiigun();
 	void openControllersSpecificSettings_steamdeckgun();
+	void addGunSettings();
+	void addBluetoothSettings(int autoSel);
+	void addDisplaySettings(int autoSel);
+#ifdef BATOCERA
+	void addBehaviorSettings();
+	void addLedSettings(int autoSel);
+#endif
+	void addPlayerSettings();
+
 	void openControllersHotkeys();
   	void openGlobalHotkeys();
   	void openKeyboardtopads();

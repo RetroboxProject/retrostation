@@ -139,6 +139,49 @@ static std::vector<std::pair<std::string, std::string>> ledColourPresets()
 	};
 }
 
+static std::vector<hotkeyTargetDefinition> hotkeyTargetLabels()
+{
+	return
+	{
+		{ "bezels",           _("OVERLAYS") },
+		{ "brightness-cycle", _("BRIGHTNESS CYCLE") },
+		{ "controlcenter",    _("CONTROL CENTER") },
+		{ "exit",             _("EXIT") },
+		{ "pause",            _("PAUSE") },
+		{ "menu",             _("MENU") },
+		{ "files",            _("FILES") },
+		{ "coin",             _("COIN") },
+		{ "fastforward",      _("FAST FORWARD") },
+		{ "next_disk",        _("NEXT DISK") },
+		{ "next_slot",        _("NEXT SLOT") },
+		{ "previous_slot",    _("PREVIOUS SLOT") },
+		{ "reset",            _("RESET") },
+		{ "save_state",       _("SAVE STATE") },
+		{ "restore_state",    _("RESTORE STATE") },
+		{ "rewind",           _("REWIND") },
+		{ "screen_layout",    _("SCREEN LAYOUT") },
+		{ "screenshot",       _("SCREENSHOT") },
+		{ "swap_screen",      _("SWAP SCREEN") },
+		{ "translation",      _("TRANSLATION") },
+		{ "volumedown",       _("VOLUME DOWN") },
+		{ "volumeup",         _("VOLUME UP") },
+		{ "volumemute",       _("VOLUME MUTE") },
+		{ "recording-start",  _("START RECORDING") },
+		{ "recording-stop",   _("STOP RECORDING") },
+		{ "onscreen-keyboard",_("KEYBOARD TOGGLE") },
+	};
+}
+
+// Display name of a hotkey target; falls back to the code itself when it is unknown
+static std::string hotkeyTargetName(const std::vector<hotkeyTargetDefinition>& targets, const std::string& code)
+{
+	for (const auto& target : targets)
+		if (target.code == code)
+			return target.name;
+
+	return code;
+}
+
 std::string GuiControllersSettings::getControllersSettingsLabel()
 {
 	return controllers_settings_label;
@@ -149,25 +192,8 @@ void GuiControllersSettings::openControllersSettings(Window* wnd, int autoSel)
 	wnd->pushGui(new GuiControllersSettings(wnd, autoSel));
 }
 
-GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSettings(wnd, controllers_settings_label.c_str())
+void GuiControllersSettings::addGunSettings()
 {
-	Window* window = mWindow;
-
-	addGroup(_("SETTINGS"));
-
-	// CONTROLLER CONFIGURATION
-	addEntry(_("CONTROLLER MAPPING"), false, [window, this]
-	{
-		window->pushGui(new GuiMsgBox(window,
-			_("YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, "
-				"NOT ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, "
-				"USE THE SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY "
-				"HOLDING ANY BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."),
-			_("OK"), [window, this] { window->pushGui(new GuiDetectDevice(window, false, [window, this] { Window* parent = window; setSave(false); delete this; openControllersSettings(parent); })); },
-			_("CANCEL"), nullptr,
-			GuiMsgBoxIcon::ICON_INFORMATION));
-	});
-
 	bool sindenguns_menu = false;
 	bool wiiguns_menu = false;
 	bool steamdeckguns_menu = false;
@@ -193,6 +219,11 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 	if (steamdeckguns_menu)
 		addEntry(_("STEAMDECK MOUSE/GUN SETTINGS"), true, [this] { openControllersSpecificSettings_steamdeckgun(); });
+}
+
+void GuiControllersSettings::addBluetoothSettings(int autoSel)
+{
+	Window* window = mWindow;
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
 	{
@@ -283,6 +314,11 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 		}
 #endif
 	}
+}
+
+void GuiControllersSettings::addDisplaySettings(int autoSel)
+{
+	Window* window = mWindow;
 
 	addGroup(_("DISPLAY OPTIONS"));
 
@@ -308,8 +344,13 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 	addSwitch(_("SHOW GUN NOTIFICATIONS"), "ShowGunsNotifications", true);	
 	addSwitch(_("DRAW GUN CROSSHAIR"), "DrawGunCrosshair", true);
+}
 
 #ifdef BATOCERA
+void GuiControllersSettings::addBehaviorSettings()
+{
+	Window* window = mWindow;
+
 	addGroup(_("BEHAVIOR"));
 
 	addEntry(_("JOYSTICKS HOTKEYS"), true, [this] { openControllersHotkeys(); });
@@ -322,9 +363,14 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	addEntry(_("GLOBAL HOTKEYS"), true, [this] { openGlobalHotkeys(); });
 	addEntry(_("KEYBOARDTOPADS"), true, [this] { openKeyboardtopads(); });
 	addEntry(_("TRACKBALLS AND SPINNERS"), true, [this] { openTrackballSpinners(); });
+}
 #endif
 
 #ifdef BATOCERA
+void GuiControllersSettings::addLedSettings(int autoSel)
+{
+	Window* window = mWindow;
+
 	// controller LEDs
 	int red, green, blue;
 	bool ledSupported = ApiSystem::getInstance()->getLED(red, green, blue);
@@ -495,17 +541,12 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 		addWithLabel(_("LED BRIGHTNESS"), ledBrightnessComponent);
 	}
+}
 #endif
 
-	addGroup(controllers_group_label);
-
-	// The running game keeps the order it was launched with (Home mode), so it cannot be changed
-	// until it is over. This has to stay the last group: nothing after it would be added.
-	if (GameSession::isActive())
-	{
-		addEntry(_("NOT AVAILABLE WHILE A GAME IS RUNNING"));
-		return;
-	}
+void GuiControllersSettings::addPlayerSettings()
+{
+	Window* window = mWindow;
 
 	// Here we go; for each player
 	std::list<int> alreadyTaken = std::list<int>();
@@ -690,6 +731,48 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	});
 }
 
+GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSettings(wnd, controllers_settings_label.c_str())
+{
+	Window* window = mWindow;
+
+	addGroup(_("SETTINGS"));
+
+	// CONTROLLER CONFIGURATION
+	addEntry(_("CONTROLLER MAPPING"), false, [window, this]
+	{
+		window->pushGui(new GuiMsgBox(window,
+			_("YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, "
+				"NOT ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, "
+				"USE THE SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY "
+				"HOLDING ANY BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."),
+			_("OK"), [window, this] { window->pushGui(new GuiDetectDevice(window, false, [window, this] { Window* parent = window; setSave(false); delete this; openControllersSettings(parent); })); },
+			_("CANCEL"), nullptr,
+			GuiMsgBoxIcon::ICON_INFORMATION));
+	});
+
+	addGunSettings();
+
+	addBluetoothSettings(autoSel);
+
+	addDisplaySettings(autoSel);
+
+#ifdef BATOCERA
+	addBehaviorSettings();
+	addLedSettings(autoSel);
+#endif
+
+	addGroup(controllers_group_label);
+
+	// The running game keeps the order it was launched with (Home mode), so it cannot be changed
+	// until it is over. This has to stay the last group: nothing after it would be added.
+	if (GameSession::isActive())
+	{
+		addEntry(_("NOT AVAILABLE WHILE A GAME IS RUNNING"));
+		return;
+	}
+
+	addPlayerSettings();
+}
 // battery led mode levels: how many, from which battery level, colour and effect of each, and while charging
 void GuiControllersSettings::openLEDBatteryLevels()
 {
@@ -879,35 +962,7 @@ void GuiControllersSettings::openControllersHotkeys()
 	  { "r3",       _("RIGHT STICK PRESS") }
 	};
 
-	std::vector<hotkeyTargetDefinition> targets_labels = 
-	{
-		{ "bezels",           _("OVERLAYS") },
-		{ "brightness-cycle", _("BRIGHTNESS CYCLE") },
-		{ "controlcenter",    _("CONTROL CENTER") },
-		{ "exit",             _("EXIT") },
-		{ "pause",            _("PAUSE") },
-		{ "menu",             _("MENU") },
-		{ "files",            _("FILES") },
-		{ "coin",             _("COIN") },
-		{ "fastforward",      _("FAST FORWARD") },
-		{ "next_disk",        _("NEXT DISK") },
-		{ "next_slot",        _("NEXT SLOT") },
-		{ "previous_slot",    _("PREVIOUS SLOT") },
-		{ "reset",            _("RESET") },
-		{ "save_state",       _("SAVE STATE") },
-		{ "restore_state",    _("RESTORE STATE") },
-		{ "rewind",           _("REWIND") },
-		{ "screen_layout",    _("SCREEN LAYOUT") },
-		{ "screenshot",       _("SCREENSHOT") },
-		{ "swap_screen",      _("SWAP SCREEN") },
-		{ "translation",      _("TRANSLATION") },
-		{ "volumedown",       _("VOLUME DOWN") },
-		{ "volumeup",         _("VOLUME UP") },
-		{ "volumemute",       _("VOLUME MUTE") },
-		{ "recording-start",  _("START RECORDING") },
-		{ "recording-stop",   _("STOP RECORDING") },
-		{ "onscreen-keyboard",_("KEYBOARD TOGGLE") },
-	};
+	const auto targets_labels = hotkeyTargetLabels();
 
 
 	std::vector<Hotkey> hotkeys = ApiSystem::getInstance()->getJoysticksHotkeys();
@@ -930,15 +985,7 @@ void GuiControllersSettings::openControllersHotkeys()
 		auto btn = std::make_shared< OptionListComponent<std::string> >(mWindow, label, false);
 
 		// build the default label
-		std::string default_label = hotkeys[i].default_action;
-		for (unsigned int x = 0; x < targets_labels.size(); x++)
-		{
-			if (targets_labels[x].code == hotkeys[i].default_action)
-			{
-				default_label = targets_labels[x].name;
-				break;
-			}
-		}
+		std::string default_label = hotkeyTargetName(targets_labels, hotkeys[i].default_action);
 
 		if (hotkeys[i].default_action == "")
 			default_label = _("NONE");
@@ -950,15 +997,7 @@ void GuiControllersSettings::openControllersHotkeys()
 		for (unsigned int v = 0; v < hotkeys_values.size(); v++) 
 		{
 			// find the label
-			std::string xlabel = hotkeys_values[v];
-			for (unsigned int x = 0; x < targets_labels.size(); x++)
-			{
-				if (targets_labels[x].code == hotkeys_values[v]) 
-				{
-					xlabel = targets_labels[x].name;
-					break;
-				}
-			}
+			const std::string xlabel = hotkeyTargetName(targets_labels, hotkeys_values[v]);
 			btn->add(xlabel, hotkeys_values[v], hotkeys[i].action != "" && hotkeys[i].default_action != hotkeys[i].action && hotkeys[i].action == hotkeys_values[v]);
 		}
 
@@ -1032,35 +1071,7 @@ void GuiControllersSettings::initializeGlobalHotkeys(Window* window, GuiSettings
 {
 	std::vector<std::shared_ptr<OptionListComponent<std::string>>> elts;
 
-	std::vector<hotkeyTargetDefinition> targets_labels =
-	{
-		{ "bezels",           _("OVERLAYS") },
-		{ "brightness-cycle", _("BRIGHTNESS CYCLE") },
-		{ "controlcenter",    _("CONTROL CENTER") },
-		{ "exit",             _("EXIT") },
-		{ "pause",            _("PAUSE") },
-		{ "menu",             _("MENU") },
-		{ "files",            _("FILES") },
-		{ "coin",             _("COIN") },
-		{ "fastforward",      _("FAST FORWARD") },
-		{ "next_disk",        _("NEXT DISK") },
-		{ "next_slot",        _("NEXT SLOT") },
-		{ "previous_slot",    _("PREVIOUS SLOT") },
-		{ "reset",            _("RESET") },
-		{ "save_state",       _("SAVE STATE") },
-		{ "restore_state",    _("RESTORE STATE") },
-		{ "rewind",           _("REWIND") },
-		{ "screen_layout",    _("SCREEN LAYOUT") },
-		{ "screenshot",       _("SCREENSHOT") },
-		{ "swap_screen",      _("SWAP SCREEN") },
-		{ "translation",      _("TRANSLATION") },
-		{ "volumedown",       _("VOLUME DOWN") },
-		{ "volumeup",         _("VOLUME UP") },
-		{ "volumemute",       _("VOLUME MUTE") },
-		{ "recording-start",  _("START RECORDING") },
-		{ "recording-stop",   _("STOP RECORDING") },
-		{ "onscreen-keyboard",_("KEYBOARD TOGGLE") },
-	};
+	const auto targets_labels = hotkeyTargetLabels();
 
 	s->save(); // save the current step to avoid loosing information, will do nothing the first time while there is no save function
 	s->clear();
@@ -1088,15 +1099,7 @@ void GuiControllersSettings::initializeGlobalHotkeys(Window* window, GuiSettings
 		for (unsigned int v = 0; v < global_hotkeys_values.size(); v++) 
 		{
 			// find the label
-			std::string xlabel = global_hotkeys_values[v];
-			for (unsigned int x = 0; x < targets_labels.size(); x++) 
-			{
-				if (targets_labels[x].code == global_hotkeys_values[v]) 
-				{
-					xlabel = targets_labels[x].name;
-					break;
-				}
-			}
+			const std::string xlabel = hotkeyTargetName(targets_labels, global_hotkeys_values[v]);
 			elt->add(xlabel, global_hotkeys_values[v], hotkeys[i].action == global_hotkeys_values[v]);
 		}
 	}
