@@ -658,6 +658,13 @@ void ViewController::onFileChanged(FileData* file, FileChangeType change)
 {
 	GalleryView::libraryChanged();
 
+	// (Home and the apps draw pictures of the files: a scrape of SteamGridDB changes them)
+	if (change == FILE_METADATA_CHANGED)
+	{
+		HomeView::invalidate(false);
+		AppsView::invalidate();
+	}
+
 	std::string key = file->getFullPath();
 	auto sourceSystem = file->getSourceFileData()->getSystem();
 
@@ -2060,6 +2067,7 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 
 	auto viewMode = ViewController::get()->getViewMode();
 	auto systemName = ViewController::get()->getSelectedSystem()->getName();
+	const MainTab tab = ViewController::get()->getTab(); // (the refresh comes back to the same section)
 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
@@ -2093,6 +2101,13 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	
 	ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time
+
+	if (tab == TAB_HOME || belowHome(tab))
+	{
+		sQuietTabs = true;
+		ViewController::get()->goToTab(tab);
+		sQuietTabs = false;
+	}
 
 	window->closeSplashScreen();
 	window->pushGui(ViewController::get());

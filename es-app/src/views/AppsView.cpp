@@ -177,11 +177,19 @@ size_t AppsView::sourceStamp()
 	return stamp;
 }
 
+static bool sStale = false;
+
+void AppsView::invalidate()
+{
+	sStale = true;
+}
+
 void AppsView::reload(const std::string& keepPath)
 {
 	const std::string selectedPath = !keepPath.empty() ? keepPath : (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
 	const bool showHidden = Settings::getInstance()->getBool("AppsShowHidden");
 
+	sStale = false;
 	mItems.clear();
 	mAllItems.clear();
 
@@ -644,6 +652,11 @@ void AppsView::update(int deltaTime)
 		mMenuPath.clear();
 		reload(path);
 	}
+
+	// a picture changed while the menu was closed or the scrape went on: the apps are made again (the menu of an app
+	// that is open does it when it ends)
+	if (sStale && !mAppMenuOpen && mWindow->peekGui() == ViewController::get())
+		reload();
 
 	// holding A over an app opens its menu
 	if (mOKButton.isLongPressed(deltaTime) && mWindow->peekGui() == ViewController::get())

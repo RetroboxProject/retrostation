@@ -49,6 +49,10 @@ public:
 	// Takes the shortcuts of a game off the dashboard (the game is going to be deleted)
 	static void unpinShortcut(FileData* game);
 
+	// Something changed that Home shows while it was out of sight (a shortcut pinned or taken off, a picture scraped):
+	// it is read again, or drawn again, the next time Home is in front
+	static void invalidate(bool tilesChanged);
+
 private:
 	// What a tile of the dashboard draws
 	struct TileView
@@ -88,6 +92,7 @@ private:
 	void relayout();
 	// "reuse": the views of the tiles that did not change stay as they are (moving or resizing one: the others do not flicker)
 	void relayoutTiles(bool reuse = false);
+	void applyStale();
 	void refreshClock();
 	void refreshInfo();
 	void relayoutInfo();

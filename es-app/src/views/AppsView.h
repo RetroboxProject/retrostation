@@ -41,6 +41,9 @@ public:
 	// Changes when the apps or the systems do: what the views that show the apps compare to know they have to load them again
 	static size_t sourceStamp();
 
+	// A picture of an app changed (a scrape that ends after its menu was closed): drawn again when it can be
+	static void invalidate();
+
 	// An app, not a game: it is in one of the systems of the apps
 	static bool isApp(FileData* file);
 

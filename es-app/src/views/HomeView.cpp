@@ -927,6 +927,7 @@ void HomeView::onShow()
 	// (a direction that was held when Home went away has no release to end it)
 	// (what has the cursor, the dock or a tile, stays as it was left)
 	mHeld.release();
+	applyStale();
 
 	const size_t stamp = AppsView::sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
@@ -1451,8 +1452,35 @@ void HomeView::pinShortcut(Window* window, FileData* game)
 	tiles.push_back(tile);
 
 	HomeLayout::save(HomeLayout::tilesDir(), tiles);
+	invalidate(true);
 
 	window->displayNotificationMessage(_("PINNED TO HOME"));
+}
+
+static bool sTilesStale = false;
+static bool sArtStale = false;
+
+void HomeView::invalidate(bool tilesChanged)
+{
+	if (tilesChanged)
+		sTilesStale = true;
+	else
+		sArtStale = true;
+}
+
+void HomeView::applyStale()
+{
+	// (not while a tile is being moved or resized: it would lose what is in the air)
+	if (mTileMode != TileMode::None || (!sTilesStale && !sArtStale))
+		return;
+
+	const bool tiles = sTilesStale;
+	sTilesStale = sArtStale = false;
+
+	if (tiles)
+		reload();
+	else
+		relayoutTiles();
 }
 
 void HomeView::unpinShortcut(FileData* game)
@@ -1467,7 +1495,10 @@ void HomeView::unpinShortcut(FileData* game)
 	}), tiles.end());
 
 	if (tiles.size() != before)
+	{
 		HomeLayout::save(HomeLayout::tilesDir(), tiles);
+		invalidate(true);
+	}
 }
 
 // The menu of the Select button
@@ -1860,6 +1891,10 @@ void HomeView::update(int deltaTime)
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { stepDirection(dx, dy); });
+
+	// what changed while Home was in front but a menu or a scrape was above it
+	if ((sTilesStale || sArtStale) && mWindow->peekGui() == ViewController::get() && ViewController::get()->getTab() == TAB_HOME)
+		applyStale();
 
 	// holding A over a tile opens its menu
 	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && !mDockFocus)

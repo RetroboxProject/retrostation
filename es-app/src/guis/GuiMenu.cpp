@@ -634,7 +634,9 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
 					}, "iconPlanemode");
 			}
 		}
-	
+
+	// the lists of games are read again from the folders, and every view (Home, the library, the apps) is made again
+	s->addEntry(_("UPDATE GAMELISTS"), false, [window] { updateGameLists(window); });
 }
 
 void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool animate, bool withQuit)
