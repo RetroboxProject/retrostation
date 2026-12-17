@@ -68,6 +68,9 @@ bool lightScheme();
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
+// The background of the views of the tabs (Apps, Gallery, Stats): a gradient of grays that follows the scheme
+void drawViewBackground(float width, float height);
+
 // What marks the element that has the cursor, the same everywhere: an outline of `uiLine()` with the corners of
 // `uiRadius()`. The stroke is as thick in the corners as along the sides (a ring, not a rounded box inside another).
 float uiLine();

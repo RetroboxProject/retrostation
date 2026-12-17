@@ -39,6 +39,7 @@ private:
 	float mHeight;
 	bool mLight; // the colors are the ones of this scheme
 	bool mStyled = false;
+	int mLayoutKey = -1; // what the last layout was made for: it is made again only when this changes
 };
 
 #endif // ES_APP_VIEWS_STATUS_BAR_H

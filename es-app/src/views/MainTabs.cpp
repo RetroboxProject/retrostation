@@ -82,6 +82,15 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		Renderer::drawRoundRect(x, y, w, h, radius, color);
 }
 
+void drawViewBackground(float width, float height)
+{
+	// from dark gray to black, or from very light gray to a less light one under a light scheme
+	if (lightScheme())
+		Renderer::drawRect(0.0f, 0.0f, width, height, 0xF0F0F0FF, 0xD2D2D2FF, true);
+	else
+		Renderer::drawRect(0.0f, 0.0f, width, height, 0x2E2E2EFF, 0x000000FF, true);
+}
+
 float uiLine()
 {
 	return std::max(4.0f, Renderer::getScreenHeight() * 0.0065f);

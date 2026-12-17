@@ -26,6 +26,8 @@
 #include "utils/StringUtil.h"
 #include "utils/TimeUtil.h"
 #include "FileData.h"
+#include <map>
+#include <unordered_map>
 #include "SystemData.h"
 #include "Settings.h"
 #include "InputConfig.h"
@@ -62,6 +64,8 @@ HomeView::HomeView(Window* window)
 	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr)),
 	mPressed(false), mDragging(false), mPressX(0), mPressY(0), mPressScroll(0)
 {
+	mLocal = *localtime(&mNow);
+
 	// before setSize(): the layout it triggers needs them
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("NO TILES: PRESS SELECT TO ADD SOME"));
@@ -159,11 +163,36 @@ void HomeView::clampScroll()
 // ---------------------------------------------------------------------------------------------
 // loading
 
+namespace
+{
+	// What the tiles ask for while they are being built, looked up once: every tile of a shortcut would otherwise go
+	// over all the games of its system, and the one that continues over all the games of the library
+	struct GameIndex
+	{
+		std::map<std::string, std::unordered_map<std::string, FileData*>> byPath;
+		FileData* last = nullptr;
+		bool lastKnown = false;
+	};
+
+	GameIndex* sIndex = nullptr;
+}
+
 FileData* HomeView::findGame(const std::string& systemName, const std::string& path)
 {
 	SystemData* system = SystemData::getSystem(systemName);
 	if (system == nullptr)
 		return nullptr;
+
+	if (sIndex != nullptr)
+	{
+		auto inserted = sIndex->byPath.emplace(systemName, std::unordered_map<std::string, FileData*>());
+		if (inserted.second)
+			for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
+				inserted.first->second.emplace(game->getPath(), game);
+
+		auto found = inserted.first->second.find(path);
+		return found != inserted.first->second.end() ? found->second : nullptr;
+	}
 
 	for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
 		if (game->getPath() == path)
@@ -456,6 +485,9 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 // The game played last (not an app): the one the continue tile goes on with
 FileData* HomeView::lastPlayedGame() const
 {
+	if (sIndex != nullptr && sIndex->lastKnown)
+		return sIndex->last;
+
 	FileData* last = nullptr;
 	std::string lastTime;
 
@@ -476,11 +508,24 @@ FileData* HomeView::lastPlayedGame() const
 		}
 	}
 
+	if (sIndex != nullptr)
+	{
+		sIndex->last = last;
+		sIndex->lastKnown = true;
+	}
+
 	return last;
 }
 
 void HomeView::relayoutTiles(bool reuse)
 {
+	GameIndex index;
+	sIndex = &index;
+	struct Release
+	{
+		~Release() { sIndex = nullptr; }
+	} release;
+
 	mInfoKey = "?"; // (the views are rebuilt: what is shown about the tile is read again)
 	auto theme = ThemeData::getMenuTheme();
 	float cell = cellSize();
@@ -825,8 +870,8 @@ void HomeView::renderScrollbar(const Transform4x4f& trans)
 void HomeView::refreshClock()
 {
 	mNow = time(nullptr);
-
-	struct tm local = *localtime(&mNow);
+	mLocal = *localtime(&mNow);
+	const struct tm& local = mLocal;
 	char buffer[64];
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
@@ -1879,7 +1924,7 @@ void HomeView::update(int deltaTime)
 
 void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy, float radius, unsigned int color)
 {
-	struct tm local = *localtime(&mNow);
+	const struct tm& local = mLocal;
 
 	auto rotated = [&](float angle)
 	{

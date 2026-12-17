@@ -280,13 +280,13 @@ void GalleryView::regroup(const std::string& keepPath)
 			const std::string stem = gameStem(entry.name);
 			auto found = mGameNames.find(Utils::String::toLower(stem));
 			entry.game = found != mGameNames.end() ? found->second : stem;
+			entry.gameKey = Utils::String::toLower(entry.game);
 		}
 
 		std::stable_sort(mEntries.begin(), mEntries.end(), [](const Entry& a, const Entry& b)
 		{
-			const std::string ga = Utils::String::toLower(a.game), gb = Utils::String::toLower(b.game);
-			if (ga != gb)
-				return ga < gb;
+			if (a.gameKey != b.gameKey)
+				return a.gameKey < b.gameKey;
 
 			return a.modified != b.modified ? a.modified > b.modified : a.name < b.name;
 		});
@@ -760,11 +760,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	// the same gradient of grays as Apps: from dark gray to black, or from very light gray to a less light one under a light scheme
-	if (lightScheme())
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0xF0F0F0FF, 0xD2D2D2FF, true);
-	else
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x2E2E2EFF, 0x000000FF, true);
+	drawViewBackground(mSize.x(), mSize.y());
 
 	auto theme = ThemeData::getMenuTheme();
 	const float radius = uiRadius();

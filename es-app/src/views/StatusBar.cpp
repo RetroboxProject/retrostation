@@ -69,6 +69,7 @@ void StatusBar::update(int deltaTime)
 		mPads->setActivityColor(activityColor(light));
 		mPads->setHotkeyColor(hotkeyColor(light));
 		mElapsed = 1000;
+		mLayoutKey = -1;
 	}
 
 	mPads->update(deltaTime);
@@ -87,7 +88,14 @@ void StatusBar::update(int deltaTime)
 		mClock->setText(buffer);
 	}
 
-	layout();
+	// the places only change with what is shown (and the font of the clock): measuring the texts is not for every frame
+	const int key = (mBatteryIcon->isVisible() ? 1 : 0) | (mBatteryText->isVisible() ? 2 : 0) | (mNetwork->isVisible() ? 4 : 0) |
+		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0);
+	if (key != mLayoutKey)
+	{
+		mLayoutKey = key;
+		layout();
+	}
 }
 
 // Laid out as the status line of the overlay's menu: from the right edge, the battery's percentage and its icon, the

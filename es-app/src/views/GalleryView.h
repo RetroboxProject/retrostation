@@ -45,6 +45,7 @@ private:
 		FileData* file;
 		int day;          // year * 10000 + month * 100 + day, of the capture
 		std::string game; // the game it is of ("Name (Console)"), for the groups
+		std::string gameKey; // the same in lowercase, to sort them
 	};
 
 	// What is on the screen is a list of rows: the headers of the groups and the rows of thumbnails

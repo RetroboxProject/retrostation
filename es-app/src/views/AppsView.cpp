@@ -73,10 +73,19 @@ std::vector<FileData*> AppsView::apps()
 			list.push_back(game);
 	}
 
-	std::sort(list.begin(), list.end(), [](FileData* a, FileData* b)
+	// (the names in lowercase are made once, not in every comparison)
+	std::vector<std::pair<std::string, FileData*>> keyed;
+	keyed.reserve(list.size());
+	for (FileData* game : list)
+		keyed.emplace_back(Utils::String::toLower(game->getName()), game);
+
+	std::sort(keyed.begin(), keyed.end(), [](const std::pair<std::string, FileData*>& a, const std::pair<std::string, FileData*>& b)
 	{
-		return Utils::String::toLower(a->getName()) < Utils::String::toLower(b->getName());
+		return a.first < b.first;
 	});
+
+	for (size_t i = 0; i < keyed.size(); i++)
+		list[i] = keyed[i].second;
 
 	return list;
 }
@@ -757,11 +766,7 @@ void AppsView::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 
-	// a gradient of grays: from dark gray to black, or from very light gray to a less light one under a light scheme
-	if (lightScheme())
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0xF0F0F0FF, 0xD2D2D2FF, true);
-	else
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x2E2E2EFF, 0x000000FF, true);
+	drawViewBackground(mSize.x(), mSize.y());
 
 	renderChips(trans);
 	renderItems(trans);
