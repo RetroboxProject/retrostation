@@ -243,6 +243,11 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistOptions.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGeneralScreensaverOptions.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenu.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenuGames.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenuNetwork.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenuSound.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenuSystem.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMenuUI.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSettings.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGridPicker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSteamGridDbPicker.cpp
