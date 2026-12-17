@@ -280,7 +280,6 @@ void Settings::setDefaults()
 
 	mBoolMap["StopMusicOnScreenSaver"] = true;
 
-	mBoolMap["RetroachievementsMenuitem"] = true;
 	mIntMap["ScreenSaverSwapImageTimeout"] = 10000;
 	mBoolMap["SlideshowScreenSaverStretch"] = false;
 	mBoolMap["SlideshowScreenSaverCustomImageSource"] = false;

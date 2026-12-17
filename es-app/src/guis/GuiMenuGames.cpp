@@ -1,3 +1,4 @@
+#include "RetroAchievements.h"
 #include "guis/GuiMenu.h"
 #include "GameSession.h"
 #include "guis/GuiRommSettings.h"
@@ -659,7 +660,7 @@ void GuiMenu::openGamesSettings()
 	// Game List Update
 	s->addEntry(_("UPDATE GAMELISTS"), false, [this, window] { updateGameLists(window); });
 
-	if (SystemConf::getInstance()->getBool("global.retroachievements") && !Settings::getInstance()->getBool("RetroachievementsMenuitem") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
+	if (RetroAchievements::hasWebApi() && SystemConf::getInstance()->getBool("global.retroachievements") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
 	{
 		s->addEntry(_("RETROACHIEVEMENTS").c_str(), true, [this]
 		{

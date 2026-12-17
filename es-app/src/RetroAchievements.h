@@ -211,6 +211,10 @@ class RetroAchievements
 {
 public:
 	static std::string				getApiUrl(const std::string& method, const std::string& parameters);
+
+	// Whether the web API (the profile, the achievements of a game) can be asked: with the key of the build (CHEEVOS_DEV_LOGIN)
+	// or the one of the player (its Web API Key, in retroachievements.org > Settings > Keys). The login of the emulators needs none.
+	static bool						hasWebApi();
 	static UserSummary				getUserSummary(const std::string& userName = "", int gameCount = 100);
 	static GameInfoAndUserProgress	getGameInfoAndUserProgress(int gameId, const std::string& userName = "");
 	static UserRankAndScore         getUserRankAndScore(const std::string& userName);

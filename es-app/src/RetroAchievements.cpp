@@ -126,21 +126,44 @@ const std::set<unsigned short> consolesWithmd5hashes
 };
 
 // Use empty UserAgent with doRequest.php calls
+// The Web API Key of the player (retroachievements.org > Settings > Keys), if they gave one
+static std::string playerApiKey()
+{
+	return Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.apikey"));
+}
+
+bool RetroAchievements::hasWebApi()
+{
+#ifdef CHEEVOS_DEV_LOGIN
+	return true;
+#else
+	return !playerApiKey().empty() && !Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.username")).empty();
+#endif
+}
+
 static HttpReqOptions getHttpOptions()
 {
 	HttpReqOptions options;
 
+	std::string ret = "Retrobox";
 #ifdef CHEEVOS_DEV_LOGIN
-	std::string ret = Utils::String::extractString(CHEEVOS_DEV_LOGIN, "z=", "&");
-	ret =  ret + "/" + Utils::String::replace(RESOURCE_VERSION_STRING, ",", ".");		 
-	options.userAgent = ret;
-#endif	
+	ret = Utils::String::extractString(CHEEVOS_DEV_LOGIN, "z=", "&");
+#endif
+	options.userAgent = ret + "/" + Utils::String::replace(RESOURCE_VERSION_STRING, ",", ".");
 
 	return options;
 }
 
 std::string RetroAchievements::getApiUrl(const std::string& method, const std::string& parameters)
 {
+	// the player's own key first: the one of the build is shared by everybody
+	const std::string key = playerApiKey();
+	if (!key.empty())
+	{
+		const std::string user = Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.username"));
+		return "https://retroachievements.org/API/" + method + ".php?z=" + HttpReq::urlEncode(user) + "&y=" + HttpReq::urlEncode(key) + "&" + parameters;
+	}
+
 #ifdef CHEEVOS_DEV_LOGIN
 	auto options = std::string(CHEEVOS_DEV_LOGIN);
 	return "https://retroachievements.org/API/"+ method +".php?"+ options +"&" + parameters;
@@ -213,14 +236,13 @@ GameInfoAndUserProgress RetroAchievements::getGameInfoAndUserProgress(int gameId
 {
 	auto usrName = userName;
 	if (usrName.empty())
-		usrName = SystemConf::getInstance()->get("global.retroachievements.username");
+		usrName = Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.username"));
 
 	GameInfoAndUserProgress ret;
 	ret.ID = 0;
 
-#ifndef CHEEVOS_DEV_LOGIN
-	return ret;
-#endif
+	if (!hasWebApi())
+		return ret;
 
 	auto options = getHttpOptions();
 	HttpReq httpreq(getApiUrl("API_GetGameInfoAndUserProgress", "u=" + HttpReq::urlEncode(usrName) + "&g=" + std::to_string(gameId)), &options);
@@ -292,7 +314,7 @@ UserSummary RetroAchievements::getUserSummary(const std::string& userName, int g
 {
 	auto usrName = userName;
 	if (usrName.empty())
-		usrName = SystemConf::getInstance()->get("global.retroachievements.username");
+		usrName = Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.username"));
 
 	UserSummary ret;
 
@@ -404,7 +426,7 @@ UserRankAndScore RetroAchievements::getUserRankAndScore(const std::string& userN
 {
 	auto usrName = userName;
 	if (usrName.empty())
-		usrName = SystemConf::getInstance()->get("global.retroachievements.username");
+		usrName = Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.username"));
 
 	UserRankAndScore ret;
 

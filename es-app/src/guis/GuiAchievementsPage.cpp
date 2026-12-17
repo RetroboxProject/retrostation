@@ -1,3 +1,4 @@
+#include "RetroAchievements.h"
 #include "guis/GuiAchievementsPage.h"
 
 #include "views/MainTabs.h"
@@ -20,7 +21,7 @@
 
 bool GuiAchievementsPage::isAvailable(FileData* game)
 {
-	if (game == nullptr || !SystemConf::getInstance()->getBool("global.retroachievements") ||
+	if (game == nullptr || !RetroAchievements::hasWebApi() || !SystemConf::getInstance()->getBool("global.retroachievements") ||
 		SystemConf::getInstance()->get("global.retroachievements.username").empty())
 		return false;
 

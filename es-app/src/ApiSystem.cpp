@@ -2298,10 +2298,8 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 	case ApiSystem::THEMESDOWNLOADER:
 		return true;
 	case ApiSystem::RETROACHIVEMENTS:
-#ifdef CHEEVOS_DEV_LOGIN
+		// the login of the emulators needs nothing of the build; what asks the web API has its own check (RetroAchievements::hasWebApi)
 		return true;
-#endif
-		break;
 	case ApiSystem::KODI:
 		// retrobox-kodi finds the Kodi to start: the Flatpak first, then a native one
 		return executeScript("\"" + retroboxScript("retrobox-kodi") + "\" --check");

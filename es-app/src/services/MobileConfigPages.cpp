@@ -44,6 +44,8 @@ namespace MobileConfig
 			group.fields.push_back(toggle(enabled, Store::SystemConf, "global.retroachievements", _("RETROACHIEVEMENTS"), _("The account is checked when you apply.")));
 			group.fields.push_back(text(username, Store::SystemConf, "global.retroachievements.username", _("USERNAME")));
 			group.fields.push_back(secret(password, Store::SystemConf, "global.retroachievements.password", _("PASSWORD")));
+			group.fields.push_back(secret("retroachievements.apikey", Store::SystemConf, "global.retroachievements.apikey", _("WEB API KEY"),
+				_("For the profile and the achievements of a game: retroachievements.org, Settings, Keys.")));
 
 			// as its menu does: with the account on, the account is checked when something about it changes (or there is no
 			// token), and what it gives is kept; with it off, the token goes

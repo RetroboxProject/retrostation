@@ -26,6 +26,9 @@ GuiRetroAchievementsSettings::GuiRetroAchievementsSettings(Window* window) : Gui
 	addInputTextConfigRow(_("USERNAME"), "global.retroachievements.username", false);
 	addInputTextConfigRow(_("PASSWORD"), "global.retroachievements.password", true);
 
+	// the profile and the achievements of a game are asked to the web API, which wants this key (retroachievements.org > Settings > Keys)
+	addInputTextConfigRow(_("WEB API KEY"), "global.retroachievements.apikey", true);
+
 	addGroup(_("OPTIONS"));
 
 	addSwitch(_("HARDCORE MODE"), _("Disable loading states, rewind and cheats for more points."), "global.retroachievements.hardcore", false, nullptr);
@@ -57,7 +60,6 @@ GuiRetroAchievementsSettings::GuiRetroAchievementsSettings(Window* window) : Gui
 	}
 
 	// retroachievements_hardcore_mode
-	addSwitch(_("SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"), _("View your RetroAchievements stats right from the main menu!"), "RetroachievementsMenuitem", true, nullptr);
 
 	addGroup(_("GAME INDEXES"));
 	addSwitch(_("INDEX NEW GAMES AT STARTUP"), "CheevosCheckIndexesAtStart", true);

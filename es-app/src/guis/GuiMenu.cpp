@@ -214,15 +214,6 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 	}, "iconKodi");
 #endif
 
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS) &&
-		SystemConf::getInstance()->getBool("global.retroachievements") &&
-		Settings::getInstance()->getBool("RetroachievementsMenuitem") &&
-		SystemConf::getInstance()->get("global.retroachievements.username") != "")
-		addEntry(_("RETROACHIEVEMENTS").c_str(), true, [this] {
-				if (!checkNetwork())
-					return;
-				GuiRetroAchievements::show(mWindow); }, "iconRetroachievements");
-
 	if (isFullUI)
 	{
 #if BATOCERA

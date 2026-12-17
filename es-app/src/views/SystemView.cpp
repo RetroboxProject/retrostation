@@ -1,3 +1,4 @@
+#include "RetroAchievements.h"
 #include "views/SystemView.h"
 
 #include "animations/LambdaAnimation.h"
@@ -1643,7 +1644,7 @@ bool SystemView::onAction(const std::string& action)
 
 	if (action == "cheevos")
 	{
-		if (SystemConf::getInstance()->getBool("global.retroachievements") && !Settings::getInstance()->getBool("RetroachievementsMenuitem") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
+		if (RetroAchievements::hasWebApi() && SystemConf::getInstance()->getBool("global.retroachievements") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
 		{
 			if (ApiSystem::getInstance()->getIpAddress() == "NOT CONNECTED")
 				mWindow->pushGui(new GuiMsgBox(mWindow, _("YOU ARE NOT CONNECTED TO A NETWORK"), _("OK"), nullptr));
