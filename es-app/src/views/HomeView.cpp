@@ -1948,6 +1948,12 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 
 		view.icon->render(tileTrans);
 
+		// the light and shade go over the picture, not under it
+		ImageComponent* volume = volumeFor(iw, ih, radius);
+		volume->setPosition(x0, y0);
+		volume->render(tileTrans);
+		Renderer::setMatrix(tileTrans);
+
 		float fade = std::min(w, h) * 0.12f;
 		const unsigned int dark = 0x00000060, none = 0x00000000;
 
