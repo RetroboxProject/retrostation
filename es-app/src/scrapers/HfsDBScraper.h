@@ -5,15 +5,9 @@
 
 #ifdef HFS_DEV_LOGIN
 
-#include "scrapers/Scraper.h"
-#include "utils/TimeUtil.h"
+#include "scrapers/TokenScraper.h"
 
-namespace pugi
-{
-class xml_document;
-}
-
-class HfsDBScraper : public Scraper
+class HfsDBScraper : public TokenScraper
 {
 public:
 	void generateRequests(const ScraperSearchParams& params,
@@ -24,41 +18,17 @@ public:
 
 	const std::set<ScraperMediaSource>& getSupportedMedias() override;
 
-private:
-	bool ensureToken();
-
-	std::string mToken;
-	Utils::Time::DateTime mTokenDate;
+protected:
+	bool requestToken(std::string& token) override;
 };
 
-class HfsDBRequest : public ScraperHttpRequest
+class HfsDBRequest : public TokenScraperRequest
 {
-  public:
-	// ctor for a GetGameList request
-	HfsDBRequest(std::queue<std::unique_ptr<ScraperRequest>>& requestsWrite, std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, HttpReqOptions* options, bool isArcade, bool isManualScrape)
-		: ScraperHttpRequest(resultsWrite, url, options), mRequestQueue(&requestsWrite)
-	{
-		  mIsManualScrape = isManualScrape;
-		  mIsArcade = isArcade;
-	}
+public:
+	using TokenScraperRequest::TokenScraperRequest;
 
-	// ctor for a GetGame request
-	HfsDBRequest(std::vector<ScraperSearchResult>& resultsWrite, const std::string& url, HttpReqOptions* options, bool isArcade, bool isManualScrape)
-		: ScraperHttpRequest(resultsWrite, url, options), mRequestQueue(nullptr)
-	{		
-		  mIsManualScrape = isManualScrape;
-		  mIsArcade = isArcade;
-	}
-
-	virtual bool retryOn249() { return !mIsManualScrape; }
-
-  protected:
+protected:
 	bool process(const std::string& response, std::vector<ScraperSearchResult>& results) override;
-	bool isGameRequest() { return !mRequestQueue; }
-
-	bool mIsManualScrape;
-	bool mIsArcade;
-	std::queue<std::unique_ptr<ScraperRequest>>* mRequestQueue;
 };
 
 #endif

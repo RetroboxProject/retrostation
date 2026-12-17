@@ -133,13 +133,8 @@ const std::set<Scraper::ScraperMediaSource>& IGDBScraper::getSupportedMedias()
 	return mdds;
 }
 
-bool IGDBScraper::ensureToken()
+bool IGDBScraper::requestToken(std::string& token)
 {
-	if (!mToken.empty() && Utils::Time::DateTime::now().elapsedSecondsSince(mTokenDate) < 1800) // make Token expire after 30mn
-		return true;
-
-	mToken = "";
-
 	if (Settings::getInstance()->getString("IGDBClientID").empty() || Settings::getInstance()->getString("IGDBSecret").empty())
 		return false;
 
@@ -147,38 +142,15 @@ bool IGDBScraper::ensureToken()
 	options.customHeaders.push_back("Content-Type: application/x-www-form-urlencoded");
 	options.dataToPost = "client_id=" + Settings::getInstance()->getString("IGDBClientID") + "&client_secret=" + Settings::getInstance()->getString("IGDBSecret") + "&grant_type=client_credentials";
 
-	HttpReq request("https://id.twitch.tv/oauth2/token", &options);
-	if (request.wait())
-	{
-		Document doc;
-		auto json = request.getContent();
-		doc.Parse(json.c_str());
-
-		if (!doc.HasParseError() && doc.HasMember("access_token"))
-		{
-			mToken = doc["access_token"].GetString();
-			return true;
-		}
-	}
-
-	return false;
+	return readToken("https://id.twitch.tv/oauth2/token", options, "access_token", token);
 }
 
 void IGDBScraper::generateRequests(const ScraperSearchParams& params, std::queue<std::unique_ptr<ScraperRequest>>& requests, std::vector<ScraperSearchResult>& results)
 {
-	if (!ensureToken())
-	{
-		if (!params.isManualScrape)
-			throw std::runtime_error(_("INVALID CREDENTIALS"));
-
+	if (!beginSearch(params))
 		return;
-	}
 
-	mTokenDate = Utils::Time::DateTime::now();
-
-	std::string cleanName = params.nameOverride;
-	if (cleanName.empty())
-		cleanName = Utils::String::removeParenthesis(Utils::FileSystem::getStem(params.game->getPath()));
+	const std::string cleanName = searchName(params);
 
 	std::string data = "fields id, name, platforms.name, genres.name, game_modes.name, multiplayer_modes.offlinemax, release_dates.date, release_dates.region, release_dates.platform, cover.*, screenshots.*, artworks.*, url, summary, aggregated_rating, involved_companies.company.name, involved_companies.developer, involved_companies.publisher ;";
 	data += " search \"" + cleanName + "\";" +
@@ -220,14 +192,7 @@ void IGDBScraper::generateRequests(const ScraperSearchParams& params, std::queue
 
 bool IGDBScraper::isSupportedPlatform(SystemData* system)
 {
-	std::string platformQueryParam;
-	auto& platforms = system->getPlatformIds();
-
-	for (auto platform : platforms)
-		if (igdb_platformids.find(platform) != igdb_platformids.cend())
-			return true;
-
-	return false;
+	return knowsPlatform(system, igdb_platformids);
 }
 
 static void processIgdbGame(const Value& game, std::vector<ScraperSearchResult>& results, bool arcadeGame)
@@ -314,15 +279,8 @@ static void processIgdbGame(const Value& game, std::vector<ScraperSearchResult>&
 bool IGDBRequest::process(const std::string& response, std::vector<ScraperSearchResult>& results)
 {
 	Document doc;
-	doc.Parse(response.c_str());
-
-	if (doc.HasParseError())
-	{
-		std::string err = std::string("IGDBRequest - Error parsing JSON. \n\t") + GetParseError_En(doc.GetParseError());
-		setError(err);
-		LOG(LogError) << err;
+	if (!parseResponse(response, doc, "IGDBRequest"))
 		return false;
-	}
 
 	if (!doc.IsArray() || !doc.Size())
 	{

@@ -167,17 +167,8 @@ const std::set<Scraper::ScraperMediaSource>& HfsDBScraper::getSupportedMedias()
 	return mdds;
 }
 
-bool HfsDBScraper::ensureToken()
+bool HfsDBScraper::requestToken(std::string& token)
 {
-	if (!mToken.empty() && Utils::Time::DateTime::now().elapsedSecondsSince(mTokenDate) < 1800) // make Token expire after 30mn
-		return true;
-	
-	mToken = "";
-
-	std::string token;
-
-	HttpReqOptions options;
-
 	std::string login = HFS_DEV_LOGIN;
 
 	auto idx = login.find(":");
@@ -189,44 +180,22 @@ bool HfsDBScraper::ensureToken()
 
 	std::string basicAuth = httplib::detail::base64_encode(HFS_DEV_LOGIN);
 
+	HttpReqOptions options;
 	options.dataToPost = "&username=" + user + "&password=" + pass;
 	options.customHeaders.push_back("Authorization: Basic " + basicAuth);
 
-	HttpReq request("https://db.hfsplay.fr/api/v1/auth/token", &options);
-	if (request.wait())
-	{
-		Document doc;
-		auto json = request.getContent();
-		doc.Parse(json.c_str());
-
-		if (!doc.HasParseError() && doc.HasMember("token"))
-		{
-			mToken = doc["token"].GetString();
-			return true;
-		}
-	}
-
-	return false;
+	return readToken("https://db.hfsplay.fr/api/v1/auth/token", options, "token", token);
 }
 
 void HfsDBScraper::generateRequests(const ScraperSearchParams& params, std::queue<std::unique_ptr<ScraperRequest>>& requests, std::vector<ScraperSearchResult>& results)
 {
-	if (!ensureToken())
-	{
-		if (!params.isManualScrape)
-			throw std::runtime_error(_("INVALID CREDENTIALS"));
-
+	if (!beginSearch(params))
 		return;
-	}
-
-	mTokenDate = Utils::Time::DateTime::now();
 
 	std::string path = "https://db.hfsplay.fr/api/v1/";
 
-	std::string cleanName = params.nameOverride;
-	if (cleanName.empty())
-		cleanName = Utils::String::removeParenthesis(Utils::FileSystem::getStem(params.game->getPath()));
-	
+	const std::string cleanName = searchName(params);
+
 	std::vector<std::string> urls;
 	
 	bool useMd5 = false;
@@ -293,14 +262,7 @@ void HfsDBScraper::generateRequests(const ScraperSearchParams& params, std::queu
 
 bool HfsDBScraper::isSupportedPlatform(SystemData* system)
 {
-	std::string platformQueryParam;
-	auto& platforms = system->getPlatformIds();
-
-	for (auto platform : platforms)
-		if (hfsdb_platformids.find(platform) != hfsdb_platformids.cend())
-			return true;
-
-	return false;
+	return knowsPlatform(system, hfsdb_platformids);
 }
 
 namespace
@@ -584,15 +546,8 @@ static void processGame(const Value& game, std::vector<ScraperSearchResult>& res
 bool HfsDBRequest::process(const std::string& response, std::vector<ScraperSearchResult>& results)
 {
 	Document doc;
-	doc.Parse(response.c_str());
-
-	if (doc.HasParseError())
-	{
-		std::string err = std::string("HfsDBRequest - Error parsing JSON. \n\t") + GetParseError_En(doc.GetParseError());
-		setError(err);
-		LOG(LogError) << err;
+	if (!parseResponse(response, doc, "HfsDBRequest"))
 		return true;
-	}
 
     if (!doc.HasMember("count") || !doc["count"].IsInt() || doc["count"].GetInt() <= 0)
     {

@@ -14,6 +14,7 @@
 #include "utils/StringUtil.h"
 
 #include <SDL.h>
+#include <map>
 #include <stack>
 
 #if WIN32
@@ -853,24 +854,84 @@ namespace Renderer
 		}
 	}
 
+	// The shape of the four corners of a rounded rectangle depends on the radius only: the points of each corner
+	// as offsets from where the corner starts. They are worked out once per radius (with the same code that
+	// draws a corner), and a rectangle is those points moved to its place.
+	static const std::vector<Vector2f>& roundCornerOffsets(float radius)
+	{
+		static thread_local std::map<float, std::vector<Vector2f>> cache;
+		static thread_local float lastRadius = 0.0f;
+		static thread_local const std::vector<Vector2f>* last = nullptr;
+
+		if (last != nullptr && radius == lastRadius)
+			return *last;
+
+		// (a radius that is animated would fill it with values that are not used again)
+		if (cache.size() > 256)
+		{
+			cache.clear();
+			last = nullptr;
+		}
+
+		auto it = cache.find(radius);
+		if (it == cache.end())
+		{
+			// a rectangle with no size at the origin: the corners start at (0, r), (-r, 0), (0, -r) and (r, 0)
+			std::vector<Vertex> shape;
+			addRoundCorner(0, radius, 3.0f * ES_PI / 2.0f, ES_PI / 2.0f, radius, 0, ROUNDING_PIECES, shape);
+			const size_t perCorner = shape.size();
+			addRoundCorner(-radius, 0, 0.0, ES_PI / 2.0f, radius, 0, ROUNDING_PIECES, shape);
+			addRoundCorner(0, -radius, ES_PI / 2.0f, ES_PI / 2.0f, radius, 0, ROUNDING_PIECES, shape);
+			addRoundCorner(radius, 0, ES_PI, ES_PI / 2.0f, radius, 0, ROUNDING_PIECES, shape);
+
+			const Vector2f starts[4] = { Vector2f(0, radius), Vector2f(-radius, 0), Vector2f(0, -radius), Vector2f(radius, 0) };
+
+			std::vector<Vector2f> offsets;
+			offsets.reserve(shape.size());
+			for (size_t i = 0; i < shape.size(); i++)
+				offsets.push_back(shape[i].pos - starts[i / perCorner]);
+
+			it = cache.insert(std::make_pair(radius, std::move(offsets))).first;
+		}
+
+		lastRadius = radius;
+		last = &it->second;
+		return it->second;
+	}
+
+	static void fillRoundRect(std::vector<Vertex>& vertex, float x, float y, float width, float height, float radius, unsigned int color)
+	{
+		const std::vector<Vector2f>& offsets = roundCornerOffsets(radius);
+		const size_t perCorner = offsets.size() / 4;
+
+		const Vector2f starts[4] = { Vector2f(x, y + radius), Vector2f(x + width - radius, y), Vector2f(x + width, y + height - radius), Vector2f(x + radius, y + height) };
+
+		Vertex vx;
+		vx.tex = Vector2f::Zero();
+		vx.col = convertColor(color);
+
+		vertex.clear();
+		vertex.reserve(offsets.size());
+		for (size_t i = 0; i < offsets.size(); i++)
+		{
+			vx.pos = starts[i / perCorner] + offsets[i];
+			vertex.push_back(vx);
+		}
+	}
+
 	std::vector<Vertex> createRoundRect(float x, float y, float width, float height, float radius, unsigned int color)
 	{
-		auto finalColor = convertColor(color);
-		float pieces = Math::min(3.0f, Math::max(radius / 3.0f, ROUNDING_PIECES));
-
 		std::vector<Vertex> vertex;
-		addRoundCorner(x, y + radius, 3.0f * ES_PI / 2.0f, ES_PI / 2.0f, radius, finalColor, pieces, vertex);
-		addRoundCorner(x + width - radius, y, 0.0, ES_PI / 2.0f, radius, finalColor, pieces, vertex);
-		addRoundCorner(x + width, y + height - radius, ES_PI / 2.0f, ES_PI / 2.0f, radius, finalColor, pieces, vertex);
-		addRoundCorner(x + radius, y + height, ES_PI, ES_PI / 2.0f, radius, finalColor, pieces, vertex);
+		fillRoundRect(vertex, x, y, width, height, radius, color);
 		return vertex;
 	}
-	
+
 	void drawRoundRect(float x, float y, float width, float height, float radius, unsigned int color, const Blend::Factor _srcBlendFactor, const Blend::Factor _dstBlendFactor)
 	{
 		bindTexture(0);
 
-		std::vector<Vertex> vertex = createRoundRect(x, y, width, height, radius, color);
+		static thread_local std::vector<Vertex> vertex; // (the same one each time, it has its room already)
+		fillRoundRect(vertex, x, y, width, height, radius, color);
 		drawTriangleFan(vertex.data(), vertex.size(), _srcBlendFactor, _dstBlendFactor);
 	}
 
