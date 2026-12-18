@@ -972,10 +972,13 @@ int main(int argc, char* argv[])
 							ViewController* views = ViewController::get();
 							if (shortcut == GameSession::HotkeyShortcut::Tap)
 							{
-								// something open: its screen, or the app itself; nothing open: Home, and from Home, the games
+								// something open: from Home, its screen (or the app itself); from any other screen, Home.
+								// nothing open: Home, and from Home, the games
 								if (GameSession::isActive())
 								{
-									if (GameSession::runningIsApp())
+									if (views->getTab() != TAB_HOME)
+										views->goToTab(TAB_HOME);
+									else if (GameSession::runningIsApp())
 										GameSession::resume();
 									else
 										views->goToTab(TAB_GAME);
