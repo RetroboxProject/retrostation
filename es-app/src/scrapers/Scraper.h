@@ -198,10 +198,6 @@ public:
 		return mCurrentItem;
 	}
 
-	std::string getCurrentSource() {
-		return mSource;
-	}
-
 	int getPercent() {
 		return mPercent;
 	}

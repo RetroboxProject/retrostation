@@ -45,13 +45,6 @@ std::string HttpReq::urlEncode(const std::string &s)
     return escaped;
 }
 
-bool HttpReq::isUrl(const std::string& str)
-{
-	//the worst guess
-	return (!str.empty() && !Utils::FileSystem::exists(str) && 
-		(str.find("http://") != std::string::npos || str.find("https://") != std::string::npos || str.find("www.") != std::string::npos));
-}
-
 #ifdef WIN32
 static LONG _regGetDWORD(HKEY hKey, const std::string &strPath, const std::string &strValueName)
 {

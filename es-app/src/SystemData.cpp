@@ -1497,11 +1497,6 @@ bool SystemData::hasGamelist() const
 	return (Utils::FileSystem::exists(getGamelistPath(false)));
 }
 
-unsigned int SystemData::getGameCount() const
-{
-	return (unsigned int)mRootFolder->getFilesRecursive(GAME).size();
-}
-
 SystemData* SystemData::getRandomSystem()
 {
 	// Only pick among systems actually shown in the system view. Hidden systems and systems

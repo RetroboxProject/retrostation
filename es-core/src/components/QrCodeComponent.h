@@ -17,8 +17,6 @@ public:
 
 	// Encodes the text. Returns false (and clears the code) if it cannot be encoded.
 	bool setText(const std::string& text);
-	inline bool hasCode() const { return mModuleCount > 0; }
-
 	void render(const Transform4x4f& parentTrans) override;
 
 private:

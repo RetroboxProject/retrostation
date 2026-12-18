@@ -112,14 +112,11 @@ public:
 	// int saveContent(const std::string filename, bool checkMedia = false);
 
 	static std::string urlEncode(const std::string &s);
-	static bool isUrl(const std::string& s);
 
 	int getPercent() { return mPercent; }
 	int64_t getPosition() { return mPosition; }
 
 	std::string getUrl() { return mUrl; }
-	std::string getFilePath() { return mFilePath; }	
-	std::map<std::string, std::string>& getResponseHeaders() { return mResponseHeaders; }
 	std::string getResponseHeader(const std::string& header);
 
 	bool wait();

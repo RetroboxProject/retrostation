@@ -245,8 +245,6 @@ public:
 
 	bool isMinSizeTile();
 	bool hasMarquee();
-	void setIsDefaultImage(bool value = true) { mIsDefaultImage = value; }
-
 	void forceMarquee(const std::string& path);
 
 	std::shared_ptr<TextureResource> getTexture(bool marquee = false);

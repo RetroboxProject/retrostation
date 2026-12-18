@@ -26,8 +26,6 @@ public:
 	const Vector2f& size() const { return mSize; }
 
 	const bool externalZoom() const { return mExternalZoom; }
-	const bool isExternalZoomKnown() const { return mExternalZoomKnown; }
-
 private:
 	MaxSizeInfo() : mSize(Vector2f(0, 0)), mExternalZoom(false), mExternalZoomKnown(false) { }
 

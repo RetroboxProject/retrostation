@@ -57,8 +57,6 @@ public:
 	static const std::string getTextWithContext(const std::string& context, const std::string& text);
 	static const std::string nGetText(const std::string msgid, const std::string msgid_plural, int n);
 
-	static const std::string getLanguage() { return mCurrentLanguage; }
-
 	static const bool isRTL();
 
 	static const void reset() { mCurrentLanguageLoaded = false; }

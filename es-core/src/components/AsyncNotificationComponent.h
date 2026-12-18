@@ -46,8 +46,6 @@ public:
 	float getFading() { return mFadeOut; }
 	bool isClosing() { return mClosing; };
 	bool isRunning() { return mRunning; };
-	Vector2f getFullSize() { return mFullSize; };
-
 	void close();
 
 private:

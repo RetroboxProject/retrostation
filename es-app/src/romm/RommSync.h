@@ -35,8 +35,6 @@ namespace Romm
 		static bool isRunning() { return sRunning; }
 
 		static std::string getStatus();
-		static bool hasPendingChanges() { return sPendingChanges; }
-
 		// Media settings changed: what the media downloads fetch (a type turned off stops its downloads)
 		static void applyMediaSettings();
 

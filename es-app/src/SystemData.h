@@ -111,7 +111,6 @@ public:
 	bool hasGamelist() const;
 	std::string getThemePath() const;
 
-	unsigned int getGameCount() const;
 
 	GameCountInfo* getGameCountInfo();
 	void updateDisplayedGameCount();

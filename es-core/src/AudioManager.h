@@ -124,7 +124,6 @@ public:
 	// allowMusic(true). The sounds of ES are not touched: they are not music.
 	void fadeOutAndHold(int ms);
 	void allowMusic(bool allowed);
-	bool musicAllowed() const { return mMusicAllowed; }
 	void updateFade(int deltaMs); // the fade goes on with the frames
 
 	void nextSong();

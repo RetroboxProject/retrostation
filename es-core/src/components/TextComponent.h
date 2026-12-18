@@ -68,8 +68,6 @@ public:
 	void setMarquee(int startDelay, float speedFactor);
 	float getMarqueeSpeed() const;
 
-	unsigned int getColor() { return mColor; }
-
 	std::string getOriginalThemeText() { return mSourceText; }
 
 	ThemeData::ThemeElement::Property getProperty(const std::string name) override;

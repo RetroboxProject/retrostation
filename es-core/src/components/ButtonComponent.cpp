@@ -102,12 +102,6 @@ void ButtonComponent::onFocusLost()
 	updateImage();
 }
 
-void ButtonComponent::setEnabled(bool enabled)
-{
-	mEnabled = enabled;
-	updateImage();
-}
-
 void ButtonComponent::updateImage()
 {
 	if (!mEnabled || !mPressedFunc)

@@ -89,7 +89,6 @@ public:
 	inline bool isRequired() { return mRequired; };
 	void setRequired(bool value) { mRequired = value; };
 
-	inline bool isDynamic() { return mDynamic; };
 	void setDynamic(bool value) { mDynamic = value; };
 
 	inline bool isReloadable() { return mReloadable; };
