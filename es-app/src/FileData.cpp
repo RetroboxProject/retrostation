@@ -1673,6 +1673,50 @@ void FolderData::createChildrenByFilenameMap(std::unordered_map<std::string, Fil
 	}	
 }
 
+// The emulator and core a file gets when nothing was chosen for it: the system's ones, unless they do not
+// take the file's extension (Apps: Chrome is the default, but Kodi.kodi is Kodi's), then the first pair that does.
+static void pickCompatible(SystemData* system, const std::string& extension, std::string& emulator, std::string& core)
+{
+	auto accepts = [&extension](const std::vector<std::string>& incompatible)
+	{
+		return std::find(incompatible.cbegin(), incompatible.cend(), extension) == incompatible.cend();
+	};
+
+	for (const auto& emul : system->getEmulators())
+	{
+		if (emul.name != emulator)
+			continue;
+
+		if (!accepts(emul.incompatibleExtensions))
+			break;
+
+		for (const auto& cr : emul.cores)
+			if (cr.name == core)
+			{
+				if (accepts(cr.incompatibleExtensions))
+					return;
+
+				break;
+			}
+
+		break;
+	}
+
+	for (const auto& emul : system->getEmulators())
+	{
+		if (!accepts(emul.incompatibleExtensions))
+			continue;
+
+		for (const auto& cr : emul.cores)
+			if (accepts(cr.incompatibleExtensions))
+			{
+				emulator = emul.name;
+				core = cr.name;
+				return;
+			}
+	}
+}
+
 const std::string FileData::getCore(bool resolveDefault)
 {
 #if WIN32 && !_DEBUG
@@ -1718,7 +1762,18 @@ const std::string FileData::getCore(bool resolveDefault)
 	}
 
 	if (resolveDefault && core.empty())
-		core = getSourceFileData()->getSystem()->getCore();
+	{
+		auto system = getSourceFileData()->getSystem();
+		std::string emulator = getEmulator();
+
+		core = system->getCore();
+
+		// the system's core belongs to the system's emulator
+		if (!emulator.empty() && emulator != system->getEmulator())
+			core = system->getDefaultCore(emulator);
+		else
+			pickCompatible(system, Utils::String::toLower(Utils::FileSystem::getExtension(getSourceFileData()->getPath())), emulator, core);
+	}
 
 	return core;
 }
@@ -1747,7 +1802,13 @@ const std::string FileData::getEmulator(bool resolveDefault)
 	}
 
 	if (resolveDefault && emulator.empty())
-		emulator = getSourceFileData()->getSystem()->getEmulator();
+	{
+		auto system = getSourceFileData()->getSystem();
+		std::string core = system->getCore();
+		emulator = system->getEmulator();
+
+		pickCompatible(system, Utils::String::toLower(Utils::FileSystem::getExtension(getSourceFileData()->getPath())), emulator, core);
+	}
 
 	return emulator;
 }

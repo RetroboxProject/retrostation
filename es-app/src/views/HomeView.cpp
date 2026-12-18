@@ -527,9 +527,9 @@ void HomeView::relayoutTiles(bool reuse)
 	auto theme = ThemeData::getMenuTheme();
 	float cell = cellSize();
 
-	std::vector<TileView> old;
-	if (reuse)
-		old = std::move(mTileViews);
+	// (the old views stay alive until the new ones are made, reused or not: their pictures stay loaded in the
+	// texture cache, and the new views get them at once instead of showing a blank tile until they are read again)
+	std::vector<TileView> old = std::move(mTileViews);
 
 	mTileViews.clear();
 	mTileViews.resize(mTiles.size());
@@ -544,7 +544,7 @@ void HomeView::relayoutTiles(bool reuse)
 		const std::string key = HomeLayout::identity(tile) + "|" + std::to_string(place.w) + "x" + std::to_string(place.h) + "|" + std::to_string((int)(cell * 100));
 		bool reused = false;
 		for (TileView& before : old)
-			if (!before.key.empty() && before.key == key)
+			if (reuse && !before.key.empty() && before.key == key)
 			{
 				view = std::move(before);
 				before.key.clear();
