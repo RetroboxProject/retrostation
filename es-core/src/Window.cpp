@@ -1015,16 +1015,6 @@ void Window::normalizeNextUpdate()
 	mNormalizeNextUpdate = true;
 }
 
-bool Window::getAllowSleep()
-{
-	return mAllowSleep;
-}
-
-void Window::setAllowSleep(bool sleep)
-{
-	mAllowSleep = sleep;
-}
-
 std::string Window::getCustomSplashScreenImage() {
   std::string alternateSplashScreen = Settings::getInstance()->getString("AlternateSplashScreen");
   if(alternateSplashScreen != "" && Utils::FileSystem::exists(alternateSplashScreen))

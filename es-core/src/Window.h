@@ -68,8 +68,6 @@ public:
 	void normalizeNextUpdate();
 
 	inline bool isSleeping() const { return mSleeping; }
-	bool getAllowSleep();
-	void setAllowSleep(bool sleep);
 	
 	// Splash screen
 	std::string getCustomSplashScreenImage();

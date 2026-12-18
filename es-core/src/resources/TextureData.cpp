@@ -457,7 +457,7 @@ bool TextureData::loadFromCbz()
 	{
 		for (auto file : zipFile.infolist())
 		{
-			auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(file.filename));
+			auto ext = Utils::FileSystem::getLowerExtension(file.filename);
 			if (ext != ".jpg")
 				continue;
 
@@ -501,7 +501,7 @@ bool TextureData::load()
 	LOG(LogDebug) << "TextureData::load " << mPath;
 	mScalable = false;
 
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(mPath));
+	std::string ext = Utils::FileSystem::getLowerExtension(mPath);
 
 	if (ext == ".cbz")
 		return loadFromCbz();

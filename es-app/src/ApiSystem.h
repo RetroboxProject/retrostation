@@ -392,7 +392,6 @@ public:
 
 	virtual std::vector<std::string> getTimezones();
 	virtual std::string getCurrentTimezone();
-	virtual bool setTimezone(std::string tz);
 
 	// retrobox: console mode's time zone and keyboard layout (the system settings program)
 	bool hasConsoleSettings();

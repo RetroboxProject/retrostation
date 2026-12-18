@@ -46,7 +46,7 @@ namespace Utils
 		// File / Path
 		{ { "exists", 1 },        [](const Args& args) { return Utils::FileSystem::exists(removeStringQuotes(args[0])) ? "1" : "0"; } },
 		{ { "isdirectory", 1 },   [](const Args& args) { return Utils::FileSystem::isDirectory(removeStringQuotes(args[0])) ? "1" : "0"; } },
-		{ { "getextension", 1 },  [](const Args& args) { return addStringQuotes(Utils::String::toLower(Utils::FileSystem::getExtension(removeStringQuotes(args[0])))); } },
+		{ { "getextension", 1 },  [](const Args& args) { return addStringQuotes(Utils::FileSystem::getLowerExtension(removeStringQuotes(args[0]))); } },
 		{ { "filename", 1 },      [](const Args& args) { return addStringQuotes(Utils::FileSystem::getFileName(removeStringQuotes(args[0]))); } },
 		{ { "stem", 1 },          [](const Args& args) { return addStringQuotes(Utils::FileSystem::getStem(removeStringQuotes(args[0]))); } },
 		{ { "directory", 1 },     [](const Args& args) { return addStringQuotes(Utils::FileSystem::getParent(removeStringQuotes(args[0]))); } },

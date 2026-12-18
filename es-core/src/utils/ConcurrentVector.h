@@ -15,7 +15,6 @@ public:
 
     void push_back(const T& value);
     size_t size() const;
-    std::vector<T> toVector() const;
 
     bool contains(const T& value) const;
 
@@ -36,13 +35,6 @@ void ConcurrentVector<T>::push_back(const T& value)
 {
     std::unique_lock<std::shared_timed_mutex> lock(mutex_);
     vector_.push_back(value);
-}
-
-template <typename T>
-std::vector<T> ConcurrentVector<T>::toVector() const
-{
-    std::shared_lock<std::shared_timed_mutex> lock(mutex_);
-    return vector_;
 }
 
 template <typename T>

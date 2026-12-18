@@ -104,7 +104,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			mMenu.addEntry(_("VIEW GAME MAP"), false, [window, game, this]
 			{
 				auto imagePath = game->getMetadata(MetaDataId::Map);
-				GuiImageViewer::showImage(window, imagePath, Utils::String::toLower(Utils::FileSystem::getExtension(imagePath)) != ".pdf");
+				GuiImageViewer::showImage(window, imagePath, Utils::FileSystem::getLowerExtension(imagePath) != ".pdf");
 				close();
 			});
 		}

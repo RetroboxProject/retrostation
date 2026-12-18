@@ -84,7 +84,6 @@ private:
 	static const int DEADZONE = 23000;
 	static std::string getTemporaryConfigPath();
 
-	void loadDefaultKBConfig();
   	void loadDefaultGunConfig();
 
 	std::map<std::string, int> mJoysticksInitialValues;

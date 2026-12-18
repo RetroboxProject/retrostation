@@ -92,12 +92,6 @@ namespace Romm
 		std::string heldDevice;
 	};
 
-	void RommSaves::setLedgerPath(const std::string& path)
-	{
-		std::unique_lock<std::mutex> lock(sLedgerMutex);
-		sLedgerOverride = path;
-	}
-
 	std::string RommSaves::ledgerPath()
 	{
 		if (!sLedgerOverride.empty())
@@ -1128,17 +1122,6 @@ namespace Romm
 
 		Utils::FileSystem::FileSystemCache::reset();
 		LOG(LogInfo) << "RomM: " << slot << " state of " << job.path << " put back from snapshot " << entry.held;
-		return true;
-	}
-
-	bool RommSaves::pendingConflict(const std::string& path, SaveConflict& conflict)
-	{
-		LedgerEntry entry = getEntry(path);
-		if (!entry.hasConflict)
-			return false;
-
-		conflict = entry.conflict;
-		conflict.gamePath = path;
 		return true;
 	}
 

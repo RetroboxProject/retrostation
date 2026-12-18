@@ -42,7 +42,6 @@ namespace Utils
 		void wait();
 		void wait(work_function work, int delay = 50);
 
-		void waitAll(std::initializer_list<WorkItemPtr> items);
 
 		void waitAllExcept(WorkItemPtr excluded);
 		void waitAllExcept(std::initializer_list<WorkItemPtr> excluded);

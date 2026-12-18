@@ -687,7 +687,6 @@ namespace Renderer
 	} // drawRect
 
 	SDL_Window* getSDLWindow()     { return sdlWindow; }
-	int         getWindowWidth()   { return windowWidth; }
 	int         getWindowHeight()  { return windowHeight; }
 	int         getScreenWidth()   { return screenWidth; }
 	int         getScreenHeight()  { return screenHeight; }
@@ -754,8 +753,6 @@ namespace Renderer
 		return ScreenSettings::isSmallScreen();
 		//return screenWidth <= 480 || screenHeight <= 480; 
 	};
-
-	bool isClippingEnabled() { return !clipStack.empty(); }
 
 	inline bool valueInRange(int value, int min, int max)
 	{
@@ -944,38 +941,6 @@ namespace Renderer
 
 	//////////////////////////////////////////////////////////////////////////
 
-	std::vector<std::string> getRendererNames()
-	{
-		std::vector<std::string> ret;
-	
-#if defined(RENDERER_GLES_30)
-		{
-			GLES30Renderer rd;
-			ret.push_back(rd.getDriverName());
-		}
-#elif defined(RENDERER_GLES_20)
-		{
-			GLES20Renderer rd;				
-			ret.push_back(rd.getDriverName());
-		}
-#endif
-
-#ifdef RENDERER_OPENGL_21
-		{
-			OpenGL21Renderer rd;
-			ret.push_back(rd.getDriverName());
-		}
-#endif
-
-#ifdef RENDERER_OPENGLES_10
-		{
-			GLES10Renderer rd;
-			ret.push_back(rd.getDriverName());
-		}
-#endif
-		return ret;
-	}
-
 	IRenderer* getRendererFromName(const std::string& name)
 	{
 		if (name.empty())
@@ -1146,21 +1111,9 @@ namespace Renderer
 		Instance()->setMatrix(_matrix);
 	}
 
-	void blurBehind(const float _x, const float _y, const float _w, const float _h, const float blurSize)
-	{
-		std::map<std::string, std::string> map;
-		map["blur"] = std::to_string(blurSize);
-		Instance()->postProcessShader(":/shaders/blur.glsl", _x, _y, _w, _h, map);		
-	}
-
 	void postProcessShader(const std::string& path, const float _x, const float _y, const float _w, const float _h, const std::map<std::string, std::string>& parameters, unsigned int* data)
 	{
 		Instance()->postProcessShader(path, _x, _y, _w, _h, parameters, data);
-	}
-
-	Rect& getViewport()
-	{
-		return viewPort;
 	}
 
 	void setViewport(const Rect& _viewport)

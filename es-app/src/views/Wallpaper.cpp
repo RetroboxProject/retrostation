@@ -44,7 +44,7 @@ namespace
 
 	bool isImage(const std::string& path)
 	{
-		std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(path));
+		std::string ext = Utils::FileSystem::getLowerExtension(path);
 		return ext == ".png" || ext == ".jpg" || ext == ".jpeg" || ext == ".webp" || ext == ".bmp" || ext == ".svg";
 	}
 }
@@ -175,7 +175,7 @@ bool WallpaperView::load(Layer& layer, const std::string& path)
 	layer.image = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 	layer.image->setImage(path);
 	layer.age = 0;
-	layer.vector = Utils::String::toLower(Utils::FileSystem::getExtension(path)) == ".svg";
+	layer.vector = Utils::FileSystem::getLowerExtension(path) == ".svg";
 
 	// it covers the screen, whatever its size (known when it is loaded)
 	layer.image->setOrigin(0.5f, 0.5f);

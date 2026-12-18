@@ -45,32 +45,6 @@ std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
 	{ "Libretro", new LibretroThumbnailsScraper() }
 };
 
-std::string Scraper::getScraperName(Scraper* scraper)
-{
-	for (auto engine : scrapers)
-		if (scraper == engine.second)
-			return engine.first;
-
-	return std::string();
-}
-
-int Scraper::getScraperIndex(const std::string& name)
-{
-	for (int i = 0 ; i < scrapers.size() ; i++)
-		if (name == scrapers[i].first)
-			return i;
-
-	return -1;
-}
-
-std::string Scraper::getScraperNameFromIndex(int index)
-{
-	if (index >= 0 && index < scrapers.size())
-		return scrapers[index].first;
-
-	return std::string();
-}
-
 Scraper* Scraper::getScraper(const std::string name)
 {
 	for (auto scrap : Scraper::scrapers)
@@ -603,7 +577,7 @@ void ImageDownloadHandle::update()
 
 	if (status == HttpReq::REQ_SUCCESS && mStatus == ASYNC_IN_PROGRESS)
 	{
-		std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(mSavePath));
+		std::string ext = Utils::FileSystem::getLowerExtension(mSavePath);
 
 		// Make sure extension is the good one, according to the response 'Content-Type'
 		std::string contentType = mRequest->getResponseHeader("Content-Type");

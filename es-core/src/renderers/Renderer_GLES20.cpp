@@ -122,7 +122,7 @@ namespace Renderer
 
 		ShaderBatch* ret = new ShaderBatch();
 
-		std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(fullPath));
+		std::string ext = Utils::FileSystem::getLowerExtension(fullPath);
 		if (ext == ".glslp")
 		{
 			std::string path = Utils::FileSystem::getParent(fullPath);

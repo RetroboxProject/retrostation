@@ -62,7 +62,6 @@ namespace Romm
 
 	// Binary safe; writes go through a .tmp file
 	std::string readBinaryFile(const std::string& path);
-	bool writeBinaryFile(const std::string& path, const std::string& bytes);
 
 	class RommSaveLayout
 	{

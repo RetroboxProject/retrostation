@@ -1761,7 +1761,7 @@ void GuiControlCenter::commitCycler(Item* item)
 
 static std::string docType(const std::string& path, const std::string& name)
 {
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(name));
+	std::string ext = Utils::FileSystem::getLowerExtension(name);
 	if (ext == ".pdf") return "pdf";
 	if (ext == ".cbz") return "cbz";
 	for (auto e : { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" })

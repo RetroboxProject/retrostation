@@ -118,11 +118,6 @@ bool UIModeController::isUIModeFull()
 	return (mCurrentUIMode == "Full" && !Settings::getInstance()->getBool("ForceKiosk") && !Settings::getInstance()->getBool("ForceKid"));
 }
 
-bool UIModeController::isUIModeBasic()
-{
-	return (mCurrentUIMode == "Basic" && !Settings::getInstance()->getBool("ForceKiosk") && !Settings::getInstance()->getBool("ForceKid"));
-}
-
 bool UIModeController::isUIModeKid()
 {
 	return (Settings::getInstance()->getBool("ForceKid") || (mCurrentUIMode == "Kid" && !Settings::getInstance()->getBool("ForceKiosk")));

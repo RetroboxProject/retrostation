@@ -839,6 +839,11 @@ namespace Utils
 			return _path.substr(lastPathSplit, extPos - lastPathSplit);
 		}
 
+		std::string getLowerExtension(const std::string& _path)
+		{
+			return Utils::String::toLower(getExtension(_path));
+		}
+
 		std::string getExtension(const std::string& _path, bool withPoint)
 		{
 			const char* path = _path.c_str();
@@ -1706,22 +1711,22 @@ namespace Utils
 
 		bool isSVG(const std::string& _path)
 		{
-			return Utils::String::toLower(Utils::FileSystem::getExtension(_path)) == ".svg";
+			return Utils::FileSystem::getLowerExtension(_path) == ".svg";
 		}
 
 		bool isImage(const std::string& _path)
 		{
-			return _imageExtensions.find(Utils::String::toLower(Utils::FileSystem::getExtension(_path))) != _imageExtensions.cend();
+			return _imageExtensions.find(Utils::FileSystem::getLowerExtension(_path)) != _imageExtensions.cend();
 		}
 
 		bool isVideo(const std::string& _path)
 		{
-			return _videoExtensions.find(Utils::String::toLower(Utils::FileSystem::getExtension(_path))) != _videoExtensions.cend();
+			return _videoExtensions.find(Utils::FileSystem::getLowerExtension(_path)) != _videoExtensions.cend();
 		}
 
 		bool isAudio(const std::string& _path)
 		{
-			return _audioExtensions.find(Utils::String::toLower(Utils::FileSystem::getExtension(_path))) != _audioExtensions.cend();
+			return _audioExtensions.find(Utils::FileSystem::getLowerExtension(_path)) != _audioExtensions.cend();
 		}
 
 #ifdef WIN32

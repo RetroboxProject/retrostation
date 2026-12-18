@@ -38,7 +38,6 @@ public:
 
 	bool isLoaded() const;
 	bool isTiled() const;
-	void prioritize() const;
 	void setRequired(bool value) const;
 	bool isScalable() const;
 

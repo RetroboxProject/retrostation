@@ -283,7 +283,7 @@ const std::string FileData::getThumbnailPath(bool fallbackWithImage)
 			{
 				thumbnail = getPath();
 
-				auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(thumbnail));
+				auto ext = Utils::FileSystem::getLowerExtension(thumbnail);
 				if (TextureData::PdfHandler == nullptr && ext == ".pdf" && ResourceManager::getInstance()->fileExists(":/pdf.jpg"))
 					return ":/pdf.jpg";
 			}
@@ -449,7 +449,7 @@ const std::string FileData::getImagePath()
 	// no image, try to use local image
 	if (image.empty())
 	{
-		auto romExt = Utils::String::toLower(Utils::FileSystem::getExtension(getPath()));
+		auto romExt = Utils::FileSystem::getLowerExtension(getPath());
 		// .p8 carts can be PNG carts with a .p8 name, or plain text carts that can't be shown as an image
 		if (romExt == ".png" || (getSystemName() == "pico8" && romExt == ".p8" && isPngFile(getPath())))
 			return getPath();
@@ -471,7 +471,7 @@ const std::string FileData::getImagePath()
 			{
 				image = getPath();
 
-				auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(image));
+				auto ext = Utils::FileSystem::getLowerExtension(image);
 				if (TextureData::PdfHandler == nullptr && ext == ".pdf" && ResourceManager::getInstance()->fileExists(":/pdf.jpg"))
 					return ":/pdf.jpg";
 
@@ -597,7 +597,7 @@ std::string FileData::getlaunchCommand(LaunchGameOptions& options, bool includeC
 	}	
 	/*else if (!isExtensionCompatible())
 	{
-		auto extension = Utils::String::toLower(Utils::FileSystem::getExtension(gameToUpdate->getPath()));
+		auto extension = Utils::FileSystem::getLowerExtension(gameToUpdate->getPath());
 
 		for (auto emul : system->getEmulators())
 		{
@@ -1055,7 +1055,7 @@ bool FileData::hasContentFiles()
 	if (mPath.empty())
 		return false;
 
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(mPath));
+	std::string ext = Utils::FileSystem::getLowerExtension(mPath);
 	if (ext == ".m3u" || ext == ".cue" || ext == ".ccd" || ext == ".gdi")
 		return getSourceFileData()->getSystemEnvData()->isValidExtension(ext) && getSourceFileData()->getSystemEnvData()->mSearchExtensions.size() > 1;
 
@@ -1120,7 +1120,7 @@ std::set<std::string> FileData::getContentFiles()
 	else if (hasContentFiles())
 	{
 		auto path = Utils::FileSystem::getParent(mPath);
-		auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(mPath));
+		auto ext = Utils::FileSystem::getLowerExtension(mPath);
 
 		if (ext == ".cue")
 		{
@@ -1772,7 +1772,7 @@ const std::string FileData::getCore(bool resolveDefault)
 		if (!emulator.empty() && emulator != system->getEmulator())
 			core = system->getDefaultCore(emulator);
 		else
-			pickCompatible(system, Utils::String::toLower(Utils::FileSystem::getExtension(getSourceFileData()->getPath())), emulator, core);
+			pickCompatible(system, Utils::FileSystem::getLowerExtension(getSourceFileData()->getPath()), emulator, core);
 	}
 
 	return core;
@@ -1807,7 +1807,7 @@ const std::string FileData::getEmulator(bool resolveDefault)
 		std::string core = system->getCore();
 		emulator = system->getEmulator();
 
-		pickCompatible(system, Utils::String::toLower(Utils::FileSystem::getExtension(getSourceFileData()->getPath())), emulator, core);
+		pickCompatible(system, Utils::FileSystem::getLowerExtension(getSourceFileData()->getPath()), emulator, core);
 	}
 
 	return emulator;
@@ -2073,7 +2073,7 @@ bool FileData::isFeatureSupported(EmulatorFeatures::Features feature)
 bool FileData::isExtensionCompatible()
 {
 	auto game = getSourceFileData();
-	auto extension = Utils::String::toLower(Utils::FileSystem::getExtension(game->getPath()));
+	auto extension = Utils::FileSystem::getLowerExtension(game->getPath());
 
 	auto system = game->getSystem();
 	auto emulName = game->getEmulator();

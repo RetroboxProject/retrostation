@@ -154,21 +154,6 @@ void AudioManager::registerSound(std::shared_ptr<Sound> & sound)
 	sSoundVector.push_back(sound);
 }
 
-void AudioManager::unregisterSound(std::shared_ptr<Sound> & sound)
-{
-	getInstance();
-	for (unsigned int i = 0; i < sSoundVector.size(); i++)
-	{
-		if (sSoundVector.at(i) == sound)
-		{
-			sSoundVector[i]->stop();
-			sSoundVector.erase(sSoundVector.cbegin() + i);
-			return;
-		}
-	}
-	LOG(LogWarning) << "AudioManager Error - tried to unregister a sound that wasn't registered!";
-}
-
 void AudioManager::play()
 {
 	getInstance();
@@ -619,7 +604,7 @@ void AudioManager::playSong(const std::string& song)
 		return;
 	}
 
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(song));
+	std::string ext = Utils::FileSystem::getLowerExtension(song);
 	// chiptunes mod song titles parsing
 	if (ext == ".mod" || ext == ".s3m" || ext == ".stm" || ext == ".669" || ext == ".mtm" || ext == ".far" || ext == ".xm" || ext == ".it" )
 	{

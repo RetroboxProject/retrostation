@@ -297,7 +297,7 @@ void ImageComponent::setImage(const std::string&  path, bool tile, const MaxSize
 	
 	if (allowMultiImagePlaylist && !canonicalPath.empty())
 	{
-		auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(canonicalPath));
+		auto ext = Utils::FileSystem::getLowerExtension(canonicalPath);
 		if (ext == ".gif" || ext == ".apng")
 		{
 			int totalFrames, frameTime;

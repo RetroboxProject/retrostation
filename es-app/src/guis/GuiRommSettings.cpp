@@ -55,7 +55,7 @@ static bool hasLibrarySnapshot(const RommConfig& config)
 		return false;
 
 	for (auto file : Utils::FileSystem::getDirContent(libraryDir, false, false))
-		if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) == ".xml")
+		if (Utils::FileSystem::getLowerExtension(file) == ".xml")
 			return true;
 
 	return false;
@@ -489,7 +489,7 @@ void GuiRommSettings::openSystems()
 	{
 		for (auto file : Utils::FileSystem::getDirContent(libraryDir, false, false))
 		{
-			if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) != ".xml")
+			if (Utils::FileSystem::getLowerExtension(file) != ".xml")
 				continue;
 
 			std::string system = Utils::FileSystem::getStem(file);

@@ -102,7 +102,6 @@ namespace Romm
 		// Every system defined in es_systems (loaded or not), for the platform mapping
 		static std::set<std::string> getDefinedSystems();
 
-		static size_t getInjectedCount();
 
 		// Rom folder of a system (normalized like SystemData), "" if unknown
 		static std::string getSystemPath(const std::string& systemName);

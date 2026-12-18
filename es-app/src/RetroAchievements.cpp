@@ -424,35 +424,6 @@ UserSummary RetroAchievements::getUserSummary(const std::string& userName, int g
 	return ret;
 }
 
-UserRankAndScore RetroAchievements::getUserRankAndScore(const std::string& userName)
-{
-	auto usrName = userName;
-	if (usrName.empty())
-		usrName = Utils::String::trim(SystemConf::getInstance()->get("global.retroachievements.username"));
-
-	UserRankAndScore ret;
-
-	auto options = getHttpOptions();
-
-	HttpReq request(getApiUrl("API_GetUserRankAndScore", "u=" + HttpReq::urlEncode(usrName)), &options);
-	if (request.wait())
-	{
-		rapidjson::Document doc;
-		doc.Parse(request.getContent().c_str());
-		if (doc.HasParseError())
-			throw std::domain_error("Error while parsing API GetUserRankAndScore response");
-
-		ret.Score = jsonInt(doc, "Score");
-		ret.SoftcoreScore = jsonInt(doc, "SoftcoreScore");
-		ret.Rank = jsonString(doc, "Rank");
-		ret.TotalRanked = jsonInt(doc, "TotalRanked");
-	}
-	else
-		throw std::domain_error("Error while accessing API GetUserRankAndScore :\n" + request.getErrorMsg());
-
-	return ret;
-}
-
 RetroAchievementInfo RetroAchievements::toRetroAchivementInfo(UserSummary& ret)
 {
 	RetroAchievementInfo info;
@@ -635,7 +606,7 @@ std::string RetroAchievements::getCheevosHash( SystemData* system, const std::st
 	if (consoleId == 0 || consolesWithmd5hashes.find(consoleId) != consolesWithmd5hashes.cend())
 		return ApiSystem::getInstance()->getMD5(fileName, fromZipContents);
 
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(fileName));
+	std::string ext = Utils::FileSystem::getLowerExtension(fileName);
 	if (ext != ".zip" && ext != ".7z")
 		return getCheevosHashFromFile(consoleId, fileName);
 

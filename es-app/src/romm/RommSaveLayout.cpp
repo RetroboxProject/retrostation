@@ -61,26 +61,6 @@ namespace Romm
 		return data.str();
 	}
 
-	bool writeBinaryFile(const std::string& path, const std::string& bytes)
-	{
-		std::string tmp = path + ".tmp";
-		{
-#if defined(_WIN32)
-			std::ofstream file(Utils::String::convertToWideString(tmp), std::ios::binary | std::ios::trunc);
-#else
-			std::ofstream file(tmp, std::ios::binary | std::ios::trunc);
-#endif
-			if (!file)
-				return false;
-
-			file.write(bytes.data(), (std::streamsize)bytes.size());
-			if (!file)
-				return false;
-		}
-
-		return Utils::FileSystem::renameFile(tmp, path, true) && Utils::FileSystem::exists(path);
-	}
-
 	static std::string md5OfFile(const std::string& path)
 	{
 		return Utils::String::toLower(Utils::FileSystem::getFileMd5(path));
@@ -440,7 +420,7 @@ namespace Romm
 
 		if (shape == "SINGLE" || shape.empty())
 		{
-			std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(serverFileName));
+			std::string ext = Utils::FileSystem::getLowerExtension(serverFileName);
 			if (layout.saveIsFolder || std::find(layout.saveExtensions.cbegin(), layout.saveExtensions.cend(), ext) == layout.saveExtensions.cend())
 				ext = layout.saveExtensions.empty() ? "" : layout.saveExtensions[0];
 
@@ -468,7 +448,7 @@ namespace Romm
 			std::string target = name;
 			if (!layout.saveIsFolder)
 			{
-				std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(name));
+				std::string ext = Utils::FileSystem::getLowerExtension(name);
 				if (std::find(layout.saveExtensions.cbegin(), layout.saveExtensions.cend(), ext) == layout.saveExtensions.cend())
 					continue;
 

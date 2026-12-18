@@ -148,7 +148,7 @@ void SystemView::loadExtras(SystemData* system)
 			auto elem = system->getTheme()->getElement("system", extra->getTag(), "video");
 			if (elem != nullptr && elem->has("path") && Utils::String::startsWith(elem->get<std::string>("path"), "{random"))
 				((VideoComponent*)extra)->setPlaylist(std::make_shared<SystemRandomPlaylist>(system, SystemRandomPlaylist::VIDEO));
-			else if (elem != nullptr && elem->has("path") && Utils::String::toLower(Utils::FileSystem::getExtension(elem->get<std::string>("path"))) == ".m3u")
+			else if (elem != nullptr && elem->has("path") && Utils::FileSystem::getLowerExtension(elem->get<std::string>("path")) == ".m3u")
 				((VideoComponent*)extra)->setPlaylist(std::make_shared<M3uPlaylist>(elem->get<std::string>("path")));
 
 			continue;

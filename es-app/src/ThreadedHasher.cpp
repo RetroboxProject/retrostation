@@ -215,7 +215,7 @@ void ThreadedHasher::start(Window* window, HasherType type, bool forceAllGames, 
 
 			if (cheevos)
 			{
-				std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(file->getPath()));
+				std::string ext = Utils::FileSystem::getLowerExtension(file->getPath());
 				
 				if (ext == ".pbp" || ext == ".cso") // Currently unsupported formats
 					cheevos = false;

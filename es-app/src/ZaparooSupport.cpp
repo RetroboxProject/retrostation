@@ -12,11 +12,6 @@ bool Zaparoo::mAvailable = false;
 
 static std::mutex mZaparooLock;
 
-void Zaparoo::invalidateCache()
-{
-	mChecked = false;
-}
-
 void Zaparoo::checkZaparooEnabledAsync(const std::function<void(bool enabled)>& func)
 {
 	std::thread([func]()

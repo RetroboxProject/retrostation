@@ -150,17 +150,6 @@ bool SaveStateConfigFile::isEnabled()
 	return Instance()->mSaveStateConfigMode;
 }
 
-bool SaveStateConfig::isDefaultConfig(SystemData* system)
-{
-	auto defaultEmulator = system->getDefaultEmulator();
-	auto defaultCore = system->getDefaultCore();
-
-	if (core.empty())
-		return emulator == defaultEmulator;
-
-	return emulator == defaultEmulator && core == defaultCore;
-}
-
 bool SaveStateConfig::isActiveConfig(FileData* game)
 {
 	auto defaultEmulator = game->getEmulator();

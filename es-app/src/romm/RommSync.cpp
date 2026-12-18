@@ -202,7 +202,7 @@ namespace Romm
 	// Extension of a server path (before any query string), or defaultExt when it has none that looks valid
 	static std::string mediaExtension(const std::string& url, const std::string& defaultExt)
 	{
-		std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(url.substr(0, url.find('?'))));
+		std::string ext = Utils::FileSystem::getLowerExtension(url.substr(0, url.find('?')));
 		if (ext.size() < 2 || ext.size() > 5)
 			return defaultExt;
 
@@ -291,7 +291,7 @@ namespace Romm
 
 	static std::string lowerExtension(const std::string& name)
 	{
-		return Utils::String::toLower(Utils::FileSystem::getExtension(name));
+		return Utils::FileSystem::getLowerExtension(name);
 	}
 
 	// "(Disc 2)", "(CD 2)", "(Disk 1 of 2)", "(Disc 2A)", "(Disc B)" -> 2, 2, 1, 2, 2; -1 when none
@@ -791,7 +791,7 @@ namespace Romm
 
 		// Documents (ES shows PDF manuals, PDF/image maps). Uploaded ones are files of the rom (categories
 		// manual / walkthrough), downloaded by id through the content endpoint.
-		auto isPdf = [](const std::string& name) { return Utils::String::toLower(Utils::FileSystem::getExtension(name.substr(0, name.find('?')))) == ".pdf"; };
+		auto isPdf = [](const std::string& name) { return Utils::FileSystem::getLowerExtension(name.substr(0, name.find('?'))) == ".pdf"; };
 		auto documentUrl = [&r](const rapidjson::Value& file)
 		{
 			return "/api/roms/" + std::to_string(r.romId) + "/content/" + HttpReq::urlEncode(Json::str(file, "file_name")) +
@@ -1303,7 +1303,7 @@ namespace Romm
 		{
 			for (auto file : Utils::FileSystem::getDirContent(libraryDir, false, false))
 			{
-				if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) != ".xml")
+				if (Utils::FileSystem::getLowerExtension(file) != ".xml")
 					continue;
 
 				std::vector<CatalogRecord> records;
@@ -1667,7 +1667,7 @@ namespace Romm
 
 		for (auto file : Utils::FileSystem::getDirContent(libraryDir, false, false))
 		{
-			if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) != ".xml")
+			if (Utils::FileSystem::getLowerExtension(file) != ".xml")
 				continue;
 
 			if (bySystem.find(Utils::FileSystem::getStem(file)) == bySystem.cend())

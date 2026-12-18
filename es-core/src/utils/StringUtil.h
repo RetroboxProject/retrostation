@@ -54,7 +54,6 @@ namespace Utils
 		std::string padLeft(const std::string& data, const size_t& totalWidth, const char& padding);
 
 		int			occurs(const std::string& str, char target);
-		bool		isPrintableChar(char c);
 
 		// for Korean text input
 		const std::vector<const char*> KOREAN_CHOSUNG_LIST = { "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ" };

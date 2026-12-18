@@ -167,7 +167,6 @@ namespace Renderer
 	};
 
 
-	std::vector<std::string> getRendererNames();
 
  	bool        init            ();
  	void        deinit          ();
@@ -179,7 +178,6 @@ namespace Renderer
 	void        drawRect        (const float _x, const float _y, const float _w, const float _h, const unsigned int _color, const unsigned int _colorEnd, bool horizontalGradient = false, const Blend::Factor _srcBlendFactor = Blend::SRC_ALPHA, const Blend::Factor _dstBlendFactor = Blend::ONE_MINUS_SRC_ALPHA);
 
 	SDL_Window* getSDLWindow    ();
-	int         getWindowWidth  ();
 	int         getWindowHeight ();
 	int         getScreenWidth  ();
 	int         getScreenHeight ();
@@ -219,12 +217,10 @@ namespace Renderer
 	void         setProjection     (const Transform4x4f& _projection);
 	void         setMatrix         (const Transform4x4f& _matrix);
 	void         setViewport       (const Rect& _viewport);
-	Rect&        getViewport	   ();
 	void         setScissor        (const Rect& _scissor);
 	void         setSwapInterval   ();
 	void         swapBuffers       ();
 
-	void		 blurBehind		   (const float _x, const float _y, const float _w, const float _h, const float blurSize = 4.0f);
 	void		 postProcessShader (const std::string& path, const float _x, const float _y, const float _w, const float _h, const std::map<std::string, std::string>& parameters, unsigned int* data = nullptr);
 
 	size_t		 getTotalMemUsage  ();
@@ -235,7 +231,6 @@ namespace Renderer
 	std::string  getDriverName();
 	std::vector<std::pair<std::string, std::string>> getDriverInformation();
 
-	bool         isClippingEnabled  ();
 	bool         isVisibleOnScreen  (float x, float y, float w, float h);
 	inline bool  isVisibleOnScreen  (const Rect& rect) { return isVisibleOnScreen(rect.x, rect.y, rect.w, rect.h); }
 	bool         isSmallScreen      ();

@@ -274,10 +274,7 @@ public:
 	static std::vector<std::pair<std::string, Scraper*>> scrapers;
 	
 	static Scraper* getScraper(const std::string name);
-	static std::string getScraperName(Scraper* scraper);
 	
-	static int getScraperIndex(const std::string& name);
-	static std::string getScraperNameFromIndex(int index);
 
 	static std::vector<std::string> getScraperList();
 

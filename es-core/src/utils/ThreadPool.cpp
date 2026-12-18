@@ -161,17 +161,6 @@ namespace Utils
 		_mutex.unlock();
 	}
 
-	void ThreadPool::waitAll(std::initializer_list<WorkItemPtr> items)
-	{
-		if (!mRunning)
-			start();
-
-		for (const auto& item : items)
-			item->wait();
-
-		cleanupDoneItems();
-	}
-
 	void ThreadPool::waitAllExcept(WorkItemPtr excluded)
 	{
 		waitAllExcept({ excluded });

@@ -113,7 +113,7 @@ namespace
 	void download(const FlowPtr& flow, AssetKind kind, const SteamGridDB::Asset& asset)
 	{
 		const std::string base = targetOf(flow->game, kind);
-		std::string extension = Utils::String::toLower(Utils::FileSystem::getExtension(asset.url));
+		std::string extension = Utils::FileSystem::getLowerExtension(asset.url);
 		if (extension.size() < 2 || extension.size() > 5)
 			extension = ".png";
 
@@ -457,7 +457,7 @@ namespace
 		Utils::FileSystem::createDirectory(dir);
 
 		const std::string old = TileArtScrape::picturePath(app, kind);
-		std::string extension = Utils::String::toLower(Utils::FileSystem::getExtension(source));
+		std::string extension = Utils::FileSystem::getLowerExtension(source);
 		if (extension.size() < 2 || extension.size() > 5)
 			extension = ".png";
 

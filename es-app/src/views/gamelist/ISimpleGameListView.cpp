@@ -164,18 +164,6 @@ void ISimpleGameListView::toggleFavoritesFilter()
 	ViewController::get()->reloadGameListView(system);
 }
 
-FolderData* ISimpleGameListView::getCurrentFolder()
-{
-	if (mCursorStack.size())
-	{
-		auto top = mCursorStack.top();
-		if (top->getType() == FOLDER)
-			return (FolderData*)top;
-	}
-
-	return nullptr;
-}
-
 void ISimpleGameListView::update(const int deltaTime)
 {
 	GuiComponent::update(deltaTime);
@@ -743,24 +731,6 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 	return prompts;
 }
 
-void ISimpleGameListView::renderBackdrop(const Transform4x4f& parentTrans)
-{
-	Renderer::setMatrix(parentTrans);
-	mBackground.render(parentTrans);
-
-	std::vector<GuiComponent*> extras;
-	for (auto extra : mThemeExtras)
-		// the background: what covers the screen and is under the content (the extras that themes
-		// put over the 10 that is their default are boxes, panels and texts of the list)
-		if (extra->getZIndex() < 10 && extra->getSize().x() >= mSize.x() * 0.9f && extra->getSize().y() >= mSize.y() * 0.9f)
-			extras.push_back(extra);
-
-	std::stable_sort(extras.begin(), extras.end(), [](GuiComponent* a, GuiComponent* b) { return a->getZIndex() < b->getZIndex(); });
-
-	for (auto extra : extras)
-		extra->render(parentTrans);
-}
-
 void ISimpleGameListView::updateThemeExtrasBindings()
 {
 	FileData* file = getCursor();
@@ -854,7 +824,7 @@ bool ISimpleGameListView::onAction(const std::string& action)
 		{
 			auto path = game->getMetadata(MetaDataId::Map);
 			if (!path.empty())
-				GuiImageViewer::showImage(mWindow, path, Utils::String::toLower(Utils::FileSystem::getExtension(path)) != ".pdf");
+				GuiImageViewer::showImage(mWindow, path, Utils::FileSystem::getLowerExtension(path) != ".pdf");
 		}
 		return true;
 	}

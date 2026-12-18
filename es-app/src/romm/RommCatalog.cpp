@@ -287,7 +287,7 @@ namespace Romm
 
 		for (auto file : Utils::FileSystem::getDirContent(libraryDir, false, false))
 		{
-			if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) != ".xml")
+			if (Utils::FileSystem::getLowerExtension(file) != ".xml")
 				continue;
 
 			std::string system = Utils::FileSystem::getStem(file);
@@ -389,12 +389,6 @@ namespace Romm
 
 		auto it = sSystemExtensions.find(systemName);
 		return it == sSystemExtensions.cend() ? std::set<std::string>() : it->second;
-	}
-
-	size_t RommCatalog::getInjectedCount()
-	{
-		std::unique_lock<std::mutex> lock(sMutex);
-		return sRemoteGames.size();
 	}
 
 	bool RommCatalog::getRemoteGame(const std::string& path, RemoteGame& game)

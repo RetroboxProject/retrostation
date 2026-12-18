@@ -77,7 +77,7 @@ void SaveStateRepository::refresh()
 			if (file.hidden || file.directory)
 				continue;
 
-			std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(file.path));
+			std::string ext = Utils::FileSystem::getLowerExtension(file.path);
 
 			std::string rom;
 			int slot = -1;

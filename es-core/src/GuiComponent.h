@@ -93,7 +93,6 @@ public:
 	Vector2f		getScaleOrigin() const;
 	void			setScaleOrigin(const Vector2f& scaleOrigin);
 
-	Vector2f		getScreenOffset() const;
 	void			setScreenOffset(const Vector2f& screenOffset);
 
 	float			getZIndex() const;
@@ -134,7 +133,6 @@ public:
 
 	void			addChild(GuiComponent* cmp);
 	void			removeChild(GuiComponent* cmp);
-	void			clearChildren();
 	void			sortChildren();
 	unsigned int	getChildCount() const;
 	GuiComponent*	getChild(unsigned int i) const;
@@ -161,8 +159,6 @@ public:
 
 	// hard-coded animations
 	bool			isAnimationPlaying(unsigned char slot) const;
-	bool			isAnimationReversed(unsigned char slot) const;
-	int				getAnimationTime(unsigned char slot) const;
 	void			setAnimation(Animation* animation, int delay = 0, std::function<void()> finishedCallback = nullptr, bool reverse = false, unsigned char slot = 0);
 	bool			stopAnimation(unsigned char slot);
 	bool			cancelAnimation(unsigned char slot); // Like stopAnimation, but doesn't call finishedCallback - only removes the animation, leaving things in their current state.  Returns true if successful (an animation was in this slot).
@@ -178,7 +174,6 @@ public:
 	virtual void	deselectStoryboard(bool restoreinitialProperties = true);
 	virtual void	startStoryboard();
 	void			pauseStoryboard();
-	void			stopStoryboard();
 	void			enableStoryboardProperty(const std::string& name, bool enable);
 	bool			currentStoryBoardHasProperty(const std::string& propertyName);
 	virtual bool	storyBoardExists(const std::string& name = "", const std::string& propertyName = "");

@@ -144,7 +144,7 @@ namespace Romm
 
 			done += part.size;
 
-			if (remote.kind == "m3u" && Utils::String::toLower(Utils::FileSystem::getExtension(part.path)) == ".m3u" && ownPlaylist.empty())
+			if (remote.kind == "m3u" && Utils::FileSystem::getLowerExtension(part.path) == ".m3u" && ownPlaylist.empty())
 				ownPlaylist = part.path;
 		}
 

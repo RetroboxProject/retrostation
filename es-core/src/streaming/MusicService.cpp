@@ -246,7 +246,7 @@ void MusicService::updateStatus()
 		Utils::FileSystem::createDirectory(dir);
 
 		// Radio station logos share names (favicon.ico) : name the file after the whole url, keep the image type
-		std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(status.coverUrl.substr(0, status.coverUrl.find('?'))));
+		std::string ext = Utils::FileSystem::getLowerExtension(status.coverUrl.substr(0, status.coverUrl.find('?')));
 		if (ext != ".png" && ext != ".jpg" && ext != ".jpeg" && ext != ".gif" && ext != ".svg" && ext != ".ico")
 			ext = ".jpg";
 
@@ -308,12 +308,6 @@ bool MusicService::waitForTrackChange(const std::string& trackId, int timeoutMs)
 {
 	std::unique_lock<std::mutex> lock(mMutex);
 	return mStatusChanged.wait_for(lock, std::chrono::milliseconds(timeoutMs), [this, &trackId] { return !mRunning || mStatus.trackId != trackId; });
-}
-
-std::string MusicService::getCoverPath()
-{
-	std::unique_lock<std::mutex> lock(mMutex);
-	return mCoverPath;
 }
 
 std::string MusicService::getTrackTitle()

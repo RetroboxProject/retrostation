@@ -32,7 +32,6 @@ public:
 	bool isUIModeFull();
 	bool isUIModeKid();
 	bool isUIModeKiosk();
-	bool isUIModeBasic();
 
 
 	inline std::vector<std::string> getUIModes() { return mUIModes; };

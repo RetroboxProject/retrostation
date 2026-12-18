@@ -374,16 +374,6 @@ void MenuComponent::setSubTitle(const std::string& text)
 	updateSize();
 }
 
-float MenuComponent::getTitleHeight() const
-{
-	return TITLE_HEIGHT;
-}
-
-float MenuComponent::getHeaderGridHeight() const
-{
-	return mHeaderGrid->getRowHeight(0);
-}
-
 float MenuComponent::getButtonGridHeight() const
 {
 	auto menuTheme = ThemeData::getMenuTheme();

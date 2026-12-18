@@ -38,7 +38,6 @@ public:
 	// virtual std::vector<FileData*> getFileDataEntries() = 0;
 
 	void	moveToFolder(FolderData* folder);
-	FolderData*		getCurrentFolder();
 
 	virtual void repopulate() override;
 
@@ -61,8 +60,6 @@ public:
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 	virtual bool onAction(const std::string& action) override;
 
-	// What is behind the list, drawn on its own: the background and the extras under the list
-	void renderBackdrop(const Transform4x4f& parentTrans);
 
 	const std::vector<GuiComponent*>& getThemeExtras() const { return mThemeExtras; }
 

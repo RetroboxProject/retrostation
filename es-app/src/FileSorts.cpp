@@ -29,15 +29,6 @@ namespace FileSorts
 		return getInstance()->mSortTypes;
 	}
 
-	SortType getSortType(int sortId)
-	{
-		for (auto sort : getSortTypes())
-			if (sort.id == sortId)
-				return sort;
-
-		return getSortTypes().at(0);
-	}
-
 	Singleton::Singleton()
 	{
 		mSortTypes.push_back(SortType(FILENAME_ASCENDING, &compareName, true, _("FILENAME, ASCENDING"), _U("\uF15d ")));

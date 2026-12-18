@@ -274,7 +274,7 @@ void ScreenScraperScraper::generateRequests(const ScraperSearchParams& params,
 		}
 		else
 		{
-			if (params.game->hasContentFiles() && Utils::String::toLower(Utils::FileSystem::getExtension(fileNameToHash)) == ".m3u")
+			if (params.game->hasContentFiles() && Utils::FileSystem::getLowerExtension(fileNameToHash) == ".m3u")
 			{
 				auto content = params.game->getContentFiles();
 				if (content.size())

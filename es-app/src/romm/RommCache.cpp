@@ -76,7 +76,7 @@ namespace Romm
 
 		// Leftover temporary files (interrupted downloads or writes)
 		for (auto file : Utils::FileSystem::getDirContent(current, true, false))
-			if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) == ".tmp" && !Utils::FileSystem::isDirectory(file))
+			if (Utils::FileSystem::getLowerExtension(file) == ".tmp" && !Utils::FileSystem::isDirectory(file))
 				removeCounted(file, result);
 
 		// Media still useful: selected type, game in the library, visible system, not on the device
@@ -87,7 +87,7 @@ namespace Romm
 		{
 			for (auto file : Utils::FileSystem::getDirContent(libraryDir, false, false))
 			{
-				if (Utils::String::toLower(Utils::FileSystem::getExtension(file)) != ".xml")
+				if (Utils::FileSystem::getLowerExtension(file) != ".xml")
 					continue;
 
 				std::vector<CatalogRecord> records;

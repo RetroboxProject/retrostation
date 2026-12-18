@@ -170,7 +170,7 @@ namespace Scripting
             for (auto script : scripts)
             {
 #if WIN32
-                auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(script));
+                auto ext = Utils::FileSystem::getLowerExtension(script);
                 if (_supportedExtensions.find(ext) == _supportedExtensions.cend())
                     continue;
 #endif
@@ -198,7 +198,7 @@ namespace Scripting
                 if (script.directory)
                     continue;
 
-                auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(script.path));
+                auto ext = Utils::FileSystem::getLowerExtension(script.path);
                 if (_supportedExtensions.find(ext) == _supportedExtensions.cend())
                     continue;
 

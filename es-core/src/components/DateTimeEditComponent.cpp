@@ -243,11 +243,6 @@ std::string DateTimeEditComponent::getValue() const
 	return mTime;
 }
 
-DateTimeEditComponent::DisplayMode DateTimeEditComponent::getCurrentDisplayMode() const
-{
-	return mDisplayMode;
-}
-
 std::string DateTimeEditComponent::getDisplayString() const
 {
 	if (mDisplayMode == DISP_RELATIVE_TO_NOW)

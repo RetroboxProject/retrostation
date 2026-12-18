@@ -215,12 +215,6 @@ bool TextureResource::isScalable() const
 	return data ? data->isScalable() : false;
 }
 
-void TextureResource::prioritize() const
-{
-	if (mTextureData == nullptr)
-		sTextureDataManager.get(this, TextureLoadMode::MOVETOTOPONLY);
-}
-
 void TextureResource::setRequired(bool value) const
 {
 	if (mTextureData != nullptr)

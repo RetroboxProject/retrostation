@@ -17,7 +17,6 @@ public:
 
 	void setValue(float val);
 	float getValue();
-	void setAutoMode(bool isAuto);
 	std::string getSuffix() {return mSuffix; }
 
 	bool input(InputConfig* config, Input input) override;

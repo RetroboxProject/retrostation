@@ -1013,7 +1013,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 
 	if (game->getSourceFileData()->getSystem()->hasPlatformId(PlatformIds::IMAGEVIEWER))
 	{
-		auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(game->getPath()));
+		auto ext = Utils::FileSystem::getLowerExtension(game->getPath());
 
 		if (Utils::FileSystem::isVideo(game->getPath()))
 			GuiVideoViewer::playVideo(mWindow, game->getPath());

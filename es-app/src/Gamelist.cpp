@@ -67,7 +67,7 @@ FileData* findOrCreateFile(SystemData* system, const std::string& path, FileType
 			}
 
 			// Skip if the extension in the gamelist is unknown
-			if (!system->getSystemEnvData()->isValidExtension(Utils::String::toLower(Utils::FileSystem::getExtension(path))))
+			if (!system->getSystemEnvData()->isValidExtension(Utils::FileSystem::getLowerExtension(path)))
 			{
 				LOG(LogWarning) << "gameList: file extension is not known by systemlist";
 				return NULL;
@@ -113,7 +113,7 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 {	
 	std::vector<FileData*> ret;
 
-	if (fromFile && (Utils::String::toLower(Utils::FileSystem::getExtension(xmlpath)) != ".xml" || !Utils::FileSystem::isRegularFile(xmlpath)))
+	if (fromFile && (Utils::FileSystem::getLowerExtension(xmlpath) != ".xml" || !Utils::FileSystem::isRegularFile(xmlpath)))
 		return ret;
 
 	LOG(LogInfo) << "Parsing XML file \"" << xmlpath << "\"...";
@@ -196,7 +196,7 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 					std::string relative = Utils::FileSystem::removeCommonPath(path, relativeTo, contains);
 					beyondIndexDepth = contains && (int)Utils::FileSystem::getPathList(relative).size() - 1 > maxDepth;
 				}
-				if ((!fromFile || beyondIndexDepth) && system->getSystemEnvData()->isValidExtension(Utils::String::toLower(Utils::FileSystem::getExtension(path))) && Utils::FileSystem::exists(path))
+				if ((!fromFile || beyondIndexDepth) && system->getSystemEnvData()->isValidExtension(Utils::FileSystem::getLowerExtension(path)) && Utils::FileSystem::exists(path))
 					file = findOrCreateFile(system, path, type, fileMap);
 				else
 				{
@@ -828,7 +828,7 @@ void cleanupGamelist(SystemData* system)
 			if (Utils::FileSystem::getFileName(Utils::FileSystem::getParent(Utils::FileSystem::getParent(dirFile))) != "media")
 				continue;
 
-		std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(dirFile));
+		std::string ext = Utils::FileSystem::getLowerExtension(dirFile);
 		if (ext == ".txt" || ext == ".xml" || ext == ".old")
 			continue;
 		

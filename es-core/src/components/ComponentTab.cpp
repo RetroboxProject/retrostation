@@ -259,16 +259,6 @@ float ComponentTab::getTabWidth(const ComponentTabItem& row) const
 	return width;
 }
 
-float ComponentTab::getTotalTabWidth() const
-{
-	float width = 0;
-
-	for(auto it = mEntries.cbegin(); it != mEntries.cend(); it++)
-		width += getTabWidth(it->data);
-
-	return width;
-}
-
 void ComponentTab::updateElementPosition(const ComponentTabItem& row)
 {
 	float xOffset = 0;

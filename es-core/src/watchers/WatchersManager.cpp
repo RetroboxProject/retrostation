@@ -73,22 +73,6 @@ void WatchersManager::RegisterComponent(IWatcher* instance)
 	mWatchers.push_back(info);
 }
 
-void WatchersManager::UnregisterComponent(IWatcher* instance)
-{
-	std::unique_lock<std::mutex> lock(mWatchersLock);
-
-	for (auto it = mWatchers.cbegin(); it != mWatchers.cend(); it++)
-	{
-		WatcherInfo* info = *it;
-		if (info->component == instance)
-		{
-			mWatchers.erase(it);
-			delete info;
-			return;
-		}
-	}
-}
-
 void WatchersManager::ResetComponent(IWatcher* instance)
 {
 	std::unique_lock<std::mutex> lock(mWatchersLock);

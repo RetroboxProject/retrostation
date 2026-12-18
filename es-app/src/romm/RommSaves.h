@@ -82,8 +82,6 @@ namespace Romm
 		// The save a hardcore session would continue was made in softcore (device empty: this one)
 		static bool softcoreSaveForHardcore(const SaveJob& job, std::string& device);
 
-		// A conflict stored after the game
-		static bool pendingConflict(const std::string& path, SaveConflict& conflict);
 
 		// UI thread
 		static void recoverAsync(Window* window);    // games played and not pushed yet
@@ -93,8 +91,6 @@ namespace Romm
 		static bool consumeChecked(const std::string& path);
 		static bool isChecked(const std::string& path); // not consumed
 
-		// Tests
-		static void setLedgerPath(const std::string& path);
 		static std::string ledgerPath();
 	};
 }

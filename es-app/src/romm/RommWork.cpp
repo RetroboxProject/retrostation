@@ -67,11 +67,6 @@ namespace Romm
 		sGameRunning = running;
 	}
 
-	bool isGameRunning()
-	{
-		return sGameRunning;
-	}
-
 	void setBackgroundPaused(bool paused) { sPaused = paused; }
 	bool isBackgroundPaused() { return sPaused; }
 	void setBackgroundAborted(bool aborted) { sAborted = aborted; }

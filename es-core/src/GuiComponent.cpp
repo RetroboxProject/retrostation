@@ -260,11 +260,6 @@ void GuiComponent::setScaleOrigin(const Vector2f& scaleOrigin)
 	onScaleOriginChanged();
 }
 
-Vector2f GuiComponent::getScreenOffset() const
-{
-	return mScreenOffset;
-}
-
 void GuiComponent::setScreenOffset(const Vector2f& screenOffset)
 {
 	if (screenOffset == mScreenOffset)
@@ -347,11 +342,6 @@ void GuiComponent::removeChild(GuiComponent* cmp)
 			return;
 		}
 	}
-}
-
-void GuiComponent::clearChildren()
-{
-	mChildren.clear();
 }
 
 void GuiComponent::sortChildren()
@@ -588,24 +578,6 @@ bool GuiComponent::isAnimationPlaying(unsigned char slot) const
 	return mAnimationMap.find(slot) != mAnimationMap.cend();
 }
 
-bool GuiComponent::isAnimationReversed(unsigned char slot) const
-{
-	auto anim = mAnimationMap.find(slot);
-	if (anim != mAnimationMap.cend() && anim->second != nullptr)
-		return anim->second->isReversed();
-
-	return false;
-}
-
-int GuiComponent::getAnimationTime(unsigned char slot) const
-{
-	auto anim = mAnimationMap.find(slot);
-	if (anim != mAnimationMap.cend() && anim->second != nullptr)
-		return anim->second->getTime();
-
-	return 0;
-}
-
 bool GuiComponent::hasStoryBoard(const std::string& name, bool compareEmptyName) 
 { 
 	if (!name.empty() || compareEmptyName)
@@ -682,12 +654,6 @@ bool GuiComponent::applyStoryboard(const ThemeData::ThemeElement* elem, const st
 
 	mStoryBoards = elem->mStoryBoards;
 	return selectStoryboard(name);
-}
-
-void GuiComponent::stopStoryboard()
-{
-	if (mStoryboardAnimator)
-		mStoryboardAnimator->stop();
 }
 
 void GuiComponent::startStoryboard()

@@ -49,7 +49,6 @@ public:
 	bool moveCursor(int amt);
 	inline int getCursorId() const { return mCursor; }
 	
-	float getTotalTabWidth() const;
 	inline float getTabWidth(int row) const { return getTabWidth(mEntries.at(row).data); }
 
 	inline void setCursorChangedCallback(const std::function<void(CursorState state)>& callback) { mCursorChangedCallback = callback; };

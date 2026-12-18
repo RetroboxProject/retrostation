@@ -1014,7 +1014,7 @@ void CollectionSystemManager::populateAutoCollection(CollectionSystemData* sysDa
 
 			if (hiddenExts.size() > 0 && game->getType() == GAME)
 			{
-				std::string extlow = Utils::String::toLower(Utils::FileSystem::getExtension(game->getFileName()));
+				std::string extlow = Utils::FileSystem::getLowerExtension(game->getFileName());
 				if (std::find(hiddenExts.cbegin(), hiddenExts.cend(), extlow) != hiddenExts.cend())
 					continue;
 			}
@@ -1529,15 +1529,6 @@ bool CollectionSystemManager::isCustomCollection(const std::string& collectionNa
 		return false;
 
 	return data->second.decl.isCustom;
-}
-
-bool CollectionSystemManager::isDynamicCollection(const std::string& collectionName)
-{
-	auto data = mCustomCollectionSystemsData.find(collectionName);
-	if (data == mCustomCollectionSystemsData.cend())
-		return false;
-
-	return data->second.decl.isCustom && data->second.filteredIndex != nullptr;
 }
 
 void CollectionSystemManager::repopulateGameListView(const std::string& collectionName)

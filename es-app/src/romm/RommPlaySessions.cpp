@@ -234,12 +234,6 @@ namespace Romm
 		sCancel = false; // a later send (e.g. after a reload) must not be cancelled
 	}
 
-	size_t RommPlaySessions::pendingCount()
-	{
-		std::unique_lock<std::mutex> lock(sQueueMutex);
-		return readQueue().size();
-	}
-
 	bool RommPlaySessions::missingPermission()
 	{
 		return sMissingPermission;

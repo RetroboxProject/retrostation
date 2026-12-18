@@ -139,7 +139,7 @@ static std::map<std::string, std::string> mimeTypes =
 
 std::string HttpServerThread::getMimeType(const std::string &path)
 {
-	auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(path));
+	auto ext = Utils::FileSystem::getLowerExtension(path);
 	if (ext[0] == '.')
 		ext = ext.substr(1);
 
@@ -408,7 +408,7 @@ void HttpServerThread::run()
 
 		std::ifstream file(cover, std::ios::binary);
 		std::string data((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-		res.set_content(data, Utils::String::toLower(Utils::FileSystem::getExtension(cover)) == ".png" ? "image/png" : "image/jpeg");
+		res.set_content(data, Utils::FileSystem::getLowerExtension(cover) == ".png" ? "image/png" : "image/jpeg");
 	});
 
 	mHttpServer->Post(R"(/music/(toggle|next|previous))", [onAudio, ok](const httplib::Request& req, httplib::Response& res)

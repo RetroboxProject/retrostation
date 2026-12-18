@@ -53,7 +53,6 @@ public:
 		return pOther->directory == directory && pOther->emulator == emulator && pOther->core == core;
 	}
 
-	bool isDefaultConfig(SystemData* system);
 	bool isActiveConfig(FileData* system);
 
 private:	

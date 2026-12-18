@@ -1268,7 +1268,7 @@ void Font::OnThemeChanged()
 			if (file.directory || file.hidden)
 				continue;
 
-			if (Utils::String::toLower(Utils::FileSystem::getExtension(file.path)) != ".png")
+			if (Utils::FileSystem::getLowerExtension(file.path) != ".png")
 				continue;
 
 			auto stem = Utils::FileSystem::getStem(file.path);

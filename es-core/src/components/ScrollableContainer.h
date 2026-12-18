@@ -9,8 +9,6 @@ class ScrollableContainer : public GuiComponent
 public:
 	ScrollableContainer(Window* window);
 
-	Vector2f getScrollPos() const;
-	void setScrollPos(const Vector2f& pos);
 	void setAutoScroll(bool autoScroll);
 	void reset();
 

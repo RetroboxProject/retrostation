@@ -93,7 +93,6 @@ public:
 	std::string getAccount();
 	std::string getTrackTitle();
 	Status getStatus();
-	std::string getCoverPath();
 
 	// Waits for the worker to see another track than this one, e.g. after next()
 	bool waitForTrackChange(const std::string& trackId, int timeoutMs = 1500);

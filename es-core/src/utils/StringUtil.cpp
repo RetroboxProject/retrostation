@@ -1013,15 +1013,6 @@ namespace Utils
 			return count;
 		}
 
-		bool isPrintableChar(char c)
-		{			
-#if defined(_WIN32)
-			return isprint(c);
-#else
-			return std::isprint(c);
-#endif
-		}
-
 		bool isKorean(const unsigned int uni)
 		{
 			return (uni >= 0x3131 && uni <= 0x3163) ||  // Unicode range for Hangul consonants and vowels (ㄱ to ㅣ)

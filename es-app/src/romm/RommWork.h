@@ -24,7 +24,6 @@ namespace Romm
 
 	// FileData::launchGame sets it while a game runs; background work waits meanwhile
 	void setGameRunning(bool running);
-	bool isGameRunning();
 
 	// PAUSE SYNC: background work waits at its next step until resumed
 	void setBackgroundPaused(bool paused);

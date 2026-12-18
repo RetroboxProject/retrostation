@@ -59,22 +59,6 @@ int calculatePrecision(float step)
 	return stepStr.length() - decimalPointPos - 1;
 }
 
-void SliderComponent::setAutoMode(bool isAuto)
-{
-	mIsAutoMode = isAuto;
-	if (isAuto)
-	{
-		if (mValue < mMin)
-			mValue = mMin - mSingleIncrement;  // Set to AUTO mode value
-	}
-	else
-	{
-		if (mValue == mMin - mSingleIncrement)
-			mValue = mMin;  // Exit AUTO mode
-	}
-	onValueChanged();
-}
-
 void SliderComponent::setAuto(bool autoMode)
 {
 	if (autoMode)

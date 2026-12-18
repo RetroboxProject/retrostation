@@ -207,7 +207,7 @@ void AppsView::reload(const std::string& keepPath)
 		// by the system, and the .webapp files of any of them are web apps
 		if (game->getSystemName() == "linuxapps")
 			item.category = Category::Linux;
-		else if (game->getSystemName() == "webapps" || Utils::String::toLower(Utils::FileSystem::getExtension(game->getPath())) == ".webapp")
+		else if (game->getSystemName() == "webapps" || Utils::FileSystem::getLowerExtension(game->getPath()) == ".webapp")
 			item.category = Category::Web;
 		else
 			item.category = Category::Apps;

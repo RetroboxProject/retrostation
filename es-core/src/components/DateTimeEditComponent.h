@@ -45,7 +45,6 @@ private:
 	std::shared_ptr<Font> getFont() const;
 
 	std::string getDisplayString() const;
-	DisplayMode getCurrentDisplayMode() const;
 	
 	void updateTextCache();
 

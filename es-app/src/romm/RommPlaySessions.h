@@ -26,7 +26,6 @@ namespace Romm
 		// ES shutdown: waits for a send in progress
 		static void stop();
 
-		static size_t pendingCount();
 		static bool missingPermission(); // the token cannot write play sessions: pair again
 
 		static std::string getQueuePath();

@@ -63,7 +63,6 @@ namespace FileSorts
 	};
 
 	void reset();
-	SortType getSortType(int sortId);
 	const std::vector<SortType>& getSortTypes();
 
 	bool compareName(const FileData* file1, const FileData* file2);

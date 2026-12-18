@@ -217,7 +217,6 @@ public:
 	static bool						hasWebApi();
 	static UserSummary				getUserSummary(const std::string& userName = "", int gameCount = 100);
 	static GameInfoAndUserProgress	getGameInfoAndUserProgress(int gameId, const std::string& userName = "");
-	static UserRankAndScore         getUserRankAndScore(const std::string& userName);
 
 	static RetroAchievementInfo		toRetroAchivementInfo(UserSummary& ret);
 

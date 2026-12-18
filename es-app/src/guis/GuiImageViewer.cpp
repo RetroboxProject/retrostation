@@ -450,7 +450,7 @@ void GuiImageViewer::loadCbz(const std::string& imagePath)
 		{
 			for (auto file : zipFile.namelist())
 			{
-				auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(file));
+				auto ext = Utils::FileSystem::getLowerExtension(file);
 				if (ext != ".jpg")
 					continue;
 
@@ -563,7 +563,7 @@ bool GuiImageViewer::input(InputConfig* config, Input input)
 		{			
 			if (!mPdf.empty())
 			{
-				if (Utils::String::toLower(Utils::FileSystem::getExtension(mPdf)) != ".pdf")
+				if (Utils::FileSystem::getLowerExtension(mPdf) != ".pdf")
 				{
 					path = mGrid.getImage(path);
 					mWindow->pushGui(new ZoomableImageComponent(mWindow, path));
@@ -656,13 +656,13 @@ void GuiImageViewer::showImage(Window* window, const std::string imagePath, bool
 	if (!Utils::FileSystem::exists(imagePath))
 		return;
 
-	if (Utils::String::toLower(Utils::FileSystem::getExtension(imagePath)) == ".cbz")
+	if (Utils::FileSystem::getLowerExtension(imagePath) == ".cbz")
 	{
 		showCbz(window, imagePath);
 		return;
 	}
 
-	if (Utils::String::toLower(Utils::FileSystem::getExtension(imagePath)) == ".pdf") 
+	if (Utils::FileSystem::getLowerExtension(imagePath) == ".pdf") 
 	{
 		showPdf(window, imagePath);
 		return;

@@ -1387,7 +1387,7 @@ std::string ApiSystem::getMD5(const std::string fileName, bool fromZipContents)
 	LOG(LogDebug) << "getMD5 >> " << fileName;
 
 	// 7za x -so test.7z | md5sum
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(fileName));
+	std::string ext = Utils::FileSystem::getLowerExtension(fileName);
 	if (ext == ".zip" && fromZipContents)
 	{
 		Utils::Zip::ZipFile file;
@@ -1461,7 +1461,7 @@ std::string ApiSystem::getCRC32(std::string fileName, bool fromZipContents)
 {
 	LOG(LogDebug) << "getCRC32 >> " << fileName;
 
-	std::string ext = Utils::String::toLower(Utils::FileSystem::getExtension(fileName));
+	std::string ext = Utils::FileSystem::getLowerExtension(fileName);
 
 	if (ext == ".7z" && fromZipContents)
 	{
@@ -1518,7 +1518,7 @@ bool ApiSystem::unzipFile(const std::string fileName, const std::string destFold
 	if (!Utils::FileSystem::exists(destFolder))
 		Utils::FileSystem::createDirectory(destFolder);
 		
-	if (Utils::String::toLower(Utils::FileSystem::getExtension(fileName)) == ".zip")
+	if (Utils::FileSystem::getLowerExtension(fileName) == ".zip")
 	{
 		LOG(LogDebug) << "unzipFile is using ZipFile";
 
@@ -2466,7 +2466,7 @@ std::vector<std::string> ApiSystem::extractPdfImages(const std::string& fileName
 
 				for (auto file : Utils::FileSystem::getDirContent(pdfFolder, false))
 				{
-					auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(file));
+					auto ext = Utils::FileSystem::getLowerExtension(file);
 					if (ext != ".jpg" && ext != ".png" && ext != ".ppm")
 						continue;
 
@@ -2513,7 +2513,7 @@ std::vector<std::string> ApiSystem::extractPdfImages(const std::string& fileName
 	
 	for (auto file : Utils::FileSystem::getDirContent(pdfFolder, false))
 	{
-		auto ext = Utils::String::toLower(Utils::FileSystem::getExtension(file));
+		auto ext = Utils::FileSystem::getLowerExtension(file);
 		if (ext != ".jpg" && ext != ".png" && ext != ".ppm")
 			continue;
 
@@ -2873,13 +2873,6 @@ std::string ApiSystem::getCurrentTimezone()
 	auto cmd = executeEnumerationScript(getRetroboxSystemCommand() + " timezone get");
 	std::string tz = Utils::String::trim(Utils::String::join(cmd, ""));
 	return tz;
-}
-
-bool ApiSystem::setTimezone(std::string tz)
-{
-	if (tz.empty())
-		return false;
-	return setSystemTimezone(tz).second == 0;
 }
 
 std::vector<PadInfo> ApiSystem::getPadsInfo()

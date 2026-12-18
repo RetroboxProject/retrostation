@@ -62,8 +62,6 @@ public:
 
 	void onShow() override;
 
-	float getHeaderGridHeight() const;
-	float getTitleHeight() const;
 	float getButtonGridHeight() const;
 
 	void setMaxHeight(float maxHeight) 

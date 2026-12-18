@@ -11,7 +11,6 @@ public:
 	static void checkZaparooEnabledAsync(const std::function<void(bool enabled)>& func = nullptr);
 
 	static bool writeZaparooCard(const std::string& name);
-	static void invalidateCache();
 
 private:
 	static bool mChecked;
