@@ -48,7 +48,6 @@ static const int MUSIC_FADE_OUT_MS = 350;
 #include "Gamelist.h"
 #include "guis/GuiLaunchScreen.h"
 #include "GameSession.h"
-#include "RetroboxMenuTheme.h"
 
 ViewController* ViewController::sInstance = nullptr;
 
@@ -1975,9 +1974,6 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	mStatsView.reset();
 	mGalleryView.reset();
 	mAppsView.reset();
-
-	// Retrobox: the overlay follows the theme just loaded
-	RetroboxMenuTheme::exportMenuTheme();
 }
 
 std::vector<HelpPrompt> ViewController::getHelpPrompts()

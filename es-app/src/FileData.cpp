@@ -40,7 +40,6 @@
 #include "resources/TextureData.h"
 #include "views/gamelist/GameNameFormatter.h"
 #include "watchers/WatchersManager.h"
-#include "RetroboxMenuTheme.h"
 #ifdef BATOCERA
 #include "views/ViewController.h"
 #include <mutex>
@@ -802,9 +801,6 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 		launchSaveState.reset(new SaveState(*options.saveStateInfo));
 		options.saveStateInfo = launchSaveState.get();
 	}
-
-	// Retrobox: the in-game overlay draws its menu like ours
-	RetroboxMenuTheme::exportMenuTheme();
 
 #ifdef BATOCERA
 	AudioManager::getInstance()->prepareGameLaunch();

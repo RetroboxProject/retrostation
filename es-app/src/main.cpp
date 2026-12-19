@@ -26,7 +26,6 @@
 #include "utils/Platform.h"
 #include "PowerSaver.h"
 #include "Settings.h"
-#include "RetroboxMenuTheme.h"
 #include "SystemData.h"
 #include "SystemScreenSaver.h"
 #include <SDL_events.h>
@@ -805,10 +804,6 @@ int main(int argc, char* argv[])
 		ViewController::get()->goToStart(true);
 	}
 
-	// Retrobox: the overlay draws its menu like ours from the start, and
-	// follows the settings (confirm button, 12-hour clock, help) as they are saved
-	RetroboxMenuTheme::exportMenuTheme();
-	Settings::getInstance()->setSavedCallback(RetroboxMenuTheme::exportMenuTheme);
 
 	threadPool->wait();
 	delete threadPool;
