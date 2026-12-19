@@ -1173,6 +1173,22 @@ void Window::startScreenSaver()
 			(*i)->onScreenSaverActivate();
 
 		mScreenSaver->startScreenSaver();
+
+#ifdef __ANDROID__
+		// nothing to show (no media of the games): the screen stays as it is, and the count starts again
+		if (!mScreenSaver->isScreenSaverActive())
+		{
+			for(auto i = mGuiStack.cbegin(); i != mGuiStack.cend(); i++)
+				(*i)->onScreenSaverDeactivate();
+
+			for (auto extra : mScreenExtras)
+				extra->onScreenSaverDeactivate();
+
+			mTimeSinceLastInput = 0;
+			return;
+		}
+#endif
+
 		mRenderScreenSaver = true;
 	}
 }

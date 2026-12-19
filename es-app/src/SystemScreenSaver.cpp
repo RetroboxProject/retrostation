@@ -230,6 +230,15 @@ void SystemScreenSaver::startScreenSaver()
 		}	
 	}
 
+#ifdef __ANDROID__
+	// No media: the screen of a launcher is not painted black or dimmed by us (that is Android's), so there is
+	// no screensaver (the window sees it, see Window::startScreenSaver)
+	LOG(LogDebug) << "SystemScreenSaver: there is no media for the screensaver";
+	mState = STATE_INACTIVE;
+	mCurrentGame = NULL;
+	return;
+#endif
+
 	// No videos. Just use a standard screensaver
 	mState = STATE_SCREENSAVER_ACTIVE;
 	mCurrentGame = NULL;

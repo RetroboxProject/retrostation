@@ -153,6 +153,11 @@ namespace Renderer
 	{
 		LOG(LogInfo) << "Creating window...";
 
+#ifdef __ANDROID__
+		// By default SDL keeps the screen on (as a game would want): here Android's timeout decides
+		SDL_SetHint(SDL_HINT_VIDEO_ALLOW_SCREENSAVER, "1");
+#endif
+
 		if(SDL_Init(SDL_INIT_VIDEO) != 0)
 		{
 			LOG(LogError) << "Error initializing SDL!\n	" << SDL_GetError();

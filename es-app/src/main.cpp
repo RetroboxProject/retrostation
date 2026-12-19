@@ -59,6 +59,11 @@
 #include <thread>
 #include "ZaparooSupport.h"
 #include "utils/ThreadPool.h"
+#include "resources/ResourceManager.h"
+#include "resources/TextureResource.h"
+#ifdef __ANDROID__
+#include <malloc.h>
+#endif
 
 #ifdef WIN32
 #include <Windows.h>
@@ -545,6 +550,28 @@ void launchStartupGame()
 // Releases always go through, so nothing stays held here. A hotkey held for
 // longer than HOTKEY_SHORTCUT_MS no longer counts: its release may never come
 // (the overlay grabs the controllers while it is open).
+#ifdef __ANDROID__
+// ES went behind another app. The music is already paused and the window is not drawn (see WindowFocus), but
+// the textures and the fonts stay in the memory the apps in front may need: they are released, and loaded again
+// when they are asked for (the foreground event takes care of the ones that have to be loaded at once).
+static void releaseResourcesInBackground(Window* window)
+{
+	// nothing plays behind another app
+	window->cancelScreenSaver();
+
+	TextureResource::clearQueue();
+	ResourceManager::getInstance()->unloadAll();
+	TextureResource::cleanupTextureResourceCache();
+
+#ifdef M_PURGE
+	// give the freed pages back to the system
+	mallopt(M_PURGE, 0);
+#endif
+
+	LOG(LogDebug) << "Resources released: ES is in the background";
+}
+#endif
+
 static const Uint32 HOTKEY_SHORTCUT_MS = 2000;
 
 static bool isHotkeyShortcut(const SDL_Event& event)
@@ -1016,6 +1043,18 @@ int main(int argc, char* argv[])
 				}
 				if (event.type == SDL_KEYUP && event.key.keysym.sym == SDLK_AC_HOME)
 					continue;
+
+				// Behind another app (this one is a launcher, so it stays alive for long): its memory is given back
+				if (event.type == SDL_APP_DIDENTERBACKGROUND)
+				{
+					releaseResourcesInBackground(&window);
+					continue;
+				}
+				if (event.type == SDL_APP_DIDENTERFOREGROUND)
+				{
+					ResourceManager::getInstance()->reloadAll();
+					continue;
+				}
 #endif
 
 				// Home mode: ES is behind a running game, whose inputs are not ES'

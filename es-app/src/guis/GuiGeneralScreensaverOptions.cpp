@@ -44,10 +44,15 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 	// Screensaver behavior
 	auto ctlBehavior = std::make_shared< OptionListComponent<std::string> >(mWindow, _("SCREENSAVER TYPE"), false);
 
+#ifdef __ANDROID__
+	// the screen is turned off and dimmed by Android: only the screensavers of the media of the games
+	ctlBehavior->addRange(std::vector<std::string>{ "random video", "slideshow" }, ssBehavior);
+#else
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
 		ctlBehavior->addRange({ "dim", "black", "fade", "random video", "slideshow", "suspend" }, ssBehavior);
 	else
 		ctlBehavior->addRange({ "dim", "black", "fade", "random video", "slideshow" }, ssBehavior);
+#endif
 
 	addWithLabel(_("SCREENSAVER TYPE"), ctlBehavior, selectItem == 1);
 	ctlBehavior->setSelectedChangedCallback([this](const std::string& name)
