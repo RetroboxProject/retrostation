@@ -42,6 +42,22 @@ provides GLES 3 and EGL. What Android cannot use is switched off, each with a st
 The same options work on a desktop build (`-DNO_FREEIMAGE=ON` and so on), which is how most of this
 was checked before reaching the NDK.
 
+## Resources and fonts
+
+EmulationStation opens its images, sounds and fonts as `:/name`, searched in folders beside the
+binary. An APK has no such folder, so Gradle (`syncResources`) puts the repository's `resources/`
+in the assets, `ResourceInstaller.kt` unpacks them into the private storage of the app after an
+install or an update, and `StationActivity` passes the folder as `--resources <dir>`.
+
+Fonts differ from the desktop build:
+
+* **Nunito** (Light, Regular, Bold; `android/fonts`, SIL OFL) is the interface font. They are static
+  instances of the variable font of the Nunito project. It covers Latin and Cyrillic.
+* The desktop fallbacks (DroidSansFallback, Pyeojin, Vazirmatn, Rubik) are not packaged. What
+  Nunito lacks comes from the system fonts in `/system/fonts` (Roboto, Noto Sans CJK, Noto Naskh
+  Arabic, Noto Sans Hebrew...), the ones the device has, in the order of `getFallbackFontPaths()`.
+* Font Awesome stays bundled: it holds the icons.
+
 ## Layout
 
 | Path | What it is |
@@ -53,6 +69,8 @@ was checked before reaching the NDK.
 | `.../IntentLauncher.kt` | Runs `android-launch` and `android-am` commands as Intents (no shell involved) |
 | `.../Bridge.kt` | The static entry points that C++ calls through JNI |
 | `.../Storage.kt` | Root folder and the all files access request |
+| `.../ResourceInstaller.kt` | Unpacks the `:/name` resources from the assets (see "Resources and fonts") |
+| `fonts/` | Nunito fonts and their license |
 | `app/src/main/cpp/` | CMake project (SDL2 from source + `libmain.so`) and the skeleton's `station_main.cpp` |
 | `../es-core/src/platform/android/AndroidBridge.*` | C++ side of the bridge (`JNI_OnLoad`, `run`, `listApps`, `loadAppIcon`, `appsVersion`) |
 | `../es-core/src/utils/Platform.cpp` | `ProcessStartInfo::run()` hands `android-*` commands to the bridge (`#ifdef __ANDROID__` only) |

@@ -114,6 +114,16 @@ bool parseArgs(int argc, char* argv[])
 		}
 	}
 
+	// --resources goes with --home: it must be known before anything looks for a resource
+	for (int i = 1; i < argc - 1; i++)
+	{
+		if (strcmp(argv[i], "--resources") == 0 && argv[i + 1][0] != '-')
+		{
+			Paths::setResourcesPath(argv[i + 1]);
+			break;
+		}
+	}
+
 	for(int i = 1; i < argc; i++)
 	{
 		if (strcmp(argv[i], "--videoduration") == 0)
@@ -329,6 +339,7 @@ bool parseArgs(int argc, char* argv[])
 				"--force-kiosk		Force the UI mode to be Kiosk\n"
 				"--force-disable-filters		Force the UI to ignore applied filters in gamelist\n"
 				"--home [path]		Directory to use as home path\n"
+				"--resources [path]	Extra directory to look for resources (fonts, images...)\n"
 				"--task --label [name] --log [file] [--check [file]] [--download|--reinstall|--update] -- [command...]\n"
 				"			show the task screen: run a command (an installer) and its output\n"
 				"--help, -h			summon a sentient, angry tuba\n\n"

@@ -16,6 +16,28 @@ if (!sdlDir.resolve("CMakeLists.txt").exists()) {
     check(exitCode == 0) { "scripts/fetch-sdl.sh failed (exit code $exitCode)" }
 }
 
+// What EmulationStation opens as ":/name": the resources folder of the repository, with the fonts
+// of Nunito (android/fonts) in place of the ones the desktop builds carry. Android already has
+// fonts for the other scripts, and those would add about 8 MB to the app.
+val desktopFonts = listOf(
+    "NotoSans-Condensed.ttf",
+    "DroidSansFallbackFull.ttf",
+    "PyeojinGothic-Medium.ttf",
+    "Vazirmatn-Regular.ttf",
+    "Rubik-Regular.ttf",
+)
+val bundledResources = layout.buildDirectory.dir("generated/rs-assets")
+
+val syncResources = tasks.register<Sync>("syncResources") {
+    from(rootProject.file("../resources")) {
+        exclude(desktopFonts)
+    }
+    from(rootProject.file("fonts")) {
+        include("*.ttf")
+    }
+    into(bundledResources.map { it.dir("resources") })
+}
+
 android {
     namespace = "org.retrobox.retrostation"
     compileSdk = 35
@@ -54,6 +76,7 @@ android {
     sourceSets {
         getByName("main") {
             java.srcDir(sdlDir.resolve("android-project/app/src/main/java"))
+            assets.srcDir(bundledResources)
         }
     }
 
@@ -71,4 +94,9 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+// The assets are copied before anything else is built
+tasks.named("preBuild") {
+    dependsOn(syncResources)
 }

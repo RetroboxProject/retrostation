@@ -23,6 +23,10 @@ class TextureResource;
 #ifdef WIN32
 #define FONT_PATH_LIGHT ":/opensans_hebrew_condensed_light.ttf"
 #define FONT_PATH_REGULAR ":/opensans_hebrew_condensed_regular.ttf"
+#elif defined(__ANDROID__)
+// Nunito travels with the app (android/fonts); the other scripts come from the system fonts
+#define FONT_PATH_LIGHT ":/Nunito-Light.ttf"
+#define FONT_PATH_REGULAR ":/Nunito-Regular.ttf"
 #else
 #define FONT_PATH_LIGHT ":/NotoSans-Condensed.ttf"
 #define FONT_PATH_REGULAR ":/NotoSans-Condensed.ttf"

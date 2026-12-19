@@ -277,6 +277,10 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 
 std::string Font::getNotoSansPath(bool bold)
 {
+#ifdef __ANDROID__
+	// The bold face of the bundled font (the regular one is a resource, see FONT_PATH_REGULAR)
+	return bold ? ":/Nunito-Bold.ttf" : "";
+#else
 	static const char* dirs[] = {
 		"/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto",
 		"/usr/share/fonts/google-noto", "/usr/share/fonts/google-noto-vf", "/usr/share/fonts/TTF", "/usr/share/fonts/noto-sans" };
@@ -290,10 +294,27 @@ std::string Font::getNotoSansPath(bool bold)
 	}
 
 	return "";
+#endif
 }
 
 std::vector<std::string> getFallbackFontPaths()
 {
+#ifdef __ANDROID__
+	// Nunito covers Latin and Cyrillic. Whatever else is asked for comes from the fonts of the
+	// system, which Android keeps one file per script: the ones this device has are used, in this order.
+	std::vector<std::string> fallbackFonts =
+	{
+		":/fontawesome-webfont.ttf",
+		"/system/fonts/NotoSans-Regular.ttf",       // some ROMs carry the full Noto Sans
+		"/system/fonts/Roboto-Regular.ttf",         // Latin extended, Greek, Cyrillic
+		"/system/fonts/NotoSansCJK-Regular.ttc",    // japanese, chinese, korean
+		"/system/fonts/NotoNaskhArabic-Regular.ttf",
+		"/system/fonts/NotoSansHebrew-Regular.ttf",
+		"/system/fonts/NotoSansThai-Regular.ttf",
+		"/system/fonts/NotoSansDevanagari-Regular.ttf",
+		"/system/fonts/NotoSansSymbols-Regular-Subsetted.ttf"
+	};
+#else
 	std::vector<std::string> fallbackFonts = 
 	{
 		":/fontawesome-webfont.ttf",
@@ -307,6 +328,7 @@ std::vector<std::string> getFallbackFontPaths()
 	const std::string noto = Font::getNotoSansPath(false);
 	if (!noto.empty())
 		fallbackFonts.push_back(noto);
+#endif
 
 	std::vector<std::string> paths;
 
@@ -318,7 +340,7 @@ std::vector<std::string> getFallbackFontPaths()
 	return paths;
 }
 
-#if defined(WIN32) || defined(X86) || defined(X86_64)
+#if defined(WIN32) || defined(X86) || defined(X86_64) || defined(__ANDROID__)
 static std::map<std::string, ResourceData> globalTTFCache;
 #endif
 
@@ -337,7 +359,7 @@ FT_Face Font::getFaceForChar(unsigned int id)
 			// otherwise, take from fallbackFonts
 			const std::string& path = (i == 0 ? mPath : fallbackFonts.at(i - 1));
 
-#if defined(WIN32) || defined(X86) || defined(X86_64)
+#if defined(WIN32) || defined(X86) || defined(X86_64) || defined(__ANDROID__)
 			auto itCache = globalTTFCache.find(path);
 			if (itCache == globalTTFCache.cend())
 			{
@@ -357,9 +379,9 @@ FT_Face Font::getFaceForChar(unsigned int id)
 			fit = mFaceCache.find(i);
 		}
 
-		// i == 2 -> DroidSansFallbackFull
-		// this font has a bug when handling Korean characters.
-		if (i == 2 && Utils::String::isKorean(id))
+		// DroidSansFallbackFull has a bug when handling Korean characters.
+		// It is found by name, because the list of fallback fonts is not the same everywhere.
+		if (i > 0 && fallbackFonts.at(i - 1) == ":/DroidSansFallbackFull.ttf" && Utils::String::isKorean(id))
 			continue;
 
 		if(FT_Get_Char_Index(fit->second->face, id) != 0)

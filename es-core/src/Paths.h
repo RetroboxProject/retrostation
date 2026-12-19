@@ -67,6 +67,11 @@ public:
 	static std::string& getExePath();
 	static void setExePath(const std::string& _path);
 
+	// An extra folder searched for ":/name" resources (--resources). Android uses it: the
+	// resources travel inside the APK and are unpacked there, since no folder sits beside the binary.
+	static std::string& getResourcesPath();
+	static void setResourcesPath(const std::string& _path);
+
 	static std::string findEmulationStationFile(const std::string& fileName);
 
 private:

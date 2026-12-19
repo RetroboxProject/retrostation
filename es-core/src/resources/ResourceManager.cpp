@@ -57,6 +57,10 @@ std::vector<std::string> ResourceManager::getResourcePaths() const
 				_cachedPaths.push_back(roThemePath);
 		}
 
+		// check in the folder given with --resources
+		if (!Paths::getResourcesPath().empty())
+			_cachedPaths.push_back(Paths::getResourcesPath());
+
 		// check in homepath
 		_cachedPaths.push_back(Paths::getUserEmulationStationPath() + "/resources");
 

@@ -332,6 +332,18 @@ void Paths::setHomePath(const std::string& _path)
 	homePath = Utils::FileSystem::getGenericPath(_path);
 }
 
+static std::string resourcesPath;
+
+std::string& Paths::getResourcesPath()
+{
+	return resourcesPath;
+}
+
+void Paths::setResourcesPath(const std::string& _path)
+{
+	resourcesPath = Utils::FileSystem::getGenericPath(_path);
+}
+
 static std::string exePath;
 
 std::string& Paths::getExePath()
