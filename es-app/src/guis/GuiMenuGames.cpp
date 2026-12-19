@@ -1,3 +1,4 @@
+#include "RomsFolder.h"
 #include "RetroAchievements.h"
 #include "guis/GuiMenu.h"
 #include "GameSession.h"
@@ -659,6 +660,12 @@ void GuiMenu::openGamesSettings()
 
 	// Game List Update
 	s->addEntry(_("UPDATE GAMELISTS"), false, [this, window] { updateGameLists(window); });
+
+	// Without Retrobox: where the ROMs are (the list of systems is made from it)
+	if (RomsFolder::available())
+	{
+		s->addWithDescription(_("ROMS FOLDER"), RomsFolder::current().empty() ? _("NOT SET") : RomsFolder::current(), nullptr, [window] { RomsFolder::choose(window); }, "", true);
+	}
 
 	if (RetroAchievements::hasWebApi() && SystemConf::getInstance()->getBool("global.retroachievements") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
 	{

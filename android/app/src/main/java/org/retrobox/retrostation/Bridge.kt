@@ -1,5 +1,6 @@
 package org.retrobox.retrostation
 
+import android.app.Activity
 import android.content.Context
 import android.util.Log
 
@@ -17,11 +18,20 @@ object Bridge {
     @Volatile
     private var launcher: IntentLauncher? = null
 
+    @Volatile
+    private var activity: Activity? = null
+
     /** Called by the Application, before any native code can run. */
     @JvmStatic
     fun attach(applicationContext: Context) {
         context = applicationContext
         launcher = IntentLauncher(applicationContext)
+    }
+
+    /** The activity (for what needs a screen of the system, like the folder picker). */
+    @JvmStatic
+    fun attachActivity(current: Activity) {
+        activity = current
     }
 
     /**
@@ -52,6 +62,24 @@ object Bridge {
         val current = context ?: return null
         return AppCatalog.iconPixels(current, component, size)
     }
+
+    // ---- Folder picker (the details are in FolderPicker) ----
+
+    /** Opens the picker of folders of the system. */
+    @JvmStatic
+    fun pickFolderStart(): Boolean = FolderPicker.start(activity)
+
+    /** 0 idle, 1 waiting for the user, 2 a folder was chosen, 3 nothing was chosen (or it cannot be used). */
+    @JvmStatic
+    fun pickFolderState(): Int = FolderPicker.state()
+
+    /** The path (state 2) or the reason (state 3, empty when the user just cancelled). */
+    @JvmStatic
+    fun pickFolderResult(): String = FolderPicker.result()
+
+    /** The answer was taken. */
+    @JvmStatic
+    fun pickFolderReset() = FolderPicker.reset()
 
     /** The wallpaper of the system as a file in [directory] (see SystemWallpaper), or "". */
     @JvmStatic

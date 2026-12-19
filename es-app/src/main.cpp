@@ -60,6 +60,7 @@
 #include "ZaparooSupport.h"
 #include "utils/ThreadPool.h"
 #include "resources/ResourceManager.h"
+#include "RomsFolder.h"
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
 #include <malloc.h>
@@ -803,6 +804,9 @@ int main(int argc, char* argv[])
 	threadPool->waitAllExcept(vlcInit); // Wait for what's necessary for loadSystemConfigFile
 
 	const char* errorMsg = NULL;
+	// without Retrobox the list of systems is made from the folder of the ROMs
+	RomsFolder::ensureGenerated();
+
 	if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
 	{
 		// something went terribly wrong
@@ -1132,6 +1136,7 @@ int main(int argc, char* argv[])
 			deltaTime = 1000;
 
 		GameSession::pollLauncher();
+		RomsFolder::update(); // (the answer of the picker of folders of Android)
 
 		TRYCATCH("Window.update" ,window.update(deltaTime))	
 		if (WindowFocus::hasFocus() && !GameSession::focusGraceActive())

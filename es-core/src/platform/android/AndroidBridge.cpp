@@ -27,6 +27,10 @@ namespace
 	jmethodID sAppIconMethod = nullptr;
 	jmethodID sAppsVersionMethod = nullptr;
 	jmethodID sSystemWallpaperMethod = nullptr;
+	jmethodID sPickFolderStartMethod = nullptr;
+	jmethodID sPickFolderStateMethod = nullptr;
+	jmethodID sPickFolderResultMethod = nullptr;
+	jmethodID sPickFolderResetMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
 	jmethodID sHttpPollMethod = nullptr;
 	jmethodID sHttpErrorMethod = nullptr;
@@ -186,6 +190,10 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sAppIconMethod = findStatic(env, "appIcon", "(Ljava/lang/String;I)[B");
 	sAppsVersionMethod = findStatic(env, "appsVersion", "()I");
 	sSystemWallpaperMethod = findStatic(env, "systemWallpaper", "(Ljava/lang/String;)Ljava/lang/String;");
+	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
+	sPickFolderStateMethod = findStatic(env, "pickFolderState", "()I");
+	sPickFolderResultMethod = findStatic(env, "pickFolderResult", "()Ljava/lang/String;");
+	sPickFolderResetMethod = findStatic(env, "pickFolderReset", "()V");
 
 	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
 	sHttpPollMethod = findStatic(env, "httpPoll", "(I)[J");
@@ -198,7 +206,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -328,6 +336,55 @@ namespace AndroidBridge
 		const std::string path = toString(env, result);
 		env->DeleteLocalRef(result);
 		return path;
+	}
+
+	bool pickFolderStart()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		const jboolean started = env->CallStaticBooleanMethod(sBridgeClass, sPickFolderStartMethod);
+		return !failed(env) && started;
+	}
+
+	int pickFolderState()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return 3;
+
+		const jint state = env->CallStaticIntMethod(sBridgeClass, sPickFolderStateMethod);
+		return failed(env) ? 3 : static_cast<int>(state);
+	}
+
+	std::string pickFolderResult()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return "";
+
+		jstring result = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sPickFolderResultMethod));
+		if (failed(env) || result == nullptr)
+			return "";
+
+		const std::string text = toString(env, result);
+		env->DeleteLocalRef(result);
+		return text;
+	}
+
+	void pickFolderReset()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sPickFolderResetMethod);
+		failed(env);
 	}
 
 	namespace Http

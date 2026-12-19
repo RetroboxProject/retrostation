@@ -41,7 +41,15 @@ class StationActivity : SDLActivity() {
         resourcesDir = ResourceInstaller.install(this)
 
         super.onCreate(savedInstanceState)
+        Bridge.attachActivity(this)
         Storage.askFullAccessOnce(this)
+    }
+
+    @Deprecated("The picker of folders answers here (the target SDK keeps this path)")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (!FolderPicker.onActivityResult(requestCode, resultCode, data)) {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
     }
 
     /**

@@ -1,3 +1,4 @@
+#include "RomsFolder.h"
 #include "views/ViewController.h"
 #include "Sound.h"
 #include "guis/GuiRommDownload.h"
@@ -214,7 +215,14 @@ void ViewController::goToTab(MainTab tab)
 	if (tab == TAB_LIBRARY && libraryUnavailable())
 	{
 		// Stay where we are: the message is the answer to having asked for the library
-		mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("OK"), nullptr));
+		if (RomsFolder::available())
+		{
+			// without Retrobox the way out is to say where the ROMs are
+			Window* window = mWindow;
+			mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("ROMS FOLDER"), [window] { RomsFolder::choose(window); }, _("OK"), nullptr));
+		}
+		else
+			mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("OK"), nullptr));
 
 		// (a game that is over would ask for the library again every frame)
 		if (mTab == TAB_GAME)
@@ -2142,7 +2150,9 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	Utils::FileSystem::FileSystemCache::reset();
 
 	auto viewMode = ViewController::get()->getViewMode();
-	auto systemName = ViewController::get()->getSelectedSystem()->getName();
+	// (there may be no selected system: the library may be empty)
+	auto selectedSystem = ViewController::get()->getSelectedSystem();
+	std::string systemName = selectedSystem != nullptr ? selectedSystem->getName() : "";
 	const MainTab tab = ViewController::get()->getTab(); // (the refresh comes back to the same section)
 
 	window->closeSplashScreen();
@@ -2174,6 +2184,7 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 
 	CollectionSystemManager::init(window);		
 	SystemData::loadConfig(window);
+	setLibraryError(""); // (what was wrong before may be fixed now: the library says it again if it is not)
 	
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	
 	ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time

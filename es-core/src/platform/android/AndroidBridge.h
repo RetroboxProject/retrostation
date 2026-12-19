@@ -45,6 +45,21 @@ namespace AndroidBridge
 	// or "" when it cannot be read. It takes a moment: not for the thread that draws.
 	std::string systemWallpaper(const std::string& directory);
 
+	// ---- Folder picker of the system ----
+
+	// Opens it: the answer is asked for later with pickFolderState (the activity of the picker takes the
+	// screen meanwhile). False if it could not be opened.
+	bool pickFolderStart();
+
+	// 0 nothing asked, 1 waiting for the user, 2 a folder was chosen, 3 none was (cancelled, or it cannot be used)
+	int pickFolderState();
+
+	// The path of the folder (state 2). In state 3 the reason, empty when the user only cancelled.
+	std::string pickFolderResult();
+
+	// The answer was taken: back to 0
+	void pickFolderReset();
+
 	// Changes whenever an app is installed, removed or changed: compare it with the value taken
 	// along with the list, do not interpret it. -1 when the bridge is not ready.
 	int appsVersion();

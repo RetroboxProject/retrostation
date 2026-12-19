@@ -210,6 +210,7 @@ void Settings::setDefaults()
 	mStringMap["WallpaperMode"] = "default";
 #endif
 	mStringMap["WallpaperFixed"] = "";
+	mStringMap["RomsFolder"] = ""; // without Retrobox: where the folders of the ROMs are (see RomsFolder.h)
 	mStringMap["WallpaperColor"] = "menu";
 	mStringMap["WallpaperPattern"] = "squares";
 	mStringMap["StartupSection"] = "home";
