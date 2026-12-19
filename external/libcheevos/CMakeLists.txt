@@ -215,7 +215,20 @@ endif()
 
 
 add_definitions("-DRC_DISABLE_LUA")
-add_definitions("-D_7ZIP_ST -DHAVE_CDROM -DHAVE_CHD -DWANT_SUBCODE -DWANT_RAW_DATA_SECTOR -DHAVE_ZLIB -DHAVE_7ZIP -DHAVE_FLAC -DFLAC__NO_DLL -DFLAC__HAS_OGG=0")
+
+add_definitions("-D_7ZIP_ST -DHAVE_CHD -DWANT_SUBCODE -DWANT_RAW_DATA_SECTOR -DHAVE_ZLIB -DHAVE_7ZIP -DHAVE_FLAC -DFLAC__NO_DLL -DFLAC__HAS_OGG=0")
+
+# Reading a physical CD drive (cdrom://) needs SCSI ioctls that Android does not give an app, and
+# libretro-common leaves its Linux path out there, so those two files cannot be built. Nothing
+# else uses them: vfs_implementation.c only calls them under HAVE_CDROM. Disc images (cue, chd,
+# iso) are read through the normal file functions and still work.
+if(NOT ANDROID)
+	add_definitions("-DHAVE_CDROM")
+else()
+	list(REMOVE_ITEM LIBRETRO_COMMON_SOURCES
+		${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/vfs/vfs_implementation_cdrom.c
+		${CMAKE_CURRENT_SOURCE_DIR}/libretro-common/src/cdrom/cdrom.c)
+endif()
 
 if(NOT DEFINED MSVC)
 	add_definitions("-DHAVE_LROUND")
