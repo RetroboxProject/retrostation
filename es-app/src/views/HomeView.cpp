@@ -1786,21 +1786,11 @@ bool HomeView::input(InputConfig* config, Input input)
 	if (config->isMappedTo(BUTTON_OK, input))
 		return true;
 
-	if (mDockFocus)
+	// B leaves the dock for the content
+	if (mDockFocus && config->isMappedTo(BUTTON_BACK, input))
 	{
-		if (config->isMappedTo(BUTTON_BACK, input) && mDockFocus)
-		{
-			mDockFocus = false;
-			return true;
-		}
-
-		if (config->isMappedTo("select", input))
-		{
-			openMenu();
-			return true;
-		}
-
-		return false;
+		mDockFocus = false;
+		return true;
 	}
 
 	if (config->isMappedTo("select", input))

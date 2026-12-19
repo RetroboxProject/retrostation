@@ -45,8 +45,10 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 
 	auto theme = ThemeData::getMenuTheme();
 
-	// the text is never smaller than the one of the clock, whatever the theme says
-	const std::shared_ptr<Font> bodyFont = atLeast(theme->TextSmall.font, window->getClockFontSize());
+	// the text is never smaller than the one of the clock, whatever the theme says; on screens under 1080 lines
+	// that least size shrinks with them (to 0.7 at 756 lines or less), or the notifications are too big for the screen
+	const float shrink = std::min(1.0f, std::max(0.7f, (float)Renderer::getScreenHeight() / 1080.0f));
+	const std::shared_ptr<Font> bodyFont = atLeast(theme->TextSmall.font, (int)(window->getClockFontSize() * shrink));
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
 	mMinTextWidth = bodyFont->sizeText("TEXT FOR SIZE CALCULATION TEST").x();

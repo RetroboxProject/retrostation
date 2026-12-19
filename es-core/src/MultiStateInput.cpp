@@ -31,8 +31,12 @@ bool MultiStateInput::isShortPressed(InputConfig* config, Input input)
 
 		mTimeHoldingButton = 0;
 	}
-	else
+	else if (input.value != 0)
+	{
+		// another button was pressed, so this is not a tap any more (the release of another input, such as a direction
+		// let go while this is held, does not cancel it)
 		mIsPressed = false;
+	}
 
 	return false;
 }

@@ -56,9 +56,9 @@ void StatusBar::update(int deltaTime)
 	{
 		mStyled = true;
 		mLight = light;
-		auto theme = ThemeData::getMenuTheme();
 		const unsigned int color = statusColor(light);
-		auto font = Font::get((int)(mHeight * 0.8f), theme->Text.font->getPath());
+		// the font of the clock and the battery is always the same, as in the overlay and the greeter
+		auto font = Font::get((int)(mHeight * 0.8f), ":/NunitoSans-Regular.ttf");
 		mBatteryText->setFont(font);
 		mBatteryText->setColor(color);
 		mClock->setFont(font);
