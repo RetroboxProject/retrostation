@@ -124,7 +124,9 @@ public:
 	{
 		ViewMode viewing;
 
-		inline SystemData* getSystem() const { assert(viewing == GAME_LIST || viewing == SYSTEM_SELECT); return system; }
+		// (null when no library is being viewed: Home and the other sections do not have a current system,
+		// and without any system the library never is)
+		inline SystemData* getSystem() const { return (viewing == GAME_LIST || viewing == SYSTEM_SELECT) ? system : nullptr; }
 
 	private:
 		friend ViewController;

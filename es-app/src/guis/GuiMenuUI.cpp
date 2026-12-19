@@ -655,6 +655,13 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 	Window* window = mWindow;
 
 	auto system = ViewController::get()->getState().getSystem();
+	if (system == nullptr || system->getTheme() == nullptr)
+	{
+		// Without a library on screen there is no system theme to configure
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("THERE IS NO THEME TO CONFIGURE HERE"), _("OK")));
+		return;
+	}
+
 	auto theme = system->getTheme();
 
 	auto themeconfig = new GuiSettings(mWindow, (systemTheme.empty() ? _("THEME CONFIGURATION") : _("VIEW CUSTOMIZATION")).c_str());
