@@ -53,6 +53,10 @@ public:
 	static bool		resizeFile(const std::string& path, int maxWidth, int maxHeight);
 	// Writes a JPEG copy of source whose longest side is at most side pixels.
 	static bool		makeJpegThumbnail(const std::string& source, const std::string& destination, int side);
+#ifdef ES_NO_FREEIMAGE
+	// Writes size * size RGBA pixels (not premultiplied) as a PNG file
+	static bool		savePngRGBA32(const std::string& path, const unsigned char* rgba, int width, int height);
+#endif
 };
 
 #endif // ES_CORE_IMAGE_IO

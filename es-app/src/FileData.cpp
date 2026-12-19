@@ -1,4 +1,7 @@
 #include "FileData.h"
+#ifdef __ANDROID__
+#include "AndroidApps.h"
+#endif
 #include "GameSession.h"
 #include "romm/RommPlaySessions.h"
 #include "romm/RommSaves.h"
@@ -784,6 +787,13 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	SystemData* system = gameToUpdate->getSystem();
 	if (system == nullptr)
 		return false;
+
+#ifdef __ANDROID__
+	// An installed app is started and forgotten: Android keeps it, there is nothing to wait for, no
+	// process to follow and no session (the frontend stays as it is behind it)
+	if (!AndroidApps::componentOf(gameToUpdate).empty())
+		return AndroidApps::launch(gameToUpdate);
+#endif
 
 	std::string command = getlaunchCommand(options);
 	if (command.empty())

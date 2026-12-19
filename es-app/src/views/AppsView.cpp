@@ -1,6 +1,9 @@
 #include "Sound.h"
 #include "views/AppsView.h"
 
+#ifdef __ANDROID__
+#include "AndroidApps.h"
+#endif
 #include "ApiSystem.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -59,6 +62,11 @@ std::string AppsView::iconOf(FileData* game)
 
 std::vector<FileData*> AppsView::apps()
 {
+#ifdef __ANDROID__
+	// what is installed on the phone, already sorted
+	return AndroidApps::installed();
+#endif
+
 	std::vector<FileData*> list;
 
 	for (const std::string& name : appSystems())
@@ -167,6 +175,9 @@ void AppsView::clampScroll()
 size_t AppsView::sourceStamp()
 {
 	size_t stamp = SystemData::sSystemVector.size();
+#ifdef __ANDROID__
+	stamp = stamp * 31 + (size_t)(AndroidApps::version() + 2);
+#endif
 	for (const std::string& name : appSystems())
 	{
 		SystemData* system = SystemData::getSystem(name);

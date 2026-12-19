@@ -26,6 +26,9 @@
 #include "Log.h"
 #include "Scripting.h"
 #include "Settings.h"
+#ifdef __ANDROID__
+#include "AndroidApps.h"
+#endif
 #include "SystemData.h"
 #include "Window.h"
 #include "guis/GuiDetectDevice.h"
@@ -298,6 +301,16 @@ void ViewController::returnFromMenu()
 		goToTab(origin);
 		sQuietTabs = false;
 	}
+}
+
+void ViewController::goHomeFromSystem()
+{
+	// menus and messages that are over the views (the views are in the stack too, below them)
+	while (mWindow->getGuiStackSize() > 1 && mWindow->peekGui() != this)
+		delete mWindow->peekGui();
+
+	if (tabsEnabled())
+		goToTab(TAB_HOME);
 }
 
 void ViewController::updateTabs()
@@ -945,6 +958,16 @@ void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options
 
 void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize, bool allowCheckLaunchOptions)
 {
+#ifdef __ANDROID__
+	// An installed app is started and forgotten: no transition, no session and no library view behind it
+	if (game != nullptr && !AndroidApps::componentOf(game).empty())
+	{
+		if (!AndroidApps::launch(game))
+			mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE STARTED"), _("OK"), nullptr));
+		return;
+	}
+#endif
+
 	// Check before downloads, save synchronization, or transition animations.
 	// The active session must finish before another launch starts.
 	if (game != nullptr && GameSession::isActive())

@@ -74,6 +74,9 @@ public:
 	// the Game view. Start and the dock of Home move between them.
 	void goToTab(MainTab tab);
 	void returnFromMenu();
+
+	// The home button of the system (Android): closes what is over the views and goes to Home
+	void goHomeFromSystem();
 	MainTab getTab() const { return mTab; }
 
 	// The menu of Start gives back the view it was opened from when it goes away, whatever it did meanwhile

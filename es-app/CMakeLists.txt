@@ -419,6 +419,9 @@ if(BATOCERA)
 endif()
 
 if(ANDROID)
+	# The installed apps, as the "apps" system
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidApps.cpp)
+
 	# SDL's Java side loads "main" and calls SDL_main in it
 	add_library(emulationstation SHARED ${ES_SOURCES} ${ES_HEADERS})
 	set_target_properties(emulationstation PROPERTIES OUTPUT_NAME main)

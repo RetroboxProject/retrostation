@@ -1,8 +1,10 @@
 package org.retrobox.retrostation
 
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.os.StrictMode
+import android.view.KeyEvent
 import org.libsdl.app.SDLActivity
 import java.io.File
 
@@ -40,5 +42,33 @@ class StationActivity : SDLActivity() {
 
         super.onCreate(savedInstanceState)
         Storage.askFullAccessOnce(this)
+    }
+
+    /**
+     * The back button is the B button of the frontend: it goes to SDL as the key it is (AC_BACK) and
+     * the native side maps it (see InputManager). Calling super would finish the only activity,
+     * and a home screen is not closed.
+     */
+    @Deprecated("Replaced by OnBackInvokedCallback from API 33; the target SDK is lower, so this is still the path")
+    override fun onBackPressed() {
+        pressKey(KeyEvent.KEYCODE_BACK)
+    }
+
+    /**
+     * The home button (when this app is the home app) starts this activity again with the HOME
+     * category. It is the one place to know that it was pressed, as it never reaches the views as a key.
+     * The native side answers it as the key AC_HOME: it goes to the Home section and closes what is over it.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.hasCategory(Intent.CATEGORY_HOME)) {
+            pressKey(KeyEvent.KEYCODE_HOME)
+        }
+    }
+
+    /** Sends a key to the native side as if it had been pressed and let go. */
+    private fun pressKey(keyCode: Int) {
+        SDLActivity.onNativeKeyDown(keyCode)
+        SDLActivity.onNativeKeyUp(keyCode)
     }
 }

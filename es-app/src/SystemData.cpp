@@ -1,4 +1,7 @@
 #include "SystemData.h"
+#ifdef __ANDROID__
+#include "AndroidApps.h"
+#endif
 #include "romm/RommCatalog.h"
 
 #include "SystemConf.h"
@@ -2056,6 +2059,12 @@ SystemData* SystemData::getSystem(const std::string& name)
 	for (auto sys : SystemData::sSystemVector)
 		if (Utils::String::compareIgnoreCase(sys->getName(), name) == 0)
 			return sys;
+
+#ifdef __ANDROID__
+	// the apps are the ones installed on the phone, not a system of the configuration file
+	if (Utils::String::compareIgnoreCase(name, "apps") == 0)
+		return AndroidApps::system();
+#endif
 
 	return nullptr;
 }

@@ -774,6 +774,16 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 		return true;
 
 	case SDL_KEYDOWN:
+#ifdef __ANDROID__
+		// The back button of the system is B, as a right click of the mouse is
+		if (ev.key.keysym.sym == SDLK_AC_BACK)
+		{
+			if (!ev.key.repeat)
+				window->input(mMouseButtonsInputConfig, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 1, true));
+			return true;
+		}
+#endif
+
 		if (ev.key.keysym.sym == SDLK_BACKSPACE && SDL_IsTextInputActive())
 			window->textInput("\b");
 
@@ -795,6 +805,14 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 		return true;
 
 	case SDL_KEYUP:
+#ifdef __ANDROID__
+		if (ev.key.keysym.sym == SDLK_AC_BACK)
+		{
+			window->input(mMouseButtonsInputConfig, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 0, true));
+			return true;
+		}
+#endif
+
 		window->input(getInputConfigByDevice(DEVICE_KEYBOARD), Input(DEVICE_KEYBOARD, TYPE_KEY, ev.key.keysym.sym, 0, false));
 		return true;
 

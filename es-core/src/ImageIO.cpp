@@ -850,6 +850,18 @@ bool ImageIO::resizeFile(const std::string& path, int maxWidth, int maxHeight)
 	return true;
 }
 
+bool ImageIO::savePngRGBA32(const std::string& path, const unsigned char* rgba, int width, int height)
+{
+	if (rgba == nullptr || width <= 0 || height <= 0)
+		return false;
+
+	std::string out;
+	if (!stbi_write_png_to_func(appendToString, &out, width, height, 4, rgba, width * 4))
+		return false;
+
+	return writeWholeFile(path, out);
+}
+
 bool ImageIO::makeJpegThumbnail(const std::string& source, const std::string& destination, int side)
 {
 	std::vector<unsigned char> bytes;

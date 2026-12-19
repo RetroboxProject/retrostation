@@ -1007,6 +1007,17 @@ int main(int argc, char* argv[])
 				if (hotkeyShortcutKey)
 					continue;
 
+#ifdef __ANDROID__
+				// The home button of the system (see StationActivity.onNewIntent)
+				if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_AC_HOME)
+				{
+					ViewController::get()->goHomeFromSystem();
+					continue;
+				}
+				if (event.type == SDL_KEYUP && event.key.keysym.sym == SDLK_AC_HOME)
+					continue;
+#endif
+
 				// Home mode: ES is behind a running game, whose inputs are not ES'
 				if (GameSession::dropsInputWhileAway(event))
 					continue;

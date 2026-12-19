@@ -150,3 +150,16 @@ holds (textures, audio, video): the skeleton does it on `SDL_APP_DIDENTERBACKGRO
 The C++ files were syntax-checked against the real SDL2 and JNI headers, and `fetch-sdl.sh` was run.
 The Gradle project and the Kotlin files were **not** compiled when this was written (no Android SDK
 at hand): expect small fixes on the first sync.
+
+## Apps, Back and Home
+
+- The installed apps are the "apps" system of the frontend (`es-app/src/AndroidApps.cpp`): entries made
+  from `PackageManager` through the bridge, with their icons written once as PNG files in
+  `<home>/.emulationstation/cache/android-apps`. They are launched and forgotten (`android-launch`),
+  without a game session.
+- The back button reaches SDL as `AC_BACK` and is the B button (`InputManager`). The activity does not
+  finish on it.
+- The home button, when this app is the home app, starts the activity again with the HOME category
+  (`StationActivity.onNewIntent`): it arrives as `AC_HOME`, which closes what is over the views and goes to
+  Home. If the target SDK goes to 36 or more, the back button needs an `OnBackInvokedCallback` instead
+  of `onBackPressed`.
