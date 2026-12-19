@@ -1,5 +1,6 @@
 package org.retrobox.retrostation
 
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.os.StrictMode
 import org.libsdl.app.SDLActivity
@@ -13,8 +14,14 @@ import org.libsdl.app.SDLActivity
 class StationActivity : SDLActivity() {
 
     /** Arguments of SDL_main(): the same flags as the desktop binary (see es-app/src/main.cpp). */
-    override fun getArguments(): Array<String> =
-        arrayOf("--home", Storage.root(this).absolutePath)
+    override fun getArguments(): Array<String> {
+        val args = mutableListOf("--home", Storage.root(this).absolutePath)
+        // A debug build logs in detail; the native side sends it to logcat under the tag "ES"
+        if ((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            args.add("--debug")
+        }
+        return args.toTypedArray()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Intents carry file:// data to emulators that are not FileProvider-aware. Android would

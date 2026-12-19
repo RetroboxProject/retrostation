@@ -4,6 +4,11 @@
 
 #include <android/log.h>
 #include <jni.h>
+#include <unistd.h>
+
+#include <cstdio>
+#include <string>
+#include <thread>
 
 namespace
 {
@@ -105,11 +110,46 @@ namespace
 		}
 		return method;
 	}
+
+	// Android drops what a process writes to stdout and stderr, and that is where the debug log
+	// of EmulationStation goes (--debug). A pipe takes both and a thread passes them to logcat,
+	// one line at a time, under the tag "ES".
+	void forwardOutputToLogcat()
+	{
+		static int fds[2];
+		if (pipe(fds) != 0)
+			return;
+
+		setvbuf(stdout, nullptr, _IOLBF, 0);
+		setvbuf(stderr, nullptr, _IONBF, 0);
+		dup2(fds[1], STDOUT_FILENO);
+		dup2(fds[1], STDERR_FILENO);
+
+		std::thread([]
+		{
+			char chunk[1024];
+			std::string pending;
+			ssize_t count;
+			while ((count = read(fds[0], chunk, sizeof(chunk))) > 0)
+			{
+				pending.append(chunk, static_cast<size_t>(count));
+
+				size_t end;
+				while ((end = pending.find('\n')) != std::string::npos)
+				{
+					__android_log_write(ANDROID_LOG_INFO, "ES", pending.substr(0, end).c_str());
+					pending.erase(0, end + 1);
+				}
+			}
+		}).detach();
+	}
 }
 
 extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 {
 	sVm = vm;
+
+	forwardOutputToLogcat();
 
 	JNIEnv* env = nullptr;
 	if (vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) != JNI_OK)
