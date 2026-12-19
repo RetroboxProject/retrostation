@@ -125,6 +125,15 @@ void ViewController::setLibraryError(const std::string& message)
 	sLibraryError = message;
 }
 
+static std::string getLibraryErrorMessage()
+{
+	if (!sLibraryError.empty())
+		return sLibraryError;
+
+	return "WE CAN'T FIND ANY SYSTEMS!\nCHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, "
+		"AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION.";
+}
+
 bool ViewController::libraryUnavailable()
 {
 	return SystemData::getFirstVisibleSystem() == nullptr;
@@ -202,12 +211,7 @@ void ViewController::goToTab(MainTab tab)
 	if (tab == TAB_LIBRARY && libraryUnavailable())
 	{
 		// Stay where we are: the message is the answer to having asked for the library
-		const std::string message = sLibraryError.empty()
-			? std::string("WE CAN'T FIND ANY SYSTEMS!\nCHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, "
-				"AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION.")
-			: sLibraryError;
-
-		mWindow->pushGui(new GuiMsgBox(mWindow, message, _("OK"), nullptr));
+		mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("OK"), nullptr));
 
 		// (a game that is over would ask for the library again every frame)
 		if (mTab == TAB_GAME)
@@ -343,6 +347,11 @@ void ViewController::goToStart(bool forceImmediate)
 			goToTab(TAB_HOME);
 			mTabAnimating = false;
 			mFadeOpacity = 0;
+		}
+		else
+		{
+			// Without sections the library is the only screen: there is nothing else to start on
+			mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("QUIT"), [] { Utils::Platform::quitES(); }));
 		}
 		return;
 	}
