@@ -63,6 +63,11 @@ public:
 	void goToStart(bool forceImmediate = false);
 	void goToStartLibrary(bool forceImmediate);
 
+	// Without systems (no usable es_systems.cfg, no games found) there is no library to show. The
+	// rest of the main screen works; the library, when it is asked for, says why it is not there.
+	static void setLibraryError(const std::string& message);
+	static bool libraryUnavailable();
+
 	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the
 	// navigation above works on: any of those calls brings it back to the front.
 	// The main screen is made of Home, the library (systems and game lists) and, with a game open,

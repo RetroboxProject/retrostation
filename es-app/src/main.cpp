@@ -785,8 +785,15 @@ int main(int argc, char* argv[])
 			return 1;
 		}
 
+#ifdef __ANDROID__
+		// The home screen of the phone does not depend on the games: it starts without a library, and the
+		// library tells what is wrong when it is asked for (see ViewController::goToTab)
+		ViewController::setLibraryError(errorMsg);
+		errorMsg = NULL;
+#else
 		// we can't handle es_systems.cfg file problems inside ES itself, so display the error message then quit
 		window.pushGui(new GuiMsgBox(&window, errorMsg, _("QUIT"), [] { Utils::Platform::quitES(); }));
+#endif
 	}
 
 	SystemConf* systemConf = SystemConf::getInstance();

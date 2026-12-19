@@ -118,6 +118,18 @@ ViewController::~ViewController()
 	sInstance = nullptr;
 }
 
+static std::string sLibraryError;
+
+void ViewController::setLibraryError(const std::string& message)
+{
+	sLibraryError = message;
+}
+
+bool ViewController::libraryUnavailable()
+{
+	return SystemData::getFirstVisibleSystem() == nullptr;
+}
+
 bool ViewController::tabsEnabled() const
 {
 	return Settings::getInstance()->getBool("MainTabs");
@@ -186,6 +198,23 @@ void ViewController::goToTab(MainTab tab)
 
 	if (!tabsEnabled() || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
+
+	if (tab == TAB_LIBRARY && libraryUnavailable())
+	{
+		// Stay where we are: the message is the answer to having asked for the library
+		const std::string message = sLibraryError.empty()
+			? std::string("WE CAN'T FIND ANY SYSTEMS!\nCHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, "
+				"AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION.")
+			: sLibraryError;
+
+		mWindow->pushGui(new GuiMsgBox(mWindow, message, _("OK"), nullptr));
+
+		// (a game that is over would ask for the library again every frame)
+		if (mTab == TAB_GAME)
+			goToTab(TAB_HOME);
+
+		return;
+	}
 
 	if (tab == mTab)
 		return;
@@ -306,6 +335,18 @@ void ViewController::goToStart(bool forceImmediate)
 	bool home = first && tabsEnabled() && Settings::getInstance()->getString("StartupSection") != "library";
 	first = false;
 
+	if (libraryUnavailable())
+	{
+		// Nothing to put in the library: the start is Home, and the library explains itself when asked for
+		if (tabsEnabled())
+		{
+			goToTab(TAB_HOME);
+			mTabAnimating = false;
+			mFadeOpacity = 0;
+		}
+		return;
+	}
+
 	goToStartLibrary(forceImmediate);
 
 	if (home)
@@ -390,6 +431,9 @@ void ViewController::goToSystemView(std::string& systemName, bool forceImmediate
 void ViewController::goToSystemView(SystemData* system, bool forceImmediate)
 {
 	showLibrary();
+	if (system == nullptr)
+		return;
+
 	SystemData* dest = system;
 
 	int systemId = getSystemId(dest);
