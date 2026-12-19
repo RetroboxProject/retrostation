@@ -2063,7 +2063,10 @@ SystemData* SystemData::getSystem(const std::string& name)
 #ifdef __ANDROID__
 	// the apps are the ones installed on the phone, not a system of the configuration file
 	if (Utils::String::compareIgnoreCase(name, "apps") == 0)
+	{
+		AndroidApps::refresh();
 		return AndroidApps::system();
+	}
 #endif
 
 	return nullptr;

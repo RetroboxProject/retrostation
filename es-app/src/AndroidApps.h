@@ -31,6 +31,10 @@ namespace AndroidApps
 	// Changes when an app is installed, removed or changed
 	int version();
 
+	// Every frame: the icons are made in the background, and when some are ready the views that show them are
+	// told to draw them
+	void update();
+
 	// "package/Activity", what "android-launch" takes. Empty when file is not one of these apps.
 	std::string componentOf(const FileData* file);
 

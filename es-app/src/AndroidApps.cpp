@@ -2,6 +2,7 @@
 
 #include "AndroidApps.h"
 
+#include "CacheMaker.h"
 #include "FileData.h"
 #include "ImageIO.h"
 #include "Log.h"
@@ -11,6 +12,8 @@
 #include "platform/android/AndroidBridge.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "views/AppsView.h"
+#include "views/HomeView.h"
 
 #include <algorithm>
 #include <map>
@@ -42,22 +45,31 @@ namespace
 		return Paths::getUserEmulationStationPath() + "/cache/android-apps";
 	}
 
-	// The icon as a PNG file, made once and kept. Empty when there is none.
-	std::string iconFile(const std::string& component, bool overwrite)
+	// The icons are PNG files of the cache folder, made one by one in a thread of their own (the same way as the
+	// thumbnails of the screenshots): the first time, an app is listed without its icon, and gets it when it is made
+	CacheMaker sIcons;
+	unsigned int sIconsSeen = 0;
+
+	std::string iconPath(const std::string& component)
 	{
-		const std::string path = iconCacheDir() + "/" + Utils::String::replace(component, "/", "~") + ".png";
-		if (!overwrite && Utils::FileSystem::exists(path))
-			return path;
+		return iconCacheDir() + "/" + Utils::String::replace(component, "/", "~") + ".png";
+	}
 
-		std::vector<unsigned char> rgba;
-		if (!AndroidBridge::loadAppIcon(component, ICON_SIZE, rgba) || rgba.size() != (size_t)ICON_SIZE * ICON_SIZE * 4)
-			return "";
+	// The path of the icon when it is made, empty while it is not (or when it can not be)
+	std::string iconFile(const std::string& component)
+	{
+		const std::string path = iconPath(component);
 
-		Utils::FileSystem::createDirectory(iconCacheDir());
-		if (!ImageIO::savePngRGBA32(path, rgba.data(), ICON_SIZE, ICON_SIZE))
-			return "";
+		const CacheMaker::State state = sIcons.request(path, [component](const std::string& destination)
+		{
+			std::vector<unsigned char> rgba;
+			if (!AndroidBridge::loadAppIcon(component, ICON_SIZE, rgba) || rgba.size() != (size_t)ICON_SIZE * ICON_SIZE * 4)
+				return false;
 
-		return path;
+			return ImageIO::savePngRGBA32(destination, rgba.data(), ICON_SIZE, ICON_SIZE);
+		});
+
+		return state == CacheMaker::State::Ready ? path : "";
 	}
 }
 
@@ -86,11 +98,15 @@ namespace AndroidApps
 	void refresh()
 	{
 		const int version = AndroidBridge::appsVersion();
-		if (version == sVersion && version != -1)
-			return;
-
 		if (version == -1)
 			return; // the bridge is not ready: try again next time
+
+		// (the icons that were made since are given to their apps too)
+		const unsigned int icons = sIcons.finished();
+		if (version == sVersion && icons == sIconsSeen)
+			return;
+
+		sIconsSeen = icons;
 
 		SystemData* apps = system();
 		FolderData* root = apps->getRootFolder();
@@ -111,8 +127,7 @@ namespace AndroidApps
 
 			entry->setMetadata(MetaDataId::Name, app.label);
 
-			// (when what is installed changed after the first list, an app may have a new icon)
-			const std::string icon = iconFile(app.component, sVersion != -2);
+			const std::string icon = iconFile(app.component);
 			if (!icon.empty())
 			{
 				entry->setMetadata(MetaDataId::Image, icon);
@@ -147,6 +162,17 @@ namespace AndroidApps
 	int version()
 	{
 		return AndroidBridge::appsVersion();
+	}
+
+	void update()
+	{
+		if (sSystem == nullptr || sIcons.finished() == sIconsSeen)
+			return;
+
+		// icons were made: the apps get them, and what shows the apps draws them again
+		refresh();
+		HomeView::invalidate(false);
+		AppsView::invalidate();
 	}
 
 	std::string componentOf(const FileData* file)

@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_GALLERY_VIEW_H
 #define ES_APP_VIEWS_GALLERY_VIEW_H
 
+#include "CacheMaker.h"
 #include "GuiComponent.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
@@ -94,14 +95,8 @@ private:
 	// The thumbnails are small pictures kept in the cache folder, made one by one in a thread of their own: the
 	// screenshots are big and decoding twenty of them to fill the first screen would stop everything
 	std::string thumbnailPath(const Entry& entry) const;
-	void workerLoop();
 
-	std::thread mWorker;
-	std::mutex mLock;
-	std::condition_variable mWake;
-	std::vector<std::pair<std::string, std::string>> mJobs; // the picture and where its thumbnail goes; the newest asked goes first
-	std::set<std::string> mQueued, mDone, mFailed;
-	bool mStop = false;
+	CacheMaker mThumbMaker;
 
 	std::vector<Entry> mEntries;
 	std::vector<Row> mRowList;

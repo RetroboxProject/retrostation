@@ -68,15 +68,6 @@ GalleryView::GalleryView(Window* window)
 
 GalleryView::~GalleryView()
 {
-	{
-		std::unique_lock<std::mutex> lock(mLock);
-		mStop = true;
-		mJobs.clear();
-	}
-
-	mWake.notify_all();
-	if (mWorker.joinable())
-		mWorker.join();
 }
 
 // Where the thumbnail of a screenshot is (it changes with the file, so a replaced picture is made again)
@@ -84,36 +75,6 @@ std::string GalleryView::thumbnailPath(const Entry& entry) const
 {
 	const size_t hash = std::hash<std::string>()(entry.path + "|" + std::to_string(entry.modified));
 	return Paths::getUserEmulationStationPath() + "/cache/gallery/" + std::to_string(hash) + ".jpg";
-}
-
-// Makes the thumbnails that are asked for, the last asked first (what is on the screen)
-void GalleryView::workerLoop()
-{
-	for (;;)
-	{
-		std::pair<std::string, std::string> job;
-		{
-			std::unique_lock<std::mutex> lock(mLock);
-			mWake.wait(lock, [this] { return mStop || !mJobs.empty(); });
-			if (mStop)
-				return;
-
-			job = mJobs.back();
-			mJobs.pop_back();
-		}
-
-		const int side = 480; // enough for a cell at 1080p, and light
-		const bool made = ImageIO::makeJpegThumbnail(job.first, job.second, side);
-
-		if (made)
-			Utils::FileSystem::forgetFile(job.second); // (it was asked for before it existed)
-
-		std::unique_lock<std::mutex> lock(mLock);
-		// (a picture that could not be made small is shown as it is: its thumbnail is itself)
-		mDone.insert(job.second);
-		if (!made)
-			mFailed.insert(job.second);
-	}
 }
 
 // The files of the screenshots system, the newest first
@@ -425,38 +386,21 @@ ImageComponent* GalleryView::thumbnail(int index)
 
 	// the small one, if it is made (else it is asked for, and the cell is empty until then)
 	std::string source = thumbnailPath(mEntries[index]);
+	const std::string original = mEntries[index].path;
+	const int side = 480; // enough for a cell at 1080p, and light
+
+	switch (mThumbMaker.request(source, [original, side](const std::string& destination) { return ImageIO::makeJpegThumbnail(original, destination, side); }))
 	{
-		std::unique_lock<std::mutex> lock(mLock);
+	case CacheMaker::State::Pending:
+		return nullptr;
 
-		if (mFailed.count(source) != 0)
-			source = mEntries[index].path;
-		else if (mDone.count(source) == 0)
-		{
-			if (mQueued.count(source) != 0 || !Utils::FileSystem::exists(source))
-			{
-				if (mQueued.insert(source).second)
-				{
-					Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(source));
-					mJobs.push_back(std::make_pair(mEntries[index].path, source));
+	case CacheMaker::State::Failed:
+		// (a picture that could not be made small is shown as it is: its thumbnail is itself)
+		source = original;
+		break;
 
-					if (!mWorker.joinable())
-						mWorker = std::thread(&GalleryView::workerLoop, this);
-
-					mWake.notify_one();
-				}
-				else
-				{
-					// asked already (maybe when it was on the screen before): it goes first again
-					auto found = std::find_if(mJobs.begin(), mJobs.end(), [&source](const std::pair<std::string, std::string>& job) { return job.second == source; });
-					if (found != mJobs.end())
-						std::rotate(found, found + 1, mJobs.end());
-				}
-
-				return nullptr;
-			}
-
-			mDone.insert(source);
-		}
+	default:
+		break;
 	}
 
 	// a picture covers its cell, and what is outside it is cropped when drawn

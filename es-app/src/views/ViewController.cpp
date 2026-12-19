@@ -1595,6 +1595,10 @@ void ViewController::update(int deltaTime)
 
 	updateTabs();
 
+#ifdef __ANDROID__
+	AndroidApps::update();
+#endif
+
 	if (mCurrentView)
 		mCurrentView->update(deltaTime);
 
