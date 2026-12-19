@@ -24,7 +24,7 @@
 #include "utils/StringUtil.h"
 
 #include "Paths.h"
-#include <FreeImage.h>
+#include "ImageIO.h"
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -102,40 +102,8 @@ void GalleryView::workerLoop()
 			mJobs.pop_back();
 		}
 
-		bool made = false;
-		FREE_IMAGE_FORMAT format = FIF_UNKNOWN;
-#if WIN32
-		format = FreeImage_GetFileTypeU(Utils::String::convertToWideString(job.first).c_str(), 0);
-		FIBITMAP* image = format == FIF_UNKNOWN ? nullptr : FreeImage_LoadU(format, Utils::String::convertToWideString(job.first).c_str());
-#else
-		format = FreeImage_GetFileType(job.first.c_str(), 0);
-		FIBITMAP* image = format == FIF_UNKNOWN ? nullptr : FreeImage_Load(format, job.first.c_str());
-#endif
-		if (image != nullptr)
-		{
-			const int width = (int)FreeImage_GetWidth(image), height = (int)FreeImage_GetHeight(image);
-			const int side = 480; // enough for a cell at 1080p, and light
-			const float ratio = std::min(1.0f, (float)side / (float)std::max(1, std::max(width, height)));
-
-			FIBITMAP* small = FreeImage_Rescale(image, std::max(1, (int)(width * ratio)), std::max(1, (int)(height * ratio)), FILTER_BILINEAR);
-			FreeImage_Unload(image);
-
-			if (small != nullptr)
-			{
-				FIBITMAP* flat = FreeImage_ConvertTo24Bits(small);
-				FreeImage_Unload(small);
-
-				if (flat != nullptr)
-				{
-#if WIN32
-					made = FreeImage_SaveU(FIF_JPEG, flat, Utils::String::convertToWideString(job.second).c_str(), JPEG_QUALITYGOOD) != 0;
-#else
-					made = FreeImage_Save(FIF_JPEG, flat, job.second.c_str(), JPEG_QUALITYGOOD) != 0;
-#endif
-					FreeImage_Unload(flat);
-				}
-			}
-		}
+		const int side = 480; // enough for a cell at 1080p, and light
+		const bool made = ImageIO::makeJpegThumbnail(job.first, job.second, side);
 
 		if (made)
 			Utils::FileSystem::forgetFile(job.second); // (it was asked for before it existed)

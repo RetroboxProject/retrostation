@@ -7,7 +7,7 @@
 #include "Log.h"
 #include "Settings.h"
 #include "SystemData.h"
-#include <FreeImage.h>
+#include "ImageIO.h"
 #include <fstream>
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
@@ -625,89 +625,7 @@ void ImageDownloadHandle::update()
 //you can pass 0 for width or height to keep aspect ratio
 bool resizeImage(const std::string& path, int maxWidth, int maxHeight)
 {
-	// nothing to do
-	if(maxWidth == 0 && maxHeight == 0)
-		return true;
-
-	FREE_IMAGE_FORMAT format = FIF_UNKNOWN;
-	FIBITMAP* image = NULL;
-	
-	//detect the filetype
-#if WIN32
-	format = FreeImage_GetFileTypeU(Utils::String::convertToWideString(path).c_str(), 0);
-	if(format == FIF_UNKNOWN)
-		format = FreeImage_GetFIFFromFilenameU(Utils::String::convertToWideString(path).c_str());
-#else
-	format = FreeImage_GetFileType(path.c_str(), 0);
-	if(format == FIF_UNKNOWN)
-		format = FreeImage_GetFIFFromFilename(path.c_str());
-#endif
-	if(format == FIF_UNKNOWN)
-	{
-		LOG(LogError) << "Error - could not detect filetype for image \"" << path << "\"!";
-		return false;
-	}
-
-	//make sure we can read this filetype first, then load it
-	if(FreeImage_FIFSupportsReading(format))
-	{
-#if WIN32
-		image = FreeImage_LoadU(format, Utils::String::convertToWideString(path).c_str());
-#else
-		image = FreeImage_Load(format, path.c_str());
-#endif
-	}else{
-		LOG(LogError) << "Error - file format reading not supported for image \"" << path << "\"!";
-		return false;
-	}
-
-	float width = (float)FreeImage_GetWidth(image);
-	float height = (float)FreeImage_GetHeight(image);
-
-	if (width == 0 || height == 0)
-	{
-		FreeImage_Unload(image);
-		return true;
-	}
-
-	if(maxWidth == 0)
-		maxWidth = (int)((maxHeight / height) * width);
-	else if(maxHeight == 0)
-		maxHeight = (int)((maxWidth / width) * height);
-	
-	if (width <= maxWidth && height <= maxHeight)
-	{
-		FreeImage_Unload(image);
-		return true;
-	}
-		
-	FIBITMAP* imageRescaled = FreeImage_Rescale(image, maxWidth, maxHeight, FILTER_BILINEAR);
-	FreeImage_Unload(image);
-
-	if(imageRescaled == NULL)
-	{
-		LOG(LogError) << "Could not resize image! (not enough memory? invalid bitdepth?)";
-		return false;
-	}
-
-	bool saved = false;
-	
-	try
-	{
-#if WIN32
-		saved = (FreeImage_SaveU(format, imageRescaled, Utils::String::convertToWideString(path).c_str()) != 0);
-#else
-		saved = (FreeImage_Save(format, imageRescaled, path.c_str()) != 0);
-#endif
-	}
-	catch(...) { }
-
-	FreeImage_Unload(imageRescaled);
-
-	if(!saved)
-		LOG(LogError) << "Failed to save resized image!";
-
-	return saved;
+	return ImageIO::resizeFile(path, maxWidth, maxHeight);
 }
 
 std::string Scraper::getSaveAsPath(FileData* game, const MetaDataId metadataId, const std::string& extension)

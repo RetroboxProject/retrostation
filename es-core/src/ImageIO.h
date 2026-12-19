@@ -3,6 +3,7 @@
 #define ES_CORE_IMAGE_IO
 
 #include <stdlib.h>
+#include <string>
 #include <vector>
 #include "math/Vector2f.h"
 #include "math/Vector2i.h"
@@ -47,6 +48,11 @@ public:
 	static Vector2f adjustPictureSizeF(Vector2f imageSize, Vector2f maxSize, bool externSize = false);
 
 	static bool		getMultiBitmapInformation(const std::string& path, int& totalFrames, int& frameTime);
+
+	// Shrinks the file in place (same format) so it fits maxWidth x maxHeight. A 0 keeps the aspect ratio.
+	static bool		resizeFile(const std::string& path, int maxWidth, int maxHeight);
+	// Writes a JPEG copy of source whose longest side is at most side pixels.
+	static bool		makeJpegThumbnail(const std::string& source, const std::string& destination, int side);
 };
 
 #endif // ES_CORE_IMAGE_IO
