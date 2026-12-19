@@ -22,8 +22,18 @@ else()
 	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.cpp)
 endif()
 
-# Without libVLC, videos are replaced by a stand-in that only shows the snapshot.
-if(NO_VLC)
+# Without libVLC, videos are replaced by a stand-in that only shows the snapshot (Android has its own player).
+if(ANDROID)
+	# The decoders of the system (MediaCodec through the NDK): the component is the same, with another player
+	set(VIDEO_VLC_SOURCE
+		${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponent.cpp
+		${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponentNdk.cpp
+		${CMAKE_CURRENT_SOURCE_DIR}/src/components/NdkVideoPlayer.cpp)
+	set_source_files_properties(
+		${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponent.cpp
+		${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponentNdk.cpp
+		PROPERTIES COMPILE_DEFINITIONS ES_VIDEO_NDK)
+elseif(NO_VLC)
 	set(VIDEO_VLC_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponentStub.cpp)
 else()
 	set(VIDEO_VLC_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponent.cpp)
@@ -335,3 +345,6 @@ endif()
 include_directories(${COMMON_INCLUDE_DIRS})
 add_library(es-core STATIC ${CORE_SOURCES} ${CORE_ANDROID_SOURCES} ${CORE_HEADERS})
 target_link_libraries(es-core ${COMMON_LIBRARIES})
+if(ANDROID)
+	target_link_libraries(es-core mediandk)
+endif()

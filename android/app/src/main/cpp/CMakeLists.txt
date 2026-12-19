@@ -40,7 +40,7 @@ else()
     set(GLES3 ON CACHE BOOL "" FORCE)
     set(CEC OFF CACHE BOOL "" FORCE)
     set(NO_FREEIMAGE ON CACHE BOOL "" FORCE) # stb decodes the images
-    set(NO_VLC ON CACHE BOOL "" FORCE)       # no video yet
+    set(NO_VLC ON CACHE BOOL "" FORCE)       # no libVLC: videos use MediaCodec (see es-core/CMakeLists.txt)
     set(NO_CURL ON CACHE BOOL "" FORCE)      # no network yet (HttpURLConnection later)
     set(NO_OPENSSL ON CACHE BOOL "" FORCE)   # no phone configuration page
     add_subdirectory("${RS_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/es")

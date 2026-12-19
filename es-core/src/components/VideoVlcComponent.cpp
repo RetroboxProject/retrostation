@@ -5,8 +5,10 @@
 #include "utils/StringUtil.h"
 #include "PowerSaver.h"
 #include "Settings.h"
+#ifndef ES_VIDEO_NDK
 #include <vlc/vlc.h>
 #include <vlc/libvlc_version.h>
+#endif
 #include <SDL_mutex.h>
 #include <cmath>
 #include "SystemConf.h"
@@ -24,6 +26,7 @@
 
 libvlc_instance_t* VideoVlcComponent::mVLC = NULL;
 
+#ifndef ES_VIDEO_NDK
 // VLC prepares to render a video frame.
 static void *lock(void *data, void **p_pixels) 
 {
@@ -60,6 +63,8 @@ static void display(void* data, void* id)
 		c->component->onVideoStarted();
 }
 
+#endif // ES_VIDEO_NDK
+
 VideoVlcComponent::VideoVlcComponent(Window* window) : VideoComponent(window), 
 	mMediaPlayer(nullptr), mMedia(nullptr),
 	mTopLeftCrop(0.0f, 0.0f), mBottomRightCrop(1.0f, 1.0f), mContext(nullptr)
@@ -81,6 +86,7 @@ VideoVlcComponent::VideoVlcComponent(Window* window) : VideoComponent(window),
 	init();
 }
 
+#ifndef ES_VIDEO_NDK
 static void mediaplayer_release_async(VideoContext* ctx, libvlc_media_player_t* p_mi)
 {
 	if (p_mi == nullptr)
@@ -94,6 +100,8 @@ static void mediaplayer_release_async(VideoContext* ctx, libvlc_media_player_t* 
 			if (ctx) delete ctx;
 		}).detach();
 }
+
+#endif // ES_VIDEO_NDK
 
 VideoVlcComponent::~VideoVlcComponent()
 {
@@ -643,6 +651,7 @@ void _checkUpgradedVlcVersion()
 }
 #endif
 
+#ifndef ES_VIDEO_NDK // (the player of the system is in VideoVlcComponentNdk.cpp)
 void VideoVlcComponent::init()
 {
 	if (mVLC != nullptr)
@@ -929,6 +938,8 @@ void VideoVlcComponent::stopVideo()
 	AudioManager::setVideoPlaying(false);
 }
 
+#endif // ES_VIDEO_NDK
+
 void VideoVlcComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)
 {
 	using namespace ThemeFlags;
@@ -986,11 +997,13 @@ void VideoVlcComponent::update(int deltaTime)
 	if (mConfig.showSnapshotNoVideo || mConfig.showSnapshotDelay)
 		mStaticImage.update(deltaTime);
 
+#ifndef ES_VIDEO_NDK
 	if (mIsParsing && mMedia != nullptr && libvlc_media_get_parsed_status(mMedia) != 0)
 	{
 		mIsParsing = false;
 		onMediaParsed();
 	}		
+#endif
 	
 	VideoComponent::update(deltaTime);
 }
@@ -1062,6 +1075,7 @@ void VideoVlcComponent::setProperty(const std::string name, const ThemeData::The
 		VideoComponent::setProperty(name, value);
 }
 
+#ifndef ES_VIDEO_NDK
 void VideoVlcComponent::pauseVideo()
 {
 	if (!mIsPlaying && !mIsWaitingForVideoToStart && !mStartDelayed)
@@ -1103,6 +1117,8 @@ bool VideoVlcComponent::isPaused()
 {
 	return !mIsPlaying && !mIsWaitingForVideoToStart && !mStartDelayed && mMedia != NULL;
 }
+
+#endif // ES_VIDEO_NDK
 
 void VideoVlcComponent::setSaturation(float saturation)
 {

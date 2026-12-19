@@ -10,6 +10,7 @@
 struct libvlc_instance_t;
 struct libvlc_media_t;
 struct libvlc_media_player_t;
+class NdkVideoPlayer;
 
 struct VideoContext 
 {
@@ -137,6 +138,8 @@ private:
 	static libvlc_instance_t*		mVLC;
 	libvlc_media_t*					mMedia;
 	libvlc_media_player_t*			mMediaPlayer;
+	NdkVideoPlayer*					mPlayer = nullptr;	// Android: the decoders of the system (VideoVlcComponentNdk.cpp)
+	bool							mMediaOpen = false;
 	VideoContext*					mContext;
 	std::shared_ptr<TextureResource> mTexture;
 
