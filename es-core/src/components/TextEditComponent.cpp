@@ -106,6 +106,21 @@ bool TextEditComponent::hasAnyKeyPressed()
 	return anyKeyPressed;
 }
 
+// Starts the text input; where there is a soft keyboard (Android) it is told where the field is, so the screen
+// moves to keep it in view and not under the keyboard
+void TextEditComponent::startTextInput()
+{
+#ifdef __ANDROID__
+	if (mScreenW > 0 && mScreenH > 0)
+	{
+		SDL_Rect area = { mScreenX, mScreenY, mScreenW, mScreenH };
+		SDL_SetTextInputRect(&area);
+	}
+#endif
+
+	SDL_StartTextInput();
+}
+
 void TextEditComponent::startEditing()
 {
 	if (mEditing)
@@ -119,7 +134,7 @@ void TextEditComponent::startEditing()
 	else
 	{
 		mDeferTextInputStart = false;
-		SDL_StartTextInput();
+		startTextInput();
 	}
 
 	mEditing = true;
@@ -238,7 +253,7 @@ void TextEditComponent::update(int deltaTime)
 	{
 		if (!hasAnyKeyPressed())
 		{
-			SDL_StartTextInput();
+			startTextInput();
 			mDeferTextInputStart = false;
 		}
 	}
@@ -320,6 +335,7 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = getTransform() * parentTrans;
 
 	auto rect = Renderer::getScreenRect(trans, mSize);
+	mScreenX = rect.x; mScreenY = rect.y; mScreenW = rect.w; mScreenH = rect.h;
 	if (!Renderer::isVisibleOnScreen(rect))
 		return;
 

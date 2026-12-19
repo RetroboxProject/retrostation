@@ -229,13 +229,16 @@ namespace AndroidBridge
 			const std::string text = toString(env, line);
 			env->DeleteLocalRef(line);
 
+			// "component<TAB>stamp<TAB>label"
 			const size_t tab = text.find('\t');
-			if (tab == std::string::npos)
+			const size_t tab2 = tab == std::string::npos ? std::string::npos : text.find('\t', tab + 1);
+			if (tab2 == std::string::npos)
 				continue;
 
 			AppInfo app;
 			app.component = text.substr(0, tab);
-			app.label = text.substr(tab + 1);
+			app.stamp = text.substr(tab + 1, tab2 - tab - 1);
+			app.label = text.substr(tab2 + 1);
 			apps.push_back(app);
 		}
 

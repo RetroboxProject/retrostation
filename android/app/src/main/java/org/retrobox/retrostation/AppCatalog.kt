@@ -17,7 +17,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * and a version number that changes whenever an app is installed, removed or changed.
  */
 object AppCatalog {
-    data class Entry(val component: String, val label: String)
+    /** [stamp] is when the package was last updated: what changes when its icon may have. */
+    data class Entry(val component: String, val label: String, val stamp: Long)
 
     const val ICON_SIZE = 192
     private const val ICON_CACHE_BYTES = 32 * 1024 * 1024
@@ -63,7 +64,7 @@ object AppCatalog {
             .filter { it.activityInfo.packageName != context.packageName }
             .map {
                 val component = ComponentName(it.activityInfo.packageName, it.activityInfo.name)
-                Entry(component.flattenToString(), cleanLabel(it.loadLabel(pm).toString()))
+                Entry(component.flattenToString(), cleanLabel(it.loadLabel(pm).toString()), updateStamp(pm, it.activityInfo.packageName))
             }
             .sortedBy { it.label.lowercase() }
 
@@ -107,7 +108,14 @@ object AppCatalog {
         return rgba
     }
 
-    // The bridge sends "component<TAB>label" lines: neither may hold a tab or a line break
+    private fun updateStamp(pm: PackageManager, packageName: String): Long =
+        try {
+            pm.getPackageInfo(packageName, 0).lastUpdateTime
+        } catch (e: PackageManager.NameNotFoundException) {
+            0L
+        }
+
+    // The bridge sends "component<TAB>stamp<TAB>label" lines: the label may not hold a tab or a line break
     private fun cleanLabel(label: String): String =
         label.replace(Regex("[\\t\\r\\n]"), " ").trim()
 }

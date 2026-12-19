@@ -29,6 +29,7 @@ namespace AndroidBridge
 	{
 		std::string component; // "package/Activity": what "android-launch" takes
 		std::string label;
+		std::string stamp; // changes when the app is updated (its icon may have changed with it)
 	};
 
 	// The apps that have a launcher icon, sorted by label

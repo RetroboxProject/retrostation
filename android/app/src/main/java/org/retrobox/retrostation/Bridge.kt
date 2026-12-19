@@ -39,11 +39,11 @@ object Bridge {
         return current.run(command)
     }
 
-    /** The launcher apps, one "component<TAB>label" line each, sorted by label. */
+    /** The launcher apps, one "component<TAB>stamp<TAB>label" line each, sorted by label. */
     @JvmStatic
     fun listApps(): Array<String> {
         val current = context ?: return emptyArray()
-        return AppCatalog.list(current).map { it.component + "\t" + it.label }.toTypedArray()
+        return AppCatalog.list(current).map { it.component + "\t" + it.stamp + "\t" + it.label }.toTypedArray()
     }
 
     /** [size] x [size] RGBA bytes of the icon of an app, or null. */

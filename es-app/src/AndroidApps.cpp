@@ -50,15 +50,16 @@ namespace
 	CacheMaker sIcons;
 	unsigned int sIconsSeen = 0;
 
-	std::string iconPath(const std::string& component)
+	// (the stamp of the app is in the name: an app that is updated gets its icon made again)
+	std::string iconPath(const std::string& component, const std::string& stamp)
 	{
-		return iconCacheDir() + "/" + Utils::String::replace(component, "/", "~") + ".png";
+		return iconCacheDir() + "/" + Utils::String::replace(component, "/", "~") + "." + stamp + ".png";
 	}
 
 	// The path of the icon when it is made, empty while it is not (or when it can not be)
-	std::string iconFile(const std::string& component)
+	std::string iconFile(const std::string& component, const std::string& stamp)
 	{
-		const std::string path = iconPath(component);
+		const std::string path = iconPath(component, stamp);
 
 		const CacheMaker::State state = sIcons.request(path, [component](const std::string& destination)
 		{
@@ -127,7 +128,7 @@ namespace AndroidApps
 
 			entry->setMetadata(MetaDataId::Name, app.label);
 
-			const std::string icon = iconFile(app.component);
+			const std::string icon = iconFile(app.component, app.stamp);
 			if (!icon.empty())
 			{
 				entry->setMetadata(MetaDataId::Image, icon);
