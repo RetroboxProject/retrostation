@@ -2,7 +2,9 @@
 #ifndef ES_CORE_HTTP_REQ_H
 #define ES_CORE_HTTP_REQ_H
 
+#ifndef ES_NO_CURL
 #include <curl/curl.h>
+#endif
 #include <map>
 #include <sstream>
 #include <fstream>
@@ -134,14 +136,18 @@ private:
 
 	//god dammit libcurl why can't you have some way to check the status of an individual handle
 	//why do I have to handle ALL messages at once
+#ifndef ES_NO_CURL
 	static std::map<CURL*, HttpReq*> s_requests;
 
 	static CURLM* s_multi_handle;
+#endif
 
 	void onError(const char* msg);
 	bool mQuietErrors = false;
 
+#ifndef ES_NO_CURL
 	CURL* mHandle;
+#endif
 
 	Status mStatus;
 

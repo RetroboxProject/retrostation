@@ -1,5 +1,19 @@
 project("core")
 
+# Without libcurl (Android), requests fail until a platform backend replaces the stand-in.
+if(NO_CURL)
+	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReqStub.cpp)
+else()
+	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.cpp)
+endif()
+
+# Without libVLC, videos are replaced by a stand-in that only shows the snapshot.
+if(NO_VLC)
+	set(VIDEO_VLC_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponentStub.cpp)
+else()
+	set(VIDEO_VLC_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponent.cpp)
+endif()
+
 set(CORE_HEADERS	
 	${CMAKE_CURRENT_SOURCE_DIR}/src/AsyncHandle.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/AudioManager.h
@@ -152,7 +166,7 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/CECInput.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/GuiComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/HelpStyle.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.cpp
+	${HTTP_REQ_SOURCE}
 	${CMAKE_CURRENT_SOURCE_DIR}/src/ImageIO.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/InputConfig.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/InputManager.cpp
@@ -217,7 +231,7 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/TextEditComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoPlayerComponent.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/components/VideoVlcComponent.cpp
+	${VIDEO_VLC_SOURCE}
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/VolumeInfoComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScrollbarComponent.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/components/MultiLineMenuEntry.cpp

@@ -9,7 +9,9 @@
 #include <nanosvg/nanosvgrast.h>
 #include <string.h>
 #include <algorithm>
+#ifndef ES_NO_VLC
 #include <vlc/vlc.h>
+#endif
 
 #include "Settings.h"
 #include "utils/ZipFile.h"
@@ -315,7 +317,7 @@ bool TextureData::updateFromExternalRGBA(unsigned char* dataRGBA, size_t width, 
 // Avoid multiple extraction in the same file at the same time
 static Utils::StringListLockType mImageExtractorLock;
 
-#if WIN32
+#if WIN32 && !defined(ES_NO_VLC)
 extern void _checkUpgradedVlcVersion();
 #endif
 
@@ -340,6 +342,7 @@ bool TextureData::loadFromVideo()
 	{
 		Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(localFile));
 
+#ifndef ES_NO_VLC
 		libvlc_instance_t *vlcInstance = nullptr;
 		libvlc_media_t *vlcMedia = nullptr;
 		libvlc_media_player_t *vlcMediaPlayer = nullptr;
@@ -405,6 +408,7 @@ bool TextureData::loadFromVideo()
 		libvlc_media_player_release(vlcMediaPlayer);
 		libvlc_media_release(vlcMedia);
 		libvlc_release(vlcInstance);
+#endif // ES_NO_VLC
 	}
 
 	if (Utils::FileSystem::exists(localFile))
