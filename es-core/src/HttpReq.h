@@ -151,6 +151,10 @@ private:
 
 	Status mStatus;
 
+#ifdef __ANDROID__
+	int mId; // the request of the network of the phone (see AndroidBridge::Http)
+#endif
+
 	// string steam mode
 	std::stringstream mContent;
 

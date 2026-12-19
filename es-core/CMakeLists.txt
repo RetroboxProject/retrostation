@@ -12,8 +12,11 @@ else()
 	set(VOLUME_CONTROL_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/VolumeControl.cpp)
 endif()
 
-# Without libcurl (Android), requests fail until a platform backend replaces the stand-in.
-if(NO_CURL)
+# Without libcurl, requests fail with a stand-in, unless the platform has a backend (Android has one).
+if(ANDROID)
+	# HttpURLConnection, through the bridge
+	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReqAndroid.cpp)
+elseif(NO_CURL)
 	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReqStub.cpp)
 else()
 	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReq.cpp)

@@ -56,4 +56,35 @@ object Bridge {
     /** Changes whenever the installed apps change: compare it, do not interpret it. */
     @JvmStatic
     fun appsVersion(): Int = AppCatalog.version()
+
+    // ---- Network (the details are in HttpClient) ----
+
+    @JvmStatic
+    fun httpStart(
+        url: String,
+        postData: ByteArray?,
+        headers: Array<String>,
+        userAgent: String,
+        connectTimeoutMs: Int,
+        verifySsl: Boolean,
+        outputPath: String,
+    ): Int = HttpClient.start(url, postData, headers, userAgent, connectTimeoutMs, verifySsl, outputPath)
+
+    @JvmStatic
+    fun httpPoll(id: Int): LongArray = HttpClient.poll(id)
+
+    @JvmStatic
+    fun httpError(id: Int): String = HttpClient.error(id)
+
+    @JvmStatic
+    fun httpHeaders(id: Int): Array<String> = HttpClient.headers(id)
+
+    @JvmStatic
+    fun httpBody(id: Int): ByteArray? = HttpClient.body(id)
+
+    @JvmStatic
+    fun httpRelease(id: Int) = HttpClient.release(id)
+
+    @JvmStatic
+    fun httpResetCookies() = HttpClient.resetCookies()
 }

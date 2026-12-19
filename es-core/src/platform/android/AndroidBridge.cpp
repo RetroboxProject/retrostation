@@ -26,6 +26,13 @@ namespace
 	jmethodID sListAppsMethod = nullptr;
 	jmethodID sAppIconMethod = nullptr;
 	jmethodID sAppsVersionMethod = nullptr;
+	jmethodID sHttpStartMethod = nullptr;
+	jmethodID sHttpPollMethod = nullptr;
+	jmethodID sHttpErrorMethod = nullptr;
+	jmethodID sHttpHeadersMethod = nullptr;
+	jmethodID sHttpBodyMethod = nullptr;
+	jmethodID sHttpReleaseMethod = nullptr;
+	jmethodID sHttpResetCookiesMethod = nullptr;
 
 	bool startsWith(const std::string& text, const char* prefix)
 	{
@@ -73,6 +80,13 @@ namespace
 	{
 		return env != nullptr && sBridgeClass != nullptr && sRunMethod != nullptr && sListAppsMethod != nullptr &&
 			sAppIconMethod != nullptr && sAppsVersionMethod != nullptr;
+	}
+
+	bool isHttpReady(JNIEnv* env)
+	{
+		return env != nullptr && sBridgeClass != nullptr && sHttpStartMethod != nullptr && sHttpPollMethod != nullptr &&
+			sHttpErrorMethod != nullptr && sHttpHeadersMethod != nullptr && sHttpBodyMethod != nullptr &&
+			sHttpReleaseMethod != nullptr && sHttpResetCookiesMethod != nullptr;
 	}
 
 	// True when the call threw: the exception is logged and cleared
@@ -171,7 +185,18 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sAppIconMethod = findStatic(env, "appIcon", "(Ljava/lang/String;I)[B");
 	sAppsVersionMethod = findStatic(env, "appsVersion", "()I");
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod) ? JNI_VERSION_1_6 : JNI_ERR;
+	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
+	sHttpPollMethod = findStatic(env, "httpPoll", "(I)[J");
+	sHttpErrorMethod = findStatic(env, "httpError", "(I)Ljava/lang/String;");
+	sHttpHeadersMethod = findStatic(env, "httpHeaders", "(I)[Ljava/lang/String;");
+	sHttpBodyMethod = findStatic(env, "httpBody", "(I)[B");
+	sHttpReleaseMethod = findStatic(env, "httpRelease", "(I)V");
+	sHttpResetCookiesMethod = findStatic(env, "httpResetCookies", "()V");
+
+	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
+		sHttpReleaseMethod && sHttpResetCookiesMethod;
+
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -282,6 +307,165 @@ namespace AndroidBridge
 
 		const jint version = env->CallStaticIntMethod(sBridgeClass, sAppsVersionMethod);
 		return failed(env) ? -1 : static_cast<int>(version);
+	}
+
+	namespace Http
+	{
+		int start(const Request& request)
+		{
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return -1;
+
+			jstring url = env->NewStringUTF(request.url.c_str());
+			jstring agent = env->NewStringUTF(request.userAgent.c_str());
+			jstring output = env->NewStringUTF(request.outputPath.c_str());
+
+			jbyteArray post = nullptr;
+			if (!request.postData.empty())
+			{
+				post = env->NewByteArray(static_cast<jsize>(request.postData.size()));
+				env->SetByteArrayRegion(post, 0, static_cast<jsize>(request.postData.size()), reinterpret_cast<const jbyte*>(request.postData.data()));
+			}
+
+			jclass stringClass = env->FindClass("java/lang/String");
+			jobjectArray headers = env->NewObjectArray(static_cast<jsize>(request.headers.size()), stringClass, nullptr);
+			for (size_t i = 0; i < request.headers.size(); i++)
+			{
+				jstring header = env->NewStringUTF(request.headers[i].c_str());
+				env->SetObjectArrayElement(headers, static_cast<jsize>(i), header);
+				env->DeleteLocalRef(header);
+			}
+
+			jint id = -1;
+			if (url != nullptr && agent != nullptr && output != nullptr && headers != nullptr)
+				id = env->CallStaticIntMethod(sBridgeClass, sHttpStartMethod, url, post, headers, agent,
+					static_cast<jint>(request.connectTimeoutMs), static_cast<jboolean>(request.verifySsl), output);
+
+			const bool threw = failed(env);
+
+			if (url != nullptr) env->DeleteLocalRef(url);
+			if (agent != nullptr) env->DeleteLocalRef(agent);
+			if (output != nullptr) env->DeleteLocalRef(output);
+			if (post != nullptr) env->DeleteLocalRef(post);
+			if (headers != nullptr) env->DeleteLocalRef(headers);
+			env->DeleteLocalRef(stringClass);
+
+			return threw ? -1 : static_cast<int>(id);
+		}
+
+		bool poll(int id, Progress& progress)
+		{
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return false;
+
+			jlongArray values = static_cast<jlongArray>(env->CallStaticObjectMethod(sBridgeClass, sHttpPollMethod, static_cast<jint>(id)));
+			if (failed(env) || values == nullptr)
+				return false;
+
+			jlong data[4] = { FAILED, 0, 0, -1 };
+			if (env->GetArrayLength(values) >= 4)
+				env->GetLongArrayRegion(values, 0, 4, data);
+			env->DeleteLocalRef(values);
+
+			progress.state = static_cast<int>(data[0]);
+			progress.status = static_cast<int>(data[1]);
+			progress.position = data[2];
+			progress.total = data[3];
+			return true;
+		}
+
+		std::string error(int id)
+		{
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return "the bridge is not ready";
+
+			jstring text = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sHttpErrorMethod, static_cast<jint>(id)));
+			if (failed(env))
+				return "";
+
+			const std::string result = toString(env, text);
+			if (text != nullptr)
+				env->DeleteLocalRef(text);
+			return result;
+		}
+
+		std::vector<std::pair<std::string, std::string>> headers(int id)
+		{
+			std::vector<std::pair<std::string, std::string>> result;
+
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return result;
+
+			jobjectArray lines = static_cast<jobjectArray>(env->CallStaticObjectMethod(sBridgeClass, sHttpHeadersMethod, static_cast<jint>(id)));
+			if (failed(env) || lines == nullptr)
+				return result;
+
+			const jsize count = env->GetArrayLength(lines);
+			for (jsize i = 0; i < count; i++)
+			{
+				jstring line = static_cast<jstring>(env->GetObjectArrayElement(lines, i));
+				const std::string text = toString(env, line);
+				env->DeleteLocalRef(line);
+
+				const size_t tab = text.find('\t');
+				if (tab != std::string::npos)
+					result.push_back(std::make_pair(text.substr(0, tab), text.substr(tab + 1)));
+			}
+
+			env->DeleteLocalRef(lines);
+			return result;
+		}
+
+		bool body(int id, std::string& content)
+		{
+			content.clear();
+
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return false;
+
+			jbyteArray bytes = static_cast<jbyteArray>(env->CallStaticObjectMethod(sBridgeClass, sHttpBodyMethod, static_cast<jint>(id)));
+			if (failed(env) || bytes == nullptr)
+				return false;
+
+			const jsize length = env->GetArrayLength(bytes);
+			content.resize(static_cast<size_t>(length));
+			if (length > 0)
+				env->GetByteArrayRegion(bytes, 0, length, reinterpret_cast<jbyte*>(&content[0]));
+			env->DeleteLocalRef(bytes);
+			return true;
+		}
+
+		void release(int id)
+		{
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return;
+
+			env->CallStaticVoidMethod(sBridgeClass, sHttpReleaseMethod, static_cast<jint>(id));
+			failed(env);
+		}
+
+		void resetCookies()
+		{
+			ScopedEnv scoped;
+			JNIEnv* env = scoped.get();
+			if (!isHttpReady(env))
+				return;
+
+			env->CallStaticVoidMethod(sBridgeClass, sHttpResetCookiesMethod);
+			failed(env);
+		}
 	}
 }
 

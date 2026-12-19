@@ -5,6 +5,7 @@
 #ifdef __ANDROID__
 
 #include <string>
+#include <utility>
 #include <vector>
 
 // The C++ side of the bridge to the Android app (android/app/src/main/java/.../Bridge.kt).
@@ -41,6 +42,45 @@ namespace AndroidBridge
 	// Changes whenever an app is installed, removed or changed: compare it with the value taken
 	// along with the list, do not interpret it. -1 when the bridge is not ready.
 	int appsVersion();
+
+	// ---- Network (HttpURLConnection on the Kotlin side: see HttpClient.kt) ----
+	//
+	// A request is started and polled, never waited for in here.
+	namespace Http
+	{
+		struct Request
+		{
+			std::string url;
+			std::string postData;                // a POST when it is not empty
+			std::vector<std::string> headers;    // "Name: value"
+			std::string userAgent;
+			int connectTimeoutMs = 10000;
+			bool verifySsl = false;
+			std::string outputPath;              // the answer goes to this file; empty: it is kept in memory
+		};
+
+		enum State { RUNNING = 0, DONE = 1, FAILED = 2 };
+
+		struct Progress
+		{
+			int state = FAILED;
+			int status = 0;                      // the HTTP status, when DONE
+			long long position = 0;              // bytes received
+			long long total = -1;                // bytes to receive, -1 when not known
+		};
+
+		// The id of the request, or -1 when it could not be started
+		int start(const Request& request);
+		bool poll(int id, Progress& progress);
+
+		std::string error(int id);
+		std::vector<std::pair<std::string, std::string>> headers(int id);
+		bool body(int id, std::string& content);
+
+		// Lets go of the request (it is stopped when it is still running)
+		void release(int id);
+		void resetCookies();
+	}
 }
 
 #endif // __ANDROID__
