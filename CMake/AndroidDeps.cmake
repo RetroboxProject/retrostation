@@ -40,6 +40,13 @@ FetchContent_MakeAvailable(freetype)
 set(FREETYPE_INCLUDE_DIRS "${freetype_SOURCE_DIR}/include")
 set(FREETYPE_LIBRARIES freetype)
 
+# SDL2_mixer built as a static library asks for the target SDL2::SDL2-static. Our SDL2 is the
+# shared one, so without this name SDL2_mixer falls back to its own find module, which ends up
+# with the bare string "SDL2::SDL2" as a file to link and Ninja stops on it.
+if(NOT TARGET SDL2::SDL2-static)
+    add_library(SDL2::SDL2-static ALIAS SDL2)
+endif()
+
 # SDL2_mixer, with the decoders it carries itself (WAV, MP3 and Ogg Vorbis through stb)
 set(SDL2MIXER_VENDORED ON CACHE BOOL "" FORCE)
 set(SDL2MIXER_INSTALL OFF CACHE BOOL "" FORCE)
