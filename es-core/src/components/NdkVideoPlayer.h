@@ -31,7 +31,8 @@ public:
 	static bool probe(const std::string& path, Info& info);
 
 	// The frames are delivered scaled to outWidth x outHeight. The thread starts at once, playing
-	NdkVideoPlayer(const std::string& path, int outWidth, int outHeight, int64_t startUs, LockFn lock, UnlockFn unlock, DisplayFn display, void* data);
+	// (with its sound if playAudio is set and the file has any)
+	NdkVideoPlayer(const std::string& path, int outWidth, int outHeight, int64_t startUs, bool playAudio, LockFn lock, UnlockFn unlock, DisplayFn display, void* data);
 
 	// Stops the thread (and waits for it)
 	~NdkVideoPlayer();
@@ -52,6 +53,7 @@ private:
 	int mOutWidth;
 	int mOutHeight;
 	int64_t mStartUs;
+	bool mPlayAudio;
 
 	LockFn mLock;
 	UnlockFn mUnlock;

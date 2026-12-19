@@ -7,6 +7,7 @@
 #include "components/VideoVlcComponent.h"
 
 #include "components/NdkVideoPlayer.h"
+#include "AudioManager.h"
 #include "ImageIO.h"
 #include "PowerSaver.h"
 #include "Settings.h"
@@ -145,7 +146,15 @@ void VideoVlcComponent::onMediaParsed()
 	// the videos of a playlist begin with a fader: it is skipped
 	const bool skipFader = mPlaylist != nullptr && mConfig.startDelay == 0 && !mConfig.showSnapshotDelay && !mConfig.showSnapshotNoVideo;
 
-	mPlayer = new NdkVideoPlayer(mPlayingVideoPath, (int)mVideoWidth, (int)mVideoHeight, skipFader ? 700000 : 0, lock, unlock, display, (void*)mContext);
+	// the sound, with the same rules as with libVLC
+	const bool wantsAudio = getPlayAudio() && (mScreensaverMode || Settings::getInstance()->getBool("VideoAudio")) && !(mScreensaverMode && Settings::getInstance()->getBool("ScreenSaverVideoMute"));
+
+	mPlayer = new NdkVideoPlayer(mPlayingVideoPath, (int)mVideoWidth, (int)mVideoHeight, skipFader ? 700000 : 0, wantsAudio, lock, unlock, display, (void*)mContext);
+
+	// the music goes down while the video has sound
+	mVideoHasAudio = wantsAudio && info.hasAudio;
+	if (mVideoHasAudio)
+		AudioManager::setVideoPlaying(true);
 }
 
 void VideoVlcComponent::startVideo()
@@ -190,6 +199,12 @@ void VideoVlcComponent::stopVideo()
 	mPlayer = nullptr;
 	mContext = nullptr;
 
+	if (mVideoHasAudio)
+	{
+		mVideoHasAudio = false;
+		AudioManager::setVideoPlaying(false);
+	}
+
 	if (mMediaOpen)
 	{
 		mMediaOpen = false;
@@ -215,6 +230,9 @@ void VideoVlcComponent::pauseVideo()
 	{
 		mPlayer->pause();
 		PowerSaver::resume();
+
+		if (mVideoHasAudio)
+			AudioManager::setVideoPlaying(false);
 	}
 }
 
@@ -232,6 +250,9 @@ void VideoVlcComponent::resumeVideo()
 	mIsPlaying = true;
 	mPlayer->resume();
 	PowerSaver::pause();
+
+	if (mVideoHasAudio)
+		AudioManager::setVideoPlaying(true);
 }
 
 bool VideoVlcComponent::isPaused()

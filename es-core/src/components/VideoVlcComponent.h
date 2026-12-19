@@ -140,6 +140,7 @@ private:
 	libvlc_media_player_t*			mMediaPlayer;
 	NdkVideoPlayer*					mPlayer = nullptr;	// Android: the decoders of the system (VideoVlcComponentNdk.cpp)
 	bool							mMediaOpen = false;
+	bool							mVideoHasAudio = false; // (it lowers the music while it plays)
 	VideoContext*					mContext;
 	std::shared_ptr<TextureResource> mTexture;
 
