@@ -1,5 +1,13 @@
 project("emulationstation")
 
+# Without OpenSSL there is no HTTPS: the phone configuration page reports itself as unavailable.
+if(NO_OPENSSL)
+	set(MOBILE_CONFIG_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/services/MobileConfigServerStub.cpp)
+else()
+	set(MOBILE_CONFIG_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/services/MobileConfigServer.cpp)
+endif()
+
+
 if(WIN32)
 
 	option(INJECT_VERSION "Inject Version" OFF)
@@ -227,7 +235,7 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/LangParser.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/KeyboardMapping.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/services/HttpServerThread.cpp	
-	${CMAKE_CURRENT_SOURCE_DIR}/src/services/MobileConfigServer.cpp
+	${MOBILE_CONFIG_SOURCE}
 	${CMAKE_CURRENT_SOURCE_DIR}/src/services/MobileConfigSchema.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/services/MobileConfigPages.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/services/HttpApi.cpp
@@ -310,7 +318,7 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardLayout.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAchievementsPage.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiMobileConfig.cpp
-	${CMAKE_SOURCE_DIR}/external/qrcodegen/qrcodegen.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/../external/qrcodegen/qrcodegen.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSaveState.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFileBrowser.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiFavoriteMusicSelector.cpp
@@ -410,7 +418,13 @@ if(BATOCERA)
 	)
 endif()
 
-add_executable(emulationstation ${ES_SOURCES} ${ES_HEADERS})
+if(ANDROID)
+	# SDL's Java side loads "main" and calls SDL_main in it
+	add_library(emulationstation SHARED ${ES_SOURCES} ${ES_HEADERS})
+	set_target_properties(emulationstation PROPERTIES OUTPUT_NAME main)
+else()
+	add_executable(emulationstation ${ES_SOURCES} ${ES_HEADERS})
+endif()
 target_link_libraries(emulationstation ${COMMON_LIBRARIES} es-core)
 
 # special properties for Windows builds
@@ -429,9 +443,11 @@ endif()
 #-------------------------------------------------------------------------------
 # set up CPack install stuff so `make install` does something useful
 
+if(NOT ANDROID)
 install(TARGETS emulationstation
     RUNTIME
     DESTINATION bin)
+endif()
 
 INCLUDE(InstallRequiredSystemLibraries)
 

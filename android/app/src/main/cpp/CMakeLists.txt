@@ -22,12 +22,26 @@ set(SDL_STATIC OFF CACHE BOOL "" FORCE)
 set(SDL_TEST OFF CACHE BOOL "" FORCE)
 add_subdirectory("${SDL2_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/SDL2")
 
-# SDLActivity runs the function SDL_main() of the library called "main".
-# Milestone 2 replaces station_main.cpp with the EmulationStation sources (see android/README.md).
-add_library(main SHARED
-    station_main.cpp
-    "${RS_ROOT}/es-core/src/platform/android/AndroidBridge.cpp"
-)
+option(RS_SKELETON "Build the small app grid (station_main.cpp) instead of EmulationStation" OFF)
 
-target_include_directories(main PRIVATE "${RS_ROOT}/es-core/src")
-target_link_libraries(main PRIVATE SDL2::SDL2 log android)
+if(RS_SKELETON)
+    # SDLActivity runs the function SDL_main() of the library called "main".
+    add_library(main SHARED
+        station_main.cpp
+        "${RS_ROOT}/es-core/src/platform/android/AndroidBridge.cpp"
+    )
+
+    target_include_directories(main PRIVATE "${RS_ROOT}/es-core/src")
+    target_link_libraries(main PRIVATE SDL2::SDL2 log android)
+else()
+    # EmulationStation itself: the root project builds libmain.so (see CMake/AndroidDeps.cmake
+    # for what it fetches). What Android cannot use is switched off, and each switch has a
+    # stand-in that keeps the code compiling.
+    set(GLES3 ON CACHE BOOL "" FORCE)
+    set(CEC OFF CACHE BOOL "" FORCE)
+    set(NO_FREEIMAGE ON CACHE BOOL "" FORCE) # stb decodes the images
+    set(NO_VLC ON CACHE BOOL "" FORCE)       # no video yet
+    set(NO_CURL ON CACHE BOOL "" FORCE)      # no network yet (HttpURLConnection later)
+    set(NO_OPENSSL ON CACHE BOOL "" FORCE)   # no phone configuration page
+    add_subdirectory("${RS_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/es")
+endif()

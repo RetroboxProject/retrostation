@@ -71,7 +71,7 @@ void AudioManager::init()
 	mPlayingSystemThemeSong = "none";
 	std::deque<std::string> mLastPlayed;
 
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
 	// PulseAudio before ALSA: on a PulseAudio system, ALSA's default device goes through
 	// the pulse plugin, which adds its own buffering on top of SDL's
 	SDL_SetHint(SDL_HINT_AUDIODRIVER, "pipewire,pulseaudio,alsa");

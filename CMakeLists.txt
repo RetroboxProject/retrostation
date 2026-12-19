@@ -16,6 +16,7 @@ if(OPENGL_OPTION_COUNT GREATER 1)
 endif()
 option(RPI "Set to ON to enable the Raspberry PI video player (omxplayer)" ${RPI})
 option(CEC "CEC" ON)
+option(NO_OPENSSL "Set to ON to build without OpenSSL: no phone configuration page" OFF)
 option(NO_CURL "Set to ON to build without libcurl: every HTTP request fails" OFF)
 option(NO_VLC "Set to ON to build without libVLC: videos show their snapshot only" OFF)
 option(NO_FREEIMAGE "Set to ON to decode and write images with stb only (no FreeImage)" OFF)
@@ -186,6 +187,14 @@ endif()
 
 #finding necessary packages
 #-------------------------------------------------------------------------------
+if(ANDROID)
+    # Android has no system packages to find: the NDK provides GLES/EGL, and the
+    # rest comes from the Gradle module's CMake (SDL2) or is fetched.
+    if(NOT GLSystem MATCHES "OpenGL ES 3.0")
+        message(FATAL_ERROR "The Android build needs -DGLES3=ON")
+    endif()
+    include(${CMAKE_CURRENT_SOURCE_DIR}/CMake/AndroidDeps.cmake)
+else()
 if(${GLSystem} MATCHES "Desktop OpenGL")
     find_package(OpenGL REQUIRED)
 elseif(${GLSystem} MATCHES "OpenGL ES 3.0")
@@ -196,36 +205,42 @@ else()
     find_package(OpenGLES REQUIRED)
 endif()
 find_package(Freetype REQUIRED)
-if(NO_FREEIMAGE)
-    add_definitions(-DES_NO_FREEIMAGE)
-else()
-    find_package(FreeImage REQUIRED)
-endif()
 # batocera / background musics
 find_package(SDL2MIXER REQUIRED)
 # batocera / customisations
 find_package(SDL2 REQUIRED)
+find_package(RapidJSON REQUIRED)
+endif()
+
+if(NO_FREEIMAGE)
+    add_definitions(-DES_NO_FREEIMAGE)
+elseif(NOT ANDROID)
+    find_package(FreeImage REQUIRED)
+endif()
 if(NO_CURL)
     add_definitions(-DES_NO_CURL)
-else()
+elseif(NOT ANDROID)
     find_package(CURL REQUIRED)
 endif()
 # the phone configuration page is served over HTTPS (services/MobileConfigServer.cpp): httplib with OpenSSL
-find_package(OpenSSL REQUIRED)
-add_definitions(-DCPPHTTPLIB_OPENSSL_SUPPORT)
+if(NO_OPENSSL)
+    add_definitions(-DES_NO_OPENSSL)
+elseif(NOT ANDROID)
+    find_package(OpenSSL REQUIRED)
+    add_definitions(-DCPPHTTPLIB_OPENSSL_SUPPORT)
+endif()
 if(NO_VLC)
     add_definitions(-DES_NO_VLC)
-else()
+elseif(NOT ANDROID)
     find_package(VLC REQUIRED)
 endif()
-find_package(RapidJSON REQUIRED)
 
 # FriBidi is only used to reorder right-to-left scripts (Arabic, Hebrew) at render time.
 # It is optional on purpose: when it is missing, Font.cpp falls back on tryFastBidi(), which
 # is what every build used before RTL support was added. pkg-config is a Unix mechanism and
 # the Windows dependency package does not ship FriBidi, so this must never be REQUIRED.
 find_package(PkgConfig QUIET)
-if(PKG_CONFIG_FOUND)
+if(PKG_CONFIG_FOUND AND NOT ANDROID)
 	pkg_check_modules(FRIBIDI QUIET fribidi)
 endif()
 
@@ -236,7 +251,7 @@ else()
 	MESSAGE("-- FriBidi not found, falling back on the built-in right-to-left reordering")
 endif()
 
-if(NOT WIN32)
+if(NOT WIN32 AND NOT ANDROID)
 	if(ENABLE_PULSE)
 	  MESSAGE("pulse audio enabled")
 	  find_package(PulseAudio REQUIRED)
@@ -285,7 +300,7 @@ if(NOT WIN32)
 endif()
 
 #add ALSA for Linux
-if(${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+if(${CMAKE_SYSTEM_NAME} MATCHES "Linux" AND NOT ANDROID)
     find_package(ALSA REQUIRED)
 endif()
 
@@ -404,7 +419,7 @@ if(CEC)
 endif()
 
 #add ALSA for Linux
-if(${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+if(${CMAKE_SYSTEM_NAME} MATCHES "Linux" AND NOT ANDROID)
     LIST(APPEND COMMON_INCLUDE_DIRS
         ${ALSA_INCLUDE_DIRS}
     )
@@ -470,6 +485,7 @@ set(COMMON_LIBRARIES
     nanosvg 
     id3v2lib	
 	libcheevos	
+    ${ANDROID_EXTRA_LIBRARIES}
 )
   
 if(UDEV_FOUND)
@@ -568,7 +584,7 @@ else()
     endif()
 endif()
 
-if(NOT WIN32)
+if(NOT WIN32 AND NOT ANDROID)
 	# batocera / i18n
 	# i18n
 	find_program (MSGFMT_EXECUTABLE msgfmt)
@@ -585,7 +601,7 @@ if(NOT WIN32)
 endif()
 
 find_program (PYTHON3_EXECUTABLE python3)
-if(PYTHON3_EXECUTABLE AND NOT MSVC)
+if(PYTHON3_EXECUTABLE AND NOT MSVC AND NOT ANDROID)
   add_custom_target (checkgamesdb ALL COMMENT "Checking guns and wheels games db.")
   add_custom_command (TARGET checkgamesdb COMMAND "${PYTHON3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/resources/checkWheelGunGamesResources.py")
 endif()
@@ -599,8 +615,10 @@ else()
 	set(dir ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
 
+if(NOT ANDROID) # Gradle chooses where the library goes
 set(EXECUTABLE_OUTPUT_PATH ${dir} CACHE PATH "Build directory" FORCE)
 set(LIBRARY_OUTPUT_PATH ${dir} CACHE PATH "Build directory" FORCE)
+endif()
 
 #-------------------------------------------------------------------------------
 # add each component

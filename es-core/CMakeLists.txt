@@ -1,5 +1,17 @@
 project("core")
 
+# The bridge to the Android launcher side (apps list, icons, launching)
+if(ANDROID)
+	list(APPEND CORE_ANDROID_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/android/AndroidBridge.cpp)
+endif()
+
+# Android has no ALSA mixer: the system owns the volume and its hardware keys.
+if(ANDROID)
+	set(VOLUME_CONTROL_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/VolumeControlAndroid.cpp)
+else()
+	set(VOLUME_CONTROL_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/VolumeControl.cpp)
+endif()
+
 # Without libcurl (Android), requests fail until a platform backend replaces the stand-in.
 if(NO_CURL)
 	set(HTTP_REQ_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/src/HttpReqStub.cpp)
@@ -181,7 +193,7 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Splash.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/ThemeData.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/ThemeVariables.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/VolumeControl.cpp
+	${VOLUME_CONTROL_SOURCE}
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Window.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/MultiStateInput.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/TextToSpeech.cpp
@@ -316,5 +328,5 @@ if(MSVC)
 endif()
 
 include_directories(${COMMON_INCLUDE_DIRS})
-add_library(es-core STATIC ${CORE_SOURCES} ${CORE_HEADERS})
+add_library(es-core STATIC ${CORE_SOURCES} ${CORE_ANDROID_SOURCES} ${CORE_HEADERS})
 target_link_libraries(es-core ${COMMON_LIBRARIES})

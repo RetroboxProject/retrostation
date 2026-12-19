@@ -4,9 +4,11 @@ RetroStation as a **home screen** for Android 11+ (API 30), aimed at the Nintend
 (Switchroot Android / LineageOS) but meant to run on any Android device. The app drawer of the
 desktop version (`apps`, `webapps`, `linuxapps`) becomes the list of the installed Android apps.
 
-**Status: walking skeleton.** The project builds an APK that is a real home app and runs SDL, but
-it does **not** contain EmulationStation yet. `station_main.cpp` is a throw-away grid of the
-installed apps. It proves the pieces the port depends on (see "What the skeleton proves").
+**Status: EmulationStation is being built into the APK (milestone 2).** The default build compiles
+`es-core` and `es-app` into `libmain.so` with the optional parts switched off (see "Native build").
+`station_main.cpp` is the earlier throw-away grid of installed apps: build it with
+`-DRS_SKELETON=ON` (add it to the `cmake` arguments in `app/build.gradle.kts`) to get back to the
+skeleton, which proves the pieces the port depends on (see "What the skeleton proves").
 
 ## Build
 
@@ -21,6 +23,24 @@ those who do not use JetBrains Toolbox.
 
 Files live in `/sdcard/RetroStation` once "all files access" is granted (the app opens that
 settings page once), and in `/sdcard/Android/data/org.retrobox.retrostation/files` before that.
+
+## Native build
+
+`app/src/main/cpp/CMakeLists.txt` adds SDL2, then the root `CMakeLists.txt` as a subproject. With
+`ANDROID` set the root project does not look for system packages: `CMake/AndroidDeps.cmake` fetches
+FreeType, SDL2_mixer (with its own WAV, MP3 and stb Vorbis decoders) and RapidJSON, and the NDK
+provides GLES 3 and EGL. What Android cannot use is switched off, each with a stand-in:
+
+| Option | Without it |
+| --- | --- |
+| `NO_FREEIMAGE` | `stb_image` and `stb_image_write` decode and write the images (PNG, JPEG, BMP, GIF; no WebP or APNG) |
+| `NO_VLC` | `VideoVlcComponentStub.cpp`: a video element shows its snapshot only |
+| `NO_CURL` | `HttpReqStub.cpp`: every request fails at once (a `HttpURLConnection` backend comes later) |
+| `NO_OPENSSL` | `MobileConfigServerStub.cpp`: the phone configuration page is unavailable |
+| (ALSA) | `VolumeControlAndroid.cpp`: the system owns the volume |
+
+The same options work on a desktop build (`-DNO_FREEIMAGE=ON` and so on), which is how most of this
+was checked before reaching the NDK.
 
 ## Layout
 
@@ -89,11 +109,10 @@ holds (textures, audio, video): the skeleton does it on `SDL_APP_DIDENTERBACKGRO
 
 ## Milestones
 
-1. **Skeleton** (this folder).
-2. **Build EmulationStation into `libmain.so`.** Drop `station_main.cpp` and compile `es-core` and
-   `es-app` with `-DGLES3`. Known blockers: FreeImage (`ImageIO.cpp`, `TextureData.cpp`; stb_image is
-   already in the tree), libVLC (`VideoVlcComponent`: build without video first), CURL (needs a TLS
-   build), SDL2_mixer, FreeType, and the Linux-only optional parts (CEC, ALSA, udev, PulseAudio) off.
+1. **Skeleton** (done).
+2. **Build EmulationStation into `libmain.so`** (in progress). Done: FreeImage, libVLC, curl, OpenSSL
+   and ALSA have stand-ins, and the CMake side is wired. Next: get it to compile and link with the
+   NDK, then its first frame (splash, theme) in the emulator.
 3. **Launch and forget in `FileData::launchGame`.** The normal path calls `window->deinit()` and shuts
    the audio down before the game, waits in `process.run()` and calls `window->init()` after. For an
    `android-*` command it has to behave like the Home mode already does (`windowKept`): keep the
