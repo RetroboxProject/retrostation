@@ -1,6 +1,9 @@
 #include "views/Wallpaper.h"
 #include "views/ImagoPalette.h"
 #include "views/MainTabs.h"
+#ifdef __ANDROID__
+#include "AndroidApps.h"
+#endif
 
 #include "Settings.h"
 #include "Paths.h"
@@ -122,6 +125,9 @@ WallpaperView::Mode WallpaperView::mode()
 	if (value == "fixed") return Mode::Fixed;
 	if (value == "random") return Mode::Random;
 	if (value == "alphabetical") return Mode::Alphabetical;
+#ifdef __ANDROID__
+	if (value == "system") return Mode::System;
+#endif
 	return Mode::Default;
 }
 
@@ -151,6 +157,14 @@ void WallpaperView::reload()
 {
 	mMode = mode();
 	mFixed = Settings::getInstance()->getString("WallpaperFixed");
+#ifdef __ANDROID__
+	if (mMode == Mode::System)
+	{
+		// empty until it is exported: the default background shows meanwhile, and update() loads it when it is there
+		mFixed = AndroidApps::systemWallpaper();
+		mSystemVersion = AndroidApps::systemWallpaperVersion();
+	}
+#endif
 	mColorId = Settings::getInstance()->getString("WallpaperColor");
 	mFadeMs = nearestStep(fadeSteps(), atoi(Settings::getInstance()->getString("WallpaperFade").c_str()), 1000);
 	mIntervalMs = nearestStep(intervalSteps(), atoi(Settings::getInstance()->getString("WallpaperInterval").c_str()), 60) * 1000;
@@ -199,7 +213,7 @@ void WallpaperView::showFirst()
 {
 	std::string path;
 
-	if (mMode == Mode::Fixed)
+	if (mMode == Mode::Fixed || mMode == Mode::System)
 		path = mFixed;
 	else if (mMode != Mode::Default && !mFiles.empty())
 	{
@@ -249,6 +263,15 @@ void WallpaperView::startNext()
 void WallpaperView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+
+#ifdef __ANDROID__
+	// the wallpaper of Android is exported in the background: it arrives (or changes) while this is shown
+	if (mMode == Mode::System && AndroidApps::systemWallpaperVersion() != mSystemVersion)
+	{
+		reload();
+		return;
+	}
+#endif
 
 	if (!mHasCurrent || (mMode != Mode::Random && mMode != Mode::Alphabetical))
 		return;

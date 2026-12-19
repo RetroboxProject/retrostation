@@ -16,8 +16,11 @@
 #include "views/HomeView.h"
 
 #include <algorithm>
+#include <atomic>
 #include <map>
+#include <mutex>
 #include <set>
+#include <thread>
 
 namespace
 {
@@ -174,6 +177,61 @@ namespace AndroidApps
 		refresh();
 		HomeView::invalidate(false);
 		AppsView::invalidate();
+	}
+
+	namespace
+	{
+		std::mutex sWallpaperMutex;
+		std::string sWallpaper;
+		std::atomic<int> sWallpaperVersion(0);
+		std::atomic<bool> sWallpaperAsked(false);
+		std::atomic<bool> sWallpaperRunning(false);
+	}
+
+	void refreshSystemWallpaper()
+	{
+		sWallpaperAsked = true;
+
+		// one at a time: the export takes a moment
+		if (sWallpaperRunning.exchange(true))
+			return;
+
+		std::thread([]()
+		{
+			const std::string directory = Paths::getUserEmulationStationPath() + "/cache";
+			Utils::FileSystem::createDirectory(directory);
+
+			const std::string path = AndroidBridge::systemWallpaper(directory);
+			if (!path.empty())
+			{
+				Utils::FileSystem::forgetFile(path); // asked about before it was there, maybe
+
+				std::lock_guard<std::mutex> lock(sWallpaperMutex);
+				if (path != sWallpaper)
+				{
+					sWallpaper = path;
+					sWallpaperVersion++;
+				}
+			}
+			else
+				LOG(LogDebug) << "AndroidApps: the wallpaper of the system could not be exported";
+
+			sWallpaperRunning = false;
+		}).detach();
+	}
+
+	std::string systemWallpaper()
+	{
+		if (!sWallpaperAsked)
+			refreshSystemWallpaper();
+
+		std::lock_guard<std::mutex> lock(sWallpaperMutex);
+		return sWallpaper;
+	}
+
+	int systemWallpaperVersion()
+	{
+		return sWallpaperVersion;
 	}
 
 	std::string componentOf(const FileData* file)

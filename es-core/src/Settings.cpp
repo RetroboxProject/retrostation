@@ -204,7 +204,11 @@ void Settings::setDefaults()
 	mBoolMap["AppsShowHidden"] = false;
 	mStringMap["AppsColumns"] = "0"; // apps in a row of the grid of the apps ("0": as many as fit)
 	mStringMap["HomeTiles"] = "";
+#ifdef __ANDROID__
+	mStringMap["WallpaperMode"] = "system"; // a launcher shows the wallpaper of the phone
+#else
 	mStringMap["WallpaperMode"] = "default";
+#endif
 	mStringMap["WallpaperFixed"] = "";
 	mStringMap["WallpaperColor"] = "menu";
 	mStringMap["WallpaperPattern"] = "squares";

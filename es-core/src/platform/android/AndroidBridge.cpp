@@ -26,6 +26,7 @@ namespace
 	jmethodID sListAppsMethod = nullptr;
 	jmethodID sAppIconMethod = nullptr;
 	jmethodID sAppsVersionMethod = nullptr;
+	jmethodID sSystemWallpaperMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
 	jmethodID sHttpPollMethod = nullptr;
 	jmethodID sHttpErrorMethod = nullptr;
@@ -184,6 +185,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sListAppsMethod = findStatic(env, "listApps", "()[Ljava/lang/String;");
 	sAppIconMethod = findStatic(env, "appIcon", "(Ljava/lang/String;I)[B");
 	sAppsVersionMethod = findStatic(env, "appsVersion", "()I");
+	sSystemWallpaperMethod = findStatic(env, "systemWallpaper", "(Ljava/lang/String;)Ljava/lang/String;");
 
 	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
 	sHttpPollMethod = findStatic(env, "httpPoll", "(I)[J");
@@ -196,7 +198,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -307,6 +309,25 @@ namespace AndroidBridge
 
 		const jint version = env->CallStaticIntMethod(sBridgeClass, sAppsVersionMethod);
 		return failed(env) ? -1 : static_cast<int>(version);
+	}
+
+	std::string systemWallpaper(const std::string& directory)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return "";
+
+		jstring jdirectory = env->NewStringUTF(directory.c_str());
+		jstring result = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sSystemWallpaperMethod, jdirectory));
+		env->DeleteLocalRef(jdirectory);
+
+		if (failed(env) || result == nullptr)
+			return "";
+
+		const std::string path = toString(env, result);
+		env->DeleteLocalRef(result);
+		return path;
 	}
 
 	namespace Http

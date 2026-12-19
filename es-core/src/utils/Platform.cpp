@@ -1,3 +1,4 @@
+#include "utils/ShellPath.h"
 #include "Platform.h"
 
 #include <SDL_events.h>
@@ -85,7 +86,7 @@ namespace Utils
 			pid_t child = fork();
 			if (child == 0)
 			{
-				execl("/bin/sh", "sh", "-c", cmdOutput.c_str(), (char *) NULL);
+				execl(ES_SHELL_PATH, "sh", "-c", cmdOutput.c_str(), (char *) NULL);
 				_exit(127); // execl failed
 			}
 
@@ -214,7 +215,7 @@ namespace Utils
 
 			  if (child == 0)
 			  {
-			    execl("/bin/sh", "sh", "-c", cmdOutput.c_str(), (char *) NULL);
+			    execl(ES_SHELL_PATH, "sh", "-c", cmdOutput.c_str(), (char *) NULL);
 			    _exit(127); // execl failed
 			  }
 
@@ -250,7 +251,7 @@ namespace Utils
 				ret = fork();
 				if (ret == 0)
 				{
-					execl("/bin/sh", "sh", "-c", cmdOutput.c_str(), (char *) NULL);
+					execl(ES_SHELL_PATH, "sh", "-c", cmdOutput.c_str(), (char *) NULL);
 					_exit(1); // execl failed
 				}
 				_exit(0); // exit the child process

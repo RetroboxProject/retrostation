@@ -39,6 +39,12 @@ namespace AndroidBridge
 	// Fills rgba with size * size * 4 bytes (R, G, B, A, not premultiplied). False when the app is gone.
 	bool loadAppIcon(const std::string& component, int size, std::vector<unsigned char>& rgba);
 
+	// ---- The wallpaper of the system ----
+
+	// Saves it as an image in the directory (once for each wallpaper) and returns the path of the file,
+	// or "" when it cannot be read. It takes a moment: not for the thread that draws.
+	std::string systemWallpaper(const std::string& directory);
+
 	// Changes whenever an app is installed, removed or changed: compare it with the value taken
 	// along with the list, do not interpret it. -1 when the bridge is not ready.
 	int appsVersion();

@@ -35,6 +35,16 @@ namespace AndroidApps
 	// told to draw them
 	void update();
 
+	// The wallpaper of the system, as an image file: empty until it has been exported (it is asked for in the
+	// background, the first time and again with refreshSystemWallpaper)
+	std::string systemWallpaper();
+
+	// Changes when a wallpaper is ready: what shows it has to load it again
+	int systemWallpaperVersion();
+
+	// Asks for it again (the user may have changed it while ES was away)
+	void refreshSystemWallpaper();
+
 	// "package/Activity", what "android-launch" takes. Empty when file is not one of these apps.
 	std::string componentOf(const FileData* file);
 

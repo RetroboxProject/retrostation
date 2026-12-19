@@ -1,3 +1,4 @@
+#include "utils/ShellPath.h"
 #include "controlcenter/CcShell.h"
 
 #include "Window.h"
@@ -146,7 +147,7 @@ std::string CcShell::capture(const std::string& cmd, int timeoutMs)
 		}
 		close(fds[0]);
 		close(fds[1]);
-		execl("/bin/sh", "sh", "-c", cmd.c_str(), (char*)NULL);
+		execl(ES_SHELL_PATH, "sh", "-c", cmd.c_str(), (char*)NULL);
 		_exit(127);
 	}
 
@@ -206,7 +207,7 @@ void CcShell::spawn(const std::string& cmd)
 			dup2(devnull, STDOUT_FILENO);
 			dup2(devnull, STDERR_FILENO);
 		}
-		execl("/bin/sh", "sh", "-c", cmd.c_str(), (char*)NULL);
+		execl(ES_SHELL_PATH, "sh", "-c", cmd.c_str(), (char*)NULL);
 		_exit(127);
 	}
 
@@ -309,7 +310,7 @@ void CcShell::run(const std::string& cmd, const std::function<void()>& onDone)
 				dup2(devnull, STDOUT_FILENO);
 				dup2(devnull, STDERR_FILENO);
 			}
-			execl("/bin/sh", "sh", "-c", cmd.c_str(), (char*)NULL);
+			execl(ES_SHELL_PATH, "sh", "-c", cmd.c_str(), (char*)NULL);
 			_exit(127);
 		}
 

@@ -1558,11 +1558,15 @@ void HomeView::openWallpaperMenu()
 {
 	auto s = new GuiSettings(mWindow, _("WALLPAPERS"));
 
-	s->addOptionList(_("BACKGROUND"), {
+	std::vector<std::pair<std::string, std::string>> backgrounds = {
 		{ _("DEFAULT"), "default" },
+#ifdef __ANDROID__
+		{ _("WALLPAPER OF THE SYSTEM"), "system" },
+#endif
 		{ _("A FIXED WALLPAPER"), "fixed" },
 		{ _("CYCLE AT RANDOM"), "random" },
-		{ _("CYCLE IN ORDER"), "alphabetical" } }, "WallpaperMode", true);
+		{ _("CYCLE IN ORDER"), "alphabetical" } };
+	s->addOptionList(_("BACKGROUND"), backgrounds, "WallpaperMode", true);
 
 	// the color of the default background: the one of the menu, or one of the colors of imago
 	std::vector<std::pair<std::string, std::string>> colors;
@@ -1609,7 +1613,7 @@ void HomeView::openWallpaperPicker()
 	auto choose = [wallpaper](const std::string& path)
 	{
 		Settings::getInstance()->setString("WallpaperFixed", path);
-		if (WallpaperView::mode() == WallpaperView::Mode::Default)
+		if (WallpaperView::mode() == WallpaperView::Mode::Default || WallpaperView::mode() == WallpaperView::Mode::System)
 			Settings::getInstance()->setString("WallpaperMode", "fixed");
 		Settings::getInstance()->saveFile();
 		wallpaper->reload();

@@ -2,6 +2,7 @@
 
 #ifndef WIN32
 
+#include "utils/ShellPath.h"
 #include <cerrno>
 #include <string>
 #include <sys/types.h>
@@ -49,7 +50,7 @@ public:
 		}
 		if (child == 0)
 		{
-			execl("/bin/sh", "sh", "-c", command.c_str(), static_cast<char*>(nullptr));
+			execl(ES_SHELL_PATH, "sh", "-c", command.c_str(), static_cast<char*>(nullptr));
 			_exit(127);
 		}
 

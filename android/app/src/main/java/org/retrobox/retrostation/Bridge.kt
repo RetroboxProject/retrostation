@@ -53,6 +53,13 @@ object Bridge {
         return AppCatalog.iconPixels(current, component, size)
     }
 
+    /** The wallpaper of the system as a file in [directory] (see SystemWallpaper), or "". */
+    @JvmStatic
+    fun systemWallpaper(directory: String): String {
+        val current = context ?: return ""
+        return SystemWallpaper.export(current, directory)
+    }
+
     /** Changes whenever the installed apps change: compare it, do not interpret it. */
     @JvmStatic
     fun appsVersion(): Int = AppCatalog.version()

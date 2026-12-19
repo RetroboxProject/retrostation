@@ -15,7 +15,7 @@
 // if wanted, a Ken Burns effect (a slow zoom and pan) on each. The wallpapers are the images found in
 // the folders of wallpapers; the setting keeps the absolute path, so a file from anywhere can be chosen.
 //
-// Settings (es_settings.cfg): WallpaperMode (default|fixed|random|alphabetical), WallpaperFixed (a path),
+// Settings (es_settings.cfg): WallpaperMode (default|fixed|random|alphabetical, and system on Android), WallpaperFixed (a path),
 // WallpaperFade (ms), WallpaperInterval (s), WallpaperKenBurns (bool, only when cycling).
 class WallpaperView : public GuiComponent
 {
@@ -38,7 +38,7 @@ public:
 	static std::string intervalLabel(int seconds);
 	static std::string fadeLabel(int ms);
 
-	enum class Mode { Default, Fixed, Random, Alphabetical };
+	enum class Mode { Default, Fixed, Random, Alphabetical, System }; // System: the wallpaper of Android
 	static Mode mode();
 
 	// The composition of the default background, also usable under other things
@@ -75,6 +75,7 @@ private:
 	Layer mCurrent;
 	Layer mNext;
 	bool mHasCurrent;
+	int mSystemVersion = 0;
 	bool mFading;
 	float mFadeElapsed;
 	float mShown;     // ms the current one has been there

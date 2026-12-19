@@ -63,6 +63,7 @@
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
 #include <malloc.h>
+#include "AndroidApps.h"
 #endif
 
 #ifdef WIN32
@@ -1053,6 +1054,7 @@ int main(int argc, char* argv[])
 				if (event.type == SDL_APP_DIDENTERFOREGROUND)
 				{
 					ResourceManager::getInstance()->reloadAll();
+					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					continue;
 				}
 #endif
