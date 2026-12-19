@@ -58,7 +58,11 @@ void StatusBar::update(int deltaTime)
 		mLight = light;
 		const unsigned int color = statusColor(light);
 		// the font of the clock and the battery is always the same, as in the overlay and the greeter
+#ifdef __ANDROID__
+		auto font = Font::get((int)(mHeight * 0.8f), FONT_PATH_REGULAR); // (the Nunito that travels with the app)
+#else
 		auto font = Font::get((int)(mHeight * 0.8f), ":/NunitoSans-Regular.ttf");
+#endif
 		mBatteryText->setFont(font);
 		mBatteryText->setColor(color);
 		mClock->setFont(font);

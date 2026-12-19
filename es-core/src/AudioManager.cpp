@@ -421,7 +421,10 @@ static std::string decode_text_frame(const ID3v2_TextFrameData* data)
 void AudioManager::playMusic(const std::string& path)
 {
 	if (!mInitialized || !mMusicAllowed)
+	{
+		LOG(LogWarning) << "Music not played (audio " << (mInitialized ? "open" : "NOT open") << ", music " << (mMusicAllowed ? "allowed" : "not allowed") << "): " << path;
 		return;
+	}
 
 	// free the previous music
 	stopMusic(false);
@@ -440,6 +443,7 @@ void AudioManager::playMusic(const std::string& path)
 
 	if (Mix_FadeInMusic(mCurrentMusic, 1, 1000) == -1)
 	{
+		LOG(LogError) << "Cannot play the music " << path << ": " << Mix_GetError();
 		stopMusic();
 		return;
 	}

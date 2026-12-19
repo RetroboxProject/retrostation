@@ -22,6 +22,10 @@
 #include <unistd.h>
 #endif
 
+#ifdef __ANDROID__
+#include <android/log.h>
+#endif
+
 LogLevel Log::mReportingLevel = (LogLevel) -1;
 bool     Log::mEnabled = false;
 
@@ -157,6 +161,13 @@ private:
     void writeLine(const Entry& e)
     {
         mFile << e.msg << '\n';
+
+#ifdef __ANDROID__
+        // stderr does not reach logcat: this does (adb logcat -s RetroStation)
+        const int priority = e.level == LogError ? ANDROID_LOG_ERROR : (e.level == LogWarning ? ANDROID_LOG_WARN : (e.level == LogDebug ? ANDROID_LOG_DEBUG : ANDROID_LOG_INFO));
+        __android_log_write(priority, "RetroStation", e.msg.c_str());
+        return;
+#endif
 
         if (e.level == LogError || mDebugToStderr) 
         {

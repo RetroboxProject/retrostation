@@ -210,6 +210,9 @@ void Settings::setDefaults()
 	mStringMap["WallpaperMode"] = "default";
 #endif
 	mStringMap["WallpaperFixed"] = "";
+#ifdef __ANDROID__
+	mStringMap["LogLevel"] = "information"; // (for now: the log is also in logcat, adb logcat -s RetroStation)
+#endif
 	mStringMap["RomsFolder"] = ""; // without Retrobox: where the folders of the ROMs are (see RomsFolder.h)
 	mStringMap["WallpaperColor"] = "menu";
 	mStringMap["WallpaperPattern"] = "squares";
