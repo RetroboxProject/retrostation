@@ -76,7 +76,9 @@ android {
     sourceSets {
         getByName("main") {
             java.srcDir(sdlDir.resolve("android-project/app/src/main/java"))
-            assets.srcDir(bundledResources)
+            // A File, not the Provider: the Android source set does not take providers. The task
+            // dependency is the one on preBuild at the end of this file.
+            assets.srcDir(bundledResources.get().asFile)
         }
     }
 
