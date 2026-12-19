@@ -12,6 +12,10 @@ if(NOT SDL2_SOURCE_DIR OR NOT EXISTS "${SDL2_SOURCE_DIR}/CMakeLists.txt")
     message(FATAL_ERROR "SDL2 sources not found. Run: bash android/scripts/fetch-sdl.sh")
 endif()
 
+# Android 15+ devices can use 16 KB memory pages: the libraries must be aligned to it.
+# Newer NDKs do it by default; this makes older ones do it too (it applies to SDL2 as well).
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384")
+
 # SDL2 builds libSDL2.so; SDLActivity loads it first, then libmain.so (this project)
 set(SDL_SHARED ON CACHE BOOL "" FORCE)
 set(SDL_STATIC OFF CACHE BOOL "" FORCE)

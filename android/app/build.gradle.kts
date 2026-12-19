@@ -35,7 +35,8 @@ android {
         externalNativeBuild {
             cmake {
                 arguments += listOf(
-                    "-DANDROID_STL=c++_shared",
+                    // Static: the NDK ships libc++_shared.so without 16 KB alignment before r28
+                    "-DANDROID_STL=c++_static",
                     "-DSDL2_SOURCE_DIR=${sdlDir.absolutePath}",
                 )
                 cppFlags += "-std=c++17"
