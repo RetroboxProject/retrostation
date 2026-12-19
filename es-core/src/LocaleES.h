@@ -1,5 +1,5 @@
-#ifndef _LOCALE_H_
-#define _LOCALE_H_
+#ifndef ES_LOCALE_ES_H
+#define ES_LOCALE_ES_H
 
 
 #if !defined(WIN32)
