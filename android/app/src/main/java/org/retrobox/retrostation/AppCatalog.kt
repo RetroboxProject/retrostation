@@ -4,132 +4,110 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.pm.ResolveInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.drawable.Drawable
-import android.util.Log
-import java.io.File
-import java.io.FileOutputStream
+import android.util.LruCache
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * Mirrors the apps that have a launcher icon into the "apps" system, so that the existing C++
- * code (gamelists, tiles, themes) shows them without knowing about Android:
+ * The apps that have a launcher icon, asked to PackageManager when they are needed, like any
+ * home screen does. Nothing is written to disk.
  *
- *   <appsDir>/<Label>.androidapp               one line: flattened component "package/Activity"
- *   <appsDir>/images/<Label>-image.png         the icon, in the layout the scraper media uses
- *
- * Running a stub is done by the "android-launch" command (see IntentLauncher).
+ * C++ reaches this through Bridge: the list, one icon at a time (raw RGBA, ready for a texture),
+ * and a version number that changes whenever an app is installed, removed or changed.
  */
 object AppCatalog {
-    private const val TAG = "RetroStation"
-    const val STUB_EXTENSION = ".androidapp"
-    private const val ICON_SIZE = 192
-    private val FORBIDDEN_IN_NAMES = Regex("[\\\\/:*?\"<>|\\p{Cntrl}]")
+    data class Entry(val component: String, val label: String)
 
-    private data class Entry(val stem: String, val component: String, val info: ResolveInfo)
+    const val ICON_SIZE = 192
+    private const val ICON_CACHE_BYTES = 32 * 1024 * 1024
 
-    /** Brings [appsDir] in line with the installed apps. Returns how many apps it holds. */
-    fun sync(context: Context, appsDir: File): Int {
-        val imagesDir = File(appsDir, "images").also { it.mkdirs() }
-        val entries = collect(context)
+    private val version = AtomicInteger(0)
 
-        val wantedStubs = HashSet<String>()
-        val wantedIcons = HashSet<String>()
+    @Volatile
+    private var cachedList: Pair<Int, List<Entry>>? = null
 
-        for (entry in entries) {
-            val stubName = entry.stem + STUB_EXTENSION
-            val iconName = entry.stem + "-image.png"
-            wantedStubs += stubName
-            wantedIcons += iconName
-
-            writeIfChanged(File(appsDir, stubName), entry.component + "\n")
-            exportIcon(context, entry, File(imagesDir, iconName))
-        }
-
-        removeStale(appsDir, wantedStubs) { it.name.endsWith(STUB_EXTENSION) }
-        removeStale(imagesDir, wantedIcons) { it.name.endsWith("-image.png") }
-        return entries.size
+    private val icons = object : LruCache<String, ByteArray>(ICON_CACHE_BYTES) {
+        override fun sizeOf(key: String, value: ByteArray): Int = value.size
     }
 
-    private fun collect(context: Context): List<Entry> {
+    fun version(): Int = version.get()
+
+    /** Called when the installed apps changed: whatever was cached may be wrong now. */
+    fun markChanged() {
+        version.incrementAndGet()
+        icons.evictAll()
+    }
+
+    /** Called when the system wants memory back. The icons are easy to build again. */
+    fun trim() {
+        icons.evictAll()
+    }
+
+    /** Launcher apps sorted by label, this app left out. */
+    fun list(context: Context): List<Entry> {
+        val current = version.get()
+        cachedList?.let { (cachedVersion, entries) ->
+            if (cachedVersion == current) {
+                return entries
+            }
+        }
+
         val pm = context.packageManager
         val query = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
 
         @Suppress("DEPRECATION") // the flags overload needs API 33, minSdk is 30
         val found = pm.queryIntentActivities(query, 0)
 
-        val labelled = found
+        val entries = found
             .filter { it.activityInfo.packageName != context.packageName }
-            .map { it to it.loadLabel(pm).toString().trim() }
-            .sortedBy { it.second.lowercase() }
-
-        // Two apps can share a label: the second one gets its package name, so stems stay unique
-        val used = HashSet<String>()
-        val entries = ArrayList<Entry>()
-        for ((info, label) in labelled) {
-            val pkg = info.activityInfo.packageName
-            var stem = sanitize(label.ifEmpty { pkg })
-            if (!used.add(stem.lowercase())) {
-                stem = "$stem ($pkg)"
-                used.add(stem.lowercase())
+            .map {
+                val component = ComponentName(it.activityInfo.packageName, it.activityInfo.name)
+                Entry(component.flattenToString(), cleanLabel(it.loadLabel(pm).toString()))
             }
-            val component = ComponentName(pkg, info.activityInfo.name).flattenToString()
-            entries += Entry(stem, component, info)
-        }
+            .sortedBy { it.label.lowercase() }
+
+        cachedList = current to entries
         return entries
     }
 
-    private fun sanitize(label: String): String =
-        label.replace(FORBIDDEN_IN_NAMES, "_").trim().trimEnd('.').ifEmpty { "_" }
+    /**
+     * The icon of [component] as [size] x [size] RGBA bytes (not premultiplied), or null when the
+     * app is gone. The result is shared with the cache: do not change it.
+     */
+    fun iconPixels(context: Context, component: String, size: Int): ByteArray? {
+        val key = "$component@$size"
+        icons.get(key)?.let { return it }
 
-    private fun writeIfChanged(file: File, content: String) {
-        if (file.exists() && file.readText() == content) {
-            return
-        }
-        file.writeText(content)
-    }
-
-    private fun exportIcon(context: Context, entry: Entry, target: File) {
-        val pm = context.packageManager
-        val pkg = entry.info.activityInfo.packageName
-
-        // An icon only changes when its app is updated: keep the file until then
-        val updated = try {
-            pm.getPackageInfo(pkg, 0).lastUpdateTime
+        val name = ComponentName.unflattenFromString(component) ?: return null
+        val drawable = try {
+            context.packageManager.getActivityIcon(name)
         } catch (e: PackageManager.NameNotFoundException) {
-            Log.w(TAG, "Package vanished while syncing: $pkg", e)
-            return
-        }
-        if (target.exists() && target.lastModified() >= updated) {
-            return
+            return null
         }
 
-        try {
-            val bitmap = toBitmap(entry.info.loadIcon(pm))
-            FileOutputStream(target).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
-            }
-            bitmap.recycle()
-        } catch (e: java.io.IOException) {
-            Log.w(TAG, "Could not export the icon of $pkg", e)
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        drawable.setBounds(0, 0, size, size)
+        drawable.draw(Canvas(bitmap))
+
+        val argb = IntArray(size * size)
+        bitmap.getPixels(argb, 0, size, 0, 0, size, size)
+        bitmap.recycle()
+
+        val rgba = ByteArray(argb.size * 4)
+        for (i in argb.indices) {
+            val p = argb[i]
+            rgba[i * 4] = (p shr 16).toByte()
+            rgba[i * 4 + 1] = (p shr 8).toByte()
+            rgba[i * 4 + 2] = p.toByte()
+            rgba[i * 4 + 3] = (p ushr 24).toByte()
         }
+
+        icons.put(key, rgba)
+        return rgba
     }
 
-    private fun toBitmap(drawable: Drawable): Bitmap {
-        val bitmap = Bitmap.createBitmap(ICON_SIZE, ICON_SIZE, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        drawable.setBounds(0, 0, ICON_SIZE, ICON_SIZE)
-        drawable.draw(canvas)
-        return bitmap
-    }
-
-    private fun removeStale(dir: File, wanted: Set<String>, isOurs: (File) -> Boolean) {
-        val files = dir.listFiles() ?: return
-        for (file in files) {
-            if (file.isFile && isOurs(file) && file.name !in wanted) {
-                file.delete()
-            }
-        }
-    }
+    // The bridge sends "component<TAB>label" lines: neither may hold a tab or a line break
+    private fun cleanLabel(label: String): String =
+        label.replace(Regex("[\\t\\r\\n]"), " ").trim()
 }

@@ -10,12 +10,14 @@ installed apps. It proves the pieces the port depends on (see "What the skeleton
 
 ## Build
 
-1. Install Android Studio. On Debian, `scripts/install-android-studio.sh` of this folder does it.
-2. Open the `android/` folder (not the repo root) in Android Studio.
-3. On the first sync, accept the SDK platform 35, the NDK and CMake 3.22.1 when it offers them.
+1. Open the `android/` folder (not the repo root) in Android Studio.
+2. On the first sync, accept the SDK platform 35, the NDK and CMake 3.22.1 if they are missing.
    The sync also clones SDL2 into `android/third_party/SDL2` (`scripts/fetch-sdl.sh`, needs `git`).
-4. Run it on a device or the emulator (x86_64 image), or build an APK with Build > Build APK.
-5. To use it as the home screen: Settings > Apps > Default apps > Home app > RetroStation.
+3. Run it on a device or the emulator (x86_64 image), or build an APK with Build > Build APK.
+4. To use it as the home screen: Settings > Apps > Default apps > Home app > RetroStation.
+
+`scripts/install-android-studio.sh` installs Android Studio on Debian from Google's tarball, for
+those who do not use JetBrains Toolbox.
 
 Files live in `/sdcard/RetroStation` once "all files access" is granted (the app opens that
 settings page once), and in `/sdcard/Android/data/org.retrobox.retrostation/files` before that.
@@ -25,49 +27,39 @@ settings page once), and in `/sdcard/Android/data/org.retrobox.retrostation/file
 | Path | What it is |
 | --- | --- |
 | `app/src/main/AndroidManifest.xml` | `HOME` + `DEFAULT` + `LAUNCHER` intent filter, package visibility (`<queries>`), storage permission |
-| `.../StationActivity.kt` | `SDLActivity` subclass. Passes `--home <dir>` to `SDL_main()`, syncs the app list **before** the native code starts |
-| `.../AppCatalog.kt` | Writes one `<Label>.androidapp` stub and one `images/<Label>-image.png` icon per launcher app into `<root>/roms/apps` |
+| `.../StationApp.kt` | Lives as long as the process: attaches the bridge, follows installs and removals, trims the icon cache |
+| `.../StationActivity.kt` | `SDLActivity` subclass. Passes `--home <dir>` to `SDL_main()` |
+| `.../AppCatalog.kt` | The launcher apps and their icons, asked to `PackageManager` on demand (list cached per version, icons in an LRU cache in memory) |
 | `.../IntentLauncher.kt` | Runs `android-launch` and `android-am` commands as Intents (no shell involved) |
-| `.../Bridge.kt` | The static entry point that C++ calls through JNI |
+| `.../Bridge.kt` | The static entry points that C++ calls through JNI |
 | `.../Storage.kt` | Root folder and the all files access request |
 | `app/src/main/cpp/` | CMake project (SDL2 from source + `libmain.so`) and the skeleton's `station_main.cpp` |
-| `../es-core/src/platform/android/AndroidBridge.*` | C++ side of the bridge (`JNI_OnLoad`, `AndroidBridge::run()`) |
+| `../es-core/src/platform/android/AndroidBridge.*` | C++ side of the bridge (`JNI_OnLoad`, `run`, `listApps`, `loadAppIcon`, `appsVersion`) |
 | `../es-core/src/utils/Platform.cpp` | `ProcessStartInfo::run()` hands `android-*` commands to the bridge (`#ifdef __ANDROID__` only) |
 
-## How an app is shown and launched
+## How apps are listed and launched
 
-The existing code is reused instead of adding an Android-only list: the `apps` system is a folder
-of files, so Android writes the files.
+Nothing is mirrored to disk: C++ asks Android, like any launcher does.
 
 ```
-AppCatalog.sync()                  PackageManager (launcher activities)
-  <root>/roms/apps/Foo.androidapp  ->  "com.foo/.MainActivity"
-  <root>/roms/apps/images/Foo-image.png
-        |
-EmulationStation  (system "apps", extension .androidapp, theme art as usual)
-        |  <command>android-launch %ROM%</command>
-Utils::Platform::ProcessStartInfo::run()
-        |  AndroidBridge::isAndroidCommand()
-AndroidBridge::run()  --JNI-->  Bridge.run()  -->  IntentLauncher  -->  startActivity()
+PackageManager  <--  AppCatalog.list() / iconPixels()  <--JNI--  AndroidBridge::listApps() / loadAppIcon()
+                                                                              |
+                                                          EmulationStation: one entry per app
+                                                                              |  <command>android-launch <component></command>
+Utils::Platform::ProcessStartInfo::run()  -->  AndroidBridge::run()  --JNI-->  Bridge.run()
+                                                                              -->  IntentLauncher  -->  startActivity()
 ```
 
-Example entry for the system list (not wired yet, see milestone 2):
-
-```xml
-<system>
-  <name>apps</name>
-  <fullname>Apps</fullname>
-  <path>/sdcard/RetroStation/roms/apps</path>
-  <extension>.androidapp</extension>
-  <command>android-launch %ROM%</command>
-  <platform>apps</platform>
-  <theme>apps</theme>
-</system>
-```
+* `AndroidBridge::listApps()` returns `component` (`package/Activity`) and `label`, sorted by label.
+* `AndroidBridge::loadAppIcon(component, size, rgba)` returns raw RGBA bytes, ready for a texture
+  (no PNG on the way). The Kotlin side keeps them in an LRU cache.
+* `AndroidBridge::appsVersion()` changes when an app is installed, removed or changed (a
+  `BroadcastReceiver` in `StationApp`). The native side compares it when it comes to the front.
+  There is no callback: a home screen only needs to be right when it is shown.
 
 ### Commands
 
-* `android-launch <stub>`: starts the activity written in the stub.
+* `android-launch <component>`: starts that launcher activity.
 * `android-am start <options>`: the options of `am start`, so launch lines from emulator
   documentation work as they are. Supported: `-a -d -t -c -p -n -f`, `-e/--es --esn --ez --ei --el
   --ef --esa --eu`, the `--activity-*` flags, `-W/-D` (ignored) and a trailing URI. Anything else
@@ -79,18 +71,21 @@ android-am start -n com.retroarch/.browser.retroactivity.RetroActivityFuture
     -e CONFIGFILE /storage/emulated/0/RetroArch/retroarch.cfg --activity-clear-top
 ```
 
-The launch **does not wait**: `run()` returns 0 as soon as the activity is started (Android has no
-child process to wait for). The caller must not treat that as "the game ended" (milestone 3).
+### Launch and forget
+
+`run()` returns 0 as soon as the activity is started and nothing follows the app afterwards. No
+session tracking, no waiting for an exit code: Android already keeps the other app on top, and
+RetroStation sits behind it as the home screen. While it is not in front it must give back what it
+holds (textures, audio, video): the skeleton does it on `SDL_APP_DIDENTERBACKGROUND`.
 
 ## What the skeleton proves
 
 * The app is offered as a home app, and SDL runs inside it (`adb logcat -s SDL RetroStation`).
 * `--home` reaches `main()`, as on the desktop.
-* The stubs and icons written by Kotlin are read by C++, PNGs through `stb_image`.
+* The app list and the icons arrive live from Android and follow installs and removals.
 * A controller (D-pad + A), a keyboard (arrows + Enter) or a touch picks an app and starts it
   through the same `AndroidBridge::run()` that EmulationStation will use.
-* Going to the background and back reloads the textures (`SDL_APP_DIDENTERFOREGROUND`,
-  `SDL_RENDER_DEVICE_RESET`).
+* Going to the background releases the textures and coming back reloads them lazily.
 
 ## Milestones
 
@@ -99,14 +94,18 @@ child process to wait for). The caller must not treat that as "the game ended" (
    `es-app` with `-DGLES3`. Known blockers: FreeImage (`ImageIO.cpp`, `TextureData.cpp`; stb_image is
    already in the tree), libVLC (`VideoVlcComponent`: build without video first), CURL (needs a TLS
    build), SDL2_mixer, FreeType, and the Linux-only optional parts (CEC, ALSA, udev, PulseAudio) off.
-   Wire the `apps` system above and an `es_systems.xml` for Android.
-3. **Launch lifecycle.** `GameSession` follows a child process (`spawn`/`waitpid`) and Home mode is
-   Linux only. On Android a session starts at `android-*` launch and ends when the activity comes
-   back to the front (`SDL_APP_WILLENTERFOREGROUND`). `ProcessStartInfo::spawn()` also runs
-   `/bin/sh`, which is `/system/bin/sh` here.
-4. **Live app list.** A `PACKAGE_ADDED/REMOVED/REPLACED` receiver calls `AppCatalog.sync()` and
-   reloads the `apps` system. `AppsView::appSystems()` loses `webapps` and `linuxapps` on Android.
-5. **Home behaviour.** Home/Back semantics, wallpaper handling, first-run flow for storage access,
+3. **Launch and forget in `FileData::launchGame`.** The normal path calls `window->deinit()` and shuts
+   the audio down before the game, waits in `process.run()` and calls `window->init()` after. For an
+   `android-*` command it has to behave like the Home mode already does (`windowKept`): keep the
+   window and the audio, return right after `run()`, skip `finishGameLaunch`. What is lost: play
+   time and the `game-end` event (the play count could be bumped at launch).
+4. **Apps from Android.** A source for the apps view that builds one entry per
+   `AndroidBridge::listApps()` item (instead of the files of a folder), with the icon taken from
+   `loadAppIcon()` through a pseudo path in the texture loader. Reload it on the foreground event
+   when `appsVersion()` changed. `webapps` and `linuxapps` go away on Android.
+5. **Release what is held while not in front.** `SDL_APP_DIDENTERBACKGROUND`: textures, audio, video,
+   scraping threads. `/bin/sh` in `ProcessStartInfo::spawn()` is `/system/bin/sh` here.
+6. **Home behaviour.** Home/Back semantics, wallpaper handling, first-run flow for storage access,
    launcher icon, testing on Switchroot (Android 11 beta and LineageOS 21).
 
 ## Not verified yet

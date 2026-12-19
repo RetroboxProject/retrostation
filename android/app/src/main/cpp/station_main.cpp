@@ -4,13 +4,12 @@
 // parts that the port depends on:
 //
 //   * the activity is the home screen and SDL runs inside it;
-//   * the arguments of SDL_main() arrive (--home <dir>), as they do on the desktop;
-//   * the stubs and icons that AppCatalog.kt writes can be read from C++ (PNGs go through
-//     stb_image, the loader that replaces FreeImage in this port);
+//   * the list of installed apps and their icons are asked live to Android (AndroidBridge), like
+//     any launcher does, and follow installs and removals;
 //   * a controller, a keyboard or a finger can pick an app, and the launch goes through the same
 //     AndroidBridge::run() that Utils::Platform::ProcessStartInfo::run() will call;
-//   * going to the background and coming back (the normal life of a home screen) does not break
-//     the rendering.
+//   * the app is launched and forgotten: while it is not in front, the textures are released, and
+//     they come back, lazily, when it is.
 //
 // When the real sources are linked into libmain.so, this file goes away (see android/README.md).
 
@@ -18,37 +17,33 @@
 
 #include <algorithm>
 #include <cstring>
-#include <dirent.h>
-#include <strings.h>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include "platform/android/AndroidBridge.h"
 
-#define STB_IMAGE_IMPLEMENTATION
-#define STBI_ONLY_PNG
-#include "utils/stb_image.h"
-
 namespace
 {
-	const char* const STUB_EXTENSION = ".androidapp";
-
-	const int TILE_SIZE = 192;
+	const int ICON_SIZE = 192;
 	const int GAP = 24;
 	const int MARGIN = 48;
 	const int BORDER = 4;
 
+	// Icons are fetched a few per frame, so that a screen full of new ones does not freeze the UI
+	const int ICONS_PER_FRAME = 4;
+
 	struct Tile
 	{
-		std::string name;
-		std::string stubPath;
+		AndroidBridge::AppInfo app;
 		SDL_Texture* icon = nullptr;
+		bool iconMissing = false;
 	};
 
 	struct Grid
 	{
 		std::vector<Tile> tiles;
+		int version = -1;
 		int selected = 0;
 		int firstRow = 0;
 		int columns = 1;
@@ -56,22 +51,7 @@ namespace
 		int left = 0;
 	};
 
-	std::string argumentAfter(int argc, char* argv[], const char* flag)
-	{
-		for (int i = 1; i + 1 < argc; i++)
-			if (std::strcmp(argv[i], flag) == 0)
-				return argv[i + 1];
-
-		return std::string();
-	}
-
-	bool endsWith(const std::string& text, const char* suffix)
-	{
-		const size_t length = std::strlen(suffix);
-		return text.size() >= length && text.compare(text.size() - length, length, suffix) == 0;
-	}
-
-	// Single quotes, so that the Kotlin side reads the path back as one word
+	// Single quotes, so that the Kotlin side reads the component back as one word
 	std::string shellQuote(const std::string& text)
 	{
 		std::string quoted = "'";
@@ -85,26 +65,7 @@ namespace
 		return quoted + "'";
 	}
 
-	SDL_Texture* loadIcon(SDL_Renderer* renderer, const std::string& path)
-	{
-		int width = 0;
-		int height = 0;
-		int channels = 0;
-		unsigned char* pixels = stbi_load(path.c_str(), &width, &height, &channels, 4);
-		if (pixels == nullptr)
-			return nullptr;
-
-		SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, width, height);
-		if (texture != nullptr)
-		{
-			SDL_UpdateTexture(texture, nullptr, pixels, width * 4);
-			SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
-		}
-
-		stbi_image_free(pixels);
-		return texture;
-	}
-
+	// Gives the textures back. The tiles keep their place: the icons are loaded again when drawn.
 	void freeIcons(Grid& grid)
 	{
 		for (Tile& tile : grid.tiles)
@@ -113,50 +74,53 @@ namespace
 				SDL_DestroyTexture(tile.icon);
 
 			tile.icon = nullptr;
+			tile.iconMissing = false;
 		}
 	}
 
-	// Reads the stubs that AppCatalog.kt keeps in <appsDir>, and their icons from <appsDir>/images
-	void loadGrid(Grid& grid, SDL_Renderer* renderer, const std::string& appsDir)
+	void loadList(Grid& grid)
 	{
 		freeIcons(grid);
 		grid.tiles.clear();
 
-		DIR* dir = opendir(appsDir.c_str());
-		if (dir == nullptr)
+		// The version first: a change during the query is then noticed at the next check
+		grid.version = AndroidBridge::appsVersion();
+
+		for (const AndroidBridge::AppInfo& app : AndroidBridge::listApps())
 		{
-			SDL_Log("No apps folder: %s", appsDir.c_str());
+			Tile tile;
+			tile.app = app;
+			grid.tiles.push_back(std::move(tile));
+		}
+
+		grid.selected = std::min(grid.selected, std::max(0, (int)grid.tiles.size() - 1));
+		SDL_Log("Loaded %d apps (version %d)", (int)grid.tiles.size(), grid.version);
+	}
+
+	void loadIcon(SDL_Renderer* renderer, Tile& tile)
+	{
+		std::vector<unsigned char> rgba;
+		if (!AndroidBridge::loadAppIcon(tile.app.component, ICON_SIZE, rgba))
+		{
+			tile.iconMissing = true;
 			return;
 		}
 
-		while (dirent* entry = readdir(dir))
+		SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, ICON_SIZE, ICON_SIZE);
+		if (texture == nullptr)
 		{
-			const std::string file = entry->d_name;
-			if (!endsWith(file, STUB_EXTENSION))
-				continue;
-
-			Tile tile;
-			tile.name = file.substr(0, file.size() - std::strlen(STUB_EXTENSION));
-			tile.stubPath = appsDir + "/" + file;
-			grid.tiles.push_back(std::move(tile));
+			tile.iconMissing = true;
+			return;
 		}
-		closedir(dir);
 
-		std::sort(grid.tiles.begin(), grid.tiles.end(), [](const Tile& a, const Tile& b)
-		{
-			return strcasecmp(a.name.c_str(), b.name.c_str()) < 0;
-		});
-
-		for (Tile& tile : grid.tiles)
-			tile.icon = loadIcon(renderer, appsDir + "/images/" + tile.name + "-image.png");
-
-		grid.selected = std::min(grid.selected, std::max(0, (int)grid.tiles.size() - 1));
-		SDL_Log("Loaded %d apps from %s", (int)grid.tiles.size(), appsDir.c_str());
+		SDL_UpdateTexture(texture, nullptr, rgba.data(), ICON_SIZE * 4);
+		SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
+		tile.icon = texture;
 	}
 
 	void layout(Grid& grid, int width, int height)
 	{
-		const int cell = TILE_SIZE + GAP;
+		const int cell = ICON_SIZE + GAP;
 		grid.columns = std::max(1, (width - 2 * MARGIN + GAP) / cell);
 		grid.rowsVisible = std::max(1, (height - 2 * MARGIN + GAP) / cell);
 		grid.left = (width - (grid.columns * cell - GAP)) / 2;
@@ -168,14 +132,24 @@ namespace
 			grid.firstRow = row - grid.rowsVisible + 1;
 	}
 
+	int firstVisible(const Grid& grid)
+	{
+		return grid.firstRow * grid.columns;
+	}
+
+	int lastVisible(const Grid& grid)
+	{
+		return std::min((int)grid.tiles.size(), firstVisible(grid) + grid.rowsVisible * grid.columns);
+	}
+
 	SDL_Rect tileRect(const Grid& grid, int index)
 	{
-		const int cell = TILE_SIZE + GAP;
+		const int cell = ICON_SIZE + GAP;
 		SDL_Rect rect;
 		rect.x = grid.left + (index % grid.columns) * cell;
 		rect.y = MARGIN + (index / grid.columns - grid.firstRow) * cell;
-		rect.w = TILE_SIZE;
-		rect.h = TILE_SIZE;
+		rect.w = ICON_SIZE;
+		rect.h = ICON_SIZE;
 		return rect;
 	}
 
@@ -201,24 +175,28 @@ namespace
 		if (grid.tiles.empty())
 			return;
 
-		const Tile& tile = grid.tiles[grid.selected];
-		const int result = AndroidBridge::run("android-launch " + shellQuote(tile.stubPath));
-		SDL_Log("Launch of '%s' returned %d", tile.name.c_str(), result);
+		const AndroidBridge::AppInfo& app = grid.tiles[grid.selected].app;
+		const int result = AndroidBridge::run("android-launch " + shellQuote(app.component));
+		SDL_Log("Launch of '%s' (%s) returned %d", app.label.c_str(), app.component.c_str(), result);
 	}
 
-	void render(SDL_Renderer* renderer, const Grid& grid)
+	void render(SDL_Renderer* renderer, Grid& grid)
 	{
+		int loaded = 0;
+
 		SDL_SetRenderDrawColor(renderer, 18, 18, 24, 255);
 		SDL_RenderClear(renderer);
 
-		const int first = grid.firstRow * grid.columns;
-		const int last = std::min((int)grid.tiles.size(), first + grid.rowsVisible * grid.columns);
-
-		for (int i = first; i < last; i++)
+		for (int i = firstVisible(grid); i < lastVisible(grid); i++)
 		{
-			const SDL_Rect rect = tileRect(grid, i);
-			const Tile& tile = grid.tiles[i];
+			Tile& tile = grid.tiles[i];
+			if (tile.icon == nullptr && !tile.iconMissing && loaded < ICONS_PER_FRAME)
+			{
+				loadIcon(renderer, tile);
+				loaded++;
+			}
 
+			const SDL_Rect rect = tileRect(grid, i);
 			if (tile.icon != nullptr)
 				SDL_RenderCopy(renderer, tile.icon, nullptr, &rect);
 			else
@@ -244,10 +222,7 @@ namespace
 	// A finger on a visible tile: returns its index, or -1
 	int tileAt(const Grid& grid, int x, int y)
 	{
-		const int first = grid.firstRow * grid.columns;
-		const int last = std::min((int)grid.tiles.size(), first + grid.rowsVisible * grid.columns);
-
-		for (int i = first; i < last; i++)
+		for (int i = firstVisible(grid); i < lastVisible(grid); i++)
 		{
 			const SDL_Rect rect = tileRect(grid, i);
 			if (x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h)
@@ -259,13 +234,11 @@ namespace
 
 int main(int argc, char* argv[])
 {
-	const std::string home = argumentAfter(argc, argv, "--home");
-	if (home.empty())
-	{
-		SDL_Log("Missing --home <dir>");
-		return 1;
-	}
-	const std::string appsDir = home + "/roms/apps";
+	// SDL_main() gets the arguments of StationActivity.getArguments(): the same flags as the desktop
+	// binary. This skeleton has nothing to put in --home yet, but it must arrive.
+	for (int i = 1; i + 1 < argc; i++)
+		if (std::strcmp(argv[i], "--home") == 0)
+			SDL_Log("--home %s", argv[i + 1]);
 
 	SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) != 0)
@@ -284,19 +257,17 @@ int main(int argc, char* argv[])
 	}
 
 	Grid grid;
-	loadGrid(grid, renderer, appsDir);
+	loadList(grid);
 
 	bool running = true;
 	while (running)
 	{
-		bool reload = false;
-		SDL_Event event;
-
 		int width = 0;
 		int height = 0;
 		SDL_GetRendererOutputSize(renderer, &width, &height);
 		layout(grid, width, height);
 
+		SDL_Event event;
 		while (SDL_PollEvent(&event))
 		{
 			switch (event.type)
@@ -305,11 +276,17 @@ int main(int argc, char* argv[])
 				running = false;
 				break;
 
-			case SDL_APP_DIDENTERFOREGROUND:
+			case SDL_APP_DIDENTERBACKGROUND:
 			case SDL_RENDER_DEVICE_RESET:
 			case SDL_RENDER_TARGETS_RESET:
-				// The apps may have changed while away, and the textures may be gone
-				reload = true;
+				// Not in front, or the textures are gone anyway: give them back
+				freeIcons(grid);
+				break;
+
+			case SDL_APP_DIDENTERFOREGROUND:
+				// Apps may have been installed or removed while away
+				if (AndroidBridge::appsVersion() != grid.version)
+					loadList(grid);
 				break;
 
 			case SDL_CONTROLLERDEVICEADDED:
@@ -359,9 +336,6 @@ int main(int argc, char* argv[])
 				break;
 			}
 		}
-
-		if (reload)
-			loadGrid(grid, renderer, appsDir);
 
 		render(renderer, grid);
 	}

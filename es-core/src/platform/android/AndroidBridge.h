@@ -5,21 +5,41 @@
 #ifdef __ANDROID__
 
 #include <string>
+#include <vector>
 
 // The C++ side of the bridge to the Android app (android/app/src/main/java/.../Bridge.kt).
 //
-// Android has no shell to hand a launch command to, so the commands that start with an
-// "android-" word are not run as processes: they are given to the Kotlin side, which turns them
-// into Intents (see IntentLauncher.kt for the commands that exist).
+// All of it can be called from any thread.
 namespace AndroidBridge
 {
-	// Whether the command is one of the "android-*" commands
+	// ---- Launching ----
+
+	// Android has no shell to hand a launch command to, so the commands that start with an
+	// "android-" word are not run as processes: the Kotlin side turns them into Intents (see
+	// IntentLauncher.kt for the commands that exist).
 	bool isAndroidCommand(const std::string& command);
 
 	// Runs an "android-*" command. Returns 0 when the activity was started, anything else when it
-	// was not. It does not wait for anything: there is no child process to wait for on Android.
-	// Can be called from any thread.
+	// was not. It does not wait for anything: the app is launched and forgotten.
 	int run(const std::string& command);
+
+	// ---- Installed apps (asked to PackageManager each time, nothing is stored) ----
+
+	struct AppInfo
+	{
+		std::string component; // "package/Activity": what "android-launch" takes
+		std::string label;
+	};
+
+	// The apps that have a launcher icon, sorted by label
+	std::vector<AppInfo> listApps();
+
+	// Fills rgba with size * size * 4 bytes (R, G, B, A, not premultiplied). False when the app is gone.
+	bool loadAppIcon(const std::string& component, int size, std::vector<unsigned char>& rgba);
+
+	// Changes whenever an app is installed, removed or changed: compare it with the value taken
+	// along with the list, do not interpret it. -1 when the bridge is not ready.
+	int appsVersion();
 }
 
 #endif // __ANDROID__

@@ -11,8 +11,6 @@ namespace
 
 	// Must match android/app/src/main/java/org/retrobox/retrostation/Bridge.kt
 	const char* const BRIDGE_CLASS = "org/retrobox/retrostation/Bridge";
-	const char* const RUN_METHOD = "run";
-	const char* const RUN_SIGNATURE = "(Ljava/lang/String;)I";
 
 	// Filled in by JNI_OnLoad. The class is looked up there because only that call is made with
 	// the application's class loader: a thread started by C++ (a std::thread, say) would not find
@@ -20,6 +18,9 @@ namespace
 	JavaVM* sVm = nullptr;
 	jclass sBridgeClass = nullptr; // global reference
 	jmethodID sRunMethod = nullptr;
+	jmethodID sListAppsMethod = nullptr;
+	jmethodID sAppIconMethod = nullptr;
+	jmethodID sAppsVersionMethod = nullptr;
 
 	bool startsWith(const std::string& text, const char* prefix)
 	{
@@ -62,6 +63,48 @@ namespace
 		JNIEnv* mEnv;
 		bool mAttached;
 	};
+
+	bool isReady(JNIEnv* env)
+	{
+		return env != nullptr && sBridgeClass != nullptr && sRunMethod != nullptr && sListAppsMethod != nullptr &&
+			sAppIconMethod != nullptr && sAppsVersionMethod != nullptr;
+	}
+
+	// True when the call threw: the exception is logged and cleared
+	bool failed(JNIEnv* env)
+	{
+		if (!env->ExceptionCheck())
+			return false;
+
+		env->ExceptionDescribe();
+		env->ExceptionClear();
+		return true;
+	}
+
+	std::string toString(JNIEnv* env, jstring text)
+	{
+		if (text == nullptr)
+			return std::string();
+
+		const char* chars = env->GetStringUTFChars(text, nullptr);
+		if (chars == nullptr)
+			return std::string();
+
+		std::string result(chars);
+		env->ReleaseStringUTFChars(text, chars);
+		return result;
+	}
+
+	jmethodID findStatic(JNIEnv* env, const char* name, const char* signature)
+	{
+		jmethodID method = env->GetStaticMethodID(sBridgeClass, name, signature);
+		if (method == nullptr)
+		{
+			env->ExceptionClear();
+			__android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "JNI_OnLoad: Bridge.%s%s not found", name, signature);
+		}
+		return method;
+	}
 }
 
 extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
@@ -83,15 +126,12 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sBridgeClass = static_cast<jclass>(env->NewGlobalRef(local));
 	env->DeleteLocalRef(local);
 
-	sRunMethod = env->GetStaticMethodID(sBridgeClass, RUN_METHOD, RUN_SIGNATURE);
-	if (sRunMethod == nullptr)
-	{
-		env->ExceptionClear();
-		__android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "JNI_OnLoad: %s%s not found", RUN_METHOD, RUN_SIGNATURE);
-		return JNI_ERR;
-	}
+	sRunMethod = findStatic(env, "run", "(Ljava/lang/String;)I");
+	sListAppsMethod = findStatic(env, "listApps", "()[Ljava/lang/String;");
+	sAppIconMethod = findStatic(env, "appIcon", "(Ljava/lang/String;I)[B");
+	sAppsVersionMethod = findStatic(env, "appsVersion", "()I");
 
-	return JNI_VERSION_1_6;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -105,7 +145,7 @@ namespace AndroidBridge
 	{
 		ScopedEnv scoped;
 		JNIEnv* env = scoped.get();
-		if (env == nullptr || sBridgeClass == nullptr || sRunMethod == nullptr)
+		if (!isReady(env))
 		{
 			__android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "The bridge is not ready, cannot run: %s", command.c_str());
 			return 1;
@@ -123,14 +163,82 @@ namespace AndroidBridge
 		const jint result = env->CallStaticIntMethod(sBridgeClass, sRunMethod, jcommand);
 		env->DeleteLocalRef(jcommand);
 
-		if (env->ExceptionCheck())
+		return failed(env) ? 1 : static_cast<int>(result);
+	}
+
+	std::vector<AppInfo> listApps()
+	{
+		std::vector<AppInfo> apps;
+
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return apps;
+
+		jobjectArray lines = static_cast<jobjectArray>(env->CallStaticObjectMethod(sBridgeClass, sListAppsMethod));
+		if (failed(env) || lines == nullptr)
+			return apps;
+
+		const jsize count = env->GetArrayLength(lines);
+		apps.reserve(count);
+
+		for (jsize i = 0; i < count; i++)
 		{
-			env->ExceptionDescribe();
-			env->ExceptionClear();
-			return 1;
+			// Each line is deleted as soon as it is read: a long list would fill the table of local references
+			jstring line = static_cast<jstring>(env->GetObjectArrayElement(lines, i));
+			const std::string text = toString(env, line);
+			env->DeleteLocalRef(line);
+
+			const size_t tab = text.find('\t');
+			if (tab == std::string::npos)
+				continue;
+
+			AppInfo app;
+			app.component = text.substr(0, tab);
+			app.label = text.substr(tab + 1);
+			apps.push_back(app);
 		}
 
-		return static_cast<int>(result);
+		env->DeleteLocalRef(lines);
+		return apps;
+	}
+
+	bool loadAppIcon(const std::string& component, int size, std::vector<unsigned char>& rgba)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		jstring jcomponent = env->NewStringUTF(component.c_str());
+		if (jcomponent == nullptr)
+		{
+			env->ExceptionClear();
+			return false;
+		}
+
+		jbyteArray pixels = static_cast<jbyteArray>(env->CallStaticObjectMethod(sBridgeClass, sAppIconMethod, jcomponent, static_cast<jint>(size)));
+		env->DeleteLocalRef(jcomponent);
+		if (failed(env) || pixels == nullptr)
+			return false;
+
+		const jsize length = env->GetArrayLength(pixels);
+		rgba.resize(static_cast<size_t>(length));
+		env->GetByteArrayRegion(pixels, 0, length, reinterpret_cast<jbyte*>(rgba.data()));
+		env->DeleteLocalRef(pixels);
+
+		return length == size * size * 4;
+	}
+
+	int appsVersion()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return -1;
+
+		const jint version = env->CallStaticIntMethod(sBridgeClass, sAppsVersionMethod);
+		return failed(env) ? -1 : static_cast<int>(version);
 	}
 }
 

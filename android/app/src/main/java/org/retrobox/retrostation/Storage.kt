@@ -29,9 +29,6 @@ object Storage {
         return dir
     }
 
-    /** Folder of the "apps" system: one stub file per launcher app (see AppCatalog). */
-    fun appsDir(root: File): File = File(root, "roms/apps").also { it.mkdirs() }
-
     /** Opens the system page that grants all files access, once: later launches stay quiet. */
     fun askFullAccessOnce(activity: Activity) {
         if (Environment.isExternalStorageManager()) {

@@ -12,18 +12,22 @@ object Bridge {
     private const val TAG = "RetroStation"
 
     @Volatile
+    private var context: Context? = null
+
+    @Volatile
     private var launcher: IntentLauncher? = null
 
-    /** Called by the activity before the native code starts. */
+    /** Called by the Application, before any native code can run. */
     @JvmStatic
-    fun attach(context: Context) {
-        launcher = IntentLauncher(context.applicationContext)
+    fun attach(applicationContext: Context) {
+        context = applicationContext
+        launcher = IntentLauncher(applicationContext)
     }
 
     /**
      * Runs an "android-*" command from the systems' command templates.
      * Returns 0 when the activity was started, anything else when it was not.
-     * It does not wait: Android has no child process to wait for.
+     * It does not wait: the app is launched and forgotten.
      */
     @JvmStatic
     fun run(command: String): Int {
@@ -34,4 +38,22 @@ object Bridge {
         }
         return current.run(command)
     }
+
+    /** The launcher apps, one "component<TAB>label" line each, sorted by label. */
+    @JvmStatic
+    fun listApps(): Array<String> {
+        val current = context ?: return emptyArray()
+        return AppCatalog.list(current).map { it.component + "\t" + it.label }.toTypedArray()
+    }
+
+    /** [size] x [size] RGBA bytes of the icon of an app, or null. */
+    @JvmStatic
+    fun appIcon(component: String, size: Int): ByteArray? {
+        val current = context ?: return null
+        return AppCatalog.iconPixels(current, component, size)
+    }
+
+    /** Changes whenever the installed apps change: compare it, do not interpret it. */
+    @JvmStatic
+    fun appsVersion(): Int = AppCatalog.version()
 }

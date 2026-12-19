@@ -6,13 +6,11 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
-import java.io.File
-import java.io.IOException
 
 /**
  * Runs the commands that the systems' `<command>` templates produce on Android.
  *
- *   android-launch <stub>        starts the app that a *.androidapp stub points to (see AppCatalog)
+ *   android-launch <component>   starts an app by its component, "package/Activity" (see AppCatalog)
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
@@ -30,7 +28,7 @@ class IntentLauncher(private val context: Context) {
 
         val args = words.drop(1)
         val intent: Intent? = when (words[0]) {
-            COMMAND_LAUNCH -> intentForStub(args)
+            COMMAND_LAUNCH -> intentForComponent(args)
             COMMAND_AM -> AmArguments.parse(args)
             else -> {
                 Log.e(TAG, "Unknown command: ${words[0]}")
@@ -40,23 +38,16 @@ class IntentLauncher(private val context: Context) {
         return if (intent == null) FAILED else start(intent)
     }
 
-    private fun intentForStub(args: List<String>): Intent? {
-        val path = args.firstOrNull()
-        if (path == null) {
-            Log.e(TAG, "$COMMAND_LAUNCH needs the path of a stub")
+    private fun intentForComponent(args: List<String>): Intent? {
+        val flat = args.firstOrNull()
+        if (flat == null) {
+            Log.e(TAG, "$COMMAND_LAUNCH needs a component (package/Activity)")
             return null
         }
 
-        val line = try {
-            File(path).readLines().firstOrNull { it.isNotBlank() }?.trim()
-        } catch (e: IOException) {
-            Log.e(TAG, "Cannot read the stub $path", e)
-            null
-        }
-
-        val component = line?.let { ComponentName.unflattenFromString(it) }
+        val component = ComponentName.unflattenFromString(flat)
         if (component == null) {
-            Log.e(TAG, "The stub $path does not hold a component (package/Activity)")
+            Log.e(TAG, "$COMMAND_LAUNCH: '$flat' is not a component (package/Activity)")
             return null
         }
 
