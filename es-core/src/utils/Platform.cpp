@@ -30,6 +30,9 @@
 #include <errno.h>
 #include "WindowFocus.h"
 #include "renderers/Renderer.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 
 // #define DEVTEST
 
@@ -94,6 +97,12 @@ namespace Utils
 		{
 			if (command.empty())
 				return 1;
+
+#ifdef __ANDROID__
+			// There is no shell to run it: the "android-*" commands are turned into Intents by the app
+			if (AndroidBridge::isAndroidCommand(command))
+				return AndroidBridge::run(command);
+#endif
 
 			// the launch popup stays up instead of the splash screen
 			if (window != nullptr && !WindowFocus::isLaunchScreenShown())
