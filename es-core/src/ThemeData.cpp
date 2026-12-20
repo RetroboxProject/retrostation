@@ -2494,6 +2494,13 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 			Title.selectorColor = elem->get<unsigned int>("selectorColor");
 	}
 
+	// the titles of the menus are 10 % smaller (the size of the font is already scaled for menus, so it is brought back first)
+	if (Title.font)
+	{
+		const float menuScale = Renderer::ScreenSettings::menuFontScale();
+		Title.font = Font::get((int)(Title.font->getSize() * 0.9f / (menuScale > 0 ? menuScale : 1.0f) + 0.5f), Title.font->getPath(), true);
+	}
+
 	elem = theme->getElement("menu", "menufooter", "menuText");
 	if (elem)
 	{
