@@ -241,6 +241,10 @@ private:
 	// The shapes behind the icons are pictures drawn with smooth edges (the geometry of the renderer has jagged ones);
 	// index 0 is the circle at rest, 1 the one under the cursor (which has the ring)
 	std::unique_ptr<ImageComponent> mDockDisc[2], mDockShadow[2], mDockRing;
+	std::unique_ptr<ImageComponent> mTrashIcon; // the bin at the left of the screen while the tiles are edited
+	bool mDragOverTrash = false;                // the tile that is dragged is over it
+	float trashEdge() const;                    // where its zone ends (a tile whose middle is before this goes to the bin)
+	void renderTrash(const Transform4x4f& trans);
 	// feedback of the pointer: the icon under the mouse, the one that is pressed, and how light each one is (it eases to its target)
 	int mDockHover = -1;
 	int mDockPressed = -1;

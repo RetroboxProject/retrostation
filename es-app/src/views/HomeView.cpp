@@ -45,6 +45,7 @@
 #include <chrono>
 #include <functional>
 #include <cmath>
+#include <cstring>
 #include "resources/TextureResource.h"
 
 static const float PI = 3.14159265f;
@@ -2799,6 +2800,7 @@ void HomeView::beginTileDrag(int x, int y)
 
 	touchTile(tile);
 	mDragBase = mTiles;
+	mDragOverTrash = false;
 	mDragTile = tile;
 	mDragX = x;
 	mDragY = y;
@@ -2825,6 +2827,16 @@ void HomeView::updateTileDrag()
 	const Renderer::Rect view = viewport();
 	const HomeLayout::Cell slot = mCells[mDragTile];
 
+	// pulled over the bin: the others stay as they are, the tile goes if it is let go there
+	const bool overTrash = (mDragX - mDragOffX) + slot.w * cell / 2 < trashEdge();
+	if (overTrash != mDragOverTrash)
+	{
+		mDragOverTrash = overTrash;
+		Sound::navigation(Sound::Nav::Scroll);
+	}
+	if (overTrash)
+		return;
+
 	const float fcol = (mDragX - mDragOffX - view.x + mShownScroll) / cell;
 	const float frow = (mDragY - mDragOffY - view.y) / cell;
 	const int col = std::min(std::max((int)std::lround(fcol), 0), HomeLayout::MAX_COLUMNS - slot.w);
@@ -2842,11 +2854,32 @@ void HomeView::updateTileDrag()
 	Sound::navigation(Sound::Nav::Scroll);
 }
 
+// The zone of the bin: the margin at the left of the dashboard and a little more
+float HomeView::trashEdge() const
+{
+	return std::max(0.0f, (float)viewport().x) + cellSize() * 0.35f;
+}
+
 void HomeView::endTileDrag()
 {
 	const int tile = mDragTile;
+	const bool trash = mDragOverTrash;
 	mDragTile = -1;
+	mDragOverTrash = false;
 	mDragBase.clear();
+
+	// let go over the bin: the tile is removed (the one of what is running cannot be, it goes back to its place)
+	if (trash && tile >= 0 && tile < (int)mTiles.size())
+	{
+		if (mTiles[tile].kind != HomeLayout::Kind::NowPlaying)
+		{
+			mTileSelected = tile;
+			removeSelectedTile();
+			return;
+		}
+
+		mWindow->displayNotificationMessage(_("THIS TILE CANNOT BE REMOVED"));
+	}
 
 	// it glides from where the finger left it to its place
 	if (tile >= 0 && tile < (int)mTileAnim.size())
@@ -3286,6 +3319,7 @@ void HomeView::render(const Transform4x4f& parentTrans)
 
 	renderDashboard(trans);
 	renderScrollbar(trans);
+	renderTrash(trans);
 	if (mDockSlide < 1.0f)
 	{
 		const float s = 1.0f - mDockSlide;
@@ -3295,6 +3329,49 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	}
 	renderPalette(trans);
 	renderInfo(trans);
+}
+
+// While the tiles are edited: the left of the screen fades to black (whatever the theme) with a bin, where a tile is dragged to remove it
+void HomeView::renderTrash(const Transform4x4f& trans)
+{
+	if (mTileMode != TileMode::Edit || mColorMode)
+		return;
+
+	const float cell = cellSize();
+	const float edge = trashEdge();
+	const float reach = edge + cell * 0.5f;
+	const float level = mDragOverTrash ? 1.0f : mDragTile >= 0 ? 0.8f : 0.6f;
+
+	Renderer::setMatrix(trans);
+	Renderer::drawRect(0.0f, 0.0f, reach, mSize.y(), (unsigned int)(0xFF * level) | 0x00000000u, 0x00000000, true);
+
+	if (!mTrashIcon)
+	{
+		static const char* const svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\"><path fill=\"#ffffff\" d=\"M7 4V2h10v2h5v2h-2v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6H2V4h5zM6 6v14h12V6H6zm3 3h2v8H9V9zm4 0h2v8h-2V9z\"/></svg>";
+		const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
+		Utils::FileSystem::createDirectory(folder);
+		const std::string path = folder + "/trash.svg";
+		if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)
+		{
+			FILE* file = fopen(path.c_str(), "wb");
+			if (file != nullptr)
+			{
+				fwrite(svg, 1, strlen(svg), file);
+				fclose(file);
+				Utils::FileSystem::forgetFile(path);
+			}
+		}
+
+		mTrashIcon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+		mTrashIcon->setOrigin(0.5f, 0.5f);
+		mTrashIcon->setImage(path);
+	}
+
+	const float side = cell * (mDragOverTrash ? 0.5f : 0.4f);
+	mTrashIcon->setResize(side, side);
+	mTrashIcon->setPosition(std::max(side * 0.7f, edge * 0.5f), mSize.y() / 2);
+	mTrashIcon->setColorShift(mDragOverTrash ? 0xFF5A4FFF : 0xFFFFFFE0);
+	mTrashIcon->render(trans);
 }
 
 // The color of each circle of the dock, from the same sets as the widgets (deep blue, aqua green, pink, GameCube purple; the settings in orange and the power in red)

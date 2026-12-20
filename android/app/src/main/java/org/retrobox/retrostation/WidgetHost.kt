@@ -186,11 +186,14 @@ object WidgetHost {
 
     /** Asks the system to bind the widget (the user is asked once), and then to set it up if it needs it. */
     fun addStart(activity: Activity?, component: String): Boolean {
+        if (activity != null && (host == null || manager == null)) {
+            attach(activity)
+        }
         val currentHost = host
         val currentManager = manager
         val name = ComponentName.unflattenFromString(component)
         if (activity == null || currentHost == null || currentManager == null || name == null) {
-            fail("There is no screen to add the widget")
+            fail("The widget cannot be added (activity=${activity != null}, host=${currentHost != null}, manager=${currentManager != null}, component=$component, parsed=${name != null})")
             return false
         }
         if (state == WAITING) {
