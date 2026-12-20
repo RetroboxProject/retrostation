@@ -2,6 +2,7 @@
 #include "views/MainTabs.h"
 
 #include "Settings.h"
+#include "UiMetrics.h"
 #include "ThemeData.h"
 #include "Window.h"
 #ifdef __ANDROID__
@@ -32,14 +33,6 @@ namespace
 	const float LINE_SPACING = 1.5f;
 	const float SIDE_MARGIN = 0.0171f;
 	const float MERIDIEM_SCALE = 0.7f;
-
-	// What the overlay is sized by: its unit is the height of a screen of the density the menu is made for
-	// (a Switch's, 237 dpi, is 1080 whatever its resolution); with no dpi, the height of the screen
-	float overlayUnit()
-	{
-		const int dpi = Settings::getInstance()->getInt("OverlayDpi");
-		return dpi > 0 ? dpi * 720.0f / 158.0f : (float)Renderer::getScreenHeight();
-	}
 
 	// Nunito (Sans, as the overlay), bold: the one that travels with the app on Android, else the one the overlay uses
 	std::string statusFontPath()
@@ -92,7 +85,7 @@ StatusBar::StatusBar(Window* window)
 // digits of its text sit lower than the middle of the line (a third of what is left around them is above the row)
 void StatusBar::sizes()
 {
-	const float unit = overlayUnit();
+	const float unit = UiMetrics::unit();
 	const float small = OVERLAY_FONT * unit;
 
 	mFontSize = std::round(small * STATUS_SCALE);

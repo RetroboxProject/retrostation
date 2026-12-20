@@ -1,3 +1,4 @@
+#include "UiMetrics.h"
 #include "guis/GuiInstall.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiRetroAchievements.h"
@@ -45,7 +46,7 @@ RetroAchievementProgress::RetroAchievementProgress(Window* window, int valueSoft
 { 
 	auto theme = ThemeData::getMenuTheme();
 
-	mText = std::make_shared<TextComponent>(mWindow, label, theme->TextSmall.font, theme->Text.color);		
+	mText = std::make_shared<TextComponent>(mWindow, label, UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small()), theme->Text.color);		
 	mText->setVerticalAlignment(Alignment::ALIGN_CENTER);
 	mText->setHorizontalAlignment(Alignment::ALIGN_CENTER);
 }
@@ -133,6 +134,12 @@ public:
 		sysMap["activeOpacity"] = mFileData == nullptr ? "0.6" : "1";
 		sysMap["extraOpacity"] = mFileData == nullptr ? "0.3" : "0.7";
 
+		// the texts are never smaller than the overlay's (the fonts of the menus can be small on a small screen)
+		auto textFont = UiMetrics::atLeast(theme->Text.font, UiMetrics::medium());
+		auto smallFont = UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small());
+		sysMap["textSize"] = std::to_string(UiMetrics::asFraction((float)textFont->getSize()));
+		sysMap["smallSize"] = std::to_string(UiMetrics::asFraction((float)smallFont->getSize()));
+
 		auto templ = new CarouselItemTemplate("template", mWindow);
 		templ->loadFromString(R"=====(
 			<stackpanel size="1">
@@ -140,7 +147,7 @@ public:
 				<text multiline="false" linespacing="1" verticalAlignment="center" size="0 1">
 					<text>${name}</text>
 					<fontPath>${menu.text.font.path}</fontPath>
-					<fontSize>${menu.text.font.size}</fontSize>
+					<fontSize>${textSize}</fontSize>
 					<color>${menu.text.color}</color>
 					<opacity>${activeOpacity}</opacity>
 			  		<storyboard event="activate">
@@ -153,7 +160,7 @@ public:
 				<text multiline="false" linespacing="1" verticalAlignment="center" size="0 1">
 					<text>[${consoleName}]</text>
 					<fontPath>${menu.textsmall.font.path}</fontPath>
-					<fontSize>${menu.textsmall.font.size}</fontSize>
+					<fontSize>${smallSize}</fontSize>
 					<color>${menu.text.color}</color>
 					<opacity>${extraOpacity}</opacity>
 					<padding>0 2 0 0</padding> 
@@ -190,7 +197,7 @@ public:
 		
 	//	desc = mFileData ? mFileData->getSourceFileData()->getSystem()->getFullName() : mGameInfo.consoleName;
 
-		mSubstring = std::make_shared<TextComponent>(mWindow, desc, theme->TextSmall.font, theme->Text.color);
+		mSubstring = std::make_shared<TextComponent>(mWindow, desc, smallFont, theme->Text.color);
 		mSubstring->setOpacity(192);
 
 		setEntry(mItemTemplate, Vector2i(2, 1), false, true); // mText
@@ -204,7 +211,7 @@ public:
 
 		setEntry(mProgress, Vector2i(3, 0), false, true, Vector2i(1, 4));
 
-		float textHeight = theme->Text.font->getHeight();
+		float textHeight = textFont->getHeight();
 		int height = Math::max(IMAGESIZE + IMAGESPACER, textHeight + mSubstring->getSize().y());
 
 		float hTxt = textHeight / height;

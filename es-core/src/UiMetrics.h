@@ -1,0 +1,40 @@
+#pragma once
+#ifndef ES_CORE_UI_METRICS_H
+#define ES_CORE_UI_METRICS_H
+
+#include "Settings.h"
+#include "renderers/Renderer.h"
+#include "resources/Font.h"
+
+#include <cmath>
+#include <memory>
+
+// The proportions of retrobox-overlay's menu (src/ui/panel.rs): every size is a fraction of a unit, the height of a screen of
+// the density the menu is made for (a Switch's, 237 dpi: 1080 whatever its resolution). Setting `OverlayDpi` is that density;
+// 0 follows the height of the screen.
+namespace UiMetrics
+{
+	inline float unit()
+	{
+		const int dpi = Settings::getInstance()->getInt("OverlayDpi");
+		return dpi > 0 ? dpi * 720.0f / 158.0f : (float)Renderer::getScreenHeight();
+	}
+
+	// FONT_SIZE_SMALL and FONT_SIZE_MEDIUM of the overlay, in pixels
+	inline float small() { return std::round(0.0183f * unit()); }
+	inline float medium() { return std::round(0.0232f * unit()); }
+
+	// `size` as a fraction of the screen, as the fonts of the themes take it
+	inline float asFraction(float pixels) { return pixels / (float)std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()); }
+
+	// The same font, no smaller than `pixels` (never smaller than it was)
+	inline std::shared_ptr<Font> atLeast(const std::shared_ptr<Font>& font, float pixels)
+	{
+		if (font == nullptr || (float)font->getSize() >= pixels)
+			return font;
+
+		return Font::get((int)pixels, font->getPath());
+	}
+}
+
+#endif // ES_CORE_UI_METRICS_H

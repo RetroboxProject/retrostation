@@ -1,4 +1,5 @@
 #include "views/HomeViewShared.h"
+#include "UiMetrics.h"
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window),
@@ -589,8 +590,10 @@ void HomeView::relayoutTiles(bool reuse)
 			view.icon->setMaxSize(side * 0.7f, side * 0.7f);
 			view.icon->setPosition(w / 2, pad + side / 2);
 
-			view.label = text(theme->TextSmall.font->getSize(), pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
-			view.label->setFont(theme->TextSmall.font);
+			// as large as the tile allows, and never smaller than the small text of the overlay (the font of the menus can be
+			// far smaller than the tile)
+			const float labelSize = std::max(UiMetrics::small(), std::min(cell * 0.17f, labelH * 0.6f));
+			view.label = text(labelSize, pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
 			view.label->setText(view.name);
 		};
 

@@ -25,6 +25,7 @@
 #include "LocaleES.h"
 #include "SystemData.h"
 #include "ThemeData.h"
+#include "UiMetrics.h"
 #include "Window.h"
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
@@ -350,7 +351,7 @@ void GameView::relayout()
 	float bar = W * 0.006f;
 	// for a screen seen from the couch: the description is a little larger than the text of the menus, and the data
 	// (labels and values) are as large as it is
-	auto readingFont = Font::get((int)(theme->Text.font->getSize() * 1.2f), theme->Text.font->getPath());
+	auto readingFont = Font::get((int)std::max(theme->Text.font->getSize() * 1.2f, UiMetrics::medium()), theme->Text.font->getPath());
 	mDescription->setFont(readingFont);
 	mDescription->setText(mGame != nullptr ? mGame->getMetadata(MetaDataId::Desc) : "");
 	mDescription->setHorizontalAlignment(ALIGN_LEFT);
@@ -386,7 +387,9 @@ void GameView::relayout()
 
 	const float available = (float)(resumeRect().y + resumeRect().h) + pad - y;
 	auto factFont = readingFont;
-	for (float scale = 1.0f; scale >= 0.6f; scale -= 0.05f)
+	// (the data shrink to fit, but not below the small text of the overlay)
+	const float minScale = std::min(1.0f, std::max(0.6f, UiMetrics::small() / (float)readingFont->getSize()));
+	for (float scale = 1.0f; scale >= minScale - 0.001f; scale -= 0.05f)
 	{
 		factFont = Font::get((int)(readingFont->getSize() * scale), readingFont->getPath());
 		if (shown * (factFont->getHeight() * 2.1f + H * 0.012f) <= available)
@@ -445,7 +448,7 @@ void GameView::relayout()
 		}
 	}
 
-	mEmpty->setFont(theme->TextSmall.font);
+	mEmpty->setFont(UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small()));
 
 	clampScroll();
 	ensureThumbVisible();
@@ -1030,14 +1033,15 @@ void GameView::renderGallery(const Transform4x4f& trans)
 			glyph.render(trans);
 
 			TextComponent label(mWindow);
-			label.setFont(theme->TextSmall.font);
+			auto labelFont = UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small());
+			label.setFont(labelFont);
 			label.setText(_("VIDEO"));
 			label.setColor(0xFFFFFFFF);
 			label.setHorizontalAlignment(ALIGN_CENTER);
-			label.setPosition(x, y + boxH - theme->TextSmall.font->getHeight() * 1.2f);
-			label.setSize(boxW, theme->TextSmall.font->getHeight());
+			label.setPosition(x, y + boxH - labelFont->getHeight() * 1.2f);
+			label.setSize(boxW, labelFont->getHeight());
 			Renderer::setMatrix(trans);
-			Renderer::drawRect(x, y + boxH - theme->TextSmall.font->getHeight() * 1.3f, boxW, theme->TextSmall.font->getHeight() * 1.3f, 0x000000A0);
+			Renderer::drawRect(x, y + boxH - labelFont->getHeight() * 1.3f, boxW, labelFont->getHeight() * 1.3f, 0x000000A0);
 			label.render(trans);
 		}
 	}

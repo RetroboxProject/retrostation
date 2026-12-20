@@ -15,6 +15,7 @@
 #include "Window.h"
 #include "LocaleES.h"
 #include "ThemeData.h"
+#include "UiMetrics.h"
 
 #include <algorithm>
 #include <cmath>
@@ -200,8 +201,9 @@ void GuiAchievementsPage::build(Item& item, float width)
 	const float textW = width - left - right - pad;
 
 	const std::string fontPath = theme->Text.font->getPath();
-	auto big = Font::get((int)(mRowH * 0.27f), fontPath);
-	auto small = Font::get((int)(mRowH * 0.2f), fontPath);
+	// (no smaller than the texts of the overlay's menu, whatever the screen)
+	auto big = Font::get((int)std::max(mRowH * 0.27f, UiMetrics::medium()), fontPath);
+	auto small = Font::get((int)std::max(mRowH * 0.2f, UiMetrics::small()), fontPath);
 	const unsigned int color = theme->Text.color;
 	const unsigned int soft = (color & 0xFFFFFF00) | (item.earned ? 0xB0 : 0x80);
 
@@ -401,7 +403,7 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 	// the title and what is won
 	const std::string fontPath = theme->Text.font->getPath();
 	auto titleFont = Font::get((int)(H * 0.042f), fontPath);
-	auto summaryFont = Font::get((int)(H * 0.03f), fontPath);
+	auto summaryFont = Font::get((int)std::max(H * 0.03f, UiMetrics::medium()), fontPath);
 	// the picture of the game, at the left of its name
 	const float coverSide = H * 0.115f;
 	float textX = margin;
