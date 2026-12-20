@@ -57,14 +57,16 @@ void HomeView::openWallpaperMenu()
 {
 	auto s = new GuiSettings(mWindow, _("WALLPAPERS"));
 
+	// (on Android: the patterns, or the wallpaper of the system; the wallpapers that cycle or move are for the other systems)
 	std::vector<std::pair<std::string, std::string>> backgrounds = {
 		{ _("DEFAULT"), "default" },
 #ifdef __ANDROID__
-		{ _("WALLPAPER OF THE SYSTEM"), "system" },
-#endif
+		{ _("WALLPAPER OF THE SYSTEM"), "system" } };
+#else
 		{ _("A FIXED WALLPAPER"), "fixed" },
 		{ _("CYCLE AT RANDOM"), "random" },
 		{ _("CYCLE IN ORDER"), "alphabetical" } };
+#endif
 	auto background = s->addOptionList(_("BACKGROUND"), backgrounds, "WallpaperMode", true);
 
 	// What applies to which background (the one that is chosen in this menu now, even if it was not kept yet): the rows
@@ -97,6 +99,7 @@ void HomeView::openWallpaperMenu()
 		patterns.push_back(std::make_pair(_(pattern.label), std::string(pattern.id)));
 	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true)->setBlocked(onlyDefault);
 
+#ifndef __ANDROID__
 	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this] { openWallpaperPicker(); });
 
 	std::vector<std::pair<std::string, std::string>> fades;
@@ -110,6 +113,7 @@ void HomeView::openWallpaperMenu()
 	s->addOptionList(_("TIME EACH WALLPAPER STAYS"), times, "WallpaperInterval", true)->setBlocked(onlyCycling);
 
 	s->addSwitch(_("KEN BURNS EFFECT (WHEN CYCLING)"), "WallpaperKenBurns", true)->setBlocked(onlyCycling);
+#endif
 
 	WallpaperView* wallpaper = mWallpaper.get();
 	s->onFinalize([wallpaper] { wallpaper->reload(); });

@@ -122,13 +122,17 @@ std::string WallpaperView::fadeLabel(int ms)
 WallpaperView::Mode WallpaperView::mode()
 {
 	std::string value = Settings::getInstance()->getString("WallpaperMode");
+#ifdef __ANDROID__
+	// On Android the background is the composition of patterns, or the wallpaper of the system: the ones that move or cycle are not
+	// there (what was chosen before, a fixed wallpaper or a cycle, is the composition now)
+	if (value == "system") return Mode::System;
+	return Mode::Default;
+#else
 	if (value == "fixed") return Mode::Fixed;
 	if (value == "random") return Mode::Random;
 	if (value == "alphabetical") return Mode::Alphabetical;
-#ifdef __ANDROID__
-	if (value == "system") return Mode::System;
-#endif
 	return Mode::Default;
+#endif
 }
 
 // ---------------------------------------------------------------------------------------------
