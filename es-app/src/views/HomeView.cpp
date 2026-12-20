@@ -2316,7 +2316,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 	renderEditing(trans);
 
 	// the cursor on an empty cell: the same outline as on a tile, over a faint cell
-	if (mTileSelected < 0 && !mDockFocus && mTileMode == TileMode::None)
+	if (mTileSelected < 0 && !mDockFocus)
 	{
 		auto theme = ThemeData::getMenuTheme();
 		float inset = cell * 0.03f;
