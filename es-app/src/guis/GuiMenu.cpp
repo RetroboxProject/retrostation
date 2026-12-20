@@ -278,7 +278,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 
 	if (mLayout != nullptr)
 	{
-		addVersionInfo();
+		mLayout->setTitle(_("MAIN MENU"));
 		mLayout->finish();
 		setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 		setPosition(0, 0);
@@ -346,7 +346,7 @@ void GuiMenu::addVersionInfo()
 	if (!label.empty())
 	{
 		if (mLayout != nullptr)
-			mLayout->setFooter(label);
+			; // (the menu like the Switch's has no place for the version)
 		else if (Renderer::ScreenSettings::fullScreenMenus())
 		{
 			mMenu.setSubTitle(label);
@@ -444,10 +444,7 @@ void GuiMenu::update(int deltaTime)
 std::vector<HelpPrompt> GuiMenu::getHelpPrompts()
 {
 	if (mLayout != nullptr)
-	{
-		auto layoutPrompts = mLayout->getHelpPrompts();
-		return layoutPrompts;
-	}
+		return std::vector<HelpPrompt>(); // (the layout draws its own help)
 
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("CHOOSE")));

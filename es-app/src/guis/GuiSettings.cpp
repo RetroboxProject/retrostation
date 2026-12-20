@@ -75,7 +75,8 @@ int GuiSettings::getTabIndex()
 
 GuiSettings::~GuiSettings()
 {
-	
+	if (mOnDestroy != nullptr)
+		mOnDestroy(this);
 }
 
 // Closes everything over the main view. A settings menu closed from here keeps what was changed in it (and tells what

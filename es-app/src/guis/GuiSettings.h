@@ -102,6 +102,9 @@ public:
 
 	inline void onFinalize(const std::function<void()>& func) { mOnFinalizeFunc = func; };
 
+	// Called when it is destroyed (who shows it in a panel of its own needs to know)
+	inline void setOnDestroy(const std::function<void(GuiSettings*)>& func) { mOnDestroy = func; }
+
 	bool getVariable(const std::string name) 
 	{
 		if (mVariableMap.find(name) == mVariableMap.cend())
@@ -136,6 +139,7 @@ protected:
 	MenuComponent mMenu;
 
 private:
+	std::function<void(GuiSettings*)> mOnDestroy;
 	bool mDoSave = true;
 
 	std::vector< std::function<void()> > mSaveFuncs;
