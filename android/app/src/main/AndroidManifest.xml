@@ -31,6 +31,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name">
 
+        <!-- The games, for the emulators that are started with one (see RomProvider) -->
+        <provider
+            android:name=".RomProvider"
+            android:authorities="org.retrobox.retrostation.rom"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <!-- HOME + DEFAULT is what makes Android offer this activity as a home app
              (Settings > Apps > Default apps > Home app). LAUNCHER keeps it startable
              while another launcher is still the default. -->

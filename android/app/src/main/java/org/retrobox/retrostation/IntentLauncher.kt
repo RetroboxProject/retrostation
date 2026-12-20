@@ -1,6 +1,7 @@
 package org.retrobox.retrostation
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -16,6 +17,13 @@ import android.util.Log
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
  * so a command can be copied from there as it is. Nothing is executed through a shell: the
  * options are turned into an Intent here (see AmArguments).
+ *
+ * Several commands can be given, separated by a word ";;": they are tried in order and the first that
+ * starts is the one that runs (the 64 bit, 32 bit and store builds of an emulator have different
+ * packages; the one that is installed is the one that starts).
+ *
+ * A value that starts with "rom-uri:" is the path of a game, which the emulator is given as a content
+ * address of this app (RomProvider) with a permission to read it.
  */
 class IntentLauncher(private val context: Context) {
 
@@ -26,16 +34,36 @@ class IntentLauncher(private val context: Context) {
             return FAILED
         }
 
+        // The alternatives, in order: the first that starts ends it
+        val results = ArrayList<Int>()
+        for (alternative in words.splitBy(ALTERNATIVE)) {
+            val result = runOne(alternative)
+            if (result == OK) {
+                return OK
+            }
+            results += result
+        }
+
+        // "Not installed" is the answer only if that is all there was
+        return results.firstOrNull { it != NOT_FOUND } ?: NOT_FOUND
+    }
+
+    private fun runOne(words: List<String>): Int {
+        if (words.isEmpty()) {
+            return FAILED
+        }
+
         val args = words.drop(1)
+        val romUris = ArrayList<Uri>()
         val intent: Intent? = when (words[0]) {
             COMMAND_LAUNCH -> intentForComponent(args)
-            COMMAND_AM -> AmArguments.parse(args)
+            COMMAND_AM -> AmArguments.parse(args, romUris)
             else -> {
                 Log.e(TAG, "Unknown command: ${words[0]}")
                 null
             }
         }
-        return if (intent == null) FAILED else start(intent)
+        return if (intent == null) FAILED else start(intent, romUris)
     }
 
     private fun intentForComponent(args: List<String>): Intent? {
@@ -57,9 +85,20 @@ class IntentLauncher(private val context: Context) {
             .addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
     }
 
-    private fun start(intent: Intent): Int {
+    private fun start(intent: Intent, romUris: List<Uri>): Int {
         // The application context has no task of its own: a new one is needed to start anything
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+        if (romUris.isNotEmpty()) {
+            // The emulator that starts may read these games, and nobody else (the provider is not exported).
+            // The permission goes with the addresses in the clip, wherever the emulator reads them from (the
+            // data of the intent, or an extra), and ends with its task.
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            val clip = ClipData.newRawUri("rom", romUris.first())
+            romUris.drop(1).forEach { clip.addItem(ClipData.Item(it)) }
+            intent.clipData = clip
+        }
+
         return try {
             context.startActivity(intent)
             OK
@@ -75,6 +114,7 @@ class IntentLauncher(private val context: Context) {
     companion object {
         const val COMMAND_LAUNCH = "android-launch"
         const val COMMAND_AM = "android-am"
+        private const val ALTERNATIVE = ";;"
 
         const val OK = 0
         const val FAILED = 1
@@ -83,6 +123,22 @@ class IntentLauncher(private val context: Context) {
 
         private const val TAG = "RetroStation"
     }
+}
+
+/** The words between the occurrences of [separator] (the separator itself is not in any of them). */
+private fun List<String>.splitBy(separator: String): List<List<String>> {
+    val parts = ArrayList<List<String>>()
+    var current = ArrayList<String>()
+    for (word in this) {
+        if (word == separator) {
+            parts += current
+            current = ArrayList()
+        } else {
+            current += word
+        }
+    }
+    parts += current
+    return parts
 }
 
 /** Splits a command line the way a POSIX shell does: whitespace, quotes and backslashes. */
@@ -167,8 +223,20 @@ internal object AmArguments {
     // Options of the shell tool that mean nothing to an Intent
     private val IGNORED_OPTIONS = setOf("-W", "-D")
 
+    private const val ROM_URI_PREFIX = "rom-uri:"
+
+    /** The value as it is given: the path of a game with "rom-uri:" in front becomes its address (and is noted in [romUris]). */
+    private fun value(text: String, romUris: MutableList<Uri>): String {
+        if (!text.startsWith(ROM_URI_PREFIX)) {
+            return text
+        }
+        val uri = RomProvider.uriFor(text.removePrefix(ROM_URI_PREFIX))
+        romUris += uri
+        return uri.toString()
+    }
+
     @Suppress("CyclomaticComplexMethod", "LongMethod", "ReturnCount")
-    fun parse(args: List<String>): Intent? {
+    fun parse(args: List<String>, romUris: MutableList<Uri> = ArrayList()): Intent? {
         val options = if (args.firstOrNull() == "start" || args.firstOrNull() == "start-activity") {
             args.drop(1)
         } else {
@@ -189,7 +257,7 @@ internal object AmArguments {
                 option in IGNORED_OPTIONS -> Unit
                 option in FLAG_OPTIONS -> intent.addFlags(FLAG_OPTIONS.getValue(option))
                 option == "-a" -> action = next() ?: return missing(option)
-                option == "-d" -> data = Uri.parse(next() ?: return missing(option))
+                option == "-d" -> data = Uri.parse(value(next() ?: return missing(option), romUris))
                 option == "-t" -> type = next() ?: return missing(option)
                 option == "-c" -> intent.addCategory(next() ?: return missing(option))
                 option == "-p" -> intent.setPackage(next() ?: return missing(option))
@@ -203,7 +271,7 @@ internal object AmArguments {
                 }
                 option == "-e" || option == "--es" -> {
                     val key = next() ?: return missing(option)
-                    intent.putExtra(key, next() ?: return missing(option))
+                    intent.putExtra(key, value(next() ?: return missing(option), romUris))
                 }
                 option == "--esn" -> intent.putExtra(next() ?: return missing(option), null as String?)
                 option == "--ez" -> {
@@ -231,9 +299,9 @@ internal object AmArguments {
                 }
                 option == "--eu" -> {
                     val key = next() ?: return missing(option)
-                    intent.putExtra(key, Uri.parse(next() ?: return missing(option)))
+                    intent.putExtra(key, Uri.parse(value(next() ?: return missing(option), romUris)))
                 }
-                !option.startsWith("-") && data == null -> data = Uri.parse(option)
+                !option.startsWith("-") && data == null -> data = Uri.parse(value(option, romUris))
                 else -> return invalid(option, "unsupported option")
             }
             i++

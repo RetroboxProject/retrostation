@@ -180,5 +180,30 @@ subfolder per system, with the names of Batocera (`snes`, `megadrive`, `psx`...)
 - **Data of the systems:** `resources/systems_db.xml`, made from the definitions of retrobox-core with
   `python3 tools/make_systems_db.py <retrobox-core checkout>`. A `systems_db.xml` in the configuration folder
   takes precedence over the bundled one. When the app brings newer data, the generated file is made again at startup.
-- **Not done yet:** the launch command of the generated systems is the one of Retrobox (`retrobox-launch`); the
-  commands for the emulators of Android come with the data of the emulators.
+## Launching games
+
+The systems generated from the ROMs folder have one command, `android-emulator`. When a game is started,
+`AndroidEmulators` (`es-app/src/AndroidEmulators.cpp`) takes the emulator and the core that the game has (the
+ones of retrobox-core, in the same way as the ones of Retrobox) and starts that app with an intent.
+
+- **Catalog:** `resources/android_emulators.xml`. It is keyed by the names of the emulators of retrobox. Each
+  `<launch>` is a command of `android-am` (see `AmArguments` in `IntentLauncher.kt`). Several launches of an
+  emulator are alternatives: the first one whose app is installed starts (`;;` between them). A
+  `android_emulators.xml` in the configuration folder takes precedence over the bundled one.
+- **Placeholders:** `%ROMURI%` (the ROM as a `content://` URI), `%ROM%` (the path), `%COREFILE%` (the core as
+  RetroArch names the file), `%CORE%` and `%SYSTEM%`.
+- **ROM as a URI:** most emulators have no access to all the files, so a value `rom-uri:<path>` is turned into
+  `content://org.retrobox.retrostation.rom/<path>` by `RomProvider`. It is not exported: only the started app
+  gets read access to that one file (`FLAG_GRANT_READ_URI_PERMISSION`), and only for files under `/storage/`.
+- **Emulators:** RetroArch (`com.retroarch.aarch64`, `com.retroarch.ra32`, `com.retroarch`) for the libretro
+  cores, with the renames from the names of retrobox to the ones of the cores of RetroArch; PPSSPP, Dolphin,
+  Flycast, Redream, Azahar, melonDS, Mupen64Plus FZ, NetherSX2/ARMSX2, aPS3e, Eden and Cemu.
+  The cores of RetroArch have to be installed with its own updater: the frontend cannot know which ones are.
+- **Without Android version:** ares, DOSBox, keisho, Ryujinx, ScummVM (standalone), shadPS4, `sh`, umu and
+  Vita3K. They are left out of the generated list of emulators; a system that is left with none (`ports`,
+  `ps4`, `psvita`, `windows`) says that there is no way to start it. When the default of a system is one of
+  them (`nes`, `snes`, `n64`...), it is the first one that remains, or the one of a `<prefer>` of the catalog.
+- **Not tracked:** the emulator runs as another app, so only the count and the last time played are updated.
+- **Changing the catalog:** the generated `es_systems.cfg` is written again when the catalog version changes.
+
+The intents come from the data of ES-DE (MIT license, https://gitlab.com/es-de/emulationstation-de).

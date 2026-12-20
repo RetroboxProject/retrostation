@@ -14,11 +14,14 @@
 
 #include <pugixml.hpp>
 
+#include <algorithm>
 #include <cstdlib>
 #include <fstream>
 #include <sstream>
+#include <vector>
 
 #ifdef __ANDROID__
+#include "AndroidEmulators.h"
 #include "platform/android/AndroidBridge.h"
 #endif
 
@@ -78,6 +81,89 @@ namespace
 		const size_t to = text.find('"', from);
 		return to == std::string::npos ? "" : text.substr(from, to - from);
 	}
+
+	// What the generated file says it was made from: the data of the systems and, on Android, the way
+	// the emulators are started (the list of emulators of each system depends on it)
+	std::string generationStamp(const std::string& databaseVersion)
+	{
+#ifdef __ANDROID__
+		return databaseVersion + "+android" + AndroidEmulators::version();
+#else
+		return databaseVersion;
+#endif
+	}
+
+#ifdef __ANDROID__
+	// The systems as Android can play them: the emulators it has no version of are not offered, the one that
+	// was the default is replaced by the first that remains, and the games are started by AndroidEmulators
+	void adaptToAndroid(pugi::xml_node system)
+	{
+		pugi::xml_node command = system.child("command");
+		if (!command)
+			command = system.append_child("command");
+		command.text().set(AndroidEmulators::command());
+
+		pugi::xml_node emulators = system.child("emulators");
+		if (!emulators)
+			return;
+
+		std::vector<pugi::xml_node> toRemove;
+		bool defaultRemoved = false;
+		for (pugi::xml_node emulator = emulators.child("emulator"); emulator; emulator = emulator.next_sibling("emulator"))
+		{
+			const std::string name = emulator.attribute("name").as_string();
+
+			for (pugi::xml_node core = emulator.child("core"); core; core = core.next_sibling("core"))
+			{
+				if (!AndroidEmulators::supports(name, core.text().as_string()))
+				{
+					toRemove.push_back(core);
+					defaultRemoved = defaultRemoved || core.attribute("default").as_bool();
+				}
+			}
+
+			bool left = false;
+			for (pugi::xml_node core = emulator.child("core"); core && !left; core = core.next_sibling("core"))
+				left = std::find(toRemove.begin(), toRemove.end(), core) == toRemove.end();
+
+			if (!left)
+				toRemove.push_back(emulator);
+		}
+
+		for (pugi::xml_node node : toRemove)
+			node.parent().remove_child(node);
+
+		// The default: the one of retrobox if it is still there; else the one the catalog prefers for this
+		// system, if it is there; else the first
+		std::string preferredEmulator, preferredCore;
+		const bool hasPreference = defaultRemoved && AndroidEmulators::preferred(system.child("name").text().as_string(), preferredEmulator, preferredCore);
+
+		bool hasDefault = false;
+		pugi::xml_node first;
+		for (pugi::xml_node emulator = emulators.child("emulator"); emulator; emulator = emulator.next_sibling("emulator"))
+		{
+			for (pugi::xml_node core = emulator.child("core"); core; core = core.next_sibling("core"))
+			{
+				if (hasPreference && !first && preferredEmulator == emulator.attribute("name").as_string() && preferredCore == core.text().as_string())
+					first = core;
+				if (core.attribute("default").as_bool())
+					hasDefault = true;
+			}
+		}
+
+		// (when nothing was preferred, the first core that remains)
+		if (!first)
+			first = emulators.child("emulator").child("core");
+
+		if (!hasDefault && first)
+		{
+			pugi::xml_attribute attribute = first.attribute("default");
+			if (!attribute)
+				attribute = first.append_attribute("default");
+			attribute.set_value("true");
+		}
+	}
+#endif
 
 	void reloadLibrary(Window* window)
 	{
@@ -166,10 +252,14 @@ namespace RomsFolder
 				continue;
 
 			path.text().set(Utils::String::replace(path.text().get(), ROMS_PLACEHOLDER, roms).c_str());
+
+#ifdef __ANDROID__
+			adaptToAndroid(system);
+#endif
 		}
 
 		// what it is, and what to do to change it
-		const std::string note = std::string(" ") + MARKER + ": roms=\"" + roms + "\" db=\"" + list.attribute("version").as_string() + "\"\n"
+		const std::string note = std::string(" ") + MARKER + ": roms=\"" + roms + "\" db=\"" + generationStamp(list.attribute("version").as_string()) + "\"\n"
 			"     It is written again when the folder of the ROMs changes (menu: GAME SETTINGS > ROMS FOLDER): the changes of your own\n"
 			"     go in another file in this folder, es_systems_<anything>.cfg, which is added over this one. ";
 		pugi::xml_node comment = doc.insert_child_before(pugi::node_comment, list);
@@ -220,7 +310,7 @@ namespace RomsFolder
 			if (content.find(MARKER) != std::string::npos)
 			{
 				// ours: it is older than the data of the systems that came with the app?
-				generateIt = headerValue(content, "db") != databaseVersion(databasePath());
+				generateIt = headerValue(content, "db") != generationStamp(databaseVersion(databasePath()));
 			}
 		}
 

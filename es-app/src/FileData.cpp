@@ -1,6 +1,7 @@
 #include "FileData.h"
 #ifdef __ANDROID__
 #include "AndroidApps.h"
+#include "AndroidEmulators.h"
 #endif
 #include "GameSession.h"
 #include "romm/RommPlaySessions.h"
@@ -793,6 +794,25 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	// process to follow and no session (the frontend stays as it is behind it)
 	if (!AndroidApps::componentOf(gameToUpdate).empty())
 		return AndroidApps::launch(gameToUpdate);
+
+	// A game of a system of ROMs: its emulator is another app, started in the same way (see AndroidEmulators)
+	if (AndroidEmulators::isCommand(system->getLaunchCommand(gameToUpdate->getEmulator(), gameToUpdate->getCore())))
+	{
+		std::string error;
+		if (!AndroidEmulators::launch(gameToUpdate, error))
+		{
+			window->pushGui(new GuiMsgBox(window, error, _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+			return false;
+		}
+
+		// There is no process to follow (so no time played): the time and the count of the game are the ones of the start
+		const int timesPlayed = gameToUpdate->getMetadata().getInt(MetaDataId::PlayCount) + 1;
+		gameToUpdate->setMetadata(MetaDataId::PlayCount, std::to_string(timesPlayed));
+		gameToUpdate->setMetadata(MetaDataId::LastPlayed, Utils::Time::DateTime(Utils::Time::now()));
+		CollectionSystemManager::get()->refreshCollectionSystems(gameToUpdate);
+		saveToGamelistRecovery(gameToUpdate);
+		return true;
+	}
 #endif
 
 	std::string command = getlaunchCommand(options);

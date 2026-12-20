@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  How the emulators of Android are started, by the name that retrobox-core gives to the emulator of a system
+  (the one in <emulators> of systems_db.xml).
+
+  <launch> is a command for the launcher of the app (android-am start ..., the options of the "am start" tool).
+  An emulator can have several: they are tried in order, and the first whose app is installed starts (this is how
+  the 64 bit, 32 bit and store builds of one emulator are told apart). A launch that cannot start is not an error
+  until all of them fail.
+
+  What a launch can use:
+    %ROM%      the path of the game
+    %ROMURI%   the game as a content:// address of this app. The emulators that do not have access to all the
+               files (most of them) take their game this way: the access is given to the one that is started,
+               for that file only
+    %COREFILE% the libretro core, with the name of its Android build (see <rename>)
+    %SYSTEM%   the name of the system
+
+  <alias> is an emulator of retrobox that other one plays: it takes the launches of "emulator", with this core.
+
+  <prefer> says which emulator and core of a system are its default when the one of retrobox cannot be used.
+
+  Based on the launch commands of ES-DE (Android), which is MIT licensed.
+  This file can be replaced by one with the same name in the configuration folder.
+-->
+<androidEmulators version="1">
+
+	<emulator name="libretro" label="RetroArch">
+		<launch>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg</launch>
+		<launch>android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.ra32/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg</launch>
+		<launch>android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</launch>
+
+		<!-- the cores whose Android build has another name than the one of retrobox -->
+		<rename core="mupen64plus_next" file="mupen64plus_next_gles3"/>
+		<rename core="vba-m" file="vbam"/>
+		<rename core="genesis_plus_gx-wide" file="genesis_plus_gx_wide"/>
+		<rename core="bsnes_hd" file="bsnes_hd_beta"/>
+		<rename core="pcfx" file="mednafen_pcfx"/>
+		<!-- MAME is two cores on Android: the arcade one and the one for the computers and consoles -->
+		<rename core="mame" hardware="arcade" file="mamearcade"/>
+		<rename core="mame" file="mamemess"/>
+	</emulator>
+
+	<!-- Played by RetroArch, with the core of the same name -->
+	<alias name="mame" emulator="libretro" core="mame"/>
+	<alias name="supermodel" emulator="libretro" core="supermodel"/>
+
+	<emulator name="ppsspp" label="PPSSPP">
+		<launch>android-am start -n org.ppsspp.ppsspp/.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</launch>
+		<launch>android-am start -n org.ppsspp.ppssppgold/org.ppsspp.ppsspp.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="dolphin" label="Dolphin">
+		<launch>android-am start -n org.dolphinemu.dolphinemu/.ui.main.TvMainActivity -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -e AutoStartFile %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="flycast" label="Flycast">
+		<launch>android-am start -n com.flycast.emulator/com.flycast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+		<launch>android-am start -n com.flycast.emulator/com.reicast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="redream" label="Redream">
+		<launch>android-am start -n io.recompiled.redream/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="azahar" label="Azahar">
+		<launch>android-am start -n org.azahar_emu.azahar/org.citra.citra_emu.activities.EmulationActivity --activity-clear-task --activity-clear-top -d %ROMURI%</launch>
+		<launch>android-am start -n io.github.lime3ds.android/org.citra.citra_emu.activities.EmulationActivity --activity-clear-task --activity-clear-top -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="melonds" label="melonDS">
+		<launch>android-am start -n me.magnum.melonds/.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</launch>
+		<launch>android-am start -n me.magnum.melondualds/me.magnum.melonds.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="mupen64plus" label="M64Plus FZ">
+		<launch>android-am start -n org.mupen64plusae.v3.fzurita/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+		<launch>android-am start -n org.mupen64plusae.v3.fzurita.pro/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+		<launch>android-am start -n org.mupen64plusae.v3.fzurita.amazon/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="pcsx2" label="NetherSX2 / ARMSX2">
+		<launch>android-am start -n xyz.aethersx2.android/.EmulationActivity --activity-clear-task --activity-clear-top -a android.intent.action.MAIN -e bootPath %ROMURI%</launch>
+		<launch>android-am start -n com.armsx2/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="rpcs3" label="aPS3e">
+		<launch>android-am start -n aenu.aps3e.premium/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</launch>
+		<launch>android-am start -n aenu.aps3e/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="eden-emu" label="Eden">
+		<launch>android-am start -n dev.eden.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</launch>
+		<launch>android-am start -n dev.legacy.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</launch>
+	</emulator>
+
+	<emulator name="cemu" label="Cemu">
+		<launch>android-am start -n info.cemu.cemu/info.cemu.cemu.emulation.EmulationActivity -d %ROMURI%</launch>
+		<launch>android-am start -n info.cemu.Cemu/info.cemu.Cemu.emulation.EmulationActivity -d %ROMURI%</launch>
+	</emulator>
+
+	<!-- When the emulator that retrobox has as the default of a system does not exist on Android (ares plays
+	     nes, snes and n64 there), the default is the first one that remains in its list, unless it is said here.
+	     This is what Batocera has as the default. -->
+	<prefer system="snes" emulator="libretro" core="snes9x"/>
+	<prefer system="n64" emulator="libretro" core="mupen64plus_next"/>
+
+	<!-- Without an Android emulator (the games of these stay in the list, but they cannot be started):
+	     ares, dosbox, keisho, rpcs3 (without aPS3e), ryujinx-emu, scummvm, shadps4, sh, umu, vita3k -->
+</androidEmulators>
