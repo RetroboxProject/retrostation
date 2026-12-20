@@ -22,6 +22,7 @@
 #include <chrono>
 #include <ctime>
 #include <map>
+#include <thread>
 #include <vector>
 
 namespace
@@ -197,6 +198,9 @@ namespace
 
 	// How often the system is asked while the frontend is in front and a game is open
 	const double CHECK_EVERY_SECONDS = 5.0;
+
+	// How long the next game waits after the previous one was asked to end
+	const int CLOSE_GRACE_MILLIS = 600;
 
 	// The types of the events of the system (UsageEvents.Event)
 	const long long EVENT_RESUMED = 1;
@@ -409,13 +413,20 @@ namespace AndroidEmulators
 
 		LOG(LogInfo) << "AndroidEmulators: " << emulator->label << " for " << source->getPath() << " (" << emulatorName << "/" << core << ")";
 
+		// Another game is open: it is closed first (what was played is added). An emulator that is running does not
+		// take the new game when it is started again (RetroArch keeps the one it has), and the frontend cannot know
+		// whether the old one is still alive.
+		if (sSession.active)
+		{
+			LOG(LogInfo) << "AndroidEmulators: a game is open, it is closed before the next one starts";
+			close();
+			// The system ends the process on its own time: the new start must not meet the old one
+			std::this_thread::sleep_for(std::chrono::milliseconds(CLOSE_GRACE_MILLIS));
+		}
+
 		const int result = AndroidBridge::run(chain);
 		if (result == 0)
 		{
-			// Another game was open: what it was played is added before this one starts
-			if (sSession.active && sSession.usage)
-				refresh();
-
 			// Looked up again when it ends: the lists may be rebuilt meanwhile
 			sSession = Session();
 			sSession.systemName = source->getSystem()->getName();

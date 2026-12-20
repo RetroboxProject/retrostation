@@ -218,7 +218,8 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     that only exists with the usage access. Opening that game again brings its emulator back to the front
     (`android-resume <package>`, the launcher intent of the package), and closing it from the frontend asks the system
     to end the emulator (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind
-    this app when it is asked, so the system may do it). Launching another game closes the open one first.
+    this app when it is asked, so the system may do it). Launching another game closes the open one first (and waits
+    0.6 s: an emulator that is still running keeps the game it has when it is started again).
   - While a game is open (with the usage access) a **notification** stays (`NowPlaying.kt`, started and removed by
     the commands `android-notify <package> <title>` and `android-unnotify`). Tapping it brings the frontend back
     (`ActivityManager.moveTaskToFront` on the task that exists: a second activity would be a second SDL window,
