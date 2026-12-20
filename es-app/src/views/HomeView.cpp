@@ -2429,6 +2429,7 @@ void HomeView::editTap(int x, int y)
 	{
 		endEdit();
 		mDock = dock;
+		mDockFocus = true; // (there is one cursor: it goes where the touch was)
 		mDockHover = -1;
 		activateDock(dock);
 		return;
@@ -2882,6 +2883,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		if (dock >= 0)
 		{
 			mDock = dock;
+			mDockFocus = true; // (there is one cursor: it goes where the touch was)
 			mDockHover = -1;
 			activateDock(dock);
 		}
