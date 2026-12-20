@@ -186,6 +186,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeView.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewShared.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MainTabs.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/SystemView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/ViewController.h
@@ -360,6 +361,12 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeView.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewEdit.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewInput.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewMenus.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewPalette.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewRender.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/HomeViewWidgets.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MainTabs.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/SystemView.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/views/ViewController.cpp

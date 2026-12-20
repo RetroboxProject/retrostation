@@ -68,6 +68,7 @@ private:
 		std::unique_ptr<TextComponent> small; // the date, the weekday
 		int widgetW = 0, widgetH = 0; // Android widgets: the size in pixels it was shown with (0: not yet)
 		int widgetVersion = 0;        // and the version of the picture that `icon` has
+		int widgetFade = 1000;        // ms since its first picture came (it appears little by little, it does not blink in)
 	};
 
 	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_STATS, DOCK_START, DOCK_POWER, DOCK_COUNT };
@@ -121,6 +122,7 @@ private:
 	void openAndroidWidgetPicker(GuiSettings* picker, GuiSettings* parent);
 	void beginAndroidWidget(const std::string& provider, int w, int h);
 	void updateWidgets(int deltaTime);
+	void restoreWidgetPicture(int index); // the picture it had before the views were made again (so the tile does not go blank for a moment)
 	void touchWidget(int index, float localX, float localY); // a tap on a widget of Android, inside it (pixels from the corner of the tile)
 	void sendWidgetTouch(int index, int action, int x, int y); // a step of a touch of the finger: 0 down, 1 up, 2 move, 3 cancel (the position is the one of the screen)
 	int mWidgetTouch = -1;                                     // the widget of Android that a finger is touching

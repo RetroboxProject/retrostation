@@ -387,6 +387,12 @@ object WidgetHost {
             }
         }
 
+        // (before the provider sent anything, the host view has nothing in it: that is not a picture to show)
+        if (entry.pixels == null && view.childCount == 0) {
+            entry.nextAt = SystemClock.uptimeMillis() + FAST_MS
+            return
+        }
+
         val bytes = toBytes(bitmap)
         val hash = bytes.contentHashCode()
         val now = SystemClock.uptimeMillis()

@@ -1,0 +1,265 @@
+#include "views/HomeViewShared.h"
+
+// The menu of the Select button
+void HomeView::openMenu()
+{
+	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
+
+	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
+	// the submenus open over this one: B in them comes back here (what they add closes this one too)
+	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
+	s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); });
+
+	s->addEntry(_("RESET TILES"), false, [this, s]
+	{
+		HomeView* self = this;
+		std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
+		HomeLayout::ensureNowPlaying(fresh);
+		HomeLayout::save(HomeLayout::tilesDir(), fresh);
+		s->close();
+		self->mTileSelected = 0;
+		self->mCursorCol = 0;
+		self->mCursorRow = 0;
+		self->mScroll = 0;
+		self->reloadTiles();
+		self->relayoutTiles();
+		self->refreshClock();
+	});
+
+
+	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); });
+
+	// what Home is called at the top of the dashboard
+	s->addEntry(_("HOME NAME"), true, [this]
+	{
+		auto set = [this](const std::string& name)
+		{
+			Settings::getInstance()->setString("HomeTitle", name);
+			Settings::getInstance()->saveFile();
+			applyTitle();
+		};
+
+		const std::string current = Settings::getInstance()->getString("HomeTitle");
+		if (Settings::getInstance()->getBool("UseOSK"))
+			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("HOME NAME"), current, set, false));
+		else
+			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("HOME NAME"), current, set, false));
+	});
+
+	// the same quick access as the menu of Select of the systems (the song, the screensaver, the manual, the plane mode)
+	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openMenu(); });
+
+	mWindow->pushGui(s);
+}
+
+// The settings of the background: which one, or how they cycle
+void HomeView::openWallpaperMenu()
+{
+	auto s = new GuiSettings(mWindow, _("WALLPAPERS"));
+
+	std::vector<std::pair<std::string, std::string>> backgrounds = {
+		{ _("DEFAULT"), "default" },
+#ifdef __ANDROID__
+		{ _("WALLPAPER OF THE SYSTEM"), "system" },
+#endif
+		{ _("A FIXED WALLPAPER"), "fixed" },
+		{ _("CYCLE AT RANDOM"), "random" },
+		{ _("CYCLE IN ORDER"), "alphabetical" } };
+	auto background = s->addOptionList(_("BACKGROUND"), backgrounds, "WallpaperMode", true);
+
+	// What applies to which background (the one that is chosen in this menu now, even if it was not kept yet): the rows
+	// that do not apply say so when they are used, and do not change
+	Window* window = mWindow;
+	const auto onlyWith = [window, background](bool cycling)
+	{
+		return [window, background, cycling]
+		{
+			const std::string chosen = background->getSelected();
+			const bool applies = cycling ? (chosen == "random" || chosen == "alphabetical") : chosen == "default";
+			if (!applies)
+				window->displayNotificationMessage(cycling ? _("THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES") : _("THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"));
+
+			return !applies;
+		};
+	};
+	const std::function<bool()> onlyDefault = onlyWith(false), onlyCycling = onlyWith(true);
+
+	// the color of the default background: it is chosen on Home itself, over the background, with the strip where the dock is
+	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, onlyDefault]
+	{
+		if (!onlyDefault())
+			closeMenusThen([this] { beginColorMode(); });
+	});
+
+	// the shapes over it
+	std::vector<std::pair<std::string, std::string>> patterns;
+	for (const WallpaperPatterns::Pattern& pattern : WallpaperPatterns::all())
+		patterns.push_back(std::make_pair(_(pattern.label), std::string(pattern.id)));
+	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true)->setBlocked(onlyDefault);
+
+	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this] { openWallpaperPicker(); });
+
+	std::vector<std::pair<std::string, std::string>> fades;
+	for (int ms : WallpaperView::fadeSteps())
+		fades.push_back(std::make_pair(WallpaperView::fadeLabel(ms), std::to_string(ms)));
+	s->addOptionList(_("FADE BETWEEN WALLPAPERS"), fades, "WallpaperFade", true)->setBlocked(onlyCycling);
+
+	std::vector<std::pair<std::string, std::string>> times;
+	for (int seconds : WallpaperView::intervalSteps())
+		times.push_back(std::make_pair(WallpaperView::intervalLabel(seconds), std::to_string(seconds)));
+	s->addOptionList(_("TIME EACH WALLPAPER STAYS"), times, "WallpaperInterval", true)->setBlocked(onlyCycling);
+
+	s->addSwitch(_("KEN BURNS EFFECT (WHEN CYCLING)"), "WallpaperKenBurns", true)->setBlocked(onlyCycling);
+
+	WallpaperView* wallpaper = mWallpaper.get();
+	s->onFinalize([wallpaper] { wallpaper->reload(); });
+
+	mWindow->pushGui(s);
+}
+
+// The wallpapers of the folders; any other image can be chosen too. What is kept is the absolute path.
+void HomeView::openWallpaperPicker()
+{
+	auto s = new GuiSettings(mWindow, _("CHOOSE THE WALLPAPER"));
+	Window* window = mWindow;
+	WallpaperView* wallpaper = mWallpaper.get();
+
+	auto choose = [wallpaper](const std::string& path)
+	{
+		Settings::getInstance()->setString("WallpaperFixed", path);
+		if (WallpaperView::mode() == WallpaperView::Mode::Default || WallpaperView::mode() == WallpaperView::Mode::System)
+			Settings::getInstance()->setString("WallpaperMode", "fixed");
+		Settings::getInstance()->saveFile();
+		wallpaper->reload();
+	};
+
+	for (const std::string& file : WallpaperView::files())
+	{
+		std::string path = file;
+		s->addEntry(Utils::FileSystem::getStem(file), false, [s, choose, path]
+		{
+			auto done = choose;
+			std::string chosen = path;
+			s->close();
+			done(chosen);
+		}, "", false, Settings::getInstance()->getString("WallpaperFixed") == file);
+	}
+
+	s->addEntry(_("ANOTHER IMAGE..."), true, [window, choose]
+	{
+		std::string current = Settings::getInstance()->getString("WallpaperFixed");
+		std::string start = Utils::FileSystem::exists(current) ? Utils::FileSystem::getParent(current) : Paths::getHomePath();
+		window->pushGui(new GuiFileBrowser(window, start, current, GuiFileBrowser::IMAGES, [choose](const std::string& path)
+		{
+			if (!path.empty())
+				choose(path);
+		}, _("CHOOSE THE WALLPAPER")));
+	});
+
+	mWindow->pushGui(s);
+}
+
+void HomeView::openWidgetPicker(GuiSettings* parent)
+{
+	auto s = new GuiSettings(mWindow, _("ADD WIDGET"));
+
+	auto add = [this, s, parent](const std::string& label, HomeLayout::Kind kind, int w, int h)
+	{
+		s->addEntry(label, false, [this, s, parent, kind, w, h]
+		{
+			// (closing the picker destroys this very lambda: what it needs afterwards is copied first)
+			HomeView* self = this;
+			GuiSettings* under = parent;
+			HomeLayout::Tile tile;
+			tile.kind = kind;
+			tile.w = w;
+			tile.h = h;
+			s->close();
+			if (under != nullptr)
+				under->close(); // (the menu under the picker: it is still there)
+			self->addTile(tile);
+		});
+	};
+
+	add(_("DIGITAL CLOCK"), HomeLayout::Kind::DigitalClock, 3, 1);
+	add(_("ANALOG CLOCK"), HomeLayout::Kind::AnalogClock, 2, 2);
+	add(_("DATE"), HomeLayout::Kind::Date, 1, 1);
+	add(_("CONTINUE PLAYING"), HomeLayout::Kind::Continue, 2, 2);
+
+#ifdef __ANDROID__
+	s->addEntry(_("WIDGETS OF ANDROID"), true, [this, s, parent] { openAndroidWidgetPicker(s, parent); });
+#endif
+
+	mWindow->pushGui(s);
+}
+
+void HomeView::openShortcutPicker(GuiSettings* parent)
+{
+	auto s = new GuiSettings(mWindow, _("ADD APP SHORTCUT"));
+
+	const std::vector<FileData*> apps = AppsView::apps();
+	for (FileData* game : apps)
+	{
+		s->addEntry(game->getName(), false, [this, s, parent, game]
+		{
+			// (closing the picker destroys this very lambda: what it needs afterwards is copied first)
+			HomeView* self = this;
+			GuiSettings* under = parent;
+			HomeLayout::Tile tile;
+			tile.kind = HomeLayout::Kind::Shortcut;
+			tile.system = game->getSystemName();
+			tile.path = game->getPath();
+			s->close();
+			if (under != nullptr)
+				under->close();
+			self->addTile(tile);
+		});
+	}
+
+	if (apps.empty())
+		s->addEntry(_("NO APPS"), false, [s] { s->close(); });
+
+	mWindow->pushGui(s);
+}
+
+// What can be put in the empty cell under the cursor
+void HomeView::openFreeCellMenu()
+{
+	auto menu = new GuiSideMenu(mWindow, _("EMPTY CELL"));
+	menu->addEntry(_("ADD WIDGET"), [this] { openWidgetPicker(); });
+	menu->addEntry(_("ADD APP SHORTCUT"), [this] { openShortcutPicker(); });
+	menu->open();
+}
+
+// What can be done to the selected tile: the menu that comes in from the right when A is held over it
+void HomeView::openTileMenu()
+{
+	if (mTileSelected < 0)
+	{
+		openFreeCellMenu();
+		return;
+	}
+
+	if (mTileSelected >= (int)mTiles.size())
+		return;
+
+	FileData* game = gameOfTile(mTileSelected);
+	const HomeLayout::Kind kind = mTiles[mTileSelected].kind;
+
+	auto menu = new GuiSideMenu(mWindow, game != nullptr ? Utils::String::toUpper(game->getName()) : _("TILE"));
+
+	if (game != nullptr && (kind == HomeLayout::Kind::Shortcut || kind == HomeLayout::Kind::Continue) && !AppsView::isApp(game) && ViewController::get()->tabsEnabled())
+		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
+
+	menu->addEntry(_("MOVE"), [this] { editSelected(true, -1); });
+	menu->addEntry(_("RESIZE"), [this] { editSelected(false, 1); });
+
+	if (game != nullptr && kind != HomeLayout::Kind::Continue)
+		menu->addEntry(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
+
+	if (kind != HomeLayout::Kind::NowPlaying)
+		menu->addEntry(_("REMOVE"), [this] { removeSelectedTile(); });
+
+	menu->open();
+}
+
