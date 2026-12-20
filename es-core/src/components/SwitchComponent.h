@@ -2,6 +2,7 @@
 #ifndef ES_CORE_COMPONENTS_SWITCH_COMPONENT_H
 #define ES_CORE_COMPONENTS_SWITCH_COMPONENT_H
 
+#include <functional>
 #include "components/ImageComponent.h"
 #include "GuiComponent.h"
 
@@ -13,6 +14,9 @@ public:
 	SwitchComponent(Window* window, bool state = false, bool hasAuto = false, bool autoState = false);
 
 	bool input(InputConfig* config, Input input) override;
+
+	// A switch that does not apply right now: the buttons that would change it ask this first (it tells why and says yes to stop them)
+	inline void setBlocked(const std::function<bool()>& blocked) { mBlocked = blocked; }
 	void render(const Transform4x4f& parentTrans) override;
 	void onSizeChanged() override;
 	void onOpacityChanged();
@@ -47,7 +51,8 @@ private:
 	bool mAutoState;
 	bool mInitialAutoState;
 
-	std::function<void()> mOnChangedCallback; 
+	std::function<void()> mOnChangedCallback;
+	std::function<bool()> mBlocked; 
 };
 
 #endif // ES_CORE_COMPONENTS_SWITCH_COMPONENT_H

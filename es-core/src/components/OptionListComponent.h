@@ -322,8 +322,14 @@ public:
 		mRightArrow.setPosition(mText.getPosition().x() + mText.getSize().x(), (mSize.y() - mRightArrow.getSize().y()) / 2);
 	}
 
+	// A row that does not apply right now: the buttons that would change it ask this first (it tells why and says yes to stop them)
+	inline void setBlocked(const std::function<bool()>& blocked) { mBlocked = blocked; }
+
 	bool input(InputConfig* config, Input input) override
 	{
+		if(input.value != 0 && mBlocked && (config->isMappedTo(BUTTON_OK, input) || (!mMultiSelect && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))) && mBlocked())
+			return true;
+
 		if(input.value != 0)
 		{
 			if(config->isMappedTo(BUTTON_OK, input))
@@ -745,6 +751,7 @@ private:
 
 	std::vector<OptionListData> mEntries;
 	std::function<void(const T&)> mSelectedChangedCallback;
+	std::function<bool()> mBlocked;
 
 	bool mPopupOpen = false;
 	std::function<void()> mPendingFill;

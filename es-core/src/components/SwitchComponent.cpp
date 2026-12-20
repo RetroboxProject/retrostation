@@ -44,6 +44,9 @@ void SwitchComponent::updateAutoImage() {
 
 bool SwitchComponent::input(InputConfig* config, Input input)
 {
+	if (input.value && mBlocked && (config->isMappedTo(BUTTON_OK, input) || config->isMappedLike("left", input) || config->isMappedLike("right", input)) && mBlocked())
+		return true;
+
 	if(config->isMappedTo(BUTTON_OK, input) && input.value)
 	{
 		if(mHasAuto) {

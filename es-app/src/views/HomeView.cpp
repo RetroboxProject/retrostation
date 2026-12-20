@@ -3,6 +3,7 @@
 
 #include "guis/GuiSettings.h"
 #include "components/OptionListComponent.h"
+#include "components/SwitchComponent.h"
 #include "views/ViewController.h"
 #include "views/MainTabs.h"
 #include "views/SystemView.h"
@@ -1620,44 +1621,54 @@ void HomeView::openWallpaperMenu()
 		{ _("A FIXED WALLPAPER"), "fixed" },
 		{ _("CYCLE AT RANDOM"), "random" },
 		{ _("CYCLE IN ORDER"), "alphabetical" } };
-	s->addOptionList(_("BACKGROUND"), backgrounds, "WallpaperMode", true);
+	auto background = s->addOptionList(_("BACKGROUND"), backgrounds, "WallpaperMode", true);
 
-	// the color of the default background: the one of the menu, or one of the colors of imago
-	if (WallpaperView::mode() == WallpaperView::Mode::Default)
+	// What applies to which background (the one that is chosen in this menu now, even if it was not kept yet): the rows
+	// that do not apply say so when they are used, and do not change
+	Window* window = mWindow;
+	const auto onlyWith = [window, background](bool cycling)
 	{
-		// the color is chosen on Home itself, over the background, with the strip where the dock is
-		s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, s] { mColorPending = true; s->close(); });
-	}
-	else
+		return [window, background, cycling]
+		{
+			const std::string chosen = background->getSelected();
+			const bool applies = cycling ? (chosen == "random" || chosen == "alphabetical") : chosen == "default";
+			if (!applies)
+				window->displayNotificationMessage(cycling ? _("THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES") : _("THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"));
+
+			return !applies;
+		};
+	};
+	const std::function<bool()> onlyDefault = onlyWith(false), onlyCycling = onlyWith(true);
+
+	// the color of the default background: it is chosen on Home itself, over the background, with the strip where the dock is
+	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, s, onlyDefault]
 	{
-	std::vector<std::pair<std::string, std::string>> colors;
-	colors.push_back(std::make_pair(_("MENU COLOR"), std::string("menu")));
-	int colorCount = 0;
-	const ImagoColor* palette = imagoColors(colorCount);
-	for (int i = 0; i < colorCount; i++)
-		colors.push_back(std::make_pair(_(palette[i].label), std::string(palette[i].id)));
-	s->addOptionList(_("DEFAULT BACKGROUND COLOR"), colors, "WallpaperColor", true);
-	}
+		if (!onlyDefault())
+		{
+			mColorPending = true;
+			s->close();
+		}
+	});
 
 	// the shapes over it
 	std::vector<std::pair<std::string, std::string>> patterns;
 	for (const WallpaperPatterns::Pattern& pattern : WallpaperPatterns::all())
 		patterns.push_back(std::make_pair(_(pattern.label), std::string(pattern.id)));
-	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true);
+	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true)->setBlocked(onlyDefault);
 
 	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this] { openWallpaperPicker(); });
 
 	std::vector<std::pair<std::string, std::string>> fades;
 	for (int ms : WallpaperView::fadeSteps())
 		fades.push_back(std::make_pair(WallpaperView::fadeLabel(ms), std::to_string(ms)));
-	s->addOptionList(_("FADE BETWEEN WALLPAPERS"), fades, "WallpaperFade", true);
+	s->addOptionList(_("FADE BETWEEN WALLPAPERS"), fades, "WallpaperFade", true)->setBlocked(onlyCycling);
 
 	std::vector<std::pair<std::string, std::string>> times;
 	for (int seconds : WallpaperView::intervalSteps())
 		times.push_back(std::make_pair(WallpaperView::intervalLabel(seconds), std::to_string(seconds)));
-	s->addOptionList(_("TIME EACH WALLPAPER STAYS"), times, "WallpaperInterval", true);
+	s->addOptionList(_("TIME EACH WALLPAPER STAYS"), times, "WallpaperInterval", true)->setBlocked(onlyCycling);
 
-	s->addSwitch(_("KEN BURNS EFFECT (WHEN CYCLING)"), "WallpaperKenBurns", true);
+	s->addSwitch(_("KEN BURNS EFFECT (WHEN CYCLING)"), "WallpaperKenBurns", true)->setBlocked(onlyCycling);
 
 	WallpaperView* wallpaper = mWallpaper.get();
 	s->onFinalize([wallpaper] { wallpaper->reload(); });
