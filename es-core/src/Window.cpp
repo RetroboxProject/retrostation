@@ -77,6 +77,9 @@ int Window::getClockFontSize() const
 
 void Window::pushGui(GuiComponent* gui)
 {
+	if (mPushCapture && mPushCapture(gui))
+		return;
+
 	resetMenuBackgroundShader();
 
 	if (mGuiStack.size() > 0)

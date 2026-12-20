@@ -52,6 +52,11 @@ public:
 	~Window();
 
 	void pushGui(GuiComponent* gui);
+
+	// A host (the Switch-style menu) can take the windows that are about to be pushed to show them in itself:
+	// when the hook returns true, it took the window and the stack does not get it
+	void setPushCapture(const std::function<bool(GuiComponent*)>& hook) { mPushCapture = hook; }
+	const std::function<bool(GuiComponent*)>& getPushCapture() const { return mPushCapture; }
 	void displayNotificationMessage(std::string message, int duration = -1, const std::string& image = "");
 	void removeGui(GuiComponent* gui);
 	GuiComponent* peekGui();
@@ -173,6 +178,7 @@ private:
 
 	std::vector<GuiComponent*> mScreenExtras;
 	std::vector<GuiComponent*> mGuiStack;
+	std::function<bool(GuiComponent*)> mPushCapture;
 
 	struct NotificationMessage
 	{

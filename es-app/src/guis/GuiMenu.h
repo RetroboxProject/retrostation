@@ -8,6 +8,7 @@
 #include "components/OptionListComponent.h"
 #include <SystemData.h>
 #include "KeyboardMapping.h"
+#include "guis/GuiSwitchLayout.h"
 #include "utils/VectorEx.h"
 
 class MusicService;
@@ -109,6 +110,12 @@ private:
 
         MenuComponent mMenu;
         std::shared_ptr<TextComponent> mVersion;
+        std::unique_ptr<SwitchLayout> mLayout; // (the menu like the one of the Switch, when it is on)
+
+public:
+        void update(int deltaTime) override;
+
+private:
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
         static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
