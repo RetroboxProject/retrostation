@@ -11,6 +11,7 @@
 #include "SystemData.h"
 #include "CollectionSystemManager.h"
 #include "romm/RommPlaySessions.h"
+#include "views/ViewController.h"
 #include "platform/android/AndroidBridge.h"
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
@@ -151,6 +152,23 @@ namespace
 	std::string escaped(const std::string& path)
 	{
 		return Utils::FileSystem::getEscapedPath(path);
+	}
+
+	// The text as one word of a command line (ShellWords on the Kotlin side takes it back)
+	std::string quoted(const std::string& text)
+	{
+		return "'" + Utils::String::replace(text, "'", "'\\''") + "'";
+	}
+
+	// The notification of the open game: it stays while the session does (tap: Now playing, button: close)
+	void showNotification(const std::string& package, const std::string& name)
+	{
+		AndroidBridge::run("android-notify " + package + " " + quoted(name));
+	}
+
+	void hideNotification()
+	{
+		AndroidBridge::run("android-unnotify");
 	}
 
 	// The game that was started and whose end has not been seen
@@ -300,6 +318,7 @@ namespace
 		{
 			LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " is closed, the game is over: " << sSession.path;
 			sSession.active = false;
+			hideNotification();
 		}
 	}
 
@@ -409,6 +428,10 @@ namespace AndroidEmulators
 			sSession.checkedAt = time(nullptr);
 			sSession.active = true;
 			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
+
+			// Only with the usage access the game outlives the return to the frontend: that is when it is worth showing
+			if (sSession.usage)
+				showNotification(sSession.package, source->getName());
 			return true;
 		}
 
@@ -465,6 +488,19 @@ namespace AndroidEmulators
 
 	void update()
 	{
+		// The notification of the open game: its tap and its button are read here, when the frontend runs again
+		const int request = AndroidBridge::nowPlayingRequest();
+		if (request == 1 && sSession.active)
+		{
+			LOG(LogInfo) << "AndroidEmulators: the notification asked for Now playing";
+			ViewController::get()->goToTab(TAB_GAME);
+		}
+		else if (request == 2)
+		{
+			LOG(LogInfo) << "AndroidEmulators: the notification closed the game";
+			close();
+		}
+
 		if (sSession.active && sSession.usage && difftime(time(nullptr), sSession.checkedAt) >= CHECK_EVERY_SECONDS)
 			refresh();
 	}
@@ -511,6 +547,7 @@ namespace AndroidEmulators
 		}
 
 		sSession = Session();
+		hideNotification();
 		return true;
 	}
 

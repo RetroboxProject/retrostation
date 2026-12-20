@@ -219,6 +219,13 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     (`android-resume <package>`, the launcher intent of the package), and closing it from the frontend asks the system
     to end the emulator (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind
     this app when it is asked, so the system may do it). Launching another game closes the open one first.
+  - While a game is open (with the usage access) a **notification** stays (`NowPlaying.kt`, started and removed by
+    the commands `android-notify <package> <title>` and `android-unnotify`). Tapping it brings the frontend back
+    (`ActivityManager.moveTaskToFront` on the task that exists: a second activity would be a second SDL window,
+    permission `REORDER_TASKS`) and the frontend opens Now playing; its button ends the emulator and the game.
+    The notification only says what the frontend believes: Android does not tell an app about the processes of
+    other apps (`pidof` works from `adb shell`, not from the app), so an emulator that closes by itself is noticed
+    when the session is looked at again, not at the moment.
 - **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
   home button). Android puts the home activity of the system and an activity started any other way (`am start`, Run
   in Android Studio, an icon) in different kinds of task and does not reuse one for the other, so the home button
