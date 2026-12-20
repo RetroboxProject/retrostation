@@ -597,7 +597,7 @@ void AppsView::openMenu()
 	{
 		SystemData* runner = mItems[mSelected]->game->getSourceFileData()->getSystem();
 
-		if (ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS) && (runner->hasFeatures() || runner->hasEmulatorSelection()))
+		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS) && (runner->hasFeatures() || runner->hasEmulatorSelection()))
 		{
 			s->addGroup(_("OPTIONS"));
 			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });
