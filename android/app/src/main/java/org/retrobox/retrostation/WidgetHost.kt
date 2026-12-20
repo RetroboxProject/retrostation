@@ -10,6 +10,12 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.HardwareRenderer
+import android.graphics.PixelFormat
+import android.graphics.RenderNode
+import android.hardware.HardwareBuffer
+import android.media.ImageReader
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -55,6 +61,11 @@ object WidgetHost {
         var version = 0
         var hash = 0
         var wasDown = false
+
+        /** The software canvas could not draw it (hardware bitmaps, ...): it is drawn with the renderer of the GPU. */
+        var hardware = false
+        var renderer: HardwareRenderer? = null
+        var reader: ImageReader? = null
     }
 
     private val entries = java.util.concurrent.ConcurrentHashMap<Int, Entry>()
@@ -342,13 +353,23 @@ object WidgetHost {
             entry.bitmap = bitmap
         }
 
-        bitmap.eraseColor(0)
-        try {
-            // (it is drawn by hand: the view is outside the screen, so the system never shows it)
-            view.draw(Canvas(bitmap))
-        } catch (e: Exception) {
-            Log.w(TAG, "A widget cannot be drawn", e)
-            return
+        var drawn = false
+        if (!entry.hardware) {
+            bitmap.eraseColor(0)
+            try {
+                // (it is drawn by hand: the view is outside the screen, so the system never shows it)
+                view.draw(Canvas(bitmap))
+                drawn = true
+            } catch (e: Exception) {
+                // the pictures that are made for the GPU (hardware bitmaps) cannot be drawn on a software canvas
+                Log.w(TAG, "A widget cannot be drawn by the CPU, the GPU will: $e")
+                entry.hardware = true
+            }
+        }
+        if (!drawn) {
+            if (!drawHardware(entry, bitmap)) {
+                return
+            }
         }
 
         val bytes = toBytes(bitmap)
@@ -359,6 +380,63 @@ object WidgetHost {
                 entry.pixels = bytes
                 entry.version++
             }
+        }
+    }
+
+    /** Draws the view with the renderer of the GPU into [target]; false if that is not possible (Android 10 or less, an error). */
+    private fun drawHardware(entry: Entry, target: Bitmap): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return false
+        }
+
+        val w = entry.width
+        val h = entry.height
+        try {
+            if (entry.renderer == null || entry.reader == null || entry.reader!!.width != w || entry.reader!!.height != h) {
+                entry.renderer?.destroy()
+                entry.reader?.close()
+                entry.reader = ImageReader.newInstance(
+                    w, h, PixelFormat.RGBA_8888, 2,
+                    HardwareBuffer.USAGE_GPU_SAMPLED_IMAGE or HardwareBuffer.USAGE_GPU_COLOR_OUTPUT,
+                )
+                entry.renderer = HardwareRenderer().also {
+                    it.setSurface(entry.reader!!.surface)
+                    it.setOpaque(false)
+                }
+            }
+
+            val node = RenderNode("widget")
+            node.setPosition(0, 0, w, h)
+            val canvas = node.beginRecording(w, h)
+            try {
+                entry.view.draw(canvas)
+            } finally {
+                node.endRecording()
+            }
+
+            val renderer = entry.renderer!!
+            renderer.setContentRoot(node)
+            renderer.createRenderRequest().setWaitForPresent(true).syncAndDraw()
+
+            val image = entry.reader!!.acquireLatestImage() ?: return false
+            try {
+                val buffer = image.hardwareBuffer ?: return false
+                val wrapped = Bitmap.wrapHardwareBuffer(buffer, null) ?: return false
+                val copy = wrapped.copy(Bitmap.Config.ARGB_8888, false)
+                Canvas(target).apply {
+                    target.eraseColor(0)
+                    drawBitmap(copy, 0f, 0f, null)
+                }
+                copy.recycle()
+                wrapped.recycle()
+                buffer.close()
+            } finally {
+                image.close()
+            }
+            return true
+        } catch (e: Exception) {
+            Log.w(TAG, "A widget cannot be drawn by the GPU", e)
+            return false
         }
     }
 
@@ -407,7 +485,7 @@ object WidgetHost {
             return
         }
         main.post {
-            entries.remove(id)?.let { (it.view.parent as? ViewGroup)?.removeView(it.view) }
+            entries.remove(id)?.let { dispose(it) }
         }
         try {
             host?.deleteAppWidgetId(id)
@@ -419,7 +497,15 @@ object WidgetHost {
     /** The tile stops showing the widget but keeps it (the page is changed): its view is let go. */
     fun hide(id: Int) {
         main.post {
-            entries.remove(id)?.let { (it.view.parent as? ViewGroup)?.removeView(it.view) }
+            entries.remove(id)?.let { dispose(it) }
         }
+    }
+
+    private fun dispose(entry: Entry) {
+        (entry.view.parent as? ViewGroup)?.removeView(entry.view)
+        entry.renderer?.destroy()
+        entry.reader?.close()
+        entry.renderer = null
+        entry.reader = null
     }
 }
