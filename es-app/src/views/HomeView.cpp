@@ -1184,6 +1184,14 @@ void HomeView::stepDirection(int dx, int dy)
 {
 	using HomeLayout::Direction;
 
+	// choosing the color of the background: the directions go through the strip
+	if (mColorMode)
+	{
+		if (dx != 0)
+			cycleTileColor(dx);
+		return;
+	}
+
 	// it sounds when something moved: the cursor, the dock, or the tile that is being moved or resized
 	const auto state = [this]
 	{
@@ -1615,6 +1623,13 @@ void HomeView::openWallpaperMenu()
 	s->addOptionList(_("BACKGROUND"), backgrounds, "WallpaperMode", true);
 
 	// the color of the default background: the one of the menu, or one of the colors of imago
+	if (WallpaperView::mode() == WallpaperView::Mode::Default)
+	{
+		// the color is chosen on Home itself, over the background, with the strip where the dock is
+		s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, s] { mColorPending = true; s->close(); });
+	}
+	else
+	{
 	std::vector<std::pair<std::string, std::string>> colors;
 	colors.push_back(std::make_pair(_("MENU COLOR"), std::string("menu")));
 	int colorCount = 0;
@@ -1622,6 +1637,7 @@ void HomeView::openWallpaperMenu()
 	for (int i = 0; i < colorCount; i++)
 		colors.push_back(std::make_pair(_(palette[i].label), std::string(palette[i].id)));
 	s->addOptionList(_("DEFAULT BACKGROUND COLOR"), colors, "WallpaperColor", true);
+	}
 
 	// the shapes over it
 	std::vector<std::pair<std::string, std::string>> patterns;
@@ -1796,6 +1812,39 @@ void HomeView::openTileMenu()
 
 bool HomeView::input(InputConfig* config, Input input)
 {
+	// choosing the color of the background: A keeps it, B puts the previous one back, the rest goes through the strip
+	if (mColorMode)
+	{
+		const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
+		const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
+
+		if (input.value == 0)
+		{
+			if (dx != 0 || dy != 0)
+				mHeld.release();
+			return false;
+		}
+
+		if (dx != 0 || dy != 0)
+		{
+			mHeld.press(dx, dy);
+			stepDirection(dx, dy);
+			return true;
+		}
+
+		mHeld.release();
+		if (config->isMappedTo(BUTTON_OK, input))
+			endColorMode(true);
+		else if (config->isMappedTo(BUTTON_BACK, input))
+			endColorMode(false);
+		else if (config->isMappedTo("y", input))
+			cycleTileColor(1);
+		else if (config->isMappedTo("x", input))
+			cycleTileColor(-1);
+
+		return true;
+	}
+
 	// A is short (launch, or the info) or long (the menu of the tile, from update())
 	if (mTileMode == TileMode::None && mOKButton.isShortPressed(config, input))
 	{
@@ -1855,6 +1904,15 @@ bool HomeView::input(InputConfig* config, Input input)
 std::vector<HelpPrompt> HomeView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
+
+	if (mColorMode)
+	{
+		prompts.push_back(HelpPrompt("left/right", _("COLOR")));
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("ACCEPT")));
+		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
+		return prompts;
+	}
+
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 
 	if (mTileMode == TileMode::Edit)
@@ -1903,7 +1961,7 @@ void HomeView::animate(int deltaTime)
 	{
 		const float step = (float)deltaTime / 140.0f;
 		const auto move = [step](float& slide, bool on) { slide = std::min(1.0f, std::max(0.0f, slide + (on ? step : -step))); };
-		move(mDockSlide, mTileMode == TileMode::Edit);
+		move(mDockSlide, mTileMode == TileMode::Edit || mColorMode);
 		move(mPaletteSlide, paletteAvailable());
 	}
 
@@ -1950,6 +2008,24 @@ void HomeView::update(int deltaTime)
 	{
 		const float target = i == mDockPressed ? 0.8f : i == mDockHover ? 0.4f : 0.0f;
 		mDockLight[i] += (target - mDockLight[i]) * std::min(1.0f, deltaTime / (target > mDockLight[i] ? 60.0f : 220.0f));
+	}
+
+	// the menus that sent here are closed one by one (what they changed is kept), and then the color is chosen
+	if (mColorPending)
+	{
+		if (mWindow->peekGui() != ViewController::get())
+		{
+			GuiComponent* top = mWindow->peekGui();
+			if (GuiSettings* settings = dynamic_cast<GuiSettings*>(top))
+				settings->close();
+			else
+				delete top;
+		}
+		else
+		{
+			mColorPending = false;
+			beginColorMode();
+		}
 	}
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
@@ -2687,7 +2763,7 @@ static const int PALETTE_EXTRA = 1; // (the first color is the own one of the wi
 // Only a widget has a color to choose (not the shortcut of a game or an app), while the tiles are edited
 bool HomeView::paletteAvailable() const
 {
-	return mTileMode == TileMode::Edit && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::Shortcut;
+	return mColorMode || mTileMode == TileMode::Edit && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::Shortcut;
 }
 
 float HomeView::dockTravel() const
@@ -2696,11 +2772,17 @@ float HomeView::dockTravel() const
 }
 
 // Where the squircle of a color is: a row where the dock is (smaller if the screen is narrow)
-Renderer::Rect HomeView::swatchRect(int index) const
+// The squircles of the strip: the own color, the ones of the palette and, for the background, the check that keeps the choice
+int HomeView::swatchTotal() const
 {
 	int count = 0;
 	imagoColors(count);
-	count += PALETTE_EXTRA;
+	return count + PALETTE_EXTRA + (mColorMode ? 1 : 0);
+}
+
+Renderer::Rect HomeView::swatchRect(int index) const
+{
+	const int count = swatchTotal();
 
 	const Renderer::Rect dock = dockRect();
 	const float size = std::min((float)dock.h * 0.92f, mSize.x() * 0.94f / (count * 1.18f));
@@ -2715,9 +2797,7 @@ int HomeView::swatchAt(int x, int y) const
 	if (!paletteAvailable() || mPaletteSlide < 1.0f)
 		return -1;
 
-	int count = 0;
-	imagoColors(count);
-	for (int i = 0; i < count + PALETTE_EXTRA; i++)
+	for (int i = 0; i < swatchTotal(); i++)
 	{
 		const Renderer::Rect r = swatchRect(i);
 		const int pad = (int)(r.w * 0.09f); // (the gap is part of the target)
@@ -2743,6 +2823,24 @@ int HomeView::tileColorIndex() const
 	return 0;
 }
 
+// The place in the strip of the color of the background (0 is the one of the menu)
+static int wallpaperColorIndex()
+{
+	int count = 0;
+	const ImagoColor* colors = imagoColors(count);
+	const std::string id = Settings::getInstance()->getString("WallpaperColor");
+	for (int i = 0; i < count; i++)
+		if (id == colors[i].id)
+			return i + PALETTE_EXTRA;
+
+	return 0;
+}
+
+int HomeView::currentColorIndex() const
+{
+	return mColorMode ? wallpaperColorIndex() : tileColorIndex();
+}
+
 void HomeView::setTileColor(int index)
 {
 	if (!paletteAvailable())
@@ -2750,6 +2848,26 @@ void HomeView::setTileColor(int index)
 
 	int count = 0;
 	const ImagoColor* colors = imagoColors(count);
+
+	if (mColorMode)
+	{
+		// the check is the last one
+		if (index == count + PALETTE_EXTRA)
+		{
+			endColorMode(true);
+			return;
+		}
+
+		if (index < 0 || index > count + PALETTE_EXTRA)
+			return;
+
+		const std::string id = index < PALETTE_EXTRA ? "menu" : colors[index - PALETTE_EXTRA].id;
+		Settings::getInstance()->setString("WallpaperColor", id);
+		mWallpaper->setColorId(id);
+		Sound::navigation(Sound::Nav::Scroll);
+		return;
+	}
+
 	if (index < 0 || index >= count + PALETTE_EXTRA)
 		return;
 
@@ -2765,7 +2883,7 @@ void HomeView::cycleTileColor(int step)
 	int count = 0;
 	imagoColors(count);
 	count += PALETTE_EXTRA;
-	setTileColor((tileColorIndex() + step + count) % count);
+	setTileColor((currentColorIndex() + step + count) % count);
 }
 
 void HomeView::renderPalette(const Transform4x4f& trans)
@@ -2781,20 +2899,31 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 	auto theme = ThemeData::getMenuTheme();
 	int count = 0;
 	const ImagoColor* colors = imagoColors(count);
-	const int chosen = mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? tileColorIndex() : -1;
+	const int chosen = mColorMode ? wallpaperColorIndex() : mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? tileColorIndex() : -1;
 	const HomeLayout::Kind kind = mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? mTiles[mTileSelected].kind : HomeLayout::Kind::DigitalClock;
 
 	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 
-	for (int i = 0; i < count + PALETTE_EXTRA; i++)
+	for (int i = 0; i < swatchTotal(); i++)
 	{
 		Renderer::Rect r = swatchRect(i);
 		const bool on = i == chosen;
 		const float grow = on ? r.w * 0.06f : 0.0f;
 		const float x = r.x - grow, y = r.y - grow, w = r.w + 2 * grow, h = r.h + 2 * grow;
 		const float radius = w * 0.34f; // (a squircle: very round corners)
-		const unsigned int color = i < PALETTE_EXTRA ? widgetColor(kind) : colors[i - PALETTE_EXTRA].dark;
+		const bool check = i == count + PALETTE_EXTRA;
+		unsigned int color = i < PALETTE_EXTRA ? (mColorMode ? (menuPanelColor() | 0xFF) : widgetColor(kind)) : check ? menuSelectionColor() : colors[i - PALETTE_EXTRA].dark;
+
+		// (the background goes from the light stop of its color to the dark one: the squircle shows the middle)
+		if (mColorMode && !check && i >= PALETTE_EXTRA)
+		{
+			const ImagoColor& c = colors[i - PALETTE_EXTRA];
+			unsigned int mixed = 0;
+			for (int shift = 24; shift >= 8; shift -= 8)
+				mixed |= ((((c.light >> shift) & 0xFF) + ((c.dark >> shift) & 0xFF)) / 2) << shift;
+			color = mixed | 0xFF;
+		}
 
 		Renderer::setMatrix(up);
 		drawShadow(x, y, w, h, radius, w * 0.22f, 0.35f);
@@ -2808,11 +2937,72 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 			drawOutline(x - 3, y - 3, w + 6, h + 6, (shade << 24) | (shade << 16) | (shade << 8) | 0xFF, uiLine(), radius + 3);
 		}
 
+		// the check: two strokes
+		if (check)
+		{
+			const auto stroke = [&](float x1, float y1, float x2, float y2)
+			{
+				const float t = std::max(3.0f, w * 0.07f);
+				float dx = x2 - x1, dy = y2 - y1;
+				const float len = std::sqrt(dx * dx + dy * dy);
+				const float nx = -dy / len * t / 2, ny = dx / len * t / 2;
+				const unsigned int c = Renderer::convertColor(0xFFFFFFFF);
+				Renderer::Vertex quad[4] = {
+					Renderer::Vertex(Vector2f(x1 + nx, y1 + ny), Vector2f(0, 0), c), Renderer::Vertex(Vector2f(x1 - nx, y1 - ny), Vector2f(0, 0), c),
+					Renderer::Vertex(Vector2f(x2 + nx, y2 + ny), Vector2f(0, 0), c), Renderer::Vertex(Vector2f(x2 - nx, y2 - ny), Vector2f(0, 0), c) };
+				Renderer::bindTexture(0);
+				Renderer::drawTriangleStrips(quad, 4);
+			};
+			stroke(x + w * 0.27f, y + h * 0.53f, x + w * 0.44f, y + h * 0.70f);
+			stroke(x + w * 0.44f, y + h * 0.70f, x + w * 0.74f, y + h * 0.32f);
+		}
+
 		// the own color is marked with a dot: it is what the widget has when it is not given one
 		if (i < PALETTE_EXTRA)
 			drawPanel(x + w * 0.4f, y + h * 0.4f, w * 0.2f, h * 0.2f, 0xFFFFFFC0, w * 0.1f);
 	}
 	(void) theme;
+}
+
+void HomeView::beginColorMode()
+{
+	if (mTileMode == TileMode::Edit)
+		endEdit();
+
+	mColorBackup = Settings::getInstance()->getString("WallpaperColor");
+	mColorMode = true;
+	mDockFocus = false;
+	ViewController::get()->updateHelpPrompts();
+}
+
+void HomeView::endColorMode(bool accept)
+{
+	if (!mColorMode)
+		return;
+
+	mColorMode = false;
+	if (accept)
+		Settings::getInstance()->saveFile();
+	else
+	{
+		Settings::getInstance()->setString("WallpaperColor", mColorBackup);
+		mWallpaper->setColorId(mColorBackup);
+	}
+
+	ViewController::get()->updateHelpPrompts();
+}
+
+// A touch while the color is chosen: a color or the check, and anywhere else puts the color back
+void HomeView::colorTap(int x, int y)
+{
+	if (mPaletteSlide < 1.0f)
+		return;
+
+	const int swatch = swatchAt(x, y);
+	if (swatch >= 0)
+		setTileColor(swatch);
+	else
+		endColorMode(false);
 }
 
 // What is drawn over the tiles while they are edited: the handles of the selected one, and the button +
@@ -3007,6 +3197,15 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (button != 1)
 		return false;
 
+	// choosing the color of the background: a touch is a tap when it is let go
+	if (mColorMode)
+	{
+		if (!pressed)
+			colorTap(x, y);
+
+		return true;
+	}
+
 	if (pressed)
 	{
 		mPointer.press(x, y, mScroll);
@@ -3114,6 +3313,9 @@ void HomeView::onMouseLeave()
 
 void HomeView::onMouseMove(int x, int y)
 {
+	if (mColorMode)
+		return;
+
 	mDockHover = dockAt(x, y);
 	mHandleHover = mPointer.pressed ? -1 : handleAt(x, y);
 
@@ -3163,6 +3365,9 @@ void HomeView::onMouseMove(int x, int y)
 
 bool HomeView::onMouseWheel(int delta)
 {
+	if (mColorMode)
+		return true;
+
 	mScroll -= delta * cellSize() * 0.5f;
 	clampScroll();
 	return true;

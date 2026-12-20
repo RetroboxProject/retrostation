@@ -25,6 +25,9 @@ public:
 	// Reads the settings again (call it after changing them)
 	void reload();
 
+	// The color of the default background, at once (the setting is not touched)
+	void setColorId(const std::string& id) { mColorId = id; }
+
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 

@@ -166,6 +166,14 @@ private:
 	void cycleTileColor(int step);
 	void renderPalette(const Transform4x4f& trans);
 	float dockTravel() const;
+
+	// the same strip for the color of the default background (the menu sends here): the choice shows at once, A keeps it (or
+	// the check at the end of the strip), B (or a touch outside the strip) puts the color back
+	void beginColorMode();
+	void endColorMode(bool accept);
+	void colorTap(int x, int y);
+	int currentColorIndex() const;
+	int swatchTotal() const;
 	void pullHandle(int handle, int delta);
 	void cycleHandle(int step);
 	void releasePad();
@@ -221,6 +229,9 @@ private:
 	int mDockHover = -1;
 	int mDockPressed = -1;
 	float mDockLight[DOCK_COUNT] = {};
+	bool mColorMode = false;
+	bool mColorPending = false; // the menus are closing to start it
+	std::string mColorBackup;
 	float mDockSlide = 0;    // 0: the dock is in its place, 1: it is out of the screen (while the tiles are edited)
 	float mPaletteSlide = 0; // the same for the colors that take its place
 	FileData* mRunning;

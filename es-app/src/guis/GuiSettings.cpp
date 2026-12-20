@@ -78,6 +78,19 @@ GuiSettings::~GuiSettings()
 	
 }
 
+// Closes everything over the main view. A settings menu closed from here keeps what was changed in it (and tells what
+// follows from it), as if it was closed with B: deleting it would lose the changes
+static void closeAllMenus(Window* window)
+{
+	while (window->peekGui() && window->peekGui() != ViewController::get())
+	{
+		if (GuiSettings* settings = dynamic_cast<GuiSettings*>(window->peekGui()))
+			settings->close();
+		else
+			delete window->peekGui();
+	}
+}
+
 void GuiSettings::close()
 {
 	save();
@@ -114,9 +127,7 @@ bool GuiSettings::input(InputConfig* config, Input input)
 	if(config->isMappedTo(mCloseButton, input) && input.value != 0)
 	{
 		// close everything
-		Window* window = mWindow;
-		while(window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui();
+		closeAllMenus(mWindow);
 		return true;
 	}
 	
@@ -141,9 +152,7 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 	prompts.push_back(HelpPrompt(mCloseButton, _("CLOSE"), [&] 
 	{ 
 		// close everything
-		Window* window = mWindow;
-		while (window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui(); 
+		closeAllMenus(mWindow);
 	}));
 
 	return prompts;
@@ -459,7 +468,7 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 {
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
-		delete this;
+		close(); // (it keeps what was changed: this was losing it)
 		return true;
 	}
 
