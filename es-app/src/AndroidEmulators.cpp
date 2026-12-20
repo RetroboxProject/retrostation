@@ -273,13 +273,22 @@ namespace AndroidEmulators
 	void onBackground()
 	{
 		if (sSession.active && sSession.leftAt == 0)
+		{
 			sSession.leftAt = time(nullptr);
+			LOG(LogInfo) << "AndroidEmulators: behind another app, the game is on: " << sSession.path;
+		}
 	}
 
 	void onForeground()
 	{
-		if (!sSession.active || sSession.leftAt == 0)
+		if (!sSession.active)
 			return;
+
+		if (sSession.leftAt == 0)
+		{
+			LOG(LogInfo) << "AndroidEmulators: in front again, but it never went behind (the game was started, nothing to count)";
+			return;
+		}
 
 		const time_t start = sSession.leftAt;
 		const time_t end = time(nullptr);
@@ -288,7 +297,10 @@ namespace AndroidEmulators
 
 		const long seconds = static_cast<long>(difftime(end, start));
 		if (seconds < MINIMUM_PLAYED_SECONDS)
+		{
+			LOG(LogInfo) << "AndroidEmulators: back after " << seconds << " seconds, under the minimum: not counted";
 			return;
+		}
 
 		SystemData* system = SystemData::getSystem(sSession.systemName);
 		FileData* game = (system != nullptr && system->getRootFolder() != nullptr) ? system->getRootFolder()->FindByPath(sSession.path) : nullptr;
