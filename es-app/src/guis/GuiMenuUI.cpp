@@ -952,11 +952,34 @@ void GuiMenu::openUISettings()
 
 	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", false);
 
-	s->addSwitch(_("SHOW CLOCK"), "DrawClock", true);
-	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
+	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
+	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
+	// The clock and the battery are of the indicators: with the other two the rows say so when they are used
+	{
+		std::vector<std::pair<std::string, std::string>> tops = { { _("INDICATORS"), "indicators" }, { _("NOTHING"), "none" } };
+#ifdef __ANDROID__
+		tops.push_back(std::make_pair(_("TRANSPARENT BAR OF ANDROID"), std::string("system")));
+#endif
+		auto top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true);
 
-	if (Utils::Platform::queryBatteryInformation().hasBattery)
-		s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true);
+		Window* window = mWindow;
+		const std::function<bool()> onlyIndicators = [window, top]
+		{
+			// (the classic interface has no such bar: the clock and the battery are the ones of the lists)
+			if (!ViewController::hasInstance() || !ViewController::get()->tabsEnabled() || top->getSelected() == "indicators")
+				return false;
+
+			window->displayNotificationMessage(top->getSelected() == "none" ? _("NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY") : _("THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"));
+			return true;
+		};
+
+		s->addSwitch(_("SHOW CLOCK"), "DrawClock", true)->setBlocked(onlyIndicators);
+
+		if (Utils::Platform::queryBatteryInformation().hasBattery)
+			s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
+	}
+
+	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
 
 	// what is only of the game lists is not offered outside the library (in Home, the apps, the statistics, the gallery)
 	const bool inLibrary = !ViewController::hasInstance() || !ViewController::get()->tabsEnabled() || ViewController::get()->getScreen() == SCREEN_LIBRARY;

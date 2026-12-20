@@ -2145,16 +2145,6 @@ void GuiMenu::openSystemSettings()
 		});
 	}
 
-	// What is at the top of the screen: the indicators of the frontend (controllers, clock, network, battery), nothing, or the bar
-	// of Android made transparent (then the controllers go small, under its icons, on the right)
-	{
-		std::vector<std::pair<std::string, std::string>> bars = {
-			{ _("INDICATORS OF THE FRONTEND"), "indicators" },
-			{ _("NOTHING"), "none" },
-			{ _("TRANSPARENT BAR OF ANDROID"), "system" } };
-		s->addOptionList(_("TOP OF THE SCREEN"), _("What is shown above: the indicators and controllers of the frontend, nothing, or the notification bar of Android over a transparent background (the controllers are shown small below it)"), bars, "AndroidStatusBar", true, nullptr);
-	}
-
 	// The power button of the dock shows the power menu of Android when its accessibility service is on
 	{
 		const bool ready = AndroidBridge::run("android-power-ready") == 0;

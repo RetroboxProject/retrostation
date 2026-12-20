@@ -79,11 +79,12 @@ void StatusBar::update(int deltaTime)
 		mLayoutKey = -1;
 	}
 
-#ifdef __ANDROID__
-	// what is at the top: the bar of Android is shown (transparent) or hidden to match
+	// what is at the top: the indicators, nothing or (Android) its bar, transparent
 	{
-		const std::string wanted = Settings::getInstance()->getString("AndroidStatusBar");
-		const int mode = wanted == "none" ? 1 : wanted == "system" ? 2 : 0;
+		const std::string wanted = Settings::getInstance()->getString("TopBarMode");
+		int mode = wanted == "none" ? 1 : wanted == "system" ? 2 : 0;
+#ifdef __ANDROID__
+		// the bar of Android is shown (transparent) or hidden to match
 		const int key = mode | (light ? 4 : 0);
 		if (key != mAppliedKey)
 		{
@@ -92,12 +93,20 @@ void StatusBar::update(int deltaTime)
 			{
 				mAppliedKey = key;
 				mBarHeight = (float)height;
-				mMode = mode;
-				mLayoutKey = -1;
 			}
+			else
+				mode = mMode;
+		}
+#else
+		if (mode == 2) // (there is no such bar)
+			mode = 0;
+#endif
+		if (mode != mMode)
+		{
+			mMode = mode;
+			mLayoutKey = -1;
 		}
 	}
-#endif
 
 	mPads->update(deltaTime);
 	mBatteryIcon->update(deltaTime);
@@ -117,7 +126,7 @@ void StatusBar::update(int deltaTime)
 
 	// the places only change with what is shown (and the font of the clock): measuring the texts is not for every frame
 	const int key = (mBatteryIcon->isVisible() ? 1 : 0) | (mBatteryText->isVisible() ? 2 : 0) | (mNetwork->isVisible() ? 4 : 0) |
-		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0);
+		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0) | (Settings::getInstance()->getBool("DrawClock") ? 16 : 0);
 	if (key != mLayoutKey)
 	{
 		mLayoutKey = key;
@@ -177,13 +186,16 @@ void StatusBar::layout()
 		mNetwork->setPosition(x, top + mHeight / 2);
 	}
 
-	// the clock: wide enough for the widest time
-	const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockMode12") ? "00:00 PM" : "00:00");
-	next(clockWidth);
-	mClock->setVerticalAlignment(ALIGN_CENTER);
-	mClock->setHorizontalAlignment(ALIGN_RIGHT);
-	mClock->setPosition(x, top);
-	mClock->setSize(clockWidth, mHeight);
+	// the clock: wide enough for the widest time (when it is shown)
+	if (Settings::getInstance()->getBool("DrawClock"))
+	{
+		const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockMode12") ? "00:00 PM" : "00:00");
+		next(clockWidth);
+		mClock->setVerticalAlignment(ALIGN_CENTER);
+		mClock->setHorizontalAlignment(ALIGN_RIGHT);
+		mClock->setPosition(x, top);
+		mClock->setSize(clockWidth, mHeight);
+	}
 
 	if (mMode == 2)
 	{
@@ -228,5 +240,5 @@ void StatusBar::render(const Transform4x4f& parentTrans, bool indicators)
 	if (mBatteryIcon->isVisible()) mBatteryIcon->render(trans);
 	if (mBatteryText->isVisible()) mBatteryText->render(trans);
 	if (mNetwork->isVisible()) mNetwork->render(trans);
-	if (!mClock->getValue().empty()) mClock->render(trans);
+	if (Settings::getInstance()->getBool("DrawClock") && !mClock->getValue().empty()) mClock->render(trans);
 }
