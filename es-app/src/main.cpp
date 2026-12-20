@@ -1197,7 +1197,7 @@ int main(int argc, char* argv[])
 			// the music stays off while a game is open, even with ES in front; the
 			// sounds of the navigation are not music and go on
 			if (AudioManager::isInitialized())
-				AudioManager::getInstance()->setSuspended(GameSession::isActive());
+				AudioManager::getInstance()->setSuspended(GameSession::isProcessSession());
 
 			TRYCATCH("Window.render", window.render())
 		}

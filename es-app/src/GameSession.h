@@ -46,8 +46,13 @@ public:
 	// ones the Home mode is offered in
 	static bool isSupportedSession();
 
-	// A session exists, from the start of the process until its end has been handled
+	// A session exists, from the start of the process until its end has been handled. On Android it is also
+	// true while the game of an emulator is open (see AndroidEmulators): what shows it (Now playing) wants that.
 	static bool isActive();
+
+	// The session is the one of a process that this app started (Home mode): the launch is not over until it
+	// ends, and ES has to stay quiet while it plays. Never true on Android, where the emulator is another app.
+	static bool isProcessSession();
 
 	// Whether this is the game of the active session (a game that runs cannot be deleted)
 	static bool isRunningGame(FileData* game);

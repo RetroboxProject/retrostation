@@ -450,6 +450,11 @@ bool GameSession::isActive()
 	return sCurrent != nullptr;
 }
 
+bool GameSession::isProcessSession()
+{
+	return sCurrent != nullptr;
+}
+
 bool GameSession::isRunningGame(FileData* game)
 {
 #ifdef __ANDROID__
@@ -969,6 +974,7 @@ void GameSession::shutdown(Window* window)
 bool GameSession::isSupportedSession() { return false; }
 bool GameSession::homeModeEnabled() { return false; }
 bool GameSession::isActive() { return false; }
+bool GameSession::isProcessSession() { return false; }
 bool GameSession::isRunningGame(FileData*) { return false; }
 bool GameSession::start(Data&&, const Utils::Platform::ProcessStartInfo&) { return false; }
 bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }

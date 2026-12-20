@@ -1183,10 +1183,11 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			const bool reloadGames = doLaunchGame(game, options);
 
 			// the game did not start: the music is back
-			if (home && !GameSession::isActive())
+			if (home && !GameSession::isProcessSession())
 				resumeMusic();
 
-			if (GameSession::isActive())
+			// (the game of an emulator of Android is not a process of this app: the launch ends as any other)
+			if (GameSession::isProcessSession())
 			{
 				// Home mode: the game runs on its own, ES stays alive behind it. The black stays
 				// until the game takes the focus (or lifts after a while if it does not) and the end
