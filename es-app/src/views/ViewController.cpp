@@ -165,17 +165,24 @@ void ViewController::loadMenuTheme()
 {
 	static std::unique_ptr<ThemeData> sKept;
 
-	std::string path = ThemeData::getThemeFromCurrentSet("home");
-	if (path.empty())
-		return;
+	// The menus keep the fonts they were made with: if they were asked for before the screen was known (sizes of 1 to 3 pixels), they
+	// would stay like that. So what is kept is dropped first, whatever happens next.
+	ThemeData::setDefaultTheme(nullptr);
+	Font::OnThemeChanged();
 
-	if (!Utils::FileSystem::exists(path))
+	LOG(LogInfo) << "ViewController: menu theme, screen " << Renderer::getScreenWidth() << "x" << Renderer::getScreenHeight()
+		<< ", large font " << (unsigned int)FONT_SIZE_LARGE << ", menu font scale " << Renderer::ScreenSettings::menuFontScale();
+
+	std::string path = ThemeData::getThemeFromCurrentSet("home");
+	if (!path.empty() && !Utils::FileSystem::exists(path))
 		path = Utils::FileSystem::getParent(Utils::FileSystem::getParent(path)) + "/theme.xml";
 
-	if (!Utils::FileSystem::exists(path))
+	if (path.empty() || !Utils::FileSystem::exists(path))
+	{
+		LOG(LogInfo) << "ViewController: menu theme: no theme file (" << path << ")";
 		return;
+	}
 
-	// (the variables of a system, as none: the theme only needs them to be there)
 	std::map<std::string, std::string> variables;
 	variables["screen.width"] = std::to_string(Renderer::getScreenWidth());
 	variables["screen.height"] = std::to_string(Renderer::getScreenHeight());
@@ -210,7 +217,8 @@ void ViewController::loadMenuTheme()
 
 	ThemeData::setDefaultTheme(theme.get());
 	Font::OnThemeChanged();
-	sKept = std::move(theme); // (the one before is let go now: nothing points at it any more)
+	sKept = std::move(theme);
+	LOG(LogInfo) << "ViewController: menu theme loaded from " << path;
 }
 
 bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system, const std::string& file)
