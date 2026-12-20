@@ -214,29 +214,23 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   - Without it, the time this app spent behind another one counts (SDL's background and foreground events),
     and the game is over when the frontend is back.
   - A session of less than 10 seconds is not counted: it is a launch that did not work.
-  - The frontend does not follow the game on Android: nothing marks it in the lists, there is no **Now playing**
-    tile or screen and no Resume / Close / Start again in the info (`GameSession` has no Android code; the desktop
-    mechanism is untouched). The last game played is on the **Continue** tile (the default layout has one in its
-    place; a saved layout loses the Now playing tile). Pressing a game shows its info first (the setting
-    `GameInfoOnPress` is on by default on Android). Launching a game while another one is remembered asks to
-    close it first (see below).
+  - **Two modes.** Android does not let an app see or end another one, so what the frontend can do depends on root:
+    - *Without root* it starts the game and forgets it: nothing marks a game as open in the lists, there is no
+      **Now playing** tile or screen and no Resume / Close in the info (`GameSession` sees nothing), the last game
+      played is on the **Continue** tile, and the next game is just started. An emulator that keeps its game when it
+      is started again would keep it (RetroArch is told to quit when it loses the focus, `-e QUITFOCUS true`, so it
+      does not). Pressing a game shows its info first (the setting `GameInfoOnPress` is on by default on Android).
+    - *With root* (a `su` binary; the app asks Magisk the first time) the emulator is followed as on the desktop:
+      `AndroidEmulators::isOpen` is true while it has a process, so the game is marked in the lists, the Now playing
+      tile and screen exist, the info of the open game offers Resume and Close, and starting another game asks
+      first (QUIT IT AND START THE NEW ONE?), ends the emulator (`su -c "am force-stop"`) and starts the new one a
+      second later. The process is asked for every 3 s (`su -c "pidof"` on a thread of its own); when it has none
+      the game is over: its time is added and the session is dropped.
   - The open game is kept in `android_session.txt` (in the user folder of the frontend: system, path, package, launch
     time, seconds counted). The system may end the frontend while the emulator goes on (and the activity ends the
     process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the
     emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice). A session older than 12 hours is dropped.
-  - There is no notification: the play time comes from the usage events, not from it. The frontend only remembers
-    the game it started last (`AndroidEmulators::openGameName`); it cannot see the emulator, which may have been
-    closed by hand since. So starting a game while that one is remembered asks first (**A GAME MAY STILL BE OPEN:
-    close it and start the new one?**), and on YES the emulator is ended (`android-kill`) and the new one starts a
-    second later. The end is `su -c "am force-stop <package>"` when the device has root (the app asks Magisk the first
-    time): `killBackgroundProcesses` alone leaves the process of an emulator that has just been left alive (RetroArch
-    kept its pid after four of them), and then it hangs with the next game. Without root the system ignores that request, so nothing is asked and the next game is just started
-    (as ES-DE and Daijisho do); RetroArch is told to quit when it loses the focus (`-e QUITFOCUS true`), so it does not keep the old game. It is the same for every emulator.
-    With root (a `su` binary; the app asks Magisk the first time) the emulator is seen: every 3 s (8 s after the
-    launch) `su -c "pidof <package>"` is asked on a thread of its own (`android-alive`), and when the emulator has no
-    process the game is over: its time is added and the session is dropped, so the question is not asked about a
-    game that was closed in the emulator. Without root the emulator is not seen: a game closed in the emulator
-    itself stays as the open one until another is started.
+  - There is no notification: the play time comes from the usage events.
 - **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
   home button). Android puts the home activity of the system and an activity started any other way (`am start`, Run
   in Android Studio, an icon) in different kinds of task and does not reuse one for the other, so the home button

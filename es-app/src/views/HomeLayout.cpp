@@ -11,6 +11,9 @@
 #include <utility>
 
 #include "Paths.h"
+#ifdef __ANDROID__
+#include "AndroidEmulators.h"
+#endif
 #include "utils/FileSystemUtil.h"
 
 namespace HomeLayout
@@ -99,9 +102,10 @@ namespace HomeLayout
 		tiles[1].kind = Kind::AnalogClock;  tiles[1].w = 2; tiles[1].h = 2;
 		tiles[2].kind = Kind::Date;         tiles[2].w = 1; tiles[2].h = 1;
 #ifdef __ANDROID__
-		// (the emulators of Android are other apps: the frontend does not follow the game that is open, the last
-		// one played is what the home screen offers)
-		tiles[3].kind = Kind::Continue;     tiles[3].w = 2; tiles[3].h = 1;
+		// (without root the emulators of Android are other apps that the frontend does not follow: there is no game
+		// that is open to show, the last one played is what the home screen offers)
+		tiles[3].kind = AndroidEmulators::canClose() ? Kind::NowPlaying : Kind::Continue;
+		tiles[3].w = 2; tiles[3].h = 1;
 #else
 		tiles[3].kind = Kind::NowPlaying;   tiles[3].w = 2; tiles[3].h = 1;
 #endif
@@ -139,11 +143,14 @@ namespace HomeLayout
 	void ensureNowPlaying(std::vector<Tile>& tiles)
 	{
 #ifdef __ANDROID__
-		// Not on Android (see defaults): a layout that has the tile loses it
-		for (size_t i = 0; i < tiles.size(); i++)
-			if (tiles[i].kind == Kind::NowPlaying)
-				tiles.erase(tiles.begin() + i--);
-		return;
+		// Not on Android without root (see defaults): a layout that has the tile loses it
+		if (!AndroidEmulators::canClose())
+		{
+			for (size_t i = 0; i < tiles.size(); i++)
+				if (tiles[i].kind == Kind::NowPlaying)
+					tiles.erase(tiles.begin() + i--);
+			return;
+		}
 #endif
 
 		bool found = false;

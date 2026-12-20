@@ -46,8 +46,9 @@ public:
 	// ones the Home mode is offered in
 	static bool isSupportedSession();
 
-	// A session exists, from the start of the process until its end has been handled. On Android there is none: the
-	// emulators are other apps and the frontend does not follow them (see AndroidEmulators).
+	// A session exists, from the start of the process until its end has been handled. On Android it is also true
+	// while the game of an emulator is open, but only with root: the emulators are other apps, and only with root
+	// can the frontend see them (see AndroidEmulators). Without it nothing is followed.
 	static bool isActive();
 
 	// The session is the one of a process that this app started (Home mode): the launch is not over until it

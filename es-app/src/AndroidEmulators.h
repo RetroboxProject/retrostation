@@ -57,13 +57,20 @@ namespace AndroidEmulators
 	// is noticed while the frontend is in front. Called by the main loop.
 	void update();
 
-	// The device has root, so that the emulator of the open game can be ended for good. Without it the system ignores
-	// the request (the process stays, and the next game finds it still running), so nothing is asked.
+	// The device has root. It is what makes an emulator something the frontend can follow: its process is seen (see
+	// update) and it can be ended for good. Without root the frontend starts the game and forgets it: nothing marks
+	// a game as open, there is no Now playing, and the next game is just started (the system ignores a request to
+	// end another app, so the process stays).
 	bool canClose();
 
-	// The name of the game that was started and has not been closed from here ("" if none). The frontend does not see
-	// the emulator: it is what it did last, and the emulator may have been closed by hand since.
-	std::string openGameName();
+	// With root: the game that was started has an emulator with a process (the same game, whichever it is, and which:
+	// the name of its system and its path). Without root nothing is open as far as the frontend knows.
+	bool isRunning(FileData* game);
+	bool isOpen();
+	bool current(std::string& systemName, std::string& path);
+
+	// Brings the emulator of the open game to the front
+	void resume();
 
 	// Closes the open game and waits a moment, so that the next one does not find the emulator still alive
 	void closeAndWait();

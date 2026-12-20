@@ -979,25 +979,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	}
 #endif
 
-#ifdef __ANDROID__
-	// The emulator of the game that was started last may still be open (the frontend does not see it). An emulator
-	// that is running does not take another game when it is started again, so it is closed first, if the user agrees.
-	const std::string openName = game != nullptr ? AndroidEmulators::openGameName() : "";
-	if (!openName.empty())
-	{
-		const std::string newName = game->getSourceFileData()->getName();
-		mWindow->pushGui(new GuiMsgBox(mWindow,
-			_("A GAME MAY STILL BE OPEN") + ":\r\n" + openName + "\r\n\r\n" + _("CLOSE IT AND START THE NEW ONE?") + "\r\n" + newName,
-			_("YES"), [this, game, options, center, targetSize, allowCheckLaunchOptions]
-			{
-				AndroidEmulators::closeAndWait();
-				launch(game, options, center, targetSize, allowCheckLaunchOptions);
-			},
-			_("NO"), nullptr));
-		return;
-	}
-#endif
-
 	// Check before downloads, save synchronization, or transition animations.
 	// The active session must finish before another launch starts.
 	if (game != nullptr && GameSession::isActive())

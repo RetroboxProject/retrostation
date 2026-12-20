@@ -437,8 +437,10 @@ namespace AndroidEmulators
 		{
 			LOG(LogInfo) << "AndroidEmulators: a game is open, it is closed before the next one starts";
 			close();
-			// The system ends the process on its own time: the new start must not meet the old one
-			std::this_thread::sleep_for(std::chrono::milliseconds(CLOSE_GRACE_MILLIS));
+			// The system ends the process on its own time: the new start must not meet the old one (without root it
+			// does not end it at all, and waiting would be for nothing)
+			if (canClose())
+				std::this_thread::sleep_for(std::chrono::milliseconds(CLOSE_GRACE_MILLIS));
 		}
 
 		const int result = AndroidBridge::run(chain);
@@ -597,13 +599,38 @@ namespace AndroidEmulators
 		return root;
 	}
 
-	std::string openGameName()
+	bool isOpen()
 	{
-		if (!sSession.active || !canClose())
-			return "";
+		return sSession.active && canClose();
+	}
 
-		FileData* game = findGame(sSession);
-		return game != nullptr ? game->getName() : Utils::FileSystem::getFileName(sSession.path);
+	bool current(std::string& systemName, std::string& path)
+	{
+		if (!isOpen())
+			return false;
+
+		systemName = sSession.systemName;
+		path = sSession.path;
+		return true;
+	}
+
+	void resume()
+	{
+		if (!isOpen() || sSession.package.empty())
+			return;
+
+		LOG(LogInfo) << "AndroidEmulators: bringing " << sSession.package << " back to the front";
+		AndroidBridge::run("android-resume " + sSession.package);
+	}
+
+	bool isRunning(FileData* game)
+	{
+		if (!isOpen() || game == nullptr)
+			return false;
+
+		FileData* source = game->getSourceFileData();
+		return source != nullptr && source->getSystem() != nullptr &&
+			source->getSystem()->getName() == sSession.systemName && source->getPath() == sSession.path;
 	}
 
 	void closeAndWait()
