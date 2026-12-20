@@ -579,6 +579,26 @@ static long availableMemoryMb()
 	return -1;
 }
 
+#ifdef __ANDROID__
+// The surface of the window is made again when the app comes back from the background and the context has to be
+// bound to it. When the emulator that was in front dies right then the system may replace the surface once more,
+// so this is done again a few times in the next moments.
+static int sRebindsLeft = 0;
+static Uint32 sNextRebind = 0;
+
+static void bindGlContextAgain(const char* when)
+{
+	SDL_Window* sdlWindow = Renderer::getSDLWindow();
+	SDL_GLContext context = SDL_GL_GetCurrentContext();
+	if (sdlWindow == nullptr || context == nullptr)
+		LOG(LogWarning) << "GL context: nothing to bind to the window (" << when << ", window " << (sdlWindow != nullptr) << ")";
+	else if (SDL_GL_MakeCurrent(sdlWindow, context) != 0)
+		LOG(LogWarning) << "GL context: could not bind it to the window again (" << when << "): " << SDL_GetError();
+	else
+		LOG(LogDebug) << "GL context bound to the window again (" << when << ")";
+}
+#endif
+
 static bool sResourcesReleased = false;
 
 static void releaseResourcesInBackground(Window* window)
@@ -1094,6 +1114,9 @@ int main(int argc, char* argv[])
 				if (event.type == SDL_KEYUP && event.key.keysym.sym == SDLK_AC_HOME)
 					continue;
 
+				if (event.type == SDL_WINDOWEVENT)
+					LOG(LogInfo) << "SDL window event " << (int) event.window.event << " (" << event.window.data1 << "x" << event.window.data2 << ")";
+
 				if (event.type == SDL_RENDER_DEVICE_RESET || event.type == SDL_RENDER_TARGETS_RESET)
 					LOG(LogWarning) << "SDL says the GL objects may be gone (render " << (event.type == SDL_RENDER_DEVICE_RESET ? "device" : "targets") << " reset)";
 
@@ -1122,17 +1145,9 @@ int main(int argc, char* argv[])
 						sResourcesReleased = false;
 						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
 					}
-					// The surface of the window is made again when the app comes back; the context has to be bound to it
-					{
-						SDL_Window* sdlWindow = Renderer::getSDLWindow();
-						SDL_GLContext context = SDL_GL_GetCurrentContext();
-						if (sdlWindow == nullptr || context == nullptr)
-							LOG(LogWarning) << "Back in front without a current GL context (window " << (sdlWindow != nullptr) << ")";
-						else if (SDL_GL_MakeCurrent(sdlWindow, context) != 0)
-							LOG(LogWarning) << "Could not bind the GL context to the window again: " << SDL_GetError();
-						else
-							LOG(LogDebug) << "GL context bound to the window again";
-					}
+					bindGlContextAgain("foreground");
+					sRebindsLeft = 4;
+					sNextRebind = SDL_GetTicks() + 300;
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;
@@ -1210,6 +1225,15 @@ int main(int argc, char* argv[])
 		// cap deltaTime if it ever goes negative
 		if(deltaTime < 0)
 			deltaTime = 1000;
+
+#ifdef __ANDROID__
+		if (sRebindsLeft > 0 && (Sint32) (SDL_GetTicks() - sNextRebind) >= 0)
+		{
+			bindGlContextAgain("after the foreground");
+			sRebindsLeft--;
+			sNextRebind = SDL_GetTicks() + 500;
+		}
+#endif
 
 		GameSession::pollLauncher();
 		RomsFolder::update(); // (the answer of the picker of folders of Android)
