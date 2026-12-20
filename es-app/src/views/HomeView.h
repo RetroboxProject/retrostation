@@ -232,6 +232,8 @@ private:
 	int mLiftTile = -1;
 	int mDragTile = -1;
 	int mHandle = -1;
+	int mHandleHover = -1;  // the handle under the mouse
+	float mSelectFlash = 0; // a tile that was just chosen lights up for a moment (1 to 0)
 	int mDragX = 0, mDragY = 0;
 	float mDragOffX = 0, mDragOffY = 0; // where the finger holds the tile
 	int mDragCol = -1, mDragRow = -1;   // the place it would take if it were dropped now

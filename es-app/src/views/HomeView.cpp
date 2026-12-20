@@ -1916,6 +1916,7 @@ void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 	animate(deltaTime);
+	mSelectFlash = std::max(0.0f, mSelectFlash - (float)deltaTime / 350.0f);
 
 	// how lit each icon of the dock is: much when it is pressed, some under the mouse, and it fades when it is let go
 	for (int i = 0; i < DOCK_COUNT; i++)
@@ -1950,6 +1951,7 @@ void HomeView::update(int deltaTime)
 			if (mLiftTile < 0 && mPressMs >= LIFT_MS)
 			{
 				mLiftTile = tile;
+				mSelectFlash = 1.0f;
 				Sound::navigation(Sound::Nav::Scroll);
 			}
 
@@ -2223,7 +2225,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	if (editing && !selected)
 	{
 		Renderer::setMatrix(tileTrans);
-		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, 0x000000A0, radius);
+		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, 0x00000068, radius);
 	}
 
 	// the cursor: an outline, in the color of the text, over the tile; while editing every tile is outlined, faintly
@@ -2232,6 +2234,13 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		bool strong = marked || (editing && selected);
 		Renderer::setMatrix(tileTrans);
 		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : faint(0x60), uiLine(), radius);
+	}
+
+	// a tile that was just chosen (touched) lights up and fades
+	if (selected && editing && mSelectFlash > 0.0f)
+	{
+		Renderer::setMatrix(tileTrans);
+		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, withAlpha(0xFFFFFFFF, (unsigned int)(mSelectFlash * 0x60)), radius);
 	}
 }
 
@@ -2408,6 +2417,7 @@ void HomeView::editTap(int x, int y)
 		mTileSelected = tile;
 		mCursorCol = mCells[tile].col;
 		mCursorRow = mCells[tile].row;
+		mSelectFlash = 1.0f;
 		Sound::navigation(Sound::Nav::Scroll);
 		return;
 	}
@@ -2640,14 +2650,21 @@ void HomeView::renderEditing(const Transform4x4f& trans)
 		const float left = view.x + shown.col * cell - mShownScroll + inset, top = view.y + shown.row * cell + inset;
 		const float right = view.x + (shown.col + shown.w) * cell - mShownScroll - inset, bottom = view.y + (shown.row + shown.h) * cell - inset;
 		const float centers[4][2] = { { left, (top + bottom) / 2 }, { right, (top + bottom) / 2 }, { (left + right) / 2, top }, { (left + right) / 2, bottom } };
-		const float radius = std::max(7.0f, cell * 0.06f);
+		const float radius = std::max(11.0f, cell * 0.095f);
+		const unsigned int accent = menuSelectionColor();
 
 		Renderer::setMatrix(trans);
 		for (int i = 0; i < 4; i++)
 		{
-			const float r = i == mHandle ? radius * 1.35f : radius;
-			drawPanel(centers[i][0] - r - 2, centers[i][1] - r - 2, 2 * (r + 2), 2 * (r + 2), 0x000000A0, r + 2);
-			drawPanel(centers[i][0] - r, centers[i][1] - r, 2 * r, 2 * r, theme->Text.color, r);
+			// under the mouse a handle grows a little; pulled, it grows more, changes color and has a halo
+			const bool pulled = i == mHandle;
+			const float r = pulled ? radius * 1.45f : i == mHandleHover ? radius * 1.2f : radius;
+
+			if (pulled)
+				drawPanel(centers[i][0] - r * 1.7f, centers[i][1] - r * 1.7f, 3.4f * r, 3.4f * r, withAlpha(accent, 0x50), r * 1.7f);
+
+			drawPanel(centers[i][0] - r - 3, centers[i][1] - r - 3, 2 * (r + 3), 2 * (r + 3), 0x000000B0, r + 3);
+			drawPanel(centers[i][0] - r, centers[i][1] - r, 2 * r, 2 * r, pulled ? accent : theme->Text.color, r);
 		}
 	}
 
@@ -2909,6 +2926,7 @@ void HomeView::onMouseLeave()
 void HomeView::onMouseMove(int x, int y)
 {
 	mDockHover = dockAt(x, y);
+	mHandleHover = mPointer.pressed ? -1 : handleAt(x, y);
 
 	if (!mPointer.pressed)
 		return;
