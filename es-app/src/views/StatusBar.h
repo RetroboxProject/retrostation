@@ -9,6 +9,8 @@
 #include "components/NetworkIconComponent.h"
 #include "components/TextComponent.h"
 
+#include <string>
+
 #include <memory>
 
 // What is always at the top of the main screens (Home, Game, library), whatever the theme: the controllers on the
@@ -29,14 +31,23 @@ public:
 
 private:
 	void layout();
+	void sizes();
 
 	std::unique_ptr<ControllerActivityComponent> mPads;
 	std::unique_ptr<BatteryIconComponent> mBatteryIcon;
 	std::unique_ptr<BatteryTextComponent> mBatteryText;
 	std::unique_ptr<NetworkIconComponent> mNetwork;
 	std::unique_ptr<TextComponent> mClock;
+	std::unique_ptr<TextComponent> mMeridiem; // the AM/PM of the 12-hour clock, smaller, as in the overlay
 	float mElapsed;
-	float mHeight;
+	float mHeight; // of the controllers
+	// The sizes of the line of the right (the overlay's status line, from its formulas: see sizes())
+	float mFontSize = 0;
+	float mIconSize = 0;
+	float mRow = 0;     // the height of its text
+	float mMargin = 0;  // from the edge of the screen
+	float mTop = 0;     // of the row
+	float mCenterY = 0; // the middle of the digits, where the icons are centered too
 	bool mLight; // the colors are the ones of this scheme
 	bool mStyled = false;
 	int mLayoutKey = -1;

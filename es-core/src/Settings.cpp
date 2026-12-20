@@ -173,6 +173,7 @@ void Settings::setDefaults()
 	mBoolMap["ShowControllerActivity"] = Settings::_ShowControllerActivity;
 	mBoolMap["ShowControllerBattery"] = Settings::_ShowControllerBattery;
     mIntMap["SystemVolume"] = 95;
+	mIntMap["OverlayDpi"] = 237; // the density the status line (as the overlay's menu) is sized for; 0: by the height of the screen
     mBoolMap["Overscan"] = false;
     mStringMap["Language"] = ""; // retrobox: empty = auto (system language)
     mStringMap["RetroboxSystemSettings"] = ""; // retrobox: console mode's system settings program, set by Retrobox

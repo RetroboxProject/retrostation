@@ -23,7 +23,17 @@ public:
 
 	void OnWatcherChanged(IWatcher* component) override;
 
+	// The icon of the overlay and the lock screen: drawn, its level filling it continuously, red when low, a bolt
+	// while charging. `height` in pixels; `color` is baked in (so no color shift on it).
+	void setOverlayStyle(int height, unsigned int color);
+
 private:
+	void updateOverlayImage();
+
+	bool mOverlay = false;
+	int mOverlayHeight = 0;
+	unsigned int mOverlayColor = 0xFFFFFFFF;
+
 	Utils::Platform::BatteryInformation mBatteryInfo;
 	bool mDirty;
 

@@ -9,7 +9,10 @@
 #endif
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
+#include <cmath>
+#include <cstdlib>
 #include <ctime>
+#include "utils/FileSystemUtil.h"
 
 #include <algorithm>
 
@@ -19,6 +22,45 @@ namespace
 	unsigned int statusColor(bool light) { return statusTextColor(light); }
 	unsigned int activityColor(bool light) { return light ? 0x2563D8FF : 0x8DB4FFFF; }
 	unsigned int hotkeyColor(bool light) { return light ? 0xC83C3CFF : 0xFF9B9BFF; }
+
+	// The overlay's status line (retrobox-overlay, src/ui/panel.rs), in the fractions of its unit
+	const float OVERLAY_FONT = 0.0183f;   // FONT_SIZE_SMALL
+	const float STATUS_SCALE = 1.25f;     // the status line is larger than the small text
+	const float ICON_SCALE = 1.35f;       // the icons, relative to the capitals
+	const float LETTER_HEIGHT = 0.7f;     // of the size of the font
+	const float HALF_DIGIT = 0.355f;      // half the height of the digits, relative to the font's size
+	const float LINE_SPACING = 1.5f;
+	const float SIDE_MARGIN = 0.0171f;
+	const float MERIDIEM_SCALE = 0.7f;
+
+	// What the overlay is sized by: its unit is the height of a screen of the density the menu is made for
+	// (a Switch's, 237 dpi, is 1080 whatever its resolution); with no dpi, the height of the screen
+	float overlayUnit()
+	{
+		const int dpi = Settings::getInstance()->getInt("OverlayDpi");
+		return dpi > 0 ? dpi * 720.0f / 158.0f : (float)Renderer::getScreenHeight();
+	}
+
+	// Nunito (Sans, as the overlay), bold: the one that travels with the app on Android, else the one the overlay uses
+	std::string statusFontPath()
+	{
+#ifdef __ANDROID__
+		return ":/Nunito-Bold.ttf";
+#else
+		std::vector<std::string> dirs;
+		if (const char* home = getenv("HOME"))
+			dirs.push_back(std::string(home) + "/.config/retrobox/fonts");
+		dirs.push_back("/etc/retrobox/fonts");
+		dirs.push_back("/usr/share/retrobox/fonts");
+		dirs.push_back("/usr/local/share/retrobox/fonts");
+		for (const auto& dir : dirs)
+			if (Utils::FileSystem::exists(dir + "/NunitoSans-Bold.ttf"))
+				return dir + "/NunitoSans-Bold.ttf";
+
+		const std::string noto = Font::getNotoSansPath(true);
+		return noto.empty() ? std::string(FONT_PATH_REGULAR) : noto;
+#endif
+	}
 }
 
 StatusBar::StatusBar(Window* window)
@@ -29,19 +71,39 @@ StatusBar::StatusBar(Window* window)
 	mBatteryText = std::unique_ptr<BatteryTextComponent>(new BatteryTextComponent(window));
 	mNetwork = std::unique_ptr<NetworkIconComponent>(new NetworkIconComponent(window));
 	mClock = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mNetwork->setIcons(":/network.svg", ":/network.svg");
+	mMeridiem = std::unique_ptr<TextComponent>(new TextComponent(window));
+	// the icons of the overlay (Remix Icon): connected, and without network
+	mNetwork->setIcons(":/status/wifi.svg", ":/status/wifi-off.svg");
 
 	mHeight = std::max(22.0f, Renderer::getScreenHeight() * 0.036f);
+	sizes();
 
 	mPads->setTextures(":/status/gamepad.svg", ":/status/gun.svg", ":/status/wheel.svg");
 	mPads->setSpacing(mHeight * 0.3f);
 	mPads->setSize(Renderer::getScreenWidth() * 0.4f, mHeight);
 
-	// everything is as tall as the controllers: the glyphs, the texts and the icons
-	mBatteryIcon->setMaxSize(mHeight * 1.7f, mHeight);
-	mNetwork->setMaxSize(mHeight, mHeight);
+	// the controllers have their height; the line of the right has the overlay's
+	mNetwork->setMaxSize(mIconSize, mIconSize);
 
 	setSize((float)Renderer::getScreenWidth(), mHeight);
+}
+
+// The sizes of the overlay's status line (its `StatusLine`), from the unit: the font, the icons, and where the row is. The
+// digits of its text sit lower than the middle of the line (a third of what is left around them is above the row)
+void StatusBar::sizes()
+{
+	const float unit = overlayUnit();
+	const float small = OVERLAY_FONT * unit;
+
+	mFontSize = std::round(small * STATUS_SCALE);
+	mRow = mFontSize * LINE_SPACING;
+	mIconSize = std::max(1.0f, std::round(small * LETTER_HEIGHT * STATUS_SCALE * ICON_SCALE));
+	mMargin = std::round(SIDE_MARGIN * unit);
+
+	const float digits = 2.0f * HALF_DIGIT * mFontSize;
+	const float lead = std::max(0.0f, (mRow - digits) / 3.0f);
+	mTop = mMargin - lead;
+	mCenterY = mTop + (mRow - digits) * (2.0f / 3.0f) + digits / 2.0f;
 }
 
 bool StatusBar::input(InputConfig* config, Input input)
@@ -61,16 +123,15 @@ void StatusBar::update(int deltaTime)
 		mLight = light;
 		const unsigned int color = statusColor(light);
 		// the font of the clock and the battery is always the same, as in the overlay and the greeter
-#ifdef __ANDROID__
-		auto font = Font::get((int)(mHeight * 0.8f), FONT_PATH_REGULAR); // (the Nunito that travels with the app)
-#else
-		auto font = Font::get((int)(mHeight * 0.8f), ":/NunitoSans-Regular.ttf");
-#endif
+		sizes();
+		auto font = Font::get((int)mFontSize, statusFontPath());
 		mBatteryText->setFont(font);
 		mBatteryText->setColor(color);
 		mClock->setFont(font);
 		mClock->setColor(color);
-		mBatteryIcon->setColorShift(color);
+		mMeridiem->setFont(Font::get((int)std::round(mFontSize * MERIDIEM_SCALE), statusFontPath()));
+		mMeridiem->setColor(color);
+		mBatteryIcon->setOverlayStyle((int)mIconSize, color);
 		mNetwork->setColorShift(color);
 		mPads->setColorShift(color);
 		mPads->setActivityColor(activityColor(light));
@@ -120,8 +181,14 @@ void StatusBar::update(int deltaTime)
 		time_t now = time(nullptr);
 		struct tm local = *localtime(&now);
 		char buffer[32];
-		strftime(buffer, sizeof(buffer), Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", &local);
+		const bool twelve = Settings::getInstance()->getBool("ClockMode12");
+		strftime(buffer, sizeof(buffer), twelve ? "%I:%M" : "%H:%M", &local);
 		mClock->setText(buffer);
+		if (twelve)
+		{
+			strftime(buffer, sizeof(buffer), "%p", &local);
+			mMeridiem->setText(buffer);
+		}
 	}
 
 	// the places only change with what is shown (and the font of the clock): measuring the texts is not for every frame
@@ -134,19 +201,20 @@ void StatusBar::update(int deltaTime)
 	}
 }
 
-// Laid out as the status line of the overlay's menu: from the right edge, the battery's percentage and its icon, the
-// network and the time (so the time is the leftmost); one that is missing takes no room. The controllers from the
-// left edge
+// Laid out as the status line of the overlay's menu, with its sizes (see sizes()): from the right edge, the battery's
+// percentage and its icon, the network and the time (so the time is the leftmost); one that is missing takes no room.
+// The controllers from the left edge
 void StatusBar::layout()
 {
 	const float W = (float)Renderer::getScreenWidth();
-	const float margin = W * 0.012f;
-	const float top = Renderer::getScreenHeight() * 0.012f;
-	const float gap = mHeight * 0.6f;
+	const float margin = mMargin;
+	const float top = mTop;
+	const float gap = mIconSize * 0.6f;
+	const float boxTop = mCenterY - mRow / 2.0f; // (ES centers the capitals in the box of a text)
 
 	auto textWidth = [](TextComponent* text, const char* widest)
 	{
-		return text->getFont()->sizeText(widest).x();
+		return std::ceil(text->getFont()->sizeText(widest).x()) + 1.0f;
 	};
 
 	float x = W - margin;
@@ -167,34 +235,50 @@ void StatusBar::layout()
 			next(textW);
 			mBatteryText->setVerticalAlignment(ALIGN_CENTER);
 			mBatteryText->setHorizontalAlignment(ALIGN_RIGHT);
-			mBatteryText->setPosition(x, top);
-			mBatteryText->setSize(textW, mHeight);
-			x -= mHeight * 0.25f;
+			mBatteryText->setPosition(x, boxTop);
+			mBatteryText->setSize(textW, mRow);
+			x -= mIconSize * 0.25f;
 			first = true; // the icon is close to its percentage
 		}
 
-		const float iconWidth = mHeight * 1.7f;
+		const float iconWidth = std::round(mIconSize * 29.5f / 24.0f);
 		next(iconWidth);
 		mBatteryIcon->setOrigin(0, 0.5f);
-		mBatteryIcon->setPosition(x, top + mHeight / 2);
+		mBatteryIcon->setPosition(std::round(x), std::round(mCenterY));
 	}
 
 	if (mNetwork->isVisible())
 	{
-		next(mHeight);
+		next(mIconSize);
 		mNetwork->setOrigin(0, 0.5f);
-		mNetwork->setPosition(x, top + mHeight / 2);
+		mNetwork->setPosition(std::round(x), std::round(mCenterY));
 	}
 
-	// the clock: wide enough for the widest time (when it is shown)
+	// the clock: wide enough for the widest time (when it is shown); the AM/PM smaller, after it, on its baseline
 	if (Settings::getInstance()->getBool("DrawClock"))
 	{
-		const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockMode12") ? "00:00 PM" : "00:00");
+		if (Settings::getInstance()->getBool("ClockMode12"))
+		{
+			const float meridiemW = textWidth(mMeridiem.get(), "PM");
+			next(meridiemW);
+			const float smallSize = mMeridiem->getFont()->getSize() > 0 ? (float)mMeridiem->getFont()->getSize() : mFontSize * MERIDIEM_SCALE;
+			const float smallRow = smallSize * LINE_SPACING;
+			// the same baseline as the digits: the middle of its capitals is lower by the difference of their halves
+			const float middle = mCenterY + HALF_DIGIT * (mFontSize - smallSize);
+			mMeridiem->setVerticalAlignment(ALIGN_CENTER);
+			mMeridiem->setHorizontalAlignment(ALIGN_RIGHT);
+			mMeridiem->setPosition(x, middle - smallRow / 2.0f);
+			mMeridiem->setSize(meridiemW, smallRow);
+			x -= mIconSize * 0.2f;
+			first = true;
+		}
+
+		const float clockWidth = textWidth(mClock.get(), "00:00");
 		next(clockWidth);
 		mClock->setVerticalAlignment(ALIGN_CENTER);
 		mClock->setHorizontalAlignment(ALIGN_RIGHT);
-		mClock->setPosition(x, top);
-		mClock->setSize(clockWidth, mHeight);
+		mClock->setPosition(x, boxTop);
+		mClock->setSize(clockWidth, mRow);
 	}
 
 	if (mMode == 2)
@@ -240,5 +324,10 @@ void StatusBar::render(const Transform4x4f& parentTrans, bool indicators)
 	if (mBatteryIcon->isVisible()) mBatteryIcon->render(trans);
 	if (mBatteryText->isVisible()) mBatteryText->render(trans);
 	if (mNetwork->isVisible()) mNetwork->render(trans);
-	if (Settings::getInstance()->getBool("DrawClock") && !mClock->getValue().empty()) mClock->render(trans);
+	if (Settings::getInstance()->getBool("DrawClock") && !mClock->getValue().empty())
+	{
+		mClock->render(trans);
+		if (Settings::getInstance()->getBool("ClockMode12"))
+			mMeridiem->render(trans);
+	}
 }
