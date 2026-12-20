@@ -8,6 +8,7 @@
 #include "LocaleES.h"
 #include "Log.h"
 #include "Paths.h"
+#include "Settings.h"
 #include "SystemData.h"
 #include "CollectionSystemManager.h"
 #include "romm/RommPlaySessions.h"
@@ -593,10 +594,38 @@ namespace AndroidEmulators
 		return true;
 	}
 
+	namespace
+	{
+		const int ROOT_UNKNOWN = 0, ROOT_ASKING = 1, ROOT_GIVEN = 2, ROOT_REFUSED = 3;
+		std::atomic<int> sRoot(ROOT_UNKNOWN);
+		std::atomic<int> sRootGeneration(0); // a switch of the mode while the answer is awaited makes it stale
+	}
+
 	bool canClose()
 	{
-		static const bool root = AndroidBridge::run("android-has-root") == 0;
-		return root;
+		if (!Settings::getInstance()->getBool("AndroidRootMode"))
+			return false;
+
+		int state = sRoot.load();
+		if (state == ROOT_UNKNOWN && sRoot.compare_exchange_strong(state, ROOT_ASKING))
+		{
+			// "su" waits for the user: not on the thread of the interface
+			const int generation = sRootGeneration.load();
+			std::thread([generation]
+			{
+				const int answer = AndroidBridge::run("android-root-test") == 0 ? ROOT_GIVEN : ROOT_REFUSED;
+				if (generation == sRootGeneration.load())
+					sRoot = answer;
+			}).detach();
+		}
+
+		return sRoot.load() == ROOT_GIVEN;
+	}
+
+	void rootModeChanged()
+	{
+		sRootGeneration++;
+		sRoot = ROOT_UNKNOWN;
 	}
 
 	bool isOpen()

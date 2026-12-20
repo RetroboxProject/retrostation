@@ -57,11 +57,15 @@ namespace AndroidEmulators
 	// is noticed while the frontend is in front. Called by the main loop.
 	void update();
 
-	// The device has root. It is what makes an emulator something the frontend can follow: its process is seen (see
-	// update) and it can be ended for good. Without root the frontend starts the game and forgets it: nothing marks
-	// a game as open, there is no Now playing, and the next game is just started (the system ignores a request to
-	// end another app, so the process stays).
+	// The root mode is on (the setting AndroidRootMode) and root was given. It is what makes an emulator something
+	// the frontend can follow: its process is seen (see update) and it can be ended for good. Otherwise the frontend
+	// starts the game and forgets it: nothing marks a game as open, there is no Now playing, and the next game is
+	// just started (the system ignores a request to end another app, so the process stays).
+	// Root is asked for the first time this is called with the mode on (the root manager asks the user).
 	bool canClose();
+
+	// The mode was switched: root is asked again
+	void rootModeChanged();
 
 	// With root: the game that was started has an emulator with a process (the same game, whichever it is, and which:
 	// the name of its system and its path). Without root nothing is open as far as the frontend knows.

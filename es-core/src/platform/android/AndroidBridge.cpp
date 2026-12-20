@@ -227,7 +227,7 @@ namespace AndroidBridge
 	{
 		return startsWith(command, "android-launch ") || startsWith(command, "android-am ") ||
 			startsWith(command, "android-resume ") || startsWith(command, "android-kill ") ||
-			startsWith(command, "android-alive ") || command == "android-has-root";
+			startsWith(command, "android-alive ") || command == "android-root-test";
 	}
 
 	int run(const std::string& command)

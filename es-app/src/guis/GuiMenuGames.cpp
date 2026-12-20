@@ -40,6 +40,7 @@
 #include "LocaleES.h"
 #ifdef __ANDROID__
 #include "platform/android/AndroidBridge.h"
+#include "AndroidEmulators.h"
 #endif
 
 #include "SystemConf.h"
@@ -679,6 +680,18 @@ void GuiMenu::openGamesSettings()
 			if (!AndroidBridge::requestUsageAccess())
 				window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE USAGE ACCESS COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 		}, "", true);
+	}
+
+	// With root the emulators can be followed: marks in the lists, Now playing, resume and close
+	{
+		auto rootMode = std::make_shared<SwitchComponent>(mWindow);
+		rootMode->setState(Settings::getInstance()->getBool("AndroidRootMode"));
+		s->addWithDescription(_("ROOT MODE"), _("Follows the game that is open (marks, Now playing, resume, close) and ends it when another starts. Needs root: it will be asked for. The tiles of the home screen change on the next start"), rootMode);
+		s->addSaveFunc([rootMode]
+		{
+			if (Settings::getInstance()->setBool("AndroidRootMode", rootMode->getState()))
+				AndroidEmulators::rootModeChanged();
+		});
 	}
 
 	// The home button of Android goes to the home app: as this one, it comes back from any emulator

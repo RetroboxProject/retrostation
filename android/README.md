@@ -220,7 +220,9 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
       played is on the **Continue** tile, and the next game is just started. An emulator that keeps its game when it
       is started again would keep it (RetroArch is told to quit when it loses the focus, `-e QUITFOCUS true`, so it
       does not). Pressing a game shows its info first (the setting `GameInfoOnPress` is on by default on Android).
-    - *With root* (a `su` binary; the app asks Magisk the first time) the emulator is followed as on the desktop:
+    - *With root*, switched on in the settings (GAME SETTINGS > **ROOT MODE**, `AndroidRootMode`, off by default;
+      the first time it is used the app asks root with `su -c id`, so the root manager asks the user, and a refusal
+      leaves the mode off) the emulator is followed as on the desktop:
       `AndroidEmulators::isOpen` is true while it has a process, so the game is marked in the lists, the Now playing
       tile and screen exist, the info of the open game offers Resume and Close, and starting another game asks
       first (QUIT IT AND START THE NEW ONE?), ends the emulator (`su -c "am force-stop"`) and starts the new one a

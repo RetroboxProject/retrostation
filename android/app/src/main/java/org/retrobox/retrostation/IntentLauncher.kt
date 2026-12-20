@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
  *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
  *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
- *   android-has-root             answers OK when the device has a su binary (so that a kill can work), NOT_FOUND if not
+ *   android-root-test            asks for root ("su -c id", the root manager may ask the user): OK when it is given, FAILED if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
  * so a command can be copied from there as it is. Nothing is executed through a shell: the
@@ -74,8 +74,8 @@ class IntentLauncher(private val context: Context) {
         if (words[0] == COMMAND_ALIVE) {
             return alive(args.firstOrNull())
         }
-        if (words[0] == COMMAND_HAS_ROOT) {
-            return if (SU_PATHS.any { java.io.File(it).exists() }) OK else NOT_FOUND
+        if (words[0] == COMMAND_ROOT_TEST) {
+            return rootTest()
         }
 
         val romUris = ArrayList<Uri>()
@@ -146,6 +146,24 @@ class IntentLauncher(private val context: Context) {
         val result = asRoot("am force-stop", packageName) ?: return false
         Log.i(TAG, "Stopped $packageName as root: ${if (result.first == 0) "done" else "failed (${result.first}) ${result.second}"}")
         return result.first == 0
+    }
+
+    /** OK when this app can run commands as root: it asks the root manager, which may show its question to the user. */
+    private fun rootTest(): Int {
+        return try {
+            val process = ProcessBuilder("su", "-c", "id").redirectErrorStream(true).start()
+            if (!process.waitFor(ROOT_ANSWER_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+                process.destroyForcibly()
+                Log.w(TAG, "Root was not answered in $ROOT_ANSWER_TIMEOUT_SECONDS s")
+                return FAILED
+            }
+            val granted = process.exitValue() == 0 && process.inputStream.bufferedReader().readText().contains("uid=0")
+            Log.i(TAG, "Root: ${if (granted) "given" else "refused"}")
+            if (granted) OK else FAILED
+        } catch (e: java.io.IOException) {
+            Log.i(TAG, "No root: ${e.message}")
+            FAILED
+        }
     }
 
     /** Whether the app has a process (as root, "pidof"): OK, NOT_FOUND when it has none, FAILED when it cannot be known. */
@@ -237,7 +255,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_AM = "android-am"
         const val COMMAND_RESUME = "android-resume"
         const val COMMAND_KILL = "android-kill"
-        const val COMMAND_HAS_ROOT = "android-has-root"
+        const val COMMAND_ROOT_TEST = "android-root-test"
         const val COMMAND_ALIVE = "android-alive"
         private const val ALTERNATIVE = ";;"
 
@@ -248,9 +266,7 @@ class IntentLauncher(private val context: Context) {
 
         private const val TAG = "RetroStation"
         private const val ROOT_TIMEOUT_SECONDS = 10L
-        private val SU_PATHS = listOf(
-            "/system/bin/su", "/system/xbin/su", "/sbin/su", "/product/bin/su", "/debug_ramdisk/su", "/vendor/bin/su"
-        )
+        private const val ROOT_ANSWER_TIMEOUT_SECONDS = 30L // the user has to answer the root manager
         private val PACKAGE_NAME = Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")
     }
 }

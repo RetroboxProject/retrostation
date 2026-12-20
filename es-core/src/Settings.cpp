@@ -240,6 +240,7 @@ void Settings::setDefaults()
 #ifdef __ANDROID__
 	// (the game that is open is managed from its info: resume, close; and the game is not started by a slip of the thumb)
 	mBoolMap["GameInfoOnPress"] = true;
+	mBoolMap["AndroidRootMode"] = false;
 #else
 	mBoolMap["GameInfoOnPress"] = false;
 #endif
