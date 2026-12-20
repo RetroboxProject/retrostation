@@ -157,12 +157,6 @@ void GuiMenu::closeMenu()
 		delete this;
 }
 
-void GuiMenu::suspend()
-{
-	if (mLayout != nullptr)
-		mLayout->closeAll();
-}
-
 void GuiMenu::reopen(GuiMenu* menu, Window* window, bool animate)
 {
 	if (menu != nullptr && menu->mHosted && ViewController::hasInstance())
@@ -177,9 +171,6 @@ void GuiMenu::reopen(GuiMenu* menu, Window* window, bool animate)
 
 GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str()), mHosted(hosted)
 {
-	if (SwitchLayout::enabled())
-		mLayout = std::unique_ptr<SwitchLayout>(new SwitchLayout(window, this));
-
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	if (!mHosted)
 		ViewController::menuOpened();
@@ -301,18 +292,18 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 
 	addEntry(_("QUIT"), !Settings::getInstance()->getBool("ShowOnlyExit") || !Settings::getInstance()->getBool("ShowExit"), [this] { openQuitMenu(); }, "iconQuit");
 
-	if (mLayout != nullptr)
+	addChild(&mMenu);
+	addVersionInfo();
+	setSize(mMenu.getSize());
+
+	// the menu like the Switch's: a page over the whole screen, with the list in it
+	if (SwitchStyle::enabled())
 	{
-		mLayout->setTitle(_("MAIN MENU"));
-		mLayout->finish();
+		mPage = true;
 		setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 		setPosition(0, 0);
 		return;
 	}
-
-	addChild(&mMenu);
-	addVersionInfo();
-	setSize(mMenu.getSize());
 
 	if (animate)
 	{
@@ -370,9 +361,7 @@ void GuiMenu::addVersionInfo()
 
 	if (!label.empty())
 	{
-		if (mLayout != nullptr)
-			; // (the menu like the Switch's has no place for the version)
-		else if (Renderer::ScreenSettings::fullScreenMenus())
+		if (Renderer::ScreenSettings::fullScreenMenus())
 		{
 			mMenu.setSubTitle(label);
 			mMenu.addButton(_("BACK"), _("go back"), [&] { delete this; });
@@ -405,12 +394,6 @@ void GuiMenu::openCollectionSystemSettings()
 
 void GuiMenu::addEntry(const std::string& name, bool add_arrow, const std::function<void()>& func, const std::string iconName)
 {
-	if (mLayout != nullptr)
-	{
-		mLayout->addEntry(name, add_arrow, func, iconName);
-		return;
-	}
-
 	auto theme = ThemeData::getMenuTheme();
 	std::shared_ptr<Font> font = theme->Text.font;
 	unsigned int color = theme->Text.color;
@@ -441,12 +424,7 @@ void GuiMenu::addEntry(const std::string& name, bool add_arrow, const std::funct
 
 bool GuiMenu::input(InputConfig* config, Input input)
 {
-	if (mLayout != nullptr)
-	{
-		if (mLayout->input(config, input))
-			return true;
-	}
-	else if(GuiComponent::input(config, input))
+	if(GuiComponent::input(config, input))
 		return true;
 
 	if((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("start", input)) && input.value != 0)
@@ -458,19 +436,8 @@ bool GuiMenu::input(InputConfig* config, Input input)
 	return false;
 }
 
-void GuiMenu::update(int deltaTime)
-{
-	GuiComponent::update(deltaTime);
-
-	if (mLayout != nullptr)
-		mLayout->update(deltaTime);
-}
-
 std::vector<HelpPrompt> GuiMenu::getHelpPrompts()
 {
-	if (mLayout != nullptr)
-		return std::vector<HelpPrompt>(); // (the layout draws its own help)
-
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("CHOOSE")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
@@ -784,8 +751,8 @@ bool GuiMenu::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<
 
 bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 {
-	if (mLayout != nullptr)
-		return true; // (no touch in the menu like the Switch's yet)
+	if (mPage)
+		return true; // (no touch in the page yet)
 
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
@@ -799,12 +766,21 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 void GuiMenu::render(const Transform4x4f& parentTrans)
 {
-	if (mLayout != nullptr)
-		mLayout->render(parentTrans * getTransform());
+	if (mPage)
+	{
+		if (mStyle == nullptr)
+			mStyle.reset(new SwitchStyle(mWindow));
+
+		mStyle->renderPage(parentTrans * getTransform(), _("MAIN MENU"), mMenu.getList());
+
+		// (the menu has buttons that are not drawn in the page: the cursor does not go to them)
+		if (mMenu.isCursorToButtons())
+			mMenu.setCursorToList();
+	}
 	else
 		GuiComponent::render(parentTrans);
 
 	// (as a section of the main screen it has the indicators of the system already: the view draws them)
 	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans, mLayout != nullptr);
+		ViewController::get()->renderStatusBar(parentTrans, mPage);
 }

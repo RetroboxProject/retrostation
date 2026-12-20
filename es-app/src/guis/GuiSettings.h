@@ -104,8 +104,6 @@ public:
 
 	inline void onFinalize(const std::function<void()>& func) { mOnFinalizeFunc = func; };
 
-	// Called when it is destroyed (who shows it in a panel of its own needs to know)
-	inline void setOnDestroy(const std::function<void(GuiSettings*)>& func) { mOnDestroy = func; }
 
 	bool getVariable(const std::string name) 
 	{
@@ -140,9 +138,6 @@ protected:
 
 	MenuComponent mMenu;
 
-	// The prompts of the buttons of this page (the window gets none when the page draws them itself)
-	std::vector<HelpPrompt> collectPrompts();
-
 private:
 	// With the menus like the Switch's, the pages that are not in a panel are drawn over the whole screen: the title, the list
 	// and the help of the buttons as the overlay has them
@@ -152,7 +147,7 @@ private:
 	std::unique_ptr<SwitchStyle> mPageStyle;
 	std::string mTitleText;
 	bool mPlainPage = false; // (it has tabs or buttons of its own: drawn as it was)
-	std::function<void(GuiSettings*)> mOnDestroy;
+	int mSlideIn = 0; // ms since the page began to come in from the right
 	bool mDoSave = true;
 
 	std::vector< std::function<void()> > mSaveFuncs;

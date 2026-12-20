@@ -25,15 +25,6 @@ void MenuView::onShow()
 	build();
 }
 
-// What was changed in the settings that are open is kept when the menu goes away
-void MenuView::onHide()
-{
-	if (mMenu != nullptr)
-		mMenu->suspend();
-
-	GuiComponent::onHide();
-}
-
 void MenuView::update(int deltaTime)
 {
 	if (mRebuild || mMenu == nullptr)
@@ -54,4 +45,12 @@ bool MenuView::input(InputConfig* config, Input input)
 		return false;
 
 	return mMenu->input(config, input);
+}
+
+std::vector<HelpPrompt> MenuView::getHelpPrompts()
+{
+	if (mMenu == nullptr)
+		return std::vector<HelpPrompt>();
+
+	return mMenu->getHelpPrompts();
 }

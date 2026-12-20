@@ -2265,10 +2265,13 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 	auto view = getTabView(mTab);
-	if (!view || mTab == TAB_MENU) // (the menu draws its own help)
+	if (!view)
 		return prompts;
 
 	prompts = view->getHelpPrompts();
+
+	if (mTab == TAB_MENU) // (the menu has its own Start)
+		return prompts;
 
 	if (!UIModeController::getInstance()->isUIModeKid())
 		prompts.push_back(HelpPrompt("start", _("MENU"), [&] { openMenu(); }));

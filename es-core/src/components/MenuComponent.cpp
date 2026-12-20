@@ -1,4 +1,6 @@
 #include "components/MenuComponent.h"
+#include <map>
+#include "Settings.h"
 #include "components/ButtonComponent.h"
 #include "components/MultiLineMenuEntry.h"
 #include "TextToSpeech.h"
@@ -125,6 +127,22 @@ void MenuComponent::addTab(const std::string label, const std::string value, boo
 		mTabs->addTab(label, value, setCursorHere);
 }
 
+// What the entries of the main menu are drawn with, with the menus like the Switch's, when the theme has no icon of its own
+static std::string defaultMenuIcon(const std::string& name)
+{
+	static const std::map<std::string, std::string> icons =
+	{
+		{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
+		{ "iconControllers", ":/menu/controllers.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
+		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
+		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
+		{ "iconQuit", ":/menu/quit.svg" }
+	};
+
+	auto it = icons.find(name);
+	return it == icons.cend() ? "" : it->second;
+}
+
 void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std::string& iconName)
 {
 	if (iconName.empty())
@@ -145,6 +163,9 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 		else if (iconName == "iconGame")
 			iconPath = ":/game.svg";
 	}
+
+	if (iconPath.empty() && Settings::getInstance()->getBool("SwitchMenus"))
+		iconPath = defaultMenuIcon(iconName);
 
 	if (!iconPath.empty())
 	{

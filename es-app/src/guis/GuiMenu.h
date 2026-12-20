@@ -8,7 +8,7 @@
 #include "components/OptionListComponent.h"
 #include <SystemData.h>
 #include "KeyboardMapping.h"
-#include "guis/GuiSwitchLayout.h"
+#include "guis/SwitchStyle.h"
 #include "utils/VectorEx.h"
 
 class MusicService;
@@ -34,9 +34,6 @@ public:
         ~GuiMenu();
 
         bool input(InputConfig* config, Input input) override;
-
-        // The menu goes away: its settings that are open keep what was changed
-        void suspend();
 
         // The menu is made again (what it offers changed): the same menu, new
         static void reopen(GuiMenu* menu, Window* window, bool animate = true);
@@ -119,12 +116,10 @@ private:
         std::shared_ptr<TextComponent> mVersion;
         bool mHosted;
         void closeMenu(); // (the menu is closed: it goes away, or gives the main screen back)
-        std::unique_ptr<SwitchLayout> mLayout; // (the menu like the one of the Switch, when it is on)
+        bool mPage = false;                    // (the menu like the Switch's: a page over the whole screen)
+        std::unique_ptr<SwitchStyle> mStyle;
 
-public:
-        void update(int deltaTime) override;
 
-private:
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
         static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");

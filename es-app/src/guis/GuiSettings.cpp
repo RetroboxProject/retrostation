@@ -6,12 +6,13 @@
 #include "Window.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
-#include "guis/GuiSwitchLayout.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiMsgBox.h"
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
+
+static const int PAGE_SLIDE_TIME = 220; // ms that a page takes to come in
 
 GuiSettings::GuiSettings(Window* window, const std::string& title, bool tabbedUI) : GuiSettings(window, title, "", nullptr, false, tabbedUI) { }
 
@@ -53,6 +54,9 @@ GuiSettings::GuiSettings(Window* window,
 
 void GuiSettings::update(int deltaTime)
 {
+	if (mSlideIn < PAGE_SLIDE_TIME)
+		mSlideIn += deltaTime;
+
 	if (mPendingAnimation)
 	{
 		mPendingAnimation = false;
@@ -79,8 +83,6 @@ int GuiSettings::getTabIndex()
 
 GuiSettings::~GuiSettings()
 {
-	if (mOnDestroy != nullptr)
-		mOnDestroy(this);
 }
 
 // Closes everything over the main view. A settings menu closed from here keeps what was changed in it (and tells what
@@ -136,13 +138,7 @@ bool GuiSettings::input(InputConfig* config, Input input)
 		return true;
 	}
 	
-	const bool handled = GuiComponent::input(config, input);
-
-	// (the buttons of the menu are not drawn in a page of its own, so the cursor does not go to them)
-	if (usesPageStyle() && mMenu.isCursorToButtons())
-		mMenu.setCursorToList();
-
-	return handled;
+	return GuiComponent::input(config, input);
 }
 
 HelpStyle GuiSettings::getHelpStyle()
@@ -156,15 +152,6 @@ HelpStyle GuiSettings::getHelpStyle()
 }
 
 std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
-{
-	// (the page that is drawn over the whole screen has its own help: the window draws none)
-	if (usesPageStyle())
-		return std::vector<HelpPrompt>();
-
-	return collectPrompts();
-}
-
-std::vector<HelpPrompt> GuiSettings::collectPrompts()
 {
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
@@ -498,34 +485,30 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 bool GuiSettings::usesPageStyle() const
 {
-	return !mPlainPage && SwitchLayout::enabled();
+	return !mPlainPage && SwitchStyle::enabled();
 }
 
 void GuiSettings::renderPage(const Transform4x4f& parentTrans)
 {
-	Transform4x4f trans = parentTrans * getTransform();
-
 	if (mPageStyle == nullptr)
 		mPageStyle.reset(new SwitchStyle(mWindow));
 
-	mPageStyle->setTitle(mTitleText);
-	mPageStyle->renderFrame(trans);
+	// the page comes in from the right, over the one that opened it
+	Transform4x4f trans = parentTrans * getTransform();
+	if (mSlideIn < PAGE_SLIDE_TIME)
+	{
+		const float t = (float)mSlideIn / PAGE_SLIDE_TIME;
+		const float eased = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
+		trans.translate(Vector3f(std::round((1.0f - eased) * (float)Renderer::getScreenWidth()), 0, 0));
+	}
 
-	// the list takes the page; the buttons that the menu has are not there (the page closes with B)
-	auto list = mMenu.getList();
-	const Vector2f size((float)Renderer::getScreenWidth() - 2 * mPageStyle->margin, mPageStyle->bottom - mPageStyle->top);
+	mPageStyle->renderPage(trans, mTitleText, mMenu.getList());
 
-	list->setMinRowHeight(mPageStyle->rowH);
-	if (list->getSize() != size)
-		list->setSize(size);
-	if (list->getPosition().x() != mPageStyle->margin || list->getPosition().y() != mPageStyle->top)
-		list->setPosition(mPageStyle->margin, mPageStyle->top);
+	// (the buttons of the menu are not drawn in a page of its own, so the cursor does not go to them)
+	if (mMenu.isCursorToButtons())
+		mMenu.setCursorToList();
 
-	list->render(trans);
-
-	mPageStyle->renderHelp(trans, collectPrompts());
-
-	// (the indicators of the system go over it, as they do over the menu of the sections)
+	// (the indicators of the system go over it, as they do over the menu)
 	if (ViewController::hasInstance())
 		ViewController::get()->renderStatusBar(parentTrans, true);
 }
