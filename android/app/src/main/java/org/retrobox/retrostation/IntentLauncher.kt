@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
-import java.util.concurrent.TimeUnit
 
 /**
  * Runs the commands that the systems' `<command>` templates produce on Android.
@@ -18,7 +17,7 @@ import java.util.concurrent.TimeUnit
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
  *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
  *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
- *   android-root-test            asks for root ("su -c id", the root manager may ask the user): OK when it is given, FAILED if not
+ *   android-root-test            asks for root ("id" as root, the root manager may ask the user): OK when it is given, FAILED if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
  * so a command can be copied from there as it is. Nothing is executed through a shell: the
@@ -141,7 +140,7 @@ class IntentLauncher(private val context: Context) {
         }
     }
 
-    /** Stops the app with "su -c am force-stop". False when there is no root, it was not granted, or it failed. */
+    /** Stops the app as root, with "am force-stop". False when there is no root, it was not granted, or it failed. */
     private fun forceStopAsRoot(packageName: String): Boolean {
         val result = asRoot("am force-stop", packageName) ?: return false
         Log.i(TAG, "Stopped $packageName as root: ${if (result.first == 0) "done" else "failed (${result.first}) ${result.second}"}")
@@ -150,20 +149,10 @@ class IntentLauncher(private val context: Context) {
 
     /** OK when this app can run commands as root: it asks the root manager, which may show its question to the user. */
     private fun rootTest(): Int {
-        return try {
-            val process = ProcessBuilder("su", "-c", "id").redirectErrorStream(true).start()
-            if (!process.waitFor(ROOT_ANSWER_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
-                process.destroyForcibly()
-                Log.w(TAG, "Root was not answered in $ROOT_ANSWER_TIMEOUT_SECONDS s")
-                return FAILED
-            }
-            val granted = process.exitValue() == 0 && process.inputStream.bufferedReader().readText().contains("uid=0")
-            Log.i(TAG, "Root: ${if (granted) "given" else "refused"}")
-            if (granted) OK else FAILED
-        } catch (e: java.io.IOException) {
-            Log.i(TAG, "No root: ${e.message}")
-            FAILED
-        }
+        val result = RootShell.run("id", ROOT_ANSWER_TIMEOUT_SECONDS)
+        val granted = result != null && result.first == 0 && result.second.contains("uid=0")
+        Log.i(TAG, "Root: ${if (granted) "given" else "refused or not there"}")
+        return if (granted) OK else FAILED
     }
 
     /** Whether the app has a process (as root, "pidof"): OK, NOT_FOUND when it has none, FAILED when it cannot be known. */
@@ -181,27 +170,16 @@ class IntentLauncher(private val context: Context) {
     }
 
     /**
-     * Runs "su -c <tool> <packageName>" and returns the exit code and the output, or null when there is no root, it
-     * was not granted or it did not answer in time. The package name goes into a shell command: only what a package
-     * name can have is accepted.
+     * Runs "<tool> <packageName>" as root, in the shell that is kept open (see RootShell), and returns the exit code
+     * and the output, or null when there is no root, it was not granted or it did not answer in time. The package name
+     * goes into a shell command: only what a package name can have is accepted.
      */
     private fun asRoot(tool: String, packageName: String): Pair<Int, String>? {
         if (!PACKAGE_NAME.matches(packageName)) {
             return null
         }
 
-        return try {
-            val process = ProcessBuilder("su", "-c", "$tool $packageName").redirectErrorStream(true).start()
-            if (!process.waitFor(ROOT_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
-                process.destroyForcibly()
-                Log.w(TAG, "su did not answer in $ROOT_TIMEOUT_SECONDS s (is the root request waiting for an answer?)")
-                return null
-            }
-            Pair(process.exitValue(), process.inputStream.bufferedReader().readText().trim())
-        } catch (e: java.io.IOException) {
-            Log.i(TAG, "No root for \"$tool\": ${e.message}")
-            null
-        }
+        return RootShell.run("$tool $packageName", ROOT_TIMEOUT_SECONDS)
     }
 
     private fun intentForComponent(args: List<String>): Intent? {
