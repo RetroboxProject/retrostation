@@ -55,6 +55,16 @@ namespace AndroidEmulators
 	// The game was started and its emulator has not closed (only known with the usage access). A game that is
 	// open cannot be deleted.
 	bool isRunning(FileData* game);
+
+	// A game is open (the same, whichever it is), and which: the name of its system and its path
+	bool isOpen();
+	bool current(std::string& systemName, std::string& path);
+
+	// Brings the emulator of the open game to the front
+	void resume();
+
+	// Asks the system to end the emulator of the open game (what was played is added first). False when no game is open.
+	bool close();
 }
 
 #endif // __ANDROID__

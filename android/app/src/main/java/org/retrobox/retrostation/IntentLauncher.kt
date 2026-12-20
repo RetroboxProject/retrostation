@@ -1,5 +1,6 @@
 package org.retrobox.retrostation
 
+import android.app.ActivityManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ComponentName
@@ -13,6 +14,8 @@ import android.util.Log
  *
  *   android-launch <component>   starts an app by its component, "package/Activity" (see AppCatalog)
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
+ *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
+ *   android-kill <package>       asks the system to end the app that is behind (the open game is closed)
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
  * so a command can be copied from there as it is. Nothing is executed through a shell: the
@@ -59,6 +62,13 @@ class IntentLauncher(private val context: Context) {
         }
 
         val args = words.drop(1)
+        if (words[0] == COMMAND_RESUME) {
+            return resume(args.firstOrNull())
+        }
+        if (words[0] == COMMAND_KILL) {
+            return kill(args.firstOrNull())
+        }
+
         val romUris = ArrayList<Uri>()
         val intent: Intent? = when (words[0]) {
             COMMAND_LAUNCH -> intentForComponent(args)
@@ -69,6 +79,51 @@ class IntentLauncher(private val context: Context) {
             }
         }
         return if (intent == null) FAILED else start(intent, romUris)
+    }
+
+    /** Brings the task of an app that is running to the front, as the icon of the app would. */
+    private fun resume(packageName: String?): Int {
+        if (packageName.isNullOrEmpty()) {
+            return FAILED
+        }
+
+        val intent = context.packageManager.getLaunchIntentForPackage(packageName)
+        if (intent == null) {
+            Log.e(TAG, "$COMMAND_RESUME: $packageName has no launcher activity")
+            return NOT_FOUND
+        }
+
+        return try {
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            Log.i(TAG, "Brought $packageName back to the front")
+            OK
+        } catch (e: ActivityNotFoundException) {
+            Log.e(TAG, "Nothing handles $intent", e)
+            NOT_FOUND
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Not allowed to start $intent", e)
+            DENIED
+        }
+    }
+
+    /**
+     * Ends the processes of an app that is behind (the permission KILL_BACKGROUND_PROCESSES is a normal one). The
+     * system does it when it likes: an app that is in front is not touched.
+     */
+    private fun kill(packageName: String?): Int {
+        if (packageName.isNullOrEmpty()) {
+            return FAILED
+        }
+
+        return try {
+            val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            manager.killBackgroundProcesses(packageName)
+            Log.i(TAG, "Asked the system to end $packageName")
+            OK
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Not allowed to end $packageName", e)
+            DENIED
+        }
     }
 
     private fun intentForComponent(args: List<String>): Intent? {
@@ -120,6 +175,8 @@ class IntentLauncher(private val context: Context) {
     companion object {
         const val COMMAND_LAUNCH = "android-launch"
         const val COMMAND_AM = "android-am"
+        const val COMMAND_RESUME = "android-resume"
+        const val COMMAND_KILL = "android-kill"
         private const val ALTERNATIVE = ";;"
 
         const val OK = 0

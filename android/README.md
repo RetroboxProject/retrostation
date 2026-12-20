@@ -214,6 +214,11 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   - Without it, the time this app spent behind another one counts (SDL's background and foreground events),
     and the game is over when the frontend is back.
   - A session of less than 10 seconds is not counted: it is a launch that did not work.
+  - The open game is the one of the **Now playing** tile and screen (`GameSession` asks `AndroidEmulators`), so
+    that only exists with the usage access. Opening that game again brings its emulator back to the front
+    (`android-resume <package>`, the launcher intent of the package), and closing it from the frontend asks the system
+    to end the emulator (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind
+    this app when it is asked, so the system may do it). Launching another game closes the open one first.
 - **Home button:** with this app as the home app, the home button of Android comes back to it from any
   emulator (`StationActivity.onNewIntent`). Menu > GAME SETTINGS > HOME APP asks to make it so (the dialog of the
   system, or the settings of the home app when there is none).

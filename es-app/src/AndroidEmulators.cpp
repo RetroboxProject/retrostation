@@ -469,6 +469,51 @@ namespace AndroidEmulators
 			refresh();
 	}
 
+	bool isOpen()
+	{
+		return sSession.active;
+	}
+
+	bool current(std::string& systemName, std::string& path)
+	{
+		if (!sSession.active)
+			return false;
+
+		systemName = sSession.systemName;
+		path = sSession.path;
+		return true;
+	}
+
+	void resume()
+	{
+		if (!sSession.active || sSession.package.empty())
+			return;
+
+		LOG(LogInfo) << "AndroidEmulators: bringing " << sSession.package << " back to the front";
+		AndroidBridge::run("android-resume " + sSession.package);
+	}
+
+	bool close()
+	{
+		if (!sSession.active)
+			return false;
+
+		const std::string package = sSession.package;
+
+		// What was played until now counts
+		if (sSession.usage)
+			refresh();
+
+		if (!package.empty())
+		{
+			LOG(LogInfo) << "AndroidEmulators: closing " << package << ", the game is over: " << sSession.path;
+			AndroidBridge::run("android-kill " + package);
+		}
+
+		sSession = Session();
+		return true;
+	}
+
 	bool isRunning(FileData* game)
 	{
 		if (!sSession.active || game == nullptr)
