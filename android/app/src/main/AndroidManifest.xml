@@ -45,25 +45,9 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
-        <!-- The icon (and Run in Android Studio) start this one: it only starts StationActivity as the home app.
-             Android keeps the home activity and an activity that was started as any other apart (two tasks), so
-             a StationActivity that was started from an icon, and another one when the home button came, would be
-             two copies of the frontend in one process (SDL can only host one). -->
-        <activity
-            android:name=".EntryActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.NoDisplay"
-            android:excludeFromRecents="true"
-            android:noHistory="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
         <!-- HOME + DEFAULT is what makes Android offer this activity as a home app
-             (Settings > Apps > Default apps > Home app). It is always started with the HOME category (by the
-             system, or by EntryActivity), never from an icon. -->
+             (Settings > Apps > Default apps > Home app). LAUNCHER keeps it startable
+             while another launcher is still the default. -->
         <activity
             android:name=".StationActivity"
             android:exported="true"
@@ -77,6 +61,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
     </application>
