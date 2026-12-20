@@ -2451,8 +2451,16 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 static unsigned int widgetColor(HomeLayout::Kind kind);
 
 // The background of a tile that is not a shortcut: the one it was given from the palette, or its own
+static bool tileIsClear(const HomeLayout::Tile& tile)
+{
+	return tile.kind != HomeLayout::Kind::Shortcut && tile.color == "transparent";
+}
+
 static unsigned int tileColor(const HomeLayout::Tile& tile)
 {
+	if (tileIsClear(tile))
+		return 0;
+
 	if (tile.kind != HomeLayout::Kind::Shortcut && !tile.color.empty())
 		if (const ImagoColor* chosen = imagoColor(tile.color))
 			return chosen->dark;
@@ -2469,6 +2477,7 @@ static unsigned int widgetColor(HomeLayout::Kind kind)
 	case HomeLayout::Kind::AnalogClock: return 0x4B36A8FF;
 	case HomeLayout::Kind::Date: return 0xB0346FFF;
 	case HomeLayout::Kind::Continue: return 0x0A8F82FF;
+	case HomeLayout::Kind::AndroidWidget: return 0x2A2F3AFF;
 	default: return 0;
 	}
 }
@@ -2491,8 +2500,8 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	bool marked = selected && !mDockFocus;
 	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
 	const unsigned int widget = tileColor(tile);
-	// (a widget of Android that has no color is clear: only its volume is seen, over the wallpaper)
-	if (!(tile.kind == HomeLayout::Kind::AndroidWidget && widget == 0))
+	// (a clear widget has no fill: only its volume is seen, over the wallpaper)
+	if (!tileIsClear(tile))
 		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
@@ -3008,7 +3017,11 @@ void HomeView::updateHandleDrag(int x, int y)
 // ---------------------------------------------------------------------------------------------
 // the colors of a widget
 
-static const int PALETTE_EXTRA = 1; // (the first color is the own one of the widget)
+// The strip of a widget has its own color, then none (clear: only the volume over the wallpaper) and then the palette; the one of
+// the wallpaper has the color of the menu and then the palette (and the check)
+static const int WALLPAPER_EXTRA = 1;
+static const int TILE_EXTRA = 2;
+static const char* const CLEAR_COLOR = "transparent";
 
 // Only a widget has a color to choose (not the shortcut of a game or an app), while the tiles are edited
 bool HomeView::paletteAvailable() const
@@ -3027,7 +3040,7 @@ int HomeView::swatchTotal() const
 {
 	int count = 0;
 	imagoColors(count);
-	return count + PALETTE_EXTRA + (mColorMode ? 1 : 0);
+	return count + (mColorMode ? WALLPAPER_EXTRA + 1 : TILE_EXTRA);
 }
 
 Renderer::Rect HomeView::swatchRect(int index) const
@@ -3064,11 +3077,14 @@ int HomeView::tileColorIndex() const
 	if (!paletteAvailable() || mTiles[mTileSelected].color.empty())
 		return 0;
 
+	if (mTiles[mTileSelected].color == CLEAR_COLOR)
+		return 1;
+
 	int count = 0;
 	const ImagoColor* colors = imagoColors(count);
 	for (int i = 0; i < count; i++)
 		if (mTiles[mTileSelected].color == colors[i].id)
-			return i + PALETTE_EXTRA;
+			return i + TILE_EXTRA;
 
 	return 0;
 }
@@ -3081,7 +3097,7 @@ static int wallpaperColorIndex()
 	const std::string id = Settings::getInstance()->getString("WallpaperColor");
 	for (int i = 0; i < count; i++)
 		if (id == colors[i].id)
-			return i + PALETTE_EXTRA;
+			return i + WALLPAPER_EXTRA;
 
 	return 0;
 }
@@ -3102,26 +3118,26 @@ void HomeView::setTileColor(int index)
 	if (mColorMode)
 	{
 		// the check is the last one
-		if (index == count + PALETTE_EXTRA)
+		if (index == count + WALLPAPER_EXTRA)
 		{
 			endColorMode(true);
 			return;
 		}
 
-		if (index < 0 || index > count + PALETTE_EXTRA)
+		if (index < 0 || index > count + WALLPAPER_EXTRA)
 			return;
 
-		const std::string id = index < PALETTE_EXTRA ? "menu" : colors[index - PALETTE_EXTRA].id;
+		const std::string id = index < WALLPAPER_EXTRA ? "menu" : colors[index - WALLPAPER_EXTRA].id;
 		Settings::getInstance()->setString("WallpaperColor", id);
 		mWallpaper->setColorId(id);
 		Sound::navigation(Sound::Nav::Scroll);
 		return;
 	}
 
-	if (index < 0 || index >= count + PALETTE_EXTRA)
+	if (index < 0 || index >= count + TILE_EXTRA)
 		return;
 
-	mTiles[mTileSelected].color = index < PALETTE_EXTRA ? "" : colors[index - PALETTE_EXTRA].id;
+	mTiles[mTileSelected].color = index == 0 ? "" : index == 1 ? CLEAR_COLOR : colors[index - TILE_EXTRA].id;
 	mSelectFlash = 1.0f;
 	saveTiles();
 	Sound::navigation(Sound::Nav::Scroll);
@@ -3132,7 +3148,7 @@ void HomeView::cycleTileColor(int step)
 {
 	int count = 0;
 	imagoColors(count);
-	count += PALETTE_EXTRA;
+	count += mColorMode ? WALLPAPER_EXTRA : TILE_EXTRA;
 	setTileColor((currentColorIndex() + step + count) % count);
 }
 
@@ -3162,13 +3178,15 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		const float grow = on ? r.w * 0.06f : 0.0f;
 		const float x = r.x - grow, y = r.y - grow, w = r.w + 2 * grow, h = r.h + 2 * grow;
 		const float radius = w * 0.34f; // (a squircle: very round corners)
-		const bool check = i == count + PALETTE_EXTRA;
-		unsigned int color = i < PALETTE_EXTRA ? (mColorMode ? (menuPanelColor() | 0xFF) : (widgetColor(kind) != 0 ? widgetColor(kind) : 0xFFFFFF38)) : check ? menuSelectionColor() : colors[i - PALETTE_EXTRA].dark;
+		const int extra = mColorMode ? WALLPAPER_EXTRA : TILE_EXTRA;
+		const bool check = mColorMode && i == count + WALLPAPER_EXTRA;
+		const bool clear = !mColorMode && i == 1; // (none: a glass that shows the wallpaper)
+		unsigned int color = i < extra ? (mColorMode ? (menuPanelColor() | 0xFF) : clear ? 0xFFFFFF38 : (widgetColor(kind) != 0 ? widgetColor(kind) : 0x2A2F3AFF)) : check ? menuSelectionColor() : colors[i - extra].dark;
 
 		// (the background goes from the light stop of its color to the dark one: the squircle shows the middle)
-		if (mColorMode && !check && i >= PALETTE_EXTRA)
+		if (mColorMode && !check && i >= extra)
 		{
-			const ImagoColor& c = colors[i - PALETTE_EXTRA];
+			const ImagoColor& c = colors[i - extra];
 			unsigned int mixed = 0;
 			for (int shift = 24; shift >= 8; shift -= 8)
 				mixed |= ((((c.light >> shift) & 0xFF) + ((c.dark >> shift) & 0xFF)) / 2) << shift;
@@ -3208,7 +3226,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		}
 
 		// the own color is marked with a dot: it is what the widget has when it is not given one
-		if (i < PALETTE_EXTRA)
+		if (i == 0)
 			drawPanel(x + w * 0.4f, y + h * 0.4f, w * 0.2f, h * 0.2f, 0xFFFFFFC0, w * 0.1f);
 	}
 	(void) theme;
