@@ -205,8 +205,11 @@ jobs:
       ABI: ${{ matrix.abi }}
       APK_NAME: retrostation_${{ needs.resolve.outputs.version }}_android_${{ matrix.name }}.apk
     steps:
+      # external/pugixml is a submodule: the Linux builds use the one of the system, the APK builds this one
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          submodules: true
 
       # android/gradle/gradle-daemon-jvm.properties asks for a JetBrains JDK 21
       - name: Set up Java
