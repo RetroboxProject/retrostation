@@ -2241,6 +2241,15 @@ bool ApiSystem::executeScript(const std::string command)
 	return false;
 }
 
+bool ApiSystem::hasLauncherSettings()
+{
+#ifdef __ANDROID__
+	return false;
+#else
+	return true;
+#endif
+}
+
 bool ApiSystem::isScriptingSupported(ScriptId script)
 {
 	std::vector<std::string> executables;

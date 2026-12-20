@@ -827,10 +827,12 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	s->addWithLabel(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), firstJoystickOnly);
 	s->addSaveFunc([this, firstJoystickOnly] { Settings::getInstance()->setBool("FirstJoystickOnly", firstJoystickOnly->getState()); });
 
+#ifndef __ANDROID__
   // Keep default behavior, but make it configurable
   s->addSwitch(_("RIGHT ANALOG STICK CHANGES VOLUME"),
              _("Move the right stick up/down to raise or lower the audio volume."),
              "RightStickVolume", true, nullptr);
+#endif
 
 //#if !defined(WIN32)
 	{
@@ -866,12 +868,6 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	hidJoysticks->setState(Settings::getInstance()->getBool("HidJoysticks"));
 	s->addWithLabel(_("ENABLE HID JOYSTICK DRIVERS"), hidJoysticks);
 	s->addSaveFunc([this, hidJoysticks] { Settings::getInstance()->setBool("HidJoysticks", hidJoysticks->getState()); });
-
-	// Network Indicator
-	auto networkIndicator = std::make_shared<SwitchComponent>(mWindow);
-	networkIndicator->setState(Settings::getInstance()->getBool("ShowNetworkIndicator"));
-	s->addWithLabel(_("SHOW NETWORK INDICATOR"), networkIndicator);
-	s->addSaveFunc([networkIndicator] { Settings::getInstance()->setBool("ShowNetworkIndicator", networkIndicator->getState()); });
 #endif
 }
 

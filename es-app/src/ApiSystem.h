@@ -188,6 +188,11 @@ public:
 
 	virtual bool isScriptingSupported(ScriptId script);
 
+	// The settings of the emulators that es_features.cfg describes (per game, per system, the players of each controller) are
+	// written to the files of the emulators by the launcher of Batocera/Retrobox. On Android there is no such launcher: they would
+	// change nothing, so they are not offered.
+	static bool hasLauncherSettings();
+
     static ApiSystem* getInstance();
 	virtual void deinit() { };
 

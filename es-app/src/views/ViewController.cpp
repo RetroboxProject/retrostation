@@ -1624,6 +1624,7 @@ bool ViewController::input(InputConfig* config, Input input)
 		return true;
 	}
 
+#ifndef __ANDROID__ // (on Android the volume is the one of the system, with its buttons)
 	if (Settings::getInstance()->getBool("RightStickVolume"))
 	{
 		if (config->isMappedTo("joystick2up", input) && input.value != 0)
@@ -1638,6 +1639,7 @@ bool ViewController::input(InputConfig* config, Input input)
 			return true;
 		}
 	}
+#endif
 
 //	if(UIModeController::getInstance()->listen(config, input))	// check if UI mode has changed due to passphrase completion
 //		return true;
