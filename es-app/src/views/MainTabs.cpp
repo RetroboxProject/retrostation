@@ -63,10 +63,17 @@ unsigned int faintText(unsigned int alpha)
 	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
 }
 
+// Light or dark: the page is the color of the menu panel (the one that menuPanelColor settles, since the plain white of a theme
+// without colors of its own counts as dark) and it is light when it is lighter than the text drawn on it. Going by the text
+// alone was wrong for a theme with a dark panel and grey text: the wallpaper was dark and the fades at its edges were light.
 bool lightScheme()
 {
-	const unsigned int text = ThemeData::getMenuTheme()->Text.color;
-	return (0.299f * (text >> 24 & 0xFF) + 0.587f * (text >> 16 & 0xFF) + 0.114f * (text >> 8 & 0xFF)) / 255.0f < 0.5f;
+	const auto luminance = [](unsigned int color)
+	{
+		return (0.299f * (color >> 24 & 0xFF) + 0.587f * (color >> 16 & 0xFF) + 0.114f * (color >> 8 & 0xFF)) / 255.0f;
+	};
+
+	return luminance(menuPanelColor()) > luminance(ThemeData::getMenuTheme()->Text.color);
 }
 
 // a part of the height, but never sharper than what a panel of that height can have
