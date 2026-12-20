@@ -204,7 +204,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   `ps4`, `psvita`, `windows`) says that there is no way to start it. When the default of a system is one of
   them (`nes`, `snes`, `n64`...), it is the first one that remains, or the one of a `<prefer>` of the catalog.
 - **Time played, and running games:** the emulator runs as another app, so there is no process to follow.
-  - With the **usage access** (menu > GAME SETTINGS > USAGE ACCESS opens the settings of the system where the user
+  - With the **usage access** (menu > SYSTEM SETTINGS > ANDROID > USAGE ACCESS opens the settings of the system where the user
     gives it; `UsageAccess.kt`), the system tells when the activities of the emulator (its package, taken from the
     intent that started it) were in front. That time, and only that, is added to the time played of the game each
     time the frontend comes back and while it is in front (every 5 seconds). The game stays *running* (it cannot
@@ -220,7 +220,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
       played is on the **Continue** tile, and the next game is just started. An emulator that keeps its game when it
       is started again would keep it (RetroArch is told to quit when it loses the focus, `-e QUITFOCUS true`, so it
       does not). Pressing a game shows its info first (the setting `GameInfoOnPress` is on by default on Android).
-    - *With root*, switched on in the settings (GAME SETTINGS > **ROOT MODE**, `AndroidRootMode`, off by default;
+    - *With root*, switched on in the settings (SYSTEM SETTINGS > ANDROID > **ROOT MODE**, `AndroidRootMode`, off by default;
       the first time it is used the app asks root with `su -c id`, so the root manager asks the user, and a refusal
       leaves the mode off) the emulator is followed as on the desktop:
       `AndroidEmulators::isOpen` is true while it has a process, so the game is marked in the lists, the Now playing
@@ -240,7 +240,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   while the first lives) the process is restarted at once and the system starts the home app again: it shows in the
   log as `A second StationActivity ...`. The games are other apps and stay open.
 - **Home button:** with this app as the home app, the home button of Android comes back to it from any
-  emulator (`StationActivity.onNewIntent`). Menu > GAME SETTINGS > HOME APP asks to make it so (the dialog of the
+  emulator (`StationActivity.onNewIntent`). Menu > SYSTEM SETTINGS > ANDROID > HOME APP asks to make it so (the dialog of the
   system, or the settings of the home app when there is none).
 - **Changing the catalog:** the generated `es_systems.cfg` is written again when the catalog version changes.
 
