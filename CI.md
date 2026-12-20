@@ -42,18 +42,37 @@ ones go in):
 
 ```
 keytool -genkeypair -keystore retrostation.jks -storetype PKCS12 -alias retrostation \
-        -keyalg RSA -keysize 4096 -validity 36500
+        -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=RetroStation, O=RetroStation"
 base64 -w0 retrostation.jks      # the value of the first secret
 ```
 
-Repository secrets (Settings > Secrets and variables > Actions):
+`keytool` asks for the password (twice, no echo) when `-storepass` is not given. Or, without
+typing it in a prompt: `RS_KEY_PASSWORD='...' scripts/android-signing-key.sh [retrostation.jks]`
+makes the keystore (never over an existing one), checks the four values against it and prints them
+ready to paste into the repository secrets.
 
-| Secret | Value |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | the keystore, in base64 (the command above) |
-| `ANDROID_KEYSTORE_PASSWORD` | its password |
-| `ANDROID_KEY_ALIAS` | the alias (`retrostation` above) |
-| `ANDROID_KEY_PASSWORD` | the password of the key (the one of the keystore for a PKCS12) |
+Repository secrets (Settings > Secrets and variables > Actions > **New repository secret**, one
+per row, name exactly as written here: no `ANDROID_` prefix missing, no spaces):
+
+| Secret | Value | Length |
+| --- | --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | the output of `base64 -w0 retrostation.jks`: one long line of `A-Z a-z 0-9 + /` ending in `=` | ~3.5 KB for a 4096-bit key |
+| `ANDROID_KEYSTORE_PASSWORD` | its password | what was typed |
+| `ANDROID_KEY_ALIAS` | the alias (`retrostation` above) | `retrostation` |
+| `ANDROID_KEY_PASSWORD` | the password of the key (for a PKCS12, the same one as the keystore) | the same |
+
+Things that make the four secrets silently useless (the `Signing key` step of the workflow checks
+them and stops the run with a message instead):
+
+* pasting the *file* or `base64 retrostation.jks` with line breaks in it: use `base64 -w0`;
+  whitespace around the value (a trailing newline from the copy) is stripped by the workflow;
+* the secret name spelled differently (`ANDROID_KEYSTORE`, `ANDROID_ALIAS`...: GitHub does not
+  complain about a secret nobody reads);
+* the secrets added to an *environment* instead of the repository, or to a fork: they are read
+  from the repository of the run;
+* an alias or a password with characters the shell would take as its own (the workflow passes
+  them quoted, but the keystore is read with `keytool` first: a mismatch stops the build there);
+* for a JKS keystore, a key password different from the store password: PKCS12 has a single one.
 
 Without the secrets the build still works: each APK is signed with a key made for that build
 (the run shows a warning), so it installs, but not over the APK of another build.
@@ -67,15 +86,34 @@ gradle -p android :app:assembleRelease -Prs.abis=arm64-v8a -Prs.versionName=0.0.
 `rs.abis` (default `arm64-v8a,x86_64`), `rs.versionName` and `rs.versionCode` are the only
 things the CI changes. For the release build to be signed, set `RS_KEYSTORE` (the file),
 `RS_KEYSTORE_PASSWORD`, `RS_KEY_ALIAS` and `RS_KEY_PASSWORD`; without them the APK is not signed.
-The ScreenScraper login is not used by the APK (the app has no network access yet).
+To check what a signed APK carries (`apksigner verify --print-certs`), and that the keystore in
+`ANDROID_KEYSTORE_BASE64` is the right one, compare the `SHA-256` of its certificate.
+
+`SCREENSCRAPER_DEV_LOGIN` (`devid=<ID>&devpassword=<PASSWORD>`) and `SCREENSCRAPER_SOFTNAME`
+in the environment of the `gradle` command do the same for the APK as they do for the packages:
+the scraper is compiled into `libmain.so`. Without a login the APK is built without the
+ScreenScraper scraper (the build log says `ScreenScraper support: OFF`).
+
+```
+SCREENSCRAPER_DEV_LOGIN='devid=..&devpassword=..' \
+  gradle -p android :app:assembleRelease -Prs.abis=arm64-v8a -Prs.versionName=0.0.1 -Prs.versionCode=1
+unzip -p android/app/build/outputs/apk/release/app-release.apk lib/arm64-v8a/libmain.so \
+  | grep -c jeuInfos.php        # 1 when the scraper is in the APK
+```
 
 ## ScreenScraper
 
 Add the repository secret `SCREENSCRAPER_DEV_LOGIN` with the value
-`devid=<ID>&devpassword=<PASSWORD>`. Every build then compiles the scraper in
-(`scripts/build.sh`; `SCREENSCRAPER_SOFTNAME` defaults to `Retrobox-Emulationstation`).
-Without the secret the builds work, but EmulationStation has no ScreenScraper scraper.
-The login ends up in plain text in the binary.
+`devid=<ID>&devpassword=<PASSWORD>`. Every build, the packages (`scripts/build.sh`) and the APKs
+(`android/app/build.gradle.kts`, which hands it to the CMake project as `-DSCREENSCRAPER_DEV_LOGIN`)
+then compiles the scraper in (`SCREENSCRAPER_SOFTNAME` defaults to `Retrobox-Emulationstation`).
+Without the secret the builds work, but EmulationStation has no ScreenScraper scraper: the
+smoke test of the packages and the check of the APKs require it only when the secret exists.
+The login ends up in plain text in the binary (and in `libmain.so` of the APK).
+
+The login is the *developer* one of ScreenScraper (the `devid`/`devpassword` of a registered
+application); the user name and password of a ScreenScraper account are separate, they are typed
+in the frontend (`SCRAPER` > `ACCOUNTS`) and are not secrets of the repository.
 
 ## Local build
 

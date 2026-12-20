@@ -47,6 +47,18 @@ val rsAbis = providers.gradleProperty("rs.abis").map { value -> value.split(",")
 val rsVersionName = providers.gradleProperty("rs.versionName").orElse("0.1.0").get()
 val rsVersionCode = providers.gradleProperty("rs.versionCode").map { it.toInt() }.orElse(1).get()
 
+// The ScreenScraper developer login, from the environment as in the CI (the secret
+// SCREENSCRAPER_DEV_LOGIN, "devid=<ID>&devpassword=<PASSWORD>"; see CI.md). It is handed to the
+// CMake project, which compiles it into the scraper (es-app/src/scrapers/ScreenScraper.cpp);
+// without it the APK has no ScreenScraper scraper. SCREENSCRAPER_SOFTNAME is optional.
+val rsScreenScraperLogin: String? = providers.environmentVariable("SCREENSCRAPER_DEV_LOGIN").orNull
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+val rsScreenScraperSoftname: String = providers.environmentVariable("SCREENSCRAPER_SOFTNAME").orNull
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+    ?: "Retrobox-Emulationstation"
+
 // The signature of the release builds, from the environment (the CI puts it there; see CI.md). Without it
 // the release APK is not signed, and Android does not install an APK that is not.
 val rsKeystore: String? = providers.environmentVariable("RS_KEYSTORE").orNull
@@ -78,6 +90,22 @@ android {
                     "-DANDROID_STL=c++_static",
                     "-DSDL2_SOURCE_DIR=${sdlDir.absolutePath}",
                 )
+                if (rsScreenScraperLogin != null) {
+                    // The space (and any other whitespace) would be a second argument once CMake splits
+                    // the -D list of the NDK build: the login has none by definition, so it is dropped.
+                    val login = rsScreenScraperLogin.filterNot { it.isWhitespace() }
+                    // The same shape scripts/build.sh asks for; never the value in the message.
+                    require(Regex("^devid=[^&\\s;]+&devpassword=[^&\\s;]+$").matches(login)) {
+                        "SCREENSCRAPER_DEV_LOGIN must look like devid=<ID>&devpassword=<PASSWORD> (nothing else, no spaces)"
+                    }
+                    arguments += listOf(
+                        "-DSCREENSCRAPER_DEV_LOGIN=${login}",
+                        "-DSCREENSCRAPER_SOFTNAME=${rsScreenScraperSoftname.filterNot { it.isWhitespace() }}",
+                    )
+                    logger.lifecycle("ScreenScraper support: ON (softname ${rsScreenScraperSoftname})")
+                } else {
+                    logger.lifecycle("ScreenScraper support: OFF (SCREENSCRAPER_DEV_LOGIN is not set, so the APK has no scraper)")
+                }
                 cppFlags += "-std=c++17"
             }
         }

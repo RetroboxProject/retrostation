@@ -38,12 +38,27 @@ provides GLES 3 and EGL. What Android cannot use is switched off, each with a st
 | --- | --- |
 | `NO_FREEIMAGE` | `stb_image` and `stb_image_write` decode and write the images (PNG, JPEG, BMP, GIF; no WebP or APNG) |
 | `NO_VLC` | `VideoVlcComponentStub.cpp`: a video element shows its snapshot only |
-| `NO_CURL` | `HttpReqStub.cpp`: every request fails at once (a `HttpURLConnection` backend comes later) |
+| `NO_CURL` | `HttpURLConnection` through the bridge (`HttpReqAndroid.cpp`, `HttpClient.kt`): the network works on Android without libcurl |
 | `NO_OPENSSL` | `MobileConfigServerStub.cpp`: the phone configuration page is unavailable |
 | (ALSA) | `VolumeControlAndroid.cpp`: the system owns the volume |
 
 The same options work on a desktop build (`-DNO_FREEIMAGE=ON` and so on), which is how most of this
 was checked before reaching the NDK.
+
+## ScreenScraper in the APK
+
+The scraper is compiled into `libmain.so` like the rest of EmulationStation, but it only exists when
+the developer login is known at build time (the same as the Linux builds, see `CI.md`):
+
+```
+SCREENSCRAPER_DEV_LOGIN='devid=<ID>&devpassword=<PASSWORD>' \
+  gradle -p android :app:assembleRelease -Prs.abis=arm64-v8a
+```
+
+`android/app/build.gradle.kts` reads `SCREENSCRAPER_DEV_LOGIN` (and `SCREENSCRAPER_SOFTNAME`) from
+the environment and passes them to CMake as `-DSCREENSCRAPER_DEV_LOGIN` / `-DSCREENSCRAPER_SOFTNAME`;
+the Gradle output says `ScreenScraper support: ON` or `OFF`. Without the login the APK builds and
+runs, but has no ScreenScraper scraper. In CI the login is the repository secret of the same name.
 
 ## Resources and fonts
 
