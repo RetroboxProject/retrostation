@@ -31,6 +31,10 @@
 #include <SDL_events.h>
 #include <SDL_hints.h>
 #include <SDL_main.h>
+#ifdef __ANDROID__
+#include <SDL_syswm.h>
+#include <dlfcn.h>
+#endif
 #include <SDL_timer.h>
 #include <iostream>
 #include <time.h>
@@ -586,6 +590,60 @@ static long availableMemoryMb()
 static int sRebindsLeft = 0;
 static Uint32 sNextRebind = 0;
 
+// What EGL says about the surface the window draws on: its size against the one of the window, and the last error.
+// A frame that is drawn but never shows up points to a surface that is no longer the one on screen.
+static void logEglSurface(const char* when)
+{
+#ifdef SDL_VIDEO_DRIVER_ANDROID
+	SDL_Window* sdlWindow = Renderer::getSDLWindow();
+	if (sdlWindow == nullptr)
+		return;
+
+	SDL_SysWMinfo wm;
+	SDL_VERSION(&wm.version);
+	if (!SDL_GetWindowWMInfo(sdlWindow, &wm))
+		return;
+
+	typedef void* (*GetCurrentFn)(int);
+	typedef unsigned int (*QueryFn)(void*, void*, int, int*);
+	typedef int (*GetErrorFn)();
+	typedef void* (*GetDisplayFn)();
+	GetCurrentFn getCurrentSurface = (GetCurrentFn) dlsym(RTLD_DEFAULT, "eglGetCurrentSurface");
+	GetDisplayFn getCurrentDisplay = (GetDisplayFn) dlsym(RTLD_DEFAULT, "eglGetCurrentDisplay");
+	QueryFn querySurface = (QueryFn) dlsym(RTLD_DEFAULT, "eglQuerySurface");
+	GetErrorFn getError = (GetErrorFn) dlsym(RTLD_DEFAULT, "eglGetError");
+	if (!getCurrentSurface || !getCurrentDisplay || !querySurface || !getError)
+	{
+		LOG(LogWarning) << "EGL surface (" << when << "): the EGL functions were not found";
+		return;
+	}
+
+	void* display = getCurrentDisplay();
+	void* drawn = getCurrentSurface(0x3059); // EGL_DRAW
+	void* owned = (void*) wm.info.android.surface;
+	int w = -1, h = -1, ownedW = -1, ownedH = -1;
+	if (drawn != nullptr)
+	{
+		querySurface(display, drawn, 0x3057, &w); // EGL_WIDTH
+		querySurface(display, drawn, 0x3056, &h); // EGL_HEIGHT
+	}
+	if (owned != nullptr)
+	{
+		querySurface(display, owned, 0x3057, &ownedW);
+		querySurface(display, owned, 0x3056, &ownedH);
+	}
+
+	int winW = 0, winH = 0;
+	SDL_GL_GetDrawableSize(sdlWindow, &winW, &winH);
+
+	LOG(LogInfo) << "EGL surface (" << when << "): drawing on " << drawn << " (" << w << "x" << h << "), window owns "
+		<< owned << " (" << ownedW << "x" << ownedH << "), native window " << (void*) wm.info.android.window
+		<< ", drawable " << winW << "x" << winH << ", EGL error 0x" << std::hex << getError() << std::dec;
+#else
+	(void) when;
+#endif
+}
+
 static void bindGlContextAgain(const char* when)
 {
 	SDL_Window* sdlWindow = Renderer::getSDLWindow();
@@ -596,6 +654,8 @@ static void bindGlContextAgain(const char* when)
 		LOG(LogWarning) << "GL context: could not bind it to the window again (" << when << "): " << SDL_GetError();
 	else
 		LOG(LogDebug) << "GL context bound to the window again (" << when << ")";
+
+	logEglSurface(when);
 }
 #endif
 
