@@ -3,7 +3,9 @@ package org.retrobox.retrostation
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
+import android.os.Process
 import android.os.StrictMode
+import android.util.Log
 import android.view.KeyEvent
 import org.libsdl.app.SDLActivity
 import java.io.File
@@ -15,6 +17,10 @@ import java.io.File
  * Everything else (the app list, the launching) is asked for by the native code through Bridge.
  */
 class StationActivity : SDLActivity() {
+
+    private companion object {
+        const val TAG = "RetroStation"
+    }
 
     /** Where the ":/name" resources of EmulationStation were unpacked (see ResourceInstaller). */
     private lateinit var resourcesDir: File
@@ -43,6 +49,37 @@ class StationActivity : SDLActivity() {
         super.onCreate(savedInstanceState)
         Bridge.attachActivity(this)
         Storage.askFullAccessOnce(this)
+    }
+
+    override fun onStop() {
+        Log.i(TAG, "onStop")
+        super.onStop()
+    }
+
+    override fun onRestart() {
+        Log.i(TAG, "onRestart")
+        super.onRestart()
+    }
+
+    override fun onTrimMemory(level: Int) {
+        Log.i(TAG, "onTrimMemory($level)")
+        super.onTrimMemory(level)
+    }
+
+    /**
+     * The activity was destroyed while the process lives (the system does it to an activity behind another app, or
+     * the activity finished): the native code ended with it, and starting it again inside the same process is
+     * what goes wrong (SDL keeps its window, the globals of the frontend are not new). The process is ended so the
+     * next start is a clean one. A change of configuration is the exception: it recreates the activity in the
+     * same process, and is asked for in the manifest not to happen.
+     */
+    override fun onDestroy() {
+        val changing = isChangingConfigurations
+        Log.i(TAG, "onDestroy: finishing=$isFinishing, changing configuration=$changing")
+        super.onDestroy()
+        if (!changing) {
+            Process.killProcess(Process.myPid())
+        }
     }
 
     @Deprecated("The picker of folders answers here (the target SDK keeps this path)")

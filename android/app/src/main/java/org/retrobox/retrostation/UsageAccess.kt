@@ -1,5 +1,6 @@
 package org.retrobox.retrostation
 
+import android.Manifest
 import android.app.Activity
 import android.app.AppOpsManager
 import android.app.usage.UsageEvents
@@ -7,6 +8,7 @@ import android.app.usage.UsageStatsManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Process
 import android.provider.Settings
@@ -26,7 +28,13 @@ object UsageAccess {
     fun hasAccess(context: Context): Boolean {
         val ops = context.getSystemService(AppOpsManager::class.java) ?: return false
         val mode = ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName)
-        return mode == AppOpsManager.MODE_ALLOWED
+
+        // Some systems answer "default" when it was given in the settings: the permission says it then
+        return if (mode == AppOpsManager.MODE_DEFAULT) {
+            context.checkCallingOrSelfPermission(Manifest.permission.PACKAGE_USAGE_STATS) == PackageManager.PERMISSION_GRANTED
+        } else {
+            mode == AppOpsManager.MODE_ALLOWED
+        }
     }
 
     /** Opens the settings where the usage access is given. False when they could not be opened. */

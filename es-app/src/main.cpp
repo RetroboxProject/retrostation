@@ -64,6 +64,7 @@
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
 #include <malloc.h>
+#include <fstream>
 #include "AndroidApps.h"
 #include "AndroidEmulators.h"
 #endif
@@ -557,10 +558,44 @@ void launchStartupGame()
 // ES went behind another app. The music is already paused and the window is not drawn (see WindowFocus), but
 // the textures and the fonts stay in the memory the apps in front may need: they are released, and loaded again
 // when they are asked for (the foreground event takes care of the ones that have to be loaded at once).
+//
+// Releasing and loading everything again takes a while (the way back from a game is slow and shows black), and
+// is only worth it when the apps in front are short of memory: it is done below this much available memory.
+static const long RELEASE_BELOW_AVAILABLE_MB = 1200;
+
+// What the system has free for the apps (MemAvailable), in MB; -1 when it cannot be read
+static long availableMemoryMb()
+{
+	std::ifstream in("/proc/meminfo");
+	std::string key;
+	long kb = 0;
+	std::string unit;
+	while (in >> key >> kb >> unit)
+	{
+		if (key == "MemAvailable:")
+			return kb / 1024;
+	}
+
+	return -1;
+}
+
+static bool sResourcesReleased = false;
+
 static void releaseResourcesInBackground(Window* window)
 {
 	// nothing plays behind another app
 	window->cancelScreenSaver();
+
+	const long available = availableMemoryMb();
+	if (available < 0 || available >= RELEASE_BELOW_AVAILABLE_MB)
+	{
+		LOG(LogInfo) << "Resources kept: ES is in the background with " << available << " MB available";
+		sResourcesReleased = false;
+		return;
+	}
+
+	const Uint32 started = SDL_GetTicks();
+	sResourcesReleased = true;
 
 	TextureResource::clearQueue();
 	ResourceManager::getInstance()->unloadAll();
@@ -571,7 +606,7 @@ static void releaseResourcesInBackground(Window* window)
 	mallopt(M_PURGE, 0);
 #endif
 
-	LOG(LogDebug) << "Resources released: ES is in the background";
+	LOG(LogInfo) << "Resources released in " << (SDL_GetTicks() - started) << " ms: ES is in the background with " << available << " MB available";
 }
 #endif
 
@@ -1065,7 +1100,13 @@ int main(int argc, char* argv[])
 				}
 				if (event.type == SDL_APP_DIDENTERFOREGROUND)
 				{
-					ResourceManager::getInstance()->reloadAll();
+					if (sResourcesReleased)
+					{
+						const Uint32 started = SDL_GetTicks();
+						ResourceManager::getInstance()->reloadAll();
+						sResourcesReleased = false;
+						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
+					}
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;

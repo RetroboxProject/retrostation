@@ -393,7 +393,9 @@ namespace AndroidEmulators
 			sSession.systemName = source->getSystem()->getName();
 			sSession.path = source->getPath();
 			sSession.package = AndroidBridge::lastLaunchedPackage();
-			sSession.usage = !sSession.package.empty() && AndroidBridge::hasUsageAccess();
+			const bool access = AndroidBridge::hasUsageAccess();
+			sSession.usage = !sSession.package.empty() && access;
+			LOG(LogInfo) << "AndroidEmulators: package \"" << sSession.package << "\", usage access " << (access ? "given" : "not given");
 			sSession.launchedMillis = nowMillis();
 			sSession.checkedAt = time(nullptr);
 			sSession.active = true;
