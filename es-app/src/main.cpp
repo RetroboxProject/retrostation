@@ -579,6 +579,7 @@ static long availableMemoryMb()
 	return -1;
 }
 
+static Uint32 sForegroundTraceFrom = 0; // (when ES last came to the front, for the trace of the window)
 static bool sResourcesReleased = false;
 
 static void releaseResourcesInBackground(Window* window)
@@ -1119,6 +1120,7 @@ int main(int argc, char* argv[])
 						sResourcesReleased = false;
 						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
 					}
+					sForegroundTraceFrom = SDL_GetTicks(); // (what the window does in the next seconds is logged)
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;
@@ -1196,6 +1198,25 @@ int main(int argc, char* argv[])
 		// cap deltaTime if it ever goes negative
 		if(deltaTime < 0)
 			deltaTime = 1000;
+
+#ifdef __ANDROID__
+		// Diagnosis of a black screen after the emulator ends: the state of the window after coming back
+		if (sForegroundTraceFrom != 0 && SDL_GetTicks() - sForegroundTraceFrom < 8000)
+		{
+			static Uint32 lastTrace = 0;
+			if (SDL_GetTicks() - lastTrace >= 500)
+			{
+				lastTrace = SDL_GetTicks();
+				SDL_Window* sdlWindow = Renderer::getSDLWindow();
+				const Uint32 flags = sdlWindow != nullptr ? SDL_GetWindowFlags(sdlWindow) : 0;
+				LOG(LogInfo) << "Window after coming back: focus " << WindowFocus::hasFocus() << ", holding black " << window.isHoldingBlack()
+					<< ", fade from black " << window.fadeFromBlackLevel() << ", input locked " << window.isInputBlocked()
+					<< ", SDL flags: shown " << ((flags & SDL_WINDOW_SHOWN) != 0) << " hidden " << ((flags & SDL_WINDOW_HIDDEN) != 0)
+					<< " minimized " << ((flags & SDL_WINDOW_MINIMIZED) != 0) << " input focus " << ((flags & SDL_WINDOW_INPUT_FOCUS) != 0)
+					<< " mouse focus " << ((flags & SDL_WINDOW_MOUSE_FOCUS) != 0);
+			}
+		}
+#endif
 
 		GameSession::pollLauncher();
 		RomsFolder::update(); // (the answer of the picker of folders of Android)

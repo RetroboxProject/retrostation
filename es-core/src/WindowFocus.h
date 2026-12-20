@@ -3,6 +3,7 @@
 #define ES_CORE_WINDOW_FOCUS_H
 
 #include "AudioManager.h"
+#include "Log.h"
 #include "math/Transform4x4f.h"
 #include "renderers/Renderer.h"
 
@@ -72,6 +73,7 @@ namespace WindowFocus
 			return;
 
 		s.focused = focused;
+		LOG(LogInfo) << "Window focus: " << (focused ? "gained" : "lost");
 
 		// the music is paused (not stopped) while the window is away
 		if (AudioManager::isInitialized())

@@ -91,6 +91,8 @@ public:
 	// ES comes back (focus regained, game over, black screensaver left).
 	void fadeFromBlack(float milliseconds = 0); // 0: the usual time
 	bool isFadingFromBlack() const { return mFadeFromBlack > 0.0f; }
+	bool isHoldingBlack() const { return mHoldBlack; }
+	float fadeFromBlackLevel() const { return mFadeFromBlack; }
 
 	// Fades the screen to black, at the pace it fades back in, and keeps it black: the wait of
 	// a game that is starting. It is shown again (from black) when the window gets the focus
