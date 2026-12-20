@@ -489,6 +489,8 @@ private:
 	// Mouse
 	int		  mPressedCursor;
 	Vector2i  mPressedPoint;
+	Vector2i  mPressOrigin;      // where the press began
+	bool      mSlopPassed = false; // it has travelled enough to be a drag and not a tap
 	bool	  mIsDragging;
 	int		  mTimeHoldingButton;
 
@@ -2666,6 +2668,8 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 			}
 
 			mIsDragging = false;
+			mSlopPassed = false;
+			mPressOrigin = Vector2i(x, y);
 			mPressedPoint = Vector2i(x, y);
 			mDragAxis = 0;
 			mDragBand = hasBands() ? getBandAtScreenY(y) : -1;
@@ -2731,7 +2735,7 @@ void ImageGridComponent<T>::onMouseMove(int x, int y)
 
 			if (mDragAxis == 0)
 			{
-				if (std::abs(dx) < 8 && std::abs(dy) < 8)
+				if (std::abs(dx) < Renderer::getTouchSlop() && std::abs(dy) < Renderer::getTouchSlop())
 					return; // not a drag yet: the click is still possible
 
 				mDragAxis = std::abs(dx) > std::abs(dy) ? 1 : 2;
@@ -2749,6 +2753,16 @@ void ImageGridComponent<T>::onMouseMove(int x, int y)
 				mPressedPoint = Vector2i(x, y);
 				return;
 			}
+		}
+
+		// a finger shakes: a press is a tap until it has travelled more than the touch slop
+		if (!mSlopPassed)
+		{
+			if (std::hypot((float)(x - mPressOrigin.x()), (float)(y - mPressOrigin.y())) <= Renderer::getTouchSlop())
+				return;
+
+			mSlopPassed = true;
+			mPressedPoint = Vector2i(x, y);
 		}
 
 		mIsDragging = true;

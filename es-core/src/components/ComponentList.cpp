@@ -467,6 +467,11 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 float ComponentList::getRowHeight(const ComponentListRow& row) const
 {
+	return getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale();
+}
+
+float ComponentList::getNaturalRowHeight(const ComponentListRow& row) const
+{
 	int sz = row.elements.size();
 	if (sz == 0)
 		return 0;
@@ -655,6 +660,8 @@ bool ComponentList::onMouseClick(int button, bool pressed, int x, int y)
 			}
 
 			mIsDragging = false;
+			mSlopPassed = false;
+			mPressOrigin = Vector2i(x, y);
 			mPressedPoint = Vector2i(x, y);
 			mWindow->setMouseCapture(this);
 		}
@@ -683,6 +690,16 @@ void ComponentList::onMouseMove(int x, int y)
 {
 	if (mPressedPoint.x() != -1 && mPressedPoint.y() != -1 && mWindow->hasMouseCapture(this))
 	{
+		// a finger shakes: a press is a tap until it has travelled more than the touch slop (then the scroll goes on from there)
+		if (!mSlopPassed)
+		{
+			if (std::hypot((float)(x - mPressOrigin.x()), (float)(y - mPressOrigin.y())) <= Renderer::getTouchSlop())
+				return;
+
+			mSlopPassed = true;
+			mPressedPoint = Vector2i(x, y);
+		}
+
 		mIsDragging = true;
 		mHotRow = -1;
 

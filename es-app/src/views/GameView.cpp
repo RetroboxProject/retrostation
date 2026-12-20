@@ -1195,7 +1195,7 @@ void GameView::onMouseMove(int x, int y)
 	if (!mPressed)
 		return;
 
-	float threshold = std::max(8.0f, mSize.y() * 0.015f);
+	float threshold = Renderer::getTouchSlop();
 	if (!mDragging && ((mDragTarget == 1 && std::fabs((float)(x - mPressX)) > threshold) || (mDragTarget == 2 && std::fabs((float)(y - mPressY)) > threshold)))
 		mDragging = true;
 

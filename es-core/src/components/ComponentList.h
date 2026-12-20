@@ -137,6 +137,7 @@ private:
 	void updateElementSize(const ComponentListRow& row);
 	
 	float getRowHeight(const ComponentListRow& row) const;
+	float getNaturalRowHeight(const ComponentListRow& row) const; // what the row measures before the menu row factor
 
 	float mSelectorBarOffset;
 	float mCameraOffset;
@@ -149,6 +150,8 @@ private:
 	int		  mHotRow;
 	int		  mPressedRow;
 	Vector2i  mPressedPoint;
+	Vector2i  mPressOrigin;      // where the press began
+	bool      mSlopPassed = false; // it has travelled enough to be a drag and not a tap
 	bool	  mIsDragging;
 	bool	  mReadOnly;
 };

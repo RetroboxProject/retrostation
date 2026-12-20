@@ -54,6 +54,36 @@ namespace Renderer
 
 	int  getCurrentFrame() { return currentFrame; }
 
+	// A finger is wider and less steady than a mouse: Android takes a press as a tap while it travels less than 8 dp, and a little
+	// more than that is taken here (12 dp, from the density of the screen), never less than 8 pixels or the old one-and-a-half
+	// percent of the height
+	float getTouchSlop()
+	{
+		static float slop = 0;
+		if (slop > 0)
+			return slop;
+
+		const float height = (float)getScreenHeight();
+		float dpi = 160.0f;
+		bool known = false;
+		if (sdlWindow != nullptr)
+		{
+			float diagonal = 0.0f;
+			const int display = SDL_GetWindowDisplayIndex(sdlWindow);
+			if (display >= 0 && SDL_GetDisplayDPI(display, &diagonal, nullptr, nullptr) == 0 && diagonal > 40.0f)
+			{
+				dpi = diagonal;
+				known = true;
+			}
+		}
+
+		const float wanted = std::min(std::max(12.0f * dpi / 160.0f, std::max(8.0f, height * 0.015f)), std::max(12.0f, height * 0.06f));
+		if (known) // (before the window exists the answer is not kept)
+			slop = wanted;
+
+		return wanted;
+	}
+
 	static Rect screenToviewport(const Rect& rect)
 	{
 		Rect rc = rect;
@@ -1230,6 +1260,16 @@ namespace Renderer
 		return isSmallScreen();
 	}
 
+	// The menus of Start and Select: fonts 7 % smaller than the base scale and rows 5 % taller than they were
+	static const float MENU_FONT_FACTOR = 0.93f;
+	static const float MENU_ROW_FACTOR = 1.05f;
+
+	float ScreenSettings::menuRowScale()
+	{
+		// the rows follow the height of their font, which is now smaller: this brings them to 5 % above where they were
+		return MENU_ROW_FACTOR / MENU_FONT_FACTOR;
+	}
+
 	float ScreenSettings::menuFontScale()
 	{
 		auto scale = Settings::getInstance()->getString("MenuFontScale");
@@ -1237,17 +1277,17 @@ namespace Renderer
 		{
 			auto val = Utils::String::toFloat(scale);
 			if (val > 0 && val < 4)
-				return val;
+				return val * MENU_FONT_FACTOR;
 		}
 
 		float sz = Math::min(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 		if (sz < 320)
-			return 1.5f;  // GPI 320x240
+			return 1.5f * MENU_FONT_FACTOR;  // GPI 320x240
 
 		if (sz >= 320 && sz < 720) // ODROID 480x320;
-			return 1.31f;
+			return 1.31f * MENU_FONT_FACTOR;
 
-		return 1.0f;
+		return 1.0f * MENU_FONT_FACTOR;
 	}
 
 	float ScreenSettings::fontScale()

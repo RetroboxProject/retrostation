@@ -984,6 +984,12 @@ void HomeView::activateDock(int index)
 		break;
 
 	case DOCK_SCREENSHOTS:
+#ifdef __ANDROID__
+		// On Android it is the gallery that the system has by default, an app like any other (no tracking, nothing special);
+		// only if there is none, the screenshots of the frontend
+		if (AndroidBridge::run("android-gallery") == 0)
+			break;
+#endif
 		if (GalleryView::hasScreenshots())
 			ViewController::get()->goToTab(TAB_GALLERY);
 		else
@@ -3371,7 +3377,7 @@ void HomeView::onMouseMove(int x, int y)
 	// a tile that is held (lifted) and then moves is dragged; as long as it stays, the dashboard does not scroll
 	if (mLiftTile >= 0)
 	{
-		if (std::hypot((float)(x - mPointer.pressX), (float)(y - mPointer.pressY)) > std::max(8.0f, mSize.y() * 0.015f))
+		if (std::hypot((float)(x - mPointer.pressX), (float)(y - mPointer.pressY)) > Renderer::getTouchSlop())
 			beginTileDrag(x, y);
 
 		return;

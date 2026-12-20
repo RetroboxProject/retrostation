@@ -164,6 +164,7 @@ namespace Renderer
 		static bool  fullScreenMenus();
 		static float fontScale();
 		static float menuFontScale();
+		static float menuRowScale();
 	};
 
 
@@ -181,6 +182,7 @@ namespace Renderer
 	int         getWindowHeight ();
 	int         getScreenWidth  ();
 	int         getScreenHeight ();
+	float       getTouchSlop    (); // how far a press may travel and still be a tap, in pixels (about what Android allows a finger)
 	int         getScreenOffsetX();
 	int         getScreenOffsetY();
 	int         getScreenRotate ();

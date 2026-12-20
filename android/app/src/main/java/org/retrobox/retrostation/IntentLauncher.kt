@@ -6,7 +6,9 @@ import android.content.ClipData
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.provider.Settings
 import android.util.Log
 
 /**
@@ -20,6 +22,10 @@ import android.util.Log
  *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
  *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
  *   android-power-ready          OK when the accessibility service of the power menu is on
+ *   android-gallery              opens the default gallery of the system, as any app that is started (nothing is tracked)
+ *   android-app-info <component> opens the settings of the system about the app ("App info")
+ *   android-uninstall <component> asks the system to uninstall the app (the user answers in a dialog of Android)
+ *   android-installed <component> OK while the app is installed, NOT_FOUND when it is gone
  *   android-root-test            asks for root ("id" as root, the root manager may ask the user): OK when it is given, FAILED if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
@@ -88,6 +94,18 @@ class IntentLauncher(private val context: Context) {
         if (words[0] == COMMAND_POWER_READY) {
             return if (PowerMenuService.isEnabled()) OK else DENIED
         }
+        if (words[0] == COMMAND_GALLERY) {
+            return gallery()
+        }
+        if (words[0] == COMMAND_APP_INFO) {
+            return appScreen(args, Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+        }
+        if (words[0] == COMMAND_UNINSTALL) {
+            return appScreen(args, Intent.ACTION_DELETE)
+        }
+        if (words[0] == COMMAND_INSTALLED) {
+            return installed(args)
+        }
 
         val romUris = ArrayList<Uri>()
         val intent: Intent? = when (words[0]) {
@@ -113,6 +131,64 @@ class IntentLauncher(private val context: Context) {
             NOT_FOUND
         } catch (e: SecurityException) {
             Log.e(TAG, "Not allowed to start the rebooter", e)
+            DENIED
+        }
+    }
+
+    /**
+     * A screen of the system about an app, given as "package" or "package/Activity": its settings, or the question
+     * whether to uninstall it (the answer is the user's, and the list of apps tells what it was). It is not a game
+     * that starts, so [lastPackage] stays as it is.
+     */
+    private fun appScreen(args: List<String>, action: String): Int {
+        val packageName = packageOf(args) ?: return FAILED
+        val intent = Intent(action, Uri.fromParts("package", packageName, null))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+        return try {
+            context.startActivity(intent)
+            OK
+        } catch (e: ActivityNotFoundException) {
+            Log.e(TAG, "Nothing handles $intent", e)
+            NOT_FOUND
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Not allowed to start $intent", e)
+            DENIED
+        }
+    }
+
+    /** OK while the package is installed (and visible to us), NOT_FOUND when it is gone. */
+    private fun installed(args: List<String>): Int {
+        val packageName = packageOf(args) ?: return FAILED
+        return try {
+            context.packageManager.getPackageInfo(packageName, 0)
+            OK
+        } catch (e: PackageManager.NameNotFoundException) {
+            NOT_FOUND
+        }
+    }
+
+    private fun packageOf(args: List<String>): String? {
+        val name = args.firstOrNull()?.substringBefore('/') ?: return null
+        return if (PACKAGE_NAME.matches(name)) name else null
+    }
+
+    /**
+     * The gallery that the user has by default (com.android.gallery3d, the one of the vendor, ...), started like any other app:
+     * no game session, no usage tracking and [lastPackage] stays as it is.
+     */
+    private fun gallery(): Int {
+        val intent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+        return try {
+            context.startActivity(intent)
+            OK
+        } catch (e: ActivityNotFoundException) {
+            Log.e(TAG, "No gallery app to start", e)
+            NOT_FOUND
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Not allowed to start the gallery", e)
             DENIED
         }
     }
@@ -273,6 +349,10 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_REBOOTER = "android-rebooter"
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
         const val COMMAND_POWER_READY = "android-power-ready"
+        const val COMMAND_GALLERY = "android-gallery"
+        const val COMMAND_APP_INFO = "android-app-info"
+        const val COMMAND_UNINSTALL = "android-uninstall"
+        const val COMMAND_INSTALLED = "android-installed"
         private const val REBOOTER_PACKAGE = "org.switchroot.rebooter"
         const val COMMAND_ALIVE = "android-alive"
         private const val ALTERNATIVE = ";;"

@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include "renderers/Renderer.h"
 
 // A press of the mouse or a finger on a view that scrolls: what is a tap and what is a drag, and how far a drag
 // takes the content. The view keeps what it does with each (its items, its scroll limits, its long press).
@@ -37,7 +38,7 @@ struct PointerScroll
 			return false;
 
 		const float travelled = (float)(horizontal ? x - pressX : y - pressY);
-		if (!dragging && std::fabs(travelled) > std::max(8.0f, screenHeight * 0.015f))
+		if (!dragging && std::fabs(travelled) > Renderer::getTouchSlop())
 			dragging = true;
 
 		if (dragging)
