@@ -4,6 +4,9 @@
 #include "Settings.h"
 #include "ThemeData.h"
 #include "Window.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
 #include <ctime>
@@ -13,7 +16,7 @@
 namespace
 {
 	// the same whatever the theme: light text on dark menus and dark on light ones
-	unsigned int statusColor(bool light) { return light ? 0x2E2E2EFF : 0xF0F0F0FF; }
+	unsigned int statusColor(bool light) { return statusTextColor(light); }
 	unsigned int activityColor(bool light) { return light ? 0x2563D8FF : 0x8DB4FFFF; }
 	unsigned int hotkeyColor(bool light) { return light ? 0xC83C3CFF : 0xFF9B9BFF; }
 }
@@ -75,6 +78,26 @@ void StatusBar::update(int deltaTime)
 		mElapsed = 1000;
 		mLayoutKey = -1;
 	}
+
+#ifdef __ANDROID__
+	// what is at the top: the bar of Android is shown (transparent) or hidden to match
+	{
+		const std::string wanted = Settings::getInstance()->getString("AndroidStatusBar");
+		const int mode = wanted == "none" ? 1 : wanted == "system" ? 2 : 0;
+		const int key = mode | (light ? 4 : 0);
+		if (key != mAppliedKey)
+		{
+			const int height = AndroidBridge::statusBar(mode == 2, light);
+			if (height >= 0) // (not ready yet: it is asked again)
+			{
+				mAppliedKey = key;
+				mBarHeight = (float)height;
+				mMode = mode;
+				mLayoutKey = -1;
+			}
+		}
+	}
+#endif
 
 	mPads->update(deltaTime);
 	mBatteryIcon->update(deltaTime);
@@ -162,7 +185,24 @@ void StatusBar::layout()
 	mClock->setPosition(x, top);
 	mClock->setSize(clockWidth, mHeight);
 
-	mPads->setPosition(margin, top);
+	if (mMode == 2)
+	{
+		// under the transparent bar of Android: small, on the right, from the right edge in the natural order (the last player is
+		// the one farthest to the right), a little below its icons
+		const float height = mHeight * 0.72f;
+		const float width = W * 0.4f;
+		mPads->setSize(width, height);
+		mPads->setSpacing(height * 0.3f);
+		mPads->setHorizontalAlignment(ALIGN_RIGHT);
+		mPads->setPosition(W - margin - width, mBarHeight + height * 0.3f);
+	}
+	else
+	{
+		mPads->setSize(W * 0.4f, mHeight);
+		mPads->setSpacing(mHeight * 0.3f);
+		mPads->setHorizontalAlignment(ALIGN_LEFT);
+		mPads->setPosition(margin, top);
+	}
 }
 
 void StatusBar::render(const Transform4x4f& parentTrans)
@@ -172,12 +212,17 @@ void StatusBar::render(const Transform4x4f& parentTrans)
 
 void StatusBar::render(const Transform4x4f& parentTrans, bool indicators)
 {
+	// nothing at the top
+	if (mMode == 1)
+		return;
+
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 
 	mPads->render(trans);
 
-	if (!indicators)
+	// (with the bar of Android it is the one that shows the clock, the network and the battery)
+	if (!indicators || mMode == 2)
 		return;
 
 	if (mBatteryIcon->isVisible()) mBatteryIcon->render(trans);

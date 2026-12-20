@@ -76,6 +76,11 @@ bool lightScheme()
 	return luminance(menuPanelColor()) > luminance(ThemeData::getMenuTheme()->Text.color);
 }
 
+unsigned int statusTextColor(bool light)
+{
+	return light ? 0x2E2E2EFF : 0xF0F0F0FF;
+}
+
 // a part of the height, but never sharper than what a panel of that height can have
 float panelRadius(float height)
 {

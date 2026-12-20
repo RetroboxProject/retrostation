@@ -202,6 +202,7 @@ void Settings::setDefaults()
 	mBoolMap["MainTabs"] = true;
 	mBoolMap["HomeAppsList"] = false;
 	mBoolMap["AppsShowHidden"] = false;
+	mStringMap["AndroidStatusBar"] = "indicators"; // Android: indicators (the ones of the frontend), none, or system (the bar of Android, transparent)
 	mStringMap["AppsSort"] = "name"; // order of the drawer: name, name-desc, category, last, most
 	mStringMap["AppsColumns"] = "0"; // apps in a row of the grid of the apps ("0": as many as fit)
 	mStringMap["HomeTiles"] = "";

@@ -39,7 +39,11 @@ private:
 	float mHeight;
 	bool mLight; // the colors are the ones of this scheme
 	bool mStyled = false;
-	int mLayoutKey = -1; // what the last layout was made for: it is made again only when this changes
+	int mLayoutKey = -1;
+	// Android: what is at the top (0 the indicators of the frontend, 1 nothing, 2 the bar of Android made transparent, with the controllers small under it)
+	int mMode = 0;
+	int mAppliedKey = -1; // what the bar of Android was last set for
+	float mBarHeight = 0; // the height of the bar of Android, in pixels // what the last layout was made for: it is made again only when this changes
 };
 
 #endif // ES_APP_VIEWS_STATUS_BAR_H

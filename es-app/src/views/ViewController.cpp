@@ -2086,10 +2086,13 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 HelpStyle ViewController::getHelpStyle()
 {
 	auto view = getTabView(mTab);
-	if (!view)
-		return GuiComponent::getHelpStyle();
+	HelpStyle style = view ? view->getHelpStyle() : GuiComponent::getHelpStyle();
 
-	return view->getHelpStyle();
+	// the help at the bottom has the color of the indicators at the top
+	if (tabsEnabled())
+		style.textColor = style.iconColor = statusTextColor(lightScheme());
+
+	return style;
 }
 
 void ViewController::onThemeChanged(const std::shared_ptr<ThemeData>& theme)

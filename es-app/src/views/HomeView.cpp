@@ -3140,7 +3140,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		(void) diameter;
 
 		const int variant = raised ? 1 : 0;
-		const unsigned int fade = (unsigned int)(255.0f * std::min(1.0f, (selected ? 1.5f : 1.0f) * shadowFactor * 0.19f));
+		const unsigned int fade = (unsigned int)(255.0f * std::min(1.0f, (selected ? 1.5f : 1.0f) * shadowFactor * 0.12f));
 
 		mDockShadow[variant]->setPosition(cx, cy);
 		mDockShadow[variant]->setColorShift(0xFFFFFF00 | fade);

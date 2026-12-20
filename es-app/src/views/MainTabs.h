@@ -65,6 +65,10 @@ unsigned int faintText(unsigned int alpha);
 
 // A theme with a light scheme (dark text on light menus): by the color of the text of the menus
 bool lightScheme();
+
+// The color of the indicators of the system at the top (the controllers, the clock) and of the help at the bottom: light text on
+// dark menus and dark on light ones, the same whatever the theme
+unsigned int statusTextColor(bool light);
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 

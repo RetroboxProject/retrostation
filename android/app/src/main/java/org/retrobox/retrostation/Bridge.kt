@@ -84,6 +84,16 @@ object Bridge {
     // ---- Home app (the details are in HomeApp) ----
 
     /** This app is the home app of the system. */
+    /**
+     * The bar of notifications: shown over the screen with a transparent background, or hidden. Its height in pixels
+     * (-1 if there is no activity).
+     */
+    @JvmStatic
+    fun statusBar(visible: Boolean, darkIcons: Boolean): Int {
+        val station = activity as? StationActivity ?: return -1
+        return station.applyStatusBar(visible, darkIcons)
+    }
+
     @JvmStatic
     fun homeIsDefault(): Boolean {
         val current = context ?: return false

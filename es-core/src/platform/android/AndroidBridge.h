@@ -61,6 +61,12 @@ namespace AndroidBridge
 	// The package of the app that the last command that worked started ("" if none)
 	std::string lastLaunchedPackage();
 
+	// ---- The bar of notifications of Android ----
+
+	// Shows it over the screen with a transparent background (the icons dark when `darkIcons`) or hides it (the immersive
+	// mode the frontend always had). Returns its height in pixels, or -1 when the bridge is not ready.
+	int statusBar(bool visible, bool darkIcons);
+
 	// ---- Home app ----
 
 	// This app is the home app of the system (the home button comes back to it)

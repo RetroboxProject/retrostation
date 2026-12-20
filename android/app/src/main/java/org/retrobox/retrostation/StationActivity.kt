@@ -5,8 +5,12 @@ import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.os.Process
 import android.os.StrictMode
+import android.graphics.Color
+import android.os.Build
 import android.util.Log
 import android.view.KeyEvent
+import android.view.View
+import android.view.WindowManager
 import org.libsdl.app.SDLActivity
 import java.io.File
 
@@ -84,6 +88,58 @@ class StationActivity : SDLActivity() {
     override fun onResume() {
         Log.i(TAG, "onResume #$id")
         super.onResume()
+        if (barVisible) {
+            applyStatusBarNow()
+        }
+    }
+
+    /** What the frontend asked for the bar of notifications (see applyStatusBar). */
+    private var barVisible = false
+    private var barDarkIcons = false
+
+    /**
+     * Shows the bar of notifications over the screen with a transparent background, or hides it (the immersive
+     * mode that SDL sets for a fullscreen window). Called from the native thread; the change itself is made in the
+     * UI thread. Returns the height of the bar in pixels.
+     */
+    fun applyStatusBar(visible: Boolean, darkIcons: Boolean): Int {
+        barVisible = visible
+        barDarkIcons = darkIcons
+        runOnUiThread { applyStatusBarNow() }
+
+        val resource = resources.getIdentifier("status_bar_height", "dimen", "android")
+        return if (resource > 0) resources.getDimensionPixelSize(resource) else (24 * resources.displayMetrics.density).toInt()
+    }
+
+    private fun applyStatusBarNow() {
+        val w = window ?: return
+        if (barVisible) {
+            // SDL hides the bars again some seconds after they show up while it thinks it is in fullscreen mode: it is told not
+            mFullscreenModeActive = false
+            w.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+            w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+            w.statusBarColor = Color.TRANSPARENT
+            var flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            if (barDarkIcons && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                flags = flags or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            }
+            w.decorView.systemUiVisibility = flags
+        } else {
+            // what SDL does for a fullscreen window
+            mFullscreenModeActive = true
+            w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+            w.clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN)
+            w.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.INVISIBLE
+        }
     }
 
     override fun onPause() {
