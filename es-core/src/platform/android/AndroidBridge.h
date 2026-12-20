@@ -45,6 +45,10 @@ namespace AndroidBridge
 	// or "" when it cannot be read. It takes a moment: not for the thread that draws.
 	std::string systemWallpaper(const std::string& directory);
 
+	// True when Android has finished with the card (or the storage) that has the path: mounted, known by the media store and quiet.
+	// True too when it cannot be known: it never keeps the library away for good.
+	bool mediaReady(const std::string& path);
+
 	// ---- Usage access (when the emulators were in front) ----
 
 	// The user gave the app the usage access of the system

@@ -872,7 +872,19 @@ int main(int argc, char* argv[])
 	// without Retrobox the list of systems is made from the folder of the ROMs
 	RomsFolder::ensureGenerated();
 
-	if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
+	// Android: the games are looked for when the library is asked for the first time, once the media scanner has finished with the
+	// card (see ViewController::loadDeferredLibrary). Not when the frontend starts in the library, or has no sections: there it
+	// is the first thing that is asked for.
+	bool deferLibrary = false;
+#ifdef __ANDROID__
+	deferLibrary = Settings::getInstance()->getBool("MainTabs") && Settings::getInstance()->getString("StartupSection") != "library";
+#endif
+
+	if (deferLibrary)
+	{
+		ViewController::setLibraryDeferred(true);
+	}
+	else if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
 	{
 		// something went terribly wrong
 		if (errorMsg == NULL)

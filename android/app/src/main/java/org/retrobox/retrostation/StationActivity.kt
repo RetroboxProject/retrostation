@@ -82,6 +82,7 @@ class StationActivity : SDLActivity() {
         super.onCreate(savedInstanceState)
         Bridge.attachActivity(this)
         WidgetHost.attach(this)
+        MediaGate.start(this)
         Storage.askFullAccessOnce(this)
     }
 

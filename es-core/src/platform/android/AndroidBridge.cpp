@@ -45,6 +45,7 @@ namespace
 	jmethodID sUsageEventsMethod = nullptr;
 	jmethodID sLastPackageMethod = nullptr;
 	jmethodID sHomeIsDefaultMethod = nullptr;
+	jmethodID sMediaReadyMethod = nullptr;
 	jmethodID sStatusBarMethod = nullptr;
 	jmethodID sHomeRequestMethod = nullptr;
 	jmethodID sPickFolderStartMethod = nullptr;
@@ -227,6 +228,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sUsageEventsMethod = findStatic(env, "usageEvents", "(Ljava/lang/String;J)[J");
 	sLastPackageMethod = findStatic(env, "lastLaunchedPackage", "()Ljava/lang/String;");
 	sHomeIsDefaultMethod = findStatic(env, "homeIsDefault", "()Z");
+	sMediaReadyMethod = findStatic(env, "mediaReady", "(Ljava/lang/String;)Z");
 	sStatusBarMethod = findStatic(env, "statusBar", "(ZZ)I");
 	sHomeRequestMethod = findStatic(env, "homeRequest", "()Z");
 	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
@@ -245,7 +247,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sStatusBarMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sMediaReadyMethod && sStatusBarMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -577,6 +579,19 @@ namespace AndroidBridge
 		const std::string path = toString(env, result);
 		env->DeleteLocalRef(result);
 		return path;
+	}
+
+	bool mediaReady(const std::string& path)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return true;
+
+		jstring jpath = env->NewStringUTF(path.c_str());
+		const jboolean answer = env->CallStaticBooleanMethod(sBridgeClass, sMediaReadyMethod, jpath);
+		env->DeleteLocalRef(jpath);
+		return failed(env) || answer;
 	}
 
 	bool hasUsageAccess()

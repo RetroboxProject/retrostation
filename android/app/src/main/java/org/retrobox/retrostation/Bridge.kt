@@ -153,6 +153,13 @@ object Bridge {
         return station.applyStatusBar(visible, darkIcons)
     }
 
+    /** Whether Android has finished with the storage that has the path (see MediaGate). */
+    @JvmStatic
+    fun mediaReady(path: String): Boolean {
+        val current = context ?: return true
+        return MediaGate.ready(current, path)
+    }
+
     @JvmStatic
     fun homeIsDefault(): Boolean {
         val current = context ?: return false

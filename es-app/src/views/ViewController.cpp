@@ -53,6 +53,9 @@ static const int MUSIC_FADE_OUT_MS = 350;
 #include "guis/GuiLaunchScreen.h"
 #include "GameSession.h"
 #ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
+#ifdef __ANDROID__
 #include "AndroidEmulators.h"
 #endif
 
@@ -141,9 +144,86 @@ static std::string getLibraryErrorMessage()
 		"AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION.";
 }
 
+static bool sLibraryDeferred = false;
+
+void ViewController::setLibraryDeferred(bool deferred)
+{
+	sLibraryDeferred = deferred;
+}
+
+bool ViewController::libraryDeferred()
+{
+	return sLibraryDeferred;
+}
+
 bool ViewController::libraryUnavailable()
 {
-	return SystemData::getFirstVisibleSystem() == nullptr;
+	return sLibraryDeferred || SystemData::getFirstVisibleSystem() == nullptr;
+}
+
+bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system, const std::string& file)
+{
+	if (!sLibraryDeferred)
+		return true;
+
+#ifdef __ANDROID__
+	// the card is not ready until Android has finished with it: what is read before would be a part of the games
+	const std::string roms = RomsFolder::current();
+	if (!roms.empty() && !AndroidBridge::mediaReady(roms))
+	{
+		window->displayNotificationMessage(_("THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"));
+		return false;
+	}
+#endif
+
+	// (the lists are made again with the games: not while one runs, it would be in the way)
+	if (GameSession::isActive())
+	{
+		window->displayNotificationMessage(_("WAIT FOR WHAT IS RUNNING TO END"));
+		return false;
+	}
+
+	// not from inside the touch or the button that asked: the views are made again
+	window->postToUiThread([window, then, system, file]
+	{
+		if (!sLibraryDeferred)
+			return;
+
+		reloadAllGames(window, false); // (it shows the picture with the bar while it reads, and clears the deferral)
+		if (sInstance != nullptr)
+			sInstance->finishDeferredLoad(then, system, file);
+	});
+
+	return true;
+}
+
+// What was asked for when the games had to be read: the library (without the move between tabs: the picture of loading was
+// in front), or the game of a tile of Home
+void ViewController::finishDeferredLoad(AfterLoad then, const std::string& system, const std::string& file)
+{
+	if (then == AfterLoad::OpenLibrary)
+	{
+		goToStartLibrary(true);
+		goToTab(TAB_LIBRARY);
+		mTabAnimating = false;
+		mFadeOpacity = 0;
+	}
+	else if (then == AfterLoad::Launch)
+	{
+		SystemData* owner = SystemData::getSystem(system);
+		if (owner == nullptr)
+			return;
+
+		for (FileData* game : owner->getRootFolder()->getFilesRecursive(GAME))
+			if (Utils::FileSystem::getFileName(game->getPath()) == file)
+			{
+				Sound::navigation(Sound::Nav::Launch);
+				launch(game);
+				return;
+			}
+
+		mWindow->displayNotificationMessage(_("THIS SHORTCUT IS NOT AVAILABLE"));
+	}
 }
 
 bool ViewController::tabsEnabled() const
@@ -214,6 +294,13 @@ void ViewController::goToTab(MainTab tab)
 
 	if (!tabsEnabled() || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
+
+	// (the first time the games are read now: the library comes when they are there)
+	if (tab == TAB_LIBRARY && sLibraryDeferred)
+	{
+		loadDeferredLibrary(mWindow, AfterLoad::OpenLibrary);
+		return;
+	}
 
 	if (tab == TAB_LIBRARY && libraryUnavailable())
 	{
@@ -2088,9 +2175,12 @@ HelpStyle ViewController::getHelpStyle()
 	auto view = getTabView(mTab);
 	HelpStyle style = view ? view->getHelpStyle() : GuiComponent::getHelpStyle();
 
-	// the help at the bottom has the color of the indicators at the top
+	// the help at the bottom has the color of the indicators at the top; the texts, 20 % more transparent than the buttons
 	if (tabsEnabled())
-		style.textColor = style.iconColor = statusTextColor(lightScheme());
+	{
+		style.iconColor = statusTextColor(lightScheme());
+		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.8f);
+	}
 
 	return style;
 }
@@ -2192,6 +2282,7 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	CollectionSystemManager::init(window);		
 	SystemData::loadConfig(window);
 	setLibraryError(""); // (what was wrong before may be fixed now: the library says it again if it is not)
+	sLibraryDeferred = false; // (the games are read now, however it came to be)
 	
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	
 	ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time
