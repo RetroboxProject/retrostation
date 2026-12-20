@@ -214,12 +214,13 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   - Without it, the time this app spent behind another one counts (SDL's background and foreground events),
     and the game is over when the frontend is back.
   - A session of less than 10 seconds is not counted: it is a launch that did not work.
-  - The open game is the one of the **Now playing** tile and screen (`GameSession` asks `AndroidEmulators`), so
-    that only exists with the usage access. Opening that game again brings its emulator back to the front
-    (`android-resume <package>`, the launcher intent of the package), and closing it from the frontend asks the system
-    to end the emulator (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind
-    this app when it is asked, so the system may do it). Launching another game closes the open one first (and waits
-    0.6 s: an emulator that is still running keeps the game it has when it is started again).
+  - There is no **Now playing** tile or screen on Android (`GameSession::isActive()` only knows the games that this
+    app runs as a process): the last game played is on the **Continue** tile (the default layout has one in its place;
+    a saved layout loses the Now playing tile). The info of the open game (its view, `GameView`) offers **Resume**
+    (`android-resume <package>`, the launcher intent of the package) and **Close game** (`android-kill <package>`,
+    permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind this app when it is asked, so the system may do it),
+    and opening that game again from anywhere resumes it. Launching any other game closes the open one first (and
+    waits 0.6 s: an emulator that is still running keeps the game it has when it is started again).
   - The open game is kept in `android_session.txt` (in the user folder of the frontend: system, path, package, launch
     time, seconds counted). The system may end the frontend while the emulator goes on (and the activity ends the
     process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the
@@ -228,7 +229,8 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   - While a game is open (with the usage access) a **notification** stays (`NowPlaying.kt`, started and removed by
     the commands `android-notify <package> <title>` and `android-unnotify`). Tapping it brings the frontend back
     (`ActivityManager.moveTaskToFront` on the task that exists: a second activity would be a second SDL window,
-    permission `REORDER_TASKS`) and the frontend opens Now playing; its button ends the emulator and the game.
+    permission `REORDER_TASKS`) and the frontend opens the info of the game (Resume / Close game); its button ends the
+    emulator and the game.
     The notification only says what the frontend believes: Android does not tell an app about the processes of
     other apps (`pidof` works from `adb shell`, not from the app), so an emulator that closes by itself is noticed
     when the session is looked at again, not at the moment.

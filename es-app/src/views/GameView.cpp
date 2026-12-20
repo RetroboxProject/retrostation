@@ -109,7 +109,7 @@ void GameView::setInfoGame(FileData* game)
 // the game of this view is the one that is running (the info of a game is not always)
 bool GameView::isOpenGame() const
 {
-	return mGame != nullptr && GameSession::isActive() && GameSession::isRunningGame(mGame);
+	return mGame != nullptr && GameSession::isRunningGame(mGame);
 }
 
 // ---------------------------------------------------------------------------------------------

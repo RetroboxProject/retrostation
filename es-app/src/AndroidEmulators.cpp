@@ -540,8 +540,10 @@ namespace AndroidEmulators
 		const int request = AndroidBridge::nowPlayingRequest();
 		if (request == 1 && sSession.active)
 		{
-			LOG(LogInfo) << "AndroidEmulators: the notification asked for Now playing";
-			ViewController::get()->goToTab(TAB_GAME);
+			LOG(LogInfo) << "AndroidEmulators: the notification asked for the open game";
+			FileData* game = findGame(sSession);
+			if (game != nullptr)
+				ViewController::get()->showGameInfo(game);
 		}
 		else if (request == 2)
 		{

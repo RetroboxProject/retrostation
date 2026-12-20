@@ -976,6 +976,16 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	}
 #endif
 
+#ifdef __ANDROID__
+	// The game that is open: the way to it is the resume. Any other game closes the open one when it starts (see
+	// AndroidEmulators::launch).
+	if (game != nullptr && GameSession::isRunningGame(game))
+	{
+		GameSession::resume();
+		return;
+	}
+#endif
+
 	// Check before downloads, save synchronization, or transition animations.
 	// The active session must finish before another launch starts.
 	if (game != nullptr && GameSession::isActive())

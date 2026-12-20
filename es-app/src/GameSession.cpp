@@ -441,12 +441,8 @@ bool GameSession::homeModeEnabled()
 
 bool GameSession::isActive()
 {
-#ifdef __ANDROID__
-	// (the games of the emulators of Android are not a process of this app: their session is in AndroidEmulators)
-	if (AndroidEmulators::isOpen())
-		return true;
-#endif
-
+	// (the games of the emulators of Android are not a process of this app: their session is in AndroidEmulators,
+	// and the screens of the game that runs - Now playing - are not there)
 	return sCurrent != nullptr;
 }
 

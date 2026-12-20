@@ -47,7 +47,8 @@ public:
 	static bool isSupportedSession();
 
 	// A session exists, from the start of the process until its end has been handled. On Android it is also
-	// true while the game of an emulator is open (see AndroidEmulators): what shows it (Now playing) wants that.
+	// true while a game that this app started as a process is open: what shows it (Now playing) wants that. The games
+	// of the emulators of Android are not (see AndroidEmulators), but isRunningGame, resume and closeGame know them.
 	static bool isActive();
 
 	// The session is the one of a process that this app started (Home mode): the launch is not over until it
