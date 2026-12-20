@@ -1,5 +1,6 @@
 #ifdef __ANDROID__
 
+#include <sstream>
 #include "AndroidEmulators.h"
 
 #include "FileData.h"
@@ -275,8 +276,16 @@ namespace
 
 		const long long now = nowMillis();
 		const Foreground front = readForeground(AndroidBridge::usageEvents(sSession.package, sSession.launchedMillis), now);
-		LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " was in front " << (front.millis / 1000) << " seconds (events: "
+		// It is read every few seconds: only a change is worth a line
+		static std::string lastReport;
+		std::ostringstream report;
+		report << sSession.package << " was in front " << (front.millis / 1000) << " seconds (events: "
 			<< (front.types.empty() ? "none" : front.types) << (front.inFront ? "; in front now" : "") << (front.destroyed ? "; gone" : "") << ")";
+		if (report.str() != lastReport)
+		{
+			lastReport = report.str();
+			LOG(LogInfo) << "AndroidEmulators: " << lastReport;
+		}
 
 		// Under the minimum nothing is added: it may be a launch that did not work
 		const long seconds = static_cast<long>(front.millis / 1000);
