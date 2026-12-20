@@ -269,10 +269,22 @@ jobs:
             echo "RS_KEY_PASSWORD=${KEY_PASSWORD}"
           } >> "${GITHUB_ENV}"
 
+      # Maven Central answers "429 Too Many Requests" now and then to the shared addresses of the runners. That
+      # (and the other failures of the network) is tried again, up to three times; any other failure ends the step
       - name: Build
         run: |
-          gradle --console=plain -p android :app:assembleRelease \
-            -Prs.abis="${ABI}" -Prs.versionName="${VERSION}" -Prs.versionCode="${VERSION_CODE}"
+          log="${RUNNER_TEMP}/gradle.log"
+          for attempt in 1 2 3; do
+            if gradle --console=plain -p android :app:assembleRelease \
+                -Prs.abis="${ABI}" -Prs.versionName="${VERSION}" -Prs.versionCode="${VERSION_CODE}" 2>&1 | tee "${log}"; then
+              exit 0
+            fi
+            if (( attempt == 3 )) || ! grep -qE 'status code (429|5[0-9][0-9])|Could not (GET|HEAD|resolve)|Read timed out|Connection (reset|timed out)|Premature end of' "${log}"; then
+              exit 1
+            fi
+            echo "::warning title=Gradle::The build failed on the network (attempt ${attempt} of 3): trying again in $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
 
       # The APK is what was asked for: a release build, signed, with the libraries of its ABI alone
       - name: Check the APK
