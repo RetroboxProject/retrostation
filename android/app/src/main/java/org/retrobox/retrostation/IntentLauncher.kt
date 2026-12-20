@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import java.util.concurrent.TimeUnit
 
 /**
  * Runs the commands that the systems' `<command>` templates produce on Android.
@@ -115,14 +116,45 @@ class IntentLauncher(private val context: Context) {
             return FAILED
         }
 
+        // With root the app is stopped for good (what "am force-stop" does). The system ignores the other way for an
+        // emulator that has just been left: its process stays and the next game finds it still running.
+        if (forceStopAsRoot(packageName)) {
+            return OK
+        }
+
         return try {
             val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             manager.killBackgroundProcesses(packageName)
-            Log.i(TAG, "Asked the system to end $packageName")
+            Log.i(TAG, "Asked the system to end $packageName (without root it may not do it)")
             OK
         } catch (e: SecurityException) {
             Log.e(TAG, "Not allowed to end $packageName", e)
             DENIED
+        }
+    }
+
+    /** Stops the app with "su -c am force-stop". False when there is no root, it was not granted, or it failed. */
+    private fun forceStopAsRoot(packageName: String): Boolean {
+        // The package name goes into a shell command: only what a package name can have
+        if (!PACKAGE_NAME.matches(packageName)) {
+            return false
+        }
+
+        return try {
+            val process = ProcessBuilder("su", "-c", "am force-stop $packageName").redirectErrorStream(true).start()
+            val finished = process.waitFor(FORCE_STOP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            if (!finished) {
+                process.destroyForcibly()
+                Log.w(TAG, "su did not answer in $FORCE_STOP_TIMEOUT_SECONDS s (is the root request waiting for an answer?)")
+                return false
+            }
+            val output = process.inputStream.bufferedReader().readText().trim()
+            val done = process.exitValue() == 0
+            Log.i(TAG, "Stopped $packageName as root: ${if (done) "done" else "failed (${process.exitValue()}) $output"}")
+            done
+        } catch (e: java.io.IOException) {
+            Log.i(TAG, "No root to stop $packageName: ${e.message}")
+            false
         }
     }
 
@@ -185,6 +217,8 @@ class IntentLauncher(private val context: Context) {
         const val DENIED = 3
 
         private const val TAG = "RetroStation"
+        private const val FORCE_STOP_TIMEOUT_SECONDS = 10L
+        private val PACKAGE_NAME = Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")
     }
 }
 

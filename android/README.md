@@ -228,7 +228,9 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     the game it started last (`AndroidEmulators::openGameName`); it cannot see the emulator, which may have been
     closed by hand since. So starting a game while that one is remembered asks first (**A GAME MAY STILL BE OPEN:
     close it and start the new one?**), and on YES the emulator is ended (`android-kill`) and the new one starts a
-    second later. It is the same for every emulator.
+    second later. The end is `su -c "am force-stop <package>"` when the device has root (the app asks Magisk the first
+    time): `killBackgroundProcesses` alone leaves the process of an emulator that has just been left alive (RetroArch
+    kept its pid after four of them), and then it hangs with the next game. Without root only that is tried. It is the same for every emulator.
     A game that is closed in the emulator itself is not noticed at that moment, but when the session is looked at
     again; until then the question is asked.
 - **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
