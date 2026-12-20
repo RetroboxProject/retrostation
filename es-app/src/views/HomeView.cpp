@@ -1641,13 +1641,10 @@ void HomeView::openWallpaperMenu()
 	const std::function<bool()> onlyDefault = onlyWith(false), onlyCycling = onlyWith(true);
 
 	// the color of the default background: it is chosen on Home itself, over the background, with the strip where the dock is
-	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, s, onlyDefault]
+	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, onlyDefault]
 	{
 		if (!onlyDefault())
-		{
-			mColorPending = true;
-			s->close();
-		}
+			closeMenusThen([this] { beginColorMode(); });
 	});
 
 	// the shapes over it
@@ -1966,16 +1963,49 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 }
 
 // The scroll and the tiles go after where they have to be: an exponential approach, the same at any frame rate
+// The dock goes down while the tiles are edited, the color is chosen or a menu is over Home, and comes back up after; the colors of a
+// widget (or of the background) take its place. It goes by the clock and not by the frames of update(): that one does not run
+// while a menu is above, and the dock has to move then too (render() calls it)
+bool HomeView::dockHidden() const
+{
+	return mTileMode == TileMode::Edit || mColorMode || mWindow->peekGui() != ViewController::get();
+}
+
+void HomeView::stepSlides()
+{
+	const long long now = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	const float step = mSlideTick < 0 ? 0.0f : (float)std::min(100LL, std::max(0LL, now - mSlideTick)) / 140.0f;
+	mSlideTick = now;
+
+	const auto move = [step](float& slide, bool on) { slide = std::min(1.0f, std::max(0.0f, slide + (on ? step : -step))); };
+	move(mDockSlide, dockHidden());
+	move(mPaletteSlide, paletteAvailable());
+}
+
+// Closes what is over Home, one at a time and by the frame (not from inside the call of one of the menus, which is still
+// running), and then does what is asked
+void HomeView::closeMenusThen(const std::function<void()>& then)
+{
+	mWindow->postToUiThread([this, then]
+	{
+		GuiComponent* top = mWindow->peekGui();
+		if (top == nullptr || top == ViewController::get())
+		{
+			then();
+			return;
+		}
+
+		if (GuiSettings* settings = dynamic_cast<GuiSettings*>(top))
+			settings->close();
+		else
+			delete top;
+
+		closeMenusThen(then);
+	}, this);
+}
+
 void HomeView::animate(int deltaTime)
 {
-	// the dock goes down while the tiles are edited and comes back up after; the colors of a widget take its place
-	{
-		const float step = (float)deltaTime / 140.0f;
-		const auto move = [step](float& slide, bool on) { slide = std::min(1.0f, std::max(0.0f, slide + (on ? step : -step))); };
-		move(mDockSlide, mTileMode == TileMode::Edit || mColorMode);
-		move(mPaletteSlide, paletteAvailable());
-	}
-
 	const float follow = 1.0f - std::exp(-(float)deltaTime / 70.0f);
 
 	if (std::fabs(mScroll - mShownScroll) < 0.5f)
@@ -2019,24 +2049,6 @@ void HomeView::update(int deltaTime)
 	{
 		const float target = i == mDockPressed ? 0.8f : i == mDockHover ? 0.4f : 0.0f;
 		mDockLight[i] += (target - mDockLight[i]) * std::min(1.0f, deltaTime / (target > mDockLight[i] ? 60.0f : 220.0f));
-	}
-
-	// the menus that sent here are closed one by one (what they changed is kept), and then the color is chosen
-	if (mColorPending)
-	{
-		if (mWindow->peekGui() != ViewController::get())
-		{
-			GuiComponent* top = mWindow->peekGui();
-			if (GuiSettings* settings = dynamic_cast<GuiSettings*>(top))
-				settings->close();
-			else
-				delete top;
-		}
-		else
-		{
-			mColorPending = false;
-			beginColorMode();
-		}
 	}
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
@@ -2982,6 +2994,7 @@ void HomeView::beginColorMode()
 
 	mColorBackup = Settings::getInstance()->getString("WallpaperColor");
 	mColorMode = true;
+	mColorPressed = false;
 	mDockFocus = false;
 	ViewController::get()->updateHelpPrompts();
 }
@@ -3068,6 +3081,8 @@ void HomeView::renderEditing(const Transform4x4f& trans)
 
 void HomeView::render(const Transform4x4f& parentTrans)
 {
+	stepSlides();
+
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
@@ -3211,8 +3226,14 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	// choosing the color of the background: a touch is a tap when it is let go
 	if (mColorMode)
 	{
-		if (!pressed)
+		// (the end of a touch that began over the menus that closed to get here is not a tap)
+		if (pressed)
+			mColorPressed = true;
+		else if (mColorPressed)
+		{
+			mColorPressed = false;
 			colorTap(x, y);
+		}
 
 		return true;
 	}

@@ -169,6 +169,11 @@ private:
 
 	// the same strip for the color of the default background (the menu sends here): the choice shows at once, A keeps it (or
 	// the check at the end of the strip), B (or a touch outside the strip) puts the color back
+	// the dock is out of the screen while the tiles are edited, the color is chosen or something is over Home (a menu)
+	bool dockHidden() const;
+	void stepSlides();
+	// closes what is over Home (one at a time, keeping what the menus changed) and then does what is asked
+	void closeMenusThen(const std::function<void()>& then);
 	void beginColorMode();
 	void endColorMode(bool accept);
 	void colorTap(int x, int y);
@@ -230,7 +235,8 @@ private:
 	int mDockPressed = -1;
 	float mDockLight[DOCK_COUNT] = {};
 	bool mColorMode = false;
-	bool mColorPending = false; // the menus are closing to start it
+	bool mColorPressed = false; // a touch began while the color is chosen (the end of one that began outside does nothing)
+	long long mSlideTick = -1;
 	std::string mColorBackup;
 	float mDockSlide = 0;    // 0: the dock is in its place, 1: it is out of the screen (while the tiles are edited)
 	float mPaletteSlide = 0; // the same for the colors that take its place
