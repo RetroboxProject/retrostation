@@ -16,7 +16,8 @@ import java.util.concurrent.TimeUnit
  *   android-launch <component>   starts an app by its component, "package/Activity" (see AppCatalog)
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
- *   android-kill <package>       asks the system to end the app that is behind (the open game is closed)
+ *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
+ *   android-has-root             answers OK when the device has a su binary (so that a kill can work), NOT_FOUND if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
  * so a command can be copied from there as it is. Nothing is executed through a shell: the
@@ -68,6 +69,9 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_KILL) {
             return kill(args.firstOrNull())
+        }
+        if (words[0] == COMMAND_HAS_ROOT) {
+            return if (SU_PATHS.any { java.io.File(it).exists() }) OK else NOT_FOUND
         }
 
         val romUris = ArrayList<Uri>()
@@ -209,6 +213,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_AM = "android-am"
         const val COMMAND_RESUME = "android-resume"
         const val COMMAND_KILL = "android-kill"
+        const val COMMAND_HAS_ROOT = "android-has-root"
         private const val ALTERNATIVE = ";;"
 
         const val OK = 0
@@ -218,6 +223,9 @@ class IntentLauncher(private val context: Context) {
 
         private const val TAG = "RetroStation"
         private const val FORCE_STOP_TIMEOUT_SECONDS = 10L
+        private val SU_PATHS = listOf(
+            "/system/bin/su", "/system/xbin/su", "/sbin/su", "/product/bin/su", "/debug_ramdisk/su", "/vendor/bin/su"
+        )
         private val PACKAGE_NAME = Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")
     }
 }

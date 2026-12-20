@@ -541,9 +541,15 @@ namespace AndroidEmulators
 		return true;
 	}
 
+	bool canClose()
+	{
+		static const bool root = AndroidBridge::run("android-has-root") == 0;
+		return root;
+	}
+
 	std::string openGameName()
 	{
-		if (!sSession.active)
+		if (!sSession.active || !canClose())
 			return "";
 
 		FileData* game = findGame(sSession);

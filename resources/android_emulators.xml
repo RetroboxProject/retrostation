@@ -26,9 +26,9 @@
 <androidEmulators version="1">
 
 	<emulator name="libretro" label="RetroArch">
-		<launch>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg</launch>
-		<launch>android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.ra32/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg</launch>
-		<launch>android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</launch>
+		<launch>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg</launch>
+		<launch>android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.ra32/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg</launch>
+		<launch>android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</launch>
 
 		<!-- the cores whose Android build has another name than the one of retrobox -->
 		<rename core="mupen64plus_next" file="mupen64plus_next_gles3"/>
