@@ -28,6 +28,7 @@ public:
 		const std::string& subTitle = "", bool tabbedUI = true);
 
 	void onSizeChanged() override;
+	void render(const Transform4x4f& parentTrans) override;
 
 	inline void setUpdateType(ComponentListFlags::UpdateType updateType) { mList->setUpdateType(updateType); }
 

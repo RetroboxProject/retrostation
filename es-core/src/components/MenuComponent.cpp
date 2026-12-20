@@ -1,6 +1,6 @@
 #include "components/MenuComponent.h"
 #include <map>
-#include "Settings.h"
+#include "UiMetrics.h"
 #include "components/ButtonComponent.h"
 #include "components/MultiLineMenuEntry.h"
 #include "TextToSpeech.h"
@@ -9,6 +9,33 @@
 #define BUTTON_GRID_HORIZ_PADDING (Renderer::getScreenWidth()*0.0052083333)
 
 #define TITLE_HEIGHT (mTitle->getFont()->getLetterHeight() + (mSubtitle ? TITLE_WITHSUB_VERT_PADDING : TITLE_VERT_PADDING) + (mSubtitle ? mSubtitle->getSize().y() + SUBTITLE_VERT_PADDING : 0))
+
+// The menus that take the whole screen are pages: a panel of the menu color, the title on the left and the list under it
+static bool pageStyle()
+{
+	return Renderer::ScreenSettings::fullScreenMenus();
+}
+
+static float pageMargin()
+{
+	return std::round(Renderer::getScreenWidth() * 0.04f);
+}
+
+// What the entries of the menus are drawn with in a page when the theme has no icon of its own for them
+static std::string defaultMenuIcon(const std::string& name)
+{
+	static const std::map<std::string, std::string> icons =
+	{
+		{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
+		{ "iconControllers", ":/menu/controllers.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
+		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
+		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
+		{ "iconQuit", ":/menu/quit.svg" }
+	};
+
+	auto it = icons.find(name);
+	return it == icons.cend() ? "" : it->second;
+}
 
 MenuComponent::MenuComponent(Window* window, 
 	const std::string& title, const std::shared_ptr<Font>& titleFont,
@@ -51,6 +78,12 @@ MenuComponent::MenuComponent(Window* window,
 	mTitle = std::make_shared<TextComponent>(mWindow);
 	mTitle->setHorizontalAlignment(ALIGN_CENTER);
 	mTitle->setColor(theme->Title.color); // 0x555555FF
+
+	if (pageStyle())
+	{
+		mTitle->setHorizontalAlignment(ALIGN_LEFT);
+		mBackground.setVisible(false); // (the panel is drawn flat)
+	}
 
 	if (theme->Title.selectorColor != 0x555555FF)
 	{
@@ -127,20 +160,19 @@ void MenuComponent::addTab(const std::string label, const std::string value, boo
 		mTabs->addTab(label, value, setCursorHere);
 }
 
-// What the entries of the main menu are drawn with, with the menus like the Switch's, when the theme has no icon of its own
-static std::string defaultMenuIcon(const std::string& name)
+void MenuComponent::render(const Transform4x4f& parentTrans)
 {
-	static const std::map<std::string, std::string> icons =
+	if (pageStyle())
 	{
-		{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
-		{ "iconControllers", ":/menu/controllers.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
-		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
-		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
-		{ "iconQuit", ":/menu/quit.svg" }
-	};
+		// the panel of the menus of the theme (the plain white of a theme that has none counts as dark, as it does everywhere)
+		unsigned int color = ThemeData::getMenuTheme()->Background.color;
+		color = (color & 0xFFFFFF00) == 0xFFFFFF00 ? 0x24242CFF : (color | 0xFF);
 
-	auto it = icons.find(name);
-	return it == icons.cend() ? "" : it->second;
+		Renderer::setMatrix(parentTrans * getTransform());
+		Renderer::drawRect(0, 0, mSize.x(), mSize.y(), color);
+	}
+
+	GuiComponent::render(parentTrans);
 }
 
 void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std::string& iconName)
@@ -164,7 +196,7 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 			iconPath = ":/game.svg";
 	}
 
-	if (iconPath.empty() && Settings::getInstance()->getBool("SwitchMenus"))
+	if (iconPath.empty() && pageStyle())
 		iconPath = defaultMenuIcon(iconName);
 
 	if (!iconPath.empty())
@@ -301,7 +333,7 @@ void MenuComponent::setTitle(const std::string& title, const std::shared_ptr<Fon
 	mTitle->setText(Utils::String::toUpper(title));
 	
 	if (font != nullptr)
-		mTitle->setFont(font);
+		mTitle->setFont(pageStyle() ? UiMetrics::atLeast(font, std::round(UiMetrics::unit() * 0.028f * 1.2f)) : font);
 }
 
 void MenuComponent::setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle)
@@ -374,7 +406,7 @@ void MenuComponent::setSubTitle(const std::string& text)
 
 		mSubtitle = std::make_shared<TextComponent>(mWindow, 
 			Utils::String::toUpper(Utils::FileSystem::getFileName(text)),
-			theme->TextSmall.font, theme->TextSmall.color, ALIGN_CENTER);
+			theme->TextSmall.font, theme->TextSmall.color, pageStyle() ? ALIGN_LEFT : ALIGN_CENTER);
 
 		mHeaderGrid->setEntry(mSubtitle, Vector2i(0, 1), false, true);
 	}
@@ -466,7 +498,14 @@ void MenuComponent::onSizeChanged()
 		mGrid.setRowHeight(1, titleHeight * 2);
 	}
 
-	mGrid.setSize(mSize);
+	if (pageStyle())
+	{
+		// (the page has a margin at each side)
+		mGrid.setPosition(pageMargin(), 0);
+		mGrid.setSize(mSize.x() - 2 * pageMargin(), mSize.y());
+	}
+	else
+		mGrid.setSize(mSize);
 
 	// Fix size if the Title Image replaces the title
 	if (mTitleImage != nullptr && (mTitle == nullptr || !mTitle->isVisible()))

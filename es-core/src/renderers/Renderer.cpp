@@ -1256,8 +1256,11 @@ namespace Renderer
 		if (!menus.empty())
 			return menus == "true";
 
-		//return true;
+#ifdef __ANDROID__
+		return true; // (the menus take the whole screen: pages that come in one over the other)
+#else
 		return isSmallScreen();
+#endif
 	}
 
 	// The menus of Start and Select: fonts 7 % smaller than the base scale and rows 5 % taller than they were

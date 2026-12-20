@@ -942,7 +942,7 @@ void HomeView::activateDock(int index)
 
 	case DOCK_START:
 		if (!UIModeController::getInstance()->isUIModeKid())
-			ViewController::get()->openMenu();
+			window->pushGui(new GuiMenu(window));
 		break;
 
 	case DOCK_POWER:

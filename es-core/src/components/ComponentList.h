@@ -111,9 +111,6 @@ public:
 
 	inline void setReadOnly(bool value) { mReadOnly = value; }
 
-	// The rows are at least that tall (the pages of the menus like the Switch's, whose rows are as tall as the sections')
-	inline void setMinRowHeight(float height) { mMinRowHeight = height; }
-
 protected:
 	void onCursorChanged(const CursorState& state) override;
 	void onScroll(int amt) override;
@@ -157,7 +154,6 @@ private:
 	bool      mSlopPassed = false; // it has travelled enough to be a drag and not a tap
 	bool	  mIsDragging;
 	bool	  mReadOnly;
-	float	  mMinRowHeight = 0;
 };
 
 #endif // ES_CORE_COMPONENTS_COMPONENT_LIST_H

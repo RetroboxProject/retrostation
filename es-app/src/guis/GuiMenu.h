@@ -8,7 +8,6 @@
 #include "components/OptionListComponent.h"
 #include <SystemData.h>
 #include "KeyboardMapping.h"
-#include "guis/SwitchStyle.h"
 #include "utils/VectorEx.h"
 
 class MusicService;
@@ -29,14 +28,10 @@ struct DecorationSetInfo
 class GuiMenu : public GuiComponent
 {
 public:
-        // hosted: the menu is the view of the main screen (MenuView), not a window over the views
-        GuiMenu(Window* window, bool animate = true, bool hosted = false);
+        GuiMenu(Window* window, bool animate = true);
         ~GuiMenu();
 
         bool input(InputConfig* config, Input input) override;
-
-        // The menu is made again (what it offers changed): the same menu, new
-        static void reopen(GuiMenu* menu, Window* window, bool animate = true);
 
         void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
@@ -114,12 +109,6 @@ private:
 
         MenuComponent mMenu;
         std::shared_ptr<TextComponent> mVersion;
-        bool mHosted;
-        void closeMenu(); // (the menu is closed: it goes away, or gives the main screen back)
-        bool mPage = false;                    // (the menu like the Switch's: a page over the whole screen)
-        std::unique_ptr<SwitchStyle> mStyle;
-
-
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
         static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");

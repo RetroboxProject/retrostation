@@ -145,35 +145,13 @@
 
 GuiMenu::~GuiMenu()
 {
-	if (!mHosted)
-		ViewController::menuClosed();
+	ViewController::menuClosed();
 }
 
-void GuiMenu::closeMenu()
-{
-	if (mHosted)
-		ViewController::get()->closeMenu();
-	else
-		delete this;
-}
-
-void GuiMenu::reopen(GuiMenu* menu, Window* window, bool animate)
-{
-	if (menu != nullptr && menu->mHosted && ViewController::hasInstance())
-	{
-		ViewController::get()->rebuildMenu();
-		return;
-	}
-
-	delete menu;
-	window->pushGui(new GuiMenu(window, animate));
-}
-
-GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str()), mHosted(hosted)
+GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str())
 {
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
-	if (!mHosted)
-		ViewController::menuOpened();
+	ViewController::menuOpened();
 	// MAIN MENU
 	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 
@@ -196,18 +174,20 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	// Where the main screen can go from here: not offered in Home, which has its own ways (the dock)
 	if (ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_HOME)
 	{
-		MainTab tab = ViewController::get()->getContextTab();
+		MainTab tab = ViewController::get()->getTab();
 
 		if (GameSession::isActive() && tab != TAB_GAME)
 			addEntry(_("OPEN GAME"), false, [this]
 			{
-				if (!mHosted) { delete this; ViewController::menuNavigated(); }
+				delete this;
+				ViewController::menuNavigated();
 				ViewController::get()->goToTab(TAB_GAME);
 			}, "iconGame");
 
 		addEntry(_("HOME"), false, [this]
 		{
-			if (!mHosted) { delete this; ViewController::menuNavigated(); }
+			delete this;
+			ViewController::menuNavigated();
 			ViewController::get()->closeScreen(); // (the statistics, the gallery or the apps)
 			ViewController::get()->goToTab(TAB_HOME);
 		}, "iconHome");
@@ -215,7 +195,8 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 		if (tab == TAB_GAME)
 			addEntry(_("GAMES LIBRARY"), false, [this]
 			{
-				if (!mHosted) { delete this; ViewController::menuNavigated(); }
+				delete this;
+				ViewController::menuNavigated();
 				ViewController::get()->goToTab(TAB_LIBRARY);
 			}, "iconGames");
 	}
@@ -269,7 +250,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 #endif
 
 		// the scraper is only for the games: the library has it, not Home, the stats or the others
-		if (!ViewController::get()->tabsEnabled() || ViewController::get()->getContextTab() == TAB_LIBRARY)
+		if (!ViewController::get()->tabsEnabled() || ViewController::get()->getTab() == TAB_LIBRARY)
 			addEntry(_("SCRAPER").c_str(), true, [this] { openScraperSettings(); }, "iconScraper");
 
 		if (SystemConf::getInstance()->getBool(Romm::CONF_ENABLED, false))
@@ -295,15 +276,6 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	addChild(&mMenu);
 	addVersionInfo();
 	setSize(mMenu.getSize());
-
-	// the menu like the Switch's: a page over the whole screen, with the list in it
-	if (SwitchStyle::enabled())
-	{
-		mPage = true;
-		setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-		setPosition(0, 0);
-		return;
-	}
 
 	if (animate)
 	{
@@ -429,7 +401,7 @@ bool GuiMenu::input(InputConfig* config, Input input)
 
 	if((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("start", input)) && input.value != 0)
 	{
-		closeMenu();
+		delete this;
 		return true;
 	}
 
@@ -751,12 +723,9 @@ bool GuiMenu::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<
 
 bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 {
-	if (mPage)
-		return true; // (no touch in the page yet)
-
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
-		closeMenu();
+		delete this;
 		return true;
 	}
 
@@ -766,21 +735,7 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 void GuiMenu::render(const Transform4x4f& parentTrans)
 {
-	if (mPage)
-	{
-		if (mStyle == nullptr)
-			mStyle.reset(new SwitchStyle(mWindow));
-
-		mStyle->renderPage(parentTrans * getTransform(), _("MAIN MENU"), mMenu.getList());
-
-		// (the menu has buttons that are not drawn in the page: the cursor does not go to them)
-		if (mMenu.isCursorToButtons())
-			mMenu.setCursorToList();
-	}
-	else
-		GuiComponent::render(parentTrans);
-
-	// (as a section of the main screen it has the indicators of the system already: the view draws them)
-	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans, mPage);
+	GuiComponent::render(parentTrans);
+	if (getTag() == "statusmenu" && ViewController::hasInstance())
+		ViewController::get()->renderStatusBar(parentTrans, Renderer::ScreenSettings::fullScreenMenus());
 }

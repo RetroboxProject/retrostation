@@ -25,9 +25,6 @@ GuiSettings::GuiSettings(Window* window,
 {
 	addChild(&mMenu);
 
-	mTitleText = title;
-	mPlainPage = tabbedUI || (!customButton.empty() && func != nullptr && customButton != "-----");
-
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
 
@@ -83,6 +80,7 @@ int GuiSettings::getTabIndex()
 
 GuiSettings::~GuiSettings()
 {
+	
 }
 
 // Closes everything over the main view. A settings menu closed from here keeps what was changed in it (and tells what
@@ -483,45 +481,22 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 }
 
 // (the menus of Start and Select show the indicators of the system over the library)
-bool GuiSettings::usesPageStyle() const
+void GuiSettings::render(const Transform4x4f& parentTrans)
 {
-	return !mPlainPage && SwitchStyle::enabled();
-}
+	const bool page = Renderer::ScreenSettings::fullScreenMenus();
 
-void GuiSettings::renderPage(const Transform4x4f& parentTrans)
-{
-	if (mPageStyle == nullptr)
-		mPageStyle.reset(new SwitchStyle(mWindow));
-
-	// the page comes in from the right, over the one that opened it
-	Transform4x4f trans = parentTrans * getTransform();
-	if (mSlideIn < PAGE_SLIDE_TIME)
+	// a page that takes the whole screen comes in from the right, over the one that opened it
+	Transform4x4f trans = parentTrans;
+	if (page && mSlideIn < PAGE_SLIDE_TIME)
 	{
 		const float t = (float)mSlideIn / PAGE_SLIDE_TIME;
 		const float eased = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
 		trans.translate(Vector3f(std::round((1.0f - eased) * (float)Renderer::getScreenWidth()), 0, 0));
 	}
 
-	mPageStyle->renderPage(trans, mTitleText, mMenu.getList());
+	GuiComponent::render(trans);
 
-	// (the buttons of the menu are not drawn in a page of its own, so the cursor does not go to them)
-	if (mMenu.isCursorToButtons())
-		mMenu.setCursorToList();
-
-	// (the indicators of the system go over it, as they do over the menu)
-	if (ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans, true);
-}
-
-void GuiSettings::render(const Transform4x4f& parentTrans)
-{
-	if (usesPageStyle())
-	{
-		renderPage(parentTrans);
-		return;
-	}
-
-	GuiComponent::render(parentTrans);
-	if (getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans);
+	// (a page over the whole screen has the indicators of the system over it)
+	if ((page || getTag() == "statusmenu") && ViewController::hasInstance())
+		ViewController::get()->renderStatusBar(parentTrans, page);
 }

@@ -90,13 +90,6 @@ public:
 	void goHomeFromSystem();
 	MainTab getTab() const { return mTab; }
 
-	// The menu of Start is a section of its own: it is opened from the one that is in front and gives it back when it closes.
-	// What the menu offers depends on where it was opened from: that is the context tab (the tab itself, when it is not the menu)
-	void openMenu();
-	void closeMenu();
-	void rebuildMenu(); // (what it offers changed: it is made again)
-	MainTab getContextTab() const { return mTab == TAB_MENU ? mMenuReturn : mTab; }
-
 	// The menu of Start gives back the view it was opened from when it goes away, whatever it did meanwhile
 	// (reloading the themes or the games rebuilds the views and leaves the library in front)
 	static void menuOpened();
@@ -224,8 +217,6 @@ private:
 	std::shared_ptr<GuiComponent> mStatsView;   // below Home
 	std::shared_ptr<GuiComponent> mGalleryView; // below Home
 	std::shared_ptr<GuiComponent> mAppsView; // below Home
-	std::shared_ptr<GuiComponent> mMenuView;
-	MainTab mMenuReturn = TAB_HOME; // where the menu was opened from
 	std::shared_ptr<GameView> mGameView;
 	MainTab mTab;
 
