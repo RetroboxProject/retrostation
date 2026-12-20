@@ -215,11 +215,21 @@ jobs:
           distribution: jetbrains
           java-version: '21'
 
-      # The wrapper is not in the repository: the version is the one of android/gradle/wrapper
+      # The wrapper (gradlew, its jar) is not in the repository, but its properties are: the Gradle that the
+      # Android plugin asks for is read from them, so that this file never has a version to keep up to date
+      - name: Read the Gradle version
+        id: gradle
+        run: |
+          url="$(sed -n 's/^distributionUrl=//p' android/gradle/wrapper/gradle-wrapper.properties)"
+          version="$(sed -E 's|.*/gradle-([0-9][0-9.]*)-(bin\|all)\.zip$|\1|' <<<"${url}")"
+          [[ "${version}" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "No Gradle version in: ${url}" >&2; exit 1; }
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "Gradle ${version}"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.13'
+          gradle-version: ${{ steps.gradle.outputs.version }}
 
       # The runner has the SDK; the licenses are accepted so that Gradle can fetch what it asks for (the
       # platform, the build tools), and the NDK and CMake are the versions of android/app/build.gradle.kts
