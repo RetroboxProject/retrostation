@@ -342,8 +342,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		x -= w * (lift - 1.0f) / 2.0f;
 		y -= h * (lift - 1.0f) / 2.0f;
 
-		Renderer::setMatrix(trans);
-		drawShadow(x, y, w * lift, h * lift, uiRadius(), cell * 0.25f, 0.35f);
+		// (no shadow under it: it only grows)
 		renderTile(trans, floating, x, y, w, h, lift, lift);
 	}
 
