@@ -780,5 +780,5 @@ void GuiMenu::render(const Transform4x4f& parentTrans)
 		GuiComponent::render(parentTrans);
 
 	if (getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans);
+		ViewController::get()->renderStatusBar(parentTrans, mLayout != nullptr);
 }

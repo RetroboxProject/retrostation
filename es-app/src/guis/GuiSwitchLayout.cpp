@@ -11,6 +11,7 @@
 #include "UiMetrics.h"
 #include "LocaleES.h"
 #include <algorithm>
+#include <map>
 
 namespace
 {
@@ -40,6 +41,50 @@ namespace
 
 		return text;
 	}
+
+	// What each entry of the main menu is drawn with when the theme has no icon of its own for it
+	std::string defaultIcon(const std::string& name)
+	{
+		static const std::map<std::string, std::string> icons =
+		{
+			{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
+			{ "iconControllers", ":/menu/controllers.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
+			{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
+			{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
+			{ "iconQuit", ":/menu/quit.svg" }
+		};
+
+		auto it = icons.find(name);
+		return it == icons.cend() ? "" : it->second;
+	}
+
+	// The settings in the panel are drawn with the text as big as the one of the sections: while their rows are built, the fonts
+	// of the menus are at least the ones of the overlay (the rows keep the font they are built with)
+	class BiggerFonts
+	{
+	public:
+		BiggerFonts() : mTheme(ThemeData::getMenuTheme())
+		{
+			mText = mTheme->Text.font;
+			mSmall = mTheme->TextSmall.font;
+			mGroup = mTheme->Group.font;
+
+			mTheme->Text.font = UiMetrics::atLeast(mText, UiMetrics::medium());
+			mTheme->TextSmall.font = UiMetrics::atLeast(mSmall, UiMetrics::small());
+			mTheme->Group.font = UiMetrics::atLeast(mGroup, UiMetrics::small());
+		}
+
+		~BiggerFonts()
+		{
+			mTheme->Text.font = mText;
+			mTheme->TextSmall.font = mSmall;
+			mTheme->Group.font = mGroup;
+		}
+
+	private:
+		std::shared_ptr<ThemeData::ThemeMenu> mTheme;
+		std::shared_ptr<Font> mText, mSmall, mGroup;
+	};
 
 	void drawFrame(float x, float y, float w, float h, float t, unsigned int color)
 	{
@@ -95,6 +140,7 @@ SwitchLayout::SwitchLayout(Window* window, GuiComponent* owner)
 	auto font = ThemeData::getMenuTheme()->Text.font;
 	mRowH = std::max(std::round(h * 0.085f), std::round(UiMetrics::medium() * 2.3f));
 	(void)font;
+	mIconSize = std::round(UiMetrics::medium() * 1.3f);
 }
 
 SwitchLayout::~SwitchLayout()
@@ -122,6 +168,18 @@ void SwitchLayout::addEntry(const std::string& name, bool arrow, const std::func
 	if (EsLocale::isRTL())
 		entry.label->setHorizontalAlignment(ALIGN_RIGHT);
 
+	std::string iconPath = theme->getMenuIcon(iconName);
+	if (iconPath.empty())
+		iconPath = defaultIcon(iconName);
+
+	if (!iconPath.empty())
+	{
+		entry.icon = std::make_shared<ImageComponent>(mWindow, true);
+		entry.icon->setImage(iconPath);
+		entry.icon->setColorShift(theme->Text.color);
+		entry.icon->setResize(0, mIconSize);
+	}
+
 	mEntries.push_back(entry);
 }
 
@@ -138,7 +196,8 @@ void SwitchLayout::finish()
 	for (auto& entry : mEntries)
 	{
 		const float padding = std::round(mRowH * 0.4f);
-		entry.label->setSize(mNavW - 2 * padding, mRowH);
+		const float icons = entry.icon != nullptr ? mIconSize + std::round(padding * 0.6f) : 0;
+		entry.label->setSize(mNavW - 2 * padding - icons, mRowH);
 	}
 
 	mWanted = 0;
@@ -256,6 +315,7 @@ void SwitchLayout::showSection(int index)
 	if (index < 0 || index >= (int)mEntries.size() || !mEntries[index].preview)
 		return;
 
+	BiggerFonts fonts;
 	Capture capture(this, true);
 	mEntries[index].func();
 }
@@ -268,6 +328,7 @@ void SwitchLayout::openSection(int index)
 	mShown = index;
 
 	{
+		BiggerFonts fonts;
 		Capture capture(this, false);
 		mEntries[index].func();
 	}
@@ -296,6 +357,10 @@ void SwitchLayout::moveCursor(int amount)
 
 bool SwitchLayout::input(InputConfig* config, Input input)
 {
+	// (a release of the d-pad or of a stick does not always tell which direction it was: any release stops the repeat)
+	if (input.value == 0)
+		mHeld = 0;
+
 	if (mFocusPane)
 	{
 		if (config->isMappedTo(BUTTON_BACK, input))
@@ -325,6 +390,7 @@ bool SwitchLayout::input(InputConfig* config, Input input)
 
 		bool handled;
 		{
+			BiggerFonts fonts;
 			Capture capture(this, false);
 			mInInput = true;
 			handled = list->input(config, input);
@@ -408,6 +474,7 @@ void SwitchLayout::update(int deltaTime)
 
 	if (!mPanes.empty())
 	{
+		BiggerFonts fonts;
 		Capture capture(this, false);
 		mInInput = true; // (what the page does by itself, as reloading, can replace it)
 		mPanes.back()->update(deltaTime);
@@ -441,7 +508,18 @@ void SwitchLayout::renderNav(const Transform4x4f& trans)
 		}
 
 		auto label = mEntries[i].label;
-		label->setPosition(mMargin + padding, y);
+		float x = mMargin + padding;
+
+		if (mEntries[i].icon != nullptr)
+		{
+			auto icon = mEntries[i].icon;
+			icon->setColorShift(i == mCursor && !mFocusPane ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
+			icon->setPosition(x, y + std::round((mRowH - mIconSize) / 2.0f));
+			icon->render(trans);
+			x += mIconSize + std::round(padding * 0.6f);
+		}
+
+		label->setPosition(x, y);
 		label->setColor(i == mCursor && !mFocusPane ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
 		label->render(trans);
 	}

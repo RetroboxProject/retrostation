@@ -47,6 +47,7 @@ private:
 		bool arrow;
 		bool preview;
 		std::shared_ptr<TextComponent> label;
+		std::shared_ptr<ImageComponent> icon;
 	};
 
 	struct HelpItem
@@ -107,7 +108,7 @@ private:
 	std::string mHelpKey;
 
 	// the layout, in pixels
-	float mMargin, mHeaderH, mNavW, mNavTop, mNavBottom, mRowH, mPaneX, mPaneW, mHelpTop, mHelpH, mLine, mBorder;
+	float mMargin, mHeaderH, mNavW, mIconSize, mNavTop, mNavBottom, mRowH, mPaneX, mPaneW, mHelpTop, mHelpH, mLine, mBorder;
 };
 
 #endif

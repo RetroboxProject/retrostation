@@ -1726,9 +1726,10 @@ MainScreen ViewController::getScreen() const
 	return SCREEN_HOME;
 }
 
-void ViewController::renderStatusBar(const Transform4x4f& trans)
+void ViewController::renderStatusBar(const Transform4x4f& trans, bool force)
 {
-	if (tabsEnabled() && mStatusBar != nullptr && mTab == TAB_LIBRARY)
+	// (forced: a menu that covers the whole screen draws them over itself, whatever the section is)
+	if (tabsEnabled() && mStatusBar != nullptr && (mTab == TAB_LIBRARY || force))
 		mStatusBar->render(trans, true);
 }
 
