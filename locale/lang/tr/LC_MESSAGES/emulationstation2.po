@@ -13,6 +13,155 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.6\n"
 
+msgid "Searching for controllers..."
+msgstr ""
+
+#, c-format
+msgid "Pairing %s..."
+msgstr ""
+
+#, c-format
+msgid "%s paired"
+msgstr ""
+
+#, c-format
+msgid "Could not pair %s"
+msgstr ""
+
+msgid "DOWNLOADING"
+msgstr "İNDİRİLİYOR"
+
+msgid "THEME INSTALLED SUCCESSFULLY"
+msgstr "TEMA BAŞARIYLA KURULDU"
+
+msgid "AN ERROR OCCURRED"
+msgstr "BİR HATA OLUŞTU"
+
+msgid "THEME UNINSTALLED SUCCESSFULLY"
+msgstr "TEMA BAŞARIYLA KALDIRILDI"
+
+msgid "BEZELS INSTALLED SUCCESSFULLY"
+msgstr "ÇERÇEVELER BAŞARIYLA KURULDU"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "ÇERÇEVELER BAŞARIYLA KALDIRILDI"
+
+msgid "PACKAGE INSTALLED SUCCESSFULLY"
+msgstr "PAKET BAŞARIYLA KURULDU"
+
+msgid "PACKAGE REMOVED SUCCESSFULLY"
+msgstr "PAKET BAŞARIYLA KALDIRILDI"
+
+msgid "FAVORITES"
+msgstr "FAVORİLER"
+
+msgid "GENRE"
+msgstr "TÜR"
+
+msgid "TAG"
+msgstr "ETİKET"
+
+msgid "FAMILY"
+msgstr "AİLE"
+
+msgid "PLAYERS"
+msgstr "OYUNCULAR"
+
+msgid "PUBLISHER/DEVELOPER"
+msgstr "YAYINCI/GELİŞTİRİCİ"
+
+msgid "RATING"
+msgstr "DERECE"
+
+msgid "YEAR"
+msgstr "YIL"
+
+msgid "LANGUAGE"
+msgstr "DİL"
+
+msgid "REGION"
+msgstr "ÜLKE"
+
+msgid "KIDGAME"
+msgstr "ÇOCUK OYUNU"
+
+msgid "ALREADY PLAYED"
+msgstr "ÖNCEDEN OYNANMIŞ"
+
+msgid "HAS ACHIEVEMENTS"
+msgstr "BAŞARIM MEVCUT"
+
+msgid "VERTICAL"
+msgstr "DİKEY"
+
+msgid "LIGHTGUN"
+msgstr "HAFİF SİLAH"
+
+msgid "STEERING WHEEL"
+msgstr "DİREKSİYON"
+
+# Bu donanımı adlandırmayın lütfen, olduğu gibi kalması gerekiyor.
+msgid "TRACKBALL"
+msgstr "TRACKBALL"
+
+# SPINNER bir cihaz adı, çevirmeyin lütfen.
+msgid "SPINNER"
+msgstr "SPINNER"
+
+msgid "DOWNLOADED"
+msgstr "İNDİRİLDİ"
+
+msgid "HAVING MEDIAS"
+msgstr "MEDYALARINIZ"
+
+msgid "MISSING MEDIAS"
+msgstr "KAYIP MEDYALAR"
+
+msgid "SEARCH"
+msgstr "ARA"
+
+msgid "FINISHED"
+msgstr "TAMAMLANDI"
+
+msgid "SLOW"
+msgstr "YAVAŞ"
+
+msgid "NOT WORKING"
+msgstr "ÇALIŞMIYOR"
+
+msgid "BUGGY"
+msgstr "HATALI"
+
+msgid "LIKED"
+msgstr "BEĞENİLDİ"
+
+msgid "DISLIKED"
+msgstr "BEĞENİLMEDİ"
+
+msgid "UPDATE AVAILABLE"
+msgstr "GÜNCELLEME MEVCUT"
+
+msgid "SCANNING BLUETOOTH"
+msgstr "BLUETOOTH TARANIYOR"
+
+msgid "Searching for devices..."
+msgstr "Cihazlar aranıyor..."
+
+msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
+msgstr "BLUETOOTH ARAMASI ZATEN DEVAM EDİYOR."
+
+msgid "FORMATTING DEVICE"
+msgstr "CİHAZ BİÇİMLENDİRİLİYOR"
+
+msgid "Formatting"
+msgstr "Biçimlendiriliyor"
+
+msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
+msgstr "İŞLEMİ TAMAMLAMAK İÇİN SİSTEM YENİDEN BAŞLATILMALI"
+
+msgid "A DRIVE IS ALREADY BEING FORMATTED."
+msgstr "BİR SÜRÜCÜ ZATEN BİÇİMLENDİRİLMİŞ."
+
 msgid "Searching"
 msgstr "Aranıyor"
 
@@ -37,9 +186,6 @@ msgstr "Değerlendirme"
 msgid "NO GAMES FOUND - SKIP"
 msgstr "OYUN BULUNAMADI - ATLA"
 
-msgid "AN ERROR OCCURRED"
-msgstr "BİR HATA OLUŞTU"
-
 msgid "RETRY"
 msgstr "TEKRAR DENE"
 
@@ -58,26 +204,74 @@ msgstr "ARAMA YAP"
 msgid "ACCEPT RESULT"
 msgstr "SONUCU ONAYLA"
 
-msgid "Full"
-msgstr "Tam"
+msgid "SCROLL"
+msgstr "KAYDIR"
 
-msgid "Kiosk"
-msgstr "Kiosk"
+msgid "ZOOM"
+msgstr "YAKINLAŞTIR"
 
-msgid "Kid"
-msgstr "Çocuk"
+msgid "CLOSE"
+msgstr "KAPAT"
 
-msgid "Basic"
-msgstr "Basit"
+msgid "OK"
+msgstr "TAMAM"
 
-msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
-msgstr ""
-"UYARI: ŞU ANDA AYARLI OLAN EMÜLATOR/ÇEKİRDEK BU OYUNUN DOSYA BİÇİMİNİ "
-"DESTEKLEMEZ.\n"
-"YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
+msgid "BACKUP USER DATA"
+msgstr "KULLANICI VERİLERİNİ YEDEKLE"
+
+msgid "TARGET DEVICE"
+msgstr "HEDEF CİHAZ"
+
+msgid "NO DEVICE FOUND"
+msgstr "CİHAZ BULUNAMADI"
+
+msgid "START"
+msgstr "BAŞLAT"
+
+msgid "BACK"
+msgstr "GERİ"
+
+msgid "THE BEZEL PROJECT"
+msgstr "ÇERÇEVE PROJESİ"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "SEÇİLİ ÇERÇEVELERİ KUR/KALDIR"
+
+msgid "PLEASE WAIT"
+msgstr "LÜTFEN BEKLEYİN"
+
+msgid "UPDATE"
+msgstr "GÜNCELLE"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' İNDİRME KUYRUĞUNA EKLENDİ"
+
+msgid "REMOVE"
+msgstr "KALDIR"
+
+msgid "INSTALL"
+msgstr "KUR"
+
+#, c-format
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ŞU ANDA İNDİRME KUYRUĞUNDA"
+
+msgid "DEVICE OPTIONS"
+msgstr "CİHAZ SEÇENEKLERİ"
+
+msgid "DISCONNECT"
+msgstr "BAĞLANTIYI KES"
+
+msgid "CONNECT"
+msgstr "BAĞLAN"
+
+msgid "FORGET"
+msgstr "UNUT"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "UNUTMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ '%s' ?"
 
 msgid "YES"
 msgstr "EVET"
@@ -85,173 +279,171 @@ msgstr "EVET"
 msgid "NO"
 msgstr "HAYIR"
 
-msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
-msgstr ""
-"UYARI: SİSTEMDE EKSİK BIOS DOSYALARI VAR VE OYUN DOĞRU ÇALIŞMAYABİLİR.\n"
-"YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
-
-msgid "Preloading UI"
-msgstr "Arayüz önyükleniyor"
-
-msgid "Loading theme"
-msgstr "Tema yükleniyor"
-
-msgid "Loading gamelists"
-msgstr "Oyun listeleri yükleniyor"
-
-msgid "Loading..."
-msgstr "Yükleniyor..."
-
-msgid "MENU"
-msgstr "MENÜ"
-
-msgid "SYSTEM INFO"
-msgstr "SİSTEM BİLGİSİ"
-
-msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
-msgstr "HATA: TÜM SİSTEMLER GİZLİ, TÜMÜ TEKRAR GÖSTERİLECEK"
-
-msgid "OK"
-msgstr "TAMAM"
-
-msgid "QUICK SEARCH"
-msgstr "HIZLI ARAMA"
-
-msgid "YOU ARE NOT CONNECTED TO A NETWORK"
-msgstr "BİR AĞA BAĞLI DEĞİLSİNİZ"
-
-msgid "GO TO LETTER"
-msgstr "BAŞLIĞA GİT"
-
-msgid "COLLECTIONS"
-msgstr "KOLEKSİYONLAR"
-
-msgid "GO TO MANUFACTURER"
-msgstr "YAPIMCIYA GİT"
-
-msgid "GO TO HARDWARE"
-msgstr "DONANIMA GİT"
-
-msgid "GO TO DECADE"
-msgstr "YILA GİT"
-
-msgid "Unknown"
-msgstr "Bilinmeyen"
-
-msgid "CONFIGURATION"
-msgstr "YAPILANDIRMA"
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgstr "'%s' ile BAĞLANMAK İSTİYOR MUSUN?"
 
 #, c-format
-msgid "%i COLLECTION"
-msgid_plural "%i COLLECTIONS"
-msgstr[0] "%i KOLEKSİYON"
-msgstr[1] "%i KOLEKSİYON"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgstr "'%s' ile BAĞLANTIYI KESMEK İSTİYOR MUSUN?"
+
+msgid "BLUETOOTH DEVICE LIST"
+msgstr "BLUETOOTH CİHAZ LİSTESİ"
+
+msgid "REMOVE ALL"
+msgstr "TÜMÜNÜ KALDIR"
+
+msgid "NO BLUETOOTH DEVICES FOUND"
+msgstr "BLUETOOTH CİHAZI BULUNAMADI"
+
+msgid " (Connected)"
+msgstr " (Bağlandı)"
+
+msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
+msgstr "BLUETOOTH CİHAZLARI SİLİNDİ."
 
 #, c-format
-msgid "%i ITEM"
-msgid_plural "%i ITEMS"
-msgstr[0] "%i ÖĞE"
-msgstr[1] "%i ÖĞE"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgstr "BUNU SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ '%s' ?"
 
-#, c-format
-msgid "%i GAME"
-msgid_plural "%i GAMES"
-msgstr[0] "%i OYUN"
-msgstr[1] "%i OYUN"
+msgid "PAIR A BLUETOOTH DEVICE"
+msgstr "BİR BLUETOOTH CİHAZI EŞLE"
+
+msgid "PAIR"
+msgstr "EŞLE"
+
+msgid "FAVORITE SONGS"
+msgstr "FAVORİ ŞARKILAR"
+
+msgid "FILE BROWSER"
+msgstr "DOSYA YÖNETİCİSİ"
+
+msgid "RESET"
+msgstr "SIFIRLA"
+
+msgid "PARENT FOLDER"
+msgstr "ÜST KLASÖR"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "EKRAN GÖRÜNTÜSÜ KLASÖRÜ"
 
 msgid "SELECT"
 msgstr "SEÇ"
 
-msgid "NETPLAY"
-msgstr "NETPLAY"
+msgid "FILTER GAMELIST BY"
+msgstr "OYUN LİSTESİNİ FİLTRELE"
 
-msgid "SEARCH"
-msgstr "ARA"
+msgid "EDIT DYNAMIC COLLECTION FILTERS"
+msgstr "DİNAMİK KOLEKSİYON FİLTRESİNİ DÜZENLE"
 
-msgid "RANDOM"
-msgstr "RASGELE"
+msgid "RESET ALL FILTERS"
+msgstr "TÜM FİLTRELERİ SIFIRLA"
 
-msgid "NAVIGATION BAR"
-msgstr "GEZİNTİ ÇUBUĞU"
+msgid "FIND GAMES"
+msgstr "OYUNLARI BUL"
 
-msgid "FILES"
-msgstr "DOSYALAR"
+msgid "Unknown"
+msgstr "Bilinmeyen"
 
-msgid "Last played"
-msgstr "Son oynanma"
+msgid "SYSTEMS"
+msgstr "SİSTEMLER"
 
-msgid "Times played"
-msgstr "Oynanan zaman"
+msgid "INDEX GAMES"
+msgstr "OYUNLARI DİZİNLE"
 
-msgid "Game time"
-msgstr "Oyun zamanı"
+msgid "GAMES TO INDEX"
+msgstr "DİZİNLENECEK OYUNLAR"
 
-msgid "Favorite"
-msgstr "Favori"
+msgid "ALL"
+msgstr "TÜMÜ"
 
-#, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] "Bu klasör %i oyun barındırıyor, içeriği: %s"
-msgstr[1] "Bu klasör %i oyun barındırıyor, içeriği: %s"
+msgid "ONLY MISSING"
+msgstr "SADECE EKSİKLER"
 
-msgid "FILTER GAMES BY TEXT"
-msgstr "METİN OLARAK OYUNLARI LİSTELE"
+msgid "SYSTEMS INCLUDED"
+msgstr "DAHİL OLAN SİSTEMLER"
 
-msgid "Games similar to"
-msgstr "Benzeşen oyunlar"
+msgid "INSTALL ON A NEW DISK"
+msgstr "YENİ BİR DİSKE KUR"
 
-msgid "SYSTEM"
-msgstr "SİSTEM"
+msgid "TARGET ARCHITECTURE"
+msgstr "HEDEF MİMARİ"
 
-msgid "CHOOSE"
-msgstr "SEÇ"
+msgid "ARE YOU SURE?"
+msgstr "EMİN MİSİN?"
 
-msgid "BACK"
-msgstr "GERİ"
+msgid "NETWORK REQUIRED"
+msgstr "AĞ GEREKLİ"
 
-msgid "SAVESTATES (HOLD)"
-msgstr "DURUM KAYITLARI (TUT)"
+msgid "INVALID PARAMETERS"
+msgstr "GEÇERSİZ PARAMETRELER"
 
-msgid "GAME OPTIONS (HOLD)"
-msgstr "OYUN AYARLARI (TUT)"
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr "DAHİLİ DEPOLAMA BU YERE KURULAMAZ"
 
-msgid "OPTIONS"
-msgstr "SEÇENEKLER"
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr "BU DİSK ANDROİD İÇERİR"
 
-msgid "GAME OPTIONS"
-msgstr "OYUN SEÇENEKLERİ"
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+"BATOCERA, ANDROİD'İN YERİNİ ALMAYACAK, ONUN YANINA KURULACAKTIR. ANDROİD "
+"KULLANICI VERİLERİ BÖLÜMÜ KÜÇÜLTÜLECEK VE SİLİNECEKTİR: ANDROİD'DE DEPOLANAN "
+"UYGULAMALAR, OYUNLAR, FOTOĞRAFLAR VE DİĞER TÜM DOSYALAR KAYBOLACAKTIR. "
+"ANDROİD'İN KENDİSİ KURULU KALACAK VE YENİDEN SIFIRLANMIŞ BİR CİHAZ GİBİ "
+"BAŞLAYACAKTIR."
 
-msgid "FAVORITE"
-msgstr "FAVORİ"
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr "DEVAM ETMEDEN ÖNCE SAKLAMAK İSTEDİĞİNİZ HER ŞEYİ YEDEKLEYİN."
 
-msgid "SAVESTATES"
-msgstr "DURUM KAYITLARI"
+msgid "CONTINUE?"
+msgstr "DEVAM ET?"
 
-#, c-format
-msgid "Back to %s"
-msgstr "%s Geri dön"
+msgid "INSTALL TO INTERNAL STORAGE"
+msgstr "DAHİLİ DEPOLAMA BİRİMİNE YÜKLE"
 
-msgid "No Entries Found"
-msgstr "Girdi Bulunamadı"
+msgid "ANDROID"
+msgstr "ANDROİD"
 
-msgid "PAD TO KEYBOARD CONFIGURATION"
-msgstr "KOL İLE KLAVYE YAPILANDIRMASI"
+msgid "ANDROID STORAGE SIZE"
+msgstr "ANDROİD DEPOLAMA BOYUTU"
 
-msgid "SELECT ACTIONS TO CHANGE"
-msgstr "DEĞİŞTİRİLECEK EYLEMLERİ SEÇİN"
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+"Android kullanıcı verileri silinir, Batocera ise geri kalan kısmı kullanır."
 
-msgid "SAVE"
-msgstr "KAYDET"
+msgid "DATA"
+msgstr "VERİ"
 
-msgid "DELETE"
-msgstr "SİL"
+msgid "COPY FROM THE SD CARD"
+msgstr "SD KARTTAN KOPYALA"
 
-msgid "CLOSE"
-msgstr "KAPAT"
+msgid "EVERYTHING"
+msgstr "HER ŞEY"
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr "YALNIZCA AYARLAR VE BIOS"
+
+msgid "NOTHING"
+msgstr "HİÇBİR ŞEY"
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr "DAHİLİ DEPOLAMA BİRİMİNE KURMADAN ÖNCE ŞARJ CİHAZINI TAKIN."
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr "SEÇİLEN VERİLER DAHİLİ DEPOLAMA ALANINA SIĞMIYOR."
+
+msgid "START THE INSTALL?"
+msgstr "KURULUM BAŞLATILSIN MI?"
+
+msgid "ADD COMBINATION KEY"
+msgstr "KOMBİNASYON TUŞU EKLE"
+
+msgid "KEYBOARDTOPADS"
+msgstr "KLAVYE ÜST PANELİ"
 
 msgid "PLAYER 1"
 msgstr "OYUNCU 1"
@@ -264,133 +456,6 @@ msgstr "OYUNCU 3"
 
 msgid "PLAYER 4"
 msgstr "OYUNCU 4"
-
-msgid "COMBINATIONS"
-msgstr "KOMBİNASYONLAR"
-
-msgid "MOUSE CURSOR"
-msgstr "FARE İMLECİ"
-
-msgid "EMULATE MOUSE CURSOR"
-msgstr "FARE İMLECİ EMÜLASYONU"
-
-msgid "LEFT ANALOG STICK"
-msgstr "SOL ANALOG ÇUBUK"
-
-msgid "RIGHT ANALOG STICK"
-msgstr "SAĞ ANALOG ÇUBUK"
-
-msgid "EDIT DESCRIPTION"
-msgstr "AÇIKLAMAYI DÜZENLE"
-
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "BUNU SİLMEK İSTEDİĞİNİZDEN EMİN MİSİNİZ?"
-
-msgid "DELETE MAPPING"
-msgstr "EŞLEMEYİ SİL"
-
-msgid "SAVE CHANGES?"
-msgstr "DEĞİŞİKLİKLERİ KAYDET?"
-
-msgid "ARE YOU SURE?"
-msgstr "EMİN MİSİN?"
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "RETROBAŞARIM AYARLARI"
-
-msgid "SETTINGS"
-msgstr "AYARLAR"
-
-msgid "RETROACHIEVEMENTS"
-msgstr "RETROBAŞARIMLAR"
-
-msgid "USERNAME"
-msgstr "KULLANICI ADI"
-
-msgid "PASSWORD"
-msgstr "ŞİFRE"
-
-msgid "HARDCORE MODE"
-msgstr "HARDCORE MODU"
-
-msgid "Disable loading states, rewind and cheats for more points."
-msgstr ""
-"Daha fazla puan için durum kayıtlarını, geri sarmayı ve hileleri devre dışı "
-"bırakın."
-
-msgid "LEADERBOARDS"
-msgstr "SKOR TAHTALARI"
-
-msgid "Compete in high-score and best time leaderboards (requires hardcore)."
-msgstr ""
-"Yüksek puanlı ve en iyi zaman skor tablolarında yarışın (hardcore "
-"gerektirir)."
-
-msgid "VERBOSE MODE"
-msgstr "AYRINTILI MOD"
-
-msgid "Show achievement progression on game launch and other notifications."
-msgstr ""
-"Oyun başlangıcında ve diğer bildirimlerde başarım ilerlemesini gösterin."
-
-msgid "RICH PRESENCE"
-msgstr "ZENGİN VARLIK"
-
-msgid "ENCORE MODE"
-msgstr "TEKRAR MODU"
-
-msgid "Unlocked achievements can be earned again."
-msgstr "Açılmış başarımlar tekrar kazanılabilir."
-
-msgid "AUTOMATIC SCREENSHOT"
-msgstr "OTOMATİK EKRAN GÖRÜNTÜSÜ"
-
-msgid "Automatically take a screenshot when an achievement is earned."
-msgstr "Başarım kazanıldığında otomatik ekran görüntüsü al."
-
-msgid "CHALLENGE INDICATORS"
-msgstr "ZORLUK GÖSTERGELERİ"
-
-msgid ""
-"Shows icons in the bottom right corner when eligible achievements can be "
-"earned."
-msgstr "Uygun başarımlar kazanılabildiğine sağ alt köşede simgeleri gösterir."
-
-msgid "UNOFFICIAL ACHIEVEMENTS"
-msgstr "GAYRİ RESMİ BAŞARIMLAR"
-
-msgid "Enable unlocking of unofficial achievements."
-msgstr "Gayri resmi başarımların kilidini açmayı etkinleştirin."
-
-msgid "RETROACHIEVEMENTS UNLOCK SOUND"
-msgstr "RETROBAŞARIM KİLİT AÇILMA SESİ"
-
-msgid "none"
-msgstr "yok"
-
-msgid "UNLOCK SOUND"
-msgstr "KİLİT AÇILMA SESİ"
-
-msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
-msgstr "ANA MENÜDE RETROBAŞARIMLAR GİRİŞİNİ GÖSTER"
-
-msgid "View your RetroAchievements stats right from the main menu!"
-msgstr "RetroBaşarım istatistiklerinizi doğrudan ana menüden görüntüleyin!"
-
-msgid "GAME INDEXES"
-msgstr "OYUN DİZİNLERİ"
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr "YENİ OYUNLARI AÇILIŞTA DİZİNLE"
-
-msgid "INDEX GAMES"
-msgstr "OYUNLARI DİZİNLE"
-
-msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
-msgstr "RETROBAŞARIMLAR AKTİF EDİLEMİYOR:"
-
-msgid "KEYBOARDTOPADS"
-msgstr "KLAVYE ÜST PANELİ"
 
 msgid "HOTKEYS"
 msgstr "KISAYOLLAR"
@@ -428,6 +493,12 @@ msgstr "ÇIKIŞ"
 msgid "PAUSE"
 msgstr "DURAKLAT"
 
+msgid "MENU"
+msgstr "MENÜ"
+
+msgid "FILES"
+msgstr "DOSYALAR"
+
 msgid "COIN"
 msgstr "JETON"
 
@@ -442,9 +513,6 @@ msgstr "SONRAKİ YUVA"
 
 msgid "PREVIOUS SLOT"
 msgstr "ÖNCEKİ YUVA"
-
-msgid "RESET"
-msgstr "SIFIRLA"
 
 msgid "SAVE STATE"
 msgstr "DURUMU KAYDET"
@@ -488,206 +556,229 @@ msgstr "KLAVYE AÇ/KAPAT"
 msgid "KEY ASSIGNED TWICE"
 msgstr "TUŞ İKİ KEZ ATANDI"
 
-msgid "ZOOM OUT"
-msgstr "UZAKLAŞ"
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
 
-msgid "ZOOM IN"
-msgstr "YAKINLAŞ"
+msgid "STARTING THE SERVICE..."
+msgstr ""
 
-msgid "MOVE"
-msgstr "TAŞI"
+msgid "ENTER DETAILS"
+msgstr ""
 
-msgid "ZOOM"
-msgstr "YAKINLAŞTIR"
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
 
-msgid "PLEASE WAIT"
-msgstr "LÜTFEN BEKLEYİN"
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr "KODU TELEFONUNUZLA TARAYIN VEYA AÇIN"
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr "ONAY BEKLENİYOR..."
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "PARIS"
+msgstr "PARİS"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEUL"
+
+msgid "NETPLAY SETTINGS"
+msgstr "NETPLAY AYARLARI"
+
+msgid "SETTINGS"
+msgstr "AYARLAR"
+
+msgid "ENABLE NETPLAY"
+msgstr "NETPLAY ETKİNLEŞTİR"
+
+msgid "NICKNAME"
+msgstr "TAKMA İSİM"
+
+msgid "OPTIONS"
+msgstr "SEÇENEKLER"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "OTOMATİK LOBİ OLUŞTUR"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Bir oyun başlatıldığında otomatik olarak Netplay lobisi oluşturulur."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "SADECE ARA SUNUCULU OYUNLARI GÖSTER"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Ara sunucuda bulunan oyunlara giriş şansı daha yüksektir."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "MEVCUT OLMAYAN OYUNLARI GÖSTER"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Bu makinede bulunmayan oyunların odalarını göster."
+
+msgid "GAME INDEXES"
+msgstr "OYUN DİZİNLERİ"
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr "YENİ OYUNLARI AÇILIŞTA DİZİNLE"
+
+msgid "USE RELAY SERVER"
+msgstr "ARA SUNUCU KULLAN"
+
+msgid "NONE"
+msgstr "YOK"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRİD"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM"
+msgstr "ÖZEL"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "ÖZEL ARA SUNUCU"
+
+msgid "CONNECTED"
+msgstr "BAĞLI"
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "NETWORK SETTINGS"
+msgstr "AĞ AYARLARI"
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "ENABLE WI-FI"
+msgstr "WİFİ ETKİNLEŞTİR"
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "IP ADDRESS"
+msgstr "IP ADRESİ"
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
+msgstr ""
 
 #, c-format
-msgid "%d of %d softcore points"
-msgstr "%d - %d softcore puanı"
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
 
-#, c-format
-msgid "%d of %d hardcore points"
-msgstr "%d - %d hardcore puanı"
+msgid "DNS"
+msgstr ""
 
-#, c-format
-msgid "%d%% (%d of %d)"
-msgstr "%d%% (%d da %d)"
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
 
-msgid "Softcore points"
-msgstr "Softcore puanlar"
+msgid "THE OPERATION FAILED."
+msgstr ""
 
-msgid "Points (hardcore)"
-msgstr "Puanlar (hardcore)"
-
-msgid "Rank"
-msgstr "Rütbe"
-
-msgid "VIEW DETAILS"
-msgstr "AYRINTILARI GÖR"
-
-msgid "LAUNCH"
-msgstr "BAŞLAT"
-
-msgid "BLUETOOTH DEVICE LIST"
-msgstr "BLUETOOTH CİHAZ LİSTESİ"
-
-msgid "REMOVE ALL"
-msgstr "TÜMÜNÜ KALDIR"
-
-msgid "NO BLUETOOTH DEVICES FOUND"
-msgstr "BLUETOOTH CİHAZI BULUNAMADI"
-
-msgid " (Connected)"
-msgstr " (Bağlandı)"
-
-msgid "REMOVE"
-msgstr "KALDIR"
-
-msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
-msgstr "BLUETOOTH CİHAZLARI SİLİNDİ."
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
-msgstr "BUNU SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ '%s' ?"
-
-msgid "NO MISSING BIOS FILES"
-msgstr "EKSİK BIOS DOSYASI YOK"
-
-msgid "MISSING BIOS CHECK"
-msgstr "EKSİK BIOS DENETİMİ"
-
-msgid "Installed systems"
-msgstr "Kurulu sistemler"
-
-msgid "All"
-msgstr "Tümü"
+msgid "WI-FI NETWORKS"
+msgstr "WİFİ AĞLARI"
 
 msgid "REFRESH"
 msgstr "YENİLE"
 
-msgid "refresh"
-msgstr "yenile"
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "WİFİ AĞI BULUNAMADI"
 
-msgid "NO MISSING BIOS"
-msgstr "EKSİK BIOS YOK"
+msgid "SIGNAL"
+msgstr ""
 
-msgid "GAMES TO INDEX"
-msgstr "DİZİNLENECEK OYUNLAR"
+msgid "SECURED"
+msgstr ""
 
-msgid "ALL"
-msgstr "TÜMÜ"
+msgid "SAVED"
+msgstr ""
 
-msgid "ONLY MISSING"
-msgstr "SADECE EKSİKLER"
+msgid "NOT SUPPORTED"
+msgstr ""
 
-msgid "SYSTEMS INCLUDED"
-msgstr "DAHİL OLAN SİSTEMLER"
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "WİFİ AĞLARI TARANIYOR"
 
-msgid "START"
-msgstr "BAŞLAT"
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
 
-msgid "REALLY UPDATE?"
-msgstr "GÜNCELLENSİN Mİ?"
+msgid "WI-FI KEY"
+msgstr "WİFİ ANAHTARI"
 
 #, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgid "CONNECTING TO %s"
 msgstr ""
-"ŞU AN KULLANILAN SÜRÜM %s\n"
-"ŞU SÜRÜME GÜNCELLENMESİNİ İSTİYOR MUSUN %s?"
 
 #, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgid "COULD NOT CONNECT TO '%s'."
 msgstr ""
-"RESMİ OLMAYAN SİSTEM DEĞİŞİKLİKLERİ TESPİT EDİLDİ.\n"
-"GÜNCELLEMEK SİSTEMİNİZİ BOZABİLİR.\n"
-"ŞU SÜRÜME GÜNCELLENMESİNİ İSTİYOR MUSUN %s?"
 
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "AĞ BAĞLANTISI GEREKİYOR"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "YENİ GÜNCELLEME YOK"
+msgid "COULD NOT DISCONNECT."
+msgstr ""
 
 #, c-format
-msgid "UPDATING %s"
-msgstr "GÜNCELLENİYOR %s"
-
-msgid "UPDATE IS READY"
-msgstr "GÜNCELLEME HAZIR"
-
-msgid "REBOOT TO APPLY"
-msgstr "UYGULAMAK İÇİN ÖNYÜKLE"
-
-msgid "NOT PAIRED"
-msgstr "EŞLEŞTİRİLMEDİ"
-
-msgid "PAIRED"
-msgstr "EŞLEŞTİRİLDİ"
-
-msgid "PAIRED AS"
-msgstr "OLARAK EŞLEŞTİRİLDİ"
-
-msgid "ROMM"
-msgstr "ROMM"
-
-msgid "SERVER"
-msgstr "SUNUCU"
-
-msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr "KENDİ İMZALI SERTİFİKAYA İZİN VER"
-
-msgid "Only for HTTPS servers using a certificate you created yourself."
+msgid "COULD NOT FORGET '%s'."
 msgstr ""
-"Yalnızca kendi oluşturduğunuz bir sertifikayı kullanan HTTPS sunucuları için."
 
-msgid "ACCOUNT"
-msgstr "HESAP"
+msgid "INSTALLING"
+msgstr "KURULUYOR"
 
-msgid "STATUS"
-msgstr "DURUM"
+msgid "SYNCING FROM ROMM"
+msgstr "ROMM'DAN SENKRONİZASYON YAPILIYOR"
 
-msgid "PAIR THIS DEVICE"
-msgstr "BU CİHAZI EŞLEŞTİRİN"
+msgid "GAMES"
+msgstr "OYUNLAR"
 
-msgid "ENTER A PAIRING CODE"
-msgstr "BİR EŞLEŞTİRME KODU GİRİN"
+msgid "GAMES DOWNLOADED"
+msgstr "İNDİRİLEN OYUNLAR"
 
-msgid "LIBRARY"
-msgstr "KÜTÜPHANE"
+msgid "FAILED DOWNLOADS"
+msgstr "BAŞARISIZ İNDİRMELER"
 
-msgid "PAUSED"
-msgstr "DURAKLATILDI"
-
-msgid "SYNCHRONIZING..."
-msgstr "SENKRONİZE EDİLİYOR..."
-
-msgid "SYNC STATUS"
-msgstr "SENKRONİZASYON DURUMU"
-
-msgid "SYNCHRONIZE NOW"
-msgstr "ŞİMDİ SENKRONİZE ET"
-
-msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr "ROMM SENKRONİZASYONU BAŞLATILDI"
-
-msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr "ROMM SENKRONİZASYONU ZATEN ÇALIŞIYOR"
-
-msgid "APPLY LIBRARY CHANGES"
-msgstr "KÜTÜPHANE DEĞİŞİKLİKLERİNİ UYGULA"
-
-msgid "SYSTEMS"
-msgstr "SİSTEMLER"
-
-msgid "DOWNLOAD MISSING BIOS"
-msgstr "EKSİK BIOS'U İNDİR"
+msgid "DOWNLOAD CANCELLED"
+msgstr "İNDİRME İPTAL EDİLDİ"
 
 msgid "CHECKING BIOS FILES..."
 msgstr "BIOS DOSYALARI KONTROL EDİLİYOR..."
@@ -698,649 +789,23 @@ msgstr "ROMM'DAN BIOS"
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
 msgstr "ROMM'DAN İNDİRİLEN BIOS DOSYALARI"
 
-msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr "ROMM'DA EKSİK BIOS DOSYALARI YOK"
-
-msgid "FAILED DOWNLOADS"
-msgstr "BAŞARISIZ İNDİRMELER"
-
-msgid "LIBRARY MANAGEMENT"
-msgstr "KÜTÜPHANE YÖNETİMİ"
-
-msgid "Media, favorites, play time, cache"
-msgstr "Medya, favoriler, oynatma süresi, önbellek"
-
-msgid "SERVER & ACCOUNT"
-msgstr "SUNUCU VE HESAP"
-
-msgid "MEDIA"
-msgstr "MEDYA"
-
-msgid "SYNC FROM LIBRARY"
-msgstr "KÜTÜPHANEDEN SENKRONİZE ET"
-
-msgid "DOWNLOAD ALONG WITH ROM"
-msgstr "ROM İLE BİRLİKTE İNDİRİN"
-
-msgid "Besides the media synced from the library"
-msgstr "Kütüphaneden senkronize edilen medyanın yanı sıra"
-
-msgid "IMAGE SHOWN"
-msgstr "GÖSTERİLEN GÖRSEL"
-
-msgid "AUTOMATIC"
-msgstr "OTOMATİK"
-
-msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr ""
-"Otomatik: kapak, aksi takdirde büyük kapak, bir ekran görüntüsü, başlık "
-"ekranı..."
-
-msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr "FAVORİLER, OYUN SÜRESİ VE KAYITLAR"
-
-msgid "SYNC FAVORITES"
-msgstr "FAVORİLERİ SENKRONİZE ET"
-
-msgid "Games in your RomM favorites are Batocera favorites."
-msgstr "RomM favorilerinizdeki oyunlar, Batocera favorilerinizdir."
-
-msgid "Send the play time of RomM games to RomM."
-msgstr "RomM oyunlarının oynanma sürelerini RomM'a gönderin."
-
-msgid "Pair this device again to allow it."
-msgstr "İzin vermek için bu cihazı tekrar eşleştirin."
-
-msgid "Refused by RomM: pair this device again."
-msgstr "RomM tarafından reddedildi: bu cihazı tekrar eşleştirin."
-
-msgid "SYNC PLAY TIME"
-msgstr "OYUN SÜRESİNİ SENKRONİZE ET"
-
-msgid "SYNC SAVES"
-msgstr "KAYITLARI SENKRONİZE ET"
-
-msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
-"Kayıtlar ve kayıt durumları, RomM aracılığıyla farklı cihazlar arasında "
-"sizinle birlikte taşınır."
-
-msgid "STORAGE"
-msgstr "DEPOLAMA"
-
-msgid "USED"
-msgstr "KULLANILMIŞ"
-
-msgid "MEDIA CACHE SIZE"
-msgstr "MEDYA ÖNBELLEK BOYUTU"
-
-msgid "UNLIMITED"
-msgstr "SINIRSIZ"
-
-msgid "CLEAN UP LOCAL CACHE"
-msgstr "YEREL ÖNBELLEĞİ TEMİZLE"
-
-msgid "CLEANING UP..."
-msgstr "TEMİZLENİYOR..."
-
-msgid "FILES REMOVED"
-msgstr "DOSYALAR KALDIRILDI"
-
-msgid "SPACE FREED"
-msgstr "BOŞALTILAN ALAN"
-
-msgid "MAINTENANCE"
-msgstr "BAKIM"
-
-msgid "FULL RESYNC"
-msgstr "TAM YENİDEN SENKRONİZASYON"
-
-msgid "UNPAIR THIS DEVICE"
-msgstr "BU CİHAZIN EŞLEŞTİRMESİNİ KALDIR"
-
-msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr "ÖNCE SUNUCU ADRESİNİ GİRİN."
+msgid "PAIR WITH ROMM"
+msgstr "ROMM İLE EŞLEŞTİR"
 
 msgid "CONTACTING THE SERVER..."
 msgstr "SUNUCUYLA İLETİŞİM KURULUYOR..."
 
-msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr "ROMM SUNUCUSUNA ULAŞILAMIYOR"
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr "EŞLEŞTİRME İSTEĞİ REDDEDİLDİ"
 
-msgid "ROMM PAIRING CODE"
-msgstr "ROMM EŞLEŞTİRME KODU"
-
-msgid "PAIRING..."
-msgstr "EŞLEŞTİRİLİYOR..."
-
-msgid "PAIRING FAILED"
-msgstr "EŞLEŞTİRME BAŞARISIZ"
+msgid "THE PAIRING CODE EXPIRED"
+msgstr "EŞLEŞTİRME KODUNUN SÜRESİ DOLDU"
 
 msgid "PAIRED WITH ROMM"
 msgstr "ROMM İLE EŞLEŞTİRİLDİ"
 
-msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr "HENÜZ ROMM OYUNLARI YOK. ÖNCE SENKRONİZE EDİN."
-
-msgid "ROMM SYSTEMS"
-msgstr "ROMM SİSTEMLERİ"
-
-msgid "GAMES"
-msgstr "OYUNLAR"
-
-msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr "DEVAM EDEN SENKRONİZASYON YOK"
-
-msgid "CANCELLING..."
-msgstr "İPTAL EDİLİYOR..."
-
-msgid "SYNCHRONIZATION PAUSED"
-msgstr "SENKRONİZASYON DURAKLATILDI"
-
-msgid "UNPAUSE SYNC"
-msgstr "SENKRONİZASYONU DEVAM ETTİR"
-
-msgid "CANCEL SYNC"
-msgstr "SENKRONİZASYONU İPTAL ET"
-
-msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr "SENKRONİZASYON DEVAM EDİYOR"
-
-msgid "PAUSE SYNC"
-msgstr "SENKRONİZASYONU DURAKLAT"
-
-msgid "DOWNLOAD MEDIA AGAIN"
-msgstr "MEDYAYI YENİDEN İNDİR"
-
-msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
-"BİR SENKRONİZASYON İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
-
-msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
-
-msgid ""
-"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
-msgstr ""
-"BU CİHAZDA BULUNMAYAN TÜM ROMM OYUNLARI İÇİN SEÇİLEN MEDYA DOSYALARINI "
-"TEKRAR İNDİRMEK İSTER MİSİNİZ?"
-
-msgid "DOWNLOADING MEDIA AGAIN"
-msgstr "MEDYA YENİDEN İNDİRİLİYOR"
-
-msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr "BU CİHAZDA HENÜZ ROMM'DAN İNDİRİLMİŞ BİR OYUN YOK."
-
-msgid "DOWNLOAD AGAIN"
-msgstr "YENİDEN İNDİR"
-
-#, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "ROMM'DAN İNDİRİLEN %d OYUN İÇİN Mİ?"
-
-msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr "ARKA PLANDA MEDYA YENİDEN İNDİRİLİYOR"
-
-msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr "HENÜZ ROMM KOLEKSİYONLARI YOK. ÖNCE SENKRONİZE EDİN."
-
-msgid "ROMM COLLECTIONS"
-msgstr "ROMM KOLEKSİYONLARI"
-
-msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr "SEÇİLMİŞ KOLEKSİYONLARI İNDİR"
-
-msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr "EN AZ BİR KOLEKSİYON SEÇİN."
-
-msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr "BU KOLEKSİYONLARDAKİ TÜM OYUNLAR ZATEN BU CİHAZDA BULUNUYOR."
-
-msgid "DOWNLOAD"
-msgstr "İNDİR"
-
-msgid "SMART COLLECTION"
-msgstr "AKILLI KOLEKSİYON"
-
-msgid "SERVER ADDRESS"
-msgstr "SUNUCU ADRESİ"
-
-msgid "CHANGE THE ROMM SERVER?"
-msgstr "ROMM SUNUCUSUNU DEĞİŞTİR?"
-
-#, c-format
-msgid ""
-"This device will be unpaired from %s and its library removed from the game "
-"lists. Downloaded games and saves are kept."
-msgstr ""
-"Bu cihazın %s ile olan eşleşmesi kaldırılacak ve kütüphanesi oyun "
-"listelerinden silinecektir. İndirilen oyunlar ve kayıt dosyaları korunur."
-
-msgid "CHANGE AND PAIR"
-msgstr "DEĞİŞTİR VE EŞLEŞTİR"
-
-msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr "ÖNCEKİ KÜTÜPHANE KALDIRILIYOR..."
-
-msgid ""
-"UNPAIR THIS DEVICE FROM ROMM?\n"
-"DOWNLOADED GAMES ARE KEPT."
-msgstr ""
-"BU CİHAZIN ROMM EŞLEŞTİRMESİNİ KALDIR?\n"
-"İNDİRİLEN OYUNLAR SAKLANIR."
-
-msgid "INSTALLING"
-msgstr "KURULUYOR"
-
-msgid "SYNCING FROM ROMM"
-msgstr "ROMM'DAN SENKRONİZASYON YAPILIYOR"
-
-msgid "GAMES DOWNLOADED"
-msgstr "İNDİRİLEN OYUNLAR"
-
-msgid "DOWNLOAD CANCELLED"
-msgstr "İNDİRME İPTAL EDİLDİ"
-
-msgid "CONNECT TO NETPLAY"
-msgstr "NETPLAY'E BAĞLAN"
-
-msgid "Select a game lobby to join"
-msgstr "Katılmak için oyun lobisi seç"
-
-msgid "FAILED"
-msgstr "BAŞARISIZ"
-
-msgid "UNKNOWN ROM VERSION"
-msgstr "BİLİNMEYEN ROM SÜRÜMÜ"
-
-msgid "DIFFERENT ROM"
-msgstr "FARKLI ROM"
-
-msgid "SAME ROM"
-msgstr "AYNI ROM"
-
-msgid "UNAVAILABLE CORE"
-msgstr "MEVCUT OLMAYAN ÇEKİRDEK"
-
-msgid "LAN GAMES"
-msgstr "YEREL AĞ OYUNLARI"
-
-msgid "AVAILABLE GAMES"
-msgstr "MEVCUT OYUNLAR"
-
-msgid "ONLINE GAMES"
-msgstr "ÇEVRİMİÇİ OYUNLAR"
-
-msgid "UNAVAILABLE GAMES"
-msgstr "MEVCUT OLMAYAN OYUNLAR"
-
-msgid "NO GAMES FOUND"
-msgstr "OYUN BULUNAMADI"
-
-msgid "JOIN GAME"
-msgstr "OYUNA KATIL"
-
-msgid "WATCH GAME"
-msgstr "OYUNU İZLE"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "İÇERİK İNDİRİCİ"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SEÇİLİ İÇERİĞİ KUR/KALDIR"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "KURULU İÇERİĞİ GÜNCELLE"
-
-msgid "No items"
-msgstr "Öğe yok"
-
-msgid "MISC"
-msgstr "ÇEŞİTLİ"
-
-msgid "UPDATE"
-msgstr "GÜNCELLE"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' İNDİRME KUYRUĞUNA EKLENDİ"
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "KALDIRMA KUYRUĞA EKLENDİ"
-
-msgid "INSTALL"
-msgstr "KUR"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ŞU ANDA İNDİRME KUYRUĞUNDA"
-
-msgid "PAIR A BLUETOOTH DEVICE"
-msgstr "BİR BLUETOOTH CİHAZI EŞLE"
-
-msgid "SCANNING BLUETOOTH"
-msgstr "BLUETOOTH TARANIYOR"
-
-msgid "PAIR"
-msgstr "EŞLE"
-
-msgid "FINISHED"
-msgstr "TAMAMLANDI"
-
-msgid "FILTER GAMELIST BY"
-msgstr "OYUN LİSTESİNİ FİLTRELE"
-
-msgid "EDIT DYNAMIC COLLECTION FILTERS"
-msgstr "DİNAMİK KOLEKSİYON FİLTRESİNİ DÜZENLE"
-
-msgid "RESET ALL FILTERS"
-msgstr "TÜM FİLTRELERİ SIFIRLA"
-
-msgid "FIND GAMES"
-msgstr "OYUNLARI BUL"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "YENİ BİR DİSKE KUR"
-
-msgid "TARGET DEVICE"
-msgstr "HEDEF CİHAZ"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "HEDEF MİMARİ"
-
-msgid "NETWORK REQUIRED"
-msgstr "AĞ GEREKLİ"
-
-msgid "INVALID PARAMETERS"
-msgstr "GEÇERSİZ PARAMETRELER"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr "DAHİLİ DEPOLAMA BU YERE KURULAMAZ"
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr "BU DİSK ANDROİD İÇERİR"
-
-msgid ""
-"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
-"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
-"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
-"AND WILL START AS A NEWLY RESET DEVICE."
-msgstr ""
-"BATOCERA, ANDROİD'İN YERİNİ ALMAYACAK, ONUN YANINA KURULACAKTIR. ANDROİD "
-"KULLANICI VERİLERİ BÖLÜMÜ KÜÇÜLTÜLECEK VE SİLİNECEKTİR: ANDROİD'DE "
-"DEPOLANAN UYGULAMALAR, OYUNLAR, FOTOĞRAFLAR VE DİĞER TÜM DOSYALAR "
-"KAYBOLACAKTIR. ANDROİD'İN KENDİSİ KURULU KALACAK VE YENİDEN SIFIRLANMIŞ "
-"BİR CİHAZ GİBİ BAŞLAYACAKTIR."
-
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr "DEVAM ETMEDEN ÖNCE SAKLAMAK İSTEDİĞİNİZ HER ŞEYİ YEDEKLEYİN."
-
-msgid "CONTINUE?"
-msgstr "DEVAM ET?"
-
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr "DAHİLİ DEPOLAMA BİRİMİNE YÜKLE"
-
-msgid "ANDROID"
-msgstr "ANDROİD"
-
-msgid "ANDROID STORAGE SIZE"
-msgstr "ANDROİD DEPOLAMA BOYUTU"
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
-"Android kullanıcı verileri silinir, "
-"Batocera ise geri kalan kısmı kullanır."
-
-msgid "DATA"
-msgstr "VERİ"
-
-msgid "COPY FROM THE SD CARD"
-msgstr "SD KARTTAN KOPYALA"
-
-msgid "EVERYTHING"
-msgstr "HER ŞEY"
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr "YALNIZCA AYARLAR VE BIOS"
-
-msgid "NOTHING"
-msgstr "HİÇBİR ŞEY"
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr "DAHİLİ DEPOLAMA BİRİMİNE KURMADAN ÖNCE ŞARJ CİHAZINI TAKIN."
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr "SEÇİLEN VERİLER DAHİLİ DEPOLAMA ALANINA SIĞMIYOR."
-
-msgid "START THE INSTALL?"
-msgstr "KURULUM BAŞLATILSIN MI?"
-
-msgid "VIEW OPTIONS"
-msgstr "SEÇENEKLERİ GÖSTER"
-
-msgid "NAVIGATION"
-msgstr "GEZİNTİ"
-
-msgid "OTHER FILTERS"
-msgstr "DİĞER FİLTRELER"
-
-msgid "SELECT RANDOM GAME"
-msgstr "RASGELE OYUN SEÇ"
-
-msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
-msgstr "HARF İLE BAŞLAYAN OYUNA ATLA"
-
-msgid "SORT GAMES BY"
-msgstr "OYUNA GÖRE SIRALA"
-
-msgid "DYNAMIC COLLECTION"
-msgstr "DİNAMİK KOLEKSİYON"
-
-msgid "CUSTOM COLLECTION"
-msgstr "ÖZEL KOLEKSİYON"
-
-msgid "DELETE COLLECTION"
-msgstr "KOLEKSİYONU SİL"
-
-msgid "COLLECTION"
-msgstr "KOLEKSİYON"
-
-msgid "CREATE NEW DYNAMIC COLLECTION"
-msgstr "DİNAMİK YENİ KOLEKSİYON OLUŞTUR"
-
-msgid "GAMELIST VIEW STYLE"
-msgstr "OYUN LİSTESİ GÖRÜNÜMÜ"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "automatic"
-msgstr "OTOMATİK"
-
-msgid "VIEW CUSTOMIZATION"
-msgstr "ÖZELLEŞTİRMELERİ GÖSTER"
-
-msgid "VIEW PAD TO KEYBOARD INFORMATION"
-msgstr "KOL İLE KLAVYE BİLGİLERİNİ GÖRÜNTÜLE"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "GELİŞMİŞ SİSTEM SEÇENEKLERİ"
-
-msgid "RESET FILTERS"
-msgstr "FİLTRELERİ SIFIRLA"
-
-msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
-msgstr "BİLGİ GETİRİCİ ÇALIŞIRKEN BU ÖZELLİK DEVRE DIŞIDIR"
-
-msgid "New Collection Name"
-msgstr "Yeni Koleksiyon İsmi"
-
-msgid "THEMES DOWNLOADER"
-msgstr "TEMA İNDİRİCİ"
-
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SEÇİLİ TEMALARI KUR/KALDIR"
-
-msgid "Installed"
-msgstr "Kurulu"
-
-msgid "Available"
-msgstr "Mevcut"
-
-msgid "THEME UNINSTALLED SUCCESSFULLY"
-msgstr "TEMA BAŞARIYLA KALDIRILDI"
-
-msgid "CURRENT THEME"
-msgstr "MEVCUT TEMA"
-
-msgid "Points"
-msgstr "Puanlar"
-
-msgid "Unlocked on"
-msgstr "Kilit açıldı"
-
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "BU OYUNDA HENÜZ BAŞARIM YOK"
-
-msgid "Achievements (softcore)"
-msgstr "Başarımlar (softcore)"
-
-msgid "Achievements (hardcore)"
-msgstr "Başarımlar (hardcore)"
-
-#, c-format
-msgid "%d%% complete"
-msgstr "%d%% tamamlandı"
-
-msgid "GAME MEDIA"
-msgstr "OYUN MEDYASI"
-
-msgid "VIEW GAME MANUAL"
-msgstr "OYUN KILAVUZUNU GÖR"
-
-msgid "VIEW GAME MAGAZINE"
-msgstr "OYUN MAGAZİNİNİ GÖR"
-
-msgid "VIEW GAME MAP"
-msgstr "OYUN HARİTASINI GÖR"
-
-msgid "VIEW FULLSCREEN VIDEO"
-msgstr "TAM EKRAN VİDEO GÖSTER"
-
-msgid "VIEW GAME MEDIA"
-msgstr "OYUN MEDYASINI GÖSTER"
-
-msgid "CURRENT CORE IS NOT COMPATIBLE"
-msgstr "MEVCUT ÇEKİRDEK UYUMSUZ"
-
-msgid "COMPATIBLE CORE(S)"
-msgstr "UYUMLU ÇEKİRDEKLER"
-
-msgid "VIEW THIS GAME'S ACHIEVEMENTS"
-msgstr "BU OYUNUN BAŞARIMLARINI GÖSTER"
-
-msgid "GAME"
-msgstr "OYUN"
-
-msgid "OPEN"
-msgstr "AÇ"
-
-msgid "START A NETPLAY GAME"
-msgstr "BİR NETPLAY OYUNU BAŞLAT"
-
-msgid "START GAME"
-msgstr "OYUNU BAŞLAT"
-
-msgid "HOST A NETPLAY GAME"
-msgstr "NETPLAY OYUNUNA EV SAHİBİ OL"
-
-msgid "PUBLICLY ANNOUNCE GAME"
-msgstr "OYUNU YAYINLAMAYI AÇ"
-
-msgid "PLAYER PASSWORD"
-msgstr "OYUNCU ŞİFRESİ"
-
-msgid "VIEWER PASSWORD"
-msgstr "İZLEYİCİ ŞİFRESİ"
-
-msgid "FIND SIMILAR GAMES..."
-msgstr "BENZER OYUNLARI BUL..."
-
-msgid "DOWNLOAD FROM ROMM"
-msgstr "ROMM'DAN İNDİR"
-
-msgid "GAME DOWNLOADED"
-msgstr "OYUN İNDİRİLDİ"
-
-msgid "DELETE ITEM"
-msgstr "ÖĞEYİ SİL"
-
-msgid "DELETE GAME"
-msgstr "OYUNU SİL"
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"BU, GERÇEK OYUN DOSYALARINI SİLECEKTİR!\n"
-"EMİN MİSİN?"
-
-msgid "NFC"
-msgstr "NFC"
-
-msgid "WRITE AN NFC TAG FOR THIS GAME"
-msgstr "BU OYUN İÇİN BİR NFC ETİKETİ YAZ"
-
-#, c-format
-msgid ""
-"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
-"'%s'\n"
-"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
-msgstr ""
-"BAŞLATMA KOMUTUNU YAZMAK İÇİN\n"
-"'%s'\n"
-"YAZ DÜĞMESİNE BASIN VE SONRA YAZICIYA BİR NFC ETİKETİ YERLEŞTİRİN"
-
-msgid "WRITE"
-msgstr "YAZ"
-
-msgid "PLACE A TAG ON THE WRITER..."
-msgstr "YAZICIYA ETİKET YERLEŞTİRİN..."
-
-msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
-msgstr "ETİKET BAŞARIYLA YAZILDI"
-
-#, c-format
-msgid "REMOVE FROM %s"
-msgstr "%s BURADAN KALDIR"
-
-#, c-format
-msgid "ADD TO %s"
-msgstr "%s BÖLÜMÜNE EKLE"
-
-msgid "FAVORITES"
-msgstr "FAVORİLER"
-
-msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "ÖZEL KOLEKSİYONA EKLE..."
-
-msgid "SCRAPE"
-msgstr "BİLGİ GETİRİCİ"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "KOL İLE TUŞ PROFİLİ OLUŞTUR"
-
-msgid "ADVANCED GAME OPTIONS"
-msgstr "GELİŞMİŞ OYUN SEÇENEKLERİ"
-
-msgid "EDIT FOLDER METADATA"
-msgstr "KLASÖR ÜST VERİLERİNİ DÜZENLE"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
+msgid "PAIRING FAILED"
+msgstr "EŞLEŞTİRME BAŞARISIZ"
 
 msgid "SYNCING SAVES WITH ROMM..."
 msgstr "KAYITLAR ROMM İLE SENKRONİZE EDİLİYOR..."
@@ -1430,6 +895,301 @@ msgstr "%s 'den."
 msgid "PLAY WITHOUT SYNCING"
 msgstr "SENKRONİZE ETMEDEN OYNA"
 
+msgid "SCRAPER"
+msgstr "OYUN BİLGİLERİ"
+
+msgid "SCRAPE"
+msgstr "BİLGİ GETİRİCİ"
+
+msgid "RESOURCES"
+msgstr ""
+
+msgid "ACCOUNTS"
+msgstr "HESAPLAR"
+
+msgid "FILTERS"
+msgstr "FİLTRELER"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "BİLGİLERİ GETİRİLECEK OYUNLAR"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "MEDYASI EKSİK OYUNLAR"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "MEDYASI OLMAYAN OYUNLAR"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "YAKINLARDA BİLGİSİ GETİRİLENLERİ YOKSAY"
+
+msgid "LAST DAY"
+msgstr "SON GÜN"
+
+msgid "LAST WEEK"
+msgstr "SON HAFTA"
+
+msgid "LAST 15 DAYS"
+msgstr "SON 15 GÜN"
+
+msgid "LAST MONTH"
+msgstr "SON AY"
+
+msgid "LAST 3 MONTHS"
+msgstr "SON 3 AY"
+
+msgid "LAST YEAR"
+msgstr "SON YIL"
+
+msgid "SCRAPE NOW"
+msgstr "BİLGİLERİ ŞİMDİ GETİR"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr "TERCİH EDİLEN BÖLGE"
+
+msgid "AUTO"
+msgstr "OTOMATİK"
+
+msgid "SHORT NAME"
+msgstr "KISA İSİM"
+
+msgid "OVERWRITE NAMES"
+msgstr "İSİMLERİ ÜZERİNE YAZ"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "AÇIKLAMALARI ÜZERİNE YAZ"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "MEDYALARI ÜZERİNE YAZ"
+
+msgid "SCREENSCRAPER"
+msgstr "OYUN BİLGİLERİ"
+
+msgid "USERNAME"
+msgstr "KULLANICI ADI"
+
+msgid "PASSWORD"
+msgstr "ŞİFRE"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "İSTEMCİ KİMLİĞİ"
+
+msgid "CLIENT SECRET"
+msgstr "GİZLİ İSTEMCİ"
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"UYARI: SEÇTİĞİNİZ SİSTEMLERDEN BAZILARINDA PLATFORM SETİ BULUNMAMAKTADIR. "
+"SONUÇLAR FARKLI SİSTEMLER İÇİN OLABİLİR!\n"
+"YİNE DE DEVAM EDİLSİN Mİ?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "BİLGİLER GETİRİLİYOR. İŞLEM İPTAL EDİLSİN Mİ?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "HİÇBİR OYUN BU KRİTERE UYMUYOR."
+
+msgid "INFORMATION"
+msgstr "BİLGİ"
+
+msgid "VERSION"
+msgstr "SÜRÜM"
+
+msgid "USER DISK USAGE"
+msgstr "KULLANICI DİSK KULLANIMI"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "SİSTEM DİSK KULLANIMI"
+
+msgid "DISK USAGE"
+msgstr "DİSK KULLANIMI"
+
+msgid "SYSTEM"
+msgstr "SİSTEM"
+
+msgid "VIDEO DRIVER"
+msgstr "VİDEO SÜRÜCÜSÜ"
+
+msgid "REALLY UPDATE?"
+msgstr "GÜNCELLENSİN Mİ?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"ŞU AN KULLANILAN SÜRÜM %s\n"
+"ŞU SÜRÜME GÜNCELLENMESİNİ İSTİYOR MUSUN %s?"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"RESMİ OLMAYAN SİSTEM DEĞİŞİKLİKLERİ TESPİT EDİLDİ.\n"
+"GÜNCELLEMEK SİSTEMİNİZİ BOZABİLİR.\n"
+"ŞU SÜRÜME GÜNCELLENMESİNİ İSTİYOR MUSUN %s?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "AĞ BAĞLANTISI GEREKİYOR"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "YENİ GÜNCELLEME YOK"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "GÜNCELLENİYOR %s"
+
+msgid "UPDATE IS READY"
+msgstr "GÜNCELLEME HAZIR"
+
+msgid "REBOOT TO APPLY"
+msgstr "UYGULAMAK İÇİN ÖNYÜKLE"
+
+msgid "INPUT MANUALLY"
+msgstr "EL İLE GİRİŞ"
+
+msgid "ALREADY CONNECTED"
+msgstr "ZATEN BAĞLI"
+
+msgid "dim"
+msgstr "KARART"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "black"
+msgstr "SİYAH"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "random video"
+msgstr "RASGELE VİDEO"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "slideshow"
+msgstr "SLAYT GÖSTERİSİ"
+
+msgid "suspend"
+msgstr "ASKIYA AL"
+
+msgid "always"
+msgstr "her zaman"
+
+msgid "start & end"
+msgstr "başlat & bitir"
+
+msgid "never"
+msgstr "asla"
+
+msgid "none"
+msgstr "yok"
+
+msgid "systems"
+msgstr "sistemler"
+
+msgid "random"
+msgstr "rasgele"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "EKRAN KORUYUCU AYARLARI"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "EKRAN KORUYUCU"
+
+msgid "SCREENSAVER TYPE"
+msgstr "EKRAN KORUYUCU TÜRÜ"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "EKRAN KORUYUCUDA MÜZİĞİ DURDUR"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "RASGELE VİDEO EKRAN KORUYUCU AYARLARI"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "VİDEO SÜRESİ (SANİYE)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "EKRAN KORUYUCU İÇİN OMX PLAYER KULLAN"
+
+msgid "SHOW GAME INFO"
+msgstr "OYUN BİLGİSİ GÖSTER"
+
+msgid "SHOW DATE TIME"
+msgstr "TARİH SAAT GÖSTER"
+
+msgid "DATE FORMAT"
+msgstr "TARİH BİÇİMİ"
+
+msgid "TIME FORMAT"
+msgstr "ZAMAN BİÇİMİ"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "OYUN BİLGİSİNDE KAYAN YAZI KULLAN"
+
+msgid "DECORATION SET USED"
+msgstr "KULLANILAN DEKORASYON SETİ"
+
+msgid "STRETCH VIDEOS"
+msgstr "VİDEOLARI GENİŞLET"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "VİDEO SESİNİ SUSTUR"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "EKRAN KORUYUCU KONTROLLERİ"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "ÖZEL VİDEO KULLAN"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "ÖZEL VİDEO YOLU"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "ÖZEL KLASÖRÜN ALT KLASÖRÜ İÇİNDEKİ VİDEOLARI KULLAN"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "VİDEO ÖZEL DOSYA UZANTISI"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "EKRAN KORUYUCU AYARLARI"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "RESİM SÜRESİ (SANİYE)"
+
+msgid "STRETCH IMAGES"
+msgstr "RESİMLERİ UZAT"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "ÖZEL RESİMLERİ KULLAN"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "ÖZEL RESİM YOLU"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "ÖZEL KLASÖRÜN ALT KLASÖRÜ İÇİNDEKİ RESİMLERİ KULLAN"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "RESİM ÖZEL DOSYA UZANTISI"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "OYUN KOLEKSİYONU AYARLARI"
 
@@ -1445,6 +1205,9 @@ msgstr "GRUPLANDIRILMIŞ SİSTEMLER"
 msgid "CREATE CUSTOM COLLECTION"
 msgstr "ÖZEL KOLEKSİYON OLUŞTUR"
 
+msgid "New Collection Name"
+msgstr "Yeni Koleksiyon İsmi"
+
 msgid "ENTER NAME"
 msgstr "İSİM GİRİN"
 
@@ -1453,6 +1216,9 @@ msgstr "TEMADAN OLUŞTUR"
 
 msgid "CREATE NEW EDITABLE COLLECTION"
 msgstr "DÜZENLENEBİLİR YENİ KOLEKSİYON OLUŞTUR"
+
+msgid "CREATE NEW DYNAMIC COLLECTION"
+msgstr "DİNAMİK YENİ KOLEKSİYON OLUŞTUR"
 
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "KOLEKSİYON VE SİSTEMLERİ SIRALA"
@@ -1481,9 +1247,6 @@ msgstr "SİSTEMLERİ SIRALA"
 msgid "START ON SYSTEM"
 msgstr "SİSTEMİ BAŞLAT"
 
-msgid "NONE"
-msgstr "YOK"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "SON SEÇİLENİ GERİ YÜKLE"
 
@@ -1511,6 +1274,9 @@ msgstr "SADECE BİR SİSTEME SAHİP GRUPLAR GÖSTERİLMESİN"
 msgid "UPDATE GAMELISTS"
 msgstr "OYUN LİSTELERİNİ GÜNCELLE"
 
+msgid "Loading..."
+msgstr "Yükleniyor..."
+
 msgid "SELECT COLLECTIONS"
 msgstr "KOLEKSİYONLARI SEÇ"
 
@@ -1535,14 +1301,75 @@ msgstr "DİNAMİK KOLEKSİYONLAR"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "ÖZEL OYUN KOLEKSİYONLARI"
 
-msgid "ADD COMBINATION KEY"
-msgstr "KOMBİNASYON TUŞU EKLE"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
 
-msgid "BACKUP USER DATA"
-msgstr "KULLANICI VERİLERİNİ YEDEKLE"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROBAŞARIM AYARLARI"
 
-msgid "NO DEVICE FOUND"
-msgstr "CİHAZ BULUNAMADI"
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "HARDCORE MODU"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr "%d%% tamamlandı"
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "BU OYUNDA HENÜZ BAŞARIM YOK"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "BAŞLAT"
+
+msgid "CONTENT DOWNLOADER"
+msgstr "İÇERİK İNDİRİCİ"
+
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "SEÇİLİ İÇERİĞİ KUR/KALDIR"
+
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "KURULU İÇERİĞİ GÜNCELLE"
+
+msgid "No items"
+msgstr "Öğe yok"
+
+msgid "MISC"
+msgstr "ÇEŞİTLİ"
+
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "KALDIRMA KUYRUĞA EKLENDİ"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "EKSİK BIOS DOSYASI YOK"
+
+msgid "MISSING BIOS CHECK"
+msgstr "EKSİK BIOS DENETİMİ"
+
+msgid "Installed systems"
+msgstr "Kurulu sistemler"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "refresh"
+msgstr "yenile"
+
+msgid "NO MISSING BIOS"
+msgstr "EKSİK BIOS YOK"
 
 msgid "Unable to download"
 msgstr "İndirilemiyor"
@@ -1558,6 +1385,15 @@ msgstr "AÇIK"
 
 msgid "OFF"
 msgstr "KAPALI"
+
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "CHOOSE"
+msgstr "SEÇ"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLCÜ AYARLARI"
@@ -1606,20 +1442,6 @@ msgstr "PEMBE"
 msgid "WHITE"
 msgstr "BEYAZ"
 
-msgid "CONTROLLER MAPPING"
-msgstr "KONTROLCÜ EŞLEMESİ"
-
-msgid ""
-"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
-"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
-msgstr ""
-"BİR KONTROLCÜ EŞLEYECEKSİNİZ. FİZİKSEL ETİKETİNE DEĞİL TUŞ KONUMUNA GÖRE "
-"EŞLEME YAPIN. KISAYOL TUŞU İÇİN ÖZEL TUŞUNUZ YOKSA SELECT TUŞUNU KULLANIN. "
-"ELİNİZDE BULUNMAYAN TÜM TUŞLARI/ÇUBUKLARI HERHANGİ TUŞA BASILI TUTARAK "
-"ATLAYIN. İŞLEMİN YAPILDIĞINI ONAYLAMAK İÇİN GÜNEY TUŞUNA BASIN."
-
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN SİLAH AYARLARI"
 
@@ -1640,9 +1462,6 @@ msgstr "BLUETOOTH PADLERİ OTOMATİK EŞLE"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "BLUETOOTH CİHAZINI EL İLE EŞLE"
-
-msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
-msgstr "BLUETOOTH ARAMASI ZATEN DEVAM EDİYOR."
 
 msgid "DISPLAY OPTIONS"
 msgstr "GÖRÜNTÜLEME SEÇENEKLERİ"
@@ -1710,9 +1529,6 @@ msgstr "PİL SEVİYELERİNİ DÜZENLE"
 msgid "COLOR PRESET"
 msgstr "RENK ÖN AYARI"
 
-msgid "CUSTOM"
-msgstr "ÖZEL"
-
 msgid "LED BRIGHTNESS"
 msgstr "LED PARLAKLIĞI"
 
@@ -1721,6 +1537,23 @@ msgstr "varsayılan"
 
 msgid "NOT CONNECTED"
 msgstr "BAĞLI DEĞİL"
+
+msgid "CONTROLLER MAPPING"
+msgstr "KONTROLCÜ EŞLEMESİ"
+
+msgid ""
+"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
+"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
+"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+"BİR KONTROLCÜ EŞLEYECEKSİNİZ. FİZİKSEL ETİKETİNE DEĞİL TUŞ KONUMUNA GÖRE "
+"EŞLEME YAPIN. KISAYOL TUŞU İÇİN ÖZEL TUŞUNUZ YOKSA SELECT TUŞUNU KULLANIN. "
+"ELİNİZDE BULUNMAYAN TÜM TUŞLARI/ÇUBUKLARI HERHANGİ TUŞA BASILI TUTARAK "
+"ATLAYIN. İŞLEMİN YAPILDIĞINI ONAYLAMAK İÇİN GÜNEY TUŞUNA BASIN."
+
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr "SEVİYE SAYISI"
@@ -1858,9 +1691,6 @@ msgstr "CİHAZI MÜMKÜN OLDUĞUNCA FAZLA HAREKET ETTİRMEK İÇİN 8 SANİYENİ
 msgid "BORDER SIZE"
 msgstr "KENAR BOYUTU"
 
-msgid "AUTO"
-msgstr "OTOMATİK"
-
 msgid "THIN"
 msgstr "İNCE"
 
@@ -1966,302 +1796,249 @@ msgstr "SOL"
 msgid "RIGHT"
 msgstr "SAĞ"
 
-msgid "PAIR WITH ROMM"
-msgstr "ROMM İLE EŞLEŞTİR"
+msgid "MONTH"
+msgstr ""
 
-msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr "EŞLEŞTİRME İSTEĞİ REDDEDİLDİ"
+msgid "DECADE"
+msgstr ""
 
-msgid "THE PAIRING CODE EXPIRED"
-msgstr "EŞLEŞTİRME KODUNUN SÜRESİ DOLDU"
+msgid "GO"
+msgstr ""
 
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr "KODU TELEFONUNUZLA TARAYIN VEYA AÇIN"
+msgid "ZOOM IN"
+msgstr "YAKINLAŞ"
 
-msgid "WAITING FOR APPROVAL..."
-msgstr "ONAY BEKLENİYOR..."
+msgid "ZOOM OUT"
+msgstr "UZAKLAŞ"
 
-msgid "FAVORITE SONGS"
-msgstr "FAVORİ ŞARKILAR"
+msgid "GAME MEDIA"
+msgstr "OYUN MEDYASI"
 
-msgid "SAVESTATE MANAGER"
-msgstr "DURUM KAYIT YÖNETİCİSİ"
+msgid "VIEW GAME MANUAL"
+msgstr "OYUN KILAVUZUNU GÖR"
 
-msgid "START NEW GAME"
-msgstr "YENİ OYUN BAŞLAT"
+msgid "VIEW GAME MAGAZINE"
+msgstr "OYUN MAGAZİNİNİ GÖR"
 
-msgid "START NEW AUTO SAVE"
-msgstr "YENİ OTO KAYIT BAŞLAT"
+msgid "VIEW GAME MAP"
+msgstr "OYUN HARİTASINI GÖR"
 
-msgid "AUTO SAVE"
-msgstr "OTOMATİK KAYDET"
+msgid "VIEW FULLSCREEN VIDEO"
+msgstr "TAM EKRAN VİDEO GÖSTER"
 
-msgid "SLOT"
-msgstr "YUVA"
+msgid "VIEW GAME MEDIA"
+msgstr "OYUN MEDYASINI GÖSTER"
 
-msgid "COPY TO FREE SLOT"
-msgstr "BOŞ YUVAYA KOPYALA"
+msgid "CURRENT CORE IS NOT COMPATIBLE"
+msgstr "MEVCUT ÇEKİRDEK UYUMSUZ"
+
+msgid "COMPATIBLE CORE(S)"
+msgstr "UYUMLU ÇEKİRDEKLER"
+
+msgid "VIEW THIS GAME'S ACHIEVEMENTS"
+msgstr "BU OYUNUN BAŞARIMLARINI GÖSTER"
+
+msgid "GAME"
+msgstr "OYUN"
+
+msgid "INFO"
+msgstr ""
+
+msgid "SAVESTATES"
+msgstr "DURUM KAYITLARI"
+
+msgid "OPEN"
+msgstr "AÇ"
+
+msgid "START A NETPLAY GAME"
+msgstr "BİR NETPLAY OYUNU BAŞLAT"
+
+msgid "NETPLAY"
+msgstr "NETPLAY"
+
+msgid "START GAME"
+msgstr "OYUNU BAŞLAT"
+
+msgid "HOST A NETPLAY GAME"
+msgstr "NETPLAY OYUNUNA EV SAHİBİ OL"
+
+msgid "YOU ARE NOT CONNECTED TO A NETWORK"
+msgstr "BİR AĞA BAĞLI DEĞİLSİNİZ"
+
+msgid "PUBLICLY ANNOUNCE GAME"
+msgstr "OYUNU YAYINLAMAYI AÇ"
+
+msgid "PLAYER PASSWORD"
+msgstr "OYUNCU ŞİFRESİ"
+
+msgid "VIEWER PASSWORD"
+msgstr "İZLEYİCİ ŞİFRESİ"
+
+msgid "FIND SIMILAR GAMES..."
+msgstr "BENZER OYUNLARI BUL..."
+
+msgid "DOWNLOAD FROM ROMM"
+msgstr "ROMM'DAN İNDİR"
+
+msgid "GAME DOWNLOADED"
+msgstr "OYUN İNDİRİLDİ"
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "ÖĞEYİ SİL"
+
+msgid "DELETE GAME"
+msgstr "OYUNU SİL"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"BU, GERÇEK OYUN DOSYALARINI SİLECEKTİR!\n"
+"EMİN MİSİN?"
+
+msgid "NFC"
+msgstr "NFC"
+
+msgid "WRITE AN NFC TAG FOR THIS GAME"
+msgstr "BU OYUN İÇİN BİR NFC ETİKETİ YAZ"
+
+#, c-format
+msgid ""
+"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
+"'%s'\n"
+"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgstr ""
+"BAŞLATMA KOMUTUNU YAZMAK İÇİN\n"
+"'%s'\n"
+"YAZ DÜĞMESİNE BASIN VE SONRA YAZICIYA BİR NFC ETİKETİ YERLEŞTİRİN"
+
+msgid "WRITE"
+msgstr "YAZ"
+
+msgid "PLACE A TAG ON THE WRITER..."
+msgstr "YAZICIYA ETİKET YERLEŞTİRİN..."
+
+msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
+msgstr "ETİKET BAŞARIYLA YAZILDI"
+
+msgid "COLLECTIONS"
+msgstr "KOLEKSİYONLAR"
+
+#, c-format
+msgid "REMOVE FROM %s"
+msgstr "%s BURADAN KALDIR"
+
+#, c-format
+msgid "ADD TO %s"
+msgstr "%s BÖLÜMÜNE EKLE"
+
+msgid "ADD TO CUSTOM COLLECTION..."
+msgstr "ÖZEL KOLEKSİYONA EKLE..."
+
+msgid "DELETE COLLECTION"
+msgstr "KOLEKSİYONU SİL"
+
+msgid "SHOW IN THE APPS"
+msgstr ""
+
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "SCRAPE APP"
+msgstr ""
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "KOL İLE TUŞ PROFİLİ OLUŞTUR"
+
+msgid "ADVANCED GAME OPTIONS"
+msgstr "GELİŞMİŞ OYUN SEÇENEKLERİ"
+
+msgid "PIN TO HOME"
+msgstr ""
+
+msgid "EDIT FOLDER METADATA"
+msgstr "KLASÖR ÜST VERİLERİNİ DÜZENLE"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
+
+msgid "VIEW PAD TO KEYBOARD INFORMATION"
+msgstr "KOL İLE KLAVYE BİLGİLERİNİ GÖRÜNTÜLE"
+
+msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
+msgstr "BİLGİ GETİRİCİ ÇALIŞIRKEN BU ÖZELLİK DEVRE DIŞIDIR"
+
+msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
+msgstr "BUNU SİLMEK İSTEDİĞİNİZDEN EMİN MİSİNİZ?"
 
 msgid "INPUT"
 msgstr "GİRDİ"
 
-msgid "INPUT MANUALLY"
-msgstr "EL İLE GİRİŞ"
+msgid "VIEW OPTIONS"
+msgstr "SEÇENEKLERİ GÖSTER"
 
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "WİFİ AĞI BULUNAMADI"
+msgid "NAVIGATION"
+msgstr "GEZİNTİ"
 
-msgid "CONNECTED"
-msgstr "BAĞLI"
+msgid "OTHER FILTERS"
+msgstr "DİĞER FİLTRELER"
 
-msgid "ALREADY CONNECTED"
-msgstr "ZATEN BAĞLI"
+msgid "SELECT RANDOM GAME"
+msgstr "RASGELE OYUN SEÇ"
 
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "WİFİ AĞLARI TARANIYOR"
+msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
+msgstr "HARF İLE BAŞLAYAN OYUNA ATLA"
 
-msgid "PARIS"
-msgstr "PARİS"
+msgid "SORT GAMES BY"
+msgstr "OYUNA GÖRE SIRALA"
 
-msgid "OSAKA"
-msgstr "OSAKA"
+msgid "DYNAMIC COLLECTION"
+msgstr "DİNAMİK KOLEKSİYON"
 
-msgid "SEOUL"
-msgstr "SEUL"
+msgid "CUSTOM COLLECTION"
+msgstr "ÖZEL KOLEKSİYON"
 
-msgid "NETPLAY SETTINGS"
-msgstr "NETPLAY AYARLARI"
+msgid "COLLECTION"
+msgstr "KOLEKSİYON"
 
-msgid "ENABLE NETPLAY"
-msgstr "NETPLAY ETKİNLEŞTİR"
+msgid "GAMELIST VIEW STYLE"
+msgstr "OYUN LİSTESİ GÖRÜNÜMÜ"
 
-msgid "NICKNAME"
-msgstr "TAKMA İSİM"
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "automatic"
+msgstr "OTOMATİK"
 
-msgid "PORT"
-msgstr "PORT"
+msgid "VIEW CUSTOMIZATION"
+msgstr "ÖZELLEŞTİRMELERİ GÖSTER"
 
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "OTOMATİK LOBİ OLUŞTUR"
+msgid "ADVANCED SYSTEM OPTIONS"
+msgstr "GELİŞMİŞ SİSTEM SEÇENEKLERİ"
 
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Bir oyun başlatıldığında otomatik olarak Netplay lobisi oluşturulur."
+msgid "RESET FILTERS"
+msgstr "FİLTRELERİ SIFIRLA"
 
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "SADECE ARA SUNUCULU OYUNLARI GÖSTER"
+msgid "FILTER GAMES BY TEXT"
+msgstr "METİN OLARAK OYUNLARI LİSTELE"
 
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Ara sunucuda bulunan oyunlara giriş şansı daha yüksektir."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "MEVCUT OLMAYAN OYUNLARI GÖSTER"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Bu makinede bulunmayan oyunların odalarını göster."
-
-msgid "USE RELAY SERVER"
-msgstr "ARA SUNUCU KULLAN"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRİD"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "ÖZEL ARA SUNUCU"
-
-msgid "SCRAPER"
-msgstr "OYUN BİLGİLERİ"
-
-msgid "ACCOUNTS"
-msgstr "HESAPLAR"
-
-msgid "SCRAPING DATABASE"
-msgstr "OYUN BİLGİLERİ VERİTABANI"
-
-msgid "SOURCE"
-msgstr "KAYNAK"
-
-msgid "SCRAPE FROM"
-msgstr "OYUN BİLGİLERİNİ ŞURADAN AL"
-
-msgid "FILTERS"
-msgstr "FİLTRELER"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "BİLGİLERİ GETİRİLECEK OYUNLAR"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "MEDYASI EKSİK OYUNLAR"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "MEDYASI OLMAYAN OYUNLAR"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "YAKINLARDA BİLGİSİ GETİRİLENLERİ YOKSAY"
-
-msgid "LAST DAY"
-msgstr "SON GÜN"
-
-msgid "LAST WEEK"
-msgstr "SON HAFTA"
-
-msgid "LAST 15 DAYS"
-msgstr "SON 15 GÜN"
-
-msgid "LAST MONTH"
-msgstr "SON AY"
-
-msgid "LAST 3 MONTHS"
-msgstr "SON 3 AY"
-
-msgid "LAST YEAR"
-msgstr "SON YIL"
-
-msgid "SCRAPE NOW"
-msgstr "BİLGİLERİ ŞİMDİ GETİR"
-
-msgid "IMAGE SOURCE"
-msgstr "RESİM KAYNAĞI"
-
-msgid "TITLE SCREENSHOT"
-msgstr "EKRAN GÖRÜNTÜSÜ BAŞLIĞI"
-
-msgid "MIX V1"
-msgstr "KARIŞIK V1"
-
-msgid "MIX V2"
-msgstr "KARIŞIK V2"
-
-msgid "BOX 2D"
-msgstr "2D KUTU"
-
-msgid "BOX 3D"
-msgstr "3D KUTU"
-
-msgid "FAN ART"
-msgstr "FAN GÖRSELİ"
-
-msgid "BOX SOURCE"
-msgstr "KUTU KAYNAĞI"
-
-msgid "LOGO SOURCE"
-msgstr "LOGO KAYNAĞI"
-
-msgid "HD WHEEL"
-msgstr "HD DİREKSİYON"
-
-msgid "WHEEL"
-msgstr "DİREKSİYON"
-
-msgid "MARQUEE"
-msgstr "KAYAN YAZI"
-
-msgid "PREFERED REGION"
-msgstr "TERCİH EDİLEN BÖLGE"
-
-msgid "OVERWRITE NAMES"
-msgstr "İSİMLERİ ÜZERİNE YAZ"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "AÇIKLAMALARI ÜZERİNE YAZ"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "MEDYALARI ÜZERİNE YAZ"
-
-msgid "SCRAPE FOR"
-msgstr "BİLGİSİNİ GETİR"
-
-msgid "SHORT NAME"
-msgstr "KISA İSİM"
-
-msgid "COMMUNITY RATING"
-msgstr "TOPLULUK DEĞERLENDİRMESİ"
-
-msgid "VIDEO"
-msgstr "VİDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "ÇERÇEVE (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "KUTU ARKASI"
-
-msgid "MAP"
-msgstr "HARİTA"
-
-msgid "MANUAL"
-msgstr "KILAVUZ"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "KOL İLE TUŞ AYARLARI"
-
-msgid "MANUAL SCRAPE"
-msgstr "EL İLE BİLGİ GETİRİCİ"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "DAHİLİ OYUN BİLGİLERİ"
-
-msgid "SCREENSCRAPER"
-msgstr "OYUN BİLGİLERİ"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "İSTEMCİ KİMLİĞİ"
-
-msgid "CLIENT SECRET"
-msgstr "GİZLİ İSTEMCİ"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"UYARI: SEÇTİĞİNİZ SİSTEMLERDEN BAZILARINDA PLATFORM SETİ BULUNMAMAKTADIR. "
-"SONUÇLAR FARKLI SİSTEMLER İÇİN OLABİLİR!\n"
-"YİNE DE DEVAM EDİLSİN Mİ?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "BİLGİLER GETİRİLİYOR. İŞLEM İPTAL EDİLSİN Mİ?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "HİÇBİR OYUN BU KRİTERE UYMUYOR."
-
-msgid "INFORMATION"
-msgstr "BİLGİ"
-
-msgid "VERSION"
-msgstr "SÜRÜM"
-
-msgid "USER DISK USAGE"
-msgstr "KULLANICI DİSK KULLANIMI"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "SİSTEM DİSK KULLANIMI"
-
-msgid "DISK USAGE"
-msgstr "DİSK KULLANIMI"
-
-msgid "VIDEO DRIVER"
-msgstr "VİDEO SÜRÜCÜSÜ"
-
-msgid "THE BEZEL PROJECT"
-msgstr "ÇERÇEVE PROJESİ"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SEÇİLİ ÇERÇEVELERİ KUR/KALDIR"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "ÇERÇEVELER BAŞARIYLA KALDIRILDI"
+msgid "MOVE"
+msgstr "TAŞI"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr "BU CİHAZI KAPATMAYIN"
@@ -2287,119 +2064,41 @@ msgstr "SONRA"
 msgid "check the system/logs directory"
 msgstr "system/logs dizinini kontrol edin"
 
-msgid "dim"
-msgstr "KARART"
+msgid "PAD TO KEYBOARD CONFIGURATION"
+msgstr "KOL İLE KLAVYE YAPILANDIRMASI"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "black"
-msgstr "SİYAH"
+msgid "SELECT ACTIONS TO CHANGE"
+msgstr "DEĞİŞTİRİLECEK EYLEMLERİ SEÇİN"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "random video"
-msgstr "RASGELE VİDEO"
+msgid "SAVE"
+msgstr "KAYDET"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "slideshow"
-msgstr "SLAYT GÖSTERİSİ"
+msgid "DELETE"
+msgstr "SİL"
 
-msgid "suspend"
-msgstr "ASKIYA AL"
+msgid "COMBINATIONS"
+msgstr "KOMBİNASYONLAR"
 
-msgid "always"
-msgstr "her zaman"
+msgid "MOUSE CURSOR"
+msgstr "FARE İMLECİ"
 
-msgid "start & end"
-msgstr "başlat & bitir"
+msgid "EMULATE MOUSE CURSOR"
+msgstr "FARE İMLECİ EMÜLASYONU"
 
-msgid "never"
-msgstr "asla"
+msgid "LEFT ANALOG STICK"
+msgstr "SOL ANALOG ÇUBUK"
 
-msgid "systems"
-msgstr "sistemler"
+msgid "RIGHT ANALOG STICK"
+msgstr "SAĞ ANALOG ÇUBUK"
 
-msgid "random"
-msgstr "rasgele"
+msgid "EDIT DESCRIPTION"
+msgstr "AÇIKLAMAYI DÜZENLE"
 
-msgid "SCREENSAVER SETTINGS"
-msgstr "EKRAN KORUYUCU AYARLARI"
+msgid "DELETE MAPPING"
+msgstr "EŞLEMEYİ SİL"
 
-msgid "START SCREENSAVER AFTER"
-msgstr "EKRAN KORUYUCU"
-
-msgid "SCREENSAVER TYPE"
-msgstr "EKRAN KORUYUCU TÜRÜ"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "EKRAN KORUYUCUDA MÜZİĞİ DURDUR"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "RASGELE VİDEO EKRAN KORUYUCU AYARLARI"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "VİDEO SÜRESİ (SANİYE)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "EKRAN KORUYUCU İÇİN OMX PLAYER KULLAN"
-
-msgid "SHOW GAME INFO"
-msgstr "OYUN BİLGİSİ GÖSTER"
-
-msgid "SHOW DATE TIME"
-msgstr "TARİH SAAT GÖSTER"
-
-msgid "DATE FORMAT"
-msgstr "TARİH BİÇİMİ"
-
-msgid "TIME FORMAT"
-msgstr "ZAMAN BİÇİMİ"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "OYUN BİLGİSİNDE KAYAN YAZI KULLAN"
-
-msgid "DECORATION SET USED"
-msgstr "KULLANILAN DEKORASYON SETİ"
-
-msgid "STRETCH VIDEOS"
-msgstr "VİDEOLARI GENİŞLET"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "VİDEO SESİNİ SUSTUR"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "EKRAN KORUYUCU KONTROLLERİ"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "ÖZEL VİDEO KULLAN"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "ÖZEL VİDEO YOLU"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "ÖZEL KLASÖRÜN ALT KLASÖRÜ İÇİNDEKİ VİDEOLARI KULLAN"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "VİDEO ÖZEL DOSYA UZANTISI"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "EKRAN KORUYUCU AYARLARI"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "RESİM SÜRESİ (SANİYE)"
-
-msgid "STRETCH IMAGES"
-msgstr "RESİMLERİ UZAT"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "ÖZEL RESİMLERİ KULLAN"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "ÖZEL RESİM YOLU"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "ÖZEL KLASÖRÜN ALT KLASÖRÜ İÇİNDEKİ RESİMLERİ KULLAN"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "RESİM ÖZEL DOSYA UZANTISI"
+msgid "SAVE CHANGES?"
+msgstr "DEĞİŞİKLİKLERİ KAYDET?"
 
 msgid "fade"
 msgstr "soldur"
@@ -2541,8 +2240,14 @@ msgstr "en fazla 640x480"
 msgid "MAIN MENU"
 msgstr "ANA MENÜ"
 
-msgid "KODI MEDIA CENTER"
-msgstr "KODİ MEDİA CENTER"
+msgid "OPEN GAME"
+msgstr ""
+
+msgid "HOME"
+msgstr ""
+
+msgid "GAMES LIBRARY"
+msgstr ""
 
 msgid "GAME SETTINGS"
 msgstr "OYUN AYARLARI"
@@ -2553,14 +2258,14 @@ msgstr "KULLANICI ARAYÜZÜ AYARLARI"
 msgid "SOUND SETTINGS"
 msgstr "SES AYARLARI"
 
-msgid "NETWORK SETTINGS"
-msgstr "AĞ AYARLARI"
-
 msgid "CONFIGURE INPUT"
 msgstr "GİRDİ YAPILANDIRMASI"
 
 msgid "EMULATOR SETTINGS"
 msgstr "EMÜLATÖR AYARLARI"
+
+msgid "ROMM"
+msgstr "ROMM"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "GÜNCELLEMELER & İNDİRMELER"
@@ -2580,11 +2285,491 @@ msgstr "GİRİŞİ YAPILANDIRMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "KİLİDİ AÇMAK İÇİN KODU GİRİN"
 
+msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "OYUN SAĞLAMASI DEVAM EDİYOR. DURDURMAK İSTERMİSİNİZ?"
+
+msgid "REALLY UPDATE GAMELISTS?"
+msgstr "OYUN LİSTESİ GÜNCELLENSİN Mİ?"
+
+msgid "QUICK ACCESS"
+msgstr "HIZLI ERİŞİM"
+
+msgid "SKIP TO THE NEXT SONG"
+msgstr "SONRAKİ ŞARKIYA GEÇ"
+
+msgid "NOW PLAYING"
+msgstr "ŞİMDİ OYNATILIYOR"
+
+msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
+msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNDEN KALDIR"
+
+msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
+msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNE KAYDET"
+
+msgid "LAUNCH SCREENSAVER"
+msgstr "EKRAN KORUYUCUYU ÇALIŞTIR"
+
+msgid "VIEW USER MANUAL"
+msgstr "KULLANICI KILAVUZUNU GÖR"
+
+msgid "DISABLE PLANE MODE"
+msgstr "UÇAK MODUNU KAPAT"
+
+msgid "ENABLE PLANE MODE"
+msgstr "UÇAK MODUNU AÇ"
+
+msgid "REALLY QUIT?"
+msgstr "ÇIKILSIN MI?"
+
+msgid "RESTART SYSTEM"
+msgstr "SİSTEMİ YENİDEN BAŞLAT"
+
+msgid "REALLY RESTART?"
+msgstr "YENİDEN BAŞLATILSIN MI?"
+
+msgid "SUSPEND SYSTEM"
+msgstr "SİSTEMİ ASKIYA AL"
+
+msgid "REALLY SUSPEND ?"
+msgstr "ASKIYA ALINSIN MI ?"
+
+msgid "SHUTDOWN SYSTEM"
+msgstr "SİSTEMİ KAPAT"
+
+msgid "REALLY SHUTDOWN?"
+msgstr "KAPATILSIN MI?"
+
+msgid "FAST SHUTDOWN SYSTEM"
+msgstr "SİSTEMİ HIZLI KAPAT"
+
+msgid "Shutdown without saving metadata."
+msgstr "Üst veri kaydedilmeden kapatılıyor."
+
+msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
+msgstr "ÜST VERİLER KAYDEDİLMEDEN KAPATILSIN MI?"
+
+msgid "QUIT EMULATIONSTATION"
+msgstr "EMULATIONSTATION'DAN ÇIK"
+
+msgid "LATENCY REDUCTION"
+msgstr "GECİKMEYİ AZALT"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "ÖNDEN GİDEN KARELER"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Yüksek sayılar görünür titreşime neden olabilir."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "ÖNDEN GİTMEK İÇİN İKİNCİ OLUŞUMU KULLAN"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Tuşa basıldığında ses atlamalarını önleyebilir."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "OTOMATİK KARE GECİKMESİ"
+
+msgid "AUTO FRAME DELAY"
+msgstr "OTOMATİK KARE GECİKMESİ"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Kare düşüşlerini önlemek için kare gecikmesini geçici olarak otomatik olarak "
+"azaltın. Tekleme yapabilir."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "DEĞİŞKEN YENİLEME HIZI (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "DEĞİŞKEN YENİLEME HIZI"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Temel talep edilen zamanlamadan sapmayın. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "DECORATION SET"
+msgstr "DEKORASYON SETİ"
+
+msgid "Current setting"
+msgstr "Mevcut ayarlar"
+
+msgid "TOOLS"
+msgstr "ARAÇLAR"
+
+msgid "RETROACHIEVEMENTS"
+msgstr "RETROBAŞARIMLAR"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS AYARLARI"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "OYUNU ÇALIŞTIRMADAN ÖNCE BIOS'U DENETLE"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "OTOMATİK KAYDET/YÜKLE"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Oyun başlatıldığında en son durum kaydını yükle ve oyundan çıkarken durumu "
+"kaydet."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "DURUM KAYITLARI KULLANIMI"
+
+msgid "INCREMENT PER SAVE"
+msgstr "YENİ KAYIT KULLAN"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Eski durum kayıtları üzerine asla yazma, her zaman yeni oluştur."
+
+msgid "INCREMENT SLOT"
+msgstr "ARTAN YUVA"
+
+msgid "Increment slot on a new game."
+msgstr "Yeni bir oyunda yuvayı artırın."
+
+msgid "DO NOT INCREMENT"
+msgstr "ESKİ KAYIT KULLAN"
+
+msgid "Use current slot on a new game."
+msgstr "Yeni oyunda mevcut yuvayı kullan."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "DURUM KAYIT YÖNETİCİSİNİ GÖSTER"
+
+msgid "ALWAYS"
+msgstr "HER ZAMAN"
+
+msgid "IF NOT EMPTY"
+msgstr "BOŞ DEĞİLSE"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Oyunu yüklemeden önce durum kayıt yöneticisini göster."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "VARSAYILAN GENEL AYARLAR"
+
+msgid "GAME ASPECT RATIO"
+msgstr "OYUN EN BOY ORANI"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Oyunu bu en boy oranında oluşturmaya zorlayın."
+
+msgid "VIDEO MODE"
+msgstr "VİDEO MODU"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr "Ekranın çözünürlüğünü ayarlar. İşleme çözünürlüğünü etkilemez."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "PÜRÜZSÜZ OYUNLAR (ÇİFT DOĞRUSAL FİLTRE)"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Çekirdek destekliyorsa, gerçek zamanlı olarak geri sarmak için geçmiş "
+"durumları sakla."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "TAM SAYI ÖLÇEĞİ (MÜKEMMEL PİKSEL)"
+
+msgid "SHADER SET"
+msgstr "GÖLGE AYARLA"
+
+msgid "VIDEO FILTER"
+msgstr "VİDEO FİLTRESİ"
+
+msgid "DECORATIONS"
+msgstr "DEKORASYONLAR"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ÇERÇEVELERİ UZAT (4K & GENİŞ EKRAN)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "ÇERÇEVE ÜZERİNDE DÖVME GÖSTER"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "SİSTEM KONTROLCÜLERİ"
+
+msgid "CUSTOM IMAGE"
+msgstr "ÖZEL GÖRÜNTÜ"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Çerçevenin üzerine bindirilmiş bir resim gösterin."
+
+msgid "TATTOO CORNER"
+msgstr "KÖŞE DÖVMESİ"
+
+msgid "NORTH WEST"
+msgstr "KUZEY BATI"
+
+msgid "NORTH EAST"
+msgstr "KUZEY DOĞU"
+
+msgid "SOUTH EAST"
+msgstr "GÜNEY DOĞU"
+
+msgid "SOUTH WEST"
+msgstr "GÜNEY BATI"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "ÖZEL .PNG GÖRÜNTÜ YOLU"
+
+msgid "RESIZE TATTOO"
+msgstr "DÖVME BOYUTU"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Dövmeyi çerçevenin kenarına sığacak şekilde küçültün/genişletin."
+
+msgid "AI GAME TRANSLATION"
+msgstr "YAPAY ZEKA OYUN ÇEVİRİSİ"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİNİ ETKİNLEŞTİR"
+
+msgid "TARGET LANGUAGE"
+msgstr "HEDEF DİL"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİ ADRESİ"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "ÇEVİRİLEN EKRANDA BEKLET"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "KONTROLCÜLERİ OTOMATİK YAPILANDIR"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "SİSTEME ÖZEL GELİŞMİŞ YAPILANDIRMA"
+
+msgid "Emulator"
+msgstr "Emülatör"
+
+msgid "Core"
+msgstr "Çekirdek"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "OYUN BAŞLATILDIĞINDA OTOMATİK KAYDET/YÜKLE"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "KONTROLCÜ KAPLAMALARINI GÖSTER"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "ÖZEL .PNG GÖRÜNTÜSÜ"
+
+msgid "OVERLAY CORNER"
+msgstr "KÖŞE KAPLAMALARI"
+
+msgid "COLORIZATION"
+msgstr "RENKLENDİR"
+
+msgid "FULL BOOT"
+msgstr "TAM ÖNYÜKLEME"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMÜLASYONLU WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "EKRAN DÜZENİNİ DEĞİŞTİR"
+
+msgid "LARGE SCREEN"
+msgstr "BÜYÜK EKRAN"
+
+msgid "SIDE BY SIDE"
+msgstr "YAN YANA"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "DAHİLİ ÇÖZÜNÜRLÜK"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "BU OYUNU AÇILIŞTA ÇALIŞTIR"
+
+msgid "Runner"
+msgstr ""
+
+msgid "UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "DOWNLOADS"
+msgstr "İNDİRMELER"
+
+msgid "THEMES"
+msgstr "TEMALAR"
+
+msgid "SOFTWARE UPDATES"
+msgstr "YAZILIM GÜNCELLEMELERİ"
+
+msgid "CHECK FOR UPDATES"
+msgstr "GÜNCELLEMELERİ DENETLE"
+
+msgid "UPDATE TYPE"
+msgstr "GÜNCELEME TÜRÜ"
+
+msgid "ARCHITECTURE UPDATE"
+msgstr "MİMARİ GÜNCELLEME"
+
+msgid "APPLY UPDATE"
+msgstr "GÜNCELLEMEYİ UYGULA"
+
+msgid "START UPDATE"
+msgstr "GÜNCELLE"
+
+msgid "UPDATER IS ALREADY RUNNING"
+msgstr "GÜNCELLEYİCİ ZATEN ÇALIŞIYOR"
+
+msgid "START LOCAL MEDIA UPDATE"
+msgstr "YEREL MEDYA GÜNCELLEMESİNİ BAŞLAT"
+
+msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgstr "GERÇEKTEN YEREL MEDYADAN GÜNCELLENSİN Mİ?"
+
+msgid "SOFTWARE UPDATES VIA TORRENT"
+msgstr "TORRENT ÜZERİNDEN YAZILIM GÜNCELLEMELERİ"
+
+msgid "SHARE UPDATES VIA TORRENT"
+msgstr "GÜNCELLEMELERİ TORRENT ÜZERİNDEN PAYLAŞ"
+
+msgid "Torrent update service started"
+msgstr "Torrent güncelleme hizmeti başlatıldı"
+
+msgid "Torrent update service stopped"
+msgstr "Torrent güncelleme hizmeti durduruldu"
+
+msgid "START UPDATE FROM TORRENT FILE"
+msgstr "TORRENT DOSYASINDAN GÜNCELLEMEYİ BAŞLAT"
+
+msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgstr "GERÇEKTEN TORRENT DOSYASINDAN GÜNCELLENSİN Mİ?"
+
+msgid "DOWNLOAD STATUS"
+msgstr "İNDİRME DURUMU"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "'%s' AĞINA BAĞLANILAMADI"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "WİFİ AĞI EKLE"
+
+msgid "WI-FI SSID"
+msgstr "WİFİ SSID"
+
+msgid "USE"
+msgstr "KULLAN"
+
+msgid "INTERNET STATUS"
+msgstr "İNTERNET DURUMU"
+
+msgid "SHOW NETWORK INDICATOR"
+msgstr "AĞ GÖSTERGESİNİ GÖRÜNTÜLE"
+
+msgid "HOSTNAME"
+msgstr "SUNUCU ADI"
+
+msgid "WI-FI COUNTRY"
+msgstr "WİFİ ÜLKESİ"
+
+msgid "N/A"
+msgstr "YOK"
+
+msgid "WI-FI ENABLED"
+msgstr "WİFİ ETKİN"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WİFİ YAPILANDIRMA HATASI"
+
+msgid "VOLUME"
+msgstr "SES"
+
+msgid "SYSTEM VOLUME"
+msgstr "SİSTEM SESİ"
+
+msgid "MUSIC VOLUME"
+msgstr "MÜZİK SESİ"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "SES DEĞİŞTİĞİNDE EKRANDA GÖRÜNTÜLE"
+
+msgid "MUSIC"
+msgstr "MÜZİK"
+
+msgid "FRONTEND MUSIC"
+msgstr "ARABİRİM MÜZİĞİ"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "ŞARKI ADLARINI GÖSTER"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "ŞARKI ADI GÖRÜNTÜLEME SÜRESİ"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "SADECE SİSTEME ÖZGÜ MÜZİK KLASÖRÜNÜ OYNAT"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "SİSTEME ÖZGÜ MÜZİK OYNAT"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "VİDEO OYNATIRKEN MÜZİĞİ KIS"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "SADECE FAVORİ OYNATMA LİSTENİZDEKİ ŞARKILARI OYNAT"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "FAVORİ ŞARKILARDAN SEÇMELER"
+
+msgid "SOUNDS"
+msgstr "SESLER"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "GEZİNTİ SESLERİNİ ETKİNLEŞTİR"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "VİDEO ÖNİZLEME SESİNİ ETKİNLEŞTİR"
+
+msgid "ACCOUNT"
+msgstr "HESAP"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
+
 msgid "SERVICES"
 msgstr "SERVİSLER"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "SERVER"
+msgstr "SUNUCU"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSUNUCU (gerçek dmd için)"
@@ -2625,9 +2810,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "VİDEO ÇIKIŞI"
 
-msgid "VIDEO MODE"
-msgstr "VİDEO MODU"
-
 msgid "Sets the display's resolution."
 msgstr "Ekranın çözünürlüğünü ayarlar."
 
@@ -2651,9 +2833,6 @@ msgstr "EKRANI DÖNDÜR"
 
 msgid "DMD SCREEN"
 msgstr "DMD EKRANI"
-
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "GELİŞMİŞ SEÇENEKLER"
 
 msgid "VIDEO OPTIONS"
 msgstr "VİDEO SEÇENEKLERİ"
@@ -2679,11 +2858,16 @@ msgstr "FPS SINIRI"
 msgid "OVERSCAN"
 msgstr "AŞIRI TARAMA"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER KULLAN (DONANIM HIZLANDIRMALI)"
-
-msgid "TOOLS"
-msgstr "ARAÇLAR"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "AÇILIŞTA BU OYUNUN YÜKLENMESİNİ DURDUR"
@@ -2700,6 +2884,11 @@ msgstr "KAYIT SEVİYESİ"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "DESTEK DOSYASI OLUŞTUR"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "DESTEK DOSYASI OLUŞTUR? BU SİSTEM KLASÖRÜNDEKİ TÜM VERİLERİ İÇERİR."
@@ -2817,6 +3006,9 @@ msgstr "EKRAN KLAVYESİ"
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "OYUN ÇALIŞIRKEN EMULATIONSTATION GİZLENSİN"
 
+msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
+msgstr ""
+
 msgid "COMPLETE QUIT MENU"
 msgstr "MENÜDEN ÇIKIŞI TAMAMLA"
 
@@ -2838,6 +3030,14 @@ msgid ""
 msgstr ""
 "Durum kayıtları için Kuzey tuşuna kısa basın & Oyun Seçenekleri için Güney "
 "tuşuna uzun basın"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "EMULATIONSTATION BİRİNCİL KONTROLCÜ İLE YÖNETİLSİN"
@@ -2861,9 +3061,6 @@ msgstr "Güvenliği olumsuz yönde etkileyebilir."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "HID JOYSTICK SÜRÜCÜLERİNİ ETKİNLEŞTİR"
-
-msgid "SHOW NETWORK INDICATOR"
-msgstr "AĞ GÖSTERGESİNİ GÖRÜNTÜLE"
 
 msgid "OPTIMIZATIONS"
 msgstr "İYİLEŞTİRMELER"
@@ -2890,6 +3087,9 @@ msgstr ""
 msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "İNDEKSLENECEK DİZİN DERİNLİĞİ"
 
+msgid "UNLIMITED"
+msgstr "SINIRSIZ"
+
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2912,65 +3112,11 @@ msgstr "VİDEO VRAM KULLANIMINI İYİLEŞTİR"
 msgid "USE FILESYSTEM CACHE"
 msgstr "DOSYA SİSTEMİ ÖNBELLEĞİNİ KULLAN"
 
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "GELİŞMİŞ SEÇENEKLER"
+
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "YAPILANDIRILMASI İÇİN SİSTEM YENİDEN BAŞLATILMALI"
-
-msgid "DOWNLOADS"
-msgstr "İNDİRMELER"
-
-msgid "THEMES"
-msgstr "TEMALAR"
-
-msgid "SOFTWARE UPDATES"
-msgstr "YAZILIM GÜNCELLEMELERİ"
-
-msgid "CHECK FOR UPDATES"
-msgstr "GÜNCELLEMELERİ DENETLE"
-
-msgid "UPDATE TYPE"
-msgstr "GÜNCELEME TÜRÜ"
-
-msgid "ARCHITECTURE UPDATE"
-msgstr "MİMARİ GÜNCELLEME"
-
-msgid "APPLY UPDATE"
-msgstr "GÜNCELLEMEYİ UYGULA"
-
-msgid "START UPDATE"
-msgstr "GÜNCELLE"
-
-msgid "UPDATER IS ALREADY RUNNING"
-msgstr "GÜNCELLEYİCİ ZATEN ÇALIŞIYOR"
-
-msgid "START LOCAL MEDIA UPDATE"
-msgstr "YEREL MEDYA GÜNCELLEMESİNİ BAŞLAT"
-
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "GERÇEKTEN YEREL MEDYADAN GÜNCELLENSİN Mİ?"
-
-msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr "TORRENT ÜZERİNDEN YAZILIM GÜNCELLEMELERİ"
-
-msgid "SHARE UPDATES VIA TORRENT"
-msgstr "GÜNCELLEMELERİ TORRENT ÜZERİNDEN PAYLAŞ"
-
-msgid "Torrent update service started"
-msgstr "Torrent güncelleme hizmeti başlatıldı"
-
-msgid "Torrent update service stopped"
-msgstr "Torrent güncelleme hizmeti durduruldu"
-
-msgid "START UPDATE FROM TORRENT FILE"
-msgstr "TORRENT DOSYASINDAN GÜNCELLEMEYİ BAŞLAT"
-
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr "GERÇEKTEN TORRENT DOSYASINDAN GÜNCELLENSİN Mİ?"
-
-msgid "DOWNLOAD STATUS"
-msgstr "İNDİRME DURUMU"
-
-msgid "LANGUAGE"
-msgstr "DİL"
 
 msgid "LANGUAGE (REGION)"
 msgstr "DİL (BÖLGE)"
@@ -3033,14 +3179,11 @@ msgstr ""
 msgid "Do you want to proceed?"
 msgstr "Devam etmek istiyor musunuz?"
 
-msgid "KODI SETTINGS"
-msgstr "KODİ AYARLARI"
+msgid "CONFIGURE FROM YOUR PHONE"
+msgstr ""
 
-msgid "ENABLE KODI"
-msgstr "KODİ'Yİ ETKİNLEŞTİR"
-
-msgid "LAUNCH KODI AT BOOT"
-msgstr "KODİ AÇILIŞTA BAŞLASIN"
+msgid "KODI INTEGRATION"
+msgstr ""
 
 msgid "ENABLE ROMM INTEGRATION"
 msgstr "ROMM ENTEGRASYONUNU ETKİNLEŞTİR"
@@ -3066,6 +3209,12 @@ msgstr ""
 "Uzun ömür modu, pil yıpranmasını yavaşlatmak için şarjı yaklaşık %80 "
 "seviyesinde tutar."
 
+msgid "Sets the main screen. The other screens are turned off."
+msgstr ""
+
+msgid "Sets the display's resolution. The session restarts to apply it."
+msgstr ""
+
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Emulationstation için ekran çözünürlüğünü ayarlar."
 
@@ -3085,9 +3234,6 @@ msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 "Moonlight HDR yayınları gibi HDR içeriklerin ekrana aktarılmasını sağlar."
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "DEĞİŞKEN YENİLEME HIZI"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr "Ekranın kare hızıyla uyumlu olmasını sağlar. Ekran titriyorsa kapatın."
@@ -3106,9 +3252,6 @@ msgstr "BATOCERA AÇILIŞ GÖRSELİ"
 
 msgid "SPLASH SETTING"
 msgstr "GÖRSEL AYARLARI"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "OYUNU ÇALIŞTIRMADAN ÖNCE BIOS'U DENETLE"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTİMEDYA TUŞLARI"
@@ -3152,6 +3295,9 @@ msgstr "açık"
 msgid "OVERCLOCK"
 msgstr "HIZ AŞIMI"
 
+msgid "STORAGE"
+msgstr "DEPOLAMA"
+
 msgid "STORAGE DEVICE"
 msgstr "DEPOLAMA CİHAZI"
 
@@ -3187,205 +3333,41 @@ msgstr ""
 "açıklarına karşı korumanın azalması pahasına bazı sistemlerde performansı "
 "artırabilir."
 
-msgid "LATENCY REDUCTION"
-msgstr "GECİKMEYİ AZALT"
+msgid "FORMAT DEVICE"
+msgstr "CİHAZI BİÇİMLENDİR"
 
-msgid "RUN-AHEAD FRAMES"
-msgstr "ÖNDEN GİDEN KARELER"
+msgid "DEVICE TO FORMAT"
+msgstr "BİÇİMLENDİRİLECEK CİHAZ"
 
-msgid "High numbers can result in visible jitter."
-msgstr "Yüksek sayılar görünür titreşime neden olabilir."
+msgid "FILE SYSTEM"
+msgstr "DOSYA SİSTEMİ"
 
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "ÖNDEN GİTMEK İÇİN İKİNCİ OLUŞUMU KULLAN"
+msgid "FORMAT NOW"
+msgstr "ŞİMDİ BİÇİMLENDİR"
 
-msgid "Can prevent audio skips on button presses."
-msgstr "Tuşa basıldığında ses atlamalarını önleyebilir."
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "SEÇİLEN AYARLAR GEÇERSİZ"
 
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "OTOMATİK KARE GECİKMESİ"
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "BU SÜRÜCÜYÜ BİÇİMLENDİRMEK İSTİYOR MUSUNUZ?"
 
-msgid "AUTO FRAME DELAY"
-msgstr "OTOMATİK KARE GECİKMESİ"
+msgid "SAFELY EJECT A DISK"
+msgstr "DİSKİ GÜVENLİ BİR ŞEKİLDE ÇIKAR"
 
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Kare düşüşlerini önlemek için kare gecikmesini geçici olarak otomatik olarak "
-"azaltın. Tekleme yapabilir."
+msgid "MERGED DRIVE"
+msgstr "BİRLEŞTİRİLMİŞ SÜRÜCÜ"
 
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "DEĞİŞKEN YENİLEME HIZI (G-SYNC, FREESYNC)"
+msgid "NO MERGED DRIVES FOUND"
+msgstr "BİRLEŞTİRİLMİŞ SÜRÜCÜ BULUNAMADI"
 
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Temel talep edilen zamanlamadan sapmayın. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgid "EJECT"
+msgstr "ÇIKART"
 
-msgid "DECORATION SET"
-msgstr "DEKORASYON SETİ"
+msgid "NO DRIVE SELECTED"
+msgstr "HİÇBİR SÜRÜCÜ SEÇİLMEDİ"
 
-msgid "Current setting"
-msgstr "Mevcut ayarlar"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS AYARLARI"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "OTOMATİK KAYDET/YÜKLE"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Oyun başlatıldığında en son durum kaydını yükle ve oyundan çıkarken durumu "
-"kaydet."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "DURUM KAYITLARI KULLANIMI"
-
-msgid "INCREMENT PER SAVE"
-msgstr "YENİ KAYIT KULLAN"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Eski durum kayıtları üzerine asla yazma, her zaman yeni oluştur."
-
-msgid "INCREMENT SLOT"
-msgstr "ARTAN YUVA"
-
-msgid "Increment slot on a new game."
-msgstr "Yeni bir oyunda yuvayı artırın."
-
-msgid "DO NOT INCREMENT"
-msgstr "ESKİ KAYIT KULLAN"
-
-msgid "Use current slot on a new game."
-msgstr "Yeni oyunda mevcut yuvayı kullan."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "DURUM KAYIT YÖNETİCİSİNİ GÖSTER"
-
-msgid "ALWAYS"
-msgstr "HER ZAMAN"
-
-msgid "IF NOT EMPTY"
-msgstr "BOŞ DEĞİLSE"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Oyunu yüklemeden önce durum kayıt yöneticisini göster."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "VARSAYILAN GENEL AYARLAR"
-
-msgid "GAME ASPECT RATIO"
-msgstr "OYUN EN BOY ORANI"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Oyunu bu en boy oranında oluşturmaya zorlayın."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr "Ekranın çözünürlüğünü ayarlar. İşleme çözünürlüğünü etkilemez."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "PÜRÜZSÜZ OYUNLAR (ÇİFT DOĞRUSAL FİLTRE)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Çekirdek destekliyorsa, gerçek zamanlı olarak geri sarmak için geçmiş "
-"durumları sakla."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "TAM SAYI ÖLÇEĞİ (MÜKEMMEL PİKSEL)"
-
-msgid "SHADER SET"
-msgstr "GÖLGE AYARLA"
-
-msgid "VIDEO FILTER"
-msgstr "VİDEO FİLTRESİ"
-
-msgid "DECORATIONS"
-msgstr "DEKORASYONLAR"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ÇERÇEVELERİ UZAT (4K & GENİŞ EKRAN)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "ÇERÇEVE ÜZERİNDE DÖVME GÖSTER"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "SİSTEM KONTROLCÜLERİ"
-
-msgid "CUSTOM IMAGE"
-msgstr "ÖZEL GÖRÜNTÜ"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Çerçevenin üzerine bindirilmiş bir resim gösterin."
-
-msgid "TATTOO CORNER"
-msgstr "KÖŞE DÖVMESİ"
-
-msgid "NORTH WEST"
-msgstr "KUZEY BATI"
-
-msgid "NORTH EAST"
-msgstr "KUZEY DOĞU"
-
-msgid "SOUTH EAST"
-msgstr "GÜNEY DOĞU"
-
-msgid "SOUTH WEST"
-msgstr "GÜNEY BATI"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "ÖZEL .PNG GÖRÜNTÜ YOLU"
-
-msgid "RESIZE TATTOO"
-msgstr "DÖVME BOYUTU"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Dövmeyi çerçevenin kenarına sığacak şekilde küçültün/genişletin."
-
-msgid "AI GAME TRANSLATION"
-msgstr "YAPAY ZEKA OYUN ÇEVİRİSİ"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİNİ ETKİNLEŞTİR"
-
-msgid "TARGET LANGUAGE"
-msgstr "HEDEF DİL"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "YAPAY ZEKA ÇEVİRİ SERVİSİ ADRESİ"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "ÇEVİRİLEN EKRANDA BEKLET"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "KONTROLCÜLERİ OTOMATİK YAPILANDIR"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "SİSTEME ÖZEL GELİŞMİŞ YAPILANDIRMA"
-
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
-
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "OYUN SAĞLAMASI DEVAM EDİYOR. DURDURMAK İSTERMİSİNİZ?"
-
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "OYUN LİSTESİ GÜNCELLENSİN Mİ?"
-
-msgid "Emulator"
-msgstr "Emülatör"
-
-msgid "Core"
-msgstr "Çekirdek"
-
-msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr "YAPILANDIRMASINI DÜZENLEMEDEN ÖNCE TEMAYI UYGULAMALISINIZ"
-
-msgid "THEME CONFIGURATION"
-msgstr "TEMA YAPILANDIRMASI"
+msgid "Ejecting..."
+msgstr "Çıkartılıyor..."
 
 msgid "GAMELIST STYLE"
 msgstr "OYUN LİSTESİ TARZI"
@@ -3471,11 +3453,26 @@ msgstr "DOSYA İSİMLERİNİ GÖSTER"
 msgid "FILE EXTENSIONS"
 msgstr "DOSYA UZANTILARI"
 
+msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
+msgstr "YAPILANDIRMASINI DÜZENLEMEDEN ÖNCE TEMAYI UYGULAMALISINIZ"
+
+msgid "THEME CONFIGURATION"
+msgstr "TEMA YAPILANDIRMASI"
+
 msgid "RESET CUSTOMIZATIONS"
 msgstr "ÖZELLEŞTİRMELERİ SIFIRLA"
 
 msgid "APPEARANCE"
 msgstr "GÖRÜNÜM"
+
+msgid "NOTIFICATIONS POSITION"
+msgstr ""
+
+msgid "TOP RIGHT"
+msgstr ""
+
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "THEME SET"
 msgstr "TEMA AYARLA"
@@ -3496,6 +3493,15 @@ msgstr "OTOMATİK"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "OYUN BAŞLATICI GEÇİŞİ"
+
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "HIZLI KAYDIRMA SIRASINDA OYUN MEDYALARI"
@@ -3524,236 +3530,6 @@ msgstr "SIRALAMADA ÖNCÜ MAKALELERİ YOKSAY"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Açılışta 'The' ve 'A' yı görmezden gel."
 
-msgid "VOLUME"
-msgstr "SES"
-
-msgid "SYSTEM VOLUME"
-msgstr "SİSTEM SESİ"
-
-msgid "MUSIC VOLUME"
-msgstr "MÜZİK SESİ"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "SES DEĞİŞTİĞİNDE EKRANDA GÖRÜNTÜLE"
-
-msgid "MUSIC"
-msgstr "MÜZİK"
-
-msgid "FRONTEND MUSIC"
-msgstr "ARABİRİM MÜZİĞİ"
-
-msgid "DISPLAY SONG TITLES"
-msgstr "ŞARKI ADLARINI GÖSTER"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "ŞARKI ADI GÖRÜNTÜLEME SÜRESİ"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "SADECE SİSTEME ÖZGÜ MÜZİK KLASÖRÜNÜ OYNAT"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "SİSTEME ÖZGÜ MÜZİK OYNAT"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "VİDEO OYNATIRKEN MÜZİĞİ KIS"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "SADECE FAVORİ OYNATMA LİSTENİZDEKİ ŞARKILARI OYNAT"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "FAVORİ ŞARKILARDAN SEÇMELER"
-
-msgid "SOUNDS"
-msgstr "SESLER"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "GEZİNTİ SESLERİNİ ETKİNLEŞTİR"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "VİDEO ÖNİZLEME SESİNİ ETKİNLEŞTİR"
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "'%s' AĞINA BAĞLANILAMADI"
-
-msgid "WI-FI NETWORKS"
-msgstr "WİFİ AĞLARI"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "WİFİ AĞI EKLE"
-
-msgid "WI-FI SSID"
-msgstr "WİFİ SSID"
-
-msgid "WI-FI KEY"
-msgstr "WİFİ ANAHTARI"
-
-msgid "USE"
-msgstr "KULLAN"
-
-msgid "FORGET"
-msgstr "UNUT"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "UNUTMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ '%s' ?"
-
-msgid "IP ADDRESS"
-msgstr "IP ADRESİ"
-
-msgid "INTERNET STATUS"
-msgstr "İNTERNET DURUMU"
-
-msgid "HOSTNAME"
-msgstr "SUNUCU ADI"
-
-msgid "ENABLE WI-FI"
-msgstr "WİFİ ETKİNLEŞTİR"
-
-msgid "WI-FI COUNTRY"
-msgstr "WİFİ ÜLKESİ"
-
-msgid "N/A"
-msgstr "YOK"
-
-msgid "WI-FI ENABLED"
-msgstr "WİFİ ETKİN"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WİFİ YAPILANDIRMA HATASI"
-
-msgid "QUICK ACCESS"
-msgstr "HIZLI ERİŞİM"
-
-msgid "SKIP TO THE NEXT SONG"
-msgstr "SONRAKİ ŞARKIYA GEÇ"
-
-msgid "NOW PLAYING"
-msgstr "ŞİMDİ OYNATILIYOR"
-
-msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNDEN KALDIR"
-
-msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "MEVCUT ŞARKIYI FAVORİLER OYNATMA LİSTESİNE KAYDET"
-
-msgid "LAUNCH SCREENSAVER"
-msgstr "EKRAN KORUYUCUYU ÇALIŞTIR"
-
-msgid "VIEW USER MANUAL"
-msgstr "KULLANICI KILAVUZUNU GÖR"
-
-msgid "DISABLE PLANE MODE"
-msgstr "UÇAK MODUNU KAPAT"
-
-msgid "ENABLE PLANE MODE"
-msgstr "UÇAK MODUNU AÇ"
-
-msgid "RESTART SYSTEM"
-msgstr "SİSTEMİ YENİDEN BAŞLAT"
-
-msgid "REALLY RESTART?"
-msgstr "YENİDEN BAŞLATILSIN MI?"
-
-msgid "SUSPEND SYSTEM"
-msgstr "SİSTEMİ ASKIYA AL"
-
-msgid "REALLY SUSPEND ?"
-msgstr "ASKIYA ALINSIN MI ?"
-
-msgid "SHUTDOWN SYSTEM"
-msgstr "SİSTEMİ KAPAT"
-
-msgid "REALLY SHUTDOWN?"
-msgstr "KAPATILSIN MI?"
-
-msgid "FAST SHUTDOWN SYSTEM"
-msgstr "SİSTEMİ HIZLI KAPAT"
-
-msgid "Shutdown without saving metadata."
-msgstr "Üst veri kaydedilmeden kapatılıyor."
-
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "ÜST VERİLER KAYDEDİLMEDEN KAPATILSIN MI?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "EMULATIONSTATION'DAN ÇIK"
-
-msgid "REALLY QUIT?"
-msgstr "ÇIKILSIN MI?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "OYUN BAŞLATILDIĞINDA OTOMATİK KAYDET/YÜKLE"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "KONTROLCÜ KAPLAMALARINI GÖSTER"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "ÖZEL .PNG GÖRÜNTÜSÜ"
-
-msgid "OVERLAY CORNER"
-msgstr "KÖŞE KAPLAMALARI"
-
-msgid "COLORIZATION"
-msgstr "RENKLENDİR"
-
-msgid "FULL BOOT"
-msgstr "TAM ÖNYÜKLEME"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMÜLASYONLU WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "EKRAN DÜZENİNİ DEĞİŞTİR"
-
-msgid "LARGE SCREEN"
-msgstr "BÜYÜK EKRAN"
-
-msgid "SIDE BY SIDE"
-msgstr "YAN YANA"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "DAHİLİ ÇÖZÜNÜRLÜK"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "BU OYUNU AÇILIŞTA ÇALIŞTIR"
-
-msgid "FORMAT DEVICE"
-msgstr "CİHAZI BİÇİMLENDİR"
-
-msgid "DEVICE TO FORMAT"
-msgstr "BİÇİMLENDİRİLECEK CİHAZ"
-
-msgid "FILE SYSTEM"
-msgstr "DOSYA SİSTEMİ"
-
-msgid "FORMAT NOW"
-msgstr "ŞİMDİ BİÇİMLENDİR"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "SEÇİLEN AYARLAR GEÇERSİZ"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "BU SÜRÜCÜYÜ BİÇİMLENDİRMEK İSTİYOR MUSUNUZ?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "DİSKİ GÜVENLİ BİR ŞEKİLDE ÇIKAR"
-
-msgid "MERGED DRIVE"
-msgstr "BİRLEŞTİRİLMİŞ SÜRÜCÜ"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "BİRLEŞTİRİLMİŞ SÜRÜCÜ BULUNAMADI"
-
-msgid "EJECT"
-msgstr "ÇIKART"
-
-msgid "NO DRIVE SELECTED"
-msgstr "HİÇBİR SÜRÜCÜ SEÇİLMEDİ"
-
-msgid "Ejecting..."
-msgstr "Çıkartılıyor..."
-
 msgid "EDIT METADATA"
 msgstr "ÜST VERİYİ DÜZENLE"
 
@@ -3770,37 +3546,1280 @@ msgstr ""
 "BAĞLADIĞINIZ BAZI DOSYALAR OYUN LİSTESİ YOLUNUN DIŞINDA BULUNMAKTADIR.\n"
 "OYUN LİSTESİNE GÖRE BU DOSYALARIN BİR KOPYASINI KULLANMAK İSTER MİSİNİZ?"
 
-msgid "FILE BROWSER"
-msgstr "DOSYA YÖNETİCİSİ"
+msgid "THE PAGE COULD NOT START"
+msgstr ""
 
-msgid "PARENT FOLDER"
-msgstr "ÜST KLASÖR"
+msgid "Waiting for your phone..."
+msgstr ""
 
-msgid "SCREENSHOTS FOLDER"
-msgstr "EKRAN GÖRÜNTÜSÜ KLASÖRÜ"
+msgid "Applied"
+msgstr ""
 
-msgid "DEVICE OPTIONS"
-msgstr "CİHAZ SEÇENEKLERİ"
+msgid "There is nothing to apply."
+msgstr ""
 
-msgid "DISCONNECT"
-msgstr "BAĞLANTIYI KES"
+msgid ""
+"Scan the code with your phone, connected to the same network as this one."
+msgstr ""
 
-msgid "CONNECT"
-msgstr "BAĞLAN"
+msgid "CONNECT TO NETPLAY"
+msgstr "NETPLAY'E BAĞLAN"
+
+msgid "Select a game lobby to join"
+msgstr "Katılmak için oyun lobisi seç"
+
+msgid "FAILED"
+msgstr "BAŞARISIZ"
+
+msgid "UNKNOWN ROM VERSION"
+msgstr "BİLİNMEYEN ROM SÜRÜMÜ"
+
+msgid "DIFFERENT ROM"
+msgstr "FARKLI ROM"
+
+msgid "SAME ROM"
+msgstr "AYNI ROM"
+
+msgid "UNAVAILABLE CORE"
+msgstr "MEVCUT OLMAYAN ÇEKİRDEK"
+
+msgid "LAN GAMES"
+msgstr "YEREL AĞ OYUNLARI"
+
+msgid "AVAILABLE GAMES"
+msgstr "MEVCUT OYUNLAR"
+
+msgid "ONLINE GAMES"
+msgstr "ÇEVRİMİÇİ OYUNLAR"
+
+msgid "UNAVAILABLE GAMES"
+msgstr "MEVCUT OLMAYAN OYUNLAR"
+
+msgid "NO GAMES FOUND"
+msgstr "OYUN BULUNAMADI"
+
+msgid "JOIN GAME"
+msgstr "OYUNA KATIL"
+
+msgid "WATCH GAME"
+msgstr "OYUNU İZLE"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr "'%s' ile BAĞLANMAK İSTİYOR MUSUN?"
+msgid "%d of %d softcore points"
+msgstr "%d - %d softcore puanı"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr "'%s' ile BAĞLANTIYI KESMEK İSTİYOR MUSUN?"
+msgid "%d of %d hardcore points"
+msgstr "%d - %d hardcore puanı"
+
+#, c-format
+msgid "%d%% (%d of %d)"
+msgstr "%d%% (%d da %d)"
+
+msgid "Softcore points"
+msgstr "Softcore puanlar"
+
+msgid "Points (hardcore)"
+msgstr "Puanlar (hardcore)"
+
+msgid "Rank"
+msgstr "Rütbe"
+
+msgid "VIEW DETAILS"
+msgstr "AYRINTILARI GÖR"
+
+msgid "WEB API KEY"
+msgstr ""
+
+msgid "Disable loading states, rewind and cheats for more points."
+msgstr ""
+"Daha fazla puan için durum kayıtlarını, geri sarmayı ve hileleri devre dışı "
+"bırakın."
+
+msgid "LEADERBOARDS"
+msgstr "SKOR TAHTALARI"
+
+msgid "Compete in high-score and best time leaderboards (requires hardcore)."
+msgstr ""
+"Yüksek puanlı ve en iyi zaman skor tablolarında yarışın (hardcore "
+"gerektirir)."
+
+msgid "VERBOSE MODE"
+msgstr "AYRINTILI MOD"
+
+msgid "Show achievement progression on game launch and other notifications."
+msgstr ""
+"Oyun başlangıcında ve diğer bildirimlerde başarım ilerlemesini gösterin."
+
+msgid "RICH PRESENCE"
+msgstr "ZENGİN VARLIK"
+
+msgid "ENCORE MODE"
+msgstr "TEKRAR MODU"
+
+msgid "Unlocked achievements can be earned again."
+msgstr "Açılmış başarımlar tekrar kazanılabilir."
+
+msgid "AUTOMATIC SCREENSHOT"
+msgstr "OTOMATİK EKRAN GÖRÜNTÜSÜ"
+
+msgid "Automatically take a screenshot when an achievement is earned."
+msgstr "Başarım kazanıldığında otomatik ekran görüntüsü al."
+
+msgid "CHALLENGE INDICATORS"
+msgstr "ZORLUK GÖSTERGELERİ"
+
+msgid ""
+"Shows icons in the bottom right corner when eligible achievements can be "
+"earned."
+msgstr "Uygun başarımlar kazanılabildiğine sağ alt köşede simgeleri gösterir."
+
+msgid "UNOFFICIAL ACHIEVEMENTS"
+msgstr "GAYRİ RESMİ BAŞARIMLAR"
+
+msgid "Enable unlocking of unofficial achievements."
+msgstr "Gayri resmi başarımların kilidini açmayı etkinleştirin."
+
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROBAŞARIM KİLİT AÇILMA SESİ"
+
+msgid "UNLOCK SOUND"
+msgstr "KİLİT AÇILMA SESİ"
+
+msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
+msgstr "RETROBAŞARIMLAR AKTİF EDİLEMİYOR:"
+
+msgid "NOT PAIRED"
+msgstr "EŞLEŞTİRİLMEDİ"
+
+msgid "PAIRED"
+msgstr "EŞLEŞTİRİLDİ"
+
+msgid "PAIRED AS"
+msgstr "OLARAK EŞLEŞTİRİLDİ"
+
+msgid "ALLOW SELF-SIGNED CERTIFICATE"
+msgstr "KENDİ İMZALI SERTİFİKAYA İZİN VER"
+
+msgid "Only for HTTPS servers using a certificate you created yourself."
+msgstr ""
+"Yalnızca kendi oluşturduğunuz bir sertifikayı kullanan HTTPS sunucuları için."
+
+msgid "STATUS"
+msgstr "DURUM"
+
+msgid "PAIR THIS DEVICE"
+msgstr "BU CİHAZI EŞLEŞTİRİN"
+
+msgid "ENTER A PAIRING CODE"
+msgstr "BİR EŞLEŞTİRME KODU GİRİN"
+
+msgid "LIBRARY"
+msgstr "KÜTÜPHANE"
+
+msgid "PAUSED"
+msgstr "DURAKLATILDI"
+
+msgid "SYNCHRONIZING..."
+msgstr "SENKRONİZE EDİLİYOR..."
+
+msgid "SYNC STATUS"
+msgstr "SENKRONİZASYON DURUMU"
+
+msgid "SYNCHRONIZE NOW"
+msgstr "ŞİMDİ SENKRONİZE ET"
+
+msgid "ROMM SYNCHRONIZATION STARTED"
+msgstr "ROMM SENKRONİZASYONU BAŞLATILDI"
+
+msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
+msgstr "ROMM SENKRONİZASYONU ZATEN ÇALIŞIYOR"
+
+msgid "APPLY LIBRARY CHANGES"
+msgstr "KÜTÜPHANE DEĞİŞİKLİKLERİNİ UYGULA"
+
+msgid "DOWNLOAD MISSING BIOS"
+msgstr "EKSİK BIOS'U İNDİR"
+
+msgid "MISSING BIOS FILES NOT ON ROMM"
+msgstr "ROMM'DA EKSİK BIOS DOSYALARI YOK"
+
+msgid "LIBRARY MANAGEMENT"
+msgstr "KÜTÜPHANE YÖNETİMİ"
+
+msgid "Media, favorites, play time, cache"
+msgstr "Medya, favoriler, oynatma süresi, önbellek"
+
+msgid "SERVER & ACCOUNT"
+msgstr "SUNUCU VE HESAP"
+
+msgid "MEDIA"
+msgstr "MEDYA"
+
+msgid "SYNC FROM LIBRARY"
+msgstr "KÜTÜPHANEDEN SENKRONİZE ET"
+
+msgid "DOWNLOAD ALONG WITH ROM"
+msgstr "ROM İLE BİRLİKTE İNDİRİN"
+
+msgid "Besides the media synced from the library"
+msgstr "Kütüphaneden senkronize edilen medyanın yanı sıra"
+
+msgid "IMAGE SHOWN"
+msgstr "GÖSTERİLEN GÖRSEL"
+
+msgid "AUTOMATIC"
+msgstr "OTOMATİK"
+
+msgid ""
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+msgstr ""
+"Otomatik: kapak, aksi takdirde büyük kapak, bir ekran görüntüsü, başlık "
+"ekranı..."
+
+msgid "FAVORITES, PLAY TIME & SAVES"
+msgstr "FAVORİLER, OYUN SÜRESİ VE KAYITLAR"
+
+msgid "SYNC FAVORITES"
+msgstr "FAVORİLERİ SENKRONİZE ET"
+
+msgid "Games in your RomM favorites are Batocera favorites."
+msgstr "RomM favorilerinizdeki oyunlar, Batocera favorilerinizdir."
+
+msgid "Send the play time of RomM games to RomM."
+msgstr "RomM oyunlarının oynanma sürelerini RomM'a gönderin."
+
+msgid "Pair this device again to allow it."
+msgstr "İzin vermek için bu cihazı tekrar eşleştirin."
+
+msgid "Refused by RomM: pair this device again."
+msgstr "RomM tarafından reddedildi: bu cihazı tekrar eşleştirin."
+
+msgid "SYNC PLAY TIME"
+msgstr "OYUN SÜRESİNİ SENKRONİZE ET"
+
+msgid "SYNC SAVES"
+msgstr "KAYITLARI SENKRONİZE ET"
+
+msgid "Saves and save states follow you between devices through RomM."
+msgstr ""
+"Kayıtlar ve kayıt durumları, RomM aracılığıyla farklı cihazlar arasında "
+"sizinle birlikte taşınır."
+
+msgid "USED"
+msgstr "KULLANILMIŞ"
+
+msgid "MEDIA CACHE SIZE"
+msgstr "MEDYA ÖNBELLEK BOYUTU"
+
+msgid "CLEAN UP LOCAL CACHE"
+msgstr "YEREL ÖNBELLEĞİ TEMİZLE"
+
+msgid "CLEANING UP..."
+msgstr "TEMİZLENİYOR..."
+
+msgid "FILES REMOVED"
+msgstr "DOSYALAR KALDIRILDI"
+
+msgid "SPACE FREED"
+msgstr "BOŞALTILAN ALAN"
+
+msgid "MAINTENANCE"
+msgstr "BAKIM"
+
+msgid "FULL RESYNC"
+msgstr "TAM YENİDEN SENKRONİZASYON"
+
+msgid "UNPAIR THIS DEVICE"
+msgstr "BU CİHAZIN EŞLEŞTİRMESİNİ KALDIR"
+
+msgid "ENTER THE SERVER ADDRESS FIRST."
+msgstr "ÖNCE SUNUCU ADRESİNİ GİRİN."
+
+msgid "UNABLE TO REACH THE ROMM SERVER"
+msgstr "ROMM SUNUCUSUNA ULAŞILAMIYOR"
+
+msgid "ROMM PAIRING CODE"
+msgstr "ROMM EŞLEŞTİRME KODU"
+
+msgid "PAIRING..."
+msgstr "EŞLEŞTİRİLİYOR..."
+
+msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
+msgstr "HENÜZ ROMM OYUNLARI YOK. ÖNCE SENKRONİZE EDİN."
+
+msgid "ROMM SYSTEMS"
+msgstr "ROMM SİSTEMLERİ"
+
+msgid "NO SYNCHRONIZATION IN PROGRESS"
+msgstr "DEVAM EDEN SENKRONİZASYON YOK"
+
+msgid "CANCELLING..."
+msgstr "İPTAL EDİLİYOR..."
+
+msgid "SYNCHRONIZATION PAUSED"
+msgstr "SENKRONİZASYON DURAKLATILDI"
+
+msgid "UNPAUSE SYNC"
+msgstr "SENKRONİZASYONU DEVAM ETTİR"
+
+msgid "CANCEL SYNC"
+msgstr "SENKRONİZASYONU İPTAL ET"
+
+msgid "SYNCHRONIZATION IN PROGRESS"
+msgstr "SENKRONİZASYON DEVAM EDİYOR"
+
+msgid "PAUSE SYNC"
+msgstr "SENKRONİZASYONU DURAKLAT"
+
+msgid "DOWNLOAD MEDIA AGAIN"
+msgstr "MEDYAYI YENİDEN İNDİR"
+
+msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
+msgstr ""
+"BİR SENKRONİZASYON İŞLEMİ DEVAM EDİYOR. İŞLEM BİTTİĞİNDE TEKRAR DENEYİN."
+
+msgid "SELECT AT LEAST ONE MEDIA TYPE."
+msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
+
+msgid ""
+"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+msgstr ""
+"BU CİHAZDA BULUNMAYAN TÜM ROMM OYUNLARI İÇİN SEÇİLEN MEDYA DOSYALARINI "
+"TEKRAR İNDİRMEK İSTER MİSİNİZ?"
+
+msgid "DOWNLOADING MEDIA AGAIN"
+msgstr "MEDYA YENİDEN İNDİRİLİYOR"
+
+msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
+msgstr "BU CİHAZDA HENÜZ ROMM'DAN İNDİRİLMİŞ BİR OYUN YOK."
+
+msgid "DOWNLOAD AGAIN"
+msgstr "YENİDEN İNDİR"
+
+#, c-format
+msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgstr "ROMM'DAN İNDİRİLEN %d OYUN İÇİN Mİ?"
+
+msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
+msgstr "ARKA PLANDA MEDYA YENİDEN İNDİRİLİYOR"
+
+msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
+msgstr "HENÜZ ROMM KOLEKSİYONLARI YOK. ÖNCE SENKRONİZE EDİN."
+
+msgid "ROMM COLLECTIONS"
+msgstr "ROMM KOLEKSİYONLARI"
+
+msgid "DOWNLOAD SELECTED COLLECTIONS"
+msgstr "SEÇİLMİŞ KOLEKSİYONLARI İNDİR"
+
+msgid "SELECT AT LEAST ONE COLLECTION."
+msgstr "EN AZ BİR KOLEKSİYON SEÇİN."
+
+msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgstr "BU KOLEKSİYONLARDAKİ TÜM OYUNLAR ZATEN BU CİHAZDA BULUNUYOR."
+
+msgid "DOWNLOAD"
+msgstr "İNDİR"
+
+msgid "SMART COLLECTION"
+msgstr "AKILLI KOLEKSİYON"
+
+msgid "SERVER ADDRESS"
+msgstr "SUNUCU ADRESİ"
+
+msgid "CHANGE THE ROMM SERVER?"
+msgstr "ROMM SUNUCUSUNU DEĞİŞTİR?"
+
+#, c-format
+msgid ""
+"This device will be unpaired from %s and its library removed from the game "
+"lists. Downloaded games and saves are kept."
+msgstr ""
+"Bu cihazın %s ile olan eşleşmesi kaldırılacak ve kütüphanesi oyun "
+"listelerinden silinecektir. İndirilen oyunlar ve kayıt dosyaları korunur."
+
+msgid "CHANGE AND PAIR"
+msgstr "DEĞİŞTİR VE EŞLEŞTİR"
+
+msgid "REMOVING THE PREVIOUS LIBRARY..."
+msgstr "ÖNCEKİ KÜTÜPHANE KALDIRILIYOR..."
+
+msgid ""
+"UNPAIR THIS DEVICE FROM ROMM?\n"
+"DOWNLOADED GAMES ARE KEPT."
+msgstr ""
+"BU CİHAZIN ROMM EŞLEŞTİRMESİNİ KALDIR?\n"
+"İNDİRİLEN OYUNLAR SAKLANIR."
+
+msgid "SAVESTATE MANAGER"
+msgstr "DURUM KAYIT YÖNETİCİSİ"
+
+msgid "START NEW GAME"
+msgstr "YENİ OYUN BAŞLAT"
+
+msgid "START NEW AUTO SAVE"
+msgstr "YENİ OTO KAYIT BAŞLAT"
+
+msgid "AUTO SAVE"
+msgstr "OTOMATİK KAYDET"
+
+msgid "SLOT"
+msgstr "YUVA"
+
+msgid "COPY TO FREE SLOT"
+msgstr "BOŞ YUVAYA KOPYALA"
+
+msgid "PAGE"
+msgstr ""
+
+msgid "PREVIOUS PAGE"
+msgstr ""
+
+msgid "NEXT PAGE"
+msgstr ""
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
+
+msgid "THEMES DOWNLOADER"
+msgstr "TEMA İNDİRİCİ"
+
+msgid "SELECT THEMES TO INSTALL/REMOVE"
+msgstr "SEÇİLİ TEMALARI KUR/KALDIR"
+
+msgid "Installed"
+msgstr "Kurulu"
+
+msgid "Available"
+msgstr "Mevcut"
+
+msgid "CURRENT THEME"
+msgstr "MEVCUT TEMA"
+
+msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
+msgstr "BU İSİMDE BİR KLASÖR ZATEN VAR"
+
+msgid "A FILE WITH THIS NAME ALREADY EXISTS"
+msgstr "BU İSİMDE BİR DOSYA ZATEN VAR"
+
+msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
+msgstr "İZİN REDDEDİLDİ, BU CİHAZI TEKRAR EŞLEŞTİRİN"
+
+msgid "DOWNLOAD FAILED"
+msgstr "İNDİRME BAŞARISIZ"
+
+msgid "INSTALLATION FAILED"
+msgstr "KURULUM BAŞARISIZ"
+
+msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
+msgstr "BU OYUN ROMM'DA MEVCUT DEĞİL"
+
+msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
+msgstr "BU CİHAZ ROMM İLE EŞLEŞTİRİLMEMİŞ"
+
+msgid "UNABLE TO CREATE FOLDER"
+msgstr "KLASÖR OLUŞTURULAMIYOR"
+
+msgid "THIS GAME IS NOT IN ROMM"
+msgstr "BU OYUN ROMM'DA YOK"
+
+msgid "ROMM IS NOT CONFIGURED"
+msgstr "ROMM YAPILANDIRILMAMIŞ"
+
+msgid "LAST SYNC"
+msgstr "SON SENKRONİZASYON"
+
+msgid "ROMM LIBRARY"
+msgstr "ROMM KÜTÜPHANESİ"
+
+msgid "CANCELLED"
+msgstr "İPTAL EDİLDİ"
+
+msgid "SYNC INTERRUPTED"
+msgstr "SENKRONİZASYON KESİLDİ"
+
+msgid "MEDIA DOWNLOADED AGAIN"
+msgstr "MEDYA YENİDEN İNDİRİLDİ"
+
+msgid "SYNCHRONIZATION CANCELLED"
+msgstr "SENKRONİZASYON İPTAL EDİLDİ"
+
+msgid "NOT CONFIGURED"
+msgstr "YAPILANDIRILMAMIŞ"
+
+msgid "SERVER UNREACHABLE"
+msgstr "SUNUCUYA ERİŞİLEMİYOR"
+
+msgid "INVALID SERVER RESPONSE"
+msgstr "GEÇERSİZ SUNUCU YANITI"
+
+msgid "SYNC FAILED"
+msgstr "SENKRONİZASYON BAŞARISIZ"
+
+msgid "SYNCHRONIZING GAMES"
+msgstr "OYUNLAR SENKRONİZE EDİLİYOR"
+
+msgid "UPDATING GAMES"
+msgstr "OYUNLAR GÜNCELLENİYOR"
+
+msgid "UNABLE TO WRITE THE LIBRARY CACHE"
+msgstr "KÜTÜPHANE ÖNBELLEĞİNE YAZMA İŞLEMİ BAŞARISIZ OLDU"
+
+msgid "SYNC INCOMPLETE"
+msgstr "SENKRONİZASYON TAMAMLANMADI"
+
+msgid "ROMM LIBRARY UPDATED"
+msgstr "ROMM KÜTÜPHANESİ GÜNCELLENDİ"
+
+msgid "ROMM COLLECTIONS UPDATED"
+msgstr "ROMM KOLEKSİYONLARI GÜNCELLENDİ"
+
+msgid "DOWNLOADING MEDIA"
+msgstr "MEDYA İNDİRİLİYOR"
+
+msgid "ROMM MEDIA DOWNLOADED"
+msgstr "ROMM MEDYASI İNDİRİLDİ"
+
+msgid "BOX ART"
+msgstr ""
+
+msgid "IMAGE"
+msgstr ""
+
+msgid "LOGO"
+msgstr ""
+
+msgid "THE IMAGES COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "SEARCHING"
+msgstr ""
+
+msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
+msgstr ""
+
+msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgstr ""
+
+msgid "SELECT THE GAME"
+msgstr ""
+
+msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
+msgstr ""
+
+msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
+msgstr ""
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr "BİLGİLER GETİRİLİYOR"
+
+msgid "SCRAPE FAILED"
+msgstr "BİLGİLER GETİRİLEMEDİ"
+
+msgid "SCRAPING FINISHED"
+msgstr "BİLGİLER GETİRİLDİ"
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr "DEĞİŞİKLİKLERİ UYGULAMAK İÇİN OYUN LİSTELERİNİ GÜNCELLE."
+
+msgid "NAME"
+msgstr ""
+
+msgid "DESCRIPTION"
+msgstr ""
+
+msgid "RELEASE DATE"
+msgstr ""
+
+msgid "DEVELOPER"
+msgstr ""
+
+msgid "PUBLISHER"
+msgstr ""
+
+msgid "COMMUNITY RATING"
+msgstr "TOPLULUK DEĞERLENDİRMESİ"
+
+msgid "VIDEO"
+msgstr "VİDEO"
+
+msgid "FAN ART"
+msgstr "FAN GÖRSELİ"
+
+msgid "BOX BACKSIDE"
+msgstr "KUTU ARKASI"
+
+msgid "MANUAL"
+msgstr "KILAVUZ"
+
+msgid "MAP"
+msgstr "HARİTA"
+
+msgid "TITLE SCREEN"
+msgstr ""
+
+msgid "PHYSICAL MEDIA"
+msgstr ""
+
+msgid "BEZEL (16:9)"
+msgstr "ÇERÇEVE (16:9)"
+
+msgid "BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "NO PICTURES FOUND IN STEAMGRIDDB"
+msgstr ""
+
+msgid "WHICH KIND OF PICTURE"
+msgstr ""
+
+msgid "NOT SAVED"
+msgstr ""
+
+msgid "FROM A FILE"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr ""
+
+msgid "CHOOSE THE ICON"
+msgstr ""
+
+msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "INVALID CREDENTIALS"
+msgstr "GEÇERSİZ KİMLİK BİLGİLERİ"
+
+msgid "Points"
+msgstr "Puanlar"
+
+msgid "Local files"
+msgstr ""
+
+msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgstr "EKRANI DEĞİŞTİRMEK İSTİYOR MUSUN ?"
+
+msgid "The account is checked when you apply."
+msgstr ""
+
+msgid ""
+"For the profile and the achievements of a game: retroachievements.org, "
+"Settings, Keys."
+msgstr ""
+
+msgid "Configure from your phone"
+msgstr ""
+
+msgid "Save & apply"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Unapplied changes"
+msgstr ""
+
+msgid "Applying..."
+msgstr ""
+
+msgid "Set"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Leave empty to keep it"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Will be cleared"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "The page is closed: open the screen of the code again."
+msgstr ""
+
+msgid "The changes were not applied"
+msgstr ""
+
+msgid "This menu has nothing to set from here."
+msgstr ""
+
+msgid "Last played"
+msgstr "Son oynanma"
+
+msgid "Times played"
+msgstr "Oynanan zaman"
+
+msgid "Game time"
+msgstr "Oyun zamanı"
+
+msgid "Favorite"
+msgstr "Favori"
+
+#, c-format
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Bu klasör %i oyun barındırıyor, içeriği: %s"
+msgstr[1] "Bu klasör %i oyun barındırıyor, içeriği: %s"
+
+msgid "Games similar to"
+msgstr "Benzeşen oyunlar"
+
+msgid "SAVESTATES (HOLD)"
+msgstr "DURUM KAYITLARI (TUT)"
+
+msgid "GAME OPTIONS (HOLD)"
+msgstr "OYUN AYARLARI (TUT)"
+
+msgid "GAME OPTIONS"
+msgstr "OYUN SEÇENEKLERİ"
+
+msgid "FAVORITE"
+msgstr "FAVORİ"
+
+msgid "RANDOM"
+msgstr "RASGELE"
+
+#, c-format
+msgid "Back to %s"
+msgstr "%s Geri dön"
+
+msgid "No Entries Found"
+msgstr "Girdi Bulunamadı"
+
+msgid "APPS"
+msgstr ""
+
+msgid "WEB APPS"
+msgstr ""
+
+msgid "LINUX APPS"
+msgstr ""
+
+msgid "NO APPS"
+msgstr ""
+
+msgid "RUNNER OPTIONS"
+msgstr ""
+
+msgid "LOOK"
+msgstr ""
+
+msgid "SHOW HIDDEN APPS"
+msgstr ""
+
+msgid "CATEGORY"
+msgstr ""
+
+msgid "SHOW AS GRID"
+msgstr ""
+
+msgid "SHOW AS LIST"
+msgstr ""
+
+msgid "COLUMNS OF THE GRID"
+msgstr ""
+
+msgid "RESUME"
+msgstr ""
+
+msgid "CLOSE APP"
+msgstr ""
+
+msgid "CLOSE GAME"
+msgstr ""
+
+msgid "ACHIEVEMENTS"
+msgstr ""
+
+msgid "RETURN TO THE APP"
+msgstr ""
+
+msgid "SCROLL TEXT"
+msgstr ""
+
+msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgstr ""
+
+msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
+msgstr ""
+
+msgid "NOTHING PLAYED YET"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "APP"
+msgstr ""
+
+msgid "NOTHING RUNNING"
+msgstr ""
+
+msgctxt "a running application"
+msgid "NOW RUNNING"
+msgstr ""
+
+msgctxt "a running game"
+msgid "NOW PLAYING"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "THIS SHORTCUT IS NOT AVAILABLE"
+msgstr ""
+
+msgid "MOVING THE TILE"
+msgstr ""
+
+msgid "RESIZING THE TILE: TOP LEFT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
+msgstr ""
+
+msgid "THIS TILE CANNOT BE REMOVED"
+msgstr ""
+
+msgid "CHANGE THE PICTURE"
+msgstr ""
+
+msgid "ALREADY PINNED TO HOME"
+msgstr ""
+
+msgid "PINNED TO HOME"
+msgstr ""
+
+msgid "ADD WIDGET"
+msgstr ""
+
+msgid "ADD APP SHORTCUT"
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "WALLPAPERS"
+msgstr ""
+
+msgid "HOME NAME"
+msgstr ""
+
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "A FIXED WALLPAPER"
+msgstr ""
+
+msgid "CYCLE AT RANDOM"
+msgstr ""
+
+msgid "CYCLE IN ORDER"
+msgstr ""
+
+msgid "MENU COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER"
+msgstr ""
+
+msgid "FADE BETWEEN WALLPAPERS"
+msgstr ""
+
+msgid "TIME EACH WALLPAPER STAYS"
+msgstr ""
+
+msgid "KEN BURNS EFFECT (WHEN CYCLING)"
+msgstr ""
+
+msgid "ANOTHER IMAGE..."
+msgstr ""
+
+msgid "DIGITAL CLOCK"
+msgstr ""
+
+msgid "ANALOG CLOCK"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "CONTINUE PLAYING"
+msgstr ""
+
+msgid "EMPTY CELL"
+msgstr ""
+
+msgid "TILE"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "TOP LEFT CORNER"
+msgstr ""
+
+msgid "BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "CONFIRM"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "TILE OPTIONS (HOLD)"
+msgstr ""
+
+msgid "MIN"
+msgstr ""
+
+msgid "H"
+msgstr ""
+
+msgid "STATISTICS"
+msgstr ""
+
+msgid "ALL SYSTEMS"
+msgstr ""
+
+msgid "TOP"
+msgstr ""
+
+msgid "ENTRIES IN THE LISTS"
+msgstr ""
+
+msgid "PLAY TIME"
+msgstr ""
+
+msgid "AVERAGE"
+msgstr ""
+
+msgid "LAUNCHES"
+msgstr ""
+
+msgid "GAMES PLAYED"
+msgstr ""
+
+msgid "MOST PLAYED"
+msgstr ""
+
+msgid "RECENTLY PLAYED"
+msgstr ""
+
+msgid "TIME BY SYSTEM"
+msgstr ""
+
+msgid "MOST LAUNCHED"
+msgstr ""
+
+msgid "SYSTEM INFO"
+msgstr "SİSTEM BİLGİSİ"
+
+msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
+msgstr "HATA: TÜM SİSTEMLER GİZLİ, TÜMÜ TEKRAR GÖSTERİLECEK"
+
+msgid "QUICK SEARCH"
+msgstr "HIZLI ARAMA"
+
+msgid "GO TO LETTER"
+msgstr "BAŞLIĞA GİT"
+
+msgid "GO TO MANUFACTURER"
+msgstr "YAPIMCIYA GİT"
+
+msgid "GO TO HARDWARE"
+msgstr "DONANIMA GİT"
+
+msgid "GO TO DECADE"
+msgstr "YILA GİT"
+
+msgid "CONFIGURATION"
+msgstr "YAPILANDIRMA"
+
+#, c-format
+msgid "%i COLLECTION"
+msgid_plural "%i COLLECTIONS"
+msgstr[0] "%i KOLEKSİYON"
+msgstr[1] "%i KOLEKSİYON"
+
+#, c-format
+msgid "%i ITEM"
+msgid_plural "%i ITEMS"
+msgstr[0] "%i ÖĞE"
+msgstr[1] "%i ÖĞE"
+
+#, c-format
+msgid "%i GAME"
+msgid_plural "%i GAMES"
+msgstr[0] "%i OYUN"
+msgstr[1] "%i OYUN"
+
+msgid "NAVIGATION BAR"
+msgstr "GEZİNTİ ÇUBUĞU"
+
+msgid "Full"
+msgstr "Tam"
+
+msgid "Kiosk"
+msgstr "Kiosk"
+
+msgid "Kid"
+msgstr "Çocuk"
+
+msgid "Basic"
+msgstr "Basit"
+
+msgid "AN APP IS ALREADY RUNNING"
+msgstr ""
+
+msgid "A GAME IS ALREADY RUNNING"
+msgstr ""
+
+msgid "QUIT IT AND START THE NEW ONE?"
+msgstr ""
+
+msgid "THE GAME IS NOT AVAILABLE"
+msgstr ""
+
+msgid "THE RUNNING APP DID NOT QUIT"
+msgstr ""
+
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
+msgid ""
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
+"FORMAT.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"UYARI: ŞU ANDA AYARLI OLAN EMÜLATOR/ÇEKİRDEK BU OYUNUN DOSYA BİÇİMİNİ "
+"DESTEKLEMEZ.\n"
+"YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
+
+msgid ""
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
+"CORRECTLY.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"UYARI: SİSTEMDE EKSİK BIOS DOSYALARI VAR VE OYUN DOĞRU ÇALIŞMAYABİLİR.\n"
+"YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
+
+msgid "Preloading UI"
+msgstr "Arayüz önyükleniyor"
+
+msgid "Loading theme"
+msgstr "Tema yükleniyor"
+
+msgid "Loading gamelists"
+msgstr "Oyun listeleri yükleniyor"
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
+
+#, c-format
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr "En son yükseltme betiği kontrol ediliyor..."
 
 msgid "Extracting"
 msgstr "Çıkartılıyor"
 
-msgid "Interlaced"
-msgstr "İç içe geçmiş"
+msgid "The list of content could not be read."
+msgstr ""
+
+msgid "all games"
+msgstr "TÜM OYUNLAR"
+
+msgid "last played"
+msgstr "SON OYNANAN"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "favorites"
+msgstr "FAVORİLER"
+
+msgid "2 players"
+msgstr "2 OYUNCU"
+
+msgid "4 players"
+msgstr "4 OYUNCU"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda.
+# ''hiç oynanmadı'' diye çevrilirse ''HIÇ OYNANMADI'' olarak kötü ve yanlış görünür.
+msgid "never played"
+msgstr "HİÇ OYNANMADI"
+
+msgid "RetroAchievements"
+msgstr "RETROBAŞARIMLAR"
+
+msgid "arcade"
+msgstr "ARCADE"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "vertical arcade"
+msgstr "DİKEY ARCADE"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "lightgun games"
+msgstr "SİLAH OYUNLARI"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "wheel games"
+msgstr "DİREKSİYONLU OYUNLAR"
+
+# TRACKBALL bir cihaz adı, çevirmeyin lütfen.
+msgid "trackball games"
+msgstr "TRACKBALL OYUNLARI"
+
+# SPINNER bir cihaz adı, çevirmeyin lütfen.
+msgid "spinner games"
+msgstr "SPINNER OYUNLARI"
+
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+msgid "collections"
+msgstr "KOLEKSİYONLAR"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr "Eklendi '%s' -ye '%s'"
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr "Kaldırıldı '%s' -den '%s'"
+
+msgid "This collection is empty."
+msgstr "Bu koleksiyon boş."
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "Yok"
+
+msgid "Various"
+msgstr "Çeşitli"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Bu koleksiyon %i oyun içerir: %s"
+msgstr[1] "Bu koleksiyon %i oyun içerir, bunlar dahil: %s"
 
 msgid "FILENAME, ASCENDING"
 msgstr "DOSYA ADI, ARTAN"
@@ -3889,35 +4908,17 @@ msgstr "ÇIKIŞ YILI, SİSTEM, AZALAN"
 msgid "A,AN,THE"
 msgstr "A,AN,THE"
 
-msgid "INVALID CREDENTIALS"
-msgstr "GEÇERSİZ KİMLİK BİLGİLERİ"
+msgid "CLOSING PREVIOUS GAME..."
+msgstr ""
 
-msgid "SCRAPING"
-msgstr "BİLGİLER GETİRİLİYOR"
+msgid "CLOSING GAME..."
+msgstr ""
 
-msgid "SCRAPE FAILED"
-msgstr "BİLGİLER GETİRİLEMEDİ"
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
 
-msgid "SCRAPING FINISHED"
-msgstr "BİLGİLER GETİRİLDİ"
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "DEĞİŞİKLİKLERİ UYGULAMAK İÇİN OYUN LİSTELERİNİ GÜNCELLE."
-
-msgid "DOWNLOADING"
-msgstr "İNDİRİLİYOR"
-
-msgid "THEME INSTALLED SUCCESSFULLY"
-msgstr "TEMA BAŞARIYLA KURULDU"
-
-msgid "BEZELS INSTALLED SUCCESSFULLY"
-msgstr "ÇERÇEVELER BAŞARIYLA KURULDU"
-
-msgid "PACKAGE INSTALLED SUCCESSFULLY"
-msgstr "PAKET BAŞARIYLA KURULDU"
-
-msgid "PACKAGE REMOVED SUCCESSFULLY"
-msgstr "PAKET BAŞARIYLA KALDIRILDI"
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
 
 msgid "Name"
 msgstr "İsim"
@@ -3975,6 +4976,24 @@ msgstr "Kutucuk"
 
 msgid "enter path to box"
 msgstr "kutucuğun yolunu girin"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
 
 msgid "Fan art"
 msgstr "Fan görseli"
@@ -4144,90 +5163,6 @@ msgstr "Ekran bilgileri Oyun ID"
 msgid "MultiDisk"
 msgstr "Çoklu Disk"
 
-msgid "Loading system config..."
-msgstr "Sistem yapılandırması yükleniyor..."
-
-msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "ÜST VERİ KAYDEDİLİYOR. LÜTFEN BEKLEYİN..."
-
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
-msgstr "EKRANI DEĞİŞTİRMEK İSTİYOR MUSUN ?"
-
-msgid "all games"
-msgstr "TÜM OYUNLAR"
-
-msgid "last played"
-msgstr "SON OYNANAN"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "favorites"
-msgstr "FAVORİLER"
-
-msgid "2 players"
-msgstr "2 OYUNCU"
-
-msgid "4 players"
-msgstr "4 OYUNCU"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda.
-# ''hiç oynanmadı'' diye çevrilirse ''HIÇ OYNANMADI'' olarak kötü ve yanlış görünür.
-msgid "never played"
-msgstr "HİÇ OYNANMADI"
-
-msgid "RetroAchievements"
-msgstr "RETROBAŞARIMLAR"
-
-msgid "arcade"
-msgstr "ARCADE"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "vertical arcade"
-msgstr "DİKEY ARCADE"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "lightgun games"
-msgstr "SİLAH OYUNLARI"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "wheel games"
-msgstr "DİREKSİYONLU OYUNLAR"
-
-# TRACKBALL bir cihaz adı, çevirmeyin lütfen.
-msgid "trackball games"
-msgstr "TRACKBALL OYUNLARI"
-
-# SPINNER bir cihaz adı, çevirmeyin lütfen.
-msgid "spinner games"
-msgstr "SPINNER OYUNLARI"
-
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
-msgid "collections"
-msgstr "KOLEKSİYONLAR"
-
-#, c-format
-msgid "Added '%s' to '%s'"
-msgstr "Eklendi '%s' -ye '%s'"
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr "Kaldırıldı '%s' -den '%s'"
-
-msgid "This collection is empty."
-msgstr "Bu koleksiyon boş."
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "Yok"
-
-msgid "Various"
-msgstr "Çeşitli"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
-msgstr[0] "Bu koleksiyon %i oyun içerir: %s"
-msgstr[1] "Bu koleksiyon %i oyun içerir, bunlar dahil: %s"
-
 msgid "INVALID CONTENT"
 msgstr "GEÇERSİZ İÇERİK"
 
@@ -4238,26 +5173,20 @@ msgstr ""
 "Geçerli bir hesap gerekli. Lütfen bu adresten hesap oluşturun https://"
 "retroachievements.org"
 
-msgid "SLOW"
-msgstr "YAVAŞ"
+msgid "Collections"
+msgstr "Koleksiyonlar"
 
-msgid "NOT WORKING"
-msgstr "ÇALIŞMIYOR"
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr "RETROBAŞARIMLAR ARANIYOR"
 
-msgid "BUGGY"
-msgstr "HATALI"
+msgid "SEARCHING NETPLAY GAMES"
+msgstr "NETPLAY OYUNLARI ARANIYOR"
 
-msgid "LIKED"
-msgstr "BEĞENİLDİ"
+msgid "INDEXING COMPLETED"
+msgstr "DİZİNLEME TAMAMLANDI"
 
-msgid "DISLIKED"
-msgstr "BEĞENİLMEDİ"
-
-msgid "SCROLL"
-msgstr "KAYDIR"
-
-msgid "UPDATE AVAILABLE"
-msgstr "GÜNCELLEME MEVCUT"
+msgid "Interlaced"
+msgstr "İç içe geçmiş"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "EMÜLATÖRDEN BEKLENMEDİK ŞEKİLDE ÇIKILDI"
@@ -4280,178 +5209,31 @@ msgstr "ÇEKİRDEK EKSİK"
 msgid "UKNOWN ERROR"
 msgstr "BİLİNMEYEN HATA"
 
-msgid "Checking for latest upgrade script..."
-msgstr "En son yükseltme betiği kontrol ediliyor..."
+msgid "Loading system config..."
+msgstr "Sistem yapılandırması yükleniyor..."
 
-msgid "Collections"
-msgstr "Koleksiyonlar"
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
 
-msgid "Searching for devices..."
-msgstr "Cihazlar aranıyor..."
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
+msgstr ""
 
-msgid "FORMATTING DEVICE"
-msgstr "CİHAZ BİÇİMLENDİRİLİYOR"
+msgid "KEEP"
+msgstr ""
 
-msgid "Formatting"
-msgstr "Biçimlendiriliyor"
+msgid "REVERT"
+msgstr ""
 
-msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
-msgstr "İŞLEMİ TAMAMLAMAK İÇİN SİSTEM YENİDEN BAŞLATILMALI"
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr "ÜST VERİ KAYDEDİLİYOR. LÜTFEN BEKLEYİN..."
 
-msgid "A DRIVE IS ALREADY BEING FORMATTED."
-msgstr "BİR SÜRÜCÜ ZATEN BİÇİMLENDİRİLMİŞ."
+#, c-format
+msgid "%s connected"
+msgstr "%s bağlandı"
 
-msgid "GENRE"
-msgstr "TÜR"
-
-msgid "TAG"
-msgstr "ETİKET"
-
-msgid "FAMILY"
-msgstr "AİLE"
-
-msgid "PLAYERS"
-msgstr "OYUNCULAR"
-
-msgid "PUBLISHER/DEVELOPER"
-msgstr "YAYINCI/GELİŞTİRİCİ"
-
-msgid "RATING"
-msgstr "DERECE"
-
-msgid "YEAR"
-msgstr "YIL"
-
-msgid "REGION"
-msgstr "ÜLKE"
-
-msgid "KIDGAME"
-msgstr "ÇOCUK OYUNU"
-
-msgid "ALREADY PLAYED"
-msgstr "ÖNCEDEN OYNANMIŞ"
-
-msgid "HAS ACHIEVEMENTS"
-msgstr "BAŞARIM MEVCUT"
-
-msgid "VERTICAL"
-msgstr "DİKEY"
-
-msgid "LIGHTGUN"
-msgstr "HAFİF SİLAH"
-
-msgid "STEERING WHEEL"
-msgstr "DİREKSİYON"
-
-# Bu donanımı adlandırmayın lütfen, olduğu gibi kalması gerekiyor.
-msgid "TRACKBALL"
-msgstr "TRACKBALL"
-
-# SPINNER bir cihaz adı, çevirmeyin lütfen.
-msgid "SPINNER"
-msgstr "SPINNER"
-
-msgid "DOWNLOADED"
-msgstr "İNDİRİLDİ"
-
-msgid "HAVING MEDIAS"
-msgstr "MEDYALARINIZ"
-
-msgid "MISSING MEDIAS"
-msgstr "KAYIP MEDYALAR"
-
-msgid "LAST SYNC"
-msgstr "SON SENKRONİZASYON"
-
-msgid "ROMM LIBRARY"
-msgstr "ROMM KÜTÜPHANESİ"
-
-msgid "CANCELLED"
-msgstr "İPTAL EDİLDİ"
-
-msgid "SYNC INTERRUPTED"
-msgstr "SENKRONİZASYON KESİLDİ"
-
-msgid "MEDIA DOWNLOADED AGAIN"
-msgstr "MEDYA YENİDEN İNDİRİLDİ"
-
-msgid "SYNCHRONIZATION CANCELLED"
-msgstr "SENKRONİZASYON İPTAL EDİLDİ"
-
-msgid "NOT CONFIGURED"
-msgstr "YAPILANDIRILMAMIŞ"
-
-msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr "İZİN REDDEDİLDİ, BU CİHAZI TEKRAR EŞLEŞTİRİN"
-
-msgid "SERVER UNREACHABLE"
-msgstr "SUNUCUYA ERİŞİLEMİYOR"
-
-msgid "INVALID SERVER RESPONSE"
-msgstr "GEÇERSİZ SUNUCU YANITI"
-
-msgid "SYNC FAILED"
-msgstr "SENKRONİZASYON BAŞARISIZ"
-
-msgid "SYNCHRONIZING GAMES"
-msgstr "OYUNLAR SENKRONİZE EDİLİYOR"
-
-msgid "UPDATING GAMES"
-msgstr "OYUNLAR GÜNCELLENİYOR"
-
-msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr "KÜTÜPHANE ÖNBELLEĞİNE YAZMA İŞLEMİ BAŞARISIZ OLDU"
-
-msgid "SYNC INCOMPLETE"
-msgstr "SENKRONİZASYON TAMAMLANMADI"
-
-msgid "ROMM LIBRARY UPDATED"
-msgstr "ROMM KÜTÜPHANESİ GÜNCELLENDİ"
-
-msgid "ROMM COLLECTIONS UPDATED"
-msgstr "ROMM KOLEKSİYONLARI GÜNCELLENDİ"
-
-msgid "DOWNLOADING MEDIA"
-msgstr "MEDYA İNDİRİLİYOR"
-
-msgid "ROMM MEDIA DOWNLOADED"
-msgstr "ROMM MEDYASI İNDİRİLDİ"
-
-msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr "BU İSİMDE BİR KLASÖR ZATEN VAR"
-
-msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr "BU İSİMDE BİR DOSYA ZATEN VAR"
-
-msgid "DOWNLOAD FAILED"
-msgstr "İNDİRME BAŞARISIZ"
-
-msgid "INSTALLATION FAILED"
-msgstr "KURULUM BAŞARISIZ"
-
-msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr "BU OYUN ROMM'DA MEVCUT DEĞİL"
-
-msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr "BU CİHAZ ROMM İLE EŞLEŞTİRİLMEMİŞ"
-
-msgid "UNABLE TO CREATE FOLDER"
-msgstr "KLASÖR OLUŞTURULAMIYOR"
-
-msgid "THIS GAME IS NOT IN ROMM"
-msgstr "BU OYUN ROMM'DA YOK"
-
-msgid "ROMM IS NOT CONFIGURED"
-msgstr "ROMM YAPILANDIRILMAMIŞ"
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "RETROBAŞARIMLAR ARANIYOR"
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr "NETPLAY OYUNLARI ARANIYOR"
-
-msgid "INDEXING COMPLETED"
-msgstr "DİZİNLEME TAMAMLANDI"
+#, c-format
+msgid "%s disconnected"
+msgstr "%s bağlantı kesildi"
 
 msgid "SCREEN READER ENABLED"
 msgstr "EKRAN OKUYUCUSU AKTİF EDİLDİ"
@@ -4459,11 +5241,20 @@ msgstr "EKRAN OKUYUCUSU AKTİF EDİLDİ"
 msgid "SCREEN READER DISABLED"
 msgstr "EKRAN OKUYUCUSU PASİF EDİLDİ"
 
+msgid "WORKING..."
+msgstr "ÇALIŞIYOR..."
+
+msgid "MOVE CURSOR"
+msgstr "İMLECİ TAŞI"
+
+msgid "EDIT"
+msgstr "DÜZENLE"
+
 msgid "ENABLED"
 msgstr "AKTİF"
 
-msgid "WORKING..."
-msgstr "ÇALIŞIYOR..."
+msgid "CHANGE"
+msgstr "DEĞİŞTİR"
 
 msgid "accept"
 msgstr "onayla"
@@ -4486,37 +5277,8 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i SEÇİLİ"
 msgstr[1] "%i SEÇİLİ"
 
-msgid "CHANGE"
-msgstr "DEĞİŞTİR"
-
-msgid "MOVE CURSOR"
-msgstr "İMLECİ TAŞI"
-
-msgid "EDIT"
-msgstr "DÜZENLE"
-
-#, c-format
-msgid "%s connected"
-msgstr "%s bağlandı"
-
-#, c-format
-msgid "%s disconnected"
-msgstr "%s bağlantı kesildi"
-
-msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
-msgstr "ÜST, ALT VE ÖZEL İÇİN SEÇENEKLER"
-
-msgid "ALT GR"
-msgstr "ALT GR"
-
-msgid "SHIFT"
-msgstr "SHIFT"
-
-msgid "SPACE"
-msgstr "BOŞLUK"
-
-msgid "DISCARD CHANGES"
-msgstr "DEĞİŞİKLİKLERİ YOKSAY"
+msgid "MUTED"
+msgstr ""
 
 msgid "WELCOME"
 msgstr "HOŞ GELDİNİZ"
@@ -4683,6 +5445,67 @@ msgstr "BİR TUŞA BASIN"
 msgid "ALREADY TAKEN"
 msgstr "ZATEN ALINMIŞ"
 
+msgid "DISCARD CHANGES"
+msgstr "DEĞİŞİKLİKLERİ YOKSAY"
+
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
+msgstr "ÜST, ALT VE ÖZEL İÇİN SEÇENEKLER"
+
+msgid "ALT GR"
+msgstr "ALT GR"
+
+msgid "SHIFT"
+msgstr "SHIFT"
+
+msgid "SPACE"
+msgstr "BOŞLUK"
+
+#, c-format
+msgid "%d d"
+msgstr "%d g"
+
+#, c-format
+msgid "%d h"
+msgstr "%d s"
+
+#, c-format
+msgid "%d mn"
+msgstr "%d dk"
+
+#, c-format
+msgid "%d sec"
+msgstr "%d sn"
+
+#, c-format
+msgid "%d year ago"
+msgid_plural "%d years ago"
+msgstr[0] "%d yıl önce"
+msgstr[1] "%d yıl önce"
+
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d gün önce"
+msgstr[1] "%d gün önce"
+
+#, c-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d saat önce"
+msgstr[1] "%d saat önce"
+
+#, c-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "%d dakika önce"
+msgstr[1] "%d dakika önce"
+
+#, c-format
+msgid "%d second ago"
+msgid_plural "%d seconds ago"
+msgstr[0] "%d saniye önce"
+msgstr[1] "%d saniye önce"
+
 msgid ""
 "CALIBRATING GUN\n"
 "Fire on targets to calibrate"
@@ -4757,50 +5580,97 @@ msgid "NO, IGNORE"
 msgstr "HAYIR, YOKSAY"
 
 #, c-format
-msgid "%d d"
-msgstr "%d g"
+msgid "%s IS OFFLINE"
+msgstr ""
 
 #, c-format
-msgid "%d h"
-msgstr "%d s"
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
 
 #, c-format
-msgid "%d mn"
-msgstr "%d dk"
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
-#, c-format
-msgid "%d sec"
-msgstr "%d sn"
+#~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
+#~ msgstr "ANA MENÜDE RETROBAŞARIMLAR GİRİŞİNİ GÖSTER"
 
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d yıl önce"
-msgstr[1] "%d yıl önce"
+#~ msgid "View your RetroAchievements stats right from the main menu!"
+#~ msgstr "RetroBaşarım istatistiklerinizi doğrudan ana menüden görüntüleyin!"
 
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d gün önce"
-msgstr[1] "%d gün önce"
+#~ msgid "Unlocked on"
+#~ msgstr "Kilit açıldı"
 
-#, c-format
-msgid "%d hour ago"
-msgid_plural "%d hours ago"
-msgstr[0] "%d saat önce"
-msgstr[1] "%d saat önce"
+#~ msgid "Achievements (softcore)"
+#~ msgstr "Başarımlar (softcore)"
 
-#, c-format
-msgid "%d minute ago"
-msgid_plural "%d minutes ago"
-msgstr[0] "%d dakika önce"
-msgstr[1] "%d dakika önce"
+#~ msgid "Achievements (hardcore)"
+#~ msgstr "Başarımlar (hardcore)"
 
-#, c-format
-msgid "%d second ago"
-msgid_plural "%d seconds ago"
-msgstr[0] "%d saniye önce"
-msgstr[1] "%d saniye önce"
+#~ msgid "SCRAPING DATABASE"
+#~ msgstr "OYUN BİLGİLERİ VERİTABANI"
+
+#~ msgid "SOURCE"
+#~ msgstr "KAYNAK"
+
+#~ msgid "SCRAPE FROM"
+#~ msgstr "OYUN BİLGİLERİNİ ŞURADAN AL"
+
+#~ msgid "IMAGE SOURCE"
+#~ msgstr "RESİM KAYNAĞI"
+
+#~ msgid "TITLE SCREENSHOT"
+#~ msgstr "EKRAN GÖRÜNTÜSÜ BAŞLIĞI"
+
+#~ msgid "MIX V1"
+#~ msgstr "KARIŞIK V1"
+
+#~ msgid "MIX V2"
+#~ msgstr "KARIŞIK V2"
+
+#~ msgid "BOX 2D"
+#~ msgstr "2D KUTU"
+
+#~ msgid "BOX 3D"
+#~ msgstr "3D KUTU"
+
+#~ msgid "BOX SOURCE"
+#~ msgstr "KUTU KAYNAĞI"
+
+#~ msgid "LOGO SOURCE"
+#~ msgstr "LOGO KAYNAĞI"
+
+#~ msgid "HD WHEEL"
+#~ msgstr "HD DİREKSİYON"
+
+#~ msgid "WHEEL"
+#~ msgstr "DİREKSİYON"
+
+#~ msgid "MARQUEE"
+#~ msgstr "KAYAN YAZI"
+
+#~ msgid "SCRAPE FOR"
+#~ msgstr "BİLGİSİNİ GETİR"
+
+#~ msgid "PADTOKEY SETTINGS"
+#~ msgstr "KOL İLE TUŞ AYARLARI"
+
+#~ msgid "MANUAL SCRAPE"
+#~ msgstr "EL İLE BİLGİ GETİRİCİ"
+
+#~ msgid "INCLUDED SCRAPERS"
+#~ msgstr "DAHİLİ OYUN BİLGİLERİ"
+
+#~ msgid "KODI MEDIA CENTER"
+#~ msgstr "KODİ MEDİA CENTER"
+
+#~ msgid "KODI SETTINGS"
+#~ msgstr "KODİ AYARLARI"
+
+#~ msgid "ENABLE KODI"
+#~ msgstr "KODİ'Yİ ETKİNLEŞTİR"
+
+#~ msgid "LAUNCH KODI AT BOOT"
+#~ msgstr "KODİ AÇILIŞTA BAŞLASIN"
 
 #~ msgid "up/down"
 #~ msgstr "yukarı/aşağı"

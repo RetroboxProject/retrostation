@@ -14,6 +14,153 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.6\n"
 
+msgid "Searching for controllers..."
+msgstr ""
+
+#, c-format
+msgid "Pairing %s..."
+msgstr ""
+
+#, c-format
+msgid "%s paired"
+msgstr ""
+
+#, c-format
+msgid "Could not pair %s"
+msgstr ""
+
+msgid "DOWNLOADING"
+msgstr "POBIERANIE"
+
+msgid "THEME INSTALLED SUCCESSFULLY"
+msgstr "MOTYW ZOSTAŁ POMYŚLNIE ZAINSTALOWANY"
+
+msgid "AN ERROR OCCURRED"
+msgstr "WYSTĄPIŁ BŁĄD"
+
+msgid "THEME UNINSTALLED SUCCESSFULLY"
+msgstr "MOTYW ZOSTAŁ POMYŚLNIE ODINSTALOWANY"
+
+msgid "BEZELS INSTALLED SUCCESSFULLY"
+msgstr "RAMKI ZOSTAŁY POMYŚLNIE ZAINSTALOWANE"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "RAMKI ZOSTAŁY POMYŚLNIE ODINSTALOWANE"
+
+msgid "PACKAGE INSTALLED SUCCESSFULLY"
+msgstr "PAKIET ZOSTAŁ POMYŚLNIE ZAINSTALOWANY"
+
+msgid "PACKAGE REMOVED SUCCESSFULLY"
+msgstr "PAKIET ZOSTAŁ POMYŚLNIE ODINSTALOWANY"
+
+msgid "FAVORITES"
+msgstr "ULUBIONE"
+
+msgid "GENRE"
+msgstr "GATUNEK"
+
+msgid "TAG"
+msgstr "TAG"
+
+msgid "FAMILY"
+msgstr "RODZINA"
+
+msgid "PLAYERS"
+msgstr "GRACZY"
+
+msgid "PUBLISHER/DEVELOPER"
+msgstr "WYDAWCA/DEWELOPER"
+
+msgid "RATING"
+msgstr "OCENA"
+
+msgid "YEAR"
+msgstr "ROK"
+
+msgid "LANGUAGE"
+msgstr "JĘZYK"
+
+msgid "REGION"
+msgstr "REGION"
+
+msgid "KIDGAME"
+msgstr "DZIECIĘCA"
+
+msgid "ALREADY PLAYED"
+msgstr "JUŻ GRANE"
+
+msgid "HAS ACHIEVEMENTS"
+msgstr "MA ZADANIA DO OSIĄGNIĘCIA"
+
+msgid "VERTICAL"
+msgstr "PIONOWA"
+
+msgid "LIGHTGUN"
+msgstr "PISTOLET ŚWIETLNY"
+
+msgid "STEERING WHEEL"
+msgstr "KIEROWNICA"
+
+msgid "TRACKBALL"
+msgstr "TRACKBALL"
+
+msgid "SPINNER"
+msgstr "SPINNER"
+
+msgid "DOWNLOADED"
+msgstr ""
+
+msgid "HAVING MEDIAS"
+msgstr "POSIADA MEDIA"
+
+msgid "MISSING MEDIAS"
+msgstr "BRAK MEDIÓW"
+
+msgid "SEARCH"
+msgstr "SZUKAJ"
+
+msgid "FINISHED"
+msgstr "ZAKOŃCZONO"
+
+msgid "SLOW"
+msgstr "POWOLNIE"
+
+msgid "NOT WORKING"
+msgstr "NIE DZIAŁA"
+
+msgid "BUGGY"
+msgstr "BUGGY"
+
+msgid "LIKED"
+msgstr "POLUBIONE"
+
+msgid "DISLIKED"
+msgstr "NIEPOLUBIONE"
+
+msgid "UPDATE AVAILABLE"
+msgstr "DOSTĘPNA AKTUALIZACJA"
+
+msgid "SCANNING BLUETOOTH"
+msgstr "SKANOWANIE BLUETOOTH"
+
+msgid "Searching for devices..."
+msgstr "Wyszukiwanie urządzeń…"
+
+msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
+msgstr "SKANOWANIE BLUETOOTH JEST JUŻ URUCHOMIONE."
+
+msgid "FORMATTING DEVICE"
+msgstr "FORMATOWANIE URZĄDZENIA"
+
+msgid "Formatting"
+msgstr "Formatowanie"
+
+msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
+msgstr "DO UKOŃCZENIA OPERACJI WYMAGANE JEST PONOWNE URUCHOMIENIE"
+
+msgid "A DRIVE IS ALREADY BEING FORMATTED."
+msgstr "DYSK JEST JUŻ FORMATOWANY."
+
 msgid "Searching"
 msgstr "Wyszukiwanie"
 
@@ -38,9 +185,6 @@ msgstr "Ocena"
 msgid "NO GAMES FOUND - SKIP"
 msgstr "NIE ZNALEZIONO ŻADNYCH GIER - POMIŃ"
 
-msgid "AN ERROR OCCURRED"
-msgstr "WYSTĄPIŁ BŁĄD"
-
 msgid "RETRY"
 msgstr "PONÓW"
 
@@ -59,25 +203,74 @@ msgstr "SZUKAJ"
 msgid "ACCEPT RESULT"
 msgstr "AKCEPTUJ WYNIK"
 
-msgid "Full"
-msgstr "Pełny"
-
-msgid "Kiosk"
-msgstr "Kiosk"
-
-msgid "Kid"
-msgstr "Dziecka"
-
-msgid "Basic"
-msgstr "Podstawowy"
-
-msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgid "SCROLL"
 msgstr ""
-"OSTRZEŻENIE: BIEŻĄCY EMULATOR/JĄDRO NIE OBSŁUGUJE FORMATU TEJ GRY.\n"
-"CZY CHCESZ POMIMO TEGO URUCHOMIĆ GRĘ?"
+
+msgid "ZOOM"
+msgstr "ZOOM"
+
+msgid "CLOSE"
+msgstr "ZAMKNIJ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "BACKUP USER DATA"
+msgstr "STWÓRZ KOPIĘ ZAPASOWĄ DANYCH UŻYTKOWNIKA"
+
+msgid "TARGET DEVICE"
+msgstr "URZĄDZENIE CELOWE"
+
+msgid "NO DEVICE FOUND"
+msgstr "NIE ZNALEZIONO ŻADNEGO URZĄDZENIA"
+
+msgid "START"
+msgstr "URUCHOM"
+
+msgid "BACK"
+msgstr "WSTECZ"
+
+msgid "THE BEZEL PROJECT"
+msgstr "PROJEKT RAMEK"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "WYBIERZ RAMKI DO ZAINSTALOWANIA/USUNIĘCIA"
+
+msgid "PLEASE WAIT"
+msgstr "PROSZĘ CZEKAĆ"
+
+msgid "UPDATE"
+msgstr "ZAKTUALIZUJ"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' DODANO DO KOLEJKI POBIERANIA"
+
+msgid "REMOVE"
+msgstr "USUŃ"
+
+msgid "INSTALL"
+msgstr "ZAINSTALUJ"
+
+#, c-format
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "OBECNIE W KOLEJCE POBIERANIA"
+
+msgid "DEVICE OPTIONS"
+msgstr "OPCJE URZĄDZEŃ"
+
+msgid "DISCONNECT"
+msgstr "ROZŁĄCZ"
+
+msgid "CONNECT"
+msgstr "POŁĄCZ"
+
+msgid "FORGET"
+msgstr "ZAPOMNIJ"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "CZY NA PEWNO ZAPOMNIEĆ '%s'?"
 
 msgid "YES"
 msgstr "TAK"
@@ -85,454 +278,13 @@ msgstr "TAK"
 msgid "NO"
 msgstr "NIE"
 
-msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
-msgstr ""
-"OSTRZEŻENIE: BRAKUJĄCY PLIK BIOS'U, GRA MOŻE NIE DZIAŁAĆ POPRAWNIE.\n"
-"CZY CHCESZ POMIMO TEGO URUCHOMIĆ GRĘ?"
-
-msgid "Preloading UI"
-msgstr "Wstępne wczytywanie interfejsu"
-
-msgid "Loading theme"
-msgstr "Wczytywanie motywu"
-
-msgid "Loading gamelists"
-msgstr "Wczytywanie list gier"
-
-msgid "Loading..."
-msgstr "Wczytywanie…"
-
-msgid "MENU"
-msgstr "MENU"
-
-msgid "SYSTEM INFO"
-msgstr "INFORMACJE O SYSTEMIE"
-
-msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
-msgstr "BŁĄD: WSZYSTKIE SYSTEMY SĄ UKRYTE, WSZYSTKIE ZOSTAJĄ WYŚWIETLONE"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "QUICK SEARCH"
-msgstr "SZYBKIE WYSZUKIWANIE"
-
-msgid "YOU ARE NOT CONNECTED TO A NETWORK"
-msgstr "NIE MASZ POŁĄCZENIA Z SIECIĄ"
-
-msgid "GO TO LETTER"
-msgstr "PRZEJDŹ DO LITERY"
-
-msgid "COLLECTIONS"
-msgstr "KOLEKCJE"
-
-msgid "GO TO MANUFACTURER"
-msgstr "PRZEJDŹ DO PRODUCENTA"
-
-msgid "GO TO HARDWARE"
-msgstr "PRZEJDŹ DO SPRZĘTU"
-
-msgid "GO TO DECADE"
-msgstr "PRZEJDŹ DO DEKADY"
-
-msgid "Unknown"
-msgstr "Nieznany"
-
-msgid "CONFIGURATION"
-msgstr "KONFIGURACJA"
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgstr "CZY NA PEWNO POŁĄCZYĆ '%s'?"
 
 #, c-format
-msgid "%i COLLECTION"
-msgid_plural "%i COLLECTIONS"
-msgstr[0] "%i KOLEKCJA"
-msgstr[1] "%i KOLEKCJE"
-msgstr[2] "%i KOLEKCJI"
-
-#, c-format
-msgid "%i ITEM"
-msgid_plural "%i ITEMS"
-msgstr[0] "%i ELEMENT"
-msgstr[1] "%i ELEMENTY"
-msgstr[2] "%i ELEMENTÓW"
-
-#, c-format
-msgid "%i GAME"
-msgid_plural "%i GAMES"
-msgstr[0] "%i GRA"
-msgstr[1] "%i GRY"
-msgstr[2] "%i GIER"
-
-msgid "SELECT"
-msgstr "WYBIERZ"
-
-msgid "NETPLAY"
-msgstr "NETPLAY"
-
-msgid "SEARCH"
-msgstr "SZUKAJ"
-
-msgid "RANDOM"
-msgstr "LOSOWO"
-
-msgid "NAVIGATION BAR"
-msgstr "PASEK NAWIGACJI"
-
-msgid "FILES"
-msgstr "PLIKI"
-
-msgid "Last played"
-msgstr "Ostatnia rozgrywka"
-
-msgid "Times played"
-msgstr "Rozegrano razy"
-
-msgid "Game time"
-msgstr "Czas gry"
-
-msgid "Favorite"
-msgstr "Ulubiona"
-
-#, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] "Ten folder zawiera %i grę, w tym: %s"
-msgstr[1] "Ten folder zawiera %i gry, w tym: %s"
-msgstr[2] "Ten folder zawiera %i gier, w tym: %s"
-
-msgid "FILTER GAMES BY TEXT"
-msgstr "FILTRUJ GRY TEKSTEM"
-
-msgid "Games similar to"
-msgstr "Gry podobne do"
-
-msgid "SYSTEM"
-msgstr "SYSTEM"
-
-msgid "CHOOSE"
-msgstr "PRZEJDŹ"
-
-msgid "BACK"
-msgstr "WSTECZ"
-
-msgid "SAVESTATES (HOLD)"
-msgstr "ZAPISANE STANY GRY (PRZYTRZYMAJ)"
-
-msgid "GAME OPTIONS (HOLD)"
-msgstr "OPCJE GRY (PRZYTRZYMAJ)"
-
-msgid "OPTIONS"
-msgstr "OPCJE"
-
-msgid "GAME OPTIONS"
-msgstr "OPCJE GRY"
-
-msgid "FAVORITE"
-msgstr "ULUBIONE"
-
-msgid "SAVESTATES"
-msgstr "ZAPISANE STANY GRY"
-
-#, c-format
-msgid "Back to %s"
-msgstr "Wróć do %s"
-
-msgid "No Entries Found"
-msgstr "Nie znaleziono wpisów"
-
-msgid "PAD TO KEYBOARD CONFIGURATION"
-msgstr "KONFIGURACJA KLAWIATURY NA KONTROLERZE"
-
-msgid "SELECT ACTIONS TO CHANGE"
-msgstr "WYBIERZ AKCJE DO ZMIANY"
-
-msgid "SAVE"
-msgstr "ZAPISZ"
-
-msgid "DELETE"
-msgstr "USUŃ"
-
-msgid "CLOSE"
-msgstr "ZAMKNIJ"
-
-msgid "PLAYER 1"
-msgstr "GRACZ 1"
-
-msgid "PLAYER 2"
-msgstr "GRACZ 2"
-
-msgid "PLAYER 3"
-msgstr "GRACZ 3"
-
-msgid "PLAYER 4"
-msgstr "GRACZ 4"
-
-msgid "COMBINATIONS"
-msgstr "KOMBINACJE"
-
-msgid "MOUSE CURSOR"
-msgstr "KURSOR MYSZY"
-
-msgid "EMULATE MOUSE CURSOR"
-msgstr "EMULACJA KURSORA MYSZY"
-
-msgid "LEFT ANALOG STICK"
-msgstr "LEWY DRĄŻEK ANALOGOWY"
-
-msgid "RIGHT ANALOG STICK"
-msgstr "PRAWY DRĄŻEK ANALOGOWY"
-
-msgid "EDIT DESCRIPTION"
-msgstr "EDYTUJ OPIS"
-
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "CZY NA PEWNO CHCESZ USUNĄĆ TEN ELEMENT?"
-
-msgid "DELETE MAPPING"
-msgstr "USUŃ MAPOWANIE"
-
-msgid "SAVE CHANGES?"
-msgstr "ZAPISAĆ ZMIANY?"
-
-msgid "ARE YOU SURE?"
-msgstr "CZY NA PEWNO?"
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "USTAWIENIA RETROOSIĄGNIĘĆ"
-
-msgid "SETTINGS"
-msgstr "USTAWIENIA"
-
-msgid "RETROACHIEVEMENTS"
-msgstr "RETROOSIĄGNIĘCIA"
-
-msgid "USERNAME"
-msgstr "NAZWA UŻYTKOWNIKA"
-
-msgid "PASSWORD"
-msgstr "HASŁO"
-
-msgid "HARDCORE MODE"
-msgstr "TRYB HARDCORE"
-
-msgid "Disable loading states, rewind and cheats for more points."
-msgstr ""
-"Wyłącz wczytywanie stanów, przewijanie i cheaty dla większej ilości punktów."
-
-msgid "LEADERBOARDS"
-msgstr "RANKINGI"
-
-msgid "Compete in high-score and best time leaderboards (requires hardcore)."
-msgstr ""
-"Rywalizuj w tabelach wyników i najlepszych czasów (wymaga \"hardcore\")."
-
-msgid "VERBOSE MODE"
-msgstr "TRYB INFORMACJI PEŁNEJ"
-
-msgid "Show achievement progression on game launch and other notifications."
-msgstr ""
-"Pokaż postępy osiągnięć przy uruchomieniu gry i w innych powiadomieniach."
-
-msgid "RICH PRESENCE"
-msgstr "BOGATA PREZENCJA"
-
-msgid "ENCORE MODE"
-msgstr "TRYB ENCORE"
-
-msgid "Unlocked achievements can be earned again."
-msgstr "Odblokowane osiągnięcia można zdobyć ponownie."
-
-msgid "AUTOMATIC SCREENSHOT"
-msgstr "AUTOMATYCZNY ZRZUT EKRANU"
-
-msgid "Automatically take a screenshot when an achievement is earned."
-msgstr "Automatycznie zrób zrzut ekranu po zdobyciu osiągnięcia."
-
-msgid "CHALLENGE INDICATORS"
-msgstr "WSKAŹNIKI WYZWAŃ"
-
-msgid ""
-"Shows icons in the bottom right corner when eligible achievements can be "
-"earned."
-msgstr ""
-"Pokaż ikony w prawym dolnym rogu, kiedy można zdobyć osiągnięcia w grze."
-
-msgid "UNOFFICIAL ACHIEVEMENTS"
-msgstr "NIEOFICJALNE OSIĄGNIĘCIA"
-
-msgid "Enable unlocking of unofficial achievements."
-msgstr "Włącz możliwość nieoficjalnych osiągnięć."
-
-msgid "RETROACHIEVEMENTS UNLOCK SOUND"
-msgstr "DŹWIĘK ODBLOKOWANIA RETROACHIEVEMENTS"
-
-msgid "none"
-msgstr "brak"
-
-msgid "UNLOCK SOUND"
-msgstr "DŹWIĘK ODBLOKOWANIA"
-
-msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
-msgstr "POKAŻ WPIS RETROOSIĄGNIĘĆ W MENU GŁÓWNYM"
-
-msgid "View your RetroAchievements stats right from the main menu!"
-msgstr ""
-"Zobacz swoje statystyki \"RetroAchievements\" bezpośrednio z menu głównego!"
-
-msgid "GAME INDEXES"
-msgstr "INDEKSY GIER"
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr "INDEKSUJ NOWE GRY PODCZAS URUCHAMIANIA"
-
-msgid "INDEX GAMES"
-msgstr "INDEKSUJ GRY"
-
-msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
-msgstr "NIE MOŻNA AKTYWOWAĆ RETROOSIĄGNIĘĆ:"
-
-msgid "KEYBOARDTOPADS"
-msgstr "KLAWIATURA NA PADACH"
-
-msgid "HOTKEYS"
-msgstr "HOTKEYS"
-
-msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
-msgstr "PRZYCISKI ZDEFINIOWANE, ALE JOYSTICK NIE NAZWANY"
-
-msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
-msgstr "JOYSTICK NAZWANY, ALE BEZ PRZYCISKÓW"
-
-msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr "ODŁĄCZ I PONOWNIE PODŁĄCZ URZĄDZENIE, ABY ZASTOSOWAĆ"
-
-msgid "go back"
-msgstr "wstecz"
-
-msgid "JOYSTICK NAME"
-msgstr "NAZWA JOYSTICKA"
-
-msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr "NACIŚNIJ PRZYCISK LUB POCZEKAJ 4 SEKUNDY, ABY USUNĄĆ"
-
-msgid "OVERLAYS"
-msgstr "NAKŁADKI"
-
-msgid "BRIGHTNESS CYCLE"
-msgstr "CYKL JASNOŚCI"
-
-msgid "CONTROL CENTER"
-msgstr "CENTRUM STEROWANIA"
-
-msgid "EXIT"
-msgstr "WYJDŹ"
-
-msgid "PAUSE"
-msgstr "PAUZA"
-
-msgid "COIN"
-msgstr "MONETA"
-
-msgid "FAST FORWARD"
-msgstr "PRZEWIŃ DO PRZODU"
-
-msgid "NEXT DISK"
-msgstr "NASTĘPNY DYSK"
-
-msgid "NEXT SLOT"
-msgstr "NASTĘPNA POZYCJA"
-
-msgid "PREVIOUS SLOT"
-msgstr "POPRZEDNIA POZYCJA"
-
-msgid "RESET"
-msgstr "ZRESETUJ"
-
-msgid "SAVE STATE"
-msgstr "ZAPISZ STAN"
-
-msgid "RESTORE STATE"
-msgstr "PRZYWRÓĆ STAN"
-
-msgid "REWIND"
-msgstr "PRZEWIJANIE"
-
-msgid "SCREEN LAYOUT"
-msgstr "UKŁAD EKRANU"
-
-msgid "SCREENSHOT"
-msgstr "ZRZUT EKRANU"
-
-msgid "SWAP SCREEN"
-msgstr "ZAMIEŃ EKRAN"
-
-msgid "TRANSLATION"
-msgstr "TŁUMACZENIE"
-
-msgid "VOLUME DOWN"
-msgstr "ZMNIEJSZ GŁOŚNOŚĆ"
-
-msgid "VOLUME UP"
-msgstr "ZWIĘKSZ GŁOŚNOŚĆ"
-
-msgid "VOLUME MUTE"
-msgstr "WYCISZ GŁOŚNOŚĆ"
-
-msgid "START RECORDING"
-msgstr "ROZPOCZNIJ NAGRYWANIE"
-
-msgid "STOP RECORDING"
-msgstr "ZATRZYMAJ NAGRYWANIE"
-
-msgid "KEYBOARD TOGGLE"
-msgstr "PRZEŁĄCZNIK KLAWIATURY"
-
-msgid "KEY ASSIGNED TWICE"
-msgstr "PRZYCISK PRZYPISANY DWUKROTNIE"
-
-msgid "ZOOM OUT"
-msgstr "POMNIEJSZENIE"
-
-msgid "ZOOM IN"
-msgstr "POWIĘKSZENIE"
-
-msgid "MOVE"
-msgstr "PRZESUŃ"
-
-msgid "ZOOM"
-msgstr "ZOOM"
-
-msgid "PLEASE WAIT"
-msgstr "PROSZĘ CZEKAĆ"
-
-#, c-format
-msgid "%d of %d softcore points"
-msgstr "%d z %d punktów softcore"
-
-#, c-format
-msgid "%d of %d hardcore points"
-msgstr "%d z %d punktów hardcore"
-
-#, c-format
-msgid "%d%% (%d of %d)"
-msgstr "%d%% (%d z %d)"
-
-msgid "Softcore points"
-msgstr "Punkty (softcore)"
-
-msgid "Points (hardcore)"
-msgstr "Punkty (hardcore)"
-
-msgid "Rank"
-msgstr "Ranga"
-
-msgid "VIEW DETAILS"
-msgstr "ZOBACZ SZCZEGÓŁY"
-
-msgid "LAUNCH"
-msgstr "URUCHOM"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgstr "CZY NA PEWNO ROZŁĄCZYĆ '%s'?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "LISTA URZĄDZEŃ BLUETOOTH"
@@ -546,9 +298,6 @@ msgstr "NIE ZNALEZIONO ŻADNEGO URZĄDZENIA"
 msgid " (Connected)"
 msgstr " (Połączone)"
 
-msgid "REMOVE"
-msgstr "USUŃ"
-
 msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "URZĄDZENIA BLUETOOTH ZOSTAŁY USUNIĘTE."
 
@@ -556,469 +305,29 @@ msgstr "URZĄDZENIA BLUETOOTH ZOSTAŁY USUNIĘTE."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "CZY NA PEWNO USUNĄĆ '%s'?"
 
-msgid "NO MISSING BIOS FILES"
-msgstr "PLIKI BIOS'ÓW NA MIEJSCU"
-
-msgid "MISSING BIOS CHECK"
-msgstr "KONTROLA BRAKUJĄCYCH BIOS'ÓW"
-
-msgid "Installed systems"
-msgstr "Zainstalowane systemy"
-
-msgid "All"
-msgstr "Wszystko"
-
-msgid "REFRESH"
-msgstr "ODŚWIEŻ"
-
-msgid "refresh"
-msgstr "odśwież"
-
-msgid "NO MISSING BIOS"
-msgstr "BIOS'Y NA MIEJSCU"
-
-msgid "GAMES TO INDEX"
-msgstr "GRY DO INDEKSOWANIA"
-
-msgid "ALL"
-msgstr "WSZYSTKO"
-
-msgid "ONLY MISSING"
-msgstr "TYLKO BRAKUJĄCE"
-
-msgid "SYSTEMS INCLUDED"
-msgstr "UWZGLĘDNIONE SYSTEMY"
-
-msgid "START"
-msgstr "URUCHOM"
-
-msgid "REALLY UPDATE?"
-msgstr "ZAKTUALIZOWAĆ?"
-
-#, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"OBECNIE UŻYWASZ WERSJI %s\n"
-"CZY AKTUALIZOWAĆ DO WERSJI %s?"
-
-#, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"WYKRYTO NIEOFICJALNE MODYFIKACJE SYSTEMU.\n"
-"AKTUALIZACJA MOŻE ZABURZYĆ TWÓJ SYSTEM.\n"
-"CZY CHCESZ ZAKTUALIZOWAĆ DO WERSJI %s?"
-
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "WYMAGA POŁĄCZENIA Z INTERNETEM"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "BRAK NOWYCH AKTUALIZACJI"
-
-#, c-format
-msgid "UPDATING %s"
-msgstr "AKTUALIZUJĘ %s"
-
-msgid "UPDATE IS READY"
-msgstr "AKTUALIZACJA JEST GOTOWA"
-
-msgid "REBOOT TO APPLY"
-msgstr "ZRESTARTUJ ABY ZASTOSOWAĆ"
-
-msgid "NOT PAIRED"
-msgstr ""
-
-msgid "PAIRED"
-msgstr ""
-
-msgid "PAIRED AS"
-msgstr ""
-
-msgid "ROMM"
-msgstr ""
-
-msgid "SERVER"
-msgstr "SERWER"
-
-msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
-
-msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
-
-msgid "ACCOUNT"
-msgstr "KONTO"
-
-msgid "STATUS"
-msgstr ""
-
-msgid "PAIR THIS DEVICE"
-msgstr ""
-
-msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
-msgstr ""
-
-msgid "PAUSED"
-msgstr ""
-
-msgid "SYNCHRONIZING..."
-msgstr ""
-
-msgid "SYNC STATUS"
-msgstr ""
-
-msgid "SYNCHRONIZE NOW"
-msgstr ""
-
-msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
-
-msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
-
-msgid "APPLY LIBRARY CHANGES"
-msgstr ""
-
-msgid "SYSTEMS"
-msgstr "SYSTEMY"
-
-msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
-
-msgid "CHECKING BIOS FILES..."
-msgstr ""
-
-msgid "BIOS FROM ROMM"
-msgstr ""
-
-msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
-
-msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
-
-msgid "FAILED DOWNLOADS"
-msgstr ""
-
-msgid "LIBRARY MANAGEMENT"
-msgstr ""
-
-msgid "Media, favorites, play time, cache"
-msgstr ""
-
-msgid "SERVER & ACCOUNT"
-msgstr ""
-
-msgid "MEDIA"
-msgstr ""
-
-msgid "SYNC FROM LIBRARY"
-msgstr ""
-
-msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
-
-msgid "Besides the media synced from the library"
-msgstr ""
-
-msgid "IMAGE SHOWN"
-msgstr ""
-
-msgid "AUTOMATIC"
-msgstr ""
-
-msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr ""
-
-msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
-
-msgid "SYNC FAVORITES"
-msgstr ""
-
-msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
-
-msgid "Send the play time of RomM games to RomM."
-msgstr ""
-
-msgid "Pair this device again to allow it."
-msgstr ""
-
-msgid "Refused by RomM: pair this device again."
-msgstr ""
-
-msgid "SYNC PLAY TIME"
-msgstr ""
-
-msgid "SYNC SAVES"
-msgstr ""
-
-msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
-
-msgid "STORAGE"
-msgstr "PRZECHOWYWANIE DANYCH"
-
-msgid "USED"
-msgstr ""
-
-msgid "MEDIA CACHE SIZE"
-msgstr ""
-
-msgid "UNLIMITED"
-msgstr "NIEOGRANICZONE"
-
-msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
-
-msgid "CLEANING UP..."
-msgstr ""
-
-msgid "FILES REMOVED"
-msgstr ""
-
-msgid "SPACE FREED"
-msgstr ""
-
-msgid "MAINTENANCE"
-msgstr ""
-
-msgid "FULL RESYNC"
-msgstr ""
-
-msgid "UNPAIR THIS DEVICE"
-msgstr ""
-
-msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
-
-msgid "CONTACTING THE SERVER..."
-msgstr ""
-
-msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
-
-msgid "ROMM PAIRING CODE"
-msgstr ""
-
-msgid "PAIRING..."
-msgstr ""
-
-msgid "PAIRING FAILED"
-msgstr ""
-
-msgid "PAIRED WITH ROMM"
-msgstr ""
-
-msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
-
-msgid "ROMM SYSTEMS"
-msgstr ""
-
-msgid "GAMES"
-msgstr ""
-
-msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
-
-msgid "CANCELLING..."
-msgstr ""
-
-msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
-
-msgid "UNPAUSE SYNC"
-msgstr ""
-
-msgid "CANCEL SYNC"
-msgstr ""
-
-msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
-
-msgid "PAUSE SYNC"
-msgstr ""
-
-msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
-
-msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
-
-msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
-
-msgid ""
-"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
-
-msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
-
-msgid "DOWNLOAD AGAIN"
-msgstr ""
-
-#, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
-
-msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
-
-msgid "ROMM COLLECTIONS"
-msgstr ""
-
-msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
-
-msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
-
-msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
-
-msgid "DOWNLOAD"
-msgstr ""
-
-msgid "SMART COLLECTION"
-msgstr ""
-
-msgid "SERVER ADDRESS"
-msgstr ""
-
-msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
-
-#, c-format
-msgid ""
-"This device will be unpaired from %s and its library removed from the game "
-"lists. Downloaded games and saves are kept."
-msgstr ""
-
-msgid "CHANGE AND PAIR"
-msgstr ""
-
-msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
-
-msgid ""
-"UNPAIR THIS DEVICE FROM ROMM?\n"
-"DOWNLOADED GAMES ARE KEPT."
-msgstr ""
-
-msgid "INSTALLING"
-msgstr ""
-
-msgid "SYNCING FROM ROMM"
-msgstr ""
-
-msgid "GAMES DOWNLOADED"
-msgstr ""
-
-msgid "DOWNLOAD CANCELLED"
-msgstr ""
-
-msgid "CONNECT TO NETPLAY"
-msgstr "POŁĄCZ Z NETPLAY"
-
-msgid "Select a game lobby to join"
-msgstr "Wybierz lobby gry do której chcesz dołączyć"
-
-msgid "FAILED"
-msgstr "NIE POWIODŁO SIĘ"
-
-msgid "UNKNOWN ROM VERSION"
-msgstr "NIEZNANA WERSJA ROM"
-
-msgid "DIFFERENT ROM"
-msgstr "INNY ROM"
-
-msgid "SAME ROM"
-msgstr "TEN SAM ROM"
-
-msgid "UNAVAILABLE CORE"
-msgstr "NIEDOSTĘPNE JĄDRO EMULATORA"
-
-msgid "LAN GAMES"
-msgstr "GRY SIECIOWE"
-
-msgid "AVAILABLE GAMES"
-msgstr "DOSTĘPNE GRY"
-
-msgid "ONLINE GAMES"
-msgstr "GRY ONLINE"
-
-msgid "UNAVAILABLE GAMES"
-msgstr "NIEDOSTĘPNE GRY"
-
-msgid "NO GAMES FOUND"
-msgstr "NIE ZNALEZIONO GIER"
-
-msgid "JOIN GAME"
-msgstr "DOŁĄCZ DO GRY"
-
-msgid "WATCH GAME"
-msgstr "OGLĄDAJ GRĘ"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "POBIERACZ TREŚCI"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "WYBIERZ TREŚĆ DO ZAINSTALOWANIA/USUNIĘCIA"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "ZAKTUALIZUJ ZAINSTALOWANĄ ZAWARTOŚĆ"
-
-msgid "No items"
-msgstr "W tym widoku nie ma żadnych elementów"
-
-msgid "MISC"
-msgstr "RÓŻNE"
-
-msgid "UPDATE"
-msgstr "ZAKTUALIZUJ"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' DODANO DO KOLEJKI POBIERANIA"
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "DEINSTALACJA DODANA DO KOLEJKI"
-
-msgid "INSTALL"
-msgstr "ZAINSTALUJ"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "OBECNIE W KOLEJCE POBIERANIA"
-
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "PODŁĄCZ URZĄDZENIE BLUETOOTH"
-
-msgid "SCANNING BLUETOOTH"
-msgstr "SKANOWANIE BLUETOOTH"
 
 msgid "PAIR"
 msgstr "PARUJ"
 
-msgid "FINISHED"
-msgstr "ZAKOŃCZONO"
+msgid "FAVORITE SONGS"
+msgstr "ULUBIONE UTWORY"
+
+msgid "FILE BROWSER"
+msgstr "PRZEGLĄDARKA PLIKÓW"
+
+msgid "RESET"
+msgstr "ZRESETUJ"
+
+msgid "PARENT FOLDER"
+msgstr "FOLDER NADRZĘDNY"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "FOLDER ZRZUTÓW EKRANU"
+
+msgid "SELECT"
+msgstr "WYBIERZ"
 
 msgid "FILTER GAMELIST BY"
 msgstr "FILTRUJ LISTĘ GIER WEDŁUG"
@@ -1032,14 +341,35 @@ msgstr "ZRESETUJ WSZYSTKIE FILTRY"
 msgid "FIND GAMES"
 msgstr "ZNAJDŹ GRY"
 
+msgid "Unknown"
+msgstr "Nieznany"
+
+msgid "SYSTEMS"
+msgstr "SYSTEMY"
+
+msgid "INDEX GAMES"
+msgstr "INDEKSUJ GRY"
+
+msgid "GAMES TO INDEX"
+msgstr "GRY DO INDEKSOWANIA"
+
+msgid "ALL"
+msgstr "WSZYSTKO"
+
+msgid "ONLY MISSING"
+msgstr "TYLKO BRAKUJĄCE"
+
+msgid "SYSTEMS INCLUDED"
+msgstr "UWZGLĘDNIONE SYSTEMY"
+
 msgid "INSTALL ON A NEW DISK"
 msgstr "ZAINSTALUJ NA NOWYM DYSKU"
 
-msgid "TARGET DEVICE"
-msgstr "URZĄDZENIE CELOWE"
-
 msgid "TARGET ARCHITECTURE"
 msgstr "ARCHITEKTURA CELOWA"
+
+msgid "ARE YOU SURE?"
+msgstr "CZY NA PEWNO?"
 
 msgid "NETWORK REQUIRED"
 msgstr "WYMAGANA SIEĆ"
@@ -1102,229 +432,373 @@ msgstr ""
 msgid "START THE INSTALL?"
 msgstr ""
 
-msgid "VIEW OPTIONS"
-msgstr "OPCJE WIDOKU"
+msgid "ADD COMBINATION KEY"
+msgstr "DODAJ KLUCZ KOMBINACJI"
 
-msgid "NAVIGATION"
-msgstr "NAWIGACJA"
+msgid "KEYBOARDTOPADS"
+msgstr "KLAWIATURA NA PADACH"
 
-msgid "OTHER FILTERS"
-msgstr "INNE FILTRY"
+msgid "PLAYER 1"
+msgstr "GRACZ 1"
 
-msgid "SELECT RANDOM GAME"
-msgstr "WYBIERZ LOSOWO GRĘ"
+msgid "PLAYER 2"
+msgstr "GRACZ 2"
 
-msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
-msgstr "PRZEJDŹ DO GRY NA LITERĘ"
+msgid "PLAYER 3"
+msgstr "GRACZ 3"
 
-msgid "SORT GAMES BY"
-msgstr "SORTUJ GRY"
+msgid "PLAYER 4"
+msgstr "GRACZ 4"
 
-msgid "DYNAMIC COLLECTION"
-msgstr "KOLEKCJA DYNAMICZNA"
+msgid "HOTKEYS"
+msgstr "HOTKEYS"
 
-msgid "CUSTOM COLLECTION"
-msgstr "KOLEKCJA NIESTANDARDOWA"
+msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
+msgstr "PRZYCISKI ZDEFINIOWANE, ALE JOYSTICK NIE NAZWANY"
 
-msgid "DELETE COLLECTION"
-msgstr "USUŃ KOLEKCJĘ"
+msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
+msgstr "JOYSTICK NAZWANY, ALE BEZ PRZYCISKÓW"
 
-msgid "COLLECTION"
-msgstr "KOLEKCJA"
+msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
+msgstr "ODŁĄCZ I PONOWNIE PODŁĄCZ URZĄDZENIE, ABY ZASTOSOWAĆ"
 
-msgid "CREATE NEW DYNAMIC COLLECTION"
-msgstr "STWÓRZ NOWĄ KOLEKCJĘ DYNAMICZNĄ"
+msgid "go back"
+msgstr "wstecz"
 
-msgid "GAMELIST VIEW STYLE"
-msgstr "RODZAJ WIDOKU LISTY GIER"
+msgid "JOYSTICK NAME"
+msgstr "NAZWA JOYSTICKA"
 
-msgid "automatic"
-msgstr "automatycznie"
+msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
+msgstr "NACIŚNIJ PRZYCISK LUB POCZEKAJ 4 SEKUNDY, ABY USUNĄĆ"
 
-msgid "VIEW CUSTOMIZATION"
-msgstr "DOSTOSOWYWANIE WIDOKU"
+msgid "OVERLAYS"
+msgstr "NAKŁADKI"
 
-msgid "VIEW PAD TO KEYBOARD INFORMATION"
-msgstr "ZOBACZ KONFIGURACJĘ KLAWIATURY NA KONTROLERZE"
+msgid "BRIGHTNESS CYCLE"
+msgstr "CYKL JASNOŚCI"
 
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "ZAAWANSOWANE OPCJE SYSTEMOWE"
+msgid "CONTROL CENTER"
+msgstr "CENTRUM STEROWANIA"
 
-msgid "RESET FILTERS"
-msgstr "ZRESETUJ FILTRY"
+msgid "EXIT"
+msgstr "WYJDŹ"
 
-msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
-msgstr "FUNKCJA JEST WYŁĄCZONA GDY SCRAPE JEST URUCHOMIONY"
+msgid "PAUSE"
+msgstr "PAUZA"
 
-msgid "New Collection Name"
-msgstr "Nazwa nowej kolekcji"
+msgid "MENU"
+msgstr "MENU"
 
-msgid "THEMES DOWNLOADER"
-msgstr "POBIERACZ MOTYWÓW"
+msgid "FILES"
+msgstr "PLIKI"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "WYBIERZ MOTYWY DO INSTALACJI/USUNIĘCIA"
+msgid "COIN"
+msgstr "MONETA"
 
-msgid "Installed"
-msgstr "Zainstalowane"
+msgid "FAST FORWARD"
+msgstr "PRZEWIŃ DO PRZODU"
 
-msgid "Available"
-msgstr "Dostępne"
+msgid "NEXT DISK"
+msgstr "NASTĘPNY DYSK"
 
-msgid "THEME UNINSTALLED SUCCESSFULLY"
-msgstr "MOTYW ZOSTAŁ POMYŚLNIE ODINSTALOWANY"
+msgid "NEXT SLOT"
+msgstr "NASTĘPNA POZYCJA"
 
-msgid "CURRENT THEME"
-msgstr "AKTUALNY MOTYW"
+msgid "PREVIOUS SLOT"
+msgstr "POPRZEDNIA POZYCJA"
 
-msgid "Points"
-msgstr "Punkty"
+msgid "SAVE STATE"
+msgstr "ZAPISZ STAN"
 
-msgid "Unlocked on"
-msgstr "Odblokowano"
+msgid "RESTORE STATE"
+msgstr "PRZYWRÓĆ STAN"
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "TA GRA NIE MA JESZCZE ŻADNEGO OSIĄGNIĘCIA"
+msgid "REWIND"
+msgstr "PRZEWIJANIE"
 
-msgid "Achievements (softcore)"
-msgstr "Osiągnięcia (softcore)"
+msgid "SCREEN LAYOUT"
+msgstr "UKŁAD EKRANU"
 
-msgid "Achievements (hardcore)"
-msgstr "Osiągnięcia (hardcore)"
+msgid "SCREENSHOT"
+msgstr "ZRZUT EKRANU"
 
-#, c-format
-msgid "%d%% complete"
-msgstr "Ukończone w %d%%"
+msgid "SWAP SCREEN"
+msgstr "ZAMIEŃ EKRAN"
 
-msgid "GAME MEDIA"
-msgstr "MEDIA GRY"
+msgid "TRANSLATION"
+msgstr "TŁUMACZENIE"
 
-msgid "VIEW GAME MANUAL"
-msgstr "ZOBACZ PODRĘCZNIK GRY"
+msgid "VOLUME DOWN"
+msgstr "ZMNIEJSZ GŁOŚNOŚĆ"
 
-msgid "VIEW GAME MAGAZINE"
-msgstr "ZOBACZ MAGAZYN O GRZE"
+msgid "VOLUME UP"
+msgstr "ZWIĘKSZ GŁOŚNOŚĆ"
 
-msgid "VIEW GAME MAP"
-msgstr "ZOBACZ MAPĘ GRY"
+msgid "VOLUME MUTE"
+msgstr "WYCISZ GŁOŚNOŚĆ"
 
-msgid "VIEW FULLSCREEN VIDEO"
-msgstr "ZOBACZ PEŁNOEKRANOWE WIDEO"
+msgid "START RECORDING"
+msgstr "ROZPOCZNIJ NAGRYWANIE"
 
-msgid "VIEW GAME MEDIA"
-msgstr "ZOBACZ MEDIA GRY"
+msgid "STOP RECORDING"
+msgstr "ZATRZYMAJ NAGRYWANIE"
 
-msgid "CURRENT CORE IS NOT COMPATIBLE"
-msgstr "AKTUALNE JĄDRO EMULATORA NIE JEST KOMPATYBILNE"
+msgid "KEYBOARD TOGGLE"
+msgstr "PRZEŁĄCZNIK KLAWIATURY"
 
-msgid "COMPATIBLE CORE(S)"
-msgstr "KOMPATYBILNE JĄDRA EMULATORA"
-
-msgid "VIEW THIS GAME'S ACHIEVEMENTS"
-msgstr "ZOBACZ OSIĄGNIĘCIA W GRZE"
-
-msgid "GAME"
-msgstr "GRA"
-
-msgid "OPEN"
-msgstr "OTWÓRZ"
-
-msgid "START A NETPLAY GAME"
-msgstr "ROZPOCZNIJ GRĘ NETPLAY"
-
-msgid "START GAME"
-msgstr "ROZPOCZNIJ GRĘ"
-
-msgid "HOST A NETPLAY GAME"
-msgstr "HOSTUJ GRĘ NETPLAY"
-
-msgid "PUBLICLY ANNOUNCE GAME"
-msgstr "OGŁOŚ GRĘ PUBLICZNIE"
-
-msgid "PLAYER PASSWORD"
-msgstr "HASŁO GRACZA"
-
-msgid "VIEWER PASSWORD"
-msgstr "HASŁO WIDZA"
-
-msgid "FIND SIMILAR GAMES..."
-msgstr "ZNAJDŹ PODOBNE GRY…"
-
-msgid "DOWNLOAD FROM ROMM"
-msgstr ""
-
-msgid "GAME DOWNLOADED"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "USUŃ ELEMENT"
-
-msgid "DELETE GAME"
-msgstr "USUŃ GRĘ"
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"TO SPOWODUJE USUNIĘCIE PLIKÓW GIER!\n"
-"JESTEŚ PEWIEN?"
-
-msgid "NFC"
-msgstr "NFC"
-
-msgid "WRITE AN NFC TAG FOR THIS GAME"
-msgstr "ZAPISZ TAG NFC DLA TEJ GRY"
+msgid "KEY ASSIGNED TWICE"
+msgstr "PRZYCISK PRZYPISANY DWUKROTNIE"
 
 #, c-format
-msgid ""
-"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
-"'%s'\n"
-"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgid "LINK %s ACCOUNT"
 msgstr ""
-"ABY WYKONAĆ KOMENDĘ ZAPISU DLA\n"
-"'%s'\n"
-"NACIŚNIJ PRZYCISK ZAPISU, A NASTĘPNIE POŁÓŻ TAG NFC NA URZĄDZENIU DO ZAPISU"
 
-msgid "WRITE"
-msgstr "ZAPISZ"
+msgid "STARTING THE SERVICE..."
+msgstr ""
 
-msgid "PLACE A TAG ON THE WRITER..."
-msgstr "UMIEŚĆ TAG NA URZĄDZENIU DO ZAPISU…"
+msgid "ENTER DETAILS"
+msgstr ""
 
-msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
-msgstr "TAG ZOSTAŁ POPRAWNIE ZAPISANY"
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "PARIS"
+msgstr "PARYŻ"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEUL"
+
+msgid "NETPLAY SETTINGS"
+msgstr "USTAWIENIA NETPLAY"
+
+msgid "SETTINGS"
+msgstr "USTAWIENIA"
+
+msgid "ENABLE NETPLAY"
+msgstr "WŁĄCZ NETPLAY"
+
+msgid "NICKNAME"
+msgstr "PSEUDONIM"
+
+msgid "OPTIONS"
+msgstr "OPCJE"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "AUTOMATYCZNIE UTWÓRZ LOBBY"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Automatycznie tworzy lobby Netplay podczas rozpoczynania gry."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "POKAŻ TYLKO GRY Z SERWEREM POŚREDNICZĄCYM"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Gry z serwerem pośredniczącym mają większą szansę na udane wejście."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "POKAŻ NIEDOSTĘPNE GRY"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Pokaż pokoje gier, których nie ma na tym komputerze."
+
+msgid "GAME INDEXES"
+msgstr "INDEKSY GIER"
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr "INDEKSUJ NOWE GRY PODCZAS URUCHAMIANIA"
+
+msgid "USE RELAY SERVER"
+msgstr "UŻYWAĆ SERWERA POŚREDNICZĄCEGO"
+
+msgid "NONE"
+msgstr "BRAK"
+
+msgid "NEW YORK"
+msgstr "NOWY JORK"
+
+msgid "MADRID"
+msgstr "MADRYT"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAN PAULO"
+
+msgid "CUSTOM"
+msgstr "WŁASNY"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "WŁASNY SERWER POŚREDNICZĄCY"
+
+msgid "CONNECTED"
+msgstr "POŁĄCZONO"
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "NETWORK SETTINGS"
+msgstr "USTAWIENIA SIECI"
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "ENABLE WI-FI"
+msgstr "WŁĄCZ WI-FI"
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "IP ADDRESS"
+msgstr "ADRES IP"
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
+msgstr ""
 
 #, c-format
-msgid "REMOVE FROM %s"
-msgstr "USUŃ Z %s"
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
+
+msgid "THE OPERATION FAILED."
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr "SIECI WI-FI"
+
+msgid "REFRESH"
+msgstr "ODŚWIEŻ"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "NIE ZNALEZIONO SIECI WI-FI"
+
+msgid "SIGNAL"
+msgstr ""
+
+msgid "SECURED"
+msgstr ""
+
+msgid "SAVED"
+msgstr ""
+
+msgid "NOT SUPPORTED"
+msgstr ""
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "WYSZUKIWANIE SIECI WI-FI"
+
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
+
+msgid "WI-FI KEY"
+msgstr "HASŁO WI-FI"
 
 #, c-format
-msgid "ADD TO %s"
-msgstr "DODAJ DO %s"
+msgid "CONNECTING TO %s"
+msgstr ""
 
-msgid "FAVORITES"
-msgstr "ULUBIONE"
+#, c-format
+msgid "COULD NOT CONNECT TO '%s'."
+msgstr ""
 
-msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "DODAJ DO KOLEKCJI NIESTANDARDOWEJ…"
+msgid "COULD NOT DISCONNECT."
+msgstr ""
 
-msgid "SCRAPE"
-msgstr "SCRAPE'UJ"
+#, c-format
+msgid "COULD NOT FORGET '%s'."
+msgstr ""
 
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "EDYTUJ PROFIL PADTOKEY"
+msgid "INSTALLING"
+msgstr ""
 
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "STWÓRZ PROFIL PADTOKEY"
+msgid "SYNCING FROM ROMM"
+msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "ZAAWANSOWANE OPCJE GRY"
+msgid "GAMES"
+msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "EDYTOWANIE METADANYCH FOLDERU"
+msgid "GAMES DOWNLOADED"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "EDYTUJ METADANE GRY"
+msgid "FAILED DOWNLOADS"
+msgstr ""
+
+msgid "DOWNLOAD CANCELLED"
+msgstr ""
+
+msgid "CHECKING BIOS FILES..."
+msgstr ""
+
+msgid "BIOS FROM ROMM"
+msgstr ""
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr ""
+
+msgid "PAIR WITH ROMM"
+msgstr ""
+
+msgid "CONTACTING THE SERVER..."
+msgstr ""
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr ""
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr ""
+
+msgid "PAIRED WITH ROMM"
+msgstr ""
+
+msgid "PAIRING FAILED"
+msgstr ""
 
 msgid "SYNCING SAVES WITH ROMM..."
 msgstr ""
@@ -1408,6 +882,298 @@ msgstr ""
 msgid "PLAY WITHOUT SYNCING"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "SCRAPER"
+
+msgid "SCRAPE"
+msgstr "SCRAPE'UJ"
+
+msgid "RESOURCES"
+msgstr ""
+
+msgid "ACCOUNTS"
+msgstr "KONTA"
+
+msgid "FILTERS"
+msgstr "FILTRY"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "GRY DO SCRAPE'OWANIA"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "GRY Z BRAKUJĄCYMI MEDIAMI"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "GRY BEZ MEDIÓW"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "IGNORUJ OSTATNIO SCRAPE'OWANE GRY"
+
+msgid "LAST DAY"
+msgstr "OSTATNI DZIEŃ"
+
+msgid "LAST WEEK"
+msgstr "OSTATNI TYDZIEŃ"
+
+msgid "LAST 15 DAYS"
+msgstr "OSTATNIE 15 DNI"
+
+msgid "LAST MONTH"
+msgstr "OSTATNI MIESIĄC"
+
+msgid "LAST 3 MONTHS"
+msgstr "OSTATNIE 3 MIESIĄCE"
+
+msgid "LAST YEAR"
+msgstr "OSTATNI ROK"
+
+msgid "SCRAPE NOW"
+msgstr "SCRAPE'UJ"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr "PREFEROWANY REGION"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "SHORT NAME"
+msgstr "NAZWA KRÓTKA"
+
+msgid "OVERWRITE NAMES"
+msgstr "ZASTĄP NAZWY"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "ZASTĄP OPISY"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "ZASTĄP MEDIA"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENSCRAPER"
+
+msgid "USERNAME"
+msgstr "NAZWA UŻYTKOWNIKA"
+
+msgid "PASSWORD"
+msgstr "HASŁO"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "ID KLIENTA"
+
+msgid "CLIENT SECRET"
+msgstr "SEKRET KLIENTA"
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"OSTRZEŻENIE: NIEKTÓRE Z WYBRANYCH SYSTEMÓW NIE MAJĄ USTAWIONEJ PLATFORMY. "
+"RESULTATY MOGĄ BYĆ DLA INNYCH SYSTEMÓW!\n"
+"KONTYNUOWAĆ?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SCRAPE JEST W TRAKCIE DZIAŁANIA. CZY CHCESZ GO ZATRZYMAĆ?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "ŻADNA GRA NIE SPEŁNIA KRYTERIUM."
+
+msgid "INFORMATION"
+msgstr "INFORMACJA"
+
+msgid "VERSION"
+msgstr "WERSJA"
+
+msgid "USER DISK USAGE"
+msgstr "UŻYCIE DYSKU UŻYTKOWNIKA"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "UŻYCIE DYSKU SYSTEMOWEGO"
+
+msgid "DISK USAGE"
+msgstr "UŻYCIE DYSKU"
+
+msgid "SYSTEM"
+msgstr "SYSTEM"
+
+msgid "VIDEO DRIVER"
+msgstr "STEROWNIK WIDEO"
+
+msgid "REALLY UPDATE?"
+msgstr "ZAKTUALIZOWAĆ?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"OBECNIE UŻYWASZ WERSJI %s\n"
+"CZY AKTUALIZOWAĆ DO WERSJI %s?"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"WYKRYTO NIEOFICJALNE MODYFIKACJE SYSTEMU.\n"
+"AKTUALIZACJA MOŻE ZABURZYĆ TWÓJ SYSTEM.\n"
+"CZY CHCESZ ZAKTUALIZOWAĆ DO WERSJI %s?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "WYMAGA POŁĄCZENIA Z INTERNETEM"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "BRAK NOWYCH AKTUALIZACJI"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "AKTUALIZUJĘ %s"
+
+msgid "UPDATE IS READY"
+msgstr "AKTUALIZACJA JEST GOTOWA"
+
+msgid "REBOOT TO APPLY"
+msgstr "ZRESTARTUJ ABY ZASTOSOWAĆ"
+
+msgid "INPUT MANUALLY"
+msgstr "WPROWADŹ RĘCZNIE"
+
+msgid "ALREADY CONNECTED"
+msgstr "JUŻ POŁĄCZONO"
+
+msgid "dim"
+msgstr "przyciemnij"
+
+msgid "black"
+msgstr "czarny"
+
+msgid "random video"
+msgstr "losowe wideo"
+
+msgid "slideshow"
+msgstr "pokaz slajdów"
+
+msgid "suspend"
+msgstr "wstrzymaj"
+
+msgid "always"
+msgstr "zawsze"
+
+msgid "start & end"
+msgstr "początek i koniec"
+
+msgid "never"
+msgstr "nigdy"
+
+msgid "none"
+msgstr "brak"
+
+msgid "systems"
+msgstr "systemy"
+
+msgid "random"
+msgstr "losowo"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "USTAWIENIA WYGASZACZA"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "WYGASZACZ PO"
+
+msgid "SCREENSAVER TYPE"
+msgstr "ZACHOWANIE WYGASZACZA"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "ZATRZYMAJ MUZYKĘ NA WYGASZACZU"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "USTAWIENIA WYGASZACZA LOSOWEGO"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "CZAS TRWANIA WIDEO (SEK)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "UŻYJ OMX DLA WYGASZACZA"
+
+msgid "SHOW GAME INFO"
+msgstr "POKAŻ INFORMACJE O GRZE"
+
+msgid "SHOW DATE TIME"
+msgstr "POKAŻ CZAS I DATĘ"
+
+msgid "DATE FORMAT"
+msgstr "FORMAT DATY"
+
+msgid "TIME FORMAT"
+msgstr "FORMAT CZASU"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "UŻYJ MARQUEE JAKO INFORMACJI O GRZE"
+
+msgid "DECORATION SET USED"
+msgstr "UŻYWANY ZESTAW DEKORACJI"
+
+msgid "STRETCH VIDEOS"
+msgstr "ROZCIĄGNIJ WIDEO"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "WYCISZ DŹWIĘK WIDEO"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "STEROWANIE WYGASZACZA"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "UŻYJ FILMÓW NIESTANDARDOWYCH"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "KATALOG FILMÓW NIESTANDARDOWYCH"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "UŻYWAJ FILMÓW W PODFOLDERACH KATALOGU NIESTANDARDOWEGO"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "ROZSZERZENIA PLIKÓW FILMÓW NIESTANDARDOWYCH"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "USTAWIENIA WYGASZACZA Z POKAZEM SLAJDÓW"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "PODMIEŃ OBRAZ PO (SEKUNDACH)"
+
+msgid "STRETCH IMAGES"
+msgstr "ROZCIĄGNIJ OBRAZY"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "UŻYJ NIESTANDARDOWYCH OBRAZÓW"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "KATALOG OBRAZÓW NIESTANDARDOWYCH"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "UŻYWAJ OBRAZÓW W PODFOLDERACH KATALOGU NIESTANDARDOWEGO"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "ROZSZERZENIA PLIKÓW OBRAZÓW NIESTANDARDOWYCH"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "USTAWIENIA KOLEKCJI GIER"
 
@@ -1423,6 +1189,9 @@ msgstr "SYSTEMY ZGRUPOWANE"
 msgid "CREATE CUSTOM COLLECTION"
 msgstr "STWÓRZ KOLEKCJĘ NIESTANDARDOWĄ"
 
+msgid "New Collection Name"
+msgstr "Nazwa nowej kolekcji"
+
 msgid "ENTER NAME"
 msgstr "WPISZ NAZWĘ"
 
@@ -1431,6 +1200,9 @@ msgstr "STWÓRZ Z MOTYWU"
 
 msgid "CREATE NEW EDITABLE COLLECTION"
 msgstr "STWÓRZ NOWĄ KOLEKCJĘ DO EDYCJI"
+
+msgid "CREATE NEW DYNAMIC COLLECTION"
+msgstr "STWÓRZ NOWĄ KOLEKCJĘ DYNAMICZNĄ"
 
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "SORTUJ KOLEKCJE I SYSTEMY"
@@ -1459,9 +1231,6 @@ msgstr "SORTUJ SYSTEMY"
 msgid "START ON SYSTEM"
 msgstr "URUCHOM Z SYSTEMEM"
 
-msgid "NONE"
-msgstr "BRAK"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "PRZYWRÓĆ OSTATNIO WYBRANE"
 
@@ -1489,6 +1258,9 @@ msgstr "NIE WYŚWIETLAJ GRUP Z JEDNYM SYSTEMEM"
 msgid "UPDATE GAMELISTS"
 msgstr "ZAKTUALIZUJ LISTY GIER"
 
+msgid "Loading..."
+msgstr "Wczytywanie…"
+
 msgid "SELECT COLLECTIONS"
 msgstr "WYBIERZ KOLEKCJE"
 
@@ -1513,14 +1285,75 @@ msgstr "KOLEKCJE DYNAMICZNE"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "WŁASNE KOLEKCJE GIER"
 
-msgid "ADD COMBINATION KEY"
-msgstr "DODAJ KLUCZ KOMBINACJI"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
 
-msgid "BACKUP USER DATA"
-msgstr "STWÓRZ KOPIĘ ZAPASOWĄ DANYCH UŻYTKOWNIKA"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "USTAWIENIA RETROOSIĄGNIĘĆ"
 
-msgid "NO DEVICE FOUND"
-msgstr "NIE ZNALEZIONO ŻADNEGO URZĄDZENIA"
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "TRYB HARDCORE"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr "Ukończone w %d%%"
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "TA GRA NIE MA JESZCZE ŻADNEGO OSIĄGNIĘCIA"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "URUCHOM"
+
+msgid "CONTENT DOWNLOADER"
+msgstr "POBIERACZ TREŚCI"
+
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "WYBIERZ TREŚĆ DO ZAINSTALOWANIA/USUNIĘCIA"
+
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "ZAKTUALIZUJ ZAINSTALOWANĄ ZAWARTOŚĆ"
+
+msgid "No items"
+msgstr "W tym widoku nie ma żadnych elementów"
+
+msgid "MISC"
+msgstr "RÓŻNE"
+
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "DEINSTALACJA DODANA DO KOLEJKI"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "PLIKI BIOS'ÓW NA MIEJSCU"
+
+msgid "MISSING BIOS CHECK"
+msgstr "KONTROLA BRAKUJĄCYCH BIOS'ÓW"
+
+msgid "Installed systems"
+msgstr "Zainstalowane systemy"
+
+msgid "All"
+msgstr "Wszystko"
+
+msgid "refresh"
+msgstr "odśwież"
+
+msgid "NO MISSING BIOS"
+msgstr "BIOS'Y NA MIEJSCU"
 
 msgid "Unable to download"
 msgstr ""
@@ -1536,6 +1369,15 @@ msgstr "WŁ."
 
 msgid "OFF"
 msgstr "WYŁ."
+
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "CHOOSE"
+msgstr "PRZEJDŹ"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "USTAWIENIA KONTROLERÓW"
@@ -1584,21 +1426,6 @@ msgstr ""
 msgid "WHITE"
 msgstr "BIAŁY"
 
-msgid "CONTROLLER MAPPING"
-msgstr "MAPOWANIE KONTROLERA"
-
-msgid ""
-"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
-"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
-msgstr ""
-"KONFIGURACJA KONTROLERA. MAPOWANIE PRZYCISKÓW KONTROLERA NA PODSTAWIE ICH "
-"POŁOŻENIA, A NIE JEGO OPISU. JEŻELI NIE MASZ SPECJALNEGO PRZYCISKU "
-"\"HOTKEY\" WYBIERZ PRZYCISK \"SELECT\". POMIŃ WSZYSTKIE PRZYCISKI, KTÓRYCH "
-"NIE MASZ PRZYTRZYMUJĄC DOWOLNY PRZYCISK. NACIŚNIJ DOLNY PRZYCISK GDY "
-"SKOŃCZYSZ."
-
 msgid "SINDEN GUN SETTINGS"
 msgstr "USTAWIENIA PISTOLETU SINDEN"
 
@@ -1619,9 +1446,6 @@ msgstr "SPARUJ AUTOMATYCZNIE PADY BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "SPARUJ RĘCZNIE URZĄDZENIE BLUETOOTH"
-
-msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
-msgstr "SKANOWANIE BLUETOOTH JEST JUŻ URUCHOMIONE."
 
 msgid "DISPLAY OPTIONS"
 msgstr "OPCJE EKRANU"
@@ -1689,9 +1513,6 @@ msgstr ""
 msgid "COLOR PRESET"
 msgstr ""
 
-msgid "CUSTOM"
-msgstr "WŁASNY"
-
 msgid "LED BRIGHTNESS"
 msgstr "JASNOŚĆ DIODY"
 
@@ -1700,6 +1521,24 @@ msgstr "domyślnie"
 
 msgid "NOT CONNECTED"
 msgstr "NIE POŁĄCZONO"
+
+msgid "CONTROLLER MAPPING"
+msgstr "MAPOWANIE KONTROLERA"
+
+msgid ""
+"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
+"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
+"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+"KONFIGURACJA KONTROLERA. MAPOWANIE PRZYCISKÓW KONTROLERA NA PODSTAWIE ICH "
+"POŁOŻENIA, A NIE JEGO OPISU. JEŻELI NIE MASZ SPECJALNEGO PRZYCISKU "
+"\"HOTKEY\" WYBIERZ PRZYCISK \"SELECT\". POMIŃ WSZYSTKIE PRZYCISKI, KTÓRYCH "
+"NIE MASZ PRZYTRZYMUJĄC DOWOLNY PRZYCISK. NACIŚNIJ DOLNY PRZYCISK GDY "
+"SKOŃCZYSZ."
+
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -1837,9 +1676,6 @@ msgstr ""
 msgid "BORDER SIZE"
 msgstr "ROZMIAR OBRAMOWANIA"
 
-msgid "AUTO"
-msgstr "AUTO"
-
 msgid "THIN"
 msgstr "CIENKIE"
 
@@ -1945,302 +1781,248 @@ msgstr "LEWO"
 msgid "RIGHT"
 msgstr "PRAWO"
 
-msgid "PAIR WITH ROMM"
+msgid "MONTH"
 msgstr ""
 
-msgid "THE PAIRING REQUEST WAS DENIED"
+msgid "DECADE"
 msgstr ""
 
-msgid "THE PAIRING CODE EXPIRED"
+msgid "GO"
 msgstr ""
 
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgid "ZOOM IN"
+msgstr "POWIĘKSZENIE"
+
+msgid "ZOOM OUT"
+msgstr "POMNIEJSZENIE"
+
+msgid "GAME MEDIA"
+msgstr "MEDIA GRY"
+
+msgid "VIEW GAME MANUAL"
+msgstr "ZOBACZ PODRĘCZNIK GRY"
+
+msgid "VIEW GAME MAGAZINE"
+msgstr "ZOBACZ MAGAZYN O GRZE"
+
+msgid "VIEW GAME MAP"
+msgstr "ZOBACZ MAPĘ GRY"
+
+msgid "VIEW FULLSCREEN VIDEO"
+msgstr "ZOBACZ PEŁNOEKRANOWE WIDEO"
+
+msgid "VIEW GAME MEDIA"
+msgstr "ZOBACZ MEDIA GRY"
+
+msgid "CURRENT CORE IS NOT COMPATIBLE"
+msgstr "AKTUALNE JĄDRO EMULATORA NIE JEST KOMPATYBILNE"
+
+msgid "COMPATIBLE CORE(S)"
+msgstr "KOMPATYBILNE JĄDRA EMULATORA"
+
+msgid "VIEW THIS GAME'S ACHIEVEMENTS"
+msgstr "ZOBACZ OSIĄGNIĘCIA W GRZE"
+
+msgid "GAME"
+msgstr "GRA"
+
+msgid "INFO"
 msgstr ""
 
-msgid "WAITING FOR APPROVAL..."
+msgid "SAVESTATES"
+msgstr "ZAPISANE STANY GRY"
+
+msgid "OPEN"
+msgstr "OTWÓRZ"
+
+msgid "START A NETPLAY GAME"
+msgstr "ROZPOCZNIJ GRĘ NETPLAY"
+
+msgid "NETPLAY"
+msgstr "NETPLAY"
+
+msgid "START GAME"
+msgstr "ROZPOCZNIJ GRĘ"
+
+msgid "HOST A NETPLAY GAME"
+msgstr "HOSTUJ GRĘ NETPLAY"
+
+msgid "YOU ARE NOT CONNECTED TO A NETWORK"
+msgstr "NIE MASZ POŁĄCZENIA Z SIECIĄ"
+
+msgid "PUBLICLY ANNOUNCE GAME"
+msgstr "OGŁOŚ GRĘ PUBLICZNIE"
+
+msgid "PLAYER PASSWORD"
+msgstr "HASŁO GRACZA"
+
+msgid "VIEWER PASSWORD"
+msgstr "HASŁO WIDZA"
+
+msgid "FIND SIMILAR GAMES..."
+msgstr "ZNAJDŹ PODOBNE GRY…"
+
+msgid "DOWNLOAD FROM ROMM"
 msgstr ""
 
-msgid "FAVORITE SONGS"
-msgstr "ULUBIONE UTWORY"
+msgid "GAME DOWNLOADED"
+msgstr ""
 
-msgid "SAVESTATE MANAGER"
-msgstr "MENEDŻER ZAPISU STANÓW"
+msgid "DELETE APP"
+msgstr ""
 
-msgid "START NEW GAME"
-msgstr "ROZPOCZNIJ NOWĄ GRĘ"
+msgid "DELETE ITEM"
+msgstr "USUŃ ELEMENT"
 
-msgid "START NEW AUTO SAVE"
-msgstr "ROZPOCZNIJ AUTOMATYCZNE ZAPISYWANIE"
+msgid "DELETE GAME"
+msgstr "USUŃ GRĘ"
 
-msgid "AUTO SAVE"
-msgstr "AUTO ZAPIS"
+msgid "THIS APP IS RUNNING"
+msgstr ""
 
-msgid "SLOT"
-msgstr "MIEJSCE"
+msgid "THIS GAME IS RUNNING"
+msgstr ""
 
-msgid "COPY TO FREE SLOT"
-msgstr "KOPIUJ W DOSTĘPNE MIEJSCE"
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"TO SPOWODUJE USUNIĘCIE PLIKÓW GIER!\n"
+"JESTEŚ PEWIEN?"
+
+msgid "NFC"
+msgstr "NFC"
+
+msgid "WRITE AN NFC TAG FOR THIS GAME"
+msgstr "ZAPISZ TAG NFC DLA TEJ GRY"
+
+#, c-format
+msgid ""
+"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
+"'%s'\n"
+"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgstr ""
+"ABY WYKONAĆ KOMENDĘ ZAPISU DLA\n"
+"'%s'\n"
+"NACIŚNIJ PRZYCISK ZAPISU, A NASTĘPNIE POŁÓŻ TAG NFC NA URZĄDZENIU DO ZAPISU"
+
+msgid "WRITE"
+msgstr "ZAPISZ"
+
+msgid "PLACE A TAG ON THE WRITER..."
+msgstr "UMIEŚĆ TAG NA URZĄDZENIU DO ZAPISU…"
+
+msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
+msgstr "TAG ZOSTAŁ POPRAWNIE ZAPISANY"
+
+msgid "COLLECTIONS"
+msgstr "KOLEKCJE"
+
+#, c-format
+msgid "REMOVE FROM %s"
+msgstr "USUŃ Z %s"
+
+#, c-format
+msgid "ADD TO %s"
+msgstr "DODAJ DO %s"
+
+msgid "ADD TO CUSTOM COLLECTION..."
+msgstr "DODAJ DO KOLEKCJI NIESTANDARDOWEJ…"
+
+msgid "DELETE COLLECTION"
+msgstr "USUŃ KOLEKCJĘ"
+
+msgid "SHOW IN THE APPS"
+msgstr ""
+
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "SCRAPE APP"
+msgstr ""
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "EDYTUJ PROFIL PADTOKEY"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "STWÓRZ PROFIL PADTOKEY"
+
+msgid "ADVANCED GAME OPTIONS"
+msgstr "ZAAWANSOWANE OPCJE GRY"
+
+msgid "PIN TO HOME"
+msgstr ""
+
+msgid "EDIT FOLDER METADATA"
+msgstr "EDYTOWANIE METADANYCH FOLDERU"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "EDYTUJ METADANE GRY"
+
+msgid "VIEW PAD TO KEYBOARD INFORMATION"
+msgstr "ZOBACZ KONFIGURACJĘ KLAWIATURY NA KONTROLERZE"
+
+msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
+msgstr "FUNKCJA JEST WYŁĄCZONA GDY SCRAPE JEST URUCHOMIONY"
+
+msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
+msgstr "CZY NA PEWNO CHCESZ USUNĄĆ TEN ELEMENT?"
 
 msgid "INPUT"
 msgstr "WEJŚCIE"
 
-msgid "INPUT MANUALLY"
-msgstr "WPROWADŹ RĘCZNIE"
+msgid "VIEW OPTIONS"
+msgstr "OPCJE WIDOKU"
 
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "NIE ZNALEZIONO SIECI WI-FI"
+msgid "NAVIGATION"
+msgstr "NAWIGACJA"
 
-msgid "CONNECTED"
-msgstr "POŁĄCZONO"
+msgid "OTHER FILTERS"
+msgstr "INNE FILTRY"
 
-msgid "ALREADY CONNECTED"
-msgstr "JUŻ POŁĄCZONO"
+msgid "SELECT RANDOM GAME"
+msgstr "WYBIERZ LOSOWO GRĘ"
 
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "WYSZUKIWANIE SIECI WI-FI"
+msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
+msgstr "PRZEJDŹ DO GRY NA LITERĘ"
 
-msgid "PARIS"
-msgstr "PARYŻ"
+msgid "SORT GAMES BY"
+msgstr "SORTUJ GRY"
 
-msgid "OSAKA"
-msgstr "OSAKA"
+msgid "DYNAMIC COLLECTION"
+msgstr "KOLEKCJA DYNAMICZNA"
 
-msgid "SEOUL"
-msgstr "SEUL"
+msgid "CUSTOM COLLECTION"
+msgstr "KOLEKCJA NIESTANDARDOWA"
 
-msgid "NETPLAY SETTINGS"
-msgstr "USTAWIENIA NETPLAY"
+msgid "COLLECTION"
+msgstr "KOLEKCJA"
 
-msgid "ENABLE NETPLAY"
-msgstr "WŁĄCZ NETPLAY"
+msgid "GAMELIST VIEW STYLE"
+msgstr "RODZAJ WIDOKU LISTY GIER"
 
-msgid "NICKNAME"
-msgstr "PSEUDONIM"
+msgid "automatic"
+msgstr "automatycznie"
 
-msgid "PORT"
-msgstr "PORT"
+msgid "VIEW CUSTOMIZATION"
+msgstr "DOSTOSOWYWANIE WIDOKU"
 
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "AUTOMATYCZNIE UTWÓRZ LOBBY"
+msgid "ADVANCED SYSTEM OPTIONS"
+msgstr "ZAAWANSOWANE OPCJE SYSTEMOWE"
 
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Automatycznie tworzy lobby Netplay podczas rozpoczynania gry."
+msgid "RESET FILTERS"
+msgstr "ZRESETUJ FILTRY"
 
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "POKAŻ TYLKO GRY Z SERWEREM POŚREDNICZĄCYM"
+msgid "FILTER GAMES BY TEXT"
+msgstr "FILTRUJ GRY TEKSTEM"
 
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Gry z serwerem pośredniczącym mają większą szansę na udane wejście."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "POKAŻ NIEDOSTĘPNE GRY"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Pokaż pokoje gier, których nie ma na tym komputerze."
-
-msgid "USE RELAY SERVER"
-msgstr "UŻYWAĆ SERWERA POŚREDNICZĄCEGO"
-
-msgid "NEW YORK"
-msgstr "NOWY JORK"
-
-msgid "MADRID"
-msgstr "MADRYT"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAN PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "WŁASNY SERWER POŚREDNICZĄCY"
-
-msgid "SCRAPER"
-msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "KONTA"
-
-msgid "SCRAPING DATABASE"
-msgstr "BAZA DANYCH SCRAPE'A"
-
-msgid "SOURCE"
-msgstr "ŹRÓDŁO"
-
-msgid "SCRAPE FROM"
-msgstr "SCRAPE'UJ Z"
-
-msgid "FILTERS"
-msgstr "FILTRY"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "GRY DO SCRAPE'OWANIA"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "GRY Z BRAKUJĄCYMI MEDIAMI"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "GRY BEZ MEDIÓW"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "IGNORUJ OSTATNIO SCRAPE'OWANE GRY"
-
-msgid "LAST DAY"
-msgstr "OSTATNI DZIEŃ"
-
-msgid "LAST WEEK"
-msgstr "OSTATNI TYDZIEŃ"
-
-msgid "LAST 15 DAYS"
-msgstr "OSTATNIE 15 DNI"
-
-msgid "LAST MONTH"
-msgstr "OSTATNI MIESIĄC"
-
-msgid "LAST 3 MONTHS"
-msgstr "OSTATNIE 3 MIESIĄCE"
-
-msgid "LAST YEAR"
-msgstr "OSTATNI ROK"
-
-msgid "SCRAPE NOW"
-msgstr "SCRAPE'UJ"
-
-msgid "IMAGE SOURCE"
-msgstr "ŹRÓDŁO OBRAZU"
-
-msgid "TITLE SCREENSHOT"
-msgstr "ZRZUT EKRANU TYTUŁU"
-
-msgid "MIX V1"
-msgstr "MIX V1"
-
-msgid "MIX V2"
-msgstr "MIX V2"
-
-msgid "BOX 2D"
-msgstr "PUDEŁKO 2D"
-
-msgid "BOX 3D"
-msgstr "PUDEŁKO 3D"
-
-msgid "FAN ART"
-msgstr "FAN ART"
-
-msgid "BOX SOURCE"
-msgstr "ŹRÓDŁO PUDEŁKA"
-
-msgid "LOGO SOURCE"
-msgstr "ŹRÓDŁO LOGA"
-
-msgid "HD WHEEL"
-msgstr "KIEROWNICA HD"
-
-msgid "WHEEL"
-msgstr "KOŁO"
-
-msgid "MARQUEE"
-msgstr "MARQUEE"
-
-msgid "PREFERED REGION"
-msgstr "PREFEROWANY REGION"
-
-msgid "OVERWRITE NAMES"
-msgstr "ZASTĄP NAZWY"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "ZASTĄP OPISY"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "ZASTĄP MEDIA"
-
-msgid "SCRAPE FOR"
-msgstr "SCRAPE'UJ DLA"
-
-msgid "SHORT NAME"
-msgstr "NAZWA KRÓTKA"
-
-msgid "COMMUNITY RATING"
-msgstr "OCENA SPOŁECZNOŚCI"
-
-msgid "VIDEO"
-msgstr "WIDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "RAMKA (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "TYŁ PUDEŁKA"
-
-msgid "MAP"
-msgstr "MAPA"
-
-msgid "MANUAL"
-msgstr "PODRĘCZNIK"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "USTAWIENIA PADTOKEY"
-
-msgid "MANUAL SCRAPE"
-msgstr "RĘCZNE SKRAPE'OWANIE"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "DOŁĄCZONE SKRAPERY"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENSCRAPER"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "ID KLIENTA"
-
-msgid "CLIENT SECRET"
-msgstr "SEKRET KLIENTA"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"OSTRZEŻENIE: NIEKTÓRE Z WYBRANYCH SYSTEMÓW NIE MAJĄ USTAWIONEJ PLATFORMY. "
-"RESULTATY MOGĄ BYĆ DLA INNYCH SYSTEMÓW!\n"
-"KONTYNUOWAĆ?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SCRAPE JEST W TRAKCIE DZIAŁANIA. CZY CHCESZ GO ZATRZYMAĆ?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "ŻADNA GRA NIE SPEŁNIA KRYTERIUM."
-
-msgid "INFORMATION"
-msgstr "INFORMACJA"
-
-msgid "VERSION"
-msgstr "WERSJA"
-
-msgid "USER DISK USAGE"
-msgstr "UŻYCIE DYSKU UŻYTKOWNIKA"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "UŻYCIE DYSKU SYSTEMOWEGO"
-
-msgid "DISK USAGE"
-msgstr "UŻYCIE DYSKU"
-
-msgid "VIDEO DRIVER"
-msgstr "STEROWNIK WIDEO"
-
-msgid "THE BEZEL PROJECT"
-msgstr "PROJEKT RAMEK"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "WYBIERZ RAMKI DO ZAINSTALOWANIA/USUNIĘCIA"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "RAMKI ZOSTAŁY POMYŚLNIE ODINSTALOWANE"
+msgid "MOVE"
+msgstr "PRZESUŃ"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr ""
@@ -2266,116 +2048,41 @@ msgstr ""
 msgid "check the system/logs directory"
 msgstr ""
 
-msgid "dim"
-msgstr "przyciemnij"
+msgid "PAD TO KEYBOARD CONFIGURATION"
+msgstr "KONFIGURACJA KLAWIATURY NA KONTROLERZE"
 
-msgid "black"
-msgstr "czarny"
+msgid "SELECT ACTIONS TO CHANGE"
+msgstr "WYBIERZ AKCJE DO ZMIANY"
 
-msgid "random video"
-msgstr "losowe wideo"
+msgid "SAVE"
+msgstr "ZAPISZ"
 
-msgid "slideshow"
-msgstr "pokaz slajdów"
+msgid "DELETE"
+msgstr "USUŃ"
 
-msgid "suspend"
-msgstr "wstrzymaj"
+msgid "COMBINATIONS"
+msgstr "KOMBINACJE"
 
-msgid "always"
-msgstr "zawsze"
+msgid "MOUSE CURSOR"
+msgstr "KURSOR MYSZY"
 
-msgid "start & end"
-msgstr "początek i koniec"
+msgid "EMULATE MOUSE CURSOR"
+msgstr "EMULACJA KURSORA MYSZY"
 
-msgid "never"
-msgstr "nigdy"
+msgid "LEFT ANALOG STICK"
+msgstr "LEWY DRĄŻEK ANALOGOWY"
 
-msgid "systems"
-msgstr "systemy"
+msgid "RIGHT ANALOG STICK"
+msgstr "PRAWY DRĄŻEK ANALOGOWY"
 
-msgid "random"
-msgstr "losowo"
+msgid "EDIT DESCRIPTION"
+msgstr "EDYTUJ OPIS"
 
-msgid "SCREENSAVER SETTINGS"
-msgstr "USTAWIENIA WYGASZACZA"
+msgid "DELETE MAPPING"
+msgstr "USUŃ MAPOWANIE"
 
-msgid "START SCREENSAVER AFTER"
-msgstr "WYGASZACZ PO"
-
-msgid "SCREENSAVER TYPE"
-msgstr "ZACHOWANIE WYGASZACZA"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "ZATRZYMAJ MUZYKĘ NA WYGASZACZU"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "USTAWIENIA WYGASZACZA LOSOWEGO"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "CZAS TRWANIA WIDEO (SEK)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "UŻYJ OMX DLA WYGASZACZA"
-
-msgid "SHOW GAME INFO"
-msgstr "POKAŻ INFORMACJE O GRZE"
-
-msgid "SHOW DATE TIME"
-msgstr "POKAŻ CZAS I DATĘ"
-
-msgid "DATE FORMAT"
-msgstr "FORMAT DATY"
-
-msgid "TIME FORMAT"
-msgstr "FORMAT CZASU"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "UŻYJ MARQUEE JAKO INFORMACJI O GRZE"
-
-msgid "DECORATION SET USED"
-msgstr "UŻYWANY ZESTAW DEKORACJI"
-
-msgid "STRETCH VIDEOS"
-msgstr "ROZCIĄGNIJ WIDEO"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "WYCISZ DŹWIĘK WIDEO"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "STEROWANIE WYGASZACZA"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "UŻYJ FILMÓW NIESTANDARDOWYCH"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "KATALOG FILMÓW NIESTANDARDOWYCH"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "UŻYWAJ FILMÓW W PODFOLDERACH KATALOGU NIESTANDARDOWEGO"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "ROZSZERZENIA PLIKÓW FILMÓW NIESTANDARDOWYCH"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "USTAWIENIA WYGASZACZA Z POKAZEM SLAJDÓW"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "PODMIEŃ OBRAZ PO (SEKUNDACH)"
-
-msgid "STRETCH IMAGES"
-msgstr "ROZCIĄGNIJ OBRAZY"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "UŻYJ NIESTANDARDOWYCH OBRAZÓW"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "KATALOG OBRAZÓW NIESTANDARDOWYCH"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "UŻYWAJ OBRAZÓW W PODFOLDERACH KATALOGU NIESTANDARDOWEGO"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "ROZSZERZENIA PLIKÓW OBRAZÓW NIESTANDARDOWYCH"
+msgid "SAVE CHANGES?"
+msgstr "ZAPISAĆ ZMIANY?"
 
 msgid "fade"
 msgstr "zanikanie"
@@ -2517,8 +2224,14 @@ msgstr "maksymalnie 640x480"
 msgid "MAIN MENU"
 msgstr "MENU GŁÓWNE"
 
-msgid "KODI MEDIA CENTER"
-msgstr "CENTRUM MULTIMEDIÓW KODI"
+msgid "OPEN GAME"
+msgstr ""
+
+msgid "HOME"
+msgstr ""
+
+msgid "GAMES LIBRARY"
+msgstr ""
 
 msgid "GAME SETTINGS"
 msgstr "USTAWIENIA GIER"
@@ -2529,14 +2242,14 @@ msgstr "USTAWIENIA INTERFEJSU UŻYTKOWNIKA"
 msgid "SOUND SETTINGS"
 msgstr "USTAWIENIA DŹWIĘKU"
 
-msgid "NETWORK SETTINGS"
-msgstr "USTAWIENIA SIECI"
-
 msgid "CONFIGURE INPUT"
 msgstr "SKONFIGURUJ WEJŚCIA"
 
 msgid "EMULATOR SETTINGS"
 msgstr "USTAWIENIA EMULATORA"
+
+msgid "ROMM"
+msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "AKTUALIZACJE I DO ŚCIĄGNIĘCIA"
@@ -2556,11 +2269,491 @@ msgstr "CZY NA PEWNO CHCESZ SKONFIGUROWAĆ WEJŚCIA?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "WPROWADŹ KOD, ABY ODBLOKOWAĆ"
 
+msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SCRAPE JEST W TRAKCIE DZIAŁANIA. CZY CHCESZ GO ZATRZYMAĆ?"
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "HASZOWANIE GIER W TOKU. CZY CHCESZ JE ZATRZYMAĆ?"
+
+msgid "REALLY UPDATE GAMELISTS?"
+msgstr "ZAKTUALIZOWAĆ LISTY GIER?"
+
+msgid "QUICK ACCESS"
+msgstr "SZYBKI DOSTĘP"
+
+msgid "SKIP TO THE NEXT SONG"
+msgstr "PRZEJDŹ DO NASTĘPNEGO UTWORU"
+
+msgid "NOW PLAYING"
+msgstr "ODTWARZANE OBECNIE"
+
+msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
+msgstr "USUŃ OBECNY UTWÓR Z LISTY ULUBIONYCH"
+
+msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
+msgstr "ZAPISZ OBECNY UTWÓR NA LIŚCIE ULUBIONYCH"
+
+msgid "LAUNCH SCREENSAVER"
+msgstr "URUCHOM WYGASZACZ"
+
+msgid "VIEW USER MANUAL"
+msgstr "ZOBACZ PODRĘCZNIK"
+
+msgid "DISABLE PLANE MODE"
+msgstr "WYŁĄCZ TRYB SAMOLOTOWY"
+
+msgid "ENABLE PLANE MODE"
+msgstr "WŁĄCZ TRYB SAMOLOTOWY"
+
+msgid "REALLY QUIT?"
+msgstr "RZECZYWIŚCIE WYJŚĆ?"
+
+msgid "RESTART SYSTEM"
+msgstr "PONOWNE URUCHAMIANIE SYSTEMU"
+
+msgid "REALLY RESTART?"
+msgstr "URUCHOMIĆ PONOWNIE SYSTEM?"
+
+msgid "SUSPEND SYSTEM"
+msgstr "WSTRZYMAJ SYSTEM"
+
+msgid "REALLY SUSPEND ?"
+msgstr "RZECZYWIŚCIE WSTRZYMAĆ?"
+
+msgid "SHUTDOWN SYSTEM"
+msgstr "WYŁĄCZENIE SYSTEMU"
+
+msgid "REALLY SHUTDOWN?"
+msgstr "WYŁĄCZYĆ SYSTEM?"
+
+msgid "FAST SHUTDOWN SYSTEM"
+msgstr "SZYBKIE ZAMKNIĘCIE SYSTEMU"
+
+msgid "Shutdown without saving metadata."
+msgstr "Wyłączenie bez zapisywania metadanych."
+
+msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
+msgstr "WYŁĄCZYĆ SYSTEM BEZ ZAPISU METADANYCH?"
+
+msgid "QUIT EMULATIONSTATION"
+msgstr "WYJDŹ Z EMULATIONSTATION"
+
+msgid "LATENCY REDUCTION"
+msgstr "REDUKCJA OPÓŹNIEŃ"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "KLATKI Z WYPRZEDZENIEM"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Duże liczby mogą powodować widoczne drgania."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "UŻYJ DRUGIEJ INSTANCJI DLA KLATEK Z WYPRZEDZENIEM"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Może zapobiegać przeskakiwaniu dźwięku przy naciśnięciu przycisku."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMATYCZNE OPÓŹNIENIE KLATKI"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTOMATYCZNE OPÓŹNIENIE KLATKI"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automatycznie zmniejsza tymczasowe opóźnienie klatek, aby zapobiec spadkowi "
+"liczby klatek. Może wprowadzać przycinanie się dźwięku/wideo."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "ZMIENNA CZĘSTOTLIWOŚĆ ODŚWIEŻANIA (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "ZMIENNA CZĘSTOTLIWOŚĆ ODŚWIEŻANIA"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr "Nie odbiegaj od żądanego czasu. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "DECORATION SET"
+msgstr "ZESTAW DEKORACJI"
+
+msgid "Current setting"
+msgstr "Aktualne ustawienie"
+
+msgid "TOOLS"
+msgstr "NARZĘDZIA"
+
+msgid "RETROACHIEVEMENTS"
+msgstr "RETROOSIĄGNIĘCIA"
+
+msgid "BIOS SETTINGS"
+msgstr "USTAWIENIA BIOSU"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "SPRAWDŹ BIOS PRZED URUCHOMIENIEM GRY"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTOMATYCZNE ZAPISYWANIE/WCZYTYWANIE"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Wczytaj najnowszy stan zapisu przy uruchamianiu gry i zapisz stan przy "
+"wychodzeniu z gry."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "PRZYROSTOWY ZAPIS STANU"
+
+msgid "INCREMENT PER SAVE"
+msgstr "PRZYROST NA ZAPIS"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Nigdy nie nadpisuj starych stanów, zawsze twórz nowe."
+
+msgid "INCREMENT SLOT"
+msgstr "NASTĘPNY SLOT"
+
+msgid "Increment slot on a new game."
+msgstr "Inkrementuj slot przy nowej grze."
+
+msgid "DO NOT INCREMENT"
+msgstr "NIE INKREMENTUJ"
+
+msgid "Use current slot on a new game."
+msgstr "Użyj obecnego slotu w nowej grze."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "POKAŻ MENEDŻER ZAPISU STANÓW"
+
+msgid "ALWAYS"
+msgstr "ZAWSZE"
+
+msgid "IF NOT EMPTY"
+msgstr "JEŚLI NIE PUSTY"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Wyświetl menedżera zapisu stanów przed uruchomieniem gry."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "DOMYŚLNE USTAWIENIA GLOBALNE"
+
+msgid "GAME ASPECT RATIO"
+msgstr "PROPORCJE GRY"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Wymuś renderowanie gry o tym współczynniku proporcji."
+
+msgid "VIDEO MODE"
+msgstr "TRYB WIDEO"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Ustawia rozdzielczość ekranu. Nie wpływa na rozdzielczość renderowania."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "WYGŁADZANIE GIER (FILTROWANIE DWULINIOWE)"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Przechowuj poprzednie stany, aby przewinąć do nich w czasie rzeczywistym, "
+"jeśli rdzeń to obsługuje."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "SKALOWANIE CAŁKOWITE (PIKSELOWE)"
+
+msgid "SHADER SET"
+msgstr "ZESTAW SHADERÓW"
+
+msgid "VIDEO FILTER"
+msgstr "FILTR WIDEO"
+
+msgid "DECORATIONS"
+msgstr "DEKORACJE"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "ROZCIĄGNIJ RAMKI (4K + ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "POKAŻ TATUAŻ NA RAMCE"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "KONTROLERY SYSTEMU"
+
+msgid "CUSTOM IMAGE"
+msgstr "OBRAZ NIESTANDARDOWY"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Pokaż obraz nałożony na ramkę."
+
+msgid "TATTOO CORNER"
+msgstr "KĄCIK TATUAŻU"
+
+msgid "NORTH WEST"
+msgstr "LEWY GÓRNY"
+
+msgid "NORTH EAST"
+msgstr "PRAWY GÓRNY"
+
+msgid "SOUTH EAST"
+msgstr "PRAWY DOLNY"
+
+msgid "SOUTH WEST"
+msgstr "LEWY DOLNY"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "ŚCIEŻKA NIESTANDARDOWEGO OBRAZU .PNG"
+
+msgid "RESIZE TATTOO"
+msgstr "ZMIEŃ ROZMIAR TATUAŻU"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Zmniejsz / powiększ tatuaż, aby zmieścić się w ramce."
+
+msgid "AI GAME TRANSLATION"
+msgstr "TŁUMACZENIE GRY Z SI"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "WŁĄCZ USŁUGĘ TŁUMACZENIA SI"
+
+msgid "TARGET LANGUAGE"
+msgstr "JĘZYK DOCELOWY"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "URL USŁUGI TŁUMACZENIA SI"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUZA NA EKRANIE Z TŁUMACZENIEM"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AUTOKONFIGURUJ KONTROLERY"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "ZAAWANSOWANA KONFIGURACJA DLA SYSTEMU"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "Core"
+msgstr "Rdzeń"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AUTOMATYCZNY ZAPIS/ODCZYT"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "POKAŻ NAKŁADKI KONTROLERA"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "NIESTANDARDOWY OBRAZ .PNG"
+
+msgid "OVERLAY CORNER"
+msgstr "NAROŻNIK NAKŁADKI"
+
+msgid "COLORIZATION"
+msgstr "KOLOROWANIE"
+
+msgid "FULL BOOT"
+msgstr "PEŁNY ROZRUCH"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULOWANE WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ZMIEŃ UKŁAD EKRANU"
+
+msgid "LARGE SCREEN"
+msgstr "DUŻY EKRAN"
+
+msgid "SIDE BY SIDE"
+msgstr "OBOK SIEBIE"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "WEWNĘTRZNA ROZDZIELCZOŚĆ"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "ROZPOCZNIJ TĘ GRĘ PODCZAS URUCHAMIANIA"
+
+msgid "Runner"
+msgstr ""
+
+msgid "UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "DOWNLOADS"
+msgstr "DO ŚCIĄGNIĘCIA"
+
+msgid "THEMES"
+msgstr "MOTYWY"
+
+msgid "SOFTWARE UPDATES"
+msgstr "AKTUALIZACJE OPROGRAMOWANIA"
+
+msgid "CHECK FOR UPDATES"
+msgstr "SPRAWDŹ AKTUALIZACJE"
+
+msgid "UPDATE TYPE"
+msgstr "TYP AKTUALIZACJI"
+
+msgid "ARCHITECTURE UPDATE"
+msgstr "AKTUALIZACJA ARCHITEKTURY"
+
+msgid "APPLY UPDATE"
+msgstr "ZASTOSUJ AKTUALIZACJĘ"
+
+msgid "START UPDATE"
+msgstr "ROZPOCZNIJ AKTUALIZACJĘ"
+
+msgid "UPDATER IS ALREADY RUNNING"
+msgstr "AKTUALIZACJA ZOSTAŁA JUŻ URUCHOMIONA"
+
+msgid "START LOCAL MEDIA UPDATE"
+msgstr "ROZPOCZNIJ AKTUALIZACJĘ Z MEDIÓW LOKALNYCH"
+
+msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgstr "NAPRAWDĘ AKTUALIZOWAĆ Z MEDIÓW LOKALNYCH?"
+
+msgid "SOFTWARE UPDATES VIA TORRENT"
+msgstr "AKTUALIZACJE OPROGRAMOWANIA PRZEZ TORRENT"
+
+msgid "SHARE UPDATES VIA TORRENT"
+msgstr "UDOSTĘPNIAJ AKTUALIZACJE PRZEZ TORRENT"
+
+msgid "Torrent update service started"
+msgstr "Uruchomiono usługę aktualizacji torrentów"
+
+msgid "Torrent update service stopped"
+msgstr "Usługa aktualizacji torrentów zatrzymana"
+
+msgid "START UPDATE FROM TORRENT FILE"
+msgstr "ROZPOCZNIJ AKTUALIZACJĘ Z PLIKU TORRENT"
+
+msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgstr "NAPRAWDĘ AKTUALIZOWAĆ Z PLIKU TORRENT?"
+
+msgid "DOWNLOAD STATUS"
+msgstr "STAN POBIERANIA"
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr "NIE MOŻNA POŁĄCZYĆ SIĘ Z '%s'"
+
+msgid "ADD A WI-FI NETWORK"
+msgstr "DODAJ SIEĆ WI-FI"
+
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
+
+msgid "USE"
+msgstr "UŻYJ"
+
+msgid "INTERNET STATUS"
+msgstr "STATUS INTERNETU"
+
+msgid "SHOW NETWORK INDICATOR"
+msgstr "POKAŻ INDYKATOR SIECI"
+
+msgid "HOSTNAME"
+msgstr "NAZWA HOSTA"
+
+msgid "WI-FI COUNTRY"
+msgstr "KRAJ WI-FI"
+
+msgid "N/A"
+msgstr "Nd"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI WŁĄCZONE"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "BŁĄD KONFIGURACJI WI-FI"
+
+msgid "VOLUME"
+msgstr "GŁOŚNOŚĆ"
+
+msgid "SYSTEM VOLUME"
+msgstr "GŁOŚNOŚĆ SYSTEMOWA"
+
+msgid "MUSIC VOLUME"
+msgstr "GŁOŚNOŚĆ MUZYKI"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "POKAŻ NAKŁADKĘ PODCZAS ZMIANY GŁOŚNOŚCI"
+
+msgid "MUSIC"
+msgstr "MUZYKA"
+
+msgid "FRONTEND MUSIC"
+msgstr "MUZYKA INTERFEJSU"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "WYŚWIETL TYTUŁY UTWORÓW"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "ILE SEKUND NA TYTUŁY PIOSENEK"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "ODTWARZAJ MUZYKĘ Z FOLDERU DLA SYSTEMU"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "ODTWÓRZ MUZYKĘ MOTYWU"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "ŚCISZ MUZYKĘ PODCZAS ODTWARZANIA WIDEO"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "ODTWARZAJ TYLKO UTWORY Z TWOJEJ LISTY ULUBIONYCH"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "WYBÓR ULUBIONYCH UTWORÓW"
+
+msgid "SOUNDS"
+msgstr "DŹWIĘKI"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "WŁĄCZ DŹWIĘKI NAWIGACJI"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "WŁĄCZ DŹWIĘK WIDEO"
+
+msgid "ACCOUNT"
+msgstr "KONTO"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
+
 msgid "SERVICES"
 msgstr "USŁUGI"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "SERVER"
+msgstr "SERWER"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "SERWER DMD (dla prawdziwego dmd)"
@@ -2601,9 +2794,6 @@ msgstr "MOTYW"
 msgid "VIDEO OUTPUT"
 msgstr "WYJŚCIE WIDEO"
 
-msgid "VIDEO MODE"
-msgstr "TRYB WIDEO"
-
 msgid "Sets the display's resolution."
 msgstr "Ustawia rozdzielczość wyświetlacza."
 
@@ -2627,9 +2817,6 @@ msgstr "OBRÓT EKRANU"
 
 msgid "DMD SCREEN"
 msgstr "EKRAN DMD"
-
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "OPCJE DEWELOPERA INTERFEJSU"
 
 msgid "VIDEO OPTIONS"
 msgstr "OPCJE WIDEO"
@@ -2655,11 +2842,16 @@ msgstr "LIMIT KL/S"
 msgid "OVERSCAN"
 msgstr "PRZESKALOWANIE"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "UŻYWAJ ODTWARZACZA OMX (WSPOMAGANY SPRZĘTOWO)"
-
-msgid "TOOLS"
-msgstr "NARZĘDZIA"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "ZATRZYMAJ ROZPOCZENANIE TEJ GRY PODCZAS URUCHAMIANIA"
@@ -2676,6 +2868,11 @@ msgstr "POZIOM LOGOWANIA"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "STWÓRZ PLIK POMOCY TECHNICZNEJ"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -2794,6 +2991,9 @@ msgstr "KLAWIATURA EKRANOWA"
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "UKRYJ EMULATIONSTATION PODCZAS URUCHAMIANIA GRY"
 
+msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
+msgstr ""
+
 msgid "COMPLETE QUIT MENU"
 msgstr "ZAKOŃCZ WYJŚCIE Z MENU"
 
@@ -2816,6 +3016,14 @@ msgstr ""
 "Zmienia na krótkie naciśnięcie górnego przycisku (zapis stanu) i długie "
 "naciśnięcie dolnego przycisku (opcje gry)"
 
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "STERUJ EMULATIONSTATION TYLKO Z PIERWSZEGO JOYSTICKA"
 
@@ -2837,9 +3045,6 @@ msgstr "Może to mieć negatywny wpływ na bezpieczeństwo."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "WŁĄCZ STEROWNIKI UKRYTYCH JOYSTICKÓW"
-
-msgid "SHOW NETWORK INDICATOR"
-msgstr "POKAŻ INDYKATOR SIECI"
 
 msgid "OPTIMIZATIONS"
 msgstr "OPTYMALIZACJE"
@@ -2866,6 +3071,9 @@ msgstr ""
 msgid "DIRECTORY DEPTH TO INDEX"
 msgstr "GŁĘBOKOŚĆ INDEKSOWANIA KATALOGÓW"
 
+msgid "UNLIMITED"
+msgstr "NIEOGRANICZONE"
+
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2888,66 +3096,12 @@ msgstr "OPTYMALIZUJ WIDEO DLA VRAM"
 msgid "USE FILESYSTEM CACHE"
 msgstr "UŻYJ PAMIĘCI PODRĘCZNEJ SYSTEMU PLIKÓW"
 
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "OPCJE DEWELOPERA INTERFEJSU"
+
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr ""
 "DO ZASTOSOWANIA NOWEJ KONFIGURACJI WYMAGANE JEST PONOWNE URUCHOMIENIE SYSTEMU"
-
-msgid "DOWNLOADS"
-msgstr "DO ŚCIĄGNIĘCIA"
-
-msgid "THEMES"
-msgstr "MOTYWY"
-
-msgid "SOFTWARE UPDATES"
-msgstr "AKTUALIZACJE OPROGRAMOWANIA"
-
-msgid "CHECK FOR UPDATES"
-msgstr "SPRAWDŹ AKTUALIZACJE"
-
-msgid "UPDATE TYPE"
-msgstr "TYP AKTUALIZACJI"
-
-msgid "ARCHITECTURE UPDATE"
-msgstr "AKTUALIZACJA ARCHITEKTURY"
-
-msgid "APPLY UPDATE"
-msgstr "ZASTOSUJ AKTUALIZACJĘ"
-
-msgid "START UPDATE"
-msgstr "ROZPOCZNIJ AKTUALIZACJĘ"
-
-msgid "UPDATER IS ALREADY RUNNING"
-msgstr "AKTUALIZACJA ZOSTAŁA JUŻ URUCHOMIONA"
-
-msgid "START LOCAL MEDIA UPDATE"
-msgstr "ROZPOCZNIJ AKTUALIZACJĘ Z MEDIÓW LOKALNYCH"
-
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "NAPRAWDĘ AKTUALIZOWAĆ Z MEDIÓW LOKALNYCH?"
-
-msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr "AKTUALIZACJE OPROGRAMOWANIA PRZEZ TORRENT"
-
-msgid "SHARE UPDATES VIA TORRENT"
-msgstr "UDOSTĘPNIAJ AKTUALIZACJE PRZEZ TORRENT"
-
-msgid "Torrent update service started"
-msgstr "Uruchomiono usługę aktualizacji torrentów"
-
-msgid "Torrent update service stopped"
-msgstr "Usługa aktualizacji torrentów zatrzymana"
-
-msgid "START UPDATE FROM TORRENT FILE"
-msgstr "ROZPOCZNIJ AKTUALIZACJĘ Z PLIKU TORRENT"
-
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr "NAPRAWDĘ AKTUALIZOWAĆ Z PLIKU TORRENT?"
-
-msgid "DOWNLOAD STATUS"
-msgstr "STAN POBIERANIA"
-
-msgid "LANGUAGE"
-msgstr "JĘZYK"
 
 msgid "LANGUAGE (REGION)"
 msgstr "JĘZYK (REGION)"
@@ -3011,14 +3165,11 @@ msgstr ""
 msgid "Do you want to proceed?"
 msgstr "Czy chcesz kontynuować?"
 
-msgid "KODI SETTINGS"
-msgstr "USTAWIENIA KODI"
+msgid "CONFIGURE FROM YOUR PHONE"
+msgstr ""
 
-msgid "ENABLE KODI"
-msgstr "WŁĄCZ KODI"
-
-msgid "LAUNCH KODI AT BOOT"
-msgstr "KODI PRZY STARCIE"
+msgid "KODI INTEGRATION"
+msgstr ""
 
 msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
@@ -3042,6 +3193,12 @@ msgstr ""
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
+msgid "Sets the main screen. The other screens are turned off."
+msgstr ""
+
+msgid "Sets the display's resolution. The session restarts to apply it."
+msgstr ""
+
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Ustawia rozdzielczość ekranu dla EmulationStation."
 
@@ -3061,9 +3218,6 @@ msgstr "HDR"
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 "Umożliwia wyświetlanie treści HDR, takich jak transmisje Moonlight HDR."
-
-msgid "VARIABLE REFRESH RATE"
-msgstr "ZMIENNA CZĘSTOTLIWOŚĆ ODŚWIEŻANIA"
 
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
@@ -3085,9 +3239,6 @@ msgstr "EKRAN STARTOWY BATOCERA'Y"
 
 msgid "SPLASH SETTING"
 msgstr "USTAWIENIA EKRANU STARTOWEGO"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "SPRAWDŹ BIOS PRZED URUCHOMIENIEM GRY"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "KLUCZE MULTIMEDIÓW"
@@ -3131,6 +3282,9 @@ msgstr "wł."
 msgid "OVERCLOCK"
 msgstr "PRZETAKTOWANIE"
 
+msgid "STORAGE"
+msgstr "PRZECHOWYWANIE DANYCH"
+
 msgid "STORAGE DEVICE"
 msgstr "NOŚNIK DANYCH"
 
@@ -3166,205 +3320,41 @@ msgstr ""
 "kosztem zmniejszenia ochrony przed pewnymi lukami w zabezpieczeniach "
 "procesora."
 
-msgid "LATENCY REDUCTION"
-msgstr "REDUKCJA OPÓŹNIEŃ"
+msgid "FORMAT DEVICE"
+msgstr "SFORMATUJ URZĄDZENIE"
 
-msgid "RUN-AHEAD FRAMES"
-msgstr "KLATKI Z WYPRZEDZENIEM"
+msgid "DEVICE TO FORMAT"
+msgstr "URZĄDZENIE DO SFORMATOWANIA"
 
-msgid "High numbers can result in visible jitter."
-msgstr "Duże liczby mogą powodować widoczne drgania."
+msgid "FILE SYSTEM"
+msgstr "SYSTEM PLIKÓW"
 
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "UŻYJ DRUGIEJ INSTANCJI DLA KLATEK Z WYPRZEDZENIEM"
+msgid "FORMAT NOW"
+msgstr "FORMATUJ TERAZ"
 
-msgid "Can prevent audio skips on button presses."
-msgstr "Może zapobiegać przeskakiwaniu dźwięku przy naciśnięciu przycisku."
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "WYBRANE OPCJE SĄ NIEPRAWIDŁOWE"
 
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMATYCZNE OPÓŹNIENIE KLATKI"
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "CZY NA PEWNO CHCESZ SFORMATOWAĆ TEN DYSK?"
 
-msgid "AUTO FRAME DELAY"
-msgstr "AUTOMATYCZNE OPÓŹNIENIE KLATKI"
+msgid "SAFELY EJECT A DISK"
+msgstr "BEZPIECZNIE WYSUŃ DYSK"
 
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Automatycznie zmniejsza tymczasowe opóźnienie klatek, aby zapobiec spadkowi "
-"liczby klatek. Może wprowadzać przycinanie się dźwięku/wideo."
+msgid "MERGED DRIVE"
+msgstr "SCALONY NAPĘD"
 
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "ZMIENNA CZĘSTOTLIWOŚĆ ODŚWIEŻANIA (G-SYNC, FREESYNC)"
+msgid "NO MERGED DRIVES FOUND"
+msgstr "NIE ZNALEZIONO SCALONYCH NAPĘDÓW"
 
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "Nie odbiegaj od żądanego czasu. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgid "EJECT"
+msgstr "WYSUŃ"
 
-msgid "DECORATION SET"
-msgstr "ZESTAW DEKORACJI"
+msgid "NO DRIVE SELECTED"
+msgstr "BRAK WYBRANEGO NAPĘDU"
 
-msgid "Current setting"
-msgstr "Aktualne ustawienie"
-
-msgid "BIOS SETTINGS"
-msgstr "USTAWIENIA BIOSU"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTOMATYCZNE ZAPISYWANIE/WCZYTYWANIE"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Wczytaj najnowszy stan zapisu przy uruchamianiu gry i zapisz stan przy "
-"wychodzeniu z gry."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "PRZYROSTOWY ZAPIS STANU"
-
-msgid "INCREMENT PER SAVE"
-msgstr "PRZYROST NA ZAPIS"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Nigdy nie nadpisuj starych stanów, zawsze twórz nowe."
-
-msgid "INCREMENT SLOT"
-msgstr "NASTĘPNY SLOT"
-
-msgid "Increment slot on a new game."
-msgstr "Inkrementuj slot przy nowej grze."
-
-msgid "DO NOT INCREMENT"
-msgstr "NIE INKREMENTUJ"
-
-msgid "Use current slot on a new game."
-msgstr "Użyj obecnego slotu w nowej grze."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "POKAŻ MENEDŻER ZAPISU STANÓW"
-
-msgid "ALWAYS"
-msgstr "ZAWSZE"
-
-msgid "IF NOT EMPTY"
-msgstr "JEŚLI NIE PUSTY"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Wyświetl menedżera zapisu stanów przed uruchomieniem gry."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "DOMYŚLNE USTAWIENIA GLOBALNE"
-
-msgid "GAME ASPECT RATIO"
-msgstr "PROPORCJE GRY"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Wymuś renderowanie gry o tym współczynniku proporcji."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Ustawia rozdzielczość ekranu. Nie wpływa na rozdzielczość renderowania."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "WYGŁADZANIE GIER (FILTROWANIE DWULINIOWE)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Przechowuj poprzednie stany, aby przewinąć do nich w czasie rzeczywistym, "
-"jeśli rdzeń to obsługuje."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "SKALOWANIE CAŁKOWITE (PIKSELOWE)"
-
-msgid "SHADER SET"
-msgstr "ZESTAW SHADERÓW"
-
-msgid "VIDEO FILTER"
-msgstr "FILTR WIDEO"
-
-msgid "DECORATIONS"
-msgstr "DEKORACJE"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "ROZCIĄGNIJ RAMKI (4K + ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "POKAŻ TATUAŻ NA RAMCE"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "KONTROLERY SYSTEMU"
-
-msgid "CUSTOM IMAGE"
-msgstr "OBRAZ NIESTANDARDOWY"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Pokaż obraz nałożony na ramkę."
-
-msgid "TATTOO CORNER"
-msgstr "KĄCIK TATUAŻU"
-
-msgid "NORTH WEST"
-msgstr "LEWY GÓRNY"
-
-msgid "NORTH EAST"
-msgstr "PRAWY GÓRNY"
-
-msgid "SOUTH EAST"
-msgstr "PRAWY DOLNY"
-
-msgid "SOUTH WEST"
-msgstr "LEWY DOLNY"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "ŚCIEŻKA NIESTANDARDOWEGO OBRAZU .PNG"
-
-msgid "RESIZE TATTOO"
-msgstr "ZMIEŃ ROZMIAR TATUAŻU"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Zmniejsz / powiększ tatuaż, aby zmieścić się w ramce."
-
-msgid "AI GAME TRANSLATION"
-msgstr "TŁUMACZENIE GRY Z SI"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "WŁĄCZ USŁUGĘ TŁUMACZENIA SI"
-
-msgid "TARGET LANGUAGE"
-msgstr "JĘZYK DOCELOWY"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "URL USŁUGI TŁUMACZENIA SI"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUZA NA EKRANIE Z TŁUMACZENIEM"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AUTOKONFIGURUJ KONTROLERY"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "ZAAWANSOWANA KONFIGURACJA DLA SYSTEMU"
-
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SCRAPE JEST W TRAKCIE DZIAŁANIA. CZY CHCESZ GO ZATRZYMAĆ?"
-
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "HASZOWANIE GIER W TOKU. CZY CHCESZ JE ZATRZYMAĆ?"
-
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "ZAKTUALIZOWAĆ LISTY GIER?"
-
-msgid "Emulator"
-msgstr "Emulator"
-
-msgid "Core"
-msgstr "Rdzeń"
-
-msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr "MUSISZ ZASTOSOWAĆ MOTYW PRZED EDYCJĄ JEGO KONFIGURACJI"
-
-msgid "THEME CONFIGURATION"
-msgstr "KONFIGURACJA MOTYWU"
+msgid "Ejecting..."
+msgstr "Wysuwanie…"
 
 msgid "GAMELIST STYLE"
 msgstr "STYL LISTY GIER"
@@ -3447,11 +3437,26 @@ msgstr "POKAŻ NAZWY PLIKÓW"
 msgid "FILE EXTENSIONS"
 msgstr "ROZSZERZENIA PLIKÓW"
 
+msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
+msgstr "MUSISZ ZASTOSOWAĆ MOTYW PRZED EDYCJĄ JEGO KONFIGURACJI"
+
+msgid "THEME CONFIGURATION"
+msgstr "KONFIGURACJA MOTYWU"
+
 msgid "RESET CUSTOMIZATIONS"
 msgstr "RESETUJ ZMIANY"
 
 msgid "APPEARANCE"
 msgstr "WYGLĄD"
+
+msgid "NOTIFICATIONS POSITION"
+msgstr ""
+
+msgid "TOP RIGHT"
+msgstr ""
+
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "THEME SET"
 msgstr "WYBRANY MOTYW"
@@ -3470,6 +3475,15 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "PRZEJŚCIE ROZRUCHU GRY"
+
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIA GRY PODCZAS SZYBKIEGO PRZEWIJANIA"
@@ -3498,236 +3512,6 @@ msgstr "IGNORUJ WIODĄCE PRZEDIMKI PODCZAS SORTOWANIA"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Zignoruj „The” i „A”, jeśli na początku."
 
-msgid "VOLUME"
-msgstr "GŁOŚNOŚĆ"
-
-msgid "SYSTEM VOLUME"
-msgstr "GŁOŚNOŚĆ SYSTEMOWA"
-
-msgid "MUSIC VOLUME"
-msgstr "GŁOŚNOŚĆ MUZYKI"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "POKAŻ NAKŁADKĘ PODCZAS ZMIANY GŁOŚNOŚCI"
-
-msgid "MUSIC"
-msgstr "MUZYKA"
-
-msgid "FRONTEND MUSIC"
-msgstr "MUZYKA INTERFEJSU"
-
-msgid "DISPLAY SONG TITLES"
-msgstr "WYŚWIETL TYTUŁY UTWORÓW"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "ILE SEKUND NA TYTUŁY PIOSENEK"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "ODTWARZAJ MUZYKĘ Z FOLDERU DLA SYSTEMU"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "ODTWÓRZ MUZYKĘ MOTYWU"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "ŚCISZ MUZYKĘ PODCZAS ODTWARZANIA WIDEO"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "ODTWARZAJ TYLKO UTWORY Z TWOJEJ LISTY ULUBIONYCH"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "WYBÓR ULUBIONYCH UTWORÓW"
-
-msgid "SOUNDS"
-msgstr "DŹWIĘKI"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "WŁĄCZ DŹWIĘKI NAWIGACJI"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "WŁĄCZ DŹWIĘK WIDEO"
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr "NIE MOŻNA POŁĄCZYĆ SIĘ Z '%s'"
-
-msgid "WI-FI NETWORKS"
-msgstr "SIECI WI-FI"
-
-msgid "ADD A WI-FI NETWORK"
-msgstr "DODAJ SIEĆ WI-FI"
-
-msgid "WI-FI SSID"
-msgstr "WI-FI SSID"
-
-msgid "WI-FI KEY"
-msgstr "HASŁO WI-FI"
-
-msgid "USE"
-msgstr "UŻYJ"
-
-msgid "FORGET"
-msgstr "ZAPOMNIJ"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "CZY NA PEWNO ZAPOMNIEĆ '%s'?"
-
-msgid "IP ADDRESS"
-msgstr "ADRES IP"
-
-msgid "INTERNET STATUS"
-msgstr "STATUS INTERNETU"
-
-msgid "HOSTNAME"
-msgstr "NAZWA HOSTA"
-
-msgid "ENABLE WI-FI"
-msgstr "WŁĄCZ WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr "KRAJ WI-FI"
-
-msgid "N/A"
-msgstr "Nd"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI WŁĄCZONE"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "BŁĄD KONFIGURACJI WI-FI"
-
-msgid "QUICK ACCESS"
-msgstr "SZYBKI DOSTĘP"
-
-msgid "SKIP TO THE NEXT SONG"
-msgstr "PRZEJDŹ DO NASTĘPNEGO UTWORU"
-
-msgid "NOW PLAYING"
-msgstr "ODTWARZANE OBECNIE"
-
-msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "USUŃ OBECNY UTWÓR Z LISTY ULUBIONYCH"
-
-msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "ZAPISZ OBECNY UTWÓR NA LIŚCIE ULUBIONYCH"
-
-msgid "LAUNCH SCREENSAVER"
-msgstr "URUCHOM WYGASZACZ"
-
-msgid "VIEW USER MANUAL"
-msgstr "ZOBACZ PODRĘCZNIK"
-
-msgid "DISABLE PLANE MODE"
-msgstr "WYŁĄCZ TRYB SAMOLOTOWY"
-
-msgid "ENABLE PLANE MODE"
-msgstr "WŁĄCZ TRYB SAMOLOTOWY"
-
-msgid "RESTART SYSTEM"
-msgstr "PONOWNE URUCHAMIANIE SYSTEMU"
-
-msgid "REALLY RESTART?"
-msgstr "URUCHOMIĆ PONOWNIE SYSTEM?"
-
-msgid "SUSPEND SYSTEM"
-msgstr "WSTRZYMAJ SYSTEM"
-
-msgid "REALLY SUSPEND ?"
-msgstr "RZECZYWIŚCIE WSTRZYMAĆ?"
-
-msgid "SHUTDOWN SYSTEM"
-msgstr "WYŁĄCZENIE SYSTEMU"
-
-msgid "REALLY SHUTDOWN?"
-msgstr "WYŁĄCZYĆ SYSTEM?"
-
-msgid "FAST SHUTDOWN SYSTEM"
-msgstr "SZYBKIE ZAMKNIĘCIE SYSTEMU"
-
-msgid "Shutdown without saving metadata."
-msgstr "Wyłączenie bez zapisywania metadanych."
-
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "WYŁĄCZYĆ SYSTEM BEZ ZAPISU METADANYCH?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "WYJDŹ Z EMULATIONSTATION"
-
-msgid "REALLY QUIT?"
-msgstr "RZECZYWIŚCIE WYJŚĆ?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AUTOMATYCZNY ZAPIS/ODCZYT"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "POKAŻ NAKŁADKI KONTROLERA"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "NIESTANDARDOWY OBRAZ .PNG"
-
-msgid "OVERLAY CORNER"
-msgstr "NAROŻNIK NAKŁADKI"
-
-msgid "COLORIZATION"
-msgstr "KOLOROWANIE"
-
-msgid "FULL BOOT"
-msgstr "PEŁNY ROZRUCH"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULOWANE WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ZMIEŃ UKŁAD EKRANU"
-
-msgid "LARGE SCREEN"
-msgstr "DUŻY EKRAN"
-
-msgid "SIDE BY SIDE"
-msgstr "OBOK SIEBIE"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "WEWNĘTRZNA ROZDZIELCZOŚĆ"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "ROZPOCZNIJ TĘ GRĘ PODCZAS URUCHAMIANIA"
-
-msgid "FORMAT DEVICE"
-msgstr "SFORMATUJ URZĄDZENIE"
-
-msgid "DEVICE TO FORMAT"
-msgstr "URZĄDZENIE DO SFORMATOWANIA"
-
-msgid "FILE SYSTEM"
-msgstr "SYSTEM PLIKÓW"
-
-msgid "FORMAT NOW"
-msgstr "FORMATUJ TERAZ"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "WYBRANE OPCJE SĄ NIEPRAWIDŁOWE"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "CZY NA PEWNO CHCESZ SFORMATOWAĆ TEN DYSK?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "BEZPIECZNIE WYSUŃ DYSK"
-
-msgid "MERGED DRIVE"
-msgstr "SCALONY NAPĘD"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "NIE ZNALEZIONO SCALONYCH NAPĘDÓW"
-
-msgid "EJECT"
-msgstr "WYSUŃ"
-
-msgid "NO DRIVE SELECTED"
-msgstr "BRAK WYBRANEGO NAPĘDU"
-
-msgid "Ejecting..."
-msgstr "Wysuwanie…"
-
 msgid "EDIT METADATA"
 msgstr "EDYTUJ META DANE"
 
@@ -3744,37 +3528,1262 @@ msgstr ""
 "NIEKTÓRE POŁĄCZONE PLIKI ZNAJDUJĄ SIĘ POZA ŚCIEŻKĄ LISTY GIER.\n"
 "CZY CHCESZ KORZYSTAĆ Z KOPII TYCH PLIKÓW W STOSUNKU DO LISTY GIER?"
 
-msgid "FILE BROWSER"
-msgstr "PRZEGLĄDARKA PLIKÓW"
+msgid "THE PAGE COULD NOT START"
+msgstr ""
 
-msgid "PARENT FOLDER"
-msgstr "FOLDER NADRZĘDNY"
+msgid "Waiting for your phone..."
+msgstr ""
 
-msgid "SCREENSHOTS FOLDER"
-msgstr "FOLDER ZRZUTÓW EKRANU"
+msgid "Applied"
+msgstr ""
 
-msgid "DEVICE OPTIONS"
-msgstr "OPCJE URZĄDZEŃ"
+msgid "There is nothing to apply."
+msgstr ""
 
-msgid "DISCONNECT"
-msgstr "ROZŁĄCZ"
+msgid ""
+"Scan the code with your phone, connected to the same network as this one."
+msgstr ""
 
-msgid "CONNECT"
-msgstr "POŁĄCZ"
+msgid "CONNECT TO NETPLAY"
+msgstr "POŁĄCZ Z NETPLAY"
+
+msgid "Select a game lobby to join"
+msgstr "Wybierz lobby gry do której chcesz dołączyć"
+
+msgid "FAILED"
+msgstr "NIE POWIODŁO SIĘ"
+
+msgid "UNKNOWN ROM VERSION"
+msgstr "NIEZNANA WERSJA ROM"
+
+msgid "DIFFERENT ROM"
+msgstr "INNY ROM"
+
+msgid "SAME ROM"
+msgstr "TEN SAM ROM"
+
+msgid "UNAVAILABLE CORE"
+msgstr "NIEDOSTĘPNE JĄDRO EMULATORA"
+
+msgid "LAN GAMES"
+msgstr "GRY SIECIOWE"
+
+msgid "AVAILABLE GAMES"
+msgstr "DOSTĘPNE GRY"
+
+msgid "ONLINE GAMES"
+msgstr "GRY ONLINE"
+
+msgid "UNAVAILABLE GAMES"
+msgstr "NIEDOSTĘPNE GRY"
+
+msgid "NO GAMES FOUND"
+msgstr "NIE ZNALEZIONO GIER"
+
+msgid "JOIN GAME"
+msgstr "DOŁĄCZ DO GRY"
+
+msgid "WATCH GAME"
+msgstr "OGLĄDAJ GRĘ"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr "CZY NA PEWNO POŁĄCZYĆ '%s'?"
+msgid "%d of %d softcore points"
+msgstr "%d z %d punktów softcore"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr "CZY NA PEWNO ROZŁĄCZYĆ '%s'?"
+msgid "%d of %d hardcore points"
+msgstr "%d z %d punktów hardcore"
+
+#, c-format
+msgid "%d%% (%d of %d)"
+msgstr "%d%% (%d z %d)"
+
+msgid "Softcore points"
+msgstr "Punkty (softcore)"
+
+msgid "Points (hardcore)"
+msgstr "Punkty (hardcore)"
+
+msgid "Rank"
+msgstr "Ranga"
+
+msgid "VIEW DETAILS"
+msgstr "ZOBACZ SZCZEGÓŁY"
+
+msgid "WEB API KEY"
+msgstr ""
+
+msgid "Disable loading states, rewind and cheats for more points."
+msgstr ""
+"Wyłącz wczytywanie stanów, przewijanie i cheaty dla większej ilości punktów."
+
+msgid "LEADERBOARDS"
+msgstr "RANKINGI"
+
+msgid "Compete in high-score and best time leaderboards (requires hardcore)."
+msgstr ""
+"Rywalizuj w tabelach wyników i najlepszych czasów (wymaga \"hardcore\")."
+
+msgid "VERBOSE MODE"
+msgstr "TRYB INFORMACJI PEŁNEJ"
+
+msgid "Show achievement progression on game launch and other notifications."
+msgstr ""
+"Pokaż postępy osiągnięć przy uruchomieniu gry i w innych powiadomieniach."
+
+msgid "RICH PRESENCE"
+msgstr "BOGATA PREZENCJA"
+
+msgid "ENCORE MODE"
+msgstr "TRYB ENCORE"
+
+msgid "Unlocked achievements can be earned again."
+msgstr "Odblokowane osiągnięcia można zdobyć ponownie."
+
+msgid "AUTOMATIC SCREENSHOT"
+msgstr "AUTOMATYCZNY ZRZUT EKRANU"
+
+msgid "Automatically take a screenshot when an achievement is earned."
+msgstr "Automatycznie zrób zrzut ekranu po zdobyciu osiągnięcia."
+
+msgid "CHALLENGE INDICATORS"
+msgstr "WSKAŹNIKI WYZWAŃ"
+
+msgid ""
+"Shows icons in the bottom right corner when eligible achievements can be "
+"earned."
+msgstr ""
+"Pokaż ikony w prawym dolnym rogu, kiedy można zdobyć osiągnięcia w grze."
+
+msgid "UNOFFICIAL ACHIEVEMENTS"
+msgstr "NIEOFICJALNE OSIĄGNIĘCIA"
+
+msgid "Enable unlocking of unofficial achievements."
+msgstr "Włącz możliwość nieoficjalnych osiągnięć."
+
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "DŹWIĘK ODBLOKOWANIA RETROACHIEVEMENTS"
+
+msgid "UNLOCK SOUND"
+msgstr "DŹWIĘK ODBLOKOWANIA"
+
+msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
+msgstr "NIE MOŻNA AKTYWOWAĆ RETROOSIĄGNIĘĆ:"
+
+msgid "NOT PAIRED"
+msgstr ""
+
+msgid "PAIRED"
+msgstr ""
+
+msgid "PAIRED AS"
+msgstr ""
+
+msgid "ALLOW SELF-SIGNED CERTIFICATE"
+msgstr ""
+
+msgid "Only for HTTPS servers using a certificate you created yourself."
+msgstr ""
+
+msgid "STATUS"
+msgstr ""
+
+msgid "PAIR THIS DEVICE"
+msgstr ""
+
+msgid "ENTER A PAIRING CODE"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "PAUSED"
+msgstr ""
+
+msgid "SYNCHRONIZING..."
+msgstr ""
+
+msgid "SYNC STATUS"
+msgstr ""
+
+msgid "SYNCHRONIZE NOW"
+msgstr ""
+
+msgid "ROMM SYNCHRONIZATION STARTED"
+msgstr ""
+
+msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
+msgstr ""
+
+msgid "APPLY LIBRARY CHANGES"
+msgstr ""
+
+msgid "DOWNLOAD MISSING BIOS"
+msgstr ""
+
+msgid "MISSING BIOS FILES NOT ON ROMM"
+msgstr ""
+
+msgid "LIBRARY MANAGEMENT"
+msgstr ""
+
+msgid "Media, favorites, play time, cache"
+msgstr ""
+
+msgid "SERVER & ACCOUNT"
+msgstr ""
+
+msgid "MEDIA"
+msgstr ""
+
+msgid "SYNC FROM LIBRARY"
+msgstr ""
+
+msgid "DOWNLOAD ALONG WITH ROM"
+msgstr ""
+
+msgid "Besides the media synced from the library"
+msgstr ""
+
+msgid "IMAGE SHOWN"
+msgstr ""
+
+msgid "AUTOMATIC"
+msgstr ""
+
+msgid ""
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+msgstr ""
+
+msgid "FAVORITES, PLAY TIME & SAVES"
+msgstr ""
+
+msgid "SYNC FAVORITES"
+msgstr ""
+
+msgid "Games in your RomM favorites are Batocera favorites."
+msgstr ""
+
+msgid "Send the play time of RomM games to RomM."
+msgstr ""
+
+msgid "Pair this device again to allow it."
+msgstr ""
+
+msgid "Refused by RomM: pair this device again."
+msgstr ""
+
+msgid "SYNC PLAY TIME"
+msgstr ""
+
+msgid "SYNC SAVES"
+msgstr ""
+
+msgid "Saves and save states follow you between devices through RomM."
+msgstr ""
+
+msgid "USED"
+msgstr ""
+
+msgid "MEDIA CACHE SIZE"
+msgstr ""
+
+msgid "CLEAN UP LOCAL CACHE"
+msgstr ""
+
+msgid "CLEANING UP..."
+msgstr ""
+
+msgid "FILES REMOVED"
+msgstr ""
+
+msgid "SPACE FREED"
+msgstr ""
+
+msgid "MAINTENANCE"
+msgstr ""
+
+msgid "FULL RESYNC"
+msgstr ""
+
+msgid "UNPAIR THIS DEVICE"
+msgstr ""
+
+msgid "ENTER THE SERVER ADDRESS FIRST."
+msgstr ""
+
+msgid "UNABLE TO REACH THE ROMM SERVER"
+msgstr ""
+
+msgid "ROMM PAIRING CODE"
+msgstr ""
+
+msgid "PAIRING..."
+msgstr ""
+
+msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
+msgstr ""
+
+msgid "ROMM SYSTEMS"
+msgstr ""
+
+msgid "NO SYNCHRONIZATION IN PROGRESS"
+msgstr ""
+
+msgid "CANCELLING..."
+msgstr ""
+
+msgid "SYNCHRONIZATION PAUSED"
+msgstr ""
+
+msgid "UNPAUSE SYNC"
+msgstr ""
+
+msgid "CANCEL SYNC"
+msgstr ""
+
+msgid "SYNCHRONIZATION IN PROGRESS"
+msgstr ""
+
+msgid "PAUSE SYNC"
+msgstr ""
+
+msgid "DOWNLOAD MEDIA AGAIN"
+msgstr ""
+
+msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
+msgstr ""
+
+msgid "SELECT AT LEAST ONE MEDIA TYPE."
+msgstr ""
+
+msgid ""
+"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA AGAIN"
+msgstr ""
+
+msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
+msgstr ""
+
+msgid "DOWNLOAD AGAIN"
+msgstr ""
+
+#, c-format
+msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
+msgstr ""
+
+msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
+msgstr ""
+
+msgid "ROMM COLLECTIONS"
+msgstr ""
+
+msgid "DOWNLOAD SELECTED COLLECTIONS"
+msgstr ""
+
+msgid "SELECT AT LEAST ONE COLLECTION."
+msgstr ""
+
+msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgstr ""
+
+msgid "DOWNLOAD"
+msgstr ""
+
+msgid "SMART COLLECTION"
+msgstr ""
+
+msgid "SERVER ADDRESS"
+msgstr ""
+
+msgid "CHANGE THE ROMM SERVER?"
+msgstr ""
+
+#, c-format
+msgid ""
+"This device will be unpaired from %s and its library removed from the game "
+"lists. Downloaded games and saves are kept."
+msgstr ""
+
+msgid "CHANGE AND PAIR"
+msgstr ""
+
+msgid "REMOVING THE PREVIOUS LIBRARY..."
+msgstr ""
+
+msgid ""
+"UNPAIR THIS DEVICE FROM ROMM?\n"
+"DOWNLOADED GAMES ARE KEPT."
+msgstr ""
+
+msgid "SAVESTATE MANAGER"
+msgstr "MENEDŻER ZAPISU STANÓW"
+
+msgid "START NEW GAME"
+msgstr "ROZPOCZNIJ NOWĄ GRĘ"
+
+msgid "START NEW AUTO SAVE"
+msgstr "ROZPOCZNIJ AUTOMATYCZNE ZAPISYWANIE"
+
+msgid "AUTO SAVE"
+msgstr "AUTO ZAPIS"
+
+msgid "SLOT"
+msgstr "MIEJSCE"
+
+msgid "COPY TO FREE SLOT"
+msgstr "KOPIUJ W DOSTĘPNE MIEJSCE"
+
+msgid "PAGE"
+msgstr ""
+
+msgid "PREVIOUS PAGE"
+msgstr ""
+
+msgid "NEXT PAGE"
+msgstr ""
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
+
+msgid "THEMES DOWNLOADER"
+msgstr "POBIERACZ MOTYWÓW"
+
+msgid "SELECT THEMES TO INSTALL/REMOVE"
+msgstr "WYBIERZ MOTYWY DO INSTALACJI/USUNIĘCIA"
+
+msgid "Installed"
+msgstr "Zainstalowane"
+
+msgid "Available"
+msgstr "Dostępne"
+
+msgid "CURRENT THEME"
+msgstr "AKTUALNY MOTYW"
+
+msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
+msgstr ""
+
+msgid "A FILE WITH THIS NAME ALREADY EXISTS"
+msgstr ""
+
+msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
+msgstr ""
+
+msgid "DOWNLOAD FAILED"
+msgstr ""
+
+msgid "INSTALLATION FAILED"
+msgstr ""
+
+msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
+msgstr ""
+
+msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
+msgstr ""
+
+msgid "UNABLE TO CREATE FOLDER"
+msgstr ""
+
+msgid "THIS GAME IS NOT IN ROMM"
+msgstr ""
+
+msgid "ROMM IS NOT CONFIGURED"
+msgstr ""
+
+msgid "LAST SYNC"
+msgstr ""
+
+msgid "ROMM LIBRARY"
+msgstr ""
+
+msgid "CANCELLED"
+msgstr ""
+
+msgid "SYNC INTERRUPTED"
+msgstr ""
+
+msgid "MEDIA DOWNLOADED AGAIN"
+msgstr ""
+
+msgid "SYNCHRONIZATION CANCELLED"
+msgstr ""
+
+msgid "NOT CONFIGURED"
+msgstr ""
+
+msgid "SERVER UNREACHABLE"
+msgstr ""
+
+msgid "INVALID SERVER RESPONSE"
+msgstr ""
+
+msgid "SYNC FAILED"
+msgstr ""
+
+msgid "SYNCHRONIZING GAMES"
+msgstr ""
+
+msgid "UPDATING GAMES"
+msgstr ""
+
+msgid "UNABLE TO WRITE THE LIBRARY CACHE"
+msgstr ""
+
+msgid "SYNC INCOMPLETE"
+msgstr ""
+
+msgid "ROMM LIBRARY UPDATED"
+msgstr ""
+
+msgid "ROMM COLLECTIONS UPDATED"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA"
+msgstr ""
+
+msgid "ROMM MEDIA DOWNLOADED"
+msgstr ""
+
+msgid "BOX ART"
+msgstr ""
+
+msgid "IMAGE"
+msgstr ""
+
+msgid "LOGO"
+msgstr ""
+
+msgid "THE IMAGES COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "SEARCHING"
+msgstr ""
+
+msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
+msgstr ""
+
+msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgstr ""
+
+msgid "SELECT THE GAME"
+msgstr ""
+
+msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
+msgstr ""
+
+msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
+msgstr ""
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr "SCRAPE'OWANIE"
+
+msgid "SCRAPE FAILED"
+msgstr "SCRAPE'OWANIE NIE POWIODŁO SIĘ"
+
+msgid "SCRAPING FINISHED"
+msgstr "SCRAPE'OWANIE ZAKOŃCZONE"
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr "ZAKTUALIZUJ LISTĘ GIER ABY ZASTOSOWAĆ ZMIANY."
+
+msgid "NAME"
+msgstr ""
+
+msgid "DESCRIPTION"
+msgstr ""
+
+msgid "RELEASE DATE"
+msgstr ""
+
+msgid "DEVELOPER"
+msgstr "DEWELOPER"
+
+msgid "PUBLISHER"
+msgstr ""
+
+msgid "COMMUNITY RATING"
+msgstr "OCENA SPOŁECZNOŚCI"
+
+msgid "VIDEO"
+msgstr "WIDEO"
+
+msgid "FAN ART"
+msgstr "FAN ART"
+
+msgid "BOX BACKSIDE"
+msgstr "TYŁ PUDEŁKA"
+
+msgid "MANUAL"
+msgstr "PODRĘCZNIK"
+
+msgid "MAP"
+msgstr "MAPA"
+
+msgid "TITLE SCREEN"
+msgstr ""
+
+msgid "PHYSICAL MEDIA"
+msgstr ""
+
+msgid "BEZEL (16:9)"
+msgstr "RAMKA (16:9)"
+
+msgid "BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "NO PICTURES FOUND IN STEAMGRIDDB"
+msgstr ""
+
+msgid "WHICH KIND OF PICTURE"
+msgstr ""
+
+msgid "NOT SAVED"
+msgstr ""
+
+msgid "FROM A FILE"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr ""
+
+msgid "CHOOSE THE ICON"
+msgstr ""
+
+msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "INVALID CREDENTIALS"
+msgstr "BŁĘDNE DANE DOSTĘPU"
+
+msgid "Points"
+msgstr "Punkty"
+
+msgid "Local files"
+msgstr ""
+
+msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgstr "CHCESZ PRZEŁĄCZYĆ EKRAN?"
+
+msgid "The account is checked when you apply."
+msgstr ""
+
+msgid ""
+"For the profile and the achievements of a game: retroachievements.org, "
+"Settings, Keys."
+msgstr ""
+
+msgid "Configure from your phone"
+msgstr ""
+
+msgid "Save & apply"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Unapplied changes"
+msgstr ""
+
+msgid "Applying..."
+msgstr ""
+
+msgid "Set"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Leave empty to keep it"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Will be cleared"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "The page is closed: open the screen of the code again."
+msgstr ""
+
+msgid "The changes were not applied"
+msgstr ""
+
+msgid "This menu has nothing to set from here."
+msgstr ""
+
+msgid "Last played"
+msgstr "Ostatnia rozgrywka"
+
+msgid "Times played"
+msgstr "Rozegrano razy"
+
+msgid "Game time"
+msgstr "Czas gry"
+
+msgid "Favorite"
+msgstr "Ulubiona"
+
+#, c-format
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Ten folder zawiera %i grę, w tym: %s"
+msgstr[1] "Ten folder zawiera %i gry, w tym: %s"
+msgstr[2] "Ten folder zawiera %i gier, w tym: %s"
+
+msgid "Games similar to"
+msgstr "Gry podobne do"
+
+msgid "SAVESTATES (HOLD)"
+msgstr "ZAPISANE STANY GRY (PRZYTRZYMAJ)"
+
+msgid "GAME OPTIONS (HOLD)"
+msgstr "OPCJE GRY (PRZYTRZYMAJ)"
+
+msgid "GAME OPTIONS"
+msgstr "OPCJE GRY"
+
+msgid "FAVORITE"
+msgstr "ULUBIONE"
+
+msgid "RANDOM"
+msgstr "LOSOWO"
+
+#, c-format
+msgid "Back to %s"
+msgstr "Wróć do %s"
+
+msgid "No Entries Found"
+msgstr "Nie znaleziono wpisów"
+
+msgid "APPS"
+msgstr ""
+
+msgid "WEB APPS"
+msgstr ""
+
+msgid "LINUX APPS"
+msgstr ""
+
+msgid "NO APPS"
+msgstr ""
+
+msgid "RUNNER OPTIONS"
+msgstr ""
+
+msgid "LOOK"
+msgstr ""
+
+msgid "SHOW HIDDEN APPS"
+msgstr ""
+
+msgid "CATEGORY"
+msgstr ""
+
+msgid "SHOW AS GRID"
+msgstr ""
+
+msgid "SHOW AS LIST"
+msgstr ""
+
+msgid "COLUMNS OF THE GRID"
+msgstr ""
+
+msgid "RESUME"
+msgstr ""
+
+msgid "CLOSE APP"
+msgstr ""
+
+msgid "CLOSE GAME"
+msgstr ""
+
+msgid "ACHIEVEMENTS"
+msgstr ""
+
+msgid "RETURN TO THE APP"
+msgstr ""
+
+msgid "SCROLL TEXT"
+msgstr ""
+
+msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgstr ""
+
+msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
+msgstr ""
+
+msgid "NOTHING PLAYED YET"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "APP"
+msgstr ""
+
+msgid "NOTHING RUNNING"
+msgstr ""
+
+msgctxt "a running application"
+msgid "NOW RUNNING"
+msgstr ""
+
+msgctxt "a running game"
+msgid "NOW PLAYING"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "THIS SHORTCUT IS NOT AVAILABLE"
+msgstr ""
+
+msgid "MOVING THE TILE"
+msgstr ""
+
+msgid "RESIZING THE TILE: TOP LEFT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
+msgstr ""
+
+msgid "THIS TILE CANNOT BE REMOVED"
+msgstr ""
+
+msgid "CHANGE THE PICTURE"
+msgstr ""
+
+msgid "ALREADY PINNED TO HOME"
+msgstr ""
+
+msgid "PINNED TO HOME"
+msgstr ""
+
+msgid "ADD WIDGET"
+msgstr ""
+
+msgid "ADD APP SHORTCUT"
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "WALLPAPERS"
+msgstr ""
+
+msgid "HOME NAME"
+msgstr ""
+
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "A FIXED WALLPAPER"
+msgstr ""
+
+msgid "CYCLE AT RANDOM"
+msgstr ""
+
+msgid "CYCLE IN ORDER"
+msgstr ""
+
+msgid "MENU COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER"
+msgstr ""
+
+msgid "FADE BETWEEN WALLPAPERS"
+msgstr ""
+
+msgid "TIME EACH WALLPAPER STAYS"
+msgstr ""
+
+msgid "KEN BURNS EFFECT (WHEN CYCLING)"
+msgstr ""
+
+msgid "ANOTHER IMAGE..."
+msgstr ""
+
+msgid "DIGITAL CLOCK"
+msgstr ""
+
+msgid "ANALOG CLOCK"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "CONTINUE PLAYING"
+msgstr ""
+
+msgid "EMPTY CELL"
+msgstr ""
+
+msgid "TILE"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "TOP LEFT CORNER"
+msgstr ""
+
+msgid "BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "CONFIRM"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "TILE OPTIONS (HOLD)"
+msgstr ""
+
+msgid "MIN"
+msgstr ""
+
+msgid "H"
+msgstr ""
+
+msgid "STATISTICS"
+msgstr ""
+
+msgid "ALL SYSTEMS"
+msgstr ""
+
+msgid "TOP"
+msgstr ""
+
+msgid "ENTRIES IN THE LISTS"
+msgstr ""
+
+msgid "PLAY TIME"
+msgstr ""
+
+msgid "AVERAGE"
+msgstr ""
+
+msgid "LAUNCHES"
+msgstr ""
+
+msgid "GAMES PLAYED"
+msgstr ""
+
+msgid "MOST PLAYED"
+msgstr ""
+
+msgid "RECENTLY PLAYED"
+msgstr ""
+
+msgid "TIME BY SYSTEM"
+msgstr ""
+
+msgid "MOST LAUNCHED"
+msgstr ""
+
+msgid "SYSTEM INFO"
+msgstr "INFORMACJE O SYSTEMIE"
+
+msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
+msgstr "BŁĄD: WSZYSTKIE SYSTEMY SĄ UKRYTE, WSZYSTKIE ZOSTAJĄ WYŚWIETLONE"
+
+msgid "QUICK SEARCH"
+msgstr "SZYBKIE WYSZUKIWANIE"
+
+msgid "GO TO LETTER"
+msgstr "PRZEJDŹ DO LITERY"
+
+msgid "GO TO MANUFACTURER"
+msgstr "PRZEJDŹ DO PRODUCENTA"
+
+msgid "GO TO HARDWARE"
+msgstr "PRZEJDŹ DO SPRZĘTU"
+
+msgid "GO TO DECADE"
+msgstr "PRZEJDŹ DO DEKADY"
+
+msgid "CONFIGURATION"
+msgstr "KONFIGURACJA"
+
+#, c-format
+msgid "%i COLLECTION"
+msgid_plural "%i COLLECTIONS"
+msgstr[0] "%i KOLEKCJA"
+msgstr[1] "%i KOLEKCJE"
+msgstr[2] "%i KOLEKCJI"
+
+#, c-format
+msgid "%i ITEM"
+msgid_plural "%i ITEMS"
+msgstr[0] "%i ELEMENT"
+msgstr[1] "%i ELEMENTY"
+msgstr[2] "%i ELEMENTÓW"
+
+#, c-format
+msgid "%i GAME"
+msgid_plural "%i GAMES"
+msgstr[0] "%i GRA"
+msgstr[1] "%i GRY"
+msgstr[2] "%i GIER"
+
+msgid "NAVIGATION BAR"
+msgstr "PASEK NAWIGACJI"
+
+msgid "Full"
+msgstr "Pełny"
+
+msgid "Kiosk"
+msgstr "Kiosk"
+
+msgid "Kid"
+msgstr "Dziecka"
+
+msgid "Basic"
+msgstr "Podstawowy"
+
+msgid "AN APP IS ALREADY RUNNING"
+msgstr ""
+
+msgid "A GAME IS ALREADY RUNNING"
+msgstr ""
+
+msgid "QUIT IT AND START THE NEW ONE?"
+msgstr ""
+
+msgid "THE GAME IS NOT AVAILABLE"
+msgstr ""
+
+msgid "THE RUNNING APP DID NOT QUIT"
+msgstr ""
+
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
+msgid ""
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
+"FORMAT.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"OSTRZEŻENIE: BIEŻĄCY EMULATOR/JĄDRO NIE OBSŁUGUJE FORMATU TEJ GRY.\n"
+"CZY CHCESZ POMIMO TEGO URUCHOMIĆ GRĘ?"
+
+msgid ""
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
+"CORRECTLY.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"OSTRZEŻENIE: BRAKUJĄCY PLIK BIOS'U, GRA MOŻE NIE DZIAŁAĆ POPRAWNIE.\n"
+"CZY CHCESZ POMIMO TEGO URUCHOMIĆ GRĘ?"
+
+msgid "Preloading UI"
+msgstr "Wstępne wczytywanie interfejsu"
+
+msgid "Loading theme"
+msgstr "Wczytywanie motywu"
+
+msgid "Loading gamelists"
+msgstr "Wczytywanie list gier"
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
+
+#, c-format
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr "Sprawdzanie najnowszego skryptu aktualizacji…"
 
 msgid "Extracting"
 msgstr "Rozpakowywanie"
 
-msgid "Interlaced"
-msgstr "Z przeplotem"
+msgid "The list of content could not be read."
+msgstr ""
+
+msgid "all games"
+msgstr "wszystkie gry"
+
+msgid "last played"
+msgstr "ostatnia rozgrywka"
+
+msgid "favorites"
+msgstr "ulubione"
+
+msgid "2 players"
+msgstr "2 graczy"
+
+msgid "4 players"
+msgstr "4 graczy"
+
+msgid "never played"
+msgstr "nidgy nie grane"
+
+msgid "RetroAchievements"
+msgstr "retroosiągnięcia"
+
+msgid "arcade"
+msgstr "gry zręcznościowe"
+
+msgid "vertical arcade"
+msgstr "gry w pionie"
+
+msgid "lightgun games"
+msgstr "gry z pistoletem"
+
+msgid "wheel games"
+msgstr "gry na kierownicę"
+
+msgid "trackball games"
+msgstr "gry z trackball'em"
+
+msgid "spinner games"
+msgstr "gry na spinner"
+
+msgid "collections"
+msgstr "kolekcje"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr "Dodano '%s' do '%s'"
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr "Usunięto '%s' z '%s'"
+
+msgid "This collection is empty."
+msgstr "Ta kolekcja jest pusta."
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "Brak"
+
+msgid "Various"
+msgstr "Różne"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Kolekcja zawiera %i grę: %s"
+msgstr[1] "Kolekcja zawiera %i gry, w tym: %s"
+msgstr[2] "Kolekcja zawiera %i gier, w tym: %s"
 
 msgid "FILENAME, ASCENDING"
 msgstr "NAZWA PLIKU, ROSNĄCO"
@@ -3863,35 +4872,17 @@ msgstr "DATA PREMIERY, SYSTEM, MALEJĄCO"
 msgid "A,AN,THE"
 msgstr "A,AN,THE"
 
-msgid "INVALID CREDENTIALS"
-msgstr "BŁĘDNE DANE DOSTĘPU"
+msgid "CLOSING PREVIOUS GAME..."
+msgstr ""
 
-msgid "SCRAPING"
-msgstr "SCRAPE'OWANIE"
+msgid "CLOSING GAME..."
+msgstr ""
 
-msgid "SCRAPE FAILED"
-msgstr "SCRAPE'OWANIE NIE POWIODŁO SIĘ"
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
 
-msgid "SCRAPING FINISHED"
-msgstr "SCRAPE'OWANIE ZAKOŃCZONE"
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "ZAKTUALIZUJ LISTĘ GIER ABY ZASTOSOWAĆ ZMIANY."
-
-msgid "DOWNLOADING"
-msgstr "POBIERANIE"
-
-msgid "THEME INSTALLED SUCCESSFULLY"
-msgstr "MOTYW ZOSTAŁ POMYŚLNIE ZAINSTALOWANY"
-
-msgid "BEZELS INSTALLED SUCCESSFULLY"
-msgstr "RAMKI ZOSTAŁY POMYŚLNIE ZAINSTALOWANE"
-
-msgid "PACKAGE INSTALLED SUCCESSFULLY"
-msgstr "PAKIET ZOSTAŁ POMYŚLNIE ZAINSTALOWANY"
-
-msgid "PACKAGE REMOVED SUCCESSFULLY"
-msgstr "PAKIET ZOSTAŁ POMYŚLNIE ODINSTALOWANY"
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
 
 msgid "Name"
 msgstr "Nazwa"
@@ -3949,6 +4940,24 @@ msgstr "Pudełko"
 
 msgid "enter path to box"
 msgstr "wprowadź ścieżkę do pudełka"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
 
 msgid "Fan art"
 msgstr "Grafiki fanów"
@@ -4118,82 +5127,6 @@ msgstr "Identyfikator gry Screenscraper"
 msgid "MultiDisk"
 msgstr "MultiDisk"
 
-msgid "Loading system config..."
-msgstr "Wczytywanie konfiguracji systemowej…"
-
-msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "ZAPISYWANIE METADANYCH. CZEKAJ…"
-
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
-msgstr "CHCESZ PRZEŁĄCZYĆ EKRAN?"
-
-msgid "all games"
-msgstr "wszystkie gry"
-
-msgid "last played"
-msgstr "ostatnia rozgrywka"
-
-msgid "favorites"
-msgstr "ulubione"
-
-msgid "2 players"
-msgstr "2 graczy"
-
-msgid "4 players"
-msgstr "4 graczy"
-
-msgid "never played"
-msgstr "nidgy nie grane"
-
-msgid "RetroAchievements"
-msgstr "retroosiągnięcia"
-
-msgid "arcade"
-msgstr "gry zręcznościowe"
-
-msgid "vertical arcade"
-msgstr "gry w pionie"
-
-msgid "lightgun games"
-msgstr "gry z pistoletem"
-
-msgid "wheel games"
-msgstr "gry na kierownicę"
-
-msgid "trackball games"
-msgstr "gry z trackball'em"
-
-msgid "spinner games"
-msgstr "gry na spinner"
-
-msgid "collections"
-msgstr "kolekcje"
-
-#, c-format
-msgid "Added '%s' to '%s'"
-msgstr "Dodano '%s' do '%s'"
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr "Usunięto '%s' z '%s'"
-
-msgid "This collection is empty."
-msgstr "Ta kolekcja jest pusta."
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "Brak"
-
-msgid "Various"
-msgstr "Różne"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
-msgstr[0] "Kolekcja zawiera %i grę: %s"
-msgstr[1] "Kolekcja zawiera %i gry, w tym: %s"
-msgstr[2] "Kolekcja zawiera %i gier, w tym: %s"
-
 msgid "INVALID CONTENT"
 msgstr "NIEPRAWIDŁOWA ZAWARTOŚĆ"
 
@@ -4203,26 +5136,20 @@ msgid ""
 msgstr ""
 "Wymagane jest ważne konto. Zarejestruj konto na https://retroachievements.org"
 
-msgid "SLOW"
-msgstr "POWOLNIE"
+msgid "Collections"
+msgstr "Kolekcje"
 
-msgid "NOT WORKING"
-msgstr "NIE DZIAŁA"
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr "WYSZUKIWANIE RETROOSIĄGNIĘĆ"
 
-msgid "BUGGY"
-msgstr "BUGGY"
+msgid "SEARCHING NETPLAY GAMES"
+msgstr "WYSZUKIWANIE GIER NETPLAY"
 
-msgid "LIKED"
-msgstr "POLUBIONE"
+msgid "INDEXING COMPLETED"
+msgstr "ZAKOŃCZONO INDEKSOWANIE"
 
-msgid "DISLIKED"
-msgstr "NIEPOLUBIONE"
-
-msgid "SCROLL"
-msgstr ""
-
-msgid "UPDATE AVAILABLE"
-msgstr "DOSTĘPNA AKTUALIZACJA"
+msgid "Interlaced"
+msgstr "Z przeplotem"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "EMULATOR NIEOCZEKIWANIE ZAKOŃCZYŁ DZIAŁANIE"
@@ -4245,176 +5172,31 @@ msgstr "BRAK JĄDRA EMULATORA"
 msgid "UKNOWN ERROR"
 msgstr "NIEZNANY BŁĄD"
 
-msgid "Checking for latest upgrade script..."
-msgstr "Sprawdzanie najnowszego skryptu aktualizacji…"
+msgid "Loading system config..."
+msgstr "Wczytywanie konfiguracji systemowej…"
 
-msgid "Collections"
-msgstr "Kolekcje"
-
-msgid "Searching for devices..."
-msgstr "Wyszukiwanie urządzeń…"
-
-msgid "FORMATTING DEVICE"
-msgstr "FORMATOWANIE URZĄDZENIA"
-
-msgid "Formatting"
-msgstr "Formatowanie"
-
-msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
-msgstr "DO UKOŃCZENIA OPERACJI WYMAGANE JEST PONOWNE URUCHOMIENIE"
-
-msgid "A DRIVE IS ALREADY BEING FORMATTED."
-msgstr "DYSK JEST JUŻ FORMATOWANY."
-
-msgid "GENRE"
-msgstr "GATUNEK"
-
-msgid "TAG"
-msgstr "TAG"
-
-msgid "FAMILY"
-msgstr "RODZINA"
-
-msgid "PLAYERS"
-msgstr "GRACZY"
-
-msgid "PUBLISHER/DEVELOPER"
-msgstr "WYDAWCA/DEWELOPER"
-
-msgid "RATING"
-msgstr "OCENA"
-
-msgid "YEAR"
-msgstr "ROK"
-
-msgid "REGION"
-msgstr "REGION"
-
-msgid "KIDGAME"
-msgstr "DZIECIĘCA"
-
-msgid "ALREADY PLAYED"
-msgstr "JUŻ GRANE"
-
-msgid "HAS ACHIEVEMENTS"
-msgstr "MA ZADANIA DO OSIĄGNIĘCIA"
-
-msgid "VERTICAL"
-msgstr "PIONOWA"
-
-msgid "LIGHTGUN"
-msgstr "PISTOLET ŚWIETLNY"
-
-msgid "STEERING WHEEL"
-msgstr "KIEROWNICA"
-
-msgid "TRACKBALL"
-msgstr "TRACKBALL"
-
-msgid "SPINNER"
-msgstr "SPINNER"
-
-msgid "DOWNLOADED"
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
 msgstr ""
 
-msgid "HAVING MEDIAS"
-msgstr "POSIADA MEDIA"
-
-msgid "MISSING MEDIAS"
-msgstr "BRAK MEDIÓW"
-
-msgid "LAST SYNC"
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
 msgstr ""
 
-msgid "ROMM LIBRARY"
+msgid "KEEP"
 msgstr ""
 
-msgid "CANCELLED"
+msgid "REVERT"
 msgstr ""
 
-msgid "SYNC INTERRUPTED"
-msgstr ""
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr "ZAPISYWANIE METADANYCH. CZEKAJ…"
 
-msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+#, c-format
+msgid "%s connected"
+msgstr "%s połączono"
 
-msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
-
-msgid "NOT CONFIGURED"
-msgstr ""
-
-msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
-
-msgid "SERVER UNREACHABLE"
-msgstr ""
-
-msgid "INVALID SERVER RESPONSE"
-msgstr ""
-
-msgid "SYNC FAILED"
-msgstr ""
-
-msgid "SYNCHRONIZING GAMES"
-msgstr ""
-
-msgid "UPDATING GAMES"
-msgstr ""
-
-msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
-
-msgid "SYNC INCOMPLETE"
-msgstr ""
-
-msgid "ROMM LIBRARY UPDATED"
-msgstr ""
-
-msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA"
-msgstr ""
-
-msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
-
-msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
-
-msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
-
-msgid "DOWNLOAD FAILED"
-msgstr ""
-
-msgid "INSTALLATION FAILED"
-msgstr ""
-
-msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
-
-msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
-
-msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
-
-msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
-
-msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "WYSZUKIWANIE RETROOSIĄGNIĘĆ"
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr "WYSZUKIWANIE GIER NETPLAY"
-
-msgid "INDEXING COMPLETED"
-msgstr "ZAKOŃCZONO INDEKSOWANIE"
+#, c-format
+msgid "%s disconnected"
+msgstr "%s rozłączono"
 
 msgid "SCREEN READER ENABLED"
 msgstr "WŁĄCZONY CZYTNIK EKRANU"
@@ -4422,11 +5204,20 @@ msgstr "WŁĄCZONY CZYTNIK EKRANU"
 msgid "SCREEN READER DISABLED"
 msgstr "WYŁĄCZONY CZYTNIK EKRANU"
 
+msgid "WORKING..."
+msgstr "PRACUJĘ…"
+
+msgid "MOVE CURSOR"
+msgstr "PORUSZ KURSOREM"
+
+msgid "EDIT"
+msgstr "EDYTUJ"
+
 msgid "ENABLED"
 msgstr "WŁĄCZONE"
 
-msgid "WORKING..."
-msgstr "PRACUJĘ…"
+msgid "CHANGE"
+msgstr "ZMIEŃ"
 
 msgid "accept"
 msgstr "zaakceptuj"
@@ -4450,37 +5241,8 @@ msgstr[0] "%i WYBRANA"
 msgstr[1] "%i WYBRANE"
 msgstr[2] "%i WYBRANYCH"
 
-msgid "CHANGE"
-msgstr "ZMIEŃ"
-
-msgid "MOVE CURSOR"
-msgstr "PORUSZ KURSOREM"
-
-msgid "EDIT"
-msgstr "EDYTUJ"
-
-#, c-format
-msgid "%s connected"
-msgstr "%s połączono"
-
-#, c-format
-msgid "%s disconnected"
-msgstr "%s rozłączono"
-
-msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
-msgstr "SHIFT DLA DYŻYCH, MAŁYCH I SPECJALNYCH ZNAKÓW"
-
-msgid "ALT GR"
-msgstr "ALT GR"
-
-msgid "SHIFT"
-msgstr "SHIFT"
-
-msgid "SPACE"
-msgstr "SPACJA"
-
-msgid "DISCARD CHANGES"
-msgstr "PORZUĆ ZMIANY"
+msgid "MUTED"
+msgstr ""
 
 msgid "WELCOME"
 msgstr "WITAJ"
@@ -4649,6 +5411,72 @@ msgstr "NACIŚNIJ DOWOLNY PRZYCISK"
 msgid "ALREADY TAKEN"
 msgstr "JUŻ W UŻYCIU"
 
+msgid "DISCARD CHANGES"
+msgstr "PORZUĆ ZMIANY"
+
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
+msgstr "SHIFT DLA DYŻYCH, MAŁYCH I SPECJALNYCH ZNAKÓW"
+
+msgid "ALT GR"
+msgstr "ALT GR"
+
+msgid "SHIFT"
+msgstr "SHIFT"
+
+msgid "SPACE"
+msgstr "SPACJA"
+
+#, c-format
+msgid "%d d"
+msgstr "%d dni"
+
+#, c-format
+msgid "%d h"
+msgstr "%d godz"
+
+#, c-format
+msgid "%d mn"
+msgstr "%d min"
+
+#, c-format
+msgid "%d sec"
+msgstr "%d sek"
+
+#, c-format
+msgid "%d year ago"
+msgid_plural "%d years ago"
+msgstr[0] "%d rok temu"
+msgstr[1] "%d lata temu"
+msgstr[2] "%d lat temu"
+
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d dzień temu"
+msgstr[1] "%d dni temu"
+msgstr[2] "%d dni temu"
+
+#, c-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d godzinę temu"
+msgstr[1] "%d godziny temu"
+msgstr[2] "%d godzin temu"
+
+#, c-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "%d minutę temu"
+msgstr[1] "%d minuty temu"
+msgstr[2] "%d minut temu"
+
+#, c-format
+msgid "%d second ago"
+msgid_plural "%d seconds ago"
+msgstr[0] "%d sekundę temu"
+msgstr[1] "%d sekundy temu"
+msgstr[2] "%d sekund temu"
+
 msgid ""
 "CALIBRATING GUN\n"
 "Fire on targets to calibrate"
@@ -4723,55 +5551,99 @@ msgid "NO, IGNORE"
 msgstr "NIE, IGNORUJ"
 
 #, c-format
-msgid "%d d"
-msgstr "%d dni"
+msgid "%s IS OFFLINE"
+msgstr ""
 
 #, c-format
-msgid "%d h"
-msgstr "%d godz"
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
 
 #, c-format
-msgid "%d mn"
-msgstr "%d min"
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
-#, c-format
-msgid "%d sec"
-msgstr "%d sek"
+#~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
+#~ msgstr "POKAŻ WPIS RETROOSIĄGNIĘĆ W MENU GŁÓWNYM"
 
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d rok temu"
-msgstr[1] "%d lata temu"
-msgstr[2] "%d lat temu"
+#~ msgid "View your RetroAchievements stats right from the main menu!"
+#~ msgstr ""
+#~ "Zobacz swoje statystyki \"RetroAchievements\" bezpośrednio z menu "
+#~ "głównego!"
 
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d dzień temu"
-msgstr[1] "%d dni temu"
-msgstr[2] "%d dni temu"
+#~ msgid "Unlocked on"
+#~ msgstr "Odblokowano"
 
-#, c-format
-msgid "%d hour ago"
-msgid_plural "%d hours ago"
-msgstr[0] "%d godzinę temu"
-msgstr[1] "%d godziny temu"
-msgstr[2] "%d godzin temu"
+#~ msgid "Achievements (softcore)"
+#~ msgstr "Osiągnięcia (softcore)"
 
-#, c-format
-msgid "%d minute ago"
-msgid_plural "%d minutes ago"
-msgstr[0] "%d minutę temu"
-msgstr[1] "%d minuty temu"
-msgstr[2] "%d minut temu"
+#~ msgid "Achievements (hardcore)"
+#~ msgstr "Osiągnięcia (hardcore)"
 
-#, c-format
-msgid "%d second ago"
-msgid_plural "%d seconds ago"
-msgstr[0] "%d sekundę temu"
-msgstr[1] "%d sekundy temu"
-msgstr[2] "%d sekund temu"
+#~ msgid "SCRAPING DATABASE"
+#~ msgstr "BAZA DANYCH SCRAPE'A"
+
+#~ msgid "SOURCE"
+#~ msgstr "ŹRÓDŁO"
+
+#~ msgid "SCRAPE FROM"
+#~ msgstr "SCRAPE'UJ Z"
+
+#~ msgid "IMAGE SOURCE"
+#~ msgstr "ŹRÓDŁO OBRAZU"
+
+#~ msgid "TITLE SCREENSHOT"
+#~ msgstr "ZRZUT EKRANU TYTUŁU"
+
+#~ msgid "MIX V1"
+#~ msgstr "MIX V1"
+
+#~ msgid "MIX V2"
+#~ msgstr "MIX V2"
+
+#~ msgid "BOX 2D"
+#~ msgstr "PUDEŁKO 2D"
+
+#~ msgid "BOX 3D"
+#~ msgstr "PUDEŁKO 3D"
+
+#~ msgid "BOX SOURCE"
+#~ msgstr "ŹRÓDŁO PUDEŁKA"
+
+#~ msgid "LOGO SOURCE"
+#~ msgstr "ŹRÓDŁO LOGA"
+
+#~ msgid "HD WHEEL"
+#~ msgstr "KIEROWNICA HD"
+
+#~ msgid "WHEEL"
+#~ msgstr "KOŁO"
+
+#~ msgid "MARQUEE"
+#~ msgstr "MARQUEE"
+
+#~ msgid "SCRAPE FOR"
+#~ msgstr "SCRAPE'UJ DLA"
+
+#~ msgid "PADTOKEY SETTINGS"
+#~ msgstr "USTAWIENIA PADTOKEY"
+
+#~ msgid "MANUAL SCRAPE"
+#~ msgstr "RĘCZNE SKRAPE'OWANIE"
+
+#~ msgid "INCLUDED SCRAPERS"
+#~ msgstr "DOŁĄCZONE SKRAPERY"
+
+#~ msgid "KODI MEDIA CENTER"
+#~ msgstr "CENTRUM MULTIMEDIÓW KODI"
+
+#~ msgid "KODI SETTINGS"
+#~ msgstr "USTAWIENIA KODI"
+
+#~ msgid "ENABLE KODI"
+#~ msgstr "WŁĄCZ KODI"
+
+#~ msgid "LAUNCH KODI AT BOOT"
+#~ msgstr "KODI PRZY STARCIE"
 
 #~ msgid "up/down"
 #~ msgstr "góra/dół"
@@ -4974,9 +5846,6 @@ msgstr[2] "%d sekund temu"
 
 #~ msgid "ENTER THE CODE TO UNLOCK THE CURRENT UI MODE"
 #~ msgstr "WPISZ KOD ABY ODBLOKOWAĆ BIEŻĄCY TRYB INTERFEJSU"
-
-#~ msgid "DEVELOPER"
-#~ msgstr "DEWELOPER"
 
 #~ msgid "ENABLE PUBLIC WEB ACCESS"
 #~ msgstr "WŁĄCZ DOSTĘP PUBLICZNY Z SIECI"

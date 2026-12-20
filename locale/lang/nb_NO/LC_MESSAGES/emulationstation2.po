@@ -15,6 +15,153 @@ msgstr ""
 "X-Generator: Poedit 3.5\n"
 "X-Loco-Parser: loco_parse_po\n"
 
+msgid "Searching for controllers..."
+msgstr ""
+
+#, c-format
+msgid "Pairing %s..."
+msgstr ""
+
+#, c-format
+msgid "%s paired"
+msgstr ""
+
+#, c-format
+msgid "Could not pair %s"
+msgstr ""
+
+msgid "DOWNLOADING"
+msgstr "LASTER NED"
+
+msgid "THEME INSTALLED SUCCESSFULLY"
+msgstr "TEMA INSTALLASJON VAR VELLYKKET"
+
+msgid "AN ERROR OCCURRED"
+msgstr "DET OPPSTO EN FEIL"
+
+msgid "THEME UNINSTALLED SUCCESSFULLY"
+msgstr "TEMA UINSTALLASJON VAR VELLYKKET"
+
+msgid "BEZELS INSTALLED SUCCESSFULLY"
+msgstr "INSTALLASJON AV RAMMER VELLYKKET"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "UINSTALLASJON AV RAMMER VELLYKKET"
+
+msgid "PACKAGE INSTALLED SUCCESSFULLY"
+msgstr "PAKKEN INSTALLERT VELLYKKET"
+
+msgid "PACKAGE REMOVED SUCCESSFULLY"
+msgstr "PAKKEN AVINSTALLERT VELLYKKET"
+
+msgid "FAVORITES"
+msgstr "FAVORITTER"
+
+msgid "GENRE"
+msgstr "SJANGER"
+
+msgid "TAG"
+msgstr ""
+
+msgid "FAMILY"
+msgstr "FAMILIE"
+
+msgid "PLAYERS"
+msgstr "SPILLERE"
+
+msgid "PUBLISHER/DEVELOPER"
+msgstr "UTGIVER/UTVIKLER"
+
+msgid "RATING"
+msgstr "RANGERING"
+
+msgid "YEAR"
+msgstr "ÅR"
+
+msgid "LANGUAGE"
+msgstr "SPRÅK"
+
+msgid "REGION"
+msgstr "REGION"
+
+msgid "KIDGAME"
+msgstr "BARNESPILL"
+
+msgid "ALREADY PLAYED"
+msgstr "ALLEREDE SPILLET"
+
+msgid "HAS ACHIEVEMENTS"
+msgstr "HAR PRESTASJONER"
+
+msgid "VERTICAL"
+msgstr "VERTIKALT"
+
+msgid "LIGHTGUN"
+msgstr "LYSVÅPEN"
+
+msgid "STEERING WHEEL"
+msgstr "RATT"
+
+msgid "TRACKBALL"
+msgstr "TRACKBALL"
+
+msgid "SPINNER"
+msgstr "SPINNER"
+
+msgid "DOWNLOADED"
+msgstr ""
+
+msgid "HAVING MEDIAS"
+msgstr "HAR MEDIA"
+
+msgid "MISSING MEDIAS"
+msgstr "MANGLENDE MEDIA"
+
+msgid "SEARCH"
+msgstr "SØK"
+
+msgid "FINISHED"
+msgstr "FERDIG"
+
+msgid "SLOW"
+msgstr ""
+
+msgid "NOT WORKING"
+msgstr ""
+
+msgid "BUGGY"
+msgstr ""
+
+msgid "LIKED"
+msgstr ""
+
+msgid "DISLIKED"
+msgstr ""
+
+msgid "UPDATE AVAILABLE"
+msgstr "OPPDATERING TILGJENGELIG"
+
+msgid "SCANNING BLUETOOTH"
+msgstr "SKANNER BLUETOOTH"
+
+msgid "Searching for devices..."
+msgstr "Søker etter enheter…"
+
+msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
+msgstr "BLUETOOTH SKANNING PÅGÅR ALLEREDE."
+
+msgid "FORMATTING DEVICE"
+msgstr "FORMATERER ENHET"
+
+msgid "Formatting"
+msgstr "Formaterer"
+
+msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
+msgstr "EN OMSTART KREVES FOR Å FULLFØRE OPERASJONEN"
+
+msgid "A DRIVE IS ALREADY BEING FORMATTED."
+msgstr "EN HARDDISK FORMATERES ALLEREDE."
+
 msgid "Searching"
 msgstr "Søker"
 
@@ -39,9 +186,6 @@ msgstr "Rangering"
 msgid "NO GAMES FOUND - SKIP"
 msgstr "INGEN SPILL FUNNET - HOPP OVER"
 
-msgid "AN ERROR OCCURRED"
-msgstr "DET OPPSTO EN FEIL"
-
 msgid "RETRY"
 msgstr "PRØV IGJEN"
 
@@ -60,26 +204,74 @@ msgstr "SØK ETTER"
 msgid "ACCEPT RESULT"
 msgstr "AKSEPTER RESULTAT"
 
-msgid "Full"
-msgstr "Full"
-
-msgid "Kiosk"
-msgstr "Kiosk"
-
-msgid "Kid"
-msgstr "Barn"
-
-msgid "Basic"
-msgstr "Grunnleggende"
-
-msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgid "SCROLL"
 msgstr ""
-"ADVARSEL: EMULATOREN/KJERNEN SOM ER SATT STØTTER IKKE DETTE SPILLETS "
-"FILFORMAT.\n"
-"VIL DU KJØRE DEN LIKEVEL?"
+
+msgid "ZOOM"
+msgstr "ZOOM"
+
+msgid "CLOSE"
+msgstr "LUKK"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "BACKUP USER DATA"
+msgstr "SIKKERHETSKOPIER BRUKERDATA"
+
+msgid "TARGET DEVICE"
+msgstr "MÅLENHET"
+
+msgid "NO DEVICE FOUND"
+msgstr "INGEN ENHETER FUNNET"
+
+msgid "START"
+msgstr "START"
+
+msgid "BACK"
+msgstr "TILBAKE"
+
+msgid "THE BEZEL PROJECT"
+msgstr "RAMME PROSJEKTET"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "VELG RAMMER SOM SKAL INSTALLERES/FJERNES"
+
+msgid "PLEASE WAIT"
+msgstr "VENNLIGST VENT"
+
+msgid "UPDATE"
+msgstr "OPPDATER"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' LAGT TIL I NEDLASTNINGSKØ"
+
+msgid "REMOVE"
+msgstr "FJERN"
+
+msgid "INSTALL"
+msgstr "INSTALLER"
+
+#, c-format
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ER I NEDLASTINGSKØ"
+
+msgid "DEVICE OPTIONS"
+msgstr "ENHETSVALG"
+
+msgid "DISCONNECT"
+msgstr "FRAKOBLE"
+
+msgid "CONNECT"
+msgstr "TILKOBLE"
+
+msgid "FORGET"
+msgstr "GLEM"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "ER DU SIKKER PÅ AT DU VIL GLEMME '%s' ?"
 
 msgid "YES"
 msgstr "JA"
@@ -87,447 +279,13 @@ msgstr "JA"
 msgid "NO"
 msgstr "NEI"
 
-msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
-msgstr ""
-"ADVARSEL: SYSTEMET MANGLER BIOS-FIL(ER), OG SPILLET FUNGERER KANSKJE IKKE "
-"RIKTIG.\n"
-"VIL DU KJØRE DET LIKEVEL?"
-
-msgid "Preloading UI"
-msgstr "Forhåndslaster UI"
-
-msgid "Loading theme"
-msgstr "Laster tema"
-
-msgid "Loading gamelists"
-msgstr "Oppdaterer spillliste"
-
-msgid "Loading..."
-msgstr "Laster…"
-
-msgid "MENU"
-msgstr "MENY"
-
-msgid "SYSTEM INFO"
-msgstr "SYSTEM INFO"
-
-msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
-msgstr "FEIL: HVERT SYSTEM ER SKJULT, VISER ALLE PÅ NYTT NÅ"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "QUICK SEARCH"
-msgstr "RASKT SØK"
-
-msgid "YOU ARE NOT CONNECTED TO A NETWORK"
-msgstr "DU ER IKKE KOBLET TIL ET NETTVERK"
-
-msgid "GO TO LETTER"
-msgstr "GÅ TIL BOKSTAV"
-
-msgid "COLLECTIONS"
-msgstr "SAMLINGER"
-
-msgid "GO TO MANUFACTURER"
-msgstr "GÅ TIL PRODUSENT"
-
-msgid "GO TO HARDWARE"
-msgstr "GÅ TIL MASKINVARE"
-
-msgid "GO TO DECADE"
-msgstr "GÅ TIL TIÅR"
-
-msgid "Unknown"
-msgstr "Ukjent"
-
-msgid "CONFIGURATION"
-msgstr "KONFIGURASJON"
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgstr "ER DU SIKKER PÅ AT DU VIL KOBLE TIL '%s' ?"
 
 #, c-format
-msgid "%i COLLECTION"
-msgid_plural "%i COLLECTIONS"
-msgstr[0] "%i SAMLING"
-msgstr[1] "%i SAMLINGER"
-
-#, c-format
-msgid "%i ITEM"
-msgid_plural "%i ITEMS"
-msgstr[0] "%i ELEMENT"
-msgstr[1] "%i ELEMENTER"
-
-#, c-format
-msgid "%i GAME"
-msgid_plural "%i GAMES"
-msgstr[0] "%i SPILL"
-msgstr[1] "%i SPILL"
-
-msgid "SELECT"
-msgstr "VELG"
-
-msgid "NETPLAY"
-msgstr "NETTSPILL"
-
-msgid "SEARCH"
-msgstr "SØK"
-
-msgid "RANDOM"
-msgstr "TILFELDIG"
-
-msgid "NAVIGATION BAR"
-msgstr "NAVIGASJONSBAR"
-
-msgid "FILES"
-msgstr "FILER"
-
-msgid "Last played"
-msgstr "Sist spilt"
-
-msgid "Times played"
-msgstr "Ganger spilt"
-
-msgid "Game time"
-msgstr "Spilletid"
-
-msgid "Favorite"
-msgstr "Favoritt"
-
-#, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] "Denne mappen inneholder %i spill, inkludert: %s"
-msgstr[1] "Denne mappen inneholder %i spill, inkludert: %s"
-
-msgid "FILTER GAMES BY TEXT"
-msgstr "FILTRER SPILL ETTER TEKST"
-
-msgid "Games similar to"
-msgstr "Spill lignende som"
-
-msgid "SYSTEM"
-msgstr "SYSTEM"
-
-msgid "CHOOSE"
-msgstr "VELG"
-
-msgid "BACK"
-msgstr "TILBAKE"
-
-msgid "SAVESTATES (HOLD)"
-msgstr "LAGRINGSTILSTAND (HOLD)"
-
-msgid "GAME OPTIONS (HOLD)"
-msgstr "SPILLVALG (HOLD)"
-
-msgid "OPTIONS"
-msgstr "VALG"
-
-msgid "GAME OPTIONS"
-msgstr "SPILLVALG"
-
-msgid "FAVORITE"
-msgstr "FAVORITT"
-
-msgid "SAVESTATES"
-msgstr "LAGRINGSTILSTAND"
-
-#, c-format
-msgid "Back to %s"
-msgstr "Tilbake til %s"
-
-msgid "No Entries Found"
-msgstr "Ingen oppføringer funnet"
-
-msgid "PAD TO KEYBOARD CONFIGURATION"
-msgstr "PAD TIL TASTATUR KONFIGURASJON"
-
-msgid "SELECT ACTIONS TO CHANGE"
-msgstr "VELG HANDLINGER SOM SKAL ENDRES"
-
-msgid "SAVE"
-msgstr "LAGRE"
-
-msgid "DELETE"
-msgstr "SLETT"
-
-msgid "CLOSE"
-msgstr "LUKK"
-
-msgid "PLAYER 1"
-msgstr "SPILLER 1"
-
-msgid "PLAYER 2"
-msgstr "SPILLER 2"
-
-msgid "PLAYER 3"
-msgstr "SPILLER 3"
-
-msgid "PLAYER 4"
-msgstr "SPILLER 4"
-
-msgid "COMBINATIONS"
-msgstr "KOMBINASJONER"
-
-msgid "MOUSE CURSOR"
-msgstr "MUSEPEKER"
-
-msgid "EMULATE MOUSE CURSOR"
-msgstr "EMULER MUSEPEKER"
-
-msgid "LEFT ANALOG STICK"
-msgstr "VENSTRE ANALOG PINNE"
-
-msgid "RIGHT ANALOG STICK"
-msgstr "HØYRE ANALOG PINNE"
-
-msgid "EDIT DESCRIPTION"
-msgstr "REDIGER BESKRIVELSE"
-
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ER DU SIKKER PÅ AT DU VIL SLETTE DENNE ?"
-
-msgid "DELETE MAPPING"
-msgstr "SLETT KARTLEGGING"
-
-msgid "SAVE CHANGES?"
-msgstr "LAGRE ENDRINGER?"
-
-msgid "ARE YOU SURE?"
-msgstr "ER DU SIKKER?"
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "RETROACHIEVEMENTS INNSTILLINGER"
-
-msgid "SETTINGS"
-msgstr "INNSTILLINGER"
-
-msgid "RETROACHIEVEMENTS"
-msgstr "RETROUTMERKELSER"
-
-msgid "USERNAME"
-msgstr "BRUKERNAVN"
-
-msgid "PASSWORD"
-msgstr "PASSORD"
-
-msgid "HARDCORE MODE"
-msgstr "HARDCORE MODUS"
-
-msgid "Disable loading states, rewind and cheats for more points."
-msgstr "Deaktiver load-state, spol tilbake og cheats for mer poeng."
-
-msgid "LEADERBOARDS"
-msgstr "LEDERTAVLER"
-
-msgid "Compete in high-score and best time leaderboards (requires hardcore)."
-msgstr "Konkurrer i toppscore og beste tid leaderboards (krever hardcore)."
-
-msgid "VERBOSE MODE"
-msgstr "DETALJERT MODUS"
-
-msgid "Show achievement progression on game launch and other notifications."
-msgstr "Vis prestasjons-progresjon ved spillstart og andre varsler."
-
-msgid "RICH PRESENCE"
-msgstr "RIKT NÆRVÆR"
-
-msgid "ENCORE MODE"
-msgstr "GJENTA-MODUS"
-
-msgid "Unlocked achievements can be earned again."
-msgstr "Ulåste prestasjoner kan fortjenes igjen."
-
-msgid "AUTOMATIC SCREENSHOT"
-msgstr "AUTOMATISK SKJERMBILDE"
-
-msgid "Automatically take a screenshot when an achievement is earned."
-msgstr "Ta automatisk et skjermbilde når en prestasjon er oppnådd."
-
-msgid "CHALLENGE INDICATORS"
-msgstr "UTFORDRINGSINDIKATORER"
-
-msgid ""
-"Shows icons in the bottom right corner when eligible achievements can be "
-"earned."
-msgstr ""
-"Viser ikoner i nedre høyre hjørne når kvalifiserte prestasjoner kan oppnås."
-
-msgid "UNOFFICIAL ACHIEVEMENTS"
-msgstr ""
-
-msgid "Enable unlocking of unofficial achievements."
-msgstr ""
-
-msgid "RETROACHIEVEMENTS UNLOCK SOUND"
-msgstr "RETROACHIEVEMENTS LÅS-OPP-LYD"
-
-msgid "none"
-msgstr "ingen"
-
-msgid "UNLOCK SOUND"
-msgstr "LÅS OPP LYD"
-
-msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
-msgstr "VIS RETROACHIEVEMENTS INNLEGG I HOVEDMENY"
-
-msgid "View your RetroAchievements stats right from the main menu!"
-msgstr "Se RetroAchievements-statistikken din rett fra hovedmenyen!"
-
-msgid "GAME INDEXES"
-msgstr "SPILL INDEKSER"
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr "INDEKSER SPILL VED OPPSTART"
-
-msgid "INDEX GAMES"
-msgstr "INDEKSER SPILL"
-
-msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
-msgstr "KUNNE IKKE AKTIVERE RETROACHIEVEMENTS:"
-
-msgid "KEYBOARDTOPADS"
-msgstr ""
-
-msgid "HOTKEYS"
-msgstr ""
-
-msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
-msgstr ""
-
-msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
-msgstr ""
-
-msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr ""
-
-msgid "go back"
-msgstr "gå tilbake"
-
-msgid "JOYSTICK NAME"
-msgstr ""
-
-msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr ""
-
-msgid "OVERLAYS"
-msgstr ""
-
-msgid "BRIGHTNESS CYCLE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr ""
-
-msgid "EXIT"
-msgstr ""
-
-msgid "PAUSE"
-msgstr ""
-
-msgid "COIN"
-msgstr ""
-
-msgid "FAST FORWARD"
-msgstr ""
-
-msgid "NEXT DISK"
-msgstr ""
-
-msgid "NEXT SLOT"
-msgstr ""
-
-msgid "PREVIOUS SLOT"
-msgstr ""
-
-msgid "RESET"
-msgstr "NULLSTILL"
-
-msgid "SAVE STATE"
-msgstr ""
-
-msgid "RESTORE STATE"
-msgstr ""
-
-msgid "REWIND"
-msgstr "SPOL TILBAKE"
-
-msgid "SCREEN LAYOUT"
-msgstr ""
-
-msgid "SCREENSHOT"
-msgstr "SKJERMBILDE"
-
-msgid "SWAP SCREEN"
-msgstr ""
-
-msgid "TRANSLATION"
-msgstr ""
-
-msgid "VOLUME DOWN"
-msgstr ""
-
-msgid "VOLUME UP"
-msgstr ""
-
-msgid "VOLUME MUTE"
-msgstr ""
-
-msgid "START RECORDING"
-msgstr ""
-
-msgid "STOP RECORDING"
-msgstr ""
-
-msgid "KEYBOARD TOGGLE"
-msgstr ""
-
-msgid "KEY ASSIGNED TWICE"
-msgstr ""
-
-msgid "ZOOM OUT"
-msgstr "ZOOM OUT"
-
-msgid "ZOOM IN"
-msgstr "ZOOM IN"
-
-msgid "MOVE"
-msgstr "FLYTT"
-
-msgid "ZOOM"
-msgstr "ZOOM"
-
-msgid "PLEASE WAIT"
-msgstr "VENNLIGST VENT"
-
-#, c-format
-msgid "%d of %d softcore points"
-msgstr "%d av %d softcore poeng"
-
-#, c-format
-msgid "%d of %d hardcore points"
-msgstr "%d av %d hardcore poeng"
-
-#, c-format
-msgid "%d%% (%d of %d)"
-msgstr "%d%% (%d av %d)"
-
-msgid "Softcore points"
-msgstr "Softcore poeng"
-
-msgid "Points (hardcore)"
-msgstr "Poeng (hardcore)"
-
-msgid "Rank"
-msgstr "Rang"
-
-msgid "VIEW DETAILS"
-msgstr "VISNINGSDETALJER"
-
-msgid "LAUNCH"
-msgstr "START"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgstr "ER DU SIKKER PÅ AT DU VIL KOBLE FRA '%s' ?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "BLUETOOTH ENHETSLISTE"
@@ -541,9 +299,6 @@ msgstr "INGEN BLUETOOTH ENHETER FUNNET"
 msgid " (Connected)"
 msgstr " (Tilkoblet)"
 
-msgid "REMOVE"
-msgstr "FJERN"
-
 msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH ENHETER HAR BLITT SLETTET."
 
@@ -551,469 +306,29 @@ msgstr "BLUETOOTH ENHETER HAR BLITT SLETTET."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "ER DU SIKKER PÅ AT DU VIL SLETTE '%s'?"
 
-msgid "NO MISSING BIOS FILES"
-msgstr "INGEN MANGLENDE BIOS FILER"
-
-msgid "MISSING BIOS CHECK"
-msgstr "MANGLENDE BIOS-KONTROLL"
-
-msgid "Installed systems"
-msgstr "Installerte systemer"
-
-msgid "All"
-msgstr "Alle"
-
-msgid "REFRESH"
-msgstr "FORFRISKE"
-
-msgid "refresh"
-msgstr "oppdater"
-
-msgid "NO MISSING BIOS"
-msgstr "INGEN MANGLENDE BIOS"
-
-msgid "GAMES TO INDEX"
-msgstr "SPILL Å INDEKSERE"
-
-msgid "ALL"
-msgstr "ALLE"
-
-msgid "ONLY MISSING"
-msgstr "KUN MANGLENDE"
-
-msgid "SYSTEMS INCLUDED"
-msgstr "SYSTEMER INKLUDERT"
-
-msgid "START"
-msgstr "START"
-
-msgid "REALLY UPDATE?"
-msgstr "VIL DU VIRKELIG OPPDATERE?"
-
-#, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"DU BRUKER FOR ØYEBLIKKET VERSJON %s\n"
-"VIL DU OPPDATERE TIL VERSJON %s?"
-
-#, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"UOFFISIELLE SYSTEM-ENDRINGER OPPDAGET.\n"
-"OPPGRADERING KAN ØDELEGGE SYSTEMET DITT.\n"
-"VIL DU OPPGRADERE TIL VERSJON %s ?"
-
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "NETTVERKSTILKOBLING PÅKREVET"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "SYSTEMET ER OPPDATERT"
-
-#, c-format
-msgid "UPDATING %s"
-msgstr "OPPDATERER %s"
-
-msgid "UPDATE IS READY"
-msgstr "OPPDATERING ER KLAR"
-
-msgid "REBOOT TO APPLY"
-msgstr "OMSTART FOR Å BRUKE"
-
-msgid "NOT PAIRED"
-msgstr ""
-
-msgid "PAIRED"
-msgstr ""
-
-msgid "PAIRED AS"
-msgstr ""
-
-msgid "ROMM"
-msgstr ""
-
-msgid "SERVER"
-msgstr "SERVER"
-
-msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
-
-msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
-
-msgid "ACCOUNT"
-msgstr "KONTO"
-
-msgid "STATUS"
-msgstr ""
-
-msgid "PAIR THIS DEVICE"
-msgstr ""
-
-msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
-msgstr ""
-
-msgid "PAUSED"
-msgstr ""
-
-msgid "SYNCHRONIZING..."
-msgstr ""
-
-msgid "SYNC STATUS"
-msgstr ""
-
-msgid "SYNCHRONIZE NOW"
-msgstr ""
-
-msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
-
-msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
-
-msgid "APPLY LIBRARY CHANGES"
-msgstr ""
-
-msgid "SYSTEMS"
-msgstr "KONSOLLER"
-
-msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
-
-msgid "CHECKING BIOS FILES..."
-msgstr ""
-
-msgid "BIOS FROM ROMM"
-msgstr ""
-
-msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
-
-msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
-
-msgid "FAILED DOWNLOADS"
-msgstr ""
-
-msgid "LIBRARY MANAGEMENT"
-msgstr ""
-
-msgid "Media, favorites, play time, cache"
-msgstr ""
-
-msgid "SERVER & ACCOUNT"
-msgstr ""
-
-msgid "MEDIA"
-msgstr ""
-
-msgid "SYNC FROM LIBRARY"
-msgstr ""
-
-msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
-
-msgid "Besides the media synced from the library"
-msgstr ""
-
-msgid "IMAGE SHOWN"
-msgstr ""
-
-msgid "AUTOMATIC"
-msgstr ""
-
-msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr ""
-
-msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
-
-msgid "SYNC FAVORITES"
-msgstr ""
-
-msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
-
-msgid "Send the play time of RomM games to RomM."
-msgstr ""
-
-msgid "Pair this device again to allow it."
-msgstr ""
-
-msgid "Refused by RomM: pair this device again."
-msgstr ""
-
-msgid "SYNC PLAY TIME"
-msgstr ""
-
-msgid "SYNC SAVES"
-msgstr ""
-
-msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
-
-msgid "STORAGE"
-msgstr "LAGRING"
-
-msgid "USED"
-msgstr ""
-
-msgid "MEDIA CACHE SIZE"
-msgstr ""
-
-msgid "UNLIMITED"
-msgstr ""
-
-msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
-
-msgid "CLEANING UP..."
-msgstr ""
-
-msgid "FILES REMOVED"
-msgstr ""
-
-msgid "SPACE FREED"
-msgstr ""
-
-msgid "MAINTENANCE"
-msgstr ""
-
-msgid "FULL RESYNC"
-msgstr ""
-
-msgid "UNPAIR THIS DEVICE"
-msgstr ""
-
-msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
-
-msgid "CONTACTING THE SERVER..."
-msgstr ""
-
-msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
-
-msgid "ROMM PAIRING CODE"
-msgstr ""
-
-msgid "PAIRING..."
-msgstr ""
-
-msgid "PAIRING FAILED"
-msgstr ""
-
-msgid "PAIRED WITH ROMM"
-msgstr ""
-
-msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
-
-msgid "ROMM SYSTEMS"
-msgstr ""
-
-msgid "GAMES"
-msgstr ""
-
-msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
-
-msgid "CANCELLING..."
-msgstr ""
-
-msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
-
-msgid "UNPAUSE SYNC"
-msgstr ""
-
-msgid "CANCEL SYNC"
-msgstr ""
-
-msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
-
-msgid "PAUSE SYNC"
-msgstr ""
-
-msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
-
-msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
-
-msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
-
-msgid ""
-"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
-
-msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
-
-msgid "DOWNLOAD AGAIN"
-msgstr ""
-
-#, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
-
-msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
-
-msgid "ROMM COLLECTIONS"
-msgstr ""
-
-msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
-
-msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
-
-msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
-
-msgid "DOWNLOAD"
-msgstr ""
-
-msgid "SMART COLLECTION"
-msgstr ""
-
-msgid "SERVER ADDRESS"
-msgstr ""
-
-msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
-
-#, c-format
-msgid ""
-"This device will be unpaired from %s and its library removed from the game "
-"lists. Downloaded games and saves are kept."
-msgstr ""
-
-msgid "CHANGE AND PAIR"
-msgstr ""
-
-msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
-
-msgid ""
-"UNPAIR THIS DEVICE FROM ROMM?\n"
-"DOWNLOADED GAMES ARE KEPT."
-msgstr ""
-
-msgid "INSTALLING"
-msgstr ""
-
-msgid "SYNCING FROM ROMM"
-msgstr ""
-
-msgid "GAMES DOWNLOADED"
-msgstr ""
-
-msgid "DOWNLOAD CANCELLED"
-msgstr ""
-
-msgid "CONNECT TO NETPLAY"
-msgstr "KOBLE TIL NETPLAY"
-
-msgid "Select a game lobby to join"
-msgstr "Velg en spill-lobby å bli med i"
-
-msgid "FAILED"
-msgstr "FEILET"
-
-msgid "UNKNOWN ROM VERSION"
-msgstr "UKJENT ROM VERSJON"
-
-msgid "DIFFERENT ROM"
-msgstr "FORSKJELLIG FRA"
-
-msgid "SAME ROM"
-msgstr "SAMME ROM"
-
-msgid "UNAVAILABLE CORE"
-msgstr "UTILGJENGELIG KJERNE"
-
-msgid "LAN GAMES"
-msgstr ""
-
-msgid "AVAILABLE GAMES"
-msgstr "TILGJENGELIGE SPILL"
-
-msgid "ONLINE GAMES"
-msgstr ""
-
-msgid "UNAVAILABLE GAMES"
-msgstr "UTILGJENGELIG SPILL"
-
-msgid "NO GAMES FOUND"
-msgstr "INGEN SPILL FUNNET"
-
-msgid "JOIN GAME"
-msgstr "BLI MED I SPILLET"
-
-msgid "WATCH GAME"
-msgstr "SE PÅ SPILL"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "INNHOLDSNEDLASTER"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "VELG INNHOLD SOM SKAL INSTALLERES/FJERNES"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "OPPDATERT INSTALLERT INNHOLD"
-
-msgid "No items"
-msgstr "Ingen elementer"
-
-msgid "MISC"
-msgstr "DIVERSE"
-
-msgid "UPDATE"
-msgstr "OPPDATER"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' LAGT TIL I NEDLASTNINGSKØ"
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "UINSTALLASJON LAGT TIL I KØ"
-
-msgid "INSTALL"
-msgstr "INSTALLER"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ER I NEDLASTINGSKØ"
-
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "PAR EN BLUETOOTH ENHET"
-
-msgid "SCANNING BLUETOOTH"
-msgstr "SKANNER BLUETOOTH"
 
 msgid "PAIR"
 msgstr "PAR"
 
-msgid "FINISHED"
-msgstr "FERDIG"
+msgid "FAVORITE SONGS"
+msgstr "FAVORITTSANGER"
+
+msgid "FILE BROWSER"
+msgstr "FILUTFORSKER"
+
+msgid "RESET"
+msgstr "NULLSTILL"
+
+msgid "PARENT FOLDER"
+msgstr "FORELDREMAPPE"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "SKJERMBILDEMAPPE"
+
+msgid "SELECT"
+msgstr "VELG"
 
 msgid "FILTER GAMELIST BY"
 msgstr "FILTRER SPILLLISTE ETTER"
@@ -1027,14 +342,35 @@ msgstr "NULLSTILL ALLE FILTRE"
 msgid "FIND GAMES"
 msgstr "FINN SPILL"
 
+msgid "Unknown"
+msgstr "Ukjent"
+
+msgid "SYSTEMS"
+msgstr "KONSOLLER"
+
+msgid "INDEX GAMES"
+msgstr "INDEKSER SPILL"
+
+msgid "GAMES TO INDEX"
+msgstr "SPILL Å INDEKSERE"
+
+msgid "ALL"
+msgstr "ALLE"
+
+msgid "ONLY MISSING"
+msgstr "KUN MANGLENDE"
+
+msgid "SYSTEMS INCLUDED"
+msgstr "SYSTEMER INKLUDERT"
+
 msgid "INSTALL ON A NEW DISK"
 msgstr "INSTALLER PÅ NY DISK"
 
-msgid "TARGET DEVICE"
-msgstr "MÅLENHET"
-
 msgid "TARGET ARCHITECTURE"
 msgstr "MÅLARKITEKTUR"
+
+msgid "ARE YOU SURE?"
+msgstr "ER DU SIKKER?"
 
 msgid "NETWORK REQUIRED"
 msgstr "NETTVERK KREVES"
@@ -1097,226 +433,373 @@ msgstr ""
 msgid "START THE INSTALL?"
 msgstr ""
 
-msgid "VIEW OPTIONS"
-msgstr "VIS VALG"
+msgid "ADD COMBINATION KEY"
+msgstr "LEGG TIL KOMBINASJONSNØKKEL"
 
-msgid "NAVIGATION"
-msgstr "NAVIGASJON"
-
-msgid "OTHER FILTERS"
-msgstr "ANDRE FILTRE"
-
-msgid "SELECT RANDOM GAME"
-msgstr "VELG TILFELDIG SPILL"
-
-msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
-msgstr "HOPP TIL SPILL SOM BEGYNNER PÅ BOKSTAV"
-
-msgid "SORT GAMES BY"
-msgstr "SORTER SPILL ETTER"
-
-msgid "DYNAMIC COLLECTION"
-msgstr "DYNAMISK SAMLING"
-
-msgid "CUSTOM COLLECTION"
-msgstr "EGENDEFINERT SAMLING"
-
-msgid "DELETE COLLECTION"
-msgstr "SLETT SAMLING"
-
-msgid "COLLECTION"
-msgstr "SAMLING"
-
-msgid "CREATE NEW DYNAMIC COLLECTION"
-msgstr "LAG NY DYNAMISK SAMLING"
-
-msgid "GAMELIST VIEW STYLE"
-msgstr "SPILLELISTE VISNINGSSTIL"
-
-msgid "automatic"
-msgstr "automatisk"
-
-msgid "VIEW CUSTOMIZATION"
-msgstr "Se tilpasning"
-
-msgid "VIEW PAD TO KEYBOARD INFORMATION"
-msgstr "SE PAD TIL TASTATURINFORMASJON"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "AVANSERTE SYSTEMVALG"
-
-msgid "RESET FILTERS"
-msgstr "NULLSTILL FILTRE"
-
-msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
-msgstr "DENNE FUNKSJONEN ER DEAKTIVERT MENS SKRAPEREN KJØRER"
-
-msgid "New Collection Name"
-msgstr "Nytt navn på samling"
-
-msgid "THEMES DOWNLOADER"
-msgstr "TEMANEDLASTER"
-
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "VELG TEMAER SOM SKAL INSTALLERES/FJERNES"
-
-msgid "Installed"
-msgstr "Installert"
-
-msgid "Available"
-msgstr "Tilgjengelig"
-
-msgid "THEME UNINSTALLED SUCCESSFULLY"
-msgstr "TEMA UINSTALLASJON VAR VELLYKKET"
-
-msgid "CURRENT THEME"
-msgstr "NÅVÆRENDE TEMA"
-
-msgid "Points"
-msgstr "Poeng"
-
-msgid "Unlocked on"
-msgstr "Låst-opp på"
-
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "DETTE SPILLET HAR INGEN PRESTASJONER ENDA"
-
-msgid "Achievements (softcore)"
-msgstr "Prestasjoner(softcore)"
-
-msgid "Achievements (hardcore)"
-msgstr "Prestasjoner(hardcore)"
-
-#, c-format
-msgid "%d%% complete"
-msgstr "%d%% ferdig"
-
-msgid "GAME MEDIA"
-msgstr "SPILL MEDIA"
-
-msgid "VIEW GAME MANUAL"
-msgstr "SE SPILLHÅNDBOK"
-
-msgid "VIEW GAME MAGAZINE"
-msgstr "SE SPILLMAGASIN"
-
-msgid "VIEW GAME MAP"
-msgstr "VIS SPILL KART"
-
-msgid "VIEW FULLSCREEN VIDEO"
-msgstr "VIS FULLSKJERMSVIDEO"
-
-msgid "VIEW GAME MEDIA"
-msgstr "VIS SPILL MEDIA"
-
-msgid "CURRENT CORE IS NOT COMPATIBLE"
-msgstr "NÅVÆRENDE KJERNE ER IKKE KOMPATIBEL"
-
-msgid "COMPATIBLE CORE(S)"
-msgstr "KOMPATIBLE KJERNE(R)"
-
-msgid "VIEW THIS GAME'S ACHIEVEMENTS"
-msgstr "SE DETTE SPILLETS PRESTASJONER"
-
-msgid "GAME"
-msgstr "SPILL"
-
-msgid "OPEN"
-msgstr "ÅPNE"
-
-msgid "START A NETPLAY GAME"
-msgstr "START ET NETTSPILL"
-
-msgid "START GAME"
-msgstr "START SPILL"
-
-msgid "HOST A NETPLAY GAME"
-msgstr "VERT ET NETTSPILL"
-
-msgid "PUBLICLY ANNOUNCE GAME"
-msgstr "OFFENTLIG KUNNGJØR SPILLET"
-
-msgid "PLAYER PASSWORD"
-msgstr "SPILLER PASSORD"
-
-msgid "VIEWER PASSWORD"
-msgstr "SEERPASSORD"
-
-msgid "FIND SIMILAR GAMES..."
-msgstr "FINN LIGNENDE SPILL…"
-
-msgid "DOWNLOAD FROM ROMM"
+msgid "KEYBOARDTOPADS"
 msgstr ""
 
-msgid "GAME DOWNLOADED"
+msgid "PLAYER 1"
+msgstr "SPILLER 1"
+
+msgid "PLAYER 2"
+msgstr "SPILLER 2"
+
+msgid "PLAYER 3"
+msgstr "SPILLER 3"
+
+msgid "PLAYER 4"
+msgstr "SPILLER 4"
+
+msgid "HOTKEYS"
 msgstr ""
 
-msgid "DELETE ITEM"
-msgstr "SLETT ELEMENT"
-
-msgid "DELETE GAME"
-msgstr "SLETT SPILL"
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"DETTE VIL SLETTE DEN FAKTISKE SPILLFILEN(E)!\n"
-"ER DU SIKKER?"
-
-msgid "NFC"
+msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
 msgstr ""
 
-msgid "WRITE AN NFC TAG FOR THIS GAME"
+msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
+msgstr ""
+
+msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
+msgstr ""
+
+msgid "go back"
+msgstr "gå tilbake"
+
+msgid "JOYSTICK NAME"
+msgstr ""
+
+msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
+msgstr ""
+
+msgid "OVERLAYS"
+msgstr ""
+
+msgid "BRIGHTNESS CYCLE"
+msgstr ""
+
+msgid "CONTROL CENTER"
+msgstr ""
+
+msgid "EXIT"
+msgstr ""
+
+msgid "PAUSE"
+msgstr ""
+
+msgid "MENU"
+msgstr "MENY"
+
+msgid "FILES"
+msgstr "FILER"
+
+msgid "COIN"
+msgstr ""
+
+msgid "FAST FORWARD"
+msgstr ""
+
+msgid "NEXT DISK"
+msgstr ""
+
+msgid "NEXT SLOT"
+msgstr ""
+
+msgid "PREVIOUS SLOT"
+msgstr ""
+
+msgid "SAVE STATE"
+msgstr ""
+
+msgid "RESTORE STATE"
+msgstr ""
+
+msgid "REWIND"
+msgstr "SPOL TILBAKE"
+
+msgid "SCREEN LAYOUT"
+msgstr ""
+
+msgid "SCREENSHOT"
+msgstr "SKJERMBILDE"
+
+msgid "SWAP SCREEN"
+msgstr ""
+
+msgid "TRANSLATION"
+msgstr ""
+
+msgid "VOLUME DOWN"
+msgstr ""
+
+msgid "VOLUME UP"
+msgstr ""
+
+msgid "VOLUME MUTE"
+msgstr ""
+
+msgid "START RECORDING"
+msgstr ""
+
+msgid "STOP RECORDING"
+msgstr ""
+
+msgid "KEYBOARD TOGGLE"
+msgstr ""
+
+msgid "KEY ASSIGNED TWICE"
 msgstr ""
 
 #, c-format
-msgid ""
-"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
-"'%s'\n"
-"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgid "LINK %s ACCOUNT"
 msgstr ""
 
-msgid "WRITE"
+msgid "STARTING THE SERVICE..."
 msgstr ""
 
-msgid "PLACE A TAG ON THE WRITER..."
+msgid "ENTER DETAILS"
 msgstr ""
 
-msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "PARIS"
+msgstr ""
+
+msgid "OSAKA"
+msgstr ""
+
+msgid "SEOUL"
+msgstr ""
+
+msgid "NETPLAY SETTINGS"
+msgstr "NETPLAY INNSTILLINGER"
+
+msgid "SETTINGS"
+msgstr "INNSTILLINGER"
+
+msgid "ENABLE NETPLAY"
+msgstr "AKTIVER NETPLAY"
+
+msgid "NICKNAME"
+msgstr "KALLENAVN"
+
+msgid "OPTIONS"
+msgstr "VALG"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr ""
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr ""
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "VIS KUN RELAY-SERVER SPILL"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Relay-server-spill har tilgangen større sjanse for å lykkes."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "VIS UTILGJENGELIGE SPILL"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Vis rom for spill som ikke finnes på denne maskinen."
+
+msgid "GAME INDEXES"
+msgstr "SPILL INDEKSER"
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr "INDEKSER SPILL VED OPPSTART"
+
+msgid "USE RELAY SERVER"
+msgstr "BRUK RELÆSERVER"
+
+msgid "NONE"
+msgstr "INGEN"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM"
+msgstr "EGENDEFINERT"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "EGENDEFINERT RELAY SERVER"
+
+msgid "CONNECTED"
+msgstr "TILKOBLET"
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "NETWORK SETTINGS"
+msgstr "NETTVERKSINSTILLINGER"
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "ENABLE WI-FI"
+msgstr "AKTIVER WI-FI"
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "IP ADDRESS"
+msgstr "IP ADRESSE"
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
 msgstr ""
 
 #, c-format
-msgid "REMOVE FROM %s"
-msgstr "FJERN FRA %s"
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
+
+msgid "THE OPERATION FAILED."
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "REFRESH"
+msgstr "FORFRISKE"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "INGEN WI-FI-NETTVERK FUNNET"
+
+msgid "SIGNAL"
+msgstr ""
+
+msgid "SECURED"
+msgstr ""
+
+msgid "SAVED"
+msgstr ""
+
+msgid "NOT SUPPORTED"
+msgstr ""
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "SØKER WI-FI-NETTVERK"
+
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
+
+msgid "WI-FI KEY"
+msgstr "NETTVERKSPASSORD"
 
 #, c-format
-msgid "ADD TO %s"
-msgstr "LEGG TIL %s"
+msgid "CONNECTING TO %s"
+msgstr ""
 
-msgid "FAVORITES"
-msgstr "FAVORITTER"
+#, c-format
+msgid "COULD NOT CONNECT TO '%s'."
+msgstr ""
 
-msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "LAGT TIL EGENDEFINERT SAMLING."
+msgid "COULD NOT DISCONNECT."
+msgstr ""
 
-msgid "SCRAPE"
-msgstr "SØK"
+#, c-format
+msgid "COULD NOT FORGET '%s'."
+msgstr ""
 
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "REDIGER PADTOKEY PROFIL"
+msgid "INSTALLING"
+msgstr ""
 
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "LAG PADTOKEY PROFIL"
+msgid "SYNCING FROM ROMM"
+msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "AVANSERTE SPILLVALG"
+msgid "GAMES"
+msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "REDIGER MAPPE METADATA"
+msgid "GAMES DOWNLOADED"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "ENDRE DETTE SPILLETS METADATA"
+msgid "FAILED DOWNLOADS"
+msgstr ""
+
+msgid "DOWNLOAD CANCELLED"
+msgstr ""
+
+msgid "CHECKING BIOS FILES..."
+msgstr ""
+
+msgid "BIOS FROM ROMM"
+msgstr ""
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr ""
+
+msgid "PAIR WITH ROMM"
+msgstr ""
+
+msgid "CONTACTING THE SERVER..."
+msgstr ""
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr ""
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr ""
+
+msgid "PAIRED WITH ROMM"
+msgstr ""
+
+msgid "PAIRING FAILED"
+msgstr ""
 
 msgid "SYNCING SAVES WITH ROMM..."
 msgstr ""
@@ -1400,6 +883,298 @@ msgstr ""
 msgid "PLAY WITHOUT SYNCING"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "INFODATABASE"
+
+msgid "SCRAPE"
+msgstr "SØK"
+
+msgid "RESOURCES"
+msgstr ""
+
+msgid "ACCOUNTS"
+msgstr "KONTOER"
+
+msgid "FILTERS"
+msgstr "FILTRE"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "SPILL Å SKRAPE FOR"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "SPILL SOM MANGLER NOE MEDIA"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "SPILL SOM MANGLER ALL MEDIA"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "IGNORER NYLIG SKRAPEDE SPILL"
+
+msgid "LAST DAY"
+msgstr "SISTE DAG"
+
+msgid "LAST WEEK"
+msgstr "SIST UKE"
+
+msgid "LAST 15 DAYS"
+msgstr "SISTE 15 DAGER"
+
+msgid "LAST MONTH"
+msgstr "SISTE MÅNED"
+
+msgid "LAST 3 MONTHS"
+msgstr "SISTE 3 MÅNEDER"
+
+msgid "LAST YEAR"
+msgstr "SIST ÅR"
+
+msgid "SCRAPE NOW"
+msgstr "SØK NÅ"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr "FORTRUKKET REGION"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "SHORT NAME"
+msgstr "KORT NAVN"
+
+msgid "OVERWRITE NAMES"
+msgstr "SKRIV OVER NAVN"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "SKRIV OVER BESKRIVELSER"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "SKRIV OVER MEDIA"
+
+msgid "SCREENSCRAPER"
+msgstr ""
+
+msgid "USERNAME"
+msgstr "BRUKERNAVN"
+
+msgid "PASSWORD"
+msgstr "PASSORD"
+
+msgid "IGDB"
+msgstr ""
+
+msgid "CLIENT ID"
+msgstr ""
+
+msgid "CLIENT SECRET"
+msgstr ""
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"ADVARSEL: NOEN AV DE VALGTE SYSTEMENE DINE HAR IKKE ET PLATTFORMSETT. "
+"RESULTATER KAN VÆRE FOR ULIKE SYSTEMER!\n"
+"FORTSETT UANSETT?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "INGEN SPILL MATCHER DISSE KRITERIENE."
+
+msgid "INFORMATION"
+msgstr "INFORMASJON"
+
+msgid "VERSION"
+msgstr "VERSJON"
+
+msgid "USER DISK USAGE"
+msgstr "BRUK AV DISKPLASS"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "BRUK AV DISKPLASS"
+
+msgid "DISK USAGE"
+msgstr ""
+
+msgid "SYSTEM"
+msgstr "SYSTEM"
+
+msgid "VIDEO DRIVER"
+msgstr "VIDEO DRIVER"
+
+msgid "REALLY UPDATE?"
+msgstr "VIL DU VIRKELIG OPPDATERE?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"DU BRUKER FOR ØYEBLIKKET VERSJON %s\n"
+"VIL DU OPPDATERE TIL VERSJON %s?"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"UOFFISIELLE SYSTEM-ENDRINGER OPPDAGET.\n"
+"OPPGRADERING KAN ØDELEGGE SYSTEMET DITT.\n"
+"VIL DU OPPGRADERE TIL VERSJON %s ?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "NETTVERKSTILKOBLING PÅKREVET"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "SYSTEMET ER OPPDATERT"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "OPPDATERER %s"
+
+msgid "UPDATE IS READY"
+msgstr "OPPDATERING ER KLAR"
+
+msgid "REBOOT TO APPLY"
+msgstr "OMSTART FOR Å BRUKE"
+
+msgid "INPUT MANUALLY"
+msgstr "MANUELL INNTASTING"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+msgid "dim"
+msgstr "demp"
+
+msgid "black"
+msgstr "svart"
+
+msgid "random video"
+msgstr "tilfeldig video"
+
+msgid "slideshow"
+msgstr "lysbildefremvisning"
+
+msgid "suspend"
+msgstr "suspender"
+
+msgid "always"
+msgstr "alltid"
+
+msgid "start & end"
+msgstr "start & stopp"
+
+msgid "never"
+msgstr "aldri"
+
+msgid "none"
+msgstr "ingen"
+
+msgid "systems"
+msgstr "systemer"
+
+msgid "random"
+msgstr "tilfeldig"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "SKJERMSPARERINNSTILLINGER"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "SKJERMSPARER ETTER"
+
+msgid "SCREENSAVER TYPE"
+msgstr "SKJERMSPARER OPPFØRSEL"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "STOPP MUSIKK PÅ SKJERMSPARER"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "TILFELDIGE VIDEO SKJERMSPARERINNSTILLINGER"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "VIDEOVARIGHET (SEK)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "BRUK OMX SPILLER FOR SKJERMSPARER"
+
+msgid "SHOW GAME INFO"
+msgstr "VIS SPILL INFORMASJON"
+
+msgid "SHOW DATE TIME"
+msgstr ""
+
+msgid "DATE FORMAT"
+msgstr ""
+
+msgid "TIME FORMAT"
+msgstr ""
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "BRUK MARQUEE SOM SPILL INFO"
+
+msgid "DECORATION SET USED"
+msgstr "BRUKTE DEKORASJONSETT"
+
+msgid "STRETCH VIDEOS"
+msgstr "STREKK VIDEOER"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "DEMP VIDEO LYD"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "SKJERMSPARER KONTROLL"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "BRUK EGENDEFINERTE VIDEOER"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "EGENDEFINERT VIDEO MAPPE"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "BRUK VIDEOER I UNDERMAPPER AV EGENDEFINERT MAPPE"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "EGENDEFINERTE VIDEO FILENDELSER"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "INNSTILLINGER FOR SKJERMSPARER SLIDEVISNING"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "BILDEVARIGHET (SEKUND)"
+
+msgid "STRETCH IMAGES"
+msgstr "STREKK BILDER"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "BRUK EGENDEFINERTE BILDER"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "EGENDEFINERT BILDE KATALOG"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "BRUK BILDER I UNDERMAPPER AV TILPASSET KATALOG"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "TILPASSET BILDEFIL-ENDELSE"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "INNSTILLINGER FOR SPILL SAMLING"
 
@@ -1415,6 +1190,9 @@ msgstr "GRUPPERTE SYSTEM"
 msgid "CREATE CUSTOM COLLECTION"
 msgstr "LAG EGENDEFINERT SAMLING"
 
+msgid "New Collection Name"
+msgstr "Nytt navn på samling"
+
 msgid "ENTER NAME"
 msgstr "SKRIV NAVN"
 
@@ -1423,6 +1201,9 @@ msgstr "LAG FRA TEMA"
 
 msgid "CREATE NEW EDITABLE COLLECTION"
 msgstr "LAG NY REDIGERBAR SAMLING"
+
+msgid "CREATE NEW DYNAMIC COLLECTION"
+msgstr "LAG NY DYNAMISK SAMLING"
 
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "SORTER SAMLING OG SYSTEM"
@@ -1451,9 +1232,6 @@ msgstr "SORTER SYSTEMER"
 msgid "START ON SYSTEM"
 msgstr "START PÅ SYSTEM"
 
-msgid "NONE"
-msgstr "INGEN"
-
 msgid "RESTORE LAST SELECTED"
 msgstr "GJENOPPRETT SISTE VALGTE"
 
@@ -1481,6 +1259,9 @@ msgstr "IKKE VIS GRUPPER MED KUN ETT SYSTEM"
 msgid "UPDATE GAMELISTS"
 msgstr "OPPDATER SPILLLISTE"
 
+msgid "Loading..."
+msgstr "Laster…"
+
 msgid "SELECT COLLECTIONS"
 msgstr "VELG SAMLINGER"
 
@@ -1505,14 +1286,75 @@ msgstr "DYNAMISKE SAMLINGER"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "EGENDEFINERT SPILLSAMLING"
 
-msgid "ADD COMBINATION KEY"
-msgstr "LEGG TIL KOMBINASJONSNØKKEL"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
 
-msgid "BACKUP USER DATA"
-msgstr "SIKKERHETSKOPIER BRUKERDATA"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS INNSTILLINGER"
 
-msgid "NO DEVICE FOUND"
-msgstr "INGEN ENHETER FUNNET"
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "HARDCORE MODUS"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr "%d%% ferdig"
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "DETTE SPILLET HAR INGEN PRESTASJONER ENDA"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "START"
+
+msgid "CONTENT DOWNLOADER"
+msgstr "INNHOLDSNEDLASTER"
+
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "VELG INNHOLD SOM SKAL INSTALLERES/FJERNES"
+
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "OPPDATERT INSTALLERT INNHOLD"
+
+msgid "No items"
+msgstr "Ingen elementer"
+
+msgid "MISC"
+msgstr "DIVERSE"
+
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "UINSTALLASJON LAGT TIL I KØ"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "INGEN MANGLENDE BIOS FILER"
+
+msgid "MISSING BIOS CHECK"
+msgstr "MANGLENDE BIOS-KONTROLL"
+
+msgid "Installed systems"
+msgstr "Installerte systemer"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "refresh"
+msgstr "oppdater"
+
+msgid "NO MISSING BIOS"
+msgstr "INGEN MANGLENDE BIOS"
 
 msgid "Unable to download"
 msgstr ""
@@ -1528,6 +1370,15 @@ msgstr "PÅ"
 
 msgid "OFF"
 msgstr "AV"
+
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "CHOOSE"
+msgstr "VELG"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLLINNSTILLINGER"
@@ -1576,20 +1427,6 @@ msgstr ""
 msgid "WHITE"
 msgstr "HVIT"
 
-msgid "CONTROLLER MAPPING"
-msgstr "KONTROLLKARTLEGGING"
-
-msgid ""
-"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
-"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
-msgstr ""
-"DU SKAL KARTLEGGE EN KONTROLL BASERT PÅ KNAPPENS POSISJON, IKKE DEN FYSISKE "
-"ETIKETTEN. HVIS DU IKKE HAR EN SPESIELL KNAPP FOR HURTIGTAST, BRUK SELECT-"
-"KNAPPEN. HOPP OVER ALLE KNAPPER/PINNER DU IKKE HAR VED Å HOLDE INN EN KNAPP. "
-"TRYKK PÅ SØR-KNAPPEN FOR Å BEKREFTE NÅR FERDIG."
-
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN PISTOL INNSTILLINGER"
 
@@ -1610,9 +1447,6 @@ msgstr "PAR BLUETOOTH PAD-ER AUTOMATISK"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "PAR EN BLUETOOTH ENHET MANUELT"
-
-msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
-msgstr "BLUETOOTH SKANNING PÅGÅR ALLEREDE."
 
 msgid "DISPLAY OPTIONS"
 msgstr "VISNINGSVALG"
@@ -1680,9 +1514,6 @@ msgstr ""
 msgid "COLOR PRESET"
 msgstr ""
 
-msgid "CUSTOM"
-msgstr "EGENDEFINERT"
-
 msgid "LED BRIGHTNESS"
 msgstr "LED LYSSTYRKE"
 
@@ -1691,6 +1522,23 @@ msgstr "standard"
 
 msgid "NOT CONNECTED"
 msgstr "FRAKOBLET"
+
+msgid "CONTROLLER MAPPING"
+msgstr "KONTROLLKARTLEGGING"
+
+msgid ""
+"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
+"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
+"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+"DU SKAL KARTLEGGE EN KONTROLL BASERT PÅ KNAPPENS POSISJON, IKKE DEN FYSISKE "
+"ETIKETTEN. HVIS DU IKKE HAR EN SPESIELL KNAPP FOR HURTIGTAST, BRUK SELECT-"
+"KNAPPEN. HOPP OVER ALLE KNAPPER/PINNER DU IKKE HAR VED Å HOLDE INN EN KNAPP. "
+"TRYKK PÅ SØR-KNAPPEN FOR Å BEKREFTE NÅR FERDIG."
+
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -1828,9 +1676,6 @@ msgstr ""
 msgid "BORDER SIZE"
 msgstr "KANT STØRRELSE"
 
-msgid "AUTO"
-msgstr "AUTO"
-
 msgid "THIN"
 msgstr "TYNN"
 
@@ -1936,302 +1781,245 @@ msgstr "VENSTRE"
 msgid "RIGHT"
 msgstr "HØYRE"
 
-msgid "PAIR WITH ROMM"
+msgid "MONTH"
 msgstr ""
 
-msgid "THE PAIRING REQUEST WAS DENIED"
+msgid "DECADE"
 msgstr ""
 
-msgid "THE PAIRING CODE EXPIRED"
+msgid "GO"
 msgstr ""
 
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgid "ZOOM IN"
+msgstr "ZOOM IN"
+
+msgid "ZOOM OUT"
+msgstr "ZOOM OUT"
+
+msgid "GAME MEDIA"
+msgstr "SPILL MEDIA"
+
+msgid "VIEW GAME MANUAL"
+msgstr "SE SPILLHÅNDBOK"
+
+msgid "VIEW GAME MAGAZINE"
+msgstr "SE SPILLMAGASIN"
+
+msgid "VIEW GAME MAP"
+msgstr "VIS SPILL KART"
+
+msgid "VIEW FULLSCREEN VIDEO"
+msgstr "VIS FULLSKJERMSVIDEO"
+
+msgid "VIEW GAME MEDIA"
+msgstr "VIS SPILL MEDIA"
+
+msgid "CURRENT CORE IS NOT COMPATIBLE"
+msgstr "NÅVÆRENDE KJERNE ER IKKE KOMPATIBEL"
+
+msgid "COMPATIBLE CORE(S)"
+msgstr "KOMPATIBLE KJERNE(R)"
+
+msgid "VIEW THIS GAME'S ACHIEVEMENTS"
+msgstr "SE DETTE SPILLETS PRESTASJONER"
+
+msgid "GAME"
+msgstr "SPILL"
+
+msgid "INFO"
 msgstr ""
 
-msgid "WAITING FOR APPROVAL..."
+msgid "SAVESTATES"
+msgstr "LAGRINGSTILSTAND"
+
+msgid "OPEN"
+msgstr "ÅPNE"
+
+msgid "START A NETPLAY GAME"
+msgstr "START ET NETTSPILL"
+
+msgid "NETPLAY"
+msgstr "NETTSPILL"
+
+msgid "START GAME"
+msgstr "START SPILL"
+
+msgid "HOST A NETPLAY GAME"
+msgstr "VERT ET NETTSPILL"
+
+msgid "YOU ARE NOT CONNECTED TO A NETWORK"
+msgstr "DU ER IKKE KOBLET TIL ET NETTVERK"
+
+msgid "PUBLICLY ANNOUNCE GAME"
+msgstr "OFFENTLIG KUNNGJØR SPILLET"
+
+msgid "PLAYER PASSWORD"
+msgstr "SPILLER PASSORD"
+
+msgid "VIEWER PASSWORD"
+msgstr "SEERPASSORD"
+
+msgid "FIND SIMILAR GAMES..."
+msgstr "FINN LIGNENDE SPILL…"
+
+msgid "DOWNLOAD FROM ROMM"
 msgstr ""
 
-msgid "FAVORITE SONGS"
-msgstr "FAVORITTSANGER"
+msgid "GAME DOWNLOADED"
+msgstr ""
 
-msgid "SAVESTATE MANAGER"
-msgstr "LAGRINGSTILSTAND MANAGER"
+msgid "DELETE APP"
+msgstr ""
 
-msgid "START NEW GAME"
-msgstr "START NYTT SPILL"
+msgid "DELETE ITEM"
+msgstr "SLETT ELEMENT"
 
-msgid "START NEW AUTO SAVE"
-msgstr "START NY AUTOLAGRING"
+msgid "DELETE GAME"
+msgstr "SLETT SPILL"
 
-msgid "AUTO SAVE"
-msgstr "AUTO LAGRING"
+msgid "THIS APP IS RUNNING"
+msgstr ""
 
-msgid "SLOT"
-msgstr "PLASS"
+msgid "THIS GAME IS RUNNING"
+msgstr ""
 
-msgid "COPY TO FREE SLOT"
-msgstr "KOPIER TIL LEDIG PLASS"
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"DETTE VIL SLETTE DEN FAKTISKE SPILLFILEN(E)!\n"
+"ER DU SIKKER?"
+
+msgid "NFC"
+msgstr ""
+
+msgid "WRITE AN NFC TAG FOR THIS GAME"
+msgstr ""
+
+#, c-format
+msgid ""
+"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
+"'%s'\n"
+"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgstr ""
+
+msgid "WRITE"
+msgstr ""
+
+msgid "PLACE A TAG ON THE WRITER..."
+msgstr ""
+
+msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
+msgstr ""
+
+msgid "COLLECTIONS"
+msgstr "SAMLINGER"
+
+#, c-format
+msgid "REMOVE FROM %s"
+msgstr "FJERN FRA %s"
+
+#, c-format
+msgid "ADD TO %s"
+msgstr "LEGG TIL %s"
+
+msgid "ADD TO CUSTOM COLLECTION..."
+msgstr "LAGT TIL EGENDEFINERT SAMLING."
+
+msgid "DELETE COLLECTION"
+msgstr "SLETT SAMLING"
+
+msgid "SHOW IN THE APPS"
+msgstr ""
+
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "SCRAPE APP"
+msgstr ""
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "REDIGER PADTOKEY PROFIL"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "LAG PADTOKEY PROFIL"
+
+msgid "ADVANCED GAME OPTIONS"
+msgstr "AVANSERTE SPILLVALG"
+
+msgid "PIN TO HOME"
+msgstr ""
+
+msgid "EDIT FOLDER METADATA"
+msgstr "REDIGER MAPPE METADATA"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "ENDRE DETTE SPILLETS METADATA"
+
+msgid "VIEW PAD TO KEYBOARD INFORMATION"
+msgstr "SE PAD TIL TASTATURINFORMASJON"
+
+msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
+msgstr "DENNE FUNKSJONEN ER DEAKTIVERT MENS SKRAPEREN KJØRER"
+
+msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
+msgstr "ER DU SIKKER PÅ AT DU VIL SLETTE DENNE ?"
 
 msgid "INPUT"
 msgstr "INNDATA"
 
-msgid "INPUT MANUALLY"
-msgstr "MANUELL INNTASTING"
+msgid "VIEW OPTIONS"
+msgstr "VIS VALG"
 
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "INGEN WI-FI-NETTVERK FUNNET"
+msgid "NAVIGATION"
+msgstr "NAVIGASJON"
 
-msgid "CONNECTED"
-msgstr "TILKOBLET"
+msgid "OTHER FILTERS"
+msgstr "ANDRE FILTRE"
 
-msgid "ALREADY CONNECTED"
-msgstr ""
+msgid "SELECT RANDOM GAME"
+msgstr "VELG TILFELDIG SPILL"
 
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "SØKER WI-FI-NETTVERK"
+msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
+msgstr "HOPP TIL SPILL SOM BEGYNNER PÅ BOKSTAV"
 
-msgid "PARIS"
-msgstr ""
+msgid "SORT GAMES BY"
+msgstr "SORTER SPILL ETTER"
 
-msgid "OSAKA"
-msgstr ""
+msgid "DYNAMIC COLLECTION"
+msgstr "DYNAMISK SAMLING"
 
-msgid "SEOUL"
-msgstr ""
+msgid "CUSTOM COLLECTION"
+msgstr "EGENDEFINERT SAMLING"
 
-msgid "NETPLAY SETTINGS"
-msgstr "NETPLAY INNSTILLINGER"
+msgid "COLLECTION"
+msgstr "SAMLING"
 
-msgid "ENABLE NETPLAY"
-msgstr "AKTIVER NETPLAY"
+msgid "GAMELIST VIEW STYLE"
+msgstr "SPILLELISTE VISNINGSSTIL"
 
-msgid "NICKNAME"
-msgstr "KALLENAVN"
+msgid "automatic"
+msgstr "automatisk"
 
-msgid "PORT"
-msgstr "PORT"
+msgid "VIEW CUSTOMIZATION"
+msgstr "Se tilpasning"
 
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr ""
+msgid "ADVANCED SYSTEM OPTIONS"
+msgstr "AVANSERTE SYSTEMVALG"
 
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr ""
+msgid "RESET FILTERS"
+msgstr "NULLSTILL FILTRE"
 
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "VIS KUN RELAY-SERVER SPILL"
+msgid "FILTER GAMES BY TEXT"
+msgstr "FILTRER SPILL ETTER TEKST"
 
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Relay-server-spill har tilgangen større sjanse for å lykkes."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "VIS UTILGJENGELIGE SPILL"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Vis rom for spill som ikke finnes på denne maskinen."
-
-msgid "USE RELAY SERVER"
-msgstr "BRUK RELÆSERVER"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "EGENDEFINERT RELAY SERVER"
-
-msgid "SCRAPER"
-msgstr "INFODATABASE"
-
-msgid "ACCOUNTS"
-msgstr "KONTOER"
-
-msgid "SCRAPING DATABASE"
-msgstr "SKRAPER DATABASE"
-
-msgid "SOURCE"
-msgstr "KILDE"
-
-msgid "SCRAPE FROM"
-msgstr "SØK I"
-
-msgid "FILTERS"
-msgstr "FILTRE"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "SPILL Å SKRAPE FOR"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "SPILL SOM MANGLER NOE MEDIA"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "SPILL SOM MANGLER ALL MEDIA"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "IGNORER NYLIG SKRAPEDE SPILL"
-
-msgid "LAST DAY"
-msgstr "SISTE DAG"
-
-msgid "LAST WEEK"
-msgstr "SIST UKE"
-
-msgid "LAST 15 DAYS"
-msgstr "SISTE 15 DAGER"
-
-msgid "LAST MONTH"
-msgstr "SISTE MÅNED"
-
-msgid "LAST 3 MONTHS"
-msgstr "SISTE 3 MÅNEDER"
-
-msgid "LAST YEAR"
-msgstr "SIST ÅR"
-
-msgid "SCRAPE NOW"
-msgstr "SØK NÅ"
-
-msgid "IMAGE SOURCE"
-msgstr "BILDEKILDE"
-
-msgid "TITLE SCREENSHOT"
-msgstr "Tittel skjermbilde"
-
-msgid "MIX V1"
-msgstr "MIKS V1"
-
-msgid "MIX V2"
-msgstr "MIKS V2"
-
-msgid "BOX 2D"
-msgstr "BOKS 2D"
-
-msgid "BOX 3D"
-msgstr "BOKS 3D"
-
-msgid "FAN ART"
-msgstr "FAN KUNST"
-
-msgid "BOX SOURCE"
-msgstr "BOKS KILDE"
-
-msgid "LOGO SOURCE"
-msgstr "LOGO KILDE"
-
-msgid "HD WHEEL"
-msgstr ""
-
-msgid "WHEEL"
-msgstr "HJUL"
-
-msgid "MARQUEE"
-msgstr "MARQUEE"
-
-msgid "PREFERED REGION"
-msgstr "FORTRUKKET REGION"
-
-msgid "OVERWRITE NAMES"
-msgstr "SKRIV OVER NAVN"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "SKRIV OVER BESKRIVELSER"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "SKRIV OVER MEDIA"
-
-msgid "SCRAPE FOR"
-msgstr "SKRAP ETTER"
-
-msgid "SHORT NAME"
-msgstr "KORT NAVN"
-
-msgid "COMMUNITY RATING"
-msgstr "FELLESSKAPS VURDERING"
-
-msgid "VIDEO"
-msgstr "VIDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "RAMME (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "BOKS BAKSIDE"
-
-msgid "MAP"
-msgstr "KART"
-
-msgid "MANUAL"
-msgstr "MANUELT"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "PADTOKEY INNSTILLINGER"
-
-msgid "MANUAL SCRAPE"
-msgstr ""
-
-msgid "INCLUDED SCRAPERS"
-msgstr ""
-
-msgid "SCREENSCRAPER"
-msgstr ""
-
-msgid "IGDB"
-msgstr ""
-
-msgid "CLIENT ID"
-msgstr ""
-
-msgid "CLIENT SECRET"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"ADVARSEL: NOEN AV DE VALGTE SYSTEMENE DINE HAR IKKE ET PLATTFORMSETT. "
-"RESULTATER KAN VÆRE FOR ULIKE SYSTEMER!\n"
-"FORTSETT UANSETT?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "INGEN SPILL MATCHER DISSE KRITERIENE."
-
-msgid "INFORMATION"
-msgstr "INFORMASJON"
-
-msgid "VERSION"
-msgstr "VERSJON"
-
-msgid "USER DISK USAGE"
-msgstr "BRUK AV DISKPLASS"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "BRUK AV DISKPLASS"
-
-msgid "DISK USAGE"
-msgstr ""
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEO DRIVER"
-
-msgid "THE BEZEL PROJECT"
-msgstr "RAMME PROSJEKTET"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "VELG RAMMER SOM SKAL INSTALLERES/FJERNES"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "UINSTALLASJON AV RAMMER VELLYKKET"
+msgid "MOVE"
+msgstr "FLYTT"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr ""
@@ -2257,116 +2045,41 @@ msgstr ""
 msgid "check the system/logs directory"
 msgstr ""
 
-msgid "dim"
-msgstr "demp"
+msgid "PAD TO KEYBOARD CONFIGURATION"
+msgstr "PAD TIL TASTATUR KONFIGURASJON"
 
-msgid "black"
-msgstr "svart"
+msgid "SELECT ACTIONS TO CHANGE"
+msgstr "VELG HANDLINGER SOM SKAL ENDRES"
 
-msgid "random video"
-msgstr "tilfeldig video"
+msgid "SAVE"
+msgstr "LAGRE"
 
-msgid "slideshow"
-msgstr "lysbildefremvisning"
+msgid "DELETE"
+msgstr "SLETT"
 
-msgid "suspend"
-msgstr "suspender"
+msgid "COMBINATIONS"
+msgstr "KOMBINASJONER"
 
-msgid "always"
-msgstr "alltid"
+msgid "MOUSE CURSOR"
+msgstr "MUSEPEKER"
 
-msgid "start & end"
-msgstr "start & stopp"
+msgid "EMULATE MOUSE CURSOR"
+msgstr "EMULER MUSEPEKER"
 
-msgid "never"
-msgstr "aldri"
+msgid "LEFT ANALOG STICK"
+msgstr "VENSTRE ANALOG PINNE"
 
-msgid "systems"
-msgstr "systemer"
+msgid "RIGHT ANALOG STICK"
+msgstr "HØYRE ANALOG PINNE"
 
-msgid "random"
-msgstr "tilfeldig"
+msgid "EDIT DESCRIPTION"
+msgstr "REDIGER BESKRIVELSE"
 
-msgid "SCREENSAVER SETTINGS"
-msgstr "SKJERMSPARERINNSTILLINGER"
+msgid "DELETE MAPPING"
+msgstr "SLETT KARTLEGGING"
 
-msgid "START SCREENSAVER AFTER"
-msgstr "SKJERMSPARER ETTER"
-
-msgid "SCREENSAVER TYPE"
-msgstr "SKJERMSPARER OPPFØRSEL"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "STOPP MUSIKK PÅ SKJERMSPARER"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "TILFELDIGE VIDEO SKJERMSPARERINNSTILLINGER"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "VIDEOVARIGHET (SEK)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "BRUK OMX SPILLER FOR SKJERMSPARER"
-
-msgid "SHOW GAME INFO"
-msgstr "VIS SPILL INFORMASJON"
-
-msgid "SHOW DATE TIME"
-msgstr ""
-
-msgid "DATE FORMAT"
-msgstr ""
-
-msgid "TIME FORMAT"
-msgstr ""
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "BRUK MARQUEE SOM SPILL INFO"
-
-msgid "DECORATION SET USED"
-msgstr "BRUKTE DEKORASJONSETT"
-
-msgid "STRETCH VIDEOS"
-msgstr "STREKK VIDEOER"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "DEMP VIDEO LYD"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "SKJERMSPARER KONTROLL"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "BRUK EGENDEFINERTE VIDEOER"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "EGENDEFINERT VIDEO MAPPE"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "BRUK VIDEOER I UNDERMAPPER AV EGENDEFINERT MAPPE"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "EGENDEFINERTE VIDEO FILENDELSER"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "INNSTILLINGER FOR SKJERMSPARER SLIDEVISNING"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "BILDEVARIGHET (SEKUND)"
-
-msgid "STRETCH IMAGES"
-msgstr "STREKK BILDER"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "BRUK EGENDEFINERTE BILDER"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "EGENDEFINERT BILDE KATALOG"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "BRUK BILDER I UNDERMAPPER AV TILPASSET KATALOG"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "TILPASSET BILDEFIL-ENDELSE"
+msgid "SAVE CHANGES?"
+msgstr "LAGRE ENDRINGER?"
 
 msgid "fade"
 msgstr "falme"
@@ -2508,8 +2221,14 @@ msgstr "maksimum 640x480"
 msgid "MAIN MENU"
 msgstr "HOVEDMENY"
 
-msgid "KODI MEDIA CENTER"
-msgstr "KODI MEDIA CENTER"
+msgid "OPEN GAME"
+msgstr ""
+
+msgid "HOME"
+msgstr ""
+
+msgid "GAMES LIBRARY"
+msgstr ""
 
 msgid "GAME SETTINGS"
 msgstr "SPILLINNSTILLINGER"
@@ -2520,14 +2239,14 @@ msgstr "BRUKERGRENSESNITT INNSTILLINGER"
 msgid "SOUND SETTINGS"
 msgstr "LYDINSTILINGER"
 
-msgid "NETWORK SETTINGS"
-msgstr "NETTVERKSINSTILLINGER"
-
 msgid "CONFIGURE INPUT"
 msgstr "KONFIGUER INNDATA"
 
 msgid "EMULATOR SETTINGS"
 msgstr "EMULATOR INNSTILLINGER"
+
+msgid "ROMM"
+msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "OPPDATERINGER & NEDLASTNINGER"
@@ -2547,11 +2266,492 @@ msgstr "ER DU SIKKER PÅ AT DU VIL KONFIGURERE INPUT?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "LEGG INN KODE NÅ FOR Å LÅSE OPP"
 
+msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "SPILL HASHING KJØRER. ØNSKER DU Å STOPPE DET?"
+
+msgid "REALLY UPDATE GAMELISTS?"
+msgstr "VIRKELIG OPPDATERE SPILLLISTER?"
+
+msgid "QUICK ACCESS"
+msgstr "RASK TILGANG"
+
+msgid "SKIP TO THE NEXT SONG"
+msgstr "HOPP TIL NESTE SANG"
+
+msgid "NOW PLAYING"
+msgstr "SPILLER NÅ"
+
+msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
+msgstr "FJERN NÅVÆRENDE SANG FRA FAVORITTLISTEN"
+
+msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
+msgstr "LAGRE NÅVÆRENDE SANG I FAVORITTLISTEN"
+
+msgid "LAUNCH SCREENSAVER"
+msgstr "START SKJERMSPARER"
+
+msgid "VIEW USER MANUAL"
+msgstr "VIS BRUKERMANUAL"
+
+msgid "DISABLE PLANE MODE"
+msgstr "DEAKTIVER FLY-MODUS"
+
+msgid "ENABLE PLANE MODE"
+msgstr "AKTIVER FLY-MODUS"
+
+msgid "REALLY QUIT?"
+msgstr "VIRKELIG AVSLUTTE?"
+
+msgid "RESTART SYSTEM"
+msgstr "START PÅ NYTT"
+
+msgid "REALLY RESTART?"
+msgstr "VIL DU VIRKELIG STARTE PÅ NYTT?"
+
+msgid "SUSPEND SYSTEM"
+msgstr "SUSPENDER SYSTEM"
+
+msgid "REALLY SUSPEND ?"
+msgstr "VIRKELIG SUSPENDERE?"
+
+msgid "SHUTDOWN SYSTEM"
+msgstr "SLÅ AV"
+
+msgid "REALLY SHUTDOWN?"
+msgstr "VIL DU VIRKELIG SLÅ AV?"
+
+msgid "FAST SHUTDOWN SYSTEM"
+msgstr "RASK AVSLUTTING"
+
+msgid "Shutdown without saving metadata."
+msgstr "Steng ned uten å lagre metadata."
+
+msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
+msgstr "VIL DU VIRKELIG SLÅ AV UTEN Å LAGRE METADATA?"
+
+msgid "QUIT EMULATIONSTATION"
+msgstr "AVSLUTT EMULATIONSTATION"
+
+msgid "LATENCY REDUCTION"
+msgstr "LATENCY REDUKSJON"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "RUN-AHEAD BILDER"
+
+msgid "High numbers can result in visible jitter."
+msgstr "Høye tall kan resultere i synlig jitter."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "BRUK ANDRE INSTANS FOR RUN-AHEAD"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Kan forhindre lydhopp ved knappetrykk."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMATISK BILDEFORSINKELSE"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTO BILDEFORSINKELSE"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automatisk reduser bildeforsinkelse midlertidig for å forhindre at "
+"bildefrekvensen faller. Kan introdusere stamming."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "VARIABEL OPPDATERINGSFREKVENS (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "VARIABEL OPPDATERINGSFREKVENS"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Ikke avvik fra kjernens forespurte timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "DECORATION SET"
+msgstr "DEKORASJONSSETT"
+
+msgid "Current setting"
+msgstr "Nåværende innstilling"
+
+msgid "TOOLS"
+msgstr "VERKTØY"
+
+msgid "RETROACHIEVEMENTS"
+msgstr "RETROUTMERKELSER"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS INNSTILLINGER"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "SJEKK BIOS FILER FØR START AV SPILL"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTO LAGRE/LAST"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Last inn siste lagringstilstand ved spillstart og lagringstilstand når du "
+"avslutter spillet."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "ØK LAGRINGSTILSTAND"
+
+msgid "INCREMENT PER SAVE"
+msgstr "ØK HVER LAGRING"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Aldri skriv over gamle lagringstilstander, alltid lag nye."
+
+msgid "INCREMENT SLOT"
+msgstr "ØK LOMME"
+
+msgid "Increment slot on a new game."
+msgstr "Øk plass på et nytt spill."
+
+msgid "DO NOT INCREMENT"
+msgstr "IKKE INKREMENTER"
+
+msgid "Use current slot on a new game."
+msgstr "Bruk gjeldende plass på et nytt spill."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "VIS LAGRINGSTILSTAND MANAGER"
+
+msgid "ALWAYS"
+msgstr "ALLTID"
+
+msgid "IF NOT EMPTY"
+msgstr "HVIS IKKE TOMT"
+
+msgid "Display savestate manager before launching a game."
+msgstr "Vis lagringstilstand manager før du starter et spill."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "STANDARD GLOBALE INNSTILLILNGER"
+
+msgid "GAME ASPECT RATIO"
+msgstr "SPILL STØRRELSEFORHOLD"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Tving spillet til å gjengi i dette sideforholdet."
+
+msgid "VIDEO MODE"
+msgstr "VIDEO MODUS"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Stiller inn skjermens oppløsning. Påvirker ikke gjengivelsesoppløsningen."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "GLATTE SPILL (BILINEÆRT FILTER)"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Lagre tidligere tilstander for å spole tilbake til i sanntid, hvis kjernen "
+"støtter det."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "HELTALL SKALERING (PIKSEL PERFEKT)"
+
+msgid "SHADER SET"
+msgstr "SKYGGELEGGER SETT"
+
+msgid "VIDEO FILTER"
+msgstr "VIDEO FILTER"
+
+msgid "DECORATIONS"
+msgstr "DEKORASJONER"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "STREKK RAMME (4K & ULTRAWIDE)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "VIS TATOVERING OVER RAMME"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "SYSTEM KONTROLLERE"
+
+msgid "CUSTOM IMAGE"
+msgstr "EGENDEFINERT BILDE"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Vis et bilde lagt på toppen av rammen."
+
+msgid "TATTOO CORNER"
+msgstr "TATTOVERINGSHJØRNE"
+
+msgid "NORTH WEST"
+msgstr "NORD WEST"
+
+msgid "NORTH EAST"
+msgstr "NORD ØST"
+
+msgid "SOUTH EAST"
+msgstr "SØR ØST"
+
+msgid "SOUTH WEST"
+msgstr "SØR WEST"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "EGENDEFINERT .PNG BILDE STI"
+
+msgid "RESIZE TATTOO"
+msgstr "ENDRE STØRRELSE TATOVERING"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr "Krymp/utvid tatovering for å passe innenfor rammens kant."
+
+msgid "AI GAME TRANSLATION"
+msgstr "AI SPILL OVERSETTELSE"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "AKTIVER AI OVERSETTELSE TJENESTE"
+
+msgid "TARGET LANGUAGE"
+msgstr "MÅLSPRÅK"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "AI OVERSETTELSE SERVICE URL"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PAUSE PÅ OVERSATT SKJERM"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "AUTOKONFIGURER SPILLKONTROLLER"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "PER SYSTEM AVANSERT KONFIGURASJON"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "Core"
+msgstr "Kjerne"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AUTO LAGRE/LASTE"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "VIS KONTROLLOVERLEGG"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "EGENDEFINERT .PNG BILDE"
+
+msgid "OVERLAY CORNER"
+msgstr "OVERLEGG HJØRNE"
+
+msgid "COLORIZATION"
+msgstr "FARGELEGGING"
+
+msgid "FULL BOOT"
+msgstr "FULL OMSTART"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULERTE WIIMOTES"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "ENDRE SKJERMLAYOUT"
+
+msgid "LARGE SCREEN"
+msgstr "STOR SKJERM"
+
+msgid "SIDE BY SIDE"
+msgstr "SIDE VED SIDE"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "INTERN OPPLØSNING"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "START DETTE SPILLET VED OPPSTART"
+
+msgid "Runner"
+msgstr ""
+
+msgid "UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "DOWNLOADS"
+msgstr "NEDLASTNINGER"
+
+msgid "THEMES"
+msgstr "TEMAER"
+
+msgid "SOFTWARE UPDATES"
+msgstr "PROGRAMVAREOPPDATERINGER"
+
+msgid "CHECK FOR UPDATES"
+msgstr "SE ETTER OPPDATERINGER"
+
+msgid "UPDATE TYPE"
+msgstr "OPPDATERINGSTYPE"
+
+msgid "ARCHITECTURE UPDATE"
+msgstr ""
+
+msgid "APPLY UPDATE"
+msgstr "BRUK OPPDATERING"
+
+msgid "START UPDATE"
+msgstr "START OPPDATERING"
+
+msgid "UPDATER IS ALREADY RUNNING"
+msgstr "OPPDATERER KJØRER ALLEREDE"
+
+msgid "START LOCAL MEDIA UPDATE"
+msgstr ""
+
+msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgstr ""
+
+msgid "SOFTWARE UPDATES VIA TORRENT"
+msgstr ""
+
+msgid "SHARE UPDATES VIA TORRENT"
+msgstr ""
+
+msgid "Torrent update service started"
+msgstr ""
+
+msgid "Torrent update service stopped"
+msgstr ""
+
+msgid "START UPDATE FROM TORRENT FILE"
+msgstr ""
+
+msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgstr ""
+
+msgid "DOWNLOAD STATUS"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "WI-FI SSID"
+msgstr "NETTVERKSNAVN"
+
+msgid "USE"
+msgstr ""
+
+msgid "INTERNET STATUS"
+msgstr "INTERNETT STATUS"
+
+msgid "SHOW NETWORK INDICATOR"
+msgstr "VIS NETTVERKSINDIKATOR"
+
+msgid "HOSTNAME"
+msgstr "ENHETSNAVN"
+
+msgid "WI-FI COUNTRY"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI AKTIVERT"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI KONFIGURASJONSFEIL"
+
+msgid "VOLUME"
+msgstr "VOLUM"
+
+msgid "SYSTEM VOLUME"
+msgstr "SYSTEM VOLUM"
+
+msgid "MUSIC VOLUME"
+msgstr "MUSIKK VOLUM"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "VIS OVERLEGG NÅR VOLUMET ENDRES"
+
+msgid "MUSIC"
+msgstr "MUSIKK"
+
+msgid "FRONTEND MUSIC"
+msgstr "BAKGRUNNSMUSIKK"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "VIS SANG TITLER"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "VARIGHET FOR VISNING AV SANGTITEL"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "SPILL KUN SYSTEMSPESIFIK MUSIKK-MAPPE"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "SPILL SYSTEMSPESIFIK MUSIKK"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "SENK MUSIKKLYD NÅR VIDEO AVSPILLES"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "SPILL KUN SANGER FRA DIN FAVORITTLISTE"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "VALG AV FAVORITTSANGER"
+
+msgid "SOUNDS"
+msgstr "LYDER"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "AKTIVER NAVIGASJONSLYDER"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "AKTIVER VIDEO FORHÅNDSVISNING LYD"
+
+msgid "ACCOUNT"
+msgstr "KONTO"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
+
 msgid "SERVICES"
 msgstr "TJENESTER"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "SERVER"
+msgstr "SERVER"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (for ordentlig dmd)"
@@ -2592,9 +2792,6 @@ msgstr "TEMA"
 msgid "VIDEO OUTPUT"
 msgstr "VIDEOUTGANG"
 
-msgid "VIDEO MODE"
-msgstr "VIDEO MODUS"
-
 msgid "Sets the display's resolution."
 msgstr "Stiller inn skjermens oppløsning."
 
@@ -2618,9 +2815,6 @@ msgstr "SKJERM ROTASJON"
 
 msgid "DMD SCREEN"
 msgstr "DMD SKJERM"
-
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "FRONTEND UTVIKLER-VALG"
 
 msgid "VIDEO OPTIONS"
 msgstr "VIDEO-VALG"
@@ -2646,11 +2840,16 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "OVERSKANN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "BRUK OMX PLAYER (HARDWARE ACCELERATED)"
-
-msgid "TOOLS"
-msgstr "VERKTØY"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "SLUTT Å KJØRE DETTE SPILLET VED OPPSTART"
@@ -2667,6 +2866,11 @@ msgstr "LOGGNIVÅ"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "LAG EN SUPPORT FIL"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr "LAGE NY SUPPORT FIL? DETTE INKLUDERER ALL DATA I DIN SYSTEM MAPPE."
@@ -2780,6 +2984,9 @@ msgstr "Tastatur (På Skjermen)"
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "SKJUL EMULATIONSTATION NÅR ET SPILL KJØRER"
 
+msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
+msgstr ""
+
 msgid "COMPLETE QUIT MENU"
 msgstr "FULLFØR SLUTT MENY"
 
@@ -2801,6 +3008,14 @@ msgid ""
 msgstr ""
 "Bytter til kort-trykk Nord for Savestates & lang-trykk Sør for Spill-valg"
 
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "KONTROLLER EMULATIONSTATION KUN MED FØRSTE JOYSTICK"
 
@@ -2821,9 +3036,6 @@ msgstr "Kan ha negativ effekt på sikkerheten."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "AKTIVER HID JOYSTICK DRIVERE"
-
-msgid "SHOW NETWORK INDICATOR"
-msgstr "VIS NETTVERKSINDIKATOR"
 
 msgid "OPTIMIZATIONS"
 msgstr "OPTIMALISERINGER"
@@ -2850,6 +3062,9 @@ msgstr ""
 msgid "DIRECTORY DEPTH TO INDEX"
 msgstr ""
 
+msgid "UNLIMITED"
+msgstr ""
+
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2870,65 +3085,11 @@ msgstr "OPTIMALISER VIDEO VRAM BRUK"
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "FRONTEND UTVIKLER-VALG"
+
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "OMSTART KREVES FOR Å BRUKE DEN NYE KONFIGURASJONEN"
-
-msgid "DOWNLOADS"
-msgstr "NEDLASTNINGER"
-
-msgid "THEMES"
-msgstr "TEMAER"
-
-msgid "SOFTWARE UPDATES"
-msgstr "PROGRAMVAREOPPDATERINGER"
-
-msgid "CHECK FOR UPDATES"
-msgstr "SE ETTER OPPDATERINGER"
-
-msgid "UPDATE TYPE"
-msgstr "OPPDATERINGSTYPE"
-
-msgid "ARCHITECTURE UPDATE"
-msgstr ""
-
-msgid "APPLY UPDATE"
-msgstr "BRUK OPPDATERING"
-
-msgid "START UPDATE"
-msgstr "START OPPDATERING"
-
-msgid "UPDATER IS ALREADY RUNNING"
-msgstr "OPPDATERER KJØRER ALLEREDE"
-
-msgid "START LOCAL MEDIA UPDATE"
-msgstr ""
-
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr ""
-
-msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
-
-msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
-
-msgid "Torrent update service started"
-msgstr ""
-
-msgid "Torrent update service stopped"
-msgstr ""
-
-msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
-
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
-
-msgid "DOWNLOAD STATUS"
-msgstr ""
-
-msgid "LANGUAGE"
-msgstr "SPRÅK"
 
 msgid "LANGUAGE (REGION)"
 msgstr "SPRÅK (REGION)"
@@ -2988,14 +3149,11 @@ msgstr ""
 msgid "Do you want to proceed?"
 msgstr "Ønsker du å fortsette?"
 
-msgid "KODI SETTINGS"
-msgstr "KODI INSTILLINGER"
+msgid "CONFIGURE FROM YOUR PHONE"
+msgstr ""
 
-msgid "ENABLE KODI"
-msgstr "AKTIVER KODI"
-
-msgid "LAUNCH KODI AT BOOT"
-msgstr "KODI VED OPPSTART"
+msgid "KODI INTEGRATION"
+msgstr ""
 
 msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
@@ -3019,6 +3177,12 @@ msgstr ""
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
+msgid "Sets the main screen. The other screens are turned off."
+msgstr ""
+
+msgid "Sets the display's resolution. The session restarts to apply it."
+msgstr ""
+
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Stiller inn skjermens oppløsning for EmulationStation."
 
@@ -3036,9 +3200,6 @@ msgstr ""
 
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
-
-msgid "VARIABLE REFRESH RATE"
-msgstr "VARIABEL OPPDATERINGSFREKVENS"
 
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
@@ -3058,9 +3219,6 @@ msgstr "BATOCERA SPLASH BILDE"
 
 msgid "SPLASH SETTING"
 msgstr "SPLASH INNSTILLINGER"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "SJEKK BIOS FILER FØR START AV SPILL"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMEDIA TASTER"
@@ -3104,6 +3262,9 @@ msgstr "på"
 msgid "OVERCLOCK"
 msgstr "OVERKLOKKING"
 
+msgid "STORAGE"
+msgstr "LAGRING"
+
 msgid "STORAGE DEVICE"
 msgstr "LAGRINGSENHET"
 
@@ -3136,206 +3297,41 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "LATENCY REDUCTION"
-msgstr "LATENCY REDUKSJON"
+msgid "FORMAT DEVICE"
+msgstr "FORMATER ENHET"
 
-msgid "RUN-AHEAD FRAMES"
-msgstr "RUN-AHEAD BILDER"
+msgid "DEVICE TO FORMAT"
+msgstr "ENHET Å FORMATERE"
 
-msgid "High numbers can result in visible jitter."
-msgstr "Høye tall kan resultere i synlig jitter."
+msgid "FILE SYSTEM"
+msgstr "FILSYSTEM"
 
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "BRUK ANDRE INSTANS FOR RUN-AHEAD"
+msgid "FORMAT NOW"
+msgstr "FORMATER NÅ"
 
-msgid "Can prevent audio skips on button presses."
-msgstr "Kan forhindre lydhopp ved knappetrykk."
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "VALGENE ER UGYLDIGE"
 
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMATISK BILDEFORSINKELSE"
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "ER DU SIKKER PÅ AT DU VIL FORMATERE DENNE DISKEN?"
 
-msgid "AUTO FRAME DELAY"
-msgstr "AUTO BILDEFORSINKELSE"
-
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
+msgid "SAFELY EJECT A DISK"
 msgstr ""
-"Automatisk reduser bildeforsinkelse midlertidig for å forhindre at "
-"bildefrekvensen faller. Kan introdusere stamming."
 
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "VARIABEL OPPDATERINGSFREKVENS (G-SYNC, FREESYNC)"
-
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgid "MERGED DRIVE"
 msgstr ""
-"Ikke avvik fra kjernens forespurte timing. G-Sync, FreeSync, HDMI 2.1 VRR."
 
-msgid "DECORATION SET"
-msgstr "DEKORASJONSSETT"
-
-msgid "Current setting"
-msgstr "Nåværende innstilling"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS INNSTILLINGER"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTO LAGRE/LAST"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
+msgid "NO MERGED DRIVES FOUND"
 msgstr ""
-"Last inn siste lagringstilstand ved spillstart og lagringstilstand når du "
-"avslutter spillet."
 
-msgid "INCREMENTAL SAVESTATES"
-msgstr "ØK LAGRINGSTILSTAND"
-
-msgid "INCREMENT PER SAVE"
-msgstr "ØK HVER LAGRING"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Aldri skriv over gamle lagringstilstander, alltid lag nye."
-
-msgid "INCREMENT SLOT"
-msgstr "ØK LOMME"
-
-msgid "Increment slot on a new game."
-msgstr "Øk plass på et nytt spill."
-
-msgid "DO NOT INCREMENT"
-msgstr "IKKE INKREMENTER"
-
-msgid "Use current slot on a new game."
-msgstr "Bruk gjeldende plass på et nytt spill."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "VIS LAGRINGSTILSTAND MANAGER"
-
-msgid "ALWAYS"
-msgstr "ALLTID"
-
-msgid "IF NOT EMPTY"
-msgstr "HVIS IKKE TOMT"
-
-msgid "Display savestate manager before launching a game."
-msgstr "Vis lagringstilstand manager før du starter et spill."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "STANDARD GLOBALE INNSTILLILNGER"
-
-msgid "GAME ASPECT RATIO"
-msgstr "SPILL STØRRELSEFORHOLD"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Tving spillet til å gjengi i dette sideforholdet."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
+msgid "EJECT"
 msgstr ""
-"Stiller inn skjermens oppløsning. Påvirker ikke gjengivelsesoppløsningen."
 
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "GLATTE SPILL (BILINEÆRT FILTER)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
+msgid "NO DRIVE SELECTED"
 msgstr ""
-"Lagre tidligere tilstander for å spole tilbake til i sanntid, hvis kjernen "
-"støtter det."
 
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "HELTALL SKALERING (PIKSEL PERFEKT)"
-
-msgid "SHADER SET"
-msgstr "SKYGGELEGGER SETT"
-
-msgid "VIDEO FILTER"
-msgstr "VIDEO FILTER"
-
-msgid "DECORATIONS"
-msgstr "DEKORASJONER"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "STREKK RAMME (4K & ULTRAWIDE)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "VIS TATOVERING OVER RAMME"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "SYSTEM KONTROLLERE"
-
-msgid "CUSTOM IMAGE"
-msgstr "EGENDEFINERT BILDE"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Vis et bilde lagt på toppen av rammen."
-
-msgid "TATTOO CORNER"
-msgstr "TATTOVERINGSHJØRNE"
-
-msgid "NORTH WEST"
-msgstr "NORD WEST"
-
-msgid "NORTH EAST"
-msgstr "NORD ØST"
-
-msgid "SOUTH EAST"
-msgstr "SØR ØST"
-
-msgid "SOUTH WEST"
-msgstr "SØR WEST"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "EGENDEFINERT .PNG BILDE STI"
-
-msgid "RESIZE TATTOO"
-msgstr "ENDRE STØRRELSE TATOVERING"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr "Krymp/utvid tatovering for å passe innenfor rammens kant."
-
-msgid "AI GAME TRANSLATION"
-msgstr "AI SPILL OVERSETTELSE"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "AKTIVER AI OVERSETTELSE TJENESTE"
-
-msgid "TARGET LANGUAGE"
-msgstr "MÅLSPRÅK"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "AI OVERSETTELSE SERVICE URL"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PAUSE PÅ OVERSATT SKJERM"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "AUTOKONFIGURER SPILLKONTROLLER"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "PER SYSTEM AVANSERT KONFIGURASJON"
-
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
-
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SPILL HASHING KJØRER. ØNSKER DU Å STOPPE DET?"
-
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "VIRKELIG OPPDATERE SPILLLISTER?"
-
-msgid "Emulator"
-msgstr "Emulator"
-
-msgid "Core"
-msgstr "Kjerne"
-
-msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr "DU MÅ BRUKE TEMAET FØR DU REDIGERER KONFIGURASJONEN"
-
-msgid "THEME CONFIGURATION"
-msgstr "TEMA KONFIGURASJON"
+msgid "Ejecting..."
+msgstr ""
 
 msgid "GAMELIST STYLE"
 msgstr "SPILLELISTE STIL"
@@ -3418,11 +3414,26 @@ msgstr "VIS FILNAVN ISTEDET"
 msgid "FILE EXTENSIONS"
 msgstr "FILENDELSER"
 
+msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
+msgstr "DU MÅ BRUKE TEMAET FØR DU REDIGERER KONFIGURASJONEN"
+
+msgid "THEME CONFIGURATION"
+msgstr "TEMA KONFIGURASJON"
+
 msgid "RESET CUSTOMIZATIONS"
 msgstr "NULLSTILL TILPASNINGER"
 
 msgid "APPEARANCE"
 msgstr "UTSEENDE"
+
+msgid "NOTIFICATIONS POSITION"
+msgstr ""
+
+msgid "TOP RIGHT"
+msgstr ""
+
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "THEME SET"
 msgstr "TEMA INSTILLINGER"
@@ -3441,6 +3452,15 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "SPILLLANSERINGSOVERGANG"
+
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "SPILLEMEDIER UNDER RASK RULLING"
@@ -3469,236 +3489,6 @@ msgstr "IGNORER LEDENDE ARTIKLER VED SORTERING"
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorer 'The' og 'A' på starten."
 
-msgid "VOLUME"
-msgstr "VOLUM"
-
-msgid "SYSTEM VOLUME"
-msgstr "SYSTEM VOLUM"
-
-msgid "MUSIC VOLUME"
-msgstr "MUSIKK VOLUM"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "VIS OVERLEGG NÅR VOLUMET ENDRES"
-
-msgid "MUSIC"
-msgstr "MUSIKK"
-
-msgid "FRONTEND MUSIC"
-msgstr "BAKGRUNNSMUSIKK"
-
-msgid "DISPLAY SONG TITLES"
-msgstr "VIS SANG TITLER"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "VARIGHET FOR VISNING AV SANGTITEL"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "SPILL KUN SYSTEMSPESIFIK MUSIKK-MAPPE"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "SPILL SYSTEMSPESIFIK MUSIKK"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "SENK MUSIKKLYD NÅR VIDEO AVSPILLES"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "SPILL KUN SANGER FRA DIN FAVORITTLISTE"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "VALG AV FAVORITTSANGER"
-
-msgid "SOUNDS"
-msgstr "LYDER"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "AKTIVER NAVIGASJONSLYDER"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "AKTIVER VIDEO FORHÅNDSVISNING LYD"
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "NETTVERKSNAVN"
-
-msgid "WI-FI KEY"
-msgstr "NETTVERKSPASSORD"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr "GLEM"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "ER DU SIKKER PÅ AT DU VIL GLEMME '%s' ?"
-
-msgid "IP ADDRESS"
-msgstr "IP ADRESSE"
-
-msgid "INTERNET STATUS"
-msgstr "INTERNETT STATUS"
-
-msgid "HOSTNAME"
-msgstr "ENHETSNAVN"
-
-msgid "ENABLE WI-FI"
-msgstr "AKTIVER WI-FI"
-
-msgid "WI-FI COUNTRY"
-msgstr ""
-
-msgid "N/A"
-msgstr ""
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI AKTIVERT"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WI-FI KONFIGURASJONSFEIL"
-
-msgid "QUICK ACCESS"
-msgstr "RASK TILGANG"
-
-msgid "SKIP TO THE NEXT SONG"
-msgstr "HOPP TIL NESTE SANG"
-
-msgid "NOW PLAYING"
-msgstr "SPILLER NÅ"
-
-msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "FJERN NÅVÆRENDE SANG FRA FAVORITTLISTEN"
-
-msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "LAGRE NÅVÆRENDE SANG I FAVORITTLISTEN"
-
-msgid "LAUNCH SCREENSAVER"
-msgstr "START SKJERMSPARER"
-
-msgid "VIEW USER MANUAL"
-msgstr "VIS BRUKERMANUAL"
-
-msgid "DISABLE PLANE MODE"
-msgstr "DEAKTIVER FLY-MODUS"
-
-msgid "ENABLE PLANE MODE"
-msgstr "AKTIVER FLY-MODUS"
-
-msgid "RESTART SYSTEM"
-msgstr "START PÅ NYTT"
-
-msgid "REALLY RESTART?"
-msgstr "VIL DU VIRKELIG STARTE PÅ NYTT?"
-
-msgid "SUSPEND SYSTEM"
-msgstr "SUSPENDER SYSTEM"
-
-msgid "REALLY SUSPEND ?"
-msgstr "VIRKELIG SUSPENDERE?"
-
-msgid "SHUTDOWN SYSTEM"
-msgstr "SLÅ AV"
-
-msgid "REALLY SHUTDOWN?"
-msgstr "VIL DU VIRKELIG SLÅ AV?"
-
-msgid "FAST SHUTDOWN SYSTEM"
-msgstr "RASK AVSLUTTING"
-
-msgid "Shutdown without saving metadata."
-msgstr "Steng ned uten å lagre metadata."
-
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "VIL DU VIRKELIG SLÅ AV UTEN Å LAGRE METADATA?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "AVSLUTT EMULATIONSTATION"
-
-msgid "REALLY QUIT?"
-msgstr "VIRKELIG AVSLUTTE?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AUTO LAGRE/LASTE"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "VIS KONTROLLOVERLEGG"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "EGENDEFINERT .PNG BILDE"
-
-msgid "OVERLAY CORNER"
-msgstr "OVERLEGG HJØRNE"
-
-msgid "COLORIZATION"
-msgstr "FARGELEGGING"
-
-msgid "FULL BOOT"
-msgstr "FULL OMSTART"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULERTE WIIMOTES"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "ENDRE SKJERMLAYOUT"
-
-msgid "LARGE SCREEN"
-msgstr "STOR SKJERM"
-
-msgid "SIDE BY SIDE"
-msgstr "SIDE VED SIDE"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "INTERN OPPLØSNING"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "START DETTE SPILLET VED OPPSTART"
-
-msgid "FORMAT DEVICE"
-msgstr "FORMATER ENHET"
-
-msgid "DEVICE TO FORMAT"
-msgstr "ENHET Å FORMATERE"
-
-msgid "FILE SYSTEM"
-msgstr "FILSYSTEM"
-
-msgid "FORMAT NOW"
-msgstr "FORMATER NÅ"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "VALGENE ER UGYLDIGE"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ER DU SIKKER PÅ AT DU VIL FORMATERE DENNE DISKEN?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr ""
-
-msgid "MERGED DRIVE"
-msgstr ""
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr ""
-
-msgid "EJECT"
-msgstr ""
-
-msgid "NO DRIVE SELECTED"
-msgstr ""
-
-msgid "Ejecting..."
-msgstr ""
-
 msgid "EDIT METADATA"
 msgstr "ENDRE METADATA"
 
@@ -3715,37 +3505,1256 @@ msgstr ""
 "NOEN FILER DU LINKET TIL ER PLASSERT UTENFOR SPILLLISTE-BANEN.\n"
 "VIL DU BRUKE EN KOPI AV DISSE FILENE RELATIVT TIL SPILLLISTEN?"
 
-msgid "FILE BROWSER"
-msgstr "FILUTFORSKER"
+msgid "THE PAGE COULD NOT START"
+msgstr ""
 
-msgid "PARENT FOLDER"
-msgstr "FORELDREMAPPE"
+msgid "Waiting for your phone..."
+msgstr ""
 
-msgid "SCREENSHOTS FOLDER"
-msgstr "SKJERMBILDEMAPPE"
+msgid "Applied"
+msgstr ""
 
-msgid "DEVICE OPTIONS"
-msgstr "ENHETSVALG"
+msgid "There is nothing to apply."
+msgstr ""
 
-msgid "DISCONNECT"
-msgstr "FRAKOBLE"
+msgid ""
+"Scan the code with your phone, connected to the same network as this one."
+msgstr ""
 
-msgid "CONNECT"
-msgstr "TILKOBLE"
+msgid "CONNECT TO NETPLAY"
+msgstr "KOBLE TIL NETPLAY"
+
+msgid "Select a game lobby to join"
+msgstr "Velg en spill-lobby å bli med i"
+
+msgid "FAILED"
+msgstr "FEILET"
+
+msgid "UNKNOWN ROM VERSION"
+msgstr "UKJENT ROM VERSJON"
+
+msgid "DIFFERENT ROM"
+msgstr "FORSKJELLIG FRA"
+
+msgid "SAME ROM"
+msgstr "SAMME ROM"
+
+msgid "UNAVAILABLE CORE"
+msgstr "UTILGJENGELIG KJERNE"
+
+msgid "LAN GAMES"
+msgstr ""
+
+msgid "AVAILABLE GAMES"
+msgstr "TILGJENGELIGE SPILL"
+
+msgid "ONLINE GAMES"
+msgstr ""
+
+msgid "UNAVAILABLE GAMES"
+msgstr "UTILGJENGELIG SPILL"
+
+msgid "NO GAMES FOUND"
+msgstr "INGEN SPILL FUNNET"
+
+msgid "JOIN GAME"
+msgstr "BLI MED I SPILLET"
+
+msgid "WATCH GAME"
+msgstr "SE PÅ SPILL"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr "ER DU SIKKER PÅ AT DU VIL KOBLE TIL '%s' ?"
+msgid "%d of %d softcore points"
+msgstr "%d av %d softcore poeng"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr "ER DU SIKKER PÅ AT DU VIL KOBLE FRA '%s' ?"
+msgid "%d of %d hardcore points"
+msgstr "%d av %d hardcore poeng"
+
+#, c-format
+msgid "%d%% (%d of %d)"
+msgstr "%d%% (%d av %d)"
+
+msgid "Softcore points"
+msgstr "Softcore poeng"
+
+msgid "Points (hardcore)"
+msgstr "Poeng (hardcore)"
+
+msgid "Rank"
+msgstr "Rang"
+
+msgid "VIEW DETAILS"
+msgstr "VISNINGSDETALJER"
+
+msgid "WEB API KEY"
+msgstr ""
+
+msgid "Disable loading states, rewind and cheats for more points."
+msgstr "Deaktiver load-state, spol tilbake og cheats for mer poeng."
+
+msgid "LEADERBOARDS"
+msgstr "LEDERTAVLER"
+
+msgid "Compete in high-score and best time leaderboards (requires hardcore)."
+msgstr "Konkurrer i toppscore og beste tid leaderboards (krever hardcore)."
+
+msgid "VERBOSE MODE"
+msgstr "DETALJERT MODUS"
+
+msgid "Show achievement progression on game launch and other notifications."
+msgstr "Vis prestasjons-progresjon ved spillstart og andre varsler."
+
+msgid "RICH PRESENCE"
+msgstr "RIKT NÆRVÆR"
+
+msgid "ENCORE MODE"
+msgstr "GJENTA-MODUS"
+
+msgid "Unlocked achievements can be earned again."
+msgstr "Ulåste prestasjoner kan fortjenes igjen."
+
+msgid "AUTOMATIC SCREENSHOT"
+msgstr "AUTOMATISK SKJERMBILDE"
+
+msgid "Automatically take a screenshot when an achievement is earned."
+msgstr "Ta automatisk et skjermbilde når en prestasjon er oppnådd."
+
+msgid "CHALLENGE INDICATORS"
+msgstr "UTFORDRINGSINDIKATORER"
+
+msgid ""
+"Shows icons in the bottom right corner when eligible achievements can be "
+"earned."
+msgstr ""
+"Viser ikoner i nedre høyre hjørne når kvalifiserte prestasjoner kan oppnås."
+
+msgid "UNOFFICIAL ACHIEVEMENTS"
+msgstr ""
+
+msgid "Enable unlocking of unofficial achievements."
+msgstr ""
+
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS LÅS-OPP-LYD"
+
+msgid "UNLOCK SOUND"
+msgstr "LÅS OPP LYD"
+
+msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
+msgstr "KUNNE IKKE AKTIVERE RETROACHIEVEMENTS:"
+
+msgid "NOT PAIRED"
+msgstr ""
+
+msgid "PAIRED"
+msgstr ""
+
+msgid "PAIRED AS"
+msgstr ""
+
+msgid "ALLOW SELF-SIGNED CERTIFICATE"
+msgstr ""
+
+msgid "Only for HTTPS servers using a certificate you created yourself."
+msgstr ""
+
+msgid "STATUS"
+msgstr ""
+
+msgid "PAIR THIS DEVICE"
+msgstr ""
+
+msgid "ENTER A PAIRING CODE"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "PAUSED"
+msgstr ""
+
+msgid "SYNCHRONIZING..."
+msgstr ""
+
+msgid "SYNC STATUS"
+msgstr ""
+
+msgid "SYNCHRONIZE NOW"
+msgstr ""
+
+msgid "ROMM SYNCHRONIZATION STARTED"
+msgstr ""
+
+msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
+msgstr ""
+
+msgid "APPLY LIBRARY CHANGES"
+msgstr ""
+
+msgid "DOWNLOAD MISSING BIOS"
+msgstr ""
+
+msgid "MISSING BIOS FILES NOT ON ROMM"
+msgstr ""
+
+msgid "LIBRARY MANAGEMENT"
+msgstr ""
+
+msgid "Media, favorites, play time, cache"
+msgstr ""
+
+msgid "SERVER & ACCOUNT"
+msgstr ""
+
+msgid "MEDIA"
+msgstr ""
+
+msgid "SYNC FROM LIBRARY"
+msgstr ""
+
+msgid "DOWNLOAD ALONG WITH ROM"
+msgstr ""
+
+msgid "Besides the media synced from the library"
+msgstr ""
+
+msgid "IMAGE SHOWN"
+msgstr ""
+
+msgid "AUTOMATIC"
+msgstr ""
+
+msgid ""
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+msgstr ""
+
+msgid "FAVORITES, PLAY TIME & SAVES"
+msgstr ""
+
+msgid "SYNC FAVORITES"
+msgstr ""
+
+msgid "Games in your RomM favorites are Batocera favorites."
+msgstr ""
+
+msgid "Send the play time of RomM games to RomM."
+msgstr ""
+
+msgid "Pair this device again to allow it."
+msgstr ""
+
+msgid "Refused by RomM: pair this device again."
+msgstr ""
+
+msgid "SYNC PLAY TIME"
+msgstr ""
+
+msgid "SYNC SAVES"
+msgstr ""
+
+msgid "Saves and save states follow you between devices through RomM."
+msgstr ""
+
+msgid "USED"
+msgstr ""
+
+msgid "MEDIA CACHE SIZE"
+msgstr ""
+
+msgid "CLEAN UP LOCAL CACHE"
+msgstr ""
+
+msgid "CLEANING UP..."
+msgstr ""
+
+msgid "FILES REMOVED"
+msgstr ""
+
+msgid "SPACE FREED"
+msgstr ""
+
+msgid "MAINTENANCE"
+msgstr ""
+
+msgid "FULL RESYNC"
+msgstr ""
+
+msgid "UNPAIR THIS DEVICE"
+msgstr ""
+
+msgid "ENTER THE SERVER ADDRESS FIRST."
+msgstr ""
+
+msgid "UNABLE TO REACH THE ROMM SERVER"
+msgstr ""
+
+msgid "ROMM PAIRING CODE"
+msgstr ""
+
+msgid "PAIRING..."
+msgstr ""
+
+msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
+msgstr ""
+
+msgid "ROMM SYSTEMS"
+msgstr ""
+
+msgid "NO SYNCHRONIZATION IN PROGRESS"
+msgstr ""
+
+msgid "CANCELLING..."
+msgstr ""
+
+msgid "SYNCHRONIZATION PAUSED"
+msgstr ""
+
+msgid "UNPAUSE SYNC"
+msgstr ""
+
+msgid "CANCEL SYNC"
+msgstr ""
+
+msgid "SYNCHRONIZATION IN PROGRESS"
+msgstr ""
+
+msgid "PAUSE SYNC"
+msgstr ""
+
+msgid "DOWNLOAD MEDIA AGAIN"
+msgstr ""
+
+msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
+msgstr ""
+
+msgid "SELECT AT LEAST ONE MEDIA TYPE."
+msgstr ""
+
+msgid ""
+"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA AGAIN"
+msgstr ""
+
+msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
+msgstr ""
+
+msgid "DOWNLOAD AGAIN"
+msgstr ""
+
+#, c-format
+msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
+msgstr ""
+
+msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
+msgstr ""
+
+msgid "ROMM COLLECTIONS"
+msgstr ""
+
+msgid "DOWNLOAD SELECTED COLLECTIONS"
+msgstr ""
+
+msgid "SELECT AT LEAST ONE COLLECTION."
+msgstr ""
+
+msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgstr ""
+
+msgid "DOWNLOAD"
+msgstr ""
+
+msgid "SMART COLLECTION"
+msgstr ""
+
+msgid "SERVER ADDRESS"
+msgstr ""
+
+msgid "CHANGE THE ROMM SERVER?"
+msgstr ""
+
+#, c-format
+msgid ""
+"This device will be unpaired from %s and its library removed from the game "
+"lists. Downloaded games and saves are kept."
+msgstr ""
+
+msgid "CHANGE AND PAIR"
+msgstr ""
+
+msgid "REMOVING THE PREVIOUS LIBRARY..."
+msgstr ""
+
+msgid ""
+"UNPAIR THIS DEVICE FROM ROMM?\n"
+"DOWNLOADED GAMES ARE KEPT."
+msgstr ""
+
+msgid "SAVESTATE MANAGER"
+msgstr "LAGRINGSTILSTAND MANAGER"
+
+msgid "START NEW GAME"
+msgstr "START NYTT SPILL"
+
+msgid "START NEW AUTO SAVE"
+msgstr "START NY AUTOLAGRING"
+
+msgid "AUTO SAVE"
+msgstr "AUTO LAGRING"
+
+msgid "SLOT"
+msgstr "PLASS"
+
+msgid "COPY TO FREE SLOT"
+msgstr "KOPIER TIL LEDIG PLASS"
+
+msgid "PAGE"
+msgstr ""
+
+msgid "PREVIOUS PAGE"
+msgstr ""
+
+msgid "NEXT PAGE"
+msgstr ""
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
+
+msgid "THEMES DOWNLOADER"
+msgstr "TEMANEDLASTER"
+
+msgid "SELECT THEMES TO INSTALL/REMOVE"
+msgstr "VELG TEMAER SOM SKAL INSTALLERES/FJERNES"
+
+msgid "Installed"
+msgstr "Installert"
+
+msgid "Available"
+msgstr "Tilgjengelig"
+
+msgid "CURRENT THEME"
+msgstr "NÅVÆRENDE TEMA"
+
+msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
+msgstr ""
+
+msgid "A FILE WITH THIS NAME ALREADY EXISTS"
+msgstr ""
+
+msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
+msgstr ""
+
+msgid "DOWNLOAD FAILED"
+msgstr ""
+
+msgid "INSTALLATION FAILED"
+msgstr ""
+
+msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
+msgstr ""
+
+msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
+msgstr ""
+
+msgid "UNABLE TO CREATE FOLDER"
+msgstr ""
+
+msgid "THIS GAME IS NOT IN ROMM"
+msgstr ""
+
+msgid "ROMM IS NOT CONFIGURED"
+msgstr ""
+
+msgid "LAST SYNC"
+msgstr ""
+
+msgid "ROMM LIBRARY"
+msgstr ""
+
+msgid "CANCELLED"
+msgstr ""
+
+msgid "SYNC INTERRUPTED"
+msgstr ""
+
+msgid "MEDIA DOWNLOADED AGAIN"
+msgstr ""
+
+msgid "SYNCHRONIZATION CANCELLED"
+msgstr ""
+
+msgid "NOT CONFIGURED"
+msgstr ""
+
+msgid "SERVER UNREACHABLE"
+msgstr ""
+
+msgid "INVALID SERVER RESPONSE"
+msgstr ""
+
+msgid "SYNC FAILED"
+msgstr ""
+
+msgid "SYNCHRONIZING GAMES"
+msgstr ""
+
+msgid "UPDATING GAMES"
+msgstr ""
+
+msgid "UNABLE TO WRITE THE LIBRARY CACHE"
+msgstr ""
+
+msgid "SYNC INCOMPLETE"
+msgstr ""
+
+msgid "ROMM LIBRARY UPDATED"
+msgstr ""
+
+msgid "ROMM COLLECTIONS UPDATED"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA"
+msgstr ""
+
+msgid "ROMM MEDIA DOWNLOADED"
+msgstr ""
+
+msgid "BOX ART"
+msgstr ""
+
+msgid "IMAGE"
+msgstr ""
+
+msgid "LOGO"
+msgstr ""
+
+msgid "THE IMAGES COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "SEARCHING"
+msgstr ""
+
+msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
+msgstr ""
+
+msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgstr ""
+
+msgid "SELECT THE GAME"
+msgstr ""
+
+msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
+msgstr ""
+
+msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
+msgstr ""
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr "SKRAPER"
+
+msgid "SCRAPE FAILED"
+msgstr "SKRAPING MISLYKKES"
+
+msgid "SCRAPING FINISHED"
+msgstr "SKRAPING FERDIG"
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr "OPPDATER SPILLLISTE FOR Å BRUKE ENDRINGER."
+
+msgid "NAME"
+msgstr ""
+
+msgid "DESCRIPTION"
+msgstr ""
+
+msgid "RELEASE DATE"
+msgstr ""
+
+msgid "DEVELOPER"
+msgstr ""
+
+msgid "PUBLISHER"
+msgstr ""
+
+msgid "COMMUNITY RATING"
+msgstr "FELLESSKAPS VURDERING"
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "FAN ART"
+msgstr "FAN KUNST"
+
+msgid "BOX BACKSIDE"
+msgstr "BOKS BAKSIDE"
+
+msgid "MANUAL"
+msgstr "MANUELT"
+
+msgid "MAP"
+msgstr "KART"
+
+msgid "TITLE SCREEN"
+msgstr ""
+
+msgid "PHYSICAL MEDIA"
+msgstr ""
+
+msgid "BEZEL (16:9)"
+msgstr "RAMME (16:9)"
+
+msgid "BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "NO PICTURES FOUND IN STEAMGRIDDB"
+msgstr ""
+
+msgid "WHICH KIND OF PICTURE"
+msgstr ""
+
+msgid "NOT SAVED"
+msgstr ""
+
+msgid "FROM A FILE"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr ""
+
+msgid "CHOOSE THE ICON"
+msgstr ""
+
+msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "INVALID CREDENTIALS"
+msgstr ""
+
+msgid "Points"
+msgstr "Poeng"
+
+msgid "Local files"
+msgstr ""
+
+msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgstr "VIL DU BYTTE SKJERM?"
+
+msgid "The account is checked when you apply."
+msgstr ""
+
+msgid ""
+"For the profile and the achievements of a game: retroachievements.org, "
+"Settings, Keys."
+msgstr ""
+
+msgid "Configure from your phone"
+msgstr ""
+
+msgid "Save & apply"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Unapplied changes"
+msgstr ""
+
+msgid "Applying..."
+msgstr ""
+
+msgid "Set"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Leave empty to keep it"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Will be cleared"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "The page is closed: open the screen of the code again."
+msgstr ""
+
+msgid "The changes were not applied"
+msgstr ""
+
+msgid "This menu has nothing to set from here."
+msgstr ""
+
+msgid "Last played"
+msgstr "Sist spilt"
+
+msgid "Times played"
+msgstr "Ganger spilt"
+
+msgid "Game time"
+msgstr "Spilletid"
+
+msgid "Favorite"
+msgstr "Favoritt"
+
+#, c-format
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Denne mappen inneholder %i spill, inkludert: %s"
+msgstr[1] "Denne mappen inneholder %i spill, inkludert: %s"
+
+msgid "Games similar to"
+msgstr "Spill lignende som"
+
+msgid "SAVESTATES (HOLD)"
+msgstr "LAGRINGSTILSTAND (HOLD)"
+
+msgid "GAME OPTIONS (HOLD)"
+msgstr "SPILLVALG (HOLD)"
+
+msgid "GAME OPTIONS"
+msgstr "SPILLVALG"
+
+msgid "FAVORITE"
+msgstr "FAVORITT"
+
+msgid "RANDOM"
+msgstr "TILFELDIG"
+
+#, c-format
+msgid "Back to %s"
+msgstr "Tilbake til %s"
+
+msgid "No Entries Found"
+msgstr "Ingen oppføringer funnet"
+
+msgid "APPS"
+msgstr ""
+
+msgid "WEB APPS"
+msgstr ""
+
+msgid "LINUX APPS"
+msgstr ""
+
+msgid "NO APPS"
+msgstr ""
+
+msgid "RUNNER OPTIONS"
+msgstr ""
+
+msgid "LOOK"
+msgstr ""
+
+msgid "SHOW HIDDEN APPS"
+msgstr ""
+
+msgid "CATEGORY"
+msgstr ""
+
+msgid "SHOW AS GRID"
+msgstr ""
+
+msgid "SHOW AS LIST"
+msgstr ""
+
+msgid "COLUMNS OF THE GRID"
+msgstr ""
+
+msgid "RESUME"
+msgstr ""
+
+msgid "CLOSE APP"
+msgstr ""
+
+msgid "CLOSE GAME"
+msgstr ""
+
+msgid "ACHIEVEMENTS"
+msgstr ""
+
+msgid "RETURN TO THE APP"
+msgstr ""
+
+msgid "SCROLL TEXT"
+msgstr ""
+
+msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgstr ""
+
+msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
+msgstr ""
+
+msgid "NOTHING PLAYED YET"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "APP"
+msgstr ""
+
+msgid "NOTHING RUNNING"
+msgstr ""
+
+msgctxt "a running application"
+msgid "NOW RUNNING"
+msgstr ""
+
+msgctxt "a running game"
+msgid "NOW PLAYING"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "THIS SHORTCUT IS NOT AVAILABLE"
+msgstr ""
+
+msgid "MOVING THE TILE"
+msgstr ""
+
+msgid "RESIZING THE TILE: TOP LEFT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
+msgstr ""
+
+msgid "THIS TILE CANNOT BE REMOVED"
+msgstr ""
+
+msgid "CHANGE THE PICTURE"
+msgstr ""
+
+msgid "ALREADY PINNED TO HOME"
+msgstr ""
+
+msgid "PINNED TO HOME"
+msgstr ""
+
+msgid "ADD WIDGET"
+msgstr ""
+
+msgid "ADD APP SHORTCUT"
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "WALLPAPERS"
+msgstr ""
+
+msgid "HOME NAME"
+msgstr ""
+
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "A FIXED WALLPAPER"
+msgstr ""
+
+msgid "CYCLE AT RANDOM"
+msgstr ""
+
+msgid "CYCLE IN ORDER"
+msgstr ""
+
+msgid "MENU COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER"
+msgstr ""
+
+msgid "FADE BETWEEN WALLPAPERS"
+msgstr ""
+
+msgid "TIME EACH WALLPAPER STAYS"
+msgstr ""
+
+msgid "KEN BURNS EFFECT (WHEN CYCLING)"
+msgstr ""
+
+msgid "ANOTHER IMAGE..."
+msgstr ""
+
+msgid "DIGITAL CLOCK"
+msgstr ""
+
+msgid "ANALOG CLOCK"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "CONTINUE PLAYING"
+msgstr ""
+
+msgid "EMPTY CELL"
+msgstr ""
+
+msgid "TILE"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "TOP LEFT CORNER"
+msgstr ""
+
+msgid "BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "CONFIRM"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "TILE OPTIONS (HOLD)"
+msgstr ""
+
+msgid "MIN"
+msgstr ""
+
+msgid "H"
+msgstr ""
+
+msgid "STATISTICS"
+msgstr ""
+
+msgid "ALL SYSTEMS"
+msgstr ""
+
+msgid "TOP"
+msgstr ""
+
+msgid "ENTRIES IN THE LISTS"
+msgstr ""
+
+msgid "PLAY TIME"
+msgstr ""
+
+msgid "AVERAGE"
+msgstr ""
+
+msgid "LAUNCHES"
+msgstr ""
+
+msgid "GAMES PLAYED"
+msgstr ""
+
+msgid "MOST PLAYED"
+msgstr ""
+
+msgid "RECENTLY PLAYED"
+msgstr ""
+
+msgid "TIME BY SYSTEM"
+msgstr ""
+
+msgid "MOST LAUNCHED"
+msgstr ""
+
+msgid "SYSTEM INFO"
+msgstr "SYSTEM INFO"
+
+msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
+msgstr "FEIL: HVERT SYSTEM ER SKJULT, VISER ALLE PÅ NYTT NÅ"
+
+msgid "QUICK SEARCH"
+msgstr "RASKT SØK"
+
+msgid "GO TO LETTER"
+msgstr "GÅ TIL BOKSTAV"
+
+msgid "GO TO MANUFACTURER"
+msgstr "GÅ TIL PRODUSENT"
+
+msgid "GO TO HARDWARE"
+msgstr "GÅ TIL MASKINVARE"
+
+msgid "GO TO DECADE"
+msgstr "GÅ TIL TIÅR"
+
+msgid "CONFIGURATION"
+msgstr "KONFIGURASJON"
+
+#, c-format
+msgid "%i COLLECTION"
+msgid_plural "%i COLLECTIONS"
+msgstr[0] "%i SAMLING"
+msgstr[1] "%i SAMLINGER"
+
+#, c-format
+msgid "%i ITEM"
+msgid_plural "%i ITEMS"
+msgstr[0] "%i ELEMENT"
+msgstr[1] "%i ELEMENTER"
+
+#, c-format
+msgid "%i GAME"
+msgid_plural "%i GAMES"
+msgstr[0] "%i SPILL"
+msgstr[1] "%i SPILL"
+
+msgid "NAVIGATION BAR"
+msgstr "NAVIGASJONSBAR"
+
+msgid "Full"
+msgstr "Full"
+
+msgid "Kiosk"
+msgstr "Kiosk"
+
+msgid "Kid"
+msgstr "Barn"
+
+msgid "Basic"
+msgstr "Grunnleggende"
+
+msgid "AN APP IS ALREADY RUNNING"
+msgstr ""
+
+msgid "A GAME IS ALREADY RUNNING"
+msgstr ""
+
+msgid "QUIT IT AND START THE NEW ONE?"
+msgstr ""
+
+msgid "THE GAME IS NOT AVAILABLE"
+msgstr ""
+
+msgid "THE RUNNING APP DID NOT QUIT"
+msgstr ""
+
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
+msgid ""
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
+"FORMAT.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"ADVARSEL: EMULATOREN/KJERNEN SOM ER SATT STØTTER IKKE DETTE SPILLETS "
+"FILFORMAT.\n"
+"VIL DU KJØRE DEN LIKEVEL?"
+
+msgid ""
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
+"CORRECTLY.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"ADVARSEL: SYSTEMET MANGLER BIOS-FIL(ER), OG SPILLET FUNGERER KANSKJE IKKE "
+"RIKTIG.\n"
+"VIL DU KJØRE DET LIKEVEL?"
+
+msgid "Preloading UI"
+msgstr "Forhåndslaster UI"
+
+msgid "Loading theme"
+msgstr "Laster tema"
+
+msgid "Loading gamelists"
+msgstr "Oppdaterer spillliste"
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
+
+#, c-format
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr ""
 
 msgid "Extracting"
 msgstr "Henter ut"
 
-msgid "Interlaced"
+msgid "The list of content could not be read."
 msgstr ""
+
+msgid "all games"
+msgstr "alle spill"
+
+msgid "last played"
+msgstr "sist spilt"
+
+msgid "favorites"
+msgstr "favoritter"
+
+msgid "2 players"
+msgstr "2 spillere"
+
+msgid "4 players"
+msgstr "4 spillere"
+
+msgid "never played"
+msgstr "aldri spilt"
+
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
+
+msgid "arcade"
+msgstr "arkade"
+
+msgid "vertical arcade"
+msgstr "vertikal arkade"
+
+msgid "lightgun games"
+msgstr "lysvåpen spill"
+
+msgid "wheel games"
+msgstr "rattspill"
+
+msgid "trackball games"
+msgstr "trackball-spill"
+
+msgid "spinner games"
+msgstr "spinner-spill"
+
+msgid "collections"
+msgstr "samlinger"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr "La '%s' til '%s'"
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr "Fjernet '%s' fra '%s'"
+
+msgid "This collection is empty."
+msgstr "Denne samlingen er tom."
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "Ingen"
+
+msgid "Various"
+msgstr "Diverse"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Denne samlingen inneholder %i spill, inkludert: %s"
+msgstr[1] "Denne samlingen inneholder %i spill, inkludert: %s"
 
 msgid "FILENAME, ASCENDING"
 msgstr "FILNAVN, STIGENDE"
@@ -3834,35 +4843,17 @@ msgstr "UTGIVELSESÅR, SYSTEM, SYNKENDE"
 msgid "A,AN,THE"
 msgstr "A,AN,THE"
 
-msgid "INVALID CREDENTIALS"
+msgid "CLOSING PREVIOUS GAME..."
 msgstr ""
 
-msgid "SCRAPING"
-msgstr "SKRAPER"
+msgid "CLOSING GAME..."
+msgstr ""
 
-msgid "SCRAPE FAILED"
-msgstr "SKRAPING MISLYKKES"
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
 
-msgid "SCRAPING FINISHED"
-msgstr "SKRAPING FERDIG"
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "OPPDATER SPILLLISTE FOR Å BRUKE ENDRINGER."
-
-msgid "DOWNLOADING"
-msgstr "LASTER NED"
-
-msgid "THEME INSTALLED SUCCESSFULLY"
-msgstr "TEMA INSTALLASJON VAR VELLYKKET"
-
-msgid "BEZELS INSTALLED SUCCESSFULLY"
-msgstr "INSTALLASJON AV RAMMER VELLYKKET"
-
-msgid "PACKAGE INSTALLED SUCCESSFULLY"
-msgstr "PAKKEN INSTALLERT VELLYKKET"
-
-msgid "PACKAGE REMOVED SUCCESSFULLY"
-msgstr "PAKKEN AVINSTALLERT VELLYKKET"
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
 
 msgid "Name"
 msgstr "Navn"
@@ -3920,6 +4911,24 @@ msgstr "Boks"
 
 msgid "enter path to box"
 msgstr "skriv inn sti til boks"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
 
 msgid "Fan art"
 msgstr "Fan kunst"
@@ -4089,81 +5098,6 @@ msgstr "Skjermskraper spill-ID"
 msgid "MultiDisk"
 msgstr ""
 
-msgid "Loading system config..."
-msgstr "Laster systemkonfigurasjon…"
-
-msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "LAGRER METADATA. VENNLIGST VENT…"
-
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
-msgstr "VIL DU BYTTE SKJERM?"
-
-msgid "all games"
-msgstr "alle spill"
-
-msgid "last played"
-msgstr "sist spilt"
-
-msgid "favorites"
-msgstr "favoritter"
-
-msgid "2 players"
-msgstr "2 spillere"
-
-msgid "4 players"
-msgstr "4 spillere"
-
-msgid "never played"
-msgstr "aldri spilt"
-
-msgid "RetroAchievements"
-msgstr "RetroAchievements"
-
-msgid "arcade"
-msgstr "arkade"
-
-msgid "vertical arcade"
-msgstr "vertikal arkade"
-
-msgid "lightgun games"
-msgstr "lysvåpen spill"
-
-msgid "wheel games"
-msgstr "rattspill"
-
-msgid "trackball games"
-msgstr "trackball-spill"
-
-msgid "spinner games"
-msgstr "spinner-spill"
-
-msgid "collections"
-msgstr "samlinger"
-
-#, c-format
-msgid "Added '%s' to '%s'"
-msgstr "La '%s' til '%s'"
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr "Fjernet '%s' fra '%s'"
-
-msgid "This collection is empty."
-msgstr "Denne samlingen er tom."
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "Ingen"
-
-msgid "Various"
-msgstr "Diverse"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
-msgstr[0] "Denne samlingen inneholder %i spill, inkludert: %s"
-msgstr[1] "Denne samlingen inneholder %i spill, inkludert: %s"
-
 msgid "INVALID CONTENT"
 msgstr "UGYLDIG INNHOLD"
 
@@ -4174,26 +5108,20 @@ msgstr ""
 "En gyldig konto er påkrevd. Vennligst registrer en konto på https://"
 "retroachievements.org"
 
-msgid "SLOW"
-msgstr ""
+msgid "Collections"
+msgstr "Samlinger"
 
-msgid "NOT WORKING"
-msgstr ""
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr "SØKER ETTER RETROACHIEVEMENTS"
 
-msgid "BUGGY"
-msgstr ""
+msgid "SEARCHING NETPLAY GAMES"
+msgstr "SØKER NETTPLAY-SPILL"
 
-msgid "LIKED"
-msgstr ""
+msgid "INDEXING COMPLETED"
+msgstr "INDEKSERING ER FERDIG"
 
-msgid "DISLIKED"
+msgid "Interlaced"
 msgstr ""
-
-msgid "SCROLL"
-msgstr ""
-
-msgid "UPDATE AVAILABLE"
-msgstr "OPPDATERING TILGJENGELIG"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "EMULATOREN SLUTTET UVENTET"
@@ -4216,176 +5144,31 @@ msgstr "KJERNE MANGLER"
 msgid "UKNOWN ERROR"
 msgstr "Ukjent feil"
 
-msgid "Checking for latest upgrade script..."
+msgid "Loading system config..."
+msgstr "Laster systemkonfigurasjon…"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
 msgstr ""
 
-msgid "Collections"
-msgstr "Samlinger"
-
-msgid "Searching for devices..."
-msgstr "Søker etter enheter…"
-
-msgid "FORMATTING DEVICE"
-msgstr "FORMATERER ENHET"
-
-msgid "Formatting"
-msgstr "Formaterer"
-
-msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
-msgstr "EN OMSTART KREVES FOR Å FULLFØRE OPERASJONEN"
-
-msgid "A DRIVE IS ALREADY BEING FORMATTED."
-msgstr "EN HARDDISK FORMATERES ALLEREDE."
-
-msgid "GENRE"
-msgstr "SJANGER"
-
-msgid "TAG"
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
 msgstr ""
 
-msgid "FAMILY"
-msgstr "FAMILIE"
-
-msgid "PLAYERS"
-msgstr "SPILLERE"
-
-msgid "PUBLISHER/DEVELOPER"
-msgstr "UTGIVER/UTVIKLER"
-
-msgid "RATING"
-msgstr "RANGERING"
-
-msgid "YEAR"
-msgstr "ÅR"
-
-msgid "REGION"
-msgstr "REGION"
-
-msgid "KIDGAME"
-msgstr "BARNESPILL"
-
-msgid "ALREADY PLAYED"
-msgstr "ALLEREDE SPILLET"
-
-msgid "HAS ACHIEVEMENTS"
-msgstr "HAR PRESTASJONER"
-
-msgid "VERTICAL"
-msgstr "VERTIKALT"
-
-msgid "LIGHTGUN"
-msgstr "LYSVÅPEN"
-
-msgid "STEERING WHEEL"
-msgstr "RATT"
-
-msgid "TRACKBALL"
-msgstr "TRACKBALL"
-
-msgid "SPINNER"
-msgstr "SPINNER"
-
-msgid "DOWNLOADED"
+msgid "KEEP"
 msgstr ""
 
-msgid "HAVING MEDIAS"
-msgstr "HAR MEDIA"
-
-msgid "MISSING MEDIAS"
-msgstr "MANGLENDE MEDIA"
-
-msgid "LAST SYNC"
+msgid "REVERT"
 msgstr ""
 
-msgid "ROMM LIBRARY"
-msgstr ""
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr "LAGRER METADATA. VENNLIGST VENT…"
 
-msgid "CANCELLED"
-msgstr ""
+#, c-format
+msgid "%s connected"
+msgstr "%s tilkoblet"
 
-msgid "SYNC INTERRUPTED"
-msgstr ""
-
-msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
-
-msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
-
-msgid "NOT CONFIGURED"
-msgstr ""
-
-msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
-
-msgid "SERVER UNREACHABLE"
-msgstr ""
-
-msgid "INVALID SERVER RESPONSE"
-msgstr ""
-
-msgid "SYNC FAILED"
-msgstr ""
-
-msgid "SYNCHRONIZING GAMES"
-msgstr ""
-
-msgid "UPDATING GAMES"
-msgstr ""
-
-msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
-
-msgid "SYNC INCOMPLETE"
-msgstr ""
-
-msgid "ROMM LIBRARY UPDATED"
-msgstr ""
-
-msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA"
-msgstr ""
-
-msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
-
-msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
-
-msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
-
-msgid "DOWNLOAD FAILED"
-msgstr ""
-
-msgid "INSTALLATION FAILED"
-msgstr ""
-
-msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
-
-msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
-
-msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
-
-msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
-
-msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "SØKER ETTER RETROACHIEVEMENTS"
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr "SØKER NETTPLAY-SPILL"
-
-msgid "INDEXING COMPLETED"
-msgstr "INDEKSERING ER FERDIG"
+#, c-format
+msgid "%s disconnected"
+msgstr "%s koblet fra"
 
 msgid "SCREEN READER ENABLED"
 msgstr "SKJERMLESER AKTIVERT"
@@ -4393,11 +5176,20 @@ msgstr "SKJERMLESER AKTIVERT"
 msgid "SCREEN READER DISABLED"
 msgstr "SKJERMLESER DEAKTIVERT"
 
+msgid "WORKING..."
+msgstr "ARBEIDER…"
+
+msgid "MOVE CURSOR"
+msgstr "FLYTT MUSEPEKER"
+
+msgid "EDIT"
+msgstr "ENDRE"
+
 msgid "ENABLED"
 msgstr "AKTIVERT"
 
-msgid "WORKING..."
-msgstr "ARBEIDER…"
+msgid "CHANGE"
+msgstr "ENDRE"
 
 msgid "accept"
 msgstr "aksepter"
@@ -4420,37 +5212,8 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i valgt"
 msgstr[1] "%i valgt"
 
-msgid "CHANGE"
-msgstr "ENDRE"
-
-msgid "MOVE CURSOR"
-msgstr "FLYTT MUSEPEKER"
-
-msgid "EDIT"
-msgstr "ENDRE"
-
-#, c-format
-msgid "%s connected"
-msgstr "%s tilkoblet"
-
-#, c-format
-msgid "%s disconnected"
-msgstr "%s koblet fra"
-
-msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
-msgstr "SKIFT TEGN"
-
-msgid "ALT GR"
-msgstr "ALT GR"
-
-msgid "SHIFT"
-msgstr "SHIFT"
-
-msgid "SPACE"
-msgstr "Mellomrom"
-
-msgid "DISCARD CHANGES"
-msgstr "FORKAST ENDRINGER"
+msgid "MUTED"
+msgstr ""
 
 msgid "WELCOME"
 msgstr "VELKOMMEN"
@@ -4617,6 +5380,67 @@ msgstr "TRYKK HVA SOM HELST"
 msgid "ALREADY TAKEN"
 msgstr "ALLEREDE OPPTATT"
 
+msgid "DISCARD CHANGES"
+msgstr "FORKAST ENDRINGER"
+
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
+msgstr "SKIFT TEGN"
+
+msgid "ALT GR"
+msgstr "ALT GR"
+
+msgid "SHIFT"
+msgstr "SHIFT"
+
+msgid "SPACE"
+msgstr "Mellomrom"
+
+#, c-format
+msgid "%d d"
+msgstr "%d d"
+
+#, c-format
+msgid "%d h"
+msgstr "%d t"
+
+#, c-format
+msgid "%d mn"
+msgstr "%d min"
+
+#, c-format
+msgid "%d sec"
+msgstr "%d sek"
+
+#, c-format
+msgid "%d year ago"
+msgid_plural "%d years ago"
+msgstr[0] "%d år siden"
+msgstr[1] "%d år siden"
+
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d dag siden"
+msgstr[1] "%d dager siden"
+
+#, c-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d time siden"
+msgstr[1] "%d timer siden"
+
+#, c-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "%d minutt siden"
+msgstr[1] "%d minutter siden"
+
+#, c-format
+msgid "%d second ago"
+msgid_plural "%d seconds ago"
+msgstr[0] "%d sekund siden"
+msgstr[1] "%d sekunder siden"
+
 msgid ""
 "CALIBRATING GUN\n"
 "Fire on targets to calibrate"
@@ -4691,50 +5515,88 @@ msgid "NO, IGNORE"
 msgstr ""
 
 #, c-format
-msgid "%d d"
-msgstr "%d d"
+msgid "%s IS OFFLINE"
+msgstr ""
 
 #, c-format
-msgid "%d h"
-msgstr "%d t"
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
 
 #, c-format
-msgid "%d mn"
-msgstr "%d min"
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
-#, c-format
-msgid "%d sec"
-msgstr "%d sek"
+#~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
+#~ msgstr "VIS RETROACHIEVEMENTS INNLEGG I HOVEDMENY"
 
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d år siden"
-msgstr[1] "%d år siden"
+#~ msgid "View your RetroAchievements stats right from the main menu!"
+#~ msgstr "Se RetroAchievements-statistikken din rett fra hovedmenyen!"
 
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d dag siden"
-msgstr[1] "%d dager siden"
+#~ msgid "Unlocked on"
+#~ msgstr "Låst-opp på"
 
-#, c-format
-msgid "%d hour ago"
-msgid_plural "%d hours ago"
-msgstr[0] "%d time siden"
-msgstr[1] "%d timer siden"
+#~ msgid "Achievements (softcore)"
+#~ msgstr "Prestasjoner(softcore)"
 
-#, c-format
-msgid "%d minute ago"
-msgid_plural "%d minutes ago"
-msgstr[0] "%d minutt siden"
-msgstr[1] "%d minutter siden"
+#~ msgid "Achievements (hardcore)"
+#~ msgstr "Prestasjoner(hardcore)"
 
-#, c-format
-msgid "%d second ago"
-msgid_plural "%d seconds ago"
-msgstr[0] "%d sekund siden"
-msgstr[1] "%d sekunder siden"
+#~ msgid "SCRAPING DATABASE"
+#~ msgstr "SKRAPER DATABASE"
+
+#~ msgid "SOURCE"
+#~ msgstr "KILDE"
+
+#~ msgid "SCRAPE FROM"
+#~ msgstr "SØK I"
+
+#~ msgid "IMAGE SOURCE"
+#~ msgstr "BILDEKILDE"
+
+#~ msgid "TITLE SCREENSHOT"
+#~ msgstr "Tittel skjermbilde"
+
+#~ msgid "MIX V1"
+#~ msgstr "MIKS V1"
+
+#~ msgid "MIX V2"
+#~ msgstr "MIKS V2"
+
+#~ msgid "BOX 2D"
+#~ msgstr "BOKS 2D"
+
+#~ msgid "BOX 3D"
+#~ msgstr "BOKS 3D"
+
+#~ msgid "BOX SOURCE"
+#~ msgstr "BOKS KILDE"
+
+#~ msgid "LOGO SOURCE"
+#~ msgstr "LOGO KILDE"
+
+#~ msgid "WHEEL"
+#~ msgstr "HJUL"
+
+#~ msgid "MARQUEE"
+#~ msgstr "MARQUEE"
+
+#~ msgid "SCRAPE FOR"
+#~ msgstr "SKRAP ETTER"
+
+#~ msgid "PADTOKEY SETTINGS"
+#~ msgstr "PADTOKEY INNSTILLINGER"
+
+#~ msgid "KODI MEDIA CENTER"
+#~ msgstr "KODI MEDIA CENTER"
+
+#~ msgid "KODI SETTINGS"
+#~ msgstr "KODI INSTILLINGER"
+
+#~ msgid "ENABLE KODI"
+#~ msgstr "AKTIVER KODI"
+
+#~ msgid "LAUNCH KODI AT BOOT"
+#~ msgstr "KODI VED OPPSTART"
 
 #~ msgid "up/down"
 #~ msgstr "opp/ned"

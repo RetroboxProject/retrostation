@@ -544,6 +544,7 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 	modes.push_back("disabled");
 	modes.push_back("warning");
 	modes.push_back("error");
+	modes.push_back("information");
 	modes.push_back("debug");
 
 	auto level = Settings::getInstance()->getString("LogLevel");
@@ -551,7 +552,11 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 		level = "default";
 
 	for (auto it = modes.cbegin(); it != modes.cend(); it++)
-		logLevel->add(_(it->c_str()), *it, level == *it);
+		logLevel->add(_(it->c_str()), *it, level == *it, false);
+
+	// Preserve an unrecognized configured value until the user chooses another one.
+	if (!logLevel->hasSelection())
+		logLevel->add(level, level, true, false);
 
 	s->addWithLabel(_("LOG LEVEL"), logLevel);
 	s->addSaveFunc([this, logLevel]

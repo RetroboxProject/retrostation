@@ -9,7 +9,7 @@
 #define LOG(level) if(!Log::enabled() || level > Log::getReportingLevel()) ; else Log(level).stream()
 
 #define TRYCATCH(m, x) { try { x; } \
-catch (const std::exception& e) { LOG(LogError) << m << " Exception " << e.what(); Log::flush(); throw e; } \
+catch (const std::exception& e) { LOG(LogError) << m << " Exception " << e.what(); Log::flush(); throw; } \
 catch (...) { LOG(LogError) << m << " Unknown Exception occured"; Log::flush(); throw; } }
 
 enum LogLevel { LogError, LogWarning, LogInfo, LogDebug };

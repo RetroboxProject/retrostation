@@ -5,6 +5,7 @@
 #include "SystemData.h"
 #include "Window.h"
 #include "LocaleES.h"
+#include "Log.h"
 #include "SystemConf.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
@@ -114,8 +115,19 @@ void GuiSettings::save()
 	if(!mSaveFuncs.size())
 		return;
 
-	for(auto it = mSaveFuncs.cbegin(); it != mSaveFuncs.cend(); it++)
-		(*it)();
+	for (size_t i = 0; i < mSaveFuncs.size(); ++i)
+	{
+		try
+		{
+			mSaveFuncs[i]();
+		}
+		catch (const std::exception& e)
+		{
+			LOG(LogError) << "GuiSettings::save callback " << i << " of " << mSaveFuncs.size() << ": " << e.what();
+			Log::flush();
+			throw;
+		}
+	}
 
 	Settings::getInstance()->saveFile();
 	SystemConf::getInstance()->saveSystemConf();

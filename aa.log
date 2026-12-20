@@ -1,0 +1,21 @@
+--------- beginning of main
+12-20 03:04:03.589 24689 24720 I RetroStation: 2026-12-20 03:04:03	[24714]	INFO	AndroidEmulators: bringing com.retroarch.aarch64 back to the front
+--------- beginning of system
+12-20 03:04:03.603   856 10962 I ActivityTaskManager: Add Task{d0300f8 #295 type=standard A=10184:com.retroarch.aarch64} to hidden list because adding Task{333d822 #296 type=standard A=10184:com.retroarch.aarch64}
+12-20 03:04:03.607   856 10962 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.retroarch.aarch64 cmp=com.retroarch.aarch64/com.retroarch.browser.mainmenu.MainMenuActivity} with LAUNCH_SINGLE_INSTANCE from uid 10214 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-20 03:04:03.607 24689 24714 I RetroStation: Brought com.retroarch.aarch64 back to the front
+12-20 03:04:03.618 24689 24689 I RetroStation: onPause #928d350
+12-20 03:04:03.709   856   970 I ActivityTaskManager: START u0 {flg=0x20000 cmp=com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture} with LAUNCH_SINGLE_INSTANCE from uid 10184 (sr=65348077) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-20 03:04:03.716   856   970 I ActivityTaskManager: Add Task{333d822 #296 type=standard A=10184:com.retroarch.aarch64} to hidden list because adding Task{d0300f8 #295 type=standard A=10184:com.retroarch.aarch64}
+12-20 03:04:03.973   856   927 I ActivityTaskManager: Displayed com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture for user 0: +369ms
+12-20 03:04:04.293 24689 24720 I RetroStation: 2026-12-20 03:04:04	[24714]	INFO	Resources kept: ES is in the background with 1373 MB available
+12-20 03:04:04.374 24689 24689 I RetroStation: onTrimMemory(20)
+12-20 03:04:04.375 24689 24689 I RetroStation: onStop #928d350
+12-20 03:04:08.441   856   928 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+12-20 03:04:08.451   856   928 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=org.retrobox.retrostation/.StationActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-20 03:04:08.472 24689 24689 I RetroStation: onRestart #928d350
+12-20 03:04:08.473 24689 24689 I RetroStation: onStart #928d350
+12-20 03:04:08.473 24689 24689 I RetroStation: onNewIntent #928d350: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10400100 cmp=org.retrobox.retrostation/.StationActivity (has extras) }
+12-20 03:04:08.473 24689 24689 I RetroStation: onResume #928d350
+12-20 03:04:08.506 24689 24709 I ES      : INFO: pixel format wanted SDL_PIXELFORMAT_RGBX8888 (2), got SDL_PIXELFORMAT_RGBX8888 (2)
+12-20 03:04:09.076 24689 24720 I RetroStation: 2026-12-20 03:04:09	[24714]	INFO	AndroidEmulators: com.retroarch.aarch64 was in front 13 seconds (events: 1x3, 2x3, 23x3)

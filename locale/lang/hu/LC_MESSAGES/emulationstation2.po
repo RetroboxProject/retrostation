@@ -13,6 +13,153 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
+msgid "Searching for controllers..."
+msgstr ""
+
+#, c-format
+msgid "Pairing %s..."
+msgstr ""
+
+#, c-format
+msgid "%s paired"
+msgstr ""
+
+#, c-format
+msgid "Could not pair %s"
+msgstr ""
+
+msgid "DOWNLOADING"
+msgstr "LETÖLTÉS"
+
+msgid "THEME INSTALLED SUCCESSFULLY"
+msgstr "A TÉMA SIKERESEN TELEPÍTVE"
+
+msgid "AN ERROR OCCURRED"
+msgstr "HIBA TÖRTÉNT"
+
+msgid "THEME UNINSTALLED SUCCESSFULLY"
+msgstr "TÉMA SIKERESEN ELTÁVOLÍTVA"
+
+msgid "BEZELS INSTALLED SUCCESSFULLY"
+msgstr "KERET SIKERESEN TELEPÍTVE"
+
+msgid "BEZELS UNINSTALLED SUCCESSFULLY"
+msgstr "KERET SIKERESEN ELTÁVOLÍTVA"
+
+msgid "PACKAGE INSTALLED SUCCESSFULLY"
+msgstr "CSOMAG SIKERESEN TELEPÍTVE"
+
+msgid "PACKAGE REMOVED SUCCESSFULLY"
+msgstr "CSOMAG SIKERESEN ELTÁVOLÍTVA"
+
+msgid "FAVORITES"
+msgstr "KEDVENCEK"
+
+msgid "GENRE"
+msgstr "MŰFAJ"
+
+msgid "TAG"
+msgstr "CÍMKE"
+
+msgid "FAMILY"
+msgstr "CSALÁD"
+
+msgid "PLAYERS"
+msgstr "JÁTÉKOSOK"
+
+msgid "PUBLISHER/DEVELOPER"
+msgstr "KIADÓ/FEJLESZTŐ"
+
+msgid "RATING"
+msgstr "ÉRTÉKELÉS"
+
+msgid "YEAR"
+msgstr "ÉV"
+
+msgid "LANGUAGE"
+msgstr "NYELV"
+
+msgid "REGION"
+msgstr "RÉGIÓ"
+
+msgid "KIDGAME"
+msgstr "GYEREKJÁTÉK"
+
+msgid "ALREADY PLAYED"
+msgstr "MÁR JÁTSZOTT"
+
+msgid "HAS ACHIEVEMENTS"
+msgstr "ACHIEVEMENT ELÉRHETŐ"
+
+msgid "VERTICAL"
+msgstr "VERTIKÁLIS"
+
+msgid "LIGHTGUN"
+msgstr "FÉNYPISZTOLY"
+
+msgid "STEERING WHEEL"
+msgstr "KORMÁNYOS JÁTÉKOK"
+
+msgid "TRACKBALL"
+msgstr "HANYATTEGÉR"
+
+msgid "SPINNER"
+msgstr "PÖRGETTYŰ"
+
+msgid "DOWNLOADED"
+msgstr ""
+
+msgid "HAVING MEDIAS"
+msgstr "MEGLÉVŐ MÉDIÁK"
+
+msgid "MISSING MEDIAS"
+msgstr "HIÁNYZÓ MÉDIÁK"
+
+msgid "SEARCH"
+msgstr "KERESÉS"
+
+msgid "FINISHED"
+msgstr "BEFEJEZVE"
+
+msgid "SLOW"
+msgstr "LASSÚ"
+
+msgid "NOT WORKING"
+msgstr "NEM MŰKÖDIK"
+
+msgid "BUGGY"
+msgstr "HIBÁS"
+
+msgid "LIKED"
+msgstr "KEDVELT"
+
+msgid "DISLIKED"
+msgstr "NEMKEDVELT"
+
+msgid "UPDATE AVAILABLE"
+msgstr "FRISSÍTÉS ELÉRHETŐ"
+
+msgid "SCANNING BLUETOOTH"
+msgstr "BLUETOOTH KERESÉS"
+
+msgid "Searching for devices..."
+msgstr "Kontrollerek keresése…"
+
+msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
+msgstr "BLUETOOTH KERESÉS MÁR FUT."
+
+msgid "FORMATTING DEVICE"
+msgstr "ESZKÖZ FORMÁZÁSA"
+
+msgid "Formatting"
+msgstr "Formázás"
+
+msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
+msgstr "A VÉGLEGESÍTÉSHÉZ ÚJRAINDÍTÁS SZÜKSÉGES"
+
+msgid "A DRIVE IS ALREADY BEING FORMATTED."
+msgstr "EGY MEGHAJTÓ FORMÁZÁSA MÁR FOLYAMATBAN VAN."
+
 msgid "Searching"
 msgstr "Keresés"
 
@@ -37,9 +184,6 @@ msgstr "Értékelés"
 msgid "NO GAMES FOUND - SKIP"
 msgstr "NINCS JÁTÉK - KIHAGYÁS"
 
-msgid "AN ERROR OCCURRED"
-msgstr "HIBA TÖRTÉNT"
-
 msgid "RETRY"
 msgstr "ÚJRA"
 
@@ -58,26 +202,74 @@ msgstr "KERESÉS"
 msgid "ACCEPT RESULT"
 msgstr "EREDMÉNYEK MENTÉSE"
 
-msgid "Full"
-msgstr "Teljes"
-
-msgid "Kiosk"
-msgstr "Kiosk"
-
-msgid "Kid"
-msgstr "Gyerek"
-
-msgid "Basic"
-msgstr "Alapvető"
-
-msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgid "SCROLL"
 msgstr ""
-"FIGYELEM: A JELENLEG BEÁLLÍTOTT EMULÁTOR / MAG NEM TÁMOGATJA A JÁTÉK "
-"FÁJLFORMÁTUMÁT.\n"
-"MINDENKÉPPEN EL AKARJA INDÍTANI?"
+
+msgid "ZOOM"
+msgstr "NAGYÍTÁS"
+
+msgid "CLOSE"
+msgstr "BEZÁR"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "BACKUP USER DATA"
+msgstr "FELHASZNÁLÓI ADAT MENTÉSE"
+
+msgid "TARGET DEVICE"
+msgstr "CÉL ESZKÖZ"
+
+msgid "NO DEVICE FOUND"
+msgstr "ESZKÖZ NEM TALÁLHATÓ"
+
+msgid "START"
+msgstr "START"
+
+msgid "BACK"
+msgstr "VISSZA"
+
+msgid "THE BEZEL PROJECT"
+msgstr "KERET PROJEKT"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "VÁLASSZA KI AZ KERETEKET A TELEPÍTÉSHEZ/ELTÁVOLÍTÁSHOZ"
+
+msgid "PLEASE WAIT"
+msgstr "KÉRLEK VÁRJ"
+
+msgid "UPDATE"
+msgstr "FRISSÍTÉS"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' HOZZÁADVA A LETÖLTÉSI SORHOZ"
+
+msgid "REMOVE"
+msgstr "ELTÁVOLÍTÁS"
+
+msgid "INSTALL"
+msgstr "TELEPÍTÉS"
+
+#, c-format
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ÉPPEN A LETÖLTÉSI SORBAN"
+
+msgid "DEVICE OPTIONS"
+msgstr "ESZKÖZ OPCIÓK"
+
+msgid "DISCONNECT"
+msgstr "SZÉTKAPCSOL"
+
+msgid "CONNECT"
+msgstr "KAPCSOLAT"
+
+msgid "FORGET"
+msgstr "ELFELEJT"
+
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgstr "BIZTOS, HOGY EL AKAROD FELEJTENI A '%s' -T?"
 
 msgid "YES"
 msgstr "IGEN"
@@ -85,451 +277,13 @@ msgstr "IGEN"
 msgid "NO"
 msgstr "NEM"
 
-msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
-msgstr ""
-"FIGYELEM: A RENDSZERBŐL HIÁNYOZNAK A BIOS-FÁJLOK, ÉS ELŐFORDULHAT, HOGY A "
-"JÁTÉK NEM MŰKÖDIK MEGFELELŐEN.\n"
-"MINDENKÉPPEN EL AKARJA INDÍTANI?"
-
-msgid "Preloading UI"
-msgstr "UI előtöltés"
-
-msgid "Loading theme"
-msgstr "Téma betöltése"
-
-msgid "Loading gamelists"
-msgstr "Játéklista betöltése"
-
-msgid "Loading..."
-msgstr "Betöltés…"
-
-msgid "MENU"
-msgstr "MENÜ"
-
-msgid "SYSTEM INFO"
-msgstr "RENDSZER INFORMÁCIÓ"
-
-msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
-msgstr "HIBA: MINDEN RENDSZER REJTETT, ÖSSZES ÚJRA MEGJELENÍTÉSE"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "QUICK SEARCH"
-msgstr "GYORS KERESÉS"
-
-msgid "YOU ARE NOT CONNECTED TO A NETWORK"
-msgstr "NEM VAGY CSATLAKOZVA HÁLÓZATHOZ"
-
-msgid "GO TO LETTER"
-msgstr "UGRÁS BETŰHÖZ"
-
-msgid "COLLECTIONS"
-msgstr "GYŰJTEMÉNYEK"
-
-msgid "GO TO MANUFACTURER"
-msgstr "UGRÁS GYÁRTÓHOZ"
-
-msgid "GO TO HARDWARE"
-msgstr "UGRÁS HARDVERHEZ"
-
-msgid "GO TO DECADE"
-msgstr "UGRÁS ÉVTIZEDHEZ"
-
-msgid "Unknown"
-msgstr "Ismeretlen"
-
-msgid "CONFIGURATION"
-msgstr "KONFIGURÁCIÓ"
+#, c-format
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgstr "BIZTOS, HOGY A '%s'-HOZ AKARSZ CSATLAKOZNI?"
 
 #, c-format
-msgid "%i COLLECTION"
-msgid_plural "%i COLLECTIONS"
-msgstr[0] "%i GYŰJTEMÉNY"
-msgstr[1] "%i GYŰJTEMÉNYEK"
-
-#, c-format
-msgid "%i ITEM"
-msgid_plural "%i ITEMS"
-msgstr[0] "%i ESZKÖZ"
-msgstr[1] "%i ESZKÖZ"
-
-#, c-format
-msgid "%i GAME"
-msgid_plural "%i GAMES"
-msgstr[0] "%i JÁTÉK"
-msgstr[1] "%i JÁTÉK"
-
-msgid "SELECT"
-msgstr "KIVÁLASZT"
-
-msgid "NETPLAY"
-msgstr "NETPLAY"
-
-msgid "SEARCH"
-msgstr "KERESÉS"
-
-msgid "RANDOM"
-msgstr "VÉLETLENSZERŰ"
-
-msgid "NAVIGATION BAR"
-msgstr "NAVIGÁCIÓS SÁV"
-
-msgid "FILES"
-msgstr "FÁJLOK"
-
-msgid "Last played"
-msgstr "Utoljára játszva"
-
-msgid "Times played"
-msgstr "Játszott idő"
-
-msgid "Game time"
-msgstr "Játékidő"
-
-msgid "Favorite"
-msgstr "Kedvenc"
-
-#, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] "Ez a könyvtár %i játékot tartalmaz, beleértve: %s"
-msgstr[1] "Ez a könyvtár %i játékot tartalmaz, beleértve: %s"
-
-msgid "FILTER GAMES BY TEXT"
-msgstr "SZÖVEG SZERINTI SZŰRÉS"
-
-msgid "Games similar to"
-msgstr "Játék, ami hasonló"
-
-msgid "SYSTEM"
-msgstr "RENDSZER"
-
-msgid "CHOOSE"
-msgstr "VÁLASZT"
-
-msgid "BACK"
-msgstr "VISSZA"
-
-msgid "SAVESTATES (HOLD)"
-msgstr "JÁTÉKÁLLÁS MENTÉSE (TARTÁS)"
-
-msgid "GAME OPTIONS (HOLD)"
-msgstr "JÁTÉKBEÁLLÍTÁSOK (TARTÁS)"
-
-msgid "OPTIONS"
-msgstr "BEÁLLÍTÁSOK"
-
-msgid "GAME OPTIONS"
-msgstr "JÁTÉK BEÁLLÍTÁSOK"
-
-msgid "FAVORITE"
-msgstr "KEDVENC"
-
-msgid "SAVESTATES"
-msgstr "JÁTÉKÁLLÁS REKESZ"
-
-#, c-format
-msgid "Back to %s"
-msgstr "Vissza a %s -ba"
-
-msgid "No Entries Found"
-msgstr "Nem található elem"
-
-msgid "PAD TO KEYBOARD CONFIGURATION"
-msgstr "PAD2KEY BEÁLLÍTÁSOK"
-
-msgid "SELECT ACTIONS TO CHANGE"
-msgstr "VÁLTOZTANI KÍVÁNT MOZGÁS"
-
-msgid "SAVE"
-msgstr "MENTÉS"
-
-msgid "DELETE"
-msgstr "TÖRLÉS"
-
-msgid "CLOSE"
-msgstr "BEZÁR"
-
-msgid "PLAYER 1"
-msgstr "ELSŐ JÁTÉKOS"
-
-msgid "PLAYER 2"
-msgstr "MÁSODIK JÁTÉKOS"
-
-msgid "PLAYER 3"
-msgstr "HARMADIK JÁTÉKOS"
-
-msgid "PLAYER 4"
-msgstr "NEGYEDIK JÁTÉKOS"
-
-msgid "COMBINATIONS"
-msgstr "KOMBINÁCIÓK"
-
-msgid "MOUSE CURSOR"
-msgstr "EGÉR KURZOR"
-
-msgid "EMULATE MOUSE CURSOR"
-msgstr "EGÉR KURZOR EMULÁLÁSA"
-
-msgid "LEFT ANALOG STICK"
-msgstr "BAL ANALÓG KAR"
-
-msgid "RIGHT ANALOG STICK"
-msgstr "JOBB ANALÓG KAR"
-
-msgid "EDIT DESCRIPTION"
-msgstr "LEÍRÁS SZERKESZTÉSE"
-
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "BIZTOSAN TÖRÖLNI SZERETNÉD?"
-
-msgid "DELETE MAPPING"
-msgstr "MEGFELELTETÉS TÖRLÉSE"
-
-msgid "SAVE CHANGES?"
-msgstr "MENTI A VÁLTOZÁSOKAT?"
-
-msgid "ARE YOU SURE?"
-msgstr "BIZTOS VAGY BENNE?"
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "RETROACHIEVEMENTS BEÁLLÍTÁSOK"
-
-msgid "SETTINGS"
-msgstr "BEÁLLÍTÁSOK"
-
-msgid "RETROACHIEVEMENTS"
-msgstr "RETROACHIEVEMENTS"
-
-msgid "USERNAME"
-msgstr "FELHASZNÁLÓNÉV"
-
-msgid "PASSWORD"
-msgstr "JELSZÓ"
-
-msgid "HARDCORE MODE"
-msgstr "HALADÓ MÓD"
-
-msgid "Disable loading states, rewind and cheats for more points."
-msgstr "Betöltési állapot, visszatekerés és csalás letiltása több pontért."
-
-msgid "LEADERBOARDS"
-msgstr "RANGSOR"
-
-msgid "Compete in high-score and best time leaderboards (requires hardcore)."
-msgstr ""
-"Versenyezz magas pontszámot elérő és legjobb idő ranglistákon (haladó mód "
-"szükséges)."
-
-msgid "VERBOSE MODE"
-msgstr "KÖVETŐ (VERBOSE) MÓD"
-
-msgid "Show achievement progression on game launch and other notifications."
-msgstr ""
-"Az eredmények előrehaladásának megjelenítése a játék indításakor és egyéb "
-"értesítések."
-
-msgid "RICH PRESENCE"
-msgstr "GAZDAG JELENLÉT"
-
-msgid "ENCORE MODE"
-msgstr "RÁADÁS MÓD"
-
-msgid "Unlocked achievements can be earned again."
-msgstr "A feloldott eredmények újra megszerezhetők."
-
-msgid "AUTOMATIC SCREENSHOT"
-msgstr "AUTOMATIKUS KÉPERNYŐKÉP"
-
-msgid "Automatically take a screenshot when an achievement is earned."
-msgstr "Automatikusan képernyőképet készíthet egy eredmény megszerzésekor."
-
-msgid "CHALLENGE INDICATORS"
-msgstr "KIHÍVÁSI MUTATÓK"
-
-msgid ""
-"Shows icons in the bottom right corner when eligible achievements can be "
-"earned."
-msgstr ""
-"Ikonok jelennek meg a jobb alsó sarokban, amikor eredményeket lehet szerezni."
-
-msgid "UNOFFICIAL ACHIEVEMENTS"
-msgstr "NEM HIVATALOS EREDMÉNYEK"
-
-msgid "Enable unlocking of unofficial achievements."
-msgstr "Nem hivatalos eredmények feloldásának engedélyezése."
-
-msgid "RETROACHIEVEMENTS UNLOCK SOUND"
-msgstr "RETROACHIEVEMENTS FELOLDÁS HANG"
-
-msgid "none"
-msgstr "egy sem"
-
-msgid "UNLOCK SOUND"
-msgstr "HANGOK ENGEDÉLYEZÉSE"
-
-msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
-msgstr "RETROACHIEVEMENTS BEJEGYZÉS MEGJELENÍTÉSE A FŐMENÜBEN"
-
-msgid "View your RetroAchievements stats right from the main menu!"
-msgstr "Tekintse meg RetroAchievements statisztikáit közvetlenül a főmenüből!"
-
-msgid "GAME INDEXES"
-msgstr "JÁTÉK INDEXEK"
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr "ÚJ JÁTÉKOK INDEXELÉSE INDÍTÁSKOR"
-
-msgid "INDEX GAMES"
-msgstr "INDEX JÁTÉKOK"
-
-msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
-msgstr "NEM LEHET AKTIVÁLNI A RETROACHIEVEMENTS-EKET:"
-
-msgid "KEYBOARDTOPADS"
-msgstr "BILLENTYŰZETBŐLGAMEPAD"
-
-msgid "HOTKEYS"
-msgstr "GYORSBILLENTYŰ"
-
-msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
-msgstr "A BILLENTYŰK MEGHATÁROZVA VANNAK, DE A JOYSTICKNAK NINCS NEVE"
-
-msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
-msgstr "A JOYSTICK ELNEVEZVE, DE NINCSENEK MEGADOTT BILLENTYŰK"
-
-msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr "HÚZZA KI, MAJD CSATLAKOZTASSA ÚJRA A KÉSZÜLÉKET A HOZZÁFÉRÉSHEZ"
-
-msgid "go back"
-msgstr "vissza"
-
-msgid "JOYSTICK NAME"
-msgstr "JOYSTICK NEVE"
-
-msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr "NYOMJON MEG EGY GOMBOT, VAGY VÁRJON 4 MÁSODPERCET A TÖRLÉSHEZ"
-
-msgid "OVERLAYS"
-msgstr "ÁTFEDÉSEK"
-
-msgid "BRIGHTNESS CYCLE"
-msgstr "FÉNYERŐ CIKLUS"
-
-msgid "CONTROL CENTER"
-msgstr "VEZÉRLŐKÖZPONT"
-
-msgid "EXIT"
-msgstr "KIJÁRAT"
-
-msgid "PAUSE"
-msgstr "SZÜNET"
-
-msgid "COIN"
-msgstr "ÉRME"
-
-msgid "FAST FORWARD"
-msgstr "GYORS ELŐRE"
-
-msgid "NEXT DISK"
-msgstr "KÖVETKEZŐ LEMEZ"
-
-msgid "NEXT SLOT"
-msgstr "KÖVETKEZŐ SLOT"
-
-msgid "PREVIOUS SLOT"
-msgstr "ELŐZŐ HELY"
-
-msgid "RESET"
-msgstr "RESET"
-
-msgid "SAVE STATE"
-msgstr "ÁLLAPOT MENTÉSE"
-
-msgid "RESTORE STATE"
-msgstr "ÁLLAPOT VISSZAÁLLÍTÁSA"
-
-msgid "REWIND"
-msgstr "VISSZATEKER"
-
-msgid "SCREEN LAYOUT"
-msgstr "KÉPERNYŐELRENDEZÉS"
-
-msgid "SCREENSHOT"
-msgstr "KÉPERNYŐKÉP"
-
-msgid "SWAP SCREEN"
-msgstr "KÉPERNYŐ CSERE"
-
-msgid "TRANSLATION"
-msgstr "FORDÍTÁS"
-
-msgid "VOLUME DOWN"
-msgstr "HANGERŐ LE"
-
-msgid "VOLUME UP"
-msgstr "HANGERŐ NÖVELÉSE"
-
-msgid "VOLUME MUTE"
-msgstr "HANGERŐ NÉMÍTÁS"
-
-msgid "START RECORDING"
-msgstr ""
-
-msgid "STOP RECORDING"
-msgstr ""
-
-msgid "KEYBOARD TOGGLE"
-msgstr ""
-
-msgid "KEY ASSIGNED TWICE"
-msgstr "KÉTSZER HOZZÁRENDELT KULCS"
-
-msgid "ZOOM OUT"
-msgstr "KICSINYÍTÉS"
-
-msgid "ZOOM IN"
-msgstr "NAGYÍTÁS"
-
-msgid "MOVE"
-msgstr "MOZGAT"
-
-msgid "ZOOM"
-msgstr "NAGYÍTÁS"
-
-msgid "PLEASE WAIT"
-msgstr "KÉRLEK VÁRJ"
-
-#, c-format
-msgid "%d of %d softcore points"
-msgstr "%d a %d softcore pontból"
-
-#, c-format
-msgid "%d of %d hardcore points"
-msgstr "%d a %d hardcore pontból"
-
-#, c-format
-msgid "%d%% (%d of %d)"
-msgstr "%d%% (%d  %d -ból)"
-
-msgid "Softcore points"
-msgstr "Softcore pont"
-
-msgid "Points (hardcore)"
-msgstr "Pont (haladó)"
-
-msgid "Rank"
-msgstr "Rang"
-
-msgid "VIEW DETAILS"
-msgstr "RÉSZLETEK MEGJELENÍTÉSE"
-
-msgid "LAUNCH"
-msgstr "ELINDÍT"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgstr "BIZTOS VAGY BENNE, HOGY A '%s'-T LE AKAROD VÁLASZTANI?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "BLUETOOTH ESZKÖZÖK LISTÁJA"
@@ -543,9 +297,6 @@ msgstr "NEM TALÁLHATÓ BLUETOOTH ESZKÖZ"
 msgid " (Connected)"
 msgstr " (Csatlakoztatva)"
 
-msgid "REMOVE"
-msgstr "ELTÁVOLÍTÁS"
-
 msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "A BLUETOOTH-ESZKÖZÖK TÖRÖLVE LETTEK."
 
@@ -553,469 +304,29 @@ msgstr "A BLUETOOTH-ESZKÖZÖK TÖRÖLVE LETTEK."
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
 msgstr "BIZTOSAN EL AKARJA TÁVOLÍTANI A '%s' -OKAT?"
 
-msgid "NO MISSING BIOS FILES"
-msgstr "NINCSENEK HIÁNYZÓ BIOS FÁJLOK"
-
-msgid "MISSING BIOS CHECK"
-msgstr "HIÁNYZÓ BIOS"
-
-msgid "Installed systems"
-msgstr "Telepített rendszerek"
-
-msgid "All"
-msgstr "Összes"
-
-msgid "REFRESH"
-msgstr "FRISSÍTÉS"
-
-msgid "refresh"
-msgstr "frissítés"
-
-msgid "NO MISSING BIOS"
-msgstr "NINCS HIÁNYZÓ BIOS"
-
-msgid "GAMES TO INDEX"
-msgstr "INDEXELHETŐ JÁTÉKOK"
-
-msgid "ALL"
-msgstr "ÖSSZES"
-
-msgid "ONLY MISSING"
-msgstr "CSAK HIÁNYZÓ"
-
-msgid "SYSTEMS INCLUDED"
-msgstr "RENDSZEREK TARTALMAZZÁK"
-
-msgid "START"
-msgstr "START"
-
-msgid "REALLY UPDATE?"
-msgstr "BIZTOS FRISSÍTESZ?"
-
-#, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"JELENLEG %s verziót használ\n"
-"SZERETNE FRISSÍTENI A(Z) %s verzióra?"
-
-#, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"NEM HIVATALOS RENDSZERMÓDOSÍTÁSOKAT ÉSZLELTEK.\n"
-"A FRISSÍTÉS TÖNKRETEHETI A RENDSZERT.\n"
-"SZERETNE FRISSÍTENI A(Z) %s verzióra?"
-
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "HÁLÓZATI CSATLAKOZÁS SZÜKSÉGES"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "NINCS FRISSÍTÉS"
-
-#, c-format
-msgid "UPDATING %s"
-msgstr "FRISSÍTÉSE %s"
-
-msgid "UPDATE IS READY"
-msgstr "FRISSÍTÉS KÉSZ"
-
-msgid "REBOOT TO APPLY"
-msgstr "INDÍTSA ÚJRA AZ ALKALMAZÁST"
-
-msgid "NOT PAIRED"
-msgstr ""
-
-msgid "PAIRED"
-msgstr ""
-
-msgid "PAIRED AS"
-msgstr ""
-
-msgid "ROMM"
-msgstr ""
-
-msgid "SERVER"
-msgstr "SZERVER"
-
-msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
-
-msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
-
-msgid "ACCOUNT"
-msgstr "FIÓK"
-
-msgid "STATUS"
-msgstr ""
-
-msgid "PAIR THIS DEVICE"
-msgstr ""
-
-msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
-msgstr ""
-
-msgid "PAUSED"
-msgstr ""
-
-msgid "SYNCHRONIZING..."
-msgstr ""
-
-msgid "SYNC STATUS"
-msgstr ""
-
-msgid "SYNCHRONIZE NOW"
-msgstr ""
-
-msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
-
-msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
-
-msgid "APPLY LIBRARY CHANGES"
-msgstr ""
-
-msgid "SYSTEMS"
-msgstr "RENDSZEREK"
-
-msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
-
-msgid "CHECKING BIOS FILES..."
-msgstr ""
-
-msgid "BIOS FROM ROMM"
-msgstr ""
-
-msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
-
-msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
-
-msgid "FAILED DOWNLOADS"
-msgstr ""
-
-msgid "LIBRARY MANAGEMENT"
-msgstr ""
-
-msgid "Media, favorites, play time, cache"
-msgstr ""
-
-msgid "SERVER & ACCOUNT"
-msgstr ""
-
-msgid "MEDIA"
-msgstr ""
-
-msgid "SYNC FROM LIBRARY"
-msgstr ""
-
-msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
-
-msgid "Besides the media synced from the library"
-msgstr ""
-
-msgid "IMAGE SHOWN"
-msgstr ""
-
-msgid "AUTOMATIC"
-msgstr ""
-
-msgid ""
-"Automatic: the cover, else the large cover, a screenshot, the title screen..."
-msgstr ""
-
-msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
-
-msgid "SYNC FAVORITES"
-msgstr ""
-
-msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
-
-msgid "Send the play time of RomM games to RomM."
-msgstr ""
-
-msgid "Pair this device again to allow it."
-msgstr ""
-
-msgid "Refused by RomM: pair this device again."
-msgstr ""
-
-msgid "SYNC PLAY TIME"
-msgstr ""
-
-msgid "SYNC SAVES"
-msgstr ""
-
-msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
-
-msgid "STORAGE"
-msgstr "TÁROLÓ"
-
-msgid "USED"
-msgstr ""
-
-msgid "MEDIA CACHE SIZE"
-msgstr ""
-
-msgid "UNLIMITED"
-msgstr ""
-
-msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
-
-msgid "CLEANING UP..."
-msgstr ""
-
-msgid "FILES REMOVED"
-msgstr ""
-
-msgid "SPACE FREED"
-msgstr ""
-
-msgid "MAINTENANCE"
-msgstr ""
-
-msgid "FULL RESYNC"
-msgstr ""
-
-msgid "UNPAIR THIS DEVICE"
-msgstr ""
-
-msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
-
-msgid "CONTACTING THE SERVER..."
-msgstr ""
-
-msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
-
-msgid "ROMM PAIRING CODE"
-msgstr ""
-
-msgid "PAIRING..."
-msgstr ""
-
-msgid "PAIRING FAILED"
-msgstr ""
-
-msgid "PAIRED WITH ROMM"
-msgstr ""
-
-msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
-
-msgid "ROMM SYSTEMS"
-msgstr ""
-
-msgid "GAMES"
-msgstr ""
-
-msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
-
-msgid "CANCELLING..."
-msgstr ""
-
-msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
-
-msgid "UNPAUSE SYNC"
-msgstr ""
-
-msgid "CANCEL SYNC"
-msgstr ""
-
-msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
-
-msgid "PAUSE SYNC"
-msgstr ""
-
-msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
-
-msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
-
-msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
-
-msgid ""
-"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
-
-msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
-
-msgid "DOWNLOAD AGAIN"
-msgstr ""
-
-#, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
-
-msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
-
-msgid "ROMM COLLECTIONS"
-msgstr ""
-
-msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
-
-msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
-
-msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
-
-msgid "DOWNLOAD"
-msgstr ""
-
-msgid "SMART COLLECTION"
-msgstr ""
-
-msgid "SERVER ADDRESS"
-msgstr ""
-
-msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
-
-#, c-format
-msgid ""
-"This device will be unpaired from %s and its library removed from the game "
-"lists. Downloaded games and saves are kept."
-msgstr ""
-
-msgid "CHANGE AND PAIR"
-msgstr ""
-
-msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
-
-msgid ""
-"UNPAIR THIS DEVICE FROM ROMM?\n"
-"DOWNLOADED GAMES ARE KEPT."
-msgstr ""
-
-msgid "INSTALLING"
-msgstr ""
-
-msgid "SYNCING FROM ROMM"
-msgstr ""
-
-msgid "GAMES DOWNLOADED"
-msgstr ""
-
-msgid "DOWNLOAD CANCELLED"
-msgstr ""
-
-msgid "CONNECT TO NETPLAY"
-msgstr "CSATLAKOZÁS NETPLAY-HEZ"
-
-msgid "Select a game lobby to join"
-msgstr "Válassza ki azt a játéklobbyt, amelyhez csatlakozni szeretne"
-
-msgid "FAILED"
-msgstr "SIKERTELEN"
-
-msgid "UNKNOWN ROM VERSION"
-msgstr "ISMERETLEN ROM VERZIÓ"
-
-msgid "DIFFERENT ROM"
-msgstr "KÜLÖNBÖZŐ ROM"
-
-msgid "SAME ROM"
-msgstr "AZONOS ROM"
-
-msgid "UNAVAILABLE CORE"
-msgstr "NEM ELÉRHETŐ CORE"
-
-msgid "LAN GAMES"
-msgstr "LAN JÁTÉKOK"
-
-msgid "AVAILABLE GAMES"
-msgstr "ELÉRHETŐ JÁTÉKOK"
-
-msgid "ONLINE GAMES"
-msgstr "ONLINE JÁTÉKOK"
-
-msgid "UNAVAILABLE GAMES"
-msgstr "NEM ELÉRHETŐ JÁTÉKOK"
-
-msgid "NO GAMES FOUND"
-msgstr "NEM TALÁLHATÓ JÁTÉK"
-
-msgid "JOIN GAME"
-msgstr "CSATLAKOZÁS JÁTÉKHOZ"
-
-msgid "WATCH GAME"
-msgstr "JÁTÉK NÉZÉS"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "TARTALOM LETÖLTŐ"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "VÁLASSZA KI A TELEPÍTENDŐ/ELTÁVOLÍTANI KÍVÁNT TARTALMAT"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "TELEPÍTETT TARTALOM FRISSÍTÉSE"
-
-msgid "No items"
-msgstr "Ez a nézet üres"
-
-msgid "MISC"
-msgstr "VEGYES"
-
-msgid "UPDATE"
-msgstr "FRISSÍTÉS"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' HOZZÁADVA A LETÖLTÉSI SORHOZ"
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "ELTÁVOLÍTÁS HOZZÁADVA A VÁRÓLISTÁHOZ"
-
-msgid "INSTALL"
-msgstr "TELEPÍTÉS"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ÉPPEN A LETÖLTÉSI SORBAN"
-
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "BLUETOOTH-ESZKÖZ PÁROSÍTÁSA"
-
-msgid "SCANNING BLUETOOTH"
-msgstr "BLUETOOTH KERESÉS"
 
 msgid "PAIR"
 msgstr "PÁR"
 
-msgid "FINISHED"
-msgstr "BEFEJEZVE"
+msgid "FAVORITE SONGS"
+msgstr "KEDVENC DALOK"
+
+msgid "FILE BROWSER"
+msgstr "FÁJL BÖNGÉSZŐ"
+
+msgid "RESET"
+msgstr "RESET"
+
+msgid "PARENT FOLDER"
+msgstr "SZÜLŐ KÖNYVTÁR"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "KÉPERNYŐKÉP KÖNYVTÁR"
+
+msgid "SELECT"
+msgstr "KIVÁLASZT"
 
 msgid "FILTER GAMELIST BY"
 msgstr "JÁTÉKLISTA SZŰRÉSE"
@@ -1029,14 +340,35 @@ msgstr "SZŰRŐK VISSZAÁLLÍTÁSA"
 msgid "FIND GAMES"
 msgstr "JÁTÉKOK KERESÉSE"
 
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "SYSTEMS"
+msgstr "RENDSZEREK"
+
+msgid "INDEX GAMES"
+msgstr "INDEX JÁTÉKOK"
+
+msgid "GAMES TO INDEX"
+msgstr "INDEXELHETŐ JÁTÉKOK"
+
+msgid "ALL"
+msgstr "ÖSSZES"
+
+msgid "ONLY MISSING"
+msgstr "CSAK HIÁNYZÓ"
+
+msgid "SYSTEMS INCLUDED"
+msgstr "RENDSZEREK TARTALMAZZÁK"
+
 msgid "INSTALL ON A NEW DISK"
 msgstr "TELEPÍTÉS ÚJ LEMEZRE"
 
-msgid "TARGET DEVICE"
-msgstr "CÉL ESZKÖZ"
-
 msgid "TARGET ARCHITECTURE"
 msgstr "CÉL ARCHITEKTÚRA"
+
+msgid "ARE YOU SURE?"
+msgstr "BIZTOS VAGY BENNE?"
 
 msgid "NETWORK REQUIRED"
 msgstr "HÁLÓZAT SZÜKSÉGES"
@@ -1099,230 +431,373 @@ msgstr ""
 msgid "START THE INSTALL?"
 msgstr ""
 
-msgid "VIEW OPTIONS"
-msgstr "BEÁLLÍTÁSOK MEGTEKINTÉSE"
+msgid "ADD COMBINATION KEY"
+msgstr "KOMBINÁCIÓS BILLENTYŰ MEGADÁSA"
 
-msgid "NAVIGATION"
-msgstr "NAVIGÁCIÓ"
+msgid "KEYBOARDTOPADS"
+msgstr "BILLENTYŰZETBŐLGAMEPAD"
 
-msgid "OTHER FILTERS"
-msgstr "EGYÉB SZŰRŐK"
+msgid "PLAYER 1"
+msgstr "ELSŐ JÁTÉKOS"
 
-msgid "SELECT RANDOM GAME"
-msgstr "VÉLETLENSZERŰ JÁTÉK KIVÁLASZTÁSA"
+msgid "PLAYER 2"
+msgstr "MÁSODIK JÁTÉKOS"
 
-msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
-msgstr "UGRÁS A BETŰVEL KEZDŐDŐ JÁTÉKHOZ"
+msgid "PLAYER 3"
+msgstr "HARMADIK JÁTÉKOS"
 
-msgid "SORT GAMES BY"
-msgstr "JÁTÉKOK RENDEZÉSE"
+msgid "PLAYER 4"
+msgstr "NEGYEDIK JÁTÉKOS"
 
-msgid "DYNAMIC COLLECTION"
-msgstr "DINAMIKUS GYŰJTEMÉNY"
+msgid "HOTKEYS"
+msgstr "GYORSBILLENTYŰ"
 
-msgid "CUSTOM COLLECTION"
-msgstr "EGYÉNI GYŰJTEMÉNY"
+msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
+msgstr "A BILLENTYŰK MEGHATÁROZVA VANNAK, DE A JOYSTICKNAK NINCS NEVE"
 
-msgid "DELETE COLLECTION"
-msgstr "GYŰJTEMÉNY TÖRLÉSE"
+msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
+msgstr "A JOYSTICK ELNEVEZVE, DE NINCSENEK MEGADOTT BILLENTYŰK"
 
-msgid "COLLECTION"
-msgstr "GYŰJTEMÉNY"
+msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
+msgstr "HÚZZA KI, MAJD CSATLAKOZTASSA ÚJRA A KÉSZÜLÉKET A HOZZÁFÉRÉSHEZ"
 
-msgid "CREATE NEW DYNAMIC COLLECTION"
-msgstr "ÚJ DINAMIKUS GYŰJTEMÉNY KÉSZÍTÉSE"
+msgid "go back"
+msgstr "vissza"
 
-msgid "GAMELIST VIEW STYLE"
-msgstr "JÁTÉKLISTA NÉZET"
+msgid "JOYSTICK NAME"
+msgstr "JOYSTICK NEVE"
 
-msgid "automatic"
-msgstr "automatikus"
+msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
+msgstr "NYOMJON MEG EGY GOMBOT, VAGY VÁRJON 4 MÁSODPERCET A TÖRLÉSHEZ"
 
-msgid "VIEW CUSTOMIZATION"
-msgstr "TESTRESZABÁS MEGTEKINTÉSE"
+msgid "OVERLAYS"
+msgstr "ÁTFEDÉSEK"
 
-msgid "VIEW PAD TO KEYBOARD INFORMATION"
-msgstr "PAD2KEY INFORMÁCIÓ"
+msgid "BRIGHTNESS CYCLE"
+msgstr "FÉNYERŐ CIKLUS"
 
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "HALADÓ RENDSZER BEÁLLÍTÁSOK"
+msgid "CONTROL CENTER"
+msgstr "VEZÉRLŐKÖZPONT"
 
-msgid "RESET FILTERS"
-msgstr "SZŰRŐK VISSZAÁLLÍTÁSA"
+msgid "EXIT"
+msgstr "KIJÁRAT"
 
-msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
-msgstr "EZ A FUNKCIÓ LE VAN TILTVA, AMÍG A LEKÉRÉS FUT"
+msgid "PAUSE"
+msgstr "SZÜNET"
 
-msgid "New Collection Name"
-msgstr "Új gyűjtemény neve"
+msgid "MENU"
+msgstr "MENÜ"
 
-msgid "THEMES DOWNLOADER"
-msgstr "TÉMA LETÖLTŐ"
+msgid "FILES"
+msgstr "FÁJLOK"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "VÁLASSZA KI A TELEPÍTENDŐ/ELTÁVOLÍTANDÓ TÉMÁKAT"
+msgid "COIN"
+msgstr "ÉRME"
 
-msgid "Installed"
-msgstr "Telepített"
+msgid "FAST FORWARD"
+msgstr "GYORS ELŐRE"
 
-msgid "Available"
-msgstr "Elérhető"
+msgid "NEXT DISK"
+msgstr "KÖVETKEZŐ LEMEZ"
 
-msgid "THEME UNINSTALLED SUCCESSFULLY"
-msgstr "TÉMA SIKERESEN ELTÁVOLÍTVA"
+msgid "NEXT SLOT"
+msgstr "KÖVETKEZŐ SLOT"
 
-msgid "CURRENT THEME"
-msgstr "JELENLEGI TÉMA"
+msgid "PREVIOUS SLOT"
+msgstr "ELŐZŐ HELY"
 
-msgid "Points"
-msgstr "Pontok"
+msgid "SAVE STATE"
+msgstr "ÁLLAPOT MENTÉSE"
 
-msgid "Unlocked on"
-msgstr "Feloldva"
+msgid "RESTORE STATE"
+msgstr "ÁLLAPOT VISSZAÁLLÍTÁSA"
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "EBBEN A JÁTÉKBAN MÉG NINCS ACHIEVEMENT"
+msgid "REWIND"
+msgstr "VISSZATEKER"
 
-msgid "Achievements (softcore)"
-msgstr "Eredmények (softcore)"
+msgid "SCREEN LAYOUT"
+msgstr "KÉPERNYŐELRENDEZÉS"
 
-msgid "Achievements (hardcore)"
-msgstr "Eredmények (hardcore)"
+msgid "SCREENSHOT"
+msgstr "KÉPERNYŐKÉP"
 
-#, c-format
-msgid "%d%% complete"
-msgstr "%d%% teljesítve"
+msgid "SWAP SCREEN"
+msgstr "KÉPERNYŐ CSERE"
 
-msgid "GAME MEDIA"
-msgstr "JÁTÉK MÉDIA"
+msgid "TRANSLATION"
+msgstr "FORDÍTÁS"
 
-msgid "VIEW GAME MANUAL"
-msgstr "JÁTÉK KÉZIKÖNYV MEGJELENÍTÉSE"
+msgid "VOLUME DOWN"
+msgstr "HANGERŐ LE"
 
-msgid "VIEW GAME MAGAZINE"
-msgstr "JÁTÉK MAGAZIN MEGJELENÍTÉSE"
+msgid "VOLUME UP"
+msgstr "HANGERŐ NÖVELÉSE"
 
-msgid "VIEW GAME MAP"
-msgstr "JÁTÉK TÉRKÉP MEGJELENÍTÉSE"
+msgid "VOLUME MUTE"
+msgstr "HANGERŐ NÉMÍTÁS"
 
-msgid "VIEW FULLSCREEN VIDEO"
-msgstr "TELJES KÉPERNYŐS VIDEÓ MEGJELENÍTÉSE"
-
-msgid "VIEW GAME MEDIA"
-msgstr "JÁTÉK MÉDIATARTALMÁNAK MEGJELENÍTÉSE"
-
-msgid "CURRENT CORE IS NOT COMPATIBLE"
-msgstr "A KIVÁLASZTOTT CORE NEM KOMPATIBILIS"
-
-msgid "COMPATIBLE CORE(S)"
-msgstr "KOMPATIBILIS MAG(OK)"
-
-msgid "VIEW THIS GAME'S ACHIEVEMENTS"
-msgstr "A JÁTÉK EREDMÉNYEINEK MEGTEKINTÉSE"
-
-msgid "GAME"
-msgstr "JÁTÉK"
-
-msgid "OPEN"
-msgstr "MEGNYITÁS"
-
-msgid "START A NETPLAY GAME"
-msgstr "NETPLAY JÁTÉK INDÍTÁSA"
-
-msgid "START GAME"
-msgstr "JÁTÉK INDÍTÁS"
-
-msgid "HOST A NETPLAY GAME"
-msgstr "HÁZIGAZDA NETES JÁTÉK"
-
-msgid "PUBLICLY ANNOUNCE GAME"
-msgstr "JÁTÉK PUBLIKUS INDÍTÁSA"
-
-msgid "PLAYER PASSWORD"
-msgstr "JÁTÉKOS JELSZAVA"
-
-msgid "VIEWER PASSWORD"
-msgstr "NÉZŐ JELSZAVA"
-
-msgid "FIND SIMILAR GAMES..."
-msgstr "HASONLÓ JÁTÉKOK KERESÉSE…"
-
-msgid "DOWNLOAD FROM ROMM"
+msgid "START RECORDING"
 msgstr ""
 
-msgid "GAME DOWNLOADED"
+msgid "STOP RECORDING"
 msgstr ""
 
-msgid "DELETE ITEM"
-msgstr "TÉTEL TÖRLÉSE"
-
-msgid "DELETE GAME"
-msgstr "JÁTÉK TÖRLÉSE"
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+msgid "KEYBOARD TOGGLE"
 msgstr ""
-"EZZEL LETÖRLÖD AZ AKTUÁLIS JÁTÉK FÁJLOKAT!\n"
-"BIZTOS VAGY BENNE?"
 
-msgid "NFC"
-msgstr "NFC"
-
-msgid "WRITE AN NFC TAG FOR THIS GAME"
-msgstr "ÍRJ EGY NFC TAGET ENNEK A JÁTÉKNAK"
+msgid "KEY ASSIGNED TWICE"
+msgstr "KÉTSZER HOZZÁRENDELT KULCS"
 
 #, c-format
-msgid ""
-"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
-"'%s'\n"
-"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgid "LINK %s ACCOUNT"
 msgstr ""
-"AZ INDÍTÁSI PARANCS MEGÍRÁSÁHOZ AZ\n"
-"'%s'\n"
-"AZ INDÍTÁSHOZ NYOMJA MEG AZ ÍRÁS GOMBOT, MAJD HELYEZZEN EGY NFC TAGet AZ "
-"ÍRÓRA"
 
-msgid "WRITE"
-msgstr "ÍRÁS"
+msgid "STARTING THE SERVICE..."
+msgstr ""
 
-msgid "PLACE A TAG ON THE WRITER..."
-msgstr "HELYEZZE A TAGET AZ ÍRÓRA…"
+msgid "ENTER DETAILS"
+msgstr ""
 
-msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
-msgstr "A TAG ÍRÁSA SIKERESEN BEFEJEZŐDÖTT"
+msgid "THE SERVICE DID NOT ANSWER"
+msgstr ""
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
+msgstr ""
+
+msgid "PARIS"
+msgstr "PÁRIZS"
+
+msgid "OSAKA"
+msgstr "OSZAKA"
+
+msgid "SEOUL"
+msgstr "Szöul"
+
+msgid "NETPLAY SETTINGS"
+msgstr "NETPLAY BEÁLLÍTÁSOK"
+
+msgid "SETTINGS"
+msgstr "BEÁLLÍTÁSOK"
+
+msgid "ENABLE NETPLAY"
+msgstr "NETPLAY ENGEDÉLYEZÉSE"
+
+msgid "NICKNAME"
+msgstr "BECENÉV"
+
+msgid "OPTIONS"
+msgstr "BEÁLLÍTÁSOK"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "AUTOMATIKUSAN LÉTREHOZZA A LOBBIT"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "A játék indításakor automatikusan létrehoz egy Netplay-lobbit."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "CSAK RELAY SZERVER JÁTÉKOK MUTATÁSA"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "Relay szerver játékoknak nagyobb az esélyük a sikeres csatlakozáshoz."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "NEM ELÉRHETŐ JÁTÉKOK MEGJELENÍTÉSE"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Mutasd meg a gépen nem található játékok szobáit."
+
+msgid "GAME INDEXES"
+msgstr "JÁTÉK INDEXEK"
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr "ÚJ JÁTÉKOK INDEXELÉSE INDÍTÁSKOR"
+
+msgid "USE RELAY SERVER"
+msgstr "RELAY SZERVER HASZNÁLATA"
+
+msgid "NONE"
+msgstr "NINCS"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM"
+msgstr "EGYEDI"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "EGYÉNI RELAY SZERVER"
+
+msgid "CONNECTED"
+msgstr "CSATLAKOZVA"
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "NETWORK SETTINGS"
+msgstr "HÁLÓZATI BEÁLLÍTÁSOK"
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "ENABLE WI-FI"
+msgstr "WI-FI ENGEDÉLYEZÉSE"
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "IP ADDRESS"
+msgstr "IP CÍM"
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
+msgstr ""
 
 #, c-format
-msgid "REMOVE FROM %s"
-msgstr "ELTÁVOLÍTÁS %s-BÓL"
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
+
+msgid "THE OPERATION FAILED."
+msgstr ""
+
+msgid "WI-FI NETWORKS"
+msgstr ""
+
+msgid "REFRESH"
+msgstr "FRISSÍTÉS"
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "NINCS WI-FI HÁLÓZAT"
+
+msgid "SIGNAL"
+msgstr ""
+
+msgid "SECURED"
+msgstr ""
+
+msgid "SAVED"
+msgstr ""
+
+msgid "NOT SUPPORTED"
+msgstr ""
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "WI-FI HÁLÓZAT KERESÉSE"
+
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
+
+msgid "WI-FI KEY"
+msgstr "WI-FI JELSZÓ"
 
 #, c-format
-msgid "ADD TO %s"
-msgstr "HOZZÁADÁS %s-HOZ"
+msgid "CONNECTING TO %s"
+msgstr ""
 
-msgid "FAVORITES"
-msgstr "KEDVENCEK"
+#, c-format
+msgid "COULD NOT CONNECT TO '%s'."
+msgstr ""
 
-msgid "ADD TO CUSTOM COLLECTION..."
-msgstr "HOZZÁADÁS EGYEDI GYŰJTEMÉNYHEZ…"
+msgid "COULD NOT DISCONNECT."
+msgstr ""
 
-msgid "SCRAPE"
-msgstr "LEKÉRÉS"
+#, c-format
+msgid "COULD NOT FORGET '%s'."
+msgstr ""
 
-msgid "EDIT PADTOKEY PROFILE"
-msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
+msgid "INSTALLING"
+msgstr ""
 
-msgid "CREATE PADTOKEY PROFILE"
-msgstr "PADTOKEY PROFIL LÉTREHOZÁSA"
+msgid "SYNCING FROM ROMM"
+msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "HALADÓ JÁTÉK BEÁLLÍTÁSOK"
+msgid "GAMES"
+msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "KÖNYVTÁR METAADATAINAK SZERKESZTÉSE"
+msgid "GAMES DOWNLOADED"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "JÁTÉK METAADATAINAK SZERKESZTÉSE"
+msgid "FAILED DOWNLOADS"
+msgstr ""
+
+msgid "DOWNLOAD CANCELLED"
+msgstr ""
+
+msgid "CHECKING BIOS FILES..."
+msgstr ""
+
+msgid "BIOS FROM ROMM"
+msgstr ""
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr ""
+
+msgid "PAIR WITH ROMM"
+msgstr ""
+
+msgid "CONTACTING THE SERVER..."
+msgstr ""
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr ""
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr ""
+
+msgid "PAIRED WITH ROMM"
+msgstr ""
+
+msgid "PAIRING FAILED"
+msgstr ""
 
 msgid "SYNCING SAVES WITH ROMM..."
 msgstr ""
@@ -1406,6 +881,298 @@ msgstr ""
 msgid "PLAY WITHOUT SYNCING"
 msgstr ""
 
+msgid "SCRAPER"
+msgstr "SCRAPER"
+
+msgid "SCRAPE"
+msgstr "LEKÉRÉS"
+
+msgid "RESOURCES"
+msgstr ""
+
+msgid "ACCOUNTS"
+msgstr "FIÓKOK"
+
+msgid "FILTERS"
+msgstr "SZŰRŐK"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "JÁTÉKOKAT LEKÉRNI"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "JÁTÉKOKBÓL HIÁNYZÓ BÁRMELY MÉDIA"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "JÁTÉKOKBÓL HIÁNYZÓ ÖSSZES MÉDIA"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "FIGYELMEN KÍVÜL HAGYJA A NEMRÉG LEKÉRT JÁTÉKOKAT"
+
+msgid "LAST DAY"
+msgstr "ELMÚLT NAP"
+
+msgid "LAST WEEK"
+msgstr "ELMÚLT HÉT"
+
+msgid "LAST 15 DAYS"
+msgstr "ELMÚLT 15 NAP"
+
+msgid "LAST MONTH"
+msgstr "ELMÚLT HÓNAP"
+
+msgid "LAST 3 MONTHS"
+msgstr "ELMÚLT 3 HÓNAP"
+
+msgid "LAST YEAR"
+msgstr "ELMÚLT ÉV"
+
+msgid "SCRAPE NOW"
+msgstr "LEKÉRÉS INDÍTÁSA"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr "ELŐNYBEN RÉSZESÍTETT RÉGIÓ"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "SHORT NAME"
+msgstr "RÖVID NÉV"
+
+msgid "OVERWRITE NAMES"
+msgstr "NEVEK FELÜLÍRÁSA"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "A LEÍRÁSOK FELÜLÍRÁSA"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "MÉDIÁK FELÜLÍRÁSA"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENSCRAPER"
+
+msgid "USERNAME"
+msgstr "FELHASZNÁLÓNÉV"
+
+msgid "PASSWORD"
+msgstr "JELSZÓ"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "KLIENS ID"
+
+msgid "CLIENT SECRET"
+msgstr "KLIENS JELSZÓ"
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"FIGYELMEZTETÉS: EGYES KIVÁLASZTOTT RENDSZEREK NEM RENDELKEZNEK PLATFORM "
+"BEÁLLÍTÁSSAL. AZ EREDMÉNYEK KÜLÖNBÖZŐ RENDSZEREKRE VONATKOZHATNAK!\n"
+"MÉGIS FOLYTATJA?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "NINCS A FELTÉTELEKNEK MEGFELELŐ JÁTÉK."
+
+msgid "INFORMATION"
+msgstr "INFORMÁCIÓ"
+
+msgid "VERSION"
+msgstr "VERZIÓ"
+
+msgid "USER DISK USAGE"
+msgstr "FELHASZNÁLÓI TÁRHELY HASZNÁLAT"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "RENDSZER TÁRHELY HASZNÁLAT"
+
+msgid "DISK USAGE"
+msgstr "LEMEZ HASZNÁLAT"
+
+msgid "SYSTEM"
+msgstr "RENDSZER"
+
+msgid "VIDEO DRIVER"
+msgstr "VIDEÓ ILLESZTŐPROGRAM"
+
+msgid "REALLY UPDATE?"
+msgstr "BIZTOS FRISSÍTESZ?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"JELENLEG %s verziót használ\n"
+"SZERETNE FRISSÍTENI A(Z) %s verzióra?"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"NEM HIVATALOS RENDSZERMÓDOSÍTÁSOKAT ÉSZLELTEK.\n"
+"A FRISSÍTÉS TÖNKRETEHETI A RENDSZERT.\n"
+"SZERETNE FRISSÍTENI A(Z) %s verzióra?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "HÁLÓZATI CSATLAKOZÁS SZÜKSÉGES"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "NINCS FRISSÍTÉS"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "FRISSÍTÉSE %s"
+
+msgid "UPDATE IS READY"
+msgstr "FRISSÍTÉS KÉSZ"
+
+msgid "REBOOT TO APPLY"
+msgstr "INDÍTSA ÚJRA AZ ALKALMAZÁST"
+
+msgid "INPUT MANUALLY"
+msgstr "KÉZI BEVITEL"
+
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+msgid "dim"
+msgstr "sötétítés"
+
+msgid "black"
+msgstr "fekete"
+
+msgid "random video"
+msgstr "véletlenszerű videó"
+
+msgid "slideshow"
+msgstr "diavetítés"
+
+msgid "suspend"
+msgstr "felfüggeszt"
+
+msgid "always"
+msgstr "mindig"
+
+msgid "start & end"
+msgstr "kezdés és befejezés"
+
+msgid "never"
+msgstr "soha"
+
+msgid "none"
+msgstr "egy sem"
+
+msgid "systems"
+msgstr "rendszer"
+
+msgid "random"
+msgstr "véletlenszerű"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "KÉPERNYŐKÍMÉLŐ BEÁLLÍTÁSOK"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "KÉPERNYŐKÍMÉLŐ IDEJE"
+
+msgid "SCREENSAVER TYPE"
+msgstr "KÉPERNYŐKÍMÉLŐ MÓDJA"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "KÉPERNYŐVÉDŐ FUTTATÁSAKOR ZENE KIKAPCSOLÁSA"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "VÉLETLEN VIDEÓK BEÁLLÍTÁSA KÉPERNYŐVÉDŐNEK"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "VIDEÓ IDŐTARTAMA (MP)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "OMX LEJÁTSZÓ HASZNÁLATA KÉPERNYŐVÉDŐNEK"
+
+msgid "SHOW GAME INFO"
+msgstr "JÁTÉK INFORMÁCIÓK MEGJELENÍTÉSE"
+
+msgid "SHOW DATE TIME"
+msgstr "DÁTUM IDŐ MEGJELENÍTÉS"
+
+msgid "DATE FORMAT"
+msgstr "DÁTUM FORMÁTUM"
+
+msgid "TIME FORMAT"
+msgstr "IDŐ FORMÁTUM"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "MARQUEE HASZNÁLATA JÁTÉK INFORMÁCIÓKÉNT"
+
+msgid "DECORATION SET USED"
+msgstr "VIDEÓ IDŐTARTAMA (MP)"
+
+msgid "STRETCH VIDEOS"
+msgstr "VIDEÓK NYUJTÁSA"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "VIDEÓ HANG NÉMÍTÁSA"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "KÉPERNYŐVÉDŐ VEZÉRLŐK"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "EGYEDI VIDEÓK HASZNÁLATA"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "EGYEDI VIDEÓK KÖNYVTÁRA"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "VIDEÓK HASZNÁLATA AZ EGYÉNI KÖNYVTÁR ALMAPPÁIBAN"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "EGYÉNI VIDEOFÁJLKITERJESZTÉSEK"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "DIAVETÍTÉSES KÉPERNYŐKÍMÉLŐ BEÁLLÍTÁSOK"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "KÉP CSERÉLÉSE (MÁSODPERC)"
+
+msgid "STRETCH IMAGES"
+msgstr "KÉP SZÉTHÚZÁS"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "EGYEDI KÉP HASZNÁLATA"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "EGYEDI KÉP KÖNYVTÁR"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "KÉPEK HASZNÁLATA AZ EGYÉNI KÖNYVTÁR ALMAPPÁIBAN"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "EGYÉNI KÉPFÁJLKITERJESZTÉSEK"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "JÁTÉK GYŰJTEMÉNY BEÁLLÍTÁSOK"
 
@@ -1421,6 +1188,9 @@ msgstr "ÖSSZERENDELT RENDSZEREK"
 msgid "CREATE CUSTOM COLLECTION"
 msgstr "EGYEDI GYŰJTEMÉNY KÉSZÍTÉSE"
 
+msgid "New Collection Name"
+msgstr "Új gyűjtemény neve"
+
 msgid "ENTER NAME"
 msgstr "ÍRJA BE A NEVET"
 
@@ -1429,6 +1199,9 @@ msgstr "LÉTREHOZÁS A TÉMÁBÓL"
 
 msgid "CREATE NEW EDITABLE COLLECTION"
 msgstr "ÚJ SZERKESZTHETŐ GYŰJTEMÉNY KÉSZÍTÉSE"
+
+msgid "CREATE NEW DYNAMIC COLLECTION"
+msgstr "ÚJ DINAMIKUS GYŰJTEMÉNY KÉSZÍTÉSE"
 
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "GYŰJTEMÉNYEK ÉS RENDSZEREK RENDEZÉSE"
@@ -1456,9 +1229,6 @@ msgstr "RENDSZEREK SORBARENDEZÉSE"
 
 msgid "START ON SYSTEM"
 msgstr "INDITÁS A KÖVETKEZŐ RENDSZERNÉL"
-
-msgid "NONE"
-msgstr "NINCS"
 
 msgid "RESTORE LAST SELECTED"
 msgstr "UTOLSÓ VÁLASZTOTT VISSZAÁLLÍTÁSA"
@@ -1488,6 +1258,9 @@ msgstr ""
 msgid "UPDATE GAMELISTS"
 msgstr "JÁTÉKLISTÁK FRISSÍTÉSE"
 
+msgid "Loading..."
+msgstr "Betöltés…"
+
 msgid "SELECT COLLECTIONS"
 msgstr "GYŰJTEMÉNYEK KIVÁLASZTÁSA"
 
@@ -1512,14 +1285,75 @@ msgstr "DINAMIKUS GYŰJTEMÉNY"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "EGYEDI GYŰJTEMÉNY"
 
-msgid "ADD COMBINATION KEY"
-msgstr "KOMBINÁCIÓS BILLENTYŰ MEGADÁSA"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
 
-msgid "BACKUP USER DATA"
-msgstr "FELHASZNÁLÓI ADAT MENTÉSE"
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS BEÁLLÍTÁSOK"
 
-msgid "NO DEVICE FOUND"
-msgstr "ESZKÖZ NEM TALÁLHATÓ"
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "HALADÓ MÓD"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr "%d%% teljesítve"
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "EBBEN A JÁTÉKBAN MÉG NINCS ACHIEVEMENT"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "ELINDÍT"
+
+msgid "CONTENT DOWNLOADER"
+msgstr "TARTALOM LETÖLTŐ"
+
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "VÁLASSZA KI A TELEPÍTENDŐ/ELTÁVOLÍTANI KÍVÁNT TARTALMAT"
+
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "TELEPÍTETT TARTALOM FRISSÍTÉSE"
+
+msgid "No items"
+msgstr "Ez a nézet üres"
+
+msgid "MISC"
+msgstr "VEGYES"
+
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "ELTÁVOLÍTÁS HOZZÁADVA A VÁRÓLISTÁHOZ"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "NINCSENEK HIÁNYZÓ BIOS FÁJLOK"
+
+msgid "MISSING BIOS CHECK"
+msgstr "HIÁNYZÓ BIOS"
+
+msgid "Installed systems"
+msgstr "Telepített rendszerek"
+
+msgid "All"
+msgstr "Összes"
+
+msgid "refresh"
+msgstr "frissítés"
+
+msgid "NO MISSING BIOS"
+msgstr "NINCS HIÁNYZÓ BIOS"
 
 msgid "Unable to download"
 msgstr ""
@@ -1535,6 +1369,15 @@ msgstr "BE"
 
 msgid "OFF"
 msgstr "KI"
+
+msgid "Nothing playing"
+msgstr ""
+
+msgid "LIVE"
+msgstr ""
+
+msgid "CHOOSE"
+msgstr "VÁLASZT"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "VEZÉRLŐ BEÁLLÍTÁSAI"
@@ -1583,21 +1426,6 @@ msgstr ""
 msgid "WHITE"
 msgstr "FEHÉR"
 
-msgid "CONTROLLER MAPPING"
-msgstr "VEZÉRLŐ BEÁLLÍTÁSA"
-
-msgid ""
-"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
-"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
-msgstr ""
-"EGY VEZÉRLŐT FOG LEKÉPEZNI. A TÉRKÉP A GOMB POZÍCIÓJA ALAPJÁN TÖRTÉNIK, NEM "
-"A FIZIKAI CÍMKÉJE ALAPJÁN. HA NINCS SPECIÁLIS GOMBJA A GYORSBILLENTYŰHÖZ, "
-"HASZNÁLJA A KIVÁLASZTÁS GOMBOT. HAGYJA KI AZ ÖSSZES NEM HASZNÁLT GOMBOT / "
-"KART BÁRMELYIK GOMB NYOMVA TARTÁSÁVAL. NYOMJA MEG A DÉL GOMBOT A "
-"MEGERŐSÍTÉSHEZ, HA KÉSZ."
-
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN PUSKA BEÁLLÍTÁSOK"
 
@@ -1618,9 +1446,6 @@ msgstr "BLUETOOTH-PADOK AUTOMATIKUS PÁROSÍTÁSA"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "BLUETOOTH-ESZKÖZ MANUÁLIS PÁROSÍTÁSA"
-
-msgid "BLUETOOTH SCAN IS ALREADY RUNNING."
-msgstr "BLUETOOTH KERESÉS MÁR FUT."
 
 msgid "DISPLAY OPTIONS"
 msgstr "BEÁLLÍTÁSOK MEGJELENÍTÉSE"
@@ -1688,9 +1513,6 @@ msgstr ""
 msgid "COLOR PRESET"
 msgstr ""
 
-msgid "CUSTOM"
-msgstr "EGYEDI"
-
 msgid "LED BRIGHTNESS"
 msgstr "LED FÉNYERŐ"
 
@@ -1699,6 +1521,24 @@ msgstr "alap"
 
 msgid "NOT CONNECTED"
 msgstr "NINCS CSATLAKOZVA"
+
+msgid "CONTROLLER MAPPING"
+msgstr "VEZÉRLŐ BEÁLLÍTÁSA"
+
+msgid ""
+"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
+"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
+"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+"EGY VEZÉRLŐT FOG LEKÉPEZNI. A TÉRKÉP A GOMB POZÍCIÓJA ALAPJÁN TÖRTÉNIK, NEM "
+"A FIZIKAI CÍMKÉJE ALAPJÁN. HA NINCS SPECIÁLIS GOMBJA A GYORSBILLENTYŰHÖZ, "
+"HASZNÁLJA A KIVÁLASZTÁS GOMBOT. HAGYJA KI AZ ÖSSZES NEM HASZNÁLT GOMBOT / "
+"KART BÁRMELYIK GOMB NYOMVA TARTÁSÁVAL. NYOMJA MEG A DÉL GOMBOT A "
+"MEGERŐSÍTÉSHEZ, HA KÉSZ."
+
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -1837,9 +1677,6 @@ msgstr ""
 msgid "BORDER SIZE"
 msgstr "SZEGÉLY MÉRETE"
 
-msgid "AUTO"
-msgstr "AUTO"
-
 msgid "THIN"
 msgstr "VÉKONY"
 
@@ -1945,302 +1782,249 @@ msgstr "BAL"
 msgid "RIGHT"
 msgstr "JOBB"
 
-msgid "PAIR WITH ROMM"
+msgid "MONTH"
 msgstr ""
 
-msgid "THE PAIRING REQUEST WAS DENIED"
+msgid "DECADE"
 msgstr ""
 
-msgid "THE PAIRING CODE EXPIRED"
+msgid "GO"
 msgstr ""
 
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgid "ZOOM IN"
+msgstr "NAGYÍTÁS"
+
+msgid "ZOOM OUT"
+msgstr "KICSINYÍTÉS"
+
+msgid "GAME MEDIA"
+msgstr "JÁTÉK MÉDIA"
+
+msgid "VIEW GAME MANUAL"
+msgstr "JÁTÉK KÉZIKÖNYV MEGJELENÍTÉSE"
+
+msgid "VIEW GAME MAGAZINE"
+msgstr "JÁTÉK MAGAZIN MEGJELENÍTÉSE"
+
+msgid "VIEW GAME MAP"
+msgstr "JÁTÉK TÉRKÉP MEGJELENÍTÉSE"
+
+msgid "VIEW FULLSCREEN VIDEO"
+msgstr "TELJES KÉPERNYŐS VIDEÓ MEGJELENÍTÉSE"
+
+msgid "VIEW GAME MEDIA"
+msgstr "JÁTÉK MÉDIATARTALMÁNAK MEGJELENÍTÉSE"
+
+msgid "CURRENT CORE IS NOT COMPATIBLE"
+msgstr "A KIVÁLASZTOTT CORE NEM KOMPATIBILIS"
+
+msgid "COMPATIBLE CORE(S)"
+msgstr "KOMPATIBILIS MAG(OK)"
+
+msgid "VIEW THIS GAME'S ACHIEVEMENTS"
+msgstr "A JÁTÉK EREDMÉNYEINEK MEGTEKINTÉSE"
+
+msgid "GAME"
+msgstr "JÁTÉK"
+
+msgid "INFO"
 msgstr ""
 
-msgid "WAITING FOR APPROVAL..."
+msgid "SAVESTATES"
+msgstr "JÁTÉKÁLLÁS REKESZ"
+
+msgid "OPEN"
+msgstr "MEGNYITÁS"
+
+msgid "START A NETPLAY GAME"
+msgstr "NETPLAY JÁTÉK INDÍTÁSA"
+
+msgid "NETPLAY"
+msgstr "NETPLAY"
+
+msgid "START GAME"
+msgstr "JÁTÉK INDÍTÁS"
+
+msgid "HOST A NETPLAY GAME"
+msgstr "HÁZIGAZDA NETES JÁTÉK"
+
+msgid "YOU ARE NOT CONNECTED TO A NETWORK"
+msgstr "NEM VAGY CSATLAKOZVA HÁLÓZATHOZ"
+
+msgid "PUBLICLY ANNOUNCE GAME"
+msgstr "JÁTÉK PUBLIKUS INDÍTÁSA"
+
+msgid "PLAYER PASSWORD"
+msgstr "JÁTÉKOS JELSZAVA"
+
+msgid "VIEWER PASSWORD"
+msgstr "NÉZŐ JELSZAVA"
+
+msgid "FIND SIMILAR GAMES..."
+msgstr "HASONLÓ JÁTÉKOK KERESÉSE…"
+
+msgid "DOWNLOAD FROM ROMM"
 msgstr ""
 
-msgid "FAVORITE SONGS"
-msgstr "KEDVENC DALOK"
+msgid "GAME DOWNLOADED"
+msgstr ""
 
-msgid "SAVESTATE MANAGER"
-msgstr "JÁTÉKÁLLÁS MENEDZSER"
+msgid "DELETE APP"
+msgstr ""
 
-msgid "START NEW GAME"
-msgstr "ÚJ JÁTÉK INDÍTÁSA"
+msgid "DELETE ITEM"
+msgstr "TÉTEL TÖRLÉSE"
 
-msgid "START NEW AUTO SAVE"
-msgstr "ÚJ AUTOMATIKUS MENTÉS INDÍTÁSA"
+msgid "DELETE GAME"
+msgstr "JÁTÉK TÖRLÉSE"
 
-msgid "AUTO SAVE"
-msgstr "AUTOMATIKUS MENTÉS"
+msgid "THIS APP IS RUNNING"
+msgstr ""
 
-msgid "SLOT"
-msgstr "HELY"
+msgid "THIS GAME IS RUNNING"
+msgstr ""
 
-msgid "COPY TO FREE SLOT"
-msgstr "SZABAD HELYRE MÁSOLÁS"
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"EZZEL LETÖRLÖD AZ AKTUÁLIS JÁTÉK FÁJLOKAT!\n"
+"BIZTOS VAGY BENNE?"
+
+msgid "NFC"
+msgstr "NFC"
+
+msgid "WRITE AN NFC TAG FOR THIS GAME"
+msgstr "ÍRJ EGY NFC TAGET ENNEK A JÁTÉKNAK"
+
+#, c-format
+msgid ""
+"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
+"'%s'\n"
+"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+msgstr ""
+"AZ INDÍTÁSI PARANCS MEGÍRÁSÁHOZ AZ\n"
+"'%s'\n"
+"AZ INDÍTÁSHOZ NYOMJA MEG AZ ÍRÁS GOMBOT, MAJD HELYEZZEN EGY NFC TAGet AZ "
+"ÍRÓRA"
+
+msgid "WRITE"
+msgstr "ÍRÁS"
+
+msgid "PLACE A TAG ON THE WRITER..."
+msgstr "HELYEZZE A TAGET AZ ÍRÓRA…"
+
+msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
+msgstr "A TAG ÍRÁSA SIKERESEN BEFEJEZŐDÖTT"
+
+msgid "COLLECTIONS"
+msgstr "GYŰJTEMÉNYEK"
+
+#, c-format
+msgid "REMOVE FROM %s"
+msgstr "ELTÁVOLÍTÁS %s-BÓL"
+
+#, c-format
+msgid "ADD TO %s"
+msgstr "HOZZÁADÁS %s-HOZ"
+
+msgid "ADD TO CUSTOM COLLECTION..."
+msgstr "HOZZÁADÁS EGYEDI GYŰJTEMÉNYHEZ…"
+
+msgid "DELETE COLLECTION"
+msgstr "GYŰJTEMÉNY TÖRLÉSE"
+
+msgid "SHOW IN THE APPS"
+msgstr ""
+
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "SCRAPE APP"
+msgstr ""
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
+
+msgid "CREATE PADTOKEY PROFILE"
+msgstr "PADTOKEY PROFIL LÉTREHOZÁSA"
+
+msgid "ADVANCED GAME OPTIONS"
+msgstr "HALADÓ JÁTÉK BEÁLLÍTÁSOK"
+
+msgid "PIN TO HOME"
+msgstr ""
+
+msgid "EDIT FOLDER METADATA"
+msgstr "KÖNYVTÁR METAADATAINAK SZERKESZTÉSE"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "JÁTÉK METAADATAINAK SZERKESZTÉSE"
+
+msgid "VIEW PAD TO KEYBOARD INFORMATION"
+msgstr "PAD2KEY INFORMÁCIÓ"
+
+msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
+msgstr "EZ A FUNKCIÓ LE VAN TILTVA, AMÍG A LEKÉRÉS FUT"
+
+msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
+msgstr "BIZTOSAN TÖRÖLNI SZERETNÉD?"
 
 msgid "INPUT"
 msgstr "BEMENET"
 
-msgid "INPUT MANUALLY"
-msgstr "KÉZI BEVITEL"
+msgid "VIEW OPTIONS"
+msgstr "BEÁLLÍTÁSOK MEGTEKINTÉSE"
 
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "NINCS WI-FI HÁLÓZAT"
+msgid "NAVIGATION"
+msgstr "NAVIGÁCIÓ"
 
-msgid "CONNECTED"
-msgstr "CSATLAKOZVA"
+msgid "OTHER FILTERS"
+msgstr "EGYÉB SZŰRŐK"
 
-msgid "ALREADY CONNECTED"
-msgstr ""
+msgid "SELECT RANDOM GAME"
+msgstr "VÉLETLENSZERŰ JÁTÉK KIVÁLASZTÁSA"
 
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "WI-FI HÁLÓZAT KERESÉSE"
+msgid "JUMP TO GAME BEGINNING WITH THE LETTER"
+msgstr "UGRÁS A BETŰVEL KEZDŐDŐ JÁTÉKHOZ"
 
-msgid "PARIS"
-msgstr "PÁRIZS"
+msgid "SORT GAMES BY"
+msgstr "JÁTÉKOK RENDEZÉSE"
 
-msgid "OSAKA"
-msgstr "OSZAKA"
+msgid "DYNAMIC COLLECTION"
+msgstr "DINAMIKUS GYŰJTEMÉNY"
 
-msgid "SEOUL"
-msgstr "Szöul"
+msgid "CUSTOM COLLECTION"
+msgstr "EGYÉNI GYŰJTEMÉNY"
 
-msgid "NETPLAY SETTINGS"
-msgstr "NETPLAY BEÁLLÍTÁSOK"
+msgid "COLLECTION"
+msgstr "GYŰJTEMÉNY"
 
-msgid "ENABLE NETPLAY"
-msgstr "NETPLAY ENGEDÉLYEZÉSE"
+msgid "GAMELIST VIEW STYLE"
+msgstr "JÁTÉKLISTA NÉZET"
 
-msgid "NICKNAME"
-msgstr "BECENÉV"
+msgid "automatic"
+msgstr "automatikus"
 
-msgid "PORT"
-msgstr "PORT"
+msgid "VIEW CUSTOMIZATION"
+msgstr "TESTRESZABÁS MEGTEKINTÉSE"
 
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "AUTOMATIKUSAN LÉTREHOZZA A LOBBIT"
+msgid "ADVANCED SYSTEM OPTIONS"
+msgstr "HALADÓ RENDSZER BEÁLLÍTÁSOK"
 
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "A játék indításakor automatikusan létrehoz egy Netplay-lobbit."
+msgid "RESET FILTERS"
+msgstr "SZŰRŐK VISSZAÁLLÍTÁSA"
 
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "CSAK RELAY SZERVER JÁTÉKOK MUTATÁSA"
+msgid "FILTER GAMES BY TEXT"
+msgstr "SZÖVEG SZERINTI SZŰRÉS"
 
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "Relay szerver játékoknak nagyobb az esélyük a sikeres csatlakozáshoz."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "NEM ELÉRHETŐ JÁTÉKOK MEGJELENÍTÉSE"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Mutasd meg a gépen nem található játékok szobáit."
-
-msgid "USE RELAY SERVER"
-msgstr "RELAY SZERVER HASZNÁLATA"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "EGYÉNI RELAY SZERVER"
-
-msgid "SCRAPER"
-msgstr "SCRAPER"
-
-msgid "ACCOUNTS"
-msgstr "FIÓKOK"
-
-msgid "SCRAPING DATABASE"
-msgstr "LEKÉRŐ ADATBÁZIS"
-
-msgid "SOURCE"
-msgstr "FORRÁS"
-
-msgid "SCRAPE FROM"
-msgstr "LEKÉRÉS INNEN"
-
-msgid "FILTERS"
-msgstr "SZŰRŐK"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "JÁTÉKOKAT LEKÉRNI"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "JÁTÉKOKBÓL HIÁNYZÓ BÁRMELY MÉDIA"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "JÁTÉKOKBÓL HIÁNYZÓ ÖSSZES MÉDIA"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "FIGYELMEN KÍVÜL HAGYJA A NEMRÉG LEKÉRT JÁTÉKOKAT"
-
-msgid "LAST DAY"
-msgstr "ELMÚLT NAP"
-
-msgid "LAST WEEK"
-msgstr "ELMÚLT HÉT"
-
-msgid "LAST 15 DAYS"
-msgstr "ELMÚLT 15 NAP"
-
-msgid "LAST MONTH"
-msgstr "ELMÚLT HÓNAP"
-
-msgid "LAST 3 MONTHS"
-msgstr "ELMÚLT 3 HÓNAP"
-
-msgid "LAST YEAR"
-msgstr "ELMÚLT ÉV"
-
-msgid "SCRAPE NOW"
-msgstr "LEKÉRÉS INDÍTÁSA"
-
-msgid "IMAGE SOURCE"
-msgstr "KÉP FORRÁSA"
-
-msgid "TITLE SCREENSHOT"
-msgstr "KEZDŐKÉPERNYŐ KÉP"
-
-msgid "MIX V1"
-msgstr "MIX V1"
-
-msgid "MIX V2"
-msgstr "MIX V2"
-
-msgid "BOX 2D"
-msgstr "DOBOZ 2D"
-
-msgid "BOX 3D"
-msgstr "DOBOZ 3D"
-
-msgid "FAN ART"
-msgstr "RAJONGÓI KÉP"
-
-msgid "BOX SOURCE"
-msgstr "DOBOZ FORRÁSA"
-
-msgid "LOGO SOURCE"
-msgstr "LOGO FORRÁSA"
-
-msgid "HD WHEEL"
-msgstr "HD KERÉK"
-
-msgid "WHEEL"
-msgstr "KERÉK"
-
-msgid "MARQUEE"
-msgstr "MARQUEE"
-
-msgid "PREFERED REGION"
-msgstr "ELŐNYBEN RÉSZESÍTETT RÉGIÓ"
-
-msgid "OVERWRITE NAMES"
-msgstr "NEVEK FELÜLÍRÁSA"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "A LEÍRÁSOK FELÜLÍRÁSA"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "MÉDIÁK FELÜLÍRÁSA"
-
-msgid "SCRAPE FOR"
-msgstr "LEKÉRÉS"
-
-msgid "SHORT NAME"
-msgstr "RÖVID NÉV"
-
-msgid "COMMUNITY RATING"
-msgstr "KÖZÖSSÉGI ÉRTÉKELÉS"
-
-msgid "VIDEO"
-msgstr "VIDEO"
-
-msgid "BEZEL (16:9)"
-msgstr "KERET (16:9)"
-
-msgid "BOX BACKSIDE"
-msgstr "DOBOZ HÁTOLDAL"
-
-msgid "MAP"
-msgstr "TÉRKÉP"
-
-msgid "MANUAL"
-msgstr "KÉZIKÖNYV"
-
-msgid "PADTOKEY SETTINGS"
-msgstr "PADTOKEY BEÁLLÍTÁSOK"
-
-msgid "MANUAL SCRAPE"
-msgstr "KÉZI KAPIRGÁLÁS"
-
-msgid "INCLUDED SCRAPERS"
-msgstr "MELLÉKELT KAPIRGÁLÓK"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENSCRAPER"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "KLIENS ID"
-
-msgid "CLIENT SECRET"
-msgstr "KLIENS JELSZÓ"
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"FIGYELMEZTETÉS: EGYES KIVÁLASZTOTT RENDSZEREK NEM RENDELKEZNEK PLATFORM "
-"BEÁLLÍTÁSSAL. AZ EREDMÉNYEK KÜLÖNBÖZŐ RENDSZEREKRE VONATKOZHATNAK!\n"
-"MÉGIS FOLYTATJA?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "NINCS A FELTÉTELEKNEK MEGFELELŐ JÁTÉK."
-
-msgid "INFORMATION"
-msgstr "INFORMÁCIÓ"
-
-msgid "VERSION"
-msgstr "VERZIÓ"
-
-msgid "USER DISK USAGE"
-msgstr "FELHASZNÁLÓI TÁRHELY HASZNÁLAT"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "RENDSZER TÁRHELY HASZNÁLAT"
-
-msgid "DISK USAGE"
-msgstr "LEMEZ HASZNÁLAT"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEÓ ILLESZTŐPROGRAM"
-
-msgid "THE BEZEL PROJECT"
-msgstr "KERET PROJEKT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "VÁLASSZA KI AZ KERETEKET A TELEPÍTÉSHEZ/ELTÁVOLÍTÁSHOZ"
-
-msgid "BEZELS UNINSTALLED SUCCESSFULLY"
-msgstr "KERET SIKERESEN ELTÁVOLÍTVA"
+msgid "MOVE"
+msgstr "MOZGAT"
 
 msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr ""
@@ -2266,116 +2050,41 @@ msgstr ""
 msgid "check the system/logs directory"
 msgstr ""
 
-msgid "dim"
-msgstr "sötétítés"
+msgid "PAD TO KEYBOARD CONFIGURATION"
+msgstr "PAD2KEY BEÁLLÍTÁSOK"
 
-msgid "black"
-msgstr "fekete"
+msgid "SELECT ACTIONS TO CHANGE"
+msgstr "VÁLTOZTANI KÍVÁNT MOZGÁS"
 
-msgid "random video"
-msgstr "véletlenszerű videó"
+msgid "SAVE"
+msgstr "MENTÉS"
 
-msgid "slideshow"
-msgstr "diavetítés"
+msgid "DELETE"
+msgstr "TÖRLÉS"
 
-msgid "suspend"
-msgstr "felfüggeszt"
+msgid "COMBINATIONS"
+msgstr "KOMBINÁCIÓK"
 
-msgid "always"
-msgstr "mindig"
+msgid "MOUSE CURSOR"
+msgstr "EGÉR KURZOR"
 
-msgid "start & end"
-msgstr "kezdés és befejezés"
+msgid "EMULATE MOUSE CURSOR"
+msgstr "EGÉR KURZOR EMULÁLÁSA"
 
-msgid "never"
-msgstr "soha"
+msgid "LEFT ANALOG STICK"
+msgstr "BAL ANALÓG KAR"
 
-msgid "systems"
-msgstr "rendszer"
+msgid "RIGHT ANALOG STICK"
+msgstr "JOBB ANALÓG KAR"
 
-msgid "random"
-msgstr "véletlenszerű"
+msgid "EDIT DESCRIPTION"
+msgstr "LEÍRÁS SZERKESZTÉSE"
 
-msgid "SCREENSAVER SETTINGS"
-msgstr "KÉPERNYŐKÍMÉLŐ BEÁLLÍTÁSOK"
+msgid "DELETE MAPPING"
+msgstr "MEGFELELTETÉS TÖRLÉSE"
 
-msgid "START SCREENSAVER AFTER"
-msgstr "KÉPERNYŐKÍMÉLŐ IDEJE"
-
-msgid "SCREENSAVER TYPE"
-msgstr "KÉPERNYŐKÍMÉLŐ MÓDJA"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "KÉPERNYŐVÉDŐ FUTTATÁSAKOR ZENE KIKAPCSOLÁSA"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "VÉLETLEN VIDEÓK BEÁLLÍTÁSA KÉPERNYŐVÉDŐNEK"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "VIDEÓ IDŐTARTAMA (MP)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "OMX LEJÁTSZÓ HASZNÁLATA KÉPERNYŐVÉDŐNEK"
-
-msgid "SHOW GAME INFO"
-msgstr "JÁTÉK INFORMÁCIÓK MEGJELENÍTÉSE"
-
-msgid "SHOW DATE TIME"
-msgstr "DÁTUM IDŐ MEGJELENÍTÉS"
-
-msgid "DATE FORMAT"
-msgstr "DÁTUM FORMÁTUM"
-
-msgid "TIME FORMAT"
-msgstr "IDŐ FORMÁTUM"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "MARQUEE HASZNÁLATA JÁTÉK INFORMÁCIÓKÉNT"
-
-msgid "DECORATION SET USED"
-msgstr "VIDEÓ IDŐTARTAMA (MP)"
-
-msgid "STRETCH VIDEOS"
-msgstr "VIDEÓK NYUJTÁSA"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "VIDEÓ HANG NÉMÍTÁSA"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "KÉPERNYŐVÉDŐ VEZÉRLŐK"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "EGYEDI VIDEÓK HASZNÁLATA"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "EGYEDI VIDEÓK KÖNYVTÁRA"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "VIDEÓK HASZNÁLATA AZ EGYÉNI KÖNYVTÁR ALMAPPÁIBAN"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "EGYÉNI VIDEOFÁJLKITERJESZTÉSEK"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "DIAVETÍTÉSES KÉPERNYŐKÍMÉLŐ BEÁLLÍTÁSOK"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "KÉP CSERÉLÉSE (MÁSODPERC)"
-
-msgid "STRETCH IMAGES"
-msgstr "KÉP SZÉTHÚZÁS"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "EGYEDI KÉP HASZNÁLATA"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "EGYEDI KÉP KÖNYVTÁR"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "KÉPEK HASZNÁLATA AZ EGYÉNI KÖNYVTÁR ALMAPPÁIBAN"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "EGYÉNI KÉPFÁJLKITERJESZTÉSEK"
+msgid "SAVE CHANGES?"
+msgstr "MENTI A VÁLTOZÁSOKAT?"
 
 msgid "fade"
 msgstr "eltűnik"
@@ -2517,8 +2226,14 @@ msgstr "maximum 640x480"
 msgid "MAIN MENU"
 msgstr "FŐMENÜ"
 
-msgid "KODI MEDIA CENTER"
-msgstr "KODI MEDIA CENTER"
+msgid "OPEN GAME"
+msgstr ""
+
+msgid "HOME"
+msgstr ""
+
+msgid "GAMES LIBRARY"
+msgstr ""
 
 msgid "GAME SETTINGS"
 msgstr "JÁTÉK BEÁLLÍTÁSOK"
@@ -2529,14 +2244,14 @@ msgstr "FELHASZNÁLÓI FELÜLET BEÁLLÍTÁSAI"
 msgid "SOUND SETTINGS"
 msgstr "HANGBEÁLLÍTÁSOK"
 
-msgid "NETWORK SETTINGS"
-msgstr "HÁLÓZATI BEÁLLÍTÁSOK"
-
 msgid "CONFIGURE INPUT"
 msgstr "BEMENET KONFIGURÁLÁS"
 
 msgid "EMULATOR SETTINGS"
 msgstr "EMULÁTOR BEÁLLÍTÁSOK"
+
+msgid "ROMM"
+msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "FRISSÍTÉSEK ÉS LETÖLTÉSEK"
@@ -2556,11 +2271,493 @@ msgstr "BIZTOSAN KONFIGURÁLNI SZERETNÉ A BEMENETET?"
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "ÍRJA BE MOST A KÓDOT A FELOLDÁSHOZ"
 
+msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "JÁTÉK HASH-ELÉS FUT: MEG SZERETNÉD ÁLLÍTANI?"
+
+msgid "REALLY UPDATE GAMELISTS?"
+msgstr "TÉNYLEG FRISSÍTSE A JÁTÉKLISTÁKAT?"
+
+msgid "QUICK ACCESS"
+msgstr "GYORS ELÉRÉS"
+
+msgid "SKIP TO THE NEXT SONG"
+msgstr "UGRÁS A KÖVETKEZŐ DALRA"
+
+msgid "NOW PLAYING"
+msgstr "MOST JÁTSZOTT"
+
+msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
+msgstr "JELENLEGI DAL ELTÁVOLÍTÁSA A KEDVENCEK LEJÁTSZÁSI LISTÁJÁBÓL"
+
+msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
+msgstr "JELENLEGI DAL MENTÉSE A KEDVENCEK LEJÁTSZÁSI LISTÁJÁBA"
+
+msgid "LAUNCH SCREENSAVER"
+msgstr "KÉPERNYŐVÉDŐ INDÍTÁSA"
+
+msgid "VIEW USER MANUAL"
+msgstr "FELHASZNÁLÓI KÉZIKÖNYV MEGTEKINTÉSE"
+
+msgid "DISABLE PLANE MODE"
+msgstr "REPÜLŐ MÓD LETILTÁSA"
+
+msgid "ENABLE PLANE MODE"
+msgstr "REPÜLŐ MÓD BEKAPCSOLÁSA"
+
+msgid "REALLY QUIT?"
+msgstr "BIZTOS KILÉPSZ?"
+
+msgid "RESTART SYSTEM"
+msgstr "ÚJRAINDÍTÁS"
+
+msgid "REALLY RESTART?"
+msgstr "BIZTOS ÚJRAINDÍTOD?"
+
+msgid "SUSPEND SYSTEM"
+msgstr "RENDSZER FELFÜGGESZTÉSE"
+
+msgid "REALLY SUSPEND ?"
+msgstr "TÉNYLEG FELFÜGGESZTENI?"
+
+msgid "SHUTDOWN SYSTEM"
+msgstr "LEÁLLÍTÁS"
+
+msgid "REALLY SHUTDOWN?"
+msgstr "BIZTOS, HOGY LEÁLLÍTOD?"
+
+msgid "FAST SHUTDOWN SYSTEM"
+msgstr "GYORS LEÁLLÍTÁS"
+
+msgid "Shutdown without saving metadata."
+msgstr "Leállítás metaadatok mentése nélkül."
+
+msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
+msgstr "BIZTOS LEÁLLÍTOD A METAADATOK MENTÉSE NÉLKÜL?"
+
+msgid "QUIT EMULATIONSTATION"
+msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"
+
+msgid "LATENCY REDUCTION"
+msgstr "KÉSLELTETÉS CSÖKKENTÉSE"
+
+msgid "RUN-AHEAD FRAMES"
+msgstr "RUN-AHEAD FRAME-EK"
+
+msgid "High numbers can result in visible jitter."
+msgstr "A nagy számok látható jittert eredményezhetnek."
+
+msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr "MÁSODIK PÉLDÁNY HASZNÁLATA A FUTTATÁSHOZ"
+
+msgid "Can prevent audio skips on button presses."
+msgstr "Megakadályozhatja, hogy a hang kimaradjon a gombnyomáskor."
+
+msgid "AUTOMATIC FRAME DELAY"
+msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
+
+msgid "AUTO FRAME DELAY"
+msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
+
+msgid ""
+"Automatically decrease frame delay temporarily to prevent frame drops. Can "
+"introduce stuttering."
+msgstr ""
+"Automatikusan csökkenti a képkockakésleltetést ideiglenesen a képkocka "
+"leesésének megelőzése érdekében. Bevezetheti a dadogást (stuttering)."
+
+msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
+msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG (G-SYNC, FREESYNC)"
+
+msgid "VARIABLE REFRESH RATE"
+msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG"
+
+msgid ""
+"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgstr ""
+"Ne térjen el az alapvető kért időzítéstől. G-Sync, FreeSync, HDMI 2.1 VRR."
+
+msgid "DECORATION SET"
+msgstr "DEKORÁCIÓS SZETT"
+
+msgid "Current setting"
+msgstr "Aktuális beállítás"
+
+msgid "TOOLS"
+msgstr "ESZKÖZÖK"
+
+msgid "RETROACHIEVEMENTS"
+msgstr "RETROACHIEVEMENTS"
+
+msgid "BIOS SETTINGS"
+msgstr "BIOS BEÁLLÍTÁSOK"
+
+msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
+msgstr "JÁTÉK FUTTATÁSA ELŐTT A BIOSOK ELLENŐRZÉSE"
+
+msgid "AUTO SAVE/LOAD"
+msgstr "AUTOMATIKUS MENTÉS/BETÖLTÉS"
+
+msgid "Load latest savestate on game launch and save state when exiting game."
+msgstr ""
+"Töltse be a legújabb mentési állapotot a játék indításakor, és mentse az "
+"állapotot a játékból való kilépéskor."
+
+msgid "INCREMENTAL SAVESTATES"
+msgstr "NÖVEKVŐ JÁTÉKÁLLÁS REKESZ"
+
+msgid "INCREMENT PER SAVE"
+msgstr "NÖVEKVŐ MENTÉS"
+
+msgid "Never overwrite old savestates, always make new ones."
+msgstr "Soha ne írja felül a régi játékállást, mindig készítsen újakat."
+
+msgid "INCREMENT SLOT"
+msgstr "NÖVEKVŐ HELY"
+
+msgid "Increment slot on a new game."
+msgstr "Növekvő hely egy új játékban."
+
+msgid "DO NOT INCREMENT"
+msgstr "NE NÖVELJE"
+
+msgid "Use current slot on a new game."
+msgstr "Használja az aktuális helyet egy új játékban."
+
+msgid "SHOW SAVESTATE MANAGER"
+msgstr "MUTASD A JÁTÉKÁLLÁS MENEDZSER"
+
+msgid "ALWAYS"
+msgstr "MINDIG"
+
+msgid "IF NOT EMPTY"
+msgstr "HA NEM ÜRES"
+
+msgid "Display savestate manager before launching a game."
+msgstr "A játék elindítása előtt jelenítse meg a játékállás managert."
+
+msgid "DEFAULT GLOBAL SETTINGS"
+msgstr "ALAPÉRTELMEZETT GLOBÁLIS BEÁLLÍTÁSOK"
+
+msgid "GAME ASPECT RATIO"
+msgstr "JÁTÉK KÉPARÁNYA"
+
+msgid "Force the game to render in this aspect ratio."
+msgstr "Kényszerítse a játékot, hogy ebben a képarányban jelenjen meg."
+
+msgid "VIDEO MODE"
+msgstr "VIDEO MÓD"
+
+msgid ""
+"Sets the display's resolution. Does not affect the rendering resolution."
+msgstr ""
+"Beállítja a kijelző felbontását. Nincs hatással a renderelési felbontásra."
+
+msgid "SMOOTH GAMES (BILINEAR FILTERING)"
+msgstr "SIMA JÁTÉKOK (BILINEÁRIS SZŰRÉS)"
+
+msgid "Store past states to rewind to in realtime, if the core supports it."
+msgstr ""
+"Tárolja a múltbeli állapotokat a valós idejű visszatekeréshez, ha a mag "
+"támogatja."
+
+msgid "INTEGER SCALING (PIXEL PERFECT)"
+msgstr "INTEGER SCALE (PIXEL PONTOS)"
+
+msgid "SHADER SET"
+msgstr "SHADER VÁLASZTÁS"
+
+msgid "VIDEO FILTER"
+msgstr "VIDEO SZŰRŐ"
+
+msgid "DECORATIONS"
+msgstr "DEKORÁCIÓ"
+
+msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
+msgstr "KERET NYÚJTÁS (4K és ULTRASZÉLES)"
+
+msgid "SHOW TATTOO OVER BEZEL"
+msgstr "TETOVÁLÁS MEGJELENÍTÉSE A KERETEN"
+
+msgid "SYSTEM CONTROLLERS"
+msgstr "RENDSZERVEZÉRLŐK"
+
+msgid "CUSTOM IMAGE"
+msgstr "EGYÉNI KÉP"
+
+msgid "Show an image overlaid on top of the bezel."
+msgstr "Jelenítsen meg egy képet a keret tetején."
+
+msgid "TATTOO CORNER"
+msgstr "TETOVÁLÁS SAROK"
+
+msgid "NORTH WEST"
+msgstr "ÉSZAKNYUGAT"
+
+msgid "NORTH EAST"
+msgstr "ÉSZAKKELET"
+
+msgid "SOUTH EAST"
+msgstr "DÉLKELET"
+
+msgid "SOUTH WEST"
+msgstr "DÉLNYUGAT"
+
+msgid "CUSTOM .PNG IMAGE PATH"
+msgstr "EGYÉNI .PNG KÉPÚTVONAL"
+
+msgid "RESIZE TATTOO"
+msgstr "TETOVÁLÁS ÁTMÉRETEZÉSE"
+
+msgid "Shrink/expand tattoo to fit within the bezel's border."
+msgstr ""
+"Zsugorítás / bővítés a tetoválásnál, hogy illeszkedjen a keret szegélyéhez."
+
+msgid "AI GAME TRANSLATION"
+msgstr "MI JÁTÉK FORDÍTÁS"
+
+msgid "ENABLE AI TRANSLATION SERVICE"
+msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS ENGEDÉLYEZÉSE"
+
+msgid "TARGET LANGUAGE"
+msgstr "CÉL NYELV"
+
+msgid "AI TRANSLATION SERVICE URL"
+msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS URL-CÍME"
+
+msgid "PAUSE ON TRANSLATED SCREEN"
+msgstr "PILLANAT ÁLJ A LEFORDÍTOTT KÉPERNYŐN"
+
+msgid "AUTOCONFIGURE CONTROLLERS"
+msgstr "KONTROLLEREK AUTOMATIKUS BEÁLLÍTÁSA"
+
+msgid "PER SYSTEM ADVANCED CONFIGURATION"
+msgstr "RENDSZERENKÉNTI HALADÓ KONFIGURÁCIÓ"
+
+msgid "Emulator"
+msgstr "Emulátor"
+
+msgid "Core"
+msgstr "Mag"
+
+msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
+msgstr "AUTO MENTÉS/TÖLTÉS"
+
+msgid "SHOW CONTROLLER OVERLAYS"
+msgstr "VEZÉRLŐÁTFEDÉSEK MEGJELENÍTÉSE"
+
+msgid "CUSTOM .PNG IMAGE"
+msgstr "EGYÉNI .PNG KÉP"
+
+msgid "OVERLAY CORNER"
+msgstr "FEDŐ SAROK"
+
+msgid "COLORIZATION"
+msgstr "SZÍNEZET"
+
+msgid "FULL BOOT"
+msgstr "TELJES BOOT"
+
+msgid "EMULATED WIIMOTES"
+msgstr "EMULÁLT WIIMOTE"
+
+msgid "CHANGE SCREEN LAYOUT"
+msgstr "KÉPERNYŐ ELRENDEZÉS ÁTÁLLÍTÁSA"
+
+msgid "LARGE SCREEN"
+msgstr "NAGY KÉPERNYŐ"
+
+msgid "SIDE BY SIDE"
+msgstr "EGYMÁS MELLETT"
+
+msgid "INTERNAL RESOLUTION"
+msgstr "BELSŐ FELBONTÁS"
+
+msgid "LAUNCH THIS GAME AT STARTUP"
+msgstr "A JÁTÉK INDÍTÁSA RENDSZERINDULÁSKOR"
+
+msgid "Runner"
+msgstr ""
+
+msgid "UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "DOWNLOADS"
+msgstr "LETÖLTÉSEK"
+
+msgid "THEMES"
+msgstr "TÉMÁK"
+
+msgid "SOFTWARE UPDATES"
+msgstr "SZOFTVER FRISSÍTÉSEK"
+
+msgid "CHECK FOR UPDATES"
+msgstr "FRISSÍTÉSEK KERESÉSE"
+
+msgid "UPDATE TYPE"
+msgstr "FRISSÍTÉS TÍPUS"
+
+msgid "ARCHITECTURE UPDATE"
+msgstr ""
+
+msgid "APPLY UPDATE"
+msgstr "FRISSÍTÉS ALKALMAZÁSA"
+
+msgid "START UPDATE"
+msgstr "FRISSÍTÉS INDÍTÁS"
+
+msgid "UPDATER IS ALREADY RUNNING"
+msgstr "A FRISSÍTŐ MÁR FUT"
+
+msgid "START LOCAL MEDIA UPDATE"
+msgstr ""
+
+msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgstr ""
+
+msgid "SOFTWARE UPDATES VIA TORRENT"
+msgstr ""
+
+msgid "SHARE UPDATES VIA TORRENT"
+msgstr ""
+
+msgid "Torrent update service started"
+msgstr ""
+
+msgid "Torrent update service stopped"
+msgstr ""
+
+msgid "START UPDATE FROM TORRENT FILE"
+msgstr ""
+
+msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgstr ""
+
+msgid "DOWNLOAD STATUS"
+msgstr ""
+
+#, c-format
+msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "ADD A WI-FI NETWORK"
+msgstr ""
+
+msgid "WI-FI SSID"
+msgstr "WI-FI SSID"
+
+msgid "USE"
+msgstr ""
+
+msgid "INTERNET STATUS"
+msgstr "INTERNET ÁLLAPOTA"
+
+msgid "SHOW NETWORK INDICATOR"
+msgstr "HÁLÓZATI JELZŐ MEGJELENÍTÉSE"
+
+msgid "HOSTNAME"
+msgstr "HOSZTNÉV"
+
+msgid "WI-FI COUNTRY"
+msgstr "WI-FI ORSZÁG"
+
+msgid "N/A"
+msgstr "Ismeretlen"
+
+msgid "WI-FI ENABLED"
+msgstr "WI-FI ENGEDÉLYEZVE"
+
+msgid "WI-FI CONFIGURATION ERROR"
+msgstr "WI-FI BEÁLLÍTÁSI HIBA"
+
+msgid "VOLUME"
+msgstr "HANGERŐ"
+
+msgid "SYSTEM VOLUME"
+msgstr "RENDSZER HANGERŐ"
+
+msgid "MUSIC VOLUME"
+msgstr "ZENE HANGERŐ"
+
+msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
+msgstr "HANGERŐ VÁLTOZTATÁSAKOR A CSÚSZKA MUTATÁSA"
+
+msgid "MUSIC"
+msgstr "ZENE"
+
+msgid "FRONTEND MUSIC"
+msgstr "HÁTTÉRZENE"
+
+msgid "LOCAL FILES"
+msgstr ""
+
+msgid "MUSIC SOURCE"
+msgstr ""
+
+msgid "DISPLAY SONG TITLES"
+msgstr "DAL CÍMEK MEGJELENÍTÉSE"
+
+msgid "SONG TITLE DISPLAY DURATION"
+msgstr "ZENE CÍMÉNEK MEGJELENÍTÉSE (MÁSODPERC)"
+
+msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
+msgstr "CSAK RENDSZER SPECIFIKUS ZENEI KÖNYVTÁR HASZNÁLATA"
+
+msgid "PLAY SYSTEM-SPECIFIC MUSIC"
+msgstr "TÉMÁHOZ TARTOZÓ ZENE LEJÁTSZÁSA"
+
+msgid "LOWER MUSIC WHEN PLAYING VIDEO"
+msgstr "VIDEÓ LEJÁTSZÁSAKOR A ZENE HANGEREJÉNEK LEJJEBB VÉTELE"
+
+msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
+msgstr "CSAK A KEDVENCEK LEJÁTSZÁSI LISTÁJÁBÓL JÁTSZON LE DALOKAT"
+
+msgid "SELECTION OF FAVORITE SONGS"
+msgstr "KEDVENC DALOK KIVÁLASZTÁSA"
+
+msgid "SOUNDS"
+msgstr "HANGOK"
+
+msgid "ENABLE NAVIGATION SOUNDS"
+msgstr "NAVIGÁCIÓS HANGOK ENGEDÉLYEZÉSE"
+
+msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr "VIDEÓ HANGJÁNAK ENGEDÉLYEZÉSE"
+
+msgid "ACCOUNT"
+msgstr "FIÓK"
+
+msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "LINKED AS"
+msgstr ""
+
+msgid "UNLINK ACCOUNT"
+msgstr ""
+
+msgid "UNLINK THIS ACCOUNT?"
+msgstr ""
+
+msgid "PLAYBACK"
+msgstr ""
+
+msgid "PLAYLIST"
+msgstr ""
+
+msgid "NEXT TRACK"
+msgstr ""
+
 msgid "SERVICES"
 msgstr "SZOLGÁLTATÁSOK"
 
 msgid "DMD"
 msgstr "DMD"
+
+msgid "SERVER"
+msgstr "SZERVER"
 
 msgid "DMDSERVER (for real dmd)"
 msgstr "DMDSERVER (valódi dmd-hez)"
@@ -2601,9 +2798,6 @@ msgstr "TÉMA"
 msgid "VIDEO OUTPUT"
 msgstr "VIDEÓ KIMENET"
 
-msgid "VIDEO MODE"
-msgstr "VIDEO MÓD"
-
 msgid "Sets the display's resolution."
 msgstr "Beállítja a kijelző felbontását."
 
@@ -2627,9 +2821,6 @@ msgstr "KÉPERNYŐ ELFORGATÁSA"
 
 msgid "DMD SCREEN"
 msgstr "DMD KÉPERNYŐ"
-
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "FRONTEND FEJLESZTŐI BEÁLLÍTÁSOK"
 
 msgid "VIDEO OPTIONS"
 msgstr "VIDEÓ BEÁLLÍTÁSOK"
@@ -2655,11 +2846,16 @@ msgstr ""
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
+msgid "GRAPHICS CARD"
+msgstr ""
+
+msgid ""
+"The card that EmulationStation and games render on. The screen stays on the "
+"card it is plugged into."
+msgstr ""
+
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "OMX PLAYER HASZNÁLATA (HARDVERESEN GYORSÍTOTT)"
-
-msgid "TOOLS"
-msgstr "ESZKÖZÖK"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "A JÁTÉK INDÍTÁSÁNAK LEÁLLÍTÁSA INDÍTÁSKOR"
@@ -2676,6 +2872,11 @@ msgstr "NAPLÓZÁSI SZINT"
 
 msgid "CREATE A SUPPORT FILE"
 msgstr "TÁMOGATÁSI FILE LÉTREHOZÁSA"
+
+msgid ""
+"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
+"INFORMATION (PASSWORDS ARE MASKED)."
+msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -2798,6 +2999,9 @@ msgstr "KÉPERNYŐ BILLENTYŰZET"
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "AZ EMULATIONSTATION ELREJTÉSE JÁTÉK FUTTATÁSAKOR"
 
+msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
+msgstr ""
+
 msgid "COMPLETE QUIT MENU"
 msgstr "TELJES KILÉPÉSI MENÜ"
 
@@ -2820,6 +3024,14 @@ msgstr ""
 "Déli gomb (mentési állapot) és a hosszú nyomva tartás (játék opciók) "
 "invertálása"
 
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "AZ ES VEZÉRLÉSE CSAK AZ EGYES SZÁMÚ VEZÉRLŐVEL"
 
@@ -2840,9 +3052,6 @@ msgstr "Negatív hatással lehet a biztonságra."
 
 msgid "ENABLE HID JOYSTICK DRIVERS"
 msgstr "ENGEDÉLYEZZE A HID JOYSTICK-ILLESZTŐPROGRAMOKAT"
-
-msgid "SHOW NETWORK INDICATOR"
-msgstr "HÁLÓZATI JELZŐ MEGJELENÍTÉSE"
 
 msgid "OPTIMIZATIONS"
 msgstr "OPTIMALIZÁLÁSOK"
@@ -2869,6 +3078,9 @@ msgstr ""
 msgid "DIRECTORY DEPTH TO INDEX"
 msgstr ""
 
+msgid "UNLIMITED"
+msgstr ""
+
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
@@ -2889,65 +3101,11 @@ msgstr "VIDEO VRAM HASZNÁLAT OPTIMIZÁLÁSA"
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "FRONTEND FEJLESZTŐI BEÁLLÍTÁSOK"
+
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "AZ ÚJ KONFIGURÁCIÓ ÉRVÉNYESÍTÉSÉHEZ ÚJRAINDÍTÁS SZÜKSÉGES"
-
-msgid "DOWNLOADS"
-msgstr "LETÖLTÉSEK"
-
-msgid "THEMES"
-msgstr "TÉMÁK"
-
-msgid "SOFTWARE UPDATES"
-msgstr "SZOFTVER FRISSÍTÉSEK"
-
-msgid "CHECK FOR UPDATES"
-msgstr "FRISSÍTÉSEK KERESÉSE"
-
-msgid "UPDATE TYPE"
-msgstr "FRISSÍTÉS TÍPUS"
-
-msgid "ARCHITECTURE UPDATE"
-msgstr ""
-
-msgid "APPLY UPDATE"
-msgstr "FRISSÍTÉS ALKALMAZÁSA"
-
-msgid "START UPDATE"
-msgstr "FRISSÍTÉS INDÍTÁS"
-
-msgid "UPDATER IS ALREADY RUNNING"
-msgstr "A FRISSÍTŐ MÁR FUT"
-
-msgid "START LOCAL MEDIA UPDATE"
-msgstr ""
-
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr ""
-
-msgid "SOFTWARE UPDATES VIA TORRENT"
-msgstr ""
-
-msgid "SHARE UPDATES VIA TORRENT"
-msgstr ""
-
-msgid "Torrent update service started"
-msgstr ""
-
-msgid "Torrent update service stopped"
-msgstr ""
-
-msgid "START UPDATE FROM TORRENT FILE"
-msgstr ""
-
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
-msgstr ""
-
-msgid "DOWNLOAD STATUS"
-msgstr ""
-
-msgid "LANGUAGE"
-msgstr "NYELV"
 
 msgid "LANGUAGE (REGION)"
 msgstr "NYELV (RÉGIÓ)"
@@ -3013,14 +3171,11 @@ msgstr ""
 msgid "Do you want to proceed?"
 msgstr "Akarod folytatni?"
 
-msgid "KODI SETTINGS"
-msgstr "KODI BEÁLLÍTÁSOK"
+msgid "CONFIGURE FROM YOUR PHONE"
+msgstr ""
 
-msgid "ENABLE KODI"
-msgstr "KODI ENGEDÉLYEZÉSE"
-
-msgid "LAUNCH KODI AT BOOT"
-msgstr "KODI INDULÁSKOR"
+msgid "KODI INTEGRATION"
+msgstr ""
 
 msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
@@ -3044,6 +3199,12 @@ msgstr ""
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
+msgid "Sets the main screen. The other screens are turned off."
+msgstr ""
+
+msgid "Sets the display's resolution. The session restarts to apply it."
+msgstr ""
+
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Kijelző felbontás beállítása az emulációhoz."
 
@@ -3063,9 +3224,6 @@ msgstr ""
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
 msgstr ""
 
-msgid "VARIABLE REFRESH RATE"
-msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG"
-
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
@@ -3084,9 +3242,6 @@ msgstr "BATOCERA KEZDŐKÉPE"
 
 msgid "SPLASH SETTING"
 msgstr "KEZDŐKÉP BEÁLLÍTÁS"
-
-msgid "CHECK BIOS FILES BEFORE RUNNING A GAME"
-msgstr "JÁTÉK FUTTATÁSA ELŐTT A BIOSOK ELLENŐRZÉSE"
 
 msgid "MULTIMEDIA KEYS"
 msgstr "MULTIMÉDIA KULCSOK"
@@ -3130,6 +3285,9 @@ msgstr "be"
 msgid "OVERCLOCK"
 msgstr "OVERCLOCK"
 
+msgid "STORAGE"
+msgstr "TÁROLÓ"
+
 msgid "STORAGE DEVICE"
 msgstr "TÁROLÓ"
 
@@ -3162,207 +3320,41 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "LATENCY REDUCTION"
-msgstr "KÉSLELTETÉS CSÖKKENTÉSE"
+msgid "FORMAT DEVICE"
+msgstr "ESZKÖZ FORMÁZÁSA"
 
-msgid "RUN-AHEAD FRAMES"
-msgstr "RUN-AHEAD FRAME-EK"
+msgid "DEVICE TO FORMAT"
+msgstr "FORMÁZANDÓ ESZKÖZ"
 
-msgid "High numbers can result in visible jitter."
-msgstr "A nagy számok látható jittert eredményezhetnek."
+msgid "FILE SYSTEM"
+msgstr "FÁJLRENDSZER"
 
-msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
-msgstr "MÁSODIK PÉLDÁNY HASZNÁLATA A FUTTATÁSHOZ"
+msgid "FORMAT NOW"
+msgstr "FORMÁZ"
 
-msgid "Can prevent audio skips on button presses."
-msgstr "Megakadályozhatja, hogy a hang kimaradjon a gombnyomáskor."
+msgid "SELECTED OPTIONS ARE INVALID"
+msgstr "A KIVÁLASZTOTT LEHETŐSÉGEK HIBÁSAK"
 
-msgid "AUTOMATIC FRAME DELAY"
-msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
+msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgstr "BIZTOS, HOGY FORMÁZNI SZERETNÉD EZT A MEGHAJTÓT?"
 
-msgid "AUTO FRAME DELAY"
-msgstr "AUTOMATIKUS KÉPKOCKAKÉSLELTETÉS"
+msgid "SAFELY EJECT A DISK"
+msgstr "LEMEZ BIZTONSÁGOS KIADÁSA"
 
-msgid ""
-"Automatically decrease frame delay temporarily to prevent frame drops. Can "
-"introduce stuttering."
-msgstr ""
-"Automatikusan csökkenti a képkockakésleltetést ideiglenesen a képkocka "
-"leesésének megelőzése érdekében. Bevezetheti a dadogást (stuttering)."
+msgid "MERGED DRIVE"
+msgstr "EGYESÍTETT MEGHAJTÓ"
 
-msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
-msgstr "VÁLTOZÓ FRISSÍTÉSI GYAKORISÁG (G-SYNC, FREESYNC)"
+msgid "NO MERGED DRIVES FOUND"
+msgstr "NEM TALÁLHATÓ EGYESÍTETT MEGHAJTÓ"
 
-msgid ""
-"Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"Ne térjen el az alapvető kért időzítéstől. G-Sync, FreeSync, HDMI 2.1 VRR."
+msgid "EJECT"
+msgstr "KIADÁS"
 
-msgid "DECORATION SET"
-msgstr "DEKORÁCIÓS SZETT"
+msgid "NO DRIVE SELECTED"
+msgstr "NINCS KIVÁLASZTVA MEGHAJTÓ"
 
-msgid "Current setting"
-msgstr "Aktuális beállítás"
-
-msgid "BIOS SETTINGS"
-msgstr "BIOS BEÁLLÍTÁSOK"
-
-msgid "AUTO SAVE/LOAD"
-msgstr "AUTOMATIKUS MENTÉS/BETÖLTÉS"
-
-msgid "Load latest savestate on game launch and save state when exiting game."
-msgstr ""
-"Töltse be a legújabb mentési állapotot a játék indításakor, és mentse az "
-"állapotot a játékból való kilépéskor."
-
-msgid "INCREMENTAL SAVESTATES"
-msgstr "NÖVEKVŐ JÁTÉKÁLLÁS REKESZ"
-
-msgid "INCREMENT PER SAVE"
-msgstr "NÖVEKVŐ MENTÉS"
-
-msgid "Never overwrite old savestates, always make new ones."
-msgstr "Soha ne írja felül a régi játékállást, mindig készítsen újakat."
-
-msgid "INCREMENT SLOT"
-msgstr "NÖVEKVŐ HELY"
-
-msgid "Increment slot on a new game."
-msgstr "Növekvő hely egy új játékban."
-
-msgid "DO NOT INCREMENT"
-msgstr "NE NÖVELJE"
-
-msgid "Use current slot on a new game."
-msgstr "Használja az aktuális helyet egy új játékban."
-
-msgid "SHOW SAVESTATE MANAGER"
-msgstr "MUTASD A JÁTÉKÁLLÁS MENEDZSER"
-
-msgid "ALWAYS"
-msgstr "MINDIG"
-
-msgid "IF NOT EMPTY"
-msgstr "HA NEM ÜRES"
-
-msgid "Display savestate manager before launching a game."
-msgstr "A játék elindítása előtt jelenítse meg a játékállás managert."
-
-msgid "DEFAULT GLOBAL SETTINGS"
-msgstr "ALAPÉRTELMEZETT GLOBÁLIS BEÁLLÍTÁSOK"
-
-msgid "GAME ASPECT RATIO"
-msgstr "JÁTÉK KÉPARÁNYA"
-
-msgid "Force the game to render in this aspect ratio."
-msgstr "Kényszerítse a játékot, hogy ebben a képarányban jelenjen meg."
-
-msgid ""
-"Sets the display's resolution. Does not affect the rendering resolution."
-msgstr ""
-"Beállítja a kijelző felbontását. Nincs hatással a renderelési felbontásra."
-
-msgid "SMOOTH GAMES (BILINEAR FILTERING)"
-msgstr "SIMA JÁTÉKOK (BILINEÁRIS SZŰRÉS)"
-
-msgid "Store past states to rewind to in realtime, if the core supports it."
-msgstr ""
-"Tárolja a múltbeli állapotokat a valós idejű visszatekeréshez, ha a mag "
-"támogatja."
-
-msgid "INTEGER SCALING (PIXEL PERFECT)"
-msgstr "INTEGER SCALE (PIXEL PONTOS)"
-
-msgid "SHADER SET"
-msgstr "SHADER VÁLASZTÁS"
-
-msgid "VIDEO FILTER"
-msgstr "VIDEO SZŰRŐ"
-
-msgid "DECORATIONS"
-msgstr "DEKORÁCIÓ"
-
-msgid "STRETCH BEZELS (4K & ULTRAWIDE)"
-msgstr "KERET NYÚJTÁS (4K és ULTRASZÉLES)"
-
-msgid "SHOW TATTOO OVER BEZEL"
-msgstr "TETOVÁLÁS MEGJELENÍTÉSE A KERETEN"
-
-msgid "SYSTEM CONTROLLERS"
-msgstr "RENDSZERVEZÉRLŐK"
-
-msgid "CUSTOM IMAGE"
-msgstr "EGYÉNI KÉP"
-
-msgid "Show an image overlaid on top of the bezel."
-msgstr "Jelenítsen meg egy képet a keret tetején."
-
-msgid "TATTOO CORNER"
-msgstr "TETOVÁLÁS SAROK"
-
-msgid "NORTH WEST"
-msgstr "ÉSZAKNYUGAT"
-
-msgid "NORTH EAST"
-msgstr "ÉSZAKKELET"
-
-msgid "SOUTH EAST"
-msgstr "DÉLKELET"
-
-msgid "SOUTH WEST"
-msgstr "DÉLNYUGAT"
-
-msgid "CUSTOM .PNG IMAGE PATH"
-msgstr "EGYÉNI .PNG KÉPÚTVONAL"
-
-msgid "RESIZE TATTOO"
-msgstr "TETOVÁLÁS ÁTMÉRETEZÉSE"
-
-msgid "Shrink/expand tattoo to fit within the bezel's border."
-msgstr ""
-"Zsugorítás / bővítés a tetoválásnál, hogy illeszkedjen a keret szegélyéhez."
-
-msgid "AI GAME TRANSLATION"
-msgstr "MI JÁTÉK FORDÍTÁS"
-
-msgid "ENABLE AI TRANSLATION SERVICE"
-msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS ENGEDÉLYEZÉSE"
-
-msgid "TARGET LANGUAGE"
-msgstr "CÉL NYELV"
-
-msgid "AI TRANSLATION SERVICE URL"
-msgstr "MI FORDÍTÁSI SZOLGÁLTATÁS URL-CÍME"
-
-msgid "PAUSE ON TRANSLATED SCREEN"
-msgstr "PILLANAT ÁLJ A LEFORDÍTOTT KÉPERNYŐN"
-
-msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr "KONTROLLEREK AUTOMATIKUS BEÁLLÍTÁSA"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "RENDSZERENKÉNTI HALADÓ KONFIGURÁCIÓ"
-
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
-
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "JÁTÉK HASH-ELÉS FUT: MEG SZERETNÉD ÁLLÍTANI?"
-
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "TÉNYLEG FRISSÍTSE A JÁTÉKLISTÁKAT?"
-
-msgid "Emulator"
-msgstr "Emulátor"
-
-msgid "Core"
-msgstr "Mag"
-
-msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr "A KONFIGURÁCIÓ SZERKESZTÉSE ELŐTT ALKALMAZNIA KELL A TÉMÁT"
-
-msgid "THEME CONFIGURATION"
-msgstr "TÉMA TESTRESZABÁSA"
+msgid "Ejecting..."
+msgstr "Kiadás…"
 
 msgid "GAMELIST STYLE"
 msgstr "JÁTÉKLISTA STÍLUSA"
@@ -3445,11 +3437,26 @@ msgstr "FÁJLNEVEK MEGJELENÍTÉSE A LISTÁKBAN"
 msgid "FILE EXTENSIONS"
 msgstr "FÁJL KITEREJESZTÉSEK"
 
+msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
+msgstr "A KONFIGURÁCIÓ SZERKESZTÉSE ELŐTT ALKALMAZNIA KELL A TÉMÁT"
+
+msgid "THEME CONFIGURATION"
+msgstr "TÉMA TESTRESZABÁSA"
+
 msgid "RESET CUSTOMIZATIONS"
 msgstr "TESTRESZABÁSOK VISSZAÁLLÍTÁSA"
 
 msgid "APPEARANCE"
 msgstr "MEGJELENÉS"
+
+msgid "NOTIFICATIONS POSITION"
+msgstr ""
+
+msgid "TOP RIGHT"
+msgstr ""
+
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "THEME SET"
 msgstr "TÉMAVÁLASZTÁS"
@@ -3468,6 +3475,15 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "JÁTÉK INDÍTÁSI ÁTMENET"
+
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "JÁTÉKMÉDIÁK GYORS GÖRGETÉS KÖZBEN"
@@ -3497,236 +3513,6 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
 "Hagyja figyelmen kívül a \"The\" és az \"A\" névelőt, ha az elején van."
 
-msgid "VOLUME"
-msgstr "HANGERŐ"
-
-msgid "SYSTEM VOLUME"
-msgstr "RENDSZER HANGERŐ"
-
-msgid "MUSIC VOLUME"
-msgstr "ZENE HANGERŐ"
-
-msgid "SHOW OVERLAY WHEN VOLUME CHANGES"
-msgstr "HANGERŐ VÁLTOZTATÁSAKOR A CSÚSZKA MUTATÁSA"
-
-msgid "MUSIC"
-msgstr "ZENE"
-
-msgid "FRONTEND MUSIC"
-msgstr "HÁTTÉRZENE"
-
-msgid "DISPLAY SONG TITLES"
-msgstr "DAL CÍMEK MEGJELENÍTÉSE"
-
-msgid "SONG TITLE DISPLAY DURATION"
-msgstr "ZENE CÍMÉNEK MEGJELENÍTÉSE (MÁSODPERC)"
-
-msgid "ONLY PLAY SYSTEM-SPECIFIC MUSIC FOLDER"
-msgstr "CSAK RENDSZER SPECIFIKUS ZENEI KÖNYVTÁR HASZNÁLATA"
-
-msgid "PLAY SYSTEM-SPECIFIC MUSIC"
-msgstr "TÉMÁHOZ TARTOZÓ ZENE LEJÁTSZÁSA"
-
-msgid "LOWER MUSIC WHEN PLAYING VIDEO"
-msgstr "VIDEÓ LEJÁTSZÁSAKOR A ZENE HANGEREJÉNEK LEJJEBB VÉTELE"
-
-msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "CSAK A KEDVENCEK LEJÁTSZÁSI LISTÁJÁBÓL JÁTSZON LE DALOKAT"
-
-msgid "SELECTION OF FAVORITE SONGS"
-msgstr "KEDVENC DALOK KIVÁLASZTÁSA"
-
-msgid "SOUNDS"
-msgstr "HANGOK"
-
-msgid "ENABLE NAVIGATION SOUNDS"
-msgstr "NAVIGÁCIÓS HANGOK ENGEDÉLYEZÉSE"
-
-msgid "ENABLE VIDEO PREVIEW AUDIO"
-msgstr "VIDEÓ HANGJÁNAK ENGEDÉLYEZÉSE"
-
-#, c-format
-msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "ADD A WI-FI NETWORK"
-msgstr ""
-
-msgid "WI-FI SSID"
-msgstr "WI-FI SSID"
-
-msgid "WI-FI KEY"
-msgstr "WI-FI JELSZÓ"
-
-msgid "USE"
-msgstr ""
-
-msgid "FORGET"
-msgstr "ELFELEJT"
-
-#, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "BIZTOS, HOGY EL AKAROD FELEJTENI A '%s' -T?"
-
-msgid "IP ADDRESS"
-msgstr "IP CÍM"
-
-msgid "INTERNET STATUS"
-msgstr "INTERNET ÁLLAPOTA"
-
-msgid "HOSTNAME"
-msgstr "HOSZTNÉV"
-
-msgid "ENABLE WI-FI"
-msgstr "WI-FI ENGEDÉLYEZÉSE"
-
-msgid "WI-FI COUNTRY"
-msgstr "WI-FI ORSZÁG"
-
-msgid "N/A"
-msgstr "Ismeretlen"
-
-msgid "WI-FI ENABLED"
-msgstr "WI-FI ENGEDÉLYEZVE"
-
-msgid "WI-FI CONFIGURATION ERROR"
-msgstr "WI-FI BEÁLLÍTÁSI HIBA"
-
-msgid "QUICK ACCESS"
-msgstr "GYORS ELÉRÉS"
-
-msgid "SKIP TO THE NEXT SONG"
-msgstr "UGRÁS A KÖVETKEZŐ DALRA"
-
-msgid "NOW PLAYING"
-msgstr "MOST JÁTSZOTT"
-
-msgid "REMOVE CURRENT SONG FROM THE FAVORITES PLAYLIST"
-msgstr "JELENLEGI DAL ELTÁVOLÍTÁSA A KEDVENCEK LEJÁTSZÁSI LISTÁJÁBÓL"
-
-msgid "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
-msgstr "JELENLEGI DAL MENTÉSE A KEDVENCEK LEJÁTSZÁSI LISTÁJÁBA"
-
-msgid "LAUNCH SCREENSAVER"
-msgstr "KÉPERNYŐVÉDŐ INDÍTÁSA"
-
-msgid "VIEW USER MANUAL"
-msgstr "FELHASZNÁLÓI KÉZIKÖNYV MEGTEKINTÉSE"
-
-msgid "DISABLE PLANE MODE"
-msgstr "REPÜLŐ MÓD LETILTÁSA"
-
-msgid "ENABLE PLANE MODE"
-msgstr "REPÜLŐ MÓD BEKAPCSOLÁSA"
-
-msgid "RESTART SYSTEM"
-msgstr "ÚJRAINDÍTÁS"
-
-msgid "REALLY RESTART?"
-msgstr "BIZTOS ÚJRAINDÍTOD?"
-
-msgid "SUSPEND SYSTEM"
-msgstr "RENDSZER FELFÜGGESZTÉSE"
-
-msgid "REALLY SUSPEND ?"
-msgstr "TÉNYLEG FELFÜGGESZTENI?"
-
-msgid "SHUTDOWN SYSTEM"
-msgstr "LEÁLLÍTÁS"
-
-msgid "REALLY SHUTDOWN?"
-msgstr "BIZTOS, HOGY LEÁLLÍTOD?"
-
-msgid "FAST SHUTDOWN SYSTEM"
-msgstr "GYORS LEÁLLÍTÁS"
-
-msgid "Shutdown without saving metadata."
-msgstr "Leállítás metaadatok mentése nélkül."
-
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "BIZTOS LEÁLLÍTOD A METAADATOK MENTÉSE NÉLKÜL?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"
-
-msgid "REALLY QUIT?"
-msgstr "BIZTOS KILÉPSZ?"
-
-msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
-msgstr "AUTO MENTÉS/TÖLTÉS"
-
-msgid "SHOW CONTROLLER OVERLAYS"
-msgstr "VEZÉRLŐÁTFEDÉSEK MEGJELENÍTÉSE"
-
-msgid "CUSTOM .PNG IMAGE"
-msgstr "EGYÉNI .PNG KÉP"
-
-msgid "OVERLAY CORNER"
-msgstr "FEDŐ SAROK"
-
-msgid "COLORIZATION"
-msgstr "SZÍNEZET"
-
-msgid "FULL BOOT"
-msgstr "TELJES BOOT"
-
-msgid "EMULATED WIIMOTES"
-msgstr "EMULÁLT WIIMOTE"
-
-msgid "CHANGE SCREEN LAYOUT"
-msgstr "KÉPERNYŐ ELRENDEZÉS ÁTÁLLÍTÁSA"
-
-msgid "LARGE SCREEN"
-msgstr "NAGY KÉPERNYŐ"
-
-msgid "SIDE BY SIDE"
-msgstr "EGYMÁS MELLETT"
-
-msgid "INTERNAL RESOLUTION"
-msgstr "BELSŐ FELBONTÁS"
-
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "A JÁTÉK INDÍTÁSA RENDSZERINDULÁSKOR"
-
-msgid "FORMAT DEVICE"
-msgstr "ESZKÖZ FORMÁZÁSA"
-
-msgid "DEVICE TO FORMAT"
-msgstr "FORMÁZANDÓ ESZKÖZ"
-
-msgid "FILE SYSTEM"
-msgstr "FÁJLRENDSZER"
-
-msgid "FORMAT NOW"
-msgstr "FORMÁZ"
-
-msgid "SELECTED OPTIONS ARE INVALID"
-msgstr "A KIVÁLASZTOTT LEHETŐSÉGEK HIBÁSAK"
-
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "BIZTOS, HOGY FORMÁZNI SZERETNÉD EZT A MEGHAJTÓT?"
-
-msgid "SAFELY EJECT A DISK"
-msgstr "LEMEZ BIZTONSÁGOS KIADÁSA"
-
-msgid "MERGED DRIVE"
-msgstr "EGYESÍTETT MEGHAJTÓ"
-
-msgid "NO MERGED DRIVES FOUND"
-msgstr "NEM TALÁLHATÓ EGYESÍTETT MEGHAJTÓ"
-
-msgid "EJECT"
-msgstr "KIADÁS"
-
-msgid "NO DRIVE SELECTED"
-msgstr "NINCS KIVÁLASZTVA MEGHAJTÓ"
-
-msgid "Ejecting..."
-msgstr "Kiadás…"
-
 msgid "EDIT METADATA"
 msgstr "META SZERKESZTÉSE"
 
@@ -3743,37 +3529,1260 @@ msgstr ""
 "NÉHÁNY FÁJL A JÁTÉLKLISTA ELÉRHETŐSÉGI ÚTJÁN KÍVÜL TALÁLHATÓ MAG.\n"
 "AKARSZ EZEKBŐL MÁSOLATOT HASZNÁLNI, AMI RELATÍV A JÁTÉKLISTÁHOZ KÉPEST?"
 
-msgid "FILE BROWSER"
-msgstr "FÁJL BÖNGÉSZŐ"
+msgid "THE PAGE COULD NOT START"
+msgstr ""
 
-msgid "PARENT FOLDER"
-msgstr "SZÜLŐ KÖNYVTÁR"
+msgid "Waiting for your phone..."
+msgstr ""
 
-msgid "SCREENSHOTS FOLDER"
-msgstr "KÉPERNYŐKÉP KÖNYVTÁR"
+msgid "Applied"
+msgstr ""
 
-msgid "DEVICE OPTIONS"
-msgstr "ESZKÖZ OPCIÓK"
+msgid "There is nothing to apply."
+msgstr ""
 
-msgid "DISCONNECT"
-msgstr "SZÉTKAPCSOL"
+msgid ""
+"Scan the code with your phone, connected to the same network as this one."
+msgstr ""
 
-msgid "CONNECT"
-msgstr "KAPCSOLAT"
+msgid "CONNECT TO NETPLAY"
+msgstr "CSATLAKOZÁS NETPLAY-HEZ"
+
+msgid "Select a game lobby to join"
+msgstr "Válassza ki azt a játéklobbyt, amelyhez csatlakozni szeretne"
+
+msgid "FAILED"
+msgstr "SIKERTELEN"
+
+msgid "UNKNOWN ROM VERSION"
+msgstr "ISMERETLEN ROM VERZIÓ"
+
+msgid "DIFFERENT ROM"
+msgstr "KÜLÖNBÖZŐ ROM"
+
+msgid "SAME ROM"
+msgstr "AZONOS ROM"
+
+msgid "UNAVAILABLE CORE"
+msgstr "NEM ELÉRHETŐ CORE"
+
+msgid "LAN GAMES"
+msgstr "LAN JÁTÉKOK"
+
+msgid "AVAILABLE GAMES"
+msgstr "ELÉRHETŐ JÁTÉKOK"
+
+msgid "ONLINE GAMES"
+msgstr "ONLINE JÁTÉKOK"
+
+msgid "UNAVAILABLE GAMES"
+msgstr "NEM ELÉRHETŐ JÁTÉKOK"
+
+msgid "NO GAMES FOUND"
+msgstr "NEM TALÁLHATÓ JÁTÉK"
+
+msgid "JOIN GAME"
+msgstr "CSATLAKOZÁS JÁTÉKHOZ"
+
+msgid "WATCH GAME"
+msgstr "JÁTÉK NÉZÉS"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr "BIZTOS, HOGY A '%s'-HOZ AKARSZ CSATLAKOZNI?"
+msgid "%d of %d softcore points"
+msgstr "%d a %d softcore pontból"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr "BIZTOS VAGY BENNE, HOGY A '%s'-T LE AKAROD VÁLASZTANI?"
+msgid "%d of %d hardcore points"
+msgstr "%d a %d hardcore pontból"
+
+#, c-format
+msgid "%d%% (%d of %d)"
+msgstr "%d%% (%d  %d -ból)"
+
+msgid "Softcore points"
+msgstr "Softcore pont"
+
+msgid "Points (hardcore)"
+msgstr "Pont (haladó)"
+
+msgid "Rank"
+msgstr "Rang"
+
+msgid "VIEW DETAILS"
+msgstr "RÉSZLETEK MEGJELENÍTÉSE"
+
+msgid "WEB API KEY"
+msgstr ""
+
+msgid "Disable loading states, rewind and cheats for more points."
+msgstr "Betöltési állapot, visszatekerés és csalás letiltása több pontért."
+
+msgid "LEADERBOARDS"
+msgstr "RANGSOR"
+
+msgid "Compete in high-score and best time leaderboards (requires hardcore)."
+msgstr ""
+"Versenyezz magas pontszámot elérő és legjobb idő ranglistákon (haladó mód "
+"szükséges)."
+
+msgid "VERBOSE MODE"
+msgstr "KÖVETŐ (VERBOSE) MÓD"
+
+msgid "Show achievement progression on game launch and other notifications."
+msgstr ""
+"Az eredmények előrehaladásának megjelenítése a játék indításakor és egyéb "
+"értesítések."
+
+msgid "RICH PRESENCE"
+msgstr "GAZDAG JELENLÉT"
+
+msgid "ENCORE MODE"
+msgstr "RÁADÁS MÓD"
+
+msgid "Unlocked achievements can be earned again."
+msgstr "A feloldott eredmények újra megszerezhetők."
+
+msgid "AUTOMATIC SCREENSHOT"
+msgstr "AUTOMATIKUS KÉPERNYŐKÉP"
+
+msgid "Automatically take a screenshot when an achievement is earned."
+msgstr "Automatikusan képernyőképet készíthet egy eredmény megszerzésekor."
+
+msgid "CHALLENGE INDICATORS"
+msgstr "KIHÍVÁSI MUTATÓK"
+
+msgid ""
+"Shows icons in the bottom right corner when eligible achievements can be "
+"earned."
+msgstr ""
+"Ikonok jelennek meg a jobb alsó sarokban, amikor eredményeket lehet szerezni."
+
+msgid "UNOFFICIAL ACHIEVEMENTS"
+msgstr "NEM HIVATALOS EREDMÉNYEK"
+
+msgid "Enable unlocking of unofficial achievements."
+msgstr "Nem hivatalos eredmények feloldásának engedélyezése."
+
+msgid "RETROACHIEVEMENTS UNLOCK SOUND"
+msgstr "RETROACHIEVEMENTS FELOLDÁS HANG"
+
+msgid "UNLOCK SOUND"
+msgstr "HANGOK ENGEDÉLYEZÉSE"
+
+msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
+msgstr "NEM LEHET AKTIVÁLNI A RETROACHIEVEMENTS-EKET:"
+
+msgid "NOT PAIRED"
+msgstr ""
+
+msgid "PAIRED"
+msgstr ""
+
+msgid "PAIRED AS"
+msgstr ""
+
+msgid "ALLOW SELF-SIGNED CERTIFICATE"
+msgstr ""
+
+msgid "Only for HTTPS servers using a certificate you created yourself."
+msgstr ""
+
+msgid "STATUS"
+msgstr ""
+
+msgid "PAIR THIS DEVICE"
+msgstr ""
+
+msgid "ENTER A PAIRING CODE"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "PAUSED"
+msgstr ""
+
+msgid "SYNCHRONIZING..."
+msgstr ""
+
+msgid "SYNC STATUS"
+msgstr ""
+
+msgid "SYNCHRONIZE NOW"
+msgstr ""
+
+msgid "ROMM SYNCHRONIZATION STARTED"
+msgstr ""
+
+msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
+msgstr ""
+
+msgid "APPLY LIBRARY CHANGES"
+msgstr ""
+
+msgid "DOWNLOAD MISSING BIOS"
+msgstr ""
+
+msgid "MISSING BIOS FILES NOT ON ROMM"
+msgstr ""
+
+msgid "LIBRARY MANAGEMENT"
+msgstr ""
+
+msgid "Media, favorites, play time, cache"
+msgstr ""
+
+msgid "SERVER & ACCOUNT"
+msgstr ""
+
+msgid "MEDIA"
+msgstr ""
+
+msgid "SYNC FROM LIBRARY"
+msgstr ""
+
+msgid "DOWNLOAD ALONG WITH ROM"
+msgstr ""
+
+msgid "Besides the media synced from the library"
+msgstr ""
+
+msgid "IMAGE SHOWN"
+msgstr ""
+
+msgid "AUTOMATIC"
+msgstr ""
+
+msgid ""
+"Automatic: the cover, else the large cover, a screenshot, the title screen..."
+msgstr ""
+
+msgid "FAVORITES, PLAY TIME & SAVES"
+msgstr ""
+
+msgid "SYNC FAVORITES"
+msgstr ""
+
+msgid "Games in your RomM favorites are Batocera favorites."
+msgstr ""
+
+msgid "Send the play time of RomM games to RomM."
+msgstr ""
+
+msgid "Pair this device again to allow it."
+msgstr ""
+
+msgid "Refused by RomM: pair this device again."
+msgstr ""
+
+msgid "SYNC PLAY TIME"
+msgstr ""
+
+msgid "SYNC SAVES"
+msgstr ""
+
+msgid "Saves and save states follow you between devices through RomM."
+msgstr ""
+
+msgid "USED"
+msgstr ""
+
+msgid "MEDIA CACHE SIZE"
+msgstr ""
+
+msgid "CLEAN UP LOCAL CACHE"
+msgstr ""
+
+msgid "CLEANING UP..."
+msgstr ""
+
+msgid "FILES REMOVED"
+msgstr ""
+
+msgid "SPACE FREED"
+msgstr ""
+
+msgid "MAINTENANCE"
+msgstr ""
+
+msgid "FULL RESYNC"
+msgstr ""
+
+msgid "UNPAIR THIS DEVICE"
+msgstr ""
+
+msgid "ENTER THE SERVER ADDRESS FIRST."
+msgstr ""
+
+msgid "UNABLE TO REACH THE ROMM SERVER"
+msgstr ""
+
+msgid "ROMM PAIRING CODE"
+msgstr ""
+
+msgid "PAIRING..."
+msgstr ""
+
+msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
+msgstr ""
+
+msgid "ROMM SYSTEMS"
+msgstr ""
+
+msgid "NO SYNCHRONIZATION IN PROGRESS"
+msgstr ""
+
+msgid "CANCELLING..."
+msgstr ""
+
+msgid "SYNCHRONIZATION PAUSED"
+msgstr ""
+
+msgid "UNPAUSE SYNC"
+msgstr ""
+
+msgid "CANCEL SYNC"
+msgstr ""
+
+msgid "SYNCHRONIZATION IN PROGRESS"
+msgstr ""
+
+msgid "PAUSE SYNC"
+msgstr ""
+
+msgid "DOWNLOAD MEDIA AGAIN"
+msgstr ""
+
+msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
+msgstr ""
+
+msgid "SELECT AT LEAST ONE MEDIA TYPE."
+msgstr ""
+
+msgid ""
+"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA AGAIN"
+msgstr ""
+
+msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
+msgstr ""
+
+msgid "DOWNLOAD AGAIN"
+msgstr ""
+
+#, c-format
+msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
+msgstr ""
+
+msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
+msgstr ""
+
+msgid "ROMM COLLECTIONS"
+msgstr ""
+
+msgid "DOWNLOAD SELECTED COLLECTIONS"
+msgstr ""
+
+msgid "SELECT AT LEAST ONE COLLECTION."
+msgstr ""
+
+msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgstr ""
+
+msgid "DOWNLOAD"
+msgstr ""
+
+msgid "SMART COLLECTION"
+msgstr ""
+
+msgid "SERVER ADDRESS"
+msgstr ""
+
+msgid "CHANGE THE ROMM SERVER?"
+msgstr ""
+
+#, c-format
+msgid ""
+"This device will be unpaired from %s and its library removed from the game "
+"lists. Downloaded games and saves are kept."
+msgstr ""
+
+msgid "CHANGE AND PAIR"
+msgstr ""
+
+msgid "REMOVING THE PREVIOUS LIBRARY..."
+msgstr ""
+
+msgid ""
+"UNPAIR THIS DEVICE FROM ROMM?\n"
+"DOWNLOADED GAMES ARE KEPT."
+msgstr ""
+
+msgid "SAVESTATE MANAGER"
+msgstr "JÁTÉKÁLLÁS MENEDZSER"
+
+msgid "START NEW GAME"
+msgstr "ÚJ JÁTÉK INDÍTÁSA"
+
+msgid "START NEW AUTO SAVE"
+msgstr "ÚJ AUTOMATIKUS MENTÉS INDÍTÁSA"
+
+msgid "AUTO SAVE"
+msgstr "AUTOMATIKUS MENTÉS"
+
+msgid "SLOT"
+msgstr "HELY"
+
+msgid "COPY TO FREE SLOT"
+msgstr "SZABAD HELYRE MÁSOLÁS"
+
+msgid "PAGE"
+msgstr ""
+
+msgid "PREVIOUS PAGE"
+msgstr ""
+
+msgid "NEXT PAGE"
+msgstr ""
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
+
+msgid "THEMES DOWNLOADER"
+msgstr "TÉMA LETÖLTŐ"
+
+msgid "SELECT THEMES TO INSTALL/REMOVE"
+msgstr "VÁLASSZA KI A TELEPÍTENDŐ/ELTÁVOLÍTANDÓ TÉMÁKAT"
+
+msgid "Installed"
+msgstr "Telepített"
+
+msgid "Available"
+msgstr "Elérhető"
+
+msgid "CURRENT THEME"
+msgstr "JELENLEGI TÉMA"
+
+msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
+msgstr ""
+
+msgid "A FILE WITH THIS NAME ALREADY EXISTS"
+msgstr ""
+
+msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
+msgstr ""
+
+msgid "DOWNLOAD FAILED"
+msgstr ""
+
+msgid "INSTALLATION FAILED"
+msgstr ""
+
+msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
+msgstr ""
+
+msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
+msgstr ""
+
+msgid "UNABLE TO CREATE FOLDER"
+msgstr ""
+
+msgid "THIS GAME IS NOT IN ROMM"
+msgstr ""
+
+msgid "ROMM IS NOT CONFIGURED"
+msgstr ""
+
+msgid "LAST SYNC"
+msgstr ""
+
+msgid "ROMM LIBRARY"
+msgstr ""
+
+msgid "CANCELLED"
+msgstr ""
+
+msgid "SYNC INTERRUPTED"
+msgstr ""
+
+msgid "MEDIA DOWNLOADED AGAIN"
+msgstr ""
+
+msgid "SYNCHRONIZATION CANCELLED"
+msgstr ""
+
+msgid "NOT CONFIGURED"
+msgstr ""
+
+msgid "SERVER UNREACHABLE"
+msgstr ""
+
+msgid "INVALID SERVER RESPONSE"
+msgstr ""
+
+msgid "SYNC FAILED"
+msgstr ""
+
+msgid "SYNCHRONIZING GAMES"
+msgstr ""
+
+msgid "UPDATING GAMES"
+msgstr ""
+
+msgid "UNABLE TO WRITE THE LIBRARY CACHE"
+msgstr ""
+
+msgid "SYNC INCOMPLETE"
+msgstr ""
+
+msgid "ROMM LIBRARY UPDATED"
+msgstr ""
+
+msgid "ROMM COLLECTIONS UPDATED"
+msgstr ""
+
+msgid "DOWNLOADING MEDIA"
+msgstr ""
+
+msgid "ROMM MEDIA DOWNLOADED"
+msgstr ""
+
+msgid "BOX ART"
+msgstr ""
+
+msgid "IMAGE"
+msgstr ""
+
+msgid "LOGO"
+msgstr ""
+
+msgid "THE IMAGES COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "SEARCHING"
+msgstr ""
+
+msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
+msgstr ""
+
+msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgstr ""
+
+msgid "SELECT THE GAME"
+msgstr ""
+
+msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
+msgstr ""
+
+msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
+msgstr ""
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr "LEKÉRDEZÉS"
+
+msgid "SCRAPE FAILED"
+msgstr "LEKÉRDEZÉSI HIBA"
+
+msgid "SCRAPING FINISHED"
+msgstr "LEKÉRDEZÉS BEFEJEZVE"
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr "FRISSÍTSE A JÁTÉKLISTÁKAT A MÓDOSÍTÁSOK ALKALMAZÁSÁHOZ."
+
+msgid "NAME"
+msgstr ""
+
+msgid "DESCRIPTION"
+msgstr ""
+
+msgid "RELEASE DATE"
+msgstr ""
+
+msgid "DEVELOPER"
+msgstr ""
+
+msgid "PUBLISHER"
+msgstr ""
+
+msgid "COMMUNITY RATING"
+msgstr "KÖZÖSSÉGI ÉRTÉKELÉS"
+
+msgid "VIDEO"
+msgstr "VIDEO"
+
+msgid "FAN ART"
+msgstr "RAJONGÓI KÉP"
+
+msgid "BOX BACKSIDE"
+msgstr "DOBOZ HÁTOLDAL"
+
+msgid "MANUAL"
+msgstr "KÉZIKÖNYV"
+
+msgid "MAP"
+msgstr "TÉRKÉP"
+
+msgid "TITLE SCREEN"
+msgstr ""
+
+msgid "PHYSICAL MEDIA"
+msgstr ""
+
+msgid "BEZEL (16:9)"
+msgstr "KERET (16:9)"
+
+msgid "BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE DOWNLOADED"
+msgstr ""
+
+msgid "NO PICTURES FOUND IN STEAMGRIDDB"
+msgstr ""
+
+msgid "WHICH KIND OF PICTURE"
+msgstr ""
+
+msgid "NOT SAVED"
+msgstr ""
+
+msgid "FROM A FILE"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr ""
+
+msgid "CHOOSE THE ICON"
+msgstr ""
+
+msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "INVALID CREDENTIALS"
+msgstr "ÉRVÉNYTELEN HITELESÍTŐADATOK"
+
+msgid "Points"
+msgstr "Pontok"
+
+msgid "Local files"
+msgstr ""
+
+msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgstr "SZERETNÉ VÁLTANI A KÉPERNYŐT?"
+
+msgid "The account is checked when you apply."
+msgstr ""
+
+msgid ""
+"For the profile and the achievements of a game: retroachievements.org, "
+"Settings, Keys."
+msgstr ""
+
+msgid "Configure from your phone"
+msgstr ""
+
+msgid "Save & apply"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Unapplied changes"
+msgstr ""
+
+msgid "Applying..."
+msgstr ""
+
+msgid "Set"
+msgstr ""
+
+msgid "Not set"
+msgstr ""
+
+msgid "Leave empty to keep it"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Will be cleared"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "The page is closed: open the screen of the code again."
+msgstr ""
+
+msgid "The changes were not applied"
+msgstr ""
+
+msgid "This menu has nothing to set from here."
+msgstr ""
+
+msgid "Last played"
+msgstr "Utoljára játszva"
+
+msgid "Times played"
+msgstr "Játszott idő"
+
+msgid "Game time"
+msgstr "Játékidő"
+
+msgid "Favorite"
+msgstr "Kedvenc"
+
+#, c-format
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Ez a könyvtár %i játékot tartalmaz, beleértve: %s"
+msgstr[1] "Ez a könyvtár %i játékot tartalmaz, beleértve: %s"
+
+msgid "Games similar to"
+msgstr "Játék, ami hasonló"
+
+msgid "SAVESTATES (HOLD)"
+msgstr "JÁTÉKÁLLÁS MENTÉSE (TARTÁS)"
+
+msgid "GAME OPTIONS (HOLD)"
+msgstr "JÁTÉKBEÁLLÍTÁSOK (TARTÁS)"
+
+msgid "GAME OPTIONS"
+msgstr "JÁTÉK BEÁLLÍTÁSOK"
+
+msgid "FAVORITE"
+msgstr "KEDVENC"
+
+msgid "RANDOM"
+msgstr "VÉLETLENSZERŰ"
+
+#, c-format
+msgid "Back to %s"
+msgstr "Vissza a %s -ba"
+
+msgid "No Entries Found"
+msgstr "Nem található elem"
+
+msgid "APPS"
+msgstr ""
+
+msgid "WEB APPS"
+msgstr ""
+
+msgid "LINUX APPS"
+msgstr ""
+
+msgid "NO APPS"
+msgstr ""
+
+msgid "RUNNER OPTIONS"
+msgstr ""
+
+msgid "LOOK"
+msgstr ""
+
+msgid "SHOW HIDDEN APPS"
+msgstr ""
+
+msgid "CATEGORY"
+msgstr ""
+
+msgid "SHOW AS GRID"
+msgstr ""
+
+msgid "SHOW AS LIST"
+msgstr ""
+
+msgid "COLUMNS OF THE GRID"
+msgstr ""
+
+msgid "RESUME"
+msgstr ""
+
+msgid "CLOSE APP"
+msgstr ""
+
+msgid "CLOSE GAME"
+msgstr ""
+
+msgid "ACHIEVEMENTS"
+msgstr ""
+
+msgid "RETURN TO THE APP"
+msgstr ""
+
+msgid "SCROLL TEXT"
+msgstr ""
+
+msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgstr ""
+
+msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
+msgstr ""
+
+msgid "NOTHING PLAYED YET"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "APP"
+msgstr ""
+
+msgid "NOTHING RUNNING"
+msgstr ""
+
+msgctxt "a running application"
+msgid "NOW RUNNING"
+msgstr ""
+
+msgctxt "a running game"
+msgid "NOW PLAYING"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "THIS SHORTCUT IS NOT AVAILABLE"
+msgstr ""
+
+msgid "MOVING THE TILE"
+msgstr ""
+
+msgid "RESIZING THE TILE: TOP LEFT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
+msgstr ""
+
+msgid "THIS TILE CANNOT BE REMOVED"
+msgstr ""
+
+msgid "CHANGE THE PICTURE"
+msgstr ""
+
+msgid "ALREADY PINNED TO HOME"
+msgstr ""
+
+msgid "PINNED TO HOME"
+msgstr ""
+
+msgid "ADD WIDGET"
+msgstr ""
+
+msgid "ADD APP SHORTCUT"
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "WALLPAPERS"
+msgstr ""
+
+msgid "HOME NAME"
+msgstr ""
+
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "A FIXED WALLPAPER"
+msgstr ""
+
+msgid "CYCLE AT RANDOM"
+msgstr ""
+
+msgid "CYCLE IN ORDER"
+msgstr ""
+
+msgid "MENU COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND COLOR"
+msgstr ""
+
+msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER"
+msgstr ""
+
+msgid "FADE BETWEEN WALLPAPERS"
+msgstr ""
+
+msgid "TIME EACH WALLPAPER STAYS"
+msgstr ""
+
+msgid "KEN BURNS EFFECT (WHEN CYCLING)"
+msgstr ""
+
+msgid "ANOTHER IMAGE..."
+msgstr ""
+
+msgid "DIGITAL CLOCK"
+msgstr ""
+
+msgid "ANALOG CLOCK"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "CONTINUE PLAYING"
+msgstr ""
+
+msgid "EMPTY CELL"
+msgstr ""
+
+msgid "TILE"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "TOP LEFT CORNER"
+msgstr ""
+
+msgid "BOTTOM RIGHT CORNER"
+msgstr ""
+
+msgid "CONFIRM"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "TILE OPTIONS (HOLD)"
+msgstr ""
+
+msgid "MIN"
+msgstr ""
+
+msgid "H"
+msgstr ""
+
+msgid "STATISTICS"
+msgstr ""
+
+msgid "ALL SYSTEMS"
+msgstr ""
+
+msgid "TOP"
+msgstr ""
+
+msgid "ENTRIES IN THE LISTS"
+msgstr ""
+
+msgid "PLAY TIME"
+msgstr ""
+
+msgid "AVERAGE"
+msgstr ""
+
+msgid "LAUNCHES"
+msgstr ""
+
+msgid "GAMES PLAYED"
+msgstr ""
+
+msgid "MOST PLAYED"
+msgstr ""
+
+msgid "RECENTLY PLAYED"
+msgstr ""
+
+msgid "TIME BY SYSTEM"
+msgstr ""
+
+msgid "MOST LAUNCHED"
+msgstr ""
+
+msgid "SYSTEM INFO"
+msgstr "RENDSZER INFORMÁCIÓ"
+
+msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
+msgstr "HIBA: MINDEN RENDSZER REJTETT, ÖSSZES ÚJRA MEGJELENÍTÉSE"
+
+msgid "QUICK SEARCH"
+msgstr "GYORS KERESÉS"
+
+msgid "GO TO LETTER"
+msgstr "UGRÁS BETŰHÖZ"
+
+msgid "GO TO MANUFACTURER"
+msgstr "UGRÁS GYÁRTÓHOZ"
+
+msgid "GO TO HARDWARE"
+msgstr "UGRÁS HARDVERHEZ"
+
+msgid "GO TO DECADE"
+msgstr "UGRÁS ÉVTIZEDHEZ"
+
+msgid "CONFIGURATION"
+msgstr "KONFIGURÁCIÓ"
+
+#, c-format
+msgid "%i COLLECTION"
+msgid_plural "%i COLLECTIONS"
+msgstr[0] "%i GYŰJTEMÉNY"
+msgstr[1] "%i GYŰJTEMÉNYEK"
+
+#, c-format
+msgid "%i ITEM"
+msgid_plural "%i ITEMS"
+msgstr[0] "%i ESZKÖZ"
+msgstr[1] "%i ESZKÖZ"
+
+#, c-format
+msgid "%i GAME"
+msgid_plural "%i GAMES"
+msgstr[0] "%i JÁTÉK"
+msgstr[1] "%i JÁTÉK"
+
+msgid "NAVIGATION BAR"
+msgstr "NAVIGÁCIÓS SÁV"
+
+msgid "Full"
+msgstr "Teljes"
+
+msgid "Kiosk"
+msgstr "Kiosk"
+
+msgid "Kid"
+msgstr "Gyerek"
+
+msgid "Basic"
+msgstr "Alapvető"
+
+msgid "AN APP IS ALREADY RUNNING"
+msgstr ""
+
+msgid "A GAME IS ALREADY RUNNING"
+msgstr ""
+
+msgid "QUIT IT AND START THE NEW ONE?"
+msgstr ""
+
+msgid "THE GAME IS NOT AVAILABLE"
+msgstr ""
+
+msgid "THE RUNNING APP DID NOT QUIT"
+msgstr ""
+
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
+msgid ""
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
+"FORMAT.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"FIGYELEM: A JELENLEG BEÁLLÍTOTT EMULÁTOR / MAG NEM TÁMOGATJA A JÁTÉK "
+"FÁJLFORMÁTUMÁT.\n"
+"MINDENKÉPPEN EL AKARJA INDÍTANI?"
+
+msgid ""
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
+"CORRECTLY.\n"
+"DO YOU WANT TO LAUNCH IT ANYWAY?"
+msgstr ""
+"FIGYELEM: A RENDSZERBŐL HIÁNYOZNAK A BIOS-FÁJLOK, ÉS ELŐFORDULHAT, HOGY A "
+"JÁTÉK NEM MŰKÖDIK MEGFELELŐEN.\n"
+"MINDENKÉPPEN EL AKARJA INDÍTANI?"
+
+msgid "Preloading UI"
+msgstr "UI előtöltés"
+
+msgid "Loading theme"
+msgstr "Téma betöltése"
+
+msgid "Loading gamelists"
+msgstr "Játéklista betöltése"
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
+
+#, c-format
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr ""
 
 msgid "Extracting"
 msgstr "Kitömörítés"
 
-msgid "Interlaced"
-msgstr "Váltott soros"
+msgid "The list of content could not be read."
+msgstr ""
+
+msgid "all games"
+msgstr "minden játék"
+
+msgid "last played"
+msgstr "utoljára játszva"
+
+msgid "favorites"
+msgstr "kedvencek"
+
+msgid "2 players"
+msgstr "Két játékos"
+
+msgid "4 players"
+msgstr "Négy játékos"
+
+msgid "never played"
+msgstr "sosem indított"
+
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
+
+msgid "arcade"
+msgstr "arcade"
+
+msgid "vertical arcade"
+msgstr "vertikális arcade"
+
+msgid "lightgun games"
+msgstr "fénypisztoly játékok"
+
+msgid "wheel games"
+msgstr "kormányos játékok"
+
+msgid "trackball games"
+msgstr "hanyattegér játékok"
+
+msgid "spinner games"
+msgstr "pörgettyűs játékok"
+
+msgid "collections"
+msgstr "gyűjtemények"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr "'%s' hozzáadva '%s' -hez"
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr "'%s' eltávolítva '%s' -ból"
+
+msgid "This collection is empty."
+msgstr "Ez a gyűjtemény üres."
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "Egyik sem"
+
+msgid "Various"
+msgstr "Különféle"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "Ez a gyűjtemény %i játékot tartalmaz: %s"
+msgstr[1] "Ez a gyűjtemény %i játékot tartalmaz, többek között: %s"
 
 msgid "FILENAME, ASCENDING"
 msgstr "FÁJLNÉV, NÖVEKVŐ"
@@ -3862,35 +4871,17 @@ msgstr "MEGJELENÉSI DÁTUM, RENDSZER, CSÖKKENŐ SORREND"
 msgid "A,AN,THE"
 msgstr "A,AZ,EZ"
 
-msgid "INVALID CREDENTIALS"
-msgstr "ÉRVÉNYTELEN HITELESÍTŐADATOK"
+msgid "CLOSING PREVIOUS GAME..."
+msgstr ""
 
-msgid "SCRAPING"
-msgstr "LEKÉRDEZÉS"
+msgid "CLOSING GAME..."
+msgstr ""
 
-msgid "SCRAPE FAILED"
-msgstr "LEKÉRDEZÉSI HIBA"
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
 
-msgid "SCRAPING FINISHED"
-msgstr "LEKÉRDEZÉS BEFEJEZVE"
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "FRISSÍTSE A JÁTÉKLISTÁKAT A MÓDOSÍTÁSOK ALKALMAZÁSÁHOZ."
-
-msgid "DOWNLOADING"
-msgstr "LETÖLTÉS"
-
-msgid "THEME INSTALLED SUCCESSFULLY"
-msgstr "A TÉMA SIKERESEN TELEPÍTVE"
-
-msgid "BEZELS INSTALLED SUCCESSFULLY"
-msgstr "KERET SIKERESEN TELEPÍTVE"
-
-msgid "PACKAGE INSTALLED SUCCESSFULLY"
-msgstr "CSOMAG SIKERESEN TELEPÍTVE"
-
-msgid "PACKAGE REMOVED SUCCESSFULLY"
-msgstr "CSOMAG SIKERESEN ELTÁVOLÍTVA"
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
 
 msgid "Name"
 msgstr "Név"
@@ -3948,6 +4939,24 @@ msgstr "Doboz"
 
 msgid "enter path to box"
 msgstr "doboz elérési útja"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
 
 msgid "Fan art"
 msgstr "Rajongói kép"
@@ -4117,81 +5126,6 @@ msgstr "Screenscaper játék ID"
 msgid "MultiDisk"
 msgstr ""
 
-msgid "Loading system config..."
-msgstr "Rendszer konfiguráció betöltése…"
-
-msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "METAADATOK MENTÉSE. KÉRLEK VÁRJ…"
-
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
-msgstr "SZERETNÉ VÁLTANI A KÉPERNYŐT?"
-
-msgid "all games"
-msgstr "minden játék"
-
-msgid "last played"
-msgstr "utoljára játszva"
-
-msgid "favorites"
-msgstr "kedvencek"
-
-msgid "2 players"
-msgstr "Két játékos"
-
-msgid "4 players"
-msgstr "Négy játékos"
-
-msgid "never played"
-msgstr "sosem indított"
-
-msgid "RetroAchievements"
-msgstr "RetroAchievements"
-
-msgid "arcade"
-msgstr "arcade"
-
-msgid "vertical arcade"
-msgstr "vertikális arcade"
-
-msgid "lightgun games"
-msgstr "fénypisztoly játékok"
-
-msgid "wheel games"
-msgstr "kormányos játékok"
-
-msgid "trackball games"
-msgstr "hanyattegér játékok"
-
-msgid "spinner games"
-msgstr "pörgettyűs játékok"
-
-msgid "collections"
-msgstr "gyűjtemények"
-
-#, c-format
-msgid "Added '%s' to '%s'"
-msgstr "'%s' hozzáadva '%s' -hez"
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr "'%s' eltávolítva '%s' -ból"
-
-msgid "This collection is empty."
-msgstr "Ez a gyűjtemény üres."
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "Egyik sem"
-
-msgid "Various"
-msgstr "Különféle"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
-msgstr[0] "Ez a gyűjtemény %i játékot tartalmaz: %s"
-msgstr[1] "Ez a gyűjtemény %i játékot tartalmaz, többek között: %s"
-
 msgid "INVALID CONTENT"
 msgstr "ÉRVÉNYTELEN TARTALOM"
 
@@ -4202,26 +5136,20 @@ msgstr ""
 "Regisztráció szükséges! Kérlek készíts egyet itt: https://"
 "retroachievements.org"
 
-msgid "SLOW"
-msgstr "LASSÚ"
+msgid "Collections"
+msgstr "Gyűjtemények"
 
-msgid "NOT WORKING"
-msgstr "NEM MŰKÖDIK"
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr "RETROACHIEVEMENTS KERESÉS"
 
-msgid "BUGGY"
-msgstr "HIBÁS"
+msgid "SEARCHING NETPLAY GAMES"
+msgstr "NETPLAY JÁTÉKOK KERESÉSE"
 
-msgid "LIKED"
-msgstr "KEDVELT"
+msgid "INDEXING COMPLETED"
+msgstr "INDEXELÉS BEFEJEZVE"
 
-msgid "DISLIKED"
-msgstr "NEMKEDVELT"
-
-msgid "SCROLL"
-msgstr ""
-
-msgid "UPDATE AVAILABLE"
-msgstr "FRISSÍTÉS ELÉRHETŐ"
+msgid "Interlaced"
+msgstr "Váltott soros"
 
 msgid "THE EMULATOR EXITED UNEXPECTEDLY"
 msgstr "AZ EMULÁTOR VÁRATLANUL KILÉPETT"
@@ -4244,176 +5172,31 @@ msgstr "A MAG HIÁNYZIK"
 msgid "UKNOWN ERROR"
 msgstr "ISMERETLEN HIBA"
 
-msgid "Checking for latest upgrade script..."
+msgid "Loading system config..."
+msgstr "Rendszer konfiguráció betöltése…"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
 msgstr ""
 
-msgid "Collections"
-msgstr "Gyűjtemények"
-
-msgid "Searching for devices..."
-msgstr "Kontrollerek keresése…"
-
-msgid "FORMATTING DEVICE"
-msgstr "ESZKÖZ FORMÁZÁSA"
-
-msgid "Formatting"
-msgstr "Formázás"
-
-msgid "A REBOOT IS REQUIRED TO COMPLETE THE OPERATION"
-msgstr "A VÉGLEGESÍTÉSHÉZ ÚJRAINDÍTÁS SZÜKSÉGES"
-
-msgid "A DRIVE IS ALREADY BEING FORMATTED."
-msgstr "EGY MEGHAJTÓ FORMÁZÁSA MÁR FOLYAMATBAN VAN."
-
-msgid "GENRE"
-msgstr "MŰFAJ"
-
-msgid "TAG"
-msgstr "CÍMKE"
-
-msgid "FAMILY"
-msgstr "CSALÁD"
-
-msgid "PLAYERS"
-msgstr "JÁTÉKOSOK"
-
-msgid "PUBLISHER/DEVELOPER"
-msgstr "KIADÓ/FEJLESZTŐ"
-
-msgid "RATING"
-msgstr "ÉRTÉKELÉS"
-
-msgid "YEAR"
-msgstr "ÉV"
-
-msgid "REGION"
-msgstr "RÉGIÓ"
-
-msgid "KIDGAME"
-msgstr "GYEREKJÁTÉK"
-
-msgid "ALREADY PLAYED"
-msgstr "MÁR JÁTSZOTT"
-
-msgid "HAS ACHIEVEMENTS"
-msgstr "ACHIEVEMENT ELÉRHETŐ"
-
-msgid "VERTICAL"
-msgstr "VERTIKÁLIS"
-
-msgid "LIGHTGUN"
-msgstr "FÉNYPISZTOLY"
-
-msgid "STEERING WHEEL"
-msgstr "KORMÁNYOS JÁTÉKOK"
-
-msgid "TRACKBALL"
-msgstr "HANYATTEGÉR"
-
-msgid "SPINNER"
-msgstr "PÖRGETTYŰ"
-
-msgid "DOWNLOADED"
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
 msgstr ""
 
-msgid "HAVING MEDIAS"
-msgstr "MEGLÉVŐ MÉDIÁK"
-
-msgid "MISSING MEDIAS"
-msgstr "HIÁNYZÓ MÉDIÁK"
-
-msgid "LAST SYNC"
+msgid "KEEP"
 msgstr ""
 
-msgid "ROMM LIBRARY"
+msgid "REVERT"
 msgstr ""
 
-msgid "CANCELLED"
-msgstr ""
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr "METAADATOK MENTÉSE. KÉRLEK VÁRJ…"
 
-msgid "SYNC INTERRUPTED"
-msgstr ""
+#, c-format
+msgid "%s connected"
+msgstr "%s csatlakozva"
 
-msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
-
-msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
-
-msgid "NOT CONFIGURED"
-msgstr ""
-
-msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
-
-msgid "SERVER UNREACHABLE"
-msgstr ""
-
-msgid "INVALID SERVER RESPONSE"
-msgstr ""
-
-msgid "SYNC FAILED"
-msgstr ""
-
-msgid "SYNCHRONIZING GAMES"
-msgstr ""
-
-msgid "UPDATING GAMES"
-msgstr ""
-
-msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
-
-msgid "SYNC INCOMPLETE"
-msgstr ""
-
-msgid "ROMM LIBRARY UPDATED"
-msgstr ""
-
-msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
-
-msgid "DOWNLOADING MEDIA"
-msgstr ""
-
-msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
-
-msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
-
-msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
-
-msgid "DOWNLOAD FAILED"
-msgstr ""
-
-msgid "INSTALLATION FAILED"
-msgstr ""
-
-msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
-
-msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
-
-msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
-
-msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
-
-msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "RETROACHIEVEMENTS KERESÉS"
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr "NETPLAY JÁTÉKOK KERESÉSE"
-
-msgid "INDEXING COMPLETED"
-msgstr "INDEXELÉS BEFEJEZVE"
+#, c-format
+msgid "%s disconnected"
+msgstr "%s lecsatlakozva"
 
 msgid "SCREEN READER ENABLED"
 msgstr "KÉPERNYŐOLVASÓ ENGEDÉLYEZVE"
@@ -4421,11 +5204,20 @@ msgstr "KÉPERNYŐOLVASÓ ENGEDÉLYEZVE"
 msgid "SCREEN READER DISABLED"
 msgstr "A KÉPERNYŐOLVASÓ LE VAN TILTVA"
 
+msgid "WORKING..."
+msgstr "DOLGOZOM…"
+
+msgid "MOVE CURSOR"
+msgstr "KURZOR MOZGATÁSA"
+
+msgid "EDIT"
+msgstr "SZERKESZT"
+
 msgid "ENABLED"
 msgstr "ENGEDÉLYEZVE"
 
-msgid "WORKING..."
-msgstr "DOLGOZOM…"
+msgid "CHANGE"
+msgstr "VÁLTOZTAT"
 
 msgid "accept"
 msgstr "elfogad"
@@ -4448,37 +5240,8 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i KIJELÖLVE"
 msgstr[1] "%i KIJELÖLVE"
 
-msgid "CHANGE"
-msgstr "VÁLTOZTAT"
-
-msgid "MOVE CURSOR"
-msgstr "KURZOR MOZGATÁSA"
-
-msgid "EDIT"
-msgstr "SZERKESZT"
-
-#, c-format
-msgid "%s connected"
-msgstr "%s csatlakozva"
-
-#, c-format
-msgid "%s disconnected"
-msgstr "%s lecsatlakozva"
-
-msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
-msgstr "VÁLTÁS NAGYBETŰ, KISBETŰ, SPECIÁLIS KÖZÖTT"
-
-msgid "ALT GR"
-msgstr "ALT GR"
-
-msgid "SHIFT"
-msgstr "SHIFT"
-
-msgid "SPACE"
-msgstr "SZÓKÖZ"
-
-msgid "DISCARD CHANGES"
-msgstr "MÓDOSÍTÁSOK ELVETÉSE"
+msgid "MUTED"
+msgstr ""
 
 msgid "WELCOME"
 msgstr "ÜDVÖZÖLLEK"
@@ -4646,6 +5409,67 @@ msgstr "NYOMJ LE EGY GOMBOT"
 msgid "ALREADY TAKEN"
 msgstr "MÁR BE VAN ÁLLÍTVA"
 
+msgid "DISCARD CHANGES"
+msgstr "MÓDOSÍTÁSOK ELVETÉSE"
+
+msgid "SHIFTS FOR UPPER, LOWER, AND SPECIAL"
+msgstr "VÁLTÁS NAGYBETŰ, KISBETŰ, SPECIÁLIS KÖZÖTT"
+
+msgid "ALT GR"
+msgstr "ALT GR"
+
+msgid "SHIFT"
+msgstr "SHIFT"
+
+msgid "SPACE"
+msgstr "SZÓKÖZ"
+
+#, c-format
+msgid "%d d"
+msgstr "%d n"
+
+#, c-format
+msgid "%d h"
+msgstr "%d ó"
+
+#, c-format
+msgid "%d mn"
+msgstr "%d p"
+
+#, c-format
+msgid "%d sec"
+msgstr "%d mp"
+
+#, c-format
+msgid "%d year ago"
+msgid_plural "%d years ago"
+msgstr[0] "%d éve"
+msgstr[1] "%d évvel ezelőtt"
+
+#, c-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d napja"
+msgstr[1] "%d napja"
+
+#, c-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d órája"
+msgstr[1] "%d órája"
+
+#, c-format
+msgid "%d minute ago"
+msgid_plural "%d minutes ago"
+msgstr[0] "%d perce"
+msgstr[1] "%d perce"
+
+#, c-format
+msgid "%d second ago"
+msgid_plural "%d seconds ago"
+msgstr[0] "%d másodperce"
+msgstr[1] "%d másodperce"
+
 msgid ""
 "CALIBRATING GUN\n"
 "Fire on targets to calibrate"
@@ -4720,50 +5544,98 @@ msgid "NO, IGNORE"
 msgstr "NEM, FIGYELMEN KÍVÜL HAGY"
 
 #, c-format
-msgid "%d d"
-msgstr "%d n"
+msgid "%s IS OFFLINE"
+msgstr ""
 
 #, c-format
-msgid "%d h"
-msgstr "%d ó"
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgstr ""
 
 #, c-format
-msgid "%d mn"
-msgstr "%d p"
+msgid "%s IS NOT ANSWERING"
+msgstr ""
 
-#, c-format
-msgid "%d sec"
-msgstr "%d mp"
+#~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
+#~ msgstr "RETROACHIEVEMENTS BEJEGYZÉS MEGJELENÍTÉSE A FŐMENÜBEN"
 
-#, c-format
-msgid "%d year ago"
-msgid_plural "%d years ago"
-msgstr[0] "%d éve"
-msgstr[1] "%d évvel ezelőtt"
+#~ msgid "View your RetroAchievements stats right from the main menu!"
+#~ msgstr ""
+#~ "Tekintse meg RetroAchievements statisztikáit közvetlenül a főmenüből!"
 
-#, c-format
-msgid "%d day ago"
-msgid_plural "%d days ago"
-msgstr[0] "%d napja"
-msgstr[1] "%d napja"
+#~ msgid "Unlocked on"
+#~ msgstr "Feloldva"
 
-#, c-format
-msgid "%d hour ago"
-msgid_plural "%d hours ago"
-msgstr[0] "%d órája"
-msgstr[1] "%d órája"
+#~ msgid "Achievements (softcore)"
+#~ msgstr "Eredmények (softcore)"
 
-#, c-format
-msgid "%d minute ago"
-msgid_plural "%d minutes ago"
-msgstr[0] "%d perce"
-msgstr[1] "%d perce"
+#~ msgid "Achievements (hardcore)"
+#~ msgstr "Eredmények (hardcore)"
 
-#, c-format
-msgid "%d second ago"
-msgid_plural "%d seconds ago"
-msgstr[0] "%d másodperce"
-msgstr[1] "%d másodperce"
+#~ msgid "SCRAPING DATABASE"
+#~ msgstr "LEKÉRŐ ADATBÁZIS"
+
+#~ msgid "SOURCE"
+#~ msgstr "FORRÁS"
+
+#~ msgid "SCRAPE FROM"
+#~ msgstr "LEKÉRÉS INNEN"
+
+#~ msgid "IMAGE SOURCE"
+#~ msgstr "KÉP FORRÁSA"
+
+#~ msgid "TITLE SCREENSHOT"
+#~ msgstr "KEZDŐKÉPERNYŐ KÉP"
+
+#~ msgid "MIX V1"
+#~ msgstr "MIX V1"
+
+#~ msgid "MIX V2"
+#~ msgstr "MIX V2"
+
+#~ msgid "BOX 2D"
+#~ msgstr "DOBOZ 2D"
+
+#~ msgid "BOX 3D"
+#~ msgstr "DOBOZ 3D"
+
+#~ msgid "BOX SOURCE"
+#~ msgstr "DOBOZ FORRÁSA"
+
+#~ msgid "LOGO SOURCE"
+#~ msgstr "LOGO FORRÁSA"
+
+#~ msgid "HD WHEEL"
+#~ msgstr "HD KERÉK"
+
+#~ msgid "WHEEL"
+#~ msgstr "KERÉK"
+
+#~ msgid "MARQUEE"
+#~ msgstr "MARQUEE"
+
+#~ msgid "SCRAPE FOR"
+#~ msgstr "LEKÉRÉS"
+
+#~ msgid "PADTOKEY SETTINGS"
+#~ msgstr "PADTOKEY BEÁLLÍTÁSOK"
+
+#~ msgid "MANUAL SCRAPE"
+#~ msgstr "KÉZI KAPIRGÁLÁS"
+
+#~ msgid "INCLUDED SCRAPERS"
+#~ msgstr "MELLÉKELT KAPIRGÁLÓK"
+
+#~ msgid "KODI MEDIA CENTER"
+#~ msgstr "KODI MEDIA CENTER"
+
+#~ msgid "KODI SETTINGS"
+#~ msgstr "KODI BEÁLLÍTÁSOK"
+
+#~ msgid "ENABLE KODI"
+#~ msgstr "KODI ENGEDÉLYEZÉSE"
+
+#~ msgid "LAUNCH KODI AT BOOT"
+#~ msgstr "KODI INDULÁSKOR"
 
 #~ msgid "up/down"
 #~ msgstr "fel/le"
