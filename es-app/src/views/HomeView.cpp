@@ -45,6 +45,7 @@
 #include <chrono>
 #include <functional>
 #include <cmath>
+#include "resources/TextureResource.h"
 
 static const float PI = 3.14159265f;
 
@@ -1125,6 +1126,11 @@ void HomeView::activate(int index)
 		else
 			launchGame(game);
 	}
+	else if (mTiles[index].kind == HomeLayout::Kind::AndroidWidget)
+	{
+		// (with the buttons: the middle of the widget)
+		touchWidget(index, mCells[index].w * cellSize() / 2, mCells[index].h * cellSize() / 2);
+	}
 	else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
 	{
 		// a game: its view; an app: back to the app
@@ -1374,6 +1380,11 @@ void HomeView::removeSelectedTile()
 		mWindow->displayNotificationMessage(_("THIS TILE CANNOT BE REMOVED"));
 		return;
 	}
+
+#ifdef __ANDROID__
+	if (mTiles[mTileSelected].kind == HomeLayout::Kind::AndroidWidget)
+		AndroidBridge::widgetRelease(mTiles[mTileSelected].widgetId);
+#endif
 
 	// what is around it stays where it is: there is a gap now
 	HomeLayout::fix(mTiles);
@@ -1748,6 +1759,10 @@ void HomeView::openWidgetPicker(GuiSettings* parent)
 	add(_("DATE"), HomeLayout::Kind::Date, 1, 1);
 	add(_("CONTINUE PLAYING"), HomeLayout::Kind::Continue, 2, 2);
 
+#ifdef __ANDROID__
+	s->addEntry(_("WIDGETS OF ANDROID"), true, [this, s, parent] { openAndroidWidgetPicker(s, parent); });
+#endif
+
 	mWindow->pushGui(s);
 }
 
@@ -1779,6 +1794,165 @@ void HomeView::openShortcutPicker(GuiSettings* parent)
 
 	mWindow->pushGui(s);
 }
+
+// ---------------------------------------------------------------------------------------------
+// widgets of Android: the widget is made and kept by Android (see WidgetHost.kt); here only its picture is drawn
+
+#ifdef __ANDROID__
+
+// The widgets of the installed apps. The size of the tile is the one Android gives a widget by the minimum it asks for: a
+// cell is 70 dp less 30 dp of margin, the way launchers do it
+void HomeView::openAndroidWidgetPicker(GuiSettings* picker, GuiSettings* parent)
+{
+	auto s = new GuiSettings(mWindow, _("WIDGETS OF ANDROID"));
+
+	const std::vector<AndroidBridge::WidgetProvider> providers = AndroidBridge::widgetProviders();
+	for (const AndroidBridge::WidgetProvider& provider : providers)
+	{
+		auto cellsFor = [](int dp) { return std::max(1, std::min(HomeLayout::MAX_SIZE, (dp + 30 + 69) / 70)); };
+		const int w = cellsFor(provider.minWidth);
+		const int h = std::min(cellsFor(provider.minHeight), std::min(HomeLayout::MAX_SIZE, HomeLayout::ROWS));
+		const std::string component = provider.component;
+
+		s->addEntry(provider.label + "  " + std::to_string(w) + "x" + std::to_string(h), false, [this, s, picker, parent, component, w, h]
+		{
+			// (closing the picker destroys this very lambda: what it needs afterwards is copied first)
+			HomeView* self = this;
+			GuiSettings* first = picker;
+			GuiSettings* under = parent;
+			s->close();
+			if (first != nullptr)
+				first->close();
+			if (under != nullptr)
+				under->close();
+			self->beginAndroidWidget(component, w, h);
+		});
+	}
+
+	if (providers.empty())
+		s->addEntry(_("NO WIDGETS"), false, [s] { s->close(); });
+
+	mWindow->pushGui(s);
+}
+
+// Asks the system to add it (it may ask the user, and set it up): updateWidgets takes the answer
+void HomeView::beginAndroidWidget(const std::string& provider, int w, int h)
+{
+	if (mWidgetAdding)
+		return;
+
+	mWidgetPending = HomeLayout::Tile();
+	mWidgetPending.kind = HomeLayout::Kind::AndroidWidget;
+	mWidgetPending.provider = provider;
+	mWidgetPending.w = w;
+	mWidgetPending.h = h;
+
+	AndroidBridge::widgetAddReset();
+	if (AndroidBridge::widgetAddStart(provider))
+		mWidgetAdding = true;
+	else
+		mWindow->displayNotificationMessage(_("THE WIDGET CANNOT BE ADDED"));
+}
+
+void HomeView::updateWidgets(int deltaTime)
+{
+	if (mWidgetAdding)
+	{
+		const int state = AndroidBridge::widgetAddState();
+		if (state >= 2)
+		{
+			const int id = AndroidBridge::widgetAddResult();
+			AndroidBridge::widgetAddReset();
+			mWidgetAdding = false;
+
+			if (state == 2 && id >= 0)
+			{
+				mWidgetPending.widgetId = id;
+				addTile(mWidgetPending);
+			}
+			else
+				mWindow->displayNotificationMessage(_("THE WIDGET WAS NOT ADDED"));
+		}
+	}
+
+	// the pictures are looked at four times a second: Android tells that one changed with a number
+	mWidgetPollMs += deltaTime;
+	if (mWidgetPollMs < 250)
+		return;
+	mWidgetPollMs = 0;
+
+	const float cell = cellSize();
+	const float inset = cell * 0.03f;
+	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size() && i < (int)mCells.size(); i++)
+	{
+		if (mTiles[i].kind != HomeLayout::Kind::AndroidWidget)
+			continue;
+
+		TileView& view = mTileViews[i];
+		const int w = std::max(1, (int)std::lround(mCells[i].w * cell - 2 * inset));
+		const int h = std::max(1, (int)std::lround(mCells[i].h * cell - 2 * inset));
+
+		if (view.widgetW != w || view.widgetH != h)
+		{
+			if (!AndroidBridge::widgetShow(mTiles[i].widgetId, w, h))
+				continue; // (it is not there any more: the tile stays empty until the user removes it)
+
+			view.widgetW = w;
+			view.widgetH = h;
+			view.widgetVersion = 0;
+		}
+
+		const int version = AndroidBridge::widgetVersion(mTiles[i].widgetId);
+		if (version == 0 || version == view.widgetVersion)
+			continue;
+
+		std::vector<unsigned char> rgba;
+		if (!AndroidBridge::widgetPixels(mTiles[i].widgetId, w, h, rgba))
+			continue;
+
+		// (Android gives the colors multiplied by the alpha, and the renderer wants them apart)
+		for (size_t p = 0; p + 3 < rgba.size(); p += 4)
+		{
+			const unsigned int alpha = rgba[p + 3];
+			if (alpha > 0 && alpha < 255)
+				for (int c = 0; c < 3; c++)
+					rgba[p + c] = (unsigned char)std::min(255u, (rgba[p + c] * 255u + alpha / 2) / alpha);
+		}
+
+		auto texture = TextureResource::get("", false, true);
+		texture->initFromPixels(rgba.data(), w, h);
+
+		if (!view.icon)
+			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+		view.icon->setOrigin(0.0f, 0.0f);
+		view.icon->setPosition(inset, inset);
+		view.icon->setResize((float)w, (float)h);
+		view.icon->setImage(texture);
+		view.widgetVersion = version;
+	}
+}
+
+// A tap is a touch down and up on the widget: it is Android that decides what it was for (a button, a list)
+void HomeView::touchWidget(int index, float localX, float localY)
+{
+	if (index < 0 || index >= (int)mTiles.size() || mTiles[index].kind != HomeLayout::Kind::AndroidWidget)
+		return;
+
+	const float inset = cellSize() * 0.03f;
+	const float x = std::max(0.0f, localX - inset);
+	const float y = std::max(0.0f, localY - inset);
+	AndroidBridge::widgetTouch(mTiles[index].widgetId, 0, x, y);
+	AndroidBridge::widgetTouch(mTiles[index].widgetId, 1, x, y);
+}
+
+#else
+
+void HomeView::openAndroidWidgetPicker(GuiSettings*, GuiSettings*) {}
+void HomeView::beginAndroidWidget(const std::string&, int, int) {}
+void HomeView::updateWidgets(int) {}
+void HomeView::touchWidget(int, float, float) {}
+
+#endif
 
 // What can be put in the empty cell under the cursor
 void HomeView::openFreeCellMenu()
@@ -2050,6 +2224,8 @@ void HomeView::update(int deltaTime)
 	animate(deltaTime);
 	mSelectFlash = std::max(0.0f, mSelectFlash - (float)deltaTime / 350.0f);
 
+	updateWidgets(deltaTime);
+
 	// how lit each icon of the dock is: much when it is pressed, some under the mouse, and it fades when it is let go
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -2288,6 +2464,7 @@ static unsigned int widgetColor(HomeLayout::Kind kind)
 	case HomeLayout::Kind::AnalogClock: return 0x4B36A8FF;
 	case HomeLayout::Kind::Date: return 0xB0346FFF;
 	case HomeLayout::Kind::Continue: return 0x0A8F82FF;
+	case HomeLayout::Kind::AndroidWidget: return 0x2A2F3AFF;
 	default: return 0;
 	}
 }
@@ -2352,6 +2529,12 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 
 	case HomeLayout::Kind::AnalogClock:
 		renderAnalogClock(tileTrans, w / 2, h / 2, std::min(w, h) * 0.38f, textColor);
+		break;
+
+	case HomeLayout::Kind::AndroidWidget:
+		// (the picture of the widget, made by Android: see updateWidgets)
+		if (view.icon)
+			view.icon->render(tileTrans);
 		break;
 
 	default:
@@ -3330,7 +3513,14 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 				mDockFocus = false;
 				mTileSelected = tile;
 				mLastTouched = tile;
-				activate(tile);
+				if (mTiles[tile].kind == HomeLayout::Kind::AndroidWidget)
+				{
+					// (where it was touched, inside the tile)
+					const Renderer::Rect view = viewport();
+					touchWidget(tile, x - view.x + mScroll - mCells[tile].col * cellSize(), y - view.y - mCells[tile].row * cellSize());
+				}
+				else
+					activate(tile);
 			}
 			else if (freeCellAt(x, y))
 			{

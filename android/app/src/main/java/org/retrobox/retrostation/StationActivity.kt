@@ -10,6 +10,7 @@ import android.os.Build
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import org.libsdl.app.SDLActivity
 import java.io.File
@@ -28,6 +29,9 @@ class StationActivity : SDLActivity() {
         /** The instance that is alive (to tell a second one from a recreation, see onCreate). */
         var alive: StationActivity? = null
     }
+
+    /** The layout of the activity, where the (hidden) views of the widgets live. */
+    fun widgetContainer(): ViewGroup? = mLayout
 
     /** Short name of this instance for the log. */
     private val id: String
@@ -77,6 +81,7 @@ class StationActivity : SDLActivity() {
 
         super.onCreate(savedInstanceState)
         Bridge.attachActivity(this)
+        WidgetHost.attach(this)
         Storage.askFullAccessOnce(this)
     }
 
@@ -176,6 +181,7 @@ class StationActivity : SDLActivity() {
         if (alive === this) {
             alive = null
         }
+        WidgetHost.stop()
         if (!changing) {
             Process.killProcess(Process.myPid())
         }
@@ -183,7 +189,7 @@ class StationActivity : SDLActivity() {
 
     @Deprecated("The picker of folders answers here (the target SDK keeps this path)")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (!FolderPicker.onActivityResult(requestCode, resultCode, data)) {
+        if (!FolderPicker.onActivityResult(requestCode, resultCode, data) && !WidgetHost.onActivityResult(this, requestCode, resultCode)) {
             super.onActivityResult(requestCode, resultCode, data)
         }
     }

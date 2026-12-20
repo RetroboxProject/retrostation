@@ -90,6 +90,44 @@ namespace AndroidBridge
 	// The answer was taken: back to 0
 	void pickFolderReset();
 
+	// ---- Widgets of Android (hosted on the Kotlin side, see WidgetHost.kt; the native code only gets their picture) ----
+
+	struct WidgetProvider
+	{
+		std::string component; // "package/Class": what widgetAddStart takes
+		std::string label;
+		int minWidth = 0;      // in dp
+		int minHeight = 0;
+		bool needsSetup = false;
+	};
+
+	// The widgets of the installed apps that can be put on a home screen
+	std::vector<WidgetProvider> widgetProviders();
+
+	// Fills rgba with size * size * 4 bytes (the preview of the widget, or its icon). False if there is none.
+	bool widgetPreview(const std::string& component, int size, std::vector<unsigned char>& rgba);
+
+	// Adds one: the system may ask the user (it takes the screen meanwhile), so the answer is asked for later
+	// with widgetAddState. 0 nothing asked, 1 waiting, 2 added (widgetAddResult is its id), 3 not added.
+	bool widgetAddStart(const std::string& component);
+	int widgetAddState();
+	int widgetAddResult();
+	void widgetAddReset();
+
+	// Shows a widget (the one with that id) at that size in pixels. False when it is not there any more.
+	bool widgetShow(int id, int width, int height);
+
+	// Changes when its picture does; the picture is width * height * 4 bytes (R, G, B, A, premultiplied)
+	int widgetVersion(int id);
+	bool widgetPixels(int id, int width, int height, std::vector<unsigned char>& rgba);
+
+	// A touch inside it: action 0 down, 1 up, 2 move, 3 cancel; the coordinates are in pixels
+	void widgetTouch(int id, int action, float x, float y);
+
+	// Takes it off the tile for good (release) or only stops showing it (hide)
+	void widgetRelease(int id);
+	void widgetHide(int id);
+
 	// Changes whenever an app is installed, removed or changed: compare it with the value taken
 	// along with the list, do not interpret it. -1 when the bridge is not ready.
 	int appsVersion();

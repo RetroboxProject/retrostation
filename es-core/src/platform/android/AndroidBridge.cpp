@@ -7,6 +7,7 @@
 #include <unistd.h>
 
 #include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <thread>
 
@@ -26,6 +27,18 @@ namespace
 	jmethodID sListAppsMethod = nullptr;
 	jmethodID sAppIconMethod = nullptr;
 	jmethodID sAppsVersionMethod = nullptr;
+	jmethodID sWidgetProvidersMethod = nullptr;
+	jmethodID sWidgetPreviewMethod = nullptr;
+	jmethodID sWidgetAddStartMethod = nullptr;
+	jmethodID sWidgetAddStateMethod = nullptr;
+	jmethodID sWidgetAddResultMethod = nullptr;
+	jmethodID sWidgetAddResetMethod = nullptr;
+	jmethodID sWidgetShowMethod = nullptr;
+	jmethodID sWidgetVersionMethod = nullptr;
+	jmethodID sWidgetPixelsMethod = nullptr;
+	jmethodID sWidgetTouchMethod = nullptr;
+	jmethodID sWidgetReleaseMethod = nullptr;
+	jmethodID sWidgetHideMethod = nullptr;
 	jmethodID sSystemWallpaperMethod = nullptr;
 	jmethodID sUsageHasAccessMethod = nullptr;
 	jmethodID sUsageRequestMethod = nullptr;
@@ -196,6 +209,18 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sListAppsMethod = findStatic(env, "listApps", "()[Ljava/lang/String;");
 	sAppIconMethod = findStatic(env, "appIcon", "(Ljava/lang/String;I)[B");
 	sAppsVersionMethod = findStatic(env, "appsVersion", "()I");
+	sWidgetProvidersMethod = findStatic(env, "widgetProviders", "()[Ljava/lang/String;");
+	sWidgetPreviewMethod = findStatic(env, "widgetPreview", "(Ljava/lang/String;I)[B");
+	sWidgetAddStartMethod = findStatic(env, "widgetAddStart", "(Ljava/lang/String;)Z");
+	sWidgetAddStateMethod = findStatic(env, "widgetAddState", "()I");
+	sWidgetAddResultMethod = findStatic(env, "widgetAddResult", "()I");
+	sWidgetAddResetMethod = findStatic(env, "widgetAddReset", "()V");
+	sWidgetShowMethod = findStatic(env, "widgetShow", "(III)Z");
+	sWidgetVersionMethod = findStatic(env, "widgetVersion", "(I)I");
+	sWidgetPixelsMethod = findStatic(env, "widgetPixels", "(I)[B");
+	sWidgetTouchMethod = findStatic(env, "widgetTouch", "(IIFF)V");
+	sWidgetReleaseMethod = findStatic(env, "widgetRelease", "(I)V");
+	sWidgetHideMethod = findStatic(env, "widgetHide", "(I)V");
 	sSystemWallpaperMethod = findStatic(env, "systemWallpaper", "(Ljava/lang/String;)Ljava/lang/String;");
 	sUsageHasAccessMethod = findStatic(env, "usageHasAccess", "()Z");
 	sUsageRequestMethod = findStatic(env, "usageRequest", "()Z");
@@ -220,7 +245,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sStatusBarMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sStatusBarMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -322,6 +347,206 @@ namespace AndroidBridge
 		env->DeleteLocalRef(pixels);
 
 		return length == size * size * 4;
+	}
+
+	std::vector<WidgetProvider> widgetProviders()
+	{
+		std::vector<WidgetProvider> providers;
+
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return providers;
+
+		jobjectArray lines = static_cast<jobjectArray>(env->CallStaticObjectMethod(sBridgeClass, sWidgetProvidersMethod));
+		if (failed(env) || lines == nullptr)
+			return providers;
+
+		const jsize count = env->GetArrayLength(lines);
+		for (jsize i = 0; i < count; i++)
+		{
+			jstring line = static_cast<jstring>(env->GetObjectArrayElement(lines, i));
+			const std::string text = toString(env, line);
+			env->DeleteLocalRef(line);
+
+			// "component<TAB>label<TAB>min width<TAB>min height<TAB>setup"
+			std::vector<std::string> fields;
+			size_t start = 0;
+			for (;;)
+			{
+				const size_t tab = text.find('\t', start);
+				fields.push_back(text.substr(start, tab == std::string::npos ? std::string::npos : tab - start));
+				if (tab == std::string::npos)
+					break;
+				start = tab + 1;
+			}
+			if (fields.size() < 5)
+				continue;
+
+			WidgetProvider provider;
+			provider.component = fields[0];
+			provider.label = fields[1];
+			provider.minWidth = atoi(fields[2].c_str());
+			provider.minHeight = atoi(fields[3].c_str());
+			provider.needsSetup = fields[4] == "1";
+			providers.push_back(provider);
+		}
+
+		env->DeleteLocalRef(lines);
+		return providers;
+	}
+
+	bool widgetPreview(const std::string& component, int size, std::vector<unsigned char>& rgba)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		jstring jcomponent = env->NewStringUTF(component.c_str());
+		if (jcomponent == nullptr)
+		{
+			env->ExceptionClear();
+			return false;
+		}
+
+		jbyteArray pixels = static_cast<jbyteArray>(env->CallStaticObjectMethod(sBridgeClass, sWidgetPreviewMethod, jcomponent, static_cast<jint>(size)));
+		env->DeleteLocalRef(jcomponent);
+		if (failed(env) || pixels == nullptr)
+			return false;
+
+		const jsize length = env->GetArrayLength(pixels);
+		rgba.resize(static_cast<size_t>(length));
+		env->GetByteArrayRegion(pixels, 0, length, reinterpret_cast<jbyte*>(rgba.data()));
+		env->DeleteLocalRef(pixels);
+
+		return length == size * size * 4;
+	}
+
+	bool widgetAddStart(const std::string& component)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		jstring jcomponent = env->NewStringUTF(component.c_str());
+		if (jcomponent == nullptr)
+		{
+			env->ExceptionClear();
+			return false;
+		}
+
+		const jboolean started = env->CallStaticBooleanMethod(sBridgeClass, sWidgetAddStartMethod, jcomponent);
+		env->DeleteLocalRef(jcomponent);
+		return !failed(env) && started;
+	}
+
+	int widgetAddState()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return 3;
+
+		const jint state = env->CallStaticIntMethod(sBridgeClass, sWidgetAddStateMethod);
+		return failed(env) ? 3 : static_cast<int>(state);
+	}
+
+	int widgetAddResult()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return -1;
+
+		const jint id = env->CallStaticIntMethod(sBridgeClass, sWidgetAddResultMethod);
+		return failed(env) ? -1 : static_cast<int>(id);
+	}
+
+	void widgetAddReset()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sWidgetAddResetMethod);
+		failed(env);
+	}
+
+	bool widgetShow(int id, int width, int height)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		const jboolean shown = env->CallStaticBooleanMethod(sBridgeClass, sWidgetShowMethod, static_cast<jint>(id), static_cast<jint>(width), static_cast<jint>(height));
+		return !failed(env) && shown;
+	}
+
+	int widgetVersion(int id)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return 0;
+
+		const jint version = env->CallStaticIntMethod(sBridgeClass, sWidgetVersionMethod, static_cast<jint>(id));
+		return failed(env) ? 0 : static_cast<int>(version);
+	}
+
+	bool widgetPixels(int id, int width, int height, std::vector<unsigned char>& rgba)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		jbyteArray pixels = static_cast<jbyteArray>(env->CallStaticObjectMethod(sBridgeClass, sWidgetPixelsMethod, static_cast<jint>(id)));
+		if (failed(env) || pixels == nullptr)
+			return false;
+
+		const jsize length = env->GetArrayLength(pixels);
+		rgba.resize(static_cast<size_t>(length));
+		env->GetByteArrayRegion(pixels, 0, length, reinterpret_cast<jbyte*>(rgba.data()));
+		env->DeleteLocalRef(pixels);
+
+		return (size_t)length == (size_t)width * (size_t)height * 4;
+	}
+
+	void widgetTouch(int id, int action, float x, float y)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sWidgetTouchMethod, static_cast<jint>(id), static_cast<jint>(action), x, y);
+		failed(env);
+	}
+
+	void widgetRelease(int id)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sWidgetReleaseMethod, static_cast<jint>(id));
+		failed(env);
+	}
+
+	void widgetHide(int id)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sWidgetHideMethod, static_cast<jint>(id));
+		failed(env);
 	}
 
 	int appsVersion()

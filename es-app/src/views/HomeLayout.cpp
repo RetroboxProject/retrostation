@@ -430,13 +430,14 @@ namespace HomeLayout
 		case Kind::Date: return "date";
 		case Kind::NowPlaying: return "now-playing";
 		case Kind::Continue: return "continue";
+		case Kind::AndroidWidget: return "android-widget";
 		default: return "";
 		}
 	}
 
 	static bool widgetFromName(const std::string& name, Kind& kind)
 	{
-		for (Kind candidate : { Kind::DigitalClock, Kind::AnalogClock, Kind::Date, Kind::NowPlaying, Kind::Continue })
+		for (Kind candidate : { Kind::DigitalClock, Kind::AnalogClock, Kind::Date, Kind::NowPlaying, Kind::Continue, Kind::AndroidWidget })
 			if (name == widgetName(candidate))
 			{
 				kind = candidate;
@@ -450,6 +451,9 @@ namespace HomeLayout
 	{
 		if (tile.kind == Kind::Shortcut)
 			return "app:" + tile.system + "/" + Utils::FileSystem::getFileName(tile.path);
+
+		if (tile.kind == Kind::AndroidWidget)
+			return "android-widget:" + std::to_string(tile.widgetId);
 
 		return std::string("widget:") + widgetName(tile.kind);
 	}
@@ -523,6 +527,16 @@ namespace HomeLayout
 			}
 
 			tile.color = get("color");
+
+			if (tile.kind == Kind::AndroidWidget)
+			{
+				tile.provider = get("provider");
+				if (tile.provider.empty() || !toInt(get("id"), tile.widgetId) || tile.widgetId < 0)
+				{
+					error = "provider or id of the Android widget is missing or wrong";
+					return false;
+				}
+			}
 		}
 		else if (type == "app")
 		{
@@ -692,8 +706,10 @@ namespace HomeLayout
 			}
 			else
 			{
-				name = std::string("widget-") + widgetName(tile.kind) + ".yml";
+				name = std::string("widget-") + widgetName(tile.kind) + (tile.kind == Kind::AndroidWidget ? "-" + std::to_string(tile.widgetId) : "") + ".yml";
 				out << "type: widget\nname: " << widgetName(tile.kind) << "\n";
+				if (tile.kind == Kind::AndroidWidget)
+					out << "provider: " << tile.provider << "\nid: " << tile.widgetId << "\n";
 			}
 
 			out << "width: " << tile.w << "\nheight: " << tile.h << "\norig: [" << cells[i].col << ", " << cells[i].row << "]\n";

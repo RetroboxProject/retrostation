@@ -18,7 +18,8 @@ namespace HomeLayout
 		AnalogClock,
 		Date,
 		NowPlaying,   // what is running: always one, it can be moved and resized but not removed
-		Continue      // the game that was played last, to go on with it
+		Continue,     // the game that was played last, to go on with it
+		AndroidWidget // a widget of an app of Android (Android only): `provider` and `widgetId` tell which
 	};
 
 	struct Tile
@@ -29,6 +30,8 @@ namespace HomeLayout
 		std::string system; // shortcuts only
 		std::string path;   // shortcuts only
 		std::string art;    // the picture of the game chosen for the tile (a file of its media); empty: the usual one
+		std::string provider; // Android widgets only: "package/Class" of the widget
+		int widgetId = -1;    // Android widgets only: the id the system gave it when it was added
 		std::string color;  // widgets only: the color of its background (an id of the imago palette); empty: its own
 		std::string picture; // or the kind of picture of its media to show: "icon" or "banner" (empty: the usual one)
 		int w, h;

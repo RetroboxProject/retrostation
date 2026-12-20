@@ -81,6 +81,65 @@ object Bridge {
     @JvmStatic
     fun pickFolderReset() = FolderPicker.reset()
 
+    // ---- Widgets of Android (the details are in WidgetHost) ----
+
+    /** The widgets that can be added, "component TAB label TAB min width TAB min height TAB setup" (see WidgetHost.providers). */
+    @JvmStatic
+    fun widgetProviders(): Array<String> {
+        val current = context ?: return emptyArray()
+        return WidgetHost.providers(current)
+    }
+
+    /** [size] x [size] RGBA bytes of the preview of a widget, or null. */
+    @JvmStatic
+    fun widgetPreview(component: String, size: Int): ByteArray? {
+        val current = context ?: return null
+        return WidgetHost.preview(current, component, size)
+    }
+
+    /** Starts to add a widget (the user may be asked): see widgetAddState. */
+    @JvmStatic
+    fun widgetAddStart(component: String): Boolean = WidgetHost.addStart(activity, component)
+
+    /** 0 idle, 1 waiting for the user, 2 added, 3 not added. */
+    @JvmStatic
+    fun widgetAddState(): Int = WidgetHost.addState()
+
+    /** The id of the widget added (state 2). */
+    @JvmStatic
+    fun widgetAddResult(): Int = WidgetHost.addResult()
+
+    /** The answer was taken. */
+    @JvmStatic
+    fun widgetAddReset() = WidgetHost.addReset()
+
+    /** Shows the widget with that size in pixels (its view is made if it was not): false if it is not there any more. */
+    @JvmStatic
+    fun widgetShow(id: Int, width: Int, height: Int): Boolean {
+        val station = activity as? StationActivity ?: return false
+        return WidgetHost.show(station, station.widgetContainer(), id, width, height)
+    }
+
+    /** Changes when the picture of the widget does. */
+    @JvmStatic
+    fun widgetVersion(id: Int): Int = WidgetHost.version(id)
+
+    /** The picture of the widget: width x height x 4 RGBA bytes (or null before the first one). */
+    @JvmStatic
+    fun widgetPixels(id: Int): ByteArray? = WidgetHost.pixels(id)
+
+    /** A touch: action 0 down, 1 up, 2 move, 3 cancel; the coordinates are in pixels inside the widget. */
+    @JvmStatic
+    fun widgetTouch(id: Int, action: Int, x: Float, y: Float) = WidgetHost.touch(id, action, x, y)
+
+    /** The widget is not in a tile any more: it is deleted. */
+    @JvmStatic
+    fun widgetRelease(id: Int) = WidgetHost.release(id)
+
+    /** The widget is not shown for now (it stays added). */
+    @JvmStatic
+    fun widgetHide(id: Int) = WidgetHost.hide(id)
+
     // ---- Home app (the details are in HomeApp) ----
 
     /** This app is the home app of the system. */

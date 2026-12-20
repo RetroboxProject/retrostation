@@ -66,6 +66,8 @@ private:
 		std::unique_ptr<TextComponent> initial;
 		std::unique_ptr<TextComponent> big;   // the time, the day
 		std::unique_ptr<TextComponent> small; // the date, the weekday
+		int widgetW = 0, widgetH = 0; // Android widgets: the size in pixels it was shown with (0: not yet)
+		int widgetVersion = 0;        // and the version of the picture that `icon` has
 	};
 
 	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_STATS, DOCK_START, DOCK_POWER, DOCK_COUNT };
@@ -114,6 +116,15 @@ private:
 	void openMenu();
 	void openTileMenu();
 	void openWidgetPicker(GuiSettings* parent = nullptr);
+
+	// Widgets of Android (the code is Android only, in the .cpp)
+	void openAndroidWidgetPicker(GuiSettings* picker, GuiSettings* parent);
+	void beginAndroidWidget(const std::string& provider, int w, int h);
+	void updateWidgets(int deltaTime);
+	void touchWidget(int index, float localX, float localY); // a tap on a widget of Android, inside it (pixels from the corner of the tile)
+	bool mWidgetAdding = false;                              // the system is asking the user to add one
+	HomeLayout::Tile mWidgetPending;
+	int mWidgetPollMs = 0;
 	void openWallpaperMenu();
 	void openWallpaperPicker();
 	void openShortcutPicker(GuiSettings* parent = nullptr);
