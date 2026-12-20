@@ -19,6 +19,10 @@ HelpStyle::HelpStyle()
 
 void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view)
 {
+	// (the system of the apps of Android has no theme: the default style stays)
+	if (theme == nullptr)
+		return;
+
 	auto elem = theme->getElement(view, "help", "helpsystem");
 	if (elem)
 	{
