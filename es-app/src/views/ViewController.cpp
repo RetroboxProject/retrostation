@@ -161,6 +161,58 @@ bool ViewController::libraryUnavailable()
 	return sLibraryDeferred || SystemData::getFirstVisibleSystem() == nullptr;
 }
 
+void ViewController::loadMenuTheme()
+{
+	static std::unique_ptr<ThemeData> sKept;
+
+	std::string path = ThemeData::getThemeFromCurrentSet("home");
+	if (path.empty())
+		return;
+
+	if (!Utils::FileSystem::exists(path))
+		path = Utils::FileSystem::getParent(Utils::FileSystem::getParent(path)) + "/theme.xml";
+
+	if (!Utils::FileSystem::exists(path))
+		return;
+
+	// (the variables of a system, as none: the theme only needs them to be there)
+	std::map<std::string, std::string> variables;
+	variables["screen.width"] = std::to_string(Renderer::getScreenWidth());
+	variables["screen.height"] = std::to_string(Renderer::getScreenHeight());
+	variables["screen.ratio"] = Renderer::getAspectRatio();
+	variables["screen.vertical"] = Renderer::isVerticalScreen() ? "true" : "false";
+	variables["global.help"] = Settings::getInstance()->getBool("ShowHelpPrompts") ? "true" : "false";
+	variables["global.clock"] = Settings::DrawClock() ? "true" : "false";
+	variables["global.architecture"] = Utils::Platform::getArchString();
+	variables["global.cheevos"] = "false";
+	variables["global.netplay"] = "false";
+	variables["system.name"] = "home";
+	variables["system.theme"] = "home";
+	variables["system.fullName"] = "";
+	variables["system.collection"] = "false";
+	variables["system.cheevos"] = "false";
+	variables["system.netplay"] = "false";
+	variables["system.savestates"] = "false";
+	variables["system.showSystemName"] = "false";
+	variables["system.sortedBy"] = "";
+	variables["system.releaseYear"] = "";
+
+	std::unique_ptr<ThemeData> theme(new ThemeData());
+	try
+	{
+		theme->loadFile("home", variables, path);
+	}
+	catch (std::exception& e)
+	{
+		LOG(LogError) << "ViewController: theme " << path << ": " << e.what();
+		return;
+	}
+
+	ThemeData::setDefaultTheme(theme.get());
+	Font::OnThemeChanged();
+	sKept = std::move(theme); // (the one before is let go now: nothing points at it any more)
+}
+
 bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system, const std::string& file)
 {
 	if (!sLibraryDeferred)
@@ -2008,6 +2060,8 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	}
 	
 	ThemeData::setDefaultTheme(nullptr);
+	if (sLibraryDeferred)
+		loadMenuTheme(); // (no systems to take it from)
 
 	SystemData* system = nullptr;
 

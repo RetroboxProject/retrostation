@@ -74,6 +74,9 @@ public:
 	static void setLibraryDeferred(bool deferred);
 	static bool libraryDeferred();
 	// false (and a notification says why) if it cannot be done now; true if it was started
+	// The theme is what the menus take their look from (the default theme is the one of the first system that was loaded): without
+	// systems there is none, and the menus come out without letters and squeezed. This loads the theme of the set by itself.
+	static void loadMenuTheme();
 	static bool loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system = "", const std::string& file = "");
 
 	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the

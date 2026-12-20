@@ -883,6 +883,7 @@ int main(int argc, char* argv[])
 	if (deferLibrary)
 	{
 		ViewController::setLibraryDeferred(true);
+		ViewController::loadMenuTheme(); // (the menus take their look from the theme of the first system: there is none yet)
 	}
 	else if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
 	{
