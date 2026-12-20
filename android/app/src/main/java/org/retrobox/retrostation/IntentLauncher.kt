@@ -18,7 +18,8 @@ import android.util.Log
  *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
  *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
  *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
- *   android-power-dialog         shows the power menu of Android (a long press of the power key, which needs root)
+ *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
+ *   android-power-ready          OK when the accessibility service of the power menu is on
  *   android-root-test            asks for root ("id" as root, the root manager may ask the user): OK when it is given, FAILED if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
@@ -84,6 +85,9 @@ class IntentLauncher(private val context: Context) {
         if (words[0] == COMMAND_POWER_DIALOG) {
             return powerDialog()
         }
+        if (words[0] == COMMAND_POWER_READY) {
+            return if (PowerMenuService.isEnabled()) OK else DENIED
+        }
 
         val romUris = ArrayList<Uri>()
         val intent: Intent? = when (words[0]) {
@@ -113,15 +117,12 @@ class IntentLauncher(private val context: Context) {
         }
     }
 
-    /**
-     * The menu that the power key shows when it is held (power off, restart...). The system opens it on its own
-     * timer from the press of the key, so the key is pressed and held as the shell does it. It waits for the shell
-     * of root, which may be waiting for the user: it is not for the thread of the interface.
-     */
+    /** The menu that the power key shows when it is held. DENIED when the user has not turned the service on. */
     private fun powerDialog(): Int {
-        val result = RootShell.run("input keyevent --longpress KEYCODE_POWER", ROOT_TIMEOUT_SECONDS)
-        Log.i(TAG, "Power menu: ${if (result == null) "no root" else "exit code ${result.first}"}")
-        return if (result != null && result.first == 0) OK else FAILED
+        if (!PowerMenuService.isEnabled()) {
+            return DENIED
+        }
+        return if (PowerMenuService.show()) OK else FAILED
     }
 
     /** Brings the task of an app that is running to the front, as the icon of the app would. */
@@ -271,6 +272,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_ROOT_TEST = "android-root-test"
         const val COMMAND_REBOOTER = "android-rebooter"
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
+        const val COMMAND_POWER_READY = "android-power-ready"
         private const val REBOOTER_PACKAGE = "org.switchroot.rebooter"
         const val COMMAND_ALIVE = "android-alive"
         private const val ALTERNATIVE = ";;"

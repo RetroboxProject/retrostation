@@ -45,6 +45,22 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
+        <!-- The power menu of Android (the one of the power key) is drawn by the system, and the only way for an app
+             to ask for it is the accessibility service: the user turns it on once in the settings of Android. It
+             listens to no events. -->
+        <service
+            android:name=".PowerMenuService"
+            android:exported="false"
+            android:label="@string/power_menu_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/power_menu_service" />
+        </service>
+
         <!-- HOME + DEFAULT is what makes Android offer this activity as a home app
              (Settings > Apps > Default apps > Home app). LAUNCHER keeps it startable
              while another launcher is still the default. -->
