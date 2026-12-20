@@ -7,7 +7,11 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Environment
 import android.util.Log
 
 /**
@@ -25,6 +29,10 @@ object NowPlaying {
     private const val ACTION_OPEN = "org.retrobox.retrostation.NOW_PLAYING_OPEN"
     private const val ACTION_CLOSE = "org.retrobox.retrostation.NOW_PLAYING_CLOSE"
     private const val EXTRA_PACKAGE = "package"
+    private const val PERMISSION = "android.permission.POST_NOTIFICATIONS"
+    private const val PREFS = "retrostation"
+    private const val KEY_ASKED = "asked_notifications"
+    private const val REQUEST_CODE = 4711
 
     const val REQUEST_NONE = 0
     const val REQUEST_OPEN = 1
@@ -44,8 +52,33 @@ object NowPlaying {
         return taken
     }
 
+    /**
+     * From Android 13 an app that targets it posts nothing until the user allows it (a runtime permission). Asked once
+     * per installation, after the storage question (two dialogs at the same time get in each other's way): the next
+     * start asks if the storage was not settled yet.
+     */
+    fun askPermissionOnce(activity: Activity) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !Environment.isExternalStorageManager()) {
+            return
+        }
+        if (activity.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+        val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_ASKED, false)) {
+            return
+        }
+        prefs.edit().putBoolean(KEY_ASKED, true).apply()
+        Log.i(TAG, "Asking for the permission to show notifications")
+        activity.requestPermissions(arrayOf(PERMISSION), REQUEST_CODE)
+    }
+
     fun show(context: Context, packageName: String, title: String) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (!manager.areNotificationsEnabled()) {
+            Log.w(TAG, "Notifications are not allowed for this app: no notification for the open game")
+            return
+        }
         // Quiet: it is a status, not an alert
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL, "Game in progress", NotificationManager.IMPORTANCE_LOW)

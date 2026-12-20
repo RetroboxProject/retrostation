@@ -76,6 +76,7 @@ class StationActivity : SDLActivity() {
         super.onCreate(savedInstanceState)
         Bridge.attachActivity(this)
         Storage.askFullAccessOnce(this)
+        NowPlaying.askPermissionOnce(this)
     }
 
     override fun onStart() {
