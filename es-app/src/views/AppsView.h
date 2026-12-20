@@ -81,6 +81,9 @@ private:
 	void reload(const std::string& keepPath = "");
 	void buildSections();
 	void fillItems();
+	void sortItems();
+	bool matchesSearch(const Item& item) const;
+	void openSearch();
 	void relayout();
 	void relayoutItems();
 
@@ -112,6 +115,7 @@ private:
 	std::unique_ptr<TextComponent> mEmpty;
 	int mSection;
 	int mSelected;
+	std::string mSearch; // what the apps shown have to contain in their name ("" shows them all; commas: any of the words)
 	bool mList;
 
 	bool mLoaded;

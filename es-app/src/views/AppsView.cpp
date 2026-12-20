@@ -16,6 +16,8 @@
 #include "guis/GuiGameOptions.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
+#include "guis/GuiTextEditPopup.h"
+#include "guis/GuiTextEditPopupKeyboard.h"
 #include "scrapers/TileArtScrape.h"
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
@@ -226,6 +228,7 @@ void AppsView::reload(const std::string& keepPath)
 		mAllItems.push_back(std::move(item));
 	}
 
+	sortItems();
 	buildSections();
 	relayout();
 
@@ -235,6 +238,73 @@ void AppsView::reload(const std::string& keepPath)
 
 	ensureVisible();
 	mShownScroll = mScroll;
+}
+
+// The order of the drawer (the setting AppsSort). The apps come by name, and a stable sort keeps that order among equals.
+void AppsView::sortItems()
+{
+	const std::string mode = Settings::getInstance()->getString("AppsSort");
+
+	if (mode == "name-desc")
+	{
+		std::reverse(mAllItems.begin(), mAllItems.end());
+	}
+	else if (mode == "category")
+	{
+		std::stable_sort(mAllItems.begin(), mAllItems.end(), [](const Item& a, const Item& b) { return (int)a.category < (int)b.category; });
+	}
+	else if (mode == "last")
+	{
+		// (the dates are written so that they sort as text; an app that was never started goes last)
+		std::stable_sort(mAllItems.begin(), mAllItems.end(), [](const Item& a, const Item& b)
+		{
+			return a.game->getMetadata().get(MetaDataId::LastPlayed) > b.game->getMetadata().get(MetaDataId::LastPlayed);
+		});
+	}
+	else if (mode == "most")
+	{
+		std::stable_sort(mAllItems.begin(), mAllItems.end(), [](const Item& a, const Item& b)
+		{
+			return a.game->getMetadata().getInt(MetaDataId::PlayCount) > b.game->getMetadata().getInt(MetaDataId::PlayCount);
+		});
+	}
+}
+
+// As the text filter of the lists of games: the name has the text, in any case; with commas, any of the words
+bool AppsView::matchesSearch(const Item& item) const
+{
+	if (mSearch.empty())
+		return true;
+
+	if (mSearch.find(',') == std::string::npos)
+		return Utils::String::containsIgnoreCase(item.name, mSearch);
+
+	for (const std::string& word : Utils::String::split(mSearch, ',', true))
+		if (!word.empty() && Utils::String::containsIgnoreCase(item.name, word))
+			return true;
+
+	return false;
+}
+
+void AppsView::openSearch()
+{
+	mHeld.release();
+
+	auto apply = [this](const std::string& text)
+	{
+		mSearch = text;
+		mSelected = 0;
+		mScroll = mShownScroll = 0;
+		fillItems();
+		relayout();
+		updateHelpPrompts();
+	};
+
+	// the same box as the search of the lists of games
+	if (Settings::getInstance()->getBool("UseOSK"))
+		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("SEARCH APPS"), mSearch, apply, false));
+	else
+		mWindow->pushGui(new GuiTextEditPopup(mWindow, _("SEARCH APPS"), mSearch, apply, false));
 }
 
 // The row on the top: the categories that have apps ("all" only if there is more than one)
@@ -288,8 +358,10 @@ void AppsView::fillItems()
 {
 	mItems.clear();
 	for (Item& item : mAllItems)
-		if (mSections[mSection].category == Category::All || mSections[mSection].category == item.category)
+		if ((mSections[mSection].category == Category::All || mSections[mSection].category == item.category) && matchesSearch(item))
 			mItems.push_back(&item);
+
+	mEmpty->setText(mSearch.empty() ? _("NO APPS") : _("NO APPS FOUND"));
 }
 
 void AppsView::selectSection(int index)
@@ -533,6 +605,26 @@ void AppsView::openMenu()
 		});
 	}
 
+	s->addEntry(_("SEARCH"), false, [this, s]
+	{
+		s->close();
+		openSearch();
+	});
+
+	// the order of the drawer (on Android the starts of an app are not counted yet, so those two orders are not offered there)
+	{
+		std::vector<std::pair<std::string, std::string>> sorts;
+		sorts.push_back(std::make_pair(_("NAME"), std::string("name")));
+		sorts.push_back(std::make_pair(_("NAME, REVERSED"), std::string("name-desc")));
+		if (mSections.size() > 2)
+			sorts.push_back(std::make_pair(_("CATEGORY"), std::string("category")));
+#ifndef __ANDROID__
+		sorts.push_back(std::make_pair(_("LAST STARTED"), std::string("last")));
+		sorts.push_back(std::make_pair(_("MOST STARTED"), std::string("most")));
+#endif
+		s->addOptionList(_("SORT BY"), sorts, "AppsSort", true);
+	}
+
 	s->addEntry(mList ? _("SHOW AS GRID") : _("SHOW AS LIST"), false, [this, s]
 	{
 		AppsView* self = this;
@@ -554,7 +646,7 @@ void AppsView::openMenu()
 
 	s->onFinalize([this]
 	{
-		relayout();
+		reload(); // (the order may have changed)
 		mShownScroll = mScroll;
 	});
 
@@ -617,7 +709,25 @@ bool AppsView::input(InputConfig* config, Input input)
 
 	if (config->isMappedTo(BUTTON_BACK, input))
 	{
+		// with a search on, B goes back to all the apps first
+		if (!mSearch.empty())
+		{
+			mSearch.clear();
+			mSelected = 0;
+			mScroll = mShownScroll = 0;
+			fillItems();
+			relayout();
+			updateHelpPrompts();
+			return true;
+		}
+
 		close();
+		return true;
+	}
+
+	if (config->isMappedTo("y", input))
+	{
+		openSearch();
 		return true;
 	}
 
@@ -647,6 +757,7 @@ std::vector<HelpPrompt> AppsView::getHelpPrompts()
 	if (mSections.size() > 1)
 		prompts.push_back(HelpPrompt("lr", _("CATEGORY")));
 
+	prompts.push_back(HelpPrompt("y", mSearch.empty() ? _("SEARCH") : _("SEARCH") + ": " + mSearch));
 	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
 	return prompts;
 }
