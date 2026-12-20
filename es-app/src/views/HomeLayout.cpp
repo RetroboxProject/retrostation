@@ -521,6 +521,8 @@ namespace HomeLayout
 				error = "unknown widget";
 				return false;
 			}
+
+			tile.color = get("color");
 		}
 		else if (type == "app")
 		{
@@ -695,6 +697,8 @@ namespace HomeLayout
 			}
 
 			out << "width: " << tile.w << "\nheight: " << tile.h << "\norig: [" << cells[i].col << ", " << cells[i].row << "]\n";
+			if (tile.kind != Kind::Shortcut && !tile.color.empty())
+				out << "color: " << tile.color << "\n";
 			if (tile.kind == Kind::Shortcut)
 			{
 				if (!tile.picture.empty())

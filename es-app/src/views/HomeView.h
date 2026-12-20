@@ -156,6 +156,16 @@ private:
 	Renderer::Rect plusRect() const;
 	bool inPanelAt(int x, int y) const;
 	void renderEditing(const Transform4x4f& trans);
+
+	// the colors of a widget, where the dock is while the tiles are edited: the one of the widget, and each of the palette
+	bool paletteAvailable() const;
+	Renderer::Rect swatchRect(int index) const;
+	int swatchAt(int x, int y) const;
+	int tileColorIndex() const;
+	void setTileColor(int index);
+	void cycleTileColor(int step);
+	void renderPalette(const Transform4x4f& trans);
+	float dockTravel() const;
 	void pullHandle(int handle, int delta);
 	void cycleHandle(int step);
 	void releasePad();
@@ -211,6 +221,8 @@ private:
 	int mDockHover = -1;
 	int mDockPressed = -1;
 	float mDockLight[DOCK_COUNT] = {};
+	float mDockSlide = 0;    // 0: the dock is in its place, 1: it is out of the screen (while the tiles are edited)
+	float mPaletteSlide = 0; // the same for the colors that take its place
 	FileData* mRunning;
 	std::string mRunningKey;
 	std::unique_ptr<WallpaperView> mWallpaper;

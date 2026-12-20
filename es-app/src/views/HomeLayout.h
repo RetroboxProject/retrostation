@@ -29,6 +29,7 @@ namespace HomeLayout
 		std::string system; // shortcuts only
 		std::string path;   // shortcuts only
 		std::string art;    // the picture of the game chosen for the tile (a file of its media); empty: the usual one
+		std::string color;  // widgets only: the color of its background (an id of the imago palette); empty: its own
 		std::string picture; // or the kind of picture of its media to show: "icon" or "banner" (empty: the usual one)
 		int w, h;
 		int col = -1;       // where it is (its top left cell); -1: wherever there is room

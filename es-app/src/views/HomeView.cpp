@@ -145,6 +145,10 @@ Renderer::Rect HomeView::dockRect() const
 
 int HomeView::dockAt(int x, int y) const
 {
+	// (out of the screen while the tiles are edited, and on its way)
+	if (mDockSlide > 0.0f)
+		return -1;
+
 	Renderer::Rect dock = dockRect();
 	if (x < dock.x || x >= dock.x + dock.w || y < dock.y || y >= dock.y + dock.h)
 		return -1;
@@ -1243,6 +1247,11 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 			openTileMenu();
 		}
 	}
+	else if (config->isMappedTo("y", input) || config->isMappedTo("x", input))
+	{
+		if (paletteAvailable())
+			cycleTileColor(config->isMappedTo("y", input) ? 1 : -1);
+	}
 	else if ((config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)) && mTileSelected >= 0 && !mPadGrab)
 		cycleHandle(config->isMappedTo("pagedown", input) ? 1 : -1);
 
@@ -1866,6 +1875,11 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 				prompts.push_back(HelpPrompt("r", _("SIDE")));
 				prompts.push_back(HelpPrompt("select", _("OPTIONS")));
 			}
+			if (paletteAvailable())
+			{
+				prompts.push_back(HelpPrompt("x", _("COLOR")));
+				prompts.push_back(HelpPrompt("y", _("COLOR")));
+			}
 			prompts.push_back(HelpPrompt(BUTTON_BACK, _("DONE")));
 		}
 		return prompts;
@@ -1885,6 +1899,14 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 // The scroll and the tiles go after where they have to be: an exponential approach, the same at any frame rate
 void HomeView::animate(int deltaTime)
 {
+	// the dock goes down while the tiles are edited and comes back up after; the colors of a widget take its place
+	{
+		const float step = (float)deltaTime / 140.0f;
+		const auto move = [step](float& slide, bool on) { slide = std::min(1.0f, std::max(0.0f, slide + (on ? step : -step))); };
+		move(mDockSlide, mTileMode == TileMode::Edit);
+		move(mPaletteSlide, paletteAvailable());
+	}
+
 	const float follow = 1.0f - std::exp(-(float)deltaTime / 70.0f);
 
 	if (std::fabs(mScroll - mShownScroll) < 0.5f)
@@ -2140,6 +2162,18 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 }
 
 // The solid color of each widget, taken from the color sets of imago (deep blue, GameCube purple, pink, aqua green)
+static unsigned int widgetColor(HomeLayout::Kind kind);
+
+// The background of a tile that is not a shortcut: the one it was given from the palette, or its own
+static unsigned int tileColor(const HomeLayout::Tile& tile)
+{
+	if (tile.kind != HomeLayout::Kind::Shortcut && !tile.color.empty())
+		if (const ImagoColor* chosen = imagoColor(tile.color))
+			return chosen->dark;
+
+	return widgetColor(tile.kind);
+}
+
 static unsigned int widgetColor(HomeLayout::Kind kind)
 {
 	switch (kind)
@@ -2170,7 +2204,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 
 	bool marked = selected && !mDockFocus;
 	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
-	const unsigned int widget = widgetColor(tile.kind);
+	const unsigned int widget = tileColor(tile);
 	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
@@ -2419,6 +2453,14 @@ void HomeView::endEdit()
 // A tap while the tiles are edited
 void HomeView::editTap(int x, int y)
 {
+	// a color of the palette
+	const int swatch = swatchAt(x, y);
+	if (swatch >= 0)
+	{
+		setTileColor(swatch);
+		return;
+	}
+
 	const Renderer::Rect plus = plusRect();
 	if (x >= plus.x && x < plus.x + plus.w && y >= plus.y && y < plus.y + plus.h)
 	{
@@ -2447,17 +2489,6 @@ void HomeView::editTap(int x, int y)
 	if (inPanelAt(x, y))
 	{
 		endEdit();
-		return;
-	}
-
-	const int dock = dockAt(x, y);
-	if (dock >= 0)
-	{
-		endEdit();
-		mDock = dock;
-		mDockFocus = true; // (there is one cursor: it goes where the touch was)
-		mDockHover = -1;
-		activateDock(dock);
 		return;
 	}
 }
@@ -2648,6 +2679,142 @@ void HomeView::updateHandleDrag(int x, int y)
 	}
 }
 
+// ---------------------------------------------------------------------------------------------
+// the colors of a widget
+
+static const int PALETTE_EXTRA = 1; // (the first color is the own one of the widget)
+
+// Only a widget has a color to choose (not the shortcut of a game or an app), while the tiles are edited
+bool HomeView::paletteAvailable() const
+{
+	return mTileMode == TileMode::Edit && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::Shortcut;
+}
+
+float HomeView::dockTravel() const
+{
+	return mSize.y() - (float)dockRect().y + 4.0f;
+}
+
+// Where the squircle of a color is: a row where the dock is (smaller if the screen is narrow)
+Renderer::Rect HomeView::swatchRect(int index) const
+{
+	int count = 0;
+	imagoColors(count);
+	count += PALETTE_EXTRA;
+
+	const Renderer::Rect dock = dockRect();
+	const float size = std::min((float)dock.h * 0.92f, mSize.x() * 0.94f / (count * 1.18f));
+	const float gap = size * 0.18f;
+	const float total = count * size + (count - 1) * gap;
+	const float x = (mSize.x() - total) / 2.0f + index * (size + gap);
+	return Renderer::Rect((int)x, (int)(dock.y + (dock.h - size) / 2.0f), (int)size, (int)size);
+}
+
+int HomeView::swatchAt(int x, int y) const
+{
+	if (!paletteAvailable() || mPaletteSlide < 1.0f)
+		return -1;
+
+	int count = 0;
+	imagoColors(count);
+	for (int i = 0; i < count + PALETTE_EXTRA; i++)
+	{
+		const Renderer::Rect r = swatchRect(i);
+		const int pad = (int)(r.w * 0.09f); // (the gap is part of the target)
+		if (x >= r.x - pad && x < r.x + r.w + pad && y >= r.y - pad && y < r.y + r.h + pad)
+			return i;
+	}
+
+	return -1;
+}
+
+// The place of the color of the selected tile in the palette: 0 is its own
+int HomeView::tileColorIndex() const
+{
+	if (!paletteAvailable() || mTiles[mTileSelected].color.empty())
+		return 0;
+
+	int count = 0;
+	const ImagoColor* colors = imagoColors(count);
+	for (int i = 0; i < count; i++)
+		if (mTiles[mTileSelected].color == colors[i].id)
+			return i + PALETTE_EXTRA;
+
+	return 0;
+}
+
+void HomeView::setTileColor(int index)
+{
+	if (!paletteAvailable())
+		return;
+
+	int count = 0;
+	const ImagoColor* colors = imagoColors(count);
+	if (index < 0 || index >= count + PALETTE_EXTRA)
+		return;
+
+	mTiles[mTileSelected].color = index < PALETTE_EXTRA ? "" : colors[index - PALETTE_EXTRA].id;
+	mSelectFlash = 1.0f;
+	saveTiles();
+	Sound::navigation(Sound::Nav::Scroll);
+}
+
+// The next (or the previous) color, from the pad
+void HomeView::cycleTileColor(int step)
+{
+	int count = 0;
+	imagoColors(count);
+	count += PALETTE_EXTRA;
+	setTileColor((tileColorIndex() + step + count) % count);
+}
+
+void HomeView::renderPalette(const Transform4x4f& trans)
+{
+	if (mPaletteSlide <= 0.0f)
+		return;
+
+	const float s = mPaletteSlide;
+	Transform4x4f up = trans;
+	up.translate(Vector3f(0.0f, (1.0f - s * s * (3.0f - 2.0f * s)) * dockTravel(), 0.0f));
+	Renderer::setMatrix(up);
+
+	auto theme = ThemeData::getMenuTheme();
+	int count = 0;
+	const ImagoColor* colors = imagoColors(count);
+	const int chosen = mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? tileColorIndex() : -1;
+	const HomeLayout::Kind kind = mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? mTiles[mTileSelected].kind : HomeLayout::Kind::DigitalClock;
+
+	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
+
+	for (int i = 0; i < count + PALETTE_EXTRA; i++)
+	{
+		Renderer::Rect r = swatchRect(i);
+		const bool on = i == chosen;
+		const float grow = on ? r.w * 0.06f : 0.0f;
+		const float x = r.x - grow, y = r.y - grow, w = r.w + 2 * grow, h = r.h + 2 * grow;
+		const float radius = w * 0.34f; // (a squircle: very round corners)
+		const unsigned int color = i < PALETTE_EXTRA ? widgetColor(kind) : colors[i - PALETTE_EXTRA].dark;
+
+		Renderer::setMatrix(up);
+		drawShadow(x, y, w, h, radius, w * 0.22f, 0.35f);
+		drawPanel(x, y, w, h, color, radius);
+		drawVolume(mWindow, up, x, y, w, h, radius);
+
+		// the one that is chosen has the outline of every cursor, which pulses
+		if (on)
+		{
+			const unsigned int shade = (unsigned int)(255.0f * keep);
+			drawOutline(x - 3, y - 3, w + 6, h + 6, (shade << 24) | (shade << 16) | (shade << 8) | 0xFF, uiLine(), radius + 3);
+		}
+
+		// the own color is marked with a dot: it is what the widget has when it is not given one
+		if (i < PALETTE_EXTRA)
+			drawPanel(x + w * 0.4f, y + h * 0.4f, w * 0.2f, h * 0.2f, 0xFFFFFFC0, w * 0.1f);
+	}
+	(void) theme;
+}
+
 // What is drawn over the tiles while they are edited: the handles of the selected one, and the button +
 void HomeView::renderEditing(const Transform4x4f& trans)
 {
@@ -2711,7 +2878,14 @@ void HomeView::render(const Transform4x4f& parentTrans)
 
 	renderDashboard(trans);
 	renderScrollbar(trans);
-	renderDock(trans);
+	if (mDockSlide < 1.0f)
+	{
+		const float s = 1.0f - mDockSlide;
+		Transform4x4f down = trans;
+		down.translate(Vector3f(0.0f, (1.0f - s * s * (3.0f - 2.0f * s)) * dockTravel(), 0.0f));
+		renderDock(down);
+	}
+	renderPalette(trans);
 	renderInfo(trans);
 }
 
