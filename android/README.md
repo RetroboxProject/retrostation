@@ -232,8 +232,11 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     time): `killBackgroundProcesses` alone leaves the process of an emulator that has just been left alive (RetroArch
     kept its pid after four of them), and then it hangs with the next game. Without root the system ignores that request, so nothing is asked and the next game is just started
     (as ES-DE and Daijisho do); RetroArch is told to quit when it loses the focus (`-e QUITFOCUS true`), so it does not keep the old game. It is the same for every emulator.
-    A game that is closed in the emulator itself is not noticed at that moment, but when the session is looked at
-    again; until then the question is asked.
+    With root (a `su` binary; the app asks Magisk the first time) the emulator is seen: every 3 s (8 s after the
+    launch) `su -c "pidof <package>"` is asked on a thread of its own (`android-alive`), and when the emulator has no
+    process the game is over: its time is added and the session is dropped, so the question is not asked about a
+    game that was closed in the emulator. Without root the emulator is not seen: a game closed in the emulator
+    itself stays as the open one until another is started.
 - **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
   home button). Android puts the home activity of the system and an activity started any other way (`am start`, Run
   in Android Studio, an icon) in different kinds of task and does not reuse one for the other, so the home button

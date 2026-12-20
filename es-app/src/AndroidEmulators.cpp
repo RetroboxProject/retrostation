@@ -18,6 +18,7 @@
 
 #include <pugixml.hpp>
 
+#include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <fstream>
@@ -513,8 +514,57 @@ namespace AndroidEmulators
 		addPlayTime(session, seconds, start, end);
 	}
 
+	// With root the emulator can be seen: its process is asked for every few seconds (off the main thread: "su"
+	// takes a moment). When it is gone the game is over, whatever the way it was closed.
+	const double PROBE_EVERY_SECONDS = 3.0;
+	const long long PROBE_AFTER_LAUNCH_MILLIS = 8000; // the emulator takes a while to have its process
+	std::atomic<bool> sProbing(false);
+	std::atomic<long long> sProbeLaunch(0); // the launch the answer is about
+	std::atomic<int> sProbeResult(-1);	  // -1: no answer yet
+	time_t sProbedAt = 0;
+
+	void probeProcess()
+	{
+		if (!sSession.active || sSession.package.empty() || !canClose())
+			return;
+
+		// The answer of the last probe
+		const int result = sProbeResult.load();
+		if (result != -1 && !sProbing.load())
+		{
+			sProbeResult = -1;
+			if (result == RESULT_NOT_FOUND && sProbeLaunch.load() == sSession.launchedMillis)
+			{
+				LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " has no process, the game is over: " << sSession.path;
+				if (sSession.usage)
+					refresh(); // what was played until now
+				sSession = Session();
+				forgetSession();
+				return;
+			}
+		}
+
+		if (sProbing.load() || nowMillis() - sSession.launchedMillis < PROBE_AFTER_LAUNCH_MILLIS ||
+			difftime(time(nullptr), sProbedAt) < PROBE_EVERY_SECONDS)
+			return;
+
+		sProbedAt = time(nullptr);
+		sProbing = true;
+		const std::string package = sSession.package;
+		const long long launch = sSession.launchedMillis;
+		std::thread([package, launch]
+		{
+			const int answer = AndroidBridge::run("android-alive " + package);
+			sProbeLaunch = launch;
+			sProbeResult = answer;
+			sProbing = false;
+		}).detach();
+	}
+
 	void update()
 	{
+		probeProcess();
+
 		if (sSession.active && sSession.usage && difftime(time(nullptr), sSession.checkedAt) >= CHECK_EVERY_SECONDS)
 			refresh();
 	}

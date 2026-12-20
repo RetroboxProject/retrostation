@@ -17,6 +17,7 @@ import java.util.concurrent.TimeUnit
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
  *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
+ *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
  *   android-has-root             answers OK when the device has a su binary (so that a kill can work), NOT_FOUND if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
@@ -69,6 +70,9 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_KILL) {
             return kill(args.firstOrNull())
+        }
+        if (words[0] == COMMAND_ALIVE) {
+            return alive(args.firstOrNull())
         }
         if (words[0] == COMMAND_HAS_ROOT) {
             return if (SU_PATHS.any { java.io.File(it).exists() }) OK else NOT_FOUND
@@ -139,26 +143,46 @@ class IntentLauncher(private val context: Context) {
 
     /** Stops the app with "su -c am force-stop". False when there is no root, it was not granted, or it failed. */
     private fun forceStopAsRoot(packageName: String): Boolean {
-        // The package name goes into a shell command: only what a package name can have
+        val result = asRoot("am force-stop", packageName) ?: return false
+        Log.i(TAG, "Stopped $packageName as root: ${if (result.first == 0) "done" else "failed (${result.first}) ${result.second}"}")
+        return result.first == 0
+    }
+
+    /** Whether the app has a process (as root, "pidof"): OK, NOT_FOUND when it has none, FAILED when it cannot be known. */
+    private fun alive(packageName: String?): Int {
+        if (packageName.isNullOrEmpty()) {
+            return FAILED
+        }
+
+        val result = asRoot("pidof", packageName) ?: return FAILED
+        return when {
+            result.first == 0 && result.second.isNotEmpty() -> OK
+            result.first == 1 -> NOT_FOUND // pidof: no process with that name
+            else -> FAILED
+        }
+    }
+
+    /**
+     * Runs "su -c <tool> <packageName>" and returns the exit code and the output, or null when there is no root, it
+     * was not granted or it did not answer in time. The package name goes into a shell command: only what a package
+     * name can have is accepted.
+     */
+    private fun asRoot(tool: String, packageName: String): Pair<Int, String>? {
         if (!PACKAGE_NAME.matches(packageName)) {
-            return false
+            return null
         }
 
         return try {
-            val process = ProcessBuilder("su", "-c", "am force-stop $packageName").redirectErrorStream(true).start()
-            val finished = process.waitFor(FORCE_STOP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            if (!finished) {
+            val process = ProcessBuilder("su", "-c", "$tool $packageName").redirectErrorStream(true).start()
+            if (!process.waitFor(ROOT_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
                 process.destroyForcibly()
-                Log.w(TAG, "su did not answer in $FORCE_STOP_TIMEOUT_SECONDS s (is the root request waiting for an answer?)")
-                return false
+                Log.w(TAG, "su did not answer in $ROOT_TIMEOUT_SECONDS s (is the root request waiting for an answer?)")
+                return null
             }
-            val output = process.inputStream.bufferedReader().readText().trim()
-            val done = process.exitValue() == 0
-            Log.i(TAG, "Stopped $packageName as root: ${if (done) "done" else "failed (${process.exitValue()}) $output"}")
-            done
+            Pair(process.exitValue(), process.inputStream.bufferedReader().readText().trim())
         } catch (e: java.io.IOException) {
-            Log.i(TAG, "No root to stop $packageName: ${e.message}")
-            false
+            Log.i(TAG, "No root for \"$tool\": ${e.message}")
+            null
         }
     }
 
@@ -214,6 +238,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_RESUME = "android-resume"
         const val COMMAND_KILL = "android-kill"
         const val COMMAND_HAS_ROOT = "android-has-root"
+        const val COMMAND_ALIVE = "android-alive"
         private const val ALTERNATIVE = ";;"
 
         const val OK = 0
@@ -222,7 +247,7 @@ class IntentLauncher(private val context: Context) {
         const val DENIED = 3
 
         private const val TAG = "RetroStation"
-        private const val FORCE_STOP_TIMEOUT_SECONDS = 10L
+        private const val ROOT_TIMEOUT_SECONDS = 10L
         private val SU_PATHS = listOf(
             "/system/bin/su", "/system/xbin/su", "/sbin/su", "/product/bin/su", "/debug_ramdisk/su", "/vendor/bin/su"
         )
