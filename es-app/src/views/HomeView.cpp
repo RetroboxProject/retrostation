@@ -1938,8 +1938,8 @@ void HomeView::update(int deltaTime)
 		return;
 	}
 
-	// a finger that stays on something: on a tile it lifts it (and a move then drags it) and, if it stays, opens its menu; on
-	// an empty place, it begins the editing of the tiles
+	// a finger that stays on something: on a tile it lifts it (a move then drags it, and if it is let go without moving the
+	// tile is the one being edited); on an empty place, it begins the editing of the tiles
 	if (mPointer.pressed && !mPointer.dragging && !mBarDrag && mDragTile < 0 && mHandle < 0 && mDockPressed < 0)
 	{
 		mPressMs += deltaTime;
@@ -1953,19 +1953,6 @@ void HomeView::update(int deltaTime)
 				Sound::navigation(Sound::Nav::Scroll);
 			}
 
-			if (mPressMs >= PointerScroll::LONG_PRESS_MS)
-			{
-				mDockFocus = false;
-				mTileSelected = tile;
-				mLiftTile = -1;
-				mPointer.cancel();
-				mWindow->releaseMouseCapture();
-				if (mTileMode == TileMode::Edit)
-					endEdit();
-				if (mTileMode == TileMode::None)
-					openTileMenu();
-				return;
-			}
 		}
 		else if (mPressMs >= EMPTY_HOLD_MS && mTileMode == TileMode::None && (inPanelAt(mPointer.pressX, mPointer.pressY) || sideAreaAt(mPointer.pressX, mPointer.pressY)))
 		{
@@ -2373,6 +2360,7 @@ void HomeView::beginEdit(int selected)
 		return;
 
 	HomeLayout::fix(mTiles);
+	LOG(LogInfo) << "Home: editing the tiles (selected " << selected << ")";
 	mTileMode = TileMode::Edit;
 	mDockFocus = false;
 	mTileSelected = selected;
@@ -2406,6 +2394,14 @@ void HomeView::editTap(int x, int y)
 	}
 
 	const int tile = tileAt(x, y);
+	if (tile >= 0 && tile == mTileSelected)
+	{
+		// the tile that is being edited: its options (the editing ends, the menu is for one thing at a time)
+		endEdit();
+		openTileMenu();
+		return;
+	}
+
 	if (tile >= 0)
 	{
 		// the handles go to this one, and the others step back
@@ -2841,6 +2837,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 
 	const bool wasHandle = mHandle >= 0;
 	const bool wasDrag = mDragTile >= 0;
+	const int wasLifted = mLiftTile;
 	mHandle = -1;
 	mLiftTile = -1;
 
@@ -2855,6 +2852,18 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (wasDrag)
 	{
 		endTileDrag();
+		return true;
+	}
+
+	// held and let go: this is the tile that is edited now
+	if (wasLifted >= 0 && wasLifted < (int)mTiles.size())
+	{
+		mDockFocus = false;
+		if (mTileMode == TileMode::None)
+			beginEdit(wasLifted);
+		else if (mTileMode == TileMode::Edit)
+			mTileSelected = wasLifted;
+
 		return true;
 	}
 
@@ -2882,8 +2891,8 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			}
 			else if (freeCellAt(x, y))
 			{
+				// (an empty place is held to edit the tiles: a tap only puts the cursor there)
 				mDockFocus = false;
-				activate(-1);
 			}
 		}
 	}
