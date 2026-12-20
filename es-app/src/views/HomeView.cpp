@@ -2491,12 +2491,14 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	bool marked = selected && !mDockFocus;
 	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
 	const unsigned int widget = tileColor(tile);
-	drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
+	// (a widget of Android that has no color is clear: only its volume is seen, over the wallpaper)
+	if (!(tile.kind == HomeLayout::Kind::AndroidWidget && widget == 0))
+		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
 	const bool showsRunning = (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive() && view.small) ||
 		((tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue) && view.small && view.label && view.icon);
-	if (!showsRunning && tile.kind != HomeLayout::Kind::AndroidWidget)
+	if (!showsRunning)
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
 	unsigned int textColor = widget != 0 ? 0xFFFFFFFF : theme->Text.color;
@@ -3161,7 +3163,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		const float x = r.x - grow, y = r.y - grow, w = r.w + 2 * grow, h = r.h + 2 * grow;
 		const float radius = w * 0.34f; // (a squircle: very round corners)
 		const bool check = i == count + PALETTE_EXTRA;
-		unsigned int color = i < PALETTE_EXTRA ? (mColorMode ? (menuPanelColor() | 0xFF) : (widgetColor(kind) != 0 ? widgetColor(kind) : 0x606870FF)) : check ? menuSelectionColor() : colors[i - PALETTE_EXTRA].dark;
+		unsigned int color = i < PALETTE_EXTRA ? (mColorMode ? (menuPanelColor() | 0xFF) : (widgetColor(kind) != 0 ? widgetColor(kind) : 0xFFFFFF38)) : check ? menuSelectionColor() : colors[i - PALETTE_EXTRA].dark;
 
 		// (the background goes from the light stop of its color to the dark one: the squircle shows the middle)
 		if (mColorMode && !check && i >= PALETTE_EXTRA)
@@ -3339,32 +3341,31 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 
 	const float cell = cellSize();
 	const float edge = trashEdge();
-	const float reach = edge + cell * 0.5f;
-	const float level = mDragOverTrash ? 1.0f : mDragTile >= 0 ? 0.8f : 0.6f;
+	const float reach = edge + cell * 0.9f;
+	const float strongest = mDragOverTrash ? 0.92f : mDragTile >= 0 ? 0.8f : 0.62f;
+
+	// a soft ramp that eases out (like the ones at the top and the bottom of the screen): columns of vertices, black, that go from
+	// the most opaque at the edge of the screen to nothing
+	const int steps = 12;
+	std::vector<Renderer::Vertex> strip;
+	strip.reserve(2 * (steps + 1));
+	for (int i = 0; i <= steps; i++)
+	{
+		const float t = (float)i / steps;
+		const unsigned int c = Renderer::convertColor((unsigned int)(strongest * (1.0f - t) * (1.0f - t) * 255.0f));
+		strip.push_back(Renderer::Vertex(Vector2f(t * reach, 0.0f), Vector2f(0, 0), c));
+		strip.push_back(Renderer::Vertex(Vector2f(t * reach, mSize.y()), Vector2f(0, 0), c));
+	}
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, reach, mSize.y(), (unsigned int)(0xFF * level) | 0x00000000u, 0x00000000, true);
+	Renderer::bindTexture(0);
+	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 
 	if (!mTrashIcon)
 	{
-		static const char* const svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\"><path fill=\"#ffffff\" d=\"M7 4V2h10v2h5v2h-2v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6H2V4h5zM6 6v14h12V6H6zm3 3h2v8H9V9zm4 0h2v8h-2V9z\"/></svg>";
-		const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
-		Utils::FileSystem::createDirectory(folder);
-		const std::string path = folder + "/trash.svg";
-		if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)
-		{
-			FILE* file = fopen(path.c_str(), "wb");
-			if (file != nullptr)
-			{
-				fwrite(svg, 1, strlen(svg), file);
-				fclose(file);
-				Utils::FileSystem::forgetFile(path);
-			}
-		}
-
 		mTrashIcon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 		mTrashIcon->setOrigin(0.5f, 0.5f);
-		mTrashIcon->setImage(path);
+		mTrashIcon->setImage(":/dock/trash.svg");
 	}
 
 	const float side = cell * (mDragOverTrash ? 0.5f : 0.4f);
