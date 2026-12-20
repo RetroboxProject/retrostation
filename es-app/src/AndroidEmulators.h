@@ -57,6 +57,13 @@ namespace AndroidEmulators
 	// is noticed while the frontend is in front. Called by the main loop.
 	void update();
 
+	// The name of the game that was started and has not been closed from here ("" if none). The frontend does not see
+	// the emulator: it is what it did last, and the emulator may have been closed by hand since.
+	std::string openGameName();
+
+	// Closes the open game and waits a moment, so that the next one does not find the emulator still alive
+	void closeAndWait();
+
 	// Asks the system to end the emulator of the open game (what was played is added first). False when no game is open.
 	bool close();
 }

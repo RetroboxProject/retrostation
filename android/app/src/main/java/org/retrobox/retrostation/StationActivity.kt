@@ -66,17 +66,14 @@ class StationActivity : SDLActivity() {
         if (previous != null && !previous.isDestroyed) {
             Log.w(TAG, "A second StationActivity while #${previous.id} lives: restarting the process. " +
                 "Start the app as the system does (scripts/restart-as-home.sh) to avoid it")
-            NowPlaying.hide(this)
             Process.killProcess(Process.myPid())
             return
         }
         alive = this
-        NowPlaying.taskId = taskId
 
         super.onCreate(savedInstanceState)
         Bridge.attachActivity(this)
         Storage.askFullAccessOnce(this)
-        NowPlaying.askPermissionOnce(this)
     }
 
     override fun onStart() {
@@ -124,9 +121,6 @@ class StationActivity : SDLActivity() {
             alive = null
         }
         if (!changing) {
-            // The game that was open is not known anymore by the next process
-            NowPlaying.hide(this)
-            NowPlaying.taskId = -1
             Process.killProcess(Process.myPid())
         }
     }

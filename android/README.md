@@ -218,21 +218,19 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     tile or screen and no Resume / Close / Start again in the info (`GameSession` has no Android code; the desktop
     mechanism is untouched). The last game played is on the **Continue** tile (the default layout has one in its
     place; a saved layout loses the Now playing tile). Pressing a game shows its info first (the setting
-    `GameInfoOnPress` is on by default on Android). Launching a game closes the one that was open, whichever it is,
-    with no question (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`) and waits 0.6 s: an emulator
-    that is still running keeps the game it has when it is started again.
+    `GameInfoOnPress` is on by default on Android). Launching a game while another one is remembered asks to
+    close it first (see below).
   - The open game is kept in `android_session.txt` (in the user folder of the frontend: system, path, package, launch
     time, seconds counted). The system may end the frontend while the emulator goes on (and the activity ends the
     process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the
-    emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice) and
-    shows the notification again. A session older than 12 hours is dropped.
-  - While a game is open (with the usage access) a **notification** stays (`NowPlaying.kt`, started and removed by
-    the commands `android-notify <package> <title>` and `android-unnotify`). Tapping it brings the frontend back
-    (`ActivityManager.moveTaskToFront` on the task that exists: a second activity would be a second SDL window,
-    permission `REORDER_TASKS`); its button ends the emulator and the game. It is also what the play time hangs on.
-    The notification only says what the frontend believes: Android does not tell an app about the processes of
-    other apps (`pidof` works from `adb shell`, not from the app), so an emulator that closes by itself is noticed
-    when the session is looked at again, not at the moment.
+    emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice). A session older than 12 hours is dropped.
+  - There is no notification: the play time comes from the usage events, not from it. The frontend only remembers
+    the game it started last (`AndroidEmulators::openGameName`); it cannot see the emulator, which may have been
+    closed by hand since. So starting a game while that one is remembered asks first (**A GAME MAY STILL BE OPEN:
+    close it and start the new one?**), and on YES the emulator is ended (`android-kill`) and the new one starts a
+    second later. It is the same for every emulator.
+    A game that is closed in the emulator itself is not noticed at that moment, but when the session is looked at
+    again; until then the question is asked.
 - **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
   home button). Android puts the home activity of the system and an activity started any other way (`am start`, Run
   in Android Studio, an icon) in different kinds of task and does not reuse one for the other, so the home button

@@ -52,6 +52,9 @@ static const int MUSIC_FADE_OUT_MS = 350;
 #include "Gamelist.h"
 #include "guis/GuiLaunchScreen.h"
 #include "GameSession.h"
+#ifdef __ANDROID__
+#include "AndroidEmulators.h"
+#endif
 
 ViewController* ViewController::sInstance = nullptr;
 
@@ -972,6 +975,25 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	{
 		if (!AndroidApps::launch(game))
 			mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE STARTED"), _("OK"), nullptr));
+		return;
+	}
+#endif
+
+#ifdef __ANDROID__
+	// The emulator of the game that was started last may still be open (the frontend does not see it). An emulator
+	// that is running does not take another game when it is started again, so it is closed first, if the user agrees.
+	const std::string openName = game != nullptr ? AndroidEmulators::openGameName() : "";
+	if (!openName.empty())
+	{
+		const std::string newName = game->getSourceFileData()->getName();
+		mWindow->pushGui(new GuiMsgBox(mWindow,
+			_("A GAME MAY STILL BE OPEN") + ":\r\n" + openName + "\r\n\r\n" + _("CLOSE IT AND START THE NEW ONE?") + "\r\n" + newName,
+			_("YES"), [this, game, options, center, targetSize, allowCheckLaunchOptions]
+			{
+				AndroidEmulators::closeAndWait();
+				launch(game, options, center, targetSize, allowCheckLaunchOptions);
+			},
+			_("NO"), nullptr));
 		return;
 	}
 #endif

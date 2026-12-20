@@ -157,22 +157,6 @@ namespace
 	}
 
 	// The text as one word of a command line (ShellWords on the Kotlin side takes it back)
-	std::string quoted(const std::string& text)
-	{
-		return "'" + Utils::String::replace(text, "'", "'\\''") + "'";
-	}
-
-	// The notification of the open game: it stays while the session does (tap: Now playing, button: close)
-	void showNotification(const std::string& package, const std::string& name)
-	{
-		AndroidBridge::run("android-notify " + package + " " + quoted(name));
-	}
-
-	void hideNotification()
-	{
-		AndroidBridge::run("android-unnotify");
-	}
-
 	// The game that was started and whose end has not been seen
 	struct Session
 	{
@@ -231,7 +215,7 @@ namespace
 	const double CHECK_EVERY_SECONDS = 5.0;
 
 	// How long the next game waits after the previous one was asked to end
-	const int CLOSE_GRACE_MILLIS = 600;
+	const int CLOSE_GRACE_MILLIS = 1000;
 
 	// The types of the events of the system (UsageEvents.Event)
 	const long long EVENT_RESUMED = 1;
@@ -355,7 +339,6 @@ namespace
 			LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " is closed, the game is over: " << sSession.path;
 			sSession.active = false;
 			forgetSession();
-			hideNotification();
 		}
 	}
 
@@ -473,12 +456,9 @@ namespace AndroidEmulators
 			sSession.active = true;
 			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
 
-			// Only with the usage access the game outlives the return to the frontend: that is when it is worth showing
+			// Only with the usage access the game outlives the return to the frontend: that is when it is worth keeping
 			if (sSession.usage)
-			{
 				saveSession();
-				showNotification(sSession.package, source->getName());
-			}
 			return true;
 		}
 
@@ -535,14 +515,6 @@ namespace AndroidEmulators
 
 	void update()
 	{
-		// The notification of the open game: its tap and its button are read here, when the frontend runs again
-		const int request = AndroidBridge::nowPlayingRequest();
-		if (request == 2)
-		{
-			LOG(LogInfo) << "AndroidEmulators: the notification closed the game";
-			close();
-		}
-
 		if (sSession.active && sSession.usage && difftime(time(nullptr), sSession.checkedAt) >= CHECK_EVERY_SECONDS)
 			refresh();
 	}
@@ -566,8 +538,24 @@ namespace AndroidEmulators
 
 		sSession = Session();
 		forgetSession();
-		hideNotification();
 		return true;
+	}
+
+	std::string openGameName()
+	{
+		if (!sSession.active)
+			return "";
+
+		FileData* game = findGame(sSession);
+		return game != nullptr ? game->getName() : Utils::FileSystem::getFileName(sSession.path);
+	}
+
+	void closeAndWait()
+	{
+		if (!close())
+			return;
+
+		std::this_thread::sleep_for(std::chrono::milliseconds(CLOSE_GRACE_MILLIS));
 	}
 
 	void restore()
@@ -601,9 +589,6 @@ namespace AndroidEmulators
 
 		// What the emulator was in front while this app was gone
 		refresh();
-
-		if (sSession.active)
-			showNotification(sSession.package, game->getName());
 	}
 }
 

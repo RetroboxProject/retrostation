@@ -114,10 +114,6 @@ object Bridge {
         return UsageAccess.events(current, packageName, sinceMillis)
     }
 
-    /** What the user did with the notification of the open game since the last call (NowPlaying.REQUEST_*). */
-    @JvmStatic
-    fun nowPlayingRequest(): Int = NowPlaying.takeRequest()
-
     /** The package of the app that the last command that worked started, or "". */
     @JvmStatic
     fun lastLaunchedPackage(): String = launcher?.lastPackage ?: ""

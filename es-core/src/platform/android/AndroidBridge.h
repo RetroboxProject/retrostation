@@ -61,10 +61,6 @@ namespace AndroidBridge
 	// The package of the app that the last command that worked started ("" if none)
 	std::string lastLaunchedPackage();
 
-	// What the user did with the notification of the open game since the last call: 0 nothing, 1 asked for the Now
-	// playing screen, 2 closed the game (the emulator was already asked to end)
-	int nowPlayingRequest();
-
 	// ---- Home app ----
 
 	// This app is the home app of the system (the home button comes back to it)

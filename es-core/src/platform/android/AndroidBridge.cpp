@@ -35,7 +35,6 @@ namespace
 	jmethodID sHomeRequestMethod = nullptr;
 	jmethodID sPickFolderStartMethod = nullptr;
 	jmethodID sPickFolderStateMethod = nullptr;
-	jmethodID sNowPlayingRequestMethod = nullptr;
 	jmethodID sPickFolderResultMethod = nullptr;
 	jmethodID sPickFolderResetMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
@@ -201,7 +200,6 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sUsageRequestMethod = findStatic(env, "usageRequest", "()Z");
 	sUsageEventsMethod = findStatic(env, "usageEvents", "(Ljava/lang/String;J)[J");
 	sLastPackageMethod = findStatic(env, "lastLaunchedPackage", "()Ljava/lang/String;");
-	sNowPlayingRequestMethod = findStatic(env, "nowPlayingRequest", "()I");
 	sHomeIsDefaultMethod = findStatic(env, "homeIsDefault", "()Z");
 	sHomeRequestMethod = findStatic(env, "homeRequest", "()Z");
 	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
@@ -220,7 +218,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sNowPlayingRequestMethod && sHomeIsDefaultMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -228,8 +226,7 @@ namespace AndroidBridge
 	bool isAndroidCommand(const std::string& command)
 	{
 		return startsWith(command, "android-launch ") || startsWith(command, "android-am ") ||
-			startsWith(command, "android-resume ") || startsWith(command, "android-kill ") ||
-			startsWith(command, "android-notify ") || command == "android-unnotify";
+			startsWith(command, "android-resume ") || startsWith(command, "android-kill ");
 	}
 
 	int run(const std::string& command)
@@ -416,17 +413,6 @@ namespace AndroidBridge
 		const std::string name = toString(env, result);
 		env->DeleteLocalRef(result);
 		return name;
-	}
-
-	int nowPlayingRequest()
-	{
-		ScopedEnv scoped;
-		JNIEnv* env = scoped.get();
-		if (!isReady(env))
-			return 0;
-
-		const jint request = env->CallStaticIntMethod(sBridgeClass, sNowPlayingRequestMethod);
-		return failed(env) ? 0 : static_cast<int>(request);
 	}
 
 	bool isDefaultHome()

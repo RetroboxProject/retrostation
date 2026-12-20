@@ -16,8 +16,6 @@ import android.util.Log
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
  *   android-kill <package>       asks the system to end the app that is behind (the open game is closed)
- *   android-notify <package> <title>   shows the notification of the open game (see NowPlaying)
- *   android-unnotify             takes it away
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
  * so a command can be copied from there as it is. Nothing is executed through a shell: the
@@ -69,18 +67,6 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_KILL) {
             return kill(args.firstOrNull())
-        }
-        if (words[0] == COMMAND_NOTIFY) {
-            val packageName = args.firstOrNull()
-            if (packageName.isNullOrEmpty()) {
-                return FAILED
-            }
-            NowPlaying.show(context, packageName, args.drop(1).joinToString(" ").ifEmpty { packageName })
-            return OK
-        }
-        if (words[0] == COMMAND_UNNOTIFY) {
-            NowPlaying.hide(context)
-            return OK
         }
 
         val romUris = ArrayList<Uri>()
@@ -191,8 +177,6 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_AM = "android-am"
         const val COMMAND_RESUME = "android-resume"
         const val COMMAND_KILL = "android-kill"
-        const val COMMAND_NOTIFY = "android-notify"
-        const val COMMAND_UNNOTIFY = "android-unnotify"
         private const val ALTERNATIVE = ";;"
 
         const val OK = 0

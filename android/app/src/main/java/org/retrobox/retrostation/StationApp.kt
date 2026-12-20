@@ -16,8 +16,6 @@ class StationApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Bridge.attach(this)
-        // A process that starts has no open game: a notification of a process that ended is not true anymore
-        NowPlaying.hide(this)
 
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED)
