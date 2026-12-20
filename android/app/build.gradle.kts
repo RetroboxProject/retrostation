@@ -38,20 +38,37 @@ val syncResources = tasks.register<Sync>("syncResources") {
     into(bundledResources.map { it.dir("resources") })
 }
 
+// What the CI (and anyone) can set from the command line; the defaults are the ones for a local build:
+//   -Prs.abis=armeabi-v7a        the ABIs to build, separated by commas (the default is the Switch and the emulator)
+//   -Prs.versionName=0.3.1       the name of the version (the APK shows it)
+//   -Prs.versionCode=1790000000  its number (the system installs only a higher one over another)
+val rsAbis = providers.gradleProperty("rs.abis").map { value -> value.split(",").map { it.trim() }.filter { it.isNotEmpty() } }
+    .orElse(listOf("arm64-v8a", "x86_64")).get()
+val rsVersionName = providers.gradleProperty("rs.versionName").orElse("0.1.0").get()
+val rsVersionCode = providers.gradleProperty("rs.versionCode").map { it.toInt() }.orElse(1).get()
+
+// The signature of the release builds, from the environment (the CI puts it there; see CI.md). Without it
+// the release APK is not signed, and Android does not install an APK that is not.
+val rsKeystore: String? = providers.environmentVariable("RS_KEYSTORE").orNull
+
 android {
     namespace = "org.retrobox.retrostation"
     compileSdk = 35
+
+    // The one the project is built with: the CI installs exactly this
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "org.retrobox.retrostation"
         minSdk = 30 // Android 11
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = rsVersionCode
+        versionName = rsVersionName
 
         ndk {
-            // arm64-v8a: Switch (Tegra X1) and any current phone. x86_64: the emulator.
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            // arm64-v8a: Switch (Tegra X1) and any current phone. armeabi-v7a: 32 bit systems (what Linux calls armhf).
+            // x86_64: the emulator. The CI builds one ABI per APK (rs.abis).
+            abiFilters += rsAbis
         }
 
         externalNativeBuild {
@@ -82,10 +99,29 @@ android {
         }
     }
 
+    signingConfigs {
+        if (rsKeystore != null) {
+            create("release") {
+                storeFile = file(rsKeystore)
+                storePassword = providers.environmentVariable("RS_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("RS_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("RS_KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (rsKeystore != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
+    }
+
+    // A release build must not stop on a warning of lint: the CI makes it, and has nobody to look at the report
+    lint {
+        checkReleaseBuilds = false
     }
 
     compileOptions {

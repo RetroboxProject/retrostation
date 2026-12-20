@@ -2,7 +2,8 @@ name: Build packages
 
 # Builds retrostation (.deb and .rpm, amd64 and arm64 each) on the two latest Ubuntu
 # LTS, the two latest stable Debian and the two latest Fedora, smoke-tests each
-# package in a clean container and publishes them.
+# package in a clean container and publishes them. It also builds the Android APKs
+# (arm64 and armhf: arm64-v8a and armeabi-v7a), always release builds, signed.
 #
 # * a push to master publishes the continuous pre-release (tag "continuous", made
 #   again on each push): version <last release>.<UTC timestamp>, which installs
@@ -13,6 +14,10 @@ name: Build packages
 #
 # The distributions are resolved on every run (scripts/resolve-matrix.py), so
 # the workflow never needs editing when a new one is released.
+#
+# APK signature: the repository secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see CI.md). Without them each build signs with a
+# key made on the spot: the APK installs, but not over the one of another build.
 #
 # ScreenScraper: when the repository secret SCREENSCRAPER_DEV_LOGIN
 # ("devid=<ID>&devpassword=<PASSWORD>") exists, every build compiles the
@@ -51,6 +56,7 @@ jobs:
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       version: ${{ steps.version.outputs.version }}
+      versioncode: ${{ steps.version.outputs.versioncode }}
       screenscraper: ${{ steps.screenscraper.outputs.screenscraper }}
     steps:
       - name: Check out (full history, for version detection)
@@ -80,6 +86,10 @@ jobs:
           fi
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
           echo "version: ${version}"
+
+          # The number of the version of the APKs: the time of the build in seconds, so each build is above the
+          # one before (the system installs only a higher one over another) and it fits in 32 bits until 2038
+          echo "versioncode=$(date -u +%s)" >> "${GITHUB_OUTPUT}"
 
       # Only whether the login exists matters here, never its value.
       - name: Check the ScreenScraper secret
@@ -175,10 +185,122 @@ jobs:
           file="$(find pkg -name "${GLOB}" | head -n1)"
           bash tests/smoke.sh "${file}"
 
+  # The APKs, one per ABI: arm64 (arm64-v8a, the Switch and any current phone) and armhf (armeabi-v7a, 32 bit
+  # systems). Always release builds, signed (the key of the repository, or one made for the build).
+  android:
+    needs: resolve
+    name: android (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: arm64
+            abi: arm64-v8a
+          - name: armhf
+            abi: armeabi-v7a
+    env:
+      VERSION: ${{ needs.resolve.outputs.version }}
+      VERSION_CODE: ${{ needs.resolve.outputs.versioncode }}
+      ABI: ${{ matrix.abi }}
+      APK_NAME: retrostation_${{ needs.resolve.outputs.version }}_android_${{ matrix.name }}.apk
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # android/gradle/gradle-daemon-jvm.properties asks for a JetBrains JDK 21
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: jetbrains
+          java-version: '21'
+
+      # The wrapper is not in the repository: the version is the one of android/gradle/wrapper
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.13'
+
+      # The runner has the SDK; the licenses are accepted so that Gradle can fetch what it asks for (the
+      # platform, the build tools), and the NDK and CMake are the versions of android/app/build.gradle.kts
+      - name: Install the NDK and CMake
+        run: |
+          sdkmanager="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          "${sdkmanager}" --licenses < <(yes) > /dev/null
+          "${sdkmanager}" --install "ndk;28.2.13676358" "cmake;3.22.1" "platforms;android-35" > /dev/null
+
+      # The key of the repository when its secrets exist; else one made now, with a warning
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          keystore="${RUNNER_TEMP}/retrostation.jks"
+          if [[ -n "${KEYSTORE_BASE64}" ]]; then
+            for name in KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+              [[ -n "${!name}" ]] || { echo "ANDROID_KEYSTORE_BASE64 is set but its ANDROID_${name} is not" >&2; exit 1; }
+            done
+            base64 -d <<<"${KEYSTORE_BASE64}" > "${keystore}"
+          else
+            KEY_ALIAS=retrostation
+            KEYSTORE_PASSWORD="$(openssl rand -hex 16)"
+            KEY_PASSWORD="${KEYSTORE_PASSWORD}"
+            echo "::add-mask::${KEYSTORE_PASSWORD}"
+            keytool -genkeypair -keystore "${keystore}" -storetype PKCS12 -storepass "${KEYSTORE_PASSWORD}" \
+              -alias "${KEY_ALIAS}" -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=RetroStation (CI build)"
+            echo "::warning title=APK signature::The secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD do not exist: the APK is signed with a key made for this build, and Android will not install it over an APK of another build (see CI.md)."
+          fi
+          {
+            echo "RS_KEYSTORE=${keystore}"
+            echo "RS_KEYSTORE_PASSWORD=${KEYSTORE_PASSWORD}"
+            echo "RS_KEY_ALIAS=${KEY_ALIAS}"
+            echo "RS_KEY_PASSWORD=${KEY_PASSWORD}"
+          } >> "${GITHUB_ENV}"
+
+      - name: Build
+        run: |
+          gradle --console=plain -p android :app:assembleRelease \
+            -Prs.abis="${ABI}" -Prs.versionName="${VERSION}" -Prs.versionCode="${VERSION_CODE}"
+
+      # The APK is what was asked for: a release build, signed, with the libraries of its ABI alone
+      - name: Check the APK
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          [[ -f "${apk}" ]] || { echo "No release APK was made" >&2; ls -R android/app/build/outputs >&2 || true; exit 1; }
+
+          tools="$(find "${ANDROID_HOME}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          "${tools}/apksigner" verify --print-certs "${apk}"
+
+          badging="$("${tools}/aapt2" dump badging "${apk}")"
+          grep -m1 '^package:' <<<"${badging}"
+          if grep -q 'application-debuggable' <<<"${badging}"; then
+            echo "The APK is debuggable: it is not a release build" >&2
+            exit 1
+          fi
+
+          listing="$(unzip -Z1 "${apk}")"
+          grep -qx "lib/${ABI}/libmain.so" <<<"${listing}" || { echo "lib/${ABI}/libmain.so is not in the APK" >&2; exit 1; }
+          grep -qx "lib/${ABI}/libSDL2.so" <<<"${listing}" || { echo "lib/${ABI}/libSDL2.so is not in the APK" >&2; exit 1; }
+          others="$(grep '^lib/' <<<"${listing}" | grep -v "^lib/${ABI}/" || true)"
+          [[ -z "${others}" ]] || { echo "Libraries of another ABI are in the APK:" >&2; echo "${others}" >&2; exit 1; }
+
+          mkdir -p dist
+          cp "${apk}" "dist/${APK_NAME}"
+          ls -l dist
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: apk-${{ matrix.name }}
+          path: dist/*.apk
+          if-no-files-found: error
+
   # The continuous pre-release of a push, or the release asked for by hand.
   publish:
     if: github.event_name == 'push' || inputs.version != ''
-    needs: [resolve, build, test]
+    needs: [resolve, build, test, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -196,6 +318,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           pattern: pkg-*
+          path: dist
+          merge-multiple: true
+
+      - name: Download the APKs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: apk-*
           path: dist
           merge-multiple: true
 

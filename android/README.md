@@ -18,6 +18,9 @@ skeleton, which proves the pieces the port depends on (see "What the skeleton pr
 3. Run it on a device or the emulator (x86_64 image), or build an APK with Build > Build APK.
 4. To use it as the home screen: Settings > Apps > Default apps > Home app > RetroStation.
 
+The CI builds the release APKs (arm64 and armhf) of every release and of the continuous
+pre-release: see `CI.md`, "Android APKs", for the signing key and the command line options.
+
 `scripts/install-android-studio.sh` installs Android Studio on Debian from Google's tarball, for
 those who do not use JetBrains Toolbox.
 
