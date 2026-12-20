@@ -1121,6 +1121,17 @@ int main(int argc, char* argv[])
 						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
 					}
 					sForegroundTraceFrom = SDL_GetTicks(); // (what the window does in the next seconds is logged)
+					// The surface of the window is made again when the app comes back; the context has to be bound to it
+					{
+						SDL_Window* sdlWindow = Renderer::getSDLWindow();
+						SDL_GLContext context = SDL_GL_GetCurrentContext();
+						if (sdlWindow == nullptr || context == nullptr)
+							LOG(LogWarning) << "Back in front without a current GL context (window " << (sdlWindow != nullptr) << ")";
+						else if (SDL_GL_MakeCurrent(sdlWindow, context) != 0)
+							LOG(LogWarning) << "Could not bind the GL context to the window again: " << SDL_GetError();
+						else
+							LOG(LogInfo) << "GL context bound to the window again";
+					}
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;
@@ -1214,6 +1225,11 @@ int main(int argc, char* argv[])
 					<< ", SDL flags: shown " << ((flags & SDL_WINDOW_SHOWN) != 0) << " hidden " << ((flags & SDL_WINDOW_HIDDEN) != 0)
 					<< " minimized " << ((flags & SDL_WINDOW_MINIMIZED) != 0) << " input focus " << ((flags & SDL_WINDOW_INPUT_FOCUS) != 0)
 					<< " mouse focus " << ((flags & SDL_WINDOW_MOUSE_FOCUS) != 0);
+				int drawableW = 0, drawableH = 0;
+				if (sdlWindow != nullptr)
+					SDL_GL_GetDrawableSize(sdlWindow, &drawableW, &drawableH);
+				LOG(LogInfo) << "GL after coming back: context " << (SDL_GL_GetCurrentContext() != nullptr) << ", drawable " << drawableW << "x" << drawableH
+					<< ", SDL error '" << SDL_GetError() << "'";
 			}
 		}
 #endif
