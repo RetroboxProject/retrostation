@@ -56,6 +56,9 @@
 #include "Scripting.h"
 #include "watchers/WatchersManager.h"
 #include "HttpReq.h"
+#ifdef __ANDROID__
+#include <GLES3/gl3.h>
+#endif
 #include <thread>
 #include "ZaparooSupport.h"
 #include "utils/ThreadPool.h"
@@ -1096,6 +1099,9 @@ int main(int argc, char* argv[])
 					continue;
 
 				// Behind another app (this one is a launcher, so it stays alive for long): its memory is given back
+				if (event.type == SDL_RENDER_DEVICE_RESET || event.type == SDL_RENDER_TARGETS_RESET)
+					LOG(LogWarning) << "SDL says the GL objects may be gone (render " << (event.type == SDL_RENDER_DEVICE_RESET ? "device" : "targets") << " reset)";
+
 				if (event.type == SDL_APP_DIDENTERBACKGROUND)
 				{
 					AndroidEmulators::onBackground();
@@ -1273,6 +1279,27 @@ int main(int argc, char* argv[])
 					SDL_Delay(timeToWait);
 			}
 		}
+
+#ifdef __ANDROID__
+		// Diagnosis of a black screen: what ES has drawn (the middle pixel of the frame) just before it is shown
+		if (sForegroundTraceFrom != 0 && SDL_GetTicks() - sForegroundTraceFrom < 8000)
+		{
+			static Uint32 lastProbe = 0;
+			if (SDL_GetTicks() - lastProbe >= 500)
+			{
+				lastProbe = SDL_GetTicks();
+				GLint previous = 0;
+				glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous);
+				glBindFramebuffer(GL_FRAMEBUFFER, 0);
+				GLubyte pixel[4] = { 0, 0, 0, 0 };
+				glReadPixels(Renderer::getScreenWidth() / 2, Renderer::getScreenHeight() / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, pixel);
+				const GLenum error = glGetError();
+				glBindFramebuffer(GL_FRAMEBUFFER, (GLuint) previous);
+				LOG(LogInfo) << "Frame drawn: middle pixel " << (int) pixel[0] << "," << (int) pixel[1] << "," << (int) pixel[2] << "," << (int) pixel[3]
+					<< ", GL error " << error << ", drawing " << (WindowFocus::hasFocus() ? "the interface" : "black");
+			}
+		}
+#endif
 
 		Renderer::swapBuffers();		
 	}
