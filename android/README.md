@@ -219,8 +219,11 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     a saved layout loses the Now playing tile). The info of the open game (its view, `GameView`) offers **Resume**
     (`android-resume <package>`, the launcher intent of the package) and **Close game** (`android-kill <package>`,
     permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind this app when it is asked, so the system may do it),
-    and opening that game again from anywhere resumes it. Launching any other game closes the open one first (and
-    waits 0.6 s: an emulator that is still running keeps the game it has when it is started again).
+    and **Start again** (Select menu). Pressing a game shows its info first (the setting `GameInfoOnPress` is on by
+    default on Android). Launching the game that is open (from a list, without its info) asks first and starts it
+    again from the beginning, after closing the open one: what was not saved in the game is lost. Launching any other
+    game closes the open one first, with no question (and waits 0.6 s: an emulator that is still running keeps the
+    game it has when it is started again).
   - The open game is kept in `android_session.txt` (in the user folder of the frontend: system, path, package, launch
     time, seconds counted). The system may end the frontend while the emulator goes on (and the activity ends the
     process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the

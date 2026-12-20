@@ -237,7 +237,12 @@ void Settings::setDefaults()
 	mBoolMap["InvertButtons"] = false;
 
 	mBoolMap["GameOptionsAtNorth"] = false;
+#ifdef __ANDROID__
+	// (the game that is open is managed from its info: resume, close; and the game is not started by a slip of the thumb)
+	mBoolMap["GameInfoOnPress"] = true;
+#else
 	mBoolMap["GameInfoOnPress"] = false;
+#endif
 	mBoolMap["LoadEmptySystems"] = false;
 	mBoolMap["HideUniqueGroups"] = true;
 	mBoolMap["DrawGunCrosshair"] = true;

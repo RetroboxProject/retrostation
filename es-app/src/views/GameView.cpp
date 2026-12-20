@@ -591,6 +591,17 @@ void GameView::openMenu()
 			self->editMetadata();
 		});
 
+#ifdef __ANDROID__
+	// (the games of the emulators of Android are not followed by a screen of their own: start it again is here)
+	if (mInfo && isOpenGame())
+		s->addEntry(_("START AGAIN"), false, [this, s]
+		{
+			GameView* self = this;
+			s->close();
+			ViewController::get()->launch(self->mGame);
+		});
+#endif
+
 	if (!mInfo || isOpenGame())
 		s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
 		{
