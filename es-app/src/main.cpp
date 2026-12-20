@@ -56,9 +56,6 @@
 #include "Scripting.h"
 #include "watchers/WatchersManager.h"
 #include "HttpReq.h"
-#ifdef __ANDROID__
-#include <GLES3/gl3.h>
-#endif
 #include <thread>
 #include "ZaparooSupport.h"
 #include "utils/ThreadPool.h"
@@ -582,7 +579,6 @@ static long availableMemoryMb()
 	return -1;
 }
 
-static Uint32 sForegroundTraceFrom = 0; // (when ES last came to the front, for the trace of the window)
 static bool sResourcesReleased = false;
 
 static void releaseResourcesInBackground(Window* window)
@@ -1098,10 +1094,10 @@ int main(int argc, char* argv[])
 				if (event.type == SDL_KEYUP && event.key.keysym.sym == SDLK_AC_HOME)
 					continue;
 
-				// Behind another app (this one is a launcher, so it stays alive for long): its memory is given back
 				if (event.type == SDL_RENDER_DEVICE_RESET || event.type == SDL_RENDER_TARGETS_RESET)
 					LOG(LogWarning) << "SDL says the GL objects may be gone (render " << (event.type == SDL_RENDER_DEVICE_RESET ? "device" : "targets") << " reset)";
 
+				// Behind another app (this one is a launcher, so it stays alive for long): its memory is given back
 				if (event.type == SDL_APP_DIDENTERBACKGROUND)
 				{
 					AndroidEmulators::onBackground();
@@ -1126,7 +1122,6 @@ int main(int argc, char* argv[])
 						sResourcesReleased = false;
 						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
 					}
-					sForegroundTraceFrom = SDL_GetTicks(); // (what the window does in the next seconds is logged)
 					// The surface of the window is made again when the app comes back; the context has to be bound to it
 					{
 						SDL_Window* sdlWindow = Renderer::getSDLWindow();
@@ -1136,7 +1131,7 @@ int main(int argc, char* argv[])
 						else if (SDL_GL_MakeCurrent(sdlWindow, context) != 0)
 							LOG(LogWarning) << "Could not bind the GL context to the window again: " << SDL_GetError();
 						else
-							LOG(LogInfo) << "GL context bound to the window again";
+							LOG(LogDebug) << "GL context bound to the window again";
 					}
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
@@ -1216,30 +1211,6 @@ int main(int argc, char* argv[])
 		if(deltaTime < 0)
 			deltaTime = 1000;
 
-#ifdef __ANDROID__
-		// Diagnosis of a black screen after the emulator ends: the state of the window after coming back
-		if (sForegroundTraceFrom != 0 && SDL_GetTicks() - sForegroundTraceFrom < 8000)
-		{
-			static Uint32 lastTrace = 0;
-			if (SDL_GetTicks() - lastTrace >= 500)
-			{
-				lastTrace = SDL_GetTicks();
-				SDL_Window* sdlWindow = Renderer::getSDLWindow();
-				const Uint32 flags = sdlWindow != nullptr ? SDL_GetWindowFlags(sdlWindow) : 0;
-				LOG(LogInfo) << "Window after coming back: focus " << WindowFocus::hasFocus() << ", holding black " << window.isHoldingBlack()
-					<< ", fade from black " << window.fadeFromBlackLevel() << ", input locked " << window.isInputBlocked()
-					<< ", SDL flags: shown " << ((flags & SDL_WINDOW_SHOWN) != 0) << " hidden " << ((flags & SDL_WINDOW_HIDDEN) != 0)
-					<< " minimized " << ((flags & SDL_WINDOW_MINIMIZED) != 0) << " input focus " << ((flags & SDL_WINDOW_INPUT_FOCUS) != 0)
-					<< " mouse focus " << ((flags & SDL_WINDOW_MOUSE_FOCUS) != 0);
-				int drawableW = 0, drawableH = 0;
-				if (sdlWindow != nullptr)
-					SDL_GL_GetDrawableSize(sdlWindow, &drawableW, &drawableH);
-				LOG(LogInfo) << "GL after coming back: context " << (SDL_GL_GetCurrentContext() != nullptr) << ", drawable " << drawableW << "x" << drawableH
-					<< ", SDL error '" << SDL_GetError() << "'";
-			}
-		}
-#endif
-
 		GameSession::pollLauncher();
 		RomsFolder::update(); // (the answer of the picker of folders of Android)
 #ifdef __ANDROID__
@@ -1279,27 +1250,6 @@ int main(int argc, char* argv[])
 					SDL_Delay(timeToWait);
 			}
 		}
-
-#ifdef __ANDROID__
-		// Diagnosis of a black screen: what ES has drawn (the middle pixel of the frame) just before it is shown
-		if (sForegroundTraceFrom != 0 && SDL_GetTicks() - sForegroundTraceFrom < 8000)
-		{
-			static Uint32 lastProbe = 0;
-			if (SDL_GetTicks() - lastProbe >= 500)
-			{
-				lastProbe = SDL_GetTicks();
-				GLint previous = 0;
-				glGetIntegerv(GL_FRAMEBUFFER_BINDING, &previous);
-				glBindFramebuffer(GL_FRAMEBUFFER, 0);
-				GLubyte pixel[4] = { 0, 0, 0, 0 };
-				glReadPixels(Renderer::getScreenWidth() / 2, Renderer::getScreenHeight() / 2, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, pixel);
-				const GLenum error = glGetError();
-				glBindFramebuffer(GL_FRAMEBUFFER, (GLuint) previous);
-				LOG(LogInfo) << "Frame drawn: middle pixel " << (int) pixel[0] << "," << (int) pixel[1] << "," << (int) pixel[2] << "," << (int) pixel[3]
-					<< ", GL error " << error << ", drawing " << (WindowFocus::hasFocus() ? "the interface" : "black");
-			}
-		}
-#endif
 
 		Renderer::swapBuffers();		
 	}

@@ -73,7 +73,7 @@ namespace WindowFocus
 			return;
 
 		s.focused = focused;
-		LOG(LogInfo) << "Window focus: " << (focused ? "gained" : "lost");
+		LOG(LogDebug) << "Window focus: " << (focused ? "gained" : "lost");
 
 		// the music is paused (not stopped) while the window is away
 		if (AudioManager::isInitialized())
