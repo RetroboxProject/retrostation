@@ -81,6 +81,19 @@ object Bridge {
     @JvmStatic
     fun pickFolderReset() = FolderPicker.reset()
 
+    // ---- Home app (the details are in HomeApp) ----
+
+    /** This app is the home app of the system. */
+    @JvmStatic
+    fun homeIsDefault(): Boolean {
+        val current = context ?: return false
+        return HomeApp.isDefault(current)
+    }
+
+    /** Asks the user to make this app the home app. */
+    @JvmStatic
+    fun homeRequest(): Boolean = HomeApp.request(activity)
+
     /** The wallpaper of the system as a file in [directory] (see SystemWallpaper), or "". */
     @JvmStatic
     fun systemWallpaper(directory: String): String {

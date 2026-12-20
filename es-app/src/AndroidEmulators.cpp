@@ -3,10 +3,13 @@
 #include "AndroidEmulators.h"
 
 #include "FileData.h"
+#include "Gamelist.h"
 #include "LocaleES.h"
 #include "Log.h"
 #include "Paths.h"
 #include "SystemData.h"
+#include "CollectionSystemManager.h"
+#include "romm/RommPlaySessions.h"
 #include "platform/android/AndroidBridge.h"
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
@@ -14,6 +17,7 @@
 
 #include <pugixml.hpp>
 
+#include <ctime>
 #include <vector>
 
 namespace
@@ -145,6 +149,21 @@ namespace
 	{
 		return Utils::FileSystem::getEscapedPath(path);
 	}
+
+	// The game that was started and has not given the focus back yet
+	struct Session
+	{
+		bool active = false;
+		std::string systemName;
+		std::string path;
+		time_t leftAt = 0; // when this app went behind the emulator; 0 while it has not
+	};
+
+	Session sSession;
+
+	// Under this the session is a launch that did not work, not a game
+	const double MINIMUM_PLAYED_SECONDS = 10.0;
+
 }
 
 namespace AndroidEmulators
@@ -234,7 +253,14 @@ namespace AndroidEmulators
 
 		const int result = AndroidBridge::run(chain);
 		if (result == 0)
+		{
+			// Looked up again when it ends: the lists may be rebuilt meanwhile
+			sSession.systemName = source->getSystem()->getName();
+			sSession.path = source->getPath();
+			sSession.leftAt = 0;
+			sSession.active = true;
 			return true;
+		}
 
 		if (result == RESULT_NOT_FOUND)
 			error = emulator->label + " " + _("IS NOT INSTALLED");
@@ -242,6 +268,43 @@ namespace AndroidEmulators
 			error = _("THE EMULATOR COULD NOT BE STARTED") + ": " + emulator->label;
 
 		return false;
+	}
+
+	void onBackground()
+	{
+		if (sSession.active && sSession.leftAt == 0)
+			sSession.leftAt = time(nullptr);
+	}
+
+	void onForeground()
+	{
+		if (!sSession.active || sSession.leftAt == 0)
+			return;
+
+		const time_t start = sSession.leftAt;
+		const time_t end = time(nullptr);
+		sSession.active = false;
+		sSession.leftAt = 0;
+
+		const long seconds = static_cast<long>(difftime(end, start));
+		if (seconds < MINIMUM_PLAYED_SECONDS)
+			return;
+
+		SystemData* system = SystemData::getSystem(sSession.systemName);
+		FileData* game = (system != nullptr && system->getRootFolder() != nullptr) ? system->getRootFolder()->FindByPath(sSession.path) : nullptr;
+		if (game == nullptr || game->getType() != GAME)
+		{
+			LOG(LogWarning) << "AndroidEmulators: the game is not in the list anymore: " << sSession.path;
+			return;
+		}
+
+		LOG(LogInfo) << "AndroidEmulators: " << sSession.path << " played for " << seconds << " seconds";
+
+		const long total = game->getMetadata().getInt(MetaDataId::GameTime) + seconds;
+		game->setMetadata(MetaDataId::GameTime, std::to_string(total));
+		Romm::RommPlaySessions::record(game->getPath(), start, end);
+		CollectionSystemManager::get()->refreshCollectionSystems(game);
+		saveToGamelistRecovery(game);
 	}
 }
 

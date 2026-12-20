@@ -65,6 +65,7 @@
 #ifdef __ANDROID__
 #include <malloc.h>
 #include "AndroidApps.h"
+#include "AndroidEmulators.h"
 #endif
 
 #ifdef WIN32
@@ -1052,6 +1053,7 @@ int main(int argc, char* argv[])
 				// Behind another app (this one is a launcher, so it stays alive for long): its memory is given back
 				if (event.type == SDL_APP_DIDENTERBACKGROUND)
 				{
+					AndroidEmulators::onBackground();
 					releaseResourcesInBackground(&window);
 					continue;
 				}
@@ -1059,6 +1061,7 @@ int main(int argc, char* argv[])
 				{
 					ResourceManager::getInstance()->reloadAll();
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
+					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;
 				}
 #endif

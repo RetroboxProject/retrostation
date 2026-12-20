@@ -203,7 +203,13 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   Vita3K. They are left out of the generated list of emulators; a system that is left with none (`ports`,
   `ps4`, `psvita`, `windows`) says that there is no way to start it. When the default of a system is one of
   them (`nes`, `snes`, `n64`...), it is the first one that remains, or the one of a `<prefer>` of the catalog.
-- **Not tracked:** the emulator runs as another app, so only the count and the last time played are updated.
+- **Time played:** the emulator runs as another app, so there is no process to follow. The count and the last
+  time played are updated when the game is started; the time played is the time this app spent behind
+  another one afterwards (SDL's background and foreground events), when it is 10 seconds or more. If the
+  emulator goes on running after going back to the frontend, or Android ends this app meanwhile, that time is lost.
+- **Home button:** with this app as the home app, the home button of Android comes back to it from any
+  emulator (`StationActivity.onNewIntent`). Menu > GAME SETTINGS > HOME APP asks to make it so (the dialog of the
+  system, or the settings of the home app when there is none).
 - **Changing the catalog:** the generated `es_systems.cfg` is written again when the catalog version changes.
 
 The intents come from the data of ES-DE (MIT license, https://gitlab.com/es-de/emulationstation-de).

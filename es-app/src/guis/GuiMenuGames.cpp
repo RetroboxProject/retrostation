@@ -38,6 +38,9 @@
 #include "utils/FileSystemUtil.h"
 #include "resources/Font.h"
 #include "LocaleES.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 
 #include "SystemConf.h"
 #include "ApiSystem.h"
@@ -666,6 +669,18 @@ void GuiMenu::openGamesSettings()
 	{
 		s->addWithDescription(_("ROMS FOLDER"), RomsFolder::current().empty() ? _("NOT SET") : RomsFolder::current(), nullptr, [window] { RomsFolder::choose(window); }, "", true);
 	}
+
+#ifdef __ANDROID__
+	// The home button of Android goes to the home app: as this one, it comes back from any emulator
+	{
+		const bool isHome = AndroidBridge::isDefaultHome();
+		s->addWithDescription(_("HOME APP"), isHome ? _("THIS IS THE HOME APP") : _("NOT THE HOME APP"), nullptr, [window]
+		{
+			if (!AndroidBridge::requestDefaultHome())
+				window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE HOME APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+		}, "", true);
+	}
+#endif
 
 	if (RetroAchievements::hasWebApi() && SystemConf::getInstance()->getBool("global.retroachievements") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
 	{

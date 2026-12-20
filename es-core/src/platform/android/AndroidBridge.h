@@ -45,6 +45,14 @@ namespace AndroidBridge
 	// or "" when it cannot be read. It takes a moment: not for the thread that draws.
 	std::string systemWallpaper(const std::string& directory);
 
+	// ---- Home app ----
+
+	// This app is the home app of the system (the home button comes back to it)
+	bool isDefaultHome();
+
+	// Asks the user to make it so, with the dialog of the system or its settings. False if nothing opened.
+	bool requestDefaultHome();
+
 	// ---- Folder picker of the system ----
 
 	// Opens it: the answer is asked for later with pickFolderState (the activity of the picker takes the
