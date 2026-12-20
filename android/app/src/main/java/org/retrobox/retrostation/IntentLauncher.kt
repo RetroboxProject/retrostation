@@ -27,6 +27,11 @@ import android.util.Log
  */
 class IntentLauncher(private val context: Context) {
 
+    /** The package of the app that the last command that worked started ("" before any). */
+    @Volatile
+    var lastPackage: String = ""
+        private set
+
     /** Returns [OK] when the activity was started, another code otherwise. Never waits. */
     fun run(command: String): Int {
         val words = ShellWords.split(command)
@@ -101,6 +106,7 @@ class IntentLauncher(private val context: Context) {
 
         return try {
             context.startActivity(intent)
+            lastPackage = intent.component?.packageName ?: intent.`package` ?: ""
             OK
         } catch (e: ActivityNotFoundException) {
             Log.e(TAG, "Nothing handles $intent", e)

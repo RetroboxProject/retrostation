@@ -671,6 +671,16 @@ void GuiMenu::openGamesSettings()
 	}
 
 #ifdef __ANDROID__
+	// How long the emulators were in front, and whether they are still there, is only known with the usage access
+	{
+		const bool granted = AndroidBridge::hasUsageAccess();
+		s->addWithDescription(_("USAGE ACCESS"), granted ? _("GAME TIME AND RUNNING GAMES ARE KNOWN") : _("NOT GIVEN: ONLY THE TIME AWAY IS COUNTED"), nullptr, [window]
+		{
+			if (!AndroidBridge::requestUsageAccess())
+				window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE USAGE ACCESS COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+		}, "", true);
+	}
+
 	// The home button of Android goes to the home app: as this one, it comes back from any emulator
 	{
 		const bool isHome = AndroidBridge::isDefaultHome();

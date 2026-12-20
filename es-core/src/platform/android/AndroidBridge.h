@@ -45,6 +45,22 @@ namespace AndroidBridge
 	// or "" when it cannot be read. It takes a moment: not for the thread that draws.
 	std::string systemWallpaper(const std::string& directory);
 
+	// ---- Usage access (when the emulators were in front) ----
+
+	// The user gave the app the usage access of the system
+	bool hasUsageAccess();
+
+	// Opens the settings where it is given. False if they could not be opened.
+	bool requestUsageAccess();
+
+	// What happened to the activities of a package since a time (milliseconds, wall clock): pairs of (type of
+	// the event, its time), oldest first. The types are the numbers of UsageEvents.Event (1 resumed,
+	// 2 paused, 23 stopped, 24 destroyed). Empty without the access.
+	std::vector<long long> usageEvents(const std::string& packageName, long long sinceMillis);
+
+	// The package of the app that the last command that worked started ("" if none)
+	std::string lastLaunchedPackage();
+
 	// ---- Home app ----
 
 	// This app is the home app of the system (the home button comes back to it)

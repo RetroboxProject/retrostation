@@ -94,6 +94,30 @@ object Bridge {
     @JvmStatic
     fun homeRequest(): Boolean = HomeApp.request(activity)
 
+    // ---- Usage access (the details are in UsageAccess) ----
+
+    /** The user gave this app the usage access of the system. */
+    @JvmStatic
+    fun usageHasAccess(): Boolean {
+        val current = context ?: return false
+        return UsageAccess.hasAccess(current)
+    }
+
+    /** Opens the settings where it is given. */
+    @JvmStatic
+    fun usageRequest(): Boolean = UsageAccess.request(activity)
+
+    /** What happened to the activities of a package since a time: (type, time) pairs, see UsageAccess.events. */
+    @JvmStatic
+    fun usageEvents(packageName: String, sinceMillis: Long): LongArray {
+        val current = context ?: return LongArray(0)
+        return UsageAccess.events(current, packageName, sinceMillis)
+    }
+
+    /** The package of the app that the last command that worked started, or "". */
+    @JvmStatic
+    fun lastLaunchedPackage(): String = launcher?.lastPackage ?: ""
+
     /** The wallpaper of the system as a file in [directory] (see SystemWallpaper), or "". */
     @JvmStatic
     fun systemWallpaper(directory: String): String {

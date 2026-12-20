@@ -203,10 +203,17 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   Vita3K. They are left out of the generated list of emulators; a system that is left with none (`ports`,
   `ps4`, `psvita`, `windows`) says that there is no way to start it. When the default of a system is one of
   them (`nes`, `snes`, `n64`...), it is the first one that remains, or the one of a `<prefer>` of the catalog.
-- **Time played:** the emulator runs as another app, so there is no process to follow. The count and the last
-  time played are updated when the game is started; the time played is the time this app spent behind
-  another one afterwards (SDL's background and foreground events), when it is 10 seconds or more. If the
-  emulator goes on running after going back to the frontend, or Android ends this app meanwhile, that time is lost.
+- **Time played, and running games:** the emulator runs as another app, so there is no process to follow.
+  - With the **usage access** (menu > GAME SETTINGS > USAGE ACCESS opens the settings of the system where the user
+    gives it; `UsageAccess.kt`), the system tells when the activities of the emulator (its package, taken from the
+    intent that started it) were in front. That time, and only that, is added to the time played of the game each
+    time the frontend comes back and while it is in front (every 5 seconds). The game stays *running* (it cannot
+    be deleted) until the system says that the emulator closed, or another game is started. The type of the
+    event for the end of an activity is not in the public list of constants (24): the log (`AndroidEmulators: ...
+    was in front ... (events: ...)`) shows which ones the system gives.
+  - Without it, the time this app spent behind another one counts (SDL's background and foreground events),
+    and the game is over when the frontend is back.
+  - A session of less than 10 seconds is not counted: it is a launch that did not work.
 - **Home button:** with this app as the home app, the home button of Android comes back to it from any
   emulator (`StationActivity.onNewIntent`). Menu > GAME SETTINGS > HOME APP asks to make it so (the dialog of the
   system, or the settings of the home app when there is none).

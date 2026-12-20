@@ -662,10 +662,16 @@ int main(int argc, char* argv[])
 #endif
 
 	// signal(SIGABRT, signalHandler);
+#ifndef __ANDROID__
 	signal(SIGFPE, signalHandler);
 	signal(SIGILL, signalHandler);
+#endif
 	signal(SIGINT, signalHandler);
+#ifndef __ANDROID__
+	// (on Android the handler would hide the crash from the system: without it the backtrace is in
+	// "adb logcat -s DEBUG")
 	signal(SIGSEGV, signalHandler);
+#endif
 	// signal(SIGTERM, signalHandler);
 
 	srand((unsigned int)time(NULL));
@@ -1140,6 +1146,9 @@ int main(int argc, char* argv[])
 
 		GameSession::pollLauncher();
 		RomsFolder::update(); // (the answer of the picker of folders of Android)
+#ifdef __ANDROID__
+		AndroidEmulators::update(); // (the emulator of the open game may have closed)
+#endif
 
 		TRYCATCH("Window.update" ,window.update(deltaTime))	
 		if (WindowFocus::hasFocus() && !GameSession::focusGraceActive())

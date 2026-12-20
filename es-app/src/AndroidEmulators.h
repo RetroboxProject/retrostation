@@ -34,18 +34,27 @@ namespace AndroidEmulators
 	std::string version();
 
 	// Starts the game. On false, error says why in words for the person.
-	// The play time is the time this app is behind another one afterwards (see onBackground).
+	// The game is open from then on (isRunning) until the emulator is closed, or another game is started.
 	bool launch(FileData* game, std::string& error);
 
 	// This app went behind another (the emulator, if a game was started and none went before)
 	void onBackground();
 
-	// This app is in front again. If a game was started and this app was behind it, the time spent is added
-	// to the time played of the game (and sent to RomM if the game is one of it). A session shorter than
-	// 10 seconds is not counted: it is a launch that did not work. The emulator may go on running behind,
-	// so it is the time away from the frontend, which is as much as can be known without asking for
-	// the permission to read the usage of the apps.
+	// This app is in front again. What happens to the time played depends on the usage access (see
+	// UsageAccess.kt):
+	//  - With it, the emulator's own time in front is read from the system and added to the time played of the
+	//    game (and sent to RomM), now and each time this is called; the game stays open until the system says
+	//    that the emulator closed. A session under 10 seconds in front is a launch that did not work.
+	//  - Without it, the game is over here and the time away from this app is what counts (also from 10 seconds).
 	void onForeground();
+
+	// Asks the system now and then while a game is open (with the usage access), so the end of the emulator
+	// is noticed while the frontend is in front. Called by the main loop.
+	void update();
+
+	// The game was started and its emulator has not closed (only known with the usage access). A game that is
+	// open cannot be deleted.
+	bool isRunning(FileData* game);
 }
 
 #endif // __ANDROID__

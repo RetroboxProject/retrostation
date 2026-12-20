@@ -13,6 +13,9 @@
 #include "guis/GuiLaunchScreen.h"
 #include "guis/GuiMsgBox.h"
 #include "LocaleES.h"
+#ifdef __ANDROID__
+#include "AndroidEmulators.h"
+#endif
 #include "utils/FileSystemUtil.h"
 
 #include <SDL.h>
@@ -443,6 +446,12 @@ bool GameSession::isActive()
 
 bool GameSession::isRunningGame(FileData* game)
 {
+#ifdef __ANDROID__
+	// (a game of an emulator of Android that has not closed)
+	if (AndroidEmulators::isRunning(game))
+		return true;
+#endif
+
 	if (!sCurrent || game == nullptr)
 		return false;
 

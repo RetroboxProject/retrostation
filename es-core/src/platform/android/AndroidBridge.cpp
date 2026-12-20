@@ -27,6 +27,10 @@ namespace
 	jmethodID sAppIconMethod = nullptr;
 	jmethodID sAppsVersionMethod = nullptr;
 	jmethodID sSystemWallpaperMethod = nullptr;
+	jmethodID sUsageHasAccessMethod = nullptr;
+	jmethodID sUsageRequestMethod = nullptr;
+	jmethodID sUsageEventsMethod = nullptr;
+	jmethodID sLastPackageMethod = nullptr;
 	jmethodID sHomeIsDefaultMethod = nullptr;
 	jmethodID sHomeRequestMethod = nullptr;
 	jmethodID sPickFolderStartMethod = nullptr;
@@ -192,6 +196,10 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sAppIconMethod = findStatic(env, "appIcon", "(Ljava/lang/String;I)[B");
 	sAppsVersionMethod = findStatic(env, "appsVersion", "()I");
 	sSystemWallpaperMethod = findStatic(env, "systemWallpaper", "(Ljava/lang/String;)Ljava/lang/String;");
+	sUsageHasAccessMethod = findStatic(env, "usageHasAccess", "()Z");
+	sUsageRequestMethod = findStatic(env, "usageRequest", "()Z");
+	sUsageEventsMethod = findStatic(env, "usageEvents", "(Ljava/lang/String;J)[J");
+	sLastPackageMethod = findStatic(env, "lastLaunchedPackage", "()Ljava/lang/String;");
 	sHomeIsDefaultMethod = findStatic(env, "homeIsDefault", "()Z");
 	sHomeRequestMethod = findStatic(env, "homeRequest", "()Z");
 	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
@@ -210,7 +218,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sHomeIsDefaultMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -340,6 +348,70 @@ namespace AndroidBridge
 		const std::string path = toString(env, result);
 		env->DeleteLocalRef(result);
 		return path;
+	}
+
+	bool hasUsageAccess()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		const jboolean answer = env->CallStaticBooleanMethod(sBridgeClass, sUsageHasAccessMethod);
+		return !failed(env) && answer;
+	}
+
+	bool requestUsageAccess()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return false;
+
+		const jboolean opened = env->CallStaticBooleanMethod(sBridgeClass, sUsageRequestMethod);
+		return !failed(env) && opened;
+	}
+
+	std::vector<long long> usageEvents(const std::string& packageName, long long sinceMillis)
+	{
+		std::vector<long long> events;
+
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return events;
+
+		jstring jpackage = env->NewStringUTF(packageName.c_str());
+		jlongArray values = static_cast<jlongArray>(env->CallStaticObjectMethod(sBridgeClass, sUsageEventsMethod, jpackage, static_cast<jlong>(sinceMillis)));
+		env->DeleteLocalRef(jpackage);
+
+		if (failed(env) || values == nullptr)
+			return events;
+
+		const jsize count = env->GetArrayLength(values);
+		std::vector<jlong> raw(static_cast<size_t>(count));
+		if (count > 0)
+			env->GetLongArrayRegion(values, 0, count, raw.data());
+		env->DeleteLocalRef(values);
+
+		events.assign(raw.begin(), raw.end());
+		return events;
+	}
+
+	std::string lastLaunchedPackage()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return "";
+
+		jstring result = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sLastPackageMethod));
+		if (failed(env) || result == nullptr)
+			return "";
+
+		const std::string name = toString(env, result);
+		env->DeleteLocalRef(result);
+		return name;
 	}
 
 	bool isDefaultHome()

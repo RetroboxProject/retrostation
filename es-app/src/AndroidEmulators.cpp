@@ -17,7 +17,9 @@
 
 #include <pugixml.hpp>
 
+#include <chrono>
 #include <ctime>
+#include <map>
 #include <vector>
 
 namespace
@@ -150,19 +152,147 @@ namespace
 		return Utils::FileSystem::getEscapedPath(path);
 	}
 
-	// The game that was started and has not given the focus back yet
+	// The game that was started and whose end has not been seen
 	struct Session
 	{
 		bool active = false;
 		std::string systemName;
 		std::string path;
+
+		// With the usage access: when the emulator was in front and whether it is still there is read
+		// from the system, by the package of the emulator
+		bool usage = false;
+		std::string package;
+		long long launchedMillis = 0;
+		long countedSeconds = 0; // what has been added to the time played of the game
+		time_t checkedAt = 0;
+
+		// Without it: the time this app was behind another one
 		time_t leftAt = 0; // when this app went behind the emulator; 0 while it has not
 	};
 
 	Session sSession;
 
 	// Under this the session is a launch that did not work, not a game
-	const double MINIMUM_PLAYED_SECONDS = 10.0;
+	const long MINIMUM_PLAYED_SECONDS = 10;
+
+	// How often the system is asked while the frontend is in front and a game is open
+	const double CHECK_EVERY_SECONDS = 5.0;
+
+	// The types of the events of the system (UsageEvents.Event)
+	const long long EVENT_RESUMED = 1;
+	const long long EVENT_PAUSED = 2;
+	const long long EVENT_STOPPED = 23;
+	const long long EVENT_DESTROYED = 24; // not in the public list of constants
+
+	long long nowMillis()
+	{
+		return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+	}
+
+	struct Foreground
+	{
+		long long millis = 0; // time in front
+		bool inFront = false;
+		bool destroyed = false; // the last thing that happened to its activities was the end of one
+		std::string types; // what was seen, for the log
+	};
+
+	// The events are (type, time) pairs, oldest first
+	Foreground readForeground(const std::vector<long long>& events, long long now)
+	{
+		Foreground result;
+		long long resumedAt = -1;
+		std::map<long long, int> seen;
+
+		for (size_t i = 0; i + 1 < events.size(); i += 2)
+		{
+			const long long type = events[i];
+			const long long time = events[i + 1];
+			seen[type]++;
+
+			if (type == EVENT_RESUMED)
+			{
+				if (resumedAt < 0)
+					resumedAt = time;
+				result.destroyed = false;
+			}
+			else if (type == EVENT_PAUSED || type == EVENT_STOPPED || type == EVENT_DESTROYED)
+			{
+				if (resumedAt >= 0)
+				{
+					result.millis += time - resumedAt;
+					resumedAt = -1;
+				}
+				result.destroyed = (type == EVENT_DESTROYED);
+			}
+		}
+
+		if (resumedAt >= 0)
+		{
+			result.millis += now - resumedAt;
+			result.inFront = true;
+		}
+
+		for (const auto& one : seen)
+			result.types += (result.types.empty() ? "" : ", ") + std::to_string(one.first) + "x" + std::to_string(one.second);
+
+		return result;
+	}
+
+	FileData* findGame(const Session& session)
+	{
+		SystemData* system = SystemData::getSystem(session.systemName);
+		FileData* game = (system != nullptr && system->getRootFolder() != nullptr) ? system->getRootFolder()->FindByPath(session.path) : nullptr;
+		return (game != nullptr && game->getType() == GAME) ? game : nullptr;
+	}
+
+	// Adds time played to the game (and tells RomM). The lists may have been rebuilt since the launch, so the
+	// game is looked for again.
+	void addPlayTime(const Session& session, long seconds, time_t start, time_t end)
+	{
+		FileData* game = findGame(session);
+		if (game == nullptr)
+		{
+			LOG(LogWarning) << "AndroidEmulators: the game is not in the list anymore: " << session.path;
+			return;
+		}
+
+		LOG(LogInfo) << "AndroidEmulators: " << session.path << " played for " << seconds << " seconds";
+
+		const long total = game->getMetadata().getInt(MetaDataId::GameTime) + seconds;
+		game->setMetadata(MetaDataId::GameTime, std::to_string(total));
+		Romm::RommPlaySessions::record(game->getPath(), start, end);
+		CollectionSystemManager::get()->refreshCollectionSystems(game);
+		saveToGamelistRecovery(game);
+	}
+
+	// With the usage access: adds what the emulator was in front since the last time, and ends the session if
+	// the emulator is gone.
+	void refresh()
+	{
+		sSession.checkedAt = time(nullptr);
+
+		const long long now = nowMillis();
+		const Foreground front = readForeground(AndroidBridge::usageEvents(sSession.package, sSession.launchedMillis), now);
+		LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " was in front " << (front.millis / 1000) << " seconds (events: "
+			<< (front.types.empty() ? "none" : front.types) << (front.inFront ? "; in front now" : "") << (front.destroyed ? "; gone" : "") << ")";
+
+		// Under the minimum nothing is added: it may be a launch that did not work
+		const long seconds = static_cast<long>(front.millis / 1000);
+		if (seconds >= MINIMUM_PLAYED_SECONDS && seconds > sSession.countedSeconds)
+		{
+			const long extra = seconds - sSession.countedSeconds;
+			addPlayTime(sSession, extra, static_cast<time_t>(now / 1000 - extra), static_cast<time_t>(now / 1000));
+			sSession.countedSeconds = seconds;
+		}
+
+		if (front.destroyed && !front.inFront)
+		{
+			LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " is closed, the game is over: " << sSession.path;
+			sSession.active = false;
+		}
+	}
 
 }
 
@@ -254,11 +384,20 @@ namespace AndroidEmulators
 		const int result = AndroidBridge::run(chain);
 		if (result == 0)
 		{
+			// Another game was open: what it was played is added before this one starts
+			if (sSession.active && sSession.usage)
+				refresh();
+
 			// Looked up again when it ends: the lists may be rebuilt meanwhile
+			sSession = Session();
 			sSession.systemName = source->getSystem()->getName();
 			sSession.path = source->getPath();
-			sSession.leftAt = 0;
+			sSession.package = AndroidBridge::lastLaunchedPackage();
+			sSession.usage = !sSession.package.empty() && AndroidBridge::hasUsageAccess();
+			sSession.launchedMillis = nowMillis();
+			sSession.checkedAt = time(nullptr);
 			sSession.active = true;
+			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
 			return true;
 		}
 
@@ -284,39 +423,49 @@ namespace AndroidEmulators
 		if (!sSession.active)
 			return;
 
+		// The emulator may be in front or gone: the system says
+		if (sSession.usage)
+		{
+			refresh();
+			return;
+		}
+
 		if (sSession.leftAt == 0)
 		{
 			LOG(LogInfo) << "AndroidEmulators: in front again, but it never went behind (the game was started, nothing to count)";
 			return;
 		}
 
+		// Without the usage access the session ends here, and what counts is the time away
 		const time_t start = sSession.leftAt;
 		const time_t end = time(nullptr);
-		sSession.active = false;
-		sSession.leftAt = 0;
-
 		const long seconds = static_cast<long>(difftime(end, start));
+		const Session session = sSession;
+		sSession = Session();
+
 		if (seconds < MINIMUM_PLAYED_SECONDS)
 		{
 			LOG(LogInfo) << "AndroidEmulators: back after " << seconds << " seconds, under the minimum: not counted";
 			return;
 		}
 
-		SystemData* system = SystemData::getSystem(sSession.systemName);
-		FileData* game = (system != nullptr && system->getRootFolder() != nullptr) ? system->getRootFolder()->FindByPath(sSession.path) : nullptr;
-		if (game == nullptr || game->getType() != GAME)
-		{
-			LOG(LogWarning) << "AndroidEmulators: the game is not in the list anymore: " << sSession.path;
-			return;
-		}
+		addPlayTime(session, seconds, start, end);
+	}
 
-		LOG(LogInfo) << "AndroidEmulators: " << sSession.path << " played for " << seconds << " seconds";
+	void update()
+	{
+		if (sSession.active && sSession.usage && difftime(time(nullptr), sSession.checkedAt) >= CHECK_EVERY_SECONDS)
+			refresh();
+	}
 
-		const long total = game->getMetadata().getInt(MetaDataId::GameTime) + seconds;
-		game->setMetadata(MetaDataId::GameTime, std::to_string(total));
-		Romm::RommPlaySessions::record(game->getPath(), start, end);
-		CollectionSystemManager::get()->refreshCollectionSystems(game);
-		saveToGamelistRecovery(game);
+	bool isRunning(FileData* game)
+	{
+		if (!sSession.active || game == nullptr)
+			return false;
+
+		FileData* source = game->getSourceFileData();
+		return source != nullptr && source->getSystem() != nullptr &&
+			source->getSystem()->getName() == sSession.systemName && source->getPath() == sSession.path;
 	}
 }
 
