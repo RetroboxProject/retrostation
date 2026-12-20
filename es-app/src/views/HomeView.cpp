@@ -42,6 +42,7 @@
 #endif
 #include <algorithm>
 #include <chrono>
+#include <functional>
 #include <cmath>
 
 static const float PI = 3.14159265f;
@@ -105,6 +106,13 @@ HomeView::HomeView(Window* window)
 // ---------------------------------------------------------------------------------------------
 // geometry
 
+namespace
+{
+	// A finger on a tile for this long lifts it; on an empty place for this long, it begins the editing of the tiles
+	const int LIFT_MS = 280;
+	const int EMPTY_HOLD_MS = 450;
+}
+
 float HomeView::chipHeight() const
 {
 	return mainTopInset() * 0.8f / 1.1f;
@@ -152,7 +160,8 @@ float HomeView::cellSize() const
 // The size of what scrolls: the width of the dashboard
 float HomeView::contentExtent() const
 {
-	return std::max(HomeLayout::columnCount(mCells), mTileSelected < 0 ? mCursorCol + 1 : 0) * cellSize();
+	// (while the tiles are edited there is room to drop one past the last: two more columns)
+	return std::max(HomeLayout::columnCount(mCells) + (mTileMode == TileMode::Edit ? 2 : 0), mTileSelected < 0 ? mCursorCol + 1 : 0) * cellSize();
 }
 
 void HomeView::clampScroll()
@@ -293,7 +302,7 @@ void HomeView::relayout()
 	mEditHint->setHorizontalAlignment(ALIGN_RIGHT);
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
-	mEditHint->setSize((float)viewport().w, chipHeight());
+	mEditHint->setSize((float)viewport().w - chipHeight() * 1.3f, chipHeight()); // (the button + is at the end)
 
 	// the name of the dashboard, where the chips of the drawer are
 	applyTitle();
@@ -930,6 +939,9 @@ void HomeView::onShow()
 	// (a direction that was held when Home went away has no release to end it)
 	// (what has the cursor, the dock or a tile, stays as it was left)
 	mHeld.release();
+
+	// (the editing of the tiles is not kept for when Home comes back)
+	endEdit();
 	applyStale();
 
 	const size_t stamp = AppsView::sourceStamp();
@@ -1126,7 +1138,10 @@ void HomeView::applyTiles()
 	relayoutTiles(true);
 	refreshClock();
 	clampScroll();
-	ensureVisible();
+
+	// (a tile that is being dragged goes where the finger takes it: the scroll is not for the tile to decide)
+	if (mDragTile < 0)
+		ensureVisible();
 }
 
 // The game a tile shows (a shortcut's, or what is running), if any
@@ -1190,7 +1205,8 @@ void HomeView::updateEditHint()
 	{
 	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
 	case TileMode::Resize:  mEditHint->setText(mResizeFromLeft && mResizeFromTop ? _("RESIZING THE TILE: TOP LEFT CORNER") : !mResizeFromLeft && !mResizeFromTop ? _("RESIZING THE TILE: BOTTOM RIGHT CORNER") : _("RESIZING THE TILE")); break;
-	default:                break;
+	case TileMode::Edit:    mEditHint->setText(_("EDITING THE TILES")); break;
+	default:                mEditHint->setText(""); break;
 	}
 }
 
@@ -1224,6 +1240,15 @@ void HomeView::stepDirection(int dx, int dy)
 bool HomeView::tileModeInput(InputConfig* config, Input input)
 {
 	using HomeLayout::Direction;
+
+	// editing with the finger: the buttons only end it (the directions go from tile to tile, in stepDirection)
+	if (mTileMode == TileMode::Edit)
+	{
+		if (config->isMappedTo(BUTTON_OK, input) || config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("select", input))
+			endEdit();
+
+		return true;
+	}
 
 	if (config->isMappedTo(BUTTON_OK, input)) { endTileMode(true); return true; }
 	if (config->isMappedTo(BUTTON_BACK, input)) { endTileMode(false); return true; }
@@ -1821,6 +1846,12 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 
+	if (mTileMode == TileMode::Edit)
+	{
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("DONE")));
+		return prompts;
+	}
+
 	if (mTileMode != TileMode::None)
 	{
 		prompts.clear();
@@ -1907,20 +1938,60 @@ void HomeView::update(int deltaTime)
 		return;
 	}
 
-	// the same with a finger that stays on a tile
-	if (!mBarDrag && mTileMode == TileMode::None && mPointer.longPress(deltaTime))
+	// a finger that stays on something: on a tile it lifts it (and a move then drags it) and, if it stays, opens its menu; on
+	// an empty place, it begins the editing of the tiles
+	if (mPointer.pressed && !mPointer.dragging && !mBarDrag && mDragTile < 0 && mHandle < 0 && mDockPressed < 0)
 	{
+		mPressMs += deltaTime;
 		const int tile = tileAt(mPointer.pressX, mPointer.pressY);
-		if (tile >= 0 || freeCellAt(mPointer.pressX, mPointer.pressY))
+
+		if (tile >= 0)
 		{
-			mDockFocus = false;
-			if (tile >= 0)
+			if (mLiftTile < 0 && mPressMs >= LIFT_MS)
+			{
+				mLiftTile = tile;
+				Sound::navigation(Sound::Nav::Scroll);
+			}
+
+			if (mPressMs >= PointerScroll::LONG_PRESS_MS)
+			{
+				mDockFocus = false;
 				mTileSelected = tile;
+				mLiftTile = -1;
+				mPointer.cancel();
+				mWindow->releaseMouseCapture();
+				if (mTileMode == TileMode::Edit)
+					endEdit();
+				if (mTileMode == TileMode::None)
+					openTileMenu();
+				return;
+			}
+		}
+		else if (mPressMs >= EMPTY_HOLD_MS && mTileMode == TileMode::None && (inPanelAt(mPointer.pressX, mPointer.pressY) || sideAreaAt(mPointer.pressX, mPointer.pressY)))
+		{
 			mPointer.cancel();
 			mWindow->releaseMouseCapture();
-			openTileMenu();
+			beginEdit(-1);
 			return;
 		}
+	}
+
+	// a tile that is dragged near the edge takes the dashboard with it
+	if (mDragTile >= 0)
+	{
+		const float cell = cellSize();
+		const Renderer::Rect view = viewport();
+		const float zone = cell * 0.5f, step = cell * 6.0f * deltaTime / 1000.0f;
+		const float before = mScroll;
+
+		if (mDragX < view.x + zone)
+			mScroll -= step;
+		else if (mDragX > view.x + view.w - zone)
+			mScroll += step;
+
+		clampScroll();
+		if (mScroll != before)
+			updateTileDrag();
 	}
 
 	mWallpaper->update(deltaTime);
@@ -2183,8 +2254,13 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 	float cell = cellSize();
 	const float scroll = mShownScroll;
 
-	// the tiles are shown over the whole width of the screen: they begin at the margin and glide under the edges
-	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), view.y + (int)trans.translation().y(), (int)mSize.x(), view.h));
+	// the tiles are shown over the whole width of the screen: they begin at the margin and glide under the edges. The
+	// outline of the cursor is drawn outside of the tile, so the top and the bottom have room for it
+	const int room = (int)std::ceil(std::max(10.0f, cell * 0.08f));
+	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), view.y + (int)trans.translation().y() - room, (int)mSize.x(), view.h + 2 * room));
+
+	// the tile that is lifted or dragged is drawn last, over the others
+	const int floating = mDragTile >= 0 ? mDragTile : mLiftTile;
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mCells.size() && i < (int)mTileViews.size(); i++)
 	{
@@ -2200,8 +2276,42 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		if (x + w * std::max(1.0f, scaleX) < 0.0f || x > mSize.x())
 			continue;
 
+		if (i == floating)
+		{
+			// the place it would take if it were dropped
+			if (mDragTile >= 0)
+			{
+				Transform4x4f slotTrans = trans;
+				slotTrans.translate(Vector3f(x, y, 0));
+				Renderer::setMatrix(slotTrans);
+				const float inset = cell * 0.03f;
+				drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, faint(lightScheme() ? 0x18 : 0x20), uiRadius());
+			}
+			continue;
+		}
+
 		renderTile(trans, i, x, y, w, h, scaleX, scaleY);
 	}
+
+	if (floating >= 0 && floating < (int)mTiles.size() && floating < (int)mCells.size() && floating < (int)mTileViews.size())
+	{
+		const HomeLayout::Cell& place = mCells[floating];
+		const TileAnim shown = floating < (int)mTileAnim.size() ? mTileAnim[floating] : TileAnim{ (float)place.col, (float)place.row, (float)place.w, (float)place.h };
+		const float w = place.w * cell, h = place.h * cell;
+		const float lift = 1.05f;
+		float x = mDragTile >= 0 ? mDragX - mDragOffX : view.x + shown.col * cell - scroll;
+		float y = mDragTile >= 0 ? mDragY - mDragOffY : view.y + shown.row * cell;
+
+		// (it grows around its center)
+		x -= w * (lift - 1.0f) / 2.0f;
+		y -= h * (lift - 1.0f) / 2.0f;
+
+		Renderer::setMatrix(trans);
+		drawShadow(x, y, w * lift, h * lift, uiRadius(), cell * 0.25f, 0.35f);
+		renderTile(trans, floating, x, y, w, h, lift, lift);
+	}
+
+	renderEditing(trans);
 
 	// the cursor on an empty cell: the same outline as on a tile, over a faint cell
 	if (mTileSelected < 0 && !mDockFocus && mTileMode == TileMode::None)
@@ -2225,6 +2335,338 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		mEmpty->setText(_("NO TILES: PRESS SELECT TO ADD SOME"));
 		mEmpty->render(trans);
 	}
+}
+
+// ---------------------------------------------------------------------------------------------
+// editing with a finger or the mouse
+
+// Where the button + is: at the end of the row of the title
+Renderer::Rect HomeView::plusRect() const
+{
+	const int size = (int)chipHeight();
+	const Renderer::Rect view = viewport();
+	return Renderer::Rect(view.x + view.w - size, (int)mainTopInset(), size, size);
+}
+
+// The area of the dashboard (empty cells too)
+bool HomeView::inPanelAt(int x, int y) const
+{
+	const Renderer::Rect view = viewport();
+	return x >= view.x && x < view.x + view.w && y >= view.y && y < view.y + view.h;
+}
+
+// What is under the tiles, at the sides of the dock: touching it ends the editing, and holding it begins it
+bool HomeView::sideAreaAt(int x, int y) const
+{
+	const Renderer::Rect view = viewport();
+	const Renderer::Rect dock = dockRect();
+
+	if (y < view.y + view.h || scrollbarAt(x, y))
+		return false;
+
+	return x < dock.x || x >= dock.x + dock.w;
+}
+
+void HomeView::beginEdit(int selected)
+{
+	if (mTileMode != TileMode::None)
+		return;
+
+	HomeLayout::fix(mTiles);
+	mTileMode = TileMode::Edit;
+	mDockFocus = false;
+	mTileSelected = selected;
+	mLiftTile = mDragTile = mHandle = -1;
+	updateEditHint();
+	ViewController::get()->updateHelpPrompts();
+	Sound::navigation(Sound::Nav::Scroll);
+}
+
+void HomeView::endEdit()
+{
+	if (mTileMode != TileMode::Edit)
+		return;
+
+	mTileMode = TileMode::None;
+	mLiftTile = mDragTile = mHandle = -1;
+	saveTiles();
+	updateEditHint();
+	clampScroll();
+	ViewController::get()->updateHelpPrompts();
+}
+
+// A tap while the tiles are edited
+void HomeView::editTap(int x, int y)
+{
+	const Renderer::Rect plus = plusRect();
+	if (x >= plus.x && x < plus.x + plus.w && y >= plus.y && y < plus.y + plus.h)
+	{
+		openWidgetPicker();
+		return;
+	}
+
+	const int tile = tileAt(x, y);
+	if (tile >= 0)
+	{
+		// the handles go to this one, and the others step back
+		mTileSelected = tile;
+		mCursorCol = mCells[tile].col;
+		mCursorRow = mCells[tile].row;
+		Sound::navigation(Sound::Nav::Scroll);
+		return;
+	}
+
+	if (inPanelAt(x, y))
+	{
+		// an empty place: nothing is selected
+		mTileSelected = -1;
+		return;
+	}
+
+	const int dock = dockAt(x, y);
+	if (dock >= 0)
+	{
+		endEdit();
+		mDock = dock;
+		mDockHover = -1;
+		activateDock(dock);
+		return;
+	}
+
+	if (sideAreaAt(x, y))
+		endEdit();
+}
+
+// A tile that was held and then moves: from here it follows the finger
+void HomeView::beginTileDrag(int x, int y)
+{
+	const int tile = mLiftTile;
+	mLiftTile = -1;
+	if (tile < 0 || tile >= (int)mTiles.size() || tile >= (int)mCells.size())
+		return;
+
+	if (mTileMode == TileMode::None)
+		beginEdit(tile);
+	else
+		HomeLayout::fix(mTiles);
+
+	mTileSelected = tile;
+	mDragBase = mTiles;
+	mDragTile = tile;
+	mDragX = x;
+	mDragY = y;
+	mDragCol = mCells[tile].col;
+	mDragRow = mCells[tile].row;
+	mPointer.dragging = true; // (what follows is not a tap)
+
+	// where the tile is now on the screen: the finger holds it from there
+	const float cell = cellSize();
+	const Renderer::Rect view = viewport();
+	const HomeLayout::Cell& place = mCells[tile];
+	const TileAnim shown = tile < (int)mTileAnim.size() ? mTileAnim[tile] : TileAnim{ (float)place.col, (float)place.row, (float)place.w, (float)place.h };
+	mDragOffX = x - (view.x + shown.col * cell - mShownScroll);
+	mDragOffY = y - (view.y + shown.row * cell);
+}
+
+// The place under the tile that is dragged: the others make room for it
+void HomeView::updateTileDrag()
+{
+	if (mDragTile < 0 || mDragTile >= (int)mCells.size())
+		return;
+
+	const float cell = cellSize();
+	const Renderer::Rect view = viewport();
+	const HomeLayout::Cell slot = mCells[mDragTile];
+
+	const float fcol = (mDragX - mDragOffX - view.x + mShownScroll) / cell;
+	const float frow = (mDragY - mDragOffY - view.y) / cell;
+	const int col = std::min(std::max((int)std::lround(fcol), 0), HomeLayout::MAX_COLUMNS - slot.w);
+	const int row = std::min(std::max((int)std::lround(frow), 0), HomeLayout::ROWS - slot.h);
+
+	if (col == mDragCol && row == mDragRow)
+		return;
+
+	// every step is worked out from the tiles as they were, so going back to a place gives back what was in it
+	std::vector<HomeLayout::Tile> test = mDragBase;
+	if (!HomeLayout::relocate(test, mDragTile, col, row))
+		return;
+
+	mDragCol = col;
+	mDragRow = row;
+	mTiles = test;
+	applyTiles();
+	Sound::navigation(Sound::Nav::Scroll);
+}
+
+void HomeView::endTileDrag()
+{
+	const int tile = mDragTile;
+	mDragTile = -1;
+	mDragBase.clear();
+
+	// it glides from where the finger left it to its place
+	if (tile >= 0 && tile < (int)mTileAnim.size())
+	{
+		const float cell = cellSize();
+		const Renderer::Rect view = viewport();
+		mTileAnim[tile].col = (mDragX - mDragOffX - view.x + mShownScroll) / cell;
+		mTileAnim[tile].row = (mDragY - mDragOffY - view.y) / cell;
+	}
+
+	saveTiles();
+	ensureVisible();
+}
+
+// The handle of the selected tile that is under (x, y): 0 left, 1 right, 2 top, 3 bottom; -1 if none
+int HomeView::handleAt(int x, int y) const
+{
+	if (mTileMode != TileMode::Edit || mDragTile >= 0 || mTileSelected < 0 || mTileSelected >= (int)mCells.size())
+		return -1;
+
+	const float cell = cellSize();
+	const Renderer::Rect view = viewport();
+	const HomeLayout::Cell& c = mCells[mTileSelected];
+	const float left = view.x + c.col * cell - mShownScroll, top = view.y + c.row * cell;
+	const float right = left + c.w * cell, bottom = top + c.h * cell;
+	const float centers[4][2] = { { left, top + (bottom - top) / 2 }, { right, top + (bottom - top) / 2 }, { left + (right - left) / 2, top }, { left + (right - left) / 2, bottom } };
+
+	// (a finger is thick: the target is wider than the handle that is drawn)
+	const float reach = std::max(cell * 0.2f, 26.0f);
+	int best = -1;
+	float bestDistance = reach;
+	for (int i = 0; i < 4; i++)
+	{
+		const float distance = std::hypot(x - centers[i][0], y - centers[i][1]);
+		if (distance <= bestDistance)
+		{
+			bestDistance = distance;
+			best = i;
+		}
+	}
+
+	return best;
+}
+
+// The size and the place of a tile, if that is allowed (the same limits as with the buttons: it does not go over another tile)
+bool HomeView::tryRect(int index, int col, int row, int w, int h)
+{
+	if (index < 0 || index >= (int)mTiles.size())
+		return false;
+
+	const HomeLayout::Tile before = mTiles[index];
+	HomeLayout::Tile& tile = mTiles[index];
+	tile.col = col;
+	tile.row = row;
+	tile.w = w;
+	tile.h = h;
+	HomeLayout::clampSize(tile);
+
+	bool valid = tile.w == w && tile.h == h && col >= 0 && row >= 0 && col + w <= HomeLayout::MAX_COLUMNS && row + h <= HomeLayout::ROWS;
+
+	if (valid && tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
+		valid = false;
+
+	if (valid)
+	{
+		const std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
+		for (size_t i = 0; i < mTiles.size() && valid; i++)
+		{
+			// every tile is where it was; the one that changes is where and as big as it was asked
+			valid = cells[i].col == mTiles[i].col && cells[i].row == mTiles[i].row;
+			if (valid && (int)i == index)
+				valid = cells[i].w == mTiles[i].w && cells[i].h == mTiles[i].h;
+		}
+	}
+
+	if (!valid)
+	{
+		tile = before;
+		return false;
+	}
+
+	applyTiles();
+	return true;
+}
+
+// A handle is pulled: its side goes to the line of the grid that is nearest to the finger, as far as it is allowed
+void HomeView::updateHandleDrag(int x, int y)
+{
+	if (mHandle < 0 || mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+		return;
+
+	const float cell = cellSize();
+	const Renderer::Rect view = viewport();
+	const int gx = (int)std::lround((x - view.x + mShownScroll) / cell);
+	const int gy = (int)std::lround((y - view.y) / cell);
+	const int index = mTileSelected;
+	const HomeLayout::Tile now = mTiles[index];
+
+	// the wanted value is tried first, then the ones between it and the one the tile has
+	auto walk = [&](int wanted, int current, const std::function<bool(int)>& attempt)
+	{
+		for (int value = wanted; value != current; value += value < current ? 1 : -1)
+			if (attempt(value))
+				return;
+	};
+
+	switch (mHandle)
+	{
+	case 0: // left: the right side stays
+		walk(gx, now.col, [&](int col) { return tryRect(index, col, now.row, now.col + now.w - col, now.h); });
+		break;
+	case 1: // right
+		walk(gx - now.col, now.w, [&](int w) { return tryRect(index, now.col, now.row, w, now.h); });
+		break;
+	case 2: // top
+		walk(gy, now.row, [&](int row) { return tryRect(index, now.col, row, now.w, now.row + now.h - row); });
+		break;
+	case 3: // bottom
+		walk(gy - now.row, now.h, [&](int h) { return tryRect(index, now.col, now.row, now.w, h); });
+		break;
+	}
+}
+
+// What is drawn over the tiles while they are edited: the handles of the selected one, and the button +
+void HomeView::renderEditing(const Transform4x4f& trans)
+{
+	if (mTileMode != TileMode::Edit)
+		return;
+
+	auto theme = ThemeData::getMenuTheme();
+	const float cell = cellSize();
+	const Renderer::Rect view = viewport();
+
+	if (mTileSelected >= 0 && mTileSelected < (int)mCells.size() && mDragTile < 0)
+	{
+		const HomeLayout::Cell& place = mCells[mTileSelected];
+		const TileAnim shown = mTileSelected < (int)mTileAnim.size() ? mTileAnim[mTileSelected] : TileAnim{ (float)place.col, (float)place.row, (float)place.w, (float)place.h };
+		const float inset = cell * 0.03f;
+		const float left = view.x + shown.col * cell - mShownScroll + inset, top = view.y + shown.row * cell + inset;
+		const float right = view.x + (shown.col + shown.w) * cell - mShownScroll - inset, bottom = view.y + (shown.row + shown.h) * cell - inset;
+		const float centers[4][2] = { { left, (top + bottom) / 2 }, { right, (top + bottom) / 2 }, { (left + right) / 2, top }, { (left + right) / 2, bottom } };
+		const float radius = std::max(7.0f, cell * 0.06f);
+
+		Renderer::setMatrix(trans);
+		for (int i = 0; i < 4; i++)
+		{
+			const float r = i == mHandle ? radius * 1.35f : radius;
+			drawPanel(centers[i][0] - r - 2, centers[i][1] - r - 2, 2 * (r + 2), 2 * (r + 2), 0x000000A0, r + 2);
+			drawPanel(centers[i][0] - r, centers[i][1] - r, 2 * r, 2 * r, theme->Text.color, r);
+		}
+	}
+
+	// the button +: the list of widgets that can be added
+	const Renderer::Rect plus = plusRect();
+	const float margin = plus.w * 0.12f;
+	const float arm = plus.w * 0.3f, thick = std::max(2.0f, plus.w * 0.08f);
+	const float cx = plus.x + plus.w / 2.0f, cy = plus.y + plus.h / 2.0f;
+	Renderer::setMatrix(trans);
+	drawPanel(plus.x + margin, plus.y + margin, plus.w - 2 * margin, plus.h - 2 * margin, withAlpha(theme->Text.color, 0x30), (plus.w - 2 * margin) / 2.0f);
+	Renderer::drawRect(cx - arm, cy - thick / 2.0f, 2 * arm, thick, theme->Text.color);
+	Renderer::drawRect(cx - thick / 2.0f, cy - arm, thick, 2 * arm, theme->Text.color);
+
+	mEditHint->setColor(withAlpha(theme->Text.color, 0xB0));
+	mEditHint->render(trans);
 }
 
 void HomeView::render(const Transform4x4f& parentTrans)
@@ -2365,6 +2807,8 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (pressed)
 	{
 		mPointer.press(x, y, mScroll);
+		mPressMs = 0;
+		mLiftTile = mDragTile = mHandle = -1;
 		mBarDrag = scrollbarAt(x, y);
 		mDockPressed = mBarDrag ? -1 : dockAt(x, y);
 		if (mBarDrag)
@@ -2372,6 +2816,18 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			mPointer.dragging = true;
 			scrollbarTo(x);
 		}
+
+		// a handle of the tile that is selected: it is pulled, it is not a tap or a scroll
+		if (!mBarDrag)
+		{
+			mHandle = handleAt(x, y);
+			if (mHandle >= 0)
+			{
+				HomeLayout::fix(mTiles);
+				mPointer.dragging = true;
+			}
+		}
+
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -2383,8 +2839,28 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	mBarDrag = false;
 	mDockPressed = -1;
 
+	const bool wasHandle = mHandle >= 0;
+	const bool wasDrag = mDragTile >= 0;
+	mHandle = -1;
+	mLiftTile = -1;
+
 	const bool tap = mPointer.release();
-	if (tap && mTileMode != TileMode::None)
+
+	if (wasHandle)
+	{
+		saveTiles();
+		return true;
+	}
+
+	if (wasDrag)
+	{
+		endTileDrag();
+		return true;
+	}
+
+	if (tap && mTileMode == TileMode::Edit)
+		editTap(x, y);
+	else if (tap && mTileMode != TileMode::None)
 		endTileMode(true);
 	else if (tap)
 	{
@@ -2427,6 +2903,29 @@ void HomeView::onMouseMove(int x, int y)
 
 	if (!mPointer.pressed)
 		return;
+
+	if (mHandle >= 0)
+	{
+		updateHandleDrag(x, y);
+		return;
+	}
+
+	if (mDragTile >= 0)
+	{
+		mDragX = x;
+		mDragY = y;
+		updateTileDrag();
+		return;
+	}
+
+	// a tile that is held (lifted) and then moves is dragged; as long as it stays, the dashboard does not scroll
+	if (mLiftTile >= 0)
+	{
+		if (std::hypot((float)(x - mPointer.pressX), (float)(y - mPointer.pressY)) > std::max(8.0f, mSize.y() * 0.015f))
+			beginTileDrag(x, y);
+
+		return;
+	}
 
 	// a press that slides off its icon is not a tap on it any more
 	if (mDockPressed >= 0 && mDockPressed != mDockHover)

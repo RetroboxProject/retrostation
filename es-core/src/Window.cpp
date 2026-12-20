@@ -845,7 +845,12 @@ void Window::render()
 
 	Renderer::setMatrix(transform);
 
+#ifdef __ANDROID__
+	// No screensaver on Android: the system turns the screen off by itself, and nothing of ours goes black or dims
+	unsigned int screensaverTime = 0;
+#else
 	unsigned int screensaverTime = (unsigned int)Settings::ScreenSaverTime();
+#endif
 	// not while the window is away behind a game: nothing of it is shown then
 	if (mTimeSinceLastInput >= screensaverTime && screensaverTime != 0 && WindowFocus::hasFocus())
 		startScreenSaver();
@@ -1233,6 +1238,14 @@ bool Window::cancelScreenSaver()
 
 void Window::fadeFromBlack(float milliseconds)
 {
+#ifdef __ANDROID__
+	// No fades on Android: what the screen shows when the frontend comes back is what it showed when it went away
+	mHoldBlack = false;
+	mFadeToBlack = 0.0f;
+	mFadeFromBlack = 0.0f;
+	(void)milliseconds;
+	return;
+#endif
 	mFadeFromBlackTime = milliseconds > 0 ? milliseconds : FADE_FROM_BLACK_TIME;
 	mHoldBlack = false;
 	mFadeToBlack = 0.0f;
@@ -1241,6 +1254,14 @@ void Window::fadeFromBlack(float milliseconds)
 
 void Window::fadeToBlackNow(int timeoutMs)
 {
+#ifdef __ANDROID__
+	// (see fadeFromBlack: the screen is not taken to black before a game starts)
+	(void)timeoutMs;
+	mHoldBlack = false;
+	mFadeToBlack = 0.0f;
+	mFadeFromBlack = 0.0f;
+	return;
+#endif
 	mHoldBlack = true;
 	mFadeToBlack = 0.0f;
 	mHoldBlackElapsed = 0;

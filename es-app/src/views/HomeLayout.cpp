@@ -355,6 +355,68 @@ namespace HomeLayout
 		return true;
 	}
 
+	bool relocate(std::vector<Tile>& tiles, int index, int col, int row)
+	{
+		if (index < 0 || index >= (int)tiles.size())
+			return false;
+
+		std::vector<Tile> result = tiles;
+		fix(result);
+		const std::vector<Cell> cells = place(result);
+		const Cell from = cells[index];
+
+		if (col < 0 || row < 0 || row + from.h > ROWS || col + from.w > MAX_COLUMNS)
+			return false;
+
+		// what stays where it is, and what is in the way
+		std::set<std::pair<int, int>> used;
+		std::vector<int> displaced;
+		for (int i = 0; i < (int)cells.size(); i++)
+		{
+			if (i == index)
+				continue;
+
+			const Cell& o = cells[i];
+			if (col < o.col + o.w && o.col < col + from.w && row < o.row + o.h && o.row < row + from.h)
+				displaced.push_back(i);
+			else
+				take(used, o.col, o.row, o.w, o.h);
+		}
+
+		take(used, col, row, from.w, from.h);
+
+		// each one that was in the way goes to the free place that is nearest to where it was
+		for (int i : displaced)
+		{
+			const Cell& o = cells[i];
+			int bestDistance = -1, bestCol = 0, bestRow = 0;
+
+			for (int c = 0; c + o.w <= MAX_COLUMNS; c++)
+				for (int r = 0; r + o.h <= ROWS; r++)
+				{
+					const int distance = std::abs(c - o.col) + std::abs(r - o.row);
+					if ((bestDistance < 0 || distance < bestDistance) && fits(used, c, r, o.w, o.h))
+					{
+						bestDistance = distance;
+						bestCol = c;
+						bestRow = r;
+					}
+				}
+
+			if (bestDistance < 0)
+				return false;
+
+			take(used, bestCol, bestRow, o.w, o.h);
+			result[i].col = bestCol;
+			result[i].row = bestRow;
+		}
+
+		result[index].col = col;
+		result[index].row = row;
+		tiles = result;
+		return true;
+	}
+
 	int navigate(const std::vector<Cell>& cells, int current, Direction direction)
 	{
 		if (current < 0 || current >= (int)cells.size())

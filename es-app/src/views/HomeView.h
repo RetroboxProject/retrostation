@@ -129,7 +129,8 @@ private:
 	int lastCursorColumn() const;
 
 	// editing one tile: moving it, resizing it or choosing its picture, with the effect shown at once
-	enum class TileMode { None, Move, Resize };
+	// (Edit: the tiles are edited with the finger or the mouse: dragged, resized by the handles of their sides)
+	enum class TileMode { None, Move, Resize, Edit };
 	struct Art
 	{
 		std::string label;
@@ -140,6 +141,21 @@ private:
 	bool tileModeInput(InputConfig* config, Input input);
 	void updateEditHint();
 	void applyTiles();
+
+	// editing with a finger or the mouse
+	void beginEdit(int selected);
+	void endEdit();
+	void editTap(int x, int y);
+	void beginTileDrag(int x, int y);
+	void updateTileDrag();
+	void endTileDrag();
+	int handleAt(int x, int y) const;
+	void updateHandleDrag(int x, int y);
+	bool tryRect(int index, int col, int row, int w, int h);
+	Renderer::Rect plusRect() const;
+	bool sideAreaAt(int x, int y) const;
+	bool inPanelAt(int x, int y) const;
+	void renderEditing(const Transform4x4f& trans);
 	void resizeSelectedTile(int dw, int dh);
 	void moveSelectedTile(HomeLayout::Direction direction);
 	void openArtworkPicker();
@@ -208,6 +224,18 @@ private:
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
 	PointerScroll mPointer;
+
+	// ... but a press that stays on a tile lifts it (mLiftTile), and one that then moves drags it (mDragTile): the tiles are
+	// edited from then on (TileMode::Edit). A press on a handle of the selected tile (mHandle: 0 left, 1 right, 2 top, 3 bottom)
+	// pulls that side.
+	int mPressMs = 0;
+	int mLiftTile = -1;
+	int mDragTile = -1;
+	int mHandle = -1;
+	int mDragX = 0, mDragY = 0;
+	float mDragOffX = 0, mDragOffY = 0; // where the finger holds the tile
+	int mDragCol = -1, mDragRow = -1;   // the place it would take if it were dropped now
+	std::vector<HomeLayout::Tile> mDragBase; // the tiles as they were when the drag began: every step starts from them
 };
 
 #endif // ES_APP_VIEWS_HOME_VIEW_H

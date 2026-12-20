@@ -1319,8 +1319,14 @@ int main(int argc, char* argv[])
 			if (AudioManager::isInitialized())
 				AudioManager::getInstance()->setSuspended(true);
 
+#ifdef __ANDROID__
+			// The screen stays as it was when the focus went: nothing is drawn (not even black) and nothing is shown again
+			SDL_Delay(30);
+			continue;
+#else
 			WindowFocus::drawBlank(false);
 			SDL_Delay(30);
+#endif
 		}
 
 		int fpsLimit = Settings::FpsLimit();

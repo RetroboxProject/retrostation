@@ -97,6 +97,11 @@ namespace HomeLayout
 	// false when it did not move (the edge of the grid, or something in the way)
 	bool move(std::vector<Tile>& tiles, int index, int dcol, int drow);
 
+	// Puts a tile with its top left corner on (col, row), over whatever is there: the tiles it lands on are moved to the nearest
+	// free place (the one it leaves, if that is the closest), and the others stay. False, with nothing changed, when it does not
+	// fit in the grid or the tiles it covers have nowhere to go.
+	bool relocate(std::vector<Tile>& tiles, int index, int col, int row);
+
 	// The tile nearest to `current` in a direction (-1 if there is none)
 	int navigate(const std::vector<Cell>& cells, int current, Direction direction);
 
