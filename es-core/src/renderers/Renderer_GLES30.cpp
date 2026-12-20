@@ -34,6 +34,7 @@
 
 namespace Renderer
 {
+	extern int traceFramesLeft;
 
 //////////////////////////////////////////////////////////////////////////
 
@@ -2019,6 +2020,28 @@ namespace Renderer
 		useProgram(nullptr);
 
 		GLES30_CALL(glBindFramebuffer(GL_FRAMEBUFFER, 0));
+
+		// Diagnostic: what is in the frame that is about to be shown (the middle and the four corners)
+		if (traceFramesLeft > 0)
+		{
+			const int frameIndex = --traceFramesLeft;
+			if (frameIndex % 10 == 0)
+			{
+				int w = 0, h = 0;
+				SDL_GL_GetDrawableSize(getSDLWindow(), &w, &h);
+				const int xs[5] = { w / 2, 8, w - 8, 8, w - 8 };
+				const int ys[5] = { h / 2, 8, 8, h - 8, h - 8 };
+				std::string pixels;
+				for (int i = 0; i < 5; i++)
+				{
+					unsigned char rgba[4] = { 0, 0, 0, 0 };
+					glReadPixels(xs[i], ys[i], 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, rgba);
+					pixels += " " + std::to_string(rgba[0]) + "," + std::to_string(rgba[1]) + "," + std::to_string(rgba[2]) + "," + std::to_string(rgba[3]);
+				}
+				LOG(LogInfo) << "Frame to show (" << w << "x" << h << ", GL error " << glGetError() << "):" << pixels;
+			}
+		}
+
 		const GLenum discardedAttachments[] = { GL_DEPTH, GL_STENCIL };
 		GLES30_CALL(glInvalidateFramebuffer(GL_FRAMEBUFFER, 2, discardedAttachments));
 

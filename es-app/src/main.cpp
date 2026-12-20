@@ -1206,6 +1206,7 @@ int main(int argc, char* argv[])
 						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
 					}
 					bindGlContextAgain("foreground");
+					Renderer::traceFrames(90);
 					sRebindsLeft = 4;
 					sNextRebind = SDL_GetTicks() + 300;
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it

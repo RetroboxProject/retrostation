@@ -54,6 +54,9 @@ namespace Renderer
 
 	int  getCurrentFrame() { return currentFrame; }
 
+	int traceFramesLeft = 0; // read by the renderer that draws, in the same thread
+	void traceFrames(int count) { traceFramesLeft = count; }
+
 	static Rect screenToviewport(const Rect& rect)
 	{
 		Rect rc = rect;
