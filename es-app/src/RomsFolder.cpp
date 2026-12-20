@@ -21,6 +21,7 @@
 #include <vector>
 
 #ifdef __ANDROID__
+#include "AndroidApps.h"
 #include "AndroidEmulators.h"
 #include "platform/android/AndroidBridge.h"
 #endif
@@ -87,7 +88,7 @@ namespace
 	std::string generationStamp(const std::string& databaseVersion)
 	{
 #ifdef __ANDROID__
-		return databaseVersion + "+android" + AndroidEmulators::version();
+		return databaseVersion + "+android" + AndroidEmulators::version() + "+apps1";
 #else
 		return databaseVersion;
 #endif
@@ -162,6 +163,31 @@ namespace
 				attribute = first.append_attribute("default");
 			attribute.set_value("true");
 		}
+	}
+
+	// The system of the apps that are marked as games: one small file for each (see AndroidApps::mark), started like the
+	// games of the emulators (AndroidEmulators::launch knows these)
+	void addMarkedApps(pugi::xml_node list, const std::string& roms)
+	{
+		pugi::xml_node system = list.append_child("system");
+
+		auto set = [&system](const char* name, const std::string& value)
+		{
+			system.append_child(name).text().set(value.c_str());
+		};
+
+		set("name", AndroidApps::markedSystemName());
+		set("path", roms + "/" + AndroidApps::markedSystemName());
+		set("command", AndroidEmulators::command());
+		set("fullname", "Android apps");
+		set("manufacturer", "Google");
+		set("release", "2008");
+		set("hardware", "computer");
+		set("extension", ".androidapp");
+		set("platform", AndroidApps::markedSystemName());
+		set("theme", AndroidApps::markedSystemName());
+
+		Utils::FileSystem::createDirectory(roms + "/" + AndroidApps::markedSystemName());
 	}
 #endif
 
@@ -257,6 +283,10 @@ namespace RomsFolder
 			adaptToAndroid(system);
 #endif
 		}
+
+#ifdef __ANDROID__
+		addMarkedApps(list, roms);
+#endif
 
 		// what it is, and what to do to change it
 		const std::string note = std::string(" ") + MARKER + ": roms=\"" + roms + "\" db=\"" + generationStamp(list.attribute("version").as_string()) + "\"\n"

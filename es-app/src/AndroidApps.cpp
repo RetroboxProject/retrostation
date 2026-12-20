@@ -5,22 +5,29 @@
 #include "CacheMaker.h"
 #include "FileData.h"
 #include "ImageIO.h"
+#include "LocaleES.h"
 #include "Log.h"
 #include "MetaData.h"
 #include "Paths.h"
+#include "RomsFolder.h"
 #include "SystemData.h"
+#include "scrapers/TileArtScrape.h"
 #include "platform/android/AndroidBridge.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "guis/GuiGameOptions.h"
 #include "views/AppsView.h"
+#include "views/ViewController.h"
 #include "views/HomeView.h"
 
 #include <algorithm>
 #include <atomic>
+#include <fstream>
 #include <map>
 #include <mutex>
 #include <set>
 #include <thread>
+#include <pugixml.hpp>
 
 namespace
 {
@@ -36,6 +43,15 @@ namespace
 	std::map<std::string, FileData*> sByComponent; // every entry that was made
 	std::set<std::string> sInstalled;              // the components that are there now
 	std::vector<FileData*> sList;                  // the entries of those, sorted by name
+
+	std::set<std::string> sForgotten; // the components whose pictures and tile were taken away (once is enough)
+	std::set<std::string> sKnown; // the components of the last run that were installed: what is not there now is looked for
+
+	// "com.example/.Main" -> "com.example"
+	std::string packageOf(const std::string& component)
+	{
+		return component.substr(0, component.find('/'));
+	}
 
 	// "com.example/.Main" -> "/android-apps/com.example~.Main": a path is not allowed a slash inside a name
 	std::string pathOf(const std::string& component)
@@ -74,6 +90,40 @@ namespace
 		});
 
 		return state == CacheMaker::State::Ready ? path : "";
+	}
+
+	// What was installed the last time, kept in a file: an app that is removed while the frontend is not running
+	// has still to lose its pictures and its tile when it is back
+	std::string knownFile()
+	{
+		return iconCacheDir() + "/installed.txt";
+	}
+
+	void loadKnown()
+	{
+		std::ifstream file(knownFile());
+		std::string line;
+		while (std::getline(file, line))
+			if (!line.empty())
+				sKnown.insert(line);
+	}
+
+	const char* const MARKED_SYSTEM = "androidapps";
+	const char* const MARKED_EXTENSION = ".androidapp";
+
+	// "com.example~.Main" (the name of the file, without its extension) -> "com.example/.Main"
+	std::string componentOfStem(const std::string& stem)
+	{
+		return Utils::String::replace(stem, "~", "/");
+	}
+
+	void saveKnown()
+	{
+		Utils::FileSystem::createDirectory(iconCacheDir());
+
+		std::ofstream file(knownFile(), std::ios::trunc);
+		for (const std::string& component : sInstalled)
+			file << component << "\n";
 	}
 }
 
@@ -115,6 +165,10 @@ namespace AndroidApps
 		SystemData* apps = system();
 		FolderData* root = apps->getRootFolder();
 
+		const bool firstTime = sVersion == -2;
+		if (firstTime)
+			loadKnown();
+
 		sInstalled.clear();
 		sList.clear();
 
@@ -155,6 +209,50 @@ namespace AndroidApps
 
 		sVersion = version;
 		LOG(LogInfo) << "AndroidApps: " << sList.size() << " apps";
+
+		// An app that is gone takes with it its pictures and its tile of Home. A name that is not in the list may be an
+		// app that is only being updated (or one that has no launcher for a moment), so the system is asked before.
+		if (!sInstalled.empty())
+		{
+			std::set<std::string> candidates = sKnown;
+			for (const auto& entry : sByComponent)
+				candidates.insert(entry.first);
+
+			for (const std::string& component : candidates)
+			{
+				if (sInstalled.count(component) != 0 || sForgotten.count(component) != 0)
+					continue;
+
+				if (AndroidBridge::run("android-installed " + component) != 0)
+				{
+					FileData*& entry = sByComponent[component];
+					if (entry == nullptr)
+					{
+						entry = new FileData(GAME, pathOf(component), apps);
+						root->addChild(entry);
+					}
+
+					LOG(LogInfo) << "AndroidApps: " << component << " is gone: its pictures and its tile are taken away";
+					TileArtScrape::removePictures(entry);
+					HomeView::unpinShortcut(entry);
+					sForgotten.insert(component);
+
+					// a game made of it goes too (taking it out of the list does not uninstall anything: it is gone already)
+					SystemData* marked = SystemData::getSystem(MARKED_SYSTEM);
+					if (marked != nullptr)
+						for (FileData* game : marked->getRootFolder()->getFilesRecursive(GAME))
+							if (componentOfMarked(game) == component)
+								GuiGameOptions::deleteGame(game);
+				}
+			}
+
+			// (an app that came back is not forgotten any more)
+			for (const std::string& component : sInstalled)
+				sForgotten.erase(component);
+
+			sKnown = sInstalled;
+			saveKnown();
+		}
 	}
 
 	std::vector<FileData*> installed()
@@ -254,6 +352,151 @@ namespace AndroidApps
 
 		LOG(LogInfo) << "AndroidApps: launching " << component;
 		return AndroidBridge::run("android-launch " + component) == 0;
+	}
+
+	const char* markedSystemName()
+	{
+		return MARKED_SYSTEM;
+	}
+
+	bool isMarkedGame(const FileData* file)
+	{
+		return file != nullptr && file->getSystemName() == MARKED_SYSTEM;
+	}
+
+	std::string componentOfMarked(const FileData* file)
+	{
+		if (!isMarkedGame(file))
+			return "";
+
+		return componentOfStem(Utils::FileSystem::getStem(file->getPath()));
+	}
+
+	std::set<std::string> markedComponents()
+	{
+		std::set<std::string> components;
+
+		SystemData* marked = SystemData::getSystem(MARKED_SYSTEM);
+		if (marked != nullptr)
+			for (FileData* game : marked->getRootFolder()->getFilesRecursive(GAME))
+				components.insert(componentOfMarked(game));
+
+		return components;
+	}
+
+	bool mark(FileData* app, Window* window, std::string& error)
+	{
+		const std::string component = componentOf(app);
+		if (component.empty())
+		{
+			error = "NOT AN APP";
+			return false;
+		}
+
+		const std::string roms = RomsFolder::current();
+		if (roms.empty())
+		{
+			error = _("CHOOSE THE FOLDER OF THE ROMS FIRST");
+			return false;
+		}
+
+		const std::string directory = roms + "/" + MARKED_SYSTEM;
+		const std::string stem = Utils::String::replace(component, "/", "~");
+		const std::string fileName = stem + MARKED_EXTENSION;
+		Utils::FileSystem::createDirectory(directory);
+
+		// the file of the game: what is in it is only for whoever looks (the component is in its name)
+		{
+			std::ofstream file(directory + "/" + fileName, std::ios::trunc);
+			file << component << "\n";
+			if (!file)
+			{
+				error = _("THE GAME COULD NOT BE WRITTEN") + ":\n" + directory;
+				return false;
+			}
+		}
+
+		// its icon (the one of the drawer, scraped or not), next to the game
+		std::string image;
+		const std::string icon = AppsView::iconOf(app);
+		if (!icon.empty() && Utils::FileSystem::exists(icon))
+		{
+			Utils::FileSystem::createDirectory(directory + "/images");
+			const std::string copy = directory + "/images/" + stem + Utils::FileSystem::getExtension(icon);
+			if (Utils::FileSystem::copyFile(icon, copy))
+				image = copy;
+		}
+
+		// its entry in the gamelist, written here: the games are loaded again after, and read it
+		const std::string listFile = directory + "/gamelist.xml";
+		pugi::xml_document doc;
+		doc.load_file(listFile.c_str());
+
+		pugi::xml_node root = doc.child("gameList");
+		if (!root)
+			root = doc.append_child("gameList");
+
+		const std::string path = "./" + fileName;
+		for (pugi::xml_node game = root.child("game"); game; )
+		{
+			pugi::xml_node next = game.next_sibling("game");
+			if (path == game.child("path").text().as_string())
+				root.remove_child(game);
+			game = next;
+		}
+
+		pugi::xml_node entry = root.append_child("game");
+		entry.append_child("path").text().set(path.c_str());
+		entry.append_child("name").text().set(app->getName().c_str());
+		if (!image.empty())
+		{
+			entry.append_child("image").text().set(image.c_str());
+			entry.append_child("thumbnail").text().set(image.c_str());
+		}
+
+		if (!doc.save_file(listFile.c_str(), "\t"))
+		{
+			error = _("THE GAME COULD NOT BE WRITTEN") + ":\n" + listFile;
+			return false;
+		}
+
+		Utils::FileSystem::forgetFile(listFile);
+		LOG(LogInfo) << "AndroidApps: " << component << " is a game now (" << listFile << ")";
+
+		ViewController::reloadAllGames(window, false);
+		AppsView::invalidate();
+		return true;
+	}
+
+	void onMarkedDeleted(FileData* game)
+	{
+		if (!isMarkedGame(game))
+			return;
+
+		// (its icon is a copy that only this game used)
+		const std::string stem = Utils::FileSystem::getStem(game->getPath());
+		const std::string directory = Utils::FileSystem::getParent(game->getPath()) + "/images";
+		for (const std::string& file : Utils::FileSystem::getDirContent(directory))
+			if (Utils::FileSystem::getStem(file) == stem)
+				Utils::FileSystem::removeFile(file);
+
+		AppsView::invalidate();
+	}
+
+	bool showInfo(const FileData* file)
+	{
+		const std::string component = componentOf(file);
+		return !component.empty() && AndroidBridge::run("android-app-info " + component) == 0;
+	}
+
+	bool uninstall(const FileData* file)
+	{
+		const std::string component = componentOf(file);
+		if (component.empty())
+			return false;
+
+		LOG(LogInfo) << "AndroidApps: asking to uninstall " << packageOf(component);
+		return AndroidBridge::run("android-uninstall " + component) == 0;
 	}
 }
 

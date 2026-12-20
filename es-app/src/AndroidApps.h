@@ -4,11 +4,13 @@
 
 #ifdef __ANDROID__
 
+#include <set>
 #include <string>
 #include <vector>
 
 class FileData;
 class SystemData;
+class Window;
 
 // The apps installed on the phone, as the "apps" system of the frontend.
 //
@@ -50,6 +52,39 @@ namespace AndroidApps
 
 	// Launches and forgets. False when the activity could not be started.
 	bool launch(const FileData* file);
+
+	// ---- the apps that are marked as games ----
+	// A game is a small file in the folder of the system "androidapps" (<roms>/androidapps/<component>.androidapp, with
+	// the "/" of the component as "~"), and an entry of its gamelist: the system is a library system like the others
+	// (theme, scraping, session while it is open). An app that is marked is not in the drawer any more; taking the game
+	// out of the list (deleting it) brings the app back there.
+
+	// The name of the system
+	const char* markedSystemName();
+
+	// The game is one of those
+	bool isMarkedGame(const FileData* file);
+
+	// "package/Activity" of a game of that system, empty when it is not one
+	std::string componentOfMarked(const FileData* file);
+
+	// The components of the apps that are games
+	std::set<std::string> markedComponents();
+
+	// Makes a game of the app (its icon is copied next to it, the lists are loaded again). False, with the reason in
+	// "error", when it could not be done.
+	bool mark(FileData* app, Window* window, std::string& error);
+
+	// A game of the system was taken out of the list: its icon goes, and the app is in the drawer again
+	void onMarkedDeleted(FileData* game);
+
+	// The settings of the system about the app (permissions, storage, force stop...). False when they did not open.
+	bool showInfo(const FileData* file);
+
+	// Asks the system to uninstall the app: its own dialog asks the user, and what happens is known when the list of
+	// apps changes (refresh() then takes away the pictures and the tile of an app that is gone). False when the
+	// dialog did not open.
+	bool uninstall(const FileData* file);
 }
 
 #endif // __ANDROID__

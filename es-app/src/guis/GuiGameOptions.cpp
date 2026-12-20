@@ -32,6 +32,9 @@
 #include "scrapers/ManualScrape.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/AppsView.h"
+#ifdef __ANDROID__
+#include "AndroidApps.h"
+#endif
 #include "SaveStateRepository.h"
 #include "guis/GuiSaveState.h"
 #include "guis/GuiRommSaves.h"
@@ -69,6 +72,13 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	// does not need those entries (what it keeps is not in the info)
 	// an app is not a game: it is edited here (its data, its pictures, its options), and not much else
 	const bool isApp = AppsView::isApp(game);
+
+	// an app of the phone is not a file that can be deleted: it is uninstalled (below)
+#ifdef __ANDROID__
+	const bool isInstalledApp = isApp && !AndroidApps::componentOf(game).empty();
+#else
+	const bool isInstalledApp = false;
+#endif
 	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::get()->tabsEnabled();
 	if (hasInfo)
 	{
@@ -276,9 +286,14 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				GuiRommDownload::downloadThenRun(window, game, [window] { window->displayNotificationMessage(_("GAME DOWNLOADED")); });
 			});
 		}
-		else if (UIModeController::getInstance()->isUIModeFull())
+		else if (UIModeController::getInstance()->isUIModeFull() && !isInstalledApp)
 		{
-			mMenu.addEntry(isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp]
+#ifdef __ANDROID__
+			const bool isMarkedApp = AndroidApps::isMarkedGame(game);
+#else
+			const bool isMarkedApp = false;
+#endif
+			mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp, isMarkedApp]
 			{
 				if (GameSession::isRunningGame(game))
 				{
@@ -286,7 +301,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					return;
 				}
 
-				mWindow->pushGui(new GuiMsgBox(mWindow, isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
+				mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\nIT IS NOT UNINSTALLED.") : isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
 					[this, game]
 				{
 					deleteGame(game);
@@ -449,6 +464,47 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				close();
 				TileArtScrape::scrapeApp(window, target, [target] { ViewController::get()->onFileChanged(target, FILE_METADATA_CHANGED); });
 			});
+
+#ifdef __ANDROID__
+			if (isInstalledApp)
+			{
+				// the settings of the system about the app
+				mMenu.addEntry(_("APP INFO"), false, [this, game]
+				{
+					if (!AndroidApps::showInfo(game))
+						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE INFO OF THE APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+					else
+						close();
+				});
+
+				// the app becomes a game of the library (system "androidapps") and leaves the drawer; to bring it back, the
+				// game is deleted from its list (that does not uninstall it)
+				mMenu.addEntry(_("MARK AS GAME"), false, [this, game]
+				{
+					Window* window = mWindow;
+					std::string error;
+					if (!AndroidApps::mark(game, window, error))
+						window->pushGui(new GuiMsgBox(window, error, _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+					// (the games are loaded again: this menu is gone with them)
+				});
+
+				// Android asks the user in its own dialog; when the app is gone the list of apps changes and its
+				// pictures and its tile are taken away (see AndroidApps::refresh)
+				mMenu.addEntry(_("UNINSTALL APP"), false, [this, game]
+				{
+					if (GameSession::isRunningGame(game))
+					{
+						mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS APP IS RUNNING"), _("OK"), nullptr));
+						return;
+					}
+
+					if (!AndroidApps::uninstall(game))
+						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE UNINSTALLED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+					else
+						close();
+				});
+			}
+#endif
 		}
 		else
 		mMenu.addEntry(_("SCRAPE"), false, [this, game]
@@ -582,6 +638,12 @@ void GuiGameOptions::deleteGame(FileData* file)
 	auto sys = sourceFile->getSystem();
 	if (sys->isGroupChildSystem())
 		sys = sys->getParentGroupSystem();
+
+#ifdef __ANDROID__
+	// a game that is an app: only the game goes (the app is in the drawer again)
+	if (AndroidApps::isMarkedGame(sourceFile))
+		AndroidApps::onMarkedDeleted(sourceFile);
+#endif
 
 	// an app takes with it its pictures and its tile of Home
 	if (AppsView::isApp(sourceFile))

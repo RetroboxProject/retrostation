@@ -29,6 +29,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <set>
 
 // the directions that are held: the time before they repeat and the time between repeats
 
@@ -65,8 +66,13 @@ std::string AppsView::iconOf(FileData* game)
 std::vector<FileData*> AppsView::apps()
 {
 #ifdef __ANDROID__
-	// what is installed on the phone, already sorted
-	return AndroidApps::installed();
+	// what is installed on the phone, already sorted; the apps that are games are in that library
+	std::vector<FileData*> installed = AndroidApps::installed();
+	const std::set<std::string> marked = AndroidApps::markedComponents();
+	if (!marked.empty())
+		installed.erase(std::remove_if(installed.begin(), installed.end(), [&marked](FileData* app) { return marked.count(AndroidApps::componentOf(app)) != 0; }), installed.end());
+
+	return installed;
 #endif
 
 	std::vector<FileData*> list;

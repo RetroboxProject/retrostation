@@ -2,6 +2,7 @@
 
 #include <sstream>
 #include "AndroidEmulators.h"
+#include "AndroidApps.h"
 
 #include "FileData.h"
 #include "Gamelist.h"
@@ -383,6 +384,53 @@ namespace AndroidEmulators
 		return catalog().version;
 	}
 
+	// What both kinds of game have in common: the one that is open is closed, the chain of commands is run and the
+	// session of the new one starts. "label" is what the person is told when it cannot be started.
+	static bool begin(FileData* source, const std::string& chain, const std::string& label, std::string& error)
+	{
+		// Another game is open: it is closed first (what was played is added). An emulator that is running does not
+		// take the new game when it is started again (RetroArch keeps the one it has), and the frontend cannot know
+		// whether the old one is still alive.
+		if (sSession.active)
+		{
+			LOG(LogInfo) << "AndroidEmulators: a game is open, it is closed before the next one starts";
+			close();
+			// The system ends the process on its own time: the new start must not meet the old one (without root it
+			// does not end it at all, and waiting would be for nothing)
+			if (canClose())
+				std::this_thread::sleep_for(std::chrono::milliseconds(CLOSE_GRACE_MILLIS));
+		}
+
+		const int result = AndroidBridge::run(chain);
+		if (result == 0)
+		{
+			// Looked up again when it ends: the lists may be rebuilt meanwhile
+			sSession = Session();
+			sSession.systemName = source->getSystem()->getName();
+			sSession.path = source->getPath();
+			sSession.package = AndroidBridge::lastLaunchedPackage();
+			const bool access = AndroidBridge::hasUsageAccess();
+			sSession.usage = !sSession.package.empty() && access;
+			LOG(LogInfo) << "AndroidEmulators: package \"" << sSession.package << "\", usage access " << (access ? "given" : "not given");
+			sSession.launchedMillis = nowMillis();
+			sSession.checkedAt = time(nullptr);
+			sSession.active = true;
+			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
+
+			// Only with the usage access the game outlives the return to the frontend: that is when it is worth keeping
+			if (sSession.usage)
+				saveSession();
+			return true;
+		}
+
+		if (result == RESULT_NOT_FOUND)
+			error = label + " " + _("IS NOT INSTALLED");
+		else
+			error = _("THE EMULATOR COULD NOT BE STARTED") + ": " + label;
+
+		return false;
+	}
+
 	bool launch(FileData* game, std::string& error)
 	{
 		FileData* source = game->getSourceFileData();
@@ -391,6 +439,14 @@ namespace AndroidEmulators
 		{
 			error = _("THE GAME HAS NO SYSTEM");
 			return false;
+		}
+
+		// An app that is a game: started like any app, and followed like the game of an emulator
+		if (AndroidApps::isMarkedGame(source))
+		{
+			const std::string component = AndroidApps::componentOfMarked(source);
+			LOG(LogInfo) << "AndroidEmulators: the app " << component << " as a game";
+			return begin(source, "android-launch " + component, source->getName(), error);
 		}
 
 		const std::string emulatorName = source->getEmulator();
@@ -438,47 +494,7 @@ namespace AndroidEmulators
 
 		LOG(LogInfo) << "AndroidEmulators: " << emulator->label << " for " << source->getPath() << " (" << emulatorName << "/" << core << ")";
 
-		// Another game is open: it is closed first (what was played is added). An emulator that is running does not
-		// take the new game when it is started again (RetroArch keeps the one it has), and the frontend cannot know
-		// whether the old one is still alive.
-		if (sSession.active)
-		{
-			LOG(LogInfo) << "AndroidEmulators: a game is open, it is closed before the next one starts";
-			close();
-			// The system ends the process on its own time: the new start must not meet the old one (without root it
-			// does not end it at all, and waiting would be for nothing)
-			if (canClose())
-				std::this_thread::sleep_for(std::chrono::milliseconds(CLOSE_GRACE_MILLIS));
-		}
-
-		const int result = AndroidBridge::run(chain);
-		if (result == 0)
-		{
-			// Looked up again when it ends: the lists may be rebuilt meanwhile
-			sSession = Session();
-			sSession.systemName = source->getSystem()->getName();
-			sSession.path = source->getPath();
-			sSession.package = AndroidBridge::lastLaunchedPackage();
-			const bool access = AndroidBridge::hasUsageAccess();
-			sSession.usage = !sSession.package.empty() && access;
-			LOG(LogInfo) << "AndroidEmulators: package \"" << sSession.package << "\", usage access " << (access ? "given" : "not given");
-			sSession.launchedMillis = nowMillis();
-			sSession.checkedAt = time(nullptr);
-			sSession.active = true;
-			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
-
-			// Only with the usage access the game outlives the return to the frontend: that is when it is worth keeping
-			if (sSession.usage)
-				saveSession();
-			return true;
-		}
-
-		if (result == RESULT_NOT_FOUND)
-			error = emulator->label + " " + _("IS NOT INSTALLED");
-		else
-			error = _("THE EMULATOR COULD NOT BE STARTED") + ": " + emulator->label;
-
-		return false;
+		return begin(source, chain, emulator->label, error);
 	}
 
 	void onBackground()
