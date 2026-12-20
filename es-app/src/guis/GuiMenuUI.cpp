@@ -954,7 +954,7 @@ void GuiMenu::openUISettings()
 
 	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
 	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
-	// The clock and the battery are of the indicators: with the other two the rows say so when they are used
+	// The network and the battery are of the indicators: with the other two the rows say so when they are used
 	{
 		std::vector<std::pair<std::string, std::string>> tops = { { _("INDICATORS"), "indicators" }, { _("NOTHING"), "none" } };
 #ifdef __ANDROID__
@@ -965,7 +965,7 @@ void GuiMenu::openUISettings()
 		Window* window = mWindow;
 		const std::function<bool()> onlyIndicators = [window, top]
 		{
-			// (the classic interface has no such bar: the clock and the battery are the ones of the lists)
+			// (the classic interface has no such bar: they are the ones of the lists)
 			if (!ViewController::hasInstance() || !ViewController::get()->tabsEnabled() || top->getSelected() == "indicators")
 				return false;
 
@@ -973,7 +973,8 @@ void GuiMenu::openUISettings()
 			return true;
 		};
 
-		s->addSwitch(_("SHOW CLOCK"), "DrawClock", true)->setBlocked(onlyIndicators);
+		// (the clock is always among them; the network and the battery can be left out)
+		s->addSwitch(_("SHOW NETWORK INDICATOR"), "ShowNetworkIndicator", true)->setBlocked(onlyIndicators);
 
 		if (Utils::Platform::queryBatteryInformation().hasBattery)
 			s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
@@ -1026,8 +1027,7 @@ void GuiMenu::openUISettings()
 
 		if (s->getVariable("reloadGuiMenu"))
 		{
-			delete pthis;
-			window->pushGui(new GuiMenu(window));
+			GuiMenu::reopen(pthis, window);
 		}
 	});
 

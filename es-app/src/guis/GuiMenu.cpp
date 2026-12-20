@@ -145,16 +145,44 @@
 
 GuiMenu::~GuiMenu()
 {
-	ViewController::menuClosed();
+	if (!mHosted)
+		ViewController::menuClosed();
 }
 
-GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str())
+void GuiMenu::closeMenu()
+{
+	if (mHosted)
+		ViewController::get()->closeMenu();
+	else
+		delete this;
+}
+
+void GuiMenu::suspend()
+{
+	if (mLayout != nullptr)
+		mLayout->closeAll();
+}
+
+void GuiMenu::reopen(GuiMenu* menu, Window* window, bool animate)
+{
+	if (menu != nullptr && menu->mHosted && ViewController::hasInstance())
+	{
+		ViewController::get()->rebuildMenu();
+		return;
+	}
+
+	delete menu;
+	window->pushGui(new GuiMenu(window, animate));
+}
+
+GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str()), mHosted(hosted)
 {
 	if (SwitchLayout::enabled())
 		mLayout = std::unique_ptr<SwitchLayout>(new SwitchLayout(window, this));
 
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
-	ViewController::menuOpened();
+	if (!mHosted)
+		ViewController::menuOpened();
 	// MAIN MENU
 	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 
@@ -177,20 +205,18 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 	// Where the main screen can go from here: not offered in Home, which has its own ways (the dock)
 	if (ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_HOME)
 	{
-		MainTab tab = ViewController::get()->getTab();
+		MainTab tab = ViewController::get()->getContextTab();
 
 		if (GameSession::isActive() && tab != TAB_GAME)
 			addEntry(_("OPEN GAME"), false, [this]
 			{
-				delete this;
-				ViewController::menuNavigated();
+				if (!mHosted) { delete this; ViewController::menuNavigated(); }
 				ViewController::get()->goToTab(TAB_GAME);
 			}, "iconGame");
 
 		addEntry(_("HOME"), false, [this]
 		{
-			delete this;
-			ViewController::menuNavigated();
+			if (!mHosted) { delete this; ViewController::menuNavigated(); }
 			ViewController::get()->closeScreen(); // (the statistics, the gallery or the apps)
 			ViewController::get()->goToTab(TAB_HOME);
 		}, "iconHome");
@@ -198,8 +224,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 		if (tab == TAB_GAME)
 			addEntry(_("GAMES LIBRARY"), false, [this]
 			{
-				delete this;
-				ViewController::menuNavigated();
+				if (!mHosted) { delete this; ViewController::menuNavigated(); }
 				ViewController::get()->goToTab(TAB_LIBRARY);
 			}, "iconGames");
 	}
@@ -253,7 +278,7 @@ GuiMenu::GuiMenu(Window *window, bool animate) : GuiComponent(window), mMenu(win
 #endif
 
 		// the scraper is only for the games: the library has it, not Home, the stats or the others
-		if (!ViewController::get()->tabsEnabled() || ViewController::get()->getTab() == TAB_LIBRARY)
+		if (!ViewController::get()->tabsEnabled() || ViewController::get()->getContextTab() == TAB_LIBRARY)
 			addEntry(_("SCRAPER").c_str(), true, [this] { openScraperSettings(); }, "iconScraper");
 
 		if (SystemConf::getInstance()->getBool(Romm::CONF_ENABLED, false))
@@ -426,7 +451,7 @@ bool GuiMenu::input(InputConfig* config, Input input)
 
 	if((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("start", input)) && input.value != 0)
 	{
-		delete this;
+		closeMenu();
 		return true;
 	}
 
@@ -764,7 +789,7 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
-		delete this;
+		closeMenu();
 		return true;
 	}
 
@@ -779,6 +804,7 @@ void GuiMenu::render(const Transform4x4f& parentTrans)
 	else
 		GuiComponent::render(parentTrans);
 
-	if (getTag() == "statusmenu" && ViewController::hasInstance())
+	// (as a section of the main screen it has the indicators of the system already: the view draws them)
+	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
 		ViewController::get()->renderStatusBar(parentTrans, mLayout != nullptr);
 }

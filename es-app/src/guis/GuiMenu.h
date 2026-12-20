@@ -29,10 +29,17 @@ struct DecorationSetInfo
 class GuiMenu : public GuiComponent
 {
 public:
-        GuiMenu(Window* window, bool animate = true);
+        // hosted: the menu is the view of the main screen (MenuView), not a window over the views
+        GuiMenu(Window* window, bool animate = true, bool hosted = false);
         ~GuiMenu();
 
         bool input(InputConfig* config, Input input) override;
+
+        // The menu goes away: its settings that are open keep what was changed
+        void suspend();
+
+        // The menu is made again (what it offers changed): the same menu, new
+        static void reopen(GuiMenu* menu, Window* window, bool animate = true);
 
         void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
@@ -110,6 +117,8 @@ private:
 
         MenuComponent mMenu;
         std::shared_ptr<TextComponent> mVersion;
+        bool mHosted;
+        void closeMenu(); // (the menu is closed: it goes away, or gives the main screen back)
         std::unique_ptr<SwitchLayout> mLayout; // (the menu like the one of the Switch, when it is on)
 
 public:

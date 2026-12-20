@@ -26,21 +26,7 @@ namespace
 	const int REPEAT_DELAY = 400;
 	const int REPEAT_EVERY = 100;
 
-	// The sizes of the help strip, as the overlay has them (fractions of its unit)
-	const float HELP_HEIGHT = 0.0683f;
-	const float HELP_GLYPH = 0.0268f;
-	const float HELP_GAP = 0.0098f;
-	const float HELP_SPACE = 0.0244f;
-	const float BORDER = 0.0037f;
-
-	std::string sentenceCase(const std::string& label)
-	{
-		std::string text = Utils::String::toLower(label);
-		if (!text.empty() && (unsigned char)text[0] < 0x80)
-			text[0] = (char)toupper((unsigned char)text[0]);
-
-		return text;
-	}
+	const int SLIDE_TIME = 200; // ms of the move between the sections and the settings
 
 	// What each entry of the main menu is drawn with when the theme has no icon of its own for it
 	std::string defaultIcon(const std::string& name)
@@ -117,30 +103,25 @@ SwitchLayout::Capture::~Capture()
 
 SwitchLayout::SwitchLayout(Window* window, GuiComponent* owner)
 	: mWindow(window), mOwner(owner), mTouched(false), mFocusPane(false), mInInput(false), mCapturingEverything(false),
-	  mCursor(0), mScroll(0), mShown(-1), mWanted(0), mWaited(0), mHeld(0), mHeldTime(0)
+	  mCursor(0), mScroll(0), mShown(-1), mWanted(0), mWaited(0), mHeld(0), mHeldTime(0), mStyle(window), mSlide(0)
 {
 	const float w = (float)Renderer::getScreenWidth();
-	const float h = (float)Renderer::getScreenHeight();
-	const float unit = UiMetrics::unit();
 
-	mLine = std::max(1.0f, std::round(unit / 540.0f));
-	mBorder = std::max(2.0f, std::round(unit * BORDER));
-	mHelpH = std::round(unit * HELP_HEIGHT);
+	mLine = mStyle.line;
+	mBorder = mStyle.border;
+	mMargin = mStyle.margin;
+	mHeaderH = mStyle.headerH;
+	mNavTop = mStyle.top;
+	mNavBottom = mStyle.bottom;
+	mRowH = mStyle.rowH;
+	mIconSize = std::round(UiMetrics::medium() * 1.3f);
 
-	mMargin = std::round(w * 0.045f);
-	mHeaderH = std::round(h * 0.14f);
-	mNavW = std::round(w * 0.31f);
+	// the sections are wide while they are the ones that move and narrower when a section's settings are
+	mNavWide = std::round(w * 0.31f);
+	mNavNarrow = std::round(w * 0.22f);
+	mNavW = mNavWide;
 	mPaneX = mMargin + mNavW + std::round(w * 0.03f);
 	mPaneW = w - mPaneX - mMargin;
-
-	mHelpTop = h - std::round(h * 0.015f) - mHelpH;
-	mNavTop = mHeaderH + std::round(h * 0.03f);
-	mNavBottom = mHelpTop - mLine - std::round(h * 0.02f);
-
-	auto font = ThemeData::getMenuTheme()->Text.font;
-	mRowH = std::max(std::round(h * 0.085f), std::round(UiMetrics::medium() * 2.3f));
-	(void)font;
-	mIconSize = std::round(UiMetrics::medium() * 1.3f);
 }
 
 SwitchLayout::~SwitchLayout()
@@ -185,20 +166,10 @@ void SwitchLayout::addEntry(const std::string& name, bool arrow, const std::func
 
 void SwitchLayout::finish()
 {
-	auto theme = ThemeData::getMenuTheme();
-
-	auto font = UiMetrics::atLeast(theme->Title.font, std::round(UiMetrics::unit() * 0.028f * 1.2f));
-	mTitle = std::make_shared<TextComponent>(mWindow, mTitleText, font, theme->Text.color);
-	mTitle->setVerticalAlignment(ALIGN_CENTER);
-	mTitle->setPosition(mMargin, 0);
-	mTitle->setSize((float)Renderer::getScreenWidth() * 0.6f, mHeaderH - mLine);
+	mStyle.setTitle(mTitleText);
 
 	for (auto& entry : mEntries)
-	{
-		const float padding = std::round(mRowH * 0.4f);
-		const float icons = entry.icon != nullptr ? mIconSize + std::round(padding * 0.6f) : 0;
-		entry.label->setSize(mNavW - 2 * padding - icons, mRowH);
-	}
+		entry.label->setSize(0, mRowH); // (as wide as the text: what does not fit is cut)
 
 	mWanted = 0;
 	showSection(0);
@@ -259,6 +230,8 @@ void SwitchLayout::placePane()
 
 	const Vector2f size(mPaneW, mNavBottom - mNavTop);
 
+	list->setMinRowHeight(mRowH);
+
 	// (the menu of the settings lays its list out again when it changes, so this is also done on each frame)
 	if (list->getSize() != size)
 		list->setSize(size);
@@ -272,6 +245,7 @@ void SwitchLayout::focusPane(bool pane)
 	auto list = paneList();
 
 	mFocusPane = pane && list != nullptr;
+	mHeld = 0;
 
 	if (mFocusPane)
 		list->onFocusGained();
@@ -447,8 +421,28 @@ bool SwitchLayout::input(InputConfig* config, Input input)
 	return false;
 }
 
+void SwitchLayout::updateSlide(int deltaTime)
+{
+	const float target = mFocusPane ? 1.0f : 0.0f;
+	const float step = (float)deltaTime / SLIDE_TIME;
+
+	if (mSlide < target)
+		mSlide = std::min(target, mSlide + step);
+	else if (mSlide > target)
+		mSlide = std::max(target, mSlide - step);
+
+	const float w = (float)Renderer::getScreenWidth();
+	const float e = mSlide * mSlide * (3.0f - 2.0f * mSlide);
+
+	mNavW = std::round(mNavWide + (mNavNarrow - mNavWide) * e);
+	mPaneX = mMargin + mNavW + std::round(w * 0.03f);
+	mPaneW = w - mPaneX - mMargin;
+}
+
 void SwitchLayout::update(int deltaTime)
 {
+	updateSlide(deltaTime);
+
 	for (auto gui : mDiscard)
 		delete gui;
 
@@ -489,23 +483,29 @@ void SwitchLayout::renderNav(const Transform4x4f& trans)
 {
 	const float padding = std::round(mRowH * 0.4f);
 	const int visible = std::max(1, (int)((mNavBottom - mNavTop) / mRowH));
+	auto theme = ThemeData::getMenuTheme();
+
+	// (what does not fit when the sections are narrower is cut)
+	const Vector3f offset = trans.translation();
+	Renderer::pushClipRect(Vector2i((int)(offset.x() + mMargin), (int)(offset.y() + mNavTop)), Vector2i((int)mNavW, (int)(mNavBottom - mNavTop)));
 
 	for (int i = mScroll; i < (int)mEntries.size() && i < mScroll + visible; i++)
 	{
 		const float y = mNavTop + (i - mScroll) * mRowH;
+		const bool active = i == mCursor && !mFocusPane;
 
 		if (i == mCursor)
 		{
 			Renderer::setMatrix(trans);
-			Renderer::drawRect(mMargin, y, mNavW, mRowH, faintText(0x1A));
 
-			// the border is thick and of the color that marks the selection, and fainter when the settings have the focus
-			unsigned int color = menuSelectionColor();
-			if (mFocusPane)
-				color = (color & 0xFFFFFF00) | ((color & 0xFF) / 3);
-
-			drawFrame(mMargin, y, mNavW, mRowH, mBorder, color);
+			// solid while the sections are the ones that move; an outline when it is the settings
+			if (active)
+				Renderer::drawRect(mMargin, y, mNavW, mRowH, menuSelectionColor());
+			else
+				drawFrame(mMargin, y, mNavW, mRowH, mBorder, menuSelectionColor());
 		}
+
+		const unsigned int color = active ? menuSelectionTextColor() : theme->Text.color;
 
 		auto label = mEntries[i].label;
 		float x = mMargin + padding;
@@ -513,16 +513,18 @@ void SwitchLayout::renderNav(const Transform4x4f& trans)
 		if (mEntries[i].icon != nullptr)
 		{
 			auto icon = mEntries[i].icon;
-			icon->setColorShift(i == mCursor && !mFocusPane ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
+			icon->setColorShift(color);
 			icon->setPosition(x, y + std::round((mRowH - mIconSize) / 2.0f));
 			icon->render(trans);
 			x += mIconSize + std::round(padding * 0.6f);
 		}
 
+		label->setColor(color);
 		label->setPosition(x, y);
-		label->setColor(i == mCursor && !mFocusPane ? menuSelectionTextColor() : ThemeData::getMenuTheme()->Text.color);
 		label->render(trans);
 	}
+
+	Renderer::popClipRect();
 }
 
 std::vector<HelpPrompt> SwitchLayout::helpPrompts()
@@ -544,105 +546,9 @@ std::vector<HelpPrompt> SwitchLayout::helpPrompts()
 	return prompts;
 }
 
-// The help is drawn here, under a separator and to the right, with the sizes of the overlay
-void SwitchLayout::updateHelp()
-{
-	const auto prompts = helpPrompts();
-
-	std::string key;
-	for (const auto& prompt : prompts)
-		key += prompt.first + "\x1f" + prompt.second + "\x1e";
-
-	if (key == mHelpKey)
-		return;
-
-	mHelpKey = key;
-	mHelp.clear();
-
-	const float unit = UiMetrics::unit();
-	const float glyph = std::round(unit * HELP_GLYPH);
-	const float gap = std::round(unit * HELP_GAP);
-
-	auto theme = ThemeData::getMenuTheme();
-	auto font = UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small());
-	const unsigned int color = theme->Text.color;
-
-	HelpStyle style;
-
-	for (const auto& prompt : prompts)
-	{
-		HelpItem item;
-
-		std::string label = sentenceCase(prompt.second);
-		const float textWidth = std::ceil(font->sizeText(label).x());
-
-		auto icon = style.iconMap.find(prompt.first);
-		if (icon != style.iconMap.cend() && !icon->second.empty())
-		{
-			item.glyph = std::make_shared<ImageComponent>(mWindow);
-			item.glyph->setImage(icon->second);
-			item.glyph->setMaxSize(glyph, glyph);
-			item.glyph->setColorShift(color);
-		}
-
-		item.text = std::make_shared<TextComponent>(mWindow, label, font, color);
-		item.text->setVerticalAlignment(ALIGN_CENTER);
-		item.text->setSize(textWidth + 2, mHelpH);
-
-		item.width = (item.glyph != nullptr ? glyph + gap : 0) + textWidth;
-		mHelp.push_back(item);
-	}
-}
-
-void SwitchLayout::renderHelp(const Transform4x4f& trans)
-{
-	updateHelp();
-
-	const float w = (float)Renderer::getScreenWidth();
-	const float unit = UiMetrics::unit();
-	const float glyph = std::round(unit * HELP_GLYPH);
-	const float gap = std::round(unit * HELP_GAP);
-	const float space = std::round(unit * HELP_SPACE);
-
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(mMargin, mHelpTop - mLine, w - 2 * mMargin, mLine, faintText(0x40));
-
-	float used = 0;
-	for (size_t i = 0; i < mHelp.size(); i++)
-		used += mHelp[i].width + (i > 0 ? space : 0);
-
-	float x = w - mMargin - used;
-	for (auto& item : mHelp)
-	{
-		if (item.glyph != nullptr)
-		{
-			item.glyph->setPosition(x, mHelpTop + std::round((mHelpH - glyph) / 2.0f));
-			item.glyph->render(trans);
-			x += glyph + gap;
-		}
-
-		item.text->setPosition(x, mHelpTop);
-		item.text->render(trans);
-		x += item.width - (item.glyph != nullptr ? glyph + gap : 0) + space;
-	}
-}
-
 void SwitchLayout::render(const Transform4x4f& trans)
 {
-	const float w = (float)Renderer::getScreenWidth();
-	const float h = (float)Renderer::getScreenHeight();
-
-	Renderer::setMatrix(trans);
-
-	// the panel of the menus of the theme (the plain white of a theme that has none counts as dark, as it does everywhere)
-	Renderer::drawRect(0, 0, w, h, menuPanelColor() | 0xFF);
-
-	// the title, over a separator
-	if (mTitle != nullptr)
-		mTitle->render(trans);
-
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(mMargin, mHeaderH - mLine, w - 2 * mMargin, mLine, faintText(0x40));
+	mStyle.renderFrame(trans);
 
 	renderNav(trans);
 
@@ -652,5 +558,5 @@ void SwitchLayout::render(const Transform4x4f& trans)
 		paneList()->render(trans);
 	}
 
-	renderHelp(trans);
+	mStyle.renderHelp(trans, helpPrompts());
 }

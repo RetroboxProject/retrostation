@@ -91,6 +91,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSideMenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSwitchLayout.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/SwitchStyle.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGalleryCalendar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.h		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.h
@@ -183,6 +184,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatusBar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GalleryView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/AppsView.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MenuView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatsView.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.h
@@ -268,6 +270,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSideMenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSwitchLayout.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/SwitchStyle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGalleryCalendar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.cpp		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.cpp	
@@ -359,6 +362,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatusBar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GalleryView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/AppsView.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MenuView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatsView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.cpp

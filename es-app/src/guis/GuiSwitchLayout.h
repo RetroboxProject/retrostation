@@ -7,6 +7,7 @@
 #include "components/TextComponent.h"
 #include "HelpPrompt.h"
 #include "InputConfig.h"
+#include "guis/SwitchStyle.h"
 #include "math/Transform4x4f.h"
 #include <functional>
 #include <memory>
@@ -36,6 +37,9 @@ public:
 	void finish();
 
 	bool input(InputConfig* config, Input input);
+
+	// The settings that are open are closed (keeping what was changed in them)
+	void closeAll() { closePanes(); mFocusPane = false; mShown = -1; }
 	void update(int deltaTime);
 	void render(const Transform4x4f& trans);
 
@@ -48,13 +52,6 @@ private:
 		bool preview;
 		std::shared_ptr<TextComponent> label;
 		std::shared_ptr<ImageComponent> icon;
-	};
-
-	struct HelpItem
-	{
-		std::shared_ptr<ImageComponent> glyph;
-		std::shared_ptr<TextComponent> text;
-		float width;
 	};
 
 	// While it is alive, the settings pushed go to the panel
@@ -78,9 +75,8 @@ private:
 	void focusPane(bool pane);
 	void placePane();
 	void moveCursor(int amount);
-	void updateHelp();
+	void updateSlide(int deltaTime);
 	void renderNav(const Transform4x4f& trans);
-	void renderHelp(const Transform4x4f& trans);
 	std::vector<HelpPrompt> helpPrompts();
 	std::shared_ptr<ComponentList> paneList() const;
 
@@ -88,7 +84,6 @@ private:
 	GuiComponent* mOwner;
 	std::vector<Entry> mEntries;
 	std::string mTitleText;
-	std::shared_ptr<TextComponent> mTitle;
 
 	std::vector<GuiSettings*> mPanes; // the section (the pages that it opens are not here: they are over everything)
 	std::vector<GuiComponent*> mDiscard;
@@ -104,11 +99,11 @@ private:
 	int mHeld;          // the direction of the button held, to repeat it
 	int mHeldTime;
 
-	std::vector<HelpItem> mHelp;
-	std::string mHelpKey;
+	SwitchStyle mStyle;
+	float mSlide;       // 0: the sections have their width; 1: narrower, as the settings of one are open
 
 	// the layout, in pixels
-	float mMargin, mHeaderH, mNavW, mIconSize, mNavTop, mNavBottom, mRowH, mPaneX, mPaneW, mHelpTop, mHelpH, mLine, mBorder;
+	float mMargin, mHeaderH, mNavWide, mNavNarrow, mNavW, mIconSize, mNavTop, mNavBottom, mRowH, mPaneX, mPaneW, mLine, mBorder;
 };
 
 #endif

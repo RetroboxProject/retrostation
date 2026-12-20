@@ -467,7 +467,11 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 float ComponentList::getRowHeight(const ComponentListRow& row) const
 {
-	return getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale();
+	float height = getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale();
+	if (!row.group && height > 0 && height < mMinRowHeight)
+		height = mMinRowHeight;
+
+	return height;
 }
 
 float ComponentList::getNaturalRowHeight(const ComponentListRow& row) const

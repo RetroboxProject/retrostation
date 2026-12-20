@@ -6,6 +6,7 @@
 #include "Window.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
+#include "guis/GuiSwitchLayout.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiMsgBox.h"
@@ -22,6 +23,9 @@ GuiSettings::GuiSettings(Window* window,
 	bool tabbedUI) : GuiComponent(window), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
 {
 	addChild(&mMenu);
+
+	mTitleText = title;
+	mPlainPage = tabbedUI || (!customButton.empty() && func != nullptr && customButton != "-----");
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
@@ -132,7 +136,13 @@ bool GuiSettings::input(InputConfig* config, Input input)
 		return true;
 	}
 	
-	return GuiComponent::input(config, input);
+	const bool handled = GuiComponent::input(config, input);
+
+	// (the buttons of the menu are not drawn in a page of its own, so the cursor does not go to them)
+	if (usesPageStyle() && mMenu.isCursorToButtons())
+		mMenu.setCursorToList();
+
+	return handled;
 }
 
 HelpStyle GuiSettings::getHelpStyle()
@@ -146,6 +156,15 @@ HelpStyle GuiSettings::getHelpStyle()
 }
 
 std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
+{
+	// (the page that is drawn over the whole screen has its own help: the window draws none)
+	if (usesPageStyle())
+		return std::vector<HelpPrompt>();
+
+	return collectPrompts();
+}
+
+std::vector<HelpPrompt> GuiSettings::collectPrompts()
 {
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
@@ -477,8 +496,48 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 }
 
 // (the menus of Start and Select show the indicators of the system over the library)
+bool GuiSettings::usesPageStyle() const
+{
+	return !mPlainPage && SwitchLayout::enabled();
+}
+
+void GuiSettings::renderPage(const Transform4x4f& parentTrans)
+{
+	Transform4x4f trans = parentTrans * getTransform();
+
+	if (mPageStyle == nullptr)
+		mPageStyle.reset(new SwitchStyle(mWindow));
+
+	mPageStyle->setTitle(mTitleText);
+	mPageStyle->renderFrame(trans);
+
+	// the list takes the page; the buttons that the menu has are not there (the page closes with B)
+	auto list = mMenu.getList();
+	const Vector2f size((float)Renderer::getScreenWidth() - 2 * mPageStyle->margin, mPageStyle->bottom - mPageStyle->top);
+
+	list->setMinRowHeight(mPageStyle->rowH);
+	if (list->getSize() != size)
+		list->setSize(size);
+	if (list->getPosition().x() != mPageStyle->margin || list->getPosition().y() != mPageStyle->top)
+		list->setPosition(mPageStyle->margin, mPageStyle->top);
+
+	list->render(trans);
+
+	mPageStyle->renderHelp(trans, collectPrompts());
+
+	// (the indicators of the system go over it, as they do over the menu of the sections)
+	if (ViewController::hasInstance())
+		ViewController::get()->renderStatusBar(parentTrans, true);
+}
+
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
+	if (usesPageStyle())
+	{
+		renderPage(parentTrans);
+		return;
+	}
+
 	GuiComponent::render(parentTrans);
 	if (getTag() == "statusmenu" && ViewController::hasInstance())
 		ViewController::get()->renderStatusBar(parentTrans);

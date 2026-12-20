@@ -80,12 +80,15 @@ void GuiRommSettings::onIntegrationToggled(Window* window)
 	}
 
 	// Otherwise only the main menu changes : rebuild it so the RomM entry appears / disappears
+	if (ViewController::hasInstance() && ViewController::get()->getTab() == TAB_MENU)
+	{
+		ViewController::get()->rebuildMenu();
+		return;
+	}
+
 	GuiComponent* top = window->peekGui();
 	if (dynamic_cast<GuiMenu*>(top) != nullptr)
-	{
-		delete top;
-		window->pushGui(new GuiMenu(window, false));
-	}
+		GuiMenu::reopen(static_cast<GuiMenu*>(top), window, false);
 }
 
 static std::string accountText(const RommConfig& config)

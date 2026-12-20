@@ -2191,8 +2191,7 @@ void GuiMenu::openSystemSettings()
 
 		if (s->getVariable("reloadGuiMenu"))
 		{
-			delete pthis;
-			window->pushGui(new GuiMenu(window, false));
+			GuiMenu::reopen(pthis, window, false);
 		}
 	});
 

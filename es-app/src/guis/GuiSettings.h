@@ -4,6 +4,8 @@
 
 #include "components/MenuComponent.h"
 #include "guis/GuiFileBrowser.h"
+#include "guis/SwitchStyle.h"
+#include <memory>
 
 class SwitchComponent;
 
@@ -118,7 +120,7 @@ public:
 	void update(int deltaTime) override;
 	void setVariable(const std::string name, bool value) { mVariableMap[name] = value; }
 
-	void setTitle(const std::string title) { mMenu.setTitle(title); }
+	void setTitle(const std::string title) { mTitleText = title; mMenu.setTitle(title); }
 	void setSubTitle(const std::string text) { mMenu.setSubTitle(text); }
 	void setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle = false) { mMenu.setTitleImage(titleImage, replaceTitle); }
 
@@ -138,7 +140,18 @@ protected:
 
 	MenuComponent mMenu;
 
+	// The prompts of the buttons of this page (the window gets none when the page draws them itself)
+	std::vector<HelpPrompt> collectPrompts();
+
 private:
+	// With the menus like the Switch's, the pages that are not in a panel are drawn over the whole screen: the title, the list
+	// and the help of the buttons as the overlay has them
+	bool usesPageStyle() const;
+	void renderPage(const Transform4x4f& parentTrans);
+
+	std::unique_ptr<SwitchStyle> mPageStyle;
+	std::string mTitleText;
+	bool mPlainPage = false; // (it has tabs or buttons of its own: drawn as it was)
 	std::function<void(GuiSettings*)> mOnDestroy;
 	bool mDoSave = true;
 
