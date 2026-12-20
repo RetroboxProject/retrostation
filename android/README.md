@@ -220,6 +220,11 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     to end the emulator (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind
     this app when it is asked, so the system may do it). Launching another game closes the open one first (and waits
     0.6 s: an emulator that is still running keeps the game it has when it is started again).
+  - The open game is kept in `android_session.txt` (in the user folder of the frontend: system, path, package, launch
+    time, seconds counted). The system may end the frontend while the emulator goes on (and the activity ends the
+    process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the
+    emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice) and
+    shows the notification again. A session older than 12 hours is dropped.
   - While a game is open (with the usage access) a **notification** stays (`NowPlaying.kt`, started and removed by
     the commands `android-notify <package> <title>` and `android-unnotify`). Tapping it brings the frontend back
     (`ActivityManager.moveTaskToFront` on the task that exists: a second activity would be a second SDL window,

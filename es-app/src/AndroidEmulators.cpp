@@ -20,6 +20,8 @@
 #include <pugixml.hpp>
 
 #include <chrono>
+#include <cstdio>
+#include <fstream>
 #include <ctime>
 #include <map>
 #include <thread>
@@ -193,6 +195,36 @@ namespace
 
 	Session sSession;
 
+	// A game that is open outlives this process: the system ends the frontend when it likes (and this app ends it
+	// itself when its activity is destroyed), while the emulator keeps going. What identifies the session is kept in
+	// a file, and the next start finds the game again and adds what the emulator was in front in the meantime.
+	// Only with the usage access: without it nothing is known about the emulator.
+	const char* SESSION_FILE = "android_session.txt";
+
+	// A session older than this is not picked up again: after that long the emulator has most likely been used for
+	// something else, and the time in front would not be of this game
+	const long long RESTORE_MAX_AGE_MILLIS = 12LL * 60 * 60 * 1000;
+
+	std::string sessionFile()
+	{
+		return Paths::getUserEmulationStationPath() + "/" + SESSION_FILE;
+	}
+
+	void saveSession()
+	{
+		if (!sSession.active || !sSession.usage)
+			return;
+
+		std::ofstream out(sessionFile(), std::ios::trunc);
+		out << sSession.systemName << '\n' << sSession.path << '\n' << sSession.package << '\n'
+			<< sSession.launchedMillis << '\n' << sSession.countedSeconds << '\n';
+	}
+
+	void forgetSession()
+	{
+		std::remove(sessionFile().c_str());
+	}
+
 	// Under this the session is a launch that did not work, not a game
 	const long MINIMUM_PLAYED_SECONDS = 10;
 
@@ -316,12 +348,14 @@ namespace
 			const long extra = seconds - sSession.countedSeconds;
 			addPlayTime(sSession, extra, static_cast<time_t>(now / 1000 - extra), static_cast<time_t>(now / 1000));
 			sSession.countedSeconds = seconds;
+			saveSession();
 		}
 
 		if (front.destroyed && !front.inFront)
 		{
 			LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " is closed, the game is over: " << sSession.path;
 			sSession.active = false;
+			forgetSession();
 			hideNotification();
 		}
 	}
@@ -442,7 +476,10 @@ namespace AndroidEmulators
 
 			// Only with the usage access the game outlives the return to the frontend: that is when it is worth showing
 			if (sSession.usage)
+			{
+				saveSession();
 				showNotification(sSession.package, source->getName());
+			}
 			return true;
 		}
 
@@ -558,8 +595,45 @@ namespace AndroidEmulators
 		}
 
 		sSession = Session();
+		forgetSession();
 		hideNotification();
 		return true;
+	}
+
+	void restore()
+	{
+		std::ifstream in(sessionFile());
+		if (!in)
+			return;
+
+		Session session;
+		std::getline(in, session.systemName);
+		std::getline(in, session.path);
+		std::getline(in, session.package);
+		in >> session.launchedMillis >> session.countedSeconds;
+
+		const bool complete = !in.fail() && !session.systemName.empty() && !session.path.empty() && !session.package.empty();
+		in.close();
+
+		FileData* game = complete ? findGame(session) : nullptr;
+		if (game == nullptr || !AndroidBridge::hasUsageAccess() || nowMillis() - session.launchedMillis > RESTORE_MAX_AGE_MILLIS)
+		{
+			LOG(LogInfo) << "AndroidEmulators: the game that was open is not picked up again: " << session.path;
+			forgetSession();
+			return;
+		}
+
+		session.usage = true;
+		session.active = true;
+		session.checkedAt = time(nullptr);
+		sSession = session;
+		LOG(LogInfo) << "AndroidEmulators: the game that was open is still open: " << session.path << " (" << session.countedSeconds << " seconds counted)";
+
+		// What the emulator was in front while this app was gone
+		refresh();
+
+		if (sSession.active)
+			showNotification(sSession.package, game->getName());
 	}
 
 	bool isRunning(FileData* game)

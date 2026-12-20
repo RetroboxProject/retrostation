@@ -48,6 +48,11 @@ namespace AndroidEmulators
 	//  - Without it, the game is over here and the time away from this app is what counts (also from 10 seconds).
 	void onForeground();
 
+	// At the start of this app, once the games are loaded: a game that was open when it ended (the emulator is
+	// another app and goes on) is open again, and the time that the emulator was in front meanwhile is added.
+	// Only with the usage access.
+	void restore();
+
 	// Asks the system now and then while a game is open (with the usage access), so the end of the emulator
 	// is noticed while the frontend is in front. Called by the main loop.
 	void update();

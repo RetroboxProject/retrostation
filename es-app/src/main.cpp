@@ -835,6 +835,9 @@ int main(int argc, char* argv[])
 
 	SystemScreenSaver screensaver(&window);
 	CollectionSystemManager::init(&window);
+#ifdef __ANDROID__
+	AndroidEmulators::restore(); // (a game that was open before this start)
+#endif
 	
 	Zaparoo::checkZaparooEnabledAsync();
 	PowerSaver::init();
