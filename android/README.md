@@ -62,7 +62,8 @@ Fonts differ from the desktop build:
 
 | Path | What it is |
 | --- | --- |
-| `app/src/main/AndroidManifest.xml` | `HOME` + `DEFAULT` + `LAUNCHER` intent filter, package visibility (`<queries>`), storage permission |
+| `app/src/main/AndroidManifest.xml` | `HOME` + `DEFAULT` intent filter of `StationActivity`, `LAUNCHER` filter of `EntryActivity`, package visibility (`<queries>`), storage permission |
+| `.../EntryActivity.kt` | What the icon starts: it starts `StationActivity` as a home app (the HOME category alone) and ends. A `StationActivity` started any other way (`am start -n`) is in another kind of task than the one the home button starts, and the two would be two frontends in one process |
 | `.../StationApp.kt` | Lives as long as the process: attaches the bridge, follows installs and removals, trims the icon cache |
 | `.../StationActivity.kt` | `SDLActivity` subclass. Passes `--home <dir>` to `SDL_main()` |
 | `.../AppCatalog.kt` | The launcher apps and their icons, asked to `PackageManager` on demand (list cached per version, icons in an LRU cache in memory) |
@@ -219,6 +220,10 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     (`android-resume <package>`, the launcher intent of the package), and closing it from the frontend asks the system
     to end the emulator (`android-kill <package>`, permission `KILL_BACKGROUND_PROCESSES`; the emulator is behind
     this app when it is asked, so the system may do it). Launching another game closes the open one first.
+- **Starting it from a shell:** `adb shell am start -n org.retrobox.retrostation/.EntryActivity` (what Run in Android
+  Studio does). Starting `.StationActivity` directly makes a task of the usual kind, and the home button then starts a
+  second copy of it: use `adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n
+  org.retrobox.retrostation/.StationActivity` to start it by hand as the system does.
 - **Home button:** with this app as the home app, the home button of Android comes back to it from any
   emulator (`StationActivity.onNewIntent`). Menu > GAME SETTINGS > HOME APP asks to make it so (the dialog of the
   system, or the settings of the home app when there is none).
