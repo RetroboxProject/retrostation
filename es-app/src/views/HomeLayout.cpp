@@ -301,60 +301,6 @@ namespace HomeLayout
 		}
 	}
 
-	bool move(std::vector<Tile>& tiles, int index, int dcol, int drow)
-	{
-		if (index < 0 || index >= (int)tiles.size())
-			return false;
-
-		fix(tiles);
-		std::vector<Cell> cells = place(tiles);
-		const Cell from = cells[index];
-		const int col = from.col + dcol, row = from.row + drow;
-
-		if (col < 0 || row < 0 || row + from.h > ROWS || col + from.w > MAX_COLUMNS)
-			return false;
-
-		// what is in the way
-		std::vector<int> blocking;
-		for (int i = 0; i < (int)cells.size(); i++)
-		{
-			if (i == index)
-				continue;
-
-			const Cell& o = cells[i];
-			if (col < o.col + o.w && o.col < col + from.w && row < o.row + o.h && o.row < row + from.h)
-				blocking.push_back(i);
-		}
-
-		if (blocking.empty())
-		{
-			tiles[index].col = col;
-			tiles[index].row = row;
-			return true;
-		}
-
-		// one tile: it takes the place that was left, if it fits there
-		if (blocking.size() != 1)
-			return false;
-
-		const int other = blocking[0];
-		const Cell& o = cells[other];
-		std::set<std::pair<int, int>> used;
-		for (int i = 0; i < (int)cells.size(); i++)
-			if (i != index && i != other)
-				take(used, cells[i].col, cells[i].row, cells[i].w, cells[i].h);
-
-		take(used, col, row, from.w, from.h);
-		if (!fits(used, from.col, from.row, o.w, o.h))
-			return false;
-
-		tiles[index].col = col;
-		tiles[index].row = row;
-		tiles[other].col = from.col;
-		tiles[other].row = from.row;
-		return true;
-	}
-
 	bool relocate(std::vector<Tile>& tiles, int index, int col, int row)
 	{
 		if (index < 0 || index >= (int)tiles.size())

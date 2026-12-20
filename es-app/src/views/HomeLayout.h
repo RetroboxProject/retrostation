@@ -93,11 +93,8 @@ namespace HomeLayout
 	// Keeps in each tile the place it was given, so it stays where it is when others are added or removed
 	void fix(std::vector<Tile>& tiles);
 
-	// Moves a tile by cells (the grid has gaps). If it would land on one tile, they change places when that fits;
-	// false when it did not move (the edge of the grid, or something in the way)
-	bool move(std::vector<Tile>& tiles, int index, int dcol, int drow);
-
-	// Puts a tile with its top left corner on (col, row), over whatever is there: the tiles it lands on are moved to the nearest
+	// Puts a tile with its top left corner on (col, row), over whatever is there (it is what both a drag and a step of the
+	// buttons use to move a tile): the tiles it lands on are moved to the nearest
 	// free place (the one it leaves, if that is the closest), and the others stay. False, with nothing changed, when it does not
 	// fit in the grid or the tiles it covers have nowhere to go.
 	bool relocate(std::vector<Tile>& tiles, int index, int col, int row);

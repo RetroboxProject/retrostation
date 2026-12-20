@@ -152,8 +152,9 @@ private:
 	int handleAt(int x, int y) const;
 	void updateHandleDrag(int x, int y);
 	bool tryRect(int index, int col, int row, int w, int h);
+	bool moveTileTo(int index, int col, int row, const std::vector<HomeLayout::Tile>& base);
+	void touchTile(int tile);
 	Renderer::Rect plusRect() const;
-	bool sideAreaAt(int x, int y) const;
 	bool inPanelAt(int x, int y) const;
 	void renderEditing(const Transform4x4f& trans);
 	void resizeSelectedTile(int dw, int dh);
@@ -232,6 +233,7 @@ private:
 	int mLiftTile = -1;
 	int mDragTile = -1;
 	int mHandle = -1;
+	int mLastTouched = -1;  // the tile that was touched last: where the cursor goes when the editing ends
 	int mHandleHover = -1;  // the handle under the mouse
 	float mSelectFlash = 0; // a tile that was just chosen lights up for a moment (1 to 0)
 	int mDragX = 0, mDragY = 0;

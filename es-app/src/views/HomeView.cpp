@@ -1348,13 +1348,13 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
+	HomeLayout::fix(mTiles);
 	const HomeLayout::Tile before = mTiles[mTileSelected];
-	HomeLayout::Tile& tile = mTiles[mTileSelected];
 
 	// at one cell the side is the one the direction points to
-	if (dw != 0 && tile.w <= 1)
+	if (dw != 0 && before.w <= 1)
 		mResizeFromLeft = dw < 0;
-	if (dh != 0 && tile.h <= 1)
+	if (dh != 0 && before.h <= 1)
 		mResizeFromTop = dh < 0;
 	updateEditHint();
 
@@ -1362,50 +1362,35 @@ void HomeView::resizeSelectedTile(int dw, int dh)
 	const int growW = mResizeFromLeft ? -dw : dw;
 	const int growH = mResizeFromTop ? -dh : dh;
 
-	tile.w += growW;
-	tile.h += growH;
-	HomeLayout::clampSize(tile);
-
-	bool valid = tile.w == before.w + growW && tile.h == before.h + growH;
-
-	if (valid)
-	{
-		if (mResizeFromLeft)
-			tile.col -= growW;
-		if (mResizeFromTop)
-			tile.row -= growH;
-		valid = tile.col >= 0 && tile.row >= 0;
-	}
-
-	// the now playing tile keeps a shape between 1:2 and 2:1
-	if (valid && tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
-		valid = false;
-
-	if (valid)
-	{
-		std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);
-		for (size_t i = 0; i < mTiles.size() && valid; i++)
-			if (cells[i].col != mTiles[i].col || cells[i].row != mTiles[i].row)
-				valid = false;
-	}
-
-	if (!valid)
-	{
-		tile = before;
-		return;
-	}
-
-	applyTiles();
+	// (the limits are the ones of the handles: see tryRect)
+	tryRect(mTileSelected, before.col - (mResizeFromLeft ? growW : 0), before.row - (mResizeFromTop ? growH : 0), before.w + growW, before.h + growH);
 }
 
-// One cell in that direction, if there is room (or a tile that can take the place it leaves)
+// One cell in that direction: the same as dropping the tile there (see moveTileTo)
 void HomeView::moveSelectedTile(HomeLayout::Direction direction)
 {
-	int dcol = direction == HomeLayout::Direction::Left ? -1 : direction == HomeLayout::Direction::Right ? 1 : 0;
-	int drow = direction == HomeLayout::Direction::Up ? -1 : direction == HomeLayout::Direction::Down ? 1 : 0;
+	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+		return;
 
-	if (HomeLayout::move(mTiles, mTileSelected, dcol, drow))
-		applyTiles();
+	const int dcol = direction == HomeLayout::Direction::Left ? -1 : direction == HomeLayout::Direction::Right ? 1 : 0;
+	const int drow = direction == HomeLayout::Direction::Up ? -1 : direction == HomeLayout::Direction::Down ? 1 : 0;
+
+	HomeLayout::fix(mTiles);
+	const HomeLayout::Cell here = HomeLayout::place(mTiles)[mTileSelected];
+	moveTileTo(mTileSelected, here.col + dcol, here.row + drow, mTiles);
+}
+
+// The one way a tile is moved, with the buttons or with a finger: it goes to (col, row) over the tiles that were as `base`
+// (what is in the way makes room: see HomeLayout::relocate). False when it does not fit there; nothing changes then.
+bool HomeView::moveTileTo(int index, int col, int row, const std::vector<HomeLayout::Tile>& base)
+{
+	std::vector<HomeLayout::Tile> test = base;
+	if (!HomeLayout::relocate(test, index, col, row))
+		return false;
+
+	mTiles = test;
+	applyTiles();
+	return true;
 }
 
 // The picture of the tile: a preview of each one the game has (the usual one, those of its media, those scraped
@@ -1951,12 +1936,13 @@ void HomeView::update(int deltaTime)
 			if (mLiftTile < 0 && mPressMs >= LIFT_MS)
 			{
 				mLiftTile = tile;
+				mLastTouched = tile;
 				mSelectFlash = 1.0f;
 				Sound::navigation(Sound::Nav::Scroll);
 			}
 
 		}
-		else if (mPressMs >= EMPTY_HOLD_MS && mTileMode == TileMode::None && (inPanelAt(mPointer.pressX, mPointer.pressY) || sideAreaAt(mPointer.pressX, mPointer.pressY)))
+		else if (mPressMs >= EMPTY_HOLD_MS && mTileMode == TileMode::None && inPanelAt(mPointer.pressX, mPointer.pressY))
 		{
 			mPointer.cancel();
 			mWindow->releaseMouseCapture();
@@ -2351,18 +2337,6 @@ bool HomeView::inPanelAt(int x, int y) const
 	return x >= view.x && x < view.x + view.w && y >= view.y && y < view.y + view.h;
 }
 
-// What is under the tiles, at the sides of the dock: touching it ends the editing, and holding it begins it
-bool HomeView::sideAreaAt(int x, int y) const
-{
-	const Renderer::Rect view = viewport();
-	const Renderer::Rect dock = dockRect();
-
-	if (y < view.y + view.h || scrollbarAt(x, y))
-		return false;
-
-	return x < dock.x || x >= dock.x + dock.w;
-}
-
 void HomeView::beginEdit(int selected)
 {
 	if (mTileMode != TileMode::None)
@@ -2372,11 +2346,25 @@ void HomeView::beginEdit(int selected)
 	LOG(LogInfo) << "Home: editing the tiles (selected " << selected << ")";
 	mTileMode = TileMode::Edit;
 	mDockFocus = false;
+	mLastTouched = selected >= 0 ? selected : mTileSelected; // (nothing touched yet: the one the cursor was on)
 	mTileSelected = selected;
 	mLiftTile = mDragTile = mHandle = -1;
 	updateEditHint();
 	ViewController::get()->updateHelpPrompts();
 	Sound::navigation(Sound::Nav::Scroll);
+}
+
+// A tile was touched: it is the one the cursor is on (and the one the editing leaves it on)
+void HomeView::touchTile(int tile)
+{
+	if (tile < 0 || tile >= (int)mCells.size())
+		return;
+
+	mTileSelected = tile;
+	mLastTouched = tile;
+	mCursorCol = mCells[tile].col;
+	mCursorRow = mCells[tile].row;
+	mSelectFlash = 1.0f;
 }
 
 void HomeView::endEdit()
@@ -2386,6 +2374,16 @@ void HomeView::endEdit()
 
 	mTileMode = TileMode::None;
 	mLiftTile = mDragTile = mHandle = -1;
+
+	// the cursor stays on the tile that was touched last, or on the first one if none was
+	const int target = mLastTouched >= 0 && mLastTouched < (int)mCells.size() ? mLastTouched : mCells.empty() ? -1 : 0;
+	if (target >= 0)
+	{
+		mTileSelected = target;
+		mCursorCol = mCells[target].col;
+		mCursorRow = mCells[target].row;
+	}
+	mLastTouched = -1;
 	saveTiles();
 	updateEditHint();
 	clampScroll();
@@ -2414,18 +2412,15 @@ void HomeView::editTap(int x, int y)
 	if (tile >= 0)
 	{
 		// the handles go to this one, and the others step back
-		mTileSelected = tile;
-		mCursorCol = mCells[tile].col;
-		mCursorRow = mCells[tile].row;
-		mSelectFlash = 1.0f;
+		touchTile(tile);
 		Sound::navigation(Sound::Nav::Scroll);
 		return;
 	}
 
+	// an empty place: the editing ends
 	if (inPanelAt(x, y))
 	{
-		// an empty place: nothing is selected
-		mTileSelected = -1;
+		endEdit();
 		return;
 	}
 
@@ -2438,9 +2433,6 @@ void HomeView::editTap(int x, int y)
 		activateDock(dock);
 		return;
 	}
-
-	if (sideAreaAt(x, y))
-		endEdit();
 }
 
 // A tile that was held and then moves: from here it follows the finger
@@ -2456,7 +2448,7 @@ void HomeView::beginTileDrag(int x, int y)
 	else
 		HomeLayout::fix(mTiles);
 
-	mTileSelected = tile;
+	touchTile(tile);
 	mDragBase = mTiles;
 	mDragTile = tile;
 	mDragX = x;
@@ -2493,14 +2485,11 @@ void HomeView::updateTileDrag()
 		return;
 
 	// every step is worked out from the tiles as they were, so going back to a place gives back what was in it
-	std::vector<HomeLayout::Tile> test = mDragBase;
-	if (!HomeLayout::relocate(test, mDragTile, col, row))
+	if (!moveTileTo(mDragTile, col, row, mDragBase))
 		return;
 
 	mDragCol = col;
 	mDragRow = row;
-	mTiles = test;
-	applyTiles();
 	Sound::navigation(Sound::Nav::Scroll);
 }
 
@@ -2878,8 +2867,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		mDockFocus = false;
 		if (mTileMode == TileMode::None)
 			beginEdit(wasLifted);
-		else if (mTileMode == TileMode::Edit)
-			mTileSelected = wasLifted;
+		touchTile(wasLifted);
 
 		return true;
 	}
@@ -2904,6 +2892,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			{
 				mDockFocus = false;
 				mTileSelected = tile;
+				mLastTouched = tile;
 				activate(tile);
 			}
 			else if (freeCellAt(x, y))
