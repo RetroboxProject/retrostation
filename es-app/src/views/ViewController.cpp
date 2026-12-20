@@ -2175,11 +2175,11 @@ HelpStyle ViewController::getHelpStyle()
 	auto view = getTabView(mTab);
 	HelpStyle style = view ? view->getHelpStyle() : GuiComponent::getHelpStyle();
 
-	// the help at the bottom has the color of the indicators at the top; the texts, 20 % more transparent than the buttons
+	// the help at the bottom has the color of the indicators at the top; the texts, 5 % more transparent than the buttons
 	if (tabsEnabled())
 	{
 		style.iconColor = statusTextColor(lightScheme());
-		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.8f);
+		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
 	}
 
 	return style;

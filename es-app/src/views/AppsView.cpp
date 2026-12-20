@@ -168,6 +168,19 @@ Vector2f AppsView::cell() const
 	return Vector2f(w, w * 0.95f);
 }
 
+// The color towards white by a part of the way (the alpha stays)
+static unsigned int lighter(unsigned int rgba, float amount)
+{
+	unsigned int out = rgba & 0xFF;
+	for (int shift = 24; shift >= 8; shift -= 8)
+	{
+		const float channel = (float)((rgba >> shift) & 0xFF);
+		out |= (unsigned int)(channel + (255.0f - channel) * amount) << shift;
+	}
+
+	return out;
+}
+
 void AppsView::clampScroll()
 {
 	const int cols = columns();
@@ -872,8 +885,10 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		const float inset = size.y() * 0.04f;
 
 		drawPanel(inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, faintText(selected ? 0x22 : 0x12), uiRadius());
+		drawVolume(mWindow, cellTrans, inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, uiRadius());
 
-		item.label->setColor(theme->Text.color);
+		// (on a dark scheme the names are lighter than the rest of the text: they are small, and over the volume they were read worse)
+		item.label->setColor(lightScheme() ? theme->Text.color : lighter(theme->Text.color, 0.35f));
 
 		if (item.initial)
 		{
