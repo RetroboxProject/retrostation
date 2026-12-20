@@ -2510,7 +2510,16 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	if (!showsRunning)
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
-	unsigned int textColor = widget != 0 ? 0xFFFFFFFF : theme->Text.color;
+	// (the text and the glyphs of a widget are white or black, never in between: whichever reads better over its color;
+	// over a clear one, whichever reads better over the scheme of the wallpaper)
+	unsigned int textColor = theme->Text.color;
+	if (widget != 0)
+	{
+		const float luma = 0.299f * ((widget >> 24) & 0xFF) + 0.587f * ((widget >> 16) & 0xFF) + 0.114f * ((widget >> 8) & 0xFF);
+		textColor = luma > 150.0f ? 0x000000FF : 0xFFFFFFFF;
+	}
+	else if (tileIsClear(tile))
+		textColor = lightScheme() ? 0x000000FF : 0xFFFFFFFF;
 
 	switch (tile.kind)
 	{
@@ -3195,7 +3204,28 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 
 		Renderer::setMatrix(up);
 		drawShadow(x, y, w, h, radius, w * 0.22f, 0.35f);
-		drawPanel(x, y, w, h, color, radius);
+		drawPanel(x, y, w, h, clear ? 0xEEEEEEFF : color, radius);
+
+		// the clear one: the checkerboard that means "nothing" (inside the corners, so that it does not poke out of them)
+		if (clear)
+		{
+			const int cells = 4;
+			const float inner = w * 0.72f, cell = inner / cells;
+			const float ox = x + (w - inner) / 2, oy = y + (h - inner) / 2;
+			const unsigned int grey = Renderer::convertColor(0xB8B8B8FF);
+			Renderer::bindTexture(0);
+			for (int row = 0; row < cells; row++)
+				for (int col = 0; col < cells; col++)
+					if ((row + col) % 2 == 1)
+					{
+						const float cx = ox + col * cell, cy = oy + row * cell;
+						Renderer::Vertex quad[4] = {
+							Renderer::Vertex(Vector2f(cx, cy), Vector2f(0, 0), grey), Renderer::Vertex(Vector2f(cx, cy + cell), Vector2f(0, 0), grey),
+							Renderer::Vertex(Vector2f(cx + cell, cy), Vector2f(0, 0), grey), Renderer::Vertex(Vector2f(cx + cell, cy + cell), Vector2f(0, 0), grey) };
+						Renderer::drawTriangleStrips(quad, 4);
+					}
+		}
+
 		drawVolume(mWindow, up, x, y, w, h, radius);
 
 		// the one that is chosen has the outline of every cursor, which pulses
