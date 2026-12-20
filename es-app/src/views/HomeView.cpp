@@ -1269,10 +1269,16 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 			openTileMenu();
 		}
 	}
-	else if (config->isMappedTo("y", input) || config->isMappedTo("x", input))
+	else if (config->isMappedTo("y", input))
 	{
 		if (paletteAvailable())
-			cycleTileColor(config->isMappedTo("y", input) ? 1 : -1);
+			cycleTileColor(1);
+	}
+	else if (config->isMappedTo("x", input))
+	{
+		// (the way of the bin for the buttons: the tile that is selected goes)
+		if (mTileSelected >= 0 && !mPadGrab && mPadHandle < 0)
+			removeSelectedTile();
 	}
 	else if ((config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)) && mTileSelected >= 0 && !mPadGrab)
 		cycleHandle(config->isMappedTo("pagedown", input) ? 1 : -1);
@@ -1876,9 +1882,10 @@ void HomeView::updateWidgets(int deltaTime)
 		}
 	}
 
-	// the pictures are looked at four times a second: Android tells that one changed with a number
+	// the pictures are looked at twenty times a second (it is only a number): Android tells that one changed with it, and
+	// the ones that move (animations, a list that is scrolled) are made by it ten times a second
 	mWidgetPollMs += deltaTime;
-	if (mWidgetPollMs < 250)
+	if (mWidgetPollMs < 50)
 		return;
 	mWidgetPollMs = 0;
 
@@ -1950,12 +1957,27 @@ void HomeView::touchWidget(int index, float localX, float localY)
 	AndroidBridge::widgetTouch(mTiles[index].widgetId, 1, x, y);
 }
 
+void HomeView::sendWidgetTouch(int index, int action, int px, int py)
+{
+	if (index < 0 || index >= (int)mTiles.size() || index >= (int)mCells.size() || mTiles[index].kind != HomeLayout::Kind::AndroidWidget)
+		return;
+
+	// (inside the widget: from the corner of its picture, not the one of the tile)
+	const Renderer::Rect view = viewport();
+	const float cell = cellSize();
+	const float inset = cell * 0.03f;
+	const float x = std::max(0.0f, px - view.x + mScroll - mCells[index].col * cell - inset);
+	const float y = std::max(0.0f, py - view.y - mCells[index].row * cell - inset);
+	AndroidBridge::widgetTouch(mTiles[index].widgetId, action, x, y);
+}
+
 #else
 
 void HomeView::openAndroidWidgetPicker(GuiSettings*, GuiSettings*) {}
 void HomeView::beginAndroidWidget(const std::string&, int, int) {}
 void HomeView::updateWidgets(int) {}
 void HomeView::touchWidget(int, float, float) {}
+void HomeView::sendWidgetTouch(int, int, int, int) {}
 
 #endif
 
@@ -2125,12 +2147,10 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 				prompts.push_back(HelpPrompt("l", _("SIDE")));
 				prompts.push_back(HelpPrompt("r", _("SIDE")));
 				prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+				prompts.push_back(HelpPrompt("x", _("REMOVE")));
 			}
 			if (paletteAvailable())
-			{
-				prompts.push_back(HelpPrompt("x", _("COLOR")));
 				prompts.push_back(HelpPrompt("y", _("COLOR")));
-			}
 			prompts.push_back(HelpPrompt(BUTTON_BACK, _("DONE")));
 		}
 		return prompts;
@@ -2263,6 +2283,11 @@ void HomeView::update(int deltaTime)
 		{
 			if (mLiftTile < 0 && mPressMs >= LIFT_MS)
 			{
+				// (held: it is the tile that is edited, not a press for the widget)
+				if (mWidgetTouch >= 0)
+					sendWidgetTouch(mWidgetTouch, 3, mPointer.pressX, mPointer.pressY);
+				mWidgetTouch = -1;
+				mWidgetGrab = false;
 				mLiftTile = tile;
 				mLastTouched = tile;
 				mSelectFlash = 1.0f;
@@ -3561,6 +3586,8 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		mPointer.press(x, y, mScroll);
 		mPressMs = 0;
 		mLiftTile = mDragTile = mHandle = -1;
+		mWidgetTouch = -1;
+		mWidgetGrab = false;
 		mBarDrag = scrollbarAt(x, y);
 		mDockPressed = mBarDrag ? -1 : dockAt(x, y);
 		if (mBarDrag)
@@ -3580,12 +3607,32 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			}
 		}
 
+		// a press on a widget of Android is for it from the first moment (a button is seen pressed, a list takes the finger);
+		// it stops being for it if the finger goes sideways (it is the dashboard that scrolls) or stays (the tile is lifted)
+		if (!mBarDrag && mDockPressed < 0 && mHandle < 0 && mTileMode == TileMode::None)
+		{
+			const int tile = tileAt(x, y);
+			if (tile >= 0 && mTiles[tile].kind == HomeLayout::Kind::AndroidWidget)
+			{
+				mWidgetTouch = tile;
+				sendWidgetTouch(tile, 0, x, y);
+			}
+		}
+
 		mWindow->setMouseCapture(this);
 		return true;
 	}
 
 	if (!mPointer.pressed)
 		return false;
+
+	// the end of a touch that a widget of Android was having
+	const int widgetTile = mWidgetTouch;
+	const bool widgetGrabbed = mWidgetGrab;
+	mWidgetTouch = -1;
+	mWidgetGrab = false;
+	if (widgetTile >= 0)
+		sendWidgetTouch(widgetTile, 1, x, y);
 
 	mWindow->releaseMouseCapture();
 	mBarDrag = false;
@@ -3598,6 +3645,10 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	mLiftTile = -1;
 
 	const bool tap = mPointer.release();
+
+	// a gesture that the widget took (a list that was moved) is not a tap on anything
+	if (widgetGrabbed)
+		return true;
 
 	if (wasHandle)
 	{
@@ -3644,9 +3695,12 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 				mLastTouched = tile;
 				if (mTiles[tile].kind == HomeLayout::Kind::AndroidWidget)
 				{
-					// (where it was touched, inside the tile)
-					const Renderer::Rect view = viewport();
-					touchWidget(tile, x - view.x + mScroll - mCells[tile].col * cellSize(), y - view.y - mCells[tile].row * cellSize());
+					// (it had the touch already: see the press)
+					if (widgetTile != tile)
+					{
+						const Renderer::Rect view = viewport();
+						touchWidget(tile, x - view.x + mScroll - mCells[tile].col * cellSize(), y - view.y - mCells[tile].row * cellSize());
+					}
 				}
 				else
 					activate(tile);
@@ -3700,6 +3754,34 @@ void HomeView::onMouseMove(int x, int y)
 			beginTileDrag(x, y);
 
 		return;
+	}
+
+	// a finger on a widget of Android: up and down is for the widget (it scrolls what it has), sideways is for the dashboard
+	if (mWidgetTouch >= 0)
+	{
+		if (!mWidgetGrab)
+		{
+			const float dx = (float)(x - mPointer.pressX), dy = (float)(y - mPointer.pressY);
+			if (std::hypot(dx, dy) > Renderer::getTouchSlop())
+			{
+				if (std::fabs(dy) > std::fabs(dx))
+				{
+					mWidgetGrab = true;
+					mPointer.dragging = true; // (not a tap, and not a press that lifts the tile)
+				}
+				else
+				{
+					sendWidgetTouch(mWidgetTouch, 3, x, y);
+					mWidgetTouch = -1;
+				}
+			}
+		}
+
+		if (mWidgetGrab)
+		{
+			sendWidgetTouch(mWidgetTouch, 2, x, y);
+			return;
+		}
 	}
 
 	// a press that slides off its icon is not a tap on it any more

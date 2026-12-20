@@ -183,6 +183,8 @@ namespace PlatformIds
 
 		TEKNOPARROT,
 
+		GOOGLE_ANDROID,
+
 		PLATFORM_IGNORE, // do not allow scraping for this system
 		PLATFORM_COUNT
 	};

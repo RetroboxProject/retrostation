@@ -206,6 +206,8 @@ namespace PlatformIds
 		{ "pcarcade",				TEKNOPARROT },
 		{ "teknoparrot",			TEKNOPARROT },
 
+		{ "android",				GOOGLE_ANDROID },
+
 		{ "ignore",					PLATFORM_IGNORE },
 		{ "invalid",				PLATFORM_COUNT }
 	};

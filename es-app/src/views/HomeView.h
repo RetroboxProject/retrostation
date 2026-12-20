@@ -122,6 +122,9 @@ private:
 	void beginAndroidWidget(const std::string& provider, int w, int h);
 	void updateWidgets(int deltaTime);
 	void touchWidget(int index, float localX, float localY); // a tap on a widget of Android, inside it (pixels from the corner of the tile)
+	void sendWidgetTouch(int index, int action, int x, int y); // a step of a touch of the finger: 0 down, 1 up, 2 move, 3 cancel (the position is the one of the screen)
+	int mWidgetTouch = -1;                                     // the widget of Android that a finger is touching
+	bool mWidgetGrab = false;                                  // ... and it has taken the gesture (it goes up and down: a list, a page)
 	bool mWidgetAdding = false;                              // the system is asking the user to add one
 	HomeLayout::Tile mWidgetPending;
 	int mWidgetPollMs = 0;

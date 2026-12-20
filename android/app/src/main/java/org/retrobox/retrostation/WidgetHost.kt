@@ -43,8 +43,12 @@ object WidgetHost {
     private const val REQUEST_BIND = 0x5248
     private const val REQUEST_CONFIGURE = 0x5249
 
-    /** How often the hidden views are drawn to see whether they changed. */
+    /** How often the hidden views are drawn to see whether they changed, and how often while one is moving (an animation, a touch). */
     private const val CAPTURE_MS = 500L
+    private const val FAST_MS = 100L
+
+    /** A widget that changed, or was touched, is looked at fast for this long after. */
+    private const val HOT_MS = 1500L
 
     const val IDLE = 0
     const val WAITING = 1
@@ -61,6 +65,11 @@ object WidgetHost {
         var version = 0
         var hash = 0
         var wasDown = false
+        var downTime = 0L
+
+        /** Until when it is looked at fast, and when it is looked at next (uptime). */
+        var hotUntil = 0L
+        var nextAt = 0L
 
         /** The software canvas could not draw it (hardware bitmaps, ...): it is drawn with the renderer of the GPU. */
         var hardware = false
@@ -86,11 +95,14 @@ object WidgetHost {
 
     private val capture = object : Runnable {
         override fun run() {
+            val now = SystemClock.uptimeMillis()
             for (entry in entries.values) {
-                captureNow(entry)
+                if (now >= entry.nextAt) {
+                    captureNow(entry)
+                }
             }
             if (entries.isNotEmpty()) {
-                main.postDelayed(this, CAPTURE_MS)
+                main.postDelayed(this, FAST_MS)
             } else {
                 capturing = false
             }
@@ -327,7 +339,7 @@ object WidgetHost {
 
             if (!capturing) {
                 capturing = true
-                main.postDelayed(capture, CAPTURE_MS)
+                main.postDelayed(capture, FAST_MS)
             }
         }
         return true
@@ -377,13 +389,17 @@ object WidgetHost {
 
         val bytes = toBytes(bitmap)
         val hash = bytes.contentHashCode()
+        val now = SystemClock.uptimeMillis()
         synchronized(entries) {
             if (hash != entry.hash || entry.pixels == null) {
                 entry.hash = hash
                 entry.pixels = bytes
                 entry.version++
+                // (it moves: an animation, a list that scrolls... it is looked at fast while it does)
+                entry.hotUntil = now + HOT_MS
             }
         }
+        entry.nextAt = now + if (now < entry.hotUntil) FAST_MS else CAPTURE_MS
     }
 
     /** Draws the view with the renderer of the GPU into [target]; false if that is not possible (Android 10 or less, an error). */
@@ -469,7 +485,11 @@ object WidgetHost {
                 entry.wasDown = false
             }
 
-            val event = MotionEvent.obtain(now, now, type, x, y, 0)
+            if (type == MotionEvent.ACTION_DOWN) {
+                entry.downTime = now
+            }
+            // (a gesture is one: the move and the up carry the time of the down, as the real ones do)
+            val event = MotionEvent.obtain(entry.downTime, now, type, x, y, 0)
             try {
                 entry.view.dispatchTouchEvent(event)
             } catch (e: Exception) {
@@ -477,8 +497,12 @@ object WidgetHost {
             } finally {
                 event.recycle()
             }
-            // what the touch changed is seen soon
-            main.postDelayed({ captureNow(entry) }, 120)
+            // what the touch changes (a list that scrolls, a button that is pressed) is seen fast
+            entry.hotUntil = now + HOT_MS
+            entry.nextAt = 0L
+            if (type != MotionEvent.ACTION_MOVE) {
+                main.postDelayed({ captureNow(entry) }, 60)
+            }
         }
     }
 

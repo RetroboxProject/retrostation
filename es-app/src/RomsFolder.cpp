@@ -184,7 +184,7 @@ namespace
 		set("release", "2008");
 		set("hardware", "computer");
 		set("extension", ".androidapp");
-		set("platform", AndroidApps::markedSystemName());
+		set("platform", "android"); // (the one of ScreenScraper: 63)
 		set("theme", AndroidApps::markedSystemName());
 
 		Utils::FileSystem::createDirectory(roms + "/" + AndroidApps::markedSystemName());

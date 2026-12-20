@@ -189,7 +189,8 @@ const std::map<PlatformId, unsigned short> screenscraper_platformid_map{
 	{ GAMATE, 266 },
 	{ ARDUBOY, 263 },
 	{ LOWRESNX, 244 },
-	{ VC4000, 281 }
+	{ VC4000, 281 },
+	{ GOOGLE_ANDROID, 63 }
 };
 
 const std::set<Scraper::ScraperMediaSource>& ScreenScraperScraper::getSupportedMedias()
