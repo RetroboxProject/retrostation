@@ -46,7 +46,7 @@ namespace Romm
 	std::atomic<bool> RommSync::sPendingChanges(false);
 	std::atomic<bool> RommSync::sMediaEnabled[(size_t)Media::Count];
 
-	static const int PAGE_SIZE = 500;
+	static const int ROMM_PAGE_SIZE = 500;
 
 	// Increment when the snapshot gains or changes a field, or when the rules deciding which games are
 	// kept change: a different format makes the next synchronization a full one (an incremental one
@@ -1367,7 +1367,7 @@ namespace Romm
 		auto fetchPages = [&](const std::string& filter) -> bool
 		{
 			int offset = 0;
-			int pageSize = PAGE_SIZE;
+			int pageSize = ROMM_PAGE_SIZE;
 
 			while (!sCancel)
 			{
@@ -1443,7 +1443,7 @@ namespace Romm
 				else if (receivedNow > 0)
 					showProgress(_("UPDATING GAMES"), std::to_string(receivedNow), -1);
 
-				// Follow "total" when the server sends it (it may cap the page size below PAGE_SIZE)
+				// Follow "total" when the server sends it (it may cap the page size below ROMM_PAGE_SIZE)
 				if (count == 0 || (total >= 0 ? offset >= total : count < pageSize))
 					return true;
 			}
