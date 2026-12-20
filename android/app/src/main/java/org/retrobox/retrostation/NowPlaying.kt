@@ -107,7 +107,8 @@ object NowPlaying {
     }
 
     private fun broadcast(context: Context, action: String, packageName: String): PendingIntent {
-        val intent = Intent(action).setPackage(context.packageName).putExtra(EXTRA_PACKAGE, packageName)
+        // To the receiver itself: a broadcast by action alone would be matched against intent filters, and it has none
+        val intent = Intent(context, NowPlayingReceiver::class.java).setAction(action).putExtra(EXTRA_PACKAGE, packageName)
         return PendingIntent.getBroadcast(context, action.hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
