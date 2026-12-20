@@ -20,7 +20,14 @@ class StationActivity : SDLActivity() {
 
     private companion object {
         const val TAG = "RetroStation"
+
+        /** The instance that is alive (to tell a second one from a recreation, see onCreate). */
+        var alive: StationActivity? = null
     }
+
+    /** Short name of this instance for the log. */
+    private val id: String
+        get() = Integer.toHexString(System.identityHashCode(this))
 
     /** Where the ":/name" resources of EmulationStation were unpacked (see ResourceInstaller). */
     private lateinit var resourcesDir: File
@@ -46,18 +53,40 @@ class StationActivity : SDLActivity() {
         // Before super: SDL starts the native code once the surface exists, and that needs them
         resourcesDir = ResourceInstaller.install(this)
 
+        // Traces for the return from a game: a second onCreate while the first instance lives is what makes
+        // SDL start the frontend twice ("Android only supports one window")
+        val previous = alive
+        Log.i(TAG, "onCreate #$id: intent=$intent, referrer=$referrer, previous=" +
+            (if (previous == null) "none" else "#${previous.id} (finishing=${previous.isFinishing}, destroyed=${previous.isDestroyed})"))
+        alive = this
+
         super.onCreate(savedInstanceState)
         Bridge.attachActivity(this)
         Storage.askFullAccessOnce(this)
     }
 
+    override fun onStart() {
+        Log.i(TAG, "onStart #$id")
+        super.onStart()
+    }
+
+    override fun onResume() {
+        Log.i(TAG, "onResume #$id")
+        super.onResume()
+    }
+
+    override fun onPause() {
+        Log.i(TAG, "onPause #$id")
+        super.onPause()
+    }
+
     override fun onStop() {
-        Log.i(TAG, "onStop")
+        Log.i(TAG, "onStop #$id")
         super.onStop()
     }
 
     override fun onRestart() {
-        Log.i(TAG, "onRestart")
+        Log.i(TAG, "onRestart #$id")
         super.onRestart()
     }
 
@@ -75,8 +104,11 @@ class StationActivity : SDLActivity() {
      */
     override fun onDestroy() {
         val changing = isChangingConfigurations
-        Log.i(TAG, "onDestroy: finishing=$isFinishing, changing configuration=$changing")
+        Log.i(TAG, "onDestroy #$id: finishing=$isFinishing, changing configuration=$changing, was the live one=${alive === this}")
         super.onDestroy()
+        if (alive === this) {
+            alive = null
+        }
         if (!changing) {
             Process.killProcess(Process.myPid())
         }
@@ -105,6 +137,7 @@ class StationActivity : SDLActivity() {
      * The native side answers it as the key AC_HOME: it goes to the Home section and closes what is over it.
      */
     override fun onNewIntent(intent: Intent) {
+        Log.i(TAG, "onNewIntent #$id: $intent")
         super.onNewIntent(intent)
         if (intent.hasCategory(Intent.CATEGORY_HOME)) {
             pressKey(KeyEvent.KEYCODE_HOME)
