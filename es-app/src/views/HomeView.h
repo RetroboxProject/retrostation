@@ -128,16 +128,15 @@ private:
 	bool freeCellAt(int x, int y);
 	int lastCursorColumn() const;
 
-	// editing one tile: moving it, resizing it or choosing its picture, with the effect shown at once
-	// (Edit: the tiles are edited with the finger or the mouse: dragged, resized by the handles of their sides)
-	enum class TileMode { None, Move, Resize, Edit };
+	// editing the tiles: one mode for every input (Edit). The changes show at once and are kept as they are made. A finger or
+	// the mouse drags a tile and pulls the handles of its sides; the buttons do the same one cell at a time (a tile is grabbed
+	// and moved, or one of its sides is chosen and pulled): the same code moves and resizes in both
+	enum class TileMode { None, Edit };
 	struct Art
 	{
 		std::string label;
 		std::string path;
 	};
-	void startTileMode(TileMode mode);
-	void endTileMode(bool keep);
 	bool tileModeInput(InputConfig* config, Input input);
 	void updateEditHint();
 	void applyTiles();
@@ -157,7 +156,10 @@ private:
 	Renderer::Rect plusRect() const;
 	bool inPanelAt(int x, int y) const;
 	void renderEditing(const Transform4x4f& trans);
-	void resizeSelectedTile(int dw, int dh);
+	void pullHandle(int handle, int delta);
+	void cycleHandle(int step);
+	void releasePad();
+	void editSelected(bool grab, int handle);
 	void moveSelectedTile(HomeLayout::Direction direction);
 	void openArtworkPicker();
 	FileData* gameOfTile(int index) const;
@@ -182,11 +184,10 @@ private:
 	int mCursorRow = 0;
 	MultiStateInput mOKButton;
 	TileMode mTileMode = TileMode::None;
-	std::vector<HomeLayout::Tile> mTilesBackup;
-	int mTileSelectedBackup = 0;
 	HeldDirection mHeld; // the direction held (it repeats, as in the game lists)
-	// the sides that a direction pulls when resizing: the left one (and not the right one) and the top one (and not the bottom one)
-	bool mResizeFromLeft = false, mResizeFromTop = false;
+	// editing with the buttons: the tile is grabbed (the directions move it), or one of its sides is chosen (they pull it)
+	bool mPadGrab = false;
+	int mPadHandle = -1;
 	bool mLoaded = false;
 	size_t mSourceStamp = 0;      // what the apps were loaded from: they are loaded again only when it changes
 	std::unique_ptr<TextComponent> mEditHint;

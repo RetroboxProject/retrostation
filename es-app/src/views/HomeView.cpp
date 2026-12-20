@@ -1163,51 +1163,16 @@ FileData* HomeView::gameOfTile(int index) const
 	return nullptr;
 }
 
-// Moving, resizing or choosing the picture of the selected tile: the changes show at once and are kept
-// with A; B puts everything back
-void HomeView::startTileMode(TileMode mode)
-{
-	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
-		return;
-
-	HomeLayout::fix(mTiles);
-	mTilesBackup = mTiles;
-	mTileSelectedBackup = mTileSelected;
-	mTileMode = mode;
-	mResizeFromLeft = mResizeFromTop = false;
-	updateEditHint();
-	ViewController::get()->updateHelpPrompts();
-}
-
-void HomeView::endTileMode(bool keep)
-{
-	if (mTileMode == TileMode::None)
-		return;
-
-	mTileMode = TileMode::None;
-
-	if (keep)
-		saveTiles();
-	else
-	{
-		mTiles = mTilesBackup;
-		mTileSelected = mTileSelectedBackup;
-		applyTiles();
-	}
-
-	updateEditHint();
-	ViewController::get()->updateHelpPrompts();
-}
-
 void HomeView::updateEditHint()
 {
-	switch (mTileMode)
-	{
-	case TileMode::Move:    mEditHint->setText(_("MOVING THE TILE")); break;
-	case TileMode::Resize:  mEditHint->setText(mResizeFromLeft && mResizeFromTop ? _("RESIZING THE TILE: TOP LEFT CORNER") : !mResizeFromLeft && !mResizeFromTop ? _("RESIZING THE TILE: BOTTOM RIGHT CORNER") : _("RESIZING THE TILE")); break;
-	case TileMode::Edit:    mEditHint->setText(_("EDITING THE TILES")); break;
-	default:                mEditHint->setText(""); break;
-	}
+	if (mTileMode != TileMode::Edit)
+		mEditHint->setText("");
+	else if (mPadGrab)
+		mEditHint->setText(_("MOVING THE TILE"));
+	else if (mPadHandle >= 0)
+		mEditHint->setText(_("RESIZING THE TILE"));
+	else
+		mEditHint->setText(_("EDITING THE TILES"));
 }
 
 // One step in a direction: the cursor, or the tile that is being moved or resized
@@ -1225,46 +1190,108 @@ void HomeView::stepDirection(int dx, int dy)
 	};
 	const std::string before = state();
 
-	if (mTileMode == TileMode::Move)
+	if (mPadGrab)
 		moveSelectedTile(dx < 0 ? Direction::Left : dx > 0 ? Direction::Right : dy < 0 ? Direction::Up : Direction::Down);
-	else if (mTileMode == TileMode::Resize)
-		resizeSelectedTile(dx, dy);
+	else if (mPadHandle >= 0)
+		pullHandle(mPadHandle, mPadHandle < 2 ? dx : dy);
 	else
+	{
 		move(dx, dy);
+
+		// (the tile that the cursor reaches is the one that is edited)
+		if (mTileMode == TileMode::Edit && mTileSelected >= 0)
+			touchTile(mTileSelected);
+	}
+
+	// the cursor goes with the tile that is moved
+	if ((mPadGrab || mPadHandle >= 0) && mTileSelected >= 0 && mTileSelected < (int)mCells.size())
+	{
+		mCursorCol = mCells[mTileSelected].col;
+		mCursorRow = mCells[mTileSelected].row;
+	}
 
 	if (state() != before)
 		Sound::navigation(Sound::Nav::Scroll);
 }
 
-// The input while a tile is being moved, resized or given a picture
+// What the buttons do while the tiles are edited (the directions are in input(): they repeat). Everything here is a way
+// to do what a finger does: grab a tile (A), choose a side to pull (L1, R1), the options of the tile (the one of a tap on it)
 bool HomeView::tileModeInput(InputConfig* config, Input input)
 {
-	using HomeLayout::Direction;
-
-	// editing with the finger: the buttons only end it (the directions go from tile to tile, in stepDirection)
-	if (mTileMode == TileMode::Edit)
+	if (config->isMappedTo(BUTTON_OK, input))
 	{
-		if (config->isMappedTo(BUTTON_OK, input) || config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("select", input))
+		if (mTileSelected < 0)
+			openWidgetPicker(); // (an empty cell: the button +)
+		else if (mPadGrab || mPadHandle >= 0)
+			releasePad();
+		else
+			editSelected(true, -1);
+	}
+	else if (config->isMappedTo(BUTTON_BACK, input))
+	{
+		if (mPadGrab || mPadHandle >= 0)
+			releasePad();
+		else
 			endEdit();
-
-		return true;
 	}
-
-	if (config->isMappedTo(BUTTON_OK, input)) { endTileMode(true); return true; }
-	if (config->isMappedTo(BUTTON_BACK, input)) { endTileMode(false); return true; }
-
-	// the corner of the tile that the directions pull: L1 the top left one, R1 the bottom right one
-	if (mTileMode == TileMode::Resize && (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)))
+	else if (config->isMappedTo("select", input))
 	{
-		mResizeFromLeft = mResizeFromTop = config->isMappedTo("pageup", input);
-		updateEditHint();
-		return true;
+		if (mTileSelected >= 0)
+		{
+			releasePad();
+			endEdit();
+			openTileMenu();
+		}
 	}
-
-	// (the directions are in input(): they repeat)
+	else if ((config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)) && mTileSelected >= 0 && !mPadGrab)
+		cycleHandle(config->isMappedTo("pagedown", input) ? 1 : -1);
 
 	// nothing else gets through meanwhile
 	return true;
+}
+
+// Letting go of what the buttons hold: the changes were already shown, now they are kept
+void HomeView::releasePad()
+{
+	if (!mPadGrab && mPadHandle < 0)
+		return;
+
+	mPadGrab = false;
+	mPadHandle = -1;
+	saveTiles();
+	updateEditHint();
+	ViewController::get()->updateHelpPrompts();
+}
+
+// The side that the directions pull: the next one (or the previous one) around the tile, from the left one
+void HomeView::cycleHandle(int step)
+{
+	static const int order[4] = { 0, 2, 1, 3 }; // left, top, right, bottom
+	int at = -1;
+	for (int i = 0; i < 4; i++)
+		if (order[i] == mPadHandle)
+			at = i;
+
+	mPadHandle = at < 0 ? (step > 0 ? 1 : 0) : order[(at + step + 4) % 4];
+	updateEditHint();
+	Sound::navigation(Sound::Nav::Scroll);
+}
+
+// The selected tile is the one that is edited, with the buttons: grabbed to be moved, or with a side to pull
+void HomeView::editSelected(bool grab, int handle)
+{
+	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+		return;
+
+	const int tile = mTileSelected;
+	if (mTileMode == TileMode::None)
+		beginEdit(tile);
+
+	touchTile(tile);
+	mPadGrab = grab;
+	mPadHandle = handle;
+	updateEditHint();
+	ViewController::get()->updateHelpPrompts();
 }
 
 void HomeView::addTile(const HomeLayout::Tile& wanted)
@@ -1338,32 +1365,22 @@ void HomeView::removeSelectedTile()
 	clampScroll();
 }
 
-// A direction pulls the side it points to: right and down the right and bottom sides (wider, taller), unless the tile
-// is pulled by the left or top ones, and then left and up make it wider and taller and the opposite ones narrower. A
-// tile that is one cell wide (or tall) cannot be narrower: the direction that does not grow it takes the other side
-// (left from 1x1 makes it wider by the left one, and right makes it wider by the right one), without a button for it.
-// L1 and R1 set the corner for both. Nothing moves that is not the tile: no growing over another tile, or out of the grid
-void HomeView::resizeSelectedTile(int dw, int dh)
+// A side of the tile moves one cell in the direction of the buttons: the same as pulling its handle with a finger (a
+// positive delta is to the right or down). The limits are the ones of the handles: see tryRect
+void HomeView::pullHandle(int handle, int delta)
 {
-	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+	if (delta == 0 || mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
 	HomeLayout::fix(mTiles);
-	const HomeLayout::Tile before = mTiles[mTileSelected];
-
-	// at one cell the side is the one the direction points to
-	if (dw != 0 && before.w <= 1)
-		mResizeFromLeft = dw < 0;
-	if (dh != 0 && before.h <= 1)
-		mResizeFromTop = dh < 0;
-	updateEditHint();
-
-	// how much each side grows
-	const int growW = mResizeFromLeft ? -dw : dw;
-	const int growH = mResizeFromTop ? -dh : dh;
-
-	// (the limits are the ones of the handles: see tryRect)
-	tryRect(mTileSelected, before.col - (mResizeFromLeft ? growW : 0), before.row - (mResizeFromTop ? growH : 0), before.w + growW, before.h + growH);
+	const HomeLayout::Tile t = mTiles[mTileSelected];
+	switch (handle)
+	{
+	case 0: tryRect(mTileSelected, t.col + delta, t.row, t.w - delta, t.h); break; // left
+	case 1: tryRect(mTileSelected, t.col, t.row, t.w + delta, t.h); break;        // right
+	case 2: tryRect(mTileSelected, t.col, t.row + delta, t.w, t.h - delta); break; // top
+	case 3: tryRect(mTileSelected, t.col, t.row, t.w, t.h + delta); break;        // bottom
+	}
 }
 
 // One cell in that direction: the same as dropping the tile there (see moveTileTo)
@@ -1753,8 +1770,8 @@ void HomeView::openTileMenu()
 	if (game != nullptr && (kind == HomeLayout::Kind::Shortcut || kind == HomeLayout::Kind::Continue) && !AppsView::isApp(game) && ViewController::get()->tabsEnabled())
 		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
 
-	menu->addEntry(_("MOVE"), [this] { startTileMode(TileMode::Move); });
-	menu->addEntry(_("RESIZE"), [this] { startTileMode(TileMode::Resize); });
+	menu->addEntry(_("MOVE"), [this] { editSelected(true, -1); });
+	menu->addEntry(_("RESIZE"), [this] { editSelected(false, 1); });
 
 	if (game != nullptr && kind != HomeLayout::Kind::Continue)
 		menu->addEntry(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
@@ -1804,7 +1821,7 @@ bool HomeView::input(InputConfig* config, Input input)
 	// anything else that is pressed ends the repeat
 	mHeld.release();
 
-	if (mTileMode != TileMode::None)
+	if (mTileMode == TileMode::Edit)
 		return tileModeInput(config, input);
 
 	if (config->isMappedTo(BUTTON_OK, input))
@@ -1833,24 +1850,27 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 
 	if (mTileMode == TileMode::Edit)
 	{
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("DONE")));
+		prompts.clear();
+		if (mPadGrab || mPadHandle >= 0)
+		{
+			prompts.push_back(HelpPrompt("up/down/left/right", mPadGrab ? _("MOVE") : _("RESIZE")));
+			prompts.push_back(HelpPrompt(BUTTON_OK, _("DONE")));
+		}
+		else
+		{
+			prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
+			prompts.push_back(HelpPrompt(BUTTON_OK, mTileSelected < 0 ? _("ADD") : _("MOVE")));
+			if (mTileSelected >= 0)
+			{
+				prompts.push_back(HelpPrompt("l", _("SIDE")));
+				prompts.push_back(HelpPrompt("r", _("SIDE")));
+				prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+			}
+			prompts.push_back(HelpPrompt(BUTTON_BACK, _("DONE")));
+		}
 		return prompts;
 	}
 
-	if (mTileMode != TileMode::None)
-	{
-		prompts.clear();
-		prompts.push_back(HelpPrompt("up/down/left/right", mTileMode == TileMode::Move ? _("MOVE") : _("RESIZE")));
-		if (mTileMode == TileMode::Resize)
-		{
-			prompts.push_back(HelpPrompt("l", _("TOP LEFT CORNER")));
-			prompts.push_back(HelpPrompt("r", _("BOTTOM RIGHT CORNER")));
-		}
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("CONFIRM")));
-		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
-		return prompts;
-	}
-	else
 	{
 		const bool freeCell = !mDockFocus && mTileSelected < 0;
 		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (Settings::getInstance()->getBool("GameInfoOnPress") ? _("INFO") : _("LAUNCH"))));
@@ -2349,6 +2369,8 @@ void HomeView::beginEdit(int selected)
 	mLastTouched = selected >= 0 ? selected : mTileSelected; // (nothing touched yet: the one the cursor was on)
 	mTileSelected = selected;
 	mLiftTile = mDragTile = mHandle = -1;
+	mPadGrab = false;
+	mPadHandle = -1;
 	updateEditHint();
 	ViewController::get()->updateHelpPrompts();
 	Sound::navigation(Sound::Nav::Scroll);
@@ -2360,6 +2382,8 @@ void HomeView::touchTile(int tile)
 	if (tile < 0 || tile >= (int)mCells.size())
 		return;
 
+	mPadGrab = false;
+	mPadHandle = -1;
 	mTileSelected = tile;
 	mLastTouched = tile;
 	mCursorCol = mCells[tile].col;
@@ -2374,6 +2398,8 @@ void HomeView::endEdit()
 
 	mTileMode = TileMode::None;
 	mLiftTile = mDragTile = mHandle = -1;
+	mPadGrab = false;
+	mPadHandle = -1;
 
 	// the cursor stays on the tile that was touched last, or on the first one if none was
 	const int target = mLastTouched >= 0 && mLastTouched < (int)mCells.size() ? mLastTouched : mCells.empty() ? -1 : 0;
@@ -2632,7 +2658,7 @@ void HomeView::renderEditing(const Transform4x4f& trans)
 	const float cell = cellSize();
 	const Renderer::Rect view = viewport();
 
-	if (mTileSelected >= 0 && mTileSelected < (int)mCells.size() && mDragTile < 0)
+	if (mTileSelected >= 0 && mTileSelected < (int)mCells.size() && mDragTile < 0 && !mPadGrab)
 	{
 		const HomeLayout::Cell& place = mCells[mTileSelected];
 		const TileAnim shown = mTileSelected < (int)mTileAnim.size() ? mTileAnim[mTileSelected] : TileAnim{ (float)place.col, (float)place.row, (float)place.w, (float)place.h };
@@ -2647,7 +2673,7 @@ void HomeView::renderEditing(const Transform4x4f& trans)
 		for (int i = 0; i < 4; i++)
 		{
 			// under the mouse a handle grows a little; pulled, it grows more, changes color and has a halo
-			const bool pulled = i == mHandle;
+			const bool pulled = i == mHandle || i == mPadHandle;
 			const float r = pulled ? radius * 1.45f : i == mHandleHover ? radius * 1.2f : radius;
 
 			if (pulled)
@@ -2875,8 +2901,6 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (tap && mTileMode == TileMode::Edit)
 		editTap(x, y);
-	else if (tap && mTileMode != TileMode::None)
-		endTileMode(true);
 	else if (tap)
 	{
 		int dock = dockAt(x, y);
