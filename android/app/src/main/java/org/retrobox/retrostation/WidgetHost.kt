@@ -280,9 +280,10 @@ object WidgetHost {
             var entry = entries[id]
             if (entry == null) {
                 val view = currentHost.createView(context, id, info)
-                // the view is part of the layout, so that it lives as a real one, but nothing of it is seen on the screen
-                view.visibility = View.INVISIBLE
+                // The view is part of the layout and is visible for the system (the clocks only tick while they are: an INVISIBLE
+                // view stops them), but it is kept out of the screen, so nothing of it is seen and no real touch reaches it
                 container.addView(view, FrameLayout.LayoutParams(width, height))
+                view.translationX = -(width + 64).toFloat()
                 entry = Entry(view)
                 entries[id] = entry
             }
@@ -305,6 +306,7 @@ object WidgetHost {
                     it.height = height
                     entry.view.layoutParams = it
                 }
+                entry.view.translationX = -(width + 64).toFloat()
             }
 
             captureNow(entry)
@@ -342,7 +344,7 @@ object WidgetHost {
 
         bitmap.eraseColor(0)
         try {
-            // (it is drawn by hand: the view is hidden, so the system never draws it)
+            // (it is drawn by hand: the view is outside the screen, so the system never shows it)
             view.draw(Canvas(bitmap))
         } catch (e: Exception) {
             Log.w(TAG, "A widget cannot be drawn", e)

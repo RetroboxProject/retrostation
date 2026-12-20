@@ -1919,6 +1919,10 @@ void HomeView::updateWidgets(int deltaTime)
 					rgba[p + c] = (unsigned char)std::min(255u, (rgba[p + c] * 255u + alpha / 2) / alpha);
 		}
 
+		// (and the rows of a bitmap of Android go from the top, the ones of the texture from the bottom)
+		for (int row = 0; row < h / 2; row++)
+			std::swap_ranges(rgba.begin() + (size_t)row * w * 4, rgba.begin() + (size_t)(row + 1) * w * 4, rgba.begin() + (size_t)(h - 1 - row) * w * 4);
+
 		auto texture = TextureResource::get("", false, true);
 		texture->initFromPixels(rgba.data(), w, h);
 
@@ -2464,7 +2468,6 @@ static unsigned int widgetColor(HomeLayout::Kind kind)
 	case HomeLayout::Kind::AnalogClock: return 0x4B36A8FF;
 	case HomeLayout::Kind::Date: return 0xB0346FFF;
 	case HomeLayout::Kind::Continue: return 0x0A8F82FF;
-	case HomeLayout::Kind::AndroidWidget: return 0x2A2F3AFF;
 	default: return 0;
 	}
 }
@@ -2492,7 +2495,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
 	const bool showsRunning = (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive() && view.small) ||
 		((tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue) && view.small && view.label && view.icon);
-	if (!showsRunning)
+	if (!showsRunning && tile.kind != HomeLayout::Kind::AndroidWidget)
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
 	unsigned int textColor = widget != 0 ? 0xFFFFFFFF : theme->Text.color;
@@ -3125,7 +3128,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		const float x = r.x - grow, y = r.y - grow, w = r.w + 2 * grow, h = r.h + 2 * grow;
 		const float radius = w * 0.34f; // (a squircle: very round corners)
 		const bool check = i == count + PALETTE_EXTRA;
-		unsigned int color = i < PALETTE_EXTRA ? (mColorMode ? (menuPanelColor() | 0xFF) : widgetColor(kind)) : check ? menuSelectionColor() : colors[i - PALETTE_EXTRA].dark;
+		unsigned int color = i < PALETTE_EXTRA ? (mColorMode ? (menuPanelColor() | 0xFF) : (widgetColor(kind) != 0 ? widgetColor(kind) : 0x606870FF)) : check ? menuSelectionColor() : colors[i - PALETTE_EXTRA].dark;
 
 		// (the background goes from the light stop of its color to the dark one: the squircle shows the middle)
 		if (mColorMode && !check && i >= PALETTE_EXTRA)
