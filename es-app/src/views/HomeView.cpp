@@ -37,6 +37,11 @@
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
 
+#ifdef __ANDROID__
+#include "AndroidEmulators.h"
+#include "platform/android/AndroidBridge.h"
+#include <thread>
+#endif
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -980,6 +985,19 @@ void HomeView::activateDock(int index)
 		break;
 
 	case DOCK_POWER:
+#ifdef __ANDROID__
+		// The rebooter of Switchroot if it is installed; if not, the power menu of Android (it takes root). Without
+		// either, the menu of the frontend.
+		if (AndroidBridge::run("android-rebooter") == 0)
+			break;
+
+		if (AndroidEmulators::canClose())
+		{
+			// the shell of root may be waiting for the user: not on this thread
+			std::thread([] { AndroidBridge::run("android-power-dialog"); }).detach();
+			break;
+		}
+#endif
 		GuiMenu::openQuitMenu_static(window);
 		break;
 	}

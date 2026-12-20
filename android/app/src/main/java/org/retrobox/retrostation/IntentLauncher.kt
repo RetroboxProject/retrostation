@@ -17,6 +17,8 @@ import android.util.Log
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
  *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
  *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
+ *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
+ *   android-power-dialog         shows the power menu of Android (a long press of the power key, which needs root)
  *   android-root-test            asks for root ("id" as root, the root manager may ask the user): OK when it is given, FAILED if not
  *
  * The second form is the one the emulator documentation is written in (RetroArch, Dolphin, ...),
@@ -76,6 +78,12 @@ class IntentLauncher(private val context: Context) {
         if (words[0] == COMMAND_ROOT_TEST) {
             return rootTest()
         }
+        if (words[0] == COMMAND_REBOOTER) {
+            return openRebooter()
+        }
+        if (words[0] == COMMAND_POWER_DIALOG) {
+            return powerDialog()
+        }
 
         val romUris = ArrayList<Uri>()
         val intent: Intent? = when (words[0]) {
@@ -87,6 +95,33 @@ class IntentLauncher(private val context: Context) {
             }
         }
         return if (intent == null) FAILED else start(intent, romUris)
+    }
+
+    /** Opens the rebooter (reboot into another system, power off): NOT_FOUND when it is not installed. */
+    private fun openRebooter(): Int {
+        val intent = context.packageManager.getLaunchIntentForPackage(REBOOTER_PACKAGE) ?: return NOT_FOUND
+
+        return try {
+            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            OK
+        } catch (e: ActivityNotFoundException) {
+            Log.e(TAG, "The rebooter cannot be started", e)
+            NOT_FOUND
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Not allowed to start the rebooter", e)
+            DENIED
+        }
+    }
+
+    /**
+     * The menu that the power key shows when it is held (power off, restart...). The system opens it on its own
+     * timer from the press of the key, so the key is pressed and held as the shell does it. It waits for the shell
+     * of root, which may be waiting for the user: it is not for the thread of the interface.
+     */
+    private fun powerDialog(): Int {
+        val result = RootShell.run("input keyevent --longpress KEYCODE_POWER", ROOT_TIMEOUT_SECONDS)
+        Log.i(TAG, "Power menu: ${if (result == null) "no root" else "exit code ${result.first}"}")
+        return if (result != null && result.first == 0) OK else FAILED
     }
 
     /** Brings the task of an app that is running to the front, as the icon of the app would. */
@@ -234,6 +269,9 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_RESUME = "android-resume"
         const val COMMAND_KILL = "android-kill"
         const val COMMAND_ROOT_TEST = "android-root-test"
+        const val COMMAND_REBOOTER = "android-rebooter"
+        const val COMMAND_POWER_DIALOG = "android-power-dialog"
+        private const val REBOOTER_PACKAGE = "org.switchroot.rebooter"
         const val COMMAND_ALIVE = "android-alive"
         private const val ALTERNATIVE = ";;"
 
