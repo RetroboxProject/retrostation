@@ -13,9 +13,6 @@
 #include "guis/GuiLaunchScreen.h"
 #include "guis/GuiMsgBox.h"
 #include "LocaleES.h"
-#ifdef __ANDROID__
-#include "AndroidEmulators.h"
-#endif
 #include "utils/FileSystemUtil.h"
 
 #include <SDL.h>
@@ -441,8 +438,6 @@ bool GameSession::homeModeEnabled()
 
 bool GameSession::isActive()
 {
-	// (the games of the emulators of Android are not a process of this app: their session is in AndroidEmulators,
-	// and the screens of the game that runs - Now playing - are not there)
 	return sCurrent != nullptr;
 }
 
@@ -453,12 +448,6 @@ bool GameSession::isProcessSession()
 
 bool GameSession::isRunningGame(FileData* game)
 {
-#ifdef __ANDROID__
-	// (a game of an emulator of Android that has not closed)
-	if (AndroidEmulators::isRunning(game))
-		return true;
-#endif
-
 	if (!sCurrent || game == nullptr)
 		return false;
 
@@ -754,14 +743,6 @@ void GameSession::pollLauncher()
 
 void GameSession::closeGame()
 {
-#ifdef __ANDROID__
-	if (AndroidEmulators::close())
-	{
-		ViewController::get()->resumeMusic();
-		return;
-	}
-#endif
-
 	if (!sCurrent || sCurrent->finished)
 		return;
 
@@ -773,13 +754,7 @@ void GameSession::confirmClose(Window* window)
 {
 	static bool asking = false;
 
-#ifdef __ANDROID__
-	const bool androidGame = AndroidEmulators::isOpen();
-#else
-	const bool androidGame = false;
-#endif
-
-	if ((!sCurrent || sCurrent->finished || sCurrent->ending) && !androidGame)
+	if (!sCurrent || sCurrent->finished || sCurrent->ending)
 		return;
 
 	// pressed again with the question up
@@ -796,13 +771,7 @@ void GameSession::resume()
 {
 	static Uint32 last = 0;
 
-#ifdef __ANDROID__
-	const bool androidGame = AndroidEmulators::isOpen();
-#else
-	const bool androidGame = false;
-#endif
-
-	if (!sCurrent && !androidGame)
+	if (!sCurrent)
 		return;
 
 	const Uint32 now = SDL_GetTicks();
@@ -810,14 +779,6 @@ void GameSession::resume()
 		return;
 
 	last = now;
-
-#ifdef __ANDROID__
-	if (androidGame)
-	{
-		AndroidEmulators::resume();
-		return;
-	}
-#endif
 
 	LOG(LogInfo) << "Bringing the running game back";
 	runRetroboxCommand(Settings::getInstance()->getString("HomeResumeCommand"));
@@ -830,12 +791,6 @@ FileData* GameSession::findGame(const std::string& systemName, const std::string
 
 FileData* GameSession::runningGame()
 {
-#ifdef __ANDROID__
-	std::string androidSystem, androidPath;
-	if (AndroidEmulators::current(androidSystem, androidPath))
-		return resolveGame(androidSystem, androidPath);
-#endif
-
 	if (!sCurrent)
 		return nullptr;
 
@@ -856,15 +811,6 @@ bool GameSession::runningIsApp()
 
 std::string GameSession::runningGameName()
 {
-#ifdef __ANDROID__
-	std::string androidSystem, androidPath;
-	if (AndroidEmulators::current(androidSystem, androidPath))
-	{
-		FileData* androidGame = resolveGame(androidSystem, androidPath);
-		return androidGame != nullptr ? androidGame->getName() : Utils::FileSystem::getFileName(androidPath);
-	}
-#endif
-
 	if (!sCurrent)
 		return "";
 
@@ -882,19 +828,6 @@ bool GameSession::isEnding()
 
 bool GameSession::quitThen(std::function<void()> then, std::function<void()> failed)
 {
-#ifdef __ANDROID__
-	if (AndroidEmulators::isOpen())
-	{
-		AndroidEmulators::close();
-
-		// The system ends the emulator on its own time: starting the next game at once could find it still there
-		SDL_Delay(600);
-		if (then)
-			then();
-		return true;
-	}
-#endif
-
 	if (!sCurrent || sCurrent->finished)
 		return false;
 

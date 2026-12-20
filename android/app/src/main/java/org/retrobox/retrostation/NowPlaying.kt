@@ -35,7 +35,6 @@ object NowPlaying {
     private const val REQUEST_CODE = 4711
 
     const val REQUEST_NONE = 0
-    const val REQUEST_OPEN = 1
     const val REQUEST_CLOSE = 2
 
     @Volatile
@@ -87,7 +86,7 @@ object NowPlaying {
         val notification = Notification.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentTitle(title)
-            .setContentText("Tap to go to Now playing")
+            .setContentText("Tap to go back to the frontend")
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
@@ -129,10 +128,7 @@ object NowPlaying {
 
     internal fun onAction(context: Context, intent: Intent) {
         when (intent.action) {
-            ACTION_OPEN -> {
-                request = REQUEST_OPEN
-                bringFrontendBack(context)
-            }
+            ACTION_OPEN -> bringFrontendBack(context)
             ACTION_CLOSE -> {
                 // The native side is paused while the frontend is behind: the emulator is ended here and the session
                 // is closed there when it runs again (see REQUEST_CLOSE)

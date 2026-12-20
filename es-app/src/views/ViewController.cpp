@@ -805,14 +805,8 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 
 	options.saveStateInfo = nullptr;
 
-	// The game that runs is the one that is asked for: it is started again from the beginning
-	const bool again = GameSession::isRunningGame(game);
-
-	const std::string text = again ?
-		(GameSession::runningIsApp() ? _("THE APP IS ALREADY RUNNING") : _("THE GAME IS ALREADY RUNNING")) + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
-			_("START IT AGAIN? WHAT IS NOT SAVED IN IT WILL BE LOST.") :
-		(GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING")) + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
-			_("QUIT IT AND START THE NEW ONE?") + "\r\n" + newName;
+	const std::string text = (GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING")) + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
+		_("QUIT IT AND START THE NEW ONE?") + "\r\n" + newName;
 
 	mWindow->pushGui(new GuiMsgBox(mWindow, text,
 		_("YES"), [this, systemName, path, options, state, center, targetSize, allowCheckLaunchOptions]() mutable
@@ -978,16 +972,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	{
 		if (!AndroidApps::launch(game))
 			mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE STARTED"), _("OK"), nullptr));
-		return;
-	}
-#endif
-
-#ifdef __ANDROID__
-	// The game that is open and is asked for again starts again, after a warning (the way back to it is the resume, in
-	// its info). Any other game closes the open one when it starts (see AndroidEmulators::launch).
-	if (game != nullptr && GameSession::isRunningGame(game))
-	{
-		askToReplaceRunningGame(game, options, center, targetSize, allowCheckLaunchOptions);
 		return;
 	}
 #endif

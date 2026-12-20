@@ -11,7 +11,6 @@
 #include "SystemData.h"
 #include "CollectionSystemManager.h"
 #include "romm/RommPlaySessions.h"
-#include "views/ViewController.h"
 #include "platform/android/AndroidBridge.h"
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
@@ -538,14 +537,7 @@ namespace AndroidEmulators
 	{
 		// The notification of the open game: its tap and its button are read here, when the frontend runs again
 		const int request = AndroidBridge::nowPlayingRequest();
-		if (request == 1 && sSession.active)
-		{
-			LOG(LogInfo) << "AndroidEmulators: the notification asked for the open game";
-			FileData* game = findGame(sSession);
-			if (game != nullptr)
-				ViewController::get()->showGameInfo(game);
-		}
-		else if (request == 2)
+		if (request == 2)
 		{
 			LOG(LogInfo) << "AndroidEmulators: the notification closed the game";
 			close();
@@ -553,30 +545,6 @@ namespace AndroidEmulators
 
 		if (sSession.active && sSession.usage && difftime(time(nullptr), sSession.checkedAt) >= CHECK_EVERY_SECONDS)
 			refresh();
-	}
-
-	bool isOpen()
-	{
-		return sSession.active;
-	}
-
-	bool current(std::string& systemName, std::string& path)
-	{
-		if (!sSession.active)
-			return false;
-
-		systemName = sSession.systemName;
-		path = sSession.path;
-		return true;
-	}
-
-	void resume()
-	{
-		if (!sSession.active || sSession.package.empty())
-			return;
-
-		LOG(LogInfo) << "AndroidEmulators: bringing " << sSession.package << " back to the front";
-		AndroidBridge::run("android-resume " + sSession.package);
 	}
 
 	bool close()
@@ -636,16 +604,6 @@ namespace AndroidEmulators
 
 		if (sSession.active)
 			showNotification(sSession.package, game->getName());
-	}
-
-	bool isRunning(FileData* game)
-	{
-		if (!sSession.active || game == nullptr)
-			return false;
-
-		FileData* source = game->getSourceFileData();
-		return source != nullptr && source->getSystem() != nullptr &&
-			source->getSystem()->getName() == sSession.systemName && source->getPath() == sSession.path;
 	}
 }
 
