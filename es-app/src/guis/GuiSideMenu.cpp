@@ -8,6 +8,7 @@
 GuiSideMenu::GuiSideMenu(Window* window, const std::string& title)
 	: GuiComponent(window), mMenu(window, title)
 {
+	mMenu.setPageStyle(false);
 	addChild(&mMenu);
 }
 
@@ -26,22 +27,19 @@ void GuiSideMenu::addEntry(const std::string& label, const std::function<void()>
 
 void GuiSideMenu::layout()
 {
-	if (Renderer::ScreenSettings::fullScreenMenus())
-	{
-		mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
+	const bool touchLayout = Renderer::ScreenSettings::fullScreenMenus();
+	const float screenWidth = (float)Renderer::getScreenWidth();
+	const float screenHeight = (float)Renderer::getScreenHeight();
+	float width = Math::min(screenWidth * (touchLayout ? 0.56f : 0.5f),
+		ThemeData::getMenuTheme()->Text.font->sizeText("S").x() * (touchLayout ? 38.0f : 33.0f));
+	width = Math::max(width, screenWidth / 3.0f);
 
-		mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.85f);
-		setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-		mMenu.animateTo(Vector2f((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2));
-		return;
-	}
+	if (touchLayout)
+		mMenu.setMaxHeight(screenHeight * 0.85f);
 
-	float w = Math::min(Renderer::getScreenWidth() * 0.5, ThemeData::getMenuTheme()->Text.font->sizeText("S").x() * 33.0f);
-	w = Math::max(w, Renderer::getScreenWidth() / 3.0f);
-
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	mMenu.setSize(w, Renderer::getScreenHeight() + 2);
-	mMenu.animateTo(Vector2f(Renderer::getScreenWidth(), -1), Vector2f(Renderer::getScreenWidth() - w - 1, -1), AnimateFlags::OPACITY | AnimateFlags::POSITION);
+	setSize(screenWidth, screenHeight);
+	mMenu.setSize(width, screenHeight + 2);
+	mMenu.animateTo(Vector2f(screenWidth, -1), Vector2f(screenWidth - width - 1, -1), AnimateFlags::OPACITY | AnimateFlags::POSITION);
 }
 
 void GuiSideMenu::open()

@@ -11,11 +11,6 @@
 #define TITLE_HEIGHT (mTitle->getFont()->getLetterHeight() + (mSubtitle ? TITLE_WITHSUB_VERT_PADDING : TITLE_VERT_PADDING) + (mSubtitle ? mSubtitle->getSize().y() + SUBTITLE_VERT_PADDING : 0))
 
 // The menus that take the whole screen are pages: a panel of the menu color, the title on the left and the list under it
-static bool pageStyle()
-{
-	return Renderer::ScreenSettings::fullScreenMenus();
-}
-
 static float pageMargin()
 {
 	return std::round(Renderer::getScreenWidth() * 0.04f);
@@ -41,7 +36,8 @@ MenuComponent::MenuComponent(Window* window,
 	const std::string& title, const std::shared_ptr<Font>& titleFont,
 	const std::string& subTitle, bool tabbedUI) 
 	: GuiComponent(window),
-	mBackground(window), mGrid(window, Vector2i(1, 4)), mTabIndex(0)
+	mBackground(window), mGrid(window, Vector2i(1, 4)), mTabIndex(0),
+	mPageStyle(Renderer::ScreenSettings::fullScreenMenus())
 {
 	if (tabbedUI)
 	{
@@ -79,7 +75,7 @@ MenuComponent::MenuComponent(Window* window,
 	mTitle->setHorizontalAlignment(ALIGN_CENTER);
 	mTitle->setColor(theme->Title.color); // 0x555555FF
 
-	if (pageStyle())
+	if (mPageStyle)
 	{
 		mTitle->setHorizontalAlignment(ALIGN_LEFT);
 		mBackground.setVisible(false); // (the panel is drawn flat)
@@ -136,6 +132,19 @@ MenuComponent::MenuComponent(Window* window,
 	mGrid.resetCursor();
 }
 
+void MenuComponent::setPageStyle(bool enabled)
+{
+	if (mPageStyle == enabled)
+		return;
+
+	mPageStyle = enabled;
+	mTitle->setHorizontalAlignment(enabled ? ALIGN_LEFT : ALIGN_CENTER);
+	mBackground.setVisible(!enabled);
+	mTitle->setFont(ThemeData::getMenuTheme()->Title.font);
+	updateGrid();
+	updateSize();
+}
+
 bool MenuComponent::input(InputConfig* config, Input input)
 {	
 	if (mTabs != nullptr && mTabs->size() && mGrid.getSelectedComponent() != mButtonGrid && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))
@@ -162,7 +171,7 @@ void MenuComponent::addTab(const std::string label, const std::string value, boo
 
 void MenuComponent::render(const Transform4x4f& parentTrans)
 {
-	if (pageStyle())
+	if (mPageStyle)
 	{
 		// the panel of the menus of the theme (the plain white of a theme that has none counts as dark, as it does everywhere)
 		unsigned int color = ThemeData::getMenuTheme()->Background.color;
@@ -333,7 +342,7 @@ void MenuComponent::setTitle(const std::string& title, const std::shared_ptr<Fon
 	mTitle->setText(Utils::String::toUpper(title));
 	
 	if (font != nullptr)
-		mTitle->setFont(pageStyle() ? UiMetrics::atLeast(font, std::round(UiMetrics::unit() * 0.028f * 1.2f)) : font);
+		mTitle->setFont(mPageStyle ? UiMetrics::atLeast(font, std::round(UiMetrics::unit() * 0.028f * 1.2f)) : font);
 }
 
 void MenuComponent::setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle)
@@ -406,7 +415,7 @@ void MenuComponent::setSubTitle(const std::string& text)
 
 		mSubtitle = std::make_shared<TextComponent>(mWindow, 
 			Utils::String::toUpper(Utils::FileSystem::getFileName(text)),
-			theme->TextSmall.font, theme->TextSmall.color, pageStyle() ? ALIGN_LEFT : ALIGN_CENTER);
+			theme->TextSmall.font, theme->TextSmall.color, mPageStyle ? ALIGN_LEFT : ALIGN_CENTER);
 
 		mHeaderGrid->setEntry(mSubtitle, Vector2i(0, 1), false, true);
 	}
@@ -436,7 +445,7 @@ float MenuComponent::getButtonGridHeight() const
 void MenuComponent::updateSize()
 {
 	// GPI
-	if (Renderer::ScreenSettings::fullScreenMenus() && mMaxHeight <= 0)
+	if (mPageStyle && mMaxHeight <= 0)
 	{
 		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 		return;
@@ -500,7 +509,7 @@ void MenuComponent::onSizeChanged()
 		mGrid.setRowHeight(1, titleHeight * 2);
 	}
 
-	if (pageStyle())
+	if (mPageStyle)
 	{
 		// (the page has a margin at each side)
 		mGrid.setPosition(pageMargin(), 0);

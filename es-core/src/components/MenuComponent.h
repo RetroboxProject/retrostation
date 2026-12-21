@@ -65,6 +65,8 @@ public:
 
 	float getButtonGridHeight() const;
 
+	void setPageStyle(bool enabled);
+
 	void setMaxHeight(float maxHeight) 
 	{ 
 		if (mMaxHeight == maxHeight)
@@ -107,6 +109,7 @@ private:
 	std::vector< std::shared_ptr<ButtonComponent> > mButtons;
 
 	float mMaxHeight;
+	bool mPageStyle;
 	std::function<void()> mOnTabIndexChanged;
 };
 
