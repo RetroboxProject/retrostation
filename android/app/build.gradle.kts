@@ -25,6 +25,9 @@ val desktopFonts = listOf(
     "PyeojinGothic-Medium.ttf",
     "Vazirmatn-Regular.ttf",
     "Rubik-Regular.ttf",
+    "Nunito-Regular.ttf",
+    "Nunito-Light.ttf",
+    "Nunito-Bold.ttf",
 )
 val bundledResources = layout.buildDirectory.dir("generated/rs-assets")
 
