@@ -205,7 +205,7 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 			iconPath = ":/game.svg";
 	}
 
-	if (iconPath.empty() && pageStyle())
+	if (iconPath.empty() && Renderer::ScreenSettings::fullScreenMenus())
 		iconPath = defaultMenuIcon(iconName);
 
 	if (!iconPath.empty())
