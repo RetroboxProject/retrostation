@@ -63,5 +63,8 @@ void SwitchStyle::renderPage(const Transform4x4f& trans, const std::string& titl
 	if (list->getPosition().x() != margin || list->getPosition().y() != top)
 		list->setPosition(margin, top);
 
+	// Show a subtle scrollbar only when the list is taller than its viewport.
+	auto theme = ThemeData::getMenuTheme();
+	list->ensureScrollbar((theme->Text.color & 0xFFFFFF00) | 0x70);
 	list->render(trans);
 }

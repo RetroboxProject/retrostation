@@ -541,9 +541,10 @@ void MenuComponent::addButton(const std::string& name, const std::string& helpTe
 	updateSize();
 }
 
-void MenuComponent::setButtonGrid(std::shared_ptr<GuiComponent> grid, bool canFocus)
+void MenuComponent::setButtonGrid(std::shared_ptr<GuiComponent> grid, bool canFocus, bool showTopBorder)
 {
 	mButtonGridFocusable = canFocus;
+	mButtonGridBorder = showTopBorder;
 	if (mButtonGrid)
 		mGrid.removeEntry(mButtonGrid);
 
@@ -552,7 +553,7 @@ void MenuComponent::setButtonGrid(std::shared_ptr<GuiComponent> grid, bool canFo
 	if (grid)
 	{
 		mButtonGrid = grid;
-		mGrid.setEntry(mButtonGrid, Vector2i(0, 3), mButtonGridFocusable, false, Vector2i(1, 1), GridFlags::BORDER_TOP);
+		mGrid.setEntry(mButtonGrid, Vector2i(0, 3), mButtonGridFocusable, false, Vector2i(1, 1), mButtonGridBorder ? GridFlags::BORDER_TOP : GridFlags::BORDER_NONE);
 	}
 }
 
@@ -566,7 +567,7 @@ void MenuComponent::updateGrid()
 	if (mButtons.size())
 	{
 		mButtonGrid = makeButtonGrid(mWindow, mButtons);
-		mGrid.setEntry(mButtonGrid, Vector2i(0, 3), mButtonGridFocusable, false, Vector2i(1, 1), GridFlags::BORDER_TOP);
+		mGrid.setEntry(mButtonGrid, Vector2i(0, 3), mButtonGridFocusable, false, Vector2i(1, 1), mButtonGridBorder ? GridFlags::BORDER_TOP : GridFlags::BORDER_NONE);
 	}
 }
 

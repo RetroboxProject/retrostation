@@ -376,7 +376,7 @@ void GuiMenu::addVersionInfo()
 			mVersion->setHorizontalAlignment(ALIGN_CENTER);
 			mVersion->setVerticalAlignment(ALIGN_CENTER);
 			mVersion->setText(label);
-			mMenu.setButtonGrid(mVersion, false);
+			mMenu.setButtonGrid(mVersion, false, false);
 		}
 	}
 }

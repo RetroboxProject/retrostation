@@ -44,7 +44,7 @@ public:
 
 	void addButton(const std::string& label, const std::string& helpText, const std::function<void()>& callback);
 
-	void setButtonGrid(std::shared_ptr<GuiComponent> grid, bool canFocus = true);
+	void setButtonGrid(std::shared_ptr<GuiComponent> grid, bool canFocus = true, bool showTopBorder = true);
 
 	void setTitle(const std::string& title, const std::shared_ptr<Font>& font = nullptr);
 	void setSubTitle(const std::string& text);
@@ -105,6 +105,7 @@ private:
 	std::shared_ptr<ComponentList> mList;
 	std::shared_ptr<GuiComponent>  mButtonGrid;
 	bool mButtonGridFocusable = true;
+	bool mButtonGridBorder = true;
 	std::shared_ptr<ComponentTab>	mTabs;
 	int mTabIndex;
 	std::vector< std::shared_ptr<ButtonComponent> > mButtons;

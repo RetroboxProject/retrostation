@@ -114,6 +114,7 @@ public:
 protected:
 	void onCursorChanged(const CursorState& state) override;
 	void onScroll(int amt) override;
+	void ensureScrollbar(unsigned int color) { mScrollbar.enableWithColor(color); }
 
 	virtual int onBeforeScroll(int cursor, int direction) override
 	{ 

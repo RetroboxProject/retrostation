@@ -75,7 +75,7 @@ StatsView::StatsView(Window* window)
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	for (SystemData* system : SystemData::sSystemVector)
-		if (!system->isCollection() && !system->isHomeOnly() && system->getGameCountInfo()->visibleGames > 0)
+		if (!system->isCollection() && !system->isHomeOnly() && (system->getGameCountInfo()->visibleGames > 0 || system->isGroupSystem()) && !system->isGroupChildSystem())
 			mSystems.push_back(system);
 
 	rebuild();
@@ -167,9 +167,13 @@ void StatsView::rebuild()
 	long total = 0;
 	int launches = 0, played = 0, count = 0;
 
-	for (SystemData* system : mSystems)
+	for (SystemData* system : SystemData::sSystemVector)
 	{
-		if (mFilter > 0 && system != mSystems[mFilter - 1])
+		if (system->isCollection() || system->isHomeOnly() || system->getGameCountInfo()->visibleGames <= 0)
+			continue;
+
+		SystemData* displaySystem = system->getParentGroupSystem();
+		if (mFilter > 0 && displaySystem != mSystems[mFilter - 1])
 			continue;
 
 		for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
@@ -189,7 +193,7 @@ void StatsView::rebuild()
 
 			total += stat.seconds;
 			launches += stat.plays;
-			perSystem[system] += stat.seconds;
+			perSystem[displaySystem] += stat.seconds;
 			played++;
 			games.push_back(stat);
 		}
