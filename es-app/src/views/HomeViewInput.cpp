@@ -282,6 +282,9 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (wasDrag)
 	{
+		mDragX = x;
+		mDragY = y;
+		updateTileDrag();
 		endTileDrag();
 		return true;
 	}

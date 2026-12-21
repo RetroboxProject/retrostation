@@ -535,6 +535,7 @@ void HomeView::beginTileDrag(int x, int y)
 	touchTile(tile);
 	mDragBase = mTiles;
 	mDragOverTrash = false;
+	mDragDropValid = true;
 	mDragTile = tile;
 	mDragX = x;
 	mDragY = y;
@@ -569,7 +570,10 @@ void HomeView::updateTileDrag()
 		Sound::navigation(Sound::Nav::Scroll);
 	}
 	if (overTrash)
+	{
+		mDragDropValid = false;
 		return;
+	}
 
 	const float fcol = (mDragX - mDragOffX - view.x + mShownScroll) / cell;
 	const float frow = (mDragY - mDragOffY - view.y) / cell;
@@ -577,14 +581,21 @@ void HomeView::updateTileDrag()
 	const int row = std::min(std::max((int)std::lround(frow), 0), HomeLayout::ROWS - slot.h);
 
 	if (col == mDragCol && row == mDragRow)
+	{
+		mDragDropValid = true;
 		return;
+	}
 
-	// every step is worked out from the tiles as they were, so going back to a place gives back what was in it
+	// Every step is worked out from the original layout; an invalid release cancels its preview.
 	if (!moveTileTo(mDragTile, col, row, mDragBase))
+	{
+		mDragDropValid = false;
 		return;
+	}
 
 	mDragCol = col;
 	mDragRow = row;
+	mDragDropValid = true;
 	Sound::navigation(Sound::Nav::Scroll);
 }
 
@@ -598,13 +609,18 @@ void HomeView::endTileDrag()
 {
 	const int tile = mDragTile;
 	const bool trash = mDragOverTrash;
+	const bool validDrop = mDragDropValid;
+	const std::vector<HomeLayout::Tile> originalTiles = mDragBase;
 	mDragTile = -1;
 	mDragOverTrash = false;
 	mDragBase.clear();
 
-	// let go over the bin: the tile is removed (the one of what is running cannot be, it goes back to its place)
+	// A drag is only committed on a tile drop. The trash gesture removes the tile, not the
+	// rearrangement previews made while crossing other tiles.
 	if (trash && tile >= 0 && tile < (int)mTiles.size())
 	{
+		mTiles = originalTiles;
+		applyTiles();
 		if (mTiles[tile].kind != HomeLayout::Kind::NowPlaying)
 		{
 			mTileSelected = tile;
@@ -613,6 +629,11 @@ void HomeView::endTileDrag()
 		}
 
 		mWindow->displayNotificationMessage(_("THIS TILE CANNOT BE REMOVED"));
+	}
+	else if (!trash && !validDrop && tile >= 0)
+	{
+		mTiles = originalTiles;
+		applyTiles();
 	}
 
 	// it glides from where the finger left it to its place
