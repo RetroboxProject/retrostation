@@ -423,6 +423,12 @@ void ViewController::goToTab(MainTab tab)
 
 void ViewController::openMenu()
 {
+	if (!Renderer::ScreenSettings::fullScreenMenus())
+	{
+		mWindow->pushGui(new GuiMenu(mWindow));
+		return;
+	}
+
 	if (mTab == TAB_MENU)
 		return;
 	mMenuReturn = mTab;
