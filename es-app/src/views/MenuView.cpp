@@ -66,5 +66,6 @@ bool MenuView::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector
 	if (mMenu == nullptr)
 		return false;
 
-	return mMenu->hitTest(x, y, getTransform() * parentTransform, pResult);
+	Transform4x4f transform = getTransform() * parentTransform;
+	return mMenu->hitTest(x, y, transform, pResult);
 }
