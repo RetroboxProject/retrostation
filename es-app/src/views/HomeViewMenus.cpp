@@ -4,6 +4,7 @@
 void HomeView::openMenu()
 {
 	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
+	s->setCloseButton("select");
 
 	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
 	// the submenus open over this one: B in them comes back here (what they add closes this one too)

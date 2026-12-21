@@ -585,6 +585,7 @@ void GameView::editMetadata()
 void GameView::openMenu()
 {
 	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW PLAYING"), "", nullptr, true);
+	s->setCloseButton("select");
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]
@@ -784,7 +785,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (mInfo)
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 
-	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 	return prompts;
 }
 

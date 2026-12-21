@@ -124,7 +124,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 			{
 				prompts.push_back(HelpPrompt("l", _("SIDE")));
 				prompts.push_back(HelpPrompt("r", _("SIDE")));
-				prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+				prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 				prompts.push_back(HelpPrompt("x", _("REMOVE")));
 			}
 			if (paletteAvailable())
@@ -141,7 +141,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 			prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS (HOLD)")));
 	}
 
-	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 	return prompts;
 }
 

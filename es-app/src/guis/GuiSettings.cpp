@@ -97,7 +97,8 @@ void GuiSettings::update(int deltaTime)
 
 	const float screenW = (float)Renderer::getScreenWidth();
 	const float screenH = (float)Renderer::getScreenHeight();
-	mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
+	if (!mKeepMenuPosition)
+		mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
 	if (mBackButton != nullptr)
 	{
 		mBackButton->setSize(screenW * 0.055f, screenH * 0.065f);

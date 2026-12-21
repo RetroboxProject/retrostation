@@ -590,6 +590,7 @@ void AppsView::close()
 void AppsView::openMenu()
 {
 	auto s = new GuiSettings(mWindow, _("APPS"), "", nullptr, true);
+	s->setCloseButton("select");
 
 	// only what is of everything here: how it looks and what runs the apps (what edits one app is in the menu that
 	// holding A opens over it, as in the lists of games)
@@ -777,7 +778,7 @@ std::vector<HelpPrompt> AppsView::getHelpPrompts()
 		prompts.push_back(HelpPrompt("lr", _("CATEGORY")));
 
 	prompts.push_back(HelpPrompt("y", mSearch.empty() ? _("SEARCH") : _("SEARCH") + ": " + mSearch));
-	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 	return prompts;
 }
 

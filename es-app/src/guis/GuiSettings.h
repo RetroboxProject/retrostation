@@ -111,6 +111,7 @@ public:
 	}
 
 	void setCloseButton(const std::string name) { mCloseButton = name; }
+	void keepMenuPosition() { mKeepMenuPosition = true; }
 
 	void update(int deltaTime) override;
 	void setVariable(const std::string name, bool value) { mVariableMap[name] = value; }
@@ -149,6 +150,7 @@ private:
 
 	std::string		mCloseButton;
 	bool			mPendingAnimation = false; // the menu comes in once its entries are there (its size is what it is placed by)
+	bool			mKeepMenuPosition = false;
 };
 
 #endif // ES_APP_GUIS_GUI_SETTINGS_H

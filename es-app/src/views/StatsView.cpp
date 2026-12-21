@@ -100,6 +100,7 @@ void StatsView::onShow()
 void StatsView::openOptions()
 {
 	auto s = new GuiSettings(mWindow, _("STATISTICS"), "", nullptr, true);
+	s->setCloseButton("select");
 
 	std::vector<std::pair<std::string, std::string>> systems;
 	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));
@@ -484,7 +485,7 @@ std::vector<HelpPrompt> StatsView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
-	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 	return prompts;
 }

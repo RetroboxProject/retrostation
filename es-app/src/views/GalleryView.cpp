@@ -677,6 +677,7 @@ void GalleryView::openOptions()
 	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
+	s->setCloseButton("select");
 
 	s->addGroup(_("LOOK"));
 	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true);
@@ -868,7 +869,7 @@ std::vector<HelpPrompt> GalleryView::getHelpPrompts()
 	prompts.push_back(HelpPrompt("up/down/left/right", _("CHOOSE")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
 	prompts.push_back(HelpPrompt("y", _("DATE")));
-	prompts.push_back(HelpPrompt("select", _("OPTIONS")));
+	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 	return prompts;
 }

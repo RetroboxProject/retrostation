@@ -562,6 +562,8 @@ void SystemView::showNavigationBar(const std::string& title, const std::function
 	int mCursor = mCarousel.getCursorIndex();
 
 	GuiSettings* gs = new GuiSettings(mWindow, title, "-----", nullptr, false, false);
+	gs->setCloseButton("select");
+	gs->keepMenuPosition();
 
 	int idx = 0;
 	std::string sel = selector(getSelected());
@@ -927,7 +929,7 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 	}
 	else
 	{
-		prompts.push_back(HelpPrompt("x", _("RANDOM")));
+		prompts.push_back(HelpPrompt("x", _("RANDOM"), [this] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
 		if (SystemData::getSystem("all") != nullptr)
 			prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); })); // QUICK 
 		else
