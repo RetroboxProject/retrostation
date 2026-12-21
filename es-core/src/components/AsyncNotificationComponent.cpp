@@ -126,7 +126,8 @@ void AsyncNotificationComponent::setToast(int duration)
 	mLife = 0;
 
 	// every toast has at least the same width, which is the one of the volume meter
-	mMinTextWidth = mStdTextWidth = Renderer::getScreenWidth() * 0.2f;
+	mMinTextWidth = mTag == "music" ? 0.0f : Renderer::getScreenWidth() * 0.2f;
+	mStdTextWidth = mMinTextWidth;
 	mDirty = true;
 }
 
@@ -193,8 +194,13 @@ void AsyncNotificationComponent::layout()
 	const float screenW = Renderer::getScreenWidth();
 	const float screenH = Renderer::getScreenHeight();
 	const float pad = PADDING_PX;
-	const float maxText = screenW * 0.30f;
 	const bool musicToast = mTag == "music";
+	if (musicToast)
+	{
+		mLines[1]->setFont(mLines[0]->getFont());
+		mIcon->setFont(mLines[0]->getFont());
+	}
+	const float maxText = musicToast ? screenW * 0.66f : screenW * 0.30f;
 
 	// image, when there is a valid one, takes the place of the icon
 	if (mImage == nullptr && !mShownImage.empty())
@@ -270,7 +276,7 @@ void AsyncNotificationComponent::layout()
 	{
 		mIcon->setSize(0, 0);
 		mIcon->setText(mIcon->getValue());
-		iconW = std::max(mIcon->getSize().x(), mIcon->getFont()->getHeight() * 1.05f);
+		iconW = musicToast ? mIcon->getSize().x() : std::max(mIcon->getSize().x(), mIcon->getFont()->getHeight() * 1.05f);
 		iconH = mIcon->getSize().y();
 	}
 

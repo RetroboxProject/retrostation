@@ -281,16 +281,17 @@ void ControllerActivityComponent::render(const Transform4x4f& parentTrans)
 	
 	if ((mView & BATTERY) && mBatteryInfo.hasBattery && mBatteryImage != nullptr && !Settings::getInstance()->getString("ShowBattery").empty())
 	{
-		itemsWidth += szW + mSpacing;
+		const bool showBatteryText = Settings::getInstance()->getString("ShowBattery") == "text";
+		itemsWidth += szW + (showBatteryText ? mSpacing : 0);
 		//itemsWidth += getTextureSize(mBatteryImage).x() + mSpacing;
 
-		if (Settings::getInstance()->getString("ShowBattery") == "text")
+		if (showBatteryText)
 		{
 			if (mBatteryFont == nullptr)
 				mBatteryFont = Font::get(szH * (Renderer::isSmallScreen() ? 0.55f : 0.70f), FONT_PATH_REGULAR);
 
 			auto sz = mBatteryFont->sizeText(batteryText, 1.0);
-			itemsWidth += sz.x() + mSpacing;
+			itemsWidth += sz.x();
 			batteryTextOffset = mSize.y() / 2.0f - sz.y() / 2.0f;
 		}
 	}

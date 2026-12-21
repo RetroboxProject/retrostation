@@ -15,16 +15,11 @@ void BatteryIndicatorComponent::init()
 
 	mHorizontalAlignment = ALIGN_RIGHT;
 
-	if (Renderer::ScreenSettings::isSmallScreen())
-	{
-		setPosition(Renderer::getScreenWidth() * 0.915, Renderer::getScreenHeight() * 0.013);
-		setSize(Renderer::getScreenWidth() * 0.07, Renderer::getScreenHeight() * 0.07);
-	}
-	else
-	{
-		setPosition(Renderer::getScreenWidth() * 0.955, Renderer::getScreenHeight() *0.0125);
-		setSize(Renderer::getScreenWidth() * 0.033, Renderer::getScreenHeight() *0.033);
-	}
+	const float screenW = Renderer::getScreenWidth();
+	const float margin = screenW * 0.008f;
+	setPosition(screenW - margin - screenW * 0.085f, margin);
+	setSize(screenW * 0.085f, Renderer::getScreenHeight() * 0.04f);
+	setSpacing(margin);
 
 	mView = ActivityView::BATTERY;
 

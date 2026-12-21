@@ -163,8 +163,11 @@ bool Window::init(bool initRenderer, bool initInputManager)
 		mClock->setFont(Font::get(FONT_SIZE_SMALL));
 		mClock->setHorizontalAlignment(ALIGN_RIGHT);
 		mClock->setVerticalAlignment(ALIGN_TOP);
-		mClock->setPosition(Renderer::getScreenWidth()*0.92f, Renderer::getScreenHeight()*0.9965 - Font::get(FONT_SIZE_SMALL)->getHeight());
-		mClock->setSize(Renderer::getScreenWidth()*0.07f, 0);
+		const float statusMargin = Renderer::getScreenWidth() * 0.008f;
+		const float statusWidth = Renderer::getScreenWidth() * 0.085f;
+		const float clockWidth = Renderer::getScreenWidth() * 0.08f;
+		mClock->setPosition(Renderer::getScreenWidth() - statusMargin - statusWidth - statusMargin - clockWidth, statusMargin);
+		mClock->setSize(clockWidth, 0);
 		mClock->setColor(0x777777FF);
 	}
 

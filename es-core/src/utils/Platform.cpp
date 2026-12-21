@@ -536,6 +536,7 @@ namespace Utils
 			static std::string batteryCurrChargePath;
 			static std::string batteryMaxChargePath;
 			static std::string batteryCurrentPath;
+			static std::string batteryPluggedPath;
 
 			// Find battery path - only at the first call
 			if (batteryStatusPath.empty())
@@ -547,6 +548,10 @@ namespace Utils
 				auto files = Utils::FileSystem::getDirContent("/sys/class/power_supply");
 				for (auto file : files)
 				{
+					const std::string type = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(file + "/type")));
+					if (batteryPluggedPath.empty() && (type == "mains" || type.find("usb") == 0 || type == "wireless") &&
+						Utils::FileSystem::exists(file + "/online"))
+						batteryPluggedPath = file + "/online";
 					if ((Utils::String::toLower(file).find("/bat") != std::string::npos) && (batteryRootPath.empty()))
 						batteryRootPath = file;
 
@@ -615,7 +620,9 @@ namespace Utils
 				ret.hasBattery = true;
 				std::string chargerStatus;
 				chargerStatus = Utils::String::replace(Utils::FileSystem::readAllText(batteryStatusPath), "\n", "");
-				ret.isCharging = ((chargerStatus != "Not charging") && (chargerStatus != "Discharging"));
+				ret.isCharging = chargerStatus == "Charging";
+				if (!batteryPluggedPath.empty() && Utils::String::trim(Utils::FileSystem::readAllText(batteryPluggedPath)) == "1")
+					ret.isCharging = true;
 
 				if (batteryCurrentPath.length() > 1 && Utils::FileSystem::exists(batteryCurrentPath))
 				{
