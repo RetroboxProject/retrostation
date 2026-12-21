@@ -110,11 +110,11 @@ public:
 	virtual bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 
 	inline void setReadOnly(bool value) { mReadOnly = value; }
+	void ensureScrollbar(unsigned int color) { mScrollbar.enableWithColor(color); }
 
 protected:
 	void onCursorChanged(const CursorState& state) override;
 	void onScroll(int amt) override;
-	void ensureScrollbar(unsigned int color) { mScrollbar.enableWithColor(color); }
 
 	virtual int onBeforeScroll(int cursor, int direction) override
 	{ 
