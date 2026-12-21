@@ -22,6 +22,7 @@
 #include "views/StatsView.h"
 #include "views/GalleryView.h"
 #include "views/AppsView.h"
+#include "views/MenuView.h"
 #include "views/UIModeController.h"
 #include "FileFilterIndex.h"
 #include "Log.h"
@@ -316,6 +317,11 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 			mAppsView = std::make_shared<AppsView>(mWindow);
 		return mAppsView;
 
+	case TAB_MENU:
+		if (!mMenuView)
+			mMenuView = std::make_shared<MenuView>(mWindow);
+		return mMenuView;
+
 	case TAB_GAME:
 		if (!mGameView)
 			mGameView = std::make_shared<GameView>(mWindow);
@@ -331,7 +337,9 @@ static bool sQuietTabs = false; // (the views come back to where they were after
 void ViewController::startTabTransition(MainTab from, MainTab to)
 {
 	std::string style = sectionTransitionStyle();
-	mTabAnimating = style != "instant" && tabsEnabled();
+	if (style != "instant" && (from == TAB_MENU || to == TAB_MENU))
+		style = "slide";
+	mTabAnimating = style != "instant" && (tabsEnabled() || from == TAB_MENU || to == TAB_MENU);
 	mTabStyle = style;
 	mFromTab = from;
 	mTabProgress = 0;
@@ -352,7 +360,7 @@ void ViewController::goToTab(MainTab tab)
 	if (tab == TAB_GAME && !mShowingInfo && mGameView != nullptr)
 		mGameView->setInfoGame(nullptr);
 
-	if (!tabsEnabled() || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
+	if ((!tabsEnabled() && tab != TAB_MENU) || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
 
 	// (the first time the games are read now: the library comes when they are there)
@@ -411,6 +419,31 @@ void ViewController::goToTab(MainTab tab)
 	}
 
 	updateHelpPrompts();
+}
+
+void ViewController::openMenu()
+{
+	if (mTab == TAB_MENU)
+		return;
+	mMenuReturn = mTab;
+	goToTab(TAB_MENU);
+}
+
+void ViewController::closeMenu()
+{
+	if (mTab == TAB_MENU)
+		goToTab(mMenuReturn == TAB_MENU ? TAB_HOME : mMenuReturn);
+}
+
+void ViewController::rebuildMenu()
+{
+	if (mTab != TAB_MENU)
+	{
+		openMenu();
+		return;
+	}
+	auto view = std::static_pointer_cast<MenuView>(getTabView(TAB_MENU));
+	view->rebuild();
 }
 
 // Whatever takes the library somewhere (a system, a game list) leaves the other tabs
@@ -1669,11 +1702,10 @@ bool ViewController::input(InputConfig* config, Input input)
 			Settings::getInstance()->saveFile();
 		}
 
-	// open menu
-	if(config->isMappedTo("start", input) && input.value != 0)
+	// Start opens the main menu; inside it, Start is handled by the menu itself.
+	if (config->isMappedTo("start", input) && input.value != 0 && mTab != TAB_MENU)
 	{
-		// open menu
-		mWindow->pushGui(new GuiMenu(mWindow));
+		openMenu();
 		return true;
 	}
 
@@ -1713,7 +1745,7 @@ bool ViewController::input(InputConfig* config, Input input)
 
 MainScreen ViewController::getScreen() const
 {
-	switch (mTab)
+	switch (getContextTab())
 	{
 	case TAB_LIBRARY: return SCREEN_LIBRARY;
 	case TAB_GAME: return SCREEN_GAME;
@@ -1860,7 +1892,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 // the screens of the game lists: the one that goes out to dark, a wait, and the one that comes in
 void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 {
-	MainTab to = tabsEnabled() ? mTab : TAB_LIBRARY;
+	MainTab to = tabsEnabled() || mTab == TAB_MENU ? mTab : TAB_LIBRARY;
 
 	if (mTabStyle == "slide")
 	{
@@ -1894,10 +1926,10 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 
 void ViewController::render(const Transform4x4f& parentTrans)
 {
-	if (mTabAnimating && tabsEnabled())
+	if (mTabAnimating && (tabsEnabled() || mTab == TAB_MENU || mFromTab == TAB_MENU))
 		renderTabTransition(parentTrans);
 	else
-		renderTabView(tabsEnabled() ? mTab : TAB_LIBRARY, parentTrans);
+		renderTabView(tabsEnabled() || mTab == TAB_MENU ? mTab : TAB_LIBRARY, parentTrans);
 
 	if (tabsEnabled() && mStatusBar != nullptr)
 	{
@@ -2218,6 +2250,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	mStatsView.reset();
 	mGalleryView.reset();
 	mAppsView.reset();
+	mMenuView.reset();
 }
 
 std::vector<HelpPrompt> ViewController::getHelpPrompts()
@@ -2229,8 +2262,8 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 
 	prompts = view->getHelpPrompts();
 
-	if (!UIModeController::getInstance()->isUIModeKid())
-		prompts.push_back(HelpPrompt("start", _("MENU"), [&] { mWindow->pushGui(new GuiMenu(mWindow)); }));
+	if (mTab != TAB_MENU && !UIModeController::getInstance()->isUIModeKid())
+		prompts.push_back(HelpPrompt("start", _("MENU"), [&] { openMenu(); }));
 
 	return prompts;
 }
@@ -2247,6 +2280,12 @@ HelpStyle ViewController::getHelpStyle()
 		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
 	}
 
+	if (mTab != TAB_LIBRARY)
+	{
+		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.9515f);
+		style.origin = Vector2f(0.0f, 0.0f);
+	}
+
 	return style;
 }
 
@@ -2261,6 +2300,7 @@ void ViewController::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 	mStatsView.reset();
 	mGalleryView.reset();
 	mAppsView.reset();
+	mMenuView.reset();
 }
 
 
@@ -2390,7 +2430,7 @@ bool ViewController::hitTest(int x, int y, Transform4x4f& parentTransform, std::
 {
 	bool ret = false;
 
-	if (mTab != TAB_LIBRARY && tabsEnabled())
+	if (mTab != TAB_LIBRARY && (tabsEnabled() || mTab == TAB_MENU))
 	{
 		auto view = getTabView(mTab);
 		if (view)

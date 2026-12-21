@@ -9,6 +9,7 @@
 #include <SystemData.h>
 #include "KeyboardMapping.h"
 #include "utils/VectorEx.h"
+#include "guis/SwitchStyle.h"
 
 class MusicService;
 
@@ -28,7 +29,9 @@ struct DecorationSetInfo
 class GuiMenu : public GuiComponent
 {
 public:
-        GuiMenu(Window* window, bool animate = true);
+        GuiMenu(Window* window, bool animate = true, bool hosted = false);
+        void suspend();
+        static void reopen(GuiMenu* menu, Window* window, bool animate = true);
         ~GuiMenu();
 
         bool input(InputConfig* config, Input input) override;
@@ -108,6 +111,10 @@ private:
         static void openWifiSettings(Window* win, std::string title, std::string data, const std::function<void(std::string)>& onsave);
 
         MenuComponent mMenu;
+        bool mHosted;
+        bool mPage = false;
+        std::unique_ptr<SwitchStyle> mStyle;
+        void closeMenu();
         std::shared_ptr<TextComponent> mVersion;
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);

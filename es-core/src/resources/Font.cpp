@@ -278,8 +278,7 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 std::string Font::getNotoSansPath(bool bold)
 {
 #ifdef __ANDROID__
-	// The bold face of the bundled font (the regular one is a resource, see FONT_PATH_REGULAR)
-	return bold ? ":/Nunito-Bold.ttf" : "";
+	return bold ? ":/Nunito-Bold.ttf" : FONT_PATH_CONDENSED;
 #else
 	static const char* dirs[] = {
 		"/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto",
@@ -293,7 +292,7 @@ std::string Font::getNotoSansPath(bool bold)
 			return path;
 	}
 
-	return "";
+	return bold ? ":/Nunito-Bold.ttf" : FONT_PATH_CONDENSED;
 #endif
 }
 
@@ -312,7 +311,8 @@ std::vector<std::string> getFallbackFontPaths()
 		"/system/fonts/NotoSansHebrew-Regular.ttf",
 		"/system/fonts/NotoSansThai-Regular.ttf",
 		"/system/fonts/NotoSansDevanagari-Regular.ttf",
-		"/system/fonts/NotoSansSymbols-Regular-Subsetted.ttf"
+		"/system/fonts/NotoSansSymbols-Regular-Subsetted.ttf",
+		FONT_PATH_CONDENSED
 	};
 #else
 	std::vector<std::string> fallbackFonts = 

@@ -134,9 +134,12 @@ protected:
 	virtual void OnTabChanged(int newIndex) { };
 
 	MenuComponent mMenu;
+	std::shared_ptr<GuiComponent> mBackButton;
 
 private:
-	int mSlideIn = 0; // ms since the page began to come in from the right (the menus that take the whole screen)
+	void closeAnimated();
+	int mSlideIn = 0;
+	bool mClosing = false;
 	bool mDoSave = true;
 
 	std::vector< std::function<void()> > mSaveFuncs;

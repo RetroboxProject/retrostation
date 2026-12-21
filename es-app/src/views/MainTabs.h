@@ -18,6 +18,7 @@ enum MainTab
 	TAB_STATS = 3,   // the statistics of what is played: below Home
 	TAB_GALLERY = 4, // the gallery of screenshots: below Home
 	TAB_APPS = 5,    // the apps: below Home
+	TAB_MENU = 6,    // the main menu and its settings pages
 	MAIN_TAB_COUNT
 };
 

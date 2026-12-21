@@ -20,17 +20,10 @@ class TextureResource;
 #define FONT_SIZE_MEDIUM ((unsigned int)(0.045f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 #define FONT_SIZE_LARGE ((unsigned int)(0.085f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 
-#ifdef WIN32
-#define FONT_PATH_LIGHT ":/opensans_hebrew_condensed_light.ttf"
-#define FONT_PATH_REGULAR ":/opensans_hebrew_condensed_regular.ttf"
-#elif defined(__ANDROID__)
-// Nunito travels with the app (android/fonts); the other scripts come from the system fonts
+// Nunito is bundled for every platform. Noto Sans is the optional glyph fallback and condensed face.
 #define FONT_PATH_LIGHT ":/Nunito-Light.ttf"
 #define FONT_PATH_REGULAR ":/Nunito-Regular.ttf"
-#else
-#define FONT_PATH_LIGHT ":/NotoSans-Condensed.ttf"
-#define FONT_PATH_REGULAR ":/NotoSans-Condensed.ttf"
-#endif
+#define FONT_PATH_CONDENSED ":/NotoSans-Condensed.ttf"
 
 enum Alignment
 {

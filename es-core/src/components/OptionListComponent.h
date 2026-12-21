@@ -13,7 +13,6 @@
 
 #include <functional>
 #include <memory>
-#include <stdexcept>
 #include <thread>
 #include <tuple>
 
@@ -395,10 +394,8 @@ public:
 	{
 		assert(mMultiSelect == false);
 		auto selected = getSelectedObjects();
-		if (selected.size() != 1)
-			throw std::runtime_error("Option list has " + std::to_string(selected.size()) +
-				" selected entries: " + mName);
-		return selected[0];
+		assert(selected.size() == 1);
+		return selected.at(0);
 	}
 
   	bool IsMultiSelect() { return mMultiSelect; }

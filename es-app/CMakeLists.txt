@@ -357,6 +357,8 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatusBar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/GalleryView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/AppsView.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/views/MenuView.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/SwitchStyle.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/StatsView.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/Wallpaper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/views/WallpaperPatterns.cpp

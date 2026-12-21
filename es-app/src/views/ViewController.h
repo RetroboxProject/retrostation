@@ -89,6 +89,10 @@ public:
 	// The home button of the system (Android): closes what is over the views and goes to Home
 	void goHomeFromSystem();
 	MainTab getTab() const { return mTab; }
+	void openMenu();
+	void closeMenu();
+	void rebuildMenu();
+	MainTab getContextTab() const { return mTab == TAB_MENU ? mMenuReturn : mTab; }
 
 	// The menu of Start gives back the view it was opened from when it goes away, whatever it did meanwhile
 	// (reloading the themes or the games rebuilds the views and leaves the library in front)
@@ -217,6 +221,8 @@ private:
 	std::shared_ptr<GuiComponent> mStatsView;   // below Home
 	std::shared_ptr<GuiComponent> mGalleryView; // below Home
 	std::shared_ptr<GuiComponent> mAppsView; // below Home
+	std::shared_ptr<GuiComponent> mMenuView;
+	MainTab mMenuReturn = TAB_HOME;
 	std::shared_ptr<GameView> mGameView;
 	MainTab mTab;
 

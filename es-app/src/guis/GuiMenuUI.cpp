@@ -1027,7 +1027,7 @@ void GuiMenu::openUISettings()
 		if (s->getVariable("reloadGuiMenu"))
 		{
 			delete pthis;
-			window->pushGui(new GuiMenu(window));
+			ViewController::get()->rebuildMenu();
 		}
 	});
 

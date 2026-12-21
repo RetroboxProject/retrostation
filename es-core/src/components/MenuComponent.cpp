@@ -436,7 +436,7 @@ float MenuComponent::getButtonGridHeight() const
 void MenuComponent::updateSize()
 {
 	// GPI
-	if (Renderer::ScreenSettings::fullScreenMenus())
+	if (Renderer::ScreenSettings::fullScreenMenus() && mMaxHeight <= 0)
 	{
 		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 		return;
@@ -463,7 +463,9 @@ void MenuComponent::updateSize()
 		}
 	}
 
-	float width = (float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f));
+	float width = mMaxHeight > 0
+		? Renderer::getScreenWidth() * 0.90f
+		: (float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f));
 	setSize(width, height);
 	
 	if (mTitleImage != nullptr && mTitle != nullptr && mTitle->isVisible())

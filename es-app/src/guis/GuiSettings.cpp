@@ -1,17 +1,45 @@
 #include "guis/GuiSettings.h"
 
 #include "views/ViewController.h"
+#include "views/MainTabs.h"
 #include "Settings.h"
 #include "SystemData.h"
 #include "Window.h"
 #include "LocaleES.h"
-#include "Log.h"
 #include "SystemConf.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiMsgBox.h"
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
+#include "components/TextComponent.h"
+#include <algorithm>
+#include <cmath>
+
+class MenuBackArrow : public TextComponent
+{
+public:
+	MenuBackArrow(Window* window, const std::function<void()>& action)
+		: TextComponent(window, "‹", ThemeData::getMenuTheme()->Title.font, ThemeData::getMenuTheme()->Text.color, ALIGN_CENTER), mAction(action)
+	{
+		setBackgroundColor(ThemeData::getMenuTheme()->Text.selectorColor & 0xFFFFFF30);
+		setRenderBackground(true);
+	}
+
+	bool onMouseClick(int button, bool pressed, int, int) override
+	{
+		if (button == 1 && pressed)
+		{
+			if (mAction)
+				mAction();
+			return true;
+		}
+		return button == 1;
+	}
+
+private:
+	std::function<void()> mAction;
+};
 
 static const int PAGE_SLIDE_TIME = 220; // ms that a page takes to come in
 
@@ -24,7 +52,11 @@ GuiSettings::GuiSettings(Window* window,
 	bool animate,
 	bool tabbedUI) : GuiComponent(window), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
 {
+	// Auxiliary settings stay in a large, centered window rather than taking over the screen.
+	mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.82f);
 	addChild(&mMenu);
+	mBackButton = std::make_shared<MenuBackArrow>(window, [this] { closeAnimated(); });
+	addChild(mBackButton.get());
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
@@ -44,27 +76,33 @@ GuiSettings::GuiSettings(Window* window,
 		// placed like the others for now; the animation starts with the first frame, when the entries are in
 		mPendingAnimation = true;
 	}
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((mSize.x() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
+	mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
 }
 
 void GuiSettings::update(int deltaTime)
 {
+	if (mClosing)
+	{
+		if (sectionTransitionStyle() == "instant" || mSlideIn >= PAGE_SLIDE_TIME)
+		{
+			delete this;
+			return;
+		}
+		mSlideIn += deltaTime;
+		return;
+	}
+
+	const float screenW = (float)Renderer::getScreenWidth();
+	const float screenH = (float)Renderer::getScreenHeight();
+	mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
+	mBackButton->setSize(screenW * 0.055f, screenH * 0.065f);
+	mBackButton->setPosition(mMenu.getPosition().x() + screenW * 0.018f, mMenu.getPosition().y() + screenH * 0.008f);
+
 	if (mSlideIn < PAGE_SLIDE_TIME)
 		mSlideIn += deltaTime;
 
 	if (mPendingAnimation)
-	{
 		mPendingAnimation = false;
-
-		// the same as the main menu comes in with
-		if (Renderer::ScreenSettings::fullScreenMenus())
-			mMenu.animateTo(Vector2f((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2));
-		else
-			mMenu.animateTo(Vector2f((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f));
-	}
 
 	GuiComponent::update(deltaTime);
 }
@@ -107,6 +145,19 @@ void GuiSettings::close()
 	delete this;
 }
 
+void GuiSettings::closeAnimated()
+{
+	if (mClosing)
+		return;
+
+	save();
+	if (mOnFinalizeFunc != nullptr)
+		mOnFinalizeFunc();
+
+	mClosing = true;
+	mSlideIn = 0;
+}
+
 void GuiSettings::save()
 {
 	if (!mDoSave)
@@ -115,19 +166,8 @@ void GuiSettings::save()
 	if(!mSaveFuncs.size())
 		return;
 
-	for (size_t i = 0; i < mSaveFuncs.size(); ++i)
-	{
-		try
-		{
-			mSaveFuncs[i]();
-		}
-		catch (const std::exception& e)
-		{
-			LOG(LogError) << "GuiSettings::save callback " << i << " of " << mSaveFuncs.size() << ": " << e.what();
-			Log::flush();
-			throw;
-		}
-	}
+	for(auto it = mSaveFuncs.cbegin(); it != mSaveFuncs.cend(); it++)
+		(*it)();
 
 	Settings::getInstance()->saveFile();
 	SystemConf::getInstance()->saveSystemConf();
@@ -135,9 +175,12 @@ void GuiSettings::save()
 
 bool GuiSettings::input(InputConfig* config, Input input)
 {
+	if (mClosing)
+		return true;
+
 	if(config->isMappedTo(BUTTON_BACK, input) && input.value != 0)
 	{
-		close();
+		closeAnimated();
 		return true;
 	}
 
@@ -158,6 +201,12 @@ HelpStyle GuiSettings::getHelpStyle()
 	if (ViewController::get()->getState().getSystem() != nullptr)
 		style.applyTheme(ViewController::get()->getState().getSystem()->getTheme(), "system");
 
+	if (ViewController::get()->getContextTab() != TAB_LIBRARY)
+	{
+		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.9515f);
+		style.origin = Vector2f(0.0f, 0.0f);
+	}
+
 	return style;
 }
 
@@ -165,7 +214,7 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { close(); }));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { closeAnimated(); }));
 	prompts.push_back(HelpPrompt(mCloseButton, _("CLOSE"), [&] 
 	{ 
 		// close everything
@@ -485,7 +534,7 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 {
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
-		close(); // (it keeps what was changed: this was losing it)
+		closeAnimated(); // Keep settings changes and slide back to the previous page.
 		return true;
 	}
 
@@ -495,20 +544,20 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
-	const bool page = Renderer::ScreenSettings::fullScreenMenus();
+	const bool animate = sectionTransitionStyle() != "instant";
 
-	// a page that takes the whole screen comes in from the right, over the one that opened it
+	// Auxiliary menus slide in as expanded windows, without covering the whole screen.
 	Transform4x4f trans = parentTrans;
-	if (page && mSlideIn < PAGE_SLIDE_TIME)
+	if ((animate || mClosing) && mSlideIn < PAGE_SLIDE_TIME)
 	{
-		const float t = (float)mSlideIn / PAGE_SLIDE_TIME;
+		const float t = std::min(1.0f, (float)mSlideIn / PAGE_SLIDE_TIME);
 		const float eased = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
-		trans.translate(Vector3f(std::round((1.0f - eased) * (float)Renderer::getScreenWidth()), 0, 0));
+		const float offset = mClosing ? eased : 1.0f - eased;
+		trans.translate(Vector3f(std::round(offset * (float)Renderer::getScreenWidth()), 0, 0));
 	}
 
 	GuiComponent::render(trans);
 
-	// (a page over the whole screen has the indicators of the system over it)
-	if ((page || getTag() == "statusmenu") && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans, page);
+	if (getTag() == "statusmenu" && ViewController::hasInstance())
+		ViewController::get()->renderStatusBar(parentTrans);
 }

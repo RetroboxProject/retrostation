@@ -21,6 +21,7 @@
 #include "Settings.h"
 #include "SystemConf.h"
 #include <algorithm>
+#include <cmath>
 #include "LocaleES.h"
 #include "anim/ThemeStoryboard.h"
 #include "Paths.h"
@@ -2646,6 +2647,24 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 				mMenuIcons[prop.first] = path;
 		}
 	}
+
+	// Keep theme colors and sizing, but use the bundled menu face consistently.
+	auto useNunito = [](std::shared_ptr<Font>& font)
+	{
+		if (font)
+		{
+			const float scale = Renderer::ScreenSettings::menuFontScale();
+			const int size = (int)std::round(font->getSize() / (scale > 0.0f ? scale : 1.0f));
+			const std::string originalPath = font->getPath();
+			const bool condensed = originalPath.find("condensed") != std::string::npos || originalPath.find("Condensed") != std::string::npos;
+			font = Font::get(size, condensed ? FONT_PATH_CONDENSED : FONT_PATH_REGULAR, true);
+		}
+	};
+	useNunito(Title.font);
+	useNunito(Text.font);
+	useNunito(TextSmall.font);
+	useNunito(Footer.font);
+	useNunito(Group.font);
 
 	// switch auto
 	std::string language = SystemConf::getInstance()->get("system.language");

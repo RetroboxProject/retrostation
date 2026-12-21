@@ -1,6 +1,8 @@
 #include "HelpStyle.h"
 
 #include "resources/Font.h"
+#include "renderers/Renderer.h"
+#include <cmath>
 
 HelpStyle::HelpStyle()
 {
@@ -50,7 +52,14 @@ void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::s
 			glowOffset = elem->get<Vector2f>("glowOffset");
 
 		if (elem->has("fontPath") || elem->has("fontSize"))
-			font = Font::getFromTheme(elem, ThemeFlags::ALL, font);
+		{
+			auto themedFont = Font::getFromTheme(elem, ThemeFlags::ALL, font);
+			const float scale = Renderer::ScreenSettings::fontScale();
+			const int size = (int)std::round(themedFont->getSize() / (scale > 0.0f ? scale : 1.0f));
+			const std::string path = themedFont->getPath();
+			const bool condensed = path.find("condensed") != std::string::npos || path.find("Condensed") != std::string::npos;
+			font = Font::get(size, condensed ? FONT_PATH_CONDENSED : FONT_PATH_REGULAR);
+		}
 
 		if (elem->has("iconUpDown"))
 			iconMap["up/down"] = elem->get<std::string>("iconUpDown");
