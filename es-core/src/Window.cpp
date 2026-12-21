@@ -470,7 +470,7 @@ void Window::processSongTitleNotifications()
 					duration = 10;
 
 				// the same toast is reused, so the last track replaces the previous one
-				showOsd("music", _U("\uF001"), _("NOW PLAYING"), songName, duration * 1000, -1, AudioManager::getInstance()->getSongImage());
+				showOsd("music", _U("\uF001"), "", songName, duration * 1000);
 			}
 		}
 
@@ -1328,7 +1328,9 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 	for (auto child : mAsyncNotificationComponent)
 	{
 		const float width = child->getSize().x();
-		const float posX = left ? side : Renderer::getScreenWidth() - side - width;
+		const bool music = child->getTag() == "music";
+		const float posX = music ? (Renderer::getScreenWidth() - width) / 2.0f : (left ? side : Renderer::getScreenWidth() - side - width);
+		const float targetY = music ? side : posY;
 
 		float offset = child->getSize().y() + PADDING_H;
 
@@ -1356,11 +1358,11 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 			{
 				// slides in from the side it is on
 				const float slide = width * (1.0f - fadingOut);
-				child->setPosition(left ? posX - slide : posX + slide, posY, 0);
+				child->setPosition(music ? posX : (left ? posX - slide : posX + slide), music ? targetY - child->getSize().y() * (1.0f - fadingOut) : posY, 0);
 			}
 		}
 		else
-			child->setPosition(posX, posY, 0);
+			child->setPosition(posX, targetY, 0);
 
 		child->render(trans);
 

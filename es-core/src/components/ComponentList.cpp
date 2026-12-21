@@ -393,7 +393,14 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 			}
 
 			for (auto& element : entry.data.elements)
-			{				
+			{
+				if (element.component->isKindOf<TextComponent>())
+				{
+					auto text = static_cast<TextComponent*>(element.component.get());
+					const bool overflows = text->getFont()->sizeText(text->getValue()).x() > text->getSize().x();
+					text->setAutoScroll(overflows && i == mCursor ? TextComponent::AutoScrollType::HORIZONTAL : TextComponent::AutoScrollType::NONE);
+				}
+
 				if (!mReadOnly && Settings::DebugMouse() && i == mHotRow)
 					element.component->setColor(0xFFFF00FF);
 				else 

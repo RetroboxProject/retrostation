@@ -451,7 +451,7 @@ void MenuComponent::updateSize()
 		return;
 	}
 
-	const float maxHeight = mMaxHeight <= 0 ? Renderer::getScreenHeight() * 0.75f : mMaxHeight;
+	const float maxHeight = std::min(Renderer::getScreenHeight() * 0.75f, mMaxHeight <= 0 ? Renderer::getScreenHeight() * 0.75f : mMaxHeight);
 
 	float height = TITLE_HEIGHT + mList->getTotalRowHeight() + getButtonGridHeight() + 2;
 	if (mTabs != nullptr && mTabs->size())
@@ -472,9 +472,8 @@ void MenuComponent::updateSize()
 		}
 	}
 
-	float width = mMaxHeight > 0
-		? Renderer::getScreenWidth() * 0.90f
-		: (float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f));
+	float width = std::min((float)Renderer::getScreenWidth() * 0.66f,
+		(float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f)));
 	setSize(width, height);
 	
 	if (mTitleImage != nullptr && mTitle != nullptr && mTitle->isVisible())

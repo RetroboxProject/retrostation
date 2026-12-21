@@ -48,7 +48,8 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	// the text is never smaller than the one of the clock, whatever the theme says; on screens under 1080 lines
 	// that least size shrinks with them (to 0.7 at 756 lines or less), or the notifications are too big for the screen
 	const float shrink = std::min(1.0f, std::max(0.7f, (float)Renderer::getScreenHeight() / 1080.0f));
-	const std::shared_ptr<Font> bodyFont = atLeast(theme->TextSmall.font, (int)(window->getClockFontSize() * shrink));
+	const std::shared_ptr<Font> minimumFont = atLeast(theme->TextSmall.font, (int)(window->getClockFontSize() * shrink));
+	const std::shared_ptr<Font> bodyFont = minimumFont->getSize() > theme->Text.font->getSize() ? theme->Text.font : minimumFont;
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
 	mMinTextWidth = bodyFont->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
@@ -193,6 +194,7 @@ void AsyncNotificationComponent::layout()
 	const float screenH = Renderer::getScreenHeight();
 	const float pad = PADDING_PX;
 	const float maxText = screenW * 0.30f;
+	const bool musicToast = mTag == "music";
 
 	// image, when there is a valid one, takes the place of the icon
 	if (mImage == nullptr && !mShownImage.empty())
@@ -202,7 +204,7 @@ void AsyncNotificationComponent::layout()
 		addChild(mImage);
 	}
 
-	bool hasImage = mImage != nullptr && !mShownImage.empty();
+	bool hasImage = !musicToast && mImage != nullptr && !mShownImage.empty();
 	if (mImage != nullptr)
 	{
 		if (hasImage)
@@ -216,7 +218,7 @@ void AsyncNotificationComponent::layout()
 		mImage->setVisible(hasImage);
 	}
 
-	const bool hasIcon = !hasImage && !mIcon->getValue().empty();
+	const bool hasIcon = (musicToast || !hasImage) && !mIcon->getValue().empty();
 	mIcon->setVisible(hasIcon);
 
 	float lineH = mLines[1]->getFont()->getHeight();
@@ -227,7 +229,7 @@ void AsyncNotificationComponent::layout()
 	Vector2f fitted[LINES];
 	for (auto line : mLines)
 	{
-		if (line == nullptr || line->getValue().empty() || (mMeter && line != mLines[1]))
+		if (line == nullptr || line->getValue().empty() || (musicToast && line != mLines[1]) || (mMeter && line != mLines[1]))
 			continue;
 
 		// (sized by hand: a text that has not changed is not measured again by the line)
@@ -316,7 +318,7 @@ void AsyncNotificationComponent::layout()
 	float y = (fullSize.y() - textH) / 2.0f;
 	for (auto line : mLines)
 	{
-		if (line == nullptr || line->getValue().empty() || (mMeter && line != mLines[1]))
+		if (line == nullptr || line->getValue().empty() || (musicToast && line != mLines[1]) || (mMeter && line != mLines[1]))
 		{
 			if (line != nullptr)
 				line->setVisible(false);
