@@ -55,8 +55,11 @@ GuiSettings::GuiSettings(Window* window,
 	// Auxiliary settings stay in a large, centered window rather than taking over the screen.
 	mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.82f);
 	addChild(&mMenu);
-	mBackButton = std::make_shared<MenuBackArrow>(window, [this] { closeAnimated(); });
-	addChild(mBackButton.get());
+	if (Renderer::ScreenSettings::fullScreenMenus())
+	{
+		mBackButton = std::make_shared<MenuBackArrow>(window, [this] { closeAnimated(); });
+		addChild(mBackButton.get());
+	}
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
@@ -95,8 +98,11 @@ void GuiSettings::update(int deltaTime)
 	const float screenW = (float)Renderer::getScreenWidth();
 	const float screenH = (float)Renderer::getScreenHeight();
 	mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
-	mBackButton->setSize(screenW * 0.055f, screenH * 0.065f);
-	mBackButton->setPosition(mMenu.getPosition().x() + screenW * 0.018f, mMenu.getPosition().y() + screenH * 0.008f);
+	if (mBackButton != nullptr)
+	{
+		mBackButton->setSize(screenW * 0.055f, screenH * 0.065f);
+		mBackButton->setPosition(mMenu.getPosition().x() + screenW * 0.018f, mMenu.getPosition().y() + screenH * 0.008f);
+	}
 
 	if (mSlideIn < PAGE_SLIDE_TIME)
 		mSlideIn += deltaTime;
@@ -147,6 +153,12 @@ void GuiSettings::close()
 
 void GuiSettings::closeAnimated()
 {
+	if (!Renderer::ScreenSettings::fullScreenMenus())
+	{
+		close();
+		return;
+	}
+
 	if (mClosing)
 		return;
 
@@ -544,7 +556,7 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
-	const bool animate = sectionTransitionStyle() != "instant";
+	const bool animate = Renderer::ScreenSettings::fullScreenMenus() && sectionTransitionStyle() != "instant";
 
 	// Auxiliary menus slide in as expanded windows, without covering the whole screen.
 	Transform4x4f trans = parentTrans;
