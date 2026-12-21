@@ -1784,7 +1784,8 @@ void ViewController::update(int deltaTime)
 
 	// the frontend draws the controllers, battery, network and clock itself on the main screens (not the themes)
 	const bool ownStatus = tabsEnabled();
-	ThemeData::setStatusElementsHidden(ownStatus);
+	// On the game library, let the theme draw the clock; menus replace it with the frontend's fixed status bar.
+	ThemeData::setStatusElementsHidden(ownStatus && (mTab != TAB_LIBRARY || mWindow->peekGui() != this));
 	mWindow->setStatusHidden(ownStatus);
 	if (ownStatus)
 	{

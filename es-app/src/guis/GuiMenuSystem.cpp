@@ -1263,6 +1263,7 @@ void GuiMenu::addGeneralSettings(GuiSettings* s)
 
 	// Clock time format (14:42 or 2:42 pm)
 	s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true);
+	s->addSwitch(_("SHOW SECONDS ON CLOCK"), "ClockSeconds", false);
 
 	// power saver
 	auto power_saver = std::make_shared< OptionListComponent<std::string> >(mWindow, _("POWER SAVING MODE"), false);

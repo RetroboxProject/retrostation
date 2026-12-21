@@ -278,7 +278,7 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 std::string Font::getNotoSansPath(bool bold)
 {
 #ifdef __ANDROID__
-	return bold ? ":/Nunito-Bold.ttf" : FONT_PATH_CONDENSED;
+	return bold ? FONT_PATH_BOLD : FONT_PATH_CONDENSED;
 #else
 	static const char* dirs[] = {
 		"/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto",
@@ -292,7 +292,7 @@ std::string Font::getNotoSansPath(bool bold)
 			return path;
 	}
 
-	return bold ? ":/Nunito-Bold.ttf" : FONT_PATH_CONDENSED;
+	return bold ? FONT_PATH_BOLD : FONT_PATH_CONDENSED;
 #endif
 }
 

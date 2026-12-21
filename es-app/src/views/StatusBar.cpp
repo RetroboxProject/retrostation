@@ -34,25 +34,9 @@ namespace
 	const float SIDE_MARGIN = 0.0171f;
 	const float MERIDIEM_SCALE = 0.7f;
 
-	// Nunito (Sans, as the overlay), bold: the one that travels with the app on Android, else the one the overlay uses
 	std::string statusFontPath()
 	{
-#ifdef __ANDROID__
-		return ":/Nunito-Bold.ttf";
-#else
-		std::vector<std::string> dirs;
-		if (const char* home = getenv("HOME"))
-			dirs.push_back(std::string(home) + "/.config/retrobox/fonts");
-		dirs.push_back("/etc/retrobox/fonts");
-		dirs.push_back("/usr/share/retrobox/fonts");
-		dirs.push_back("/usr/local/share/retrobox/fonts");
-		for (const auto& dir : dirs)
-			if (Utils::FileSystem::exists(dir + "/NunitoSans-Bold.ttf"))
-				return dir + "/NunitoSans-Bold.ttf";
-
-		const std::string noto = Font::getNotoSansPath(true);
-		return noto.empty() ? std::string(FONT_PATH_REGULAR) : noto;
-#endif
+		return FONT_PATH_BOLD;
 	}
 }
 
@@ -175,7 +159,8 @@ void StatusBar::update(int deltaTime)
 		struct tm local = *localtime(&now);
 		char buffer[32];
 		const bool twelve = Settings::getInstance()->getBool("ClockMode12");
-		strftime(buffer, sizeof(buffer), twelve ? "%I:%M" : "%H:%M", &local);
+		const bool seconds = Settings::getInstance()->getBool("ClockSeconds");
+		strftime(buffer, sizeof(buffer), twelve ? (seconds ? "%I:%M:%S" : "%I:%M") : (seconds ? "%H:%M:%S" : "%H:%M"), &local);
 		mClock->setText(buffer);
 		if (twelve)
 		{
@@ -186,7 +171,8 @@ void StatusBar::update(int deltaTime)
 
 	// the places only change with what is shown (and the font of the clock): measuring the texts is not for every frame
 	const int key = (mBatteryIcon->isVisible() ? 1 : 0) | (mBatteryText->isVisible() ? 2 : 0) | (mNetwork->isVisible() ? 4 : 0) |
-		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0) | (Settings::getInstance()->getBool("DrawClock") ? 16 : 0);
+		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0) | (Settings::getInstance()->getBool("DrawClock") ? 16 : 0) |
+		(Settings::getInstance()->getBool("ClockSeconds") ? 32 : 0);
 	if (key != mLayoutKey)
 	{
 		mLayoutKey = key;
@@ -266,7 +252,7 @@ void StatusBar::layout()
 			first = true;
 		}
 
-		const float clockWidth = textWidth(mClock.get(), "00:00");
+		const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockSeconds") ? "00:00:00" : "00:00");
 		next(clockWidth);
 		mClock->setVerticalAlignment(ALIGN_CENTER);
 		mClock->setHorizontalAlignment(ALIGN_RIGHT);

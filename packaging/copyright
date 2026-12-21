@@ -6,8 +6,9 @@ EmulationStation by Alec Lofquist. It is distributed under the MIT licence
 (licenses/batocera-emulationstation.LICENSE.md); the Retrobox changes are
 under the same terms.
 
-The tree bundles third-party code and fonts under their own licences. Their
-notices are in /usr/share/doc/retrostation/licenses/:
+The source tree contains third-party code and font assets under their own licences.
+Desktop packages ship only Noto Sans Condensed and the Font Awesome icon font; Nunito
+is provided by retrobox-core. Notices are in /usr/share/doc/retrostation/licenses/:
 
   id3v2lib   BSD-2-Clause      id3v2lib.LICENSE
   nanosvg    Zlib              nanosvg.NOTICE

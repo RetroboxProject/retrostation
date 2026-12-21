@@ -22,6 +22,7 @@ IMPLEMENT_STATIC_BOOL_SETTING(ShowControllerActivity, true)
 IMPLEMENT_STATIC_BOOL_SETTING(ShowControllerBattery, true)
 IMPLEMENT_STATIC_BOOL_SETTING(DrawClock, true)
 IMPLEMENT_STATIC_BOOL_SETTING(ClockMode12, false)
+IMPLEMENT_STATIC_BOOL_SETTING(ClockSeconds, false)
 IMPLEMENT_STATIC_BOOL_SETTING(DrawFramerate, false)
 IMPLEMENT_STATIC_BOOL_SETTING(UseFileCache, true)
 IMPLEMENT_STATIC_BOOL_SETTING(VolumePopup, true)
@@ -57,6 +58,7 @@ void Settings::updateCachedSetting(const std::string& name)
 	UPDATE_STATIC_BOOL_SETTING(ShowNetworkIndicator)
 	UPDATE_STATIC_BOOL_SETTING(DrawClock)
 	UPDATE_STATIC_BOOL_SETTING(ClockMode12)
+	UPDATE_STATIC_BOOL_SETTING(ClockSeconds)
 	UPDATE_STATIC_BOOL_SETTING(DrawFramerate)
 	UPDATE_STATIC_BOOL_SETTING(UseFileCache)
 	UPDATE_STATIC_BOOL_SETTING(ScrollLoadMedias)
@@ -168,6 +170,7 @@ void Settings::setDefaults()
     mBoolMap["UseOSK"] = true; // on screen keyboard
     mBoolMap["DrawClock"] = Settings::_DrawClock;
 	mBoolMap["ClockMode12"] = Settings::_ClockMode12;
+	mBoolMap["ClockSeconds"] = Settings::_ClockSeconds;
 	mBoolMap["ShowControllerNotifications"] = true;	
 	mBoolMap["ShowGunsNotifications"] = true;
 	mBoolMap["ShowControllerActivity"] = Settings::_ShowControllerActivity;

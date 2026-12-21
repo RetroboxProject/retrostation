@@ -20,9 +20,16 @@ class TextureResource;
 #define FONT_SIZE_MEDIUM ((unsigned int)(0.045f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 #define FONT_SIZE_LARGE ((unsigned int)(0.085f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 
-// Nunito is bundled for every platform. Noto Sans is the optional glyph fallback and condensed face.
+// Android bundles Nunito; desktop builds use the copy installed by retrobox-core.
+#ifdef __ANDROID__
 #define FONT_PATH_LIGHT ":/Nunito-Light.ttf"
 #define FONT_PATH_REGULAR ":/Nunito-Regular.ttf"
+#define FONT_PATH_BOLD ":/Nunito-Bold.ttf"
+#else
+#define FONT_PATH_LIGHT "/usr/share/retrobox/fonts/NunitoSans-Light.ttf"
+#define FONT_PATH_REGULAR "/usr/share/retrobox/fonts/NunitoSans-Regular.ttf"
+#define FONT_PATH_BOLD "/usr/share/retrobox/fonts/NunitoSans-Bold.ttf"
+#endif
 #define FONT_PATH_CONDENSED ":/NotoSans-Condensed.ttf"
 
 enum Alignment

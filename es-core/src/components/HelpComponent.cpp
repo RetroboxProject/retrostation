@@ -83,9 +83,9 @@ void HelpComponent::updateGrid()
 	{
 		std::string clockBuf;
 		if (Settings::ClockMode12())
-			clockBuf = "__00:00_AM_";
+			clockBuf = Settings::getInstance()->getBool("ClockSeconds") ? "__00:00:00_AM_" : "__00:00_AM_";
 		else
-			clockBuf = "__00:00_";
+			clockBuf = Settings::getInstance()->getBool("ClockSeconds") ? "__00:00:00_" : "__00:00_";
 
 		auto size = mStyle.font->sizeText(clockBuf);
 		maxWidth = Renderer::getScreenWidth() - size.x();

@@ -20,7 +20,6 @@ if (!sdlDir.resolve("CMakeLists.txt").exists()) {
 // of Nunito (android/fonts) in place of the ones the desktop builds carry. Android already has
 // fonts for the other scripts, and those would add about 8 MB to the app.
 val desktopFonts = listOf(
-    "NotoSans-Condensed.ttf",
     "DroidSansFallbackFull.ttf",
     "PyeojinGothic-Medium.ttf",
     "Vazirmatn-Regular.ttf",
