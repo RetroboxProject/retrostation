@@ -1,5 +1,8 @@
 #include "GuiComponent.h"
 
+unsigned int statusTextColor(bool light);
+bool lightScheme();
+
 #include "animations/Animation.h"
 #include "animations/AnimationController.h"
 #include "renderers/Renderer.h"
@@ -872,6 +875,18 @@ void GuiComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std
 	mTransformDirty = true;
 }
 
+void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, HelpStyle style)
+{
+	if (!keepHelpStyle())
+	{
+		style.iconColor = statusTextColor(lightScheme());
+		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
+		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.965f);
+		style.origin = Vector2f(0.0f, 0.0f);
+	}
+	mWindow->setHelpPrompts(prompts, style);
+}
+
 void GuiComponent::updateHelpPrompts()
 {
 	if(getParent())
@@ -883,7 +898,7 @@ void GuiComponent::updateHelpPrompts()
 	if (mWindow->peekGui() == this && getTag() != "GuiLoading")
 	{
 		std::vector<HelpPrompt> prompts = getHelpPrompts();
-		mWindow->setHelpPrompts(prompts, getHelpStyle());
+		setWindowHelpPrompts(prompts, getHelpStyle());
 	}
 }
 

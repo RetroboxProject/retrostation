@@ -2280,15 +2280,6 @@ HelpStyle ViewController::getHelpStyle()
 	auto view = getTabView(mTab);
 	HelpStyle style = view ? view->getHelpStyle() : GuiComponent::getHelpStyle();
 
-	// Keep the library views' theme-defined help style; use the shared subdued menu color elsewhere.
-	if (mTab != TAB_LIBRARY)
-	{
-		style.iconColor = statusTextColor(lightScheme());
-		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
-		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.965f);
-		style.origin = Vector2f(0.0f, 0.0f);
-	}
-
 	return style;
 }
 

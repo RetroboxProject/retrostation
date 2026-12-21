@@ -521,7 +521,7 @@ void GuiKeyMappingEditor::updateHelpPrompts()
 		return;
 
 	std::vector<HelpPrompt> prompts = getHelpPrompts();
-	mWindow->setHelpPrompts(prompts, getHelpStyle());
+	setWindowHelpPrompts(prompts, getHelpStyle());
 }
 
 //////////////////////////////////////////////////////////////

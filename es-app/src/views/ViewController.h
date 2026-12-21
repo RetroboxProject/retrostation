@@ -156,6 +156,7 @@ public:
 
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 	virtual HelpStyle getHelpStyle() override;
+	bool keepHelpStyle() const override { return mTab == TAB_LIBRARY; }
 
 	std::shared_ptr<IGameListView> getGameListView(SystemData* system, bool loadIfnull = true, const std::function<void()>& createAsPopupAndSetExitFunction = nullptr);
 	std::shared_ptr<SystemView> getSystemListView();

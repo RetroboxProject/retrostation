@@ -145,6 +145,8 @@ public:
 	// Help
 	virtual std::vector<HelpPrompt> getHelpPrompts() { return std::vector<HelpPrompt>(); };
 	void updateHelpPrompts();
+	void setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, HelpStyle style);
+	virtual bool keepHelpStyle() const { return false; }
 	virtual HelpStyle getHelpStyle();
 
 
