@@ -2289,7 +2289,7 @@ HelpStyle ViewController::getHelpStyle()
 
 	if (mTab != TAB_LIBRARY)
 	{
-		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.9515f);
+		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.975f);
 		style.origin = Vector2f(0.0f, 0.0f);
 	}
 

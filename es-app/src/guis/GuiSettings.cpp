@@ -52,8 +52,9 @@ GuiSettings::GuiSettings(Window* window,
 	bool animate,
 	bool tabbedUI) : GuiComponent(window), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
 {
-	// Auxiliary settings stay in a large, centered window rather than taking over the screen.
-	mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.82f);
+	// Bound fullscreen pages; windowed menus keep their natural, narrower width.
+	if (Renderer::ScreenSettings::fullScreenMenus())
+		mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.82f);
 	addChild(&mMenu);
 	if (Renderer::ScreenSettings::fullScreenMenus())
 	{
@@ -216,7 +217,7 @@ HelpStyle GuiSettings::getHelpStyle()
 
 	if (ViewController::get()->getContextTab() != TAB_LIBRARY)
 	{
-		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.9515f);
+		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.975f);
 		style.origin = Vector2f(0.0f, 0.0f);
 	}
 
