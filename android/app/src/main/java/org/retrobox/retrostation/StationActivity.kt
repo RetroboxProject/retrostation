@@ -148,6 +148,16 @@ class StationActivity : SDLActivity() {
         }
     }
 
+    /** SDL hides the bars when it makes its window (again, after a game) and the system can do it too: the bar comes back. */
+    @Suppress("DEPRECATION")
+    override fun onSystemUiVisibilityChange(visibility: Int) {
+        if (barVisible && (visibility and View.SYSTEM_UI_FLAG_FULLSCREEN) != 0) {
+            applyStatusBarNow()
+        } else {
+            super.onSystemUiVisibilityChange(visibility)
+        }
+    }
+
     override fun onPause() {
         Log.i(TAG, "onPause #$id")
         super.onPause()

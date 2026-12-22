@@ -221,6 +221,8 @@ private:
 	Vector2i	  mLastMousePoint;
 	int			  mLastShowCursor;
 
+	void fitBackgroundOverlay();
+	void renderBackgroundOverlay(const Transform4x4f& transform);
 	void renderMenuBackgroundShader();
 	void resetMenuBackgroundShader();
 	unsigned int mMenuBackgroundShaderTextureCache;

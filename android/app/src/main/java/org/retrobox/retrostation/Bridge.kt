@@ -2,6 +2,7 @@ package org.retrobox.retrostation
 
 import android.app.Activity
 import android.content.Context
+import android.content.res.Configuration
 import android.util.Log
 
 /**
@@ -154,6 +155,13 @@ object Bridge {
     fun statusBar(visible: Boolean, darkIcons: Boolean): Int {
         val station = activity as? StationActivity ?: return -1
         return station.applyStatusBar(visible, darkIcons)
+    }
+
+    /** Whether Android has its dark theme on (dark too while there is no activity). */
+    @JvmStatic
+    fun darkTheme(): Boolean {
+        val mode = activity?.resources?.configuration?.uiMode ?: return true
+        return (mode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     }
 
     /** Whether Android has finished with the storage that has the path (see MediaGate). */

@@ -1866,6 +1866,13 @@ void ViewController::update(int deltaTime)
 // One of the sections, as the main screen draws it
 void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans)
 {
+	// (Home goes under the bar of Android; the others leave it a strip)
+	if (tab != TAB_HOME)
+	{
+		Renderer::setMatrix(parentTrans);
+		Renderer::drawTopInset();
+	}
+
 	if (tab != TAB_LIBRARY)
 	{
 		auto view = getTabView(tab);
@@ -1944,6 +1951,8 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 
 void ViewController::render(const Transform4x4f& parentTrans)
 {
+	Renderer::clearTopInset(); // (the sections that leave the strip out draw it)
+
 	if (mTabAnimating && (tabsEnabled() || mTab == TAB_MENU || mFromTab == TAB_MENU))
 		renderTabTransition(parentTrans);
 	else
@@ -1970,7 +1979,7 @@ void ViewController::render(const Transform4x4f& parentTrans)
 		{
 			unsigned int fadeColor = 0x00000000 | (unsigned char)(mFadeOpacity * 255);
 			Renderer::setMatrix(parentTrans);
-			Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), fadeColor, fadeColor);
+			Renderer::drawFullScreen(fadeColor);
 		}
 	}
 }
@@ -2103,6 +2112,9 @@ ViewController::ViewMode ViewController::getViewMode()
 
 void ViewController::reloadAll(Window* window, bool reloadTheme)
 {
+	StatusBar::reserveTop();
+	mStatusBar.reset(); // (it is made again with the size of the screen)
+
 	if (reloadTheme)
 		Renderer::resetCache();
 

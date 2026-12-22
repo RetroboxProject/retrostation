@@ -269,7 +269,7 @@ void Splash::render(float opacity, bool swapBuffers)
 
 	Transform4x4f trans = Transform4x4f::Identity();
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0, 0, Renderer::getScreenWidth(), Renderer::getScreenHeight(), (mBackgroundColor & 0xFFFFFF00) | alpha);
+	Renderer::drawFullScreen((mBackgroundColor & 0xFFFFFF00) | alpha);
 
 	for (auto extra : mExtras)
 		extra->setOpacity(alpha);

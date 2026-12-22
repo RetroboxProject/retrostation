@@ -195,6 +195,19 @@ namespace Renderer
 	bool		isTransparentWindow();
 	bool		onScreenSizeChanged(int width, int height);
 
+	// A strip along the top of the window that is not part of the screen: y = 0 is right under it and getScreenHeight() does
+	// not count it. What wants to be seen there (a background) is drawn over y = 0. True if it changed: the views have to be
+	// laid out again.
+	bool		setTopInset(int height);
+	int			getTopInset();
+	// The strip in its color, for the screens that leave it out
+	void		setTopInsetColor(unsigned int color);
+	void		drawTopInset();
+	void		clearTopInset();
+	bool		isTopInsetDrawn(); // since it was cleared: the main view does it each time that it is rendered
+	// The whole window in a color, with the strip
+	void		drawFullScreen(unsigned int color);
+
 	Vector2i    physicalScreenToRotatedScreen(int x, int y);
 
 	// API specific

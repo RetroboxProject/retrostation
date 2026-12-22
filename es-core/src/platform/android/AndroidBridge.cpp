@@ -47,6 +47,7 @@ namespace
 	jmethodID sHomeIsDefaultMethod = nullptr;
 	jmethodID sMediaReadyMethod = nullptr;
 	jmethodID sStatusBarMethod = nullptr;
+	jmethodID sDarkThemeMethod = nullptr;
 	jmethodID sHomeRequestMethod = nullptr;
 	jmethodID sPickFolderStartMethod = nullptr;
 	jmethodID sPickFolderStateMethod = nullptr;
@@ -230,6 +231,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sHomeIsDefaultMethod = findStatic(env, "homeIsDefault", "()Z");
 	sMediaReadyMethod = findStatic(env, "mediaReady", "(Ljava/lang/String;)Z");
 	sStatusBarMethod = findStatic(env, "statusBar", "(ZZ)I");
+	sDarkThemeMethod = findStatic(env, "darkTheme", "()Z");
 	sHomeRequestMethod = findStatic(env, "homeRequest", "()Z");
 	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
 	sPickFolderStateMethod = findStatic(env, "pickFolderState", "()I");
@@ -247,7 +249,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sMediaReadyMethod && sStatusBarMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -667,6 +669,17 @@ namespace AndroidBridge
 
 		const jint height = env->CallStaticIntMethod(sBridgeClass, sStatusBarMethod, visible ? JNI_TRUE : JNI_FALSE, darkIcons ? JNI_TRUE : JNI_FALSE);
 		return failed(env) ? -1 : static_cast<int>(height);
+	}
+
+	bool darkTheme()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return true;
+
+		const jboolean dark = env->CallStaticBooleanMethod(sBridgeClass, sDarkThemeMethod);
+		return failed(env) || dark;
 	}
 
 	bool isDefaultHome()

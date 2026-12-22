@@ -40,6 +40,27 @@ namespace
 	}
 }
 
+// What is at the top of the screens: 0 the indicators of the frontend, 1 nothing, 2 the bar of Android
+static int topMode()
+{
+	const std::string mode = Settings::getInstance()->getString("TopBarMode");
+#ifdef __ANDROID__
+	if (mode == "system")
+		return 2;
+#endif
+	return mode == "none" ? 1 : 0;
+}
+
+void StatusBar::reserveTop()
+{
+	int height = 0;
+#ifdef __ANDROID__
+	if (Settings::getInstance()->getBool("MainTabs") && topMode() == 2)
+		height = std::max(0, AndroidBridge::statusBar(true, false));
+#endif
+	Renderer::setTopInset(height);
+}
+
 StatusBar::StatusBar(Window* window)
 	: GuiComponent(window), mElapsed(1000), mHeight(0), mLight(false)
 {
@@ -89,6 +110,7 @@ bool StatusBar::input(InputConfig* config, Input input)
 void StatusBar::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+	mElapsed += deltaTime;
 
 	// (the colors follow the scheme of the menus, which can change with the theme)
 	const bool light = lightScheme();
@@ -117,25 +139,20 @@ void StatusBar::update(int deltaTime)
 
 	// what is at the top: the indicators, nothing or (Android) its bar, transparent
 	{
-		const std::string wanted = Settings::getInstance()->getString("TopBarMode");
-		int mode = wanted == "none" ? 1 : wanted == "system" ? 2 : 0;
+		const int mode = topMode();
 #ifdef __ANDROID__
-		// the bar of Android is shown (transparent) or hidden to match
-		const int key = mode | (light ? 4 : 0);
-		if (key != mAppliedKey)
+		// the bar of Android is shown (transparent) or hidden to match. Its strip has the color of the theme of Android, and
+		// its icons are read over it, or over Home where there is no strip
+		if (mode == 2 && mElapsed >= 1000)
 		{
-			const int height = AndroidBridge::statusBar(mode == 2, light);
-			if (height >= 0) // (not ready yet: it is asked again)
-			{
-				mAppliedKey = key;
-				mBarHeight = (float)height;
-			}
-			else
-				mode = mMode;
+			mAndroidDark = AndroidBridge::darkTheme();
+			Renderer::setTopInsetColor(mAndroidDark ? 0x000000FF : 0xF0F0F0FF);
 		}
-#else
-		if (mode == 2) // (there is no such bar)
-			mode = 0;
+
+		const bool darkIcons = Renderer::isTopInsetDrawn() ? !mAndroidDark : light;
+		const int key = mode | (darkIcons ? 4 : 0);
+		if (key != mAppliedKey && AndroidBridge::statusBar(mode == 2, darkIcons) >= 0) // (not ready yet: it is asked again)
+			mAppliedKey = key;
 #endif
 		if (mode != mMode)
 		{
@@ -149,7 +166,6 @@ void StatusBar::update(int deltaTime)
 	mBatteryText->update(deltaTime);
 	mNetwork->update(deltaTime);
 
-	mElapsed += deltaTime;
 	if (mElapsed >= 1000)
 	{
 		mElapsed = 0;
@@ -267,7 +283,7 @@ void StatusBar::layout()
 		mPads->setSize(width, height);
 		mPads->setSpacing(height * 0.3f);
 		mPads->setHorizontalAlignment(ALIGN_RIGHT);
-		mPads->setPosition(W - margin - width, mBarHeight + height * 0.3f);
+		mPads->setPosition(W - margin - width, height * 0.3f);
 	}
 	else
 	{

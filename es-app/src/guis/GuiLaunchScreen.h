@@ -67,7 +67,7 @@ public:
 	{
 		// black under the text and the spinner: the screen behind does not show
 		Renderer::setMatrix(Transform4x4f::Identity());
-		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x000000FF);
+		Renderer::drawFullScreen(0x000000FF);
 
 		mBusy.render(parentTrans);
 	}

@@ -16,6 +16,7 @@
 #include "guis/GuiMsgBox.h"
 #include "utils/FileSystemUtil.h"
 #include "views/ViewController.h"
+#include "views/StatusBar.h"
 #include "GameSession.h"
 #include "CollectionSystemManager.h"
 #include "EmulationStation.h"
@@ -835,6 +836,7 @@ int main(int argc, char* argv[])
 
 	window.setReloadGamelistsCallback([&window] { ViewController::reloadAllGames(&window, true, true); });	
 	window.pushGui(ViewController::get());
+	StatusBar::reserveTop();
 	if (!window.init(true, false))
 	{
 		LOG(LogError) << "Window failed to initialize!";

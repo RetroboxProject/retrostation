@@ -141,7 +141,7 @@ WallpaperView::WallpaperView(Window* window)
 	: GuiComponent(window), mMode(Mode::Default), mFadeMs(1000), mIntervalMs(60000), mKenBurns(false), mIndex(-1),
 	mHasCurrent(false), mFading(false), mFadeElapsed(0), mShown(0)
 {
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	setSize((float)Renderer::getScreenWidth(), (float)(Renderer::getScreenHeight() + Renderer::getTopInset()));
 	reload();
 }
 
@@ -340,7 +340,7 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 		return;
 	}
 
-	Renderer::pushClipRect(Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()));
+	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)trans.translation().y(), (int)mSize.x(), (int)mSize.y()));
 
 	renderLayer(trans, mCurrent, 255);
 	if (mFading)

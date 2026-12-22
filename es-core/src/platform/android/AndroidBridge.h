@@ -71,6 +71,9 @@ namespace AndroidBridge
 	// mode the frontend always had). Returns its height in pixels, or -1 when the bridge is not ready.
 	int statusBar(bool visible, bool darkIcons);
 
+	// Whether Android has its dark theme on
+	bool darkTheme();
+
 	// ---- Home app ----
 
 	// This app is the home app of the system (the home button comes back to it)

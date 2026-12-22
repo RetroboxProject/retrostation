@@ -39,6 +39,9 @@ namespace Renderer
 	static int              screenHeight       = 0;
 	static int              screenOffsetX      = 0;
 	static int              screenOffsetY      = 0;
+	static int              topInset           = 0;
+	static unsigned int     topInsetColor      = 0x000000FF;
+	static bool             topInsetDrawn      = false;
 	static int              screenRotate       = 0;
 	static bool             initialCursorState = 1;
 	static Vector2i         screenMargin;
@@ -122,7 +125,7 @@ namespace Renderer
 	Vector2i  physicalScreenToRotatedScreen(int x, int y)
 	{
 		int mx = x;
-		int my = y;
+		int my = y - topInset;
 
 		switch (Renderer::getScreenRotate())
 		{
@@ -512,6 +515,20 @@ namespace Renderer
 	}
 #endif
 
+	// Takes that many pixels from the top of the area the screens are laid out in (or gives them back)
+	static void reserveTop(int pixels)
+	{
+		screenOffsetY += pixels;
+		screenHeight  -= pixels;
+	}
+
+	// The viewport of a screen that is not rotated: it includes the strip of the top inset, which is over y = 0
+	static Rect marginViewport()
+	{
+		return Rect(screenOffsetX + screenMargin.x(), screenOffsetY - topInset + screenMargin.y(),
+			screenWidth - 2 * screenMargin.x(), screenHeight + topInset - 2 * screenMargin.y());
+	}
+
 	void updateProjection()
 	{
 		Transform4x4f projection = Transform4x4f::Identity();
@@ -521,12 +538,8 @@ namespace Renderer
 		{
 			case 0:
 			{
-				viewport.x = screenOffsetX + screenMargin.x();
-				viewport.y = screenOffsetY + screenMargin.y();
-				viewport.w = screenWidth - 2 * screenMargin.x();
-				viewport.h = screenHeight - 2 * screenMargin.y();
-
-				projection.orthoProjection(0, screenWidth, screenHeight, 0, -1.0, 1.0);
+				viewport = marginViewport();
+				projection.orthoProjection(0, screenWidth, screenHeight, -topInset, -1.0, 1.0);
 			}
 			break;
 
@@ -583,13 +596,7 @@ namespace Renderer
 		
 		screenMargin = Vector2i(marginX, marginY);
 
-		Rect          viewport;
-		viewport.x = screenOffsetX + screenMargin.x();
-		viewport.y = screenOffsetY + screenMargin.y();
-		viewport.w = screenWidth - 2 * screenMargin.x();
-		viewport.h = screenHeight - 2 * screenMargin.y();
-
-		setViewport(viewport);
+		setViewport(marginViewport());
 		return oldMargin;
 	}
 
@@ -599,6 +606,7 @@ namespace Renderer
 		if (!createWindow())
 			return false;
 
+		reserveTop(topInset);
 		updateProjection();
 		swapBuffers();
 		return true;
@@ -1233,10 +1241,52 @@ namespace Renderer
 			screenHeight = tmp;
 		}
 
+		reserveTop(topInset);
+
 		resetCache();
 		updateProjection();
 		swapBuffers();
 		return true;
+	}
+
+	bool setTopInset(int height)
+	{
+		if (screenRotate != 0)
+			height = 0;
+
+		const int change = height - topInset;
+		if (change == 0)
+			return false;
+
+		topInset = height;
+		if (sdlWindow == nullptr)
+			return false; // (init() reserves it)
+
+		reserveTop(change);
+
+		resetCache();
+		updateProjection();
+		return true;
+	}
+
+	int getTopInset() { return topInset; }
+
+	void setTopInsetColor(unsigned int color) { topInsetColor = color; }
+
+	void drawTopInset()
+	{
+		topInsetDrawn = true;
+		if (topInset > 0)
+			drawRect(0.0f, (float)-topInset, (float)screenWidth, (float)topInset, topInsetColor);
+	}
+
+	void clearTopInset() { topInsetDrawn = false; }
+
+	bool isTopInsetDrawn() { return topInsetDrawn; }
+
+	void drawFullScreen(unsigned int color)
+	{
+		drawRect(0.0f, (float)-topInset, (float)screenWidth, (float)(screenHeight + topInset), color);
 	}
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

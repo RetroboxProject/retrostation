@@ -29,6 +29,10 @@ public:
 	// With `indicators` false only the controllers are drawn (no clock, network or battery)
 	void render(const Transform4x4f& parentTrans, bool indicators);
 
+	// Leaves the bar of Android out of the screen while it is what is at the top (see Renderer::setTopInset). It has to
+	// be before the views are made.
+	static void reserveTop();
+
 private:
 	void layout();
 	void sizes();
@@ -55,7 +59,7 @@ private:
 	// Android: what is at the top (0 the indicators of the frontend, 1 nothing, 2 the bar of Android made transparent, with the controllers small under it)
 	int mMode = 0;
 	int mAppliedKey = -1; // what the bar of Android was last set for
-	float mBarHeight = 0; // the height of the bar of Android, in pixels // what the last layout was made for: it is made again only when this changes
+	bool mAndroidDark = true; // the theme of Android
 };
 
 #endif // ES_APP_VIEWS_STATUS_BAR_H

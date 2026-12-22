@@ -125,6 +125,27 @@ GuiComponent* Window::peekGui()
 	return mGuiStack.back();
 }
 
+// The shade under the dialogs covers the whole window, with the strip that the screens leave out
+void Window::fitBackgroundOverlay()
+{
+	const float inset = (float)Renderer::getTopInset();
+	mBackgroundOverlay->setPosition(0.0f, -inset);
+	mBackgroundOverlay->setResize((float)Renderer::getScreenWidth(), Renderer::getScreenHeight() + inset);
+}
+
+void Window::renderBackgroundOverlay(const Transform4x4f& transform)
+{
+	mBackgroundOverlay->render(transform);
+	renderMenuBackgroundShader();
+
+	// the strip of the bar of the system stays readable (Home has none: the shade goes under the bar)
+	if (Renderer::isTopInsetDrawn())
+	{
+		Renderer::setMatrix(transform);
+		Renderer::drawTopInset();
+	}
+}
+
 bool Window::init(bool initRenderer, bool initInputManager)
 {
 	LOG(LogInfo) << "Window::init";
@@ -155,7 +176,7 @@ bool Window::init(bool initRenderer, bool initInputManager)
 	}
 
 	mBackgroundOverlay->setImage(":/scroll_gradient.png");
-	mBackgroundOverlay->setResize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	fitBackgroundOverlay();
 
 	if (mClock == nullptr)
 	{
@@ -727,22 +748,24 @@ void Window::renderMenuBackgroundShader()
 	const Renderer::ShaderInfo& info = menuBackground.shader;
 	if (!info.path.empty())
 	{
+		// (the whole window: Home is also under the bar of the system)
+		const int y = -Renderer::getTopInset();
+		const int w = Renderer::getScreenWidth();
+		const int h = Renderer::getScreenHeight() - y;
+
 		if (mMenuBackgroundShaderTextureCache == -1)
-			Renderer::postProcessShader(info.path, 0, 0, Renderer::getScreenWidth(), Renderer::getScreenHeight(), info.parameters, &mMenuBackgroundShaderTextureCache);
+			Renderer::postProcessShader(info.path, 0, y, w, h, info.parameters, &mMenuBackgroundShaderTextureCache);
 
 		if (mMenuBackgroundShaderTextureCache != -1)
 		{
 			Renderer::bindTexture(mMenuBackgroundShaderTextureCache);
 			Renderer::setMatrix(Transform4x4f::Identity());
 
-			int w = Renderer::getScreenWidth();
-			int h = Renderer::getScreenHeight();
-
 			Renderer::Vertex vertices[4];
-			vertices[0] = { { (float)0    , (float)0       }, { 0.0f, 1.0f }, 0xFFFFFFFF };
-			vertices[1] = { { (float)0    , (float)0 + h   }, { 0.0f, 0.0f }, 0xFFFFFFFF };
-			vertices[2] = { { (float)0 + w, (float)0       }, { 1.0f, 1.0f }, 0xFFFFFFFF };
-			vertices[3] = { { (float)0 + w, (float)0 + h   }, { 1.0f, 0.0f }, 0xFFFFFFFF };
+			vertices[0] = { { 0.0f    , (float)y       }, { 0.0f, 1.0f }, 0xFFFFFFFF };
+			vertices[1] = { { 0.0f    , (float)y + h   }, { 0.0f, 0.0f }, 0xFFFFFFFF };
+			vertices[2] = { { (float)w, (float)y       }, { 1.0f, 1.0f }, 0xFFFFFFFF };
+			vertices[3] = { { (float)w, (float)y + h   }, { 1.0f, 0.0f }, 0xFFFFFFFF };
 
 			Renderer::drawTriangleStrips(&vertices[0], 4, Renderer::Blend::ONE, Renderer::Blend::ONE);
 			Renderer::bindTexture(0);
@@ -783,8 +806,7 @@ void Window::render()
 		{
 			if ((top->getTag() == "GuiLoading") && mGuiStack.size() > 2)
 			{
-				mBackgroundOverlay->render(transform);
-				renderMenuBackgroundShader();
+				renderBackgroundOverlay(transform);
 
 				auto& middle = mGuiStack.at(mGuiStack.size() - 2);
 				if (middle != bottom)
@@ -801,8 +823,7 @@ void Window::render()
 						middle->render(transform);
 				}
 
-				mBackgroundOverlay->render(transform);
-				renderMenuBackgroundShader();
+				renderBackgroundOverlay(transform);
 
 				top->render(transform);
 			}
@@ -896,14 +917,14 @@ void Window::render()
 	if (black > 0.0f)
 	{
 		Renderer::setMatrix(Transform4x4f::Identity());
-		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), (unsigned int)(black * 255.0f));
+		Renderer::drawFullScreen((unsigned int)(black * 255.0f));
 	}
 
 	// Render calibration dark background & text
 	if (mCalibrationText)
 	{
 		Renderer::setMatrix(transform);
-		Renderer::drawRect(0, 0, Renderer::getScreenWidth(), Renderer::getScreenHeight(), 0x000000A0);
+		Renderer::drawFullScreen(0x000000A0);
 		mCalibrationText->render(transform);
 	}
 
@@ -1471,7 +1492,7 @@ void Window::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 	if (mBackgroundOverlay)
 	{
 		mBackgroundOverlay->setImage(ThemeData::getMenuTheme()->Background.fadePath);
-		mBackgroundOverlay->setResize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+		fitBackgroundOverlay();
 	}
 
 	if (mClock)

@@ -960,7 +960,13 @@ void GuiMenu::openUISettings()
 #ifdef __ANDROID__
 		tops.push_back(std::make_pair(_("TRANSPARENT BAR OF ANDROID"), std::string("system")));
 #endif
-		auto top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true);
+		// (the bar of Android takes its strip from the screen: everything is laid out again)
+		const std::string before = Settings::getInstance()->getString("TopBarMode");
+		auto top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true, [s, before]
+		{
+			if (before == "system" || Settings::getInstance()->getString("TopBarMode") == "system")
+				s->setVariable("reloadAll", true);
+		});
 
 		Window* window = mWindow;
 		const std::function<bool()> onlyIndicators = [window, top]
