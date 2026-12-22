@@ -112,6 +112,7 @@ public:
 	// for a window that stays alive behind a running game.
 	void suspendGui();
 	void setStatusHidden(bool hidden) { mStatusHidden = hidden; }
+	void setStatusBarOverlayCallback(const std::function<bool(const Transform4x4f&)>& callback) { mStatusBarOverlayCallback = callback; }
 
 	void onThemeChanged(const std::shared_ptr<ThemeData>& theme);
 
@@ -201,6 +202,7 @@ private:
 
 	bool mAllowSleep;
 	bool mStatusHidden = false; // the frontend draws the controllers, clock and battery itself
+	std::function<bool(const Transform4x4f&)> mStatusBarOverlayCallback;
 	bool mSleeping;
 	unsigned int mTimeSinceLastInput;
 

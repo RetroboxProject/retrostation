@@ -35,7 +35,6 @@
 #include "renderers/Renderer.h"
 #include <thread>
 #include "../es-app/src/ApiSystem.h"
-#include "../es-app/src/views/ViewController.h"
 #include "utils/StringUtil.h"
 
 #if WIN32
@@ -837,17 +836,10 @@ void Window::render()
 
 	// Keep the status line above menus and dialogs too. The library is the only base view
 	// that hides it; an overlay on top of that view is a screen in its own right.
-	ViewController* viewController = mGuiStack.empty() ? nullptr : dynamic_cast<ViewController*>(mGuiStack.front());
 	const bool hasOverlay = mGuiStack.size() > 1;
-	const bool libraryView = viewController != nullptr && viewController->getScreen() == SCREEN_LIBRARY;
-	const bool showStatus = hasOverlay || !libraryView;
+	const bool overlayOwnsStatus = hasOverlay && mStatusBarOverlayCallback && mStatusBarOverlayCallback(transform);
 
-	if (showStatus && viewController != nullptr && viewController->tabsEnabled())
-	{
-		if (hasOverlay)
-			viewController->renderStatusBar(transform, true);
-	}
-	else if (showStatus && !mStatusHidden)
+	if (!overlayOwnsStatus && !mStatusHidden)
 	{
 		if (Settings::ShowControllerActivity() && mControllerActivity != nullptr)
 			mControllerActivity->render(transform);

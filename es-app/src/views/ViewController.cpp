@@ -118,10 +118,17 @@ ViewController::ViewController(Window* window)
 	// before any view is built from a theme: the frontend draws the clock, battery and network itself
 	ThemeData::setStatusElementsHidden(tabsEnabled());
 	window->setStatusHidden(tabsEnabled());
+	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
+		if (!tabsEnabled() || getScreen() == SCREEN_LIBRARY)
+			return false;
+		renderStatusBar(transform, true);
+		return true;
+	});
 }
 
 ViewController::~ViewController()
-{	
+{
+	mWindow->setStatusBarOverlayCallback({});
 	ISimpleGameListView* simpleView = dynamic_cast<ISimpleGameListView*>(mCurrentView.get());
 	if (simpleView != nullptr)
 		simpleView->closePopupContext();
