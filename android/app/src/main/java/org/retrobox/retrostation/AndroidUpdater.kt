@@ -19,30 +19,53 @@ object AndroidUpdater {
     private const val RELEASES = "https://api.github.com/repos/RetroboxProject/retrostation/releases?per_page=30"
     private const val ACTION_INSTALL = "org.retrobox.retrostation.INSTALL_RESULT"
 
-    /** Called on GuiLoading's worker thread; return 0 when the installer session was started. */
+    /**
+     * Called on GuiLoading's worker thread. Returns OK when the installer session was started, UP_TO_DATE when no release
+     * is newer than what is installed, DENIED when there is one but Android does not let this app install it, or FAILED.
+     */
     fun run(activity: Activity, allowPrereleases: Boolean): Int {
         return try {
-            val asset = latestApk(allowPrereleases)
+            val installed = activity.packageManager.getPackageInfo(activity.packageName, 0)
+            val release = latestApk(allowPrereleases)
+            if (release == null || compareVersions(release.version, installed.versionName.orEmpty()) <= 0) {
+                Log.i(TAG, "No update: installed ${installed.versionName}, latest release ${release?.version}")
+                return IntentLauncher.UP_TO_DATE
+            }
+            if (!activity.packageManager.canRequestPackageInstalls()) return IntentLauncher.DENIED
+
             val apk = File(activity.cacheDir, "retrostation-update.apk")
-            download(asset.first, apk)
+            download(release.url, apk)
 
             val archive = activity.packageManager.getPackageArchiveInfo(apk.absolutePath, 0)
                 ?: throw IllegalStateException("The downloaded file is not a valid APK")
-            val installed = activity.packageManager.getPackageInfo(activity.packageName, 0)
             if (archive.packageName != activity.packageName)
                 throw IllegalStateException("The release APK is for ${archive.packageName}, not ${activity.packageName}")
             if (archive.longVersionCode <= installed.longVersionCode)
-                throw IllegalStateException("No newer version is available (installed ${installed.versionName}, release ${archive.versionName})")
+                throw IllegalStateException("Android would not install ${archive.versionName} over ${installed.versionName}: its version code is not above")
 
             install(activity, apk)
-            0
+            IntentLauncher.OK
         } catch (e: Exception) {
             Log.e(TAG, "Update failed", e)
-            1
+            IntentLauncher.FAILED
         }
     }
 
-    private fun latestApk(allowPrereleases: Boolean): Pair<String, String> {
+    private class Release(val version: String, val url: String)
+
+    /** Compares versions number by number (0.1 is 0.1.0, and 0.1.0.20261222204902 is above both). */
+    private fun compareVersions(a: String, b: String): Int {
+        val left = a.split('.').map { it.toLongOrNull() ?: 0L }
+        val right = b.split('.').map { it.toLongOrNull() ?: 0L }
+        for (i in 0 until maxOf(left.size, right.size)) {
+            val order = left.getOrElse(i) { 0L }.compareTo(right.getOrElse(i) { 0L })
+            if (order != 0) return order
+        }
+        return 0
+    }
+
+    /** The highest version with an APK for this device, or null: a release can have none (or not have it yet). */
+    private fun latestApk(allowPrereleases: Boolean): Release? {
         val releases = JSONArray(readUrl(RELEASES))
         val arch = Build.SUPPORTED_ABIS.firstOrNull()
             ?: throw IllegalStateException("This device's architecture is unknown")
@@ -51,6 +74,7 @@ object AndroidUpdater {
             arch.contains("armeabi") || arch == "arm" -> "_android_armhf.apk"
             else -> throw IllegalStateException("No Android release is published for $arch")
         }
+        var latest: Release? = null
         for (i in 0 until releases.length()) {
             val release = releases.getJSONObject(i)
             if (release.optBoolean("draft") || (!allowPrereleases && release.optBoolean("prerelease"))) continue
@@ -58,10 +82,14 @@ object AndroidUpdater {
             for (j in 0 until assets.length()) {
                 val asset = assets.getJSONObject(j)
                 val name = asset.getString("name")
-                if (name.endsWith(suffix)) return asset.getString("browser_download_url") to name
+                if (!name.endsWith(suffix)) continue
+                // retrostation_<version>_android_<arch>.apk
+                val version = name.removePrefix("retrostation_").removeSuffix(suffix)
+                if (latest == null || compareVersions(version, latest.version) > 0)
+                    latest = Release(version, asset.getString("browser_download_url"))
             }
         }
-        throw IllegalStateException("No matching Android APK was found in the latest eligible GitHub release")
+        return latest
     }
 
     private fun readUrl(url: String): String {

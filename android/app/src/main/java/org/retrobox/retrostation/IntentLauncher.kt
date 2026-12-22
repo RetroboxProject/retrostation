@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
 import android.provider.Settings
 import android.util.Log
 
@@ -74,11 +73,7 @@ class IntentLauncher(private val context: Context) {
         }
 
         val args = words.drop(1)
-        if (words[0] == "android-update-check") {
-            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) DENIED else OK
-        }
         if (words[0] == "android-update") {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) return DENIED
             val allowPrereleases = args.firstOrNull() == "1"
             val activity = Bridge.currentActivity() ?: return FAILED
             return AndroidUpdater.run(activity, allowPrereleases)
@@ -376,6 +371,7 @@ class IntentLauncher(private val context: Context) {
         const val FAILED = 1
         const val NOT_FOUND = 2
         const val DENIED = 3
+        const val UP_TO_DATE = 4
 
         private const val TAG = "RetroStation"
         private const val ROOT_TIMEOUT_SECONDS = 10L
