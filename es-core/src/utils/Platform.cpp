@@ -550,8 +550,7 @@ namespace Utils
 				for (auto file : files)
 				{
 					const std::string type = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(file + "/type")));
-					if ((type == "mains" || type.find("usb") == 0 || type == "wireless") &&
-						Utils::FileSystem::exists(file + "/online"))
+					if (type != "battery" && Utils::FileSystem::exists(file + "/online"))
 						batteryPluggedPaths.push_back(file + "/online");
 					if ((Utils::String::toLower(file).find("/bat") != std::string::npos) && (batteryRootPath.empty()))
 						batteryRootPath = file;
@@ -620,14 +619,17 @@ namespace Utils
 			{
 				ret.hasBattery = true;
 				std::string chargerStatus;
-				chargerStatus = Utils::String::replace(Utils::FileSystem::readAllText(batteryStatusPath), "\n", "");
-				ret.isCharging = chargerStatus == "Charging";
+				chargerStatus = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(batteryStatusPath)));
+				ret.isCharging = chargerStatus == "charging";
 				for (const auto& pluggedPath : batteryPluggedPaths)
-					if (Utils::String::trim(Utils::FileSystem::readAllText(pluggedPath)) == "1")
+				{
+					const std::string online = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(pluggedPath)));
+					if (online == "1" || online == "yes" || online == "online")
 					{
 						ret.isCharging = true;
 						break;
 					}
+				}
 
 				if (batteryCurrentPath.length() > 1 && Utils::FileSystem::exists(batteryCurrentPath))
 				{

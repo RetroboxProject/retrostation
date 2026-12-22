@@ -171,9 +171,11 @@ void StatusBar::update(int deltaTime)
 	const int key = (mBatteryIcon->isVisible() ? 1 : 0) | (mBatteryText->isVisible() ? 2 : 0) | (mNetwork->isVisible() ? 4 : 0) |
 		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0) | (Settings::getInstance()->getBool("DrawClock") ? 16 : 0) |
 		(Settings::getInstance()->getBool("ClockSeconds") ? 32 : 0);
-	if (key != mLayoutKey)
+	const std::string values = mClock->getValue() + "|" + mMeridiem->getValue() + "|" + mBatteryText->getValue();
+	if (key != mLayoutKey || values != mLayoutValues)
 	{
 		mLayoutKey = key;
+		mLayoutValues = values;
 		layout();
 	}
 }
@@ -189,9 +191,10 @@ void StatusBar::layout()
 	const float gap = mIconSize * 0.6f;
 	const float boxTop = mCenterY - mRow / 2.0f; // (ES centers the capitals in the box of a text)
 
-	auto textWidth = [](TextComponent* text, const char* widest)
+	auto textWidth = [](TextComponent* text, const char* fallback)
 	{
-		return std::ceil(text->getFont()->sizeText(widest).x()) + 1.0f;
+		const std::string& value = text->getValue();
+		return std::ceil(text->getFont()->sizeText(value.empty() ? fallback : value).x()) + 1.0f;
 	};
 
 	float x = W - margin;
