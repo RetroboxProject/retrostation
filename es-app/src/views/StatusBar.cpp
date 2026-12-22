@@ -31,7 +31,7 @@ namespace
 	const float LETTER_HEIGHT = 0.7f;     // of the size of the font
 	const float HALF_DIGIT = 0.355f;      // half the height of the digits, relative to the font's size
 	const float LINE_SPACING = 1.5f;
-	const float SIDE_MARGIN = 0.0171f;
+	const float SIDE_MARGIN = 0.0171f * 0.67f;
 	const float MERIDIEM_SCALE = 0.7f;
 
 	std::string statusFontPath()
@@ -77,10 +77,8 @@ void StatusBar::sizes()
 	mIconSize = std::max(1.0f, std::round(small * LETTER_HEIGHT * STATUS_SCALE * ICON_SCALE));
 	mMargin = std::round(SIDE_MARGIN * unit);
 
-	const float digits = 2.0f * HALF_DIGIT * mFontSize;
-	const float lead = std::max(0.0f, (mRow - digits) / 3.0f);
-	mTop = mMargin - lead;
-	mCenterY = mTop + (mRow - digits) * (2.0f / 3.0f) + digits / 2.0f;
+	mTop = mMargin;
+	mCenterY = mTop + mRow / 2.0f;
 }
 
 bool StatusBar::input(InputConfig* config, Input input)
@@ -216,8 +214,6 @@ void StatusBar::layout()
 			mBatteryText->setHorizontalAlignment(ALIGN_RIGHT);
 			mBatteryText->setPosition(x, boxTop);
 			mBatteryText->setSize(textW, mRow);
-			x -= mIconSize * 0.25f;
-			first = true; // the icon is close to its percentage
 		}
 
 		const float iconWidth = std::round(mIconSize * 29.5f / 24.0f);
@@ -248,8 +244,7 @@ void StatusBar::layout()
 			mMeridiem->setHorizontalAlignment(ALIGN_RIGHT);
 			mMeridiem->setPosition(x, middle - smallRow / 2.0f);
 			mMeridiem->setSize(meridiemW, smallRow);
-			x -= mIconSize * 0.2f;
-			first = true;
+
 		}
 
 		const float clockWidth = textWidth(mClock.get(), Settings::getInstance()->getBool("ClockSeconds") ? "00:00:00" : "00:00");

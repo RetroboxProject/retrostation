@@ -580,6 +580,9 @@ void Window::update(int deltaTime)
 	if (peekGui())
 		peekGui()->update(deltaTime);
 
+	if (mStatusBarUpdateCallback)
+		mStatusBarUpdateCallback(deltaTime);
+
 	if (AudioManager::isInitialized())
 		AudioManager::getInstance()->updateFade(deltaTime);
 
