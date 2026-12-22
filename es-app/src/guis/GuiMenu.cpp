@@ -297,16 +297,14 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	addEntry(_("QUIT"), !Settings::getInstance()->getBool("ShowOnlyExit") || !Settings::getInstance()->getBool("ShowExit"), [this] { openQuitMenu(); }, "iconQuit");
 
 	addChild(&mMenu);
-	addVersionInfo();
+	if (!mHosted)
+		addVersionInfo();
 	setSize(mMenu.getSize());
 
 	if (mHosted)
 	{
-		mPage = true;
-		mMenu.setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-		mMenu.setPosition(0, 0);
-		setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-		setPosition(0, 0);
+		mMenu.setPageStyle(true);
+		setSize(mMenu.getSize());
 		return;
 	}
 
@@ -366,18 +364,10 @@ void GuiMenu::addVersionInfo()
 
 	if (!label.empty())
 	{
-		if (Renderer::ScreenSettings::fullScreenMenus())
-		{
-			mMenu.setSubTitle(label);
-			mMenu.addButton(_("BACK"), _("go back"), [&] { closeMenu(); });
-		}
-		else
-		{
-			mVersion->setHorizontalAlignment(ALIGN_CENTER);
-			mVersion->setVerticalAlignment(ALIGN_CENTER);
-			mVersion->setText(label);
-			mMenu.setButtonGrid(mVersion, false, false);
-		}
+		mVersion->setHorizontalAlignment(ALIGN_CENTER);
+		mVersion->setVerticalAlignment(ALIGN_CENTER);
+		mVersion->setText(label);
+		mMenu.setButtonGrid(mVersion, false, false);
 	}
 }
 
@@ -682,8 +672,7 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 		return;
 	}
 
-	// (the quit menu slides in as the Start menu does, when it is opened from Home)
-	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, animate && !quickAccessMenu);
+	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, true);
 	s->setCloseButton("select");
 	if (quickAccessMenu)
 		s->setTag("statusmenu");
@@ -768,14 +757,7 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 void GuiMenu::render(const Transform4x4f& parentTrans)
 {
-	if (mPage)
-	{
-		if (!mStyle)
-			mStyle.reset(new SwitchStyle(mWindow));
-		mStyle->renderPage(parentTrans * getTransform(), _("MAIN MENU"), mMenu.getList());
-	}
-	else
-		GuiComponent::render(parentTrans);
+	GuiComponent::render(parentTrans);
 
 	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
 		ViewController::get()->renderStatusBar(parentTrans, Renderer::ScreenSettings::fullScreenMenus());

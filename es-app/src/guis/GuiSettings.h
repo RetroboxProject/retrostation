@@ -15,7 +15,7 @@ public:
 		const std::string& title,
 		const std::string& customButton = "",
 		const std::function<void(GuiSettings*)>& func = nullptr,
-		bool animate = false,
+		bool popup = false, // a window over what it belongs to, also when the menus are pages
 		bool tabbedUI = false);
 	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
 
@@ -149,7 +149,6 @@ private:
 	std::map<std::string, bool> mVariableMap;
 
 	std::string		mCloseButton;
-	bool			mPendingAnimation = false; // the menu comes in once its entries are there (its size is what it is placed by)
 	bool			mKeepMenuPosition = false;
 };
 

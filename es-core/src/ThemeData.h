@@ -199,6 +199,9 @@ public:
 		ButtonElement Button { ":/button.png", ":/button_filled.png", Vector2f(16,16) };
 		GridElement Grid { false, 0xC6C7C6FF };
 
+		// The color of what is drawn as a page of the menus. The plain white of a theme that sets no color of its own is dark
+		unsigned int getPanelColor() const { return mHasPanelColor ? Background.color : 0x24242C00 | (Background.color & 0xFF); }
+
 		std::string getMenuIcon(const std::string name)
 		{
 			auto it = mMenuIcons.find(name);
@@ -209,6 +212,7 @@ public:
 		}
 
 	private:
+		bool mHasPanelColor = false;
 		std::map<std::string, std::string>		mMenuIcons;
 	};
 

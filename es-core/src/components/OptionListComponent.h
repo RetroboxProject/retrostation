@@ -65,6 +65,11 @@ private:
 		OptionListPopup(Window* window, OptionListComponent<T>* parent, const std::string& title, const std::function<void(T& data, ComponentListRow& row)> callback = nullptr) : GuiComponent(window),
 			mMenu(window, title.c_str()), mParent(parent), mParentAlive(parent->mAlive)
 		{
+			// a window over the menu that it belongs to, also when the menu is a page
+			mMenu.setPageStyle(false);
+			if (Renderer::ScreenSettings::fullScreenMenus())
+				setTag("popup");
+
 			auto menuTheme = ThemeData::getMenuTheme();
 			auto font = menuTheme->Text.font;
 			auto color = menuTheme->Text.color;

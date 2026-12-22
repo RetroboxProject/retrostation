@@ -561,7 +561,7 @@ void SystemView::showNavigationBar(const std::string& title, const std::function
 
 	int mCursor = mCarousel.getCursorIndex();
 
-	GuiSettings* gs = new GuiSettings(mWindow, title, "-----", nullptr, false, false);
+	GuiSettings* gs = new GuiSettings(mWindow, title, "-----", nullptr, true);
 	gs->setCloseButton("select");
 	gs->keepMenuPosition();
 

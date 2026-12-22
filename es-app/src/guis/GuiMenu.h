@@ -9,7 +9,6 @@
 #include <SystemData.h>
 #include "KeyboardMapping.h"
 #include "utils/VectorEx.h"
-#include "guis/SwitchStyle.h"
 
 class MusicService;
 
@@ -112,8 +111,6 @@ private:
 
         MenuComponent mMenu;
         bool mHosted;
-        bool mPage = false;
-        std::unique_ptr<SwitchStyle> mStyle;
         void closeMenu();
         std::shared_ptr<TextComponent> mVersion;
 

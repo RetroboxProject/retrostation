@@ -9,8 +9,6 @@
 #include "components/OptionListComponent.h"
 #include "InputManager.h"
 
-#define TOTAL_HORIZONTAL_PADDING_PX 20
-
 ComponentList::ComponentList(Window* window) : IList<ComponentListRow, std::string>(window, LIST_SCROLL_STYLE_SLOW, LIST_NEVER_LOOP), mScrollbar(window)
 {
 	mHotRow = -1;
@@ -90,12 +88,18 @@ void ComponentList::addGroup(const std::string& label, bool forceVisible)
 		group->setRenderBackground(true);
 
 	group->setLineSpacing(theme->Group.lineSpacing);
-	group->setPadding(Vector4f(TOTAL_HORIZONTAL_PADDING_PX / 2, 0, TOTAL_HORIZONTAL_PADDING_PX / 2, 0));
 
 	row.addElement(group, true);
 	row.selectable = false;
 	row.group = true;
 	addRow(row);
+}
+
+void ComponentList::setRowMetrics(float padding, float minHeight)
+{
+	mRowPadding = padding;
+	mMinRowHeight = minHeight;
+	onSizeChanged();
 }
 
 void ComponentList::onSizeChanged()
@@ -107,6 +111,8 @@ void ComponentList::onSizeChanged()
 	{
 		updateElementSize(it->data);
 		updateElementPosition(it->data, yOffset);
+		if (it - mEntries.cbegin() == mCursor)
+			mSelectorBarOffset = yOffset;
 		yOffset += getRowHeight(it->data);
 	}
 
@@ -446,7 +452,7 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 				{
 					if (prevIsGroup && menuTheme->Group.separatorColor != separatorColor)
 						Renderer::drawRect(0.0f, y - 2.0f, mSize.x(), 1.0f, menuTheme->Group.separatorColor & 0xFFFFFF00 | (unsigned char)((menuTheme->Group.separatorColor & 0xFF) * opacity));
-					else if (separatorColor != 0)
+					else if (separatorColor != 0 && (i > 0 || mMinRowHeight == 0)) // (a page has its line over the list)
 						Renderer::drawRect(0.0f, y, mSize.x(), 1.0f, separatorColor & 0xFFFFFF00 | (unsigned char)((separatorColor & 0xFF) * opacity));
 				}
 
@@ -474,7 +480,7 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 float ComponentList::getRowHeight(const ComponentListRow& row) const
 {
-	return getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale();
+	return std::max(mMinRowHeight, getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale());
 }
 
 float ComponentList::getNaturalRowHeight(const ComponentListRow& row) const
@@ -519,20 +525,24 @@ void ComponentList::updateElementPosition(const ComponentListRow& row, float yOf
 	// assumes updateElementSize has already been called
 	float rowHeight = getRowHeight(row);
 
-	float x = row.selectable ? TOTAL_HORIZONTAL_PADDING_PX / 2 : 0;
+	float x = row.selectable ? mRowPadding : 0;
 	for(unsigned int i = 0; i < row.elements.size(); i++)
 	{
 		const auto comp = row.elements.at(i).component;
 		
-		// center vertically
-		comp->setPosition(x, (rowHeight - comp->getSize().y()) / 2 + yOffset);
+		// center vertically (in tall rows, the name of a group goes next to the entries under it)
+		const float space = rowHeight - comp->getSize().y();
+		comp->setPosition(x, (row.group && mMinRowHeight > 0 ? space : space / 2) + yOffset);
 		x += comp->getSize().x();
 	}
 }
 
 void ComponentList::updateElementSize(const ComponentListRow& row)
 {
-	float width = mSize.x() - (row.selectable ? TOTAL_HORIZONTAL_PADDING_PX : 0);
+	if (row.group)
+		row.elements.front().component->setPadding(Vector4f(mRowPadding, 0, mRowPadding, 0));
+
+	float width = mSize.x() - (row.selectable ? 2 * mRowPadding : 0);
 	std::vector< std::shared_ptr<GuiComponent> > resizeVec;
 
 	for(auto it = row.elements.cbegin(); it != row.elements.cend(); it++)

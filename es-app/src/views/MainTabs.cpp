@@ -49,13 +49,7 @@ float mainTopInset()
 
 unsigned int menuPanelColor()
 {
-	unsigned int color = ThemeData::getMenuTheme()->Background.color;
-
-	// a menu with the plain white of a theme that has no color of its own is dark underneath
-	if ((color & 0xFFFFFF00) == 0xFFFFFF00)
-		color = 0x24242C00 | (color & 0xFF);
-
-	return color;
+	return ThemeData::getMenuTheme()->getPanelColor();
 }
 
 unsigned int faintText(unsigned int alpha)
@@ -63,8 +57,8 @@ unsigned int faintText(unsigned int alpha)
 	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
 }
 
-// Light or dark: the page is the color of the menu panel (the one that menuPanelColor settles, since the plain white of a theme
-// without colors of its own counts as dark) and it is light when it is lighter than the text drawn on it. Going by the text
+// Light or dark: the page is the color of the menu panel (the one that menuPanelColor settles, since a theme without colors
+// of its own counts as dark) and it is light when it is lighter than the text drawn on it. Going by the text
 // alone was wrong for a theme with a dark panel and grey text: the wallpaper was dark and the fades at its edges were light.
 bool lightScheme()
 {

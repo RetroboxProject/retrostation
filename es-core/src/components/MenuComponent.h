@@ -38,7 +38,7 @@ public:
 	void addWithLabel(const std::string& label, const std::shared_ptr<GuiComponent>& comp, const std::function<void()>& func = nullptr, const std::string& iconName = "", bool setCursorHere = false);
 	void addWithDescription(const std::string& label, const std::string& description, const std::shared_ptr<GuiComponent>& comp, const std::function<void()>& func = nullptr, const std::string& iconName = "", bool setCursorHere = false, bool multiLine = false, const std::string& userData = "", bool doUpdateSize = true);
 	void addEntry(const std::string& name, bool add_arrow = false, const std::function<void()>& func = nullptr, const std::string& iconName = "", bool setCursorHere = false, bool onButtonRelease = false, const std::string& userData = "", bool doUpdateSize = true);
-	void addGroup(const std::string& label, bool forceVisible = false, bool doUpdateSize = true) { mList->addGroup(label, forceVisible); if (doUpdateSize) updateSize(); }
+	void addGroup(const std::string& label, bool forceVisible = false, bool doUpdateSize = true) { mList->addGroup(label, forceVisible || mPageStyle); if (doUpdateSize) updateSize(); }
 	void removeLastRowIfGroup(bool doUpdateSize = true) { mList->removeLastRowIfGroup(); if (doUpdateSize) updateSize(); }
 	void removeEntry(const std::string& userData, bool doUpdateSize = true) { mList->remove(userData); if (doUpdateSize) updateSize(); }
 
@@ -64,15 +64,19 @@ public:
 	void onShow() override;
 
 	float getButtonGridHeight() const;
+	Vector2f getTitleArea() const; // what a page leaves free on the left of its title
 
+	// A page takes the whole screen (the menus are pages when they are fullscreen); a window has the frame of the theme
 	void setPageStyle(bool enabled);
 
+	// Only windows have a height of their own
 	void setMaxHeight(float maxHeight) 
 	{ 
 		if (mMaxHeight == maxHeight)
 			return;
 
 		mMaxHeight = maxHeight; 
+		setPageStyle(false);
 		updateSize();
 	}
 
@@ -94,6 +98,8 @@ protected:
 
 private:
 	void updateGrid();
+	void applyPageStyle();
+	float getTitleHeight() const;
 
 	NinePatchComponent mBackground;
 	ComponentGrid mGrid;

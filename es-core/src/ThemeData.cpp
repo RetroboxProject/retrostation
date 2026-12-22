@@ -2456,6 +2456,7 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 		{
 			Background.color = elem->get<unsigned int>("color");
 			Background.centerColor = Background.color;
+			mHasPanelColor = true;
 		}
 
 		if (elem->has("centerColor"))
@@ -2463,6 +2464,7 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 			Background.centerColor = elem->get<unsigned int>("centerColor");
 			if (!elem->has("color"))
 				Background.color = Background.centerColor;
+			mHasPanelColor = true;
 		}
 
 		if (elem->has("cornerSize"))

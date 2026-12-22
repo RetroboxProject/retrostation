@@ -91,6 +91,9 @@ public:
 
 	void setUpdateType(ComponentListFlags::UpdateType updateType) { mUpdateType = updateType;  }
 
+	// The room at each side of a row and the least that a row is tall
+	void setRowMetrics(float padding, float minHeight);
+
 	bool moveCursor(int amt);
 	inline int getCursorId() const { return mCursor; }
 
@@ -140,6 +143,8 @@ private:
 	float getRowHeight(const ComponentListRow& row) const;
 	float getNaturalRowHeight(const ComponentListRow& row) const; // what the row measures before the menu row factor
 
+	float mRowPadding = 10.0f;
+	float mMinRowHeight = 0.0f;
 	float mSelectorBarOffset;
 	float mCameraOffset;
 

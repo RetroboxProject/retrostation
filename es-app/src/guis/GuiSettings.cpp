@@ -20,11 +20,7 @@ class MenuBackArrow : public TextComponent
 {
 public:
 	MenuBackArrow(Window* window, const std::function<void()>& action)
-		: TextComponent(window, "‹", ThemeData::getMenuTheme()->Title.font, ThemeData::getMenuTheme()->Text.color, ALIGN_CENTER), mAction(action)
-	{
-		setBackgroundColor(ThemeData::getMenuTheme()->Text.selectorColor & 0xFFFFFF30);
-		setRenderBackground(true);
-	}
+		: TextComponent(window, "‹", ThemeData::getMenuTheme()->Title.font, ThemeData::getMenuTheme()->Title.color, ALIGN_CENTER), mAction(action) { }
 
 	bool onMouseClick(int button, bool pressed, int, int) override
 	{
@@ -49,14 +45,13 @@ GuiSettings::GuiSettings(Window* window,
 	const std::string& title,
 	const std::string& customButton,
 	const std::function<void(GuiSettings*)>& func,
-	bool animate,
+	bool popup,
 	bool tabbedUI) : GuiComponent(window), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
 {
-	// Bound fullscreen pages; windowed menus keep their natural, narrower width.
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.82f);
+	const bool page = Renderer::ScreenSettings::fullScreenMenus() && !popup;
+
 	addChild(&mMenu);
-	if (Renderer::ScreenSettings::fullScreenMenus())
+	if (page)
 	{
 		mBackButton = std::make_shared<MenuBackArrow>(window, [this] { closeAnimated(); });
 		addChild(mBackButton.get());
@@ -70,16 +65,15 @@ GuiSettings::GuiSettings(Window* window,
 	if (!customButton.empty() && func != nullptr && customButton != "-----")
 		mMenu.addButton(customButton, customButton, [this, func] { func(this); });
 
-	if (customButton != "-----")
+	if (popup)
+		mMenu.setPageStyle(false);
+
+	// (a page goes back with the arrow by its title)
+	if (customButton != "-----" && !page)
 		mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	
-	if (animate)
-	{
-		// placed like the others for now; the animation starts with the first frame, when the entries are in
-		mPendingAnimation = true;
-	}
 	mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
 }
 
@@ -101,16 +95,10 @@ void GuiSettings::update(int deltaTime)
 	if (!mKeepMenuPosition)
 		mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
 	if (mBackButton != nullptr)
-	{
-		mBackButton->setSize(screenW * 0.055f, screenH * 0.065f);
-		mBackButton->setPosition(mMenu.getPosition().x() + screenW * 0.018f, mMenu.getPosition().y() + screenH * 0.008f);
-	}
+		mBackButton->setSize(mMenu.getTitleArea()); // (on the left of the title)
 
 	if (mSlideIn < PAGE_SLIDE_TIME)
 		mSlideIn += deltaTime;
-
-	if (mPendingAnimation)
-		mPendingAnimation = false;
 
 	GuiComponent::update(deltaTime);
 }
@@ -560,7 +548,7 @@ void GuiSettings::render(const Transform4x4f& parentTrans)
 {
 	const bool animate = Renderer::ScreenSettings::fullScreenMenus() && sectionTransitionStyle() != "instant";
 
-	// Auxiliary menus slide in as expanded windows, without covering the whole screen.
+	// Each menu slides in over the one that it comes from
 	Transform4x4f trans = parentTrans;
 	if ((animate || mClosing) && mSlideIn < PAGE_SLIDE_TIME)
 	{
