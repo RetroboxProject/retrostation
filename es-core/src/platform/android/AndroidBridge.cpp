@@ -254,7 +254,7 @@ namespace AndroidBridge
 {
 	bool isAndroidCommand(const std::string& command)
 	{
-		return startsWith(command, "android-update ") || startsWith(command, "android-launch ") || startsWith(command, "android-am ") ||
+		return startsWith(command, "android-update ") || command == "android-update-check" || command == "android-update-settings" || startsWith(command, "android-launch ") || startsWith(command, "android-am ") ||
 			startsWith(command, "android-resume ") || startsWith(command, "android-kill ") ||
 			startsWith(command, "android-alive ") || command == "android-root-test";
 	}

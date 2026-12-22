@@ -99,41 +99,64 @@
 void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 {
 	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
+	const bool allowPrereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
+	auto addPrereleaseOption = [this, updateGui, allowPrereleases]()
+	{
+		auto prereleaseSwitch = std::make_shared<SwitchComponent>(mWindow);
+		prereleaseSwitch->setState(allowPrereleases);
+		updateGui->addWithLabel(_("ALLOW PRERELEASES"), prereleaseSwitch);
+		prereleaseSwitch->setOnChangedCallback([prereleaseSwitch]()
+		{
+			SystemConf::getInstance()->set("updates.allow_prereleases", prereleaseSwitch->getState() ? "1" : "");
+			SystemConf::getInstance()->saveSystemConf();
+		});
+	};
 
 	// Android installs the app itself; Linux only offers the system updater in Retrobox sessions.
 #ifdef __ANDROID__
 	{
-		const bool allowPrereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
 		updateGui->addGroup(_("SYSTEM"));
-		auto prereleaseSwitch = std::make_shared<SwitchComponent>(mWindow);
-		prereleaseSwitch->setState(allowPrereleases);
-		updateGui->addWithLabel(_("ALLOW PRERELEASES"), prereleaseSwitch);
-		prereleaseSwitch->setOnChangedCallback([prereleaseSwitch]()
-		{
-			SystemConf::getInstance()->set("updates.allow_prereleases", prereleaseSwitch->getState() ? "1" : "");
-			SystemConf::getInstance()->saveSystemConf();
-		});
+		addPrereleaseOption();
 		updateGui->addEntry(_("UPDATE RETROSTATION"), true, [this]
 		{
 			if (!checkNetwork()) return;
+			Window* window = mWindow;
+			auto askForInstallPermission = [window]()
+			{
+				window->pushGui(new GuiMsgBox(window,
+					_("RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."),
+					_("OPEN SETTINGS"), [] { AndroidBridge::run("android-update-settings"); },
+					_("CANCEL"), nullptr, ICON_INFORMATION));
+			};
+			if (AndroidBridge::run("android-update-check") == 3)
+			{
+				askForInstallPermission();
+				return;
+			}
+
 			const bool prereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
-			AndroidBridge::run(std::string("android-update ") + (prereleases ? "1" : "0"));
+			const std::string command = std::string("android-update ") + (prereleases ? "1" : "0");
+			mWindow->pushGui(new GuiLoading<int>(mWindow, _("UPDATING RETROSTATION..."),
+				[command](IGuiLoadingHandler* loading)
+				{
+					loading->setText(_("CHECKING FOR AND DOWNLOADING THE UPDATE..."));
+					return AndroidBridge::run(command);
+				},
+				[window, askForInstallPermission](int result)
+				{
+					if (result == 3)
+						askForInstallPermission();
+					else if (result != 0)
+						window->pushGui(new GuiMsgBox(window, _("COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN.")));
+				}));
 		});
 	}
 #else
-	const bool allowPrereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
 	const std::vector<std::string> systemUpdater = SystemUpdate::command(allowPrereleases);
 	if (!systemUpdater.empty())
 	{
 		updateGui->addGroup(_("SYSTEM"));
-		auto prereleaseSwitch = std::make_shared<SwitchComponent>(mWindow);
-		prereleaseSwitch->setState(allowPrereleases);
-		updateGui->addWithLabel(_("ALLOW PRERELEASES"), prereleaseSwitch);
-		prereleaseSwitch->setOnChangedCallback([prereleaseSwitch]()
-		{
-			SystemConf::getInstance()->set("updates.allow_prereleases", prereleaseSwitch->getState() ? "1" : "");
-			SystemConf::getInstance()->saveSystemConf();
-		});
+		addPrereleaseOption();
 		updateGui->addEntry(_("UPDATE THE SYSTEM"), true, [this]
 		{
 			const bool prereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
