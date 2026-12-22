@@ -1938,12 +1938,11 @@ void ViewController::render(const Transform4x4f& parentTrans)
 	else
 		renderTabView(tabsEnabled() || mTab == TAB_MENU ? mTab : TAB_LIBRARY, parentTrans);
 
-	if (tabsEnabled() && mStatusBar != nullptr)
+	if (tabsEnabled() && mStatusBar != nullptr && mWindow->peekGui() == this)
 	{
-		// The library shows no clock or indicators of the system (the controllers are always there): the menus of Start and
-		// Select draw them over it (renderStatusBar). Home and the rest have them always.
+		// Menus pushed over this view are drawn later by Window, which renders the status line on top of them.
+		// The library has no clock or system indicators; Home and the other tabs do.
 		const bool indicators = mTab != TAB_LIBRARY;
-
 		mStatusBar->render(parentTrans, indicators);
 	}
 
