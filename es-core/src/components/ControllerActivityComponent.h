@@ -9,6 +9,7 @@
 #include "watchers/WatchersManager.h"
 
 class TextureResource;
+class TextComponent;
 
 class ControllerActivityComponent : public GuiComponent, IWatcherNotify
 {
@@ -43,6 +44,7 @@ public:
 
 	void setSpacing(float spacing) { mSpacing = spacing; }
 	void setHorizontalAlignment(Alignment align) { mHorizontalAlignment = align; }
+	void setClock(const std::shared_ptr<TextComponent>& clock) { mClock = clock; }
 	
 	void setActivityColor(unsigned int color) { mActivityColor = color; }
 	void setHotkeyColor(unsigned int color) { mHotkeyColor = color; }
@@ -122,6 +124,7 @@ protected:
 	std::shared_ptr<TextureResource> mBatteryImage;
 	std::shared_ptr<Font>			 mBatteryFont;
 	std::shared_ptr<TextCache>		 mBatteryText;
+	std::shared_ptr<TextComponent> mClock;
 
 	std::string mCurrentBatteryTexture;
 	

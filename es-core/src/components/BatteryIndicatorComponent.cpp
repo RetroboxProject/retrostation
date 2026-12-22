@@ -9,18 +9,28 @@
 
 BatteryIndicatorComponent::BatteryIndicatorComponent(Window* window) : ControllerActivityComponent(window) { }
 
+void BatteryIndicatorComponent::setStatusBarGeometry()
+{
+	const float screenW = Renderer::getScreenWidth();
+	const float margin = screenW * 0.008f;
+	setPosition(screenW - margin - screenW * 0.40f, margin);
+	setSize(screenW * 0.40f, Renderer::getScreenHeight() * 0.04f);
+	setSpacing(margin);
+}
+
+void BatteryIndicatorComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)
+{
+	ControllerActivityComponent::applyTheme(theme, view, element, properties);
+	setStatusBarGeometry();
+}
+
 void BatteryIndicatorComponent::init()
 {
 	ControllerActivityComponent::init();
 
 	mHorizontalAlignment = ALIGN_RIGHT;
 
-	const float screenW = Renderer::getScreenWidth();
-	const float margin = screenW * 0.008f;
-	setPosition(screenW - margin - screenW * 0.085f, margin);
-	setSize(screenW * 0.085f, Renderer::getScreenHeight() * 0.04f);
-	setSpacing(margin);
-
+	setStatusBarGeometry();
 	mView = ActivityView::BATTERY;
 
 	if (ResourceManager::getInstance()->fileExists(":/battery/incharge.svg"))

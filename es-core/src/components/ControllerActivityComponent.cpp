@@ -269,22 +269,19 @@ void ControllerActivityComponent::render(const Transform4x4f& parentTrans)
 				itemsWidth += szW + mSpacing;
 	}
 
-	if (Settings::ShowNetworkIndicator())
-	{
-		if ((mView & PLANEMODE) && mPlanemodeEnabled && mPlanemodeImage != nullptr)
-			itemsWidth += szW + mSpacing; // getTextureSize(mPlanemodeImage).x()
-		else if ((mView & NETWORK) && mNetworkConnected && mNetworkImage != nullptr)
-			itemsWidth += szW + mSpacing; // getTextureSize(mNetworkImage).x()
-	}
+	const bool showNetworkIcon = Settings::ShowNetworkIndicator() &&
+		(((mView & PLANEMODE) && mPlanemodeEnabled && mPlanemodeImage != nullptr) ||
+		 ((mView & NETWORK) && mNetworkConnected && mNetworkImage != nullptr));
+	if (showNetworkIcon)
+		itemsWidth += szW;
 
 	auto batteryText = std::to_string(mBatteryInfo.level) + "%";
-	
-	if ((mView & BATTERY) && mBatteryInfo.hasBattery && mBatteryImage != nullptr && !Settings::getInstance()->getString("ShowBattery").empty())
+	const bool showBatteryIcon = (mView & BATTERY) && mBatteryInfo.hasBattery && mBatteryImage != nullptr &&
+		!Settings::getInstance()->getString("ShowBattery").empty();
+	const bool showBatteryText = showBatteryIcon && Settings::getInstance()->getString("ShowBattery") == "text";
+	if (showBatteryIcon)
 	{
-		const bool showBatteryText = Settings::getInstance()->getString("ShowBattery") == "text";
-		itemsWidth += szW + (showBatteryText ? mSpacing : 0);
-		//itemsWidth += getTextureSize(mBatteryImage).x() + mSpacing;
-
+		itemsWidth += szW;
 		if (showBatteryText)
 		{
 			if (mBatteryFont == nullptr)
@@ -295,6 +292,18 @@ void ControllerActivityComponent::render(const Transform4x4f& parentTrans)
 			batteryTextOffset = mSize.y() / 2.0f - sz.y() / 2.0f;
 		}
 	}
+
+	float clockWidth = 0;
+	const bool showClock = (mView & BATTERY) && mClock && Settings::DrawClock();
+	if (showClock)
+	{
+		clockWidth = mClock->getFont()->sizeText(mClock->getValue()).x();
+		itemsWidth += clockWidth;
+	}
+	const int statusItemCount = (showClock ? 1 : 0) + (showNetworkIcon ? 1 : 0) +
+		(showBatteryIcon ? 1 : 0) + (showBatteryText ? 1 : 0);
+	if (statusItemCount > 1)
+		itemsWidth += (statusItemCount - 1) * mSpacing;
 
 	if (mHorizontalAlignment == ALIGN_CENTER)
 		x = mSize.x() / 2.0f - itemsWidth / 2.0f;	
@@ -365,7 +374,15 @@ void ControllerActivityComponent::render(const Transform4x4f& parentTrans)
 		}
 	}
 	
-	if (Settings::ShowNetworkIndicator())
+	if (showClock)
+	{
+		mClock->setPosition(x, (mSize.y() - mClock->getFont()->getHeight()) / 2.0f);
+		mClock->setSize(clockWidth, 0);
+		mClock->render(trans);
+		x += clockWidth + ((statusItemCount > 1) ? mSpacing : 0);
+	}
+
+	if (showNetworkIcon)
 	{
 		if ((mView & PLANEMODE) && mPlanemodeEnabled && mPlanemodeImage != nullptr)
 			x += renderTexture(x, szW, mPlanemodeImage, mColorShift);
@@ -373,11 +390,11 @@ void ControllerActivityComponent::render(const Transform4x4f& parentTrans)
 			x += renderTexture(x, szW, mNetworkImage, mColorShift);
 	}
 
-	if ((mView & BATTERY) && mBatteryInfo.hasBattery && mBatteryImage != nullptr && !Settings::getInstance()->getString("ShowBattery").empty())
+	if (showBatteryIcon)
 	{
 		x += renderTexture(x, szW, mBatteryImage, mColorShift);
 
-		if (mBatteryFont != nullptr && Settings::getInstance()->getString("ShowBattery") == "text")
+		if (mBatteryFont != nullptr && showBatteryText)
 		{
 			if (mBatteryText == nullptr || mBatteryTextX != x)
 			{

@@ -161,7 +161,7 @@ bool Window::init(bool initRenderer, bool initInputManager)
 	{
 		mClock = std::make_shared<TextComponent>(this);
 		mClock->setFont(Font::get(FONT_SIZE_SMALL));
-		mClock->setHorizontalAlignment(ALIGN_RIGHT);
+		mClock->setHorizontalAlignment(ALIGN_LEFT);
 		mClock->setVerticalAlignment(ALIGN_TOP);
 		const float statusMargin = Renderer::getScreenWidth() * 0.008f;
 		const float statusWidth = Renderer::getScreenWidth() * 0.085f;
@@ -176,7 +176,8 @@ bool Window::init(bool initRenderer, bool initInputManager)
 
 	if (mBatteryIndicator == nullptr)
 		mBatteryIndicator = std::make_shared<BatteryIndicatorComponent>(this);
-	
+	mBatteryIndicator->setClock(mClock);
+
 	if (mVolumeInfo == nullptr)
 		mVolumeInfo = std::make_shared<VolumeInfoComponent>(this);
 	else
@@ -836,9 +837,6 @@ void Window::render()
 	// clock 
 	if (!mStatusHidden)
 	{
-		if (Settings::DrawClock() && mClock && (mGuiStack.size() < 2 || !Renderer::ScreenSettings::fullScreenMenus()))
-			mClock->render(transform);
-
 		if (Settings::ShowControllerActivity() && mControllerActivity != nullptr && (mGuiStack.size() < 2 || !Renderer::isSmallScreen()))
 			mControllerActivity->render(transform);
 
@@ -1474,7 +1472,7 @@ void Window::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 		mClock->setFont(Font::get(FONT_SIZE_SMALL));
 		mClock->setColor(0x777777FF);		
 		mClock->setOrigin(Vector2f::Zero());
-		mClock->setHorizontalAlignment(ALIGN_RIGHT);
+		mClock->setHorizontalAlignment(ALIGN_LEFT);
 		mClock->setVerticalAlignment(ALIGN_TOP);
 		
 		// if clock element does not exist in screen view -> <view name="screen"><text name="clock"> 
