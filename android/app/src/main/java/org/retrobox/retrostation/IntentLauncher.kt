@@ -73,6 +73,13 @@ class IntentLauncher(private val context: Context) {
         }
 
         val args = words.drop(1)
+        if (words[0] == "android-update") {
+            val allowPrereleases = args.firstOrNull() == "1"
+            val activity = Bridge.currentActivity()
+            if (activity == null) return FAILED
+            activity.runOnUiThread { AndroidUpdater.start(activity, allowPrereleases) }
+            return OK
+        }
         if (words[0] == COMMAND_RESUME) {
             return resume(args.firstOrNull())
         }

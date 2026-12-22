@@ -1,4 +1,7 @@
 #include "guis/GuiMenu.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 #include "GameSession.h"
 #include "guis/GuiRommSettings.h"
 #include "romm/RommConfig.h"
@@ -97,13 +100,44 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 {
 	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
 
-	// the system's own updater, in a system session of Retrobox that has one
-	const std::vector<std::string> systemUpdater = SystemUpdate::command();
+	// Android installs the app itself; Linux only offers the system updater in Retrobox sessions.
+#ifdef __ANDROID__
+	{
+		const bool allowPrereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
+		updateGui->addGroup(_("SYSTEM"));
+		auto prereleaseSwitch = std::make_shared<SwitchComponent>(mWindow);
+		prereleaseSwitch->setState(allowPrereleases);
+		updateGui->addWithLabel(_("ALLOW PRERELEASES"), prereleaseSwitch);
+		prereleaseSwitch->setOnChangedCallback([prereleaseSwitch]()
+		{
+			SystemConf::getInstance()->set("updates.allow_prereleases", prereleaseSwitch->getState() ? "1" : "");
+			SystemConf::getInstance()->saveSystemConf();
+		});
+		updateGui->addEntry(_("UPDATE RETROSTATION"), true, [this]
+		{
+			if (!checkNetwork()) return;
+			const bool prereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
+			AndroidBridge::run(std::string("android-update ") + (prereleases ? "1" : "0"));
+		});
+	}
+#else
+	const bool allowPrereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
+	const std::vector<std::string> systemUpdater = SystemUpdate::command(allowPrereleases);
 	if (!systemUpdater.empty())
 	{
 		updateGui->addGroup(_("SYSTEM"));
-		updateGui->addEntry(_("UPDATE THE SYSTEM"), true, [this, systemUpdater]
+		auto prereleaseSwitch = std::make_shared<SwitchComponent>(mWindow);
+		prereleaseSwitch->setState(allowPrereleases);
+		updateGui->addWithLabel(_("ALLOW PRERELEASES"), prereleaseSwitch);
+		prereleaseSwitch->setOnChangedCallback([prereleaseSwitch]()
 		{
+			SystemConf::getInstance()->set("updates.allow_prereleases", prereleaseSwitch->getState() ? "1" : "");
+			SystemConf::getInstance()->saveSystemConf();
+		});
+		updateGui->addEntry(_("UPDATE THE SYSTEM"), true, [this]
+		{
+			const bool prereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
+			const std::vector<std::string> systemUpdater = SystemUpdate::command(prereleases);
 			if (!checkNetwork())
 				return;
 
@@ -115,6 +149,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 			mWindow->pushGui(new GuiTask(mWindow, options));
 		});
 	}
+#endif
 
 	updateGui->addGroup(_("DOWNLOADS"));
 

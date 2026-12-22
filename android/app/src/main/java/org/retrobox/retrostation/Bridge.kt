@@ -49,6 +49,9 @@ object Bridge {
         return current.run(command)
     }
 
+    @JvmStatic
+    fun currentActivity(): Activity? = activity
+
     /** The launcher apps, one "component<TAB>stamp<TAB>label" line each, sorted by label. */
     @JvmStatic
     fun listApps(): Array<String> {
