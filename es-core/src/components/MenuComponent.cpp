@@ -13,8 +13,8 @@
 #define TITLE_HEIGHT (mTitle->getFont()->getLetterHeight() + (mSubtitle ? TITLE_WITHSUB_VERT_PADDING : TITLE_VERT_PADDING) + (mSubtitle ? mSubtitle->getSize().y() + SUBTITLE_VERT_PADDING : 0))
 
 // The menus that take the whole screen are pages laid out as the settings of a Switch, with the fonts and the colors of the theme:
-// the title over a line, the list, and another line over the help, where UiMetrics says for all the screens. The title and the
-// lines start at the margin, and the names of the groups and the entries a padding further in.
+// the title and the help over darker bands and the list between them, where UiMetrics says for all the screens. The title starts at
+// the margin, and the names of the groups and the entries a padding further in.
 static float pagePadding() { return std::round(Renderer::getScreenWidth() * 0.02f); }
 static float pageGap() { return std::round(Renderer::getScreenHeight() * 0.02f); }
 static float pageRowHeight() { return std::round(Renderer::getScreenHeight() * 0.078f); }
@@ -261,12 +261,14 @@ void MenuComponent::renderPage(const Transform4x4f& trans, const Vector2f& size,
 	const auto& theme = ThemeData::getMenuTheme();
 	const unsigned int lineColor = (theme->Text.color & 0xFFFFFF00) | 0x40;
 	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 540.0f));
-	const float width = size.x() - 2 * UiMetrics::pageMargin();
+	const float bottom = UiMetrics::pageBottom();
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, size.x(), size.y(), theme->getPageColor());
-	Renderer::drawRect(UiMetrics::pageMargin(), header, width, line, lineColor);
-	Renderer::drawRect(UiMetrics::pageMargin(), UiMetrics::pageBottom(), width, line, lineColor);
+	Renderer::drawRect(0.0f, header, size.x(), bottom - header, theme->getPageColor());
+	Renderer::drawRect(0.0f, 0.0f, size.x(), header, theme->getPageEdgeColor());
+	Renderer::drawRect(0.0f, bottom, size.x(), size.y() - bottom, theme->getPageEdgeColor());
+	Renderer::drawRect(0.0f, header, size.x(), line, lineColor);
+	Renderer::drawRect(0.0f, bottom, size.x(), line, lineColor);
 }
 
 // The theme may change with the menu open (its options are in one): the list takes its colors as it draws, the rest here

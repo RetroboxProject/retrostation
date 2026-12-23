@@ -202,6 +202,9 @@ public:
 		// The color that the frame of the menus has inside: a menu that takes the whole screen is the same as in its window
 		unsigned int getPageColor() const { return mPageColor; }
 
+		// The one of the title and the help of those menus: a 7 % darker
+		unsigned int getPageEdgeColor() const;
+
 		// The color of the panels of the main screens: the same, as see-through as the theme has its menus
 		unsigned int getPanelColor() const { return (mPageColor & 0xFFFFFF00) | (Background.color & 0xFF); }
 

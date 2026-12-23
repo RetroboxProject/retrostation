@@ -120,7 +120,7 @@ Renderer::Rect GameView::galleryRect() const
 {
 	int h = (int)(mSize.y() * 0.2f);
 	int margin = (int)UiMetrics::pageMargin();
-	return Renderer::Rect(margin, (int)(mSize.y() * 0.92f) - h, (int)mSize.x() - 2 * margin, h);
+	return Renderer::Rect(margin, (int)(UiMetrics::pageBottom() - mSize.y() * 0.01f) - h, (int)mSize.x() - 2 * margin, h);
 }
 
 Renderer::Rect GameView::resumeRect() const
@@ -130,7 +130,7 @@ Renderer::Rect GameView::resumeRect() const
 	int margin = (int)UiMetrics::pageMargin();
 	int bottom = galleryRect().y - (int)(mSize.y() * 0.03f);
 	if (mThumbs.empty())
-		bottom = (int)(mSize.y() * 0.92f);
+		bottom = (int)(UiMetrics::pageBottom() - mSize.y() * 0.01f);
 
 	return Renderer::Rect(margin + (int)(mSize.x() * 0.015f), bottom - h - (int)(mSize.y() * 0.015f), w, h);
 }

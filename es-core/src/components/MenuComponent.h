@@ -30,7 +30,7 @@ public:
 	void onSizeChanged() override;
 	void render(const Transform4x4f& parentTrans) override;
 
-	// What a page has behind it, whoever makes it: the panel, the line under the header and the one over the help
+	// What a page has behind it, whoever makes it: the panel, and the title and the help over darker bands with a line at the edge
 	static void renderPage(const Transform4x4f& trans, const Vector2f& size, float header);
 
 	inline void setUpdateType(ComponentListFlags::UpdateType updateType) { mList->setUpdateType(updateType); }

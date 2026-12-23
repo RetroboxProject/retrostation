@@ -8,6 +8,7 @@ bool lightScheme();
 #include "renderers/Renderer.h"
 #include "Log.h"
 #include "ThemeData.h"
+#include "UiMetrics.h"
 #include "Window.h"
 #include <algorithm>
 #include "animations/LambdaAnimation.h"
@@ -881,8 +882,8 @@ void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, 
 	{
 		style.iconColor = statusTextColor(lightScheme());
 		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
-		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.965f);
-		style.origin = Vector2f(0.0f, 0.0f);
+		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, (UiMetrics::pageBottom() + Renderer::getScreenHeight()) / 2.0f);
+		style.origin = Vector2f(0.0f, 0.5f);
 	}
 	mWindow->setHelpPrompts(prompts, style);
 }
