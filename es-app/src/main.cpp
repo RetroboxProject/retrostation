@@ -74,6 +74,8 @@
 #include <fstream>
 #include "AndroidApps.h"
 #include "AndroidEmulators.h"
+#include <EGL/egl.h>
+#include <SDL_syswm.h>
 #endif
 
 #ifdef WIN32
@@ -358,9 +360,9 @@ bool parseArgs(int argc, char* argv[])
 				"--force-disable-filters		Force the UI to ignore applied filters in gamelist\n"
 				"--home [path]		Directory to use as home path\n"
 				"--resources [path]	Extra directory to look for resources (fonts, images...)\n"
+				"--data [path]		Directory of the music, the themes and the wallpapers\n"
 				"--task --label [name] --log [file] [--check [file]] [--download|--reinstall|--update] -- [command...]\n"
 				"			show the task screen: run a command (an installer) and its output\n"
-				"--data [path]		Directory of the music, the themes and the wallpapers\n"
 				"--help, -h			summon a sentient, angry tuba\n\n"
 				"--monitor [index]			monitor index\n\n"				
 				"More information available in README.md.\n";
@@ -528,7 +530,7 @@ void launchStartupGame()
 #ifdef __ANDROID__
 // ES went behind another app. The music is already paused and the window is not drawn (see WindowFocus), but
 // the textures and the fonts stay in the memory the apps in front may need: they are released, and loaded again
-// when they are asked for (the foreground event takes care of the ones that have to be loaded at once).
+// when they are asked for (the main loop takes care of the ones that have to be loaded at once).
 //
 // Releasing and loading everything again takes a while (the way back from a game is slow and shows black), and
 // is only worth it when the apps in front are short of memory: it is done below this much available memory.
@@ -551,22 +553,35 @@ static long availableMemoryMb()
 }
 
 #ifdef __ANDROID__
-// The surface of the window is made again when the app comes back from the background and the context has to be
-// bound to it. When the emulator that was in front dies right then the system may replace the surface once more,
-// so this is done again a few times in the next moments.
-static int sRebindsLeft = 0;
-static Uint32 sNextRebind = 0;
-
-static void bindGlContextAgain(const char* when)
+// Whether what is drawn goes to the window. Android takes the surface of the window away while another app is in front, and
+// gives a new one later. SDL binds it again when the app comes back, but if the app went and came quickly the new one can be
+// later than that: the context is then on the old surface, or on none, and nothing that is drawn is seen. SDL thinks that it
+// is where it was, so it has to be taken away before it is bound again.
+static bool drawsOnWindow()
 {
+	SDL_SysWMinfo info;
+	SDL_VERSION(&info.version);
 	SDL_Window* sdlWindow = Renderer::getSDLWindow();
-	SDL_GLContext context = SDL_GL_GetCurrentContext();
-	if (sdlWindow == nullptr || context == nullptr)
-		LOG(LogWarning) << "GL context: nothing to bind to the window (" << when << ", window " << (sdlWindow != nullptr) << ")";
-	else if (SDL_GL_MakeCurrent(sdlWindow, context) != 0)
-		LOG(LogWarning) << "GL context: could not bind it to the window again (" << when << "): " << SDL_GetError();
-	else
-		LOG(LogDebug) << "GL context bound to the window again (" << when << ")";
+	if (sdlWindow == nullptr || !SDL_GetWindowWMInfo(sdlWindow, &info) || info.info.android.surface == EGL_NO_SURFACE)
+		return false;
+
+	if (eglGetCurrentSurface(EGL_DRAW) == info.info.android.surface)
+		return true;
+
+	// (kept: SDL forgets it if it cannot be bound now)
+	static SDL_GLContext context = nullptr;
+	if (SDL_GL_GetCurrentContext() != nullptr)
+		context = SDL_GL_GetCurrentContext();
+
+	SDL_GL_MakeCurrent(sdlWindow, nullptr);
+	const bool bound = context != nullptr && SDL_GL_MakeCurrent(sdlWindow, context) == 0;
+
+	static std::string lastReport; // (it is asked every frame)
+	const std::string report = bound ? "" : SDL_GetError();
+	if (bound || report != lastReport)
+		LOG(LogInfo) << "The window has another surface: " << (bound ? "bound to it" : "it cannot be bound to it: " + report);
+	lastReport = report;
+	return bound;
 }
 #endif
 
@@ -581,9 +596,12 @@ static void releaseResourcesInBackground(Window* window)
 	if (available < 0 || available >= RELEASE_BELOW_AVAILABLE_MB)
 	{
 		LOG(LogInfo) << "Resources kept: ES is in the background with " << available << " MB available";
-		sResourcesReleased = false;
 		return;
 	}
+
+	// (it came back before this was heard, or the textures cannot be deleted any more)
+	if (SDL_HasEvent(SDL_APP_DIDENTERFOREGROUND) || !drawsOnWindow())
+		return;
 
 	const Uint32 started = SDL_GetTicks();
 	sResourcesReleased = true;
@@ -1134,16 +1152,6 @@ int main(int argc, char* argv[])
 						WindowFocus::setFocus(true);
 					}
 
-					if (sResourcesReleased)
-					{
-						const Uint32 started = SDL_GetTicks();
-						ResourceManager::getInstance()->reloadAll();
-						sResourcesReleased = false;
-						LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
-					}
-					bindGlContextAgain("foreground");
-					sRebindsLeft = 4;
-					sNextRebind = SDL_GetTicks() + 300;
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;
@@ -1223,11 +1231,19 @@ int main(int argc, char* argv[])
 			deltaTime = 1000;
 
 #ifdef __ANDROID__
-		if (sRebindsLeft > 0 && (Sint32) (SDL_GetTicks() - sNextRebind) >= 0)
+		// Without its window there is nothing to do: what is drawn is not seen, and the textures that are made are lost
+		if (!drawsOnWindow())
 		{
-			bindGlContextAgain("after the foreground");
-			sRebindsLeft--;
-			sNextRebind = SDL_GetTicks() + 500;
+			SDL_Delay(30);
+			continue;
+		}
+
+		if (sResourcesReleased && WindowFocus::hasFocus())
+		{
+			const Uint32 started = SDL_GetTicks();
+			ResourceManager::getInstance()->reloadAll();
+			sResourcesReleased = false;
+			LOG(LogInfo) << "Resources loaded again in " << (SDL_GetTicks() - started) << " ms";
 		}
 #endif
 
