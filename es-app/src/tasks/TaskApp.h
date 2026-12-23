@@ -2,7 +2,7 @@
 #ifndef ES_APP_TASKS_TASK_APP_H
 #define ES_APP_TASKS_TASK_APP_H
 
-// emulationstation --task: the task screen (see GuiTask) alone, in a process of its own, which
+// emulationstation --task: the task screen (see TaskView) alone, in a process of its own, which
 // none of the frontend's memory stays resident in while a game runs.
 //
 //   emulationstation [--fullscreen-borderless] --task --label NAME --log FILE [--check FILE]

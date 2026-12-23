@@ -84,7 +84,6 @@
 #include <string>
 #include <utility>
 #include <array>
-#include "guis/GuiTask.h"
 #include "tasks/SystemUpdate.h"
 #include <memory>
 #include <sstream>
@@ -157,12 +156,12 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 			if (!checkNetwork())
 				return;
 
-			GuiTask::Options options;
+			TaskView::Options options;
 			options.label = "Retrobox";
 			options.command = systemUpdater;
 			options.log = SystemUpdate::logFile();
 			options.update = true;
-			mWindow->pushGui(new GuiTask(mWindow, options));
+			ViewController::get()->openTask(options);
 		});
 	}
 #endif

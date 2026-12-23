@@ -1,8 +1,9 @@
-#include "guis/GuiTask.h"
+#include "views/TaskView.h"
 
 #include "Log.h"
 #include "LocaleES.h"
 #include "ThemeData.h"
+#include "UiMetrics.h"
 #include "Window.h"
 #include "components/ButtonComponent.h"
 #include "components/MenuComponent.h"
@@ -11,6 +12,7 @@
 #include "resources/Font.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "views/MainTabs.h"
 
 #include <SDL_keyboard.h>
 #include <SDL_keycode.h>
@@ -168,22 +170,23 @@ private:
 	bool mDirty = true;
 };
 
-GuiTask::GuiTask(Window* window, const Options& options)
-	: GuiComponent(window), mOptions(options), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, 3))
+TaskView::TaskView(Window* window, const Options& options)
+	: GuiComponent(window), mOptions(options), mGrid(window, Vector2i(1, 3))
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	mBackground.applyMenuBackground(theme->Background);
+	mTitle = std::make_shared<TextComponent>(window);
+	mTitle->setText(_("UPDATES & DOWNLOADS"));
+	placeTitle(mTitle.get());
 
 	mMessage = std::make_shared<TextComponent>(window, "", theme->Text.font, theme->Text.color, ALIGN_CENTER);
-	mMessage->setPadding(Vector4f(Renderer::getScreenWidth() * 0.015f, 0, Renderer::getScreenWidth() * 0.015f, 0));
 
 	mOutput = std::make_shared<TaskOutputComponent>(window, mTerminal);
 
 	mGrid.setEntry(mMessage, Vector2i(0, 0), false, false);
 	mGrid.setEntry(mOutput, Vector2i(0, 1), false, true);
 
-	addChild(&mBackground);
+	addChild(mTitle.get());
 	addChild(&mGrid);
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
@@ -195,13 +198,13 @@ GuiTask::GuiTask(Window* window, const Options& options)
 		setPhase(Phase::Ask);
 }
 
-GuiTask::~GuiTask()
+TaskView::~TaskView()
 {
 	// stops the command and everything it started (it waits for that)
 	mProcess.reset();
 }
 
-std::string GuiTask::message() const
+std::string TaskView::message() const
 {
 	const std::string& label = mOptions.label;
 
@@ -246,10 +249,16 @@ std::string GuiTask::message() const
 	return "";
 }
 
-void GuiTask::setPhase(Phase phase)
+void TaskView::setPhase(Phase phase)
 {
 	mPhase = phase;
 	mMessage->setText(message());
+
+	// what the command asks for (a password) is typed
+	if (phase == Phase::Running)
+		SDL_StartTextInput();
+	else
+		SDL_StopTextInput();
 
 	// the buttons of the step
 	if (mButtonGrid != nullptr)
@@ -281,55 +290,54 @@ void GuiTask::setPhase(Phase phase)
 	if (!buttons.empty())
 	{
 		mButtonGrid = makeButtonGrid(mWindow, buttons);
-		mGrid.setEntry(mButtonGrid, Vector2i(0, 2), true, false, Vector2i(1, 1), GridFlags::BORDER_TOP);
+		mGrid.setEntry(mButtonGrid, Vector2i(0, 2), true, false);
 		mGrid.setCursorTo(mButtonGrid);
 	}
 
 	layout();
+	updateHelpPrompts();
 }
 
-void GuiTask::onSizeChanged()
+void TaskView::onSizeChanged()
 {
 	GuiComponent::onSizeChanged();
 	layout();
 }
 
-// The question is a small dialog; once the command runs the panel grows to hold its output.
-// The message and the buttons take what they need and the output the rest
-void GuiTask::layout()
+// Between the lines of the page (see UiMetrics): the question takes it whole; once the command runs, the message and the
+// buttons take what they need and the output the rest
+void TaskView::layout()
 {
-	const float width = (float)Renderer::getScreenWidth();
-	const float height = (float)Renderer::getScreenHeight();
-
-	const float marginX = width * 0.14f;
-	const float panelWidth = width - 2.0f * marginX;
-
-	// the message wraps to the width of the panel
-	mMessage->setSize(panelWidth, 0);
-	const float messageHeight = std::max(ThemeData::getMenuTheme()->Text.font->getHeight() * 1.3f, mMessage->getSize().y() * 1.225f);
-	const float buttonsHeight = mButtonGrid != nullptr ? mButtonGrid->getSize().y() : 4.0f;
-
+	const float margin = UiMetrics::pageMargin();
+	const float gap = std::round(UiMetrics::unit() * 0.02f);
+	const float width = mSize.x() - 2.0f * margin;
+	const float height = UiMetrics::pageBottom() - UiMetrics::pageTop() - gap;
 	const bool showOutput = mPhase != Phase::Ask;
+
+	// the message wraps to the width of the page
+	mMessage->setHorizontalAlignment(showOutput ? ALIGN_LEFT : ALIGN_CENTER);
+	mMessage->setSize(width, 0);
+	const float messageHeight = mMessage->getSize().y() + gap;
+	const float buttonsHeight = mButtonGrid != nullptr ? mButtonGrid->getSize().y() : 0.0f;
+	const float freeHeight = height - buttonsHeight;
+
 	mOutput->setVisible(showOutput);
 
-	float panelHeight = height * 0.9f;
-	if (!showOutput)
-		panelHeight = std::min(panelHeight, messageHeight + buttonsHeight + height * 0.04f);
-
-	const float marginY = (height - panelHeight) / 2.0f;
-
-	mBackground.setPosition(marginX, marginY);
-	mBackground.setSize(panelWidth, panelHeight);
-
-	mGrid.setPosition(marginX, marginY);
-	mGrid.setSize(panelWidth, panelHeight);
-
-	mGrid.setRowHeight(0, messageHeight, false);
-	mGrid.setRowHeight(2, buttonsHeight, false);
-	mGrid.setRowHeight(1, showOutput ? panelHeight - messageHeight - buttonsHeight : 0.0f, true);
+	mGrid.setPosition(margin, UiMetrics::pageTop() + gap / 2.0f);
+	mGrid.setSize(width, height);
+	mGrid.setRowHeight(0, showOutput ? messageHeight : freeHeight, false);
+	mGrid.setRowHeight(1, showOutput ? freeHeight - messageHeight : 0.0f, false);
+	mGrid.setRowHeight(2, buttonsHeight, true);
 }
 
-void GuiTask::start()
+void TaskView::render(const Transform4x4f& parentTrans)
+{
+	const Transform4x4f trans = parentTrans * getTransform();
+	MenuComponent::renderPage(trans, mSize, UiMetrics::pageTop());
+	renderChildren(trans);
+}
+
+void TaskView::start()
 {
 	setPhase(Phase::Running);
 
@@ -344,14 +352,14 @@ void GuiTask::start()
 	}
 }
 
-void GuiTask::onOutput(const std::string& text)
+void TaskView::onOutput(const std::string& text)
 {
 	mTerminal.feed(text);
 	mOutput->changed();
 }
 
 // What a finished command means: done (to be confirmed), the end of a download, or a failure
-void GuiTask::onExit(int status)
+void TaskView::onExit(int status)
 {
 	mProcess.reset();
 
@@ -376,7 +384,7 @@ void GuiTask::onExit(int status)
 	setPhase(Phase::Done);
 }
 
-void GuiTask::fail(const std::string& line)
+void TaskView::fail(const std::string& line)
 {
 	mTerminal.feed("\r\n" + line + "\r\n" + withLabel(_("LOG: %s"), mOptions.log) + "\r\n");
 	mOutput->changed();
@@ -384,7 +392,7 @@ void GuiTask::fail(const std::string& line)
 }
 
 // Leaves the screen: the command (if it still runs) is stopped, then whoever asked is told
-void GuiTask::finish(int status)
+void TaskView::finish(int status)
 {
 	if (mClosing)
 		return;
@@ -392,13 +400,14 @@ void GuiTask::finish(int status)
 	mClosing = true;
 
 	auto onClose = mOptions.onClose;
-	delete this;
+	mProcess.reset();
+	SDL_StopTextInput();
 
 	if (onClose)
 		onClose(status);
 }
 
-int GuiTask::quitStatus() const
+int TaskView::quitStatus() const
 {
 	switch (mPhase)
 	{
@@ -409,7 +418,7 @@ int GuiTask::quitStatus() const
 }
 
 // Back says no to the question and cancels a download
-void GuiTask::back()
+void TaskView::back()
 {
 	if (mPhase == Phase::Ask)
 		finish(EXIT_DECLINED);
@@ -418,7 +427,7 @@ void GuiTask::back()
 }
 
 // A line for the command, typed on the on-screen keyboard (a password, an answer)
-void GuiTask::typeLine()
+void TaskView::typeLine()
 {
 	if (mPhase != Phase::Running || mProcess == nullptr)
 		return;
@@ -431,13 +440,13 @@ void GuiTask::typeLine()
 		}, false));
 }
 
-void GuiTask::textInput(const char* text)
+void TaskView::textInput(const char* text)
 {
 	if (mPhase == Phase::Running && mProcess != nullptr && text != nullptr)
 		mProcess->write(text);
 }
 
-bool GuiTask::input(InputConfig* config, Input input)
+bool TaskView::input(InputConfig* config, Input input)
 {
 	const bool pressed = input.value != 0;
 
@@ -541,7 +550,7 @@ bool GuiTask::input(InputConfig* config, Input input)
 	return GuiComponent::input(config, input);
 }
 
-std::vector<HelpPrompt> GuiTask::getHelpPrompts()
+std::vector<HelpPrompt> TaskView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 
@@ -549,12 +558,12 @@ std::vector<HelpPrompt> GuiTask::getHelpPrompts()
 		prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
 
 	if (mPhase == Phase::Running)
-		prompts.push_back(HelpPrompt("x", _("TYPE")));
+		prompts.push_back(HelpPrompt("x", _("TYPE"), [this] { typeLine(); }));
 	else
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
 
 	if (mPhase == Phase::Ask || (mPhase == Phase::Running && mOptions.download))
-		prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
+		prompts.push_back(HelpPrompt(BUTTON_BACK, mPhase == Phase::Ask ? _("BACK") : _("CANCEL"), [this] { back(); }));
 
 	return prompts;
 }

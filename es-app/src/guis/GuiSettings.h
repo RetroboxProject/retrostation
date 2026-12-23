@@ -93,6 +93,10 @@ public:
 
     inline void setSave(bool sav) { mDoSave = sav; };
 
+	// Closes everything over the main view. A settings menu closed from here keeps what was changed in it (and tells what
+	// follows from it), as if it was closed with B: deleting it would lose the changes
+	static void closeAll(Window* window);
+
 	bool input(InputConfig* config, Input input) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;

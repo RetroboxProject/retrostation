@@ -6,7 +6,7 @@
 #include "Log.h"
 #include "Window.h"
 #include "guis/GuiMsgBox.h"
-#include "guis/GuiTask.h"
+#include "views/ViewController.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
@@ -100,12 +100,12 @@ namespace
 			return true;
 		}
 
-		GuiTask::Options options;
+		TaskView::Options options;
 		options.label = lines[0];
 		options.log = lines[1];
 		options.reinstall = true;
 		options.command = { retrobox, "--update-emulator", emulator };
-		window->pushGui(new GuiTask(window, options));
+		ViewController::get()->openTask(options);
 		return true;
 	}
 
@@ -136,13 +136,13 @@ namespace
 
 		LOG(LogInfo) << "The emulator '" << emulator << "' is missing: offering to install it";
 
-		GuiTask::Options options;
+		TaskView::Options options;
 		options.label = lines[0];
 		options.log = lines[1];
 		options.command = { retrobox, "--install-emulator", lines[2] };
 		options.onClose = [emulator, proceed](int result)
 		{
-			if (result != GuiTask::EXIT_INSTALLED)
+			if (result != TaskView::EXIT_INSTALLED)
 				return;
 
 			knownInstalled().insert(emulator);
@@ -150,7 +150,7 @@ namespace
 				proceed();
 		};
 
-		window->pushGui(new GuiTask(window, options));
+		ViewController::get()->openTask(options);
 		return true;
 	}
 }

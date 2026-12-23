@@ -81,7 +81,6 @@
 #include <string>
 #include <utility>
 #include <array>
-#include "guis/GuiTask.h"
 #include "tasks/SystemUpdate.h"
 #include <memory>
 #include <sstream>

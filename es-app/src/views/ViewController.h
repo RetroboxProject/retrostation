@@ -6,6 +6,7 @@
 #include "FileData.h"
 #include "GuiComponent.h"
 #include "views/MainTabs.h"
+#include "views/TaskView.h"
 #include "views/GameView.h"
 #include "views/HomeView.h"
 #include "views/StatusBar.h"
@@ -92,7 +93,16 @@ public:
 	void openMenu();
 	void closeMenu();
 	void rebuildMenu();
-	MainTab getContextTab() const { return mTab == TAB_MENU ? mMenuReturn : mTab; }
+	MainTab getContextTab() const
+	{
+		const MainTab tab = mTab == TAB_TASK ? mTaskReturn : mTab;
+		return tab == TAB_MENU ? mMenuReturn : tab;
+	}
+
+	// Closes the menus and shows the task (it is asked for from them, or by a launch); when it is done, the section it was
+	// opened from is back before `options.onClose` is told
+	void openTask(TaskView::Options options);
+	void textInput(const char* text) override; // (what is typed is for the section in front)
 
 	// The menu of Start gives back the view it was opened from when it goes away, whatever it did meanwhile
 	// (reloading the themes or the games rebuilds the views and leaves the library in front)
@@ -224,6 +234,8 @@ private:
 	std::shared_ptr<GuiComponent> mAppsView; // below Home
 	std::shared_ptr<GuiComponent> mMenuView;
 	MainTab mMenuReturn = TAB_HOME;
+	std::shared_ptr<GuiComponent> mTaskView; // the last task: only a new one takes it away
+	MainTab mTaskReturn = TAB_HOME;
 	std::shared_ptr<GameView> mGameView;
 	MainTab mTab;
 

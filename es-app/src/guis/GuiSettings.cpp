@@ -123,9 +123,7 @@ GuiSettings::~GuiSettings()
 	
 }
 
-// Closes everything over the main view. A settings menu closed from here keeps what was changed in it (and tells what
-// follows from it), as if it was closed with B: deleting it would lose the changes
-static void closeAllMenus(Window* window)
+void GuiSettings::closeAll(Window* window)
 {
 	while (window->peekGui() && window->peekGui() != ViewController::get())
 	{
@@ -194,7 +192,7 @@ bool GuiSettings::input(InputConfig* config, Input input)
 	if(config->isMappedTo(mCloseButton, input) && input.value != 0)
 	{
 		// close everything
-		closeAllMenus(mWindow);
+		closeAll(mWindow);
 		return true;
 	}
 	
@@ -209,7 +207,7 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 	prompts.push_back(HelpPrompt(mCloseButton, _("CLOSE"), [&] 
 	{ 
 		// close everything
-		closeAllMenus(mWindow);
+		closeAll(mWindow);
 	}));
 
 	return prompts;

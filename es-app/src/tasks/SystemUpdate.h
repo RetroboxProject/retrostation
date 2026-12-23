@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-// Updating the system from the menus, done in the task screen (see GuiTask).
+// Updating the system from the menus, done in the task screen (see TaskView).
 //
 // In a Retrobox system session, use nx-debian's `nxd-update` through pkexec when present, else
 // `retrobox-update`. It is intentionally not offered on an ordinary Linux desktop.

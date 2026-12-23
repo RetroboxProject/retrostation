@@ -4,17 +4,19 @@
 #include "InputManager.h"
 #include "Log.h"
 #include "Settings.h"
-#include "ThemeData.h"
 #include "Window.h"
-#include "guis/GuiTask.h"
+#include "views/TaskView.h"
 #include "renderers/Renderer.h"
-#include "resources/Font.h"
-#include "utils/FileSystemUtil.h"
+#include "views/StatusBar.h"
+#include "views/ViewController.h"
+#include "watchers/BatteryLevelWatcher.h"
+#include "watchers/NetworkStateWatcher.h"
+#include "watchers/WatchersManager.h"
 
 #include <SDL.h>
 #include <algorithm>
 #include <csignal>
-#include <map>
+#include <memory>
 #include <cstring>
 
 namespace
@@ -29,7 +31,7 @@ namespace
 	}
 
 	// The arguments that follow --task: flags, then -- and the command
-	bool parseOptions(int argc, char* argv[], GuiTask::Options& options)
+	bool parseOptions(int argc, char* argv[], TaskView::Options& options)
 	{
 		int i = 1;
 		while (i < argc && strcmp(argv[i], "--task") != 0)
@@ -92,60 +94,11 @@ namespace
 		const int kinds = (options.download ? 1 : 0) + (options.reinstall ? 1 : 0) + (options.update ? 1 : 0);
 		return !options.label.empty() && !options.log.empty() && !options.command.empty() && kinds <= 1;
 	}
-
-	// The screen is drawn like the frontend's menus: with the menu style of the selected theme
-	// (nothing else of the theme is used). Leaked: the menu theme points at it for the whole run.
-	void loadTheme()
-	{
-		std::string path = ThemeData::getThemeFromCurrentSet("task");
-		if (path.empty())
-			return;
-
-		if (!Utils::FileSystem::exists(path))
-			path = Utils::FileSystem::getParent(Utils::FileSystem::getParent(path)) + "/theme.xml";
-
-		if (!Utils::FileSystem::exists(path))
-			return;
-
-		std::map<std::string, std::string> variables;
-		variables["screen.width"] = std::to_string(Renderer::getScreenWidth());
-		variables["screen.height"] = std::to_string(Renderer::getScreenHeight());
-		variables["screen.ratio"] = Renderer::getAspectRatio();
-		variables["screen.vertical"] = Renderer::isVerticalScreen() ? "true" : "false";
-		variables["global.help"] = "false";
-		variables["global.clock"] = "false";
-		variables["global.cheevos"] = "false";
-		variables["global.netplay"] = "false";
-		variables["system.name"] = "task";
-		variables["system.theme"] = "task";
-		variables["system.fullName"] = "";
-		variables["system.collection"] = "false";
-		variables["system.cheevos"] = "false";
-		variables["system.netplay"] = "false";
-		variables["system.savestates"] = "false";
-		variables["system.showSystemName"] = "false";
-		variables["system.sortedBy"] = "";
-
-		ThemeData* theme = new ThemeData();
-		try
-		{
-			theme->loadFile("task", variables, path);
-		}
-		catch (std::exception& e)
-		{
-			LOG(LogError) << "Task: theme " << path << ": " << e.what();
-			delete theme;
-			return;
-		}
-
-		Font::OnThemeChanged();
-		ThemeData::setDefaultTheme(theme);
-	}
 }
 
 int runTask(int argc, char* argv[])
 {
-	GuiTask::Options options;
+	TaskView::Options options;
 	if (!parseOptions(argc, argv, options))
 	{
 		LOG(LogError) << "Task: missing or wrong arguments (--label, --log and a command after -- are needed)";
@@ -158,7 +111,6 @@ int runTask(int argc, char* argv[])
 
 	auto settings = Settings::getInstance();
 	settings->setBool("ShowHelpPrompts", true);
-	settings->setBool("DrawClock", false);
 	settings->setInt("ScreenSaverTime", 0);
 
 	// the screen is on top of a game that may be running: the pads are for it as soon as it shows
@@ -175,24 +127,26 @@ int runTask(int argc, char* argv[])
 	InputConfig::AssignActionButtons();
 	InputManager::getInstance()->init();
 
-	loadTheme();
+	// the look of the menus of the selected theme (nothing else of it is used)
+	ViewController::loadMenuTheme();
 
-	// what the installer asks for (a password) is typed
-	SDL_StartTextInput();
-
-	int status = GuiTask::EXIT_FAILED;
+	int status = TaskView::EXIT_FAILED;
 	bool done = false;
-	GuiTask* task = nullptr;
 
-	options.onClose = [&status, &done, &task](int result)
+	options.onClose = [&status, &done](int result)
 	{
 		status = result;
 		done = true;
-		task = nullptr;
 	};
 
-	task = new GuiTask(&window, options);
+	TaskView* task = new TaskView(&window, options);
 	window.pushGui(task);
+
+	// the indicators of the main screens, and what they show
+	WatchersManager::RegisterComponent(new BatteryLevelWatcher());
+	WatchersManager::RegisterComponent(new NetworkStateWatcher());
+	std::unique_ptr<StatusBar> statusBar(new StatusBar(&window));
+	window.setStatusHidden(true);
 
 	signal(SIGTERM, onQuitSignal);
 	signal(SIGINT, onQuitSignal);
@@ -214,7 +168,7 @@ int runTask(int argc, char* argv[])
 		}
 
 		// closed from outside: whatever was going on is not launched
-		if (sQuitRequested && task != nullptr)
+		if (sQuitRequested && !done)
 		{
 			status = task->quitStatus();
 			break;
@@ -225,7 +179,9 @@ int runTask(int argc, char* argv[])
 		lastTime = now;
 
 		window.update(deltaTime);
+		statusBar->update(deltaTime);
 		window.render();
+		statusBar->render(Transform4x4f::Identity());
 		Renderer::swapBuffers();
 	}
 
@@ -233,6 +189,8 @@ int runTask(int argc, char* argv[])
 	while (window.peekGui() != nullptr)
 		delete window.peekGui();
 
+	statusBar.reset();
 	window.deinit();
+	WatchersManager::stop();
 	return status;
 }

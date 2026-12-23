@@ -21,6 +21,7 @@ enum MainTab
 	TAB_GALLERY = 4, // the gallery of screenshots: below Home
 	TAB_APPS = 5,    // the apps: below Home
 	TAB_MENU = 6,    // the main menu and its settings pages
+	TAB_TASK = 7,    // an installer or a download that runs (see TaskView)
 	MAIN_TAB_COUNT
 };
 
@@ -39,6 +40,9 @@ enum MainScreen
 
 // The sections that hang below Home: they come up from under it (a fade is the same for all of them)
 inline bool belowHome(MainTab tab) { return tab == TAB_STATS || tab == TAB_GALLERY || tab == TAB_APPS; }
+
+// The ones that are there without the sections too, and give back the one they were opened from
+inline bool overTabs(MainTab tab) { return tab == TAB_MENU || tab == TAB_TASK; }
 
 // What marks the selected entry, taken from the theme's menu style the way the menus do, and made
 // readable: a theme's selector can be transparent or close to its selected text color

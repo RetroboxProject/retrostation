@@ -12,7 +12,7 @@ class Window;
 //
 // Retrobox is what knows how an emulator is installed. Its command (`retrobox`, in
 // RETROBOX_ROOTDIR/bin) is asked about the emulator and the work is run on the task screen (see
-// GuiTask):
+// TaskView):
 //   - L1 and R1 (or Ctrl and Shift) held: the emulator is offered to be updated
 //     (`--update-emulator-info NAME` prints the name to show and the log file, or fails when
 //     there is no installer for it; `--update-emulator NAME` does it), and nothing is launched.

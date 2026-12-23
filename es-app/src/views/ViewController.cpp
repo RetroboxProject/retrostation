@@ -334,6 +334,9 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 			mMenuView = std::make_shared<MenuView>(mWindow);
 		return mMenuView;
 
+	case TAB_TASK:
+		return mTaskView;
+
 	case TAB_GAME:
 		if (!mGameView)
 			mGameView = std::make_shared<GameView>(mWindow);
@@ -349,9 +352,9 @@ static bool sQuietTabs = false; // (the views come back to where they were after
 void ViewController::startTabTransition(MainTab from, MainTab to)
 {
 	std::string style = sectionTransitionStyle();
-	if (style != "instant" && (from == TAB_MENU || to == TAB_MENU))
+	if (style != "instant" && (overTabs(from) || overTabs(to)))
 		style = "slide";
-	mTabAnimating = style != "instant" && (tabsEnabled() || from == TAB_MENU || to == TAB_MENU);
+	mTabAnimating = style != "instant" && (tabsEnabled() || overTabs(from) || overTabs(to));
 	mTabStyle = style;
 	mFromTab = from;
 	mTabProgress = 0;
@@ -372,7 +375,7 @@ void ViewController::goToTab(MainTab tab)
 	if (tab == TAB_GAME && !mShowingInfo && mGameView != nullptr)
 		mGameView->setInfoGame(nullptr);
 
-	if ((!tabsEnabled() && tab != TAB_MENU) || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
+	if ((!tabsEnabled() && !overTabs(tab)) || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
 
 	// (the first time the games are read now: the library comes when they are there)
@@ -451,6 +454,38 @@ void ViewController::closeMenu()
 {
 	if (mTab == TAB_MENU)
 		goToTab(mMenuReturn == TAB_MENU ? TAB_HOME : mMenuReturn);
+}
+
+void ViewController::openTask(TaskView::Options options)
+{
+	// (after what asked for it, which can be one of the menus that go away)
+	mWindow->postToUiThread([this, options]() mutable
+	{
+		GuiSettings::closeAll(mWindow);
+		menuNavigated();
+
+		if (mTab != TAB_TASK)
+			mTaskReturn = mTab;
+
+		auto onClose = options.onClose;
+		options.onClose = [this, onClose](int status)
+		{
+			goToTab(mTaskReturn);
+			if (onClose)
+				onClose(status);
+		};
+
+		mTaskView = std::make_shared<TaskView>(mWindow, options);
+		mTaskView->setParent(this); // (its help changes with what it does)
+		goToTab(TAB_TASK);
+	});
+}
+
+void ViewController::textInput(const char* text)
+{
+	auto view = getTabView(mTab);
+	if (view)
+		view->textInput(text);
 }
 
 void ViewController::rebuildMenu()
@@ -1691,6 +1726,10 @@ bool ViewController::input(InputConfig* config, Input input)
 	if (mLockInput)
 		return true;
 
+	// (the keyboard is for the command)
+	if (mTab == TAB_TASK)
+		return mTaskView->input(config, input);
+
 	// If we receive a button pressure for a non configured joystick, suggest the joystick configuration
 	if (!config->isConfigured() && (config->getDeviceId() == DEVICE_KEYBOARD || input.type == TYPE_BUTTON || input.type == TYPE_HAT))
 	{
@@ -1917,7 +1956,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 // the screens of the game lists: the one that goes out to dark, a wait, and the one that comes in
 void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 {
-	MainTab to = tabsEnabled() || mTab == TAB_MENU ? mTab : TAB_LIBRARY;
+	MainTab to = tabsEnabled() || overTabs(mTab) ? mTab : TAB_LIBRARY;
 
 	if (mTabStyle == "slide")
 	{
@@ -1953,10 +1992,10 @@ void ViewController::render(const Transform4x4f& parentTrans)
 {
 	Renderer::clearTopInset(); // (the sections that leave the strip out draw it)
 
-	if (mTabAnimating && (tabsEnabled() || mTab == TAB_MENU || mFromTab == TAB_MENU))
+	if (mTabAnimating && (tabsEnabled() || overTabs(mTab) || overTabs(mFromTab)))
 		renderTabTransition(parentTrans);
 	else
-		renderTabView(tabsEnabled() || mTab == TAB_MENU ? mTab : TAB_LIBRARY, parentTrans);
+		renderTabView(tabsEnabled() || overTabs(mTab) ? mTab : TAB_LIBRARY, parentTrans);
 
 	if (tabsEnabled() && mStatusBar != nullptr && mWindow->peekGui() == this)
 	{
@@ -2291,7 +2330,7 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 
 	prompts = view->getHelpPrompts();
 
-	if (mTab != TAB_MENU && !UIModeController::getInstance()->isUIModeKid())
+	if (!overTabs(mTab) && !UIModeController::getInstance()->isUIModeKid())
 		prompts.push_back(HelpPrompt("start", _("MENU"), [&] { openMenu(); }));
 
 	return prompts;
@@ -2446,7 +2485,7 @@ bool ViewController::hitTest(int x, int y, Transform4x4f& parentTransform, std::
 {
 	bool ret = false;
 
-	if (mTab != TAB_LIBRARY && (tabsEnabled() || mTab == TAB_MENU))
+	if (mTab != TAB_LIBRARY && (tabsEnabled() || overTabs(mTab)))
 	{
 		auto view = getTabView(mTab);
 		if (view)
