@@ -923,7 +923,7 @@ void GuiMenu::openUISettings()
 	s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
 #endif
 
-	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", false);
+	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", true);
 
 	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
 	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
