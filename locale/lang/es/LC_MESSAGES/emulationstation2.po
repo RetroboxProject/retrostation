@@ -4418,7 +4418,7 @@ msgid "NOTHING PLAYED YET"
 msgstr ""
 
 msgid "CONTINUE"
-msgstr ""
+msgstr "CONTINUAR"
 
 msgid "APP"
 msgstr ""
@@ -5589,6 +5589,111 @@ msgstr "TEMAS RECOMENDADOS"
 
 msgid "MORE THEMES"
 msgstr "MÁS TEMAS"
+
+msgid "ACCESS TO ALL THE FILES"
+msgstr "ACCESO A TODOS LOS ARCHIVOS"
+
+msgid "ASKING FOR ROOT ACCESS..."
+msgstr "PIDIENDO ACCESO ROOT..."
+
+msgid "CONNECT A CONTROLLER"
+msgstr "CONECTA UN MANDO"
+
+msgid "DATA FOLDER"
+msgstr "CARPETA DE DATOS"
+
+msgid "FOLDERS"
+msgstr "CARPETAS"
+
+msgid "INSTALL UPDATES"
+msgstr "INSTALAR ACTUALIZACIONES"
+
+msgid "LANGUAGE OF THE SYSTEM"
+msgstr "IDIOMA DEL SISTEMA"
+
+msgid "PREPARING THE DATA FOLDER..."
+msgstr "PREPARANDO LA CARPETA DE DATOS..."
+
+msgid "NO TILES: PRESS START TO ADD SOME"
+msgstr "NO HAY MOSAICOS: PULSA START PARA AÑADIR ALGUNO"
+
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr "O TOCA LA PANTALLA PARA SEGUIR SIN ÉL"
+
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr "O PULSA CUALQUIER TECLA PARA SEGUIR SIN ÉL"
+
+msgid "PERMISSIONS"
+msgstr "PERMISOS"
+
+msgid "PERMISSIONS AND FOLDERS"
+msgstr "PERMISOS Y CARPETAS"
+
+msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
+msgstr "ANTES HACE FALTA EL ACCESO A TODOS LOS ARCHIVOS"
+
+msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
+msgstr "LOS BLUETOOTH SE EMPAREJAN SOLOS: PONLOS EN MODO DE EMPAREJAMIENTO"
+
+msgid "THE ROOT ACCESS WAS NOT GIVEN"
+msgstr "NO SE HA CONCEDIDO EL ACCESO ROOT"
+
+msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
+msgstr "NO SE HAN PODIDO ABRIR LOS AJUSTES DEL SISTEMA"
+
+msgid "Android only lets the two folders below be read with it"
+msgstr "Sin él, Android no deja leer las dos carpetas de abajo"
+
+msgid "Inside the app"
+msgstr "Dentro de la aplicación"
+
+msgid "Music, themes, wallpapers and what Home keeps"
+msgstr "Música, temas, fondos de pantalla y lo que guarda Inicio"
+
+msgid "The home button of the device comes back here, from any emulator"
+msgstr "El botón de inicio del dispositivo vuelve aquí, desde cualquier emulador"
+
+msgid "The new versions are installed from the frontend itself"
+msgstr "Las versiones nuevas se instalan desde el propio frontend"
+
+msgid "The power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "El botón de apagado del dock muestra el menú de apagado de Android. Está en los ajustes de accesibilidad"
+
+msgid "This device has no root access. It is not needed, but the open games cannot be resumed nor closed from here"
+msgstr "Este dispositivo no tiene acceso root. No hace falta, pero los juegos abiertos no se podrán reanudar ni cerrar desde aquí"
+
+msgid "To know how long a game was played and whether it is still open"
+msgstr "Para saber cuánto se ha jugado a un juego y si sigue abierto"
+
+msgid "To know which game is open, to resume it and to close it. The home screen follows on the next start"
+msgstr "Para saber qué juego está abierto, reanudarlo y cerrarlo. La pantalla de inicio cambia en el siguiente arranque"
+
+msgid "WELCOME TO RETROSTATION"
+msgstr "TE DAMOS LA BIENVENIDA A RETROSTATION"
+
+msgid "ROMS FOLDER"
+msgstr "CARPETA DE ROMS"
+
+msgid "NOT SET"
+msgstr "SIN ELEGIR"
+
+msgid "ROOT MODE"
+msgstr "MODO ROOT"
+
+msgid "HOME APP"
+msgstr "APLICACIÓN DE INICIO"
+
+msgid "POWER MENU"
+msgstr "MENÚ DE APAGADO"
+
+msgid "USAGE ACCESS"
+msgstr "ACCESO A DATOS DE USO"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "NO SE PUEDE USAR ESA CARPETA:"
+
+msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+msgstr "NO SE HA PODIDO ABRIR EL SELECTOR DE CARPETAS"
 
 #~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 #~ msgstr "MOSTRAR ENTRADA EN EL MENÚ PRINCIPAL"
