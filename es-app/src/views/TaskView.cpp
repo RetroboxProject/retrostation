@@ -180,6 +180,14 @@ TaskView::TaskView(Window* window, const Options& options)
 	placeTitle(mTitle.get());
 	mTitle->setColor(theme->Title.color);
 
+	// (the page of a menu when it comes from one: it has their title)
+	if (Renderer::ScreenSettings::fullScreenMenus())
+	{
+		mTitle->setFont(theme->Title.font);
+		mTitle->setSize(mTitle->getSize().x(), UiMetrics::pageTitleHeight(theme->Title.font));
+	}
+	mTop = UiMetrics::pageTop(mTitle->getSize().y());
+
 	mMessage = std::make_shared<TextComponent>(window, "", theme->Text.font, theme->Text.color, ALIGN_CENTER);
 
 	mOutput = std::make_shared<TaskOutputComponent>(window, mTerminal);
@@ -312,7 +320,7 @@ void TaskView::layout()
 	const float margin = UiMetrics::pageMargin();
 	const float gap = std::round(UiMetrics::unit() * 0.02f);
 	const float width = mSize.x() - 2.0f * margin;
-	const float height = UiMetrics::pageBottom() - UiMetrics::pageTop() - gap;
+	const float height = UiMetrics::pageBottom() - mTop - gap;
 	const bool showOutput = mPhase != Phase::Ask;
 
 	// the message wraps to the width of the page
@@ -324,7 +332,7 @@ void TaskView::layout()
 
 	mOutput->setVisible(showOutput);
 
-	mGrid.setPosition(margin, UiMetrics::pageTop() + gap / 2.0f);
+	mGrid.setPosition(margin, mTop + gap / 2.0f);
 	mGrid.setSize(width, height);
 	mGrid.setRowHeight(0, showOutput ? messageHeight : freeHeight, false);
 	mGrid.setRowHeight(1, showOutput ? freeHeight - messageHeight : 0.0f, false);
@@ -334,7 +342,7 @@ void TaskView::layout()
 void TaskView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
-	MenuComponent::renderPage(trans, mSize, UiMetrics::pageTop());
+	MenuComponent::renderPage(trans, mSize, mTop);
 	renderChildren(trans);
 }
 

@@ -205,6 +205,9 @@ public:
 		// The color that the frame of the menus has inside: a menu that takes the whole screen is the same as in its window
 		unsigned int getPageColor() const { return mPageColor; }
 
+		// The least size of the fonts in the pages of the menus, which have the room that the windows do not
+		void setPageFonts();
+
 		std::string getMenuIcon(const std::string name)
 		{
 			auto it = mMenuIcons.find(name);
@@ -580,6 +583,7 @@ private:
 	std::map<std::string, std::string> mSubsetDefault;
 
 	static std::shared_ptr<ThemeData::ThemeMenu> mMenuTheme;
+	static std::shared_ptr<ThemeData::ThemeMenu> mPageTheme; // (the same one, with the fonts of the pages)
 	static ThemeData* mDefaultTheme;	
 
 	bool mPerGameOverrideTmp;

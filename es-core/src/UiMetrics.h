@@ -42,9 +42,12 @@ namespace UiMetrics
 	// Home: a row under the indicators for the title, what the screen has below it, and the help at the bottom
 	inline float titleTop() { return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f; }
 	inline float titleHeight() { return titleTop() * 0.8f / 1.1f; }
-	inline float pageTop() { return titleTop() + titleHeight() + titleTop() * 0.25f / 1.1f; }
+	inline float pageTop(float title = titleHeight()) { return titleTop() + title + titleTop() * 0.25f / 1.1f; }
 	inline float pageBottom() { return std::round(Renderer::getScreenHeight() * 0.935f); }
 	inline float pageMargin() { return std::floor(Renderer::getScreenWidth() * 0.03f); }
+
+	// The row of the title of the pages of the menus, that has the font of the titles of the menus
+	inline float pageTitleHeight(const std::shared_ptr<Font>& font) { return std::max(titleHeight(), std::round(font->getSize() * 1.35f)); }
 
 	inline std::shared_ptr<Font> titleFont()
 	{

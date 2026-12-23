@@ -105,6 +105,7 @@ protected:
 private:
 	void updateGrid();
 	void applyPageStyle();
+	float getPageTop() const;
 	float getTitleHeight() const;
 	void updateTitleRows();
 

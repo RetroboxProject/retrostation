@@ -27,8 +27,6 @@ public:
 	{
 		setImage(":/menu/back.svg");
 		setColorShift(ThemeData::getMenuTheme()->Title.color);
-		setSize(UiMetrics::titleHeight(), UiMetrics::titleHeight());
-		setPosition(UiMetrics::pageMargin() - mSize.x() / 6.0f, UiMetrics::titleTop());
 		setZIndex(11);
 	}
 
@@ -166,14 +164,22 @@ void MenuComponent::applyPageStyle()
 			text->setPadding(Vector4f::Zero());
 		}
 
-	mTitle->setFont(mPageStyle ? UiMetrics::titleFont() : ThemeData::getMenuTheme()->Title.font);
+	mTitle->setFont(ThemeData::getMenuTheme()->Title.font);
 	if (mBackArrow != nullptr)
 		mBackArrow->setVisible(mPageStyle);
 	if (mPageStyle)
 	{
 		// (after the arrow, and from the middle of the header to the one of the row of the title)
-		const float left = mBackArrow != nullptr && !EsLocale::isRTL() ? UiMetrics::titleHeight() * 1.1f : 0.0f;
-		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (UiMetrics::titleHeight() - UiMetrics::pageTop()) / 2.0f, 0, 0));
+		const float row = UiMetrics::pageTitleHeight(mTitle->getFont());
+		float left = 0.0f;
+		if (mBackArrow != nullptr)
+		{
+			mBackArrow->setSize(row, row);
+			mBackArrow->setPosition(UiMetrics::pageMargin() - row / 6.0f, UiMetrics::titleTop());
+			if (!EsLocale::isRTL())
+				left = row * 1.25f;
+		}
+		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (row - UiMetrics::pageTop(row)) / 2.0f, 0, 0));
 		if (mSubtitle != nullptr)
 			mSubtitle->setPadding(Vector4f(left, 0, 0, 0));
 	}
@@ -195,13 +201,18 @@ float MenuComponent::getTitleHeight() const
 	if (!mPageStyle)
 		return TITLE_HEIGHT;
 
-	return std::round(UiMetrics::pageTop() + (mSubtitle != nullptr ? mSubtitleHeight + pageGap() : 0.0f));
+	return std::round(getPageTop() + (mSubtitle != nullptr ? mSubtitleHeight + pageGap() : 0.0f));
+}
+
+float MenuComponent::getPageTop() const
+{
+	return UiMetrics::pageTop(UiMetrics::pageTitleHeight(mTitle->getFont()));
 }
 
 // The part of the header that is the title, over the subtitle
 void MenuComponent::updateTitleRows()
 {
-	const float title = mPageStyle ? UiMetrics::pageTop() : mTitle->getFont()->getLetterHeight() + TITLE_WITHSUB_VERT_PADDING;
+	const float title = mPageStyle ? getPageTop() : mTitle->getFont()->getLetterHeight() + TITLE_WITHSUB_VERT_PADDING;
 
 	mHeaderGrid->setRowHeightPerc(0, mSubtitle != nullptr ? title / getTitleHeight() : 1);
 	mHeaderGrid->setRowHeightPerc(1, 0);
@@ -431,7 +442,7 @@ void MenuComponent::setTitle(const std::string& title, const std::shared_ptr<Fon
 	mTitle->setText(Utils::String::toUpper(title));
 	
 	if (font != nullptr)
-		mTitle->setFont(mPageStyle ? UiMetrics::titleFont() : font);
+		mTitle->setFont(font);
 }
 
 void MenuComponent::setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle)

@@ -28,6 +28,7 @@
 #include "Paths.h"
 #include "utils/HtmlColor.h"
 #include "utils/VectorEx.h"
+#include "UiMetrics.h"
 #include <unordered_set>
 
 std::set<std::string> ThemeData::sSupportedItemTemplate { "imagegrid", "carousel", "gamecarousel", "textlist" };
@@ -677,6 +678,7 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>> The
 };
 
 std::shared_ptr<ThemeData::ThemeMenu> ThemeData::mMenuTheme;
+std::shared_ptr<ThemeData::ThemeMenu> ThemeData::mPageTheme;
 ThemeData* ThemeData::mDefaultTheme = nullptr;
 
 #define MINIMUM_THEME_FORMAT_VERSION 3
@@ -874,6 +876,8 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 {
 	if (mMenuTheme == nullptr)
 	{
+		mPageTheme = nullptr;
+
 		if (mDefaultTheme != nullptr)
 			mMenuTheme = std::shared_ptr<ThemeData::ThemeMenu>(new ThemeMenu(mDefaultTheme));
 		else
@@ -890,7 +894,16 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 		}
 	}
 
-	return mMenuTheme;
+	if (!Renderer::ScreenSettings::fullScreenMenus())
+		return mMenuTheme;
+
+	if (mPageTheme == nullptr)
+	{
+		mPageTheme = std::make_shared<ThemeData::ThemeMenu>(*mMenuTheme);
+		mPageTheme->setPageFonts();
+	}
+
+	return mPageTheme;
 }
 
 std::string ThemeData::resolveSystemVariable(const std::string& systemThemeFolder, const std::string& path)
@@ -2700,6 +2713,16 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 	std::string auto_lang = ":/auto_" + language + ".svg";
 	if(ResourceManager::getInstance()->fileExists(auto_lang))
 	  Icons.onoffauto = auto_lang;
+}
+
+void ThemeData::ThemeMenu::setPageFonts()
+{
+	const float scale = std::min(Renderer::getScreenWidth(), Renderer::getScreenHeight()) * Renderer::ScreenSettings::menuFontScale();
+
+	Title.font = UiMetrics::atLeast(Title.font, 0.054f * scale);
+	Text.font = UiMetrics::atLeast(Text.font, 0.039f * scale);
+	for (auto font : { &TextSmall.font, &Group.font, &Footer.font })
+		*font = UiMetrics::atLeast(*font, 0.03f * scale);
 }
 
 void ThemeData::setDefaultTheme(ThemeData* theme) 

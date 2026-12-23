@@ -88,6 +88,7 @@ private:
 
 	ComponentGrid mGrid;
 	std::shared_ptr<TextComponent> mTitle;
+	float mTop; // where the page starts, under the title
 	std::shared_ptr<TextComponent> mMessage;
 	std::shared_ptr<TaskOutputComponent> mOutput;
 	std::shared_ptr<ComponentGrid> mButtonGrid;
