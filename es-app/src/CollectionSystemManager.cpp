@@ -463,7 +463,8 @@ void CollectionSystemManager::updateSystemsList()
 // updates all collection files related to the source file
 void CollectionSystemManager::refreshCollectionSystems(FileData* file)
 {
-	if (!file->getSystem()->isGameSystem() || file->getType() != GAME)
+	// (without systems there are no collections, or they are being read)
+	if (SystemData::sSystemVector.empty() || !file->getSystem()->isGameSystem() || file->getType() != GAME)
 		return;
 
 	std::map<std::string, CollectionSystemData> allCollections;

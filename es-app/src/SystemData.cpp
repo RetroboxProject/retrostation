@@ -3,6 +3,7 @@
 #include "AndroidApps.h"
 #endif
 #include "romm/RommCatalog.h"
+#include "SystemLoader.h"
 
 #include "SystemConf.h"
 #include "utils/FileSystemUtil.h"
@@ -921,167 +922,54 @@ bool SystemData::loadConfig(Window* window)
 {
 	deleteSystems();
 	ThemeData::setDefaultTheme(nullptr);
-	UIModeController::getInstance(); // Init UIModeController before loading systems
 
-	std::string path = getConfigPath();
-
-	LOG(LogInfo) << "Loading system config file " << path << "...";
-
-	if (!Utils::FileSystem::exists(path))
-	{
-		LOG(LogError) << "es_systems.cfg file does not exist!";
+	SystemLoader loader;
+	if (!loader.open())
 		return false;
-	}
 
-	pugi::xml_document doc;
-
-	auto buffer = Utils::FileSystem::readAllBytes(path);
-	if (!buffer.size())
+	const auto splash = [window, &loader]
 	{
-		LOG(LogError) << "Could not open es_systems.cfg file!";
-		return false;
-	}
-
-	//	pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
-	pugi::xml_parse_result res = doc.load_buffer_inplace(buffer.data(), buffer.size(), pugi::parse_default);
-	if (!res)
-	{
-		LOG(LogError) << "Could not parse es_systems.cfg file!";
-		LOG(LogError) << res.description();
-		return false;
-	}
-
-	//actually read the file
-	pugi::xml_node systemList = doc.child("systemList");
-	if (!systemList)
-	{
-		LOG(LogError) << "es_systems.cfg is missing the <systemList> tag!";
-		return false;
-	}
-
-	loadAdditionnalConfig(systemList);
-
-	// Reads the RomM settings and library snapshot (no-op unless RomM is enabled)
-	Romm::RommCatalog::prepare(systemList);
-
-	std::vector<std::string> systemsNames;
-
-	int systemCount = 0;
-	for (pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
-	{
-		systemsNames.push_back(system.child("fullname").text().get());
-		systemCount++;
-	}
-
-	if (systemCount == 0)
-	{
-		LOG(LogError) << "no system found in es_systems.cfg";
-		return false;
-	}
-
-	CustomFeatures::loadEsFeaturesFile();
-
-	int currentSystem = 0;
-
-	typedef SystemData* SystemDataPtr;
-
-	ThreadPool* pThreadPool = NULL;
-	SystemDataPtr* systems = NULL;
+		if (window != nullptr)
+			window->renderSplashScreen(loader.current(), loader.progress());
+	};
 
 	// Allow threaded loading only if processor threads > 1 so it does not apply on machines like Pi0.
 	if (std::thread::hardware_concurrency() > 1 && Settings::ThreadedLoading())
 	{
-		pThreadPool = new ThreadPool("loadConfig");
-
-		systems = new SystemDataPtr[systemCount];
-		for (int i = 0; i < systemCount; i++)
-			systems[i] = nullptr;
-
-		pThreadPool->queueWorkItem([] { CollectionSystemManager::get()->loadCollectionSystems(); });
-	}
-
-	int processedSystem = 0;
-
-	for (pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
-	{
-		if (pThreadPool != NULL)
-		{
-			pThreadPool->queueWorkItem([system, currentSystem, systems, &processedSystem]
-			{
-				systems[currentSystem] = loadSystem(system);
-				processedSystem++;
-			});
-		}
-		else
-		{
-			std::string fullname = system.child("fullname").text().get();
-
-			if (window != NULL)
-				window->renderSplashScreen(fullname, systemCount == 0 ? 0 : (float)currentSystem / (float)(systemCount + 2));
-
-			std::string nm = system.child("name").text().get();
-
-			SystemData* pSystem = loadSystem(system);
-			if (pSystem != nullptr)
-				sSystemVector.push_back(pSystem);
-		}
-
-		currentSystem++;
-	}
-
-	if (pThreadPool != NULL)
-	{
-		if (window != NULL)
-		{
-			pThreadPool->wait([window, &processedSystem, systemCount, &systemsNames]
-			{
-				int px = processedSystem - 1;
-				if (px >= 0 && px < systemsNames.size())
-					window->renderSplashScreen(systemsNames.at(px), (float)px / (float)(systemCount + 2));
-			}, 50);
-		}
-		else
-			pThreadPool->wait();
-
-		for (int i = 0; i < systemCount; i++)
-		{
-			SystemData* pSystem = systems[i];
-			if (pSystem != nullptr)
-				sSystemVector.push_back(pSystem);
-		}
-
-		delete[] systems;
-		delete pThreadPool;
-
-		if (window != NULL)
-			window->renderSplashScreen(_("Collections"), systemCount == 0 ? 0 : currentSystem / (float)(systemCount + 1));
+		loader.start(2);
+		loader.wait(splash);
 	}
 	else
-	{
-		if (window != NULL)
-			window->renderSplashScreen(_("Collections"), systemCount == 0 ? 0 : currentSystem / (float)(systemCount + 1));
+		loader.run(splash);
 
-		CollectionSystemManager::get()->loadCollectionSystems();
+	if (window != nullptr)
+		window->renderSplashScreen(_("Collections"), loader.progress());
+
+	setSystems(loader.take(), window);
+
+	for (auto sys : sSystemVector)
+	{
+		auto theme = sys->getTheme();
+		if (theme != nullptr)
+		{
+			ViewController::get()->onThemeChanged(theme);
+			break;
+		}
 	}
 
-	if (SystemData::sSystemVector.size() > 0)
+	return true;
+}
+
+// The systems that were read become the ones there are, with their groups and collections
+void SystemData::setSystems(const std::vector<SystemData*>& systems, Window* window)
+{
+	for (SystemData* system : systems)
+		sSystemVector.push_back(system);
+
+	if (!sSystemVector.empty())
 	{
 		createGroupedSystems();
-
-		// Load features before creating collections
-		//loadFeatures();
-
 		CollectionSystemManager::get()->updateSystemsList();
-
-		for (auto sys : SystemData::sSystemVector)
-		{
-			auto theme = sys->getTheme();
-			if (theme != nullptr)
-			{
-				ViewController::get()->onThemeChanged(theme);
-				break;
-			}
-		}
 	}
 
 	if (window != nullptr && !ThreadedHasher::isRunning())
@@ -1099,8 +987,6 @@ bool SystemData::loadConfig(Window* window)
 	}
 
 	ThemeFileCache::getInstance().clear();
-
-	return true;
 }
 
 SystemData* SystemData::loadSystem(std::string systemName, bool fullMode)
@@ -1620,7 +1506,11 @@ void SystemData::updateDisplayedGameCount()
 
 void SystemData::loadTheme()
 {
+	// (the menus take their look from the theme of one of the systems: if it is this one, they follow it)
+	const bool isDefault = mTheme != nullptr && ThemeData::getDefaultTheme() == mTheme.get();
 	mTheme = std::make_shared<ThemeData>();
+	if (isDefault)
+		ThemeData::setDefaultTheme(mTheme.get());
 
 	std::string path = getThemePath();
 
@@ -1721,6 +1611,8 @@ void SystemData::loadTheme()
 	{
 		LOG(LogError) << e.what();
 		mTheme = std::make_shared<ThemeData>(); // reset to empty
+		if (isDefault)
+			ThemeData::setDefaultTheme(mTheme.get());
 	}
 }
 

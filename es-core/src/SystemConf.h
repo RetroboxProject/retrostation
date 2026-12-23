@@ -4,7 +4,9 @@
 
 #include <string>
 #include <map>
+#include <mutex>
 #include <set>
+#include <shared_mutex>
 #include <vector>
 
 class SystemConf 
@@ -32,6 +34,7 @@ private:
 	static SystemConf* sInstance;
 
 	std::map<std::string, std::string> confMap;
+	std::shared_mutex mLock; // of confMap, as in Settings
 	std::set<std::string> changedConf;
 
 

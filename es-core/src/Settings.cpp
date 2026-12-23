@@ -607,6 +607,7 @@ void Settings::loadFile()
 //Print a warning message if the setting we're trying to get doesn't already exist in the map, then return the value in the map.
 #define SETTINGS_GETSET(type, mapName, getMethodName, setMethodName, defaultValue) type Settings::getMethodName(const std::string& name) \
 { \
+	std::shared_lock<std::shared_mutex> lock(mMapsLock); \
 	auto it = mapName.find(name); \
 	if (it == mapName.cend()) \
 		return defaultValue; \
@@ -615,8 +616,10 @@ void Settings::loadFile()
 } \
 bool Settings::setMethodName(const std::string& name, type value) \
 { \
+	std::unique_lock<std::shared_mutex> lock(mMapsLock); \
 	if (mapName.count(name) == 0 || mapName[name] != value) { \
 		mapName[name] = value; \
+		lock.unlock(); \
 		if (std::find(settings_dont_save.cbegin(), settings_dont_save.cend(), name) == settings_dont_save.cend()) \
 			mWasChanged = true; \
 		updateCachedSetting(name); \
@@ -637,6 +640,7 @@ std::string Settings::getDefaultString(const std::string& name)
 
 std::string Settings::getString(const std::string& name)
 {
+	std::shared_lock<std::shared_mutex> lock(mMapsLock);
 	auto it = mStringMap.find(name);
 	if (it == mStringMap.cend())
 		return mEmptyString;
@@ -646,12 +650,14 @@ std::string Settings::getString(const std::string& name)
 
 bool Settings::setString(const std::string& name, const std::string& value)
 {
+	std::unique_lock<std::shared_mutex> lock(mMapsLock);
 	if (mStringMap.count(name) == 0 || mStringMap[name] != value)
 	{
 		if (value == "" && mStringMap.count(name) == 0)
 			return false;
 
 		mStringMap[name] = value;
+		lock.unlock();
 
 		if (std::find(settings_dont_save.cbegin(), settings_dont_save.cend(), name) == settings_dont_save.cend())
 			mWasChanged = true;
@@ -672,6 +678,7 @@ void Settings::clearStrings(const std::string& prefix, const std::string& suffix
 
 SettingType Settings::getSettingType(const std::string& name)
 {
+	std::shared_lock<std::shared_mutex> lock(mMapsLock);
 	if (mStringMap.find(name) != mStringMap.cend())
 		return SettingType::String;
 
@@ -690,7 +697,8 @@ SettingType Settings::getSettingType(const std::string& name)
 std::vector<std::string> Settings::getSettingsNames()
 {
 	std::vector<std::string> ret;
-	
+	std::shared_lock<std::shared_mutex> lock(mMapsLock);
+
 	for (auto item : mStringMap)
 		ret.push_back(item.first);
 

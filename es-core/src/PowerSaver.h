@@ -2,6 +2,8 @@
 #ifndef ES_CORE_POWER_SAVER_H
 #define ES_CORE_POWER_SAVER_H
 
+#include <atomic>
+
 class PowerSaver
 {
 public:
@@ -65,10 +67,9 @@ public:
 private:
 	static void setState(bool state);
 
-	static bool mHasPushedEvent;
-	static int  mPushEventID;
+	static std::atomic<bool> mHasPushedEvent;
 
-	static bool mState;
+	static std::atomic<bool> mState;
 	static bool mRunningScreenSaver;
 
 	static mode mMode;

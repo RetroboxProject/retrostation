@@ -1,3 +1,4 @@
+#include "LibraryLoader.h"
 #include "RomsFolder.h"
 #include "views/ViewController.h"
 #include "Sound.h"
@@ -237,20 +238,27 @@ void ViewController::loadMenuTheme()
 	LOG(LogInfo) << "ViewController: menu theme loaded from " << path;
 }
 
+bool ViewController::libraryReadable()
+{
+#ifdef __ANDROID__
+	// the card is not ready until Android has finished with it: what is read before would be a part of the games
+	const std::string roms = RomsFolder::current();
+	return roms.empty() || AndroidBridge::mediaReady(roms);
+#else
+	return true;
+#endif
+}
+
 bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system, const std::string& file)
 {
 	if (!sLibraryDeferred)
 		return true;
 
-#ifdef __ANDROID__
-	// the card is not ready until Android has finished with it: what is read before would be a part of the games
-	const std::string roms = RomsFolder::current();
-	if (!roms.empty() && !AndroidBridge::mediaReady(roms))
+	if (!libraryReadable())
 	{
 		window->displayNotificationMessage(_("THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"));
 		return false;
 	}
-#endif
 
 	// (the lists are made again with the games: not while one runs, it would be in the way)
 	if (GameSession::isActive())
@@ -265,12 +273,25 @@ bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const s
 		if (!sLibraryDeferred)
 			return;
 
-		reloadAllGames(window, false); // (it shows the picture with the bar while it reads, and clears the deferral)
+		sLibraryDeferred = false;
+		reloadAllGames(window, false); // (it shows the picture with the bar while it reads)
 		if (sInstance != nullptr)
 			sInstance->finishDeferredLoad(then, system, file);
 	});
 
 	return true;
+}
+
+// The games were read behind Home: the views that show them follow, and nothing else moves. The library itself is made when
+// it is asked for (see goToTab)
+void ViewController::libraryLoaded()
+{
+	sLibraryDeferred = false;
+	HomeView::invalidate(false);
+	AppsView::invalidate();
+	GalleryView::libraryChanged();
+	if (mTab == TAB_STATS)
+		mStatsView->onShow(); // (they are counted when it is shown)
 }
 
 // What was asked for when the games had to be read: the library (without the move between tabs: the picture of loading was
@@ -409,6 +430,16 @@ void ViewController::goToTab(MainTab tab)
 
 	if (tab == mTab)
 		return;
+
+	// The library has never been in front: it is made in its place, without moving there
+	if (tab == TAB_LIBRARY && mState.viewing == NOTHING)
+	{
+		const MainTab from = mTab;
+		mTab = TAB_LIBRARY;
+		goToStartLibrary(true);
+		settleLibrary();
+		mTab = from;
+	}
 
 	auto leaving = getTabView(mTab);
 	if (leaving != nullptr)
@@ -621,17 +652,21 @@ void ViewController::goToStart(bool forceImmediate)
 
 	if (home)
 	{
-		// The library's first screen is already where it goes: its fade (which moves the camera halfway
-		// through) would be cut by the one of the tab, leaving the camera elsewhere, and black the first
-		// time the library is shown
-		if (mCurrentView != nullptr)
-			mCamera.translation() = -mCurrentView->getPosition();
-		cancelAnimation(0);
-
+		settleLibrary();
 		goToTab(TAB_HOME);
 		mTabAnimating = false; // no move at the start
 		mFadeOpacity = 0;
 	}
+}
+
+// The library's first screen is already where it goes: its fade (which moves the camera halfway through) would be cut by the
+// one of the tab, leaving the camera elsewhere, and black the first time the library is shown
+void ViewController::settleLibrary()
+{
+	if (mCurrentView != nullptr)
+		mCamera.translation() = -mCurrentView->getPosition();
+	cancelAnimation(0);
+	mFadeOpacity = 0;
 }
 
 void ViewController::goToStartLibrary(bool forceImmediate)
@@ -977,6 +1012,9 @@ void ViewController::onFileChanged(FileData* file, FileChangeType change)
 		HomeView::invalidate(false);
 		AppsView::invalidate();
 	}
+
+	if (mGameListViews.empty())
+		return;
 
 	std::string key = file->getFullPath();
 	auto sourceSystem = file->getSourceFileData()->getSystem();
@@ -2176,7 +2214,10 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	
 	ThemeData::setDefaultTheme(nullptr);
 	if (SystemData::sSystemVector.empty())
+	{
+		LibraryLoader::cancel(mWindow); // (the systems it has read are drawn as it was before)
 		loadMenuTheme(); // (no systems to take it from)
+	}
 
 	SystemData* system = nullptr;
 
@@ -2240,6 +2281,17 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 			pool.wait();
 	}
 
+	// (before the views are made: they are drawn with it)
+	for (auto sys : SystemData::sSystemVector)
+	{
+		auto theme = sys->getTheme();
+		if (theme != nullptr)
+		{
+			onThemeChanged(theme);
+			break;
+		}
+	}
+
 	bool preloadUI = Settings::getInstance()->getBool("PreloadUI");
 
 	if (gameListCount > 0)
@@ -2277,19 +2329,6 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 
 	if (window != nullptr)
 		window->renderSplashScreen(_("Loading..."));
-
-	if (SystemData::sSystemVector.size() > 0)
-	{
-		for (auto sys : SystemData::sSystemVector)
-		{
-			auto theme = sys->getTheme();
-			if (theme != nullptr)
-			{
-				ViewController::get()->onThemeChanged(theme);
-				break;
-			}
-		}	
-	}
 
 	// Rebuild SystemListView (when it is asked for: the library may have never been in front)
 	mSystemListView.reset();
@@ -2428,6 +2467,7 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
+	LibraryLoader::cancel(window);
 
 	if (!deleteCurrentGui)
 	{
@@ -2453,10 +2493,15 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 
 	ViewController::init(window);
 
-	CollectionSystemManager::init(window);		
-	SystemData::loadConfig(window);
+	// Games that are not read yet are not read again: what changed is there when they are (see LibraryLoader). An update of the
+	// lists does read them
+	if (!sLibraryDeferred || doCallExternalTriggers || updateGameLists)
+	{
+		CollectionSystemManager::init(window);
+		SystemData::loadConfig(window);
+		sLibraryDeferred = false;
+	}
 	setLibraryError(""); // (what was wrong before may be fixed now: the library says it again if it is not)
-	sLibraryDeferred = false; // (the games are read now, however it came to be)
 	
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	
 	ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time

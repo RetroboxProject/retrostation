@@ -69,15 +69,18 @@ public:
 	static void setLibraryError(const std::string& message);
 	static bool libraryUnavailable();
 
-	// Android: the games are looked for the first time the library is asked for (and not at the start), once the media scanner of
-	// Android has finished with the card. Until then the library is as if it was empty. What it asked for goes on after it.
+	// Android: the games are not read at the start but behind Home (see LibraryLoader), once the media scanner of Android has
+	// finished with the card. Until then the library is as if it was empty; asking for it, or for one of its games, reads them at
+	// once, and what was asked for goes on after it.
 	enum class AfterLoad { OpenLibrary, Launch, Nothing };
 	static void setLibraryDeferred(bool deferred);
 	static bool libraryDeferred();
-	// false (and a notification says why) if it cannot be done now; true if it was started
+	static bool libraryReadable();
+	void libraryLoaded();
 	// The theme is what the menus take their look from (the default theme is the one of the first system that was loaded): without
 	// systems there is none, and the menus come out without letters and squeezed. This loads the theme of the set by itself.
 	static void loadMenuTheme();
+	// false (and a notification says why) if it cannot be done now; true if it was started
 	static bool loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system = "", const std::string& file = "");
 
 	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the
@@ -216,6 +219,7 @@ private:
 
 	void updateTabs();
 	void showLibrary();
+	void settleLibrary();
 	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
 
 	// The move between the three sections (Home, the library, the Game view, in that order): a slide

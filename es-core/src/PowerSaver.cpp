@@ -5,29 +5,28 @@
 #include <SDL.h>
 #include "math/Misc.h"
 
-bool PowerSaver::mState = false;
+std::atomic<bool> PowerSaver::mState{ false };
 bool PowerSaver::mRunningScreenSaver = false;
 
 int PowerSaver::mWakeupTimeout = -1;
 int PowerSaver::mScreenSaverTimeout = -1;
 PowerSaver::mode PowerSaver::mMode = PowerSaver::DISABLED;
 
-bool PowerSaver::mHasPushedEvent = false;
-int PowerSaver::mPushEventID = -1;
+std::atomic<bool> PowerSaver::mHasPushedEvent{ false };
 int PowerSaver::mPauseCounter = 0;
 
 void PowerSaver::pushRefreshEvent()
 {
-	if (mHasPushedEvent || !mState)
+	// (from any thread: the flag goes first, or the main loop could take the event before it is up)
+	if (!mState || mHasPushedEvent.exchange(true))
 		return;
 
-	if (mPushEventID == -1)
-		mPushEventID = SDL_RegisterEvents(1);
+	static const Uint32 eventId = SDL_RegisterEvents(1);
 
 	SDL_Event ev {};
-	ev.type = mPushEventID;
-	if (SDL_PushEvent(&ev) > 0)
-		mHasPushedEvent = true;
+	ev.type = eventId;
+	if (SDL_PushEvent(&ev) <= 0)
+		mHasPushedEvent = false;
 }
 
 void PowerSaver::resetRefreshEvent()

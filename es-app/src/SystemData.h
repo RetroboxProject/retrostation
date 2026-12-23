@@ -119,6 +119,7 @@ public:
 	static bool hasDirtySystems();
 	static void deleteSystems();
 	static bool loadConfig(Window* window = nullptr); //Load the system config file at getConfigPath(). Returns true if no errors were encountered. An example will be written if the file doesn't exist.	
+	static void setSystems(const std::vector<SystemData*>& systems, Window* window);
 	static std::string getConfigPath();
 	
 	int getIndexDirectoryDepth();
@@ -240,6 +241,8 @@ public:
 	std::string getBindableTypeName() override { return "system"; }
 
 private:
+	friend class SystemLoader;
+
 	std::string getKeyboardMappingFilePath();
 	static void createGroupedSystems();
 

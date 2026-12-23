@@ -3,6 +3,8 @@
 #define ES_CORE_SETTINGS_H
 
 #include <map>
+#include <mutex>
+#include <shared_mutex>
 #include <string>
 #include <vector>
 #include <set>
@@ -152,6 +154,7 @@ private:
 	std::map<std::string, int> mIntMap;
 	std::map<std::string, float> mFloatMap;
 	std::map<std::string, std::string> mStringMap;
+	std::shared_mutex mMapsLock; // the systems are read in other threads, that ask for settings while the user changes them
 
 	bool mWasChanged;
 

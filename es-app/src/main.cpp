@@ -61,6 +61,7 @@
 #include "ZaparooSupport.h"
 #include "utils/ThreadPool.h"
 #include "resources/ResourceManager.h"
+#include "LibraryLoader.h"
 #include "RomsFolder.h"
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
@@ -874,9 +875,8 @@ int main(int argc, char* argv[])
 	// without Retrobox the list of systems is made from the folder of the ROMs
 	RomsFolder::ensureGenerated();
 
-	// Android: the games are looked for when the library is asked for the first time, once the media scanner has finished with the
-	// card (see ViewController::loadDeferredLibrary). Not when the frontend starts in the library, or has no sections: there it
-	// is the first thing that is asked for.
+	// Android: the games are looked for behind Home, once the media scanner has finished with the card (see LibraryLoader). Not
+	// when the frontend starts in the library, or has no sections: there it is the first thing that is asked for.
 	bool deferLibrary = false;
 #ifdef __ANDROID__
 	deferLibrary = Settings::getInstance()->getBool("MainTabs") && Settings::getInstance()->getString("StartupSection") != "library";
@@ -1253,6 +1253,7 @@ int main(int argc, char* argv[])
 
 		GameSession::pollLauncher();
 		RomsFolder::update(); // (the answer of the picker of folders of Android)
+		LibraryLoader::update(&window);
 #ifdef __ANDROID__
 		AndroidEmulators::update(); // (the emulator of the open game may have closed)
 #endif
@@ -1309,6 +1310,7 @@ int main(int argc, char* argv[])
 	if (Utils::Platform::isFastShutdown())
 		Settings::getInstance()->setBool("IgnoreGamelist", true);
 
+	LibraryLoader::cancel(&window);
 	WatchersManager::stop();
 	Romm::RommSync::stop();
 	Romm::RommPlaySessions::stop();

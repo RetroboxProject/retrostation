@@ -242,9 +242,12 @@ std::string SystemConf::getStored(const std::string &name)
 	if (mSystemConfFile.empty())
 		return Settings::getInstance()->getString(mapSettingsName(name));
 
-	auto it = confMap.find(name);
-	if (it != confMap.cend())
-		return it->second;
+	{
+		std::shared_lock<std::shared_mutex> lock(mLock);
+		auto it = confMap.find(name);
+		if (it != confMap.cend())
+			return it->second;
+	}
 
 	auto dit = defaults.find(name);
 	if (dit != defaults.cend())
@@ -278,6 +281,7 @@ bool SystemConf::set(const std::string &name, const std::string &value)
 	if (mSystemConfFile.empty())
 		return Settings::getInstance()->setString(mapSettingsName(name), value == "auto" ? "" : value);
 
+	std::unique_lock<std::shared_mutex> lock(mLock);
 	if (confMap.count(name) == 0 || confMap[name] != value)
 	{
 		confMap[name] = value;

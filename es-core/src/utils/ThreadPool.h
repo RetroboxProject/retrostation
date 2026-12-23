@@ -50,10 +50,11 @@ namespace Utils
 		void stop();
 
 		bool isRunning() { return mRunning; }
+		bool isIdle() const { return mNumWork.load() == 0; } // nothing left to do
 
 	private:
-		bool mRunning;
-		bool mWaiting;
+		std::atomic<bool> mRunning;
+		std::atomic<bool> mWaiting;
 
 		struct WorkEntry
 		{

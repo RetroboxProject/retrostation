@@ -865,12 +865,6 @@ void ThemeData::loadFile(const std::string& system, const std::map<std::string, 
 			}
 		}
 	}
-
-	if (system != "splash" && system != "imageviewer" && system != "default")
-	{
-		mMenuTheme = nullptr;
-		mDefaultTheme = this;
-	}
 }
 
 const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
