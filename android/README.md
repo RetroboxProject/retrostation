@@ -29,8 +29,8 @@ folder of the ROMs and the data folder (music, themes, wallpapers and what Home 
 on Linux). Both folders are opened by their path from C++, which on Android 11+ needs "all files access": the
 permission for one folder that the picker of the system gives is only for `content://` addresses.
 
-The settings live in `/sdcard/Android/data/org.retrobox.retrostation/files`, or in `/sdcard/RetroStation` when the
-first versions left them there (see `Storage.kt`).
+The settings live in `/sdcard/Android/data/org.retrobox.retrostation/files`, or in `/sdcard/retrostation` when the
+first versions left them there (as `RetroStation`: see `Storage.kt`).
 
 ## Native build
 
