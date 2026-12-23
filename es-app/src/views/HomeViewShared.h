@@ -9,6 +9,7 @@
 #include "components/OptionListComponent.h"
 #include "components/SwitchComponent.h"
 #include "views/ViewController.h"
+#include "Library.h"
 #include "views/MainTabs.h"
 #include "views/SystemView.h"
 #include "views/GalleryView.h"

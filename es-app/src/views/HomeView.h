@@ -137,10 +137,9 @@ private:
 	void openShortcutPicker(GuiSettings* parent = nullptr);
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
-	void openGameInfo(FileData* game);
 	void openFreeCellMenu();
 	void applyTitle();
-	FileData* lastPlayedGame() const;
+	static FileData* lastPlayedGame();
 	void stepDirection(int dx, int dy);
 	int tileAtCell(int col, int row) const;
 	bool freeCellAt(int x, int y);
@@ -209,7 +208,7 @@ private:
 	FileData* gameOfTile(int index) const;
 	static std::vector<Art> artworkOf(FileData* game);
 	static std::string tileArtwork(const HomeLayout::Tile& tile, FileData* game, bool app, bool& custom);
-	void launchGame(FileData* game);
+	static void openTile(Window* window, const HomeLayout::Tile& tile);
 	static FileData* findGame(const std::string& system, const std::string& path);
 
 	// drawing

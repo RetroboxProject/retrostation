@@ -6,6 +6,7 @@
 #include "views/MainTabs.h"
 #include "UiMetrics.h"
 #include "views/ViewController.h"
+#include "Library.h"
 #include "FileData.h"
 #include "InputConfig.h"
 #include "LocaleES.h"
@@ -336,7 +337,7 @@ void StatsView::rebuild()
 	}
 
 	if (games.empty())
-		addText(ViewController::libraryDeferred() ? _("Loading...") : _("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.025f, ALIGN_CENTER, soft);
+		addText(Library::pending() ? _("Loading...") : _("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.025f, ALIGN_CENTER, soft);
 
 	mScrolling = false;
 	mTarget = std::min(mTarget, std::max(0.0f, mContentH - mAreaH));

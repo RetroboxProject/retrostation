@@ -62,18 +62,7 @@ public:
 	void restartLibrary();
 	void goToStartLibrary(bool forceImmediate);
 
-	// Without systems (no usable es_systems.cfg, no games found) there is no library to show. The
-	// rest of the main screen works; the library, when it is asked for, says why it is not there.
-	static void setLibraryError(const std::string& message);
-	static bool libraryUnavailable();
-
-	// Android: the games are not read at the start but behind Home (see LibraryLoader), once the media scanner of Android has
-	// finished with the card. Until then the library is as if it was empty; asking for it, or for one of its games, reads them at
-	// once, and what was asked for goes on after it.
-	enum class AfterLoad { OpenLibrary, Launch, Nothing };
-	static void setLibraryDeferred(bool deferred);
-	static bool libraryDeferred();
-	static bool libraryReadable();
+	// The games were read behind Home (see Library)
 	void libraryLoaded();
 	// The theme is what the menus take their look from (the default theme is the one of the first system that was loaded): without
 	// systems there is none, and the menus come out without letters and squeezed. This loads the theme of the set by itself.
@@ -81,9 +70,6 @@ public:
 	// The music of the theme: of the system that the library is at, or of the one above while the library has not been opened.
 	// It goes on if it is the one that plays, unless it has to begin again.
 	static void playMusic(bool restart = false);
-	// false (and a notification says why) if it cannot be done now; true if it was started
-	static bool loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system = "", const std::string& file = "");
-
 	// The main screen is made of tabs (Home, Library, Game). The library is what the rest of the
 	// navigation above works on: any of those calls brings it back to the front.
 	// The main screen is made of Home, the library (systems and game lists) and, with a game open,
@@ -132,7 +118,6 @@ public:
 	void renderStatusBar(const Transform4x4f& trans, bool force = false);
 
 	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)
-	void finishDeferredLoad(AfterLoad then, const std::string& system, const std::string& file);
 	void ReloadAndGoToStart();
 
 	void onFileChanged(FileData* file, FileChangeType change);

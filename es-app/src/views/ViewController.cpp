@@ -1,4 +1,4 @@
-#include "LibraryLoader.h"
+#include "Library.h"
 #include "RomsFolder.h"
 #include "views/ViewController.h"
 #include "Sound.h"
@@ -145,39 +145,6 @@ ViewController::~ViewController()
 	sInstance = nullptr;
 }
 
-static std::string sLibraryError;
-
-void ViewController::setLibraryError(const std::string& message)
-{
-	sLibraryError = message;
-}
-
-static std::string getLibraryErrorMessage()
-{
-	if (!sLibraryError.empty())
-		return sLibraryError;
-
-	return "WE CAN'T FIND ANY SYSTEMS!\nCHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, "
-		"AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION.";
-}
-
-static bool sLibraryDeferred = false;
-
-void ViewController::setLibraryDeferred(bool deferred)
-{
-	sLibraryDeferred = deferred;
-}
-
-bool ViewController::libraryDeferred()
-{
-	return sLibraryDeferred;
-}
-
-bool ViewController::libraryUnavailable()
-{
-	return sLibraryDeferred || SystemData::getFirstVisibleSystem() == nullptr;
-}
-
 static std::shared_ptr<ThemeData> sMenuTheme; // (see loadMenuTheme)
 
 void ViewController::loadMenuTheme()
@@ -247,91 +214,17 @@ void ViewController::playMusic(bool restart)
 		AudioManager::getInstance()->playRandomMusic(!restart);
 }
 
-bool ViewController::libraryReadable()
-{
-#ifdef __ANDROID__
-	// the card is not ready until Android has finished with it: what is read before would be a part of the games
-	const std::string roms = RomsFolder::current();
-	return roms.empty() || AndroidBridge::mediaReady(roms);
-#else
-	return true;
-#endif
-}
-
-bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system, const std::string& file)
-{
-	if (!sLibraryDeferred)
-		return true;
-
-	if (!libraryReadable())
-	{
-		window->displayNotificationMessage(_("THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"));
-		return false;
-	}
-
-	// (the lists are made again with the games: not while one runs, it would be in the way)
-	if (GameSession::isProcessSession())
-	{
-		window->displayNotificationMessage(_("WAIT FOR WHAT IS RUNNING TO END"));
-		return false;
-	}
-
-	// not from inside the touch or the button that asked: the views are made again
-	window->postToUiThread([window, then, system, file]
-	{
-		if (!sLibraryDeferred)
-			return;
-
-		sLibraryDeferred = false;
-		reloadAllGames(window, false); // (it shows the picture with the bar while it reads)
-		if (sInstance != nullptr)
-			sInstance->finishDeferredLoad(then, system, file);
-	});
-
-	return true;
-}
-
 // The games were read behind Home: the views that show them follow, and nothing else moves. The library goes to its first
 // screen when it is asked for (see makeLibrary), but what it takes to make its view is done here, not while it comes in
 void ViewController::libraryLoaded()
 {
-	sLibraryDeferred = false;
 	HomeView::invalidate(true); // (the tiles keep only the names of the files until their games are there)
 	AppsView::invalidate();
 	GalleryView::libraryChanged();
 	if (mTab == TAB_STATS)
 		mStatsView->onShow(); // (they are counted when it is shown)
-	if (!libraryUnavailable())
+	if (Library::available())
 		getSystemListView();
-}
-
-// What was asked for when the games had to be read: the library (without the move between tabs: the picture of loading was
-// in front), or the game of a tile of Home
-void ViewController::finishDeferredLoad(AfterLoad then, const std::string& system, const std::string& file)
-{
-	if (then == AfterLoad::OpenLibrary)
-	{
-		goToStartLibrary(true);
-		goToTab(TAB_LIBRARY);
-		mTabAnimating = false;
-		mFadeOpacity = 0;
-	}
-	else if (then == AfterLoad::Launch)
-	{
-		SystemData* owner = SystemData::getSystem(system);
-		if (owner == nullptr)
-			return;
-
-		for (FileData* game : owner->getRootFolder()->getFilesRecursive(GAME))
-			if (Utils::FileSystem::getFileName(game->getPath()) == file)
-			{
-				Sound::navigation(Sound::Nav::Launch);
-				launch(game);
-				return;
-			}
-
-		mWindow->displayNotificationMessage(_("THIS SHORTCUT IS NOT AVAILABLE"));
-	}
 }
 
 bool ViewController::tabsEnabled() const
@@ -413,24 +306,30 @@ void ViewController::goToTab(MainTab tab)
 	if ((!tabsEnabled() && !overTabs(tab)) || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
 
-	// (the first time the games are read now: the library comes when they are there)
-	if (tab == TAB_LIBRARY && sLibraryDeferred)
+	// (the first time the games are read now: the library comes when they are there, without the move between tabs, as the
+	// picture of loading was in front)
+	if (tab == TAB_LIBRARY && Library::pending())
 	{
-		loadDeferredLibrary(mWindow, AfterLoad::OpenLibrary);
+		Library::whenReady(mWindow, []
+		{
+			get()->goToStartLibrary(true);
+			get()->goToTab(TAB_LIBRARY);
+			get()->finishTabTransition();
+		});
 		return;
 	}
 
-	if (tab == TAB_LIBRARY && libraryUnavailable())
+	if (tab == TAB_LIBRARY && !Library::available())
 	{
 		// Stay where we are: the message is the answer to having asked for the library
 		if (RomsFolder::available())
 		{
 			// without Retrobox the way out is to say where the ROMs are
 			Window* window = mWindow;
-			mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("ROMS FOLDER"), [window] { RomsFolder::choose(window); }, _("OK"), nullptr));
+			mWindow->pushGui(new GuiMsgBox(mWindow, Library::problem(), _("ROMS FOLDER"), [window] { RomsFolder::choose(window); }, _("OK"), nullptr));
 		}
 		else
-			mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("OK"), nullptr));
+			mWindow->pushGui(new GuiMsgBox(mWindow, Library::problem(), _("OK"), nullptr));
 
 		// (a game that is over would ask for the library again every frame)
 		if (mTab == TAB_GAME)
@@ -658,7 +557,7 @@ void ViewController::goToStart(bool forceImmediate)
 	bool home = first && startsInHome();
 	first = false;
 
-	if (libraryUnavailable())
+	if (!Library::available())
 	{
 		// Nothing to put in the library: the start is Home, and the library explains itself when asked for
 		if (tabsEnabled())
@@ -670,7 +569,7 @@ void ViewController::goToStart(bool forceImmediate)
 		else
 		{
 			// Without sections the library is the only screen: there is nothing else to start on
-			mWindow->pushGui(new GuiMsgBox(mWindow, getLibraryErrorMessage(), _("QUIT"), [] { Utils::Platform::quitES(); }));
+			mWindow->pushGui(new GuiMsgBox(mWindow, Library::problem(), _("QUIT"), [] { Utils::Platform::quitES(); }));
 		}
 		return;
 	}
@@ -715,7 +614,7 @@ void ViewController::restartLibrary()
 // While the library has never been in front there is no view of it: its first screen is made in its place, without moving there
 void ViewController::makeLibrary()
 {
-	if (mState.viewing != NOTHING || libraryUnavailable())
+	if (mState.viewing != NOTHING || !Library::available())
 		return;
 
 	const MainTab from = mTab;
@@ -2252,7 +2151,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	ThemeData::setDefaultTheme(nullptr);
 	if (SystemData::sSystemVector.empty())
 	{
-		LibraryLoader::cancel(mWindow); // (the systems it has read are drawn as it was before)
+		Library::cancel(mWindow); // (the systems it has read are drawn as it was before)
 		loadMenuTheme(); // (no systems to take it from)
 		playMusic();
 	}
@@ -2502,7 +2401,7 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
-	LibraryLoader::cancel(window);
+	Library::cancel(window);
 
 	if (!deleteCurrentGui)
 	{
@@ -2528,16 +2427,11 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 
 	ViewController::init(window);
 
-	// Games that are not read yet are not read again: what changed is there when they are (see LibraryLoader). An update of the
+	// Games that are not read yet are not read again: what changed is there when they are (see Library). An update of the
 	// lists does read them
-	if (!sLibraryDeferred || doCallExternalTriggers || updateGameLists)
-	{
-		CollectionSystemManager::init(window);
-		SystemData::loadConfig(window);
-		sLibraryDeferred = false;
-	}
-	setLibraryError(""); // (what was wrong before may be fixed now: the library says it again if it is not)
-	
+	if (!Library::pending() || doCallExternalTriggers || updateGameLists)
+		Library::read(window);
+
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	
 	ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time
 

@@ -17,7 +17,7 @@
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
-#include "views/ViewController.h"
+#include "Library.h"
 
 #include <pugixml.hpp>
 
@@ -299,7 +299,7 @@ namespace
 	// game is looked for again.
 	void addPlayTime(const Session& session, long seconds, time_t start, time_t end)
 	{
-		if (ViewController::libraryDeferred())
+		if (Library::pending())
 		{
 			sToAdd.push_back({ session, seconds, start, end });
 			return;
@@ -602,7 +602,7 @@ namespace AndroidEmulators
 
 	void update()
 	{
-		if (!sToAdd.empty() && !ViewController::libraryDeferred())
+		if (!sToAdd.empty() && !Library::pending())
 		{
 			for (const Played& played : sToAdd)
 				addPlayTime(played.session, played.seconds, played.start, played.end);

@@ -27,6 +27,7 @@
 #include "views/MainTabs.h"
 #include "UiMetrics.h"
 #include "views/ViewController.h"
+#include "Library.h"
 
 #include <algorithm>
 #include <cmath>
@@ -371,7 +372,7 @@ void AppsView::fillItems()
 		if ((mSections[mSection].category == Category::All || mSections[mSection].category == item.category) && matchesSearch(item))
 			mItems.push_back(&item);
 
-	mEmpty->setText(!mSearch.empty() ? _("NO APPS FOUND") : ViewController::libraryDeferred() ? _("Loading...") : _("NO APPS"));
+	mEmpty->setText(!mSearch.empty() ? _("NO APPS FOUND") : Library::pending() ? _("Loading...") : _("NO APPS"));
 }
 
 void AppsView::selectSection(int index)

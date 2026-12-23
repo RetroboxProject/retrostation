@@ -50,8 +50,6 @@ public:
 
         static void updateGameLists(Window* window, bool confirm = true);
 
-        // Whether there are games to work with; when there are none (yet), it says so
-        static bool gamesReady(Window* window);
         static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
 
 private:

@@ -15,7 +15,7 @@
 class SystemData;
 
 // Reads the systems of es_systems.cfg with their games. SystemData::loadConfig waits for it with the picture of loading in
-// front; LibraryLoader lets it work behind Home. SystemData does not change until the systems are taken, on the UI thread.
+// front; Library lets it work behind Home. SystemData does not change until the systems are taken, on the UI thread.
 class SystemLoader
 {
 public:

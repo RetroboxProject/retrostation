@@ -425,7 +425,7 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 }
 
 // The game played last (not an app): the one the continue tile goes on with
-FileData* HomeView::lastPlayedGame() const
+FileData* HomeView::lastPlayedGame()
 {
 	if (sIndex != nullptr && sIndex->lastKnown)
 		return sIndex->last;
@@ -599,7 +599,7 @@ void HomeView::relayoutTiles(bool reuse)
 		case HomeLayout::Kind::Continue:
 		{
 			view.game = lastPlayedGame();
-			view.name = view.game != nullptr ? view.game->getName() : ViewController::libraryDeferred() ? _("Loading...") : _("NOTHING PLAYED YET");
+			view.name = view.game != nullptr ? view.game->getName() : Library::pending() ? _("Loading...") : _("NOTHING PLAYED YET");
 
 			if (view.game == nullptr)
 				idleTile();
@@ -1028,15 +1028,22 @@ void HomeView::move(int dx, int dy)
 // ---------------------------------------------------------------------------------------------
 // actions
 
-void HomeView::launchGame(FileData* game)
+// What the press on the tile of a game does: nothing of this view is used, as the games may have been read for it, which makes
+// the views again
+void HomeView::openTile(Window* window, const HomeLayout::Tile& tile)
 {
-	if (game != nullptr)
+	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() :
+		findGame(tile.system, pathOfFile(tile.system, Utils::FileSystem::getFileName(tile.path)));
+
+	if (game == nullptr)
+		window->displayNotificationMessage(tile.kind == HomeLayout::Kind::Continue ? _("NOTHING PLAYED YET") : _("THIS SHORTCUT IS NOT AVAILABLE"));
+	else if (Settings::getInstance()->getBool("GameInfoOnPress") && !AppsView::isApp(game))
+		ViewController::get()->showGameInfo(game);
+	else
 	{
 		Sound::navigation(Sound::Nav::Launch);
 		ViewController::get()->launch(game);
 	}
-	else
-		mWindow->displayNotificationMessage(_("THIS SHORTCUT IS NOT AVAILABLE"));
 }
 
 void HomeView::activate(int index)
@@ -1053,20 +1060,13 @@ void HomeView::activate(int index)
 
 	if (mTiles[index].kind == HomeLayout::Kind::Shortcut || mTiles[index].kind == HomeLayout::Kind::Continue)
 	{
-		// the games are not read yet (Android): this is what reads them, and then the game of the shortcut is started
-		if (ViewController::libraryDeferred())
-		{
-			const bool shortcut = mTiles[index].kind == HomeLayout::Kind::Shortcut;
-			ViewController::loadDeferredLibrary(mWindow, shortcut ? ViewController::AfterLoad::Launch : ViewController::AfterLoad::Nothing,
-				mTiles[index].system, Utils::FileSystem::getFileName(mTiles[index].path));
-			return;
-		}
-
-		FileData* game = mTileViews[index].game;
-		if (game != nullptr && !AppsView::isApp(game) && Settings::getInstance()->getBool("GameInfoOnPress"))
-			openGameInfo(game);
+		// (what is there already, as the apps of Android, does not wait for the games)
+		Window* window = mWindow;
+		const HomeLayout::Tile tile = mTiles[index];
+		if (mTileViews[index].game != nullptr)
+			openTile(window, tile);
 		else
-			launchGame(game);
+			Library::whenReady(window, [window, tile] { openTile(window, tile); });
 	}
 	else if (mTiles[index].kind == HomeLayout::Kind::AndroidWidget)
 	{
@@ -1082,12 +1082,6 @@ void HomeView::activate(int index)
 		else
 			ViewController::get()->goToTab(TAB_GAME);
 	}
-}
-
-// What a game is: its info, with a button to play it
-void HomeView::openGameInfo(FileData* game)
-{
-	ViewController::get()->showGameInfo(game);
 }
 
 // The tiles changed (not saved yet): the cells, the views and the scroll follow

@@ -26,6 +26,7 @@
 #include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "CollectionSystemManager.h"
+#include "Library.h"
 #include "EmulationStation.h"
 #include "Scripting.h"
 #include "SystemData.h"
@@ -654,7 +655,7 @@ void GuiMenu::openGamesMaintenance()
 
 	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing medias."), nullptr, [this]
 	{
-		if (!gamesReady(mWindow))
+		if (!Library::ready(mWindow))
 			return;
 
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
@@ -673,7 +674,7 @@ void GuiMenu::openGamesMaintenance()
 
 	s->addWithDescription(_("RESET GAMELISTS USAGE DATA"), _("Reset values of GameTime, PlayCount and LastPlayed metadata."), nullptr, [this]
 		{
-			if (!gamesReady(mWindow))
+			if (!Library::ready(mWindow))
 				return;
 
 			mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
@@ -701,7 +702,7 @@ void GuiMenu::openGamesMaintenance()
 
 	s->addEntry(_("REDETECT ALL GAMES' LANG/REGION"), false, [this]
 	{
-		if (!gamesReady(mWindow))
+		if (!Library::ready(mWindow))
 			return;
 
 		Window* window = mWindow;
@@ -720,7 +721,7 @@ void GuiMenu::openGamesMaintenance()
 		}));
 	});
 
-	s->addEntry(_("FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"), false, [this] { if (gamesReady(mWindow)) ThreadedHasher::start(mWindow, ThreadedHasher::HASH_ALL, true); });
+	s->addEntry(_("FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"), false, [this] { if (Library::ready(mWindow)) ThreadedHasher::start(mWindow, ThreadedHasher::HASH_ALL, true); });
 
 	mWindow->pushGui(s);
 }
@@ -749,7 +750,7 @@ void GuiMenu::openGamesSettings()
 	{
 		s->addEntry(_("RETROACHIEVEMENTS").c_str(), true, [this]
 		{
-			if (!checkNetwork())
+			if (!Library::ready(mWindow) || !checkNetwork())
 				return;
 
 			GuiRetroAchievements::show(mWindow);
@@ -1059,6 +1060,9 @@ void GuiMenu::openGamesSettings()
 	// Custom config for systems
 	s->addEntry(_("PER SYSTEM ADVANCED CONFIGURATION"), true, [this, s, window]
 		{
+			if (!Library::ready(window))
+				return;
+
 			s->save();
 			GuiSettings* configuration = new GuiSettings(window, _("PER SYSTEM ADVANCED CONFIGURATION").c_str());
 

@@ -66,7 +66,7 @@
 #include "ZaparooSupport.h"
 #include "utils/ThreadPool.h"
 #include "resources/ResourceManager.h"
-#include "LibraryLoader.h"
+#include "Library.h"
 #include "RomsFolder.h"
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
@@ -387,33 +387,6 @@ bool verifyHomeFolderExists()
 }
 
 // Returns true if everything is OK,
-bool loadSystemConfigFile(Window* window, const char** errorString)
-{
-	*errorString = NULL;
-
-	StopWatch stopWatch("loadSystemConfigFile :", LogDebug);
-
-	if(!SystemData::loadConfig(window))
-	{
-		LOG(LogError) << "Error while parsing systems configuration file!";
-		*errorString = "IT LOOKS LIKE YOUR SYSTEMS CONFIGURATION FILE HAS NOT BEEN SET UP OR IS INVALID. YOU'LL NEED TO DO THIS BY HAND, UNFORTUNATELY.\n\n"
-			"VISIT EMULATIONSTATION.ORG FOR MORE INFORMATION.";
-		return false;
-	}
-
-	if(SystemData::sSystemVector.size() == 0)
-	{
-		LOG(LogError) << "No systems found! Does at least one system have a game present? (check that extensions match!)\n(Also, make sure you've updated your es_systems.cfg for XML!)";
-		*errorString = "WE CAN'T FIND ANY SYSTEMS!\n"
-			"CHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, "
-			"AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION.\n\n"
-			"VISIT EMULATIONSTATION.ORG FOR MORE INFORMATION.";
-		return false;
-	}
-
-	return true;
-}
-
 //called on exit, assuming we get far enough to have the log initialized
 void onExit()
 {
@@ -865,7 +838,7 @@ int main(int argc, char* argv[])
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::PDFEXTRACTION))
 		TextureData::PdfHandler = ApiSystem::getInstance();
 	
-	threadPool->waitAllExcept(vlcInit); // Wait for what's necessary for loadSystemConfigFile
+	threadPool->waitAllExcept(vlcInit); // Wait for what is necessary to read the systems
 
 	// Initialize input
 	InputManager::getInstance()->init();
@@ -896,41 +869,28 @@ int main(int argc, char* argv[])
 
 	// What is left of the start: the systems, the first section, the music. False when there is no way to go on
 	std::unique_ptr<HttpServerThread> httpServer;
-	auto load = [&]() -> bool
+	auto load = [&]
 	{
-		const char* errorMsg = NULL;
 		// without Retrobox the list of systems is made from the folder of the ROMs
 		RomsFolder::ensureGenerated();
 
-		// The games are looked for behind Home (see LibraryLoader). Not when the frontend starts in the library, or has no sections:
+		// The games are looked for behind Home (see Library). Not when the frontend starts in the library, or has no sections:
 		// there it is the first thing that is asked for.
 		bool deferLibrary = ViewController::startsInHome();
 #ifndef __ANDROID__
 		// (on Android always: the media scanner has to finish with the card first)
-		deferLibrary = deferLibrary && LibraryLoader::available();
+		deferLibrary = deferLibrary && Library::canDefer();
 #endif
 
 		if (deferLibrary)
-		{
-			ViewController::setLibraryDeferred(true);
-			ViewController::loadMenuTheme(); // (the menus take their look from the theme of the first system: there is none yet)
-		}
-		else if (!loadSystemConfigFile(splashScreen && splashScreenProgress ? &window : nullptr, &errorMsg))
-		{
-			// something went terribly wrong
-			if (errorMsg == NULL)
-			{
-				LOG(LogError) << "Unknown error occured while parsing system config file.";
-				Renderer::deinit();
-				return false;
-			}
+			Library::defer();
+		else
+			Library::read(&window, splashScreen && splashScreenProgress);
 
-			// The rest of the frontend does not depend on the games: it starts without a library, and the library
-			// tells what is wrong when it is asked for (see ViewController::goToTab and goToStart)
-			ViewController::setLibraryError(errorMsg);
-			ViewController::loadMenuTheme(); // (there is no system for the menus to take their look from)
-			errorMsg = NULL;
-		}
+		// (without systems, or without them yet, there is none for the menus to take their look from. The rest of the frontend does
+		// not depend on the games: the library tells what is wrong when it is asked for)
+		if (!Library::available())
+			ViewController::loadMenuTheme();
 
 #ifdef __ANDROID__
 		AndroidEmulators::restore(); // (a game that was open before this start: what was played waits for the library if it is deferred)
@@ -945,13 +905,10 @@ int main(int argc, char* argv[])
 		// tts
 		TextToSpeech::getInstance()->enable(Settings::getInstance()->getBool("TTS"), false);
 	
-		if (errorMsg == NULL)
-		{
-			if (splashScreen)
-				window.renderSplashScreen(_("Loading theme"));
+		if (splashScreen)
+			window.renderSplashScreen(_("Loading theme"));
 
-			ViewController::get()->goToStart(true);
-		}
+		ViewController::get()->goToStart(true);
 
 
 		threadPool->wait();
@@ -963,30 +920,27 @@ int main(int argc, char* argv[])
 		// retrobox: the session has just started on a new main screen or video mode (console mode's
 		// VIDEO OUTPUT and VIDEO MODE): it is kept only if it is confirmed here, as batocera asks.
 		// Without an answer (a screen that shows nothing) the previous one comes back by itself
-		if (errorMsg == NULL)
+		std::string pendingDisplay = ApiSystem::getInstance()->getPendingSystemDisplay();
+		if (!pendingDisplay.empty())
 		{
-			std::string pendingDisplay = ApiSystem::getInstance()->getPendingSystemDisplay();
-			if (!pendingDisplay.empty())
-			{
-				Window* pWindow = &window;
-				auto msgBox = new GuiMsgBox(pWindow,
-					_("KEEP THIS VIDEO OUTPUT AND MODE?") + "\n" + pendingDisplay + "\n\n" +
-					_("WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."),
-					_("KEEP"), [pWindow]
-					{
-						auto result = ApiSystem::getInstance()->confirmSystemDisplay();
-						if (result.second != 0)
-							pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
-					},
-					_("REVERT"), [pWindow]
-					{
-						auto result = ApiSystem::getInstance()->revertSystemDisplay();
-						if (result.second != 0)
-							pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
-					}, ICON_QUESTION);
-				msgBox->setDefaultButton(1); // a stray press of the accept button must not keep a mode nobody saw
-				window.pushGui(msgBox);
-			}
+			Window* pWindow = &window;
+			auto msgBox = new GuiMsgBox(pWindow,
+				_("KEEP THIS VIDEO OUTPUT AND MODE?") + "\n" + pendingDisplay + "\n\n" +
+				_("WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."),
+				_("KEEP"), [pWindow]
+				{
+					auto result = ApiSystem::getInstance()->confirmSystemDisplay();
+					if (result.second != 0)
+						pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
+				},
+				_("REVERT"), [pWindow]
+				{
+					auto result = ApiSystem::getInstance()->revertSystemDisplay();
+					if (result.second != 0)
+						pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
+				}, ICON_QUESTION);
+			msgBox->setDefaultButton(1); // a stray press of the accept button must not keep a mode nobody saw
+			window.pushGui(msgBox);
 		}
 #endif
 
@@ -998,15 +952,14 @@ int main(int argc, char* argv[])
 		SDL_FlushEvents(SDL_JOYAXISMOTION, SDL_JOYBUTTONUP);
 		Renderer::setWindowResizable(true);
 		lastTime = ps_time = SDL_GetTicks();
-		return true;
 	};
 
 	// The start, step by step: what a step leaves on the screen has to be gone before the next one
-	const std::vector<std::function<bool()>> steps =
+	const std::vector<std::function<void()>> steps =
 	{
-		[&] { GuiControllerWait::openIfNeeded(&window); return true; },
+		[&] { GuiControllerWait::openIfNeeded(&window); },
 #ifdef __ANDROID__
-		[&] { GuiAndroidSetup::openIfNeeded(&window); return true; },
+		[&] { GuiAndroidSetup::openIfNeeded(&window); },
 #endif
 		load
 	};
@@ -1014,13 +967,9 @@ int main(int argc, char* argv[])
 	auto goOnStarting = [&]
 	{
 		while (step < steps.size() && window.peekGui() == ViewController::get())
-			if (!steps[step++]())
-				return false;
-		return true;
+			steps[step++]();
 	};
-
-	if (!goOnStarting())
-		return 1;
+	goOnStarting();
 
 	// Create a flag in  temporary directory to signal READY state
 	ApiSystem::getInstance()->setReadyFlag();
@@ -1031,8 +980,7 @@ int main(int argc, char* argv[])
 
 	while(running)
 	{
-		if (!goOnStarting())
-			return 1;
+		goOnStarting();
 
 		SDL_Event event;
 
@@ -1284,9 +1232,11 @@ int main(int argc, char* argv[])
 
 		GameSession::pollLauncher();
 		RomsFolder::update(); // (the answer of the picker of folders of Android)
-		LibraryLoader::update(&window);
 		if (step == steps.size())
+		{
+			Library::update(&window);
 			GuiControllerWait::openIfLost(&window);
+		}
 #ifdef __ANDROID__
 		AndroidEmulators::update(); // (the emulator of the open game may have closed)
 #endif
@@ -1343,7 +1293,7 @@ int main(int argc, char* argv[])
 	if (Utils::Platform::isFastShutdown())
 		Settings::getInstance()->setBool("IgnoreGamelist", true);
 
-	LibraryLoader::cancel(&window);
+	Library::cancel(&window);
 	WatchersManager::stop();
 	Romm::RommSync::stop();
 	Romm::RommPlaySessions::stop();

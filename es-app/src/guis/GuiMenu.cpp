@@ -27,6 +27,7 @@
 #include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "CollectionSystemManager.h"
+#include "Library.h"
 #include "EmulationStation.h"
 #include "Scripting.h"
 #include "SystemData.h"
@@ -257,7 +258,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 }
 void GuiMenu::openScraperSettings()
 {
-	if (!gamesReady(mWindow))
+	if (!Library::ready(mWindow))
 		return;
 
 	mWindow->pushGui(new GuiScraperStart(mWindow));
@@ -304,7 +305,7 @@ void GuiMenu::openScreensaverOptions()
 
 void GuiMenu::openCollectionSystemSettings()
 {
-	if (!gamesReady(mWindow))
+	if (!Library::ready(mWindow))
 		return;
 
 	if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning())
@@ -440,16 +441,8 @@ void GuiMenu::openAccountsSettings(Window* window, bool onRomm)
 
 void GuiMenu::openMissingBiosSettings()
 {
-	GuiBios::show(mWindow);
-}
-
-bool GuiMenu::gamesReady(Window* window)
-{
-	if (!ViewController::libraryUnavailable())
-		return true;
-
-	window->displayNotificationMessage(ViewController::libraryDeferred() ? _("THE GAMES ARE STILL BEING LOADED") : _("THERE ARE NO GAMES"));
-	return false;
+	if (Library::ready(mWindow)) // (it is about the systems that have games)
+		GuiBios::show(mWindow);
 }
 
 void GuiMenu::updateGameLists(Window* window, bool confirm)
