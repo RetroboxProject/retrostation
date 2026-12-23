@@ -599,7 +599,7 @@ void MenuComponent::onSizeChanged()
 	mGrid.setRowHeight(3, getButtonGridHeight(), false);
 
 	if (mTabs == nullptr || mTabs->size() == 0)
-		mGrid.setRowHeight(1, mPageStyle ? pageGap() : 0.00001f);
+		mGrid.setRowHeight(1, 0.00001f);
 	else
 	{
 		const float titleHeight = mTitle->getFont()->getLetterHeight();
