@@ -61,6 +61,7 @@ public:
 	bool goToGameList(const std::string& systemName, bool forceImmediate = false);
 	void goToSystemView(SystemData* system, bool forceImmediate = false);
 	void goToSystemView(std::string& systemName, bool forceImmediate = false, ViewMode mode = SYSTEM_SELECT);
+	static bool startsInHome();
 	void goToStart(bool forceImmediate = false);
 	void goToStartLibrary(bool forceImmediate);
 

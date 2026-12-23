@@ -628,11 +628,23 @@ void ViewController::closeGameInfo()
 	goToTab(back);
 }
 
-// The first time, ES starts in Home (StartupSection "library" starts where the library is)
+// StartupSection "library" starts where the library is, but not on Android: the home app starts in Home
+bool ViewController::startsInHome()
+{
+	if (!Settings::getInstance()->getBool("MainTabs"))
+		return false;
+
+#ifdef __ANDROID__
+	return true;
+#else
+	return Settings::getInstance()->getString("StartupSection") != "library";
+#endif
+}
+
 void ViewController::goToStart(bool forceImmediate)
 {
 	static bool first = true;
-	bool home = first && tabsEnabled() && Settings::getInstance()->getString("StartupSection") != "library";
+	bool home = first && startsInHome();
 	first = false;
 
 	if (libraryUnavailable())

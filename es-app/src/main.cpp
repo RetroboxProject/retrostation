@@ -873,7 +873,7 @@ int main(int argc, char* argv[])
 
 	// The games are looked for behind Home (see LibraryLoader). Not when the frontend starts in the library, or has no sections:
 	// there it is the first thing that is asked for.
-	bool deferLibrary = Settings::getInstance()->getBool("MainTabs") && Settings::getInstance()->getString("StartupSection") != "library";
+	bool deferLibrary = ViewController::startsInHome();
 #ifndef __ANDROID__
 	// (on Android always: the media scanner has to finish with the card first)
 	deferLibrary = deferLibrary && LibraryLoader::available() && !Settings::getInstance()->getBool("PreloadUI");
