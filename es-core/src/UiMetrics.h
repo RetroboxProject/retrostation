@@ -52,6 +52,10 @@ namespace UiMetrics
 		return inPixels(font->getPath(), std::floor(pixels));
 	}
 
+	// How much larger the windows of the menus are (the menu of Select, the lists of options, the questions) when the menus
+	// take the whole screen: that is the interface for touch screens
+	inline float windowScale() { return Renderer::ScreenSettings::fullScreenMenusOption() ? 1.1f : 1.0f; }
+
 	// The layout of whatever takes the whole screen (the sections, the pages of the menus, the task screen), which is the one of
 	// Home: a row under the indicators for the title, what the screen has below it, and the help at the bottom
 	inline float titleTop() { return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f; }

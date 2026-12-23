@@ -469,7 +469,7 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 	Renderer::popClipRect();
 
-	if (mScrollbar.isEnabled() && mEntries.size() > 0)
+	if (mEntries.size() > 0)
 	{
 		mScrollbar.setContainerBounds(getPosition(), getSize());
 		mScrollbar.setRange(0, getTotalRowHeight(), mSize.y());

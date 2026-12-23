@@ -93,6 +93,7 @@ public:
 
 	// The room at each side of a row and the least that a row is tall
 	void setRowMetrics(float padding, float minHeight);
+	void followTheme() { mScrollbar.loadFromMenuTheme(); }
 
 	bool moveCursor(int amt);
 	inline int getCursorId() const { return mCursor; }
@@ -113,7 +114,6 @@ public:
 	virtual bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 
 	inline void setReadOnly(bool value) { mReadOnly = value; }
-	void ensureScrollbar(unsigned int color) { mScrollbar.enableWithColor(color); }
 
 protected:
 	void onCursorChanged(const CursorState& state) override;

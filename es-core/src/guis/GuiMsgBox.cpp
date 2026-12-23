@@ -26,6 +26,7 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 	mBackground(window, ":/frame.png"), mGrid(window, Vector2i(2, 2))
 	
 {
+	ThemeData::PopupScope popup;
 	auto theme = ThemeData::getMenuTheme();
 
 	TextToSpeech::getInstance()->say(text);
@@ -83,7 +84,7 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 		  mGrid.setEntry(mImage, Vector2i(0, 0), false, false);
 	}
 
-	mMsg = std::make_shared<TextComponent>(mWindow, text, ThemeData::getMenuTheme()->Text.font, ThemeData::getMenuTheme()->Text.color, mImage == nullptr || Renderer::isSmallScreen() ? ALIGN_CENTER : (EsLocale::isRTL() ? ALIGN_RIGHT : ALIGN_LEFT)); // CENTER
+	mMsg = std::make_shared<TextComponent>(mWindow, text, theme->Text.font, theme->Text.color, mImage == nullptr || Renderer::isSmallScreen() ? ALIGN_CENTER : (EsLocale::isRTL() ? ALIGN_RIGHT : ALIGN_LEFT)); // CENTER
 	mMsg->setPadding(Vector4f(Renderer::getScreenWidth()*0.015f, 0, Renderer::getScreenWidth()*0.015f, 0));
 	if (EsLocale::isRTL())
 	  mMsg->setHorizontalAlignment(Alignment::ALIGN_RIGHT);
@@ -146,7 +147,7 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 	}
 	
 	// now that we know width, we can find height
-	mMsg->setSize(width, 0); // mMsg->getSize.y() now returns the proper length
+	mMsg->setSize(width - getImageColumnWidth(), 0); // mMsg->getSize.y() now returns the proper length
 	
 	float msgHeight = Math::max(Font::get(FONT_SIZE_LARGE)->getHeight(), mMsg->getSize().y()*1.225f);
 	
@@ -197,6 +198,12 @@ bool GuiMsgBox::input(InputConfig* config, Input input)
 	return GuiComponent::input(config, input);
 }
 
+// What the image takes from the text (nothing without one)
+float GuiMsgBox::getImageColumnWidth() const
+{
+	return mImage == nullptr ? 0.0f : mImage->getSize().x() + (Renderer::isSmallScreen() ? 5 : 2) * HORIZONTAL_PADDING_PX;
+}
+
 void GuiMsgBox::onSizeChanged()
 {
 	GuiComponent::onSizeChanged();
@@ -204,14 +211,11 @@ void GuiMsgBox::onSizeChanged()
 	mGrid.setSize(mSize);
 
 	if (mImage != nullptr)
-	{
-		auto width = mImage->getSize().x() + (Renderer::isSmallScreen() ? 5 : 2) * HORIZONTAL_PADDING_PX;
-		mGrid.setColWidthPerc(EsLocale::isRTL() ? 1 : 0, width / mSize.x(), true);
-	}
+		mGrid.setColWidthPerc(EsLocale::isRTL() ? 1 : 0, getImageColumnWidth() / mSize.x(), true);
 
 	mGrid.setRowHeightPerc(1, mButtonGrid->getSize().y() / mSize.y());
 			
-	mMsg->setSize(mSize.x() - HORIZONTAL_PADDING_PX*2, mGrid.getRowHeight(0));
+	mMsg->setSize(mSize.x() - HORIZONTAL_PADDING_PX*2 - getImageColumnWidth(), mGrid.getRowHeight(0));
 	mGrid.onSizeChanged();
 
 	mBackground.fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));

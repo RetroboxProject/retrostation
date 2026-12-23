@@ -188,10 +188,7 @@ void MenuComponent::applyPageStyle()
 	mBackground.setVisible(!mPageStyle); // (the panel of a page is flat)
 
 	if (mPageStyle)
-	{
 		mList->setRowMetrics(padding, pageRowHeight());
-		mList->ensureScrollbar((ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | 0x70);
-	}
 	else
 		mList->setRowMetrics(10.0f, 0.0f);
 }
@@ -272,8 +269,26 @@ void MenuComponent::renderPage(const Transform4x4f& trans, const Vector2f& size,
 	Renderer::drawRect(UiMetrics::pageMargin(), UiMetrics::pageBottom(), width, line, lineColor);
 }
 
+// The theme may change with the menu open (its options are in one): the list takes its colors as it draws, the rest here
+void MenuComponent::followTheme()
+{
+	const auto& theme = ThemeData::getMenuTheme();
+	if (theme == mTheme)
+		return;
+
+	mTheme = theme;
+	mTitle->setColor(theme->Title.color);
+	if (mSubtitle != nullptr)
+		mSubtitle->setColor(theme->TextSmall.color);
+	if (mBackArrow != nullptr)
+		mBackArrow->setColorShift(theme->Title.color);
+	mList->followTheme();
+}
+
 void MenuComponent::render(const Transform4x4f& parentTrans)
 {
+	followTheme();
+
 	if (mPageStyle)
 		renderPage(parentTrans * getTransform(), mSize, getTitleHeight());
 
@@ -571,8 +586,7 @@ void MenuComponent::updateSize()
 		}
 	}
 
-	float width = std::min((float)Renderer::getScreenWidth() * 0.66f,
-		(float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f)));
+	const float width = std::min(Renderer::getScreenWidth() * 0.66f, std::min((float)Renderer::getScreenHeight(), Renderer::getScreenWidth() * 0.90f) * UiMetrics::windowScale());
 	setSize(width, height);
 	
 	if (mTitleImage != nullptr && mTitle != nullptr && mTitle->isVisible())

@@ -49,6 +49,7 @@ public:
 
 private:
 	void deleteMeAndCall(const std::function<void()>& func);
+	float getImageColumnWidth() const;
 
 	NinePatchComponent mBackground;
 	ComponentGrid mGrid;	

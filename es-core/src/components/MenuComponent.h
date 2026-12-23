@@ -105,6 +105,7 @@ protected:
 private:
 	void updateGrid();
 	void applyPageStyle();
+	void followTheme();
 	float getPageTop() const;
 	float getTitleHeight() const;
 	void updateTitleRows();
@@ -128,6 +129,7 @@ private:
 
 	float mMaxHeight;
 	bool mPageStyle;
+	std::shared_ptr<ThemeData::ThemeMenu> mTheme; // the one that was drawn last
 	std::function<void()> mOnTabIndexChanged;
 };
 

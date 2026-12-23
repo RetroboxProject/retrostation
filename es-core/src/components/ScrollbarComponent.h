@@ -16,7 +16,6 @@ public:
 	ScrollbarComponent(Window* window);
 
 	bool isEnabled() { return mEnabled; }
-	void enableWithColor(unsigned int color) { mColor = color; mEnabled = true; mVisible = true; }
 
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
@@ -38,7 +37,7 @@ public:
 	void setCornerSize(float corner) { mCornerSize = corner; }
 	void setScrollSize(float size) { mScrollSize = size; }
 
-	void loadFromMenuTheme();
+	void loadFromMenuTheme(); // (always there, whatever the theme, when the list does not fit)
 	void fromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, const std::string& containerType);
 
 private:
@@ -60,6 +59,7 @@ private:
 
 	bool mVertical;
 	bool mEnabled;
+	bool mAutoHide = true;
 };
 
 #endif // ES_CORE_COMPONENTS_SCROLLBAR_COMPONENT_H

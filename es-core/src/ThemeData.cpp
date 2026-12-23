@@ -678,7 +678,8 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>> The
 };
 
 std::shared_ptr<ThemeData::ThemeMenu> ThemeData::mMenuTheme;
-std::shared_ptr<ThemeData::ThemeMenu> ThemeData::mPageTheme;
+std::shared_ptr<ThemeData::ThemeMenu> ThemeData::mMenuVariants[MENU_VARIANTS];
+int ThemeData::mPopups = 0;
 ThemeData* ThemeData::mDefaultTheme = nullptr;
 
 #define MINIMUM_THEME_FORMAT_VERSION 3
@@ -876,7 +877,8 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 {
 	if (mMenuTheme == nullptr)
 	{
-		mPageTheme = nullptr;
+		for (auto& variant : mMenuVariants)
+			variant = nullptr;
 
 		if (mDefaultTheme != nullptr)
 			mMenuTheme = std::shared_ptr<ThemeData::ThemeMenu>(new ThemeMenu(mDefaultTheme));
@@ -892,16 +894,18 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 		}
 	}
 
-	if (!Renderer::ScreenSettings::fullScreenMenus())
-		return mMenuTheme;
-
-	if (mPageTheme == nullptr)
+	const MenuVariant wanted = !Renderer::ScreenSettings::fullScreenMenus() ? WINDOW : mPopups > 0 ? WINDOW_OVER_PAGE : PAGE;
+	auto& variant = mMenuVariants[wanted];
+	if (variant == nullptr)
 	{
-		mPageTheme = std::make_shared<ThemeData::ThemeMenu>(*mMenuTheme);
-		mPageTheme->setPageFonts();
+		variant = std::make_shared<ThemeData::ThemeMenu>(*mMenuTheme);
+		if (wanted != WINDOW)
+			variant->setPageFonts();
+		if (wanted != PAGE)
+			variant->scaleFonts(UiMetrics::windowScale());
 	}
 
-	return mPageTheme;
+	return variant;
 }
 
 std::string ThemeData::resolveSystemVariable(const std::string& systemThemeFolder, const std::string& path)
@@ -2701,6 +2705,13 @@ void ThemeData::ThemeMenu::setPageFonts()
 	Text.font = UiMetrics::atLeast(Text.font, 0.039f * scale);
 	for (auto font : { &TextSmall.font, &Group.font, &Footer.font })
 		*font = UiMetrics::atLeast(*font, 0.03f * scale);
+}
+
+void ThemeData::ThemeMenu::scaleFonts(float factor)
+{
+	if (factor != 1.0f)
+		for (auto font : { &Title.font, &Text.font, &TextSmall.font, &Group.font, &Footer.font })
+			*font = UiMetrics::inPixels((*font)->getPath(), std::round((*font)->getSize() * factor));
 }
 
 void ThemeData::setDefaultTheme(ThemeData* theme) 

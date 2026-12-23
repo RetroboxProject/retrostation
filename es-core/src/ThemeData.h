@@ -207,6 +207,7 @@ public:
 
 		// The least size of the fonts in the pages of the menus, which have the room that the windows do not
 		void setPageFonts();
+		void scaleFonts(float factor);
 
 		std::string getMenuIcon(const std::string name)
 		{
@@ -401,6 +402,14 @@ public:
 	bool hasSubsets() { return mSubsets.size() > 0; }
 	static const std::shared_ptr<ThemeData::ThemeMenu>& getMenuTheme();
 
+	// While one of these exists, the menu theme is the one of a window over the pages (a list of options, a question)
+	struct PopupScope
+	{
+		PopupScope() { ++mPopups; }
+		~PopupScope() { --mPopups; }
+	};
+
+
 	std::vector<Subset>		    getSubSets() { return mSubsets; }
 	std::vector<std::string>	getSubSetNames(const std::string ofView = "");
 
@@ -582,7 +591,9 @@ private:
 	std::map<std::string, std::string> mSubsetDefault;
 
 	static std::shared_ptr<ThemeData::ThemeMenu> mMenuTheme;
-	static std::shared_ptr<ThemeData::ThemeMenu> mPageTheme; // (the same one, with the fonts of the pages)
+	enum MenuVariant { WINDOW, PAGE, WINDOW_OVER_PAGE, MENU_VARIANTS };
+	static std::shared_ptr<ThemeData::ThemeMenu> mMenuVariants[MENU_VARIANTS]; // (the same one, with the fonts of each)
+	static int mPopups;
 	static ThemeData* mDefaultTheme;	
 
 	bool mPerGameOverrideTmp;

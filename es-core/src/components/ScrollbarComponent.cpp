@@ -69,7 +69,7 @@ void ScrollbarComponent::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
-	if (!mEnabled)
+	if (!mEnabled || !mAutoHide)
 		return;
 
 	if (mFadeOutTime > 0)
@@ -186,14 +186,8 @@ void ScrollbarComponent::fromTheme(const std::shared_ptr<ThemeData>& theme, cons
 void ScrollbarComponent::loadFromMenuTheme()
 { 
 	auto theme = ThemeData::getMenuTheme();
-	if (theme == nullptr || theme->Background.scrollbarColor == 0)
-	{
-		mEnabled = false;
-		return;
-	}
-	
-	if (theme->Background.scrollbarColor == 1) // Auto
-		setColor((theme->Text.color & 0xFFFFFF00) | 0x00000050);
+	if (theme->Background.scrollbarColor <= 1) // None or auto
+		setColor((theme->Text.color & 0xFFFFFF00) | 0x70);
 	else
 		setColor(theme->Background.scrollbarColor);
 
@@ -210,6 +204,7 @@ void ScrollbarComponent::loadFromMenuTheme()
 	if (str.find("outer") != std::string::npos)
 		mAlignment = mAlignment | SB_ALIGN_OUTER;
 	
-	mEnabled = true; 
+	mEnabled = true;
 	mVisible = true;
+	mAutoHide = false;
 }
