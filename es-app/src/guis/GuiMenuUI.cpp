@@ -92,6 +92,45 @@
 #endif
 
 
+// The settings that belong to a theme, by the name they have in the file that keeps them while another theme is used
+static const std::vector<std::pair<std::string, std::string>> THEME_SETTINGS =
+{
+	{ "colorset", "ThemeColorSet" }, { "iconset", "ThemeIconSet" }, { "menu", "ThemeMenu" }, { "systemview", "ThemeSystemView" },
+	{ "gamelistview", "ThemeGamelistView" }, { "region", "ThemeRegionName" },
+	{ "GamelistViewStyle", "GamelistViewStyle" }, { "DefaultGridSize", "DefaultGridSize" }
+};
+
+// The other ones: the options of the theme (for all the systems or for one) and the view of each system
+static bool isThemeSetting(const std::string& name)
+{
+	return Utils::String::startsWith(name, "subset.") || Utils::String::endsWith(name, ".defaultView") || Utils::String::endsWith(name, ".gridSize");
+}
+
+static void clearThemeSettings()
+{
+	auto settings = Settings::getInstance();
+	for (const auto& setting : THEME_SETTINGS)
+		settings->setString(setting.second, "");
+
+	settings->clearStrings("subset.", "");
+	settings->clearStrings("", ".defaultView");
+	settings->clearStrings("", ".gridSize");
+
+	for (auto system : SystemData::sSystemVector)
+		system->setSystemViewMode("automatic", Vector2f(0, 0), false);
+}
+
+// The theme that there is to configure: the one of the system that is being viewed or, without one (the games may not be
+// loaded, or not yet), the one that the menus take their look from. Null when there is no theme.
+static std::shared_ptr<ThemeData> themeToConfigure()
+{
+	auto system = ViewController::get()->getState().getSystem();
+	if (system != nullptr && system->getTheme() != nullptr)
+		return system->getTheme();
+
+	return std::shared_ptr<ThemeData>(ThemeData::getDefaultTheme(), [](ThemeData*) { });
+}
+
 struct ThemeConfigOption
 {
 	std::string defaultSettingName;
@@ -99,12 +138,12 @@ struct ThemeConfigOption
 	std::shared_ptr<OptionListComponent<std::string>> component;
 };
 
-static std::shared_ptr<OptionListComponent<std::string>> addGamelistStyleOption(Window* mWindow, GuiSettings* themeconfig, SystemData* system, const std::shared_ptr<ThemeData>& theme, const std::string& systemTheme, bool showGridFeatures)
+static std::shared_ptr<OptionListComponent<std::string>> addGamelistStyleOption(Window* mWindow, GuiSettings* themeconfig, const std::shared_ptr<ThemeData>& theme, const std::string& systemTheme, bool showGridFeatures)
 {
 	// gamelist_style
 	std::shared_ptr<OptionListComponent<std::string>> gamelist_style = nullptr;
 
-	if (systemTheme.empty() || showGridFeatures && system != NULL && theme->hasView("grid"))
+	if (systemTheme.empty() || showGridFeatures && theme->hasView("grid"))
 		themeconfig->addGroup(_("GAMELIST STYLE"));
 
 	if (systemTheme.empty())
@@ -114,29 +153,16 @@ static std::shared_ptr<OptionListComponent<std::string>> addGamelistStyleOption(
 		std::vector<std::pair<std::string, std::string>> styles;
 		styles.push_back(std::pair<std::string, std::string>("automatic", _("automatic")));
 
-		bool showViewStyle = true;
-
-		if (system != NULL)
+		auto mViews = theme->getViewsOfTheme();
+		for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
 		{
-			auto mViews = theme->getViewsOfTheme();
-
-			showViewStyle = mViews.size() > 1;
-
-			for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
-			{
-				if (it->first == "basic" || it->first == "detailed" || it->first == "grid" || it->first == "video" || it->first == "gamecarousel")
-					styles.push_back(std::pair<std::string, std::string>(it->first, _(it->first.c_str())));
-				else
-					styles.push_back(*it);
-			}
-		}
-		else
-		{
-			styles.push_back(std::pair<std::string, std::string>("basic", _("basic")));
-			styles.push_back(std::pair<std::string, std::string>("detailed", _("detailed")));
+			if (it->first == "basic" || it->first == "detailed" || it->first == "grid" || it->first == "video" || it->first == "gamecarousel")
+				styles.push_back(std::pair<std::string, std::string>(it->first, _(it->first.c_str())));
+			else
+				styles.push_back(*it);
 		}
 
-		auto viewPreference = systemTheme.empty() ? Settings::getInstance()->getString("GamelistViewStyle") : system->getSystemViewMode();
+		auto viewPreference = Settings::getInstance()->getString("GamelistViewStyle");
 		if (!theme->hasView(viewPreference))
 			viewPreference = "automatic";
 
@@ -146,7 +172,7 @@ static std::shared_ptr<OptionListComponent<std::string>> addGamelistStyleOption(
 		if (!gamelist_style->hasSelection())
 			gamelist_style->selectFirstItem();
 
-		if (showViewStyle)
+		if (mViews.size() > 1)
 			themeconfig->addWithLabel(_("GAMELIST VIEW STYLE"), gamelist_style);
 	}
 
@@ -157,7 +183,7 @@ static std::shared_ptr<OptionListComponent<std::string>> addGridSizeOption(Windo
 {
 	// Default grid size
 	std::shared_ptr<OptionListComponent<std::string>> mGridSize = nullptr;
-	if (showGridFeatures && system != NULL && theme->hasView("grid"))
+	if (showGridFeatures && theme->hasView("grid"))
 	{
 		Vector2f gridOverride =
 			systemTheme.empty() ? Vector2f::parseString(Settings::getInstance()->getString("DefaultGridSize")) :
@@ -186,7 +212,7 @@ static std::shared_ptr<OptionListComponent<std::string>> addGridSizeOption(Windo
 	return mGridSize;
 }
 
-static void addThemeSubsets(Window* mWindow, GuiSettings* themeconfig, SystemData* system, const std::shared_ptr<ThemeData>& theme, const std::vector<Subset>& themeSubSets, const std::string& systemTheme, const std::string& viewName, std::map<std::string, ThemeConfigOption>& options)
+static void addThemeSubsets(Window* mWindow, GuiSettings* themeconfig, const std::shared_ptr<ThemeData>& theme, const std::vector<Subset>& themeSubSets, const std::string& systemTheme, const std::string& viewName, std::map<std::string, ThemeConfigOption>& options)
 {
 	auto subsetNames = theme->getSubSetNames(viewName);
 
@@ -246,7 +272,7 @@ static void addThemeSubsets(Window* mWindow, GuiSettings* themeconfig, SystemDat
 				{
 					std::string defaultValue = Settings::getInstance()->getString(settingName);
 					if (defaultValue.empty())
-						defaultValue = system->getTheme()->getDefaultSubSetValue(subset);
+						defaultValue = theme->getDefaultSubSetValue(subset);
 
 					if (it->name == defaultValue)
 					{
@@ -653,15 +679,14 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 
 	Window* window = mWindow;
 
-	auto system = ViewController::get()->getState().getSystem();
-	if (system == nullptr || system->getTheme() == nullptr)
+	// (only what is of one system, asked for from its list, needs the system)
+	auto system = systemTheme.empty() ? nullptr : ViewController::get()->getState().getSystem();
+	auto theme = themeToConfigure();
+	if (theme == nullptr || (system == nullptr && !systemTheme.empty()))
 	{
-		// Without a library on screen there is no system theme to configure
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("THERE IS NO THEME TO CONFIGURE HERE"), _("OK")));
 		return;
 	}
-
-	auto theme = system->getTheme();
 
 	auto themeconfig = new GuiSettings(mWindow, (systemTheme.empty() ? _("THEME CONFIGURATION") : _("VIEW CUSTOMIZATION")).c_str());
 
@@ -679,14 +704,14 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 	}
 
 	// gamelist_style
-	const auto gamelist_style = addGamelistStyleOption(mWindow, themeconfig, system, theme, systemTheme, showGridFeatures);
+	const auto gamelist_style = addGamelistStyleOption(mWindow, themeconfig, theme, systemTheme, showGridFeatures);
 
 	// Default grid size
 	const auto mGridSize = addGridSizeOption(mWindow, themeconfig, system, theme, systemTheme, showGridFeatures);
 
 	std::map<std::string, ThemeConfigOption> options;
 
-	addThemeSubsets(mWindow, themeconfig, system, theme, themeSubSets, systemTheme, viewName, options);
+	addThemeSubsets(mWindow, themeconfig, theme, themeSubSets, systemTheme, viewName, options);
 
 	addSystemGamelistOptions(mWindow, themeconfig, system, systemTheme);
 
@@ -703,7 +728,7 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 	}
 
 	//  theme_colorset, theme_iconset, theme_menu, theme_systemview, theme_gamelistview, theme_region,
-	themeconfig->addSaveFunc([systemTheme, system, themeconfig, options, gamelist_style, mGridSize, window]
+	themeconfig->addSaveFunc([systemTheme, system, theme, themeconfig, options, gamelist_style, mGridSize, window]
 	{
 		bool reloadAll = false;
 
@@ -721,12 +746,12 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 				{
 					std::string defaultValue = Settings::getInstance()->getString(opt.defaultSettingName);
 					if (defaultValue.empty())
-						defaultValue = system->getTheme()->getDefaultSubSetValue(opt.subset);
+						defaultValue = theme->getDefaultSubSetValue(opt.subset);
 
 					if (value == defaultValue)
 						value = "";
 				}
-				else if (systemTheme.empty() && value == system->getTheme()->getDefaultSubSetValue(opt.subset))
+				else if (systemTheme.empty() && value == theme->getDefaultSubSetValue(opt.subset))
 					value = "";
 			}
 
@@ -767,32 +792,9 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 
 		if (themeconfig->getVariable("resetTheme"))
 		{
-			Settings::getInstance()->setString("GamelistViewStyle", "");
-			Settings::getInstance()->setString("DefaultGridSize", "");
-			Settings::getInstance()->setString("ThemeRegionName", "");
-			Settings::getInstance()->setString("ThemeColorSet", "");
-			Settings::getInstance()->setString("ThemeIconSet", "");
-			Settings::getInstance()->setString("ThemeMenu", "");
-			Settings::getInstance()->setString("ThemeSystemView", "");
-			Settings::getInstance()->setString("ThemeGamelistView", "");
-			Settings::getInstance()->setString("GamelistViewStyle", "");
-			Settings::getInstance()->setString("DefaultGridSize", "");
-
-			for (auto sm : Settings::getInstance()->getStringMap())
-				if (Utils::String::startsWith(sm.first, "subset."))
-					Settings::getInstance()->setString(sm.first, "");
-
-			for (auto system : SystemData::sSystemVector)
-			{
-				system->setSystemViewMode("automatic", Vector2f(0, 0));
-
-				Settings::getInstance()->setString(system->getName() + ".FavoritesFirst", "");
-				Settings::getInstance()->setString(system->getName() + ".ShowHiddenFiles", "");
-				Settings::getInstance()->setString(system->getName() + ".IndexDirectoryDepth", "");
-				Settings::getInstance()->setString(system->getName() + ".FolderViewMode", "");
-				Settings::getInstance()->setString(system->getName() + ".ShowFilenames", "");
-				Settings::getInstance()->setString(system->getName() + ".ShowParentFolder", "");
-			}
+			clearThemeSettings();
+			for (const char* option : { ".FavoritesFirst", ".ShowHiddenFiles", ".IndexDirectoryDepth", ".FolderViewMode", ".ShowFilenames", ".ShowParentFolder" })
+				Settings::getInstance()->clearStrings("", option);
 
 			Settings::getInstance()->saveFile();
 			std::string path = Paths::getUserEmulationStationPath() + "/themesettings/" + Settings::getInstance()->getString("ThemeSet") + ".cfg";
@@ -834,15 +836,14 @@ void GuiMenu::openUISettings()
 	auto s = new GuiSettings(mWindow, _("USER INTERFACE SETTINGS").c_str());
 
 	// theme set
-	auto theme = ThemeData::getMenuTheme();
 	auto themeSets = ThemeData::getThemeSets();
-	auto system = ViewController::get()->getState().getSystem();
+	auto theme = themeToConfigure();
 
 	s->addGroup(_("APPEARANCE"));
 
 	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
 
-	if (system != nullptr && !themeSets.empty())
+	if (!themeSets.empty())
 	{
 		auto selectedSet = themeSets.find(Settings::getInstance()->getString("ThemeSet"));
 		if (selectedSet == themeSets.end())
@@ -863,7 +864,7 @@ void GuiMenu::openUISettings()
 		//	theme_set->add(it->first, it->first, it == selectedSet);
 
 		s->addWithLabel(_("THEME SET"), theme_set);
-		s->addSaveFunc([s, theme_set, window, system]
+		s->addSaveFunc([s, theme_set, window]
 		{
 			std::string oldTheme = Settings::getInstance()->getString("ThemeSet");
 			if (oldTheme != theme_set->getSelected())
@@ -873,22 +874,7 @@ void GuiMenu::openUISettings()
 				Settings::getInstance()->setString("ThemeSet", theme_set->getSelected());
 
 				// theme changed without setting options, forcing options to avoid crash/blank theme
-				Settings::getInstance()->setString("ThemeRegionName", "");
-				Settings::getInstance()->setString("ThemeColorSet", "");
-				Settings::getInstance()->setString("ThemeIconSet", "");
-				Settings::getInstance()->setString("ThemeMenu", "");
-				Settings::getInstance()->setString("ThemeSystemView", "");
-				Settings::getInstance()->setString("ThemeGamelistView", "");
-				Settings::getInstance()->setString("GamelistViewStyle", "");
-				Settings::getInstance()->setString("DefaultGridSize", "");
-
-				for(auto sm : Settings::getInstance()->getStringMap())
-					if (Utils::String::startsWith(sm.first, "subset."))
-						Settings::getInstance()->setString(sm.first, "");
-
-				for (auto sysIt = SystemData::sSystemVector.cbegin(); sysIt != SystemData::sSystemVector.cend(); sysIt++)
-					(*sysIt)->setSystemViewMode("automatic", Vector2f(0,0));
-
+				clearThemeSettings();
 				loadSubsetSettings(theme_set->getSelected());
 
 				s->setVariable("reloadCollections", true);
@@ -899,34 +885,22 @@ void GuiMenu::openUISettings()
 			}
 		});
 
-		bool showThemeConfiguration = system->getTheme()->hasSubsets() || system->getTheme()->hasView("grid");
-		if (showThemeConfiguration)
+		if (theme != nullptr && (theme->hasSubsets() || theme->hasView("grid")))
 		{
 			s->addSubMenu(_("THEME CONFIGURATION"), [this, s, theme_set]() { openThemeConfiguration(mWindow, s, theme_set); });
 		}
-		else // GameList view style only, acts like Retropie for simple themes
+		else if (theme != nullptr) // GameList view style only, acts like Retropie for simple themes
 		{
 			auto gamelist_style = std::make_shared< OptionListComponent<std::string> >(mWindow, _("GAMELIST VIEW STYLE"), false);
 			std::vector<std::pair<std::string, std::string>> styles;
 			styles.push_back(std::pair<std::string, std::string>("automatic", _("automatic")));
 
-			auto system = ViewController::get()->getState().getSystem();
-			if (system != NULL)
-			{
-				auto mViews = system->getTheme()->getViewsOfTheme();
-				for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
-					styles.push_back(*it);
-			}
-			else
-			{
-				styles.push_back(std::pair<std::string, std::string>("basic", _("basic")));
-				styles.push_back(std::pair<std::string, std::string>("detailed", _("detailed")));
-				styles.push_back(std::pair<std::string, std::string>("video", _("video")));
-				styles.push_back(std::pair<std::string, std::string>("grid", _("grid")));
-			}
+			auto mViews = theme->getViewsOfTheme();
+			for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
+				styles.push_back(*it);
 
 			auto viewPreference = Settings::getInstance()->getString("GamelistViewStyle");
-			if (!system->getTheme()->hasView(viewPreference))
+			if (!theme->hasView(viewPreference))
 				viewPreference = "automatic";
 
 			for (auto it = styles.cbegin(); it != styles.cend(); it++)
@@ -1040,63 +1014,18 @@ void GuiMenu::openUISettings()
 
 void GuiMenu::saveSubsetSettings()
 {
-	auto currentSystem = ViewController::get()->getState().getSystem();
-	if (currentSystem == nullptr || currentSystem->getTheme() == nullptr)
-		return;
-
 	std::string fileData;
 
-	auto subsets = currentSystem->getTheme()->getSubSetNames();
-	for (auto subset : subsets)
+	for (const auto& setting : THEME_SETTINGS)
 	{
-		std::string name = subset;
-		std::string value;
-
-		if (name == "colorset")
-			value = Settings::getInstance()->getString("ThemeColorSet");
-		else if (name == "iconset")
-			value = Settings::getInstance()->getString("ThemeIconSet");
-		else if (name == "menu")
-			value = Settings::getInstance()->getString("ThemeMenu");
-		else if (name == "systemview")
-			value = Settings::getInstance()->getString("ThemeSystemView");
-		else if (name == "gamelistview")
-			value = Settings::getInstance()->getString("ThemeGamelistView");
-		else if (name == "region")
-			value = Settings::getInstance()->getString("ThemeRegionName");
-		else
-		{
-			value = Settings::getInstance()->getString("subset." + name);
-			name = "subset." + name;
-		}
-
+		const std::string value = Settings::getInstance()->getString(setting.second);
 		if (!value.empty())
-			fileData += name + "=" + value + "\r";
-
-		for (auto system : SystemData::sSystemVector)
-		{
-			value = Settings::getInstance()->getString("subset." + system->getThemeFolder() + "." + subset);
-			if (!value.empty())
-				fileData += "subset." + system->getThemeFolder() + "." + subset + "=" + value + "\r";
-		}
+			fileData += setting.first + "=" + value + "\r";
 	}
 
-	if (!Settings::getInstance()->getString("GamelistViewStyle").empty() && Settings::getInstance()->getString("GamelistViewStyle") != "automatic")
-		fileData += "GamelistViewStyle=" + Settings::getInstance()->getString("GamelistViewStyle") + "\r";
-
-	if (!Settings::getInstance()->getString("DefaultGridSize").empty())
-		fileData += "DefaultGridSize=" + Settings::getInstance()->getString("DefaultGridSize") + "\r";
-
-	for (auto system : SystemData::sSystemVector)
-	{
-		auto defaultView = Settings::getInstance()->getString(system->getName() + ".defaultView");
-		if (!defaultView.empty())
-			fileData += system->getName() + ".defaultView=" + defaultView + "\r";
-
-		auto gridSizeOverride = Settings::getInstance()->getString(system->getName() + ".gridSize");
-		if (!gridSizeOverride.empty())
-			fileData += system->getName() + ".gridSize=" + gridSizeOverride + "\r";
-	}
+	for (const auto& setting : Settings::getInstance()->getStringMap())
+		if (!setting.second.empty() && isThemeSetting(setting.first))
+			fileData += setting.first + "=" + setting.second + "\r";
 
 	std::string path = Paths::getUserEmulationStationPath() + "/themesettings";
 	if (!Utils::FileSystem::exists(path))
@@ -1139,27 +1068,10 @@ void GuiMenu::loadSubsetSettings(const std::string themeName)
 			std::string value = line.substr(idx + 1);
 			if (!name.empty() && !value.empty())
 			{
-				if (name == "colorset")
-					Settings::getInstance()->setString("ThemeColorSet", value);
-				else if (name == "iconset")
-					Settings::getInstance()->setString("ThemeIconSet", value);
-				else if (name == "menu")
-					Settings::getInstance()->setString("ThemeMenu", value);
-				else if (name == "systemview")
-					Settings::getInstance()->setString("ThemeSystemView", value);
-				else if (name == "gamelistview")
-					Settings::getInstance()->setString("ThemeGamelistView", value);
-				else if (name == "region")
-					Settings::getInstance()->setString("ThemeRegionName", value);
-				else if (name == "GamelistViewStyle")
-					Settings::getInstance()->setString("GamelistViewStyle", value);
-				else if (name == "DefaultGridSize")
-					Settings::getInstance()->setString("DefaultGridSize", value);
-				else if (name.find(".defaultView") != std::string::npos)
-					Settings::getInstance()->setString(name, value);
-				else if (name.find(".gridSize") != std::string::npos)
-					Settings::getInstance()->setString(name, value);
-				else if (Utils::String::startsWith(name, "subset."))
+				auto known = std::find_if(THEME_SETTINGS.cbegin(), THEME_SETTINGS.cend(), [&name](const auto& setting) { return setting.first == name; });
+				if (known != THEME_SETTINGS.cend())
+					Settings::getInstance()->setString(known->second, value);
+				else if (isThemeSetting(name))
 					Settings::getInstance()->setString(name, value);
 			}
 		}

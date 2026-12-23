@@ -663,6 +663,13 @@ bool Settings::setString(const std::string& name, const std::string& value)
 	return false;
 }
 
+void Settings::clearStrings(const std::string& prefix, const std::string& suffix)
+{
+	for (const auto& setting : mStringMap)
+		if (!setting.second.empty() && Utils::String::startsWith(setting.first, prefix) && Utils::String::endsWith(setting.first, suffix))
+			setString(setting.first, "");
+}
+
 SettingType Settings::getSettingType(const std::string& name)
 {
 	if (mStringMap.find(name) != mStringMap.cend())

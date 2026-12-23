@@ -398,6 +398,10 @@ void CollectionSystemManager::loadEnabledListFromSettings()
 // updates enabled system list in System View
 void CollectionSystemManager::updateSystemsList()
 {
+	// (the collections are loaded with the systems: without them there is no list)
+	if (SystemData::sSystemVector.empty())
+		return;
+
 	updateSystemsFromTheme();
 
 	auto sortMode = Settings::getInstance()->getString("SortSystems");

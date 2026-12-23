@@ -400,11 +400,7 @@ GuiGamelistOptions::~GuiGamelistOptions()
 	std::string viewMode = mViewMode->getSelected();
 
 	if (mSystem->getSystemViewMode() != (viewMode == "automatic" ? "" : viewMode))
-	{
-		for (auto sm : Settings::getInstance()->getStringMap())
-			if (Utils::String::startsWith(sm.first, "subset." + mSystem->getThemeFolder() + "."))
-				Settings::getInstance()->setString(sm.first, "");
-	}
+		Settings::getInstance()->clearStrings("subset." + mSystem->getThemeFolder() + ".", "");
 
 	bool viewModeChanged = mSystem->setSystemViewMode(viewMode, gridSizeOverride);
 

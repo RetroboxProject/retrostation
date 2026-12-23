@@ -95,7 +95,7 @@ void ViewController::saveState()
 
 	if (sInstance->mState.viewing == GAME_LIST)
 		activeSystem = sInstance->mState.getSystem();
-	else if (sInstance->mState.viewing == SYSTEM_SELECT)
+	else if (sInstance->mState.viewing == SYSTEM_SELECT && sInstance->mSystemListView != nullptr)
 		activeSystem = sInstance->mSystemListView->getActiveSystem();
 
 	if (activeSystem != nullptr)
@@ -2138,7 +2138,7 @@ void ViewController::reloadGameListView(IGameListView* view)
 
 SystemData* ViewController::getSelectedSystem()
 {
-	if (mState.viewing == SYSTEM_SELECT)
+	if (mState.viewing == SYSTEM_SELECT && mSystemListView != nullptr)
 	{
 		int idx = mSystemListView->getCursorIndex();
 		if (idx >= 0 && idx < mSystemListView->getObjects().size())
@@ -2175,7 +2175,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	}
 	
 	ThemeData::setDefaultTheme(nullptr);
-	if (sLibraryDeferred)
+	if (SystemData::sSystemVector.empty())
 		loadMenuTheme(); // (no systems to take it from)
 
 	SystemData* system = nullptr;
@@ -2291,9 +2291,8 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 		}	
 	}
 
-	// Rebuild SystemListView
+	// Rebuild SystemListView (when it is asked for: the library may have never been in front)
 	mSystemListView.reset();
-	getSystemListView();
 
 	// update mCurrentView since the pointers changed
 	if(mState.viewing == GAME_LIST)
@@ -2308,7 +2307,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 		mSystemListView->goToSystem(system, false);
 		mCurrentView = mSystemListView;
 	}
-	else
+	else if (mTab == TAB_LIBRARY)
 		goToSystemView(SystemData::getFirstVisibleSystem());
 
 	if (reloadTheme)

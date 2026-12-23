@@ -81,6 +81,10 @@ public:
 
 	std::map<std::string, std::string>& getStringMap() { return mStringMap; }
 
+	// Empties the strings whose names start and end like that: the ones that there are for each system ("<system>.<suffix>")
+	// are found by their names, so it does not matter whether the systems are loaded
+	void clearStrings(const std::string& prefix, const std::string& suffix);
+
 	// Cached settings using static fields. They must be implemented using IMPLEMENT_STATIC_xx_SETTING & updated with UPDATE_STATIC_xxx_SETTING
 	DECLARE_STATIC_BOOL_SETTING(DebugText)
 	DECLARE_STATIC_BOOL_SETTING(DebugImage)

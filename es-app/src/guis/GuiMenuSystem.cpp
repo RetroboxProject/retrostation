@@ -593,8 +593,20 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DISKFORMAT))
 		s->addEntry(_("FORMAT A DISK"), true, [this] { openFormatDriveSettings(); });
 
-	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing medias."), nullptr, [this, s]
+	// (what works on the games themselves needs them)
+	const auto stillLoading = [window]
 	{
+		if (ViewController::libraryDeferred())
+			window->displayNotificationMessage(_("THE GAMES ARE STILL BEING LOADED"));
+
+		return ViewController::libraryDeferred();
+	};
+
+	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing medias."), nullptr, [this, stillLoading]
+	{
+		if (stillLoading())
+			return;
+
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
 		{
 			int idx = 0;
@@ -609,8 +621,11 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 		}, _("NO"), nullptr));
 	});
 
-	s->addWithDescription(_("RESET GAMELISTS USAGE DATA"), _("Reset values of GameTime, PlayCount and LastPlayed metadata."), nullptr, [this, s]
+	s->addWithDescription(_("RESET GAMELISTS USAGE DATA"), _("Reset values of GameTime, PlayCount and LastPlayed metadata."), nullptr, [this, stillLoading]
 		{
+			if (stillLoading())
+				return;
+
 			mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
 				{
 					int idx = 0;
@@ -630,15 +645,16 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 	s->addWithDescription(_("RESET FILE EXTENSIONS"), _("Reset customized file extensions filters to default."), nullptr, [this, s]
 	//s->addEntry(_("RESET FILE EXTENSIONS"), false, [this, s]
 	{
-		for (auto system : SystemData::sSystemVector)
-			Settings::getInstance()->setString(system->getName() + ".HiddenExt", "");
-
+		Settings::getInstance()->clearStrings("", ".HiddenExt");
 		Settings::getInstance()->saveFile();
 		ViewController::reloadAllGames(mWindow, false);
 	});
 
-	s->addEntry(_("REDETECT ALL GAMES' LANG/REGION"), false, [this]
+	s->addEntry(_("REDETECT ALL GAMES' LANG/REGION"), false, [this, stillLoading]
 	{
+		if (stillLoading())
+			return;
+
 		Window* window = mWindow;
 		window->pushGui(new GuiLoading<int>(window, _("PLEASE WAIT"), [](auto gui)
 		{
@@ -655,7 +671,7 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 		}));
 	});
 
-	s->addEntry(_("FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"), false, [this] { ThreadedHasher::start(mWindow, ThreadedHasher::HASH_ALL, true); });
+	s->addEntry(_("FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"), false, [this, stillLoading] { if (!stillLoading()) ThreadedHasher::start(mWindow, ThreadedHasher::HASH_ALL, true); });
 
 	s->addEntry(_("CLEAR CACHES"), true, [this, s]
 		{

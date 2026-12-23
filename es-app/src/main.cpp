@@ -900,6 +900,7 @@ int main(int argc, char* argv[])
 		// The rest of the frontend does not depend on the games: it starts without a library, and the library
 		// tells what is wrong when it is asked for (see ViewController::goToTab and goToStart)
 		ViewController::setLibraryError(errorMsg);
+		ViewController::loadMenuTheme(); // (there is no system for the menus to take their look from)
 		errorMsg = NULL;
 	}
 
