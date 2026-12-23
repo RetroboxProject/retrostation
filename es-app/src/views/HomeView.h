@@ -114,7 +114,6 @@ private:
 	// actions
 	void activate(int index);
 	void openMenu();
-	void openTileMenu();
 	void openWidgetPicker(GuiSettings* parent = nullptr);
 
 	// Widgets of Android (the code is Android only, in the .cpp)
@@ -158,6 +157,7 @@ private:
 
 	// editing with a finger or the mouse
 	void beginEdit(int selected);
+	void editTile(int tile);
 	void endEdit();
 	void editTap(int x, int y);
 	void beginTileDrag(int x, int y);
@@ -197,8 +197,9 @@ private:
 	void pullHandle(int handle, int delta);
 	void cycleHandle(int step);
 	void releasePad();
-	void editSelected(bool grab, int handle);
+	void grabTile();
 	void moveSelectedTile(HomeLayout::Direction direction);
+	bool tileHasPictures(int index) const;
 	void openArtworkPicker();
 	FileData* gameOfTile(int index) const;
 	static std::vector<Art> artworkOf(FileData* game);

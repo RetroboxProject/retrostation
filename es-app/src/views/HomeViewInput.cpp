@@ -38,7 +38,7 @@ bool HomeView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	// A is short (launch, or the info) or long (the menu of the tile, from update())
+	// A is short (launch, or the info) or long (the tile is edited, from update())
 	if (mTileMode == TileMode::None && mOKButton.isShortPressed(config, input))
 	{
 		if (mDockFocus)
@@ -124,7 +124,8 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 			{
 				prompts.push_back(HelpPrompt("l", _("SIDE")));
 				prompts.push_back(HelpPrompt("r", _("SIDE")));
-				prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
+				if (tileHasPictures(mTileSelected))
+					prompts.push_back(HelpPrompt("select", _("PICTURE"), [this] { openArtworkPicker(); }));
 				prompts.push_back(HelpPrompt("x", _("REMOVE")));
 			}
 			if (paletteAvailable())
@@ -138,7 +139,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 		const bool freeCell = !mDockFocus && mTileSelected < 0;
 		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (Settings::getInstance()->getBool("GameInfoOnPress") ? _("INFO") : _("LAUNCH"))));
 		if (!mDockFocus && !freeCell)
-			prompts.push_back(HelpPrompt(BUTTON_OK, _("TILE OPTIONS (HOLD)")));
+			prompts.push_back(HelpPrompt(BUTTON_OK, _("EDIT (HOLD)")));
 	}
 
 	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
@@ -292,11 +293,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	// held and let go: this is the tile that is edited now
 	if (wasLifted >= 0 && wasLifted < (int)mTiles.size())
 	{
-		mDockFocus = false;
-		if (mTileMode == TileMode::None)
-			beginEdit(wasLifted);
-		touchTile(wasLifted);
-
+		editTile(wasLifted);
 		return true;
 	}
 

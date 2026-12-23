@@ -764,7 +764,7 @@ void HomeView::refreshInfo()
 void HomeView::renderInfo(const Transform4x4f& trans)
 {
 	refreshInfo();
-	if (mInfoKey.empty())
+	if (mInfoKey.empty() || mPaletteSlide > 0.0f) // (the colors take the whole row)
 		return;
 
 	auto theme = ThemeData::getMenuTheme();
@@ -1220,10 +1220,13 @@ void HomeView::update(int deltaTime)
 	if (mWindow->peekGui() == ViewController::get() && ViewController::get()->getTab() == TAB_HOME)
 		applyStale(); // (it does nothing when nothing changed)
 
-	// holding A over a tile opens its menu
+	// holding A edits the tile, or asks what to put in the empty cell
 	if (mOKButton.isLongPressed(deltaTime) && mTileMode == TileMode::None && !mDockFocus)
 	{
-		openTileMenu();
+		if (mTileSelected < 0)
+			openFreeCellMenu();
+		else
+			editTile(mTileSelected);
 		return;
 	}
 

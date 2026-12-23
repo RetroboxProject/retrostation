@@ -57,11 +57,14 @@ void HomeView::stepDirection(int dx, int dy)
 	}
 
 	if (state() != before)
+	{
 		Sound::navigation(Sound::Nav::Scroll);
+		ViewController::get()->updateHelpPrompts(); // (each tile has its own)
+	}
 }
 
 // What the buttons do while the tiles are edited (the directions are in input(): they repeat). Everything here is a way
-// to do what a finger does: grab a tile (A), choose a side to pull (L1, R1), the options of the tile (the one of a tap on it)
+// to do what a finger does: grab a tile (A), choose a side to pull (L1, R1), the picture of the tile (Select, a tap on it)
 bool HomeView::tileModeInput(InputConfig* config, Input input)
 {
 	if (config->isMappedTo(BUTTON_OK, input))
@@ -71,7 +74,7 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 		else if (mPadGrab || mPadHandle >= 0)
 			releasePad();
 		else
-			editSelected(true, -1);
+			grabTile();
 	}
 	else if (config->isMappedTo(BUTTON_BACK, input))
 	{
@@ -82,12 +85,8 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 	}
 	else if (config->isMappedTo("select", input))
 	{
-		if (mTileSelected >= 0)
-		{
-			releasePad();
-			endEdit();
-			openTileMenu();
-		}
+		releasePad();
+		openArtworkPicker();
 	}
 	else if (config->isMappedTo("y", input))
 	{
@@ -134,19 +133,11 @@ void HomeView::cycleHandle(int step)
 	Sound::navigation(Sound::Nav::Scroll);
 }
 
-// The selected tile is the one that is edited, with the buttons: grabbed to be moved, or with a side to pull
-void HomeView::editSelected(bool grab, int handle)
+// The buttons take the selected tile, to move it
+void HomeView::grabTile()
 {
-	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
-		return;
-
-	const int tile = mTileSelected;
-	if (mTileMode == TileMode::None)
-		beginEdit(tile);
-
-	touchTile(tile);
-	mPadGrab = grab;
-	mPadHandle = handle;
+	touchTile(mTileSelected);
+	mPadGrab = true;
 	updateEditHint();
 	ViewController::get()->updateHelpPrompts();
 }
@@ -270,14 +261,20 @@ bool HomeView::moveTileTo(int index, int col, int row, const std::vector<HomeLay
 	return true;
 }
 
+// The ones that show the picture of a game or an app that is always the same
+bool HomeView::tileHasPictures(int index) const
+{
+	return gameOfTile(index) != nullptr && mTiles[index].kind != HomeLayout::Kind::Continue;
+}
+
 // The picture of the tile: a preview of each one the game has (the usual one, those of its media, those scraped
 // from SteamGridDB before) and a last option that scrapes another
 void HomeView::openArtworkPicker()
 {
-	FileData* game = gameOfTile(mTileSelected);
-	if (game == nullptr || mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
+	if (!tileHasPictures(mTileSelected))
 		return;
 
+	FileData* game = gameOfTile(mTileSelected);
 	const HomeLayout::Tile tile = mTiles[mTileSelected];
 	const bool app = AppsView::isApp(game);
 
@@ -435,6 +432,15 @@ void HomeView::beginEdit(int selected)
 	Sound::navigation(Sound::Nav::Scroll);
 }
 
+// The editing goes to a tile (it begins there if it had not)
+void HomeView::editTile(int tile)
+{
+	mDockFocus = false;
+	if (mTileMode == TileMode::None)
+		beginEdit(tile);
+	touchTile(tile);
+}
+
 // A tile was touched: it is the one the cursor is on (and the one the editing leaves it on)
 void HomeView::touchTile(int tile)
 {
@@ -448,6 +454,7 @@ void HomeView::touchTile(int tile)
 	mCursorCol = mCells[tile].col;
 	mCursorRow = mCells[tile].row;
 	mSelectFlash = 1.0f;
+	ViewController::get()->updateHelpPrompts();
 }
 
 void HomeView::endEdit()
@@ -496,9 +503,8 @@ void HomeView::editTap(int x, int y)
 	const int tile = tileAt(x, y);
 	if (tile >= 0 && tile == mTileSelected)
 	{
-		// the tile that is being edited: its options (the editing ends, the menu is for one thing at a time)
-		endEdit();
-		openTileMenu();
+		// the tile that is being edited: its picture
+		openArtworkPicker();
 		return;
 	}
 

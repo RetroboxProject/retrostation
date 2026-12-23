@@ -6,6 +6,11 @@ void HomeView::openMenu()
 	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
 	s->setCloseButton("select");
 
+	// (the information of the game under the cursor)
+	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
+	if (game != nullptr && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying && !AppsView::isApp(game) && ViewController::get()->tabsEnabled())
+		s->addEntry(_("INFO"), true, [this, game] { closeMenusThen([this, game] { openGameInfo(game); }); });
+
 	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
 	// the submenus open over this one: B in them comes back here (what they add closes this one too)
 	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
@@ -232,38 +237,6 @@ void HomeView::openFreeCellMenu()
 	auto menu = new GuiSideMenu(mWindow, _("EMPTY CELL"));
 	menu->addEntry(_("ADD WIDGET"), [this] { openWidgetPicker(); });
 	menu->addEntry(_("ADD APP SHORTCUT"), [this] { openShortcutPicker(); });
+	menu->addEntry(_("WALLPAPERS"), [this] { openWallpaperMenu(); });
 	menu->open();
 }
-
-// What can be done to the selected tile: the menu that comes in from the right when A is held over it
-void HomeView::openTileMenu()
-{
-	if (mTileSelected < 0)
-	{
-		openFreeCellMenu();
-		return;
-	}
-
-	if (mTileSelected >= (int)mTiles.size())
-		return;
-
-	FileData* game = gameOfTile(mTileSelected);
-	const HomeLayout::Kind kind = mTiles[mTileSelected].kind;
-
-	auto menu = new GuiSideMenu(mWindow, game != nullptr ? Utils::String::toUpper(game->getName()) : _("TILE"));
-
-	if (game != nullptr && (kind == HomeLayout::Kind::Shortcut || kind == HomeLayout::Kind::Continue) && !AppsView::isApp(game) && ViewController::get()->tabsEnabled())
-		menu->addEntry(_("INFO"), [this, game] { openGameInfo(game); });
-
-	menu->addEntry(_("MOVE"), [this] { editSelected(true, -1); });
-	menu->addEntry(_("RESIZE"), [this] { editSelected(false, 1); });
-
-	if (game != nullptr && kind != HomeLayout::Kind::Continue)
-		menu->addEntry(_("CHANGE THE PICTURE"), [this] { openArtworkPicker(); });
-
-	if (kind != HomeLayout::Kind::NowPlaying)
-		menu->addEntry(_("REMOVE"), [this] { removeSelectedTile(); });
-
-	menu->open();
-}
-
