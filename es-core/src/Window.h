@@ -2,6 +2,7 @@
 #ifndef ES_CORE_WINDOW_H
 #define ES_CORE_WInDOW_H
 
+#include "Fling.h"
 #include "HelpPrompt.h"
 #include "InputConfig.h"
 #include "Settings.h"
@@ -123,9 +124,9 @@ public:
 	void setGunCalibrationState(bool isCalibrating);
 
 	// Mouse management
-	void processMouseMove(int x, int y, bool touchScreen);
+	void processMouseMove(int x, int y, bool touchScreen, unsigned int time);
 	void processMouseWheel(int delta);	
-	bool processMouseButton(int button, bool down, int x, int y);
+	bool processMouseButton(int button, bool down, int x, int y, unsigned int time);
 	void releaseMouseCapture() { mMouseCapture = nullptr; }
 	void setMouseCapture(GuiComponent* mouseCapture) { mMouseCapture = mouseCapture; }
 	bool hasMouseCapture(GuiComponent* mouseCapture) { return mMouseCapture == mouseCapture; }
@@ -217,6 +218,9 @@ private:
 
 	GuiComponent* mMouseCapture;
 	Vector2i	  mLastMousePoint;
+	Fling		  mFling;
+	void updateFling();
+	void endFling();
 	int			  mLastShowCursor;
 
 	void renderMenuBackgroundShader();

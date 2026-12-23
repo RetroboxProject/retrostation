@@ -389,7 +389,7 @@ bool StatsView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed)
 	{
-		mPointer.press(x, y, mScroll);
+		mPointer.press(x, y);
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -406,7 +406,7 @@ void StatsView::onMouseMove(int x, int y)
 {
 	// a press that travels is a scroll
 	float scroll = mScroll;
-	if (mPointer.drag(x, y, false, mSize.y(), scroll))
+	if (mPointer.drag(x, y, false, scroll))
 	{
 		// the lists go with the finger
 		mTarget = mScroll = std::min(std::max(scroll, 0.0f), std::max(0.0f, mContentH - mAreaH));

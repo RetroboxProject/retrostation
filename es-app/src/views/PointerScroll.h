@@ -17,22 +17,20 @@ struct PointerScroll
 	bool dragging = false;
 	int pressX = 0;
 	int pressY = 0;
-	float pressScroll = 0; // the scroll the content had when the press began
 	int holdMs = 0;
 
-	void press(int x, int y, float scroll)
+	void press(int x, int y)
 	{
 		pressed = true;
 		dragging = false;
 		pressX = x;
 		pressY = y;
-		pressScroll = scroll;
 		holdMs = 0;
 	}
 
 	// The press followed to (x, y), along one axis: a press that travels is a scroll, not a tap. When it is a scroll
-	// `scroll` is set to where the content goes with the pointer (the view keeps it inside its limits).
-	bool drag(int x, int y, bool horizontal, float screenHeight, float& scroll)
+	// `scroll` goes with the pointer (the view keeps it inside its limits, and what the pointer travels past them is not kept).
+	bool drag(int x, int y, bool horizontal, float& scroll)
 	{
 		if (!pressed)
 			return false;
@@ -42,7 +40,11 @@ struct PointerScroll
 			dragging = true;
 
 		if (dragging)
-			scroll = pressScroll - travelled;
+		{
+			scroll -= travelled;
+			pressX = x;
+			pressY = y;
+		}
 
 		return dragging;
 	}

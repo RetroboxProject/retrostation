@@ -26,6 +26,7 @@ public:
 	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
+	bool flings() const override { return mDragging; }
 	bool onMouseWheel(int delta) override;
 
 	std::vector<HelpPrompt> getHelpPrompts() override;

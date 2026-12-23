@@ -936,7 +936,7 @@ bool AppsView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed)
 	{
-		mPointer.press(x, y, mScroll);
+		mPointer.press(x, y);
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -968,7 +968,7 @@ bool AppsView::onMouseClick(int button, bool pressed, int x, int y)
 void AppsView::onMouseMove(int x, int y)
 {
 	// a press that travels is a scroll, not a tap
-	if (mPointer.drag(x, y, false, mSize.y(), mScroll))
+	if (mPointer.drag(x, y, false, mScroll))
 	{
 		clampScroll();
 		mShownScroll = mScroll; // (it goes with the finger)

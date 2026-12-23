@@ -202,7 +202,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed)
 	{
-		mPointer.press(x, y, mScroll);
+		mPointer.press(x, y);
 		mPressMs = 0;
 		mLiftTile = mDragTile = mHandle = -1;
 		mWidgetTouch = -1;
@@ -413,7 +413,7 @@ void HomeView::onMouseMove(int x, int y)
 	}
 
 	// the dashboard scrolls sideways; a press that travels is a scroll, not a tap
-	if (mPointer.drag(x, y, true, mSize.y(), mScroll))
+	if (mPointer.drag(x, y, true, mScroll))
 	{
 		clampScroll();
 		mShownScroll = mScroll; // (it goes with the finger)

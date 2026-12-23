@@ -100,6 +100,7 @@ public:
 	void resetLastCursor() { mLastCursor = -1; }
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool flings() const override { return true; }
 	virtual void onMouseMove(int x, int y) override;
 	virtual bool onMouseWheel(int delta) override;
 

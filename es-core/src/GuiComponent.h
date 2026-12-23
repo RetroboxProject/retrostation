@@ -218,6 +218,7 @@ public:
 	virtual void	onMouseMove(int x, int y);
 	virtual bool	onMouseWheel(int delta);
 	virtual bool	onMouseClick(int button, bool pressed, int x, int y);
+	virtual bool	flings() const { return false; } // whether the drag it has is a scroll, that goes on for a while when it is let go (see Fling)
 	virtual bool	onAction(const std::string& action);
 
 	virtual void	updateBindings(IBindable* bindable);

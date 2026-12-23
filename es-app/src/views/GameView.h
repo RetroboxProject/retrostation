@@ -41,6 +41,7 @@ public:
 	void openOptions() override;
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool flings() const override { return mDragging; }
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
 
@@ -130,7 +131,6 @@ private:
 	int mMouseY;
 	int mDragTarget; // 0 nothing, 1 the gallery, 2 the description
 	int mPressY;
-	float mPressDescScroll;
 
 	// the info of a game that is not the open one
 	bool mInfo;
@@ -138,7 +138,6 @@ private:
 	bool mPressed;
 	bool mDragging;
 	int mPressX;
-	float mPressScroll;
 };
 
 #endif // ES_APP_VIEWS_GAME_VIEW_H

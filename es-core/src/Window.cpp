@@ -73,6 +73,7 @@ Window::~Window()
 
 void Window::pushGui(GuiComponent* gui)
 {
+	endFling();
 	resetMenuBackgroundShader();
 
 	if (mGuiStack.size() > 0)
@@ -252,7 +253,10 @@ void Window::input(InputConfig* config, Input input)
 {
 	if (config == nullptr || isInputBlocked())
 		return;
-	
+
+	if (input.value != 0)
+		endFling();
+
 	if (config->getDeviceIndex() >= 0 && Settings::getInstance()->getBool("FirstJoystickOnly"))
 	{
 		// Find first player controller info
@@ -483,8 +487,34 @@ void Window::processSongTitleNotifications()
 	}	
 }
 
+// A drag that was let go goes on: who has it sees the pointer move, and the end of the press comes when it stops
+void Window::updateFling()
+{
+	if (!mFling.running())
+		return;
+
+	const bool goesOn = mFling.step();
+	if (mMouseCapture != nullptr)
+		mMouseCapture->onMouseMove(mFling.point().x(), mFling.point().y());
+
+	if (!goesOn || mMouseCapture == nullptr || isInputBlocked())
+		endFling();
+}
+
+void Window::endFling()
+{
+	if (!mFling.running())
+		return;
+
+	mFling.stop();
+	PowerSaver::resume();
+	if (mMouseCapture != nullptr)
+		mMouseCapture->onMouseClick(1, false, mFling.point().x(), mFling.point().y());
+}
+
 void Window::update(int deltaTime)
 {
+	updateFling();
 	TextureResource::cleanupVRAM();
 
 	if (mLastShowCursor >= 0)
@@ -1567,6 +1597,7 @@ void Window::processMouseWheel(int delta)
 	if (!gui || isInputBlocked())
 		return;
 
+	endFling();
 	auto hits = hitTest(mLastMousePoint.x(), mLastMousePoint.y());
 
 	if (mMouseCapture != nullptr)
@@ -1586,7 +1617,7 @@ void Window::processMouseWheel(int delta)
 	}
 }
 
-void Window::processMouseMove(int x, int y, bool touchScreen)
+void Window::processMouseMove(int x, int y, bool touchScreen, unsigned int time)
 {
 	if (isInputBlocked())
 		return;
@@ -1607,8 +1638,18 @@ void Window::processMouseMove(int x, int y, bool touchScreen)
 	mLastMousePoint.x() = point.x(); mLastMousePoint.y() = point.y();
 
 	GuiComponent* gui = peekGui();
-	if (!gui)
+	if (!gui || mFling.running())
 		return;
+
+	if (mMouseCapture != nullptr)
+	{
+		const Vector2i dragged = mFling.move(point, time);
+		if (mFling.grabbed()) // (it is not where the pointer is)
+		{
+			mMouseCapture->onMouseMove(dragged.x(), dragged.y());
+			return;
+		}
+	}
 
 	auto hits = hitTest(point.x(), point.y());
 
@@ -1626,7 +1667,7 @@ void Window::processMouseMove(int x, int y, bool touchScreen)
 	}
 }
 
-bool Window::processMouseButton(int button, bool down, int x, int y)
+bool Window::processMouseButton(int button, bool down, int x, int y, unsigned int time)
 {
 	if (isInputBlocked())
 		return false;
@@ -1634,6 +1675,24 @@ bool Window::processMouseButton(int button, bool down, int x, int y)
 	auto point = Renderer::physicalScreenToRotatedScreen(x, y);
 
 	mLastMousePoint.x() = point.x(); mLastMousePoint.y() = point.y();
+
+	if (down && button == 1 && mFling.running())
+	{
+		PowerSaver::resume();
+		mFling.grab(point, time);
+		return true;
+	}
+
+	if (down)
+	{
+		endFling();
+		mFling.press(point, time);
+	}
+	else if (button == 1 && mMouseCapture != nullptr && mMouseCapture->flings() && mFling.release(time))
+	{
+		PowerSaver::pause(); // (it moves with no events)
+		return true;
+	}
 
 	if (mMouseCapture != nullptr)
 	{

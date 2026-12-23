@@ -34,6 +34,7 @@ public:
 	void openOptions() override;
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool flings() const override { return mPointer.dragging; }
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
 

@@ -630,7 +630,7 @@ bool GalleryView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (pressed)
 	{
-		mPointer.press(x, y, mScroll);
+		mPointer.press(x, y);
 		mWindow->setMouseCapture(this);
 		return true;
 	}
@@ -658,7 +658,7 @@ bool GalleryView::onMouseClick(int button, bool pressed, int x, int y)
 void GalleryView::onMouseMove(int x, int y)
 {
 	// a press that travels is a scroll, not a tap: the rows go with the finger
-	if (mPointer.drag(x, y, false, mSize.y(), mScroll))
+	if (mPointer.drag(x, y, false, mScroll))
 		mTarget = mScroll = std::max(0.0f, std::min(mScroll, maxScroll()));
 }
 

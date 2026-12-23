@@ -27,6 +27,7 @@ public:
 	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool flings() const override { return mPointer.dragging; }
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;

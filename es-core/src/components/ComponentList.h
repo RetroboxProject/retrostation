@@ -110,6 +110,7 @@ public:
 	void saySelectedLine();
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
+	bool flings() const override { return true; }
 	virtual void onMouseMove(int x, int y) override;
 	virtual bool onMouseWheel(int delta) override;
 	virtual bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;

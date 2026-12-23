@@ -787,7 +787,7 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 	case SDL_MOUSEBUTTONDOWN:        
 	case SDL_MOUSEBUTTONUP:
 		if (!getGunManager()->isReplacingMouse())
-			if (!window->processMouseButton(ev.button.button, ev.type == SDL_MOUSEBUTTONDOWN, ev.button.x, ev.button.y))
+			if (!window->processMouseButton(ev.button.button, ev.type == SDL_MOUSEBUTTONDOWN, ev.button.x, ev.button.y, ev.button.timestamp))
 				window->input(getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, ev.button.button, ev.type == SDL_MOUSEBUTTONDOWN, false));
 
 		return true;
@@ -797,7 +797,7 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 	  if (!Utils::Platform::isBuildroot() || ev.motion.which == SDL_TOUCH_MOUSEID)
 #endif
 		if (!getGunManager()->isReplacingMouse())
-			window->processMouseMove(ev.motion.x, ev.motion.y, ev.motion.which == SDL_TOUCH_MOUSEID);
+			window->processMouseMove(ev.motion.x, ev.motion.y, ev.motion.which == SDL_TOUCH_MOUSEID, ev.motion.timestamp);
 	  
 		return true;
 

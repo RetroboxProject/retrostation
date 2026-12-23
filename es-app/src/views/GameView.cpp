@@ -70,8 +70,8 @@ namespace
 
 GameView::GameView(Window* window)
 	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(1), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
-	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0), mPressDescScroll(0),
-	mInfo(false), mPressed(false), mDragging(false), mPressX(0), mPressScroll(0)
+	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0),
+	mInfo(false), mPressed(false), mDragging(false), mPressX(0)
 {
 	// before setSize(): the layout it triggers needs them
 	mLogo = std::unique_ptr<ImageComponent>(new ImageComponent(window));
@@ -1099,8 +1099,6 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 		mDragging = false;
 		mPressX = x;
 		mPressY = y;
-		mPressScroll = mScroll;
-		mPressDescScroll = mDescScroll;
 
 		// what moves with the drag: the gallery sideways, the description up and down
 		mDragTarget = 0;
@@ -1175,14 +1173,20 @@ void GameView::onMouseMove(int x, int y)
 
 	if (mDragging && mDragTarget == 1)
 	{
-		mScroll = mPressScroll - (float)(x - mPressX);
+		mScroll -= (float)(x - mPressX);
 		clampScroll();
 	}
 	else if (mDragging && mDragTarget == 2)
 	{
-		mDescScroll = mPressDescScroll - (float)(y - mPressY);
+		mDescScroll -= (float)(y - mPressY);
 		mDescScroll = std::min(std::max(mDescScroll, 0.0f), descriptionMax());
 		mDescIdle = DESC_IDLE;
+	}
+
+	if (mDragging)
+	{
+		mPressX = x;
+		mPressY = y;
 	}
 }
 

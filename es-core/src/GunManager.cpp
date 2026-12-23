@@ -854,7 +854,7 @@ void GunManager::updateGuns(Window* window)
 		updateGunPosition(gun);
 		
 		if (fabsf(oldGun.mX - gun->mX) > gunMoveTolerence || fabsf(oldGun.mY - gun->mY) > gunMoveTolerence)		
-			window->processMouseMove(gun->x(), gun->y(), true);
+			window->processMouseMove(gun->x(), gun->y(), true, SDL_GetTicks());
 		
 #ifdef HAVE_UDEV
 		// gun pads
@@ -880,13 +880,13 @@ void GunManager::updateGuns(Window* window)
 		// gun pads
 		if (gun->isLButtonDown() != oldGun.isLButtonDown())
 		{
-			if (!window->processMouseButton(1, gun->isLButtonDown(), gun->x(), gun->y()))
+			if (!window->processMouseButton(1, gun->isLButtonDown(), gun->x(), gun->y(), SDL_GetTicks()))
 				window->input(InputManager::getInstance()->getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, 1, gun->isLButtonDown() ? 1 : 0, false));
 		}
 
 		if (gun->isRButtonDown() != oldGun.isRButtonDown())
 		{
-			if (!window->processMouseButton(3, gun->isRButtonDown(), gun->x(), gun->y()))
+			if (!window->processMouseButton(3, gun->isRButtonDown(), gun->x(), gun->y(), SDL_GetTicks()))
 				window->input(InputManager::getInstance()->getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, 3, gun->isRButtonDown() ? 1 : 0, false));
 		}
 
