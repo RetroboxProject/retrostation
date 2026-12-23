@@ -171,7 +171,12 @@ void Settings::setDefaults()
 
 	mIntMap["MonitorID"] = -1;
 
-    mBoolMap["UseOSK"] = true; // on screen keyboard
+	// on screen keyboard (Android has its own; the option is for what has no touch screen, as a TV box)
+#ifdef __ANDROID__
+	mBoolMap["UseOSK"] = false;
+#else
+	mBoolMap["UseOSK"] = true;
+#endif
     mBoolMap["DrawClock"] = Settings::_DrawClock;
 	mBoolMap["ClockMode12"] = Settings::_ClockMode12;
 	mBoolMap["ClockSeconds"] = Settings::_ClockSeconds;

@@ -257,6 +257,8 @@ void TextEditComponent::update(int deltaTime)
 			mDeferTextInputStart = false;
 		}
 	}
+	else if (mEditing && !SDL_IsTextInputActive())
+		stopEditing(); // (the keyboard of the system went away: its back button, or a touch out of the field)
 
 	mBlinkTime += deltaTime;
 	if (mBlinkTime >= BLINKTIME)
