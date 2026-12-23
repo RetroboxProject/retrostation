@@ -69,7 +69,7 @@ Renderer::Rect HomeView::dockRect() const
 {
 	float h = dockHeight();
 	float w = h * 1.5f * DOCK_COUNT;
-	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(UiMetrics::pageBottom() - h), (int)w, (int)h);
+	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.92f - h), (int)w, (int)h);
 }
 
 int HomeView::dockAt(int x, int y) const

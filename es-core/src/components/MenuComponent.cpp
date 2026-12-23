@@ -118,7 +118,7 @@ MenuComponent::MenuComponent(Window* window,
 	mList = std::make_shared<ComponentList>(mWindow);
 
 	if (mTabs != nullptr)
-		mGrid.setEntry(mTabs, Vector2i(0, 1), false, true, Vector2i(1, 1), GridFlags::BORDER_BOTTOM);
+		mGrid.setEntry(mTabs, Vector2i(0, 1), false, true, Vector2i(1, 1), mPageStyle ? GridFlags::BORDER_NONE : GridFlags::BORDER_BOTTOM); // (the list of a page has its own)
 
 	mGrid.setEntry(mList, Vector2i(0, 2), true);
 
@@ -166,7 +166,7 @@ void MenuComponent::applyPageStyle()
 	mBackground.setVisible(!mPageStyle); // (the panel of a page is flat)
 
 	if (mPageStyle)
-		mList->setRowMetrics(padding, pageRowHeight());
+		mList->setRowMetrics(padding, pageRowHeight(), UiMetrics::pageMargin());
 	else
 		mList->setRowMetrics(10.0f, 0.0f);
 }

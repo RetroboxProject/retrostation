@@ -83,10 +83,6 @@ void ComponentList::addGroup(const std::string& label, bool forceVisible)
 	else
 		group->setHorizontalAlignment((Alignment) theme->Group.alignment);
 
-	group->setBackgroundColor(theme->Group.backgroundColor); // 0x00000010	
-	if (theme->Group.backgroundColor != 0)
-		group->setRenderBackground(true);
-
 	group->setLineSpacing(theme->Group.lineSpacing);
 
 	row.addElement(group, true);
@@ -95,10 +91,11 @@ void ComponentList::addGroup(const std::string& label, bool forceVisible)
 	addRow(row);
 }
 
-void ComponentList::setRowMetrics(float padding, float minHeight)
+void ComponentList::setRowMetrics(float padding, float minHeight, float bleed)
 {
 	mRowPadding = padding;
 	mMinRowHeight = minHeight;
+	mBleed = bleed;
 	onSizeChanged();
 }
 
@@ -348,11 +345,17 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 	Transform4x4f trans = parentTrans * getTransform();
 
-	// clip everything to be inside our bounds
+	// clip everything to be inside our bounds (and what the colors go on for)
 	Vector3f dim(mSize.x(), mSize.y(), 0);
 	dim = trans * dim - trans.translation();
 
-	Renderer::pushClipRect(trans.translation().x(), trans.translation().y(), Math::round(dim.x()), Math::round(dim.y() + 1));
+	Renderer::pushClipRect(trans.translation().x() - mBleed, trans.translation().y(), Math::round(dim.x() + 2 * mBleed), Math::round(dim.y() + 1));
+
+	const auto drawAcross = [this, opacity](float y, float height, unsigned int color, unsigned int colorEnd, bool horizontal = false, float strength = 1.0f)
+	{
+		const auto faded = [opacity, strength](unsigned int c) { return c & 0xFFFFFF00 | (unsigned char)((c & 0xFF) * opacity * strength); };
+		Renderer::drawRect(-mBleed, y, mSize.x() + 2 * mBleed, height, faded(color), faded(colorEnd), horizontal);
+	};
 
 	// scroll the camera
 	trans.translate(Vector3f(0, -Math::round(mCameraOffset), 0));
@@ -376,26 +379,20 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 				Renderer::setMatrix(trans);
 
 				if (selectorColor != bgColor && (selectorColor & 0xFF) != 0)
-				{
-					Renderer::setMatrix(trans);
-					Renderer::drawRect(0.0f, mSelectorBarOffset, mSize.x(), rowHeight,
-						selectorColor & 0xFFFFFF00 | (unsigned char)((selectorColor & 0xFF) * opacity),
-						selectorGradientColor & 0xFFFFFF00 | (unsigned char)((selectorGradientColor & 0xFF) * opacity),
-						selectorGradientHorz);
-				}
+					drawAcross(mSelectorBarOffset, rowHeight, selectorColor, selectorGradientColor, selectorGradientHorz);
 			}
 
 			if (!mReadOnly && i == mHotRow)
 			{
 				Renderer::setMatrix(trans);
+				drawAcross(y, rowHeight, selectorColor, selectorGradientColor, selectorGradientHorz, 0.1f);
+			}
 
-				float hotOpacity = 0.1f;
-				Renderer::drawRect(0.0f, y, mSize.x(), rowHeight,
-					selectorColor & 0xFFFFFF00 | (unsigned char)((selectorColor & 0xFF) * opacity * hotOpacity),
-					selectorGradientColor & 0xFFFFFF00 | (unsigned char)((selectorGradientColor & 0xFF) * opacity * hotOpacity),
-					selectorGradientHorz);
-
-			//	Renderer::drawRect(0.0f, y, mSize.x(), rowHeight, 0x00000010, 0x00000010);
+			if (entry.data.group && menuTheme->Group.backgroundColor != 0)
+			{
+				const auto& name = entry.data.elements.front().component;
+				Renderer::setMatrix(trans);
+				drawAcross(name->getPosition().y(), name->getSize().y(), menuTheme->Group.backgroundColor, menuTheme->Group.backgroundColor);
 			}
 
 			for (auto& element : entry.data.elements)
@@ -451,9 +448,9 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 				if (y - mCameraOffset + height >= 0)
 				{
 					if (prevIsGroup && menuTheme->Group.separatorColor != separatorColor)
-						Renderer::drawRect(0.0f, y - 2.0f, mSize.x(), 1.0f, menuTheme->Group.separatorColor & 0xFFFFFF00 | (unsigned char)((menuTheme->Group.separatorColor & 0xFF) * opacity));
-					else if (separatorColor != 0 && (i > 0 || mMinRowHeight == 0)) // (a page has its line over the list)
-						Renderer::drawRect(0.0f, y, mSize.x(), 1.0f, separatorColor & 0xFFFFFF00 | (unsigned char)((separatorColor & 0xFF) * opacity));
+						drawAcross(y - 2.0f, 1.0f, menuTheme->Group.separatorColor, menuTheme->Group.separatorColor);
+					else if (separatorColor != 0)
+						drawAcross(y, 1.0f, separatorColor, separatorColor);
 				}
 
 				y += height; // getRowHeight(mEntries.at(i).data);
@@ -464,7 +461,7 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 			prevIsGroup = mEntries[i].data.group;
 		}
 
-		Renderer::drawRect(0.0f, y, mSize.x(), 1.0f, separatorColor & 0xFFFFFF00 | (unsigned char)((separatorColor & 0xFF) * opacity));
+		drawAcross(y, 1.0f, separatorColor, separatorColor);
 	}
 
 	Renderer::popClipRect();
@@ -618,12 +615,16 @@ bool ComponentList::hitTest(int x, int y, Transform4x4f& parentTransform, std::v
 
 	mHotRow = -1;
 		
-	auto rect = Renderer::getScreenRect(trans, getSize(), true);
+	// (a row is pressed anywhere its color is)
+	const float across = getSize().x() + 2 * mBleed;
+	Transform4x4f ti = trans;
+	ti.translate(-mBleed, 0);
+
+	auto rect = Renderer::getScreenRect(ti, Vector2f(across, getSize().y()), true);
 	if (x != -1 && y != -1 && rect.contains(x, y))
 	{
 		ret = true;
 
-		Transform4x4f ti = trans;
 		ti.translate(0, -mCameraOffset);
 
 		float ry = 0;
@@ -635,7 +636,7 @@ bool ComponentList::hitTest(int x, int y, Transform4x4f& parentTransform, std::v
 
 			if (entry.data.selectable && ry - mCameraOffset + rowHeight >= 0)
 			{
-				rect = Renderer::getScreenRect(ti, Vector2f(getSize().x(), rowHeight), true);
+				rect = Renderer::getScreenRect(ti, Vector2f(across, rowHeight), true);
 				if (rect.contains(x, y))
 				{
 					mHotRow = i;

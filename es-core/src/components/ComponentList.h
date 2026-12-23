@@ -91,8 +91,9 @@ public:
 
 	void setUpdateType(ComponentListFlags::UpdateType updateType) { mUpdateType = updateType;  }
 
-	// The room at each side of a row and the least that a row is tall
-	void setRowMetrics(float padding, float minHeight);
+	// The room at each side of a row, the least that a row is tall, and what the colors and the lines of the rows go on for at
+	// each side of the list (a page has them from edge to edge of the screen)
+	void setRowMetrics(float padding, float minHeight, float bleed = 0.0f);
 	void followTheme() { mScrollbar.loadFromMenuTheme(); }
 
 	bool moveCursor(int amt);
@@ -145,6 +146,7 @@ private:
 
 	float mRowPadding = 10.0f;
 	float mMinRowHeight = 0.0f;
+	float mBleed = 0.0f;
 	float mSelectorBarOffset;
 	float mCameraOffset;
 
