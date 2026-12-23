@@ -172,7 +172,14 @@ std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScal
 			return foundFont->second.lock();
 	}
 
-	std::shared_ptr<Font> font = std::shared_ptr<Font>(new Font(size, def.first, menuScaling));
+	// The fonts shared with Retrobox are missing until its packages are installed: the ones that come with the frontend, which
+	// are the same family
+	std::string file = def.first;
+	const std::string shared = "/usr/share/retrobox/fonts/NunitoSans-";
+	if (Utils::String::startsWith(file, shared) && !Utils::FileSystem::exists(file))
+		file = ":/Nunito-" + file.substr(shared.size());
+
+	std::shared_ptr<Font> font = std::shared_ptr<Font>(new Font(size, file, menuScaling));
 	sFontMap[def] = std::weak_ptr<Font>(font);
 	ResourceManager::getInstance()->addReloadable(font);
 	return font;

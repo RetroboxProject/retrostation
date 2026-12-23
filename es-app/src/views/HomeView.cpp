@@ -49,17 +49,12 @@ HomeView::HomeView(Window* window)
 // geometry
 
 
-float HomeView::chipHeight() const
-{
-	return mainTopInset() * 0.8f / 1.1f;
-}
-
 // The area under the row of sections and over the help bar
 Renderer::Rect HomeView::viewport() const
 {
-	int top = (int)(mainTopInset() + chipHeight() + mainTopInset() * 0.25f / 1.1f);
+	int top = (int)UiMetrics::pageTop();
 	int bottom = (int)(mSize.y() * 0.08f + dockHeight() + mSize.y() * 0.025f);
-	int margin = (int)(mSize.x() * 0.03f);
+	int margin = (int)UiMetrics::pageMargin();
 	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
 }
 
@@ -236,21 +231,17 @@ void HomeView::relayout()
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	float y = mainTopInset();
+	float y = UiMetrics::titleTop();
 
 	mEditHint->setFont(theme->TextSmall.font);
 	mEditHint->setHorizontalAlignment(ALIGN_RIGHT);
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
-	mEditHint->setSize((float)viewport().w - chipHeight() * 1.3f, chipHeight()); // (the button + is at the end)
+	mEditHint->setSize((float)viewport().w - UiMetrics::titleHeight() * 1.3f, UiMetrics::titleHeight()); // (the button + is at the end)
 
 	// the name of the dashboard, where the chips of the drawer are
 	applyTitle();
-	mTitle->setFont(Font::get((int)std::max(12.0f, chipHeight() * 0.62f), theme->Title.font->getPath()));
-	mTitle->setHorizontalAlignment(ALIGN_LEFT);
-	mTitle->setVerticalAlignment(ALIGN_CENTER);
-	mTitle->setPosition((float)viewport().x + chipHeight() * 0.1f, y);
-	mTitle->setSize((float)viewport().w * 0.5f, chipHeight());
+	placeTitle(mTitle.get());
 
 	relayoutInfo();
 

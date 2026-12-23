@@ -119,7 +119,7 @@ bool GameView::isOpenGame() const
 Renderer::Rect GameView::galleryRect() const
 {
 	int h = (int)(mSize.y() * 0.2f);
-	int margin = (int)(mSize.x() * 0.04f);
+	int margin = (int)UiMetrics::pageMargin();
 	return Renderer::Rect(margin, (int)(mSize.y() * 0.92f) - h, (int)mSize.x() - 2 * margin, h);
 }
 
@@ -127,7 +127,7 @@ Renderer::Rect GameView::resumeRect() const
 {
 	int h = (int)(mSize.y() * 0.08f);
 	int w = (int)std::min(mSize.y() * 0.36f, mSize.x() * 0.3f);
-	int margin = (int)(mSize.x() * 0.04f);
+	int margin = (int)UiMetrics::pageMargin();
 	int bottom = galleryRect().y - (int)(mSize.y() * 0.03f);
 	if (mThumbs.empty())
 		bottom = (int)(mSize.y() * 0.92f);
@@ -138,7 +138,7 @@ Renderer::Rect GameView::resumeRect() const
 // a little lower than the status indicators, which are at the top of the screen
 float GameView::panelTop() const
 {
-	return mainTopInset() + mSize.y() * 0.025f;
+	return UiMetrics::titleTop() + mSize.y() * 0.025f;
 }
 
 // the shortcuts (manual, favorite): at the top right of the panel of the logo
@@ -146,7 +146,7 @@ Renderer::Rect GameView::iconRect(int index) const
 {
 	int side = (int)(mSize.y() * 0.065f);
 	int gap = (int)(side * 0.25f);
-	int right = (int)(mSize.x() * 0.04f + mSize.x() * 0.55f - mSize.x() * 0.015f);
+	int right = (int)(UiMetrics::pageMargin() + mSize.x() * 0.55f - mSize.x() * 0.015f);
 	const int last = iconCount() - 1;
 	return Renderer::Rect(right - (last - index) * (side + gap) - side, (int)(panelTop() + mSize.x() * 0.015f), side, side);
 }
@@ -160,7 +160,7 @@ Renderer::Rect GameView::descriptionRect() const
 	float logoH = (resumeRect().y - H * 0.02f - top) * 0.34f;
 	float y = top + pad + logoH + H * 0.02f;
 	float bottom = resumeRect().y - H * 0.02f - pad;
-	return Renderer::Rect((int)(W * 0.04f + pad), (int)y, (int)(W * 0.55f - 2 * pad), (int)std::max(10.0f, bottom - y));
+	return Renderer::Rect((int)(UiMetrics::pageMargin() + pad), (int)y, (int)(W * 0.55f - 2 * pad), (int)std::max(10.0f, bottom - y));
 }
 
 int GameView::iconCount() const
@@ -311,7 +311,7 @@ void GameView::relayout()
 {
 	auto theme = ThemeData::getMenuTheme();
 	float W = mSize.x(), H = mSize.y();
-	float margin = W * 0.04f;
+	float margin = UiMetrics::pageMargin();
 	float pad = W * 0.015f;
 	float top = panelTop();
 	float leftW = W * 0.55f;
@@ -848,7 +848,7 @@ void GameView::renderPanels(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
 	float W = mSize.x(), H = mSize.y();
-	float margin = W * 0.04f;
+	float margin = UiMetrics::pageMargin();
 	float top = panelTop();
 	float leftW = W * 0.55f;
 	float rightX = margin + leftW + W * 0.03f;

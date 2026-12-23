@@ -19,7 +19,6 @@ public:
 	virtual bool input(InputConfig* config, Input input) override;
 	void render(const Transform4x4f& parentTrans) override;
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
-	virtual HelpStyle getHelpStyle() override;
 
 	static std::vector<std::string> gridSizes;
 

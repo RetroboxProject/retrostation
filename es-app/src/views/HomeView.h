@@ -107,7 +107,6 @@ private:
 
 	// geometry
 	Renderer::Rect viewport() const;
-	float chipHeight() const;
 	float cellSize() const;          // dashboard: one cell
 	float contentExtent() const;     // the scrolled dimension
 	int tileAt(int x, int y) const;  // dashboard

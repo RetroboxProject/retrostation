@@ -97,7 +97,6 @@ private:
 
 	// geometry
 	Renderer::Rect viewport() const;
-	float chipHeight() const;
 	Vector2f cell() const;
 	int columns() const;
 	int itemAt(int x, int y) const;
@@ -112,6 +111,7 @@ private:
 	std::vector<Item> mAllItems;
 	std::vector<Item*> mItems; // those of the category shown
 	std::vector<Section> mSections;
+	std::unique_ptr<TextComponent> mTitle;
 	std::unique_ptr<TextComponent> mEmpty;
 	int mSection;
 	int mSelected;

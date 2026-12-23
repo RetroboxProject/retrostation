@@ -30,6 +30,9 @@ public:
 	void onSizeChanged() override;
 	void render(const Transform4x4f& parentTrans) override;
 
+	// What a page has behind it, whoever makes it: the panel, the line under the header and the one over the help
+	static void renderPage(const Transform4x4f& trans, const Vector2f& size, float header);
+
 	inline void setUpdateType(ComponentListFlags::UpdateType updateType) { mList->setUpdateType(updateType); }
 
 	inline void addRow(const ComponentListRow& row, bool setCursorHere = false, bool doUpdateSize = true, const std::string& userData = "") { mList->addRow(row, setCursorHere, true, userData); if (doUpdateSize) updateSize(); }
@@ -100,6 +103,7 @@ private:
 	void updateGrid();
 	void applyPageStyle();
 	float getTitleHeight() const;
+	void updateTitleRows();
 
 	NinePatchComponent mBackground;
 	ComponentGrid mGrid;

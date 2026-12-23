@@ -3,9 +3,11 @@
 
 #include "renderers/Renderer.h"
 #include "ThemeData.h"
+#include "UiMetrics.h"
 #include "LocaleES.h"
 #include "Window.h"
 #include "components/ImageComponent.h"
+#include "components/TextComponent.h"
 #include "Paths.h"
 #include "utils/FileSystemUtil.h"
 #include <map>
@@ -41,10 +43,14 @@ unsigned int menuSelectionTextColor()
 	return luma(background, 0x101010FF) > 0.5f ? 0x000000FF : 0xFFFFFFFF;
 }
 
-float mainTopInset()
+void placeTitle(TextComponent* title)
 {
-	// room for what themes draw along the top (title, clock, network)
-	return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f;
+	title->setFont(UiMetrics::titleFont());
+	title->setColor(statusTextColor(lightScheme()));
+	title->setHorizontalAlignment(ALIGN_LEFT);
+	title->setVerticalAlignment(ALIGN_CENTER);
+	title->setPosition(UiMetrics::pageMargin(), UiMetrics::titleTop());
+	title->setSize(Renderer::getScreenWidth() * 0.5f, UiMetrics::titleHeight());
 }
 
 unsigned int menuPanelColor()

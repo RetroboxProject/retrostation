@@ -879,6 +879,13 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 		{
 			auto emptyData = ThemeData();
 			mMenuTheme = std::shared_ptr<ThemeData::ThemeMenu>(new ThemeMenu(&emptyData));
+
+			// (no theme yet, as the first time, when it is still to be installed: the sizes are the ones of the default theme)
+			const float screen = (float)std::min(Renderer::getScreenWidth(), Renderer::getScreenHeight());
+			const auto font = [screen](float size) { return Font::get((int)(size * screen), Font::getDefaultPath(), true); };
+			mMenuTheme->Title.font = font(0.034f);
+			mMenuTheme->Text.font = font(0.026f);
+			mMenuTheme->Footer.font = mMenuTheme->TextSmall.font = mMenuTheme->Group.font = font(0.022f);
 		}
 	}
 

@@ -724,13 +724,6 @@ bool GuiGameOptions::input(InputConfig* config, Input input)
 	return GuiSideMenu::input(config, input);
 }
 
-HelpStyle GuiGameOptions::getHelpStyle()
-{
-	HelpStyle style = HelpStyle();
-	style.applyTheme(mSystem->getTheme(), "system");
-	return style;
-}
-
 std::vector<HelpPrompt> GuiGameOptions::getHelpPrompts()
 {
 	auto prompts = GuiSideMenu::getHelpPrompts();

@@ -1,4 +1,5 @@
 #include "views/HomeViewShared.h"
+#include "UiMetrics.h"
 
 void HomeView::updateEditHint()
 {
@@ -405,9 +406,9 @@ void HomeView::unpinShortcut(FileData* game)
 // Where the button + is: at the end of the row of the title
 Renderer::Rect HomeView::plusRect() const
 {
-	const int size = (int)chipHeight();
+	const int size = (int)UiMetrics::titleHeight();
 	const Renderer::Rect view = viewport();
-	return Renderer::Rect(view.x + view.w - size, (int)mainTopInset(), size, size);
+	return Renderer::Rect(view.x + view.w - size, (int)UiMetrics::titleTop(), size, size);
 }
 
 // The area of the dashboard (empty cells too)

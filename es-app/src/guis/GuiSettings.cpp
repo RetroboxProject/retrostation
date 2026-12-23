@@ -5,6 +5,7 @@
 #include "Settings.h"
 #include "SystemData.h"
 #include "Window.h"
+#include "UiMetrics.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
 #include "guis/GuiTextEditPopup.h"
@@ -20,7 +21,7 @@ class MenuBackArrow : public TextComponent
 {
 public:
 	MenuBackArrow(Window* window, const std::function<void()>& action)
-		: TextComponent(window, "‹", ThemeData::getMenuTheme()->Title.font, ThemeData::getMenuTheme()->Title.color, ALIGN_CENTER), mAction(action) { }
+		: TextComponent(window, "‹", Font::get((int)UiMetrics::titleHeight(), UiMetrics::titleFont()->getPath()), statusTextColor(lightScheme()), ALIGN_CENTER), mAction(action) { }
 
 	bool onMouseClick(int button, bool pressed, int, int) override
 	{
@@ -95,7 +96,11 @@ void GuiSettings::update(int deltaTime)
 	if (!mKeepMenuPosition)
 		mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
 	if (mBackButton != nullptr)
-		mBackButton->setSize(mMenu.getTitleArea()); // (on the left of the title)
+	{
+		// (on the left of the title)
+		mBackButton->setPosition(0, UiMetrics::titleTop());
+		mBackButton->setSize(mMenu.getTitleArea());
+	}
 
 	if (mSlideIn < PAGE_SLIDE_TIME)
 		mSlideIn += deltaTime;
@@ -194,22 +199,6 @@ bool GuiSettings::input(InputConfig* config, Input input)
 	}
 	
 	return GuiComponent::input(config, input);
-}
-
-HelpStyle GuiSettings::getHelpStyle()
-{
-	HelpStyle style = HelpStyle();
-
-	if (ViewController::get()->getState().getSystem() != nullptr)
-		style.applyTheme(ViewController::get()->getState().getSystem()->getTheme(), "system");
-
-	if (ViewController::get()->getContextTab() != TAB_LIBRARY)
-	{
-		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.975f);
-		style.origin = Vector2f(0.0f, 0.0f);
-	}
-
-	return style;
 }
 
 std::vector<HelpPrompt> GuiSettings::getHelpPrompts()

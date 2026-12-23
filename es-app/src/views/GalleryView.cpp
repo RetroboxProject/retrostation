@@ -10,6 +10,7 @@
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSideMenu.h"
 #include "views/MainTabs.h"
+#include "UiMetrics.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -58,6 +59,8 @@ GalleryView::GalleryView(Window* window)
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mHeader = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mHeaderCount = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mTitle->setText(_("SCREENSHOTS"));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("THERE ARE NO SCREENSHOTS"));
 
@@ -111,33 +114,37 @@ void GalleryView::relayout()
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
 
-	const float topSpace = H * 0.11f;
+	const float topSpace = UiMetrics::pageTop();
+	const float margin = UiMetrics::pageMargin();
+	const float width = W - 2 * margin;
 	const float bottomSpace = H * 0.17f; // the name and the help bar
 	mGap = H * 0.02f;
 	mCell = H * 0.2f;
 
-	mColumns = std::max(1, (int)((W * 0.94f + mGap) / (mCell + mGap)));
+	mColumns = std::max(1, (int)((width + mGap) / (mCell + mGap)));
 	mRows = std::max(1, (int)((H - topSpace - bottomSpace + mGap) / (mCell + mGap)));
 
 	// the cells share the width
-	mCell = std::min(mCell, (W * 0.94f - (mColumns - 1) * mGap) / mColumns);
-	mLeft = (W - (mColumns * mCell + (mColumns - 1) * mGap)) / 2;
+	mCell = std::min(mCell, (width - (mColumns - 1) * mGap) / mColumns);
+	mLeft = margin; // (under the title)
 	mTop = topSpace;
 
 	float nameH = std::max(16.0f, H * 0.045f);
 	mName->setFont(Font::get((int)(nameH * 0.7f), theme->Title.font->getPath()));
 	mName->setHorizontalAlignment(ALIGN_CENTER);
 	mName->setVerticalAlignment(ALIGN_CENTER);
-	mName->setPosition(W * 0.03f, H - bottomSpace + H * 0.01f);
-	mName->setSize(W * 0.94f, nameH);
+	mName->setPosition(margin, H - bottomSpace + H * 0.01f);
+	mName->setSize(width, nameH);
 
 	mCount->setFont(theme->TextSmall.font);
 	mCount->setHorizontalAlignment(ALIGN_CENTER);
 	mCount->setVerticalAlignment(ALIGN_CENTER);
-	mCount->setPosition(W * 0.03f, H - bottomSpace + H * 0.01f + nameH);
-	mCount->setSize(W * 0.94f, nameH * 0.7f);
+	mCount->setPosition(margin, H - bottomSpace + H * 0.01f + nameH);
+	mCount->setSize(width, nameH * 0.7f);
 
-	mHeader->setFont(theme->Title.font);
+	placeTitle(mTitle.get());
+
+	mHeader->setFont(theme->Text.font);
 	mHeader->setColor(theme->Text.color);
 	mHeader->setHorizontalAlignment(ALIGN_LEFT);
 	mHeader->setVerticalAlignment(ALIGN_CENTER);
@@ -851,6 +858,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 	Renderer::popClipRect();
 	Renderer::setMatrix(trans);
 
+	mTitle->render(trans);
 	if (mEntries.empty())
 		mEmpty->render(trans);
 	else
@@ -870,6 +878,6 @@ std::vector<HelpPrompt> GalleryView::getHelpPrompts()
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
 	prompts.push_back(HelpPrompt("y", _("DATE")));
 	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME")));
 	return prompts;
 }

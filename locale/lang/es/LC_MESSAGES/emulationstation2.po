@@ -202,7 +202,7 @@ msgid "ACCEPT RESULT"
 msgstr "ACEPTAR RESULTADO"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "DESPLAZAR"
 
 msgid "ZOOM"
 msgstr "ZOOM"
@@ -2232,7 +2232,7 @@ msgid "OPEN GAME"
 msgstr ""
 
 msgid "HOME"
-msgstr ""
+msgstr "INICIO"
 
 msgid "GAMES LIBRARY"
 msgstr ""
@@ -4034,7 +4034,7 @@ msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
 msgid "TYPE"
-msgstr ""
+msgstr "ESCRIBIR"
 
 msgid "THEMES DOWNLOADER"
 msgstr "DESCARGADOR DE TEMAS"
@@ -4358,7 +4358,7 @@ msgid "No Entries Found"
 msgstr "No se han encontrado entradas"
 
 msgid "APPS"
-msgstr ""
+msgstr "APLICACIONES"
 
 msgid "WEB APPS"
 msgstr ""
@@ -4561,7 +4561,7 @@ msgid "H"
 msgstr ""
 
 msgid "STATISTICS"
-msgstr ""
+msgstr "ESTADÍSTICAS"
 
 msgid "ALL SYSTEMS"
 msgstr ""
@@ -4702,7 +4702,7 @@ msgid "DELETE THIS SCREENSHOT?"
 msgstr ""
 
 msgid "SCREENSHOTS"
-msgstr ""
+msgstr "CAPTURAS DE PANTALLA"
 
 msgid "GROUP BY"
 msgstr ""

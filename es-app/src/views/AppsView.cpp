@@ -25,6 +25,7 @@
 #include "utils/StringUtil.h"
 #include "views/HomeView.h"
 #include "views/MainTabs.h"
+#include "UiMetrics.h"
 #include "views/ViewController.h"
 
 #include <algorithm>
@@ -119,7 +120,9 @@ AppsView::AppsView(Window* window)
 	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0),
 	mScroll(0), mShownScroll(0), mOKButton("OK")
 {
-	// before setSize(): the layout it triggers needs it
+	// before setSize(): the layout it triggers needs them
+	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mTitle->setText(_("APPS"));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("NO APPS"));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
@@ -132,17 +135,12 @@ AppsView::AppsView(Window* window)
 // ---------------------------------------------------------------------------------------------
 // geometry
 
-float AppsView::chipHeight() const
-{
-	return mainTopInset() * 0.8f / 1.1f;
-}
-
 // The area under the row of chips and over the help bar
 Renderer::Rect AppsView::viewport() const
 {
-	int top = (int)(mainTopInset() + chipHeight() + mainTopInset() * 0.25f / 1.1f);
+	int top = (int)UiMetrics::pageTop();
 	int bottom = (int)(mSize.y() * 0.1f);
-	int margin = (int)(mSize.x() * 0.03f);
+	int margin = (int)UiMetrics::pageMargin();
 	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
 }
 
@@ -402,10 +400,11 @@ void AppsView::relayout()
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	// the row of chips
-	float x = (float)viewport().x;
-	float pad = chipHeight() * 0.45f;
-	float y = mainTopInset();
+	// the title and the row of chips, after it
+	placeTitle(mTitle.get());
+	float pad = UiMetrics::titleHeight() * 0.45f;
+	float x = (float)viewport().x + mTitle->getFont()->sizeText(mTitle->getValue()).x() + 2 * pad;
+	float y = UiMetrics::titleTop();
 	for (Section& section : mSections)
 	{
 		section.text->setFont(theme->Text.font);
@@ -416,7 +415,7 @@ void AppsView::relayout()
 		section.x = x;
 		section.w = theme->Text.font->sizeText(section.label).x() + 2 * pad;
 		section.text->setPosition(section.x, y);
-		section.text->setSize(section.w, chipHeight());
+		section.text->setSize(section.w, UiMetrics::titleHeight());
 		x += section.w + pad * 0.3f;
 	}
 
@@ -836,8 +835,12 @@ void AppsView::update(int deltaTime)
 
 void AppsView::renderChips(const Transform4x4f& trans)
 {
+	mTitle->render(trans);
+	if (mSections.size() < 2) // (nothing to choose)
+		return;
+
 	auto theme = ThemeData::getMenuTheme();
-	const float y = mainTopInset();
+	const float y = UiMetrics::titleTop();
 
 	for (int i = 0; i < (int)mSections.size(); i++)
 	{
@@ -846,7 +849,7 @@ void AppsView::renderChips(const Transform4x4f& trans)
 
 		// rendering a text leaves the matrix of the text behind
 		Renderer::setMatrix(trans);
-		drawPanel(section.x, y, section.w, chipHeight(), selected ? menuSelectionColor() : faintText(0x14), chipHeight() * 0.3f);
+		drawPanel(section.x, y, section.w, UiMetrics::titleHeight(), selected ? menuSelectionColor() : faintText(0x14), UiMetrics::titleHeight() * 0.3f);
 		section.text->setColor(selected ? menuSelectionTextColor() : theme->Text.color);
 		section.text->render(trans);
 	}
@@ -931,8 +934,8 @@ void AppsView::render(const Transform4x4f& parentTrans)
 
 int AppsView::sectionAt(int x, int y) const
 {
-	float top = mainTopInset();
-	if (y < top || y >= top + chipHeight())
+	float top = UiMetrics::titleTop();
+	if (y < top || y >= top + UiMetrics::titleHeight())
 		return -1;
 
 	for (int i = 0; i < (int)mSections.size(); i++)

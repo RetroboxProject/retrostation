@@ -9,6 +9,8 @@
 #include <string>
 #include <vector>
 
+class TextComponent;
+
 // The sections the main screen is made of (see ViewController)
 enum MainTab
 {
@@ -94,7 +96,7 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 // (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
 void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength = 0.16f);
 
-// The room kept free along the top of Home and Game, where themes draw their header
-float mainTopInset();
+// The title of a section: the same font, color and place in all of them (see UiMetrics)
+void placeTitle(TextComponent* title);
 
 #endif // ES_APP_VIEWS_MAIN_TABS_H

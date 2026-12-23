@@ -3,6 +3,7 @@
 
 #include "guis/GuiSettings.h"
 #include "views/MainTabs.h"
+#include "UiMetrics.h"
 #include "views/ViewController.h"
 #include "FileData.h"
 #include "InputConfig.h"
@@ -202,11 +203,9 @@ void StatsView::rebuild()
 	// the layout
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
-	const float margin = W * 0.03f;
+	const float margin = UiMetrics::pageMargin();
 	const float gap = H * 0.025f;
-	const float top = H * 0.095f;
-	const float chooserH = H * 0.06f;
-	const float rowOneY = top + chooserH + gap;
+	const float rowOneY = UiMetrics::pageTop();
 	const float rowOneH = H * 0.2f;
 	const unsigned int text = theme->Text.color;
 	const unsigned int soft = (text & 0xFFFFFF00) | 0xA8;
@@ -217,8 +216,10 @@ void StatsView::rebuild()
 
 	// what the numbers are about
 	const std::string scope = mFilter == 0 ? _("ALL SYSTEMS") : Utils::String::toUpper(mSystems[mFilter - 1]->getFullName());
-	addText(_("STATISTICS"), margin, top, W * 0.3f, chooserH, chooserH * 0.5f, ALIGN_LEFT, text, true);
-	addText(scope + "  -  " + _("TOP") + " " + std::to_string(mTop), W * 0.3f, top, W - W * 0.3f - margin, chooserH, chooserH * 0.42f, ALIGN_RIGHT, text);
+	mTexts.emplace_back(new TextComponent(mWindow));
+	mTexts.back()->setText(_("STATISTICS"));
+	placeTitle(mTexts.back().get());
+	addText(scope + "  -  " + _("TOP") + " " + std::to_string(mTop), W * 0.3f, UiMetrics::titleTop(), W - W * 0.3f - margin, UiMetrics::titleHeight(), H * 0.025f, ALIGN_RIGHT, text);
 
 	// the big numbers, on solid colors
 	struct Big { unsigned int color; std::string head; std::string value; std::string foot; };
@@ -250,7 +251,7 @@ void StatsView::rebuild()
 
 	// the lists: they scroll in the room that is left under the numbers
 	mAreaY = rowOneY + rowOneH + gap;
-	mAreaH = H - H * 0.105f - mAreaY;
+	mAreaH = UiMetrics::pageBottom() - gap - mAreaY;
 
 	std::vector<GameStat> byTime = games;
 	std::stable_sort(byTime.begin(), byTime.end(), [](const GameStat& a, const GameStat& b) { return a.seconds > b.seconds; });
@@ -295,7 +296,7 @@ void StatsView::rebuild()
 	auto panel = [&](int i, const std::string& head)
 	{
 		addBox(col(i), 0, colW, panelH, (text & 0xFFFFFF00) | (lightScheme() ? 0x1C : 0x14), true);
-		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, headH * 0.5f, ALIGN_LEFT, text, true);
+		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, rowOneH * 0.14f, ALIGN_LEFT, text, true);
 	};
 
 	auto rowY = [&](int r) { return headH + r * mLine; };
@@ -335,7 +336,7 @@ void StatsView::rebuild()
 	}
 
 	if (games.empty())
-		addText(_("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.04f, ALIGN_CENTER, soft);
+		addText(_("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.025f, ALIGN_CENTER, soft);
 
 	mScrolling = false;
 	mTarget = std::min(mTarget, std::max(0.0f, mContentH - mAreaH));
@@ -490,6 +491,6 @@ std::vector<HelpPrompt> StatsView::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
 	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME")));
 	return prompts;
 }

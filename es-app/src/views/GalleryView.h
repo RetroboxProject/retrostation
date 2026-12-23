@@ -111,6 +111,7 @@ private:
 	std::unique_ptr<TextComponent> mCount;
 	std::unique_ptr<TextComponent> mHeader;      // the title of a group
 	std::unique_ptr<TextComponent> mHeaderCount; // and how many captures it has
+	std::unique_ptr<TextComponent> mTitle;
 	std::unique_ptr<TextComponent> mEmpty;
 
 	int mSelected;

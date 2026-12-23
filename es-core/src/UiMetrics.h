@@ -4,8 +4,10 @@
 
 #include "Settings.h"
 #include "renderers/Renderer.h"
+#include "ThemeData.h"
 #include "resources/Font.h"
 
+#include <algorithm>
 #include <cmath>
 #include <memory>
 
@@ -34,6 +36,19 @@ namespace UiMetrics
 			return font;
 
 		return Font::get((int)pixels, font->getPath());
+	}
+
+	// The layout of whatever takes the whole screen (the sections, the pages of the menus, the task screen), which is the one of
+	// Home: a row under the indicators for the title, what the screen has below it, and the help at the bottom
+	inline float titleTop() { return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f; }
+	inline float titleHeight() { return titleTop() * 0.8f / 1.1f; }
+	inline float pageTop() { return titleTop() + titleHeight() + titleTop() * 0.25f / 1.1f; }
+	inline float pageBottom() { return std::round(Renderer::getScreenHeight() * 0.935f); }
+	inline float pageMargin() { return std::floor(Renderer::getScreenWidth() * 0.03f); }
+
+	inline std::shared_ptr<Font> titleFont()
+	{
+		return Font::get((int)std::max(12.0f, titleHeight() * 0.76f), ThemeData::getMenuTheme()->Title.font->getPath());
 	}
 }
 
