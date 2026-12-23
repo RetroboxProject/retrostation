@@ -135,7 +135,7 @@ namespace
 	std::string pluralForm(const std::string& text, int form) { return text + '\1' + std::to_string(form); }
 
 	// The text between the quotes of a line of a .po file
-	std::string quoted(const std::string& line)
+	std::string unquote(const std::string& line)
 	{
 		const size_t start = line.find('"'), end = line.rfind('"');
 		std::string text;
@@ -211,7 +211,7 @@ namespace
 			}
 
 			if (current != nullptr)
-				*current += quoted(line);
+				*current += unquote(line);
 		}
 		endOfEntry();
 	}
