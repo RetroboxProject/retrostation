@@ -296,7 +296,9 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 			addEntry(_("UNLOCK USER INTERFACE MODE").c_str(), true, [this] { exitKidMode(); }, "iconAdvanced");
 	}
 
+#ifndef __ANDROID__ // (the home app is not left, and the power has its button in the dock)
 	addEntry(_("QUIT"), !Settings::getInstance()->getBool("ShowOnlyExit") || !Settings::getInstance()->getBool("ShowExit"), [this] { openQuitMenu(); }, "iconQuit");
+#endif
 
 	addChild(&mMenu);
 	if (!mHosted)

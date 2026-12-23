@@ -946,12 +946,13 @@ void HomeView::activateDock(int index)
 	case DOCK_POWER:
 #ifdef __ANDROID__
 		// The rebooter of Switchroot if it is installed; if not, the power menu of Android (it needs the accessibility
-		// service of the power menu, which the user turns on in the system settings of the frontend). Without either,
-		// the menu of the frontend.
-		if (AndroidBridge::run("android-rebooter") == 0 || AndroidBridge::run("android-power-dialog") == 0)
-			break;
-#endif
+		// service of the power menu, that the user turns on in the settings of Android).
+		if (AndroidBridge::run("android-rebooter") != 0 && AndroidBridge::run("android-power-dialog") != 0)
+			window->pushGui(new GuiMsgBox(window, _("TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"),
+				_("OK"), [] { AndroidBridge::run("android-am start -a android.settings.ACCESSIBILITY_SETTINGS"); }, _("CANCEL"), nullptr));
+#else
 		GuiMenu::openQuitMenu_static(window);
+#endif
 		break;
 	}
 }

@@ -144,7 +144,11 @@ void Settings::setDefaults()
 	mBoolMap["ShowFoldersFirst"] = Settings::_ShowFoldersFirst;
 	mBoolMap["DrawFramerate"] = false;
 	mBoolMap["ScrollLoadMedias"] = false;	
+#ifdef __ANDROID__
+	mBoolMap["ShowExit"] = false; // (it is the home app: there is nowhere to go out to)
+#else
 	mBoolMap["ShowExit"] = true;
+#endif
 	mBoolMap["ExitOnRebootRequired"] = false;
 	mBoolMap["Windowed"] = false;
 	mBoolMap["SplashScreen"] = true;

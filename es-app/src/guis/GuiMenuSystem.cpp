@@ -2166,7 +2166,7 @@ void GuiMenu::openSystemSettings()
 	// The power button of the dock shows the power menu of Android when its accessibility service is on
 	{
 		const bool ready = AndroidBridge::run("android-power-ready") == 0;
-		s->addWithDescription(_("POWER MENU"), ready ? _("THE POWER BUTTON SHOWS THE POWER MENU OF ANDROID") : _("OFF: THE POWER BUTTON SHOWS THE MENU OF THE FRONTEND. TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"), nullptr, [window]
+		s->addWithDescription(_("POWER MENU"), ready ? _("THE POWER BUTTON SHOWS THE POWER MENU OF ANDROID") : _("TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"), nullptr, [window]
 		{
 			if (AndroidBridge::run("android-am start -a android.settings.ACCESSIBILITY_SETTINGS") != 0)
 				window->pushGui(new GuiMsgBox(window, _("THE ACCESSIBILITY SETTINGS COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));

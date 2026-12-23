@@ -16,6 +16,7 @@
 #include "views/StatsView.h"
 #include "GameSession.h"
 #include "guis/GuiMenu.h"
+#include "guis/GuiMsgBox.h"
 #include "ApiSystem.h"
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiTileArtPicker.h"
