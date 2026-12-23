@@ -303,6 +303,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	if (mHosted)
 	{
 		mMenu.setPageStyle(true);
+		mMenu.setBackAction([this] { closeMenu(); });
 		setSize(mMenu.getSize());
 		return;
 	}

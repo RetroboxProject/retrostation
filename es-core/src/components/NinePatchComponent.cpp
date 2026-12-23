@@ -33,6 +33,11 @@ NinePatchComponent::~NinePatchComponent()
 		delete[] mVertices;
 }
 
+bool NinePatchComponent::isPage() const
+{
+	return mSize.x() >= Renderer::getScreenWidth() * 0.95f && mSize.y() >= Renderer::getScreenHeight() * 0.95f;
+}
+
 void NinePatchComponent::onOpacityChanged()
 {
 	updateColors();
@@ -171,6 +176,12 @@ void NinePatchComponent::render(const Transform4x4f& parentTrans)
 	auto rect = Renderer::getScreenRect(trans, mSize);
 	if (mRotation == 0 && trans.r0().y() == 0 && !Renderer::isVisibleOnScreen(rect))
 		return;
+
+	if (mPageColor != 0 && isPage())
+	{
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), (mPageColor & 0xFFFFFF00) | getOpacity());
+	}
 
 	if (!mCustomShader.path.empty() && mCustomShaderIsPostProcess)
 	{
@@ -357,6 +368,7 @@ void NinePatchComponent::applyMenuBackground(const MenuBackground& background)
 	setCenterColor(background.centerColor);
 	setCornerSize(background.cornerSize);
 	setPostProcessShader(background.menuShader);
+	mPageColor = ThemeData::getMenuTheme()->getPageColor();
 }
 
 void NinePatchComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)
@@ -398,7 +410,7 @@ void NinePatchComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, con
 
 	if (elem->has("padding"))
 	{
-		Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+		Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 		auto padding = elem->get<Vector4f>("padding");
 		if (abs(padding.x()) < 1 && abs(padding.y()) < 1 && abs(padding.z()) < 1 && abs(padding.w()) < 1)

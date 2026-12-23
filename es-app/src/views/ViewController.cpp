@@ -119,8 +119,11 @@ ViewController::ViewController(Window* window)
 	ThemeData::setStatusElementsHidden(tabsEnabled());
 	window->setStatusHidden(tabsEnabled());
 	window->setStatusBarUpdateCallback([this](int deltaTime) {
-		if (mStatusBar != nullptr)
-			mStatusBar->update(deltaTime);
+		if (mStatusBar == nullptr)
+			return;
+
+		mStatusBar->setOverStrip(mTab == TAB_LIBRARY && !mWindow->isPageInFront());
+		mStatusBar->update(deltaTime);
 	});
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
 		if (!tabsEnabled() || getScreen() == SCREEN_LIBRARY)
@@ -723,7 +726,7 @@ void ViewController::goToSystemView(SystemData* system, bool forceImmediate)
 	for (auto gameList : mGameListViews)
 	{
 		int id = getSystemId(gameList.first);
-		gameList.second->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight() * 2);
+		gameList.second->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight() * 2);
 	}
 
 	// Realign translation
@@ -845,7 +848,7 @@ void ViewController::goToGameList(SystemData* system, bool forceImmediate)
 						{
 							if (gameList.first == ids[idx].second)
 							{
-								gameList.second->setPosition(idx * (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight() * 2);
+								gameList.second->setPosition(idx * (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight() * 2);
 								break;
 							}
 						}
@@ -1365,7 +1368,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	// stop zooming once the game art fills the screen, keeping its aspect ratio
 	float zoom = 1.0f;
 	if (targetSize.x() > 0 && targetSize.y() > 0)
-		zoom = Math::clamp(Math::min(Renderer::getScreenWidth() / targetSize.x(), Renderer::getScreenHeight() / targetSize.y()), 1.0f, 4.25f);
+		zoom = Math::clamp(Math::min(Renderer::getScreenWidth() / targetSize.x(), Renderer::getThemeHeight() / targetSize.y()), 1.0f, 4.25f);
 
 	Transform4x4f origCamera = mCamera;
 	origCamera.translation() = -mCurrentView->getPosition();
@@ -1682,7 +1685,7 @@ std::shared_ptr<IGameListView> ViewController::getGameListView(SystemData* syste
 	else
 	{
 		int id = getSystemId(system);
-		view->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight() * 2);
+		view->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight() * 2);
 
 		addChild(view.get());
 		mGameListViews[system] = view;
@@ -1699,7 +1702,7 @@ std::shared_ptr<SystemView> ViewController::getSystemListView()
 
 	mSystemListView = std::shared_ptr<SystemView>(new SystemView(mWindow));
 	addChild(mSystemListView.get());
-	mSystemListView->setPosition(0, (float)Renderer::getScreenHeight());
+	mSystemListView->setPosition(0, (float)Renderer::getThemeHeight());
 	return mSystemListView;
 }
 
@@ -1902,16 +1905,15 @@ void ViewController::update(int deltaTime)
 	}
 }
 
+// The library is the only section that leaves its strip to the bar of Android (see Renderer::setTopInset)
+static Transform4x4f libraryTransform(Transform4x4f trans)
+{
+	return trans.translate(Vector3f(0.0f, (float)Renderer::getTopInset(), 0.0f));
+}
+
 // One of the sections, as the main screen draws it
 void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans)
 {
-	// (Home goes under the bar of Android; the others leave it a strip)
-	if (tab != TAB_HOME)
-	{
-		Renderer::setMatrix(parentTrans);
-		Renderer::drawTopInset();
-	}
-
 	if (tab != TAB_LIBRARY)
 	{
 		auto view = getTabView(tab);
@@ -1920,7 +1922,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 		return;
 	}
 
-	Transform4x4f trans = mCamera * parentTrans;
+	Transform4x4f trans = mCamera * libraryTransform(parentTrans);
 	Transform4x4f transInverse;
 	transInverse.invert(trans);
 
@@ -1949,6 +1951,9 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 				it->second->render(trans);
 		}
 	}
+
+	if (mStatusBar != nullptr && Renderer::getTopInset() > 0)
+		mStatusBar->renderStrip(parentTrans);
 }
 
 // Between two sections only those two are drawn (the one that is between Home and the Game view is not):
@@ -1990,8 +1995,6 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 
 void ViewController::render(const Transform4x4f& parentTrans)
 {
-	Renderer::clearTopInset(); // (the sections that leave the strip out draw it)
-
 	if (mTabAnimating && (tabsEnabled() || overTabs(mTab) || overTabs(mFromTab)))
 		renderTabTransition(parentTrans);
 	else
@@ -2018,7 +2021,7 @@ void ViewController::render(const Transform4x4f& parentTrans)
 		{
 			unsigned int fadeColor = 0x00000000 | (unsigned char)(mFadeOpacity * 255);
 			Renderer::setMatrix(parentTrans);
-			Renderer::drawFullScreen(fadeColor);
+			Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), fadeColor, fadeColor);
 		}
 	}
 }
@@ -2493,7 +2496,7 @@ bool ViewController::hitTest(int x, int y, Transform4x4f& parentTransform, std::
 	}
 	else
 	{
-		Transform4x4f trans = mCamera * parentTransform;
+		Transform4x4f trans = mCamera * libraryTransform(parentTransform);
 
 //		Skip ViewController rect
 

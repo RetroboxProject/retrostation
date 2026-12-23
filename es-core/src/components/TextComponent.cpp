@@ -760,7 +760,7 @@ void TextComponent::setMultiLine(MultiLineType value)
 
 ThemeData::ThemeElement::Property TextComponent::getProperty(const std::string name)
 {
-	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 	if (name == "size" || name == "maxSize" || name == "minSize")
 		return mSize / scale;
@@ -783,7 +783,7 @@ ThemeData::ThemeElement::Property TextComponent::getProperty(const std::string n
 	else if (name == "fontPath")
 		return mFont ? mFont->getPath() : std::string();
 	else if (name == "fontSize")
-		return mFont ? mFont->getSize() / ((float)Math::min(Renderer::getScreenHeight(), Renderer::getScreenWidth())) : 0.0f;
+		return mFont ? mFont->getSize() / ((float)Math::min(Renderer::getThemeHeight(), Renderer::getScreenWidth())) : 0.0f;
 	else if (name == "value")
 		return mText;
 	else if (name == "autoScroll")
@@ -816,10 +816,10 @@ ThemeData::ThemeElement::Property TextComponent::getProperty(const std::string n
 
 void TextComponent::setProperty(const std::string name, const ThemeData::ThemeElement::Property& value)
 {
-	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	
 	if (value.type == ThemeData::ThemeElement::Property::PropertyType::Float && name == "fontSize")
-		setFont("", value.f * (float)Math::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()));
+		setFont("", value.f * (float)Math::min(Renderer::getThemeHeight(), Renderer::getScreenWidth()));
 	if (value.type == ThemeData::ThemeElement::Property::PropertyType::String && name == "fontPath")
 		setFont(value.s, 0);
 	else if (value.type == ThemeData::ThemeElement::Property::PropertyType::String && name == "multiLine")

@@ -55,7 +55,7 @@ void StackPanelComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, co
 		mSeparator = elem->get<float>("separator");
 		if (mSeparator > 0 && mSeparator < 1)
 		{
-			Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+			Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 			mSeparator *= mHorizontal ? scale.y() : scale.x();
 		}
 	}

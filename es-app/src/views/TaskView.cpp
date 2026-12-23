@@ -178,6 +178,7 @@ TaskView::TaskView(Window* window, const Options& options)
 	mTitle = std::make_shared<TextComponent>(window);
 	mTitle->setText(_("UPDATES & DOWNLOADS"));
 	placeTitle(mTitle.get());
+	mTitle->setColor(theme->Title.color);
 
 	mMessage = std::make_shared<TextComponent>(window, "", theme->Text.font, theme->Text.color, ALIGN_CENTER);
 

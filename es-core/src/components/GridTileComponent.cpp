@@ -553,7 +553,7 @@ void GridTileComponent::applyThemeToProperties(const ThemeData::ThemeElement* el
 	if (elem == nullptr)
 		return;
 
-	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 	if (elem->has("size"))
 		properties.Size = elem->get<Vector2f>("size") * screen;
@@ -1002,7 +1002,7 @@ void GridTileComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, cons
 // to calculate the grid dimension before it instantiate the GridTileComponents
 Vector2f GridTileComponent::getDefaultTileSize()
 {
-	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	return screen * 0.22f;
 }
 

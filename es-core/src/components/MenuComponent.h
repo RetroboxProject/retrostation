@@ -67,10 +67,12 @@ public:
 	void onShow() override;
 
 	float getButtonGridHeight() const;
-	Vector2f getTitleArea() const; // what a page leaves free on the left of its title
 
 	// A page takes the whole screen (the menus are pages when they are fullscreen); a window has the frame of the theme
 	void setPageStyle(bool enabled);
+
+	// A page has an arrow before its title that goes back
+	void setBackAction(const std::function<void()>& action);
 
 	// Only windows have a height of their own
 	void setMaxHeight(float maxHeight) 
@@ -111,7 +113,9 @@ private:
 	std::shared_ptr<ComponentGrid> mHeaderGrid;
 	std::shared_ptr<TextComponent> mTitle;
 	std::shared_ptr<TextComponent> mSubtitle;
+	float mSubtitleHeight = 0.0f; // of its text (the grid stretches it)
 	std::shared_ptr<ImageComponent> mTitleImage;
+	std::shared_ptr<ImageComponent> mBackArrow;
 	std::shared_ptr<ComponentList> mList;
 	std::shared_ptr<GuiComponent>  mButtonGrid;
 	bool mButtonGridFocusable = true;

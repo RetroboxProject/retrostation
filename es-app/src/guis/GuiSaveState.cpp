@@ -36,7 +36,7 @@ GuiSaveState::GuiSaveState(Window* window, FileData* game, const std::function<v
 	float cellProportion = 1.77;
 	float screenProportion = (float)Renderer::getScreenWidth() / (float)Renderer::getScreenHeight();
 
-	float sh = (float)Math::min(Renderer::getScreenHeight(), Renderer::getScreenWidth());
+	float sh = (float)Math::min(Renderer::getThemeHeight(), Renderer::getScreenWidth());
 	sh = (float) theme->TextSmall.font->getSize() / sh;
 
 	std::string xml =

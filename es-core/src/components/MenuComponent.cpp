@@ -3,11 +3,9 @@
 #include "UiMetrics.h"
 #include "Window.h"
 #include "components/ButtonComponent.h"
+#include "components/ImageComponent.h"
 #include "components/MultiLineMenuEntry.h"
 #include "TextToSpeech.h"
-
-unsigned int statusTextColor(bool light);
-bool lightScheme();
 
 #define BUTTON_GRID_VERT_PADDING  (Renderer::getScreenHeight()*0.0296296)
 #define BUTTON_GRID_HORIZ_PADDING (Renderer::getScreenWidth()*0.0052083333)
@@ -20,6 +18,31 @@ bool lightScheme();
 static float pagePadding() { return std::round(Renderer::getScreenWidth() * 0.02f); }
 static float pageGap() { return std::round(Renderer::getScreenHeight() * 0.02f); }
 static float pageRowHeight() { return std::round(Renderer::getScreenHeight() * 0.078f); }
+
+// The arrow of Remix Icon, that starts at the margin (its image has a sixth of it empty at each side)
+class MenuBackArrow : public ImageComponent
+{
+public:
+	MenuBackArrow(Window* window, const std::function<void()>& action) : ImageComponent(window), mAction(action)
+	{
+		setImage(":/menu/back.svg");
+		setColorShift(ThemeData::getMenuTheme()->Title.color);
+		setSize(UiMetrics::titleHeight(), UiMetrics::titleHeight());
+		setPosition(UiMetrics::pageMargin() - mSize.x() / 6.0f, UiMetrics::titleTop());
+		setZIndex(11);
+	}
+
+	bool onMouseClick(int button, bool pressed, int, int) override
+	{
+		if (button == 1 && pressed)
+			mAction();
+
+		return button == 1;
+	}
+
+private:
+	std::function<void()> mAction;
+};
 
 // What the entries of the menus are drawn with in a page when the theme has no icon of its own for them
 static std::string defaultMenuIcon(const std::string& name)
@@ -144,9 +167,16 @@ void MenuComponent::applyPageStyle()
 		}
 
 	mTitle->setFont(mPageStyle ? UiMetrics::titleFont() : ThemeData::getMenuTheme()->Title.font);
-	mTitle->setColor(mPageStyle ? statusTextColor(lightScheme()) : ThemeData::getMenuTheme()->Title.color);
-	if (mPageStyle) // (from the middle of the header to the one of the row of the title)
-		mTitle->setPadding(Vector4f(0, UiMetrics::titleTop() + (UiMetrics::titleHeight() - UiMetrics::pageTop()) / 2.0f, 0, 0));
+	if (mBackArrow != nullptr)
+		mBackArrow->setVisible(mPageStyle);
+	if (mPageStyle)
+	{
+		// (after the arrow, and from the middle of the header to the one of the row of the title)
+		const float left = mBackArrow != nullptr && !EsLocale::isRTL() ? UiMetrics::titleHeight() * 1.1f : 0.0f;
+		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (UiMetrics::titleHeight() - UiMetrics::pageTop()) / 2.0f, 0, 0));
+		if (mSubtitle != nullptr)
+			mSubtitle->setPadding(Vector4f(left, 0, 0, 0));
+	}
 	updateTitleRows();
 
 	mBackground.setVisible(!mPageStyle); // (the panel of a page is flat)
@@ -165,7 +195,7 @@ float MenuComponent::getTitleHeight() const
 	if (!mPageStyle)
 		return TITLE_HEIGHT;
 
-	return std::round(UiMetrics::pageTop() + (mSubtitle != nullptr ? mSubtitle->getSize().y() + pageGap() : 0.0f));
+	return std::round(UiMetrics::pageTop() + (mSubtitle != nullptr ? mSubtitleHeight + pageGap() : 0.0f));
 }
 
 // The part of the header that is the title, over the subtitle
@@ -185,6 +215,13 @@ void MenuComponent::setPageStyle(bool enabled)
 	mPageStyle = enabled;
 	applyPageStyle();
 	updateSize();
+}
+
+void MenuComponent::setBackAction(const std::function<void()>& action)
+{
+	mBackArrow = std::make_shared<MenuBackArrow>(mWindow, action);
+	addChild(mBackArrow.get());
+	applyPageStyle();
 }
 
 bool MenuComponent::input(InputConfig* config, Input input)
@@ -219,7 +256,7 @@ void MenuComponent::renderPage(const Transform4x4f& trans, const Vector2f& size,
 	const float width = size.x() - 2 * UiMetrics::pageMargin();
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, size.x(), size.y(), theme->getPanelColor() | 0xFF);
+	Renderer::drawRect(0.0f, 0.0f, size.x(), size.y(), theme->getPageColor());
 	Renderer::drawRect(UiMetrics::pageMargin(), header, width, line, lineColor);
 	Renderer::drawRect(UiMetrics::pageMargin(), UiMetrics::pageBottom(), width, line, lineColor);
 }
@@ -227,13 +264,7 @@ void MenuComponent::renderPage(const Transform4x4f& trans, const Vector2f& size,
 void MenuComponent::render(const Transform4x4f& parentTrans)
 {
 	if (mPageStyle)
-	{
-		// (a page may be over Home, that goes under the bar of the system: it needs its strip)
-		Renderer::setMatrix(Transform4x4f::Identity());
-		Renderer::drawTopInset();
-
 		renderPage(parentTrans * getTransform(), mSize, getTitleHeight());
-	}
 
 	GuiComponent::render(parentTrans);
 
@@ -482,6 +513,7 @@ void MenuComponent::setSubTitle(const std::string& text)
 	mSubtitle->setVerticalAlignment(Alignment::ALIGN_TOP);
 	mSubtitle->setSize(Renderer::getScreenWidth() * 0.88f, 0);
 	mSubtitle->setLineSpacing(1.1);
+	mSubtitleHeight = mSubtitle->getSize().y();
 	
 	updateTitleRows();
 
@@ -489,11 +521,6 @@ void MenuComponent::setSubTitle(const std::string& text)
 		setTitleImage(mTitleImage);
 
 	updateSize();
-}
-
-Vector2f MenuComponent::getTitleArea() const
-{
-	return Vector2f(UiMetrics::pageMargin(), UiMetrics::titleHeight());
 }
 
 float MenuComponent::getButtonGridHeight() const

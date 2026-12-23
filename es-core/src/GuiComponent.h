@@ -128,6 +128,9 @@ public:
 	bool			isStaticExtra() const { return mExtraType == ExtraType::STATIC; }
 	void			setExtraType(ExtraType value) { mExtraType = value; }
 
+	// It is, or has, a page of the menus: it takes the whole screen with the colors of the menus
+	virtual bool	isPage() const;
+
 	void			setParent(GuiComponent* parent);
 	GuiComponent*	getParent() const;
 

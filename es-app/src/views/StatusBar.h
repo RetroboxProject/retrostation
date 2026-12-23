@@ -29,9 +29,13 @@ public:
 	// With `indicators` false only the controllers are drawn (no clock, network or battery)
 	void render(const Transform4x4f& parentTrans, bool indicators);
 
-	// Leaves the bar of Android out of the screen while it is what is at the top (see Renderer::setTopInset). It has to
+	// Leaves the bar of Android out of the library while it is what is at the top (see Renderer::setTopInset). It has to
 	// be before the views are made.
 	static void reserveTop();
+
+	// The strip of the bar of Android over the library, in the color of the theme of Android
+	void renderStrip(const Transform4x4f& parentTrans);
+	void setOverStrip(bool over) { mOverStrip = over; }
 
 private:
 	void layout();
@@ -60,6 +64,7 @@ private:
 	int mMode = 0;
 	int mAppliedKey = -1; // what the bar of Android was last set for
 	bool mAndroidDark = true; // the theme of Android
+	bool mOverStrip = false; // the strip is what is seen under the bar of Android
 };
 
 #endif // ES_APP_VIEWS_STATUS_BAR_H

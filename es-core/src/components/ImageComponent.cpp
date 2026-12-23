@@ -859,7 +859,7 @@ void ImageComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const s
 
 	if (properties & ThemeFlags::SIZE)
 	{
-		Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+		Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 		Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 
 		if (elem->has("size"))
@@ -1103,7 +1103,7 @@ bool ImageComponent::isTiled()
 
 ThemeData::ThemeElement::Property ImageComponent::getProperty(const std::string name)
 {
-	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 	if (name == "size" || name == "maxSize" || name == "minSize")
 		return mSize / scale;
@@ -1141,7 +1141,7 @@ ThemeData::ThemeElement::Property ImageComponent::getProperty(const std::string 
 
 void ImageComponent::setProperty(const std::string name, const ThemeData::ThemeElement::Property& value)
 {	
-	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	
 	if (value.type == ThemeData::ThemeElement::Property::PropertyType::Float && name == "w")
 	{

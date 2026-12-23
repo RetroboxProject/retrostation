@@ -2157,10 +2157,9 @@ namespace Renderer
 
 		int x = _x; int y = _y; int w = _w; int h = _h;
 
-		const int top = -getTopInset(); // the first line of the window
-		if (y < top)
+		if (y < 0)
 		{
-			h += y - top; y = top;
+			h += y; y = 0;
 			if (h <= 0)
 				return;
 		}

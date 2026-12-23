@@ -113,7 +113,7 @@ void StatusBar::update(int deltaTime)
 	mElapsed += deltaTime;
 
 	// (the colors follow the scheme of the menus, which can change with the theme)
-	const bool light = lightScheme();
+	const bool light = lightInFront(mWindow);
 	if (!mStyled || light != mLight)
 	{
 		mStyled = true;
@@ -141,15 +141,12 @@ void StatusBar::update(int deltaTime)
 	{
 		const int mode = topMode();
 #ifdef __ANDROID__
-		// the bar of Android is shown (transparent) or hidden to match. Its strip has the color of the theme of Android, and
-		// its icons are read over it, or over Home where there is no strip
+		// the bar of Android is shown (transparent) or hidden to match. Its icons are read over its strip, that only the library
+		// has, or over the screen
 		if (mode == 2 && mElapsed >= 1000)
-		{
 			mAndroidDark = AndroidBridge::darkTheme();
-			Renderer::setTopInsetColor(mAndroidDark ? 0x000000FF : 0xF0F0F0FF);
-		}
 
-		const bool darkIcons = Renderer::isTopInsetDrawn() ? !mAndroidDark : light;
+		const bool darkIcons = mOverStrip ? !mAndroidDark : light;
 		const int key = mode | (darkIcons ? 4 : 0);
 		if (key != mAppliedKey && AndroidBridge::statusBar(mode == 2, darkIcons) >= 0) // (not ready yet: it is asked again)
 			mAppliedKey = key;
@@ -283,7 +280,7 @@ void StatusBar::layout()
 		mPads->setSize(width, height);
 		mPads->setSpacing(height * 0.3f);
 		mPads->setHorizontalAlignment(ALIGN_RIGHT);
-		mPads->setPosition(W - margin - width, height * 0.3f);
+		mPads->setPosition(W - margin - width, Renderer::getTopInset() + height * 0.3f);
 	}
 	else
 	{
@@ -292,6 +289,12 @@ void StatusBar::layout()
 		mPads->setHorizontalAlignment(ALIGN_LEFT);
 		mPads->setPosition(margin, top);
 	}
+}
+
+void StatusBar::renderStrip(const Transform4x4f& parentTrans)
+{
+	Renderer::setMatrix(parentTrans);
+	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getTopInset(), mAndroidDark ? 0x000000FF : 0xF0F0F0FF);
 }
 
 void StatusBar::render(const Transform4x4f& parentTrans)

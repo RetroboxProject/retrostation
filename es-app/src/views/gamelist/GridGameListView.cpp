@@ -272,7 +272,7 @@ void GridGameListView::addPlaceholder()
 Vector3f GridGameListView::getLaunchTarget(Vector2f* size)
 {
 	Vector3f target = mDetails.getLaunchTarget(size);
-	if (target == Vector3f(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f, 0))
+	if (target == Vector3f(Renderer::getScreenWidth() / 2.0f, Renderer::getThemeHeight() / 2.0f, 0))
 	{
 		auto tile = mGrid.getSelectedTile();
 		if (tile != nullptr)

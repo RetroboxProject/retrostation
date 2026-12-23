@@ -1,11 +1,9 @@
 #include "guis/GuiSettings.h"
 
 #include "views/ViewController.h"
-#include "views/MainTabs.h"
 #include "Settings.h"
 #include "SystemData.h"
 #include "Window.h"
-#include "UiMetrics.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
 #include "guis/GuiTextEditPopup.h"
@@ -16,27 +14,6 @@
 #include "components/TextComponent.h"
 #include <algorithm>
 #include <cmath>
-
-class MenuBackArrow : public TextComponent
-{
-public:
-	MenuBackArrow(Window* window, const std::function<void()>& action)
-		: TextComponent(window, "‹", Font::get((int)UiMetrics::titleHeight(), UiMetrics::titleFont()->getPath()), statusTextColor(lightScheme()), ALIGN_CENTER), mAction(action) { }
-
-	bool onMouseClick(int button, bool pressed, int, int) override
-	{
-		if (button == 1 && pressed)
-		{
-			if (mAction)
-				mAction();
-			return true;
-		}
-		return button == 1;
-	}
-
-private:
-	std::function<void()> mAction;
-};
 
 static const int PAGE_SLIDE_TIME = 220; // ms that a page takes to come in
 
@@ -53,10 +30,7 @@ GuiSettings::GuiSettings(Window* window,
 
 	addChild(&mMenu);
 	if (page)
-	{
-		mBackButton = std::make_shared<MenuBackArrow>(window, [this] { closeAnimated(); });
-		addChild(mBackButton.get());
-	}
+		mMenu.setBackAction([this] { closeAnimated(); });
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
@@ -95,12 +69,6 @@ void GuiSettings::update(int deltaTime)
 	const float screenH = (float)Renderer::getScreenHeight();
 	if (!mKeepMenuPosition)
 		mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
-	if (mBackButton != nullptr)
-	{
-		// (on the left of the title)
-		mBackButton->setPosition(0, UiMetrics::titleTop());
-		mBackButton->setSize(mMenu.getTitleArea());
-	}
 
 	if (mSlideIn < PAGE_SLIDE_TIME)
 		mSlideIn += deltaTime;

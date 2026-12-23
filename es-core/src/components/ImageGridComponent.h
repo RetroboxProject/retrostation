@@ -1371,7 +1371,7 @@ void ImageGridComponent<T>::ensureVisibleTileExist()
 template<typename T>
 ImageGridComponent<T>::ImageGridComponent(Window* window) : IList<ImageGridData, T>(window), mScrollbar(window)
 {
-	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 	mCameraOffset = 0;
 	mTotalHeight = 0;
@@ -1837,7 +1837,7 @@ void ImageGridComponent<T>::applyTheme(const std::shared_ptr<ThemeData>& theme, 
 	// Apply theme to GuiComponent but not size property, which will be applied at the end of this function
 	GuiComponent::applyTheme(theme, view, element, properties ^ ThemeFlags::SIZE);
 
-	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screen = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 	mScrollbar.fromTheme(theme, view, element, "imagegrid");
 
@@ -1866,11 +1866,11 @@ void ImageGridComponent<T>::applyTheme(const std::shared_ptr<ThemeData>& theme, 
 		{
 			mAutoLayout = elem->get<Vector2f>("autoLayout");
 
-			float screenProportion = (float)Renderer::getScreenWidth() / (float)Renderer::getScreenHeight();
+			float screenProportion = (float)Renderer::getScreenWidth() / (float)Renderer::getThemeHeight();
 
 			if (properties & ThemeFlags::SIZE && elem->has("size"))
 			{
-				Vector2f scale = GuiComponent::getParent() ? GuiComponent::getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+				Vector2f scale = GuiComponent::getParent() ? GuiComponent::getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 				auto size = elem->get<Vector2f>("size") * scale;
 				if (size.y() != 0)
 					screenProportion = size.x() / size.y();

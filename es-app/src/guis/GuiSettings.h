@@ -138,7 +138,6 @@ protected:
 	virtual void OnTabChanged(int newIndex) { };
 
 	MenuComponent mMenu;
-	std::shared_ptr<GuiComponent> mBackButton;
 
 private:
 	void closeAnimated();

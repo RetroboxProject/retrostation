@@ -30,6 +30,7 @@ public:
 	void update(int deltaTime) override;
 
 	void onSizeChanged() override;
+	bool isPage() const override; // (as big as the screen: the frame of a menu that takes it whole)
 
 	void fitTo(Vector2f size, Vector3f position = Vector3f::Zero(), Vector2f padding = Vector2f::Zero());
 
@@ -72,6 +73,7 @@ private:
 	Vector2f mCornerSize;
 	unsigned int mEdgeColor;
 	unsigned int mCenterColor;
+	unsigned int mPageColor = 0; // of the frame of a menu, that hides what is behind when it is a page
 	std::shared_ptr<TextureResource> mTexture;
 	bool mTextureLoaded;
 	

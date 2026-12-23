@@ -38,9 +38,7 @@ HomeView::HomeView(Window* window)
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
-	// Home goes under the transparent bar of Android too, so it has the whole window
-	setPosition(0.0f, (float)-Renderer::getTopInset());
-	setSize((float)Renderer::getScreenWidth(), (float)(Renderer::getScreenHeight() + Renderer::getTopInset()));
+	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	reload();
 }

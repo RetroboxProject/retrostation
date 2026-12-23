@@ -1,5 +1,6 @@
 #include "ThemeData.h"
 
+#include "ImageIO.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "components/NinePatchComponent.h"
@@ -2442,6 +2443,19 @@ std::string ThemeData::getThemeFromCurrentSet(const std::string& system)
 	return set->second.getThemePath(system);
 }
 
+// The pixel in the middle of an image (white when it cannot be read)
+static unsigned int centerPixel(const std::string& path)
+{
+	const ResourceData data = ResourceManager::getInstance()->getFileData(path);
+	size_t width = 0, height = 0;
+	std::unique_ptr<unsigned char[]> pixels(data.ptr == nullptr ? nullptr : ImageIO::loadFromMemoryRGBA32(data.ptr.get(), data.length, width, height));
+	if (pixels == nullptr || width == 0 || height == 0)
+		return 0xFFFFFFFF;
+
+	const unsigned char* pixel = &pixels[(height / 2 * width + width / 2) * 4];
+	return pixel[0] << 24 | pixel[1] << 16 | pixel[2] << 8 | pixel[3];
+}
+
 ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 {
 	Title.font = Font::get(FONT_SIZE_LARGE, Font::getDefaultPath(), true);
@@ -2492,6 +2506,12 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 		ThemeData::parseCustomShader(elem, &Background.shader, "fadeShader");
 		ThemeData::parseCustomShader(elem, &Background.menuShader, "menuShader");
 	}
+
+	// (the image is drawn multiplied by the color)
+	const unsigned int pixel = centerPixel(Background.path);
+	mPageColor = 0xFF;
+	for (int shift = 8; shift <= 24; shift += 8)
+		mPageColor |= ((pixel >> shift & 0xFF) * (Background.centerColor >> shift & 0xFF) / 255) << shift;
 
 	elem = theme->getElement("menu", "menutitle", "menuText");
 	if (elem)

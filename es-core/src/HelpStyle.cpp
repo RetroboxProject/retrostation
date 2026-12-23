@@ -2,7 +2,7 @@
 
 #include "resources/Font.h"
 #include "renderers/Renderer.h"
-#include <cmath>
+#include <algorithm>
 
 HelpStyle::HelpStyle()
 {
@@ -29,7 +29,7 @@ void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::s
 	if (elem)
 	{
 		if (elem->has("pos"))
-			position = elem->get<Vector2f>("pos") * Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+			position = Vector2f(0.0f, (float)Renderer::getTopInset()) + elem->get<Vector2f>("pos") * Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 
 		if (elem->has("origin"))
 			origin = elem->get<Vector2f>("origin");
@@ -53,10 +53,10 @@ void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::s
 
 		if (elem->has("fontPath") || elem->has("fontSize"))
 		{
-			auto themedFont = Font::getFromTheme(elem, ThemeFlags::ALL, font);
-			const float scale = Renderer::ScreenSettings::fontScale();
-			const int size = (int)std::round(themedFont->getSize() / (scale > 0.0f ? scale : 1.0f));
-			const std::string path = themedFont->getPath();
+			// (of the whole screen: the help has the same size in the library, the only one that keeps the rest of this style)
+			const float screen = (float)std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth());
+			const int size = elem->has("fontSize") ? (int)(elem->get<float>("fontSize") * screen) : FONT_SIZE_SMALL;
+			const std::string path = elem->has("fontPath") ? elem->get<std::string>("fontPath") : font->getPath();
 			const bool condensed = path.find("condensed") != std::string::npos || path.find("Condensed") != std::string::npos;
 			font = Font::get(size, condensed ? FONT_PATH_CONDENSED : FONT_PATH_REGULAR);
 		}

@@ -564,7 +564,7 @@ static GuiComponent* findGameMedia(GuiComponent* comp)
 
 Vector3f DetailedContainer::getLaunchTarget(Vector2f* size)
 {
-	Vector3f target(Renderer::getScreenWidth() / 2.0f, Renderer::getScreenHeight() / 2.0f, 0);
+	Vector3f target(Renderer::getScreenWidth() / 2.0f, Renderer::getThemeHeight() / 2.0f, 0);
 	GuiComponent* media = nullptr;
 
 	if (mVideo != nullptr && mVideo->isVisible())
@@ -605,7 +605,7 @@ Vector3f DetailedContainer::getLaunchTarget(Vector2f* size)
 	return target;
 }
 
-#define GRIDPADDING Renderer::getScreenHeight() * 0.004f
+#define GRIDPADDING Renderer::getThemeHeight() * 0.004f
 
 void DetailedContainer::createFolderGrid(Vector2f targetSize, std::vector<std::string> thumbs)
 {

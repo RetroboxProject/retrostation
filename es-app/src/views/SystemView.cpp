@@ -54,7 +54,7 @@ SystemView::SystemView(Window* window) : GuiComponent(window),
 	mPressedCursor = -1;
 	mPressedPoint = Vector2i(-1, -1);
 
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	populate();
 }
 
@@ -1191,7 +1191,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 
 	int extrasCenter = (int)mExtrasCamOffset;
 
-	Renderer::pushClipRect(Vector2i::Zero(), Vector2i((int)mSize.x(), (int)mSize.y()));
+	Renderer::pushClipRect(Vector2i::Zero(), Vector2i(Renderer::getScreenWidth(), Renderer::getScreenHeight()));
 
 	std::unordered_set<std::string> allPaths;
 	std::unordered_set<std::string> paths;
@@ -1268,7 +1268,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 						extra->setOpacity(opa);
 					}
 				}
-				else if (extra->isKindOf<ImageComponent>() && ((ImageComponent*)extra)->isTiled() && extra->getPosition() == Vector3f::Zero() && extra->getSize() == Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight()))
+				else if (extra->isKindOf<ImageComponent>() && ((ImageComponent*)extra)->isTiled() && extra->getPosition() == Vector3f::Zero() && extra->getSize() == Vector2f(Renderer::getScreenWidth(), Renderer::getThemeHeight()))
 					extra->render(trans);
 			}
 			else if (extra->isKindOf<TextComponent>() && allValues.find(value) == allValues.cend())
@@ -1371,7 +1371,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 						extra->setOpacity(opa);
 						continue;
 					}
-					else if (extra->isKindOf<ImageComponent>() && ((ImageComponent*)extra)->isTiled() && extra->getPosition() == Vector3f::Zero() && extra->getSize() == Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight()))
+					else if (extra->isKindOf<ImageComponent>() && ((ImageComponent*)extra)->isTiled() && extra->getPosition() == Vector3f::Zero() && extra->getSize() == Vector2f(Renderer::getScreenWidth(), Renderer::getThemeHeight()))
 					{
 						auto opa = extra->getOpacity();
 						extra->setOpacity((1.0f - mExtrasFadeOpacity) * opa);

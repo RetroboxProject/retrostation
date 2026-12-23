@@ -190,8 +190,6 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (button != 1)
 		return false;
 
-	y -= (int)mPosition.y();
-
 	// choosing the color of the background: a touch is a tap when it is let go
 	if (mColorMode)
 	{
@@ -356,7 +354,6 @@ void HomeView::onMouseMove(int x, int y)
 	if (mColorMode)
 		return;
 
-	y -= (int)mPosition.y();
 	mDockHover = dockAt(x, y);
 	mHandleHover = mPointer.pressed ? -1 : handleAt(x, y);
 

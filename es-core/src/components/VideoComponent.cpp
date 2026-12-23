@@ -255,7 +255,7 @@ void VideoComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const s
 
 	if (properties & ThemeFlags::SIZE)
 	{
-		Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+		Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 		Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 
 		if (elem->has("size"))

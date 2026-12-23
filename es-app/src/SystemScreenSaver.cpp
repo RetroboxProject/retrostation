@@ -308,7 +308,7 @@ void SystemScreenSaver::renderScreenSaver()
 	{
 		// Render black background
 		Renderer::setMatrix(Transform4x4f::Identity());
-		Renderer::drawFullScreen(0x000000FF);
+		Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), 0x000000FF, 0x000000FF);
 
 		// Only render the video if the state requires it
 		if ((int)mState >= STATE_FADE_IN_VIDEO)
@@ -323,7 +323,7 @@ void SystemScreenSaver::renderScreenSaver()
 	{
 		// Render black background
 		Renderer::setMatrix(transform);
-		Renderer::drawFullScreen(0x000000FF);
+		Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), 0x000000FF);
 
 		if (mFadingImageScreensaver != nullptr)		
 			mFadingImageScreensaver->render(transform);
@@ -336,7 +336,7 @@ void SystemScreenSaver::renderScreenSaver()
 				unsigned int opacity = 255 - (unsigned char)(mOpacity * 255);
 													
 				Renderer::setMatrix(transform);
-				Renderer::drawFullScreen(0x00000000 | opacity);
+				Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), 0x00000000 | opacity);
 				mImageScreensaver->setOpacity(opacity);
 				mImageScreensaver->render(transform);
 			}
@@ -350,7 +350,7 @@ void SystemScreenSaver::renderScreenSaver()
 		// "fade" (also forced while a game runs) darkens progressively
 		if (mBlack && mBlackAlpha < 1.0f)
 			color = (unsigned int)(mBlackAlpha * 255.0f);
-		Renderer::drawFullScreen(color);
+		Renderer::drawRect(0.0f, 0.0f, Renderer::getScreenWidth(), Renderer::getScreenHeight(), color, color);
 	}
 }
 

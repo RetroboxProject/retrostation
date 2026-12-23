@@ -1019,7 +1019,7 @@ void VideoVlcComponent::onShow()
 
 ThemeData::ThemeElement::Property VideoVlcComponent::getProperty(const std::string name)
 {
-	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	
 	if (Utils::String::startsWith(name, "shader."))
 	{
@@ -1049,7 +1049,7 @@ ThemeData::ThemeElement::Property VideoVlcComponent::getProperty(const std::stri
 
 void VideoVlcComponent::setProperty(const std::string name, const ThemeData::ThemeElement::Property& value)
 {
-	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f scale = getParent() ? getParent()->getSize() : Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	
 	if (value.type == ThemeData::ThemeElement::Property::PropertyType::Pair && (name == "maxSize" || name == "minSize"))
 	{

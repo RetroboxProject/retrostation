@@ -62,6 +62,7 @@ public:
 	bool input(InputConfig* config, Input input) override;
 	void textInput(const char* text) override;
 	void onSizeChanged() override;
+	bool isPage() const override { return true; }
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 

@@ -60,7 +60,7 @@ namespace WindowFocus
 	inline void drawBlank(bool swapBuffers)
 	{
 		Renderer::setMatrix(Transform4x4f::Identity());
-		Renderer::drawFullScreen(0x000000FF);
+		Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x000000FF);
 
 		if (swapBuffers)
 			Renderer::swapBuffers();

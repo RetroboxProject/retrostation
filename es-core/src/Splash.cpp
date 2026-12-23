@@ -20,6 +20,7 @@ Splash::Splash(Window* window, const std::string image, bool fullScreenBackGroun
 	bool useOldSplashLayout = OLD_SPLASH_LAYOUT;
 
 	// Theme
+	Renderer::WholeScreen whole;
 	auto theme = std::make_shared<ThemeData>();
 
 	std::string themeFilePath = fullScreenBackGround ? ":/splash.xml" : ":/gamesplash.xml";
@@ -269,7 +270,7 @@ void Splash::render(float opacity, bool swapBuffers)
 
 	Transform4x4f trans = Transform4x4f::Identity();
 	Renderer::setMatrix(trans);
-	Renderer::drawFullScreen((mBackgroundColor & 0xFFFFFF00) | alpha);
+	Renderer::drawRect(0, 0, Renderer::getScreenWidth(), Renderer::getScreenHeight(), (mBackgroundColor & 0xFFFFFF00) | alpha);
 
 	for (auto extra : mExtras)
 		extra->setOpacity(alpha);

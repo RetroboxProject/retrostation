@@ -105,7 +105,7 @@ public:
 		text->setGlowColor(glowColor);
 		text->setGlowSize(glowSize);
 		text->setAutoScroll(autoScroll);
-		text->setFont(fontPath, fontSize * Math::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()));
+		text->setFont(fontPath, fontSize * Math::min(Renderer::getThemeHeight(), Renderer::getScreenWidth()));
 	}
 	
 	bool Loaded;

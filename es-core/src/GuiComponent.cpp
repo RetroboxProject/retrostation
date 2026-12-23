@@ -1,7 +1,7 @@
 #include "GuiComponent.h"
 
 unsigned int statusTextColor(bool light);
-bool lightScheme();
+bool lightInFront(Window* window);
 
 #include "animations/Animation.h"
 #include "animations/AnimationController.h"
@@ -747,8 +747,8 @@ void GuiComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std
 	if (!elem)
 		return;
 
-	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 	Vector2f offset = Vector2f(clientRectangle.x(), clientRectangle.y());
 
@@ -879,7 +879,7 @@ void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, 
 {
 	if (!keepHelpStyle())
 	{
-		style.iconColor = statusTextColor(lightScheme());
+		style.iconColor = statusTextColor(lightInFront(mWindow));
 		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
 		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.965f);
 		style.origin = Vector2f(0.0f, 0.0f);
@@ -900,6 +900,11 @@ void GuiComponent::updateHelpPrompts()
 		std::vector<HelpPrompt> prompts = getHelpPrompts();
 		setWindowHelpPrompts(prompts, getHelpStyle());
 	}
+}
+
+bool GuiComponent::isPage() const
+{
+	return std::any_of(mChildren.cbegin(), mChildren.cend(), [](const GuiComponent* child) { return child->isPage(); });
 }
 
 HelpStyle GuiComponent::getHelpStyle()
@@ -1035,8 +1040,8 @@ ThemeData::ThemeElement::Property GuiComponent::getProperty(const std::string na
 			return getParent()->getProperty(name);
 	}
 
-	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 	// Vector2f offset = Vector2f(clientRectangle.x(), clientRectangle.y());
 
@@ -1107,8 +1112,8 @@ ThemeData::ThemeElement::Property GuiComponent::getProperty(const std::string na
 
 void GuiComponent::setProperty(const std::string name, const ThemeData::ThemeElement::Property& value)
 {
-	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 	Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 	Vector2f offset = Vector2f(clientRectangle.x(), clientRectangle.y());
 
