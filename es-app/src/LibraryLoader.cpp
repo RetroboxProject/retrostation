@@ -9,6 +9,8 @@
 #include "SystemLoader.h"
 #include "Window.h"
 #include "components/AsyncNotificationComponent.h"
+#include "romm/RommSaves.h"
+#include "romm/RommSync.h"
 #include "views/ViewController.h"
 
 #include <SDL_timer.h>
@@ -41,8 +43,7 @@ namespace
 
 		sNextTry = SDL_GetTicks() + RETRY_MS;
 
-		const int cores = (int)std::thread::hardware_concurrency();
-		if (sFailed || cores < 2 || !Settings::ThreadedLoading() || GameSession::isProcessSession() || !ViewController::libraryReadable())
+		if (sFailed || !LibraryLoader::available() || GameSession::isProcessSession() || !ViewController::libraryReadable())
 			return;
 
 		sLoader.reset(new SystemLoader());
@@ -54,17 +55,33 @@ namespace
 		}
 
 		LOG(LogInfo) << "LibraryLoader: reading the games in the background";
-		sLoader->start(-(cores / 2)); // (the other half is for the interface)
+		sLoader->start(-(int)(std::thread::hardware_concurrency() / 2)); // (the other half is for the interface)
 
 		sNotification = window->createAsyncNotificationComponent();
 		sNotification->updateTitle(_("LOADING GAMELISTS"));
 	}
 }
 
+bool LibraryLoader::available()
+{
+	return std::thread::hardware_concurrency() > 1 && Settings::ThreadedLoading();
+}
+
 void LibraryLoader::update(Window* window)
 {
 	if (!ViewController::libraryDeferred())
+	{
+		// what works on the games by itself begins when they are there (no-op unless RomM is enabled and paired)
+		static bool started = false;
+		if (!started)
+		{
+			started = true;
+			Romm::RommSync::start(window);
+			Romm::RommSaves::recoverAsync(window);
+		}
+
 		return;
+	}
 
 	if (sLoader == nullptr)
 	{

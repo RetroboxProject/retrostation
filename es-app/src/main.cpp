@@ -1,7 +1,6 @@
 //EmulationStation, a graphical front-end for ROM browsing. Created by Alec "Aloshi" Lofquist.
 //http://www.aloshi.com
 #include "romm/RommSync.h"
-#include "romm/RommSaves.h"
 #include "romm/RommPlaySessions.h"
 #include "romm/RommMediaCache.h"
 #ifdef BATOCERA
@@ -872,11 +871,12 @@ int main(int argc, char* argv[])
 	// without Retrobox the list of systems is made from the folder of the ROMs
 	RomsFolder::ensureGenerated();
 
-	// Android: the games are looked for behind Home, once the media scanner has finished with the card (see LibraryLoader). Not
-	// when the frontend starts in the library, or has no sections: there it is the first thing that is asked for.
-	bool deferLibrary = false;
-#ifdef __ANDROID__
-	deferLibrary = Settings::getInstance()->getBool("MainTabs") && Settings::getInstance()->getString("StartupSection") != "library";
+	// The games are looked for behind Home (see LibraryLoader). Not when the frontend starts in the library, or has no sections:
+	// there it is the first thing that is asked for.
+	bool deferLibrary = Settings::getInstance()->getBool("MainTabs") && Settings::getInstance()->getString("StartupSection") != "library";
+#ifndef __ANDROID__
+	// (on Android always: the media scanner has to finish with the card first)
+	deferLibrary = deferLibrary && LibraryLoader::available() && !Settings::getInstance()->getBool("PreloadUI");
 #endif
 
 	if (deferLibrary)
@@ -917,10 +917,6 @@ int main(int argc, char* argv[])
 
 	NetworkThread* nthread = new NetworkThread(&window);
 	HttpServerThread httpServer(&window);
-
-	// RomM library synchronization in the background (no-op unless RomM is enabled and paired)
-	Romm::RommSync::start(&window);
-	Romm::RommSaves::recoverAsync(&window);
 
 	// tts
 	TextToSpeech::getInstance()->enable(Settings::getInstance()->getBool("TTS"), false);

@@ -291,8 +291,8 @@ bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const s
 	return true;
 }
 
-// The games were read behind Home: the views that show them follow, and nothing else moves. The library itself is made when
-// it is asked for (see goToTab)
+// The games were read behind Home: the views that show them follow, and nothing else moves. The library goes to its first
+// screen when it is asked for (see makeLibrary), but what it takes to make its view is done here, not while it comes in
 void ViewController::libraryLoaded()
 {
 	sLibraryDeferred = false;
@@ -301,6 +301,8 @@ void ViewController::libraryLoaded()
 	GalleryView::libraryChanged();
 	if (mTab == TAB_STATS)
 		mStatsView->onShow(); // (they are counted when it is shown)
+	if (!libraryUnavailable())
+		getSystemListView();
 }
 
 // What was asked for when the games had to be read: the library (without the move between tabs: the picture of loading was
@@ -1934,7 +1936,7 @@ void ViewController::update(int deltaTime)
 		}
 
 		// (the time that has gone; a fade is the same as the one between the screens of the game lists)
-		mTabProgress += deltaTime;
+		mTabProgress += std::min(deltaTime, SECTION_FRAME_MAX);
 		if (mTabStyle == "slide")
 		{
 			if (mTabProgress >= SECTION_SLIDE_TIME)
@@ -2089,7 +2091,7 @@ void ViewController::render(const Transform4x4f& parentTrans)
 void ViewController::preload()
 {
 	bool preloadUI = Settings::getInstance()->getBool("PreloadUI");
-	if (!preloadUI)
+	if (!preloadUI || sLibraryDeferred)
 		return;
 
 	mWindow->renderSplashScreen(_("Preloading UI"), 0);
