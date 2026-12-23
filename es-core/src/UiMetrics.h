@@ -30,11 +30,12 @@ namespace UiMetrics
 	inline float asFraction(float pixels) { return pixels / (float)std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()); }
 
 	// The font of what is not a menu nor the library, whose fonts are the ones of the theme: the main screens, the help and the
-	// notifications are always in Nunito. The sizes, as a fraction of the screen, are the ones of the menus of the default theme
+	// notifications are always in Nunito (condensed for the help and the small texts that are short of room). The sizes, as a
+	// fraction of the screen, are the ones of the menus of the default theme
 	constexpr float TITLE = 0.034f, TEXT = 0.026f, TEXT_SMALL = 0.022f;
-	inline std::shared_ptr<Font> uiFont(float size)
+	inline std::shared_ptr<Font> uiFont(float size, const std::string& path = Font::getDefaultPath())
 	{
-		return Font::get((int)(size * std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth())), Font::getDefaultPath(), true);
+		return Font::get((int)(size * std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth())), path, true);
 	}
 
 	// A font in a size in pixels (they are scaled when they are made, which is taken back here)

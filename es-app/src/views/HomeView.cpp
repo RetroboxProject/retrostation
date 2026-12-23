@@ -515,7 +515,7 @@ void HomeView::relayoutTiles(bool reuse)
 			return t;
 		};
 
-		const auto words = [&](float tx, float ty, float tw, float th, Alignment horizontal, const char* font = FONT_PATH_REGULAR)
+		const auto words = [&](float tx, float ty, float tw, float th, Alignment horizontal, const char* font = FONT_PATH_CONDENSED)
 		{
 			auto t = text(wordSize, tx, ty, tw, th, horizontal);
 			t->setFont(UiMetrics::inPixels(font, wordSize));
@@ -708,7 +708,7 @@ void HomeView::relayoutInfo()
 	mInfoName->setPosition(x, top);
 	mInfoName->setSize(w, nameH);
 
-	mInfoDetail->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
+	mInfoDetail->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL, FONT_PATH_CONDENSED));
 	mInfoDetail->setHorizontalAlignment(ALIGN_LEFT);
 	mInfoDetail->setVerticalAlignment(ALIGN_CENTER);
 	mInfoDetail->setPosition(x, top + nameH);

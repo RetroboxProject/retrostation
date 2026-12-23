@@ -472,7 +472,7 @@ void AppsView::relayoutItems()
 		item.icon->setMaxSize(side, side);
 		item.icon->setOrigin(0.5f, 0.5f);
 
-		item.label->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
+		item.label->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL, FONT_PATH_CONDENSED));
 		item.label->setText(item.name);
 
 		// the hidden ones, when they are shown, are dimmed

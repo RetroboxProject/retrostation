@@ -391,7 +391,7 @@ void GameView::relayout()
 	const float minScale = std::min(1.0f, std::max(0.6f, UiMetrics::small() / (float)readingFont->getSize()));
 	for (float scale = 1.0f; scale >= minScale - 0.001f; scale -= 0.05f)
 	{
-		factFont = Font::get((int)(readingFont->getSize() * scale));
+		factFont = Font::get((int)(readingFont->getSize() * scale), FONT_PATH_CONDENSED);
 		if (shown * (factFont->getHeight() * 2.1f + H * 0.012f) <= available)
 			break;
 	}
