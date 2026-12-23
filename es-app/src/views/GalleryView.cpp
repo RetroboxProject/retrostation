@@ -130,13 +130,13 @@ void GalleryView::relayout()
 	mTop = topSpace;
 
 	float nameH = std::max(16.0f, H * 0.045f);
-	mName->setFont(Font::get((int)(nameH * 0.7f), theme->Title.font->getPath()));
+	mName->setFont(Font::get((int)(nameH * 0.7f)));
 	mName->setHorizontalAlignment(ALIGN_CENTER);
 	mName->setVerticalAlignment(ALIGN_CENTER);
 	mName->setPosition(margin, H - bottomSpace + H * 0.01f);
 	mName->setSize(width, nameH);
 
-	mCount->setFont(theme->TextSmall.font);
+	mCount->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
 	mCount->setHorizontalAlignment(ALIGN_CENTER);
 	mCount->setVerticalAlignment(ALIGN_CENTER);
 	mCount->setPosition(margin, H - bottomSpace + H * 0.01f + nameH);
@@ -144,16 +144,16 @@ void GalleryView::relayout()
 
 	placeTitle(mTitle.get());
 
-	mHeader->setFont(theme->Text.font);
+	mHeader->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
 	mHeader->setColor(theme->Text.color);
 	mHeader->setHorizontalAlignment(ALIGN_LEFT);
 	mHeader->setVerticalAlignment(ALIGN_CENTER);
-	mHeaderCount->setFont(theme->TextSmall.font);
+	mHeaderCount->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
 	mHeaderCount->setColor(faintText(0xA0));
 	mHeaderCount->setHorizontalAlignment(ALIGN_RIGHT);
 	mHeaderCount->setVerticalAlignment(ALIGN_CENTER);
 
-	mEmpty->setFont(theme->Text.font);
+	mEmpty->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
 	mEmpty->setPosition(0, H * 0.45f);
 	mEmpty->setSize(W, H * 0.1f);

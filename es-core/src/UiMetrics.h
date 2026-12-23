@@ -29,13 +29,27 @@ namespace UiMetrics
 	// `size` as a fraction of the screen, as the fonts of the themes take it
 	inline float asFraction(float pixels) { return pixels / (float)std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()); }
 
+	// The font of what is not a menu nor the library, whose fonts are the ones of the theme: the main screens, the help and the
+	// notifications are always in Nunito. The sizes, as a fraction of the screen, are the ones of the menus of the default theme
+	constexpr float TITLE = 0.034f, TEXT = 0.026f, TEXT_SMALL = 0.022f;
+	inline std::shared_ptr<Font> uiFont(float size)
+	{
+		return Font::get((int)(size * std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth())), Font::getDefaultPath(), true);
+	}
+
+	// A font in a size in pixels (they are scaled when they are made, which is taken back here)
+	inline std::shared_ptr<Font> inPixels(const std::string& path, float pixels)
+	{
+		return Font::get((int)std::ceil(pixels / std::max(0.01f, Renderer::ScreenSettings::fontScale())), path);
+	}
+
 	// The same font, no smaller than `pixels` (never smaller than it was)
 	inline std::shared_ptr<Font> atLeast(const std::shared_ptr<Font>& font, float pixels)
 	{
-		if (font == nullptr || (float)font->getSize() >= pixels)
+		if (font == nullptr || (float)font->getSize() >= std::floor(pixels))
 			return font;
 
-		return Font::get((int)pixels, font->getPath());
+		return inPixels(font->getPath(), std::floor(pixels));
 	}
 
 	// The layout of whatever takes the whole screen (the sections, the pages of the menus, the task screen), which is the one of
@@ -51,7 +65,7 @@ namespace UiMetrics
 
 	inline std::shared_ptr<Font> titleFont()
 	{
-		return Font::get((int)std::max(12.0f, titleHeight() * 0.76f), ThemeData::getMenuTheme()->Title.font->getPath());
+		return Font::get((int)std::max(12.0f, titleHeight() * 0.76f));
 	}
 }
 

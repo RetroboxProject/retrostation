@@ -915,6 +915,7 @@ HelpStyle GuiComponent::getHelpStyle()
 	{
 		std::shared_ptr<ThemeData> theme = std::shared_ptr<ThemeData>(ThemeData::getDefaultTheme(), [](ThemeData*) { });
 		style.applyTheme(theme, "system");
+		style.font = HelpStyle().font;
 	}
 
 	return style;

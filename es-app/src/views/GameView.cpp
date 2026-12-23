@@ -338,7 +338,7 @@ void GameView::relayout()
 	mLogo->setPosition(margin + pad, top + pad);
 	mLogo->setMaxSize(leftW - 2 * pad - iconsW, logoH);
 
-	mTitle->setFont(theme->Title.font);
+	mTitle->setFont(UiMetrics::uiFont(UiMetrics::TITLE));
 	mTitle->setText(mGameName);
 	mTitle->setHorizontalAlignment(ALIGN_LEFT);
 	mTitle->setVerticalAlignment(ALIGN_CENTER);
@@ -351,7 +351,7 @@ void GameView::relayout()
 	float bar = W * 0.006f;
 	// for a screen seen from the couch: the description is a little larger than the text of the menus, and the data
 	// (labels and values) are as large as it is
-	auto readingFont = Font::get((int)std::max(theme->Text.font->getSize() * 1.2f, UiMetrics::medium()), theme->Text.font->getPath());
+	auto readingFont = Font::get((int)std::max(UiMetrics::uiFont(UiMetrics::TEXT)->getSize() * 1.2f, UiMetrics::medium()));
 	mDescription->setFont(readingFont);
 	mDescription->setText(mGame != nullptr ? mGame->getMetadata(MetaDataId::Desc) : "");
 	mDescription->setHorizontalAlignment(ALIGN_LEFT);
@@ -391,7 +391,7 @@ void GameView::relayout()
 	const float minScale = std::min(1.0f, std::max(0.6f, UiMetrics::small() / (float)readingFont->getSize()));
 	for (float scale = 1.0f; scale >= minScale - 0.001f; scale -= 0.05f)
 	{
-		factFont = Font::get((int)(readingFont->getSize() * scale), readingFont->getPath());
+		factFont = Font::get((int)(readingFont->getSize() * scale));
 		if (shown * (factFont->getHeight() * 2.1f + H * 0.012f) <= available)
 			break;
 	}
@@ -421,7 +421,7 @@ void GameView::relayout()
 	}
 
 	// the buttons
-	mResumeText->setFont(theme->Text.font);
+	mResumeText->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
 	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + (!mInfo || isOpenGame() ? _("RESUME") : _("PLAY")));
 	mResumeText->setHorizontalAlignment(ALIGN_CENTER);
 	mResumeText->setVerticalAlignment(ALIGN_CENTER);
@@ -448,7 +448,7 @@ void GameView::relayout()
 		}
 	}
 
-	mEmpty->setFont(UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small()));
+	mEmpty->setFont(UiMetrics::atLeast(UiMetrics::uiFont(UiMetrics::TEXT_SMALL), UiMetrics::small()));
 
 	clampScroll();
 	ensureThumbVisible();
@@ -1034,7 +1034,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 			glyph.render(trans);
 
 			TextComponent label(mWindow);
-			auto labelFont = UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small());
+			auto labelFont = UiMetrics::atLeast(UiMetrics::uiFont(UiMetrics::TEXT_SMALL), UiMetrics::small());
 			label.setFont(labelFont);
 			label.setText(_("VIDEO"));
 			label.setColor(0xFFFFFFFF);

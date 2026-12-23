@@ -43,7 +43,7 @@ private:
 
 	void rebuild();
 	void addBox(float x, float y, float w, float h, unsigned int color, bool volume = false);
-	void addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color, bool title = false);
+	void addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color);
 	void openOptions();
 	void scrollBy(int lines);
 	void close();

@@ -1,5 +1,6 @@
 #include "AsyncNotificationComponent.h"
 #include "ThemeData.h"
+#include "UiMetrics.h"
 #include "components/ImageComponent.h"
 #include "components/NinePatchComponent.h"
 #include "components/TextComponent.h"
@@ -11,22 +12,6 @@
 #include <cmath>
 
 #define PADDING_PX  (Renderer::getScreenWidth()*0.01)
-
-namespace
-{
-	// A font of this path and size in pixels (the sizes of the fonts are scaled when they are made)
-	std::shared_ptr<Font> fontOf(const std::string& path, int pixels)
-	{
-		const float scale = std::max(0.01f, Renderer::ScreenSettings::fontScale());
-		return Font::get((int)std::ceil(pixels / scale), path);
-	}
-
-	// The font, or the same one at the least size in pixels
-	std::shared_ptr<Font> atLeast(const std::shared_ptr<Font>& font, int pixels)
-	{
-		return font->getSize() >= pixels ? font : fontOf(font->getPath(), pixels);
-	}
-}
 
 AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool actionLine)
 	: GuiComponent(window)
@@ -45,34 +30,14 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 
 	auto theme = ThemeData::getMenuTheme();
 
-	// the text is never smaller than the one of the clock, whatever the theme says; on screens under 1080 lines
-	// that least size shrinks with them (to 0.7 at 756 lines or less), or the notifications are too big for the screen
-	const float shrink = std::min(1.0f, std::max(0.7f, (float)Renderer::getScreenHeight() / 1080.0f));
-	const std::shared_ptr<Font> minimumFont = atLeast(theme->TextSmall.font, (int)(window->getClockFontSize() * shrink));
-	const std::shared_ptr<Font> bodyFont = minimumFont->getSize() > theme->Text.font->getSize() ? theme->Text.font : minimumFont;
+	// (the same everywhere, whatever the theme and wherever it comes up)
+	const std::shared_ptr<Font> bodyFont = UiMetrics::uiFont(UiMetrics::TEXT);
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
 	mMinTextWidth = bodyFont->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
 	mStdTextWidth = mMinTextWidth;
 
-	// the title is bold: the bold of the same font when it has one, else Noto Sans Bold, else the normal font
-	std::shared_ptr<Font> titleFont = bodyFont;
-	{
-		std::string path = bodyFont->getPath();
-		std::string bold;
-		const size_t pos = path.find("Regular");
-		if (pos != std::string::npos)
-		{
-			bold = path;
-			bold.replace(pos, 7, "Bold");
-		}
-
-		if (bold.empty() || !ResourceManager::getInstance()->fileExists(bold))
-			bold = Font::getNotoSansPath(true);
-
-		if (!bold.empty() && ResourceManager::getInstance()->fileExists(bold))
-			titleFont = fontOf(bold, bodyFont->getSize());
-	}
+	const std::shared_ptr<Font> titleFont = UiMetrics::inPixels(FONT_PATH_BOLD, bodyFont->getSize());
 
 	mLines[0] = new TextComponent(mWindow, "", titleFont, theme->TextSmall.color, ALIGN_LEFT);
 	mLines[1] = new TextComponent(mWindow, "", bodyFont, theme->Text.color, ALIGN_LEFT);

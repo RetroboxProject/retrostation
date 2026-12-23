@@ -128,12 +128,10 @@ void StatsView::addBox(float x, float y, float w, float h, unsigned int color, b
 	(mScrolling ? mScrollBoxes : mBoxes).push_back({ x, y, w, h, color, uiRadius(), volume });
 }
 
-void StatsView::addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color, bool title)
+void StatsView::addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color)
 {
-	auto theme = ThemeData::getMenuTheme();
-
 	std::unique_ptr<TextComponent> t(new TextComponent(mWindow));
-	t->setFont(Font::get((int)std::max(8.0f, size), (title ? theme->Title.font : theme->Text.font)->getPath()));
+	t->setFont(Font::get((int)std::max(8.0f, size)));
 	t->setHorizontalAlignment((Alignment)align);
 	t->setVerticalAlignment(ALIGN_CENTER);
 	t->setColor(color);
@@ -236,8 +234,8 @@ void StatsView::rebuild()
 	{
 		const float x = col(i);
 		addBox(x, rowOneY, colW, rowOneH, bigs[i].color, true);
-		addText(bigs[i].head, x + colW * 0.06f, rowOneY + rowOneH * 0.08f, colW * 0.88f, rowOneH * 0.2f, rowOneH * 0.14f, ALIGN_LEFT, white, true);
-		addText(bigs[i].value, x + colW * 0.06f, rowOneY + rowOneH * 0.28f, colW * 0.88f, rowOneH * 0.42f, rowOneH * 0.34f, ALIGN_LEFT, white, true);
+		addText(bigs[i].head, x + colW * 0.06f, rowOneY + rowOneH * 0.08f, colW * 0.88f, rowOneH * 0.2f, rowOneH * 0.14f, ALIGN_LEFT, white);
+		addText(bigs[i].value, x + colW * 0.06f, rowOneY + rowOneH * 0.28f, colW * 0.88f, rowOneH * 0.42f, rowOneH * 0.34f, ALIGN_LEFT, white);
 		addText(bigs[i].foot, x + colW * 0.06f, rowOneY + rowOneH * 0.72f, colW * 0.88f, rowOneH * 0.18f, rowOneH * 0.12f, ALIGN_LEFT, 0xFFFFFFC8);
 	}
 
@@ -246,7 +244,7 @@ void StatsView::rebuild()
 		const float x = col(2) + colW * 0.06f, y = rowOneY + rowOneH * 0.76f, w = colW * 0.88f, h = rowOneH * 0.08f;
 		addBox(x, y, w, h, 0xFFFFFF50);
 		addBox(x, y, w * percent / 100.0f, h, 0xFFFFFFFF);
-		addText(std::to_string(percent) + "%", x, rowOneY + rowOneH * 0.5f, w, rowOneH * 0.22f, rowOneH * 0.14f, ALIGN_RIGHT, white, true);
+		addText(std::to_string(percent) + "%", x, rowOneY + rowOneH * 0.5f, w, rowOneH * 0.22f, rowOneH * 0.14f, ALIGN_RIGHT, white);
 	}
 
 	// the lists: they scroll in the room that is left under the numbers
@@ -296,7 +294,7 @@ void StatsView::rebuild()
 	auto panel = [&](int i, const std::string& head)
 	{
 		addBox(col(i), 0, colW, panelH, (text & 0xFFFFFF00) | (lightScheme() ? 0x1C : 0x14), true);
-		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, rowOneH * 0.14f, ALIGN_LEFT, text, true);
+		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, rowOneH * 0.14f, ALIGN_LEFT, text);
 	};
 
 	auto rowY = [&](int r) { return headH + r * mLine; };

@@ -886,11 +886,9 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 			mMenuTheme = std::shared_ptr<ThemeData::ThemeMenu>(new ThemeMenu(&emptyData));
 
 			// (no theme yet, as the first time, when it is still to be installed: the sizes are the ones of the default theme)
-			const float screen = (float)std::min(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-			const auto font = [screen](float size) { return Font::get((int)(size * screen), Font::getDefaultPath(), true); };
-			mMenuTheme->Title.font = font(0.034f);
-			mMenuTheme->Text.font = font(0.026f);
-			mMenuTheme->Footer.font = mMenuTheme->TextSmall.font = mMenuTheme->Group.font = font(0.022f);
+			mMenuTheme->Title.font = UiMetrics::uiFont(UiMetrics::TITLE);
+			mMenuTheme->Text.font = UiMetrics::uiFont(UiMetrics::TEXT);
+			mMenuTheme->Footer.font = mMenuTheme->TextSmall.font = mMenuTheme->Group.font = UiMetrics::uiFont(UiMetrics::TEXT_SMALL);
 		}
 	}
 
@@ -2687,24 +2685,6 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 				mMenuIcons[prop.first] = path;
 		}
 	}
-
-	// Keep theme colors and sizing, but use the bundled menu face consistently.
-	auto useNunito = [](std::shared_ptr<Font>& font)
-	{
-		if (font)
-		{
-			const float scale = Renderer::ScreenSettings::menuFontScale();
-			const int size = (int)std::round(font->getSize() / (scale > 0.0f ? scale : 1.0f));
-			const std::string originalPath = font->getPath();
-			const bool condensed = originalPath.find("condensed") != std::string::npos || originalPath.find("Condensed") != std::string::npos;
-			font = Font::get(size, condensed ? FONT_PATH_CONDENSED : FONT_PATH_REGULAR, true);
-		}
-	};
-	useNunito(Title.font);
-	useNunito(Text.font);
-	useNunito(TextSmall.font);
-	useNunito(Footer.font);
-	useNunito(Group.font);
 
 	// switch auto
 	std::string language = SystemConf::getInstance()->get("system.language");

@@ -399,6 +399,7 @@ void AppsView::selectSection(int index)
 void AppsView::relayout()
 {
 	auto theme = ThemeData::getMenuTheme();
+	const auto font = UiMetrics::uiFont(UiMetrics::TEXT);
 
 	// the title and the row of chips, after it
 	placeTitle(mTitle.get());
@@ -407,19 +408,19 @@ void AppsView::relayout()
 	float y = UiMetrics::titleTop();
 	for (Section& section : mSections)
 	{
-		section.text->setFont(theme->Text.font);
+		section.text->setFont(font);
 		section.text->setText(section.label);
 		section.text->setHorizontalAlignment(ALIGN_CENTER);
 		section.text->setVerticalAlignment(ALIGN_CENTER);
 
 		section.x = x;
-		section.w = theme->Text.font->sizeText(section.label).x() + 2 * pad;
+		section.w = font->sizeText(section.label).x() + 2 * pad;
 		section.text->setPosition(section.x, y);
 		section.text->setSize(section.w, UiMetrics::titleHeight());
 		x += section.w + pad * 0.3f;
 	}
 
-	mEmpty->setFont(theme->Text.font);
+	mEmpty->setFont(font);
 	mEmpty->setColor(theme->Text.color);
 	mEmpty->setPosition(0, mSize.y() * 0.45f);
 	mEmpty->setSize(mSize.x(), mSize.y() * 0.1f);
@@ -471,7 +472,7 @@ void AppsView::relayoutItems()
 		item.icon->setMaxSize(side, side);
 		item.icon->setOrigin(0.5f, 0.5f);
 
-		item.label->setFont(theme->TextSmall.font);
+		item.label->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
 		item.label->setText(item.name);
 
 		// the hidden ones, when they are shown, are dimmed
@@ -484,7 +485,7 @@ void AppsView::relayoutItems()
 		if (image.empty())
 		{
 			item.initial = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-			item.initial->setFont(Font::get((int)(side * 0.5f), theme->Title.font->getPath()));
+			item.initial->setFont(Font::get((int)(side * 0.5f)));
 			item.initial->setText(item.name.empty() ? "?" : item.name.substr(0, 1));
 			item.initial->setHorizontalAlignment(ALIGN_CENTER);
 			item.initial->setVerticalAlignment(ALIGN_CENTER);

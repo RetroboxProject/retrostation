@@ -282,24 +282,23 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	}
 }
 
-std::string Font::getNotoSansPath(bool bold)
+std::string Font::getNotoSansPath()
 {
 #ifdef __ANDROID__
-	return bold ? FONT_PATH_BOLD : FONT_PATH_CONDENSED;
+	return FONT_PATH_CONDENSED;
 #else
 	static const char* dirs[] = {
 		"/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto",
 		"/usr/share/fonts/google-noto", "/usr/share/fonts/google-noto-vf", "/usr/share/fonts/TTF", "/usr/share/fonts/noto-sans" };
 
-	const std::string file = bold ? "NotoSans-Bold.ttf" : "NotoSans-Regular.ttf";
 	for (auto dir : dirs)
 	{
-		const std::string path = std::string(dir) + "/" + file;
+		const std::string path = std::string(dir) + "/NotoSans-Regular.ttf";
 		if (Utils::FileSystem::exists(path))
 			return path;
 	}
 
-	return bold ? FONT_PATH_BOLD : FONT_PATH_CONDENSED;
+	return FONT_PATH_CONDENSED;
 #endif
 }
 
@@ -332,7 +331,7 @@ std::vector<std::string> getFallbackFontPaths()
 	};
 
 	// last resort for what the other ones do not have (Latin extended, Cyrillic, Greek...)
-	const std::string noto = Font::getNotoSansPath(false);
+	const std::string noto = Font::getNotoSansPath();
 	if (!noto.empty())
 		fallbackFonts.push_back(noto);
 #endif

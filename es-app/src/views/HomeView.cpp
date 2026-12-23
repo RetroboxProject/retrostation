@@ -231,7 +231,7 @@ void HomeView::relayout()
 
 	float y = UiMetrics::titleTop();
 
-	mEditHint->setFont(theme->TextSmall.font);
+	mEditHint->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
 	mEditHint->setHorizontalAlignment(ALIGN_RIGHT);
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
@@ -243,7 +243,7 @@ void HomeView::relayout()
 
 	relayoutInfo();
 
-	mEmpty->setFont(theme->Text.font);
+	mEmpty->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
 	mEmpty->setColor(theme->Text.color);
 	mEmpty->setPosition(0, mSize.y() * 0.45f);
 	mEmpty->setSize(mSize.x(), mSize.y() * 0.1f);
@@ -465,8 +465,11 @@ void HomeView::relayoutTiles(bool reuse)
 	} release;
 
 	mInfoKey = "?"; // (the views are rebuilt: what is shown about the tile is read again)
-	auto theme = ThemeData::getMenuTheme();
 	float cell = cellSize();
+
+	// the words have the same size in every tile, whatever the size of the tile (the figures of the clocks are as large as fits)
+	const float wordSize = std::min(cell * 0.14f, std::max(UiMetrics::small(), cell * 0.1f));
+	const float wordH = wordSize * 1.6f;
 
 	// (the old views stay alive until the new ones are made, reused or not: their pictures stay loaded in the
 	// texture cache, and the new views get them at once instead of showing a blank tile until they are read again)
@@ -504,11 +507,18 @@ void HomeView::relayoutTiles(bool reuse)
 		auto text = [&](float size, float tx, float ty, float tw, float th, Alignment horizontal)
 		{
 			std::unique_ptr<TextComponent> t(new TextComponent(mWindow));
-			t->setFont(Font::get((int)std::max(8.0f, size), theme->Text.font->getPath()));
+			t->setFont(Font::get((int)std::max(8.0f, size)));
 			t->setHorizontalAlignment(horizontal);
 			t->setVerticalAlignment(ALIGN_CENTER);
 			t->setPosition(tx, ty);
 			t->setSize(tw, th);
+			return t;
+		};
+
+		const auto words = [&](float tx, float ty, float tw, float th, Alignment horizontal, const char* font = FONT_PATH_REGULAR)
+		{
+			auto t = text(wordSize, tx, ty, tw, th, horizontal);
+			t->setFont(UiMetrics::inPixels(font, wordSize));
 			return t;
 		};
 
@@ -532,20 +542,15 @@ void HomeView::relayoutTiles(bool reuse)
 				view.icon->setImage(image);
 			view.icon->setOrigin(0.5f, 0.5f);
 
-			float headSize = std::max(9.0f, std::min(cell * 0.14f, h * 0.12f));
-			float titleSize = std::max(10.0f, std::min(cell * 0.19f, h * 0.17f));
-			float headH = headSize * 1.6f, titleH = titleSize * 1.6f;
-
-			// at the top, with more weight (the font the theme gives to titles): what it is
-			view.small = text(headSize, inset + edge, inset + edge * 0.6f, w - 2 * (inset + edge), headH, ALIGN_LEFT);
-			view.small->setFont(Font::get((int)headSize, theme->Title.font->getPath()));
+			// at the top, with more weight: what it is
+			view.small = words(inset + edge, inset + edge * 0.6f, w - 2 * (inset + edge), wordH, ALIGN_LEFT, FONT_PATH_BOLD);
 			view.small->setText(head);
 
 			// at the bottom: the name; if it does not fit, it moves
-			view.label = text(titleSize, 0, 0, 10, titleH, ALIGN_LEFT);
+			view.label = words(0, 0, 10, wordH, ALIGN_LEFT);
 			view.label->setText(view.name);
 			float textWidth = view.label->getFont()->sizeText(view.name).x();
-			view.label->setSize(textWidth + 4, titleH);
+			view.label->setSize(textWidth + 4, wordH);
 
 			if (view.cover)
 			{
@@ -556,14 +561,13 @@ void HomeView::relayoutTiles(bool reuse)
 			}
 			else
 			{
-				float side = labels ? std::max(8.0f, std::min(w - 2 * pad, h - headH - titleH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
+				float side = labels ? std::max(8.0f, std::min(w - 2 * pad, h - 2 * wordH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
 				view.icon->setMaxSize(side, side);
 				view.icon->setPosition(w / 2, h / 2);
 
 				if (image.empty())
 				{
 					view.initial = text(side * 0.5f, (w - side) / 2, (h - side) / 2, side, side, ALIGN_CENTER);
-					view.initial->setFont(Font::get((int)std::max(8.0f, side * 0.5f), theme->Title.font->getPath()));
 					view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
 				}
 			}
@@ -576,15 +580,13 @@ void HomeView::relayoutTiles(bool reuse)
 			view.icon->setImage(":/nowplaying.svg");
 			view.icon->setOrigin(0.5f, 0.5f);
 
-			float labelH = std::min(cell * 0.3f, h * 0.28f);
+			const float labelH = wordSize * 2.6f; // (two lines)
 			float side = std::max(8.0f, std::min(w - 2 * pad, h - labelH - 2 * pad));
 			view.icon->setMaxSize(side * 0.7f, side * 0.7f);
 			view.icon->setPosition(w / 2, pad + side / 2);
 
-			// as large as the tile allows, and never smaller than the small text of the overlay (the font of the menus can be
-			// far smaller than the tile)
-			const float labelSize = std::max(UiMetrics::small(), std::min(cell * 0.17f, labelH * 0.6f));
-			view.label = text(labelSize, pad, h - labelH, w - 2 * pad, labelH, ALIGN_CENTER);
+			view.label = words(pad, h - labelH - pad * 0.75f, w - 2 * pad, labelH, ALIGN_CENTER);
+			view.label->setLineSpacing(1.1f);
 			view.label->setText(view.name);
 		};
 
@@ -638,12 +640,12 @@ void HomeView::relayoutTiles(bool reuse)
 
 		case HomeLayout::Kind::DigitalClock:
 			view.big = text(std::min(h * 0.4f, w * 0.2f), 0, h * 0.1f, w, h * 0.5f, ALIGN_CENTER);
-			view.small = text(std::min(h * 0.14f, w * 0.07f), 0, h * 0.6f, w, h * 0.3f, ALIGN_CENTER);
+			view.small = words(0, h * 0.6f, w, h * 0.3f, ALIGN_CENTER);
 			break;
 
 		case HomeLayout::Kind::Date:
 			view.big = text(std::min(h * 0.5f, w * 0.5f), 0, h * 0.08f, w, h * 0.6f, ALIGN_CENTER);
-			view.small = text(std::min(h * 0.13f, w * 0.11f), 0, h * 0.66f, w, h * 0.26f, ALIGN_CENTER);
+			view.small = words(0, h * 0.66f, w, h * 0.26f, ALIGN_CENTER);
 			break;
 
 		default:
@@ -700,13 +702,13 @@ void HomeView::relayoutInfo()
 	float detailH = std::max(10.0f, mSize.y() * 0.026f);
 	float top = dock.y + dock.h / 2.0f - (nameH + detailH) / 2.0f;
 
-	mInfoName->setFont(Font::get((int)(nameH * 0.78f), theme->Title.font->getPath()));
+	mInfoName->setFont(Font::get((int)(nameH * 0.78f)));
 	mInfoName->setHorizontalAlignment(ALIGN_LEFT);
 	mInfoName->setVerticalAlignment(ALIGN_CENTER);
 	mInfoName->setPosition(x, top);
 	mInfoName->setSize(w, nameH);
 
-	mInfoDetail->setFont(theme->TextSmall.font);
+	mInfoDetail->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
 	mInfoDetail->setHorizontalAlignment(ALIGN_LEFT);
 	mInfoDetail->setVerticalAlignment(ALIGN_CENTER);
 	mInfoDetail->setPosition(x, top + nameH);
@@ -828,7 +830,7 @@ void HomeView::refreshClock()
 		{
 			strftime(buffer, sizeof(buffer), Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", &local);
 			view.big->setText(buffer);
-			strftime(buffer, sizeof(buffer), "%A %d %B", &local);
+			strftime(buffer, sizeof(buffer), mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", &local); // (the whole words do not fit in one cell)
 			view.small->setText(Utils::String::toUpper(buffer));
 		}
 		else if (mTiles[i].kind == HomeLayout::Kind::Date)
