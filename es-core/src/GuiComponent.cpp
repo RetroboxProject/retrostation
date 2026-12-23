@@ -1,7 +1,7 @@
 #include "GuiComponent.h"
 
 unsigned int statusTextColor(bool light);
-bool lightInFront(Window* window);
+bool lightScheme();
 
 #include "animations/Animation.h"
 #include "animations/AnimationController.h"
@@ -879,7 +879,7 @@ void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, 
 {
 	if (!keepHelpStyle())
 	{
-		style.iconColor = statusTextColor(lightInFront(mWindow));
+		style.iconColor = statusTextColor(lightScheme());
 		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
 		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.965f);
 		style.origin = Vector2f(0.0f, 0.0f);

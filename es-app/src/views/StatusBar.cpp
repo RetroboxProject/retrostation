@@ -113,7 +113,7 @@ void StatusBar::update(int deltaTime)
 	mElapsed += deltaTime;
 
 	// (the colors follow the scheme of the menus, which can change with the theme)
-	const bool light = lightInFront(mWindow);
+	const bool light = lightScheme();
 	if (!mStyled || light != mLight)
 	{
 		mStyled = true;

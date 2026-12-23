@@ -70,12 +70,8 @@ unsigned int menuPanelColor();
 // The color of the text of the menus with that opacity (0 to 255): what is laid over a page to make a surface
 unsigned int faintText(unsigned int alpha);
 
-// A theme with a light scheme (dark text on light menus): by the color of the text of the menus
+// A theme with a light scheme: its menus are lighter than their text
 bool lightScheme();
-
-// The same for the pages of the menus, that have the color of the menu in its window, and for what is in front of the two
-bool lightPage();
-bool lightInFront(Window* window);
 
 // The color of the indicators of the system at the top (the controllers, the clock) and of the help at the bottom: light text on
 // dark menus and dark on light ones, the same whatever the theme

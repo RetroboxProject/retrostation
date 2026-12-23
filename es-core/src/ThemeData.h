@@ -199,11 +199,11 @@ public:
 		ButtonElement Button { ":/button.png", ":/button_filled.png", Vector2f(16,16) };
 		GridElement Grid { false, 0xC6C7C6FF };
 
-		// The color of the panels of the main screens. The plain white of a theme that sets no color of its own is dark
-		unsigned int getPanelColor() const { return mHasPanelColor ? Background.color : 0x24242C00 | (Background.color & 0xFF); }
-
 		// The color that the frame of the menus has inside: a menu that takes the whole screen is the same as in its window
 		unsigned int getPageColor() const { return mPageColor; }
+
+		// The color of the panels of the main screens: the same, as see-through as the theme has its menus
+		unsigned int getPanelColor() const { return (mPageColor & 0xFFFFFF00) | (Background.color & 0xFF); }
 
 		// The least size of the fonts in the pages of the menus, which have the room that the windows do not
 		void setPageFonts();
@@ -218,7 +218,6 @@ public:
 		}
 
 	private:
-		bool mHasPanelColor = false;
 		unsigned int mPageColor = 0xFFFFFFFF;
 		std::map<std::string, std::string>		mMenuIcons;
 	};

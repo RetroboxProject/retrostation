@@ -63,27 +63,12 @@ unsigned int faintText(unsigned int alpha)
 	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
 }
 
-// Light or dark: the page is the color of the menu panel (the one that menuPanelColor settles, since a theme without colors
-// of its own counts as dark) and it is light when it is lighter than the text drawn on it. Going by the text
-// alone was wrong for a theme with a dark panel and grey text: the wallpaper was dark and the fades at its edges were light.
-static bool lighterThanText(unsigned int color)
-{
-	return luma(color | 0xFF, 0) > luma(ThemeData::getMenuTheme()->Text.color | 0xFF, 0);
-}
-
+// Light when the background of the menus is lighter than the text drawn on it. Going by the text alone was wrong for a theme
+// with a dark panel and grey text: the wallpaper was dark and the fades at its edges were light.
 bool lightScheme()
 {
-	return lighterThanText(menuPanelColor());
-}
-
-bool lightPage()
-{
-	return lighterThanText(ThemeData::getMenuTheme()->getPageColor());
-}
-
-bool lightInFront(Window* window)
-{
-	return window->isPageInFront() ? lightPage() : lightScheme();
+	auto theme = ThemeData::getMenuTheme();
+	return luma(theme->getPageColor(), 0) > luma(theme->Text.color | 0xFF, 0);
 }
 
 unsigned int statusTextColor(bool light)
@@ -240,8 +225,8 @@ std::string sectionTransitionStyle()
 
 void drawEdgeFades(float width, float height)
 {
-	// black for dark menus, a light grey for light ones (by the color of the text of the menus)
-	const unsigned int rgb = lightScheme() ? 0xE6E6E600 : 0x00000000;
+	// black for dark menus, white for light ones
+	const unsigned int rgb = lightScheme() ? 0xFFFFFF00 : 0x00000000;
 
 	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
 	const float fade = height * 0.20f;

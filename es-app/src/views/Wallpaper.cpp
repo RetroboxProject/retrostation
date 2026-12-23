@@ -352,27 +352,20 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 // ---------------------------------------------------------------------------------------------
 // the default background
 
+unsigned int WallpaperView::automaticColor()
+{
+	return lightScheme() ? 0xFFFFFFFF : 0x000000FF;
+}
+
 void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float height, const std::string& colorId)
 {
-	unsigned int base = menuPanelColor() | 0xFF;
-
-	// a light theme: a light page, almost white above, with the squares darker than it
-	const bool light = lightScheme();
-	unsigned int top = light ? blendRgb(base, 255, 0.60f) : blendRgb(base, 255, 0.10f);
-	unsigned int bottom = light ? blendRgb(base, 255, 0.25f) : blendRgb(base, 0, 0.55f);
-
-	// one of the colors of imago: its gradient, light above and dark below
+	// one of the colors of imago is its gradient, light above and dark below; the automatic one is plain
 	const ImagoColor* color = imagoColor(colorId);
-	if (color != nullptr)
-	{
-		top = color->light;
-		bottom = color->dark;
-		auto average = [&](unsigned int shift) { return (((color->light >> shift) & 0xFF) + ((color->dark >> shift) & 0xFF)) / 2; };
-		base = (average(24) << 24) | (average(16) << 16) | (average(8) << 8) | 0xFF;
-	}
+	const unsigned int base = color != nullptr ? color->middle() : automaticColor();
+	const bool light = lightScheme();
 
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0, 0, width, height, top, bottom, true);
+	Renderer::drawRect(0, 0, width, height, color != nullptr ? color->light : base, color != nullptr ? color->dark : base, true);
 
 	// The shapes fade across the screen: the brightest in the middle, darker towards the sides (within
 	// limits). Lighter than the page, and see-through like the original; darker than it on a light page,

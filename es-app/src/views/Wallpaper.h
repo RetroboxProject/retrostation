@@ -9,9 +9,8 @@
 #include <string>
 #include <vector>
 
-// The background of Home and its apps. By default it is a composition drawn from the colors of the menu
-// (a gradient between two shades of its background, with the grid of squares of the imago theme); the
-// user can choose a wallpaper, or have them cycled in order or at random, with a fade between them and,
+// The background of Home and its apps. By default it is a composition: a plain white or black, whichever goes with the
+// menu, or one of the colors of the imago theme, with its grid of squares. The user can choose a wallpaper, or have them cycled in order or at random, with a fade between them and,
 // if wanted, a Ken Burns effect (a slow zoom and pan) on each. The wallpapers are the images found in
 // the folders of wallpapers; the setting keeps the absolute path, so a file from anywhere can be chosen.
 //
@@ -24,6 +23,10 @@ public:
 
 	// Reads the settings again (call it after changing them)
 	void reload();
+
+	// The value of WallpaperColor that follows the menu: white under a light one, black under a dark one
+	static constexpr const char* AUTO_COLOR = "auto";
+	static unsigned int automaticColor();
 
 	// The color of the default background, at once (the setting is not touched)
 	void setColorId(const std::string& id) { mColorId = id; }
@@ -45,7 +48,7 @@ public:
 	static Mode mode();
 
 	// The composition of the default background, also usable under other things
-	// (the color: the id of one of the colors of imago, or none for the one of the menu)
+	// (the color: the id of one of the colors of imago, or any other for the automatic one)
 	static void renderDefault(const Transform4x4f& trans, float width, float height, const std::string& colorId = "");
 
 private:

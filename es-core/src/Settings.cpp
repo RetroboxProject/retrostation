@@ -220,7 +220,7 @@ void Settings::setDefaults()
 	mStringMap["LogLevel"] = "information"; // (for now: the log is also in logcat, adb logcat -s RetroStation)
 #endif
 	mStringMap["RomsFolder"] = ""; // without Retrobox: where the folders of the ROMs are (see RomsFolder.h)
-	mStringMap["WallpaperColor"] = "menu";
+	mStringMap["WallpaperColor"] = "auto"; // white or black, as the menu, or the id of a color of ImagoPalette.h
 	mStringMap["WallpaperPattern"] = "squares";
 	mStringMap["StartupSection"] = "home";
 	mStringMap["WallpaperFade"] = "1000";

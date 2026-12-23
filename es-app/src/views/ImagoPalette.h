@@ -4,46 +4,65 @@
 
 #include <string>
 
-// The twelve colors of the folders of the imago theme: the light and the dark stop of the gradient of each
+// The colors of the folders of the imago theme (tools/icons/colors.yml, there): the light and the dark stop of the gradient of each
 struct ImagoColor
 {
 	const char* id;
-	const char* label;
 	unsigned int light;
 	unsigned int dark;
+
+	// Halfway between the two
+	unsigned int middle() const
+	{
+		unsigned int color = 0xFF;
+		for (int shift = 24; shift >= 8; shift -= 8)
+			color |= (((light >> shift & 0xFF) + (dark >> shift & 0xFF)) / 2) << shift;
+		return color;
+	}
 };
 
 inline const ImagoColor* imagoColors(int& count)
 {
 	static const ImagoColor COLORS[] = {
-		{ "vivid-red",       "VIVID RED",       0xFF2626FF, 0xBF1F1FFF },
-		{ "vivid-orange",    "VIVID ORANGE",    0xFF8019FF, 0xC06113FF },
-		{ "amber-yellow",    "AMBER YELLOW",    0xFCC10DFF, 0xBC900DFF },
-		{ "spring-green",    "SPRING GREEN",    0x12E45DFF, 0x10AB47FF },
-		{ "azure-blue",      "AZURE BLUE",      0x0F99FFFF, 0x0D73BFFF },
-		{ "royal-blue",      "ROYAL BLUE",      0x0F71FFFF, 0x0D56BFFF },
-		{ "navy-blue",       "NAVY BLUE",       0x295295FF, 0x224071FF },
-		{ "electric-violet", "ELECTRIC VIOLET", 0x7532FEFF, 0x5828BEFF },
-		{ "neon-magenta",    "NEON MAGENTA",    0xD612FFFF, 0xA20FC1FF },
-		{ "slate-gray",      "SLATE GRAY",      0x647684FF, 0x4C5965FF },
-		{ "dusk-blue",       "DUSK BLUE",       0x435F7CFF, 0x354A5DFF },
-		{ "silver",          "SILVER",          0xBEC9D4FF, 0x8F969FFF }
+		{ "vivid-red",       0xF23030FF, 0xB01C24FF },
+		{ "vivid-orange",    0xFF7A0DFF, 0xCC5200FF },
+		{ "sun-yellow",      0xFCC60AFF, 0xE69000FF },
+		{ "spring-green",    0x10D455FF, 0x0C9A3CFF },
+		{ "azure-blue",      0x1CC2F8FF, 0x0E90CFFF },
+		{ "royal-blue",      0x1B4FB8FF, 0x12378AFF },
+		{ "electric-violet", 0x7A3CF5FF, 0x5628BDFF },
+		{ "neon-magenta",    0xD018F5FF, 0x9A10B5FF },
+		{ "slate-gray",      0x565E68FF, 0x383E46FF },
+		{ "dusk-blue",       0x2A6486FF, 0x1B4560FF },
+		{ "silver",          0xBDC6CFFF, 0x8B9198FF },
+		{ "white",           0xFFFFFFFF, 0xD3DAE2FF }
 	};
 
 	count = (int)(sizeof(COLORS) / sizeof(COLORS[0]));
 	return COLORS;
 }
 
+// The place of a color in the list, -1 when the id is not one of them. Two ids that imago no longer has may still be in
+// the settings and the tiles of a user: they are the ones that took their place
+inline int imagoColorIndex(const std::string& id)
+{
+	const std::string current = id == "amber-yellow" ? "sun-yellow" : id == "navy-blue" ? "royal-blue" : id;
+
+	int count = 0;
+	const ImagoColor* colors = imagoColors(count);
+	for (int i = 0; i < count; i++)
+		if (current == colors[i].id)
+			return i;
+
+	return -1;
+}
+
 // null when the id is not one of them
 inline const ImagoColor* imagoColor(const std::string& id)
 {
 	int count = 0;
-	const ImagoColor* colors = imagoColors(count);
-	for (int i = 0; i < count; i++)
-		if (id == colors[i].id)
-			return &colors[i];
-
-	return nullptr;
+	const int index = imagoColorIndex(id);
+	return index < 0 ? nullptr : &imagoColors(count)[index];
 }
 
 #endif // ES_APP_VIEWS_IMAGO_PALETTE_H
