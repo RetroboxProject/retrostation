@@ -44,6 +44,7 @@
 #include "resources/Font.h"
 
 #ifdef __ANDROID__
+#include "AndroidApps.h"
 #include "platform/android/AndroidBridge.h"
 #endif
 #include <algorithm>

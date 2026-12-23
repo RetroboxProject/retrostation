@@ -119,7 +119,22 @@ void HomeView::openWallpaperMenu()
 		patterns.push_back(std::make_pair(_(pattern.label), std::string(pattern.id)));
 	s->addOptionList(_("DEFAULT BACKGROUND PATTERN"), patterns, "WallpaperPattern", true)->setBlocked(onlyDefault);
 
-#ifndef __ANDROID__
+#ifdef __ANDROID__
+	// (the picture is asked for by Android, with the app that the user chooses there: a gallery, the files...)
+	s->addEntry(_("CHOOSE THE WALLPAPER OF THE SYSTEM"), false, [this]
+	{
+		closeMenusThen([this]
+		{
+			if (AndroidBridge::run("android-wallpaper") != 0)
+				return;
+
+			Settings::getInstance()->setString("WallpaperMode", "system");
+			Settings::getInstance()->saveFile();
+			AndroidApps::refreshSystemWallpaper(); // (it waits for the new one)
+			mWallpaper->reload();
+		});
+	});
+#else
 	s->addEntry(_("CHOOSE THE WALLPAPER"), true, [this] { openWallpaperPicker(); });
 
 	std::vector<std::pair<std::string, std::string>> fades;

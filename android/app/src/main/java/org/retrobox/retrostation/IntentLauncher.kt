@@ -23,6 +23,7 @@ import android.util.Log
  *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
  *   android-power-ready          OK when the accessibility service of the power menu is on
  *   android-gallery              opens the default gallery of the system, as any app that is started (nothing is tracked)
+ *   android-wallpaper            asks for a picture (with the app that the user chooses) for the wallpaper of the system
  *   android-app-info <component> opens the settings of the system about the app ("App info")
  *   android-uninstall <component> asks the system to uninstall the app (the user answers in a dialog of Android)
  *   android-installed <component> OK while the app is installed, NOT_FOUND when it is gone
@@ -106,6 +107,10 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_GALLERY) {
             return gallery()
+        }
+        if (words[0] == COMMAND_WALLPAPER) {
+            SystemWallpaper.pick(Bridge.currentActivity() ?: return FAILED)
+            return OK
         }
         if (words[0] == COMMAND_APP_INFO) {
             return appScreen(args, Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
@@ -360,6 +365,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
         const val COMMAND_POWER_READY = "android-power-ready"
         const val COMMAND_GALLERY = "android-gallery"
+        const val COMMAND_WALLPAPER = "android-wallpaper"
         const val COMMAND_APP_INFO = "android-app-info"
         const val COMMAND_UNINSTALL = "android-uninstall"
         const val COMMAND_INSTALLED = "android-installed"

@@ -200,7 +200,8 @@ class StationActivity : SDLActivity() {
 
     @Deprecated("The picker of folders answers here (the target SDK keeps this path)")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (!FolderPicker.onActivityResult(requestCode, resultCode, data) && !WidgetHost.onActivityResult(this, requestCode, resultCode)) {
+        if (!FolderPicker.onActivityResult(requestCode, resultCode, data) && !SystemWallpaper.onActivityResult(this, requestCode, resultCode, data) &&
+            !WidgetHost.onActivityResult(this, requestCode, resultCode)) {
             super.onActivityResult(requestCode, resultCode, data)
         }
     }
