@@ -52,6 +52,9 @@ public:
 		// The command updates the system (the label is not shown)
 		bool update = false;
 
+		// It was already asked before opening this: run it right away
+		bool confirmed = false;
+
 		// Runs when the screen is done, with the exit status: who opened it takes it away
 		std::function<void(int)> onClose;
 	};

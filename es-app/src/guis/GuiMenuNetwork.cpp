@@ -96,52 +96,29 @@
 void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 {
 	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
-	const bool allowPrereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
-	auto addPrereleaseOption = [this, updateGui, allowPrereleases]()
+
+	if (SystemUpdate::available())
 	{
-		auto prereleaseSwitch = std::make_shared<SwitchComponent>(mWindow);
-		prereleaseSwitch->setState(allowPrereleases);
-		updateGui->addWithLabel(_("ALLOW PRERELEASES"), prereleaseSwitch);
-		prereleaseSwitch->setOnChangedCallback([prereleaseSwitch]()
+		updateGui->addGroup(_("UPDATES"));
+
+		updateGui->addEntry(_("CHECK FOR UPDATES"), true, [this]
 		{
-			SystemConf::getInstance()->set("updates.allow_prereleases", prereleaseSwitch->getState() ? "1" : "");
+			if (checkNetwork())
+				SystemUpdate::check(mWindow);
+		});
+
+		updateGui->addSwitch(_("CHECK FOR UPDATES AT STARTUP"), _("Says when there is a new version. Nothing is installed without asking."), "CheckUpdatesAtStart", true, nullptr);
+
+		// (it is here and not with the developer options: it decides what the two above find)
+		auto prereleases = std::make_shared<SwitchComponent>(mWindow);
+		prereleases->setState(SystemConf::getInstance()->get("updates.allow_prereleases") == "1");
+		updateGui->addWithDescription(_("ALLOW PRERELEASES"), _("Also the versions that are still being tested: newer, but they may fail."), prereleases);
+		prereleases->setOnChangedCallback([prereleases]
+		{
+			SystemConf::getInstance()->set("updates.allow_prereleases", prereleases->getState() ? "1" : "");
 			SystemConf::getInstance()->saveSystemConf();
 		});
-	};
-
-	// Android installs the app itself; Linux only offers the system updater in Retrobox sessions.
-#ifdef __ANDROID__
-	{
-		updateGui->addGroup(_("SYSTEM"));
-		addPrereleaseOption();
-		updateGui->addEntry(_("UPDATE RETROSTATION"), true, [this]
-		{
-			if (!checkNetwork()) return;
-			ContentInstaller::Enqueue(mWindow, ContentInstaller::CONTENT_APP_UPDATE, SystemConf::getInstance()->get("updates.allow_prereleases") == "1" ? "1" : "0");
-		});
 	}
-#else
-	const std::vector<std::string> systemUpdater = SystemUpdate::command(allowPrereleases);
-	if (!systemUpdater.empty())
-	{
-		updateGui->addGroup(_("SYSTEM"));
-		addPrereleaseOption();
-		updateGui->addEntry(_("UPDATE THE SYSTEM"), true, [this]
-		{
-			const bool prereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
-			const std::vector<std::string> systemUpdater = SystemUpdate::command(prereleases);
-			if (!checkNetwork())
-				return;
-
-			TaskView::Options options;
-			options.label = "Retrobox";
-			options.command = systemUpdater;
-			options.log = SystemUpdate::logFile();
-			options.update = true;
-			ViewController::get()->openTask(options);
-		});
-	}
-#endif
 
 	updateGui->addGroup(_("DOWNLOADS"));
 

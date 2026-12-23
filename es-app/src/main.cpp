@@ -40,6 +40,7 @@
 #include "AudioManager.h"
 #include "WindowFocus.h"
 #include "NetworkThread.h"
+#include "tasks/SystemUpdate.h"
 #include "scrapers/ThreadedScraper.h"
 #include "ThreadedHasher.h"
 #ifndef ES_NO_FREEIMAGE
@@ -916,6 +917,7 @@ int main(int argc, char* argv[])
 	SDL_StopTextInput();
 
 	NetworkThread* nthread = new NetworkThread(&window);
+	SystemUpdate::checkAtStart(&window);
 	HttpServerThread httpServer(&window);
 
 	// tts

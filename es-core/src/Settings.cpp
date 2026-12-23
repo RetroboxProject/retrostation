@@ -399,6 +399,8 @@ void Settings::setDefaults()
 	mStringMap["ThemeRegionName"] = "";
 	mStringMap["DefaultGridSize"] = "";
 
+	mBoolMap["CheckUpdatesAtStart"] = true;
+
 	mBoolMap["ThreadedLoading"] = true;
 	mBoolMap["AsyncImages"] = true;
 	mBoolMap["PreloadUI"] = false;

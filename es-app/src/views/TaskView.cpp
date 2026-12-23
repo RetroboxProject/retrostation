@@ -200,8 +200,8 @@ TaskView::TaskView(Window* window, const Options& options)
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
-	// downloads start by themselves, the rest ask first
-	if (mOptions.download)
+	// downloads and what was asked for before start by themselves, the rest ask first
+	if (mOptions.download || mOptions.confirmed)
 		start();
 	else
 		setPhase(Phase::Ask);

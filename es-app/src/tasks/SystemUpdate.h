@@ -2,20 +2,23 @@
 #ifndef ES_APP_TASKS_SYSTEM_UPDATE_H
 #define ES_APP_TASKS_SYSTEM_UPDATE_H
 
-#include <string>
-#include <vector>
+class Window;
 
-// Updating the system from the menus, done in the task screen (see TaskView).
+// Updating from the menus, and knowing whether there is something to update.
 //
-// In a Retrobox system session, use nx-debian's `nxd-update` through pkexec when present, else
-// `retrobox-update`. It is intentionally not offered on an ordinary Linux desktop.
+// On Android the app updates itself (see ContentInstaller). In a Retrobox system session the task screen (see TaskView)
+// runs nx-debian's `nxd-update` through pkexec when present, else `retrobox-update`. It is intentionally not offered on an
+// ordinary Linux desktop.
 namespace SystemUpdate
 {
-	// The command that updates the system, or none when this machine has no way of doing it here
-	std::vector<std::string> command(bool allowPrereleases = false);
+	// Whether this machine is updated from here
+	bool available();
 
-	// Where the output of the update is saved
-	std::string logFile();
+	// Reads the releases of GitHub, says whether there is a new version and offers it
+	void check(Window* window);
+
+	// The same when the program starts, unless it was turned off in the menu: it only says something when there is one
+	void checkAtStart(Window* window);
 }
 
 #endif // ES_APP_TASKS_SYSTEM_UPDATE_H
