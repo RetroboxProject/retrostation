@@ -57,6 +57,10 @@ public:
 	bool goToGameList(const std::string& systemName, bool forceImmediate = false);
 	void goToSystemView(SystemData* system, bool forceImmediate = false);
 	void goToSystemView(std::string& systemName, bool forceImmediate = false, ViewMode mode = SYSTEM_SELECT);
+	// The sections (Home, with what is reached from its dock) are there or there is only the library, as in the ES of ever: on
+	// Android they always are; elsewhere it is what the user chose, or else what the machine asks for (see Settings). It is the
+	// same until the program is restarted
+	static bool homeEnabled();
 	static bool startsInHome();
 	void goToStart(bool forceImmediate = false);
 	void restartLibrary();
@@ -106,7 +110,6 @@ public:
 	// asked from (Home or the library)
 	void showGameInfo(FileData* game);
 	void closeGameInfo();
-	bool tabsEnabled() const;
 
 	// The view in front, finer than the tabs: the apps are a view of Home's tab
 	MainScreen getScreen() const;
@@ -118,6 +121,7 @@ public:
 	void renderStatusBar(const Transform4x4f& trans, bool force = false);
 
 	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)
+	void explainLibrary(const std::string& button, const std::function<void()>& func);
 	void ReloadAndGoToStart();
 
 	void onFileChanged(FileData* file, FileChangeType change);

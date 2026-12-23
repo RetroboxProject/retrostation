@@ -520,7 +520,7 @@ bool SystemView::input(InputConfig* config, Input input)
 void SystemView::goBack()
 {
 	// (without the sections there is no Home)
-	if (ViewController::get()->tabsEnabled())
+	if (ViewController::homeEnabled())
 		ViewController::get()->goToTab(TAB_HOME);
 	else
 		showNavigationBar();
@@ -925,7 +925,7 @@ void SystemView::renderBackground(const Transform4x4f& parentTrans)
 // Home this is the first screen)
 bool SystemView::hasOptions() const
 {
-	return UIModeController::getInstance()->isUIModeFull() || !ViewController::get()->tabsEnabled();
+	return UIModeController::getInstance()->isUIModeFull() || !ViewController::homeEnabled();
 }
 
 // The options of the system under the cursor
@@ -947,7 +947,7 @@ void SystemView::openOptions()
 		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); });
 	}
 
-	if (!ViewController::get()->tabsEnabled())
+	if (!ViewController::homeEnabled())
 		GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
 	mWindow->pushGui(s);
@@ -977,7 +977,7 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 
 
 	// (held, the navigation bar)
-	const bool home = ViewController::get()->tabsEnabled();
+	const bool home = ViewController::homeEnabled();
 	if (home && SystemData::IsManufacturerSupported)
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME") + "/" + _("NAVIGATION BAR"), [&] { goBack(); }));
 	else if (home || SystemData::IsManufacturerSupported)

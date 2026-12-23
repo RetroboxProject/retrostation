@@ -652,10 +652,25 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	Window* window = mWindow;
 
 	s->addGroup(_("HOME"));
-	s->addEntry(_("RESET TILES"), false, [window]
+#ifndef __ANDROID__ // (a home app has it always)
+	auto homeView = std::make_shared<SwitchComponent>(mWindow);
+	const std::string chosen = Settings::getInstance()->getString("HomeView");
+	homeView->setState(chosen.empty() ? ViewController::homeEnabled() : chosen == "on");
+	s->addWithDescription(_("HOME VIEW"), _("A first screen with tiles, the apps, the screenshots and the statistics."), homeView);
+	s->addSaveFunc([s, homeView, before = homeView->getState()]
 	{
-		window->pushGui(new GuiMsgBox(window, _("THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"), _("YES"), [] { HomeView::resetTiles(); }, _("NO"), nullptr));
+		if (homeView->getState() == before)
+			return;
+
+		Settings::getInstance()->setString("HomeView", homeView->getState() ? "on" : "off");
+		s->setVariable("reboot", true);
 	});
+#endif
+	if (ViewController::homeEnabled())
+		s->addEntry(_("RESET TILES"), false, [window]
+		{
+			window->pushGui(new GuiMsgBox(window, _("THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"), _("YES"), [] { HomeView::resetTiles(); }, _("NO"), nullptr));
+		});
 
 	s->addGroup(_("USER INTERFACE"));
 
@@ -688,7 +703,7 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 #ifndef WIN32
 	// Home mode: ES stays alive behind the running game (needs retrobox-resume to come back to it);
 	// only in Retrobox's own sessions, where a window can be brought to the front
-	if (GameSession::isSupportedSession())
+	if (Utils::Platform::isRetroboxSession())
 	{
 		auto homeMode = std::make_shared<SwitchComponent>(mWindow);
 		homeMode->setState(Settings::getInstance()->getBool("HomeMode"));

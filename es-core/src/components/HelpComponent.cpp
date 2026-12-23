@@ -65,7 +65,8 @@ void HelpComponent::setStyle(const HelpStyle& style)
 
 void HelpComponent::updateGrid()
 {
-	if (!Settings::getInstance()->getBool("ShowHelpPrompts") || mPrompts.empty())
+	// (the first ones are set before there is a screen, and so a font)
+	if (!Settings::getInstance()->getBool("ShowHelpPrompts") || mPrompts.empty() || mStyle.font == nullptr)
 	{
 		mGrid.reset();
 		return;

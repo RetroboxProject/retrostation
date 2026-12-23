@@ -117,8 +117,8 @@ ViewController::ViewController(Window* window)
 	mState.system = nullptr;
 
 	// before any view is built from a theme: the frontend draws the clock, battery and network itself
-	ThemeData::setStatusElementsHidden(tabsEnabled());
-	window->setStatusHidden(tabsEnabled());
+	ThemeData::setStatusElementsHidden(homeEnabled());
+	window->setStatusHidden(homeEnabled());
 	window->setStatusBarUpdateCallback([this](int deltaTime) {
 		if (mStatusBar == nullptr)
 			return;
@@ -127,7 +127,7 @@ ViewController::ViewController(Window* window)
 		mStatusBar->update(deltaTime);
 	});
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
-		if (!tabsEnabled() || (getScreen() == SCREEN_LIBRARY && mTab != TAB_MENU)) // (the pages show them wherever they were opened)
+		if (!homeEnabled() || (getScreen() == SCREEN_LIBRARY && mTab != TAB_MENU)) // (the pages show them wherever they were opened)
 			return false;
 		renderStatusBar(transform, true);
 		return true;
@@ -227,9 +227,18 @@ void ViewController::libraryLoaded()
 		getSystemListView();
 }
 
-bool ViewController::tabsEnabled() const
+bool ViewController::homeEnabled()
 {
-	return Settings::getInstance()->getBool("MainTabs");
+#ifdef __ANDROID__
+	return true;
+#else
+	static const bool enabled = []
+	{
+		const std::string chosen = Settings::getInstance()->getString("HomeView");
+		return chosen.empty() ? Settings::getInstance()->getBool("HomeViewByDefault") : chosen == "on";
+	}();
+	return enabled;
+#endif
 }
 
 // Home and Game are built the first time they are asked for, so they follow the theme in use
@@ -282,7 +291,7 @@ void ViewController::startTabTransition(MainTab from, MainTab to)
 	std::string style = sectionTransitionStyle();
 	if (style != "instant" && (overTabs(from) || overTabs(to)))
 		style = "slide";
-	mTabAnimating = style != "instant" && (tabsEnabled() || overTabs(from) || overTabs(to));
+	mTabAnimating = style != "instant";
 	mTabStyle = style;
 	mFromTab = from;
 	mTabProgress = 0;
@@ -303,7 +312,8 @@ void ViewController::goToTab(MainTab tab)
 	if (tab == TAB_GAME && !mShowingInfo && mGameView != nullptr)
 		mGameView->setInfoGame(nullptr);
 
-	if ((!tabsEnabled() && !overTabs(tab)) || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
+	// (without Home there is nothing but the library, and what is over everything)
+	if ((!homeEnabled() && !overTabs(tab)) || (tab == TAB_GAME && !GameSession::isActive() && !mShowingInfo))
 		tab = TAB_LIBRARY;
 
 	// (the first time the games are read now: the library comes when they are there, without the move between tabs, as the
@@ -319,17 +329,10 @@ void ViewController::goToTab(MainTab tab)
 		return;
 	}
 
-	if (tab == TAB_LIBRARY && !Library::available())
+	if (tab == TAB_LIBRARY && !Library::available() && homeEnabled())
 	{
 		// Stay where we are: the message is the answer to having asked for the library
-		if (RomsFolder::available())
-		{
-			// without Retrobox the way out is to say where the ROMs are
-			Window* window = mWindow;
-			mWindow->pushGui(new GuiMsgBox(mWindow, Library::problem(), _("ROMS FOLDER"), [window] { RomsFolder::choose(window); }, _("OK"), nullptr));
-		}
-		else
-			mWindow->pushGui(new GuiMsgBox(mWindow, Library::problem(), _("OK"), nullptr));
+		explainLibrary(_("OK"), nullptr);
 
 		// (a game that is over would ask for the library again every frame)
 		if (mTab == TAB_GAME)
@@ -372,6 +375,16 @@ void ViewController::goToTab(MainTab tab)
 	}
 
 	updateHelpPrompts();
+}
+
+// Why there is no library, with the way out (without Retrobox, to say where the ROMs are) and another button
+void ViewController::explainLibrary(const std::string& button, const std::function<void()>& func)
+{
+	Window* window = mWindow;
+	if (RomsFolder::available())
+		window->pushGui(new GuiMsgBox(window, Library::problem(), _("ROMS FOLDER"), [window] { RomsFolder::choose(window); }, button, func));
+	else
+		window->pushGui(new GuiMsgBox(window, Library::problem(), button, func));
 }
 
 void ViewController::openMenu()
@@ -488,7 +501,7 @@ void ViewController::returnFromMenu()
 	sMenuOrigin = -1;
 	sMenuClosed = false;
 
-	if (origin != TAB_GAME && origin != mTab && tabsEnabled())
+	if (origin != TAB_GAME && origin != mTab)
 	{
 		sQuietTabs = true;
 		goToTab(origin);
@@ -502,8 +515,7 @@ void ViewController::goHomeFromSystem()
 	while (mWindow->getGuiStackSize() > 1 && mWindow->peekGui() != this)
 		delete mWindow->peekGui();
 
-	if (tabsEnabled())
-		goToTab(TAB_HOME);
+	goToTab(TAB_HOME);
 }
 
 void ViewController::updateTabs()
@@ -514,7 +526,7 @@ void ViewController::updateTabs()
 
 void ViewController::showGameInfo(FileData* game)
 {
-	if (game == nullptr || !tabsEnabled())
+	if (game == nullptr || !homeEnabled())
 		return;
 
 	auto view = std::static_pointer_cast<GameView>(getTabView(TAB_GAME));
@@ -541,13 +553,10 @@ void ViewController::closeGameInfo()
 // StartupSection "library" starts where the library is, but not on Android: the home app starts in Home
 bool ViewController::startsInHome()
 {
-	if (!Settings::getInstance()->getBool("MainTabs"))
-		return false;
-
 #ifdef __ANDROID__
 	return true;
 #else
-	return Settings::getInstance()->getString("StartupSection") != "library";
+	return homeEnabled() && Settings::getInstance()->getString("StartupSection") != "library";
 #endif
 }
 
@@ -560,7 +569,7 @@ void ViewController::goToStart(bool forceImmediate)
 	if (!Library::available())
 	{
 		// Nothing to put in the library: the start is Home, and the library explains itself when asked for
-		if (tabsEnabled())
+		if (homeEnabled())
 		{
 			goToTab(TAB_HOME);
 			mTabAnimating = false;
@@ -569,7 +578,7 @@ void ViewController::goToStart(bool forceImmediate)
 		else
 		{
 			// Without sections the library is the only screen: there is nothing else to start on
-			mWindow->pushGui(new GuiMsgBox(mWindow, Library::problem(), _("QUIT"), [] { Utils::Platform::quitES(); }));
+			explainLibrary(_("QUIT"), [] { Utils::Platform::quitES(); });
 		}
 		return;
 	}
@@ -622,6 +631,7 @@ void ViewController::makeLibrary()
 	goToStartLibrary(true);
 	settleLibrary();
 	mTab = from;
+	updateHelpPrompts(); // (it left its own)
 }
 
 void ViewController::goToStartLibrary(bool forceImmediate)
@@ -1826,7 +1836,7 @@ MainScreen ViewController::getScreen() const
 void ViewController::renderStatusBar(const Transform4x4f& trans, bool force)
 {
 	// (forced: a menu that covers the whole screen draws them over itself, whatever the section is)
-	if (tabsEnabled() && mStatusBar != nullptr && (mTab == TAB_LIBRARY || force))
+	if (homeEnabled() && mStatusBar != nullptr && (mTab == TAB_LIBRARY || force))
 		mStatusBar->render(trans, true);
 }
 
@@ -1842,7 +1852,7 @@ void ViewController::update(int deltaTime)
 	mSize = Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 
 	// the frontend draws the controllers, battery, network and clock itself on the main screens (not the themes)
-	const bool ownStatus = tabsEnabled();
+	const bool ownStatus = homeEnabled();
 	// On the game library, let the theme draw the clock; menus replace it with the frontend's fixed status bar.
 	ThemeData::setStatusElementsHidden(ownStatus && (mTab != TAB_LIBRARY || mWindow->peekGui() != this));
 	mWindow->setStatusHidden(ownStatus);
@@ -1967,7 +1977,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 // the screens of the game lists: the one that goes out to dark, a wait, and the one that comes in
 void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 {
-	MainTab to = tabsEnabled() || overTabs(mTab) ? mTab : TAB_LIBRARY;
+	MainTab to = mTab;
 
 	if (mTabStyle == "slide")
 	{
@@ -2001,12 +2011,12 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 
 void ViewController::render(const Transform4x4f& parentTrans)
 {
-	if (mTabAnimating && (tabsEnabled() || overTabs(mTab) || overTabs(mFromTab)))
+	if (mTabAnimating)
 		renderTabTransition(parentTrans);
 	else
-		renderTabView(tabsEnabled() || overTabs(mTab) ? mTab : TAB_LIBRARY, parentTrans);
+		renderTabView(mTab, parentTrans);
 
-	if (tabsEnabled() && mStatusBar != nullptr && mWindow->peekGui() == this)
+	if (homeEnabled() && mStatusBar != nullptr && mWindow->peekGui() == this)
 	{
 		// Menus pushed over this view are drawn later by Window, which renders the status line on top of them.
 		// The library has no clock or system indicators; Home and the other tabs do.
@@ -2304,11 +2314,9 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 std::vector<HelpPrompt> ViewController::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
-	auto view = getTabView(mTab);
-	if (!view)
-		return prompts;
-
-	prompts = view->getHelpPrompts();
+	auto view = getTabView(mTab); // (there is none for a library without games)
+	if (view)
+		prompts = view->getHelpPrompts();
 
 	auto options = dynamic_cast<OptionsView*>(view.get());
 	if (options != nullptr && options->hasOptions())
@@ -2482,7 +2490,7 @@ bool ViewController::hitTest(int x, int y, Transform4x4f& parentTransform, std::
 {
 	bool ret = false;
 
-	if (mTab != TAB_LIBRARY && (tabsEnabled() || overTabs(mTab)))
+	if (mTab != TAB_LIBRARY)
 	{
 		auto view = getTabView(mTab);
 		if (view)

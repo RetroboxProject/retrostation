@@ -182,6 +182,10 @@ You can use `--help` or `-h` to view a list of command-line options. Briefly out
 
 As long as ES hasn't frozen, you can always press F4 to close the application.
 
+**The Home view**
+
+The first screen with the tiles, and what its dock opens (the apps, the screenshots, the statistics), is always there on Android. On Linux it is off, and the library is all there is, until it is turned on in the developer options (seven presses on the version, in *System settings > Information*). In the sessions of [retrobox-system-settings](https://github.com/RetroboxProject/retrobox-system-settings) it is on by default: `/etc/retrobox/retrostation.cfg`, a file of that package, has the settings that a machine wants in them (with the format of `es_settings.cfg`, which goes before it).
+
 Writing an es_systems.cfg
 =========================
 

@@ -956,32 +956,35 @@ void GuiMenu::openUISettings()
 	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
 	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
 #ifndef __ANDROID__ // (the home app starts in Home)
-	s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
+	if (ViewController::homeEnabled())
+		s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
 #endif
 
 	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", true);
 
 	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
 	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
-	// The clock and the battery are of the indicators: with the other two the rows say so when they are used
+	// The clock and the battery are of the indicators: with the other two the rows say so when they are used. Without Home there is
+	// no such bar: the clock and the battery are the ones of the lists
 	{
+		std::shared_ptr<OptionListComponent<std::string>> top;
 		std::vector<std::pair<std::string, std::string>> tops = { { _("INDICATORS"), "indicators" }, { _("NOTHING"), "none" } };
 #ifdef __ANDROID__
 		tops.push_back(std::make_pair(_("TRANSPARENT BAR OF ANDROID"), std::string("system")));
 #endif
 		// (the bar of Android takes its strip from the screen: everything is laid out again)
 		const std::string before = Settings::getInstance()->getString("TopBarMode");
-		auto top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true, [s, before]
-		{
-			if (before == "system" || Settings::getInstance()->getString("TopBarMode") == "system")
-				s->setVariable("reloadAll", true);
-		});
+		if (ViewController::homeEnabled())
+			top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true, [s, before]
+			{
+				if (before == "system" || Settings::getInstance()->getString("TopBarMode") == "system")
+					s->setVariable("reloadAll", true);
+			});
 
 		Window* window = mWindow;
 		const std::function<bool()> onlyIndicators = [window, top]
 		{
-			// (the classic interface has no such bar: the clock and the battery are the ones of the lists)
-			if (!ViewController::hasInstance() || !ViewController::get()->tabsEnabled() || top->getSelected() == "indicators")
+			if (top == nullptr || top->getSelected() == "indicators")
 				return false;
 
 			window->displayNotificationMessage(top->getSelected() == "none" ? _("NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY") : _("THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"));
@@ -1015,7 +1018,8 @@ void GuiMenu::openUISettings()
 			s->setVariable("reloadAll", true);
 		});
 	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
+	if (ViewController::homeEnabled())
+		s->addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
 	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });
 
 	s->onFinalize([s, menu, window]

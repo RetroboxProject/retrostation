@@ -97,6 +97,7 @@ std::vector<const char*> settings_dont_save {
 	{ "HideConsole" },
 	{ "ShowExit" },
 	{ "ExitOnRebootRequired" },
+	{ "HomeViewByDefault" },
 	{ "AlternateSplashScreen" },
 	{ "SplashScreen" },
 	{ "SplashScreenProgress" },
@@ -132,7 +133,6 @@ Settings* Settings::getInstance()
 
 void Settings::setDefaults()
 {
-	mWasChanged = false;
 	mBoolMap.clear();
 	mIntMap.clear();
 
@@ -213,7 +213,8 @@ void Settings::setDefaults()
 	mBoolMap["IgnoreGamelist"] = false;
 	mBoolMap["HideConsole"] = true;
 	mBoolMap["QuickSystemSelect"] = true;
-	mBoolMap["MainTabs"] = true;
+	mStringMap["HomeView"] = ""; // Home and its sections: on, off, or what the machine asks for (see HomeViewByDefault)
+	mBoolMap["HomeViewByDefault"] = false; // (for the settings of the machine, see setDefaults)
 	mBoolMap["HomeAppsList"] = false;
 	mBoolMap["AppsShowHidden"] = false;
 	mStringMap["TopBarMode"] = "indicators"; // what is at the top of the main screens: indicators (of the frontend), none, or (Android) system: its bar, transparent
@@ -489,6 +490,15 @@ void Settings::setDefaults()
 
 	mFloatMap["GunMoveTolerence"] = 2.5;
 
+	// What the machine asks for when the frontend is all its interface, that is, in the sessions of retrobox-system-settings (which
+	// has the file). It is what there is until the user chooses another thing
+	if (Utils::Platform::isRetroboxSession())
+	{
+		const char* directory = getenv("RETROBOX_SYSCONFDIR");
+		readFile(std::string(directory != nullptr ? directory : "/etc/retrobox") + "/retrostation.cfg");
+	}
+
+	mWasChanged = false;
 	mDefaultBoolMap = mBoolMap;
 	mDefaultIntMap = mIntMap;
 	mDefaultFloatMap = mFloatMap;
@@ -568,18 +578,18 @@ bool Settings::saveFile()
 	return true;
 }
 
-void Settings::loadFile()
+// Takes the values of a file of settings: false if there is none that can be read
+bool Settings::readFile(const std::string& path)
 {
-	const std::string path = Paths::getUserEmulationStationPath() + "/es_settings.cfg";
 	if(!Utils::FileSystem::exists(path))
-		return;
+		return false;
 
 	pugi::xml_document doc;
 	pugi::xml_parse_result result = doc.load_file(WINSTRINGW(path).c_str());
 	if(!result)
 	{
-		LOG(LogError) << "Could not parse Settings file!\n   " << result.description();
-		return;
+		LOG(LogError) << "Could not parse " << path << "!\n   " << result.description();
+		return false;
 	}
 
 	pugi::xml_node root = doc;
@@ -596,7 +606,15 @@ void Settings::loadFile()
 		setFloat(node.attribute("name").as_string(), node.attribute("value").as_float());
 	for(pugi::xml_node node = root.child("string"); node; node = node.next_sibling("string"))
 		setString(node.attribute("name").as_string(), node.attribute("value").as_string());
-	
+
+	return true;
+}
+
+void Settings::loadFile()
+{
+	if (!readFile(Paths::getUserEmulationStationPath() + "/es_settings.cfg"))
+		return;
+
 	// Migrate old preferences
 	auto it = mBoolMap.find("UseCustomCollectionsSystem");
 	if (it != mBoolMap.cend())

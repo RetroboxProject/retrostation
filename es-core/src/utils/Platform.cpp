@@ -391,6 +391,12 @@ namespace Utils
 			}
 		}
 
+		bool isRetroboxSession()
+		{
+			const char* session = getenv("RETROBOX_SESSION");
+			return session != nullptr && (std::string(session) == "labwc" || std::string(session) == "openbox");
+		}
+
 		bool isFastShutdown()
 		{
 			return quitMode == QuitMode::FAST_REBOOT || quitMode == QuitMode::FAST_SHUTDOWN;

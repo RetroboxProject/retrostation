@@ -426,17 +426,9 @@ namespace
 	}
 }
 
-bool GameSession::isSupportedSession()
-{
-	// retrobox-system-settings' sessions export it: they are the ones where a window can be
-	// brought to the front (wmctrl on Openbox, wlrctl on labwc)
-	const char* session = getenv("RETROBOX_SESSION");
-	return session != nullptr && (strcmp(session, "labwc") == 0 || strcmp(session, "openbox") == 0);
-}
-
 bool GameSession::homeModeEnabled()
 {
-	return isSupportedSession() && Settings::getInstance()->getBool("HomeMode");
+	return Utils::Platform::isRetroboxSession() && Settings::getInstance()->getBool("HomeMode");
 }
 
 bool GameSession::isActive()
@@ -965,7 +957,6 @@ void GameSession::shutdown(Window* window)
 
 #else // WIN32: a game always blocks ES there
 
-bool GameSession::isSupportedSession() { return false; }
 bool GameSession::homeModeEnabled() { return false; }
 bool GameSession::isActive() { return false; }
 bool GameSession::isProcessSession() { return false; }

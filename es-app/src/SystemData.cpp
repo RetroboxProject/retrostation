@@ -1275,8 +1275,12 @@ std::string SystemData::getConfigPath()
 	return "/etc/emulationstation/es_systems.cfg"; // Backward compatibility with Retropie
 }
 
+// (what the dock of Home has a view of: without Home they are systems like the others)
 bool SystemData::isHomeOnly()
 {
+	if (!ViewController::homeEnabled())
+		return false;
+
 	const std::string& name = getName();
 	return name == "apps" || name == "webapps" || name == "linuxapps" || hasPlatformId(PlatformIds::IMAGEVIEWER);
 }

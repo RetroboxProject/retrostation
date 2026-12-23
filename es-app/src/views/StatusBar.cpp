@@ -55,7 +55,7 @@ void StatusBar::reserveTop()
 {
 	int height = 0;
 #ifdef __ANDROID__
-	if (Settings::getInstance()->getBool("MainTabs") && topMode() == 2)
+	if (topMode() == 2)
 		height = std::max(0, AndroidBridge::statusBar(true, false));
 #endif
 	Renderer::setTopInset(height);

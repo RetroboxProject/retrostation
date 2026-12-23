@@ -193,7 +193,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 		addEntry(_("ANDROID SETTINGS"), false, [] { AndroidBridge::run("android-am start -a android.settings.SETTINGS"); }, "iconAndroid");
 #endif
 
-	if (GameSession::isActive() && ViewController::hasInstance() && ViewController::get()->tabsEnabled() && ViewController::get()->getContextTab() != TAB_GAME)
+	if (GameSession::isActive() && ViewController::homeEnabled() && ViewController::get()->getContextTab() != TAB_GAME)
 		addEntry(_("OPEN GAME"), false, [this]
 		{
 			if (!mHosted) { delete this; ViewController::menuNavigated(); }

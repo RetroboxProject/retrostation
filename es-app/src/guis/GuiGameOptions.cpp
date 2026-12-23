@@ -79,7 +79,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 #else
 	const bool isInstalledApp = false;
 #endif
-	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::get()->tabsEnabled();
+	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::homeEnabled();
 	if (hasInfo)
 	{
 		hasManual = false;
@@ -572,7 +572,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		}
 
 		// a shortcut to the game on the Home tab's dashboard
-		if (game->getType() == GAME && !game->isRemote())
+		if (game->getType() == GAME && !game->isRemote() && ViewController::homeEnabled())
 			mMenu.addEntry(_("PIN TO HOME"), false, [this, game]
 			{
 				HomeView::pinShortcut(mWindow, game->getSourceFileData());

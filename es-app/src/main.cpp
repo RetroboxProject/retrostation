@@ -1060,7 +1060,7 @@ int main(int argc, char* argv[])
 					{
 						if (window.isScreenSaverRendering())
 							window.cancelScreenSaver();
-						else if (window.peekGui() == ViewController::get() && ViewController::get()->tabsEnabled())
+						else if (window.peekGui() == ViewController::get() && ViewController::homeEnabled())
 						{
 							ViewController* views = ViewController::get();
 							if (shortcut == GameSession::HotkeyShortcut::Tap)

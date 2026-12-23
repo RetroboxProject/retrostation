@@ -159,7 +159,7 @@ namespace
 	std::vector<std::string> command()
 	{
 		// The updater is only offered in Retrobox's system sessions, never on an ordinary Linux desktop.
-		if (!GameSession::isSupportedSession())
+		if (!Utils::Platform::isRetroboxSession())
 			return {};
 
 		std::vector<std::string> result;

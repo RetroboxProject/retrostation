@@ -60,6 +60,10 @@ namespace Utils
 
 		int quitES(QuitMode mode = QuitMode::QUIT);
 		bool isFastShutdown();
+
+		// In one of the sessions of retrobox-system-settings (labwc, Openbox), which have the frontend as their only interface and
+		// export it. They are the ones where a window can be brought to the front
+		bool isRetroboxSession();
 		void processQuitMode();
 
 		struct BatteryInformation

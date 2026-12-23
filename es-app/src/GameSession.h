@@ -39,12 +39,8 @@ public:
 		time_t startTime;
 	};
 
-	// The setting is on and this platform can do it
+	// The setting is on and this is a session of Retrobox, which can do it
 	static bool homeModeEnabled();
-
-	// Whether EmulationStation runs in one of Retrobox's own sessions (labwc, Openbox), the only
-	// ones the Home mode is offered in
-	static bool isSupportedSession();
 
 	// A session exists, from the start of the process until its end has been handled. On Android it is also true
 	// while the game of an emulator is open, but only with root: the emulators are other apps, and only with root
