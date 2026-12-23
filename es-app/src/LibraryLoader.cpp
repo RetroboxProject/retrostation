@@ -64,7 +64,7 @@ namespace
 
 bool LibraryLoader::available()
 {
-	return std::thread::hardware_concurrency() > 1 && Settings::ThreadedLoading();
+	return std::thread::hardware_concurrency() > 1;
 }
 
 void LibraryLoader::update(Window* window)

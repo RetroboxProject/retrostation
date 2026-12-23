@@ -934,7 +934,7 @@ bool SystemData::loadConfig(Window* window)
 	};
 
 	// Allow threaded loading only if processor threads > 1 so it does not apply on machines like Pi0.
-	if (std::thread::hardware_concurrency() > 1 && Settings::ThreadedLoading())
+	if (std::thread::hardware_concurrency() > 1)
 	{
 		loader.start(2);
 		loader.wait(splash);
