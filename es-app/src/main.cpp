@@ -1152,6 +1152,7 @@ int main(int argc, char* argv[])
 						WindowFocus::setFocus(true);
 					}
 
+					StatusBar::onForeground();
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;

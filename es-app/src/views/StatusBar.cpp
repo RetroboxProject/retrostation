@@ -40,6 +40,8 @@ namespace
 	}
 }
 
+int StatusBar::sAppliedKey = -1;
+
 // What is at the top of the screens: 0 the indicators of the frontend, 1 nothing, 2 the bar of Android
 static int topMode()
 {
@@ -148,8 +150,8 @@ void StatusBar::update(int deltaTime)
 
 		const bool darkIcons = mOverStrip ? !mAndroidDark : light;
 		const int key = mode | (darkIcons ? 4 : 0);
-		if (key != mAppliedKey && AndroidBridge::statusBar(mode == 2, darkIcons) >= 0) // (not ready yet: it is asked again)
-			mAppliedKey = key;
+		if (key != sAppliedKey && AndroidBridge::statusBar(mode == 2, darkIcons) >= 0) // (not ready yet: it is asked again)
+			sAppliedKey = key;
 #endif
 		if (mode != mMode)
 		{

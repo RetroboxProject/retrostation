@@ -94,9 +94,6 @@ class StationActivity : SDLActivity() {
     override fun onResume() {
         Log.i(TAG, "onResume #$id")
         super.onResume()
-        if (barVisible) {
-            applyStatusBarNow()
-        }
     }
 
     /** What the frontend asked for the bar of notifications (see applyStatusBar). */

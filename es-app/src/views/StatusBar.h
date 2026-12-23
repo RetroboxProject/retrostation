@@ -33,6 +33,10 @@ public:
 	// be before the views are made.
 	static void reserveTop();
 
+	// SDL puts its window in fullscreen mode again when the app comes back from the background, which hides the bar of
+	// Android: it is set once more after that
+	static void onForeground() { sAppliedKey = -1; }
+
 	// The strip of the bar of Android over the library, in the color of the theme of Android
 	void renderStrip(const Transform4x4f& parentTrans);
 	void setOverStrip(bool over) { mOverStrip = over; }
@@ -62,7 +66,7 @@ private:
 	std::string mLayoutValues;
 	// Android: what is at the top (0 the indicators of the frontend, 1 nothing, 2 the bar of Android made transparent, with the controllers small under it)
 	int mMode = 0;
-	int mAppliedKey = -1; // what the bar of Android was last set for
+	static int sAppliedKey; // what the bar of Android (there is only one) was last set for
 	bool mAndroidDark = true; // the theme of Android
 	bool mOverStrip = false; // the strip is what is seen under the bar of Android
 };
