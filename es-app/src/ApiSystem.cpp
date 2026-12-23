@@ -2570,6 +2570,9 @@ std::vector<std::string> ApiSystem::extractPdfImages(const std::string& fileName
 }
 
 
+// The cores of RetroArch, that the store also lists: RetroArch downloads them itself
+static const std::string CORES_REPOSITORY = "libretro";
+
 // errors: the <error repository="..."> of the listing, a repository that could not be read
 std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages(std::vector<std::string>* errors)
 {
@@ -2605,6 +2608,9 @@ std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages(std::vector<std::
 	for (pugi::xml_node errorNode = root.child("error"); errorNode; errorNode = errorNode.next_sibling("error"))
 	{
 		std::string repository = errorNode.attribute("repository").as_string();
+		if (repository == CORES_REPOSITORY)
+			continue;
+
 		std::string message = errorNode.text().get();
 		LOG(LogError) << "Content repository " << repository << ": " << message;
 		if (errors != nullptr)
@@ -2633,7 +2639,10 @@ std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages(std::vector<std::
 			if (tag == "packager")
 				package.packager = node.text().get();
 			if (tag == "status")
+			{
 				package.status = node.text().get();
+				package.needUpdate = node.attribute("need_update").as_bool();
+			}
 			if (tag == "repository")
 				package.repository = node.text().get();
 			if (tag == "url")
@@ -2648,7 +2657,7 @@ std::vector<PacmanPackage> ApiSystem::getBatoceraStorePackages(std::vector<std::
 				package.preview_url = node.text().get();
 		}
 
-		if (!package.name.empty())
+		if (!package.name.empty() && package.repository != CORES_REPOSITORY)
 			packages.push_back(package);		
 	}
 
@@ -2678,7 +2687,16 @@ void ApiSystem::callBatoceraPreGameListsHook()
 
 void ApiSystem::updateBatoceraStorePackageList()
 {
-	executeScript("\"" + retroboxScript("retrobox-store") + "\" update");
+	// Not its "update", which also downloads the cores of RetroArch
+	executeScript("\"" + retroboxScript("retrobox-store") + "\" refresh");
+
+	std::string names;
+	for (auto& package : getBatoceraStorePackages())
+		if (package.needUpdate)
+			names += " \"" + package.name + "\"";
+
+	if (!names.empty())
+		executeScript("\"" + retroboxScript("retrobox-store") + "\" install" + names);
 }
 
 std::string ApiSystem::getSevenZipCommand()

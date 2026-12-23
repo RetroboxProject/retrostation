@@ -64,6 +64,7 @@ struct PacmanPackage
 
 	std::string packager;
 	std::string status;
+	bool needUpdate = false;
 
 	size_t download_size;
 	size_t installed_size;
