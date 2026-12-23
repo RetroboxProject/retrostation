@@ -4,6 +4,7 @@
 #include "InputManager.h"
 #include "LocaleES.h"
 #include "Log.h"
+#include "Settings.h"
 #include "ThemeData.h"
 #include "ThreadedBluetooth.h"
 #include "UiMetrics.h"
@@ -25,7 +26,7 @@ static bool hasController()
 
 void GuiControllerWait::openIfNeeded(Window* window)
 {
-	if (hasController() || InputManager::hasKeyboard())
+	if (hasController() || InputManager::hasKeyboard() || !Settings::getInstance()->getBool("AskForController"))
 		return;
 
 	LOG(LogInfo) << "No controllers and no keyboard: waiting for one";
@@ -42,7 +43,8 @@ void GuiControllerWait::openIfLost(Window* window)
 	else if (had && WindowFocus::hasFocus())
 	{
 		had = false;
-		window->pushGui(new GuiControllerWait(window, false));
+		if (Settings::getInstance()->getBool("AskForController"))
+			window->pushGui(new GuiControllerWait(window, false));
 	}
 }
 

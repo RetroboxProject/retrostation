@@ -181,6 +181,7 @@ void Settings::setDefaults()
 	mBoolMap["ClockMode12"] = Settings::_ClockMode12;
 	mBoolMap["ClockSeconds"] = Settings::_ClockSeconds;
 	mBoolMap["ShowControllerNotifications"] = true;	
+	mBoolMap["AskForController"] = true; // when there is none (see GuiControllerWait)
 	mBoolMap["ShowGunsNotifications"] = true;
 	mBoolMap["ShowControllerActivity"] = Settings::_ShowControllerActivity;
 	mBoolMap["ShowControllerBattery"] = Settings::_ShowControllerBattery;

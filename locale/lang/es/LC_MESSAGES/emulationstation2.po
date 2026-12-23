@@ -5695,6 +5695,12 @@ msgstr "NO SE PUEDE USAR ESA CARPETA:"
 msgid "THE FOLDER PICKER COULD NOT BE OPENED"
 msgstr "NO SE HA PODIDO ABRIR EL SELECTOR DE CARPETAS"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr "PEDIR UN MANDO CUANDO NO HAYA NINGUNO"
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr "Desactívalo para usar teclado, ratón o la pantalla táctil"
+
 #~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 #~ msgstr "MOSTRAR ENTRADA EN EL MENÚ PRINCIPAL"
 

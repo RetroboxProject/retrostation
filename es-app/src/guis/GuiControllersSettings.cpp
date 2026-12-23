@@ -350,6 +350,8 @@ void GuiControllersSettings::addDisplaySettings(int autoSel)
 
 	addGroup(_("DISPLAY OPTIONS"));
 
+	addSwitch(_("ASK FOR A CONTROLLER WHEN THERE IS NONE"), _("Turn it off to use a keyboard, a mouse or the touch screen instead"), "AskForController", true, nullptr);
+
 	// CONTROLLER NOTIFICATION
 	addSwitch(_("SHOW CONTROLLER NOTIFICATIONS"), "ShowControllerNotifications", true);
 

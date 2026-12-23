@@ -9,6 +9,8 @@
 // Asks for a controller: at the start, when there is nothing to use the frontend with (neither controllers nor a keyboard), and
 // later when the last controller goes away. It fades to black as soon as there is one, or with whatever else is pressed or
 // touched. Meanwhile, the bluetooth controllers that are being paired are looked for, as the menu of the controllers does.
+//
+// Setting: AskForController (off for who uses the frontend without controllers).
 class GuiControllerWait : public GuiComponent
 {
 public:
