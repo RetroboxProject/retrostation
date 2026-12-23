@@ -73,6 +73,8 @@ Fonts differ from the desktop build:
 
 * **Nunito** (Light, Regular, Bold; `android/fonts`, SIL OFL) is the interface font. They are static
   instances of the variable font of the Nunito project. It covers Latin and Cyrillic.
+* **Retrobox Condensed** (`android/fonts`, SIL OFL) is its condensed companion, a modified Nunito Sans.
+  Both are the same files as in retrobox-core's `share/fonts`, which the desktop builds use: update them together.
 * The desktop fallbacks (DroidSansFallback, Pyeojin, Vazirmatn, Rubik) are not packaged. What
   Nunito lacks comes from the system fonts in `/system/fonts` (Roboto, Noto Sans CJK, Noto Naskh
   Arabic, Noto Sans Hebrew...), the ones the device has, in the order of `getFallbackFontPaths()`.
@@ -90,7 +92,7 @@ Fonts differ from the desktop build:
 | `.../Bridge.kt` | The static entry points that C++ calls through JNI |
 | `.../Storage.kt` | Root folder and the all files access request |
 | `.../ResourceInstaller.kt` | Unpacks the `:/name` resources from the assets (see "Resources and fonts") |
-| `fonts/` | Nunito fonts and their license |
+| `fonts/` | The fonts of the interface and their licenses |
 | `app/src/main/cpp/` | CMake project (SDL2 from source + `libmain.so`) and the skeleton's `station_main.cpp` |
 | `../es-core/src/platform/android/AndroidBridge.*` | C++ side of the bridge (`JNI_OnLoad`, `run`, `listApps`, `loadAppIcon`, `appsVersion`) |
 | `../es-core/src/utils/Platform.cpp` | `ProcessStartInfo::run()` hands `android-*` commands to the bridge (`#ifdef __ANDROID__` only) |

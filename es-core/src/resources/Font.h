@@ -20,17 +20,20 @@ class TextureResource;
 #define FONT_SIZE_MEDIUM ((unsigned int)(0.045f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 #define FONT_SIZE_LARGE ((unsigned int)(0.085f * Math::min((int)Renderer::getScreenHeight(), (int)Renderer::getScreenWidth())))
 
-// Android bundles Nunito; desktop builds use the copy installed by retrobox-core.
+// The fonts of the interface: Nunito, and its condensed companion. Android bundles them; on the desktop retrobox-core
+// installs them, and Noto Sans takes their place without it (see interfaceFont in Font.cpp).
 #ifdef __ANDROID__
-#define FONT_PATH_LIGHT ":/Nunito-Light.ttf"
-#define FONT_PATH_REGULAR ":/Nunito-Regular.ttf"
-#define FONT_PATH_BOLD ":/Nunito-Bold.ttf"
+#define UI_FONT_DIR ":/"
 #else
-#define FONT_PATH_LIGHT "/usr/share/retrobox/fonts/NunitoSans-Light.ttf"
-#define FONT_PATH_REGULAR "/usr/share/retrobox/fonts/NunitoSans-Regular.ttf"
-#define FONT_PATH_BOLD "/usr/share/retrobox/fonts/NunitoSans-Bold.ttf"
+#define UI_FONT_DIR "/usr/share/retrobox/fonts/"
 #endif
-#define FONT_PATH_CONDENSED ":/NotoSans-Condensed.ttf"
+#define FONT_PATH_LIGHT UI_FONT_DIR "Nunito-Light.ttf"
+#define FONT_PATH_REGULAR UI_FONT_DIR "Nunito-Regular.ttf"
+#define FONT_PATH_BOLD UI_FONT_DIR "Nunito-Bold.ttf"
+#define FONT_PATH_CONDENSED UI_FONT_DIR "RetroboxCondensed-Regular.ttf"
+
+// The only text font that is bundled everywhere: for when the system has no Noto Sans
+#define FONT_PATH_FALLBACK ":/NotoSans-Condensed.ttf"
 
 enum Alignment
 {
@@ -76,9 +79,9 @@ public:
 	int getSize() const;
 	inline const std::string& getPath() const { return mPath; }
 
-	// Noto Sans (package fonts-noto-core): fallback for missing glyphs.
-	// Empty when it is not installed.
-	static std::string getNotoSansPath();
+	// Noto Sans (package fonts-noto-core) in a style ("Regular", "Light", "Bold"): the fallback for missing glyphs, and for
+	// the fonts of the interface. The bundled condensed one when it is not installed.
+	static std::string getNotoSansPath(const std::string& style = "Regular");
 
 	inline static const char* getDefaultPath() { return FONT_PATH_REGULAR; }
 

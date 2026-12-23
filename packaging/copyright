@@ -8,7 +8,7 @@ under the same terms.
 
 The source tree contains third-party code and font assets under their own licences.
 Desktop packages ship only Noto Sans Condensed and the Font Awesome icon font; Nunito
-is provided by retrobox-core. Notices are in /usr/share/doc/retrostation/licenses/:
+and Retrobox Condensed are provided by retrobox-core. Notices are in /usr/share/doc/retrostation/licenses/:
 
   id3v2lib   BSD-2-Clause      id3v2lib.LICENSE
   nanosvg    Zlib              nanosvg.NOTICE

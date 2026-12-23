@@ -157,6 +157,34 @@ bool Font::unload()
 	return false;
 }
 
+// Where a font of the interface really is: retrobox-core puts them in the folder of the packages, in the one of install.sh or
+// in its own tree. Without Retrobox, the same style of Noto Sans. Any other path is returned as it is.
+static std::string interfaceFont(const std::string& path)
+{
+#ifndef __ANDROID__
+	const std::string dir = UI_FONT_DIR;
+	if (!Utils::String::startsWith(path, dir) || Utils::FileSystem::exists(path))
+		return path;
+
+	const std::string name = path.substr(dir.size());
+
+	std::vector<std::string> dirs = { "/usr/local/share/retrobox/fonts/" };
+	if (const char* root = getenv("RETROBOX_ROOTDIR"))
+		dirs.insert(dirs.begin(), std::string(root) + "/share/fonts/");
+
+	for (const auto& other : dirs)
+		if (Utils::FileSystem::exists(other + name))
+			return other + name;
+
+	if (path == FONT_PATH_CONDENSED)
+		return FONT_PATH_FALLBACK;
+
+	return Font::getNotoSansPath(path == FONT_PATH_LIGHT ? "Light" : path == FONT_PATH_BOLD ? "Bold" : "Regular");
+#else
+	return path;
+#endif
+}
+
 std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScaling)
 {
 	const std::string canonicalPath = Utils::FileSystem::getCanonicalPath(path);
@@ -172,14 +200,7 @@ std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScal
 			return foundFont->second.lock();
 	}
 
-	// The fonts shared with Retrobox are missing until its packages are installed: the ones that come with the frontend, which
-	// are the same family
-	std::string file = def.first;
-	const std::string shared = "/usr/share/retrobox/fonts/NunitoSans-";
-	if (Utils::String::startsWith(file, shared) && !Utils::FileSystem::exists(file))
-		file = ":/Nunito-" + file.substr(shared.size());
-
-	std::shared_ptr<Font> font = std::shared_ptr<Font>(new Font(size, file, menuScaling));
+	std::shared_ptr<Font> font = std::shared_ptr<Font>(new Font(size, interfaceFont(def.first), menuScaling));
 	sFontMap[def] = std::weak_ptr<Font>(font);
 	ResourceManager::getInstance()->addReloadable(font);
 	return font;
@@ -282,23 +303,25 @@ void Font::getTextureForNewGlyph(const Vector2i& glyphSize, FontTexture*& tex_ou
 	}
 }
 
-std::string Font::getNotoSansPath()
+std::string Font::getNotoSansPath(const std::string& style)
 {
 #ifdef __ANDROID__
-	return FONT_PATH_CONDENSED;
+	return FONT_PATH_FALLBACK;
 #else
 	static const char* dirs[] = {
 		"/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/noto",
 		"/usr/share/fonts/google-noto", "/usr/share/fonts/google-noto-vf", "/usr/share/fonts/TTF", "/usr/share/fonts/noto-sans" };
 
-	for (auto dir : dirs)
-	{
-		const std::string path = std::string(dir) + "/NotoSans-Regular.ttf";
-		if (Utils::FileSystem::exists(path))
-			return path;
-	}
+	// (fonts-noto-core has no light style, and Fedora installs the variable font, which is drawn in its regular style)
+	for (const std::string& name : { "NotoSans-" + style + ".ttf", std::string("NotoSans-Regular.ttf"), std::string("NotoSans[wght].ttf") })
+		for (auto dir : dirs)
+		{
+			const std::string path = std::string(dir) + "/" + name;
+			if (Utils::FileSystem::exists(path))
+				return path;
+		}
 
-	return FONT_PATH_CONDENSED;
+	return FONT_PATH_FALLBACK;
 #endif
 }
 
@@ -318,7 +341,7 @@ std::vector<std::string> getFallbackFontPaths()
 		"/system/fonts/NotoSansThai-Regular.ttf",
 		"/system/fonts/NotoSansDevanagari-Regular.ttf",
 		"/system/fonts/NotoSansSymbols-Regular-Subsetted.ttf",
-		FONT_PATH_CONDENSED
+		FONT_PATH_FALLBACK
 	};
 #else
 	std::vector<std::string> fallbackFonts = 

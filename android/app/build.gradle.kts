@@ -17,16 +17,13 @@ if (!sdlDir.resolve("CMakeLists.txt").exists()) {
 }
 
 // What EmulationStation opens as ":/name": the resources folder of the repository, with the fonts
-// of Nunito (android/fonts) in place of the ones the desktop builds carry. Android already has
-// fonts for the other scripts, and those would add about 8 MB to the app.
+// of the interface (android/fonts), which retrobox-core provides on the desktop. Android already has
+// fonts for the other scripts, and the ones of the desktop would add about 8 MB to the app.
 val desktopFonts = listOf(
     "DroidSansFallbackFull.ttf",
     "PyeojinGothic-Medium.ttf",
     "Vazirmatn-Regular.ttf",
     "Rubik-Regular.ttf",
-    "Nunito-Regular.ttf",
-    "Nunito-Light.ttf",
-    "Nunito-Bold.ttf",
 )
 val bundledResources = layout.buildDirectory.dir("generated/rs-assets")
 
