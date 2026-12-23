@@ -86,8 +86,8 @@ StatusBar::StatusBar(Window* window)
 	setSize((float)Renderer::getScreenWidth(), mHeight);
 }
 
-// The sizes of the overlay's status line (its `StatusLine`), from the unit: the font, the icons, and where the row is. The
-// digits of its text sit lower than the middle of the line (a third of what is left around them is above the row)
+// The sizes of the overlay's status line (its `StatusLine`), from the unit: the font, the icons, and where the row is, which is
+// closer to the edge of the screen above than at the sides (the row has its own room over the digits)
 void StatusBar::sizes()
 {
 	const float unit = UiMetrics::unit();
@@ -98,7 +98,7 @@ void StatusBar::sizes()
 	mIconSize = std::max(1.0f, std::round(small * LETTER_HEIGHT * STATUS_SCALE * ICON_SCALE));
 	mMargin = std::round(SIDE_MARGIN * unit);
 
-	mTop = mMargin;
+	mTop = std::round(mMargin * 0.25f);
 	mCenterY = mTop + mRow / 2.0f;
 }
 
