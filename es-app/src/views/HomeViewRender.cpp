@@ -491,11 +491,11 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 	mTrashIcon->render(trans);
 }
 
-// The color of each circle of the dock, from the same sets as the widgets (deep blue, aqua green, pink, GameCube purple; the settings in orange and the power in red)
+// The color of each circle of the dock, from the palette and in the same tone as the tiles
 static unsigned int dockIconColor(int dock)
 {
-	static const unsigned int colors[] = { 0x0C3C9AFF, 0x0A8F82FF, 0xB0346FFF, 0x4B36A8FF, 0xE07A10FF, 0xC62828FF };
-	return colors[dock % 6];
+	static const char* const colors[] = { "royal-blue", "spring-green", "neon-magenta", "electric-violet", "vivid-orange", "vivid-red" };
+	return imagoColor(colors[dock % 6])->dark;
 }
 
 void HomeView::renderDock(const Transform4x4f& trans)
