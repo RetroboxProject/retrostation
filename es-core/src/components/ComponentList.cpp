@@ -390,9 +390,8 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 			if (entry.data.group && menuTheme->Group.backgroundColor != 0)
 			{
-				const auto& name = entry.data.elements.front().component;
 				Renderer::setMatrix(trans);
-				drawAcross(name->getPosition().y(), name->getSize().y(), menuTheme->Group.backgroundColor, menuTheme->Group.backgroundColor);
+				drawAcross(y, rowHeight, menuTheme->Group.backgroundColor, menuTheme->Group.backgroundColor);
 			}
 
 			for (auto& element : entry.data.elements)
@@ -478,7 +477,8 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 float ComponentList::getRowHeight(const ComponentListRow& row) const
 {
-	return std::max(mMinRowHeight, getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale());
+	// (the name of a group is not an entry: nothing is left around it in tall rows)
+	return std::max(row.group ? 0.0f : mMinRowHeight, getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale());
 }
 
 float ComponentList::getNaturalRowHeight(const ComponentListRow& row) const
@@ -528,9 +528,8 @@ void ComponentList::updateElementPosition(const ComponentListRow& row, float yOf
 	{
 		const auto comp = row.elements.at(i).component;
 		
-		// center vertically (in tall rows, the name of a group goes next to the entries under it)
-		const float space = rowHeight - comp->getSize().y();
-		comp->setPosition(x, (row.group && mMinRowHeight > 0 ? space : space / 2) + yOffset);
+		// center vertically
+		comp->setPosition(x, (rowHeight - comp->getSize().y()) / 2 + yOffset);
 		x += comp->getSize().x();
 	}
 }
