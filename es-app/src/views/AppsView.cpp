@@ -166,19 +166,6 @@ Vector2f AppsView::cell() const
 	return Vector2f(w, w * 0.95f);
 }
 
-// The color towards white by a part of the way (the alpha stays)
-static unsigned int lighter(unsigned int rgba, float amount)
-{
-	unsigned int out = rgba & 0xFF;
-	for (int shift = 24; shift >= 8; shift -= 8)
-	{
-		const float channel = (float)((rgba >> shift) & 0xFF);
-		out |= (unsigned int)(channel + (255.0f - channel) * amount) << shift;
-	}
-
-	return out;
-}
-
 void AppsView::clampScroll()
 {
 	const int cols = columns();

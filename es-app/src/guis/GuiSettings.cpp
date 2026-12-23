@@ -9,6 +9,7 @@
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiMsgBox.h"
+#include "components/RoundButton.h"
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
 #include "components/TextComponent.h"
@@ -31,7 +32,7 @@ GuiSettings::GuiSettings(Window* window,
 
 	addChild(&mMenu);
 	if (mMenu.isPageStyle())
-		mMenu.setBackAction([this] { closeAnimated(); });
+		mMenu.setBackButton(std::make_shared<RoundButton>(window, ":/menu/back.svg", [this] { closeAnimated(); }));
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });

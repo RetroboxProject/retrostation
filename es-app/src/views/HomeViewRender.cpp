@@ -517,7 +517,6 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	{
 		// a press on an icon shows the cursor of the keyboard and the pad, as if it was chosen with them
 		bool selected = (mDockFocus && i == mDock) || i == mDockPressed;
-		const float light = mDockLight[i];
 
 		// the one under the cursor rises a little
 		const bool raised = selected;
@@ -533,15 +532,8 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		mDockShadow[variant]->render(trans);
 
 		// the circle is lighter under the mouse, and more when it is pressed
-		unsigned int tint = dockIconColor(i);
-		for (int shift = 24; shift >= 8; shift -= 8)
-		{
-			const float channel = (float)((tint >> shift) & 0xFF);
-			tint = (tint & ~(0xFFu << shift)) | ((unsigned int)(channel + (255.0f - channel) * 0.4f * light) << shift);
-		}
-
 		mDockDisc[variant]->setPosition(cx, cy);
-		mDockDisc[variant]->setColorShift(tint);
+		mDockDisc[variant]->setColorShift(lighter(dockIconColor(i), 0.4f * mDockLight[i]));
 		mDockDisc[variant]->render(trans);
 
 		// light and shade over the circle

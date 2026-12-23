@@ -94,6 +94,42 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		Renderer::drawRoundRect(x, y, w, h, radius, color);
 }
 
+unsigned int lighter(unsigned int rgba, float amount)
+{
+	unsigned int out = rgba & 0xFF;
+	for (int shift = 24; shift >= 8; shift -= 8)
+	{
+		const float channel = (float)((rgba >> shift) & 0xFF);
+		out |= (unsigned int)(channel + (255.0f - channel) * amount) << shift;
+	}
+
+	return out;
+}
+
+float buttonLight(float light, bool pressed, bool hover, int deltaTime)
+{
+	const float target = pressed ? 0.8f : hover ? 0.4f : 0.0f;
+	return light + (target - light) * std::min(1.0f, deltaTime / (target > light ? 60.0f : 220.0f));
+}
+
+unsigned int buttonFill(float light)
+{
+	return faintText((unsigned int)(0x30 + 0x48 * light));
+}
+
+void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect& rect, unsigned int fill, bool selected, bool round)
+{
+	const float x = (float)rect.x, y = (float)rect.y, w = (float)rect.w, h = (float)rect.h;
+	const float radius = round ? std::min(w, h) / 2.0f : uiRadius();
+
+	Renderer::setMatrix(trans);
+	drawShadow(x, y, w, h, radius, h * 0.3f, 0.13f);
+	drawPanel(x, y, w, h, fill, radius);
+	drawVolume(window, trans, x, y, w, h, radius);
+	if (selected)
+		drawOutline(x, y, w, h, ThemeData::getMenuTheme()->Text.color, uiLine(), radius);
+}
+
 void drawViewBackground(float width, float height)
 {
 	// from dark gray to black, or from very light gray to a less light one under a light scheme

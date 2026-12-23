@@ -66,13 +66,6 @@ namespace
 	{
 		return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
 	}
-
-	// The fill of a button: the color of the text, faint; stronger when the button is selected
-	unsigned int buttonFill(bool selected, bool enabled = true)
-	{
-		const unsigned int text = ThemeData::getMenuTheme()->Text.color;
-		return withAlpha(text, !enabled ? 0x14 : (selected ? 0x78 : 0x30));
-	}
 }
 
 GameView::GameView(Window* window)
@@ -875,32 +868,16 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	}
 }
 
-// A rounded button; the one that has the focus has the outline every cursor has
-static void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect& r, unsigned int fill, bool focus, unsigned int frame, float line, bool round = false)
-{
-	// (the round ones are as the discs of the dock)
-	float radius = round ? std::min(r.w, r.h) / 2.0f : uiRadius();
-	drawShadow((float)r.x, (float)r.y, (float)r.w, (float)r.h, radius, r.h * 0.3f, 0.13f);
-	drawPanel((float)r.x, (float)r.y, (float)r.w, (float)r.h, fill, radius);
-	drawVolume(window, trans, (float)r.x, (float)r.y, (float)r.w, (float)r.h, radius);
-	if (focus)
-		drawOutline((float)r.x, (float)r.y, (float)r.w, (float)r.h, frame, uiLine(), radius);
-}
-
 void GameView::renderActions(const Transform4x4f& trans)
 {
-	auto theme = ThemeData::getMenuTheme();
-	Renderer::Rect resume = resumeRect();
 	bool focus = mFocus == Focus::Actions;
-	float line = std::max(2.0f, mSize.y() * 0.004f);
 
 	// the selected one has a frame of the color of the text, and its fill is a stronger shade of the one
 	// it has when it is not
-	Renderer::setMatrix(trans);
 	// green to play, orange to go on with the game that is open (it is the same button)
 	const bool resuming = !mInfo || isOpenGame();
 	const unsigned int color = resuming ? 0xE0820AFF : 0x2E9E4AFF;
-	drawButton(mWindow, trans, resume, focus ? color : withAlpha(color, 0xC0), focus, theme->Text.color, line);
+	drawButton(mWindow, trans, resumeRect(), focus ? color : withAlpha(color, 0xC0), focus);
 
 	mResumeText->setColor(0xFFFFFFFF);
 	mResumeText->render(trans);
@@ -910,7 +887,6 @@ void GameView::renderActions(const Transform4x4f& trans)
 void GameView::renderIcons(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
-	float line = std::max(2.0f, mSize.y() * 0.004f);
 	bool favorite = mGame != nullptr && mGame->getSourceFileData()->getFavorite();
 
 	for (int i = 0; i < iconCount(); i++)
@@ -921,8 +897,8 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		const bool marked = i == 1 && favorite;
 
 		// a favorite is all of dark yellow, with a white glyph
-		Renderer::setMatrix(trans);
-		drawButton(mWindow, trans, r, marked ? (focus ? 0xF0A820FF : 0xE09A18FF) : buttonFill(focus, enabled), focus, theme->Text.color, line, true);
+		const unsigned int color = marked ? (focus ? 0xF0A820FF : 0xE09A18FF) : enabled ? buttonFill(focus ? 1.0f : 0.0f) : faintText(0x14);
+		drawButton(mWindow, trans, r, color, focus, true);
 
 		// the icons are pictures (white, tinted), centered on the circle by their own shape: the glyphs of a font
 		// have their own space above and below and never sit at the center of it

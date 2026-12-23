@@ -1210,10 +1210,7 @@ void HomeView::update(int deltaTime)
 	updateWidgets(deltaTime);
 
 	for (int i = 0; i < DOCK_COUNT; i++)
-	{
-		const float target = i == mDockPressed ? 0.8f : i == mDockHover ? 0.4f : 0.0f;
-		mDockLight[i] += (target - mDockLight[i]) * std::min(1.0f, deltaTime / (target > mDockLight[i] ? 60.0f : 220.0f));
-	}
+		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { stepDirection(dx, dy); });

@@ -19,29 +19,6 @@ static float pagePadding() { return std::round(Renderer::getScreenWidth() * 0.02
 static float pageGap() { return std::round(Renderer::getScreenHeight() * 0.02f); }
 static float pageRowHeight() { return std::round(Renderer::getScreenHeight() * 0.078f); }
 
-// The arrow of Remix Icon, that starts at the margin (its image has a sixth of it empty at each side)
-class MenuBackArrow : public ImageComponent
-{
-public:
-	MenuBackArrow(Window* window, const std::function<void()>& action) : ImageComponent(window), mAction(action)
-	{
-		setImage(":/menu/back.svg");
-		setColorShift(ThemeData::getMenuTheme()->Title.color);
-		setZIndex(11);
-	}
-
-	bool onMouseClick(int button, bool pressed, int, int) override
-	{
-		if (button == 1 && pressed)
-			mAction();
-
-		return button == 1;
-	}
-
-private:
-	std::function<void()> mAction;
-};
-
 // What the entries of the menus are drawn with in a page when the theme has no icon of its own for them
 static std::string defaultMenuIcon(const std::string& name)
 {
@@ -165,19 +142,20 @@ void MenuComponent::applyPageStyle()
 		}
 
 	mTitle->setFont(ThemeData::getMenuTheme()->Title.font);
-	if (mBackArrow != nullptr)
-		mBackArrow->setVisible(mPageStyle);
+	if (mBackButton != nullptr)
+		mBackButton->setVisible(mPageStyle);
 	if (mPageStyle)
 	{
-		// (after the arrow, and from the middle of the header to the one of the row of the title)
+		// (after the button to go back, and from the middle of the header to the one of the row of the title)
 		const float row = UiMetrics::pageTitleHeight(mTitle->getFont());
 		float left = 0.0f;
-		if (mBackArrow != nullptr)
+		if (mBackButton != nullptr)
 		{
-			mBackArrow->setSize(row, row);
-			mBackArrow->setPosition(UiMetrics::pageMargin() - row / 6.0f, UiMetrics::titleTop());
+			const float side = std::round(row * 1.15f);
+			mBackButton->setSize(side, side);
+			mBackButton->setPosition(UiMetrics::pageMargin(), std::round(UiMetrics::titleTop() + (row - side) / 2.0f));
 			if (!EsLocale::isRTL())
-				left = row * 1.25f;
+				left = side * 1.4f;
 		}
 		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (row - UiMetrics::pageTop(row)) / 2.0f, 0, 0));
 		if (mSubtitle != nullptr)
@@ -225,10 +203,11 @@ void MenuComponent::setPageStyle(bool enabled)
 	updateSize();
 }
 
-void MenuComponent::setBackAction(const std::function<void()>& action)
+void MenuComponent::setBackButton(const std::shared_ptr<GuiComponent>& button)
 {
-	mBackArrow = std::make_shared<MenuBackArrow>(mWindow, action);
-	addChild(mBackArrow.get());
+	mBackButton = button;
+	mBackButton->setZIndex(11);
+	addChild(mBackButton.get());
 	applyPageStyle();
 }
 
@@ -282,8 +261,6 @@ void MenuComponent::followTheme()
 	mTitle->setColor(theme->Title.color);
 	if (mSubtitle != nullptr)
 		mSubtitle->setColor(theme->TextSmall.color);
-	if (mBackArrow != nullptr)
-		mBackArrow->setColorShift(theme->Title.color);
 	mList->followTheme();
 }
 

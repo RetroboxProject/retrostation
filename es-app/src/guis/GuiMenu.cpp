@@ -4,6 +4,7 @@
 #include "romm/RommConfig.h"
 
 #include "components/OptionListComponent.h"
+#include "components/RoundButton.h"
 #include "components/SliderComponent.h"
 #include "components/SwitchComponent.h"
 #include "guis/GuiCollectionSystemsOptions.h"
@@ -304,7 +305,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 
 	if (mHosted)
 	{
-		mMenu.setBackAction([this] { closeMenu(); });
+		mMenu.setBackButton(std::make_shared<RoundButton>(mWindow, ":/menu/back.svg", [this] { closeMenu(); }));
 		setSize(mMenu.getSize());
 		return;
 	}

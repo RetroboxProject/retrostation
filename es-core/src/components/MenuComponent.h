@@ -72,8 +72,8 @@ public:
 	void setPageStyle(bool enabled);
 	bool isPageStyle() const { return mPageStyle; }
 
-	// A page has an arrow before its title that goes back
-	void setBackAction(const std::function<void()>& action);
+	// A page has a button before its title to go back
+	void setBackButton(const std::shared_ptr<GuiComponent>& button);
 
 	// Only windows have a height of their own
 	void setMaxHeight(float maxHeight) 
@@ -118,7 +118,7 @@ private:
 	std::shared_ptr<TextComponent> mSubtitle;
 	float mSubtitleHeight = 0.0f; // of its text (the grid stretches it)
 	std::shared_ptr<ImageComponent> mTitleImage;
-	std::shared_ptr<ImageComponent> mBackArrow;
+	std::shared_ptr<GuiComponent> mBackButton;
 	std::shared_ptr<ComponentList> mList;
 	std::shared_ptr<GuiComponent>  mButtonGrid;
 	bool mButtonGridFocusable = true;

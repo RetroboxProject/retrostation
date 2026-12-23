@@ -79,6 +79,18 @@ unsigned int statusTextColor(bool light);
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
+// The color towards white by a part of the way (the alpha stays)
+unsigned int lighter(unsigned int rgba, float amount);
+
+// How lit a button is (0 to 1), with every frame: much when it is pressed, some under the mouse, and it fades when it is let go
+float buttonLight(float light, bool pressed, bool hover, int deltaTime);
+
+// The fill of a button that has no color of its own: the one of the text, faint, and stronger the more lit it is
+unsigned int buttonFill(float light);
+
+// A rounded button (or a disc): the shadow, the fill and the volume; the one that is selected or pressed has the outline every cursor has
+void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect& rect, unsigned int fill, bool selected, bool round = false);
+
 // Light and shade over a shape that was drawn with drawPanel (a highlight along the top, a shadow along the bottom and a
 // thin rim), so that it looks a little solid. Drawn with `trans`, over the fill and under whatever goes on the shape.
 void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius);
