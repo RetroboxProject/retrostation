@@ -40,6 +40,7 @@ struct BatoceraTheme
 	std::string image;
 	
 	bool isInstalled;
+	bool isRecommended = false; // one of the fixed selection, not of the online catalog
 };
 
 struct BrightnessDevice {
@@ -330,7 +331,7 @@ public:
     std::vector<std::string> getAvailableVideoOutputDevices();
 
 	// Themes
-	virtual std::vector<BatoceraTheme> getBatoceraThemesList();
+	virtual std::vector<BatoceraTheme> getBatoceraThemesList(); // the recommended ones, then the online catalog
 	virtual bool isThemeInstalled(const std::string& themeName, const std::string& url);
 	virtual std::pair<std::string,int> installBatoceraTheme(std::string thname, const std::function<void(const std::string)>& func = nullptr);
 	virtual std::pair<std::string, int> uninstallBatoceraBezel(std::string bezelsystem, const std::function<void(const std::string)>& func = nullptr);

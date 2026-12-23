@@ -1226,6 +1226,23 @@ std::vector<BatoceraTheme> ApiSystem::getBatoceraThemesList()
 
 	std::vector<BatoceraTheme> res;
 
+	// Always offered, also when the catalog can't be read
+	static const std::vector<BatoceraTheme> recommended =
+	{
+		{ "Iconic", "https://github.com/manu-creative-411/es-theme-iconic", "manu-creative-411", "", 0, 304,
+			"https://raw.githubusercontent.com/manu-creative-411/es-theme-iconic/HEAD/_preview/systems-view-dark-1.jpg", false, true },
+		{ "Imago", "https://github.com/manu-creative-411/es-theme-imago", "manu-creative-411", "", 0, 93, "", false, true },
+		{ "Arcade Planet", "https://github.com/manu-creative-411/es-theme-arcadeplanet", "manu-creative-411", "", 0, 162,
+			"https://updates.batocera.org/themes/Arcadeplanet.jpg", false, true },
+		{ "Carbon", "https://github.com/fabricecaruso/es-theme-carbon", "fabricecaruso", "", 0, 153, "", false, true }
+	};
+
+	for (auto bt : recommended)
+	{
+		bt.isInstalled = isThemeInstalled(bt.name, bt.url);
+		res.push_back(bt);
+	}
+
 	auto url = getThemesUrl();
 
 	HttpReq httpreq(url);

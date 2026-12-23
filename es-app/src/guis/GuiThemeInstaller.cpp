@@ -179,31 +179,39 @@ void GuiThemeInstaller::loadList()
 	int idx = mList->getCursorIndex();
 	mList->clear();
 
-	int i = 0;
-	for (auto theme : mThemes)
+	for (bool recommended : { true, false })
 	{
-		if (mTabFilter == 1 && !theme.isInstalled)
-			continue;
+		mList->addGroup(recommended ? _("RECOMMENDED THEMES") : _("MORE THEMES"), true);
 
-		if (mTabFilter == 2 && theme.isInstalled)
-			continue;
-
-		ComponentListRow row;
-
-		auto grid = std::make_shared<GuiBatoceraThemeEntry>(mWindow, theme);
-		row.addElement(grid, true);
-
-		if (!grid->isInstallPending())
+		for (auto theme : mThemes)
 		{
-			bool current = grid->isCurrentTheme();
-			row.makeAcceptInputHandler([this, theme, current] { processTheme(theme, current); });
+			if (theme.isRecommended != recommended)
+				continue;
+
+			if (mTabFilter == 1 && !theme.isInstalled)
+				continue;
+
+			if (mTabFilter == 2 && theme.isInstalled)
+				continue;
+
+			ComponentListRow row;
+
+			auto grid = std::make_shared<GuiBatoceraThemeEntry>(mWindow, theme);
+			row.addElement(grid, true);
+
+			if (!grid->isInstallPending())
+			{
+				bool current = grid->isCurrentTheme();
+				row.makeAcceptInputHandler([this, theme, current] { processTheme(theme, current); });
+			}
+
+			mList->addRow(row, mList->size() == idx);
 		}
 
-		mList->addRow(row, i == idx);
-		i++;
+		mList->removeLastRowIfGroup(); // (nothing in it)
 	}
-	
-	if (i == 0)
+
+	if (mList->size() == 0)
 	{
 		auto theme = ThemeData::getMenuTheme();
 		ComponentListRow row;
