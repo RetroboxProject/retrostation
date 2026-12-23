@@ -250,7 +250,6 @@ void HomeView::relayout()
 
 	relayoutTiles();
 	relayoutDock();
-	refreshClock();
 
 	clampScroll();
 	ensureVisible();
@@ -393,7 +392,12 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 {
 	custom = false;
 	if (game == nullptr)
-		return "";
+	{
+		// (the library may not have been read yet: the picture chosen for the tile does not depend on it)
+		const std::string image = Utils::FileSystem::exists(tile.art) ? tile.art : TileArtScrape::picturePath(tile.system, tile.path, tile.picture);
+		custom = !image.empty();
+		return image;
+	}
 
 	if (!tile.art.empty())
 		for (const Art& art : artworkOf(game))
@@ -595,7 +599,7 @@ void HomeView::relayoutTiles(bool reuse)
 		case HomeLayout::Kind::Continue:
 		{
 			view.game = lastPlayedGame();
-			view.name = view.game != nullptr ? view.game->getName() : _("NOTHING PLAYED YET");
+			view.name = view.game != nullptr ? view.game->getName() : ViewController::libraryDeferred() ? _("Loading...") : _("NOTHING PLAYED YET");
 
 			if (view.game == nullptr)
 				idleTile();
@@ -657,6 +661,8 @@ void HomeView::relayoutTiles(bool reuse)
 	for (int i = 0; i < (int)mTiles.size(); i++)
 		if (mTiles[i].kind == HomeLayout::Kind::AndroidWidget && mTileViews[i].widgetW == 0)
 			restoreWidgetPicture(i);
+
+	refreshClock();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -859,7 +865,6 @@ void HomeView::refreshRunning()
 
 	mRunningKey = key;
 	relayoutTiles();
-	refreshClock();
 }
 
 // The name of Home at the top of the dashboard: the one the user gave it, or "HOME"
@@ -1094,7 +1099,6 @@ void HomeView::applyTiles()
 {
 	mCells = HomeLayout::place(mTiles);
 	relayoutTiles(true);
-	refreshClock();
 	clampScroll();
 
 	// (a tile that is being dragged goes where the finger takes it: the scroll is not for the tile to decide)
@@ -1205,7 +1209,6 @@ void HomeView::update(int deltaTime)
 
 	updateWidgets(deltaTime);
 
-	// how lit each icon of the dock is: much when it is pressed, some under the mouse, and it fades when it is let go
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		const float target = i == mDockPressed ? 0.8f : i == mDockHover ? 0.4f : 0.0f;

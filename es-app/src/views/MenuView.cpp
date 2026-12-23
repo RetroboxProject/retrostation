@@ -2,6 +2,7 @@
 
 #include "guis/GuiMenu.h"
 #include "renderers/Renderer.h"
+#include "views/ViewController.h"
 
 MenuView::MenuView(Window* window) : GuiComponent(window), mRebuild(false)
 {
@@ -37,7 +38,10 @@ void MenuView::onHide()
 void MenuView::update(int deltaTime)
 {
 	if (mRebuild || mMenu == nullptr)
+	{
 		build();
+		ViewController::get()->updateHelpPrompts();
+	}
 
 	mMenu->update(deltaTime);
 }

@@ -374,12 +374,14 @@ namespace AndroidApps
 
 	std::set<std::string> markedComponents()
 	{
+		// (by their files: the library may not have been read yet)
 		std::set<std::string> components;
 
-		SystemData* marked = SystemData::getSystem(MARKED_SYSTEM);
-		if (marked != nullptr)
-			for (FileData* game : marked->getRootFolder()->getFilesRecursive(GAME))
-				components.insert(componentOfMarked(game));
+		const std::string roms = RomsFolder::current();
+		if (!roms.empty())
+			for (const std::string& file : Utils::FileSystem::getDirContent(roms + "/" + MARKED_SYSTEM))
+				if (Utils::FileSystem::getExtension(file) == MARKED_EXTENSION)
+					components.insert(componentOfStem(Utils::FileSystem::getStem(file)));
 
 		return components;
 	}

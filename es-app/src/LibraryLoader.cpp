@@ -42,7 +42,7 @@ namespace
 		sNextTry = SDL_GetTicks() + RETRY_MS;
 
 		const int cores = (int)std::thread::hardware_concurrency();
-		if (sFailed || cores < 2 || !Settings::ThreadedLoading() || GameSession::isActive() || !ViewController::libraryReadable())
+		if (sFailed || cores < 2 || !Settings::ThreadedLoading() || GameSession::isProcessSession() || !ViewController::libraryReadable())
 			return;
 
 		sLoader.reset(new SystemLoader());
@@ -82,7 +82,7 @@ void LibraryLoader::update(Window* window)
 	closeNotification();
 
 	// (what runs is not in the lists: they come when it ends)
-	if (GameSession::isActive())
+	if (GameSession::isProcessSession())
 		return;
 
 	SystemData::setSystems(sLoader->take(), window);

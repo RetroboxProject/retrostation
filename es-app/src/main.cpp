@@ -858,9 +858,6 @@ int main(int argc, char* argv[])
 
 	SystemScreenSaver screensaver(&window);
 	CollectionSystemManager::init(&window);
-#ifdef __ANDROID__
-	AndroidEmulators::restore(); // (a game that was open before this start)
-#endif
 	
 	Zaparoo::checkZaparooEnabledAsync();
 	PowerSaver::init();
@@ -903,6 +900,10 @@ int main(int argc, char* argv[])
 		ViewController::loadMenuTheme(); // (there is no system for the menus to take their look from)
 		errorMsg = NULL;
 	}
+
+#ifdef __ANDROID__
+	AndroidEmulators::restore(); // (a game that was open before this start: what was played waits for the library if it is deferred)
+#endif
 
 	SystemConf* systemConf = SystemConf::getInstance();
 
@@ -974,12 +975,7 @@ int main(int argc, char* argv[])
 
 	// Play music
 	AudioManager::getInstance()->init();
-
-	if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
-		AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme());
-	else
-		AudioManager::getInstance()->playRandomMusic();
-
+	ViewController::playMusic();
 
 #ifdef WIN32	
 	DWORD displayFrequency = 60;

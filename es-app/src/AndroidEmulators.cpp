@@ -17,6 +17,7 @@
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "views/ViewController.h"
 
 #include <pugixml.hpp>
 
@@ -285,10 +286,25 @@ namespace
 		return (game != nullptr && game->getType() == GAME) ? game : nullptr;
 	}
 
+	struct Played
+	{
+		Session session;
+		long seconds;
+		time_t start, end;
+	};
+
+	std::vector<Played> sToAdd; // what was played before the library was read, which is where it goes (see update)
+
 	// Adds time played to the game (and tells RomM). The lists may have been rebuilt since the launch, so the
 	// game is looked for again.
 	void addPlayTime(const Session& session, long seconds, time_t start, time_t end)
 	{
+		if (ViewController::libraryDeferred())
+		{
+			sToAdd.push_back({ session, seconds, start, end });
+			return;
+		}
+
 		FileData* game = findGame(session);
 		if (game == nullptr)
 		{
@@ -586,6 +602,13 @@ namespace AndroidEmulators
 
 	void update()
 	{
+		if (!sToAdd.empty() && !ViewController::libraryDeferred())
+		{
+			for (const Played& played : sToAdd)
+				addPlayTime(played.session, played.seconds, played.start, played.end);
+			sToAdd.clear();
+		}
+
 		probeProcess();
 
 		if (sSession.active && sSession.usage && difftime(time(nullptr), sSession.checkedAt) >= CHECK_EVERY_SECONDS)
@@ -705,8 +728,7 @@ namespace AndroidEmulators
 		const bool complete = !in.fail() && !session.systemName.empty() && !session.path.empty() && !session.package.empty();
 		in.close();
 
-		FileData* game = complete ? findGame(session) : nullptr;
-		if (game == nullptr || !AndroidBridge::hasUsageAccess() || nowMillis() - session.launchedMillis > RESTORE_MAX_AGE_MILLIS)
+		if (!complete || !AndroidBridge::hasUsageAccess() || nowMillis() - session.launchedMillis > RESTORE_MAX_AGE_MILLIS)
 		{
 			LOG(LogInfo) << "AndroidEmulators: the game that was open is not picked up again: " << session.path;
 			forgetSession();

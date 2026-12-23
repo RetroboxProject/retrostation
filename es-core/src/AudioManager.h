@@ -30,6 +30,7 @@ private:
 	static void musicEnd_callback();	
 
 	std::string mSystemName;			// Per system music folder
+	std::weak_ptr<ThemeData> mPlaylistTheme;	// the one the music was last chosen with
 	std::string mCurrentSong;			// Song name displayed in pop-ups
 	std::string mCurrentSongTitle;		// The same, split for the control center
 	std::string mCurrentSongArtist;

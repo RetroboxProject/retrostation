@@ -94,7 +94,7 @@ public:
 	virtual void launchGame();
 	bool isBlackScreen() override { return mBlack; }
 
-	inline virtual void resetCounts() { mGamesWithVideosLoaded = false; mGamesWithImagesLoaded = false; mGamesWithImages.clear(); mGamesWithVideos.clear(); };
+	inline virtual void resetCounts() { mGamesWithImages.clear(); mGamesWithVideos.clear(); };
 
 private:
 	unsigned long countGameListNodes(bool video = false);
@@ -119,8 +119,6 @@ private:
 	std::vector<FileData*> mGamesWithImages;
 	std::vector<FileData*> mGamesWithVideos;
 
-	bool			mGamesWithVideosLoaded;
-	bool			mGamesWithImagesLoaded;
 	Window*			mWindow;
 	STATE			mState;
 	float			mOpacity;

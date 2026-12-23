@@ -178,10 +178,10 @@ bool ViewController::libraryUnavailable()
 	return sLibraryDeferred || SystemData::getFirstVisibleSystem() == nullptr;
 }
 
+static std::shared_ptr<ThemeData> sMenuTheme; // (see loadMenuTheme)
+
 void ViewController::loadMenuTheme()
 {
-	static std::unique_ptr<ThemeData> sKept;
-
 	// The menus keep the fonts they were made with: if they were asked for before the screen was known (sizes of 1 to 3 pixels), they
 	// would stay like that. So what is kept is dropped first, whatever happens next.
 	ThemeData::setDefaultTheme(nullptr);
@@ -221,7 +221,7 @@ void ViewController::loadMenuTheme()
 	variables["system.sortedBy"] = "";
 	variables["system.releaseYear"] = "";
 
-	std::unique_ptr<ThemeData> theme(new ThemeData());
+	auto theme = std::make_shared<ThemeData>();
 	try
 	{
 		theme->loadFile("home", variables, path);
@@ -232,10 +232,19 @@ void ViewController::loadMenuTheme()
 		return;
 	}
 
-	ThemeData::setDefaultTheme(theme.get());
-	Font::OnThemeChanged();
-	sKept = std::move(theme);
+	get()->onThemeChanged(theme);
+	sMenuTheme = theme;
 	LOG(LogInfo) << "ViewController: menu theme loaded from " << path;
+}
+
+void ViewController::playMusic(bool restart)
+{
+	SystemData* system = get()->getState().getSystem();
+	const auto& theme = system != nullptr ? system->getTheme() : sMenuTheme;
+	if (theme != nullptr)
+		AudioManager::getInstance()->changePlaylist(theme, restart);
+	else
+		AudioManager::getInstance()->playRandomMusic(!restart);
 }
 
 bool ViewController::libraryReadable()
@@ -261,7 +270,7 @@ bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const s
 	}
 
 	// (the lists are made again with the games: not while one runs, it would be in the way)
-	if (GameSession::isActive())
+	if (GameSession::isProcessSession())
 	{
 		window->displayNotificationMessage(_("WAIT FOR WHAT IS RUNNING TO END"));
 		return false;
@@ -287,7 +296,7 @@ bool ViewController::loadDeferredLibrary(Window* window, AfterLoad then, const s
 void ViewController::libraryLoaded()
 {
 	sLibraryDeferred = false;
-	HomeView::invalidate(false);
+	HomeView::invalidate(true); // (the tiles keep only the names of the files until their games are there)
 	AppsView::invalidate();
 	GalleryView::libraryChanged();
 	if (mTab == TAB_STATS)
@@ -1129,11 +1138,7 @@ void ViewController::resumeMusic()
 		return;
 
 	AudioManager::getInstance()->allowMusic(true);
-
-	if ((getState().viewing == GAME_LIST || getState().viewing == SYSTEM_SELECT) && getState().getSystem() != nullptr && getState().getSystem()->getTheme() != nullptr)
-		AudioManager::getInstance()->changePlaylist(getState().getSystem()->getTheme(), true);
-	else
-		AudioManager::getInstance()->playRandomMusic(false);
+	playMusic(true);
 }
 
 void ViewController::onGameSessionFinished(FileData* game, bool reshow)
@@ -1809,7 +1814,7 @@ bool ViewController::input(InputConfig* config, Input input)
 	}
 
 	// Next song
-	if (((mState.viewing != GAME_LIST && config->isMappedTo("l3", input)) || config->isMappedTo("r3", input)) && input.value != 0)
+	if ((((mTab != TAB_LIBRARY || mState.viewing != GAME_LIST) && config->isMappedTo("l3", input)) || config->isMappedTo("r3", input)) && input.value != 0)
 	{		
 		AudioManager::getInstance()->playRandomMusic(false);
 		return true;
@@ -2217,6 +2222,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	{
 		LibraryLoader::cancel(mWindow); // (the systems it has read are drawn as it was before)
 		loadMenuTheme(); // (no systems to take it from)
+		playMusic();
 	}
 
 	SystemData* system = nullptr;

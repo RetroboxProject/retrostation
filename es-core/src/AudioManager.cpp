@@ -775,9 +775,12 @@ void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool 
 	if (theme == nullptr)
 		return;
 
-	if (!force && mSystemName == theme->getSystemThemeFolder())
+	// (the same system has another theme when it is loaded again)
+	const bool sameSystem = mSystemName == theme->getSystemThemeFolder();
+	if (!force && sameSystem && mPlaylistTheme.lock() == theme)
 		return;
 
+	mPlaylistTheme = theme;
 	mSystemName = theme->getSystemThemeFolder();
 	mCurrentThemeMusicDirectory = "";
 
@@ -814,8 +817,11 @@ void AudioManager::changePlaylist(const std::shared_ptr<ThemeData>& theme, bool 
 		}
 	}
 	
-	if (force || !mPlayingSystemThemeSong.empty() || Settings::getInstance()->getBool("audio.persystem"))
+	if (force || !mPlayingSystemThemeSong.empty() || (!sameSystem && Settings::getInstance()->getBool("audio.persystem")))
+	{
+		stopMusic(false); // (there may be no other: the one of the theme before does not go on)
 		playRandomMusic(false);
+	}
 }
 
 void AudioManager::setVideoPlaying(bool state)

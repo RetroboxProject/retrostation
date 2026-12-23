@@ -36,8 +36,6 @@ SystemScreenSaver::SystemScreenSaver(Window* window) :
 	mVideoScreensaver(NULL),
 	mImageScreensaver(NULL),
 	mWindow(window),
-	mGamesWithVideosLoaded(false),
-	mGamesWithImagesLoaded(false),
 	mState(STATE_INACTIVE),
 	mOpacity(0.0f),
 	mBlack(false),
@@ -290,13 +288,7 @@ void SystemScreenSaver::stopScreenSaver()
 	{
 		AudioManager::getInstance()->init();
 
-		if (Settings::getInstance()->getBool("audio.bgmusic"))
-		{
-			if (ViewController::get()->getState().viewing == ViewController::GAME_LIST || ViewController::get()->getState().viewing == ViewController::SYSTEM_SELECT)
-				AudioManager::getInstance()->changePlaylist(ViewController::get()->getState().getSystem()->getTheme(), true);
-			else
-				AudioManager::getInstance()->playRandomMusic();
-		}
+		ViewController::playMusic(true);
 	}
 }
 
@@ -356,24 +348,10 @@ void SystemScreenSaver::renderScreenSaver()
 
 unsigned long SystemScreenSaver::countGameListNodes(bool video)
 {
-	if (video && mGamesWithVideosLoaded)
-		return mGamesWithVideos.size();
-
-	if (!video && mGamesWithImagesLoaded)
-		return mGamesWithImages.size();
-
-	unsigned long nodeCount = 0;
-
-	if (video)
-	{
-		mGamesWithVideosLoaded = true;
-		mGamesWithVideos.clear();
-	}
-	else
-	{
-		mGamesWithImagesLoaded = true;
-		mGamesWithImages.clear();
-	}
+	// (without any it looks again: the library may not have been read yet)
+	auto& media = video ? mGamesWithVideos : mGamesWithImages;
+	if (!media.empty())
+		return media.size();
 
 	std::unordered_set<FileData*> seen;
 
@@ -389,20 +367,12 @@ unsigned long SystemScreenSaver::countGameListNodes(bool video)
 			if (!seen.insert(game).second)
 				continue;
 
-			if (video && !game->getVideoPath().empty())
-			{
-				mGamesWithVideos.push_back(game);
-				nodeCount++;
-			}
-			else if (!video && !game->getImagePath().empty())
-			{
-				mGamesWithImages.push_back(game);
-				nodeCount++;
-			}
+			if (!(video ? game->getVideoPath() : game->getImagePath()).empty())
+				media.push_back(game);
 		}
 	}
 
-	return nodeCount;
+	return media.size();
 }
 
 std::string  SystemScreenSaver::selectGameMedia(FileData* game, bool video)
@@ -453,7 +423,6 @@ std::string SystemScreenSaver::pickRandomGameMedia(bool video)
 		{
 			if (games->empty())
 			{
-				(video ? mGamesWithVideosLoaded : mGamesWithImagesLoaded) = false;
 				if (video)
 					LOG(LogDebug) << "VideoScreenSaver::pickRandomGameMedia - All videos used, resetting list.";
 				else

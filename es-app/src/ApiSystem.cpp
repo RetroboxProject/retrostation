@@ -18,6 +18,7 @@
 #include "Paths.h"
 #include "utils/VectorEx.h"
 #include "LocaleES.h"
+#include "views/ViewController.h"
 #ifdef __ANDROID__
 #include "platform/android/AndroidBridge.h"
 #include <future>
@@ -607,7 +608,7 @@ void ApiSystem::launchExternalWindow_after(Window *window)
 	window->normalizeNextUpdate();
 	window->reactivateGui();
 
-	AudioManager::getInstance()->playRandomMusic();
+	ViewController::playMusic(true);
 
 	LOG(LogDebug) << "ApiSystem::launchExternalWindow_after OK";
 }

@@ -80,6 +80,9 @@ public:
 	// The theme is what the menus take their look from (the default theme is the one of the first system that was loaded): without
 	// systems there is none, and the menus come out without letters and squeezed. This loads the theme of the set by itself.
 	static void loadMenuTheme();
+	// The music of the theme: of the system that the library is at, or of the one above while the library has not been opened.
+	// It goes on if it is the one that plays, unless it has to begin again.
+	static void playMusic(bool restart = false);
 	// false (and a notification says why) if it cannot be done now; true if it was started
 	static bool loadDeferredLibrary(Window* window, AfterLoad then, const std::string& system = "", const std::string& file = "");
 

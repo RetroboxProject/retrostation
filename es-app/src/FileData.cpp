@@ -43,9 +43,9 @@
 #include "Paths.h"
 #include "resources/TextureData.h"
 #include "views/gamelist/GameNameFormatter.h"
+#include "views/ViewController.h"
 #include "watchers/WatchersManager.h"
 #ifdef BATOCERA
-#include "views/ViewController.h"
 #include <mutex>
 #endif
 
@@ -926,7 +926,7 @@ void FileData::finishOrphanedSession(Window* window, int exitCode, const std::st
 	window->normalizeNextUpdate();
 	window->reactivateGui();
 
-	AudioManager::getInstance()->playRandomMusic();
+	ViewController::playMusic(true);
 
 	if (exitCode >= 200 && exitCode <= 300)
 		window->pushGui(new GuiMsgBox(window, _("AN ERROR OCCURRED") + ":\r\n" + getMessageFromExitCode(exitCode), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
@@ -1022,10 +1022,7 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 	if (!windowKept)
 		window->reactivateGui();
 
-	if (system != nullptr && system->getTheme() != nullptr)
-		AudioManager::getInstance()->changePlaylist(system->getTheme(), true);
-	else
-		AudioManager::getInstance()->playRandomMusic();
+	ViewController::playMusic(true);
 
 	if (exitCode >= 200 && exitCode <= 300)
 		window->pushGui(new GuiMsgBox(window, _("AN ERROR OCCURRED") + ":\r\n" + getMessageFromExitCode(exitCode), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));

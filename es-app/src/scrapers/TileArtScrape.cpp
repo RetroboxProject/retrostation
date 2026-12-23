@@ -272,16 +272,13 @@ std::string TileArtScrape::mediaDir(const std::string& systemName)
 }
 
 // The first file of the game with one of the suffixes, in the order given
-static std::string findPicture(FileData* game, const std::vector<std::string>& suffixes)
+static std::string findPicture(const std::string& systemName, const std::string& gamePath, const std::vector<std::string>& suffixes)
 {
-	if (game == nullptr)
-		return "";
-
-	const std::string dir = TileArtScrape::mediaDir(game->getSystemName());
+	const std::string dir = TileArtScrape::mediaDir(systemName);
 	if (!Utils::FileSystem::isDirectory(dir))
 		return "";
 
-	const std::string stem = Utils::FileSystem::getStem(game->getPath());
+	const std::string stem = Utils::FileSystem::getStem(gamePath);
 	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
 	std::vector<std::string> files(list.begin(), list.end());
 	std::sort(files.begin(), files.end());
@@ -296,15 +293,20 @@ static std::string findPicture(FileData* game, const std::vector<std::string>& s
 
 std::string TileArtScrape::picturePath(FileData* game, const std::string& kind)
 {
+	return game == nullptr ? "" : picturePath(game->getSystemName(), game->getPath(), kind);
+}
+
+std::string TileArtScrape::picturePath(const std::string& systemName, const std::string& gamePath, const std::string& kind)
+{
 	if (kind == "icon")
-		return findPicture(game, { "icon" });
+		return findPicture(systemName, gamePath, { "icon" });
 
 	if (kind == "banner")
-		return findPicture(game, { "banner", "hero" });
+		return findPicture(systemName, gamePath, { "banner", "hero" });
 
 	// what a scrape of ScreenScraper or libretro leaves: a screenshot and the physical media (the cartridge, the disc)
 	if (kind == "screenshot" || kind == "media")
-		return findPicture(game, { kind });
+		return findPicture(systemName, gamePath, { kind });
 
 	return "";
 }

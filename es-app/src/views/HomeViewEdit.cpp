@@ -192,7 +192,6 @@ void HomeView::addTile(const HomeLayout::Tile& wanted)
 	HomeLayout::fix(mTiles);
 	saveTiles();
 	relayoutTiles();
-	refreshClock();
 	ensureVisible();
 }
 
@@ -223,7 +222,6 @@ void HomeView::removeSelectedTile()
 	mTileSelected = -1; // the cursor stays on the cell that was left
 	saveTiles();
 	relayoutTiles();
-	refreshClock();
 	clampScroll();
 }
 

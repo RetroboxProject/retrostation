@@ -26,6 +26,7 @@ namespace TileArtScrape
 	// The file of a kind of picture of a game ("icon" or "banner", a banner may be a hero; "screenshot" or "media", the
 	// ones that the scrapers of games leave) if it has one, or ""
 	std::string picturePath(FileData* game, const std::string& kind);
+	std::string picturePath(const std::string& systemName, const std::string& gamePath, const std::string& kind);
 
 	// The kind ("icon" or "banner") of a file of the media of the game; "" if it is another file
 	std::string pictureKind(FileData* game, const std::string& path);

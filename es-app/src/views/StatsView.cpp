@@ -74,11 +74,6 @@ StatsView::StatsView(Window* window)
 	: GuiComponent(window), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0), mScroll(0), mTarget(0)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-
-	for (SystemData* system : SystemData::sSystemVector)
-		if (!system->isCollection() && !system->isHomeOnly() && (system->getGameCountInfo()->visibleGames > 0 || system->isGroupSystem()) && !system->isGroupChildSystem())
-			mSystems.push_back(system);
-
 	rebuild();
 }
 
@@ -144,6 +139,11 @@ void StatsView::addText(const std::string& text, float x, float y, float w, floa
 // Everything is worked out again when the options change: it is a handful of numbers
 void StatsView::rebuild()
 {
+	mSystems.clear();
+	for (SystemData* system : SystemData::sSystemVector)
+		if (!system->isCollection() && !system->isHomeOnly() && (system->getGameCountInfo()->visibleGames > 0 || system->isGroupSystem()) && !system->isGroupChildSystem())
+			mSystems.push_back(system);
+
 	// what was chosen in the menu (a system that is not there any more means all of them)
 	mFilter = 0;
 	const std::string chosen = Settings::getInstance()->getString("StatsSystem");
@@ -334,7 +334,7 @@ void StatsView::rebuild()
 	}
 
 	if (games.empty())
-		addText(_("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.025f, ALIGN_CENTER, soft);
+		addText(ViewController::libraryDeferred() ? _("Loading...") : _("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.025f, ALIGN_CENTER, soft);
 
 	mScrolling = false;
 	mTarget = std::min(mTarget, std::max(0.0f, mContentH - mAreaH));

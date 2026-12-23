@@ -24,7 +24,6 @@ void HomeView::openMenu()
 		self->mScroll = 0;
 		self->reloadTiles();
 		self->relayoutTiles();
-		self->refreshClock();
 	});
 
 
