@@ -2,8 +2,10 @@
 #define ES_LOCALE_ES_H
 
 #include <ctime>
-#include <locale> // (it may bring the names of libintl, which are replaced below)
 #include <string>
+#if __has_include(<libintl.h>)
+#include <libintl.h> // (before its names are taken below, so that no other header brings it in later over them)
+#endif
 
 #include "utils/StringUtil.h"
 

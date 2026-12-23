@@ -15,7 +15,7 @@ All of this can be easily installed with `apt-get`:
 ```bash
 sudo apt-get install libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype6-dev \
   libcurl4-openssl-dev rapidjson-dev libasound2-dev libgl1-mesa-dev build-essential \
-  libboost-all-dev cmake fonts-droid-fallback fonts-noto-core libvlc-dev libvlccore-dev vlc-bin libint-dev gettext
+  libboost-all-dev cmake fonts-droid-fallback fonts-noto-core libvlc-dev libvlccore-dev vlc-bin
 ```
 **On Fedora:**
 All of this can be easily installed with `dnf` (with rpmfusion activated) :
@@ -256,3 +256,10 @@ By default, EmulationStation will use ES-Carbon. Additional themes can be instal
 
 If you want to know more about making your own themes (or editing existing ones), read [THEMES.md](THEMES.md) or check out the [wiki page](https://wiki.batocera.org/write_themes_for_emulationstation).
 
+
+Translations
+============
+
+The texts are in English in the code, inside `_("...")`, and their translations in `locale/lang/<language>/LC_MESSAGES/emulationstation2.po`. Linux and Android have the same files and the same code to read them (`es-core/src/LocaleES.cpp`): nothing is compiled, there are no `.mo` files, and gettext is not needed to build or to run. What is not translated is shown in English.
+
+To add the new texts of the code to every `.po`, with gettext installed: `cmake --build <build folder> --target i18n`. No build does it by itself.
