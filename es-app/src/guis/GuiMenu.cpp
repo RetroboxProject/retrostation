@@ -214,18 +214,6 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 		if (NetworkManager::isAvailable())
 			addEntry(_("NETWORK SETTINGS"), true, [window] { window->pushGui(new GuiNetworkSettings(window)); }, "iconNetwork");
 #endif
-
-		if (!ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
-		{
-			for (auto system : SystemData::sSystemVector)
-			{
-				if (system->isCollection() || system->getEmulators().size() == 0 || (system->getEmulators().size() == 1 && system->getEmulators().begin()->cores.size() <= 1))
-					continue;
-
-				addEntry(_("EMULATOR SETTINGS"), true, [this] { openEmulatorSettings(); }, "iconGames");
-				break;
-			}
-		}
 #endif
 
 		addEntry(_("ACCOUNTS"), true, [window] { openAccountsSettings(window); }, "iconCloud");

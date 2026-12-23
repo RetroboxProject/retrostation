@@ -1590,22 +1590,6 @@ void GuiMenu::addBootAndBiosSettings(GuiSettings* s)
 	    SystemConf::getInstance()->saveSystemConf();
 	  }
 	});
-#else
-	if (!ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
-	{
-		// Retroachievements
-		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
-			s->addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [this] { mWindow->pushGui(new GuiRetroAchievementsSettings(mWindow)); });
-
-		if (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
-			s->addEntry(_("NETPLAY SETTINGS"), true, [this] { mWindow->pushGui(new GuiNetPlaySettings(mWindow)); }, "iconNetplay");
-
-		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BIOSINFORMATION))
-		{
-			s->addEntry(_("MISSING BIOS CHECK"), true, [this, s] { openMissingBiosSettings(); });
-			s->addSwitch(_("CHECK BIOS FILES BEFORE RUNNING A GAME"), "CheckBiosesAtLaunch", true);
-		}
-	}
 #endif
 }
 
