@@ -419,7 +419,7 @@ msgid "SETTINGS AND BIOS ONLY"
 msgstr ""
 
 msgid "NOTHING"
-msgstr ""
+msgstr "NADA"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -821,7 +821,7 @@ msgid ""
 msgstr ""
 
 msgid "PLAY"
-msgstr ""
+msgstr "JUGAR"
 
 msgid "another device"
 msgstr ""
@@ -1553,7 +1553,7 @@ msgid "FROM BATTERY LEVEL"
 msgstr ""
 
 msgid "COLOR"
-msgstr ""
+msgstr "COLOR"
 
 msgid "EFFECT"
 msgstr ""
@@ -1831,7 +1831,7 @@ msgid "GAME"
 msgstr "OPCIONES DEL JUEGO"
 
 msgid "INFO"
-msgstr ""
+msgstr "INFORMACIÓN"
 
 msgid "SAVESTATES"
 msgstr "PARTIDAS GUARDADAS"
@@ -1960,7 +1960,7 @@ msgid "ADVANCED GAME OPTIONS"
 msgstr "OPCIONES AVANZADAS"
 
 msgid "PIN TO HOME"
-msgstr ""
+msgstr "ANCLAR EN HOME"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITAR CARPETA DE METADATOS"
@@ -2229,7 +2229,7 @@ msgid "MAIN MENU"
 msgstr "MENÚ PRINCIPAL"
 
 msgid "OPEN GAME"
-msgstr ""
+msgstr "JUEGO ABIERTO"
 
 msgid "HOME"
 msgstr "INICIO"
@@ -3006,7 +3006,7 @@ msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "OCULTAR EMULATIONSTATION AL EJECUTAR UN JUEGO"
 
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
-msgstr ""
+msgstr "MANTENER EMULATIONSTATION ABIERTO DETRÁS DEL JUEGO"
 
 msgid "COMPLETE QUIT MENU"
 msgstr "MENÚ SALIR COMPLETO"
@@ -3031,12 +3031,12 @@ msgstr ""
 "larga botón Sur para Opciones de juego"
 
 msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
+msgstr "ABRIR LA INFORMACIÓN DEL JUEGO CON A"
 
 msgid ""
 "A shows the info of a game, with its play button, instead of launching it. "
 "Hold A for the options"
-msgstr ""
+msgstr "A muestra la información del juego, con su botón de jugar, en vez de abrirlo. Mantén A para las opciones"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "CONTROLAR SISTEMA SOLO CON EL MANDO PRINCIPAL"
@@ -3484,13 +3484,13 @@ msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSICIÓN AL INICIAR JUEGO"
 
 msgid "START IN"
-msgstr ""
+msgstr "EMPEZAR EN"
 
 msgid "home"
-msgstr ""
+msgstr "home"
 
 msgid "library"
-msgstr ""
+msgstr "biblioteca"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIOS DEL JUEGO DURANTE EL DESPLAZAMIENTO RÁPIDO"
@@ -4184,7 +4184,7 @@ msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "ACTUALIZAR LISTAS DE JUEGOS PARA APLICAR LOS CAMBIOS."
 
 msgid "NAME"
-msgstr ""
+msgstr "NOMBRE"
 
 msgid "DESCRIPTION"
 msgstr ""
@@ -4361,87 +4361,87 @@ msgid "APPS"
 msgstr "APLICACIONES"
 
 msgid "WEB APPS"
-msgstr ""
+msgstr "APLICACIONES WEB"
 
 msgid "LINUX APPS"
-msgstr ""
+msgstr "APLICACIONES DE LINUX"
 
 msgid "NO APPS"
-msgstr ""
+msgstr "NO HAY APLICACIONES"
 
 msgid "RUNNER OPTIONS"
 msgstr ""
 
 msgid "LOOK"
-msgstr ""
+msgstr "ASPECTO"
 
 msgid "SHOW HIDDEN APPS"
-msgstr ""
+msgstr "MOSTRAR LAS OCULTAS"
 
 msgid "CATEGORY"
-msgstr ""
+msgstr "CATEGORÍA"
 
 msgid "SHOW AS GRID"
-msgstr ""
+msgstr "VER COMO CUADRÍCULA"
 
 msgid "SHOW AS LIST"
-msgstr ""
+msgstr "VER COMO LISTA"
 
 msgid "COLUMNS OF THE GRID"
-msgstr ""
+msgstr "COLUMNAS DE LA CUADRÍCULA"
 
 msgid "RESUME"
-msgstr ""
+msgstr "SEGUIR"
 
 msgid "CLOSE APP"
-msgstr ""
+msgstr "CERRAR LA APLICACIÓN"
 
 msgid "CLOSE GAME"
-msgstr ""
+msgstr "CERRAR EL JUEGO"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "LOGROS"
 
 msgid "RETURN TO THE APP"
-msgstr ""
+msgstr "VOLVER A LA APLICACIÓN"
 
 msgid "SCROLL TEXT"
-msgstr ""
+msgstr "MOVER EL TEXTO"
 
 msgid "NO TILES: PRESS SELECT TO ADD SOME"
 msgstr ""
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
-msgstr ""
+msgstr "TILES QUITADOS PORQUE SUS ARCHIVOS NO ESTABAN BIEN"
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
+msgstr "AÚN NO HAS JUGADO A NADA"
 
 msgid "CONTINUE"
 msgstr "CONTINUAR"
 
 msgid "APP"
-msgstr ""
+msgstr "APLICACIÓN"
 
 msgid "NOTHING RUNNING"
-msgstr ""
+msgstr "NADA ABIERTO"
 
 msgctxt "a running application"
 msgid "NOW RUNNING"
-msgstr ""
+msgstr "ABIERTA AHORA"
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
+msgstr "JUGANDO AHORA"
 
 msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
+msgstr "NO HAY CAPTURAS"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
-msgstr ""
+msgstr "ESTE ACCESO DIRECTO NO ESTÁ DISPONIBLE"
 
 msgid "MOVING THE TILE"
-msgstr ""
+msgstr "MOVIENDO EL TILE"
 
 msgid "RESIZING THE TILE: TOP LEFT CORNER"
 msgstr ""
@@ -4450,94 +4450,94 @@ msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
 msgstr ""
 
 msgid "RESIZING THE TILE"
-msgstr ""
+msgstr "CAMBIANDO EL TAMAÑO DEL TILE"
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
-msgstr ""
+msgstr "YA HAY UN TILE PARA ESTO EN HOME"
 
 msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
+msgstr "ESTE TILE NO SE PUEDE QUITAR"
 
 msgid "CHANGE THE PICTURE"
-msgstr ""
+msgstr "CAMBIAR LA IMAGEN"
 
 msgid "ALREADY PINNED TO HOME"
-msgstr ""
+msgstr "YA ESTÁ ANCLADO EN HOME"
 
 msgid "PINNED TO HOME"
-msgstr ""
+msgstr "ANCLADO EN HOME"
 
 msgid "ADD WIDGET"
-msgstr ""
+msgstr "AÑADIR UN WIDGET"
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
+msgstr "AÑADIR UNA APLICACIÓN"
 
 msgid "RESET TILES"
-msgstr ""
+msgstr "RESTABLECER LOS TILES"
 
 msgid "WALLPAPERS"
-msgstr ""
+msgstr "FONDOS DE PANTALLA"
 
 msgid "HOME NAME"
-msgstr ""
+msgstr "NOMBRE DE HOME"
 
 msgid "BACKGROUND"
-msgstr ""
+msgstr "FONDO"
 
 msgid "A FIXED WALLPAPER"
-msgstr ""
+msgstr "UN FONDO FIJO"
 
 msgid "CYCLE AT RANDOM"
-msgstr ""
+msgstr "CAMBIAR AL AZAR"
 
 msgid "CYCLE IN ORDER"
-msgstr ""
+msgstr "CAMBIAR EN ORDEN"
 
 msgid "MENU COLOR"
 msgstr ""
 
 msgid "DEFAULT BACKGROUND COLOR"
-msgstr ""
+msgstr "COLOR DEL FONDO POR DEFECTO"
 
 msgid "DEFAULT BACKGROUND PATTERN"
-msgstr ""
+msgstr "DIBUJO DEL FONDO POR DEFECTO"
 
 msgid "CHOOSE THE WALLPAPER"
-msgstr ""
+msgstr "ELEGIR EL FONDO"
 
 msgid "FADE BETWEEN WALLPAPERS"
-msgstr ""
+msgstr "FUNDIDO ENTRE FONDOS"
 
 msgid "TIME EACH WALLPAPER STAYS"
-msgstr ""
+msgstr "TIEMPO DE CADA FONDO"
 
 msgid "KEN BURNS EFFECT (WHEN CYCLING)"
-msgstr ""
+msgstr "EFECTO KEN BURNS (SI VAN CAMBIANDO)"
 
 msgid "ANOTHER IMAGE..."
-msgstr ""
+msgstr "OTRA IMAGEN..."
 
 msgid "DIGITAL CLOCK"
-msgstr ""
+msgstr "RELOJ DIGITAL"
 
 msgid "ANALOG CLOCK"
-msgstr ""
+msgstr "RELOJ DE AGUJAS"
 
 msgid "DATE"
-msgstr ""
+msgstr "FECHA"
 
 msgid "CONTINUE PLAYING"
-msgstr ""
+msgstr "SEGUIR JUGANDO"
 
 msgid "EMPTY CELL"
-msgstr ""
+msgstr "HUECO LIBRE"
 
 msgid "TILE"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
+msgstr "TAMAÑO"
 
 msgid "TOP LEFT CORNER"
 msgstr ""
@@ -4549,7 +4549,7 @@ msgid "CONFIRM"
 msgstr ""
 
 msgid "ADD"
-msgstr ""
+msgstr "AÑADIR"
 
 msgid "TILE OPTIONS (HOLD)"
 msgstr ""
@@ -4564,37 +4564,37 @@ msgid "STATISTICS"
 msgstr "ESTADÍSTICAS"
 
 msgid "ALL SYSTEMS"
-msgstr ""
+msgstr "TODOS LOS SISTEMAS"
 
 msgid "TOP"
 msgstr ""
 
 msgid "ENTRIES IN THE LISTS"
-msgstr ""
+msgstr "ENTRADAS EN LAS LISTAS"
 
 msgid "PLAY TIME"
-msgstr ""
+msgstr "TIEMPO DE JUEGO"
 
 msgid "AVERAGE"
-msgstr ""
+msgstr "MEDIA"
 
 msgid "LAUNCHES"
-msgstr ""
+msgstr "PARTIDAS"
 
 msgid "GAMES PLAYED"
-msgstr ""
+msgstr "JUEGOS JUGADOS"
 
 msgid "MOST PLAYED"
-msgstr ""
+msgstr "MÁS JUGADOS"
 
 msgid "RECENTLY PLAYED"
-msgstr ""
+msgstr "JUGADOS HACE POCO"
 
 msgid "TIME BY SYSTEM"
-msgstr ""
+msgstr "TIEMPO POR SISTEMA"
 
 msgid "MOST LAUNCHED"
-msgstr ""
+msgstr "MÁS ABIERTOS"
 
 msgid "SYSTEM INFO"
 msgstr "INFO DEL SISTEMA"
@@ -4654,16 +4654,16 @@ msgid "Basic"
 msgstr "Básico"
 
 msgid "AN APP IS ALREADY RUNNING"
-msgstr ""
+msgstr "YA HAY UNA APLICACIÓN ABIERTA"
 
 msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
+msgstr "YA HAY UN JUEGO ABIERTO"
 
 msgid "QUIT IT AND START THE NEW ONE?"
-msgstr ""
+msgstr "¿CERRARLO Y ABRIR EL NUEVO?"
 
 msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
+msgstr "EL JUEGO NO ESTÁ DISPONIBLE"
 
 msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
@@ -4699,16 +4699,16 @@ msgid "Loading gamelists"
 msgstr "Cargando listas de juegos"
 
 msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgstr "¿BORRAR ESTA CAPTURA?"
 
 msgid "SCREENSHOTS"
 msgstr "CAPTURAS DE PANTALLA"
 
 msgid "GROUP BY"
-msgstr ""
+msgstr "AGRUPAR POR"
 
 msgid "GO TO DATE"
-msgstr ""
+msgstr "IR A UNA FECHA"
 
 msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
 msgstr ""
@@ -5700,6 +5700,120 @@ msgstr "PEDIR UN MANDO CUANDO NO HAYA NINGUNO"
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
 msgstr "Desactívalo para usar teclado, ratón o la pantalla táctil"
+
+msgid "A first screen with tiles, the apps, the screenshots and the statistics."
+msgstr "Una primera pantalla con tiles, las aplicaciones, las capturas y las estadísticas."
+
+msgid "HOME VIEW"
+msgstr "VISTA HOME"
+
+msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgstr "LOS TILES VOLVERÁN A SER LOS DEL PRINCIPIO. ¿SEGURO?"
+
+msgid "LOADING GAMELISTS"
+msgstr "CARGANDO LISTAS DE JUEGOS"
+
+msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
+msgstr "NINGÚN SISTEMA TIENE JUEGOS: REVISA LAS CARPETAS DE LA LISTA DE SISTEMAS"
+
+msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
+msgstr "LA LISTA DE SISTEMAS NO ESTÁ O NO SE PUEDE LEER"
+
+msgid "THE GAMES ARE STILL BEING LOADED"
+msgstr "LOS JUEGOS AÚN SE ESTÁN CARGANDO"
+
+msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
+msgstr "ANDROID AÚN NO HA TERMINADO DE REVISAR LA TARJETA"
+
+msgid "THERE ARE NO GAMES"
+msgstr "NO HAY JUEGOS"
+
+msgid "WAIT FOR WHAT IS RUNNING TO END"
+msgstr "ESPERA A QUE TERMINE LO QUE ESTÁ ABIERTO"
+
+msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
+msgstr "ACTIVA EL MENÚ DE APAGADO DE RETROSTATION EN ACCESIBILIDAD"
+
+msgid "EDITING THE TILES"
+msgstr "EDITANDO LOS TILES"
+
+msgid "ACCEPT"
+msgstr "ACEPTAR"
+
+msgid "DONE"
+msgstr "HECHO"
+
+msgid "EDIT (HOLD)"
+msgstr "EDITAR (MANTENER)"
+
+msgid "PICTURE"
+msgstr "IMAGEN"
+
+msgid "SIDE"
+msgstr "LADO"
+
+msgid "AUTOMATIC BACKGROUND COLOR"
+msgstr "COLOR DE FONDO AUTOMÁTICO"
+
+msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
+msgstr "ELEGIR EL FONDO DEL SISTEMA"
+
+msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
+msgstr "ESTA OPCIÓN SOLO VALE PARA EL FONDO POR DEFECTO"
+
+msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
+msgstr "ESTA OPCIÓN SOLO VALE CUANDO EL FONDO VA CAMBIANDO"
+
+msgid "WALLPAPER OF THE SYSTEM"
+msgstr "FONDO DEL SISTEMA"
+
+msgid "WIDGETS OF ANDROID"
+msgstr "WIDGETS DE ANDROID"
+
+msgid "White with a light theme or with none, black with a dark theme."
+msgstr "Blanco con un tema claro o sin tema, negro con un tema oscuro."
+
+msgid "NO WIDGETS"
+msgstr "NO HAY WIDGETS"
+
+msgid "THE WIDGET CANNOT BE ADDED"
+msgstr "EL WIDGET NO SE PUEDE AÑADIR"
+
+msgid "THE WIDGET WAS NOT ADDED"
+msgstr "EL WIDGET NO SE HA AÑADIDO"
+
+msgid "LAST STARTED"
+msgstr "ÚLTIMAS ABIERTAS"
+
+msgid "MOST STARTED"
+msgstr "MÁS ABIERTAS"
+
+msgid "NAME, REVERSED"
+msgstr "NOMBRE, AL REVÉS"
+
+msgid "NO APPS FOUND"
+msgstr "NO SE HAN ENCONTRADO APLICACIONES"
+
+msgid "SEARCH APPS"
+msgstr "BUSCAR APLICACIONES"
+
+msgid "SORT BY"
+msgstr "ORDENAR POR"
+
+msgid "ANDROID SETTINGS"
+msgstr "AJUSTES DE ANDROID"
+
+msgid "INDICATORS"
+msgstr "INDICADORES"
+
+msgid "TOP OF THE SCREEN"
+msgstr "PARTE DE ARRIBA DE LA PANTALLA"
+
+msgid "SHOW SECONDS ON CLOCK"
+msgstr "MOSTRAR LOS SEGUNDOS DEL RELOJ"
+
+msgid "THE APP COULD NOT BE STARTED"
+msgstr "LA APLICACIÓN NO SE HA PODIDO ABRIR"
 
 #~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 #~ msgstr "MOSTRAR ENTRADA EN EL MENÚ PRINCIPAL"
