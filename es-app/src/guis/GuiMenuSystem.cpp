@@ -1996,8 +1996,8 @@ void GuiMenu::openSystemSettings()
 	}
 #endif
 
-	// Developer options
-	if (isFullUI)
+	// Developer options: they show after the version was pressed 7 times (see GuiSystemInformation)
+	if (isFullUI && Settings::getInstance()->getBool("DeveloperOptions"))
 		s->addEntry(_("FRONTEND DEVELOPER OPTIONS"), true, [this] { openDeveloperSettings(); });
 
 	GuiMenu* menu = ownMenu();

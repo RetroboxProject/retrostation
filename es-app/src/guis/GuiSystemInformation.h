@@ -13,4 +13,8 @@ public:
 
 private:
 	GuiSystemInformation(Window* window, const std::vector<SystemInfo::Group>& groups);
+
+	// The developer options are shown (or hidden again) when the version is pressed 7 times
+	void versionPressed();
+	int mVersionPresses = 0;
 };

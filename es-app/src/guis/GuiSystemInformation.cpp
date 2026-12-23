@@ -27,7 +27,8 @@ GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<Sys
 		addGroup(_(group.title.c_str()));
 
 		for (const auto& row : group.rows)
-			addWithLabel(_(row.first.c_str()), std::make_shared<TextComponent>(window, row.second, font, color));
+			addWithLabel(_(row.first.c_str()), std::make_shared<TextComponent>(window, row.second, font, color), false,
+				row.first == "RETROSTATION" ? std::function<void()>([this] { versionPressed(); }) : nullptr);
 	}
 
 	addGroup(_("STORAGE"));
@@ -82,4 +83,23 @@ GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<Sys
 	addGroup(_("VIDEO DRIVER"));
 	for (auto info : Renderer::getDriverInformation())
 		addWithLabel(_(info.first.c_str()), std::make_shared<TextComponent>(window, info.second, font, color));
+}
+
+void GuiSystemInformation::versionPressed()
+{
+	Window* window = mWindow;
+	const bool shown = Settings::getInstance()->getBool("DeveloperOptions");
+
+	const int left = 7 - ++mVersionPresses;
+	if (left == 3)
+		window->displayNotificationMessage(shown ? _("PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS") : _("PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"));
+	if (left > 0)
+		return;
+
+	Settings::getInstance()->setBool("DeveloperOptions", !shown);
+	Settings::getInstance()->saveFile();
+	window->displayNotificationMessage(shown ? _("THE DEVELOPER OPTIONS ARE HIDDEN") : _("THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"));
+
+	// (the system settings under this one are the ones of before)
+	window->postToUiThread([window] { closeAll(window); });
 }

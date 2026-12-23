@@ -400,6 +400,7 @@ void Settings::setDefaults()
 	mStringMap["DefaultGridSize"] = "";
 
 	mBoolMap["CheckUpdatesAtStart"] = true;
+	mBoolMap["DeveloperOptions"] = false;
 
 	mBoolMap["AsyncImages"] = true;
 	mBoolMap["PreloadMedias"] = Settings::_PreloadMedias;
