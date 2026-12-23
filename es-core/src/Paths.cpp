@@ -32,6 +32,7 @@ Paths::Paths()
 	mRootPath = Utils::FileSystem::getParent(getHomePath());
 
 	mDataPath = getHomePath() + "/.local/share/retrobox";
+	mFrontendPath = mDataPath + "/frontend";
 	mLogPath = mUserEmulationStationPath;
 	mThemesPath = mUserEmulationStationPath + "/themes";
 	mMusicPath = mUserEmulationStationPath + "/music";

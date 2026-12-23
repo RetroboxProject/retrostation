@@ -25,12 +25,14 @@ pre-release: see `CI.md`, "Android APKs", for the signing key and the command li
 those who do not use JetBrains Toolbox.
 
 The first start lists what the app needs (`GuiAndroidSetup.cpp`, also in System settings): the permissions, the
-folder of the ROMs and the data folder (music, themes, wallpapers and what Home keeps: `~/.local/share/retrobox`
-on Linux). Both folders are opened by their path from C++, which on Android 11+ needs "all files access": the
-permission for one folder that the picker of the system gives is only for `content://` addresses.
+folder of the ROMs and the data folder (music, themes and wallpapers: `~/.local/share/retrobox` on Linux). Both folders are opened by their path from C++, which on
+Android 11+ needs "all files access": the permission for one folder that the picker of the system gives is only for
+`content://` addresses.
 
-The settings live in `/sdcard/Android/data/org.retrobox.retrostation/files`, or in `/sdcard/retrostation` when the
-first versions left them there (as `RetroStation`: see `Storage.kt`).
+The settings, the logs and what the frontend makes for itself (the tiles of Home and their pictures) live in the
+private storage of the app, `/data/data/org.retrobox.retrostation/files/home`, which takes root to be seen
+(`adb logcat -s RetroStation` shows the log without it). They go away with the app when it is uninstalled. The first
+versions had them in the shared storage: they are moved at the first start (see `Storage.kt`).
 
 ## Native build
 

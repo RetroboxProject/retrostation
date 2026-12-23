@@ -413,7 +413,7 @@ namespace HomeLayout
 
 	std::string tilesDir()
 	{
-		return Paths::getDataPath() + "/frontend/home/tiles";
+		return Paths::getFrontendPath() + "/home/tiles";
 	}
 
 	static const char* widgetName(Kind kind)

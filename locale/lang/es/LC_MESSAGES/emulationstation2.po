@@ -5647,8 +5647,8 @@ msgstr "Sin él, Android no deja leer las dos carpetas de abajo"
 msgid "Inside the app"
 msgstr "Dentro de la aplicación"
 
-msgid "Music, themes, wallpapers and what Home keeps"
-msgstr "Música, temas, fondos de pantalla y lo que guarda Inicio"
+msgid "Music, themes and wallpapers"
+msgstr "Música, temas y fondos de pantalla"
 
 msgid "The home button of the device comes back here, from any emulator"
 msgstr "El botón de inicio del dispositivo vuelve aquí, desde cualquier emulador"

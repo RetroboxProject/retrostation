@@ -257,7 +257,7 @@ namespace
 
 std::string TileArtScrape::mediaDir(const std::string& systemName)
 {
-	const std::string base = Paths::getDataPath() + "/frontend/";
+	const std::string base = Paths::getFrontendPath() + "/";
 
 	// (what was kept in "pictures" is where the media are now, once)
 	static bool moved = false;

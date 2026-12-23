@@ -143,7 +143,7 @@ namespace
 
 				Settings::getInstance()->setString("DataFolder", folder);
 				Settings::getInstance()->saveFile();
-				Paths::setDataPath(folder);
+				GuiAndroidSetup::useDataFolder(folder);
 				if (!atStart) // (nothing is loaded yet then)
 					window->postToUiThread([window] { ViewController::reloadAllGames(window, true); });
 			}));
@@ -156,6 +156,24 @@ namespace
 			action();
 		else
 			window->pushGui(new GuiMsgBox(window, _("THE ACCESS TO ALL THE FILES IS NEEDED FIRST"), _("OK"), [window] { askFor(window, "files"); }));
+	}
+}
+
+void GuiAndroidSetup::useDataFolder(const std::string& folder)
+{
+	if (!folder.empty())
+		Paths::setDataPath(folder);
+
+	const std::string& data = Paths::getDataPath();
+	const std::string old = data + "/frontend", now = Paths::getFrontendPath();
+	std::error_code error;
+	if (old != now && Utils::FileSystem::isDirectory(old) && !Utils::FileSystem::exists(now))
+	{
+		// (they are in different storages: it is not a rename)
+		std::filesystem::create_directories(now, error);
+		std::filesystem::copy(old, now, std::filesystem::copy_options::recursive, error);
+		LOG(LogInfo) << "Setup: " << old << " goes to " << now << (error ? ": " + error.message() : "");
+		std::filesystem::remove_all(error ? now : old, error);
 	}
 }
 
@@ -231,7 +249,7 @@ void GuiAndroidSetup::fill()
 	});
 
 	const std::string data = Settings::getInstance()->getString("DataFolder");
-	addRow(_("DATA FOLDER"), _("Music, themes, wallpapers and what Home keeps") + "\n" + (data.empty() ? _("Inside the app") : data), makeArrow(window), [window, data, atStart]
+	addRow(_("DATA FOLDER"), _("Music, themes and wallpapers") + "\n" + (data.empty() ? _("Inside the app") : data), makeArrow(window), [window, data, atStart]
 	{
 		withFiles(window, [window, data, atStart]
 		{

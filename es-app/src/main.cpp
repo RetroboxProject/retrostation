@@ -130,14 +130,16 @@ bool parseArgs(int argc, char* argv[])
 		}
 	}
 
-	// --resources goes with --home: it must be known before anything looks for a resource
+	// --resources and --data go with --home: they must be known before anything looks for a file
 	for (int i = 1; i < argc - 1; i++)
 	{
-		if (strcmp(argv[i], "--resources") == 0 && argv[i + 1][0] != '-')
-		{
+		if (argv[i + 1][0] == '-')
+			continue;
+
+		if (strcmp(argv[i], "--resources") == 0)
 			Paths::setResourcesPath(argv[i + 1]);
-			break;
-		}
+		else if (strcmp(argv[i], "--data") == 0)
+			Paths::setDataPath(argv[i + 1]);
 	}
 
 	for(int i = 1; i < argc; i++)
@@ -358,6 +360,7 @@ bool parseArgs(int argc, char* argv[])
 				"--resources [path]	Extra directory to look for resources (fonts, images...)\n"
 				"--task --label [name] --log [file] [--check [file]] [--download|--reinstall|--update] -- [command...]\n"
 				"			show the task screen: run a command (an installer) and its output\n"
+				"--data [path]		Directory of the music, the themes and the wallpapers\n"
 				"--help, -h			summon a sentient, angry tuba\n\n"
 				"--monitor [index]			monitor index\n\n"				
 				"More information available in README.md.\n";
@@ -768,9 +771,7 @@ int main(int argc, char* argv[])
 	setLocale();
 
 #ifdef __ANDROID__
-	const std::string dataFolder = Settings::getInstance()->getString("DataFolder");
-	if (!dataFolder.empty())
-		Paths::setDataPath(dataFolder);
+	GuiAndroidSetup::useDataFolder(Settings::getInstance()->getString("DataFolder"));
 #endif
 
 #ifdef BATOCERA

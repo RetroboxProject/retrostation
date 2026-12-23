@@ -44,6 +44,7 @@ class StationActivity : SDLActivity() {
     override fun getArguments(): Array<String> {
         val args = mutableListOf(
             "--home", Storage.home(this).absolutePath,
+            "--data", Storage.data(this).absolutePath,
             "--resources", resourcesDir.absolutePath,
         )
         // A debug build logs in detail; the native side sends it to logcat under the tag "ES"
