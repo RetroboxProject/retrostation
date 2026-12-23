@@ -190,6 +190,7 @@ public:
 	ViewMode getViewMode();
 
 	static void reloadAllGames(Window* window, bool deleteCurrentGui = false, bool doCallExternalTriggers = false, bool updateGameLists = false);
+	static void languageChanged(Window* window); // the setting, or the language of the system, may be another one
 
 	// Home mode (see GameSession): the game that ran behind ES is over and its end has been handled
 	void resumeMusic();

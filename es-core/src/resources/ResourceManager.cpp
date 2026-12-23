@@ -100,24 +100,19 @@ std::string ResourceManager::getResourcePath(const std::string& path) const
 		}
 	}
 
-#if WIN32
+	// (the translations are beside the resources, not in them)
 	if (Utils::String::startsWith(path, ":/locale/") || Utils::String::startsWith(path, ":/es_features.locale/"))
 	{
-		std::string test = Utils::FileSystem::getCanonicalPath(Paths::getEmulationStationPath() + "/" + &path[2]);
-		if (Utils::FileSystem::exists(test))
+		for (const std::string& folder : { Paths::getEmulationStationPath(), Paths::getUserEmulationStationPath() })
 		{
-			_resourcePathCache.insert(path, test);
-			return test;
-		}
-
-		test = Utils::FileSystem::getCanonicalPath(Paths::getUserEmulationStationPath() + "/" + &path[2]);
-		if (Utils::FileSystem::exists(test))
-		{
-			_resourcePathCache.insert(path, test);
-			return test;
+			const std::string test = Utils::FileSystem::getCanonicalPath(folder + "/" + &path[2]);
+			if (Utils::FileSystem::exists(test))
+			{
+				_resourcePathCache.insert(path, test);
+				return test;
+			}
 		}
 	}
-#endif
 
 	LOG(LogDebug) << "Resource path not found: " << path;
 	_resourcePathCache.insert(path, path);

@@ -906,16 +906,11 @@ void GameScreenSaverBase::update(int deltaTime)
 					dateFormatPtr = &modifiedDateFormat;
 				}
 
-				char dateBuffer[64];
-				char timeBuffer[64];
-				strftime(dateBuffer, sizeof(dateBuffer), dateFormatPtr->c_str(), timeinfo);
-				strftime(timeBuffer, sizeof(timeBuffer), timeFormat.c_str(), timeinfo);
-
 				if (mLabelDate)
-					mLabelDate->setText(std::string(dateBuffer));
+					mLabelDate->setText(EsLocale::formatTime(*dateFormatPtr, *timeinfo));
 
 				if (mLabelTime)
-					mLabelTime->setText(std::string(timeBuffer));
+					mLabelTime->setText(EsLocale::formatTime(timeFormat, *timeinfo));
 			}
 		}
 	}

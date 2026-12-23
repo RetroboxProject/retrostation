@@ -842,124 +842,111 @@ static std::vector<std::pair<std::string, std::string>> getScriptOutput(const st
 }
 #endif
 
+// The languages that there is a translation for, each one with its own name
+static const std::vector<std::pair<std::string, std::string>> LANGUAGES =
+{
+	{ "العربية", "ar_YE" },
+	{ "CATALÀ", "ca_ES" },
+	{ "ČEŠTINA", "cs_CZ" },
+	{ "CYMRAEG", "cy_GB" },
+	{ "DEUTSCH", "de_DE" },
+	{ "ΕΛΛΗΝΙΚΆ", "el_GR" },
+	{ "ENGLISH (US)", "en_US" },
+	{ "ENGLISH (UK)", "en_GB" },
+	{ "ESPAÑOL", "es_ES" },
+	{ "ESPAÑOL MEXICANO", "es_MX" },
+	{ "EUSKARA", "eu_ES" },
+	{ "SUOMI", "fi_FI" },
+	{ "FRANÇAIS", "fr_FR" },
+	{ "GALEGO", "gl_ES" },
+	{ "עברית", "he_IL" },
+	{ "MAGYAR", "hu_HU" },
+	{ "BAHASA INDONESIA", "id_ID" },
+	{ "ITALIANO", "it_IT" },
+	{ "日本語", "ja_JP" },
+	{ "한국어", "ko_KR" },
+	{ "NORSK BOKMÅL", "nb_NO" },
+	{ "NEDERLANDS", "nl_NL" },
+	{ "NORSK NYNORSK", "nn_NO" },
+	{ "OCCITAN", "oc_FR" },
+	{ "POLSKI", "pl_PL" },
+	{ "PORTUGUÊS BRASILEIRO", "pt_BR" },
+	{ "PORTUGUÊS", "pt_PT" },
+	{ "ROMÂNĂ", "ro_RO" },
+	{ "РУССКИЙ", "ru_RU" },
+	{ "SLOVENČINA", "sk_SK" },
+	{ "SVENSKA", "sv_SE" },
+	{ "TÜRKÇE", "tr_TR" },
+	{ "УКРАЇНСЬКА", "uk_UA" },
+	{ "TIẾNG VIỆT", "vi_VN" },
+	{ "简体中文", "zh_CN" },
+	{ "正體中文", "zh_TW" }
+};
+
+// The name of a language, or its code when it is not one of those
+static std::string languageName(const std::string& code)
+{
+	const std::string base = code.substr(0, code.find('_')) + "_";
+	for (const std::string& wanted : { code, base })
+		for (const auto& language : LANGUAGES)
+			if (Utils::String::startsWith(language.second, wanted))
+				return EsLocale::isRTL() ? language.first : Font::processRTLText(language.first);
+
+	return code;
+}
+
 void GuiMenu::addLanguageSettings(GuiSettings* s)
 {
 	Window* window = mWindow;
 
-	// language choice
-	auto language_choice = std::make_shared<OptionListComponent<std::string> >(window, _("LANGUAGE"), false);
+	// The one of the frontend: the one of the system while no other is chosen
+	const std::string chosen = SystemConf::getInstance()->getStored("system.language");
+	const bool automatic = chosen.empty() || chosen == "auto";
 
-	// retrobox: "auto" follows the system language; only an explicit choice is stored
-	std::string language = SystemConf::getInstance()->getStored("system.language");
-	if (language == "auto")
-		language.clear();
+	auto language = std::make_shared<OptionListComponent<std::string>>(window, _("LANGUAGE"), false);
+	language->add(_("LANGUAGE OF THE SYSTEM") + (automatic ? " (" + languageName(SystemConf::getInstance()->get("system.language")) + ")" : ""), "auto", automatic);
+	for (const auto& item : LANGUAGES)
+		language->add(languageName(item.second), item.second, !language->hasSelection() && Utils::String::startsWith(item.second + "_", chosen + "_"));
+	if (!language->hasSelection())
+		language->add(chosen, chosen, true);
 
-	// retrobox: in console mode the language is the system's (its locale), which the system
-	// settings program reads and sets: only the languages the system has a locale for are
-	// offered, the system's is the one selected, and there is no "auto"
-	bool systemLanguage = false;
-	std::vector<std::string> systemLanguages;
+	s->addWithLabel(_("LANGUAGE"), language);
+	s->addSaveFunc([window, language]
+	{
+		if (language->changed() && SystemConf::getInstance()->set("system.language", language->getSelected()))
+			ViewController::languageChanged(window);
+	});
+
 #if !WIN32
+	// In console mode there is nothing else to set the one of the system with: only the ones that it has installed are offered
 	if (ApiSystem::getInstance()->hasConsoleSettings())
 	{
-		systemLanguages = ApiSystem::getInstance()->getSystemLanguages();
-		if (!systemLanguages.empty())
-		{
-			systemLanguage = true;
-			language = ApiSystem::getInstance()->getSystemLanguage();
-		}
-	}
-#endif
-
-	bool languageListed = false;
-	auto addLanguage = [&](const std::string& name, const std::string& code, bool selected)
-	{
-		if (systemLanguage && std::find(systemLanguages.cbegin(), systemLanguages.cend(), code) == systemLanguages.cend())
+		const std::vector<std::string> installed = ApiSystem::getInstance()->getSystemLanguages();
+		if (installed.empty())
 			return;
 
-		if (systemLanguage)
-			selected = (code == language);
+		const std::string current = ApiSystem::getInstance()->getSystemLanguage();
+		auto system = std::make_shared<OptionListComponent<std::string>>(window, _("LANGUAGE OF THE SYSTEM"), false);
+		for (const std::string& code : installed)
+			system->add(languageName(code), code, code == current);
+		if (!system->hasSelection())
+			system->add(languageName(current), current, true);
 
-		languageListed = languageListed || selected;
-		language_choice->add(name, code, selected);
-	};
-
-	if (!systemLanguage)
-		language_choice->add(_("AUTO") + " (" + SystemConf::getInstance()->get("system.language") + ")", "auto", language.empty());
-
-	if(EsLocale::isRTL()) {
-	  addLanguage("العربية", "ar_YE", language == "ar_YE");
-	} else {
-	  // force rtl processing
-	  addLanguage(Font::processRTLText("العربية"), "ar_YE", language == "ar_YE");
-	}
-	addLanguage("CATALÀ",               "ca_ES", language == "ca_ES");
-	addLanguage("ČEŠTINA",                "cs_CZ", language == "cs_CZ");
-	addLanguage("CYMRAEG",              "cy_GB", language == "cy_GB");
-	addLanguage("DEUTSCH", 	     "de_DE", language == "de_DE");
-	addLanguage("ΕΛΛΗΝΙΚΆ",                "el_GR", language == "el_GR");
-	addLanguage("ENGLISH (US)", 	     "en_US", language == "en_US" || language == "en");
-	addLanguage("ENGLISH (UK)", 	     "en_GB", language == "en_GB");
-	addLanguage("ESPAÑOL", 	     "es_ES", language == "es_ES" || language == "es");
-	addLanguage("ESPAÑOL MEXICANO",     "es_MX", language == "es_MX");
-	addLanguage("EUSKARA",               "eu_ES", language == "eu_ES");
-	addLanguage("SUOMI",                "fi_FI", language == "fi_FI");
-	addLanguage("FRANÇAIS",             "fr_FR", language == "fr_FR" || language == "fr");
-	addLanguage("GALEGO",               "gl_ES", language == "gl_ES");
-	addLanguage(Font::processRTLText("עברית"), "he_IL", language == "he_IL");
-	addLanguage("HRVATSKI",            "hu_HU", language == "hu_HU");
-	addLanguage("BAHASA INDONESIA",     "id_ID", language == "id_ID");
-	addLanguage("ITALIANO",             "it_IT", language == "it_IT");
-	addLanguage("日本語", 	     "ja_JP", language == "ja_JP");
-	addLanguage("한국어",   	     "ko_KR", language == "ko_KR" || language == "ko");
-	addLanguage("NORSK BOKMÅL",     "nb_NO", language == "nb_NO");
-	addLanguage("NEDERLANDS",                "nl_NL", language == "nl_NL");
-	addLanguage("NORSK NYNORSK",            "nn_NO", language == "nn_NO");
-	addLanguage("OCCITAN",              "oc_FR", language == "oc_FR");
-	addLanguage("POLSKI",               "pl_PL", language == "pl_PL");
-	addLanguage("PORTUGUÊS BRASILEIRO", "pt_BR", language == "pt_BR");
-	addLanguage("PORTUGUÊS",   "pt_PT", language == "pt_PT");
-	addLanguage("ROMÂNĂ",               "ro_RO", language == "ro_RO");
-	addLanguage("РУССКИЙ",              "ru_RU", language == "ru_RU");
-	addLanguage("SLOVENČINA", 	     "sk_SK", language == "sk_SK");
-	addLanguage("SVENSKA", 	     "sv_SE", language == "sv_SE");
-	addLanguage("TÜRKÇE",  	     "tr_TR", language == "tr_TR");
-	addLanguage("УКРАЇНСЬКА",           "uk_UA", language == "uk_UA");
-	addLanguage("TIẾNG VIỆT",           "vi_VN", language == "vi_VN");
-	addLanguage("简体中文", 	     "zh_CN", language == "zh_CN");
-	addLanguage("正體中文", 	     "zh_TW", language == "zh_TW");
-
-	// a system language EmulationStation has no translation for: shown by its code
-	if (systemLanguage && !languageListed)
-		language_choice->add(language, language, true);
-
-	s->addWithLabel(_("LANGUAGE (REGION)"), language_choice);
-	s->addSaveFunc([window, language_choice, language, s, systemLanguage]
-	{
-		if (systemLanguage && language_choice->changed())
+		s->addWithLabel(_("LANGUAGE OF THE SYSTEM"), system);
+		s->addSaveFunc([window, system, s]
 		{
-			// the system's language first: the session starts with it again. EmulationStation
-			// takes it too, so that it changes when EmulationStation starts again
-			auto result = ApiSystem::getInstance()->setSystemLanguage(language_choice->getSelected());
-			if (result.second != 0)
-			{
-				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+			if (!system->changed())
 				return;
-			}
-			s->setVariable("reboot", true);
-		}
 
-		if (language_choice->changed() && SystemConf::getInstance()->set("system.language", language_choice->getSelected()))
-		{
-			FileSorts::reset();
-			MetaDataList::initMetadata();
-
-#ifdef HAVE_INTL
-			s->setVariable("exitreboot", true);
+			// (the session starts with it again)
+			auto result = ApiSystem::getInstance()->setSystemLanguage(system->getSelected());
+			if (result.second == 0)
+				s->setVariable("reboot", true);
+			else
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+		});
+	}
 #endif
-			s->setVariable("reloadGuiMenu", true);
-		}
-	});
 }
 
 void GuiMenu::addKeyboardSettings(GuiSettings* s)

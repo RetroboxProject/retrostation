@@ -6,7 +6,7 @@
 # Layout (relative to DESTDIR):
 #   /opt/retrobox/frontend/emulationstation   the binary
 #   /opt/retrobox/frontend/resources/         fonts, images, default data
-#   /opt/retrobox/frontend/locale/            translations (.mo)
+#   /opt/retrobox/frontend/locale/            translations
 #   /usr/bin/retrostation                     symlink to the binary
 #   /usr/bin/retrobox-emulationstation        symlink too (the name retrobox-core knows)
 #   /usr/share/doc/retrostation/copyright, licenses/, BUILDINFO
@@ -41,8 +41,7 @@ find "${ROOT}/resources" -type f \( -name '*.py' -o -name '*.sh' \) -delete
 find "${ROOT}/resources" -maxdepth 1 -type f -name '*.ttf' ! -name 'NotoSans-Condensed.ttf' ! -name 'fontawesome-webfont.ttf' -delete
 
 cp -a "${SRC}/locale" "${ROOT}/locale"
-find "${ROOT}/locale" -type f \( -name '*.po' -o -name '*.pot' \
-    -o -name 'CMakeLists.txt' -o -name '*.sh' \) -delete
+find "${ROOT}/locale" -type f ! -name '*.po' ! -name '*.tsv' -delete
 find "${ROOT}/locale" -type d -empty -delete
 
 # Modes: directories 755, everything else 644 (the binary stays 755).

@@ -166,11 +166,7 @@ static std::string tr(const std::string& text)
 	if (text.empty() || text.find("${") != std::string::npos)
 		return text;
 
-#ifdef HAVE_INTL
-	return dgettext("controlcenter", text.c_str());
-#else
-	return text;
-#endif
+	return _(text);
 }
 
 static unsigned int withAlpha(unsigned int color, unsigned int alpha)
@@ -256,11 +252,6 @@ GuiControlCenter::GuiControlCenter(Window* window, const std::string& xmlPath, f
 	mShell = new CcShell(window);
 	mThemeWidth = 0;
 	mThemeHeight = 0;
-
-#ifdef HAVE_INTL
-	bindtextdomain("controlcenter", "/usr/share/locale");
-	bind_textdomain_codeset("controlcenter", "UTF-8");
-#endif
 
 	auto menuTheme = ThemeData::getMenuTheme();
 	mFontTitle = menuTheme->Title.font;

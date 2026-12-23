@@ -1842,9 +1842,6 @@ bool ViewController::input(InputConfig* config, Input input)
 		ResourceManager::getInstance()->reloadAll();
 
 		ViewController::get()->reloadAll(mWindow);
-#if WIN32
-		EsLocale::reset();
-#endif
 		mWindow->closeSplashScreen();
 		return true;
 	}
@@ -2561,6 +2558,18 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 		Settings::setPackGamelists(false);
 		Settings::setBuildMultiDiskContentCache(false);
 	}
+}
+
+// Everything that is made has its texts already, the names of the collections among them: it is all made again, once whoever
+// asked for this (a menu that closes) is done
+void ViewController::languageChanged(Window* window)
+{
+	if (!EsLocale::load())
+		return;
+
+	FileSorts::reset();
+	MetaDataList::initMetadata();
+	window->postToUiThread([window] { reloadAllGames(window, true); });
 }
 
 void ViewController::setActiveView(std::shared_ptr<GuiComponent> view)

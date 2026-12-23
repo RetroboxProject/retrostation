@@ -40,9 +40,9 @@ Version:        %{pkg_version}
 Release:        1%{?dist}
 Summary:        Retrostation, the EmulationStation frontend of Retrobox
 # MIT (upstream, rcheevos, httplib, miniz-cpp), BSD-2-Clause (id3v2lib), Zlib
-# (nanosvg), Unlicense (miniz), RSA-MD (md5), LGPL-2.1+ (gettext.h) and the
+# (nanosvg), Unlicense (miniz), RSA-MD (md5) and the
 # fonts: Apache-2.0, OFL-1.1. See /usr/share/doc/retrostation.
-License:        MIT AND BSD-2-Clause AND Zlib AND Unlicense AND RSA-MD AND LGPL-2.1-or-later AND Apache-2.0 AND OFL-1.1
+License:        MIT AND BSD-2-Clause AND Zlib AND Unlicense AND RSA-MD AND Apache-2.0 AND OFL-1.1
 URL:            https://github.com/RetroboxProject/retrostation
 ExclusiveArch:  x86_64 aarch64
 Requires:       retrobox-core

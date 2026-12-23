@@ -26,12 +26,17 @@ public:
 	std::vector<std::string> getKeysStartingWith(const std::string &prefix);
     bool set(const std::string &name, const std::string &value);
 
+	// The system has another language now
+	void systemLanguageChanged();
+
 	bool getBool(const std::string &name, bool defaultValue = false);
 	bool setBool(const std::string &name, bool value);
 
 private:
 	SystemConf();
 	static SystemConf* sInstance;
+
+	std::string mSystemLanguage; // (it is asked for often, and finding it out takes a moment)
 
 	std::map<std::string, std::string> confMap;
 	std::shared_mutex mLock; // of confMap, as in Settings

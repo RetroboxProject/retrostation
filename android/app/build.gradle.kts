@@ -34,6 +34,10 @@ val syncResources = tasks.register<Sync>("syncResources") {
     from(rootProject.file("fonts")) {
         include("*.ttf")
     }
+    from(rootProject.file("../locale")) {
+        include("lang/**/*.po", "*.tsv")
+        into("locale")
+    }
     into(bundledResources.map { it.dir("resources") })
 }
 

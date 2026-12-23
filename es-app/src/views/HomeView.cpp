@@ -825,7 +825,6 @@ void HomeView::refreshClock()
 	mNow = time(nullptr);
 	mLocal = *localtime(&mNow);
 	const struct tm& local = mLocal;
-	char buffer[64];
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
 	{
@@ -834,17 +833,13 @@ void HomeView::refreshClock()
 
 		if (mTiles[i].kind == HomeLayout::Kind::DigitalClock)
 		{
-			strftime(buffer, sizeof(buffer), Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", &local);
-			view.big->setText(buffer);
-			strftime(buffer, sizeof(buffer), mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", &local); // (the whole words do not fit in one cell)
-			view.small->setText(Utils::String::toUpper(buffer));
+			view.big->setText(EsLocale::formatTime(Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", local));
+			view.small->setText(Utils::String::toUpper(EsLocale::formatTime(mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", local))); // (the whole words do not fit in one cell)
 		}
 		else if (mTiles[i].kind == HomeLayout::Kind::Date)
 		{
-			strftime(buffer, sizeof(buffer), "%d", &local);
-			view.big->setText(buffer);
-			strftime(buffer, sizeof(buffer), "%a %b", &local);
-			view.small->setText(Utils::String::toUpper(buffer));
+			view.big->setText(EsLocale::formatTime("%d", local));
+			view.small->setText(Utils::String::toUpper(EsLocale::formatTime("%a %b", local)));
 		}
 		else
 			continue;

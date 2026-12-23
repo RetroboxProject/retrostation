@@ -283,9 +283,7 @@ void GalleryView::regroup(const std::string& keepPath)
 			local.tm_hour = 12;
 			mktime(&local);
 
-			char buffer[96];
-			strftime(buffer, sizeof(buffer), "%A %d %B %Y", &local);
-			title = Utils::String::toUpper(buffer);
+			title = Utils::String::toUpper(EsLocale::formatTime("%A %d %B %Y", local));
 		}
 
 		if (mode != Group::NONE && (headerIndex < 0 || wanted != key))

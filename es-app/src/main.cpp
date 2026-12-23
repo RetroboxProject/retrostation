@@ -420,25 +420,13 @@ void onExit()
 #include <direct.h>
 #endif
 
-int setLocale(char * argv1)
+static void setLocale()
 {
-#if WIN32
-	std::locale::global(std::locale("en-US"));
-#else
-	// retrobox: an explicit language wins; "auto" (empty) leaves the system's locale alone
-	std::string wanted = SystemConf::getInstance()->getStored("system.language");
-	if (wanted == "auto")
-		wanted.clear();
+	EsLocale::load();
 
-	if (Utils::FileSystem::exists("./locale/lang")) // for local builds
-		EsLocale::init(wanted, "./locale/lang");	
-	else
-		EsLocale::init(wanted, "/usr/share/locale");	
-#endif
-
+	// (the characters that are typed and the short date are the ones of the system)
+	setlocale(LC_CTYPE, "");
 	setlocale(LC_TIME, "");
-
-	return 0;
 }
 
 
@@ -799,7 +787,7 @@ int main(int argc, char* argv[])
 	atexit(&onExit);
 
 	// Set locale
-	setLocale(argv[0]);	
+	setLocale();
 
 #ifdef BATOCERA
 	if (gControlCenter)
@@ -1111,6 +1099,14 @@ int main(int argc, char* argv[])
 					continue;
 
 #ifdef __ANDROID__
+				// The language of the system was changed
+				if (event.type == SDL_LOCALECHANGED)
+				{
+					SystemConf::getInstance()->systemLanguageChanged();
+					ViewController::languageChanged(&window);
+					continue;
+				}
+
 				// The home button of the system (see StationActivity.onNewIntent)
 				if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_AC_HOME)
 				{

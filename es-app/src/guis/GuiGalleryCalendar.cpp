@@ -53,9 +53,7 @@ static std::string monthName(int month)
 	local.tm_mon = month - 1;
 	local.tm_mday = 1;
 
-	char buffer[64];
-	strftime(buffer, sizeof(buffer), "%B", &local);
-	return Utils::String::toUpper(buffer);
+	return Utils::String::toUpper(EsLocale::formatTime("%B", local));
 }
 
 GuiGalleryCalendar::GuiGalleryCalendar(Window* window, const std::set<int>& days, int start, const std::function<void(int)>& onPick)
@@ -82,10 +80,11 @@ GuiGalleryCalendar::GuiGalleryCalendar(Window* window, const std::set<int>& days
 		tm local = {};
 		local.tm_wday = (i + 1) % 7;
 
-		char buffer[32];
-		strftime(buffer, sizeof(buffer), "%a", &local);
-		std::string name = Utils::String::toUpper(buffer);
-		mWeekdays.push_back(name.size() > 3 ? name.substr(0, 3) : name);
+		const std::string name = Utils::String::toUpper(EsLocale::formatTime("%a", local));
+		size_t end = 0;
+		for (int letter = 0; letter < 3 && end < name.size(); letter++)
+			end = Utils::String::nextCursor(name, end);
+		mWeekdays.push_back(name.substr(0, end));
 	}
 }
 

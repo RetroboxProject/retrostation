@@ -12,7 +12,7 @@ if command -v apt-get >/dev/null 2>&1; then
     apt-get update
     apt-get install -y --no-install-recommends \
         ca-certificates git cmake ninja-build build-essential binutils dpkg-dev \
-        pkg-config python3 gettext \
+        pkg-config python3 \
         libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype-dev \
         libcurl4-openssl-dev libgl1-mesa-dev \
         libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev \
@@ -24,7 +24,7 @@ elif command -v dnf >/dev/null 2>&1; then
             "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
     fi
     dnf install -y \
-        git cmake ninja-build gcc-c++ binutils rpm-build pkgconf-pkg-config python3 gettext \
+        git cmake ninja-build gcc-c++ binutils rpm-build pkgconf-pkg-config python3 \
         SDL2-devel SDL2_mixer-devel freeimage-devel freetype-devel libcurl-devel \
         mesa-libGL-devel boost-devel pugixml-devel rapidjson-devel vlc-devel \
         alsa-lib-devel openssl-devel fribidi-devel systemd-devel

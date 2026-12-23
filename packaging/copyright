@@ -16,6 +16,6 @@ and Retrobox Condensed are provided by retrobox-core. Notices are in /usr/share/
   Open Sans  Apache-2.0        opensans_license.txt
   Noto Sans  OFL-1.1           notosans_licence.txt
 
-httplib and miniz-cpp (MIT), miniz (Unlicense), md5 (RSA-MD), gettext.h
-(LGPL-2.1-or-later) and the remaining small sources and fonts (SIL OFL-1.1,
+httplib and miniz-cpp (MIT), miniz (Unlicense), md5 (RSA-MD)
+and the remaining small sources and fonts (SIL OFL-1.1,
 Apache-2.0) keep the licence stated in their own headers or font files.

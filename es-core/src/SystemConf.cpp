@@ -12,6 +12,8 @@
 #include <regex>
 #include <string>
 #include <iostream>
+#include <SDL_locale.h>
+#include <SDL_stdinc.h>
 #include <SDL_timer.h>
 
 static std::string mapSettingsName(const std::string& name)
@@ -22,28 +24,50 @@ static std::string mapSettingsName(const std::string& name)
 	return name;
 }
 
-// retrobox: language used when "system.language" is not set explicitly ("auto"):
-// the first usable locale of the environment (LANGUAGE, LC_ALL, LC_MESSAGES, LANG).
+// "es_ES" of "es_ES.UTF-8@euro"; "" for what is not a language
+static std::string languageOf(const std::string& locale)
+{
+	const std::string code = locale.substr(0, locale.find_first_of(".@"));
+	return code == "C" || code == "POSIX" ? "" : code;
+}
+
+// The language of the system, which is the one used while none is chosen ("auto")
 static std::string detectSystemLanguage()
 {
+#ifdef __ANDROID__
+	std::string language = "en_US";
+	if (SDL_Locale* locales = SDL_GetPreferredLocales())
+	{
+		if (locales[0].language != nullptr)
+			language = std::string(locales[0].language) + (locales[0].country != nullptr ? std::string("_") + locales[0].country : "");
+		SDL_free(locales);
+	}
+	return language;
+#else
 	for (const char* var : { "LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG" })
 	{
+		// (LANGUAGE is a list, the first one is the preferred)
 		const char* value = getenv(var);
-		if (value == nullptr)
-			continue;
+		for (const std::string& locale : Utils::String::split(value != nullptr ? value : "", ':'))
+			if (!languageOf(locale).empty())
+				return languageOf(locale);
+	}
 
-		// LANGUAGE is a colon-separated list of preferences
-		for (const std::string& token : Utils::String::split(value, ':'))
-		{
-			std::string code = token.substr(0, token.find_first_of(".@"));
-			if (code.empty() || code == "C" || code == "POSIX")
-				continue;
-
-			return code;
-		}
+	// A session that was started without them (a display manager, a service): what the system is set to
+	for (const char* path : { "/etc/locale.conf", "/etc/default/locale" })
+	{
+		std::ifstream file(path);
+		for (std::string line; std::getline(file, line); )
+			if (Utils::String::startsWith(line, "LANG="))
+			{
+				const std::string language = languageOf(Utils::String::replace(line.substr(5), "\"", ""));
+				if (!language.empty())
+					return language;
+			}
 	}
 
 	return "en_US";
+#endif
 }
 
 static bool isAutoLanguage(const std::string& value)
@@ -77,6 +101,7 @@ static std::map<std::string, std::string> defaults =
 
 SystemConf::SystemConf() 
 {
+	mSystemLanguage = detectSystemLanguage();
 	mSystemConfFile = Paths::getSystemConfFilePath();
 	if (mSystemConfFile.empty())
 		return;
@@ -262,9 +287,20 @@ std::string SystemConf::get(const std::string &name)
 
 	// retrobox: an unset language means "follow the system", not a fixed default
 	if (name == "system.language" && isAutoLanguage(value))
-		return detectSystemLanguage();
+	{
+		std::shared_lock<std::shared_mutex> lock(mLock);
+		return mSystemLanguage;
+	}
 
 	return value;
+}
+
+void SystemConf::systemLanguageChanged()
+{
+	const std::string language = detectSystemLanguage();
+
+	std::unique_lock<std::shared_mutex> lock(mLock);
+	mSystemLanguage = language;
 }
 
 std::vector<std::string> SystemConf::getKeysStartingWith(const std::string &prefix)
