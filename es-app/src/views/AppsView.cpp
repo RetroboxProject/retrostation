@@ -428,6 +428,10 @@ void AppsView::relayoutItems()
 	auto theme = ThemeData::getMenuTheme();
 	Vector2f size = cell();
 
+	// the names are a little larger than the titles, or as large as what a grid of many columns has for them
+	const float labelH = mList ? size.y() : size.y() * 0.24f;
+	const auto labelFont = UiMetrics::uiFont(std::min(UiMetrics::TITLE * 1.1f, UiMetrics::asFraction(labelH * 0.66f)), FONT_PATH_CONDENSED);
+
 	for (Item& item : mAllItems)
 	{
 		item.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
@@ -450,13 +454,12 @@ void AppsView::relayoutItems()
 		}
 		else
 		{
-			float labelH = size.y() * 0.2f;
-			side = std::min(size.x(), size.y() - labelH) - 2 * pad;
+			side = std::min(size.x(), size.y() - labelH) - 2.5f * pad;
 			item.icon->setPosition(size.x() / 2, pad + side / 2);
 
 			item.label->setHorizontalAlignment(ALIGN_CENTER);
 			item.label->setVerticalAlignment(ALIGN_CENTER);
-			item.label->setPosition(pad, size.y() - labelH);
+			item.label->setPosition(pad, size.y() - labelH - pad * 0.5f);
 			item.label->setSize(size.x() - 2 * pad, labelH);
 		}
 
@@ -465,7 +468,7 @@ void AppsView::relayoutItems()
 		item.icon->setMaxSize(side, side);
 		item.icon->setOrigin(0.5f, 0.5f);
 
-		item.label->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL, FONT_PATH_CONDENSED));
+		item.label->setFont(labelFont);
 		item.label->setText(item.name);
 
 		// the hidden ones, when they are shown, are dimmed
