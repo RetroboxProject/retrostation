@@ -468,7 +468,8 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 
 	if (mEntries.size() > 0)
 	{
-		mScrollbar.setContainerBounds(getPosition(), getSize());
+		// (at the edge of the screen in a page, as its rows)
+		mScrollbar.setContainerBounds(getPosition() - Vector3f(mBleed, 0, 0), getSize() + Vector2f(mBleed * 2, 0));
 		mScrollbar.setRange(0, getTotalRowHeight(), mSize.y());
 		mScrollbar.setScrollPosition(mCameraOffset);
 		mScrollbar.render(parentTrans);
