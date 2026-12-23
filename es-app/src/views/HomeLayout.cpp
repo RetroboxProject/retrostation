@@ -11,9 +11,6 @@
 #include <utility>
 
 #include "Paths.h"
-#ifdef __ANDROID__
-#include "AndroidEmulators.h"
-#endif
 #include "utils/FileSystemUtil.h"
 
 namespace HomeLayout
@@ -97,18 +94,21 @@ namespace HomeLayout
 
 	std::vector<Tile> defaults()
 	{
-		std::vector<Tile> tiles(4);
-		tiles[0].kind = Kind::DigitalClock; tiles[0].w = 3; tiles[0].h = 1;
-		tiles[1].kind = Kind::AnalogClock;  tiles[1].w = 2; tiles[1].h = 2;
-		tiles[2].kind = Kind::Date;         tiles[2].w = 1; tiles[2].h = 1;
-#ifdef __ANDROID__
-		// (without root the emulators of Android are other apps that the frontend does not follow: there is no game
-		// that is open to show, the last one played is what the home screen offers)
-		tiles[3].kind = AndroidEmulators::canClose() ? Kind::NowPlaying : Kind::Continue;
-		tiles[3].w = 2; tiles[3].h = 1;
-#else
-		tiles[3].kind = Kind::NowPlaying;   tiles[3].w = 2; tiles[3].h = 1;
+		std::vector<Tile> tiles;
+		const auto add = [&tiles](Kind kind, int w, int h)
+		{
+			Tile tile;
+			tile.kind = kind;
+			tile.w = w;
+			tile.h = h;
+			tiles.push_back(tile);
+		};
+
+		add(Kind::DigitalClock, 3, 1);
+#ifndef __ANDROID__
+		add(Kind::NowPlaying, 2, 1);
 #endif
+		add(Kind::Continue, 2, 1);
 		return tiles;
 	}
 
@@ -143,16 +143,10 @@ namespace HomeLayout
 	void ensureNowPlaying(std::vector<Tile>& tiles)
 	{
 #ifdef __ANDROID__
-		// Not on Android without root (see defaults): a layout that has the tile loses it
-		if (!AndroidEmulators::canClose())
-		{
-			for (size_t i = 0; i < tiles.size(); i++)
-				if (tiles[i].kind == Kind::NowPlaying)
-					tiles.erase(tiles.begin() + i--);
-			return;
-		}
-#endif
-
+		// The emulators of Android are other apps: what there is of them is the last game, open or not, which is the one of the tile
+		// that continues it
+		tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [](const Tile& tile) { return tile.kind == Kind::NowPlaying; }), tiles.end());
+#else
 		bool found = false;
 		for (size_t i = 0; i < tiles.size(); i++)
 		{
@@ -182,6 +176,7 @@ namespace HomeLayout
 			tile.h = 1;
 			tiles.push_back(tile);
 		}
+#endif
 	}
 
 	std::vector<Tile> parse(const std::string& text)

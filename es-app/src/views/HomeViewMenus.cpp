@@ -37,28 +37,13 @@ void HomeView::openOptions()
 
 	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
-	s->addGroup(_("TOOLS"));
-	s->addEntry(_("RESET TILES"), false, [this]
-	{
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"),
-			_("YES"), [this] { closeMenusThen([this] { resetTiles(); }); }, _("NO"), nullptr));
-	});
-
 	mWindow->pushGui(s);
 }
 
 void HomeView::resetTiles()
 {
-	std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
-	HomeLayout::ensureNowPlaying(fresh);
-	HomeLayout::save(HomeLayout::tilesDir(), fresh);
-
-	mTileSelected = 0;
-	mCursorCol = 0;
-	mCursorRow = 0;
-	mScroll = 0;
-	reloadTiles();
-	relayoutTiles();
+	HomeLayout::save(HomeLayout::tilesDir(), HomeLayout::defaults());
+	invalidate(true);
 }
 
 // The settings of the background: which one, or how they cycle

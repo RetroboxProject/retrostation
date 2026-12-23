@@ -53,6 +53,9 @@ public:
 	// Takes the shortcuts of a game off the dashboard (the game is going to be deleted)
 	static void unpinShortcut(FileData* game);
 
+	// The tiles go back to the initial ones
+	static void resetTiles();
+
 	// Something changed that Home shows while it was out of sight (a shortcut pinned or taken off, a picture scraped):
 	// it is read again, or drawn again, the next time Home is in front
 	static void invalidate(bool tilesChanged);
@@ -132,7 +135,6 @@ private:
 	HomeLayout::Tile mWidgetPending;
 	int mWidgetPollMs = 0;
 	void openWallpaperMenu();
-	void resetTiles();
 	void openWallpaperPicker();
 	void openShortcutPicker(GuiSettings* parent = nullptr);
 	void addTile(const HomeLayout::Tile& tile);

@@ -17,7 +17,7 @@ namespace HomeLayout
 		DigitalClock,
 		AnalogClock,
 		Date,
-		NowPlaying,   // what is running: always one, it can be moved and resized but not removed
+		NowPlaying,   // what is running: always one, it can be moved and resized but not removed (not on Android)
 		Continue,     // the game that was played last, to go on with it
 		AndroidWidget // a widget of an app of Android (Android only): `provider` and `widgetId` tell which
 	};
@@ -87,7 +87,7 @@ namespace HomeLayout
 	// The now playing tile is at most twice as wide as tall, or the other way round
 	bool validShape(const Tile& tile);
 
-	// Adds the now playing tile if the layout has none (it cannot be removed)
+	// Adds the now playing tile if the layout has none (it cannot be removed); on Android there is not such a tile
 	void ensureNowPlaying(std::vector<Tile>& tiles);
 
 	// Places the tiles: where they say they are (if that is inside the grid and free), the others in the first

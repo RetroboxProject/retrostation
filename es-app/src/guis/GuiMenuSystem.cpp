@@ -651,6 +651,12 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 {
 	Window* window = mWindow;
 
+	s->addGroup(_("HOME"));
+	s->addEntry(_("RESET TILES"), false, [window]
+	{
+		window->pushGui(new GuiMsgBox(window, _("THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"), _("YES"), [] { HomeView::resetTiles(); }, _("NO"), nullptr));
+	});
+
 	s->addGroup(_("USER INTERFACE"));
 
 	// carousel transition option
