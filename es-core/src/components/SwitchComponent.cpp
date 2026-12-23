@@ -12,7 +12,7 @@ SwitchComponent::SwitchComponent(Window* window, bool state, bool hasAuto, bool 
 	if (menuTheme->Text.font != nullptr)
 		height = menuTheme->Text.font->getHeight(1.1f);
 
-	mImage.setImage(menuTheme->Icons.off);
+	mImage.setImage(mState ? menuTheme->Icons.on : menuTheme->Icons.off);
 	mImage.setColorShift(menuTheme->Text.color);
 	mImage.setResize(0, height);
 	updateAutoImage();

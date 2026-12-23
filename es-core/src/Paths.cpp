@@ -31,6 +31,7 @@ Paths::Paths()
 	mUserEmulationStationPath = Utils::FileSystem::getCanonicalPath(getHomePath() + "/.emulationstation");
 	mRootPath = Utils::FileSystem::getParent(getHomePath());
 
+	mDataPath = getHomePath() + "/.local/share/retrobox";
 	mLogPath = mUserEmulationStationPath;
 	mThemesPath = mUserEmulationStationPath + "/themes";
 	mMusicPath = mUserEmulationStationPath + "/music";
@@ -330,6 +331,14 @@ std::string& Paths::getHomePath()
 void Paths::setHomePath(const std::string& _path)
 {
 	homePath = Utils::FileSystem::getGenericPath(_path);
+}
+
+void Paths::setDataPath(const std::string& path)
+{
+	Paths* paths = getInstance();
+	paths->mDataPath = Utils::FileSystem::getGenericPath(path);
+	paths->mUserThemesPath = paths->mDataPath + "/themes";
+	paths->mUserMusicPath = paths->mDataPath + "/music";
 }
 
 static std::string resourcesPath;

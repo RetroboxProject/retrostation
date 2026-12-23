@@ -11,6 +11,7 @@
 #include <unistd.h>
 #endif
 #include "services/HttpServerThread.h"
+#include "guis/GuiAndroidSetup.h"
 #include "guis/GuiControllerWait.h"
 #include "guis/GuiDetectDevice.h"
 #include "guis/GuiMsgBox.h"
@@ -793,6 +794,12 @@ int main(int argc, char* argv[])
 	// Set locale
 	setLocale();
 
+#ifdef __ANDROID__
+	const std::string dataFolder = Settings::getInstance()->getString("DataFolder");
+	if (!dataFolder.empty())
+		Paths::setDataPath(dataFolder);
+#endif
+
 #ifdef BATOCERA
 	if (gControlCenter)
 		return runControlCenter(argc, argv, gControlCenterXml, gControlCenterScreen, gControlCenterHidden);
@@ -998,6 +1005,9 @@ int main(int argc, char* argv[])
 	const std::vector<std::function<bool()>> steps =
 	{
 		[&] { GuiControllerWait::openIfNeeded(&window); return true; },
+#ifdef __ANDROID__
+		[&] { GuiAndroidSetup::openIfNeeded(&window); return true; },
+#endif
 		load
 	};
 	size_t step = 0;

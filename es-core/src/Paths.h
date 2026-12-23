@@ -64,6 +64,11 @@ public:
 	static std::string& getHomePath();
 	static void setHomePath(const std::string& _path);
 
+	// What the user puts in and what is made with it: wallpapers, the tiles of Home and their pictures... It is
+	// ~/.local/share/retrobox while no other is set; one that is set has the themes and the music too
+	static std::string& getDataPath() { return getInstance()->mDataPath; }
+	static void setDataPath(const std::string& path);
+
 	static std::string& getExePath();
 	static void setExePath(const std::string& _path);
 
@@ -94,6 +99,7 @@ private:
 	std::string mSaveStatesPath;
 	std::string mMusicPath;
 	std::string mUserMusicPath;
+	std::string mDataPath;
 	std::string mThemesPath;
 	std::string mUserThemesPath;
 	std::string mKeyboardMappingsPath;

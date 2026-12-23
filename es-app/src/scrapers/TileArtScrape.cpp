@@ -257,7 +257,7 @@ namespace
 
 std::string TileArtScrape::mediaDir(const std::string& systemName)
 {
-	const std::string base = Paths::getHomePath() + "/.local/share/retrobox/frontend/";
+	const std::string base = Paths::getDataPath() + "/frontend/";
 
 	// (what was kept in "pictures" is where the media are now, once)
 	static bool moved = false;

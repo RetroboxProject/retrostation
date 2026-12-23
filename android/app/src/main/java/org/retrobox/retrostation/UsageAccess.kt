@@ -1,17 +1,12 @@
 package org.retrobox.retrostation
 
 import android.Manifest
-import android.app.Activity
 import android.app.AppOpsManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Process
-import android.provider.Settings
 import android.util.Log
 
 /**
@@ -34,26 +29,6 @@ object UsageAccess {
             context.checkCallingOrSelfPermission(Manifest.permission.PACKAGE_USAGE_STATS) == PackageManager.PERMISSION_GRANTED
         } else {
             mode == AppOpsManager.MODE_ALLOWED
-        }
-    }
-
-    /** Opens the settings where the usage access is given. False when they could not be opened. */
-    fun request(activity: Activity?): Boolean {
-        if (activity == null) {
-            return false
-        }
-        return try {
-            activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:" + activity.packageName)))
-            true
-        } catch (e: ActivityNotFoundException) {
-            // Some systems have no page for one app: the list of all of them
-            try {
-                activity.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-                true
-            } catch (e2: ActivityNotFoundException) {
-                Log.e(TAG, "There are no settings of the usage access: " + e2.message)
-                false
-            }
         }
     }
 

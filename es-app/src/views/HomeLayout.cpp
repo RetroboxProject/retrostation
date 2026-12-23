@@ -418,7 +418,7 @@ namespace HomeLayout
 
 	std::string tilesDir()
 	{
-		return Paths::getHomePath() + "/.local/share/retrobox/frontend/home/tiles";
+		return Paths::getDataPath() + "/frontend/home/tiles";
 	}
 
 	static const char* widgetName(Kind kind)

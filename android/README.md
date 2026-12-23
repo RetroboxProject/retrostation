@@ -24,8 +24,13 @@ pre-release: see `CI.md`, "Android APKs", for the signing key and the command li
 `scripts/install-android-studio.sh` installs Android Studio on Debian from Google's tarball, for
 those who do not use JetBrains Toolbox.
 
-Files live in `/sdcard/RetroStation` once "all files access" is granted (the app opens that
-settings page once), and in `/sdcard/Android/data/org.retrobox.retrostation/files` before that.
+The first start lists what the app needs (`GuiAndroidSetup.cpp`, also in System settings): the permissions, the
+folder of the ROMs and the data folder (music, themes, wallpapers and what Home keeps: `~/.local/share/retrobox`
+on Linux). Both folders are opened by their path from C++, which on Android 11+ needs "all files access": the
+permission for one folder that the picker of the system gives is only for `content://` addresses.
+
+The settings live in `/sdcard/Android/data/org.retrobox.retrostation/files`, or in `/sdcard/RetroStation` when the
+first versions left them there (see `Storage.kt`).
 
 ## Native build
 

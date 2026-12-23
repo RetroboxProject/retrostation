@@ -22,7 +22,7 @@ import android.view.InputDevice
  *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
  *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
  *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
- *   android-power-ready          OK when the accessibility service of the power menu is on
+ *   android-permission <name>    OK when the user has given it (see Permissions); with "ask" after the name, opens where it is given
  *   android-keyboard             OK when there is a keyboard with letters, NOT_FOUND if not
  *   android-gallery              opens the default gallery of the system, as any app that is started (nothing is tracked)
  *   android-wallpaper            asks for a picture (with the app that the user chooses) for the wallpaper of the system
@@ -81,10 +81,8 @@ class IntentLauncher(private val context: Context) {
             val activity = Bridge.currentActivity() ?: return FAILED
             return AndroidUpdater.run(activity, allowPrereleases)
         }
-        if (words[0] == "android-update-settings") {
-            val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            return start(intent, emptyList())
+        if (words[0] == COMMAND_PERMISSION) {
+            return permission(args)
         }
         if (words[0] == COMMAND_KEYBOARD) {
             return if (hasKeyboard()) OK else NOT_FOUND
@@ -106,9 +104,6 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_POWER_DIALOG) {
             return powerDialog()
-        }
-        if (words[0] == COMMAND_POWER_READY) {
-            return if (PowerMenuService.isEnabled()) OK else DENIED
         }
         if (words[0] == COMMAND_GALLERY) {
             return gallery()
@@ -137,6 +132,15 @@ class IntentLauncher(private val context: Context) {
             }
         }
         return if (intent == null) FAILED else start(intent, romUris)
+    }
+
+    private fun permission(args: List<String>): Int {
+        val name = args.firstOrNull() ?: return FAILED
+        if (args.getOrNull(1) != "ask") {
+            return if (Permissions.given(context, name)) OK else DENIED
+        }
+        val activity = Bridge.currentActivity() ?: return FAILED
+        return if (Permissions.ask(activity, name)) OK else NOT_FOUND
     }
 
     /** A keyboard to write with that is connected (or part of the device): the buttons of the device are one too, without letters. */
@@ -374,7 +378,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_ROOT_TEST = "android-root-test"
         const val COMMAND_REBOOTER = "android-rebooter"
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
-        const val COMMAND_POWER_READY = "android-power-ready"
+        const val COMMAND_PERMISSION = "android-permission"
         const val COMMAND_KEYBOARD = "android-keyboard"
         const val COMMAND_GALLERY = "android-gallery"
         const val COMMAND_WALLPAPER = "android-wallpaper"

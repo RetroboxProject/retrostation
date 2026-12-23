@@ -33,7 +33,7 @@ class PowerMenuService : AccessibilityService() {
         @Volatile
         private var instance: PowerMenuService? = null
 
-        /** The user has turned the service on. */
+        /** The service is on (and the system has started it). */
         fun isEnabled(): Boolean = instance != null
 
         /** Shows the menu. False when the service is off or the system did not take the request. */

@@ -214,9 +214,15 @@ void MenuComponent::setPageStyle(bool enabled)
 
 void MenuComponent::setBackButton(const std::shared_ptr<GuiComponent>& button)
 {
+	if (mBackButton != nullptr)
+		removeChild(mBackButton.get());
+
 	mBackButton = button;
-	mBackButton->setZIndex(11);
-	addChild(mBackButton.get());
+	if (mBackButton != nullptr)
+	{
+		mBackButton->setZIndex(11);
+		addChild(mBackButton.get());
+	}
 	applyPageStyle();
 }
 

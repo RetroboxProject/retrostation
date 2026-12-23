@@ -72,7 +72,7 @@ public:
 	void setPageStyle(bool enabled);
 	bool isPageStyle() const { return mPageStyle; }
 
-	// A page has a button before its title to go back
+	// A page has a button before its title to go back (nullptr: there is nowhere to go back to)
 	void setBackButton(const std::shared_ptr<GuiComponent>& button);
 
 	// Only windows have a height of their own

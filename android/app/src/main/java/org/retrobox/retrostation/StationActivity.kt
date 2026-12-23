@@ -43,7 +43,7 @@ class StationActivity : SDLActivity() {
     /** Arguments of SDL_main(): the same flags as the desktop binary (see es-app/src/main.cpp). */
     override fun getArguments(): Array<String> {
         val args = mutableListOf(
-            "--home", Storage.root(this).absolutePath,
+            "--home", Storage.home(this).absolutePath,
             "--resources", resourcesDir.absolutePath,
         )
         // A debug build logs in detail; the native side sends it to logcat under the tag "ES"
@@ -83,7 +83,6 @@ class StationActivity : SDLActivity() {
         Bridge.attachActivity(this)
         WidgetHost.attach(this)
         MediaGate.start(this)
-        Storage.askFullAccessOnce(this)
     }
 
     override fun onStart() {

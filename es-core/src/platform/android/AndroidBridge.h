@@ -62,9 +62,6 @@ namespace AndroidBridge
 	// The user gave the app the usage access of the system
 	bool hasUsageAccess();
 
-	// Opens the settings where it is given. False if they could not be opened.
-	bool requestUsageAccess();
-
 	// What happened to the activities of a package since a time (milliseconds, wall clock): pairs of (type of
 	// the event, its time), oldest first. The types are the numbers of UsageEvents.Event (1 resumed,
 	// 2 paused, 23 stopped, 24 destroyed). Empty without the access.
@@ -81,14 +78,6 @@ namespace AndroidBridge
 
 	// Whether Android has its dark theme on
 	bool darkTheme();
-
-	// ---- Home app ----
-
-	// This app is the home app of the system (the home button comes back to it)
-	bool isDefaultHome();
-
-	// Asks the user to make it so, with the dialog of the system or its settings. False if nothing opened.
-	bool requestDefaultHome();
 
 	// ---- Folder picker of the system ----
 

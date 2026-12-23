@@ -2,6 +2,7 @@
 #ifndef ES_APP_ROMS_FOLDER_H
 #define ES_APP_ROMS_FOLDER_H
 
+#include <functional>
 #include <string>
 
 class Window;
@@ -36,9 +37,13 @@ namespace RomsFolder
 	// or if it was made with older data of the systems (the update of the app brings newer ones)
 	void ensureGenerated();
 
-	// Asks for the folder (the picker of the system on Android, the file browser of the frontend on the rest),
-	// asks to confirm it, generates es_systems.cfg and loads the lists of games again
-	void choose(Window* window);
+	// Asks for a folder, whatever it is for: with the picker of the system on Android, with the file browser of the frontend on
+	// the rest
+	void pick(Window* window, const std::string& title, const std::string& selected, const std::function<void(const std::string&)>& onFolder);
+
+	// Asks for the folder, asks to confirm it, generates es_systems.cfg and loads the lists of games again. With `onChosen`
+	// there is nothing loaded to ask about: it is called instead
+	void choose(Window* window, const std::function<void()>& onChosen = nullptr);
 
 	// Every frame: takes the answer of the picker of Android
 	void update();

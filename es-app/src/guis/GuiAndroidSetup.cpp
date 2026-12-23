@@ -1,0 +1,274 @@
+#ifdef __ANDROID__
+
+#include "guis/GuiAndroidSetup.h"
+
+#include "AndroidEmulators.h"
+#include "LocaleES.h"
+#include "Log.h"
+#include "Paths.h"
+#include "RomsFolder.h"
+#include "Settings.h"
+#include "Window.h"
+#include "components/SwitchComponent.h"
+#include "guis/GuiLoading.h"
+#include "guis/GuiMsgBox.h"
+#include "platform/android/AndroidBridge.h"
+#include "renderers/Renderer.h"
+#include "utils/FileSystemUtil.h"
+#include "utils/StringUtil.h"
+#include "views/ViewController.h"
+
+#include <algorithm>
+#include <cstdlib>
+#include <filesystem>
+#include <unistd.h>
+
+namespace
+{
+	const char* const CONFIRMED = "AndroidSetup"; // the setting
+	const int CHECK_TIME = 1000; // ms between two looks at what the user has given
+
+	struct Permission
+	{
+		const char* name; // (the one of Permissions.kt)
+		std::string title;
+		std::string reason;
+	};
+
+	std::vector<Permission> permissions()
+	{
+		return
+		{
+			{ "files", _("ACCESS TO ALL THE FILES"), _("Android only lets the two folders below be read with it") },
+			{ "home", _("HOME APP"), _("The home button of the device comes back here, from any emulator") },
+			{ "power", _("POWER MENU"), _("The power button of the dock shows the power menu of Android. It is in the accessibility settings") },
+			{ "usage", _("USAGE ACCESS"), _("To know how long a game was played and whether it is still open") },
+			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
+		};
+	}
+
+	bool isGiven(const std::string& permission)
+	{
+		return AndroidBridge::run("android-permission " + permission) == 0;
+	}
+
+	void askFor(Window* window, const std::string& permission)
+	{
+		if (AndroidBridge::run("android-permission " + permission + " ask") != 0)
+			window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"), _("OK"), nullptr, ICON_ERROR));
+	}
+
+	// The names of what is not there, in one text
+	std::string missing()
+	{
+		std::vector<std::string> names;
+		for (const auto& permission : permissions())
+			if (!isGiven(permission.name))
+				names.push_back(permission.name);
+
+		if (RomsFolder::current().empty())
+			names.push_back("roms");
+
+		return Utils::String::join(names, ",");
+	}
+
+	// There is an "su" to ask for root with: it is not run, as the root manager would ask the user
+	bool hasRoot()
+	{
+		const char* path = getenv("PATH");
+		const auto folders = Utils::String::split(path != nullptr ? path : "", ':');
+		return std::any_of(folders.cbegin(), folders.cend(), [](const std::string& folder) { return access((folder + "/su").c_str(), F_OK) == 0; });
+	}
+
+	void setRootMode(bool enabled)
+	{
+		if (!Settings::getInstance()->setBool("AndroidRootMode", enabled))
+			return;
+
+		Settings::getInstance()->saveFile();
+		AndroidEmulators::rootModeChanged();
+	}
+
+	void toggleRootMode(Window* window)
+	{
+		if (Settings::getInstance()->getBool("AndroidRootMode"))
+		{
+			setRootMode(false);
+			return;
+		}
+
+		// (it waits for what the user answers to the root manager)
+		window->pushGui(new GuiLoading<bool>(window, _("ASKING FOR ROOT ACCESS..."),
+			[](IGuiLoadingHandler*) { return AndroidBridge::run("android-root-test") == 0; },
+			[window](bool given)
+			{
+				if (given)
+					setRootMode(true);
+				else
+					window->pushGui(new GuiMsgBox(window, _("THE ROOT ACCESS WAS NOT GIVEN"), _("OK"), nullptr, ICON_ERROR));
+			}));
+	}
+
+	// The data that there is goes to the new folder too, over nothing (the old one stays as it was)
+	void setDataFolder(Window* window, const std::string& folder, bool atStart)
+	{
+		const std::string from = Paths::getDataPath();
+		if (folder == from)
+			return;
+
+		window->pushGui(new GuiLoading<bool>(window, _("PREPARING THE DATA FOLDER..."),
+			[from, folder](IGuiLoadingHandler*)
+			{
+				if (Utils::String::startsWith(folder, from + "/")) // (it cannot be copied into itself)
+					return false;
+
+				std::error_code error;
+				for (const char* name : { "themes", "music", "wallpapers" })
+					std::filesystem::create_directories(folder + "/" + name, error);
+
+				if (!error && Utils::FileSystem::isDirectory(from))
+					std::filesystem::copy(from, folder, std::filesystem::copy_options::recursive | std::filesystem::copy_options::skip_existing, error);
+
+				if (error)
+					LOG(LogError) << "Setup: the data folder " << folder << " cannot be used: " << error.message();
+				return !error;
+			},
+			[window, folder, atStart](bool done)
+			{
+				if (!done)
+				{
+					window->pushGui(new GuiMsgBox(window, _("THAT FOLDER CANNOT BE USED:") + "\n" + folder, _("OK"), nullptr, ICON_ERROR));
+					return;
+				}
+
+				Settings::getInstance()->setString("DataFolder", folder);
+				Settings::getInstance()->saveFile();
+				Paths::setDataPath(folder);
+				if (!atStart) // (nothing is loaded yet then)
+					window->postToUiThread([window] { ViewController::reloadAllGames(window, true); });
+			}));
+	}
+
+	// The folders are given as a path, that can only be read with the first permission
+	void withFiles(Window* window, const std::function<void()>& action)
+	{
+		if (isGiven("files"))
+			action();
+		else
+			window->pushGui(new GuiMsgBox(window, _("THE ACCESS TO ALL THE FILES IS NEEDED FIRST"), _("OK"), [window] { askFor(window, "files"); }));
+	}
+}
+
+void GuiAndroidSetup::openIfNeeded(Window* window)
+{
+	const std::string confirmed = Settings::getInstance()->getString(CONFIRMED);
+	const auto known = Utils::String::split(confirmed, ',');
+	const auto names = Utils::String::split(missing(), ',', true);
+	if (!confirmed.empty() && std::all_of(names.cbegin(), names.cend(), [&known](const std::string& name) { return std::find(known.cbegin(), known.cend(), name) != known.cend(); }))
+		return;
+
+	LOG(LogInfo) << "Setup: missing " << missing() << ", confirmed " << confirmed;
+	ViewController::loadMenuTheme(); // (nothing of the theme is loaded yet)
+	window->closeSplashScreen();
+	Renderer::ScreenSettings::setFullScreenMenus(true);
+	window->pushGui(new GuiAndroidSetup(window, true));
+}
+
+GuiAndroidSetup::GuiAndroidSetup(Window* window, bool atStart)
+	: GuiSettings(window, atStart ? _("WELCOME TO RETROSTATION") : _("PERMISSIONS AND FOLDERS"), "-----"), mAtStart(atStart)
+{
+	if (mAtStart)
+	{
+		mMenu.setBackButton(nullptr);
+		onFinalize([] { Renderer::ScreenSettings::setFullScreenMenus(false); });
+	}
+
+	mMenu.addButton(_("CONTINUE"), _("CONTINUE"), [this] { confirm(); });
+	fill();
+}
+
+// All that the rows show
+std::string GuiAndroidSetup::state() const
+{
+	return missing() + "|" + RomsFolder::current() + "|" + Settings::getInstance()->getString("DataFolder") + "|" + (hasRoot() ? "root" : "") +
+		(Settings::getInstance()->getBool("AndroidRootMode") ? "+" : "-");
+}
+
+void GuiAndroidSetup::fill()
+{
+	Window* window = mWindow;
+	const int cursor = mMenu.getCursorIndex();
+	mShown = state();
+	mMenu.clear();
+
+	// (a switch only shows how it stands: the row does what is needed to change it)
+	const auto addRow = [this, cursor](const std::string& title, const std::string& text, const std::shared_ptr<GuiComponent>& shown, const std::function<void()>& action)
+	{
+		mMenu.addWithDescription(title, text, shown, action, "", mMenu.size() == cursor, true);
+	};
+
+	mMenu.addGroup(_("PERMISSIONS"));
+	for (const auto& permission : permissions())
+	{
+		const std::string name = permission.name;
+		addRow(permission.title, permission.reason, std::make_shared<SwitchComponent>(window, isGiven(name)), [window, name] { askFor(window, name); });
+	}
+
+	if (hasRoot())
+		addRow(_("ROOT MODE"), _("To know which game is open, to resume it and to close it. The home screen follows on the next start"),
+			std::make_shared<SwitchComponent>(window, Settings::getInstance()->getBool("AndroidRootMode")), [window] { toggleRootMode(window); });
+	else
+		addRow(_("ROOT MODE"), _("This device has no root access. It is not needed, but the open games cannot be resumed nor closed from here"), nullptr, nullptr);
+
+	mMenu.addGroup(_("FOLDERS"));
+
+	const bool atStart = mAtStart;
+	const std::string roms = RomsFolder::current();
+	addRow(_("ROMS FOLDER"), roms.empty() ? _("NOT SET") : roms, makeArrow(window), [window, atStart]
+	{
+		// (at the start there are no games to load again: they come later)
+		withFiles(window, [window, atStart] { RomsFolder::choose(window, atStart ? std::function<void()>([] {}) : nullptr); });
+	});
+
+	const std::string data = Settings::getInstance()->getString("DataFolder");
+	addRow(_("DATA FOLDER"), _("Music, themes, wallpapers and what Home keeps") + "\n" + (data.empty() ? _("Inside the app") : data), makeArrow(window), [window, data, atStart]
+	{
+		withFiles(window, [window, data, atStart]
+		{
+			RomsFolder::pick(window, _("DATA FOLDER"), data, [window, atStart](const std::string& folder) { setDataFolder(window, folder, atStart); });
+		});
+	});
+}
+
+void GuiAndroidSetup::confirm()
+{
+	// (never empty: that is a frontend that was not set up yet)
+	Settings::getInstance()->setString(CONFIRMED, "done," + missing());
+	Settings::getInstance()->saveFile();
+	close();
+}
+
+bool GuiAndroidSetup::input(InputConfig* config, Input input)
+{
+	return mAtStart ? GuiComponent::input(config, input) : GuiSettings::input(config, input);
+}
+
+void GuiAndroidSetup::update(int deltaTime)
+{
+	mSinceCheck += deltaTime;
+	if (mSinceCheck >= CHECK_TIME)
+	{
+		mSinceCheck = 0;
+		if (state() != mShown)
+			fill();
+	}
+
+	GuiSettings::update(deltaTime); // (it may be the end of it)
+}
+
+std::vector<HelpPrompt> GuiAndroidSetup::getHelpPrompts()
+{
+	return mAtStart ? mMenu.getHelpPrompts() : GuiSettings::getHelpPrompts();
+}
+
+#endif // __ANDROID__

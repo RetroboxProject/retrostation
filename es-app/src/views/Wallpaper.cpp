@@ -58,7 +58,7 @@ namespace
 std::vector<std::string> WallpaperView::directories()
 {
 	return {
-		Paths::getHomePath() + "/.local/share/retrobox/wallpapers",
+		Paths::getDataPath() + "/wallpapers",
 		"/usr/local/share/retrobox/wallpapers",
 		"/usr/share/retrobox/wallpapers"
 	};

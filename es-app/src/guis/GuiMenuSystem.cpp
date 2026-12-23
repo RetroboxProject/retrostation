@@ -38,8 +38,7 @@
 #include "resources/Font.h"
 #include "LocaleES.h"
 #ifdef __ANDROID__
-#include "platform/android/AndroidBridge.h"
-#include "AndroidEmulators.h"
+#include "guis/GuiAndroidSetup.h"
 #endif
 
 #include "SystemConf.h"
@@ -1919,57 +1918,19 @@ void GuiMenu::openSystemSettings()
 	addAudioSettings(s);
 	addBootAndBiosSettings(s);
 	addDeviceSettings(s);
-	addStorageAndAdvancedSettings(s);
 
 #ifdef __ANDROID__
 	s->addGroup(_("ANDROID"));
-
-	// How long the emulators were in front, and whether they are still there, is only known with the usage access
-	{
-		const bool granted = AndroidBridge::hasUsageAccess();
-		s->addWithDescription(_("USAGE ACCESS"), granted ? _("GAME TIME AND RUNNING GAMES ARE KNOWN") : _("NOT GIVEN: ONLY THE TIME AWAY IS COUNTED"), nullptr, [window]
-		{
-			if (!AndroidBridge::requestUsageAccess())
-				window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE USAGE ACCESS COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
-		}, "", true);
-	}
-
-	// With root the emulators can be followed: marks in the lists, Now playing, resume and close
-	{
-		auto rootMode = std::make_shared<SwitchComponent>(mWindow);
-		rootMode->setState(Settings::getInstance()->getBool("AndroidRootMode"));
-		s->addWithDescription(_("ROOT MODE"), _("Follows the game that is open (marks, Now playing, resume, close) and ends it when another starts. Needs root: it will be asked for. The tiles of the home screen change on the next start"), rootMode);
-		s->addSaveFunc([rootMode]
-		{
-			if (Settings::getInstance()->setBool("AndroidRootMode", rootMode->getState()))
-				AndroidEmulators::rootModeChanged();
-		});
-	}
-
-	// The power button of the dock shows the power menu of Android when its accessibility service is on
-	{
-		const bool ready = AndroidBridge::run("android-power-ready") == 0;
-		s->addWithDescription(_("POWER MENU"), ready ? _("THE POWER BUTTON SHOWS THE POWER MENU OF ANDROID") : _("TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"), nullptr, [window]
-		{
-			if (AndroidBridge::run("android-am start -a android.settings.ACCESSIBILITY_SETTINGS") != 0)
-				window->pushGui(new GuiMsgBox(window, _("THE ACCESSIBILITY SETTINGS COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
-		}, "", true);
-	}
-
-	// The home button of Android goes to the home app: as this one, it comes back from any emulator
-	{
-		const bool isHome = AndroidBridge::isDefaultHome();
-		s->addWithDescription(_("HOME APP"), isHome ? _("THIS IS THE HOME APP") : _("NOT THE HOME APP"), nullptr, [window]
-		{
-			if (!AndroidBridge::requestDefaultHome())
-				window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE HOME APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
-		}, "", true);
-	}
+	s->addEntry(_("PERMISSIONS AND FOLDERS"), true, [window] { window->pushGui(new GuiAndroidSetup(window)); });
 #endif
+
+	addStorageAndAdvancedSettings(s);
 
 	// Developer options: they show after the version was pressed 7 times (see GuiSystemInformation)
 	if (isFullUI && Settings::getInstance()->getBool("DeveloperOptions"))
 		s->addEntry(_("FRONTEND DEVELOPER OPTIONS"), true, [this] { openDeveloperSettings(); });
+
+	s->removeLastRowIfGroup();
 
 	GuiMenu* menu = ownMenu();
 	s->onFinalize([s, menu, window]

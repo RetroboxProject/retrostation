@@ -41,14 +41,11 @@ namespace
 	jmethodID sWidgetHideMethod = nullptr;
 	jmethodID sSystemWallpaperMethod = nullptr;
 	jmethodID sUsageHasAccessMethod = nullptr;
-	jmethodID sUsageRequestMethod = nullptr;
 	jmethodID sUsageEventsMethod = nullptr;
 	jmethodID sLastPackageMethod = nullptr;
-	jmethodID sHomeIsDefaultMethod = nullptr;
 	jmethodID sMediaReadyMethod = nullptr;
 	jmethodID sStatusBarMethod = nullptr;
 	jmethodID sDarkThemeMethod = nullptr;
-	jmethodID sHomeRequestMethod = nullptr;
 	jmethodID sPickFolderStartMethod = nullptr;
 	jmethodID sPickFolderStateMethod = nullptr;
 	jmethodID sPickFolderResultMethod = nullptr;
@@ -226,14 +223,11 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sWidgetHideMethod = findStatic(env, "widgetHide", "(I)V");
 	sSystemWallpaperMethod = findStatic(env, "systemWallpaper", "(Ljava/lang/String;)Ljava/lang/String;");
 	sUsageHasAccessMethod = findStatic(env, "usageHasAccess", "()Z");
-	sUsageRequestMethod = findStatic(env, "usageRequest", "()Z");
 	sUsageEventsMethod = findStatic(env, "usageEvents", "(Ljava/lang/String;J)[J");
 	sLastPackageMethod = findStatic(env, "lastLaunchedPackage", "()Ljava/lang/String;");
-	sHomeIsDefaultMethod = findStatic(env, "homeIsDefault", "()Z");
 	sMediaReadyMethod = findStatic(env, "mediaReady", "(Ljava/lang/String;)Z");
 	sStatusBarMethod = findStatic(env, "statusBar", "(ZZ)I");
 	sDarkThemeMethod = findStatic(env, "darkTheme", "()Z");
-	sHomeRequestMethod = findStatic(env, "homeRequest", "()Z");
 	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
 	sPickFolderStateMethod = findStatic(env, "pickFolderState", "()I");
 	sPickFolderResultMethod = findStatic(env, "pickFolderResult", "()Ljava/lang/String;");
@@ -251,7 +245,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -620,17 +614,6 @@ namespace AndroidBridge
 		return !failed(env) && answer;
 	}
 
-	bool requestUsageAccess()
-	{
-		ScopedEnv scoped;
-		JNIEnv* env = scoped.get();
-		if (!isReady(env))
-			return false;
-
-		const jboolean opened = env->CallStaticBooleanMethod(sBridgeClass, sUsageRequestMethod);
-		return !failed(env) && opened;
-	}
-
 	std::vector<long long> usageEvents(const std::string& packageName, long long sinceMillis)
 	{
 		std::vector<long long> events;
@@ -693,28 +676,6 @@ namespace AndroidBridge
 
 		const jboolean dark = env->CallStaticBooleanMethod(sBridgeClass, sDarkThemeMethod);
 		return failed(env) || dark;
-	}
-
-	bool isDefaultHome()
-	{
-		ScopedEnv scoped;
-		JNIEnv* env = scoped.get();
-		if (!isReady(env))
-			return false;
-
-		const jboolean answer = env->CallStaticBooleanMethod(sBridgeClass, sHomeIsDefaultMethod);
-		return !failed(env) && answer;
-	}
-
-	bool requestDefaultHome()
-	{
-		ScopedEnv scoped;
-		JNIEnv* env = scoped.get();
-		if (!isReady(env))
-			return false;
-
-		const jboolean opened = env->CallStaticBooleanMethod(sBridgeClass, sHomeRequestMethod);
-		return !failed(env) && opened;
 	}
 
 	bool pickFolderStart()

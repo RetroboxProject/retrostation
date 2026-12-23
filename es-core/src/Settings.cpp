@@ -228,6 +228,10 @@ void Settings::setDefaults()
 #ifdef __ANDROID__
 	mStringMap["LogLevel"] = "information"; // (for now: the log is also in logcat, adb logcat -s RetroStation)
 #endif
+#ifdef __ANDROID__
+	mStringMap["DataFolder"] = ""; // the one of Paths::setDataPath, when the user has chosen one
+	mStringMap["AndroidSetup"] = ""; // what was missing when the setup was confirmed (see GuiAndroidSetup)
+#endif
 	mStringMap["RomsFolder"] = ""; // without Retrobox: where the folders of the ROMs are (see RomsFolder.h)
 	mStringMap["WallpaperColor"] = "auto"; // white or black, as the menu, or the id of a color of ImagoPalette.h
 	mStringMap["WallpaperPattern"] = "squares";

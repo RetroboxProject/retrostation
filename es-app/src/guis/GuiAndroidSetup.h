@@ -1,0 +1,36 @@
+#pragma once
+#ifndef ES_APP_GUIS_GUI_ANDROID_SETUP_H
+#define ES_APP_GUIS_GUI_ANDROID_SETUP_H
+
+#include "guis/GuiSettings.h"
+
+#include <string>
+
+// What the frontend needs on Android, in one list: the permissions (each one is given in a screen of the system), the folders
+// and root. Every option says how it stands now, and follows what is done out there.
+//
+// It is a page of the menu, and the first screen of the first start; it is so again when something is missing that was there,
+// or was not asked for, the last time that it was confirmed.
+class GuiAndroidSetup : public GuiSettings
+{
+public:
+	// The one of the start, before anything is loaded
+	static void openIfNeeded(Window* window);
+
+	GuiAndroidSetup(Window* window, bool atStart = false);
+
+	bool input(InputConfig* config, Input input) override;
+	void update(int deltaTime) override;
+	std::vector<HelpPrompt> getHelpPrompts() override;
+
+private:
+	std::string state() const;
+	void fill();
+	void confirm();
+
+	const bool mAtStart;
+	std::string mShown; // the state of what is on the screen
+	int mSinceCheck = 0;
+};
+
+#endif // ES_APP_GUIS_GUI_ANDROID_SETUP_H

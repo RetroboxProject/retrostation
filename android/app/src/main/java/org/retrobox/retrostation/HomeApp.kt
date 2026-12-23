@@ -29,10 +29,7 @@ object HomeApp {
      * Asks to be the home app: the dialog of the system when there is one, else the settings of the home app.
      * False when nothing could be opened.
      */
-    fun request(activity: Activity?): Boolean {
-        if (activity == null) {
-            return false
-        }
+    fun request(activity: Activity): Boolean {
         try {
             val roles = activity.getSystemService(RoleManager::class.java)
             if (roles != null && roles.isRoleAvailable(RoleManager.ROLE_HOME) && !roles.isRoleHeld(RoleManager.ROLE_HOME)) {

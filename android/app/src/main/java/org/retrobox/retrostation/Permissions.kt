@@ -1,0 +1,63 @@
+package org.retrobox.retrostation
+
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Environment
+import android.provider.Settings
+import android.util.Log
+
+/**
+ * What the app needs from the user, by its name: whether it is given, and the screen of the system where it is.
+ *
+ *   files     access to all the files: the native side opens the ones of the folders that the user chooses by their path
+ *   home      to be the home app
+ *   power     the accessibility service of the power menu
+ *   usage     the usage access (how long the emulators are in front)
+ *   updates   to install the updates of the app
+ */
+object Permissions {
+    private const val TAG = "RetroStation"
+
+    fun given(context: Context, name: String): Boolean = when (name) {
+        "files" -> Environment.isExternalStorageManager()
+        "home" -> HomeApp.isDefault(context)
+        "power" -> isPowerMenuOn(context)
+        "usage" -> UsageAccess.hasAccess(context)
+        "updates" -> context.packageManager.canRequestPackageInstalls()
+        else -> false
+    }
+
+    /** False when nothing could be opened. */
+    fun ask(activity: Activity, name: String): Boolean = when (name) {
+        "files" -> open(activity, Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, true) ||
+            open(activity, Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION, false)
+        "home" -> HomeApp.request(activity)
+        "power" -> open(activity, Settings.ACTION_ACCESSIBILITY_SETTINGS, false)
+        "usage" -> open(activity, Settings.ACTION_USAGE_ACCESS_SETTINGS, true) || open(activity, Settings.ACTION_USAGE_ACCESS_SETTINGS, false)
+        "updates" -> open(activity, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, true)
+        else -> false
+    }
+
+    /** (what the user chose, as the service itself takes a while to be there after a start) */
+    private fun isPowerMenuOn(context: Context): Boolean {
+        val service = ComponentName(context, PowerMenuService::class.java)
+        val services = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
+        return services.split(':').any { ComponentName.unflattenFromString(it) == service }
+    }
+
+    /** Some systems have a page for each app, some only the list of all of them. */
+    private fun open(activity: Activity, action: String, ofThisApp: Boolean): Boolean {
+        val intent = if (ofThisApp) Intent(action, Uri.parse("package:" + activity.packageName)) else Intent(action)
+        return try {
+            activity.startActivity(intent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "Nothing opens $action: " + e.message)
+            false
+        }
+    }
+}

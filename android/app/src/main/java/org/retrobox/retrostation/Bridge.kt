@@ -148,9 +148,8 @@ object Bridge {
     @JvmStatic
     fun widgetHide(id: Int) = WidgetHost.hide(id)
 
-    // ---- Home app (the details are in HomeApp) ----
+    // ---- The system ----
 
-    /** This app is the home app of the system. */
     /**
      * The bar of notifications: shown over the screen with a transparent background, or hidden. Its height in pixels
      * (-1 if there is no activity).
@@ -175,16 +174,6 @@ object Bridge {
         return MediaGate.ready(current, path)
     }
 
-    @JvmStatic
-    fun homeIsDefault(): Boolean {
-        val current = context ?: return false
-        return HomeApp.isDefault(current)
-    }
-
-    /** Asks the user to make this app the home app. */
-    @JvmStatic
-    fun homeRequest(): Boolean = HomeApp.request(activity)
-
     // ---- Usage access (the details are in UsageAccess) ----
 
     /** The user gave this app the usage access of the system. */
@@ -193,10 +182,6 @@ object Bridge {
         val current = context ?: return false
         return UsageAccess.hasAccess(current)
     }
-
-    /** Opens the settings where it is given. */
-    @JvmStatic
-    fun usageRequest(): Boolean = UsageAccess.request(activity)
 
     /** What happened to the activities of a package since a time: (type, time) pairs, see UsageAccess.events. */
     @JvmStatic
