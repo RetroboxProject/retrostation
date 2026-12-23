@@ -18,6 +18,7 @@ import android.util.Log
  *   power     the accessibility service of the power menu
  *   usage     the usage access (how long the emulators are in front)
  *   updates   to install the updates of the app
+ *   info      (only to open) the info of the app, where Android has what it restricts
  */
 object Permissions {
     private const val TAG = "RetroStation"
@@ -39,6 +40,7 @@ object Permissions {
         "power" -> open(activity, Settings.ACTION_ACCESSIBILITY_SETTINGS, false)
         "usage" -> open(activity, Settings.ACTION_USAGE_ACCESS_SETTINGS, true) || open(activity, Settings.ACTION_USAGE_ACCESS_SETTINGS, false)
         "updates" -> open(activity, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, true)
+        "info" -> open(activity, Settings.ACTION_APPLICATION_DETAILS_SETTINGS, true)
         else -> false
     }
 

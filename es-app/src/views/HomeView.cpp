@@ -1,5 +1,8 @@
 #include "views/HomeViewShared.h"
 #include "UiMetrics.h"
+#ifdef __ANDROID__
+#include "guis/GuiAndroidSetup.h"
+#endif
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window),
@@ -943,8 +946,7 @@ void HomeView::activateDock(int index)
 		// The rebooter of Switchroot if it is installed; if not, the power menu of Android (it needs the accessibility
 		// service of the power menu, that the user turns on in the settings of Android).
 		if (AndroidBridge::run("android-rebooter") != 0 && AndroidBridge::run("android-power-dialog") != 0)
-			window->pushGui(new GuiMsgBox(window, _("TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"),
-				_("OK"), [] { AndroidBridge::run("android-am start -a android.settings.ACCESSIBILITY_SETTINGS"); }, _("CANCEL"), nullptr));
+			GuiAndroidSetup::askForPowerMenu(window);
 #else
 		GuiMenu::openQuitMenu_static(window);
 #endif

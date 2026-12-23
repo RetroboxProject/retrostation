@@ -24,6 +24,7 @@ import android.view.InputDevice
  *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
  *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
  *   android-permission <name>    OK when the user has given it (see Permissions); with "ask" after the name, opens where it is given
+ *   android-allow-restricted     allows (as root) the settings that Android restricts for the apps that are not from a store
  *   android-keyboard             OK when there is a keyboard with letters, NOT_FOUND if not
  *   android-gallery              opens the default gallery of the system, as any app that is started (nothing is tracked)
  *   android-wallpaper            asks for a picture (with the app that the user chooses) for the wallpaper of the system
@@ -85,6 +86,10 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_PERMISSION) {
             return permission(args)
+        }
+        if (words[0] == COMMAND_ALLOW_RESTRICTED) {
+            val result = RootShell.run("appops set ${context.packageName} ACCESS_RESTRICTED_SETTINGS allow", ROOT_TIMEOUT_SECONDS)
+            return if (result?.first == 0) OK else FAILED
         }
         if (words[0] == COMMAND_KEYBOARD) {
             return if (hasKeyboard()) OK else NOT_FOUND
@@ -398,6 +403,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_REBOOTER = "android-rebooter"
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
         const val COMMAND_PERMISSION = "android-permission"
+        const val COMMAND_ALLOW_RESTRICTED = "android-allow-restricted"
         const val COMMAND_KEYBOARD = "android-keyboard"
         const val COMMAND_GALLERY = "android-gallery"
         const val COMMAND_WALLPAPER = "android-wallpaper"

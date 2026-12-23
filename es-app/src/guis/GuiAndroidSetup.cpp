@@ -18,6 +18,7 @@
 #include "utils/StringUtil.h"
 #include "views/ViewController.h"
 
+#include <SDL_system.h>
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
@@ -184,6 +185,22 @@ void GuiAndroidSetup::useDataFolder(const std::string& folder)
 	}
 }
 
+// Since Android 13 the accessibility of an app that does not come from a store cannot be turned on until the user allows it in the
+// info of the app, where the option only shows up after the first refusal. Root can allow it
+void GuiAndroidSetup::askForPowerMenu(Window* window)
+{
+	const bool allowed = SDL_GetAndroidSDKVersion() < 33 ||
+		(Settings::getInstance()->getBool("AndroidRootMode") && AndroidBridge::run("android-allow-restricted") == 0);
+
+	const std::string text = _("TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY");
+	const auto open = [window] { askFor(window, "power"); };
+	if (allowed)
+		window->pushGui(new GuiMsgBox(window, text, _("OK"), open, _("CANCEL"), nullptr));
+	else
+		window->pushGui(new GuiMsgBox(window, text + ".\n\n" + _("IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."),
+			_("ACCESSIBILITY"), open, _("APP INFO"), [window] { askFor(window, "info"); }, _("CANCEL"), nullptr));
+}
+
 void GuiAndroidSetup::openIfNeeded(Window* window)
 {
 	const std::string confirmed = Settings::getInstance()->getString(CONFIRMED);
@@ -236,7 +253,13 @@ void GuiAndroidSetup::fill()
 	for (const auto& permission : permissions())
 	{
 		const std::string name = permission.name;
-		addRow(permission.title, permission.reason, std::make_shared<SwitchComponent>(window, isGiven(name)), [window, name] { askFor(window, name); });
+		addRow(permission.title, permission.reason, std::make_shared<SwitchComponent>(window, isGiven(name)), [window, name]
+		{
+			if (name == "power" && !isGiven(name))
+				askForPowerMenu(window);
+			else
+				askFor(window, name);
+		});
 	}
 
 	if (hasRoot())

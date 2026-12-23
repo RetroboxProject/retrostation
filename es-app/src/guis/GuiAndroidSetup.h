@@ -21,6 +21,9 @@ public:
 	// Android, and without what the frontend keeps for itself, which the first versions had there
 	static void useDataFolder(const std::string& folder);
 
+	// How to turn on the power menu of Android (it is an accessibility service, see PowerMenuService.kt)
+	static void askForPowerMenu(Window* window);
+
 	GuiAndroidSetup(Window* window, bool atStart = false);
 
 	bool input(InputConfig* config, Input input) override;
