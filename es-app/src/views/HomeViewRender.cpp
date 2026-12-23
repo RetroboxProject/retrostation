@@ -367,7 +367,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 
 	if (mTiles.empty())
 	{
-		mEmpty->setText(_("NO TILES: PRESS SELECT TO ADD SOME"));
+		mEmpty->setText(_("NO TILES: PRESS START TO ADD SOME"));
 		mEmpty->render(trans);
 	}
 }

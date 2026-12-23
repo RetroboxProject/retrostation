@@ -97,6 +97,9 @@ public:
 	// follows from it), as if it was closed with B: deleting it would lose the changes
 	static void closeAll(Window* window);
 
+	// The button that does it: the one that opened what is in front
+	static const char* closeButton();
+
 	bool input(InputConfig* config, Input input) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
@@ -113,7 +116,6 @@ public:
 		return mVariableMap[name];
 	}
 
-	void setCloseButton(const std::string name) { mCloseButton = name; }
 	void keepMenuPosition() { mKeepMenuPosition = true; }
 
 	void update(int deltaTime) override;
@@ -150,7 +152,6 @@ private:
 
 	std::map<std::string, bool> mVariableMap;
 
-	std::string		mCloseButton;
 	bool			mKeepMenuPosition = false;
 };
 

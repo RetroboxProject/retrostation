@@ -6,6 +6,7 @@
 #include "components/TextComponent.h"
 #include "resources/Font.h"
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include "MultiStateInput.h"
 
 #include "components/CarouselComponent.h"
@@ -30,7 +31,7 @@ struct SystemViewData
 };
 
 
-class SystemView : public GuiComponent
+class SystemView : public GuiComponent, public OptionsView
 {
 public:
 	SystemView(Window* window);
@@ -60,6 +61,8 @@ public:
 
 	// Help
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	bool hasOptions() const override;
+	void openOptions() override;
 	virtual HelpStyle getHelpStyle() override;
 
 	// Mouse support
@@ -76,7 +79,6 @@ public:
 protected:
 	//virtual void onCursorChanged(const CursorState& state) override;
 	void onCursorChanged(const CursorState& state);
-	void openOptions();
 	SystemData* getSelected();
 
 private:

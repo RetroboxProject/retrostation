@@ -85,11 +85,6 @@ bool HomeView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (config->isMappedTo("select", input))
-	{
-		openMenu();
-		return true;
-	}
 
 	return false;
 }
@@ -125,7 +120,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 				prompts.push_back(HelpPrompt("l", _("SIDE")));
 				prompts.push_back(HelpPrompt("r", _("SIDE")));
 				if (tileHasPictures(mTileSelected))
-					prompts.push_back(HelpPrompt("select", _("PICTURE"), [this] { openArtworkPicker(); }));
+					prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("PICTURE"), [this] { openArtworkPicker(); }));
 				prompts.push_back(HelpPrompt("x", _("REMOVE")));
 			}
 			if (paletteAvailable())
@@ -142,7 +137,6 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 			prompts.push_back(HelpPrompt(BUTTON_OK, _("EDIT (HOLD)")));
 	}
 
-	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 	return prompts;
 }
 

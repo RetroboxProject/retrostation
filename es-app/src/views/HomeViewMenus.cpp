@@ -1,10 +1,10 @@
 #include "views/HomeViewShared.h"
 
-// The menu of the Select button
-void HomeView::openMenu()
+void HomeView::openOptions()
 {
+	mHeld.release();
+
 	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
-	s->setCloseButton("select");
 
 	// (the information of the game under the cursor)
 	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
@@ -35,7 +35,7 @@ void HomeView::openMenu()
 			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("HOME NAME"), current, set, false));
 	});
 
-	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openMenu(); });
+	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
 	s->addGroup(_("TOOLS"));
 	s->addEntry(_("RESET TILES"), false, [this]

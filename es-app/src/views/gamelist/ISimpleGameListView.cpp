@@ -32,7 +32,7 @@
 
 ISimpleGameListView::ISimpleGameListView(Window* window, FolderData* root, bool temporary) : IGameListView(window, root),
 	mHeaderText(window), mHeaderImage(window), mBackground(window), mFolderPath(window), mOnExitPopup(nullptr), mLastParentFolderData(nullptr),
-	mYButton("y"), mXButton("x"), mOKButton("OK"), mSelectButton("select")
+	mYButton("y"), mXButton("x"), mOKButton("OK"), mOptionsButton(BUTTON_OPTIONS)
 {
 	mExtraMode = ThemeData::ExtraImportType::ALL_EXTRAS;
 
@@ -178,7 +178,7 @@ void ISimpleGameListView::update(const int deltaTime)
 		return;
 	}
 
-	if (mSelectButton.isLongPressed(deltaTime))
+	if (mOptionsButton.isLongPressed(deltaTime))
 	{
 		toggleFavoritesFilter();
 		return;
@@ -273,13 +273,13 @@ bool ISimpleGameListView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (!UIModeController::getInstance()->isUIModeKid() && mSelectButton.isShortPressed(config, input))
+	if (!UIModeController::getInstance()->isUIModeKid() && mOptionsButton.isShortPressed(config, input))
 	{
 		showGamelistOptions();
 		return true;
 	}
 
-	if (config->isMappedTo(BUTTON_OK, input) || config->isMappedTo("x", input) || config->isMappedTo("y", input) || config->isMappedTo("select", input))
+	if (config->isMappedTo(BUTTON_OK, input) || config->isMappedTo("x", input) || config->isMappedTo("y", input) || config->isMappedTo(BUTTON_OPTIONS, input))
 		return true;
 
 	if (input.value == 0)
@@ -704,7 +704,7 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("GAME OPTIONS (HOLD)"), [&] { showSelectedGameOptions(); }));
 
 	if (!UIModeController::getInstance()->isUIModeKid())
-		prompts.push_back(HelpPrompt("select", _("OPTIONS"), [&] { showGamelistOptions(); }));
+		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS"), [&] { showGamelistOptions(); }));
 
 	if (cursorHasSaveStatesEnabled())
 	{

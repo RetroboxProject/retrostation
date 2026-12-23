@@ -5,6 +5,7 @@
 #include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
@@ -18,8 +19,8 @@ class FileData;
 // The apps (apps, web apps, Linux apps) as a grid or a list, filtered by category (a row of chips along the top).
 // It is a section of its own, below Home, at the level of the statistics and the gallery: B goes back to Home, and
 // so does the end of an app that was opened from here. The background is a plain gradient of grays (dark, or
-// light under a light scheme). The look of the grid is set from the menu of Select.
-class AppsView : public GuiComponent
+// light under a light scheme). The look of the grid is set from its options.
+class AppsView : public GuiComponent, public OptionsView
 {
 public:
 	explicit AppsView(Window* window);
@@ -30,6 +31,7 @@ public:
 	void onShow() override;
 	void onSizeChanged() override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	void openOptions() override;
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
@@ -103,7 +105,6 @@ private:
 	int sectionAt(int x, int y) const;
 
 	// menu
-	void openMenu();
 
 	void renderChips(const Transform4x4f& trans);
 	void renderItems(const Transform4x4f& trans);

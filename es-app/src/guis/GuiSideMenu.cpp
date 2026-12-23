@@ -49,7 +49,7 @@ void GuiSideMenu::close()
 
 bool GuiSideMenu::input(InputConfig* config, Input input)
 {
-	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("select", input)))
+	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OPTIONS, input)))
 	{
 		close();
 		return true;

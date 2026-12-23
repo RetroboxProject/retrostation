@@ -574,11 +574,10 @@ void GameView::editMetadata()
 		}, nullptr, file));
 }
 
-// The options of the view (Select): what the metadata editor is, as it is in the game lists
-void GameView::openMenu()
+// The options of the view: what the metadata editor is, as it is in the game lists
+void GameView::openOptions()
 {
 	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW PLAYING"), "", nullptr, true);
-	s->setCloseButton("select");
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]
@@ -653,11 +652,6 @@ bool GameView::input(InputConfig* config, Input input)
 	if (input.value == 0)
 		return false;
 
-	if (config->isMappedTo("select", input))
-	{
-		openMenu();
-		return true;
-	}
 
 	if (mInfo && config->isMappedTo(BUTTON_BACK, input))
 	{
@@ -778,7 +772,6 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (mInfo)
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 
-	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 	return prompts;
 }
 

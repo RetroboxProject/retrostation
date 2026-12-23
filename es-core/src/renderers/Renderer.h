@@ -161,8 +161,8 @@ namespace Renderer
 	{
 	public:
 		static bool  isSmallScreen();
-		static bool  fullScreenMenusOption(); // the menu of Start takes the whole screen
-		static bool  fullScreenMenus();       // the menu of Start is open like that: what opens now belongs to it, and is a page too
+		static bool  fullScreenMenusOption(); // the main menu takes the whole screen
+		static bool  fullScreenMenus();       // the main menu is open like that: what opens now belongs to it, and is a page too
 		static void  setFullScreenMenus(bool open);
 		static float fontScale();
 		static float menuFontScale();

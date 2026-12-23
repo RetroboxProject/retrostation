@@ -9,7 +9,7 @@ HomeView::HomeView(Window* window)
 
 	// before setSize(): the layout it triggers needs them
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mEmpty->setText(_("NO TILES: PRESS SELECT TO ADD SOME"));
+	mEmpty->setText(_("NO TILES: PRESS START TO ADD SOME"));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
 
 	mEditHint = std::unique_ptr<TextComponent>(new TextComponent(window));

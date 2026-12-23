@@ -93,11 +93,12 @@ void StatsView::onShow()
 	rebuild();
 }
 
-// The menu of Select, as the one of Home: the filter and how many entries the lists have; both are kept
+// Its options: the filter and how many entries the lists have; both are kept
 void StatsView::openOptions()
 {
+	mHeld.release();
+
 	auto s = new GuiSettings(mWindow, _("STATISTICS"), "", nullptr, true);
-	s->setCloseButton("select");
 
 	std::vector<std::pair<std::string, std::string>> systems;
 	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));
@@ -369,11 +370,6 @@ bool StatsView::input(InputConfig* config, Input input)
 
 	if (input.value != 0)
 	{
-		if (config->isMappedTo("select", input))
-		{
-			openOptions();
-			return true;
-		}
 
 		if (config->isMappedTo(BUTTON_BACK, input))
 		{
@@ -489,7 +485,6 @@ std::vector<HelpPrompt> StatsView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
-	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME")));
 	return prompts;
 }

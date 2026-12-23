@@ -96,6 +96,7 @@ public:
 	MainTab getTab() const { return mTab; }
 	void openMenu();
 	void closeMenu();
+	static void closeMenus(Window* window); // with everything that is open over it
 	void rebuildMenu();
 	MainTab getContextTab() const
 	{
@@ -108,9 +109,10 @@ public:
 	void openTask(TaskView::Options options);
 	void textInput(const char* text) override; // (what is typed is for the section in front)
 
-	// The menu of Start gives back the view it was opened from when it goes away, whatever it did meanwhile
+	// The main menu gives back the view it was opened from when it goes away, whatever it did meanwhile
 	// (reloading the themes or the games rebuilds the views and leaves the library in front)
 	static void menuOpened();
+	static bool inMenu(); // (what is open now belongs to it)
 	static void menuClosed();
 	static void menuNavigated(); // the menu itself took the main screen somewhere: nothing to give back
 
@@ -126,7 +128,7 @@ public:
 	bool isPage() const override { return overTabs(mTab); }
 	void closeScreen(); // the apps give way to the tiles of Home
 
-	// The menus of Start and Select draw the controllers, clock and indicators over the library, which has none
+	// The main menu and the options draw the controllers, clock and indicators over the library, which has none
 	void renderStatusBar(const Transform4x4f& trans, bool force = false);
 
 	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)

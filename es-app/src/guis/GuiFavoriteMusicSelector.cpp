@@ -13,7 +13,6 @@
 GuiFavoriteMusicSelector::GuiFavoriteMusicSelector(Window* window) : GuiComponent(window)
 {
     auto s = new GuiSettings(window, _("FAVORITE SONGS"));
-    s->setCloseButton("select"); 
     
     std::function<void(const std::string&)> scan = [&](const std::string& path) {
         if (!Utils::FileSystem::exists(path)) return;

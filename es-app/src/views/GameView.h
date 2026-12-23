@@ -3,6 +3,7 @@
 #define ES_APP_VIEWS_GAME_VIEW_H
 
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 
@@ -18,8 +19,8 @@ class ISimpleGameListView;
 // description (it scrolls by itself when it does not fit, and by hand), the data of the game at a side,
 // shortcuts to the manual, the video and the favorites, a button to resume it (and one to close it) and,
 // along the bottom, a gallery with all its media: the video and the manual, if it has them, and every
-// image, which open in the viewers of the game menu. Its options (Select) have the metadata editor.
-class GameView : public GuiComponent
+// image, which open in the viewers of the game menu. Its options have the metadata editor.
+class GameView : public GuiComponent, public OptionsView
 {
 public:
 	// the view of the game that is open (it is a tab)
@@ -37,6 +38,7 @@ public:
 	void onSizeChanged() override;
 
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	void openOptions() override;
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
@@ -80,7 +82,6 @@ private:
 	void resume();
 	void askClose();
 	void editMetadata();
-	void openMenu();
 	void toggleFavorite();
 	void scrollDescription(float delta, bool byHand);
 	float descriptionMax() const;

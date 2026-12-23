@@ -5,6 +5,7 @@
 #include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
 
@@ -18,7 +19,7 @@ class SystemData;
 // been played (those stay in place), and under them the lists of the most played, the last played and the
 // systems, which scroll when they do not fit. Select chooses the system they are about and how many entries
 // the lists have.
-class StatsView : public GuiComponent
+class StatsView : public GuiComponent, public OptionsView
 {
 public:
 	explicit StatsView(Window* window);
@@ -31,6 +32,7 @@ public:
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	void openOptions() override;
 
 private:
 	struct Box
@@ -44,7 +46,6 @@ private:
 	void rebuild();
 	void addBox(float x, float y, float w, float h, unsigned int color, bool volume = false);
 	void addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color);
-	void openOptions();
 	void scrollBy(int lines);
 	void close();
 

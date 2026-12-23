@@ -40,7 +40,7 @@ public:
         std::vector<HelpPrompt> getHelpPrompts() override;      
         static void openQuitMenu_static(Window* window);
 
-        // The quick access: the song that plays and the screensaver, in the menu of Select of the first screen
+        // The quick access: the song that plays and the screensaver, in the options of the first screen
         static void addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen);
 
         static void popSystemConfigurationGui(Window* mWindow, SystemData *systemData);

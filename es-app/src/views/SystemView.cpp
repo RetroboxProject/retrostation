@@ -511,11 +511,6 @@ bool SystemView::input(InputConfig* config, Input input)
 			return true;
 		}
 
-		if (config->isMappedTo("select", input))
-		{
-			openOptions();
-			return true;
-		}
 
 	}
 
@@ -572,7 +567,6 @@ void SystemView::showNavigationBar(const std::string& title, const std::function
 	int mCursor = mCarousel.getCursorIndex();
 
 	GuiSettings* gs = new GuiSettings(mWindow, title, "-----", nullptr, true);
-	gs->setCloseButton("select");
 	gs->keepMenuPosition();
 
 	int idx = 0;
@@ -927,22 +921,21 @@ void SystemView::renderBackground(const Transform4x4f& parentTrans)
 		sb->render(parentTrans);
 }
 
-// Whether Select has something to show: the options are not for the restricted modes, and the quick access is in Home (without
+// Whether there is something to show: the options are not for the restricted modes, and the quick access is in Home (without
 // Home this is the first screen)
-static bool hasOptions()
+bool SystemView::hasOptions() const
 {
 	return UIModeController::getInstance()->isUIModeFull() || !ViewController::get()->tabsEnabled();
 }
 
-// Select: the options of the system under the cursor
+// The options of the system under the cursor
 void SystemView::openOptions()
 {
 	SystemData* system = getSelected();
-	if (system == nullptr || !hasOptions())
+	if (system == nullptr)
 		return;
 
 	auto s = new GuiSettings(mWindow, _("OPTIONS"), "", nullptr, true);
-	s->setCloseButton("select");
 
 	if (UIModeController::getInstance()->isUIModeFull())
 	{
@@ -982,8 +975,6 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
 	}
 
-	if (hasOptions())
-		prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
 
 	// (held, the navigation bar)
 	const bool home = ViewController::get()->tabsEnabled();

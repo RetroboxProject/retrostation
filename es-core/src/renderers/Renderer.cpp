@@ -1279,7 +1279,7 @@ namespace Renderer
 #endif
 	}
 
-	// The menus of Start and Select: fonts 7 % smaller than the base scale and rows 5 % taller than they were
+	// The menus: fonts 7 % smaller than the base scale and rows 5 % taller than they were
 	static const float MENU_FONT_FACTOR = 0.93f;
 	static const float MENU_ROW_FACTOR = 1.05f;
 

@@ -27,7 +27,7 @@ enum MainTab
 
 // What the person is looking at, finer than the tabs: Home is the tiles; the apps, the statistics and the gallery of
 // screenshots are views of their own that hang from it (they come up from below it, as tabs), and the library and the game
-// are the other two tabs. The menu of Start opens in all of them and leaves out what belongs to the library.
+// are the other two tabs. The main menu opens in all of them, and what belongs to one of them is in its options (OptionsView).
 enum MainScreen
 {
 	SCREEN_HOME = 0,
@@ -43,6 +43,16 @@ inline bool belowHome(MainTab tab) { return tab == TAB_STATS || tab == TAB_GALLE
 
 // The ones that are there without the sections too, and give back the one they were opened from
 inline bool overTabs(MainTab tab) { return tab == TAB_MENU || tab == TAB_TASK; }
+
+// A view that has a menu of its own: BUTTON_OPTIONS opens it, and the help says so (see ViewController)
+class OptionsView
+{
+public:
+	virtual ~OptionsView() { }
+
+	virtual bool hasOptions() const { return true; }
+	virtual void openOptions() = 0;
+};
 
 // What marks the selected entry, taken from the theme's menu style the way the menus do, and made
 // readable: a theme's selector can be transparent or close to its selected text color

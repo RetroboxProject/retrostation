@@ -495,6 +495,12 @@ void ViewController::closeMenu()
 		goToTab(mMenuReturn == TAB_MENU ? TAB_HOME : mMenuReturn);
 }
 
+void ViewController::closeMenus(Window* window)
+{
+	GuiSettings::closeAll(window);
+	get()->closeMenu(); // (what the menus save may have made the view again)
+}
+
 void ViewController::openTask(TaskView::Options options)
 {
 	// (after what asked for it, which can be one of the menus that go away)
@@ -555,6 +561,11 @@ void ViewController::menuOpened()
 		sMenuOrigin = (int)sInstance->mTab;
 
 	sMenuClosed = false;
+}
+
+bool ViewController::inMenu()
+{
+	return sMenuOrigin >= 0 || (sInstance != nullptr && sInstance->mTab == TAB_MENU);
 }
 
 void ViewController::menuClosed()
@@ -1844,11 +1855,23 @@ bool ViewController::input(InputConfig* config, Input input)
 			Settings::getInstance()->saveFile();
 		}
 
-	// Start opens the main menu; inside it, Start is handled by the menu itself.
-	if (config->isMappedTo("start", input) && input.value != 0 && mTab != TAB_MENU)
+	auto view = getTabView(mTab);
+
+	// (inside the menu, the menu itself takes it)
+	if (config->isMappedTo(BUTTON_MENU, input) && input.value != 0 && mTab != TAB_MENU)
 	{
 		openMenu();
 		return true;
+	}
+
+	if (config->isMappedTo(BUTTON_OPTIONS, input) && input.value != 0)
+	{
+		auto options = dynamic_cast<OptionsView*>(view.get());
+		if (options != nullptr && options->hasOptions())
+		{
+			options->openOptions();
+			return true;
+		}
 	}
 
 	// Next song
@@ -1878,7 +1901,6 @@ bool ViewController::input(InputConfig* config, Input input)
 //	if(UIModeController::getInstance()->listen(config, input))	// check if UI mode has changed due to passphrase completion
 //		return true;
 
-	auto view = getTabView(mTab);
 	if (view)
 		return view->input(config, input);
 
@@ -2394,8 +2416,12 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 
 	prompts = view->getHelpPrompts();
 
+	auto options = dynamic_cast<OptionsView*>(view.get());
+	if (options != nullptr && options->hasOptions())
+		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS"), [options] { options->openOptions(); }));
+
 	if (!overTabs(mTab) && !UIModeController::getInstance()->isUIModeKid())
-		prompts.push_back(HelpPrompt("start", _("MENU"), [&] { openMenu(); }));
+		prompts.push_back(HelpPrompt(BUTTON_MENU, _("MENU"), [&] { openMenu(); }));
 
 	return prompts;
 }

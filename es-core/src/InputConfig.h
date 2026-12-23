@@ -25,6 +25,10 @@ namespace pugi { class xml_node; }
 extern char* BUTTON_OK;
 extern char* BUTTON_BACK;
 
+// What opens the main menu, and the options of the screen in front (each one also closes what it opened)
+constexpr const char* BUTTON_MENU = "select";
+constexpr const char* BUTTON_OPTIONS = "start";
+
 enum InputType
 {
 	TYPE_AXIS,

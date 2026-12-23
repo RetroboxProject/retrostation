@@ -1,4 +1,5 @@
 #include "guis/GuiMetaDataEd.h"
+#include "guis/GuiSettings.h"
 #include "GameSession.h"
 
 #include "components/ButtonComponent.h"
@@ -651,7 +652,7 @@ bool GuiMetaDataEd::input(InputConfig* config, Input input)
 	if(GuiComponent::input(config, input))
 		return true;
 
-	const bool isStart = config->isMappedTo("start", input);
+	const bool isStart = config->isMappedTo(GuiSettings::closeButton(), input);
 	if(input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || isStart))
 	{
 		close(isStart);
@@ -665,7 +666,7 @@ std::vector<HelpPrompt> GuiMetaDataEd::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mGrid.getHelpPrompts();
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt("start", _("CLOSE"))); 
+	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE"))); 
 	return prompts;
 }
 

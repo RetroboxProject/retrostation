@@ -96,7 +96,7 @@ protected:
 	MultiStateInput mOKButton;
 	MultiStateInput mXButton;
 	MultiStateInput mYButton;
-	MultiStateInput mSelectButton;
+	MultiStateInput mOptionsButton;
 
 	ThemeData::ExtraImportType mExtraMode;	
 };

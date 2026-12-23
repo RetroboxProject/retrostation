@@ -323,12 +323,10 @@ bool GuiThemeInstaller::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if(config->isMappedTo("start", input) && input.value != 0)
+	if(config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
 	{
 		// close everything
-		Window* window = mWindow;
-		while(window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui();
+		ViewController::closeMenus(mWindow);
 
 		return true;
 	}
@@ -343,7 +341,7 @@ std::vector<HelpPrompt> GuiThemeInstaller::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mList->getHelpPrompts();
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt("start", _("CLOSE")));
+	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
 	return prompts;
 }
 

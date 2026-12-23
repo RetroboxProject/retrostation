@@ -1,4 +1,5 @@
 #include "guis/GuiScraperStart.h"
+#include "guis/GuiSettings.h"
 #include "components/OptionListComponent.h"
 #include "components/SwitchComponent.h"
 #include "guis/GuiMsgBox.h"
@@ -328,12 +329,10 @@ bool GuiScraperStart::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (config->isMappedTo("start", input) && input.value != 0)
+	if (config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
 	{
 		// close everything
-		Window* window = mWindow;
-		while (window->peekGui() && window->peekGui() != ViewController::get())
-			delete window->peekGui();
+		ViewController::closeMenus(mWindow);
 	}
 
 	return false;
@@ -343,6 +342,6 @@ std::vector<HelpPrompt> GuiScraperStart::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt("start", _("CLOSE")));
+	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
 	return prompts;
 }

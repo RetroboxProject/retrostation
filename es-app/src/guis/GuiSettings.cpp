@@ -37,8 +37,6 @@ GuiSettings::GuiSettings(Window* window,
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
 
-	mCloseButton = "start";
-
 	if (!customButton.empty() && func != nullptr && customButton != "-----")
 		mMenu.addButton(customButton, customButton, [this, func] { func(this); });
 
@@ -86,6 +84,11 @@ int GuiSettings::getTabIndex()
 GuiSettings::~GuiSettings()
 {
 	
+}
+
+const char* GuiSettings::closeButton()
+{
+	return ViewController::inMenu() ? BUTTON_MENU : BUTTON_OPTIONS;
 }
 
 void GuiSettings::closeAll(Window* window)
@@ -154,10 +157,10 @@ bool GuiSettings::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if(config->isMappedTo(mCloseButton, input) && input.value != 0)
+	if(config->isMappedTo(closeButton(), input) && input.value != 0)
 	{
 		// close everything
-		closeAll(mWindow);
+		ViewController::closeMenus(mWindow);
 		return true;
 	}
 	
@@ -169,10 +172,10 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { closeAnimated(); }));
-	prompts.push_back(HelpPrompt(mCloseButton, _("CLOSE"), [&] 
+	prompts.push_back(HelpPrompt(closeButton(), _("CLOSE"), [&] 
 	{ 
 		// close everything
-		closeAll(mWindow);
+		ViewController::closeMenus(mWindow);
 	}));
 
 	return prompts;
@@ -495,7 +498,7 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 	return (button == 1);
 }
 
-// (the menus of Start and Select show the indicators of the system over the library)
+// (the main menu and the options show the indicators of the system over the library)
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
 	// Each page slides in over the one that it comes from

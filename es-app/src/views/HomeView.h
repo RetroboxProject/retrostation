@@ -6,6 +6,7 @@
 #include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include "MultiStateInput.h"
 #include "components/ImageComponent.h"
 #include "views/Wallpaper.h"
@@ -22,10 +23,10 @@ class GuiSettings;
 
 // The Home view: the dashboard (tiles: widgets and shortcuts to games and apps, and a fixed card
 // that goes to the game that is open). A dock along the bottom opens the apps (a section of their own,
-// see AppsView), the library, the Start menu and the power options. It is drawn
+// see AppsView), the library, the main menu and the power options. It is drawn
 // over the background of the systems' view, with the menu style of the theme, so any theme gets
 // something that fits. The tiles are edited from the menu that holding A opens over one.
-class HomeView : public GuiComponent
+class HomeView : public GuiComponent, public OptionsView
 {
 public:
 	HomeView(Window* window);
@@ -37,6 +38,8 @@ public:
 	void onSizeChanged() override;
 
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	bool hasOptions() const override { return mTileMode == TileMode::None && !mColorMode; } // (the buttons are for the tile then)
+	void openOptions() override;
 	bool lightBackground() const { return mWallpaper->light(); }
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
@@ -114,7 +117,6 @@ private:
 
 	// actions
 	void activate(int index);
-	void openMenu();
 	void openWidgetPicker(GuiSettings* parent = nullptr);
 
 	// Widgets of Android (the code is Android only, in the .cpp)

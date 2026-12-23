@@ -212,12 +212,12 @@ void AppsView::reload(const std::string& keepPath)
 
 	for (FileData* game : apps())
 	{
-		// hidden from the drawer (the tiles of Home keep them), unless the Select menu shows them
+		// hidden from the drawer (the tiles of Home keep them), unless its options show them
 		if (game->getHidden() && !showHidden)
 			continue;
 
 #ifdef __ANDROID__
-		// the settings of the system are in the menu of Start
+		// the settings of the system are in the main menu
 		if (Utils::String::startsWith(AndroidApps::componentOf(game), "com.android.settings/"))
 			continue;
 #endif
@@ -581,12 +581,13 @@ void AppsView::close()
 }
 
 // ---------------------------------------------------------------------------------------------
-// the menu of Select
+// its options
 
-void AppsView::openMenu()
+void AppsView::openOptions()
 {
+	mHeld.release();
+
 	auto s = new GuiSettings(mWindow, _("APPS"), "", nullptr, true);
-	s->setCloseButton("select");
 
 	// only what is of everything here: how it looks and what runs the apps (what edits one app is in the menu that
 	// holding A opens over it, as in the lists of games)
@@ -723,11 +724,6 @@ bool AppsView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (config->isMappedTo("select", input))
-	{
-		openMenu();
-		return true;
-	}
 
 	if (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input))
 	{
@@ -750,7 +746,6 @@ std::vector<HelpPrompt> AppsView::getHelpPrompts()
 		prompts.push_back(HelpPrompt("lr", _("CATEGORY")));
 
 	prompts.push_back(HelpPrompt("y", mSearch.empty() ? _("SEARCH") : _("SEARCH") + ": " + mSearch));
-	prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openMenu(); }));
 	return prompts;
 }
 

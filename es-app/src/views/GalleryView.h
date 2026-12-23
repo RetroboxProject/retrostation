@@ -4,6 +4,7 @@
 
 #include "CacheMaker.h"
 #include "GuiComponent.h"
+#include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
@@ -25,7 +26,7 @@ class SystemData;
 
 // A photo gallery of the screenshots: thumbnails in a grid, like the tiles of Home, and under them the full
 // name of the file that has the cursor (usually the game and the date and time of the capture)
-class GalleryView : public GuiComponent
+class GalleryView : public GuiComponent, public OptionsView
 {
 public:
 	explicit GalleryView(Window* window);
@@ -44,6 +45,7 @@ public:
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	void openOptions() override;
 
 private:
 	struct Entry
@@ -74,7 +76,6 @@ private:
 	void load();
 	void regroup(const std::string& keepPath);
 	void ensureVisible();
-	void openOptions();
 	void openCalendar();
 	void goToDay(int day);
 	Group group() const;

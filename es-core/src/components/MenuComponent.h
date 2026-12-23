@@ -68,7 +68,7 @@ public:
 
 	float getButtonGridHeight() const;
 
-	// A page takes the whole screen (the menu of Start and what opens from it are pages when they are fullscreen); a window has the frame of the theme
+	// A page takes the whole screen (the main menu and what opens from it are pages when they are fullscreen); a window has the frame of the theme
 	void setPageStyle(bool enabled);
 	bool isPageStyle() const { return mPageStyle; }
 

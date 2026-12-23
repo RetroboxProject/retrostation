@@ -1,4 +1,5 @@
 #include "guis/GuiKeyboardtopads.h"
+#include "guis/GuiSettings.h"
 #include "components/OptionListComponent.h"
 #include "guis/GuiLoading.h"
 
@@ -293,7 +294,7 @@ std::vector<HelpPrompt> GuiKeyboardtopads::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt("start", _("CLOSE")));
+	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
 	return prompts;
 }
 

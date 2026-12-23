@@ -563,7 +563,7 @@ void GuiGamelistOptions::jumpToLetter()
 
 bool GuiGamelistOptions::input(InputConfig* config, Input input)
 {
-	if ((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("select", input)) && input.value)
+	if ((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OPTIONS, input)) && input.value)
 	{
 		delete this;
 		return true;
@@ -690,7 +690,7 @@ bool GuiGamelistOptions::onMouseClick(int button, bool pressed, int x, int y)
 	return (button == 1);
 }
 
-// (the menus of Start and Select show the indicators of the system over the library)
+// (the main menu and the options show the indicators of the system over the library)
 void GuiGamelistOptions::render(const Transform4x4f& parentTrans)
 {
 	GuiComponent::render(parentTrans);

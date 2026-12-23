@@ -64,7 +64,7 @@ void HomeView::stepDirection(int dx, int dy)
 }
 
 // What the buttons do while the tiles are edited (the directions are in input(): they repeat). Everything here is a way
-// to do what a finger does: grab a tile (A), choose a side to pull (L1, R1), the picture of the tile (Select, a tap on it)
+// to do what a finger does: grab a tile (A), choose a side to pull (L1, R1), the picture of the tile (BUTTON_OPTIONS, a tap on it)
 bool HomeView::tileModeInput(InputConfig* config, Input input)
 {
 	if (config->isMappedTo(BUTTON_OK, input))
@@ -83,7 +83,7 @@ bool HomeView::tileModeInput(InputConfig* config, Input input)
 		else
 			endEdit();
 	}
-	else if (config->isMappedTo("select", input))
+	else if (config->isMappedTo(BUTTON_OPTIONS, input))
 	{
 		releasePad();
 		openArtworkPicker();

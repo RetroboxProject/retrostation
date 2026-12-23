@@ -184,7 +184,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	// MAIN MENU
 	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 
-	// It is the same one in every screen: what is of one of them is in its menu of Select
+	// It is the same one in every screen: what is of one of them is in its options
 
 #ifdef __ANDROID__
 	// (the drawer of the apps does not have them: see AppsView)
@@ -351,7 +351,7 @@ bool GuiMenu::input(InputConfig* config, Input input)
 	if(GuiComponent::input(config, input))
 		return true;
 
-	if((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("start", input)) && input.value != 0)
+	if((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_MENU, input)) && input.value != 0)
 	{
 		closeMenu();
 		return true;
@@ -365,7 +365,7 @@ std::vector<HelpPrompt> GuiMenu::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("CHOOSE")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
-	prompts.push_back(HelpPrompt("start", _("CLOSE"), [&] { closeMenu(); }));
+	prompts.push_back(HelpPrompt(BUTTON_MENU, _("CLOSE"), [&] { closeMenu(); }));
 	return prompts;
 }
 
@@ -607,7 +607,6 @@ void GuiMenu::openQuitMenu_static(Window* window)
 	}
 
 	auto s = new GuiSettings(window, _("QUIT").c_str(), "", nullptr, true);
-	s->setCloseButton("select");
 
 	s->addEntry(_("RESTART SYSTEM"), false, [window] {
 		window->pushGui(new GuiMsgBox(window, _("REALLY RESTART?"),
@@ -671,7 +670,7 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 	return (button == 1);
 }
 
-// (the menus of Start and Select show the indicators of the system over the library)
+// (the main menu and the options show the indicators of the system over the library)
 void GuiMenu::render(const Transform4x4f& parentTrans)
 {
 	GuiComponent::render(parentTrans);
