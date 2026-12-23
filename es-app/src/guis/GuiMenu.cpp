@@ -471,7 +471,7 @@ void GuiMenu::exitKidMode()
 
 void GuiMenu::openSystemInformations()
 {
-	mWindow->pushGui(new GuiSystemInformation(mWindow));
+	GuiSystemInformation::show(mWindow);
 }
 
 void GuiMenu::openRetroachievementsSettings()

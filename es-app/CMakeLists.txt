@@ -53,6 +53,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemData.h    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemLoader.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/LibraryLoader.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemInfo.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Gamelist.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Genres.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileFilterIndex.h
@@ -227,6 +228,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemData.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemLoader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/LibraryLoader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemInfo.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Gamelist.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/Genres.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/FileFilterIndex.cpp

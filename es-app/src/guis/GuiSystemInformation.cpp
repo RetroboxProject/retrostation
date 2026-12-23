@@ -3,10 +3,18 @@
 #include "components/SwitchComponent.h"
 #include "ThemeData.h"
 #include "ApiSystem.h"
-#include "views/UIModeController.h"
+#include "guis/GuiLoading.h"
 
+void GuiSystemInformation::show(Window* window)
+{
+	const SystemInfo::Driver driver = Renderer::getDriverInformation();
 
-GuiSystemInformation::GuiSystemInformation(Window* window) : GuiSettings(window, _("INFORMATION").c_str())
+	window->pushGui(new GuiLoading<std::vector<SystemInfo::Group>>(window, _("PLEASE WAIT"),
+		[driver](auto gui) { return SystemInfo::read(driver); },
+		[window](std::vector<SystemInfo::Group> groups) { window->pushGui(new GuiSystemInformation(window, groups)); }));
+}
+
+GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<SystemInfo::Group>& groups) : GuiSettings(window, _("INFORMATION").c_str())
 {
 	auto theme = ThemeData::getMenuTheme();
 	std::shared_ptr<Font> font = theme->Text.font;
@@ -14,11 +22,24 @@ GuiSystemInformation::GuiSystemInformation(Window* window) : GuiSettings(window,
 
 	bool warning = ApiSystem::getInstance()->isFreeSpaceLimit();
 
-	addGroup(_("INFORMATION"));
+	for (const auto& group : groups)
+	{
+		addGroup(_(group.title.c_str()));
 
+		for (const auto& row : group.rows)
+			addWithLabel(_(row.first.c_str()), std::make_shared<TextComponent>(window, row.second, font, color));
+	}
+
+	addGroup(_("STORAGE"));
+
+#ifdef BATOCERA
 	addWithLabel(_("VERSION"), std::make_shared<TextComponent>(window, ApiSystem::getInstance()->getVersion(), font, color));
+#endif
 	addWithLabel(_("USER DISK USAGE"), std::make_shared<TextComponent>(window, ApiSystem::getInstance()->getFreeSpaceUserInfo(), font, warning ? 0xFF0000FF : color));
-	addWithLabel(_("SYSTEM DISK USAGE"), std::make_shared<TextComponent>(window, ApiSystem::getInstance()->getFreeSpaceSystemInfo(), font, color));
+
+	const std::string systemDisk = ApiSystem::getInstance()->getFreeSpaceSystemInfo();
+	if (!systemDisk.empty())
+		addWithLabel(_("SYSTEM DISK USAGE"), std::make_shared<TextComponent>(window, systemDisk, font, color));
 
 	#ifndef WIN32
 		std::string path = "/media";
