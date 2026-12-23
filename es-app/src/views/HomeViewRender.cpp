@@ -155,17 +155,17 @@ unsigned int tileColor(const HomeLayout::Tile& tile)
 	return widgetColor(tile.kind);
 }
 
-// The solid color of each widget, taken from the color sets of imago (deep blue, GameCube purple, pink, aqua green)
+// The color of each widget while none is chosen for it: one of the palette, as those that can be chosen
 unsigned int widgetColor(HomeLayout::Kind kind)
 {
 	switch (kind)
 	{
-	case HomeLayout::Kind::NowPlaying: return 0x0C3C9AFF;
+	case HomeLayout::Kind::NowPlaying: return imagoColor("royal-blue")->dark;
 	case HomeLayout::Kind::DigitalClock:
-	case HomeLayout::Kind::AnalogClock: return 0x4B36A8FF;
-	case HomeLayout::Kind::Date: return 0xB0346FFF;
-	case HomeLayout::Kind::Continue: return 0x0A8F82FF;
-	case HomeLayout::Kind::AndroidWidget: return 0x2A2F3AFF;
+	case HomeLayout::Kind::AnalogClock: return imagoColor("electric-violet")->dark;
+	case HomeLayout::Kind::Date: return imagoColor("neon-magenta")->dark;
+	case HomeLayout::Kind::Continue: return imagoColor("aquamarine")->dark;
+	case HomeLayout::Kind::AndroidWidget: return imagoColor("slate-gray")->dark;
 	default: return 0;
 	}
 }
