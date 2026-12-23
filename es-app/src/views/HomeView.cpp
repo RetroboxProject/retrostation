@@ -581,7 +581,7 @@ void HomeView::relayoutTiles(bool reuse)
 		auto idleTile = [&]()
 		{
 			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-			view.icon->setImage(":/nowplaying.svg");
+			view.icon->setImage(":/dock/controller.svg");
 			view.icon->setOrigin(0.5f, 0.5f);
 
 			const float labelH = wordSize * 2.6f; // (two lines)

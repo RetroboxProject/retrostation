@@ -26,7 +26,7 @@ static std::string defaultMenuIcon(const std::string& name)
 	static const std::map<std::string, std::string> icons =
 	{
 		{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
-		{ "iconControllers", ":/menu/controllers.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
+		{ "iconControllers", ":/dock/controller.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
 		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
 		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
 		{ "iconQuit", ":/menu/quit.svg" }, { "iconAndroid", ":/menu/android.svg" }

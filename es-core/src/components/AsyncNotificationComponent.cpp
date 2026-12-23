@@ -169,7 +169,6 @@ void AsyncNotificationComponent::layout()
 	if (mImage == nullptr && !mShownImage.empty())
 	{
 		mImage = new ImageComponent(mWindow);
-		mImage->setExtraType(ExtraType::EXTRACHILDREN);
 		addChild(mImage);
 	}
 
@@ -223,17 +222,10 @@ void AsyncNotificationComponent::layout()
 	float iconH = 0;
 	if (hasImage)
 	{
-		if (mShownImage.compare(0, 2, ":/") == 0)
-		{
-			// a vector icon of the app: as big as the icon glyphs
-			iconW = iconH = mIcon->getFont()->getHeight() * 1.1f;
-			mImage->setSize(iconW, iconH);
-		}
-		else
-		{
-			iconW = iconH = std::max(screenH * 0.08f, lineH * 2.5f);
-			mImage->setMaxSize(iconW, iconH);
-		}
+		// a vector icon of the app is as big as the icon glyphs
+		const bool isGlyph = mShownImage.compare(0, 2, ":/") == 0;
+		iconW = iconH = isGlyph ? mIcon->getFont()->getHeight() * 1.1f : std::max(screenH * 0.08f, lineH * 2.5f);
+		mImage->setMaxSize(iconW, iconH);
 	}
 	else if (hasIcon)
 	{
