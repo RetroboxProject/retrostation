@@ -73,8 +73,8 @@ namespace AndroidEmulators
 	bool isOpen();
 	bool current(std::string& systemName, std::string& path);
 
-	// Brings the emulator of the open game to the front
-	void resume();
+	// Brings the emulator of the open game to the front. If it cannot be done the game is over, and it is false
+	bool resume();
 
 	// Closes the open game and waits a moment, so that the next one does not find the emulator still alive
 	void closeAndWait();

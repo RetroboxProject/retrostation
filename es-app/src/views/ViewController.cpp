@@ -1206,16 +1206,13 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 #endif
 
 	// Check before downloads, save synchronization, or transition animations.
+	// The game that runs is gone back to, not launched again (unless it is not there any more: then it is over)
+	if (game != nullptr && GameSession::isRunningGame(game) && GameSession::resume())
+		return;
+
 	// The active session must finish before another launch starts.
 	if (game != nullptr && GameSession::isActive())
 	{
-		// the game that runs: the way to it is the resume, not a second launch
-		if (GameSession::isRunningGame(game))
-		{
-			GameSession::resume();
-			return;
-		}
-
 		askToReplaceRunningGame(game, options, center, targetSize, allowCheckLaunchOptions);
 		return;
 	}

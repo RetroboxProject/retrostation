@@ -485,7 +485,7 @@ namespace AndroidEmulators
 
 		// RetroArch can be told to quit when it loses the focus (QUITFOCUS): it is how a game ends without root, as the
 		// frontend cannot close it. With root the frontend closes it itself, and it must be able to stay behind to be
-		// resumed from the Now playing dialog.
+		// resumed (see resume).
 		const bool keepsRunningBehind = canClose();
 
 		std::string chain;
@@ -686,13 +686,19 @@ namespace AndroidEmulators
 		return true;
 	}
 
-	void resume()
+	bool resume()
 	{
 		if (!isOpen() || sSession.package.empty())
-			return;
+			return false;
 
 		LOG(LogInfo) << "AndroidEmulators: bringing " << sSession.package << " back to the front";
-		AndroidBridge::run("android-resume " + sSession.package);
+		if (AndroidBridge::run("android-resume " + sSession.package) == 0)
+			return true;
+
+		// (there is nothing to go back to)
+		sSession = Session();
+		forgetSession();
+		return false;
 	}
 
 	bool isRunning(FileData* game)

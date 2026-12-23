@@ -795,7 +795,7 @@ void GameSession::confirmClose(Window* window)
 		_("NO"), [] { asking = false; }));
 }
 
-void GameSession::resume()
+bool GameSession::resume()
 {
 	static Uint32 last = 0;
 
@@ -806,24 +806,22 @@ void GameSession::resume()
 #endif
 
 	if (!sCurrent && !androidGame)
-		return;
+		return false;
 
 	const Uint32 now = SDL_GetTicks();
 	if (last != 0 && now - last < 1000)
-		return;
+		return true; // (it is on its way)
 
 	last = now;
 
 #ifdef __ANDROID__
 	if (androidGame)
-	{
-		AndroidEmulators::resume();
-		return;
-	}
+		return AndroidEmulators::resume();
 #endif
 
 	LOG(LogInfo) << "Bringing the running game back";
 	runRetroboxCommand(Settings::getInstance()->getString("HomeResumeCommand"));
+	return true;
 }
 
 FileData* GameSession::findGame(const std::string& systemName, const std::string& path)
@@ -980,7 +978,7 @@ void GameSession::closeGame() {}
 void GameSession::confirmClose(Window*) {}
 void GameSession::pollLauncher() {}
 bool GameSession::focusGraceActive() { return false; }
-void GameSession::resume() {}
+bool GameSession::resume() { return false; }
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
 FileData* GameSession::runningGame() { return nullptr; }
 bool GameSession::runningIsApp() { return false; }

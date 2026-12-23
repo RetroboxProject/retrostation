@@ -231,29 +231,42 @@ class IntentLauncher(private val context: Context) {
         return if (PowerMenuService.show()) OK else FAILED
     }
 
-    /** Brings the task of an app that is running to the front, as the icon of the app would. */
+    /**
+     * Brings an app that is running to the front as it was left. Its task is moved: opening the app by its icon puts its
+     * first screen over the game in the emulators whose game is another activity. The icon is for when the task cannot be
+     * known (it takes root).
+     */
     private fun resume(packageName: String?): Int {
         if (packageName.isNullOrEmpty()) {
             return FAILED
         }
 
-        val intent = context.packageManager.getLaunchIntentForPackage(packageName)
-        if (intent == null) {
-            Log.e(TAG, "$COMMAND_RESUME: $packageName has no launcher activity")
-            return NOT_FOUND
-        }
-
         return try {
-            context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            Log.i(TAG, "Brought $packageName back to the front")
+            val task = taskOf(packageName)
+            if (task != null) {
+                (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).moveTaskToFront(task, 0)
+            } else {
+                val intent = context.packageManager.getLaunchIntentForPackage(packageName) ?: return NOT_FOUND
+                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            Log.i(TAG, "Brought $packageName back to the front (${if (task != null) "task $task" else "by its icon"})")
             OK
         } catch (e: ActivityNotFoundException) {
-            Log.e(TAG, "Nothing handles $intent", e)
+            Log.e(TAG, "$packageName cannot be opened", e)
             NOT_FOUND
         } catch (e: SecurityException) {
-            Log.e(TAG, "Not allowed to start $intent", e)
+            Log.e(TAG, "Not allowed to bring $packageName back", e)
             DENIED
         }
+    }
+
+    /**
+     * The task of an app, the one used last, or null. As root: "am stack list" has a line for each task, as
+     * "taskId=12: package/.Activity bounds=..."
+     */
+    private fun taskOf(packageName: String): Int? {
+        val tasks = RootShell.run("am stack list", ROOT_TIMEOUT_SECONDS)?.second ?: return null
+        return Regex("taskId=(\\d+): ${Regex.escape(packageName)}/").find(tasks)?.groupValues?.get(1)?.toIntOrNull()
     }
 
     /**

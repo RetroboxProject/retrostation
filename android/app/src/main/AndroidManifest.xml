@@ -21,6 +21,8 @@
 
     <!-- Closing the game that is open (the emulator behind this app is asked to end) -->
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <!-- Bringing it back to the front (its task is moved, see IntentLauncher) -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
 
     <!-- Package visibility (Android 11+): lets PackageManager list the apps that have a launcher
          icon, without the broad QUERY_ALL_PACKAGES permission. -->

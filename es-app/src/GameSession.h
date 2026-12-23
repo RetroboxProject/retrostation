@@ -92,7 +92,7 @@ public:
 	static bool focusGraceActive();
 
 	// Brings the game back to the front, with the command of the setting HomeResumeCommand
-	static void resume();
+	static bool resume();
 
 	// The game of the active session in the lists as they are now (null if it is gone)
 	static FileData* findGame(const std::string& systemName, const std::string& path);
