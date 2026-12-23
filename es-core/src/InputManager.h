@@ -44,6 +44,11 @@ public:
 	void deinit();
 
 	int getNumJoysticks();
+
+	// There is a keyboard to write with: not one that a program makes, nor whatever has a few keys (a power button, a remote).
+	// True as well when it cannot be known
+	static bool hasKeyboard();
+
 	int getNumConfiguredDevices();
 
 	std::vector<InputConfig*> getInputConfigs();

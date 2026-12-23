@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <thread>
+#include <unistd.h>
 
 namespace Bluez
 {
@@ -611,6 +612,10 @@ namespace Bluez
 
 	bool isAvailable()
 	{
+		// (without it bluetoothd does not even start, and asking for it takes a while to fail)
+		if (access("/sys/class/bluetooth", F_OK) != 0)
+			return false;
+
 		Bus bus;
 		if (!bus)
 			return false;

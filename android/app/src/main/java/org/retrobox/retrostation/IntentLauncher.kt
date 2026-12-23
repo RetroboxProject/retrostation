@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import android.util.Log
+import android.view.InputDevice
 
 /**
  * Runs the commands that the systems' `<command>` templates produce on Android.
@@ -22,6 +23,7 @@ import android.util.Log
  *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
  *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
  *   android-power-ready          OK when the accessibility service of the power menu is on
+ *   android-keyboard             OK when there is a keyboard with letters, NOT_FOUND if not
  *   android-gallery              opens the default gallery of the system, as any app that is started (nothing is tracked)
  *   android-wallpaper            asks for a picture (with the app that the user chooses) for the wallpaper of the system
  *   android-app-info <component> opens the settings of the system about the app ("App info")
@@ -84,6 +86,9 @@ class IntentLauncher(private val context: Context) {
                 Uri.parse("package:${context.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             return start(intent, emptyList())
         }
+        if (words[0] == COMMAND_KEYBOARD) {
+            return if (hasKeyboard()) OK else NOT_FOUND
+        }
         if (words[0] == COMMAND_RESUME) {
             return resume(args.firstOrNull())
         }
@@ -132,6 +137,12 @@ class IntentLauncher(private val context: Context) {
             }
         }
         return if (intent == null) FAILED else start(intent, romUris)
+    }
+
+    /** A keyboard to write with that is connected (or part of the device): the buttons of the device are one too, without letters. */
+    private fun hasKeyboard(): Boolean = InputDevice.getDeviceIds().any { id ->
+        val device = InputDevice.getDevice(id)
+        device != null && !device.isVirtual && device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC
     }
 
     /** Opens the rebooter (reboot into another system, power off): NOT_FOUND when it is not installed. */
@@ -364,6 +375,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_REBOOTER = "android-rebooter"
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
         const val COMMAND_POWER_READY = "android-power-ready"
+        const val COMMAND_KEYBOARD = "android-keyboard"
         const val COMMAND_GALLERY = "android-gallery"
         const val COMMAND_WALLPAPER = "android-wallpaper"
         const val COMMAND_APP_INFO = "android-app-info"

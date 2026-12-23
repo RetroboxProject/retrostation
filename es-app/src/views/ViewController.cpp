@@ -2045,8 +2045,9 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 	}
 	else
 	{
-		// draw systemview
-		getSystemListView()->render(trans);
+		// draw systemview (there is none while the screens of the start are in front: nothing is loaded yet)
+		if (mSystemListView != nullptr)
+			mSystemListView->render(trans);
 
 		// draw gamelists
 		for (auto it = mGameListViews.cbegin(); it != mGameListViews.cend(); it++)

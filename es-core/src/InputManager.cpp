@@ -20,6 +20,9 @@
 #include "renderers/Renderer.h"
 #include <fstream>
 #include <set>
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 
 #ifdef HAVE_UDEV
 #include <libudev.h>
@@ -196,6 +199,34 @@ int InputManager::getNumJoysticks()
 { 
 	std::unique_lock<std::mutex> lock(mJoysticksLock);
 	return (int)mJoysticks.size(); 
+}
+
+bool InputManager::hasKeyboard()
+{
+#ifdef __ANDROID__
+	return AndroidBridge::run("android-keyboard") == 0;
+#else
+	std::ifstream devices("/proc/bus/input/devices");
+	if (!devices)
+		return true;
+
+	// The keys that it has are a line of bits, the first ones at the end. As udev does, with all of the first 32 (Esc, the
+	// numbers, Q to D) it is a keyboard
+	const unsigned long FIRST_KEYS = 0xFFFFFFFE;
+	bool made = false;
+	for (std::string line; std::getline(devices, line); )
+	{
+		if (Utils::String::startsWith(line, "S: Sysfs="))
+			made = Utils::String::startsWith(line, "S: Sysfs=/devices/virtual/input/");
+		else if (Utils::String::startsWith(line, "B: KEY=") && !made)
+		{
+			const unsigned long keys = strtoul(line.substr(line.find_last_of(" =") + 1).c_str(), nullptr, 16);
+			if ((keys & FIRST_KEYS) == FIRST_KEYS)
+				return true;
+		}
+	}
+	return false;
+#endif
 }
 
 InputConfig* InputManager::getInputConfigByDevice(int device)
