@@ -208,9 +208,8 @@ public:
 		// The color of the panels of the main screens: the same, as see-through as the theme has its menus
 		unsigned int getPanelColor() const { return (mPageColor & 0xFFFFFF00) | (Background.color & 0xFF); }
 
-		// The least size of the fonts in the pages of the menus, which have the room that the windows do not
+		// The least size of the fonts when the menus take the whole screen, for the pages and for the windows alike
 		void setPageFonts();
-		void scaleFonts(float factor);
 
 		std::string getMenuIcon(const std::string name)
 		{
@@ -405,14 +404,6 @@ public:
 	bool hasSubsets() { return mSubsets.size() > 0; }
 	static const std::shared_ptr<ThemeData::ThemeMenu>& getMenuTheme();
 
-	// While one of these exists, the menu theme is the one of a window over the pages (a list of options, a question)
-	struct PopupScope
-	{
-		PopupScope() { ++mPopups; }
-		~PopupScope() { --mPopups; }
-	};
-
-
 	std::vector<Subset>		    getSubSets() { return mSubsets; }
 	std::vector<std::string>	getSubSetNames(const std::string ofView = "");
 
@@ -594,9 +585,6 @@ private:
 	std::map<std::string, std::string> mSubsetDefault;
 
 	static std::shared_ptr<ThemeData::ThemeMenu> mMenuTheme;
-	enum MenuVariant { WINDOW, PAGE, MENU_VARIANTS };
-	static std::shared_ptr<ThemeData::ThemeMenu> mMenuVariants[MENU_VARIANTS]; // (the same one, with the fonts of each)
-	static int mPopups;
 	static ThemeData* mDefaultTheme;	
 
 	bool mPerGameOverrideTmp;

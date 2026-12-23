@@ -27,7 +27,6 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 	mBackground(window, ":/frame.png"), mGrid(window, Vector2i(2, 2))
 	
 {
-	ThemeData::PopupScope popup;
 	auto theme = ThemeData::getMenuTheme();
 
 	TextToSpeech::getInstance()->say(text);
