@@ -685,6 +685,22 @@ void ViewController::settleLibrary()
 	mFadeOpacity = 0;
 }
 
+// The library goes back to its first screen (the systems it has changed) behind what is in front, which stays
+void ViewController::restartLibrary()
+{
+	const MainTab tab = mTab;
+	goToStart();
+
+	if (mTab != tab)
+	{
+		settleLibrary();
+		sQuietTabs = true;
+		goToTab(tab);
+		sQuietTabs = false;
+		finishTabTransition();
+	}
+}
+
 // While the library has never been in front there is no view of it: its first screen is made in its place, without moving there
 void ViewController::makeLibrary()
 {

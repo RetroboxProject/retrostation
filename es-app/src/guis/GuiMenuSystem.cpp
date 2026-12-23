@@ -433,6 +433,11 @@ void GuiMenu::addDeveloperVideoSettings(GuiSettings* s)
 	s->addWithLabel(_("FPS LIMIT"), fpsLimit);
 	s->addSaveFunc([fpsLimit] { Settings::setFpsLimit(fpsLimit->getSelected()); });
 
+	auto isSmallScreen = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FORCE SMALL SCREEN THEMING"), false);
+	isSmallScreen->addRange({ { _("AUTO"), "" },{ "YES", "true" },{ "NO", "false" } }, Settings::getInstance()->getString("ForceSmallScreen"));
+	s->addWithLabel(_("FORCE SMALL SCREEN THEMING"), isSmallScreen);
+	s->addSaveFunc([s, isSmallScreen] { if (Settings::getInstance()->setString("ForceSmallScreen", isSmallScreen->getSelected())) s->setVariable("reboot", true); });
+
 #ifdef BATOCERA
 	// overscan
 	auto overscan_enabled = std::make_shared<SwitchComponent>(mWindow);
@@ -593,86 +598,6 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DISKFORMAT))
 		s->addEntry(_("FORMAT A DISK"), true, [this] { openFormatDriveSettings(); });
 
-	// (what works on the games themselves needs them)
-	const auto stillLoading = [window]
-	{
-		if (ViewController::libraryDeferred())
-			window->displayNotificationMessage(_("THE GAMES ARE STILL BEING LOADED"));
-
-		return ViewController::libraryDeferred();
-	};
-
-	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing medias."), nullptr, [this, stillLoading]
-	{
-		if (stillLoading())
-			return;
-
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
-		{
-			int idx = 0;
-			for (auto system : SystemData::sSystemVector)
-			{
-				mWindow->renderSplashScreen(_("Cleaning") + ": " + system->getFullName(), (float)idx / (float)SystemData::sSystemVector.size());
-				cleanupGamelist(system);
-				idx++;
-			}
-
-			mWindow->closeSplashScreen();
-		}, _("NO"), nullptr));
-	});
-
-	s->addWithDescription(_("RESET GAMELISTS USAGE DATA"), _("Reset values of GameTime, PlayCount and LastPlayed metadata."), nullptr, [this, stillLoading]
-		{
-			if (stillLoading())
-				return;
-
-			mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
-				{
-					int idx = 0;
-					for (auto system : SystemData::sSystemVector)
-					{
-						mWindow->renderSplashScreen(_("Cleaning") + ": " + system->getFullName(), (float)idx / (float)SystemData::sSystemVector.size());
-						resetGamelistUsageData(system);
-						idx++;
-					}
-
-					mWindow->closeSplashScreen();
-
-					ViewController::reloadAllGames(mWindow, false);
-				}, _("NO"), nullptr));
-		});
-
-	s->addWithDescription(_("RESET FILE EXTENSIONS"), _("Reset customized file extensions filters to default."), nullptr, [this, s]
-	//s->addEntry(_("RESET FILE EXTENSIONS"), false, [this, s]
-	{
-		Settings::getInstance()->clearStrings("", ".HiddenExt");
-		Settings::getInstance()->saveFile();
-		ViewController::reloadAllGames(mWindow, false);
-	});
-
-	s->addEntry(_("REDETECT ALL GAMES' LANG/REGION"), false, [this, stillLoading]
-	{
-		if (stillLoading())
-			return;
-
-		Window* window = mWindow;
-		window->pushGui(new GuiLoading<int>(window, _("PLEASE WAIT"), [](auto gui)
-		{
-			for (auto system : SystemData::sSystemVector)
-			{
-				if (system->isCollection() || !system->isGameSystem())
-					continue;
-
-				for (auto game : system->getRootFolder()->getFilesRecursive(GAME))
-					game->detectLanguageAndRegion(true);
-			}
-
-			return 0;
-		}));
-	});
-
-	s->addEntry(_("FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"), false, [this, stillLoading] { if (!stillLoading()) ThreadedHasher::start(mWindow, ThreadedHasher::HASH_ALL, true); });
-
 	s->addEntry(_("CLEAR CACHES"), true, [this, s]
 		{
 			auto rootPath = Utils::FileSystem::getGenericPath(Paths::getUserEmulationStationPath());
@@ -683,33 +608,6 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 
 			ViewController::reloadAllGames(mWindow, false);
 		});
-}
-
-void GuiMenu::addDeveloperDisplaySettings(GuiSettings* s)
-{
-	s->addGroup(_("DISPLAY SETTINGS"));
-
-	auto menuFontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("MENU FONT SCALE"), false);
-	menuFontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
-		Settings::getInstance()->getString("MenuFontScale"));
-	s->addWithLabel(_("MENU FONT SCALE"), menuFontScale);
-	s->addSaveFunc([s, menuFontScale] { if (Settings::getInstance()->setString("MenuFontScale", menuFontScale->getSelected())) s->setVariable("reboot", true); });
-
-	auto fontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FONT SCALE"), false);
-	fontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
-		Settings::getInstance()->getString("FontScale"));
-	s->addWithLabel(_("THEME FONT SCALE"), fontScale);
-	s->addSaveFunc([s, fontScale] { if (Settings::getInstance()->setString("FontScale", fontScale->getSelected())) s->setVariable("reboot", true); });
-
-	auto fullScreenMenus = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FULL SCREEN MENUS"), false);
-	fullScreenMenus->addRange({ { _("AUTO"), "" },{ "YES", "true" },{ "NO", "false" } }, Settings::getInstance()->getString("FullScreenMenu"));
-	s->addWithLabel(_("FULL SCREEN MENUS"), fullScreenMenus);
-	s->addSaveFunc([s, fullScreenMenus] { if (Settings::getInstance()->setString("FullScreenMenu", fullScreenMenus->getSelected())) s->setVariable("reboot", true); });
-
-	auto isSmallScreen = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FORCE SMALL SCREEN THEMING"), false);
-	isSmallScreen->addRange({ { _("AUTO"), "" },{ "YES", "true" },{ "NO", "false" } }, Settings::getInstance()->getString("ForceSmallScreen"));
-	s->addWithLabel(_("FORCE SMALL SCREEN THEMING"), isSmallScreen);
-	s->addSaveFunc([s, isSmallScreen] { if (Settings::getInstance()->setString("ForceSmallScreen", isSmallScreen->getSelected())) s->setVariable("reboot", true); });
 }
 
 void GuiMenu::addDeveloperDataSettings(GuiSettings* s)
@@ -774,12 +672,6 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	s->addWithLabel(_("QUICK JUMP LETTER"), quick_jump_letter);
 	s->addSaveFunc([quick_jump_letter] { Settings::getInstance()->setBool("QuickJumpLetter", quick_jump_letter->getState()); });
 
-	// Enable OSK (On-Screen-Keyboard)
-	auto osk_enable = std::make_shared<SwitchComponent>(mWindow);
-	osk_enable->setState(Settings::getInstance()->getBool("UseOSK"));
-	s->addWithLabel(_("ON-SCREEN KEYBOARD"), osk_enable);
-	s->addSaveFunc([osk_enable] { Settings::getInstance()->setBool("UseOSK", osk_enable->getState()); });
-
 #if defined(_WIN32) || defined(X86) || defined(X86_64)
 	// Hide EmulationStation Window when running a game ( windows only )
 	auto hideWindowScreen = std::make_shared<SwitchComponent>(mWindow);
@@ -807,55 +699,6 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	s->addWithLabel(_("COMPLETE QUIT MENU"), fullExitMenu);
 	s->addSaveFunc([fullExitMenu] { Settings::getInstance()->setBool("ShowOnlyExit", !fullExitMenu->getState()); });
 #endif
-
-	auto invertJoy = std::make_shared<SwitchComponent>(mWindow);
-	invertJoy->setState(Settings::getInstance()->getBool("InvertButtons"));
-	s->addWithDescription(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons' functionality"), invertJoy);
-	s->addSaveFunc([this, s, invertJoy]
-	{
-		if (Settings::getInstance()->setBool("InvertButtons", invertJoy->getState()))
-		{
-			InputConfig::AssignActionButtons();
-			s->setVariable("reloadAll", true);
-		}
-	});
-
-	auto invertLongPress = std::make_shared<SwitchComponent>(mWindow);
-	invertLongPress->setState(Settings::getInstance()->getBool("GameOptionsAtNorth"));
-	s->addWithDescription(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), invertLongPress);
-	s->addSaveFunc([this, s, invertLongPress]
-	{
-		if (Settings::getInstance()->setBool("GameOptionsAtNorth", invertLongPress->getState()))
-			s->setVariable("reloadAll", true);
-	});
-
-	auto infoOnPress = std::make_shared<SwitchComponent>(mWindow);
-	infoOnPress->setState(Settings::getInstance()->getBool("GameInfoOnPress"));
-	s->addWithDescription(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), infoOnPress);
-	s->addSaveFunc([infoOnPress] { Settings::getInstance()->setBool("GameInfoOnPress", infoOnPress->getState()); });
-
-	auto firstJoystickOnly = std::make_shared<SwitchComponent>(mWindow);
-	firstJoystickOnly->setState(Settings::getInstance()->getBool("FirstJoystickOnly"));
-	s->addWithLabel(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), firstJoystickOnly);
-	s->addSaveFunc([this, firstJoystickOnly] { Settings::getInstance()->setBool("FirstJoystickOnly", firstJoystickOnly->getState()); });
-
-#ifndef __ANDROID__
-  // Keep default behavior, but make it configurable
-  s->addSwitch(_("RIGHT ANALOG STICK CHANGES VOLUME"),
-             _("Move the right stick up/down to raise or lower the audio volume."),
-             "RightStickVolume", true, nullptr);
-#endif
-
-//#if !defined(WIN32)
-	{
-	  auto gun_mt = std::make_shared<SliderComponent>(mWindow, 0.f, 10.f, 0.1f, "%");
-	  gun_mt->setValue(Settings::getInstance()->getFloat("GunMoveTolerence"));
-	  s->addWithLabel(_("GUN MOVE TOLERENCE"), gun_mt);
-	  s->addSaveFunc([gun_mt] {
-	    Settings::getInstance()->setFloat("GunMoveTolerence", gun_mt->getValue());
-	  });
-	}
-//#endif
 
 #if defined(BATOCERA)
 	// PS3 controller enable
@@ -937,7 +780,6 @@ void GuiMenu::openDeveloperSettings()
 
 	addDeveloperVideoSettings(s);
 	addDeveloperToolSettings(s);
-	addDeveloperDisplaySettings(s);
 	addDeveloperDataSettings(s);
 	addDeveloperInterfaceSettings(s);
 	addDeveloperOptimizationSettings(s);
@@ -1256,10 +1098,6 @@ void GuiMenu::addGeneralSettings(GuiSettings* s)
 {
 	Window* window = mWindow;
 
-	// Clock time format (14:42 or 2:42 pm)
-	s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true);
-	s->addSwitch(_("SHOW SECONDS ON CLOCK"), "ClockSeconds", true);
-
 	// power saver
 	auto power_saver = std::make_shared< OptionListComponent<std::string> >(mWindow, _("POWER SAVING MODE"), false);
 	power_saver->addRange({ { _("DISABLED"), "disabled" }, { _("DEFAULT"), "default" }, { _("ENHANCED"), "enhanced" }, { _("INSTANT"), "instant" }, }, Settings::PowerSaverMode());
@@ -1329,7 +1167,7 @@ void GuiMenu::addMobileConfigSettings(GuiSettings* s)
 	s->addEntry(_("CONFIGURE FROM YOUR PHONE"), true, [window] { GuiMobileConfig::show(window); });
 }
 
-void GuiMenu::addKodiAndRommSettings(GuiSettings* s)
+void GuiMenu::addKodiSettings(GuiSettings* s)
 {
 	// KODI: the app Kodi.kodi of the apps is made (or deleted) when Retrobox starts
 #ifdef _ENABLE_KODI_
@@ -1337,15 +1175,6 @@ void GuiMenu::addKodiAndRommSettings(GuiSettings* s)
 	kodi->setState(SystemConf::getInstance()->getBool("kodi.enabled", true));
 	s->addWithLabel(_("KODI INTEGRATION"), kodi);
 	s->addSaveFunc([kodi] { SystemConf::getInstance()->setBool("kodi.enabled", kodi->getState()); });
-#endif
-
-	// ROMM : shows the RomM menu, and RomM games once this device is paired and synchronized
-#ifdef HAVE_ROMM
-	Window* window = mWindow;
-	s->addSwitch(_("ENABLE ROMM INTEGRATION"), Romm::CONF_ENABLED, false, [window]
-	{
-		window->postToUiThread([window] { GuiRommSettings::onIntegrationToggled(window); });
-	});
 #endif
 }
 
@@ -1766,10 +1595,10 @@ void GuiMenu::addBootAndBiosSettings(GuiSettings* s)
 	{
 		// Retroachievements
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
-			s->addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [this] { openRetroachievementsSettings(); });
+			s->addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [this] { mWindow->pushGui(new GuiRetroAchievementsSettings(mWindow)); });
 
 		if (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
-			s->addEntry(_("NETPLAY SETTINGS"), true, [this] { openNetplaySettings(); }, "iconNetplay");
+			s->addEntry(_("NETPLAY SETTINGS"), true, [this] { mWindow->pushGui(new GuiNetPlaySettings(mWindow)); }, "iconNetplay");
 
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BIOSINFORMATION))
 		{
@@ -2109,7 +1938,7 @@ void GuiMenu::openSystemSettings()
 	addKeyboardSettings(s);
 	addTimezoneSettings(s);
 	addGeneralSettings(s);
-	addKodiAndRommSettings(s);
+	addKodiSettings(s);
 	addMobileConfigSettings(s);
 	addBrightnessSettings(s);
 	addDisplaySettings(s);

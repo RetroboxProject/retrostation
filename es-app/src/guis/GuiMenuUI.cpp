@@ -826,6 +826,25 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 	mWindow->pushGui(themeconfig);
 }
 
+// The icons beside the name of a game. `parent`, the menu that they are opened from, loads the lists again when it closes
+void GuiMenu::openIconsSettings(GuiSettings* parent)
+{
+	auto s = new GuiSettings(mWindow, _("ICONS").c_str());
+	const auto reload = [parent] { parent->setVariable("reloadAll", true); };
+
+	s->addOptionList(_("SHOW TAGS ICONS"), { { _("BEFORE NAME"), "auto" },{ _("AFTER NAME") , "1" },{ _("NO"), "2" } }, "ShowTags", true, reload);
+	s->addOptionList(_("SHOW REGION FLAG"), { { _("NO"), "auto" },{ _("BEFORE NAME") , "1" },{ _("AFTER NAME"), "2" } }, "ShowFlags", true, reload);
+	s->addSwitch(_("SHOW SAVESTATE ICON"), "ShowSaveStates", true, reload);
+	s->addSwitch(_("SHOW MANUAL ICON"), "ShowManualIcon", true, reload);
+	s->addSwitch(_("SHOW RETROACHIEVEMENTS ICON"), "ShowCheevosIcon", true, reload);
+	s->addSwitch(_("SHOW GUN ICON"), "ShowGunIconOnGames", true, reload);
+	s->addSwitch(_("SHOW WHEEL ICON"), "ShowWheelIconOnGames", true, reload);
+	s->addSwitch(_("SHOW TRACKBALL ICON"), "ShowTrackballIconOnGames", true, reload);
+	s->addSwitch(_("SHOW SPINNER ICON"), "ShowSpinnerIconOnGames", true, reload);
+
+	mWindow->pushGui(s);
+}
+
 void GuiMenu::openUISettings()
 {
 	GuiMenu* menu = ownMenu();
@@ -915,6 +934,23 @@ void GuiMenu::openUISettings()
 		}
 	}
 
+	auto menuFontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("MENU FONT SCALE"), false);
+	menuFontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
+		Settings::getInstance()->getString("MenuFontScale"));
+	s->addWithLabel(_("MENU FONT SCALE"), menuFontScale);
+	s->addSaveFunc([s, menuFontScale] { if (Settings::getInstance()->setString("MenuFontScale", menuFontScale->getSelected())) s->setVariable("reboot", true); });
+
+	auto fontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FONT SCALE"), false);
+	fontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
+		Settings::getInstance()->getString("FontScale"));
+	s->addWithLabel(_("THEME FONT SCALE"), fontScale);
+	s->addSaveFunc([s, fontScale] { if (Settings::getInstance()->setString("FontScale", fontScale->getSelected())) s->setVariable("reboot", true); });
+
+	auto fullScreenMenus = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FULL SCREEN MENUS"), false);
+	fullScreenMenus->addRange({ { _("AUTO"), "" },{ "YES", "true" },{ "NO", "false" } }, Settings::getInstance()->getString("FullScreenMenu"));
+	s->addWithLabel(_("FULL SCREEN MENUS"), fullScreenMenus);
+	s->addSaveFunc([s, fullScreenMenus] { if (Settings::getInstance()->setString("FullScreenMenu", fullScreenMenus->getSelected())) s->setVariable("reboot", true); });
+
 	s->addGroup(_("DISPLAY OPTIONS"));
 	s->addEntry(_("SCREENSAVER SETTINGS"), true, std::bind(&GuiMenu::openScreensaverOptions, this));
 	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
@@ -953,6 +989,8 @@ void GuiMenu::openUISettings()
 		};
 
 		s->addSwitch(_("SHOW CLOCK"), "DrawClock", true)->setBlocked(onlyIndicators);
+		s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true)->setBlocked(onlyIndicators);
+		s->addSwitch(_("SHOW SECONDS ON CLOCK"), "ClockSeconds", true)->setBlocked(onlyIndicators);
 
 		if (Utils::Platform::queryBatteryInformation().hasBattery)
 			s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
@@ -960,40 +998,31 @@ void GuiMenu::openUISettings()
 
 	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
 
-	// what is only of the game lists is not offered outside the library (in Home, the apps, the statistics, the gallery)
-	const bool inLibrary = !ViewController::hasInstance() || !ViewController::get()->tabsEnabled() || ViewController::get()->getScreen() == SCREEN_LIBRARY;
-	if (inLibrary)
-	{
-		s->addGroup(_("GAMELIST OPTIONS"));
-		s->addSwitch(_("SHOW FAVORITES ON TOP"), "FavoritesFirst", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW HIDDEN FILES"), "ShowHiddenFiles", true, [s] { s->setVariable("reloadAll", true); });
-		s->addOptionList(_("SHOW FOLDERS"), { { _("always"), "always" },{ _("never") , "never" },{ _("having multiple games"), "having multiple games" } }, "FolderViewMode", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW FOLDERS FIRST"), "ShowFoldersFirst", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW '..' PARENT FOLDER"), "ShowParentFolder", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW FILENAMES INSTEAD"), "ShowFilenames", true, [s]
-			{
-				SystemData::resetSettings();
-				FileData::resetSettings();
+	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
 
-				s->setVariable("reloadCollections", true);
-				s->setVariable("reloadAll", true);
-			});
-		s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
+	s->addGroup(_("GAMELIST OPTIONS"));
+	s->addSwitch(_("SHOW FAVORITES ON TOP"), "FavoritesFirst", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW HIDDEN FILES"), "ShowHiddenFiles", true, [s] { s->setVariable("reloadAll", true); });
+	s->addOptionList(_("SHOW FOLDERS"), { { _("always"), "always" },{ _("never") , "never" },{ _("having multiple games"), "having multiple games" } }, "FolderViewMode", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW FOLDERS FIRST"), "ShowFoldersFirst", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW '..' PARENT FOLDER"), "ShowParentFolder", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW FILENAMES INSTEAD"), "ShowFilenames", true, [s]
+		{
+			SystemData::resetSettings();
+			FileData::resetSettings();
 
-		s->addGroup(_("ICONS"));
-		s->addOptionList(_("SHOW TAGS ICONS"), { { _("BEFORE NAME"), "auto" },{ _("AFTER NAME") , "1" },{ _("NO"), "2" } }, "ShowTags", true, [s] { s->setVariable("reloadAll", true); });
-		s->addOptionList(_("SHOW REGION FLAG"), { { _("NO"), "auto" },{ _("BEFORE NAME") , "1" },{ _("AFTER NAME"), "2" } }, "ShowFlags", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW SAVESTATE ICON"), "ShowSaveStates", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW MANUAL ICON"), "ShowManualIcon", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW RETROACHIEVEMENTS ICON"), "ShowCheevosIcon", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW GUN ICON"), "ShowGunIconOnGames", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW WHEEL ICON"), "ShowWheelIconOnGames", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW TRACKBALL ICON"), "ShowTrackballIconOnGames", true, [s] { s->setVariable("reloadAll", true); });
-		s->addSwitch(_("SHOW SPINNER ICON"), "ShowSpinnerIconOnGames", true, [s] { s->setVariable("reloadAll", true); });
-	}
+			s->setVariable("reloadCollections", true);
+			s->setVariable("reloadAll", true);
+		});
+	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
+	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });
 
 	s->onFinalize([s, menu, window]
 	{
+		if (s->getVariable("reboot"))
+			window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
+
 		if (s->getVariable("reloadCollections"))
 			CollectionSystemManager::get()->updateSystemsList();
 

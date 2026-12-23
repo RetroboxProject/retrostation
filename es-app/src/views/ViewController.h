@@ -59,6 +59,7 @@ public:
 	void goToSystemView(std::string& systemName, bool forceImmediate = false, ViewMode mode = SYSTEM_SELECT);
 	static bool startsInHome();
 	void goToStart(bool forceImmediate = false);
+	void restartLibrary();
 	void goToStartLibrary(bool forceImmediate);
 
 	// Without systems (no usable es_systems.cfg, no games found) there is no library to show. The

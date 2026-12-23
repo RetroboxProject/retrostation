@@ -49,13 +49,18 @@ public:
         static void openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme = "");
 
         static void updateGameLists(Window* window, bool confirm = true);
+
+        // Whether there are games to work with; when there are none (yet), it says so
+        static bool gamesReady(Window* window);
         static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
 
 private:
         void addEntry(const std::string& name, bool add_arrow, const std::function<void()>& func, const std::string iconName = "");
         void addVersionInfo();
         void openCollectionSystemSettings();
-        void openConfigInput(); 
+        static void openAccountsSettings(Window* window, bool onRomm = false);
+        void openGamesMaintenance();
+        void openIconsSettings(GuiSettings* parent);
         void openScraperSettings();
         void openScreensaverOptions();  
         void openSoundSettings();
@@ -68,7 +73,7 @@ private:
         void addKeyboardSettings(GuiSettings* s);
         void addTimezoneSettings(GuiSettings* s);
         void addGeneralSettings(GuiSettings* s);
-        void addKodiAndRommSettings(GuiSettings* s);
+        void addKodiSettings(GuiSettings* s);
         void addMobileConfigSettings(GuiSettings* s);
         void addBrightnessSettings(GuiSettings* s);
         void addDisplaySettings(GuiSettings* s);
@@ -90,12 +95,9 @@ private:
         void openDeveloperSettings();
         void addDeveloperVideoSettings(GuiSettings* s);
         void addDeveloperToolSettings(GuiSettings* s);
-        void addDeveloperDisplaySettings(GuiSettings* s);
         void addDeveloperDataSettings(GuiSettings* s);
         void addDeveloperInterfaceSettings(GuiSettings* s);
         void addDeveloperOptimizationSettings(GuiSettings* s);
-        void openNetplaySettings(); 
-        void openRetroachievementsSettings();
         void openMissingBiosSettings();
         void openFormatDriveSettings();
         void exitKidMode();

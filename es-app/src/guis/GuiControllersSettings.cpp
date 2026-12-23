@@ -3,6 +3,7 @@
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
 #include "components/SliderComponent.h"
+#include "views/ViewController.h"
 
 #include "guis/GuiDetectDevice.h"
 #include "guis/GuiBluetoothPair.h"
@@ -37,8 +38,8 @@
 #define gettext_controllerid _("CONTROLLER #%i")
 #define gettext_playerid _("P%i'S CONTROLLER")
 
-// Windows build does not have bluetooth support, so affect the label for Windows
-#if WIN32
+// Windows and Android do not have bluetooth support here, so affect the label for them
+#if WIN32 || defined(__ANDROID__)
 #define controllers_settings_label		gettext_controllers_settings
 #define controllers_group_label		gettext_controllers_priority
 #else
@@ -245,9 +246,7 @@ void GuiControllersSettings::addBluetoothSettings(int autoSel)
 				else
 					ApiSystem::getInstance()->disableBluetooth();
 
-				Window* parent = window;
-				delete this;
-				openControllersSettings(parent, 2);
+				reopen(2);
 			}
 		});
 #endif
@@ -270,9 +269,7 @@ void GuiControllersSettings::addBluetoothSettings(int autoSel)
 				else
 					ApiSystem::getInstance()->disableBluetooth();
 
-				Window* parent = window;
-				delete this;
-				openControllersSettings(parent, 2);
+				reopen(2);
 			}
 		});
 
@@ -316,6 +313,37 @@ void GuiControllersSettings::addBluetoothSettings(int autoSel)
 	}
 }
 
+// The menu again, with what a switch shows or hides; what was changed in it is kept
+void GuiControllersSettings::reopen(int autoSel)
+{
+	Window* window = mWindow;
+	close();
+	openControllersSettings(window, autoSel);
+}
+
+// How the controllers move around the frontend itself
+void GuiControllersSettings::addNavigationSettings()
+{
+	addGroup(_("NAVIGATION"));
+
+	addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons' functionality"), "InvertButtons", true, [this]
+	{
+		InputConfig::AssignActionButtons();
+		setVariable("reloadAll", true);
+	});
+	addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, [this] { setVariable("reloadAll", true); });
+	addSwitch(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), "FirstJoystickOnly", true);
+
+#ifndef __ANDROID__ // (there the volume is of the system, and there are no guns)
+	addSwitch(_("RIGHT ANALOG STICK CHANGES VOLUME"), _("Move the right stick up/down to raise or lower the audio volume."), "RightStickVolume", true, nullptr);
+
+	auto gunTolerance = std::make_shared<SliderComponent>(mWindow, 0.f, 10.f, 0.1f, "%");
+	gunTolerance->setValue(Settings::getInstance()->getFloat("GunMoveTolerence"));
+	addWithLabel(_("GUN MOVE TOLERENCE"), gunTolerance);
+	addSaveFunc([gunTolerance] { Settings::getInstance()->setFloat("GunMoveTolerence", gunTolerance->getValue()); });
+#endif
+}
+
 void GuiControllersSettings::addDisplaySettings(int autoSel)
 {
 	Window* window = mWindow;
@@ -333,17 +361,17 @@ void GuiControllersSettings::addDisplaySettings(int autoSel)
 	{
 		if (Settings::getInstance()->setBool("ShowControllerActivity", activity->getState()))
 		{
-			Window* parent = window;
-			delete this;
-			openControllersSettings(parent, 1);
+			reopen(1);
 		}
 	});
 
 	if (Settings::getInstance()->getBool("ShowControllerActivity"))
 		addSwitch(_("SHOW CONTROLLER BATTERY LEVEL"), "ShowControllerBattery", true);
 
-	addSwitch(_("SHOW GUN NOTIFICATIONS"), "ShowGunsNotifications", true);	
+#ifndef __ANDROID__
+	addSwitch(_("SHOW GUN NOTIFICATIONS"), "ShowGunsNotifications", true);
 	addSwitch(_("DRAW GUN CROSSHAIR"), "DrawGunCrosshair", true);
+#endif
 }
 
 #ifdef BATOCERA
@@ -754,12 +782,27 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 	addBluetoothSettings(autoSel);
 
+	addNavigationSettings();
+
 	addDisplaySettings(autoSel);
+
+	onFinalize([this, window]
+	{
+		if (getVariable("reloadAll"))
+		{
+			ViewController::get()->reloadAll(window);
+			window->closeSplashScreen();
+		}
+	});
 
 #ifdef BATOCERA
 	addBehaviorSettings();
 	addLedSettings(autoSel);
 #endif
+
+	// (which controller is of each player is for the launcher to tell the emulators)
+	if (!ApiSystem::hasLauncherSettings())
+		return;
 
 	addGroup(controllers_group_label);
 

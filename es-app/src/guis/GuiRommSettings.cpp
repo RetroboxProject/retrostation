@@ -12,7 +12,6 @@
 #include "romm/RommPlaySessions.h"
 #include "ApiSystem.h"
 #include "guis/GuiLoading.h"
-#include "guis/GuiMenu.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiRommPairing.h"
 #include "components/OptionListComponent.h"
@@ -66,23 +65,18 @@ void GuiRommSettings::open(Window* window)
 	window->pushGui(new GuiRommSettings(window));
 }
 
-void GuiRommSettings::onIntegrationToggled(Window* window)
+bool GuiRommSettings::onIntegrationToggled(Window* window)
 {
 	RommConfig config = RommConfig::load();
 	if (config.isUsable())
 		RommSync::requestSync(false);
 
 	// RomM games appear or disappear : reload the game lists (this also closes the menus)
-	if (hasLibrarySnapshot(config) != RommCatalog::isActive())
-	{
-		ViewController::reloadAllGames(window, false);
-		return;
-	}
+	if (hasLibrarySnapshot(config) == RommCatalog::isActive())
+		return false;
 
-	// Otherwise only the main menu changes : rebuild it so the RomM entry appears / disappears
-	GuiMenu* menu = dynamic_cast<GuiMenu*>(window->peekGui());
-	if (menu != nullptr || ViewController::get()->getTab() == TAB_MENU)
-		GuiMenu::reopen(menu, window);
+	ViewController::reloadAllGames(window, false);
+	return true;
 }
 
 static std::string accountText(const RommConfig& config)

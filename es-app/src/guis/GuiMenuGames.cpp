@@ -647,22 +647,103 @@ void GuiMenu::addFeatures(const VectorEx<CustomFeature>& allFeatures, Window* wi
 	}
 }
 
+// What puts the lists of games in order
+void GuiMenu::openGamesMaintenance()
+{
+	auto s = new GuiSettings(mWindow, _("MAINTENANCE").c_str());
+
+	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing medias."), nullptr, [this]
+	{
+		if (!gamesReady(mWindow))
+			return;
+
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
+		{
+			int idx = 0;
+			for (auto system : SystemData::sSystemVector)
+			{
+				mWindow->renderSplashScreen(_("Cleaning") + ": " + system->getFullName(), (float)idx / (float)SystemData::sSystemVector.size());
+				cleanupGamelist(system);
+				idx++;
+			}
+
+			mWindow->closeSplashScreen();
+		}, _("NO"), nullptr));
+	});
+
+	s->addWithDescription(_("RESET GAMELISTS USAGE DATA"), _("Reset values of GameTime, PlayCount and LastPlayed metadata."), nullptr, [this]
+		{
+			if (!gamesReady(mWindow))
+				return;
+
+			mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
+				{
+					int idx = 0;
+					for (auto system : SystemData::sSystemVector)
+					{
+						mWindow->renderSplashScreen(_("Cleaning") + ": " + system->getFullName(), (float)idx / (float)SystemData::sSystemVector.size());
+						resetGamelistUsageData(system);
+						idx++;
+					}
+
+					mWindow->closeSplashScreen();
+
+					ViewController::reloadAllGames(mWindow, false);
+				}, _("NO"), nullptr));
+		});
+
+	s->addWithDescription(_("RESET FILE EXTENSIONS"), _("Reset customized file extensions filters to default."), nullptr, [this]
+	{
+		Settings::getInstance()->clearStrings("", ".HiddenExt");
+		Settings::getInstance()->saveFile();
+		ViewController::reloadAllGames(mWindow, false);
+	});
+
+	s->addEntry(_("REDETECT ALL GAMES' LANG/REGION"), false, [this]
+	{
+		if (!gamesReady(mWindow))
+			return;
+
+		Window* window = mWindow;
+		window->pushGui(new GuiLoading<int>(window, _("PLEASE WAIT"), [](auto gui)
+		{
+			for (auto system : SystemData::sSystemVector)
+			{
+				if (system->isCollection() || !system->isGameSystem())
+					continue;
+
+				for (auto game : system->getRootFolder()->getFilesRecursive(GAME))
+					game->detectLanguageAndRegion(true);
+			}
+
+			return 0;
+		}));
+	});
+
+	s->addEntry(_("FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"), false, [this] { if (gamesReady(mWindow)) ThreadedHasher::start(mWindow, ThreadedHasher::HASH_ALL, true); });
+
+	mWindow->pushGui(s);
+}
+
 void GuiMenu::openGamesSettings()
 {
 	Window* window = mWindow;
 
 	auto s = new GuiSettings(mWindow, _("GAME SETTINGS").c_str());
 
-	s->addGroup(_("TOOLS"));
-
-	// Game List Update
-	s->addEntry(_("UPDATE GAMELISTS"), false, [this, window] { updateGameLists(window); });
+	s->addGroup(_("GAMES"));
+	s->addEntry(_("GAME COLLECTION SETTINGS"), true, [this] { openCollectionSystemSettings(); });
+	s->addEntry(_("SCRAPER"), true, [this] { openScraperSettings(); });
 
 	// Without Retrobox: where the ROMs are (the list of systems is made from it)
 	if (RomsFolder::available())
 	{
 		s->addWithDescription(_("ROMS FOLDER"), RomsFolder::current().empty() ? _("NOT SET") : RomsFolder::current(), nullptr, [window] { RomsFolder::choose(window); }, "", true);
 	}
+
+	// the lists of games are read again from the folders, and every view (Home, the library, the apps) is made again
+	s->addEntry(_("UPDATE GAMELISTS"), false, [window] { updateGameLists(window); });
+	s->addEntry(_("MAINTENANCE"), true, [this] { openGamesMaintenance(); });
 
 	if (RetroAchievements::hasWebApi() && SystemConf::getInstance()->getBool("global.retroachievements") && SystemConf::getInstance()->get("global.retroachievements.username") != "")
 	{
@@ -675,17 +756,12 @@ void GuiMenu::openGamesSettings()
 		});
 	}
 
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS) || (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY)))
-		s->addGroup(_("ACCOUNTS"));
-
-	// Retroachievements
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
-		s->addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [this] { openRetroachievementsSettings(); });
-
-	// Netplay
-	if (SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
-		s->addEntry(_("NETPLAY SETTINGS"), true, [this] { openNetplaySettings(); }, "iconNetplay");
+	// the rest is what the launcher passes on to the emulators
+	if (!ApiSystem::hasLauncherSettings())
+	{
+		window->pushGui(s);
+		return;
+	}
 
 	// Missing Bios
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BIOSINFORMATION))

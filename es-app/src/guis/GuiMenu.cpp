@@ -184,91 +184,38 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	// MAIN MENU
 	bool isFullUI = !UIModeController::getInstance()->isUIModeKid() && !UIModeController::getInstance()->isUIModeKiosk();
 
-	// KODI >
-	// GAMES SETTINGS >
-	// CONTROLLER & BLUETOOTH >
-	// USER INTERFACE SETTINGS >
-	// SOUND SETTINGS >
-	// NETWORK >
-	// SCRAPER >
-	// SYSTEM SETTINGS >
-	// QUIT >
-
-	// In Home and in the game that runs, what has to do with the library (games, collections, emulators)
-	// is not offered; the scraper is, as it is of use in the three sections
-	// (the apps, the statistics and the gallery are views of their own, outside the library)
-	const MainScreen screen = ViewController::hasInstance() ? ViewController::get()->getScreen() : SCREEN_LIBRARY;
-	bool inLibraryless = ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_LIBRARY;
+	// It is the same one in every screen: what is of one of them is in its menu of Select
 
 #ifdef __ANDROID__
 	// (the drawer of the apps does not have them: see AppsView)
-	if (isFullUI && inLibraryless && screen == SCREEN_HOME)
+	if (isFullUI)
 		addEntry(_("ANDROID SETTINGS"), false, [] { AndroidBridge::run("android-am start -a android.settings.SETTINGS"); }, "iconAndroid");
 #endif
 
-	// Where the main screen can go from here: not offered in Home, which has its own ways (the dock)
-	if (ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_HOME)
-	{
-		MainTab tab = ViewController::get()->getContextTab();
-
-		if (GameSession::isActive() && tab != TAB_GAME)
-			addEntry(_("OPEN GAME"), false, [this]
-			{
-				if (!mHosted) { delete this; ViewController::menuNavigated(); }
-				ViewController::get()->goToTab(TAB_GAME);
-			}, "iconGame");
-
-		addEntry(_("HOME"), false, [this]
+	if (GameSession::isActive() && ViewController::hasInstance() && ViewController::get()->tabsEnabled() && ViewController::get()->getContextTab() != TAB_GAME)
+		addEntry(_("OPEN GAME"), false, [this]
 		{
 			if (!mHosted) { delete this; ViewController::menuNavigated(); }
-			ViewController::get()->closeScreen(); // (the statistics, the gallery or the apps)
-			ViewController::get()->goToTab(TAB_HOME);
-		}, "iconHome");
-
-		if (tab == TAB_GAME)
-			addEntry(_("GAMES LIBRARY"), false, [this]
-			{
-				if (!mHosted) { delete this; ViewController::menuNavigated(); }
-				ViewController::get()->goToTab(TAB_LIBRARY);
-			}, "iconGames");
-	}
-
+			ViewController::get()->goToTab(TAB_GAME);
+		}, "iconGame");
 
 	if (isFullUI)
 	{
-#if BATOCERA
-		if (!inLibraryless)
-			addEntry(_("GAME SETTINGS").c_str(), true, [this] { openGamesSettings(); }, "iconGames");
+		addEntry(_("GAME SETTINGS"), true, [this] { openGamesSettings(); }, "iconGames");
+		addEntry(_("USER INTERFACE SETTINGS"), true, [this] { openUISettings(); }, "iconUI");
 		addEntry(GuiControllersSettings::getControllersSettingsLabel(), true, [window] { GuiControllersSettings::openControllersSettings(window); }, "iconControllers");
-		addEntry(_("USER INTERFACE SETTINGS").c_str(), true, [this] { openUISettings(); }, "iconUI");
-		if (!inLibraryless)
-			addEntry(_("GAME COLLECTION SETTINGS").c_str(), true, [this] { openCollectionSystemSettings(); }, "iconAdvanced");
-		addEntry(_("SOUND SETTINGS").c_str(), true, [this] { openSoundSettings(); }, "iconSound");
+		addEntry(_("SOUND SETTINGS"), true, [this] { openSoundSettings(); }, "iconSound");
 
+#if BATOCERA
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::WIFI))
-			addEntry(_("NETWORK SETTINGS").c_str(), true, [this] { openNetworkSettings(); }, "iconNetwork");
+			addEntry(_("NETWORK SETTINGS"), true, [this] { openNetworkSettings(); }, "iconNetwork");
 #else
-		if (!inLibraryless && ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
-			addEntry(_("GAME SETTINGS").c_str(), true, [this] { openGamesSettings(); }, "iconGames");
-
-		addEntry(_("USER INTERFACE SETTINGS").c_str(), true, [this] { openUISettings(); }, "iconUI");
-
-		if (ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
-			addEntry(GuiControllersSettings::getControllersSettingsLabel(), true, [window] { GuiControllersSettings::openControllersSettings(window); }, "iconControllers");
-		else
-			addEntry(_("CONFIGURE INPUT"), true, [this] { openConfigInput(); }, "iconControllers");
-
-		addEntry(_("SOUND SETTINGS").c_str(), true, [this] { openSoundSettings(); }, "iconSound");
-
 #if defined(HAVE_NETWORKMANAGER)
 		if (NetworkManager::isAvailable())
-			addEntry(_("NETWORK SETTINGS").c_str(), true, [window] { window->pushGui(new GuiNetworkSettings(window)); }, "iconNetwork");
+			addEntry(_("NETWORK SETTINGS"), true, [window] { window->pushGui(new GuiNetworkSettings(window)); }, "iconNetwork");
 #endif
 
-		if (!inLibraryless)
-			addEntry(_("GAME COLLECTION SETTINGS").c_str(), true, [this] { openCollectionSystemSettings(); }, "iconAdvanced");
-
-		if (!inLibraryless && !ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
+		if (!ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
 		{
 			for (auto system : SystemData::sSystemVector)
 			{
@@ -281,14 +228,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 		}
 #endif
 
-		// the scraper is only for the games: the library has it, not Home, the stats or the others
-		if (!ViewController::get()->tabsEnabled() || ViewController::get()->getContextTab() == TAB_LIBRARY)
-			addEntry(_("SCRAPER").c_str(), true, [this] { openScraperSettings(); }, "iconScraper");
-
-#ifdef HAVE_ROMM
-		if (SystemConf::getInstance()->getBool(Romm::CONF_ENABLED, false))
-			addEntry(_("ROMM").c_str(), true, [this] { GuiRommSettings::open(mWindow); }, "iconCloud");
-#endif
+		addEntry(_("ACCOUNTS"), true, [window] { openAccountsSettings(window); }, "iconCloud");
 
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE) || ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER) ||
 			(ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS)) ||
@@ -329,16 +269,10 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 }
 void GuiMenu::openScraperSettings()
 {
-	mWindow->pushGui(new GuiScraperStart(mWindow));
-}
+	if (!gamesReady(mWindow))
+		return;
 
-void GuiMenu::openConfigInput()
-{
-	Window* window = mWindow;
-	window->pushGui(new GuiMsgBox(window, _("ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"),
-		_("YES"), [window] { window->pushGui(new GuiDetectDevice(window, false, nullptr)); },
-		_("NO"), nullptr)
-	);
+	mWindow->pushGui(new GuiScraperStart(mWindow));
 }
 
 void GuiMenu::addVersionInfo()
@@ -382,6 +316,9 @@ void GuiMenu::openScreensaverOptions()
 
 void GuiMenu::openCollectionSystemSettings()
 {
+	if (!gamesReady(mWindow))
+		return;
+
 	if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning())
 	{
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
@@ -474,19 +411,57 @@ void GuiMenu::openSystemInformations()
 	GuiSystemInformation::show(mWindow);
 }
 
-void GuiMenu::openRetroachievementsSettings()
+// What has a user and a password, or is played with others
+void GuiMenu::openAccountsSettings(Window* window, bool onRomm)
 {
-	mWindow->pushGui(new GuiRetroAchievementsSettings(mWindow));
-}
+	auto s = new GuiSettings(window, _("ACCOUNTS").c_str());
 
-void GuiMenu::openNetplaySettings()
-{
-	mWindow->pushGui(new GuiNetPlaySettings(mWindow));
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RETROACHIVEMENTS))
+		s->addEntry(_("RETROACHIEVEMENTS SETTINGS"), true, [window] { window->pushGui(new GuiRetroAchievementsSettings(window)); });
+
+	if (ApiSystem::hasLauncherSettings() && SystemData::isNetplayActivated() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::NETPLAY))
+		s->addEntry(_("NETPLAY SETTINGS"), true, [window] { window->pushGui(new GuiNetPlaySettings(window)); });
+
+#ifdef HAVE_ROMM
+	// (its menu shows with it, and its games once this device is paired and synchronized)
+	const bool rommEnabled = SystemConf::getInstance()->getBool(Romm::CONF_ENABLED);
+	auto romm = std::make_shared<SwitchComponent>(window);
+	romm->setState(rommEnabled);
+	s->addWithLabel(_("ENABLE ROMM INTEGRATION"), romm, onRomm);
+	romm->setOnChangedCallback([window, s, state = romm.get()]
+	{
+		SystemConf::getInstance()->setBool(Romm::CONF_ENABLED, state->getState());
+		SystemConf::getInstance()->saveSystemConf();
+
+		window->postToUiThread([window, s]
+		{
+			if (GuiRommSettings::onIntegrationToggled(window))
+				return; // (the games were loaded again, which closed the menus)
+
+			delete s;
+			openAccountsSettings(window, true);
+		});
+	});
+
+	if (rommEnabled)
+		s->addEntry(_("ROMM"), true, [window] { GuiRommSettings::open(window); });
+#endif
+
+	window->pushGui(s);
 }
 
 void GuiMenu::openMissingBiosSettings()
 {
 	GuiBios::show(mWindow);
+}
+
+bool GuiMenu::gamesReady(Window* window)
+{
+	if (!ViewController::libraryUnavailable())
+		return true;
+
+	window->displayNotificationMessage(ViewController::libraryDeferred() ? _("THE GAMES ARE STILL BEING LOADED") : _("THERE ARE NO GAMES"));
+	return false;
 }
 
 void GuiMenu::updateGameLists(Window* window, bool confirm)

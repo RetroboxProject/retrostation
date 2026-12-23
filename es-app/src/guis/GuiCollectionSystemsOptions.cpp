@@ -383,36 +383,14 @@ void GuiCollectionSystemsOptions::initializeMenu()
 	onFinalize([this]
 	{
 		if (getVariable("reloadSystems"))
-		{
-			Window* window = mWindow;
-			window->renderSplashScreen(_("Loading..."));
-
-			ViewController::get()->goToStart();
-			delete ViewController::get();
-			ViewController::init(window);
-			CollectionSystemManager::deinit();
-			CollectionSystemManager::init(window);
-			SystemData::loadConfig(window);
-
-			GuiComponent* gui;
-			while ((gui = window->peekGui()) != NULL) 
-			{
-				window->removeGui(gui);
-				if (gui != this)
-					delete gui;
-			}
-			ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time
-			window->closeSplashScreen();
-
-			window->pushGui(ViewController::get());
-		}
+			ViewController::reloadAllGames(mWindow, false);
 		else if (getVariable("reloadAll"))
 		{			
 			Settings::getInstance()->saveFile();
 
 			CollectionSystemManager::get()->loadEnabledListFromSettings();
 			CollectionSystemManager::get()->updateSystemsList();
-			ViewController::get()->goToStart();
+			ViewController::get()->restartLibrary();
 			ViewController::get()->reloadAll(mWindow);
 			mWindow->closeSplashScreen();
 		}
