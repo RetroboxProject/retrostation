@@ -32,7 +32,7 @@
 
 SystemView::SystemView(Window* window) : GuiComponent(window),
 	mViewNeedsReload(true),
-	mSystemInfo(window, _("SYSTEM INFO"), Font::get(FONT_SIZE_SMALL), 0x33333300, ALIGN_CENTER), mYButton("y")
+	mSystemInfo(window, _("SYSTEM INFO"), Font::get(FONT_SIZE_SMALL), 0x33333300, ALIGN_CENTER), mYButton("y"), mBackButton("BACK")
 {
 	mExtraTransitionSpeed = 500.0f;
 	mExtraTransitionHorizontal = false;
@@ -388,6 +388,12 @@ bool SystemView::input(InputConfig* config, Input input)
 		return true;
 	}
 
+	if (mBackButton.isShortPressed(config, input))
+	{
+		goBack();
+		return true;
+	}
+
 	// Move selection fast using group (manufacturers)
 	if (mCarousel.isCarousel() || mCarousel.isTextList())
 	{
@@ -498,12 +504,6 @@ bool SystemView::input(InputConfig* config, Input input)
 			return true;
 		}
 
-		if (config->isMappedTo(BUTTON_BACK, input))
-		{
-			if (showNavigationBar())
-				return true;
-		}
-
 		if (config->isMappedTo("x", input))
 		{
 			mCarousel.setCursor(SystemData::getRandomSystem());
@@ -519,6 +519,15 @@ bool SystemView::input(InputConfig* config, Input input)
 	}
 
 	return GuiComponent::input(config, input);
+}
+
+void SystemView::goBack()
+{
+	// (without the sections there is no Home)
+	if (ViewController::get()->tabsEnabled())
+		ViewController::get()->goToTab(TAB_HOME);
+	else
+		showNavigationBar();
 }
 
 bool SystemView::showNavigationBar()
@@ -634,6 +643,9 @@ void SystemView::update(int deltaTime)
 	// search already bound to the short press.
 	if (mYButton.isLongPressed(deltaTime))
 		mCarousel.setCursor(SystemData::getRandomSystem());
+
+	if (mBackButton.isLongPressed(deltaTime) && mShowing)
+		showNavigationBar();
 }
 
 void SystemView::updateExtraTextBinding()
@@ -936,8 +948,12 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
 	}
 
-	if (SystemData::IsManufacturerSupported)
-		prompts.push_back(HelpPrompt("b", _("NAVIGATION BAR"), [&] { showNavigationBar(); }));
+	// (held, the navigation bar)
+	const bool home = ViewController::get()->tabsEnabled();
+	if (home && SystemData::IsManufacturerSupported)
+		prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME") + "/" + _("NAVIGATION BAR"), [&] { goBack(); }));
+	else if (home || SystemData::IsManufacturerSupported)
+		prompts.push_back(HelpPrompt(BUTTON_BACK, home ? _("HOME") : _("NAVIGATION BAR"), [&] { goBack(); }));
 
 #ifdef _ENABLE_FILEMANAGER_
 	if (UIModeController::getInstance()->isUIModeFull()) {
@@ -1607,7 +1623,13 @@ bool SystemView::onAction(const std::string& action)
 		return true;
 	}
 
-	if (action == "navigationbar" || action == "back")
+	if (action == "back")
+	{
+		goBack();
+		return true;
+	}
+
+	if (action == "navigationbar")
 	{
 		showNavigationBar();
 		return true;

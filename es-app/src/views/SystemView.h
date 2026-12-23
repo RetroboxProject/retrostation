@@ -96,6 +96,7 @@ private:
 
 	void	 showNetplay();
 	bool	 showNavigationBar();
+	void	 goBack(); // to Home
 	void	 showNavigationBar(const std::string& title, const std::function<std::string(SystemData* system)>& selector);
 
 	void	 populate();
@@ -126,6 +127,7 @@ private:
 	bool			mScreensaverActive;
 
 	MultiStateInput mYButton;
+	MultiStateInput mBackButton;
 
 	int				mLastCursor;
 
