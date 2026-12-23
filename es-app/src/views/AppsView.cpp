@@ -216,6 +216,12 @@ void AppsView::reload(const std::string& keepPath)
 		if (game->getHidden() && !showHidden)
 			continue;
 
+#ifdef __ANDROID__
+		// the settings of the system are in the menu of Start
+		if (Utils::String::startsWith(AndroidApps::componentOf(game), "com.android.settings/"))
+			continue;
+#endif
+
 		Item item;
 		item.game = game;
 		item.hidden = game->getHidden();

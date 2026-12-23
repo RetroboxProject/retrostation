@@ -29,7 +29,7 @@ static std::string defaultMenuIcon(const std::string& name)
 		{ "iconControllers", ":/menu/controllers.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
 		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
 		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
-		{ "iconQuit", ":/menu/quit.svg" }
+		{ "iconQuit", ":/menu/quit.svg" }, { "iconAndroid", ":/menu/android.svg" }
 	};
 
 	auto it = icons.find(name);
@@ -306,6 +306,8 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 			iconPath = ":/home.svg";
 		else if (iconName == "iconGame")
 			iconPath = ":/game.svg";
+		else if (iconName == "iconAndroid")
+			iconPath = ":/menu/android.svg";
 	}
 
 	if (iconPath.empty() && Renderer::ScreenSettings::fullScreenMenus())

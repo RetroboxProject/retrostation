@@ -75,6 +75,9 @@
 #include "Gamelist.h"
 #include "TextToSpeech.h"
 #include "Paths.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 #include <set>
 
 #if !WIN32
@@ -196,6 +199,12 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	// (the apps, the statistics and the gallery are views of their own, outside the library)
 	const MainScreen screen = ViewController::hasInstance() ? ViewController::get()->getScreen() : SCREEN_LIBRARY;
 	bool inLibraryless = ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_LIBRARY;
+
+#ifdef __ANDROID__
+	// (the drawer of the apps does not have them: see AppsView)
+	if (isFullUI && inLibraryless && screen == SCREEN_HOME)
+		addEntry(_("ANDROID SETTINGS"), false, [] { AndroidBridge::run("android-am start -a android.settings.SETTINGS"); }, "iconAndroid");
+#endif
 
 	// Where the main screen can go from here: not offered in Home, which has its own ways (the dock)
 	if (ViewController::hasInstance() && ViewController::get()->tabsEnabled() && screen != SCREEN_HOME)
