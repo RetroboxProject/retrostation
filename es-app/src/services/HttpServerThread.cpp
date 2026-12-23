@@ -792,6 +792,7 @@ void HttpServerThread::run()
 		});
 	});
 
+#ifdef HAVE_ROMM
 	mHttpServer->Get("/romm_sync", [this](const httplib::Request& req, httplib::Response& res)
 	{
 		if (!isAllowed(req, res))
@@ -814,6 +815,7 @@ void HttpServerThread::run()
 
 		res.set_content("OK", "text/plain");
 	});
+#endif
 
 	mHttpServer->Post("/messagebox", [this](const httplib::Request& req, httplib::Response& res)
 	{

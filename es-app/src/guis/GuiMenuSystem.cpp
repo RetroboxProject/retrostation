@@ -1351,8 +1351,6 @@ void GuiMenu::addMobileConfigSettings(GuiSettings* s)
 
 void GuiMenu::addKodiAndRommSettings(GuiSettings* s)
 {
-	Window* window = mWindow;
-
 	// KODI: the app Kodi.kodi of the apps is made (or deleted) when Retrobox starts
 #ifdef _ENABLE_KODI_
 	auto kodi = std::make_shared<SwitchComponent>(mWindow);
@@ -1362,10 +1360,13 @@ void GuiMenu::addKodiAndRommSettings(GuiSettings* s)
 #endif
 
 	// ROMM : shows the RomM menu, and RomM games once this device is paired and synchronized
+#ifdef HAVE_ROMM
+	Window* window = mWindow;
 	s->addSwitch(_("ENABLE ROMM INTEGRATION"), Romm::CONF_ENABLED, false, [window]
 	{
 		window->postToUiThread([window] { GuiRommSettings::onIntegrationToggled(window); });
 	});
+#endif
 }
 
 void GuiMenu::addBrightnessSettings(GuiSettings* s)

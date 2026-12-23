@@ -3,8 +3,6 @@
 #include "ContentInstaller.h"
 #endif
 #include "GameSession.h"
-#include "guis/GuiRommSettings.h"
-#include "romm/RommConfig.h"
 
 #include "components/OptionListComponent.h"
 #include "components/SliderComponent.h"

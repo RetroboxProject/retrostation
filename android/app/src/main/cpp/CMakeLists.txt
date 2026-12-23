@@ -43,6 +43,8 @@ else()
     set(NO_VLC ON CACHE BOOL "" FORCE)       # no libVLC: videos use MediaCodec (see es-core/CMakeLists.txt)
     set(NO_CURL ON CACHE BOOL "" FORCE)      # no libcurl: HttpReqAndroid.cpp (HttpURLConnection through the bridge)
     set(NO_OPENSSL ON CACHE BOOL "" FORCE)   # no phone configuration page
+    set(NO_ROMM ON CACHE BOOL "" FORCE)      # integrations of the PC that make no sense here: RomM...
+    set(DISABLE_KODI ON CACHE BOOL "" FORCE) # ...and Kodi, which is one more app of the drawer
 
     # ScreenScraper: the login is compiled into libmain.so exactly as in the Linux builds
     # (scripts/build.sh): the same -D variables reach the root project through this one.

@@ -414,6 +414,11 @@ endif()
 #-------------------------------------------------------------------------------
 # define target
 include_directories(${COMMON_INCLUDE_DIRS} ${CMAKE_CURRENT_SOURCE_DIR}/src)
+if(NO_ROMM)
+	# The rest of the code asks it for things all over the place: a stand-in answers that there is nothing
+	list(FILTER ES_SOURCES EXCLUDE REGEX "/(romm/|guis/GuiRomm)")
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommStub.cpp)
+endif()
 if(BATOCERA)
 	LIST(APPEND ES_HEADERS
 		${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControlCenter.h

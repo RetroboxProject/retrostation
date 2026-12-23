@@ -20,6 +20,7 @@ option(NO_OPENSSL "Set to ON to build without OpenSSL: no phone configuration pa
 option(NO_CURL "Set to ON to build without libcurl: every HTTP request fails" OFF)
 option(NO_VLC "Set to ON to build without libVLC: videos show their snapshot only" OFF)
 option(NO_FREEIMAGE "Set to ON to decode and write images with stb only (no FreeImage)" OFF)
+option(NO_ROMM "Set to ON to build without the RomM integration" OFF)
 option(BCM "BCM host" OFF)
 
 option(BATOCERA "Set to ON to enable BATOCERA specific code" OFF)
@@ -121,6 +122,10 @@ if(DISABLE_KODI)
   MESSAGE("Kodi disabled")
 else()
   add_definitions(-D_ENABLE_KODI_)
+endif()
+
+if(NOT NO_ROMM)
+  add_definitions(-DHAVE_ROMM)
 endif()
 
 # batocera / file manager f1 button

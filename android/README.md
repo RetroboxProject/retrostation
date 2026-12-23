@@ -39,6 +39,8 @@ provides GLES 3 and EGL. What Android cannot use is switched off, each with a st
 | `NO_FREEIMAGE` | `stb_image` and `stb_image_write` decode and write the images (PNG, JPEG, BMP, GIF; no WebP or APNG) |
 | `NO_VLC` | `VideoVlcComponentStub.cpp`: a video element shows its snapshot only |
 | `NO_CURL` | `HttpURLConnection` through the bridge (`HttpReqAndroid.cpp`, `HttpClient.kt`): the network works on Android without libcurl |
+| `NO_ROMM` | `romm/RommStub.cpp`: the RomM integration is not in the app |
+| `DISABLE_KODI` | nothing: Kodi is one more app of the drawer |
 | `NO_OPENSSL` | `MobileConfigServerStub.cpp`: the phone configuration page is unavailable |
 | (ALSA) | `VolumeControlAndroid.cpp`: the system owns the volume |
 
