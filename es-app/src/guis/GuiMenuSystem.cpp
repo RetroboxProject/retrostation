@@ -1934,6 +1934,9 @@ void GuiMenu::openSystemSettings()
 	// System informations
 	s->addEntry(_("INFORMATION"), true, [this] { openSystemInformations(); });
 
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::PDFEXTRACTION) && Utils::FileSystem::exists(Paths::getUserManualPath()))
+		s->addEntry(_("VIEW USER MANUAL"), false, [window] { GuiImageViewer::showPdf(window, Paths::getUserManualPath()); });
+
 	addLanguageSettings(s);
 	addKeyboardSettings(s);
 	addTimezoneSettings(s);

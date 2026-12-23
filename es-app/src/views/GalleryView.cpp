@@ -3,7 +3,6 @@
 
 #include "guis/GuiGalleryCalendar.h"
 #include "guis/GuiGameOptions.h"
-#include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
 #include "Settings.h"
 #include "guis/GuiImageViewer.h"
@@ -704,8 +703,6 @@ void GalleryView::openOptions()
 			self->openCalendar();
 		});
 	}
-
-	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
 	mWindow->pushGui(s);
 }

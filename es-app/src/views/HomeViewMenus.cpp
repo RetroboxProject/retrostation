@@ -16,22 +16,6 @@ void HomeView::openMenu()
 	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
 	s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); });
 
-	s->addEntry(_("RESET TILES"), false, [this, s]
-	{
-		HomeView* self = this;
-		std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
-		HomeLayout::ensureNowPlaying(fresh);
-		HomeLayout::save(HomeLayout::tilesDir(), fresh);
-		s->close();
-		self->mTileSelected = 0;
-		self->mCursorCol = 0;
-		self->mCursorRow = 0;
-		self->mScroll = 0;
-		self->reloadTiles();
-		self->relayoutTiles();
-	});
-
-
 	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); });
 
 	// what Home is called at the top of the dashboard
@@ -51,10 +35,30 @@ void HomeView::openMenu()
 			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("HOME NAME"), current, set, false));
 	});
 
-	// the same quick access as the menu of Select of the systems (the song, the screensaver, the manual, the plane mode)
 	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openMenu(); });
 
+	s->addGroup(_("TOOLS"));
+	s->addEntry(_("RESET TILES"), false, [this]
+	{
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"),
+			_("YES"), [this] { closeMenusThen([this] { resetTiles(); }); }, _("NO"), nullptr));
+	});
+
 	mWindow->pushGui(s);
+}
+
+void HomeView::resetTiles()
+{
+	std::vector<HomeLayout::Tile> fresh = HomeLayout::defaults();
+	HomeLayout::ensureNowPlaying(fresh);
+	HomeLayout::save(HomeLayout::tilesDir(), fresh);
+
+	mTileSelected = 0;
+	mCursorCol = 0;
+	mCursorRow = 0;
+	mScroll = 0;
+	reloadTiles();
+	relayoutTiles();
 }
 
 // The settings of the background: which one, or how they cycle

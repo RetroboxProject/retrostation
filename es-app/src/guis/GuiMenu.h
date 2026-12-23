@@ -38,15 +38,15 @@ public:
 
         void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
-        static void openQuitMenu_static(Window *window, bool quickAccessMenu = false, bool animate = true, bool withQuit = true);
+        static void openQuitMenu_static(Window* window);
 
-        // The entries of the quick access menu, to add to another menu of Select
+        // The quick access: the song that plays and the screensaver, in the menu of Select of the first screen
         static void addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen);
 
         static void popSystemConfigurationGui(Window* mWindow, SystemData *systemData);
         static void popGameConfigurationGui(Window* mWindow, FileData* fileData);
 
-        static void openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme = "");
+        static void openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, SystemData* system = nullptr);
 
         static void updateGameLists(Window* window, bool confirm = true);
 

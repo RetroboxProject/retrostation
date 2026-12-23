@@ -667,7 +667,7 @@ static void addSystemGamelistOptions(Window* mWindow, GuiSettings* themeconfig, 
 	}
 }
 
-void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, const std::string systemTheme)
+void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, SystemData* system)
 {
 	if (theme_set != nullptr && Settings::getInstance()->getString("ThemeSet") != theme_set->getSelected())
 	{
@@ -677,10 +677,10 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 
 	Window* window = mWindow;
 
-	// (only what is of one system, asked for from its list, needs the system)
-	auto system = systemTheme.empty() ? nullptr : ViewController::get()->getState().getSystem();
-	auto theme = themeToConfigure();
-	if (theme == nullptr || (system == nullptr && !systemTheme.empty()))
+	// (without a system it is the theme itself; with one, only what is different in it)
+	const std::string systemTheme = system != nullptr ? system->getThemeFolder() : "";
+	auto theme = system != nullptr ? system->getTheme() : themeToConfigure();
+	if (theme == nullptr)
 	{
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("THERE IS NO THEME TO CONFIGURE HERE"), _("OK")));
 		return;

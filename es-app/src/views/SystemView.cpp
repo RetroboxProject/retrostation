@@ -3,6 +3,7 @@
 
 #include "animations/LambdaAnimation.h"
 #include "guis/GuiMsgBox.h"
+#include "guis/GuiSettings.h"
 #include "views/UIModeController.h"
 #include "views/ViewController.h"
 #include "Log.h"
@@ -512,7 +513,7 @@ bool SystemView::input(InputConfig* config, Input input)
 
 		if (config->isMappedTo("select", input))
 		{
-			GuiMenu::openQuitMenu_static(mWindow, true, true, false); // (no way out of ES or to turn off from here)
+			openOptions();
 			return true;
 		}
 
@@ -926,6 +927,39 @@ void SystemView::renderBackground(const Transform4x4f& parentTrans)
 		sb->render(parentTrans);
 }
 
+// Whether Select has something to show: the options are not for the restricted modes, and the quick access is in Home (without
+// Home this is the first screen)
+static bool hasOptions()
+{
+	return UIModeController::getInstance()->isUIModeFull() || !ViewController::get()->tabsEnabled();
+}
+
+// Select: the options of the system under the cursor
+void SystemView::openOptions()
+{
+	SystemData* system = getSelected();
+	if (system == nullptr || !hasOptions())
+		return;
+
+	auto s = new GuiSettings(mWindow, _("OPTIONS"), "", nullptr, true);
+	s->setCloseButton("select");
+
+	if (UIModeController::getInstance()->isUIModeFull())
+	{
+		s->addGroup(Utils::String::toUpper(system->getFullName()));
+
+		if (ApiSystem::hasLauncherSettings() && system->isGameSystem() && !system->isCollection() && (system->hasFeatures() || system->hasEmulatorSelection()))
+			s->addEntry(_("ADVANCED SYSTEM OPTIONS"), true, [this, system] { GuiMenu::popSystemConfigurationGui(mWindow, system); });
+
+		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); });
+	}
+
+	if (!ViewController::get()->tabsEnabled())
+		GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
+
+	mWindow->pushGui(s);
+}
+
 std::vector<HelpPrompt> SystemView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mCarousel.getHelpPrompts();
@@ -947,6 +981,9 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 		else
 			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
 	}
+
+	if (hasOptions())
+		prompts.push_back(HelpPrompt("select", _("OPTIONS"), [this] { openOptions(); }));
 
 	// (held, the navigation bar)
 	const bool home = ViewController::get()->tabsEnabled();

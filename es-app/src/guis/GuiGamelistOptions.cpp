@@ -236,7 +236,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 
 			mMenu.addEntry(_("VIEW CUSTOMIZATION"), true, [this, system]()
 			{
-				GuiMenu::openThemeConfiguration(mWindow, this, nullptr, system->getThemeFolder());
+				GuiMenu::openThemeConfiguration(mWindow, this, nullptr, system);
 			});
 		}
 

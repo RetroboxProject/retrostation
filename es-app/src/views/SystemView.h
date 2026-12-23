@@ -76,6 +76,7 @@ public:
 protected:
 	//virtual void onCursorChanged(const CursorState& state) override;
 	void onCursorChanged(const CursorState& state);
+	void openOptions();
 	SystemData* getSelected();
 
 private:

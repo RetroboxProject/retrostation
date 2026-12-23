@@ -580,6 +580,14 @@ void GuiMenu::openNetworkSettings(bool selectWifiEnable)
 
 	s->addGroup(_("SETTINGS"));
 
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::WRITEPLANEMODE))
+	{
+		auto planeMode = std::make_shared<SwitchComponent>(mWindow);
+		planeMode->setState(ApiSystem::getInstance()->isPlaneMode());
+		s->addWithLabel(_("PLANE MODE"), planeMode);
+		planeMode->setOnChangedCallback([state = planeMode.get()] { ApiSystem::getInstance()->setPlaneMode(state->getState()); });
+	}
+
 #if !WIN32
 	// Hostname
 	s->addInputTextConfigRow(_("HOSTNAME"), "system.hostname", false);

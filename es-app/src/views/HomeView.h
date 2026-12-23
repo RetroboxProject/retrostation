@@ -130,6 +130,7 @@ private:
 	HomeLayout::Tile mWidgetPending;
 	int mWidgetPollMs = 0;
 	void openWallpaperMenu();
+	void resetTiles();
 	void openWallpaperPicker();
 	void openShortcutPicker(GuiSettings* parent = nullptr);
 	void addTile(const HomeLayout::Tile& tile);

@@ -606,27 +606,6 @@ void AppsView::openMenu()
 	// the apps that were hidden from the drawer (each one is hidden or shown in its own menu, holding A)
 	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); });
 
-	// the categories
-	if (mSections.size() > 1)
-	{
-		auto category = std::make_shared<OptionListComponent<int>>(mWindow, _("CATEGORY"), false);
-		for (int i = 0; i < (int)mSections.size(); i++)
-			category->add(mSections[i].label, i, i == mSection);
-
-		s->addWithLabel(_("CATEGORY"), category);
-		s->addSaveFunc([this, category]
-		{
-			if (category->getSelected() != mSection)
-				selectSection(category->getSelected());
-		});
-	}
-
-	s->addEntry(_("SEARCH"), false, [this, s]
-	{
-		s->close();
-		openSearch();
-	});
-
 	// the order of the drawer (on Android the starts of an app are not counted yet, so those two orders are not offered there)
 	{
 		std::vector<std::pair<std::string, std::string>> sorts;
@@ -665,9 +644,6 @@ void AppsView::openMenu()
 		reload(); // (the order may have changed)
 		mShownScroll = mScroll;
 	});
-
-	// the same quick access as the menu of Select of the systems (the song, the screensaver, the manual, the plane mode)
-	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openMenu(); });
 
 	mWindow->pushGui(s);
 }

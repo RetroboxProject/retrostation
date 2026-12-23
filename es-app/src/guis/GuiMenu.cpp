@@ -500,11 +500,10 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 
 void GuiMenu::openQuitMenu()
 {
-  GuiMenu::openQuitMenu_static(mWindow, false, false);
+	GuiMenu::openQuitMenu_static(mWindow);
 }
 
-// What is quick to reach from the menus of Select: the song that plays, the screensaver, the manual and the plane
-// mode. `reopen` shows the menu again when one of them changes it (the song).
+// `reopen` shows the menu again when one of them changes it (the song)
 void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen)
 {
     		s->addGroup(_("QUICK ACCESS"));
@@ -607,43 +606,11 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
 				delete s;
 
 			}, "iconScraper", true);
-
-		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::PDFEXTRACTION) && Utils::FileSystem::exists(Paths::getUserManualPath()))
-		{
-			s->addEntry(_("VIEW USER MANUAL"), false, [s, window]
-				{
-					GuiImageViewer::showPdf(window, Paths::getUserManualPath());
-					delete s;
-				}, "iconManual");
-		}
-
-		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::WRITEPLANEMODE))
-		{
-			if (ApiSystem::getInstance()->isPlaneMode())
-			{
-				s->addEntry(_("DISABLE PLANE MODE"), false, [window, s]
-					{
-						ApiSystem::getInstance()->setPlaneMode(false);
-						delete s;
-					}, "iconPlanemode");
-			}
-			else
-			{
-				s->addEntry(_("ENABLE PLANE MODE"), false, [window, s]
-					{
-						ApiSystem::getInstance()->setPlaneMode(true);
-						delete s;
-					}, "iconPlanemode");
-			}
-		}
-
-	// the lists of games are read again from the folders, and every view (Home, the library, the apps) is made again
-	s->addEntry(_("UPDATE GAMELISTS"), false, [window] { updateGameLists(window); });
 }
 
-void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool animate, bool withQuit)
+void GuiMenu::openQuitMenu_static(Window* window)
 {
-	if (!quickAccessMenu && Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
+	if (Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
 	{
 		window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
 			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
@@ -651,61 +618,44 @@ void GuiMenu::openQuitMenu_static(Window *window, bool quickAccessMenu, bool ani
 		return;
 	}
 
-	auto s = new GuiSettings(window, (quickAccessMenu ? _("QUICK ACCESS") : _("QUIT")).c_str(), "", nullptr, true);
+	auto s = new GuiSettings(window, _("QUIT").c_str(), "", nullptr, true);
 	s->setCloseButton("select");
-	if (quickAccessMenu)
-		s->setTag("statusmenu");
 
+	s->addEntry(_("RESTART SYSTEM"), false, [window] {
+		window->pushGui(new GuiMsgBox(window, _("REALLY RESTART?"),
+			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); },
+			_("NO"), nullptr));
+	}, "iconRestart");
 
-	if (quickAccessMenu)
-		addQuickAccessEntries(s, window, [window, withQuit] { openQuitMenu_static(window, true, false, withQuit); });
-
-	if (withQuit)
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
 	{
-		if (quickAccessMenu)
-			s->addGroup(_("QUIT"));
-
-		s->addEntry(_("RESTART SYSTEM"), false, [window] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY RESTART?"),
-				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); },
-				_("NO"), nullptr));
-		}, "iconRestart");
-
-		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
-		{
-			s->addEntry(_("SUSPEND SYSTEM"), false, [window, s] {
-				window->pushGui(new GuiMsgBox(window, _("REALLY SUSPEND ?"),
-					_("YES"), [s] { s->close(); ApiSystem::getInstance()->suspend(); },
-					_("NO"), nullptr));
-			}, "iconFastShutdown");
-		}
-
-		s->addEntry(_("SHUTDOWN SYSTEM"), false, [window] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN?"),
-				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::SHUTDOWN); },
-				_("NO"), nullptr));
-		}, "iconShutdown");
-
-		s->addWithDescription(_("FAST SHUTDOWN SYSTEM"),_("Shutdown without saving metadata."), nullptr, [window] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN WITHOUT SAVING METADATA?"),
-				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::FAST_SHUTDOWN); },
+		s->addEntry(_("SUSPEND SYSTEM"), false, [window, s] {
+			window->pushGui(new GuiMsgBox(window, _("REALLY SUSPEND ?"),
+				_("YES"), [s] { s->close(); ApiSystem::getInstance()->suspend(); },
 				_("NO"), nullptr));
 		}, "iconFastShutdown");
-
-		if (Settings::getInstance()->getBool("ShowExit"))
-		{
-			s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
-				window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
-					_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
-					_("NO"), nullptr));
-			}, "iconQuit");
-		}
 	}
 
-	if (quickAccessMenu && animate)
-		s->getMenu().animateTo(Vector2f((Renderer::getScreenWidth() - s->getMenu().getSize().x()) / 2, (Renderer::getScreenHeight() - s->getMenu().getSize().y()) / 2));
-	else if (quickAccessMenu)
-		s->getMenu().setPosition((Renderer::getScreenWidth() - s->getMenu().getSize().x()) / 2, (Renderer::getScreenHeight() - s->getMenu().getSize().y()) / 2);
+	s->addEntry(_("SHUTDOWN SYSTEM"), false, [window] {
+		window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN?"),
+			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::SHUTDOWN); },
+			_("NO"), nullptr));
+	}, "iconShutdown");
+
+	s->addWithDescription(_("FAST SHUTDOWN SYSTEM"),_("Shutdown without saving metadata."), nullptr, [window] {
+		window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN WITHOUT SAVING METADATA?"),
+			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::FAST_SHUTDOWN); },
+			_("NO"), nullptr));
+	}, "iconFastShutdown");
+
+	if (Settings::getInstance()->getBool("ShowExit"))
+	{
+		s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
+			window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
+				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
+				_("NO"), nullptr));
+		}, "iconQuit");
+	}
 
 	window->pushGui(s);
 }
