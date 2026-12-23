@@ -66,8 +66,10 @@ for link in /usr/bin/retrostation /usr/bin/retrobox-emulationstation; do
     [[ "$(readlink "${link}")" == "${BIN}" ]] || fail "${link} does not point to ${BIN}"
 done
 [[ -n "$(ls -A /opt/retrobox/frontend/resources 2>/dev/null)" ]] || fail "resources/ is empty"
-[[ -n "$(find /opt/retrobox/frontend/locale -name '*.mo' 2>/dev/null | head -1)" ]] \
-    || fail "no compiled translations in locale/"
+# The translations are read as they are (es-core/src/LocaleES.cpp): the texts, and the names of the days and months.
+for f in lang/es/LC_MESSAGES/emulationstation2.po calendar.tsv; do
+    [[ -s "/opt/retrobox/frontend/locale/${f}" ]] || fail "locale/${f} is missing"
+done
 
 # Licence notices must travel with the binary (checked in the package itself).
 DOC=/usr/share/doc/retrostation
