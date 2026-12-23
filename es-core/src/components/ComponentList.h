@@ -150,7 +150,7 @@ private:
 	float mSelectorBarOffset;
 	float mCameraOffset;
 
-	ComponentListFlags::UpdateType mUpdateType;
+	ComponentListFlags::UpdateType mUpdateType = ComponentListFlags::UpdateType::UPDATE_WHEN_SELECTED;
 
 	std::function<void(CursorState state)> mCursorChangedCallback;
 

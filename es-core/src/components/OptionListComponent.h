@@ -193,7 +193,7 @@ private:
 				});
 			}
 
-			if (Renderer::ScreenSettings::fullScreenMenus())
+			if (Renderer::ScreenSettings::fullScreenMenusOption())
 				mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
 			else
 				mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
@@ -237,6 +237,7 @@ public:
 		mText.setFont(theme->Text.font);
 		mText.setColor(theme->Text.color);
 		mText.setHorizontalAlignment(ALIGN_CENTER);
+		mText.setMarquee(0, 1.0f);
 
 		addChild(&mText);
 
@@ -327,6 +328,22 @@ public:
 		mLeftArrow.setPosition(0, (mSize.y() - mLeftArrow.getSize().y()) / 2);
 		mText.setPosition(mLeftArrow.getPosition().x() + mLeftArrow.getSize().x(), (mSize.y() - mText.getSize().y()) / 2);
 		mRightArrow.setPosition(mText.getPosition().x() + mText.getSize().x(), (mSize.y() - mRightArrow.getSize().y()) / 2);
+		fitText();
+	}
+
+	// (what does not fit in the row moves while it is selected)
+	void onFocusGained() override
+	{
+		GuiComponent::onFocusGained();
+		mFocused = true;
+		fitText();
+	}
+
+	void onFocusLost() override
+	{
+		GuiComponent::onFocusLost();
+		mFocused = false;
+		fitText();
 	}
 
 	// A row that does not apply right now: the buttons that would change it ask this first (it tells why and says yes to stop them)
@@ -599,6 +616,14 @@ public:
 
 private:	
 	std::function<void(T& data, ComponentListRow& row)> mAddRowCallback;
+
+	bool mFocused = false;
+
+	void fitText()
+	{
+		const bool fits = mText.getFont()->sizeText(mText.getValue()).x() <= mText.getSize().x() + 1;
+		mText.setAutoScroll(mFocused && !fits ? TextComponent::AutoScrollType::HORIZONTAL : TextComponent::AutoScrollType::NONE);
+	}
 
 	unsigned int getSelectedId()
 	{

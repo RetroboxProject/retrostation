@@ -109,6 +109,7 @@ private:
 	float getPageTop() const;
 	float getTitleHeight() const;
 	void updateTitleRows();
+	void fitTitle();
 
 	NinePatchComponent mBackground;
 	ComponentGrid mGrid;

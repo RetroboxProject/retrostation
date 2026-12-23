@@ -16,6 +16,7 @@
 // the title and the help over darker bands and the list between them, where UiMetrics says for all the screens. The title starts at
 // the margin, and the names of the groups and the entries a padding further in.
 static float pagePadding() { return std::round(Renderer::getScreenWidth() * 0.02f); }
+static float windowPadding() { return Renderer::getScreenWidth() * 0.012f; } // (of the title)
 static float pageGap() { return std::round(Renderer::getScreenHeight() * 0.02f); }
 static float pageRowHeight() { return std::round(Renderer::getScreenHeight() * 0.078f); }
 
@@ -76,6 +77,7 @@ MenuComponent::MenuComponent(Window* window,
 	// set up title
 	mTitle = std::make_shared<TextComponent>(mWindow);
 	mTitle->setColor(theme->Title.color); // 0x555555FF
+	mTitle->setMarquee(0, 1.0f);
 
 	if (theme->Title.selectorColor != 0x555555FF)
 	{
@@ -131,14 +133,13 @@ MenuComponent::MenuComponent(Window* window,
 
 void MenuComponent::applyPageStyle()
 {
-	const float padding = mPageStyle ? pagePadding() : 0.0f;
 	const Alignment alignment = !mPageStyle ? ALIGN_CENTER : EsLocale::isRTL() ? ALIGN_RIGHT : ALIGN_LEFT;
 
 	for (auto& text : { mTitle, mSubtitle })
 		if (text != nullptr)
 		{
 			text->setHorizontalAlignment(alignment);
-			text->setPadding(Vector4f::Zero());
+			text->setPadding(mPageStyle ? Vector4f::Zero() : Vector4f(windowPadding(), 0.0f, windowPadding(), 0.0f));
 		}
 
 	mTitle->setFont(ThemeData::getMenuTheme()->Title.font);
@@ -165,8 +166,8 @@ void MenuComponent::applyPageStyle()
 
 	mBackground.setVisible(!mPageStyle); // (the panel of a page is flat)
 
-	if (mPageStyle)
-		mList->setRowMetrics(padding, pageRowHeight(), UiMetrics::pageMargin());
+	if (mPageStyle || Renderer::ScreenSettings::fullScreenMenusOption())
+		mList->setRowMetrics(pagePadding(), pageRowHeight(), mPageStyle ? UiMetrics::pageMargin() : 0.0f);
 	else
 		mList->setRowMetrics(10.0f, 0.0f);
 }
@@ -191,6 +192,14 @@ void MenuComponent::updateTitleRows()
 
 	mHeaderGrid->setRowHeightPerc(0, mSubtitle != nullptr ? title / getTitleHeight() : 1);
 	mHeaderGrid->setRowHeightPerc(1, 0);
+}
+
+// A title that is wider than the menu moves
+void MenuComponent::fitTitle()
+{
+	const Vector4f& padding = mTitle->getPadding();
+	const bool fits = mTitle->getFont()->sizeText(mTitle->getText()).x() <= mTitle->getSize().x() - padding.x() - padding.z() + 1;
+	mTitle->setAutoScroll(fits ? TextComponent::AutoScrollType::NONE : TextComponent::AutoScrollType::HORIZONTAL);
 }
 
 void MenuComponent::setPageStyle(bool enabled)
@@ -437,6 +446,8 @@ void MenuComponent::setTitle(const std::string& title, const std::shared_ptr<Fon
 	
 	if (font != nullptr)
 		mTitle->setFont(font);
+
+	fitTitle();
 }
 
 void MenuComponent::setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle)
@@ -544,7 +555,7 @@ void MenuComponent::updateSize()
 		return;
 	}
 
-	const float maxHeight = std::min(Renderer::getScreenHeight() * 0.75f, mMaxHeight <= 0 ? Renderer::getScreenHeight() * 0.75f : mMaxHeight);
+	const float maxHeight = mMaxHeight <= 0 ? UiMetrics::windowHeight() : std::min(UiMetrics::windowHeight(), mMaxHeight);
 
 	float height = TITLE_HEIGHT + mList->getTotalRowHeight() + getButtonGridHeight() + 2;
 	if (mTabs != nullptr && mTabs->size())
@@ -565,20 +576,13 @@ void MenuComponent::updateSize()
 		}
 	}
 
-	const float width = std::min(Renderer::getScreenWidth() * 0.66f, std::min((float)Renderer::getScreenHeight(), Renderer::getScreenWidth() * 0.90f) * UiMetrics::windowScale());
-	setSize(width, height);
+	setSize(UiMetrics::windowWidth(), height);
 	
 	if (mTitleImage != nullptr && mTitle != nullptr && mTitle->isVisible())
 	{
-		float pad = Renderer::getScreenWidth() * 0.012;
-		mTitle->setPadding(Vector4f(pad, 0.0f, pad, 0.0f));
 		mTitle->setHorizontalAlignment(ALIGN_LEFT);
-
 		if (mSubtitle != nullptr)
-		{
-			mSubtitle->setPadding(Vector4f(pad, 0.0f, pad, 0.0f));
 			mSubtitle->setHorizontalAlignment(ALIGN_LEFT);
-		}
 	}
 }
 
@@ -611,6 +615,8 @@ void MenuComponent::onSizeChanged()
 		mGrid.setPosition(0, 0);
 		mGrid.setSize(mSize);
 	}
+
+	fitTitle();
 
 	// Fix size if the Title Image replaces the title
 	if (mTitleImage != nullptr && (mTitle == nullptr || !mTitle->isVisible()))

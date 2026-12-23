@@ -594,7 +594,7 @@ private:
 	std::map<std::string, std::string> mSubsetDefault;
 
 	static std::shared_ptr<ThemeData::ThemeMenu> mMenuTheme;
-	enum MenuVariant { WINDOW, PAGE, WINDOW_OVER_PAGE, MENU_VARIANTS };
+	enum MenuVariant { WINDOW, PAGE, MENU_VARIANTS };
 	static std::shared_ptr<ThemeData::ThemeMenu> mMenuVariants[MENU_VARIANTS]; // (the same one, with the fonts of each)
 	static int mPopups;
 	static ThemeData* mDefaultTheme;	

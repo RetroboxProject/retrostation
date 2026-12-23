@@ -897,15 +897,17 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 		}
 	}
 
-	const MenuVariant wanted = !Renderer::ScreenSettings::fullScreenMenus() ? WINDOW : mPopups > 0 ? WINDOW_OVER_PAGE : PAGE;
+	const MenuVariant wanted = Renderer::ScreenSettings::fullScreenMenus() && mPopups == 0 ? PAGE : WINDOW;
 	auto& variant = mMenuVariants[wanted];
 	if (variant == nullptr)
 	{
 		variant = std::make_shared<ThemeData::ThemeMenu>(*mMenuTheme);
-		if (wanted != WINDOW)
+		if (Renderer::ScreenSettings::fullScreenMenusOption())
+		{
 			variant->setPageFonts();
-		if (wanted != PAGE)
-			variant->scaleFonts(UiMetrics::windowScale());
+			if (wanted == WINDOW)
+				variant->scaleFonts(UiMetrics::WINDOW_TEXT);
+		}
 	}
 
 	return variant;
@@ -2712,9 +2714,8 @@ void ThemeData::ThemeMenu::setPageFonts()
 
 void ThemeData::ThemeMenu::scaleFonts(float factor)
 {
-	if (factor != 1.0f)
-		for (auto font : { &Title.font, &Text.font, &TextSmall.font, &Group.font, &Footer.font })
-			*font = UiMetrics::inPixels((*font)->getPath(), std::round((*font)->getSize() * factor));
+	for (auto font : { &Title.font, &Text.font, &TextSmall.font, &Group.font, &Footer.font })
+		*font = UiMetrics::inPixels((*font)->getPath(), std::round((*font)->getSize() * factor));
 }
 
 void ThemeData::setDefaultTheme(ThemeData* theme) 

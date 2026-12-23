@@ -6,6 +6,7 @@
 #include "resources/ResourceManager.h"
 #include "LocaleES.h"
 #include "TextToSpeech.h"
+#include "UiMetrics.h"
 
 #define HORIZONTAL_PADDING_PX  (Renderer::getScreenWidth()*0.01)
 
@@ -33,7 +34,7 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 
 	mBackground.applyMenuBackground(theme->Background);
 
-	float width = Renderer::getScreenWidth() * 0.6f; // max width
+	float width = std::max(Renderer::getScreenWidth() * 0.6f, UiMetrics::windowWidth()); // max width
 	float minWidth = Renderer::getScreenWidth() * 0.3f; // minimum width
 	
 	mImage = nullptr;
@@ -151,11 +152,13 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 	
 	float msgHeight = Math::max(Font::get(FONT_SIZE_LARGE)->getHeight(), mMsg->getSize().y()*1.225f);
 	
-	if (msgHeight + mButtonGrid->getSize().y() > Renderer::getScreenHeight())
+	const float maxHeight = Renderer::ScreenSettings::fullScreenMenusOption() ? UiMetrics::windowHeight() : (float)Renderer::getScreenHeight();
+	if (msgHeight + mButtonGrid->getSize().y() > maxHeight)
 	{
-		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-		if (mImage != nullptr)
-			mMsg->setSize(Renderer::getScreenWidth() - mImage->getSize().x() - 4* HORIZONTAL_PADDING_PX, 0);
+		// (as large as it can be, and the text goes up by itself)
+		mMsg->setVerticalAlignment(ALIGN_TOP);
+		mMsg->setAutoScroll(TextComponent::AutoScrollType::VERTICAL);
+		setSize(Renderer::ScreenSettings::fullScreenMenusOption() ? width + HORIZONTAL_PADDING_PX * 2 : Renderer::getScreenWidth(), maxHeight);
 	}
 	else
 		setSize(width + HORIZONTAL_PADDING_PX*2, msgHeight + mButtonGrid->getSize().y());

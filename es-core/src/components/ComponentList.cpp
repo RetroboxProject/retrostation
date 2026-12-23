@@ -539,7 +539,9 @@ void ComponentList::updateElementSize(const ComponentListRow& row)
 	if (row.group)
 		row.elements.front().component->setPadding(Vector4f(mRowPadding, 0, mRowPadding, 0));
 
-	float width = mSize.x() - (row.selectable ? 2 * mRowPadding : 0);
+	const float room = mSize.x() - (row.selectable ? 2 * mRowPadding : 0);
+	float width = room;
+	std::shared_ptr<GuiComponent> widest;
 	std::vector< std::shared_ptr<GuiComponent> > resizeVec;
 
 	for(auto it = row.elements.cbegin(); it != row.elements.cend(); it++)
@@ -547,7 +549,19 @@ void ComponentList::updateElementSize(const ComponentListRow& row)
 		if(it->resize_width)
 			resizeVec.push_back(it->component);
 		else
+		{
 			width -= it->component->getSize().x();
+			if (widest == nullptr || it->component->getSize().x() > widest->getSize().x())
+				widest = it->component;
+		}
+	}
+
+	// a value that is too long leaves some of the row to its name (it is cut, and moves when it is selected)
+	const float least = room * 0.4f;
+	if (room > 0 && !resizeVec.empty() && widest != nullptr && width < least && widest->getSize().x() > least - width)
+	{
+		widest->setSize(widest->getSize().x() - (least - width), widest->getSize().y());
+		width = least;
 	}
 
 	// redistribute the "unused" width equally among the components with resize_width set to true
