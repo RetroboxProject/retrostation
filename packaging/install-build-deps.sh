@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the build dependencies for the distro family we are running on.
 #
-#   scripts/install-build-deps.sh        (as root, inside a build container)
+#   packaging/install-build-deps.sh        (as root, inside a build container)
 #
 # Debian/Ubuntu: apt. Fedora: dnf, after enabling RPM Fusion (free), which is
 # where libvlc lives.

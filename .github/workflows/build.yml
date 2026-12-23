@@ -12,7 +12,7 @@ name: Build packages
 #   release of that tag (tick "prerelease" for a pre-release);
 # * run by hand with no version, it only builds and tests.
 #
-# The distributions are resolved on every run (scripts/resolve-matrix.py), so
+# The distributions are resolved on every run (.github/scripts/resolve-matrix.py), so
 # the workflow never needs editing when a new one is released.
 #
 # APK signature: the repository secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
@@ -21,7 +21,7 @@ name: Build packages
 #
 # ScreenScraper: when the repository secret SCREENSCRAPER_DEV_LOGIN
 # ("devid=<ID>&devpassword=<PASSWORD>") exists, every build compiles the
-# ScreenScraper scraper in (scripts/build.sh; the APKs through
+# ScreenScraper scraper in (packaging/build.sh; the APKs through
 # android/app/build.gradle.kts) and the smoke test requires it.
 on:
   push:
@@ -67,7 +67,7 @@ jobs:
 
       - name: Resolve distributions
         id: matrix
-        run: scripts/resolve-matrix.py
+        run: .github/scripts/resolve-matrix.py
 
       # The version is passed to every builder: the one asked for by hand, else
       # the continuous one (the last release's number plus the UTC timestamp).
@@ -124,7 +124,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install build dependencies
-        run: scripts/install-build-deps.sh
+        run: packaging/install-build-deps.sh
 
       # The secret is masked as a whole by GitHub; mask its two values too, in
       # case a compiler error prints the command line with the login in it.
@@ -141,13 +141,13 @@ jobs:
       - name: Build
         env:
           SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
-        run: scripts/build.sh
+        run: packaging/build.sh
 
       - name: Package
         env:
           PKG_VERSION: ${{ needs.resolve.outputs.version }}
           KIND: ${{ matrix.kind }}
-        run: scripts/build-"${KIND}".sh . dist
+        run: packaging/build-"${KIND}".sh . dist
 
       - name: Upload the package
         uses: actions/upload-artifact@v7

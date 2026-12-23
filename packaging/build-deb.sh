@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the .deb from a built checkout.
 #
-#   scripts/build-deb.sh SRC OUTDIR
+#   packaging/build-deb.sh SRC OUTDIR
 #
 # Environment: PKG_VERSION  the version (workflow: continuous-version.sh, or the
 #                           release tag without its "v"; default: continuous-style)
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-# shellcheck source=scripts/common.sh
+# shellcheck source=packaging/common.sh
 . "${HERE}/common.sh"
 
 SRC="${1:?usage: build-deb.sh SRC OUTDIR}"

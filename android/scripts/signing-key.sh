@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One shot: keystore + the four signing secrets + (optional) the ScreenScraper ones, set on GitHub.
 #
-#   scripts/set-android-secrets.sh [options]
+#   android/scripts/signing-key.sh [options]
 #
 #   --repo OWNER/NAME     repository to set the secrets on (default: the one gh sees from the cwd)
 #   --keystore PATH       where the .jks lives (default: ~/.config/retrostation/retrostation.jks)
@@ -15,7 +15,7 @@
 # The password is never an argument: it comes from RS_KEY_PASSWORD or is asked once, with no echo,
 # and reaches keytool through -storepass:env and gh through a pipe.
 #
-# Needs: keytool (java-17-openjdk-headless) and gh (logged in with write access to the repository).
+# Needs: keytool (of any JDK) and gh (logged in with write access to the repository).
 set -euo pipefail
 
 say()  { printf '%s\n' "$*" >&2; }
@@ -34,14 +34,14 @@ while [[ $# -gt 0 ]]; do
         --softname)  SOFTNAME="${2:?--softname needs a name}"; shift 2 ;;
         --dry-run)   DRY_RUN=1; shift ;;
         --force)     FORCE=1; shift ;;
-        -h|--help)   sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help)   sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *)           die "unknown option: $1 (try --help)" ;;
     esac
 done
 
-command -v keytool >/dev/null || die "keytool not found: sudo dnf install java-17-openjdk-headless"
+command -v keytool >/dev/null || die "keytool not found: it comes with any JDK"
 if [[ ${DRY_RUN} -eq 0 ]]; then
-    command -v gh >/dev/null || die "gh not found: sudo dnf install gh  (then: gh auth login)"
+    command -v gh >/dev/null || die "gh not found: https://cli.github.com (then: gh auth login)"
 fi
 
 # --- which repository ---------------------------------------------------------------------------
@@ -151,7 +151,7 @@ Done. Keep these two things, or you cannot sign updates of the app again:
   * its password : (the one you typed; put both in a password manager)
 
 Next:
-  * push the branch that has the retrostation-android-screenscraper.patch changes -> the workflow runs
+  * push to master, or run the "Build packages" workflow by hand
   * in the run, the "Signing key" step must show your certificate's SHA256:
       ${FINGERPRINT}
     (a ::warning about a throwaway key means a secret did not arrive)

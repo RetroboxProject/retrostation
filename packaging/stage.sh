@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Lay out the installation tree of a built checkout into DESTDIR.
 #
-#   scripts/stage.sh SRC DESTDIR
+#   packaging/stage.sh SRC DESTDIR
 #
 # Layout (relative to DESTDIR):
 #   /opt/retrobox/frontend/emulationstation   the binary
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-# shellcheck source=scripts/common.sh
+# shellcheck source=packaging/common.sh
 . "${HERE}/common.sh"
 
 SRC="${1:?usage: stage.sh SRC DESTDIR}"
@@ -61,7 +61,7 @@ DOC="${DESTDIR}/usr/share/doc/${PKG_NAME}"
 LIC="${DOC}/licenses"
 mkdir -p "${LIC}"
 
-install -m 644 "${REPO_ROOT}/packaging/copyright" "${DOC}/copyright"
+install -m 644 "${HERE}/copyright" "${DOC}/copyright"
 install -m 644 "${SRC}/LICENSE.md"                           "${LIC}/batocera-emulationstation.LICENSE.md"
 install -m 644 "${SRC}/opensans_license.txt"                 "${LIC}/opensans_license.txt"
 install -m 644 "${SRC}/notosans_licence.txt"                 "${LIC}/notosans_licence.txt"

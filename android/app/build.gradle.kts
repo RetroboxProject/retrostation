@@ -93,7 +93,7 @@ android {
                     // The space (and any other whitespace) would be a second argument once CMake splits
                     // the -D list of the NDK build: the login has none by definition, so it is dropped.
                     val login = rsScreenScraperLogin.filterNot { it.isWhitespace() }
-                    // The same shape scripts/build.sh asks for; never the value in the message.
+                    // The same shape packaging/build.sh asks for; never the value in the message.
                     require(Regex("^devid=[^&\\s;]+&devpassword=[^&\\s;]+$").matches(login)) {
                         "SCREENSCRAPER_DEV_LOGIN must look like devid=<ID>&devpassword=<PASSWORD> (nothing else, no spaces)"
                     }

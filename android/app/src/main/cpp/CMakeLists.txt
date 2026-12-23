@@ -47,7 +47,7 @@ else()
     set(DISABLE_KODI ON CACHE BOOL "" FORCE) # ...and Kodi, which is one more app of the drawer
 
     # ScreenScraper: the login is compiled into libmain.so exactly as in the Linux builds
-    # (scripts/build.sh): the same -D variables reach the root project through this one.
+    # (packaging/build.sh): the same -D variables reach the root project through this one.
     # Without a login the scraper is not in the app.
     if(DEFINED SCREENSCRAPER_DEV_LOGIN AND NOT SCREENSCRAPER_DEV_LOGIN STREQUAL "")
         message(STATUS "ScreenScraper support: ON")

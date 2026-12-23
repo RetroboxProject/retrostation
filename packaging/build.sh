@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Configure and build EmulationStation (retrostation) from this checkout.
 #
-#   scripts/build.sh [SRC]        (default: the repository root)
+#   packaging/build.sh [SRC]        (default: the repository root)
 #
 # Desktop-Linux build: desktop OpenGL (no GLES), no CEC, system pugixml.
 # The binary ends up in SRC/emulationstation (the in-source layout of the tree).

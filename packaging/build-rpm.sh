@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the .rpm from a built checkout.
 #
-#   scripts/build-rpm.sh SRC OUTDIR
+#   packaging/build-rpm.sh SRC OUTDIR
 #
 # Environment: PKG_VERSION  the version (see build-deb.sh)
 #
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
-# shellcheck source=scripts/common.sh
+# shellcheck source=packaging/common.sh
 . "${HERE}/common.sh"
 
 SRC="${1:?usage: build-rpm.sh SRC OUTDIR}"

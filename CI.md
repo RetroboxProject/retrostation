@@ -16,7 +16,7 @@ them were built.
 `X.Y.Z` is the highest `vX.Y[.Z]` tag (`0.0.0` with none), so a continuous build is
 newer than the last release and older than the next one.
 
-Distributions (resolved on every run with endoflife.date, `scripts/resolve-matrix.py`):
+Distributions (resolved on every run with endoflife.date, `.github/scripts/resolve-matrix.py`):
 the two latest Ubuntu LTS, the two latest stable Debian and the two latest Fedora,
 each on `amd64`/`x86_64` and `arm64`/`aarch64` runners (12 builds, 12 smoke tests).
 
@@ -46,10 +46,10 @@ keytool -genkeypair -keystore retrostation.jks -storetype PKCS12 -alias retrosta
 base64 -w0 retrostation.jks      # the value of the first secret
 ```
 
-`keytool` asks for the password (twice, no echo) when `-storepass` is not given. Or, without
-typing it in a prompt: `RS_KEY_PASSWORD='...' scripts/android-signing-key.sh [retrostation.jks]`
-makes the keystore (never over an existing one), checks the four values against it and prints them
-ready to paste into the repository secrets.
+`keytool` asks for the password (twice, no echo) when `-storepass` is not given. Or let
+`android/scripts/signing-key.sh` do all of it: it makes the keystore (never over an existing one,
+unless `--force`), checks it and sets the four secrets on the repository with `gh`. `--dry-run`
+only tells what it would set, and `--help` lists the options.
 
 Repository secrets (Settings > Secrets and variables > Actions > **New repository secret**, one
 per row, name exactly as written here: no `ANDROID_` prefix missing, no spaces):
@@ -104,7 +104,7 @@ unzip -p android/app/build/outputs/apk/release/app-release.apk lib/arm64-v8a/lib
 ## ScreenScraper
 
 Add the repository secret `SCREENSCRAPER_DEV_LOGIN` with the value
-`devid=<ID>&devpassword=<PASSWORD>`. Every build, the packages (`scripts/build.sh`) and the APKs
+`devid=<ID>&devpassword=<PASSWORD>`. Every build, the packages (`packaging/build.sh`) and the APKs
 (`android/app/build.gradle.kts`, which hands it to the CMake project as `-DSCREENSCRAPER_DEV_LOGIN`)
 then compiles the scraper in (`SCREENSCRAPER_SOFTNAME` defaults to `Retrobox-Emulationstation`).
 Without the secret the builds work, but EmulationStation has no ScreenScraper scraper: the
@@ -118,7 +118,7 @@ in the frontend (`SCRAPER` > `ACCOUNTS`) and are not secrets of the repository.
 ## Local build
 
 ```
-scripts/install-build-deps.sh                  # as root, on Debian/Ubuntu/Fedora
-SCREENSCRAPER_DEV_LOGIN='devid=..&devpassword=..' scripts/build.sh   # login optional
-PKG_VERSION=0.0.1 scripts/build-deb.sh . dist   # or build-rpm.sh
+packaging/install-build-deps.sh                                       # as root, on Debian/Ubuntu/Fedora
+SCREENSCRAPER_DEV_LOGIN='devid=..&devpassword=..' packaging/build.sh   # login optional
+PKG_VERSION=0.0.1 packaging/build-deb.sh . dist                       # or build-rpm.sh
 ```
