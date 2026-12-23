@@ -37,6 +37,7 @@ public:
 	void onSizeChanged() override;
 
 	std::vector<HelpPrompt> getHelpPrompts() override;
+	bool lightBackground() const { return mWallpaper->light(); }
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
@@ -189,6 +190,7 @@ private:
 	void stepSlides();
 	// closes what is over Home (one at a time, keeping what the menus changed) and then does what is asked
 	void closeMenusThen(const std::function<void()>& then);
+	void setWallpaperColor(const std::string& id);
 	void beginColorMode();
 	void endColorMode(bool accept);
 	void colorTap(int x, int y);
@@ -264,6 +266,7 @@ private:
 	FileData* mRunning;
 	std::string mRunningKey;
 	std::unique_ptr<WallpaperView> mWallpaper;
+	bool mLight = false; // (the help follows it: see update)
 	bool mDockFocus;
 	int mDock;
 

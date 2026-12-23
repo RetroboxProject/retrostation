@@ -28,6 +28,10 @@ public:
 	static constexpr const char* AUTO_COLOR = "auto";
 	static unsigned int automaticColor();
 
+	// Light backgrounds are the default one in white or light gray; whatever goes over any other is white, and what fades it, black
+	static bool lightColor(const std::string& id);
+	bool light() const { return !mHasCurrent && lightColor(mColorId); }
+
 	// The color of the default background, at once (the setting is not touched)
 	void setColorId(const std::string& id) { mColorId = id; }
 

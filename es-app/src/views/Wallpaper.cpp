@@ -357,12 +357,17 @@ unsigned int WallpaperView::automaticColor()
 	return lightScheme() ? 0xFFFFFFFF : 0x000000FF;
 }
 
+bool WallpaperView::lightColor(const std::string& id)
+{
+	return imagoColor(id) != nullptr ? id == "white" || id == "silver" : lightScheme();
+}
+
 void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float height, const std::string& colorId)
 {
 	// one of the colors of imago is its gradient, light above and dark below; the automatic one is plain
 	const ImagoColor* color = imagoColor(colorId);
 	const unsigned int base = color != nullptr ? color->middle() : automaticColor();
-	const bool light = lightScheme();
+	const bool light = lightColor(colorId);
 
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0, 0, width, height, color != nullptr ? color->light : base, color != nullptr ? color->dark : base, true);

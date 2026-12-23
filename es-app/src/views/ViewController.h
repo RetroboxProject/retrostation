@@ -124,6 +124,7 @@ public:
 
 	// The view in front, finer than the tabs: the apps are a view of Home's tab
 	MainScreen getScreen() const;
+	bool lightScreen() const; // (see MainTabs)
 	bool isPage() const override { return overTabs(mTab); }
 	void closeScreen(); // the apps give way to the tiles of Home
 

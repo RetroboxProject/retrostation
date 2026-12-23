@@ -1,5 +1,6 @@
 #include <chrono>
 #include "views/MainTabs.h"
+#include "views/ViewController.h"
 
 #include "renderers/Renderer.h"
 #include "ThemeData.h"
@@ -69,6 +70,11 @@ bool lightScheme()
 {
 	auto theme = ThemeData::getMenuTheme();
 	return luma(theme->getPageColor(), 0) > luma(theme->Text.color | 0xFF, 0);
+}
+
+bool lightScreen()
+{
+	return ViewController::hasInstance() ? ViewController::get()->lightScreen() : lightScheme();
 }
 
 unsigned int statusTextColor(bool light)
@@ -259,10 +265,9 @@ std::string sectionTransitionStyle()
 	return "slide";
 }
 
-void drawEdgeFades(float width, float height)
+void drawEdgeFades(float width, float height, bool light)
 {
-	// black for dark menus, white for light ones
-	const unsigned int rgb = lightScheme() ? 0xFFFFFF00 : 0x00000000;
+	const unsigned int rgb = light ? 0xFFFFFF00 : 0x00000000;
 
 	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
 	const float fade = height * 0.20f;

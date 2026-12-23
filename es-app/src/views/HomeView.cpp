@@ -767,9 +767,9 @@ void HomeView::renderInfo(const Transform4x4f& trans)
 	if (mInfoKey.empty() || mPaletteSlide > 0.0f) // (the colors take the whole row)
 		return;
 
-	auto theme = ThemeData::getMenuTheme();
-	mInfoName->setColor(theme->Text.color);
-	mInfoDetail->setColor(withAlpha(theme->Text.color, 0xB0));
+	const unsigned int color = statusTextColor(lightBackground());
+	mInfoName->setColor(color);
+	mInfoDetail->setColor(withAlpha(color, 0xB0));
 	mInfoName->render(trans);
 	mInfoDetail->render(trans);
 }
@@ -810,14 +810,14 @@ void HomeView::renderScrollbar(const Transform4x4f& trans)
 	if (extent <= visible)
 		return;
 
-	auto theme = ThemeData::getMenuTheme();
+	const unsigned int color = statusTextColor(lightBackground());
 	Renderer::Rect bar = scrollbarRect();
 	float thumb = std::max((float)bar.h * 3.0f, bar.w * visible / extent);
 	float position = (mScroll / (extent - visible)) * (bar.w - thumb);
 
 	Renderer::setMatrix(trans);
-	drawPanel((float)bar.x, (float)bar.y, (float)bar.w, (float)bar.h, withAlpha(theme->Text.color, 0x28), bar.h / 2.0f);
-	drawPanel(bar.x + position, (float)bar.y, thumb, (float)bar.h, withAlpha(theme->Text.color, mBarDrag ? 0xE0 : 0xB0), bar.h / 2.0f);
+	drawPanel((float)bar.x, (float)bar.y, (float)bar.w, (float)bar.h, withAlpha(color, 0x28), bar.h / 2.0f);
+	drawPanel(bar.x + position, (float)bar.y, thumb, (float)bar.h, withAlpha(color, mBarDrag ? 0xE0 : 0xB0), bar.h / 2.0f);
 }
 
 void HomeView::refreshClock()
@@ -1281,6 +1281,12 @@ void HomeView::update(int deltaTime)
 	}
 
 	mWallpaper->update(deltaTime);
+	if (mLight != lightBackground())
+	{
+		mLight = lightBackground();
+		ViewController::get()->updateHelpPrompts();
+	}
+
 	mMarqueeMs += deltaTime;
 
 	mClockElapsed += deltaTime;

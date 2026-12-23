@@ -112,8 +112,8 @@ void StatusBar::update(int deltaTime)
 	GuiComponent::update(deltaTime);
 	mElapsed += deltaTime;
 
-	// (the colors follow the scheme of the menus, which can change with the theme)
-	const bool light = lightScheme();
+	// (the colors follow what is behind, which can change with the section, the theme and the wallpaper)
+	const bool light = lightScreen();
 	if (!mStyled || light != mLight)
 	{
 		mStyled = true;

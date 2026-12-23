@@ -199,7 +199,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
 	// (the text and the glyphs of a widget are white or black, never in between: whichever reads better over its color;
-	// over a clear one, whichever reads better over the scheme of the wallpaper)
+	// over a clear one, whichever reads better over the wallpaper)
 	unsigned int textColor = theme->Text.color;
 	if (widget != 0)
 	{
@@ -207,7 +207,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		textColor = luma > 150.0f ? 0x000000FF : 0xFFFFFFFF;
 	}
 	else if (tileIsClear(tile))
-		textColor = lightScheme() ? 0x000000FF : 0xFFFFFFFF;
+		textColor = lightBackground() ? 0x000000FF : 0xFFFFFFFF;
 
 	switch (tile.kind)
 	{
@@ -433,7 +433,7 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	// the wallpaper chosen for Home (by default, a composition of the colors of the menu)
 	mWallpaper->render(trans);
 	Renderer::setMatrix(trans);
-	drawEdgeFades(mSize.x(), mSize.y());
+	drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
 
 	renderDashboard(trans);
 	renderScrollbar(trans);
@@ -507,8 +507,8 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	// the icons float over the wallpaper, each in a circle of its own with a soft shadow (all of it pictures with smooth edges)
 	const float diameter = dock.h * 0.92f;
 
-	// how dark a shadow is under a light scheme, and the pulse of the ring (the same as the other cursors)
-	const float shadowFactor = lightScheme() ? 0.4f : 1.0f;
+	// how dark a shadow is over a light background, and the pulse of the ring (the same as the other cursors)
+	const float shadowFactor = lightBackground() ? 0.4f : 1.0f;
 	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 	const unsigned int shade = (unsigned int)(255.0f * keep);

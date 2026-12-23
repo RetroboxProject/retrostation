@@ -1855,6 +1855,14 @@ bool ViewController::input(InputConfig* config, Input input)
 	return false;
 }
 
+bool ViewController::lightScreen() const
+{
+	if (mTab != TAB_HOME || mHomeView == nullptr)
+		return lightScheme();
+
+	return mHomeView->lightBackground() && mWindow->peekGui() == this; // (what comes over Home darkens it)
+}
+
 MainScreen ViewController::getScreen() const
 {
 	switch (getContextTab())

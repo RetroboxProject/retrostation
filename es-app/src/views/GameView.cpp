@@ -1062,7 +1062,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 	}
 
 	Renderer::setMatrix(trans);
-	drawEdgeFades(mSize.x(), mSize.y());
+	drawEdgeFades(mSize.x(), mSize.y(), lightScheme());
 
 	renderPanels(trans);
 

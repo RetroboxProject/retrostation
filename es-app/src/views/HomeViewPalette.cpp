@@ -103,8 +103,7 @@ void HomeView::setTileColor(int index)
 			return;
 
 		const std::string id = index < WALLPAPER_EXTRA ? WallpaperView::AUTO_COLOR : colors[index - WALLPAPER_EXTRA].id;
-		Settings::getInstance()->setString("WallpaperColor", id);
-		mWallpaper->setColorId(id);
+		setWallpaperColor(id);
 		Sound::navigation(Sound::Nav::Scroll);
 		return;
 	}
@@ -218,6 +217,13 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 	(void) theme;
 }
 
+// It is seen at once (whoever calls keeps the settings)
+void HomeView::setWallpaperColor(const std::string& id)
+{
+	Settings::getInstance()->setString("WallpaperColor", id);
+	mWallpaper->setColorId(id);
+}
+
 void HomeView::beginColorMode()
 {
 	if (mTileMode == TileMode::Edit)
@@ -239,10 +245,7 @@ void HomeView::endColorMode(bool accept)
 	if (accept)
 		Settings::getInstance()->saveFile();
 	else
-	{
-		Settings::getInstance()->setString("WallpaperColor", mColorBackup);
-		mWallpaper->setColorId(mColorBackup);
-	}
+		setWallpaperColor(mColorBackup);
 
 	ViewController::get()->updateHelpPrompts();
 }

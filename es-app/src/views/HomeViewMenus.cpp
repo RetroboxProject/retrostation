@@ -91,11 +91,26 @@ void HomeView::openWallpaperMenu()
 	};
 	const std::function<bool()> onlyDefault = onlyWith(false), onlyCycling = onlyWith(true);
 
-	// the color of the default background: it is chosen on Home itself, over the background, with the strip where the dock is
-	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [this, onlyDefault]
+	// the color of the default background: the one that goes with the theme, or one of the palette, which is chosen on Home
+	// itself, over the background, with the strip where the dock is (to turn the first off is to choose another)
+	const auto chooseColor = [this] { closeMenusThen([this] { beginColorMode(); }); };
+
+	auto automatic = std::make_shared<SwitchComponent>(mWindow);
+	automatic->setState(imagoColor(Settings::getInstance()->getString("WallpaperColor")) == nullptr);
+	automatic->setBlocked(onlyDefault);
+	automatic->setOnChangedCallback([this, state = automatic.get(), chooseColor]
+	{
+		if (state->getState())
+			setWallpaperColor(WallpaperView::AUTO_COLOR);
+		else
+			chooseColor();
+	});
+	s->addWithDescription(_("AUTOMATIC BACKGROUND COLOR"), _("White with a light theme or with none, black with a dark theme."), automatic);
+
+	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [onlyDefault, chooseColor]
 	{
 		if (!onlyDefault())
-			closeMenusThen([this] { beginColorMode(); });
+			chooseColor();
 	});
 
 	// the shapes over it

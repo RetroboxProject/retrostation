@@ -73,8 +73,11 @@ unsigned int faintText(unsigned int alpha);
 // A theme with a light scheme: its menus are lighter than their text
 bool lightScheme();
 
+// The same for what is behind the indicators and the help: Home has a background of its own
+bool lightScreen();
+
 // The color of the indicators of the system at the top (the controllers, the clock) and of the help at the bottom: light text on
-// dark menus and dark on light ones, the same whatever the theme
+// what is dark and dark on what is light, the same whatever the theme
 unsigned int statusTextColor(bool light);
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
@@ -103,9 +106,8 @@ void drawViewBackground(float width, float height);
 float uiLine();
 float uiRadius();
 
-// The top and the bottom of Home and Game fade into the color opposite to the text of the menus (dark
-// for light text): drawn over the background and under everything else
-void drawEdgeFades(float width, float height);
+// The top and the bottom of Home and Game fade to white over a light background, and to black over any other: drawn over the background and under everything else
+void drawEdgeFades(float width, float height, bool light);
 void drawOutline(float x, float y, float w, float h, unsigned int color, float line = -1, float radius = -1);
 
 // A soft shadow around a panel, centered on it (no offset): `reach` is how far it spreads and `strength`
