@@ -68,8 +68,9 @@ public:
 
 	float getButtonGridHeight() const;
 
-	// A page takes the whole screen (the menus are pages when they are fullscreen); a window has the frame of the theme
+	// A page takes the whole screen (the menu of Start and what opens from it are pages when they are fullscreen); a window has the frame of the theme
 	void setPageStyle(bool enabled);
+	bool isPageStyle() const { return mPageStyle; }
 
 	// A page has an arrow before its title that goes back
 	void setBackAction(const std::function<void()>& action);

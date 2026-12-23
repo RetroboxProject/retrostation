@@ -1261,7 +1261,12 @@ namespace Renderer
 		return screenWidth <= 480 || screenHeight <= 480;
 	}
 
-	bool  ScreenSettings::fullScreenMenus()
+	static bool pagesOpen = false;
+
+	bool  ScreenSettings::fullScreenMenus() { return pagesOpen; }
+	void  ScreenSettings::setFullScreenMenus(bool open) { pagesOpen = open; }
+
+	bool  ScreenSettings::fullScreenMenusOption()
 	{
 		auto menus = Settings::getInstance()->getString("FullScreenMenu");
 		if (!menus.empty())

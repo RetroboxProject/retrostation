@@ -8,7 +8,6 @@
 GuiSideMenu::GuiSideMenu(Window* window, const std::string& title)
 	: GuiComponent(window), mMenu(window, title)
 {
-	mMenu.setPageStyle(false);
 	addChild(&mMenu);
 }
 
@@ -27,15 +26,10 @@ void GuiSideMenu::addEntry(const std::string& label, const std::function<void()>
 
 void GuiSideMenu::layout()
 {
-	const bool touchLayout = Renderer::ScreenSettings::fullScreenMenus();
 	const float screenWidth = (float)Renderer::getScreenWidth();
 	const float screenHeight = (float)Renderer::getScreenHeight();
-	float width = Math::min(screenWidth * (touchLayout ? 0.56f : 0.5f),
-		ThemeData::getMenuTheme()->Text.font->sizeText("S").x() * (touchLayout ? 38.0f : 33.0f));
+	float width = Math::min(screenWidth * 0.5f, ThemeData::getMenuTheme()->Text.font->sizeText("S").x() * 33.0f);
 	width = Math::max(width, screenWidth / 3.0f);
-
-	if (touchLayout)
-		mMenu.setMaxHeight(screenHeight * 0.85f);
 
 	setSize(screenWidth, screenHeight);
 	mMenu.setSize(width, screenHeight + 2);

@@ -126,7 +126,7 @@ ViewController::ViewController(Window* window)
 		mStatusBar->update(deltaTime);
 	});
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
-		if (!tabsEnabled() || getScreen() == SCREEN_LIBRARY)
+		if (!tabsEnabled() || (getScreen() == SCREEN_LIBRARY && mTab != TAB_MENU)) // (the pages show them wherever they were opened)
 			return false;
 		renderStatusBar(transform, true);
 		return true;
@@ -419,6 +419,7 @@ void ViewController::goToTab(MainTab tab)
 
 	MainTab previous = mTab;
 	mTab = tab;
+	Renderer::ScreenSettings::setFullScreenMenus(tab == TAB_MENU);
 	startTabTransition(previous, tab);
 
 	// a step deeper (Home, the library, then the rest) is forward, a step out is back, and between the sections of the
@@ -441,7 +442,7 @@ void ViewController::goToTab(MainTab tab)
 
 void ViewController::openMenu()
 {
-	if (!Renderer::ScreenSettings::fullScreenMenus())
+	if (!Renderer::ScreenSettings::fullScreenMenusOption())
 	{
 		mWindow->pushGui(new GuiMenu(mWindow));
 		return;

@@ -302,26 +302,16 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 
 	if (mHosted)
 	{
-		mMenu.setPageStyle(true);
 		mMenu.setBackAction([this] { closeMenu(); });
 		setSize(mMenu.getSize());
 		return;
 	}
 
+	const Vector2f center((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
 	if (animate)
-	{
-		if (Renderer::ScreenSettings::fullScreenMenus())
-			animateTo(Vector2f((Renderer::getScreenWidth() - getSize().x()) / 2, (Renderer::getScreenHeight() - getSize().y()) / 2));
-		else
-			animateTo(Vector2f((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2));
-	}
+		animateTo(center);
 	else
-	{
-		if (Renderer::ScreenSettings::fullScreenMenus())
-			setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
-		else
-			setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
-	}
+		setPosition(center.x(), center.y());
 }
 void GuiMenu::openScraperSettings()
 {
@@ -760,5 +750,5 @@ void GuiMenu::render(const Transform4x4f& parentTrans)
 	GuiComponent::render(parentTrans);
 
 	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans, Renderer::ScreenSettings::fullScreenMenus());
+		ViewController::get()->renderStatusBar(parentTrans);
 }

@@ -26,10 +26,11 @@ GuiSettings::GuiSettings(Window* window,
 	bool popup,
 	bool tabbedUI) : GuiComponent(window), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
 {
-	const bool page = Renderer::ScreenSettings::fullScreenMenus() && !popup;
+	if (popup)
+		mMenu.setPageStyle(false);
 
 	addChild(&mMenu);
-	if (page)
+	if (mMenu.isPageStyle())
 		mMenu.setBackAction([this] { closeAnimated(); });
 
 	if (tabbedUI)
@@ -40,11 +41,8 @@ GuiSettings::GuiSettings(Window* window,
 	if (!customButton.empty() && func != nullptr && customButton != "-----")
 		mMenu.addButton(customButton, customButton, [this, func] { func(this); });
 
-	if (popup)
-		mMenu.setPageStyle(false);
-
 	// (a page goes back with the arrow by its title)
-	if (customButton != "-----" && !page)
+	if (customButton != "-----" && !mMenu.isPageStyle())
 		mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
@@ -56,12 +54,10 @@ void GuiSettings::update(int deltaTime)
 {
 	if (mClosing)
 	{
-		if (sectionTransitionStyle() == "instant" || mSlideIn >= PAGE_SLIDE_TIME)
-		{
-			delete this;
-			return;
-		}
+		// (gone as soon as it is out: drawn once more it would be back in its place)
 		mSlideIn += deltaTime;
+		if (sectionTransitionStyle() == "instant" || mSlideIn >= PAGE_SLIDE_TIME)
+			delete this;
 		return;
 	}
 
@@ -114,7 +110,7 @@ void GuiSettings::close()
 
 void GuiSettings::closeAnimated()
 {
-	if (!Renderer::ScreenSettings::fullScreenMenus())
+	if (!mMenu.isPageStyle())
 	{
 		close();
 		return;
@@ -501,11 +497,9 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 // (the menus of Start and Select show the indicators of the system over the library)
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
-	const bool animate = Renderer::ScreenSettings::fullScreenMenus() && sectionTransitionStyle() != "instant";
-
-	// Each menu slides in over the one that it comes from
+	// Each page slides in over the one that it comes from
 	Transform4x4f trans = parentTrans;
-	if ((animate || mClosing) && mSlideIn < PAGE_SLIDE_TIME)
+	if (mMenu.isPageStyle() && mSlideIn < PAGE_SLIDE_TIME && (mClosing || sectionTransitionStyle() != "instant"))
 	{
 		const float t = std::min(1.0f, (float)mSlideIn / PAGE_SLIDE_TIME);
 		const float eased = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
