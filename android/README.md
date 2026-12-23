@@ -25,7 +25,8 @@ pre-release: see `CI.md`, "Android APKs", for the signing key and the command li
 those who do not use JetBrains Toolbox.
 
 The first start lists what the app needs (`GuiAndroidSetup.cpp`, also in System settings): the permissions, the
-folder of the ROMs and the data folder (music, themes and wallpapers: `~/.local/share/retrobox` on Linux). Both folders are opened by their path from C++, which on
+folder of the ROMs and the data folder (music, themes and wallpapers: `~/.local/share/retrobox` on Linux; it has a
+`.nomedia`, so the gallery does not show what is in it). Both folders are opened by their path from C++, which on
 Android 11+ needs "all files access": the permission for one folder that the picker of the system gives is only for
 `content://` addresses.
 

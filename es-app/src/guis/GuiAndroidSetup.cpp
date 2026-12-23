@@ -175,6 +175,13 @@ void GuiAndroidSetup::useDataFolder(const std::string& folder)
 		LOG(LogInfo) << "Setup: " << old << " goes to " << now << (error ? ": " + error.message() : "");
 		std::filesystem::remove_all(error ? now : old, error);
 	}
+
+	const std::string mark = data + "/.nomedia";
+	if (Utils::FileSystem::isDirectory(data) && !Utils::FileSystem::exists(mark))
+	{
+		Utils::FileSystem::writeAllText(mark, "");
+		AndroidBridge::run("android-scan \"" + data + "\""); // (what the gallery had of it goes away)
+	}
 }
 
 void GuiAndroidSetup::openIfNeeded(Window* window)

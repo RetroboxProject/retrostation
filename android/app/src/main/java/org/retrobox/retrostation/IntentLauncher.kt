@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.MediaScannerConnection
 import android.net.Uri
 import android.provider.Settings
 import android.util.Log
@@ -28,6 +29,7 @@ import android.view.InputDevice
  *   android-wallpaper            asks for a picture (with the app that the user chooses) for the wallpaper of the system
  *   android-app-info <component> opens the settings of the system about the app ("App info")
  *   android-uninstall <component> asks the system to uninstall the app (the user answers in a dialog of Android)
+ *   android-scan <folder>        tells the gallery (the media of Android) to look at a folder again
  *   android-installed <component> OK while the app is installed, NOT_FOUND when it is gone
  *   android-root-test            asks for root ("id" as root, the root manager may ask the user): OK when it is given, FAILED if not
  *
@@ -110,6 +112,10 @@ class IntentLauncher(private val context: Context) {
         }
         if (words[0] == COMMAND_WALLPAPER) {
             SystemWallpaper.pick(Bridge.currentActivity() ?: return FAILED)
+            return OK
+        }
+        if (words[0] == COMMAND_SCAN) {
+            MediaScannerConnection.scanFile(context, arrayOf(args.firstOrNull() ?: return FAILED), null, null)
             return OK
         }
         if (words[0] == COMMAND_APP_INFO) {
@@ -395,6 +401,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_KEYBOARD = "android-keyboard"
         const val COMMAND_GALLERY = "android-gallery"
         const val COMMAND_WALLPAPER = "android-wallpaper"
+        const val COMMAND_SCAN = "android-scan"
         const val COMMAND_APP_INFO = "android-app-info"
         const val COMMAND_UNINSTALL = "android-uninstall"
         const val COMMAND_INSTALLED = "android-installed"

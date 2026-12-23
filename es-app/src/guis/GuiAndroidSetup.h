@@ -17,8 +17,8 @@ public:
 	// The one of the start, before anything is loaded
 	static void openIfNeeded(Window* window);
 
-	// The folder of the data is this one ("" leaves the one that there is), without what the frontend keeps for itself, which
-	// the first versions had there
+	// The folder of the data is this one ("" leaves the one that there is), ready for the frontend: out of the gallery of
+	// Android, and without what the frontend keeps for itself, which the first versions had there
 	static void useDataFolder(const std::string& folder);
 
 	GuiAndroidSetup(Window* window, bool atStart = false);
