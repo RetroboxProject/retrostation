@@ -828,7 +828,7 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 
 void GuiMenu::openUISettings()
 {
-	auto pthis = this;
+	GuiMenu* menu = ownMenu();
 	Window* window = mWindow;
 
 	auto s = new GuiSettings(mWindow, _("USER INTERFACE SETTINGS").c_str());
@@ -863,7 +863,7 @@ void GuiMenu::openUISettings()
 		//	theme_set->add(it->first, it->first, it == selectedSet);
 
 		s->addWithLabel(_("THEME SET"), theme_set);
-		s->addSaveFunc([s, theme_set, pthis, window, system]
+		s->addSaveFunc([s, theme_set, window, system]
 		{
 			std::string oldTheme = Settings::getInstance()->getString("ThemeSet");
 			if (oldTheme != theme_set->getSelected())
@@ -1018,7 +1018,7 @@ void GuiMenu::openUISettings()
 		s->addSwitch(_("SHOW SPINNER ICON"), "ShowSpinnerIconOnGames", true, [s] { s->setVariable("reloadAll", true); });
 	}
 
-	s->onFinalize([s, pthis, window]
+	s->onFinalize([s, menu, window]
 	{
 		if (s->getVariable("reloadCollections"))
 			CollectionSystemManager::get()->updateSystemsList();
@@ -1030,10 +1030,7 @@ void GuiMenu::openUISettings()
 		}
 
 		if (s->getVariable("reloadGuiMenu"))
-		{
-			delete pthis;
-			ViewController::get()->rebuildMenu();
-		}
+			reopen(menu, window);
 	});
 
 	mWindow->pushGui(s);

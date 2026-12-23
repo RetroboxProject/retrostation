@@ -2171,8 +2171,8 @@ void GuiMenu::openSystemSettings()
 	if (isFullUI)
 		s->addEntry(_("FRONTEND DEVELOPER OPTIONS"), true, [this] { openDeveloperSettings(); });
 
-	auto pthis = this;
-	s->onFinalize([s, pthis, window]
+	GuiMenu* menu = ownMenu();
+	s->onFinalize([s, menu, window]
 	{
 		// retrobox: a new main screen or video mode starts the session over, which applies it
 		// before Retrobox starts
@@ -2195,10 +2195,7 @@ void GuiMenu::openSystemSettings()
 			window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
 
 		if (s->getVariable("reloadGuiMenu"))
-		{
-			delete pthis;
-			window->pushGui(new GuiMenu(window, false));
-		}
+			reopen(menu, window);
 	});
 
 	mWindow->pushGui(s);

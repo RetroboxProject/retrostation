@@ -30,7 +30,8 @@ class GuiMenu : public GuiComponent
 public:
         GuiMenu(Window* window, bool animate = true, bool hosted = false);
         void suspend();
-        static void reopen(GuiMenu* menu, Window* window, bool animate = true);
+        // Makes the main menu again: `menu`, or the page that ViewController has when it is null
+        static void reopen(GuiMenu* menu, Window* window);
         ~GuiMenu();
 
         bool input(InputConfig* config, Input input) override;
@@ -112,6 +113,7 @@ private:
         MenuComponent mMenu;
         bool mHosted;
         void closeMenu();
+        GuiMenu* ownMenu() { return mHosted ? nullptr : this; } // (see reopen: the page goes away with its view)
         std::shared_ptr<TextComponent> mVersion;
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);

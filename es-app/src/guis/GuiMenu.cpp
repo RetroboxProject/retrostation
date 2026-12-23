@@ -161,15 +161,15 @@ void GuiMenu::suspend()
 	// The hosted menu is rebuilt when its context changes; settings remain owned by Window.
 }
 
-void GuiMenu::reopen(GuiMenu* menu, Window* window, bool animate)
+void GuiMenu::reopen(GuiMenu* menu, Window* window)
 {
-	if (menu != nullptr && menu->mHosted && ViewController::hasInstance())
+	if (menu == nullptr)
 	{
 		ViewController::get()->rebuildMenu();
 		return;
 	}
 	delete menu;
-	window->pushGui(new GuiMenu(window, animate));
+	window->pushGui(new GuiMenu(window, false));
 }
 
 GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str()), mHosted(hosted)

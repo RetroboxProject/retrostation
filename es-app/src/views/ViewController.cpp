@@ -2155,6 +2155,8 @@ ViewController::ViewMode ViewController::getViewMode()
 
 void ViewController::reloadAll(Window* window, bool reloadTheme)
 {
+	const bool inMenu = mTab == TAB_MENU;
+
 	StatusBar::reserveTop();
 	mStatusBar.reset(); // (it is made again with the size of the screen)
 
@@ -2323,6 +2325,15 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	mGalleryView.reset();
 	mAppsView.reset();
 	mMenuView.reset();
+
+	// The library was brought back to where it was: the page of the menus that asked for this is still the one in front
+	if (inMenu && mTab != TAB_MENU)
+	{
+		sQuietTabs = true;
+		goToTab(TAB_MENU);
+		sQuietTabs = false;
+		finishTabTransition();
+	}
 }
 
 std::vector<HelpPrompt> ViewController::getHelpPrompts()
@@ -2414,7 +2425,7 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	// (there may be no selected system: the library may be empty)
 	auto selectedSystem = ViewController::get()->getSelectedSystem();
 	std::string systemName = selectedSystem != nullptr ? selectedSystem->getName() : "";
-	const MainTab tab = ViewController::get()->getTab(); // (the refresh comes back to the same section)
+	const MainTab tab = ViewController::get()->getContextTab(); // (the refresh comes back to the same section)
 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
