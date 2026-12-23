@@ -4,6 +4,10 @@
 #include "utils/StringUtil.h"
 #include "ApiSystem.h"
 #include "LocaleES.h"
+#ifdef __ANDROID__
+#include "guis/GuiMsgBox.h"
+#include "platform/android/AndroidBridge.h"
+#endif
 
 #define ICONINDEX _U("\uF019 ")
 
@@ -237,6 +241,28 @@ void ContentInstaller::threadUpdate()
 				mWindow->displayNotificationMessage(ICONINDEX + error);
 			}
 		}
+#ifdef __ANDROID__
+		else if (data.first == ContentType::CONTENT_APP_UPDATE)
+		{
+			updateStatus = ApiSystem::getInstance()->installAppUpdate(data.second == "1", [this](const std::string info)
+			{
+				updateNotificationComponentContent(info);
+			});
+
+			success = updateStatus.second == 0; // (Android asks from here)
+
+			Window* window = mWindow;
+			if (updateStatus.second == AndroidBridge::RESULT_DENIED)
+				window->postToUiThread([window, updateStatus]
+				{
+					window->pushGui(new GuiMsgBox(window, updateStatus.first,
+						_("OPEN SETTINGS"), [] { AndroidBridge::run("android-update-settings"); },
+						_("CANCEL"), nullptr, ICON_INFORMATION));
+				});
+			else if (!success)
+				window->displayNotificationMessage(ICONINDEX + updateStatus.first);
+		}
+#endif
 
 		OnContentInstalled(data.first, data.second, success);
 

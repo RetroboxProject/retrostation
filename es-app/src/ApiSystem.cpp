@@ -18,6 +18,10 @@
 #include "Paths.h"
 #include "utils/VectorEx.h"
 #include "LocaleES.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#include <future>
+#endif
 
 #include <stdlib.h>
 #include <sstream>
@@ -2382,6 +2386,35 @@ bool ApiSystem::downloadFile(const std::string url, const std::string fileName, 
 
 	return true;
 }
+
+#ifdef __ANDROID__
+std::pair<std::string, int> ApiSystem::installAppUpdate(bool allowPrereleases, const std::function<void(const std::string)>& func)
+{
+	if (func != nullptr)
+		func(_("CHECKING FOR UPDATES"));
+
+	auto update = std::async(std::launch::async, [allowPrereleases] { return AndroidBridge::run(std::string("android-update ") + (allowPrereleases ? "1" : "0")); });
+	while (update.wait_for(std::chrono::milliseconds(100)) != std::future_status::ready)
+	{
+		const int percent = AndroidBridge::updateProgress();
+		if (func != nullptr && percent >= 0)
+			func("Downloading RetroStation >>> " + std::to_string(percent) + " %");
+	}
+
+	const int result = update.get();
+	switch (result)
+	{
+	case 0:
+		return { "OK", result };
+	case AndroidBridge::RESULT_DENIED:
+		return { _("RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."), result };
+	case AndroidBridge::RESULT_UP_TO_DATE:
+		return { _("THERE IS NO NEW VERSION OF RETROSTATION."), result };
+	default:
+		return { _("COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."), result };
+	}
+}
+#endif
 
 void ApiSystem::setReadyFlag(bool ready)
 {

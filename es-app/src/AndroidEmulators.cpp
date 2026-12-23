@@ -34,9 +34,6 @@ namespace
 	const char* const COMMAND = "android-emulator";
 	const char* const ALTERNATIVE_SEPARATOR = " ;; ";
 
-	// What the Android launcher answers (IntentLauncher.kt)
-	const int RESULT_NOT_FOUND = 2;
-
 	struct Rename
 	{
 		std::string core;
@@ -423,7 +420,7 @@ namespace AndroidEmulators
 			return true;
 		}
 
-		if (result == RESULT_NOT_FOUND)
+		if (result == AndroidBridge::RESULT_NOT_FOUND)
 			error = label + " " + _("IS NOT INSTALLED");
 		else
 			error = _("THE EMULATOR COULD NOT BE STARTED") + ": " + label;
@@ -559,7 +556,7 @@ namespace AndroidEmulators
 		if (result != -1 && !sProbing.load())
 		{
 			sProbeResult = -1;
-			if (result == RESULT_NOT_FOUND && sProbeLaunch.load() == sSession.launchedMillis)
+			if (result == AndroidBridge::RESULT_NOT_FOUND && sProbeLaunch.load() == sSession.launchedMillis)
 			{
 				LOG(LogInfo) << "AndroidEmulators: " << sSession.package << " has no process, the game is over: " << sSession.path;
 				if (sSession.usage)

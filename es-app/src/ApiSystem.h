@@ -382,6 +382,11 @@ public:
 	std::vector<std::string> getWifiNetworks(bool scan = false);
 	std::string getConnectedWifiSsid();
 
+#ifdef __ANDROID__
+	// Downloads the new version of the app, if any, and hands it to Android. The code is the one of AndroidBridge::run
+	std::pair<std::string, int> installAppUpdate(bool allowPrereleases, const std::function<void(const std::string)>& func = nullptr);
+#endif
+
 	bool downloadFile(const std::string url, const std::string fileName, const std::string label = "", const std::function<void(const std::string)>& func = nullptr);
 	
 	// Formating

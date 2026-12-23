@@ -1,6 +1,6 @@
 #include "guis/GuiMenu.h"
 #ifdef __ANDROID__
-#include "platform/android/AndroidBridge.h"
+#include "ContentInstaller.h"
 #endif
 #include "GameSession.h"
 #include "guis/GuiRommSettings.h"
@@ -119,28 +119,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 		updateGui->addEntry(_("UPDATE RETROSTATION"), true, [this]
 		{
 			if (!checkNetwork()) return;
-			Window* window = mWindow;
-			const bool prereleases = SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
-			const std::string command = std::string("android-update ") + (prereleases ? "1" : "0");
-			mWindow->pushGui(new GuiLoading<int>(mWindow, _("UPDATING RETROSTATION..."),
-				[command](IGuiLoadingHandler* loading)
-				{
-					loading->setText(_("CHECKING FOR AND DOWNLOADING THE UPDATE..."));
-					return AndroidBridge::run(command);
-				},
-				[window](int result)
-				{
-					// (the results of IntentLauncher)
-					if (result == 3)
-						window->pushGui(new GuiMsgBox(window,
-							_("RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."),
-							_("OPEN SETTINGS"), [] { AndroidBridge::run("android-update-settings"); },
-							_("CANCEL"), nullptr, ICON_INFORMATION));
-					else if (result == 4)
-						window->pushGui(new GuiMsgBox(window, _("THERE IS NO NEW VERSION OF RETROSTATION."), _("OK"), nullptr, ICON_INFORMATION));
-					else if (result != 0)
-						window->pushGui(new GuiMsgBox(window, _("COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN.")));
-				}));
+			ContentInstaller::Enqueue(mWindow, ContentInstaller::CONTENT_APP_UPDATE, SystemConf::getInstance()->get("updates.allow_prereleases") == "1" ? "1" : "0");
 		});
 	}
 #else

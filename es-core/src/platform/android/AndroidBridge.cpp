@@ -52,6 +52,7 @@ namespace
 	jmethodID sPickFolderStartMethod = nullptr;
 	jmethodID sPickFolderStateMethod = nullptr;
 	jmethodID sPickFolderResultMethod = nullptr;
+	jmethodID sUpdateProgressMethod = nullptr;
 	jmethodID sPickFolderResetMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
 	jmethodID sHttpPollMethod = nullptr;
@@ -236,6 +237,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
 	sPickFolderStateMethod = findStatic(env, "pickFolderState", "()I");
 	sPickFolderResultMethod = findStatic(env, "pickFolderResult", "()Ljava/lang/String;");
+	sUpdateProgressMethod = findStatic(env, "updateProgress", "()I");
 	sPickFolderResetMethod = findStatic(env, "pickFolderReset", "()V");
 
 	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
@@ -249,7 +251,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageRequestMethod && sUsageEventsMethod && sLastPackageMethod && sHomeIsDefaultMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sHomeRequestMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -284,6 +286,17 @@ namespace AndroidBridge
 		env->DeleteLocalRef(jcommand);
 
 		return failed(env) ? 1 : static_cast<int>(result);
+	}
+
+	int updateProgress()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return -1;
+
+		const jint progress = env->CallStaticIntMethod(sBridgeClass, sUpdateProgressMethod);
+		return failed(env) ? -1 : static_cast<int>(progress);
 	}
 
 	std::vector<AppInfo> listApps()

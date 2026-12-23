@@ -20,9 +20,17 @@ namespace AndroidBridge
 	// IntentLauncher.kt for the commands that exist).
 	bool isAndroidCommand(const std::string& command);
 
+	// The answers of run() (IntentLauncher.kt)
+	const int RESULT_NOT_FOUND = 2;
+	const int RESULT_DENIED = 3;
+	const int RESULT_UP_TO_DATE = 4;
+
 	// Runs an "android-*" command. Returns 0 when the activity was started, anything else when it
 	// was not. It does not wait for anything: the app is launched and forgotten.
 	int run(const std::string& command);
+
+	// How much of the update of the app ("android-update", which waits for it) is downloaded, 0 to 100; -1 before that
+	int updateProgress();
 
 	// ---- Installed apps (asked to PackageManager each time, nothing is stored) ----
 

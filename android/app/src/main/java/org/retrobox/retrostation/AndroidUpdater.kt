@@ -19,11 +19,17 @@ object AndroidUpdater {
     private const val RELEASES = "https://api.github.com/repos/RetroboxProject/retrostation/releases?per_page=30"
     private const val ACTION_INSTALL = "org.retrobox.retrostation.INSTALL_RESULT"
 
+    /** How much of the APK is downloaded, 0 to 100; -1 before the download. ES asks for it while [run] works. */
+    @Volatile
+    var progress = -1
+        private set
+
     /**
-     * Called on GuiLoading's worker thread. Returns OK when the installer session was started, UP_TO_DATE when no release
+     * Called on a worker thread of ES. Returns OK when the installer session was started, UP_TO_DATE when no release
      * is newer than what is installed, DENIED when there is one but Android does not let this app install it, or FAILED.
      */
     fun run(activity: Activity, allowPrereleases: Boolean): Int {
+        progress = -1
         return try {
             val installed = activity.packageManager.getPackageInfo(activity.packageName, 0)
             val release = latestApk(allowPrereleases)
@@ -116,7 +122,18 @@ object AndroidUpdater {
             if (connection.responseCode !in 200..299)
                 throw IllegalStateException("APK download returned HTTP ${connection.responseCode}")
             connection.inputStream.use { input ->
-                file.outputStream().buffered().use { output -> input.copyTo(output) }
+                file.outputStream().use { output ->
+                    val total = connection.contentLengthLong
+                    val buffer = ByteArray(64 * 1024)
+                    var done = 0L
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        output.write(buffer, 0, count)
+                        done += count
+                        if (total > 0) progress = (done * 100 / total).toInt()
+                    }
+                }
             }
             if (file.length() == 0L) throw IllegalStateException("The downloaded APK is empty")
         } finally {

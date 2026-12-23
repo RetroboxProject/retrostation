@@ -125,9 +125,7 @@ void AsyncNotificationComponent::setToast(int duration)
 	mDuration = duration;
 	mLife = 0;
 
-	// every toast has at least the same width, which is the one of the volume meter
-	mMinTextWidth = mTag == "music" ? 0.0f : Renderer::getScreenWidth() * 0.2f;
-	mStdTextWidth = mMinTextWidth;
+	mMinTextWidth = mStdTextWidth = Renderer::getScreenWidth() * 0.2f; // (of the volume meter)
 	mDirty = true;
 }
 
@@ -194,13 +192,13 @@ void AsyncNotificationComponent::layout()
 	const float screenW = Renderer::getScreenWidth();
 	const float screenH = Renderer::getScreenHeight();
 	const float pad = PADDING_PX;
-	const bool musicToast = mTag == "music";
-	if (musicToast)
+	const bool centered = isCentered();
+	if (centered)
 	{
 		mLines[1]->setFont(mLines[0]->getFont());
 		mIcon->setFont(mLines[0]->getFont());
 	}
-	const float maxText = musicToast ? screenW * 0.66f : screenW * 0.30f;
+	const float maxText = centered ? screenW * 0.66f : screenW * 0.30f;
 
 	// image, when there is a valid one, takes the place of the icon
 	if (mImage == nullptr && !mShownImage.empty())
@@ -210,7 +208,7 @@ void AsyncNotificationComponent::layout()
 		addChild(mImage);
 	}
 
-	bool hasImage = !musicToast && mImage != nullptr && !mShownImage.empty();
+	bool hasImage = mImage != nullptr && !mShownImage.empty();
 	if (mImage != nullptr)
 	{
 		if (hasImage)
@@ -224,7 +222,7 @@ void AsyncNotificationComponent::layout()
 		mImage->setVisible(hasImage);
 	}
 
-	const bool hasIcon = (musicToast || !hasImage) && !mIcon->getValue().empty();
+	const bool hasIcon = !hasImage && !mIcon->getValue().empty();
 	mIcon->setVisible(hasIcon);
 
 	float lineH = mLines[1]->getFont()->getHeight();
@@ -235,7 +233,7 @@ void AsyncNotificationComponent::layout()
 	Vector2f fitted[LINES];
 	for (auto line : mLines)
 	{
-		if (line == nullptr || line->getValue().empty() || (musicToast && line != mLines[1]) || (mMeter && line != mLines[1]))
+		if (line == nullptr || line->getValue().empty() || (centered && line != mLines[1]) || (mMeter && line != mLines[1]))
 			continue;
 
 		// (sized by hand: a text that has not changed is not measured again by the line)
@@ -248,7 +246,7 @@ void AsyncNotificationComponent::layout()
 	}
 
 	valueW = textW;
-	textW = mMeter ? mStdTextWidth : std::max(textW, mMinTextWidth);
+	textW = mMeter ? mStdTextWidth : centered ? textW : std::max(textW, mMinTextWidth);
 
 	mBarH = mPercent >= 0 ? std::max(2.0f, lineH * 0.25f) : 0;
 	if (mMeter)
@@ -276,7 +274,7 @@ void AsyncNotificationComponent::layout()
 	{
 		mIcon->setSize(0, 0);
 		mIcon->setText(mIcon->getValue());
-		iconW = musicToast ? mIcon->getSize().x() : std::max(mIcon->getSize().x(), mIcon->getFont()->getHeight() * 1.05f);
+		iconW = centered ? mIcon->getSize().x() : std::max(mIcon->getSize().x(), mIcon->getFont()->getHeight() * 1.05f);
 		iconH = mIcon->getSize().y();
 	}
 
@@ -324,7 +322,7 @@ void AsyncNotificationComponent::layout()
 	float y = (fullSize.y() - textH) / 2.0f;
 	for (auto line : mLines)
 	{
-		if (line == nullptr || line->getValue().empty() || (musicToast && line != mLines[1]) || (mMeter && line != mLines[1]))
+		if (line == nullptr || line->getValue().empty() || (centered && line != mLines[1]) || (mMeter && line != mLines[1]))
 		{
 			if (line != nullptr)
 				line->setVisible(false);
@@ -439,7 +437,7 @@ void AsyncNotificationComponent::update(int deltaTime)
 	else if (mFadeTime < 500000)
 		mFadeTime += deltaTime;
 
-	int alpha = 200;
+	int alpha = isCentered() ? 255 : 200; // (the messages come over the titles)
 	int duration = 400;
 
 	if (mClosing)

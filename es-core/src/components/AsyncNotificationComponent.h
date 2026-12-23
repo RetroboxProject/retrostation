@@ -11,7 +11,8 @@ class Window;
 
 // Base of every on-screen notification (OSD): downloads, scrapers, volume, track changes,
 // controllers connecting... Icon (or image) on the left, up to three lines of text and an
-// optional progress bar. It sits on the corner chosen in the "OsdPosition" setting.
+// optional progress bar. What is in progress and the volume sit on the corner chosen in the "OsdPosition"
+// setting; the messages (information, errors, the song) come down from the top, in the middle.
 class AsyncNotificationComponent : public GuiComponent
 {
 	friend class Window;
@@ -42,6 +43,7 @@ public:
 	void setTag(const std::string& tag) { mTag = tag; }
 	const std::string& getTag() const { return mTag; }
 	bool isToast() const { return mDuration > 0; }
+	bool isCentered() const { return isToast() && !mMeter; }
 
 	float getFading() { return mFadeOut; }
 	bool isClosing() { return mClosing; };

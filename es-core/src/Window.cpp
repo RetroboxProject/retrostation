@@ -1335,15 +1335,17 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 	const float side = Renderer::getScreenWidth() * 0.01f;
 
 	// below the status bar (clock, network, battery)
-	float posY = Renderer::getScreenHeight() * 0.07f;
+	float cornerY = Renderer::getScreenHeight() * 0.07f;
+	float centerY = side;
 
-	bool first = true;
+	bool firstCorner = true, firstCenter = true;
 	for (auto child : mAsyncNotificationComponent)
 	{
 		const float width = child->getSize().x();
-		const bool music = child->getTag() == "music";
-		const float posX = music ? (Renderer::getScreenWidth() - width) / 2.0f : (left ? side : Renderer::getScreenWidth() - side - width);
-		const float targetY = music ? side : posY;
+		const bool center = child->isCentered();
+		float& posY = center ? centerY : cornerY;
+		bool& first = center ? firstCenter : firstCorner;
+		const float posX = center ? (Renderer::getScreenWidth() - width) / 2.0f : (left ? side : Renderer::getScreenWidth() - side - width);
 
 		float offset = child->getSize().y() + PADDING_H;
 
@@ -1369,13 +1371,17 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 			}
 			else
 			{
-				// slides in from the side it is on
-				const float slide = width * (1.0f - fadingOut);
-				child->setPosition(music ? posX : (left ? posX - slide : posX + slide), music ? targetY - child->getSize().y() * (1.0f - fadingOut) : posY, 0);
+				// slides in from the side it is on, or from the top
+				const float hidden = 1.0f - fadingOut;
+				const float slide = width * hidden;
+				if (center)
+					child->setPosition(posX, posY - (posY + child->getSize().y()) * hidden, 0);
+				else
+					child->setPosition(left ? posX - slide : posX + slide, posY, 0);
 			}
 		}
 		else
-			child->setPosition(posX, targetY, 0);
+			child->setPosition(posX, posY, 0);
 
 		child->render(trans);
 

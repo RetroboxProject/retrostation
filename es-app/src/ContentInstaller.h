@@ -26,6 +26,7 @@ public:
 		CONTENT_BEZEL_UNINSTALL = 3,
 		CONTENT_STORE_INSTALL = 4,
 		CONTENT_STORE_UNINSTALL = 5,
+		CONTENT_APP_UPDATE = 6, // the app itself (Android); its name is what ApiSystem::installAppUpdate takes: "1" with prereleases
 	};
 
 	static void Enqueue(Window* window, ContentType type, const std::string contentName);
