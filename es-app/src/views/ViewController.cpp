@@ -440,15 +440,8 @@ void ViewController::goToTab(MainTab tab)
 	if (tab == mTab)
 		return;
 
-	// The library has never been in front: it is made in its place, without moving there
-	if (tab == TAB_LIBRARY && mState.viewing == NOTHING)
-	{
-		const MainTab from = mTab;
-		mTab = TAB_LIBRARY;
-		goToStartLibrary(true);
-		settleLibrary();
-		mTab = from;
-	}
+	if (tab == TAB_LIBRARY)
+		makeLibrary();
 
 	auto leaving = getTabView(mTab);
 	if (leaving != nullptr)
@@ -676,6 +669,19 @@ void ViewController::settleLibrary()
 		mCamera.translation() = -mCurrentView->getPosition();
 	cancelAnimation(0);
 	mFadeOpacity = 0;
+}
+
+// While the library has never been in front there is no view of it: its first screen is made in its place, without moving there
+void ViewController::makeLibrary()
+{
+	if (mState.viewing != NOTHING || libraryUnavailable())
+		return;
+
+	const MainTab from = mTab;
+	mTab = TAB_LIBRARY;
+	goToStartLibrary(true);
+	settleLibrary();
+	mTab = from;
 }
 
 void ViewController::goToStartLibrary(bool forceImmediate)
@@ -1413,6 +1419,8 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	float zoom = 1.0f;
 	if (targetSize.x() > 0 && targetSize.y() > 0)
 		zoom = Math::clamp(Math::min(Renderer::getScreenWidth() / targetSize.x(), Renderer::getThemeHeight() / targetSize.y()), 1.0f, 4.25f);
+
+	makeLibrary(); // (a tile of Home can be started before the library was ever in front)
 
 	Transform4x4f origCamera = mCamera;
 	origCamera.translation() = -mCurrentView->getPosition();

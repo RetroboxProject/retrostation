@@ -300,7 +300,7 @@ void drawEdgeFades(float width, float height)
 
 // (one window, so one set of pictures) A picture of light and shade for a shape of this size: a highlight along the top, a shadow along the bottom and a thin
 // rim that is light above and dark below. It goes over the fill of the shape, under what is drawn on it.
-static std::map<std::string, std::unique_ptr<ImageComponent>> volumes;
+static std::map<std::string, std::unique_ptr<ImageComponent>>& volumes = *new std::map<std::string, std::unique_ptr<ImageComponent>>(); // (never deleted: the window goes before)
 
 static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 {

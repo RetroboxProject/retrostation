@@ -223,6 +223,7 @@ private:
 	void updateTabs();
 	void showLibrary();
 	void settleLibrary();
+	void makeLibrary();
 	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
 
 	// The move between the three sections (Home, the library, the Game view, in that order): a slide
