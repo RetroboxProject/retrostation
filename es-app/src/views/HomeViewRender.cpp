@@ -55,50 +55,29 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	// over a picture, white (the edges are darkened); else the color of the tile's text
 	const unsigned int ink = picture ? 0xFFFFFFFF : textColor;
 
-	if (picture)
-	{
-		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
-
-		// the picture and the shading of its edges stay inside the rounded tile
-		Renderer::setMatrix(tileTrans);
-		std::vector<Renderer::Vertex> shape = Renderer::createRoundRect(x0, y0, iw, ih, radius);
-		Renderer::setStencil(shape.data(), shape.size());
-
-		view.icon->render(tileTrans);
-
-		float fade = std::min(w, h) * 0.12f;
-		const unsigned int dark = 0x00000060, none = 0x00000000;
-
-		// only the tile that has words over its picture is shaded (above and below, where they are): the
-		// cursor already marks the edges of the others
-		if (labels)
-		{
-			Renderer::setMatrix(tileTrans);
-			Renderer::drawRect(x0, y0, iw, fade, dark, none, true);
-			Renderer::drawRect(x0, y0 + ih - fade, iw, fade, none, dark, true);
-		}
-
-		Renderer::disableStencil();
-	}
-	else if (view.initial)
+	if (view.initial)
 	{
 		Renderer::setMatrix(tileTrans);
 		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), faint(0x18), radius);
 		view.initial->setColor(ink);
 		view.initial->render(tileTrans);
 	}
-	else if (!labels && view.icon->hasImage())
-	{
-		// the icon of a shortcut fills the tile: a whole square (as the ones of SteamGridDB) follows its corners
-		float x0 = inset, y0 = inset, iw = w - 2 * inset, ih = h - 2 * inset;
-		Renderer::setMatrix(tileTrans);
-		std::vector<Renderer::Vertex> shape = Renderer::createRoundRect(x0, y0, iw, ih, radius);
-		Renderer::setStencil(shape.data(), shape.size());
-		view.icon->render(tileTrans);
-		Renderer::disableStencil();
-	}
 	else
 		view.icon->render(tileTrans);
+
+	// only the tile that has words over its picture is shaded (above and below, where they are): the cursor already marks the
+	// edges of the others
+	if (picture && labels)
+	{
+		const float iw = w - 2 * inset, ih = h - 2 * inset, fade = std::min(w, h) * 0.12f;
+		const unsigned int dark = 0x00000060, none = 0x00000000;
+
+		Renderer::setMatrix(tileTrans);
+		Renderer::enableRoundCornerStencil(inset, inset, iw, ih, radius);
+		Renderer::drawRect(inset, inset, iw, fade, dark, none, true);
+		Renderer::drawRect(inset, inset + ih - fade, iw, fade, none, dark, true);
+		Renderer::disableStencil();
+	}
 
 	// the light and shade of the tile go over what it shows (a picture, an icon), never under it, and under the words
 	drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);

@@ -545,6 +545,7 @@ void HomeView::relayoutTiles(bool reuse)
 			if (!image.empty())
 				view.icon->setImage(image);
 			view.icon->setOrigin(0.5f, 0.5f);
+			view.icon->setRoundCorners(uiRadius());
 
 			// at the top, with more weight: what it is
 			view.small = words(inset + edge, inset + edge * 0.6f, w - 2 * (inset + edge), wordH, ALIGN_LEFT, FONT_PATH_BOLD);
@@ -558,9 +559,8 @@ void HomeView::relayoutTiles(bool reuse)
 
 			if (view.cover)
 			{
-				// the picture covers the tile (a little more, so the edges are cut), and what is
-				// outside is cropped when drawn
-				view.icon->setMinSize((w - 2 * inset) * 1.1f, (h - 2 * inset) * 1.1f);
+				// the picture covers the tile: the component cuts what is outside by itself, with its corners
+				view.icon->setMinSize(w - 2 * inset, h - 2 * inset);
 				view.icon->setPosition(w / 2, h / 2);
 			}
 			else
