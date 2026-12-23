@@ -140,6 +140,7 @@ jobs:
 
       - name: Build
         env:
+          PKG_VERSION: ${{ needs.resolve.outputs.version }}
           SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
         run: packaging/build.sh
 

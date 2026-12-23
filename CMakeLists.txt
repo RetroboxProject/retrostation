@@ -75,6 +75,21 @@ endif()
 
 project(emulationstation-all)
 
+# The version of the program: the one its package is given (packaging/build.sh and the Gradle build pass it), else the last
+# tag vX.Y[.Z] of git and what there is over it. The header is only written again when it changes
+set(PROGRAM_VERSION "${RETROSTATION_VERSION}")
+if(NOT PROGRAM_VERSION)
+	execute_process(COMMAND git describe --tags --match "v[0-9]*" WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+		OUTPUT_VARIABLE PROGRAM_VERSION OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+	string(REGEX REPLACE "^v" "" PROGRAM_VERSION "${PROGRAM_VERSION}")
+endif()
+if(NOT PROGRAM_VERSION)
+	set(PROGRAM_VERSION "0.0.0")
+endif()
+MESSAGE("Version: ${PROGRAM_VERSION}")
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/es-app/ProgramVersion.h.in ${CMAKE_CURRENT_BINARY_DIR}/generated/ProgramVersion.h @ONLY)
+include_directories(${CMAKE_CURRENT_BINARY_DIR}/generated)
+
 # Win32 custom directories assignation
 if(WIN32 AND CUSTOM_LIBDIR)
 	if(CMAKE_SIZEOF_VOID_P EQUAL 8)

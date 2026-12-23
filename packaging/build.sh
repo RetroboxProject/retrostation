@@ -16,6 +16,8 @@
 #                          Retrobox-Emulationstation); use the one the login
 #                          was registered for.
 # The login ends up in plain text inside the binary.
+# PKG_VERSION              the version that the program shows (default: the last
+#                          tag of git and what there is over it).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
@@ -49,13 +51,16 @@ else
     echo "build.sh: ScreenScraper support: OFF (SCREENSCRAPER_DEV_LOGIN is not set, so the scraper will not exist)" >&2
 fi
 
+version_args=()
+[[ -z "${PKG_VERSION:-}" ]] || version_args=("-DRETROSTATION_VERSION=${PKG_VERSION}")
+
 cmake -S "${SRC}" -B "${BUILD}" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DBATOCERA=OFF -DCEC=OFF \
     -DGL=ON -DGLES=OFF -DGLES2=OFF -DGLES3=OFF \
     -DUSE_SYSTEM_PUGIXML=ON \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-    "${ss_args[@]}"
+    "${ss_args[@]}" "${version_args[@]}"
 cmake --build "${BUILD}" -j"$(nproc)"
 
 [[ -x "${SRC}/emulationstation" ]] || { echo "build.sh: no emulationstation binary produced" >&2; exit 1; }

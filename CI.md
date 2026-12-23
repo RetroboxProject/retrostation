@@ -119,6 +119,7 @@ in the frontend (`SCRAPER` > `ACCOUNTS`) and are not secrets of the repository.
 
 ```
 packaging/install-build-deps.sh                                       # as root, on Debian/Ubuntu/Fedora
+export PKG_VERSION=0.0.1                                               # the program shows it too
 SCREENSCRAPER_DEV_LOGIN='devid=..&devpassword=..' packaging/build.sh   # login optional
-PKG_VERSION=0.0.1 packaging/build-deb.sh . dist                       # or build-rpm.sh
+packaging/build-deb.sh . dist                                         # or build-rpm.sh
 ```

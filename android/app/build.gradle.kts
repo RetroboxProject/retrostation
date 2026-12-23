@@ -88,6 +88,7 @@ android {
                     // Static: the NDK ships libc++_shared.so without 16 KB alignment before r28
                     "-DANDROID_STL=c++_static",
                     "-DSDL2_SOURCE_DIR=${sdlDir.absolutePath}",
+                    "-DRETROSTATION_VERSION=${rsVersionName}",
                 )
                 if (rsScreenScraperLogin != null) {
                     // The space (and any other whitespace) would be a second argument once CMake splits

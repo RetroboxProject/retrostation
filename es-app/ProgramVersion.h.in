@@ -1,0 +1,4 @@
+#pragma once
+
+// Made by CMake (see the root CMakeLists.txt)
+#define PROGRAM_VERSION_STRING "@PROGRAM_VERSION@"

@@ -210,7 +210,7 @@ std::string ApiSystem::getVersion(bool extra)
 		return localVersion;
 	}
 
-	return PROGRAM_VERSION_STRING;	
+	return PROGRAM_VERSION_STRING;
 }
 
 std::string ApiSystem::getApplicationName()
@@ -239,7 +239,7 @@ std::string ApiSystem::getApplicationName()
 #if BATOCERA
 	return "BATOCERA";
 #else
-	return "EMULATIONSTATION";
+	return "RETROSTATION";
 #endif
 }
 
