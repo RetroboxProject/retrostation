@@ -4,7 +4,7 @@ file(GLOB PO_FILES ${CMAKE_CURRENT_SOURCE_DIR}/lang/*/LC_MESSAGES/emulationstati
 set(POT ${CMAKE_CURRENT_SOURCE_DIR}/emulationstation2.pot)
 
 add_custom_target(i18n COMMENT "Updating the texts to translate")
-add_custom_command(TARGET i18n COMMAND find "${CMAKE_SOURCE_DIR}/es-app" "${CMAKE_SOURCE_DIR}/es-core" -name "*.cpp" -o -name "*.h" |
+add_custom_command(TARGET i18n COMMAND find "${CMAKE_SOURCE_DIR}/es-app" "${CMAKE_SOURCE_DIR}/es-core" -name "*.cpp" -o -name "*.h" | sort |
 	xgettext --add-comments=TRANSLATION -f - -o ${POT} --no-location --keyword=_)
 add_custom_command(TARGET i18n COMMAND sed -i "/^\"POT-Creation-Date:/d" ${POT} VERBATIM)
 foreach(PO_FILE ${PO_FILES})

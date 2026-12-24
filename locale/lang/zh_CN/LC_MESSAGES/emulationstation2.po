@@ -13,6 +13,51 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.5\n"
 
+msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
+msgstr ""
+
+msgid "THE GAME COULD NOT BE WRITTEN"
+msgstr ""
+
+msgid "IS NOT INSTALLED"
+msgstr ""
+
+msgid "THE EMULATOR COULD NOT BE STARTED"
+msgstr ""
+
+msgid "THE GAME HAS NO SYSTEM"
+msgstr ""
+
+msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
+msgstr ""
+
+msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr "正在检查最新的升级脚本…"
+
+msgid "Extracting"
+msgstr "提取中"
+
+msgid "CHECKING FOR UPDATES"
+msgstr ""
+
+msgid ""
+"RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
+"ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
+msgstr ""
+
+msgid "THERE IS NO NEW VERSION OF RETROSTATION."
+msgstr ""
+
+msgid ""
+"COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
+msgstr ""
+
+msgid "The list of content could not be read."
+msgstr ""
+
 msgid "Searching for controllers..."
 msgstr ""
 
@@ -27,6 +72,71 @@ msgstr ""
 #, c-format
 msgid "Could not pair %s"
 msgstr ""
+
+msgid "all games"
+msgstr "所有游戏"
+
+msgid "last played"
+msgstr "最后游玩"
+
+msgid "favorites"
+msgstr "收藏夹"
+
+msgid "2 players"
+msgstr "双人游戏"
+
+msgid "4 players"
+msgstr "四人游戏"
+
+msgid "never played"
+msgstr "从未玩过的"
+
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
+
+msgid "arcade"
+msgstr "街机"
+
+msgid "vertical arcade"
+msgstr "竖屏街机"
+
+msgid "lightgun games"
+msgstr "光枪游戏"
+
+msgid "wheel games"
+msgstr "方向盘游戏"
+
+msgid "trackball games"
+msgstr "轨迹球游戏"
+
+msgid "spinner games"
+msgstr "微调游戏"
+
+msgid "collections"
+msgstr "合辑"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr "添加 '%s' 到 '%s'"
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr "移除 '%s' 从 '%s'"
+
+msgid "This collection is empty."
+msgstr "此合辑为空。"
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "无"
+
+msgid "Various"
+msgstr "多个开发商"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] "此合集包含 %i 个游戏: %s"
 
 msgid "DOWNLOADING"
 msgstr "正在下载"
@@ -51,6 +161,36 @@ msgstr "补丁包安装成功"
 
 msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "补丁包卸载成功"
+
+msgid "OPEN SETTINGS"
+msgstr ""
+
+msgid "CANCEL"
+msgstr "取消"
+
+msgid "THE EMULATOR EXITED UNEXPECTEDLY"
+msgstr "模拟器意外退出"
+
+msgid "BAD COMMAND LINE ARGUMENTS"
+msgstr "错误的命令行参数"
+
+msgid "INVALID CONFIGURATION"
+msgstr "无效配置"
+
+msgid "UNKNOWN EMULATOR"
+msgstr "未知模拟器"
+
+msgid "EMULATOR IS MISSING"
+msgstr "模拟器缺失"
+
+msgid "CORE IS MISSING"
+msgstr "核心缺失"
+
+msgid "UKNOWN ERROR"
+msgstr "未知错误"
+
+msgid "OK"
+msgstr "确定"
 
 msgid "FAVORITES"
 msgstr "收藏"
@@ -118,6 +258,93 @@ msgstr "缺少媒体"
 msgid "SEARCH"
 msgstr "搜索"
 
+msgid "FILENAME, ASCENDING"
+msgstr "文件名（升序）"
+
+msgid "FILENAME, DESCENDING"
+msgstr "文件名（降序）"
+
+msgid "RATING, ASCENDING"
+msgstr "评分（升序）"
+
+msgid "RATING, DESCENDING"
+msgstr "评分（降序）"
+
+msgid "TIMES PLAYED, ASCENDING"
+msgstr "游玩次数（升序）"
+
+msgid "TIMES PLAYED, DESCENDING"
+msgstr "游玩次数（降序）"
+
+msgid "LAST PLAYED, ASCENDING"
+msgstr "最后游玩时间（升序）"
+
+msgid "LAST PLAYED, DESCENDING"
+msgstr "最后游玩时间（降序）"
+
+msgid "NUMBER PLAYERS, ASCENDING"
+msgstr "玩家数量（升序）"
+
+msgid "NUMBER PLAYERS, DESCENDING"
+msgstr "玩家数量（降序）"
+
+msgid "RELEASE DATE, ASCENDING"
+msgstr "发行日期（升序）"
+
+msgid "RELEASE DATE, DESCENDING"
+msgstr "发行日期（降序）"
+
+msgid "GENRE, ASCENDING"
+msgstr "类型（升序）"
+
+msgid "GENRE, DESCENDING"
+msgstr "类型（降序）"
+
+msgid "DEVELOPER, ASCENDING"
+msgstr "开发商（升序）"
+
+msgid "DEVELOPER, DESCENDING"
+msgstr "开发商（降序）"
+
+msgid "PUBLISHER, ASCENDING"
+msgstr "发行商（升序）"
+
+msgid "PUBLISHER, DESCENDING"
+msgstr "发行商（降序）"
+
+msgid "SYSTEM, ASCENDING"
+msgstr "系统（升序）"
+
+msgid "SYSTEM, DESCENDING"
+msgstr "系统（降序）"
+
+msgid "FILE CREATION DATE, ASCENDING"
+msgstr "文件创建日期，升序"
+
+msgid "FILE CREATION DATE, DESCENDING"
+msgstr "文件创建日期，降序"
+
+msgid "GAME TIME, ASCENDING"
+msgstr "游玩时长，升序"
+
+msgid "GAME TIME, DESCENDING"
+msgstr "游玩时长，降序"
+
+msgid "SYSTEM, RELEASE YEAR, ASCENDING"
+msgstr "游戏系统，发布年份，升序"
+
+msgid "SYSTEM, RELEASE YEAR, DESCENDING"
+msgstr "游戏系统，发布年份，降序"
+
+msgid "RELEASE YEAR, SYSTEM, ASCENDING"
+msgstr "发布年份、游戏系统、升序"
+
+msgid "RELEASE YEAR, SYSTEM, DESCENDING"
+msgstr "发布年份、游戏系统、降序"
+
+msgid "A,AN,THE"
+msgstr "A，AN，THE（英文单词）"
+
 msgid "FINISHED"
 msgstr "已完成"
 
@@ -136,8 +363,355 @@ msgstr "喜欢"
 msgid "DISLIKED"
 msgstr "不喜欢"
 
+msgid "CLOSING PREVIOUS GAME..."
+msgstr ""
+
+msgid "CLOSING GAME..."
+msgstr ""
+
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
+
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
+
+msgid "YES"
+msgstr "是"
+
+msgid "NO"
+msgstr "否"
+
+msgid "LOADING GAMELISTS"
+msgstr ""
+
+msgid "THE GAMES ARE STILL BEING LOADED"
+msgstr ""
+
+msgid "THERE ARE NO GAMES"
+msgstr ""
+
+msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
+msgstr ""
+
+msgid "WAIT FOR WHAT IS RUNNING TO END"
+msgstr ""
+
+msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
+msgstr ""
+
+msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
+msgstr ""
+
+msgid "Name"
+msgstr "名称"
+
+msgid "this game's name"
+msgstr "本游戏名称"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "this game's description"
+msgstr "本游戏描述"
+
+msgid "Genre"
+msgstr "游戏类型"
+
+msgid "enter game genre"
+msgstr "输入游戏类型"
+
+msgid "Tags"
+msgstr "标签"
+
+msgid "tags"
+msgstr "标签"
+
+msgid "Sort name"
+msgstr "排序名"
+
+msgid "enter game sort name"
+msgstr "输入游戏排序名称"
+
+msgid "Emulator"
+msgstr "模拟器"
+
+msgid "emulator"
+msgstr "模拟器"
+
+msgid "Core"
+msgstr "核心"
+
+msgid "core"
+msgstr "核心"
+
+msgid "Image"
+msgstr "图片"
+
+msgid "enter path to image"
+msgstr "输入图片路径"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "enter path to video"
+msgstr "输入视频路径"
+
+msgid "Logo"
+msgstr "Logo图标"
+
+msgid "enter path to logo"
+msgstr "输入LOGO路径"
+
+msgid "Box"
+msgstr "盒子"
+
+msgid "enter path to box"
+msgstr "输入盒子路径"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
+
+msgid "Fan art"
+msgstr "同人作品"
+
+msgid "enter path to fan art"
+msgstr "输入同人作品路径"
+
+msgid "Title shot"
+msgstr "标题画面"
+
+msgid "enter path to title shot"
+msgstr "输入标题画面路径"
+
+msgid "Manual"
+msgstr "手册"
+
+msgid "enter path to manual"
+msgstr "输入手册路径"
+
+msgid "Magazine"
+msgstr "杂志"
+
+msgid "enter path to magazine"
+msgstr "输入杂志路径"
+
+msgid "Map"
+msgstr "地图"
+
+msgid "enter path to map"
+msgstr "输入地图路径"
+
+msgid "Bezel (16:9)"
+msgstr "遮罩（16:9）"
+
+msgid "enter path to bezel (16:9)"
+msgstr "输入遮罩（16:9）路径"
+
+msgid "Cartridge"
+msgstr "卡带"
+
+msgid "enter path to cartridge"
+msgstr "输入卡带路径"
+
+msgid "Alt BoxArt"
+msgstr "替代包装盒封面"
+
+msgid "enter path to alt boxart"
+msgstr "输入替代包装盒封面路径"
+
+msgid "Box backside"
+msgstr "包装盒背面"
+
+msgid "enter path to box background"
+msgstr "输入包装盒背面路径"
+
+msgid "Wheel"
+msgstr "转盘"
+
+msgid "enter path to wheel"
+msgstr "输入转盘文件路径"
+
+msgid "Mix"
+msgstr "混合图"
+
+msgid "enter path to mix"
+msgstr "输入混合图路径"
+
+msgid "Rating"
+msgstr "评分"
+
+msgid "enter rating"
+msgstr "输入评分"
+
+msgid "Release date"
+msgstr "发行日期"
+
+msgid "enter release date"
+msgstr "输入发行日期"
+
+msgid "Developer"
+msgstr "游戏开发商"
+
+msgid "this game's developer"
+msgstr "此游戏开发商"
+
+msgid "Publisher"
+msgstr "发行商"
+
+msgid "this game's publisher"
+msgstr "此游戏发行商"
+
+msgid "Game family"
+msgstr "游戏所属合集"
+
+msgid "this game's game family"
+msgstr "本游戏所属合集"
+
+msgid "Genres"
+msgstr "游戏载体类型"
+
+msgid "enter game genres"
+msgstr "本游戏载体类型"
+
+msgid "Arcade system"
+msgstr "游戏系统类型"
+
+msgid "this game's arcade system"
+msgstr "本游戏系统类型"
+
+msgid "Players"
+msgstr "游玩人数"
+
+msgid "this game's number of players"
+msgstr "本游戏支持的游玩人数"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "enter favorite"
+msgstr "加入收藏"
+
+msgid "Hidden"
+msgstr "隐藏"
+
+msgid "enter hidden"
+msgstr "输入是否隐藏"
+
+msgid "Kidgame"
+msgstr "儿童游戏"
+
+msgid "enter kidgame"
+msgstr "输入是否儿童游戏"
+
+msgid "Play count"
+msgstr "游玩次数"
+
+msgid "enter number of times played"
+msgstr "输入游玩次数"
+
+msgid "Last played"
+msgstr "最后游玩时间"
+
+msgid "enter last played date"
+msgstr "输入最后游玩时间"
+
+msgid "Crc32"
+msgstr "CRC32值"
+
+msgid "Crc32 checksum"
+msgstr "Crc32校验"
+
+msgid "Md5"
+msgstr "Md5值"
+
+msgid "Md5 checksum"
+msgstr "Md5校验"
+
+msgid "Game time"
+msgstr "游戏时间"
+
+msgid "how long the game has been played in total (seconds)"
+msgstr "游戏总游玩时间（秒）"
+
+msgid "Languages"
+msgstr "语言"
+
+msgid "this game's languages"
+msgstr "本游戏语种"
+
+msgid "Region"
+msgstr "区域"
+
+msgid "this game's region"
+msgstr "本游戏发行区域"
+
+msgid "Cheevos Hash"
+msgstr "Cheevos哈希"
+
+msgid "Cheevos checksum"
+msgstr "Cheevos校验和"
+
+msgid "Cheevos Game ID"
+msgstr "Cheevos游戏ID"
+
+msgid "Screenscraper Game ID"
+msgstr "Screenscraper游戏ID"
+
+msgid "MultiDisk"
+msgstr "多光盘"
+
 msgid "UPDATE AVAILABLE"
 msgstr "发现可用更新"
+
+msgid "INVALID CONTENT"
+msgstr "无效内容"
+
+msgid ""
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
+msgstr ""
+"需要一个有效的帐户，请访问 https://retroachievements.org 来注册一个帐户"
+
+msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
+msgstr ""
+
+msgid "THE FOLDER OF THE ROMS WILL BE:"
+msgstr ""
+
+msgid ""
+"THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
+"LOADED. CONTINUE?"
+msgstr ""
+
+msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "ROMS FOLDER"
+msgstr ""
+
+msgid "Collections"
+msgstr "合辑"
+
+msgid "Unknown"
+msgstr "未知"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "正在扫描蓝牙设备"
@@ -160,26 +734,32 @@ msgstr "一个操作需要重启系统以完成设置"
 msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "一个磁盘正在被格式化了。"
 
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr "查找成就"
+
+msgid "SEARCHING NETPLAY GAMES"
+msgstr "查找联网游戏"
+
+msgid "INDEXING COMPLETED"
+msgstr "索引已完成"
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr "更新游戏列表以应用更改。"
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "正在校验游戏。是否停止?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "没有匹配的游戏。"
+
+msgid "Interlaced"
+msgstr "隔行扫描"
+
 msgid "Searching"
 msgstr "搜索中"
 
-msgid "Publisher"
-msgstr "发行商"
-
-msgid "Developer"
-msgstr "游戏开发商"
-
-msgid "Genre"
-msgstr "游戏类型"
-
-msgid "Players"
-msgstr "游玩人数"
-
 msgid "Released"
 msgstr "发行日期"
-
-msgid "Rating"
-msgstr "评分"
 
 msgid "NO GAMES FOUND - SKIP"
 msgstr "未发现游戏 - 跳过"
@@ -189,9 +769,6 @@ msgstr "重试"
 
 msgid "SKIP"
 msgstr "跳过"
-
-msgid "CANCEL"
-msgstr "取消"
 
 msgid "Downloading"
 msgstr "正在下载中"
@@ -211,8 +788,146 @@ msgstr "縮放"
 msgid "CLOSE"
 msgstr "关闭"
 
-msgid "OK"
-msgstr "确定"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
+
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RetroAchievements设置"
+
+msgid "PLEASE WAIT"
+msgstr "请稍候"
+
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "硬核模式"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr "%d%% 已完成"
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "这个游戏还没有取得任何成就"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "启动"
+
+msgid "BACK"
+msgstr "返回"
+
+msgid "ACCESS TO ALL THE FILES"
+msgstr ""
+
+msgid "Android only lets the two folders below be read with it"
+msgstr ""
+
+msgid "HOME APP"
+msgstr ""
+
+msgid "The home button of the device comes back here, from any emulator"
+msgstr ""
+
+msgid "POWER MENU"
+msgstr ""
+
+msgid ""
+"The power button of the dock shows the power menu of Android. It is in the "
+"accessibility settings"
+msgstr ""
+
+msgid "USAGE ACCESS"
+msgstr ""
+
+msgid "To know how long a game was played and whether it is still open"
+msgstr ""
+
+msgid "INSTALL UPDATES"
+msgstr ""
+
+msgid "The new versions are installed from the frontend itself"
+msgstr ""
+
+msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
+msgstr ""
+
+msgid "ASKING FOR ROOT ACCESS..."
+msgstr ""
+
+msgid "THE ROOT ACCESS WAS NOT GIVEN"
+msgstr ""
+
+msgid "PREPARING THE DATA FOLDER..."
+msgstr ""
+
+msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
+msgstr ""
+
+msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
+msgstr ""
+
+msgid ""
+"IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
+"ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
+msgstr ""
+
+msgid "ACCESSIBILITY"
+msgstr ""
+
+msgid "APP INFO"
+msgstr ""
+
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "PERMISSIONS AND FOLDERS"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "PERMISSIONS"
+msgstr ""
+
+msgid "ROOT MODE"
+msgstr ""
+
+msgid ""
+"To know which game is open, to resume it and to close it. The home screen "
+"follows on the next start"
+msgstr ""
+
+msgid ""
+"This device has no root access. It is not needed, but the open games cannot "
+"be resumed nor closed from here"
+msgstr ""
+
+msgid "FOLDERS"
+msgstr ""
+
+msgid "NOT SET"
+msgstr ""
+
+msgid "DATA FOLDER"
+msgstr ""
+
+msgid "Music, themes and wallpapers"
+msgstr ""
+
+msgid "Inside the app"
+msgstr ""
 
 msgid "BACKUP USER DATA"
 msgstr "备份用户数据"
@@ -226,17 +941,23 @@ msgstr "未找到设备"
 msgid "START"
 msgstr "开始"
 
-msgid "BACK"
-msgstr "返回"
+msgid "CONTENT DOWNLOADER"
+msgstr "下载内容"
 
-msgid "THE BEZEL PROJECT"
-msgstr "The Bezel Project"
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "选择要安装/删除的内容"
 
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "选择要安装或卸载的遮罩"
+msgid "REFRESH"
+msgstr "刷新"
 
-msgid "PLEASE WAIT"
-msgstr "请稍候"
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "更新已安装的内容"
+
+msgid "No items"
+msgstr "无组件"
+
+msgid "MISC"
+msgstr "杂项"
 
 msgid "UPDATE"
 msgstr "更新"
@@ -248,12 +969,39 @@ msgstr "把 '%s' 添加到下载队列"
 msgid "REMOVE"
 msgstr "移除"
 
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "将卸载添加到队列中"
+
 msgid "INSTALL"
 msgstr "安装"
 
 #, c-format
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "当前下载队列"
+
+msgid "THE BEZEL PROJECT"
+msgstr "The Bezel Project"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "选择要安装或卸载的遮罩"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "无缺失的BIOS文件"
+
+msgid "MISSING BIOS CHECK"
+msgstr "检查缺失的BIOS"
+
+msgid "Installed systems"
+msgstr "已安装的系统"
+
+msgid "All"
+msgstr "所有"
+
+msgid "refresh"
+msgstr "刷新"
+
+msgid "NO MISSING BIOS"
+msgstr "未缺BIOS"
 
 msgid "DEVICE OPTIONS"
 msgstr "设备选项"
@@ -270,12 +1018,6 @@ msgstr "忘记"
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
 msgstr "你确定要忘记 '%s' 吗?"
-
-msgid "YES"
-msgstr "是"
-
-msgid "NO"
-msgstr "否"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
@@ -310,868 +1052,6 @@ msgstr "配对蓝牙手柄"
 msgid "PAIR"
 msgstr "配对"
 
-msgid "FAVORITE SONGS"
-msgstr "收藏音乐"
-
-msgid "FILE BROWSER"
-msgstr "文件浏览器"
-
-msgid "RESET"
-msgstr "重置"
-
-msgid "PARENT FOLDER"
-msgstr "父文件夹"
-
-msgid "SCREENSHOTS FOLDER"
-msgstr "截图文件夹"
-
-msgid "SELECT"
-msgstr "选择"
-
-msgid "FILTER GAMELIST BY"
-msgstr "游戏列表筛选方式"
-
-msgid "EDIT DYNAMIC COLLECTION FILTERS"
-msgstr "编辑动态合辑筛选器"
-
-msgid "RESET ALL FILTERS"
-msgstr "重置所有筛选器"
-
-msgid "FIND GAMES"
-msgstr "搜索游戏"
-
-msgid "Unknown"
-msgstr "未知"
-
-msgid "SYSTEMS"
-msgstr "游戏平台"
-
-msgid "INDEX GAMES"
-msgstr "游戏索引"
-
-msgid "GAMES TO INDEX"
-msgstr "要索引的游戏"
-
-msgid "ALL"
-msgstr "所有数据"
-
-msgid "ONLY MISSING"
-msgstr "仅缺失的"
-
-msgid "SYSTEMS INCLUDED"
-msgstr "包含的游戏系统"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "安装到新的磁盘"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "目标架构"
-
-msgid "ARE YOU SURE?"
-msgstr "确定吗？"
-
-msgid "NETWORK REQUIRED"
-msgstr "需要联网"
-
-msgid "INVALID PARAMETERS"
-msgstr "参数无效"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
-
-msgid ""
-"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
-"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
-"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
-"AND WILL START AS A NEWLY RESET DEVICE."
-msgstr ""
-
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
-
-msgid "CONTINUE?"
-msgstr ""
-
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
-
-msgid "ANDROID"
-msgstr ""
-
-msgid "ANDROID STORAGE SIZE"
-msgstr ""
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
-
-msgid "DATA"
-msgstr ""
-
-msgid "COPY FROM THE SD CARD"
-msgstr ""
-
-msgid "EVERYTHING"
-msgstr ""
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
-
-msgid "NOTHING"
-msgstr ""
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "START THE INSTALL?"
-msgstr ""
-
-msgid "ADD COMBINATION KEY"
-msgstr "增加组合键"
-
-msgid "KEYBOARDTOPADS"
-msgstr "键盘支架"
-
-msgid "PLAYER 1"
-msgstr "玩家1"
-
-msgid "PLAYER 2"
-msgstr "玩家2"
-
-msgid "PLAYER 3"
-msgstr "玩家3"
-
-msgid "PLAYER 4"
-msgstr "玩家4"
-
-msgid "HOTKEYS"
-msgstr "热键"
-
-msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
-msgstr "按键已定义，但摇杆未命名"
-
-msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
-msgstr "摇杆已命名，但未定义按键"
-
-msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr "拔下设备插头并重新插入以应用"
-
-msgid "go back"
-msgstr "返回"
-
-msgid "JOYSTICK NAME"
-msgstr "摇杆名称"
-
-msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr "按任意键或等待4秒以清除"
-
-msgid "OVERLAYS"
-msgstr "叠加层"
-
-msgid "BRIGHTNESS CYCLE"
-msgstr "亮度循环"
-
-msgid "CONTROL CENTER"
-msgstr "控制中心"
-
-msgid "EXIT"
-msgstr "退出"
-
-msgid "PAUSE"
-msgstr "暂停"
-
-msgid "MENU"
-msgstr "菜单"
-
-msgid "FILES"
-msgstr "文件"
-
-msgid "COIN"
-msgstr "投币"
-
-msgid "FAST FORWARD"
-msgstr "快进"
-
-msgid "NEXT DISK"
-msgstr "下一张磁盘"
-
-msgid "NEXT SLOT"
-msgstr "下一个槽位"
-
-msgid "PREVIOUS SLOT"
-msgstr "上一个槽位"
-
-msgid "SAVE STATE"
-msgstr "保存状态"
-
-msgid "RESTORE STATE"
-msgstr "恢复状态"
-
-msgid "REWIND"
-msgstr "倒退功能"
-
-msgid "SCREEN LAYOUT"
-msgstr "屏幕布局"
-
-msgid "SCREENSHOT"
-msgstr "截图"
-
-msgid "SWAP SCREEN"
-msgstr "交换屏幕"
-
-msgid "TRANSLATION"
-msgstr "翻译"
-
-msgid "VOLUME DOWN"
-msgstr "减小音量"
-
-msgid "VOLUME UP"
-msgstr "增大音量"
-
-msgid "VOLUME MUTE"
-msgstr "静音音量"
-
-msgid "START RECORDING"
-msgstr "开始录制"
-
-msgid "STOP RECORDING"
-msgstr "停止录制"
-
-msgid "KEYBOARD TOGGLE"
-msgstr "键盘切换"
-
-msgid "KEY ASSIGNED TWICE"
-msgstr "密钥被重复分配"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "WAITING FOR APPROVAL..."
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "PARIS"
-msgstr "巴黎"
-
-msgid "OSAKA"
-msgstr "大阪"
-
-msgid "SEOUL"
-msgstr "首尔"
-
-msgid "NETPLAY SETTINGS"
-msgstr "联网游戏设置"
-
-msgid "SETTINGS"
-msgstr "设置"
-
-msgid "ENABLE NETPLAY"
-msgstr "启用联网游戏"
-
-msgid "NICKNAME"
-msgstr "昵称"
-
-msgid "OPTIONS"
-msgstr "选项"
-
-msgid "PORT"
-msgstr "端口"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "自动创建大厅"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "开始游戏时自动创建网络游戏大厅."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "仅显示中继服务器游戏"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr "中继服务器游戏有更高机会成功进入."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "显示不可用的游戏"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "对于本机所没有的游戏，仍显示其游戏房间。"
-
-msgid "GAME INDEXES"
-msgstr "游戏索引"
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr "在启动时索引新游戏"
-
-msgid "USE RELAY SERVER"
-msgstr "使用中继服务"
-
-msgid "NONE"
-msgstr "无"
-
-msgid "NEW YORK"
-msgstr "纽约"
-
-msgid "MADRID"
-msgstr "马德里"
-
-msgid "MONTREAL"
-msgstr "蒙特利尔"
-
-msgid "SAO PAULO"
-msgstr "圣保罗"
-
-msgid "CUSTOM"
-msgstr "定制"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "定制中继服务器"
-
-msgid "CONNECTED"
-msgstr "已连接"
-
-msgid "CONNECTING..."
-msgstr ""
-
-msgid "DISCONNECTED"
-msgstr ""
-
-msgid "CONNECTION FAILED"
-msgstr ""
-
-msgid "NO CABLE"
-msgstr ""
-
-msgid "NETWORK SETTINGS"
-msgstr "网络设置"
-
-msgid "WI-FI"
-msgstr ""
-
-msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
-
-msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
-
-msgid "ENABLE WI-FI"
-msgstr "启用 WI-FI"
-
-msgid "CONNECTED NETWORK"
-msgstr ""
-
-msgid "IP ADDRESS"
-msgstr "IP地址"
-
-msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
-msgstr ""
-
-msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
-
-#, c-format
-msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
-
-msgid "DNS"
-msgstr ""
-
-msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
-
-msgid "THE OPERATION FAILED."
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr "WI-FI网络"
-
-msgid "REFRESH"
-msgstr "刷新"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "未发现可用的WI-FI网络"
-
-msgid "SIGNAL"
-msgstr ""
-
-msgid "SECURED"
-msgstr ""
-
-msgid "SAVED"
-msgstr ""
-
-msgid "NOT SUPPORTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "正在查询WI-FI网络"
-
-msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
-msgstr ""
-
-msgid "WI-FI KEY"
-msgstr "WI-FI 密码"
-
-#, c-format
-msgid "CONNECTING TO %s"
-msgstr ""
-
-#, c-format
-msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
-
-msgid "COULD NOT DISCONNECT."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT FORGET '%s'."
-msgstr ""
-
-msgid "INSTALLING"
-msgstr ""
-
-msgid "SYNCING FROM ROMM"
-msgstr ""
-
-msgid "GAMES"
-msgstr ""
-
-msgid "GAMES DOWNLOADED"
-msgstr ""
-
-msgid "FAILED DOWNLOADS"
-msgstr ""
-
-msgid "DOWNLOAD CANCELLED"
-msgstr ""
-
-msgid "CHECKING BIOS FILES..."
-msgstr ""
-
-msgid "BIOS FROM ROMM"
-msgstr ""
-
-msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
-
-msgid "PAIR WITH ROMM"
-msgstr ""
-
-msgid "CONTACTING THE SERVER..."
-msgstr ""
-
-msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
-
-msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
-
-msgid "PAIRED WITH ROMM"
-msgstr ""
-
-msgid "PAIRING FAILED"
-msgstr ""
-
-msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
-
-msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
-
-msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
-
-msgid ""
-"This in-game save was made outside hardcore mode on this device. Play it in "
-"hardcore mode anyway?"
-msgstr ""
-
-#, c-format
-msgid ""
-"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
-"mode anyway?"
-msgstr ""
-
-msgid "PLAY"
-msgstr ""
-
-msgid "another device"
-msgstr ""
-
-#, c-format
-msgid ""
-"This session replaced the autosave from %s without starting from it. Which "
-"autosave do you keep?"
-msgstr ""
-
-msgid "THIS SESSION'S"
-msgstr ""
-
-msgid "THE OTHER ONE"
-msgstr ""
-
-msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
-
-msgid "PLAY ANYWAY"
-msgstr ""
-
-msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
-
-msgid "SAVE CONFLICT"
-msgstr ""
-
-msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
-
-msgid "The hardcore save stays in RomM's history."
-msgstr ""
-
-msgid "USE THE CLOUD SAVE"
-msgstr ""
-
-#, c-format
-msgid "From %s. Yours is kept as a backup."
-msgstr ""
-
-msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
-
-msgid "It becomes the latest; the other one stays in history."
-msgstr ""
-
-msgid "KEEP BOTH"
-msgstr ""
-
-msgid "This device's save goes on in a channel of its own."
-msgstr ""
-
-#, c-format
-msgid "From %s."
-msgstr ""
-
-msgid "PLAY WITHOUT SYNCING"
-msgstr ""
-
-msgid "SCRAPER"
-msgstr "元数据抓取器"
-
-msgid "SCRAPE"
-msgstr "抓取封面元数据"
-
-msgid "RESOURCES"
-msgstr ""
-
-msgid "ACCOUNTS"
-msgstr "账户"
-
-msgid "FILTERS"
-msgstr "筛选器"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "要抓取的游戏"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "缺失部分媒体的游戏"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "缺失所有媒体的游戏"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "忽略最近已抓取过的游戏"
-
-msgid "LAST DAY"
-msgstr "最近一天"
-
-msgid "LAST WEEK"
-msgstr "最近一周"
-
-msgid "LAST 15 DAYS"
-msgstr "最近15天"
-
-msgid "LAST MONTH"
-msgstr "最近一个月"
-
-msgid "LAST 3 MONTHS"
-msgstr "最近三个月"
-
-msgid "LAST YEAR"
-msgstr "最近一年"
-
-msgid "SCRAPE NOW"
-msgstr "开始抓取"
-
-msgid "GAME DATA"
-msgstr ""
-
-msgid "PICTURES"
-msgstr ""
-
-msgid "EXTRA MEDIA"
-msgstr ""
-
-msgid "PREFERED REGION"
-msgstr "首选区域"
-
-msgid "AUTO"
-msgstr "自动"
-
-msgid "SHORT NAME"
-msgstr "短名称"
-
-msgid "OVERWRITE NAMES"
-msgstr "覆盖名称"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "覆盖描述"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "覆盖媒体"
-
-msgid "SCREENSCRAPER"
-msgstr "ScreenScraper"
-
-msgid "USERNAME"
-msgstr "用户名"
-
-msgid "PASSWORD"
-msgstr "密码"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "客户端ID"
-
-msgid "CLIENT SECRET"
-msgstr "客户端密钥"
-
-msgid "STEAMGRIDDB"
-msgstr ""
-
-msgid "API KEY"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"警告：您选择的某些系统没有平台集。结果可能是提供给其他系统的！\n"
-"仍要继续吗？"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "正在进行数据抓取。是否停止？"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "没有匹配的游戏。"
-
-msgid "INFORMATION"
-msgstr "信息"
-
-msgid "VERSION"
-msgstr "版本"
-
-msgid "USER DISK USAGE"
-msgstr "用户磁盘使用"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "系统磁盘使用"
-
-msgid "DISK USAGE"
-msgstr "磁盘使用情况"
-
-msgid "SYSTEM"
-msgstr "系统"
-
-msgid "VIDEO DRIVER"
-msgstr "显卡驱动"
-
-msgid "REALLY UPDATE?"
-msgstr "确定要更新?"
-
-#, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"当前版本 %s\n"
-"是否更新到版本 %s?（非官方汉化版升级将导致汉化失效）"
-
-#, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"检测到此版本为非官方系统。\n"
-"升级可能会破坏您的系统。\n"
-"您想把版本更新到 %s 吗?"
-
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "需要连接到互联网"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "暂无可用更新"
-
-#, c-format
-msgid "UPDATING %s"
-msgstr "正在更新 %s"
-
-msgid "UPDATE IS READY"
-msgstr "更新已准备就绪"
-
-msgid "REBOOT TO APPLY"
-msgstr "重启并应用"
-
-msgid "INPUT MANUALLY"
-msgstr "手动输入"
-
-msgid "ALREADY CONNECTED"
-msgstr "已连接"
-
-msgid "dim"
-msgstr "暗灰"
-
-msgid "black"
-msgstr "黑色"
-
-msgid "random video"
-msgstr "随机视频"
-
-msgid "slideshow"
-msgstr "幻灯片"
-
-msgid "suspend"
-msgstr "暂停"
-
-msgid "always"
-msgstr "总是"
-
-msgid "start & end"
-msgstr "开始和结束"
-
-msgid "never"
-msgstr "从不"
-
-msgid "none"
-msgstr "无"
-
-msgid "systems"
-msgstr "系统"
-
-msgid "random"
-msgstr "随机"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "屏保设置"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "屏保等待时间"
-
-msgid "SCREENSAVER TYPE"
-msgstr "屏保样式"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "屏保启动时停止音乐"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "屏保-随机视频设置"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "视频持续时间（秒）"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "屏保使用OMX播放器"
-
-msgid "SHOW GAME INFO"
-msgstr "显示游戏信息"
-
-msgid "SHOW DATE TIME"
-msgstr "显示日期时间"
-
-msgid "DATE FORMAT"
-msgstr "日期格式"
-
-msgid "TIME FORMAT"
-msgstr "时间格式"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "使用悬浮蒙版图片作为游戏信息"
-
-msgid "DECORATION SET USED"
-msgstr "使用的装饰框"
-
-msgid "STRETCH VIDEOS"
-msgstr "视频拉伸"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "视频静音"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "屏保控制选项"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "使用自定视频"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "自定视频路径"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "使用自定义目录的子目录中的视频"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "自定义视频文件扩展名"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "屏保-幻灯片设置"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "图像持续时间（秒）"
-
-msgid "STRETCH IMAGES"
-msgstr "拉伸图像"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "使用自定图像"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "自定图像目录"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "使用自定义目录的子目录中的图片"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "自定义图片文件扩展名"
-
 msgid "GAME COLLECTION SETTINGS"
 msgstr "游戏合辑设置"
 
@@ -1202,6 +1082,9 @@ msgstr "新建可编辑合辑"
 msgid "CREATE NEW DYNAMIC COLLECTION"
 msgstr "新建动态合辑"
 
+msgid "OPTIONS"
+msgstr "选项"
+
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "排序合辑和系统"
 
@@ -1228,6 +1111,9 @@ msgstr "排序系统"
 
 msgid "START ON SYSTEM"
 msgstr "启动到系统"
+
+msgid "NONE"
+msgstr "无"
 
 msgid "RESTORE LAST SELECTED"
 msgstr "恢复上次的选择"
@@ -1256,9 +1142,6 @@ msgstr "不显示仅包含一个系统的组"
 msgid "UPDATE GAMELISTS"
 msgstr "更新游戏列表"
 
-msgid "Loading..."
-msgstr "载入中…"
-
 msgid "SELECT COLLECTIONS"
 msgstr "选择合辑"
 
@@ -1283,76 +1166,6 @@ msgstr "动态合辑"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "自定游戏合辑"
 
-msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "RetroAchievements设置"
-
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
-
-msgid "HARDCORE MODE"
-msgstr "硬核模式"
-
-msgid "POINTS"
-msgstr ""
-
-#, c-format
-msgid "%d%% complete"
-msgstr "%d%% 已完成"
-
-msgid "PTS"
-msgstr ""
-
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "这个游戏还没有取得任何成就"
-
-msgid "SECTION"
-msgstr ""
-
-msgid "LAUNCH"
-msgstr "启动"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "下载内容"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "选择要安装/删除的内容"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "更新已安装的内容"
-
-msgid "No items"
-msgstr "无组件"
-
-msgid "MISC"
-msgstr "杂项"
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "将卸载添加到队列中"
-
-msgid "NO MISSING BIOS FILES"
-msgstr "无缺失的BIOS文件"
-
-msgid "MISSING BIOS CHECK"
-msgstr "检查缺失的BIOS"
-
-msgid "Installed systems"
-msgstr "已安装的系统"
-
-msgid "All"
-msgstr "所有"
-
-msgid "refresh"
-msgstr "刷新"
-
-msgid "NO MISSING BIOS"
-msgstr "未缺BIOS"
-
 msgid "Unable to download"
 msgstr ""
 
@@ -1374,8 +1187,26 @@ msgstr ""
 msgid "LIVE"
 msgstr ""
 
+msgid "CONTROL CENTER"
+msgstr "控制中心"
+
 msgid "CHOOSE"
 msgstr "选择"
+
+msgid "SELECT"
+msgstr "选择"
+
+msgid "CONNECT A CONTROLLER"
+msgstr ""
+
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr ""
+
+msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
+msgstr ""
+
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 msgid "CONTROLLER SETTINGS"
 msgstr "手柄按键设置"
@@ -1424,6 +1255,81 @@ msgstr ""
 msgid "WHITE"
 msgstr "白色"
 
+msgid "OVERLAYS"
+msgstr "叠加层"
+
+msgid "BRIGHTNESS CYCLE"
+msgstr "亮度循环"
+
+msgid "EXIT"
+msgstr "退出"
+
+msgid "PAUSE"
+msgstr "暂停"
+
+msgid "MENU"
+msgstr "菜单"
+
+msgid "FILES"
+msgstr "文件"
+
+msgid "COIN"
+msgstr "投币"
+
+msgid "FAST FORWARD"
+msgstr "快进"
+
+msgid "NEXT DISK"
+msgstr "下一张磁盘"
+
+msgid "NEXT SLOT"
+msgstr "下一个槽位"
+
+msgid "PREVIOUS SLOT"
+msgstr "上一个槽位"
+
+msgid "RESET"
+msgstr "重置"
+
+msgid "SAVE STATE"
+msgstr "保存状态"
+
+msgid "RESTORE STATE"
+msgstr "恢复状态"
+
+msgid "REWIND"
+msgstr "倒退功能"
+
+msgid "SCREEN LAYOUT"
+msgstr "屏幕布局"
+
+msgid "SCREENSHOT"
+msgstr "截图"
+
+msgid "SWAP SCREEN"
+msgstr "交换屏幕"
+
+msgid "TRANSLATION"
+msgstr "翻译"
+
+msgid "VOLUME DOWN"
+msgstr "减小音量"
+
+msgid "VOLUME UP"
+msgstr "增大音量"
+
+msgid "VOLUME MUTE"
+msgstr "静音音量"
+
+msgid "START RECORDING"
+msgstr "开始录制"
+
+msgid "STOP RECORDING"
+msgstr "停止录制"
+
+msgid "KEYBOARD TOGGLE"
+msgstr "键盘切换"
+
 msgid "SINDEN GUN SETTINGS"
 msgstr "SINDEN枪设置"
 
@@ -1445,8 +1351,43 @@ msgstr "自动配对蓝牙键盘"
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "手动配对蓝牙设备"
 
+msgid "NAVIGATION"
+msgstr "导航"
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "在EmulationStation中互换确认键和取消键"
+
+msgid "Switches the South and East buttons' functionality"
+msgstr "切换南按键和东按键的功能"
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "使用北按键访问游戏设置选项"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr "切换为短按北按键呼出存档，长按南按键呼出游戏选项"
+
+msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
+msgstr "仅使用第一个手柄控制主界面"
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "右侧模拟摇杆改变音量"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr "向上/向下移动右侧操纵杆可提高或降低音量."
+
+msgid "GUN MOVE TOLERENCE"
+msgstr "枪支移动容忍度"
+
 msgid "DISPLAY OPTIONS"
 msgstr "视图画面选项"
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "显示控制器通知"
@@ -1474,6 +1415,9 @@ msgstr "禁止使用手柄热键退出"
 
 msgid "GLOBAL HOTKEYS"
 msgstr "全局热键"
+
+msgid "KEYBOARDTOPADS"
+msgstr "键盘支架"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
@@ -1511,6 +1455,9 @@ msgstr ""
 msgid "COLOR PRESET"
 msgstr ""
 
+msgid "CUSTOM"
+msgstr "定制"
+
 msgid "LED BRIGHTNESS"
 msgstr "LED亮度"
 
@@ -1519,6 +1466,9 @@ msgstr "默认"
 
 msgid "NOT CONNECTED"
 msgstr "未连接"
+
+msgid "SETTINGS"
+msgstr "设置"
 
 msgid "CONTROLLER MAPPING"
 msgstr "手柄按键映射"
@@ -1672,6 +1622,9 @@ msgstr ""
 msgid "BORDER SIZE"
 msgstr "边框大小"
 
+msgid "AUTO"
+msgstr "自动"
+
 msgid "THIN"
 msgstr "薄"
 
@@ -1777,6 +1730,18 @@ msgstr "左"
 msgid "RIGHT"
 msgstr "右"
 
+msgid "FAVORITE SONGS"
+msgstr "收藏音乐"
+
+msgid "FILE BROWSER"
+msgstr "文件浏览器"
+
+msgid "PARENT FOLDER"
+msgstr "父文件夹"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "截图文件夹"
+
 msgid "MONTH"
 msgstr ""
 
@@ -1864,6 +1829,9 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
 msgid "DELETE APP"
 msgstr ""
 
@@ -1877,6 +1845,11 @@ msgid "THIS APP IS RUNNING"
 msgstr ""
 
 msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
 msgstr ""
 
 msgid ""
@@ -1942,6 +1915,21 @@ msgstr ""
 msgid "SCRAPE APP"
 msgstr ""
 
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
+msgstr ""
+
+msgid "MARK AS GAME"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
+
+msgid "SCRAPE"
+msgstr "抓取封面元数据"
+
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "编辑映射键盘文件"
 
@@ -1972,11 +1960,26 @@ msgstr "是否确定删除这个组件？"
 msgid "INPUT"
 msgstr "输入"
 
+msgid "FILTER GAMELIST BY"
+msgstr "游戏列表筛选方式"
+
+msgid "EDIT DYNAMIC COLLECTION FILTERS"
+msgstr "编辑动态合辑筛选器"
+
+msgid "RESET ALL FILTERS"
+msgstr "重置所有筛选器"
+
+msgid "FIND GAMES"
+msgstr "搜索游戏"
+
+msgid "SYSTEMS"
+msgstr "游戏平台"
+
 msgid "VIEW OPTIONS"
 msgstr "视图选项"
 
-msgid "NAVIGATION"
-msgstr "导航"
+msgid "go back"
+msgstr "返回"
 
 msgid "OTHER FILTERS"
 msgstr "其他筛选器"
@@ -2017,8 +2020,143 @@ msgstr "重置筛选"
 msgid "FILTER GAMES BY TEXT"
 msgstr "用文本筛选游戏"
 
+msgid "Loading..."
+msgstr "载入中…"
+
+msgid "dim"
+msgstr "暗灰"
+
+msgid "black"
+msgstr "黑色"
+
+msgid "random video"
+msgstr "随机视频"
+
+msgid "slideshow"
+msgstr "幻灯片"
+
+msgid "suspend"
+msgstr "暂停"
+
+msgid "always"
+msgstr "总是"
+
+msgid "start & end"
+msgstr "开始和结束"
+
+msgid "never"
+msgstr "从不"
+
+msgid "none"
+msgstr "无"
+
+msgid "systems"
+msgstr "系统"
+
+msgid "random"
+msgstr "随机"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "屏保设置"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "屏保等待时间"
+
+msgid "SCREENSAVER TYPE"
+msgstr "屏保样式"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "屏保启动时停止音乐"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "屏保-随机视频设置"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "视频持续时间（秒）"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "屏保使用OMX播放器"
+
+msgid "SHOW GAME INFO"
+msgstr "显示游戏信息"
+
+msgid "SHOW DATE TIME"
+msgstr "显示日期时间"
+
+msgid "DATE FORMAT"
+msgstr "日期格式"
+
+msgid "TIME FORMAT"
+msgstr "时间格式"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "使用悬浮蒙版图片作为游戏信息"
+
+msgid "DECORATION SET USED"
+msgstr "使用的装饰框"
+
+msgid "STRETCH VIDEOS"
+msgstr "视频拉伸"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "视频静音"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "屏保控制选项"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "使用自定视频"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "自定视频路径"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "使用自定义目录的子目录中的视频"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "自定义视频文件扩展名"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "屏保-幻灯片设置"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "图像持续时间（秒）"
+
+msgid "STRETCH IMAGES"
+msgstr "拉伸图像"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "使用自定图像"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "自定图像目录"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "使用自定义目录的子目录中的图片"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "自定义图片文件扩展名"
+
+msgid "INDEX GAMES"
+msgstr "游戏索引"
+
+msgid "GAMES TO INDEX"
+msgstr "要索引的游戏"
+
+msgid "ALL"
+msgstr "所有数据"
+
+msgid "ONLY MISSING"
+msgstr "仅缺失的"
+
+msgid "SYSTEMS INCLUDED"
+msgstr "包含的游戏系统"
+
 msgid "MOVE"
 msgstr "移动"
+
+msgid "INSTALL TO INTERNAL STORAGE"
+msgstr ""
 
 msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr ""
@@ -2044,6 +2182,73 @@ msgstr ""
 msgid "check the system/logs directory"
 msgstr ""
 
+msgid "INSTALL ON A NEW DISK"
+msgstr "安装到新的磁盘"
+
+msgid "TARGET ARCHITECTURE"
+msgstr "目标架构"
+
+msgid "ARE YOU SURE?"
+msgstr "确定吗？"
+
+msgid "NETWORK REQUIRED"
+msgstr "需要联网"
+
+msgid "INVALID PARAMETERS"
+msgstr "参数无效"
+
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr ""
+
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr ""
+
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr ""
+
+msgid "CONTINUE?"
+msgstr ""
+
+msgid "ANDROID"
+msgstr ""
+
+msgid "ANDROID STORAGE SIZE"
+msgstr ""
+
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+
+msgid "DATA"
+msgstr ""
+
+msgid "COPY FROM THE SD CARD"
+msgstr ""
+
+msgid "EVERYTHING"
+msgstr ""
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr ""
+
+msgid "NOTHING"
+msgstr ""
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "START THE INSTALL?"
+msgstr ""
+
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "按键到键盘映射设置"
 
@@ -2055,6 +2260,18 @@ msgstr "保存"
 
 msgid "DELETE"
 msgstr "删除"
+
+msgid "PLAYER 1"
+msgstr "玩家1"
+
+msgid "PLAYER 2"
+msgstr "玩家2"
+
+msgid "PLAYER 3"
+msgstr "玩家3"
+
+msgid "PLAYER 4"
+msgstr "玩家4"
 
 msgid "COMBINATIONS"
 msgstr "组合键"
@@ -2079,6 +2296,30 @@ msgstr "删除（按键/设备）映射"
 
 msgid "SAVE CHANGES?"
 msgstr "是否保存更改?"
+
+msgid "ADD COMBINATION KEY"
+msgstr "增加组合键"
+
+msgid "HOTKEYS"
+msgstr "热键"
+
+msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
+msgstr "按键已定义，但摇杆未命名"
+
+msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
+msgstr "摇杆已命名，但未定义按键"
+
+msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
+msgstr "拔下设备插头并重新插入以应用"
+
+msgid "JOYSTICK NAME"
+msgstr "摇杆名称"
+
+msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
+msgstr "按任意键或等待4秒以清除"
+
+msgid "KEY ASSIGNED TWICE"
+msgstr "密钥被重复分配"
 
 msgid "fade"
 msgstr "淡出"
@@ -2202,6 +2443,9 @@ msgstr "供应商"
 msgid "RENDERER"
 msgstr "渲染器"
 
+msgid "VERSION"
+msgstr "版本"
+
 msgid "SHADERS"
 msgstr "着色器"
 
@@ -2220,13 +2464,10 @@ msgstr "最大640X480"
 msgid "MAIN MENU"
 msgstr "主菜单"
 
+msgid "ANDROID SETTINGS"
+msgstr ""
+
 msgid "OPEN GAME"
-msgstr ""
-
-msgid "HOME"
-msgstr ""
-
-msgid "GAMES LIBRARY"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -2238,14 +2479,11 @@ msgstr "用户界面设置"
 msgid "SOUND SETTINGS"
 msgstr "声音设置"
 
-msgid "CONFIGURE INPUT"
-msgstr "配置控制器"
+msgid "NETWORK SETTINGS"
+msgstr "网络设置"
 
-msgid "EMULATOR SETTINGS"
-msgstr "模拟器设置"
-
-msgid "ROMM"
-msgstr ""
+msgid "ACCOUNTS"
+msgstr "账户"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "更新和下载"
@@ -2253,23 +2491,29 @@ msgstr "更新和下载"
 msgid "SYSTEM SETTINGS"
 msgstr "系统设置"
 
+msgid "INFORMATION"
+msgstr "信息"
+
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "解锁用户界面模式"
 
 msgid "QUIT"
 msgstr "退出"
 
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "确定要配置输入吗？"
-
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "请输入解锁密码"
 
+msgid "NETPLAY SETTINGS"
+msgstr "联网游戏设置"
+
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
+msgid "ROMM"
+msgstr ""
+
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "抓取工具正在运行，是否停止？"
-
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "正在校验游戏。是否停止?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "确定更新游戏列表吗?"
@@ -2291,15 +2535,6 @@ msgstr "将当前音乐保存到收藏夹播放列表"
 
 msgid "LAUNCH SCREENSAVER"
 msgstr "启动屏保"
-
-msgid "VIEW USER MANUAL"
-msgstr "查看用户手册"
-
-msgid "DISABLE PLANE MODE"
-msgstr "禁用飞行模式"
-
-msgid "ENABLE PLANE MODE"
-msgstr "启用飞行模式"
 
 msgid "REALLY QUIT?"
 msgstr "确定退出?"
@@ -2377,8 +2612,41 @@ msgstr "装饰框设置"
 msgid "Current setting"
 msgstr "当前设置"
 
-msgid "TOOLS"
-msgstr "工具"
+msgid "MAINTENANCE"
+msgstr ""
+
+msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
+msgstr "清除游戏列表并删除未使用的媒体"
+
+msgid "Remove unused entries, and clean references to missing medias."
+msgstr "删除未使用的条目， 并清除对缺失媒体的引用。"
+
+msgid "Cleaning"
+msgstr "清理中"
+
+msgid "RESET GAMELISTS USAGE DATA"
+msgstr "重置游戏列表使用数据"
+
+msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
+msgstr "重置GameTime、PlayCount和LastPlayed元数据值."
+
+msgid "RESET FILE EXTENSIONS"
+msgstr "重置文件扩展名"
+
+msgid "Reset customized file extensions filters to default."
+msgstr "将自定义的文件扩展名筛选器重置为默认值。"
+
+msgid "REDETECT ALL GAMES' LANG/REGION"
+msgstr "重新检测所有游戏的语言和区域"
+
+msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
+msgstr "查找所有可联网或有成就的游戏"
+
+msgid "GAMES"
+msgstr ""
+
+msgid "SCRAPER"
+msgstr "元数据抓取器"
 
 msgid "RETROACHIEVEMENTS"
 msgstr "RetroAchievements"
@@ -2522,12 +2790,6 @@ msgstr "自动配置控制器"
 msgid "PER SYSTEM ADVANCED CONFIGURATION"
 msgstr "按系统高级配置"
 
-msgid "Emulator"
-msgstr "模拟器"
-
-msgid "Core"
-msgstr "核心"
-
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "自动保存/加载"
 
@@ -2567,7 +2829,23 @@ msgstr "开机启动这个游戏"
 msgid "Runner"
 msgstr ""
 
-msgid "UPDATE THE SYSTEM"
+msgid "UPDATES"
+msgstr ""
+
+msgid "CHECK FOR UPDATES"
+msgstr "检查更新"
+
+msgid "CHECK FOR UPDATES AT STARTUP"
+msgstr ""
+
+msgid "Says when there is a new version. Nothing is installed without asking."
+msgstr ""
+
+msgid "ALLOW PRERELEASES"
+msgstr ""
+
+msgid ""
+"Also the versions that are still being tested: newer, but they may fail."
 msgstr ""
 
 msgid "DOWNLOADS"
@@ -2578,9 +2856,6 @@ msgstr "主题"
 
 msgid "SOFTWARE UPDATES"
 msgstr "软件更新"
-
-msgid "CHECK FOR UPDATES"
-msgstr "检查更新"
 
 msgid "UPDATE TYPE"
 msgstr "更新类型"
@@ -2624,9 +2899,18 @@ msgstr "确定从Torrent文件开始更新？"
 msgid "DOWNLOAD STATUS"
 msgstr "下载状态"
 
+msgid "ALREADY CONNECTED"
+msgstr "已连接"
+
+msgid "CONNECTED"
+msgstr "已连接"
+
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
 msgstr "无法连接到 '%s'"
+
+msgid "WI-FI NETWORKS"
+msgstr "WI-FI网络"
 
 msgid "ADD A WI-FI NETWORK"
 msgstr "添加WI-FI网络"
@@ -2634,8 +2918,14 @@ msgstr "添加WI-FI网络"
 msgid "WI-FI SSID"
 msgstr "WI-FI 名称"
 
+msgid "WI-FI KEY"
+msgstr "WI-FI 密码"
+
 msgid "USE"
 msgstr "使用"
+
+msgid "IP ADDRESS"
+msgstr "IP地址"
 
 msgid "INTERNET STATUS"
 msgstr "网络状态"
@@ -2643,8 +2933,14 @@ msgstr "网络状态"
 msgid "SHOW NETWORK INDICATOR"
 msgstr "显示网络标识"
 
+msgid "PLANE MODE"
+msgstr ""
+
 msgid "HOSTNAME"
 msgstr "主机名"
+
+msgid "ENABLE WI-FI"
+msgstr "启用 WI-FI"
 
 msgid "WI-FI COUNTRY"
 msgstr "WI-FI国家代码"
@@ -2716,6 +3012,9 @@ msgid "ACCOUNT"
 msgstr "帐户"
 
 msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
 msgstr ""
 
 msgid "LINKED AS"
@@ -2829,6 +3128,9 @@ msgstr "抗锯齿 (MSAA)"
 msgid "FPS LIMIT"
 msgstr "FPS限制"
 
+msgid "FORCE SMALL SCREEN THEMING"
+msgstr "强制小屏幕主题化"
+
 msgid "OVERSCAN"
 msgstr "过扫描"
 
@@ -2842,6 +3144,9 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "使用OMX播放器（硬件加速）"
+
+msgid "TOOLS"
+msgstr "工具"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "停止在启动时启动此游戏"
@@ -2876,53 +3181,8 @@ msgstr "支持文件创建失败"
 msgid "FORMAT A DISK"
 msgstr "格式化磁盘"
 
-msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
-msgstr "清除游戏列表并删除未使用的媒体"
-
-msgid "Remove unused entries, and clean references to missing medias."
-msgstr "删除未使用的条目， 并清除对缺失媒体的引用。"
-
-msgid "Cleaning"
-msgstr "清理中"
-
-msgid "RESET GAMELISTS USAGE DATA"
-msgstr "重置游戏列表使用数据"
-
-msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
-msgstr "重置GameTime、PlayCount和LastPlayed元数据值."
-
-msgid "RESET FILE EXTENSIONS"
-msgstr "重置文件扩展名"
-
-msgid "Reset customized file extensions filters to default."
-msgstr "将自定义的文件扩展名筛选器重置为默认值。"
-
-msgid "REDETECT ALL GAMES' LANG/REGION"
-msgstr "重新检测所有游戏的语言和区域"
-
-msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
-msgstr "查找所有可联网或有成就的游戏"
-
 msgid "CLEAR CACHES"
 msgstr "清除缓存"
-
-msgid "DISPLAY SETTINGS"
-msgstr "显示设置"
-
-msgid "MENU FONT SCALE"
-msgstr "菜单字体比例"
-
-msgid "FONT SCALE"
-msgstr "字体比例"
-
-msgid "THEME FONT SCALE"
-msgstr "主题字体比例"
-
-msgid "FULL SCREEN MENUS"
-msgstr "全屏菜单"
-
-msgid "FORCE SMALL SCREEN THEMING"
-msgstr "强制小屏幕主题化"
 
 msgid "DATA MANAGEMENT"
 msgstr "数据管理"
@@ -2954,6 +3214,22 @@ msgid ""
 "filename to use."
 msgstr "如果游戏列表中没有指定图像，尝试查找具有相同文件名的媒体。"
 
+msgid "HOME"
+msgstr ""
+
+msgid "HOME VIEW"
+msgstr ""
+
+msgid ""
+"A first screen with tiles, the apps, the screenshots and the statistics."
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgstr ""
+
 msgid "USER INTERFACE"
 msgstr "用户界面"
 
@@ -2966,9 +3242,6 @@ msgstr "快速系统选择"
 msgid "QUICK JUMP LETTER"
 msgstr "快速跳转字母"
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "虚拟键盘"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "运行游戏时隐藏界面"
 
@@ -2977,43 +3250,6 @@ msgstr ""
 
 msgid "COMPLETE QUIT MENU"
 msgstr "完全退出菜单"
-
-msgid "RETROARCH MENU DRIVER"
-msgstr "RETROARCH菜单驱动"
-
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "在EmulationStation中互换确认键和取消键"
-
-msgid "Switches the South and East buttons' functionality"
-msgstr "切换南按键和东按键的功能"
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "使用北按键访问游戏设置选项"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr "切换为短按北按键呼出存档，长按南按键呼出游戏选项"
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-
-msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
-msgstr "仅使用第一个手柄控制主界面"
-
-msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr "右侧模拟摇杆改变音量"
-
-msgid "Move the right stick up/down to raise or lower the audio volume."
-msgstr "向上/向下移动右侧操纵杆可提高或降低音量."
-
-msgid "GUN MOVE TOLERENCE"
-msgstr "枪支移动容忍度"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
 msgstr "启用PS3控制器支持"
@@ -3026,13 +3262,6 @@ msgstr "启用HID手柄驱动程序"
 
 msgid "OPTIMIZATIONS"
 msgstr "优化"
-
-msgid "PRELOAD UI ELEMENTS ON BOOT"
-msgstr "在启动时预加载UI元素"
-
-msgid ""
-"Reduces lag when entering gamelists from the system menu, increases boot time"
-msgstr "减少从系统菜单输入游戏列表时的延迟，增加启动时间"
 
 msgid "PRELOAD METADATA MEDIA ON BOOT"
 msgstr "启动时预加载元数据媒体"
@@ -3053,9 +3282,6 @@ msgid ""
 "files."
 msgstr "在每个ROM文件夹内扫描的最大深度，忽略包含许多文件的子文件夹。"
 
-msgid "THREADED LOADING"
-msgstr "线程载入中"
-
 msgid "ASYNC IMAGE LOADING"
 msgstr "异步图像载入中"
 
@@ -3074,8 +3300,8 @@ msgstr "前端开发人员选项"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "需要重新启动系统才能应用新配置"
 
-msgid "LANGUAGE (REGION)"
-msgstr "语言（地区）"
+msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
 
 msgid "KEYBOARD LAYOUT"
 msgstr "键盘布局"
@@ -3093,9 +3319,6 @@ msgstr "选择你的时区"
 
 msgid "TIME ZONE"
 msgstr "时区"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "显示12小时格式"
 
 msgid "POWER SAVING MODE"
 msgstr "省电模式"
@@ -3134,9 +3357,6 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "KODI INTEGRATION"
-msgstr ""
-
-msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
 
 msgid "HARDWARE"
@@ -3280,6 +3500,12 @@ msgstr ""
 "禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护"
 "能力。"
 
+msgid "SYSTEM"
+msgstr "系统"
+
+msgid "VIEW USER MANUAL"
+msgstr "查看用户手册"
+
 msgid "FORMAT DEVICE"
 msgstr "格式化设备"
 
@@ -3318,12 +3544,6 @@ msgstr "弹出…"
 
 msgid "GAMELIST STYLE"
 msgstr "游戏风格"
-
-msgid "basic"
-msgstr "基本列表"
-
-msgid "detailed"
-msgstr "详细列表"
 
 msgid "DEFAULT GRID SIZE"
 msgstr "默认网格大小"
@@ -3400,6 +3620,9 @@ msgstr "文件扩展名"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "在编辑其配置之前，先应用主题"
 
+msgid "THERE IS NO THEME TO CONFIGURE HERE"
+msgstr ""
+
 msgid "THEME CONFIGURATION"
 msgstr "主题配置"
 
@@ -3421,11 +3644,17 @@ msgstr ""
 msgid "THEME SET"
 msgstr "主题集"
 
-msgid "video"
-msgstr "游戏视频"
+msgid "MENU FONT SCALE"
+msgstr "菜单字体比例"
 
-msgid "grid"
-msgstr "网格列表"
+msgid "FONT SCALE"
+msgstr "字体比例"
+
+msgid "THEME FONT SCALE"
+msgstr "主题字体比例"
+
+msgid "FULL SCREEN MENUS"
+msgstr "全屏菜单"
 
 msgid "LIST TRANSITION"
 msgstr "列表过渡动画"
@@ -3448,11 +3677,29 @@ msgstr ""
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "快速滚动时的游戏媒体"
 
+msgid "INDICATORS"
+msgstr ""
+
+msgid "TRANSPARENT BAR OF ANDROID"
+msgstr ""
+
+msgid "TOP OF THE SCREEN"
+msgstr ""
+
+msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
+msgstr ""
+
+msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
+msgstr ""
+
 msgid "SHOW CLOCK"
 msgstr "显示时钟"
 
-msgid "ON-SCREEN HELP"
-msgstr "显示帮助"
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "显示12小时格式"
+
+msgid "SHOW SECONDS ON CLOCK"
+msgstr ""
 
 msgid "SHOW BATTERY STATUS"
 msgstr "显示电池状态"
@@ -3463,6 +3710,12 @@ msgstr "图标"
 msgid "ICON AND TEXT"
 msgstr "图标和文字"
 
+msgid "ON-SCREEN HELP"
+msgstr "显示帮助"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "虚拟键盘"
+
 msgid "SHOW FOLDERS FIRST"
 msgstr "首先显示文件夹"
 
@@ -3471,6 +3724,14 @@ msgstr "排序时忽略前导"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "忽略开头的“The”和“A”。"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
 
 msgid "EDIT METADATA"
 msgstr "编辑元数据"
@@ -3502,6 +3763,31 @@ msgstr ""
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
+msgstr ""
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
 msgstr ""
 
 msgid "CONNECT TO NETPLAY"
@@ -3546,6 +3832,148 @@ msgstr "加入游戏"
 msgid "WATCH GAME"
 msgstr "观看游戏"
 
+msgid "PARIS"
+msgstr "巴黎"
+
+msgid "OSAKA"
+msgstr "大阪"
+
+msgid "SEOUL"
+msgstr "首尔"
+
+msgid "ENABLE NETPLAY"
+msgstr "启用联网游戏"
+
+msgid "NICKNAME"
+msgstr "昵称"
+
+msgid "PORT"
+msgstr "端口"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "自动创建大厅"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "开始游戏时自动创建网络游戏大厅."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "仅显示中继服务器游戏"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr "中继服务器游戏有更高机会成功进入."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "显示不可用的游戏"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "对于本机所没有的游戏，仍显示其游戏房间。"
+
+msgid "GAME INDEXES"
+msgstr "游戏索引"
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr "在启动时索引新游戏"
+
+msgid "USE RELAY SERVER"
+msgstr "使用中继服务"
+
+msgid "NEW YORK"
+msgstr "纽约"
+
+msgid "MADRID"
+msgstr "马德里"
+
+msgid "MONTREAL"
+msgstr "蒙特利尔"
+
+msgid "SAO PAULO"
+msgstr "圣保罗"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "定制中继服务器"
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
+msgstr ""
+
+#, c-format
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
+
+msgid "THE OPERATION FAILED."
+msgstr ""
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "未发现可用的WI-FI网络"
+
+msgid "SIGNAL"
+msgstr ""
+
+msgid "SECURED"
+msgstr ""
+
+msgid "SAVED"
+msgstr ""
+
+msgid "NOT SUPPORTED"
+msgstr ""
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "正在查询WI-FI网络"
+
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
+
+#, c-format
+msgid "CONNECTING TO %s"
+msgstr ""
+
+#, c-format
+msgid "COULD NOT CONNECT TO '%s'."
+msgstr ""
+
+msgid "COULD NOT DISCONNECT."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT FORGET '%s'."
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d / %d 软核分数"
@@ -3569,6 +3997,12 @@ msgstr "评价等级"
 
 msgid "VIEW DETAILS"
 msgstr "查看详细信息"
+
+msgid "USERNAME"
+msgstr "用户名"
+
+msgid "PASSWORD"
+msgstr "密码"
 
 msgid "WEB API KEY"
 msgstr ""
@@ -3625,6 +4059,130 @@ msgstr "解锁声音"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "无法激活RetroAchievements:"
+
+msgid "INSTALLING"
+msgstr ""
+
+msgid "SYNCING FROM ROMM"
+msgstr ""
+
+msgid "GAMES DOWNLOADED"
+msgstr ""
+
+msgid "FAILED DOWNLOADS"
+msgstr ""
+
+msgid "DOWNLOAD CANCELLED"
+msgstr ""
+
+msgid "CHECKING BIOS FILES..."
+msgstr ""
+
+msgid "BIOS FROM ROMM"
+msgstr ""
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr ""
+
+msgid "PAIR WITH ROMM"
+msgstr ""
+
+msgid "CONTACTING THE SERVER..."
+msgstr ""
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr ""
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr ""
+
+msgid "PAIRED WITH ROMM"
+msgstr ""
+
+msgid "PAIRING FAILED"
+msgstr ""
+
+msgid "SYNCING SAVES WITH ROMM..."
+msgstr ""
+
+msgid "ROMM NOT REACHED: LOCAL SAVE USED"
+msgstr ""
+
+msgid "SAVES NOT SYNCED WITH ROMM"
+msgstr ""
+
+msgid ""
+"This in-game save was made outside hardcore mode on this device. Play it in "
+"hardcore mode anyway?"
+msgstr ""
+
+#, c-format
+msgid ""
+"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
+"mode anyway?"
+msgstr ""
+
+msgid "PLAY"
+msgstr ""
+
+msgid "another device"
+msgstr ""
+
+#, c-format
+msgid ""
+"This session replaced the autosave from %s without starting from it. Which "
+"autosave do you keep?"
+msgstr ""
+
+msgid "THIS SESSION'S"
+msgstr ""
+
+msgid "THE OTHER ONE"
+msgstr ""
+
+msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
+msgstr ""
+
+msgid "PLAY ANYWAY"
+msgstr ""
+
+msgid "REPLACE A HARDCORE SAVE?"
+msgstr ""
+
+msgid "SAVE CONFLICT"
+msgstr ""
+
+msgid "REPLACE THE HARDCORE SAVE"
+msgstr ""
+
+msgid "The hardcore save stays in RomM's history."
+msgstr ""
+
+msgid "USE THE CLOUD SAVE"
+msgstr ""
+
+#, c-format
+msgid "From %s. Yours is kept as a backup."
+msgstr ""
+
+msgid "KEEP THIS DEVICE'S SAVE"
+msgstr ""
+
+msgid "It becomes the latest; the other one stays in history."
+msgstr ""
+
+msgid "KEEP BOTH"
+msgstr ""
+
+msgid "This device's save goes on in a channel of its own."
+msgstr ""
+
+#, c-format
+msgid "From %s."
+msgstr ""
+
+msgid "PLAY WITHOUT SYNCING"
+msgstr ""
 
 msgid "NOT PAIRED"
 msgstr ""
@@ -3754,9 +4312,6 @@ msgid "FILES REMOVED"
 msgstr ""
 
 msgid "SPACE FREED"
-msgstr ""
-
-msgid "MAINTENANCE"
 msgstr ""
 
 msgid "FULL RESYNC"
@@ -3895,6 +4450,98 @@ msgstr "存档槽"
 msgid "COPY TO FREE SLOT"
 msgstr "复制到空存档槽"
 
+msgid "RESOURCES"
+msgstr ""
+
+msgid "FILTERS"
+msgstr "筛选器"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "要抓取的游戏"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "缺失部分媒体的游戏"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "缺失所有媒体的游戏"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "忽略最近已抓取过的游戏"
+
+msgid "LAST DAY"
+msgstr "最近一天"
+
+msgid "LAST WEEK"
+msgstr "最近一周"
+
+msgid "LAST 15 DAYS"
+msgstr "最近15天"
+
+msgid "LAST MONTH"
+msgstr "最近一个月"
+
+msgid "LAST 3 MONTHS"
+msgstr "最近三个月"
+
+msgid "LAST YEAR"
+msgstr "最近一年"
+
+msgid "SCRAPE NOW"
+msgstr "开始抓取"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr "首选区域"
+
+msgid "SHORT NAME"
+msgstr "短名称"
+
+msgid "OVERWRITE NAMES"
+msgstr "覆盖名称"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "覆盖描述"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "覆盖媒体"
+
+msgid "SCREENSCRAPER"
+msgstr "ScreenScraper"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "客户端ID"
+
+msgid "CLIENT SECRET"
+msgstr "客户端密钥"
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"警告：您选择的某些系统没有平台集。结果可能是提供给其他系统的！\n"
+"仍要继续吗？"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "正在进行数据抓取。是否停止？"
+
 msgid "PAGE"
 msgstr ""
 
@@ -3904,79 +4551,28 @@ msgstr ""
 msgid "NEXT PAGE"
 msgstr ""
 
-msgid ""
-"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
-"DATE."
+msgid "USER DISK USAGE"
+msgstr "用户磁盘使用"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "系统磁盘使用"
+
+msgid "DISK USAGE"
+msgstr "磁盘使用情况"
+
+msgid "VIDEO DRIVER"
+msgstr "显卡驱动"
+
+msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""
 
-msgid "UPDATING THE SYSTEM..."
+msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
 msgstr ""
 
-msgid "COULD NOT UPDATE THE SYSTEM"
+msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
-
-#, c-format
-msgid "DOWNLOADING %s..."
-msgstr ""
-
-#, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
-
-#, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr ""
-
-#, c-format
-msgid "%s IS UP TO DATE"
-msgstr ""
-
-#, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
-
-#, c-format
-msgid "INSTALLING %s..."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr ""
-
-#, c-format
-msgid "%s IS INSTALLED"
-msgstr ""
-
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
-
-#, c-format
-msgid "LOG: %s"
-msgstr ""
-
-msgid "TYPE FOR THE INSTALLER"
-msgstr ""
-
-msgid "TYPE"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -3991,8 +4587,75 @@ msgstr "已安装"
 msgid "Available"
 msgstr "可用"
 
+msgid "RECOMMENDED THEMES"
+msgstr ""
+
+msgid "MORE THEMES"
+msgstr ""
+
 msgid "CURRENT THEME"
 msgstr "当前主题"
+
+msgid "REALLY UPDATE?"
+msgstr "确定要更新?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"当前版本 %s\n"
+"是否更新到版本 %s?（非官方汉化版升级将导致汉化失效）"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"检测到此版本为非官方系统。\n"
+"升级可能会破坏您的系统。\n"
+"您想把版本更新到 %s 吗?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "需要连接到互联网"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "暂无可用更新"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "正在更新 %s"
+
+msgid "UPDATE IS READY"
+msgstr "更新已准备就绪"
+
+msgid "REBOOT TO APPLY"
+msgstr "重启并应用"
+
+msgid "INPUT MANUALLY"
+msgstr "手动输入"
+
+msgid "Loading system config..."
+msgstr "正在载入系统配置…"
+
+msgid "Loading theme"
+msgstr "正在加载主题"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
+
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr "保存元数据中, 请稍候…"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
 msgstr ""
@@ -4108,24 +4771,6 @@ msgstr ""
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr ""
 
-msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
-
-msgid "UNKNOWN YEAR"
-msgstr ""
-
-msgid "SCRAPING"
-msgstr "正在抓取"
-
-msgid "SCRAPE FAILED"
-msgstr "抓取失败"
-
-msgid "SCRAPING FINISHED"
-msgstr "抓取完成"
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "更新游戏列表以应用更改。"
-
 msgid "NAME"
 msgstr ""
 
@@ -4167,6 +4812,21 @@ msgstr ""
 
 msgid "BEZEL (16:9)"
 msgstr "遮罩（16:9）"
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr "正在抓取"
+
+msgid "SCRAPE FAILED"
+msgstr "抓取失败"
+
+msgid "SCRAPING FINISHED"
+msgstr "抓取完成"
 
 msgid "BANNER"
 msgstr ""
@@ -4257,47 +4917,36 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "Last played"
-msgstr "最后游玩时间"
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
 
-msgid "Times played"
-msgstr "游玩次数"
-
-msgid "Game time"
-msgstr "游戏时间"
-
-msgid "Favorite"
-msgstr "收藏"
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
 
 #, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] "此文件夹中有 %i 游戏，其中包含：%s"
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgstr ""
 
-msgid "Games similar to"
-msgstr "类似游戏"
+msgid "THERE IS A NEW VERSION OF RETROSTATION"
+msgstr ""
 
-msgid "SAVESTATES (HOLD)"
-msgstr "存档（按住）"
+msgid "THERE IS A NEW VERSION OF RETROBOX"
+msgstr ""
 
-msgid "GAME OPTIONS (HOLD)"
-msgstr "游戏设置（按住）"
+msgid "NOT NOW"
+msgstr ""
 
-msgid "GAME OPTIONS"
-msgstr "游戏设置"
+msgid "LOOKING FOR UPDATES"
+msgstr ""
 
-msgid "FAVORITE"
-msgstr "加入收藏夹"
+msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
+msgstr ""
 
-msgid "RANDOM"
-msgstr "随机"
+msgid "RETROSTATION IS UP TO DATE"
+msgstr ""
 
-#, c-format
-msgid "Back to %s"
-msgstr "返回到 %s"
-
-msgid "No Entries Found"
-msgstr "找不到任何条目"
+msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
+msgstr ""
 
 msgid "APPS"
 msgstr ""
@@ -4311,6 +4960,12 @@ msgstr ""
 msgid "NO APPS"
 msgstr ""
 
+msgid "SEARCH APPS"
+msgstr ""
+
+msgid "NO APPS FOUND"
+msgstr ""
+
 msgid "RUNNER OPTIONS"
 msgstr ""
 
@@ -4320,7 +4975,19 @@ msgstr ""
 msgid "SHOW HIDDEN APPS"
 msgstr ""
 
+msgid "NAME, REVERSED"
+msgstr ""
+
 msgid "CATEGORY"
+msgstr ""
+
+msgid "LAST STARTED"
+msgstr ""
+
+msgid "MOST STARTED"
+msgstr ""
+
+msgid "SORT BY"
 msgstr ""
 
 msgid "SHOW AS GRID"
@@ -4332,6 +4999,24 @@ msgstr ""
 msgid "COLUMNS OF THE GRID"
 msgstr ""
 
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
 msgid "RESUME"
 msgstr ""
 
@@ -4340,6 +5025,9 @@ msgstr ""
 
 msgid "CLOSE GAME"
 msgstr ""
+
+msgid "FAVORITE"
+msgstr "加入收藏夹"
 
 msgid "ACHIEVEMENTS"
 msgstr ""
@@ -4350,16 +5038,13 @@ msgstr ""
 msgid "SCROLL TEXT"
 msgstr ""
 
-msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgid "NO TILES: PRESS START TO ADD SOME"
 msgstr ""
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
 msgstr ""
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "APP"
@@ -4376,22 +5061,16 @@ msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr ""
 
-msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
-
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr ""
 
 msgid "MOVING THE TILE"
 msgstr ""
 
-msgid "RESIZING THE TILE: TOP LEFT CORNER"
-msgstr ""
-
-msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
-msgstr ""
-
 msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "EDITING THE TILES"
 msgstr ""
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
@@ -4409,13 +5088,31 @@ msgstr ""
 msgid "PINNED TO HOME"
 msgstr ""
 
+msgid "ACCEPT"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "SIDE"
+msgstr ""
+
+msgid "PICTURE"
+msgstr ""
+
+msgid "EDIT (HOLD)"
+msgstr ""
+
 msgid "ADD WIDGET"
 msgstr ""
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
-
-msgid "RESET TILES"
 msgstr ""
 
 msgid "WALLPAPERS"
@@ -4424,7 +5121,7 @@ msgstr ""
 msgid "HOME NAME"
 msgstr ""
 
-msgid "BACKGROUND"
+msgid "WALLPAPER OF THE SYSTEM"
 msgstr ""
 
 msgid "A FIXED WALLPAPER"
@@ -4436,13 +5133,28 @@ msgstr ""
 msgid "CYCLE IN ORDER"
 msgstr ""
 
-msgid "MENU COLOR"
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
+msgstr ""
+
+msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
+msgstr ""
+
+msgid "AUTOMATIC BACKGROUND COLOR"
+msgstr ""
+
+msgid "White with a light theme or with none, black with a dark theme."
 msgstr ""
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr ""
 
 msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
 msgstr ""
 
 msgid "CHOOSE THE WALLPAPER"
@@ -4466,34 +5178,22 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "DATE"
+msgid "CONTINUE PLAYING"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid "WIDGETS OF ANDROID"
 msgstr ""
 
 msgid "EMPTY CELL"
 msgstr ""
 
-msgid "TILE"
+msgid "NO WIDGETS"
 msgstr ""
 
-msgid "RESIZE"
+msgid "THE WIDGET CANNOT BE ADDED"
 msgstr ""
 
-msgid "TOP LEFT CORNER"
-msgstr ""
-
-msgid "BOTTOM RIGHT CORNER"
-msgstr ""
-
-msgid "CONFIRM"
-msgstr ""
-
-msgid "ADD"
-msgstr ""
-
-msgid "TILE OPTIONS (HOLD)"
+msgid "THE WIDGET WAS NOT ADDED"
 msgstr ""
 
 msgid "MIN"
@@ -4577,8 +5277,86 @@ msgid "%i GAME"
 msgid_plural "%i GAMES"
 msgstr[0] "%i 个游戏"
 
+msgid "RANDOM"
+msgstr "随机"
+
 msgid "NAVIGATION BAR"
 msgstr "导航栏"
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
 
 msgid "Full"
 msgstr "完整"
@@ -4626,515 +5404,50 @@ msgstr ""
 "警告：系统缺少BIOS文件，游戏可能无法正常运行。\n"
 "仍要启动它吗？"
 
-msgid "Preloading UI"
-msgstr "预加载 UI"
-
-msgid "Loading theme"
-msgstr "正在加载主题"
+msgid "THE APP COULD NOT BE STARTED"
+msgstr ""
 
 msgid "Loading gamelists"
 msgstr "正在加载游戏列表"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
-
-msgid "SCREENSHOTS"
-msgstr ""
-
-msgid "GROUP BY"
-msgstr ""
-
-msgid "GO TO DATE"
-msgstr ""
-
-msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
-msgstr ""
-
-msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
-
-#, c-format
-msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
-msgstr ""
-
-msgid "Checking for latest upgrade script..."
-msgstr "正在检查最新的升级脚本…"
-
-msgid "Extracting"
-msgstr "提取中"
-
-msgid "The list of content could not be read."
-msgstr ""
-
-msgid "all games"
-msgstr "所有游戏"
-
-msgid "last played"
-msgstr "最后游玩"
-
-msgid "favorites"
-msgstr "收藏夹"
-
-msgid "2 players"
-msgstr "双人游戏"
-
-msgid "4 players"
-msgstr "四人游戏"
-
-msgid "never played"
-msgstr "从未玩过的"
-
-msgid "RetroAchievements"
-msgstr "RetroAchievements"
-
-msgid "arcade"
-msgstr "街机"
-
-msgid "vertical arcade"
-msgstr "竖屏街机"
-
-msgid "lightgun games"
-msgstr "光枪游戏"
-
-msgid "wheel games"
-msgstr "方向盘游戏"
-
-msgid "trackball games"
-msgstr "轨迹球游戏"
-
-msgid "spinner games"
-msgstr "微调游戏"
-
-msgid "collections"
-msgstr "合辑"
-
-#, c-format
-msgid "Added '%s' to '%s'"
-msgstr "添加 '%s' 到 '%s'"
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr "移除 '%s' 从 '%s'"
-
-msgid "This collection is empty."
-msgstr "此合辑为空。"
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "无"
-
-msgid "Various"
-msgstr "多个开发商"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
-msgstr[0] "此合集包含 %i 个游戏: %s"
-
-msgid "FILENAME, ASCENDING"
-msgstr "文件名（升序）"
-
-msgid "FILENAME, DESCENDING"
-msgstr "文件名（降序）"
-
-msgid "RATING, ASCENDING"
-msgstr "评分（升序）"
-
-msgid "RATING, DESCENDING"
-msgstr "评分（降序）"
-
-msgid "TIMES PLAYED, ASCENDING"
-msgstr "游玩次数（升序）"
-
-msgid "TIMES PLAYED, DESCENDING"
-msgstr "游玩次数（降序）"
-
-msgid "LAST PLAYED, ASCENDING"
-msgstr "最后游玩时间（升序）"
-
-msgid "LAST PLAYED, DESCENDING"
-msgstr "最后游玩时间（降序）"
-
-msgid "NUMBER PLAYERS, ASCENDING"
-msgstr "玩家数量（升序）"
-
-msgid "NUMBER PLAYERS, DESCENDING"
-msgstr "玩家数量（降序）"
-
-msgid "RELEASE DATE, ASCENDING"
-msgstr "发行日期（升序）"
-
-msgid "RELEASE DATE, DESCENDING"
-msgstr "发行日期（降序）"
-
-msgid "GENRE, ASCENDING"
-msgstr "类型（升序）"
-
-msgid "GENRE, DESCENDING"
-msgstr "类型（降序）"
-
-msgid "DEVELOPER, ASCENDING"
-msgstr "开发商（升序）"
-
-msgid "DEVELOPER, DESCENDING"
-msgstr "开发商（降序）"
-
-msgid "PUBLISHER, ASCENDING"
-msgstr "发行商（升序）"
-
-msgid "PUBLISHER, DESCENDING"
-msgstr "发行商（降序）"
-
-msgid "SYSTEM, ASCENDING"
-msgstr "系统（升序）"
-
-msgid "SYSTEM, DESCENDING"
-msgstr "系统（降序）"
-
-msgid "FILE CREATION DATE, ASCENDING"
-msgstr "文件创建日期，升序"
-
-msgid "FILE CREATION DATE, DESCENDING"
-msgstr "文件创建日期，降序"
-
-msgid "GAME TIME, ASCENDING"
-msgstr "游玩时长，升序"
-
-msgid "GAME TIME, DESCENDING"
-msgstr "游玩时长，降序"
-
-msgid "SYSTEM, RELEASE YEAR, ASCENDING"
-msgstr "游戏系统，发布年份，升序"
-
-msgid "SYSTEM, RELEASE YEAR, DESCENDING"
-msgstr "游戏系统，发布年份，降序"
-
-msgid "RELEASE YEAR, SYSTEM, ASCENDING"
-msgstr "发布年份、游戏系统、升序"
-
-msgid "RELEASE YEAR, SYSTEM, DESCENDING"
-msgstr "发布年份、游戏系统、降序"
-
-msgid "A,AN,THE"
-msgstr "A，AN，THE（英文单词）"
-
-msgid "CLOSING PREVIOUS GAME..."
-msgstr ""
-
-msgid "CLOSING GAME..."
-msgstr ""
-
-msgid "CLOSE THE RUNNING APP?"
-msgstr ""
-
-msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
-
-msgid "Name"
-msgstr "名称"
-
-msgid "this game's name"
-msgstr "本游戏名称"
-
-msgid "Description"
-msgstr "描述"
-
-msgid "this game's description"
-msgstr "本游戏描述"
-
-msgid "enter game genre"
-msgstr "输入游戏类型"
-
-msgid "Tags"
-msgstr "标签"
-
-msgid "tags"
-msgstr "标签"
-
-msgid "Sort name"
-msgstr "排序名"
-
-msgid "enter game sort name"
-msgstr "输入游戏排序名称"
-
-msgid "emulator"
-msgstr "模拟器"
-
-msgid "core"
-msgstr "核心"
-
-msgid "Image"
-msgstr "图片"
-
-msgid "enter path to image"
-msgstr "输入图片路径"
-
-msgid "Video"
-msgstr "视频"
-
-msgid "enter path to video"
-msgstr "输入视频路径"
-
-msgid "Logo"
-msgstr "Logo图标"
-
-msgid "enter path to logo"
-msgstr "输入LOGO路径"
-
-msgid "Box"
-msgstr "盒子"
-
-msgid "enter path to box"
-msgstr "输入盒子路径"
-
-msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
-msgstr ""
-
-msgid "Screenshot"
-msgstr ""
-
-msgid "enter path to screenshot"
-msgstr ""
-
-msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
-msgstr ""
-
-msgid "Fan art"
-msgstr "同人作品"
-
-msgid "enter path to fan art"
-msgstr "输入同人作品路径"
-
-msgid "Title shot"
-msgstr "标题画面"
-
-msgid "enter path to title shot"
-msgstr "输入标题画面路径"
-
-msgid "Manual"
-msgstr "手册"
-
-msgid "enter path to manual"
-msgstr "输入手册路径"
-
-msgid "Magazine"
-msgstr "杂志"
-
-msgid "enter path to magazine"
-msgstr "输入杂志路径"
-
-msgid "Map"
-msgstr "地图"
-
-msgid "enter path to map"
-msgstr "输入地图路径"
-
-msgid "Bezel (16:9)"
-msgstr "遮罩（16:9）"
-
-msgid "enter path to bezel (16:9)"
-msgstr "输入遮罩（16:9）路径"
-
-msgid "Cartridge"
-msgstr "卡带"
-
-msgid "enter path to cartridge"
-msgstr "输入卡带路径"
-
-msgid "Alt BoxArt"
-msgstr "替代包装盒封面"
-
-msgid "enter path to alt boxart"
-msgstr "输入替代包装盒封面路径"
-
-msgid "Box backside"
-msgstr "包装盒背面"
-
-msgid "enter path to box background"
-msgstr "输入包装盒背面路径"
-
-msgid "Wheel"
-msgstr "转盘"
-
-msgid "enter path to wheel"
-msgstr "输入转盘文件路径"
-
-msgid "Mix"
-msgstr "混合图"
-
-msgid "enter path to mix"
-msgstr "输入混合图路径"
-
-msgid "enter rating"
-msgstr "输入评分"
-
-msgid "Release date"
-msgstr "发行日期"
-
-msgid "enter release date"
-msgstr "输入发行日期"
-
-msgid "this game's developer"
-msgstr "此游戏开发商"
-
-msgid "this game's publisher"
-msgstr "此游戏发行商"
-
-msgid "Game family"
-msgstr "游戏所属合集"
-
-msgid "this game's game family"
-msgstr "本游戏所属合集"
-
-msgid "Genres"
-msgstr "游戏载体类型"
-
-msgid "enter game genres"
-msgstr "本游戏载体类型"
-
-msgid "Arcade system"
-msgstr "游戏系统类型"
-
-msgid "this game's arcade system"
-msgstr "本游戏系统类型"
-
-msgid "this game's number of players"
-msgstr "本游戏支持的游玩人数"
-
-msgid "enter favorite"
-msgstr "加入收藏"
-
-msgid "Hidden"
-msgstr "隐藏"
-
-msgid "enter hidden"
-msgstr "输入是否隐藏"
-
-msgid "Kidgame"
-msgstr "儿童游戏"
-
-msgid "enter kidgame"
-msgstr "输入是否儿童游戏"
-
-msgid "Play count"
+msgid "Times played"
 msgstr "游玩次数"
 
-msgid "enter number of times played"
-msgstr "输入游玩次数"
+#, c-format
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "此文件夹中有 %i 游戏，其中包含：%s"
 
-msgid "enter last played date"
-msgstr "输入最后游玩时间"
+msgid "Games similar to"
+msgstr "类似游戏"
 
-msgid "Crc32"
-msgstr "CRC32值"
+msgid "SAVESTATES (HOLD)"
+msgstr "存档（按住）"
 
-msgid "Crc32 checksum"
-msgstr "Crc32校验"
+msgid "GAME OPTIONS (HOLD)"
+msgstr "游戏设置（按住）"
 
-msgid "Md5"
-msgstr "Md5值"
+msgid "GAME OPTIONS"
+msgstr "游戏设置"
 
-msgid "Md5 checksum"
-msgstr "Md5校验"
+#, c-format
+msgid "Back to %s"
+msgstr "返回到 %s"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "游戏总游玩时间（秒）"
+msgid "No Entries Found"
+msgstr "找不到任何条目"
 
-msgid "Languages"
-msgstr "语言"
-
-msgid "this game's languages"
-msgstr "本游戏语种"
-
-msgid "Region"
-msgstr "区域"
-
-msgid "this game's region"
-msgstr "本游戏发行区域"
-
-msgid "Cheevos Hash"
-msgstr "Cheevos哈希"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos校验和"
-
-msgid "Cheevos Game ID"
-msgstr "Cheevos游戏ID"
-
-msgid "Screenscraper Game ID"
-msgstr "Screenscraper游戏ID"
-
-msgid "MultiDisk"
-msgstr "多光盘"
-
-msgid "INVALID CONTENT"
-msgstr "无效内容"
-
-msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
-msgstr ""
-"需要一个有效的帐户，请访问 https://retroachievements.org 来注册一个帐户"
-
-msgid "Collections"
-msgstr "合辑"
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "查找成就"
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr "查找联网游戏"
-
-msgid "INDEXING COMPLETED"
-msgstr "索引已完成"
-
-msgid "Interlaced"
-msgstr "隔行扫描"
-
-msgid "THE EMULATOR EXITED UNEXPECTEDLY"
-msgstr "模拟器意外退出"
-
-msgid "BAD COMMAND LINE ARGUMENTS"
-msgstr "错误的命令行参数"
-
-msgid "INVALID CONFIGURATION"
-msgstr "无效配置"
-
-msgid "UNKNOWN EMULATOR"
-msgstr "未知模拟器"
-
-msgid "EMULATOR IS MISSING"
-msgstr "模拟器缺失"
-
-msgid "CORE IS MISSING"
-msgstr "核心缺失"
-
-msgid "UKNOWN ERROR"
-msgstr "未知错误"
-
-msgid "Loading system config..."
-msgstr "正在载入系统配置…"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+#, c-format
+msgid "%s IS OFFLINE"
 msgstr ""
 
-msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
-msgid "KEEP"
+#, c-format
+msgid "%s IS NOT ANSWERING"
 msgstr ""
-
-msgid "REVERT"
-msgstr ""
-
-msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "保存元数据中, 请稍候…"
 
 #, c-format
 msgid "%s connected"
@@ -5150,20 +5463,84 @@ msgstr "屏幕阅读器已启用"
 msgid "SCREEN READER DISABLED"
 msgstr "屏幕阅读器已关闭"
 
+msgid ""
+"CALIBRATING GUN\n"
+"Fire on targets to calibrate"
+msgstr ""
+"校准枪\n"
+"对准目标射击以进行校准"
+
+msgid "Reloaded the games list..."
+msgstr "已重新加载游戏列表…"
+
+msgid "GAME DRIVE DETECTED"
+msgstr "检测到游戏驱动器"
+
+msgid "DEVICE"
+msgstr "设备"
+
+msgid "MODEL"
+msgstr "型号"
+
+msgid "SIZE"
+msgstr "大小"
+
+msgid "MOUNT"
+msgstr "安装"
+
+msgid "Merge games from this drive partition now?"
+msgstr "现在从这个驱动器分区合并游戏吗?"
+
+msgid "(This will also apply on future boots)"
+msgstr "(这也将适用于未来的启动)"
+
+msgid "Merge requested... Please wait."
+msgstr "合并请求中… 请稍候."
+
+msgid "MERGE FAILED"
+msgstr "合并失败"
+
+msgid "Please check the logs."
+msgstr "请检查日志."
+
+msgid "NO, IGNORE THIS TIME"
+msgstr "否, 这次忽略"
+
+msgid "NO, IGNORE FOREVER"
+msgstr "否, 永远忽略"
+
+msgid "Adding drive to ignore list..."
+msgstr "将驱动器添加到忽略列表中…"
+
+msgid "YES, MERGE DRIVE"
+msgstr "是的，合并驱动器"
+
+msgid "NEW DRIVE DETECTED"
+msgstr "检测到新驱动器"
+
+msgid "Format and prepare this drive for game storage?"
+msgstr "是否格式化并将此硬盘用于游戏存储?"
+
+msgid "(ALL EXISTING DATA WILL BE ERASED)"
+msgstr "(所有现有数据将被清除)"
+
+msgid "Starting format process..."
+msgstr "正在启动格式化进程…"
+
+msgid "FORMAT FAILED"
+msgstr "格式化失败"
+
+msgid "YES, FORMAT & MERGE"
+msgstr "是, 格式化并合并"
+
+msgid "NO, IGNORE"
+msgstr "否, 忽略"
+
 msgid "WORKING..."
 msgstr "进行中…"
 
-msgid "MOVE CURSOR"
-msgstr "移动鼠标"
-
-msgid "EDIT"
-msgstr "编辑"
-
 msgid "ENABLED"
 msgstr "启用"
-
-msgid "CHANGE"
-msgstr "更改"
 
 msgid "accept"
 msgstr "接受"
@@ -5185,11 +5562,23 @@ msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "%i 已选择"
 
+msgid "CHANGE"
+msgstr "更改"
+
+msgid "MOVE CURSOR"
+msgstr "移动鼠标"
+
+msgid "EDIT"
+msgstr "编辑"
+
 msgid "MUTED"
 msgstr ""
 
 msgid "WELCOME"
 msgstr "欢迎"
+
+msgid "CONFIGURE INPUT"
+msgstr "配置控制器"
 
 #, c-format
 msgid "%i GAMEPAD DETECTED"
@@ -5407,90 +5796,52 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
 
-msgid ""
-"CALIBRATING GUN\n"
-"Fire on targets to calibrate"
-msgstr ""
-"校准枪\n"
-"对准目标射击以进行校准"
+#~ msgid "EMULATOR SETTINGS"
+#~ msgstr "模拟器设置"
 
-msgid "Reloaded the games list..."
-msgstr "已重新加载游戏列表…"
+#~ msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+#~ msgstr "确定要配置输入吗？"
 
-msgid "GAME DRIVE DETECTED"
-msgstr "检测到游戏驱动器"
+#~ msgid "DISABLE PLANE MODE"
+#~ msgstr "禁用飞行模式"
 
-msgid "DEVICE"
-msgstr "设备"
+#~ msgid "ENABLE PLANE MODE"
+#~ msgstr "启用飞行模式"
 
-msgid "MODEL"
-msgstr "型号"
+#~ msgid "DISPLAY SETTINGS"
+#~ msgstr "显示设置"
 
-msgid "SIZE"
-msgstr "大小"
+#~ msgid "RETROARCH MENU DRIVER"
+#~ msgstr "RETROARCH菜单驱动"
 
-msgid "MOUNT"
-msgstr "安装"
+#~ msgid "PRELOAD UI ELEMENTS ON BOOT"
+#~ msgstr "在启动时预加载UI元素"
 
-msgid "Merge games from this drive partition now?"
-msgstr "现在从这个驱动器分区合并游戏吗?"
+#~ msgid ""
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
+#~ msgstr "减少从系统菜单输入游戏列表时的延迟，增加启动时间"
 
-msgid "(This will also apply on future boots)"
-msgstr "(这也将适用于未来的启动)"
+#~ msgid "THREADED LOADING"
+#~ msgstr "线程载入中"
 
-msgid "Merge requested... Please wait."
-msgstr "合并请求中… 请稍候."
+#~ msgid "LANGUAGE (REGION)"
+#~ msgstr "语言（地区）"
 
-msgid "MERGE FAILED"
-msgstr "合并失败"
+#~ msgid "basic"
+#~ msgstr "基本列表"
 
-msgid "Please check the logs."
-msgstr "请检查日志."
+#~ msgid "detailed"
+#~ msgstr "详细列表"
 
-msgid "NO, IGNORE THIS TIME"
-msgstr "否, 这次忽略"
+#~ msgid "video"
+#~ msgstr "游戏视频"
 
-msgid "NO, IGNORE FOREVER"
-msgstr "否, 永远忽略"
+#~ msgid "grid"
+#~ msgstr "网格列表"
 
-msgid "Adding drive to ignore list..."
-msgstr "将驱动器添加到忽略列表中…"
-
-msgid "YES, MERGE DRIVE"
-msgstr "是的，合并驱动器"
-
-msgid "NEW DRIVE DETECTED"
-msgstr "检测到新驱动器"
-
-msgid "Format and prepare this drive for game storage?"
-msgstr "是否格式化并将此硬盘用于游戏存储?"
-
-msgid "(ALL EXISTING DATA WILL BE ERASED)"
-msgstr "(所有现有数据将被清除)"
-
-msgid "Starting format process..."
-msgstr "正在启动格式化进程…"
-
-msgid "FORMAT FAILED"
-msgstr "格式化失败"
-
-msgid "YES, FORMAT & MERGE"
-msgstr "是, 格式化并合并"
-
-msgid "NO, IGNORE"
-msgstr "否, 忽略"
-
-#, c-format
-msgid "%s IS OFFLINE"
-msgstr ""
-
-#, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
-
-#, c-format
-msgid "%s IS NOT ANSWERING"
-msgstr ""
+#~ msgid "Preloading UI"
+#~ msgstr "预加载 UI"
 
 #~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 #~ msgstr "在主菜单中显示成就菜单项"

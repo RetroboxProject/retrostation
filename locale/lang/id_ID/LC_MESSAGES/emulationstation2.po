@@ -13,6 +13,51 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.4.2\n"
 
+msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
+msgstr ""
+
+msgid "THE GAME COULD NOT BE WRITTEN"
+msgstr ""
+
+msgid "IS NOT INSTALLED"
+msgstr ""
+
+msgid "THE EMULATOR COULD NOT BE STARTED"
+msgstr ""
+
+msgid "THE GAME HAS NO SYSTEM"
+msgstr ""
+
+msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
+msgstr ""
+
+msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr "Memeriksa skrip peningkatan terbaru…"
+
+msgid "Extracting"
+msgstr "Mengekstrak"
+
+msgid "CHECKING FOR UPDATES"
+msgstr ""
+
+msgid ""
+"RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
+"ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
+msgstr ""
+
+msgid "THERE IS NO NEW VERSION OF RETROSTATION."
+msgstr ""
+
+msgid ""
+"COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
+msgstr ""
+
+msgid "The list of content could not be read."
+msgstr ""
+
 msgid "Searching for controllers..."
 msgstr ""
 
@@ -27,6 +72,73 @@ msgstr ""
 #, c-format
 msgid "Could not pair %s"
 msgstr ""
+
+msgid "all games"
+msgstr "semua game"
+
+msgid "last played"
+msgstr "dimainkan terakhir"
+
+msgid "favorites"
+msgstr "favorit"
+
+msgid "2 players"
+msgstr "2 pemain"
+
+msgid "4 players"
+msgstr "4 pemain"
+
+msgid "never played"
+msgstr "tidak pernah dimainkan"
+
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
+
+msgid "arcade"
+msgstr "arkade"
+
+msgid "vertical arcade"
+msgstr "arkade vertikal"
+
+msgid "lightgun games"
+msgstr "permainan lightgun"
+
+msgid "wheel games"
+msgstr "permainan wheel"
+
+msgid "trackball games"
+msgstr "permainan trackball"
+
+msgid "spinner games"
+msgstr "permainan spinner"
+
+msgid "collections"
+msgstr "koleksi"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr "Ditambahkan '%s' sampai '%s"
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr "Dihapus '%s' dari '%s'"
+
+msgid "This collection is empty."
+msgstr "Koleksi ini kosong."
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "Tidak ada"
+
+msgid "Various"
+msgstr "Macam -  macam"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] ""
+"Koleksi ini terdapat\n"
+"Gamenya %i adalah: %s"
 
 msgid "DOWNLOADING"
 msgstr "MENGUNDUH"
@@ -51,6 +163,36 @@ msgstr "PAKET BERHASIL DIPASANG"
 
 msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "PAKET BERHASIL DIHAPUS"
+
+msgid "OPEN SETTINGS"
+msgstr ""
+
+msgid "CANCEL"
+msgstr "BATALKAN"
+
+msgid "THE EMULATOR EXITED UNEXPECTEDLY"
+msgstr "EMULATOR TIBA-TIBA KELUAR"
+
+msgid "BAD COMMAND LINE ARGUMENTS"
+msgstr "KESALAHAN ARGUMEN BARIS PERINTAH"
+
+msgid "INVALID CONFIGURATION"
+msgstr "KONFIGURASI TIDAK VALID"
+
+msgid "UNKNOWN EMULATOR"
+msgstr "EMULATOR TAK DIKENAL"
+
+msgid "EMULATOR IS MISSING"
+msgstr "EMULATOR HILANG"
+
+msgid "CORE IS MISSING"
+msgstr "CORE HILANG"
+
+msgid "UKNOWN ERROR"
+msgstr "ERROR TAK DIKETAHUI"
+
+msgid "OK"
+msgstr "OKE"
 
 msgid "FAVORITES"
 msgstr "FAVORIT"
@@ -118,6 +260,93 @@ msgstr "TANPA MEDIA"
 msgid "SEARCH"
 msgstr "CARI"
 
+msgid "FILENAME, ASCENDING"
+msgstr "NAMA FILE, URUT KE ATAS"
+
+msgid "FILENAME, DESCENDING"
+msgstr "NAMA FILE, URUT KE BAWAH"
+
+msgid "RATING, ASCENDING"
+msgstr "RATING, URUT KE ATAS"
+
+msgid "RATING, DESCENDING"
+msgstr "RATING, URUT KE BAWAH"
+
+msgid "TIMES PLAYED, ASCENDING"
+msgstr "WAKTU BERMAIN, KE ATAS"
+
+msgid "TIMES PLAYED, DESCENDING"
+msgstr "WAKTU BERMAIN, KE BAWAH"
+
+msgid "LAST PLAYED, ASCENDING"
+msgstr "DIMAINKAN TERAKHIR, KEATAS"
+
+msgid "LAST PLAYED, DESCENDING"
+msgstr "DIMAINKAN TERAKHIR, KEBAWAH"
+
+msgid "NUMBER PLAYERS, ASCENDING"
+msgstr "JUMLAH PEMAIN, KEATAS"
+
+msgid "NUMBER PLAYERS, DESCENDING"
+msgstr "JUMLAH PEMAIN, KEBAWAH"
+
+msgid "RELEASE DATE, ASCENDING"
+msgstr "TANGGAL RILIS, KEATAS"
+
+msgid "RELEASE DATE, DESCENDING"
+msgstr "TANGGAL RILIS, KEBAWAH"
+
+msgid "GENRE, ASCENDING"
+msgstr "GENRE, KEATAS"
+
+msgid "GENRE, DESCENDING"
+msgstr "GENRE, KEBAWAH"
+
+msgid "DEVELOPER, ASCENDING"
+msgstr "PENGENMBANG, KEATAS"
+
+msgid "DEVELOPER, DESCENDING"
+msgstr "PENGEMBANG, KEBAWAH"
+
+msgid "PUBLISHER, ASCENDING"
+msgstr "PENERBIT, KEATAS"
+
+msgid "PUBLISHER, DESCENDING"
+msgstr "PENERBIT, KEBAWAH"
+
+msgid "SYSTEM, ASCENDING"
+msgstr "SISTEM, KEATAS"
+
+msgid "SYSTEM, DESCENDING"
+msgstr "SISTEM, KEBAWAH"
+
+msgid "FILE CREATION DATE, ASCENDING"
+msgstr "TANGGAL PEMBUATAN FILE, KEATAS"
+
+msgid "FILE CREATION DATE, DESCENDING"
+msgstr "TANGGAL PEMBUATAN FILE, KEBAWAH"
+
+msgid "GAME TIME, ASCENDING"
+msgstr "DURASI GAME, KEATAS"
+
+msgid "GAME TIME, DESCENDING"
+msgstr "DURASI GAME, KEBAWAH"
+
+msgid "SYSTEM, RELEASE YEAR, ASCENDING"
+msgstr "SISTEM, TAHUN RILIS, KEATAS"
+
+msgid "SYSTEM, RELEASE YEAR, DESCENDING"
+msgstr "SISTEM, TAHUN RILIS, KEBAWAH"
+
+msgid "RELEASE YEAR, SYSTEM, ASCENDING"
+msgstr "TAHUN RILIS, SISTEM, KEATAS"
+
+msgid "RELEASE YEAR, SYSTEM, DESCENDING"
+msgstr "TAHUN RILIS, SISTEM, KEBAWAH"
+
+msgid "A,AN,THE"
+msgstr "A,AN,THE"
+
 msgid "FINISHED"
 msgstr "SELESAI"
 
@@ -136,8 +365,356 @@ msgstr "DISUKAI"
 msgid "DISLIKED"
 msgstr "TIDAK DISUKAI"
 
+msgid "CLOSING PREVIOUS GAME..."
+msgstr ""
+
+msgid "CLOSING GAME..."
+msgstr ""
+
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
+
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
+
+msgid "YES"
+msgstr "YA"
+
+msgid "NO"
+msgstr "TIDAK"
+
+msgid "LOADING GAMELISTS"
+msgstr ""
+
+msgid "THE GAMES ARE STILL BEING LOADED"
+msgstr ""
+
+msgid "THERE ARE NO GAMES"
+msgstr ""
+
+msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
+msgstr ""
+
+msgid "WAIT FOR WHAT IS RUNNING TO END"
+msgstr ""
+
+msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
+msgstr ""
+
+msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
+msgstr ""
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "this game's name"
+msgstr "nama game ini"
+
+msgid "Description"
+msgstr "Deskripsi"
+
+msgid "this game's description"
+msgstr "deskripsi game ini"
+
+msgid "Genre"
+msgstr "Genre"
+
+msgid "enter game genre"
+msgstr "masukkan jenis game"
+
+msgid "Tags"
+msgstr "Label"
+
+msgid "tags"
+msgstr "label"
+
+msgid "Sort name"
+msgstr "Urutkan nama"
+
+msgid "enter game sort name"
+msgstr "masukkan nama urutan game"
+
+msgid "Emulator"
+msgstr "Emulator"
+
+msgid "emulator"
+msgstr "emulator"
+
+msgid "Core"
+msgstr "Inti"
+
+msgid "core"
+msgstr "inti"
+
+msgid "Image"
+msgstr "Gambar"
+
+msgid "enter path to image"
+msgstr "masukkan lokasi gambar"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "enter path to video"
+msgstr "masukkan lokasi video"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "enter path to logo"
+msgstr "masukkan lokasi logo"
+
+msgid "Box"
+msgstr "Box"
+
+msgid "enter path to box"
+msgstr "masukkan lokasi box"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
+
+msgid "Fan art"
+msgstr "Fan art"
+
+msgid "enter path to fan art"
+msgstr "masukkan lokasi fanart"
+
+msgid "Title shot"
+msgstr "Judul utama"
+
+msgid "enter path to title shot"
+msgstr "masukkan lokasi judul utama"
+
+msgid "Manual"
+msgstr "Panduan"
+
+msgid "enter path to manual"
+msgstr "masukkan lokasi panduan"
+
+msgid "Magazine"
+msgstr "Majalah"
+
+msgid "enter path to magazine"
+msgstr "masukkan lokasi majalah"
+
+msgid "Map"
+msgstr "Peta"
+
+msgid "enter path to map"
+msgstr "masukkan lokasi peta"
+
+msgid "Bezel (16:9)"
+msgstr "Frame layar (16:9)"
+
+msgid "enter path to bezel (16:9)"
+msgstr "masukkan lokasi frame layar (16:9)"
+
+msgid "Cartridge"
+msgstr "Katrid"
+
+msgid "enter path to cartridge"
+msgstr "masukkan lokasi katrid"
+
+msgid "Alt BoxArt"
+msgstr "Sampul Depan"
+
+msgid "enter path to alt boxart"
+msgstr "masukkan lokasi sampul depan"
+
+msgid "Box backside"
+msgstr "Sampul belakang"
+
+msgid "enter path to box background"
+msgstr "masukkan lokasi sampul belakang"
+
+msgid "Wheel"
+msgstr "Wheel"
+
+msgid "enter path to wheel"
+msgstr "masukkan lokasi wheel"
+
+msgid "Mix"
+msgstr "Campuran"
+
+msgid "enter path to mix"
+msgstr "masukkan lokasi campuran"
+
+msgid "Rating"
+msgstr "Peringkat"
+
+msgid "enter rating"
+msgstr "masukkan peringkat"
+
+msgid "Release date"
+msgstr "Tanggal Rilis"
+
+msgid "enter release date"
+msgstr "masukkan tanggal rilis"
+
+msgid "Developer"
+msgstr "Pengembang"
+
+msgid "this game's developer"
+msgstr "pengembang game ini"
+
+msgid "Publisher"
+msgstr "Penerbit"
+
+msgid "this game's publisher"
+msgstr "penerbit game ini"
+
+msgid "Game family"
+msgstr "Keluarga game"
+
+msgid "this game's game family"
+msgstr "keluarga game ini"
+
+msgid "Genres"
+msgstr "Genre"
+
+msgid "enter game genres"
+msgstr "masukkan genre game"
+
+msgid "Arcade system"
+msgstr "Sistem Arcade"
+
+msgid "this game's arcade system"
+msgstr "sistem arkade game ini"
+
+msgid "Players"
+msgstr "Pemain"
+
+msgid "this game's number of players"
+msgstr "jumlah pemain game ini"
+
+msgid "Favorite"
+msgstr "Favorit"
+
+msgid "enter favorite"
+msgstr "masukkan favorit"
+
+msgid "Hidden"
+msgstr "Tersembunyi"
+
+msgid "enter hidden"
+msgstr "masukkan tersembunyi"
+
+msgid "Kidgame"
+msgstr "Game anakan"
+
+msgid "enter kidgame"
+msgstr "masukkan game anakan"
+
+msgid "Play count"
+msgstr "Hitungan bermain"
+
+msgid "enter number of times played"
+msgstr "masukkan jumlah hitungan bermain"
+
+msgid "Last played"
+msgstr "Terakhir Dimainkan"
+
+msgid "enter last played date"
+msgstr "masukkan tanggal terakhir dimainkan"
+
+msgid "Crc32"
+msgstr "Crc32"
+
+msgid "Crc32 checksum"
+msgstr "Ceksum Crc32"
+
+msgid "Md5"
+msgstr "Md5"
+
+msgid "Md5 checksum"
+msgstr "Ceksum Md5"
+
+msgid "Game time"
+msgstr "Lama Bermain"
+
+msgid "how long the game has been played in total (seconds)"
+msgstr "total durasi game ini dimainkan (detik)"
+
+msgid "Languages"
+msgstr "Bahasa"
+
+msgid "this game's languages"
+msgstr "bahasa game ini"
+
+msgid "Region"
+msgstr "Wilayah"
+
+msgid "this game's region"
+msgstr "wilayah game ini"
+
+msgid "Cheevos Hash"
+msgstr "Hash cheevos"
+
+msgid "Cheevos checksum"
+msgstr "Ceksum cheevos"
+
+msgid "Cheevos Game ID"
+msgstr "ID Game Cheevos"
+
+msgid "Screenscraper Game ID"
+msgstr "ID Game Screenscraper"
+
+msgid "MultiDisk"
+msgstr "BANYAK KASET / MULTI DISK"
+
 msgid "UPDATE AVAILABLE"
 msgstr "UPDATE TERSEDIA"
+
+msgid "INVALID CONTENT"
+msgstr "KONTEN TIDAK VALID"
+
+msgid ""
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
+msgstr ""
+"Diperlukan akun yang valid. Silahkan daftarkan akun di https://"
+"retroachievements.org"
+
+msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
+msgstr ""
+
+msgid "THE FOLDER OF THE ROMS WILL BE:"
+msgstr ""
+
+msgid ""
+"THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
+"LOADED. CONTINUE?"
+msgstr ""
+
+msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "ROMS FOLDER"
+msgstr ""
+
+msgid "Collections"
+msgstr "Koleksi"
+
+msgid "Unknown"
+msgstr "Tidak dikenal"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "MEMINDAI BLUETOOTH"
@@ -160,26 +737,32 @@ msgstr "REBOOT DIPERLUKAN UNTUK MENYELESAIKAN OPERASI"
 msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "DRIVE SUDAH DIFORMAT."
 
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr "MENCARI RETROACHIEVEMENTS"
+
+msgid "SEARCHING NETPLAY GAMES"
+msgstr "MENCARI GAME NETPLAY"
+
+msgid "INDEXING COMPLETED"
+msgstr "PENGINDEKSAN SELESAI"
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr "UPDATE LISTGAME UNTUK MENERAPKAN PERUBAHAN."
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "HASHING GAME SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "TIDAK ADA GAME YANG COCOK DENGAN KRITERIA ITU."
+
+msgid "Interlaced"
+msgstr "Interlaced"
+
 msgid "Searching"
 msgstr "Mencari"
 
-msgid "Publisher"
-msgstr "Penerbit"
-
-msgid "Developer"
-msgstr "Pengembang"
-
-msgid "Genre"
-msgstr "Genre"
-
-msgid "Players"
-msgstr "Pemain"
-
 msgid "Released"
 msgstr "Diterbitkan"
-
-msgid "Rating"
-msgstr "Peringkat"
 
 msgid "NO GAMES FOUND - SKIP"
 msgstr "TIDAK ADA GAME DITEMUKAN - LEWATI"
@@ -189,9 +772,6 @@ msgstr "MENCOBA KEMBALI"
 
 msgid "SKIP"
 msgstr "LEWATI"
-
-msgid "CANCEL"
-msgstr "BATALKAN"
 
 msgid "Downloading"
 msgstr "Mengunduh"
@@ -211,8 +791,146 @@ msgstr "PERBESAR"
 msgid "CLOSE"
 msgstr "TUTUP"
 
-msgid "OK"
-msgstr "OKE"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
+
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "PENGATURAN RETROACHIEVEMENTS"
+
+msgid "PLEASE WAIT"
+msgstr "MOHON TUNGGU"
+
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "MODE HARDCORE"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr "%d%% selesai"
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "GAME INI BELUM MEMILIKI PRESTASI"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "LUNCURKAN"
+
+msgid "BACK"
+msgstr "KEMBALI"
+
+msgid "ACCESS TO ALL THE FILES"
+msgstr ""
+
+msgid "Android only lets the two folders below be read with it"
+msgstr ""
+
+msgid "HOME APP"
+msgstr ""
+
+msgid "The home button of the device comes back here, from any emulator"
+msgstr ""
+
+msgid "POWER MENU"
+msgstr ""
+
+msgid ""
+"The power button of the dock shows the power menu of Android. It is in the "
+"accessibility settings"
+msgstr ""
+
+msgid "USAGE ACCESS"
+msgstr ""
+
+msgid "To know how long a game was played and whether it is still open"
+msgstr ""
+
+msgid "INSTALL UPDATES"
+msgstr ""
+
+msgid "The new versions are installed from the frontend itself"
+msgstr ""
+
+msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
+msgstr ""
+
+msgid "ASKING FOR ROOT ACCESS..."
+msgstr ""
+
+msgid "THE ROOT ACCESS WAS NOT GIVEN"
+msgstr ""
+
+msgid "PREPARING THE DATA FOLDER..."
+msgstr ""
+
+msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
+msgstr ""
+
+msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
+msgstr ""
+
+msgid ""
+"IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
+"ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
+msgstr ""
+
+msgid "ACCESSIBILITY"
+msgstr ""
+
+msgid "APP INFO"
+msgstr ""
+
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "PERMISSIONS AND FOLDERS"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "PERMISSIONS"
+msgstr ""
+
+msgid "ROOT MODE"
+msgstr ""
+
+msgid ""
+"To know which game is open, to resume it and to close it. The home screen "
+"follows on the next start"
+msgstr ""
+
+msgid ""
+"This device has no root access. It is not needed, but the open games cannot "
+"be resumed nor closed from here"
+msgstr ""
+
+msgid "FOLDERS"
+msgstr ""
+
+msgid "NOT SET"
+msgstr ""
+
+msgid "DATA FOLDER"
+msgstr ""
+
+msgid "Music, themes and wallpapers"
+msgstr ""
+
+msgid "Inside the app"
+msgstr ""
 
 msgid "BACKUP USER DATA"
 msgstr "CADANGKAN DATA PENGGUNA"
@@ -226,17 +944,23 @@ msgstr "PERANGKAT TIDAK DITEMUKAN"
 msgid "START"
 msgstr "MULAI"
 
-msgid "BACK"
-msgstr "KEMBALI"
+msgid "CONTENT DOWNLOADER"
+msgstr "PENGUNDUH KONTEN"
 
-msgid "THE BEZEL PROJECT"
-msgstr "PROYEK BEZEL"
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "PILIH KONTEN UNTUK DI PASANG/HAPUS"
 
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "PILIH BEZEL UNTUK DIINSTALL/HAPUS"
+msgid "REFRESH"
+msgstr "SEGARKAN"
 
-msgid "PLEASE WAIT"
-msgstr "MOHON TUNGGU"
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "PERBARUI KONTEN TERPASANG"
+
+msgid "No items"
+msgstr "Tidak ada item"
+
+msgid "MISC"
+msgstr "LAIN-LAIN"
 
 msgid "UPDATE"
 msgstr "PERBARUI"
@@ -248,12 +972,39 @@ msgstr "'%s' DITAMBAHKAN KE ANTRIAN UNDUH"
 msgid "REMOVE"
 msgstr "HAPUS"
 
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "DITAMBAHKAN KE ANTRIAN PENCOPOTAN"
+
 msgid "INSTALL"
 msgstr "PASANG"
 
 #, c-format
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "SEDANG ANTRI MENGUNDUH"
+
+msgid "THE BEZEL PROJECT"
+msgstr "PROYEK BEZEL"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "PILIH BEZEL UNTUK DIINSTALL/HAPUS"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "TIDAK ADA FILE BIOS YANG HILANG"
+
+msgid "MISSING BIOS CHECK"
+msgstr "PERIKSA BIOS HILANG"
+
+msgid "Installed systems"
+msgstr "Sistem diinstall"
+
+msgid "All"
+msgstr "SEMUA"
+
+msgid "refresh"
+msgstr "segarkan"
+
+msgid "NO MISSING BIOS"
+msgstr "TIDAK ADA BIOS YANG HILANG"
 
 msgid "DEVICE OPTIONS"
 msgstr "OPSI PERANGKAT"
@@ -270,12 +1021,6 @@ msgstr "LUPAKAN"
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
 msgstr "ANDA YAKIN INGIN MELUPAKAN '%s' ?"
-
-msgid "YES"
-msgstr "YA"
-
-msgid "NO"
-msgstr "TIDAK"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
@@ -310,870 +1055,6 @@ msgstr "PASANGKAN PERANGKAT BLUETOOTH"
 msgid "PAIR"
 msgstr "PASANGKAN"
 
-msgid "FAVORITE SONGS"
-msgstr "LAGU FAVORIT"
-
-msgid "FILE BROWSER"
-msgstr "BROWSER FILE"
-
-msgid "RESET"
-msgstr "MENGATUR ULANG"
-
-msgid "PARENT FOLDER"
-msgstr "FOLDER ROOT"
-
-msgid "SCREENSHOTS FOLDER"
-msgstr "FOLDER TANGKAPAN LAYAR"
-
-msgid "SELECT"
-msgstr "PILIH"
-
-msgid "FILTER GAMELIST BY"
-msgstr "FILTER DAFTAR GAME BERDASARKAN"
-
-msgid "EDIT DYNAMIC COLLECTION FILTERS"
-msgstr "EDIT FILTER KOLEKSI DINAMIS"
-
-msgid "RESET ALL FILTERS"
-msgstr "RESET SEMUA FILTER"
-
-msgid "FIND GAMES"
-msgstr "TEMUKAN GAME"
-
-msgid "Unknown"
-msgstr "Tidak dikenal"
-
-msgid "SYSTEMS"
-msgstr "SISTEM"
-
-msgid "INDEX GAMES"
-msgstr "INDEK GAME"
-
-msgid "GAMES TO INDEX"
-msgstr "GAME KE INDEKS"
-
-msgid "ALL"
-msgstr "SEMUA"
-
-msgid "ONLY MISSING"
-msgstr "HANYA HILANG"
-
-msgid "SYSTEMS INCLUDED"
-msgstr "SISTEM TERMASUK"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "INSTALL PADA DISK BARU"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "ARSITEKTUR TARGET"
-
-msgid "ARE YOU SURE?"
-msgstr "YAKIN?"
-
-msgid "NETWORK REQUIRED"
-msgstr "JARINGAN DIPERLUKAN"
-
-msgid "INVALID PARAMETERS"
-msgstr "PARAMETER TIDAK VALID"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
-
-msgid ""
-"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
-"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
-"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
-"AND WILL START AS A NEWLY RESET DEVICE."
-msgstr ""
-
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
-
-msgid "CONTINUE?"
-msgstr ""
-
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
-
-msgid "ANDROID"
-msgstr ""
-
-msgid "ANDROID STORAGE SIZE"
-msgstr ""
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
-
-msgid "DATA"
-msgstr ""
-
-msgid "COPY FROM THE SD CARD"
-msgstr ""
-
-msgid "EVERYTHING"
-msgstr ""
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
-
-msgid "NOTHING"
-msgstr ""
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "START THE INSTALL?"
-msgstr ""
-
-msgid "ADD COMBINATION KEY"
-msgstr "TAMBAH KOMBINASI"
-
-msgid "KEYBOARDTOPADS"
-msgstr "KEYBOARD KE PAD"
-
-msgid "PLAYER 1"
-msgstr "PEMAIN 1"
-
-msgid "PLAYER 2"
-msgstr "PEMAIN 2"
-
-msgid "PLAYER 3"
-msgstr "PEMAIN 3"
-
-msgid "PLAYER 4"
-msgstr "PEMAIN 4"
-
-msgid "HOTKEYS"
-msgstr "TOMBOL PINTAS"
-
-msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
-msgstr "TOMBOL DITETAPKAN TAPI JOYSTICK TANPA NAMA"
-
-msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
-msgstr "JOYSTICK BERNAMA TAPI TOMBOL BELUM DITETAPKAN"
-
-msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr "CABUT DAN PASANG KEMBALI PERANGKAT UNTUK MENERAPKAN"
-
-msgid "go back"
-msgstr "kembali"
-
-msgid "JOYSTICK NAME"
-msgstr "NAMA JOYSTICK"
-
-msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr "TEKAN TOMBOL ATAU TUNGGU 4 DETIK UNTUK MENGHAPUS"
-
-msgid "OVERLAYS"
-msgstr "OVERLAY"
-
-msgid "BRIGHTNESS CYCLE"
-msgstr "SIKLUS KECERAHAN"
-
-msgid "CONTROL CENTER"
-msgstr "PUSAT KONTROL"
-
-msgid "EXIT"
-msgstr "KELUAR"
-
-msgid "PAUSE"
-msgstr "JEDA"
-
-msgid "MENU"
-msgstr "MENU"
-
-msgid "FILES"
-msgstr "FILE"
-
-msgid "COIN"
-msgstr "KOIN"
-
-msgid "FAST FORWARD"
-msgstr "PERCEPAT (FAST FORWARD)"
-
-msgid "NEXT DISK"
-msgstr "DISK BERIKUTNYA"
-
-msgid "NEXT SLOT"
-msgstr "SLOT BERIKUTNYA"
-
-msgid "PREVIOUS SLOT"
-msgstr "SLOT SEBELUMNYA"
-
-msgid "SAVE STATE"
-msgstr "SIMPAN PROGRES / SIMPAN DATA GAME"
-
-msgid "RESTORE STATE"
-msgstr "MUAT STATE (RESTORE)"
-
-msgid "REWIND"
-msgstr "MEMUTAR ULANG"
-
-msgid "SCREEN LAYOUT"
-msgstr "TATA LETAK LAYAR"
-
-msgid "SCREENSHOT"
-msgstr "TANGKAPAN LAYAR"
-
-msgid "SWAP SCREEN"
-msgstr "TUKAR LAYAR"
-
-msgid "TRANSLATION"
-msgstr "TERJEMAHAN"
-
-msgid "VOLUME DOWN"
-msgstr "KECILKAN VOLUME"
-
-msgid "VOLUME UP"
-msgstr "BESARKAN VOLUME"
-
-msgid "VOLUME MUTE"
-msgstr "BISUKAN VOLUME"
-
-msgid "START RECORDING"
-msgstr "MULAI REKAM"
-
-msgid "STOP RECORDING"
-msgstr "HENTIKAN REKAMAN"
-
-msgid "KEYBOARD TOGGLE"
-msgstr "TOMBOL KEYBOARD / AKTIFKAN KEYBOARD"
-
-msgid "KEY ASSIGNED TWICE"
-msgstr "TOMBOL DITETAPKAN DUA KALI"
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "WAITING FOR APPROVAL..."
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "PARIS"
-msgstr "PARIS"
-
-msgid "OSAKA"
-msgstr "OSAKA"
-
-msgid "SEOUL"
-msgstr "SEOUL"
-
-msgid "NETPLAY SETTINGS"
-msgstr "PENGATURAN NETPLAY"
-
-msgid "SETTINGS"
-msgstr "PENGATURAN"
-
-msgid "ENABLE NETPLAY"
-msgstr "AKTIFKAN NETPLAY"
-
-msgid "NICKNAME"
-msgstr "INISIAL"
-
-msgid "OPTIONS"
-msgstr "PILIHAN"
-
-msgid "PORT"
-msgstr "PORT"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr "BUAT LOBBY OTOMATIS"
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr "Otomatis membuat lobby Netplay saat memulai permainan."
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr "TAMPILKAN SERVER RELAY GAME SAJA"
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr ""
-"Game di server relay memiliki peluang keberhasilan masuk yang lebih tinggi."
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "TAMPILKAN GAME YANG TIDAK TERSEDIA"
-
-msgid "Show rooms for games not present on this machine."
-msgstr "Tampilkan ruang untuk game yang tidak ada di mesin ini."
-
-msgid "GAME INDEXES"
-msgstr "INDEKS GAME"
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr "INDEKS GAME BARU - SAAT MEMULAI"
-
-msgid "USE RELAY SERVER"
-msgstr "GUNAKAN SERVER RELAY"
-
-msgid "NONE"
-msgstr "TIDAK ADA"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM"
-msgstr "KUSTOM"
-
-msgid "CUSTOM RELAY SERVER"
-msgstr "KUSTOM SERVER RELAY"
-
-msgid "CONNECTED"
-msgstr "TERHUBUNG"
-
-msgid "CONNECTING..."
-msgstr ""
-
-msgid "DISCONNECTED"
-msgstr ""
-
-msgid "CONNECTION FAILED"
-msgstr ""
-
-msgid "NO CABLE"
-msgstr ""
-
-msgid "NETWORK SETTINGS"
-msgstr "PENGATURAN JARINGAN"
-
-msgid "WI-FI"
-msgstr ""
-
-msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
-
-msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
-
-msgid "ENABLE WI-FI"
-msgstr "AKTIFKAN WI-FI"
-
-msgid "CONNECTED NETWORK"
-msgstr ""
-
-msgid "IP ADDRESS"
-msgstr "ALAMAT IP"
-
-msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
-msgstr ""
-
-msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
-
-#, c-format
-msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
-
-msgid "DNS"
-msgstr ""
-
-msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
-
-msgid "THE OPERATION FAILED."
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "REFRESH"
-msgstr "SEGARKAN"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "TIDAK DITEMUKAN JARINGAN WI-FI"
-
-msgid "SIGNAL"
-msgstr ""
-
-msgid "SECURED"
-msgstr ""
-
-msgid "SAVED"
-msgstr ""
-
-msgid "NOT SUPPORTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "MENCARI JARINGAN WI-FI"
-
-msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
-msgstr ""
-
-msgid "WI-FI KEY"
-msgstr "PASSWORD WI-FI"
-
-#, c-format
-msgid "CONNECTING TO %s"
-msgstr ""
-
-#, c-format
-msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
-
-msgid "COULD NOT DISCONNECT."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT FORGET '%s'."
-msgstr ""
-
-msgid "INSTALLING"
-msgstr ""
-
-msgid "SYNCING FROM ROMM"
-msgstr ""
-
-msgid "GAMES"
-msgstr ""
-
-msgid "GAMES DOWNLOADED"
-msgstr ""
-
-msgid "FAILED DOWNLOADS"
-msgstr ""
-
-msgid "DOWNLOAD CANCELLED"
-msgstr ""
-
-msgid "CHECKING BIOS FILES..."
-msgstr ""
-
-msgid "BIOS FROM ROMM"
-msgstr ""
-
-msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
-
-msgid "PAIR WITH ROMM"
-msgstr ""
-
-msgid "CONTACTING THE SERVER..."
-msgstr ""
-
-msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
-
-msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
-
-msgid "PAIRED WITH ROMM"
-msgstr ""
-
-msgid "PAIRING FAILED"
-msgstr ""
-
-msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
-
-msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
-
-msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
-
-msgid ""
-"This in-game save was made outside hardcore mode on this device. Play it in "
-"hardcore mode anyway?"
-msgstr ""
-
-#, c-format
-msgid ""
-"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
-"mode anyway?"
-msgstr ""
-
-msgid "PLAY"
-msgstr ""
-
-msgid "another device"
-msgstr ""
-
-#, c-format
-msgid ""
-"This session replaced the autosave from %s without starting from it. Which "
-"autosave do you keep?"
-msgstr ""
-
-msgid "THIS SESSION'S"
-msgstr ""
-
-msgid "THE OTHER ONE"
-msgstr ""
-
-msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
-
-msgid "PLAY ANYWAY"
-msgstr ""
-
-msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
-
-msgid "SAVE CONFLICT"
-msgstr ""
-
-msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
-
-msgid "The hardcore save stays in RomM's history."
-msgstr ""
-
-msgid "USE THE CLOUD SAVE"
-msgstr ""
-
-#, c-format
-msgid "From %s. Yours is kept as a backup."
-msgstr ""
-
-msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
-
-msgid "It becomes the latest; the other one stays in history."
-msgstr ""
-
-msgid "KEEP BOTH"
-msgstr ""
-
-msgid "This device's save goes on in a channel of its own."
-msgstr ""
-
-#, c-format
-msgid "From %s."
-msgstr ""
-
-msgid "PLAY WITHOUT SYNCING"
-msgstr ""
-
-msgid "SCRAPER"
-msgstr "SCRAPER"
-
-msgid "SCRAPE"
-msgstr "SCRAPE"
-
-msgid "RESOURCES"
-msgstr ""
-
-msgid "ACCOUNTS"
-msgstr "AKUN"
-
-msgid "FILTERS"
-msgstr "FILTER"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "GAME UNTUK SCRAPE"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "GAME TIDAK MEMILIKI MEDIA APAPUN"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "GAME TIDAK MEMILIKI SEMUA MEDIA"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "ABAIKAN GAME YANG BARU DISCRAPE"
-
-msgid "LAST DAY"
-msgstr "HARI TERAKHIR"
-
-msgid "LAST WEEK"
-msgstr "MINGGU LALU"
-
-msgid "LAST 15 DAYS"
-msgstr "15 HARI LALU"
-
-msgid "LAST MONTH"
-msgstr "BULAN LALU"
-
-msgid "LAST 3 MONTHS"
-msgstr "3 BULAN LALU"
-
-msgid "LAST YEAR"
-msgstr "TAHUN LALU"
-
-msgid "SCRAPE NOW"
-msgstr "HIMPUN SEKARANG"
-
-msgid "GAME DATA"
-msgstr ""
-
-msgid "PICTURES"
-msgstr ""
-
-msgid "EXTRA MEDIA"
-msgstr ""
-
-msgid "PREFERED REGION"
-msgstr "WILAYAH PILIHAN"
-
-msgid "AUTO"
-msgstr "OTOMATIS"
-
-msgid "SHORT NAME"
-msgstr "URUTKAN NAMA"
-
-msgid "OVERWRITE NAMES"
-msgstr "TIMPA NAMA"
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr "TIMPA DESKRIPSI"
-
-msgid "OVERWRITE MEDIAS"
-msgstr "TIMPA MEDIA"
-
-msgid "SCREENSCRAPER"
-msgstr "SCREENSCRAPER"
-
-msgid "USERNAME"
-msgstr "NAMA PENGGUNA"
-
-msgid "PASSWORD"
-msgstr "KATA SANDI"
-
-msgid "IGDB"
-msgstr "IGDB"
-
-msgid "CLIENT ID"
-msgstr "ID KLIEN"
-
-msgid "CLIENT SECRET"
-msgstr "RAHASIA KLIEN"
-
-msgid "STEAMGRIDDB"
-msgstr ""
-
-msgid "API KEY"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-"PERINGATAN: BEBERAPA SISTEM YANG ANDA PILIH TIDAK MEMILIKI SET PLATFORM. "
-"HASIL MUNGKIN UNTUK SISTEM YANG BERBEDA!\n"
-"INGIN LANJUTKAN?"
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "PENGUMPULAN DATA SEDANG BERJALAN. INGIN BERHENTI?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "TIDAK ADA GAME YANG COCOK DENGAN KRITERIA ITU."
-
-msgid "INFORMATION"
-msgstr "INFORMASI"
-
-msgid "VERSION"
-msgstr "VERSI"
-
-msgid "USER DISK USAGE"
-msgstr "PENGGUNAAN DISK PEMILIK"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "PENGGUNAAN DISK SISTEM"
-
-msgid "DISK USAGE"
-msgstr "PENGGUNAAN DISK"
-
-msgid "SYSTEM"
-msgstr "SISTEM"
-
-msgid "VIDEO DRIVER"
-msgstr "DRIVER VIDEO"
-
-msgid "REALLY UPDATE?"
-msgstr "YAKIN MEMPERBARUI?"
-
-#, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"VERSI SAAT INI %s\n"
-"PERBARUI VERSI %s?"
-
-#, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"MODIFIKASI SISTEM TIDAK RESMI TERDETEKSI.\n"
-"UPGRADE BISA MERUSAK SISTEM ANDA.\n"
-"INGIN MEMPERBARUI KE VERSI %s?"
-
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "KONEKSI JARINGAN DIPERLUKAN"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "TIDAK ADA PEMBARUAN YANG TERSEDIA"
-
-#, c-format
-msgid "UPDATING %s"
-msgstr "MEMPERBARUI %s"
-
-msgid "UPDATE IS READY"
-msgstr "PEMBARUAN SUDAH SIAP"
-
-msgid "REBOOT TO APPLY"
-msgstr "MULAI ULANG UNTUK MENERAPKAN"
-
-msgid "INPUT MANUALLY"
-msgstr "INPUT MANUAL"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "dim"
-msgstr "redup"
-
-msgid "black"
-msgstr "gelap"
-
-msgid "random video"
-msgstr "video acak"
-
-msgid "slideshow"
-msgstr "tampilan slide"
-
-msgid "suspend"
-msgstr "suspend"
-
-msgid "always"
-msgstr "selalu"
-
-msgid "start & end"
-msgstr "awal & akhir"
-
-msgid "never"
-msgstr "tidak pernah"
-
-msgid "none"
-msgstr "tidak ada"
-
-msgid "systems"
-msgstr "sistem"
-
-msgid "random"
-msgstr "acak"
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "PENGATURAN SCREENSAVER"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "MULAI SCREENSAVER SETELAH"
-
-msgid "SCREENSAVER TYPE"
-msgstr "JENIS SCREENSAVER"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "STOP MUSIC ON SCREENSAVER"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "PENGATURAN SCREENSAVER VIDEO ACAK"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "DURASI VIDEO (DETIK)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr "GUNAKAN OMX PLAYER UNTUK SCREENSAVER"
-
-msgid "SHOW GAME INFO"
-msgstr "TAMPILKAN INFORMASI GAME"
-
-msgid "SHOW DATE TIME"
-msgstr "TAMPILKAN WAKTU TANGGAL"
-
-msgid "DATE FORMAT"
-msgstr "FORMAT TANGGAL"
-
-msgid "TIME FORMAT"
-msgstr "FORMAT WAKTU"
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr "GUNAKAN MARQUEE SEBAGAI INFO GAME"
-
-msgid "DECORATION SET USED"
-msgstr "SET DEKORASI YANG DIGUNAKAN"
-
-msgid "STRETCH VIDEOS"
-msgstr "RENTANG-KAN VIDEOS"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "BISUKAN SUARA VIDIO"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "KONTROL SCREENSAVER"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "GUNAKAN VIDIO KOSTOM"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "DIREKTORI VIDIO KUSTOM"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "GUNAKAN VIDEO DALAM SUBFOLDER DIREKTORI KUSTOM"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "EKSTENSI FILE VIDEO KUSTOM"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "PENGATURAN SLIDESHOW SCREENSAVER"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "DURASI GAMBAR (DETIK)"
-
-msgid "STRETCH IMAGES"
-msgstr "UKURAN GAMBAR"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "GUNAKAN GAMBAR KUSTOM"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "DIREKTORI GAMBAR KUSTOM"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "GUNAKAN GAMBAR DI SUBFOLDER DIREKTORI KUSTOM"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "EKSTENSI FILE GAMBAR KUSTOM"
-
 msgid "GAME COLLECTION SETTINGS"
 msgstr "PENGATURAN KOLEKSI GAME"
 
@@ -1204,6 +1085,9 @@ msgstr "BUAT KOLEKSI BARU YANG DAPAT DIEDIT"
 msgid "CREATE NEW DYNAMIC COLLECTION"
 msgstr "BUAT KOLEKSI DINAMIS BARU"
 
+msgid "OPTIONS"
+msgstr "PILIHAN"
+
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "URUT KOLEKSI DAN SISTEM"
 
@@ -1230,6 +1114,9 @@ msgstr "URUT SISTEM"
 
 msgid "START ON SYSTEM"
 msgstr "MULAI PADA SISTEM"
+
+msgid "NONE"
+msgstr "TIDAK ADA"
 
 msgid "RESTORE LAST SELECTED"
 msgstr "PULIHKAN TERAKHIR DIPILIH"
@@ -1258,9 +1145,6 @@ msgstr "SEMBUNYIKAN GRUP DENGAN SISTEM TUNGGAL"
 msgid "UPDATE GAMELISTS"
 msgstr "PERBARUI LIST GAME"
 
-msgid "Loading..."
-msgstr "Memuat…"
-
 msgid "SELECT COLLECTIONS"
 msgstr "PILIH KOLEKSI"
 
@@ -1285,76 +1169,6 @@ msgstr "KOLEKSI DINAMIS"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "KOLEKSI GAME KOSTUM"
 
-msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "PENGATURAN RETROACHIEVEMENTS"
-
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
-
-msgid "HARDCORE MODE"
-msgstr "MODE HARDCORE"
-
-msgid "POINTS"
-msgstr ""
-
-#, c-format
-msgid "%d%% complete"
-msgstr "%d%% selesai"
-
-msgid "PTS"
-msgstr ""
-
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "GAME INI BELUM MEMILIKI PRESTASI"
-
-msgid "SECTION"
-msgstr ""
-
-msgid "LAUNCH"
-msgstr "LUNCURKAN"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "PENGUNDUH KONTEN"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "PILIH KONTEN UNTUK DI PASANG/HAPUS"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "PERBARUI KONTEN TERPASANG"
-
-msgid "No items"
-msgstr "Tidak ada item"
-
-msgid "MISC"
-msgstr "LAIN-LAIN"
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "DITAMBAHKAN KE ANTRIAN PENCOPOTAN"
-
-msgid "NO MISSING BIOS FILES"
-msgstr "TIDAK ADA FILE BIOS YANG HILANG"
-
-msgid "MISSING BIOS CHECK"
-msgstr "PERIKSA BIOS HILANG"
-
-msgid "Installed systems"
-msgstr "Sistem diinstall"
-
-msgid "All"
-msgstr "SEMUA"
-
-msgid "refresh"
-msgstr "segarkan"
-
-msgid "NO MISSING BIOS"
-msgstr "TIDAK ADA BIOS YANG HILANG"
-
 msgid "Unable to download"
 msgstr ""
 
@@ -1376,8 +1190,26 @@ msgstr ""
 msgid "LIVE"
 msgstr ""
 
+msgid "CONTROL CENTER"
+msgstr "PUSAT KONTROL"
+
 msgid "CHOOSE"
 msgstr "PILIH"
+
+msgid "SELECT"
+msgstr "PILIH"
+
+msgid "CONNECT A CONTROLLER"
+msgstr ""
+
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr ""
+
+msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
+msgstr ""
+
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 msgid "CONTROLLER SETTINGS"
 msgstr "PENGATURAN CONTROLLER"
@@ -1426,6 +1258,81 @@ msgstr ""
 msgid "WHITE"
 msgstr "PUTIH"
 
+msgid "OVERLAYS"
+msgstr "OVERLAY"
+
+msgid "BRIGHTNESS CYCLE"
+msgstr "SIKLUS KECERAHAN"
+
+msgid "EXIT"
+msgstr "KELUAR"
+
+msgid "PAUSE"
+msgstr "JEDA"
+
+msgid "MENU"
+msgstr "MENU"
+
+msgid "FILES"
+msgstr "FILE"
+
+msgid "COIN"
+msgstr "KOIN"
+
+msgid "FAST FORWARD"
+msgstr "PERCEPAT (FAST FORWARD)"
+
+msgid "NEXT DISK"
+msgstr "DISK BERIKUTNYA"
+
+msgid "NEXT SLOT"
+msgstr "SLOT BERIKUTNYA"
+
+msgid "PREVIOUS SLOT"
+msgstr "SLOT SEBELUMNYA"
+
+msgid "RESET"
+msgstr "MENGATUR ULANG"
+
+msgid "SAVE STATE"
+msgstr "SIMPAN PROGRES / SIMPAN DATA GAME"
+
+msgid "RESTORE STATE"
+msgstr "MUAT STATE (RESTORE)"
+
+msgid "REWIND"
+msgstr "MEMUTAR ULANG"
+
+msgid "SCREEN LAYOUT"
+msgstr "TATA LETAK LAYAR"
+
+msgid "SCREENSHOT"
+msgstr "TANGKAPAN LAYAR"
+
+msgid "SWAP SCREEN"
+msgstr "TUKAR LAYAR"
+
+msgid "TRANSLATION"
+msgstr "TERJEMAHAN"
+
+msgid "VOLUME DOWN"
+msgstr "KECILKAN VOLUME"
+
+msgid "VOLUME UP"
+msgstr "BESARKAN VOLUME"
+
+msgid "VOLUME MUTE"
+msgstr "BISUKAN VOLUME"
+
+msgid "START RECORDING"
+msgstr "MULAI REKAM"
+
+msgid "STOP RECORDING"
+msgstr "HENTIKAN REKAMAN"
+
+msgid "KEYBOARD TOGGLE"
+msgstr "TOMBOL KEYBOARD / AKTIFKAN KEYBOARD"
+
 msgid "SINDEN GUN SETTINGS"
 msgstr "PENGATURAN GUN SINDEN"
 
@@ -1447,8 +1354,47 @@ msgstr "PASANGKAN PAD BLUETOOTH SECARA OTOMATIS"
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "PASANGKAN PERANGKAT BLUETOOTH SECARA MANUAL"
 
+msgid "NAVIGATION"
+msgstr "NAVIGASI"
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "GANTI TOMBOL KONFIRMASI DAN BATALKAN DALAM EMULATIONSTATION"
+
+msgid "Switches the South and East buttons' functionality"
+msgstr "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "OPSI AKSES GAME DENGAN NORTH BUTTON"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Tekan Sebentar Ã¢â€“Â³ ( Segitiga ) untuk Penyimpanandan tekan lama Ãƒâ€” "
+"untuk pengaturan game"
+
+msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
+msgstr "KONTROL EMULATIONSTATION DENGAN JOYSTICK PERTAMA"
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr "STIK ANALOG KANAN UNTUK MENGUBAH VOLUME"
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+"Gerakkan stik kanan ke atas/bawah untuk menaikkan atau menurunkan volume "
+"audio."
+
+msgid "GUN MOVE TOLERENCE"
+msgstr "TOLERANSI GUN MOVE"
+
 msgid "DISPLAY OPTIONS"
 msgstr "TAMPILAN PILIHAN"
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "TAMPILKAN NOTIFIKASI KONTROLER"
@@ -1476,6 +1422,9 @@ msgstr "BATASI TOMBOL PINTAS JOYSTICK HANYA UNTUK KELUAR"
 
 msgid "GLOBAL HOTKEYS"
 msgstr "TOMBOL PINTAS GLOBAL"
+
+msgid "KEYBOARDTOPADS"
+msgstr "KEYBOARD KE PAD"
 
 msgid "TRACKBALLS AND SPINNERS"
 msgstr ""
@@ -1513,6 +1462,9 @@ msgstr ""
 msgid "COLOR PRESET"
 msgstr ""
 
+msgid "CUSTOM"
+msgstr "KUSTOM"
+
 msgid "LED BRIGHTNESS"
 msgstr "KECERAHAN LED"
 
@@ -1521,6 +1473,9 @@ msgstr "standar"
 
 msgid "NOT CONNECTED"
 msgstr "TIDAK TERHUBUNG"
+
+msgid "SETTINGS"
+msgstr "PENGATURAN"
 
 msgid "CONTROLLER MAPPING"
 msgstr "PEMETAAN KONTROLER"
@@ -1675,6 +1630,9 @@ msgstr ""
 msgid "BORDER SIZE"
 msgstr "UKURAN"
 
+msgid "AUTO"
+msgstr "OTOMATIS"
+
 msgid "THIN"
 msgstr "KECIL"
 
@@ -1780,6 +1738,18 @@ msgstr "KIRI"
 msgid "RIGHT"
 msgstr "KANAN"
 
+msgid "FAVORITE SONGS"
+msgstr "LAGU FAVORIT"
+
+msgid "FILE BROWSER"
+msgstr "BROWSER FILE"
+
+msgid "PARENT FOLDER"
+msgstr "FOLDER ROOT"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "FOLDER TANGKAPAN LAYAR"
+
 msgid "MONTH"
 msgstr ""
 
@@ -1867,6 +1837,9 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
 msgid "DELETE APP"
 msgstr ""
 
@@ -1880,6 +1853,11 @@ msgid "THIS APP IS RUNNING"
 msgstr ""
 
 msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
 msgstr ""
 
 msgid ""
@@ -1945,6 +1923,21 @@ msgstr ""
 msgid "SCRAPE APP"
 msgstr ""
 
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
+msgstr ""
+
+msgid "MARK AS GAME"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
+
+msgid "SCRAPE"
+msgstr "SCRAPE"
+
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "EDIT PROFIL PADTOKEY"
 
@@ -1975,11 +1968,26 @@ msgstr "ANDA YAKIN INGIN MENGHAPUS ITEM INI?"
 msgid "INPUT"
 msgstr "MASUKAN"
 
+msgid "FILTER GAMELIST BY"
+msgstr "FILTER DAFTAR GAME BERDASARKAN"
+
+msgid "EDIT DYNAMIC COLLECTION FILTERS"
+msgstr "EDIT FILTER KOLEKSI DINAMIS"
+
+msgid "RESET ALL FILTERS"
+msgstr "RESET SEMUA FILTER"
+
+msgid "FIND GAMES"
+msgstr "TEMUKAN GAME"
+
+msgid "SYSTEMS"
+msgstr "SISTEM"
+
 msgid "VIEW OPTIONS"
 msgstr "LIHAT PILIHAN"
 
-msgid "NAVIGATION"
-msgstr "NAVIGASI"
+msgid "go back"
+msgstr "kembali"
 
 msgid "OTHER FILTERS"
 msgstr "FILTER LAINNYA"
@@ -2020,8 +2028,143 @@ msgstr "ATUR ULANG FILTERS"
 msgid "FILTER GAMES BY TEXT"
 msgstr "FILTER ULANG"
 
+msgid "Loading..."
+msgstr "Memuat…"
+
+msgid "dim"
+msgstr "redup"
+
+msgid "black"
+msgstr "gelap"
+
+msgid "random video"
+msgstr "video acak"
+
+msgid "slideshow"
+msgstr "tampilan slide"
+
+msgid "suspend"
+msgstr "suspend"
+
+msgid "always"
+msgstr "selalu"
+
+msgid "start & end"
+msgstr "awal & akhir"
+
+msgid "never"
+msgstr "tidak pernah"
+
+msgid "none"
+msgstr "tidak ada"
+
+msgid "systems"
+msgstr "sistem"
+
+msgid "random"
+msgstr "acak"
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "PENGATURAN SCREENSAVER"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "MULAI SCREENSAVER SETELAH"
+
+msgid "SCREENSAVER TYPE"
+msgstr "JENIS SCREENSAVER"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "STOP MUSIC ON SCREENSAVER"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "PENGATURAN SCREENSAVER VIDEO ACAK"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "DURASI VIDEO (DETIK)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr "GUNAKAN OMX PLAYER UNTUK SCREENSAVER"
+
+msgid "SHOW GAME INFO"
+msgstr "TAMPILKAN INFORMASI GAME"
+
+msgid "SHOW DATE TIME"
+msgstr "TAMPILKAN WAKTU TANGGAL"
+
+msgid "DATE FORMAT"
+msgstr "FORMAT TANGGAL"
+
+msgid "TIME FORMAT"
+msgstr "FORMAT WAKTU"
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr "GUNAKAN MARQUEE SEBAGAI INFO GAME"
+
+msgid "DECORATION SET USED"
+msgstr "SET DEKORASI YANG DIGUNAKAN"
+
+msgid "STRETCH VIDEOS"
+msgstr "RENTANG-KAN VIDEOS"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "BISUKAN SUARA VIDIO"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "KONTROL SCREENSAVER"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "GUNAKAN VIDIO KOSTOM"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "DIREKTORI VIDIO KUSTOM"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "GUNAKAN VIDEO DALAM SUBFOLDER DIREKTORI KUSTOM"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "EKSTENSI FILE VIDEO KUSTOM"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "PENGATURAN SLIDESHOW SCREENSAVER"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "DURASI GAMBAR (DETIK)"
+
+msgid "STRETCH IMAGES"
+msgstr "UKURAN GAMBAR"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "GUNAKAN GAMBAR KUSTOM"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "DIREKTORI GAMBAR KUSTOM"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "GUNAKAN GAMBAR DI SUBFOLDER DIREKTORI KUSTOM"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "EKSTENSI FILE GAMBAR KUSTOM"
+
+msgid "INDEX GAMES"
+msgstr "INDEK GAME"
+
+msgid "GAMES TO INDEX"
+msgstr "GAME KE INDEKS"
+
+msgid "ALL"
+msgstr "SEMUA"
+
+msgid "ONLY MISSING"
+msgstr "HANYA HILANG"
+
+msgid "SYSTEMS INCLUDED"
+msgstr "SISTEM TERMASUK"
+
 msgid "MOVE"
 msgstr "PINDAH"
+
+msgid "INSTALL TO INTERNAL STORAGE"
+msgstr ""
 
 msgid "DO NOT TURN OFF THIS DEVICE"
 msgstr ""
@@ -2047,6 +2190,73 @@ msgstr ""
 msgid "check the system/logs directory"
 msgstr ""
 
+msgid "INSTALL ON A NEW DISK"
+msgstr "INSTALL PADA DISK BARU"
+
+msgid "TARGET ARCHITECTURE"
+msgstr "ARSITEKTUR TARGET"
+
+msgid "ARE YOU SURE?"
+msgstr "YAKIN?"
+
+msgid "NETWORK REQUIRED"
+msgstr "JARINGAN DIPERLUKAN"
+
+msgid "INVALID PARAMETERS"
+msgstr "PARAMETER TIDAK VALID"
+
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr ""
+
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr ""
+
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr ""
+
+msgid "CONTINUE?"
+msgstr ""
+
+msgid "ANDROID"
+msgstr ""
+
+msgid "ANDROID STORAGE SIZE"
+msgstr ""
+
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+
+msgid "DATA"
+msgstr ""
+
+msgid "COPY FROM THE SD CARD"
+msgstr ""
+
+msgid "EVERYTHING"
+msgstr ""
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr ""
+
+msgid "NOTHING"
+msgstr ""
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "START THE INSTALL?"
+msgstr ""
+
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "KONFIGURASI PAD KE KEYBOARD"
 
@@ -2058,6 +2268,18 @@ msgstr "SIMPAN"
 
 msgid "DELETE"
 msgstr "HAPUS"
+
+msgid "PLAYER 1"
+msgstr "PEMAIN 1"
+
+msgid "PLAYER 2"
+msgstr "PEMAIN 2"
+
+msgid "PLAYER 3"
+msgstr "PEMAIN 3"
+
+msgid "PLAYER 4"
+msgstr "PEMAIN 4"
 
 msgid "COMBINATIONS"
 msgstr "KOMBINASI"
@@ -2082,6 +2304,30 @@ msgstr "HAPUS PEMETAAN"
 
 msgid "SAVE CHANGES?"
 msgstr "SIMPAN PERUBAHAN?"
+
+msgid "ADD COMBINATION KEY"
+msgstr "TAMBAH KOMBINASI"
+
+msgid "HOTKEYS"
+msgstr "TOMBOL PINTAS"
+
+msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
+msgstr "TOMBOL DITETAPKAN TAPI JOYSTICK TANPA NAMA"
+
+msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
+msgstr "JOYSTICK BERNAMA TAPI TOMBOL BELUM DITETAPKAN"
+
+msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
+msgstr "CABUT DAN PASANG KEMBALI PERANGKAT UNTUK MENERAPKAN"
+
+msgid "JOYSTICK NAME"
+msgstr "NAMA JOYSTICK"
+
+msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
+msgstr "TEKAN TOMBOL ATAU TUNGGU 4 DETIK UNTUK MENGHAPUS"
+
+msgid "KEY ASSIGNED TWICE"
+msgstr "TOMBOL DITETAPKAN DUA KALI"
 
 msgid "fade"
 msgstr "memudar"
@@ -2205,6 +2451,9 @@ msgstr "VENDOR"
 msgid "RENDERER"
 msgstr "PERENDER"
 
+msgid "VERSION"
+msgstr "VERSI"
+
 msgid "SHADERS"
 msgstr "SHADERS"
 
@@ -2223,13 +2472,10 @@ msgstr "maksimum 640x480"
 msgid "MAIN MENU"
 msgstr "MENU UTAMA"
 
+msgid "ANDROID SETTINGS"
+msgstr ""
+
 msgid "OPEN GAME"
-msgstr ""
-
-msgid "HOME"
-msgstr ""
-
-msgid "GAMES LIBRARY"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -2241,14 +2487,11 @@ msgstr "PENGATURAN ANTARMUKA PENGGUNA"
 msgid "SOUND SETTINGS"
 msgstr "PENGATURAN SUARA"
 
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGURASI INPUT"
+msgid "NETWORK SETTINGS"
+msgstr "PENGATURAN JARINGAN"
 
-msgid "EMULATOR SETTINGS"
-msgstr "PENGATURAN EMULATOR"
-
-msgid "ROMM"
-msgstr ""
+msgid "ACCOUNTS"
+msgstr "AKUN"
 
 msgid "UPDATES & DOWNLOADS"
 msgstr "PEMBARUAN & UNDUHAN"
@@ -2256,23 +2499,29 @@ msgstr "PEMBARUAN & UNDUHAN"
 msgid "SYSTEM SETTINGS"
 msgstr "PENGATURAN SISTEM"
 
+msgid "INFORMATION"
+msgstr "INFORMASI"
+
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "BUKA MODE ANTARMUKA PENGGUNA"
 
 msgid "QUIT"
 msgstr "KELUAR"
 
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "ANDA YAKIN INGIN MENGKONFIGURASI INPUT?"
-
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "MASUKKAN KODE UNTUK MEMBUKA"
 
+msgid "NETPLAY SETTINGS"
+msgstr "PENGATURAN NETPLAY"
+
+msgid "ENABLE ROMM INTEGRATION"
+msgstr ""
+
+msgid "ROMM"
+msgstr ""
+
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SCRAPER SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
-
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "HASHING GAME SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENERAN UPDATE LISTGAME?"
@@ -2294,15 +2543,6 @@ msgstr "SIMPAN LAGU SAAT INI KE DAFTAR PUTAR FAVORIT"
 
 msgid "LAUNCH SCREENSAVER"
 msgstr "LUNCURKAN SCREENSAVER"
-
-msgid "VIEW USER MANUAL"
-msgstr "LIHAT PANDUAN PENGGUNA"
-
-msgid "DISABLE PLANE MODE"
-msgstr "MATIKAN MODE PESAWAT"
-
-msgid "ENABLE PLANE MODE"
-msgstr "NYALAKAN MODE PESAWAT"
 
 msgid "REALLY QUIT?"
 msgstr "YAKIN KELUAR?"
@@ -2383,8 +2623,43 @@ msgstr "SET DEKORASI"
 msgid "Current setting"
 msgstr "Pengaturan saat ini"
 
-msgid "TOOLS"
-msgstr "PERALATAN"
+msgid "MAINTENANCE"
+msgstr ""
+
+msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
+msgstr "BERSIHKAN LIST GAME dan HAPUS MEDIA YANG TIDAK DIGUNAKAN"
+
+msgid "Remove unused entries, and clean references to missing medias."
+msgstr "Buang entri tidak terpakai, dan hapus referensi ke media yang hilang."
+
+msgid "Cleaning"
+msgstr "Membersihkan"
+
+msgid "RESET GAMELISTS USAGE DATA"
+msgstr "ATUR ULANG PENGGUNAAN DATA DAFTAR GAME"
+
+msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
+msgstr ""
+"Atur ulang nilai metadata durasi main, penghitung main, dan terakhir "
+"dimainkan."
+
+msgid "RESET FILE EXTENSIONS"
+msgstr "RESET EKSTENSI FILE"
+
+msgid "Reset customized file extensions filters to default."
+msgstr "Atur ulang perubahan filter ekstensi file ke semula."
+
+msgid "REDETECT ALL GAMES' LANG/REGION"
+msgstr "DETEKSI ULANG SEMUA BAHASA/REGION GAME"
+
+msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
+msgstr "TEMUKAN SEMUA GAME DENGAN NETPLAY/PRESTASI"
+
+msgid "GAMES"
+msgstr ""
+
+msgid "SCRAPER"
+msgstr "SCRAPER"
 
 msgid "RETROACHIEVEMENTS"
 msgstr "RETROACHIEVEMENTS"
@@ -2529,12 +2804,6 @@ msgstr "KONTROL KONFIGURASI OTOMATIS"
 msgid "PER SYSTEM ADVANCED CONFIGURATION"
 msgstr "KONFIGURASI LANJUTAN PER SISTEM"
 
-msgid "Emulator"
-msgstr "Emulator"
-
-msgid "Core"
-msgstr "Inti"
-
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "SAVE/LOAD OTOMATIS SAAT PELUNCURAN GAME"
 
@@ -2574,7 +2843,23 @@ msgstr "JALANKAN GAME INI SAAT MULAI"
 msgid "Runner"
 msgstr ""
 
-msgid "UPDATE THE SYSTEM"
+msgid "UPDATES"
+msgstr ""
+
+msgid "CHECK FOR UPDATES"
+msgstr "PERIKSA PEMBARUAN"
+
+msgid "CHECK FOR UPDATES AT STARTUP"
+msgstr ""
+
+msgid "Says when there is a new version. Nothing is installed without asking."
+msgstr ""
+
+msgid "ALLOW PRERELEASES"
+msgstr ""
+
+msgid ""
+"Also the versions that are still being tested: newer, but they may fail."
 msgstr ""
 
 msgid "DOWNLOADS"
@@ -2585,9 +2870,6 @@ msgstr "TEMA"
 
 msgid "SOFTWARE UPDATES"
 msgstr "PEMBARUAN SOFTWARE"
-
-msgid "CHECK FOR UPDATES"
-msgstr "PERIKSA PEMBARUAN"
 
 msgid "UPDATE TYPE"
 msgstr "TIPE PEMBARUAN"
@@ -2631,8 +2913,17 @@ msgstr "YAKIN INGIN MEMPERBARUI DARI FILE TORRENT?"
 msgid "DOWNLOAD STATUS"
 msgstr "STATUS PENGUNDUHAN"
 
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+msgid "CONNECTED"
+msgstr "TERHUBUNG"
+
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
 msgstr ""
 
 msgid "ADD A WI-FI NETWORK"
@@ -2641,8 +2932,14 @@ msgstr ""
 msgid "WI-FI SSID"
 msgstr "NAMA WI-FI"
 
+msgid "WI-FI KEY"
+msgstr "PASSWORD WI-FI"
+
 msgid "USE"
 msgstr ""
+
+msgid "IP ADDRESS"
+msgstr "ALAMAT IP"
 
 msgid "INTERNET STATUS"
 msgstr "STATUS INTERNET"
@@ -2650,8 +2947,14 @@ msgstr "STATUS INTERNET"
 msgid "SHOW NETWORK INDICATOR"
 msgstr "TAMPILKAN INDIKATOR JARINGAN"
 
+msgid "PLANE MODE"
+msgstr ""
+
 msgid "HOSTNAME"
 msgstr "NAMA HOST"
+
+msgid "ENABLE WI-FI"
+msgstr "AKTIFKAN WI-FI"
 
 msgid "WI-FI COUNTRY"
 msgstr "NEGARA WI-FI"
@@ -2723,6 +3026,9 @@ msgid "ACCOUNT"
 msgstr "AKUN"
 
 msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
 msgstr ""
 
 msgid "LINKED AS"
@@ -2836,6 +3142,9 @@ msgstr "ANTI-ALIASING (MSAA)"
 msgid "FPS LIMIT"
 msgstr "BATAS FPS"
 
+msgid "FORCE SMALL SCREEN THEMING"
+msgstr "PAKSA TEMA KE LAYAR KECIL"
+
 msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
@@ -2849,6 +3158,9 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "GUNAKAN OMX PLAYER (DIBANTU HARDWARE)"
+
+msgid "TOOLS"
+msgstr "PERALATAN"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "BERHENTI MELUNCURKAN GAME INI SAAT MULAI"
@@ -2883,55 +3195,8 @@ msgstr "PEMBUATAN FILE DUKUNGAN GAGAL"
 msgid "FORMAT A DISK"
 msgstr "FORMAT DISK"
 
-msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
-msgstr "BERSIHKAN LIST GAME dan HAPUS MEDIA YANG TIDAK DIGUNAKAN"
-
-msgid "Remove unused entries, and clean references to missing medias."
-msgstr "Buang entri tidak terpakai, dan hapus referensi ke media yang hilang."
-
-msgid "Cleaning"
-msgstr "Membersihkan"
-
-msgid "RESET GAMELISTS USAGE DATA"
-msgstr "ATUR ULANG PENGGUNAAN DATA DAFTAR GAME"
-
-msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
-msgstr ""
-"Atur ulang nilai metadata durasi main, penghitung main, dan terakhir "
-"dimainkan."
-
-msgid "RESET FILE EXTENSIONS"
-msgstr "RESET EKSTENSI FILE"
-
-msgid "Reset customized file extensions filters to default."
-msgstr "Atur ulang perubahan filter ekstensi file ke semula."
-
-msgid "REDETECT ALL GAMES' LANG/REGION"
-msgstr "DETEKSI ULANG SEMUA BAHASA/REGION GAME"
-
-msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
-msgstr "TEMUKAN SEMUA GAME DENGAN NETPLAY/PRESTASI"
-
 msgid "CLEAR CACHES"
 msgstr "HAPUS CACHE"
-
-msgid "DISPLAY SETTINGS"
-msgstr "PENGATURAN LAYAR"
-
-msgid "MENU FONT SCALE"
-msgstr "SKALA FONT MENU"
-
-msgid "FONT SCALE"
-msgstr "SKALA FONT"
-
-msgid "THEME FONT SCALE"
-msgstr "SKALA TEMA FONT"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENU LAYAR PENUH"
-
-msgid "FORCE SMALL SCREEN THEMING"
-msgstr "PAKSA TEMA KE LAYAR KECIL"
 
 msgid "DATA MANAGEMENT"
 msgstr "MANAJEMEN DATA"
@@ -2968,6 +3233,22 @@ msgstr ""
 "Jika tidak ada gambar tertentu dalam daftar game, coba cari media bernama "
 "sama untuk digunakan."
 
+msgid "HOME"
+msgstr ""
+
+msgid "HOME VIEW"
+msgstr ""
+
+msgid ""
+"A first screen with tiles, the apps, the screenshots and the statistics."
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgstr ""
+
 msgid "USER INTERFACE"
 msgstr "ANTARMUKA PENGGUNA"
 
@@ -2980,9 +3261,6 @@ msgstr "PILIH SISTEM CEPAT"
 msgid "QUICK JUMP LETTER"
 msgstr "TULISAN QUICK JUMP"
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "KEYBOARD DI LAYAR"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "SEMBUNYIKAN EMULATIONSTATION SAAT MENJALANKAN GAME"
 
@@ -2991,47 +3269,6 @@ msgstr ""
 
 msgid "COMPLETE QUIT MENU"
 msgstr "MENU KELUAR LENGKAP"
-
-msgid "RETROARCH MENU DRIVER"
-msgstr "MENU DRIVER RETROARCH"
-
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "GANTI TOMBOL KONFIRMASI DAN BATALKAN DALAM EMULATIONSTATION"
-
-msgid "Switches the South and East buttons' functionality"
-msgstr "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "OPSI AKSES GAME DENGAN NORTH BUTTON"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Tekan Sebentar Ã¢â€“Â³ ( Segitiga ) untuk Penyimpanandan tekan lama Ãƒâ€” "
-"untuk pengaturan game"
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-
-msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
-msgstr "KONTROL EMULATIONSTATION DENGAN JOYSTICK PERTAMA"
-
-msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr "STIK ANALOG KANAN UNTUK MENGUBAH VOLUME"
-
-msgid "Move the right stick up/down to raise or lower the audio volume."
-msgstr ""
-"Gerakkan stik kanan ke atas/bawah untuk menaikkan atau menurunkan volume "
-"audio."
-
-msgid "GUN MOVE TOLERENCE"
-msgstr "TOLERANSI GUN MOVE"
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
 msgstr "NYALAKAN SUPPORT KONTROLER PS3"
@@ -3044,15 +3281,6 @@ msgstr "AKTIFKAN DRIVER JOYSTICK HID"
 
 msgid "OPTIMIZATIONS"
 msgstr "OPTIMASI"
-
-msgid "PRELOAD UI ELEMENTS ON BOOT"
-msgstr "PRAMUAT ELEMEN UI SAAT BOOT"
-
-msgid ""
-"Reduces lag when entering gamelists from the system menu, increases boot time"
-msgstr ""
-"Mengurangi lag saat memasukkan daftar game dari menu sistem, menambah waktu "
-"boot"
 
 msgid "PRELOAD METADATA MEDIA ON BOOT"
 msgstr "PRAMUAT METADATA MEDIA SAAT BOOT"
@@ -3075,9 +3303,6 @@ msgid ""
 "files."
 msgstr ""
 
-msgid "THREADED LOADING"
-msgstr "MEMUAT THREAD"
-
 msgid "ASYNC IMAGE LOADING"
 msgstr "PEMUATAN GAMBAR ASYNC"
 
@@ -3096,8 +3321,8 @@ msgstr "OPSI PENGEMBANG DEPAN"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "REBOOT DIPERLUKAN UNTUK MENERAPKAN KONFIGURASI BARU"
 
-msgid "LANGUAGE (REGION)"
-msgstr "BAHASA (WILAYAH)"
+msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TATA LETAK KEYBOARD"
@@ -3117,9 +3342,6 @@ msgstr "PILIH ZONA WAKTU ANDA"
 
 msgid "TIME ZONE"
 msgstr "ZONA WAKTU"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "TAMPILKAN JAM DALAM FORMAT 12 JAM"
 
 msgid "POWER SAVING MODE"
 msgstr "MODE HEMAT DAYA"
@@ -3159,9 +3381,6 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "KODI INTEGRATION"
-msgstr ""
-
-msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
 
 msgid "HARDWARE"
@@ -3306,6 +3525,12 @@ msgstr ""
 "Mematikan mitigasi dapat meningkatkan kinerja pada beberapa sistem,namun "
 "mengurangi perlindungan terhadap kerentanan CPU tertentu."
 
+msgid "SYSTEM"
+msgstr "SISTEM"
+
+msgid "VIEW USER MANUAL"
+msgstr "LIHAT PANDUAN PENGGUNA"
+
 msgid "FORMAT DEVICE"
 msgstr "FORMAT PERANGKAT"
 
@@ -3344,12 +3569,6 @@ msgstr "Mengeluarkan…"
 
 msgid "GAMELIST STYLE"
 msgstr "GAYA LISTGAME"
-
-msgid "basic"
-msgstr "biasa"
-
-msgid "detailed"
-msgstr "sangat detail"
 
 msgid "DEFAULT GRID SIZE"
 msgstr "UKURAN GRID DEFAULT"
@@ -3426,6 +3645,9 @@ msgstr "EKSTENSI FILE"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ANDA HARUS MENERAPKAN TEMA SEBELUM MENGUBAH KONFIGURASI"
 
+msgid "THERE IS NO THEME TO CONFIGURE HERE"
+msgstr ""
+
 msgid "THEME CONFIGURATION"
 msgstr "KONFIGURASI TEMA"
 
@@ -3447,11 +3669,17 @@ msgstr ""
 msgid "THEME SET"
 msgstr "SET TEMA"
 
-msgid "video"
-msgstr "video"
+msgid "MENU FONT SCALE"
+msgstr "SKALA FONT MENU"
 
-msgid "grid"
-msgstr "kisi"
+msgid "FONT SCALE"
+msgstr "SKALA FONT"
+
+msgid "THEME FONT SCALE"
+msgstr "SKALA TEMA FONT"
+
+msgid "FULL SCREEN MENUS"
+msgstr "MENU LAYAR PENUH"
 
 msgid "LIST TRANSITION"
 msgstr "DAFTAR TRANSISI"
@@ -3474,11 +3702,29 @@ msgstr ""
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
 
+msgid "INDICATORS"
+msgstr ""
+
+msgid "TRANSPARENT BAR OF ANDROID"
+msgstr ""
+
+msgid "TOP OF THE SCREEN"
+msgstr ""
+
+msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
+msgstr ""
+
+msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
+msgstr ""
+
 msgid "SHOW CLOCK"
 msgstr "TAMPILKAN JAM"
 
-msgid "ON-SCREEN HELP"
-msgstr "BANTUAN DI LAYAR"
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "TAMPILKAN JAM DALAM FORMAT 12 JAM"
+
+msgid "SHOW SECONDS ON CLOCK"
+msgstr ""
 
 msgid "SHOW BATTERY STATUS"
 msgstr "TAMPILKAN STATUS BATERAI"
@@ -3489,6 +3735,12 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON DAN TEKS"
 
+msgid "ON-SCREEN HELP"
+msgstr "BANTUAN DI LAYAR"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "KEYBOARD DI LAYAR"
+
 msgid "SHOW FOLDERS FIRST"
 msgstr "TAMPILKAN FOLDER DULU"
 
@@ -3497,6 +3749,14 @@ msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Abaikan 'The' dan 'A' jika di awal."
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
 
 msgid "EDIT METADATA"
 msgstr "UBAH METADATA"
@@ -3528,6 +3788,31 @@ msgstr ""
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
+msgstr ""
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
 msgstr ""
 
 msgid "CONNECT TO NETPLAY"
@@ -3572,6 +3857,149 @@ msgstr "GABUNG GAME"
 msgid "WATCH GAME"
 msgstr "TONTON GAME"
 
+msgid "PARIS"
+msgstr "PARIS"
+
+msgid "OSAKA"
+msgstr "OSAKA"
+
+msgid "SEOUL"
+msgstr "SEOUL"
+
+msgid "ENABLE NETPLAY"
+msgstr "AKTIFKAN NETPLAY"
+
+msgid "NICKNAME"
+msgstr "INISIAL"
+
+msgid "PORT"
+msgstr "PORT"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr "BUAT LOBBY OTOMATIS"
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr "Otomatis membuat lobby Netplay saat memulai permainan."
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr "TAMPILKAN SERVER RELAY GAME SAJA"
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr ""
+"Game di server relay memiliki peluang keberhasilan masuk yang lebih tinggi."
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "TAMPILKAN GAME YANG TIDAK TERSEDIA"
+
+msgid "Show rooms for games not present on this machine."
+msgstr "Tampilkan ruang untuk game yang tidak ada di mesin ini."
+
+msgid "GAME INDEXES"
+msgstr "INDEKS GAME"
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr "INDEKS GAME BARU - SAAT MEMULAI"
+
+msgid "USE RELAY SERVER"
+msgstr "GUNAKAN SERVER RELAY"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr "KUSTOM SERVER RELAY"
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
+msgstr ""
+
+#, c-format
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
+
+msgid "THE OPERATION FAILED."
+msgstr ""
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "TIDAK DITEMUKAN JARINGAN WI-FI"
+
+msgid "SIGNAL"
+msgstr ""
+
+msgid "SECURED"
+msgstr ""
+
+msgid "SAVED"
+msgstr ""
+
+msgid "NOT SUPPORTED"
+msgstr ""
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "MENCARI JARINGAN WI-FI"
+
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
+
+#, c-format
+msgid "CONNECTING TO %s"
+msgstr ""
+
+#, c-format
+msgid "COULD NOT CONNECT TO '%s'."
+msgstr ""
+
+msgid "COULD NOT DISCONNECT."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT FORGET '%s'."
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d dari %d poin softcore"
@@ -3595,6 +4023,12 @@ msgstr "Peringkat"
 
 msgid "VIEW DETAILS"
 msgstr "LIHAT RINCIAN"
+
+msgid "USERNAME"
+msgstr "NAMA PENGGUNA"
+
+msgid "PASSWORD"
+msgstr "KATA SANDI"
 
 msgid "WEB API KEY"
 msgstr ""
@@ -3654,6 +4088,130 @@ msgstr "MEMBUKA SUARA"
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "TIDAK DAPAT MENGAKTIFKAN PENCAPAIAN:"
+
+msgid "INSTALLING"
+msgstr ""
+
+msgid "SYNCING FROM ROMM"
+msgstr ""
+
+msgid "GAMES DOWNLOADED"
+msgstr ""
+
+msgid "FAILED DOWNLOADS"
+msgstr ""
+
+msgid "DOWNLOAD CANCELLED"
+msgstr ""
+
+msgid "CHECKING BIOS FILES..."
+msgstr ""
+
+msgid "BIOS FROM ROMM"
+msgstr ""
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr ""
+
+msgid "PAIR WITH ROMM"
+msgstr ""
+
+msgid "CONTACTING THE SERVER..."
+msgstr ""
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr ""
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr ""
+
+msgid "PAIRED WITH ROMM"
+msgstr ""
+
+msgid "PAIRING FAILED"
+msgstr ""
+
+msgid "SYNCING SAVES WITH ROMM..."
+msgstr ""
+
+msgid "ROMM NOT REACHED: LOCAL SAVE USED"
+msgstr ""
+
+msgid "SAVES NOT SYNCED WITH ROMM"
+msgstr ""
+
+msgid ""
+"This in-game save was made outside hardcore mode on this device. Play it in "
+"hardcore mode anyway?"
+msgstr ""
+
+#, c-format
+msgid ""
+"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
+"mode anyway?"
+msgstr ""
+
+msgid "PLAY"
+msgstr ""
+
+msgid "another device"
+msgstr ""
+
+#, c-format
+msgid ""
+"This session replaced the autosave from %s without starting from it. Which "
+"autosave do you keep?"
+msgstr ""
+
+msgid "THIS SESSION'S"
+msgstr ""
+
+msgid "THE OTHER ONE"
+msgstr ""
+
+msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
+msgstr ""
+
+msgid "PLAY ANYWAY"
+msgstr ""
+
+msgid "REPLACE A HARDCORE SAVE?"
+msgstr ""
+
+msgid "SAVE CONFLICT"
+msgstr ""
+
+msgid "REPLACE THE HARDCORE SAVE"
+msgstr ""
+
+msgid "The hardcore save stays in RomM's history."
+msgstr ""
+
+msgid "USE THE CLOUD SAVE"
+msgstr ""
+
+#, c-format
+msgid "From %s. Yours is kept as a backup."
+msgstr ""
+
+msgid "KEEP THIS DEVICE'S SAVE"
+msgstr ""
+
+msgid "It becomes the latest; the other one stays in history."
+msgstr ""
+
+msgid "KEEP BOTH"
+msgstr ""
+
+msgid "This device's save goes on in a channel of its own."
+msgstr ""
+
+#, c-format
+msgid "From %s."
+msgstr ""
+
+msgid "PLAY WITHOUT SYNCING"
+msgstr ""
 
 msgid "NOT PAIRED"
 msgstr ""
@@ -3783,9 +4341,6 @@ msgid "FILES REMOVED"
 msgstr ""
 
 msgid "SPACE FREED"
-msgstr ""
-
-msgid "MAINTENANCE"
 msgstr ""
 
 msgid "FULL RESYNC"
@@ -3924,6 +4479,99 @@ msgstr "SLOT"
 msgid "COPY TO FREE SLOT"
 msgstr "SALIN KE SLOT BEBAS"
 
+msgid "RESOURCES"
+msgstr ""
+
+msgid "FILTERS"
+msgstr "FILTER"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "GAME UNTUK SCRAPE"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "GAME TIDAK MEMILIKI MEDIA APAPUN"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "GAME TIDAK MEMILIKI SEMUA MEDIA"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "ABAIKAN GAME YANG BARU DISCRAPE"
+
+msgid "LAST DAY"
+msgstr "HARI TERAKHIR"
+
+msgid "LAST WEEK"
+msgstr "MINGGU LALU"
+
+msgid "LAST 15 DAYS"
+msgstr "15 HARI LALU"
+
+msgid "LAST MONTH"
+msgstr "BULAN LALU"
+
+msgid "LAST 3 MONTHS"
+msgstr "3 BULAN LALU"
+
+msgid "LAST YEAR"
+msgstr "TAHUN LALU"
+
+msgid "SCRAPE NOW"
+msgstr "HIMPUN SEKARANG"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr "WILAYAH PILIHAN"
+
+msgid "SHORT NAME"
+msgstr "URUTKAN NAMA"
+
+msgid "OVERWRITE NAMES"
+msgstr "TIMPA NAMA"
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr "TIMPA DESKRIPSI"
+
+msgid "OVERWRITE MEDIAS"
+msgstr "TIMPA MEDIA"
+
+msgid "SCREENSCRAPER"
+msgstr "SCREENSCRAPER"
+
+msgid "IGDB"
+msgstr "IGDB"
+
+msgid "CLIENT ID"
+msgstr "ID KLIEN"
+
+msgid "CLIENT SECRET"
+msgstr "RAHASIA KLIEN"
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+"PERINGATAN: BEBERAPA SISTEM YANG ANDA PILIH TIDAK MEMILIKI SET PLATFORM. "
+"HASIL MUNGKIN UNTUK SISTEM YANG BERBEDA!\n"
+"INGIN LANJUTKAN?"
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "PENGUMPULAN DATA SEDANG BERJALAN. INGIN BERHENTI?"
+
 msgid "PAGE"
 msgstr ""
 
@@ -3933,79 +4581,28 @@ msgstr ""
 msgid "NEXT PAGE"
 msgstr ""
 
-msgid ""
-"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
-"DATE."
+msgid "USER DISK USAGE"
+msgstr "PENGGUNAAN DISK PEMILIK"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "PENGGUNAAN DISK SISTEM"
+
+msgid "DISK USAGE"
+msgstr "PENGGUNAAN DISK"
+
+msgid "VIDEO DRIVER"
+msgstr "DRIVER VIDEO"
+
+msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""
 
-msgid "UPDATING THE SYSTEM..."
+msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
 msgstr ""
 
-msgid "COULD NOT UPDATE THE SYSTEM"
+msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
-
-#, c-format
-msgid "DOWNLOADING %s..."
-msgstr ""
-
-#, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
-
-#, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr ""
-
-#, c-format
-msgid "%s IS UP TO DATE"
-msgstr ""
-
-#, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
-
-#, c-format
-msgid "INSTALLING %s..."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr ""
-
-#, c-format
-msgid "%s IS INSTALLED"
-msgstr ""
-
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
-
-#, c-format
-msgid "LOG: %s"
-msgstr ""
-
-msgid "TYPE FOR THE INSTALLER"
-msgstr ""
-
-msgid "TYPE"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -4020,8 +4617,75 @@ msgstr "Terpasang"
 msgid "Available"
 msgstr "Tersedia"
 
+msgid "RECOMMENDED THEMES"
+msgstr ""
+
+msgid "MORE THEMES"
+msgstr ""
+
 msgid "CURRENT THEME"
 msgstr "TEMA SAAT INI"
+
+msgid "REALLY UPDATE?"
+msgstr "YAKIN MEMPERBARUI?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"VERSI SAAT INI %s\n"
+"PERBARUI VERSI %s?"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"MODIFIKASI SISTEM TIDAK RESMI TERDETEKSI.\n"
+"UPGRADE BISA MERUSAK SISTEM ANDA.\n"
+"INGIN MEMPERBARUI KE VERSI %s?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "KONEKSI JARINGAN DIPERLUKAN"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "TIDAK ADA PEMBARUAN YANG TERSEDIA"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "MEMPERBARUI %s"
+
+msgid "UPDATE IS READY"
+msgstr "PEMBARUAN SUDAH SIAP"
+
+msgid "REBOOT TO APPLY"
+msgstr "MULAI ULANG UNTUK MENERAPKAN"
+
+msgid "INPUT MANUALLY"
+msgstr "INPUT MANUAL"
+
+msgid "Loading system config..."
+msgstr "Memuat konfigurasi sistem…"
+
+msgid "Loading theme"
+msgstr "Memuat tema"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
+
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr "MENYIMPAN METADATA, TUNGGU…"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
 msgstr ""
@@ -4137,24 +4801,6 @@ msgstr ""
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr ""
 
-msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
-
-msgid "UNKNOWN YEAR"
-msgstr ""
-
-msgid "SCRAPING"
-msgstr "HIMPUN"
-
-msgid "SCRAPE FAILED"
-msgstr "MENGHIMPUN GAGAL"
-
-msgid "SCRAPING FINISHED"
-msgstr "MENGHIMPUN SELESAI"
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "UPDATE LISTGAME UNTUK MENERAPKAN PERUBAHAN."
-
 msgid "NAME"
 msgstr ""
 
@@ -4196,6 +4842,21 @@ msgstr ""
 
 msgid "BEZEL (16:9)"
 msgstr "RESOLUSI (16:9)"
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr "HIMPUN"
+
+msgid "SCRAPE FAILED"
+msgstr "MENGHIMPUN GAGAL"
+
+msgid "SCRAPING FINISHED"
+msgstr "MENGHIMPUN SELESAI"
 
 msgid "BANNER"
 msgstr ""
@@ -4286,47 +4947,36 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "Last played"
-msgstr "Terakhir Dimainkan"
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
 
-msgid "Times played"
-msgstr "Waktu bermain"
-
-msgid "Game time"
-msgstr "Lama Bermain"
-
-msgid "Favorite"
-msgstr "Favorit"
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
 
 #, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] "Folder ini berisi %i permainan, termasuk: %s"
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgstr ""
 
-msgid "Games similar to"
-msgstr "Permainan mirip dengan"
+msgid "THERE IS A NEW VERSION OF RETROSTATION"
+msgstr ""
 
-msgid "SAVESTATES (HOLD)"
-msgstr "SIMPAN STATUS (HOLD)"
+msgid "THERE IS A NEW VERSION OF RETROBOX"
+msgstr ""
 
-msgid "GAME OPTIONS (HOLD)"
-msgstr "PILIHAN GAME (HOLD)"
+msgid "NOT NOW"
+msgstr ""
 
-msgid "GAME OPTIONS"
-msgstr "PILIHAN GAME"
+msgid "LOOKING FOR UPDATES"
+msgstr ""
 
-msgid "FAVORITE"
-msgstr "FAVORIT"
+msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
+msgstr ""
 
-msgid "RANDOM"
-msgstr "ACAK"
+msgid "RETROSTATION IS UP TO DATE"
+msgstr ""
 
-#, c-format
-msgid "Back to %s"
-msgstr "Kembali ke %s"
-
-msgid "No Entries Found"
-msgstr "Entri Tidak Ditemukan"
+msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
+msgstr ""
 
 msgid "APPS"
 msgstr ""
@@ -4340,6 +4990,12 @@ msgstr ""
 msgid "NO APPS"
 msgstr ""
 
+msgid "SEARCH APPS"
+msgstr ""
+
+msgid "NO APPS FOUND"
+msgstr ""
+
 msgid "RUNNER OPTIONS"
 msgstr ""
 
@@ -4349,7 +5005,19 @@ msgstr ""
 msgid "SHOW HIDDEN APPS"
 msgstr ""
 
+msgid "NAME, REVERSED"
+msgstr ""
+
 msgid "CATEGORY"
+msgstr ""
+
+msgid "LAST STARTED"
+msgstr ""
+
+msgid "MOST STARTED"
+msgstr ""
+
+msgid "SORT BY"
 msgstr ""
 
 msgid "SHOW AS GRID"
@@ -4361,6 +5029,24 @@ msgstr ""
 msgid "COLUMNS OF THE GRID"
 msgstr ""
 
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
 msgid "RESUME"
 msgstr ""
 
@@ -4369,6 +5055,9 @@ msgstr ""
 
 msgid "CLOSE GAME"
 msgstr ""
+
+msgid "FAVORITE"
+msgstr "FAVORIT"
 
 msgid "ACHIEVEMENTS"
 msgstr ""
@@ -4379,16 +5068,13 @@ msgstr ""
 msgid "SCROLL TEXT"
 msgstr ""
 
-msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgid "NO TILES: PRESS START TO ADD SOME"
 msgstr ""
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
 msgstr ""
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "APP"
@@ -4405,22 +5091,16 @@ msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr ""
 
-msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
-
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr ""
 
 msgid "MOVING THE TILE"
 msgstr ""
 
-msgid "RESIZING THE TILE: TOP LEFT CORNER"
-msgstr ""
-
-msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
-msgstr ""
-
 msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "EDITING THE TILES"
 msgstr ""
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
@@ -4438,13 +5118,31 @@ msgstr ""
 msgid "PINNED TO HOME"
 msgstr ""
 
+msgid "ACCEPT"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "SIDE"
+msgstr ""
+
+msgid "PICTURE"
+msgstr ""
+
+msgid "EDIT (HOLD)"
+msgstr ""
+
 msgid "ADD WIDGET"
 msgstr ""
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
-
-msgid "RESET TILES"
 msgstr ""
 
 msgid "WALLPAPERS"
@@ -4453,7 +5151,7 @@ msgstr ""
 msgid "HOME NAME"
 msgstr ""
 
-msgid "BACKGROUND"
+msgid "WALLPAPER OF THE SYSTEM"
 msgstr ""
 
 msgid "A FIXED WALLPAPER"
@@ -4465,13 +5163,28 @@ msgstr ""
 msgid "CYCLE IN ORDER"
 msgstr ""
 
-msgid "MENU COLOR"
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
+msgstr ""
+
+msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
+msgstr ""
+
+msgid "AUTOMATIC BACKGROUND COLOR"
+msgstr ""
+
+msgid "White with a light theme or with none, black with a dark theme."
 msgstr ""
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr ""
 
 msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
 msgstr ""
 
 msgid "CHOOSE THE WALLPAPER"
@@ -4495,34 +5208,22 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "DATE"
+msgid "CONTINUE PLAYING"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid "WIDGETS OF ANDROID"
 msgstr ""
 
 msgid "EMPTY CELL"
 msgstr ""
 
-msgid "TILE"
+msgid "NO WIDGETS"
 msgstr ""
 
-msgid "RESIZE"
+msgid "THE WIDGET CANNOT BE ADDED"
 msgstr ""
 
-msgid "TOP LEFT CORNER"
-msgstr ""
-
-msgid "BOTTOM RIGHT CORNER"
-msgstr ""
-
-msgid "CONFIRM"
-msgstr ""
-
-msgid "ADD"
-msgstr ""
-
-msgid "TILE OPTIONS (HOLD)"
+msgid "THE WIDGET WAS NOT ADDED"
 msgstr ""
 
 msgid "MIN"
@@ -4606,8 +5307,86 @@ msgid "%i GAME"
 msgid_plural "%i GAMES"
 msgstr[0] "GAME %i"
 
+msgid "RANDOM"
+msgstr "ACAK"
+
 msgid "NAVIGATION BAR"
 msgstr "BAR NAVIGASI"
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
 
 msgid "Full"
 msgstr "Penuh"
@@ -4656,518 +5435,50 @@ msgstr ""
 "TIDAK AKAN BERJALAN GABENER.\n"
 "APAKAH TETAP INGIN COBA JALANKAN?"
 
-msgid "Preloading UI"
-msgstr "Pramuat UI"
-
-msgid "Loading theme"
-msgstr "Memuat tema"
+msgid "THE APP COULD NOT BE STARTED"
+msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Memuat listgame"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgid "Times played"
+msgstr "Waktu bermain"
 
-msgid "SCREENSHOTS"
-msgstr ""
+#, c-format
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
+msgstr[0] "Folder ini berisi %i permainan, termasuk: %s"
 
-msgid "GROUP BY"
-msgstr ""
+msgid "Games similar to"
+msgstr "Permainan mirip dengan"
 
-msgid "GO TO DATE"
-msgstr ""
+msgid "SAVESTATES (HOLD)"
+msgstr "SIMPAN STATUS (HOLD)"
 
-msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
-msgstr ""
+msgid "GAME OPTIONS (HOLD)"
+msgstr "PILIHAN GAME (HOLD)"
 
-msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgid "GAME OPTIONS"
+msgstr "PILIHAN GAME"
+
+#, c-format
+msgid "Back to %s"
+msgstr "Kembali ke %s"
+
+msgid "No Entries Found"
+msgstr "Entri Tidak Ditemukan"
+
+#, c-format
+msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
-
-msgid "Checking for latest upgrade script..."
-msgstr "Memeriksa skrip peningkatan terbaru…"
-
-msgid "Extracting"
-msgstr "Mengekstrak"
-
-msgid "The list of content could not be read."
-msgstr ""
-
-msgid "all games"
-msgstr "semua game"
-
-msgid "last played"
-msgstr "dimainkan terakhir"
-
-msgid "favorites"
-msgstr "favorit"
-
-msgid "2 players"
-msgstr "2 pemain"
-
-msgid "4 players"
-msgstr "4 pemain"
-
-msgid "never played"
-msgstr "tidak pernah dimainkan"
-
-msgid "RetroAchievements"
-msgstr "RetroAchievements"
-
-msgid "arcade"
-msgstr "arkade"
-
-msgid "vertical arcade"
-msgstr "arkade vertikal"
-
-msgid "lightgun games"
-msgstr "permainan lightgun"
-
-msgid "wheel games"
-msgstr "permainan wheel"
-
-msgid "trackball games"
-msgstr "permainan trackball"
-
-msgid "spinner games"
-msgstr "permainan spinner"
-
-msgid "collections"
-msgstr "koleksi"
 
 #, c-format
-msgid "Added '%s' to '%s'"
-msgstr "Ditambahkan '%s' sampai '%s"
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr "Dihapus '%s' dari '%s'"
-
-msgid "This collection is empty."
-msgstr "Koleksi ini kosong."
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "Tidak ada"
-
-msgid "Various"
-msgstr "Macam -  macam"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
-msgstr[0] ""
-"Koleksi ini terdapat\n"
-"Gamenya %i adalah: %s"
-
-msgid "FILENAME, ASCENDING"
-msgstr "NAMA FILE, URUT KE ATAS"
-
-msgid "FILENAME, DESCENDING"
-msgstr "NAMA FILE, URUT KE BAWAH"
-
-msgid "RATING, ASCENDING"
-msgstr "RATING, URUT KE ATAS"
-
-msgid "RATING, DESCENDING"
-msgstr "RATING, URUT KE BAWAH"
-
-msgid "TIMES PLAYED, ASCENDING"
-msgstr "WAKTU BERMAIN, KE ATAS"
-
-msgid "TIMES PLAYED, DESCENDING"
-msgstr "WAKTU BERMAIN, KE BAWAH"
-
-msgid "LAST PLAYED, ASCENDING"
-msgstr "DIMAINKAN TERAKHIR, KEATAS"
-
-msgid "LAST PLAYED, DESCENDING"
-msgstr "DIMAINKAN TERAKHIR, KEBAWAH"
-
-msgid "NUMBER PLAYERS, ASCENDING"
-msgstr "JUMLAH PEMAIN, KEATAS"
-
-msgid "NUMBER PLAYERS, DESCENDING"
-msgstr "JUMLAH PEMAIN, KEBAWAH"
-
-msgid "RELEASE DATE, ASCENDING"
-msgstr "TANGGAL RILIS, KEATAS"
-
-msgid "RELEASE DATE, DESCENDING"
-msgstr "TANGGAL RILIS, KEBAWAH"
-
-msgid "GENRE, ASCENDING"
-msgstr "GENRE, KEATAS"
-
-msgid "GENRE, DESCENDING"
-msgstr "GENRE, KEBAWAH"
-
-msgid "DEVELOPER, ASCENDING"
-msgstr "PENGENMBANG, KEATAS"
-
-msgid "DEVELOPER, DESCENDING"
-msgstr "PENGEMBANG, KEBAWAH"
-
-msgid "PUBLISHER, ASCENDING"
-msgstr "PENERBIT, KEATAS"
-
-msgid "PUBLISHER, DESCENDING"
-msgstr "PENERBIT, KEBAWAH"
-
-msgid "SYSTEM, ASCENDING"
-msgstr "SISTEM, KEATAS"
-
-msgid "SYSTEM, DESCENDING"
-msgstr "SISTEM, KEBAWAH"
-
-msgid "FILE CREATION DATE, ASCENDING"
-msgstr "TANGGAL PEMBUATAN FILE, KEATAS"
-
-msgid "FILE CREATION DATE, DESCENDING"
-msgstr "TANGGAL PEMBUATAN FILE, KEBAWAH"
-
-msgid "GAME TIME, ASCENDING"
-msgstr "DURASI GAME, KEATAS"
-
-msgid "GAME TIME, DESCENDING"
-msgstr "DURASI GAME, KEBAWAH"
-
-msgid "SYSTEM, RELEASE YEAR, ASCENDING"
-msgstr "SISTEM, TAHUN RILIS, KEATAS"
-
-msgid "SYSTEM, RELEASE YEAR, DESCENDING"
-msgstr "SISTEM, TAHUN RILIS, KEBAWAH"
-
-msgid "RELEASE YEAR, SYSTEM, ASCENDING"
-msgstr "TAHUN RILIS, SISTEM, KEATAS"
-
-msgid "RELEASE YEAR, SYSTEM, DESCENDING"
-msgstr "TAHUN RILIS, SISTEM, KEBAWAH"
-
-msgid "A,AN,THE"
-msgstr "A,AN,THE"
-
-msgid "CLOSING PREVIOUS GAME..."
+msgid "%s IS NOT ANSWERING"
 msgstr ""
-
-msgid "CLOSING GAME..."
-msgstr ""
-
-msgid "CLOSE THE RUNNING APP?"
-msgstr ""
-
-msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
-
-msgid "Name"
-msgstr "Nama"
-
-msgid "this game's name"
-msgstr "nama game ini"
-
-msgid "Description"
-msgstr "Deskripsi"
-
-msgid "this game's description"
-msgstr "deskripsi game ini"
-
-msgid "enter game genre"
-msgstr "masukkan jenis game"
-
-msgid "Tags"
-msgstr "Label"
-
-msgid "tags"
-msgstr "label"
-
-msgid "Sort name"
-msgstr "Urutkan nama"
-
-msgid "enter game sort name"
-msgstr "masukkan nama urutan game"
-
-msgid "emulator"
-msgstr "emulator"
-
-msgid "core"
-msgstr "inti"
-
-msgid "Image"
-msgstr "Gambar"
-
-msgid "enter path to image"
-msgstr "masukkan lokasi gambar"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "enter path to video"
-msgstr "masukkan lokasi video"
-
-msgid "Logo"
-msgstr "Logo"
-
-msgid "enter path to logo"
-msgstr "masukkan lokasi logo"
-
-msgid "Box"
-msgstr "Box"
-
-msgid "enter path to box"
-msgstr "masukkan lokasi box"
-
-msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
-msgstr ""
-
-msgid "Screenshot"
-msgstr ""
-
-msgid "enter path to screenshot"
-msgstr ""
-
-msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
-msgstr ""
-
-msgid "Fan art"
-msgstr "Fan art"
-
-msgid "enter path to fan art"
-msgstr "masukkan lokasi fanart"
-
-msgid "Title shot"
-msgstr "Judul utama"
-
-msgid "enter path to title shot"
-msgstr "masukkan lokasi judul utama"
-
-msgid "Manual"
-msgstr "Panduan"
-
-msgid "enter path to manual"
-msgstr "masukkan lokasi panduan"
-
-msgid "Magazine"
-msgstr "Majalah"
-
-msgid "enter path to magazine"
-msgstr "masukkan lokasi majalah"
-
-msgid "Map"
-msgstr "Peta"
-
-msgid "enter path to map"
-msgstr "masukkan lokasi peta"
-
-msgid "Bezel (16:9)"
-msgstr "Frame layar (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "masukkan lokasi frame layar (16:9)"
-
-msgid "Cartridge"
-msgstr "Katrid"
-
-msgid "enter path to cartridge"
-msgstr "masukkan lokasi katrid"
-
-msgid "Alt BoxArt"
-msgstr "Sampul Depan"
-
-msgid "enter path to alt boxart"
-msgstr "masukkan lokasi sampul depan"
-
-msgid "Box backside"
-msgstr "Sampul belakang"
-
-msgid "enter path to box background"
-msgstr "masukkan lokasi sampul belakang"
-
-msgid "Wheel"
-msgstr "Wheel"
-
-msgid "enter path to wheel"
-msgstr "masukkan lokasi wheel"
-
-msgid "Mix"
-msgstr "Campuran"
-
-msgid "enter path to mix"
-msgstr "masukkan lokasi campuran"
-
-msgid "enter rating"
-msgstr "masukkan peringkat"
-
-msgid "Release date"
-msgstr "Tanggal Rilis"
-
-msgid "enter release date"
-msgstr "masukkan tanggal rilis"
-
-msgid "this game's developer"
-msgstr "pengembang game ini"
-
-msgid "this game's publisher"
-msgstr "penerbit game ini"
-
-msgid "Game family"
-msgstr "Keluarga game"
-
-msgid "this game's game family"
-msgstr "keluarga game ini"
-
-msgid "Genres"
-msgstr "Genre"
-
-msgid "enter game genres"
-msgstr "masukkan genre game"
-
-msgid "Arcade system"
-msgstr "Sistem Arcade"
-
-msgid "this game's arcade system"
-msgstr "sistem arkade game ini"
-
-msgid "this game's number of players"
-msgstr "jumlah pemain game ini"
-
-msgid "enter favorite"
-msgstr "masukkan favorit"
-
-msgid "Hidden"
-msgstr "Tersembunyi"
-
-msgid "enter hidden"
-msgstr "masukkan tersembunyi"
-
-msgid "Kidgame"
-msgstr "Game anakan"
-
-msgid "enter kidgame"
-msgstr "masukkan game anakan"
-
-msgid "Play count"
-msgstr "Hitungan bermain"
-
-msgid "enter number of times played"
-msgstr "masukkan jumlah hitungan bermain"
-
-msgid "enter last played date"
-msgstr "masukkan tanggal terakhir dimainkan"
-
-msgid "Crc32"
-msgstr "Crc32"
-
-msgid "Crc32 checksum"
-msgstr "Ceksum Crc32"
-
-msgid "Md5"
-msgstr "Md5"
-
-msgid "Md5 checksum"
-msgstr "Ceksum Md5"
-
-msgid "how long the game has been played in total (seconds)"
-msgstr "total durasi game ini dimainkan (detik)"
-
-msgid "Languages"
-msgstr "Bahasa"
-
-msgid "this game's languages"
-msgstr "bahasa game ini"
-
-msgid "Region"
-msgstr "Wilayah"
-
-msgid "this game's region"
-msgstr "wilayah game ini"
-
-msgid "Cheevos Hash"
-msgstr "Hash cheevos"
-
-msgid "Cheevos checksum"
-msgstr "Ceksum cheevos"
-
-msgid "Cheevos Game ID"
-msgstr "ID Game Cheevos"
-
-msgid "Screenscraper Game ID"
-msgstr "ID Game Screenscraper"
-
-msgid "MultiDisk"
-msgstr "BANYAK KASET / MULTI DISK"
-
-msgid "INVALID CONTENT"
-msgstr "KONTEN TIDAK VALID"
-
-msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
-msgstr ""
-"Diperlukan akun yang valid. Silahkan daftarkan akun di https://"
-"retroachievements.org"
-
-msgid "Collections"
-msgstr "Koleksi"
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr "MENCARI RETROACHIEVEMENTS"
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr "MENCARI GAME NETPLAY"
-
-msgid "INDEXING COMPLETED"
-msgstr "PENGINDEKSAN SELESAI"
-
-msgid "Interlaced"
-msgstr "Interlaced"
-
-msgid "THE EMULATOR EXITED UNEXPECTEDLY"
-msgstr "EMULATOR TIBA-TIBA KELUAR"
-
-msgid "BAD COMMAND LINE ARGUMENTS"
-msgstr "KESALAHAN ARGUMEN BARIS PERINTAH"
-
-msgid "INVALID CONFIGURATION"
-msgstr "KONFIGURASI TIDAK VALID"
-
-msgid "UNKNOWN EMULATOR"
-msgstr "EMULATOR TAK DIKENAL"
-
-msgid "EMULATOR IS MISSING"
-msgstr "EMULATOR HILANG"
-
-msgid "CORE IS MISSING"
-msgstr "CORE HILANG"
-
-msgid "UKNOWN ERROR"
-msgstr "ERROR TAK DIKETAHUI"
-
-msgid "Loading system config..."
-msgstr "Memuat konfigurasi sistem…"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
-
-msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "MENYIMPAN METADATA, TUNGGU…"
 
 #, c-format
 msgid "%s connected"
@@ -5183,20 +5494,84 @@ msgstr "PEMBACA LAYAR DIAKTIFKAN"
 msgid "SCREEN READER DISABLED"
 msgstr "PEMBACA LAYAR DIMATIKAN"
 
+msgid ""
+"CALIBRATING GUN\n"
+"Fire on targets to calibrate"
+msgstr ""
+"KALIBRASI GUN\n"
+"Sesuaikan Target untuk Melakukan Kalibrasi"
+
+msgid "Reloaded the games list..."
+msgstr "Memuat ulang daftar game…"
+
+msgid "GAME DRIVE DETECTED"
+msgstr "DRIVE GAME TERDETEKSI"
+
+msgid "DEVICE"
+msgstr "PERANGKAT"
+
+msgid "MODEL"
+msgstr "MODEL"
+
+msgid "SIZE"
+msgstr "UKURAN"
+
+msgid "MOUNT"
+msgstr "MOUNT (KAITKAN)"
+
+msgid "Merge games from this drive partition now?"
+msgstr "Gabungkan game dari partisi drive ini sekarang?"
+
+msgid "(This will also apply on future boots)"
+msgstr "(Ini juga akan diterapkan pada proses booting mendatang)"
+
+msgid "Merge requested... Please wait."
+msgstr "Penggabungan diminta… Mohon tunggu."
+
+msgid "MERGE FAILED"
+msgstr "PENGGABUNGAN GAGAL"
+
+msgid "Please check the logs."
+msgstr "Silakan periksa log."
+
+msgid "NO, IGNORE THIS TIME"
+msgstr "TIDAK, ABAIKAN KALI INI"
+
+msgid "NO, IGNORE FOREVER"
+msgstr "TIDAK, ABAIKAN SELAMANYA"
+
+msgid "Adding drive to ignore list..."
+msgstr "Menambahkan drive ke daftar abaikan…"
+
+msgid "YES, MERGE DRIVE"
+msgstr "YA, GABUNGKAN PENYIMPANAN (DRIVE)"
+
+msgid "NEW DRIVE DETECTED"
+msgstr "DRIVE BARU TERDETEKSI"
+
+msgid "Format and prepare this drive for game storage?"
+msgstr "Format dan siapkan drive ini untuk penyimpanan game?"
+
+msgid "(ALL EXISTING DATA WILL BE ERASED)"
+msgstr "(SEMUA DATA YANG ADA AKAN DIHAPUS)"
+
+msgid "Starting format process..."
+msgstr "Memulai proses format…"
+
+msgid "FORMAT FAILED"
+msgstr "FORMAT GAGAL"
+
+msgid "YES, FORMAT & MERGE"
+msgstr "YA, FORMAT & GABUNGKAN"
+
+msgid "NO, IGNORE"
+msgstr "TIDAK, ABAIKAN"
+
 msgid "WORKING..."
 msgstr "MEMPROSES…"
 
-msgid "MOVE CURSOR"
-msgstr "GERAK KURSOR"
-
-msgid "EDIT"
-msgstr "UBAH"
-
 msgid "ENABLED"
 msgstr "AKTIFKAN"
-
-msgid "CHANGE"
-msgstr "UBAH"
 
 msgid "accept"
 msgstr "terima"
@@ -5218,11 +5593,23 @@ msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "%i DIPILIH"
 
+msgid "CHANGE"
+msgstr "UBAH"
+
+msgid "MOVE CURSOR"
+msgstr "GERAK KURSOR"
+
+msgid "EDIT"
+msgstr "UBAH"
+
 msgid "MUTED"
 msgstr ""
 
 msgid "WELCOME"
 msgstr "SELAMAT DATANG"
+
+msgid "CONFIGURE INPUT"
+msgstr "KONFIGURASI INPUT"
 
 #, c-format
 msgid "%i GAMEPAD DETECTED"
@@ -5440,90 +5827,54 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
 
-msgid ""
-"CALIBRATING GUN\n"
-"Fire on targets to calibrate"
-msgstr ""
-"KALIBRASI GUN\n"
-"Sesuaikan Target untuk Melakukan Kalibrasi"
+#~ msgid "EMULATOR SETTINGS"
+#~ msgstr "PENGATURAN EMULATOR"
 
-msgid "Reloaded the games list..."
-msgstr "Memuat ulang daftar game…"
+#~ msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+#~ msgstr "ANDA YAKIN INGIN MENGKONFIGURASI INPUT?"
 
-msgid "GAME DRIVE DETECTED"
-msgstr "DRIVE GAME TERDETEKSI"
+#~ msgid "DISABLE PLANE MODE"
+#~ msgstr "MATIKAN MODE PESAWAT"
 
-msgid "DEVICE"
-msgstr "PERANGKAT"
+#~ msgid "ENABLE PLANE MODE"
+#~ msgstr "NYALAKAN MODE PESAWAT"
 
-msgid "MODEL"
-msgstr "MODEL"
+#~ msgid "DISPLAY SETTINGS"
+#~ msgstr "PENGATURAN LAYAR"
 
-msgid "SIZE"
-msgstr "UKURAN"
+#~ msgid "RETROARCH MENU DRIVER"
+#~ msgstr "MENU DRIVER RETROARCH"
 
-msgid "MOUNT"
-msgstr "MOUNT (KAITKAN)"
+#~ msgid "PRELOAD UI ELEMENTS ON BOOT"
+#~ msgstr "PRAMUAT ELEMEN UI SAAT BOOT"
 
-msgid "Merge games from this drive partition now?"
-msgstr "Gabungkan game dari partisi drive ini sekarang?"
+#~ msgid ""
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
+#~ msgstr ""
+#~ "Mengurangi lag saat memasukkan daftar game dari menu sistem, menambah "
+#~ "waktu boot"
 
-msgid "(This will also apply on future boots)"
-msgstr "(Ini juga akan diterapkan pada proses booting mendatang)"
+#~ msgid "THREADED LOADING"
+#~ msgstr "MEMUAT THREAD"
 
-msgid "Merge requested... Please wait."
-msgstr "Penggabungan diminta… Mohon tunggu."
+#~ msgid "LANGUAGE (REGION)"
+#~ msgstr "BAHASA (WILAYAH)"
 
-msgid "MERGE FAILED"
-msgstr "PENGGABUNGAN GAGAL"
+#~ msgid "basic"
+#~ msgstr "biasa"
 
-msgid "Please check the logs."
-msgstr "Silakan periksa log."
+#~ msgid "detailed"
+#~ msgstr "sangat detail"
 
-msgid "NO, IGNORE THIS TIME"
-msgstr "TIDAK, ABAIKAN KALI INI"
+#~ msgid "video"
+#~ msgstr "video"
 
-msgid "NO, IGNORE FOREVER"
-msgstr "TIDAK, ABAIKAN SELAMANYA"
+#~ msgid "grid"
+#~ msgstr "kisi"
 
-msgid "Adding drive to ignore list..."
-msgstr "Menambahkan drive ke daftar abaikan…"
-
-msgid "YES, MERGE DRIVE"
-msgstr "YA, GABUNGKAN PENYIMPANAN (DRIVE)"
-
-msgid "NEW DRIVE DETECTED"
-msgstr "DRIVE BARU TERDETEKSI"
-
-msgid "Format and prepare this drive for game storage?"
-msgstr "Format dan siapkan drive ini untuk penyimpanan game?"
-
-msgid "(ALL EXISTING DATA WILL BE ERASED)"
-msgstr "(SEMUA DATA YANG ADA AKAN DIHAPUS)"
-
-msgid "Starting format process..."
-msgstr "Memulai proses format…"
-
-msgid "FORMAT FAILED"
-msgstr "FORMAT GAGAL"
-
-msgid "YES, FORMAT & MERGE"
-msgstr "YA, FORMAT & GABUNGKAN"
-
-msgid "NO, IGNORE"
-msgstr "TIDAK, ABAIKAN"
-
-#, c-format
-msgid "%s IS OFFLINE"
-msgstr ""
-
-#, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
-
-#, c-format
-msgid "%s IS NOT ANSWERING"
-msgstr ""
+#~ msgid "Preloading UI"
+#~ msgstr "Pramuat UI"
 
 #~ msgid "SHOW RETROACHIEVEMENTS ENTRY IN MAIN MENU"
 #~ msgstr "TAMPILKAN PENCAPAIAN RETRO DI MENU UTAMA"

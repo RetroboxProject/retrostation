@@ -18,6 +18,51 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.0.1\n"
 
+msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
+msgstr ""
+
+msgid "THE GAME COULD NOT BE WRITTEN"
+msgstr ""
+
+msgid "IS NOT INSTALLED"
+msgstr ""
+
+msgid "THE EMULATOR COULD NOT BE STARTED"
+msgstr ""
+
+msgid "THE GAME HAS NO SYSTEM"
+msgstr ""
+
+msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
+msgstr ""
+
+msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
+msgstr ""
+
+msgid "Checking for latest upgrade script..."
+msgstr ""
+
+msgid "Extracting"
+msgstr ""
+
+msgid "CHECKING FOR UPDATES"
+msgstr ""
+
+msgid ""
+"RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
+"ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
+msgstr ""
+
+msgid "THERE IS NO NEW VERSION OF RETROSTATION."
+msgstr ""
+
+msgid ""
+"COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
+msgstr ""
+
+msgid "The list of content could not be read."
+msgstr ""
+
 msgid "Searching for controllers..."
 msgstr ""
 
@@ -32,6 +77,72 @@ msgstr ""
 #, c-format
 msgid "Could not pair %s"
 msgstr ""
+
+msgid "all games"
+msgstr "kaikki pelit"
+
+msgid "last played"
+msgstr "viimeksi pelattu"
+
+msgid "favorites"
+msgstr "suosikit"
+
+msgid "2 players"
+msgstr "2 pelaajaa"
+
+msgid "4 players"
+msgstr "4 pelaajaa"
+
+msgid "never played"
+msgstr "ei koskaan pelattu"
+
+msgid "RetroAchievements"
+msgstr "RetroAchievements"
+
+msgid "arcade"
+msgstr ""
+
+msgid "vertical arcade"
+msgstr ""
+
+msgid "lightgun games"
+msgstr "valoasepelit"
+
+msgid "wheel games"
+msgstr ""
+
+msgid "trackball games"
+msgstr ""
+
+msgid "spinner games"
+msgstr ""
+
+msgid "collections"
+msgstr "kokoelmat"
+
+#, c-format
+msgid "Added '%s' to '%s'"
+msgstr ""
+
+#, c-format
+msgid "Removed '%s' from '%s'"
+msgstr ""
+
+msgid "This collection is empty."
+msgstr "Tämä kokoelma on tyhjä."
+
+#. TRANSLATION: number of developpers / various developpers
+msgid "None"
+msgstr "Ei yhtään"
+
+msgid "Various"
+msgstr "Useita"
+
+#, c-format
+msgid "This collection contains %i game: %s"
+msgid_plural "This collection contains %i games, including: %s"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "DOWNLOADING"
 msgstr "LADATAAN"
@@ -56,6 +167,36 @@ msgstr "PAKETIN ASENNUS ONNISTUI"
 
 msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "PAKETIN POISTO ONNISTUI"
+
+msgid "OPEN SETTINGS"
+msgstr ""
+
+msgid "CANCEL"
+msgstr "TAKAISIN"
+
+msgid "THE EMULATOR EXITED UNEXPECTEDLY"
+msgstr ""
+
+msgid "BAD COMMAND LINE ARGUMENTS"
+msgstr ""
+
+msgid "INVALID CONFIGURATION"
+msgstr ""
+
+msgid "UNKNOWN EMULATOR"
+msgstr "TUNTEMATON EMULAATTORI"
+
+msgid "EMULATOR IS MISSING"
+msgstr "EMULAATTORIA EI OLE"
+
+msgid "CORE IS MISSING"
+msgstr "YDIN PUUTTUU"
+
+msgid "UKNOWN ERROR"
+msgstr "TUNTEMATON VIRHE"
+
+msgid "OK"
+msgstr "OK"
 
 msgid "FAVORITES"
 msgstr "SUOSIKIT"
@@ -123,6 +264,93 @@ msgstr ""
 msgid "SEARCH"
 msgstr "ETSI"
 
+msgid "FILENAME, ASCENDING"
+msgstr "TIEDOSTONIMI, NOUSEVA"
+
+msgid "FILENAME, DESCENDING"
+msgstr "TIEDOSTONIMI, LASKEVA"
+
+msgid "RATING, ASCENDING"
+msgstr "ARVOSTELU, NOUSEVA"
+
+msgid "RATING, DESCENDING"
+msgstr "ARVOSTELU, LASKEVA"
+
+msgid "TIMES PLAYED, ASCENDING"
+msgstr "PELIKERRAT, NOUSEVA"
+
+msgid "TIMES PLAYED, DESCENDING"
+msgstr "PELIKERRAT, LASKEVA"
+
+msgid "LAST PLAYED, ASCENDING"
+msgstr "VIIMEKSI PELATTU, NOUSEVA"
+
+msgid "LAST PLAYED, DESCENDING"
+msgstr "VIIMEKSI PELATTU, LASKEVA"
+
+msgid "NUMBER PLAYERS, ASCENDING"
+msgstr "PELAAJIEN MÄÄRÄ, NOUSEVA"
+
+msgid "NUMBER PLAYERS, DESCENDING"
+msgstr "PELAAJIEN MÄÄRÄ, LASKEVA"
+
+msgid "RELEASE DATE, ASCENDING"
+msgstr "JULKAISUPÄIVÄ, NOUSEVA"
+
+msgid "RELEASE DATE, DESCENDING"
+msgstr "JULKAISUPÄIVÄ, LASKEVA"
+
+msgid "GENRE, ASCENDING"
+msgstr "TYYLILAJI, NOUSEVA"
+
+msgid "GENRE, DESCENDING"
+msgstr "TYYLILAJI, LASKEVA"
+
+msgid "DEVELOPER, ASCENDING"
+msgstr "KEHITTÄJÄ, NOUSEVA"
+
+msgid "DEVELOPER, DESCENDING"
+msgstr "KEHITTÄJÄ, LASKEVA"
+
+msgid "PUBLISHER, ASCENDING"
+msgstr "JULKAISIJA, NOUSEVA"
+
+msgid "PUBLISHER, DESCENDING"
+msgstr "JULKAISIJA, LASKEVA"
+
+msgid "SYSTEM, ASCENDING"
+msgstr "JÄRJESTELMÄ, NOUSEVA"
+
+msgid "SYSTEM, DESCENDING"
+msgstr "JÄRJESTELMÄ, LASKEVA"
+
+msgid "FILE CREATION DATE, ASCENDING"
+msgstr "TIEDOSTON LUOMISPÄIVÄ, NOUSEVA"
+
+msgid "FILE CREATION DATE, DESCENDING"
+msgstr "TIEDOSTON LUOMISPÄIVÄ, LASKEVA"
+
+msgid "GAME TIME, ASCENDING"
+msgstr "PELIAIKA, NOUSEVA"
+
+msgid "GAME TIME, DESCENDING"
+msgstr "PELIAIKA, , LASKEVA"
+
+msgid "SYSTEM, RELEASE YEAR, ASCENDING"
+msgstr "JÄRJESTELMÄ, JULKAISUVUOSI, NOUSEVA"
+
+msgid "SYSTEM, RELEASE YEAR, DESCENDING"
+msgstr "JÄRJESTELMÄ, JULKAISUVUOSI, LASKEVA"
+
+msgid "RELEASE YEAR, SYSTEM, ASCENDING"
+msgstr "JULKAISUVUOSI, JÄRJESTELMÄ, NOUSEVA"
+
+msgid "RELEASE YEAR, SYSTEM, DESCENDING"
+msgstr "JULKAISUVUOSI, JÄRJESTELMÄ, , LASKEVA"
+
+msgid "A,AN,THE"
+msgstr ""
+
 msgid "FINISHED"
 msgstr "VALMIS"
 
@@ -141,8 +369,354 @@ msgstr ""
 msgid "DISLIKED"
 msgstr ""
 
+msgid "CLOSING PREVIOUS GAME..."
+msgstr ""
+
+msgid "CLOSING GAME..."
+msgstr ""
+
+msgid "CLOSE THE RUNNING APP?"
+msgstr ""
+
+msgid "CLOSE THE RUNNING GAME?"
+msgstr ""
+
+msgid "YES"
+msgstr "KYLLÄ"
+
+msgid "NO"
+msgstr "EI"
+
+msgid "LOADING GAMELISTS"
+msgstr ""
+
+msgid "THE GAMES ARE STILL BEING LOADED"
+msgstr ""
+
+msgid "THERE ARE NO GAMES"
+msgstr ""
+
+msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
+msgstr ""
+
+msgid "WAIT FOR WHAT IS RUNNING TO END"
+msgstr ""
+
+msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
+msgstr ""
+
+msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
+msgstr ""
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "this game's name"
+msgstr "tämän pelin nimi"
+
+msgid "Description"
+msgstr "Kuvaus"
+
+msgid "this game's description"
+msgstr "tämän pelin kuvaus"
+
+msgid "Genre"
+msgstr "Tyylilaji"
+
+msgid "enter game genre"
+msgstr "syötä pelin tyylilaji"
+
+msgid "Tags"
+msgstr ""
+
+msgid "tags"
+msgstr ""
+
+msgid "Sort name"
+msgstr ""
+
+msgid "enter game sort name"
+msgstr ""
+
+msgid "Emulator"
+msgstr "Emulaattori"
+
+msgid "emulator"
+msgstr "emulaattori"
+
+msgid "Core"
+msgstr "Ydin"
+
+msgid "core"
+msgstr "ydin"
+
+msgid "Image"
+msgstr "Kuva"
+
+msgid "enter path to image"
+msgstr "polku kuvaan"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "enter path to video"
+msgstr "polku videoon"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "enter path to logo"
+msgstr "polku logoon"
+
+msgid "Box"
+msgstr "Kansikuva"
+
+msgid "enter path to box"
+msgstr "polku kansikuvaan"
+
+msgid "Icon"
+msgstr ""
+
+msgid "enter path to icon"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "enter path to screenshot"
+msgstr ""
+
+msgid "Physical media"
+msgstr ""
+
+msgid "enter path to physical media"
+msgstr ""
+
+msgid "Fan art"
+msgstr "Fanikuva"
+
+msgid "enter path to fan art"
+msgstr "polku fanitaiteeseen"
+
+msgid "Title shot"
+msgstr "Aloitusruutukuva"
+
+msgid "enter path to title shot"
+msgstr "polku aloitusruudun kuvaan"
+
+msgid "Manual"
+msgstr "Ohjekirja"
+
+msgid "enter path to manual"
+msgstr "polku ohjekirjaan"
+
+msgid "Magazine"
+msgstr "Lehti"
+
+msgid "enter path to magazine"
+msgstr "polku lehteen"
+
+msgid "Map"
+msgstr "Kartta"
+
+msgid "enter path to map"
+msgstr "polku karttaan"
+
+msgid "Bezel (16:9)"
+msgstr "Kehys (16:9)"
+
+msgid "enter path to bezel (16:9)"
+msgstr "syötä polku kehykseen (16:9)"
+
+msgid "Cartridge"
+msgstr "Kasetti"
+
+msgid "enter path to cartridge"
+msgstr "polku kasettiin"
+
+msgid "Alt BoxArt"
+msgstr "Vaihtoehtoinen kansikuva"
+
+msgid "enter path to alt boxart"
+msgstr "polku vaihtoehtoiseen kansikuvaan"
+
+msgid "Box backside"
+msgstr "Kotelon kääntöpuoli"
+
+msgid "enter path to box background"
+msgstr "polku kotelon kääntöpuoleen"
+
+msgid "Wheel"
+msgstr "Pyörä"
+
+msgid "enter path to wheel"
+msgstr "syötä polku pyörään"
+
+msgid "Mix"
+msgstr ""
+
+msgid "enter path to mix"
+msgstr ""
+
+msgid "Rating"
+msgstr "Arvosana"
+
+msgid "enter rating"
+msgstr "syötä arvosana"
+
+msgid "Release date"
+msgstr "Julkaisupäivä"
+
+msgid "enter release date"
+msgstr "syötä julkaisupäivä"
+
+msgid "Developer"
+msgstr "Kehittäjä"
+
+msgid "this game's developer"
+msgstr "tämän pelin kehittäjä"
+
+msgid "Publisher"
+msgstr "Julkaisija"
+
+msgid "this game's publisher"
+msgstr "tämän pelin julkaisija"
+
+msgid "Game family"
+msgstr ""
+
+msgid "this game's game family"
+msgstr ""
+
+msgid "Genres"
+msgstr "Tyylilajit"
+
+msgid "enter game genres"
+msgstr "syötä pelin tyylilajit"
+
+msgid "Arcade system"
+msgstr "Pelihalli järjestelmä"
+
+msgid "this game's arcade system"
+msgstr "tämän pelin pelihallijärjestelmä"
+
+msgid "Players"
+msgstr "Pelaajat"
+
+msgid "this game's number of players"
+msgstr "palaaja määrä tälle pelille"
+
+msgid "Favorite"
+msgstr "Suosikki"
+
+msgid "enter favorite"
+msgstr "syötä suosikki"
+
+msgid "Hidden"
+msgstr "Piilotettu"
+
+msgid "enter hidden"
+msgstr "syötä piilotettu"
+
+msgid "Kidgame"
+msgstr "Lastenpeli"
+
+msgid "enter kidgame"
+msgstr "syötä lastenpeli"
+
+msgid "Play count"
+msgstr "Pelikerrat"
+
+msgid "enter number of times played"
+msgstr "syötä kuinka monesti pelattu"
+
+msgid "Last played"
+msgstr "Viimeksi pelattu"
+
+msgid "enter last played date"
+msgstr "syötä viimeisin pelipäivä"
+
+msgid "Crc32"
+msgstr "CRS32"
+
+msgid "Crc32 checksum"
+msgstr "CRS32-tarkistussumma"
+
+msgid "Md5"
+msgstr "MD5"
+
+msgid "Md5 checksum"
+msgstr "MD5-tarkistussumma"
+
+msgid "Game time"
+msgstr "Peliaika"
+
+msgid "how long the game has been played in total (seconds)"
+msgstr "kuinka kauan peliä on pelattu yhteensä (sekuntteina)"
+
+msgid "Languages"
+msgstr "Kielet"
+
+msgid "this game's languages"
+msgstr "tämän pelin kielet"
+
+msgid "Region"
+msgstr "Alue"
+
+msgid "this game's region"
+msgstr "tämän pelin alue"
+
+msgid "Cheevos Hash"
+msgstr ""
+
+msgid "Cheevos checksum"
+msgstr ""
+
+msgid "Cheevos Game ID"
+msgstr ""
+
+msgid "Screenscraper Game ID"
+msgstr ""
+
+msgid "MultiDisk"
+msgstr ""
+
 msgid "UPDATE AVAILABLE"
 msgstr "PÄIVITYS SAATAVILLA"
+
+msgid "INVALID CONTENT"
+msgstr ""
+
+msgid ""
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
+msgstr ""
+
+msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
+msgstr ""
+
+msgid "THE FOLDER OF THE ROMS WILL BE:"
+msgstr ""
+
+msgid ""
+"THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
+"LOADED. CONTINUE?"
+msgstr ""
+
+msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "ROMS FOLDER"
+msgstr ""
+
+msgid "Collections"
+msgstr ""
+
+msgid "Unknown"
+msgstr "Tuntematon"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH-SKANNAUS KÄYNNISSÄ"
@@ -165,26 +739,32 @@ msgstr "UUDELLEEN KÄYNNISTYS VAADITAAN TÄMÄN OPERAATION SUORITTAMISEKSI"
 msgid "A DRIVE IS ALREADY BEING FORMATTED."
 msgstr "TALTIO ON JO ALUSTUKSESSA."
 
+msgid "SEARCHING RETROACHIEVEMENTS"
+msgstr ""
+
+msgid "SEARCHING NETPLAY GAMES"
+msgstr ""
+
+msgid "INDEXING COMPLETED"
+msgstr ""
+
+msgid "UPDATE GAMELISTS TO APPLY CHANGES."
+msgstr ""
+
+msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr ""
+
+msgid "NO GAMES FIT THAT CRITERIA."
+msgstr "MIKÄÄN PELI EI TÄYTÄ KRITEEREITÄ."
+
+msgid "Interlaced"
+msgstr ""
+
 msgid "Searching"
 msgstr ""
 
-msgid "Publisher"
-msgstr "Julkaisija"
-
-msgid "Developer"
-msgstr "Kehittäjä"
-
-msgid "Genre"
-msgstr "Tyylilaji"
-
-msgid "Players"
-msgstr "Pelaajat"
-
 msgid "Released"
 msgstr "Julkaistu"
-
-msgid "Rating"
-msgstr "Arvosana"
 
 msgid "NO GAMES FOUND - SKIP"
 msgstr ""
@@ -194,9 +774,6 @@ msgstr ""
 
 msgid "SKIP"
 msgstr ""
-
-msgid "CANCEL"
-msgstr "TAKAISIN"
 
 msgid "Downloading"
 msgstr ""
@@ -216,8 +793,146 @@ msgstr ""
 msgid "CLOSE"
 msgstr "SULJE"
 
-msgid "OK"
-msgstr "OK"
+msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
+msgstr ""
+
+msgid "RETROACHIEVEMENTS SETTINGS"
+msgstr "RETROACHIEVEMENTS-ASETUKSET"
+
+msgid "PLEASE WAIT"
+msgstr "ODOTA HETKI"
+
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "HARDCORE MODE"
+msgstr "HARDCORE-TILA"
+
+msgid "POINTS"
+msgstr ""
+
+#, c-format
+msgid "%d%% complete"
+msgstr ""
+
+msgid "PTS"
+msgstr ""
+
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "TÄLLÄ PELILLÄ EI OLE SAAVUTUKSIA VIELÄ"
+
+msgid "SECTION"
+msgstr ""
+
+msgid "LAUNCH"
+msgstr "KÄYNNISTÄ"
+
+msgid "BACK"
+msgstr "TAKAISIN"
+
+msgid "ACCESS TO ALL THE FILES"
+msgstr ""
+
+msgid "Android only lets the two folders below be read with it"
+msgstr ""
+
+msgid "HOME APP"
+msgstr ""
+
+msgid "The home button of the device comes back here, from any emulator"
+msgstr ""
+
+msgid "POWER MENU"
+msgstr ""
+
+msgid ""
+"The power button of the dock shows the power menu of Android. It is in the "
+"accessibility settings"
+msgstr ""
+
+msgid "USAGE ACCESS"
+msgstr ""
+
+msgid "To know how long a game was played and whether it is still open"
+msgstr ""
+
+msgid "INSTALL UPDATES"
+msgstr ""
+
+msgid "The new versions are installed from the frontend itself"
+msgstr ""
+
+msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
+msgstr ""
+
+msgid "ASKING FOR ROOT ACCESS..."
+msgstr ""
+
+msgid "THE ROOT ACCESS WAS NOT GIVEN"
+msgstr ""
+
+msgid "PREPARING THE DATA FOLDER..."
+msgstr ""
+
+msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
+msgstr ""
+
+msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
+msgstr ""
+
+msgid ""
+"IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
+"ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
+msgstr ""
+
+msgid "ACCESSIBILITY"
+msgstr ""
+
+msgid "APP INFO"
+msgstr ""
+
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "PERMISSIONS AND FOLDERS"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "PERMISSIONS"
+msgstr ""
+
+msgid "ROOT MODE"
+msgstr ""
+
+msgid ""
+"To know which game is open, to resume it and to close it. The home screen "
+"follows on the next start"
+msgstr ""
+
+msgid ""
+"This device has no root access. It is not needed, but the open games cannot "
+"be resumed nor closed from here"
+msgstr ""
+
+msgid "FOLDERS"
+msgstr ""
+
+msgid "NOT SET"
+msgstr ""
+
+msgid "DATA FOLDER"
+msgstr ""
+
+msgid "Music, themes and wallpapers"
+msgstr ""
+
+msgid "Inside the app"
+msgstr ""
 
 msgid "BACKUP USER DATA"
 msgstr "VARMUUSKOPIOI KÄYTTÄJÄN TIEDOT"
@@ -231,17 +946,23 @@ msgstr "LAITETTA EI LÖYTYNYT"
 msgid "START"
 msgstr "KÄYNNISTÄ"
 
-msgid "BACK"
-msgstr "TAKAISIN"
+msgid "CONTENT DOWNLOADER"
+msgstr "SISÄLLÖN LATAAJA"
 
-msgid "THE BEZEL PROJECT"
-msgstr "KEHYSPROJEKTI"
+msgid "SELECT CONTENT TO INSTALL/REMOVE"
+msgstr "VALITSE SISÄLTÖÄ ASENNETTAVAKSI/POISTETTAVAKSI"
 
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "VALITSE KEHYKSIÄ ASENNETTAVAKSI/POISTETTAVAKSI"
+msgid "REFRESH"
+msgstr "PÄIVITÄ"
 
-msgid "PLEASE WAIT"
-msgstr "ODOTA HETKI"
+msgid "UPDATE INSTALLED CONTENT"
+msgstr "PÄIVITÄ ASENNETTU SISÄLTÖ"
+
+msgid "No items"
+msgstr "Ei kohteita"
+
+msgid "MISC"
+msgstr ""
 
 msgid "UPDATE"
 msgstr "PÄIVITÄ"
@@ -253,12 +974,39 @@ msgstr "'%s' LISÄTTY LATAUSJONOON"
 msgid "REMOVE"
 msgstr "POISTA"
 
+msgid "UNINSTALLATION ADDED TO QUEUE"
+msgstr "POISTO LISÄTTY JONOON"
+
 msgid "INSTALL"
 msgstr "ASENNA"
 
 #, c-format
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "TÄLLÄ HETKELLÄ LATAUSJONOSSA"
+
+msgid "THE BEZEL PROJECT"
+msgstr "KEHYSPROJEKTI"
+
+msgid "SELECT BEZELS TO INSTALL/REMOVE"
+msgstr "VALITSE KEHYKSIÄ ASENNETTAVAKSI/POISTETTAVAKSI"
+
+msgid "NO MISSING BIOS FILES"
+msgstr "EI PUUTTUVIA BIOS-TIEDOSTOJA"
+
+msgid "MISSING BIOS CHECK"
+msgstr "TARKISTA PUUTTUVAT BIOS-TIEDOSTOT**"
+
+msgid "Installed systems"
+msgstr ""
+
+msgid "All"
+msgstr "Kaikki"
+
+msgid "refresh"
+msgstr ""
+
+msgid "NO MISSING BIOS"
+msgstr "EI PUUTTUVAA BIOS:TA"
 
 msgid "DEVICE OPTIONS"
 msgstr ""
@@ -275,12 +1023,6 @@ msgstr ""
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
 msgstr ""
-
-msgid "YES"
-msgstr "KYLLÄ"
-
-msgid "NO"
-msgstr "EI"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
@@ -315,866 +1057,6 @@ msgstr "PARITA BLUETOOTH-LAITE"
 msgid "PAIR"
 msgstr "PARITA"
 
-msgid "FAVORITE SONGS"
-msgstr "SUOSIKKIKAPPALEET"
-
-msgid "FILE BROWSER"
-msgstr "TIEDOSTOSELAIN"
-
-msgid "RESET"
-msgstr "TYHJENNÄ"
-
-msgid "PARENT FOLDER"
-msgstr "YLÄTASON KANSION"
-
-msgid "SCREENSHOTS FOLDER"
-msgstr "KUVAKAAPPAUSTEN KANSION"
-
-msgid "SELECT"
-msgstr "VALITSE"
-
-msgid "FILTER GAMELIST BY"
-msgstr ""
-
-msgid "EDIT DYNAMIC COLLECTION FILTERS"
-msgstr ""
-
-msgid "RESET ALL FILTERS"
-msgstr "POISTA KAIKKI SUODATTIMET"
-
-msgid "FIND GAMES"
-msgstr "ETSI PELEJÄ"
-
-msgid "Unknown"
-msgstr "Tuntematon"
-
-msgid "SYSTEMS"
-msgstr "JÄRJESTELMÄT"
-
-msgid "INDEX GAMES"
-msgstr ""
-
-msgid "GAMES TO INDEX"
-msgstr ""
-
-msgid "ALL"
-msgstr "KAIKKI"
-
-msgid "ONLY MISSING"
-msgstr ""
-
-msgid "SYSTEMS INCLUDED"
-msgstr "SISÄLLETYT JÄRJESTELMÄT"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "ASENNA UUDELLE LEVYLLE"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "KOHDE ARKKITEHTUURI"
-
-msgid "ARE YOU SURE?"
-msgstr "OLETKO VARMA?"
-
-msgid "NETWORK REQUIRED"
-msgstr "VERKKOYHTEYS VAADITAAN"
-
-msgid "INVALID PARAMETERS"
-msgstr "VIRHEELLISET ARVOT"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr ""
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr ""
-
-msgid ""
-"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
-"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
-"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
-"AND WILL START AS A NEWLY RESET DEVICE."
-msgstr ""
-
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr ""
-
-msgid "CONTINUE?"
-msgstr ""
-
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr ""
-
-msgid "ANDROID"
-msgstr ""
-
-msgid "ANDROID STORAGE SIZE"
-msgstr ""
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
-
-msgid "DATA"
-msgstr ""
-
-msgid "COPY FROM THE SD CARD"
-msgstr ""
-
-msgid "EVERYTHING"
-msgstr ""
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr ""
-
-msgid "NOTHING"
-msgstr ""
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr ""
-
-msgid "START THE INSTALL?"
-msgstr ""
-
-msgid "ADD COMBINATION KEY"
-msgstr ""
-
-msgid "KEYBOARDTOPADS"
-msgstr ""
-
-msgid "PLAYER 1"
-msgstr "PELAAJA 1"
-
-msgid "PLAYER 2"
-msgstr "PELAAJA 2"
-
-msgid "PLAYER 3"
-msgstr "PELAAJA 3"
-
-msgid "PLAYER 4"
-msgstr "PELAAJA 4"
-
-msgid "HOTKEYS"
-msgstr ""
-
-msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
-msgstr ""
-
-msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
-msgstr ""
-
-msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr ""
-
-msgid "go back"
-msgstr "mene takaisin"
-
-msgid "JOYSTICK NAME"
-msgstr ""
-
-msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr ""
-
-msgid "OVERLAYS"
-msgstr ""
-
-msgid "BRIGHTNESS CYCLE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr ""
-
-msgid "EXIT"
-msgstr ""
-
-msgid "PAUSE"
-msgstr ""
-
-msgid "MENU"
-msgstr "VALIKKO"
-
-msgid "FILES"
-msgstr "TIEDOSTOT"
-
-msgid "COIN"
-msgstr ""
-
-msgid "FAST FORWARD"
-msgstr ""
-
-msgid "NEXT DISK"
-msgstr ""
-
-msgid "NEXT SLOT"
-msgstr ""
-
-msgid "PREVIOUS SLOT"
-msgstr ""
-
-msgid "SAVE STATE"
-msgstr ""
-
-msgid "RESTORE STATE"
-msgstr ""
-
-msgid "REWIND"
-msgstr "TAKAISIN KELAUS"
-
-msgid "SCREEN LAYOUT"
-msgstr ""
-
-msgid "SCREENSHOT"
-msgstr "KUVAKAAPPAUS"
-
-msgid "SWAP SCREEN"
-msgstr ""
-
-msgid "TRANSLATION"
-msgstr ""
-
-msgid "VOLUME DOWN"
-msgstr ""
-
-msgid "VOLUME UP"
-msgstr ""
-
-msgid "VOLUME MUTE"
-msgstr ""
-
-msgid "START RECORDING"
-msgstr ""
-
-msgid "STOP RECORDING"
-msgstr ""
-
-msgid "KEYBOARD TOGGLE"
-msgstr ""
-
-msgid "KEY ASSIGNED TWICE"
-msgstr ""
-
-#, c-format
-msgid "LINK %s ACCOUNT"
-msgstr ""
-
-msgid "STARTING THE SERVICE..."
-msgstr ""
-
-msgid "ENTER DETAILS"
-msgstr ""
-
-msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
-
-msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
-
-msgid "AND ENTER THE CODE"
-msgstr ""
-
-msgid "WAITING FOR APPROVAL..."
-msgstr ""
-
-msgid "ACCOUNT LINKED"
-msgstr ""
-
-msgid "LINKING FAILED"
-msgstr ""
-
-msgid "PARIS"
-msgstr ""
-
-msgid "OSAKA"
-msgstr ""
-
-msgid "SEOUL"
-msgstr ""
-
-msgid "NETPLAY SETTINGS"
-msgstr "VERKKOPELIN ASETUKSET"
-
-msgid "SETTINGS"
-msgstr "ASETUKSET"
-
-msgid "ENABLE NETPLAY"
-msgstr "OTA VERKKOPELI KÄYTTÖÖN"
-
-msgid "NICKNAME"
-msgstr "NIMIMERKKI"
-
-msgid "OPTIONS"
-msgstr "ASETUKSET"
-
-msgid "PORT"
-msgstr "PORTTI"
-
-msgid "AUTOMATICALLY CREATE LOBBY"
-msgstr ""
-
-msgid "Automatically creates a Netplay lobby when starting a game."
-msgstr ""
-
-msgid "SHOW RELAY SERVER GAMES ONLY"
-msgstr ""
-
-msgid "Relay server games have a higher chance of successful entry."
-msgstr ""
-
-msgid "SHOW UNAVAILABLE GAMES"
-msgstr "NÄYTÄ EI SAATAVILLA OLEVAT PELIT"
-
-msgid "Show rooms for games not present on this machine."
-msgstr ""
-
-msgid "GAME INDEXES"
-msgstr ""
-
-msgid "INDEX NEW GAMES AT STARTUP"
-msgstr ""
-
-msgid "USE RELAY SERVER"
-msgstr "KÄYTÄ VÄLITYSPALVELINTA"
-
-msgid "NONE"
-msgstr "EI MITÄÄN"
-
-msgid "NEW YORK"
-msgstr "NEW YORK"
-
-msgid "MADRID"
-msgstr "MADRID"
-
-msgid "MONTREAL"
-msgstr "MONTREAL"
-
-msgid "SAO PAULO"
-msgstr "SAO PAULO"
-
-msgid "CUSTOM"
-msgstr ""
-
-msgid "CUSTOM RELAY SERVER"
-msgstr ""
-
-msgid "CONNECTED"
-msgstr "YHDISTETTY"
-
-msgid "CONNECTING..."
-msgstr ""
-
-msgid "DISCONNECTED"
-msgstr ""
-
-msgid "CONNECTION FAILED"
-msgstr ""
-
-msgid "NO CABLE"
-msgstr ""
-
-msgid "NETWORK SETTINGS"
-msgstr "VERKKOASETUKSET"
-
-msgid "WI-FI"
-msgstr ""
-
-msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
-
-msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
-
-msgid "ENABLE WI-FI"
-msgstr "OTA WI-FI KÄYTTÖÖN"
-
-msgid "CONNECTED NETWORK"
-msgstr ""
-
-msgid "IP ADDRESS"
-msgstr "IP-OSOITE"
-
-msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
-msgstr ""
-
-msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
-
-#, c-format
-msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
-
-msgid "DNS"
-msgstr ""
-
-msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
-
-msgid "THE OPERATION FAILED."
-msgstr ""
-
-msgid "WI-FI NETWORKS"
-msgstr ""
-
-msgid "REFRESH"
-msgstr "PÄIVITÄ"
-
-msgid "NO WI-FI NETWORKS FOUND"
-msgstr "WI-FI VERKKOJA EI LÖYTYNYT"
-
-msgid "SIGNAL"
-msgstr ""
-
-msgid "SECURED"
-msgstr ""
-
-msgid "SAVED"
-msgstr ""
-
-msgid "NOT SUPPORTED"
-msgstr ""
-
-msgid "SEARCHING WI-FI NETWORKS"
-msgstr "ETSITÄÄN WI-FI VERKKOJA"
-
-msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
-msgstr ""
-
-msgid "WI-FI KEY"
-msgstr "WI-FI:N SALASANA"
-
-#, c-format
-msgid "CONNECTING TO %s"
-msgstr ""
-
-#, c-format
-msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
-
-msgid "COULD NOT DISCONNECT."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT FORGET '%s'."
-msgstr ""
-
-msgid "INSTALLING"
-msgstr ""
-
-msgid "SYNCING FROM ROMM"
-msgstr ""
-
-msgid "GAMES"
-msgstr ""
-
-msgid "GAMES DOWNLOADED"
-msgstr ""
-
-msgid "FAILED DOWNLOADS"
-msgstr ""
-
-msgid "DOWNLOAD CANCELLED"
-msgstr ""
-
-msgid "CHECKING BIOS FILES..."
-msgstr ""
-
-msgid "BIOS FROM ROMM"
-msgstr ""
-
-msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
-
-msgid "PAIR WITH ROMM"
-msgstr ""
-
-msgid "CONTACTING THE SERVER..."
-msgstr ""
-
-msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
-
-msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
-
-msgid "PAIRED WITH ROMM"
-msgstr ""
-
-msgid "PAIRING FAILED"
-msgstr ""
-
-msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
-
-msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
-
-msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
-
-msgid ""
-"This in-game save was made outside hardcore mode on this device. Play it in "
-"hardcore mode anyway?"
-msgstr ""
-
-#, c-format
-msgid ""
-"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
-"mode anyway?"
-msgstr ""
-
-msgid "PLAY"
-msgstr ""
-
-msgid "another device"
-msgstr ""
-
-#, c-format
-msgid ""
-"This session replaced the autosave from %s without starting from it. Which "
-"autosave do you keep?"
-msgstr ""
-
-msgid "THIS SESSION'S"
-msgstr ""
-
-msgid "THE OTHER ONE"
-msgstr ""
-
-msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
-
-msgid "PLAY ANYWAY"
-msgstr ""
-
-msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
-
-msgid "SAVE CONFLICT"
-msgstr ""
-
-msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
-
-msgid "The hardcore save stays in RomM's history."
-msgstr ""
-
-msgid "USE THE CLOUD SAVE"
-msgstr ""
-
-#, c-format
-msgid "From %s. Yours is kept as a backup."
-msgstr ""
-
-msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
-
-msgid "It becomes the latest; the other one stays in history."
-msgstr ""
-
-msgid "KEEP BOTH"
-msgstr ""
-
-msgid "This device's save goes on in a channel of its own."
-msgstr ""
-
-#, c-format
-msgid "From %s."
-msgstr ""
-
-msgid "PLAY WITHOUT SYNCING"
-msgstr ""
-
-msgid "SCRAPER"
-msgstr "TIEDONETSIJÄ"
-
-msgid "SCRAPE"
-msgstr "ETSI TIETOA"
-
-msgid "RESOURCES"
-msgstr ""
-
-msgid "ACCOUNTS"
-msgstr ""
-
-msgid "FILTERS"
-msgstr "SUODATTIMET"
-
-msgid "GAMES TO SCRAPE FOR"
-msgstr "ETSI TIETOA PELEILLE"
-
-msgid "GAMES MISSING ANY MEDIA"
-msgstr "JOISTA PUUTTUU MEDIAA"
-
-msgid "GAMES MISSING ALL MEDIA"
-msgstr "JOISTA PUUTTUU KAIKKI MEDIA"
-
-msgid "IGNORE RECENTLY SCRAPED GAMES"
-msgstr "OHITA HILJATTAIN ETSITYT PELIT"
-
-msgid "LAST DAY"
-msgstr "EILEN"
-
-msgid "LAST WEEK"
-msgstr "VIIME VIIKOLLA"
-
-msgid "LAST 15 DAYS"
-msgstr "VIIMEISEN 15 PÄIVÄN AIKANA"
-
-msgid "LAST MONTH"
-msgstr "VIIME KUUSSA"
-
-msgid "LAST 3 MONTHS"
-msgstr "VIIMEISEN 3 KUUKAUDEN AIKANA"
-
-msgid "LAST YEAR"
-msgstr "VIIME VUONNA"
-
-msgid "SCRAPE NOW"
-msgstr "ETSI NYT"
-
-msgid "GAME DATA"
-msgstr ""
-
-msgid "PICTURES"
-msgstr ""
-
-msgid "EXTRA MEDIA"
-msgstr ""
-
-msgid "PREFERED REGION"
-msgstr ""
-
-msgid "AUTO"
-msgstr "AUTOMAATTINEN"
-
-msgid "SHORT NAME"
-msgstr "LYHYT NIMI"
-
-msgid "OVERWRITE NAMES"
-msgstr ""
-
-msgid "OVERWRITE DESCRIPTIONS"
-msgstr ""
-
-msgid "OVERWRITE MEDIAS"
-msgstr ""
-
-msgid "SCREENSCRAPER"
-msgstr ""
-
-msgid "USERNAME"
-msgstr "KÄYTTÄJÄNIMI"
-
-msgid "PASSWORD"
-msgstr "SALASANA"
-
-msgid "IGDB"
-msgstr ""
-
-msgid "CLIENT ID"
-msgstr ""
-
-msgid "CLIENT SECRET"
-msgstr ""
-
-msgid "STEAMGRIDDB"
-msgstr ""
-
-msgid "API KEY"
-msgstr ""
-
-msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
-msgstr ""
-
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ETSINTÄ KÄYNNISSÄ. HALUATKO PYSÄYTTÄÄ SEN?"
-
-msgid "NO GAMES FIT THAT CRITERIA."
-msgstr "MIKÄÄN PELI EI TÄYTÄ KRITEEREITÄ."
-
-msgid "INFORMATION"
-msgstr "JÄRJESTELMÄN TIEDOT"
-
-msgid "VERSION"
-msgstr "VERSIO"
-
-msgid "USER DISK USAGE"
-msgstr "KÄYTTÄJÄN LEVYN KÄYTTÖ"
-
-msgid "SYSTEM DISK USAGE"
-msgstr "JÄRJESTELMÄN LEVYN KÄYTTÖ"
-
-msgid "DISK USAGE"
-msgstr ""
-
-msgid "SYSTEM"
-msgstr "JÄRJESTELMÄ"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEOAJURI"
-
-msgid "REALLY UPDATE?"
-msgstr "HALUATKO VARMASTI PÄIVITTÄÄ?"
-
-#, c-format
-msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"KÄYTÄT TÄLLÄ HETKELLÄ VERSIOTA %s\n"
-"HALUATKO PÄIVITTÄÄ VERSIOON %s?"
-
-#, c-format
-msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
-msgstr ""
-"EPÄVIRALLISIA JÄRJESTELMÄMUUTOKSIA HAVAITTU.\n"
-"PÄIVITTÄMINEN SAATTAA RIKKOA ASENNUKSESI.\n"
-"HALUATKO SILTI PÄIVITTÄÄ VERSIOON %s?"
-
-msgid "NETWORK CONNECTION NEEDED"
-msgstr "VERKKOYHTEYS VAADITAAN"
-
-msgid "NO UPDATE AVAILABLE"
-msgstr "PÄIVITYKSIÄ EI SAATAVILLA"
-
-#, c-format
-msgid "UPDATING %s"
-msgstr "PÄIVITETÄÄN %s"
-
-msgid "UPDATE IS READY"
-msgstr "PÄIVITYS ON VALMIS"
-
-msgid "REBOOT TO APPLY"
-msgstr "UUDELLEENKÄYNNISTÄ VIIMEISTELLÄKSESI"
-
-msgid "INPUT MANUALLY"
-msgstr "SYÖTÄ MANUAALISESTI"
-
-msgid "ALREADY CONNECTED"
-msgstr ""
-
-msgid "dim"
-msgstr "himmennä"
-
-msgid "black"
-msgstr "musta"
-
-msgid "random video"
-msgstr "satunnainen video"
-
-msgid "slideshow"
-msgstr "diaesitys"
-
-msgid "suspend"
-msgstr "valmiustila"
-
-msgid "always"
-msgstr "aina"
-
-msgid "start & end"
-msgstr ""
-
-msgid "never"
-msgstr "ei koskaan"
-
-msgid "none"
-msgstr "ei mitään"
-
-msgid "systems"
-msgstr ""
-
-msgid "random"
-msgstr ""
-
-msgid "SCREENSAVER SETTINGS"
-msgstr "NÄYTÖNSÄÄSTÄJÄN ASETUKSET"
-
-msgid "START SCREENSAVER AFTER"
-msgstr "KÄYNNISTÄ NÄYTÖN SÄÄSTÄJÄ"
-
-msgid "SCREENSAVER TYPE"
-msgstr "NÄYTÖNSÄÄSTÄJÄN TYYPPI"
-
-msgid "STOP MUSIC ON SCREENSAVER"
-msgstr "PYSÄYTÄ MUSIIKKI NÄYTÖNSÄÄSTÄJÄN AIKANA"
-
-msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
-msgstr "SATUNNAISEN VIDEONÄYTÖNSÄÄSTÄJÄN ASETUKSET"
-
-msgid "VIDEO DURATION (SECS)"
-msgstr "VIDEON KESTO (SEKUNTTEINA)"
-
-msgid "USE OMX PLAYER FOR SCREENSAVER"
-msgstr ""
-
-msgid "SHOW GAME INFO"
-msgstr "NÄYTÄ PELIN TIEDOT"
-
-msgid "SHOW DATE TIME"
-msgstr ""
-
-msgid "DATE FORMAT"
-msgstr ""
-
-msgid "TIME FORMAT"
-msgstr ""
-
-msgid "USE MARQUEE AS GAME INFO"
-msgstr ""
-
-msgid "DECORATION SET USED"
-msgstr ""
-
-msgid "STRETCH VIDEOS"
-msgstr "VENYTÄ VIDEOT"
-
-msgid "MUTE VIDEO AUDIO"
-msgstr "MYKISTÄ VIDEON ÄÄNET"
-
-msgid "SCREENSAVER CONTROLS"
-msgstr "NÄYTÖNSÄÄSTÄJÄN OHJAUS"
-
-msgid "USE CUSTOM VIDEOS"
-msgstr "KÄYTÄ MUKAUTETTUJA VIDEOITA"
-
-msgid "CUSTOM VIDEO DIRECTORY"
-msgstr "MUKAUTETTU VIDEON HAKEMISTO"
-
-msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "KÄYTÄ MUKAUTETUN HAKEMISTON ALIHAKEMISTOISSA OLEVIA VIDEOITA"
-
-msgid "CUSTOM VIDEO FILE EXTENSIONS"
-msgstr "MUKAUTETUT VIDEOIDEN TIEDOSTOPÄÄTTEET"
-
-msgid "SLIDESHOW SCREENSAVER SETTINGS"
-msgstr "NÄYTÖNSÄÄSTÄJÄN KUVAESITYKSEN ASETUKSET"
-
-msgid "IMAGE DURATION (SECS)"
-msgstr "KUVAN KESTO (SEKUNNEISSA)"
-
-msgid "STRETCH IMAGES"
-msgstr "VENYTÄ KUVAT"
-
-msgid "USE CUSTOM IMAGES"
-msgstr "KÄYTÄ MUKAUTETTUJA KUVIA"
-
-msgid "CUSTOM IMAGE DIRECTORY"
-msgstr "MUKAUTETTU KUVA HAKEMISTO"
-
-msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
-msgstr "KÄYTÄ MUKAUTETUN HAKEMISTON ALIHAKEMISTOISSA OLEVIA KUVIA"
-
-msgid "CUSTOM IMAGE FILE EXTENSIONS"
-msgstr "MUKAUTETUT KUVIEN TIEDOSTOPÄÄTTEET"
-
 msgid "GAME COLLECTION SETTINGS"
 msgstr "PELIKOKOELMAN ASETUKSET"
 
@@ -1205,6 +1087,9 @@ msgstr "LUO UUSI MUOKATTAVA KOKOELMA"
 msgid "CREATE NEW DYNAMIC COLLECTION"
 msgstr "LUO UUSI DYNAAMINEN KOKOELMA"
 
+msgid "OPTIONS"
+msgstr "ASETUKSET"
+
 msgid "SORT COLLECTIONS AND SYSTEMS"
 msgstr "LAJITTELE KOKOELMAT JA JÄRJESTELMÄT"
 
@@ -1231,6 +1116,9 @@ msgstr "JÄRJESTELE JÄRJESTELMÄT"
 
 msgid "START ON SYSTEM"
 msgstr "ALOITA JÄRJESTELMÄSTÄ"
+
+msgid "NONE"
+msgstr "EI MITÄÄN"
 
 msgid "RESTORE LAST SELECTED"
 msgstr "ALOITA VIIMEKSI KÄYTETYSTÄ"
@@ -1259,9 +1147,6 @@ msgstr ""
 msgid "UPDATE GAMELISTS"
 msgstr "PÄIVITÄ PELILISTA"
 
-msgid "Loading..."
-msgstr "Ladataan…"
-
 msgid "SELECT COLLECTIONS"
 msgstr "VALITSE KOKOELMAT"
 
@@ -1286,76 +1171,6 @@ msgstr "DYNAAMISET KOKELMAT"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "MUKAUTETUT PELIKOKOELMAT"
 
-msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
-
-msgid "RETROACHIEVEMENTS SETTINGS"
-msgstr "RETROACHIEVEMENTS-ASETUKSET"
-
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
-
-msgid "HARDCORE MODE"
-msgstr "HARDCORE-TILA"
-
-msgid "POINTS"
-msgstr ""
-
-#, c-format
-msgid "%d%% complete"
-msgstr ""
-
-msgid "PTS"
-msgstr ""
-
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "TÄLLÄ PELILLÄ EI OLE SAAVUTUKSIA VIELÄ"
-
-msgid "SECTION"
-msgstr ""
-
-msgid "LAUNCH"
-msgstr "KÄYNNISTÄ"
-
-msgid "CONTENT DOWNLOADER"
-msgstr "SISÄLLÖN LATAAJA"
-
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "VALITSE SISÄLTÖÄ ASENNETTAVAKSI/POISTETTAVAKSI"
-
-msgid "UPDATE INSTALLED CONTENT"
-msgstr "PÄIVITÄ ASENNETTU SISÄLTÖ"
-
-msgid "No items"
-msgstr "Ei kohteita"
-
-msgid "MISC"
-msgstr ""
-
-msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr "POISTO LISÄTTY JONOON"
-
-msgid "NO MISSING BIOS FILES"
-msgstr "EI PUUTTUVIA BIOS-TIEDOSTOJA"
-
-msgid "MISSING BIOS CHECK"
-msgstr "TARKISTA PUUTTUVAT BIOS-TIEDOSTOT**"
-
-msgid "Installed systems"
-msgstr ""
-
-msgid "All"
-msgstr "Kaikki"
-
-msgid "refresh"
-msgstr ""
-
-msgid "NO MISSING BIOS"
-msgstr "EI PUUTTUVAA BIOS:TA"
-
 msgid "Unable to download"
 msgstr ""
 
@@ -1377,8 +1192,26 @@ msgstr ""
 msgid "LIVE"
 msgstr ""
 
+msgid "CONTROL CENTER"
+msgstr ""
+
 msgid "CHOOSE"
 msgstr "VALITSE"
+
+msgid "SELECT"
+msgstr "VALITSE"
+
+msgid "CONNECT A CONTROLLER"
+msgstr ""
+
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr ""
+
+msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
+msgstr ""
+
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 msgid "CONTROLLER SETTINGS"
 msgstr "OHJAIMEN ASETUKSET"
@@ -1427,6 +1260,81 @@ msgstr ""
 msgid "WHITE"
 msgstr "VALKOINEN"
 
+msgid "OVERLAYS"
+msgstr ""
+
+msgid "BRIGHTNESS CYCLE"
+msgstr ""
+
+msgid "EXIT"
+msgstr ""
+
+msgid "PAUSE"
+msgstr ""
+
+msgid "MENU"
+msgstr "VALIKKO"
+
+msgid "FILES"
+msgstr "TIEDOSTOT"
+
+msgid "COIN"
+msgstr ""
+
+msgid "FAST FORWARD"
+msgstr ""
+
+msgid "NEXT DISK"
+msgstr ""
+
+msgid "NEXT SLOT"
+msgstr ""
+
+msgid "PREVIOUS SLOT"
+msgstr ""
+
+msgid "RESET"
+msgstr "TYHJENNÄ"
+
+msgid "SAVE STATE"
+msgstr ""
+
+msgid "RESTORE STATE"
+msgstr ""
+
+msgid "REWIND"
+msgstr "TAKAISIN KELAUS"
+
+msgid "SCREEN LAYOUT"
+msgstr ""
+
+msgid "SCREENSHOT"
+msgstr "KUVAKAAPPAUS"
+
+msgid "SWAP SCREEN"
+msgstr ""
+
+msgid "TRANSLATION"
+msgstr ""
+
+msgid "VOLUME DOWN"
+msgstr ""
+
+msgid "VOLUME UP"
+msgstr ""
+
+msgid "VOLUME MUTE"
+msgstr ""
+
+msgid "START RECORDING"
+msgstr ""
+
+msgid "STOP RECORDING"
+msgstr ""
+
+msgid "KEYBOARD TOGGLE"
+msgstr ""
+
 msgid "SINDEN GUN SETTINGS"
 msgstr ""
 
@@ -1448,7 +1356,42 @@ msgstr "YHDISTÄ BLUETOOTH-OHJAIMET AUTOMAATTISESTI"
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "YHDISTÄ BLUETOOTH-LAITE AUTOMAATTISESTI"
 
+msgid "NAVIGATION"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr ""
+
+msgid "Switches the South and East buttons' functionality"
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr ""
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+
+msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
+msgstr "OHJAA EMULATIONSTATIONIA PELKÄLLÄ OHJAUSSAUVALLA"
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
+msgstr ""
+
+msgid "GUN MOVE TOLERENCE"
+msgstr ""
+
 msgid "DISPLAY OPTIONS"
+msgstr ""
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
 msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
@@ -1476,6 +1419,9 @@ msgid "RESTRICT JOYSTICKS HOTKEYS TO EXIT"
 msgstr ""
 
 msgid "GLOBAL HOTKEYS"
+msgstr ""
+
+msgid "KEYBOARDTOPADS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1514,6 +1460,9 @@ msgstr ""
 msgid "COLOR PRESET"
 msgstr ""
 
+msgid "CUSTOM"
+msgstr ""
+
 msgid "LED BRIGHTNESS"
 msgstr ""
 
@@ -1522,6 +1471,9 @@ msgstr "oletus"
 
 msgid "NOT CONNECTED"
 msgstr "EI YHDISTETTY"
+
+msgid "SETTINGS"
+msgstr "ASETUKSET"
 
 msgid "CONTROLLER MAPPING"
 msgstr "OHJAIMEN KARTOITUKSET"
@@ -1672,6 +1624,9 @@ msgstr ""
 msgid "BORDER SIZE"
 msgstr ""
 
+msgid "AUTO"
+msgstr "AUTOMAATTINEN"
+
 msgid "THIN"
 msgstr "OHUT"
 
@@ -1777,6 +1732,18 @@ msgstr ""
 msgid "RIGHT"
 msgstr ""
 
+msgid "FAVORITE SONGS"
+msgstr "SUOSIKKIKAPPALEET"
+
+msgid "FILE BROWSER"
+msgstr "TIEDOSTOSELAIN"
+
+msgid "PARENT FOLDER"
+msgstr "YLÄTASON KANSION"
+
+msgid "SCREENSHOTS FOLDER"
+msgstr "KUVAKAAPPAUSTEN KANSION"
+
 msgid "MONTH"
 msgstr ""
 
@@ -1864,6 +1831,9 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
 msgid "DELETE APP"
 msgstr ""
 
@@ -1877,6 +1847,11 @@ msgid "THIS APP IS RUNNING"
 msgstr ""
 
 msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
 msgstr ""
 
 msgid ""
@@ -1939,6 +1914,21 @@ msgstr ""
 msgid "SCRAPE APP"
 msgstr ""
 
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
+msgstr ""
+
+msgid "MARK AS GAME"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
+
+msgid "SCRAPE"
+msgstr "ETSI TIETOA"
+
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "MUOKAA OHJAIMESTA-NÄPPÄIMISTÖÖN PROFIILIA"
 
@@ -1969,11 +1959,26 @@ msgstr "OLETKO VARMA ETTÄ HALUAT POISTAA TÄMÄN KOHTEEN?"
 msgid "INPUT"
 msgstr "SYÖTE"
 
+msgid "FILTER GAMELIST BY"
+msgstr ""
+
+msgid "EDIT DYNAMIC COLLECTION FILTERS"
+msgstr ""
+
+msgid "RESET ALL FILTERS"
+msgstr "POISTA KAIKKI SUODATTIMET"
+
+msgid "FIND GAMES"
+msgstr "ETSI PELEJÄ"
+
+msgid "SYSTEMS"
+msgstr "JÄRJESTELMÄT"
+
 msgid "VIEW OPTIONS"
 msgstr "NÄYTÄ ASETUKSET"
 
-msgid "NAVIGATION"
-msgstr ""
+msgid "go back"
+msgstr "mene takaisin"
 
 msgid "OTHER FILTERS"
 msgstr "MUUT SUODATTIMET"
@@ -2014,7 +2019,142 @@ msgstr "NOLLAA SUODATTIMET"
 msgid "FILTER GAMES BY TEXT"
 msgstr "SUODATA PELEJÄ TEKSTILLÄ"
 
+msgid "Loading..."
+msgstr "Ladataan…"
+
+msgid "dim"
+msgstr "himmennä"
+
+msgid "black"
+msgstr "musta"
+
+msgid "random video"
+msgstr "satunnainen video"
+
+msgid "slideshow"
+msgstr "diaesitys"
+
+msgid "suspend"
+msgstr "valmiustila"
+
+msgid "always"
+msgstr "aina"
+
+msgid "start & end"
+msgstr ""
+
+msgid "never"
+msgstr "ei koskaan"
+
+msgid "none"
+msgstr "ei mitään"
+
+msgid "systems"
+msgstr ""
+
+msgid "random"
+msgstr ""
+
+msgid "SCREENSAVER SETTINGS"
+msgstr "NÄYTÖNSÄÄSTÄJÄN ASETUKSET"
+
+msgid "START SCREENSAVER AFTER"
+msgstr "KÄYNNISTÄ NÄYTÖN SÄÄSTÄJÄ"
+
+msgid "SCREENSAVER TYPE"
+msgstr "NÄYTÖNSÄÄSTÄJÄN TYYPPI"
+
+msgid "STOP MUSIC ON SCREENSAVER"
+msgstr "PYSÄYTÄ MUSIIKKI NÄYTÖNSÄÄSTÄJÄN AIKANA"
+
+msgid "RANDOM VIDEO SCREENSAVER SETTINGS"
+msgstr "SATUNNAISEN VIDEONÄYTÖNSÄÄSTÄJÄN ASETUKSET"
+
+msgid "VIDEO DURATION (SECS)"
+msgstr "VIDEON KESTO (SEKUNTTEINA)"
+
+msgid "USE OMX PLAYER FOR SCREENSAVER"
+msgstr ""
+
+msgid "SHOW GAME INFO"
+msgstr "NÄYTÄ PELIN TIEDOT"
+
+msgid "SHOW DATE TIME"
+msgstr ""
+
+msgid "DATE FORMAT"
+msgstr ""
+
+msgid "TIME FORMAT"
+msgstr ""
+
+msgid "USE MARQUEE AS GAME INFO"
+msgstr ""
+
+msgid "DECORATION SET USED"
+msgstr ""
+
+msgid "STRETCH VIDEOS"
+msgstr "VENYTÄ VIDEOT"
+
+msgid "MUTE VIDEO AUDIO"
+msgstr "MYKISTÄ VIDEON ÄÄNET"
+
+msgid "SCREENSAVER CONTROLS"
+msgstr "NÄYTÖNSÄÄSTÄJÄN OHJAUS"
+
+msgid "USE CUSTOM VIDEOS"
+msgstr "KÄYTÄ MUKAUTETTUJA VIDEOITA"
+
+msgid "CUSTOM VIDEO DIRECTORY"
+msgstr "MUKAUTETTU VIDEON HAKEMISTO"
+
+msgid "USE VIDEOS IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "KÄYTÄ MUKAUTETUN HAKEMISTON ALIHAKEMISTOISSA OLEVIA VIDEOITA"
+
+msgid "CUSTOM VIDEO FILE EXTENSIONS"
+msgstr "MUKAUTETUT VIDEOIDEN TIEDOSTOPÄÄTTEET"
+
+msgid "SLIDESHOW SCREENSAVER SETTINGS"
+msgstr "NÄYTÖNSÄÄSTÄJÄN KUVAESITYKSEN ASETUKSET"
+
+msgid "IMAGE DURATION (SECS)"
+msgstr "KUVAN KESTO (SEKUNNEISSA)"
+
+msgid "STRETCH IMAGES"
+msgstr "VENYTÄ KUVAT"
+
+msgid "USE CUSTOM IMAGES"
+msgstr "KÄYTÄ MUKAUTETTUJA KUVIA"
+
+msgid "CUSTOM IMAGE DIRECTORY"
+msgstr "MUKAUTETTU KUVA HAKEMISTO"
+
+msgid "USE IMAGES IN SUBFOLDERS OF CUSTOM DIRECTORY"
+msgstr "KÄYTÄ MUKAUTETUN HAKEMISTON ALIHAKEMISTOISSA OLEVIA KUVIA"
+
+msgid "CUSTOM IMAGE FILE EXTENSIONS"
+msgstr "MUKAUTETUT KUVIEN TIEDOSTOPÄÄTTEET"
+
+msgid "INDEX GAMES"
+msgstr ""
+
+msgid "GAMES TO INDEX"
+msgstr ""
+
+msgid "ALL"
+msgstr "KAIKKI"
+
+msgid "ONLY MISSING"
+msgstr ""
+
+msgid "SYSTEMS INCLUDED"
+msgstr "SISÄLLETYT JÄRJESTELMÄT"
+
 msgid "MOVE"
+msgstr ""
+
+msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
 msgid "DO NOT TURN OFF THIS DEVICE"
@@ -2041,6 +2181,73 @@ msgstr ""
 msgid "check the system/logs directory"
 msgstr ""
 
+msgid "INSTALL ON A NEW DISK"
+msgstr "ASENNA UUDELLE LEVYLLE"
+
+msgid "TARGET ARCHITECTURE"
+msgstr "KOHDE ARKKITEHTUURI"
+
+msgid "ARE YOU SURE?"
+msgstr "OLETKO VARMA?"
+
+msgid "NETWORK REQUIRED"
+msgstr "VERKKOYHTEYS VAADITAAN"
+
+msgid "INVALID PARAMETERS"
+msgstr "VIRHEELLISET ARVOT"
+
+msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
+msgstr ""
+
+msgid "THIS DISK CONTAINS ANDROID"
+msgstr ""
+
+msgid ""
+"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
+"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
+"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
+"AND WILL START AS A NEWLY RESET DEVICE."
+msgstr ""
+
+msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgstr ""
+
+msgid "CONTINUE?"
+msgstr ""
+
+msgid "ANDROID"
+msgstr ""
+
+msgid "ANDROID STORAGE SIZE"
+msgstr ""
+
+msgid "Android user data is erased, Batocera uses the rest."
+msgstr ""
+
+msgid "DATA"
+msgstr ""
+
+msgid "COPY FROM THE SD CARD"
+msgstr ""
+
+msgid "EVERYTHING"
+msgstr ""
+
+msgid "SETTINGS AND BIOS ONLY"
+msgstr ""
+
+msgid "NOTHING"
+msgstr ""
+
+msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
+msgstr ""
+
+msgid "START THE INSTALL?"
+msgstr ""
+
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "OHJAIMESTA-NÄPPÄIMISTÖÖN ASETUKSET"
 
@@ -2052,6 +2259,18 @@ msgstr "TALLENNA"
 
 msgid "DELETE"
 msgstr "POISTA"
+
+msgid "PLAYER 1"
+msgstr "PELAAJA 1"
+
+msgid "PLAYER 2"
+msgstr "PELAAJA 2"
+
+msgid "PLAYER 3"
+msgstr "PELAAJA 3"
+
+msgid "PLAYER 4"
+msgstr "PELAAJA 4"
 
 msgid "COMBINATIONS"
 msgstr "YHDISTELMÄT"
@@ -2076,6 +2295,30 @@ msgstr "POISTA KARTOITUS"
 
 msgid "SAVE CHANGES?"
 msgstr "TALLENNA MUUTOKSET?"
+
+msgid "ADD COMBINATION KEY"
+msgstr ""
+
+msgid "HOTKEYS"
+msgstr ""
+
+msgid "KEYS DEFINED BUT JOYSTICK NOT NAMED"
+msgstr ""
+
+msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
+msgstr ""
+
+msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
+msgstr ""
+
+msgid "JOYSTICK NAME"
+msgstr ""
+
+msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
+msgstr ""
+
+msgid "KEY ASSIGNED TWICE"
+msgstr ""
 
 msgid "fade"
 msgstr "häivytä"
@@ -2199,6 +2442,9 @@ msgstr "MYYJÄ"
 msgid "RENDERER"
 msgstr "RENDERÖIJÄ"
 
+msgid "VERSION"
+msgstr "VERSIO"
+
 msgid "SHADERS"
 msgstr "VARJOSTIMET"
 
@@ -2217,13 +2463,10 @@ msgstr "korkeintaan 640x480"
 msgid "MAIN MENU"
 msgstr "PÄÄVALIKKO"
 
+msgid "ANDROID SETTINGS"
+msgstr ""
+
 msgid "OPEN GAME"
-msgstr ""
-
-msgid "HOME"
-msgstr ""
-
-msgid "GAMES LIBRARY"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -2235,13 +2478,10 @@ msgstr "KÄYTTÖLIITTYMÄN ASETUKSET"
 msgid "SOUND SETTINGS"
 msgstr "ÄÄNIASETUKSET"
 
-msgid "CONFIGURE INPUT"
-msgstr "MÄÄRITTELE SYÖTE"
+msgid "NETWORK SETTINGS"
+msgstr "VERKKOASETUKSET"
 
-msgid "EMULATOR SETTINGS"
-msgstr "EMULAATTORIN ASETUKSET"
-
-msgid "ROMM"
+msgid "ACCOUNTS"
 msgstr ""
 
 msgid "UPDATES & DOWNLOADS"
@@ -2250,22 +2490,28 @@ msgstr "PÄIVITYKSET JA LATAUKSET"
 msgid "SYSTEM SETTINGS"
 msgstr "JÄRJESTELMÄN ASETUKSET"
 
+msgid "INFORMATION"
+msgstr "JÄRJESTELMÄN TIEDOT"
+
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "AVAA KÄYTTÖLIITTYMÄTILA"
 
 msgid "QUIT"
 msgstr "LOPETA"
 
-msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
-msgstr "OLETKO VARMA ETTÄ HALUAT MUOKATA SYÖTETTÄ?"
-
 msgid "ENTER THE CODE NOW TO UNLOCK"
 msgstr "AVATAKSESI, SYÖTÄ KOODI NYT"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "NETPLAY SETTINGS"
+msgstr "VERKKOPELIN ASETUKSET"
+
+msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "ROMM"
+msgstr ""
+
+msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
 msgid "REALLY UPDATE GAMELISTS?"
@@ -2288,15 +2534,6 @@ msgstr "TALLENNA NYKYINEN KAPPALE SUOSIKKISOITTOLISTAAN"
 
 msgid "LAUNCH SCREENSAVER"
 msgstr "KÄYNNISTÄ NÄYTÖNSÄÄSTÄJÄ"
-
-msgid "VIEW USER MANUAL"
-msgstr "NÄYTÄ OHJEKIRJA"
-
-msgid "DISABLE PLANE MODE"
-msgstr ""
-
-msgid "ENABLE PLANE MODE"
-msgstr ""
 
 msgid "REALLY QUIT?"
 msgstr "LOPETETAANKO?"
@@ -2375,8 +2612,41 @@ msgstr "KORISTE LAJITELMA"
 msgid "Current setting"
 msgstr "Nykyinen asetus"
 
-msgid "TOOLS"
-msgstr "TYÖKALUT"
+msgid "MAINTENANCE"
+msgstr ""
+
+msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
+msgstr "SIIVOA PELILISTA JA POISTA TARPEETTOMAT MEDIAT"
+
+msgid "Remove unused entries, and clean references to missing medias."
+msgstr ""
+
+msgid "Cleaning"
+msgstr "Siivotaan"
+
+msgid "RESET GAMELISTS USAGE DATA"
+msgstr ""
+
+msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
+msgstr ""
+
+msgid "RESET FILE EXTENSIONS"
+msgstr "NOLLAA KAIKKI TIEDOSTOPÄÄTTEET"
+
+msgid "Reset customized file extensions filters to default."
+msgstr ""
+
+msgid "REDETECT ALL GAMES' LANG/REGION"
+msgstr "TUNNISTA UUDELLEEN KAIKKIEN PELIEN KIELI/ALUE"
+
+msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
+msgstr "ETSI KAIKKI PELIT JOTKA TUKEVAT VERKKOPELIÄ/SAAVUTUKSIA"
+
+msgid "GAMES"
+msgstr ""
+
+msgid "SCRAPER"
+msgstr "TIEDONETSIJÄ"
 
 msgid "RETROACHIEVEMENTS"
 msgstr "RETROACHIEVEMENTS"
@@ -2524,12 +2794,6 @@ msgstr ""
 msgid "PER SYSTEM ADVANCED CONFIGURATION"
 msgstr "EDISTYNEET JÄRJESTELMÄKOHTAISET ASETUKSET"
 
-msgid "Emulator"
-msgstr "Emulaattori"
-
-msgid "Core"
-msgstr "Ydin"
-
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "TALLENNA/LATAA PELI AUTOMAATTISESTI KÄYNNISTYKSESSÄ"
 
@@ -2569,7 +2833,23 @@ msgstr "ALOITA TÄMÄ PELI KÄYNNISTYESSÄ"
 msgid "Runner"
 msgstr ""
 
-msgid "UPDATE THE SYSTEM"
+msgid "UPDATES"
+msgstr ""
+
+msgid "CHECK FOR UPDATES"
+msgstr "TARKISTA SAATAVAT PÄIVITYKSET"
+
+msgid "CHECK FOR UPDATES AT STARTUP"
+msgstr ""
+
+msgid "Says when there is a new version. Nothing is installed without asking."
+msgstr ""
+
+msgid "ALLOW PRERELEASES"
+msgstr ""
+
+msgid ""
+"Also the versions that are still being tested: newer, but they may fail."
 msgstr ""
 
 msgid "DOWNLOADS"
@@ -2580,9 +2860,6 @@ msgstr "TEEMAT"
 
 msgid "SOFTWARE UPDATES"
 msgstr "OHJELMISTOPÄIVITYKSET"
-
-msgid "CHECK FOR UPDATES"
-msgstr "TARKISTA SAATAVAT PÄIVITYKSET"
 
 msgid "UPDATE TYPE"
 msgstr "PÄIVITYKSEN TYYPPI"
@@ -2626,8 +2903,17 @@ msgstr ""
 msgid "DOWNLOAD STATUS"
 msgstr ""
 
+msgid "ALREADY CONNECTED"
+msgstr ""
+
+msgid "CONNECTED"
+msgstr "YHDISTETTY"
+
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
+msgstr ""
+
+msgid "WI-FI NETWORKS"
 msgstr ""
 
 msgid "ADD A WI-FI NETWORK"
@@ -2636,8 +2922,14 @@ msgstr ""
 msgid "WI-FI SSID"
 msgstr "WI-FI:N SSID"
 
+msgid "WI-FI KEY"
+msgstr "WI-FI:N SALASANA"
+
 msgid "USE"
 msgstr ""
+
+msgid "IP ADDRESS"
+msgstr "IP-OSOITE"
 
 msgid "INTERNET STATUS"
 msgstr "INTERNET-YHTEYDEN TILA"
@@ -2645,8 +2937,14 @@ msgstr "INTERNET-YHTEYDEN TILA"
 msgid "SHOW NETWORK INDICATOR"
 msgstr "NÄYTÄ VERKKOYHTEYDEN KUVAKE"
 
+msgid "PLANE MODE"
+msgstr ""
+
 msgid "HOSTNAME"
 msgstr "ISÄNTÄNIMI"
+
+msgid "ENABLE WI-FI"
+msgstr "OTA WI-FI KÄYTTÖÖN"
 
 msgid "WI-FI COUNTRY"
 msgstr ""
@@ -2718,6 +3016,9 @@ msgid "ACCOUNT"
 msgstr ""
 
 msgid "LINK ACCOUNT"
+msgstr ""
+
+msgid "THE SERVICE DID NOT ANSWER"
 msgstr ""
 
 msgid "LINKED AS"
@@ -2832,6 +3133,9 @@ msgstr ""
 msgid "FPS LIMIT"
 msgstr ""
 
+msgid "FORCE SMALL SCREEN THEMING"
+msgstr ""
+
 msgid "OVERSCAN"
 msgstr "YLISKANNAUS"
 
@@ -2845,6 +3149,9 @@ msgstr ""
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "KÄYTÄ OMX-SOITINTA (LAITTEISTO KIIHDYTETTY)"
+
+msgid "TOOLS"
+msgstr "TYÖKALUT"
 
 msgid "STOP LAUNCHING THIS GAME AT STARTUP"
 msgstr "LOPETA TÄMÄN PELIN KÄYNNISTYS JÄRJESTELMÄN KÄYNNISTYESSÄ"
@@ -2880,53 +3187,8 @@ msgstr "TUKITIEDOSTON LUOMINEN EPÄONNISTUI"
 msgid "FORMAT A DISK"
 msgstr "ALUSTA LEVY"
 
-msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
-msgstr "SIIVOA PELILISTA JA POISTA TARPEETTOMAT MEDIAT"
-
-msgid "Remove unused entries, and clean references to missing medias."
-msgstr ""
-
-msgid "Cleaning"
-msgstr "Siivotaan"
-
-msgid "RESET GAMELISTS USAGE DATA"
-msgstr ""
-
-msgid "Reset values of GameTime, PlayCount and LastPlayed metadata."
-msgstr ""
-
-msgid "RESET FILE EXTENSIONS"
-msgstr "NOLLAA KAIKKI TIEDOSTOPÄÄTTEET"
-
-msgid "Reset customized file extensions filters to default."
-msgstr ""
-
-msgid "REDETECT ALL GAMES' LANG/REGION"
-msgstr "TUNNISTA UUDELLEEN KAIKKIEN PELIEN KIELI/ALUE"
-
-msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
-msgstr "ETSI KAIKKI PELIT JOTKA TUKEVAT VERKKOPELIÄ/SAAVUTUKSIA"
-
 msgid "CLEAR CACHES"
 msgstr "TYHJENNÄ VÄLIMUISTI"
-
-msgid "DISPLAY SETTINGS"
-msgstr ""
-
-msgid "MENU FONT SCALE"
-msgstr ""
-
-msgid "FONT SCALE"
-msgstr ""
-
-msgid "THEME FONT SCALE"
-msgstr ""
-
-msgid "FULL SCREEN MENUS"
-msgstr ""
-
-msgid "FORCE SMALL SCREEN THEMING"
-msgstr ""
 
 msgid "DATA MANAGEMENT"
 msgstr ""
@@ -2959,6 +3221,22 @@ msgid ""
 "filename to use."
 msgstr ""
 
+msgid "HOME"
+msgstr ""
+
+msgid "HOME VIEW"
+msgstr ""
+
+msgid ""
+"A first screen with tiles, the apps, the screenshots and the statistics."
+msgstr ""
+
+msgid "RESET TILES"
+msgstr ""
+
+msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgstr ""
+
 msgid "USER INTERFACE"
 msgstr "KÄYTTÖLIITTYMÄ"
 
@@ -2971,9 +3249,6 @@ msgstr ""
 msgid "QUICK JUMP LETTER"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "NÄYTTÖNÄPPÄIMISTÖ"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "PIILOTA EMULATIONSTATION KUN PELIÄ AJETAAN"
 
@@ -2981,43 +3256,6 @@ msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr ""
 
 msgid "COMPLETE QUIT MENU"
-msgstr ""
-
-msgid "RETROARCH MENU DRIVER"
-msgstr "RETROARCHIN VALIKON AJURI"
-
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr ""
-
-msgid "Switches the South and East buttons' functionality"
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr ""
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-
-msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
-msgstr "OHJAA EMULATIONSTATIONIA PELKÄLLÄ OHJAUSSAUVALLA"
-
-msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr ""
-
-msgid "Move the right stick up/down to raise or lower the audio volume."
-msgstr ""
-
-msgid "GUN MOVE TOLERENCE"
 msgstr ""
 
 msgid "ENABLE PS3 CONTROLLER SUPPORT"
@@ -3031,15 +3269,6 @@ msgstr ""
 
 msgid "OPTIMIZATIONS"
 msgstr "OPTIMOINNIT"
-
-msgid "PRELOAD UI ELEMENTS ON BOOT"
-msgstr "ESILATAA KÄYTTÖLIITTYMÄN ELEMENTIT KÄYNNISTYESSÄ"
-
-msgid ""
-"Reduces lag when entering gamelists from the system menu, increases boot time"
-msgstr ""
-"Vähentää nykimistä kun siirrytään pelilistoihin järjestelmän valikosta, "
-"mutta kasvattaa käynnistysaikaa."
 
 msgid "PRELOAD METADATA MEDIA ON BOOT"
 msgstr "ESILATAA SISÄLLÖN METATIEDOT KÄYNNISTYKSESSÄ"
@@ -3060,9 +3289,6 @@ msgid ""
 "files."
 msgstr ""
 
-msgid "THREADED LOADING"
-msgstr "SÄIKEYTETTY LATAAMINEN"
-
 msgid "ASYNC IMAGE LOADING"
 msgstr ""
 
@@ -3081,8 +3307,8 @@ msgstr "KÄYTTÖLIITTYMÄN KEHITTÄJÄASETUKSET"
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "UUDELLEEN KÄYNNISTYS VAADITAAN UUDEN KOKOONPANON KÄYTTÖÖN OTTAMISEKSI"
 
-msgid "LANGUAGE (REGION)"
-msgstr "KIELI (ALUE)"
+msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
 
 msgid "KEYBOARD LAYOUT"
 msgstr ""
@@ -3100,9 +3326,6 @@ msgstr "VALITSE AIKAVYÖHYKKEESI"
 
 msgid "TIME ZONE"
 msgstr "AIKAVYÖHYKE"
-
-msgid "SHOW CLOCK IN 12-HOUR FORMAT"
-msgstr "NÄYTÄ KELLO 12 TUNNIN MUODOSSA"
 
 msgid "POWER SAVING MODE"
 msgstr "VIRRANSÄÄSTÖTILA"
@@ -3143,9 +3366,6 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "KODI INTEGRATION"
-msgstr ""
-
-msgid "ENABLE ROMM INTEGRATION"
 msgstr ""
 
 msgid "HARDWARE"
@@ -3289,6 +3509,12 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "JÄRJESTELMÄ"
+
+msgid "VIEW USER MANUAL"
+msgstr "NÄYTÄ OHJEKIRJA"
+
 msgid "FORMAT DEVICE"
 msgstr "ALUSTA LAITE"
 
@@ -3327,12 +3553,6 @@ msgstr ""
 
 msgid "GAMELIST STYLE"
 msgstr "PELILISTAN TYYLI"
-
-msgid "basic"
-msgstr "perus"
-
-msgid "detailed"
-msgstr "yksityiskohtainen"
 
 msgid "DEFAULT GRID SIZE"
 msgstr "RUUDUKON OLETUSKOKO"
@@ -3409,6 +3629,9 @@ msgstr "TIEDOSTOPÄÄTTEET"
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr ""
 
+msgid "THERE IS NO THEME TO CONFIGURE HERE"
+msgstr ""
+
 msgid "THEME CONFIGURATION"
 msgstr "TEEMAN ASETUKSET"
 
@@ -3430,11 +3653,17 @@ msgstr ""
 msgid "THEME SET"
 msgstr "TEEMA"
 
-msgid "video"
+msgid "MENU FONT SCALE"
 msgstr ""
 
-msgid "grid"
-msgstr "ruudukko"
+msgid "FONT SCALE"
+msgstr ""
+
+msgid "THEME FONT SCALE"
+msgstr ""
+
+msgid "FULL SCREEN MENUS"
+msgstr ""
 
 msgid "LIST TRANSITION"
 msgstr "LISTAN SIIRTYMÄ"
@@ -3457,10 +3686,28 @@ msgstr ""
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "PELIN MEDIAT NOPEAN SELAAMISEN AIKANA"
 
+msgid "INDICATORS"
+msgstr ""
+
+msgid "TRANSPARENT BAR OF ANDROID"
+msgstr ""
+
+msgid "TOP OF THE SCREEN"
+msgstr ""
+
+msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
+msgstr ""
+
+msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
+msgstr ""
+
 msgid "SHOW CLOCK"
 msgstr "NÄYTÄ KELLO"
 
-msgid "ON-SCREEN HELP"
+msgid "SHOW CLOCK IN 12-HOUR FORMAT"
+msgstr "NÄYTÄ KELLO 12 TUNNIN MUODOSSA"
+
+msgid "SHOW SECONDS ON CLOCK"
 msgstr ""
 
 msgid "SHOW BATTERY STATUS"
@@ -3472,6 +3719,12 @@ msgstr "KUVAKE"
 msgid "ICON AND TEXT"
 msgstr "KUVAKE JA TEKSTI"
 
+msgid "ON-SCREEN HELP"
+msgstr ""
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "NÄYTTÖNÄPPÄIMISTÖ"
+
 msgid "SHOW FOLDERS FIRST"
 msgstr ""
 
@@ -3480,6 +3733,14 @@ msgstr "OHITA ALKUARTIKKELIT LAJITELTAESSA"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Älä huomioi 'The' ja 'A' nimen alussa."
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
 
 msgid "EDIT METADATA"
 msgstr "MUOKKAA METATIETOJA"
@@ -3512,6 +3773,31 @@ msgstr ""
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
+msgstr ""
+
+#, c-format
+msgid "LINK %s ACCOUNT"
+msgstr ""
+
+msgid "STARTING THE SERVICE..."
+msgstr ""
+
+msgid "ENTER DETAILS"
+msgstr ""
+
+msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
+msgstr ""
+
+msgid "AND ENTER THE CODE"
+msgstr ""
+
+msgid "WAITING FOR APPROVAL..."
+msgstr ""
+
+msgid "ACCOUNT LINKED"
+msgstr ""
+
+msgid "LINKING FAILED"
 msgstr ""
 
 msgid "CONNECT TO NETPLAY"
@@ -3556,6 +3842,148 @@ msgstr "LIITY PELIIN"
 msgid "WATCH GAME"
 msgstr "KATSO PELIÄ"
 
+msgid "PARIS"
+msgstr ""
+
+msgid "OSAKA"
+msgstr ""
+
+msgid "SEOUL"
+msgstr ""
+
+msgid "ENABLE NETPLAY"
+msgstr "OTA VERKKOPELI KÄYTTÖÖN"
+
+msgid "NICKNAME"
+msgstr "NIMIMERKKI"
+
+msgid "PORT"
+msgstr "PORTTI"
+
+msgid "AUTOMATICALLY CREATE LOBBY"
+msgstr ""
+
+msgid "Automatically creates a Netplay lobby when starting a game."
+msgstr ""
+
+msgid "SHOW RELAY SERVER GAMES ONLY"
+msgstr ""
+
+msgid "Relay server games have a higher chance of successful entry."
+msgstr ""
+
+msgid "SHOW UNAVAILABLE GAMES"
+msgstr "NÄYTÄ EI SAATAVILLA OLEVAT PELIT"
+
+msgid "Show rooms for games not present on this machine."
+msgstr ""
+
+msgid "GAME INDEXES"
+msgstr ""
+
+msgid "INDEX NEW GAMES AT STARTUP"
+msgstr ""
+
+msgid "USE RELAY SERVER"
+msgstr "KÄYTÄ VÄLITYSPALVELINTA"
+
+msgid "NEW YORK"
+msgstr "NEW YORK"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "MONTREAL"
+msgstr "MONTREAL"
+
+msgid "SAO PAULO"
+msgstr "SAO PAULO"
+
+msgid "CUSTOM RELAY SERVER"
+msgstr ""
+
+msgid "CONNECTING..."
+msgstr ""
+
+msgid "DISCONNECTED"
+msgstr ""
+
+msgid "CONNECTION FAILED"
+msgstr ""
+
+msgid "NO CABLE"
+msgstr ""
+
+msgid "WI-FI"
+msgstr ""
+
+msgid "NO WI-FI ADAPTER FOUND"
+msgstr ""
+
+msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
+msgstr ""
+
+msgid "CONNECTED NETWORK"
+msgstr ""
+
+msgid "AVAILABLE NETWORKS"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
+msgid "NO ETHERNET ADAPTER FOUND"
+msgstr ""
+
+#, c-format
+msgid "NO CABLE DETECTED ON '%s'."
+msgstr ""
+
+msgid "DNS"
+msgstr ""
+
+msgid "XDP DNS (DNS OVER TLS)"
+msgstr ""
+
+msgid "THE OPERATION FAILED."
+msgstr ""
+
+msgid "NO WI-FI NETWORKS FOUND"
+msgstr "WI-FI VERKKOJA EI LÖYTYNYT"
+
+msgid "SIGNAL"
+msgstr ""
+
+msgid "SECURED"
+msgstr ""
+
+msgid "SAVED"
+msgstr ""
+
+msgid "NOT SUPPORTED"
+msgstr ""
+
+msgid "SEARCHING WI-FI NETWORKS"
+msgstr "ETSITÄÄN WI-FI VERKKOJA"
+
+msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgstr ""
+
+#, c-format
+msgid "CONNECTING TO %s"
+msgstr ""
+
+#, c-format
+msgid "COULD NOT CONNECT TO '%s'."
+msgstr ""
+
+msgid "COULD NOT DISCONNECT."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT FORGET '%s'."
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr ""
@@ -3579,6 +4007,12 @@ msgstr "Sijoitus"
 
 msgid "VIEW DETAILS"
 msgstr "NÄYTÄ YKSITYSKOHDAT"
+
+msgid "USERNAME"
+msgstr "KÄYTTÄJÄNIMI"
+
+msgid "PASSWORD"
+msgstr "SALASANA"
 
 msgid "WEB API KEY"
 msgstr ""
@@ -3636,6 +4070,130 @@ msgid "UNLOCK SOUND"
 msgstr ""
 
 msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
+msgstr ""
+
+msgid "INSTALLING"
+msgstr ""
+
+msgid "SYNCING FROM ROMM"
+msgstr ""
+
+msgid "GAMES DOWNLOADED"
+msgstr ""
+
+msgid "FAILED DOWNLOADS"
+msgstr ""
+
+msgid "DOWNLOAD CANCELLED"
+msgstr ""
+
+msgid "CHECKING BIOS FILES..."
+msgstr ""
+
+msgid "BIOS FROM ROMM"
+msgstr ""
+
+msgid "BIOS FILES DOWNLOADED FROM ROMM"
+msgstr ""
+
+msgid "PAIR WITH ROMM"
+msgstr ""
+
+msgid "CONTACTING THE SERVER..."
+msgstr ""
+
+msgid "THE PAIRING REQUEST WAS DENIED"
+msgstr ""
+
+msgid "THE PAIRING CODE EXPIRED"
+msgstr ""
+
+msgid "PAIRED WITH ROMM"
+msgstr ""
+
+msgid "PAIRING FAILED"
+msgstr ""
+
+msgid "SYNCING SAVES WITH ROMM..."
+msgstr ""
+
+msgid "ROMM NOT REACHED: LOCAL SAVE USED"
+msgstr ""
+
+msgid "SAVES NOT SYNCED WITH ROMM"
+msgstr ""
+
+msgid ""
+"This in-game save was made outside hardcore mode on this device. Play it in "
+"hardcore mode anyway?"
+msgstr ""
+
+#, c-format
+msgid ""
+"This in-game save was made outside hardcore mode on %s. Play it in hardcore "
+"mode anyway?"
+msgstr ""
+
+msgid "PLAY"
+msgstr ""
+
+msgid "another device"
+msgstr ""
+
+#, c-format
+msgid ""
+"This session replaced the autosave from %s without starting from it. Which "
+"autosave do you keep?"
+msgstr ""
+
+msgid "THIS SESSION'S"
+msgstr ""
+
+msgid "THE OTHER ONE"
+msgstr ""
+
+msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
+msgstr ""
+
+msgid "PLAY ANYWAY"
+msgstr ""
+
+msgid "REPLACE A HARDCORE SAVE?"
+msgstr ""
+
+msgid "SAVE CONFLICT"
+msgstr ""
+
+msgid "REPLACE THE HARDCORE SAVE"
+msgstr ""
+
+msgid "The hardcore save stays in RomM's history."
+msgstr ""
+
+msgid "USE THE CLOUD SAVE"
+msgstr ""
+
+#, c-format
+msgid "From %s. Yours is kept as a backup."
+msgstr ""
+
+msgid "KEEP THIS DEVICE'S SAVE"
+msgstr ""
+
+msgid "It becomes the latest; the other one stays in history."
+msgstr ""
+
+msgid "KEEP BOTH"
+msgstr ""
+
+msgid "This device's save goes on in a channel of its own."
+msgstr ""
+
+#, c-format
+msgid "From %s."
+msgstr ""
+
+msgid "PLAY WITHOUT SYNCING"
 msgstr ""
 
 msgid "NOT PAIRED"
@@ -3766,9 +4324,6 @@ msgid "FILES REMOVED"
 msgstr ""
 
 msgid "SPACE FREED"
-msgstr ""
-
-msgid "MAINTENANCE"
 msgstr ""
 
 msgid "FULL RESYNC"
@@ -3907,6 +4462,96 @@ msgstr "LOHKO"
 msgid "COPY TO FREE SLOT"
 msgstr "KOPIOI VAPAASEEN LOHKOON"
 
+msgid "RESOURCES"
+msgstr ""
+
+msgid "FILTERS"
+msgstr "SUODATTIMET"
+
+msgid "GAMES TO SCRAPE FOR"
+msgstr "ETSI TIETOA PELEILLE"
+
+msgid "GAMES MISSING ANY MEDIA"
+msgstr "JOISTA PUUTTUU MEDIAA"
+
+msgid "GAMES MISSING ALL MEDIA"
+msgstr "JOISTA PUUTTUU KAIKKI MEDIA"
+
+msgid "IGNORE RECENTLY SCRAPED GAMES"
+msgstr "OHITA HILJATTAIN ETSITYT PELIT"
+
+msgid "LAST DAY"
+msgstr "EILEN"
+
+msgid "LAST WEEK"
+msgstr "VIIME VIIKOLLA"
+
+msgid "LAST 15 DAYS"
+msgstr "VIIMEISEN 15 PÄIVÄN AIKANA"
+
+msgid "LAST MONTH"
+msgstr "VIIME KUUSSA"
+
+msgid "LAST 3 MONTHS"
+msgstr "VIIMEISEN 3 KUUKAUDEN AIKANA"
+
+msgid "LAST YEAR"
+msgstr "VIIME VUONNA"
+
+msgid "SCRAPE NOW"
+msgstr "ETSI NYT"
+
+msgid "GAME DATA"
+msgstr ""
+
+msgid "PICTURES"
+msgstr ""
+
+msgid "EXTRA MEDIA"
+msgstr ""
+
+msgid "PREFERED REGION"
+msgstr ""
+
+msgid "SHORT NAME"
+msgstr "LYHYT NIMI"
+
+msgid "OVERWRITE NAMES"
+msgstr ""
+
+msgid "OVERWRITE DESCRIPTIONS"
+msgstr ""
+
+msgid "OVERWRITE MEDIAS"
+msgstr ""
+
+msgid "SCREENSCRAPER"
+msgstr ""
+
+msgid "IGDB"
+msgstr ""
+
+msgid "CLIENT ID"
+msgstr ""
+
+msgid "CLIENT SECRET"
+msgstr ""
+
+msgid "STEAMGRIDDB"
+msgstr ""
+
+msgid "API KEY"
+msgstr ""
+
+msgid ""
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
+"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"CONTINUE ANYWAY?"
+msgstr ""
+
+msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgstr "ETSINTÄ KÄYNNISSÄ. HALUATKO PYSÄYTTÄÄ SEN?"
+
 msgid "PAGE"
 msgstr ""
 
@@ -3916,79 +4561,28 @@ msgstr ""
 msgid "NEXT PAGE"
 msgstr ""
 
-msgid ""
-"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
-"DATE."
+msgid "USER DISK USAGE"
+msgstr "KÄYTTÄJÄN LEVYN KÄYTTÖ"
+
+msgid "SYSTEM DISK USAGE"
+msgstr "JÄRJESTELMÄN LEVYN KÄYTTÖ"
+
+msgid "DISK USAGE"
 msgstr ""
 
-msgid "UPDATING THE SYSTEM..."
+msgid "VIDEO DRIVER"
+msgstr "VIDEOAJURI"
+
+msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""
 
-msgid "COULD NOT UPDATE THE SYSTEM"
+msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
 msgstr ""
 
-msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-#, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
-
-#, c-format
-msgid "DOWNLOADING %s..."
-msgstr ""
-
-#, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
-
-#, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr ""
-
-#, c-format
-msgid "%s IS UP TO DATE"
-msgstr ""
-
-#, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
-
-#, c-format
-msgid "INSTALLING %s..."
-msgstr ""
-
-#, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr ""
-
-#, c-format
-msgid "%s IS INSTALLED"
-msgstr ""
-
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
-
-#, c-format
-msgid "LOG: %s"
-msgstr ""
-
-msgid "TYPE FOR THE INSTALLER"
-msgstr ""
-
-msgid "TYPE"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -4003,8 +4597,75 @@ msgstr "Asennetut"
 msgid "Available"
 msgstr "Saatavilla"
 
+msgid "RECOMMENDED THEMES"
+msgstr ""
+
+msgid "MORE THEMES"
+msgstr ""
+
 msgid "CURRENT THEME"
 msgstr "NYKYINEN TEEMA"
+
+msgid "REALLY UPDATE?"
+msgstr "HALUATKO VARMASTI PÄIVITTÄÄ?"
+
+#, c-format
+msgid ""
+"YOU ARE CURRENTLY USING VERSION %s\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"KÄYTÄT TÄLLÄ HETKELLÄ VERSIOTA %s\n"
+"HALUATKO PÄIVITTÄÄ VERSIOON %s?"
+
+#, c-format
+msgid ""
+"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
+"UPGRADING COULD BREAK YOUR SYSTEM.\n"
+"DO YOU WANT TO UPDATE TO VERSION %s?"
+msgstr ""
+"EPÄVIRALLISIA JÄRJESTELMÄMUUTOKSIA HAVAITTU.\n"
+"PÄIVITTÄMINEN SAATTAA RIKKOA ASENNUKSESI.\n"
+"HALUATKO SILTI PÄIVITTÄÄ VERSIOON %s?"
+
+msgid "NETWORK CONNECTION NEEDED"
+msgstr "VERKKOYHTEYS VAADITAAN"
+
+msgid "NO UPDATE AVAILABLE"
+msgstr "PÄIVITYKSIÄ EI SAATAVILLA"
+
+#, c-format
+msgid "UPDATING %s"
+msgstr "PÄIVITETÄÄN %s"
+
+msgid "UPDATE IS READY"
+msgstr "PÄIVITYS ON VALMIS"
+
+msgid "REBOOT TO APPLY"
+msgstr "UUDELLEENKÄYNNISTÄ VIIMEISTELLÄKSESI"
+
+msgid "INPUT MANUALLY"
+msgstr "SYÖTÄ MANUAALISESTI"
+
+msgid "Loading system config..."
+msgstr ""
+
+msgid "Loading theme"
+msgstr "Ladataan teemaa"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
+
+msgid "SAVING METADATA. PLEASE WAIT..."
+msgstr ""
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
 msgstr ""
@@ -4120,24 +4781,6 @@ msgstr ""
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr ""
 
-msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
-
-msgid "UNKNOWN YEAR"
-msgstr ""
-
-msgid "SCRAPING"
-msgstr ""
-
-msgid "SCRAPE FAILED"
-msgstr ""
-
-msgid "SCRAPING FINISHED"
-msgstr ""
-
-msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr ""
-
 msgid "NAME"
 msgstr ""
 
@@ -4179,6 +4822,21 @@ msgstr ""
 
 msgid "BEZEL (16:9)"
 msgstr "KEHYS (16:9)"
+
+msgid "STEAMGRIDDB REJECTED THE API KEY"
+msgstr ""
+
+msgid "UNKNOWN YEAR"
+msgstr ""
+
+msgid "SCRAPING"
+msgstr ""
+
+msgid "SCRAPE FAILED"
+msgstr ""
+
+msgid "SCRAPING FINISHED"
+msgstr ""
 
 msgid "BANNER"
 msgstr ""
@@ -4269,47 +4927,35 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "Last played"
-msgstr "Viimeksi pelattu"
+msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgstr ""
 
-msgid "Times played"
-msgstr "Kertoja pelattu"
-
-msgid "Game time"
-msgstr "Peliaika"
-
-msgid "Favorite"
-msgstr "Suosikki"
+msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgstr ""
 
 #, c-format
-msgid "This folder contains %i game, including: %s"
-msgid_plural "This folder contains %i games, including: %s"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Games similar to"
+msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
 msgstr ""
 
-msgid "SAVESTATES (HOLD)"
+msgid "THERE IS A NEW VERSION OF RETROSTATION"
 msgstr ""
 
-msgid "GAME OPTIONS (HOLD)"
-msgstr "PELIN ASETUKSET (PIDÄ)"
-
-msgid "GAME OPTIONS"
-msgstr "PELIN ASETUKSET"
-
-msgid "FAVORITE"
-msgstr "SUOSIKKI"
-
-msgid "RANDOM"
-msgstr "SATUNNAINEN"
-
-#, c-format
-msgid "Back to %s"
+msgid "THERE IS A NEW VERSION OF RETROBOX"
 msgstr ""
 
-msgid "No Entries Found"
+msgid "NOT NOW"
+msgstr ""
+
+msgid "LOOKING FOR UPDATES"
+msgstr ""
+
+msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
+msgstr ""
+
+msgid "RETROSTATION IS UP TO DATE"
+msgstr ""
+
+msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
 msgstr ""
 
 msgid "APPS"
@@ -4324,6 +4970,12 @@ msgstr ""
 msgid "NO APPS"
 msgstr ""
 
+msgid "SEARCH APPS"
+msgstr ""
+
+msgid "NO APPS FOUND"
+msgstr ""
+
 msgid "RUNNER OPTIONS"
 msgstr ""
 
@@ -4333,7 +4985,19 @@ msgstr ""
 msgid "SHOW HIDDEN APPS"
 msgstr ""
 
+msgid "NAME, REVERSED"
+msgstr ""
+
 msgid "CATEGORY"
+msgstr ""
+
+msgid "LAST STARTED"
+msgstr ""
+
+msgid "MOST STARTED"
+msgstr ""
+
+msgid "SORT BY"
 msgstr ""
 
 msgid "SHOW AS GRID"
@@ -4345,6 +5009,24 @@ msgstr ""
 msgid "COLUMNS OF THE GRID"
 msgstr ""
 
+msgid "SCREENSHOTS"
+msgstr ""
+
+msgid "THERE ARE NO SCREENSHOTS"
+msgstr ""
+
+msgid "DELETE THIS SCREENSHOT?"
+msgstr ""
+
+msgid "GROUP BY"
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
+msgid "GO TO DATE"
+msgstr ""
+
 msgid "RESUME"
 msgstr ""
 
@@ -4353,6 +5035,9 @@ msgstr ""
 
 msgid "CLOSE GAME"
 msgstr ""
+
+msgid "FAVORITE"
+msgstr "SUOSIKKI"
 
 msgid "ACHIEVEMENTS"
 msgstr ""
@@ -4363,16 +5048,13 @@ msgstr ""
 msgid "SCROLL TEXT"
 msgstr ""
 
-msgid "NO TILES: PRESS SELECT TO ADD SOME"
+msgid "NO TILES: PRESS START TO ADD SOME"
 msgstr ""
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
 msgstr ""
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "APP"
@@ -4389,22 +5071,16 @@ msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr ""
 
-msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
-
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr ""
 
 msgid "MOVING THE TILE"
 msgstr ""
 
-msgid "RESIZING THE TILE: TOP LEFT CORNER"
-msgstr ""
-
-msgid "RESIZING THE TILE: BOTTOM RIGHT CORNER"
-msgstr ""
-
 msgid "RESIZING THE TILE"
+msgstr ""
+
+msgid "EDITING THE TILES"
 msgstr ""
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
@@ -4422,13 +5098,31 @@ msgstr ""
 msgid "PINNED TO HOME"
 msgstr ""
 
+msgid "ACCEPT"
+msgstr ""
+
+msgid "RESIZE"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
+msgid "ADD"
+msgstr ""
+
+msgid "SIDE"
+msgstr ""
+
+msgid "PICTURE"
+msgstr ""
+
+msgid "EDIT (HOLD)"
+msgstr ""
+
 msgid "ADD WIDGET"
 msgstr ""
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
-
-msgid "RESET TILES"
 msgstr ""
 
 msgid "WALLPAPERS"
@@ -4437,7 +5131,7 @@ msgstr ""
 msgid "HOME NAME"
 msgstr ""
 
-msgid "BACKGROUND"
+msgid "WALLPAPER OF THE SYSTEM"
 msgstr ""
 
 msgid "A FIXED WALLPAPER"
@@ -4449,13 +5143,28 @@ msgstr ""
 msgid "CYCLE IN ORDER"
 msgstr ""
 
-msgid "MENU COLOR"
+msgid "BACKGROUND"
+msgstr ""
+
+msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
+msgstr ""
+
+msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
+msgstr ""
+
+msgid "AUTOMATIC BACKGROUND COLOR"
+msgstr ""
+
+msgid "White with a light theme or with none, black with a dark theme."
 msgstr ""
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr ""
 
 msgid "DEFAULT BACKGROUND PATTERN"
+msgstr ""
+
+msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
 msgstr ""
 
 msgid "CHOOSE THE WALLPAPER"
@@ -4479,34 +5188,22 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "DATE"
+msgid "CONTINUE PLAYING"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid "WIDGETS OF ANDROID"
 msgstr ""
 
 msgid "EMPTY CELL"
 msgstr ""
 
-msgid "TILE"
+msgid "NO WIDGETS"
 msgstr ""
 
-msgid "RESIZE"
+msgid "THE WIDGET CANNOT BE ADDED"
 msgstr ""
 
-msgid "TOP LEFT CORNER"
-msgstr ""
-
-msgid "BOTTOM RIGHT CORNER"
-msgstr ""
-
-msgid "CONFIRM"
-msgstr ""
-
-msgid "ADD"
-msgstr ""
-
-msgid "TILE OPTIONS (HOLD)"
+msgid "THE WIDGET WAS NOT ADDED"
 msgstr ""
 
 msgid "MIN"
@@ -4595,8 +5292,86 @@ msgid_plural "%i GAMES"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "RANDOM"
+msgstr "SATUNNAINEN"
+
 msgid "NAVIGATION BAR"
 msgstr "NAVIGAATIOPALKKI"
+
+msgid ""
+"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
+"DATE."
+msgstr ""
+
+msgid "UPDATING THE SYSTEM..."
+msgstr ""
+
+msgid "COULD NOT UPDATE THE SYSTEM"
+msgstr ""
+
+msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT DOWNLOAD %s"
+msgstr ""
+
+#, c-format
+msgid "DOWNLOADING %s..."
+msgstr ""
+
+#, c-format
+msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s AGAIN..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS UP TO DATE"
+msgstr ""
+
+#, c-format
+msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgstr ""
+
+#, c-format
+msgid "INSTALLING %s..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT INSTALL %s"
+msgstr ""
+
+#, c-format
+msgid "%s IS INSTALLED"
+msgstr ""
+
+msgid "THE INSTALLER COULD NOT BE RUN."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgstr ""
+
+#, c-format
+msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgstr ""
+
+#, c-format
+msgid "LOG: %s"
+msgstr ""
+
+msgid "TYPE FOR THE INSTALLER"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
 
 msgid "Full"
 msgstr "Täysi"
@@ -4645,514 +5420,50 @@ msgstr ""
 "OIKEIN.\n"
 "HALUATKO KÄYNNISTÄÄ PELIN SILTI?"
 
-msgid "Preloading UI"
-msgstr "Esiladataan käyttöliittymää"
-
-msgid "Loading theme"
-msgstr "Ladataan teemaa"
+msgid "THE APP COULD NOT BE STARTED"
+msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Ladataan pelilistaa"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
-
-msgid "SCREENSHOTS"
-msgstr ""
-
-msgid "GROUP BY"
-msgstr ""
-
-msgid "GO TO DATE"
-msgstr ""
-
-msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
-msgstr ""
-
-msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
+msgid "Times played"
+msgstr "Kertoja pelattu"
 
 #, c-format
-msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
-msgstr ""
-
-msgid "Checking for latest upgrade script..."
-msgstr ""
-
-msgid "Extracting"
-msgstr ""
-
-msgid "The list of content could not be read."
-msgstr ""
-
-msgid "all games"
-msgstr "kaikki pelit"
-
-msgid "last played"
-msgstr "viimeksi pelattu"
-
-msgid "favorites"
-msgstr "suosikit"
-
-msgid "2 players"
-msgstr "2 pelaajaa"
-
-msgid "4 players"
-msgstr "4 pelaajaa"
-
-msgid "never played"
-msgstr "ei koskaan pelattu"
-
-msgid "RetroAchievements"
-msgstr "RetroAchievements"
-
-msgid "arcade"
-msgstr ""
-
-msgid "vertical arcade"
-msgstr ""
-
-msgid "lightgun games"
-msgstr "valoasepelit"
-
-msgid "wheel games"
-msgstr ""
-
-msgid "trackball games"
-msgstr ""
-
-msgid "spinner games"
-msgstr ""
-
-msgid "collections"
-msgstr "kokoelmat"
-
-#, c-format
-msgid "Added '%s' to '%s'"
-msgstr ""
-
-#, c-format
-msgid "Removed '%s' from '%s'"
-msgstr ""
-
-msgid "This collection is empty."
-msgstr "Tämä kokoelma on tyhjä."
-
-#. TRANSLATION: number of developpers / various developpers
-msgid "None"
-msgstr "Ei yhtään"
-
-msgid "Various"
-msgstr "Useita"
-
-#, c-format
-msgid "This collection contains %i game: %s"
-msgid_plural "This collection contains %i games, including: %s"
+msgid "This folder contains %i game, including: %s"
+msgid_plural "This folder contains %i games, including: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "FILENAME, ASCENDING"
-msgstr "TIEDOSTONIMI, NOUSEVA"
-
-msgid "FILENAME, DESCENDING"
-msgstr "TIEDOSTONIMI, LASKEVA"
-
-msgid "RATING, ASCENDING"
-msgstr "ARVOSTELU, NOUSEVA"
-
-msgid "RATING, DESCENDING"
-msgstr "ARVOSTELU, LASKEVA"
-
-msgid "TIMES PLAYED, ASCENDING"
-msgstr "PELIKERRAT, NOUSEVA"
-
-msgid "TIMES PLAYED, DESCENDING"
-msgstr "PELIKERRAT, LASKEVA"
-
-msgid "LAST PLAYED, ASCENDING"
-msgstr "VIIMEKSI PELATTU, NOUSEVA"
-
-msgid "LAST PLAYED, DESCENDING"
-msgstr "VIIMEKSI PELATTU, LASKEVA"
-
-msgid "NUMBER PLAYERS, ASCENDING"
-msgstr "PELAAJIEN MÄÄRÄ, NOUSEVA"
-
-msgid "NUMBER PLAYERS, DESCENDING"
-msgstr "PELAAJIEN MÄÄRÄ, LASKEVA"
-
-msgid "RELEASE DATE, ASCENDING"
-msgstr "JULKAISUPÄIVÄ, NOUSEVA"
-
-msgid "RELEASE DATE, DESCENDING"
-msgstr "JULKAISUPÄIVÄ, LASKEVA"
-
-msgid "GENRE, ASCENDING"
-msgstr "TYYLILAJI, NOUSEVA"
-
-msgid "GENRE, DESCENDING"
-msgstr "TYYLILAJI, LASKEVA"
-
-msgid "DEVELOPER, ASCENDING"
-msgstr "KEHITTÄJÄ, NOUSEVA"
-
-msgid "DEVELOPER, DESCENDING"
-msgstr "KEHITTÄJÄ, LASKEVA"
-
-msgid "PUBLISHER, ASCENDING"
-msgstr "JULKAISIJA, NOUSEVA"
-
-msgid "PUBLISHER, DESCENDING"
-msgstr "JULKAISIJA, LASKEVA"
-
-msgid "SYSTEM, ASCENDING"
-msgstr "JÄRJESTELMÄ, NOUSEVA"
-
-msgid "SYSTEM, DESCENDING"
-msgstr "JÄRJESTELMÄ, LASKEVA"
-
-msgid "FILE CREATION DATE, ASCENDING"
-msgstr "TIEDOSTON LUOMISPÄIVÄ, NOUSEVA"
-
-msgid "FILE CREATION DATE, DESCENDING"
-msgstr "TIEDOSTON LUOMISPÄIVÄ, LASKEVA"
-
-msgid "GAME TIME, ASCENDING"
-msgstr "PELIAIKA, NOUSEVA"
-
-msgid "GAME TIME, DESCENDING"
-msgstr "PELIAIKA, , LASKEVA"
-
-msgid "SYSTEM, RELEASE YEAR, ASCENDING"
-msgstr "JÄRJESTELMÄ, JULKAISUVUOSI, NOUSEVA"
-
-msgid "SYSTEM, RELEASE YEAR, DESCENDING"
-msgstr "JÄRJESTELMÄ, JULKAISUVUOSI, LASKEVA"
-
-msgid "RELEASE YEAR, SYSTEM, ASCENDING"
-msgstr "JULKAISUVUOSI, JÄRJESTELMÄ, NOUSEVA"
-
-msgid "RELEASE YEAR, SYSTEM, DESCENDING"
-msgstr "JULKAISUVUOSI, JÄRJESTELMÄ, , LASKEVA"
-
-msgid "A,AN,THE"
+msgid "Games similar to"
 msgstr ""
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "SAVESTATES (HOLD)"
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "GAME OPTIONS (HOLD)"
+msgstr "PELIN ASETUKSET (PIDÄ)"
+
+msgid "GAME OPTIONS"
+msgstr "PELIN ASETUKSET"
+
+#, c-format
+msgid "Back to %s"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "No Entries Found"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+#, c-format
+msgid "%s IS OFFLINE"
 msgstr ""
 
-msgid "Name"
-msgstr "Nimi"
-
-msgid "this game's name"
-msgstr "tämän pelin nimi"
-
-msgid "Description"
-msgstr "Kuvaus"
-
-msgid "this game's description"
-msgstr "tämän pelin kuvaus"
-
-msgid "enter game genre"
-msgstr "syötä pelin tyylilaji"
-
-msgid "Tags"
+#, c-format
+msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
-msgid "tags"
-msgstr ""
-
-msgid "Sort name"
-msgstr ""
-
-msgid "enter game sort name"
-msgstr ""
-
-msgid "emulator"
-msgstr "emulaattori"
-
-msgid "core"
-msgstr "ydin"
-
-msgid "Image"
-msgstr "Kuva"
-
-msgid "enter path to image"
-msgstr "polku kuvaan"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "enter path to video"
-msgstr "polku videoon"
-
-msgid "Logo"
-msgstr "Logo"
-
-msgid "enter path to logo"
-msgstr "polku logoon"
-
-msgid "Box"
-msgstr "Kansikuva"
-
-msgid "enter path to box"
-msgstr "polku kansikuvaan"
-
-msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
-msgstr ""
-
-msgid "Screenshot"
-msgstr ""
-
-msgid "enter path to screenshot"
-msgstr ""
-
-msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
-msgstr ""
-
-msgid "Fan art"
-msgstr "Fanikuva"
-
-msgid "enter path to fan art"
-msgstr "polku fanitaiteeseen"
-
-msgid "Title shot"
-msgstr "Aloitusruutukuva"
-
-msgid "enter path to title shot"
-msgstr "polku aloitusruudun kuvaan"
-
-msgid "Manual"
-msgstr "Ohjekirja"
-
-msgid "enter path to manual"
-msgstr "polku ohjekirjaan"
-
-msgid "Magazine"
-msgstr "Lehti"
-
-msgid "enter path to magazine"
-msgstr "polku lehteen"
-
-msgid "Map"
-msgstr "Kartta"
-
-msgid "enter path to map"
-msgstr "polku karttaan"
-
-msgid "Bezel (16:9)"
-msgstr "Kehys (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "syötä polku kehykseen (16:9)"
-
-msgid "Cartridge"
-msgstr "Kasetti"
-
-msgid "enter path to cartridge"
-msgstr "polku kasettiin"
-
-msgid "Alt BoxArt"
-msgstr "Vaihtoehtoinen kansikuva"
-
-msgid "enter path to alt boxart"
-msgstr "polku vaihtoehtoiseen kansikuvaan"
-
-msgid "Box backside"
-msgstr "Kotelon kääntöpuoli"
-
-msgid "enter path to box background"
-msgstr "polku kotelon kääntöpuoleen"
-
-msgid "Wheel"
-msgstr "Pyörä"
-
-msgid "enter path to wheel"
-msgstr "syötä polku pyörään"
-
-msgid "Mix"
-msgstr ""
-
-msgid "enter path to mix"
-msgstr ""
-
-msgid "enter rating"
-msgstr "syötä arvosana"
-
-msgid "Release date"
-msgstr "Julkaisupäivä"
-
-msgid "enter release date"
-msgstr "syötä julkaisupäivä"
-
-msgid "this game's developer"
-msgstr "tämän pelin kehittäjä"
-
-msgid "this game's publisher"
-msgstr "tämän pelin julkaisija"
-
-msgid "Game family"
-msgstr ""
-
-msgid "this game's game family"
-msgstr ""
-
-msgid "Genres"
-msgstr "Tyylilajit"
-
-msgid "enter game genres"
-msgstr "syötä pelin tyylilajit"
-
-msgid "Arcade system"
-msgstr "Pelihalli järjestelmä"
-
-msgid "this game's arcade system"
-msgstr "tämän pelin pelihallijärjestelmä"
-
-msgid "this game's number of players"
-msgstr "palaaja määrä tälle pelille"
-
-msgid "enter favorite"
-msgstr "syötä suosikki"
-
-msgid "Hidden"
-msgstr "Piilotettu"
-
-msgid "enter hidden"
-msgstr "syötä piilotettu"
-
-msgid "Kidgame"
-msgstr "Lastenpeli"
-
-msgid "enter kidgame"
-msgstr "syötä lastenpeli"
-
-msgid "Play count"
-msgstr "Pelikerrat"
-
-msgid "enter number of times played"
-msgstr "syötä kuinka monesti pelattu"
-
-msgid "enter last played date"
-msgstr "syötä viimeisin pelipäivä"
-
-msgid "Crc32"
-msgstr "CRS32"
-
-msgid "Crc32 checksum"
-msgstr "CRS32-tarkistussumma"
-
-msgid "Md5"
-msgstr "MD5"
-
-msgid "Md5 checksum"
-msgstr "MD5-tarkistussumma"
-
-msgid "how long the game has been played in total (seconds)"
-msgstr "kuinka kauan peliä on pelattu yhteensä (sekuntteina)"
-
-msgid "Languages"
-msgstr "Kielet"
-
-msgid "this game's languages"
-msgstr "tämän pelin kielet"
-
-msgid "Region"
-msgstr "Alue"
-
-msgid "this game's region"
-msgstr "tämän pelin alue"
-
-msgid "Cheevos Hash"
-msgstr ""
-
-msgid "Cheevos checksum"
-msgstr ""
-
-msgid "Cheevos Game ID"
-msgstr ""
-
-msgid "Screenscraper Game ID"
-msgstr ""
-
-msgid "MultiDisk"
-msgstr ""
-
-msgid "INVALID CONTENT"
-msgstr ""
-
-msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
-msgstr ""
-
-msgid "Collections"
-msgstr ""
-
-msgid "SEARCHING RETROACHIEVEMENTS"
-msgstr ""
-
-msgid "SEARCHING NETPLAY GAMES"
-msgstr ""
-
-msgid "INDEXING COMPLETED"
-msgstr ""
-
-msgid "Interlaced"
-msgstr ""
-
-msgid "THE EMULATOR EXITED UNEXPECTEDLY"
-msgstr ""
-
-msgid "BAD COMMAND LINE ARGUMENTS"
-msgstr ""
-
-msgid "INVALID CONFIGURATION"
-msgstr ""
-
-msgid "UNKNOWN EMULATOR"
-msgstr "TUNTEMATON EMULAATTORI"
-
-msgid "EMULATOR IS MISSING"
-msgstr "EMULAATTORIA EI OLE"
-
-msgid "CORE IS MISSING"
-msgstr "YDIN PUUTTUU"
-
-msgid "UKNOWN ERROR"
-msgstr "TUNTEMATON VIRHE"
-
-msgid "Loading system config..."
-msgstr ""
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
-
-msgid "SAVING METADATA. PLEASE WAIT..."
+#, c-format
+msgid "%s IS NOT ANSWERING"
 msgstr ""
 
 #, c-format
@@ -5169,19 +5480,81 @@ msgstr "NÄYTÖNSÄÄSTÄJÄ OTETTU KÄYTTÖÖN"
 msgid "SCREEN READER DISABLED"
 msgstr "NÄYTÖNSÄÄSTÄJÄ POISTETTU KÄYTÖSTÄ"
 
+msgid ""
+"CALIBRATING GUN\n"
+"Fire on targets to calibrate"
+msgstr ""
+
+msgid "Reloaded the games list..."
+msgstr ""
+
+msgid "GAME DRIVE DETECTED"
+msgstr ""
+
+msgid "DEVICE"
+msgstr ""
+
+msgid "MODEL"
+msgstr ""
+
+msgid "SIZE"
+msgstr ""
+
+msgid "MOUNT"
+msgstr ""
+
+msgid "Merge games from this drive partition now?"
+msgstr ""
+
+msgid "(This will also apply on future boots)"
+msgstr ""
+
+msgid "Merge requested... Please wait."
+msgstr ""
+
+msgid "MERGE FAILED"
+msgstr ""
+
+msgid "Please check the logs."
+msgstr ""
+
+msgid "NO, IGNORE THIS TIME"
+msgstr ""
+
+msgid "NO, IGNORE FOREVER"
+msgstr ""
+
+msgid "Adding drive to ignore list..."
+msgstr ""
+
+msgid "YES, MERGE DRIVE"
+msgstr ""
+
+msgid "NEW DRIVE DETECTED"
+msgstr ""
+
+msgid "Format and prepare this drive for game storage?"
+msgstr ""
+
+msgid "(ALL EXISTING DATA WILL BE ERASED)"
+msgstr ""
+
+msgid "Starting format process..."
+msgstr ""
+
+msgid "FORMAT FAILED"
+msgstr ""
+
+msgid "YES, FORMAT & MERGE"
+msgstr ""
+
+msgid "NO, IGNORE"
+msgstr ""
+
 msgid "WORKING..."
 msgstr ""
 
-msgid "MOVE CURSOR"
-msgstr ""
-
-msgid "EDIT"
-msgstr ""
-
 msgid "ENABLED"
-msgstr ""
-
-msgid "CHANGE"
 msgstr ""
 
 msgid "accept"
@@ -5205,11 +5578,23 @@ msgid_plural "%i SELECTED"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "CHANGE"
+msgstr ""
+
+msgid "MOVE CURSOR"
+msgstr ""
+
+msgid "EDIT"
+msgstr ""
+
 msgid "MUTED"
 msgstr ""
 
 msgid "WELCOME"
 msgstr ""
+
+msgid "CONFIGURE INPUT"
+msgstr "MÄÄRITTELE SYÖTE"
 
 #, c-format
 msgid "%i GAMEPAD DETECTED"
@@ -5432,88 +5817,42 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekuntti sitten"
 msgstr[1] "%d sekunttia sitten"
 
-msgid ""
-"CALIBRATING GUN\n"
-"Fire on targets to calibrate"
-msgstr ""
+#~ msgid "EMULATOR SETTINGS"
+#~ msgstr "EMULAATTORIN ASETUKSET"
 
-msgid "Reloaded the games list..."
-msgstr ""
+#~ msgid "ARE YOU SURE YOU WANT TO CONFIGURE THE INPUT?"
+#~ msgstr "OLETKO VARMA ETTÄ HALUAT MUOKATA SYÖTETTÄ?"
 
-msgid "GAME DRIVE DETECTED"
-msgstr ""
+#~ msgid "RETROARCH MENU DRIVER"
+#~ msgstr "RETROARCHIN VALIKON AJURI"
 
-msgid "DEVICE"
-msgstr ""
+#~ msgid "PRELOAD UI ELEMENTS ON BOOT"
+#~ msgstr "ESILATAA KÄYTTÖLIITTYMÄN ELEMENTIT KÄYNNISTYESSÄ"
 
-msgid "MODEL"
-msgstr ""
+#~ msgid ""
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
+#~ msgstr ""
+#~ "Vähentää nykimistä kun siirrytään pelilistoihin järjestelmän valikosta, "
+#~ "mutta kasvattaa käynnistysaikaa."
 
-msgid "SIZE"
-msgstr ""
+#~ msgid "THREADED LOADING"
+#~ msgstr "SÄIKEYTETTY LATAAMINEN"
 
-msgid "MOUNT"
-msgstr ""
+#~ msgid "LANGUAGE (REGION)"
+#~ msgstr "KIELI (ALUE)"
 
-msgid "Merge games from this drive partition now?"
-msgstr ""
+#~ msgid "basic"
+#~ msgstr "perus"
 
-msgid "(This will also apply on future boots)"
-msgstr ""
+#~ msgid "detailed"
+#~ msgstr "yksityiskohtainen"
 
-msgid "Merge requested... Please wait."
-msgstr ""
+#~ msgid "grid"
+#~ msgstr "ruudukko"
 
-msgid "MERGE FAILED"
-msgstr ""
-
-msgid "Please check the logs."
-msgstr ""
-
-msgid "NO, IGNORE THIS TIME"
-msgstr ""
-
-msgid "NO, IGNORE FOREVER"
-msgstr ""
-
-msgid "Adding drive to ignore list..."
-msgstr ""
-
-msgid "YES, MERGE DRIVE"
-msgstr ""
-
-msgid "NEW DRIVE DETECTED"
-msgstr ""
-
-msgid "Format and prepare this drive for game storage?"
-msgstr ""
-
-msgid "(ALL EXISTING DATA WILL BE ERASED)"
-msgstr ""
-
-msgid "Starting format process..."
-msgstr ""
-
-msgid "FORMAT FAILED"
-msgstr ""
-
-msgid "YES, FORMAT & MERGE"
-msgstr ""
-
-msgid "NO, IGNORE"
-msgstr ""
-
-#, c-format
-msgid "%s IS OFFLINE"
-msgstr ""
-
-#, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
-
-#, c-format
-msgid "%s IS NOT ANSWERING"
-msgstr ""
+#~ msgid "Preloading UI"
+#~ msgstr "Esiladataan käyttöliittymää"
 
 #~ msgid "SCRAPING DATABASE"
 #~ msgstr "TIEDONETSIJÄN TIETOKANTA"
