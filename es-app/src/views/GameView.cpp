@@ -60,7 +60,7 @@ namespace
 				return "";
 
 		std::string year = date.substr(0, 4);
-		return year == "0000" ? "" : year;
+		return year == "0000" || date.compare(0, 8, "19700101") == 0 ? "" : year; // (the editor writes that day when there is none)
 	}
 
 	unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
