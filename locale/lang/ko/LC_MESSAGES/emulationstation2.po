@@ -1379,6 +1379,14 @@ msgstr "에뮬레이션스테이션에서 확인 / 취소 버튼 전환"
 msgid "Switches the South and East buttons' functionality"
 msgstr "남쪽과 동쪽 버튼의 기능을 전환"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "위쪽 버튼으로 게임 옵션 열기"
 

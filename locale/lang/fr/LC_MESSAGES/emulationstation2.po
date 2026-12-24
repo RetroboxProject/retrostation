@@ -1401,6 +1401,16 @@ msgstr ""
 msgid "Switches the South and East buttons' functionality"
 msgstr "Intervertit les fonctions des boutons Sud et Est"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr "OUVRIR LE MENU PRINCIPAL AVEC SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start ouvre les options de l’écran. Si tu le désactives, c’est l’inverse, "
+"comme dans Batocera."
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "ACCÉDER AUX OPTIONS DU JEU AVEC LE BOUTON NORD"
 

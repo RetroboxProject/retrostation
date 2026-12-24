@@ -1399,6 +1399,16 @@ msgstr "VERWISSEL BEVESTIG EN ANNULEER KNOPPEN IN EMULATIONSTATION"
 msgid "Switches the South and East buttons' functionality"
 msgstr "Draait de functionaliteit van de Zuid en Oost knoppen om"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr "HOOFDMENU OPENEN MET SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start opent de opties van het scherm. Als je dit uitzet, is het andersom, "
+"zoals in Batocera."
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "SPELOPTIES OPENEN MET NOORD KNOP"
 

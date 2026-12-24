@@ -1381,6 +1381,14 @@ msgstr "GANTI TOMBOL KONFIRMASI DAN BATALKAN DALAM EMULATIONSTATION"
 msgid "Switches the South and East buttons' functionality"
 msgstr "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "OPSI AKSES GAME DENGAN NORTH BUTTON"
 

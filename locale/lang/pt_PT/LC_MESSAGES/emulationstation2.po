@@ -1394,6 +1394,16 @@ msgstr "TROCA OS BOTÕES CONFIRMA E CANCELA NO EMULATIONSTATION"
 msgid "Switches the South and East buttons' functionality"
 msgstr "Alterna a funcionalidade dos botões SUL e ESTE"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr "ABRIR O MENU PRINCIPAL COM SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start abre as opções do ecrã. Se o desativares, é ao contrário, como no "
+"Batocera."
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "ACESSE ÀS OPÇÕES DE JOGO COM O BOTÃO NORTE"
 

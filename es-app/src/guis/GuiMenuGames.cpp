@@ -745,6 +745,7 @@ void GuiMenu::openGamesSettings()
 	auto s = new GuiSettings(mWindow, _("GAME SETTINGS").c_str());
 
 	s->addGroup(_("GAMES"));
+
 	// the lists of games are read again from the folders, and every view (Home, the library, the apps) is made again
 	s->addEntry(_("UPDATE GAMELISTS"), false, [window] { updateGameLists(window); });
 	s->addEntry(_("CONSOLES AND EMULATORS"), true, [this] { openEmulatorsSettings(); });

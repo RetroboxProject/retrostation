@@ -1391,6 +1391,14 @@ msgstr "EMULATIONSTATION ONAY & İPTAL TUŞLARINI DEĞİŞTİR"
 msgid "Switches the South and East buttons' functionality"
 msgstr "Güney ve Doğu tuşlarının işlevselliğini değiştir"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "KUZEY TUŞU İLE OYUN SEÇENEKLERİNE ERİŞİM"
 

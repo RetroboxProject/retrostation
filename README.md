@@ -155,7 +155,7 @@ When you first start EmulationStation, you will be prompted to configure an inpu
 
 The new configuration will be added to the `/etc/emulationstation/es_input.cfg` file.
 
-**Both new and old devices can be (re)configured at any time by pressing the Select button and choosing "MAP CONTROLLER".** From here, you may unplug the device you used to open the menu and plug in a new one, if necessary. New devices will be appended to the existing input configuration file, so your old devices will remain configured.
+**Both new and old devices can be (re)configured at any time by opening the main menu and choosing "MAP CONTROLLER" in the settings of the controllers.** From here, you may unplug the device you used to open the menu and plug in a new one, if necessary. New devices will be appended to the existing input configuration file, so your old devices will remain configured.
 
 **If your controller stops working, you can delete the `~/.emulationstation/es_input.cfg` file to make the input configuration screen re-appear on next run.**
 
@@ -185,6 +185,10 @@ As long as ES hasn't frozen, you can always press F4 to close the application.
 **The Home view**
 
 The first screen with the tiles, and what its dock opens (the apps, the screenshots, the statistics), is always there on Android. On Linux it is off, and the library is all there is, until it is turned on in the developer options (seven presses on the version, in *System settings > Information*). In the sessions of [retrobox-system-settings](https://github.com/RetroboxProject/retrobox-system-settings) it is on by default: `/etc/retrobox/retrostation.cfg`, a file of that package, has the settings that a machine wants in them (with the format of `es_settings.cfg`, which goes before it).
+
+**Start and Select**
+
+Start opens the main menu and Select the options of the screen in front, as in Batocera. *Controller and Bluetooth settings > Open the main menu with Select* swaps them (`SelectOpensMenu` in the settings): it is on by default on Android and in the sessions of retrobox-system-settings.
 
 Writing an es_systems.cfg
 =========================
@@ -227,10 +231,10 @@ If at least one game in a system has an image specified, ES will use the detaile
 
 *You can use ES's [scraping](http://en.wikipedia.org/wiki/Web_scraping) tools to avoid creating a `gamelist.xml` by hand.*  There are two ways to run the scraper:
 
-* **If you want to scrape multiple games:** press select to open the menu and choose the "SCRAPER" option.  Adjust your settings and press "SCRAPE NOW".
-* **If you just want to scrape one game:** find the game on the game list in ES and press start.  Choose "EDIT THIS GAME'S METADATA" and then press the "SCRAPE" button at the bottom of the metadata editor.
+* **If you want to scrape multiple games:** open the main menu and choose the "SCRAPER" option.  Adjust your settings and press "SCRAPE NOW".
+* **If you just want to scrape one game:** find the game on the game list in ES and open its options.  Choose "EDIT THIS GAME'S METADATA" and then press the "SCRAPE" button at the bottom of the metadata editor.
 
-You can also edit metadata within ES by using the metadata editor - just find the game you wish to edit on the gamelist, press Start, and choose "EDIT THIS GAME'S METADATA."
+You can also edit metadata within ES by using the metadata editor - just find the game you wish to edit on the gamelist, open its options, and choose "EDIT THIS GAME'S METADATA."
 
 ### Scraper resources
 

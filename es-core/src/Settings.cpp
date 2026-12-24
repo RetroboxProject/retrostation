@@ -256,6 +256,11 @@ void Settings::setDefaults()
 	mBoolMap["Debug"] = false;
 
 	mBoolMap["InvertButtons"] = false;
+#ifdef __ANDROID__
+	mBoolMap["SelectOpensMenu"] = true;
+#else
+	mBoolMap["SelectOpensMenu"] = false; // as in Batocera; the sessions of retrobox-system-settings turn it on
+#endif
 
 	mBoolMap["GameOptionsAtNorth"] = false;
 #ifdef __ANDROID__

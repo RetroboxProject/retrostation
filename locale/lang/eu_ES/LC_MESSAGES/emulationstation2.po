@@ -1395,6 +1395,16 @@ msgstr "TRUKATU BERRESTEKO ETA UTZIKO BOTOIAK EMULATIONSTATIONEN"
 msgid "Switches the South and East buttons' functionality"
 msgstr "Hegoaldeko eta ekialdeko botoien funtzioak trukatzen ditu"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr "IREKI MENU NAGUSIA SELECT BOTOIAREKIN"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start botoiak pantailaren aukerak irekitzen ditu. Desaktibatzen baduzu, "
+"alderantziz da, Batoceran bezala."
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "SARTU JOKOAREN AUKERETAN IPARRALDEKO BOTOIAREKIN"
 

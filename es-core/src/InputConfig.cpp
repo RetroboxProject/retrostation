@@ -343,6 +343,9 @@ static char BBUTTON[2] = "b";
 char* BUTTON_OK = ABUTTON;
 char* BUTTON_BACK = BBUTTON;
 
+const char* BUTTON_MENU = "start";
+const char* BUTTON_OPTIONS = "select";
+
 std::string InputConfig::buttonLabel(const std::string& button)
 {
 #ifdef INVERTEDINPUTCONFIG
@@ -404,6 +407,10 @@ void InputConfig::AssignActionButtons()
 	BUTTON_OK = invertButtons ? ABUTTON : BBUTTON;
 	BUTTON_BACK = invertButtons ? BBUTTON : ABUTTON;
 #endif
+
+	const bool selectOpensMenu = Settings::getInstance()->getBool("SelectOpensMenu");
+	BUTTON_MENU = selectOpensMenu ? "select" : "start";
+	BUTTON_OPTIONS = selectOpensMenu ? "start" : "select";
 }
 
 std::string InputConfig::getSortDevicePath()

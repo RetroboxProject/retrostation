@@ -1398,6 +1398,16 @@ msgstr "INTERCANVIAR ELS BOTONS SUD I EST A EMULATIONSTATION"
 msgid "Switches the South and East buttons' functionality"
 msgstr "Intercanvia la funcionalitat dels botons Sud i Est"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr "OBRIR EL MENÚ PRINCIPAL AMB SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start obre les opcions de la pantalla. Si ho desactives, és a l'inrevés, com "
+"a Batocera."
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "ACCEDIR A LES OPCIONS DE JOC AMB EL BOTÓ NORD"
 

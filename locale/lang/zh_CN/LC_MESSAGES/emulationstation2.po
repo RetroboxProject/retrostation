@@ -1378,6 +1378,14 @@ msgstr "在EmulationStation中互换确认键和取消键"
 msgid "Switches the South and East buttons' functionality"
 msgstr "切换南按键和东按键的功能"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "使用北按键访问游戏设置选项"
 

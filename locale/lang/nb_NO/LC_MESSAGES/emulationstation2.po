@@ -1382,6 +1382,14 @@ msgstr "BYTTER BEKREFT & AVBRYT KNAPPENE I EMULATIONSTATION"
 msgid "Switches the South and East buttons' functionality"
 msgstr "Bytter Sør og Øst-knappenes funksjoner"
 
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "FÅ TILGANG TIL SPILL-VALG MED NORD-KNAPPEN"
 

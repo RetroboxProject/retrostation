@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 22.12.3\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 22.12.3\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
 msgstr "SCEGLI PRIMA LA CARTELLA DELLE ROM"
@@ -1394,6 +1394,16 @@ msgstr "SCAMBIA I BOTTONI CONFERMA & CANCELLA IN EMULATIONSTATION"
 
 msgid "Switches the South and East buttons' functionality"
 msgstr "Scambia le funzionalità dei bottoni sud e est"
+
+msgid "OPEN THE MAIN MENU WITH SELECT"
+msgstr "APRI IL MENU PRINCIPALE CON SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start apre le opzioni della schermata. Se lo disattivi, è il contrario, come "
+"in Batocera."
 
 msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
 msgstr "ACCEDI ALLE OPZIONI GIOCO CON IL PULSANTE NORD"
