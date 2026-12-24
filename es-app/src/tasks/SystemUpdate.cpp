@@ -53,7 +53,8 @@ namespace
 		return false;
 	}
 
-	// The highest version of a package in the releases of its repository: its files are <package>_<version>_<...><suffix>
+	// The highest version of a package in the releases of its repository: its files are <package>_<version>_<...><suffix>.
+	// A .deb has the revision of its distribution too (0.1-1deb13), which is the same version for every one of them
 	bool latestVersion(const std::string& package, bool prereleases, std::string& latest)
 	{
 #if defined(__ANDROID__) && defined(__aarch64__)
@@ -97,7 +98,7 @@ namespace
 				if (!Utils::String::startsWith(name, prefix) || !Utils::String::endsWith(name, suffix))
 					continue;
 
-				const std::string version = name.substr(prefix.size(), name.find('_', prefix.size()) - prefix.size());
+				const std::string version = name.substr(prefix.size(), name.find_first_of("_-", prefix.size()) - prefix.size());
 				if (latest.empty() || isNewer(version, latest))
 					latest = version;
 			}
