@@ -1380,6 +1380,7 @@ namespace Utils
 			if (file.read(bom, 3) && bom[0] == '\xEF' && bom[1] == '\xBB' && bom[2] == '\xBF')			
 				return;
 			
+			file.clear(); // (a file of less than three bytes ended there: it could not be read)
 			file.seekg(0);
 		}
 

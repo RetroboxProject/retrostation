@@ -2,6 +2,9 @@
 #include "Platform.h"
 
 #include <SDL_events.h>
+#include <SDL_power.h>
+#include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <sys/wait.h> // for WIFEXITED and WEXITSTATUS
 
@@ -499,12 +502,64 @@ namespace Utils
 
 		}
 
+#if !defined(WIN32) && !defined(__ANDROID__)
+		// The batteries of the computer as one, with the rules of retrobox-overlay and of the lock screen (src/system/status.rs there:
+		// change all): the charge added up when they say it in energy or in charge, or else the mean of their percentages. It is
+		// charging too when it is full, or held back by a limit, with the charger in
+		static void readBatteries(const std::string& folder, BatteryInformation& ret)
+		{
+			double now = 0, full = 0;
+			int percents = 0, count = 0;
+			bool amounts = true, charging = false, discharging = false, held = false;
+			bool charger = false, mains = false; // whether a charger says if it is in, and whether one is
+
+			for (const std::string& supply : Utils::FileSystem::getDirContent(folder))
+			{
+				const auto read = [&supply](const std::string& name) { return Utils::String::trim(Utils::FileSystem::readAllText(supply + "/" + name)); };
+
+				if (read("scope") == "Device") // (a controller, a mouse)
+					continue;
+
+				const std::string type = read("type"), status = read("status");
+				if (type == "Mains" || type == "USB")
+				{
+					charger = true;
+					mains |= read("online") == "1";
+					charging |= status == "Charging"; // (the one of the Switch says it, and its battery does not)
+					continue;
+				}
+
+				const std::string capacity = read("capacity");
+				if (type != "Battery" || capacity.empty())
+					continue;
+
+				percents += std::min(100, Utils::String::toInteger(capacity));
+				count++;
+
+				const std::string unit = read("energy_full").empty() ? "charge" : "energy";
+				const double most = atof(read(unit + "_full").c_str());
+				amounts &= most > 0;
+				now += std::min(most, atof(read(unit + "_now").c_str()));
+				full += most;
+
+				charging |= status == "Charging";
+				discharging |= status == "Discharging";
+				held |= status == "Full" || status == "Not charging";
+			}
+
+			if (count == 0)
+				return;
+
+			ret.hasBattery = true;
+			ret.level = (int)std::lround(amounts && count > 1 ? now * 100.0 / full : (double)percents / count);
+			// (one that is discharging is not, whatever is plugged in: a dock, a USB-C port that gives power)
+			ret.isCharging = charging || (!discharging && (mains || (held && !charger)));
+		}
+#endif
+
 		BatteryInformation queryBatteryInformation()
 		{
 			BatteryInformation ret;
-			ret.hasBattery = false;
-			ret.isCharging = false;
-			ret.level = 0;
 
 #ifdef DEVTEST
 			ret.hasBattery = true;
@@ -531,153 +586,16 @@ namespace Utils
 					ret.level = systemPowerStatus.BatteryLifePercent;
 				}
 			}
-			else
-				ret.hasBattery = false;
-
-			return ret;
-
+#elif defined(__ANDROID__)
+			// (/sys is not for the apps)
+			int percent = -1;
+			const SDL_PowerState state = SDL_GetPowerInfo(nullptr, &percent);
+			ret.hasBattery = percent >= 0 && state != SDL_POWERSTATE_UNKNOWN && state != SDL_POWERSTATE_NO_BATTERY;
+			ret.isCharging = state == SDL_POWERSTATE_CHARGING || state == SDL_POWERSTATE_CHARGED;
+			ret.level = std::max(0, percent);
+#else
+			readBatteries("/sys/class/power_supply", ret);
 #endif
-
-			static std::string batteryStatusPath;
-			static std::string batteryCapacityPath;
-			static std::string batteryCurrChargePath;
-			static std::string batteryMaxChargePath;
-			static std::string batteryCurrentPath;
-			static std::vector<std::string> batteryPluggedPaths;
-
-			// Find battery path - only at the first call
-			if (batteryStatusPath.empty())
-			{
-				std::string batteryRootPath;
-				std::string fuelgaugeRootPath;
-				std::string chargerRootPath;
-
-				auto files = Utils::FileSystem::getDirContent("/sys/class/power_supply");
-				for (auto file : files)
-				{
-					const std::string type = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(file + "/type")));
-					if (type != "battery" && Utils::FileSystem::exists(file + "/online"))
-						batteryPluggedPaths.push_back(file + "/online");
-					if ((Utils::String::toLower(file).find("/bat") != std::string::npos) && (batteryRootPath.empty()))
-						batteryRootPath = file;
-
-					// Qualcomm devices use "qcom-battery"
-					if ((Utils::String::toLower(file).find("/qcom-battery") != std::string::npos) && (batteryRootPath.empty()))
-						batteryRootPath = file;
-
-					if ((Utils::String::toLower(file).find("fuel") != std::string::npos) && (fuelgaugeRootPath.empty()))
-						fuelgaugeRootPath = file;
-
-					if ((Utils::String::toLower(file).find("charger") != std::string::npos) && (chargerRootPath.empty()))
-						chargerRootPath = file;
-				}
-
-				// Some laptops name their battery after the ACPI device (BAPM), so fall back to its type; skip pad batteries
-				if (batteryRootPath.empty() && fuelgaugeRootPath.empty())
-				{
-					for (auto file : files)
-					{
-						if (Utils::String::trim(Utils::FileSystem::readAllText(file + "/type")) == "Battery" &&
-							Utils::String::trim(Utils::FileSystem::readAllText(file + "/scope")) != "Device")
-						{
-							batteryRootPath = file;
-							break;
-						}
-					}
-				}
-
-				// If there's no battery device, look for discrete charger and fuel gauge
-				if (batteryRootPath.empty())
-				{
-					if (!fuelgaugeRootPath.empty())
-					{
-						batteryCurrChargePath = fuelgaugeRootPath + "/charge_now";
-						batteryMaxChargePath = fuelgaugeRootPath + "/charge_full";
-						batteryCapacityPath = ".";
-						batteryCurrentPath = ".";
-						// If there's a fuel gauge without "charge_now" or "charge_full" property, don't poll it
-						if ((!Utils::FileSystem::exists(batteryCurrChargePath)) || (!Utils::FileSystem::exists(batteryMaxChargePath)))
-						{
-							batteryCurrChargePath = ".";
-							batteryMaxChargePath = ".";
-						}
-					}
-					if (!chargerRootPath.empty())
-						batteryStatusPath = chargerRootPath + "/status";
-					else
-						batteryStatusPath = ".";
-				}
-				else
-				{
-					batteryStatusPath = batteryRootPath + "/status";
-					batteryCapacityPath = batteryRootPath + "/capacity";
-					batteryCurrentPath = batteryRootPath + "/current_avg";
-				}
-			}
-
-			if ((batteryStatusPath.length() <= 1) && (batteryCurrChargePath.length() <= 1))
-			{
-				ret.hasBattery = false;
-				ret.isCharging = false;
-				ret.level = 0;
-			}
-			else
-			{
-				ret.hasBattery = true;
-				std::string chargerStatus;
-				chargerStatus = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(batteryStatusPath)));
-				ret.isCharging = chargerStatus == "charging";
-				for (const auto& pluggedPath : batteryPluggedPaths)
-				{
-					const std::string online = Utils::String::toLower(Utils::String::trim(Utils::FileSystem::readAllText(pluggedPath)));
-					if (online == "1" || online == "yes" || online == "online")
-					{
-						ret.isCharging = true;
-						break;
-					}
-				}
-
-				if (batteryCurrentPath.length() > 1 && Utils::FileSystem::exists(batteryCurrentPath))
-				{
-					int currentVal = Utils::String::toInteger(Utils::FileSystem::readAllText(batteryCurrentPath));
-					if (currentVal > 0)
-						ret.isCharging = true;
-				}
-
-				// If reading from fuel gauge, we have to calculate remaining charge
-				if (batteryCapacityPath.length() <= 1)
-				{
-					if ((!batteryCurrChargePath.empty()) && (!batteryMaxChargePath.empty()))
-					{
-						float now = std::stof(Utils::FileSystem::readAllText(batteryCurrChargePath).c_str());
-						float full = std::stof(Utils::FileSystem::readAllText(batteryMaxChargePath).c_str());
-						ret.level = int(round((now / full) * 100));
-					}
-				}
-				else
-				{
-					std::ifstream file(batteryCapacityPath);
-					if (file.is_open())
-					{
-						std::string buffer;
-						std::getline(file, buffer);
-						file.close();
-						if (!buffer.empty())
-						{
-							ret.level = Utils::String::toInteger(buffer);
-						}
-						else
-						{
-							LOG(LogError) << "Error reading: " << batteryCapacityPath;
-						}
-					}
-					else
-					{
-						LOG(LogError) << "Error opening: " << batteryCapacityPath;
-					}
-				}
-			}
-
 			return ret;
 		}
 

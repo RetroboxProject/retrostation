@@ -7,13 +7,7 @@
 
 BatteryTextComponent::BatteryTextComponent(Window* window) : TextComponent(window), mDirty(true)
 {		
-	mBatteryInfo = Utils::Platform::BatteryInformation();
-
 	WatchersManager::getInstance()->RegisterNotify(this);
-
-	BatteryLevelWatcher* watcher = WatchersManager::GetComponent<BatteryLevelWatcher>();
-	if (watcher != nullptr)
-		mBatteryInfo = watcher->getBatteryInfo();
 }
 
 BatteryTextComponent::~BatteryTextComponent()
@@ -23,25 +17,24 @@ BatteryTextComponent::~BatteryTextComponent()
 
 void BatteryTextComponent::OnWatcherChanged(IWatcher* component)
 {
-	BatteryLevelWatcher* watcher = dynamic_cast<BatteryLevelWatcher*>(component);
-	if (watcher != nullptr)
-	{
-		mBatteryInfo = watcher->getBatteryInfo();
+	if (dynamic_cast<BatteryLevelWatcher*>(component) != nullptr)
 		mDirty = true;
-	}
 }
 
 void BatteryTextComponent::update(int deltaTime)
 {
 	TextComponent::update(deltaTime);
 		
-	if (!mDirty)
+	const std::string shown = Settings::getInstance()->getString("ShowBattery");
+	if (!mDirty.exchange(false) && shown == mShown) // (a change that comes from here on is for the next time)
 		return;
+
+	mShown = shown;
 	
-	if (Settings::getInstance()->getString("ShowBattery") != "text")
+	if (mShown != "text")
 		mBatteryInfo.hasBattery = false;
 	else 
-		mBatteryInfo = Utils::Platform::queryBatteryInformation();
+		mBatteryInfo = BatteryLevelWatcher::current();
 
 	setVisible(mBatteryInfo.hasBattery && mBatteryInfo.level >= 0);
 
@@ -59,6 +52,4 @@ void BatteryTextComponent::update(int deltaTime)
 		mSize.x() = sx;
 		setSize(sz);
 	}
-
-	mDirty = false;
 }

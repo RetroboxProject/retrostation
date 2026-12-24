@@ -8,6 +8,8 @@
 #include "utils/Platform.h"
 #include "watchers/WatchersManager.h"
 
+#include <atomic>
+
 class Window;
 
 class BatteryTextComponent : public TextComponent, IWatcherNotify
@@ -24,7 +26,8 @@ public:
 
 private:
 	Utils::Platform::BatteryInformation mBatteryInfo;
-	bool mDirty;
+	std::atomic<bool> mDirty; // (the watcher has a thread of its own)
+	std::string mShown; // what the options say to show
 };
 
 #endif // ES_CORE_COMPONENTS_BATTTEXT_COMPONENT_H

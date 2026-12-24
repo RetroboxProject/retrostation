@@ -8,6 +8,8 @@
 #include "utils/Platform.h"
 #include "watchers/WatchersManager.h"
 
+#include <atomic>
+
 class Window;
 
 class BatteryIconComponent : public ImageComponent, IWatcherNotify
@@ -35,7 +37,8 @@ private:
 	unsigned int mOverlayColor = 0xFFFFFFFF;
 
 	Utils::Platform::BatteryInformation mBatteryInfo;
-	bool mDirty;
+	std::atomic<bool> mDirty; // (the watcher has a thread of its own)
+	std::string mShown; // what the options say to show
 
 	std::string mIncharge;
 	std::string mFull;

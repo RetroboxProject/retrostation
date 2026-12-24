@@ -32,6 +32,7 @@
 #include <SDL_events.h>
 #include <algorithm>
 #include "utils/Platform.h"
+#include "watchers/BatteryLevelWatcher.h"
 #include "utils/FileSystemUtil.h"
 #include "resources/Font.h"
 #include "LocaleES.h"
@@ -997,7 +998,7 @@ void GuiMenu::openUISettings()
 		s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true)->setBlocked(onlyIndicators);
 		s->addSwitch(_("SHOW SECONDS ON CLOCK"), "ClockSeconds", true)->setBlocked(onlyIndicators);
 
-		if (Utils::Platform::queryBatteryInformation().hasBattery)
+		if (BatteryLevelWatcher::current().hasBattery)
 			s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
 	}
 

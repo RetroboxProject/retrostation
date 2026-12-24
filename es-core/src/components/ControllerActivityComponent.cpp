@@ -29,12 +29,8 @@ ControllerActivityComponent::~ControllerActivityComponent()
 
 void ControllerActivityComponent::OnWatcherChanged(IWatcher* component)
 {
-	BatteryLevelWatcher* batteryWatcher = dynamic_cast<BatteryLevelWatcher*>(component);
-	if (batteryWatcher != nullptr)
-	{
-		mWatchedBatteryInfo = batteryWatcher->getBatteryInfo();
+	if (dynamic_cast<BatteryLevelWatcher*>(component) != nullptr)
 		mBatteryInfoChanged = true;
-	}
 
 	NetworkStateWatcher* networkWatcher = dynamic_cast<NetworkStateWatcher*>(component);
 	if (networkWatcher != nullptr)
@@ -80,13 +76,6 @@ void ControllerActivityComponent::init()
 		mNetworkConnected = networkWatcher->isConnected();
 		mPlanemodeEnabled = networkWatcher->isPlaneMode();
 	}
-
-	mWatchedBatteryInfo = Utils::Platform::BatteryInformation();
-	mBatteryInfoChanged = true;
-
-	BatteryLevelWatcher* batteryWatcher = WatchersManager::GetComponent<BatteryLevelWatcher>();
-	if (batteryWatcher != nullptr)
-		mWatchedBatteryInfo = batteryWatcher->getBatteryInfo();
 
 	updateBatteryInfo();
 }
@@ -527,8 +516,8 @@ void ControllerActivityComponent::updateBatteryInfo()
 		return;
 	}
 
-	auto info = mWatchedBatteryInfo;
-	if (info.hasBattery == mBatteryInfo.hasBattery && info.isCharging == mBatteryInfo.isCharging && info.level == mBatteryInfo.level)
+	const auto info = BatteryLevelWatcher::current();
+	if (info == mBatteryInfo)
 		return;
 
 	if (mBatteryInfo.level != info.level)

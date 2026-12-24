@@ -8,6 +8,8 @@
 #include "utils/Platform.h"
 #include "watchers/WatchersManager.h"
 
+#include <atomic>
+
 class TextureResource;
 class TextComponent;
 
@@ -118,8 +120,7 @@ protected:
 	int mBatteryTextX;
 
 	Utils::Platform::BatteryInformation mBatteryInfo;
-	Utils::Platform::BatteryInformation mWatchedBatteryInfo;
-	bool mBatteryInfoChanged;
+	std::atomic<bool> mBatteryInfoChanged; // (the watcher has a thread of its own)
 
 	std::shared_ptr<TextureResource> mBatteryImage;
 	std::shared_ptr<Font>			 mBatteryFont;

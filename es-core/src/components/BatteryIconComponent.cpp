@@ -132,13 +132,7 @@ BatteryIconComponent::BatteryIconComponent(Window* window) : ImageComponent(wind
 	mAt25 = ResourceManager::getInstance()->getResourcePath(":/battery/25.svg");
 	mEmpty = ResourceManager::getInstance()->getResourcePath(":/battery/empty.svg");
 
-	mBatteryInfo = Utils::Platform::BatteryInformation();	
-
 	WatchersManager::getInstance()->RegisterNotify(this);
-
-	BatteryLevelWatcher* watcher = WatchersManager::GetComponent<BatteryLevelWatcher>();
-	if (watcher != nullptr)
-		mBatteryInfo = watcher->getBatteryInfo();
 }
 
 BatteryIconComponent::~BatteryIconComponent()
@@ -148,25 +142,24 @@ BatteryIconComponent::~BatteryIconComponent()
 
 void BatteryIconComponent::OnWatcherChanged(IWatcher* component)
 {
-	BatteryLevelWatcher* watcher = dynamic_cast<BatteryLevelWatcher*>(component);
-	if (watcher != nullptr)
-	{
-		mBatteryInfo = watcher->getBatteryInfo();
+	if (dynamic_cast<BatteryLevelWatcher*>(component) != nullptr)
 		mDirty = true;
-	}
 }
 
 void BatteryIconComponent::update(int deltaTime)
 {
 	ImageComponent::update(deltaTime);
 
-	if (!mDirty)
+	const std::string shown = Settings::getInstance()->getString("ShowBattery");
+	if (!mDirty.exchange(false) && shown == mShown) // (a change that comes from here on is for the next time)
 		return;
 
-	if (Settings::getInstance()->getString("ShowBattery").empty())
+	mShown = shown;
+
+	if (mShown.empty())
 		mBatteryInfo.hasBattery = false;
 	else
-		mBatteryInfo = Utils::Platform::queryBatteryInformation();
+		mBatteryInfo = BatteryLevelWatcher::current();
 
 	setVisible(mBatteryInfo.hasBattery); // Settings::getInstance()->getBool("ShowNetworkIndicator") && !Utils::Platform::queryIPAddress().empty());
 
@@ -193,8 +186,6 @@ void BatteryIconComponent::update(int deltaTime)
 
 		setImage(txName);
 	}
-
-	mDirty = false;
 }
 
 void BatteryIconComponent::setOverlayStyle(int height, unsigned int color)

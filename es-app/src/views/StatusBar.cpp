@@ -236,8 +236,7 @@ void StatusBar::layout()
 
 		const float iconWidth = std::round(mIconSize * 29.5f / 24.0f);
 		next(iconWidth);
-		mBatteryIcon->setOrigin(0, 0.5f);
-		mBatteryIcon->setPosition(std::round(x), std::round(mCenterY));
+		mBatteryIcon->setPosition(std::round(x), std::round(mCenterY - mIconSize / 2.0f)); // (in whole pixels: it is made at its size)
 	}
 
 	if (mNetwork->isVisible())

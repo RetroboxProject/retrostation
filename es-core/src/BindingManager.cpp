@@ -11,6 +11,7 @@
 #include "utils/Platform.h"
 #include "SystemConf.h"
 #include "utils/MathExpr.h"
+#include "watchers/BatteryLevelWatcher.h"
 
 BindableProperty BindableProperty::Null;
 BindableProperty BindableProperty::EmptyString("", BindablePropertyType::String);
@@ -47,10 +48,10 @@ class GlobalBinding : public IBindable
 			return !Utils::Platform::queryIPAddress().empty();
 
 		if (name == "battery")
-			return Utils::Platform::queryBatteryInformation().hasBattery;
+			return BatteryLevelWatcher::current().hasBattery;
 
 		if (name == "batteryLevel")
-			return Utils::Platform::queryBatteryInformation().level;
+			return BatteryLevelWatcher::current().level;
 
 		if (name == "screenWidth" || name == "width")
 			return Renderer::getScreenWidth();

@@ -1,7 +1,7 @@
 #include "CustomFeatures.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
-#include "utils/Platform.h"
+#include "watchers/BatteryLevelWatcher.h"
 #include "Log.h"
 #include "Paths.h"
 #include "SystemConf.h"
@@ -533,7 +533,7 @@ static const std::string REQUIRES_BATTERY = "battery";
 bool CustomFeature::isAvailable() const
 {
 	if (requiredSetting == REQUIRES_BATTERY)
-		return Utils::Platform::queryBatteryInformation().hasBattery;
+		return BatteryLevelWatcher::current().hasBattery;
 
 	return requiredSetting.empty() || !SystemConf::getInstance()->get(requiredSetting).empty();
 }

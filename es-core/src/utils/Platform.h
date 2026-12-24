@@ -75,11 +75,14 @@ namespace Utils
 				isCharging = false;
 			}
 
+			bool operator==(const BatteryInformation& other) const { return hasBattery == other.hasBattery && level == other.level && isCharging == other.isCharging; }
+
 			bool hasBattery;
-			int  level;
 			bool isCharging;
+			int  level;
 		};
 
+		// Reads it: what shows it asks BatteryLevelWatcher, that does it from time to time
 		BatteryInformation queryBatteryInformation();
 
 		std::string queryIPAddress();
