@@ -150,7 +150,7 @@ public:
 
 	static std::string buttonLabel(const std::string& button);
 	static std::string buttonDisplayName(const std::string& button);	
-	static std::string buttonImage(const std::string& button);
+	static std::string buttonImage(const std::string& button); // (for ButtonGlyph)
 
 	void updateBatteryLevel(int level) { mBatteryLevel = level; }; 
 

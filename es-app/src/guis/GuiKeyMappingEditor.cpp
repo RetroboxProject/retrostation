@@ -6,6 +6,7 @@
 #include "views/ViewController.h"
 #include "utils/StringUtil.h"
 #include "utils/FileSystemUtil.h"
+#include "components/ButtonGlyph.h"
 #include "components/ComponentGrid.h"
 #include "components/ButtonComponent.h"
 #include "components/MultiLineMenuEntry.h"
@@ -25,43 +26,43 @@ void GuiKeyMappingEditor::initMappingNames()
 {
 	mMappingNames =
 	{
-		{ "up",      "D-PAD UP",           ":/help/dpad_up.svg" },
-		{ "down",    "D-PAD DOWN",         ":/help/dpad_down.svg" },
-		{ "left",    "D-PAD LEFT",         ":/help/dpad_left.svg" },
-		{ "right",   "D-PAD RIGHT",        ":/help/dpad_right.svg" },
-		{ "start",   "START",        ":/help/button_start.svg" },
-		{ "select",  "SELECT",       ":/help/button_select.svg" },
+		{ "up",      "D-PAD UP",           "dpad_up" },
+		{ "down",    "D-PAD DOWN",         "dpad_down" },
+		{ "left",    "D-PAD LEFT",         "dpad_left" },
+		{ "right",   "D-PAD RIGHT",        "dpad_right" },
+		{ "start",   "START",        "button_start" },
+		{ "select",  "SELECT",       "button_select" },
 
 		{ "a",				 InputConfig::buttonDisplayName("a"),    InputConfig::buttonImage("a") },
 		{ "b",				 InputConfig::buttonDisplayName("b"),    InputConfig::buttonImage("b") },
 
-		{ "x",               "NORTH",   ":/help/buttons_north.svg" },
-		{ "y",               "WEST",    ":/help/buttons_west.svg" },
+		{ "x",               "NORTH",   "buttons_north" },
+		{ "y",               "WEST",    "buttons_west" },
 
-		{ "joystick1up",     "LEFT ANALOG UP",     ":/help/analog_up.svg" },
-		{ "joystick1down",   "LEFT ANALOG DOWN",     ":/help/analog_down.svg" },
-		{ "joystick1left",   "LEFT ANALOG LEFT",   ":/help/analog_left.svg" },
-		{ "joystick1right",  "LEFT ANALOG RIGHT",   ":/help/analog_right.svg" },
+		{ "joystick1up",     "LEFT ANALOG UP",     "analog_up" },
+		{ "joystick1down",   "LEFT ANALOG DOWN",     "analog_down" },
+		{ "joystick1left",   "LEFT ANALOG LEFT",   "analog_left" },
+		{ "joystick1right",  "LEFT ANALOG RIGHT",   "analog_right" },
 
-		{ "joystick2up",     "RIGHT ANALOG UP",     ":/help/analog_up.svg" },
-		{ "joystick2down",   "RIGHT ANALOG DOWN",     ":/help/analog_down.svg" },
-		{ "joystick2left",   "RIGHT ANALOG LEFT",   ":/help/analog_left.svg" },
-		{ "joystick2right",  "RIGHT ANALOG RIGHT",   ":/help/analog_right.svg" },
-		{ "pageup",          "LEFT SHOULDER",      ":/help/button_l.svg" },
-		{ "pagedown",        "RIGHT SHOULDER",     ":/help/button_r.svg" },
-		{ "l2",              "LEFT TRIGGER",       ":/help/button_lt.svg" },
-		{ "r2",              "RIGHT TRIGGER",      ":/help/button_rt.svg" },
-		{ "l3",              "LEFT STICK PRESS",       ":/help/analog_thumb.svg" },
-		{ "r3",              "RIGHT STICK PRESS",      ":/help/analog_thumb.svg" },
+		{ "joystick2up",     "RIGHT ANALOG UP",     "analog_up" },
+		{ "joystick2down",   "RIGHT ANALOG DOWN",     "analog_down" },
+		{ "joystick2left",   "RIGHT ANALOG LEFT",   "analog_left" },
+		{ "joystick2right",  "RIGHT ANALOG RIGHT",   "analog_right" },
+		{ "pageup",          "LEFT SHOULDER",      "button_l" },
+		{ "pagedown",        "RIGHT SHOULDER",     "button_r" },
+		{ "l2",              "LEFT TRIGGER",       "button_lt" },
+		{ "r2",              "RIGHT TRIGGER",      "button_rt" },
+		{ "l3",              "LEFT STICK PRESS",       "analog_thumb" },
+		{ "r3",              "RIGHT STICK PRESS",      "analog_thumb" },
 
-		//{ "hotkey",          "HOTKEY",      ":/help/button_hotkey.svg" },
+		//{ "hotkey",          "HOTKEY",      "button_hotkey" },
 
-		{ "hotkey + start",          "HOTKEY + START",      ":/help/button_hotkey.svg", ":/help/button_start.svg" },
+		{ "hotkey + start",          "HOTKEY + START",      "button_hotkey", "button_start" },
 
-		{ "hotkey + a",       "HOTKEY + " + InputConfig::buttonDisplayName("a"),    ":/help/button_hotkey.svg", InputConfig::buttonImage("a") },
-		{ "hotkey + b",       "HOTKEY + " + InputConfig::buttonDisplayName("b"),   ":/help/button_hotkey.svg", InputConfig::buttonImage("b") },
-		{ "hotkey + x",       "HOTKEY + NORTH",    ":/help/button_hotkey.svg", ":/help/buttons_north.svg" },
-		{ "hotkey + y",       "HOTKEY + WEST",   ":/help/button_hotkey.svg", ":/help/buttons_west.svg" }
+		{ "hotkey + a",       "HOTKEY + " + InputConfig::buttonDisplayName("a"),    "button_hotkey", InputConfig::buttonImage("a") },
+		{ "hotkey + b",       "HOTKEY + " + InputConfig::buttonDisplayName("b"),   "button_hotkey", InputConfig::buttonImage("b") },
+		{ "hotkey + x",       "HOTKEY + NORTH",    "button_hotkey", "buttons_north" },
+		{ "hotkey + y",       "HOTKEY + WEST",   "button_hotkey", "buttons_west" }
 	};
 }
 
@@ -427,16 +428,11 @@ GuiKeyMappingEditorEntry::GuiKeyMappingEditorEntry(Window* window, MappingInfo& 
 
 	auto theme = ThemeData::getMenuTheme();
 
-	mImage = std::make_shared<ImageComponent>(mWindow);
-	mImage->setColor(theme->Text.color);
-	mImage->setImage(mMappingInfo.icon);
+	const float h = theme->Text.font->getHeight(1.5f);
+	mImage = std::make_shared<ButtonGlyph>(mWindow, mMappingInfo.icon, h * 0.52f, theme->Text.color);
 
 	if (!trigger.combination.empty())
-	{
-		mImageCombi = std::make_shared<ImageComponent>(mWindow);
-		mImageCombi->setColor(theme->Text.color);
-		mImageCombi->setImage(mMappingInfo.combination);
-	}
+		mImageCombi = std::make_shared<ButtonGlyph>(mWindow, mMappingInfo.combination, h * 0.52f, theme->Text.color);
 
 	mText = std::make_shared<TextComponent>(mWindow, _(Utils::String::toUpper(mMappingInfo.dispName).c_str()), theme->Text.font, theme->Text.color);
 	mText->setLineSpacing(1.5);
@@ -450,11 +446,11 @@ GuiKeyMappingEditorEntry::GuiKeyMappingEditorEntry(Window* window, MappingInfo& 
 	mDescription = std::make_shared<TextComponent>(mWindow, mTarget.description.empty() ? "" : std::string(_U("\uF05A  ")) + pgettext("keys_files", mTarget.description.c_str()), theme->Text.font, theme->Text.color);
 	mDescription->setLineSpacing(1.5);
 
-	setEntry(mImage, Vector2i(0, 0), false, true);
+	setEntry(mImage, Vector2i(0, 0), false, false);
 
 	if (mImageCombi != nullptr)
 	{
-		setEntry(mImageCombi, Vector2i(1, 0), false, true);
+		setEntry(mImageCombi, Vector2i(1, 0), false, false);
 		setEntry(mText, Vector2i(3, 0), false, true);
 		setEntry(mTargetText, Vector2i(4, 0), false, true);
 		setEntry(mDescription, Vector2i(5, 0), false, true);
@@ -466,18 +462,12 @@ GuiKeyMappingEditorEntry::GuiKeyMappingEditorEntry(Window* window, MappingInfo& 
 		setEntry(mDescription, Vector2i(4, 0), false, true);
 	}
 
-	float h = mText->getSize().y();
-	mImage->setMaxSize(h, h * 0.80f);
-	mImage->setPadding(Vector4f(8, 8, 8, 8));
-
 	int titleCol = 2;
 	const float gap = Renderer::getScreenHeight() * 0.015f;
 	setColWidth(0, h * 1.15f, false);
 
 	if (mImageCombi != nullptr)
 	{
-		mImageCombi->setMaxSize(h, h * 0.80f);
-		mImageCombi->setPadding(Vector4f(8, 8, 8, 8));
 		setColWidth(1, h * 1.15f, false);
 		titleCol++;
 	}

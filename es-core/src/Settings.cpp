@@ -205,6 +205,7 @@ void Settings::setDefaults()
 	mBoolMap["FirstJoystickOnly"] = false;
     mBoolMap["EnableSounds"] = true;
 	mBoolMap["ShowHelpPrompts"] = true;
+	mStringMap["ButtonGlyphs"] = ""; // (a folder of resources/help; none: the theme decides)
 	mBoolMap["ScrapeRatings"] = true;
 	mBoolMap["ScrapeNames"] = true;	
 	mBoolMap["ScrapeDescription"] = true;

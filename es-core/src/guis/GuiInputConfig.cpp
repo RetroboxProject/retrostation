@@ -1,6 +1,7 @@
 #include "LocaleES.h"
 #include "guis/GuiInputConfig.h"
 
+#include "components/ButtonGlyph.h"
 #include "components/ButtonComponent.h"
 #include "components/MenuComponent.h"
 #include "guis/GuiMsgBox.h"
@@ -46,6 +47,7 @@
 
 void GuiInputConfig::initInputConfigStructure(InputConfig* target)
 {
+	// (where each button is, and not the glyphs that are chosen: it is what the person has to go by here)
 	GUI_INPUT_CONFIG_LIST =
 	{
 		{ "b",               false, "SOUTH",			  ":/help/buttons_south.svg" },
@@ -144,16 +146,13 @@ GuiInputConfig::GuiInputConfig(Window* window, InputConfig* target, bool reconfi
 		ComponentListRow row;
 		
 		// icon
-		auto icon = std::make_shared<ImageComponent>(mWindow);
-		icon->setIsLinear(true);
-		icon->setImage(GUI_INPUT_CONFIG_LIST[i].icon);
-		icon->setColorShift(theme->Text.color);
-		icon->setResize(0, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight() * 1.25f);
+		const float iconHeight = Font::get(FONT_SIZE_MEDIUM)->getLetterHeight() * 1.25f;
+		auto icon = std::make_shared<ButtonGlyph>(mWindow, GUI_INPUT_CONFIG_LIST[i].icon, iconHeight, theme->Text.color);
 		row.addElement(icon, false);
 
-		// spacer between icon and text
+		// spacer between icon and text (the icons are not all as wide)
 		auto spacer = std::make_shared<GuiComponent>(mWindow);
-		spacer->setSize(16, 0);
+		spacer->setSize(ButtonGlyph::WIDEST * iconHeight - icon->getSize().x() + 16, 0);
 		row.addElement(spacer, false);
 
 		auto text = std::make_shared<TextComponent>(mWindow, pgettext("joystick", Utils::String::toUpper(GUI_INPUT_CONFIG_LIST[i].dispName).c_str()), theme->Text.font, theme->Text.color);

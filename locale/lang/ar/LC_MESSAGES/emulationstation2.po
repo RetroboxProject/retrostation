@@ -3801,6 +3801,14 @@ msgstr "أيقونة ونَص"
 msgid "ON-SCREEN HELP"
 msgstr "مساعدة على الشاشة"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "لوحة مفاتيح على الشاشة"
 
@@ -5660,6 +5668,15 @@ msgstr "لا , تجاهل"
 
 msgid "WORKING..."
 msgstr "جار التحقق من التحديثات…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "مفعّل"

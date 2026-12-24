@@ -3830,6 +3830,16 @@ msgstr "ICONA I TEXT"
 msgid "ON-SCREEN HELP"
 msgstr "AJUDA EN PANTALLA"
 
+msgid "BUTTON ICONS"
+msgstr "ICONES DELS BOTONS"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Les de l'ajuda i les de qualsevol lloc on surti un botó. Si el tema no en "
+"té, indiquen la posició del botó."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "TECLAT EN PANTALLA"
 
@@ -5704,6 +5714,15 @@ msgstr "NO, IGNORA"
 
 msgid "WORKING..."
 msgstr "S'ESTÀ TREBALLANT…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr "LES DEL TEMA"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 BOTONS"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 BOTONS"
 
 msgid "ENABLED"
 msgstr "HABILITAT"

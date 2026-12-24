@@ -3780,6 +3780,14 @@ msgstr "IKON OCH TEXT"
 msgid "ON-SCREEN HELP"
 msgstr "HJÄLP PÅ SKÄRMEN"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "TANGENTBORD PÅ SKÄRMEN"
 
@@ -5628,6 +5636,15 @@ msgstr "NEJ, IGNORERA"
 
 msgid "WORKING..."
 msgstr "ARBETAR…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "AKTIVERAD"

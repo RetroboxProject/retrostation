@@ -3787,6 +3787,14 @@ msgstr "IKON ÉS SZÖVEG"
 msgid "ON-SCREEN HELP"
 msgstr "KÉPERNYŐ SÚGÓ"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "KÉPERNYŐ BILLENTYŰZET"
 
@@ -5638,6 +5646,15 @@ msgstr "NEM, FIGYELMEN KÍVÜL HAGY"
 
 msgid "WORKING..."
 msgstr "DOLGOZOM…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "ENGEDÉLYEZVE"

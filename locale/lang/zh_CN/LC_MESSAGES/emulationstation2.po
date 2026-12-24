@@ -3748,6 +3748,14 @@ msgstr "图标和文字"
 msgid "ON-SCREEN HELP"
 msgstr "显示帮助"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "虚拟键盘"
 
@@ -5586,6 +5594,15 @@ msgstr "否, 忽略"
 
 msgid "WORKING..."
 msgstr "进行中…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "启用"

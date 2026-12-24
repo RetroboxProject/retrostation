@@ -6,8 +6,6 @@
 #include "HelpStyle.h"
 
 class ComponentGrid;
-class ImageComponent;
-class TextureResource;
 
 class HelpComponent : public GuiComponent
 {
@@ -26,9 +24,6 @@ public:
 	virtual bool onMouseClick(int button, bool pressed, int x, int y);
 
 private:
-	std::shared_ptr<TextureResource> getIconTexture(const std::string& name);
-	std::map< std::string, std::shared_ptr<TextureResource> > mIconCache;
-
 	std::shared_ptr<ComponentGrid> mGrid;
 	void updateGrid();
 	bool mChanged = false; // the grid is made when it is drawn: a change of screen sets the prompts several times

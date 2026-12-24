@@ -1,5 +1,6 @@
 #include "guis/GuiKeyboardtopads.h"
 #include "guis/GuiSettings.h"
+#include "components/ButtonGlyph.h"
 #include "components/OptionListComponent.h"
 #include "guis/GuiLoading.h"
 
@@ -134,28 +135,28 @@ void GuiKeyboardtopads::loadPlayerPage(int n, const std::string& device_path)
 {
 	std::vector<KeyboardtopadsInputStructure> GUI_INPUT_CONFIG_LIST =
 	{
-		{ "btn:south",           "SOUTH",              ":/help/buttons_south.svg" },
-		{ "btn:east",            "EAST",               ":/help/buttons_east.svg" },
-		{ "btn:north",           "NORTH",              ":/help/buttons_north.svg" },
-		{ "btn:west",            "WEST",               ":/help/buttons_west.svg" },
+		{ "btn:south",           "SOUTH",              "buttons_south" },
+		{ "btn:east",            "EAST",               "buttons_east" },
+		{ "btn:north",           "NORTH",              "buttons_north" },
+		{ "btn:west",            "WEST",               "buttons_west" },
 
-		{ "btn:start",           "START",              ":/help/button_start.svg" },
-		{ "btn:select",          "SELECT",             ":/help/button_select.svg" },
+		{ "btn:start",           "START",              "button_start" },
+		{ "btn:select",          "SELECT",             "button_select" },
 
-		{ "abs:hat0y:-1",        "D-PAD UP",           ":/help/dpad_up.svg" },
-		{ "abs:hat0y:1",         "D-PAD DOWN",         ":/help/dpad_down.svg" },
-		{ "abs:hat0x:-1",        "D-PAD LEFT",         ":/help/dpad_left.svg" },
-		{ "abs:hat0x:1",         "D-PAD RIGHT",        ":/help/dpad_right.svg" },
+		{ "abs:hat0y:-1",        "D-PAD UP",           "dpad_up" },
+		{ "abs:hat0y:1",         "D-PAD DOWN",         "dpad_down" },
+		{ "abs:hat0x:-1",        "D-PAD LEFT",         "dpad_left" },
+		{ "abs:hat0x:1",         "D-PAD RIGHT",        "dpad_right" },
 
-		{ "btn:tl",              "LEFT SHOULDER",      ":/help/button_l.svg" },
-		{ "btn:tr",              "RIGHT SHOULDER",     ":/help/button_r.svg" },
+		{ "btn:tl",              "LEFT SHOULDER",      "button_l" },
+		{ "btn:tr",              "RIGHT SHOULDER",     "button_r" },
 
-		{ "btn:tl2",             "LEFT TRIGGER",       ":/help/button_lt.svg" },
-		{ "btn:tr2",             "RIGHT TRIGGER",      ":/help/button_rt.svg" },
-		{ "btn:thumbl",          "LEFT STICK PRESS",   ":/help/analog_thumb.svg" },
-		{ "btn:thumbr",          "RIGHT STICK PRESS",  ":/help/analog_thumb.svg" },
+		{ "btn:tl2",             "LEFT TRIGGER",       "button_lt" },
+		{ "btn:tr2",             "RIGHT TRIGGER",      "button_rt" },
+		{ "btn:thumbl",          "LEFT STICK PRESS",   "analog_thumb" },
+		{ "btn:thumbr",          "RIGHT STICK PRESS",  "analog_thumb" },
 
-		{ "btn:mode",            "HOTKEY",             ":/help/button_hotkey.svg" }
+		{ "btn:mode",            "HOTKEY",             "button_hotkey" }
 	};
 
 	auto theme = ThemeData::getMenuTheme();
@@ -173,16 +174,13 @@ void GuiKeyboardtopads::loadPlayerPage(int n, const std::string& device_path)
 		ComponentListRow row;
 
 		// icon
-		auto icon = std::make_shared<ImageComponent>(mWindow);
-		icon->setIsLinear(true);
-		icon->setImage(GUI_INPUT_CONFIG_LIST[i].icon);
-		icon->setColorShift(theme->Text.color);
-		icon->setResize(0, Font::get(FONT_SIZE_MEDIUM)->getLetterHeight() * 1.25f);
+		const float iconHeight = Font::get(FONT_SIZE_MEDIUM)->getLetterHeight() * 1.25f;
+		auto icon = std::make_shared<ButtonGlyph>(mWindow, GUI_INPUT_CONFIG_LIST[i].icon, iconHeight, theme->Text.color);
 		row.addElement(icon, false);
 
-		// spacer between icon and text
+		// spacer between icon and text (the icons are not all as wide)
 		auto spacer = std::make_shared<GuiComponent>(mWindow);
-		spacer->setSize(16, 0);
+		spacer->setSize(ButtonGlyph::WIDEST * iconHeight - icon->getSize().x() + 16, 0);
 		row.addElement(spacer, false);
 
 		auto text = std::make_shared<TextComponent>(mWindow, pgettext("joystick", GUI_INPUT_CONFIG_LIST[i].dispName.c_str()), theme->Text.font, theme->Text.color);

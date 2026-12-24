@@ -3783,6 +3783,14 @@ msgstr "アイコンと文字"
 msgid "ON-SCREEN HELP"
 msgstr "オンスクリーン ヘルプ"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "スクリーンキーボードを使用"
 
@@ -5647,6 +5655,15 @@ msgstr "いいえ、無視します"
 
 msgid "WORKING..."
 msgstr "処理中…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "有効"

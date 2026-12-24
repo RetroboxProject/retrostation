@@ -3850,6 +3850,16 @@ msgstr "ICON UND TEXT"
 msgid "ON-SCREEN HELP"
 msgstr "BILDSCHIRMHILFE"
 
+msgid "BUTTON ICONS"
+msgstr "TASTENSYMBOLE"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Die der Hilfe und überall, wo eine Taste erscheint. Hat das Theme keine, "
+"zeigen sie, wo die Taste liegt."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "BILDSCHIRMTASTATUR"
 
@@ -5745,6 +5755,15 @@ msgstr "NEIN, IGNORIEREN"
 
 msgid "WORKING..."
 msgstr "VERARBEITE…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr "VOM THEME"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 TASTEN"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 TASTEN"
 
 msgid "ENABLED"
 msgstr "AKTIVIERT"

@@ -379,19 +379,19 @@ std::string InputConfig::buttonImage(const std::string& button)
 	if (!Settings::getInstance()->getBool("InvertButtons"))
 	{
 		if (button == "a")
-			return ":/help/buttons_south.svg";		
+			return "buttons_south";
 		if (button == "b")
-			return ":/help/buttons_east.svg";
+			return "buttons_east";
 	}
 #endif
 	if (button == "a")
-		return ":/help/buttons_east.svg";
+		return "buttons_east";
 	if (button == "b")
-		return ":/help/buttons_south.svg";
+		return "buttons_south";
 	if (button == "x")
-		return ":/help/buttons_north.svg";
+		return "buttons_north";
 	if (button == "y")
-		return ":/help/buttons_west.svg";
+		return "buttons_west";
 	
 	return button;
 }

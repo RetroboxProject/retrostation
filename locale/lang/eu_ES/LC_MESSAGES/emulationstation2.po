@@ -3827,6 +3827,16 @@ msgstr "IKONOA ETA TESTUA"
 msgid "ON-SCREEN HELP"
 msgstr "PANTAILAKO LAGUNTZA"
 
+msgid "BUTTON ICONS"
+msgstr "BOTOIEN IKONOAK"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Laguntzakoak eta botoi bat agertzen den edozein lekutakoak. Gaiak ez badu, "
+"botoiaren kokapena erakusten dute."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "PANTAILAKO TEKLATUA"
 
@@ -5708,6 +5718,15 @@ msgstr "EZ, BAZTERTU"
 
 msgid "WORKING..."
 msgstr "LANEAN..."
+
+msgid "CHOSEN BY THE THEME"
+msgstr "GAIARENAK"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 BOTOI"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 BOTOI"
 
 msgid "ENABLED"
 msgstr "GAITUTA"

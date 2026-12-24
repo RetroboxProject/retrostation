@@ -3839,6 +3839,16 @@ msgstr "ICOON EN TEKST"
 msgid "ON-SCREEN HELP"
 msgstr "ON-SCREEN HELP"
 
+msgid "BUTTON ICONS"
+msgstr "KNOPPICTOGRAMMEN"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Die van de hulp en overal waar een knop te zien is. Heeft het thema er geen, "
+"dan tonen ze waar de knop zit."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "ON-SCREEN TOETSENBORD"
 
@@ -5722,6 +5732,15 @@ msgstr "NEE, NEGEER"
 
 msgid "WORKING..."
 msgstr "BEZIG…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr "DIE VAN HET THEMA"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 KNOPPEN"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 KNOPPEN"
 
 msgid "ENABLED"
 msgstr "INGESCHAKELD"

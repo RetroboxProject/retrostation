@@ -3830,6 +3830,16 @@ msgstr "ICONO Y TEXTO"
 msgid "ON-SCREEN HELP"
 msgstr "MOSTRAR AYUDA EN PANTALLA"
 
+msgid "BUTTON ICONS"
+msgstr "ICONOS DE LOS BOTONES"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Los de la ayuda y los de cualquier sitio donde salga un botón. Si el tema no "
+"tiene, indican la posición del botón."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "TECLADO EN PANTALLA"
 
@@ -5711,6 +5721,15 @@ msgstr "NO, IGNORAR"
 
 msgid "WORKING..."
 msgstr "EN CURSO…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr "LOS DEL TEMA"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 BOTONES"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 BOTONES"
 
 msgid "ENABLED"
 msgstr "ACTIVADO"

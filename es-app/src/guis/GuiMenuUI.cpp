@@ -1,6 +1,7 @@
 #include "guis/GuiMenu.h"
 #include "GameSession.h"
 
+#include "components/ButtonGlyph.h"
 #include "components/OptionListComponent.h"
 #include "components/SliderComponent.h"
 #include "components/SwitchComponent.h"
@@ -1001,6 +1002,14 @@ void GuiMenu::openUISettings()
 	}
 
 	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
+
+	// (seen at once in the help of this menu)
+	auto glyphs = s->addOptionList(_("BUTTON ICONS"), _("The ones of the help, and wherever a button is shown. If the theme has none, they show where the button is."), ButtonGlyph::sets(), "ButtonGlyphs", true, nullptr);
+	glyphs->setSelectedChangedCallback([s](const std::string& set)
+	{
+		Settings::getInstance()->setString("ButtonGlyphs", set);
+		s->updateHelpPrompts();
+	});
 
 	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
 

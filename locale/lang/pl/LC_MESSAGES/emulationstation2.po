@@ -3816,6 +3816,16 @@ msgstr "IKONA I TEKST"
 msgid "ON-SCREEN HELP"
 msgstr "POMOC NA EKRANIE"
 
+msgid "BUTTON ICONS"
+msgstr "IKONY PRZYCISKÓW"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Te w pomocy i wszędzie, gdzie widać przycisk. Jeśli motyw ich nie ma, "
+"pokazują położenie przycisku."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "KLAWIATURA EKRANOWA"
 
@@ -5686,6 +5696,15 @@ msgstr "NIE, IGNORUJ"
 
 msgid "WORKING..."
 msgstr "PRACUJĘ…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr "Z MOTYWU"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 PRZYCISKÓW"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 PRZYCISKÓW"
 
 msgid "ENABLED"
 msgstr "WŁĄCZONE"

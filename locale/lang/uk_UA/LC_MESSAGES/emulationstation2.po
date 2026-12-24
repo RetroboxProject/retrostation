@@ -3787,6 +3787,14 @@ msgstr "ЗНАЧОК І ТЕКСТ"
 msgid "ON-SCREEN HELP"
 msgstr "ДОВІДКА НА ЕКРАНІ"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "ЕКРАННА КЛАВІАТУРА"
 
@@ -5644,6 +5652,15 @@ msgstr "НІ, ІГНОРУВАТИ"
 
 msgid "WORKING..."
 msgstr "ВИКОНУЄТЬСЯ..."
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "УВІМКНЕНО"

@@ -3813,6 +3813,16 @@ msgstr "ICONA E TESTO"
 msgid "ON-SCREEN HELP"
 msgstr "MOSTRA AIUTO SU SCHERMO"
 
+msgid "BUTTON ICONS"
+msgstr "ICONE DEI PULSANTI"
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Quelle della guida e ovunque compaia un pulsante. Se il tema non ne ha, "
+"indicano la posizione del pulsante."
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "MOSTRA TASTIERA SULLO SCHERMO"
 
@@ -5686,6 +5696,15 @@ msgstr "NO, IGNORA"
 
 msgid "WORKING..."
 msgstr "ATTENDERE…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr "QUELLE DEL TEMA"
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr "ARCADE, 6 PULSANTI"
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr "ARCADE, 8 PULSANTI"
 
 msgid "ENABLED"
 msgstr "ATTIVATO"

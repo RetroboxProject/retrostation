@@ -12,6 +12,8 @@
 template<typename T>
 class OptionListComponent;
 
+class ButtonGlyph;
+
 struct MappingInfo
 {
 	std::string name;
@@ -28,8 +30,8 @@ public:
 	virtual void setColor(unsigned int color);
 
 private:
-	std::shared_ptr<ImageComponent>  mImage;
-	std::shared_ptr<ImageComponent>  mImageCombi;
+	std::shared_ptr<ButtonGlyph>  mImage;
+	std::shared_ptr<ButtonGlyph>  mImageCombi;
 	std::shared_ptr<TextComponent>  mText;
 	std::shared_ptr<TextComponent>  mTargetText;
 	std::shared_ptr<TextComponent>  mDescription;

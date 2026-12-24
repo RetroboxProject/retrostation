@@ -3772,6 +3772,14 @@ msgstr "BIỂU TƯỢNG VÀ CHỮ"
 msgid "ON-SCREEN HELP"
 msgstr "TRỢ GIÚP TRÊN MÀN HÌNH"
 
+msgid "BUTTON ICONS"
+msgstr ""
+
+msgid ""
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+
 msgid "ON-SCREEN KEYBOARD"
 msgstr "BÀN PHÍM TRÊN MÀN HÌNH"
 
@@ -5617,6 +5625,15 @@ msgstr ""
 
 msgid "WORKING..."
 msgstr "ĐANG LÀM VIỆC…"
+
+msgid "CHOSEN BY THE THEME"
+msgstr ""
+
+msgid "ARCADE, 6 BUTTONS"
+msgstr ""
+
+msgid "ARCADE, 8 BUTTONS"
+msgstr ""
 
 msgid "ENABLED"
 msgstr "BẬT"

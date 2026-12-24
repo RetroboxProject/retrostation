@@ -1,9 +1,8 @@
 #include "components/HelpComponent.h"
 
+#include "components/ButtonGlyph.h"
 #include "components/ComponentGrid.h"
-#include "components/ImageComponent.h"
 #include "components/TextComponent.h"
-#include "resources/TextureResource.h"
 #include "utils/StringUtil.h"
 #include "Log.h"
 #include "Settings.h"
@@ -15,23 +14,6 @@
 
 // space between [text] and next [icon] (px)
 #define ENTRY_SPACING (ICON_TEXT_SPACING * 2.0f)
-
-static const std::map<std::string, std::string> ICON_PATH_MAP
-{
-	{ "up/down", ":/help/dpad_updown.svg" },
-	{ "left/right", ":/help/dpad_leftright.svg" },
-	{ "up/down/left/right", ":/help/dpad_all.svg" },
-	{ "a", ":/help/button_a.svg" },
-	{ "b", ":/help/button_b.svg" },
-	{ "x", ":/help/button_x.svg" },
-	{ "y", ":/help/button_y.svg" },
-	{ "l", ":/help/button_l.svg" },
-	{ "r", ":/help/button_r.svg" },
-	{ "lr", ":/help/button_lr.svg" },
-	{ "start", ":/help/button_start.svg" },
-	{ "select", ":/help/button_select.svg" },
-	{ "F1", ":/help/F1.svg" }
-};
 
 HelpComponent::HelpComponent(Window* window) : GuiComponent(window)
 {
@@ -52,9 +34,6 @@ void HelpComponent::setPrompts(const std::vector<HelpPrompt>& prompts)
 
 void HelpComponent::setStyle(const HelpStyle& style)
 {
-	if (mStyle.iconMap != style.iconMap)
-		mIconCache.clear();
-
 	mStyle = style;
 	mChanged = true;
 }
@@ -74,10 +53,11 @@ void HelpComponent::updateGrid()
 	}
 
 	std::shared_ptr<Font>& font = mStyle.font;
+	const std::shared_ptr<ComponentGrid> previous = mGrid; // (what both have is not loaded again)
 
 	// [icon] [spacer1] [text] [spacer2]
 
-	std::vector<std::pair<std::shared_ptr<ImageComponent>, std::shared_ptr<TextComponent>>> items;
+	std::vector<std::pair<std::shared_ptr<ButtonGlyph>, std::shared_ptr<TextComponent>>> items;
 
 	int maxWidth = Renderer::getScreenWidth() - ENTRY_SPACING;
 	
@@ -96,17 +76,18 @@ void HelpComponent::updateGrid()
 	bool is43screen = Renderer::getScreenProportion() < 1.4;
 
 	float width = 0;
-	const float height = Math::round(font->getLetterHeight() * 1.25f);
+	const float letters = Math::round(font->getLetterHeight() * 1.25f); // (what the position of the themes is for)
+	const float height = Math::round(font->getLetterHeight() * 1.5f);
 	for (auto it = mPrompts.cbegin(); it != mPrompts.cend(); it++)
 	{
-		auto icon = std::make_shared<ImageComponent>(mWindow, false);
-		icon->setIsLinear(true);
+		const std::string glyph = ButtonGlyph::ofButton(InputConfig::buttonLabel(it->first));
+		if (glyph.empty())
+		{
+			LOG(LogError) << "Unknown help icon \"" << it->first << "\"!";
+			continue;
+		}
 
-		auto label = InputConfig::buttonLabel(it->first);
-
-		icon->setImage(getIconTexture(label));
-		icon->setColorShift(mStyle.iconColor);
-		icon->setResize(0, height);		
+		auto icon = std::make_shared<ButtonGlyph>(mWindow, glyph, height, mStyle.iconColor, &mStyle);
 
 		std::string text = Utils::String::toUpper(it->second);
 		
@@ -167,40 +148,8 @@ void HelpComponent::updateGrid()
 		}
 	}
 
-	mGrid->setPosition(Vector3f(mStyle.position.x(), mStyle.position.y(), 0.0f));
+	mGrid->setPosition(Vector3f(mStyle.position.x(), mStyle.position.y() - (height - letters) * (0.5f - mStyle.origin.y()), 0.0f)); // (the text does not move)
 	mGrid->setOrigin(mStyle.origin);
-}
-
-std::shared_ptr<TextureResource> HelpComponent::getIconTexture(const std::string& name)
-{
-	auto it = mIconCache.find(name);
-	if (it != mIconCache.cend())
-		return it->second;
-
-	auto itMap = mStyle.iconMap.find(name);
-	if (itMap != mStyle.iconMap.end() && ResourceManager::getInstance()->fileExists(itMap->second))
-	{
-		auto tmp = TextureResource::get(itMap->second, false, false, true);
-		mIconCache[name] = tmp;
-		return tmp;
-	}
-
-	auto pathLookup = ICON_PATH_MAP.find(name);
-	if (pathLookup == ICON_PATH_MAP.cend())
-	{
-		LOG(LogError) << "Unknown help icon \"" << name << "\"!";
-		return nullptr;
-	}
-
-	if (!ResourceManager::getInstance()->fileExists(pathLookup->second))
-	{
-		LOG(LogError) << "Help icon \"" << name << "\" - corresponding image file \"" << pathLookup->second << "\" misisng!";
-		return nullptr;
-	}
-
-	std::shared_ptr<TextureResource> tex = TextureResource::get(pathLookup->second, false, false, true);
-	mIconCache[name] = tex;
-	return tex;
 }
 
 void HelpComponent::setOpacity(unsigned char opacity)
