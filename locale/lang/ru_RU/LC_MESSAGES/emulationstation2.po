@@ -15,25 +15,25 @@ msgstr ""
 "X-Generator: Poedit 3.6\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
-msgstr ""
+msgstr "СНАЧАЛА ВЫБЕРИ ПАПКУ С ROM"
 
 msgid "THE GAME COULD NOT BE WRITTEN"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ ИГРУ"
 
 msgid "IS NOT INSTALLED"
-msgstr ""
+msgstr "НЕ УСТАНОВЛЕН"
 
 msgid "THE EMULATOR COULD NOT BE STARTED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ ЭМУЛЯТОР"
 
 msgid "THE GAME HAS NO SYSTEM"
-msgstr ""
+msgstr "У ИГРЫ НЕТ СИСТЕМЫ"
 
 msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
-msgstr ""
+msgstr "ЭТОТ ЭМУЛЯТОР НЕЛЬЗЯ ЗАПУСТИТЬ НА ANDROID"
 
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
-msgstr ""
+msgstr "ВЫБЕРИ ДРУГОЙ В НАСТРОЙКАХ ИГРЫ ИЛИ СИСТЕМЫ"
 
 msgid "Checking for latest upgrade script..."
 msgstr "Проверка последнего скрипта обновлений…"
@@ -42,37 +42,40 @@ msgid "Extracting"
 msgstr "Распаковка"
 
 msgid "CHECKING FOR UPDATES"
-msgstr ""
+msgstr "ПРОВЕРКА ОБНОВЛЕНИЙ"
 
 msgid ""
 "RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
 "ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
 msgstr ""
+"RETROSTATION НУЖНО РАЗРЕШЕНИЕ НА УСТАНОВКУ ОБНОВЛЕНИЙ. ОТКРОЙ НАСТРОЙКИ "
+"ANDROID, РАЗРЕШИ УСТАНОВКУ ИЗ ЭТОГО ИСТОЧНИКА И ПОПРОБУЙ СНОВА."
 
 msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr ""
+msgstr "НОВОЙ ВЕРСИИ RETROSTATION НЕТ."
 
 msgid ""
 "COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
 msgstr ""
+"НЕ УДАЛОСЬ ЗАГРУЗИТЬ ИЛИ ЗАПУСТИТЬ ОБНОВЛЕНИЕ. ПРОВЕРЬ СЕТЬ И ПОПРОБУЙ СНОВА."
 
 msgid "The list of content could not be read."
-msgstr ""
+msgstr "Не удалось прочитать список контента."
 
 msgid "Searching for controllers..."
-msgstr ""
+msgstr "Поиск контроллеров..."
 
 #, c-format
 msgid "Pairing %s..."
-msgstr ""
+msgstr "Сопряжение: %s..."
 
 #, c-format
 msgid "%s paired"
-msgstr ""
+msgstr "%s: сопряжено"
 
 #, c-format
 msgid "Could not pair %s"
-msgstr ""
+msgstr "Не удалось выполнить сопряжение: %s"
 
 msgid "all games"
 msgstr "все игры"
@@ -166,7 +169,7 @@ msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "ПАКЕТ УСПЕШНО УДАЛЁН"
 
 msgid "OPEN SETTINGS"
-msgstr ""
+msgstr "ОТКРЫТЬ НАСТРОЙКИ"
 
 msgid "CANCEL"
 msgstr "ОТМЕНА"
@@ -250,7 +253,7 @@ msgid "SPINNER"
 msgstr "СПИННЕР"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "ЗАГРУЖЕНО"
 
 msgid "HAVING MEDIAS"
 msgstr "ИМЕЮЩИЕ МЕДИА"
@@ -367,16 +370,16 @@ msgid "DISLIKED"
 msgstr "НЕ НРАВИТСЯ"
 
 msgid "CLOSING PREVIOUS GAME..."
-msgstr ""
+msgstr "ЗАКРЫТИЕ ПРЕДЫДУЩЕЙ ИГРЫ..."
 
 msgid "CLOSING GAME..."
-msgstr ""
+msgstr "ЗАКРЫТИЕ ИГРЫ..."
 
 msgid "CLOSE THE RUNNING APP?"
-msgstr ""
+msgstr "ЗАКРЫТЬ ОТКРЫТОЕ ПРИЛОЖЕНИЕ?"
 
 msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
+msgstr "ЗАКРЫТЬ ОТКРЫТУЮ ИГРУ?"
 
 msgid "YES"
 msgstr "ДА"
@@ -385,25 +388,25 @@ msgid "NO"
 msgstr "НЕТ"
 
 msgid "LOADING GAMELISTS"
-msgstr ""
+msgstr "ЗАГРУЗКА СПИСКОВ ИГР"
 
 msgid "THE GAMES ARE STILL BEING LOADED"
-msgstr ""
+msgstr "ИГРЫ ЕЩЁ ЗАГРУЖАЮТСЯ"
 
 msgid "THERE ARE NO GAMES"
-msgstr ""
+msgstr "ИГР НЕТ"
 
 msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
-msgstr ""
+msgstr "МЕДИАСКАНЕР ANDROID ЕЩЁ НЕ ЗАКОНЧИЛ С КАРТОЙ"
 
 msgid "WAIT FOR WHAT IS RUNNING TO END"
-msgstr ""
+msgstr "ДОЖДИСЬ ОКОНЧАНИЯ ТЕКУЩЕЙ ОПЕРАЦИИ"
 
 msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
-msgstr ""
+msgstr "СПИСКА СИСТЕМ НЕТ ИЛИ ЕГО НЕЛЬЗЯ ПРОЧИТАТЬ"
 
 msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
-msgstr ""
+msgstr "НИ В ОДНОЙ СИСТЕМЕ НЕТ ИГР: ПРОВЕРЬ ПАПКИ В СПИСКЕ СИСТЕМ"
 
 msgid "Name"
 msgstr "Название"
@@ -472,22 +475,22 @@ msgid "enter path to box"
 msgstr "введите путь к обложке"
 
 msgid "Icon"
-msgstr ""
+msgstr "Значок"
 
 msgid "enter path to icon"
-msgstr ""
+msgstr "укажи путь к значку"
 
 msgid "Screenshot"
-msgstr ""
+msgstr "Снимок экрана"
 
 msgid "enter path to screenshot"
-msgstr ""
+msgstr "укажи путь к снимку экрана"
 
 msgid "Physical media"
-msgstr ""
+msgstr "Физический носитель"
 
 msgid "enter path to physical media"
-msgstr ""
+msgstr "укажи путь к изображению носителя"
 
 msgid "Fan art"
 msgstr "Фан-арт"
@@ -692,24 +695,26 @@ msgstr ""
 "retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СОЗДАТЬ СПИСОК СИСТЕМ:"
 
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
+msgstr "ПАПКОЙ С ROM БУДЕТ:"
 
 msgid ""
 "THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
 "LOADED. CONTINUE?"
 msgstr ""
+"СПИСОК СИСТЕМ (ES_SYSTEMS.CFG) БУДЕТ СОЗДАН ЗАНОВО, А ИГРЫ ЗАГРУЖЕНЫ. "
+"ПРОДОЛЖИТЬ?"
 
 msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ ВЫБОР ПАПКИ"
 
 msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
+msgstr "ЭТУ ПАПКУ НЕЛЬЗЯ ИСПОЛЬЗОВАТЬ:"
 
 msgid "ROMS FOLDER"
-msgstr ""
+msgstr "ПАПКА С ROM"
 
 msgid "Collections"
 msgstr "Коллекции"
@@ -784,7 +789,7 @@ msgid "ACCEPT RESULT"
 msgstr "ПРИНЯТЬ РЕЗУЛЬТАТ"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "ПРОКРУТКА"
 
 msgid "ZOOM"
 msgstr "МАСШТАБ"
@@ -793,7 +798,7 @@ msgid "CLOSE"
 msgstr "ЗАКРЫТЬ"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
+msgstr "ДЛЯ ДОСТИЖЕНИЙ НУЖЕН ТВОЙ КЛЮЧ WEB API"
 
 msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "НАСТРОЙКИ РЕТРОДОСТИЖЕНИЙ"
@@ -802,29 +807,29 @@ msgid "PLEASE WAIT"
 msgstr "ПОДОЖДИТЕ"
 
 msgid "UNLOCKED"
-msgstr ""
+msgstr "ОТКРЫТЫЕ"
 
 msgid "LOCKED"
-msgstr ""
+msgstr "ЗАКРЫТЫЕ"
 
 msgid "HARDCORE MODE"
 msgstr "РЕЖИМ ХАРДКОРА"
 
 msgid "POINTS"
-msgstr ""
+msgstr "ОЧКИ"
 
 #, c-format
 msgid "%d%% complete"
 msgstr "%d%% готово"
 
 msgid "PTS"
-msgstr ""
+msgstr "ОЧК"
 
 msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "ИГРА НЕ ИМЕЕТ ДОСТИЖЕНИЙ"
 
 msgid "SECTION"
-msgstr ""
+msgstr "РАЗДЕЛ"
 
 msgid "LAUNCH"
 msgstr "ЗАПУСК"
@@ -833,105 +838,113 @@ msgid "BACK"
 msgstr "НАЗАД"
 
 msgid "ACCESS TO ALL THE FILES"
-msgstr ""
+msgstr "ДОСТУП КО ВСЕМ ФАЙЛАМ"
 
 msgid "Android only lets the two folders below be read with it"
-msgstr ""
+msgstr "Без него Android не даёт читать две папки ниже"
 
 msgid "HOME APP"
-msgstr ""
+msgstr "ПРИЛОЖЕНИЕ ГЛАВНОГО ЭКРАНА"
 
 msgid "The home button of the device comes back here, from any emulator"
-msgstr ""
+msgstr "Кнопка «Домой» на устройстве возвращает сюда из любого эмулятора"
 
 msgid "POWER MENU"
-msgstr ""
+msgstr "МЕНЮ ПИТАНИЯ"
 
 msgid ""
 "The power button of the dock shows the power menu of Android. It is in the "
 "accessibility settings"
 msgstr ""
+"Кнопка питания в доке показывает меню питания Android. Оно находится в "
+"настройках специальных возможностей"
 
 msgid "USAGE ACCESS"
-msgstr ""
+msgstr "ДОСТУП К ИСТОРИИ ИСПОЛЬЗОВАНИЯ"
 
 msgid "To know how long a game was played and whether it is still open"
-msgstr ""
+msgstr "Чтобы знать, сколько времени играли в игру и открыта ли она ещё"
 
 msgid "INSTALL UPDATES"
-msgstr ""
+msgstr "УСТАНОВКА ОБНОВЛЕНИЙ"
 
 msgid "The new versions are installed from the frontend itself"
-msgstr ""
+msgstr "Новые версии устанавливаются прямо из оболочки"
 
 msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ НАСТРОЙКИ СИСТЕМЫ"
 
 msgid "ASKING FOR ROOT ACCESS..."
-msgstr ""
+msgstr "ЗАПРОС ROOT-ДОСТУПА..."
 
 msgid "THE ROOT ACCESS WAS NOT GIVEN"
-msgstr ""
+msgstr "ROOT-ДОСТУП НЕ ПРЕДОСТАВЛЕН"
 
 msgid "PREPARING THE DATA FOLDER..."
-msgstr ""
+msgstr "ПОДГОТОВКА ПАПКИ ДАННЫХ..."
 
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
-msgstr ""
+msgstr "СНАЧАЛА НУЖЕН ДОСТУП КО ВСЕМ ФАЙЛАМ"
 
 msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr ""
+msgstr "ВКЛЮЧИ МЕНЮ ПИТАНИЯ RETROSTATION В СПЕЦИАЛЬНЫХ ВОЗМОЖНОСТЯХ"
 
 msgid ""
 "IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
 "ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
 msgstr ""
+"ЕСЛИ ANDROID ОТКАЖЕТ, ОТКРОЙ СВЕДЕНИЯ О ПРИЛОЖЕНИИ, НАЖМИ НА ТРИ ТОЧКИ И "
+"РАЗРЕШИ ДОСТУП К ОГРАНИЧЕННЫМ НАСТРОЙКАМ. ЗАТЕМ ПОПРОБУЙ СНОВА."
 
 msgid "ACCESSIBILITY"
-msgstr ""
+msgstr "СПЕЦ. ВОЗМОЖНОСТИ"
 
 msgid "APP INFO"
-msgstr ""
+msgstr "О ПРИЛОЖЕНИИ"
 
 msgid "WELCOME TO RETROSTATION"
-msgstr ""
+msgstr "ДОБРО ПОЖАЛОВАТЬ В RETROSTATION"
 
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
+msgstr "РАЗРЕШЕНИЯ И ПАПКИ"
 
 msgid "CONTINUE"
-msgstr ""
+msgstr "ПРОДОЛЖИТЬ"
 
 msgid "PERMISSIONS"
-msgstr ""
+msgstr "РАЗРЕШЕНИЯ"
 
 msgid "ROOT MODE"
-msgstr ""
+msgstr "РЕЖИМ ROOT"
 
 msgid ""
 "To know which game is open, to resume it and to close it. The home screen "
 "follows on the next start"
 msgstr ""
+"Чтобы знать, какая игра открыта, возвращаться в неё и закрывать её. Главный "
+"экран изменится при следующем запуске"
 
 msgid ""
 "This device has no root access. It is not needed, but the open games cannot "
 "be resumed nor closed from here"
 msgstr ""
+"На этом устройстве нет root-доступа. Он не обязателен, но отсюда нельзя "
+"вернуться в открытую игру или закрыть её"
 
 msgid "FOLDERS"
-msgstr ""
+msgstr "ПАПКИ"
 
 msgid "NOT SET"
-msgstr ""
+msgstr "НЕ ВЫБРАНА"
 
 msgid "DATA FOLDER"
-msgstr ""
+msgstr "ПАПКА ДАННЫХ"
 
 msgid "Music, themes and wallpapers"
-msgstr ""
+msgstr "Музыка, темы и обои"
 
 msgid "Inside the app"
-msgstr ""
+msgstr "Внутри приложения"
 
 msgid "BACKUP USER DATA"
 msgstr "РЕЗЕРВНАЯ КОПИЯ"
@@ -1171,13 +1184,13 @@ msgid "CUSTOM GAME COLLECTIONS"
 msgstr "КОЛЛЕКЦИИ ИГР"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Не удалось загрузить"
 
 msgid "File not found"
-msgstr ""
+msgstr "Файл не найден"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Документ не поддерживается"
 
 msgid "ON"
 msgstr "ВКЛ"
@@ -1186,10 +1199,10 @@ msgid "OFF"
 msgstr "ВЫКЛ"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Ничего не воспроизводится"
 
 msgid "LIVE"
-msgstr ""
+msgstr "ПРЯМОЙ ЭФИР"
 
 msgid "CONTROL CENTER"
 msgstr "ЦЕНТР УПРАВЛЕНИЯ"
@@ -1201,16 +1214,16 @@ msgid "SELECT"
 msgstr "ВЫБОР"
 
 msgid "CONNECT A CONTROLLER"
-msgstr ""
+msgstr "ПОДКЛЮЧИ КОНТРОЛЛЕР"
 
 msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "ИЛИ КОСНИСЬ ЭКРАНА, ЧТОБЫ ПРОДОЛЖИТЬ БЕЗ НЕГО"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
-msgstr ""
+msgstr "BLUETOOTH-КОНТРОЛЛЕРЫ СОПРЯГАЮТСЯ САМИ: ВКЛЮЧИ НА НИХ РЕЖИМ СОПРЯЖЕНИЯ"
 
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "ИЛИ НАЖМИ ЛЮБУЮ КЛАВИШУ, ЧТОБЫ ПРОДОЛЖИТЬ БЕЗ НЕГО"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "НАСТРОЙКИ КОНТРОЛЛЕРА"
@@ -1378,10 +1391,11 @@ msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "УПРАВЛЯТЬ EMULATIONSTATION ТОЛЬКО ПЕРВЫМ КОНТРОЛЛЕРОМ"
 
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr ""
+msgstr "ПРАВЫЙ СТИК МЕНЯЕТ ГРОМКОСТЬ"
 
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
+"Двигай правый стик вверх или вниз, чтобы увеличить или уменьшить громкость."
 
 msgid "GUN MOVE TOLERENCE"
 msgstr "ДОПУСТИМОСТЬ ПЕРЕМЕЩЕНИЯ ПИСТОЛЕТА"
@@ -1390,10 +1404,10 @@ msgid "DISPLAY OPTIONS"
 msgstr "НАСТРОЙКИ ЭКРАНА"
 
 msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
+msgstr "ПРОСИТЬ КОНТРОЛЛЕР, КОГДА ЕГО НЕТ"
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
+msgstr "Отключи, чтобы пользоваться клавиатурой, мышью или сенсорным экраном"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ПОКАЗЫВАТЬ УВЕДОМЛЕНИЯ КОНТРОЛЛЕРА"
@@ -1491,7 +1505,7 @@ msgstr ""
 "ВАС НЕТ, УДЕРЖИВАЯ ЛЮБУЮ КНОПКУ."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
+msgstr "НЕДОСТУПНО, ПОКА ОТКРЫТА ИГРА"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -1504,7 +1518,7 @@ msgid "FROM BATTERY LEVEL"
 msgstr ""
 
 msgid "COLOR"
-msgstr ""
+msgstr "ЦВЕТ"
 
 msgid "EFFECT"
 msgstr ""
@@ -1750,13 +1764,13 @@ msgid "SCREENSHOTS FOLDER"
 msgstr "ПАПКА СКРИНШОТОВ"
 
 msgid "MONTH"
-msgstr ""
+msgstr "МЕСЯЦ"
 
 msgid "DECADE"
-msgstr ""
+msgstr "ДЕСЯТИЛЕТИЕ"
 
 msgid "GO"
-msgstr ""
+msgstr "ПЕРЕЙТИ"
 
 msgid "ZOOM IN"
 msgstr "УВЕЛИЧИТЬ"
@@ -1795,7 +1809,7 @@ msgid "GAME"
 msgstr "ИГРА"
 
 msgid "INFO"
-msgstr ""
+msgstr "ИНФОРМАЦИЯ"
 
 msgid "SAVESTATES"
 msgstr "БЫСТРЫЕ СОХРАНЕНИЯ"
@@ -1831,16 +1845,16 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "НАЙТИ ПОХОЖИЕ ИГРЫ…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ ИЗ ROMM"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "ИГРА ЗАГРУЖЕНА"
 
 msgid "TAKE OUT OF THE GAMES"
-msgstr ""
+msgstr "УБРАТЬ ИЗ ИГР"
 
 msgid "DELETE APP"
-msgstr ""
+msgstr "УДАЛИТЬ ПРИЛОЖЕНИЕ"
 
 msgid "DELETE ITEM"
 msgstr "УДАЛИТЬ ОБЪЕКТ"
@@ -1849,20 +1863,24 @@ msgid "DELETE GAME"
 msgstr "УДАЛИТЬ ИГРУ"
 
 msgid "THIS APP IS RUNNING"
-msgstr ""
+msgstr "ЭТО ПРИЛОЖЕНИЕ ОТКРЫТО"
 
 msgid "THIS GAME IS RUNNING"
-msgstr ""
+msgstr "ЭТА ИГРА ОТКРЫТА"
 
 msgid ""
 "THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
 "IT IS NOT UNINSTALLED."
 msgstr ""
+"ПРИЛОЖЕНИЕ ПЕРЕСТАНЕТ БЫТЬ ИГРОЙ И ВЕРНЁТСЯ В СПИСОК ПРИЛОЖЕНИЙ.\n"
+"ОНО НЕ УДАЛЯЕТСЯ."
 
 msgid ""
 "THIS WILL DELETE THE APP AND ITS PICTURES!\n"
 "ARE YOU SURE?"
 msgstr ""
+"ПРИЛОЖЕНИЕ И ЕГО ИЗОБРАЖЕНИЯ БУДУТ УДАЛЕНЫ!\n"
+"ТОЧНО?"
 
 msgid ""
 "THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
@@ -1914,25 +1932,25 @@ msgid "DELETE COLLECTION"
 msgstr "УДАЛИТЬ КОЛЛЕКЦИЮ"
 
 msgid "SHOW IN THE APPS"
-msgstr ""
+msgstr "ПОКАЗЫВАТЬ В ПРИЛОЖЕНИЯХ"
 
 msgid "HIDE FROM THE APPS"
-msgstr ""
+msgstr "СКРЫТЬ ИЗ ПРИЛОЖЕНИЙ"
 
 msgid "SCRAPE APP"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ ДАННЫЕ ПРИЛОЖЕНИЯ"
 
 msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ СВЕДЕНИЯ О ПРИЛОЖЕНИИ"
 
 msgid "MARK AS GAME"
-msgstr ""
+msgstr "ОТМЕТИТЬ КАК ИГРУ"
 
 msgid "UNINSTALL APP"
-msgstr ""
+msgstr "УДАЛИТЬ ПРИЛОЖЕНИЕ"
 
 msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ УДАЛИТЬ ПРИЛОЖЕНИЕ"
 
 msgid "SCRAPE"
 msgstr "ЗАГРУЗИТЬ ДАННЫЕ"
@@ -1947,7 +1965,7 @@ msgid "ADVANCED GAME OPTIONS"
 msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ ИГРЫ"
 
 msgid "PIN TO HOME"
-msgstr ""
+msgstr "ЗАКРЕПИТЬ НА HOME"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ ПАПКИ"
@@ -2224,7 +2242,7 @@ msgid "CONTINUE?"
 msgstr ""
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
 msgstr ""
@@ -2245,7 +2263,7 @@ msgid "SETTINGS AND BIOS ONLY"
 msgstr ""
 
 msgid "NOTHING"
-msgstr ""
+msgstr "НИЧЕГО"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -2472,10 +2490,10 @@ msgid "MAIN MENU"
 msgstr "ГЛАВНОЕ МЕНЮ"
 
 msgid "ANDROID SETTINGS"
-msgstr ""
+msgstr "НАСТРОЙКИ ANDROID"
 
 msgid "OPEN GAME"
-msgstr ""
+msgstr "ОТКРЫТАЯ ИГРА"
 
 msgid "GAME SETTINGS"
 msgstr "ИГРОВЫЕ НАСТРОЙКИ"
@@ -2514,10 +2532,10 @@ msgid "NETPLAY SETTINGS"
 msgstr "НАСТРОЙКИ NETPLAY"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ВКЛЮЧИТЬ ИНТЕГРАЦИЮ С ROMM"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
@@ -2621,7 +2639,7 @@ msgid "Current setting"
 msgstr "Текущая настройка"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "ОБСЛУЖИВАНИЕ"
 
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "ОЧИСТИТЬ СПИСОК ИГР И УДАЛИТЬ НЕ ИСПОЛЬЗУЕМЫЕ МЕДИА"
@@ -2653,7 +2671,7 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "НАЙТИ ВСЕ ИГРЫ С NETPLAY/ДОСТИЖЕНИЯМИ"
 
 msgid "GAMES"
-msgstr ""
+msgstr "ИГРЫ"
 
 msgid "SCRAPER"
 msgstr "СКРАПЕР"
@@ -2841,7 +2859,7 @@ msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "ЗАГРУЖАТЬ ЭТУ ИГРУ ПРИ ЗАПУСКЕ"
 
 msgid "Runner"
-msgstr ""
+msgstr "Runner"
 
 msgid "UPDATES"
 msgstr "ОБНОВЛЕНИЯ"
@@ -2850,17 +2868,19 @@ msgid "CHECK FOR UPDATES"
 msgstr "ПРОВЕРИТЬ ОБНОВЛЕНИЯ"
 
 msgid "CHECK FOR UPDATES AT STARTUP"
-msgstr ""
+msgstr "ПРОВЕРЯТЬ ОБНОВЛЕНИЯ ПРИ ЗАПУСКЕ"
 
 msgid "Says when there is a new version. Nothing is installed without asking."
-msgstr ""
+msgstr "Сообщает о новой версии. Ничего не устанавливается без спроса."
 
 msgid "ALLOW PRERELEASES"
-msgstr ""
+msgstr "РАЗРЕШИТЬ ПРЕДВАРИТЕЛЬНЫЕ ВЕРСИИ"
 
 msgid ""
 "Also the versions that are still being tested: newer, but they may fail."
 msgstr ""
+"Также версии, которые ещё тестируются: они новее, но могут работать со "
+"сбоями."
 
 msgid "DOWNLOADS"
 msgstr "ЗАГРУЗКИ"
@@ -2875,7 +2895,7 @@ msgid "UPDATE TYPE"
 msgstr "ВЕТКА ОБНОВЛЕНИЯ"
 
 msgid "ARCHITECTURE UPDATE"
-msgstr ""
+msgstr "ОБНОВЛЕНИЕ АРХИТЕКТУРЫ"
 
 msgid "APPLY UPDATE"
 msgstr "ПРИМЕНИТЬ ОБНОВЛЕНИЕ"
@@ -2914,20 +2934,20 @@ msgid "DOWNLOAD STATUS"
 msgstr "СОСТОЯНИЕ ЗАГРУЗКИ"
 
 msgid "ALREADY CONNECTED"
-msgstr ""
+msgstr "УЖЕ ПОДКЛЮЧЕНО"
 
 msgid "CONNECTED"
 msgstr "ПОДКЛЮЧЕНО"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ К '%s'"
 
 msgid "WI-FI NETWORKS"
-msgstr ""
+msgstr "СЕТИ WI-FI"
 
 msgid "ADD A WI-FI NETWORK"
-msgstr ""
+msgstr "ДОБАВИТЬ СЕТЬ WI-FI"
 
 msgid "WI-FI SSID"
 msgstr "ИМЯ СЕТИ WI-FI"
@@ -2936,7 +2956,7 @@ msgid "WI-FI KEY"
 msgstr "ПАРОЛЬ СЕТИ WI-FI"
 
 msgid "USE"
-msgstr ""
+msgstr "ИСПОЛЬЗОВАТЬ"
 
 msgid "IP ADDRESS"
 msgstr "IP АДРЕС"
@@ -2948,7 +2968,7 @@ msgid "SHOW NETWORK INDICATOR"
 msgstr "ПОКАЗАТЬ ИНДИКАТОР СЕТИ"
 
 msgid "PLANE MODE"
-msgstr ""
+msgstr "РЕЖИМ ПОЛЁТА"
 
 msgid "HOSTNAME"
 msgstr "ИМЯ ХОСТА"
@@ -2987,10 +3007,10 @@ msgid "FRONTEND MUSIC"
 msgstr "ФОНОВАЯ МУЗЫКА"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "ЛОКАЛЬНЫЕ ФАЙЛЫ"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "ИСТОЧНИК МУЗЫКИ"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "ПОКАЗАТЬ НАЗВАНИЕ ПЕСНИ"
@@ -3026,28 +3046,28 @@ msgid "ACCOUNT"
 msgstr "АККАУНТ"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "ПРИВЯЗАТЬ АККАУНТ"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "СЕРВИС НЕ ОТВЕТИЛ"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "ПРИВЯЗАН КАК"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "ОТВЯЗАТЬ АККАУНТ"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "ОТВЯЗАТЬ ЭТОТ АККАУНТ?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "ВОСПРОИЗВЕДЕНИЕ"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "ПЛЕЙЛИСТ"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "СЛЕДУЮЩИЙ ТРЕК"
 
 msgid "SERVICES"
 msgstr "СЕРВИСЫ"
@@ -3137,7 +3157,7 @@ msgid "VSYNC"
 msgstr "VSYNC"
 
 msgid "ANTI-ALIASING (MSAA)"
-msgstr ""
+msgstr "СГЛАЖИВАНИЕ (MSAA)"
 
 msgid "FPS LIMIT"
 msgstr "ЛИМИТ FPS"
@@ -3149,12 +3169,14 @@ msgid "OVERSCAN"
 msgstr "ВЫЛЕТЫ РАЗВЁРТКИ"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "ВИДЕОКАРТА"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"Видеокарта, на которой отображаются EmulationStation и игры. Экран остаётся "
+"на той карте, к которой подключён."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ИСП. OMX ПЛЕЕР (АППАРАТНОЕ УСКОРЕНИЕ)"
@@ -3182,6 +3204,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"СОЗДАТЬ ФАЙЛ ДЛЯ ПОДДЕРЖКИ? В НЁМ ЖУРНАЛЫ, ФАЙЛЫ НАСТРОЕК И СВЕДЕНИЯ О "
+"СИСТЕМЕ (ПАРОЛИ СКРЫТЫ)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3236,20 +3260,20 @@ msgstr ""
 "файла для использования."
 
 msgid "HOME"
-msgstr ""
+msgstr "HOME"
 
 msgid "HOME VIEW"
-msgstr ""
+msgstr "ВИД HOME"
 
 msgid ""
 "A first screen with tiles, the apps, the screenshots and the statistics."
-msgstr ""
+msgstr "Первый экран с плитками, приложениями, снимками экрана и статистикой."
 
 msgid "RESET TILES"
-msgstr ""
+msgstr "СБРОСИТЬ ПЛИТКИ"
 
 msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr ""
+msgstr "ПЛИТКИ ВЕРНУТСЯ К НАЧАЛЬНЫМ. ТОЧНО?"
 
 msgid "USER INTERFACE"
 msgstr "ИНТЕРФЕЙС"
@@ -3267,7 +3291,7 @@ msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "СКРЫТЬ EMULATIONSTATION ПРИ ЗАПУСКЕ ИГРЫ"
 
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
-msgstr ""
+msgstr "ОСТАВЛЯТЬ EMULATIONSTATION ОТКРЫТЫМ ЗА ИГРОЙ"
 
 msgid "COMPLETE QUIT MENU"
 msgstr "ПОДРОБНОЕ МЕНЮ ВЫХОДА"
@@ -3294,15 +3318,17 @@ msgstr ""
 "Уменьшает лаги во время просмотра списка игр, увеличивает время загрузки"
 
 msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
+msgstr "ГЛУБИНА ЧТЕНИЯ ПАПОК"
 
 msgid "UNLIMITED"
-msgstr ""
+msgstr "БЕЗ ОГРАНИЧЕНИЙ"
 
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
 msgstr ""
+"До какого уровня читать папки с ROM, чтобы не заходить в подпапки с "
+"множеством файлов."
 
 msgid "ASYNC IMAGE LOADING"
 msgstr "АСИНХРОННАЯ ЗАГРУЗКА ИЗОБРАЖЕНИЙ"
@@ -3323,7 +3349,7 @@ msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "ДЛЯ ПРИМЕНЕНИЯ НАСТРОЕК ТРЕБУЕТСЯ ПЕРЕЗАГРУЗИТЬ СИСТЕМУ"
 
 msgid "LANGUAGE OF THE SYSTEM"
-msgstr ""
+msgstr "ЯЗЫК СИСТЕМЫ"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "РАСКЛАДКА КЛАВИАТУРЫ"
@@ -3379,35 +3405,37 @@ msgid "Do you want to proceed?"
 msgstr "Вы хотите продолжить?"
 
 msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
+msgstr "НАСТРОИТЬ С ТЕЛЕФОНА"
 
 msgid "KODI INTEGRATION"
-msgstr ""
+msgstr "ИНТЕГРАЦИЯ С KODI"
 
 msgid "HARDWARE"
 msgstr "ЖЕЛЕЗО"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "ЗАРЯДКА БАТАРЕИ"
 
 msgid "FAST"
-msgstr ""
+msgstr "БЫСТРАЯ"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "ОБЫЧНАЯ"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "ДОЛГИЙ СРОК СЛУЖБЫ"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"В режиме долгого срока службы заряжает примерно до 80%, чтобы замедлить "
+"износ батареи."
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
+msgstr "Выбирает главный экран. Остальные отключаются."
 
 msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
+msgstr "Меняет разрешение экрана. Для применения сеанс перезапускается."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Устанавливает разрешение экрана для emulationstation."
@@ -3422,14 +3450,14 @@ msgid "Available options can change depending on current audio output."
 msgstr "Доступные опции могут меняться в зависимости от текущего аудио выхода."
 
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
-msgstr ""
+msgstr "Разрешает вывод на экран HDR-контента, например потоков Moonlight HDR."
 
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
-msgstr ""
+msgstr "Экран подстраивается под частоту кадров. Отключи, если он мерцает."
 
 msgid "BOOT SPLASH"
 msgstr "ВСТУПИТЕЛЬНОЕ ИНТРО"
@@ -3646,7 +3674,7 @@ msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "ВЫ ДОЛЖНЫ ПРИМЕНИТЬ ТЕМУ ПЕРЕД ИЗМЕНЕНИЕМ НАСТРОЕК"
 
 msgid "THERE IS NO THEME TO CONFIGURE HERE"
-msgstr ""
+msgstr "ЗДЕСЬ НЕТ ТЕМЫ ДЛЯ НАСТРОЙКИ"
 
 msgid "THEME CONFIGURATION"
 msgstr "НАСТРОЙКА ТЕМЫ"
@@ -3658,13 +3686,13 @@ msgid "APPEARANCE"
 msgstr "ВНЕШНИЙ ВИД"
 
 msgid "NOTIFICATIONS POSITION"
-msgstr ""
+msgstr "РАСПОЛОЖЕНИЕ УВЕДОМЛЕНИЙ"
 
 msgid "TOP RIGHT"
-msgstr ""
+msgstr "СПРАВА ВВЕРХУ"
 
 msgid "TOP LEFT"
-msgstr ""
+msgstr "СЛЕВА ВВЕРХУ"
 
 msgid "THEME SET"
 msgstr "ТЕМА"
@@ -3691,31 +3719,31 @@ msgid "GAME LAUNCH TRANSITION"
 msgstr "АНИМАЦИЯ ЗАПУСКА ИГРЫ"
 
 msgid "START IN"
-msgstr ""
+msgstr "НАЧИНАТЬ С"
 
 msgid "home"
-msgstr ""
+msgstr "home"
 
 msgid "library"
-msgstr ""
+msgstr "библиотека"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
 
 msgid "INDICATORS"
-msgstr ""
+msgstr "ИНДИКАТОРЫ"
 
 msgid "TRANSPARENT BAR OF ANDROID"
-msgstr ""
+msgstr "ПРОЗРАЧНАЯ ПАНЕЛЬ ANDROID"
 
 msgid "TOP OF THE SCREEN"
-msgstr ""
+msgstr "ВЕРХ ЭКРАНА"
 
 msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "ВВЕРХУ НИЧЕГО НЕ ПОКАЗЫВАЕТСЯ: ЭТА НАСТРОЙКА НЕ ДЕЙСТВУЕТ"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "ПАНЕЛЬ ANDROID ПОКАЗЫВАЕТ СВОИ ИНДИКАТОРЫ: ЭТА НАСТРОЙКА НЕ ДЕЙСТВУЕТ"
 
 msgid "SHOW CLOCK"
 msgstr "ПОКАЗАТЬ ЧАСЫ"
@@ -3724,7 +3752,7 @@ msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ПОКАЗАТЬ ЧАСЫ В 12-ЧАСОВОМ ФОРМАТЕ"
 
 msgid "SHOW SECONDS ON CLOCK"
-msgstr ""
+msgstr "ПОКАЗЫВАТЬ СЕКУНДЫ НА ЧАСАХ"
 
 msgid "SHOW BATTERY STATUS"
 msgstr "ПОКАЗАТЬ СОСТОЯНИЕ БАТАРЕИ"
@@ -3751,12 +3779,14 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Игнорует 'The' и 'A', если они находятся в начале."
 
 msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
+msgstr "ОТКРЫВАТЬ ИНФОРМАЦИЮ ОБ ИГРЕ КНОПКОЙ A"
 
 msgid ""
 "A shows the info of a game, with its play button, instead of launching it. "
 "Hold A for the options"
 msgstr ""
+"A показывает информацию об игре с кнопкой запуска, а не запускает её сразу. "
+"Удерживай A, чтобы открыть настройки"
 
 msgid "EDIT METADATA"
 msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
@@ -3775,45 +3805,46 @@ msgstr ""
 "ВЫ ХОТИТЕ СОЗДАТЬ КОПИЮ ЭТИХ ФАЙЛОВ В ПАПКУ СО СПИСКОМ ИГР?"
 
 msgid "THE PAGE COULD NOT START"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ СТРАНИЦУ"
 
 msgid "Waiting for your phone..."
-msgstr ""
+msgstr "Ожидание твоего телефона..."
 
 msgid "Applied"
-msgstr ""
+msgstr "Применено"
 
 msgid "There is nothing to apply."
-msgstr ""
+msgstr "Применять нечего."
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
 msgstr ""
+"Отсканируй код телефоном, подключённым к той же сети, что и это устройство."
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "ПРИВЯЗАТЬ АККАУНТ %s"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "ЗАПУСК СЕРВИСА..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "ВВЕСТИ ДАННЫЕ"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "ОТСКАНИРУЙ КОД ТЕЛЕФОНОМ ИЛИ ОТКРОЙ"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "И ВВЕДИ КОД"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "ОЖИДАНИЕ ПОДТВЕРЖДЕНИЯ..."
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "АККАУНТ ПРИВЯЗАН"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ПРИВЯЗАТЬ"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "ПОДКЛЮЧИТЬСЯ К NETPLAY"
@@ -3918,86 +3949,86 @@ msgid "CUSTOM RELAY SERVER"
 msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ RELAY-СЕРВЕР"
 
 msgid "CONNECTING..."
-msgstr ""
+msgstr "ПОДКЛЮЧЕНИЕ..."
 
 msgid "DISCONNECTED"
-msgstr ""
+msgstr "ОТКЛЮЧЕНО"
 
 msgid "CONNECTION FAILED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ"
 
 msgid "NO CABLE"
-msgstr ""
+msgstr "НЕТ КАБЕЛЯ"
 
 msgid "WI-FI"
-msgstr ""
+msgstr "WI-FI"
 
 msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
+msgstr "АДАПТЕР WI-FI НЕ НАЙДЕН"
 
 msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
+msgstr "WI-FI ВЫКЛЮЧЕН АППАРАТНЫМ ПЕРЕКЛЮЧАТЕЛЕМ"
 
 msgid "CONNECTED NETWORK"
-msgstr ""
+msgstr "ПОДКЛЮЧЁННАЯ СЕТЬ"
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
+msgstr "ДОСТУПНЫЕ СЕТИ"
 
 msgid "ETHERNET"
-msgstr ""
+msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
+msgstr "АДАПТЕР ETHERNET НЕ НАЙДЕН"
 
 #, c-format
 msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
+msgstr "КАБЕЛЬ В '%s' НЕ ОБНАРУЖЕН."
 
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
+msgstr "XDP DNS (DNS ПОВЕРХ TLS)"
 
 msgid "THE OPERATION FAILED."
-msgstr ""
+msgstr "ОПЕРАЦИЯ НЕ УДАЛАСЬ."
 
 msgid "NO WI-FI NETWORKS FOUND"
 msgstr "СЕТЬ WI-FI НЕ НАЙДЕНА"
 
 msgid "SIGNAL"
-msgstr ""
+msgstr "СИГНАЛ"
 
 msgid "SECURED"
-msgstr ""
+msgstr "ЗАЩИЩЕНА"
 
 msgid "SAVED"
-msgstr ""
+msgstr "СОХРАНЕНО"
 
 msgid "NOT SUPPORTED"
-msgstr ""
+msgstr "НЕ ПОДДЕРЖИВАЕТСЯ"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "ПОИСК WI-FI СЕТИ"
 
 msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
-msgstr ""
+msgstr "ЭТА СЕТЬ ИСПОЛЬЗУЕТ WEP ИЛИ WPA-ENTERPRISE, ИХ НЕЛЬЗЯ НАСТРОИТЬ ЗДЕСЬ."
 
 #, c-format
 msgid "CONNECTING TO %s"
-msgstr ""
+msgstr "ПОДКЛЮЧЕНИЕ К %s"
 
 #, c-format
 msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ К '%s'."
 
 msgid "COULD NOT DISCONNECT."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ОТКЛЮЧИТЬСЯ."
 
 #, c-format
 msgid "COULD NOT FORGET '%s'."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАБЫТЬ '%s'."
 
 #, c-format
 msgid "%d of %d softcore points"
@@ -4030,7 +4061,7 @@ msgid "PASSWORD"
 msgstr "ПАРОЛЬ"
 
 msgid "WEB API KEY"
-msgstr ""
+msgstr "КЛЮЧ WEB API"
 
 msgid "Disable loading states, rewind and cheats for more points."
 msgstr ""
@@ -4090,376 +4121,390 @@ msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "НЕВОЗМОЖНО АКТИВИРОВАТЬ РЕТРОДОСТИЖЕНИЯ:"
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "УСТАНОВКА"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ИЗ ROMM"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "ЗАГРУЖЕНО ИГР"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "НЕУДАЧНЫЕ ЗАГРУЗКИ"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "ЗАГРУЗКА ОТМЕНЕНА"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "ПРОВЕРКА ФАЙЛОВ BIOS..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "BIOS ИЗ ROMM"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "ФАЙЛЫ BIOS ЗАГРУЖЕНЫ ИЗ ROMM"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "СОПРЯЖЕНИЕ С ROMM"
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "СОЕДИНЕНИЕ С СЕРВЕРОМ..."
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "ЗАПРОС НА СОПРЯЖЕНИЕ ОТКЛОНЁН"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "СРОК ДЕЙСТВИЯ КОДА СОПРЯЖЕНИЯ ИСТЁК"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "СОПРЯЖЕНО С ROMM"
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "СОПРЯЖЕНИЕ НЕ УДАЛОСЬ"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ СОХРАНЕНИЙ С ROMM..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "ROMM НЕДОСТУПЕН: ИСПОЛЬЗУЕТСЯ ЛОКАЛЬНОЕ СОХРАНЕНИЕ"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "СОХРАНЕНИЯ НЕ СИНХРОНИЗИРОВАНЫ С ROMM"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Это сохранение сделано на этом устройстве вне хардкорного режима. Всё равно "
+"играть с ним в хардкорном режиме?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Это сохранение сделано вне хардкорного режима (%s). Всё равно играть с ним в "
+"хардкорном режиме?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "ИГРАТЬ"
 
 msgid "another device"
-msgstr ""
+msgstr "другое устройство"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Этот сеанс заменил автосохранение (%s), хотя начался не с него. Какое "
+"автосохранение оставить?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "ИЗ ЭТОГО СЕАНСА"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "ДРУГОЕ"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СИНХРОНИЗИРОВАТЬ СОХРАНЕНИЕ С ROMM."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "ВСЁ РАВНО ИГРАТЬ"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "ЗАМЕНИТЬ ХАРДКОРНОЕ СОХРАНЕНИЕ?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "КОНФЛИКТ СОХРАНЕНИЙ"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "ЗАМЕНИТЬ ХАРДКОРНОЕ СОХРАНЕНИЕ"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "Хардкорное сохранение останется в истории RomM."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "ИСПОЛЬЗОВАТЬ СОХРАНЕНИЕ ИЗ ОБЛАКА"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "Источник: %s. Твоё останется как резервная копия."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "ОСТАВИТЬ СОХРАНЕНИЕ ЭТОГО УСТРОЙСТВА"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Оно станет последним; другое останется в истории."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "ОСТАВИТЬ ОБА"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "Сохранение этого устройства продолжится в отдельном канале."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Источник: %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "ИГРАТЬ БЕЗ СИНХРОНИЗАЦИИ"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "НЕ СОПРЯЖЕНО"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "СОПРЯЖЕНО"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "СОПРЯЖЕНО КАК"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "РАЗРЕШИТЬ САМОПОДПИСАННЫЙ СЕРТИФИКАТ"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
+msgstr "Только для серверов HTTPS с сертификатом, который создан тобой."
 
 msgid "STATUS"
 msgstr "СОСТОЯНИЕ"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "СОПРЯЧЬ ЭТО УСТРОЙСТВО"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "ВВЕСТИ КОД СОПРЯЖЕНИЯ"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "БИБЛИОТЕКА"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "ПРИОСТАНОВЛЕНО"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "СОСТОЯНИЕ СИНХРОНИЗАЦИИ"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "СИНХРОНИЗИРОВАТЬ СЕЙЧАС"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ С ROMM НАЧАТА"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ С ROMM УЖЕ ИДЁТ"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "ПРИМЕНИТЬ ИЗМЕНЕНИЯ БИБЛИОТЕКИ"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ НЕДОСТАЮЩИЕ BIOS"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "НЕДОСТАЮЩИХ ФАЙЛОВ BIOS НЕТ В ROMM"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "УПРАВЛЕНИЕ БИБЛИОТЕКОЙ"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Медиа, избранное, время игры, кэш"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "СЕРВЕР И АККАУНТ"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "МЕДИА"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "СИНХРОНИЗИРОВАТЬ ИЗ БИБЛИОТЕКИ"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "ЗАГРУЖАТЬ ВМЕСТЕ С ROM"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Помимо медиа, синхронизируемых из библиотеки"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "ПОКАЗЫВАЕМОЕ ИЗОБРАЖЕНИЕ"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "АВТОМАТИЧЕСКИ"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
+"Автоматически: обложка, иначе большая обложка, снимок экрана, титульный "
+"экран..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "ИЗБРАННОЕ, ВРЕМЯ ИГРЫ И СОХРАНЕНИЯ"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "СИНХРОНИЗИРОВАТЬ ИЗБРАННОЕ"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Избранные игры в RomM становятся избранными и здесь."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Отправляет в RomM время, проведённое в его играх."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Выполни сопряжение этого устройства снова, чтобы разрешить это."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "RomM отклонил запрос: выполни сопряжение этого устройства снова."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "СИНХРОНИЗИРОВАТЬ ВРЕМЯ ИГРЫ"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "СИНХРОНИЗИРОВАТЬ СОХРАНЕНИЯ"
 
 msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
+msgstr "Сохранения следуют за тобой с одного устройства на другое через RomM."
 
 msgid "USED"
-msgstr ""
+msgstr "ИСПОЛЬЗОВАНО"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "РАЗМЕР КЭША МЕДИА"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "ОЧИСТИТЬ ЛОКАЛЬНЫЙ КЭШ"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "ОЧИСТКА..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "УДАЛЕНО ФАЙЛОВ"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "ОСВОБОЖДЕНО МЕСТА"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "ПОЛНАЯ ПОВТОРНАЯ СИНХРОНИЗАЦИЯ"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "ОТМЕНИТЬ СОПРЯЖЕНИЕ УСТРОЙСТВА"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "СНАЧАЛА ВВЕДИ АДРЕС СЕРВЕРА."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "СЕРВЕР ROMM НЕДОСТУПЕН"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "КОД СОПРЯЖЕНИЯ ROMM"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "СОПРЯЖЕНИЕ..."
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "ИГР ИЗ ROMM ПОКА НЕТ. СНАЧАЛА ВЫПОЛНИ СИНХРОНИЗАЦИЮ."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "СИСТЕМЫ ROMM"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ НЕ ВЫПОЛНЯЕТСЯ"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "ОТМЕНА..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ПРИОСТАНОВЛЕНА"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "ВОЗОБНОВИТЬ СИНХРОНИЗАЦИЮ"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "ОТМЕНИТЬ СИНХРОНИЗАЦИЮ"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "ИДЁТ СИНХРОНИЗАЦИЯ"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "ПРИОСТАНОВИТЬ СИНХРОНИЗАЦИЮ"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ МЕДИА СНОВА"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "ИДЁТ СИНХРОНИЗАЦИЯ. ПОПРОБУЙ СНОВА, КОГДА ОНА ЗАКОНЧИТСЯ."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "ВЫБЕРИ ХОТЯ БЫ ОДИН ТИП МЕДИА."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"СНОВА ЗАГРУЗИТЬ ВЫБРАННЫЕ МЕДИА ДЛЯ ВСЕХ ИГР ROMM, КОТОРЫХ НЕТ НА ЭТОМ "
+"УСТРОЙСТВЕ?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "ПОВТОРНАЯ ЗАГРУЗКА МЕДИА"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "НА ЭТОМ УСТРОЙСТВЕ ПОКА НЕТ ИГР, ЗАГРУЖЕННЫХ ИЗ ROMM."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ СНОВА"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "ДЛЯ ИГР, ЗАГРУЖЕННЫХ ИЗ ROMM (%d)?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "ПОВТОРНАЯ ЗАГРУЗКА МЕДИА В ФОНОВОМ РЕЖИМЕ"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "КОЛЛЕКЦИЙ ROMM ПОКА НЕТ. СНАЧАЛА ВЫПОЛНИ СИНХРОНИЗАЦИЮ."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "КОЛЛЕКЦИИ ROMM"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ ВЫБРАННЫЕ КОЛЛЕКЦИИ"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "ВЫБЕРИ ХОТЯ БЫ ОДНУ КОЛЛЕКЦИЮ."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "ВСЕ ИГРЫ ИЗ ЭТИХ КОЛЛЕКЦИЙ УЖЕ ЕСТЬ НА ЭТОМ УСТРОЙСТВЕ."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "ЗАГРУЗИТЬ"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "УМНАЯ КОЛЛЕКЦИЯ"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "АДРЕС СЕРВЕРА"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "СМЕНИТЬ СЕРВЕР ROMM?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Сопряжение этого устройства с %s будет отменено, а его библиотека убрана из "
+"списков игр. Загруженные игры и сохранения останутся."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "СМЕНИТЬ И СОПРЯЧЬ"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "УДАЛЕНИЕ ПРЕДЫДУЩЕЙ БИБЛИОТЕКИ..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"ОТМЕНИТЬ СОПРЯЖЕНИЕ ЭТОГО УСТРОЙСТВА С ROMM?\n"
+"ЗАГРУЖЕННЫЕ ИГРЫ ОСТАНУТСЯ."
 
 msgid "SAVESTATE MANAGER"
 msgstr "МЕНЕДЖЕР БЫСТРЫХ СОХРАНЕНИЙ"
@@ -4480,7 +4525,7 @@ msgid "COPY TO FREE SLOT"
 msgstr "КОПИРОВАТЬ В СВОБОДНЫЙ СЛОТ"
 
 msgid "RESOURCES"
-msgstr ""
+msgstr "РЕСУРСЫ"
 
 msgid "FILTERS"
 msgstr "ФИЛЬТРЫ"
@@ -4519,13 +4564,13 @@ msgid "SCRAPE NOW"
 msgstr "ЗАГРУЗИТЬ ДАННЫЕ"
 
 msgid "GAME DATA"
-msgstr ""
+msgstr "ДАННЫЕ ИГРЫ"
 
 msgid "PICTURES"
-msgstr ""
+msgstr "ИЗОБРАЖЕНИЯ"
 
 msgid "EXTRA MEDIA"
-msgstr ""
+msgstr "ДОПОЛНИТЕЛЬНЫЕ МЕДИА"
 
 msgid "PREFERED REGION"
 msgstr "ПРЕДПОЧИТАЕМЫЙ РЕГИОН"
@@ -4555,10 +4600,10 @@ msgid "CLIENT SECRET"
 msgstr "CLIENT SECRET"
 
 msgid "STEAMGRIDDB"
-msgstr ""
+msgstr "STEAMGRIDDB"
 
 msgid "API KEY"
-msgstr ""
+msgstr "КЛЮЧ API"
 
 msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
@@ -4573,13 +4618,13 @@ msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
 
 msgid "PAGE"
-msgstr ""
+msgstr "СТРАНИЦА"
 
 msgid "PREVIOUS PAGE"
-msgstr ""
+msgstr "ПРЕДЫДУЩАЯ СТРАНИЦА"
 
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "СЛЕДУЮЩАЯ СТРАНИЦА"
 
 msgid "USER DISK USAGE"
 msgstr "ЗАНЯТО НА ДИСКЕ ПОЛЬЗОВАТЕЛЯ"
@@ -4594,16 +4639,16 @@ msgid "VIDEO DRIVER"
 msgstr "ВИДЕО ДРАЙВЕР"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "НАЖМИ ЕЩЁ 3 РАЗА, ЧТОБЫ СКРЫТЬ НАСТРОЙКИ РАЗРАБОТЧИКА"
 
 msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "НАЖМИ ЕЩЁ 3 РАЗА, ЧТОБЫ ПОКАЗАТЬ НАСТРОЙКИ РАЗРАБОТЧИКА"
 
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
-msgstr ""
+msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА СКРЫТЫ"
 
 msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr ""
+msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА ТЕПЕРЬ В НАСТРОЙКАХ СИСТЕМЫ"
 
 msgid "THEMES DOWNLOADER"
 msgstr "ЗАГРУЗКА ТЕМ"
@@ -4618,10 +4663,10 @@ msgid "Available"
 msgstr "Доступно"
 
 msgid "RECOMMENDED THEMES"
-msgstr ""
+msgstr "РЕКОМЕНДУЕМЫЕ ТЕМЫ"
 
 msgid "MORE THEMES"
-msgstr ""
+msgstr "ДРУГИЕ ТЕМЫ"
 
 msgid "CURRENT THEME"
 msgstr "ТЕКУЩАЯ ТЕМА"
@@ -4673,13 +4718,13 @@ msgid "Loading theme"
 msgstr "Загрузка темы"
 
 msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
+msgstr "ОСТАВИТЬ ЭТОТ ВИДЕОВЫХОД И РЕЖИМ?"
 
 msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
+msgstr "БЕЗ ОТВЕТА ПРЕДЫДУЩИЙ ВЕРНЁТСЯ ЧЕРЕЗ НЕСКОЛЬКО СЕКУНД."
 
 msgid "KEEP"
-msgstr ""
+msgstr "ОСТАВИТЬ"
 
 msgid "REVERT"
 msgstr "ВЕРНУТЬ"
@@ -4688,133 +4733,133 @@ msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИТЕ…"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "ПАПКА С ТАКИМ ИМЕНЕМ УЖЕ ЕСТЬ"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "ФАЙЛ С ТАКИМ ИМЕНЕМ УЖЕ ЕСТЬ"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "АВТОРИЗАЦИЯ ОТКЛОНЕНА: ВЫПОЛНИ СОПРЯЖЕНИЕ СНОВА"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "ЗАГРУЗКА НЕ УДАЛАСЬ"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "УСТАНОВКА НЕ УДАЛАСЬ"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "ЭТОЙ ИГРЫ НЕТ В ROMM ДЛЯ ЗАГРУЗКИ"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "ЭТО УСТРОЙСТВО НЕ СОПРЯЖЕНО С ROMM"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СОЗДАТЬ ПАПКУ"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "ЭТОЙ ИГРЫ НЕТ В ROMM"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM НЕ НАСТРОЕН"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "ПОСЛЕДНЯЯ СИНХРОНИЗАЦИЯ"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "БИБЛИОТЕКА ROMM"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "ОТМЕНЕНО"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ПРЕРВАНА"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "МЕДИА ЗАГРУЖЕНЫ СНОВА"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ОТМЕНЕНА"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "НЕ НАСТРОЕНО"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "СЕРВЕР НЕДОСТУПЕН"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "НЕВЕРНЫЙ ОТВЕТ СЕРВЕРА"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ НЕ УДАЛАСЬ"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ ИГР"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "ОБНОВЛЕНИЕ ИГР"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ КЭШ БИБЛИОТЕКИ"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "СИНХРОНИЗАЦИЯ НЕПОЛНАЯ"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "БИБЛИОТЕКА ROMM ОБНОВЛЕНА"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "КОЛЛЕКЦИИ ROMM ОБНОВЛЕНЫ"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "ЗАГРУЗКА МЕДИА"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "МЕДИА ROMM ЗАГРУЖЕНЫ"
 
 msgid "BOX ART"
-msgstr ""
+msgstr "ОБЛОЖКА"
 
 msgid "IMAGE"
-msgstr ""
+msgstr "ИЗОБРАЖЕНИЕ"
 
 msgid "LOGO"
-msgstr ""
+msgstr "ЛОГОТИП"
 
 msgid "THE IMAGES COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАГРУЗИТЬ ИЗОБРАЖЕНИЯ"
 
 msgid "SEARCHING"
 msgstr "ПОИСК"
 
 msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
-msgstr ""
+msgstr "НЕТ КЛЮЧА API STEAMGRIDDB. УКАЖИ ЕГО В СКРАПЕР -> АККАУНТЫ."
 
 msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr ""
+msgstr "В STEAMGRIDDB НЕ НАЙДЕНА ИГРА ДЛЯ"
 
 msgid "SELECT THE GAME"
-msgstr ""
+msgstr "ВЫБЕРИ ИГРУ"
 
 msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
-msgstr ""
+msgstr "ЗАГРУЖАТЬ НЕЧЕГО: ВЫБЕРИ ИСТОЧНИК ХОТЯ БЫ ДЛЯ ОДНОГО РЕСУРСА"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
+msgstr "НИ ОДИН ИЗ ВЫБРАННЫХ СКРАПЕРОВ НЕ ЗНАЕТ ЭТУ СИСТЕМУ"
 
 msgid "NAME"
-msgstr ""
+msgstr "НАЗВАНИЕ"
 
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "ОПИСАНИЕ"
 
 msgid "RELEASE DATE"
-msgstr ""
+msgstr "ДАТА ВЫХОДА"
 
 msgid "DEVELOPER"
 msgstr "РАЗРАБОТЧИК"
 
 msgid "PUBLISHER"
-msgstr ""
+msgstr "ИЗДАТЕЛЬ"
 
 msgid "COMMUNITY RATING"
 msgstr "РЕЙТИНГ СООБЩЕСТВА"
@@ -4835,19 +4880,19 @@ msgid "MAP"
 msgstr "КАРТА"
 
 msgid "TITLE SCREEN"
-msgstr ""
+msgstr "ТИТУЛЬНЫЙ ЭКРАН"
 
 msgid "PHYSICAL MEDIA"
-msgstr ""
+msgstr "ФИЗИЧЕСКИЙ НОСИТЕЛЬ"
 
 msgid "BEZEL (16:9)"
 msgstr "РАМКИ (16:9)"
 
 msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
+msgstr "STEAMGRIDDB ОТКЛОНИЛ КЛЮЧ API"
 
 msgid "UNKNOWN YEAR"
-msgstr ""
+msgstr "ГОД НЕИЗВЕСТЕН"
 
 msgid "SCRAPING"
 msgstr "ЗАГРУЗКА"
@@ -4859,31 +4904,31 @@ msgid "SCRAPING FINISHED"
 msgstr "ЗАГРУЗКА ЗАВЕРШЕНА"
 
 msgid "BANNER"
-msgstr ""
+msgstr "БАННЕР"
 
 msgid "THE IMAGE COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАГРУЗИТЬ ИЗОБРАЖЕНИЕ"
 
 msgid "NO PICTURES FOUND IN STEAMGRIDDB"
-msgstr ""
+msgstr "В STEAMGRIDDB НЕТ ИЗОБРАЖЕНИЙ"
 
 msgid "WHICH KIND OF PICTURE"
-msgstr ""
+msgstr "КАКОЙ ТИП ИЗОБРАЖЕНИЯ"
 
 msgid "NOT SAVED"
-msgstr ""
+msgstr "НЕ СОХРАНЕНО"
 
 msgid "FROM A FILE"
-msgstr ""
+msgstr "ИЗ ФАЙЛА"
 
 msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ ИЗОБРАЖЕНИЕ"
 
 msgid "CHOOSE THE ICON"
-msgstr ""
+msgstr "ВЫБЕРИ ЗНАЧОК"
 
 msgid "CHOOSE THE BANNER"
-msgstr ""
+msgstr "ВЫБЕРИ БАННЕР"
 
 msgid "INVALID CREDENTIALS"
 msgstr "НЕВЕРНЫЕ ЛОГИН/ПАРОЛЬ"
@@ -4892,381 +4937,384 @@ msgid "Points"
 msgstr "Очки"
 
 msgid "Local files"
-msgstr ""
+msgstr "Локальные файлы"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "ВЫ ХОТИТЕ ПЕРЕКЛЮЧИТЬ ЭКРАН?"
 
 msgid "The account is checked when you apply."
-msgstr ""
+msgstr "Аккаунт проверяется при применении."
 
 msgid ""
 "For the profile and the achievements of a game: retroachievements.org, "
 "Settings, Keys."
 msgstr ""
+"Для профиля и достижений в игре: retroachievements.org, Settings, Keys."
 
 msgid "Configure from your phone"
-msgstr ""
+msgstr "Настроить с телефона"
 
 msgid "Save & apply"
-msgstr ""
+msgstr "Сохранить и применить"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Отмена"
 
 msgid "Unapplied changes"
-msgstr ""
+msgstr "Непримененные изменения"
 
 msgid "Applying..."
-msgstr ""
+msgstr "Применение..."
 
 msgid "Set"
-msgstr ""
+msgstr "Задан"
 
 msgid "Not set"
-msgstr ""
+msgstr "Не задан"
 
 msgid "Leave empty to keep it"
-msgstr ""
+msgstr "Оставь пустым, чтобы не менять"
 
 msgid "Clear"
-msgstr ""
+msgstr "Очистить"
 
 msgid "Will be cleared"
-msgstr ""
+msgstr "Будет очищено"
 
 msgid "Undo"
-msgstr ""
+msgstr "Отменить"
 
 msgid "The page is closed: open the screen of the code again."
-msgstr ""
+msgstr "Страница закрыта: снова открой экран с кодом."
 
 msgid "The changes were not applied"
-msgstr ""
+msgstr "Изменения не применены"
 
 msgid "This menu has nothing to set from here."
-msgstr ""
+msgstr "В этом меню отсюда нечего настраивать."
 
 msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
 msgstr ""
+"НЕИЗВЕСТНО, КАКОЙ ЭМУЛЯТОР ИСПОЛЬЗУЕТ ЭТА ИГРА, ПОЭТОМУ ЕГО НЕЛЬЗЯ ОБНОВИТЬ."
 
 msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ СПРОСИТЬ RETROBOX ОБ ЭТОМ ЭМУЛЯТОРЕ."
 
 #, c-format
 msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
-msgstr ""
+msgstr "У RETROBOX НЕТ УСТАНОВЩИКА ДЛЯ %s, ПОЭТОМУ ОБНОВИТЬ НЕЛЬЗЯ."
 
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
-msgstr ""
+msgstr "ЕСТЬ НОВАЯ ВЕРСИЯ RETROSTATION"
 
 msgid "THERE IS A NEW VERSION OF RETROBOX"
-msgstr ""
+msgstr "ЕСТЬ НОВАЯ ВЕРСИЯ RETROBOX"
 
 msgid "NOT NOW"
-msgstr ""
+msgstr "НЕ СЕЙЧАС"
 
 msgid "LOOKING FOR UPDATES"
-msgstr ""
+msgstr "ПОИСК ОБНОВЛЕНИЙ"
 
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ПРОЧИТАТЬ СПИСОК ВЕРСИЙ. ПОПРОБУЙ ПОЗЖЕ"
 
 msgid "RETROSTATION IS UP TO DATE"
-msgstr ""
+msgstr "УСТАНОВЛЕНА ПОСЛЕДНЯЯ ВЕРСИЯ RETROSTATION"
 
 msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
 msgstr ""
+"УСТАНОВЛЕНА ПОСЛЕДНЯЯ ВЕРСИЯ RETROBOX. ХОЧЕШЬ ОБНОВИТЬ ОСТАЛЬНУЮ СИСТЕМУ?"
 
 msgid "APPS"
-msgstr ""
+msgstr "ПРИЛОЖЕНИЯ"
 
 msgid "WEB APPS"
-msgstr ""
+msgstr "ВЕБ-ПРИЛОЖЕНИЯ"
 
 msgid "LINUX APPS"
-msgstr ""
+msgstr "ПРИЛОЖЕНИЯ LINUX"
 
 msgid "NO APPS"
-msgstr ""
+msgstr "НЕТ ПРИЛОЖЕНИЙ"
 
 msgid "SEARCH APPS"
-msgstr ""
+msgstr "ПОИСК ПРИЛОЖЕНИЙ"
 
 msgid "NO APPS FOUND"
-msgstr ""
+msgstr "ПРИЛОЖЕНИЯ НЕ НАЙДЕНЫ"
 
 msgid "RUNNER OPTIONS"
-msgstr ""
+msgstr "НАСТРОЙКИ RUNNER"
 
 msgid "LOOK"
-msgstr ""
+msgstr "ВНЕШНИЙ ВИД"
 
 msgid "SHOW HIDDEN APPS"
-msgstr ""
+msgstr "ПОКАЗАТЬ СКРЫТЫЕ"
 
 msgid "NAME, REVERSED"
-msgstr ""
+msgstr "ПО ИМЕНИ, В ОБРАТНОМ ПОРЯДКЕ"
 
 msgid "CATEGORY"
-msgstr ""
+msgstr "КАТЕГОРИЯ"
 
 msgid "LAST STARTED"
-msgstr ""
+msgstr "НЕДАВНО ОТКРЫТЫЕ"
 
 msgid "MOST STARTED"
-msgstr ""
+msgstr "ЧАСТО ОТКРЫВАЕМЫЕ"
 
 msgid "SORT BY"
-msgstr ""
+msgstr "СОРТИРОВКА"
 
 msgid "SHOW AS GRID"
-msgstr ""
+msgstr "ПОКАЗАТЬ СЕТКОЙ"
 
 msgid "SHOW AS LIST"
-msgstr ""
+msgstr "ПОКАЗАТЬ СПИСКОМ"
 
 msgid "COLUMNS OF THE GRID"
-msgstr ""
+msgstr "СТОЛБЦЫ СЕТКИ"
 
 msgid "SCREENSHOTS"
-msgstr ""
+msgstr "СНИМКИ ЭКРАНА"
 
 msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
+msgstr "СНИМКОВ ЭКРАНА НЕТ"
 
 msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgstr "УДАЛИТЬ ЭТОТ СНИМОК ЭКРАНА?"
 
 msgid "GROUP BY"
-msgstr ""
+msgstr "ГРУППИРОВКА"
 
 msgid "DATE"
-msgstr ""
+msgstr "ДАТА"
 
 msgid "GO TO DATE"
-msgstr ""
+msgstr "ПЕРЕЙТИ К ДАТЕ"
 
 msgid "RESUME"
-msgstr ""
+msgstr "ПРОДОЛЖИТЬ"
 
 msgid "CLOSE APP"
-msgstr ""
+msgstr "ЗАКРЫТЬ ПРИЛОЖЕНИЕ"
 
 msgid "CLOSE GAME"
-msgstr ""
+msgstr "ЗАКРЫТЬ ИГРУ"
 
 msgid "FAVORITE"
 msgstr "ИЗБРАННОЕ"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "ДОСТИЖЕНИЯ"
 
 msgid "RETURN TO THE APP"
-msgstr ""
+msgstr "ВЕРНУТЬСЯ В ПРИЛОЖЕНИЕ"
 
 msgid "SCROLL TEXT"
-msgstr ""
+msgstr "ПРОКРУТИТЬ ТЕКСТ"
 
 msgid "NO TILES: PRESS START TO ADD SOME"
-msgstr ""
+msgstr "ПЛИТОК НЕТ: НАЖМИ START, ЧТОБЫ ДОБАВИТЬ"
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
-msgstr ""
+msgstr "НЕКОТОРЫЕ ПЛИТКИ УБРАНЫ: ИХ ФАЙЛЫ БЫЛИ НЕПРАВИЛЬНЫМИ"
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
+msgstr "ЕЩЁ НИ ВО ЧТО НЕ ИГРАЛИ"
 
 msgid "APP"
-msgstr ""
+msgstr "ПРИЛОЖЕНИЕ"
 
 msgid "NOTHING RUNNING"
-msgstr ""
+msgstr "НИЧЕГО НЕ ОТКРЫТО"
 
 msgctxt "a running application"
 msgid "NOW RUNNING"
-msgstr ""
+msgstr "СЕЙЧАС ОТКРЫТО"
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
+msgstr "СЕЙЧАС В ИГРЕ"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
-msgstr ""
+msgstr "ЭТОТ ЯРЛЫК НЕДОСТУПЕН"
 
 msgid "MOVING THE TILE"
-msgstr ""
+msgstr "ПЕРЕМЕЩЕНИЕ ПЛИТКИ"
 
 msgid "RESIZING THE TILE"
-msgstr ""
+msgstr "ИЗМЕНЕНИЕ РАЗМЕРА ПЛИТКИ"
 
 msgid "EDITING THE TILES"
-msgstr ""
+msgstr "РЕДАКТИРОВАНИЕ ПЛИТОК"
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
-msgstr ""
+msgstr "НА HOME УЖЕ ЕСТЬ ПЛИТКА ДЛЯ ЭТОГО"
 
 msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
+msgstr "ЭТУ ПЛИТКУ НЕЛЬЗЯ УБРАТЬ"
 
 msgid "CHANGE THE PICTURE"
-msgstr ""
+msgstr "СМЕНИТЬ ИЗОБРАЖЕНИЕ"
 
 msgid "ALREADY PINNED TO HOME"
-msgstr ""
+msgstr "УЖЕ ЗАКРЕПЛЕНО НА HOME"
 
 msgid "PINNED TO HOME"
-msgstr ""
+msgstr "ЗАКРЕПЛЕНО НА HOME"
 
 msgid "ACCEPT"
-msgstr ""
+msgstr "ПРИНЯТЬ"
 
 msgid "RESIZE"
-msgstr ""
+msgstr "ИЗМЕНИТЬ РАЗМЕР"
 
 msgid "DONE"
-msgstr ""
+msgstr "ГОТОВО"
 
 msgid "ADD"
-msgstr ""
+msgstr "ДОБАВИТЬ"
 
 msgid "SIDE"
-msgstr ""
+msgstr "СТОРОНА"
 
 msgid "PICTURE"
-msgstr ""
+msgstr "ИЗОБРАЖЕНИЕ"
 
 msgid "EDIT (HOLD)"
-msgstr ""
+msgstr "ИЗМЕНИТЬ (УДЕРЖИВАТЬ)"
 
 msgid "ADD WIDGET"
-msgstr ""
+msgstr "ДОБАВИТЬ ВИДЖЕТ"
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
+msgstr "ДОБАВИТЬ ЯРЛЫК ПРИЛОЖЕНИЯ"
 
 msgid "WALLPAPERS"
-msgstr ""
+msgstr "ОБОИ"
 
 msgid "HOME NAME"
-msgstr ""
+msgstr "НАЗВАНИЕ HOME"
 
 msgid "WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "ОБОИ СИСТЕМЫ"
 
 msgid "A FIXED WALLPAPER"
-msgstr ""
+msgstr "ПОСТОЯННЫЕ ОБОИ"
 
 msgid "CYCLE AT RANDOM"
-msgstr ""
+msgstr "МЕНЯТЬ В СЛУЧАЙНОМ ПОРЯДКЕ"
 
 msgid "CYCLE IN ORDER"
-msgstr ""
+msgstr "МЕНЯТЬ ПО ПОРЯДКУ"
 
 msgid "BACKGROUND"
-msgstr ""
+msgstr "ФОН"
 
 msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
-msgstr ""
+msgstr "ЭТА НАСТРОЙКА ДЕЙСТВУЕТ, ТОЛЬКО КОГДА ФОН МЕНЯЕТСЯ"
 
 msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
-msgstr ""
+msgstr "ЭТА НАСТРОЙКА ДЕЙСТВУЕТ ТОЛЬКО ДЛЯ СТАНДАРТНОГО ФОНА"
 
 msgid "AUTOMATIC BACKGROUND COLOR"
-msgstr ""
+msgstr "АВТОМАТИЧЕСКИЙ ЦВЕТ ФОНА"
 
 msgid "White with a light theme or with none, black with a dark theme."
-msgstr ""
+msgstr "Белый со светлой темой или без темы, чёрный с тёмной темой."
 
 msgid "DEFAULT BACKGROUND COLOR"
-msgstr ""
+msgstr "ЦВЕТ СТАНДАРТНОГО ФОНА"
 
 msgid "DEFAULT BACKGROUND PATTERN"
-msgstr ""
+msgstr "УЗОР СТАНДАРТНОГО ФОНА"
 
 msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "ВЫБРАТЬ ОБОИ СИСТЕМЫ"
 
 msgid "CHOOSE THE WALLPAPER"
-msgstr ""
+msgstr "ВЫБРАТЬ ОБОИ"
 
 msgid "FADE BETWEEN WALLPAPERS"
-msgstr ""
+msgstr "ПЛАВНАЯ СМЕНА ОБОЕВ"
 
 msgid "TIME EACH WALLPAPER STAYS"
-msgstr ""
+msgstr "ВРЕМЯ ПОКАЗА КАЖДЫХ ОБОЕВ"
 
 msgid "KEN BURNS EFFECT (WHEN CYCLING)"
-msgstr ""
+msgstr "ЭФФЕКТ КЕНА БЁРНСА (ПРИ СМЕНЕ)"
 
 msgid "ANOTHER IMAGE..."
-msgstr ""
+msgstr "ДРУГОЕ ИЗОБРАЖЕНИЕ..."
 
 msgid "DIGITAL CLOCK"
-msgstr ""
+msgstr "ЦИФРОВЫЕ ЧАСЫ"
 
 msgid "ANALOG CLOCK"
-msgstr ""
+msgstr "АНАЛОГОВЫЕ ЧАСЫ"
 
 msgid "CONTINUE PLAYING"
-msgstr ""
+msgstr "ПРОДОЛЖИТЬ ИГРУ"
 
 msgid "WIDGETS OF ANDROID"
-msgstr ""
+msgstr "ВИДЖЕТЫ ANDROID"
 
 msgid "EMPTY CELL"
-msgstr ""
+msgstr "ПУСТАЯ ЯЧЕЙКА"
 
 msgid "NO WIDGETS"
-msgstr ""
+msgstr "НЕТ ВИДЖЕТОВ"
 
 msgid "THE WIDGET CANNOT BE ADDED"
-msgstr ""
+msgstr "ВИДЖЕТ НЕЛЬЗЯ ДОБАВИТЬ"
 
 msgid "THE WIDGET WAS NOT ADDED"
-msgstr ""
+msgstr "ВИДЖЕТ НЕ ДОБАВЛЕН"
 
 msgid "MIN"
-msgstr ""
+msgstr "МИН"
 
 msgid "H"
-msgstr ""
+msgstr "Ч"
 
 msgid "STATISTICS"
-msgstr ""
+msgstr "СТАТИСТИКА"
 
 msgid "ALL SYSTEMS"
-msgstr ""
+msgstr "ВСЕ СИСТЕМЫ"
 
 msgid "TOP"
-msgstr ""
+msgstr "ТОП"
 
 msgid "ENTRIES IN THE LISTS"
-msgstr ""
+msgstr "ПОЗИЦИЙ В СПИСКАХ"
 
 msgid "PLAY TIME"
-msgstr ""
+msgstr "ВРЕМЯ ИГРЫ"
 
 msgid "AVERAGE"
-msgstr ""
+msgstr "В СРЕДНЕМ"
 
 msgid "LAUNCHES"
-msgstr ""
+msgstr "ЗАПУСКИ"
 
 msgid "GAMES PLAYED"
-msgstr ""
+msgstr "СЫГРАННЫЕ ИГРЫ"
 
 msgid "MOST PLAYED"
-msgstr ""
+msgstr "САМЫЕ ИГРАЕМЫЕ"
 
 msgid "RECENTLY PLAYED"
-msgstr ""
+msgstr "НЕДАВНИЕ ИГРЫ"
 
 msgid "TIME BY SYSTEM"
-msgstr ""
+msgstr "ВРЕМЯ ПО СИСТЕМАМ"
 
 msgid "MOST LAUNCHED"
-msgstr ""
+msgstr "ЧАСТО ЗАПУСКАЕМЫЕ"
 
 msgid "SYSTEM INFO"
 msgstr "СИСТЕМНАЯ ИНФОРМАЦИЯ"
@@ -5322,77 +5370,77 @@ msgstr "ПАНЕЛЬ НАВИГАЦИИ"
 msgid ""
 "UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
 "DATE."
-msgstr ""
+msgstr "ОБНОВИТЬ СИСТЕМУ? БУДУТ ОБНОВЛЕНЫ RETROBOX И ПРОГРАММЫ СИСТЕМЫ."
 
 msgid "UPDATING THE SYSTEM..."
-msgstr ""
+msgstr "ОБНОВЛЕНИЕ СИСТЕМЫ..."
 
 msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ОБНОВИТЬ СИСТЕМУ"
 
 msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
-msgstr ""
+msgstr "СИСТЕМА ОБНОВЛЕНА. ПЕРЕЗАГРУЗИ ЕЁ, ЧТОБЫ ИЗМЕНЕНИЯ ВСТУПИЛИ В СИЛУ."
 
 #, c-format
 msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАГРУЗИТЬ %s"
 
 #, c-format
 msgid "DOWNLOADING %s..."
-msgstr ""
+msgstr "ЗАГРУЗКА %s..."
 
 #, c-format
 msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
+msgstr "УСТАНОВИТЬ %s ЗАНОВО? ПРОГРАММА БУДЕТ ОБНОВЛЕНА."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
-msgstr ""
+msgstr "ПОВТОРНАЯ УСТАНОВКА %s..."
 
 #, c-format
 msgid "COULD NOT UPDATE %s"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ОБНОВИТЬ %s"
 
 #, c-format
 msgid "%s IS UP TO DATE"
-msgstr ""
+msgstr "%s: УСТАНОВЛЕНА ПОСЛЕДНЯЯ ВЕРСИЯ"
 
 #, c-format
 msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
+msgstr "%s: НЕ УСТАНОВЛЕНО. УСТАНОВИТЬ СЕЙЧАС?"
 
 #, c-format
 msgid "INSTALLING %s..."
-msgstr ""
+msgstr "УСТАНОВКА %s..."
 
 #, c-format
 msgid "COULD NOT INSTALL %s"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ УСТАНОВИТЬ %s"
 
 #, c-format
 msgid "%s IS INSTALLED"
-msgstr ""
+msgstr "%s: УСТАНОВЛЕНО"
 
 msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ УСТАНОВЩИК."
 
 #, c-format
 msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
+msgstr "УСТАНОВЩИК ЗАВЕРШИЛ РАБОТУ, НО %s НЕТ НА МЕСТЕ."
 
 #, c-format
 msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
+msgstr "УСТАНОВЩИК ЗАВЕРШИЛСЯ СО СТАТУСОМ %s."
 
 #, c-format
 msgid "LOG: %s"
-msgstr ""
+msgstr "ЖУРНАЛ: %s"
 
 msgid "TYPE FOR THE INSTALLER"
-msgstr ""
+msgstr "ВВОД ДЛЯ УСТАНОВЩИКА"
 
 msgid "TYPE"
-msgstr ""
+msgstr "ВВОД"
 
 msgid "Full"
 msgstr "Полный"
@@ -5407,22 +5455,22 @@ msgid "Basic"
 msgstr "Базовый"
 
 msgid "AN APP IS ALREADY RUNNING"
-msgstr ""
+msgstr "УЖЕ ОТКРЫТО ДРУГОЕ ПРИЛОЖЕНИЕ"
 
 msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
+msgstr "УЖЕ ОТКРЫТА ДРУГАЯ ИГРА"
 
 msgid "QUIT IT AND START THE NEW ONE?"
-msgstr ""
+msgstr "ЗАКРЫТЬ И ЗАПУСТИТЬ НОВОЕ?"
 
 msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
+msgstr "ИГРА НЕДОСТУПНА"
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
+msgstr "ОТКРЫТОЕ ПРИЛОЖЕНИЕ НЕ ЗАКРЫЛОСЬ"
 
 msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
+msgstr "ОТКРЫТАЯ ИГРА НЕ ЗАКРЫЛАСЬ"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -5441,7 +5489,7 @@ msgstr ""
 "ЗАПУСТИТЬ В ЛЮБОМ СЛУЧАЕ?"
 
 msgid "THE APP COULD NOT BE STARTED"
-msgstr ""
+msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ ПРИЛОЖЕНИЕ"
 
 msgid "Loading gamelists"
 msgstr "Загрузка списка игр"
@@ -5477,15 +5525,15 @@ msgstr "Игр не найдено"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s НЕ В СЕТИ"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : В ЭТОМ ПЛЕЙЛИСТЕ НЕЧЕГО ВОСПРОИЗВОДИТЬ"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s НЕ ОТВЕЧАЕТ"
 
 #, c-format
 msgid "%s connected"
@@ -5612,7 +5660,7 @@ msgid "EDIT"
 msgstr "РЕДАКТИРОВАТЬ"
 
 msgid "MUTED"
-msgstr ""
+msgstr "БЕЗ ЗВУКА"
 
 msgid "WELCOME"
 msgstr "ДОБРО ПОЖАЛОВАТЬ"

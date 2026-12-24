@@ -16,25 +16,25 @@ msgstr ""
 "X-Loco-Parser: loco_parse_po\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
-msgstr ""
+msgstr "KIES EERST DE MAP MET ROMS"
 
 msgid "THE GAME COULD NOT BE WRITTEN"
-msgstr ""
+msgstr "HET SPEL KON NIET WORDEN OPGESLAGEN"
 
 msgid "IS NOT INSTALLED"
-msgstr ""
+msgstr "IS NIET GEÏNSTALLEERD"
 
 msgid "THE EMULATOR COULD NOT BE STARTED"
-msgstr ""
+msgstr "DE EMULATOR KON NIET WORDEN GESTART"
 
 msgid "THE GAME HAS NO SYSTEM"
-msgstr ""
+msgstr "HET SPEL HEEFT GEEN SYSTEEM"
 
 msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
-msgstr ""
+msgstr "DEZE EMULATOR KAN NIET WORDEN GESTART OP ANDROID"
 
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
-msgstr ""
+msgstr "KIES EEN ANDERE IN DE OPTIES VAN HET SPEL OF VAN HET SYSTEEM"
 
 msgid "Checking for latest upgrade script..."
 msgstr "Controleren op het nieuwste upgradescript..."
@@ -43,37 +43,42 @@ msgid "Extracting"
 msgstr "Uitpakken"
 
 msgid "CHECKING FOR UPDATES"
-msgstr ""
+msgstr "ZOEKEN NAAR UPDATES"
 
 msgid ""
 "RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
 "ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
 msgstr ""
+"RETROSTATION HEEFT TOESTEMMING NODIG OM UPDATES TE INSTALLEREN. OPEN DE "
+"INSTELLINGEN VAN ANDROID, STA INSTALLATIE VAN DEZE BRON TOE EN PROBEER HET "
+"OPNIEUW."
 
 msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr ""
+msgstr "ER IS GEEN NIEUWE VERSIE VAN RETROSTATION."
 
 msgid ""
 "COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
 msgstr ""
+"DE UPDATE KON NIET WORDEN GEDOWNLOAD OF GESTART. CONTROLEER HET NETWERK EN "
+"PROBEER HET OPNIEUW."
 
 msgid "The list of content could not be read."
-msgstr ""
+msgstr "De lijst met inhoud kon niet worden gelezen."
 
 msgid "Searching for controllers..."
-msgstr ""
+msgstr "Zoeken naar controllers..."
 
 #, c-format
 msgid "Pairing %s..."
-msgstr ""
+msgstr "%s koppelen..."
 
 #, c-format
 msgid "%s paired"
-msgstr ""
+msgstr "%s gekoppeld"
 
 #, c-format
 msgid "Could not pair %s"
-msgstr ""
+msgstr "Kon %s niet koppelen"
 
 msgid "all games"
 msgstr "alle spellen"
@@ -166,7 +171,7 @@ msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "PAKKET SUCCESVOL VERWIJDERD"
 
 msgid "OPEN SETTINGS"
-msgstr ""
+msgstr "OPEN INSTELLINGEN"
 
 msgid "CANCEL"
 msgstr "ANNULEREN"
@@ -250,7 +255,7 @@ msgid "SPINNER"
 msgstr "SPINNER"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "GEDOWNLOAD"
 
 msgid "HAVING MEDIAS"
 msgstr "AANWEZIGE MEDIA"
@@ -367,16 +372,16 @@ msgid "DISLIKED"
 msgstr "VOND NIET LEUK"
 
 msgid "CLOSING PREVIOUS GAME..."
-msgstr ""
+msgstr "VORIG SPEL SLUITEN..."
 
 msgid "CLOSING GAME..."
-msgstr ""
+msgstr "SPEL SLUITEN..."
 
 msgid "CLOSE THE RUNNING APP?"
-msgstr ""
+msgstr "DE GEOPENDE APP SLUITEN?"
 
 msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
+msgstr "HET GEOPENDE SPEL SLUITEN?"
 
 msgid "YES"
 msgstr "JA"
@@ -385,25 +390,27 @@ msgid "NO"
 msgstr "NEE"
 
 msgid "LOADING GAMELISTS"
-msgstr ""
+msgstr "SPELLIJSTEN LADEN"
 
 msgid "THE GAMES ARE STILL BEING LOADED"
-msgstr ""
+msgstr "DE SPELLEN WORDEN NOG GELADEN"
 
 msgid "THERE ARE NO GAMES"
-msgstr ""
+msgstr "ER ZIJN GEEN SPELLEN"
 
 msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
-msgstr ""
+msgstr "DE MEDIASCANNER VAN ANDROID IS NOG NIET KLAAR MET DE KAART"
 
 msgid "WAIT FOR WHAT IS RUNNING TO END"
-msgstr ""
+msgstr "WACHT TOT WAT BEZIG IS KLAAR IS"
 
 msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
-msgstr ""
+msgstr "DE LIJST MET SYSTEMEN IS ER NIET OF KAN NIET WORDEN GELEZEN"
 
 msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
 msgstr ""
+"GEEN ENKEL SYSTEEM HEEFT SPELLEN: CONTROLEER DE MAPPEN VAN DE LIJST MET "
+"SYSTEMEN"
 
 msgid "Name"
 msgstr "Naam"
@@ -472,22 +479,22 @@ msgid "enter path to box"
 msgstr "voer pad naar doos in"
 
 msgid "Icon"
-msgstr ""
+msgstr "Pictogram"
 
 msgid "enter path to icon"
-msgstr ""
+msgstr "voer het pad naar het pictogram in"
 
 msgid "Screenshot"
-msgstr ""
+msgstr "Schermafbeelding"
 
 msgid "enter path to screenshot"
-msgstr ""
+msgstr "voer het pad naar de schermafbeelding in"
 
 msgid "Physical media"
-msgstr ""
+msgstr "Fysiek medium"
 
 msgid "enter path to physical media"
-msgstr ""
+msgstr "voer het pad naar het fysieke medium in"
 
 msgid "Fan art"
 msgstr "Fanart"
@@ -692,24 +699,26 @@ msgstr ""
 "retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
+msgstr "DE LIJST MET SYSTEMEN KON NIET WORDEN GEMAAKT:"
 
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
+msgstr "DE MAP MET ROMS WORDT:"
 
 msgid ""
 "THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
 "LOADED. CONTINUE?"
 msgstr ""
+"DE LIJST MET SYSTEMEN (ES_SYSTEMS.CFG) WORDT OPNIEUW GEMAAKT EN DE SPELLEN "
+"WORDEN GELADEN. DOORGAAN?"
 
 msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
+msgstr "DE MAPKIEZER KON NIET WORDEN GEOPEND"
 
 msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
+msgstr "DEZE MAP KAN NIET WORDEN GEBRUIKT:"
 
 msgid "ROMS FOLDER"
-msgstr ""
+msgstr "MAP MET ROMS"
 
 msgid "Collections"
 msgstr "Collecties"
@@ -784,7 +793,7 @@ msgid "ACCEPT RESULT"
 msgstr "ACCEPTEER RESULTAAT"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "SCROLLEN"
 
 msgid "ZOOM"
 msgstr "ZOOM"
@@ -793,7 +802,7 @@ msgid "CLOSE"
 msgstr "SLUITEN"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
+msgstr "DE PRESTATIES HEBBEN JE WEB-API-SLEUTEL NODIG"
 
 msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "INSTELLINGEN RETROPRESTATIE"
@@ -802,29 +811,29 @@ msgid "PLEASE WAIT"
 msgstr "WACHT ALSTUBLIEFT"
 
 msgid "UNLOCKED"
-msgstr ""
+msgstr "ONTGRENDELD"
 
 msgid "LOCKED"
-msgstr ""
+msgstr "VERGRENDELD"
 
 msgid "HARDCORE MODE"
 msgstr "HARDCORE MODUS"
 
 msgid "POINTS"
-msgstr ""
+msgstr "PUNTEN"
 
 #, c-format
 msgid "%d%% complete"
 msgstr "%d%% voltooid"
 
 msgid "PTS"
-msgstr ""
+msgstr "PTN"
 
 msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "DIT SPEL HEEFT NOG GEEN PRESTATIES"
 
 msgid "SECTION"
-msgstr ""
+msgstr "SECTIE"
 
 msgid "LAUNCH"
 msgstr "START"
@@ -833,105 +842,113 @@ msgid "BACK"
 msgstr "TERUG"
 
 msgid "ACCESS TO ALL THE FILES"
-msgstr ""
+msgstr "TOEGANG TOT ALLE BESTANDEN"
 
 msgid "Android only lets the two folders below be read with it"
-msgstr ""
+msgstr "Zonder deze toegang laat Android de twee mappen hieronder niet lezen"
 
 msgid "HOME APP"
-msgstr ""
+msgstr "START-APP"
 
 msgid "The home button of the device comes back here, from any emulator"
-msgstr ""
+msgstr "De startknop van het apparaat keert hier terug, vanuit elke emulator"
 
 msgid "POWER MENU"
-msgstr ""
+msgstr "AAN/UIT-MENU"
 
 msgid ""
 "The power button of the dock shows the power menu of Android. It is in the "
 "accessibility settings"
 msgstr ""
+"De aan/uit-knop van het dock toont het aan/uit-menu van Android. Je vindt "
+"het in de instellingen voor toegankelijkheid"
 
 msgid "USAGE ACCESS"
-msgstr ""
+msgstr "TOEGANG TOT GEBRUIKSGEGEVENS"
 
 msgid "To know how long a game was played and whether it is still open"
-msgstr ""
+msgstr "Om te weten hoelang een spel is gespeeld en of het nog open is"
 
 msgid "INSTALL UPDATES"
-msgstr ""
+msgstr "UPDATES INSTALLEREN"
 
 msgid "The new versions are installed from the frontend itself"
-msgstr ""
+msgstr "Nieuwe versies worden vanuit de frontend zelf geïnstalleerd"
 
 msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
-msgstr ""
+msgstr "DE SYSTEEMINSTELLINGEN KONDEN NIET WORDEN GEOPEND"
 
 msgid "ASKING FOR ROOT ACCESS..."
-msgstr ""
+msgstr "ROOTTOEGANG VRAGEN..."
 
 msgid "THE ROOT ACCESS WAS NOT GIVEN"
-msgstr ""
+msgstr "DE ROOTTOEGANG IS NIET GEGEVEN"
 
 msgid "PREPARING THE DATA FOLDER..."
-msgstr ""
+msgstr "DATAMAP VOORBEREIDEN..."
 
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
-msgstr ""
+msgstr "EERST IS TOEGANG TOT ALLE BESTANDEN NODIG"
 
 msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr ""
+msgstr "ZET HET AAN/UIT-MENU VAN RETROSTATION AAN BIJ TOEGANKELIJKHEID"
 
 msgid ""
 "IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
 "ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
 msgstr ""
+"ALS ANDROID HET WEIGERT, GA DAN NAAR DE APP-INFO, DRUK OP DE DRIE PUNTJES EN "
+"STA DE BEPERKTE INSTELLINGEN TOE. PROBEER HET DAARNA OPNIEUW."
 
 msgid "ACCESSIBILITY"
-msgstr ""
+msgstr "TOEGANKELIJKHEID"
 
 msgid "APP INFO"
-msgstr ""
+msgstr "APP-INFO"
 
 msgid "WELCOME TO RETROSTATION"
-msgstr ""
+msgstr "WELKOM BIJ RETROSTATION"
 
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
+msgstr "MACHTIGINGEN EN MAPPEN"
 
 msgid "CONTINUE"
-msgstr ""
+msgstr "DOORGAAN"
 
 msgid "PERMISSIONS"
-msgstr ""
+msgstr "MACHTIGINGEN"
 
 msgid "ROOT MODE"
-msgstr ""
+msgstr "ROOTMODUS"
 
 msgid ""
 "To know which game is open, to resume it and to close it. The home screen "
 "follows on the next start"
 msgstr ""
+"Om te weten welk spel open is, het te hervatten en te sluiten. Het "
+"startscherm verandert bij de volgende start"
 
 msgid ""
 "This device has no root access. It is not needed, but the open games cannot "
 "be resumed nor closed from here"
 msgstr ""
+"Dit apparaat heeft geen roottoegang. Het is niet nodig, maar geopende "
+"spellen kunnen hier niet worden hervat of gesloten"
 
 msgid "FOLDERS"
-msgstr ""
+msgstr "MAPPEN"
 
 msgid "NOT SET"
-msgstr ""
+msgstr "NIET GEKOZEN"
 
 msgid "DATA FOLDER"
-msgstr ""
+msgstr "DATAMAP"
 
 msgid "Music, themes and wallpapers"
-msgstr ""
+msgstr "Muziek, thema's en achtergronden"
 
 msgid "Inside the app"
-msgstr ""
+msgstr "In de app"
 
 msgid "BACKUP USER DATA"
 msgstr "BACKUP GEBRUIKERSDATA"
@@ -1171,13 +1188,13 @@ msgid "CUSTOM GAME COLLECTIONS"
 msgstr "AANGEPASTE SPELCOLLECTIES"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Downloaden mislukt"
 
 msgid "File not found"
-msgstr ""
+msgstr "Bestand niet gevonden"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Niet-ondersteund document"
 
 msgid "ON"
 msgstr "AAN"
@@ -1186,10 +1203,10 @@ msgid "OFF"
 msgstr "UIT"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Er speelt niets"
 
 msgid "LIVE"
-msgstr ""
+msgstr "LIVE"
 
 msgid "CONTROL CENTER"
 msgstr "CONTROLE CENTRUM"
@@ -1201,16 +1218,16 @@ msgid "SELECT"
 msgstr "SELECTEER"
 
 msgid "CONNECT A CONTROLLER"
-msgstr ""
+msgstr "SLUIT EEN CONTROLLER AAN"
 
 msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "OF RAAK HET SCHERM AAN OM ZONDER VERDER TE GAAN"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
-msgstr ""
+msgstr "BLUETOOTH-CONTROLLERS KOPPELEN VANZELF: ZET ZE IN DE KOPPELMODUS"
 
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "OF DRUK OP EEN TOETS OM ZONDER VERDER TE GAAN"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "INSTELLINGEN CONTROLLER"
@@ -1392,10 +1409,10 @@ msgid "DISPLAY OPTIONS"
 msgstr "WEERGAVEOPTIES"
 
 msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
+msgstr "OM EEN CONTROLLER VRAGEN ALS ER GEEN IS"
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
+msgstr "Zet dit uit om een toetsenbord, muis of het aanraakscherm te gebruiken"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "TOON CONTROLLERMELDINGEN"
@@ -1494,7 +1511,7 @@ msgstr ""
 "WANNEER U KLAAR BENT."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
+msgstr "NIET BESCHIKBAAR TERWIJL ER EEN SPEL OPEN IS"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -1507,7 +1524,7 @@ msgid "FROM BATTERY LEVEL"
 msgstr ""
 
 msgid "COLOR"
-msgstr ""
+msgstr "KLEUR"
 
 msgid "EFFECT"
 msgstr ""
@@ -1753,13 +1770,13 @@ msgid "SCREENSHOTS FOLDER"
 msgstr "SCREENSHOTS MAP"
 
 msgid "MONTH"
-msgstr ""
+msgstr "MAAND"
 
 msgid "DECADE"
-msgstr ""
+msgstr "DECENNIUM"
 
 msgid "GO"
-msgstr ""
+msgstr "GA"
 
 msgid "ZOOM IN"
 msgstr "ZOOM IN"
@@ -1798,7 +1815,7 @@ msgid "GAME"
 msgstr "SPEL"
 
 msgid "INFO"
-msgstr ""
+msgstr "INFO"
 
 msgid "SAVESTATES"
 msgstr "SAVESTATES"
@@ -1834,16 +1851,16 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "VIND SOORTGELIJKE SPELLEN…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "DOWNLOADEN VAN ROMM"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "SPEL GEDOWNLOAD"
 
 msgid "TAKE OUT OF THE GAMES"
-msgstr ""
+msgstr "UIT DE SPELLEN HALEN"
 
 msgid "DELETE APP"
-msgstr ""
+msgstr "APP VERWIJDEREN"
 
 msgid "DELETE ITEM"
 msgstr "VERWIJDER ITEM"
@@ -1852,20 +1869,24 @@ msgid "DELETE GAME"
 msgstr "VERWIJDER SPEL"
 
 msgid "THIS APP IS RUNNING"
-msgstr ""
+msgstr "DEZE APP IS OPEN"
 
 msgid "THIS GAME IS RUNNING"
-msgstr ""
+msgstr "DIT SPEL IS OPEN"
 
 msgid ""
 "THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
 "IT IS NOT UNINSTALLED."
 msgstr ""
+"DE APP IS DAN GEEN SPEL MEER EN GAAT TERUG NAAR DE APPLADE.\n"
+"HIJ WORDT NIET VERWIJDERD."
 
 msgid ""
 "THIS WILL DELETE THE APP AND ITS PICTURES!\n"
 "ARE YOU SURE?"
 msgstr ""
+"DE APP EN DE AFBEELDINGEN ERVAN WORDEN VERWIJDERD!\n"
+"WEET JE HET ZEKER?"
 
 msgid ""
 "THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
@@ -1915,25 +1936,25 @@ msgid "DELETE COLLECTION"
 msgstr "VERWIJDER COLLECTIE"
 
 msgid "SHOW IN THE APPS"
-msgstr ""
+msgstr "TONEN BIJ DE APPS"
 
 msgid "HIDE FROM THE APPS"
-msgstr ""
+msgstr "VERBERGEN BIJ DE APPS"
 
 msgid "SCRAPE APP"
-msgstr ""
+msgstr "APP SCRAPEN"
 
 msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
+msgstr "DE APP-INFO KON NIET WORDEN GEOPEND"
 
 msgid "MARK AS GAME"
-msgstr ""
+msgstr "MARKEREN ALS SPEL"
 
 msgid "UNINSTALL APP"
-msgstr ""
+msgstr "APP DEÏNSTALLEREN"
 
 msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
+msgstr "DE APP KON NIET WORDEN GEDEÏNSTALLEERD"
 
 msgid "SCRAPE"
 msgstr "SCRAPEN"
@@ -1948,7 +1969,7 @@ msgid "ADVANCED GAME OPTIONS"
 msgstr "GEAVANCEERDE SPELOPTIES"
 
 msgid "PIN TO HOME"
-msgstr ""
+msgstr "VASTMAKEN AAN HOME"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "BEWERK MAP METADATA"
@@ -2225,7 +2246,7 @@ msgid "CONTINUE?"
 msgstr ""
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
 msgstr ""
@@ -2246,7 +2267,7 @@ msgid "SETTINGS AND BIOS ONLY"
 msgstr ""
 
 msgid "NOTHING"
-msgstr ""
+msgstr "NIETS"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -2475,10 +2496,10 @@ msgid "MAIN MENU"
 msgstr "HOOFDMENU"
 
 msgid "ANDROID SETTINGS"
-msgstr ""
+msgstr "INSTELLINGEN VAN ANDROID"
 
 msgid "OPEN GAME"
-msgstr ""
+msgstr "GEOPEND SPEL"
 
 msgid "GAME SETTINGS"
 msgstr "SPELINSTELLINGEN"
@@ -2517,10 +2538,10 @@ msgid "NETPLAY SETTINGS"
 msgstr "NETPLAY"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ROMM-INTEGRATIE INSCHAKELEN"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "DE SCRAPER IS BEZIG. WILT U DIT STOPPEN?"
@@ -2626,7 +2647,7 @@ msgid "Current setting"
 msgstr "Huidige instelling"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "ONDERHOUD"
 
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "SPELLIJSTEN OPSCHONEN & ONGEBRUIKTE MEDIA VERWIJDEREN"
@@ -2662,7 +2683,7 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "VIND ALLE SPELLEN MET NETPLAY/PRESTATIES"
 
 msgid "GAMES"
-msgstr ""
+msgstr "SPELLEN"
 
 msgid "SCRAPER"
 msgstr "SCRAPER"
@@ -2852,26 +2873,28 @@ msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "START DIT SPEL BIJ HET OPSTARTEN"
 
 msgid "Runner"
-msgstr ""
+msgstr "Runner"
 
 msgid "UPDATES"
-msgstr ""
+msgstr "UPDATES"
 
 msgid "CHECK FOR UPDATES"
 msgstr "CONTROLEER OP UPDATES"
 
 msgid "CHECK FOR UPDATES AT STARTUP"
-msgstr ""
+msgstr "BIJ HET STARTEN NAAR UPDATES ZOEKEN"
 
 msgid "Says when there is a new version. Nothing is installed without asking."
 msgstr ""
+"Meldt het als er een nieuwe versie is. Er wordt niets geïnstalleerd zonder "
+"te vragen."
 
 msgid "ALLOW PRERELEASES"
-msgstr ""
+msgstr "VOORLOPIGE VERSIES TOESTAAN"
 
 msgid ""
 "Also the versions that are still being tested: newer, but they may fail."
-msgstr ""
+msgstr "Ook versies die nog worden getest: nieuwer, maar er kan iets misgaan."
 
 msgid "DOWNLOADS"
 msgstr "DOWNLOADS"
@@ -2925,20 +2948,20 @@ msgid "DOWNLOAD STATUS"
 msgstr "DOWNLOAD STATUS"
 
 msgid "ALREADY CONNECTED"
-msgstr ""
+msgstr "AL VERBONDEN"
 
 msgid "CONNECTED"
 msgstr "VERBONDEN"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
+msgstr "KAN GEEN VERBINDING MAKEN MET '%s'"
 
 msgid "WI-FI NETWORKS"
-msgstr ""
+msgstr "WIFI-NETWERKEN"
 
 msgid "ADD A WI-FI NETWORK"
-msgstr ""
+msgstr "WIFI-NETWERK TOEVOEGEN"
 
 msgid "WI-FI SSID"
 msgstr "WI-FI SSID"
@@ -2947,7 +2970,7 @@ msgid "WI-FI KEY"
 msgstr "WI-FI KEY"
 
 msgid "USE"
-msgstr ""
+msgstr "GEBRUIKEN"
 
 msgid "IP ADDRESS"
 msgstr "IP ADRES"
@@ -2959,7 +2982,7 @@ msgid "SHOW NETWORK INDICATOR"
 msgstr "TOON NETWERKINDICATOR"
 
 msgid "PLANE MODE"
-msgstr ""
+msgstr "VLIEGTUIGMODUS"
 
 msgid "HOSTNAME"
 msgstr "HOSTNAAM"
@@ -2998,10 +3021,10 @@ msgid "FRONTEND MUSIC"
 msgstr "FRONTEND MUZIEK"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "LOKALE BESTANDEN"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "MUZIEKBRON"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "MUZIEKTITELS WEERGEVEN"
@@ -3034,31 +3057,31 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VIDEO PREVIEW AUDIO INSCHAKELEN"
 
 msgid "ACCOUNT"
-msgstr ""
+msgstr "ACCOUNT"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "ACCOUNT KOPPELEN"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "DE DIENST HEEFT NIET GEANTWOORD"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "GEKOPPELD ALS"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "ACCOUNT ONTKOPPELEN"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "DIT ACCOUNT ONTKOPPELEN?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "AFSPELEN"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "AFSPEELLIJST"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "VOLGEND NUMMER"
 
 msgid "SERVICES"
 msgstr "SERVICES"
@@ -3161,12 +3184,14 @@ msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "GRAFISCHE KAART"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"De kaart waarop EmulationStation en de spellen worden getekend. Het scherm "
+"blijft op de kaart waarop het is aangesloten."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "GEBRUIK OMX SPELER (HARDWARE VERSNELD)"
@@ -3194,6 +3219,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"EEN SUPPORTBESTAND MAKEN? HET BEVAT LOGBOEKEN, CONFIGURATIEBESTANDEN EN "
+"SYSTEEMINFORMATIE (WACHTWOORDEN WORDEN VERBORGEN)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3249,20 +3276,22 @@ msgstr ""
 "vinden met dezelfde bestandsnaam om te gebruiken."
 
 msgid "HOME"
-msgstr ""
+msgstr "HOME"
 
 msgid "HOME VIEW"
-msgstr ""
+msgstr "HOME-WEERGAVE"
 
 msgid ""
 "A first screen with tiles, the apps, the screenshots and the statistics."
 msgstr ""
+"Een eerste scherm met tegels, de apps, de schermafbeeldingen en de "
+"statistieken."
 
 msgid "RESET TILES"
-msgstr ""
+msgstr "TEGELS HERSTELLEN"
 
 msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr ""
+msgstr "DE TEGELS WORDEN WEER DIE VAN HET BEGIN. WEET JE HET ZEKER?"
 
 msgid "USER INTERFACE"
 msgstr "GEBRUIKERSINTERFACE"
@@ -3280,7 +3309,7 @@ msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "EMULATIONSTATION VERBERGEN TIJDENS EEN SPEL"
 
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
-msgstr ""
+msgstr "EMULATIONSTATION OPEN HOUDEN ACHTER HET SPEL"
 
 msgid "COMPLETE QUIT MENU"
 msgstr "COMPLEET AFSLUITEN MENU"
@@ -3308,15 +3337,17 @@ msgstr ""
 "vermeerdert opstarttijd"
 
 msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
+msgstr "MAPNIVEAUS OM TE LEZEN"
 
 msgid "UNLIMITED"
-msgstr ""
+msgstr "ONBEPERKT"
 
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
 msgstr ""
+"Tot welk niveau de ROM-mappen worden gelezen, om submappen met veel "
+"bestanden over te slaan."
 
 msgid "ASYNC IMAGE LOADING"
 msgstr "ASYNC LADEN AFBEELDINGEN"
@@ -3337,7 +3368,7 @@ msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "OPNIEUW OPSTARTEN IS BENODIGD OM DE NIEUWE CONFIGURATIE TOE TE PASSEN"
 
 msgid "LANGUAGE OF THE SYSTEM"
-msgstr ""
+msgstr "TAAL VAN HET SYSTEEM"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TOETSENBORDINDELING"
@@ -3397,35 +3428,39 @@ msgid "Do you want to proceed?"
 msgstr "Wilt u doorgaan?"
 
 msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
+msgstr "INSTELLEN VANAF JE TELEFOON"
 
 msgid "KODI INTEGRATION"
-msgstr ""
+msgstr "KODI-INTEGRATIE"
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "BATTERIJ OPLADEN"
 
 msgid "FAST"
-msgstr ""
+msgstr "SNEL"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "STANDAARD"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "LANGE LEVENSDUUR"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"Lange levensduur laadt tot ongeveer 80% op om slijtage van de batterij te "
+"vertragen."
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
+msgstr "Kiest het hoofdscherm. De andere schermen worden uitgezet."
 
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
+"Wijzigt de resolutie van het scherm. De sessie start opnieuw om dit toe te "
+"passen."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Stelt de schermresolutie voor emulationstation in."
@@ -3442,14 +3477,15 @@ msgstr ""
 "uitvoer."
 
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
-msgstr ""
+msgstr "Laat HDR-inhoud toe op het scherm, zoals HDR-streams van Moonlight."
 
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
 msgstr ""
+"Laat het scherm de beeldsnelheid volgen. Zet dit uit als het scherm flikkert."
 
 msgid "BOOT SPLASH"
 msgstr "OPSTART SPLASH"
@@ -3667,7 +3703,7 @@ msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "U MOET HET THEMA TOEPASSEN VOORDAT DE CONFIGURATIE KAN WORDEN BEWERKT"
 
 msgid "THERE IS NO THEME TO CONFIGURE HERE"
-msgstr ""
+msgstr "ER IS HIER GEEN THEMA OM IN TE STELLEN"
 
 msgid "THEME CONFIGURATION"
 msgstr "THEMA CONFIGURATIE"
@@ -3679,13 +3715,13 @@ msgid "APPEARANCE"
 msgstr "THEMA WEERGAVE"
 
 msgid "NOTIFICATIONS POSITION"
-msgstr ""
+msgstr "POSITIE VAN DE MELDINGEN"
 
 msgid "TOP RIGHT"
-msgstr ""
+msgstr "RECHTSBOVEN"
 
 msgid "TOP LEFT"
-msgstr ""
+msgstr "LINKSBOVEN"
 
 msgid "THEME SET"
 msgstr "THEMA SET"
@@ -3712,31 +3748,33 @@ msgid "GAME LAUNCH TRANSITION"
 msgstr "SPEL START TRANSITIE"
 
 msgid "START IN"
-msgstr ""
+msgstr "STARTEN IN"
 
 msgid "home"
-msgstr ""
+msgstr "home"
 
 msgid "library"
-msgstr ""
+msgstr "bibliotheek"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "SPELMEDIA TIJDENS SNEL SCROLLEN"
 
 msgid "INDICATORS"
-msgstr ""
+msgstr "INDICATOREN"
 
 msgid "TRANSPARENT BAR OF ANDROID"
-msgstr ""
+msgstr "TRANSPARANTE BALK VAN ANDROID"
 
 msgid "TOP OF THE SCREEN"
-msgstr ""
+msgstr "BOVENKANT VAN HET SCHERM"
 
 msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "BOVENAAN WORDT NIETS GETOOND: DEZE OPTIE IS NIET VAN TOEPASSING"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
 msgstr ""
+"DE BALK VAN ANDROID TOONT ZIJN EIGEN INDICATOREN: DEZE OPTIE IS NIET VAN "
+"TOEPASSING"
 
 msgid "SHOW CLOCK"
 msgstr "TOON KLOK"
@@ -3745,7 +3783,7 @@ msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "TOON KLOK IN 12-UURS INDELING"
 
 msgid "SHOW SECONDS ON CLOCK"
-msgstr ""
+msgstr "TOON SECONDEN OP DE KLOK"
 
 msgid "SHOW BATTERY STATUS"
 msgstr "TOON BATTERIJSTATUS"
@@ -3772,12 +3810,14 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Negeer 'De' en 'Een' aan het begin."
 
 msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
+msgstr "OPEN DE SPELINFO MET A"
 
 msgid ""
 "A shows the info of a game, with its play button, instead of launching it. "
 "Hold A for the options"
 msgstr ""
+"A toont de info van het spel, met de speelknop, in plaats van het te "
+"starten. Houd A ingedrukt voor de opties"
 
 msgid "EDIT METADATA"
 msgstr "BEWERK METADATA"
@@ -3796,45 +3836,47 @@ msgstr ""
 "WILT U EEN KOPIE GEBRUIKEN VAN DEZE BESTANDEN REALITIEF AAN DE SPEELLIJST?"
 
 msgid "THE PAGE COULD NOT START"
-msgstr ""
+msgstr "DE PAGINA KON NIET WORDEN GESTART"
 
 msgid "Waiting for your phone..."
-msgstr ""
+msgstr "Wachten op je telefoon..."
 
 msgid "Applied"
-msgstr ""
+msgstr "Toegepast"
 
 msgid "There is nothing to apply."
-msgstr ""
+msgstr "Er is niets om toe te passen."
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
 msgstr ""
+"Scan de code met je telefoon, verbonden met hetzelfde netwerk als dit "
+"apparaat."
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "%s-ACCOUNT KOPPELEN"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "DIENST STARTEN..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "GEGEVENS INVOEREN"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "SCAN DE CODE MET JE TELEFOON, OF OPEN"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "EN VOER DE CODE IN"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "WACHTEN OP GOEDKEURING..."
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "ACCOUNT GEKOPPELD"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "KOPPELEN MISLUKT"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "VERBIND MET NETPLAY"
@@ -3939,86 +3981,88 @@ msgid "CUSTOM RELAY SERVER"
 msgstr "AANGEPASTE RELAY SERVER"
 
 msgid "CONNECTING..."
-msgstr ""
+msgstr "VERBINDEN..."
 
 msgid "DISCONNECTED"
-msgstr ""
+msgstr "VERBROKEN"
 
 msgid "CONNECTION FAILED"
-msgstr ""
+msgstr "VERBINDING MISLUKT"
 
 msgid "NO CABLE"
-msgstr ""
+msgstr "GEEN KABEL"
 
 msgid "WI-FI"
-msgstr ""
+msgstr "WIFI"
 
 msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
+msgstr "GEEN WIFI-ADAPTER GEVONDEN"
 
 msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
+msgstr "DE WIFI IS UITGEZET MET EEN FYSIEKE SCHAKELAAR"
 
 msgid "CONNECTED NETWORK"
-msgstr ""
+msgstr "VERBONDEN NETWERK"
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
+msgstr "BESCHIKBARE NETWERKEN"
 
 msgid "ETHERNET"
-msgstr ""
+msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
+msgstr "GEEN ETHERNETADAPTER GEVONDEN"
 
 #, c-format
 msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
+msgstr "GEEN KABEL GEDETECTEERD OP '%s'."
 
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
+msgstr "XDP DNS (DNS VIA TLS)"
 
 msgid "THE OPERATION FAILED."
-msgstr ""
+msgstr "DE BEWERKING IS MISLUKT."
 
 msgid "NO WI-FI NETWORKS FOUND"
 msgstr "GEEN WI-FI NETWERKEN GEVONDEN"
 
 msgid "SIGNAL"
-msgstr ""
+msgstr "SIGNAAL"
 
 msgid "SECURED"
-msgstr ""
+msgstr "BEVEILIGD"
 
 msgid "SAVED"
-msgstr ""
+msgstr "OPGESLAGEN"
 
 msgid "NOT SUPPORTED"
-msgstr ""
+msgstr "NIET ONDERSTEUND"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "WI-FI NETWERKEN ZOEKEN"
 
 msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
 msgstr ""
+"DIT NETWERK GEBRUIKT WEP OF WPA-ENTERPRISE, EN DAT KAN HIER NIET WORDEN "
+"INGESTELD."
 
 #, c-format
 msgid "CONNECTING TO %s"
-msgstr ""
+msgstr "VERBINDEN MET %s"
 
 #, c-format
 msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
+msgstr "KON GEEN VERBINDING MAKEN MET '%s'."
 
 msgid "COULD NOT DISCONNECT."
-msgstr ""
+msgstr "KON DE VERBINDING NIET VERBREKEN."
 
 #, c-format
 msgid "COULD NOT FORGET '%s'."
-msgstr ""
+msgstr "KON '%s' NIET VERGETEN."
 
 #, c-format
 msgid "%d of %d softcore points"
@@ -4051,7 +4095,7 @@ msgid "PASSWORD"
 msgstr "WACHTWOORD"
 
 msgid "WEB API KEY"
-msgstr ""
+msgstr "WEB-API-SLEUTEL"
 
 msgid "Disable loading states, rewind and cheats for more points."
 msgstr "Schakel laadstatussen, terugspoelen en cheats uit voor meer punten."
@@ -4113,376 +4157,391 @@ msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "KAN RETROPRESTATIES NIET ACTIVEREN:"
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "INSTALLEREN"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "SYNCHRONISEREN VANAF ROMM"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "SPELLEN GEDOWNLOAD"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "MISLUKTE DOWNLOADS"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "DOWNLOAD GEANNULEERD"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "BIOS-BESTANDEN CONTROLEREN..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "BIOS VAN ROMM"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "BIOS-BESTANDEN GEDOWNLOAD VAN ROMM"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "KOPPELEN MET ROMM"
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "CONTACT MAKEN MET DE SERVER..."
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "HET KOPPELVERZOEK IS GEWEIGERD"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "DE KOPPELCODE IS VERLOPEN"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "GEKOPPELD MET ROMM"
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "KOPPELEN MISLUKT"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "SAVES SYNCHRONISEREN MET ROMM..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "ROMM NIET BEREIKT: LOKALE SAVE GEBRUIKT"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "SAVES NIET GESYNCHRONISEERD MET ROMM"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Deze save is op dit apparaat buiten de hardcoremodus gemaakt. Toch spelen in "
+"de hardcoremodus?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Deze save is op %s buiten de hardcoremodus gemaakt. Toch spelen in de "
+"hardcoremodus?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "SPELEN"
 
 msgid "another device"
-msgstr ""
+msgstr "een ander apparaat"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Deze sessie heeft de autosave van %s vervangen zonder ervan uit te gaan. "
+"Welke autosave houd je?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "DIE VAN DEZE SESSIE"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "DE ANDERE"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "DE SAVE KON NIET WORDEN GESYNCHRONISEERD MET ROMM."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "TOCH SPELEN"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "EEN HARDCORE-SAVE VERVANGEN?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "SAVECONFLICT"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "DE HARDCORE-SAVE VERVANGEN"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "De hardcore-save blijft in de geschiedenis van RomM."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "DE SAVE UIT DE CLOUD GEBRUIKEN"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "Van %s. Die van jou wordt bewaard als reservekopie."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "DE SAVE VAN DIT APPARAAT HOUDEN"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Het wordt de nieuwste; de andere blijft in de geschiedenis."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "BEIDE HOUDEN"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "De save van dit apparaat gaat verder in een eigen kanaal."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Van %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "SPELEN ZONDER TE SYNCHRONISEREN"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "NIET GEKOPPELD"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "GEKOPPELD"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "GEKOPPELD ALS"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "ZELFONDERTEKEND CERTIFICAAT TOESTAAN"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
 msgstr ""
+"Alleen voor HTTPS-servers met een certificaat dat je zelf hebt gemaakt."
 
 msgid "STATUS"
-msgstr ""
+msgstr "STATUS"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "DIT APPARAAT KOPPELEN"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "KOPPELCODE INVOEREN"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "BIBLIOTHEEK"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "GEPAUZEERD"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SYNCHRONISEREN..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "SYNCHRONISATIESTATUS"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "NU SYNCHRONISEREN"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "SYNCHRONISATIE MET ROMM GESTART"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "SYNCHRONISATIE MET ROMM IS AL BEZIG"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "BIBLIOTHEEKWIJZIGINGEN TOEPASSEN"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "ONTBREKENDE BIOS DOWNLOADEN"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "ONTBREKENDE BIOS-BESTANDEN STAAN NIET OP ROMM"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "BIBLIOTHEEKBEHEER"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Media, favorieten, speeltijd, cache"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "SERVER EN ACCOUNT"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MEDIA"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "SYNCHRONISEREN UIT DE BIBLIOTHEEK"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "SAMEN MET DE ROM DOWNLOADEN"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Naast de media die uit de bibliotheek worden gesynchroniseerd"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "GETOONDE AFBEELDING"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "AUTOMATISCH"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
+"Automatisch: de hoes, anders de grote hoes, een schermafbeelding, het "
+"titelscherm..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "FAVORIETEN, SPEELTIJD EN SAVES"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "FAVORIETEN SYNCHRONISEREN"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Je favoriete spellen in RomM zijn dat hier ook."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Stuurt de speeltijd van RomM-spellen naar RomM."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Koppel dit apparaat opnieuw om dit toe te staan."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "Geweigerd door RomM: koppel dit apparaat opnieuw."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "SPEELTIJD SYNCHRONISEREN"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "SAVES SYNCHRONISEREN"
 
 msgid "Saves and save states follow you between devices through RomM."
-msgstr ""
+msgstr "Je saves volgen je via RomM van apparaat naar apparaat."
 
 msgid "USED"
-msgstr ""
+msgstr "GEBRUIKT"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "GROOTTE VAN DE MEDIACACHE"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "LOKALE CACHE OPSCHONEN"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "OPSCHONEN..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "BESTANDEN VERWIJDERD"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "RUIMTE VRIJGEMAAKT"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "VOLLEDIG OPNIEUW SYNCHRONISEREN"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "DIT APPARAAT ONTKOPPELEN"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "VOER EERST HET SERVERADRES IN."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "DE ROMM-SERVER IS NIET BEREIKBAAR"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "ROMM-KOPPELCODE"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "KOPPELEN..."
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "NOG GEEN ROMM-SPELLEN. SYNCHRONISEER EERST."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "ROMM-SYSTEMEN"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "ER IS GEEN SYNCHRONISATIE BEZIG"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "ANNULEREN..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "SYNCHRONISATIE GEPAUZEERD"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "SYNCHRONISATIE HERVATTEN"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "SYNCHRONISATIE ANNULEREN"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "SYNCHRONISATIE BEZIG"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "SYNCHRONISATIE PAUZEREN"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "MEDIA OPNIEUW DOWNLOADEN"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "ER IS EEN SYNCHRONISATIE BEZIG. PROBEER HET OPNIEUW ALS DIE KLAAR IS."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "KIES MINSTENS ÉÉN MEDIATYPE."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"DE GEKOZEN MEDIA OPNIEUW DOWNLOADEN VOOR ALLE ROMM-SPELLEN DIE NIET OP DIT "
+"APPARAAT STAAN?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "MEDIA OPNIEUW AAN HET DOWNLOADEN"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "ER STAAN NOG GEEN SPELLEN VAN ROMM OP DIT APPARAAT."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "OPNIEUW DOWNLOADEN"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "VOOR DE %d SPELLEN DIE VAN ROMM ZIJN GEDOWNLOAD?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "MEDIA WORDEN OP DE ACHTERGROND OPNIEUW GEDOWNLOAD"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "NOG GEEN ROMM-COLLECTIES. SYNCHRONISEER EERST."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "ROMM-COLLECTIES"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "GEKOZEN COLLECTIES DOWNLOADEN"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "KIES MINSTENS ÉÉN COLLECTIE."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "ALLE SPELLEN VAN DEZE COLLECTIES STAAN AL OP DIT APPARAAT."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "DOWNLOADEN"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "SLIMME COLLECTIE"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "SERVERADRES"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "DE ROMM-SERVER WIJZIGEN?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Dit apparaat wordt ontkoppeld van %s en de bibliotheek ervan verdwijnt uit "
+"de spellijsten. Gedownloade spellen en saves blijven bewaard."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "WIJZIGEN EN KOPPELEN"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "VORIGE BIBLIOTHEEK VERWIJDEREN..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"DIT APPARAAT ONTKOPPELEN VAN ROMM?\n"
+"GEDOWNLOADE SPELLEN BLIJVEN BEWAARD."
 
 msgid "SAVESTATE MANAGER"
 msgstr "SAVESTATE MANAGER"
@@ -4503,7 +4562,7 @@ msgid "COPY TO FREE SLOT"
 msgstr "KOPIEER NAAR VRIJ SLOT"
 
 msgid "RESOURCES"
-msgstr ""
+msgstr "BRONNEN"
 
 msgid "FILTERS"
 msgstr "FILTERS"
@@ -4542,13 +4601,13 @@ msgid "SCRAPE NOW"
 msgstr "NU SCRAPEN"
 
 msgid "GAME DATA"
-msgstr ""
+msgstr "SPELGEGEVENS"
 
 msgid "PICTURES"
-msgstr ""
+msgstr "AFBEELDINGEN"
 
 msgid "EXTRA MEDIA"
-msgstr ""
+msgstr "EXTRA MEDIA"
 
 msgid "PREFERED REGION"
 msgstr "VOORKEURSREGIO"
@@ -4578,10 +4637,10 @@ msgid "CLIENT SECRET"
 msgstr "CLIENT SECRET"
 
 msgid "STEAMGRIDDB"
-msgstr ""
+msgstr "STEAMGRIDDB"
 
 msgid "API KEY"
-msgstr ""
+msgstr "API-SLEUTEL"
 
 msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
@@ -4596,13 +4655,13 @@ msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "BEZIG MET SCRAPEN. WILT U DIT STOPPEN?"
 
 msgid "PAGE"
-msgstr ""
+msgstr "PAGINA"
 
 msgid "PREVIOUS PAGE"
-msgstr ""
+msgstr "VORIGE PAGINA"
 
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "VOLGENDE PAGINA"
 
 msgid "USER DISK USAGE"
 msgstr "GEBRUIK SCHIJFRUIMTE VAN USER"
@@ -4617,16 +4676,16 @@ msgid "VIDEO DRIVER"
 msgstr "VIDEO DRIVER"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "DRUK NOG 3 KEER OM DE ONTWIKKELAARSOPTIES TE VERBERGEN"
 
 msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "DRUK NOG 3 KEER OM DE ONTWIKKELAARSOPTIES TE TONEN"
 
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
-msgstr ""
+msgstr "DE ONTWIKKELAARSOPTIES ZIJN VERBORGEN"
 
 msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr ""
+msgstr "DE ONTWIKKELAARSOPTIES STAAN NU IN DE SYSTEEMINSTELLINGEN"
 
 msgid "THEMES DOWNLOADER"
 msgstr "THEMA DOWNLOADER"
@@ -4641,10 +4700,10 @@ msgid "Available"
 msgstr "Beschikbaar"
 
 msgid "RECOMMENDED THEMES"
-msgstr ""
+msgstr "AANBEVOLEN THEMA'S"
 
 msgid "MORE THEMES"
-msgstr ""
+msgstr "MEER THEMA'S"
 
 msgid "CURRENT THEME"
 msgstr "HUIDIG THEMA"
@@ -4696,148 +4755,150 @@ msgid "Loading theme"
 msgstr "Thema wordt geladen"
 
 msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
+msgstr "DEZE VIDEO-UITGANG EN -MODUS HOUDEN?"
 
 msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
+msgstr "ZONDER ANTWOORD KOMT DE VORIGE OVER ENKELE SECONDEN TERUG."
 
 msgid "KEEP"
-msgstr ""
+msgstr "HOUDEN"
 
 msgid "REVERT"
-msgstr ""
+msgstr "TERUGZETTEN"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "METADATA OPSLAAN. EVEN WACHTEN…"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "ER BESTAAT AL EEN MAP MET DEZE NAAM"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "ER BESTAAT AL EEN BESTAND MET DEZE NAAM"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "AUTORISATIE GEWEIGERD: KOPPEL DIT APPARAAT OPNIEUW"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "DOWNLOAD MISLUKT"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "INSTALLATIE MISLUKT"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "DIT SPEL IS NIET BESCHIKBAAR OP ROMM"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "DIT APPARAAT IS NIET GEKOPPELD MET ROMM"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "DE MAP KON NIET WORDEN GEMAAKT"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "DIT SPEL STAAT NIET IN ROMM"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM IS NIET INGESTELD"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "LAATSTE SYNCHRONISATIE"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "ROMM-BIBLIOTHEEK"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "GEANNULEERD"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "SYNCHRONISATIE ONDERBROKEN"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "MEDIA OPNIEUW GEDOWNLOAD"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "SYNCHRONISATIE GEANNULEERD"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "NIET INGESTELD"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "SERVER NIET BEREIKBAAR"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "ONGELDIG ANTWOORD VAN DE SERVER"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "SYNCHRONISATIE MISLUKT"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "SPELLEN SYNCHRONISEREN"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "SPELLEN BIJWERKEN"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "DE BIBLIOTHEEKCACHE KON NIET WORDEN OPGESLAGEN"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "SYNCHRONISATIE ONVOLLEDIG"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "ROMM-BIBLIOTHEEK BIJGEWERKT"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "ROMM-COLLECTIES BIJGEWERKT"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "MEDIA DOWNLOADEN"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "ROMM-MEDIA GEDOWNLOAD"
 
 msgid "BOX ART"
-msgstr ""
+msgstr "HOES"
 
 msgid "IMAGE"
-msgstr ""
+msgstr "AFBEELDING"
 
 msgid "LOGO"
-msgstr ""
+msgstr "LOGO"
 
 msgid "THE IMAGES COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "DE AFBEELDINGEN KONDEN NIET WORDEN GEDOWNLOAD"
 
 msgid "SEARCHING"
-msgstr ""
+msgstr "ZOEKEN"
 
 msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
 msgstr ""
+"DE API-SLEUTEL VAN STEAMGRIDDB ONTBREEKT. VUL DEZE IN BIJ SCRAPER -> "
+"ACCOUNTS."
 
 msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr ""
+msgstr "GEEN SPEL GEVONDEN OP STEAMGRIDDB VOOR"
 
 msgid "SELECT THE GAME"
-msgstr ""
+msgstr "KIES HET SPEL"
 
 msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
-msgstr ""
+msgstr "NIETS TE SCRAPEN: KIES EEN BRON VOOR MINSTENS ÉÉN ONDERDEEL"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
+msgstr "GEEN VAN DE GEKOZEN SCRAPERS KENT DIT SYSTEEM"
 
 msgid "NAME"
-msgstr ""
+msgstr "NAAM"
 
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "BESCHRIJVING"
 
 msgid "RELEASE DATE"
-msgstr ""
+msgstr "RELEASEDATUM"
 
 msgid "DEVELOPER"
-msgstr ""
+msgstr "ONTWIKKELAAR"
 
 msgid "PUBLISHER"
-msgstr ""
+msgstr "UITGEVER"
 
 msgid "COMMUNITY RATING"
 msgstr "COMMUNITY BEOORDELING"
@@ -4858,19 +4919,19 @@ msgid "MAP"
 msgstr "MAP"
 
 msgid "TITLE SCREEN"
-msgstr ""
+msgstr "TITELSCHERM"
 
 msgid "PHYSICAL MEDIA"
-msgstr ""
+msgstr "FYSIEK MEDIUM"
 
 msgid "BEZEL (16:9)"
 msgstr "Schermrand (16:9)"
 
 msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
+msgstr "STEAMGRIDDB HEEFT DE API-SLEUTEL GEWEIGERD"
 
 msgid "UNKNOWN YEAR"
-msgstr ""
+msgstr "ONBEKEND JAAR"
 
 msgid "SCRAPING"
 msgstr "SCRAPEN"
@@ -4882,31 +4943,31 @@ msgid "SCRAPING FINISHED"
 msgstr "KLAAR MET SCRAPEN"
 
 msgid "BANNER"
-msgstr ""
+msgstr "BANNER"
 
 msgid "THE IMAGE COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "DE AFBEELDING KON NIET WORDEN GEDOWNLOAD"
 
 msgid "NO PICTURES FOUND IN STEAMGRIDDB"
-msgstr ""
+msgstr "GEEN AFBEELDINGEN GEVONDEN OP STEAMGRIDDB"
 
 msgid "WHICH KIND OF PICTURE"
-msgstr ""
+msgstr "WELK SOORT AFBEELDING"
 
 msgid "NOT SAVED"
-msgstr ""
+msgstr "NIET OPGESLAGEN"
 
 msgid "FROM A FILE"
-msgstr ""
+msgstr "UIT EEN BESTAND"
 
 msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
+msgstr "DE AFBEELDING KON NIET WORDEN OPGESLAGEN"
 
 msgid "CHOOSE THE ICON"
-msgstr ""
+msgstr "KIES HET PICTOGRAM"
 
 msgid "CHOOSE THE BANNER"
-msgstr ""
+msgstr "KIES DE BANNER"
 
 msgid "INVALID CREDENTIALS"
 msgstr "ONGELDIGE INLOGGEGEVENS"
@@ -4915,381 +4976,385 @@ msgid "Points"
 msgstr "Punten"
 
 msgid "Local files"
-msgstr ""
+msgstr "Lokale bestanden"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "WILT U VAN SCHERM VERANDEREN?"
 
 msgid "The account is checked when you apply."
-msgstr ""
+msgstr "Het account wordt gecontroleerd bij het toepassen."
 
 msgid ""
 "For the profile and the achievements of a game: retroachievements.org, "
 "Settings, Keys."
 msgstr ""
+"Voor het profiel en de prestaties van een spel: retroachievements.org, "
+"Settings, Keys."
 
 msgid "Configure from your phone"
-msgstr ""
+msgstr "Instellen vanaf je telefoon"
 
 msgid "Save & apply"
-msgstr ""
+msgstr "Opslaan en toepassen"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Annuleren"
 
 msgid "Unapplied changes"
-msgstr ""
+msgstr "Niet-toegepaste wijzigingen"
 
 msgid "Applying..."
-msgstr ""
+msgstr "Toepassen..."
 
 msgid "Set"
-msgstr ""
+msgstr "Ingesteld"
 
 msgid "Not set"
-msgstr ""
+msgstr "Niet ingesteld"
 
 msgid "Leave empty to keep it"
-msgstr ""
+msgstr "Laat leeg om hem te houden"
 
 msgid "Clear"
-msgstr ""
+msgstr "Wissen"
 
 msgid "Will be cleared"
-msgstr ""
+msgstr "Wordt gewist"
 
 msgid "Undo"
-msgstr ""
+msgstr "Ongedaan maken"
 
 msgid "The page is closed: open the screen of the code again."
-msgstr ""
+msgstr "De pagina is gesloten: open het scherm met de code opnieuw."
 
 msgid "The changes were not applied"
-msgstr ""
+msgstr "De wijzigingen zijn niet toegepast"
 
 msgid "This menu has nothing to set from here."
-msgstr ""
+msgstr "In dit menu valt vanaf hier niets in te stellen."
 
 msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
 msgstr ""
+"DE EMULATOR VAN DIT SPEL IS ONBEKEND EN KAN DUS NIET WORDEN BIJGEWERKT."
 
 msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
+msgstr "RETROBOX KON NIET NAAR DEZE EMULATOR WORDEN GEVRAAGD."
 
 #, c-format
 msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
 msgstr ""
+"RETROBOX HEEFT GEEN INSTALLATIEPROGRAMMA VOOR %s, DUS BIJWERKEN KAN NIET."
 
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
-msgstr ""
+msgstr "ER IS EEN NIEUWE VERSIE VAN RETROSTATION"
 
 msgid "THERE IS A NEW VERSION OF RETROBOX"
-msgstr ""
+msgstr "ER IS EEN NIEUWE VERSIE VAN RETROBOX"
 
 msgid "NOT NOW"
-msgstr ""
+msgstr "NIET NU"
 
 msgid "LOOKING FOR UPDATES"
-msgstr ""
+msgstr "ZOEKEN NAAR UPDATES"
 
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
-msgstr ""
+msgstr "DE VERSIES KONDEN NIET WORDEN GELEZEN. PROBEER HET LATER OPNIEUW"
 
 msgid "RETROSTATION IS UP TO DATE"
-msgstr ""
+msgstr "RETROSTATION IS BIJGEWERKT"
 
 msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
-msgstr ""
+msgstr "RETROBOX IS BIJGEWERKT. WIL JE DE REST VAN HET SYSTEEM BIJWERKEN?"
 
 msgid "APPS"
-msgstr ""
+msgstr "APPS"
 
 msgid "WEB APPS"
-msgstr ""
+msgstr "WEBAPPS"
 
 msgid "LINUX APPS"
-msgstr ""
+msgstr "LINUX-APPS"
 
 msgid "NO APPS"
-msgstr ""
+msgstr "GEEN APPS"
 
 msgid "SEARCH APPS"
-msgstr ""
+msgstr "APPS ZOEKEN"
 
 msgid "NO APPS FOUND"
-msgstr ""
+msgstr "GEEN APPS GEVONDEN"
 
 msgid "RUNNER OPTIONS"
-msgstr ""
+msgstr "RUNNEROPTIES"
 
 msgid "LOOK"
-msgstr ""
+msgstr "UITERLIJK"
 
 msgid "SHOW HIDDEN APPS"
-msgstr ""
+msgstr "VERBORGEN APPS TONEN"
 
 msgid "NAME, REVERSED"
-msgstr ""
+msgstr "NAAM, OMGEKEERD"
 
 msgid "CATEGORY"
-msgstr ""
+msgstr "CATEGORIE"
 
 msgid "LAST STARTED"
-msgstr ""
+msgstr "LAATST GEOPEND"
 
 msgid "MOST STARTED"
-msgstr ""
+msgstr "MEEST GEOPEND"
 
 msgid "SORT BY"
-msgstr ""
+msgstr "SORTEREN OP"
 
 msgid "SHOW AS GRID"
-msgstr ""
+msgstr "ALS RASTER TONEN"
 
 msgid "SHOW AS LIST"
-msgstr ""
+msgstr "ALS LIJST TONEN"
 
 msgid "COLUMNS OF THE GRID"
-msgstr ""
+msgstr "KOLOMMEN VAN HET RASTER"
 
 msgid "SCREENSHOTS"
-msgstr ""
+msgstr "SCHERMAFBEELDINGEN"
 
 msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
+msgstr "ER ZIJN GEEN SCHERMAFBEELDINGEN"
 
 msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgstr "DEZE SCHERMAFBEELDING VERWIJDEREN?"
 
 msgid "GROUP BY"
-msgstr ""
+msgstr "GROEPEREN OP"
 
 msgid "DATE"
-msgstr ""
+msgstr "DATUM"
 
 msgid "GO TO DATE"
-msgstr ""
+msgstr "GA NAAR DATUM"
 
 msgid "RESUME"
-msgstr ""
+msgstr "HERVATTEN"
 
 msgid "CLOSE APP"
-msgstr ""
+msgstr "APP SLUITEN"
 
 msgid "CLOSE GAME"
-msgstr ""
+msgstr "SPEL SLUITEN"
 
 msgid "FAVORITE"
 msgstr "FAVORIET"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "PRESTATIES"
 
 msgid "RETURN TO THE APP"
-msgstr ""
+msgstr "TERUG NAAR DE APP"
 
 msgid "SCROLL TEXT"
-msgstr ""
+msgstr "TEKST SCROLLEN"
 
 msgid "NO TILES: PRESS START TO ADD SOME"
-msgstr ""
+msgstr "GEEN TEGELS: DRUK OP START OM ER EEN TOE TE VOEGEN"
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
-msgstr ""
+msgstr "TEGELS VERWIJDERD OMDAT HUN BESTANDEN NIET KLOPTEN"
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
+msgstr "NOG NIETS GESPEELD"
 
 msgid "APP"
-msgstr ""
+msgstr "APP"
 
 msgid "NOTHING RUNNING"
-msgstr ""
+msgstr "NIETS GEOPEND"
 
 msgctxt "a running application"
 msgid "NOW RUNNING"
-msgstr ""
+msgstr "NU GEOPEND"
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
+msgstr "NU AAN HET SPELEN"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
-msgstr ""
+msgstr "DEZE SNELKOPPELING IS NIET BESCHIKBAAR"
 
 msgid "MOVING THE TILE"
-msgstr ""
+msgstr "TEGEL VERPLAATSEN"
 
 msgid "RESIZING THE TILE"
-msgstr ""
+msgstr "FORMAAT VAN DE TEGEL WIJZIGEN"
 
 msgid "EDITING THE TILES"
-msgstr ""
+msgstr "TEGELS BEWERKEN"
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
-msgstr ""
+msgstr "HIERVOOR IS AL EEN TEGEL OP HOME"
 
 msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
+msgstr "DEZE TEGEL KAN NIET WORDEN VERWIJDERD"
 
 msgid "CHANGE THE PICTURE"
-msgstr ""
+msgstr "AFBEELDING WIJZIGEN"
 
 msgid "ALREADY PINNED TO HOME"
-msgstr ""
+msgstr "AL VASTGEMAAKT AAN HOME"
 
 msgid "PINNED TO HOME"
-msgstr ""
+msgstr "VASTGEMAAKT AAN HOME"
 
 msgid "ACCEPT"
-msgstr ""
+msgstr "ACCEPTEREN"
 
 msgid "RESIZE"
-msgstr ""
+msgstr "FORMAAT WIJZIGEN"
 
 msgid "DONE"
-msgstr ""
+msgstr "KLAAR"
 
 msgid "ADD"
-msgstr ""
+msgstr "TOEVOEGEN"
 
 msgid "SIDE"
-msgstr ""
+msgstr "KANT"
 
 msgid "PICTURE"
-msgstr ""
+msgstr "AFBEELDING"
 
 msgid "EDIT (HOLD)"
-msgstr ""
+msgstr "BEWERKEN (INGEDRUKT HOUDEN)"
 
 msgid "ADD WIDGET"
-msgstr ""
+msgstr "WIDGET TOEVOEGEN"
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
+msgstr "SNELKOPPELING NAAR APP TOEVOEGEN"
 
 msgid "WALLPAPERS"
-msgstr ""
+msgstr "ACHTERGRONDEN"
 
 msgid "HOME NAME"
-msgstr ""
+msgstr "NAAM VAN HOME"
 
 msgid "WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "ACHTERGROND VAN HET SYSTEEM"
 
 msgid "A FIXED WALLPAPER"
-msgstr ""
+msgstr "EEN VASTE ACHTERGROND"
 
 msgid "CYCLE AT RANDOM"
-msgstr ""
+msgstr "WILLEKEURIG AFWISSELEN"
 
 msgid "CYCLE IN ORDER"
-msgstr ""
+msgstr "OP VOLGORDE AFWISSELEN"
 
 msgid "BACKGROUND"
-msgstr ""
+msgstr "ACHTERGROND"
 
 msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
-msgstr ""
+msgstr "DEZE OPTIE GELDT ALLEEN ALS DE ACHTERGROND AFWISSELT"
 
 msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
-msgstr ""
+msgstr "DEZE OPTIE GELDT ALLEEN VOOR DE STANDAARDACHTERGROND"
 
 msgid "AUTOMATIC BACKGROUND COLOR"
-msgstr ""
+msgstr "AUTOMATISCHE ACHTERGRONDKLEUR"
 
 msgid "White with a light theme or with none, black with a dark theme."
-msgstr ""
+msgstr "Wit met een licht thema of zonder thema, zwart met een donker thema."
 
 msgid "DEFAULT BACKGROUND COLOR"
-msgstr ""
+msgstr "KLEUR VAN DE STANDAARDACHTERGROND"
 
 msgid "DEFAULT BACKGROUND PATTERN"
-msgstr ""
+msgstr "PATROON VAN DE STANDAARDACHTERGROND"
 
 msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "KIES DE ACHTERGROND VAN HET SYSTEEM"
 
 msgid "CHOOSE THE WALLPAPER"
-msgstr ""
+msgstr "KIES DE ACHTERGROND"
 
 msgid "FADE BETWEEN WALLPAPERS"
-msgstr ""
+msgstr "OVERVLOEIEN TUSSEN ACHTERGRONDEN"
 
 msgid "TIME EACH WALLPAPER STAYS"
-msgstr ""
+msgstr "DUUR VAN ELKE ACHTERGROND"
 
 msgid "KEN BURNS EFFECT (WHEN CYCLING)"
-msgstr ""
+msgstr "KEN BURNS-EFFECT (BIJ AFWISSELEN)"
 
 msgid "ANOTHER IMAGE..."
-msgstr ""
+msgstr "ANDERE AFBEELDING..."
 
 msgid "DIGITAL CLOCK"
-msgstr ""
+msgstr "DIGITALE KLOK"
 
 msgid "ANALOG CLOCK"
-msgstr ""
+msgstr "ANALOGE KLOK"
 
 msgid "CONTINUE PLAYING"
-msgstr ""
+msgstr "VERDER SPELEN"
 
 msgid "WIDGETS OF ANDROID"
-msgstr ""
+msgstr "WIDGETS VAN ANDROID"
 
 msgid "EMPTY CELL"
-msgstr ""
+msgstr "LEGE CEL"
 
 msgid "NO WIDGETS"
-msgstr ""
+msgstr "GEEN WIDGETS"
 
 msgid "THE WIDGET CANNOT BE ADDED"
-msgstr ""
+msgstr "DE WIDGET KAN NIET WORDEN TOEGEVOEGD"
 
 msgid "THE WIDGET WAS NOT ADDED"
-msgstr ""
+msgstr "DE WIDGET IS NIET TOEGEVOEGD"
 
 msgid "MIN"
-msgstr ""
+msgstr "MIN"
 
 msgid "H"
-msgstr ""
+msgstr "U"
 
 msgid "STATISTICS"
-msgstr ""
+msgstr "STATISTIEKEN"
 
 msgid "ALL SYSTEMS"
-msgstr ""
+msgstr "ALLE SYSTEMEN"
 
 msgid "TOP"
-msgstr ""
+msgstr "TOP"
 
 msgid "ENTRIES IN THE LISTS"
-msgstr ""
+msgstr "ITEMS IN DE LIJSTEN"
 
 msgid "PLAY TIME"
-msgstr ""
+msgstr "SPEELTIJD"
 
 msgid "AVERAGE"
-msgstr ""
+msgstr "GEMIDDELD"
 
 msgid "LAUNCHES"
-msgstr ""
+msgstr "KEREN GESTART"
 
 msgid "GAMES PLAYED"
-msgstr ""
+msgstr "GESPEELDE SPELLEN"
 
 msgid "MOST PLAYED"
-msgstr ""
+msgstr "MEEST GESPEELD"
 
 msgid "RECENTLY PLAYED"
-msgstr ""
+msgstr "ONLANGS GESPEELD"
 
 msgid "TIME BY SYSTEM"
-msgstr ""
+msgstr "TIJD PER SYSTEEM"
 
 msgid "MOST LAUNCHED"
-msgstr ""
+msgstr "VAAKST GESTART"
 
 msgid "SYSTEM INFO"
 msgstr "SYSTEEMINFORMATIE"
@@ -5343,76 +5408,79 @@ msgid ""
 "UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
 "DATE."
 msgstr ""
+"HET SYSTEEM BIJWERKEN? RETROBOX EN DE PROGRAMMA'S VAN HET SYSTEEM WORDEN "
+"BIJGEWERKT."
 
 msgid "UPDATING THE SYSTEM..."
-msgstr ""
+msgstr "SYSTEEM BIJWERKEN..."
 
 msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr ""
+msgstr "HET SYSTEEM KON NIET WORDEN BIJGEWERKT"
 
 msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
 msgstr ""
+"HET SYSTEEM IS BIJGEWERKT. START OPNIEUW OP OM DE WIJZIGINGEN TE GEBRUIKEN."
 
 #, c-format
 msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
+msgstr "KON %s NIET DOWNLOADEN"
 
 #, c-format
 msgid "DOWNLOADING %s..."
-msgstr ""
+msgstr "%s DOWNLOADEN..."
 
 #, c-format
 msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
+msgstr "%s OPNIEUW INSTALLEREN? HET WORDT DAN BIJGEWERKT."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
-msgstr ""
+msgstr "%s OPNIEUW INSTALLEREN..."
 
 #, c-format
 msgid "COULD NOT UPDATE %s"
-msgstr ""
+msgstr "KON %s NIET BIJWERKEN"
 
 #, c-format
 msgid "%s IS UP TO DATE"
-msgstr ""
+msgstr "%s IS BIJGEWERKT"
 
 #, c-format
 msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
+msgstr "%s IS NIET GEÏNSTALLEERD. NU INSTALLEREN?"
 
 #, c-format
 msgid "INSTALLING %s..."
-msgstr ""
+msgstr "%s INSTALLEREN..."
 
 #, c-format
 msgid "COULD NOT INSTALL %s"
-msgstr ""
+msgstr "KON %s NIET INSTALLEREN"
 
 #, c-format
 msgid "%s IS INSTALLED"
-msgstr ""
+msgstr "%s IS GEÏNSTALLEERD"
 
 msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
+msgstr "HET INSTALLATIEPROGRAMMA KON NIET WORDEN UITGEVOERD."
 
 #, c-format
 msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
+msgstr "HET INSTALLATIEPROGRAMMA IS KLAAR, MAAR %s IS ER NIET."
 
 #, c-format
 msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
+msgstr "HET INSTALLATIEPROGRAMMA EINDIGDE MET STATUS %s."
 
 #, c-format
 msgid "LOG: %s"
-msgstr ""
+msgstr "LOGBOEK: %s"
 
 msgid "TYPE FOR THE INSTALLER"
-msgstr ""
+msgstr "TYP VOOR HET INSTALLATIEPROGRAMMA"
 
 msgid "TYPE"
-msgstr ""
+msgstr "TYPEN"
 
 msgid "Full"
 msgstr "Volledig"
@@ -5427,22 +5495,22 @@ msgid "Basic"
 msgstr "Basis"
 
 msgid "AN APP IS ALREADY RUNNING"
-msgstr ""
+msgstr "ER IS AL EEN APP OPEN"
 
 msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
+msgstr "ER IS AL EEN SPEL OPEN"
 
 msgid "QUIT IT AND START THE NEW ONE?"
-msgstr ""
+msgstr "DIT SLUITEN EN HET NIEUWE STARTEN?"
 
 msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
+msgstr "HET SPEL IS NIET BESCHIKBAAR"
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
+msgstr "DE GEOPENDE APP IS NIET GESLOTEN"
 
 msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
+msgstr "HET GEOPENDE SPEL IS NIET GESLOTEN"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -5463,7 +5531,7 @@ msgstr ""
 "WILT U HET TOCH STARTEN?"
 
 msgid "THE APP COULD NOT BE STARTED"
-msgstr ""
+msgstr "DE APP KON NIET WORDEN GESTART"
 
 msgid "Loading gamelists"
 msgstr "Spellijsten worden geladen"
@@ -5498,15 +5566,15 @@ msgstr "Geen Entries gevonden"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s IS OFFLINE"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : NIETS OM AF TE SPELEN IN DEZE AFSPEELLIJST"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s ANTWOORDT NIET"
 
 #, c-format
 msgid "%s connected"
@@ -5632,7 +5700,7 @@ msgid "EDIT"
 msgstr "BEWERKEN"
 
 msgid "MUTED"
-msgstr ""
+msgstr "GEDEMPT"
 
 msgid "WELCOME"
 msgstr "WELKOM"

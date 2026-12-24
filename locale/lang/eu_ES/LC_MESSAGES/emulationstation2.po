@@ -14,25 +14,25 @@ msgstr ""
 "X-Generator: POEditor.com\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
-msgstr ""
+msgstr "AUKERATU LEHENENGO ROMEN KARPETA"
 
 msgid "THE GAME COULD NOT BE WRITTEN"
-msgstr ""
+msgstr "EZIN IZAN DA JOKOA GORDE"
 
 msgid "IS NOT INSTALLED"
-msgstr ""
+msgstr "EZ DAGO INSTALATUTA"
 
 msgid "THE EMULATOR COULD NOT BE STARTED"
-msgstr ""
+msgstr "EZIN IZAN DA EMULADOREA IREKI"
 
 msgid "THE GAME HAS NO SYSTEM"
-msgstr ""
+msgstr "JOKOAK EZ DU SISTEMARIK"
 
 msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
-msgstr ""
+msgstr "EMULADORE HAU EZIN DA ANDROIDEN IREKI"
 
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
-msgstr ""
+msgstr "AUKERATU BESTE BAT JOKOAREN EDO SISTEMAREN AUKERETAN"
 
 msgid "Checking for latest upgrade script..."
 msgstr "Bertsio-berritze script berriena bilatzen..."
@@ -41,37 +41,41 @@ msgid "Extracting"
 msgstr "Erauzten"
 
 msgid "CHECKING FOR UPDATES"
-msgstr ""
+msgstr "EGUNERAKETAK BILATZEN"
 
 msgid ""
 "RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
 "ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
 msgstr ""
+"RETROSTATIONEK BAIMENA BEHAR DU EGUNERAKETAK INSTALATZEKO. IREKI ANDROIDEN "
+"EZARPENAK ITURBURU HONETATIK INSTALATZEA BAIMENTZEKO, ETA SAIATU BERRIRO."
 
 msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr ""
+msgstr "EZ DAGO RETROSTATIONEN BERTSIO BERRIRIK."
 
 msgid ""
 "COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
 msgstr ""
+"EZIN IZAN DA EGUNERAKETA DESKARGATU EDO ABIARAZI. EGIAZTATU SAREA ETA SAIATU "
+"BERRIRO."
 
 msgid "The list of content could not be read."
-msgstr ""
+msgstr "Ezin izan da edukien zerrenda irakurri."
 
 msgid "Searching for controllers..."
-msgstr ""
+msgstr "Aginteak bilatzen..."
 
 #, c-format
 msgid "Pairing %s..."
-msgstr ""
+msgstr "%s parekatzen..."
 
 #, c-format
 msgid "%s paired"
-msgstr ""
+msgstr "%s parekatuta"
 
 #, c-format
 msgid "Could not pair %s"
-msgstr ""
+msgstr "Ezin izan da %s parekatu"
 
 msgid "all games"
 msgstr "joko guztiak"
@@ -164,7 +168,7 @@ msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "PAKETEA BEHAR BEZALA KENDU DA"
 
 msgid "OPEN SETTINGS"
-msgstr ""
+msgstr "IREKI EZARPENAK"
 
 msgid "CANCEL"
 msgstr "UTZI"
@@ -248,7 +252,7 @@ msgid "SPINNER"
 msgstr "SPINNER"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "DESKARGATUTA"
 
 msgid "HAVING MEDIAS"
 msgstr "MULTIMEDIA DUTENAK"
@@ -365,16 +369,16 @@ msgid "DISLIKED"
 msgstr "EZ GUSTUKOA"
 
 msgid "CLOSING PREVIOUS GAME..."
-msgstr ""
+msgstr "AURREKO JOKOA IXTEN..."
 
 msgid "CLOSING GAME..."
-msgstr ""
+msgstr "JOKOA IXTEN..."
 
 msgid "CLOSE THE RUNNING APP?"
-msgstr ""
+msgstr "IREKITA DAGOEN APLIKAZIOA ITXI?"
 
 msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
+msgstr "IREKITA DAGOEN JOKOA ITXI?"
 
 msgid "YES"
 msgstr "BAI"
@@ -383,25 +387,26 @@ msgid "NO"
 msgstr "EZ"
 
 msgid "LOADING GAMELISTS"
-msgstr ""
+msgstr "JOKO-ZERRENDAK KARGATZEN"
 
 msgid "THE GAMES ARE STILL BEING LOADED"
-msgstr ""
+msgstr "JOKOAK ORAINDIK KARGATZEN ARI DIRA"
 
 msgid "THERE ARE NO GAMES"
-msgstr ""
+msgstr "EZ DAGO JOKORIK"
 
 msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
-msgstr ""
+msgstr "ANDROIDEN MULTIMEDIA-ESKANERRAK EZ DU TXARTELA AMAITU"
 
 msgid "WAIT FOR WHAT IS RUNNING TO END"
-msgstr ""
+msgstr "ITXARON MARTXAN DAGOENA AMAITU ARTE"
 
 msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
-msgstr ""
+msgstr "SISTEMEN ZERRENDA EZ DAGO EDO EZIN DA IRAKURRI"
 
 msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
 msgstr ""
+"SISTEMA BATEK ERE EZ DU JOKORIK: EGIAZTATU SISTEMEN ZERRENDAKO KARPETAK"
 
 msgid "Name"
 msgstr "Izena"
@@ -470,22 +475,22 @@ msgid "enter path to box"
 msgstr "idatzi kaxaren bidea"
 
 msgid "Icon"
-msgstr ""
+msgstr "Ikonoa"
 
 msgid "enter path to icon"
-msgstr ""
+msgstr "idatzi ikonoaren bidea"
 
 msgid "Screenshot"
-msgstr ""
+msgstr "Pantaila-argazkia"
 
 msgid "enter path to screenshot"
-msgstr ""
+msgstr "idatzi pantaila-argazkiaren bidea"
 
 msgid "Physical media"
-msgstr ""
+msgstr "Euskarri fisikoa"
 
 msgid "enter path to physical media"
-msgstr ""
+msgstr "idatzi euskarri fisikoaren bidea"
 
 msgid "Fan art"
 msgstr "Zaleen artea"
@@ -690,24 +695,26 @@ msgstr ""
 "webgunean"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
+msgstr "EZIN IZAN DA SISTEMEN ZERRENDA SORTU:"
 
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
+msgstr "ROMEN KARPETA HAU IZANGO DA:"
 
 msgid ""
 "THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
 "LOADED. CONTINUE?"
 msgstr ""
+"SISTEMEN ZERRENDA (ES_SYSTEMS.CFG) BERRIRO SORTUKO DA ETA JOKOAK KARGATUKO "
+"DIRA. JARRAITU?"
 
 msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
+msgstr "EZIN IZAN DA KARPETA-HAUTATZAILEA IREKI"
 
 msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
+msgstr "KARPETA HORI EZIN DA ERABILI:"
 
 msgid "ROMS FOLDER"
-msgstr ""
+msgstr "ROMEN KARPETA"
 
 msgid "Collections"
 msgstr "Bildumak"
@@ -791,7 +798,7 @@ msgid "CLOSE"
 msgstr "ITXI"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
+msgstr "LORPENEK ZURE WEB API GAKOA BEHAR DUTE"
 
 msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "RETROACHIEVEMENTS EZARPENAK"
@@ -800,29 +807,29 @@ msgid "PLEASE WAIT"
 msgstr "ITXARON, MESEDEZ"
 
 msgid "UNLOCKED"
-msgstr ""
+msgstr "DESBLOKEATUTA"
 
 msgid "LOCKED"
-msgstr ""
+msgstr "BLOKEATUTA"
 
 msgid "HARDCORE MODE"
 msgstr "HARDCORE MODUA"
 
 msgid "POINTS"
-msgstr ""
+msgstr "PUNTUAK"
 
 #, c-format
 msgid "%d%% complete"
 msgstr "%d%% osatuta"
 
 msgid "PTS"
-msgstr ""
+msgstr "PTU"
 
 msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "JOKO HONEK EZ DU LORPENIK ORAINDIK"
 
 msgid "SECTION"
-msgstr ""
+msgstr "ATALA"
 
 msgid "LAUNCH"
 msgstr "ABIARAZI"
@@ -831,105 +838,113 @@ msgid "BACK"
 msgstr "ATZERA"
 
 msgid "ACCESS TO ALL THE FILES"
-msgstr ""
+msgstr "FITXATEGI GUZTIETARAKO SARBIDEA"
 
 msgid "Android only lets the two folders below be read with it"
-msgstr ""
+msgstr "Hori gabe, Androidek ez du uzten beheko bi karpetak irakurtzen"
 
 msgid "HOME APP"
-msgstr ""
+msgstr "HASIERAKO APLIKAZIOA"
 
 msgid "The home button of the device comes back here, from any emulator"
-msgstr ""
+msgstr "Gailuaren hasiera-botoiak hona itzultzen du, edozein emuladoretatik"
 
 msgid "POWER MENU"
-msgstr ""
+msgstr "ITZALTZE-MENUA"
 
 msgid ""
 "The power button of the dock shows the power menu of Android. It is in the "
 "accessibility settings"
 msgstr ""
+"Dockeko itzaltze-botoiak Androiden itzaltze-menua erakusten du. "
+"Irisgarritasun-ezarpenetan dago"
 
 msgid "USAGE ACCESS"
-msgstr ""
+msgstr "ERABILERA-DATUETARAKO SARBIDEA"
 
 msgid "To know how long a game was played and whether it is still open"
-msgstr ""
+msgstr "Joko batean zenbat jokatu den eta oraindik irekita dagoen jakiteko"
 
 msgid "INSTALL UPDATES"
-msgstr ""
+msgstr "EGUNERAKETAK INSTALATU"
 
 msgid "The new versions are installed from the frontend itself"
-msgstr ""
+msgstr "Bertsio berriak frontendetik bertatik instalatzen dira"
 
 msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
-msgstr ""
+msgstr "EZIN IZAN DIRA SISTEMAREN EZARPENAK IREKI"
 
 msgid "ASKING FOR ROOT ACCESS..."
-msgstr ""
+msgstr "ROOT SARBIDEA ESKATZEN..."
 
 msgid "THE ROOT ACCESS WAS NOT GIVEN"
-msgstr ""
+msgstr "EZ DA ROOT SARBIDERIK EMAN"
 
 msgid "PREPARING THE DATA FOLDER..."
-msgstr ""
+msgstr "DATUEN KARPETA PRESTATZEN..."
 
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
-msgstr ""
+msgstr "LEHENENGO FITXATEGI GUZTIETARAKO SARBIDEA BEHAR DA"
 
 msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr ""
+msgstr "AKTIBATU RETROSTATIONEN ITZALTZE-MENUA IRISGARRITASUNEAN"
 
 msgid ""
 "IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
 "ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
 msgstr ""
+"ANDROIDEK UKATZEN BADU, JOAN APLIKAZIOAREN INFORMAZIORA, SAKATU HIRU PUNTUAK "
+"ETA BAIMENDU EZARPEN MURRIZTUAK. GERO SAIATU BERRIRO."
 
 msgid "ACCESSIBILITY"
-msgstr ""
+msgstr "IRISGARRITASUNA"
 
 msgid "APP INFO"
-msgstr ""
+msgstr "APLIKAZIOAREN INFO"
 
 msgid "WELCOME TO RETROSTATION"
-msgstr ""
+msgstr "ONGI ETORRI RETROSTATIONERA"
 
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
+msgstr "BAIMENAK ETA KARPETAK"
 
 msgid "CONTINUE"
-msgstr ""
+msgstr "JARRAITU"
 
 msgid "PERMISSIONS"
-msgstr ""
+msgstr "BAIMENAK"
 
 msgid "ROOT MODE"
-msgstr ""
+msgstr "ROOT MODUA"
 
 msgid ""
 "To know which game is open, to resume it and to close it. The home screen "
 "follows on the next start"
 msgstr ""
+"Zein joko dagoen irekita jakiteko, eta hari berriro ekiteko edo ixteko. "
+"Hasierako pantaila hurrengo abiaraztean aldatzen da"
 
 msgid ""
 "This device has no root access. It is not needed, but the open games cannot "
 "be resumed nor closed from here"
 msgstr ""
+"Gailu honek ez du root sarbiderik. Ez da beharrezkoa, baina irekitako jokoei "
+"ezin zaie hemendik berriro ekin, ezta itxi ere"
 
 msgid "FOLDERS"
-msgstr ""
+msgstr "KARPETAK"
 
 msgid "NOT SET"
-msgstr ""
+msgstr "AUKERATU GABE"
 
 msgid "DATA FOLDER"
-msgstr ""
+msgstr "DATUEN KARPETA"
 
 msgid "Music, themes and wallpapers"
-msgstr ""
+msgstr "Musika, gaiak eta horma-paperak"
 
 msgid "Inside the app"
-msgstr ""
+msgstr "Aplikazioaren barruan"
 
 msgid "BACKUP USER DATA"
 msgstr "EGIN ERABILTZAILE-DATUEN BABESKOPIA"
@@ -1169,13 +1184,13 @@ msgid "CUSTOM GAME COLLECTIONS"
 msgstr "JOKO-BILDUMA PERTSONALIZATUAK"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Ezin izan da deskargatu"
 
 msgid "File not found"
-msgstr ""
+msgstr "Ez da fitxategia aurkitu"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Dokumentua ez da bateragarria"
 
 msgid "ON"
 msgstr "AKTIBATUTA"
@@ -1184,10 +1199,10 @@ msgid "OFF"
 msgstr "DESAKTIBATUTA"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Ez da ezer entzuten ari"
 
 msgid "LIVE"
-msgstr ""
+msgstr "ZUZENEAN"
 
 msgid "CONTROL CENTER"
 msgstr "KONTROL-ZENTROA"
@@ -1199,16 +1214,16 @@ msgid "SELECT"
 msgstr "HAUTATU"
 
 msgid "CONNECT A CONTROLLER"
-msgstr ""
+msgstr "KONEKTATU AGINTE BAT"
 
 msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "EDO UKITU PANTAILA AGINTERIK GABE JARRAITZEKO"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
-msgstr ""
+msgstr "BLUETOOTH AGINTEAK BEREZ PAREKATZEN DIRA: JARRI PAREKATZE MODUAN"
 
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "EDO SAKATU EDOZEIN TEKLA AGINTERIK GABE JARRAITZEKO"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AGINTE-KONTROLEN EZARPENAK"
@@ -1388,10 +1403,10 @@ msgid "DISPLAY OPTIONS"
 msgstr "BISTARATZE-AUKERAK"
 
 msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
+msgstr "ESKATU AGINTE BAT BATERE EZ DAGOENEAN"
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
+msgstr "Desaktibatu teklatua, sagua edo ukipen-pantaila erabiltzeko"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ERAKUTSI AGINTE-KONTROLEN JAKINARAZPENAK"
@@ -1490,7 +1505,7 @@ msgstr ""
 "BOTOIA BERRESTEKO."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
+msgstr "EZ DAGO ERABILGARRI JOKO BAT IREKITA DAGOELA"
 
 msgid "NUMBER OF LEVELS"
 msgstr "MAILA KOPURUA"
@@ -1749,13 +1764,13 @@ msgid "SCREENSHOTS FOLDER"
 msgstr "PANTAILA-ARGAZKIEN KARPETA"
 
 msgid "MONTH"
-msgstr ""
+msgstr "HILABETEA"
 
 msgid "DECADE"
-msgstr ""
+msgstr "HAMARKADA"
 
 msgid "GO"
-msgstr ""
+msgstr "JOAN"
 
 msgid "ZOOM IN"
 msgstr "HANDIAGOTU"
@@ -1794,7 +1809,7 @@ msgid "GAME"
 msgstr "JOKOA"
 
 msgid "INFO"
-msgstr ""
+msgstr "INFO"
 
 msgid "SAVESTATES"
 msgstr "GORDETAKO EGOERAK"
@@ -1830,16 +1845,16 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "BILATU ANTZEKO JOKOAK..."
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "DESKARGATU ROMMETIK"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "JOKOA DESKARGATU DA"
 
 msgid "TAKE OUT OF THE GAMES"
-msgstr ""
+msgstr "KENDU JOKOETATIK"
 
 msgid "DELETE APP"
-msgstr ""
+msgstr "EZABATU APLIKAZIOA"
 
 msgid "DELETE ITEM"
 msgstr "EZABATU ELEMENTUA"
@@ -1848,20 +1863,24 @@ msgid "DELETE GAME"
 msgstr "EZABATU JOKOA"
 
 msgid "THIS APP IS RUNNING"
-msgstr ""
+msgstr "APLIKAZIO HAU IREKITA DAGO"
 
 msgid "THIS GAME IS RUNNING"
-msgstr ""
+msgstr "JOKO HAU IREKITA DAGO"
 
 msgid ""
 "THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
 "IT IS NOT UNINSTALLED."
 msgstr ""
+"APLIKAZIOAK JOKO IZATEARI UTZIKO DIO ETA TIRADERARA ITZULIKO DA.\n"
+"EZ DA DESINSTALATZEN."
 
 msgid ""
 "THIS WILL DELETE THE APP AND ITS PICTURES!\n"
 "ARE YOU SURE?"
 msgstr ""
+"APLIKAZIOA ETA HAREN IRUDIAK EZABATUKO DIRA!\n"
+"ZIUR ZAUDE?"
 
 msgid ""
 "THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
@@ -1913,25 +1932,25 @@ msgid "DELETE COLLECTION"
 msgstr "EZABATU BILDUMA"
 
 msgid "SHOW IN THE APPS"
-msgstr ""
+msgstr "ERAKUTSI APLIKAZIOETAN"
 
 msgid "HIDE FROM THE APPS"
-msgstr ""
+msgstr "EZKUTATU APLIKAZIOETATIK"
 
 msgid "SCRAPE APP"
-msgstr ""
+msgstr "BILDU APLIKAZIOAREN DATUAK"
 
 msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
+msgstr "EZIN IZAN DA APLIKAZIOAREN INFORMAZIOA IREKI"
 
 msgid "MARK AS GAME"
-msgstr ""
+msgstr "MARKATU JOKO GISA"
 
 msgid "UNINSTALL APP"
-msgstr ""
+msgstr "DESINSTALATU APLIKAZIOA"
 
 msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
+msgstr "EZIN IZAN DA APLIKAZIOA DESINSTALATU"
 
 msgid "SCRAPE"
 msgstr "BILDU DATUAK"
@@ -1946,7 +1965,7 @@ msgid "ADVANCED GAME OPTIONS"
 msgstr "JOKOAREN AUKERA AURRERATUAK"
 
 msgid "PIN TO HOME"
-msgstr ""
+msgstr "FINKATU HOMEN"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITATU KARPETAREN METADATUAK"
@@ -2223,7 +2242,7 @@ msgid "CONTINUE?"
 msgstr ""
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
 msgstr ""
@@ -2244,7 +2263,7 @@ msgid "SETTINGS AND BIOS ONLY"
 msgstr ""
 
 msgid "NOTHING"
-msgstr ""
+msgstr "EZER EZ"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -2471,10 +2490,10 @@ msgid "MAIN MENU"
 msgstr "MENU NAGUSIA"
 
 msgid "ANDROID SETTINGS"
-msgstr ""
+msgstr "ANDROIDEN EZARPENAK"
 
 msgid "OPEN GAME"
-msgstr ""
+msgstr "IREKITAKO JOKOA"
 
 msgid "GAME SETTINGS"
 msgstr "JOKOEN EZARPENAK"
@@ -2513,10 +2532,10 @@ msgid "NETPLAY SETTINGS"
 msgstr "SAREKO JOKOAREN EZARPENAK"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "GAITU ROMM INTEGRAZIOA"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "DATU-BILTZAILEA MARTXAN DAGO. GELDITU NAHI DUZU?"
@@ -2622,7 +2641,7 @@ msgid "Current setting"
 msgstr "Uneko ezarpena"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "MANTENTZE-LANAK"
 
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "GARBITU JOKO-ZERRENDAK ETA KENDU ERABILI GABEKO MULTIMEDIA"
@@ -2658,7 +2677,7 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "BILATU SAREKO JOKOA/LORPENAK DITUZTEN JOKO GUZTIAK"
 
 msgid "GAMES"
-msgstr ""
+msgstr "JOKOAK"
 
 msgid "SCRAPER"
 msgstr "DATU-BILTZAILEA"
@@ -2847,7 +2866,7 @@ msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "ABIARAZI JOKO HAU SISTEMA PIZTEAN"
 
 msgid "Runner"
-msgstr ""
+msgstr "Runner"
 
 msgid "UPDATES"
 msgstr "EGUNERAKETAK"
@@ -2856,17 +2875,20 @@ msgid "CHECK FOR UPDATES"
 msgstr "BILATU EGUNERATZEAK"
 
 msgid "CHECK FOR UPDATES AT STARTUP"
-msgstr ""
+msgstr "BILATU EGUNERAKETAK ABIARAZTEAN"
 
 msgid "Says when there is a new version. Nothing is installed without asking."
 msgstr ""
+"Bertsio berria dagoenean abisatzen du. Ez da ezer instalatzen galdetu gabe."
 
 msgid "ALLOW PRERELEASES"
-msgstr ""
+msgstr "ONARTU AURRE-BERTSIOAK"
 
 msgid ""
 "Also the versions that are still being tested: newer, but they may fail."
 msgstr ""
+"Oraindik probatzen ari diren bertsioak ere bai: berriagoak, baina huts egin "
+"dezakete."
 
 msgid "DOWNLOADS"
 msgstr "DESKARGAK"
@@ -2954,7 +2976,7 @@ msgid "SHOW NETWORK INDICATOR"
 msgstr "ERAKUTSI SARE-ADIERAZLEA"
 
 msgid "PLANE MODE"
-msgstr ""
+msgstr "HEGALDI MODUA"
 
 msgid "HOSTNAME"
 msgstr "OSTALARI-IZENA"
@@ -2993,10 +3015,10 @@ msgid "FRONTEND MUSIC"
 msgstr "INTERFAZEAREN MUSIKA"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "FITXATEGI LOKALAK"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "MUSIKAREN ITURBURUA"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "ERAKUTSI ABESTIEN IZENBURUAK"
@@ -3029,31 +3051,31 @@ msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GAITU BIDEO-AURREBISTAREN AUDIOA"
 
 msgid "ACCOUNT"
-msgstr ""
+msgstr "KONTUA"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "LOTU KONTUA"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "ZERBITZUAK EZ DU ERANTZUN"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "HONEKIN LOTUTA"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "KENDU KONTUAREN LOTURA"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "KONTU HONEN LOTURA KENDU?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "ERREPRODUKZIOA"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "ERREPRODUKZIO-ZERRENDA"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "HURRENGO PISTA"
 
 msgid "SERVICES"
 msgstr "ZERBITZUAK"
@@ -3157,12 +3179,14 @@ msgid "OVERSCAN"
 msgstr "OVERSCAN"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "TXARTEL GRAFIKOA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"EmulationStation eta jokoak marrazten dituen txartela. Pantailak konektatuta "
+"dagoen txartelean jarraitzen du."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "ERABILI OMX PLAYER (HARDWARE BIDEZKO AZELERAZIOA)"
@@ -3190,6 +3214,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"EUSKARRI-FITXATEGIA SORTU? ERREGISTROAK, KONFIGURAZIO-FITXATEGIAK ETA "
+"SISTEMAREN INFORMAZIOA DITU (PASAHITZAK EZKUTATZEN DIRA)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3244,20 +3270,22 @@ msgstr ""
 "multimedia aurkitzen eta erabiltzen."
 
 msgid "HOME"
-msgstr ""
+msgstr "HOME"
 
 msgid "HOME VIEW"
-msgstr ""
+msgstr "HOME IKUSPEGIA"
 
 msgid ""
 "A first screen with tiles, the apps, the screenshots and the statistics."
 msgstr ""
+"Lehen pantaila bat, lauzekin, aplikazioekin, pantaila-argazkiekin eta "
+"estatistikekin."
 
 msgid "RESET TILES"
-msgstr ""
+msgstr "BERREZARRI LAUZAK"
 
 msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr ""
+msgstr "LAUZAK HASIERAKOETARA ITZULIKO DIRA. ZIUR ZAUDE?"
 
 msgid "USER INTERFACE"
 msgstr "ERABILTZAILE-INTERFAZEA"
@@ -3275,7 +3303,7 @@ msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "EZKUTATU EMULATIONSTATION JOKO BAT EXEKUTATZEAN"
 
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
-msgstr ""
+msgstr "MANTENDU EMULATIONSTATION IREKITA JOKOAREN ATZEAN"
 
 msgid "COMPLETE QUIT MENU"
 msgstr "IRTETEKO MENU OSOA"
@@ -3334,7 +3362,7 @@ msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "BERRABIARAZI BEHAR DA KONFIGURAZIO BERRIA APLIKATZEKO"
 
 msgid "LANGUAGE OF THE SYSTEM"
-msgstr ""
+msgstr "SISTEMAREN HIZKUNTZA"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TEKLATUAREN DISEINUA"
@@ -3393,35 +3421,37 @@ msgid "Do you want to proceed?"
 msgstr "Jarraitu nahi duzu?"
 
 msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
+msgstr "KONFIGURATU MUGIKORRETIK"
 
 msgid "KODI INTEGRATION"
-msgstr ""
+msgstr "KODI INTEGRAZIOA"
 
 msgid "HARDWARE"
 msgstr "HARDWAREA"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "BATERIAREN KARGA"
 
 msgid "FAST"
-msgstr ""
+msgstr "AZKARRA"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "ARRUNTA"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "IRAUPEN LUZEA"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"Iraupen luzekoak % 80 inguru arte kargatzen du, bateria gutxiago higatzeko."
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
+msgstr "Pantaila nagusia aukeratzen du. Gainerakoak itzali egiten dira."
 
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
+"Pantailaren bereizmena aldatzen du. Saioa berrabiarazten da aplikatzeko."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Pantailaren bereizmena ezartzen du EmulationStationerako."
@@ -3664,7 +3694,7 @@ msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "GAIA APLIKATU BEHAR DUZU BERE KONFIGURAZIOA EDITATU AURRETIK"
 
 msgid "THERE IS NO THEME TO CONFIGURE HERE"
-msgstr ""
+msgstr "HEMEN EZ DAGO KONFIGURATZEKO GAIRIK"
 
 msgid "THEME CONFIGURATION"
 msgstr "GAIAREN KONFIGURAZIOA"
@@ -3676,13 +3706,13 @@ msgid "APPEARANCE"
 msgstr "ITXURA"
 
 msgid "NOTIFICATIONS POSITION"
-msgstr ""
+msgstr "JAKINARAZPENEN KOKAPENA"
 
 msgid "TOP RIGHT"
-msgstr ""
+msgstr "GOIAN ESKUINEAN"
 
 msgid "TOP LEFT"
-msgstr ""
+msgstr "GOIAN EZKERREAN"
 
 msgid "THEME SET"
 msgstr "GAI-MULTZOA"
@@ -3709,31 +3739,32 @@ msgid "GAME LAUNCH TRANSITION"
 msgstr "JOKOA ABIARAZTEKO TRANTSIZIOA"
 
 msgid "START IN"
-msgstr ""
+msgstr "HASI HEMEN"
 
 msgid "home"
-msgstr ""
+msgstr "home"
 
 msgid "library"
-msgstr ""
+msgstr "liburutegia"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "JOKOAREN MULTIMEDIA KORRITZE AZKARREAN"
 
 msgid "INDICATORS"
-msgstr ""
+msgstr "ADIERAZLEAK"
 
 msgid "TRANSPARENT BAR OF ANDROID"
-msgstr ""
+msgstr "ANDROIDEN BARRA GARDENA"
 
 msgid "TOP OF THE SCREEN"
-msgstr ""
+msgstr "PANTAILAREN GOIALDEA"
 
 msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "GOIAN EZ DA EZER ERAKUSTEN: AUKERA HAU EZ DA APLIKATZEN"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
 msgstr ""
+"ANDROIDEN BARRAK BERE ADIERAZLEAK ERAKUSTEN DITU: AUKERA HAU EZ DA APLIKATZEN"
 
 msgid "SHOW CLOCK"
 msgstr "ERAKUTSI ERLOJUA"
@@ -3742,7 +3773,7 @@ msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "ERAKUTSI ERLOJUA 12 ORDUKO FORMATUAN"
 
 msgid "SHOW SECONDS ON CLOCK"
-msgstr ""
+msgstr "ERAKUTSI SEGUNDOAK ERLOJUAN"
 
 msgid "SHOW BATTERY STATUS"
 msgstr "ERAKUTSI BATERIAREN EGOERA"
@@ -3769,12 +3800,14 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Baztertu 'The' eta 'A' hasieran badaude."
 
 msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
+msgstr "IREKI JOKOAREN INFORMAZIOA A BOTOIAREKIN"
 
 msgid ""
 "A shows the info of a game, with its play button, instead of launching it. "
 "Hold A for the options"
 msgstr ""
+"A botoiak jokoaren informazioa erakusten du, jokatzeko botoiarekin, jokoa "
+"ireki beharrean. Eutsi A sakatuta aukeretarako"
 
 msgid "EDIT METADATA"
 msgstr "EDITATU METADATUAK"
@@ -3794,45 +3827,45 @@ msgstr ""
 "ERLATIBOAREKIN?"
 
 msgid "THE PAGE COULD NOT START"
-msgstr ""
+msgstr "EZIN IZAN DA ORRIA ABIARAZI"
 
 msgid "Waiting for your phone..."
-msgstr ""
+msgstr "Zure mugikorraren zain..."
 
 msgid "Applied"
-msgstr ""
+msgstr "Aplikatuta"
 
 msgid "There is nothing to apply."
-msgstr ""
+msgstr "Ez dago ezer aplikatzeko."
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
-msgstr ""
+msgstr "Eskaneatu kodea mugikorrarekin, gailu honen sare berera konektatuta."
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "LOTU %s KONTUA"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "ZERBITZUA ABIARAZTEN..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "IDATZI DATUAK"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "ESKANEATU KODEA MUGIKORRAREKIN, EDO IREKI"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "ETA IDATZI KODEA"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "ONESPENAREN ZAIN..."
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "KONTUA LOTU DA"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "EZIN IZAN DA LOTU"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "KONEKTATU SAREKO JOKORA"
@@ -3937,86 +3970,88 @@ msgid "CUSTOM RELAY SERVER"
 msgstr "ERRELE-ZERBITZARI PERTSONALIZATUA"
 
 msgid "CONNECTING..."
-msgstr ""
+msgstr "KONEKTATZEN..."
 
 msgid "DISCONNECTED"
-msgstr ""
+msgstr "DESKONEKTATUTA"
 
 msgid "CONNECTION FAILED"
-msgstr ""
+msgstr "KONEXIOAK HUTS EGIN DU"
 
 msgid "NO CABLE"
-msgstr ""
+msgstr "KABLERIK EZ"
 
 msgid "WI-FI"
-msgstr ""
+msgstr "WIFIA"
 
 msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
+msgstr "EZ DA WIFI EGOKITZAILERIK AURKITU"
 
 msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
+msgstr "WIFIA ETENGAILU FISIKO BATEKIN ITZALITA DAGO"
 
 msgid "CONNECTED NETWORK"
-msgstr ""
+msgstr "KONEKTATUTAKO SAREA"
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
+msgstr "SARE ERABILGARRIAK"
 
 msgid "ETHERNET"
-msgstr ""
+msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
+msgstr "EZ DA ETHERNET EGOKITZAILERIK AURKITU"
 
 #, c-format
 msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
+msgstr "EZ DA KABLERIK HAUTEMAN HEMEN: '%s'."
 
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
+msgstr "XDP DNS (DNS TLS BIDEZ)"
 
 msgid "THE OPERATION FAILED."
-msgstr ""
+msgstr "ERAGIKETAK HUTS EGIN DU."
 
 msgid "NO WI-FI NETWORKS FOUND"
 msgstr "EZ DA WIFI SARERIK AURKITU"
 
 msgid "SIGNAL"
-msgstr ""
+msgstr "SEINALEA"
 
 msgid "SECURED"
-msgstr ""
+msgstr "BABESTUTA"
 
 msgid "SAVED"
-msgstr ""
+msgstr "GORDETA"
 
 msgid "NOT SUPPORTED"
-msgstr ""
+msgstr "EZ DA BATERAGARRIA"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "WIFI SAREAK BILATZEN"
 
 msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
 msgstr ""
+"SARE HONEK WEP EDO WPA-ENTERPRISE ERABILTZEN DU, ETA EZIN DIRA HEMEN "
+"KONFIGURATU."
 
 #, c-format
 msgid "CONNECTING TO %s"
-msgstr ""
+msgstr "%s SAREARA KONEKTATZEN"
 
 #, c-format
 msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
+msgstr "EZIN IZAN DA '%s' SAREARA KONEKTATU."
 
 msgid "COULD NOT DISCONNECT."
-msgstr ""
+msgstr "EZIN IZAN DA DESKONEKTATU."
 
 #, c-format
 msgid "COULD NOT FORGET '%s'."
-msgstr ""
+msgstr "EZIN IZAN DA '%s' AHAZTU."
 
 #, c-format
 msgid "%d of %d softcore points"
@@ -4049,7 +4084,7 @@ msgid "PASSWORD"
 msgstr "PASAHITZA"
 
 msgid "WEB API KEY"
-msgstr ""
+msgstr "WEB API GAKOA"
 
 msgid "Disable loading states, rewind and cheats for more points."
 msgstr ""
@@ -4113,376 +4148,392 @@ msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "EZIN IZAN DA RETROACHIEVEMENTS AKTIBATU:"
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "INSTALATZEN"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "ROMMETIK SINKRONIZATZEN"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "DESKARGATUTAKO JOKOAK"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "HUTS EGINDAKO DESKARGAK"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "DESKARGA BERTAN BEHERA UTZI DA"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "BIOS FITXATEGIAK EGIAZTATZEN..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "ROMMEKO BIOSAK"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "ROMMETIK DESKARGATUTAKO BIOS FITXATEGIAK"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "PAREKATU ROMMEKIN"
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "ZERBITZARIAREKIN HARREMANETAN JARTZEN..."
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "PAREKATZE-ESKAERA UKATU DA"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "PAREKATZE-KODEA IRAUNGI DA"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "ROMMEKIN PAREKATUTA"
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "PAREKATZEAK HUTS EGIN DU"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "PARTIDAK ROMMEKIN SINKRONIZATZEN..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "EZIN DA ROMMERA IRITSI: PARTIDA LOKALA ERABILI DA"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "PARTIDAK EZ DIRA ROMMEKIN SINKRONIZATU"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Gordetako partida hau hardcore modutik kanpo egin zen gailu honetan. Hala "
+"ere hardcore moduan jokatu?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Gordetako partida hau hardcore modutik kanpo egin zen hemen: %s. Hala ere "
+"hardcore moduan jokatu?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "JOKATU"
 
 msgid "another device"
-msgstr ""
+msgstr "beste gailu bat"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Saio honek gailu honen gordetze automatikoa ordeztu du, hartatik abiatu "
+"gabe: %s. Zein gordetze automatiko nahi duzu?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "SAIO HONETAKOA"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "BESTEA"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "EZIN IZAN DA PARTIDA ROMMEKIN SINKRONIZATU."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "JOKATU HALA ERE"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "HARDCORE PARTIDA BAT ORDEZTU?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "PARTIDEN GATAZKA"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "ORDEZTU HARDCORE PARTIDA"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "Hardcore partida RomMen historian geratzen da."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "ERABILI HODEIKO PARTIDA"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "Jatorria: %s. Zurea babeskopia gisa gordetzen da."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "MANTENDU GAILU HONETAKOA"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Azkena izatera pasatzen da; bestea historian geratzen da."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "MANTENDU BIAK"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "Gailu honetako partidak bere kanalean jarraitzen du."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "Jatorria: %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "JOKATU SINKRONIZATU GABE"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "PAREKATU GABE"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "PAREKATUTA"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "HONELA PAREKATUTA:"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "ONARTU NORBERAK SINATUTAKO ZIURTAGIRIA"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
+msgstr "Zuk sortutako ziurtagiria duten HTTPS zerbitzarietarako soilik."
 
 msgid "STATUS"
 msgstr "EGOERA"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "PAREKATU GAILU HAU"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "IDATZI PAREKATZE-KODE BAT"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "LIBURUTEGIA"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "PAUSATUTA"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SINKRONIZATZEN..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "SINKRONIZAZIOAREN EGOERA"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "SINKRONIZATU ORAIN"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "ROMM SINKRONIZAZIOA HASI DA"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "ROMM SINKRONIZAZIO BAT MARTXAN DAGO"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "APLIKATU LIBURUTEGIKO ALDAKETAK"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "DESKARGATU FALTA DIREN BIOSAK"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "FALTA DIREN BIOSAK EZ DAUDE ROMMEN"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "LIBURUTEGIAREN KUDEAKETA"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Multimedia, gogokoak, joko-denbora, cachea"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "ZERBITZARIA ETA KONTUA"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "SINKRONIZATU LIBURUTEGITIK"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "DESKARGATU ROMAREKIN BATERA"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Liburutegitik sinkronizatzen denaz gain"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "ERAKUTSIKO DEN IRUDIA"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "AUTOMATIKOA"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
+"Automatikoa: azala; bestela, azal handia, pantaila-argazki bat, izenburu-"
+"pantaila..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "GOGOKOAK, JOKO-DENBORA ETA PARTIDAK"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "SINKRONIZATU GOGOKOAK"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "RomMen dituzun joko gogokoak hemen ere gogokoak dira."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "RomMeko jokoetan jokatzen duzun denbora RomMera bidaltzen du."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Parekatu gailu hau berriro baimentzeko."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "RomMek ez du onartu: parekatu gailu hau berriro."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "SINKRONIZATU JOKO-DENBORA"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "SINKRONIZATU PARTIDAK"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
+"Gordetako partidek gailu batetik bestera jarraitzen dizute RomMen bidez."
 
 msgid "USED"
-msgstr ""
+msgstr "ERABILITA"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "MULTIMEDIA CACHEAREN TAMAINA"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "GARBITU CACHE LOKALA"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "GARBITZEN..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "EZABATUTAKO FITXATEGIAK"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "ASKATUTAKO LEKUA"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "ERABATEKO BIRSINKRONIZAZIOA"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "KENDU GAILU HONEN PAREKATZEA"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "IDATZI LEHENENGO ZERBITZARIAREN HELBIDEA."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "EZIN DA ROMM ZERBITZARIRA IRITSI"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "ROMM PAREKATZE-KODEA"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "PAREKATZEN..."
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "ORAINDIK EZ DAGO ROMM JOKORIK. SINKRONIZATU LEHENENGO."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "ROMM SISTEMAK"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "EZ DAGO SINKRONIZAZIORIK MARTXAN"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "BERTAN BEHERA UZTEN..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "SINKRONIZAZIOA PAUSATUTA"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "BERRIRO EKIN SINKRONIZAZIOARI"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "UTZI SINKRONIZAZIOA"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "SINKRONIZAZIOA MARTXAN"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "PAUSATU SINKRONIZAZIOA"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "DESKARGATU MULTIMEDIA BERRIRO"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "SINKRONIZAZIO BAT MARTXAN DAGO. SAIATU AMAITZEN DENEAN."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "AUKERATU GUTXIENEZ MULTIMEDIA MOTA BAT."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"AUKERATUTAKOA BERRIRO DESKARGATU GAILU HONETAN EZ DAUDEN ROMM JOKO "
+"GUZTIETARAKO?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "MULTIMEDIA BERRIRO DESKARGATZEN"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "ORAINDIK EZ DAGO ROMMETIK DESKARGATUTAKO JOKORIK GAILU HONETAN."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "DESKARGATU BERRIRO"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "ROMMETIK DESKARGATUTAKO %d JOKOETARAKO?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "MULTIMEDIA BERRIRO DESKARGATZEN ATZEKO PLANOAN"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "ORAINDIK EZ DAGO ROMM BILDUMARIK. SINKRONIZATU LEHENENGO."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "ROMM BILDUMAK"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "DESKARGATU AUKERATUTAKO BILDUMAK"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "AUKERATU GUTXIENEZ BILDUMA BAT."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "BILDUMA HAUETAKO JOKO GUZTIAK GAILU HONETAN DAUDE DAGOENEKO."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "DESKARGATU"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "BILDUMA ADIMENDUNA"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "ZERBITZARIAREN HELBIDEA"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "ROMM ZERBITZARIA ALDATU?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Gailu honen eta zerbitzari honen arteko parekatzea kenduko da: %s. Haren "
+"liburutegia joko-zerrendetatik aterako da. Deskargatutako jokoak eta "
+"partidak gorde egiten dira."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "ALDATU ETA PAREKATU"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "AURREKO LIBURUTEGIA KENTZEN..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"GAILU HONEN ROMM PAREKATZEA KENDU?\n"
+"DESKARGATUTAKO JOKOAK GORDE EGITEN DIRA."
 
 msgid "SAVESTATE MANAGER"
 msgstr "GORDETAKO EGOEREN KUDEATZAILEA"
@@ -4503,7 +4554,7 @@ msgid "COPY TO FREE SLOT"
 msgstr "KOPIATU ZIRRIKITU LIBRE BATERA"
 
 msgid "RESOURCES"
-msgstr ""
+msgstr "BALIABIDEAK"
 
 msgid "FILTERS"
 msgstr "IRAGAZKIAK"
@@ -4542,13 +4593,13 @@ msgid "SCRAPE NOW"
 msgstr "BILDU DATUAK ORAIN"
 
 msgid "GAME DATA"
-msgstr ""
+msgstr "JOKOAREN DATUAK"
 
 msgid "PICTURES"
-msgstr ""
+msgstr "IRUDIAK"
 
 msgid "EXTRA MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA GEHIGARRIA"
 
 msgid "PREFERED REGION"
 msgstr "ESKUALDE HOBETSIA"
@@ -4578,10 +4629,10 @@ msgid "CLIENT SECRET"
 msgstr "BEZERO-SEKRETUA"
 
 msgid "STEAMGRIDDB"
-msgstr ""
+msgstr "STEAMGRIDDB"
 
 msgid "API KEY"
-msgstr ""
+msgstr "API GAKOA"
 
 msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
@@ -4596,13 +4647,13 @@ msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "DATU-BILKETA MARTXAN DAGO. GELDITU NAHI DUZU?"
 
 msgid "PAGE"
-msgstr ""
+msgstr "ORRIA"
 
 msgid "PREVIOUS PAGE"
-msgstr ""
+msgstr "AURREKO ORRIA"
 
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "HURRENGO ORRIA"
 
 msgid "USER DISK USAGE"
 msgstr "ERABILTZAILE-DISKOAREN ERABILERA"
@@ -4617,16 +4668,16 @@ msgid "VIDEO DRIVER"
 msgstr "BIDEO-KONTROLATZAILEA"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "SAKATU BESTE 3 ALDIZ GARATZAILE-AUKERAK EZKUTATZEKO"
 
 msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "SAKATU BESTE 3 ALDIZ GARATZAILE-AUKERAK ERAKUSTEKO"
 
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
-msgstr ""
+msgstr "GARATZAILE-AUKERAK EZKUTATUTA DAUDE"
 
 msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr ""
+msgstr "GARATZAILE-AUKERAK SISTEMAREN EZARPENETAN DAUDE ORAIN"
 
 msgid "THEMES DOWNLOADER"
 msgstr "GAI-DESKARGATZAILEA"
@@ -4641,10 +4692,10 @@ msgid "Available"
 msgstr "Eskuragarri"
 
 msgid "RECOMMENDED THEMES"
-msgstr ""
+msgstr "GOMENDATUTAKO GAIAK"
 
 msgid "MORE THEMES"
-msgstr ""
+msgstr "GAI GEHIAGO"
 
 msgid "CURRENT THEME"
 msgstr "UNEKO GAIA"
@@ -4696,148 +4747,149 @@ msgid "Loading theme"
 msgstr "Gaia kargatzen"
 
 msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
+msgstr "BIDEO-IRTEERA ETA MODU HAU MANTENDU?"
 
 msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
+msgstr "ERANTZUTEN EZ BADUZU, AURREKORA ITZULIKO DA SEGUNDO BATZUETAN."
 
 msgid "KEEP"
-msgstr ""
+msgstr "MANTENDU"
 
 msgid "REVERT"
-msgstr ""
+msgstr "DESEGIN"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "METADATUAK GORDETZEN. ITXARON, MESEDEZ..."
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "IZEN HORI DUEN KARPETA BAT DAGO DAGOENEKO"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "IZEN HORI DUEN FITXATEGI BAT DAGO DAGOENEKO"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "BAIMENA UKATU DA: PAREKATU GAILU HAU BERRIRO"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "DESKARGAK HUTS EGIN DU"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "INSTALAZIOAK HUTS EGIN DU"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "JOKO HAU EZ DAGO ERABILGARRI ROMMEN"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "GAILU HAU EZ DAGO ROMMEKIN PAREKATUTA"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "EZIN IZAN DA KARPETA SORTU"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "JOKO HAU EZ DAGO ROMMEN"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM EZ DAGO KONFIGURATUTA"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "AZKEN SINKRONIZAZIOA"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "ROMM LIBURUTEGIA"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "BERTAN BEHERA UTZITA"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "SINKRONIZAZIOA ETEN DA"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "MULTIMEDIA BERRIRO DESKARGATU DA"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "SINKRONIZAZIOA BERTAN BEHERA UTZI DA"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "KONFIGURATU GABE"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "EZIN DA ZERBITZARIRA IRITSI"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "ZERBITZARIAREN ERANTZUNA EZ DA BALIOZKOA"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "SINKRONIZAZIOAK HUTS EGIN DU"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "JOKOAK SINKRONIZATZEN"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "JOKOAK EGUNERATZEN"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "EZIN IZAN DA LIBURUTEGIAREN CACHEA GORDE"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "SINKRONIZAZIOA OSATU GABE"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "ROMM LIBURUTEGIA EGUNERATU DA"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "ROMM BILDUMAK EGUNERATU DIRA"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA DESKARGATZEN"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "ROMM MULTIMEDIA DESKARGATU DA"
 
 msgid "BOX ART"
-msgstr ""
+msgstr "AZALA"
 
 msgid "IMAGE"
-msgstr ""
+msgstr "IRUDIA"
 
 msgid "LOGO"
-msgstr ""
+msgstr "LOGOA"
 
 msgid "THE IMAGES COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "EZIN IZAN DIRA IRUDIAK DESKARGATU"
 
 msgid "SEARCHING"
-msgstr ""
+msgstr "BILATZEN"
 
 msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
-msgstr ""
+msgstr "STEAMGRIDDBREN API GAKOA FALTA DA. JARRI HEMEN: SCRAPER -> KONTUAK."
 
 msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr ""
+msgstr "EZ DAGO JOKORIK STEAMGRIDDBN HONENTZAT:"
 
 msgid "SELECT THE GAME"
-msgstr ""
+msgstr "AUKERATU JOKOA"
 
 msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
+"EZ DAGO BILTZEKO EZER: AUKERATU ITURBURU BAT GUTXIENEZ BALIABIDE BATERAKO"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
+msgstr "AUKERATUTAKO SCRAPER BATEK ERE EZ DU SISTEMA HAU EZAGUTZEN"
 
 msgid "NAME"
-msgstr ""
+msgstr "IZENA"
 
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "DESKRIBAPENA"
 
 msgid "RELEASE DATE"
-msgstr ""
+msgstr "ARGITARATZE-DATA"
 
 msgid "DEVELOPER"
 msgstr "GARATZAILEA"
 
 msgid "PUBLISHER"
-msgstr ""
+msgstr "ARGITARATZAILEA"
 
 msgid "COMMUNITY RATING"
 msgstr "KOMUNITATEAREN BALORAZIOA"
@@ -4858,19 +4910,19 @@ msgid "MAP"
 msgstr "MAPA"
 
 msgid "TITLE SCREEN"
-msgstr ""
+msgstr "IZENBURU-PANTAILA"
 
 msgid "PHYSICAL MEDIA"
-msgstr ""
+msgstr "EUSKARRI FISIKOA"
 
 msgid "BEZEL (16:9)"
 msgstr "MARKOA (16:9)"
 
 msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
+msgstr "STEAMGRIDDBK API GAKOA UKATU DU"
 
 msgid "UNKNOWN YEAR"
-msgstr ""
+msgstr "URTE EZEZAGUNA"
 
 msgid "SCRAPING"
 msgstr "DATUAK BILTZEN"
@@ -4882,31 +4934,31 @@ msgid "SCRAPING FINISHED"
 msgstr "DATU-BILKETA AMAITU DA"
 
 msgid "BANNER"
-msgstr ""
+msgstr "BANNERRA"
 
 msgid "THE IMAGE COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "EZIN IZAN DA IRUDIA DESKARGATU"
 
 msgid "NO PICTURES FOUND IN STEAMGRIDDB"
-msgstr ""
+msgstr "EZ DAGO IRUDIRIK STEAMGRIDDBN"
 
 msgid "WHICH KIND OF PICTURE"
-msgstr ""
+msgstr "ZEIN IRUDI MOTA"
 
 msgid "NOT SAVED"
-msgstr ""
+msgstr "GORDE GABE"
 
 msgid "FROM A FILE"
-msgstr ""
+msgstr "FITXATEGI BATETIK"
 
 msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
+msgstr "EZIN IZAN DA IRUDIA GORDE"
 
 msgid "CHOOSE THE ICON"
-msgstr ""
+msgstr "AUKERATU IKONOA"
 
 msgid "CHOOSE THE BANNER"
-msgstr ""
+msgstr "AUKERATU BANNERRA"
 
 msgid "INVALID CREDENTIALS"
 msgstr "KREDENTZIAL BALIOGABEAK"
@@ -4915,381 +4967,385 @@ msgid "Points"
 msgstr "Puntuak"
 
 msgid "Local files"
-msgstr ""
+msgstr "Fitxategi lokalak"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "PANTAILA ALDATU NAHI DUZU?"
 
 msgid "The account is checked when you apply."
-msgstr ""
+msgstr "Kontua aplikatzean egiaztatzen da."
 
 msgid ""
 "For the profile and the achievements of a game: retroachievements.org, "
 "Settings, Keys."
 msgstr ""
+"Joko baten profilerako eta lorpenetarako: retroachievements.org, Settings, "
+"Keys."
 
 msgid "Configure from your phone"
-msgstr ""
+msgstr "Konfiguratu mugikorretik"
 
 msgid "Save & apply"
-msgstr ""
+msgstr "Gorde eta aplikatu"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Utzi"
 
 msgid "Unapplied changes"
-msgstr ""
+msgstr "Aplikatu gabeko aldaketak"
 
 msgid "Applying..."
-msgstr ""
+msgstr "Aplikatzen..."
 
 msgid "Set"
-msgstr ""
+msgstr "Ezarrita"
 
 msgid "Not set"
-msgstr ""
+msgstr "Ezarri gabe"
 
 msgid "Leave empty to keep it"
-msgstr ""
+msgstr "Utzi hutsik ez aldatzeko"
 
 msgid "Clear"
-msgstr ""
+msgstr "Garbitu"
 
 msgid "Will be cleared"
-msgstr ""
+msgstr "Garbitu egingo da"
 
 msgid "Undo"
-msgstr ""
+msgstr "Desegin"
 
 msgid "The page is closed: open the screen of the code again."
-msgstr ""
+msgstr "Orria itxi da: ireki berriro kodearen pantaila."
 
 msgid "The changes were not applied"
-msgstr ""
+msgstr "Aldaketak ez dira aplikatu"
 
 msgid "This menu has nothing to set from here."
-msgstr ""
+msgstr "Menu honek ez du hemendik doitzeko ezer."
 
 msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
 msgstr ""
+"EZ DAKIGU ZEIN EMULADORE ERABILTZEN DUEN JOKO HONEK, BERAZ EZIN DA EGUNERATU."
 
 msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
+msgstr "EZIN IZAN ZAIO RETROBOXI EMULADORE HONETAZ GALDETU."
 
 #, c-format
 msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
 msgstr ""
+"RETROBOXEK EZ DU INSTALATZAILERIK HONENTZAT: %s. BERAZ, EZIN DA EGUNERATU."
 
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
-msgstr ""
+msgstr "RETROSTATIONEN BERTSIO BERRI BAT DAGO"
 
 msgid "THERE IS A NEW VERSION OF RETROBOX"
-msgstr ""
+msgstr "RETROBOXEN BERTSIO BERRI BAT DAGO"
 
 msgid "NOT NOW"
-msgstr ""
+msgstr "ORAIN EZ"
 
 msgid "LOOKING FOR UPDATES"
-msgstr ""
+msgstr "EGUNERAKETAK BILATZEN"
 
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
-msgstr ""
+msgstr "EZIN IZAN DIRA BERTSIOAK IRAKURRI. SAIATU GEROAGO"
 
 msgid "RETROSTATION IS UP TO DATE"
-msgstr ""
+msgstr "RETROSTATION EGUNERATUTA DAGO"
 
 msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
-msgstr ""
+msgstr "RETROBOX EGUNERATUTA DAGO. SISTEMAREN GAINERAKOA EGUNERATU NAHI DUZU?"
 
 msgid "APPS"
-msgstr ""
+msgstr "APLIKAZIOAK"
 
 msgid "WEB APPS"
-msgstr ""
+msgstr "WEB APLIKAZIOAK"
 
 msgid "LINUX APPS"
-msgstr ""
+msgstr "LINUX APLIKAZIOAK"
 
 msgid "NO APPS"
-msgstr ""
+msgstr "EZ DAGO APLIKAZIORIK"
 
 msgid "SEARCH APPS"
-msgstr ""
+msgstr "BILATU APLIKAZIOAK"
 
 msgid "NO APPS FOUND"
-msgstr ""
+msgstr "EZ DA APLIKAZIORIK AURKITU"
 
 msgid "RUNNER OPTIONS"
-msgstr ""
+msgstr "RUNNERRAREN AUKERAK"
 
 msgid "LOOK"
-msgstr ""
+msgstr "ITXURA"
 
 msgid "SHOW HIDDEN APPS"
-msgstr ""
+msgstr "ERAKUTSI EZKUTATUTAKOAK"
 
 msgid "NAME, REVERSED"
-msgstr ""
+msgstr "IZENA, ALDERANTZIZ"
 
 msgid "CATEGORY"
-msgstr ""
+msgstr "KATEGORIA"
 
 msgid "LAST STARTED"
-msgstr ""
+msgstr "AZKENA IREKITAKOAK"
 
 msgid "MOST STARTED"
-msgstr ""
+msgstr "GEHIEN IREKITAKOAK"
 
 msgid "SORT BY"
-msgstr ""
+msgstr "ORDENATU"
 
 msgid "SHOW AS GRID"
-msgstr ""
+msgstr "ERAKUTSI SARETA GISA"
 
 msgid "SHOW AS LIST"
-msgstr ""
+msgstr "ERAKUTSI ZERRENDA GISA"
 
 msgid "COLUMNS OF THE GRID"
-msgstr ""
+msgstr "SARETAREN ZUTABEAK"
 
 msgid "SCREENSHOTS"
-msgstr ""
+msgstr "PANTAILA-ARGAZKIAK"
 
 msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
+msgstr "EZ DAGO PANTAILA-ARGAZKIRIK"
 
 msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgstr "PANTAILA-ARGAZKI HAU EZABATU?"
 
 msgid "GROUP BY"
-msgstr ""
+msgstr "MULTZOKATU"
 
 msgid "DATE"
-msgstr ""
+msgstr "DATA"
 
 msgid "GO TO DATE"
-msgstr ""
+msgstr "JOAN DATARA"
 
 msgid "RESUME"
-msgstr ""
+msgstr "BERRIRO EKIN"
 
 msgid "CLOSE APP"
-msgstr ""
+msgstr "ITXI APLIKAZIOA"
 
 msgid "CLOSE GAME"
-msgstr ""
+msgstr "ITXI JOKOA"
 
 msgid "FAVORITE"
 msgstr "GOGOKOA"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "LORPENAK"
 
 msgid "RETURN TO THE APP"
-msgstr ""
+msgstr "ITZULI APLIKAZIORA"
 
 msgid "SCROLL TEXT"
-msgstr ""
+msgstr "KORRITU TESTUA"
 
 msgid "NO TILES: PRESS START TO ADD SOME"
-msgstr ""
+msgstr "EZ DAGO LAUZARIK: SAKATU START BATEN BAT GEHITZEKO"
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
-msgstr ""
+msgstr "LAUZAK KENDU DIRA HAIEN FITXATEGIAK EZ ZEUDELAKO ONDO"
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
+msgstr "ORAINDIK EZ DA EZER JOKATU"
 
 msgid "APP"
-msgstr ""
+msgstr "APLIKAZIOA"
 
 msgid "NOTHING RUNNING"
-msgstr ""
+msgstr "EZ DAGO EZER IREKITA"
 
 msgctxt "a running application"
 msgid "NOW RUNNING"
-msgstr ""
+msgstr "ORAIN IREKITA"
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
+msgstr "ORAIN JOKATZEN"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
-msgstr ""
+msgstr "LASTERBIDE HAU EZ DAGO ERABILGARRI"
 
 msgid "MOVING THE TILE"
-msgstr ""
+msgstr "LAUZA MUGITZEN"
 
 msgid "RESIZING THE TILE"
-msgstr ""
+msgstr "LAUZAREN TAMAINA ALDATZEN"
 
 msgid "EDITING THE TILES"
-msgstr ""
+msgstr "LAUZAK EDITATZEN"
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
-msgstr ""
+msgstr "HOMEN BADAGO HONETARAKO LAUZA BAT"
 
 msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
+msgstr "LAUZA HAU EZIN DA KENDU"
 
 msgid "CHANGE THE PICTURE"
-msgstr ""
+msgstr "ALDATU IRUDIA"
 
 msgid "ALREADY PINNED TO HOME"
-msgstr ""
+msgstr "HOMEN FINKATUTA DAGO DAGOENEKO"
 
 msgid "PINNED TO HOME"
-msgstr ""
+msgstr "HOMEN FINKATU DA"
 
 msgid "ACCEPT"
-msgstr ""
+msgstr "ONARTU"
 
 msgid "RESIZE"
-msgstr ""
+msgstr "ALDATU TAMAINA"
 
 msgid "DONE"
-msgstr ""
+msgstr "EGINA"
 
 msgid "ADD"
-msgstr ""
+msgstr "GEHITU"
 
 msgid "SIDE"
-msgstr ""
+msgstr "ALDEA"
 
 msgid "PICTURE"
-msgstr ""
+msgstr "IRUDIA"
 
 msgid "EDIT (HOLD)"
-msgstr ""
+msgstr "EDITATU (EUTSI)"
 
 msgid "ADD WIDGET"
-msgstr ""
+msgstr "GEHITU WIDGETA"
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
+msgstr "GEHITU APLIKAZIO-LASTERBIDEA"
 
 msgid "WALLPAPERS"
-msgstr ""
+msgstr "HORMA-PAPERAK"
 
 msgid "HOME NAME"
-msgstr ""
+msgstr "HOMEREN IZENA"
 
 msgid "WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "SISTEMAREN HORMA-PAPERA"
 
 msgid "A FIXED WALLPAPER"
-msgstr ""
+msgstr "HORMA-PAPER FINKO BAT"
 
 msgid "CYCLE AT RANDOM"
-msgstr ""
+msgstr "TXANDAKATU AUSAZ"
 
 msgid "CYCLE IN ORDER"
-msgstr ""
+msgstr "TXANDAKATU ORDENAN"
 
 msgid "BACKGROUND"
-msgstr ""
+msgstr "ATZEKO PLANOA"
 
 msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
-msgstr ""
+msgstr "AUKERA HAU HORMA-PAPERA ALDATZEN DOANEAN BAKARRIK APLIKATZEN DA"
 
 msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
-msgstr ""
+msgstr "AUKERA HAU ATZEKO PLANO LEHENETSIARI BAKARRIK APLIKATZEN ZAIO"
 
 msgid "AUTOMATIC BACKGROUND COLOR"
-msgstr ""
+msgstr "ATZEKO PLANOAREN KOLORE AUTOMATIKOA"
 
 msgid "White with a light theme or with none, black with a dark theme."
-msgstr ""
+msgstr "Zuria gai argiarekin edo gairik gabe, beltza gai ilunarekin."
 
 msgid "DEFAULT BACKGROUND COLOR"
-msgstr ""
+msgstr "ATZEKO PLANO LEHENETSIAREN KOLOREA"
 
 msgid "DEFAULT BACKGROUND PATTERN"
-msgstr ""
+msgstr "ATZEKO PLANO LEHENETSIAREN EREDUA"
 
 msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "AUKERATU SISTEMAREN HORMA-PAPERA"
 
 msgid "CHOOSE THE WALLPAPER"
-msgstr ""
+msgstr "AUKERATU HORMA-PAPERA"
 
 msgid "FADE BETWEEN WALLPAPERS"
-msgstr ""
+msgstr "HORMA-PAPEREN ARTEKO TRANTSIZIOA"
 
 msgid "TIME EACH WALLPAPER STAYS"
-msgstr ""
+msgstr "HORMA-PAPER BAKOITZAREN DENBORA"
 
 msgid "KEN BURNS EFFECT (WHEN CYCLING)"
-msgstr ""
+msgstr "KEN BURNS EFEKTUA (TXANDAKATZEAN)"
 
 msgid "ANOTHER IMAGE..."
-msgstr ""
+msgstr "BESTE IRUDI BAT..."
 
 msgid "DIGITAL CLOCK"
-msgstr ""
+msgstr "ERLOJU DIGITALA"
 
 msgid "ANALOG CLOCK"
-msgstr ""
+msgstr "ERLOJU ANALOGIKOA"
 
 msgid "CONTINUE PLAYING"
-msgstr ""
+msgstr "JARRAITU JOKATZEN"
 
 msgid "WIDGETS OF ANDROID"
-msgstr ""
+msgstr "ANDROIDEN WIDGETAK"
 
 msgid "EMPTY CELL"
-msgstr ""
+msgstr "GELAXKA HUTSA"
 
 msgid "NO WIDGETS"
-msgstr ""
+msgstr "EZ DAGO WIDGETIK"
 
 msgid "THE WIDGET CANNOT BE ADDED"
-msgstr ""
+msgstr "EZIN DA WIDGETA GEHITU"
 
 msgid "THE WIDGET WAS NOT ADDED"
-msgstr ""
+msgstr "EZ DA WIDGETA GEHITU"
 
 msgid "MIN"
-msgstr ""
+msgstr "MIN"
 
 msgid "H"
-msgstr ""
+msgstr "H"
 
 msgid "STATISTICS"
-msgstr ""
+msgstr "ESTATISTIKAK"
 
 msgid "ALL SYSTEMS"
-msgstr ""
+msgstr "SISTEMA GUZTIAK"
 
 msgid "TOP"
-msgstr ""
+msgstr "TOP"
 
 msgid "ENTRIES IN THE LISTS"
-msgstr ""
+msgstr "ZERRENDETAKO SARRERAK"
 
 msgid "PLAY TIME"
-msgstr ""
+msgstr "JOKO-DENBORA"
 
 msgid "AVERAGE"
-msgstr ""
+msgstr "BATEZ BESTE"
 
 msgid "LAUNCHES"
-msgstr ""
+msgstr "PARTIDAK"
 
 msgid "GAMES PLAYED"
-msgstr ""
+msgstr "JOKATUTAKO JOKOAK"
 
 msgid "MOST PLAYED"
-msgstr ""
+msgstr "GEHIEN JOKATUTAKOAK"
 
 msgid "RECENTLY PLAYED"
-msgstr ""
+msgstr "DUELA GUTXI JOKATUTAKOAK"
 
 msgid "TIME BY SYSTEM"
-msgstr ""
+msgstr "DENBORA SISTEMAKO"
 
 msgid "MOST LAUNCHED"
-msgstr ""
+msgstr "GEHIEN IREKITAKOAK"
 
 msgid "SYSTEM INFO"
 msgstr "SISTEMAREN INFORMAZIOA"
@@ -5344,77 +5400,77 @@ msgstr "NABIGAZIO-BARRA"
 msgid ""
 "UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
 "DATE."
-msgstr ""
+msgstr "SISTEMA EGUNERATU? RETROBOX ETA SISTEMAREN PROGRAMAK EGUNERATUKO DIRA."
 
 msgid "UPDATING THE SYSTEM..."
-msgstr ""
+msgstr "SISTEMA EGUNERATZEN..."
 
 msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr ""
+msgstr "EZIN IZAN DA SISTEMA EGUNERATU"
 
 msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
-msgstr ""
+msgstr "SISTEMA EGUNERATUTA DAGO. BERRABIARAZI ALDATU DENA ERABILTZEKO."
 
 #, c-format
 msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
+msgstr "EZIN IZAN DA %s DESKARGATU"
 
 #, c-format
 msgid "DOWNLOADING %s..."
-msgstr ""
+msgstr "%s DESKARGATZEN..."
 
 #, c-format
 msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
+msgstr "%s BERRIRO INSTALATU? EGUNERATU EGINGO DA."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
-msgstr ""
+msgstr "%s BERRIRO INSTALATZEN..."
 
 #, c-format
 msgid "COULD NOT UPDATE %s"
-msgstr ""
+msgstr "EZIN IZAN DA %s EGUNERATU"
 
 #, c-format
 msgid "%s IS UP TO DATE"
-msgstr ""
+msgstr "%s EGUNERATUTA DAGO"
 
 #, c-format
 msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
+msgstr "%s EZ DAGO INSTALATUTA. ORAIN INSTALATU?"
 
 #, c-format
 msgid "INSTALLING %s..."
-msgstr ""
+msgstr "%s INSTALATZEN..."
 
 #, c-format
 msgid "COULD NOT INSTALL %s"
-msgstr ""
+msgstr "EZIN IZAN DA %s INSTALATU"
 
 #, c-format
 msgid "%s IS INSTALLED"
-msgstr ""
+msgstr "%s INSTALATUTA DAGO"
 
 msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
+msgstr "EZIN IZAN DA INSTALATZAILEA EXEKUTATU."
 
 #, c-format
 msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
+msgstr "INSTALATZAILEA AMAITU DA, BAINA %s EZ DAGO."
 
 #, c-format
 msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
+msgstr "INSTALATZAILEA EGOERA HONEKIN AMAITU DA: %s."
 
 #, c-format
 msgid "LOG: %s"
-msgstr ""
+msgstr "ERREGISTROA: %s"
 
 msgid "TYPE FOR THE INSTALLER"
-msgstr ""
+msgstr "IDATZI INSTALATZAILEARENTZAT"
 
 msgid "TYPE"
-msgstr ""
+msgstr "IDATZI"
 
 msgid "Full"
 msgstr "Osoa"
@@ -5429,22 +5485,22 @@ msgid "Basic"
 msgstr "Oinarrizkoa"
 
 msgid "AN APP IS ALREADY RUNNING"
-msgstr ""
+msgstr "APLIKAZIO BAT IREKITA DAGO DAGOENEKO"
 
 msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
+msgstr "JOKO BAT IREKITA DAGO DAGOENEKO"
 
 msgid "QUIT IT AND START THE NEW ONE?"
-msgstr ""
+msgstr "ITXI ETA BERRIA IREKI?"
 
 msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
+msgstr "JOKOA EZ DAGO ERABILGARRI"
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
+msgstr "IREKITA ZEGOEN APLIKAZIOA EZ DA ITXI"
 
 msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
+msgstr "IREKITA ZEGOEN JOKOA EZ DA ITXI"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -5465,7 +5521,7 @@ msgstr ""
 "HALA ERE ABIARAZI NAHI DUZU?"
 
 msgid "THE APP COULD NOT BE STARTED"
-msgstr ""
+msgstr "EZIN IZAN DA APLIKAZIOA IREKI"
 
 msgid "Loading gamelists"
 msgstr "Joko-zerrendak kargatzen"
@@ -5500,15 +5556,15 @@ msgstr "Ez da sarrerarik aurkitu"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s EZ DAGO LINEAN"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : EZ DAGO EZER ERREPRODUZITZEKO ZERRENDA HONETAN"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s EZ DA ERANTZUTEN ARI"
 
 #, c-format
 msgid "%s connected"
@@ -5634,7 +5690,7 @@ msgid "EDIT"
 msgstr "EDITATU"
 
 msgid "MUTED"
-msgstr ""
+msgstr "SOINURIK GABE"
 
 msgid "WELCOME"
 msgstr "ONGI ETORRI"

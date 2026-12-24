@@ -14,25 +14,25 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
-msgstr ""
+msgstr "ESCOLLE PRIMEIRO O CARTAFOL DAS ROMS"
 
 msgid "THE GAME COULD NOT BE WRITTEN"
-msgstr ""
+msgstr "NON SE PUIDO GARDAR O XOGO"
 
 msgid "IS NOT INSTALLED"
-msgstr ""
+msgstr "NON ESTÁ INSTALADO"
 
 msgid "THE EMULATOR COULD NOT BE STARTED"
-msgstr ""
+msgstr "NON SE PUIDO ABRIR O EMULADOR"
 
 msgid "THE GAME HAS NO SYSTEM"
-msgstr ""
+msgstr "O XOGO NON TEN SISTEMA"
 
 msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
-msgstr ""
+msgstr "ESTE EMULADOR NON SE PODE ABRIR EN ANDROID"
 
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
-msgstr ""
+msgstr "ESCOLLE OUTRO NAS OPCIÓNS DO XOGO OU DO SISTEMA"
 
 msgid "Checking for latest upgrade script..."
 msgstr "Comprobando o último script de actualización…"
@@ -41,37 +41,41 @@ msgid "Extracting"
 msgstr "Extraendo"
 
 msgid "CHECKING FOR UPDATES"
-msgstr ""
+msgstr "BUSCANDO ACTUALIZACIÓNS"
 
 msgid ""
 "RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
 "ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
 msgstr ""
+"RETROSTATION NECESITA PERMISO PARA INSTALAR ACTUALIZACIÓNS. ABRE OS AXUSTES "
+"DE ANDROID PARA PERMITIR A INSTALACIÓN DESDE ESTA ORIXE E TÉNTAO DE NOVO."
 
 msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr ""
+msgstr "NON HAI NINGUNHA VERSIÓN NOVA DE RETROSTATION."
 
 msgid ""
 "COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
 msgstr ""
+"NON SE PUIDO DESCARGAR OU INICIAR A ACTUALIZACIÓN. COMPROBA A REDE E TÉNTAO "
+"DE NOVO."
 
 msgid "The list of content could not be read."
-msgstr ""
+msgstr "Non se puido ler a lista de contido."
 
 msgid "Searching for controllers..."
-msgstr ""
+msgstr "Buscando mandos..."
 
 #, c-format
 msgid "Pairing %s..."
-msgstr ""
+msgstr "Emparellando %s..."
 
 #, c-format
 msgid "%s paired"
-msgstr ""
+msgstr "%s emparellado"
 
 #, c-format
 msgid "Could not pair %s"
-msgstr ""
+msgstr "Non se puido emparellar %s"
 
 msgid "all games"
 msgstr "todos os xogos"
@@ -164,7 +168,7 @@ msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "PAQUETE ELIMINADO CORRECTAMENTE"
 
 msgid "OPEN SETTINGS"
-msgstr ""
+msgstr "ABRIR OS AXUSTES"
 
 msgid "CANCEL"
 msgstr "CANCELAR"
@@ -248,7 +252,7 @@ msgid "SPINNER"
 msgstr "SPINNER"
 
 msgid "DOWNLOADED"
-msgstr ""
+msgstr "DESCARGADO"
 
 msgid "HAVING MEDIAS"
 msgstr "TEÑEN MEDIOS"
@@ -365,16 +369,16 @@ msgid "DISLIKED"
 msgstr "NON GUSTA"
 
 msgid "CLOSING PREVIOUS GAME..."
-msgstr ""
+msgstr "PECHANDO O XOGO ANTERIOR..."
 
 msgid "CLOSING GAME..."
-msgstr ""
+msgstr "PECHANDO O XOGO..."
 
 msgid "CLOSE THE RUNNING APP?"
-msgstr ""
+msgstr "PECHAR A APLICACIÓN ABERTA?"
 
 msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
+msgstr "PECHAR O XOGO ABERTO?"
 
 msgid "YES"
 msgstr "SI"
@@ -383,25 +387,25 @@ msgid "NO"
 msgstr "NON"
 
 msgid "LOADING GAMELISTS"
-msgstr ""
+msgstr "CARGANDO AS LISTAS DE XOGOS"
 
 msgid "THE GAMES ARE STILL BEING LOADED"
-msgstr ""
+msgstr "OS XOGOS AÍNDA SE ESTÁN A CARGAR"
 
 msgid "THERE ARE NO GAMES"
-msgstr ""
+msgstr "NON HAI XOGOS"
 
 msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
-msgstr ""
+msgstr "O ESCÁNER MULTIMEDIA DE ANDROID NON REMATOU COA TARXETA"
 
 msgid "WAIT FOR WHAT IS RUNNING TO END"
-msgstr ""
+msgstr "AGARDA A QUE REMATE O QUE SE ESTÁ A EXECUTAR"
 
 msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
-msgstr ""
+msgstr "A LISTA DE SISTEMAS NON ESTÁ OU NON SE PODE LER"
 
 msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
-msgstr ""
+msgstr "NINGÚN SISTEMA TEN XOGOS: COMPROBA OS CARTAFOLES DA LISTA DE SISTEMAS"
 
 msgid "Name"
 msgstr "Nome"
@@ -470,22 +474,22 @@ msgid "enter path to box"
 msgstr "insire camiño á caixa"
 
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 msgid "enter path to icon"
-msgstr ""
+msgstr "escribe a ruta da icona"
 
 msgid "Screenshot"
-msgstr ""
+msgstr "Captura"
 
 msgid "enter path to screenshot"
-msgstr ""
+msgstr "escribe a ruta da captura"
 
 msgid "Physical media"
-msgstr ""
+msgstr "Soporte físico"
 
 msgid "enter path to physical media"
-msgstr ""
+msgstr "escribe a ruta do soporte físico"
 
 msgid "Fan art"
 msgstr "Deseño non oficial"
@@ -690,24 +694,26 @@ msgstr ""
 "retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
+msgstr "NON SE PUIDO XERAR A LISTA DE SISTEMAS:"
 
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
+msgstr "O CARTAFOL DAS ROMS SERÁ:"
 
 msgid ""
 "THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
 "LOADED. CONTINUE?"
 msgstr ""
+"VOLVERASE XERAR A LISTA DE SISTEMAS (ES_SYSTEMS.CFG) E CARGARANSE OS XOGOS. "
+"CONTINUAR?"
 
 msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
+msgstr "NON SE PUIDO ABRIR O SELECTOR DE CARTAFOLES"
 
 msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
+msgstr "ESE CARTAFOL NON SE PODE USAR:"
 
 msgid "ROMS FOLDER"
-msgstr ""
+msgstr "CARTAFOL DE ROMS"
 
 msgid "Collections"
 msgstr "Coleccións"
@@ -782,7 +788,7 @@ msgid "ACCEPT RESULT"
 msgstr "ACEPTAR RESULTADO"
 
 msgid "SCROLL"
-msgstr ""
+msgstr "DESPRAZAR"
 
 msgid "ZOOM"
 msgstr "AUMENTAR"
@@ -791,7 +797,7 @@ msgid "CLOSE"
 msgstr "PECHAR"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
+msgstr "OS LOGROS NECESITAN A TÚA CLAVE DA API WEB"
 
 msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "AXUSTES DE RETROLOGROS"
@@ -800,29 +806,29 @@ msgid "PLEASE WAIT"
 msgstr "PRÉGASE AGARDAR"
 
 msgid "UNLOCKED"
-msgstr ""
+msgstr "DESBLOQUEADOS"
 
 msgid "LOCKED"
-msgstr ""
+msgstr "BLOQUEADOS"
 
 msgid "HARDCORE MODE"
 msgstr "MODO EXTREMO"
 
 msgid "POINTS"
-msgstr ""
+msgstr "PUNTOS"
 
 #, c-format
 msgid "%d%% complete"
 msgstr "%d%% completado"
 
 msgid "PTS"
-msgstr ""
+msgstr "PTS"
 
 msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "ESTE XOGO AÍNDA NON TEN LOGROS"
 
 msgid "SECTION"
-msgstr ""
+msgstr "SECCIÓN"
 
 msgid "LAUNCH"
 msgstr "INICIAR"
@@ -831,105 +837,113 @@ msgid "BACK"
 msgstr "VOLVER"
 
 msgid "ACCESS TO ALL THE FILES"
-msgstr ""
+msgstr "ACCESO A TODOS OS FICHEIROS"
 
 msgid "Android only lets the two folders below be read with it"
-msgstr ""
+msgstr "Sen el, Android non deixa ler os dous cartafoles de abaixo"
 
 msgid "HOME APP"
-msgstr ""
+msgstr "APLICACIÓN DE INICIO"
 
 msgid "The home button of the device comes back here, from any emulator"
-msgstr ""
+msgstr "O botón de inicio do dispositivo volve aquí, desde calquera emulador"
 
 msgid "POWER MENU"
-msgstr ""
+msgstr "MENÚ DE APAGADO"
 
 msgid ""
 "The power button of the dock shows the power menu of Android. It is in the "
 "accessibility settings"
 msgstr ""
+"O botón de apagado do dock mostra o menú de apagado de Android. Está nos "
+"axustes de accesibilidade"
 
 msgid "USAGE ACCESS"
-msgstr ""
+msgstr "ACCESO AOS DATOS DE USO"
 
 msgid "To know how long a game was played and whether it is still open"
-msgstr ""
+msgstr "Para saber canto se xogou a un xogo e se segue aberto"
 
 msgid "INSTALL UPDATES"
-msgstr ""
+msgstr "INSTALAR ACTUALIZACIÓNS"
 
 msgid "The new versions are installed from the frontend itself"
-msgstr ""
+msgstr "As versións novas instálanse desde o propio frontend"
 
 msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
-msgstr ""
+msgstr "NON SE PUIDERON ABRIR OS AXUSTES DO SISTEMA"
 
 msgid "ASKING FOR ROOT ACCESS..."
-msgstr ""
+msgstr "PEDINDO ACCESO ROOT..."
 
 msgid "THE ROOT ACCESS WAS NOT GIVEN"
-msgstr ""
+msgstr "NON SE CONCEDEU O ACCESO ROOT"
 
 msgid "PREPARING THE DATA FOLDER..."
-msgstr ""
+msgstr "PREPARANDO O CARTAFOL DE DATOS..."
 
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
-msgstr ""
+msgstr "PRIMEIRO FAI FALTA O ACCESO A TODOS OS FICHEIROS"
 
 msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr ""
+msgstr "ACTIVA O MENÚ DE APAGADO DE RETROSTATION EN ACCESIBILIDADE"
 
 msgid ""
 "IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
 "ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
 msgstr ""
+"SE ANDROID O DENEGA, VAI Á INFO DA APP, PREME OS TRES PUNTOS E PERMITE OS "
+"AXUSTES RESTRINXIDOS. DESPOIS TÉNTAO OUTRA VEZ."
 
 msgid "ACCESSIBILITY"
-msgstr ""
+msgstr "ACCESIBILIDADE"
 
 msgid "APP INFO"
-msgstr ""
+msgstr "INFO DA APP"
 
 msgid "WELCOME TO RETROSTATION"
-msgstr ""
+msgstr "DÁMOSCHE A BENVIDA A RETROSTATION"
 
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
+msgstr "PERMISOS E CARTAFOLES"
 
 msgid "CONTINUE"
-msgstr ""
+msgstr "CONTINUAR"
 
 msgid "PERMISSIONS"
-msgstr ""
+msgstr "PERMISOS"
 
 msgid "ROOT MODE"
-msgstr ""
+msgstr "MODO ROOT"
 
 msgid ""
 "To know which game is open, to resume it and to close it. The home screen "
 "follows on the next start"
 msgstr ""
+"Para saber que xogo está aberto, retomalo e pechalo. A pantalla de inicio "
+"cambia no seguinte arranque"
 
 msgid ""
 "This device has no root access. It is not needed, but the open games cannot "
 "be resumed nor closed from here"
 msgstr ""
+"Este dispositivo non ten acceso root. Non fai falta, pero os xogos abertos "
+"non se poden retomar nin pechar desde aquí"
 
 msgid "FOLDERS"
-msgstr ""
+msgstr "CARTAFOLES"
 
 msgid "NOT SET"
-msgstr ""
+msgstr "SEN ESCOLLER"
 
 msgid "DATA FOLDER"
-msgstr ""
+msgstr "CARTAFOL DE DATOS"
 
 msgid "Music, themes and wallpapers"
-msgstr ""
+msgstr "Música, temas e fondos de pantalla"
 
 msgid "Inside the app"
-msgstr ""
+msgstr "Dentro da aplicación"
 
 msgid "BACKUP USER DATA"
 msgstr "COPIA DE SEGURANZA DOS DATOS DE USUARIO"
@@ -1169,13 +1183,13 @@ msgid "CUSTOM GAME COLLECTIONS"
 msgstr "COLECCIÓNS DE XOGOS PERSONALIZADOS"
 
 msgid "Unable to download"
-msgstr ""
+msgstr "Non se puido descargar"
 
 msgid "File not found"
-msgstr ""
+msgstr "Ficheiro non atopado"
 
 msgid "Unsupported document"
-msgstr ""
+msgstr "Documento non compatible"
 
 msgid "ON"
 msgstr "ACTIVADO"
@@ -1184,10 +1198,10 @@ msgid "OFF"
 msgstr "APAGADO"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "Non soa nada"
 
 msgid "LIVE"
-msgstr ""
+msgstr "EN DIRECTO"
 
 msgid "CONTROL CENTER"
 msgstr "CENTRO DE CONTROL"
@@ -1199,16 +1213,16 @@ msgid "SELECT"
 msgstr "SELECCIONAR"
 
 msgid "CONNECT A CONTROLLER"
-msgstr ""
+msgstr "CONECTA UN MANDO"
 
 msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "OU TOCA A PANTALLA PARA SEGUIR SEN MANDO"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
-msgstr ""
+msgstr "OS BLUETOOTH EMPARÉLLANSE SOS: PONOS EN MODO DE EMPARELLAMENTO"
 
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "OU PREME CALQUERA TECLA PARA SEGUIR SEN MANDO"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AXUSTES DO MANDO"
@@ -1388,10 +1402,10 @@ msgid "DISPLAY OPTIONS"
 msgstr "OPCIÓNS DE PANTALLA"
 
 msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
+msgstr "PEDIR UN MANDO SE NON HAI NINGÚN"
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
+msgstr "Desactívao para usar o teclado, o rato ou a pantalla táctil"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "AMOSAR NOTIFICACIÓNS DO MANDO"
@@ -1489,7 +1503,7 @@ msgstr ""
 "PREME O BOTÓN SUR PARA CONFIRMAR CANDO REMATES."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
+msgstr "NON DISPOÑIBLE CUN XOGO ABERTO"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -1502,7 +1516,7 @@ msgid "FROM BATTERY LEVEL"
 msgstr ""
 
 msgid "COLOR"
-msgstr ""
+msgstr "COR"
 
 msgid "EFFECT"
 msgstr ""
@@ -1749,13 +1763,13 @@ msgid "SCREENSHOTS FOLDER"
 msgstr "CARTAFOL INSTANTÁNEAS"
 
 msgid "MONTH"
-msgstr ""
+msgstr "MES"
 
 msgid "DECADE"
-msgstr ""
+msgstr "DÉCADA"
 
 msgid "GO"
-msgstr ""
+msgstr "IR"
 
 msgid "ZOOM IN"
 msgstr "ACHEGAR"
@@ -1794,7 +1808,7 @@ msgid "GAME"
 msgstr "XOGO"
 
 msgid "INFO"
-msgstr ""
+msgstr "INFO"
 
 msgid "SAVESTATES"
 msgstr "GARDAR PROGRESOS"
@@ -1830,16 +1844,16 @@ msgid "FIND SIMILAR GAMES..."
 msgstr "ATOPAR XOGOS SIMILARES…"
 
 msgid "DOWNLOAD FROM ROMM"
-msgstr ""
+msgstr "DESCARGAR DE ROMM"
 
 msgid "GAME DOWNLOADED"
-msgstr ""
+msgstr "XOGO DESCARGADO"
 
 msgid "TAKE OUT OF THE GAMES"
-msgstr ""
+msgstr "QUITAR DOS XOGOS"
 
 msgid "DELETE APP"
-msgstr ""
+msgstr "BORRAR APLICACIÓN"
 
 msgid "DELETE ITEM"
 msgstr "BORRAR ELEMENTO"
@@ -1848,20 +1862,24 @@ msgid "DELETE GAME"
 msgstr "BORRAR XOGO"
 
 msgid "THIS APP IS RUNNING"
-msgstr ""
+msgstr "ESTA APLICACIÓN ESTÁ ABERTA"
 
 msgid "THIS GAME IS RUNNING"
-msgstr ""
+msgstr "ESTE XOGO ESTÁ ABERTO"
 
 msgid ""
 "THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
 "IT IS NOT UNINSTALLED."
 msgstr ""
+"A APLICACIÓN DEIXARÁ DE SER UN XOGO E VOLVERÁ AO CAIXÓN.\n"
+"NON SE DESINSTALA."
 
 msgid ""
 "THIS WILL DELETE THE APP AND ITS PICTURES!\n"
 "ARE YOU SURE?"
 msgstr ""
+"BORRARANSE A APLICACIÓN E AS SÚAS IMAXES!\n"
+"SEGURO?"
 
 msgid ""
 "THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
@@ -1913,25 +1931,25 @@ msgid "DELETE COLLECTION"
 msgstr "BORRAR COLECCIÓN"
 
 msgid "SHOW IN THE APPS"
-msgstr ""
+msgstr "AMOSAR NAS APLICACIÓNS"
 
 msgid "HIDE FROM THE APPS"
-msgstr ""
+msgstr "AGOCHAR DAS APLICACIÓNS"
 
 msgid "SCRAPE APP"
-msgstr ""
+msgstr "AUDITAR APLICACIÓN"
 
 msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
+msgstr "NON SE PUIDO ABRIR A INFORMACIÓN DA APLICACIÓN"
 
 msgid "MARK AS GAME"
-msgstr ""
+msgstr "MARCAR COMO XOGO"
 
 msgid "UNINSTALL APP"
-msgstr ""
+msgstr "DESINSTALAR APLICACIÓN"
 
 msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
+msgstr "NON SE PUIDO DESINSTALAR A APLICACIÓN"
 
 msgid "SCRAPE"
 msgstr "AUDITAR"
@@ -1946,7 +1964,7 @@ msgid "ADVANCED GAME OPTIONS"
 msgstr "OPCIÓNS AVANZADAS DO XOGO"
 
 msgid "PIN TO HOME"
-msgstr ""
+msgstr "FIXAR EN HOME"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITAR CARTAFOL DOS METADATOS"
@@ -2223,7 +2241,7 @@ msgid "CONTINUE?"
 msgstr ""
 
 msgid "ANDROID"
-msgstr ""
+msgstr "ANDROID"
 
 msgid "ANDROID STORAGE SIZE"
 msgstr ""
@@ -2244,7 +2262,7 @@ msgid "SETTINGS AND BIOS ONLY"
 msgstr ""
 
 msgid "NOTHING"
-msgstr ""
+msgstr "NADA"
 
 msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
 msgstr ""
@@ -2471,10 +2489,10 @@ msgid "MAIN MENU"
 msgstr "MENÚ PRINCIPAL"
 
 msgid "ANDROID SETTINGS"
-msgstr ""
+msgstr "AXUSTES DE ANDROID"
 
 msgid "OPEN GAME"
-msgstr ""
+msgstr "XOGO ABERTO"
 
 msgid "GAME SETTINGS"
 msgstr "AXUSTES DO XOGO"
@@ -2513,10 +2531,10 @@ msgid "NETPLAY SETTINGS"
 msgstr "AXUSTES DE XOGO EN REDE"
 
 msgid "ENABLE ROMM INTEGRATION"
-msgstr ""
+msgstr "ACTIVAR A INTEGRACIÓN CON ROMM"
 
 msgid "ROMM"
-msgstr ""
+msgstr "ROMM"
 
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "ESTASE AUDITANDO. QUERES DETELO PROCESO?"
@@ -2622,7 +2640,7 @@ msgid "Current setting"
 msgstr "Axuste actual"
 
 msgid "MAINTENANCE"
-msgstr ""
+msgstr "MANTEMENTO"
 
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "LIMPA AS LISTAXES DE XOGOS E ELIMINA MEDIOS NON USADOS"
@@ -2656,7 +2674,7 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "ATOPA TODOS OS XOGOS CON XOGO EN REDE/LOGROS"
 
 msgid "GAMES"
-msgstr ""
+msgstr "XOGOS"
 
 msgid "SCRAPER"
 msgstr "AUDITADOR"
@@ -2843,26 +2861,27 @@ msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "INICIA ESTE XOGO NO COMEZO DO SISTEMA"
 
 msgid "Runner"
-msgstr ""
+msgstr "Runner"
 
 msgid "UPDATES"
-msgstr ""
+msgstr "ACTUALIZACIÓNS"
 
 msgid "CHECK FOR UPDATES"
 msgstr "BUSCAR ACTUALIZACIÓNS"
 
 msgid "CHECK FOR UPDATES AT STARTUP"
-msgstr ""
+msgstr "BUSCAR ACTUALIZACIÓNS AO INICIAR"
 
 msgid "Says when there is a new version. Nothing is installed without asking."
-msgstr ""
+msgstr "Avisa cando hai unha versión nova. Non se instala nada sen preguntar."
 
 msgid "ALLOW PRERELEASES"
-msgstr ""
+msgstr "PERMITIR VERSIÓNS PREVIAS"
 
 msgid ""
 "Also the versions that are still being tested: newer, but they may fail."
 msgstr ""
+"Tamén as versións que aínda están a probas: máis novas, pero poden fallar."
 
 msgid "DOWNLOADS"
 msgstr "DESCARGAS"
@@ -2916,20 +2935,20 @@ msgid "DOWNLOAD STATUS"
 msgstr "ESTADO DA DESCARGA"
 
 msgid "ALREADY CONNECTED"
-msgstr ""
+msgstr "XA ESTÁ CONECTADO"
 
 msgid "CONNECTED"
 msgstr "CONECTADO"
 
 #, c-format
 msgid "UNABLE TO CONNECT TO '%s'"
-msgstr ""
+msgstr "NON SE PUIDO CONECTAR A '%s'"
 
 msgid "WI-FI NETWORKS"
-msgstr ""
+msgstr "REDES WIFI"
 
 msgid "ADD A WI-FI NETWORK"
-msgstr ""
+msgstr "ENGADIR UNHA REDE WIFI"
 
 msgid "WI-FI SSID"
 msgstr "SSID DA WI-FI"
@@ -2938,7 +2957,7 @@ msgid "WI-FI KEY"
 msgstr "CLAVE DA WI-FI"
 
 msgid "USE"
-msgstr ""
+msgstr "USAR"
 
 msgid "IP ADDRESS"
 msgstr "DIRECCIÓN IP"
@@ -2950,7 +2969,7 @@ msgid "SHOW NETWORK INDICATOR"
 msgstr "AMOSAR INDICADOR DE REDE"
 
 msgid "PLANE MODE"
-msgstr ""
+msgstr "MODO AVIÓN"
 
 msgid "HOSTNAME"
 msgstr "NOME DO EQUIPO"
@@ -2989,10 +3008,10 @@ msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DE FONDO"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "FICHEIROS LOCAIS"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "FONTE DA MÚSICA"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "AMOSAR TÍTULOS DE CANCIÓNS"
@@ -3028,28 +3047,28 @@ msgid "ACCOUNT"
 msgstr "CONTA"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "VINCULAR CONTA"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "O SERVIZO NON RESPONDEU"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "VINCULADA COMO"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "DESVINCULAR CONTA"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "DESVINCULAR ESTA CONTA?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "REPRODUCIÓN"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "LISTA DE REPRODUCIÓN"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "PISTA SEGUINTE"
 
 msgid "SERVICES"
 msgstr "SERVIZOS"
@@ -3151,12 +3170,14 @@ msgid "OVERSCAN"
 msgstr "SOBREESCANEADO"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "TARXETA GRÁFICA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"A tarxeta coa que se debuxan EmulationStation e os xogos. A pantalla segue "
+"na tarxeta á que está conectada."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR O REPRODUCTOR OMX (ACELERADO POR HARDWARE)"
@@ -3184,6 +3205,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"CREAR UN FICHEIRO DE SOPORTE? INCLÚE REXISTROS, FICHEIROS DE CONFIGURACIÓN E "
+"INFORMACIÓN DO SISTEMA (OS CONTRASINAIS AGÓCHANSE)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3239,20 +3262,22 @@ msgstr ""
 "mesmo nome de ficheiro para usar."
 
 msgid "HOME"
-msgstr ""
+msgstr "HOME"
 
 msgid "HOME VIEW"
-msgstr ""
+msgstr "VISTA HOME"
 
 msgid ""
 "A first screen with tiles, the apps, the screenshots and the statistics."
 msgstr ""
+"Unha primeira pantalla con mosaicos, as aplicacións, as capturas e as "
+"estatísticas."
 
 msgid "RESET TILES"
-msgstr ""
+msgstr "RESTABLECER MOSAICOS"
 
 msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr ""
+msgstr "OS MOSAICOS VOLVERÁN SER OS INICIAIS. SEGURO?"
 
 msgid "USER INTERFACE"
 msgstr "INTERFACE DE USUARIO"
@@ -3270,7 +3295,7 @@ msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "AGOCHAR EMULATIONSTATION MENTRES SE XOGA"
 
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
-msgstr ""
+msgstr "MANTER EMULATIONSTATION ABERTO DETRÁS DO XOGO"
 
 msgid "COMPLETE QUIT MENU"
 msgstr "SAÍR AO MENÚ"
@@ -3298,15 +3323,17 @@ msgstr ""
 "auditada, aumenta o tempo de arranque"
 
 msgid "DIRECTORY DEPTH TO INDEX"
-msgstr ""
+msgstr "NIVEIS DE CARTAFOLES QUE SE LEN"
 
 msgid "UNLIMITED"
-msgstr ""
+msgstr "SEN LÍMITE"
 
 msgid ""
 "Maximum depth scanned inside each ROM folder, to ignore subfolders with many "
 "files."
 msgstr ""
+"Ata que nivel se len os cartafoles de ROMs, para non entrar en subcartafoles "
+"con moitos ficheiros."
 
 msgid "ASYNC IMAGE LOADING"
 msgstr "CARGA DE IMAXES ASÍNCRONA"
@@ -3327,7 +3354,7 @@ msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "REQUÍRISE REINICIAR PARA APLICAR A NOVA CONFIGURACIÓN"
 
 msgid "LANGUAGE OF THE SYSTEM"
-msgstr ""
+msgstr "IDIOMA DO SISTEMA"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "DISPOSICIÓN DO TECLADO"
@@ -3385,35 +3412,36 @@ msgid "Do you want to proceed?"
 msgstr "Queres seguir?"
 
 msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
+msgstr "CONFIGURAR DESDE O MÓBIL"
 
 msgid "KODI INTEGRATION"
-msgstr ""
+msgstr "INTEGRACIÓN CON KODI"
 
 msgid "HARDWARE"
 msgstr "HARDWARE"
 
 msgid "BATTERY CHARGING"
-msgstr ""
+msgstr "CARGA DA BATERÍA"
 
 msgid "FAST"
-msgstr ""
+msgstr "RÁPIDA"
 
 msgid "STANDARD"
-msgstr ""
+msgstr "NORMAL"
 
 msgid "LONG LIFE"
-msgstr ""
+msgstr "LARGA DURACIÓN"
 
 #, c-format
 msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
+"A de larga duración carga ata un 80 % para que a batería se desgaste menos."
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
+msgstr "Escolle a pantalla principal. As demais apáganse."
 
 msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
+msgstr "Cambia a resolución da pantalla. A sesión reiníciase para aplicala."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Estabelece a resolución da pantalla para emulationsatation."
@@ -3429,14 +3457,14 @@ msgstr ""
 "As opcións dispoñíbeis poden cambiar dependendo da saída de audio actual."
 
 msgid "HDR"
-msgstr ""
+msgstr "HDR"
 
 msgid "Allows HDR content such as Moonlight HDR streams to the display."
-msgstr ""
+msgstr "Permite que chegue á pantalla contido HDR, como o de Moonlight."
 
 msgid ""
 "Lets the display follow the frame rate. Turn off if the screen flickers."
-msgstr ""
+msgstr "A pantalla segue os fotogramas por segundo. Desactívao se parpadea."
 
 msgid "BOOT SPLASH"
 msgstr "PANTALLA DE ARRANQUE"
@@ -3653,7 +3681,7 @@ msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "TES QUE APLICAR O TEMA ANTES DE EDITAR A SÚA CONFIGURACIÓN"
 
 msgid "THERE IS NO THEME TO CONFIGURE HERE"
-msgstr ""
+msgstr "AQUÍ NON HAI NINGÚN TEMA QUE CONFIGURAR"
 
 msgid "THEME CONFIGURATION"
 msgstr "CONFIGURACIÓN DO TEMA"
@@ -3665,13 +3693,13 @@ msgid "APPEARANCE"
 msgstr "APARENCIA"
 
 msgid "NOTIFICATIONS POSITION"
-msgstr ""
+msgstr "POSICIÓN DAS NOTIFICACIÓNS"
 
 msgid "TOP RIGHT"
-msgstr ""
+msgstr "ARRIBA Á DEREITA"
 
 msgid "TOP LEFT"
-msgstr ""
+msgstr "ARRIBA Á ESQUERDA"
 
 msgid "THEME SET"
 msgstr "CONXUNTO DE TEMAS"
@@ -3698,31 +3726,33 @@ msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSICIÓN AO INICIAR XOGO"
 
 msgid "START IN"
-msgstr ""
+msgstr "COMEZAR EN"
 
 msgid "home"
-msgstr ""
+msgstr "home"
 
 msgid "library"
-msgstr ""
+msgstr "biblioteca"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIOS DO XOGO DURANTE O DESPRAZAMENTO RÁPIDO"
 
 msgid "INDICATORS"
-msgstr ""
+msgstr "INDICADORES"
 
 msgid "TRANSPARENT BAR OF ANDROID"
-msgstr ""
+msgstr "BARRA TRANSPARENTE DE ANDROID"
 
 msgid "TOP OF THE SCREEN"
-msgstr ""
+msgstr "PARTE SUPERIOR DA PANTALLA"
 
 msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "ARRIBA NON SE AMOSA NADA: ESTA OPCIÓN NON SE APLICA"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
 msgstr ""
+"A BARRA DE ANDROID AMOSA OS SEUS PROPIOS INDICADORES: ESTA OPCIÓN NON SE "
+"APLICA"
 
 msgid "SHOW CLOCK"
 msgstr "AMOSAR RELOXO"
@@ -3731,7 +3761,7 @@ msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "AMOSAR RELOXO EN FORMATO 12 HORAS"
 
 msgid "SHOW SECONDS ON CLOCK"
-msgstr ""
+msgstr "AMOSAR OS SEGUNDOS NO RELOXO"
 
 msgid "SHOW BATTERY STATUS"
 msgstr "AMOSAR ESTADO DA BATERÍA"
@@ -3758,12 +3788,14 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignora \"O\" e \"A\" se están no principio."
 
 msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
+msgstr "ABRIR A INFORMACIÓN DO XOGO CON A"
 
 msgid ""
 "A shows the info of a game, with its play button, instead of launching it. "
 "Hold A for the options"
 msgstr ""
+"A amosa a información do xogo, co seu botón de xogar, en vez de abrilo. "
+"Mantén A para as opcións"
 
 msgid "EDIT METADATA"
 msgstr "EDITAR METADATOS"
@@ -3782,45 +3814,45 @@ msgstr ""
 "QUERES USAR UNHA COPIA DESTES FICHEIROS RELATIVOS Á LISTA DE XOGOS?"
 
 msgid "THE PAGE COULD NOT START"
-msgstr ""
+msgstr "NON SE PUIDO INICIAR A PÁXINA"
 
 msgid "Waiting for your phone..."
-msgstr ""
+msgstr "Agardando polo teu móbil..."
 
 msgid "Applied"
-msgstr ""
+msgstr "Aplicado"
 
 msgid "There is nothing to apply."
-msgstr ""
+msgstr "Non hai nada que aplicar."
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
-msgstr ""
+msgstr "Escanea o código co móbil, conectado á mesma rede ca este equipo."
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "VINCULAR CONTA DE %s"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "INICIANDO O SERVIZO..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "ESCRIBIR OS DATOS"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
-msgstr ""
+msgstr "ESCANEA O CÓDIGO CO MÓBIL OU ABRE"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "E ESCRIBE O CÓDIGO"
 
 msgid "WAITING FOR APPROVAL..."
-msgstr ""
+msgstr "AGARDANDO A APROBACIÓN..."
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "CONTA VINCULADA"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "NON SE PUIDO VINCULAR"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "CONECTAR A XOGO EN REDE"
@@ -3926,86 +3958,86 @@ msgid "CUSTOM RELAY SERVER"
 msgstr "SERVIDOR CENTRAL PERSONALIZADO"
 
 msgid "CONNECTING..."
-msgstr ""
+msgstr "CONECTANDO..."
 
 msgid "DISCONNECTED"
-msgstr ""
+msgstr "DESCONECTADO"
 
 msgid "CONNECTION FAILED"
-msgstr ""
+msgstr "FALLOU A CONEXIÓN"
 
 msgid "NO CABLE"
-msgstr ""
+msgstr "SEN CABLE"
 
 msgid "WI-FI"
-msgstr ""
+msgstr "WIFI"
 
 msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
+msgstr "NON SE ATOPOU NINGÚN ADAPTADOR WIFI"
 
 msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
+msgstr "O WIFI ESTÁ APAGADO CUN INTERRUPTOR FÍSICO"
 
 msgid "CONNECTED NETWORK"
-msgstr ""
+msgstr "REDE CONECTADA"
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
+msgstr "REDES DISPOÑIBLES"
 
 msgid "ETHERNET"
-msgstr ""
+msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
+msgstr "NON SE ATOPOU NINGÚN ADAPTADOR ETHERNET"
 
 #, c-format
 msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
+msgstr "NON SE DETECTA CABLE EN '%s'."
 
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
+msgstr "XDP DNS (DNS SOBRE TLS)"
 
 msgid "THE OPERATION FAILED."
-msgstr ""
+msgstr "FALLOU A OPERACIÓN."
 
 msgid "NO WI-FI NETWORKS FOUND"
 msgstr "NON SE ATOPARON REDES WI-FI"
 
 msgid "SIGNAL"
-msgstr ""
+msgstr "SINAL"
 
 msgid "SECURED"
-msgstr ""
+msgstr "PROTEXIDA"
 
 msgid "SAVED"
-msgstr ""
+msgstr "GARDADA"
 
 msgid "NOT SUPPORTED"
-msgstr ""
+msgstr "NON COMPATIBLE"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "BUSCANDO REDES WI-FI"
 
 msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
-msgstr ""
+msgstr "ESTA REDE USA WEP OU WPA-ENTERPRISE, QUE NON SE PODEN CONFIGURAR AQUÍ."
 
 #, c-format
 msgid "CONNECTING TO %s"
-msgstr ""
+msgstr "CONECTANDO A %s"
 
 #, c-format
 msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
+msgstr "NON SE PUIDO CONECTAR A '%s'."
 
 msgid "COULD NOT DISCONNECT."
-msgstr ""
+msgstr "NON SE PUIDO DESCONECTAR."
 
 #, c-format
 msgid "COULD NOT FORGET '%s'."
-msgstr ""
+msgstr "NON SE PUIDO ESQUECER '%s'."
 
 #, c-format
 msgid "%d of %d softcore points"
@@ -4038,7 +4070,7 @@ msgid "PASSWORD"
 msgstr "CONTRASINAL"
 
 msgid "WEB API KEY"
-msgstr ""
+msgstr "CLAVE DA API WEB"
 
 msgid "Disable loading states, rewind and cheats for more points."
 msgstr "Desactiva a carga de progresos, recuados e trucos para máis puntos."
@@ -4097,376 +4129,391 @@ msgid "UNABLE TO ACTIVATE RETROACHIEVEMENTS:"
 msgstr "NON SE PODE ACTIVAR RETROACHIEVEMENTS:"
 
 msgid "INSTALLING"
-msgstr ""
+msgstr "INSTALANDO"
 
 msgid "SYNCING FROM ROMM"
-msgstr ""
+msgstr "SINCRONIZANDO DESDE ROMM"
 
 msgid "GAMES DOWNLOADED"
-msgstr ""
+msgstr "XOGOS DESCARGADOS"
 
 msgid "FAILED DOWNLOADS"
-msgstr ""
+msgstr "DESCARGAS FALLIDAS"
 
 msgid "DOWNLOAD CANCELLED"
-msgstr ""
+msgstr "DESCARGA CANCELADA"
 
 msgid "CHECKING BIOS FILES..."
-msgstr ""
+msgstr "COMPROBANDO FICHEIROS DE BIOS..."
 
 msgid "BIOS FROM ROMM"
-msgstr ""
+msgstr "BIOS DE ROMM"
 
 msgid "BIOS FILES DOWNLOADED FROM ROMM"
-msgstr ""
+msgstr "FICHEIROS DE BIOS DESCARGADOS DE ROMM"
 
 msgid "PAIR WITH ROMM"
-msgstr ""
+msgstr "EMPARELLAR CON ROMM"
 
 msgid "CONTACTING THE SERVER..."
-msgstr ""
+msgstr "CONTACTANDO CO SERVIDOR..."
 
 msgid "THE PAIRING REQUEST WAS DENIED"
-msgstr ""
+msgstr "REXEITOUSE A SOLICITUDE DE EMPARELLAMENTO"
 
 msgid "THE PAIRING CODE EXPIRED"
-msgstr ""
+msgstr "O CÓDIGO DE EMPARELLAMENTO CADUCOU"
 
 msgid "PAIRED WITH ROMM"
-msgstr ""
+msgstr "EMPARELLADO CON ROMM"
 
 msgid "PAIRING FAILED"
-msgstr ""
+msgstr "FALLOU O EMPARELLAMENTO"
 
 msgid "SYNCING SAVES WITH ROMM..."
-msgstr ""
+msgstr "SINCRONIZANDO PARTIDAS CON ROMM..."
 
 msgid "ROMM NOT REACHED: LOCAL SAVE USED"
-msgstr ""
+msgstr "NON SE CHEGA A ROMM: ÚSASE A PARTIDA LOCAL"
 
 msgid "SAVES NOT SYNCED WITH ROMM"
-msgstr ""
+msgstr "PARTIDAS NON SINCRONIZADAS CON ROMM"
 
 msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
+"Esta partida gardada fíxose fóra do modo hardcore neste dispositivo. Xogala "
+"en modo hardcore de todos os xeitos?"
 
 #, c-format
 msgid ""
 "This in-game save was made outside hardcore mode on %s. Play it in hardcore "
 "mode anyway?"
 msgstr ""
+"Esta partida gardada fíxose fóra do modo hardcore en %s. Xogala en modo "
+"hardcore de todos os xeitos?"
 
 msgid "PLAY"
-msgstr ""
+msgstr "XOGAR"
 
 msgid "another device"
-msgstr ""
+msgstr "outro dispositivo"
 
 #, c-format
 msgid ""
 "This session replaced the autosave from %s without starting from it. Which "
 "autosave do you keep?"
 msgstr ""
+"Esta sesión substituíu o autogardado de %s sen partir del. Con que "
+"autogardado quedas?"
 
 msgid "THIS SESSION'S"
-msgstr ""
+msgstr "O DESTA SESIÓN"
 
 msgid "THE OTHER ONE"
-msgstr ""
+msgstr "O OUTRO"
 
 msgid "THE SAVE COULD NOT BE SYNCED WITH ROMM."
-msgstr ""
+msgstr "NON SE PUIDO SINCRONIZAR A PARTIDA CON ROMM."
 
 msgid "PLAY ANYWAY"
-msgstr ""
+msgstr "XOGAR DE TODOS OS XEITOS"
 
 msgid "REPLACE A HARDCORE SAVE?"
-msgstr ""
+msgstr "SUBSTITUÍR UNHA PARTIDA HARDCORE?"
 
 msgid "SAVE CONFLICT"
-msgstr ""
+msgstr "CONFLITO DE PARTIDAS"
 
 msgid "REPLACE THE HARDCORE SAVE"
-msgstr ""
+msgstr "SUBSTITUÍR A PARTIDA HARDCORE"
 
 msgid "The hardcore save stays in RomM's history."
-msgstr ""
+msgstr "A partida hardcore queda no historial de RomM."
 
 msgid "USE THE CLOUD SAVE"
-msgstr ""
+msgstr "USAR A PARTIDA DA NUBE"
 
 #, c-format
 msgid "From %s. Yours is kept as a backup."
-msgstr ""
+msgstr "De %s. A túa gárdase como copia de seguranza."
 
 msgid "KEEP THIS DEVICE'S SAVE"
-msgstr ""
+msgstr "CONSERVAR A DESTE DISPOSITIVO"
 
 msgid "It becomes the latest; the other one stays in history."
-msgstr ""
+msgstr "Pasa a ser a última; a outra queda no historial."
 
 msgid "KEEP BOTH"
-msgstr ""
+msgstr "CONSERVAR AS DÚAS"
 
 msgid "This device's save goes on in a channel of its own."
-msgstr ""
+msgstr "A partida deste dispositivo segue nunha canle propia."
 
 #, c-format
 msgid "From %s."
-msgstr ""
+msgstr "De %s."
 
 msgid "PLAY WITHOUT SYNCING"
-msgstr ""
+msgstr "XOGAR SEN SINCRONIZAR"
 
 msgid "NOT PAIRED"
-msgstr ""
+msgstr "SEN EMPARELLAR"
 
 msgid "PAIRED"
-msgstr ""
+msgstr "EMPARELLADO"
 
 msgid "PAIRED AS"
-msgstr ""
+msgstr "EMPARELLADO COMO"
 
 msgid "ALLOW SELF-SIGNED CERTIFICATE"
-msgstr ""
+msgstr "PERMITIR CERTIFICADO AUTOASINADO"
 
 msgid "Only for HTTPS servers using a certificate you created yourself."
-msgstr ""
+msgstr "Só para servidores HTTPS cun certificado creado por ti."
 
 msgid "STATUS"
-msgstr ""
+msgstr "ESTADO"
 
 msgid "PAIR THIS DEVICE"
-msgstr ""
+msgstr "EMPARELLAR ESTE DISPOSITIVO"
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
+msgstr "ESCRIBIR UN CÓDIGO DE EMPARELLAMENTO"
 
 msgid "LIBRARY"
-msgstr ""
+msgstr "BIBLIOTECA"
 
 msgid "PAUSED"
-msgstr ""
+msgstr "EN PAUSA"
 
 msgid "SYNCHRONIZING..."
-msgstr ""
+msgstr "SINCRONIZANDO..."
 
 msgid "SYNC STATUS"
-msgstr ""
+msgstr "ESTADO DA SINCRONIZACIÓN"
 
 msgid "SYNCHRONIZE NOW"
-msgstr ""
+msgstr "SINCRONIZAR AGORA"
 
 msgid "ROMM SYNCHRONIZATION STARTED"
-msgstr ""
+msgstr "COMEZOU A SINCRONIZACIÓN CON ROMM"
 
 msgid "ROMM SYNCHRONIZATION ALREADY RUNNING"
-msgstr ""
+msgstr "XA HAI UNHA SINCRONIZACIÓN CON ROMM EN MARCHA"
 
 msgid "APPLY LIBRARY CHANGES"
-msgstr ""
+msgstr "APLICAR OS CAMBIOS DA BIBLIOTECA"
 
 msgid "DOWNLOAD MISSING BIOS"
-msgstr ""
+msgstr "DESCARGAR AS BIOS QUE FALTAN"
 
 msgid "MISSING BIOS FILES NOT ON ROMM"
-msgstr ""
+msgstr "AS BIOS QUE FALTAN NON ESTÁN EN ROMM"
 
 msgid "LIBRARY MANAGEMENT"
-msgstr ""
+msgstr "XESTIÓN DA BIBLIOTECA"
 
 msgid "Media, favorites, play time, cache"
-msgstr ""
+msgstr "Multimedia, favoritos, tempo de xogo, caché"
 
 msgid "SERVER & ACCOUNT"
-msgstr ""
+msgstr "SERVIDOR E CONTA"
 
 msgid "MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA"
 
 msgid "SYNC FROM LIBRARY"
-msgstr ""
+msgstr "SINCRONIZAR DA BIBLIOTECA"
 
 msgid "DOWNLOAD ALONG WITH ROM"
-msgstr ""
+msgstr "DESCARGAR XUNTO COA ROM"
 
 msgid "Besides the media synced from the library"
-msgstr ""
+msgstr "Ademais do que se sincroniza da biblioteca"
 
 msgid "IMAGE SHOWN"
-msgstr ""
+msgstr "IMAXE QUE SE AMOSA"
 
 msgid "AUTOMATIC"
-msgstr ""
+msgstr "AUTOMÁTICA"
 
 msgid ""
 "Automatic: the cover, else the large cover, a screenshot, the title screen..."
 msgstr ""
+"Automática: a carátula; se non, a carátula grande, unha captura, a pantalla "
+"de título..."
 
 msgid "FAVORITES, PLAY TIME & SAVES"
-msgstr ""
+msgstr "FAVORITOS, TEMPO DE XOGO E PARTIDAS"
 
 msgid "SYNC FAVORITES"
-msgstr ""
+msgstr "SINCRONIZAR FAVORITOS"
 
 msgid "Games in your RomM favorites are Batocera favorites."
-msgstr ""
+msgstr "Os xogos favoritos en RomM tamén o son aquí."
 
 msgid "Send the play time of RomM games to RomM."
-msgstr ""
+msgstr "Envía a RomM o tempo que xogas aos seus xogos."
 
 msgid "Pair this device again to allow it."
-msgstr ""
+msgstr "Volve emparellar este dispositivo para permitilo."
 
 msgid "Refused by RomM: pair this device again."
-msgstr ""
+msgstr "RomM rexeitouno: volve emparellar este dispositivo."
 
 msgid "SYNC PLAY TIME"
-msgstr ""
+msgstr "SINCRONIZAR TEMPO DE XOGO"
 
 msgid "SYNC SAVES"
-msgstr ""
+msgstr "SINCRONIZAR PARTIDAS"
 
 msgid "Saves and save states follow you between devices through RomM."
 msgstr ""
+"As partidas gardadas séguente dun dispositivo a outro a través de RomM."
 
 msgid "USED"
-msgstr ""
+msgstr "USADO"
 
 msgid "MEDIA CACHE SIZE"
-msgstr ""
+msgstr "TAMAÑO DA CACHÉ MULTIMEDIA"
 
 msgid "CLEAN UP LOCAL CACHE"
-msgstr ""
+msgstr "LIMPAR A CACHÉ LOCAL"
 
 msgid "CLEANING UP..."
-msgstr ""
+msgstr "LIMPANDO..."
 
 msgid "FILES REMOVED"
-msgstr ""
+msgstr "FICHEIROS ELIMINADOS"
 
 msgid "SPACE FREED"
-msgstr ""
+msgstr "ESPAZO LIBERADO"
 
 msgid "FULL RESYNC"
-msgstr ""
+msgstr "RESINCRONIZACIÓN COMPLETA"
 
 msgid "UNPAIR THIS DEVICE"
-msgstr ""
+msgstr "DESEMPARELLAR ESTE DISPOSITIVO"
 
 msgid "ENTER THE SERVER ADDRESS FIRST."
-msgstr ""
+msgstr "ESCRIBE PRIMEIRO O ENDEREZO DO SERVIDOR."
 
 msgid "UNABLE TO REACH THE ROMM SERVER"
-msgstr ""
+msgstr "NON SE PODE ACCEDER AO SERVIDOR DE ROMM"
 
 msgid "ROMM PAIRING CODE"
-msgstr ""
+msgstr "CÓDIGO DE EMPARELLAMENTO DE ROMM"
 
 msgid "PAIRING..."
-msgstr ""
+msgstr "EMPARELLANDO..."
 
 msgid "NO ROMM GAMES YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "AÍNDA NON HAI XOGOS DE ROMM. SINCRONIZA PRIMEIRO."
 
 msgid "ROMM SYSTEMS"
-msgstr ""
+msgstr "SISTEMAS DE ROMM"
 
 msgid "NO SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "NON HAI NINGUNHA SINCRONIZACIÓN EN CURSO"
 
 msgid "CANCELLING..."
-msgstr ""
+msgstr "CANCELANDO..."
 
 msgid "SYNCHRONIZATION PAUSED"
-msgstr ""
+msgstr "SINCRONIZACIÓN EN PAUSA"
 
 msgid "UNPAUSE SYNC"
-msgstr ""
+msgstr "RETOMAR SINCRONIZACIÓN"
 
 msgid "CANCEL SYNC"
-msgstr ""
+msgstr "CANCELAR SINCRONIZACIÓN"
 
 msgid "SYNCHRONIZATION IN PROGRESS"
-msgstr ""
+msgstr "SINCRONIZACIÓN EN CURSO"
 
 msgid "PAUSE SYNC"
-msgstr ""
+msgstr "PAUSAR SINCRONIZACIÓN"
 
 msgid "DOWNLOAD MEDIA AGAIN"
-msgstr ""
+msgstr "VOLVER DESCARGAR MULTIMEDIA"
 
 msgid "A SYNCHRONIZATION IS RUNNING. TRY AGAIN WHEN IT IS OVER."
-msgstr ""
+msgstr "HAI UNHA SINCRONIZACIÓN EN MARCHA. TÉNTAO CANDO REMATE."
 
 msgid "SELECT AT LEAST ONE MEDIA TYPE."
-msgstr ""
+msgstr "ESCOLLE POLO MENOS UN TIPO DE MULTIMEDIA."
 
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
+"VOLVER DESCARGAR O ESCOLLIDO PARA TODOS OS XOGOS DE ROMM QUE NON ESTÁN NESTE "
+"DISPOSITIVO?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
-msgstr ""
+msgstr "DESCARGANDO MULTIMEDIA OUTRA VEZ"
 
 msgid "NO GAME DOWNLOADED FROM ROMM ON THIS DEVICE YET."
-msgstr ""
+msgstr "AÍNDA NON HAI XOGOS DESCARGADOS DE ROMM NESTE DISPOSITIVO."
 
 msgid "DOWNLOAD AGAIN"
-msgstr ""
+msgstr "VOLVER DESCARGAR"
 
 #, c-format
 msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr ""
+msgstr "PARA OS %d XOGOS DESCARGADOS DE ROMM?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
-msgstr ""
+msgstr "DESCARGANDO MULTIMEDIA OUTRA VEZ EN SEGUNDO PLANO"
 
 msgid "NO ROMM COLLECTIONS YET. SYNCHRONIZE FIRST."
-msgstr ""
+msgstr "AÍNDA NON HAI COLECCIÓNS DE ROMM. SINCRONIZA PRIMEIRO."
 
 msgid "ROMM COLLECTIONS"
-msgstr ""
+msgstr "COLECCIÓNS DE ROMM"
 
 msgid "DOWNLOAD SELECTED COLLECTIONS"
-msgstr ""
+msgstr "DESCARGAR AS COLECCIÓNS ESCOLLIDAS"
 
 msgid "SELECT AT LEAST ONE COLLECTION."
-msgstr ""
+msgstr "ESCOLLE POLO MENOS UNHA COLECCIÓN."
 
 msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
-msgstr ""
+msgstr "TODOS OS XOGOS DESTAS COLECCIÓNS XA ESTÁN NESTE DISPOSITIVO."
 
 msgid "DOWNLOAD"
-msgstr ""
+msgstr "DESCARGAR"
 
 msgid "SMART COLLECTION"
-msgstr ""
+msgstr "COLECCIÓN INTELIXENTE"
 
 msgid "SERVER ADDRESS"
-msgstr ""
+msgstr "ENDEREZO DO SERVIDOR"
 
 msgid "CHANGE THE ROMM SERVER?"
-msgstr ""
+msgstr "CAMBIAR O SERVIDOR DE ROMM?"
 
 #, c-format
 msgid ""
 "This device will be unpaired from %s and its library removed from the game "
 "lists. Downloaded games and saves are kept."
 msgstr ""
+"Este dispositivo desemparellarase de %s e a súa biblioteca sairá das listas "
+"de xogos. Os xogos descargados e as partidas consérvanse."
 
 msgid "CHANGE AND PAIR"
-msgstr ""
+msgstr "CAMBIAR E EMPARELLAR"
 
 msgid "REMOVING THE PREVIOUS LIBRARY..."
-msgstr ""
+msgstr "QUITANDO A BIBLIOTECA ANTERIOR..."
 
 msgid ""
 "UNPAIR THIS DEVICE FROM ROMM?\n"
 "DOWNLOADED GAMES ARE KEPT."
 msgstr ""
+"DESEMPARELLAR ESTE DISPOSITIVO DE ROMM?\n"
+"OS XOGOS DESCARGADOS CONSÉRVANSE."
 
 msgid "SAVESTATE MANAGER"
 msgstr "XESTOR DE PARTIDAS GARDADAS"
@@ -4487,7 +4534,7 @@ msgid "COPY TO FREE SLOT"
 msgstr "COPIAR A UNHA RAÑURA LIBRE"
 
 msgid "RESOURCES"
-msgstr ""
+msgstr "RECURSOS"
 
 msgid "FILTERS"
 msgstr "FILTROS"
@@ -4526,13 +4573,13 @@ msgid "SCRAPE NOW"
 msgstr "AUDITAR AGORA"
 
 msgid "GAME DATA"
-msgstr ""
+msgstr "DATOS DO XOGO"
 
 msgid "PICTURES"
-msgstr ""
+msgstr "IMAXES"
 
 msgid "EXTRA MEDIA"
-msgstr ""
+msgstr "MULTIMEDIA ADICIONAL"
 
 msgid "PREFERED REGION"
 msgstr "REXIÓN PREFERIDA"
@@ -4562,10 +4609,10 @@ msgid "CLIENT SECRET"
 msgstr "CLAVE SECRETA DO CLIENTE"
 
 msgid "STEAMGRIDDB"
-msgstr ""
+msgstr "STEAMGRIDDB"
 
 msgid "API KEY"
-msgstr ""
+msgstr "CLAVE DE API"
 
 msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
@@ -4580,13 +4627,13 @@ msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "ESTASE AUDITANDO. QUERES DETELO PROCESO?"
 
 msgid "PAGE"
-msgstr ""
+msgstr "PÁXINA"
 
 msgid "PREVIOUS PAGE"
-msgstr ""
+msgstr "PÁXINA ANTERIOR"
 
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "PÁXINA SEGUINTE"
 
 msgid "USER DISK USAGE"
 msgstr "USO DE DISCO DO USUARIO"
@@ -4601,16 +4648,16 @@ msgid "VIDEO DRIVER"
 msgstr "CONTROLADOR DE VÍDEO"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "PREME 3 VECES MÁIS PARA AGOCHAR AS OPCIÓNS DE DESENVOLVEDOR"
 
 msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "PREME 3 VECES MÁIS PARA AMOSAR AS OPCIÓNS DE DESENVOLVEDOR"
 
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
-msgstr ""
+msgstr "AS OPCIÓNS DE DESENVOLVEDOR ESTÁN AGOCHADAS"
 
 msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr ""
+msgstr "AS OPCIÓNS DE DESENVOLVEDOR XA ESTÁN NOS AXUSTES DO SISTEMA"
 
 msgid "THEMES DOWNLOADER"
 msgstr "DESCARGADOR DE TEMAS"
@@ -4625,10 +4672,10 @@ msgid "Available"
 msgstr "Dispoñíbel"
 
 msgid "RECOMMENDED THEMES"
-msgstr ""
+msgstr "TEMAS RECOMENDADOS"
 
 msgid "MORE THEMES"
-msgstr ""
+msgstr "MÁIS TEMAS"
 
 msgid "CURRENT THEME"
 msgstr "TEMA ACTUAL"
@@ -4680,148 +4727,149 @@ msgid "Loading theme"
 msgstr "Cargando tema"
 
 msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
+msgstr "MANTER ESTA SAÍDA E ESTE MODO DE VÍDEO?"
 
 msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
+msgstr "SE NON RESPONDES, VOLVERASE AO ANTERIOR NUNS SEGUNDOS."
 
 msgid "KEEP"
-msgstr ""
+msgstr "MANTER"
 
 msgid "REVERT"
-msgstr ""
+msgstr "DESFACER"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "GARDANDO METADATOS. AGARDA…"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "XA EXISTE UN CARTAFOL CON ESTE NOME"
 
 msgid "A FILE WITH THIS NAME ALREADY EXISTS"
-msgstr ""
+msgstr "XA EXISTE UN FICHEIRO CON ESTE NOME"
 
 msgid "AUTHORIZATION REJECTED, PAIR THIS DEVICE AGAIN"
-msgstr ""
+msgstr "AUTORIZACIÓN REXEITADA: VOLVE EMPARELLAR ESTE DISPOSITIVO"
 
 msgid "DOWNLOAD FAILED"
-msgstr ""
+msgstr "FALLOU A DESCARGA"
 
 msgid "INSTALLATION FAILED"
-msgstr ""
+msgstr "FALLOU A INSTALACIÓN"
 
 msgid "THIS GAME IS NOT AVAILABLE ON ROMM"
-msgstr ""
+msgstr "ESTE XOGO NON ESTÁ DISPOÑIBLE EN ROMM"
 
 msgid "THIS DEVICE IS NOT PAIRED WITH ROMM"
-msgstr ""
+msgstr "ESTE DISPOSITIVO NON ESTÁ EMPARELLADO CON ROMM"
 
 msgid "UNABLE TO CREATE FOLDER"
-msgstr ""
+msgstr "NON SE PUIDO CREAR O CARTAFOL"
 
 msgid "THIS GAME IS NOT IN ROMM"
-msgstr ""
+msgstr "ESTE XOGO NON ESTÁ EN ROMM"
 
 msgid "ROMM IS NOT CONFIGURED"
-msgstr ""
+msgstr "ROMM NON ESTÁ CONFIGURADO"
 
 msgid "LAST SYNC"
-msgstr ""
+msgstr "ÚLTIMA SINCRONIZACIÓN"
 
 msgid "ROMM LIBRARY"
-msgstr ""
+msgstr "BIBLIOTECA DE ROMM"
 
 msgid "CANCELLED"
-msgstr ""
+msgstr "CANCELADO"
 
 msgid "SYNC INTERRUPTED"
-msgstr ""
+msgstr "SINCRONIZACIÓN INTERROMPIDA"
 
 msgid "MEDIA DOWNLOADED AGAIN"
-msgstr ""
+msgstr "MULTIMEDIA DESCARGADA DE NOVO"
 
 msgid "SYNCHRONIZATION CANCELLED"
-msgstr ""
+msgstr "SINCRONIZACIÓN CANCELADA"
 
 msgid "NOT CONFIGURED"
-msgstr ""
+msgstr "SEN CONFIGURAR"
 
 msgid "SERVER UNREACHABLE"
-msgstr ""
+msgstr "NON SE PODE ACCEDER AO SERVIDOR"
 
 msgid "INVALID SERVER RESPONSE"
-msgstr ""
+msgstr "RESPOSTA DO SERVIDOR NON VÁLIDA"
 
 msgid "SYNC FAILED"
-msgstr ""
+msgstr "FALLOU A SINCRONIZACIÓN"
 
 msgid "SYNCHRONIZING GAMES"
-msgstr ""
+msgstr "SINCRONIZANDO XOGOS"
 
 msgid "UPDATING GAMES"
-msgstr ""
+msgstr "ACTUALIZANDO XOGOS"
 
 msgid "UNABLE TO WRITE THE LIBRARY CACHE"
-msgstr ""
+msgstr "NON SE PUIDO GARDAR A CACHÉ DA BIBLIOTECA"
 
 msgid "SYNC INCOMPLETE"
-msgstr ""
+msgstr "SINCRONIZACIÓN INCOMPLETA"
 
 msgid "ROMM LIBRARY UPDATED"
-msgstr ""
+msgstr "BIBLIOTECA DE ROMM ACTUALIZADA"
 
 msgid "ROMM COLLECTIONS UPDATED"
-msgstr ""
+msgstr "COLECCIÓNS DE ROMM ACTUALIZADAS"
 
 msgid "DOWNLOADING MEDIA"
-msgstr ""
+msgstr "DESCARGANDO MULTIMEDIA"
 
 msgid "ROMM MEDIA DOWNLOADED"
-msgstr ""
+msgstr "MULTIMEDIA DE ROMM DESCARGADA"
 
 msgid "BOX ART"
-msgstr ""
+msgstr "CARÁTULA"
 
 msgid "IMAGE"
-msgstr ""
+msgstr "IMAXE"
 
 msgid "LOGO"
-msgstr ""
+msgstr "LOGO"
 
 msgid "THE IMAGES COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "NON SE PUIDERON DESCARGAR AS IMAXES"
 
 msgid "SEARCHING"
-msgstr ""
+msgstr "BUSCANDO"
 
 msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
-msgstr ""
+msgstr "FALTA A CLAVE DE API DE STEAMGRIDDB. PONA EN AUDITADOR -> CONTAS."
 
 msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr ""
+msgstr "NON HAI NINGÚN XOGO EN STEAMGRIDDB PARA"
 
 msgid "SELECT THE GAME"
-msgstr ""
+msgstr "ESCOLLE O XOGO"
 
 msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
+"NON HAI NADA QUE AUDITAR: ESCOLLE UNHA FONTE PARA POLO MENOS UN RECURSO"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
+msgstr "NINGÚN DOS AUDITADORES ESCOLLIDOS COÑECE ESTE SISTEMA"
 
 msgid "NAME"
-msgstr ""
+msgstr "NOME"
 
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "DESCRICIÓN"
 
 msgid "RELEASE DATE"
-msgstr ""
+msgstr "DATA DE LANZAMENTO"
 
 msgid "DEVELOPER"
-msgstr ""
+msgstr "DESENVOLVEDOR"
 
 msgid "PUBLISHER"
-msgstr ""
+msgstr "EDITOR"
 
 msgid "COMMUNITY RATING"
 msgstr "VALORACIÓN DA COMUNIDADE"
@@ -4842,19 +4890,19 @@ msgid "MAP"
 msgstr "MAPA"
 
 msgid "TITLE SCREEN"
-msgstr ""
+msgstr "PANTALLA DE TÍTULO"
 
 msgid "PHYSICAL MEDIA"
-msgstr ""
+msgstr "SOPORTE FÍSICO"
 
 msgid "BEZEL (16:9)"
 msgstr "BISEL (16:9)"
 
 msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
+msgstr "STEAMGRIDDB REXEITOU A CLAVE DE API"
 
 msgid "UNKNOWN YEAR"
-msgstr ""
+msgstr "ANO DESCOÑECIDO"
 
 msgid "SCRAPING"
 msgstr "AUDITANDO"
@@ -4866,31 +4914,31 @@ msgid "SCRAPING FINISHED"
 msgstr "REMATOU O AUDITADO"
 
 msgid "BANNER"
-msgstr ""
+msgstr "BANNER"
 
 msgid "THE IMAGE COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "NON SE PUIDO DESCARGAR A IMAXE"
 
 msgid "NO PICTURES FOUND IN STEAMGRIDDB"
-msgstr ""
+msgstr "NON HAI IMAXES EN STEAMGRIDDB"
 
 msgid "WHICH KIND OF PICTURE"
-msgstr ""
+msgstr "QUE TIPO DE IMAXE"
 
 msgid "NOT SAVED"
-msgstr ""
+msgstr "SEN GARDAR"
 
 msgid "FROM A FILE"
-msgstr ""
+msgstr "DESDE UN FICHEIRO"
 
 msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
+msgstr "NON SE PUIDO GARDAR A IMAXE"
 
 msgid "CHOOSE THE ICON"
-msgstr ""
+msgstr "ESCOLLE A ICONA"
 
 msgid "CHOOSE THE BANNER"
-msgstr ""
+msgstr "ESCOLLE O BANNER"
 
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENCIAIS NON VÁLIDAS"
@@ -4899,381 +4947,383 @@ msgid "Points"
 msgstr "Puntos"
 
 msgid "Local files"
-msgstr ""
+msgstr "Ficheiros locais"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "QUERES CAMBIAR A PANTALLA ?"
 
 msgid "The account is checked when you apply."
-msgstr ""
+msgstr "A conta compróbase ao aplicar."
 
 msgid ""
 "For the profile and the achievements of a game: retroachievements.org, "
 "Settings, Keys."
 msgstr ""
+"Para o perfil e os logros dun xogo: retroachievements.org, Settings, Keys."
 
 msgid "Configure from your phone"
-msgstr ""
+msgstr "Configurar desde o móbil"
 
 msgid "Save & apply"
-msgstr ""
+msgstr "Gardar e aplicar"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 msgid "Unapplied changes"
-msgstr ""
+msgstr "Cambios sen aplicar"
 
 msgid "Applying..."
-msgstr ""
+msgstr "Aplicando..."
 
 msgid "Set"
-msgstr ""
+msgstr "Posta"
 
 msgid "Not set"
-msgstr ""
+msgstr "Sen poñer"
 
 msgid "Leave empty to keep it"
-msgstr ""
+msgstr "Déixao baleiro para non cambiala"
 
 msgid "Clear"
-msgstr ""
+msgstr "Borrar"
 
 msgid "Will be cleared"
-msgstr ""
+msgstr "Borrarase"
 
 msgid "Undo"
-msgstr ""
+msgstr "Desfacer"
 
 msgid "The page is closed: open the screen of the code again."
-msgstr ""
+msgstr "A páxina pechouse: volve abrir a pantalla do código."
 
 msgid "The changes were not applied"
-msgstr ""
+msgstr "Os cambios non se aplicaron"
 
 msgid "This menu has nothing to set from here."
-msgstr ""
+msgstr "Este menú non ten nada que axustar desde aquí."
 
 msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
 msgstr ""
+"NON SE SABE QUE EMULADOR USA ESTE XOGO, ASÍ QUE NON SE PODE ACTUALIZAR."
 
 msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
+msgstr "NON SE PUIDO PREGUNTAR A RETROBOX POR ESTE EMULADOR."
 
 #, c-format
 msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
-msgstr ""
+msgstr "RETROBOX NON TEN INSTALADOR PARA %s, ASÍ QUE NON SE PODE ACTUALIZAR."
 
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
-msgstr ""
+msgstr "HAI UNHA VERSIÓN NOVA DE RETROSTATION"
 
 msgid "THERE IS A NEW VERSION OF RETROBOX"
-msgstr ""
+msgstr "HAI UNHA VERSIÓN NOVA DE RETROBOX"
 
 msgid "NOT NOW"
-msgstr ""
+msgstr "AGORA NON"
 
 msgid "LOOKING FOR UPDATES"
-msgstr ""
+msgstr "BUSCANDO ACTUALIZACIÓNS"
 
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
-msgstr ""
+msgstr "NON SE PUIDERON LER AS VERSIÓNS. TÉNTAO MÁIS TARDE"
 
 msgid "RETROSTATION IS UP TO DATE"
-msgstr ""
+msgstr "RETROSTATION ESTÁ AO DÍA"
 
 msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
-msgstr ""
+msgstr "RETROBOX ESTÁ AO DÍA. QUERES ACTUALIZAR O RESTO DO SISTEMA?"
 
 msgid "APPS"
-msgstr ""
+msgstr "APLICACIÓNS"
 
 msgid "WEB APPS"
-msgstr ""
+msgstr "APLICACIÓNS WEB"
 
 msgid "LINUX APPS"
-msgstr ""
+msgstr "APLICACIÓNS DE LINUX"
 
 msgid "NO APPS"
-msgstr ""
+msgstr "NON HAI APLICACIÓNS"
 
 msgid "SEARCH APPS"
-msgstr ""
+msgstr "BUSCAR APLICACIÓNS"
 
 msgid "NO APPS FOUND"
-msgstr ""
+msgstr "NON SE ATOPARON APLICACIÓNS"
 
 msgid "RUNNER OPTIONS"
-msgstr ""
+msgstr "OPCIÓNS DO RUNNER"
 
 msgid "LOOK"
-msgstr ""
+msgstr "ASPECTO"
 
 msgid "SHOW HIDDEN APPS"
-msgstr ""
+msgstr "AMOSAR AS AGOCHADAS"
 
 msgid "NAME, REVERSED"
-msgstr ""
+msgstr "NOME, AO REVÉS"
 
 msgid "CATEGORY"
-msgstr ""
+msgstr "CATEGORÍA"
 
 msgid "LAST STARTED"
-msgstr ""
+msgstr "ÚLTIMAS ABERTAS"
 
 msgid "MOST STARTED"
-msgstr ""
+msgstr "MÁIS ABERTAS"
 
 msgid "SORT BY"
-msgstr ""
+msgstr "ORDENAR POR"
 
 msgid "SHOW AS GRID"
-msgstr ""
+msgstr "AMOSAR EN GRELLA"
 
 msgid "SHOW AS LIST"
-msgstr ""
+msgstr "AMOSAR EN LISTA"
 
 msgid "COLUMNS OF THE GRID"
-msgstr ""
+msgstr "COLUMNAS DA GRELLA"
 
 msgid "SCREENSHOTS"
-msgstr ""
+msgstr "CAPTURAS"
 
 msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
+msgstr "NON HAI CAPTURAS"
 
 msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgstr "BORRAR ESTA CAPTURA?"
 
 msgid "GROUP BY"
-msgstr ""
+msgstr "AGRUPAR POR"
 
 msgid "DATE"
-msgstr ""
+msgstr "DATA"
 
 msgid "GO TO DATE"
-msgstr ""
+msgstr "IR Á DATA"
 
 msgid "RESUME"
-msgstr ""
+msgstr "RETOMAR"
 
 msgid "CLOSE APP"
-msgstr ""
+msgstr "PECHAR APLICACIÓN"
 
 msgid "CLOSE GAME"
-msgstr ""
+msgstr "PECHAR XOGO"
 
 msgid "FAVORITE"
 msgstr "FAVORITO"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "LOGROS"
 
 msgid "RETURN TO THE APP"
-msgstr ""
+msgstr "VOLVER Á APLICACIÓN"
 
 msgid "SCROLL TEXT"
-msgstr ""
+msgstr "DESPRAZAR TEXTO"
 
 msgid "NO TILES: PRESS START TO ADD SOME"
-msgstr ""
+msgstr "NON HAI MOSAICOS: PREME START PARA ENGADIR ALGÚN"
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
-msgstr ""
+msgstr "QUITÁRONSE MOSAICOS PORQUE OS SEUS FICHEIROS NON ERAN CORRECTOS"
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
+msgstr "AÍNDA NON SE XOGOU A NADA"
 
 msgid "APP"
-msgstr ""
+msgstr "APLICACIÓN"
 
 msgid "NOTHING RUNNING"
-msgstr ""
+msgstr "NADA ABERTO"
 
 msgctxt "a running application"
 msgid "NOW RUNNING"
-msgstr ""
+msgstr "ABERTA AGORA"
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
+msgstr "XOGANDO AGORA"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
-msgstr ""
+msgstr "ESTE ATALLO NON ESTÁ DISPOÑIBLE"
 
 msgid "MOVING THE TILE"
-msgstr ""
+msgstr "MOVENDO O MOSAICO"
 
 msgid "RESIZING THE TILE"
-msgstr ""
+msgstr "CAMBIANDO O TAMAÑO DO MOSAICO"
 
 msgid "EDITING THE TILES"
-msgstr ""
+msgstr "EDITANDO OS MOSAICOS"
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
-msgstr ""
+msgstr "XA HAI UN MOSAICO PARA ISTO EN HOME"
 
 msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
+msgstr "ESTE MOSAICO NON SE PODE QUITAR"
 
 msgid "CHANGE THE PICTURE"
-msgstr ""
+msgstr "CAMBIAR A IMAXE"
 
 msgid "ALREADY PINNED TO HOME"
-msgstr ""
+msgstr "XA ESTÁ FIXADO EN HOME"
 
 msgid "PINNED TO HOME"
-msgstr ""
+msgstr "FIXADO EN HOME"
 
 msgid "ACCEPT"
-msgstr ""
+msgstr "ACEPTAR"
 
 msgid "RESIZE"
-msgstr ""
+msgstr "CAMBIAR O TAMAÑO"
 
 msgid "DONE"
-msgstr ""
+msgstr "FEITO"
 
 msgid "ADD"
-msgstr ""
+msgstr "ENGADIR"
 
 msgid "SIDE"
-msgstr ""
+msgstr "LADO"
 
 msgid "PICTURE"
-msgstr ""
+msgstr "IMAXE"
 
 msgid "EDIT (HOLD)"
-msgstr ""
+msgstr "EDITAR (MANTER)"
 
 msgid "ADD WIDGET"
-msgstr ""
+msgstr "ENGADIR WIDGET"
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
+msgstr "ENGADIR ATALLO DE APLICACIÓN"
 
 msgid "WALLPAPERS"
-msgstr ""
+msgstr "FONDOS DE PANTALLA"
 
 msgid "HOME NAME"
-msgstr ""
+msgstr "NOME DE HOME"
 
 msgid "WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "FONDO DO SISTEMA"
 
 msgid "A FIXED WALLPAPER"
-msgstr ""
+msgstr "UN FONDO FIXO"
 
 msgid "CYCLE AT RANDOM"
-msgstr ""
+msgstr "ALTERNAR AO CHOU"
 
 msgid "CYCLE IN ORDER"
-msgstr ""
+msgstr "ALTERNAR EN ORDE"
 
 msgid "BACKGROUND"
-msgstr ""
+msgstr "FONDO"
 
 msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
-msgstr ""
+msgstr "ESTA OPCIÓN SÓ SE APLICA CANDO O FONDO VAI CAMBIANDO"
 
 msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
-msgstr ""
+msgstr "ESTA OPCIÓN SÓ SE APLICA AO FONDO PREDETERMINADO"
 
 msgid "AUTOMATIC BACKGROUND COLOR"
-msgstr ""
+msgstr "COR DE FONDO AUTOMÁTICA"
 
 msgid "White with a light theme or with none, black with a dark theme."
-msgstr ""
+msgstr "Branco cun tema claro ou sen tema, negro cun tema escuro."
 
 msgid "DEFAULT BACKGROUND COLOR"
-msgstr ""
+msgstr "COR DO FONDO PREDETERMINADO"
 
 msgid "DEFAULT BACKGROUND PATTERN"
-msgstr ""
+msgstr "PATRÓN DO FONDO PREDETERMINADO"
 
 msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "ESCOLLER O FONDO DO SISTEMA"
 
 msgid "CHOOSE THE WALLPAPER"
-msgstr ""
+msgstr "ESCOLLER O FONDO"
 
 msgid "FADE BETWEEN WALLPAPERS"
-msgstr ""
+msgstr "FUNDIDO ENTRE FONDOS"
 
 msgid "TIME EACH WALLPAPER STAYS"
-msgstr ""
+msgstr "TEMPO QUE SE AMOSA CADA FONDO"
 
 msgid "KEN BURNS EFFECT (WHEN CYCLING)"
-msgstr ""
+msgstr "EFECTO KEN BURNS (AO ALTERNAR)"
 
 msgid "ANOTHER IMAGE..."
-msgstr ""
+msgstr "OUTRA IMAXE..."
 
 msgid "DIGITAL CLOCK"
-msgstr ""
+msgstr "RELOXO DIXITAL"
 
 msgid "ANALOG CLOCK"
-msgstr ""
+msgstr "RELOXO ANALÓXICO"
 
 msgid "CONTINUE PLAYING"
-msgstr ""
+msgstr "SEGUIR XOGANDO"
 
 msgid "WIDGETS OF ANDROID"
-msgstr ""
+msgstr "WIDGETS DE ANDROID"
 
 msgid "EMPTY CELL"
-msgstr ""
+msgstr "CELA BALEIRA"
 
 msgid "NO WIDGETS"
-msgstr ""
+msgstr "NON HAI WIDGETS"
 
 msgid "THE WIDGET CANNOT BE ADDED"
-msgstr ""
+msgstr "O WIDGET NON SE PODE ENGADIR"
 
 msgid "THE WIDGET WAS NOT ADDED"
-msgstr ""
+msgstr "O WIDGET NON SE ENGADIU"
 
 msgid "MIN"
-msgstr ""
+msgstr "MIN"
 
 msgid "H"
-msgstr ""
+msgstr "H"
 
 msgid "STATISTICS"
-msgstr ""
+msgstr "ESTATÍSTICAS"
 
 msgid "ALL SYSTEMS"
-msgstr ""
+msgstr "TODOS OS SISTEMAS"
 
 msgid "TOP"
-msgstr ""
+msgstr "TOP"
 
 msgid "ENTRIES IN THE LISTS"
-msgstr ""
+msgstr "ENTRADAS NAS LISTAS"
 
 msgid "PLAY TIME"
-msgstr ""
+msgstr "TEMPO DE XOGO"
 
 msgid "AVERAGE"
-msgstr ""
+msgstr "MEDIA"
 
 msgid "LAUNCHES"
-msgstr ""
+msgstr "PARTIDAS"
 
 msgid "GAMES PLAYED"
-msgstr ""
+msgstr "XOGOS XOGADOS"
 
 msgid "MOST PLAYED"
-msgstr ""
+msgstr "MÁIS XOGADOS"
 
 msgid "RECENTLY PLAYED"
-msgstr ""
+msgstr "XOGADOS RECENTEMENTE"
 
 msgid "TIME BY SYSTEM"
-msgstr ""
+msgstr "TEMPO POR SISTEMA"
 
 msgid "MOST LAUNCHED"
-msgstr ""
+msgstr "MÁIS ABERTOS"
 
 msgid "SYSTEM INFO"
 msgstr "INFORMACIÓN DO SISTEMA"
@@ -5327,76 +5377,77 @@ msgid ""
 "UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
 "DATE."
 msgstr ""
+"ACTUALIZAR O SISTEMA? POÑERANSE AO DÍA RETROBOX E OS PROGRAMAS DO SISTEMA."
 
 msgid "UPDATING THE SYSTEM..."
-msgstr ""
+msgstr "ACTUALIZANDO O SISTEMA..."
 
 msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr ""
+msgstr "NON SE PUIDO ACTUALIZAR O SISTEMA"
 
 msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
-msgstr ""
+msgstr "O SISTEMA ESTÁ AO DÍA. REINICIA PARA USAR O QUE CAMBIOU."
 
 #, c-format
 msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
+msgstr "NON SE PUIDO DESCARGAR %s"
 
 #, c-format
 msgid "DOWNLOADING %s..."
-msgstr ""
+msgstr "DESCARGANDO %s..."
 
 #, c-format
 msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
+msgstr "REINSTALAR %s? ACTUALIZARASE."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
-msgstr ""
+msgstr "REINSTALANDO %s..."
 
 #, c-format
 msgid "COULD NOT UPDATE %s"
-msgstr ""
+msgstr "NON SE PUIDO ACTUALIZAR %s"
 
 #, c-format
 msgid "%s IS UP TO DATE"
-msgstr ""
+msgstr "%s ESTÁ AO DÍA"
 
 #, c-format
 msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
+msgstr "%s NON ESTÁ INSTALADO. INSTALALO AGORA?"
 
 #, c-format
 msgid "INSTALLING %s..."
-msgstr ""
+msgstr "INSTALANDO %s..."
 
 #, c-format
 msgid "COULD NOT INSTALL %s"
-msgstr ""
+msgstr "NON SE PUIDO INSTALAR %s"
 
 #, c-format
 msgid "%s IS INSTALLED"
-msgstr ""
+msgstr "%s ESTÁ INSTALADO"
 
 msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
+msgstr "NON SE PUIDO EXECUTAR O INSTALADOR."
 
 #, c-format
 msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
+msgstr "O INSTALADOR REMATOU, PERO %s NON ESTÁ."
 
 #, c-format
 msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
+msgstr "O INSTALADOR REMATOU CO ESTADO %s."
 
 #, c-format
 msgid "LOG: %s"
-msgstr ""
+msgstr "REXISTRO: %s"
 
 msgid "TYPE FOR THE INSTALLER"
-msgstr ""
+msgstr "ESCRIBE PARA O INSTALADOR"
 
 msgid "TYPE"
-msgstr ""
+msgstr "ESCRIBIR"
 
 msgid "Full"
 msgstr "Completo"
@@ -5411,22 +5462,22 @@ msgid "Basic"
 msgstr "Básico"
 
 msgid "AN APP IS ALREADY RUNNING"
-msgstr ""
+msgstr "XA HAI UNHA APLICACIÓN ABERTA"
 
 msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
+msgstr "XA HAI UN XOGO ABERTO"
 
 msgid "QUIT IT AND START THE NEW ONE?"
-msgstr ""
+msgstr "PECHALO E ABRIR O NOVO?"
 
 msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
+msgstr "O XOGO NON ESTÁ DISPOÑIBLE"
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
+msgstr "A APLICACIÓN ABERTA NON SE PECHOU"
 
 msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
+msgstr "O XOGO ABERTO NON SE PECHOU"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -5447,7 +5498,7 @@ msgstr ""
 "QUERES INICIALO IGUALMENTE?"
 
 msgid "THE APP COULD NOT BE STARTED"
-msgstr ""
+msgstr "NON SE PUIDO ABRIR A APLICACIÓN"
 
 msgid "Loading gamelists"
 msgstr "Cargando listas de xogos"
@@ -5482,15 +5533,15 @@ msgstr "Sen rexistros"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s NON ESTÁ EN LIÑA"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : NON HAI NADA QUE REPRODUCIR NESTA LISTA"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NON RESPONDE"
 
 #, c-format
 msgid "%s connected"
@@ -5616,7 +5667,7 @@ msgid "EDIT"
 msgstr "EDITAR"
 
 msgid "MUTED"
-msgstr ""
+msgstr "SILENCIADO"
 
 msgid "WELCOME"
 msgstr "BENVIDA"

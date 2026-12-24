@@ -16,25 +16,25 @@ msgstr ""
 "X-Loco-Parser: loco_parse_po\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
-msgstr ""
+msgstr "TRIA PRIMER LA CARPETA DE LES ROMS"
 
 msgid "THE GAME COULD NOT BE WRITTEN"
-msgstr ""
+msgstr "NO S'HA POGUT DESAR EL JOC"
 
 msgid "IS NOT INSTALLED"
-msgstr ""
+msgstr "NO ESTÀ INSTAL·LAT"
 
 msgid "THE EMULATOR COULD NOT BE STARTED"
-msgstr ""
+msgstr "NO S'HA POGUT OBRIR L'EMULADOR"
 
 msgid "THE GAME HAS NO SYSTEM"
-msgstr ""
+msgstr "EL JOC NO TÉ SISTEMA"
 
 msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
-msgstr ""
+msgstr "AQUEST EMULADOR NO ES POT OBRIR A ANDROID"
 
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
-msgstr ""
+msgstr "TRIA'N UN ALTRE A LES OPCIONS DEL JOC O DEL SISTEMA"
 
 msgid "Checking for latest upgrade script..."
 msgstr "Comprovant l’últim script d’actualització…"
@@ -43,37 +43,42 @@ msgid "Extracting"
 msgstr "Extraient"
 
 msgid "CHECKING FOR UPDATES"
-msgstr ""
+msgstr "CERCANT ACTUALITZACIONS"
 
 msgid ""
 "RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
 "ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
 msgstr ""
+"RETROSTATION NECESSITA PERMÍS PER INSTAL·LAR ACTUALITZACIONS. OBRE ELS "
+"AJUSTOS D'ANDROID PER PERMETRE LA INSTAL·LACIÓ DES D'AQUESTA FONT I TORNA-HO "
+"A PROVAR."
 
 msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr ""
+msgstr "NO HI HA CAP VERSIÓ NOVA DE RETROSTATION."
 
 msgid ""
 "COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
 msgstr ""
+"NO S'HA POGUT BAIXAR O INICIAR L'ACTUALITZACIÓ. COMPROVA LA XARXA I TORNA-HO "
+"A PROVAR."
 
 msgid "The list of content could not be read."
-msgstr ""
+msgstr "No s'ha pogut llegir la llista de contingut."
 
 msgid "Searching for controllers..."
-msgstr ""
+msgstr "Cercant comandaments..."
 
 #, c-format
 msgid "Pairing %s..."
-msgstr ""
+msgstr "Aparellant %s..."
 
 #, c-format
 msgid "%s paired"
-msgstr ""
+msgstr "%s aparellat"
 
 #, c-format
 msgid "Could not pair %s"
-msgstr ""
+msgstr "No s'ha pogut aparellar %s"
 
 msgid "all games"
 msgstr "tots el jocs"
@@ -167,7 +172,7 @@ msgid "PACKAGE REMOVED SUCCESSFULLY"
 msgstr "PAQUET DESINSTAL·LAT SATISFACTÒRIAMENT"
 
 msgid "OPEN SETTINGS"
-msgstr ""
+msgstr "OBRE ELS AJUSTOS"
 
 msgid "CANCEL"
 msgstr "CANCEL·LAR"
@@ -368,16 +373,16 @@ msgid "DISLIKED"
 msgstr "NO AGRADAT"
 
 msgid "CLOSING PREVIOUS GAME..."
-msgstr ""
+msgstr "TANCANT EL JOC ANTERIOR..."
 
 msgid "CLOSING GAME..."
-msgstr ""
+msgstr "TANCANT EL JOC..."
 
 msgid "CLOSE THE RUNNING APP?"
-msgstr ""
+msgstr "VOLS TANCAR L'APLICACIÓ OBERTA?"
 
 msgid "CLOSE THE RUNNING GAME?"
-msgstr ""
+msgstr "VOLS TANCAR EL JOC OBERT?"
 
 msgid "YES"
 msgstr "SÍ"
@@ -386,25 +391,25 @@ msgid "NO"
 msgstr "NO"
 
 msgid "LOADING GAMELISTS"
-msgstr ""
+msgstr "CARREGANT LES LLISTES DE JOCS"
 
 msgid "THE GAMES ARE STILL BEING LOADED"
-msgstr ""
+msgstr "ELS JOCS ENCARA S'ESTAN CARREGANT"
 
 msgid "THERE ARE NO GAMES"
-msgstr ""
+msgstr "NO HI HA JOCS"
 
 msgid "THE MEDIA SCANNER OF ANDROID HAS NOT FINISHED WITH THE CARD"
-msgstr ""
+msgstr "L'ESCÀNER MULTIMÈDIA D'ANDROID NO HA ACABAT AMB LA TARGETA"
 
 msgid "WAIT FOR WHAT IS RUNNING TO END"
-msgstr ""
+msgstr "ESPERA QUE ACABI EL QUE S'ESTÀ EXECUTANT"
 
 msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
-msgstr ""
+msgstr "LA LLISTA DE SISTEMES NO HI ÉS O NO ES POT LLEGIR"
 
 msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
-msgstr ""
+msgstr "CAP SISTEMA TÉ JOCS: COMPROVA LES CARPETES DE LA LLISTA DE SISTEMES"
 
 msgid "Name"
 msgstr "Nom"
@@ -473,22 +478,22 @@ msgid "enter path to box"
 msgstr "introdueix la ruta de la capsa"
 
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 msgid "enter path to icon"
-msgstr ""
+msgstr "escriu la ruta de la icona"
 
 msgid "Screenshot"
-msgstr ""
+msgstr "Captura"
 
 msgid "enter path to screenshot"
-msgstr ""
+msgstr "escriu la ruta de la captura"
 
 msgid "Physical media"
-msgstr ""
+msgstr "Suport físic"
 
 msgid "enter path to physical media"
-msgstr ""
+msgstr "escriu la ruta del suport físic"
 
 msgid "Fan art"
 msgstr "Fan art"
@@ -693,24 +698,26 @@ msgstr ""
 "retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
+msgstr "NO S'HA POGUT GENERAR LA LLISTA DE SISTEMES:"
 
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
+msgstr "LA CARPETA DE LES ROMS SERÀ:"
 
 msgid ""
 "THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
 "LOADED. CONTINUE?"
 msgstr ""
+"ES TORNARÀ A GENERAR LA LLISTA DE SISTEMES (ES_SYSTEMS.CFG) I ES CARREGARAN "
+"ELS JOCS. VOLS CONTINUAR?"
 
 msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
+msgstr "NO S'HA POGUT OBRIR EL SELECTOR DE CARPETES"
 
 msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
+msgstr "AQUESTA CARPETA NO ES POT FER SERVIR:"
 
 msgid "ROMS FOLDER"
-msgstr ""
+msgstr "CARPETA DE ROMS"
 
 msgid "Collections"
 msgstr "Coleccions"
@@ -794,7 +801,7 @@ msgid "CLOSE"
 msgstr "TANCAR"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
-msgstr ""
+msgstr "ELS ASSOLIMENTS NECESSITEN LA TEVA CLAU DE L'API WEB"
 
 msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "AJUSTOS DE TROFEUS"
@@ -803,29 +810,29 @@ msgid "PLEASE WAIT"
 msgstr "ESPERI SI US PLAU"
 
 msgid "UNLOCKED"
-msgstr ""
+msgstr "DESBLOQUEJATS"
 
 msgid "LOCKED"
-msgstr ""
+msgstr "BLOQUEJATS"
 
 msgid "HARDCORE MODE"
 msgstr "MODE HARDCORE"
 
 msgid "POINTS"
-msgstr ""
+msgstr "PUNTS"
 
 #, c-format
 msgid "%d%% complete"
 msgstr "%d%% completat"
 
 msgid "PTS"
-msgstr ""
+msgstr "PTS"
 
 msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr "AQUEST JOC ENCARA NO TÉ TROFEUS"
 
 msgid "SECTION"
-msgstr ""
+msgstr "SECCIÓ"
 
 msgid "LAUNCH"
 msgstr "INICIAR"
@@ -834,105 +841,113 @@ msgid "BACK"
 msgstr "ENRERE"
 
 msgid "ACCESS TO ALL THE FILES"
-msgstr ""
+msgstr "ACCÉS A TOTS ELS FITXERS"
 
 msgid "Android only lets the two folders below be read with it"
-msgstr ""
+msgstr "Sense ell, Android no deixa llegir les dues carpetes de sota"
 
 msgid "HOME APP"
-msgstr ""
+msgstr "APLICACIÓ D'INICI"
 
 msgid "The home button of the device comes back here, from any emulator"
-msgstr ""
+msgstr "El botó d'inici del dispositiu torna aquí des de qualsevol emulador"
 
 msgid "POWER MENU"
-msgstr ""
+msgstr "MENÚ D'APAGADA"
 
 msgid ""
 "The power button of the dock shows the power menu of Android. It is in the "
 "accessibility settings"
 msgstr ""
+"El botó d'apagada del dock mostra el menú d'apagada d'Android. És als "
+"ajustos d'accessibilitat"
 
 msgid "USAGE ACCESS"
-msgstr ""
+msgstr "ACCÉS A LES DADES D'ÚS"
 
 msgid "To know how long a game was played and whether it is still open"
-msgstr ""
+msgstr "Per saber quant s'ha jugat a un joc i si encara és obert"
 
 msgid "INSTALL UPDATES"
-msgstr ""
+msgstr "INSTAL·LAR ACTUALITZACIONS"
 
 msgid "The new versions are installed from the frontend itself"
-msgstr ""
+msgstr "Les versions noves s'instal·len des del mateix frontend"
 
 msgid "THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"
-msgstr ""
+msgstr "NO S'HAN POGUT OBRIR ELS AJUSTOS DEL SISTEMA"
 
 msgid "ASKING FOR ROOT ACCESS..."
-msgstr ""
+msgstr "DEMANANT ACCÉS ROOT..."
 
 msgid "THE ROOT ACCESS WAS NOT GIVEN"
-msgstr ""
+msgstr "NO S'HA CONCEDIT L'ACCÉS ROOT"
 
 msgid "PREPARING THE DATA FOLDER..."
-msgstr ""
+msgstr "PREPARANT LA CARPETA DE DADES..."
 
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
-msgstr ""
+msgstr "PRIMER CAL L'ACCÉS A TOTS ELS FITXERS"
 
 msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr ""
+msgstr "ACTIVA EL MENÚ D'APAGADA DE RETROSTATION A ACCESSIBILITAT"
 
 msgid ""
 "IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
 "ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
 msgstr ""
+"SI ANDROID HO DENEGA, VÉS A LA INFO DE L'APP, PREM ELS TRES PUNTS I PERMET "
+"LA CONFIGURACIÓ RESTRINGIDA. DESPRÉS TORNA-HO A PROVAR."
 
 msgid "ACCESSIBILITY"
-msgstr ""
+msgstr "ACCESSIBILITAT"
 
 msgid "APP INFO"
-msgstr ""
+msgstr "INFO DE L'APP"
 
 msgid "WELCOME TO RETROSTATION"
-msgstr ""
+msgstr "ET DONEM LA BENVINGUDA A RETROSTATION"
 
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
+msgstr "PERMISOS I CARPETES"
 
 msgid "CONTINUE"
-msgstr ""
+msgstr "CONTINUAR"
 
 msgid "PERMISSIONS"
-msgstr ""
+msgstr "PERMISOS"
 
 msgid "ROOT MODE"
-msgstr ""
+msgstr "MODE ROOT"
 
 msgid ""
 "To know which game is open, to resume it and to close it. The home screen "
 "follows on the next start"
 msgstr ""
+"Per saber quin joc és obert, reprendre'l i tancar-lo. La pantalla d'inici "
+"canvia en el proper arrencament"
 
 msgid ""
 "This device has no root access. It is not needed, but the open games cannot "
 "be resumed nor closed from here"
 msgstr ""
+"Aquest dispositiu no té accés root. No és necessari, però els jocs oberts no "
+"es poden reprendre ni tancar des d'aquí"
 
 msgid "FOLDERS"
-msgstr ""
+msgstr "CARPETES"
 
 msgid "NOT SET"
-msgstr ""
+msgstr "SENSE TRIAR"
 
 msgid "DATA FOLDER"
-msgstr ""
+msgstr "CARPETA DE DADES"
 
 msgid "Music, themes and wallpapers"
-msgstr ""
+msgstr "Música, temes i fons de pantalla"
 
 msgid "Inside the app"
-msgstr ""
+msgstr "Dins de l'aplicació"
 
 msgid "BACKUP USER DATA"
 msgstr "CREAR BACKUP DE L’ESPAI D’USUARI"
@@ -1187,10 +1202,10 @@ msgid "OFF"
 msgstr "INACTIU"
 
 msgid "Nothing playing"
-msgstr ""
+msgstr "No sona res"
 
 msgid "LIVE"
-msgstr ""
+msgstr "EN DIRECTE"
 
 msgid "CONTROL CENTER"
 msgstr "CENTRE DE CONTROL"
@@ -1202,16 +1217,16 @@ msgid "SELECT"
 msgstr "SELECCIONAR"
 
 msgid "CONNECT A CONTROLLER"
-msgstr ""
+msgstr "CONNECTA UN COMANDAMENT"
 
 msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "O TOCA LA PANTALLA PER CONTINUAR SENSE COMANDAMENT"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
-msgstr ""
+msgstr "ELS BLUETOOTH S'APARELLEN SOLS: POSA'LS EN MODE D'APARELLAMENT"
 
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
+msgstr "O PREM QUALSEVOL TECLA PER CONTINUAR SENSE COMANDAMENT"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTOS DE COMADAMENT"
@@ -1391,10 +1406,10 @@ msgid "DISPLAY OPTIONS"
 msgstr "OPCIONS DE VISUALITZACIÓ"
 
 msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
+msgstr "DEMANAR UN COMANDAMENT SI NO N'HI HA CAP"
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
+msgstr "Desactiva-ho per fer servir el teclat, el ratolí o la pantalla tàctil"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "MOSTRAR NOTIFICACIONS DE COMANDAMENT"
@@ -1493,7 +1508,7 @@ msgstr ""
 "QUAN ACABI."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
+msgstr "NO DISPONIBLE AMB UN JOC OBERT"
 
 msgid "NUMBER OF LEVELS"
 msgstr "NOMBRE DE NIVELLS"
@@ -1752,13 +1767,13 @@ msgid "SCREENSHOTS FOLDER"
 msgstr "CARPETA DE CAPTURES DE PANTALLA"
 
 msgid "MONTH"
-msgstr ""
+msgstr "MES"
 
 msgid "DECADE"
-msgstr ""
+msgstr "DÈCADA"
 
 msgid "GO"
-msgstr ""
+msgstr "ANAR-HI"
 
 msgid "ZOOM IN"
 msgstr "APROPAR"
@@ -1797,7 +1812,7 @@ msgid "GAME"
 msgstr "JOC"
 
 msgid "INFO"
-msgstr ""
+msgstr "INFO"
 
 msgid "SAVESTATES"
 msgstr "ESTATS DESATS"
@@ -1839,10 +1854,10 @@ msgid "GAME DOWNLOADED"
 msgstr "JOCS DESCARREGATS"
 
 msgid "TAKE OUT OF THE GAMES"
-msgstr ""
+msgstr "TREURE DELS JOCS"
 
 msgid "DELETE APP"
-msgstr ""
+msgstr "ESBORRAR APLICACIÓ"
 
 msgid "DELETE ITEM"
 msgstr "ESBORRAR ELEMENT"
@@ -1851,20 +1866,24 @@ msgid "DELETE GAME"
 msgstr "ESBORRAR JOC"
 
 msgid "THIS APP IS RUNNING"
-msgstr ""
+msgstr "AQUESTA APLICACIÓ ÉS OBERTA"
 
 msgid "THIS GAME IS RUNNING"
-msgstr ""
+msgstr "AQUEST JOC ÉS OBERT"
 
 msgid ""
 "THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
 "IT IS NOT UNINSTALLED."
 msgstr ""
+"L'APLICACIÓ DEIXARÀ DE SER UN JOC I TORNARÀ AL CALAIX.\n"
+"NO ES DESINSTAL·LA."
 
 msgid ""
 "THIS WILL DELETE THE APP AND ITS PICTURES!\n"
 "ARE YOU SURE?"
 msgstr ""
+"S'ESBORRARAN L'APLICACIÓ I LES SEVES IMATGES!\n"
+"N'ESTÀS SEGUR?"
 
 msgid ""
 "THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
@@ -1916,25 +1935,25 @@ msgid "DELETE COLLECTION"
 msgstr "ELIMINAR COL·LECCIÓ"
 
 msgid "SHOW IN THE APPS"
-msgstr ""
+msgstr "MOSTRAR A LES APLICACIONS"
 
 msgid "HIDE FROM THE APPS"
-msgstr ""
+msgstr "AMAGAR DE LES APLICACIONS"
 
 msgid "SCRAPE APP"
-msgstr ""
+msgstr "OBTENIR IMATGES DE L'APLICACIÓ"
 
 msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
+msgstr "NO S'HA POGUT OBRIR LA INFORMACIÓ DE L'APLICACIÓ"
 
 msgid "MARK AS GAME"
-msgstr ""
+msgstr "MARCAR COM A JOC"
 
 msgid "UNINSTALL APP"
-msgstr ""
+msgstr "DESINSTAL·LAR APLICACIÓ"
 
 msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
+msgstr "NO S'HA POGUT DESINSTAL·LAR L'APLICACIÓ"
 
 msgid "SCRAPE"
 msgstr "OBTENIR INFORMACIÓ"
@@ -1949,7 +1968,7 @@ msgid "ADVANCED GAME OPTIONS"
 msgstr "OPCIONS AVANÇADES DEL JOC"
 
 msgid "PIN TO HOME"
-msgstr ""
+msgstr "FIXAR A HOME"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITAR LA CARPETA DE METADADES"
@@ -2479,10 +2498,10 @@ msgid "MAIN MENU"
 msgstr "MENÚ PRINCIPAL"
 
 msgid "ANDROID SETTINGS"
-msgstr ""
+msgstr "AJUSTOS D'ANDROID"
 
 msgid "OPEN GAME"
-msgstr ""
+msgstr "JOC OBERT"
 
 msgid "GAME SETTINGS"
 msgstr "AJUSTOS DE JOC"
@@ -2854,26 +2873,26 @@ msgid "LAUNCH THIS GAME AT STARTUP"
 msgstr "INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
 
 msgid "Runner"
-msgstr ""
+msgstr "Runner"
 
 msgid "UPDATES"
-msgstr ""
+msgstr "ACTUALITZACIONS"
 
 msgid "CHECK FOR UPDATES"
 msgstr "COMPROVAR ACTUALITZACIONS"
 
 msgid "CHECK FOR UPDATES AT STARTUP"
-msgstr ""
+msgstr "CERCAR ACTUALITZACIONS EN INICIAR"
 
 msgid "Says when there is a new version. Nothing is installed without asking."
-msgstr ""
+msgstr "Avisa quan hi ha una versió nova. No s'instal·la res sense preguntar."
 
 msgid "ALLOW PRERELEASES"
-msgstr ""
+msgstr "PERMETRE VERSIONS PRÈVIES"
 
 msgid ""
 "Also the versions that are still being tested: newer, but they may fail."
-msgstr ""
+msgstr "També les versions que encara es proven: més noves, però poden fallar."
 
 msgid "DOWNLOADS"
 msgstr "DESCÀRREGUES"
@@ -2961,7 +2980,7 @@ msgid "SHOW NETWORK INDICATOR"
 msgstr "MOSTRAR INDICADOR DE XARXA"
 
 msgid "PLANE MODE"
-msgstr ""
+msgstr "MODE AVIÓ"
 
 msgid "HOSTNAME"
 msgstr "NOM DE LA MÀQUINA"
@@ -3000,10 +3019,10 @@ msgid "FRONTEND MUSIC"
 msgstr "MÚSICA DEL FRONTAL"
 
 msgid "LOCAL FILES"
-msgstr ""
+msgstr "FITXERS LOCALS"
 
 msgid "MUSIC SOURCE"
-msgstr ""
+msgstr "FONT DE LA MÚSICA"
 
 msgid "DISPLAY SONG TITLES"
 msgstr "MOSTRAR EL TÍTOL DE LES CANÇONS"
@@ -3039,28 +3058,28 @@ msgid "ACCOUNT"
 msgstr "COMPTE"
 
 msgid "LINK ACCOUNT"
-msgstr ""
+msgstr "ENLLAÇAR COMPTE"
 
 msgid "THE SERVICE DID NOT ANSWER"
-msgstr ""
+msgstr "EL SERVEI NO HA RESPOST"
 
 msgid "LINKED AS"
-msgstr ""
+msgstr "ENLLAÇAT COM A"
 
 msgid "UNLINK ACCOUNT"
-msgstr ""
+msgstr "DESENLLAÇAR COMPTE"
 
 msgid "UNLINK THIS ACCOUNT?"
-msgstr ""
+msgstr "VOLS DESENLLAÇAR AQUEST COMPTE?"
 
 msgid "PLAYBACK"
-msgstr ""
+msgstr "REPRODUCCIÓ"
 
 msgid "PLAYLIST"
-msgstr ""
+msgstr "LLISTA DE REPRODUCCIÓ"
 
 msgid "NEXT TRACK"
-msgstr ""
+msgstr "PISTA SEGÜENT"
 
 msgid "SERVICES"
 msgstr "SERVEIS"
@@ -3162,12 +3181,14 @@ msgid "OVERSCAN"
 msgstr "SOBRE-EXPLORACIÓ"
 
 msgid "GRAPHICS CARD"
-msgstr ""
+msgstr "TARGETA GRÀFICA"
 
 msgid ""
 "The card that EmulationStation and games render on. The screen stays on the "
 "card it is plugged into."
 msgstr ""
+"La targeta amb què es dibuixen EmulationStation i els jocs. La pantalla "
+"continua a la targeta on està connectada."
 
 msgid "USE OMX PLAYER (HARDWARE ACCELERATED)"
 msgstr "USAR REPRODUCTOR OMX (ACCELERAT PER MAQUINARI)"
@@ -3195,6 +3216,8 @@ msgid ""
 "CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
 "INFORMATION (PASSWORDS ARE MASKED)."
 msgstr ""
+"VOLS CREAR UN FITXER DE SUPORT? INCLOU REGISTRES, FITXERS DE CONFIGURACIÓ I "
+"INFORMACIÓ DEL SISTEMA (LES CONTRASENYES S'OCULTEN)."
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
@@ -3250,20 +3273,22 @@ msgstr ""
 "amb el mateix nom d'arxiu."
 
 msgid "HOME"
-msgstr ""
+msgstr "HOME"
 
 msgid "HOME VIEW"
-msgstr ""
+msgstr "VISTA HOME"
 
 msgid ""
 "A first screen with tiles, the apps, the screenshots and the statistics."
 msgstr ""
+"Una primera pantalla amb mosaics, les aplicacions, les captures i les "
+"estadístiques."
 
 msgid "RESET TILES"
-msgstr ""
+msgstr "RESTABLIR MOSAICS"
 
 msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr ""
+msgstr "ELS MOSAICS TORNARAN A SER ELS INICIALS. N'ESTÀS SEGUR?"
 
 msgid "USER INTERFACE"
 msgstr "INTERFÍCIE D'USUARI"
@@ -3281,7 +3306,7 @@ msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "AMAGAR EMULATIONSTATION MENTRE S’EXECUTA UN JOC"
 
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
-msgstr ""
+msgstr "MANTENIR EMULATIONSTATION OBERT DARRERE EL JOC"
 
 msgid "COMPLETE QUIT MENU"
 msgstr "MENÚ SORTIR COMPLET"
@@ -3340,7 +3365,7 @@ msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "PER A APLICAR LA NOVA CONFIGURACIÓ ES REQUEREIX REINICIAR"
 
 msgid "LANGUAGE OF THE SYSTEM"
-msgstr ""
+msgstr "IDIOMA DEL SISTEMA"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "ESQUEMA DE TECLAT"
@@ -3399,10 +3424,10 @@ msgid "Do you want to proceed?"
 msgstr "Vol procedir?"
 
 msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
+msgstr "CONFIGURAR DES DEL MÒBIL"
 
 msgid "KODI INTEGRATION"
-msgstr ""
+msgstr "INTEGRACIÓ AMB KODI"
 
 msgid "HARDWARE"
 msgstr "MAQUINARI"
@@ -3426,10 +3451,11 @@ msgstr ""
 "la bateria."
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
+msgstr "Tria la pantalla principal. Les altres s'apaguen."
 
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
+"Canvia la resolució de la pantalla. La sessió es reinicia per aplicar-la."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Estableix la resolució de pantalla per emulestation."
@@ -3672,7 +3698,7 @@ msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
 msgstr "HA D'APLICAR EL TEMA ABANS D'EDITAR LA SEVA CONFIGURACIÓ"
 
 msgid "THERE IS NO THEME TO CONFIGURE HERE"
-msgstr ""
+msgstr "AQUÍ NO HI HA CAP TEMA PER CONFIGURAR"
 
 msgid "THEME CONFIGURATION"
 msgstr "CONFIGURACIÓ DEL TEMA"
@@ -3684,13 +3710,13 @@ msgid "APPEARANCE"
 msgstr "ASPECTE"
 
 msgid "NOTIFICATIONS POSITION"
-msgstr ""
+msgstr "POSICIÓ DE LES NOTIFICACIONS"
 
 msgid "TOP RIGHT"
-msgstr ""
+msgstr "A DALT A LA DRETA"
 
 msgid "TOP LEFT"
-msgstr ""
+msgstr "A DALT A L'ESQUERRA"
 
 msgid "THEME SET"
 msgstr "TEMA ESTABLERT"
@@ -3717,31 +3743,32 @@ msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSICIÓ AL INICIAR UN JOC"
 
 msgid "START IN"
-msgstr ""
+msgstr "COMENÇAR A"
 
 msgid "home"
-msgstr ""
+msgstr "home"
 
 msgid "library"
-msgstr ""
+msgstr "biblioteca"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "CONTINGUTS DE JOC DURANT EL DESPLAÇAMENT RÀPID"
 
 msgid "INDICATORS"
-msgstr ""
+msgstr "INDICADORS"
 
 msgid "TRANSPARENT BAR OF ANDROID"
-msgstr ""
+msgstr "BARRA TRANSPARENT D'ANDROID"
 
 msgid "TOP OF THE SCREEN"
-msgstr ""
+msgstr "PART SUPERIOR DE LA PANTALLA"
 
 msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "A DALT NO ES MOSTRA RES: AQUESTA OPCIÓ NO S'APLICA"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
 msgstr ""
+"LA BARRA D'ANDROID MOSTRA ELS SEUS INDICADORS: AQUESTA OPCIÓ NO S'APLICA"
 
 msgid "SHOW CLOCK"
 msgstr "MOSTRA EL RELLOTGE"
@@ -3750,7 +3777,7 @@ msgid "SHOW CLOCK IN 12-HOUR FORMAT"
 msgstr "MOSTRAR RELLOTGE EN FORMAT 12H"
 
 msgid "SHOW SECONDS ON CLOCK"
-msgstr ""
+msgstr "MOSTRAR ELS SEGONS AL RELLOTGE"
 
 msgid "SHOW BATTERY STATUS"
 msgstr "MOSTRAR ESTAT DE LA BATERIA"
@@ -3777,12 +3804,14 @@ msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar 'El' i 'Un' al principi del nom."
 
 msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
+msgstr "OBRIR LA INFORMACIÓ DEL JOC AMB A"
 
 msgid ""
 "A shows the info of a game, with its play button, instead of launching it. "
 "Hold A for the options"
 msgstr ""
+"A mostra la informació del joc, amb el botó de jugar, en lloc d'obrir-lo. "
+"Mantén A per a les opcions"
 
 msgid "EDIT METADATA"
 msgstr "EDICIÓ DE METADADES"
@@ -3802,45 +3831,46 @@ msgstr ""
 "VOL USAR UNA CÒPIA D'AQUESTS ARXIUS RELATIVA A LA MATEIXA?"
 
 msgid "THE PAGE COULD NOT START"
-msgstr ""
+msgstr "NO S'HA POGUT INICIAR LA PÀGINA"
 
 msgid "Waiting for your phone..."
-msgstr ""
+msgstr "Esperant el teu mòbil..."
 
 msgid "Applied"
-msgstr ""
+msgstr "Aplicat"
 
 msgid "There is nothing to apply."
-msgstr ""
+msgstr "No hi ha res per aplicar."
 
 msgid ""
 "Scan the code with your phone, connected to the same network as this one."
 msgstr ""
+"Escaneja el codi amb el mòbil, connectat a la mateixa xarxa que aquest equip."
 
 #, c-format
 msgid "LINK %s ACCOUNT"
-msgstr ""
+msgstr "ENLLAÇAR COMPTE DE %s"
 
 msgid "STARTING THE SERVICE..."
-msgstr ""
+msgstr "INICIANT EL SERVEI..."
 
 msgid "ENTER DETAILS"
-msgstr ""
+msgstr "ESCRIURE LES DADES"
 
 msgid "SCAN THE CODE WITH YOUR PHONE, OR OPEN"
 msgstr "ESCANEJA EL CODI AMB EL TEU MÒBIL, O OBRE"
 
 msgid "AND ENTER THE CODE"
-msgstr ""
+msgstr "I ESCRIU EL CODI"
 
 msgid "WAITING FOR APPROVAL..."
 msgstr "ESPERANT APROVACIÓ…"
 
 msgid "ACCOUNT LINKED"
-msgstr ""
+msgstr "COMPTE ENLLAÇAT"
 
 msgid "LINKING FAILED"
-msgstr ""
+msgstr "NO S'HA POGUT ENLLAÇAR"
 
 msgid "CONNECT TO NETPLAY"
 msgstr "CONNECTAR A NETPLAY"
@@ -3945,86 +3975,88 @@ msgid "CUSTOM RELAY SERVER"
 msgstr "SERVIDOR DE RETRANSMISSIÓ PERSONALITZAT"
 
 msgid "CONNECTING..."
-msgstr ""
+msgstr "CONNECTANT..."
 
 msgid "DISCONNECTED"
-msgstr ""
+msgstr "DESCONNECTAT"
 
 msgid "CONNECTION FAILED"
-msgstr ""
+msgstr "LA CONNEXIÓ HA FALLAT"
 
 msgid "NO CABLE"
-msgstr ""
+msgstr "SENSE CABLE"
 
 msgid "WI-FI"
-msgstr ""
+msgstr "WI-FI"
 
 msgid "NO WI-FI ADAPTER FOUND"
-msgstr ""
+msgstr "NO S'HA TROBAT CAP ADAPTADOR WI-FI"
 
 msgid "WI-FI IS TURNED OFF BY A HARDWARE SWITCH"
-msgstr ""
+msgstr "EL WI-FI ESTÀ APAGAT AMB UN INTERRUPTOR FÍSIC"
 
 msgid "CONNECTED NETWORK"
-msgstr ""
+msgstr "XARXA CONNECTADA"
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
+msgstr "XARXES DISPONIBLES"
 
 msgid "ETHERNET"
-msgstr ""
+msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
-msgstr ""
+msgstr "NO S'HA TROBAT CAP ADAPTADOR ETHERNET"
 
 #, c-format
 msgid "NO CABLE DETECTED ON '%s'."
-msgstr ""
+msgstr "NO ES DETECTA CAP CABLE A '%s'."
 
 msgid "DNS"
-msgstr ""
+msgstr "DNS"
 
 msgid "XDP DNS (DNS OVER TLS)"
-msgstr ""
+msgstr "XDP DNS (DNS SOBRE TLS)"
 
 msgid "THE OPERATION FAILED."
-msgstr ""
+msgstr "L'OPERACIÓ HA FALLAT."
 
 msgid "NO WI-FI NETWORKS FOUND"
 msgstr "NO S’HA TROBAR CAP XARXA WI-FI"
 
 msgid "SIGNAL"
-msgstr ""
+msgstr "SENYAL"
 
 msgid "SECURED"
-msgstr ""
+msgstr "PROTEGIDA"
 
 msgid "SAVED"
-msgstr ""
+msgstr "DESADA"
 
 msgid "NOT SUPPORTED"
-msgstr ""
+msgstr "NO COMPATIBLE"
 
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "BUSCANT XARXES WI-FI"
 
 msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
 msgstr ""
+"AQUESTA XARXA FA SERVIR WEP O WPA-ENTERPRISE, QUE NO ES PODEN CONFIGURAR "
+"AQUÍ."
 
 #, c-format
 msgid "CONNECTING TO %s"
-msgstr ""
+msgstr "CONNECTANT A %s"
 
 #, c-format
 msgid "COULD NOT CONNECT TO '%s'."
-msgstr ""
+msgstr "NO S'HA POGUT CONNECTAR A '%s'."
 
 msgid "COULD NOT DISCONNECT."
-msgstr ""
+msgstr "NO S'HA POGUT DESCONNECTAR."
 
 #, c-format
 msgid "COULD NOT FORGET '%s'."
-msgstr ""
+msgstr "NO S'HA POGUT OBLIDAR '%s'."
 
 #, c-format
 msgid "%d of %d softcore points"
@@ -4057,7 +4089,7 @@ msgid "PASSWORD"
 msgstr "CONTRASENYA"
 
 msgid "WEB API KEY"
-msgstr ""
+msgstr "CLAU DE L'API WEB"
 
 msgid "Disable loading states, rewind and cheats for more points."
 msgstr "Deshabilitar càrrega d'estats, rebobinat i trucs per a més puntuació."
@@ -4522,7 +4554,7 @@ msgid "COPY TO FREE SLOT"
 msgstr "COPIAR A UNA RANURA LLIURE"
 
 msgid "RESOURCES"
-msgstr ""
+msgstr "RECURSOS"
 
 msgid "FILTERS"
 msgstr "FILTRES"
@@ -4561,13 +4593,13 @@ msgid "SCRAPE NOW"
 msgstr "INICIAR L’OBTENCIÓ D’INFORMACIÓ"
 
 msgid "GAME DATA"
-msgstr ""
+msgstr "DADES DEL JOC"
 
 msgid "PICTURES"
-msgstr ""
+msgstr "IMATGES"
 
 msgid "EXTRA MEDIA"
-msgstr ""
+msgstr "MULTIMÈDIA ADDICIONAL"
 
 msgid "PREFERED REGION"
 msgstr "REGIÓ PREFERENT"
@@ -4597,10 +4629,10 @@ msgid "CLIENT SECRET"
 msgstr "CONTRASENYA DE CLIENT"
 
 msgid "STEAMGRIDDB"
-msgstr ""
+msgstr "STEAMGRIDDB"
 
 msgid "API KEY"
-msgstr ""
+msgstr "CLAU D'API"
 
 msgid ""
 "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
@@ -4615,13 +4647,13 @@ msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "OBTENCIÓ D’INFORMACIÓ EXECUTANT-SE. VOLS PARAR-LO?"
 
 msgid "PAGE"
-msgstr ""
+msgstr "PÀGINA"
 
 msgid "PREVIOUS PAGE"
-msgstr ""
+msgstr "PÀGINA ANTERIOR"
 
 msgid "NEXT PAGE"
-msgstr ""
+msgstr "PÀGINA SEGÜENT"
 
 msgid "USER DISK USAGE"
 msgstr "OCUPACIÓ DEL DISC D’USUARI"
@@ -4636,16 +4668,16 @@ msgid "VIDEO DRIVER"
 msgstr "CONTROLADOR DE VIDEO"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "PREM 3 VEGADES MÉS PER AMAGAR LES OPCIONS DE DESENVOLUPADOR"
 
 msgid "PRESS 3 MORE TIMES TO SHOW THE DEVELOPER OPTIONS"
-msgstr ""
+msgstr "PREM 3 VEGADES MÉS PER MOSTRAR LES OPCIONS DE DESENVOLUPADOR"
 
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
-msgstr ""
+msgstr "LES OPCIONS DE DESENVOLUPADOR ESTAN AMAGADES"
 
 msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr ""
+msgstr "LES OPCIONS DE DESENVOLUPADOR JA SÓN ALS AJUSTOS DEL SISTEMA"
 
 msgid "THEMES DOWNLOADER"
 msgstr "GESTOR DE TEMES"
@@ -4660,10 +4692,10 @@ msgid "Available"
 msgstr "Disponible"
 
 msgid "RECOMMENDED THEMES"
-msgstr ""
+msgstr "TEMES RECOMANATS"
 
 msgid "MORE THEMES"
-msgstr ""
+msgstr "MÉS TEMES"
 
 msgid "CURRENT THEME"
 msgstr "TEMA ACTUAL"
@@ -4715,16 +4747,16 @@ msgid "Loading theme"
 msgstr "Carregant tema"
 
 msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
+msgstr "VOLS MANTENIR AQUESTA SORTIDA I AQUEST MODE DE VÍDEO?"
 
 msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
-msgstr ""
+msgstr "SI NO RESPONS, ES TORNARÀ A L'ANTERIOR D'AQUÍ A UNS SEGONS."
 
 msgid "KEEP"
-msgstr ""
+msgstr "MANTENIR"
 
 msgid "REVERT"
-msgstr ""
+msgstr "DESFER"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "DESANT METADADES. SI US PLAU, ESPERA…"
@@ -4814,49 +4846,49 @@ msgid "ROMM MEDIA DOWNLOADED"
 msgstr "MULTIMÈDIA ROMM DESCARREGADA"
 
 msgid "BOX ART"
-msgstr ""
+msgstr "CARÀTULA"
 
 msgid "IMAGE"
-msgstr ""
+msgstr "IMATGE"
 
 msgid "LOGO"
-msgstr ""
+msgstr "LOGOTIP"
 
 msgid "THE IMAGES COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "NO S'HAN POGUT BAIXAR LES IMATGES"
 
 msgid "SEARCHING"
-msgstr ""
+msgstr "CERCANT"
 
 msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
-msgstr ""
+msgstr "FALTA LA CLAU D'API DE STEAMGRIDDB. POSA-LA A SCRAPER -> COMPTES."
 
 msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr ""
+msgstr "NO HI HA CAP JOC A STEAMGRIDDB PER A"
 
 msgid "SELECT THE GAME"
-msgstr ""
+msgstr "TRIA EL JOC"
 
 msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
-msgstr ""
+msgstr "NO HI HA RES PER OBTENIR: TRIA UNA FONT PER A ALMENYS UN RECURS"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
+msgstr "CAP DELS SCRAPERS TRIATS CONEIX AQUEST SISTEMA"
 
 msgid "NAME"
-msgstr ""
+msgstr "NOM"
 
 msgid "DESCRIPTION"
-msgstr ""
+msgstr "DESCRIPCIÓ"
 
 msgid "RELEASE DATE"
-msgstr ""
+msgstr "DATA DE LLANÇAMENT"
 
 msgid "DEVELOPER"
-msgstr ""
+msgstr "DESENVOLUPADOR"
 
 msgid "PUBLISHER"
-msgstr ""
+msgstr "EDITOR"
 
 msgid "COMMUNITY RATING"
 msgstr "PUNTUACIÓ DE LA COMUNITAT"
@@ -4877,19 +4909,19 @@ msgid "MAP"
 msgstr "MAPA"
 
 msgid "TITLE SCREEN"
-msgstr ""
+msgstr "PANTALLA DE TÍTOL"
 
 msgid "PHYSICAL MEDIA"
-msgstr ""
+msgstr "SUPORT FÍSIC"
 
 msgid "BEZEL (16:9)"
 msgstr "MOTLLURA (16:9)"
 
 msgid "STEAMGRIDDB REJECTED THE API KEY"
-msgstr ""
+msgstr "STEAMGRIDDB HA REBUTJAT LA CLAU D'API"
 
 msgid "UNKNOWN YEAR"
-msgstr ""
+msgstr "ANY DESCONEGUT"
 
 msgid "SCRAPING"
 msgstr "OBTENINT INFORMACIÓ DELS JOCS"
@@ -4901,31 +4933,31 @@ msgid "SCRAPING FINISHED"
 msgstr "OBTENCIÓ D’INFORMACIÓ DE JOCS FINALITZADA"
 
 msgid "BANNER"
-msgstr ""
+msgstr "BÀNER"
 
 msgid "THE IMAGE COULD NOT BE DOWNLOADED"
-msgstr ""
+msgstr "NO S'HA POGUT BAIXAR LA IMATGE"
 
 msgid "NO PICTURES FOUND IN STEAMGRIDDB"
-msgstr ""
+msgstr "NO HI HA IMATGES A STEAMGRIDDB"
 
 msgid "WHICH KIND OF PICTURE"
-msgstr ""
+msgstr "QUIN TIPUS D'IMATGE"
 
 msgid "NOT SAVED"
-msgstr ""
+msgstr "SENSE DESAR"
 
 msgid "FROM A FILE"
-msgstr ""
+msgstr "DES D'UN FITXER"
 
 msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
+msgstr "NO S'HA POGUT DESAR LA IMATGE"
 
 msgid "CHOOSE THE ICON"
-msgstr ""
+msgstr "TRIA LA ICONA"
 
 msgid "CHOOSE THE BANNER"
-msgstr ""
+msgstr "TRIA EL BÀNER"
 
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENCIALS NO VÀLIDES"
@@ -4934,381 +4966,383 @@ msgid "Points"
 msgstr "Punts"
 
 msgid "Local files"
-msgstr ""
+msgstr "Fitxers locals"
 
 msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
 msgstr "VOL ALTERNAR LA PANTALLA?"
 
 msgid "The account is checked when you apply."
-msgstr ""
+msgstr "El compte es comprova en aplicar."
 
 msgid ""
 "For the profile and the achievements of a game: retroachievements.org, "
 "Settings, Keys."
 msgstr ""
+"Per al perfil i els assoliments d'un joc: retroachievements.org, Settings, "
+"Keys."
 
 msgid "Configure from your phone"
-msgstr ""
+msgstr "Configura des del mòbil"
 
 msgid "Save & apply"
-msgstr ""
+msgstr "Desa i aplica"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Cancel·la"
 
 msgid "Unapplied changes"
-msgstr ""
+msgstr "Canvis sense aplicar"
 
 msgid "Applying..."
-msgstr ""
+msgstr "Aplicant..."
 
 msgid "Set"
-msgstr ""
+msgstr "Posada"
 
 msgid "Not set"
-msgstr ""
+msgstr "Sense posar"
 
 msgid "Leave empty to keep it"
-msgstr ""
+msgstr "Deixa-ho buit per no canviar-la"
 
 msgid "Clear"
-msgstr ""
+msgstr "Esborra"
 
 msgid "Will be cleared"
-msgstr ""
+msgstr "S'esborrarà"
 
 msgid "Undo"
-msgstr ""
+msgstr "Desfés"
 
 msgid "The page is closed: open the screen of the code again."
-msgstr ""
+msgstr "La pàgina s'ha tancat: torna a obrir la pantalla del codi."
 
 msgid "The changes were not applied"
-msgstr ""
+msgstr "Els canvis no s'han aplicat"
 
 msgid "This menu has nothing to set from here."
-msgstr ""
+msgstr "Aquest menú no té res per ajustar des d'aquí."
 
 msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
-msgstr ""
+msgstr "NO SE SAP QUIN EMULADOR FA SERVIR AQUEST JOC, I NO ES POT ACTUALITZAR."
 
 msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
-msgstr ""
+msgstr "NO S'HA POGUT PREGUNTAR A RETROBOX PER AQUEST EMULADOR."
 
 #, c-format
 msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
-msgstr ""
+msgstr "RETROBOX NO TÉ INSTAL·LADOR PER A %s, I NO ES POT ACTUALITZAR."
 
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
-msgstr ""
+msgstr "HI HA UNA VERSIÓ NOVA DE RETROSTATION"
 
 msgid "THERE IS A NEW VERSION OF RETROBOX"
-msgstr ""
+msgstr "HI HA UNA VERSIÓ NOVA DE RETROBOX"
 
 msgid "NOT NOW"
-msgstr ""
+msgstr "ARA NO"
 
 msgid "LOOKING FOR UPDATES"
-msgstr ""
+msgstr "CERCANT ACTUALITZACIONS"
 
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
-msgstr ""
+msgstr "NO S'HAN POGUT LLEGIR LES VERSIONS. TORNA-HO A PROVAR MÉS TARD"
 
 msgid "RETROSTATION IS UP TO DATE"
-msgstr ""
+msgstr "RETROSTATION ESTÀ AL DIA"
 
 msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
-msgstr ""
+msgstr "RETROBOX ESTÀ AL DIA. VOLS ACTUALITZAR LA RESTA DEL SISTEMA?"
 
 msgid "APPS"
-msgstr ""
+msgstr "APLICACIONS"
 
 msgid "WEB APPS"
-msgstr ""
+msgstr "APLICACIONS WEB"
 
 msgid "LINUX APPS"
-msgstr ""
+msgstr "APLICACIONS DE LINUX"
 
 msgid "NO APPS"
-msgstr ""
+msgstr "NO HI HA APLICACIONS"
 
 msgid "SEARCH APPS"
-msgstr ""
+msgstr "CERCAR APLICACIONS"
 
 msgid "NO APPS FOUND"
-msgstr ""
+msgstr "NO S'HAN TROBAT APLICACIONS"
 
 msgid "RUNNER OPTIONS"
-msgstr ""
+msgstr "OPCIONS DEL RUNNER"
 
 msgid "LOOK"
-msgstr ""
+msgstr "ASPECTE"
 
 msgid "SHOW HIDDEN APPS"
-msgstr ""
+msgstr "MOSTRAR LES AMAGADES"
 
 msgid "NAME, REVERSED"
-msgstr ""
+msgstr "NOM, A L'INREVÉS"
 
 msgid "CATEGORY"
-msgstr ""
+msgstr "CATEGORIA"
 
 msgid "LAST STARTED"
-msgstr ""
+msgstr "ÚLTIMES OBERTES"
 
 msgid "MOST STARTED"
-msgstr ""
+msgstr "MÉS OBERTES"
 
 msgid "SORT BY"
-msgstr ""
+msgstr "ORDENAR PER"
 
 msgid "SHOW AS GRID"
-msgstr ""
+msgstr "MOSTRAR EN GRAELLA"
 
 msgid "SHOW AS LIST"
-msgstr ""
+msgstr "MOSTRAR EN LLISTA"
 
 msgid "COLUMNS OF THE GRID"
-msgstr ""
+msgstr "COLUMNES DE LA GRAELLA"
 
 msgid "SCREENSHOTS"
-msgstr ""
+msgstr "CAPTURES"
 
 msgid "THERE ARE NO SCREENSHOTS"
-msgstr ""
+msgstr "NO HI HA CAPTURES"
 
 msgid "DELETE THIS SCREENSHOT?"
-msgstr ""
+msgstr "VOLS ESBORRAR AQUESTA CAPTURA?"
 
 msgid "GROUP BY"
-msgstr ""
+msgstr "AGRUPAR PER"
 
 msgid "DATE"
-msgstr ""
+msgstr "DATA"
 
 msgid "GO TO DATE"
-msgstr ""
+msgstr "ANAR A LA DATA"
 
 msgid "RESUME"
-msgstr ""
+msgstr "REPRENDRE"
 
 msgid "CLOSE APP"
-msgstr ""
+msgstr "TANCAR APLICACIÓ"
 
 msgid "CLOSE GAME"
-msgstr ""
+msgstr "TANCAR JOC"
 
 msgid "FAVORITE"
 msgstr "FAVORIT"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
+msgstr "ASSOLIMENTS"
 
 msgid "RETURN TO THE APP"
-msgstr ""
+msgstr "TORNAR A L'APLICACIÓ"
 
 msgid "SCROLL TEXT"
-msgstr ""
+msgstr "DESPLAÇAR TEXT"
 
 msgid "NO TILES: PRESS START TO ADD SOME"
-msgstr ""
+msgstr "NO HI HA MOSAICS: PREM START PER AFEGIR-NE"
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
-msgstr ""
+msgstr "S'HAN TRET MOSAICS PERQUÈ ELS SEUS FITXERS NO EREN CORRECTES"
 
 msgid "NOTHING PLAYED YET"
-msgstr ""
+msgstr "ENCARA NO S'HA JUGAT A RES"
 
 msgid "APP"
-msgstr ""
+msgstr "APLICACIÓ"
 
 msgid "NOTHING RUNNING"
-msgstr ""
+msgstr "NO HI HA RES OBERT"
 
 msgctxt "a running application"
 msgid "NOW RUNNING"
-msgstr ""
+msgstr "OBERTA ARA"
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
+msgstr "JUGANT ARA"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
-msgstr ""
+msgstr "AQUESTA DRECERA NO ESTÀ DISPONIBLE"
 
 msgid "MOVING THE TILE"
-msgstr ""
+msgstr "MOVENT EL MOSAIC"
 
 msgid "RESIZING THE TILE"
-msgstr ""
+msgstr "CANVIANT LA MIDA DEL MOSAIC"
 
 msgid "EDITING THE TILES"
-msgstr ""
+msgstr "EDITANT ELS MOSAICS"
 
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
-msgstr ""
+msgstr "JA HI HA UN MOSAIC PER A AIXÒ A HOME"
 
 msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
+msgstr "AQUEST MOSAIC NO ES POT TREURE"
 
 msgid "CHANGE THE PICTURE"
-msgstr ""
+msgstr "CANVIAR LA IMATGE"
 
 msgid "ALREADY PINNED TO HOME"
-msgstr ""
+msgstr "JA ESTÀ FIXAT A HOME"
 
 msgid "PINNED TO HOME"
-msgstr ""
+msgstr "FIXAT A HOME"
 
 msgid "ACCEPT"
-msgstr ""
+msgstr "ACCEPTAR"
 
 msgid "RESIZE"
-msgstr ""
+msgstr "CANVIAR LA MIDA"
 
 msgid "DONE"
-msgstr ""
+msgstr "FET"
 
 msgid "ADD"
-msgstr ""
+msgstr "AFEGIR"
 
 msgid "SIDE"
-msgstr ""
+msgstr "COSTAT"
 
 msgid "PICTURE"
-msgstr ""
+msgstr "IMATGE"
 
 msgid "EDIT (HOLD)"
-msgstr ""
+msgstr "EDITAR (MANTENIR)"
 
 msgid "ADD WIDGET"
-msgstr ""
+msgstr "AFEGIR WIDGET"
 
 msgid "ADD APP SHORTCUT"
-msgstr ""
+msgstr "AFEGIR DRECERA D'APLICACIÓ"
 
 msgid "WALLPAPERS"
-msgstr ""
+msgstr "FONS DE PANTALLA"
 
 msgid "HOME NAME"
-msgstr ""
+msgstr "NOM DE HOME"
 
 msgid "WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "FONS DEL SISTEMA"
 
 msgid "A FIXED WALLPAPER"
-msgstr ""
+msgstr "UN FONS FIX"
 
 msgid "CYCLE AT RANDOM"
-msgstr ""
+msgstr "ALTERNAR A L'ATZAR"
 
 msgid "CYCLE IN ORDER"
-msgstr ""
+msgstr "ALTERNAR EN ORDRE"
 
 msgid "BACKGROUND"
-msgstr ""
+msgstr "FONS"
 
 msgid "THIS OPTION ONLY APPLIES WHEN THE BACKGROUND CYCLES"
-msgstr ""
+msgstr "AQUESTA OPCIÓ NOMÉS S'APLICA QUAN EL FONS VA CANVIANT"
 
 msgid "THIS OPTION ONLY APPLIES TO THE DEFAULT BACKGROUND"
-msgstr ""
+msgstr "AQUESTA OPCIÓ NOMÉS S'APLICA AL FONS PER DEFECTE"
 
 msgid "AUTOMATIC BACKGROUND COLOR"
-msgstr ""
+msgstr "COLOR DE FONS AUTOMÀTIC"
 
 msgid "White with a light theme or with none, black with a dark theme."
-msgstr ""
+msgstr "Blanc amb un tema clar o sense tema, negre amb un tema fosc."
 
 msgid "DEFAULT BACKGROUND COLOR"
-msgstr ""
+msgstr "COLOR DEL FONS PER DEFECTE"
 
 msgid "DEFAULT BACKGROUND PATTERN"
-msgstr ""
+msgstr "PATRÓ DEL FONS PER DEFECTE"
 
 msgid "CHOOSE THE WALLPAPER OF THE SYSTEM"
-msgstr ""
+msgstr "TRIAR EL FONS DEL SISTEMA"
 
 msgid "CHOOSE THE WALLPAPER"
-msgstr ""
+msgstr "TRIAR EL FONS"
 
 msgid "FADE BETWEEN WALLPAPERS"
-msgstr ""
+msgstr "FOSA ENTRE FONS"
 
 msgid "TIME EACH WALLPAPER STAYS"
-msgstr ""
+msgstr "TEMPS QUE ES MOSTRA CADA FONS"
 
 msgid "KEN BURNS EFFECT (WHEN CYCLING)"
-msgstr ""
+msgstr "EFECTE KEN BURNS (EN ALTERNAR)"
 
 msgid "ANOTHER IMAGE..."
-msgstr ""
+msgstr "UNA ALTRA IMATGE..."
 
 msgid "DIGITAL CLOCK"
-msgstr ""
+msgstr "RELLOTGE DIGITAL"
 
 msgid "ANALOG CLOCK"
-msgstr ""
+msgstr "RELLOTGE ANALÒGIC"
 
 msgid "CONTINUE PLAYING"
-msgstr ""
+msgstr "CONTINUAR JUGANT"
 
 msgid "WIDGETS OF ANDROID"
-msgstr ""
+msgstr "WIDGETS D'ANDROID"
 
 msgid "EMPTY CELL"
-msgstr ""
+msgstr "CASELLA BUIDA"
 
 msgid "NO WIDGETS"
-msgstr ""
+msgstr "NO HI HA WIDGETS"
 
 msgid "THE WIDGET CANNOT BE ADDED"
-msgstr ""
+msgstr "EL WIDGET NO ES POT AFEGIR"
 
 msgid "THE WIDGET WAS NOT ADDED"
-msgstr ""
+msgstr "EL WIDGET NO S'HA AFEGIT"
 
 msgid "MIN"
-msgstr ""
+msgstr "MIN"
 
 msgid "H"
-msgstr ""
+msgstr "H"
 
 msgid "STATISTICS"
-msgstr ""
+msgstr "ESTADÍSTIQUES"
 
 msgid "ALL SYSTEMS"
-msgstr ""
+msgstr "TOTS ELS SISTEMES"
 
 msgid "TOP"
-msgstr ""
+msgstr "TOP"
 
 msgid "ENTRIES IN THE LISTS"
-msgstr ""
+msgstr "ENTRADES A LES LLISTES"
 
 msgid "PLAY TIME"
-msgstr ""
+msgstr "TEMPS DE JOC"
 
 msgid "AVERAGE"
-msgstr ""
+msgstr "MITJANA"
 
 msgid "LAUNCHES"
-msgstr ""
+msgstr "PARTIDES"
 
 msgid "GAMES PLAYED"
-msgstr ""
+msgstr "JOCS JUGATS"
 
 msgid "MOST PLAYED"
-msgstr ""
+msgstr "MÉS JUGATS"
 
 msgid "RECENTLY PLAYED"
-msgstr ""
+msgstr "JUGATS RECENTMENT"
 
 msgid "TIME BY SYSTEM"
-msgstr ""
+msgstr "TEMPS PER SISTEMA"
 
 msgid "MOST LAUNCHED"
-msgstr ""
+msgstr "MÉS OBERTS"
 
 msgid "SYSTEM INFO"
 msgstr "INFORMACIÓ DEL SISTEMA"
@@ -5362,76 +5396,78 @@ msgid ""
 "UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
 "DATE."
 msgstr ""
+"VOLS ACTUALITZAR EL SISTEMA? ES POSARAN AL DIA RETROBOX I ELS PROGRAMES DEL "
+"SISTEMA."
 
 msgid "UPDATING THE SYSTEM..."
-msgstr ""
+msgstr "ACTUALITZANT EL SISTEMA..."
 
 msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr ""
+msgstr "NO S'HA POGUT ACTUALITZAR EL SISTEMA"
 
 msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
-msgstr ""
+msgstr "EL SISTEMA ESTÀ AL DIA. REINICIA PER FER SERVIR EL QUE HA CANVIAT."
 
 #, c-format
 msgid "COULD NOT DOWNLOAD %s"
-msgstr ""
+msgstr "NO S'HA POGUT BAIXAR %s"
 
 #, c-format
 msgid "DOWNLOADING %s..."
-msgstr ""
+msgstr "BAIXANT %s..."
 
 #, c-format
 msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr ""
+msgstr "VOLS TORNAR A INSTAL·LAR %s? S'ACTUALITZARÀ."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
-msgstr ""
+msgstr "TORNANT A INSTAL·LAR %s..."
 
 #, c-format
 msgid "COULD NOT UPDATE %s"
-msgstr ""
+msgstr "NO S'HA POGUT ACTUALITZAR %s"
 
 #, c-format
 msgid "%s IS UP TO DATE"
-msgstr ""
+msgstr "%s ESTÀ AL DIA"
 
 #, c-format
 msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr ""
+msgstr "%s NO ESTÀ INSTAL·LAT. VOLS INSTAL·LAR-LO ARA?"
 
 #, c-format
 msgid "INSTALLING %s..."
-msgstr ""
+msgstr "INSTAL·LANT %s..."
 
 #, c-format
 msgid "COULD NOT INSTALL %s"
-msgstr ""
+msgstr "NO S'HA POGUT INSTAL·LAR %s"
 
 #, c-format
 msgid "%s IS INSTALLED"
-msgstr ""
+msgstr "%s ESTÀ INSTAL·LAT"
 
 msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
+msgstr "NO S'HA POGUT EXECUTAR L'INSTAL·LADOR."
 
 #, c-format
 msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr ""
+msgstr "L'INSTAL·LADOR HA ACABAT, PERÒ %s NO HI ÉS."
 
 #, c-format
 msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr ""
+msgstr "L'INSTAL·LADOR HA ACABAT AMB L'ESTAT %s."
 
 #, c-format
 msgid "LOG: %s"
-msgstr ""
+msgstr "REGISTRE: %s"
 
 msgid "TYPE FOR THE INSTALLER"
-msgstr ""
+msgstr "ESCRIU PER A L'INSTAL·LADOR"
 
 msgid "TYPE"
-msgstr ""
+msgstr "ESCRIURE"
 
 msgid "Full"
 msgstr "Completa"
@@ -5446,22 +5482,22 @@ msgid "Basic"
 msgstr "Bàsic"
 
 msgid "AN APP IS ALREADY RUNNING"
-msgstr ""
+msgstr "JA HI HA UNA APLICACIÓ OBERTA"
 
 msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
+msgstr "JA HI HA UN JOC OBERT"
 
 msgid "QUIT IT AND START THE NEW ONE?"
-msgstr ""
+msgstr "VOLS TANCAR-LO I OBRIR EL NOU?"
 
 msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
+msgstr "EL JOC NO ESTÀ DISPONIBLE"
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
+msgstr "L'APLICACIÓ OBERTA NO S'HA TANCAT"
 
 msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
+msgstr "EL JOC OBERT NO S'HA TANCAT"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -5481,7 +5517,7 @@ msgstr ""
 "VOL INICIAR-LO DE TOTES FORMES?"
 
 msgid "THE APP COULD NOT BE STARTED"
-msgstr ""
+msgstr "NO S'HA POGUT OBRIR L'APLICACIÓ"
 
 msgid "Loading gamelists"
 msgstr "Carregant llistes de jocs"
@@ -5516,15 +5552,15 @@ msgstr "No s'ha trobat cap entrada"
 
 #, c-format
 msgid "%s IS OFFLINE"
-msgstr ""
+msgstr "%s NO ESTÀ EN LÍNIA"
 
 #, c-format
 msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
-msgstr ""
+msgstr "%s : NO HI HA RES PER REPRODUIR EN AQUESTA LLISTA"
 
 #, c-format
 msgid "%s IS NOT ANSWERING"
-msgstr ""
+msgstr "%s NO RESPON"
 
 #, c-format
 msgid "%s connected"
@@ -5650,7 +5686,7 @@ msgid "EDIT"
 msgstr "EDITA"
 
 msgid "MUTED"
-msgstr ""
+msgstr "SILENCIAT"
 
 msgid "WELCOME"
 msgstr "BENVINGUT"
