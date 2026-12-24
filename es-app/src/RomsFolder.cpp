@@ -88,7 +88,7 @@ namespace
 	std::string generationStamp(const std::string& databaseVersion)
 	{
 #ifdef __ANDROID__
-		return databaseVersion + "+android" + AndroidEmulators::version() + "+apps1";
+		return databaseVersion + "+android" + AndroidEmulators::version() + "+apps2";
 #else
 		return databaseVersion;
 #endif
@@ -172,6 +172,17 @@ namespace
 				attribute = first.append_attribute("default");
 			attribute.set_value("true");
 		}
+	}
+
+	// The ports are scripts for Linux: here the games of the system are the marked apps. What was in their group stands
+	// by itself
+	void removePorts(pugi::xml_node list)
+	{
+		list.remove_child(list.find_child([](pugi::xml_node system) { return system.child("name").text().as_string() == std::string("ports"); }));
+
+		for (pugi::xml_node system : list.children("system"))
+			if (system.child("group").text().as_string() == std::string("ports"))
+				system.remove_child("group");
 	}
 
 	// The system of the apps that are marked as games: one small file for each (see AndroidApps::mark), started like the
@@ -279,6 +290,10 @@ namespace RomsFolder
 			error = "The data of the systems has no systemList";
 			return false;
 		}
+
+#ifdef __ANDROID__
+		removePorts(list);
+#endif
 
 		for (pugi::xml_node system = list.child("system"); system; system = system.next_sibling("system"))
 		{
