@@ -43,6 +43,7 @@ namespace
 
 	// automatic scroll of the description (pixels per second at 720 lines), and its pauses
 	const float DESC_SPEED = 22.0f;
+	const int ENTERING = 250; // ms in which the directions are ignored when the view is shown
 	const int DESC_PAUSE = 2500;
 	const int DESC_IDLE = 5000;
 
@@ -408,60 +409,64 @@ void GameView::relayout()
 			facts.push_back(std::make_pair(_("System"), system->getFullName()));
 
 		facts.push_back(std::make_pair(_("Released"), releaseYear(mGame->getMetadata(MetaDataId::ReleaseDate))));
+		facts.push_back(std::make_pair(_("Players"), mGame->getMetadata(MetaDataId::Players)));
 		facts.push_back(std::make_pair(_("Developer"), mGame->getMetadata(MetaDataId::Developer)));
 		facts.push_back(std::make_pair(_("Publisher"), mGame->getMetadata(MetaDataId::Publisher)));
 		facts.push_back(std::make_pair(_("Genre"), mGame->getMetadata(MetaDataId::Genre)));
-		facts.push_back(std::make_pair(_("Players"), mGame->getMetadata(MetaDataId::Players)));
 	}
 
 	mFacts.clear();
 	float y = top + pad;
 
-	// as large as the description, unless they do not fit over the gallery: then as large as they can be
-	int shown = 0;
-	for (auto& fact : facts)
-		if (!fact.second.empty())
-			shown++;
+	facts.erase(std::remove_if(facts.begin(), facts.end(), [](const std::pair<std::string, std::string>& fact) { return fact.second.empty(); }), facts.end());
+
+	// the year and the players are short: together in a row, and there is more room for the text
+	const auto isShort = [](const std::pair<std::string, std::string>& fact) { return fact.first == _("Released") || fact.first == _("Players"); };
+	const auto pairs = [&](size_t i) { return i + 1 < facts.size() && isShort(facts[i]) && isShort(facts[i + 1]); };
+	int rows = (int)facts.size();
+	for (size_t i = 0; i < facts.size(); i++)
+		if (pairs(i))
+			rows--;
 
 	const float available = (isCompact() ? H * 0.915f : resume.y + resume.h + H * 0.02f) - pad - y; // (their panel ends with the other one)
-	auto factFont = readingFont;
-	// (the data shrink to fit, but not below the small text of the overlay)
-	const float minScale = std::min(1.0f, std::max(0.6f, UiMetrics::small() / (float)readingFont->getSize()));
-	for (float scale = 1.0f; scale >= minScale - 0.001f; scale -= 0.05f)
-	{
-		factFont = Font::get((int)(readingFont->getSize() * scale), FONT_PATH_CONDENSED);
-		if (shown * (factFont->getHeight() * 2.1f + H * 0.012f) <= available)
-			break;
-	}
+	// (a label is all capitals: it needs less than a line, and is closer to its value for it)
+	const float labelLine = 0.85f, valueLine = 1.1f, gap = H * 0.012f;
+	const int reading = readingFont->getSize();
+	const float fits = rows > 0 ? ((available + gap) / rows - gap) / ((labelLine + valueLine) * Font::get(reading, FONT_PATH_CONDENSED)->getHeight()) : 1.0f;
+	auto factFont = Font::get((int)std::max(reading * std::min(0.95f, fits), std::min((float)reading, UiMetrics::small())), FONT_PATH_CONDENSED);
 
-	float labelH = factFont->getHeight();
-	float valueH = factFont->getHeight() * 1.1f;
-	for (auto& fact : facts)
+	const float labelH = factFont->getHeight() * labelLine;
+	const float valueH = factFont->getHeight() * valueLine;
+	const float factW = rightW - 2 * pad;
+	for (size_t i = 0; i < facts.size(); i++)
 	{
-		if (fact.second.empty())
-			continue;
+		const auto& fact = facts[i];
+		const bool second = i > 0 && pairs(i - 1);
+		const float factX = rightX + pad + (second ? factW * 0.55f : 0.0f);
+		const float width = second ? factW * 0.45f : pairs(i) ? factW * 0.55f - pad : factW;
 
 		Fact entry;
 		entry.label = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
 		entry.label->setFont(factFont);
 		entry.label->setText(Utils::String::toUpper(fact.first));
-		entry.label->setPosition(rightX + pad, y);
-		entry.label->setSize(rightW - 2 * pad, labelH);
+		entry.label->setPosition(factX, y);
+		entry.label->setSize(width, labelH);
 
 		entry.value = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
 		entry.value->setFont(factFont);
 		entry.value->setText(fact.second);
-		entry.value->setPosition(rightX + pad, y + labelH);
-		entry.value->setSize(rightW - 2 * pad, valueH);
+		entry.value->setPosition(factX, y + labelH);
+		entry.value->setSize(width, valueH);
 
-		y += labelH + valueH + H * 0.012f;
+		if (!pairs(i))
+			y += labelH + valueH + gap;
 		mFacts.push_back(std::move(entry));
 	}
 
 	mMainPanel = Vector4f(margin, top, leftW, resume.y + resume.h + H * 0.02f - top);
 	mFactsPanel = Vector4f::Zero();
 	if (!mFacts.empty())
-		mFactsPanel = Vector4f(rightX, top, rightW, y - H * 0.012f + pad - top); // (without what is left after the last one)
+		mFactsPanel = Vector4f(rightX, top, rightW, y - gap + pad - top); // (without what is left after the last one)
 
 	// the buttons
 	mResumeText->setFont(UiMetrics::uiFont(UiMetrics::TITLE));
@@ -567,6 +572,7 @@ void GameView::onShow()
 	GuiComponent::onShow();
 	mFocus = Focus::Actions;
 	mAction = 0;
+	mEntering = ENTERING;
 	mDescScroll = 0;
 	mDescPhase = 0;
 	mDescTimer = DESC_PAUSE;
@@ -696,6 +702,9 @@ bool GameView::input(InputConfig* config, Input input)
 	if (input.value == 0)
 		return false;
 
+	// (what is left of the move in the list the game comes from)
+	if (mEntering > 0 && (config->isMappedLike("up", input) || config->isMappedLike("down", input) || config->isMappedLike("left", input) || config->isMappedLike("right", input)))
+		return true;
 
 	if (mInfo && config->isMappedTo(BUTTON_BACK, input))
 	{
@@ -822,7 +831,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
-
+	mEntering = std::max(0, mEntering - deltaTime);
 
 	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
 	float max = descriptionMax();

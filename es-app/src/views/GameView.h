@@ -132,6 +132,7 @@ private:
 	int mDescPhase; // 0 waits at the top, 1 scrolls, 2 waits at the bottom
 	int mDescTimer;
 	int mDescIdle;
+	int mEntering = 0; // the time left of ENTERING
 	int mMouseX;
 	int mMouseY;
 	int mDragTarget; // 0 nothing, 1 the gallery, 2 the description
