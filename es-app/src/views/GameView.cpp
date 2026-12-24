@@ -413,7 +413,7 @@ void GameView::relayout()
 	}
 
 	// the buttons
-	mResumeText->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
+	mResumeText->setFont(UiMetrics::uiFont(UiMetrics::TITLE));
 	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + (!mInfo || isOpenGame() ? _("RESUME") : _("PLAY")));
 	mResumeText->setHorizontalAlignment(ALIGN_CENTER);
 	mResumeText->setVerticalAlignment(ALIGN_CENTER);
