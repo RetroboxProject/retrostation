@@ -1376,7 +1376,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2491,9 +2491,6 @@ msgid "maximum 1920x1080"
 msgstr ""
 
 msgid "maximum 640x480"
-msgstr ""
-
-msgid "MAIN MENU"
 msgstr ""
 
 msgid "ANDROID SETTINGS"

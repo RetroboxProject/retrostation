@@ -1392,8 +1392,8 @@ msgid ""
 msgstr ""
 "Scambia i pulsanti Sud ed Est solo nel frontend: i giochi mantengono i loro."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "APRI IL MENU PRINCIPALE CON SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "APRI LE IMPOSTAZIONI CON SELECT"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2525,9 +2525,6 @@ msgstr "massimo 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "massimo 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENU PRINCIPALE"
 
 msgid "ANDROID SETTINGS"
 msgstr "IMPOSTAZIONI DI ANDROID"
@@ -5974,6 +5971,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d secondo fa"
 msgstr[1] "%d secondi fa"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "APRI IL MENU PRINCIPALE CON SELECT"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENU PRINCIPALE"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Scambia le funzionalità dei bottoni sud e est"

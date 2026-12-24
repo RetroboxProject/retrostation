@@ -1372,7 +1372,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2496,9 +2496,6 @@ msgstr "最大1920X1080"
 
 msgid "maximum 640x480"
 msgstr "最大640X480"
-
-msgid "MAIN MENU"
-msgstr "主菜单"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5862,6 +5859,9 @@ msgstr[0] "%d 分钟前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "主菜单"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "切换南按键和东按键的功能"

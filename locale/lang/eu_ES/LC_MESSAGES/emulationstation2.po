@@ -1392,8 +1392,8 @@ msgstr ""
 "Hegoaldeko eta ekialdeko botoiak frontendean bakarrik trukatzen ditu: jokoek "
 "bereak mantentzen dituzte."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "IREKI MENU NAGUSIA SELECT BOTOIAREKIN"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "IREKI EZARPENAK SELECT BOTOIAREKIN"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2526,9 +2526,6 @@ msgstr "gehienez 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "gehienez 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENU NAGUSIA"
 
 msgid "ANDROID SETTINGS"
 msgstr "ANDROIDEN EZARPENAK"
@@ -5996,6 +5993,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "IREKI MENU NAGUSIA SELECT BOTOIAREKIN"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENU NAGUSIA"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Hegoaldeko eta ekialdeko botoien funtzioak trukatzen ditu"

@@ -1393,8 +1393,8 @@ msgstr ""
 "Меняет местами южную и восточную кнопки только в оболочке: в играх они "
 "остаются прежними."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "ОТКРЫВАТЬ ГЛАВНОЕ МЕНЮ КНОПКОЙ SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "ОТКРЫВАТЬ НАСТРОЙКИ КНОПКОЙ SELECT"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2527,9 +2527,6 @@ msgstr "максимум 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "максимум 640x480"
-
-msgid "MAIN MENU"
-msgstr "ГЛАВНОЕ МЕНЮ"
 
 msgid "ANDROID SETTINGS"
 msgstr "НАСТРОЙКИ ANDROID"
@@ -5972,6 +5969,12 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "ОТКРЫВАТЬ ГЛАВНОЕ МЕНЮ КНОПКОЙ SELECT"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "ГЛАВНОЕ МЕНЮ"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Меняет местами функции \"Южной\" и \"Восточной\" кнопки"

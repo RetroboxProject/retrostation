@@ -177,7 +177,7 @@ void GuiMenu::reopen(GuiMenu* menu, Window* window)
 	window->pushGui(new GuiMenu(window, false));
 }
 
-GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("MAIN MENU").c_str()), mHosted(hosted)
+GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("SETTINGS").c_str()), mHosted(hosted)
 {
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	if (!mHosted)

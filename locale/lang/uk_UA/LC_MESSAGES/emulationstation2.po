@@ -1377,7 +1377,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2505,9 +2505,6 @@ msgstr "максимум 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "максимум 640x480"
-
-msgid "MAIN MENU"
-msgstr "ГОЛОВНЕ МЕНЮ"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5936,6 +5933,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "ГОЛОВНЕ МЕНЮ"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Міняє місцями функції південної та східної кнопок"

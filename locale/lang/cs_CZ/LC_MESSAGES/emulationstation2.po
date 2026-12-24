@@ -1375,7 +1375,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2498,9 +2498,6 @@ msgstr "max. 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "max. 640x480"
-
-msgid "MAIN MENU"
-msgstr "HLAVNÍ MENU"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5910,6 +5907,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d před sekundou"
 msgstr[1] "%d před sekundami"
 msgstr[2] "%d před sekundami"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "HLAVNÍ MENU"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Přepíná funkce tlačítek Jih a Východ"

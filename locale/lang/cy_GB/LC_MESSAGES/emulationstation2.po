@@ -1378,7 +1378,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2496,9 +2496,6 @@ msgstr ""
 
 msgid "maximum 640x480"
 msgstr ""
-
-msgid "MAIN MENU"
-msgstr "PRIF DDEWISLEN"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5899,6 +5896,9 @@ msgstr[2] "%d eiliadau yn ôl"
 msgstr[3] "%d eiliadau yn ôl"
 msgstr[4] "%d eiliadau yn ôl"
 msgstr[5] "%d eiliadau yn ôl"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "PRIF DDEWISLEN"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "OPSIYNAU GÊM UWCH"

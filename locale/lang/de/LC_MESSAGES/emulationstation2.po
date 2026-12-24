@@ -1398,8 +1398,8 @@ msgstr ""
 "Vertauscht die Süd- und Ost-Taste nur im Frontend: Die Spiele behalten ihre "
 "Belegung."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "HAUPTMENÜ MIT SELECT ÖFFNEN"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "EINSTELLUNGEN MIT SELECT ÖFFNEN"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2544,9 +2544,6 @@ msgstr "maximum 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "maximum 640x480"
-
-msgid "MAIN MENU"
-msgstr "HAUPTMENÜ"
 
 msgid "ANDROID SETTINGS"
 msgstr "ANDROID-EINSTELLUNGEN"
@@ -6035,6 +6032,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d Sekunde her"
 msgstr[1] "%d Sekunden her"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "HAUPTMENÜ MIT SELECT ÖFFNEN"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "HAUPTMENÜ"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Tauscht die Funktionalität der Süd- und Ost-Taste"

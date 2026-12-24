@@ -1385,7 +1385,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2524,9 +2524,6 @@ msgstr "en fazla 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "en fazla 640x480"
-
-msgid "MAIN MENU"
-msgstr "ANA MENÜ"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5957,6 +5954,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "ANA MENÜ"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Güney ve Doğu tuşlarının işlevselliğini değiştir"

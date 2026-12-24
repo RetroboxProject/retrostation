@@ -1375,7 +1375,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2505,9 +2505,6 @@ msgstr "maximum 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "maximum 640x480"
-
-msgid "MAIN MENU"
-msgstr "FŐMENÜ"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5923,6 +5920,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d másodperce"
 msgstr[1] "%d másodperce"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "FŐMENÜ"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Váltás a Dél és Kelet gombok funkciói között"

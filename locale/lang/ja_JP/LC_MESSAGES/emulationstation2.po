@@ -1375,7 +1375,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2510,9 +2510,6 @@ msgstr "(推奨最大) 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "(推奨最小) 640x480"
-
-msgid "MAIN MENU"
-msgstr "メインメニュー"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5923,6 +5920,9 @@ msgstr[0] "%d 分前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "メインメニュー"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Emulationstationで、南(下)と東(右)のボタンの機能を入れ替えます"

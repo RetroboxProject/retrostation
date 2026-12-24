@@ -1373,7 +1373,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2500,9 +2500,6 @@ msgstr "최대 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "최대 640x480"
-
-msgid "MAIN MENU"
-msgstr "메인 메뉴"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5882,6 +5879,9 @@ msgstr[0] "%d 분 전"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 초 전"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "메인 메뉴"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "남쪽과 동쪽 버튼의 기능을 전환"

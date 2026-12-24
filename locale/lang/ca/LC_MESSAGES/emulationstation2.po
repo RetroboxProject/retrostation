@@ -1396,8 +1396,8 @@ msgstr ""
 "Intercanvia els botons Sud i Est només al frontend: els jocs mantenen els "
 "seus."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "OBRIR EL MENÚ PRINCIPAL AMB SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "OBRIR LA CONFIGURACIÓ AMB SELECT"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2534,9 +2534,6 @@ msgstr "màxim 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "màxim 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENÚ PRINCIPAL"
 
 msgid "ANDROID SETTINGS"
 msgstr "AJUSTOS D'ANDROID"
@@ -5992,6 +5989,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "OBRIR EL MENÚ PRINCIPAL AMB SELECT"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENÚ PRINCIPAL"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Intercanvia la funcionalitat dels botons Sud i Est"

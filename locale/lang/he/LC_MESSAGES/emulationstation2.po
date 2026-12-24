@@ -1375,7 +1375,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2491,9 +2491,6 @@ msgstr ""
 
 msgid "maximum 640x480"
 msgstr ""
-
-msgid "MAIN MENU"
-msgstr "תפריט ראשי"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5870,6 +5867,9 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
+
+#~ msgid "MAIN MENU"
+#~ msgstr "תפריט ראשי"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "אפשרויות משחק מתקדמות"

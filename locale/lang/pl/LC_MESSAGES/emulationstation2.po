@@ -1392,8 +1392,8 @@ msgid ""
 msgstr ""
 "Zamienia dolny i prawy przycisk tylko we frontendzie: gry zachowują swoje."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "OTWIERAJ MENU GŁÓWNE PRZYCISKIEM SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "OTWIERAJ USTAWIENIA PRZYCISKIEM SELECT"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2527,9 +2527,6 @@ msgstr "maksymalnie 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "maksymalnie 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENU GŁÓWNE"
 
 msgid "ANDROID SETTINGS"
 msgstr "USTAWIENIA ANDROIDA"
@@ -5981,6 +5978,12 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekundę temu"
 msgstr[1] "%d sekundy temu"
 msgstr[2] "%d sekund temu"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "OTWIERAJ MENU GŁÓWNE PRZYCISKIEM SELECT"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENU GŁÓWNE"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Przełącza funkcjonalność dolnego i prawego przycisku"

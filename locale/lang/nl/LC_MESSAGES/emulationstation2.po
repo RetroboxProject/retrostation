@@ -1398,8 +1398,8 @@ msgstr ""
 "Verwisselt de Zuid- en Oostknop alleen in de frontend: de games houden hun "
 "eigen knoppen."
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
-msgstr "HOOFDMENU OPENEN MET SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "INSTELLINGEN OPENEN MET SELECT"
 
 msgid ""
 "Start opens the options of the screen. When this is off, it is the other way "
@@ -2535,9 +2535,6 @@ msgstr "maximaal 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "maximaal 640x480"
-
-msgid "MAIN MENU"
-msgstr "HOOFDMENU"
 
 msgid "ANDROID SETTINGS"
 msgstr "INSTELLINGEN VAN ANDROID"
@@ -6010,6 +6007,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#~ msgid "OPEN THE MAIN MENU WITH SELECT"
+#~ msgstr "HOOFDMENU OPENEN MET SELECT"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "HOOFDMENU"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Draait de functionaliteit van de Zuid en Oost knoppen om"

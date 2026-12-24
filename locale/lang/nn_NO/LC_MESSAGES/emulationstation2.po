@@ -1369,7 +1369,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2485,9 +2485,6 @@ msgstr ""
 
 msgid "maximum 640x480"
 msgstr ""
-
-msgid "MAIN MENU"
-msgstr "HOVED MENY"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5840,6 +5837,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] ""
 msgstr[1] ""
+
+#~ msgid "MAIN MENU"
+#~ msgstr "HOVED MENY"
 
 #~ msgid "SCRAPE FROM"
 #~ msgstr "SØK I"

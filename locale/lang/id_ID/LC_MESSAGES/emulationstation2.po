@@ -1375,7 +1375,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2504,9 +2504,6 @@ msgstr "maksimum 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "maksimum 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENU UTAMA"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5893,6 +5890,9 @@ msgstr[0] "%d menit lalu"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENU UTAMA"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr ""

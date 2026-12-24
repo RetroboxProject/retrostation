@@ -1379,7 +1379,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2495,9 +2495,6 @@ msgstr ""
 
 msgid "maximum 640x480"
 msgstr ""
-
-msgid "MAIN MENU"
-msgstr "MENÚ PRINCIPAL"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5850,6 +5847,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Fa %d segonda"
 msgstr[1] "Fa %d segondas"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENÚ PRINCIPAL"
 
 #~ msgid "ADVANCED SYSTEM OPTIONS"
 #~ msgstr "CONFIGURACION AVANÇADA DEL SISTÈMA"

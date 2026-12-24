@@ -1376,7 +1376,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2505,9 +2505,6 @@ msgstr "maximum 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "maximum 640x480"
-
-msgid "MAIN MENU"
-msgstr "MENIU PRINCIPAL"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5941,6 +5938,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "MENIU PRINCIPAL"
 
 #~ msgid "Switches the South and East buttons' functionality"
 #~ msgstr "Inversează funcționalitatea butoanelor din sud și est"

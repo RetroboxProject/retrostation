@@ -1374,7 +1374,7 @@ msgid ""
 "theirs."
 msgstr ""
 
-msgid "OPEN THE MAIN MENU WITH SELECT"
+msgid "OPEN THE SETTINGS WITH SELECT"
 msgstr ""
 
 msgid ""
@@ -2494,9 +2494,6 @@ msgstr "το πολυ 1920x1080"
 
 msgid "maximum 640x480"
 msgstr "το πολυ 640x480"
-
-msgid "MAIN MENU"
-msgstr "ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ"
 
 msgid "ANDROID SETTINGS"
 msgstr ""
@@ -5882,6 +5879,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d δευτεροπλεπτο πριν"
 msgstr[1] "%d δευτερολεπτα πριν"
+
+#~ msgid "MAIN MENU"
+#~ msgstr "ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "ΣΥΝΘΕΤΕΣ ΡΥΘΜΙΣΕΙΣ ΠΑΙΧΝΙΔΙΟΥ"
