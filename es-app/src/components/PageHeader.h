@@ -22,6 +22,9 @@ public:
 	// What the page is about, smaller and after the title
 	void setDetail(const std::string& detail);
 
+	// Only its band is drawn, and what is behind it is seen a little (the screen has a picture)
+	void setOverPicture(bool over) { mOverPicture = over; }
+
 	// Where what goes in the row of the title can begin
 	float right() const;
 
@@ -31,6 +34,7 @@ private:
 	TextComponent mTitle;
 	TextComponent mDetail;
 	std::unique_ptr<RoundButton> mBack;
+	bool mOverPicture = false;
 };
 
 #endif // ES_APP_COMPONENTS_PAGE_HEADER_H

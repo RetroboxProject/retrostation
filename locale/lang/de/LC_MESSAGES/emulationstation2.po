@@ -3859,6 +3859,13 @@ msgstr ""
 "A zeigt die Info des Spiels mit der Spielen-Taste, statt es zu starten. "
 "Halte A für die Optionen gedrückt"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "TITELLEISTE IN DEN SPIELINFOS"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr "Der Name des Spiels und die Zurück-Taste oben, wie in den Menüs"
+
 msgid "EDIT METADATA"
 msgstr "METADATEN BEARBEITEN"
 

@@ -3847,6 +3847,14 @@ msgstr ""
 "A toont de info van het spel, met de speelknop, in plaats van het te "
 "starten. Houd A ingedrukt voor de opties"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "TITELBALK IN DE GAME-INFO"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr ""
+"De naam van de game en de knop om terug te gaan bovenaan, zoals in de menu's"
+
 msgid "EDIT METADATA"
 msgstr "BEWERK METADATA"
 

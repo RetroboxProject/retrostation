@@ -3825,6 +3825,13 @@ msgstr ""
 "A amosa a información do xogo, co seu botón de xogar, en vez de abrilo. "
 "Mantén A para as opcións"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "BARRA DE TÍTULO NA INFO DO XOGO"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr "O nome do xogo e o botón de volver arriba, coma nos menús"
+
 msgid "EDIT METADATA"
 msgstr "EDITAR METADATOS"
 

@@ -7,6 +7,9 @@
 #include "renderers/Renderer.h"
 #include "views/MainTabs.h"
 
+// (the texts stop before the right end, where Android's bar has the controllers under it)
+static const float END = 0.9f;
+
 PageHeader::PageHeader(Window* window, const std::string& title, const std::function<void()>& back)
 	: GuiComponent(window), mTitle(window), mDetail(window)
 {
@@ -29,7 +32,7 @@ PageHeader::PageHeader(Window* window, const std::string& title, const std::func
 	mTitle.setVerticalAlignment(ALIGN_CENTER);
 	mTitle.setPosition(left, top);
 	mTitle.setText(title);
-	mTitle.setSize(std::ceil(mTitle.getFont()->sizeText(title).x()) + 1.0f, height);
+	mTitle.setSize(std::min(std::ceil(mTitle.getFont()->sizeText(title).x()) + 1.0f, END * mSize.x() - left), height);
 	addChild(&mTitle);
 
 	mDetail.setFont(UiMetrics::titleFont(0.6f));
@@ -45,8 +48,7 @@ PageHeader::~PageHeader()
 
 void PageHeader::setDetail(const std::string& detail)
 {
-	// (it stops before the right end, where Android's bar has the controllers under it)
-	mDetail.setSize(Renderer::getScreenWidth() * 0.9f - right(), UiMetrics::titleHeight());
+	mDetail.setSize(END * mSize.x() - right(), UiMetrics::titleHeight());
 	mDetail.setText(detail);
 }
 
@@ -57,7 +59,18 @@ float PageHeader::right() const
 
 void PageHeader::render(const Transform4x4f& parentTrans)
 {
-	drawViewBackground(parentTrans * getTransform(), mSize.x(), mSize.y());
+	const Transform4x4f trans = parentTrans * getTransform();
+	if (mOverPicture)
+	{
+		const float bottom = UiMetrics::pageTop();
+		const auto theme = ThemeData::getMenuTheme();
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), bottom, (theme->getPageEdgeColor() & 0xFFFFFF00) | 0xD0);
+		Renderer::drawRect(0.0f, bottom, mSize.x(), 1.0f, (theme->Text.color & 0xFFFFFF00) | 0x40);
+	}
+	else
+		drawViewBackground(trans, mSize.x(), mSize.y());
+
 	GuiComponent::render(parentTrans);
 
 	// (as the pages of the menus: the help is under what is pushed over the main view)

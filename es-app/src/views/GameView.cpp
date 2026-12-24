@@ -1,5 +1,6 @@
 #include "Sound.h"
 #include "views/GameView.h"
+#include "components/PageHeader.h"
 #include "scrapers/TileArtScrape.h"
 
 #include "guis/GuiImageViewer.h"
@@ -83,6 +84,10 @@ GameView::GameView(Window* window)
 	reload();
 }
 
+GameView::~GameView()
+{
+}
+
 void GameView::setInfoGame(FileData* game)
 {
 	if (game == nullptr && !mInfo)
@@ -120,17 +125,45 @@ Renderer::Rect GameView::resumeRect() const
 	int h = (int)(mSize.y() * 0.08f);
 	int w = (int)std::min(mSize.y() * 0.36f, mSize.x() * 0.3f);
 	int margin = (int)UiMetrics::pageMargin();
+	int pad = (int)(mSize.x() * 0.015f);
+	if (isCompact())
+	{
+		// (with nothing over it, it is by the shortcuts)
+		const bool alone = mHeader != nullptr && !mLogo->hasImage();
+		return Renderer::Rect(margin + pad, (int)(panelTop() + pad + (alone ? 0.0f : headHeight() + mSize.y() * 0.03f)), w, h);
+	}
+
 	int bottom = galleryRect().y - (int)(mSize.y() * 0.03f);
 	if (mThumbs.empty())
 		bottom = (int)(mSize.y() * 0.91f);
 
-	return Renderer::Rect(margin + (int)(mSize.x() * 0.015f), bottom - h - (int)(mSize.y() * 0.015f), w, h);
+	return Renderer::Rect(margin + pad, bottom - h - (int)(mSize.y() * 0.015f), w, h);
 }
 
-// a little lower than the status indicators, which are at the top of the screen
+// There is nothing to put between the name and the button: the panel is only as tall as they are
+bool GameView::isCompact() const
+{
+	return mThumbs.empty() && mDescription->getValue().empty();
+}
+
+// What is at the top of the panel, by the shortcuts: the logo or, without one, the name (unless the header has it)
+float GameView::headHeight() const
+{
+	const float shortcuts = (float)iconRect(0).h;
+	if (!mLogo->hasImage() && mHeader != nullptr)
+		return shortcuts;
+
+	const float name = mLogo->hasImage() ? 0.0f : std::max(shortcuts, mTitle->getSize().y());
+	if (isCompact())
+		return mLogo->hasImage() ? mSize.y() * 0.16f : name;
+
+	return std::max(name, (resumeRect().y - mSize.y() * 0.02f - panelTop()) * 0.34f);
+}
+
+// a little lower than the status indicators, which are at the top of the screen, or than the header
 float GameView::panelTop() const
 {
-	return UiMetrics::titleTop() + mSize.y() * 0.025f;
+	return (mHeader != nullptr ? UiMetrics::pageTop() : UiMetrics::titleTop()) + mSize.y() * 0.025f;
 }
 
 // the shortcuts (manual, favorite): at the top right of the panel of the logo
@@ -149,8 +182,7 @@ Renderer::Rect GameView::descriptionRect() const
 	float W = mSize.x(), H = mSize.y();
 	float pad = W * 0.015f;
 	float top = panelTop();
-	float logoH = (resumeRect().y - H * 0.02f - top) * 0.34f;
-	float y = top + pad + logoH + H * 0.02f;
+	float y = top + pad + headHeight() + H * 0.02f;
 	float bottom = resumeRect().y - H * 0.02f - pad;
 	return Renderer::Rect((int)(UiMetrics::pageMargin() + pad), (int)y, (int)(W * 0.55f - 2 * pad), (int)std::max(10.0f, bottom - y));
 }
@@ -312,8 +344,15 @@ void GameView::relayout()
 	// what the shortcuts take at the right of the logo
 	float iconsW = (margin + leftW - pad) - iconRect(0).x + pad;
 
-	Renderer::Rect resume = resumeRect();
-	float panelBottom = resume.y - H * 0.02f;
+	// (the information of a game can have the header of the menus, with its name)
+	mHeader.reset();
+	if (mInfo && Settings::getInstance()->getBool("GameInfoHeader"))
+	{
+		mHeader = std::unique_ptr<PageHeader>(new PageHeader(mWindow, mGameName, [] { ViewController::get()->closeGameInfo(); }));
+		mHeader->setOverPicture(mBlur != nullptr);
+		addChild(mHeader.get());
+		top = panelTop();
+	}
 
 	// the logo, and the title in its place when there is none
 	std::string logo;
@@ -324,18 +363,26 @@ void GameView::relayout()
 			logo = mGame->getMarqueePath();
 	}
 
-	float logoH = (panelBottom - top) * 0.34f;
+	const float headW = leftW - 2 * pad - iconsW;
 	mLogo->setImage(logo);
-	mLogo->setOrigin(0.0f, 0.0f);
-	mLogo->setPosition(margin + pad, top + pad);
-	mLogo->setMaxSize(leftW - 2 * pad - iconsW, logoH);
 
-	mTitle->setFont(UiMetrics::uiFont(UiMetrics::TITLE));
+	mTitle->setFont(UiMetrics::uiFont(UiMetrics::TITLE * 1.35f));
 	mTitle->setText(mGameName);
 	mTitle->setHorizontalAlignment(ALIGN_LEFT);
 	mTitle->setVerticalAlignment(ALIGN_CENTER);
 	mTitle->setPosition(margin + pad, top + pad);
-	mTitle->setSize(leftW - 2 * pad - iconsW, logoH);
+	mTitle->setSize(headW, 0); // (as many lines as it needs)
+
+	// (whether there is one is part of what the rest takes)
+	mDescription->setText(mGame != nullptr ? mGame->getMetadata(MetaDataId::Desc) : "");
+
+	const float headH = headHeight();
+	mTitle->setSize(headW, headH);
+	mLogo->setOrigin(0.0f, 0.0f);
+	mLogo->setPosition(margin + pad, top + pad);
+	mLogo->setMaxSize(headW, headH);
+
+	const Renderer::Rect resume = resumeRect();
 
 	// the description follows what the logo takes: its text is as long as it needs, and the view
 	// scrolls it inside its box
@@ -345,7 +392,6 @@ void GameView::relayout()
 	// (labels and values) are as large as it is
 	auto readingFont = Font::get((int)std::max(UiMetrics::uiFont(UiMetrics::TEXT)->getSize() * 1.2f, UiMetrics::medium()));
 	mDescription->setFont(readingFont);
-	mDescription->setText(mGame != nullptr ? mGame->getMetadata(MetaDataId::Desc) : "");
 	mDescription->setHorizontalAlignment(ALIGN_LEFT);
 	mDescription->setVerticalAlignment(ALIGN_TOP);
 	mDescription->setPosition((float)desc.x, (float)desc.y);
@@ -377,7 +423,7 @@ void GameView::relayout()
 		if (!fact.second.empty())
 			shown++;
 
-	const float available = (float)(resumeRect().y + resumeRect().h) + pad - y;
+	const float available = (isCompact() ? H * 0.915f : resume.y + resume.h + H * 0.02f) - pad - y; // (their panel ends with the other one)
 	auto factFont = readingFont;
 	// (the data shrink to fit, but not below the small text of the overlay)
 	const float minScale = std::min(1.0f, std::max(0.6f, UiMetrics::small() / (float)readingFont->getSize()));
@@ -602,7 +648,7 @@ void GameView::toggleFavorite()
 // How much of the text is below the box
 float GameView::descriptionMax() const
 {
-	return std::max(0.0f, mDescription->getSize().y() - descriptionRect().h);
+	return mDescription->getValue().empty() ? 0.0f : std::max(0.0f, mDescription->getSize().y() - descriptionRect().h);
 }
 
 // byHand: the person did it, so the automatic scroll waits for a while
@@ -756,7 +802,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	else
 		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : (GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME"))));
 
-	if (mDescription->getSize().y() > descriptionRect().h)
+	if (descriptionMax() > 0)
 		prompts.push_back(HelpPrompt("lr", _("SCROLL TEXT")));
 
 	if (!mInfo || isOpenGame())
@@ -1031,17 +1077,25 @@ void GameView::render(const Transform4x4f& parentTrans)
 		mBlur->render(trans);
 		Renderer::setMatrix(trans);
 		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000070);
-		drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
 	}
 	else
-		drawViewBackground(trans, mSize.x(), mSize.y(), UiMetrics::titleTop()); // (it has no title: the band is the one of the indicators)
+	{
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), theme->getPageColor());
+	}
+
+	// (the bands are of the menus: here the edges fade, with a picture or without it)
+	if (mBlur != nullptr || mHeader == nullptr)
+		drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
+	if (mHeader != nullptr)
+		mHeader->render(trans);
 
 	renderPanels(trans);
 
 	// by weight: the logo (or the title), the description, then the data
 	if (mLogo->hasImage())
 		mLogo->render(trans);
-	else
+	else if (mHeader == nullptr)
 	{
 		mTitle->setColor(theme->Title.color);
 		mTitle->render(trans);

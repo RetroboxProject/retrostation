@@ -3839,6 +3839,13 @@ msgstr ""
 "A mostra la informació del joc, amb el botó de jugar, en lloc d'obrir-lo. "
 "Mantén A per a les opcions"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "BARRA DE TÍTOL A LA INFO DEL JOC"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr "El nom del joc i el botó de tornar a dalt, com als menús"
+
 msgid "EDIT METADATA"
 msgstr "EDICIÓ DE METADADES"
 

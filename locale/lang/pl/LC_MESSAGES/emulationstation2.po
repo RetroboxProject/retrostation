@@ -3825,6 +3825,13 @@ msgstr ""
 "A pokazuje informacje o grze z przyciskiem grania, zamiast ją uruchamiać. "
 "Przytrzymaj A, aby zobaczyć opcje"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "PASEK TYTUŁU W INFORMACJACH O GRZE"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr "Nazwa gry i przycisk powrotu na górze, jak w menu"
+
 msgid "EDIT METADATA"
 msgstr "EDYTUJ META DANE"
 

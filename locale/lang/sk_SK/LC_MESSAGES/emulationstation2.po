@@ -3779,6 +3779,13 @@ msgid ""
 "Hold A for the options"
 msgstr ""
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr ""
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr ""
+
 msgid "EDIT METADATA"
 msgstr "Upraviť metadáta"
 

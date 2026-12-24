@@ -1020,7 +1020,10 @@ void GuiMenu::openUISettings()
 		});
 	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
 	if (ViewController::homeEnabled())
+	{
 		s->addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
+		s->addSwitch(_("TITLE BAR IN THE GAME INFO"), _("The name of the game and the button to go back at the top, as in the menus"), "GameInfoHeader", true, nullptr);
+	}
 	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });
 
 	s->onFinalize([s, menu, window]

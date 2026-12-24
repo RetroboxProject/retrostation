@@ -13,6 +13,7 @@
 
 class FileData;
 class ISimpleGameListView;
+class PageHeader;
 
 // The Game view, shown while a game is open (it is where ES goes when the game is minimized). Over the
 // background its game list has, it shows what the game is, in order of weight: the logo and the
@@ -25,6 +26,7 @@ class GameView : public GuiComponent, public OptionsView
 public:
 	// the view of the game that is open (it is a tab)
 	explicit GameView(Window* window);
+	~GameView();
 
 	// The tab shows the game that is open; with an info game it shows that one instead (what any game is,
 	// with a button to play it), until it is left. Null goes back to the open game.
@@ -33,7 +35,7 @@ public:
 
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
-	bool lightBackground() const { return mBlur == nullptr && lightScheme(); } // (the picture is always darkened)
+	bool lightBackground() const { return (mBlur == nullptr || mHeader != nullptr) && lightScheme(); } // (the picture is always darkened)
 	void render(const Transform4x4f& parentTrans) override;
 	void onShow() override;
 	void onSizeChanged() override;
@@ -75,6 +77,8 @@ private:
 	Renderer::Rect iconRect(int index) const;
 	Renderer::Rect descriptionRect() const;
 	float panelTop() const;
+	bool isCompact() const;
+	float headHeight() const;
 	bool iconEnabled(int index) const;
 	int iconCount() const;   // the achievements are only there when RetroAchievements is on and signed in
 	void openAchievements();
@@ -98,8 +102,9 @@ private:
 
 	FileData* mGame;
 	std::string mGameName;
-	std::unique_ptr<ImageComponent> mBlur; // the background: the main image blurred (none: the one of the menus)
+	std::unique_ptr<ImageComponent> mBlur; // the background: the main image blurred (none: the color of the menus)
 
+	std::unique_ptr<PageHeader> mHeader; // only with the setting GameInfoHeader
 	std::unique_ptr<ImageComponent> mLogo;
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none
 	std::unique_ptr<TextComponent> mDescription;

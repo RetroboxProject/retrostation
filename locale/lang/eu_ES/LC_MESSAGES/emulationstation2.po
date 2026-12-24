@@ -3836,6 +3836,13 @@ msgstr ""
 "A botoiak jokoaren informazioa erakusten du, jokatzeko botoiarekin, jokoa "
 "ireki beharrean. Eutsi A sakatuta aukeretarako"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "TITULU-BARRA JOKOAREN INFORMAZIOAN"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr "Jokoaren izena eta atzera egiteko botoia goian, menuetan bezala"
+
 msgid "EDIT METADATA"
 msgstr "EDITATU METADATUAK"
 

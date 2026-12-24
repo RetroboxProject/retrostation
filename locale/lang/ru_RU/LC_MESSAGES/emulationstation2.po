@@ -3814,6 +3814,13 @@ msgstr ""
 "A показывает информацию об игре с кнопкой запуска, а не запускает её сразу. "
 "Удерживай A, чтобы открыть настройки"
 
+msgid "TITLE BAR IN THE GAME INFO"
+msgstr "СТРОКА ЗАГОЛОВКА В СВЕДЕНИЯХ ОБ ИГРЕ"
+
+msgid ""
+"The name of the game and the button to go back at the top, as in the menus"
+msgstr "Название игры и кнопка возврата вверху, как в меню"
+
 msgid "EDIT METADATA"
 msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
 
