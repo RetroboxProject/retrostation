@@ -74,6 +74,10 @@ public:
 	GunManager* getGunManager() { return mGunManager; }
 
 	void sendMouseClick(Window* window, int button);
+
+	// A click (or a touch) always confirms and a right click (or Android's back) always goes back, whatever buttons of the
+	// controller do it: it has to be called when those change
+	void mapMouseButtons();
 	InputConfig* getInputConfigByDevice(int deviceId);
 
 	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now:

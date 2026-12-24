@@ -100,10 +100,18 @@ void InputManager::init()
 
 	// Mouse input, hardcoded not configurable with es_input.cfg
 	mMouseButtonsInputConfig = new InputConfig(DEVICE_MOUSE, -1, "Mouse", CEC_GUID_STRING, 0, 0, 0);
-	mMouseButtonsInputConfig->mapInput(BUTTON_OK, Input(DEVICE_MOUSE, TYPE_BUTTON, 1, 1, true));
-	mMouseButtonsInputConfig->mapInput(BUTTON_BACK, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 1, true));
+	mapMouseButtons();
 
 	mGunManager = new GunManager();
+}
+
+void InputManager::mapMouseButtons()
+{
+	if (mMouseButtonsInputConfig == nullptr)
+		return;
+
+	mMouseButtonsInputConfig->mapInput(BUTTON_OK, Input(DEVICE_MOUSE, TYPE_BUTTON, 1, 1, true));
+	mMouseButtonsInputConfig->mapInput(BUTTON_BACK, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 1, true));
 }
 
 std::vector<std::string> InputManager::getMice() {

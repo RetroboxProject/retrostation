@@ -1,4 +1,5 @@
 #include "InputConfig.h"
+#include "InputManager.h"
 
 #include "Log.h"
 #include <pugixml.hpp>
@@ -407,6 +408,8 @@ void InputConfig::AssignActionButtons()
 	BUTTON_OK = invertButtons ? ABUTTON : BBUTTON;
 	BUTTON_BACK = invertButtons ? BBUTTON : ABUTTON;
 #endif
+
+	InputManager::getInstance()->mapMouseButtons();
 
 	const bool selectOpensMenu = Settings::getInstance()->getBool("SelectOpensMenu");
 	BUTTON_MENU = selectOpensMenu ? "select" : "start";
