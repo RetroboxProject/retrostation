@@ -11,6 +11,7 @@
 #include "CollectionSystemManager.h"
 #include "FileTag.h"
 #include "GameSession.h"
+#include "resources/Font.h"
 
 #define FOLDERICON	 _U("\uF07C ")
 #define FAVORITEICON _U("\uF006 ")
@@ -29,41 +30,6 @@
 #define REMOTEICON _U("\uF0C2") // cloud : RomM game not downloaded yet
 #define SEPARATOR_BEFORE "["
 #define SEPARATOR_AFTER "] "
-
-std::map<std::string, std::string> langFlag =
-{
-	{ "au", _U("\uF300") },
-	{ "br", _U("\uF301") },
-	{ "ca", _U("\uF302") },
-	{ "ch", _U("\uF303") },
-	{ "de", _U("\uF304") },
-	{ "es", _U("\uF305") },
-	{ "eu", _U("\uF306") },
-	{ "fr", _U("\uF307") },
-	{ "gr", _U("\uF308") },
-	{ "in", _U("\uF309") },
-	{ "it", _U("\uF30A") },
-	{ "jp", _U("\uF30B") },
-	{ "kr", _U("\uF30C") },
-	{ "nl", _U("\uF30D") },
-	{ "no", _U("\uF30E") },
-	{ "pt", _U("\uF30F") },
-	{ "ru", _U("\uF310") },
-	{ "sw", _U("\uF311") },
-	{ "uk", _U("\uF312") },
-	{ "us", _U("\uF313") },
-	{ "wr", _U("\uF314") },
-	{ "pl", _U("\uF315") }
-};
-
-std::string getLangFlag(const std::string lang)
-{
-	auto it = langFlag.find(lang);
-	if (it == langFlag.cend())
-		return "";
-
-	return it->second;
-};
 
 GameNameFormatter::GameNameFormatter(SystemData* system)
 {
@@ -199,7 +165,7 @@ std::string GameNameFormatter::getDisplayName(FileData* fd, bool showFolderIcon,
 
 	std::string lang;
 	if (mShowFlags == 1)
-		lang = getLangFlag(LangInfo::getFlag(fd->getMetadata(MetaDataId::Language), fd->getMetadata(MetaDataId::Region))) + " ";
+		lang = Font::flag(LangInfo::getFlag(fd->getMetadata(MetaDataId::Language), fd->getMetadata(MetaDataId::Region))) + " ";
 
 	std::vector<std::string> before;
 	std::vector<std::string> after;
@@ -245,7 +211,7 @@ std::string GameNameFormatter::getDisplayName(FileData* fd, bool showFolderIcon,
 		after.push_back(REMOTEICON);
 
 	if (mShowFlags == 2)
-		after.push_back(getLangFlag(LangInfo::getFlag(fd->getMetadata(MetaDataId::Language), fd->getMetadata(MetaDataId::Region))));
+		after.push_back(Font::flag(LangInfo::getFlag(fd->getMetadata(MetaDataId::Language), fd->getMetadata(MetaDataId::Region))));
 
 	std::string langAfter = "  " + Utils::String::join(after, " ");
 

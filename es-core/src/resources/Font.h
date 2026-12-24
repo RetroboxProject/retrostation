@@ -55,6 +55,9 @@ public:
 	static std::shared_ptr<Font> get(int size, const std::string& path = getDefaultPath(), bool menuScaling = false);
 	static void OnThemeChanged();
 
+	// The character of a flag, by its code ("" if there is none)
+	static std::string flag(const std::string& code);
+
 	virtual ~Font();
 
 	Vector2f sizeText(const std::string& text, float lineSpacing = 1.5f); // Returns the expected size of a string when rendered.  Extra spacing is applied to the Y axis.

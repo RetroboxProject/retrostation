@@ -944,7 +944,7 @@ void DetailedContainer::updateControls(FileData* file, bool isClearing, int move
 			if (file->getType() == GAME)
 			{
 				file->detectLanguageAndRegion(false);
-				mFlag->setImage(":/flags/" + LangInfo::getFlag(file->getMetadata(MetaDataId::Language), file->getMetadata(MetaDataId::Region)) + ".png"
+				mFlag->setImage(":/flags/" + LangInfo::getFlag(file->getMetadata(MetaDataId::Language), file->getMetadata(MetaDataId::Region)) + ".svg"
 					, false, mFlag->getMaxSizeInfo());
 			}
 			else

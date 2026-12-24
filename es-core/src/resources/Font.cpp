@@ -30,6 +30,19 @@ int Font::getSize() const { return mSize; }
 std::map< std::pair<std::string, int>, std::weak_ptr<Font> > Font::sFontMap;
 static std::map<unsigned int, std::string> substituableChars;
 
+// The flags (resources/flags) are characters of a text. The themes know them by their number: a new one goes last
+static const unsigned int FIRST_FLAG = 0xF300;
+static const std::vector<std::string> FLAGS
+{
+	"au", "br", "ca", "cn", "de", "es", "eu", "fr", "gr", "in", "it", "jp", "kr", "nl", "no", "pt", "ru", "sw", "uk", "us", "wr", "pl"
+};
+
+std::string Font::flag(const std::string& code)
+{
+	const auto it = std::find(FLAGS.cbegin(), FLAGS.cend(), code);
+	return it == FLAGS.cend() ? "" : Utils::String::unicode2Chars(FIRST_FLAG + (unsigned int)(it - FLAGS.cbegin()));
+}
+
 Font::FontFace::FontFace(ResourceData&& d, int size) : data(d)
 {
 	int err = FT_New_Memory_Face(sLibrary, data.ptr.get(), (FT_Long)data.length, 0, &face);
@@ -1072,10 +1085,11 @@ TextCache* Font::buildTextCache(const std::string& _text, Vector2f offset, unsig
 		{
 			auto padding = (yTop / 4.0f);
 
-			//MaxSizeInfo mx(yBot - (2.0f * padding), yBot - (2.0f * padding));
+			// (made at the size that it is drawn at, which has a texture of its own: see ButtonGlyph)
+			const MaxSizeInfo mx(yBot - (2.0f * padding), yBot - padding);
 
 			TextImageSubstitute is;
-			is.texture = TextureResource::get(it->second, true, true, true, false, true/*, &mx*/);
+			is.texture = TextureResource::get(it->second, true, true, true, false, true, &mx, std::to_string((int)mx.x()));
 			if (is.texture != nullptr)
 			{
 				Renderer::Rect rect(
@@ -1284,32 +1298,9 @@ std::shared_ptr<Font> Font::getFromTheme(const ThemeData::ThemeElement* elem, un
 
 void Font::OnThemeChanged()
 {
-	static std::map<unsigned int, std::string> defaultMap =
-	{
-		{ 0xF300, ":/flags/au.png" },
-		{ 0xF301, ":/flags/br.png" },
-		{ 0xF302, ":/flags/ca.png" },
-		{ 0xF303, ":/flags/cn.png" },
-		{ 0xF304, ":/flags/de.png" },
-		{ 0xF305, ":/flags/es.png" },
-		{ 0xF306, ":/flags/eu.png" },
-		{ 0xF307, ":/flags/fr.png" },
-		{ 0xF308, ":/flags/gr.png" },
-		{ 0xF309, ":/flags/in.png" },
-		{ 0xF30A, ":/flags/it.png" },
-		{ 0xF30B, ":/flags/jp.png" },
-		{ 0xF30C, ":/flags/kr.png" },
-		{ 0xF30D, ":/flags/nl.png" },
-		{ 0xF30E, ":/flags/no.png" },
-		{ 0xF30F, ":/flags/pt.png" },
-		{ 0xF310, ":/flags/ru.png" },
-		{ 0xF311, ":/flags/sw.png" },
-		{ 0xF312, ":/flags/uk.png" },
-		{ 0xF313, ":/flags/us.png" },
-		{ 0xF314, ":/flags/wr.png" }
-	};
-
-	substituableChars = defaultMap;
+	substituableChars.clear();
+	for (size_t i = 0; i < FLAGS.size(); i++)
+		substituableChars[FIRST_FLAG + i] = ":/flags/" + FLAGS[i] + ".svg";
 
 	auto paths = ResourceManager::getInstance()->getResourcePaths();
 	std::reverse(paths.begin(), paths.end());

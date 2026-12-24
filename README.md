@@ -271,3 +271,9 @@ Translations
 The texts are in English in the code, inside `_("...")`, and their translations in `locale/lang/<language>/LC_MESSAGES/emulationstation2.po`. Linux and Android have the same files and the same code to read them (`es-core/src/LocaleES.cpp`): nothing is compiled, there are no `.mo` files, and gettext is not needed to build or to run. What is not translated is shown in English.
 
 To add the new texts of the code to every `.po`, with gettext installed: `cmake --build <build folder> --target i18n`. No build does it by itself.
+
+
+Credits
+========
+
+The flags are of [Twemoji](https://github.com/twitter/twemoji), under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). What was changed is in [resources/flags/NOTICE](resources/flags/NOTICE).
