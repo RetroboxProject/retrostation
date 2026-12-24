@@ -1498,7 +1498,10 @@ void Window::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 	mScreenExtras.clear();
 
 	Renderer::WholeScreen whole;
+	// (the ones of the views of the library are always made: they are only seen there, where the theme draws them)
+	ThemeData::setStatusElementsHidden(mStatusHidden);
 	mScreenExtras = ThemeData::makeExtras(theme, "screen", this);
+	ThemeData::setStatusElementsHidden(false);
 	
 	std::stable_sort(mScreenExtras.begin(), mScreenExtras.end(), [](GuiComponent* a, GuiComponent* b) { return b->getZIndex() > a->getZIndex(); });
 

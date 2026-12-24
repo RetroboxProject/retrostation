@@ -116,8 +116,7 @@ ViewController::ViewController(Window* window)
 	mState.viewing = NOTHING;	
 	mState.system = nullptr;
 
-	// before any view is built from a theme: the frontend draws the clock, battery and network itself
-	ThemeData::setStatusElementsHidden(homeEnabled());
+	// before the theme is there: the frontend draws the clock, battery and network itself
 	window->setStatusHidden(homeEnabled());
 	window->setStatusBarUpdateCallback([this](int deltaTime) {
 		if (mStatusBar == nullptr)
@@ -217,6 +216,8 @@ void ViewController::playMusic(bool restart)
 		AudioManager::getInstance()->playRandomMusic(!restart);
 }
 
+static const int WARM_FRAMES = 3; // the ones the library is drawn behind Home once nothing is left to read (see warmLibrary)
+
 // The games were read behind Home: the views that show them follow, and nothing else moves. The library goes to its first
 // screen when it is asked for (see makeLibrary), but what it takes to make its view is done here, not while it comes in
 void ViewController::libraryLoaded()
@@ -226,8 +227,43 @@ void ViewController::libraryLoaded()
 	GalleryView::libraryChanged();
 	if (mTab == TAB_STATS)
 		mStatsView->onShow(); // (they are counted when it is shown)
-	if (Library::available())
+	if (!Library::available())
+		return;
+
+	// (a frame for each part: all of it at once stopped what was moving in Home)
+	mWindow->postToUiThread([this]
+	{
 		getSystemListView();
+		mWindow->postToUiThread([this]
+		{
+			getSystemListView()->goToSystem(startSystem(), false);
+			mWindow->postToUiThread([this]
+			{
+				mLibraryHelpFont = getSystemListView()->getHelpStyle().font;
+				for (const auto& prompt : getSystemListView()->getHelpPrompts())
+					mLibraryHelpFont->sizeText(prompt.second); // (it makes the letters)
+				mWarmFrames = WARM_FRAMES;
+			}, this);
+		}, this);
+	}, this);
+}
+
+// The first screen of the library is drawn under the view in front until its pictures are ready, one after the other as they are read:
+// they are asked for when they are drawn, so otherwise all of them come while it slides in
+void ViewController::warmLibrary(const Transform4x4f& parentTrans)
+{
+	if (mSystemListView == nullptr || mWarmFrames == 0 || mTab == TAB_LIBRARY || mTabAnimating)
+		return;
+
+	Transform4x4f trans = parentTrans;
+	trans.translate(-mSystemListView->getPosition());
+	mSystemListView->update(0); // (it decides which of them are seen)
+	mSystemListView->render(trans);
+	Renderer::setMatrix(parentTrans);
+	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x000000FF);
+
+	// (what was read since the last frame goes to the GPU when it is drawn once more)
+	mWarmFrames = TextureResource::getQueueSize() == 0 ? mWarmFrames - 1 : WARM_FRAMES;
 }
 
 bool ViewController::homeEnabled()
@@ -637,33 +673,29 @@ void ViewController::makeLibrary()
 	updateHelpPrompts(); // (it left its own)
 }
 
-void ViewController::goToStartLibrary(bool forceImmediate)
+// The system the library starts on: the one that is asked for in the settings, or the first
+SystemData* ViewController::startSystem()
 {
-	bool startOnGamelist = Settings::getInstance()->getBool("StartupOnGameList");
-
-	// If specific system is requested, go directly to the game list
 	auto requestedSystem = Settings::getInstance()->getString("StartupSystem");
 	if (requestedSystem == "lastsystem")
 		requestedSystem = Settings::getInstance()->getString("LastSystem");
 
-	if("" != requestedSystem && "retropie" != requestedSystem)
+	if (requestedSystem != "" && requestedSystem != "retropie")
 	{
 		auto system = SystemData::getSystem(requestedSystem);
 		if (system != nullptr && !system->isGroupChildSystem())
-		{
-			if (startOnGamelist)
-				goToGameList(system, forceImmediate);
-			else
-				goToSystemView(system, forceImmediate);
-
-			return;
-		}
+			return system;
 	}
 
-	if (startOnGamelist)
-		goToGameList(SystemData::getFirstVisibleSystem(), forceImmediate);
+	return SystemData::getFirstVisibleSystem();
+}
+
+void ViewController::goToStartLibrary(bool forceImmediate)
+{
+	if (Settings::getInstance()->getBool("StartupOnGameList"))
+		goToGameList(startSystem(), forceImmediate);
 	else
-		goToSystemView(SystemData::getFirstVisibleSystem());
+		goToSystemView(startSystem(), forceImmediate);
 }
 
 void ViewController::ReloadAndGoToStart()
@@ -1859,8 +1891,6 @@ void ViewController::update(int deltaTime)
 
 	// the frontend draws the controllers, battery, network and clock itself on the main screens (not the themes)
 	const bool ownStatus = homeEnabled();
-	// On the game library, let the theme draw the clock; menus replace it with the frontend's fixed status bar.
-	ThemeData::setStatusElementsHidden(ownStatus && (mTab != TAB_LIBRARY || mWindow->peekGui() != this));
 	mWindow->setStatusHidden(ownStatus);
 	if (ownStatus)
 	{
@@ -2017,6 +2047,8 @@ void ViewController::renderTabTransition(const Transform4x4f& parentTrans)
 
 void ViewController::render(const Transform4x4f& parentTrans)
 {
+	warmLibrary(parentTrans);
+
 	if (mTabAnimating)
 		renderTabTransition(parentTrans);
 	else

@@ -215,6 +215,10 @@ private:
 	void showLibrary();
 	void settleLibrary();
 	void makeLibrary();
+	void warmLibrary(const Transform4x4f& parentTrans);
+	static SystemData* startSystem();
+	std::shared_ptr<Font> mLibraryHelpFont; // (kept, so that the help of the library does not make it when it is shown)
+	int mWarmFrames = 0; // (left)
 	std::shared_ptr<GuiComponent> getTabView(MainTab tab);
 
 	// The move between the three sections (Home, the library, the Game view, in that order): a slide

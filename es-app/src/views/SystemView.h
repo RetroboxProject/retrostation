@@ -27,7 +27,8 @@ class VideoVlcComponent;
 struct SystemViewData
 {
 	SystemData* object;
-	std::vector<GuiComponent*> backgroundExtras;
+	std::vector<GuiComponent*> backgroundExtras; // made when they are needed: see SystemView::extrasOf
+	bool extrasMade = false;
 };
 
 
@@ -103,6 +104,8 @@ private:
 	void	 showNavigationBar(const std::string& title, const std::function<std::string(SystemData* system)>& selector);
 
 	void	 populate();
+	std::vector<GuiComponent*>& extrasOf(int index);
+	void	 playMusic();
 	void	 getViewElements(const std::shared_ptr<ThemeData>& theme);
 	void	 getDefaultElements(void);
 	void	 getCarouselFromTheme(const ThemeData::ThemeElement* elem);

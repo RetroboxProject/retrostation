@@ -131,14 +131,15 @@ void SystemView::reloadTheme(SystemData* system)
 void SystemView::loadExtras(SystemData* system)
 {
 	auto it = std::find_if(mEntries.begin(), mEntries.end(), [system](const SystemViewData& ss) { return ss.object == system; });
-	if (it != mEntries.cend())
-	{
-		// delete any existing extras
-		for (auto extra : it->backgroundExtras)
-			delete extra;
+	if (it == mEntries.cend())
+		return;
 
-		it->backgroundExtras.clear();
-	}
+	// delete any existing extras
+	for (auto extra : it->backgroundExtras)
+		delete extra;
+
+	it->backgroundExtras.clear();
+	it->extrasMade = true;
 
 	// make background extras
 	auto extras = ThemeData::makeExtras(system->getTheme(), "system", mWindow);
@@ -181,17 +182,20 @@ void SystemView::loadExtras(SystemData* system)
 	// sort the extras by z-index
 	std::stable_sort(extras.begin(), extras.end(), [](GuiComponent* a, GuiComponent* b) { return b->getZIndex() > a->getZIndex(); });
 
-	if (it == mEntries.cend())
-	{
-		SystemViewData data;
-		data.object = system;
-		data.backgroundExtras = extras;
-		mEntries.push_back(data);
-	}
-	else
-		it->backgroundExtras = extras;
+	it->backgroundExtras = extras;
 
 	SystemRandomPlaylist::resetCache();
+}
+
+// Only the ones of the selected system and those next to it are seen: with many systems, making them all took a while and
+// they were updated in every frame
+std::vector<GuiComponent*>& SystemView::extrasOf(int index)
+{
+	SystemViewData& data = mEntries.at(index);
+	if (!data.extrasMade)
+		loadExtras(data.object);
+
+	return data.backgroundExtras;
 }
 
 
@@ -213,7 +217,7 @@ void SystemView::populate()
 		if (system->isVisible())
 		{
 			mCarousel.add(system->getName(), system, true);
-			loadExtras(system);
+			mEntries.push_back({ system });
 
 			auto carousel = mCarousel.asCarousel();
 			if (carousel)
@@ -653,8 +657,15 @@ void SystemView::updateExtraTextBinding()
 	if (system == nullptr)
 		return;
 
-	for (auto extra : mEntries[mCursor].backgroundExtras)
+	for (auto extra : extrasOf(mCursor))
 		BindingManager::updateBindings(extra, system);
+}
+
+// The one of the selected system, once the library is in front (it is made and placed behind Home)
+void SystemView::playMusic()
+{
+	if (isShowing() && getSelected() != nullptr && AudioManager::isInitialized())
+		AudioManager::getInstance()->changePlaylist(getSelected()->getTheme());
 }
 
 void SystemView::onCursorChanged(const CursorState& state)
@@ -664,8 +675,7 @@ void SystemView::onCursorChanged(const CursorState& state)
 
 	int mCursor = mCarousel.getCursorIndex();
 
-	if (AudioManager::isInitialized())
-		AudioManager::getInstance()->changePlaylist(getSelected()->getTheme());
+	playMusic();
 
 	Utils::FileSystem::preloadFileSystemCache(mEntries.at(mCursor).object->getRootFolder()->getPath(), true);
 
@@ -766,7 +776,7 @@ void SystemView::onCursorChanged(const CursorState& state)
 		return;
 
 	// tts
-	if (state == CURSOR_STOPPED)
+	if (state == CURSOR_STOPPED && isShowing())
 	{
 		TextToSpeech::getInstance()->say(getSelected()->getFullName());
 		Scripting::fireEvent("system-selected", getSelected()->getName());
@@ -1203,8 +1213,7 @@ void SystemView::preloadExtraNeighbours(int cursor)
 				ensureTexture(logo.get(), loadMode);
 		}
 
-		SystemViewData& entry = mEntries.at(index);
-		for (auto extra : entry.backgroundExtras)
+		for (auto extra : extrasOf(index))
 			ensureTexture(extra, loadMode);
 	}
 }
@@ -1232,7 +1241,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 		// paths & values must have only the elements that are not common 
 		if (mCursor >= 0 && mCursor < mEntries.size())
 		{
-			for (GuiComponent* extra : mEntries.at(mCursor).backgroundExtras)
+			for (GuiComponent* extra : extrasOf(mCursor))
 			{
 				if (extra->getZIndex() < lower || extra->getZIndex() >= upper)
 					continue;
@@ -1252,7 +1261,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 			allValues = values;
 			allPaths = paths;
 
-			for (GuiComponent* extra : mEntries.at(mExtrasFadeOldCursor).backgroundExtras)
+			for (GuiComponent* extra : extrasOf(mExtrasFadeOldCursor))
 			{
 				if (extra->getZIndex() < lower || extra->getZIndex() >= upper)
 					continue;
@@ -1273,7 +1282,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 		Renderer::pushClipRect(Vector2i((int)trans.translation()[0], (int)trans.translation()[1]), Vector2i((int)mSize.x(), (int)mSize.y()));
 
 		// ExtrasFadeOpacity : Render only items with different paths or values
-		for (GuiComponent* extra : mEntries.at(mExtrasFadeOldCursor).backgroundExtras)
+		for (GuiComponent* extra : extrasOf(mExtrasFadeOldCursor))
 		{
 			if (extra->getZIndex() < lower || extra->getZIndex() >= upper)
 				continue;
@@ -1351,7 +1360,7 @@ void SystemView::renderExtras(const Transform4x4f& trans, float lower, float upp
 
 		Renderer::pushClipRect(Vector2i(Math::round(extrasTrans.translation()[0]), Math::round(extrasTrans.translation()[1])), Vector2i(Math::round(size.x()), Math::round(size.y())));
 
-		for (GuiComponent* extra : mEntries.at(index).backgroundExtras)
+		for (GuiComponent* extra : extrasOf(index))
 		{
 			if (extra->getZIndex() < lower || extra->getZIndex() >= upper)
 				continue;
@@ -1514,6 +1523,7 @@ void SystemView::onShow()
 	for (auto sb : mStaticBackgrounds)
 		sb->onShow();
 
+	playMusic();
 	if (getSelected() != nullptr)
 		TextToSpeech::getInstance()->say(getSelected()->getFullName());
 }
@@ -1575,11 +1585,12 @@ void SystemView::activateExtras(int cursor, bool activate)
 	if (show)
 		preloadExtraNeighbours(cursor);
 
-	SystemViewData& data = mEntries.at(cursor);
-	for (unsigned int j = 0; j < data.backgroundExtras.size(); j++)
-	{
-		GuiComponent* extra = data.backgroundExtras[j];
+	if (activate)
+		extrasOf(cursor);
 
+	SystemViewData& data = mEntries.at(cursor);
+	for (GuiComponent* extra : data.backgroundExtras)
+	{
 		if (show && activate)
 		{
 			ensureTexture(extra, TextureLoadMode::STANDARD);
@@ -1612,7 +1623,7 @@ bool SystemView::hitTest(int x, int y, Transform4x4f& parentTransform, std::vect
 
 	Transform4x4f trans = getTransform() * parentTransform;
 
-	for (auto extra : mEntries[mCursor].backgroundExtras)
+	for (auto extra : extrasOf(mCursor))
 		ret |= extra->hitTest(x, y, trans, pResult);
 
 	ret |= mCarousel.hitTest(x, y, trans, pResult);
