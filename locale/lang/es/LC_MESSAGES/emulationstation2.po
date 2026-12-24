@@ -722,6 +722,18 @@ msgstr "Colecciones"
 msgid "Unknown"
 msgstr "Desconocido"
 
+msgid "OPERATING SYSTEM"
+msgstr "SISTEMA OPERATIVO"
+
+msgid "DEVICE"
+msgstr "DISPOSITIVO"
+
+msgid "NAME"
+msgstr "NOMBRE"
+
+msgid "DRIVER"
+msgstr "CONTROLADOR"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH ESCANEANDO"
 
@@ -1144,6 +1156,12 @@ msgstr "AGRUPAR COLECCIONES PERSONALIZADAS"
 
 msgid "UNTHEMED"
 msgstr "SIN TEMA"
+
+msgid "NEVER"
+msgstr "NUNCA"
+
+msgid "ALWAYS"
+msgstr "SIEMPRE"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "MOSTRAR NOMBRE DEL SISTEMA EN COLECCIONES"
@@ -2726,9 +2744,6 @@ msgstr "Usa el slot actual en una nueva partida."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "MOSTRAR GESTOR DE PARTIDAS"
-
-msgid "ALWAYS"
-msgstr "SIEMPRE"
 
 msgid "IF NOT EMPTY"
 msgstr "SI HAY PARTIDAS GUARDADAS"
@@ -4607,6 +4622,18 @@ msgstr "MULTIMEDIA ADICIONAL"
 msgid "PREFERED REGION"
 msgstr "REGIÓN PREFERIDA"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "EE. UU."
+
+msgid "JAPAN"
+msgstr "JAPÓN"
+
+msgid "WORLD"
+msgstr "MUNDO"
+
 msgid "SHORT NAME"
 msgstr "NOMBRE CORTO"
 
@@ -4877,9 +4904,6 @@ msgstr "NO HAY NADA QUE ESCRAPEAR: ELIGE UNA FUENTE PARA AL MENOS UN RECURSO"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "NINGUNO DE LOS SCRAPERS ELEGIDOS CONOCE ESTE SISTEMA"
-
-msgid "NAME"
-msgstr "NOMBRE"
 
 msgid "DESCRIPTION"
 msgstr "DESCRIPCIÓN"
@@ -5351,6 +5375,10 @@ msgstr "MÁS ABIERTOS"
 msgid "SYSTEM INFO"
 msgstr "INFO DEL SISTEMA"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+"El modo de interfaz elegido no tiene nada que mostrar: se vuelve al completo"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "ERROR: TODOS LOS SISTEMAS ESTÁN OCULTOS, MOSTRANDO TODOS NUEVAMENTE"
 
@@ -5593,9 +5621,6 @@ msgstr "Recargada la lista de juegos..."
 
 msgid "GAME DRIVE DETECTED"
 msgstr "UNIDAD DE JUEGO DETECTADA"
-
-msgid "DEVICE"
-msgstr "DISPOSITIVO"
 
 msgid "MODEL"
 msgstr "MODELO"
@@ -6142,9 +6167,6 @@ msgstr[1] "hace %d segundos"
 
 #~ msgid "SAVING METADATAS. PLEASE WAIT..."
 #~ msgstr "GUARDANDO METADATOS. POR FAVOR, ESPERE…"
-
-#~ msgid "NEVER"
-#~ msgstr "NUNCA"
 
 #~ msgid ""
 #~ "IN ORDER TO WRITE THE LAUNCH COMMAND FOR '%s' PRESS THE WRITE BUTTON AND "

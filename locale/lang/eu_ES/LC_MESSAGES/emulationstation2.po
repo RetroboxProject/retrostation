@@ -722,6 +722,18 @@ msgstr "Bildumak"
 msgid "Unknown"
 msgstr "Ezezaguna"
 
+msgid "OPERATING SYSTEM"
+msgstr "SISTEMA ERAGILEA"
+
+msgid "DEVICE"
+msgstr "GAILUA"
+
+msgid "NAME"
+msgstr "IZENA"
+
+msgid "DRIVER"
+msgstr "KONTROLATZAILEA"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH GAILUAK BILATZEN"
 
@@ -1143,6 +1155,12 @@ msgstr "TALDEKATU BILDUMA PERTSONALIZATUAK"
 
 msgid "UNTHEMED"
 msgstr "GAIRIK GABE"
+
+msgid "NEVER"
+msgstr "INOIZ EZ"
+
+msgid "ALWAYS"
+msgstr "BETI"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "ERAKUTSI SISTEMAREN IZENA BILDUMETAN"
@@ -2722,9 +2740,6 @@ msgstr "Erabili uneko zirrikitua joko berri batean."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "ERAKUTSI GORDETAKO EGOEREN KUDEATZAILEA"
-
-msgid "ALWAYS"
-msgstr "BETI"
 
 msgid "IF NOT EMPTY"
 msgstr "HUTSIK EZ BADAGO"
@@ -4604,6 +4619,18 @@ msgstr "MULTIMEDIA GEHIGARRIA"
 msgid "PREFERED REGION"
 msgstr "ESKUALDE HOBETSIA"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "AEB"
+
+msgid "JAPAN"
+msgstr "JAPONIA"
+
+msgid "WORLD"
+msgstr "MUNDUA"
+
 msgid "SHORT NAME"
 msgstr "IZEN LABURRA"
 
@@ -4875,9 +4902,6 @@ msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "AUKERATUTAKO SCRAPER BATEK ERE EZ DU SISTEMA HAU EZAGUTZEN"
-
-msgid "NAME"
-msgstr "IZENA"
 
 msgid "DESCRIPTION"
 msgstr "DESKRIBAPENA"
@@ -5350,6 +5374,9 @@ msgstr "GEHIEN IREKITAKOAK"
 msgid "SYSTEM INFO"
 msgstr "SISTEMAREN INFORMAZIOA"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr "Aukeratutako interfaze-moduak ez du ezer erakusteko: osora itzuli da"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr ""
 "ERROREA: SISTEMA GUZTIAK EZKUTATUTA DAUDE; GUZTIAK BERRIRO ERAKUTSIKO DIRA "
@@ -5592,9 +5619,6 @@ msgstr "Joko-zerrenda berriro kargatu da..."
 
 msgid "GAME DRIVE DETECTED"
 msgstr "JOKO-UNITATEA HAUTEMAN DA"
-
-msgid "DEVICE"
-msgstr "GAILUA"
 
 msgid "MODEL"
 msgstr "MODELOA"

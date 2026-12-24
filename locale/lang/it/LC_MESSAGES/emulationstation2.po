@@ -721,6 +721,18 @@ msgstr "Collezioni"
 msgid "Unknown"
 msgstr "Sconosciuto"
 
+msgid "OPERATING SYSTEM"
+msgstr "SISTEMA OPERATIVO"
+
+msgid "DEVICE"
+msgstr "DISPOSITIVO"
+
+msgid "NAME"
+msgstr "NOME"
+
+msgid "DRIVER"
+msgstr "DRIVER"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "SCANSIONE BLUETOOTH"
 
@@ -1142,6 +1154,12 @@ msgstr "GUPPO COLLEZIONI PERSONALIZZATE"
 
 msgid "UNTHEMED"
 msgstr "SENZA TEMA"
+
+msgid "NEVER"
+msgstr "MAI"
+
+msgid "ALWAYS"
+msgstr "SEMPRE"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "MOSTRA IL NOME DEL SISTEMA NELLE COLLEZIONI"
@@ -2714,9 +2732,6 @@ msgstr "Usa lo spazio attuale per un nuovo gioco"
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "MOSTRA IL GESTORE DI SALVATAGGI"
-
-msgid "ALWAYS"
-msgstr "SEMPRE"
 
 msgid "IF NOT EMPTY"
 msgstr "SE NON VUOTO"
@@ -4581,6 +4596,18 @@ msgstr "MEDIA AGGIUNTIVI"
 msgid "PREFERED REGION"
 msgstr "REGIONE PREFERITA"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "USA"
+
+msgid "JAPAN"
+msgstr "GIAPPONE"
+
+msgid "WORLD"
+msgstr "MONDO"
+
 msgid "SHORT NAME"
 msgstr "NOME CORTO"
 
@@ -4851,9 +4878,6 @@ msgstr "NIENTE DA SCARICARE: SCEGLI UNA FONTE PER ALMENO UNA RISORSA"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "NESSUNO DEGLI SCRAPER SCELTI CONOSCE QUESTO SISTEMA"
-
-msgid "NAME"
-msgstr "NOME"
 
 msgid "DESCRIPTION"
 msgstr "DESCRIZIONE"
@@ -5325,6 +5349,11 @@ msgstr "PIÙ AVVIATI"
 msgid "SYSTEM INFO"
 msgstr "INFORMAZIONI SISTEMA"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+"La modalità di interfaccia scelta non ha nulla da mostrare: si torna a "
+"quella completa"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "ERRORE: OGNI SISTEMA È NASCOSTO, MOSTRALI TUTTI ORA"
 
@@ -5566,9 +5595,6 @@ msgstr "Ricarica la lista dei giochi…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "DISCO GIOCO RILEVATO"
-
-msgid "DEVICE"
-msgstr "DISPOSITIVO"
 
 msgid "MODEL"
 msgstr "MODELLO"

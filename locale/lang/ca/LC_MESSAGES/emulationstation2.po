@@ -725,6 +725,18 @@ msgstr "Coleccions"
 msgid "Unknown"
 msgstr "Desconegut"
 
+msgid "OPERATING SYSTEM"
+msgstr "SISTEMA OPERATIU"
+
+msgid "DEVICE"
+msgstr "DISPOSITIU"
+
+msgid "NAME"
+msgstr "NOM"
+
+msgid "DRIVER"
+msgstr "CONTROLADOR"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "ESCANEJANT BLUETOOTH"
 
@@ -1146,6 +1158,12 @@ msgstr "COL·LECCIONS PERSONALITZADES GRUP"
 
 msgid "UNTHEMED"
 msgstr "SENS TEMÀTICA"
+
+msgid "NEVER"
+msgstr "MAI"
+
+msgid "ALWAYS"
+msgstr "SEMPRE"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "MOSTRAR EL NOM DEL SISTEMA A LES COL·LECCIONS"
@@ -2726,9 +2744,6 @@ msgstr "Usar la ranura actual a un nou joc."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "MOSTRAR ADMINISTRADOR D'ESTATS DESATS"
-
-msgid "ALWAYS"
-msgstr "SEMPRE"
 
 msgid "IF NOT EMPTY"
 msgstr "SI NO ESTÀ BUIT"
@@ -4602,6 +4617,18 @@ msgstr "MULTIMÈDIA ADDICIONAL"
 msgid "PREFERED REGION"
 msgstr "REGIÓ PREFERENT"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "EUA"
+
+msgid "JAPAN"
+msgstr "JAPÓ"
+
+msgid "WORLD"
+msgstr "MÓN"
+
 msgid "SHORT NAME"
 msgstr "NOM CURT"
 
@@ -4872,9 +4899,6 @@ msgstr "NO HI HA RES PER OBTENIR: TRIA UNA FONT PER A ALMENYS UN RECURS"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "CAP DELS SCRAPERS TRIATS CONEIX AQUEST SISTEMA"
-
-msgid "NAME"
-msgstr "NOM"
 
 msgid "DESCRIPTION"
 msgstr "DESCRIPCIÓ"
@@ -5345,6 +5369,9 @@ msgstr "MÉS OBERTS"
 msgid "SYSTEM INFO"
 msgstr "INFORMACIÓ DEL SISTEMA"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr "El mode d'interfície triat no té res per mostrar: es torna al complet"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "ERROR: CADA SISTEMA ESTÀ OCULT; RE-MOSTRANT-LOS TOTS ARA"
 
@@ -5587,9 +5614,6 @@ msgstr "Llista de jocs recarregada…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "UNITAT DE JOCS DETECTADA"
-
-msgid "DEVICE"
-msgstr "DISPOSITIU"
 
 msgid "MODEL"
 msgstr "MODEL"

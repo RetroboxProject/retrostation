@@ -715,6 +715,18 @@ msgstr "Gyűjtemények"
 msgid "Unknown"
 msgstr "Ismeretlen"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr "MEGHAJTÓ"
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH KERESÉS"
 
@@ -1128,6 +1140,12 @@ msgstr "EGYEDI GYŰJTEMÉNYEK CSOPORTJA"
 
 msgid "UNTHEMED"
 msgstr "TÉMÁZATLAN"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "MINDIG"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "RENDSZER MEGNEVEZÉSÉNEK MUTATÁSA A GYŰJTEMÉNYEKBEN"
@@ -2704,9 +2722,6 @@ msgstr "Használja az aktuális helyet egy új játékban."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "MUTASD A JÁTÉKÁLLÁS MENEDZSER"
-
-msgid "ALWAYS"
-msgstr "MINDIG"
 
 msgid "IF NOT EMPTY"
 msgstr "HA NEM ÜRES"
@@ -4546,6 +4561,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "ELŐNYBEN RÉSZESÍTETT RÉGIÓ"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "RÖVID NÉV"
 
@@ -4815,9 +4842,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5287,6 +5311,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "RENDSZER INFORMÁCIÓ"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "HIBA: MINDEN RENDSZER REJTETT, ÖSSZES ÚJRA MEGJELENÍTÉSE"
 
@@ -5527,9 +5554,6 @@ msgstr "Újratöltöttem a játékok listáját…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "JÁTÉKMEGHAJTÓ ÉSZLELVE"
-
-msgid "DEVICE"
-msgstr "MEGHAJTÓ"
 
 msgid "MODEL"
 msgstr "MODELL"

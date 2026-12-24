@@ -717,6 +717,18 @@ msgstr "Colecții"
 msgid "Unknown"
 msgstr "Necunoscut"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr "DISPOZITIV"
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "SE SCANEAZĂ BLUETOOTH"
 
@@ -1130,6 +1142,12 @@ msgstr "GRUPEAZĂ COLECȚIILE PERSONALIZATE"
 
 msgid "UNTHEMED"
 msgstr "FĂRĂ TEMĂ"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "MEREU"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "ARATĂ NUMELE SISTEMULUI ÎN COLECȚII"
@@ -2702,9 +2720,6 @@ msgstr "Folosește slotul curent la o sesiune de joc nouă."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "ARATĂ MANAGERUL DE SALVĂRI"
-
-msgid "ALWAYS"
-msgstr "MEREU"
 
 msgid "IF NOT EMPTY"
 msgstr "DACĂ NU ESTE GOL"
@@ -4552,6 +4567,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "REGIUNEA PREFERATĂ"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "NUME SCURT"
 
@@ -4821,9 +4848,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5293,6 +5317,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "INFORMAȚII SISTEM"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "EROARE: TOATE SISTEMELE SUNT ASCUNSE, SE VOR REAFIȘA TOATE ACUM"
 
@@ -5537,9 +5564,6 @@ msgstr "S-a reîncărcat lista de jocuri…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "UNITATE CU JOCURI DETECTATĂ"
-
-msgid "DEVICE"
-msgstr "DISPOZITIV"
 
 msgid "MODEL"
 msgstr "MODEL"

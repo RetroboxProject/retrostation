@@ -433,7 +433,7 @@ void GuiMenu::addDeveloperVideoSettings(GuiSettings* s)
 	s->addSaveFunc([fpsLimit] { Settings::setFpsLimit(fpsLimit->getSelected()); });
 
 	auto isSmallScreen = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FORCE SMALL SCREEN THEMING"), false);
-	isSmallScreen->addRange({ { _("AUTO"), "" },{ "YES", "true" },{ "NO", "false" } }, Settings::getInstance()->getString("ForceSmallScreen"));
+	isSmallScreen->addRange({ { _("AUTO"), "" },{ _("YES"), "true" },{ _("NO"), "false" } }, Settings::getInstance()->getString("ForceSmallScreen"));
 	s->addWithLabel(_("FORCE SMALL SCREEN THEMING"), isSmallScreen);
 	s->addSaveFunc([s, isSmallScreen] { if (Settings::getInstance()->setString("ForceSmallScreen", isSmallScreen->getSelected())) s->setVariable("reboot", true); });
 

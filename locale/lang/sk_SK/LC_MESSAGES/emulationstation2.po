@@ -721,6 +721,18 @@ msgstr "Kolekcie"
 msgid "Unknown"
 msgstr "Neznáme"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr "Zariadenie"
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "Prehľadávam Bluetooth"
 
@@ -1134,6 +1146,12 @@ msgstr "Zoskupiť vlastné kolekcie"
 
 msgid "UNTHEMED"
 msgstr "Bez témy"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "Vždy"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "Zobraziť názov systému v kolekciách"
@@ -2701,9 +2719,6 @@ msgstr "Použiť aktuálny slot na novú hru."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "Zobraziť správcu uložených stavov"
-
-msgid "ALWAYS"
-msgstr "Vždy"
 
 msgid "IF NOT EMPTY"
 msgstr "Ak nie je prázdne"
@@ -4524,6 +4539,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "Preferovaný región"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "Krátky názov"
 
@@ -4793,9 +4820,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5265,6 +5289,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "Systémové informácie"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "Chyba: Všetky systémy sú skryté, znovu ich všetky zobrazujem"
 
@@ -5507,9 +5534,6 @@ msgstr "Znovu načítaný zoznam hier…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "Zistil sa disk s hrou"
-
-msgid "DEVICE"
-msgstr "Zariadenie"
 
 msgid "MODEL"
 msgstr "Model"

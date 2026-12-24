@@ -724,6 +724,18 @@ msgstr "Sammlungen"
 msgid "Unknown"
 msgstr "Unbekannt"
 
+msgid "OPERATING SYSTEM"
+msgstr "BETRIEBSSYSTEM"
+
+msgid "DEVICE"
+msgstr "GERÄT"
+
+msgid "NAME"
+msgstr "NAME"
+
+msgid "DRIVER"
+msgstr "TREIBER"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "SCANNE BLUETOOTH"
 
@@ -1146,6 +1158,12 @@ msgstr "GRUPPIERE BENUTZERDEFINIERTE SAMMLUNGEN"
 
 msgid "UNTHEMED"
 msgstr "OHNE THEMA"
+
+msgid "NEVER"
+msgstr "NIE"
+
+msgid "ALWAYS"
+msgstr "IMMER"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "SYSTEMNAME IN SAMMLUNGEN ANZEIGEN"
@@ -2739,9 +2757,6 @@ msgstr "Aktuellen Slot für ein neues Spiel verwenden."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "SPEICHERSTAND-MANAGER ANZEIGEN"
-
-msgid "ALWAYS"
-msgstr "IMMER"
 
 msgid "IF NOT EMPTY"
 msgstr "WENN NICHT LEER"
@@ -4632,6 +4647,18 @@ msgstr "ZUSÄTZLICHE MEDIEN"
 msgid "PREFERED REGION"
 msgstr "BEVORZUGTE REGION"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "USA"
+
+msgid "JAPAN"
+msgstr "JAPAN"
+
+msgid "WORLD"
+msgstr "WELT"
+
 msgid "SHORT NAME"
 msgstr "KURZBEZEICHNUNG"
 
@@ -4904,9 +4931,6 @@ msgstr "NICHTS ZU SCRAPEN: WÄHLE FÜR MINDESTENS EINE RESSOURCE EINE QUELLE"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "KEINER DER GEWÄHLTEN SCRAPER KENNT DIESES SYSTEM"
-
-msgid "NAME"
-msgstr "NAME"
 
 msgid "DESCRIPTION"
 msgstr "BESCHREIBUNG"
@@ -5383,6 +5407,10 @@ msgstr "AM HÄUFIGSTEN GESTARTET"
 msgid "SYSTEM INFO"
 msgstr "SYSTEMINFORMATIONEN"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+"Der gewählte Oberflächenmodus hat nichts anzuzeigen: zurück zum vollständigen"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "FEHLER: JEDES SYSTEM IST VERSTECKT, ALLE WERDEN NUN WIEDER ANGEZEIGT"
 
@@ -5627,9 +5655,6 @@ msgstr "Spieleliste neu geladen…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "SPIELELAUFWERK ERKANNT"
-
-msgid "DEVICE"
-msgstr "GERÄT"
 
 msgid "MODEL"
 msgstr "MODELL"

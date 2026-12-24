@@ -1,6 +1,7 @@
 #include "SystemInfo.h"
 
 #include "EmulationStation.h"
+#include "LocaleES.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
@@ -542,14 +543,14 @@ std::vector<SystemInfo::Group> SystemInfo::read(const Driver& driver)
 
 #ifndef WIN32
 	add("RETROBOX-CORE", retroboxVersion());
-	add("OPERATING SYSTEM", operatingSystem());
+	add(_("OPERATING SYSTEM"), operatingSystem());
 
 	struct utsname kernel;
 	if (uname(&kernel) == 0)
 		add("KERNEL", std::string(kernel.sysname) + " " + kernel.release + " (" + kernel.machine + ")");
 
 	groups.push_back({ "HARDWARE", {} });
-	add("DEVICE", deviceName());
+	add(_("DEVICE"), deviceName());
 #ifdef __ANDROID__
 	add("CHIP", Utils::String::trim(property("ro.soc.manufacturer") + " " + property("ro.soc.model")));
 #endif
@@ -564,12 +565,12 @@ std::vector<SystemInfo::Group> SystemInfo::read(const Driver& driver)
 	for (const Gpu& gpu : graphicsCards(driver))
 	{
 		groups.push_back({ "GPU " + std::to_string(number++), {} });
-		add("NAME", gpu.name);
+		add(_("NAME"), gpu.name);
 		add("VRAM", gpu.memory > 0 ? sizeText(gpu.memory) : "");
 		add("OPENGL", gpu.opengl);
 		add("OPENGL ES", gpu.gles);
 		add("VULKAN", gpu.vulkan);
-		add("DRIVER", gpu.driver);
+		add(_("DRIVER"), gpu.driver);
 	}
 #endif
 

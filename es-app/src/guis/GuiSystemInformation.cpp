@@ -24,10 +24,10 @@ GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<Sys
 
 	for (const auto& group : groups)
 	{
-		addGroup(_(group.title.c_str()));
+		addGroup(group.title);
 
 		for (const auto& row : group.rows)
-			addWithLabel(_(row.first.c_str()), std::make_shared<TextComponent>(window, row.second, font, color), false,
+			addWithLabel(row.first, std::make_shared<TextComponent>(window, row.second, font, color), false,
 				row.first == "RETROSTATION" ? std::function<void()>([this] { versionPressed(); }) : nullptr);
 	}
 

@@ -715,6 +715,18 @@ msgstr "Συλλογες"
 msgid "Unknown"
 msgstr "Aγνωστο"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr ""
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "ΑΝΙΧΝΕΥΣΗ BLUETOOTH"
 
@@ -1128,6 +1140,12 @@ msgstr "ΟΜΑΔΟΠΟΙΗΣΗ ΠΡΟΣΑΡΜΟΣΜΕΝΩΝ ΣΥΛΟΓΩΝ"
 
 msgid "UNTHEMED"
 msgstr "ΧΩΡΙΣ ΘΕΜΑ"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "ΠΑΝΤΑ"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "ΕΜΦΑΝΙΣΗ ΟΝΟΜΑΤΩΝ ΣΥΣΤΗΜΑΤΟΣ ΣΤΙΣ ΣΥΛΛΟΓΕΣ"
@@ -2685,9 +2703,6 @@ msgstr "Επιλογη τωρινης θεσης σε νεο παιχνιδι."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "ΠΡΟΒΟΛΗ ΔΙΑΧΕΙΡΙΣΤΗ ΚΑΤΑΣΤΑΣΗΣ ΠΑΙΧΝΙΔΙΩΝ"
-
-msgid "ALWAYS"
-msgstr "ΠΑΝΤΑ"
 
 msgid "IF NOT EMPTY"
 msgstr "ΕΑΝ ΔΕΝ ΕΙΝΑΙ ΑΔΕΙΟ"
@@ -4505,6 +4520,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "ΠΡΟΤΙΜΩΜΕΝΗ ΠΕΡΙΟΧΗ"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "ΜΙΚΡΟ ΟΝΟΜΑ"
 
@@ -4774,9 +4801,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5246,6 +5270,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "ΠΛΗΡΟΦΟΡΙΕΣ ΣΥΣΤΗΜΑΤΟΣ"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "ΣΦΑΛΜΑ: ΟΛΑ ΤΑ ΣΥΣΤΗΜΑΤΑ ΕΙΝΑΙ ΚΡΥΜΜΕΝΑ, ΕΠΑΝΕΜΦΑΝΙΣΗ ΟΛΩΝ ΤΩΡΑ"
 
@@ -5485,9 +5512,6 @@ msgid "Reloaded the games list..."
 msgstr ""
 
 msgid "GAME DRIVE DETECTED"
-msgstr ""
-
-msgid "DEVICE"
 msgstr ""
 
 msgid "MODEL"

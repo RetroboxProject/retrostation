@@ -720,6 +720,18 @@ msgstr "Bộ sưu tập"
 msgid "Unknown"
 msgstr "Không rõ"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr ""
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "ĐANG QUÉT BLUETOOTH"
 
@@ -1133,6 +1145,12 @@ msgstr "NHÓM BỘ SƯU TẬP TÙY CHỈNH"
 
 msgid "UNTHEMED"
 msgstr "KHÔNG THEO CHỦ ĐỀ"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "LUÔN LUÔN"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "HIỂN THỊ TÊN HỆ THỐNG TRONG BỘ SƯU TẬP"
@@ -2698,9 +2716,6 @@ msgstr "Sử dụng số vị trí lưu game hiện tại trên một trò chơi
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "HIỂN THỊ QUẢN LÝ ĐIỂM LƯU"
-
-msgid "ALWAYS"
-msgstr "LUÔN LUÔN"
 
 msgid "IF NOT EMPTY"
 msgstr "NẾU KHÔNG TRỐNG"
@@ -4530,6 +4545,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "KHU VỰC ƯU TIÊN"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "TÊN NGẮN"
 
@@ -4798,9 +4825,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5270,6 +5294,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "THÔNG TIN HỆ THỐNG"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "LỖI: MỌI HỆ THỐNG ĐÃ ẨN, HIỂN THỊ LẠI TẤT CẢ CHÚNG NGAY BÂY GIỜ"
 
@@ -5505,9 +5532,6 @@ msgid "Reloaded the games list..."
 msgstr ""
 
 msgid "GAME DRIVE DETECTED"
-msgstr ""
-
-msgid "DEVICE"
 msgstr ""
 
 msgid "MODEL"

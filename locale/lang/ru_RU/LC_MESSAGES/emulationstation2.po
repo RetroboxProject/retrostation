@@ -722,6 +722,18 @@ msgstr "Коллекции"
 msgid "Unknown"
 msgstr "Неизвестно"
 
+msgid "OPERATING SYSTEM"
+msgstr "ОПЕРАЦИОННАЯ СИСТЕМА"
+
+msgid "DEVICE"
+msgstr "УСТРОЙСТВО"
+
+msgid "NAME"
+msgstr "НАЗВАНИЕ"
+
+msgid "DRIVER"
+msgstr "ДРАЙВЕР"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH СКАНИРОВАНИЕ"
 
@@ -1143,6 +1155,12 @@ msgstr "ГРУППИРОВАТЬ СВОИ КОЛЛЕКЦИИ"
 
 msgid "UNTHEMED"
 msgstr "БЕЗ ТЕМЫ"
+
+msgid "NEVER"
+msgstr "НИКОГДА"
+
+msgid "ALWAYS"
+msgstr "ВСЕГДА"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "ОТОБРАЖАТЬ СИСТЕМУ В НАЗВАНИИ"
@@ -2716,9 +2734,6 @@ msgstr "Использовать текущий слот в новой игре.
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "ПОКАЗАТЬ МЕНЕДЖЕР БЫСТРЫХ СОХРАНЕНИЙ"
-
-msgid "ALWAYS"
-msgstr "ВСЕГДА"
 
 msgid "IF NOT EMPTY"
 msgstr "ЕСЛИ ИМЕЕТСЯ"
@@ -4575,6 +4590,18 @@ msgstr "ДОПОЛНИТЕЛЬНЫЕ МЕДИА"
 msgid "PREFERED REGION"
 msgstr "ПРЕДПОЧИТАЕМЫЙ РЕГИОН"
 
+msgid "EUROPE"
+msgstr "ЕВРОПА"
+
+msgid "USA"
+msgstr "США"
+
+msgid "JAPAN"
+msgstr "ЯПОНИЯ"
+
+msgid "WORLD"
+msgstr "МИР"
+
 msgid "SHORT NAME"
 msgstr "КОРОТКОЕ НАЗВАНИЕ"
 
@@ -4845,9 +4872,6 @@ msgstr "ЗАГРУЖАТЬ НЕЧЕГО: ВЫБЕРИ ИСТОЧНИК ХОТЯ 
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "НИ ОДИН ИЗ ВЫБРАННЫХ СКРАПЕРОВ НЕ ЗНАЕТ ЭТУ СИСТЕМУ"
-
-msgid "NAME"
-msgstr "НАЗВАНИЕ"
 
 msgid "DESCRIPTION"
 msgstr "ОПИСАНИЕ"
@@ -5319,6 +5343,9 @@ msgstr "ЧАСТО ЗАПУСКАЕМЫЕ"
 msgid "SYSTEM INFO"
 msgstr "СИСТЕМНАЯ ИНФОРМАЦИЯ"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr "В выбранном режиме интерфейса нечего показывать: возвращён полный"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "ОШИБКА: ВСЕ СИСТЕМЫ СКРЫТЫ, ВКЛЮЧЕНИЕ ПОВТОРНОГО ОТОБРАЖЕНИЯ"
 
@@ -5561,9 +5588,6 @@ msgstr "Список игр перезагружен…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "ОБНАРУЖЕН ИГРОВОЙ НОСИТЕЛЬ"
-
-msgid "DEVICE"
-msgstr "УСТРОЙСТВО"
 
 msgid "MODEL"
 msgstr "МОДЕЛЬ"

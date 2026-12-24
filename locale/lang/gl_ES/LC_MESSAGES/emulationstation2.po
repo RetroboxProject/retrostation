@@ -721,6 +721,18 @@ msgstr "Coleccións"
 msgid "Unknown"
 msgstr "Descoñecido"
 
+msgid "OPERATING SYSTEM"
+msgstr "SISTEMA OPERATIVO"
+
+msgid "DEVICE"
+msgstr "DISPOSITIVO"
+
+msgid "NAME"
+msgstr "NOME"
+
+msgid "DRIVER"
+msgstr "CONTROLADOR"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BUSCANDO BLUETOOTH"
 
@@ -1142,6 +1154,12 @@ msgstr "AGRUPAR COLECCIÓNS PERSONALIZADAS"
 
 msgid "UNTHEMED"
 msgstr "SEN TEMA"
+
+msgid "NEVER"
+msgstr "NUNCA"
+
+msgid "ALWAYS"
+msgstr "SEMPRE"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "AMOSAR NOME DO SISTEMA NAS COLECCIÓNS"
@@ -2718,9 +2736,6 @@ msgstr "Usa a rañura actual nun xogo novo."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "AMOSAR XESTOR DE PARTIDAS GARDADAS"
-
-msgid "ALWAYS"
-msgstr "SEMPRE"
 
 msgid "IF NOT EMPTY"
 msgstr "SE NON ESTÁ BALEIRO"
@@ -4584,6 +4599,18 @@ msgstr "MULTIMEDIA ADICIONAL"
 msgid "PREFERED REGION"
 msgstr "REXIÓN PREFERIDA"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "EUA"
+
+msgid "JAPAN"
+msgstr "XAPÓN"
+
+msgid "WORLD"
+msgstr "MUNDO"
+
 msgid "SHORT NAME"
 msgstr "NOME CURTO"
 
@@ -4855,9 +4882,6 @@ msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "NINGÚN DOS AUDITADORES ESCOLLIDOS COÑECE ESTE SISTEMA"
-
-msgid "NAME"
-msgstr "NOME"
 
 msgid "DESCRIPTION"
 msgstr "DESCRICIÓN"
@@ -5328,6 +5352,10 @@ msgstr "MÁIS ABERTOS"
 msgid "SYSTEM INFO"
 msgstr "INFORMACIÓN DO SISTEMA"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+"O modo de interface escollido non ten nada que amosar: vólvese ao completo"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "ERRO: TODOS OS SISTEMAS ESTÁN OCULTOS, AMOSANDO TODOS AGORA"
 
@@ -5569,9 +5597,6 @@ msgstr "Lista de xogos recargada…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "UNIDADE DE XOGOS DETECTADA"
-
-msgid "DEVICE"
-msgstr "DISPOSITIVO"
 
 msgid "MODEL"
 msgstr "MODELO"

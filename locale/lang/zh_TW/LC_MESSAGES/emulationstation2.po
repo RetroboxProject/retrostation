@@ -714,6 +714,18 @@ msgstr "合輯"
 msgid "Unknown"
 msgstr "未知"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr ""
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "搜尋藍牙裝置"
 
@@ -1127,6 +1139,12 @@ msgstr "群組化自訂合輯"
 
 msgid "UNTHEMED"
 msgstr "無主題"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "總是"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "在合輯中顯示遊戲平台名稱"
@@ -2683,9 +2701,6 @@ msgstr "將目前的存檔槽用於新遊戲。"
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "顯示即時存檔管理員"
-
-msgid "ALWAYS"
-msgstr "總是"
 
 msgid "IF NOT EMPTY"
 msgstr "若不為空時"
@@ -4496,6 +4511,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "喜好區域"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "簡短名稱"
 
@@ -4764,9 +4791,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5236,6 +5260,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "系統資訊"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "錯誤：每個系統都被隱藏了，現在正重新顯示它們"
 
@@ -5469,9 +5496,6 @@ msgid "Reloaded the games list..."
 msgstr ""
 
 msgid "GAME DRIVE DETECTED"
-msgstr ""
-
-msgid "DEVICE"
 msgstr ""
 
 msgid "MODEL"

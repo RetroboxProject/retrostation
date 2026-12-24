@@ -726,6 +726,18 @@ msgstr "Collecties"
 msgid "Unknown"
 msgstr "Onbekend"
 
+msgid "OPERATING SYSTEM"
+msgstr "BESTURINGSSYSTEEM"
+
+msgid "DEVICE"
+msgstr "APPARAAT"
+
+msgid "NAME"
+msgstr "NAAM"
+
+msgid "DRIVER"
+msgstr "STUURPROGRAMMA"
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH WORDT GESCAND"
 
@@ -1147,6 +1159,12 @@ msgstr "GROEPEER AANGEPASTE COLLECTIES"
 
 msgid "UNTHEMED"
 msgstr "GEEN THEMA"
+
+msgid "NEVER"
+msgstr "NOOIT"
+
+msgid "ALWAYS"
+msgstr "ALTIJD"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "TOON DE SYSTEEMNAAM IN COLLECTIES"
@@ -2729,9 +2747,6 @@ msgstr "Gebruik het huidige slot voor een nieuw spel."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "TOON SAVESTATE MANAGER"
-
-msgid "ALWAYS"
-msgstr "ALTIJD"
 
 msgid "IF NOT EMPTY"
 msgstr "ALS NIET LEEG"
@@ -4612,6 +4627,18 @@ msgstr "EXTRA MEDIA"
 msgid "PREFERED REGION"
 msgstr "VOORKEURSREGIO"
 
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "USA"
+msgstr "VS"
+
+msgid "JAPAN"
+msgstr "JAPAN"
+
+msgid "WORLD"
+msgstr "WERELD"
+
 msgid "SHORT NAME"
 msgstr "KORTE NAAM"
 
@@ -4884,9 +4911,6 @@ msgstr "NIETS TE SCRAPEN: KIES EEN BRON VOOR MINSTENS ÉÉN ONDERDEEL"
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
 msgstr "GEEN VAN DE GEKOZEN SCRAPERS KENT DIT SYSTEEM"
-
-msgid "NAME"
-msgstr "NAAM"
 
 msgid "DESCRIPTION"
 msgstr "BESCHRIJVING"
@@ -5359,6 +5383,10 @@ msgstr "VAAKST GESTART"
 msgid "SYSTEM INFO"
 msgstr "SYSTEEMINFORMATIE"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+"De gekozen interfacemodus heeft niets om te tonen: terug naar de volledige"
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "FOUT: ELK SYSTEEM IS VERBORGEN, ALLES WORDT NU OPNIEUW WEERGEGEVEN"
 
@@ -5602,9 +5630,6 @@ msgstr "De spellijst is opnieuw geladen…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "SPEL SCHIJF GEDETECTEERD"
-
-msgid "DEVICE"
-msgstr "APPARAAT"
 
 msgid "MODEL"
 msgstr "MODEL"

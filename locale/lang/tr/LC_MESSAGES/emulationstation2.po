@@ -726,6 +726,18 @@ msgstr "Koleksiyonlar"
 msgid "Unknown"
 msgstr "Bilinmeyen"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr "CİHAZ"
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH TARANIYOR"
 
@@ -1139,6 +1151,12 @@ msgstr "ÖZEL KOLEKSİYON GRUBU"
 
 msgid "UNTHEMED"
 msgstr "TEMASIZ"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "HER ZAMAN"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "KOLEKSİYONDAKİ SİSTEM İSMİNİ GÖSTER"
@@ -2720,9 +2738,6 @@ msgstr "Yeni oyunda mevcut yuvayı kullan."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "DURUM KAYIT YÖNETİCİSİNİ GÖSTER"
-
-msgid "ALWAYS"
-msgstr "HER ZAMAN"
 
 msgid "IF NOT EMPTY"
 msgstr "BOŞ DEĞİLSE"
@@ -4582,6 +4597,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "TERCİH EDİLEN BÖLGE"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "KISA İSİM"
 
@@ -4851,9 +4878,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5323,6 +5347,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "SİSTEM BİLGİSİ"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "HATA: TÜM SİSTEMLER GİZLİ, TÜMÜ TEKRAR GÖSTERİLECEK"
 
@@ -5562,9 +5589,6 @@ msgstr "Oyun listesi yeniden yükleniyor..."
 
 msgid "GAME DRIVE DETECTED"
 msgstr "OYUN SÜRÜCÜSÜ ALGILANDI"
-
-msgid "DEVICE"
-msgstr "CİHAZ"
 
 msgid "MODEL"
 msgstr "MODEL"

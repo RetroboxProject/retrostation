@@ -716,6 +716,18 @@ msgstr "コレクション"
 msgid "Unknown"
 msgstr "---"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr "デバイス"
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH 検出中"
 
@@ -1129,6 +1141,12 @@ msgstr "カスタムコレクションのグループ化"
 
 msgid "UNTHEMED"
 msgstr "テーマに無い"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "常に"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "コレクションにシステム名を表示"
@@ -2701,9 +2719,6 @@ msgstr "選択スロットに上書きセーブをします"
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "ステートマネージャの表示"
-
-msgid "ALWAYS"
-msgstr "常に"
 
 msgid "IF NOT EMPTY"
 msgstr "セーブがある場合"
@@ -4556,6 +4571,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "ゲーム優先リージョン<region>"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "短名"
 
@@ -4828,9 +4855,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5300,6 +5324,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "システム情報"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "エラー：すべてのシステムが非表示になり、その後再表示されます"
 
@@ -5536,9 +5563,6 @@ msgstr "ゲームリストを再読み込みしました…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "ゲームドライブ検出"
-
-msgid "DEVICE"
-msgstr "デバイス"
 
 msgid "MODEL"
 msgstr "モデル"

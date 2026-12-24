@@ -714,6 +714,18 @@ msgstr "컬렉션"
 msgid "Unknown"
 msgstr "알 수 없음"
 
+msgid "OPERATING SYSTEM"
+msgstr ""
+
+msgid "DEVICE"
+msgstr "장치"
+
+msgid "NAME"
+msgstr ""
+
+msgid "DRIVER"
+msgstr ""
+
 msgid "SCANNING BLUETOOTH"
 msgstr "블루투스 검색"
 
@@ -1127,6 +1139,12 @@ msgstr "커스텀 컬렉션 그룹"
 
 msgid "UNTHEMED"
 msgstr "테마 없음"
+
+msgid "NEVER"
+msgstr ""
+
+msgid "ALWAYS"
+msgstr "항상"
 
 msgid "SHOW SYSTEM NAME IN COLLECTIONS"
 msgstr "컬렉션에서 시스템 이름 표시"
@@ -2691,9 +2709,6 @@ msgstr "새 게임에 현재 슬롯을 사용합니다."
 
 msgid "SHOW SAVESTATE MANAGER"
 msgstr "상태저장 매니저 표시"
-
-msgid "ALWAYS"
-msgstr "항상"
 
 msgid "IF NOT EMPTY"
 msgstr "비어있지 않은 경우"
@@ -4518,6 +4533,18 @@ msgstr ""
 msgid "PREFERED REGION"
 msgstr "선호 지역"
 
+msgid "EUROPE"
+msgstr ""
+
+msgid "USA"
+msgstr ""
+
+msgid "JAPAN"
+msgstr ""
+
+msgid "WORLD"
+msgstr ""
+
 msgid "SHORT NAME"
 msgstr "단축 이름"
 
@@ -4787,9 +4814,6 @@ msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
-msgstr ""
-
-msgid "NAME"
 msgstr ""
 
 msgid "DESCRIPTION"
@@ -5259,6 +5283,9 @@ msgstr ""
 msgid "SYSTEM INFO"
 msgstr "시스템 정보"
 
+msgid "The chosen interface mode has nothing to show: the full one is back"
+msgstr ""
+
 msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
 msgstr "오류: 모든 시스템이 숨겨져 있으며, 지금 모두 다시 표시됩됨"
 
@@ -5495,9 +5522,6 @@ msgstr "게임 목록을 다시 불러옴…"
 
 msgid "GAME DRIVE DETECTED"
 msgstr "게임 드라이브 감지됨"
-
-msgid "DEVICE"
-msgstr "장치"
 
 msgid "MODEL"
 msgstr "모델"
