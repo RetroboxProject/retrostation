@@ -203,6 +203,14 @@ public:
 		unsigned int darkerPageColor(int amount) const;
 		unsigned int getPageColor() const { return mPageColor; }
 
+		static float luminance(unsigned int color) { return (0.299f * (color >> 24 & 0xFF) + 0.587f * (color >> 16 & 0xFF) + 0.114f * (color >> 8 & 0xFF)) / 255.0f; }
+
+		// Whether that color is lighter than the text over it
+		bool isLight() const { return luminance(mPageColor) > luminance(Text.color); }
+
+		// That color a step (of the whole range of light) apart: lighter, or darker if the menus are light
+		unsigned int getSteppedPageColor(float step) const;
+
 		// The one of the title and the help of those menus, a 7 % darker, and the one of the names of their groups, almost a 5 %
 		unsigned int getPageEdgeColor() const { return darkerPageColor(18); }
 		unsigned int getPageGroupColor() const { return darkerPageColor(12); }

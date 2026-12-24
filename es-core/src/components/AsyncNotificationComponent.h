@@ -5,7 +5,6 @@
 #include "GuiComponent.h"
 
 class ImageComponent;
-class NinePatchComponent;
 class TextComponent;
 class Window;
 
@@ -58,7 +57,6 @@ private:
 	TextComponent* mIcon;
 	ImageComponent* mImage;
 	TextComponent* mLines[LINES]; // title, text, action
-	NinePatchComponent* mFrame;
 
 	std::string mNextLines[LINES];
 	std::string mNextIcon;

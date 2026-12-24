@@ -64,6 +64,9 @@ namespace UiMetrics
 	// theirs is lower. The text takes more when it has several lines
 	inline float rowHeight() { return std::round((Renderer::ScreenSettings::fullScreenMenusOption() ? 2.0f : 1.6f) * TEXT * shortSide() * scale()); }
 
+	// The corners of what is drawn as a panel
+	inline float radius() { return std::max(4.0f, Renderer::getScreenHeight() * 0.014f); }
+
 	// What is at each side of the rows
 	inline float rowPadding() { return std::round(Renderer::getScreenWidth() * 0.0135f * scale()); }
 

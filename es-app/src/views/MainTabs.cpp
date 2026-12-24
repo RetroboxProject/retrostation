@@ -58,8 +58,7 @@ unsigned int faintText(unsigned int alpha)
 // with a dark panel and grey text: the wallpaper was dark and the fades at its edges were light.
 bool lightScheme()
 {
-	auto theme = ThemeData::getMenuTheme();
-	return luma(theme->getPageColor(), 0) > luma(theme->Text.color | 0xFF, 0);
+	return ThemeData::getMenuTheme()->isLight();
 }
 
 bool lightScreen()
@@ -98,20 +97,10 @@ void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, fl
 	drawVolume(window, trans, x, y, w, h, radius);
 }
 
-// The same step of light for any color, by making it stronger and not by mixing white with it, so it keeps its hue; the darkest ones,
-// that would have to be too strong for that, get the rest as grey
 unsigned int pagePanelColor(float strength)
 {
-	const unsigned int page = ThemeData::getMenuTheme()->getPageColor();
-	const float light = luma(page, 0), wanted = light + (lightScheme() ? -0.07f : 0.06f) * strength;
-	const float scale = std::min(1.5f, wanted / std::max(light, 0.001f));
-	const float grey = (wanted - light * scale) * 255.0f;
-
-	unsigned int out = page & 0xFF;
-	for (int shift = 24; shift >= 8; shift -= 8)
-		out |= (unsigned int)std::max(0.0f, std::min(255.0f, (page >> shift & 0xFF) * scale + grey)) << shift;
-
-	return out;
+	const auto& theme = ThemeData::getMenuTheme();
+	return theme->getSteppedPageColor((theme->isLight() ? 0.07f : 0.06f) * strength);
 }
 
 unsigned int lighter(unsigned int rgba, float amount)
@@ -164,7 +153,7 @@ float uiLine()
 
 float uiRadius()
 {
-	return std::max(4.0f, Renderer::getScreenHeight() * 0.014f);
+	return UiMetrics::radius();
 }
 
 // The contour of a rounded shape that is `grow` bigger at each side and `drop` lower, in the color it has there

@@ -874,6 +874,21 @@ unsigned int ThemeData::ThemeMenu::darkerPageColor(int amount) const
 	return color;
 }
 
+// The same step for any color, by making it stronger and not by mixing white with it, so it keeps its hue; the darkest ones, that
+// would have to be too strong for that, get the rest as grey
+unsigned int ThemeData::ThemeMenu::getSteppedPageColor(float step) const
+{
+	const float light = luminance(mPageColor), wanted = light + (isLight() ? -step : step);
+	const float scale = std::min(1.5f, wanted / std::max(light, 0.001f));
+	const float grey = (wanted - light * scale) * 255.0f;
+
+	unsigned int out = mPageColor & 0xFF;
+	for (int shift = 24; shift >= 8; shift -= 8)
+		out |= (unsigned int)std::max(0.0f, std::min(255.0f, (mPageColor >> shift & 0xFF) * scale + grey)) << shift;
+
+	return out;
+}
+
 const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 {
 	if (mMenuTheme == nullptr)

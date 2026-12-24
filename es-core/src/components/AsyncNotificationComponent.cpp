@@ -2,7 +2,6 @@
 #include "ThemeData.h"
 #include "UiMetrics.h"
 #include "components/ImageComponent.h"
-#include "components/NinePatchComponent.h"
 #include "components/TextComponent.h"
 #include "LocaleES.h"
 #include "Window.h"
@@ -10,6 +9,8 @@
 #include "utils/FileSystemUtil.h"
 #include <algorithm>
 #include <cmath>
+
+static const int OPACITY = 242; // (a little of what is behind)
 
 #define PADDING_PX  (Renderer::getScreenWidth() * 0.01f * UiMetrics::scale())
 
@@ -46,16 +47,7 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	mIcon = new TextComponent(mWindow, "", Font::get((int)(Renderer::getScreenHeight() * 0.045f * UiMetrics::scale())), theme->TextSmall.color, ALIGN_CENTER);
 	mImage = nullptr;
 
-	mFrame = new NinePatchComponent(window);
-	mFrame->setImagePath(theme->Background.path);
-	mFrame->setEdgeColor(theme->Background.color);
-	mFrame->setCenterColor(theme->Background.centerColor);
-	mFrame->setCornerSize(theme->Background.cornerSize);
-	mFrame->setPostProcessShader(theme->Background.menuShader, false);
-
-	mFrame->setExtraType(ExtraType::EXTRACHILDREN);
 	mIcon->setExtraType(ExtraType::EXTRACHILDREN);
-	addChild(mFrame);
 	addChild(mIcon);
 
 	for (auto line : mLines)
@@ -66,7 +58,7 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 		}
 
 	layout();
-	setOpacity(200);
+	setOpacity(OPACITY);
 
 	// (the texts that scroll only move while they are shown)
 	onShow();
@@ -262,8 +254,6 @@ void AsyncNotificationComponent::layout()
 			mLines[i]->setSize(fitted[i].x(), fitted[i].y());
 		}
 
-	mFrame->fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
-
 	if (hasImage)
 	{
 		mImage->setOrigin(0.5f, 0.5f);
@@ -344,7 +334,14 @@ void AsyncNotificationComponent::render(const Transform4x4f& parentTrans)
 	if (mDirty)
 		layout();
 
-	mFrame->render(trans);
+	// a step over the color of the menus, and with an edge, to be told apart from whatever is behind, a menu too
+	{
+		const auto theme = ThemeData::getMenuTheme();
+		const unsigned char opacity = getOpacity();
+		Renderer::setMatrix(trans);
+		Renderer::drawSolidRectangle(0, 0, mSize.x(), mSize.y(), (theme->getSteppedPageColor(0.1f) & 0xFFFFFF00) | opacity,
+			(theme->Text.color & 0xFFFFFF00) | (opacity / 5), std::max(1.0f, std::round(UiMetrics::unit() / 540.0f)), UiMetrics::radius());
+	}
 
 	if (mImage != nullptr && mImage->isVisible())
 		mImage->render(trans);
@@ -394,7 +391,7 @@ void AsyncNotificationComponent::update(int deltaTime)
 	else if (mFadeTime < 500000)
 		mFadeTime += deltaTime;
 
-	int alpha = isCentered() ? 255 : 200; // (the messages come over the titles)
+	int alpha = isCentered() ? 255 : OPACITY; // (the messages come over the titles)
 	int duration = 400;
 
 	if (mClosing)
