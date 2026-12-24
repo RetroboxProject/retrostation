@@ -19,20 +19,14 @@ PageHeader::PageHeader(Window* window, const std::string& title, const std::func
 	const float left = UiMetrics::titleLeft(back != nullptr);
 
 	if (back != nullptr)
-	{
-		const float side = UiMetrics::backButtonSide();
-		mBack = std::unique_ptr<RoundButton>(new RoundButton(window, ":/menu/back.svg", back));
-		mBack->setPosition(UiMetrics::pageMargin(), std::round(top + (height - side) / 2.0f));
-		mBack->setSize(side, side);
-		addChild(mBack.get());
-	}
+		mBack = makeButton(":/menu/back.svg", back, UiMetrics::pageMargin());
 
 	mTitle.setFont(UiMetrics::titleFont());
 	mTitle.setColor(ThemeData::getMenuTheme()->Title.color);
 	mTitle.setVerticalAlignment(ALIGN_CENTER);
 	mTitle.setPosition(left, top);
 	mTitle.setText(title);
-	mTitle.setSize(std::min(std::ceil(mTitle.getFont()->sizeText(title).x()) + 1.0f, END * mSize.x() - left), height);
+	mTitle.setSize(std::min(std::ceil(mTitle.getFont()->sizeText(title).x()) + 1.0f, end() - left), height);
 	addChild(&mTitle);
 
 	mDetail.setFont(UiMetrics::titleFont(0.6f));
@@ -46,9 +40,30 @@ PageHeader::~PageHeader()
 {
 }
 
+std::unique_ptr<RoundButton> PageHeader::makeButton(const std::string& icon, const std::function<void()>& action, float x)
+{
+	const float side = UiMetrics::backButtonSide();
+	auto button = std::unique_ptr<RoundButton>(new RoundButton(mWindow, icon, action));
+	button->setPosition(x, std::round(UiMetrics::titleTop() + (UiMetrics::titleHeight() - side) / 2.0f));
+	button->setSize(side, side);
+	addChild(button.get());
+	return button;
+}
+
+void PageHeader::setAction(const std::string& icon, const std::function<void()>& action)
+{
+	const float edge = Renderer::getTopInset() > 0 ? end() : mSize.x() - UiMetrics::pageMargin(); // (see END)
+	mAction = makeButton(icon, action, std::round(edge - UiMetrics::backButtonSide()));
+}
+
+float PageHeader::end() const
+{
+	return mAction != nullptr ? mAction->getPosition().x() - UiMetrics::titleHeight() * 0.3f : END * mSize.x();
+}
+
 void PageHeader::setDetail(const std::string& detail)
 {
-	mDetail.setSize(END * mSize.x() - right(), UiMetrics::titleHeight());
+	mDetail.setSize(end() - right(), UiMetrics::titleHeight());
 	mDetail.setText(detail);
 }
 

@@ -22,6 +22,10 @@ public:
 	// What the page is about, smaller and after the title
 	void setDetail(const std::string& detail);
 
+	// A button at the right end of the row of the title, for the mouse and the touch: what the screen does with a button of the
+	// controller (a search)
+	void setAction(const std::string& icon, const std::function<void()>& action);
+
 	// Only its band is drawn, and what is behind it is seen a little (the screen has a picture)
 	void setOverPicture(bool over) { mOverPicture = over; }
 
@@ -31,9 +35,13 @@ public:
 	void render(const Transform4x4f& parentTrans) override;
 
 private:
+	std::unique_ptr<RoundButton> makeButton(const std::string& icon, const std::function<void()>& action, float x);
+	float end() const; // where the row of the title ends
+
 	TextComponent mTitle;
 	TextComponent mDetail;
 	std::unique_ptr<RoundButton> mBack;
+	std::unique_ptr<RoundButton> mAction;
 	bool mOverPicture = false;
 };
 
