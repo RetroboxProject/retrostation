@@ -35,9 +35,9 @@ std::vector<std::pair<std::string, std::string>> ButtonGlyph::sets()
 	return
 	{
 		{ _("CHOSEN BY THE THEME"), "" },
-		{ "SNES", "snes_mono" }, { "SNES" + color, "snes_color" },
+		{ "SNES", "snes_mono" }, { "SNES" + color, "snes_color" }, { "SNES USA" + color, "snes_usa_color" },
 		{ "PLAYSTATION", "playstation_mono" }, { "PLAYSTATION" + color, "playstation_color" },
-		{ "XBOX" + color, "xbox_color" },
+		{ "XBOX", "xbox_mono" }, { "XBOX" + color, "xbox_color" },
 		{ _("ARCADE, 6 BUTTONS"), "arcade_6b" }, { _("ARCADE, 8 BUTTONS"), "arcade_8b" }
 	};
 }

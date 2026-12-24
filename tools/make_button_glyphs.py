@@ -38,6 +38,8 @@ SNES = {
     "west": ("Y", "#25a45a"),
     "north": ("X", "#3c6bd6"),
 }
+# (the controller of America: the two that are sunk are lilac, the other two purple)
+SNES_USA = {"south": "#5b49a6", "east": "#5b49a6", "west": "#b9b3e3", "north": "#b9b3e3"}
 XBOX = {
     "south": ("A", "#3fa845"),
     "east": ("B", "#dc3a34"),
@@ -362,17 +364,11 @@ def letter_sets(nunito, sans):
     for face in FACES:
         char, color = SNES[face]
         write(f"snes_mono/buttons_{face}", cut(circle(), nunito.text(char, 11.4)[0]))
-        write(
-            f"snes_color/buttons_{face}",
-            (circle(), color),
-            (nunito.text(char, 11.4)[0], letter_over(color)),
-        )
+        colored_letter(f"snes_color/buttons_{face}", nunito, char, color)
+        colored_letter(f"snes_usa_color/buttons_{face}", nunito, char, SNES_USA[face])
         char, color = XBOX[face]
-        write(
-            f"xbox_color/buttons_{face}",
-            (circle(), color),
-            (sans.text(char, 11.4)[0], letter_over(color)),
-        )
+        write(f"xbox_mono/buttons_{face}", cut(circle(), sans.text(char, 11.4)[0]))
+        colored_letter(f"xbox_color/buttons_{face}", sans, char, color)
 
     shoulders("xbox_mono/", sans, ("LB", "RB", "LT", "RT"))
     write(
@@ -384,6 +380,11 @@ def letter_sets(nunito, sans):
         outline(box(6.9, 6.9, 6.6, 6.6, (1.2,) * 4), 1.8), box(8.2, 8.2, 11.2, 11.2, (3,) * 4)
     )
     write("xbox_mono/button_select", cut(circle(), front, back))
+
+
+def colored_letter(name, font, char, color):
+    """A button of its color, with its letter."""
+    write(name, (circle(), color), (font.text(char, 11.4)[0], letter_over(color)))
 
 
 def letter_over(color):
