@@ -327,26 +327,30 @@ void Window::input(InputConfig* config, Input input)
 		GuiComponent* top = peekGui();
 		if (top != nullptr)
 		{
-			// (the component may close itself and be gone after its input: what is needed is read first)
+			// (after its input the component may be gone, and so may the configuration of the controllers when it was the
+			// start of a game: what is needed is read first)
 			const bool ownSounds = top->ownsNavigationSounds();
+			const bool sounds = input.value != 0 && Settings::getInstance()->getBool("EnableSounds");
+			const bool back = sounds && config->isMappedTo(BUTTON_BACK, input);
+			const bool ok = sounds && config->isMappedTo(BUTTON_OK, input);
+			const bool sideways = sounds && (config->isMappedLike("left", input) || config->isMappedLike("right", input));
+			const bool menu = sounds && (config->isMappedTo("select", input) || config->isMappedTo("start", input));
+
 			const bool handled = top->input(config, input); // this is where the majority of inputs will be consumed: the GuiComponent Stack
 
-			if (input.value != 0 && Settings::getInstance()->getBool("EnableSounds"))
+			if (handled && !ownSounds)
 			{
-				if (!ownSounds)
-				{
-					// the menus and the popups: choosing, going back, and the options that change with left and right
-					// (up and down sound in the lists themselves)
-					if (handled && config->isMappedTo(BUTTON_BACK, input))
-						Sound::navigation(Sound::Nav::Back);
-					else if (handled && config->isMappedTo(BUTTON_OK, input))
-						Sound::navigation(Sound::Nav::Select);
-					else if (handled && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))
-						Sound::navigation(Sound::Nav::Scroll);
-				}
-				else if (handled && peekGui() != top && (config->isMappedTo("select", input) || config->isMappedTo("start", input) || config->isMappedTo(BUTTON_OK, input)))
-					Sound::navigation(Sound::Nav::Select); // a menu opened over a view
+				// the menus and the popups: choosing, going back, and the options that change with left and right
+				// (up and down sound in the lists themselves)
+				if (back)
+					Sound::navigation(Sound::Nav::Back);
+				else if (ok)
+					Sound::navigation(Sound::Nav::Select);
+				else if (sideways)
+					Sound::navigation(Sound::Nav::Scroll);
 			}
+			else if (handled && peekGui() != top && (menu || ok))
+				Sound::navigation(Sound::Nav::Select); // a menu opened over a view
 		}
 	}
 }
