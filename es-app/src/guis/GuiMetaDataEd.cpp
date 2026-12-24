@@ -35,41 +35,20 @@
 #include <set>
 
 GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector<MetaDataDecl>& mdd, ScraperSearchParams scraperParams,
-	const std::string& /*header*/, std::function<void()> saveCallback, std::function<void()> deleteFunc, FileData* file) : GuiComponent(window),
+	const std::string& /*header*/, std::function<void()> saveCallback, std::function<void()> deleteFunc, FileData* file) : GuiSettings(window, _("EDIT METADATA"), "-----"),
 	mScraperParams(scraperParams),
-
-	mBackground(window, ":/frame.png"),
-	mGrid(window, Vector2i(1, 3)),
-
 	mMetaDataDecl(mdd),
 	mMetaData(md),
 	mSavedCallback(saveCallback), mDeleteFunc(deleteFunc)
 {
 	auto theme = ThemeData::getMenuTheme();
-	mBackground.applyMenuBackground(theme->Background);
-
-	addChild(&mBackground);
-	addChild(&mGrid);
-
-	mHeaderGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(1, 5));
-
-	mTitle = std::make_shared<TextComponent>(mWindow, _("EDIT METADATA"), theme->Title.font, theme->Title.color, ALIGN_CENTER); 
-	
 	auto subTitle = Utils::FileSystem::createRelativePath(scraperParams.game->getPath(), scraperParams.game->getSourceFileData()->getSystem()->getRootFolder()->getPath(), true);
 	if (Utils::String::startsWith(subTitle, "./"))
 		subTitle = subTitle.substr(2);
 	else
 		subTitle = Utils::FileSystem::getFileName(scraperParams.game->getPath());
 
-	mSubtitle = std::make_shared<TextComponent>(mWindow, subTitle, theme->TextSmall.font, theme->TextSmall.color, ALIGN_CENTER);
-
-	mHeaderGrid->setEntry(mTitle, Vector2i(0, 1), false, true);
-	mHeaderGrid->setEntry(mSubtitle, Vector2i(0, 3), false, true);
-
-	mGrid.setEntry(mHeaderGrid, Vector2i(0, 0), false, true, Vector2i(1, 1), GridFlags::BORDER_BOTTOM);
-
-	mList = std::make_shared<ComponentList>(mWindow);
-	mGrid.setEntry(mList, Vector2i(0, 1), true, true);
+	mMenu.setSubTitle(subTitle);
 
 	SystemData* system = file->getSystem();
 
@@ -113,7 +92,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 								       EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT), true);
 			row.addElement(emul_choice, false);
 
-			mList->addRow(row);
+			mMenu.addRow(row, false, false);
 			emul_choice->setTag(iter->key);
 			mEditors.push_back(emul_choice);
 
@@ -163,7 +142,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 								       EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT), true);
 			row.addElement(core_choice, false);
 
-			mList->addRow(row);
+			mMenu.addRow(row, false, false);
 			ed = core_choice;
 
 			mEditors.push_back(core_choice);
@@ -194,7 +173,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 								       EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT), true);
 			row.addElement(olTags, false);
 
-			mList->addRow(row);
+			mMenu.addRow(row, false, false);
 
 			mEditors.push_back(olTags);
 
@@ -219,7 +198,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 								       EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT), true);
 			row.addElement(genres, false);
 
-			mList->addRow(row);
+			mMenu.addRow(row, false, false);
 
 			mEditors.push_back(genres);
 
@@ -350,78 +329,27 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 		}
 
 		assert(ed);
-		mList->addRow(row);
+		mMenu.addRow(row, false, false);
 
 		ed->setTag(iter->key);
 		ed->setValue(mMetaData->get(iter->key, false));
 		mEditors.push_back(ed);
 	}
 
-	std::vector< std::shared_ptr<ButtonComponent> > buttons;
-
-	buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("SAVE"), _("SAVE"), [&] { if (save()) { delete this; } }));
+	mMenu.addButton(_("SAVE"), _("SAVE"), [this] { if (save()) delete this; });
 
 	if (!scraperParams.system->hasPlatformId(PlatformIds::PLATFORM_IGNORE))
-		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("SCRAPE"), _("SCRAPE"), std::bind(&GuiMetaDataEd::fetch, this)));
+		mMenu.addButton(_("SCRAPE"), _("SCRAPE"), [this] { fetch(); });
 
 	// what is running cannot be deleted
 	if (mDeleteFunc && !(file != nullptr && GameSession::isRunningGame(file)))
 	{
 		auto deleteFileAndSelf = [&] { mDeleteFunc(); delete this; };
 		auto deleteBtnFunc = [this, deleteFileAndSelf] { mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"), deleteFileAndSelf, _("NO"), nullptr)); };
-		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("DELETE"), _("DELETE"), deleteBtnFunc));
+		mMenu.addButton(_("DELETE"), _("DELETE"), deleteBtnFunc);
 	}
 
-	buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("CANCEL"), _("CANCEL"), [&] { delete this; }));
-
-	mButtons = makeButtonGrid(mWindow, buttons);
-	mGrid.setEntry(mButtons, Vector2i(0, 2), true, false, Vector2i(1, 1), GridFlags::BORDER_TOP);
-
-	mGrid.setUnhandledInputCallback([this](InputConfig* config, Input input) -> bool {
-		if (config->isMappedLike("down", input)) {
-			mGrid.setCursorTo(mList);
-			mList->setCursorIndex(0);
-			return true;
-		}
-		if (config->isMappedLike("up", input)) {
-			mList->setCursorIndex(mList->size() - 1);
-			mGrid.moveCursor(Vector2i(0, 1));
-			return true;
-		}
-		return false;
-	});
-
-	// resize + center	
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-	else
-	{
-		float width = (float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f));
-		setSize(std::max(width, UiMetrics::windowWidth()), Renderer::getScreenHeight() * 0.82f);
-	}
-
-	setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
-}
-
-void GuiMetaDataEd::onSizeChanged()
-{
-	GuiComponent::onSizeChanged();
-
-	mBackground.fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
-
-	mGrid.setSize(mSize);
-
-	const float titleHeight = mTitle->getFont()->getLetterHeight();
-	const float subtitleHeight = mSubtitle->getFont()->getLetterHeight();
-	const float titleSubtitleSpacing = mSize.y() * 0.03f;
-
-	mGrid.setRowHeightPerc(0, (titleHeight + titleSubtitleSpacing + subtitleHeight + TITLE_VERT_PADDING) / mSize.y());
-	mGrid.setRowHeightPerc(2, mButtons->getSize().y() / mSize.y());
-
-	mHeaderGrid->setRowHeightPerc(1, titleHeight / mHeaderGrid->getSize().y());
-	mHeaderGrid->setRowHeightPerc(2, titleSubtitleSpacing / mHeaderGrid->getSize().y());
-	mHeaderGrid->setRowHeightPerc(3, subtitleHeight / mHeaderGrid->getSize().y());
+	addBackButton();
 }
 
 bool GuiMetaDataEd::isStatistic(const std::string name)
@@ -624,7 +552,7 @@ void GuiMetaDataEd::close(bool closeAllWindows)
 	std::function<void()> closeFunc;
 	if(!closeAllWindows)
 	{
-		closeFunc = [this] { delete this; };
+		closeFunc = [this] { GuiSettings::goBack(); };
 	}else{
 		Window* window = mWindow;
 		closeFunc = [window, this] {
@@ -649,42 +577,11 @@ void GuiMetaDataEd::close(bool closeAllWindows)
 
 bool GuiMetaDataEd::input(InputConfig* config, Input input)
 {
-	if(GuiComponent::input(config, input))
-		return true;
-
-	const bool isStart = config->isMappedTo(GuiSettings::closeButton(), input);
-	if(input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || isStart))
+	if (config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
 	{
-		close(isStart);
+		close(true);
 		return true;
 	}
 
-	return false;
-}
-
-std::vector<HelpPrompt> GuiMetaDataEd::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mGrid.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE"))); 
-	return prompts;
-}
-
-bool GuiMetaDataEd::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
-{
-	if (pResult) pResult->push_back(this); // Always return this as it's a fake fullscreen, so we always have click events
-	GuiComponent::hitTest(x, y, parentTransform, pResult);
-	return true;
-}
-
-
-bool GuiMetaDataEd::onMouseClick(int button, bool pressed, int x, int y)
-{
-	if (pressed && button == 1 && !mBackground.isMouseOver())
-	{
-		delete this;
-		return true;
-	}
-
-	return (button == 1);
+	return GuiSettings::input(config, input);
 }

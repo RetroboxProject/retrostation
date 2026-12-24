@@ -978,31 +978,11 @@ msgstr "重新整理"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "更新已安裝的內容"
 
-msgid "No items"
-msgstr "在這個畫面中沒有項目"
-
 msgid "MISC"
 msgstr "雜項"
 
-msgid "UPDATE"
-msgstr "更新"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "已將「%s」加入到下載隊列中"
-
-msgid "REMOVE"
-msgstr "刪除"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "已將移除請求加入至隊列"
-
-msgid "INSTALL"
-msgstr "安裝"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "目前已在下載隊列中"
 
 msgid "THE BEZEL PROJECT"
 msgstr "框體專案"
@@ -1768,6 +1748,25 @@ msgstr "左"
 
 msgid "RIGHT"
 msgstr "右"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "目前已在下載隊列中"
+
+msgid "No items"
+msgstr "在這個畫面中沒有項目"
+
+msgid "UPDATE"
+msgstr "更新"
+
+msgid "INSTALL"
+msgstr "安裝"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "已將「%s」加入到下載隊列中"
+
+msgid "REMOVE"
+msgstr "刪除"
 
 msgid "FAVORITE SONGS"
 msgstr "最愛歌曲"

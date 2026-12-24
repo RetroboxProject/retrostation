@@ -977,31 +977,11 @@ msgstr "刷新"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "更新已安装的内容"
 
-msgid "No items"
-msgstr "无组件"
-
 msgid "MISC"
 msgstr "杂项"
 
-msgid "UPDATE"
-msgstr "更新"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "把 '%s' 添加到下载队列"
-
-msgid "REMOVE"
-msgstr "移除"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "将卸载添加到队列中"
-
-msgid "INSTALL"
-msgstr "安装"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "当前下载队列"
 
 msgid "THE BEZEL PROJECT"
 msgstr "The Bezel Project"
@@ -1767,6 +1747,25 @@ msgstr "左"
 
 msgid "RIGHT"
 msgstr "右"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "当前下载队列"
+
+msgid "No items"
+msgstr "无组件"
+
+msgid "UPDATE"
+msgstr "更新"
+
+msgid "INSTALL"
+msgstr "安装"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "把 '%s' 添加到下载队列"
+
+msgid "REMOVE"
+msgstr "移除"
 
 msgid "FAVORITE SONGS"
 msgstr "收藏音乐"

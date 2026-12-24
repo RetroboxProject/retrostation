@@ -8,13 +8,13 @@
 #include "Genres.h"
 #include "FileTag.h"
 
-GuiGamelistFilter::GuiGamelistFilter(Window* window, SystemData* system) : GuiComponent(window), mMenu(window, _("FILTER GAMELIST BY")), mSystem(system)
+GuiGamelistFilter::GuiGamelistFilter(Window* window, SystemData* system) : GuiSettings(window, _("FILTER GAMELIST BY")), mSystem(system)
 {
 	mFilterIndex = mSystem->getIndex(true);
 	initializeMenu();
 }
 
-GuiGamelistFilter::GuiGamelistFilter(Window* window, FileFilterIndex* filterIndex) : GuiComponent(window), mMenu(window, _("EDIT DYNAMIC COLLECTION FILTERS")), mSystem(nullptr)
+GuiGamelistFilter::GuiGamelistFilter(Window* window, FileFilterIndex* filterIndex) : GuiSettings(window, _("EDIT DYNAMIC COLLECTION FILTERS")), mSystem(nullptr)
 {
 	mFilterIndex = filterIndex;
 	initializeMenu();
@@ -22,8 +22,6 @@ GuiGamelistFilter::GuiGamelistFilter(Window* window, FileFilterIndex* filterInde
 
 void GuiGamelistFilter::initializeMenu()
 {
-	addChild(&mMenu);
-
 	ComponentListRow row;
 
 	if (mSystem != nullptr)
@@ -36,12 +34,7 @@ void GuiGamelistFilter::initializeMenu()
 
 	addFiltersToMenu();
 
-	mMenu.addButton(_("BACK"), "back", std::bind(&GuiGamelistFilter::applyFilters, this));
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
+	addSaveFunc([this] { applyFilters(); });
 }
 
 void GuiGamelistFilter::resetAllFilters()
@@ -187,25 +180,6 @@ void GuiGamelistFilter::addFiltersToMenu()
 	}
 }
 
-bool GuiGamelistFilter::input(InputConfig* config, Input input)
-{
-	bool consumed = GuiComponent::input(config, input);
-	if(consumed)
-		return true;
-
-	if(config->isMappedTo(BUTTON_BACK, input) && input.value != 0)
-		applyFilters();
-
-	return false;
-}
-
-std::vector<HelpPrompt> GuiGamelistFilter::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	return prompts;
-}
-
 void GuiGamelistFilter::addSystemFilterToMenu()
 {	
 	CollectionFilter* cf = dynamic_cast<CollectionFilter*>(mFilterIndex);
@@ -219,8 +193,6 @@ void GuiGamelistFilter::addSystemFilterToMenu()
 			mSystemFilter->add(system->getFullName(), system, cf->isSystemSelected(system->getName()));
 
 	mMenu.addWithLabel(_("SYSTEMS"), mSystemFilter);
-
-
 }
 
 void GuiGamelistFilter::applyFilters()
@@ -261,11 +233,4 @@ void GuiGamelistFilter::applyFilters()
 
 	if (collectionFilter != nullptr)
 		collectionFilter->save();
-
-	auto finalize = mOnFinalizeFunc;
-
-	delete this;
-
-	if (finalize != nullptr)
-		finalize();
 }

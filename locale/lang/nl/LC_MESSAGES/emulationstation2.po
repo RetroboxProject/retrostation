@@ -1001,31 +1001,11 @@ msgstr "VERVERS"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "DOOR UPDATE GEÏNSTALLEERDE CONTENT"
 
-msgid "No items"
-msgstr "Geen items"
-
 msgid "MISC"
 msgstr "MISC"
 
-msgid "UPDATE"
-msgstr "UPDATE"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' TOEGEVOEGD AAN DOWNLOAD WACHTRIJ"
-
-msgid "REMOVE"
-msgstr "VERWIJDER"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DEÏNSTALLATIE AAN WACHTRIJ TOEGEVOEGD"
-
-msgid "INSTALL"
-msgstr "INSTALLEREN"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "MOMENTEEL IN DOWNLOAD WACHTRIJ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "HET SCHERMRAND PROJECT"
@@ -1800,6 +1780,25 @@ msgstr "LINKS"
 
 msgid "RIGHT"
 msgstr "RECHTS"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "MOMENTEEL IN DOWNLOAD WACHTRIJ"
+
+msgid "No items"
+msgstr "Geen items"
+
+msgid "UPDATE"
+msgstr "UPDATE"
+
+msgid "INSTALL"
+msgstr "INSTALLEREN"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' TOEGEVOEGD AAN DOWNLOAD WACHTRIJ"
+
+msgid "REMOVE"
+msgstr "VERWIJDER"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORIETE NUMMERS"

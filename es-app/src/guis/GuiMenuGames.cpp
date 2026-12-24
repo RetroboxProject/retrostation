@@ -16,6 +16,7 @@
 #include "guis/GuiBezelInstaller.h"
 #include "guis/GuiBatoceraStore.h"
 #include "guis/GuiSettings.h"
+#include "guis/GuiFileBrowser.h"
 #include "guis/GuiRetroAchievements.h"
 #include "guis/GuiGamelistOptions.h"
 #include "guis/GuiImageViewer.h"

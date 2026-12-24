@@ -14,8 +14,6 @@
 #include "SystemConf.h"
 #include "Paths.h"
 
-#define WINDOW_WIDTH (float)Math::max((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.65f))
-
 #define DRIVE_ICON		_U("\uF0A0 ")
 #define FOLDER_ICON		_U("\uF07C ")
 #define IMAGE_ICON		_U("\uF03E ")
@@ -23,15 +21,13 @@
 #define DOCUMENT_ICON	_U("\uF02D ")
 
 GuiFileBrowser::GuiFileBrowser(Window* window, const std::string startPath, const std::string selectedFile, FileTypes types, const std::function<void(const std::string&)>& okCallback, const std::string& title)
-	: GuiComponent(window), mMenu(window, title.empty() ? _("FILE BROWSER") : title)
+	: GuiSettings(window, title.empty() ? _("FILE BROWSER") : title, "-----")
 {
 	setTag("popup");
 
 	mTypes = types;
 	mSelectedFile = Utils::FileSystem::getCanonicalPath(selectedFile);
 	mOkCallback = okCallback;
-
-	addChild(&mMenu);
 
 	if (mOkCallback != nullptr)
 	{
@@ -41,7 +37,7 @@ GuiFileBrowser::GuiFileBrowser(Window* window, const std::string startPath, cons
 		});
 	}
 
-    mMenu.addButton(_("BACK"), "back", [&] { delete this; });
+	addBackButton();
 
 	if (startPath.empty() || !Utils::FileSystem::isDirectory(startPath))
 	{
@@ -135,25 +131,11 @@ void GuiFileBrowser::navigateTo(const std::string path)
 		}
 	}
 
-	centerWindow();	
-}
-
-void GuiFileBrowser::centerWindow()
-{
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-	else
-	{
-		mMenu.setSize(mMenu.getSize().x(), Renderer::getScreenHeight() * 0.875f);
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	}
+	mMenu.updateSize();
 }
 
 bool GuiFileBrowser::input(InputConfig* config, Input input)
 {
-	if (GuiComponent::input(config, input))
-		return true;
-
 	if (config->isMappedTo("y", input) && input.value)
 	{
 		if (mCurrentPath != "\\" && mCurrentPath != "/" && !mCurrentPath.empty())
@@ -162,15 +144,9 @@ bool GuiFileBrowser::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (input.value != 0 && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))
+	if (input.value != 0 && !mMenu.isCursorToButtons() && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))
 	{
 		mMenu.setCursorToButtons();
-		return true;
-	}
-
-	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		delete this;
 		return true;
 	}
 
@@ -197,11 +173,12 @@ bool GuiFileBrowser::input(InputConfig* config, Input input)
 	
 	if (config->isMappedTo("select", input))
 	{
-		navigateTo(Paths::getScreenShotPath());
+		if (input.value != 0)
+			navigateTo(Paths::getScreenShotPath());
 		return true;
 	}
 
-	return false;
+	return GuiSettings::input(config, input);
 }
 
 std::vector<HelpPrompt> GuiFileBrowser::getHelpPrompts()

@@ -2,6 +2,7 @@
 #ifndef ES_APP_GUIS_GUI_KEYBOARDTOPADS_H
 #define ES_APP_GUIS_GUI_KEYBOARDTOPADS_H
 
+#include "ApiSystem.h"
 #include "GuiSettings.h"
 
 struct Keyboardtopad;

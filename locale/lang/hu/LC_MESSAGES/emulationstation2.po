@@ -979,31 +979,11 @@ msgstr "FRISSÍTÉS"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "TELEPÍTETT TARTALOM FRISSÍTÉSE"
 
-msgid "No items"
-msgstr "Ez a nézet üres"
-
 msgid "MISC"
 msgstr "VEGYES"
 
-msgid "UPDATE"
-msgstr "FRISSÍTÉS"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' HOZZÁADVA A LETÖLTÉSI SORHOZ"
-
-msgid "REMOVE"
-msgstr "ELTÁVOLÍTÁS"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "ELTÁVOLÍTÁS HOZZÁADVA A VÁRÓLISTÁHOZ"
-
-msgid "INSTALL"
-msgstr "TELEPÍTÉS"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ÉPPEN A LETÖLTÉSI SORBAN"
 
 msgid "THE BEZEL PROJECT"
 msgstr "KERET PROJEKT"
@@ -1775,6 +1755,25 @@ msgstr "BAL"
 
 msgid "RIGHT"
 msgstr "JOBB"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ÉPPEN A LETÖLTÉSI SORBAN"
+
+msgid "No items"
+msgstr "Ez a nézet üres"
+
+msgid "UPDATE"
+msgstr "FRISSÍTÉS"
+
+msgid "INSTALL"
+msgstr "TELEPÍTÉS"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' HOZZÁADVA A LETÖLTÉSI SORHOZ"
+
+msgid "REMOVE"
+msgstr "ELTÁVOLÍTÁS"
 
 msgid "FAVORITE SONGS"
 msgstr "KEDVENC DALOK"

@@ -980,31 +980,11 @@ msgstr "OBNOVIT"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "AKTUALIZACE INSTALOVANÉHO OBSAHU"
 
-msgid "No items"
-msgstr "Žádné položky"
-
 msgid "MISC"
 msgstr "RŮZNÉ"
 
-msgid "UPDATE"
-msgstr "AKTUALIZOVAT"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' PŘIDÁNO DO FRONTY KE STAŽENÍ"
-
-msgid "REMOVE"
-msgstr "ODSTRANIT"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "ODINSTALACE PŘIDÁNA DO FRONTY"
-
-msgid "INSTALL"
-msgstr "INSTALOVAT"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "AKTUÁLNĚ VE FRONTĚ KE STAŽENÍ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROJEKT RÁMEČEK"
@@ -1772,6 +1752,25 @@ msgstr "LEVÁ"
 
 msgid "RIGHT"
 msgstr "PRAVÁ"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "AKTUÁLNĚ VE FRONTĚ KE STAŽENÍ"
+
+msgid "No items"
+msgstr "Žádné položky"
+
+msgid "UPDATE"
+msgstr "AKTUALIZOVAT"
+
+msgid "INSTALL"
+msgstr "INSTALOVAT"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' PŘIDÁNO DO FRONTY KE STAŽENÍ"
+
+msgid "REMOVE"
+msgstr "ODSTRANIT"
 
 msgid "FAVORITE SONGS"
 msgstr "OBLÍBENÉ SKLADBY"

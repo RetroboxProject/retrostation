@@ -981,31 +981,11 @@ msgstr "REÎMPROSPĂTEAZĂ"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ACTUALIZEAZĂ CONȚINUTUL INSTALAT"
 
-msgid "No items"
-msgstr "Fără elemente"
-
 msgid "MISC"
 msgstr "DIVERSE"
 
-msgid "UPDATE"
-msgstr "ACTUALIZEAZĂ"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' A FOST ADĂUGAT ÎN COADA DE DESCĂRCARE"
-
-msgid "REMOVE"
-msgstr "ELIMINĂ"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DEZINSTALAREA A FOST ADĂUGATĂ ÎN COADĂ"
-
-msgid "INSTALL"
-msgstr "INSTALEAZĂ"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ÎN COADA DE DESCĂRCARE"
 
 msgid "THE BEZEL PROJECT"
 msgstr "RAME"
@@ -1776,6 +1756,25 @@ msgstr "STÂNGA"
 
 msgid "RIGHT"
 msgstr "DREAPTA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ÎN COADA DE DESCĂRCARE"
+
+msgid "No items"
+msgstr "Fără elemente"
+
+msgid "UPDATE"
+msgstr "ACTUALIZEAZĂ"
+
+msgid "INSTALL"
+msgstr "INSTALEAZĂ"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' A FOST ADĂUGAT ÎN COADA DE DESCĂRCARE"
+
+msgid "REMOVE"
+msgstr "ELIMINĂ"
 
 msgid "FAVORITE SONGS"
 msgstr "MELODII FAVORITE"

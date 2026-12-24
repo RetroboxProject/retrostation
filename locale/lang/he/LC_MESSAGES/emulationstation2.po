@@ -980,31 +980,11 @@ msgstr "ריענון"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "עידכון תוכן מותקן"
 
-msgid "No items"
-msgstr "אין פריטים"
-
 msgid "MISC"
 msgstr "שונות"
 
-msgid "UPDATE"
-msgstr "עידכון"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' נוסף לתור הורדות"
-
-msgid "REMOVE"
-msgstr "הסרה"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr ""
-
-msgid "INSTALL"
-msgstr "התקנה"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "נמצא כעת בתור הורדות"
 
 msgid "THE BEZEL PROJECT"
 msgstr "פרויקט BEZEL"
@@ -1767,6 +1747,25 @@ msgstr "שמאל"
 
 msgid "RIGHT"
 msgstr "ימין"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "נמצא כעת בתור הורדות"
+
+msgid "No items"
+msgstr "אין פריטים"
+
+msgid "UPDATE"
+msgstr "עידכון"
+
+msgid "INSTALL"
+msgstr "התקנה"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' נוסף לתור הורדות"
+
+msgid "REMOVE"
+msgstr "הסרה"
 
 msgid "FAVORITE SONGS"
 msgstr "שירים מועדפים"

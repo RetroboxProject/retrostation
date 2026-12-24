@@ -8,10 +8,8 @@
 #include "utils/StringUtil.h"
 #include "LocaleES.h"
 
-GuiBackupStart::GuiBackupStart(Window* window) : GuiComponent(window), mMenu(window, _("BACKUP USER DATA").c_str())
+GuiBackupStart::GuiBackupStart(Window* window) : GuiSettings(window, _("BACKUP USER DATA"), "-----")
 {
-	addChild(&mMenu);
-
 	// available backup storage
 	std::vector<std::string> availableStorage = ApiSystem::getInstance()->getAvailableBackupDevices();
 	moptionsStorage = std::make_shared<OptionListComponent<std::string> >(window, _("TARGET DEVICE"), false);
@@ -42,12 +40,7 @@ GuiBackupStart::GuiBackupStart(Window* window) : GuiComponent(window), mMenu(win
 	mMenu.addWithLabel(_("TARGET DEVICE"), moptionsStorage);
 
 	mMenu.addButton(_("START"), "start", std::bind(&GuiBackupStart::start, this));
-	mMenu.addButton(_("BACK"), "back", [&] { delete this; });
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.1f);
+	addBackButton();
 }
 
 void GuiBackupStart::start()
@@ -57,33 +50,4 @@ void GuiBackupStart::start()
 		mWindow->pushGui(new GuiBackup(mWindow, moptionsStorage->getSelected()));
 		delete this;
 	}
-}
-
-bool GuiBackupStart::input(InputConfig* config, Input input)
-{
-	bool consumed = GuiComponent::input(config, input);
-	if(consumed)
-		return true;
-	
-	if(input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		delete this;
-		return true;
-	}
-
-	if(config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
-	{
-		// close everything
-		ViewController::closeMenus(mWindow);
-	}
-	
-	return false;
-}
-
-std::vector<HelpPrompt> GuiBackupStart::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
-	return prompts;
 }

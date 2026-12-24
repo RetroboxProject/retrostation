@@ -11,14 +11,10 @@
 #include "LocaleES.h"
 #include "GuiLoading.h"
 
-GuiHashStart::GuiHashStart(Window* window, ThreadedHasher::HasherType type) : GuiComponent(window),
-  mMenu(window, _("INDEX GAMES").c_str())
+GuiHashStart::GuiHashStart(Window* window, ThreadedHasher::HasherType type) : GuiSettings(window, _("INDEX GAMES"), "-----")
 {
 	mOverwriteMedias = true;
 	mType = type;
-
-	addChild(&mMenu);
-
 
 	// add filters (with first one selected)
 	mFilters = std::make_shared< OptionListComponent<bool> >(mWindow, _("GAMES TO INDEX"), false);
@@ -63,12 +59,7 @@ GuiHashStart::GuiHashStart(Window* window, ThreadedHasher::HasherType type) : Gu
 	mMenu.addWithLabel(_("SYSTEMS INCLUDED"), mSystems);
 
 	mMenu.addButton(_("START"), _("START"), std::bind(&GuiHashStart::start, this));
-	mMenu.addButton(_("BACK"), _("BACK"), [&] { delete this; });
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
+	addBackButton();
 }
 
 void GuiHashStart::start()
@@ -83,34 +74,4 @@ void GuiHashStart::start()
 	bool allGames = mFilters->getSelected();
 
 	ThreadedHasher::start(mWindow, mType, allGames, false, &systems);
-}
-
-bool GuiHashStart::input(InputConfig* config, Input input)
-{
-	bool consumed = GuiComponent::input(config, input);
-	if (consumed)
-		return true;
-
-	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		delete this;
-		return true;
-	}
-
-	if (config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
-	{
-		// close everything
-		ViewController::closeMenus(mWindow);
-	}
-
-
-	return false;
-}
-
-std::vector<HelpPrompt> GuiHashStart::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
-	return prompts;
 }

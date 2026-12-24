@@ -77,7 +77,7 @@ struct PacmanPackage
 
 	std::string arch;
 
-	bool isInstalled() { return status == "installed"; }
+	bool isInstalled() const { return status == "installed"; }
 };
 
 struct PadInfo

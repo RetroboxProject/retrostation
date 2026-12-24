@@ -10,6 +10,7 @@
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "GuiLoading.h"
+#include "components/RoundButton.h"
 
 #define WINDOW_WIDTH (float)Math::min(Renderer::getScreenHeight() * 1.125f, Renderer::getScreenWidth() * 0.90f)
 
@@ -20,7 +21,10 @@ GuiBluetoothPair::GuiBluetoothPair(Window* window)
 {
 	auto theme = ThemeData::getMenuTheme();
 		
-	addButton(_("CANCEL"), "back", [&] { delete this; });
+	if (isPageStyle())
+		setBackButton(std::make_shared<RoundButton>(window, ":/menu/back.svg", [this] { delete this; }));
+	else
+		addButton(_("CANCEL"), "back", [&] { delete this; });
 
 	if (Renderer::ScreenSettings::fullScreenMenus())
 	{

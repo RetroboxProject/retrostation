@@ -1018,31 +1018,11 @@ msgstr "تحديث"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "تحديث المحتوى المثبت"
 
-msgid "No items"
-msgstr "لاشيء"
-
 msgid "MISC"
 msgstr "متفرقات"
 
-msgid "UPDATE"
-msgstr "تحديث"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' تمت اضافته لقائمة الانتظار"
-
-msgid "REMOVE"
-msgstr "حذف"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "تمت إضافة إزالة التثبيت لطابور الانتظار"
-
-msgid "INSTALL"
-msgstr "تثبيت"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "في انتظار اكتمال التنزيل"
 
 msgid "THE BEZEL PROJECT"
 msgstr "مشروع حواف الشاشة"
@@ -1811,6 +1791,25 @@ msgstr "يسار"
 
 msgid "RIGHT"
 msgstr "يمين"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "في انتظار اكتمال التنزيل"
+
+msgid "No items"
+msgstr "لاشيء"
+
+msgid "UPDATE"
+msgstr "تحديث"
+
+msgid "INSTALL"
+msgstr "تثبيت"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' تمت اضافته لقائمة الانتظار"
+
+msgid "REMOVE"
+msgstr "حذف"
 
 msgid "FAVORITE SONGS"
 msgstr "الأغاني المفضلة"

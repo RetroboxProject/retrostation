@@ -984,31 +984,11 @@ msgstr "ACTUALIZAR"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ACTUALIZAR CONTENGUT INSTALLAT"
 
-msgid "No items"
-msgstr ""
-
 msgid "MISC"
 msgstr "AUTRE"
 
-msgid "UPDATE"
-msgstr "ACTUALIZAR"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "« %s » AJUSTAT A LA FILA DE TELECARGAMENT"
-
-msgid "REMOVE"
-msgstr "SUPRIMIR"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr ""
-
-msgid "INSTALL"
-msgstr "INSTALLAR"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ACTUALAMENT DINS LA FILA DE TELECARGAMENT"
 
 msgid "THE BEZEL PROJECT"
 msgstr ""
@@ -1771,6 +1751,25 @@ msgstr "ESQUÈRRA"
 
 msgid "RIGHT"
 msgstr "DRECHA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ACTUALAMENT DINS LA FILA DE TELECARGAMENT"
+
+msgid "No items"
+msgstr ""
+
+msgid "UPDATE"
+msgstr "ACTUALIZAR"
+
+msgid "INSTALL"
+msgstr "INSTALLAR"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "« %s » AJUSTAT A LA FILA DE TELECARGAMENT"
+
+msgid "REMOVE"
+msgstr "SUPRIMIR"
 
 msgid "FAVORITE SONGS"
 msgstr "CANÇONS FAVORITAS"

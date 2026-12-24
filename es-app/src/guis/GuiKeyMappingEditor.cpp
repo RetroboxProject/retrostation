@@ -21,8 +21,6 @@
 #include <unordered_set>
 #include <algorithm>
 
-#define WINDOW_WIDTH (float)Math::max((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.73f))
-
 void GuiKeyMappingEditor::initMappingNames()
 {
 	mMappingNames =
@@ -68,7 +66,7 @@ void GuiKeyMappingEditor::initMappingNames()
 }
 
 GuiKeyMappingEditor::GuiKeyMappingEditor(Window* window, IKeyboardMapContainer* mapping, bool editable)
-	: GuiComponent(window), mGrid(window, Vector2i(1, 4)), mBackground(window, ":/frame.png")
+	: GuiSettings(window, _("PAD TO KEYBOARD CONFIGURATION"), "-----", nullptr, false, true)
 {
 	initMappingNames();
 
@@ -82,145 +80,47 @@ GuiKeyMappingEditor::GuiKeyMappingEditor(Window* window, IKeyboardMapContainer* 
 
 	//mMapping.players[0].mappings
 
-	addChild(&mBackground);
-	addChild(&mGrid);
-
-	// Form background
-	auto theme = ThemeData::getMenuTheme();
-	mBackground.applyMenuBackground(theme->Background);
-
-	// Title
-	mHeaderGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(1, 5));
-
-	mTitle = std::make_shared<TextComponent>(mWindow, _("PAD TO KEYBOARD CONFIGURATION"), theme->Title.font, theme->Title.color, ALIGN_CENTER);
-	mSubtitle = std::make_shared<TextComponent>(mWindow, _("SELECT ACTIONS TO CHANGE"), theme->TextSmall.font, theme->TextSmall.color, ALIGN_CENTER);
-
-	if (!mEditable)
-		mSubtitle->setText("");
-
-	mHeaderGrid->setEntry(mTitle, Vector2i(0, 1), false, true);
-	mHeaderGrid->setEntry(mSubtitle, Vector2i(0, 3), false, true);
-
-	mGrid.setEntry(mHeaderGrid, Vector2i(0, 0), false, true);
-
-	// Tabs
-	mTabs = std::make_shared<ComponentTab>(mWindow);
-	mGrid.setEntry(mTabs, Vector2i(0, 1), false, true);	
-
-	// Entries
-	mList = std::make_shared<ComponentList>(mWindow);
-	mGrid.setEntry(mList, Vector2i(0, 2), true, true);
-
-	// Buttons
-	std::vector< std::shared_ptr<ButtonComponent> > buttons;
-
 	if (mEditable)
 	{
-		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("SAVE"), _("SAVE"), [this] {  save(); delete this; }));
-
+		mMenu.setSubTitle(_("SELECT ACTIONS TO CHANGE"));
+		mMenu.addButton(_("SAVE"), _("SAVE"), [this] { save(); delete this; });
 		if (mMapping.isValid())
-			buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("DELETE"), _("DELETE"), [this] { deleteMapping(); }));
-
-		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("CANCEL"), _("CANCEL"), [this] { delete this; }));
+			mMenu.addButton(_("DELETE"), _("DELETE"), [this] { deleteMapping(); });
 	}
-	else 
-		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("CLOSE"), _("CLOSE"), [this] { delete this; }));
+	addBackButton();
 
-	mButtonGrid = makeButtonGrid(mWindow, buttons);
-	mGrid.setEntry(mButtonGrid, Vector2i(0, 3), true, false);
+	const std::string names[] = { _("PLAYER 1"), _("PLAYER 2"), _("PLAYER 3"), _("PLAYER 4") };
+	for (int player = 0; player < 4; player++)
+		if (player == 0 || mEditable || mMapping.getPlayerMappings(player).size() > 0)
+		{
+			mPlayers.push_back(player);
+			addTab(names[player]);
+		}
 
-	mGrid.setUnhandledInputCallback([this](InputConfig* config, Input input) -> bool
-	{
-		if (config->isMappedLike("down", input)) { mGrid.setCursorTo(mList); mList->setCursorIndex(0); return true; }
-		if (config->isMappedLike("up", input)) { mList->setCursorIndex(mList->size() - 1); mGrid.moveCursor(Vector2i(0, 1)); return true; }
-		return false;
-	});
-
-	mTabs->addTab(_("PLAYER 1"), "0", true);
-
-	if (mEditable || mMapping.getPlayerMappings(1).size() > 0)
-		mTabs->addTab(_("PLAYER 2"), "1");
-
-	if (mEditable || mMapping.getPlayerMappings(2).size() > 0)
-		mTabs->addTab(_("PLAYER 3"), "2");
-
-	if (mEditable || mMapping.getPlayerMappings(3).size() > 0)
-		mTabs->addTab(_("PLAYER 4"), "3");
-
-	mTabs->setCursorChangedCallback([&](const CursorState& state)
-	{
-		mPlayer = atoi(mTabs->getSelected().c_str());
-		loadList(false);
-	});
-	
-	mList->setCursorChangedCallback([&](const CursorState& state)
-	{
-		updateHelpPrompts();
-	});
+	mMenu.getList()->setCursorChangedCallback([this](const CursorState& /*state*/) { updateHelpPrompts(); });
 
 	loadList(false);
-	centerWindow();
 }
 
-void GuiKeyMappingEditor::onSizeChanged()
+void GuiKeyMappingEditor::OnTabChanged(int newIndex)
 {
-	GuiComponent::onSizeChanged();
-
-	mBackground.fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
-
-	mGrid.setSize(mSize);
-
-	const float titleHeight = mTitle->getFont()->getLetterHeight();
-	const float subtitleHeight = mSubtitle->getFont()->getLetterHeight();
-	const float titleSubtitleSpacing = mSize.y() * 0.03f;
-
-	mGrid.setRowHeight(0, titleHeight + titleSubtitleSpacing + subtitleHeight + TITLE_VERT_PADDING);
-
-	if (mTabs->size() == 0)
-		mGrid.setRowHeight(1, 0.00001f);
-	else 
-		mGrid.setRowHeight(1, titleHeight + titleSubtitleSpacing);
-
-	mGrid.setRowHeight(3, mButtonGrid->getSize().y());
-
-	mHeaderGrid->setRowHeight(1, titleHeight);
-	mHeaderGrid->setRowHeight(2, titleSubtitleSpacing);
-	mHeaderGrid->setRowHeight(3, subtitleHeight);
-}
-
-void GuiKeyMappingEditor::centerWindow()
-{
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-	else
-		setSize(WINDOW_WIDTH, Renderer::getScreenHeight() * 0.875f);
-
-	setPosition((Renderer::getScreenWidth() - getSize().x()) / 2, (Renderer::getScreenHeight() - getSize().y()) / 2);
-}
-
-static bool sortPackagesByGroup(PacmanPackage& sys1, PacmanPackage& sys2)
-{
-	std::string name1 = Utils::String::toUpper(sys1.group);
-	std::string name2 = Utils::String::toUpper(sys2.group);
-
-	if (name1 == name2)
-		return Utils::String::compareIgnoreCase(sys1.description, sys2.description) < 0;		
-
-	return name1.compare(name2) < 0;
+	mPlayer = mPlayers[newIndex];
+	loadList(false);
 }
 
 void GuiKeyMappingEditor::loadList(bool restoreIndex)
 {
-	int idx = !restoreIndex ? -1 : mList->getCursorIndex();
-	bool last = (idx == mList->size() - 1);
-	mList->clear();
+	const auto list = mMenu.getList();
+	int idx = !restoreIndex ? -1 : list->getCursorIndex();
+	bool last = (idx == list->size() - 1);
+	list->clear();
 
 	int i = 0;
 	bool gp = false;
 	std::string mouseMapping = mMapping.getMouseMapping(mPlayer);
 
 
-	//	mList->addGroup(_("JOYSTICK MAPPING"));
+	//	list->addGroup(_("JOYSTICK MAPPING"));
 	//	i++;
 
 	for (auto mappingName : mMappingNames)
@@ -236,7 +136,7 @@ void GuiKeyMappingEditor::loadList(bool restoreIndex)
 
 		if (!gp && mappingName.name.find("+") != std::string::npos && mEditable)
 		{
-			mList->addGroup(_("COMBINATIONS"));
+			list->addGroup(_("COMBINATIONS"));
 			gp = true;
 			i++;
 		}
@@ -265,7 +165,7 @@ void GuiKeyMappingEditor::loadList(bool restoreIndex)
 			});
 		}
 
-		mList->addRow(row, i == idx, false, km.targets.size() == 0 ? "" : mappingName.name);
+		list->addRow(row, i == idx, false, km.targets.size() == 0 ? "" : mappingName.name);
 		i++;
 	}
 
@@ -315,7 +215,7 @@ void GuiKeyMappingEditor::loadList(bool restoreIndex)
 
 			if (!gp && mEditable)
 			{
-				mList->addGroup(_("COMBINATIONS"));
+				list->addGroup(_("COMBINATIONS"));
 				gp = true;
 			}
 
@@ -346,14 +246,14 @@ void GuiKeyMappingEditor::loadList(bool restoreIndex)
 			}
 
 
-			mList->addRow(row, idx > 0 && last);
+			list->addRow(row, idx > 0 && last);
 		}
 	}
 
 
 	if (mEditable || !mouseMapping.empty())
 	{
-		mList->addGroup(_("MOUSE CURSOR"));
+		list->addGroup(_("MOUSE CURSOR"));
 		i++;
 
 		ComponentListRow mouseRow;
@@ -374,7 +274,7 @@ void GuiKeyMappingEditor::loadList(bool restoreIndex)
 
 			mouseRow.addElement(imageSource, false);
 
-			mList->addRow(mouseRow, idx > 0 && last);
+			list->addRow(mouseRow, idx > 0 && last);
 
 			imageSource->setSelectedChangedCallback([this](const std::string& name)
 			{
@@ -390,25 +290,18 @@ void GuiKeyMappingEditor::loadList(bool restoreIndex)
 			auto info = std::make_shared<TextComponent>(mWindow, mouseMapping == "joystick1" ? _("LEFT ANALOG STICK") : _("RIGHT ANALOG STICK"), theme->Text.font, theme->Text.color);
 			info->setPadding(Vector4f(0, 0, Renderer::getScreenWidth() * 0.01f, 0));
 			mouseRow.addElement(info, false);
-			mList->addRow(mouseRow, idx > 0 && last);
+			list->addRow(mouseRow, idx > 0 && last);
 		}
 
 		i++;
 	}
 
-	centerWindow();
+	mMenu.updateSize();
 }
 
 bool GuiKeyMappingEditor::input(InputConfig* config, Input input)
 {
-	if(GuiComponent::input(config, input))
-		return true;
-	
-	if(input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		close();
-		return true;
-	}
+	const auto list = mMenu.getList();
 
 	if(config->isMappedTo("start", input) && input.value != 0)
 	{
@@ -422,9 +315,9 @@ bool GuiKeyMappingEditor::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (mList->size() > 0 && !mList->getSelected().empty())
+	if (list->size() > 0 && !list->getSelected().empty())
 	{
-		std::string mappingName = mList->getSelected();
+		std::string mappingName = list->getSelected();
 		std::string mappingDescription = mMapping.getMappingDescription(mPlayer, mappingName);
 
 		if (config->isMappedTo("y", input) && input.value != 0)
@@ -461,19 +354,17 @@ bool GuiKeyMappingEditor::input(InputConfig* config, Input input)
 		}
 	}
 
-	if (mTabs->input(config, input))
-		return true;
-
-	return false;
+	return GuiSettings::input(config, input);
 }
 
 std::vector<HelpPrompt> GuiKeyMappingEditor::getHelpPrompts()
 {
-	std::vector<HelpPrompt> prompts;// = mList->getHelpPrompts();
+	const auto list = mMenu.getList();
+	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 	prompts.push_back(HelpPrompt("start", _("SAVE")));
 
-	if (mList->size() > 0 && !mList->getSelected().empty())
+	if (list->size() > 0 && !list->getSelected().empty())
 	{
 		prompts.push_back(HelpPrompt("x", _("DELETE MAPPING")));
 		prompts.push_back(HelpPrompt("y", _("EDIT DESCRIPTION")));
@@ -482,11 +373,11 @@ std::vector<HelpPrompt> GuiKeyMappingEditor::getHelpPrompts()
 	return prompts;
 }
 
-void GuiKeyMappingEditor::close()
+void GuiKeyMappingEditor::goBack()
 {
 	if (!mDirty)
 	{
-		delete this; 
+		GuiSettings::goBack();
 		return;
 	}
 	
@@ -580,32 +471,19 @@ GuiKeyMappingEditorEntry::GuiKeyMappingEditorEntry(Window* window, MappingInfo& 
 	mImage->setPadding(Vector4f(8, 8, 8, 8));
 
 	int titleCol = 2;
-	float w = h * 1.15f / WINDOW_WIDTH;
-	setColWidthPerc(0, h * 1.15f / WINDOW_WIDTH, false);	
+	const float gap = Renderer::getScreenHeight() * 0.015f;
+	setColWidth(0, h * 1.15f, false);
 
 	if (mImageCombi != nullptr)
 	{
 		mImageCombi->setMaxSize(h, h * 0.80f);
 		mImageCombi->setPadding(Vector4f(8, 8, 8, 8));
-
-		w += h * 1.15f / WINDOW_WIDTH;
-		setColWidthPerc(1, h * 1.15f / WINDOW_WIDTH, false);
-
-		w += 0.015f;
-		setColWidthPerc(2, 0.015f, false);
-
+		setColWidth(1, h * 1.15f, false);
 		titleCol++;
 	}
-	else
-	{
-		w += 0.015f;
-		setColWidthPerc(1, 0.015f, false);
-	}
 
-	float ww = WINDOW_WIDTH;
-	float titleWidth = (ww * (0.42f - w)) / ww;
-	setColWidthPerc(titleCol, titleWidth, false);
-
+	setColWidth(titleCol - 1, gap, false);
+	setColWidthPerc(titleCol, 0.34f, false);
 	setColWidthPerc(titleCol+2, 0.32f, false);
 	
 	setSize(0, mText->getSize().y() * 1.0f);

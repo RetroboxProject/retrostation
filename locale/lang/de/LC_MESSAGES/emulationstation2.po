@@ -999,31 +999,11 @@ msgstr "AKTUALISIEREN"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "INSTALLIERTE INHALTE UPDATEN"
 
-msgid "No items"
-msgstr "Keine Einträge"
-
 msgid "MISC"
 msgstr "VERSCHIEDENE"
 
-msgid "UPDATE"
-msgstr "UPDATE"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' ZUR DOWNLOAD-WARTESCHLANGE HINZUGEFÜGT"
-
-msgid "REMOVE"
-msgstr "ENTFERNEN"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DEINSTALLATION ZUR WARTESCHLANGE HINZUGEFÜGT"
-
-msgid "INSTALL"
-msgstr "INSTALLIEREN"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "AKTUELL IN DOWNLOAD-WARTESCHLANGE"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
@@ -1799,6 +1779,25 @@ msgstr "LINKS"
 
 msgid "RIGHT"
 msgstr "RECHTS"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "AKTUELL IN DOWNLOAD-WARTESCHLANGE"
+
+msgid "No items"
+msgstr "Keine Einträge"
+
+msgid "UPDATE"
+msgstr "UPDATE"
+
+msgid "INSTALL"
+msgstr "INSTALLIEREN"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' ZUR DOWNLOAD-WARTESCHLANGE HINZUGEFÜGT"
+
+msgid "REMOVE"
+msgstr "ENTFERNEN"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITENLIEDER"

@@ -978,31 +978,11 @@ msgstr "ACTUALIZAR"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ACTUALIZAR EL CONTENIDO INSTALADO"
 
-msgid "No items"
-msgstr "No hay elementos"
-
 msgid "MISC"
 msgstr "VARIOS"
 
-msgid "UPDATE"
-msgstr "ACTUALIZAR"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "SE AGREGÓ '%s' A LA COLA DE DESCARGAS"
-
-msgid "REMOVE"
-msgstr "ELIMINAR"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "SE AGREGÓ LA DESINSTALACIÓN A LA COLA"
-
-msgid "INSTALL"
-msgstr "INSTALAR"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ACTUALMENTE EN LA COLA DE DESCARGAS"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROYECTO DE MARCOS DECORATIVOS"
@@ -1774,6 +1754,25 @@ msgstr "IZQUIERDA"
 
 msgid "RIGHT"
 msgstr "DERECHA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ACTUALMENTE EN LA COLA DE DESCARGAS"
+
+msgid "No items"
+msgstr "No hay elementos"
+
+msgid "UPDATE"
+msgstr "ACTUALIZAR"
+
+msgid "INSTALL"
+msgstr "INSTALAR"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "SE AGREGÓ '%s' A LA COLA DE DESCARGAS"
+
+msgid "REMOVE"
+msgstr "ELIMINAR"
 
 msgid "FAVORITE SONGS"
 msgstr "CANCIONES FAVORITAS"

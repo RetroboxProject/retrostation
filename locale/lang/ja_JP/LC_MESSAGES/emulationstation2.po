@@ -980,31 +980,11 @@ msgstr "再読込"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "インストール済みコンテンツを更新"
 
-msgid "No items"
-msgstr "項目がありません"
-
 msgid "MISC"
 msgstr "その他"
 
-msgid "UPDATE"
-msgstr "更新"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' をダウンロード キューに追加しました"
-
-msgid "REMOVE"
-msgstr "削除"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "アンインストールをキューに追加しました"
-
-msgid "INSTALL"
-msgstr "インストール"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "現在ダウンロードキューにあります"
 
 msgid "THE BEZEL PROJECT"
 msgstr "ベゼルプロジェクト"
@@ -1773,6 +1753,25 @@ msgstr "左"
 
 msgid "RIGHT"
 msgstr "右"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "現在ダウンロードキューにあります"
+
+msgid "No items"
+msgstr "項目がありません"
+
+msgid "UPDATE"
+msgstr "更新"
+
+msgid "INSTALL"
+msgstr "インストール"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' をダウンロード キューに追加しました"
+
+msgid "REMOVE"
+msgstr "削除"
 
 msgid "FAVORITE SONGS"
 msgstr "お気に入りの曲"

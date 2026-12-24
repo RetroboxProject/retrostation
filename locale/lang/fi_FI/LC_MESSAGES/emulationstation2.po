@@ -982,31 +982,11 @@ msgstr "PÄIVITÄ"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "PÄIVITÄ ASENNETTU SISÄLTÖ"
 
-msgid "No items"
-msgstr "Ei kohteita"
-
 msgid "MISC"
 msgstr ""
 
-msgid "UPDATE"
-msgstr "PÄIVITÄ"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' LISÄTTY LATAUSJONOON"
-
-msgid "REMOVE"
-msgstr "POISTA"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "POISTO LISÄTTY JONOON"
-
-msgid "INSTALL"
-msgstr "ASENNA"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "TÄLLÄ HETKELLÄ LATAUSJONOSSA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "KEHYSPROJEKTI"
@@ -1769,6 +1749,25 @@ msgstr ""
 
 msgid "RIGHT"
 msgstr ""
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "TÄLLÄ HETKELLÄ LATAUSJONOSSA"
+
+msgid "No items"
+msgstr "Ei kohteita"
+
+msgid "UPDATE"
+msgstr "PÄIVITÄ"
+
+msgid "INSTALL"
+msgstr "ASENNA"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' LISÄTTY LATAUSJONOON"
+
+msgid "REMOVE"
+msgstr "POISTA"
 
 msgid "FAVORITE SONGS"
 msgstr "SUOSIKKIKAPPALEET"

@@ -974,30 +974,10 @@ msgstr ""
 msgid "UPDATE INSTALLED CONTENT"
 msgstr ""
 
-msgid "No items"
-msgstr ""
-
 msgid "MISC"
 msgstr ""
 
-msgid "UPDATE"
-msgstr ""
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr ""
-
-msgid "REMOVE"
-msgstr ""
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
-msgstr ""
-
-msgid "INSTALL"
-msgstr ""
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr ""
 
 msgid "THE BEZEL PROJECT"
@@ -1761,6 +1741,25 @@ msgstr "VENSTRE"
 
 msgid "RIGHT"
 msgstr "HØYRE"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr ""
+
+msgid "No items"
+msgstr ""
+
+msgid "UPDATE"
+msgstr ""
+
+msgid "INSTALL"
+msgstr ""
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr ""
+
+msgid "REMOVE"
+msgstr ""
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITTSONGAR"

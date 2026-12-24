@@ -983,31 +983,11 @@ msgstr "ADNEWYDDU"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "DIWEDDARU CYNNWYS WEDI'I OSOD"
 
-msgid "No items"
-msgstr "Nid oes unrhyw eitemau yn y golwg yma"
-
 msgid "MISC"
 msgstr "AMRYWIOL"
 
-msgid "UPDATE"
-msgstr "DIWEDDARIAD"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' YCHWANEGWYD I GIW LAWRLWYTHO"
-
-msgid "REMOVE"
-msgstr "DIDDYMU"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr ""
-
-msgid "INSTALL"
-msgstr "GOSOD"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "YN BRESENNOL YN Y CIW LAWRLWYTHO"
 
 msgid "THE BEZEL PROJECT"
 msgstr "Y PROSIECT GWEFL"
@@ -1770,6 +1750,25 @@ msgstr "CHWITH"
 
 msgid "RIGHT"
 msgstr "DDE"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "YN BRESENNOL YN Y CIW LAWRLWYTHO"
+
+msgid "No items"
+msgstr "Nid oes unrhyw eitemau yn y golwg yma"
+
+msgid "UPDATE"
+msgstr "DIWEDDARIAD"
+
+msgid "INSTALL"
+msgstr "GOSOD"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' YCHWANEGWYD I GIW LAWRLWYTHO"
+
+msgid "REMOVE"
+msgstr "DIDDYMU"
 
 msgid "FAVORITE SONGS"
 msgstr "HOFF GANIADAU"

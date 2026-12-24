@@ -22,9 +22,6 @@ class GuiScraperStart : public GuiSettings
 public:
 	GuiScraperStart(Window* window);
 
-	bool input(InputConfig* config, Input input) override;
-
-	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:	
 	void pressedStart();

@@ -12,11 +12,8 @@
 #include "components/SliderComponent.h"
 #include "guis/GuiSettings.h"
 
-GuiInstallStart::GuiInstallStart(Window* window) : GuiComponent(window),
-mMenu(window, _("INSTALL ON A NEW DISK").c_str())
+GuiInstallStart::GuiInstallStart(Window* window) : GuiSettings(window, _("INSTALL ON A NEW DISK"), "-----")
 {
-	addChild(&mMenu);
-
 	std::vector<std::string> availableStorage = ApiSystem::getInstance()->getAvailableInstallDevices();
 	std::vector<std::string> availableArchitecture = ApiSystem::getInstance()->getAvailableInstallArchitectures();
 	std::string runningBoard = ApiSystem::getInstance()->getRunningBoard();
@@ -63,15 +60,10 @@ mMenu(window, _("INSTALL ON A NEW DISK").c_str())
 		mMenu.addWithLabel(_("ARE YOU SURE?"), moptionsValidation);
 		
 		mMenu.addButton(_("INSTALL"), "install", std::bind(&GuiInstallStart::start, this));
-		mMenu.addButton(_("BACK"), "back", [&] { delete this; });
+		addBackButton();
 	}
 	else
 		mMenu.addButton(_("NETWORK REQUIRED"), "back", [&] { delete this; });	
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.1f);
 }
 
 void GuiInstallStart::start()
@@ -183,34 +175,4 @@ void GuiInstallStart::startInternal(const std::string& device, std::map<std::str
 	});
 
 	window->pushGui(s);
-}
-
-bool GuiInstallStart::input(InputConfig* config, Input input)
-{
-	bool consumed = GuiComponent::input(config, input);
-	if(consumed)
-		return true;
-	
-	if(input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		delete this;
-		return true;
-	}
-
-	if(config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
-	{
-		// close everything
-		ViewController::closeMenus(mWindow);
-	}
-
-
-	return false;
-}
-
-std::vector<HelpPrompt> GuiInstallStart::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
-	return prompts;
 }

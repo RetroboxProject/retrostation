@@ -996,31 +996,11 @@ msgstr "ODŚWIEŻ"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ZAKTUALIZUJ ZAINSTALOWANĄ ZAWARTOŚĆ"
 
-msgid "No items"
-msgstr "W tym widoku nie ma żadnych elementów"
-
 msgid "MISC"
 msgstr "RÓŻNE"
 
-msgid "UPDATE"
-msgstr "ZAKTUALIZUJ"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' DODANO DO KOLEJKI POBIERANIA"
-
-msgid "REMOVE"
-msgstr "USUŃ"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DEINSTALACJA DODANA DO KOLEJKI"
-
-msgid "INSTALL"
-msgstr "ZAINSTALUJ"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "OBECNIE W KOLEJCE POBIERANIA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROJEKT RAMEK"
@@ -1793,6 +1773,25 @@ msgstr "LEWO"
 
 msgid "RIGHT"
 msgstr "PRAWO"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "OBECNIE W KOLEJCE POBIERANIA"
+
+msgid "No items"
+msgstr "W tym widoku nie ma żadnych elementów"
+
+msgid "UPDATE"
+msgstr "ZAKTUALIZUJ"
+
+msgid "INSTALL"
+msgstr "ZAINSTALUJ"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' DODANO DO KOLEJKI POBIERANIA"
+
+msgid "REMOVE"
+msgstr "USUŃ"
 
 msgid "FAVORITE SONGS"
 msgstr "ULUBIONE UTWORY"

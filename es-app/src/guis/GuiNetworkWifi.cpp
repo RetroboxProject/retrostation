@@ -20,22 +20,15 @@ namespace
 }
 
 GuiNetworkWifi::GuiNetworkWifi(Window* window, const std::function<void()>& onChanged)
-	: GuiComponent(window), mMenu(window, _("WI-FI NETWORKS").c_str()), mOnChanged(onChanged), mWaitingLoad(false)
+	: GuiSettings(window, _("WI-FI NETWORKS"), "-----"), mOnChanged(onChanged), mWaitingLoad(false)
 {
-	addChild(&mMenu);
-
 	mMenu.addButton(_("REFRESH"), "refresh", [this] { onRefresh(); });
-	mMenu.addButton(_("BACK"), "back", [this] { delete this; });
+	addBackButton();
 
 	load(NetworkManager::accessPoints(false));
 
 	// A fresh scan right away: what NetworkManager has cached may be old.
 	mWindow->postToUiThread([this]() { onRefresh(); });
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
 }
 
 void GuiNetworkWifi::load(const std::vector<NetworkManager::AccessPoint>& networks)
@@ -72,9 +65,6 @@ void GuiNetworkWifi::load(const std::vector<NetworkManager::AccessPoint>& networ
 		mMenu.setCursorToButtons();
 	else
 		mMenu.setCursorToList();
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
 
 	mWaitingLoad = false;
 }
@@ -220,29 +210,6 @@ void GuiNetworkWifi::finished(bool ok, const std::string& failureText, const std
 
 	mWindow->pushGui(new GuiMsgBox(mWindow, error.empty() ? failureText : failureText + "\n" + error));
 	load(NetworkManager::accessPoints(false));
-}
-
-bool GuiNetworkWifi::input(InputConfig* config, Input input)
-{
-	if (GuiComponent::input(config, input))
-		return true;
-
-	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		if (!mWaitingLoad)
-			delete this;
-
-		return true;
-	}
-
-	return false;
-}
-
-std::vector<HelpPrompt> GuiNetworkWifi::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	return prompts;
 }
 
 #endif

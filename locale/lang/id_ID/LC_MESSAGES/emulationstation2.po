@@ -980,31 +980,11 @@ msgstr "SEGARKAN"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "PERBARUI KONTEN TERPASANG"
 
-msgid "No items"
-msgstr "Tidak ada item"
-
 msgid "MISC"
 msgstr "LAIN-LAIN"
 
-msgid "UPDATE"
-msgstr "PERBARUI"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' DITAMBAHKAN KE ANTRIAN UNDUH"
-
-msgid "REMOVE"
-msgstr "HAPUS"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DITAMBAHKAN KE ANTRIAN PENCOPOTAN"
-
-msgid "INSTALL"
-msgstr "PASANG"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "SEDANG ANTRI MENGUNDUH"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROYEK BEZEL"
@@ -1775,6 +1755,25 @@ msgstr "KIRI"
 
 msgid "RIGHT"
 msgstr "KANAN"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "SEDANG ANTRI MENGUNDUH"
+
+msgid "No items"
+msgstr "Tidak ada item"
+
+msgid "UPDATE"
+msgstr "PERBARUI"
+
+msgid "INSTALL"
+msgstr "PASANG"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' DITAMBAHKAN KE ANTRIAN UNDUH"
+
+msgid "REMOVE"
+msgstr "HAPUS"
 
 msgid "FAVORITE SONGS"
 msgstr "LAGU FAVORIT"

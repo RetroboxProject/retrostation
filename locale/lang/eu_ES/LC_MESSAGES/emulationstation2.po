@@ -995,31 +995,11 @@ msgstr "FRESKATU"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "EGUNERATU INSTALATUTAKO EDUKIA"
 
-msgid "No items"
-msgstr "Ez dago elementurik"
-
 msgid "MISC"
 msgstr "BESTELAKOAK"
 
-msgid "UPDATE"
-msgstr "EGUNERATU"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' DESKARGA-ILARARA GEHITU DA"
-
-msgid "REMOVE"
-msgstr "KENDU"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DESINSTALAZIOA ILARARA GEHITU DA"
-
-msgid "INSTALL"
-msgstr "INSTALATU"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "DESKARGA-ILARAN DAGO DAGOENEKO"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
@@ -1791,6 +1771,25 @@ msgstr "EZKERRA"
 
 msgid "RIGHT"
 msgstr "ESKUINA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "DESKARGA-ILARAN DAGO DAGOENEKO"
+
+msgid "No items"
+msgstr "Ez dago elementurik"
+
+msgid "UPDATE"
+msgstr "EGUNERATU"
+
+msgid "INSTALL"
+msgstr "INSTALATU"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' DESKARGA-ILARARA GEHITU DA"
+
+msgid "REMOVE"
+msgstr "KENDU"
 
 msgid "FAVORITE SONGS"
 msgstr "GOGOKO ABESTIAK"

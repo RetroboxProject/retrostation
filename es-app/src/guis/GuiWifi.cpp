@@ -12,7 +12,7 @@
 #include "GuiLoading.h"
 
 GuiWifi::GuiWifi(Window* window, const std::string title, std::string data, const std::function<void(std::string)>& onsave)
-	: GuiComponent(window), mMenu(window, title.c_str())
+	: GuiSettings(window, title, "-----")
 {
 	mTitle = title;
 	mInitialData = data;
@@ -20,8 +20,6 @@ GuiWifi::GuiWifi(Window* window, const std::string title, std::string data, cons
 	mWaitingLoad = false;
 
 	auto theme = ThemeData::getMenuTheme();
-
-	addChild(&mMenu);
 
 	std::vector<std::string> ssids = ApiSystem::getInstance()->getWifiNetworks();
 	if (ssids.empty())
@@ -31,12 +29,7 @@ GuiWifi::GuiWifi(Window* window, const std::string title, std::string data, cons
 
 	mMenu.addButton(_("REFRESH"), "refresh", [&] { onRefresh(); });
 	mMenu.addButton(_("INPUT MANUALLY"), "manual input", [&] { onManualInput(); });
-	mMenu.addButton(_("BACK"), "back", [&] { delete this; });
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
+	addBackButton();
 }
 
 void GuiWifi::load(std::vector<std::string> ssids)
@@ -71,9 +64,6 @@ void GuiWifi::load(std::vector<std::string> ssids)
 	else
 		mMenu.setCursorToList();
 
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-
 	mWaitingLoad = false;
 }
 
@@ -98,29 +88,6 @@ void GuiWifi::onSave(const std::string& value)
 
 	mSaveFunction(value);
 	delete this;
-}
-
-bool GuiWifi::input(InputConfig* config, Input input)
-{
-	if (GuiComponent::input(config, input))
-		return true;
-
-	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		if (!mWaitingLoad)
-			delete this;
-
-		return true;
-	}
-
-	return false;
-}
-
-std::vector<HelpPrompt> GuiWifi::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	return prompts;
 }
 
 void GuiWifi::onRefresh()

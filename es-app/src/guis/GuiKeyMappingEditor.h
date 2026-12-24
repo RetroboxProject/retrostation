@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include "GuiComponent.h"
+#include "guis/GuiSettings.h"
 #include "components/MenuComponent.h"
 #include "components/ComponentGrid.h"
 #include "components/ImageComponent.h"
@@ -38,7 +38,7 @@ private:
 	KeyMappingFile::KeyMapping mTarget;
 };
 
-class GuiKeyMappingEditor : public GuiComponent
+class GuiKeyMappingEditor : public GuiSettings
 {
 public:
 	GuiKeyMappingEditor(Window* window, IKeyboardMapContainer* mapping, bool editable);
@@ -46,33 +46,22 @@ public:
 	bool input(InputConfig* config, Input input) override;
 	void save();
 	void deleteMapping();
-	void close();
 
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
-	virtual void onSizeChanged() override;
+
+protected:
+	void goBack() override;
+	void OnTabChanged(int newIndex) override;
 
 private:
 	void initMappingNames();
 	void updateHelpPrompts();
 	void loadList(bool restoreIndex = true);
-	void centerWindow();	
-
-	NinePatchComponent				mBackground;
-	ComponentGrid					mGrid;
-
-	std::shared_ptr<TextComponent>	mTitle;
-	std::shared_ptr<TextComponent>	mSubtitle;
-
-	std::shared_ptr<ComponentList>	mList;
-
-	std::shared_ptr<ComponentGrid>	mHeaderGrid;
-	std::shared_ptr<ComponentGrid>	mButtonGrid;
-
-	std::shared_ptr<ComponentTab>	mTabs;
 
 	KeyMappingFile					mMapping;
 
 	int								mPlayer;
+	std::vector<int>				mPlayers; // of each tab
 	bool							mDirty;
 
 	std::vector<MappingInfo>		mMappingNames;

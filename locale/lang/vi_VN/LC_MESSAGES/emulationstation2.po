@@ -984,31 +984,11 @@ msgstr "LÀM MỚI"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "CẬP NHẬT NỘI DUNG ĐÃ CÀI ĐẶT"
 
-msgid "No items"
-msgstr "Không có mục nào"
-
 msgid "MISC"
 msgstr "KHÁC"
 
-msgid "UPDATE"
-msgstr "CẬP NHẬT"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' ĐÃ THÊM VÀO HÀNG CHỜ TẢI XUỐNG"
-
-msgid "REMOVE"
-msgstr "XOÁ"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "ĐÃ THÊM VÀO HÀNG CHỜ GỠ CÀI ĐẶT"
-
-msgid "INSTALL"
-msgstr "CÀI ĐẶT"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ĐANG TRONG HÀNG CHỜ TẢI XUỐNG"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
@@ -1777,6 +1757,25 @@ msgstr "TRÁI"
 
 msgid "RIGHT"
 msgstr "PHẢI"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ĐANG TRONG HÀNG CHỜ TẢI XUỐNG"
+
+msgid "No items"
+msgstr "Không có mục nào"
+
+msgid "UPDATE"
+msgstr "CẬP NHẬT"
+
+msgid "INSTALL"
+msgstr "CÀI ĐẶT"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' ĐÃ THÊM VÀO HÀNG CHỜ TẢI XUỐNG"
+
+msgid "REMOVE"
+msgstr "XOÁ"
 
 msgid "FAVORITE SONGS"
 msgstr "CÁC BÀI HÁT YÊU THÍCH"

@@ -981,31 +981,11 @@ msgstr "FORFRISKE"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "OPPDATERT INSTALLERT INNHOLD"
 
-msgid "No items"
-msgstr "Ingen elementer"
-
 msgid "MISC"
 msgstr "DIVERSE"
 
-msgid "UPDATE"
-msgstr "OPPDATER"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' LAGT TIL I NEDLASTNINGSKØ"
-
-msgid "REMOVE"
-msgstr "FJERN"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "UINSTALLASJON LAGT TIL I KØ"
-
-msgid "INSTALL"
-msgstr "INSTALLER"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ER I NEDLASTINGSKØ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "RAMME PROSJEKTET"
@@ -1773,6 +1753,25 @@ msgstr "VENSTRE"
 
 msgid "RIGHT"
 msgstr "HØYRE"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ER I NEDLASTINGSKØ"
+
+msgid "No items"
+msgstr "Ingen elementer"
+
+msgid "UPDATE"
+msgstr "OPPDATER"
+
+msgid "INSTALL"
+msgstr "INSTALLER"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' LAGT TIL I NEDLASTNINGSKØ"
+
+msgid "REMOVE"
+msgstr "FJERN"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITTSANGER"

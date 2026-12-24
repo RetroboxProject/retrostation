@@ -999,31 +999,11 @@ msgstr "ACTUALITZAR"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ACTUALITZAR CONTINGUT INSTAL·LAT"
 
-msgid "No items"
-msgstr "No hi ha cap element en aquesta vista"
-
 msgid "MISC"
 msgstr "MISC"
 
-msgid "UPDATE"
-msgstr "ACTUALITZAR"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "‘%s’ S’HA AFEGIT A LA CUA DE DESCÀRREGUES"
-
-msgid "REMOVE"
-msgstr "DESINSTAL·LAR"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DESISNTAL·LACIÓ AFEGIDA A LA CUA"
-
-msgid "INSTALL"
-msgstr "INSTAL·LAR"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ACTUALMENT A LA CUA DE DESCÀRREGUES"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT (MOTLLURES)"
@@ -1794,6 +1774,25 @@ msgstr "ESQUERRA"
 
 msgid "RIGHT"
 msgstr "DRETA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ACTUALMENT A LA CUA DE DESCÀRREGUES"
+
+msgid "No items"
+msgstr "No hi ha cap element en aquesta vista"
+
+msgid "UPDATE"
+msgstr "ACTUALITZAR"
+
+msgid "INSTALL"
+msgstr "INSTAL·LAR"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "‘%s’ S’HA AFEGIT A LA CUA DE DESCÀRREGUES"
+
+msgid "REMOVE"
+msgstr "DESINSTAL·LAR"
 
 msgid "FAVORITE SONGS"
 msgstr "CANÇONS FAVORITES"

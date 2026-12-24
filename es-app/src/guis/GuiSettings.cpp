@@ -1,4 +1,5 @@
 #include "guis/GuiSettings.h"
+#include "guis/GuiFileBrowser.h"
 
 #include "views/ViewController.h"
 #include "Settings.h"
@@ -32,7 +33,7 @@ GuiSettings::GuiSettings(Window* window,
 
 	addChild(&mMenu);
 	if (mMenu.isPageStyle())
-		mMenu.setBackButton(std::make_shared<RoundButton>(window, ":/menu/back.svg", [this] { closeAnimated(); }));
+		mMenu.setBackButton(std::make_shared<RoundButton>(window, ":/menu/back.svg", [this] { goBack(); }));
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
@@ -40,13 +41,18 @@ GuiSettings::GuiSettings(Window* window,
 	if (!customButton.empty() && func != nullptr && customButton != "-----")
 		mMenu.addButton(customButton, customButton, [this, func] { func(this); });
 
-	// (a page goes back with the arrow by its title)
-	if (customButton != "-----" && !mMenu.isPageStyle())
-		mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
+	if (customButton != "-----")
+		addBackButton();
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	
 	mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
+}
+
+void GuiSettings::addBackButton()
+{
+	if (!mMenu.isPageStyle())
+		mMenu.addButton(_("BACK"), _("go back"), [this] { goBack(); });
 }
 
 void GuiSettings::update(int deltaTime)
@@ -153,7 +159,7 @@ bool GuiSettings::input(InputConfig* config, Input input)
 
 	if(config->isMappedTo(BUTTON_BACK, input) && input.value != 0)
 	{
-		closeAnimated();
+		goBack();
 		return true;
 	}
 
@@ -171,7 +177,7 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { closeAnimated(); }));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { goBack(); }));
 	prompts.push_back(HelpPrompt(closeButton(), _("CLOSE"), [&] 
 	{ 
 		// close everything
@@ -491,7 +497,7 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 {
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
-		closeAnimated(); // Keep settings changes and slide back to the previous page.
+		goBack(); // Keep settings changes and slide back to the previous page.
 		return true;
 	}
 

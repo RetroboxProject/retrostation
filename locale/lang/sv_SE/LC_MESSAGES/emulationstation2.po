@@ -980,31 +980,11 @@ msgstr "ÅTERUPPFRISKNING"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "UPPDATERA INSTALLERAT INNEHÅLL"
 
-msgid "No items"
-msgstr "Inga föremål"
-
 msgid "MISC"
 msgstr "DIVERSE"
 
-msgid "UPDATE"
-msgstr "UPPDATERA"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' LÄGGS TILL DOWNLOAD QUEUE"
-
-msgid "REMOVE"
-msgstr "AVLÄGSNA"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "AVINSTALLATION LÄGGS TILL I KÖN"
-
-msgid "INSTALL"
-msgstr "INSTALLERA"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "FÖR NÄRVARANDE I NEDLADDNINGSKÖ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "BEZEL-PROJEKTET"
@@ -1776,6 +1756,25 @@ msgstr "VÄNSTER"
 
 msgid "RIGHT"
 msgstr "RÄTT"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "FÖR NÄRVARANDE I NEDLADDNINGSKÖ"
+
+msgid "No items"
+msgstr "Inga föremål"
+
+msgid "UPDATE"
+msgstr "UPPDATERA"
+
+msgid "INSTALL"
+msgstr "INSTALLERA"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' LÄGGS TILL DOWNLOAD QUEUE"
+
+msgid "REMOVE"
+msgstr "AVLÄGSNA"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITSÅNGER"

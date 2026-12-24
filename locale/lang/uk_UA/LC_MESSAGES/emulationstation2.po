@@ -982,31 +982,11 @@ msgstr "ОНОВИТИ"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ОНОВИТИ ВСТАНОВЛЕНИЙ КОНТЕНТ"
 
-msgid "No items"
-msgstr "Немає елементів"
-
 msgid "MISC"
 msgstr "РІЗНЕ"
 
-msgid "UPDATE"
-msgstr "ОНОВИТИ"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' ДОДАНО ДО ЧЕРГИ ЗАВАНТАЖЕННЯ"
-
-msgid "REMOVE"
-msgstr "ВИДАЛИТИ"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "ВИДАЛЕННЯ ДОДАНО ДО ЧЕРГИ"
-
-msgid "INSTALL"
-msgstr "ВСТАНОВИТИ"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "УЖЕ В ЧЕРЗІ ЗАВАНТАЖЕННЯ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
@@ -1776,6 +1756,25 @@ msgstr "ЛІВА"
 
 msgid "RIGHT"
 msgstr "ПРАВА"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "УЖЕ В ЧЕРЗІ ЗАВАНТАЖЕННЯ"
+
+msgid "No items"
+msgstr "Немає елементів"
+
+msgid "UPDATE"
+msgstr "ОНОВИТИ"
+
+msgid "INSTALL"
+msgstr "ВСТАНОВИТИ"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' ДОДАНО ДО ЧЕРГИ ЗАВАНТАЖЕННЯ"
+
+msgid "REMOVE"
+msgstr "ВИДАЛИТИ"
 
 msgid "FAVORITE SONGS"
 msgstr "УЛЮБЛЕНІ ПІСНІ"

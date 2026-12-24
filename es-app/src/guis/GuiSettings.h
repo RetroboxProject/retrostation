@@ -3,9 +3,25 @@
 #define ES_APP_GUIS_GUI_SETTINGS_H
 
 #include "components/MenuComponent.h"
-#include "guis/GuiFileBrowser.h"
 
 class SwitchComponent;
+template<typename T>
+class OptionListComponent;
+
+// What GuiFileBrowser, that is one of these menus, can be asked for
+struct FileBrowserTypes
+{
+	enum FileTypes
+	{
+		IMAGES = 1,
+		MANUALS = 2,
+		VIDEO = 4,
+		DIRECTORY = 8,
+		FILES = 16,
+
+		ALL = 255
+	};
+};
 
 // This is just a really simple template for a GUI that calls some save functions when closed.
 class GuiSettings : public GuiComponent
@@ -18,6 +34,7 @@ public:
 		bool popup = false, // a window over what it belongs to, also when the menus are pages
 		bool tabbedUI = false);
 	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
+	GuiSettings(Window* window, const std::string& title, const char* customButton) : GuiSettings(window, title, std::string(customButton)) { } // (it would be taken as the bool)
 
 	virtual ~GuiSettings(); // just calls save();
 
@@ -81,7 +98,7 @@ public:
 	
 	void addInputTextConfigRow(const std::string& title, const std::string& settingsID, bool password, bool storeInSettings = false, const std::function<void(Window*, std::string/*title*/, std::string /*value*/, const std::function<void(std::string)>& onsave)>& customEditor = nullptr);
   	void addInputTextRow(const std::string& title, const std::string& value, bool password, const std::function<void(Window*, std::string/*title*/, std::string /*value*/, const std::function<void(std::string)>& onsave)>& customEditor = nullptr, const std::function<void(std::string)>& onsave = nullptr);
-	void addFileBrowser(const std::string& title, const std::string& settingsID, GuiFileBrowser::FileTypes type, bool storeInSettings = false);
+	void addFileBrowser(const std::string& title, const std::string& settingsID, FileBrowserTypes::FileTypes type, bool storeInSettings = false);
 	
 	std::shared_ptr<SwitchComponent> addSwitch(const std::string& title, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged = nullptr) { return addSwitch(title, "", settingsID, storeInSettings, onChanged); }
 	std::shared_ptr<SwitchComponent> addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged);
@@ -138,6 +155,13 @@ public:
 
 protected:		
 	virtual void OnTabChanged(int newIndex) { };
+
+	// The last of the buttons, for the menus that have others (they pass "-----" and say when). A page goes back with the
+	// arrow by its title, and does not have it
+	void addBackButton();
+
+	// B, the arrow and the button to go back: a menu can ask before
+	virtual void goBack() { closeAnimated(); }
 
 	MenuComponent mMenu;
 

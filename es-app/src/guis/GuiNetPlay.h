@@ -1,11 +1,7 @@
 #pragma once
 
-#include "GuiComponent.h"
-#include "components/ComponentGrid.h"
-#include "components/ComponentList.h"
 #include "components/BusyComponent.h"
-#include "components/NinePatchComponent.h"
-#include "components/TextComponent.h"
+#include "guis/GuiSettings.h"
 #include <memory>
 #include <unordered_set>
 #include <vector>
@@ -66,7 +62,7 @@ struct LobbyAppEntry
 };
 
 
-class GuiNetPlay : public GuiComponent 
+class GuiNetPlay : public GuiSettings
 {
 public:
 	GuiNetPlay(Window* window);
@@ -74,15 +70,11 @@ public:
 
 	void update(int deltaTime) override;
 	void render(const Transform4x4f &parentTrans) override;
-	void onSizeChanged() override;
-	bool input(InputConfig* config, Input input) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
-
-	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
-	bool onMouseClick(int button, bool pressed, int x, int y);
 
 private:
 	void startRequest();
+	void updateLobby(int deltaTime);
 	
 	bool populateFromJson(const std::string json);
 	bool populateFromLan();
@@ -97,17 +89,6 @@ private:
 
 	int								mLanLobbySocket;
 	int								mLanLobbySocketTimeout;
-
-	NinePatchComponent				mBackground;
-	ComponentGrid					mGrid;
-
-	std::shared_ptr<TextComponent>	mTitle;
-	std::shared_ptr<TextComponent>	mSubtitle;
-
-	std::shared_ptr<ComponentList>	mList;
-
-	std::shared_ptr<ComponentGrid>	mHeaderGrid;
-	std::shared_ptr<ComponentGrid>	mButtonGrid;
 
 	BusyComponent					mBusyAnim;
 

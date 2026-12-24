@@ -985,31 +985,11 @@ msgstr "Obnoviť"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "Aktualizovať nainštalovaný obsah"
 
-msgid "No items"
-msgstr "Žiadne položky"
-
 msgid "MISC"
 msgstr "Rôzne"
 
-msgid "UPDATE"
-msgstr "Aktualizovať"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' pridané do fronty sťahovania"
-
-msgid "REMOVE"
-msgstr "Odstrániť"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "Odinštalovanie pridané do fronty"
-
-msgid "INSTALL"
-msgstr "Nainštalovať"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "Práve v sťahovacej fronte"
 
 msgid "THE BEZEL PROJECT"
 msgstr "Projekt Bezel"
@@ -1778,6 +1758,25 @@ msgstr "Vľavo"
 
 msgid "RIGHT"
 msgstr "Vpravo"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "Práve v sťahovacej fronte"
+
+msgid "No items"
+msgstr "Žiadne položky"
+
+msgid "UPDATE"
+msgstr "Aktualizovať"
+
+msgid "INSTALL"
+msgstr "Nainštalovať"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' pridané do fronty sťahovania"
+
+msgid "REMOVE"
+msgstr "Odstrániť"
 
 msgid "FAVORITE SONGS"
 msgstr "OBĽÚBENÉ PESNIČKY"

@@ -995,31 +995,11 @@ msgstr "AGGIORNA"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "AGGIORNA CONTENUTO INSTALLATO"
 
-msgid "No items"
-msgstr "Nessun elemento"
-
 msgid "MISC"
 msgstr "VARIE"
 
-msgid "UPDATE"
-msgstr "AGGIORNA"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "%s' AGGIUNTO ALLA CODA DOWNLOAD"
-
-msgid "REMOVE"
-msgstr "RIMUOVI"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DISINSTALLAZIONE AGGIUNTA IN CODA"
-
-msgid "INSTALL"
-msgstr "INSTALLA"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ATTUALMENTE IN CODA DOWNLOAD"
 
 msgid "THE BEZEL PROJECT"
 msgstr "IL PROGETTO BEZEL"
@@ -1791,6 +1771,25 @@ msgstr "SINISTRA"
 
 msgid "RIGHT"
 msgstr "DESTRA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ATTUALMENTE IN CODA DOWNLOAD"
+
+msgid "No items"
+msgstr "Nessun elemento"
+
+msgid "UPDATE"
+msgstr "AGGIORNA"
+
+msgid "INSTALL"
+msgstr "INSTALLA"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "%s' AGGIUNTO ALLA CODA DOWNLOAD"
+
+msgid "REMOVE"
+msgstr "RIMUOVI"
 
 msgid "FAVORITE SONGS"
 msgstr "CANZONI PREFERITE"

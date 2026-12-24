@@ -979,31 +979,11 @@ msgstr "REFRESH"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "UPDATE INSTALLED CONTENT"
 
-msgid "No items"
-msgstr "No items"
-
 msgid "MISC"
 msgstr "MISC"
 
-msgid "UPDATE"
-msgstr "UPDATE"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' ADDED TO DOWNLOAD QUEUE"
-
-msgid "REMOVE"
-msgstr "REMOVE"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "UNINSTALLATION ADDED TO QUEUE"
-
-msgid "INSTALL"
-msgstr "INSTALL"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "CURRENTLY IN DOWNLOAD QUEUE"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
@@ -1772,6 +1752,25 @@ msgstr "LEFT"
 
 msgid "RIGHT"
 msgstr "RIGHT"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "CURRENTLY IN DOWNLOAD QUEUE"
+
+msgid "No items"
+msgstr "No items"
+
+msgid "UPDATE"
+msgstr "UPDATE"
+
+msgid "INSTALL"
+msgstr "INSTALL"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' ADDED TO DOWNLOAD QUEUE"
+
+msgid "REMOVE"
+msgstr "REMOVE"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORITE SONGS"

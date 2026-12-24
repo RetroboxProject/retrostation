@@ -37,8 +37,6 @@
 #include <unistd.h>
 #endif
 
-#define WINDOW_WIDTH (float)Math::min(Renderer::getScreenHeight() * 1.125f, Renderer::getScreenWidth() * 0.90f)
-
 // http://lobby.libretro.com/list/
 // Core list :
 // FCEUmm, FB Alpha, MAME 2000, MAME 2003, MAME 2010
@@ -162,70 +160,16 @@ static std::map<std::string, std::string> coreList =
 };
 
 GuiNetPlay::GuiNetPlay(Window* window)
-	: GuiComponent(window), 
+	: GuiSettings(window, _("CONNECT TO NETPLAY"), "-----"),
 	mBusyAnim(window),
-	mBackground(window, ":/frame.png"),
-	mGrid(window, Vector2i(1, 3)),
-	mList(nullptr),
 	mLanLobbySocket(-1),
 	mLanLobbySocketTimeout(0),
 	mPopulateThread(nullptr),
 	mThreadFinished(false)
 {	
-	addChild(&mBackground);
-	addChild(&mGrid);
-
-	// Form background
-	auto theme = ThemeData::getMenuTheme();
-	mBackground.applyMenuBackground(theme->Background);
-
-	// Title
-
-	mHeaderGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(1, 5));
-
-	mTitle = std::make_shared<TextComponent>(mWindow, _("CONNECT TO NETPLAY"), theme->Title.font, theme->Title.color, ALIGN_CENTER);
-	mSubtitle = std::make_shared<TextComponent>(mWindow, _("Select a game lobby to join"), theme->TextSmall.font, theme->TextSmall.color, ALIGN_CENTER);
-	
-	mHeaderGrid->setEntry(mTitle, Vector2i(0, 1), false, true);
-	mHeaderGrid->setEntry(mSubtitle, Vector2i(0, 3), false, true);
-
-	mGrid.setEntry(mHeaderGrid, Vector2i(0, 0), false, true);
-	// Lobby Entries List
-	mList = std::make_shared<ComponentList>(mWindow);
-	mGrid.setEntry(mList, Vector2i(0, 1), true, true, Vector2i(1, 1), GridFlags::BORDER_TOP);
-
-	// Buttons
-	std::vector< std::shared_ptr<ButtonComponent> > buttons;
-	buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("REFRESH"), _("REFRESH"), [this] { startRequest(); }));
-	buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("CLOSE"), _("CLOSE"), [this] { delete this; }));
-
-	mButtonGrid = makeButtonGrid(mWindow, buttons);
-	mGrid.setEntry(mButtonGrid, Vector2i(0, 2), true, false, Vector2i(1,1), GridFlags::BORDER_TOP);
-
-	mGrid.setUnhandledInputCallback([this](InputConfig* config, Input input) -> bool 
-	{
-		if (config->isMappedLike("down", input)) {
-			mGrid.setCursorTo(mList);
-			mList->setCursorIndex(0);
-			return true;
-		}
-		if (config->isMappedLike("up", input)) {
-			mList->setCursorIndex(mList->size() - 1);
-			mGrid.moveCursor(Vector2i(0, 1));
-			return true;
-		}
-		return false;
-	});
-
-	float width = (float)Math::min((int)Renderer::getScreenHeight(), (int)(Renderer::getScreenWidth() * 0.90f));
-
-	// Position & Size
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-	else
-		setSize(WINDOW_WIDTH, Renderer::getScreenHeight() * 0.90f);
-
-	setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
+	mMenu.setSubTitle(_("Select a game lobby to join"));
+	mMenu.addButton(_("REFRESH"), _("REFRESH"), [this] { startRequest(); });
+	addBackButton();
 
 	// Loading
     mBusyAnim.setSize(Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight()));
@@ -235,6 +179,12 @@ GuiNetPlay::GuiNetPlay(Window* window)
 
 GuiNetPlay::~GuiNetPlay()
 {
+	if (mPopulateThread != nullptr)
+	{
+		mPopulateThread->join();
+		delete mPopulateThread;
+	}
+
 	if (mLanLobbySocket >= 0)
 	{
 
@@ -242,31 +192,11 @@ GuiNetPlay::~GuiNetPlay()
 		closesocket(mLanLobbySocket);
 		WSACleanup();
 #else
-		close(mLanLobbySocket);
+		::close(mLanLobbySocket);
 #endif
 
 		mLanLobbySocket = -1;
 	}
-}
-
-void GuiNetPlay::onSizeChanged()
-{
-	GuiComponent::onSizeChanged();
-
-	mBackground.fitTo(mSize, Vector3f::Zero(), Vector2f(-32, -32));
-	
-	mGrid.setSize(mSize);
-	
-	const float titleHeight = mTitle->getFont()->getLetterHeight();
-	const float subtitleHeight = mSubtitle->getFont()->getLetterHeight();
-	const float titleSubtitleSpacing = mSize.y() * 0.03f;
-
-	mGrid.setRowHeight(0, (titleHeight + titleSubtitleSpacing + subtitleHeight + TITLE_VERT_PADDING));
-	mGrid.setRowHeight(2, mButtonGrid->getSize().y());
-
-	mHeaderGrid->setRowHeight(1, titleHeight);
-	mHeaderGrid->setRowHeight(2, titleSubtitleSpacing);
-	mHeaderGrid->setRowHeight(3, subtitleHeight);
 }
 
 void GuiNetPlay::startRequest()
@@ -274,7 +204,7 @@ void GuiNetPlay::startRequest()
 	if (mLobbyRequest != nullptr)
 		return;
 
-	mList->clear();
+	mMenu.clear();
 	mLobbyEntries.clear();
 	mLanEntries.clear();
 
@@ -289,8 +219,12 @@ void GuiNetPlay::startRequest()
 
 void GuiNetPlay::update(int deltaTime)
 {
-	GuiComponent::update(deltaTime);
+	updateLobby(deltaTime);
+	GuiSettings::update(deltaTime); // (the last thing: it may be the end of the menu)
+}
 
+void GuiNetPlay::updateLobby(int deltaTime)
+{
 	if (mLanLobbySocketTimeout < 20000 && mPopulateThread == nullptr) // allow receiving answers from the LAN for 20 seconds
 	{
 		mLanLobbySocketTimeout += deltaTime;
@@ -305,8 +239,8 @@ void GuiNetPlay::update(int deltaTime)
 		{
 			populateList();
 
-			if (mList->size() != 0)
-				mList->setCursorIndex(0, true);
+			if (mMenu.size() != 0)
+				mMenu.getList()->setCursorIndex(0, true);
 
 			mLobbyRequest.reset();
 
@@ -477,21 +411,9 @@ void GuiNetPlay::lanLobbyRequest()
 #endif	
 }
 
-bool GuiNetPlay::input(InputConfig* config, Input input)
-{
-	if (config->isMappedTo(BUTTON_BACK, input) && input.value != 0)
-	{
-		delete this;
-		return true;
-	}
-
-	return GuiComponent::input(config, input);
-}
-
 std::vector<HelpPrompt> GuiNetPlay::getHelpPrompts()
 {
-	std::vector<HelpPrompt> prompts = mGrid.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	std::vector<HelpPrompt> prompts = GuiSettings::getHelpPrompts();
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("LAUNCH")));
 	return prompts;
 }
@@ -717,7 +639,7 @@ bool GuiNetPlay::populateList()
 
 	if (mLanEntries.size())
 	{
-		mList->addGroup(_("LAN GAMES"), true);
+		mMenu.addGroup(_("LAN GAMES"), true);
 
 		for (auto game : mLanEntries)
 		{
@@ -730,7 +652,7 @@ bool GuiNetPlay::populateList()
 			if (game.fileData != nullptr)
 				row.makeAcceptInputHandler([this, game] { launchGame(game); });
 
-			mList->addRow(std::move(row));
+			mMenu.addRow(row);
 		}
 	}
 
@@ -745,9 +667,9 @@ bool GuiNetPlay::populateList()
 		if (!groupAvailable)
 		{
 			if (netPlayShowMissingGames)
-				mList->addGroup(_("AVAILABLE GAMES"), true);
+				mMenu.addGroup(_("AVAILABLE GAMES"), true);
 			else 
-				mList->addGroup(_("ONLINE GAMES"), true);
+				mMenu.addGroup(_("ONLINE GAMES"), true);
 
 			groupAvailable = true;
 		}
@@ -758,7 +680,7 @@ bool GuiNetPlay::populateList()
 		if (game.fileData != nullptr)
 			row.makeAcceptInputHandler([this, game] { launchGame(game); });
 
-		mList->addRow(std::move(row));
+		mMenu.addRow(row);
 	}
 
 	if (netPlayShowMissingGames)
@@ -772,25 +694,23 @@ bool GuiNetPlay::populateList()
 
 			if (!groupUnavailable)
 			{
-				mList->addGroup(_("UNAVAILABLE GAMES"), true);
+				mMenu.addGroup(_("UNAVAILABLE GAMES"), true);
 				groupUnavailable = true;
 			}
 
 			ComponentListRow row;
 			row.addElement(std::make_shared<NetPlayLobbyListEntry>(mWindow, game), true);
-			mList->addRow(std::move(row));
+			mMenu.addRow(row);
 		}
 	}
 
-	if (mList->size() == 0)
+	if (mMenu.size() == 0)
 	{
 		ComponentListRow row;
 		auto empty = std::make_shared<TextComponent>(mWindow);
 		empty->setText(_("NO GAMES FOUND"));
 		row.addElement(empty, true);
-		mList->addRow(std::move(row));
-
-		mGrid.moveCursor(Vector2i(0, 1));
+		mMenu.addRow(row);
 	}
 
 	return true;
@@ -1087,23 +1007,4 @@ bool GuiNetPlay::coreExists(FileData* file, std::string core_name)
 				return true;
 
 	return false;
-}
-
-bool GuiNetPlay::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
-{
-	if (pResult) pResult->push_back(this); // Always return this as it's a fake fullscreen, so we always have click events
-	GuiComponent::hitTest(x, y, parentTransform, pResult);
-	return true;
-}
-
-
-bool GuiNetPlay::onMouseClick(int button, bool pressed, int x, int y)
-{
-	if (pressed && button == 1 && !mBackground.isMouseOver())
-	{
-		delete this;
-		return true;
-	}
-
-	return (button == 1);
 }

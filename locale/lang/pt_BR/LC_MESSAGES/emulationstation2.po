@@ -983,31 +983,11 @@ msgstr "ATUALIZAR"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "ATUALIZAR CONTEÚDO INSTALADO"
 
-msgid "No items"
-msgstr "Não há itens nesta visualização"
-
 msgid "MISC"
 msgstr "DIVERSOS"
 
-msgid "UPDATE"
-msgstr "ATUALIZAR"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' ADICIONADO A FILA DE TRANSFERÊNCIAS"
-
-msgid "REMOVE"
-msgstr "REMOVER"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "DESINSTALAÇÃO ADICIONADA À FILA"
-
-msgid "INSTALL"
-msgstr "INSTALAR"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "NA FILA PARA BAIXAR"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROJETO BEZEL (MOLDURAS)"
@@ -1782,6 +1762,25 @@ msgstr "ESQUERDA"
 
 msgid "RIGHT"
 msgstr "DIREITA"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "NA FILA PARA BAIXAR"
+
+msgid "No items"
+msgstr "Não há itens nesta visualização"
+
+msgid "UPDATE"
+msgstr "ATUALIZAR"
+
+msgid "INSTALL"
+msgstr "INSTALAR"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' ADICIONADO A FILA DE TRANSFERÊNCIAS"
+
+msgid "REMOVE"
+msgstr "REMOVER"
 
 msgid "FAVORITE SONGS"
 msgstr "MÚSICAS FAVORITAS"

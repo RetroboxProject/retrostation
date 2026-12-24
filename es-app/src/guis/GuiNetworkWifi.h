@@ -2,9 +2,8 @@
 
 #if defined(HAVE_NETWORKMANAGER)
 
-#include "GuiComponent.h"
 #include "NetworkManagerClient.h"
-#include "components/MenuComponent.h"
+#include "guis/GuiSettings.h"
 
 #include <functional>
 #include <string>
@@ -12,14 +11,11 @@
 
 // List of the Wi-Fi networks in range: join one (asking for the password when it needs
 // one), disconnect from it or forget it. Talks to NetworkManager directly.
-class GuiNetworkWifi : public GuiComponent
+class GuiNetworkWifi : public GuiSettings
 {
 public:
 	// onChanged is called after something changed (joined, disconnected, forgotten).
 	GuiNetworkWifi(Window* window, const std::function<void()>& onChanged);
-
-	bool input(InputConfig* config, Input input) override;
-	std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:
 	void load(const std::vector<NetworkManager::AccessPoint>& networks);
@@ -31,7 +27,6 @@ private:
 	void forget(const std::string& ssid);
 	void finished(bool ok, const std::string& failureText, const std::string& error);
 
-	MenuComponent mMenu;
 	std::function<void()> mOnChanged;
 	bool mWaitingLoad;
 };

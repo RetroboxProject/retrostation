@@ -1,17 +1,14 @@
 #pragma once
 
-#include "GuiComponent.h"
-#include "components/MenuComponent.h"
+#include "guis/GuiSettings.h"
 #include "components/BusyComponent.h"
 
 #include <thread>
 
-class GuiBluetoothDevices : public GuiComponent
+class GuiBluetoothDevices : public GuiSettings
 {
 public:
 	GuiBluetoothDevices(Window* window);
-	bool input(InputConfig* config, Input input) override;
-	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:
 	bool	load();
@@ -20,7 +17,6 @@ private:
 	void	onConnectDevice(const std::string& id);
 	void	onDisconnectDevice(const std::string& id);
 
-	MenuComponent mMenu;
 
 	std::function<void(std::string)> mSaveFunction;
 

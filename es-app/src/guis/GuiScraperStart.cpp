@@ -15,7 +15,7 @@
 #include "views/gamelist/IGameListView.h"
 
 GuiScraperStart::GuiScraperStart(Window* window)
-	: GuiSettings(window, _("SCRAPER"), true)
+	: GuiSettings(window, _("SCRAPER"), "-----", nullptr, false, true)
 {
 	addTab(_("SCRAPE"));
 	addTab(_("RESOURCES"));
@@ -25,11 +25,6 @@ GuiScraperStart::GuiScraperStart(Window* window)
 	loadActivePage();
 
 	onFinalize([] { Settings::getInstance()->saveFile(); });
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
-		mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-	else
-		mMenu.setPosition((mSize.x() - mMenu.getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
 }
 
 void GuiScraperStart::loadActivePage()
@@ -53,7 +48,7 @@ void GuiScraperStart::loadActivePage()
 		break;
 	}
 
-	mMenu.addButton(_("BACK"), _("go back"), [this] { close(); });
+	addBackButton();
 }
 
 void GuiScraperStart::loadScrapPage() 
@@ -315,33 +310,4 @@ std::queue<ScraperSearchParams> GuiScraperStart::getSearches(std::vector<SystemD
 	}
 
 	return queue;
-}
-
-bool GuiScraperStart::input(InputConfig* config, Input input)
-{
-	bool consumed = GuiSettings::input(config, input);
-	if (consumed)
-		return true;
-
-	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{
-		close();
-		return true;
-	}
-
-	if (config->isMappedTo(GuiSettings::closeButton(), input) && input.value != 0)
-	{
-		// close everything
-		ViewController::closeMenus(mWindow);
-	}
-
-	return false;
-}
-
-std::vector<HelpPrompt> GuiScraperStart::getHelpPrompts()
-{
-	std::vector<HelpPrompt> prompts;
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-	prompts.push_back(HelpPrompt(GuiSettings::closeButton(), _("CLOSE")));
-	return prompts;
 }

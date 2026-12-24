@@ -990,31 +990,11 @@ msgstr "YENİLE"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "KURULU İÇERİĞİ GÜNCELLE"
 
-msgid "No items"
-msgstr "Öğe yok"
-
 msgid "MISC"
 msgstr "ÇEŞİTLİ"
 
-msgid "UPDATE"
-msgstr "GÜNCELLE"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "'%s' İNDİRME KUYRUĞUNA EKLENDİ"
-
-msgid "REMOVE"
-msgstr "KALDIR"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "KALDIRMA KUYRUĞA EKLENDİ"
-
-msgid "INSTALL"
-msgstr "KUR"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "ŞU ANDA İNDİRME KUYRUĞUNDA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "ÇERÇEVE PROJESİ"
@@ -1785,6 +1765,25 @@ msgstr "SOL"
 
 msgid "RIGHT"
 msgstr "SAĞ"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "ŞU ANDA İNDİRME KUYRUĞUNDA"
+
+msgid "No items"
+msgstr "Öğe yok"
+
+msgid "UPDATE"
+msgstr "GÜNCELLE"
+
+msgid "INSTALL"
+msgstr "KUR"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "'%s' İNDİRME KUYRUĞUNA EKLENDİ"
+
+msgid "REMOVE"
+msgstr "KALDIR"
 
 msgid "FAVORITE SONGS"
 msgstr "FAVORİ ŞARKILAR"

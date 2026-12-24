@@ -978,31 +978,11 @@ msgstr "새로고침"
 msgid "UPDATE INSTALLED CONTENT"
 msgstr "설치된 컨텐츠 업데이트"
 
-msgid "No items"
-msgstr "항목 없음"
-
 msgid "MISC"
 msgstr "기타"
 
-msgid "UPDATE"
-msgstr "업데이트"
-
-#, c-format
-msgid "'%s' ADDED TO DOWNLOAD QUEUE"
-msgstr "다운로드 대기열에 '%s'가 추가됨"
-
-msgid "REMOVE"
-msgstr "제거"
-
 msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr "대기열에 제거가 추가됨"
-
-msgid "INSTALL"
-msgstr "설치"
-
-#, c-format
-msgid "CURRENTLY IN DOWNLOAD QUEUE"
-msgstr "현재 다운로드 대기열"
 
 msgid "THE BEZEL PROJECT"
 msgstr "베젤 프로젝트"
@@ -1771,6 +1751,25 @@ msgstr "왼쪽"
 
 msgid "RIGHT"
 msgstr "오른쪽"
+
+msgid "CURRENTLY IN DOWNLOAD QUEUE"
+msgstr "현재 다운로드 대기열"
+
+msgid "No items"
+msgstr "항목 없음"
+
+msgid "UPDATE"
+msgstr "업데이트"
+
+msgid "INSTALL"
+msgstr "설치"
+
+#, c-format
+msgid "'%s' ADDED TO DOWNLOAD QUEUE"
+msgstr "다운로드 대기열에 '%s'가 추가됨"
+
+msgid "REMOVE"
+msgstr "제거"
 
 msgid "FAVORITE SONGS"
 msgstr "좋아하는 노래"
