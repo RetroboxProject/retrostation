@@ -6,7 +6,6 @@
 #include "components/TextEditComponent.h"
 #include "UiMetrics.h"
 
-#include <SDL_hints.h>
 #include <SDL_keyboard.h>
 
 // Whether it is written with a keyboard that comes over the screen
@@ -18,10 +17,8 @@ static const bool SOFT_KEYBOARD = false;
 
 GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, const std::string& initValue, 
 	const std::function<void(const std::string&)>& okCallback, bool multiLine, const char* acceptBtnText)
-	: GuiTextEditPopupBase(window, title, initValue, multiLine, 3)
+	: GuiTextEditPopupBase(window, title, initValue, multiLine, 3, false)
 {
-	SDL_SetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD, "1");
-
 	std::vector< std::shared_ptr<ButtonComponent> > buttons;
 	buttons.push_back(std::make_shared<ButtonComponent>(mWindow, acceptBtnText, acceptBtnText, [this, okCallback] { okCallback(mText->getValue()); delete this; }));
 	buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("RESET"), _("RESET"), [this, okCallback] { okCallback(""); delete this; }));

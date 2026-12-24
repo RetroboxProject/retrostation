@@ -2,10 +2,19 @@
 
 #include "utils/StringUtil.h"
 
-GuiTextEditPopupBase::GuiTextEditPopupBase(Window* window, const std::string& title, const std::string& initValue, bool multiLine, int gridRows)
+#ifdef __ANDROID__
+#include <SDL_hints.h>
+#endif
+
+GuiTextEditPopupBase::GuiTextEditPopupBase(Window* window, const std::string& title, const std::string& initValue, bool multiLine, int gridRows, bool ownKeyboard)
 	: GuiComponent(window), mBackground(window, ":/frame.png"), mGrid(window, Vector2i(1, gridRows)), mMultiLine(multiLine)
 {
 	setTag("popup");
+
+#ifdef __ANDROID__
+	// The keyboard of the system opens unless the window has its own (the SDL of some Linux distributions does not have this yet)
+	SDL_SetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD, ownKeyboard ? "0" : "1");
+#endif
 
 	auto theme = ThemeData::getMenuTheme();
 	mBackground.applyMenuBackground(theme->Background);

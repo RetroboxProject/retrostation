@@ -12,7 +12,7 @@
 class GuiTextEditPopupBase : public GuiComponent
 {
 protected:
-	GuiTextEditPopupBase(Window* window, const std::string& title, const std::string& initValue, bool multiLine, int gridRows);
+	GuiTextEditPopupBase(Window* window, const std::string& title, const std::string& initValue, bool multiLine, int gridRows, bool ownKeyboard);
 
 	NinePatchComponent mBackground;
 	ComponentGrid mGrid;
