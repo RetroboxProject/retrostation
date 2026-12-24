@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <ctime>
 #include "utils/FileSystemUtil.h"
+#include "watchers/BatteryLevelWatcher.h"
 
 #include <algorithm>
 
@@ -24,10 +25,23 @@ namespace
 	unsigned int activityColor(bool light) { return light ? 0x2563D8FF : 0x8DB4FFFF; }
 	unsigned int hotkeyColor(bool light) { return light ? 0xC83C3CFF : 0xFF9B9BFF; }
 
+	// Red when little is left, green when it is full and plugged in, and as the rest of the line if not
+	unsigned int batteryColor(bool light)
+	{
+		const auto battery = BatteryLevelWatcher::current();
+		if (battery.isCharging && battery.level >= 100)
+			return light ? 0x1E8E3EFF : 0x5EDC7AFF;
+		if (!battery.isCharging && battery.level <= 15)
+			return light ? 0xC62828FF : 0xFF5A5AFF;
+
+		return statusColor(light);
+	}
+
 	// The overlay's status line (retrobox-overlay, src/ui/panel.rs), in the fractions of its unit
 	const float OVERLAY_FONT = 0.0183f;   // FONT_SIZE_SMALL
 	const float STATUS_SCALE = 1.25f;     // the status line is larger than the small text
 	const float ICON_SCALE = 1.35f;       // the icons, relative to the capitals
+	const float BATTERY_SCALE = 1.25f;    // the battery, relative to the icons (it is wide: it only takes half of its square)
 	const float LETTER_HEIGHT = 0.7f;     // of the size of the font
 	const float HALF_DIGIT = 0.355f;      // half the height of the digits, relative to the font's size
 	const float LINE_SPACING = 1.5f;
@@ -130,7 +144,7 @@ void StatusBar::update(int deltaTime)
 		mClock->setColor(color);
 		mMeridiem->setFont(Font::get((int)std::round(mFontSize * MERIDIEM_SCALE), statusFontPath()));
 		mMeridiem->setColor(color);
-		mBatteryIcon->setOverlayStyle((int)mIconSize, color);
+		mBatteryIcon->setMaxSize(std::round(mIconSize * BATTERY_SCALE), std::round(mIconSize * BATTERY_SCALE));
 		mNetwork->setColorShift(color);
 		mPads->setColorShift(color);
 		mPads->setActivityColor(activityColor(light));
@@ -162,6 +176,7 @@ void StatusBar::update(int deltaTime)
 
 	mPads->update(deltaTime);
 	mBatteryIcon->update(deltaTime);
+	mBatteryIcon->setColorShift(batteryColor(light));
 	mBatteryText->update(deltaTime);
 	mNetwork->update(deltaTime);
 
@@ -234,9 +249,9 @@ void StatusBar::layout()
 			mBatteryText->setSize(textW, mRow);
 		}
 
-		const float iconWidth = std::round(mIconSize * 29.5f / 24.0f);
-		next(iconWidth);
-		mBatteryIcon->setPosition(std::round(x), std::round(mCenterY - mIconSize / 2.0f)); // (in whole pixels: it is made at its size)
+		const float side = std::round(mIconSize * BATTERY_SCALE);
+		next(side);
+		mBatteryIcon->setPosition(std::round(x), std::round(mCenterY - side / 2.0f)); // (in whole pixels: it is made at its size)
 	}
 
 	if (mNetwork->isVisible())
