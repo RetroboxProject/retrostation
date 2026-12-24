@@ -5243,9 +5243,6 @@ msgstr "AFEGIR DRECERA D'APLICACIÓ"
 msgid "WALLPAPERS"
 msgstr "FONS DE PANTALLA"
 
-msgid "HOME NAME"
-msgstr "NOM DE HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "FONS DEL SISTEMA"
 
@@ -5936,6 +5933,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NOM DE HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "OPCIONS AVANÇADES DEL JOC"

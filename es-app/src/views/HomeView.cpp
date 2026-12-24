@@ -17,8 +17,6 @@ HomeView::HomeView(Window* window)
 
 	mEditHint = std::unique_ptr<TextComponent>(new TextComponent(window));
 
-	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mTitle->setText(_("HOME"));
 	mInfoName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mInfoDetail = std::unique_ptr<TextComponent>(new TextComponent(window));
 
@@ -237,10 +235,6 @@ void HomeView::relayout()
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
 	mEditHint->setSize((float)viewport().w - editRowHeight() * 1.3f, editRowHeight()); // (the button + is at the end)
-
-	// the name of the dashboard, where the chips of the drawer are
-	applyTitle();
-	placeTitle(mTitle.get());
 
 	relayoutInfo();
 
@@ -852,13 +846,6 @@ void HomeView::refreshRunning()
 
 	mRunningKey = key;
 	relayoutTiles();
-}
-
-// The name of Home at the top of the dashboard: the one the user gave it, or "HOME"
-void HomeView::applyTitle()
-{
-	const std::string name = Settings::getInstance()->getString("HomeTitle");
-	mTitle->setText(name.empty() ? _("HOME") : name);
 }
 
 // Coming back to Home costs nothing when nothing changed (the running game is followed by refreshRunning)

@@ -5249,9 +5249,6 @@ msgstr "AÑADIR UNA APLICACIÓN"
 msgid "WALLPAPERS"
 msgstr "FONDOS DE PANTALLA"
 
-msgid "HOME NAME"
-msgstr "NOMBRE DE HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "FONDO DEL SISTEMA"
 
@@ -5943,6 +5940,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hace %d segundo"
 msgstr[1] "hace %d segundos"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NOMBRE DE HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "OPCIONES AVANZADAS"

@@ -5248,9 +5248,6 @@ msgstr "GEHITU APLIKAZIO-LASTERBIDEA"
 msgid "WALLPAPERS"
 msgstr "HORMA-PAPERAK"
 
-msgid "HOME NAME"
-msgstr "HOMEREN IZENA"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "SISTEMAREN HORMA-PAPERA"
 
@@ -5941,6 +5938,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
+
+#~ msgid "HOME NAME"
+#~ msgstr "HOMEREN IZENA"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "JOKOAREN AUKERA AURRERATUAK"

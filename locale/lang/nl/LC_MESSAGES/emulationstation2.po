@@ -5257,9 +5257,6 @@ msgstr "SNELKOPPELING NAAR APP TOEVOEGEN"
 msgid "WALLPAPERS"
 msgstr "ACHTERGRONDEN"
 
-msgid "HOME NAME"
-msgstr "NAAM VAN HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "ACHTERGROND VAN HET SYSTEEM"
 
@@ -5952,6 +5949,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NAAM VAN HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "GEAVANCEERDE SPELOPTIES"

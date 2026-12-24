@@ -18,23 +18,6 @@ void HomeView::openOptions()
 
 	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); });
 
-	// what Home is called at the top of the dashboard
-	s->addEntry(_("HOME NAME"), true, [this]
-	{
-		auto set = [this](const std::string& name)
-		{
-			Settings::getInstance()->setString("HomeTitle", name);
-			Settings::getInstance()->saveFile();
-			applyTitle();
-		};
-
-		const std::string current = Settings::getInstance()->getString("HomeTitle");
-		if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("HOME NAME"), current, set, false));
-		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("HOME NAME"), current, set, false));
-	});
-
 	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
 	mWindow->pushGui(s);

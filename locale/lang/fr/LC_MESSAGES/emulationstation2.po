@@ -5252,9 +5252,6 @@ msgstr "AJOUTER UN RACCOURCI D’APPLICATION"
 msgid "WALLPAPERS"
 msgstr "FONDS D’ÉCRAN"
 
-msgid "HOME NAME"
-msgstr "NOM DE HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "FOND D’ÉCRAN DU SYSTÈME"
 
@@ -5946,6 +5943,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Il y a %d seconde"
 msgstr[1] "Il y a %d secondes"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NOM DE HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "CONFIGURATION AVANCÉE DU JEU"

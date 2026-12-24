@@ -5226,9 +5226,6 @@ msgstr "DODAJ SKRÓT DO APLIKACJI"
 msgid "WALLPAPERS"
 msgstr "TAPETY"
 
-msgid "HOME NAME"
-msgstr "NAZWA HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "TAPETA SYSTEMU"
 
@@ -5928,6 +5925,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekundę temu"
 msgstr[1] "%d sekundy temu"
 msgstr[2] "%d sekund temu"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NAZWA HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "ZAAWANSOWANE OPCJE GRY"

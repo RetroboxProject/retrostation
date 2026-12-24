@@ -22,8 +22,6 @@
 #include "guis/GuiFileBrowser.h"
 #include "guis/GuiTileArtPicker.h"
 #include "guis/GuiSideMenu.h"
-#include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "scrapers/TileArtScrape.h"
 #include "views/ImagoPalette.h"
 #include "views/WallpaperPatterns.h"

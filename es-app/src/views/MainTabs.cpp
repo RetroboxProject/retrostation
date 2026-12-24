@@ -9,7 +9,6 @@
 #include "Window.h"
 #include "components/ImageComponent.h"
 #include "components/MenuComponent.h"
-#include "components/TextComponent.h"
 #include "Paths.h"
 #include "utils/FileSystemUtil.h"
 #include <map>
@@ -43,16 +42,6 @@ unsigned int menuSelectionTextColor()
 		return text;
 
 	return luma(background, 0x101010FF) > 0.5f ? 0x000000FF : 0xFFFFFFFF;
-}
-
-void placeTitle(TextComponent* title)
-{
-	title->setFont(UiMetrics::titleFont());
-	title->setColor(statusTextColor(lightScheme()));
-	title->setHorizontalAlignment(ALIGN_LEFT);
-	title->setVerticalAlignment(ALIGN_CENTER);
-	title->setPosition(UiMetrics::pageMargin(), UiMetrics::titleTop());
-	title->setSize(Renderer::getScreenWidth() * 0.5f, UiMetrics::titleHeight());
 }
 
 unsigned int menuPanelColor()

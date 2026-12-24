@@ -5195,9 +5195,6 @@ msgstr ""
 msgid "WALLPAPERS"
 msgstr ""
 
-msgid "HOME NAME"
-msgstr ""
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr ""
 

@@ -5281,9 +5281,6 @@ msgstr "APP-VERKNÜPFUNG HINZUFÜGEN"
 msgid "WALLPAPERS"
 msgstr "HINTERGRUNDBILDER"
 
-msgid "HOME NAME"
-msgstr "NAME VON HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "HINTERGRUNDBILD DES SYSTEMS"
 
@@ -5979,6 +5976,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d Sekunde her"
 msgstr[1] "%d Sekunden her"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NAME VON HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "ERWEITERTE SPIELOPTIONEN"

@@ -5226,9 +5226,6 @@ msgstr "ENGADIR ATALLO DE APLICACIÓN"
 msgid "WALLPAPERS"
 msgstr "FONDOS DE PANTALLA"
 
-msgid "HOME NAME"
-msgstr "NOME DE HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "FONDO DO SISTEMA"
 
@@ -5919,6 +5916,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hai %d segundo"
 msgstr[1] "hai %d segundos"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NOME DE HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "OPCIÓNS AVANZADAS DO XOGO"

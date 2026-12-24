@@ -5223,9 +5223,6 @@ msgstr "AGGIUNGI COLLEGAMENTO A UN'APPLICAZIONE"
 msgid "WALLPAPERS"
 msgstr "SFONDI"
 
-msgid "HOME NAME"
-msgstr "NOME DI HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "SFONDO DEL SISTEMA"
 
@@ -5918,6 +5915,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d secondo fa"
 msgstr[1] "%d secondi fa"
+
+#~ msgid "HOME NAME"
+#~ msgstr "NOME DI HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "OPZIONI AVANZATE GIOCO"

@@ -5217,9 +5217,6 @@ msgstr "ДОБАВИТЬ ЯРЛЫК ПРИЛОЖЕНИЯ"
 msgid "WALLPAPERS"
 msgstr "ОБОИ"
 
-msgid "HOME NAME"
-msgstr "НАЗВАНИЕ HOME"
-
 msgid "WALLPAPER OF THE SYSTEM"
 msgstr "ОБОИ СИСТЕМЫ"
 
@@ -5918,6 +5915,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "HOME NAME"
+#~ msgstr "НАЗВАНИЕ HOME"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ ИГРЫ"

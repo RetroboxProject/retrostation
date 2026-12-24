@@ -143,7 +143,6 @@ private:
 	void addTile(const HomeLayout::Tile& tile);
 	void removeSelectedTile();
 	void openFreeCellMenu();
-	void applyTitle();
 	static FileData* lastPlayedGame();
 	void stepDirection(int dx, int dy);
 	int tileAtCell(int col, int row) const;
@@ -239,7 +238,6 @@ private:
 	bool mLoaded = false;
 	size_t mSourceStamp = 0;      // what the apps were loaded from: they are loaded again only when it changes
 	std::unique_ptr<TextComponent> mEditHint;
-	std::unique_ptr<TextComponent> mTitle;      // what the dashboard is called, at the top
 	std::unique_ptr<TextComponent> mInfoName;   // what the selected shortcut is, at the foot of the screen
 	std::unique_ptr<TextComponent> mInfoDetail;
 	std::string mInfoKey;

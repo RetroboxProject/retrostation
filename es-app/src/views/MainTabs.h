@@ -9,7 +9,6 @@
 #include <string>
 #include <vector>
 
-class TextComponent;
 
 // The sections the main screen is made of (see ViewController)
 enum MainTab
@@ -132,8 +131,5 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 // A soft shadow around a panel that is lit from above, so it falls a little below it: `reach` is how far it spreads at the sides
 // (half of that above, and once and a half below) and `strength` (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
 void drawShadow(float x, float y, float w, float h, float radius, float reach = -1, float strength = 0.2f);
-
-// The title of Home (the other screens have a PageHeader)
-void placeTitle(TextComponent* title);
 
 #endif // ES_APP_VIEWS_MAIN_TABS_H
