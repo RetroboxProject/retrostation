@@ -401,7 +401,7 @@ void HomeView::unpinShortcut(FileData* game)
 // Where the button + is: at the end of the row of the title
 Renderer::Rect HomeView::plusRect() const
 {
-	const int size = (int)UiMetrics::titleHeight();
+	const int size = (int)editRowHeight();
 	const Renderer::Rect view = viewport();
 	return Renderer::Rect(view.x + view.w - size, (int)UiMetrics::titleTop(), size, size);
 }

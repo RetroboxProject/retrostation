@@ -76,6 +76,8 @@ StatsView::StatsView(Window* window)
 	: GuiComponent(window), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0), mScroll(0), mTarget(0)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("STATISTICS"), [this] { close(); }));
+	addChild(mHeader.get());
 	rebuild();
 }
 
@@ -217,10 +219,7 @@ void StatsView::rebuild()
 
 	// what the numbers are about
 	const std::string scope = mFilter == 0 ? _("ALL SYSTEMS") : Utils::String::toUpper(mSystems[mFilter - 1]->getFullName());
-	mTexts.emplace_back(new TextComponent(mWindow));
-	mTexts.back()->setText(_("STATISTICS"));
-	placeTitle(mTexts.back().get());
-	addText(scope + "  -  " + _("TOP") + " " + std::to_string(mTop), W * 0.3f, UiMetrics::titleTop(), W - W * 0.3f - margin, UiMetrics::titleHeight(), H * 0.025f, ALIGN_RIGHT, text);
+	mHeader->setDetail(scope + "  -  " + _("TOP") + " " + std::to_string(mTop));
 
 	// the big numbers, on solid colors
 	struct Big { unsigned int color; std::string head; std::string value; std::string foot; };
@@ -252,7 +251,7 @@ void StatsView::rebuild()
 
 	// the lists: they scroll in the room that is left under the numbers
 	mAreaY = rowOneY + rowOneH + gap;
-	mAreaH = UiMetrics::pageBottom() - gap - mAreaY;
+	mAreaH = UiMetrics::pageBottom() - mAreaY;
 
 	std::vector<GameStat> byTime = games;
 	std::stable_sort(byTime.begin(), byTime.end(), [](const GameStat& a, const GameStat& b) { return a.seconds > b.seconds; });
@@ -290,9 +289,9 @@ void StatsView::rebuild()
 	mLine = H * 0.06f;
 	const float headH = H * 0.07f;
 	const float lineText = std::min(mLine * 0.5f, W * 0.017f);
-	// the panels reach the foot of the area (more when the lists are longer: then they scroll)
-	const float panelH = std::max(headH + rows * mLine + mLine * 0.3f, mAreaH);
-	mContentH = panelH;
+	// the panels reach the foot of the area, but for a gap (more when the lists are longer: then they scroll)
+	const float panelH = std::max(headH + rows * mLine + mLine * 0.3f, mAreaH - gap);
+	mContentH = panelH + gap;
 
 	auto panel = [&](int i, const std::string& head)
 	{
@@ -311,8 +310,10 @@ void StatsView::rebuild()
 			addBox(x, y + mLine * 0.78f, w, mLine * 0.1f, (text & 0xFFFFFF00) | 0x28);
 			addBox(x, y + mLine * 0.78f, w * fraction, mLine * 0.1f, bar);
 		}
-		addText(name, x, y, w * 0.66f, mLine * 0.74f, lineText, ALIGN_LEFT, text);
-		addText(value, x + w * 0.66f, y, w * 0.34f, mLine * 0.74f, lineText, ALIGN_RIGHT, soft);
+		// (the value is always whole: the name has what is left)
+		const float valueW = std::ceil(Font::get((int)lineText)->sizeText(value).x()) + 1.0f;
+		addText(name, x, y, w - valueW - w * 0.04f, mLine * 0.74f, lineText, ALIGN_LEFT, text);
+		addText(value, x + w - valueW, y, valueW, mLine * 0.74f, lineText, ALIGN_RIGHT, soft);
 	};
 
 	panel(0, _("MOST PLAYED"));
@@ -436,7 +437,7 @@ void StatsView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(trans, mSize.x(), mSize.y());
+	mHeader->render(trans);
 
 	auto drawBox = [&](const Transform4x4f& t, const Box& box)
 	{
@@ -458,7 +459,7 @@ void StatsView::render(const Transform4x4f& parentTrans)
 	// the lists, cut at the room they scroll in
 	Transform4x4f area = trans;
 	area.translate(Vector3f(0.0f, mAreaY - mScroll, 0.0f));
-	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)(trans.translation().y() + mAreaY), (int)mSize.x(), (int)mAreaH));
+	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)(trans.translation().y() + mAreaY - uiLine()), (int)mSize.x(), (int)(mAreaH + uiLine()))); // (with the edge of the shadows)
 
 	for (const Box& box : mScrollBoxes)
 		drawBox(area, box);

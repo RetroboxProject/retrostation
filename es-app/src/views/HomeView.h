@@ -6,6 +6,7 @@
 #include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
+#include "UiMetrics.h"
 #include "views/MainTabs.h"
 #include "MultiStateInput.h"
 #include "components/ImageComponent.h"
@@ -114,6 +115,7 @@ private:
 	void move(int dx, int dy);
 
 	// geometry
+	static float editRowHeight() { return UiMetrics::titleTop() * 0.727f; } // the row over the tiles: what to do in the edit mode
 	Renderer::Rect viewport() const;
 	float cellSize() const;          // dashboard: one cell
 	float contentExtent() const;     // the scrolled dimension

@@ -44,9 +44,10 @@ void GuiMobileConfig::show(Window* window)
 }
 
 GuiMobileConfig::GuiMobileConfig(Window* window, std::unique_ptr<MobileConfigServer> server)
-	: GuiComponent(window), mServer(std::move(server)), mCodeSize(0)
+	: GuiComponent(window), mHeader(window, _("CONFIGURE FROM YOUR PHONE"), [this] { close(); }), mServer(std::move(server)), mCodeSize(0)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	addChild(&mHeader);
 
 	mStatus = _("Waiting for your phone...");
 	mServer->setOnApplied([this](int changed)
@@ -75,14 +76,18 @@ void GuiMobileConfig::buildCode()
 	}
 }
 
+// (the server stops with this screen: the page does not load any more)
+void GuiMobileConfig::close()
+{
+	delete this;
+}
+
 bool GuiMobileConfig::input(InputConfig* config, Input input)
 {
 	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OK, input)))
 	{
 		Sound::navigation(Sound::Nav::Back);
-
-		// (the server stops with this screen: the page does not load any more)
-		delete this;
+		close();
 		return true;
 	}
 
@@ -94,25 +99,18 @@ void GuiMobileConfig::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(trans, mSize.x(), mSize.y(), mSize.y() * 0.15f);
+	mHeader.render(trans);
 
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
 	const unsigned int color = theme->Text.color;
 	const std::string fontPath = theme->Text.font->getPath();
 
-	auto titleFont = Font::get((int)(H * 0.042f), fontPath);
 	auto textFont = Font::get((int)(H * 0.03f), fontPath);
 	auto smallFont = Font::get((int)(H * 0.022f), fontPath);
 
-	TextComponent title(mWindow, _("CONFIGURE FROM YOUR PHONE"), titleFont, color, ALIGN_CENTER);
-	title.setPosition(0, H * 0.085f);
-	title.setSize(W, H * 0.06f);
-	title.setVerticalAlignment(ALIGN_CENTER);
-	title.render(trans);
-
 	TextComponent hint(mWindow, _("Scan the code with your phone, connected to the same network as this one."), textFont, faintText(0xC0), ALIGN_CENTER);
-	hint.setPosition(W * 0.1f, H * 0.15f);
+	hint.setPosition(W * 0.1f, H * 0.175f);
 	hint.setSize(W * 0.8f, 0);
 	hint.render(trans);
 

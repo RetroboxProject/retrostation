@@ -142,23 +142,21 @@ void MenuComponent::applyPageStyle()
 			text->setPadding(mPageStyle ? Vector4f::Zero() : Vector4f(windowPadding(), 0.0f, windowPadding(), 0.0f));
 		}
 
-	mTitle->setFont(ThemeData::getMenuTheme()->Title.font);
+	mTitle->setFont(mPageStyle ? UiMetrics::titleFont() : ThemeData::getMenuTheme()->Title.font);
 	if (mBackButton != nullptr)
 		mBackButton->setVisible(mPageStyle);
 	if (mPageStyle)
 	{
 		// (after the button to go back, and from the middle of the header to the one of the row of the title)
-		const float row = UiMetrics::pageTitleHeight(mTitle->getFont());
-		float left = 0.0f;
+		const float row = UiMetrics::titleHeight();
+		const float left = mBackButton != nullptr && !EsLocale::isRTL() ? UiMetrics::titleLeft(true) - UiMetrics::pageMargin() : 0.0f;
 		if (mBackButton != nullptr)
 		{
-			const float side = std::round(row * 1.15f);
+			const float side = UiMetrics::backButtonSide();
 			mBackButton->setSize(side, side);
 			mBackButton->setPosition(UiMetrics::pageMargin(), std::round(UiMetrics::titleTop() + (row - side) / 2.0f));
-			if (!EsLocale::isRTL())
-				left = side * 1.4f;
 		}
-		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (row - UiMetrics::pageTop(row)) / 2.0f, 0, 0));
+		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (row - UiMetrics::pageTop()) / 2.0f, 0, 0));
 		if (mSubtitle != nullptr)
 			mSubtitle->setPadding(Vector4f(left, 0, 0, 0));
 	}
@@ -177,18 +175,13 @@ float MenuComponent::getTitleHeight() const
 	if (!mPageStyle)
 		return TITLE_HEIGHT;
 
-	return std::round(getPageTop() + (mSubtitle != nullptr ? mSubtitleHeight + pageGap() : 0.0f));
-}
-
-float MenuComponent::getPageTop() const
-{
-	return UiMetrics::pageTop(UiMetrics::pageTitleHeight(mTitle->getFont()));
+	return std::round(UiMetrics::pageTop() + (mSubtitle != nullptr ? mSubtitleHeight + pageGap() : 0.0f));
 }
 
 // The part of the header that is the title, over the subtitle
 void MenuComponent::updateTitleRows()
 {
-	const float title = mPageStyle ? getPageTop() : mTitle->getFont()->getLetterHeight() + TITLE_WITHSUB_VERT_PADDING;
+	const float title = mPageStyle ? UiMetrics::pageTop() : mTitle->getFont()->getLetterHeight() + TITLE_WITHSUB_VERT_PADDING;
 
 	mHeaderGrid->setRowHeightPerc(0, mSubtitle != nullptr ? title / getTitleHeight() : 1);
 	mHeaderGrid->setRowHeightPerc(1, 0);

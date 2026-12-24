@@ -5,6 +5,7 @@
 #include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
+#include "components/PageHeader.h"
 #include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
@@ -116,7 +117,7 @@ private:
 	std::vector<Item> mAllItems;
 	std::vector<Item*> mItems; // those of the category shown
 	std::vector<Section> mSections;
-	std::unique_ptr<TextComponent> mTitle;
+	std::unique_ptr<PageHeader> mHeader;
 	std::unique_ptr<TextComponent> mEmpty;
 	int mSection;
 	int mSelected;

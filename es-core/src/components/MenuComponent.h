@@ -106,7 +106,6 @@ private:
 	void updateGrid();
 	void applyPageStyle();
 	void followTheme();
-	float getPageTop() const;
 	float getTitleHeight() const;
 	void updateTitleRows();
 	void fitTitle();

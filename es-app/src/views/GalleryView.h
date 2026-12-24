@@ -4,6 +4,7 @@
 
 #include "CacheMaker.h"
 #include "GuiComponent.h"
+#include "components/PageHeader.h"
 #include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
@@ -113,7 +114,7 @@ private:
 	std::unique_ptr<TextComponent> mCount;
 	std::unique_ptr<TextComponent> mHeader;      // the title of a group
 	std::unique_ptr<TextComponent> mHeaderCount; // and how many captures it has
-	std::unique_ptr<TextComponent> mTitle;
+	std::unique_ptr<PageHeader> mPageHeader;
 	std::unique_ptr<TextComponent> mEmpty;
 
 	int mSelected;

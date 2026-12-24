@@ -58,8 +58,8 @@ GalleryView::GalleryView(Window* window)
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mHeader = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mHeaderCount = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mTitle->setText(_("SCREENSHOTS"));
+	mPageHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("SCREENSHOTS"), [this] { close(); }));
+	addChild(mPageHeader.get());
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("THERE ARE NO SCREENSHOTS"));
 
@@ -140,8 +140,6 @@ void GalleryView::relayout()
 	mCount->setVerticalAlignment(ALIGN_CENTER);
 	mCount->setPosition(margin, H - bottomSpace + H * 0.01f + nameH);
 	mCount->setSize(width, nameH * 0.7f);
-
-	placeTitle(mTitle.get());
 
 	mHeader->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
 	mHeader->setColor(theme->Text.color);
@@ -782,7 +780,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(trans, mSize.x(), mSize.y());
+	mPageHeader->render(trans);
 
 	auto theme = ThemeData::getMenuTheme();
 	const float radius = uiRadius();
@@ -847,7 +845,6 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 	Renderer::popClipRect();
 	Renderer::setMatrix(trans);
 
-	mTitle->render(trans);
 	if (mEntries.empty())
 		mEmpty->render(trans);
 	else

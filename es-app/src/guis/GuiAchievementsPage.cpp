@@ -394,6 +394,9 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 	drawViewBackground(trans, mSize.x(), mSize.y(), areaTop());
+	if (mWindow->peekGui() == this)
+		mWindow->renderHelpPromptsEarly(parentTrans);
+	Renderer::setMatrix(trans);
 
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
@@ -402,7 +405,7 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 
 	// the title and what is won
 	const std::string fontPath = theme->Text.font->getPath();
-	auto titleFont = Font::get((int)(H * 0.042f), fontPath);
+	auto titleFont = UiMetrics::titleFont();
 	auto summaryFont = Font::get((int)std::max(H * 0.03f, UiMetrics::medium()), fontPath);
 	// the picture of the game, at the left of its name
 	const float coverSide = H * 0.115f;
@@ -417,7 +420,7 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 		Renderer::setMatrix(trans);
 	}
 
-	TextComponent title(mWindow, fit(titleFont, mTitle, W - margin - textX), titleFont, color);
+	TextComponent title(mWindow, fit(titleFont, mTitle, W - margin - textX), titleFont, theme->Title.color);
 	title.setPosition(textX, H * 0.085f);
 	title.setSize(W - margin - textX, H * 0.06f);
 	title.setVerticalAlignment(ALIGN_CENTER);

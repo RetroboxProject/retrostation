@@ -3,6 +3,7 @@
 #define ES_APP_GUIS_GUI_MOBILE_CONFIG_H
 
 #include "GuiComponent.h"
+#include "components/PageHeader.h"
 #include "services/MobileConfigServer.h"
 
 #include <memory>
@@ -28,7 +29,9 @@ private:
 	GuiMobileConfig(Window* window, std::unique_ptr<MobileConfigServer> server);
 
 	void buildCode();
+	void close();
 
+	PageHeader mHeader;
 	std::unique_ptr<MobileConfigServer> mServer;
 	std::vector<bool> mModules; // the modules of the code, row by row
 	int mCodeSize;

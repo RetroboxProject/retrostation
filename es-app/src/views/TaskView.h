@@ -3,6 +3,7 @@
 #define ES_APP_VIEWS_TASK_VIEW_H
 
 #include "GuiComponent.h"
+#include "components/PageHeader.h"
 #include "components/ComponentGrid.h"
 #include "components/TextComponent.h"
 #include "tasks/TaskProcess.h"
@@ -90,8 +91,7 @@ private:
 	Phase mPhase = Phase::Ask;
 
 	ComponentGrid mGrid;
-	std::shared_ptr<TextComponent> mTitle;
-	float mTop; // where the page starts, under the title
+	std::unique_ptr<PageHeader> mHeader;
 	std::shared_ptr<TextComponent> mMessage;
 	std::shared_ptr<TaskOutputComponent> mOutput;
 	std::shared_ptr<ComponentGrid> mButtonGrid;

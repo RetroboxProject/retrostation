@@ -51,7 +51,7 @@ HomeView::HomeView(Window* window)
 // The area under the row of sections and over the help bar
 Renderer::Rect HomeView::viewport() const
 {
-	int top = (int)UiMetrics::pageTop();
+	int top = (int)(UiMetrics::titleTop() * 1.227f + editRowHeight());
 	int bottom = (int)(mSize.y() * 0.08f + dockHeight() + mSize.y() * 0.025f);
 	int margin = (int)UiMetrics::pageMargin();
 	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
@@ -236,7 +236,7 @@ void HomeView::relayout()
 	mEditHint->setHorizontalAlignment(ALIGN_RIGHT);
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
-	mEditHint->setSize((float)viewport().w - UiMetrics::titleHeight() * 1.3f, UiMetrics::titleHeight()); // (the button + is at the end)
+	mEditHint->setSize((float)viewport().w - editRowHeight() * 1.3f, editRowHeight()); // (the button + is at the end)
 
 	// the name of the dashboard, where the chips of the drawer are
 	applyTitle();

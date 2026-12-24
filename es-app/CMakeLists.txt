@@ -79,6 +79,7 @@ set(ES_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/CustomFeatures.h
 
     # GuiComponents    
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageHeader.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RoundButton.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.h    
 
@@ -255,6 +256,7 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/CustomFeatures.cpp	
 
     # GuiComponents    
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageHeader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RoundButton.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.cpp	
 

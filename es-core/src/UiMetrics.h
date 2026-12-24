@@ -65,17 +65,18 @@ namespace UiMetrics
 	// The layout of whatever takes the whole screen (the sections, the pages of the menus, the task screen), which is the one of
 	// Home: a row under the indicators for the title, what the screen has below it, and the help at the bottom
 	inline float titleTop() { return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f; }
-	inline float titleHeight() { return titleTop() * 0.8f / 1.1f; }
-	inline float pageTop(float title = titleHeight()) { return titleTop() + title + titleTop() * 0.25f / 1.1f; }
+	inline float titleHeight() { return std::round(titleTop() * 0.93f); }
+	inline float pageTop() { return std::round(titleTop() + titleHeight() + titleTop() * 0.23f); }
 	inline float pageBottom() { return std::round(Renderer::getScreenHeight() * 0.934f); }
 	inline float pageMargin() { return std::floor(Renderer::getScreenWidth() * 0.03f); }
 
-	// The row of the title of the pages of the menus, that has the font of the titles of the menus
-	inline float pageTitleHeight(const std::shared_ptr<Font>& font) { return std::max(titleHeight(), std::round(font->getSize() * 1.35f)); }
-
-	inline std::shared_ptr<Font> titleFont()
+	// What the row of the title has, the same in the pages of the menus and in the other screens: the button to go back, if there is
+	// one, and the title, in the font of the titles of the menus (`part`: how large, of a title)
+	inline float backButtonSide() { return std::round(titleHeight() * 1.1f); }
+	inline float titleLeft(bool backButton) { return pageMargin() + (backButton ? std::round(backButtonSide() * 1.35f) : 0.0f); }
+	inline std::shared_ptr<Font> titleFont(float part = 1.0f)
 	{
-		return Font::get((int)std::max(12.0f, titleHeight() * 0.76f));
+		return inPixels(ThemeData::getMenuTheme()->Title.font->getPath(), std::round(titleHeight() * 0.74f * part));
 	}
 }
 

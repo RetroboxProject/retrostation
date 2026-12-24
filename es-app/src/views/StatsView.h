@@ -5,6 +5,7 @@
 #include "views/HeldDirection.h"
 #include "views/PointerScroll.h"
 #include "GuiComponent.h"
+#include "components/PageHeader.h"
 #include "views/MainTabs.h"
 #include "components/TextComponent.h"
 #include "MultiStateInput.h"
@@ -50,6 +51,7 @@ private:
 	void scrollBy(int lines);
 	void close();
 
+	std::unique_ptr<PageHeader> mHeader;
 	std::vector<SystemData*> mSystems; // those with games
 	int mFilter;                       // 0 is all of them
 	int mTop;                          // how many entries the lists have at most

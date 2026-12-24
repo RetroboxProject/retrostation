@@ -127,8 +127,8 @@ AppsView::AppsView(Window* window)
 	mScroll(0), mShownScroll(0), mOKButton("OK")
 {
 	// before setSize(): the layout it triggers needs them
-	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mTitle->setText(_("APPS"));
+	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("APPS"), [] { ViewController::get()->goToTab(TAB_HOME); }));
+	addChild(mHeader.get());
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("NO APPS"));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
@@ -168,8 +168,10 @@ Vector2f AppsView::cell() const
 	if (mList)
 		return Vector2f((float)viewport().w, std::max(48.0f, mSize.y() * 0.09f));
 
-	float w = (float)viewport().w / (float)columns();
-	return Vector2f(w, w * 0.95f);
+	// a little taller or shorter if that makes whole rows
+	const float w = (float)viewport().w / (float)columns(), h = w * 0.95f, room = (float)viewport().h;
+	const float whole = room / std::max(1.0f, std::round(room / h));
+	return Vector2f(w, std::abs(whole - h) < h * 0.05f ? whole : h);
 }
 
 void AppsView::clampScroll()
@@ -401,9 +403,8 @@ void AppsView::relayout()
 	const auto font = UiMetrics::uiFont(UiMetrics::TEXT);
 
 	// the title and the row of chips, after it
-	placeTitle(mTitle.get());
 	float pad = UiMetrics::titleHeight() * 0.45f;
-	float x = (float)viewport().x + mTitle->getFont()->sizeText(mTitle->getValue()).x() + 2 * pad;
+	float x = mHeader->right();
 	float y = UiMetrics::titleTop();
 	for (Section& section : mSections)
 	{
@@ -809,7 +810,6 @@ void AppsView::update(int deltaTime)
 
 void AppsView::renderChips(const Transform4x4f& trans)
 {
-	mTitle->render(trans);
 	if (mSections.size() < 2) // (nothing to choose)
 		return;
 
@@ -896,7 +896,7 @@ void AppsView::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 
-	drawViewBackground(trans, mSize.x(), mSize.y());
+	mHeader->render(trans);
 
 	renderChips(trans);
 	renderItems(trans);
