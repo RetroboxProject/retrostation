@@ -199,7 +199,10 @@ void ViewController::loadMenuTheme()
 		return;
 	}
 
-	get()->onThemeChanged(theme);
+	if (hasInstance())
+		get()->onThemeChanged(theme);
+	else
+		ThemeData::setDefaultTheme(theme.get()); // (the screen of a task has no more views)
 	sMenuTheme = theme;
 	LOG(LogInfo) << "ViewController: menu theme loaded from " << path;
 }
