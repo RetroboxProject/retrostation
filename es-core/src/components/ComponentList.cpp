@@ -482,7 +482,7 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 float ComponentList::getRowHeight(const ComponentListRow& row) const
 {
 	// (the name of a group is not an entry: nothing is left around it in tall rows)
-	return std::max(row.group ? 0.0f : mMinRowHeight, getNaturalRowHeight(row) * Renderer::ScreenSettings::menuRowScale());
+	return std::max(row.group ? 0.0f : mMinRowHeight, getNaturalRowHeight(row) * mRowScale);
 }
 
 float ComponentList::getNaturalRowHeight(const ComponentListRow& row) const

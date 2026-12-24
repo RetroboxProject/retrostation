@@ -1285,8 +1285,9 @@ namespace Renderer
 
 	float ScreenSettings::menuRowScale()
 	{
-		// the rows follow the height of their font, which is now smaller: this brings them to 5 % above where they were
-		return MENU_ROW_FACTOR / MENU_FONT_FACTOR;
+		// the rows follow the height of their font, which is now smaller: this brings them to 5 % above where they were (the
+		// menus in a window, for a keyboard and a mouse, stay with the height of the font)
+		return fullScreenMenusOption() ? MENU_ROW_FACTOR / MENU_FONT_FACTOR : 1.0f;
 	}
 
 	// The one of a setting, or 0 when there is none that can be used

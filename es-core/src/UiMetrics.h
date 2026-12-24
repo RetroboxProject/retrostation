@@ -60,8 +60,9 @@ namespace UiMetrics
 		return inPixels(font->getPath(), std::floor(pixels));
 	}
 
-	// The row of a list: twice as tall as its letters, for a finger. The text takes more when it has several lines
-	inline float rowHeight() { return std::round(2.0f * TEXT * shortSide() * scale()); }
+	// The row of a list: twice as tall as its letters, for a finger. The menus in a window are for a keyboard and a mouse, and
+	// theirs is lower. The text takes more when it has several lines
+	inline float rowHeight() { return std::round((Renderer::ScreenSettings::fullScreenMenusOption() ? 2.0f : 1.6f) * TEXT * shortSide() * scale()); }
 
 	// What is at each side of the rows
 	inline float rowPadding() { return std::round(Renderer::getScreenWidth() * 0.0135f * scale()); }

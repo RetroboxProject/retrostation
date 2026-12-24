@@ -147,6 +147,7 @@ private:
 
 	float mRowPadding = 10.0f;
 	float mMinRowHeight = 0.0f;
+	const float mRowScale = Renderer::ScreenSettings::menuRowScale(); // (asked for once: it is used for every row at every frame)
 	float mBleed = 0.0f;
 	float mSelectorBarOffset;
 	float mCameraOffset;

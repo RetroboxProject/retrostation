@@ -313,7 +313,7 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 		auto icon = std::make_shared<ImageComponent>(window, true);
 		icon->setImage(iconPath);
 		icon->setColorShift(theme->Text.color);
-		icon->setResize(0, std::round(theme->Text.font->getLetterHeight() * 1.7f)); // (over the letters, but inside their line)
+		icon->setResize(0, std::round(theme->Text.font->getLetterHeight() * (Renderer::ScreenSettings::fullScreenMenusOption() ? 1.7f : 1.25f))); // (over the letters, but inside their line; less in the lower rows of a window)
 		row.addElement(icon, false);
 
 		// spacer between icon and text
