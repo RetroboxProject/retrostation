@@ -6,6 +6,7 @@
 #include "SystemConf.h"
 #include "guis/GuiSettings.h"
 #include "MameNames.h"
+#include "resources/Font.h"
 #include <algorithm>
 
 struct LangData
@@ -205,6 +206,16 @@ std::string LangInfo::getFlag(const std::string& lang, const std::string& region
 	if (lang.empty() && region.empty())
 		return "us";
 
+	auto langs = Utils::String::split(lang, ',');
+
+	// a flag of Spain that is asked for by its code (es-an, es-rep...) goes before any other
+	for (const std::string& one : langs)
+	{
+		const std::string code = Utils::String::toLower(Utils::String::trim(one));
+		if (Utils::String::startsWith(code, "es-"))
+			return Font::flag(code).empty() ? "es" : code;
+	}
+
 	std::string locale = SystemConf::getInstance()->get("system.language");
 	if (locale.empty())
 		locale = "en";
@@ -215,7 +226,6 @@ std::string LangInfo::getFlag(const std::string& lang, const std::string& region
 			locale = Utils::String::toLower(locale.substr(0, shortNameDivider));
 	}
 
-	auto langs = Utils::String::split(lang, ',');
 	if (locale != "en" && std::find(langs.cbegin(), langs.cend(), locale) != langs.cend())
 		return locale;
 

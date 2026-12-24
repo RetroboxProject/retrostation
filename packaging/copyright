@@ -16,7 +16,8 @@ and Retrobox Condensed are provided by retrobox-core. Notices are in /usr/share/
   Open Sans  Apache-2.0        opensans_license.txt
   Noto Sans  OFL-1.1           notosans_licence.txt
 
-The flags are of Twemoji (CC-BY-4.0): see flags/NOTICE in the resources.
+The flags are of Twemoji (CC-BY-4.0), and the ones of the autonomous communities of Spain
+by Liggliluff (pull request 233 of Twemoji): see flags/NOTICE in the resources.
 
 httplib and miniz-cpp (MIT), miniz (Unlicense), md5 (RSA-MD)
 and the remaining small sources and fonts (SIL OFL-1.1,

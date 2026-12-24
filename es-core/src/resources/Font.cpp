@@ -34,7 +34,9 @@ static std::map<unsigned int, std::string> substituableChars;
 static const unsigned int FIRST_FLAG = 0xF300;
 static const std::vector<std::string> FLAGS
 {
-	"au", "br", "ca", "cn", "de", "es", "eu", "fr", "gr", "in", "it", "jp", "kr", "nl", "no", "pt", "ru", "sw", "uk", "us", "wr", "pl"
+	"au", "br", "ca", "cn", "de", "es", "eu", "fr", "gr", "in", "it", "jp", "kr", "nl", "no", "pt", "ru", "sw", "uk", "us", "wr", "pl",
+	"es-an", "es-ar", "es-as", "es-cb", "es-ce", "es-cl", "es-cm", "es-cn", "es-ct", "es-ex", "es-ga", "es-ib", "es-mc", "es-md", "es-ml",
+	"es-nc", "es-pv", "es-ri", "es-vc", "es-rep"
 };
 
 std::string Font::flag(const std::string& code)

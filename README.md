@@ -276,4 +276,4 @@ To add the new texts of the code to every `.po`, with gettext installed: `cmake 
 Credits
 ========
 
-The flags are of [Twemoji](https://github.com/twitter/twemoji), under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). What was changed is in [resources/flags/NOTICE](resources/flags/NOTICE).
+The flags are of [Twemoji](https://github.com/twitter/twemoji), under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). The ones of the autonomous communities of Spain are by Liggliluff ([pull request 233](https://github.com/twitter/twemoji/pull/233) of Twemoji). What was changed is in [resources/flags/NOTICE](resources/flags/NOTICE).

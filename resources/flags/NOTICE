@@ -1,3 +1,10 @@
 The flags are of Twemoji (https://github.com/twitter/twemoji), Copyright Twitter, Inc. and other contributors, licensed under
 CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: the empty space over and under them was cut. wr.svg, the one of
 the world, is the flag of the United Nations.
+
+The ones of the autonomous communities and cities of Spain (es-an.svg ... es-vc.svg, by their ISO 3166-2 code) were made by
+Liggliluff for the pull request 233 of Twemoji (https://github.com/twitter/twemoji/pull/233) out of its flags, under the same license.
+Changes: the same cut, and the clipping made part of the shapes.
+
+es-rep.svg, the flag of the Second Spanish Republic (the civil one, without the coat of arms), was made for Retrostation from the flag of
+Spain of Twemoji: its red and its yellow, and the dark purple of the decree of 27 April 1931 (#630B57), in three equal stripes.
