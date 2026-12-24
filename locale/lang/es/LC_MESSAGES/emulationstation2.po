@@ -424,7 +424,7 @@ msgid "Genre"
 msgstr "Género"
 
 msgid "enter game genre"
-msgstr "introduzca el género del juego"
+msgstr "escribe el género del juego"
 
 msgid "Tags"
 msgstr "Etiquetas"
@@ -436,7 +436,7 @@ msgid "Sort name"
 msgstr "Orden por nombre"
 
 msgid "enter game sort name"
-msgstr "introduzca juego para ordenar por nombre"
+msgstr "escribe el nombre para ordenar"
 
 msgid "Emulator"
 msgstr "Emulador"
@@ -454,25 +454,25 @@ msgid "Image"
 msgstr "Imagen principal"
 
 msgid "enter path to image"
-msgstr "introduzca ruta de la imagen"
+msgstr "escribe ruta de la imagen"
 
 msgid "Video"
 msgstr "Vídeo"
 
 msgid "enter path to video"
-msgstr "introduzca ruta del vídeo"
+msgstr "escribe ruta del vídeo"
 
 msgid "Logo"
 msgstr "Logotipo"
 
 msgid "enter path to logo"
-msgstr "introduzca ruta del logotipo"
+msgstr "escribe ruta del logotipo"
 
 msgid "Box"
 msgstr "Caja"
 
 msgid "enter path to box"
-msgstr "introduzca ruta de la caja"
+msgstr "escribe ruta de la caja"
 
 msgid "Icon"
 msgstr "Icono"
@@ -496,7 +496,7 @@ msgid "Fan art"
 msgstr "Fanart"
 
 msgid "enter path to fan art"
-msgstr "introduzca ruta del Fanart"
+msgstr "escribe ruta del Fanart"
 
 msgid "Title shot"
 msgstr "Captura de título"
@@ -508,67 +508,67 @@ msgid "Manual"
 msgstr "Manual"
 
 msgid "enter path to manual"
-msgstr "introduzca ruta del manual"
+msgstr "escribe ruta del manual"
 
 msgid "Magazine"
 msgstr "Revista"
 
 msgid "enter path to magazine"
-msgstr "introduzca ruta de la revista"
+msgstr "escribe ruta de la revista"
 
 msgid "Map"
 msgstr "Mapa"
 
 msgid "enter path to map"
-msgstr "introduzca ruta del mapa"
+msgstr "escribe ruta del mapa"
 
 msgid "Bezel (16:9)"
 msgstr "Bisel (16:9)"
 
 msgid "enter path to bezel (16:9)"
-msgstr "introduzca ruta del bisel (16:9)"
+msgstr "escribe ruta del bisel (16:9)"
 
 msgid "Cartridge"
 msgstr "Cartucho"
 
 msgid "enter path to cartridge"
-msgstr "introduzca ruta del cartucho"
+msgstr "escribe ruta del cartucho"
 
 msgid "Alt BoxArt"
 msgstr "Caja Alternativa"
 
 msgid "enter path to alt boxart"
-msgstr "introduzca ruta para caja alternativa"
+msgstr "escribe ruta para caja alternativa"
 
 msgid "Box backside"
 msgstr "Trasera de la caja"
 
 msgid "enter path to box background"
-msgstr "introduzca ruta para trasera de la caja"
+msgstr "escribe ruta para trasera de la caja"
 
 msgid "Wheel"
 msgstr "Rueda (Wheel)"
 
 msgid "enter path to wheel"
-msgstr "introduzca ruta de la rueda (wheel)"
+msgstr "escribe ruta de la rueda (wheel)"
 
 msgid "Mix"
 msgstr "Mezcla"
 
 msgid "enter path to mix"
-msgstr "introduzca ruta de la mezcla"
+msgstr "escribe ruta de la mezcla"
 
 msgid "Rating"
 msgstr "Valoración"
 
 msgid "enter rating"
-msgstr "introduzca valoración"
+msgstr "escribe valoración"
 
 msgid "Release date"
 msgstr "Fecha de lanzamiento"
 
 msgid "enter release date"
-msgstr "introduzca fecha de lanzamiento"
+msgstr "escribe fecha de lanzamiento"
 
 msgid "Developer"
 msgstr "Desarrollador"
@@ -586,13 +586,13 @@ msgid "Game family"
 msgstr "Familia del juego"
 
 msgid "this game's game family"
-msgstr "introduzca familia del juego"
+msgstr "escribe familia del juego"
 
 msgid "Genres"
 msgstr "Géneros"
 
 msgid "enter game genres"
-msgstr "introduzca géneros para el juego"
+msgstr "escribe géneros para el juego"
 
 msgid "Arcade system"
 msgstr "Sistema arcade"
@@ -628,13 +628,13 @@ msgid "Play count"
 msgstr "Núm. de veces jugado"
 
 msgid "enter number of times played"
-msgstr "introduzca el número de veces jugado"
+msgstr "escribe el número de veces jugado"
 
 msgid "Last played"
 msgstr "Jugado por última vez"
 
 msgid "enter last played date"
-msgstr "introduzca fecha de la última partida"
+msgstr "escribe fecha de la última partida"
 
 msgid "Crc32"
 msgstr "CRC32"
@@ -756,7 +756,7 @@ msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "ACTUALIZAR LISTAS DE JUEGOS PARA APLICAR LOS CAMBIOS."
 
 msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "VALIDACIÓN DE JUEGOS EN CURSO, ¿DESEA DETENERLO?"
+msgstr "VALIDACIÓN DE JUEGOS EN CURSO. ¿QUIERES DETENERLA?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "NINGÚN JUEGO SE AJUSTA AL CRITERIO."
@@ -804,7 +804,7 @@ msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "AJUSTES DE RETROACHIEVEMENTS"
 
 msgid "PLEASE WAIT"
-msgstr "POR FAVOR, ESPERE…"
+msgstr "ESPERA UN MOMENTO"
 
 msgid "UNLOCKED"
 msgstr "DESBLOQUEADOS"
@@ -1089,7 +1089,7 @@ msgid "New Collection Name"
 msgstr "Nombre de la nueva colección"
 
 msgid "ENTER NAME"
-msgstr "INTRODUZCA NOMBRE"
+msgstr "ESCRIBE EL NOMBRE"
 
 msgid "CREATE FROM THEME"
 msgstr "CREAR A PARTIR DE TEMA"
@@ -1501,13 +1501,10 @@ msgid ""
 "SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
-"A CONTINUACIÓN VAS CONFIGURAR UN MANDO. EL MAPEADO DE UN MANDO SE BASA EN LA "
-"POSICIÓN DEL BOTÓN Y NO EN SU ETIQUETA FÍSICA.\n"
-"SI NO DISPONES DE UN BOTÓN ESPECIAL PARA EL BOTÓN HOTKEY UTILIZA EL BOTÓN "
-"SELECT.\n"
-"SALTA TODOS LOS BOTONES QUE NOS TENGAS MANTENIENDO CUALQUIER BOTÓN "
-"PRESIONADO.\n"
-"PRESIONA EL BOTÓN SUR PARA CONFIRMAR CUANDO HAYAS ACABADO."
+"VAS A CONFIGURAR UN MANDO. GUÍATE POR LA POSICIÓN DE CADA BOTÓN, NO POR SU "
+"ETIQUETA. SI NO TIENES UN BOTÓN ESPECIAL PARA HOTKEY, USA SELECT. PARA "
+"SALTAR LOS BOTONES O STICKS QUE NO TENGAS, MANTÉN PULSADO CUALQUIER BOTÓN. "
+"CUANDO ACABES, PULSA EL BOTÓN SUR PARA CONFIRMAR."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr "NO DISPONIBLE CON UN JUEGO ABIERTO"
@@ -2348,7 +2345,7 @@ msgid "JOYSTICK NAME"
 msgstr "NOMBRE DEL JOYSTICK"
 
 msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr "PRESIONE UNA TECLA O ESPERE 4 SEGUNDOS PARA BORRAR"
+msgstr "PULSA UNA TECLA O ESPERA 4 SEGUNDOS PARA BORRAR"
 
 msgid "KEY ASSIGNED TWICE"
 msgstr "TECLA ASIGNADA DOS VECES"
@@ -2533,7 +2530,7 @@ msgid "QUIT"
 msgstr "SALIR"
 
 msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "INTRODUZCA EL CÓDIGO DE DESBLOQUEO"
+msgstr "ESCRIBE EL CÓDIGO DE DESBLOQUEO"
 
 msgid "NETPLAY SETTINGS"
 msgstr "AJUSTES DE NETPLAY"
@@ -2545,7 +2542,7 @@ msgid "ROMM"
 msgstr "ROMM"
 
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ESCRAPEO EN CURSO. ¿DESEA DETENERLO?"
+msgstr "ESCRAPEO EN CURSO. ¿QUIERES DETENERLO?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "¿DESEAS ACTUALIZAR LA LISTA DE JUEGOS?"
@@ -3600,7 +3597,7 @@ msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "LAS OPCIONES SELECCIONADAS NO SON VÁLIDAS"
 
 msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "¿ESTÁ SEGURO QUE DESEA FORMATEAR ESTA UNIDAD?"
+msgstr "¿SEGURO QUE QUIERES FORMATEAR ESTA UNIDAD?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "EXPULSAR UN DISCO DE FORMA SEGURA"
@@ -4714,8 +4711,8 @@ msgid ""
 "YOU ARE CURRENTLY USING VERSION %s\n"
 "DO YOU WANT TO UPDATE TO VERSION %s?"
 msgstr ""
-"ACTUALMENTE ESTÁ UTILIZANDO LA VERSIÓN %s\n"
-"¿QUIERE ACTUALIZAR A LA VERSIÓN %s?"
+"ESTÁS USANDO LA VERSIÓN %s\n"
+"¿QUIERES ACTUALIZAR A LA VERSIÓN %s?"
 
 #, c-format
 msgid ""
@@ -5152,7 +5149,7 @@ msgid "SCROLL TEXT"
 msgstr "MOVER EL TEXTO"
 
 msgid "NO TILES: PRESS START TO ADD SOME"
-msgstr "NO HAY MOSAICOS: PULSA START PARA AÑADIR ALGUNO"
+msgstr "NO HAY TILES: PULSA START PARA AÑADIR ALGUNO"
 
 msgid "TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"
 msgstr "TILES QUITADOS PORQUE SUS ARCHIVOS NO ESTABAN BIEN"
@@ -5616,13 +5613,13 @@ msgid "(This will also apply on future boots)"
 msgstr "(Esto también se aplicará en futuros arranques)"
 
 msgid "Merge requested... Please wait."
-msgstr "Fusión solicitada… Por favor, espere."
+msgstr "Fusión solicitada… Espera un momento."
 
 msgid "MERGE FAILED"
 msgstr "FUSIÓN FALLIDA"
 
 msgid "Please check the logs."
-msgstr "Por favor, compruebe los registros."
+msgstr "Consulta los registros."
 
 msgid "NO, IGNORE THIS TIME"
 msgstr "NO, IGNORA ESTA VEZ"
@@ -5712,13 +5709,13 @@ msgid "NO GAMEPADS DETECTED"
 msgstr "NO SE DETECTARON MANDOS"
 
 msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "MANTENGA PRESIONADO UN BOTÓN EN SU DISPOSITIVO PARA CONFIGURARLO."
+msgstr "MANTÉN PULSADO UN BOTÓN DE TU MANDO PARA CONFIGURARLO."
 
 msgid "PRESS ESC TO CANCEL."
 msgstr "PRESIONAR ESC PARA CANCELAR"
 
 msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "PRESIONE ESC O HOTKEY PARA CANCELAR."
+msgstr "PULSA ESC O HOTKEY PARA CANCELAR."
 
 msgctxt "joystick"
 msgid "NORTH"

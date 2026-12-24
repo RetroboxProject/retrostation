@@ -804,7 +804,7 @@ msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "USTAWIENIA RETROOSIĄGNIĘĆ"
 
 msgid "PLEASE WAIT"
-msgstr "PROSZĘ CZEKAĆ"
+msgstr "CZEKAJ"
 
 msgid "UNLOCKED"
 msgstr "ODBLOKOWANE"
@@ -5591,13 +5591,13 @@ msgid "(This will also apply on future boots)"
 msgstr "(Dotyczy to również przyszłych uruchomień systemu)"
 
 msgid "Merge requested... Please wait."
-msgstr "Zażądano scalenia. Proszę czekać."
+msgstr "Zażądano scalenia. Czekaj."
 
 msgid "MERGE FAILED"
 msgstr "SCALANIE NIEUDANE"
 
 msgid "Please check the logs."
-msgstr "Proszę sprawdzić logi."
+msgstr "Sprawdź logi."
 
 msgid "NO, IGNORE THIS TIME"
 msgstr "NIE, ZIGNORUJ TYM RAZEM"

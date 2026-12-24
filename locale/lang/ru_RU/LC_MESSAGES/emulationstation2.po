@@ -424,7 +424,7 @@ msgid "Genre"
 msgstr "Жанр"
 
 msgid "enter game genre"
-msgstr "введите жанр игры"
+msgstr "введи жанр игры"
 
 msgid "Tags"
 msgstr "Теги"
@@ -436,7 +436,7 @@ msgid "Sort name"
 msgstr "Название для сортировки"
 
 msgid "enter game sort name"
-msgstr "введите название для сортируемой игры"
+msgstr "введи название для сортируемой игры"
 
 msgid "Emulator"
 msgstr "Эмулятор"
@@ -454,25 +454,25 @@ msgid "Image"
 msgstr "Изображение"
 
 msgid "enter path to image"
-msgstr "введите путь к изображению"
+msgstr "введи путь к изображению"
 
 msgid "Video"
 msgstr "Видео"
 
 msgid "enter path to video"
-msgstr "введите путь к видео"
+msgstr "введи путь к видео"
 
 msgid "Logo"
 msgstr "Логотип"
 
 msgid "enter path to logo"
-msgstr "введите путь к логотипу"
+msgstr "введи путь к логотипу"
 
 msgid "Box"
 msgstr "Обложка"
 
 msgid "enter path to box"
-msgstr "введите путь к обложке"
+msgstr "введи путь к обложке"
 
 msgid "Icon"
 msgstr "Значок"
@@ -496,79 +496,79 @@ msgid "Fan art"
 msgstr "Фан-арт"
 
 msgid "enter path to fan art"
-msgstr "введите путь к фан-арту"
+msgstr "введи путь к фан-арту"
 
 msgid "Title shot"
 msgstr "Снимок гл. меню"
 
 msgid "enter path to title shot"
-msgstr "введите путь к снимку гл. меню"
+msgstr "введи путь к снимку гл. меню"
 
 msgid "Manual"
 msgstr "Руководство"
 
 msgid "enter path to manual"
-msgstr "введите путь к руководству"
+msgstr "введи путь к руководству"
 
 msgid "Magazine"
 msgstr "Журнал"
 
 msgid "enter path to magazine"
-msgstr "введите путь к журналу"
+msgstr "введи путь к журналу"
 
 msgid "Map"
 msgstr "Карта"
 
 msgid "enter path to map"
-msgstr "введите путь к карте"
+msgstr "введи путь к карте"
 
 msgid "Bezel (16:9)"
 msgstr "Рамки (16:9)"
 
 msgid "enter path to bezel (16:9)"
-msgstr "введите путь к рамкам (16:9)"
+msgstr "введи путь к рамкам (16:9)"
 
 msgid "Cartridge"
 msgstr "Картридж"
 
 msgid "enter path to cartridge"
-msgstr "введите путь к картриджу"
+msgstr "введи путь к картриджу"
 
 msgid "Alt BoxArt"
 msgstr "Альтернативная обложка"
 
 msgid "enter path to alt boxart"
-msgstr "введите путь к альтернативной обложке"
+msgstr "введи путь к альтернативной обложке"
 
 msgid "Box backside"
 msgstr "Задник обложки"
 
 msgid "enter path to box background"
-msgstr "введите путь к фону обложки"
+msgstr "введи путь к фону обложки"
 
 msgid "Wheel"
 msgstr "Колесо"
 
 msgid "enter path to wheel"
-msgstr "введите путь к колесу"
+msgstr "введи путь к колесу"
 
 msgid "Mix"
 msgstr "Микс"
 
 msgid "enter path to mix"
-msgstr "введите путь к миксу"
+msgstr "введи путь к миксу"
 
 msgid "Rating"
 msgstr "Рейтинг"
 
 msgid "enter rating"
-msgstr "введите рейтинг"
+msgstr "введи рейтинг"
 
 msgid "Release date"
 msgstr "Дата релиза"
 
 msgid "enter release date"
-msgstr "введите дату релиза"
+msgstr "введи дату релиза"
 
 msgid "Developer"
 msgstr "Разработчик"
@@ -592,7 +592,7 @@ msgid "Genres"
 msgstr "Жанры"
 
 msgid "enter game genres"
-msgstr "введите жанры игры"
+msgstr "введи жанры игры"
 
 msgid "Arcade system"
 msgstr "Аркадная система"
@@ -628,13 +628,13 @@ msgid "Play count"
 msgstr "Сыграно раз"
 
 msgid "enter number of times played"
-msgstr "введите количество сыгранных раз"
+msgstr "введи количество сыгранных раз"
 
 msgid "Last played"
 msgstr "Последний запуск"
 
 msgid "enter last played date"
-msgstr "введите дату последнего запуска"
+msgstr "введи дату последнего запуска"
 
 msgid "Crc32"
 msgstr "CRC32"
@@ -753,7 +753,7 @@ msgid "INDEXING COMPLETED"
 msgstr "ИНДЕКСАЦИЯ ЗАВЕРШЕНА"
 
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
-msgstr "ОБНОВИТЕ СПИСОК ИГР, ЧТОБЫ ПРИМЕНИТЬ ИЗМЕНЕНИЯ."
+msgstr "ОБНОВИ СПИСОК ИГР, ЧТОБЫ ПРИМЕНИТЬ ИЗМЕНЕНИЯ."
 
 msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "ЗАПУЩЕНО ХЕШИРОВАНИЕ ИГР. ОСТАНОВИТЬ?"
@@ -804,7 +804,7 @@ msgid "RETROACHIEVEMENTS SETTINGS"
 msgstr "НАСТРОЙКИ РЕТРОДОСТИЖЕНИЙ"
 
 msgid "PLEASE WAIT"
-msgstr "ПОДОЖДИТЕ"
+msgstr "ПОДОЖДИ"
 
 msgid "UNLOCKED"
 msgstr "ОТКРЫТЫЕ"
@@ -962,7 +962,7 @@ msgid "CONTENT DOWNLOADER"
 msgstr "ЗАГРУЗКА КОНТЕНТА"
 
 msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИТЕ КОНТЕНТ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
+msgstr "ВЫБЕРИ КОНТЕНТ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
 
 msgid "REFRESH"
 msgstr "ОБНОВИТЬ"
@@ -1000,7 +1000,7 @@ msgid "THE BEZEL PROJECT"
 msgstr "НАБОР РАМОК (ОВЕРЛЕЕВ)"
 
 msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИТЕ РАМКИ (ОВЕРЛЕИ) ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
+msgstr "ВЫБЕРИ РАМКИ (ОВЕРЛЕИ) ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "НЕТ ОТСУТСТВУЮЩИХ БИОСОВ"
@@ -1034,15 +1034,15 @@ msgstr "ЗАБЫТЬ"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ЗАБЫТЬ '%s' ?"
+msgstr "ТЫ ТОЧНО ХОЧЕШЬ ЗАБЫТЬ '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ПОДКЛЮЧИТЬ '%s' ?"
+msgstr "ТЫ ТОЧНО ХОЧЕШЬ ПОДКЛЮЧИТЬ '%s' ?"
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ОТКЛЮЧИТЬ '%s' ?"
+msgstr "ТЫ ТОЧНО ХОЧЕШЬ ОТКЛЮЧИТЬ '%s' ?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "СПИСОК BLUETOOTH УСТРОЙСТВ"
@@ -1061,7 +1061,7 @@ msgstr "BLUETOOTH УСТРОЙСТВО УДАЛЕНО."
 
 #, c-format
 msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ УДАЛИТЬ '%s'?"
+msgstr "ТЫ ТОЧНО ХОЧЕШЬ УДАЛИТЬ '%s'?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "СОПРЯЖЕНИЕ BLUETOOTH УСТРОЙСТВ"
@@ -1088,7 +1088,7 @@ msgid "New Collection Name"
 msgstr "Название новой коллекции"
 
 msgid "ENTER NAME"
-msgstr "ВВЕДИТЕ ИМЯ"
+msgstr "ВВЕДИ ИМЯ"
 
 msgid "CREATE FROM THEME"
 msgstr "СОЗДАТЬ ИЗ ТЕМЫ"
@@ -1499,10 +1499,10 @@ msgid ""
 "SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
-"ВЫ СОБИРАЕТЕСЬ НАСТРОИТЬ КОНТРОЛЛЕР. РАСКЛАДКА ОСНОВАНА НА СТОРОНАХ СВЕТА "
-"(СЕВЕР, ЮГ, ЗАПАД, ВОСТОК). ЕСЛИ У ВАС ОТСУТСТВУЕТ ОТДЕЛЬНОЙ КНОПКИ ДЛЯ "
-"ХОТКЕЯ, ИСПОЛЬЗУЙТЕ КНОПКУ SELECT. ПРОПУСТИТЕ ВСЕ КНОПКИ/СТИКИ, КОТОРЫХ У "
-"ВАС НЕТ, УДЕРЖИВАЯ ЛЮБУЮ КНОПКУ."
+"СЕЙЧАС ТЫ НАСТРОИШЬ КОНТРОЛЛЕР. ОРИЕНТИРУЙСЯ НА РАСПОЛОЖЕНИЕ КНОПОК, А НЕ НА "
+"НАДПИСИ. ЕСЛИ НЕТ ОТДЕЛЬНОЙ КНОПКИ ДЛЯ ХОТКЕЯ, ИСПОЛЬЗУЙ SELECT. ЧТОБЫ "
+"ПРОПУСТИТЬ КНОПКИ/СТИКИ, КОТОРЫХ НЕТ, УДЕРЖИВАЙ ЛЮБУЮ КНОПКУ. КОГДА "
+"ЗАКОНЧИШЬ, НАЖМИ НИЖНЮЮ КНОПКУ ДЛЯ ПОДТВЕРЖДЕНИЯ."
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr "НЕДОСТУПНО, ПОКА ОТКРЫТА ИГРА"
@@ -1608,7 +1608,7 @@ msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr "НАЗНАЧИТЬ НОВЫЙ ГЛОБАЛЬНЫЙ ХОТКЕЙ"
 
 msgid "YOU'VE 4 SECONDS TO PRESS EXACTLY 2 TIMES THE GLOBAL HOTKEY"
-msgstr "У ВАС ЕСТЬ 4 СЕК., ЧТОБЫ НАЖАТЬ ГЛОБАЛЬНЫЙ ХОТКЕЙ РОВНО 2 РАЗА"
+msgstr "У ТЕБЯ ЕСТЬ 4 СЕК., ЧТОБЫ НАЖАТЬ ГЛОБАЛЬНЫЙ ХОТКЕЙ РОВНО 2 РАЗА"
 
 msgid "NO GLOBAL HOTKEY DETECTED"
 msgstr "ГЛОБАЛЬНЫЙ ХОТКЕЙ НЕ ОБНАРУЖЕН"
@@ -1830,7 +1830,7 @@ msgid "HOST A NETPLAY GAME"
 msgstr "ХОСТ NETPLAY ИГРЫ"
 
 msgid "YOU ARE NOT CONNECTED TO A NETWORK"
-msgstr "ВЫ НЕ ПОДКЛЮЧЕНЫ К СЕТИ"
+msgstr "НЕТ ПОДКЛЮЧЕНИЯ К СЕТИ"
 
 msgid "PUBLICLY ANNOUNCE GAME"
 msgstr "ПУБЛИЧНО АНОНСИРУЕМАЯ ИГРА"
@@ -1886,8 +1886,8 @@ msgid ""
 "THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
 "ARE YOU SURE?"
 msgstr ""
-"УДАЛЕНИЕ ФАЙЛОВ ИГРЫ!\n"
-"ВЫ УВЕРЕНЫ?"
+"ФАЙЛЫ ИГРЫ БУДУТ УДАЛЕНЫ!\n"
+"ТОЧНО?"
 
 msgid "NFC"
 msgstr "NFC"
@@ -1903,13 +1903,13 @@ msgid ""
 msgstr ""
 "ЧТОБЫ ЗАПИСАТЬ КОМАНДУ ЗАПУСКА ДЛЯ\n"
 "'%s'\n"
-"НАЖМИТЕ КНОПКУ ЗАПИСИ И ПОДНЕСИТЕ NFC-МЕТКУ К ЗАПИСЫВАЮЩЕМУ УСТРОЙСТВУ"
+"НАЖМИ КНОПКУ ЗАПИСИ И ПОДНЕСИ NFC-МЕТКУ К ЗАПИСЫВАЮЩЕМУ УСТРОЙСТВУ"
 
 msgid "WRITE"
 msgstr "ЗАПИСАТЬ"
 
 msgid "PLACE A TAG ON THE WRITER..."
-msgstr "ПРИЛОЖИТЕ МЕТКУ К ЗАПИСЫВАЮЩЕМУ УСТРОЙСТВУ…"
+msgstr "ПРИЛОЖИ МЕТКУ К ЗАПИСЫВАЮЩЕМУ УСТРОЙСТВУ…"
 
 msgid "THE TAG WAS WRITTEN SUCCESSFULLY"
 msgstr "МЕТКА УСПЕШНО ЗАПИСАНА"
@@ -1980,7 +1980,7 @@ msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "ЭТА ФУНКЦИЯ ОТКЛЮЧЕНА ВО ВРЕМЯ СКАНИРОВАНИЯ"
 
 msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ УДАЛИТЬ ЭТОТ ОБЪЕКТ?"
+msgstr "ТЫ ТОЧНО ХОЧЕШЬ УДАЛИТЬ ЭТОТ ОБЪЕКТ?"
 
 msgid "INPUT"
 msgstr "ВВОД"
@@ -2214,7 +2214,7 @@ msgid "TARGET ARCHITECTURE"
 msgstr "ЦЕЛЕВАЯ АРХИТЕКТУРА"
 
 msgid "ARE YOU SURE?"
-msgstr "ВЫ УВЕРЕНЫ?"
+msgstr "ТОЧНО?"
 
 msgid "NETWORK REQUIRED"
 msgstr "ТРЕБУЕТСЯ СЕТЬ"
@@ -2278,7 +2278,7 @@ msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "НАСТРОЙКИ PADTOKEY"
 
 msgid "SELECT ACTIONS TO CHANGE"
-msgstr "ВЫБЕРИТЕ ДЕЙСТВИЯ ДЛЯ ИЗМЕНЕНИЯ"
+msgstr "ВЫБЕРИ ДЕЙСТВИЯ ДЛЯ ИЗМЕНЕНИЯ"
 
 msgid "SAVE"
 msgstr "СОХРАНИТЬ"
@@ -2335,13 +2335,13 @@ msgid "JOYSTICK NAMED BUT NO KEYS DEFINED"
 msgstr "ДЖОЙСТИК УКАЗАН, НО КЛАВИШИ НЕ НАЗНАЧЕНЫ"
 
 msgid "UNPLUG AND REPLUG THE DEVICE TO APPLY"
-msgstr "ОТКЛЮЧИТЕ И СНОВА ПОДКЛЮЧИТЕ УСТРОЙСТВО ДЛЯ ПРИМЕНИЯ"
+msgstr "ОТКЛЮЧИ И СНОВА ПОДКЛЮЧИ УСТРОЙСТВО ДЛЯ ПРИМЕНЕНИЯ"
 
 msgid "JOYSTICK NAME"
 msgstr "НАЗВАНИЕ ДЖОЙСТИКА"
 
 msgid "PRESS A KEY OR WAIT 4 SECONDS TO CLEAR"
-msgstr "НАЖМИТЕ ЛЮБУЮ КЛАВИШУ ИЛИ ПОДОЖДИТЕ 4 СЕК., ЧТОБЫ ОЧИСТИТЬ"
+msgstr "НАЖМИ ЛЮБУЮ КЛАВИШУ ИЛИ ПОДОЖДИ 4 СЕК., ЧТОБЫ ОЧИСТИТЬ"
 
 msgid "KEY ASSIGNED TWICE"
 msgstr "КЛАВИША НАЗНАЧЕНА ДВАЖДЫ"
@@ -2526,7 +2526,7 @@ msgid "QUIT"
 msgstr "ВЫХОД"
 
 msgid "ENTER THE CODE NOW TO UNLOCK"
-msgstr "ВВЕДИТЕ КОД ДЛЯ РАЗБЛОКИРОВКИ"
+msgstr "ВВЕДИ КОД ДЛЯ РАЗБЛОКИРОВКИ"
 
 msgid "NETPLAY SETTINGS"
 msgstr "НАСТРОЙКИ NETPLAY"
@@ -3028,7 +3028,7 @@ msgid "LOWER MUSIC WHEN PLAYING VIDEO"
 msgstr "УМЕНЬШИТЬ ГР. МУЗЫКИ ПРИ ВОСПР. ВИДЕО"
 
 msgid "PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"
-msgstr "ВОСПРОИЗВОДИТЬ ТОЛЬКО ПЕСНИ ИЗ ВАШЕГО ПЛЕЙЛИСТА ИЗБРАННОГО"
+msgstr "ВОСПРОИЗВОДИТЬ ТОЛЬКО ПЕСНИ ИЗ ТВОЕГО ПЛЕЙЛИСТА ИЗБРАННОГО"
 
 msgid "SELECTION OF FAVORITE SONGS"
 msgstr "ВЫБОР ИЗБРАННЫХ ПЕСЕН"
@@ -3209,7 +3209,7 @@ msgstr ""
 
 msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
 msgstr ""
-"СОЗДАТЬ ФАЙЛ ПОДДЕРЖКИ? ОН ВКЛЮЧАЕТ ВСЕ ДАННЫЕ В ВАШЕЙ СИСТЕМНОЙ ПАПКЕ."
+"СОЗДАТЬ ФАЙЛ ПОДДЕРЖКИ? ОН ВКЛЮЧАЕТ ВСЕ ДАННЫЕ В ТВОЕЙ СИСТЕМНОЙ ПАПКЕ."
 
 msgid "SUPPORT FILE CREATED IN SAVES FOLDER"
 msgstr "ФАЙЛ ПОДДЕРЖКИ СОЗДАН В ПАПКЕ SAVES"
@@ -3246,8 +3246,8 @@ msgstr "СЧИТЫВАТЬ ТОЛЬКО GAMESLIST.XML (УСК. ЗАГРУЗКУ)
 
 msgid "Debug tool: Don't check if the ROMs actually exist. Can cause problems!"
 msgstr ""
-"Инструмент отладки: Не проверяйте, если ROM на самом деле существует. Это "
-"может привести к проблемам!"
+"Инструмент отладки: не проверяет, существуют ли ROM на самом деле. Может "
+"вызвать проблемы!"
 
 msgid "SEARCH FOR LOCAL ART"
 msgstr "ПОИСК ЛОКАЛЬНЫХ ИЗОБРАЖЕНИЙ"
@@ -3361,11 +3361,11 @@ msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
 msgstr ""
-"Выберите раскладку клавиатуры. Для применения изменений может потребоваться "
+"Выбери раскладку клавиатуры. Для применения изменений может потребоваться "
 "перезагрузка."
 
 msgid "SELECT YOUR TIME ZONE"
-msgstr "ВЫБЕРИТЕ СВОЙ ЧАСОВОЙ ПОЯС"
+msgstr "ВЫБЕРИ СВОЙ ЧАСОВОЙ ПОЯС"
 
 msgid "TIME ZONE"
 msgstr "ЧАСОВОЙ ПОЯС"
@@ -3397,12 +3397,12 @@ msgid ""
 "This will hide most menu options to prevent changes to the system.\n"
 "To unlock and return to the full user interface, enter this code:"
 msgstr ""
-"Вы переводите интерфейс в ограниченный режим:\n"
+"Ты переводишь интерфейс в ограниченный режим:\n"
 "Это скроет большинство пунктов меню, для предотвращения изменений.\n"
-"Чтобы разблокировать и вернуться к полному интерфейсу, введите этот код:"
+"Чтобы разблокировать и вернуться к полному интерфейсу, введи этот код:"
 
 msgid "Do you want to proceed?"
-msgstr "Вы хотите продолжить?"
+msgstr "Хочешь продолжить?"
 
 msgid "CONFIGURE FROM YOUR PHONE"
 msgstr "НАСТРОИТЬ С ТЕЛЕФОНА"
@@ -3575,7 +3575,7 @@ msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "ВЫБРАННЫЕ НАСТРОЙКИ НЕДЕЙСТВИТЕЛЬНЫ"
 
 msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ВЫ УВЕРЕНЫ, ЧТО ХОТИТЕ ОТФОРМАТИРОВАТЬ УСТРОЙСТВО?"
+msgstr "ТЫ ТОЧНО ХОЧЕШЬ ОТФОРМАТИРОВАТЬ УСТРОЙСТВО?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "БЕЗОПАСНО ИЗВЛЕЧЬ ДИСК"
@@ -3671,7 +3671,7 @@ msgid "FILE EXTENSIONS"
 msgstr "РАСШИРЕНИЕ ФАЙЛА"
 
 msgid "YOU MUST APPLY THE THEME BEFORE EDITING ITS CONFIGURATION"
-msgstr "ВЫ ДОЛЖНЫ ПРИМЕНИТЬ ТЕМУ ПЕРЕД ИЗМЕНЕНИЕМ НАСТРОЕК"
+msgstr "СНАЧАЛА ПРИМЕНИ ТЕМУ, А ПОТОМ МЕНЯЙ ЕЁ НАСТРОЙКИ"
 
 msgid "THERE IS NO THEME TO CONFIGURE HERE"
 msgstr "ЗДЕСЬ НЕТ ТЕМЫ ДЛЯ НАСТРОЙКИ"
@@ -3802,7 +3802,7 @@ msgid ""
 "DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
 msgstr ""
 "НЕКОТОРЫЕ ФАЙЛЫ, РАСПОЛОЖЕНЫ ВНЕ ПАПКИ СО СПИСКОМ ИГР.\n"
-"ВЫ ХОТИТЕ СОЗДАТЬ КОПИЮ ЭТИХ ФАЙЛОВ В ПАПКУ СО СПИСКОМ ИГР?"
+"ХОЧЕШЬ СОЗДАТЬ КОПИЮ ЭТИХ ФАЙЛОВ В ПАПКУ СО СПИСКОМ ИГР?"
 
 msgid "THE PAGE COULD NOT START"
 msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ СТРАНИЦУ"
@@ -3850,7 +3850,7 @@ msgid "CONNECT TO NETPLAY"
 msgstr "ПОДКЛЮЧИТЬСЯ К NETPLAY"
 
 msgid "Select a game lobby to join"
-msgstr "Выберите лобби для присоединения"
+msgstr "Выбери лобби для присоединения"
 
 msgid "FAILED"
 msgstr "НЕ УДАЛОСЬ"
@@ -4654,7 +4654,7 @@ msgid "THEMES DOWNLOADER"
 msgstr "ЗАГРУЗКА ТЕМ"
 
 msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИТЕ ТЕМЫ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
+msgstr "ВЫБЕРИ ТЕМЫ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
 
 msgid "Installed"
 msgstr "Установлено"
@@ -4679,8 +4679,8 @@ msgid ""
 "YOU ARE CURRENTLY USING VERSION %s\n"
 "DO YOU WANT TO UPDATE TO VERSION %s?"
 msgstr ""
-"ВЫ ИСПОЛЬЗУЕТЕ ВЕРСИЮ %s\n"
-"ХОТИТЕ ОБНОВИТЬ ДО ВЕРСИИ %s?"
+"ТЫ ИСПОЛЬЗУЕШЬ ВЕРСИЮ %s\n"
+"ХОЧЕШЬ ОБНОВИТЬ ДО ВЕРСИИ %s?"
 
 #, c-format
 msgid ""
@@ -4689,8 +4689,8 @@ msgid ""
 "DO YOU WANT TO UPDATE TO VERSION %s?"
 msgstr ""
 "ОБНАРУЖЕНЫ НЕОФИЦИАЛЬНЫЕ МОДИФИКАЦИИ СИСТЕМЫ.\n"
-"ОБНОВЛЕНИЕ МОЖЕТ СЛОМАТЬ ВАШУ СИСТЕМУ.\n"
-"ХОТИТЕ ЛИ ВЫ ОБНОВИТЬСЯ ДО ВЕРСИИ %s?"
+"ОБНОВЛЕНИЕ МОЖЕТ СЛОМАТЬ ТВОЮ СИСТЕМУ.\n"
+"ХОЧЕШЬ ОБНОВИТЬСЯ ДО ВЕРСИИ %s?"
 
 msgid "NETWORK CONNECTION NEEDED"
 msgstr "ТРЕБУЕТСЯ ПОДКЛЮЧЕНИЕ К СЕТИ"
@@ -4706,7 +4706,7 @@ msgid "UPDATE IS READY"
 msgstr "ОБНОВЛЕНИЕ ГОТОВО"
 
 msgid "REBOOT TO APPLY"
-msgstr "ПЕРЕЗАГРУЗИТЕ ДЛЯ ПРИМЕНЕНИЯ"
+msgstr "ПЕРЕЗАГРУЗИ ДЛЯ ПРИМЕНЕНИЯ"
 
 msgid "INPUT MANUALLY"
 msgstr "ВВОД ВРУЧНУЮ"
@@ -4730,7 +4730,7 @@ msgid "REVERT"
 msgstr "ВЕРНУТЬ"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
-msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИТЕ…"
+msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИ…"
 
 msgid "A FOLDER WITH THIS NAME ALREADY EXISTS"
 msgstr "ПАПКА С ТАКИМ ИМЕНЕМ УЖЕ ЕСТЬ"
@@ -5554,7 +5554,7 @@ msgid ""
 "Fire on targets to calibrate"
 msgstr ""
 "КАЛИБРОВКА ПИСТОЛЕТА\n"
-"Стреляйте по мишеням для калибровки"
+"Стреляй по мишеням для калибровки"
 
 msgid "Reloaded the games list..."
 msgstr "Список игр перезагружен…"
@@ -5581,13 +5581,13 @@ msgid "(This will also apply on future boots)"
 msgstr "(Также будет применяться при будущих загрузках)"
 
 msgid "Merge requested... Please wait."
-msgstr "Объединение… Пожалуйста, подождите."
+msgstr "Объединение… Подожди."
 
 msgid "MERGE FAILED"
 msgstr "ОБЪЕДИНЕНИЕ НЕ УДАЛОСЬ"
 
 msgid "Please check the logs."
-msgstr "Проверьте логи."
+msgstr "Проверь логи."
 
 msgid "NO, IGNORE THIS TIME"
 msgstr "НЕТ, ИГНОРИРОВАТЬ В ЭТОТ РАЗ"
@@ -5679,13 +5679,13 @@ msgid "NO GAMEPADS DETECTED"
 msgstr "КОНТРОЛЛЕРЫ НЕ ОБНАРУЖЕНЫ"
 
 msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "УДЕРЖИВАЙТЕ КНОПКУ НА УСТРОЙСТВЕ ДЛЯ НАСТРОЙКИ."
+msgstr "УДЕРЖИВАЙ КНОПКУ НА УСТРОЙСТВЕ ДЛЯ НАСТРОЙКИ."
 
 msgid "PRESS ESC TO CANCEL."
-msgstr "НАЖМИТЕ ESC ДЛЯ ОТМЕНЫ."
+msgstr "НАЖМИ ESC ДЛЯ ОТМЕНЫ."
 
 msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "НАЖМИТЕ ESC ИЛИ ХОТКЕЙ ДЛЯ ОТМЕНЫ."
+msgstr "НАЖМИ ESC ИЛИ ХОТКЕЙ ДЛЯ ОТМЕНЫ."
 
 msgctxt "joystick"
 msgid "NORTH"
@@ -5801,7 +5801,7 @@ msgid "GAMEPAD %i"
 msgstr "КОНТРОЛЛЕР %i"
 
 msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "УДЕРЖИВАЙТЕ КНОПКУ ДЛЯ ПРОПУСКА"
+msgstr "УДЕРЖИВАЙ КНОПКУ ДЛЯ ПРОПУСКА"
 
 msgid "-NOT DEFINED-"
 msgstr "-НЕ НАЗНАЧЕНО-"
@@ -5810,8 +5810,8 @@ msgid ""
 "NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
 "A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
-"ХОТКЕЙ НЕ НАЗНАЧЕН. ЭТО НЕОБХОДИМО ДЛЯ ВЫХОДА ИЗ ИГР ПРИ ПОМОЩИ КОМБИНАЦИИ "
-"КНОПОК. ВЫ ХОТИТЕ УСТАНОВИТЬ ХОТКЕЙ НА КНОПКУ SELECT?"
+"ХОТКЕЙ НЕ НАЗНАЧЕН. ОН НУЖЕН ДЛЯ ВЫХОДА ИЗ ИГР С КОНТРОЛЛЕРА. ХОЧЕШЬ "
+"ИСПОЛЬЗОВАТЬ SELECT КАК ХОТКЕЙ?"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "УСТАНОВИТЬ ХОТКЕЙ НА SELECT"
@@ -5827,7 +5827,7 @@ msgstr[1] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
 msgstr[2] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
 
 msgid "PRESS ANYTHING"
-msgstr "НАЖМИТЕ ЛЮБУЮ КНОПКУ"
+msgstr "НАЖМИ ЛЮБУЮ КНОПКУ"
 
 msgid "ALREADY TAKEN"
 msgstr "УЖЕ ЗАНЯТО"
