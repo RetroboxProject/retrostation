@@ -1408,8 +1408,10 @@ msgstr "تنقل"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "تبديل أزرار الموافقة والرفض في EMULATIONSTATION"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "يقوم بتبديل وظيفة الزرين جنوب وشرق"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5974,6 +5976,9 @@ msgstr[2] "منذ %d ثانيتين"
 msgstr[3] "منذ %d ثوانٍ"
 msgstr[4] "منذ %d ثانية"
 msgstr[5] "منذ %d ثانية"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "يقوم بتبديل وظيفة الزرين جنوب وشرق"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "مقياس خط القائمة"

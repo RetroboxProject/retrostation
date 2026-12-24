@@ -1370,8 +1370,10 @@ msgstr "NAVIGACE"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "PŘEPÍNÁNÍ TLAČÍTEK POTVRZENÍ A ZRUŠENÍ V EMULATIONSTATION"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "Přepíná funkce tlačítek Jih a Východ"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5908,6 +5910,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d před sekundou"
 msgstr[1] "%d před sekundami"
 msgstr[2] "%d před sekundami"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "Přepíná funkce tlačítek Jih a Východ"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "STUPNICE PÍSMA MENU"

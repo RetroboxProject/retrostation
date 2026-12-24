@@ -1385,8 +1385,11 @@ msgstr "NAVEGAÇÃO"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "TROCA OS BOTÕES CONFIRMA E CANCELA NO EMULATIONSTATION"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "Alterna a funcionalidade dos botões SUL e ESTE"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+"Troca os botões Sul e Este apenas no frontend: os jogos mantêm os seus."
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr "ABRIR O MENU PRINCIPAL COM SELECT"
@@ -5995,6 +5998,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d segundo atrás"
 msgstr[1] "%d segundos atrás"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "Alterna a funcionalidade dos botões SUL e ESTE"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "ESCALA DA FONTE DO MENU"

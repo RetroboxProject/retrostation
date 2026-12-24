@@ -1374,8 +1374,10 @@ msgstr "ĐIỀU HƯỚNG"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "CHUYỂN ĐỔI NÚT XÁC NHẬN VÀ HỦY TRONG TRÌNH GIẢ LẬP"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "Chuyển đổi chức năng phím hướng Nam và Đông cho nhau"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5891,6 +5893,9 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "Chuyển đổi chức năng phím hướng Nam và Đông cho nhau"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "MENU TỶ LỆ PHÔNG CHỮ"

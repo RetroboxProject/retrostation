@@ -1370,8 +1370,10 @@ msgstr "NAVIGÁCIÓ"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "MEGERŐSÍTÉS ÉS MÉGSE GOMBOK VÁLTÁSA AZ EMULATIONSTATION ALKALMAZÁSBAN"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "Váltás a Dél és Kelet gombok funkciói között"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5921,6 +5923,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d másodperce"
 msgstr[1] "%d másodperce"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "Váltás a Dél és Kelet gombok funkciói között"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "MENÜ BETŰMÉRETE"

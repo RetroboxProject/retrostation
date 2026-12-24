@@ -1368,8 +1368,10 @@ msgstr "네비게이션"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "에뮬레이션스테이션에서 확인 / 취소 버튼 전환"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "남쪽과 동쪽 버튼의 기능을 전환"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5880,6 +5882,9 @@ msgstr[0] "%d 분 전"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 초 전"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "남쪽과 동쪽 버튼의 기능을 전환"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "메뉴 글꼴 크기조정"

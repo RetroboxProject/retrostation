@@ -1380,8 +1380,10 @@ msgstr "GEZİNTİ"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "EMULATIONSTATION ONAY & İPTAL TUŞLARINI DEĞİŞTİR"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "Güney ve Doğu tuşlarının işlevselliğini değiştir"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5955,6 +5957,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "Güney ve Doğu tuşlarının işlevselliğini değiştir"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "MENÜ YAZI TİPİ ÖLÇEĞİ"

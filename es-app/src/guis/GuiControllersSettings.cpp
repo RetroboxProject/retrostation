@@ -331,7 +331,7 @@ void GuiControllersSettings::addNavigationSettings()
 		InputConfig::AssignActionButtons();
 		setVariable("reloadAll", true);
 	};
-	addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons' functionality"), "InvertButtons", true, buttonsChanged);
+	addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons in the frontend only: the games keep theirs."), "InvertButtons", true, buttonsChanged);
 	addSwitch(_("OPEN THE MAIN MENU WITH SELECT"), _("Start opens the options of the screen. When this is off, it is the other way around, as in Batocera."), "SelectOpensMenu", true, buttonsChanged);
 	addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, [this] { setVariable("reloadAll", true); });
 	addSwitch(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), "FirstJoystickOnly", true);

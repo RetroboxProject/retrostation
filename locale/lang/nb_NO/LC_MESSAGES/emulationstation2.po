@@ -1371,8 +1371,10 @@ msgstr "NAVIGASJON"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "BYTTER BEKREFT & AVBRYT KNAPPENE I EMULATIONSTATION"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "Bytter Sør og Øst-knappenes funksjoner"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5892,6 +5894,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "Bytter Sør og Øst-knappenes funksjoner"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "MENY SKRIFT STØRRELSE"

@@ -1364,7 +1364,9 @@ msgstr ""
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr ""
 
-msgid "Switches the South and East buttons' functionality"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
 msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"

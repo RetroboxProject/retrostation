@@ -1367,8 +1367,10 @@ msgstr "导航"
 msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
 msgstr "在EmulationStation中互换确认键和取消键"
 
-msgid "Switches the South and East buttons' functionality"
-msgstr "切换南按键和东按键的功能"
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
 
 msgid "OPEN THE MAIN MENU WITH SELECT"
 msgstr ""
@@ -5860,6 +5862,9 @@ msgstr[0] "%d 分钟前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "Switches the South and East buttons' functionality"
+#~ msgstr "切换南按键和东按键的功能"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "菜单字体比例"
