@@ -2497,9 +2497,6 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "JÁTÉK BEÁLLÍTÁSOK"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr ""
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "FELHASZNÁLÓI FELÜLET BEÁLLÍTÁSAI"
 
@@ -2677,6 +2674,9 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "MINDEN NETPLAY/ACHIEVEMENT JÁTÉK MEGKERESÉSE"
 
 msgid "GAMES"
+msgstr ""
+
+msgid "CONSOLES AND EMULATORS"
 msgstr ""
 
 msgid "SCRAPER"

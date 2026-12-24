@@ -203,7 +203,6 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	if (isFullUI)
 	{
 		addEntry(_("GAME SETTINGS"), true, [this] { openGamesSettings(); }, "iconGames");
-		addEntry(_("CONSOLES AND EMULATORS"), true, [this] { openEmulatorsSettings(); }, "iconEmulators");
 		addEntry(_("USER INTERFACE SETTINGS"), true, [this] { openUISettings(); }, "iconUI");
 		addEntry(GuiControllersSettings::getControllersSettingsLabel(), true, [window] { GuiControllersSettings::openControllersSettings(window); }, "iconControllers");
 		addEntry(_("SOUND SETTINGS"), true, [this] { openSoundSettings(); }, "iconSound");

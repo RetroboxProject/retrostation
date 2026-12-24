@@ -2483,9 +2483,6 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "הגדרות משחק"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr ""
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "הגדרות ממשק משתמש"
 
@@ -2655,6 +2652,9 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "מציאת כל המשחקים בעלי NETPLAY או ACHIEVMENTS"
 
 msgid "GAMES"
+msgstr ""
+
+msgid "CONSOLES AND EMULATORS"
 msgstr ""
 
 msgid "SCRAPER"

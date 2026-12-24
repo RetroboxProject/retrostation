@@ -233,7 +233,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   Vita3K. They are left out of the generated list of emulators; a system that is left with none (`ports`,
   `ps4`, `psvita`, `windows`) says that there is no way to start it. When the default of a system is one of
   them (`nes`, `snes`, `n64`...), it is the first one that remains, or the one of a `<prefer>` of the catalog.
-- **Choosing another one:** menu > CONSOLES AND EMULATORS has every system with the emulator that plays it, and the options of a
+- **Choosing another one:** menu > GAME SETTINGS > CONSOLES AND EMULATORS has every system with the emulator that plays it, and the options of a
   system and of a game have it too (`GuiMenu::popSpecificConfigurationGui`). The options that Retrobox's launcher passes on
   to the emulators are not there: on Android there is no launcher (`ApiSystem::hasLauncherSettings`).
 - **Time played, and running games:** the emulator runs as another app, so there is no process to follow.

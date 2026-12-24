@@ -2513,9 +2513,6 @@ msgstr "ОТКРЫТАЯ ИГРА"
 msgid "GAME SETTINGS"
 msgstr "ИГРОВЫЕ НАСТРОЙКИ"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr "КОНСОЛИ И ЭМУЛЯТОРЫ"
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "НАСТРОЙКИ ИНТЕРФЕЙСА"
 
@@ -2690,6 +2687,9 @@ msgstr "НАЙТИ ВСЕ ИГРЫ С NETPLAY/ДОСТИЖЕНИЯМИ"
 
 msgid "GAMES"
 msgstr "ИГРЫ"
+
+msgid "CONSOLES AND EMULATORS"
+msgstr "КОНСОЛИ И ЭМУЛЯТОРЫ"
 
 msgid "SCRAPER"
 msgstr "СКРАПЕР"

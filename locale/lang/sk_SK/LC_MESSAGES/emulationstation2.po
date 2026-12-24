@@ -2499,9 +2499,6 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "Nastavenia hry"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr ""
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "Nastavenia užívateľského rozhrania"
 
@@ -2675,6 +2672,9 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "Nájsť všetky hry so sieťovou hrou/úspechmi"
 
 msgid "GAMES"
+msgstr ""
+
+msgid "CONSOLES AND EMULATORS"
 msgstr ""
 
 msgid "SCRAPER"

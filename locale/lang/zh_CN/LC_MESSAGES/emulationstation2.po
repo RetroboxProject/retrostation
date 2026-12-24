@@ -2488,9 +2488,6 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "游戏设置"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr ""
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "用户界面设置"
 
@@ -2661,6 +2658,9 @@ msgid "FIND ALL GAMES WITH NETPLAY/ACHIEVEMENTS"
 msgstr "查找所有可联网或有成就的游戏"
 
 msgid "GAMES"
+msgstr ""
+
+msgid "CONSOLES AND EMULATORS"
 msgstr ""
 
 msgid "SCRAPER"

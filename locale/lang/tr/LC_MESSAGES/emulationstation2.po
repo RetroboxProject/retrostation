@@ -2516,9 +2516,6 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "OYUN AYARLARI"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr ""
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "KULLANICI ARAYÜZÜ AYARLARI"
 
@@ -2694,6 +2691,9 @@ msgstr "TÜM OYUNLAR İÇİN NETPLAY/BAŞARIMLAR BUL"
 
 msgid "GAMES"
 msgstr "OYUNLAR"
+
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
 
 msgid "SCRAPER"
 msgstr "OYUN BİLGİLERİ"

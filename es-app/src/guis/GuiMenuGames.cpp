@@ -745,13 +745,14 @@ void GuiMenu::openGamesSettings()
 	auto s = new GuiSettings(mWindow, _("GAME SETTINGS").c_str());
 
 	s->addGroup(_("GAMES"));
+	s->addEntry(_("CONSOLES AND EMULATORS"), true, [this] { openEmulatorsSettings(); });
 	s->addEntry(_("GAME COLLECTION SETTINGS"), true, [this] { openCollectionSystemSettings(); });
 	s->addEntry(_("SCRAPER"), true, [this] { openScraperSettings(); });
 
 	// Without Retrobox: where the ROMs are (the list of systems is made from it)
 	if (RomsFolder::available())
 	{
-		s->addWithDescription(_("ROMS FOLDER"), RomsFolder::current().empty() ? _("NOT SET") : RomsFolder::current(), nullptr, [window] { RomsFolder::choose(window); }, "", true);
+		s->addWithDescription(_("ROMS FOLDER"), RomsFolder::current().empty() ? _("NOT SET") : RomsFolder::current(), nullptr, [window] { RomsFolder::choose(window); });
 	}
 
 	// the lists of games are read again from the folders, and every view (Home, the library, the apps) is made again

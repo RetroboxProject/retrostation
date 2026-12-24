@@ -2502,9 +2502,6 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "ゲーム(エミュレータ)設定"
 
-msgid "CONSOLES AND EMULATORS"
-msgstr ""
-
 msgid "USER INTERFACE SETTINGS"
 msgstr "ユーザーインターフェイス 設定"
 
@@ -2677,6 +2674,9 @@ msgstr "ネットプレイ/アチーブメント ですべてのゲームを検�
 
 msgid "GAMES"
 msgstr "ゲーム"
+
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
 
 msgid "SCRAPER"
 msgstr "スクレイプ"
