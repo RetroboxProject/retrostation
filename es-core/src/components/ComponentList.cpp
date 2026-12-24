@@ -357,6 +357,10 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 		Renderer::drawRect(-mBleed, y, mSize.x() + 2 * mBleed, height, faded(color), faded(colorEnd), horizontal);
 	};
 
+	// (a theme that leaves the names of the groups without a background has one in the pages)
+	const bool shadeGroups = mBleed > 0.0f && (menuTheme->Group.backgroundColor & 0xFF) == 0;
+	const unsigned int groupColor = shadeGroups ? menuTheme->getPageGroupColor() : menuTheme->Group.backgroundColor;
+
 	// scroll the camera
 	trans.translate(Vector3f(0, -Math::round(mCameraOffset), 0));
 
@@ -388,10 +392,10 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 				drawAcross(y, rowHeight, selectorColor, selectorGradientColor, selectorGradientHorz, 0.1f);
 			}
 
-			if (entry.data.group && menuTheme->Group.backgroundColor != 0)
+			if (entry.data.group && groupColor != 0)
 			{
 				Renderer::setMatrix(trans);
-				drawAcross(y, rowHeight, menuTheme->Group.backgroundColor, menuTheme->Group.backgroundColor);
+				drawAcross(y, rowHeight, groupColor, groupColor);
 			}
 
 			for (auto& element : entry.data.elements)

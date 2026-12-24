@@ -200,10 +200,12 @@ public:
 		GridElement Grid { false, 0xC6C7C6FF };
 
 		// The color that the frame of the menus has inside: a menu that takes the whole screen is the same as in its window
+		unsigned int darkerPageColor(int amount) const;
 		unsigned int getPageColor() const { return mPageColor; }
 
-		// The one of the title and the help of those menus: a 7 % darker
-		unsigned int getPageEdgeColor() const;
+		// The one of the title and the help of those menus, a 7 % darker, and the one of the names of their groups, almost a 5 %
+		unsigned int getPageEdgeColor() const { return darkerPageColor(18); }
+		unsigned int getPageGroupColor() const { return darkerPageColor(12); }
 
 		// The color of the panels of the main screens: the same, as see-through as the theme has its menus
 		unsigned int getPanelColor() const { return (mPageColor & 0xFFFFFF00) | (Background.color & 0xFF); }

@@ -865,11 +865,11 @@ void ThemeData::loadFile(const std::string& system, const std::map<std::string, 
 	}
 }
 
-unsigned int ThemeData::ThemeMenu::getPageEdgeColor() const
+unsigned int ThemeData::ThemeMenu::darkerPageColor(int amount) const
 {
 	unsigned int color = mPageColor & 0xFF;
 	for (int shift = 8; shift <= 24; shift += 8)
-		color |= (unsigned int)std::max(0, (int)(mPageColor >> shift & 0xFF) - 18) << shift; // (of the whole range: it shows in dark colors too)
+		color |= (unsigned int)std::max(0, (int)(mPageColor >> shift & 0xFF) - amount) << shift; // (of the whole range: it shows in dark colors too)
 
 	return color;
 }
