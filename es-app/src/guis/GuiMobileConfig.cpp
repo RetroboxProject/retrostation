@@ -82,14 +82,17 @@ void GuiMobileConfig::close()
 	delete this;
 }
 
+bool GuiMobileConfig::accept()
+{
+	Sound::navigation(Sound::Nav::Back);
+	close();
+	return true;
+}
+
 bool GuiMobileConfig::input(InputConfig* config, Input input)
 {
 	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OK, input)))
-	{
-		Sound::navigation(Sound::Nav::Back);
-		close();
-		return true;
-	}
+		return accept();
 
 	// nothing else is for the screens below
 	return input.value != 0 || GuiComponent::input(config, input);

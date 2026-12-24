@@ -11,6 +11,9 @@
 // Common frame of the text edit popups: themed background, title and text field
 class GuiTextEditPopupBase : public GuiComponent
 {
+public:
+	bool onMouseClick(int button, bool pressed, int x, int y) override;
+
 protected:
 	GuiTextEditPopupBase(Window* window, const std::string& title, const std::string& initValue, bool multiLine, int gridRows, bool ownKeyboard);
 

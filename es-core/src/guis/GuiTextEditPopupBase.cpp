@@ -30,3 +30,14 @@ GuiTextEditPopupBase::GuiTextEditPopupBase(Window* window, const std::string& ti
 	if (!multiLine)
 		mText->setCursor(initValue.size());
 }
+
+// A click in the field writes in it
+bool GuiTextEditPopupBase::onMouseClick(int button, bool pressed, int, int)
+{
+	if (button != 1 || !pressed || !mText->isMouseOver())
+		return false;
+
+	mGrid.setCursorTo(mText);
+	mText->startEditing();
+	return true;
+}

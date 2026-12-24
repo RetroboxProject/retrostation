@@ -7,7 +7,6 @@
 #include "components/SwitchComponent.h"
 #include "components/SliderComponent.h"
 #include "components/OptionListComponent.h"
-#include "InputManager.h"
 
 ComponentList::ComponentList(Window* window) : IList<ComponentListRow, std::string>(window, LIST_SCROLL_STYLE_SLOW, LIST_NEVER_LOOP), mScrollbar(window)
 {
@@ -143,33 +142,45 @@ void ComponentList::onFocusGained()
 	}
 }
 
+static GuiComponent* rightmostElement(const ComponentListRow& row)
+{
+	return (EsLocale::isRTL() ? row.elements.front() : row.elements.back()).component.get();
+}
+
+bool ComponentList::accept()
+{
+	if (mReadOnly || size() == 0)
+		return false;
+
+	const auto& row = mEntries.at(mCursor).data;
+	if (row.accept)
+	{
+		const auto accept = row.accept; // (the row may be gone before it ends)
+		accept();
+		return true;
+	}
+
+	return !row.elements.empty() && rightmostElement(row)->accept();
+}
+
 bool ComponentList::input(InputConfig* config, Input input)
 {
 	if (mReadOnly || size() == 0)
 		return false;
 
+	auto& row = mEntries.at(mCursor).data;
+	if (row.accept && (input.value == 0) == row.acceptOnRelease && config->isMappedTo(BUTTON_OK, input))
+		return accept();
+
 	// give it to the current row's input handler
-	if(mEntries.at(mCursor).data.input_handler)
+	if (row.input_handler)
 	{
-		if(mEntries.at(mCursor).data.input_handler(config, input))
+		if (row.input_handler(config, input))
 			return true;
-	}else{
-		// no input handler assigned, do the default, which is to give it to the rightmost element in the row
-		auto& row = mEntries.at(mCursor).data;
-		if(row.elements.size())
-		{
-			if (EsLocale::isRTL())
-			{
-				if (row.elements.front().component->input(config, input))
-					return true;
-			}
-			else
-			{
-				if (row.elements.back().component->input(config, input))
-					return true;
-			}
-		}
 	}
+	// no input handler assigned, do the default, which is to give it to the rightmost element in the row
+	else if (!row.accept && !row.elements.empty() && rightmostElement(row)->input(config, input))
+		return true;
 
 	// input handler didn't consume the input - try to scroll
 	if(config->isMappedLike("up", input))
@@ -713,7 +724,7 @@ bool ComponentList::onMouseClick(int button, bool pressed, int x, int y)
 			mIsDragging = false;
 
 			if (!dragging && row == mHotRow && mCursor == row)
-				InputManager::getInstance()->sendMouseClick(mWindow, 1);				
+				mWindow->choose(this);
 		}
 
 		return true;

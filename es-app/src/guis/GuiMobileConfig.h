@@ -22,6 +22,7 @@ public:
 	static void show(Window* window);
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 

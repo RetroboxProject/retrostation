@@ -16,6 +16,7 @@ public:
 
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	void render(const Transform4x4f& parentTrans) override;
 
 	void setText(const std::string& text, const std::string& helpText, bool upperCase = true);

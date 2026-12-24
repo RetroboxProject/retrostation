@@ -11,7 +11,6 @@
 #include "components/ScrollbarComponent.h"
 #include "Settings.h"
 #include "Window.h"
-#include "InputManager.h"
 #include "utils/Delegate.h"
 #include "CarouselComponent.h"
 #include "BindingManager.h"
@@ -881,7 +880,7 @@ bool TextListComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 			mTimeHoldingButton = -1;
 
 			if (row == mHotRow && mCursor == row)
-				InputManager::getInstance()->sendMouseClick(mWindow, 1);
+				mWindow->choose(this);
 		}
 
 		return true;

@@ -192,15 +192,19 @@ void RatingComponent::render(const Transform4x4f& parentTrans)
 bool RatingComponent::input(InputConfig* config, Input input)
 {
 	if (config->isMappedTo(BUTTON_OK, input) && input.value != 0)
-	{
-		mValue += 1.f / NUM_RATING_STARS;
-		if (mValue > 1.0f)
-			mValue = 0.0f;
-
-		updateVertices();
-	}
+		return accept();
 
 	return GuiComponent::input(config, input);
+}
+
+bool RatingComponent::accept()
+{
+	mValue += 1.f / NUM_RATING_STARS;
+	if (mValue > 1.0f)
+		mValue = 0.0f;
+
+	updateVertices();
+	return true;
 }
 
 void RatingComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)

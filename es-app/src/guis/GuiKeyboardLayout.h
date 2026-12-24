@@ -13,6 +13,7 @@ public:
 	static bool isEnabled();
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:

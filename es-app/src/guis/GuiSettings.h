@@ -145,6 +145,7 @@ public:
 	bool checkNetwork();
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y);
+	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
 	
 	// Tabs
 	void addTab(const std::string label, const std::string value = "", bool setCursorHere = false) { mMenu.addTab(label, value, setCursorHere); }

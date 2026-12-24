@@ -126,6 +126,8 @@ public:
 	// Mouse management
 	void processMouseMove(int x, int y, bool touchScreen, unsigned int time);
 	void processMouseWheel(int delta);	
+	// A click (or a touch) chooses a component: it, or the first that has it and knows what to do, does it. With the sound of the menus
+	void choose(GuiComponent* component);
 	bool processMouseButton(int button, bool down, int x, int y, unsigned int time);
 	void releaseMouseCapture() { mMouseCapture = nullptr; }
 	void setMouseCapture(GuiComponent* mouseCapture) { mMouseCapture = mouseCapture; }

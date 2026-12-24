@@ -344,20 +344,24 @@ public:
 	// A row that does not apply right now: the buttons that would change it ask this first (it tells why and says yes to stop them)
 	inline void setBlocked(const std::function<bool()>& blocked) { mBlocked = blocked; }
 
+	bool accept() override
+	{
+		if (!(mBlocked && mBlocked()) && mEntries.size() > 0)
+			open();
+
+		return true;
+	}
+
 	bool input(InputConfig* config, Input input) override
 	{
-		if(input.value != 0 && mBlocked && (config->isMappedTo(BUTTON_OK, input) || (!mMultiSelect && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))) && mBlocked())
-			return true;
-
 		if(input.value != 0)
 		{
 			if(config->isMappedTo(BUTTON_OK, input))
-			{
-				if (mEntries.size() > 0)
-					open();
+				return accept();
 
+			if(mBlocked && !mMultiSelect && (config->isMappedLike("left", input) || config->isMappedLike("right", input)) && mBlocked())
 				return true;
-			}
+
 			if(!mMultiSelect)
 			{
 				if(config->isMappedLike("left", input))

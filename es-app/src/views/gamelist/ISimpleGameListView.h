@@ -32,6 +32,7 @@ public:
 
 	virtual void update(int deltaTime) override;
 	virtual bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	virtual void launch(FileData* game) = 0;
 	
 	virtual std::vector<std::string> getEntriesLetters() override;

@@ -24,6 +24,7 @@ public:
 	std::string getValue() const override;
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	void onSizeChanged() override;

@@ -53,6 +53,7 @@ public:
 	virtual void topWindow(bool isTop) override;
 
 	virtual bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	virtual void update(int deltaTime) override;
 	// What is behind the carousel, drawn on its own: the extras and the static backgrounds of the
 	// selected system, as they are when the carousel is shown (parentTrans is the origin of the screen)

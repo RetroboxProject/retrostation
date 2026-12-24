@@ -419,7 +419,7 @@ void ScraperSearchComponent::onSearchDone(bool isReallyFinished)
 
 				row.elements.clear();
 				row.addElement(std::make_shared<TextComponent>(mWindow, result.mdl.get(MetaDataId::Name) + " " + icons, font, color), true);					
-				row.makeAcceptInputHandler([this, result] { returnResult(result); });
+				row.makeAcceptInputHandler([this, result] { if (!mBlockAccept) returnResult(result); });
 
 				mResultList->addRow(row, false, true, std::to_string(i));
 

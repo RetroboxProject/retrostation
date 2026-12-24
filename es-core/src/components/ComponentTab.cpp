@@ -1,7 +1,6 @@
 #include "components/ComponentTab.h"
 #include "components/TextComponent.h"
 #include "Window.h"
-#include "InputManager.h"
 #include "LocaleES.h"
 
 #define PADDING_PX (Renderer::getScreenWidth() * 0.015f)
@@ -411,12 +410,7 @@ bool ComponentTab::onMouseClick(int button, bool pressed, int x, int y)
 		else if (mWindow->hasMouseCapture(this))
 		{
 			mWindow->releaseMouseCapture();
-
-			auto row = mHotTab;
 			mHotTab = -1;
-
-			if (row == mHotTab && mCursor == row)
-				InputManager::getInstance()->sendMouseClick(mWindow, 1);
 		}
 
 		return true;

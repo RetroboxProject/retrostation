@@ -230,6 +230,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 
 				// pass input to the actual RatingComponent instead of the spacer
 				row.input_handler = std::bind(&GuiComponent::input, ed.get(), std::placeholders::_1, std::placeholders::_2);
+				row.makeAcceptInputHandler(std::bind(&GuiComponent::accept, ed.get()));
 
 				break;
 			}
@@ -244,6 +245,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 
 				// pass input to the actual DateTimeEditComponent instead of the spacer
 				row.input_handler = std::bind(&GuiComponent::input, ed.get(), std::placeholders::_1, std::placeholders::_2);
+				row.makeAcceptInputHandler(std::bind(&GuiComponent::accept, ed.get()));
 
 				break;
 			}

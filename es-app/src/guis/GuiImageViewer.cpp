@@ -554,52 +554,55 @@ GuiImageViewer::~GuiImageViewer()
 	Utils::FileSystem::deleteDirectoryFiles(pdfFolder, true);
 }
 
-bool GuiImageViewer::input(InputConfig* config, Input input)
+bool GuiImageViewer::accept()
 {
-	if (input.value != 0 && config->isMappedTo(BUTTON_OK, input))
-	{		
-		std::string path = mGrid.getSelected();
-		if (!path.empty())
-		{			
-			if (!mPdf.empty())
+	std::string path = mGrid.getSelected();
+	if (!path.empty())
+	{
+		if (!mPdf.empty())
+		{
+			if (Utils::FileSystem::getLowerExtension(mPdf) != ".pdf")
 			{
-				if (Utils::FileSystem::getLowerExtension(mPdf) != ".pdf")
-				{
-					path = mGrid.getImage(path);
-					mWindow->pushGui(new ZoomableImageComponent(mWindow, path));
-				}
-				else
-				{
-					// path = mGrid.getImage(path);
-					int page = mGrid.getCursorIndex() + 1;
-
-					Window* window = mWindow;
-					window->pushGui(new GuiLoading<std::string>(window, _("Loading..."),
-						[this, window, path, page](auto gui)
-						{
-							auto files = ApiSystem::getInstance()->extractPdfImages(mPdf, page, 1, 300);
-							if (files.size() == 1)
-								return files[0];
-
-							return path;
-						},
-						[window](std::string file)
-						{
-							window->pushGui(new ZoomableImageComponent(window, file));
-						})
-					);
-				}
+				path = mGrid.getImage(path);
+				mWindow->pushGui(new ZoomableImageComponent(mWindow, path));
 			}
 			else
 			{
-				// (the images of the grid are known by a key, not by their path)
-				const std::string image = mGrid.getImage(path);
-				mWindow->pushGui(new ZoomableImageComponent(mWindow, image.empty() ? path : image));
+				// path = mGrid.getImage(path);
+				int page = mGrid.getCursorIndex() + 1;
+
+				Window* window = mWindow;
+				window->pushGui(new GuiLoading<std::string>(window, _("Loading..."),
+					[this, window, path, page](auto gui)
+					{
+						auto files = ApiSystem::getInstance()->extractPdfImages(mPdf, page, 1, 300);
+						if (files.size() == 1)
+							return files[0];
+
+						return path;
+					},
+					[window](std::string file)
+					{
+						window->pushGui(new ZoomableImageComponent(window, file));
+					})
+				);
 			}
 		}
-
-		return true;
+		else
+		{
+			// (the images of the grid are known by a key, not by their path)
+			const std::string image = mGrid.getImage(path);
+			mWindow->pushGui(new ZoomableImageComponent(mWindow, image.empty() ? path : image));
+		}
 	}
+
+	return true;
+}
+
+bool GuiImageViewer::input(InputConfig* config, Input input)
+{
+	if (input.value != 0 && config->isMappedTo(BUTTON_OK, input))
+		return accept();
 
 	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
 	{		
@@ -771,10 +774,13 @@ GuiVideoViewer::~GuiVideoViewer()
 bool GuiVideoViewer::input(InputConfig* config, Input input)
 {
 	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OK, input)))
-	{
-		delete this;
-		return true;
-	}
+		return accept();
 
 	return GuiComponent::input(config, input);
+}
+
+bool GuiVideoViewer::accept()
+{
+	delete this;
+	return true;
 }

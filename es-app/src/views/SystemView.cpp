@@ -502,12 +502,7 @@ bool SystemView::input(InputConfig* config, Input input)
 #endif
 
 		if (config->isMappedTo(BUTTON_OK, input))
-		{
-			mCarousel.stopScrolling();
-			Sound::get(":/sounds/select.wav")->play();
-			ViewController::get()->goToGameList(getSelected());
-			return true;
-		}
+			return accept();
 
 		if (config->isMappedTo("x", input))
 		{
@@ -519,6 +514,14 @@ bool SystemView::input(InputConfig* config, Input input)
 	}
 
 	return GuiComponent::input(config, input);
+}
+
+bool SystemView::accept()
+{
+	mCarousel.stopScrolling();
+	Sound::get(":/sounds/select.wav")->play();
+	ViewController::get()->goToGameList(getSelected());
+	return true;
 }
 
 void SystemView::goBack()
@@ -1034,6 +1037,7 @@ void  SystemView::getViewElements(const std::shared_ptr<ThemeData>& theme)
 		{
 			auto textListNative = new TextListComponent<SystemData*>(mWindow);
 			textListNative->setCursorChangedCallback([this](CursorState state) { onCursorChanged(state); });
+			textListNative->setParent(this);
 			mCarousel.attach(textListNative);
 		}
 		
@@ -1050,6 +1054,7 @@ void  SystemView::getViewElements(const std::shared_ptr<ThemeData>& theme)
 				auto imageGridNative = new ImageGridComponent<SystemData*>(mWindow);
 				imageGridNative->setThemeName("system");
 				imageGridNative->setCursorChangedCallback([this](CursorState state) { onCursorChanged(state); });
+				imageGridNative->setParent(this);
 				mCarousel.attach(imageGridNative);				
 			}
 
@@ -1066,6 +1071,7 @@ void  SystemView::getViewElements(const std::shared_ptr<ThemeData>& theme)
 				carouselNative->setThemedContext("logo", "logoText", "systemcarousel", "carousel", CarouselType::HORIZONTAL, CarouselImageSource::IMAGE);
 				carouselNative->setCursorChangedCallback([this](CursorState state) { onCursorChanged(state); });
 				
+				carouselNative->setParent(this);
 				mCarousel.attach(carouselNative);
 			}
 						
@@ -1681,11 +1687,7 @@ bool SystemView::onAction(const std::string& action)
 	}
 
 	if (action == "launch" || action == "open")
-	{
-		mCarousel.stopScrolling();
-		ViewController::get()->goToGameList(getSelected());
-		return true;
-	}
+		return accept();
 
 	if (action == "random")
 	{

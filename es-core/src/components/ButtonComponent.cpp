@@ -51,13 +51,21 @@ bool ButtonComponent::input(InputConfig* config, Input input)
 {
 	if (config->isMappedTo(BUTTON_OK, input) && input.value != 0)
 	{
-		if (mPressedFunc && mEnabled)
-			mPressedFunc();
-
+		accept();
 		return true;
 	}
 
 	return GuiComponent::input(config, input);
+}
+
+bool ButtonComponent::accept()
+{
+	if (!mPressedFunc || !mEnabled)
+		return false;
+
+	const auto pressed = mPressedFunc; // (the button may be gone before it ends)
+	pressed();
+	return true;
 }
 
 void ButtonComponent::onOpacityChanged()
@@ -205,10 +213,7 @@ bool ButtonComponent::onMouseClick(int button, bool pressed, int x, int y)
 			mMousePressed = false;
 
 			if (mIsMouseOver)
-			{
-				if (mPressedFunc && mEnabled)
-					mPressedFunc();
-			}
+				mWindow->choose(this);
 		}
 
 		return true;

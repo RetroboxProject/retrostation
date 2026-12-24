@@ -493,6 +493,12 @@ bool GuiSettings::checkNetwork()
 	return true;
 }
 
+// (a page that is going away takes nothing, as with the buttons)
+bool GuiSettings::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
+{
+	return mClosing || GuiComponent::hitTest(x, y, parentTransform, pResult);
+}
+
 bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 {
 	if (pressed && button == 1 && !mMenu.isMouseOver())

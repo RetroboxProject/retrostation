@@ -22,6 +22,7 @@ public:
 	~GuiImageViewer();
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 	void add(const std::string imagePath);
@@ -49,6 +50,7 @@ public:
 	~GuiVideoViewer();
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 
 protected:
 	VideoComponent*		mVideo;

@@ -196,6 +196,18 @@ void GuiSaveState::centerWindow()
 		AnimateFlags::OPACITY | AnimateFlags::POSITION);
 }
 
+bool GuiSaveState::accept()
+{
+	if (mGrid->size())
+	{
+		const SaveStateItem& item = mGrid->getSelected();
+		mRunCallback(item.saveState);
+	}
+
+	delete this;
+	return true;
+}
+
 bool GuiSaveState::input(InputConfig* config, Input input)
 {
 	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo("l3", input)))
@@ -205,16 +217,7 @@ bool GuiSaveState::input(InputConfig* config, Input input)
 	}
 
 	if (input.value != 0 && config->isMappedTo(BUTTON_OK, input))
-	{
-		if (mGrid->size())
-		{
-			const SaveStateItem& item = mGrid->getSelected();
-			mRunCallback(item.saveState);
-		}
-
-		delete this;
-		return true;
-	}
+		return accept();
 
 	if (input.value != 0 && config->isMappedTo("y", input))
 	{

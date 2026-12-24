@@ -14,6 +14,7 @@ public:
 	SwitchComponent(Window* window, bool state = false, bool hasAuto = false, bool autoState = false);
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 
 	// A switch that does not apply right now: the buttons that would change it ask this first (it tells why and says yes to stop them)
 	inline void setBlocked(const std::function<bool()>& blocked) { mBlocked = blocked; }

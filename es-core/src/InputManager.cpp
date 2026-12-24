@@ -110,7 +110,7 @@ void InputManager::mapMouseButtons()
 	if (mMouseButtonsInputConfig == nullptr)
 		return;
 
-	mMouseButtonsInputConfig->mapInput(BUTTON_OK, Input(DEVICE_MOUSE, TYPE_BUTTON, 1, 1, true));
+	mMouseButtonsInputConfig->clear();
 	mMouseButtonsInputConfig->mapInput(BUTTON_BACK, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 1, true));
 }
 
@@ -1596,12 +1596,6 @@ void InputManager::updateGuns(Window* window)
 {
 	if (mGunManager)
 		mGunManager->updateGuns(window);
-}
-
-void InputManager::sendMouseClick(Window* window, int button)
-{
-	window->input(getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, button, true, false));
-	window->input(getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, button, false, false));
 }
 
 // Whether the controller has the input mapped to this name down right now

@@ -42,30 +42,36 @@ void SwitchComponent::updateAutoImage() {
     mImage.setFlipX(!(mHasAuto && mAutoState)); // don't flip when it is auto text
 }
 
-bool SwitchComponent::input(InputConfig* config, Input input)
+bool SwitchComponent::accept()
 {
-	if (input.value && mBlocked && (config->isMappedTo(BUTTON_OK, input) || config->isMappedLike("left", input) || config->isMappedLike("right", input)) && mBlocked())
+	if (mBlocked && mBlocked())
 		return true;
 
-	if(config->isMappedTo(BUTTON_OK, input) && input.value)
-	{
-		if(mHasAuto) {
-			if(mAutoState) {
-				mAutoState = false;
-				mState     = true;
-			} else if(mState) {
-			       mState = false;
-			} else {
-			       mAutoState = true;
-			}
-			updateAutoImage();
+	if(mHasAuto) {
+		if(mAutoState) {
+			mAutoState = false;
+			mState     = true;
+		} else if(mState) {
+		       mState = false;
 		} else {
-			mState = !mState;
+		       mAutoState = true;
 		}
-		onStateChanged();
-		TextToSpeech::getInstance()->say((mHasAuto && mAutoState) ? _("AUTO") : (mState ? _("ENABLED") : _("DISABLED")));
-		return true;
+		updateAutoImage();
+	} else {
+		mState = !mState;
 	}
+	onStateChanged();
+	TextToSpeech::getInstance()->say((mHasAuto && mAutoState) ? _("AUTO") : (mState ? _("ENABLED") : _("DISABLED")));
+	return true;
+}
+
+bool SwitchComponent::input(InputConfig* config, Input input)
+{
+	if(config->isMappedTo(BUTTON_OK, input) && input.value)
+		return accept();
+
+	if (input.value && mBlocked && (config->isMappedLike("left", input) || config->isMappedLike("right", input)) && mBlocked())
+		return true;
 
 	if (config->isMappedLike("left", input) && input.value && (mState || (mHasAuto && mAutoState)))
 	{

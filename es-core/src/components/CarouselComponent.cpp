@@ -4,7 +4,6 @@
 #include "animations/LambdaAnimation.h"
 #include "Sound.h"
 #include "LocaleES.h"
-#include "InputManager.h"
 #include "Window.h"
 #include "Log.h"
 #include "BindingManager.h"
@@ -889,7 +888,7 @@ bool CarouselComponent::onMouseClick(int button, bool pressed, int x, int y)
 		}
 
 		if (mPressedCursor == mCursor)
-			InputManager::getInstance()->sendMouseClick(mWindow, 1);
+			mWindow->choose(this);
 	}
 
 	return true;

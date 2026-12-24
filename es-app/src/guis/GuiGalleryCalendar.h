@@ -36,7 +36,7 @@ private:
 	};
 
 	void move(int step, bool page);
-	void accept();
+	bool accept() override;
 	void zoomOut();
 	void close();
 	std::vector<Cell> buildCells(std::string& title, int& columns, int& selected) const;

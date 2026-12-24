@@ -1668,10 +1668,26 @@ void Window::processMouseMove(int x, int y, bool touchScreen, unsigned int time)
 	}
 }
 
+void Window::choose(GuiComponent* component)
+{
+	const bool ownSounds = peekGui() != nullptr && peekGui()->ownsNavigationSounds(); // (after it nothing of this may be there)
+
+	for (; component != nullptr; component = component->getParent())
+		if (component->accept())
+		{
+			if (!ownSounds)
+				Sound::navigation(Sound::Nav::Select);
+			return;
+		}
+}
+
 bool Window::processMouseButton(int button, bool down, int x, int y, unsigned int time)
 {
 	if (isInputBlocked())
 		return false;
+
+	if (down && cancelScreenSaver())
+		return true;
 
 	auto point = Renderer::physicalScreenToRotatedScreen(x, y);
 
@@ -1709,7 +1725,11 @@ bool Window::processMouseButton(int button, bool down, int x, int y, unsigned in
 		if (ctrl->onMouseClick(button, down, point.x(), point.y()))
 			return true;
 
-	return false;
+	// (a click on nothing is for the whole screen, if it has something to do with it: a video that closes)
+	if (button == 1 && down && peekGui() != nullptr)
+		peekGui()->accept();
+
+	return button == 1;
 }
 
 void Window::setReloadGamelistsCallback(const std::function<void()>& func)

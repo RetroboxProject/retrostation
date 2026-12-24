@@ -43,6 +43,11 @@ struct ComponentListRow
 	// If no input handler is supplied (input_handler == nullptr), the default behavior is to forward the input to 
 	// the rightmost element in the currently selected row.
 	std::function<bool(InputConfig*, Input)> input_handler;
+
+	// What choosing the row does (the rightmost element does it if there is nothing here). With a button it is when it is pressed, or
+	// when it is let go for what its release would stop (the screensaver)
+	std::function<void()> accept;
+	bool acceptOnRelease = false;
 	
 	inline void addElement(const std::shared_ptr<GuiComponent>& component, bool resize_width)
 	{
@@ -52,21 +57,10 @@ struct ComponentListRow
 			elements.push_back(ComponentListElement(component, resize_width));
 	}
 
-	// Utility method for making an input handler for "when the users presses A on this, do func."
 	inline void makeAcceptInputHandler(const std::function<void()>& func, bool onButtonRelease = false)
 	{
-		if (func == nullptr)
-			return;
-
-		input_handler = [func, onButtonRelease](InputConfig* config, Input input) -> bool 
-		{
-			if(config->isMappedTo(BUTTON_OK, input) && (onButtonRelease ? input.value == 0 : input.value != 0)) 
-			{
-				func();
-				return true;
-			}
-			return false;
-		};
+		accept = func;
+		acceptOnRelease = onButtonRelease;
 	}
 };
 
@@ -81,6 +75,7 @@ public:
 
 	void textInput(const char* text) override;
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;

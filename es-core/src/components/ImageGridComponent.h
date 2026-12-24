@@ -20,7 +20,6 @@
 #include <climits>
 #include <cstdlib>
 #include <unordered_map>
-#include "InputManager.h"
 #include "utils/Delegate.h"
 #include "BindingManager.h"
 
@@ -2714,7 +2713,7 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 			mIsDragging = false;
 
 			if (!dragging && btnDownCursor == mCursor)
-				InputManager::getInstance()->sendMouseClick(mWindow, 1);
+				mWindow->choose(this);
 		}
 
 		return true;

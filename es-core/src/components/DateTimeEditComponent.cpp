@@ -77,31 +77,34 @@ void DateTimeEditComponent::setDisplayMode(DisplayMode mode)
 	updateTextCache();
 }
 
+bool DateTimeEditComponent::accept()
+{
+	if (mDisplayMode != DISP_RELATIVE_TO_NOW) //don't allow editing for relative times
+		mEditing = !mEditing;
+
+	if (mEditing)
+	{
+		//started editing
+		mTimeBeforeEdit = mTime;
+
+		//initialize to now if unset
+		if (mTime.getTime() == Utils::Time::NOT_A_DATE_TIME)
+		{
+			mTime = Utils::Time::now();
+			updateTextCache();
+		}
+	}
+
+	return true;
+}
+
 bool DateTimeEditComponent::input(InputConfig* config, Input input)
 {
 	if (input.value == 0)
 		return false;
 
 	if (config->isMappedTo(BUTTON_OK, input))
-	{
-		if (mDisplayMode != DISP_RELATIVE_TO_NOW) //don't allow editing for relative times
-			mEditing = !mEditing;
-
-		if (mEditing)
-		{
-			//started editing
-			mTimeBeforeEdit = mTime;
-
-			//initialize to now if unset
-			if (mTime.getTime() == Utils::Time::NOT_A_DATE_TIME)
-			{
-				mTime = Utils::Time::now();
-				updateTextCache();
-			}
-		}
-
-		return true;
-	}
+		return accept();
 
 	if (mEditing)
 	{

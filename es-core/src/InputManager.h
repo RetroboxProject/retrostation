@@ -73,10 +73,8 @@ public:
 
 	GunManager* getGunManager() { return mGunManager; }
 
-	void sendMouseClick(Window* window, int button);
-
-	// A click (or a touch) always confirms and a right click (or Android's back) always goes back, whatever buttons of the
-	// controller do it: it has to be called when those change
+	// A right click (or Android's back) goes back, whatever the button of the controller that does it: it has to be called when that
+	// changes. (A click is not a button: see Window::choose)
 	void mapMouseButtons();
 	InputConfig* getInputConfigByDevice(int deviceId);
 

@@ -222,25 +222,26 @@ void GuiGalleryCalendar::move(int step, bool page)
 }
 
 // A zooms in: month of the year, year of the decade... and on a day, goes to it
-void GuiGalleryCalendar::accept()
+bool GuiGalleryCalendar::accept()
 {
 	if (mLevel == DAYS)
 	{
 		const int key = mYear * 10000 + mMonth * 100 + mDay;
 		if (mDays.count(key) == 0)
-			return; // (nothing that day)
+			return true; // (nothing that day)
 
 		auto callback = mOnPick;
 		close();
 		if (callback)
 			callback(key);
 
-		return;
+		return true;
 	}
 
 	mLevel = (Level)(mLevel - 1);
 	Sound::navigation(Sound::Nav::Select);
 	updateHelpPrompts();
+	return true;
 }
 
 void GuiGalleryCalendar::zoomOut()

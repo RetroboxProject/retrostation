@@ -58,6 +58,9 @@ public:
 	virtual void	textInput(const char* text);
 	virtual bool	input(InputConfig* config, Input input);
 
+	// What choosing it does: the same with the button that confirms, a click or a touch (see Window::choose). False if it does nothing
+	virtual bool	accept() { return false; }
+
 	// The views of the main screen play their own sounds of moving; the menus and popups over them get them from
 	// the Window (the step forward, the step back)
 	virtual bool	ownsNavigationSounds() const { return false; }

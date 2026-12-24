@@ -165,26 +165,29 @@ void GuiKeyboardLayout::selectKey(const std::string& keyName)
 	mKeyboard.setImage(newPath);	
 }
 
+bool GuiKeyboardLayout::accept()
+{
+	if (mOkCallback)
+	{
+		std::set<std::string> set = mSelectedKeys;
+		set.insert(kbLayout[mY][mX]);
+		if (kbLayout[mY][mX] == "KEY_NONE")
+			set.clear();
+
+		mOkCallback(set);
+	}
+
+	delete this;
+	return true;
+}
+
 bool GuiKeyboardLayout::input(InputConfig* config, Input input)
 {
 	if (GuiComponent::input(config, input))
 		return true;
 
 	if (input.value != 0 && (config->isMappedTo(BUTTON_OK, input) || config->isMappedTo("start", input)))
-	{
-		if (mOkCallback)
-		{
-			std::set<std::string> set = mSelectedKeys;
-			set.insert(kbLayout[mY][mX]);
-			if (kbLayout[mY][mX] == "KEY_NONE")
-				set.clear();
-
-			mOkCallback(set);
-		}
-
-		delete this;
-		return true;
-	}
+		return accept();
 
 	if (input.value != 0 && (config->isMappedTo("x", input)))
 	{

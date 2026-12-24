@@ -28,6 +28,7 @@ public:
 	GuiSaveState(Window* window, FileData* game, const std::function<void(SaveState* state)>& callback);
 
 	bool input(InputConfig* config, Input input) override;
+	bool accept() override;
 	void onSizeChanged() override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 

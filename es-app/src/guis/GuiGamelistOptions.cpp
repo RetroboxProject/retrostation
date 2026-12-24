@@ -129,19 +129,8 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 				row.addElement(std::make_shared<TextComponent>(mWindow, _("JUMP TO GAME BEGINNING WITH THE LETTER"), theme->Text.font, theme->Text.color,
 									       EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT), true);
 				row.addElement(mJumpToLetterList, false);
-				row.input_handler = [&](InputConfig* config, Input input)
-				{
-					if (config->isMappedTo(BUTTON_OK, input) && input.value)
-					{
-						jumpToLetter();
-						return true;
-					}
-					else if (mJumpToLetterList->input(config, input))
-					{
-						return true;
-					}
-					return false;
-				};
+				row.makeAcceptInputHandler([this] { jumpToLetter(); });
+				row.input_handler = [this](InputConfig* config, Input input) { return mJumpToLetterList->input(config, input); };
 				mMenu.addRow(row);
 			}
 		}
