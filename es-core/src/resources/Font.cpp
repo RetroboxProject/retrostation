@@ -112,9 +112,14 @@ Font::Font(int size, const std::string& path, bool menuScaling) : mSize(size), m
 	for (unsigned int i = 0; i < 255; i++)
 		mGlyphCacheArray[i] = NULL;
 
-	// always initialize ASCII characters
-	for(unsigned int i = 32; i < 128; i++)
-		getGlyph(i);
+	// The height of the lines is the one of the tallest letter, which is one of these. The rest are drawn when they are asked for: all
+	// of them for every font took a few milliseconds each time
+	for (const char* c = "$()/@Qj{|}[]\\?f"; *c != 0; c++)
+	{
+		const Glyph* glyph = getGlyph(*c);
+		if (glyph != nullptr)
+			mMaxGlyphHeight = std::max(mMaxGlyphHeight, glyph->glyphSize.y());
+	}
 
 	clearFaceCache();
 }
@@ -378,9 +383,7 @@ std::vector<std::string> getFallbackFontPaths()
 	return paths;
 }
 
-#if defined(WIN32) || defined(X86) || defined(X86_64) || defined(__ANDROID__)
 static std::map<std::string, ResourceData> globalTTFCache;
-#endif
 
 FT_Face Font::getFaceForChar(unsigned int id)
 {
@@ -397,7 +400,6 @@ FT_Face Font::getFaceForChar(unsigned int id)
 			// otherwise, take from fallbackFonts
 			const std::string& path = (i == 0 ? mPath : fallbackFonts.at(i - 1));
 
-#if defined(WIN32) || defined(X86) || defined(X86_64) || defined(__ANDROID__)
 			auto itCache = globalTTFCache.find(path);
 			if (itCache == globalTTFCache.cend())
 			{
@@ -409,11 +411,7 @@ FT_Face Font::getFaceForChar(unsigned int id)
 			if (itCache == globalTTFCache.cend())
 				continue;
 
-			mFaceCache[i] = std::unique_ptr<FontFace>(new FontFace(std::move(itCache->second), mSize));
-#else
-			ResourceData data = ResourceManager::getInstance()->getFileData(path);
-			mFaceCache[i] = std::unique_ptr<FontFace>(new FontFace(std::move(data), mSize));
-#endif
+			mFaceCache[i] = std::unique_ptr<FontFace>(new FontFace(ResourceData(itCache->second), mSize));
 			fit = mFaceCache.find(i);
 		}
 
@@ -496,10 +494,6 @@ Font::Glyph* Font::getGlyph(unsigned int id)
 	// upload glyph bitmap to texture
 	if (glyphSize.x() > 0 && glyphSize.y() > 0)
 		Renderer::updateTexture(tex->textureId, Renderer::Texture::ALPHA, cursor.x(), cursor.y(), glyphSize.x(), glyphSize.y(), g->bitmap.buffer);
-
-	// update max glyph height - Limit to ascii table. If we don't it can take in the fallback fonts
-	if (glyphSize.y() > mMaxGlyphHeight && id >= 32 && id < 128)
-		mMaxGlyphHeight = glyphSize.y();
 
 	mGlyphMap[id] = pGlyph;
 
