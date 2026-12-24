@@ -26,6 +26,9 @@ class StationActivity : SDLActivity() {
     private companion object {
         const val TAG = "RetroStation"
 
+        /** How long after a change of the bar the window is drawn again (see applyStatusBarNow). */
+        const val REDRAW_MS = 500L
+
         /** The instance that is alive (to tell a second one from a recreation, see onCreate). */
         var alive: StationActivity? = null
     }
@@ -116,6 +119,12 @@ class StationActivity : SDLActivity() {
 
     private fun applyStatusBarNow() {
         val w = window ?: return
+
+        // Android shows the surface that SDL draws on with a frame of this window. The window itself never changes, so if that
+        // frame is lost when the app comes back there is no other one and the screen stays black. This is called on every way
+        // back (see StatusBar::onForeground): one more frame is asked for once all has settled.
+        w.decorView.postInvalidateDelayed(REDRAW_MS)
+
         if (barVisible) {
             // SDL hides the bars again some seconds after they show up while it thinks it is in fullscreen mode: it is told not
             mFullscreenModeActive = false
