@@ -94,7 +94,7 @@ void GuiMobileConfig::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(mSize.x(), mSize.y());
+	drawViewBackground(trans, mSize.x(), mSize.y(), mSize.y() * 0.15f);
 
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();

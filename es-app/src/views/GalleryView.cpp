@@ -113,7 +113,7 @@ void GalleryView::relayout()
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
 
-	const float topSpace = UiMetrics::pageTop();
+	const float topSpace = viewTop();
 	const float margin = UiMetrics::pageMargin();
 	const float width = W - 2 * margin;
 	const float bottomSpace = H * 0.17f; // the name and the help bar
@@ -782,7 +782,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(mSize.x(), mSize.y());
+	drawViewBackground(trans, mSize.x(), mSize.y());
 
 	auto theme = ThemeData::getMenuTheme();
 	const float radius = uiRadius();

@@ -168,6 +168,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
 	const unsigned int widget = tileColor(tile);
 	// (a clear widget has no fill: only its volume is seen, over the wallpaper)
+	drawShadow(inset, inset, w - 2 * inset, h - 2 * inset, radius, 2.5f * inset, 0.45f);
 	if (!tileIsClear(tile))
 		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
@@ -486,8 +487,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	// the icons float over the wallpaper, each in a circle of its own with a soft shadow (all of it pictures with smooth edges)
 	const float diameter = dock.h * 0.92f;
 
-	// how dark a shadow is over a light background, and the pulse of the ring (the same as the other cursors)
-	const float shadowFactor = lightBackground() ? 0.4f : 1.0f;
+	// the pulse of the ring (the same as the other cursors)
 	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 	const unsigned int shade = (unsigned int)(255.0f * keep);
@@ -501,14 +501,12 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		const bool raised = selected;
 		float cx = dock.x + (i + 0.5f) * cell;
 		float cy = dock.y + dock.h / 2.0f - (raised ? dock.h * 0.04f : 0.0f);
-		(void) diameter;
 
 		const int variant = raised ? 1 : 0;
-		const unsigned int fade = (unsigned int)(255.0f * std::min(1.0f, (selected ? 1.5f : 1.0f) * shadowFactor * 0.12f));
+		const float d = (float)std::round(variant == 1 ? diameter * 1.1f : diameter);
 
-		mDockShadow[variant]->setPosition(cx, cy);
-		mDockShadow[variant]->setColorShift(0xFFFFFF00 | fade);
-		mDockShadow[variant]->render(trans);
+		Renderer::setMatrix(trans);
+		drawShadow(cx - d / 2, cy - d / 2, d, d, d / 2, d * (selected ? 0.24f : 0.16f), 0.45f);
 
 		// the circle is lighter under the mouse, and more when it is pressed
 		mDockDisc[variant]->setPosition(cx, cy);
@@ -516,10 +514,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		mDockDisc[variant]->render(trans);
 
 		// light and shade over the circle
-		{
-			const float d = (float)std::round(variant == 1 ? diameter * 1.1f : diameter);
-			drawVolume(mWindow, trans, cx - d / 2, cy - d / 2, d, d, d / 2);
-		}
+		drawVolume(mWindow, trans, cx - d / 2, cy - d / 2, d, d, d / 2);
 
 		// the outline every cursor has
 		if (selected)

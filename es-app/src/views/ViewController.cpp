@@ -1812,6 +1812,9 @@ bool ViewController::input(InputConfig* config, Input input)
 
 bool ViewController::lightScreen() const
 {
+	if (mTab == TAB_GAME && mGameView != nullptr && mWindow->peekGui() == this)
+		return mGameView->lightBackground();
+
 	if (mTab != TAB_HOME || mHomeView == nullptr)
 		return lightScheme();
 

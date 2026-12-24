@@ -393,7 +393,7 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(mSize.x(), mSize.y());
+	drawViewBackground(trans, mSize.x(), mSize.y(), areaTop());
 
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
@@ -476,8 +476,7 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 
 		build(item, rowW);
 
-		drawPanel(0, 0, rowW, item.h, item.earned ? menuPanelColor() : faintText(lightScheme() ? 0x1C : 0x14), uiRadius());
-		drawVolume(mWindow, rowTrans, 0, 0, rowW, item.h, uiRadius());
+		drawRaised(mWindow, rowTrans, 0, 0, rowW, item.h, item.earned ? faintText(0x38) : faintPanel(), uiRadius());
 
 		item.badge->render(rowTrans);
 		item.title->render(rowTrans);

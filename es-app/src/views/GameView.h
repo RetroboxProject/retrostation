@@ -33,6 +33,7 @@ public:
 
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
+	bool lightBackground() const { return mBlur == nullptr && lightScheme(); } // (the picture is always darkened)
 	void render(const Transform4x4f& parentTrans) override;
 	void onShow() override;
 	void onSizeChanged() override;
@@ -97,10 +98,7 @@ private:
 
 	FileData* mGame;
 	std::string mGameName;
-	// the background: the main image blurred, or a color when it has none
-	std::unique_ptr<ImageComponent> mBlur;
-	unsigned int mColorLight;
-	unsigned int mColorDark;
+	std::unique_ptr<ImageComponent> mBlur; // the background: the main image blurred (none: the one of the menus)
 
 	std::unique_ptr<ImageComponent> mLogo;
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none

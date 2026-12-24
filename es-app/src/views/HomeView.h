@@ -252,7 +252,7 @@ private:
 	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];
 	// The shapes behind the icons are pictures drawn with smooth edges (the geometry of the renderer has jagged ones);
 	// index 0 is the circle at rest, 1 the one under the cursor (which has the ring)
-	std::unique_ptr<ImageComponent> mDockDisc[2], mDockShadow[2], mDockRing;
+	std::unique_ptr<ImageComponent> mDockDisc[2], mDockRing;
 	std::unique_ptr<ImageComponent> mTrashIcon; // the bin at the left of the screen while the tiles are edited
 	bool mDragOverTrash = false;                // the tile that is dragged is over it
 	bool mDragDropValid = true;                  // the release point still accepts the current preview

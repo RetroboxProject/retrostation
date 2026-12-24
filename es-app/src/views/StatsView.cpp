@@ -206,7 +206,7 @@ void StatsView::rebuild()
 	const float W = mSize.x(), H = mSize.y();
 	const float margin = UiMetrics::pageMargin();
 	const float gap = H * 0.025f;
-	const float rowOneY = UiMetrics::pageTop();
+	const float rowOneY = viewTop();
 	const float rowOneH = H * 0.2f;
 	const unsigned int text = theme->Text.color;
 	const unsigned int soft = (text & 0xFFFFFF00) | 0xA8;
@@ -296,7 +296,7 @@ void StatsView::rebuild()
 
 	auto panel = [&](int i, const std::string& head)
 	{
-		addBox(col(i), 0, colW, panelH, (text & 0xFFFFFF00) | (lightScheme() ? 0x1C : 0x14), true);
+		addBox(col(i), 0, colW, panelH, faintPanel(), true);
 		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, rowOneH * 0.14f, ALIGN_LEFT, text);
 	};
 
@@ -436,17 +436,15 @@ void StatsView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	drawViewBackground(mSize.x(), mSize.y());
+	drawViewBackground(trans, mSize.x(), mSize.y());
 
 	auto drawBox = [&](const Transform4x4f& t, const Box& box)
 	{
 		Renderer::setMatrix(t);
-		if (box.h > uiLine() * 3 && box.w > uiLine() * 3 && box.radius > 0 && box.h > box.radius * 1.5f)
-		{
+		if (box.volume)
+			drawRaised(mWindow, t, box.x, box.y, box.w, box.h, box.color, box.radius);
+		else if (box.h > uiLine() * 3 && box.w > uiLine() * 3 && box.radius > 0 && box.h > box.radius * 1.5f)
 			drawPanel(box.x, box.y, box.w, box.h, box.color, box.radius);
-			if (box.volume)
-				drawVolume(mWindow, t, box.x, box.y, box.w, box.h, box.radius);
-		}
 		else
 			Renderer::drawRect(box.x, box.y, box.w, box.h, box.color);
 	};

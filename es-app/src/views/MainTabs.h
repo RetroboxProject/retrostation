@@ -93,6 +93,12 @@ unsigned int statusTextColor(bool light);
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
+// A panel that stands out of what is behind it: its shadow, the fill and the volume. Whatever goes on it is drawn after
+void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius);
+
+// The faint fill of the panels that are over a page of the menus
+unsigned int faintPanel();
+
 // The color towards white by a part of the way (the alpha stays)
 unsigned int lighter(unsigned int rgba, float amount);
 
@@ -109,8 +115,10 @@ void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect
 // thin rim), so that it looks a little solid. Drawn with `trans`, over the fill and under whatever goes on the shape.
 void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius);
 
-// The background of the views of the tabs (Apps, Gallery, Stats): a gradient of grays that follows the scheme
-void drawViewBackground(float width, float height);
+// The background of what takes the whole screen (Apps, Gallery, Stats, an info without a picture...): the one of the pages of the
+// menus, with the bands of their title (`header` is how tall it is, the one of a page if it is not said) and of the help
+float viewTop(); // where what it shows begins, under the title
+void drawViewBackground(const Transform4x4f& trans, float width, float height, float header = -1);
 
 // What marks the element that has the cursor, the same everywhere: an outline of `uiLine()` with the corners of
 // `uiRadius()`. The stroke is as thick in the corners as along the sides (a ring, not a rounded box inside another).
@@ -121,8 +129,8 @@ float uiRadius();
 void drawEdgeFades(float width, float height, bool light);
 void drawOutline(float x, float y, float w, float h, unsigned int color, float line = -1, float radius = -1);
 
-// A soft shadow around a panel, centered on it (no offset): `reach` is how far it spreads and `strength`
-// (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
+// A soft shadow around a panel that is lit from above, so it falls a little below it: `reach` is how far it spreads at the sides
+// (half of that above, and once and a half below) and `strength` (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
 void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength = 0.16f);
 
 // The title of a section: the same font, color and place in all of them (see UiMetrics)

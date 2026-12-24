@@ -1,6 +1,5 @@
 #include "Sound.h"
 #include "views/GameView.h"
-#include "views/ImagoPalette.h"
 #include "scrapers/TileArtScrape.h"
 
 #include "guis/GuiImageViewer.h"
@@ -69,7 +68,7 @@ namespace
 }
 
 GameView::GameView(Window* window)
-	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(1), mColorLight(0), mColorDark(0), mThumb(0), mScroll(0), mClockElapsed(0),
+	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(1), mThumb(0), mScroll(0), mClockElapsed(0),
 	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0),
 	mInfo(false), mPressed(false), mDragging(false), mPressX(0)
 {
@@ -447,17 +446,11 @@ void GameView::relayout()
 	ensureThumbVisible();
 }
 
-// The background is always the same kind: the main image blurred (a tiny copy of it, stretched with
-// smoothing) or, when the game has no image, a gradient of a color of the folders of the imago theme.
+// The background: the main image blurred (a tiny copy of it, stretched with
+// smoothing). Without one there is none, and it is the background of the menus.
 void GameView::buildBackground()
 {
 	mBlur.reset();
-
-	int count = 0;
-	const ImagoColor* colors = imagoColors(count);
-	int pick = rand() % count;
-	mColorLight = colors[pick].light;
-	mColorDark = colors[pick].dark;
 
 	if (mGame == nullptr)
 		return;
@@ -841,23 +834,16 @@ void GameView::renderPanels(const Transform4x4f& trans)
 	float rightW = W - margin - rightX;
 	float bottom = resumeRect().y + resumeRect().h + H * 0.02f;
 
-	// the color the menus have behind their text, so the text is as readable as in them
-	unsigned int panel = menuPanelColor();
+	// over a picture, the color the menus have behind their text, so the text is as readable as in them
+	const unsigned int panel = mBlur != nullptr ? menuPanelColor() : faintPanel();
 	float radius = H * 0.02f;
 
-	const float reach = H * 0.03f;
-
-	Renderer::setMatrix(trans);
-	drawShadow(margin, top, leftW, bottom - top, radius, reach);
-	drawPanel(margin, top, leftW, bottom - top, panel, radius);
-	drawVolume(mWindow, trans, margin, top, leftW, bottom - top, radius);
+	drawRaised(mWindow, trans, margin, top, leftW, bottom - top, panel, radius);
 
 	if (!mFacts.empty())
 	{
 		float last = mFacts.back().value->getPosition().y() + mFacts.back().value->getSize().y();
-		drawShadow(rightX, top, rightW, last - top + W * 0.015f, radius, reach);
-		drawPanel(rightX, top, rightW, last - top + W * 0.015f, panel, radius);
-		drawVolume(mWindow, trans, rightX, top, rightW, last - top + W * 0.015f, radius);
+		drawRaised(mWindow, trans, rightX, top, rightW, last - top + W * 0.015f, panel, radius);
 	}
 }
 
@@ -1038,24 +1024,17 @@ void GameView::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	auto theme = ThemeData::getMenuTheme();
 
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
-
-	// always the same: the main image blurred, or a color
 	if (mBlur != nullptr)
 	{
+		Renderer::setMatrix(trans);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
 		mBlur->render(trans);
 		Renderer::setMatrix(trans);
 		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000070);
+		drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
 	}
 	else
-	{
-		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), mColorLight, mColorDark, true);
-	}
-
-	Renderer::setMatrix(trans);
-	drawEdgeFades(mSize.x(), mSize.y(), lightScheme());
+		drawViewBackground(trans, mSize.x(), mSize.y(), UiMetrics::titleTop()); // (it has no title: the band is the one of the indicators)
 
 	renderPanels(trans);
 

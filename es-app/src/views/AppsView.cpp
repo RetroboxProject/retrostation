@@ -144,8 +144,8 @@ AppsView::AppsView(Window* window)
 // The area under the row of chips and over the help bar
 Renderer::Rect AppsView::viewport() const
 {
-	int top = (int)UiMetrics::pageTop();
-	int bottom = (int)(mSize.y() * 0.1f);
+	int top = (int)viewTop();
+	int bottom = (int)(mSize.y() - UiMetrics::pageBottom());
 	int margin = (int)UiMetrics::pageMargin();
 	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
 }
@@ -862,8 +862,7 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		const bool selected = i == mSelected;
 		const float inset = size.y() * 0.04f;
 
-		drawPanel(inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, faintText(selected ? 0x22 : 0x12), uiRadius());
-		drawVolume(mWindow, cellTrans, inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, uiRadius());
+		drawRaised(mWindow, cellTrans, inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, selected ? faintText(0x22) : faintPanel(), uiRadius());
 
 		// (on a dark scheme the names are lighter than the rest of the text: they are small, and over the volume they were read worse)
 		item.label->setColor(lightScheme() ? theme->Text.color : lighter(theme->Text.color, 0.35f));
@@ -897,7 +896,7 @@ void AppsView::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 
-	drawViewBackground(mSize.x(), mSize.y());
+	drawViewBackground(trans, mSize.x(), mSize.y());
 
 	renderChips(trans);
 	renderItems(trans);

@@ -32,8 +32,6 @@ HomeView::HomeView(Window* window)
 	{
 		mDockDisc[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 		mDockDisc[i]->setIsLinear(true);
-		mDockShadow[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-		mDockShadow[i]->setIsLinear(true);
 	}
 
 	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
@@ -314,15 +312,6 @@ void HomeView::relayoutDock()
 		mDockDisc[i]->setImage(write("disc_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d) + "\" height=\"" + px(d) + "\" viewBox=\"0 0 1000 1000\"><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"#ffffff\"/></svg>"));
 		mDockDisc[i]->setResize((float)std::round(d), (float)std::round(d));
 		mDockDisc[i]->setOrigin(0.5f, 0.5f);
-
-		// the soft shadow: a gradient from the edge of the circle outwards (it is only outside of it, the circle covers the rest)
-		mDockShadow[i]->setImage(write("shadow_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d * 2) + "\" height=\"" + px(d * 2) + "\" viewBox=\"0 0 2000 2000\"><defs><radialGradient id=\"g\" cx=\"1000\" cy=\"1000\" r=\"1000\" gradientUnits=\"userSpaceOnUse\">"
-			"<stop offset=\"0.5\" stop-color=\"#000000\" stop-opacity=\"1\"/><stop offset=\"0.6\" stop-color=\"#000000\" stop-opacity=\"0.8\"/>"
-			"<stop offset=\"0.7\" stop-color=\"#000000\" stop-opacity=\"0.4\"/><stop offset=\"0.8\" stop-color=\"#000000\" stop-opacity=\"0.15\"/>"
-			"<stop offset=\"0.9\" stop-color=\"#000000\" stop-opacity=\"0.03\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0\"/></radialGradient></defs>"
-			"<circle cx=\"1000\" cy=\"1000\" r=\"1000\" fill=\"url(#g)\"/></svg>"));
-		mDockShadow[i]->setResize((float)(2 * (int)std::round(d)), (float)(2 * (int)std::round(d)));
-		mDockShadow[i]->setOrigin(0.5f, 0.5f);
 	}
 
 	// the ring of the cursor: a dark halo on each side of a white stroke, all of it outside of the circle (units: 1000 = the diameter)

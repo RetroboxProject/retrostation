@@ -8,6 +8,7 @@
 #include "LocaleES.h"
 #include "Window.h"
 #include "components/ImageComponent.h"
+#include "components/MenuComponent.h"
 #include "components/TextComponent.h"
 #include "Paths.h"
 #include "utils/FileSystemUtil.h"
@@ -100,6 +101,19 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		Renderer::drawRoundRect(x, y, w, h, radius, color);
 }
 
+void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius)
+{
+	Renderer::setMatrix(trans);
+	drawShadow(x, y, w, h, radius, std::min(h * 0.3f, uiRadius()), 0.4f);
+	drawPanel(x, y, w, h, color, radius);
+	drawVolume(window, trans, x, y, w, h, radius);
+}
+
+unsigned int faintPanel()
+{
+	return faintText(lightScheme() ? 0x1C : 0x14);
+}
+
 unsigned int lighter(unsigned int rgba, float amount)
 {
 	unsigned int out = rgba & 0xFF;
@@ -128,21 +142,19 @@ void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect
 	const float x = (float)rect.x, y = (float)rect.y, w = (float)rect.w, h = (float)rect.h;
 	const float radius = round ? std::min(w, h) / 2.0f : uiRadius();
 
-	Renderer::setMatrix(trans);
-	drawShadow(x, y, w, h, radius, h * 0.3f, 0.13f);
-	drawPanel(x, y, w, h, fill, radius);
-	drawVolume(window, trans, x, y, w, h, radius);
+	drawRaised(window, trans, x, y, w, h, fill, radius);
 	if (selected)
 		drawOutline(x, y, w, h, ThemeData::getMenuTheme()->Text.color, uiLine(), radius);
 }
 
-void drawViewBackground(float width, float height)
+float viewTop()
 {
-	// from dark gray to black, or from very light gray to a less light one under a light scheme
-	if (lightScheme())
-		Renderer::drawRect(0.0f, 0.0f, width, height, 0xF0F0F0FF, 0xD2D2D2FF, true);
-	else
-		Renderer::drawRect(0.0f, 0.0f, width, height, 0x2E2E2EFF, 0x000000FF, true);
+	return UiMetrics::pageTop() + 3 * uiLine();
+}
+
+void drawViewBackground(const Transform4x4f& trans, float width, float height, float header)
+{
+	MenuComponent::renderPage(trans, Vector2f(width, height), header < 0 ? UiMetrics::pageTop() : header);
 }
 
 float uiLine()
@@ -155,14 +167,17 @@ float uiRadius()
 	return std::max(4.0f, Renderer::getScreenHeight() * 0.014f);
 }
 
-// One ring: the stroke is `line` thick, the same in the corners as along the sides
-static void drawRing(float x, float y, float w, float h, unsigned int color, float line, float radius)
+// The contour of a rounded shape that is `grow` bigger at each side and `drop` lower, in the color it has there
+struct Contour
 {
-	radius = std::min(radius, std::min(w, h) / 2);
-	const float inner = std::max(0.0f, radius - line);
-	const unsigned int c = Renderer::convertColor(color);
+	float grow, drop;
+	unsigned int color;
+};
 
-	// around the four corners (the same centers for both edges of the stroke), from the top left
+// What is between two contours of the same shape, each one fading into the other
+static void drawBetween(float x, float y, float w, float h, float radius, const Contour& outer, const Contour& inner)
+{
+	// around the four corners (the same centers for both), from the top left
 	const int steps = radius < 1.0f ? 1 : 6;
 	const float cx[4] = { x + radius, x + w - radius, x + w - radius, x + radius };
 	const float cy[4] = { y + radius, y + radius, y + h - radius, y + h - radius };
@@ -172,10 +187,13 @@ static void drawRing(float x, float y, float w, float h, unsigned int color, flo
 	for (int corner = 0; corner < 4; corner++)
 		for (int i = 0; i <= steps; i++)
 		{
-			float angle = start[corner] + ((float)M_PI / 2.0f) * (float)i / (float)steps;
-			float dx = std::cos(angle), dy = std::sin(angle);
-			strip.push_back(Renderer::Vertex(Vector2f(cx[corner] + dx * radius, cy[corner] + dy * radius), Vector2f(0, 0), c));
-			strip.push_back(Renderer::Vertex(Vector2f(cx[corner] + dx * inner, cy[corner] + dy * inner), Vector2f(0, 0), c));
+			const float angle = start[corner] + ((float)M_PI / 2.0f) * (float)i / (float)steps;
+			for (const Contour* contour : { &outer, &inner })
+			{
+				const float distance = std::max(0.0f, radius + contour->grow);
+				strip.push_back(Renderer::Vertex(Vector2f(cx[corner] + std::cos(angle) * distance, cy[corner] + std::sin(angle) * distance + contour->drop),
+					Vector2f(0, 0), Renderer::convertColor(contour->color)));
+			}
 		}
 
 	// closed: back to the first pair
@@ -184,6 +202,12 @@ static void drawRing(float x, float y, float w, float h, unsigned int color, flo
 
 	Renderer::bindTexture(0);
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
+}
+
+// One ring: the stroke is `line` thick, the same in the corners as along the sides
+static void drawRing(float x, float y, float w, float h, unsigned int color, float line, float radius)
+{
+	drawBetween(x, y, w, h, std::min(radius, std::min(w, h) / 2), { 0.0f, 0.0f, color }, { -line, 0.0f, color });
 }
 
 // The ring of the cursor, around the shape without covering it, in two tones: the color given, between two thin
@@ -217,28 +241,19 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 	drawRing(x - outer, y - outer, w + 2 * outer, h + 2 * outer, contrast, halo, radius + outer);
 }
 
-// Rings around the shape, each a little further and weaker than the one before. They are only outside of it,
-// so a panel that is see-through is not darker for it.
+// Only outside of the shape, so a panel that is see-through is not darker for it
 void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength)
 {
-	const int rings = 5;
-	const float step = reach / (float)rings;
-
 	// always dark; much fainter under a light theme, where a shadow is only a hint
-	const unsigned int rgb = 0x00000000;
 	if (lightScheme())
 		strength *= 0.4f;
 
-	for (int i = 1; i <= rings; i++)
-	{
-		float fall = 1.0f - ((float)i - 0.5f) / (float)rings;
-		unsigned char alpha = (unsigned char)std::min(255.0f, 255.0f * strength * fall * fall);
-		if (alpha == 0)
-			continue;
-
-		float grow = step * (float)i;
-		Renderer::drawSolidRectangle(x - grow, y - grow, w + 2 * grow, h + 2 * grow, 0x00000000, rgb | alpha, step + 0.5f, radius + grow);
-	}
+	// (two bands: it loses most of its strength close to the shape)
+	const auto at = [&](float distance, float fall) { return Contour { reach * distance, reach * distance * 0.5f, (unsigned int)(255.0f * std::min(1.0f, strength) * fall) }; };
+	const Contour edge = at(0.0f, 1.0f), middle = at(0.45f, 0.35f), end = at(1.0f, 0.0f);
+	radius = std::min(radius, std::min(w, h) / 2);
+	drawBetween(x, y, w, h, radius, middle, edge);
+	drawBetween(x, y, w, h, radius, end, middle);
 }
 
 float sectionFadeOpacity(float elapsed)
@@ -303,7 +318,7 @@ void drawEdgeFades(float width, float height, bool light)
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 }
 
-// (one window, so one set of pictures) A picture of light and shade for a shape of this size: a highlight along the top, a shadow along the bottom and a thin
+// (one window, so one set of pictures) A picture of light and shade for a shape of this size: a faint light from the top, a darker edge at the bottom and a thin
 // rim that is light above and dark below. It goes over the fill of the shape, under what is drawn on it.
 static std::map<std::string, std::unique_ptr<ImageComponent>>& volumes = *new std::map<std::string, std::unique_ptr<ImageComponent>>(); // (never deleted: the window goes before)
 
@@ -331,17 +346,21 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 	Utils::FileSystem::createDirectory(folder);
 	const std::string path = folder + "/volume_" + key + ".svg";
 
-	// under a light scheme the highlight is hardly seen, so the shade does more of the work
-	const std::string top = lightScheme() ? "0.32" : "0.24", bottom = lightScheme() ? "0.10" : "0.13";
+	// Lit from above, and thick: the light at the top is faint and wide, and the bottom ends in a darker edge, as tall in a big
+	// panel as in a button
+	const std::string top = lightScheme() ? "0.16" : "0.11";
+	const float thick = std::min(0.16f, Renderer::getScreenHeight() * 0.014f / ph);
+	const std::string shade = std::to_string(1.0f - 3 * thick), edge = std::to_string(1.0f - thick);
 	const std::string size = std::to_string(pw) + "\" height=\"" + std::to_string(ph);
 	const std::string rect = "x=\"0.75\" y=\"0.75\" width=\"" + std::to_string(pw - 1.5f) + "\" height=\"" + std::to_string(ph - 1.5f) + "\" rx=\"" + std::to_string(std::max(0.0f, pr - 0.75f)) + "\"";
 
 	const std::string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + size + "\" viewBox=\"0 0 " + std::to_string(pw) + " " + std::to_string(ph) + "\">"
 		"<defs><linearGradient id=\"v\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
-		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"" + top + "\"/><stop offset=\"0.25\" stop-color=\"#ffffff\" stop-opacity=\"0.07\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
-		"<stop offset=\"0.55\" stop-color=\"#000000\" stop-opacity=\"0.0\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"" + bottom + "\"/></linearGradient>"
+		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"" + top + "\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>"
+		"<stop offset=\"" + shade + "\" stop-color=\"#000000\" stop-opacity=\"0\"/><stop offset=\"" + edge + "\" stop-color=\"#000000\" stop-opacity=\"0.08\"/>"
+		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.26\"/></linearGradient>"
 		"<linearGradient id=\"r\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
-		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.6\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
+		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.28\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
 		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.35\"/></linearGradient></defs>"
 		"<rect " + rect + " fill=\"url(#v)\"/><rect " + rect + " fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/></svg>";
 
