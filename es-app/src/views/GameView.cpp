@@ -458,6 +458,11 @@ void GameView::relayout()
 		mFacts.push_back(std::move(entry));
 	}
 
+	mMainPanel = Vector4f(margin, top, leftW, resume.y + resume.h + H * 0.02f - top);
+	mFactsPanel = Vector4f::Zero();
+	if (!mFacts.empty())
+		mFactsPanel = Vector4f(rightX, top, rightW, y - H * 0.012f + pad - top); // (without what is left after the last one)
+
 	// the buttons
 	mResumeText->setFont(UiMetrics::uiFont(UiMetrics::TITLE));
 	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + (!mInfo || isOpenGame() ? _("RESUME") : _("PLAY")));
@@ -871,26 +876,11 @@ void GameView::update(int deltaTime)
 
 void GameView::renderPanels(const Transform4x4f& trans)
 {
-	auto theme = ThemeData::getMenuTheme();
-	float W = mSize.x(), H = mSize.y();
-	float margin = UiMetrics::pageMargin();
-	float top = panelTop();
-	float leftW = W * 0.55f;
-	float rightX = margin + leftW + W * 0.03f;
-	float rightW = W - margin - rightX;
-	float bottom = resumeRect().y + resumeRect().h + H * 0.02f;
-
 	// over a picture, the color the menus have behind their text, so the text is as readable as in them
-	const unsigned int panel = mBlur != nullptr ? menuPanelColor() : faintPanel();
-	float radius = H * 0.02f;
-
-	drawRaised(mWindow, trans, margin, top, leftW, bottom - top, panel, radius);
-
-	if (!mFacts.empty())
-	{
-		float last = mFacts.back().value->getPosition().y() + mFacts.back().value->getSize().y();
-		drawRaised(mWindow, trans, rightX, top, rightW, last - top + W * 0.015f, panel, radius);
-	}
+	const unsigned int color = mBlur != nullptr ? menuPanelColor() : pagePanelColor();
+	for (const Vector4f& panel : { mMainPanel, mFactsPanel })
+		if (panel.w() > 0)
+			drawRaised(mWindow, trans, panel.x(), panel.y(), panel.z(), panel.w(), color, mSize.y() * 0.02f);
 }
 
 void GameView::renderActions(const Transform4x4f& trans)

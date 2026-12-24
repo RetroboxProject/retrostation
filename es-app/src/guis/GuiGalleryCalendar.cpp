@@ -313,8 +313,7 @@ void GuiGalleryCalendar::render(const Transform4x4f& parentTrans)
 	const float radius = uiRadius();
 	const float pad = panelW * 0.04f;
 
-	drawShadow(panelX, panelY, panelW, panelH, radius, H * 0.03f, 0.3f);
-	drawPanel(panelX, panelY, panelW, panelH, menuPanelColor(), radius);
+	drawRaised(mWindow, trans, panelX, panelY, panelW, panelH, menuPanelColor(), radius);
 
 	// the title: where the calendar is
 	const float titleH = panelH * 0.1f;

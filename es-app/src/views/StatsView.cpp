@@ -295,7 +295,7 @@ void StatsView::rebuild()
 
 	auto panel = [&](int i, const std::string& head)
 	{
-		addBox(col(i), 0, colW, panelH, faintPanel(), true);
+		addBox(col(i), 0, colW, panelH, pagePanelColor(), true);
 		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, rowOneH * 0.14f, ALIGN_LEFT, text);
 	};
 

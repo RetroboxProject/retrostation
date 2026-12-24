@@ -98,9 +98,20 @@ void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, fl
 	drawVolume(window, trans, x, y, w, h, radius);
 }
 
-unsigned int faintPanel()
+// The same step of light for any color, by making it stronger and not by mixing white with it, so it keeps its hue; the darkest ones,
+// that would have to be too strong for that, get the rest as grey
+unsigned int pagePanelColor(float strength)
 {
-	return faintText(lightScheme() ? 0x1C : 0x14);
+	const unsigned int page = ThemeData::getMenuTheme()->getPageColor();
+	const float light = luma(page, 0), wanted = light + (lightScheme() ? -0.07f : 0.06f) * strength;
+	const float scale = std::min(1.5f, wanted / std::max(light, 0.001f));
+	const float grey = (wanted - light * scale) * 255.0f;
+
+	unsigned int out = page & 0xFF;
+	for (int shift = 24; shift >= 8; shift -= 8)
+		out |= (unsigned int)std::max(0.0f, std::min(255.0f, (page >> shift & 0xFF) * scale + grey)) << shift;
+
+	return out;
 }
 
 unsigned int lighter(unsigned int rgba, float amount)
@@ -236,8 +247,10 @@ void drawShadow(float x, float y, float w, float h, float radius, float reach, f
 	if (reach < 0)
 		reach = std::min(h * 0.3f, uiRadius());
 
-	// always dark; fainter under a light theme, where a shadow is only a hint
+	// always dark; fainter under a light theme, where a shadow is only a hint, and around a disc, where it is seen all at once
 	if (lightScheme())
+		strength *= 0.6f;
+	if (radius >= std::min(w, h) / 2)
 		strength *= 0.6f;
 
 	// (two bands: it loses most of its strength close to the shape)
@@ -339,7 +352,7 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 	const std::string path = folder + "/volume_" + key + ".svg";
 
 	// Lit from above: a faint light that goes down to the middle, and a little shade in the last part
-	const std::string top = lightScheme() ? "0.16" : "0.11";
+	const std::string top = lightScheme() ? "0.1" : "0.065";
 	const std::string size = std::to_string(pw) + "\" height=\"" + std::to_string(ph);
 	const std::string rect = "x=\"0.75\" y=\"0.75\" width=\"" + std::to_string(pw - 1.5f) + "\" height=\"" + std::to_string(ph - 1.5f) + "\" rx=\"" + std::to_string(std::max(0.0f, pr - 0.75f)) + "\"";
 
@@ -348,7 +361,7 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"" + top + "\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>"
 		"<stop offset=\"0.6\" stop-color=\"#000000\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.07\"/></linearGradient>"
 		"<linearGradient id=\"r\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
-		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.28\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
+		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.2\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
 		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.14\"/></linearGradient></defs>"
 		"<rect " + rect + " fill=\"url(#v)\"/><rect " + rect + " fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/></svg>";
 

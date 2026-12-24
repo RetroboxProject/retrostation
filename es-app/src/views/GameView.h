@@ -109,6 +109,8 @@ private:
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none
 	std::unique_ptr<TextComponent> mDescription;
 	std::vector<Fact> mFacts;
+	Vector4f mMainPanel = Vector4f::Zero();
+	Vector4f mFactsPanel = Vector4f::Zero(); // (empty without data)
 	std::unique_ptr<TextComponent> mResumeText;
 	std::unique_ptr<TextComponent> mEmpty;
 	std::unique_ptr<ImageComponent> mIconImages[3]; // the pictures of the icons: manual, favorite (the star of the imago theme), achievements

@@ -824,7 +824,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 			Renderer::setMatrix(cellTrans);
 
 			drawShadow(0, 0, mCell, mCell, radius);
-			drawPanel(0, 0, mCell, mCell, faintText(0x18), radius);
+			drawPanel(0, 0, mCell, mCell, pagePanelColor(), radius);
 
 			ImageComponent* image = thumbnail(index);
 			if (image != nullptr)

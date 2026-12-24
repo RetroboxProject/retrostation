@@ -264,7 +264,7 @@ void GuiGridPicker::render(const Transform4x4f& parentTrans)
 		const bool selected = i == mCursor;
 
 		Renderer::setMatrix(trans);
-		drawPanel(rect.x(), rect.y(), rect.z(), rect.w(), selected ? 0xFFFFFF30 : 0xFFFFFF14, uiRadius());
+		drawPanel(rect.x(), rect.y(), rect.z(), rect.w(), pagePanelColor(selected ? 1.7f : 1.0f), uiRadius());
 
 		renderCell(trans, i, rect);
 

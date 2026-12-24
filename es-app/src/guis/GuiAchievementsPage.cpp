@@ -479,7 +479,7 @@ void GuiAchievementsPage::render(const Transform4x4f& parentTrans)
 
 		build(item, rowW);
 
-		drawRaised(mWindow, rowTrans, 0, 0, rowW, item.h, item.earned ? faintText(0x38) : faintPanel(), uiRadius());
+		drawRaised(mWindow, rowTrans, 0, 0, rowW, item.h, pagePanelColor(item.earned ? 2.8f : 1.0f), uiRadius());
 
 		item.badge->render(rowTrans);
 		item.title->render(rowTrans);

@@ -862,7 +862,7 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		const bool selected = i == mSelected;
 		const float inset = size.y() * 0.04f;
 
-		drawRaised(mWindow, cellTrans, inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, selected ? faintText(0x22) : faintPanel(), uiRadius());
+		drawRaised(mWindow, cellTrans, inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, pagePanelColor(selected ? 1.7f : 1.0f), uiRadius());
 
 		// (on a dark scheme the names are lighter than the rest of the text: they are small, and over the volume they were read worse)
 		item.label->setColor(lightScheme() ? theme->Text.color : lighter(theme->Text.color, 0.35f));
