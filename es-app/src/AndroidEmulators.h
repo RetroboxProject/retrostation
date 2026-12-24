@@ -30,8 +30,8 @@ namespace AndroidEmulators
 	std::string label(const std::string& emulator);
 
 	// When the default of a system (the one retrobox says) is not available on Android: the one to use
-	// instead, if the catalog says it. False when it does not.
-	bool preferred(const std::string& system, std::string& emulator, std::string& core);
+	// instead, if the catalog says it, and the extensions of its games if they are others. False when it does not.
+	bool preferred(const std::string& system, std::string& emulator, std::string& core, std::string& extension);
 
 	// Changes when the catalog does (the generated list of systems depends on it)
 	std::string version();

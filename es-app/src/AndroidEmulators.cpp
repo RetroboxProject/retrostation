@@ -27,6 +27,7 @@
 #include <fstream>
 #include <ctime>
 #include <map>
+#include <regex>
 #include <thread>
 #include <vector>
 
@@ -59,6 +60,7 @@ namespace
 		std::string system;
 		std::string emulator;
 		std::string core;
+		std::string extension; // empty: the ones the system has
 	};
 
 	struct Catalog
@@ -135,7 +137,7 @@ namespace
 		}
 
 		for (pugi::xml_node node = root.child("prefer"); node; node = node.next_sibling("prefer"))
-			sCatalog.preferences.push_back({ node.attribute("system").as_string(), node.attribute("emulator").as_string(), node.attribute("core").as_string() });
+			sCatalog.preferences.push_back({ node.attribute("system").as_string(), node.attribute("emulator").as_string(), node.attribute("core").as_string(), node.attribute("extension").as_string() });
 
 		LOG(LogInfo) << "AndroidEmulators: " << sCatalog.emulators.size() << " emulators from " << path;
 		return sCatalog;
@@ -158,6 +160,23 @@ namespace
 	}
 
 	// The text as one word of a command line (ShellWords on the Kotlin side takes it back)
+	// The title ID of a game of PS Vita (PCSE00000), which is what its emulator starts: in the name, as Retrobox has it, or
+	// written in the file, as ES-DE has it. Empty without one.
+	std::string titleId(const std::string& path)
+	{
+		char start[256] = {};
+		std::ifstream(path, std::ios::binary).read(start, sizeof(start) - 1);
+
+		for (const std::string& text : { Utils::FileSystem::getFileName(path), std::string(start, sizeof(start)) })
+		{
+			std::smatch match;
+			if (std::regex_search(text, match, std::regex("[A-Z]{4}[0-9]{5}")))
+				return match.str();
+		}
+
+		return "";
+	}
+
 	// The game that was started and whose end has not been seen
 	struct Session
 	{
@@ -383,7 +402,7 @@ namespace AndroidEmulators
 		return found == nullptr || found->label.empty() ? emulator : found->label;
 	}
 
-	bool preferred(const std::string& system, std::string& emulator, std::string& core)
+	bool preferred(const std::string& system, std::string& emulator, std::string& core, std::string& extension)
 	{
 		for (const Preference& preference : catalog().preferences)
 		{
@@ -391,6 +410,7 @@ namespace AndroidEmulators
 			{
 				emulator = preference.emulator;
 				core = preference.core;
+				extension = preference.extension;
 				return true;
 			}
 		}
@@ -505,6 +525,16 @@ namespace AndroidEmulators
 			one = Utils::String::replace(one, "%COREFILE%", file);
 			one = Utils::String::replace(one, "%CORE%", core);
 			one = Utils::String::replace(one, "%SYSTEM%", system->getName());
+			if (one.find("%TITLEID%") != std::string::npos)
+			{
+				const std::string id = titleId(source->getPath());
+				if (id.empty())
+				{
+					error = _("THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:") + "\n" + "Game [PCSE00000].psvita";
+					return false;
+				}
+				one = Utils::String::replace(one, "%TITLEID%", id);
+			}
 
 			if (!chain.empty())
 				chain += ALTERNATIVE_SEPARATOR;

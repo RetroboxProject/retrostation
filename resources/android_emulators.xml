@@ -15,16 +15,18 @@
                for that file only
     %COREFILE% the libretro core, with the name of its Android build (see <rename>)
     %SYSTEM%   the name of the system
+    %TITLEID%  the title ID of a game of PS Vita (PCSE00000): in the name of the file, or written in it
 
   <alias> is an emulator of retrobox that other one plays: it takes the launches of "emulator", with this core.
 
   <prefer> says which emulator and core of a system are its default when the one of retrobox cannot be used. One that
-  retrobox does not have for the system (there are emulators only for Android) is added to it.
+  retrobox does not have for the system (there are emulators only for Android) is added to it, and its "extension"
+  is then the one of the games of the system.
 
   Based on the launch commands of ES-DE (Android), which is MIT licensed.
   This file can be replaced by one with the same name in the configuration folder.
 -->
-<androidEmulators version="2">
+<androidEmulators version="3">
 
 	<emulator name="libretro" label="RetroArch">
 		<launch>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg</launch>
@@ -105,11 +107,27 @@
 		<launch>android-am start -n info.cemu.Cemu/info.cemu.Cemu.emulation.EmulationActivity -d %ROMURI%</launch>
 	</emulator>
 
+	<!-- It starts the games that are installed in it -->
+	<emulator name="vita3k" label="Vita3K">
+		<launch>android-am start -n org.vita3k.emulator/.Emulator --esa AppStartParameters -r,%TITLEID%</launch>
+		<launch>android-am start -n org.vita3k.emulator.ikhoeyZX/org.vita3k.emulator.Emulator --esa AppStartParameters -r,%TITLEID%</launch>
+	</emulator>
+
+	<!-- Only for Android: the games are the shortcuts (.desktop) that these forks of Winlator export for a frontend; the
+	     original one cannot be started with a game. (Some builds have the package of a benchmark, for the speed.) -->
+	<emulator name="winlator" label="Winlator Cmod / WinNative">
+		<launch>android-am start -n com.winlator.cmod/.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</launch>
+		<launch>android-am start -n com.ludashi.benchmark/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</launch>
+		<launch>android-am start -n com.winlator.vanilla/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</launch>
+		<launch>android-am start -n com.winnative.cmod/com.winlator.cmod.runtime.display.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</launch>
+	</emulator>
+
 	<!-- When the emulator that retrobox has as the default of a system does not exist on Android (ares plays
 	     nes, snes and n64 there), the default is the first one that remains in its list, unless it is said here. -->
 	<prefer system="snes" emulator="libretro" core="snes9x"/>
 	<prefer system="n64" emulator="joey64" core="joey64"/>
+	<prefer system="windows" emulator="winlator" core="winlator" extension=".desktop"/>
 
-	<!-- Without an Android emulator (the games of these stay in the list, but they cannot be started):
-	     ares, dosbox, keisho, rpcs3 (without aPS3e), ryujinx-emu, scummvm, shadps4, sh, umu, vita3k -->
+	<!-- Without an Android emulator (a system that only has these is not in the list):
+	     ares, dosbox, keisho, ryujinx-emu, scummvm, shadps4, sh, umu -->
 </androidEmulators>

@@ -36,6 +36,9 @@ msgstr ""
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
 msgstr ""
 
+msgid "THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:"
+msgstr ""
+
 msgid "Checking for latest upgrade script..."
 msgstr "Перевірка наявності найновішого скрипта оновлення..."
 
@@ -190,14 +193,20 @@ msgstr "ЕМУЛЯТОР ВІДСУТНІЙ"
 msgid "CORE IS MISSING"
 msgstr "ЯДРО ВІДСУТНЄ"
 
-msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
-msgstr ""
-
-msgid "OPEN RETROARCH"
+#, c-format
+msgid ""
+"THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE "
+"UPDATER > CORE DOWNLOADER"
 msgstr ""
 
 msgid "UKNOWN ERROR"
 msgstr "НЕВІДОМА ПОМИЛКА"
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
+msgid "CLOSE"
+msgstr "ЗАКРИТИ"
 
 msgid "OK"
 msgstr "OK"
@@ -807,9 +816,6 @@ msgstr ""
 
 msgid "ZOOM"
 msgstr "МАСШТАБ"
-
-msgid "CLOSE"
-msgstr "ЗАКРИТИ"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""

@@ -34,6 +34,9 @@ msgstr ""
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
 msgstr ""
 
+msgid "THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:"
+msgstr ""
+
 msgid "Checking for latest upgrade script..."
 msgstr "最新の更新スクリプトを確認中…"
 
@@ -188,14 +191,20 @@ msgstr "エミュレーターがありません"
 msgid "CORE IS MISSING"
 msgstr "コアがありません"
 
-msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
-msgstr ""
-
-msgid "OPEN RETROARCH"
+#, c-format
+msgid ""
+"THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE "
+"UPDATER > CORE DOWNLOADER"
 msgstr ""
 
 msgid "UKNOWN ERROR"
 msgstr "不明なエラー"
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
+msgid "CLOSE"
+msgstr "閉じる"
 
 msgid "OK"
 msgstr "OK"
@@ -805,9 +814,6 @@ msgstr "スクロール"
 
 msgid "ZOOM"
 msgstr "ズーム"
-
-msgid "CLOSE"
-msgstr "閉じる"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""

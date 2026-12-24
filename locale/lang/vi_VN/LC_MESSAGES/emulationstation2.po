@@ -40,6 +40,9 @@ msgstr ""
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
 msgstr ""
 
+msgid "THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:"
+msgstr ""
+
 msgid "Checking for latest upgrade script..."
 msgstr ""
 
@@ -192,14 +195,20 @@ msgstr "TRÌNH GIẢ LẬP BỊ THIẾU"
 msgid "CORE IS MISSING"
 msgstr "LÕI BỊ THIẾU"
 
-msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
-msgstr ""
-
-msgid "OPEN RETROARCH"
+#, c-format
+msgid ""
+"THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE "
+"UPDATER > CORE DOWNLOADER"
 msgstr ""
 
 msgid "UKNOWN ERROR"
 msgstr "LỖI KHÔNG XÁC ĐỊNH"
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
+msgid "CLOSE"
+msgstr "ĐÓNG"
 
 msgid "OK"
 msgstr "OK"
@@ -809,9 +818,6 @@ msgstr ""
 
 msgid "ZOOM"
 msgstr "THU PHÓNG"
-
-msgid "CLOSE"
-msgstr "ĐÓNG"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""

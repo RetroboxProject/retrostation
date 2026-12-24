@@ -35,6 +35,9 @@ msgstr "ЭТОТ ЭМУЛЯТОР НЕЛЬЗЯ ЗАПУСТИТЬ НА ANDROID"
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
 msgstr "ВЫБЕРИ ДРУГОЙ В НАСТРОЙКАХ ИГРЫ ИЛИ СИСТЕМЫ"
 
+msgid "THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:"
+msgstr "НЕТ ID ИГРЫ. ОН УКАЗЫВАЕТСЯ В ИМЕНИ ЕЁ ФАЙЛА:"
+
 msgid "Checking for latest upgrade script..."
 msgstr "Проверка последнего скрипта обновлений…"
 
@@ -192,14 +195,22 @@ msgstr "ЭМУЛЯТОР ОТСУТСТВУЕТ"
 msgid "CORE IS MISSING"
 msgstr "ЯДРО ОТСУТСТВУЕТ"
 
-msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
-msgstr "ЯДРО %s НЕ УСТАНОВЛЕНО. СКАЧАЙ ЕГО В RETROARCH: ГЛАВНОЕ МЕНЮ > ОНЛАЙН-ОБНОВЛЕНИЯ > ЗАГРУЗЧИК ЯДЕР"
+#, c-format
+msgid ""
+"THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE "
+"UPDATER > CORE DOWNLOADER"
+msgstr ""
+"ЯДРО %s НЕ УСТАНОВЛЕНО. СКАЧАЙ ЕГО В RETROARCH: ГЛАВНОЕ МЕНЮ > ОНЛАЙН-"
+"ОБНОВЛЕНИЯ > ЗАГРУЗЧИК ЯДЕР"
+
+msgid "UKNOWN ERROR"
+msgstr "НЕИЗВЕСТНАЯ ОШИБКА"
 
 msgid "OPEN RETROARCH"
 msgstr "ОТКРЫТЬ RETROARCH"
 
-msgid "UKNOWN ERROR"
-msgstr "НЕИЗВЕСТНАЯ ОШИБКА"
+msgid "CLOSE"
+msgstr "ЗАКРЫТЬ"
 
 msgid "OK"
 msgstr "ОК"
@@ -811,9 +822,6 @@ msgstr "ПРОКРУТКА"
 
 msgid "ZOOM"
 msgstr "МАСШТАБ"
-
-msgid "CLOSE"
-msgstr "ЗАКРЫТЬ"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr "ДЛЯ ДОСТИЖЕНИЙ НУЖЕН ТВОЙ КЛЮЧ WEB API"

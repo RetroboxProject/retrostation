@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <fstream>
+#include <set>
 #include <sstream>
 #include <vector>
 
@@ -88,7 +89,7 @@ namespace
 	std::string generationStamp(const std::string& databaseVersion)
 	{
 #ifdef __ANDROID__
-		return databaseVersion + "+android" + AndroidEmulators::version() + "+apps2";
+		return databaseVersion + "+android" + AndroidEmulators::version() + "+apps3";
 #else
 		return databaseVersion;
 #endif
@@ -136,8 +137,8 @@ namespace
 
 		// The default: the one of retrobox if it is still there; else the one the catalog prefers for this
 		// system, if it is there; else the first
-		std::string preferredEmulator, preferredCore;
-		const bool hasPreference = defaultRemoved && AndroidEmulators::preferred(system.child("name").text().as_string(), preferredEmulator, preferredCore);
+		std::string preferredEmulator, preferredCore, extension;
+		const bool hasPreference = defaultRemoved && AndroidEmulators::preferred(system.child("name").text().as_string(), preferredEmulator, preferredCore, extension);
 
 		// (retrobox does not have the ones that are only for Android)
 		if (hasPreference && !emulators.find_child_by_attribute("emulator", "name", preferredEmulator.c_str()) &&
@@ -146,6 +147,8 @@ namespace
 			pugi::xml_node added = emulators.prepend_child("emulator");
 			added.append_attribute("name").set_value(preferredEmulator.c_str());
 			added.append_child("core").text().set(preferredCore.c_str());
+			if (!extension.empty())
+				system.child("extension").text().set(extension.c_str());
 		}
 
 		bool hasDefault = false;
@@ -174,14 +177,23 @@ namespace
 		}
 	}
 
-	// The ports are scripts for Linux: here the games of the system are the marked apps. What was in their group stands
-	// by itself
-	void removePorts(pugi::xml_node list)
+	// The systems that nothing on Android plays (ports, ps4...) are not in the list. What was in the group of one of them
+	// stands by itself
+	void removeUnplayable(pugi::xml_node list)
 	{
-		list.remove_child(list.find_child([](pugi::xml_node system) { return system.child("name").text().as_string() == std::string("ports"); }));
+		std::set<std::string> removed;
+		for (pugi::xml_node system = list.child("system"), next; system; system = next)
+		{
+			next = system.next_sibling("system");
+			if (system.child("emulators") && !system.child("emulators").child("emulator"))
+			{
+				removed.insert(system.child("name").text().as_string());
+				list.remove_child(system);
+			}
+		}
 
 		for (pugi::xml_node system : list.children("system"))
-			if (system.child("group").text().as_string() == std::string("ports"))
+			if (removed.count(system.child("group").text().as_string()) != 0)
 				system.remove_child("group");
 	}
 
@@ -291,10 +303,6 @@ namespace RomsFolder
 			return false;
 		}
 
-#ifdef __ANDROID__
-		removePorts(list);
-#endif
-
 		for (pugi::xml_node system = list.child("system"); system; system = system.next_sibling("system"))
 		{
 			pugi::xml_node path = system.child("path");
@@ -309,6 +317,7 @@ namespace RomsFolder
 		}
 
 #ifdef __ANDROID__
+		removeUnplayable(list);
 		addMarkedApps(list, roms);
 #endif
 

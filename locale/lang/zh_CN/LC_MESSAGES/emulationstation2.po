@@ -34,6 +34,9 @@ msgstr ""
 msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
 msgstr ""
 
+msgid "THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:"
+msgstr ""
+
 msgid "Checking for latest upgrade script..."
 msgstr "正在检查最新的升级脚本…"
 
@@ -186,14 +189,20 @@ msgstr "模拟器缺失"
 msgid "CORE IS MISSING"
 msgstr "核心缺失"
 
-msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
-msgstr ""
-
-msgid "OPEN RETROARCH"
+#, c-format
+msgid ""
+"THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE "
+"UPDATER > CORE DOWNLOADER"
 msgstr ""
 
 msgid "UKNOWN ERROR"
 msgstr "未知错误"
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
+msgid "CLOSE"
+msgstr "关闭"
 
 msgid "OK"
 msgstr "确定"
@@ -802,9 +811,6 @@ msgstr ""
 
 msgid "ZOOM"
 msgstr "縮放"
-
-msgid "CLOSE"
-msgstr "关闭"
 
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""

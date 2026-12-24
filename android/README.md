@@ -227,14 +227,17 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   gets read access to that one file (`FLAG_GRANT_READ_URI_PERMISSION`), and only for files under `/storage/`.
 - **Emulators:** RetroArch (`com.retroarch.aarch64`, `com.retroarch.ra32`, `com.retroarch`) for the libretro
   cores, with the renames from the names of retrobox to the ones of the cores of RetroArch; PPSSPP, Dolphin,
-  Flycast, Redream, Azahar, melonDS, Joey64, Mupen64Plus FZ, NetherSX2/ARMSX2, aPS3e, Eden and Cemu.
+  Flycast, Redream, Azahar, melonDS, Joey64, Mupen64Plus FZ, NetherSX2/ARMSX2, aPS3e, Eden, Cemu,
+  Vita3K and the forks of Winlator.
   The cores of RetroArch have to be installed with its own updater: the frontend cannot know which ones are.
-- **Without Android version:** ares, DOSBox, keisho, Ryujinx, ScummVM (standalone), shadPS4, `sh`, umu and
-  Vita3K. They are left out of the generated list of emulators; a system that is left with none (`ps4`,
-  `psvita`, `windows`) says that there is no way to start it. When the default of a system is one of
-  them (`nes`, `snes`, `n64`...), it is the first one that remains, or the one of a `<prefer>` of the catalog.
-- **Ports:** the system `ports` is not in the generated list: its games are scripts for Linux, and the ones of Android are in
-  the system of the marked apps.
+- **Without Android version:** ares, DOSBox, keisho, Ryujinx, ScummVM (standalone), shadPS4, `sh` and umu. They are left
+  out of the generated list of emulators, and a system that is left with none (`ports`, `ps4`, `windows_installers`) is
+  not in the list. When the default of a system is one of them (`nes`, `snes`, `n64`...), it is the first one that
+  remains, or the one of a `<prefer>` of the catalog.
+- **PS Vita:** Vita3K starts a game that is installed in it, by its title ID. The file only has to say it: in its name, as
+  in Retrobox (`Game [PCSE00000].psvita`), or written in it, as in ES-DE.
+- **Windows:** the games are the shortcuts (`.desktop`) that Winlator Cmod (or its forks) and WinNative export for a
+  frontend. The original Winlator cannot be started with a game.
 - **Choosing another one:** menu > GAME SETTINGS > CONSOLES AND EMULATORS has every system with the emulator that plays it, and the options of a
   system and of a game have it too (`GuiMenu::popSpecificConfigurationGui`). The options that Retrobox's launcher passes on
   to the emulators are not there: on Android there is no launcher (`ApiSystem::hasLauncherSettings`).
