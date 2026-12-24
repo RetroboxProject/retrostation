@@ -18,12 +18,13 @@
 
   <alias> is an emulator of retrobox that other one plays: it takes the launches of "emulator", with this core.
 
-  <prefer> says which emulator and core of a system are its default when the one of retrobox cannot be used.
+  <prefer> says which emulator and core of a system are its default when the one of retrobox cannot be used. One that
+  retrobox does not have for the system (there are emulators only for Android) is added to it.
 
   Based on the launch commands of ES-DE (Android), which is MIT licensed.
   This file can be replaced by one with the same name in the configuration folder.
 -->
-<androidEmulators version="1">
+<androidEmulators version="2">
 
 	<emulator name="libretro" label="RetroArch">
 		<launch>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%COREFILE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg</launch>
@@ -73,6 +74,11 @@
 		<launch>android-am start -n me.magnum.melondualds/me.magnum.melonds.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</launch>
 	</emulator>
 
+	<!-- Only for Android (64 bit ARM): a fork of Mupen64Plus-Next, that reads the games only by their address -->
+	<emulator name="joey64" label="Joey64">
+		<launch>android-am start -n com.joeysretro.joey64/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
+	</emulator>
+
 	<emulator name="mupen64plus" label="M64Plus FZ">
 		<launch>android-am start -n org.mupen64plusae.v3.fzurita/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
 		<launch>android-am start -n org.mupen64plusae.v3.fzurita.pro/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</launch>
@@ -100,10 +106,9 @@
 	</emulator>
 
 	<!-- When the emulator that retrobox has as the default of a system does not exist on Android (ares plays
-	     nes, snes and n64 there), the default is the first one that remains in its list, unless it is said here.
-	     This is what Batocera has as the default. -->
+	     nes, snes and n64 there), the default is the first one that remains in its list, unless it is said here. -->
 	<prefer system="snes" emulator="libretro" core="snes9x"/>
-	<prefer system="n64" emulator="libretro" core="mupen64plus_next"/>
+	<prefer system="n64" emulator="joey64" core="joey64"/>
 
 	<!-- Without an Android emulator (the games of these stay in the list, but they cannot be started):
 	     ares, dosbox, keisho, rpcs3 (without aPS3e), ryujinx-emu, scummvm, shadps4, sh, umu, vita3k -->

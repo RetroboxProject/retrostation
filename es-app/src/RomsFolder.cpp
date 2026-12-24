@@ -139,6 +139,15 @@ namespace
 		std::string preferredEmulator, preferredCore;
 		const bool hasPreference = defaultRemoved && AndroidEmulators::preferred(system.child("name").text().as_string(), preferredEmulator, preferredCore);
 
+		// (retrobox does not have the ones that are only for Android)
+		if (hasPreference && !emulators.find_child_by_attribute("emulator", "name", preferredEmulator.c_str()) &&
+			AndroidEmulators::supports(preferredEmulator, preferredCore))
+		{
+			pugi::xml_node added = emulators.prepend_child("emulator");
+			added.append_attribute("name").set_value(preferredEmulator.c_str());
+			added.append_child("core").text().set(preferredCore.c_str());
+		}
+
 		bool hasDefault = false;
 		pugi::xml_node first;
 		for (pugi::xml_node emulator = emulators.child("emulator"); emulator; emulator = emulator.next_sibling("emulator"))

@@ -227,7 +227,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   gets read access to that one file (`FLAG_GRANT_READ_URI_PERMISSION`), and only for files under `/storage/`.
 - **Emulators:** RetroArch (`com.retroarch.aarch64`, `com.retroarch.ra32`, `com.retroarch`) for the libretro
   cores, with the renames from the names of retrobox to the ones of the cores of RetroArch; PPSSPP, Dolphin,
-  Flycast, Redream, Azahar, melonDS, Mupen64Plus FZ, NetherSX2/ARMSX2, aPS3e, Eden and Cemu.
+  Flycast, Redream, Azahar, melonDS, Joey64, Mupen64Plus FZ, NetherSX2/ARMSX2, aPS3e, Eden and Cemu.
   The cores of RetroArch have to be installed with its own updater: the frontend cannot know which ones are.
 - **Without Android version:** ares, DOSBox, keisho, Ryujinx, ScummVM (standalone), shadPS4, `sh`, umu and
   Vita3K. They are left out of the generated list of emulators; a system that is left with none (`ports`,
