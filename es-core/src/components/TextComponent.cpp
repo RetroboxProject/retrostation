@@ -207,6 +207,13 @@ void TextComponent::render(const Transform4x4f& parentTrans)
 				}*/
 			}
 
+			// (a text that moves does not go over what is in its padding)
+			if (mAutoScroll == AutoScrollType::HORIZONTAL)
+			{
+				rect.x += (int)mPadding.x();
+				rect.w -= (int)(mPadding.x() + mPadding.z());
+			}
+
 			Renderer::pushClipRect(rect);
 			popClipRect = true;
 		}
