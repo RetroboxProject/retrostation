@@ -174,40 +174,51 @@ struct Contour
 	unsigned int color;
 };
 
-// What is between two contours of the same shape, each one fading into the other
-static void drawBetween(float x, float y, float w, float h, float radius, const Contour& outer, const Contour& inner)
+// What is between each contour of a shape and the next one, each fading into the other: all of it in one draw
+static void drawContours(float x, float y, float w, float h, float radius, const std::vector<Contour>& contours)
 {
-	// around the four corners (the same centers for both), from the top left
-	const int steps = radius < 1.0f ? 1 : 6;
+	// around the four corners (the same centers for all), from the top left; the larger the corner, the more steps
+	const int steps = radius < 1.0f ? 1 : std::min(24, std::max(6, (int)std::ceil(radius * 0.35f)));
 	const float cx[4] = { x + radius, x + w - radius, x + w - radius, x + radius };
 	const float cy[4] = { y + radius, y + radius, y + h - radius, y + h - radius };
-	const float start[4] = { (float)M_PI, 1.5f * (float)M_PI, 0.0f, 0.5f * (float)M_PI };
 
-	std::vector<Renderer::Vertex> strip;
+	std::vector<Vector2f> around;
 	for (int corner = 0; corner < 4; corner++)
 		for (int i = 0; i <= steps; i++)
 		{
-			const float angle = start[corner] + ((float)M_PI / 2.0f) * (float)i / (float)steps;
-			for (const Contour* contour : { &outer, &inner })
-			{
-				const float distance = std::max(0.0f, radius + contour->grow);
-				strip.push_back(Renderer::Vertex(Vector2f(cx[corner] + std::cos(angle) * distance, cy[corner] + std::sin(angle) * distance + contour->drop),
-					Vector2f(0, 0), Renderer::convertColor(contour->color)));
-			}
+			const float angle = (float)M_PI * (1.0f + 0.5f * (corner + (float)i / (float)steps));
+			around.push_back(Vector2f(std::cos(angle), std::sin(angle)));
 		}
 
-	// closed: back to the first pair
-	strip.push_back(strip[0]);
-	strip.push_back(strip[1]);
+	const int count = (int)around.size();
+	const auto vertex = [&](const Contour& contour, int i)
+	{
+		const int corner = i % count / (steps + 1);
+		const float distance = std::max(0.0f, radius + contour.grow);
+		return Renderer::Vertex(Vector2f(cx[corner] + around[i % count].x() * distance, cy[corner] + around[i % count].y() * distance + contour.drop),
+			Vector2f(0, 0), Renderer::convertColor(contour.color));
+	};
+
+	std::vector<Renderer::Vertex> strip;
+	strip.reserve((contours.size() - 1) * (2 * count + 4));
+	for (size_t band = 0; band + 1 < contours.size(); band++)
+	{
+		// (a point twice at each side of the joint: nothing is drawn between two bands)
+		if (band > 0)
+		{
+			strip.push_back(strip.back());
+			strip.push_back(vertex(contours[band], 0));
+		}
+
+		for (int i = 0; i <= count; i++) // closed: the last one is the first
+		{
+			strip.push_back(vertex(contours[band], i));
+			strip.push_back(vertex(contours[band + 1], i));
+		}
+	}
 
 	Renderer::bindTexture(0);
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
-}
-
-// One ring: the stroke is `line` thick, the same in the corners as along the sides
-static void drawRing(float x, float y, float w, float h, unsigned int color, float line, float radius)
-{
-	drawBetween(x, y, w, h, std::min(radius, std::min(w, h) / 2), { 0.0f, 0.0f, color }, { -line, 0.0f, color });
 }
 
 // The ring of the cursor, around the shape without covering it, in two tones: the color given, between two thin
@@ -234,11 +245,14 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 	const float halo = std::max(1.5f, line * 0.4f);
 
 	// the main ring is `line` thick, with a thin one on each side; all of it is outside of the shape, which is
-	// not covered
-	const float inner = halo, mainAt = halo + line, outer = halo + line + halo;
-	drawRing(x - inner, y - inner, w + 2 * inner, h + 2 * inner, contrast, halo, radius + inner);
-	drawRing(x - mainAt, y - mainAt, w + 2 * mainAt, h + 2 * mainAt, shaded, line, radius + mainAt);
-	drawRing(x - outer, y - outer, w + 2 * outer, h + 2 * outer, contrast, halo, radius + outer);
+	// not covered. Each edge takes a pixel to fade into what is next to it, so the curves have no steps
+	const float inner = halo, main = halo + line, outer = halo + line + halo;
+	const unsigned int none = contrast & 0xFFFFFF00;
+	drawContours(x, y, w, h, radius, {
+		{ outer + 0.5f, 0.0f, none }, { outer - 0.5f, 0.0f, contrast },
+		{ main + 0.5f, 0.0f, contrast }, { main - 0.5f, 0.0f, shaded },
+		{ inner + 0.5f, 0.0f, shaded }, { inner - 0.5f, 0.0f, contrast },
+		{ 0.5f, 0.0f, contrast }, { -0.5f, 0.0f, none } });
 }
 
 // Only outside of the shape, so a panel that is see-through is not darker for it
@@ -255,10 +269,7 @@ void drawShadow(float x, float y, float w, float h, float radius, float reach, f
 
 	// (two bands: it loses most of its strength close to the shape)
 	const auto at = [&](float distance, float fall) { return Contour { reach * distance, reach * distance * 0.5f, (unsigned int)(255.0f * std::min(1.0f, strength) * fall) }; };
-	const Contour edge = at(0.0f, 1.0f), middle = at(0.45f, 0.35f), end = at(1.0f, 0.0f);
-	radius = std::min(radius, std::min(w, h) / 2);
-	drawBetween(x, y, w, h, radius, middle, edge);
-	drawBetween(x, y, w, h, radius, end, middle);
+	drawContours(x, y, w, h, std::min(radius, std::min(w, h) / 2), { at(1.0f, 0.0f), at(0.45f, 0.35f), at(0.0f, 1.0f) });
 }
 
 float sectionFadeOpacity(float elapsed)
