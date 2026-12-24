@@ -891,8 +891,7 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 			mMenuTheme->Footer.font = mMenuTheme->TextSmall.font = mMenuTheme->Group.font = UiMetrics::uiFont(UiMetrics::TEXT_SMALL);
 		}
 
-		if (Renderer::ScreenSettings::fullScreenMenusOption())
-			mMenuTheme->setPageFonts();
+		mMenuTheme->setFontSizes();
 	}
 
 	return mMenuTheme;
@@ -2687,14 +2686,19 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 	  Icons.onoffauto = auto_lang;
 }
 
-void ThemeData::ThemeMenu::setPageFonts()
+void ThemeData::ThemeMenu::setFontSizes()
 {
-	const float scale = std::min(Renderer::getScreenWidth(), Renderer::getScreenHeight()) * Renderer::ScreenSettings::menuFontScale();
+	const float unit = UiMetrics::shortSide() * Renderer::ScreenSettings::menuFontScale();
 
-	Title.font = UiMetrics::atLeast(Title.font, 0.054f * scale);
-	Text.font = UiMetrics::atLeast(Text.font, 0.039f * scale);
+	Title.font = UiMetrics::atLeast(Title.font, UiMetrics::TITLE * 0.9f * unit);
+	Text.font = UiMetrics::atLeast(Text.font, UiMetrics::TEXT * unit);
 	for (auto font : { &TextSmall.font, &Group.font, &Footer.font })
-		*font = UiMetrics::atLeast(*font, 0.03f * scale);
+		*font = UiMetrics::atLeast(*font, UiMetrics::TEXT_SMALL * unit);
+
+	// (the name of a group is not over its entries)
+	const float most = Text.font->getSize() * 0.85f;
+	if (Group.font->getSize() > most)
+		Group.font = UiMetrics::inPixels(Group.font->getPath(), most);
 }
 
 void ThemeData::setDefaultTheme(ThemeData* theme) 

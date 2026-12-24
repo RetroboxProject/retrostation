@@ -3706,8 +3706,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "PACHET TEMATIC"
 
-msgid "MENU FONT SCALE"
-msgstr "SCALARE FONT MENIU"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "SCALARE FONT"
@@ -5900,6 +5904,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "SCALARE FONT MENIU"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "OPȚIUNI AVANSATE JOC"

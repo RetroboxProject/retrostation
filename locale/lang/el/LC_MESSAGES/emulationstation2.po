@@ -3663,7 +3663,11 @@ msgstr ""
 msgid "THEME SET"
 msgstr "ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ"
 
-msgid "MENU FONT SCALE"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
 msgid "FONT SCALE"

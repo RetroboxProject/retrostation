@@ -1,12 +1,14 @@
 #include "guis/GuiTextEditPopupKeyboard.h"
+#include "UiMetrics.h"
 #include "components/MenuComponent.h"
 #include "utils/StringUtil.h"
 #include "Log.h"
 #include "LocaleES.h"
 #include "SystemConf.h"
 
-#define OSK_WIDTH (Renderer::ScreenSettings::fullScreenMenus() ? Renderer::getScreenWidth() : Renderer::getScreenWidth() * 0.78f)
-#define OSK_HEIGHT (Renderer::ScreenSettings::fullScreenMenus() ? Renderer::getScreenHeight() : Renderer::getScreenHeight() * 0.60f)
+// (it takes the whole screen from 150 % on)
+#define OSK_WIDTH (Renderer::getScreenWidth() * std::min(1.0f, 0.34f + 0.44f * UiMetrics::scale()))
+#define OSK_HEIGHT (Renderer::getScreenHeight() * std::min(1.0f, 0.8f * UiMetrics::scale() - 0.2f))
 
 #define OSK_PADDINGX (Renderer::getScreenWidth() * 0.02f)
 #define OSK_PADDINGY (Renderer::getScreenWidth() * 0.01f)
@@ -275,10 +277,7 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 	// If multiline, set all diminsions back to default, else draw size for keyboard.
 	if (mMultiLine) 
 	{
-		if (Renderer::ScreenSettings::fullScreenMenus())
-			setSize(OSK_WIDTH, Renderer::getScreenHeight());
-		else
-			setSize(OSK_WIDTH, OSK_HEIGHT - mText->getFont()->getHeight() + textHeight);
+		setSize(OSK_WIDTH, std::min((float)Renderer::getScreenHeight(), OSK_HEIGHT - mText->getFont()->getHeight() + textHeight));
 
 		setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
 	}

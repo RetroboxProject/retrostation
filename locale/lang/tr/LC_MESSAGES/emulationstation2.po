@@ -3721,8 +3721,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "TEMA AYARLA"
 
-msgid "MENU FONT SCALE"
-msgstr "MENÜ YAZI TİPİ ÖLÇEĞİ"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "YAZI TİPİ ÖLÇEĞİ"
@@ -5916,6 +5920,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENÜ YAZI TİPİ ÖLÇEĞİ"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "GELİŞMİŞ OYUN SEÇENEKLERİ"

@@ -151,13 +151,13 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 	
 	float msgHeight = Math::max(Font::get(FONT_SIZE_LARGE)->getHeight(), mMsg->getSize().y()*1.225f);
 	
-	const float maxHeight = Renderer::ScreenSettings::fullScreenMenusOption() ? UiMetrics::windowHeight() : (float)Renderer::getScreenHeight();
+	const float maxHeight = UiMetrics::windowHeight();
 	if (msgHeight + mButtonGrid->getSize().y() > maxHeight)
 	{
 		// (as large as it can be, and the text goes up by itself)
 		mMsg->setVerticalAlignment(ALIGN_TOP);
 		mMsg->setAutoScroll(TextComponent::AutoScrollType::VERTICAL);
-		setSize(Renderer::ScreenSettings::fullScreenMenusOption() ? width + HORIZONTAL_PADDING_PX * 2 : Renderer::getScreenWidth(), maxHeight);
+		setSize(width + HORIZONTAL_PADDING_PX * 2, maxHeight);
 	}
 	else
 		setSize(width + HORIZONTAL_PADDING_PX*2, msgHeight + mButtonGrid->getSize().y());

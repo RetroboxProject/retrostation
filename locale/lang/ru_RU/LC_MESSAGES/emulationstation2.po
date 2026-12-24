@@ -3719,8 +3719,12 @@ msgstr "СЛЕВА ВВЕРХУ"
 msgid "THEME SET"
 msgstr "ТЕМА"
 
-msgid "MENU FONT SCALE"
-msgstr "МАСШТАБ ШРИФТОВ МЕНЮ"
+msgid "SIZE OF THE MENUS"
+msgstr "РАЗМЕР МЕНЮ"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr "А также окон и уведомлений. Чем больше, тем удобнее касаться."
 
 msgid "FONT SCALE"
 msgstr "МАСШТАБ ШРИФТОВ"
@@ -5925,6 +5929,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "МАСШТАБ ШРИФТОВ МЕНЮ"
 
 #~ msgid "HOME NAME"
 #~ msgstr "НАЗВАНИЕ HOME"

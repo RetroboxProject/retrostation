@@ -1,4 +1,3 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: emulationstation\n"
@@ -3739,8 +3738,14 @@ msgstr "GOIAN EZKERREAN"
 msgid "THEME SET"
 msgstr "GAI-MULTZOA"
 
-msgid "MENU FONT SCALE"
-msgstr "MENUKO LETRA-TAMAINA"
+msgid "SIZE OF THE MENUS"
+msgstr "MENUEN TAMAINA"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Leihoena eta jakinarazpenena ere bai. Zenbat eta handiagoa, orduan eta "
+"errazago ukitzen da."
 
 msgid "FONT SCALE"
 msgstr "LETRA-TAMAINA"
@@ -5948,6 +5953,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENUKO LETRA-TAMAINA"
 
 #~ msgid "HOME NAME"
 #~ msgstr "HOMEREN IZENA"

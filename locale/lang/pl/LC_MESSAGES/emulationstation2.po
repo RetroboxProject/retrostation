@@ -3730,8 +3730,12 @@ msgstr "W LEWYM GÓRNYM ROGU"
 msgid "THEME SET"
 msgstr "WYBRANY MOTYW"
 
-msgid "MENU FONT SCALE"
-msgstr "SKALA CZCIONKI MENU"
+msgid "SIZE OF THE MENUS"
+msgstr "ROZMIAR MENU"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr "Także okien i powiadomień. Im większy, tym łatwiej dotykać."
 
 msgid "FONT SCALE"
 msgstr "SKALA CZCIONKI"
@@ -5935,6 +5939,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekundę temu"
 msgstr[1] "%d sekundy temu"
 msgstr[2] "%d sekund temu"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "SKALA CZCIONKI MENU"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NAZWA HOME"

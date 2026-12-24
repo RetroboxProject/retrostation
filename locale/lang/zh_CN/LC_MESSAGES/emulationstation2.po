@@ -3664,8 +3664,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "主题集"
 
-msgid "MENU FONT SCALE"
-msgstr "菜单字体比例"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "字体比例"
@@ -5821,6 +5825,9 @@ msgstr[0] "%d 分钟前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "菜单字体比例"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "高级游戏设置选项"

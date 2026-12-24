@@ -934,11 +934,12 @@ void GuiMenu::openUISettings()
 		}
 	}
 
-	auto menuFontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("MENU FONT SCALE"), false);
-	menuFontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
-		Settings::getInstance()->getString("MenuFontScale"));
-	s->addWithLabel(_("MENU FONT SCALE"), menuFontScale);
-	s->addSaveFunc([s, menuFontScale] { if (Settings::getInstance()->setString("MenuFontScale", menuFontScale->getSelected())) s->setVariable("reboot", true); });
+	s->addOptionList(_("SIZE OF THE MENUS"), _("With their windows and the notifications. The larger, the easier to touch."),
+		{ { "75%", "0.75" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" } }, "MenuFontScale", true, [s]
+	{
+		s->setVariable("reloadAll", true);
+		s->setVariable("reloadGuiMenu", true);
+	});
 
 	auto fontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FONT SCALE"), false);
 	fontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },

@@ -3748,8 +3748,14 @@ msgstr "LINKSBOVEN"
 msgid "THEME SET"
 msgstr "THEMA SET"
 
-msgid "MENU FONT SCALE"
-msgstr "MENU LETTERTYPESCHAAL"
+msgid "SIZE OF THE MENUS"
+msgstr "GROOTTE VAN DE MENU'S"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Ook die van de vensters en de meldingen. Hoe groter, hoe makkelijker aan te "
+"raken."
 
 msgid "FONT SCALE"
 msgstr "LETTERTYPESCHAAL"
@@ -5959,6 +5965,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENU LETTERTYPESCHAAL"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NAAM VAN HOME"

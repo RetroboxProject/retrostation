@@ -3684,8 +3684,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "VYBRANÝ MOTIV"
 
-msgid "MENU FONT SCALE"
-msgstr "STUPNICE PÍSMA MENU"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "STUPNICE PÍSMA"
@@ -5869,6 +5873,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d před sekundou"
 msgstr[1] "%d před sekundami"
 msgstr[2] "%d před sekundami"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "STUPNICE PÍSMA MENU"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "POKROČILÉ HERNÍ NASTAVENÍ"

@@ -3688,8 +3688,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "THIẾT ĐẶT GIAO DIỆN"
 
-msgid "MENU FONT SCALE"
-msgstr "MENU TỶ LỆ PHÔNG CHỮ"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "TỶ LỆ PHÔNG CHỮ"
@@ -5852,6 +5856,9 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENU TỶ LỆ PHÔNG CHỮ"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "LỰA CHỌN TRÒ CHƠI NÂNG CAO"

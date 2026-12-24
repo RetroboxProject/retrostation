@@ -3717,8 +3717,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "السِمَة"
 
-msgid "MENU FONT SCALE"
-msgstr "مقياس خط القائمة"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "مقياس الخط"
@@ -5935,6 +5939,9 @@ msgstr[2] "منذ %d ثانيتين"
 msgstr[3] "منذ %d ثوانٍ"
 msgstr[4] "منذ %d ثانية"
 msgstr[5] "منذ %d ثانية"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "مقياس خط القائمة"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "خيارات اللعبة المتقدمة"

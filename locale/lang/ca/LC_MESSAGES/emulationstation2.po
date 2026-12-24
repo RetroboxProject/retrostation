@@ -3741,8 +3741,14 @@ msgstr "A DALT A L'ESQUERRA"
 msgid "THEME SET"
 msgstr "TEMA ESTABLERT"
 
-msgid "MENU FONT SCALE"
-msgstr "MIDA DE FONT DEL MENÚ"
+msgid "SIZE OF THE MENUS"
+msgstr "MIDA DELS MENÚS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"També la de les finestres i les notificacions. Com més gran, més fàcil de "
+"tocar."
 
 msgid "FONT SCALE"
 msgstr "MIDA DE FONT"
@@ -5943,6 +5949,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MIDA DE FONT DEL MENÚ"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NOM DE HOME"

@@ -15,10 +15,8 @@
 // The menus that take the whole screen are pages laid out as the settings of a Switch, with the fonts and the colors of the theme:
 // the title and the help over darker bands and the list between them, where UiMetrics says for all the screens. The title starts at
 // the margin, and the names of the groups and the entries a padding further in.
-static float pagePadding() { return std::round(Renderer::getScreenWidth() * 0.02f); }
 static float windowPadding() { return Renderer::getScreenWidth() * 0.012f; } // (of the title)
 static float pageGap() { return std::round(Renderer::getScreenHeight() * 0.02f); }
-static float pageRowHeight() { return std::round(Renderer::getScreenHeight() * 0.078f); }
 
 // What the entries of the menus are drawn with in a page when the theme has no icon of its own for them
 static std::string defaultMenuIcon(const std::string& name)
@@ -164,10 +162,7 @@ void MenuComponent::applyPageStyle()
 
 	mBackground.setVisible(!mPageStyle); // (the panel of a page is flat)
 
-	if (mPageStyle || Renderer::ScreenSettings::fullScreenMenusOption())
-		mList->setRowMetrics(pagePadding(), pageRowHeight(), mPageStyle ? UiMetrics::pageMargin() : 0.0f);
-	else
-		mList->setRowMetrics(10.0f, 0.0f);
+	mList->setRowMetrics(UiMetrics::rowPadding(), UiMetrics::rowHeight(), mPageStyle ? UiMetrics::pageMargin() : 0.0f);
 }
 
 float MenuComponent::getTitleHeight() const

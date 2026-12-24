@@ -1289,44 +1289,35 @@ namespace Renderer
 		return MENU_ROW_FACTOR / MENU_FONT_FACTOR;
 	}
 
+	// The one of a setting, or 0 when there is none that can be used
+	static float chosenScale(const std::string& setting)
+	{
+		const float scale = Utils::String::toFloat(Settings::getInstance()->getString(setting));
+		return scale > 0 && scale < 4 ? scale : 0.0f;
+	}
+
+	// Larger letters where there are few pixels for them
+	static float smallScreenScale()
+	{
+		const int size = Math::min(Renderer::getScreenWidth(), Renderer::getScreenHeight());
+		return size < 320 ? 1.5f : size < 720 ? 1.31f : 1.0f; // GPI 320x240, ODROID 480x320
+	}
+
+	float ScreenSettings::menuScale()
+	{
+		const float chosen = chosenScale("MenuFontScale");
+		return chosen > 0 ? chosen : 1.0f;
+	}
+
 	float ScreenSettings::menuFontScale()
 	{
-		auto scale = Settings::getInstance()->getString("MenuFontScale");
-		if (!scale.empty())
-		{
-			auto val = Utils::String::toFloat(scale);
-			if (val > 0 && val < 4)
-				return val * MENU_FONT_FACTOR;
-		}
-
-		float sz = Math::min(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-		if (sz < 320)
-			return 1.5f * MENU_FONT_FACTOR;  // GPI 320x240
-
-		if (sz >= 320 && sz < 720) // ODROID 480x320;
-			return 1.31f * MENU_FONT_FACTOR;
-
-		return 1.0f * MENU_FONT_FACTOR;
+		return smallScreenScale() * menuScale() * MENU_FONT_FACTOR;
 	}
 
 	float ScreenSettings::fontScale()
 	{
-		auto scale = Settings::getInstance()->getString("FontScale");
-		if (!scale.empty())
-		{
-			auto val = Utils::String::toFloat(scale);
-			if (val > 0 && val < 4)
-				return val;
-		}
-
-		float sz = Math::min(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-		if (sz < 320) 
-			return 1.5f;  // GPI 320x240
-
-		if (sz >= 320 && sz < 720) // ODROID 480x320;
-			return 1.31f;
-
-		return 1.0f;
+		const float chosen = chosenScale("FontScale");
+		return chosen > 0 ? chosen : smallScreenScale();
 	}
 
 

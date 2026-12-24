@@ -3741,8 +3741,14 @@ msgstr "ARRIBA A LA IZQUIERDA"
 msgid "THEME SET"
 msgstr "TEMA ACTIVO"
 
-msgid "MENU FONT SCALE"
-msgstr "ESCALADO DE FUENTE DEL MENÚ"
+msgid "SIZE OF THE MENUS"
+msgstr "TAMAÑO DE LOS MENÚS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"También el de sus ventanas y las notificaciones. Cuanto mayor, más fácil de "
+"tocar."
 
 msgid "FONT SCALE"
 msgstr "ESCALADO DE FUENTE"
@@ -5950,6 +5956,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hace %d segundo"
 msgstr[1] "hace %d segundos"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "ESCALADO DE FUENTE DEL MENÚ"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NOMBRE DE HOME"

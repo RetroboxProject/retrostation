@@ -3739,8 +3739,14 @@ msgstr "EN HAUT À GAUCHE"
 msgid "THEME SET"
 msgstr "PACK DE THÈMES"
 
-msgid "MENU FONT SCALE"
-msgstr "ÉCHELLE DE POLICE DU MENU"
+msgid "SIZE OF THE MENUS"
+msgstr "TAILLE DES MENUS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Celle de leurs fenêtres et des notifications aussi. Plus elle est grande, "
+"plus c’est facile à toucher."
 
 msgid "FONT SCALE"
 msgstr "ÉCHELLE DE POLICE"
@@ -5953,6 +5959,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Il y a %d seconde"
 msgstr[1] "Il y a %d secondes"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "ÉCHELLE DE POLICE DU MENU"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NOM DE HOME"

@@ -3726,8 +3726,14 @@ msgstr "ARRIBA Á ESQUERDA"
 msgid "THEME SET"
 msgstr "CONXUNTO DE TEMAS"
 
-msgid "MENU FONT SCALE"
-msgstr "ESCALA DO TIPO DE LETRA DO MENÚ"
+msgid "SIZE OF THE MENUS"
+msgstr "TAMAÑO DOS MENÚS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Tamén o das súas xanelas e as notificacións. Canto maior, máis doado de "
+"tocar."
 
 msgid "FONT SCALE"
 msgstr "ESCALA DO TIPO DE LETRA"
@@ -5926,6 +5932,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "hai %d segundo"
 msgstr[1] "hai %d segundos"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "ESCALA DO TIPO DE LETRA DO MENÚ"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NOME DE HOME"

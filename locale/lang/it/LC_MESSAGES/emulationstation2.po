@@ -3724,8 +3724,14 @@ msgstr "IN ALTO A SINISTRA"
 msgid "THEME SET"
 msgstr "TEMA SELEZIONATO"
 
-msgid "MENU FONT SCALE"
-msgstr "SCALA CARATTERI MENU"
+msgid "SIZE OF THE MENUS"
+msgstr "DIMENSIONE DEI MENU"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Anche quella delle finestre e delle notifiche. Più è grande, più è facile da "
+"toccare."
 
 msgid "FONT SCALE"
 msgstr "SCALA CARATTERI"
@@ -5925,6 +5931,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d secondo fa"
 msgstr[1] "%d secondi fa"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "SCALA CARATTERI MENU"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NOME DI HOME"

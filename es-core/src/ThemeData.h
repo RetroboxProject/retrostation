@@ -210,8 +210,8 @@ public:
 		// The color of the panels of the main screens: the same, as see-through as the theme has its menus
 		unsigned int getPanelColor() const { return (mPageColor & 0xFFFFFF00) | (Background.color & 0xFF); }
 
-		// The least size of the fonts when the menus take the whole screen, for the pages and for the windows alike
-		void setPageFonts();
+		// The sizes of the fonts: the ones of the theme, never smaller than the ones of the default theme
+		void setFontSizes();
 
 		std::string getMenuIcon(const std::string name)
 		{

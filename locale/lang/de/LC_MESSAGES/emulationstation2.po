@@ -3760,8 +3760,14 @@ msgstr "OBEN LINKS"
 msgid "THEME SET"
 msgstr "THEME-SET"
 
-msgid "MENU FONT SCALE"
-msgstr "MENÜ SCHRIFTGRÖSSE"
+msgid "SIZE OF THE MENUS"
+msgstr "GRÖSSE DER MENÜS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Auch die der Fenster und der Benachrichtigungen. Je größer, desto leichter "
+"zu berühren."
 
 msgid "FONT SCALE"
 msgstr "SCHRIFT SKALIERUNG"
@@ -5986,6 +5992,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d Sekunde her"
 msgstr[1] "%d Sekunden her"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENÜ SCHRIFTGRÖSSE"
 
 #~ msgid "HOME NAME"
 #~ msgstr "NAME VON HOME"

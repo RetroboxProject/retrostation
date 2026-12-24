@@ -3686,8 +3686,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "Sada tém"
 
-msgid "MENU FONT SCALE"
-msgstr "Mierka písma ponuky"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "Mierka písma"
@@ -5869,6 +5873,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Pred %d sekundou"
 msgstr[1] "Pred %d sekundami"
 msgstr[2] "Pred %d sekundami"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "Mierka písma ponuky"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "Pokročilé voľby hry"

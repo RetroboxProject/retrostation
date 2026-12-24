@@ -11,7 +11,7 @@
 #include <algorithm>
 #include <cmath>
 
-#define PADDING_PX  (Renderer::getScreenWidth()*0.01)
+#define PADDING_PX  (Renderer::getScreenWidth() * 0.01f * UiMetrics::scale())
 
 AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool actionLine)
 	: GuiComponent(window)
@@ -31,7 +31,7 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	auto theme = ThemeData::getMenuTheme();
 
 	// (the same everywhere, whatever the theme and wherever it comes up)
-	const std::shared_ptr<Font> bodyFont = UiMetrics::uiFont(UiMetrics::TEXT);
+	const std::shared_ptr<Font> bodyFont = UiMetrics::uiFont(UiMetrics::NOTIFICATION * UiMetrics::scale());
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
 	mMinTextWidth = bodyFont->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
@@ -43,7 +43,7 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 	mLines[1] = new TextComponent(mWindow, "", bodyFont, theme->Text.color, ALIGN_LEFT);
 	mLines[2] = actionLine ? new TextComponent(mWindow, "", bodyFont, theme->Text.color, ALIGN_LEFT) : nullptr;
 
-	mIcon = new TextComponent(mWindow, "", Font::get((int)(Renderer::getScreenHeight() * 0.045f)), theme->TextSmall.color, ALIGN_CENTER);
+	mIcon = new TextComponent(mWindow, "", Font::get((int)(Renderer::getScreenHeight() * 0.045f * UiMetrics::scale())), theme->TextSmall.color, ALIGN_CENTER);
 	mImage = nullptr;
 
 	mFrame = new NinePatchComponent(window);
@@ -90,7 +90,7 @@ void AsyncNotificationComponent::setToast(int duration)
 	mDuration = duration;
 	mLife = 0;
 
-	mMinTextWidth = mStdTextWidth = Renderer::getScreenWidth() * 0.2f; // (of the volume meter)
+	mMinTextWidth = mStdTextWidth = Renderer::getScreenWidth() * 0.2f * UiMetrics::scale(); // (of the volume meter)
 	mDirty = true;
 }
 
@@ -163,7 +163,7 @@ void AsyncNotificationComponent::layout()
 		mLines[1]->setFont(mLines[0]->getFont());
 		mIcon->setFont(mLines[0]->getFont());
 	}
-	const float maxText = centered ? screenW * 0.66f : screenW * 0.30f;
+	const float maxText = screenW * (centered ? 0.66f : std::min(0.3f * UiMetrics::scale(), 0.5f));
 
 	// image, when there is a valid one, takes the place of the icon
 	if (mImage == nullptr && !mShownImage.empty())
@@ -224,7 +224,7 @@ void AsyncNotificationComponent::layout()
 	{
 		// a vector icon of the app is as big as the icon glyphs
 		const bool isGlyph = mShownImage.compare(0, 2, ":/") == 0;
-		iconW = iconH = isGlyph ? mIcon->getFont()->getHeight() * 1.1f : std::max(screenH * 0.08f, lineH * 2.5f);
+		iconW = iconH = isGlyph ? mIcon->getFont()->getHeight() * 1.1f : std::max(screenH * 0.08f * UiMetrics::scale(), lineH * 2.5f);
 		mImage->setMaxSize(iconW, iconH);
 	}
 	else if (hasIcon)

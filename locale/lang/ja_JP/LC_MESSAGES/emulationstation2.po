@@ -3699,8 +3699,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "テーマ選択"
 
-msgid "MENU FONT SCALE"
-msgstr "メニューフォントの大きさ"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "フォントの大きさ"
@@ -5882,6 +5886,9 @@ msgstr[0] "%d 分前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "メニューフォントの大きさ"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "このゲームの詳細設定"

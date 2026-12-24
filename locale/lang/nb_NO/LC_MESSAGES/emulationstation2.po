@@ -3680,8 +3680,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "TEMA INSTILLINGER"
 
-msgid "MENU FONT SCALE"
-msgstr "MENY SKRIFT STØRRELSE"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "SKRIFT STØRRELSE"
@@ -5853,6 +5857,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENY SKRIFT STØRRELSE"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "AVANSERTE SPILLVALG"

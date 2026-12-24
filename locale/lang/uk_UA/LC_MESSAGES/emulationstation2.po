@@ -3703,8 +3703,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "НАБІР ТЕМ"
 
-msgid "MENU FONT SCALE"
-msgstr "МАСШТАБ ШРИФТУ МЕНЮ"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "МАСШТАБ ШРИФТУ"
@@ -5895,6 +5899,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "МАСШТАБ ШРИФТУ МЕНЮ"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "РОЗШИРЕНІ ПАРАМЕТРИ ГРИ"

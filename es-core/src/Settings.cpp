@@ -257,6 +257,11 @@ void Settings::setDefaults()
 
 	mBoolMap["InvertButtons"] = false;
 #ifdef __ANDROID__
+	mStringMap["MenuFontScale"] = "1.25"; // (to be touched)
+#else
+	mStringMap["MenuFontScale"] = "1.0";
+#endif
+#ifdef __ANDROID__
 	mBoolMap["SelectOpensMenu"] = true;
 #else
 	mBoolMap["SelectOpensMenu"] = false; // as in Batocera; the sessions of retrobox-system-settings turn it on

@@ -165,6 +165,7 @@ namespace Renderer
 		static bool  fullScreenMenus();       // the main menu is open like that: what opens now belongs to it, and is a page too
 		static void  setFullScreenMenus(bool open);
 		static float fontScale();
+		static float menuScale();             // the size of the menus, the windows and the notifications that the user has chosen: 1 is 100 %
 		static float menuFontScale();
 		static float menuRowScale();
 	};

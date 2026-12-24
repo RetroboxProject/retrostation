@@ -3676,8 +3676,12 @@ msgstr ""
 msgid "THEME SET"
 msgstr "THEME SET"
 
-msgid "MENU FONT SCALE"
-msgstr "MENU FONT SCALE"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
 
 msgid "FONT SCALE"
 msgstr "FONT SCALE"
@@ -5850,6 +5854,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d second ago"
 msgstr[1] "%d seconds ago"
+
+#~ msgid "MENU FONT SCALE"
+#~ msgstr "MENU FONT SCALE"
 
 #~ msgid "ADVANCED GAME OPTIONS"
 #~ msgstr "ADVANCED GAME OPTIONS"
