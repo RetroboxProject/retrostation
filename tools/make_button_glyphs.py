@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Write the glyphs of the buttons (resources/help, and a folder in it for each set).
+
+They are drawn on a grid 24 high, as solid shapes with what they say cut out of them: a glyph of
+one color takes the one of the help. What is not pressed is the same shape, fainter. A set only
+has the glyphs that are its own, with the names of the ones in resources/help, which are used for
+the rest; one in color takes first the ones of the same set in one color (see
+es-core/src/components/ButtonGlyph.h).
+
+Needs fontTools and skia-pathops, and Nunito and Nunito Sans in bold (share/fonts of retrobox-core).
+Usage: make_button_glyphs.py FONTS_FOLDER
+"""
+
+# (what draws has many points)
+# pylint: disable=too-many-locals
+
+import math
+import sys
+from pathlib import Path
+
+import pathops
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+OUT = Path(__file__).resolve().parent.parent / "resources" / "help"
+SIZE = 24.0
+MIDDLE = SIZE / 2
+FAINT = 0.38  # what is not pressed
+STROKE = 2.2  # the one of a capital of Nunito Bold in a face button
+KAPPA = 0.5522847498
+
+FACES = ("south", "east", "west", "north")
+SNES = {
+    "south": ("B", "#f3c52f"),
+    "east": ("A", "#e0393e"),
+    "west": ("Y", "#25a45a"),
+    "north": ("X", "#3c6bd6"),
+}
+XBOX = {
+    "south": ("A", "#3fa845"),
+    "east": ("B", "#dc3a34"),
+    "west": ("X", "#2f74d8"),
+    "north": ("Y", "#f2b92c"),
+}
+PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
+PLAYSTATION_BUTTON = "#464851"
+ON_COLOR, ON_LIGHT_COLOR = "#ffffff", "#2b2b2b"  # the letter over a color
+
+
+def number(value):
+    """As short as it can be in a file."""
+    return f"{value:.2f}".rstrip("0").rstrip(".")
+
+
+# --- shapes
+
+
+def moved_in(points, distance):
+    """The corners of a convex shape with its sides that much closer to its middle."""
+    middle_x = sum(x for x, _ in points) / len(points)
+    middle_y = sum(y for _, y in points) / len(points)
+    sides = []
+    for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]):
+        nx, ny = y1 - y0, x0 - x1
+        length = math.hypot(nx, ny)
+        nx, ny = nx / length, ny / length
+        if (middle_x - x0) * nx + (middle_y - y0) * ny < 0:
+            nx, ny = -nx, -ny
+        sides.append((nx, ny, nx * x0 + ny * y0 + distance))
+    result = []
+    for (a, b, c), (d, e, f) in zip(sides[-1:] + sides[:-1], sides):
+        det = a * e - b * d
+        result.append(((c * e - b * f) / det, (a * f - c * d) / det))
+    return result
+
+
+def polygon(points, radius=0.0):
+    """A closed shape; its corners are rounded without making it larger."""
+    if radius:
+        path = polygon(moved_in(points, radius))
+        return union(path, outline(path, 2 * radius))
+
+    path = pathops.Path()
+    pen = path.getPen()
+    pen.moveTo(points[0])
+    for point in points[1:]:
+        pen.lineTo(point)
+    pen.closePath()
+    return path
+
+
+def frame(points):
+    """The line of a shape with corners that are only a little round."""
+    return cut(polygon(points, 0.8), polygon(moved_in(points, STROKE), 0.3))
+
+
+def box(x, y, width, height, corners):
+    """A rectangle with a radius for each corner, from the top left."""
+    top_left, top_right, bottom_right, bottom_left = corners
+    right, bottom = x + width, y + height
+    path = pathops.Path()
+    pen = path.getPen()
+    pen.moveTo((x + top_left, y))
+    for (corner_x, corner_y), (dx, dy), (next_dx, next_dy), radius in (
+        ((right, y), (1, 0), (0, 1), top_right),
+        ((right, bottom), (0, 1), (-1, 0), bottom_right),
+        ((x, bottom), (-1, 0), (0, -1), bottom_left),
+        ((x, y), (0, -1), (1, 0), top_left),
+    ):
+        start = (corner_x - dx * radius, corner_y - dy * radius)
+        end = (corner_x + next_dx * radius, corner_y + next_dy * radius)
+        pen.lineTo(start)
+        pen.curveTo(
+            (start[0] + dx * radius * KAPPA, start[1] + dy * radius * KAPPA),
+            (end[0] - next_dx * radius * KAPPA, end[1] - next_dy * radius * KAPPA),
+            end,
+        )
+    pen.closePath()
+    return path
+
+
+def circle(x=MIDDLE, y=MIDDLE, radius=MIDDLE):
+    """The whole glyph, unless it says another place."""
+    return box(x - radius, y - radius, 2 * radius, 2 * radius, (radius,) * 4)
+
+
+def line(*points):
+    """A line from point to point, with the thickness and the ends of the letters."""
+    path = pathops.Path()
+    pen = path.getPen()
+    pen.moveTo(points[0])
+    for point in points[1:]:
+        pen.lineTo(point)
+    pen.endPath()
+    return outline(path, STROKE)
+
+
+def outline(path, width):
+    """The line around a path, round as the ones of Nunito."""
+    stroked = pathops.Path(path)
+    stroked.stroke(width, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4)
+    stroked.convertConicsToQuads()
+    stroked.simplify(fix_winding=True)
+    return stroked
+
+
+def union(*paths):
+    """One shape with all of them."""
+    result = pathops.Path()
+    for path in paths:
+        result = pathops.op(result, path, pathops.PathOp.UNION)
+    return result
+
+
+def cut(path, *holes):
+    """A shape without what others cover."""
+    for hole in holes:
+        path = pathops.op(path, hole, pathops.PathOp.DIFFERENCE)
+    return path
+
+
+def turned(path, degrees):
+    """The same shape, turned around the middle of the glyph."""
+    angle = math.radians(degrees)
+    c, s = round(math.cos(angle), 9), round(math.sin(angle), 9)
+    result = pathops.Path()
+    path.draw(
+        TransformPen(result.getPen(), (c, s, -s, c, MIDDLE * (1 - c + s), MIDDLE * (1 - c - s)))
+    )
+    return result
+
+
+# --- text
+
+
+class Letters:  # pylint: disable=too-few-public-methods
+    """A font to cut texts out of the glyphs."""
+
+    def __init__(self, file):
+        self.font = TTFont(file)
+        self.glyphs = self.font.getGlyphSet()
+
+    def text(self, text, cap, x=MIDDLE, y=MIDDLE):
+        """The outline of a text whose capitals are `cap` high, with its ink centered."""
+        ink = pathops.Path()
+        advance = 0
+        for char in text:
+            name = self.font.getBestCmap()[ord(char)]
+            self.glyphs[name].draw(
+                TransformPen(ink.getPen(glyphSet=self.glyphs), (1, 0, 0, 1, advance, 0))
+            )
+            advance += self.glyphs[name].width
+        ink.simplify(fix_winding=True)
+        bounds = BoundsPen(None)
+        ink.draw(bounds)
+        left, bottom, right, top = bounds.bounds
+        scale = cap / self.font["OS/2"].sCapHeight
+        result = pathops.Path()
+        ink.draw(
+            TransformPen(
+                result.getPen(),
+                (
+                    scale,
+                    0,
+                    0,
+                    -scale,
+                    x - scale * (left + right) / 2,
+                    y + scale * (bottom + top) / 2,
+                ),
+            )
+        )
+        return result, scale * (right - left)
+
+
+# --- files
+
+
+def write(name, *layers, width=SIZE):
+    """Each layer is a shape, with the color and the opacity that it has."""
+    body = ""
+    for layer in layers:
+        path, color, opacity = (
+            (layer + ("#fff", 1.0)[len(layer) - 1 :])
+            if isinstance(layer, tuple)
+            else (layer, "#fff", 1.0)
+        )
+        pen = SVGPathPen(None, ntos=number)
+        path.draw(pen)
+        faint = f' fill-opacity="{number(opacity)}"' if opacity < 1 else ""
+        body += f'<path fill="{color}"{faint} fill-rule="evenodd" d="{pen.getCommands()}"/>'
+    file = OUT / f"{name}.svg"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    size = f'width="{number(width)}" height="24" viewBox="0 0 {number(width)} 24"'
+    file.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" {size}>{body}</svg>\n', encoding="utf-8"
+    )
+
+
+def pressed(name, shapes, which, width=SIZE):
+    """Some shapes, of which the ones that are pressed are solid and the rest faint."""
+    rest = [shape for i, shape in enumerate(shapes) if i not in which]
+    layers = [(union(*rest), "#fff", FAINT)] if rest else []
+    write(name, *layers, union(*[shapes[i] for i in which]), width=width)
+
+
+# --- glyphs
+
+
+DIRECTIONS = {
+    "all": (0, 1, 2, 3),
+    "updown": (0, 2),
+    "leftright": (1, 3),
+    "up": (0,),
+    "right": (1,),
+    "down": (2,),
+    "left": (3,),
+}  # clockwise from the top
+
+
+def directions():
+    """One solid cross, that is not taken for four buttons when it is small."""
+    width = 8.2
+    left = MIDDLE - width / 2
+    upright = box(left, 0, width, SIZE, (2.0,) * 4)
+    cross = union(upright, turned(upright, 90))
+    arm = cut(upright, box(0, left, SIZE, SIZE, (0,) * 4))
+    middle = box(left, left, width, width, (0,) * 4)
+    for name, which in DIRECTIONS.items():
+        lit = union(*[turned(arm, 90 * i) for i in which])
+        if len(which) == 4:
+            write(f"dpad_{name}", cut(cross, circle(radius=1.9)))
+            continue
+
+        if len(which) == 2:
+            lit = union(lit, middle)
+        write(f"dpad_{name}", (cut(cross, lit), "#fff", FAINT), lit)
+
+
+def playstation_directions():
+    """Four arms that point to the middle."""
+    arm = polygon([(7.7, 0.4), (16.3, 0.4), (16.3, 6.9), (12, 11.2), (7.7, 6.9)], 1.5)
+    arms = [turned(arm, 90 * i) for i in range(4)]
+    for name, which in DIRECTIONS.items():
+        pressed(f"playstation_mono/dpad_{name}", arms, which)
+
+
+def positions():
+    """The four buttons, by where they are."""
+    places = {"north": (12, 4.6), "east": (19.4, 12), "south": (12, 19.4), "west": (4.6, 12)}
+    shapes = [circle(x, y, 4.5) for x, y in places.values()]
+    for i, name in enumerate(places):
+        pressed(f"buttons_{name}", shapes, (i,))
+
+
+def sticks():
+    """The knob moved in its hole, or pressed."""
+    rim = cut(circle(), circle(radius=MIDDLE - 1.9))
+    for name, x, y in (("up", 0, -1), ("down", 0, 1), ("left", -1, 0), ("right", 1, 0)):
+        write(
+            f"analog_{name}", (rim, "#fff", FAINT), circle(MIDDLE + 4.6 * x, MIDDLE + 4.6 * y, 6.2)
+        )
+    write("analog_thumb", rim, cut(circle(radius=7.4), line((8.9, 10.9), (12, 14), (15.1, 10.9))))
+
+
+def shoulders(folder, letters, names):
+    """The two over the pad and, taller, the two triggers behind them: round at their outer side."""
+    left, right, left_trigger, right_trigger = names
+    shapes = {}
+    for name, text, mirrored, trigger in (
+        ("button_l", left, False, False),
+        ("button_r", right, True, False),
+        ("button_lt", left_trigger, False, True),
+        ("button_rt", right_trigger, True, True),
+    ):
+        _, ink = letters.text(text, 9.6)
+        width = max(20.0, ink + 9.5)
+        top, height, outer = (0.6, 22.8, 10.5) if trigger else (3.6, 16.8, 8.0)
+        corners = (outer, 3.2, 3.2, 3.2) if not mirrored else (3.2, outer, 3.2, 3.2)
+        # (the text goes a little to the side that is not cut by the curve)
+        words, _ = letters.text(
+            text, 9.6, width / 2 + (-0.5 if mirrored else 0.5), top + height / 2 + 0.3
+        )
+        shapes[name] = (cut(box(0, top, width, height, corners), words), width)
+        write(f"{folder}{name}", shapes[name][0], width=width)
+
+    (l_shape, l_width), (r_shape, r_width) = shapes["button_l"], shapes["button_r"]
+    moved = pathops.Path()
+    r_shape.draw(TransformPen(moved.getPen(), (1, 0, 0, 1, l_width + 1.6, 0)))
+    write(f"{folder}button_lr", union(l_shape, moved), width=l_width + 1.6 + r_width)
+
+
+def pill(name, symbol, width):
+    """A flat round button."""
+    write(name, cut(box(0, 4.2, width, 15.6, (7.8,) * 4), symbol), width=width)
+
+
+def common(nunito):
+    """The glyphs that no set has, or that every set shares."""
+    directions()
+    positions()
+    sticks()
+    shoulders("", nunito, ("L", "R", "L2", "R2"))
+    for name, text in (("button_start", "START"), ("button_select", "SELECT")):
+        _, ink = nunito.text(text, 7.6)
+        pill(name, nunito.text(text, 7.6, ink / 2 + 5)[0], ink + 10)
+    write(
+        "button_hotkey",
+        cut(
+            circle(),
+            polygon(
+                [(12, 4.9), (18.6, 10.9), (17, 10.9), (17, 17.8), (7, 17.8), (7, 10.9), (5.4, 10.9)]
+            ),
+        ),
+    )
+    write("F1", cut(box(0, 1, 24, 22, (5,) * 4), nunito.text("F1", 9.6)[0]))
+
+
+def letter_sets(nunito, sans):
+    """The controllers that have letters: Super Nintendo and Xbox."""
+    for face in FACES:
+        char, color = SNES[face]
+        write(f"snes_mono/buttons_{face}", cut(circle(), nunito.text(char, 11.4)[0]))
+        write(
+            f"snes_color/buttons_{face}",
+            (circle(), color),
+            (nunito.text(char, 11.4)[0], letter_over(color)),
+        )
+        char, color = XBOX[face]
+        write(
+            f"xbox_color/buttons_{face}",
+            (circle(), color),
+            (sans.text(char, 11.4)[0], letter_over(color)),
+        )
+
+    shoulders("xbox_mono/", sans, ("LB", "RB", "LT", "RT"))
+    write(
+        "xbox_mono/button_start",
+        cut(circle(), *(line((7.2, y), (16.8, y)) for y in (7.6, 12, 16.4))),
+    )
+    front = box(9.6, 9.6, 8.4, 8.4, (2,) * 4)
+    back = cut(
+        outline(box(6.9, 6.9, 6.6, 6.6, (1.2,) * 4), 1.8), box(8.2, 8.2, 11.2, 11.2, (3,) * 4)
+    )
+    write("xbox_mono/button_select", cut(circle(), front, back))
+
+
+def letter_over(color):
+    """The color of a letter that is read over another."""
+    red, green, blue = (int(color[i : i + 2], 16) for i in (1, 3, 5))
+    return ON_LIGHT_COLOR if 0.299 * red + 0.587 * green + 0.114 * blue > 165 else ON_COLOR
+
+
+def playstation(nunito):
+    """The symbols, and what else its controller has of its own."""
+    playstation_directions()
+    # with the line of Nunito: as thick as the one of its letters, and with the ends as round
+    symbols = {
+        "south": union(line((7.2, 7.2), (16.8, 16.8)), line((16.8, 7.2), (7.2, 16.8))),
+        "east": outline(circle(radius=5.6), STROKE),
+        "west": frame([(5.7, 5.7), (18.3, 5.7), (18.3, 18.3), (5.7, 18.3)]),
+        "north": frame([(12, 3.2), (19.8, 16.7), (4.2, 16.7)]),
+    }
+    for face, symbol in symbols.items():
+        write(f"playstation_mono/buttons_{face}", cut(circle(), symbol))
+        write(
+            f"playstation_color/buttons_{face}",
+            (circle(), PLAYSTATION_BUTTON),
+            (symbol, PLAYSTATION[face]),
+        )
+
+    shoulders("playstation_mono/", nunito, ("L1", "R1", "L2", "R2"))
+    # (their shape on the controller, up to the PlayStation 2)
+    write("playstation_mono/button_start", polygon([(0, 3.4), (23, 12), (0, 20.6)], 1.7), width=20)
+    write("playstation_mono/button_select", box(0, 5.4, 24, 13.2, (2.8,) * 4))
+
+
+def arcade():
+    """The two rows of a panel, that go up from the first button as the hand does."""
+    for columns, radius, gap, where in (
+        (
+            3,
+            5.0,
+            1.2,
+            {
+                "buttons_west": (0, 0),
+                "buttons_north": (0, 1),
+                "button_l": (0, 2),
+                "buttons_south": (1, 0),
+                "buttons_east": (1, 1),
+                "button_r": (1, 2),
+            },
+        ),
+        (
+            4,
+            5.0,
+            1.2,
+            {
+                "buttons_west": (0, 0),
+                "buttons_north": (0, 1),
+                "button_r": (0, 2),
+                "button_l": (0, 3),
+                "buttons_south": (1, 0),
+                "buttons_east": (1, 1),
+                "button_rt": (1, 2),
+                "button_lt": (1, 3),
+            },
+        ),
+    ):
+        lift = (2.6, 0.0, 0.0, 1.4)
+        step = 2 * radius + gap
+        width = columns * step - gap
+        shapes = [
+            circle(radius + column * step, radius + 0.1 + lift[column] + row * step, radius)
+            for row in (0, 1)
+            for column in range(columns)
+        ]
+        folder = f"arcade_{2 * columns}b"
+        for name, (row, column) in where.items():
+            pressed(f"{folder}/{name}", shapes, (row * columns + column,), width=width)
+        pressed(
+            f"{folder}/button_lr",
+            shapes,
+            tuple(sorted(r * columns + c for r, c in (where["button_l"], where["button_r"]))),
+            width=width,
+        )
+
+
+def main():
+    """Write them all again."""
+    fonts = Path(sys.argv[1])
+    nunito, sans = Letters(fonts / "Nunito-Bold.ttf"), Letters(fonts / "NunitoSans-Bold.ttf")
+    for old in OUT.rglob("*.svg"):
+        old.unlink()
+    common(nunito)
+    letter_sets(nunito, sans)
+    playstation(nunito)
+    arcade()
+
+
+if __name__ == "__main__":
+    main()
