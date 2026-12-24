@@ -104,7 +104,7 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius)
 {
 	Renderer::setMatrix(trans);
-	drawShadow(x, y, w, h, radius, std::min(h * 0.3f, uiRadius()), 0.4f);
+	drawShadow(x, y, w, h, radius);
 	drawPanel(x, y, w, h, color, radius);
 	drawVolume(window, trans, x, y, w, h, radius);
 }
@@ -244,9 +244,12 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 // Only outside of the shape, so a panel that is see-through is not darker for it
 void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength)
 {
-	// always dark; much fainter under a light theme, where a shadow is only a hint
+	if (reach < 0)
+		reach = std::min(h * 0.3f, uiRadius());
+
+	// always dark; fainter under a light theme, where a shadow is only a hint
 	if (lightScheme())
-		strength *= 0.4f;
+		strength *= 0.6f;
 
 	// (two bands: it loses most of its strength close to the shape)
 	const auto at = [&](float distance, float fall) { return Contour { reach * distance, reach * distance * 0.5f, (unsigned int)(255.0f * std::min(1.0f, strength) * fall) }; };
@@ -318,7 +321,7 @@ void drawEdgeFades(float width, float height, bool light)
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 }
 
-// (one window, so one set of pictures) A picture of light and shade for a shape of this size: a faint light from the top, a darker edge at the bottom and a thin
+// (one window, so one set of pictures) A picture of light and shade for a shape of this size: a faint light from the top, a little shade at the bottom and a thin
 // rim that is light above and dark below. It goes over the fill of the shape, under what is drawn on it.
 static std::map<std::string, std::unique_ptr<ImageComponent>>& volumes = *new std::map<std::string, std::unique_ptr<ImageComponent>>(); // (never deleted: the window goes before)
 
@@ -346,22 +349,18 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 	Utils::FileSystem::createDirectory(folder);
 	const std::string path = folder + "/volume_" + key + ".svg";
 
-	// Lit from above, and thick: the light at the top is faint and wide, and the bottom ends in a darker edge, as tall in a big
-	// panel as in a button
+	// Lit from above: a faint light that goes down to the middle, and a little shade in the last part
 	const std::string top = lightScheme() ? "0.16" : "0.11";
-	const float thick = std::min(0.16f, Renderer::getScreenHeight() * 0.014f / ph);
-	const std::string shade = std::to_string(1.0f - 3 * thick), edge = std::to_string(1.0f - thick);
 	const std::string size = std::to_string(pw) + "\" height=\"" + std::to_string(ph);
 	const std::string rect = "x=\"0.75\" y=\"0.75\" width=\"" + std::to_string(pw - 1.5f) + "\" height=\"" + std::to_string(ph - 1.5f) + "\" rx=\"" + std::to_string(std::max(0.0f, pr - 0.75f)) + "\"";
 
 	const std::string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + size + "\" viewBox=\"0 0 " + std::to_string(pw) + " " + std::to_string(ph) + "\">"
 		"<defs><linearGradient id=\"v\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
 		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"" + top + "\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>"
-		"<stop offset=\"" + shade + "\" stop-color=\"#000000\" stop-opacity=\"0\"/><stop offset=\"" + edge + "\" stop-color=\"#000000\" stop-opacity=\"0.08\"/>"
-		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.26\"/></linearGradient>"
+		"<stop offset=\"0.6\" stop-color=\"#000000\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.07\"/></linearGradient>"
 		"<linearGradient id=\"r\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
 		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.28\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
-		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.35\"/></linearGradient></defs>"
+		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.14\"/></linearGradient></defs>"
 		"<rect " + rect + " fill=\"url(#v)\"/><rect " + rect + " fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/></svg>";
 
 	if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)

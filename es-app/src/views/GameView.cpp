@@ -960,7 +960,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 		bool selected = mFocus == Focus::Gallery && i == mThumb;
 
 		Renderer::setMatrix(trans);
-		drawShadow(x, y, boxW, boxH, 0.0f, line * 4.0f, 0.13f);
+		drawShadow(x, y, boxW, boxH, 0.0f);
 		if (selected)
 			Renderer::drawRect(x - line, y - line, boxW + 2 * line, boxH + 2 * line, menuSelectionColor());
 		Renderer::drawRect(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8));

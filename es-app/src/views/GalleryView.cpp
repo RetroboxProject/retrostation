@@ -823,7 +823,7 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 			cellTrans.translate(Vector3f(x, y, 0));
 			Renderer::setMatrix(cellTrans);
 
-			drawShadow(0, 0, mCell, mCell, radius, mCell * 0.08f, 0.14f);
+			drawShadow(0, 0, mCell, mCell, radius);
 			drawPanel(0, 0, mCell, mCell, faintText(0x18), radius);
 
 			ImageComponent* image = thumbnail(index);

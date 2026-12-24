@@ -168,7 +168,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
 	const unsigned int widget = tileColor(tile);
 	// (a clear widget has no fill: only its volume is seen, over the wallpaper)
-	drawShadow(inset, inset, w - 2 * inset, h - 2 * inset, radius, 2.5f * inset, 0.45f);
+	drawShadow(inset, inset, w - 2 * inset, h - 2 * inset, radius);
 	if (!tileIsClear(tile))
 		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
@@ -506,7 +506,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		const float d = (float)std::round(variant == 1 ? diameter * 1.1f : diameter);
 
 		Renderer::setMatrix(trans);
-		drawShadow(cx - d / 2, cy - d / 2, d, d, d / 2, d * (selected ? 0.24f : 0.16f), 0.45f);
+		drawShadow(cx - d / 2, cy - d / 2, d, d, d / 2);
 
 		// the circle is lighter under the mouse, and more when it is pressed
 		mDockDisc[variant]->setPosition(cx, cy);
