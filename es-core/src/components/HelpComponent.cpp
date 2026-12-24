@@ -40,31 +40,32 @@ HelpComponent::HelpComponent(Window* window) : GuiComponent(window)
 
 void HelpComponent::clearPrompts()
 {
-	mGrid.reset();
 	mPrompts.clear();
-	updateGrid();
+	mChanged = true;
 }
 
 void HelpComponent::setPrompts(const std::vector<HelpPrompt>& prompts)
 {
-	mGrid.reset();
 	mPrompts = prompts;
-	updateGrid();
+	mChanged = true;
 }
 
 void HelpComponent::setStyle(const HelpStyle& style)
 {
-	mGrid.reset();
-
 	if (mStyle.iconMap != style.iconMap)
 		mIconCache.clear();
 
 	mStyle = style;
-	updateGrid();
+	mChanged = true;
 }
 
 void HelpComponent::updateGrid()
 {
+	if (!mChanged)
+		return;
+
+	mChanged = false;
+
 	// (the first ones are set before there is a screen, and so a font)
 	if (!Settings::getInstance()->getBool("ShowHelpPrompts") || mPrompts.empty() || mStyle.font == nullptr)
 	{
@@ -205,6 +206,7 @@ std::shared_ptr<TextureResource> HelpComponent::getIconTexture(const std::string
 void HelpComponent::setOpacity(unsigned char opacity)
 {
     GuiComponent::setOpacity(opacity);
+    updateGrid();
 
     // mGrid is null when ShowHelpPrompts is disabled or there are no prompts
     if (mGrid == nullptr)
@@ -216,6 +218,8 @@ void HelpComponent::setOpacity(unsigned char opacity)
 
 void HelpComponent::render(const Transform4x4f& parentTrans)
 {
+	updateGrid();
+
 	if (mGrid)
 	{		
 		// Optimize Help rendering by splitting texts & images rendering ( TextComponents use the same shaders programs ) // mGrid->render(trans);

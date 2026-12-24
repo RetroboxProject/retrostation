@@ -12,6 +12,7 @@
 #include "Settings.h"
 #include "ImageIO.h"
 #include <algorithm>
+#include <deque>
 #include "math/Transform4x4f.h"
 
 #ifdef HAVE_FRIBIDI
@@ -203,6 +204,14 @@ std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScal
 	std::shared_ptr<Font> font = std::shared_ptr<Font>(new Font(size, interfaceFont(def.first), menuScaling));
 	sFontMap[def] = std::weak_ptr<Font>(font);
 	ResourceManager::getInstance()->addReloadable(font);
+
+	// The last ones stay: many are asked for, dropped and asked for again (the help, with every change of screen), and making one
+	// means reading its file and drawing its letters. Never deleted: the window goes before
+	static std::deque<std::shared_ptr<Font>>& recent = *new std::deque<std::shared_ptr<Font>>();
+	recent.push_back(font);
+	if (recent.size() > 8)
+		recent.pop_front();
+
 	return font;
 }
 
