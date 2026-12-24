@@ -35,6 +35,11 @@
 
 // the directions that are held: the time before they repeat and the time between repeats
 
+bool AppsView::isAppSystem(SystemData* system)
+{
+	return std::find(appSystems().cbegin(), appSystems().cend(), system->getName()) != appSystems().cend();
+}
+
 const std::vector<std::string>& AppsView::appSystems()
 {
 	static const std::vector<std::string> systems = { "apps", "webapps", "linuxapps" };
@@ -596,7 +601,7 @@ void AppsView::openOptions()
 	{
 		SystemData* runner = mItems[mSelected]->game->getSourceFileData()->getSystem();
 
-		if (ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS) && (runner->hasFeatures() || runner->hasEmulatorSelection()))
+		if (runner->hasConfiguration())
 		{
 			s->addGroup(_("OPTIONS"));
 			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });

@@ -1963,8 +1963,8 @@ msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "PADTOKEY PROFIL LÉTREHOZÁSA"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "HALADÓ JÁTÉK BEÁLLÍTÁSOK"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2037,9 +2037,6 @@ msgstr "automatikus"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "TESTRESZABÁS MEGTEKINTÉSE"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "HALADÓ RENDSZER BEÁLLÍTÁSOK"
 
 msgid "RESET FILTERS"
 msgstr "SZŰRŐK VISSZAÁLLÍTÁSA"
@@ -2500,6 +2497,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "JÁTÉK BEÁLLÍTÁSOK"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "FELHASZNÁLÓI FELÜLET BEÁLLÍTÁSAI"
 
@@ -2823,9 +2823,6 @@ msgstr "PILLANAT ÁLJ A LEFORDÍTOTT KÉPERNYŐN"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "KONTROLLEREK AUTOMATIKUS BEÁLLÍTÁSA"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "RENDSZERENKÉNTI HALADÓ KONFIGURÁCIÓ"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "AUTO MENTÉS/TÖLTÉS"
@@ -5880,6 +5877,15 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d másodperce"
 msgstr[1] "%d másodperce"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "HALADÓ JÁTÉK BEÁLLÍTÁSOK"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "HALADÓ RENDSZER BEÁLLÍTÁSOK"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "RENDSZERENKÉNTI HALADÓ KONFIGURÁCIÓ"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "EMULÁTOR BEÁLLÍTÁSOK"

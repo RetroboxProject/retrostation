@@ -552,23 +552,14 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			}
 		}
 
-		if (ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS))
+		if (game->getType() != FOLDER && game->getSourceFileData()->getSystem()->hasConfiguration())
 		{
-			auto srcSystem = game->getSourceFileData()->getSystem();
-			auto sysOptions = !mSystem->isGameSystem() ? srcSystem : mSystem;
-
-			if (game->getType() != FOLDER)
+			mHasAdvancedGameOptions = true;
+			mMenu.addEntry(_("EMULATOR AND OPTIONS"), false, [this, game]
 			{
-				if (srcSystem->hasFeatures() || srcSystem->hasEmulatorSelection())
-				{
-					mHasAdvancedGameOptions = true;
-					mMenu.addEntry(_("ADVANCED GAME OPTIONS"), false, [this, game]
-					{
-						GuiMenu::popGameConfigurationGui(mWindow, game);
-						close();
-					});
-				}
-			}
+				GuiMenu::popGameConfigurationGui(mWindow, game);
+				close();
+			});
 		}
 
 		// a shortcut to the game on the Home tab's dashboard
@@ -730,7 +721,7 @@ std::vector<HelpPrompt> GuiGameOptions::getHelpPrompts()
 
 	if (mHasAdvancedGameOptions)
 	{
-		prompts.push_back(HelpPrompt("x", _("ADVANCED GAME OPTIONS"), [&]
+		prompts.push_back(HelpPrompt("x", _("EMULATOR AND OPTIONS"), [&]
 		{
 			GuiMenu::popGameConfigurationGui(mWindow, mGame);
 			close();

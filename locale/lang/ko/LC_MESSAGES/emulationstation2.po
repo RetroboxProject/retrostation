@@ -1958,8 +1958,8 @@ msgstr "패드-키 프로파일 편집"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "패드-키 프로파일 만들기"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "고급 게임 옵션"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2032,9 +2032,6 @@ msgstr "자동"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "커스텀 보기"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "고급 시스템 옵션"
 
 msgid "RESET FILTERS"
 msgstr "필터 재설정"
@@ -2495,6 +2492,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "게임 설정"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "사용자 인터페이스 설정"
 
@@ -2806,9 +2806,6 @@ msgstr "번역화면 일시정지"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "컨트롤러 자동구성"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "시스템별 고급 구성"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "게임 시작 시 자동 저장/불러오기"
@@ -5839,6 +5836,15 @@ msgstr[0] "%d 분 전"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 초 전"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "고급 게임 옵션"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "고급 시스템 옵션"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "시스템별 고급 구성"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "에뮬레이터 설정"

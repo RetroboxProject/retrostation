@@ -1963,8 +1963,8 @@ msgstr "EDITEAZĂ PROFILUL PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "CREEAZĂ UN PROFIL PADTOKEY"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "OPȚIUNI AVANSATE JOC"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2037,9 +2037,6 @@ msgstr "automat"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "PERSONALIZARE AFIȘARE"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "OPȚIUNI DE SISTEM AVANSATE"
 
 msgid "RESET FILTERS"
 msgstr "RESETEAZĂ FILTRELE"
@@ -2500,6 +2497,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "SETĂRI JOCURI"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "SETĂRI INTERFAȚĂ"
 
@@ -2819,9 +2819,6 @@ msgstr "FĂ O PAUZĂ PE ECRANUL TRADUS"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "AUTOCONFIGUREAZĂ CONTROLERELE"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "CONFIGURĂRI AVANSATE PER SISTEM"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "SALVEAZĂ/ÎNCARCĂ AUTOMAT LA LANSARE"
@@ -5898,6 +5895,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "OPȚIUNI AVANSATE JOC"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "OPȚIUNI DE SISTEM AVANSATE"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "CONFIGURĂRI AVANSATE PER SISTEM"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "SETĂRI EMULATOR"

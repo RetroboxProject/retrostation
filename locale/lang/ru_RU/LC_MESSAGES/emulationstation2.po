@@ -1979,8 +1979,8 @@ msgstr "ИЗМЕНИТЬ ПРОФИЛЬ PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "СОЗДАТЬ ПРОФИЛЬ PADTOKEY"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ ИГРЫ"
+msgid "EMULATOR AND OPTIONS"
+msgstr "ЭМУЛЯТОР И ПАРАМЕТРЫ"
 
 msgid "PIN TO HOME"
 msgstr "ЗАКРЕПИТЬ НА HOME"
@@ -2053,9 +2053,6 @@ msgstr "автоматически"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "ПОСМОТРЕТЬ НАСТРОЙКИ"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ СИСТЕМЫ"
 
 msgid "RESET FILTERS"
 msgstr "СБРОСИТЬ ФИЛЬТРЫ"
@@ -2516,6 +2513,9 @@ msgstr "ОТКРЫТАЯ ИГРА"
 msgid "GAME SETTINGS"
 msgstr "ИГРОВЫЕ НАСТРОЙКИ"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr "КОНСОЛИ И ЭМУЛЯТОРЫ"
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "НАСТРОЙКИ ИНТЕРФЕЙСА"
 
@@ -2833,9 +2833,6 @@ msgstr "ПАУЗА В ОКНЕ ПЕРЕВОДА"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "АВТОКОНФИГУРАЦИЯ КОНТРОЛЛЕРОВ"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ СИСТЕМЫ"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "АВТО СОХРАНЕНИЕ/ЗАГРУЗКА ПРИ ЗАПУСКЕ"
@@ -5921,6 +5918,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ ИГРЫ"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ СИСТЕМЫ"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ СИСТЕМЫ"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "НАСТРОЙКИ ЭМУЛЯТОРА"

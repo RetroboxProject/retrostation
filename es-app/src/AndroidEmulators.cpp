@@ -377,6 +377,12 @@ namespace AndroidEmulators
 		return catalog().find(emulator) != nullptr;
 	}
 
+	std::string label(const std::string& emulator)
+	{
+		const AndroidEmulator* found = catalog().find(emulator);
+		return found == nullptr || found->label.empty() ? emulator : found->label;
+	}
+
 	bool preferred(const std::string& system, std::string& emulator, std::string& core)
 	{
 		for (const Preference& preference : catalog().preferences)

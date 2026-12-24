@@ -1972,8 +1972,8 @@ msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "KOL İLE TUŞ PROFİLİ OLUŞTUR"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "GELİŞMİŞ OYUN SEÇENEKLERİ"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2047,9 +2047,6 @@ msgstr "OTOMATİK"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "ÖZELLEŞTİRMELERİ GÖSTER"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "GELİŞMİŞ SİSTEM SEÇENEKLERİ"
 
 msgid "RESET FILTERS"
 msgstr "FİLTRELERİ SIFIRLA"
@@ -2519,6 +2516,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "OYUN AYARLARI"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "KULLANICI ARAYÜZÜ AYARLARI"
 
@@ -2837,9 +2837,6 @@ msgstr "ÇEVİRİLEN EKRANDA BEKLET"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "KONTROLCÜLERİ OTOMATİK YAPILANDIR"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "SİSTEME ÖZEL GELİŞMİŞ YAPILANDIRMA"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "OYUN BAŞLATILDIĞINDA OTOMATİK KAYDET/YÜKLE"
@@ -5914,6 +5911,15 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "GELİŞMİŞ OYUN SEÇENEKLERİ"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "GELİŞMİŞ SİSTEM SEÇENEKLERİ"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "SİSTEME ÖZEL GELİŞMİŞ YAPILANDIRMA"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "EMÜLATÖR AYARLARI"

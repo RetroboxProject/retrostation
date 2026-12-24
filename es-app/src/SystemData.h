@@ -211,6 +211,7 @@ public:
 
 	bool hasFeatures();
 	bool hasEmulatorSelection();
+	bool hasConfiguration(); // there is something to choose for it: the emulator or, where there is a launcher, its options
 
 	FileFilterIndex* getFilterIndex() { return mFilterIndex; }
 

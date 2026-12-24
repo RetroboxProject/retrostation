@@ -1961,8 +1961,8 @@ msgstr "CHỈNH SỬA HỒ SƠ PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "TẠO HỒ SƠ PADTOKEY"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "LỰA CHỌN TRÒ CHƠI NÂNG CAO"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2035,9 +2035,6 @@ msgstr "tự động"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "XEM TÙY CHỈNH"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "TÙY CHỌN HỆ THỐNG NÂNG CAO"
 
 msgid "RESET FILTERS"
 msgstr "ĐẶT LẠI BỘ LỌC"
@@ -2498,6 +2495,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "CÀI ĐẶT TRÒ CHƠI"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "CÀI ĐẶT GIAO DIỆN NGƯỜI DÙNG"
 
@@ -2816,9 +2816,6 @@ msgstr "TẠM DỪNG TRÊN MÀN HÌNH ĐÃ DỊCH"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "TỰ ĐỘNG CẤU HÌNH TAY CẦM"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "MỖI CẤU HÌNH NÂNG CAO CỦA HỆ THỐNG"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "TỰ ĐỘNG LƯU/NẠP KHI KHỞI ĐỘNG TRÒ CHƠI"
@@ -5850,6 +5847,15 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "LỰA CHỌN TRÒ CHƠI NÂNG CAO"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "TÙY CHỌN HỆ THỐNG NÂNG CAO"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "MỖI CẤU HÌNH NÂNG CAO CỦA HỆ THỐNG"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "CÀI ĐẶT TRÌNH GIẢ LẬP"

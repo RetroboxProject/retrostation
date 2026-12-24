@@ -26,6 +26,9 @@ namespace AndroidEmulators
 	// Does Android have a way to start this emulator? (core: the one of the system, hardware: what the system is)
 	bool supports(const std::string& emulator, const std::string& core);
 
+	// How it is called (its name when it is not in the catalog)
+	std::string label(const std::string& emulator);
+
 	// When the default of a system (the one retrobox says) is not available on Android: the one to use
 	// instead, if the catalog says it. False when it does not.
 	bool preferred(const std::string& system, std::string& emulator, std::string& core);

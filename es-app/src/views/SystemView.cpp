@@ -941,8 +941,8 @@ void SystemView::openOptions()
 	{
 		s->addGroup(Utils::String::toUpper(system->getFullName()));
 
-		if (ApiSystem::hasLauncherSettings() && system->isGameSystem() && !system->isCollection() && (system->hasFeatures() || system->hasEmulatorSelection()))
-			s->addEntry(_("ADVANCED SYSTEM OPTIONS"), true, [this, system] { GuiMenu::popSystemConfigurationGui(mWindow, system); });
+		if (system->isGameSystem() && system->hasConfiguration())
+			s->addEntry(_("EMULATOR AND OPTIONS"), true, [this, system] { GuiMenu::popSystemConfigurationGui(mWindow, system); });
 
 		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); });
 	}

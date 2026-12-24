@@ -1965,8 +1965,8 @@ msgstr "Upraviť profil PadToKey"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "Vytvoriť profil Padtokey"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "Pokročilé voľby hry"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2039,9 +2039,6 @@ msgstr "automaticky"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "Zobraziť prispôsobenie"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "Pokročilé voľby systému"
 
 msgid "RESET FILTERS"
 msgstr "Obnoviť filtre"
@@ -2502,6 +2499,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "Nastavenia hry"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "Nastavenia užívateľského rozhrania"
 
@@ -2817,9 +2817,6 @@ msgstr "Pozastaviť na preloženej obrazovke"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "Automaticky nastaviť ovládače"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "Pokročilé nastavenie podľa systémov"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "Automaticky uložiť/načítať pri spustení hry"
@@ -5867,6 +5864,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Pred %d sekundou"
 msgstr[1] "Pred %d sekundami"
 msgstr[2] "Pred %d sekundami"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "Pokročilé voľby hry"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "Pokročilé voľby systému"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "Pokročilé nastavenie podľa systémov"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "Nastavenia emulátora"

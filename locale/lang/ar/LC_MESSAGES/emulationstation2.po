@@ -1998,8 +1998,8 @@ msgstr "تعديل الملف الشخصي لوحدة التحكم إلى لوح
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "إنشاء ملف شخصي لوحدة التحكم إلى لوحة المفاتيح"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "خيارات اللعبة المتقدمة"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2072,9 +2072,6 @@ msgstr "تلقائي"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "عرض الخصائص"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "خيارات النظام المتقدمة"
 
 msgid "RESET FILTERS"
 msgstr "الغاء التصنيفات"
@@ -2535,6 +2532,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "إٍِِِعدادات الألعاب"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "إعدادات واجهة المستخدم"
 
@@ -2846,9 +2846,6 @@ msgstr "توقف مؤقت للشاشة المترجمة"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "إعداد تلقائي لجهاز التحكم"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "إعدادات متقدمة لكل نظام"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "حفظ/تحميل تلقائي"
@@ -5933,6 +5930,15 @@ msgstr[2] "منذ %d ثانيتين"
 msgstr[3] "منذ %d ثوانٍ"
 msgstr[4] "منذ %d ثانية"
 msgstr[5] "منذ %d ثانية"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "خيارات اللعبة المتقدمة"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "خيارات النظام المتقدمة"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "إعدادات متقدمة لكل نظام"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "إعدادات المُحاكي"

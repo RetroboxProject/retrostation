@@ -1963,8 +1963,8 @@ msgstr "РЕДАГУВАТИ ПРОФІЛЬ PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "СТВОРИТИ ПРОФІЛЬ PADTOKEY"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "РОЗШИРЕНІ ПАРАМЕТРИ ГРИ"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2037,9 +2037,6 @@ msgstr "автоматично"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "НАЛАШТУВАННЯ ВИГЛЯДУ"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "РОЗШИРЕНІ ПАРАМЕТРИ СИСТЕМИ"
 
 msgid "RESET FILTERS"
 msgstr "СКИНУТИ ФІЛЬТРИ"
@@ -2500,6 +2497,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "НАЛАШТУВАННЯ ІГОР"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "НАЛАШТУВАННЯ ІНТЕРФЕЙСУ"
 
@@ -2822,9 +2822,6 @@ msgstr "ПАУЗА НА ПЕРЕКЛАДЕНОМУ ЕКРАНІ"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "АВТОНАЛАШТУВАННЯ КОНТРОЛЕРІВ"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "РОЗШИРЕНЕ НАЛАШТУВАННЯ ДЛЯ КОЖНОЇ СИСТЕМИ"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "АВТОЗБЕРЕЖЕННЯ/ЗАВАНТАЖЕННЯ ПРИ ЗАПУСКУ ГРИ"
@@ -5893,6 +5890,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "РОЗШИРЕНІ ПАРАМЕТРИ ГРИ"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "РОЗШИРЕНІ ПАРАМЕТРИ СИСТЕМИ"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "РОЗШИРЕНЕ НАЛАШТУВАННЯ ДЛЯ КОЖНОЇ СИСТЕМИ"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "НАЛАШТУВАННЯ ЕМУЛЯТОРІВ"

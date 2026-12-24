@@ -1943,7 +1943,7 @@ msgstr ""
 msgid "CREATE PADTOKEY PROFILE"
 msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
+msgid "EMULATOR AND OPTIONS"
 msgstr ""
 
 msgid "PIN TO HOME"
@@ -2016,9 +2016,6 @@ msgid "automatic"
 msgstr ""
 
 msgid "VIEW CUSTOMIZATION"
-msgstr ""
-
-msgid "ADVANCED SYSTEM OPTIONS"
 msgstr ""
 
 msgid "RESET FILTERS"
@@ -2480,6 +2477,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr ""
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr ""
 
@@ -2788,9 +2788,6 @@ msgid "PAUSE ON TRANSLATED SCREEN"
 msgstr ""
 
 msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr ""
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
 msgstr ""
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"

@@ -39,6 +39,7 @@
 #include "LocaleES.h"
 
 #include "SystemConf.h"
+#include "AndroidEmulators.h"
 #include "ApiSystem.h"
 #include "views/HomeView.h"
 #include "views/AppsView.h"
@@ -726,6 +727,17 @@ void GuiMenu::openGamesMaintenance()
 	mWindow->pushGui(s);
 }
 
+// How an emulator is called in the menus: its name, with the core that it uses when it has several
+static std::string emulatorLabel(const std::string& emulator, const std::string& core)
+{
+#ifdef __ANDROID__
+	const std::string name = AndroidEmulators::label(emulator);
+#else
+	const std::string& name = emulator;
+#endif
+	return core.empty() || core == emulator ? name : name + ": " + Utils::String::replace(core, "_", " ");
+}
+
 void GuiMenu::openGamesSettings()
 {
 	Window* window = mWindow;
@@ -1055,39 +1067,40 @@ void GuiMenu::openGamesSettings()
 		s->addSaveFunc([autoControllers] { SystemConf::getInstance()->set("global.disableautocontrollers", autoControllers->getState() ? "" : "1"); });
 	}
 
-	s->addGroup(_("SYSTEM SETTINGS"));
-
-	// Custom config for systems
-	s->addEntry(_("PER SYSTEM ADVANCED CONFIGURATION"), true, [this, s, window]
-		{
-			if (!Library::ready(window))
-				return;
-
-			s->save();
-			GuiSettings* configuration = new GuiSettings(window, _("PER SYSTEM ADVANCED CONFIGURATION").c_str());
-
-			// For each activated system
-			std::vector<SystemData*> systems = SystemData::sSystemVector;
-			for (auto system : systems)
-			{
-				if (system->isCollection() || !system->isGameSystem())
-					continue;
-
-				if (system->hasPlatformId(PlatformIds::PLATFORM_IGNORE))
-					continue;
-
-				if (!system->hasFeatures() && !system->hasEmulatorSelection())
-					continue;
-
-				configuration->addEntry(system->getFullName(), true, [this, system, window] {
-					popSystemConfigurationGui(window, system);
-					});
-			}
-
-			window->pushGui(configuration);
-		});
-
 	mWindow->pushGui(s);
+}
+
+// Every system with the emulator that plays it: choosing one opens what can be set for it
+void GuiMenu::openEmulatorsSettings()
+{
+	Window* window = mWindow;
+	if (!Library::ready(window))
+		return;
+
+	auto theme = ThemeData::getMenuTheme();
+	auto s = new GuiSettings(window, _("CONSOLES AND EMULATORS"));
+	for (auto system : SystemData::sSystemVector)
+	{
+		if (!system->isGameSystem() || !system->hasConfiguration() || AppsView::isAppSystem(system))
+			continue;
+
+		auto current = std::make_shared<TextComponent>(window, "", theme->TextSmall.font, theme->Text.color, ALIGN_RIGHT);
+		current->setSize(Renderer::getScreenWidth() * 0.4f, theme->Text.font->getHeight());
+		const auto show = [current, system] { current->setText(emulatorLabel(system->getEmulator(), system->getCore())); };
+		show();
+
+		ComponentListRow row;
+		row.addElement(std::make_shared<TextComponent>(window, Utils::String::toUpper(system->getFullName()), theme->Text.font, theme->Text.color), true);
+		row.addElement(current, false);
+		auto space = std::make_shared<GuiComponent>(window);
+		space->setSize(theme->Text.font->getLetterHeight(), 0);
+		row.addElement(space, false);
+		row.addElement(makeArrow(window), false);
+		row.makeAcceptInputHandler([window, system, show] { popSystemConfigurationGui(window, system, show); });
+		s->addRow(row);
+	}
+
+	window->pushGui(s);
 }
 
 void GuiMenu::createDecorationItemTemplate(Window* window, std::vector<DecorationSetInfo> sets, std::string data, ComponentListRow& row)
@@ -1134,13 +1147,14 @@ void GuiMenu::createDecorationItemTemplate(Window* window, std::vector<Decoratio
 	}
 }
 
-void GuiMenu::popSystemConfigurationGui(Window* mWindow, SystemData* systemData)
+void GuiMenu::popSystemConfigurationGui(Window* mWindow, SystemData* systemData, const std::function<void()>& onEmulatorChanged)
 {
 	popSpecificConfigurationGui(mWindow,
 		systemData->getFullName(),
 		systemData->getName(),
 		systemData,
-		nullptr);
+		nullptr,
+		onEmulatorChanged);
 }
 
 void GuiMenu::popGameConfigurationGui(Window* mWindow, FileData* fileData)
@@ -1592,7 +1606,7 @@ void GuiMenu::addEmulatorControlOptions(Window* mWindow, GuiSettings* systemConf
 #endif
 }
 
-void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine)
+void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, const std::function<void()>& onEmulatorChanged)
 {
 	// The system configuration
 	GuiSettings* systemConfiguration = new GuiSettings(mWindow, title.c_str());
@@ -1604,36 +1618,29 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 	std::string currentCore = fileData != nullptr ? fileData->getCore(false) : systemData->getCore(false);
 
 	// what runs an app is not an emulator
-	const auto& appSystems = AppsView::appSystems();
-	const bool forApps = std::find(appSystems.begin(), appSystems.end(), systemData->getName()) != appSystems.end();
-	const std::string runnerLabel = forApps ? _("Runner") : _("Emulator");
+	const std::string runnerLabel = AppsView::isAppSystem(systemData) ? _("Runner") : _("Emulator");
 
 	if (systemData->hasEmulatorSelection())
 	{
 		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, runnerLabel, false);
-		emulChoice->add(_("AUTO"), "", false);
+
+		// (a game follows its system, and the system its default)
+		const std::string standard = fileData != nullptr ? emulatorLabel(systemData->getEmulator(), systemData->getCore()) :
+			emulatorLabel(systemData->getDefaultEmulator(), systemData->getDefaultCore(""));
+		emulChoice->add(_("AUTO") + " (" + standard + ")", "", false);
 		for (auto& emul : systemData->getEmulators())
 		{
 			if (emul.cores.size() == 0)
-				emulChoice->add(emul.name, emul.name, emul.name == currentEmulator);
-			else
-			{
-				for (auto& core : emul.cores)
-				{
-					bool selected = (emul.name == currentEmulator && core.name == currentCore);
+				emulChoice->add(emulatorLabel(emul.name, ""), emul.name, emul.name == currentEmulator);
 
-					if (emul.name == core.name)
-						emulChoice->add(emul.name, emul.name + "/" + core.name, selected);
-					else
-						emulChoice->add(emul.name + ": " + Utils::String::replace(core.name, "_", " "), emul.name + "/" + core.name, selected);
-				}
-			}
+			for (auto& core : emul.cores)
+				emulChoice->add(emulatorLabel(emul.name, core.name), emul.name + "/" + core.name, emul.name == currentEmulator && core.name == currentCore);
 		}
 
 		if (!emulChoice->hasSelection())
 			emulChoice->selectFirstItem();
 
-		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice](std::string s)
+		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice, onEmulatorChanged](std::string s)
 		{
 			std::string newEmul;
 			std::string newCore;
@@ -1655,13 +1662,24 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 				SystemConf::getInstance()->set(configName + ".emulator", newEmul);
 				SystemConf::getInstance()->set(configName + ".core", newCore);
 			}
+			SystemConf::getInstance()->saveSystemConf();
 
-			popSpecificConfigurationGui(mWindow, title, configName, systemData, fileData);
+			if (onEmulatorChanged != nullptr)
+				onEmulatorChanged();
+
+			popSpecificConfigurationGui(mWindow, title, configName, systemData, fileData, onEmulatorChanged);
 			delete systemConfiguration;
 
 		});
 
 		systemConfiguration->addWithLabel(runnerLabel, emulChoice);
+	}
+
+	// (the rest is what the launcher passes on to the emulators)
+	if (!ApiSystem::hasLauncherSettings())
+	{
+		mWindow->pushGui(systemConfiguration);
+		return;
 	}
 
 	auto customFeatures = systemData->getCustomFeatures(currentEmulator, currentCore);

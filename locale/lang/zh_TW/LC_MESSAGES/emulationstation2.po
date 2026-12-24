@@ -1952,8 +1952,8 @@ msgstr "編輯手把轉鍵盤設定檔"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "建立手把轉鍵盤設定檔"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "進階遊戲選項"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2026,9 +2026,6 @@ msgstr "自動"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "檢視自定義選項"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "進階遊戲平台選項"
 
 msgid "RESET FILTERS"
 msgstr "重置篩選器"
@@ -2489,6 +2486,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "遊戲設定"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "使用者介面設定"
 
@@ -2798,9 +2798,6 @@ msgstr "在已翻譯的畫面上暫停"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "自動設定遊戲控制器"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "遊戲平台個別進階設定"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "遊戲啟動時自動儲存/讀取"
@@ -5814,6 +5811,15 @@ msgstr[0] "%d 分鐘前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 幾秒前"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "進階遊戲選項"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "進階遊戲平台選項"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "遊戲平台個別進階設定"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "模擬器設定"

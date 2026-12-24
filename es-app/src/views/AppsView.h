@@ -16,6 +16,8 @@
 
 class FileData;
 
+class SystemData;
+
 // The apps (apps, web apps, Linux apps) as a grid or a list, filtered by category (a row of chips along the top).
 // It is a section of its own, below Home, at the level of the statistics and the gallery: B goes back to Home, and
 // so does the end of an app that was opened from here. The background is a plain gradient of grays (dark, or
@@ -40,6 +42,7 @@ public:
 
 	// The systems the apps come from
 	static const std::vector<std::string>& appSystems();
+	static bool isAppSystem(SystemData* system);
 
 	// Changes when the apps or the systems do: what the views that show the apps compare to know they have to load them again
 	static size_t sourceStamp();

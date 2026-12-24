@@ -29,7 +29,7 @@ static std::string defaultMenuIcon(const std::string& name)
 		{ "iconControllers", ":/dock/controller.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
 		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
 		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
-		{ "iconQuit", ":/menu/quit.svg" }, { "iconAndroid", ":/menu/android.svg" }
+		{ "iconEmulators", ":/menu/emulators.svg" }, { "iconQuit", ":/menu/quit.svg" }, { "iconAndroid", ":/menu/android.svg" }
 	};
 
 	auto it = icons.find(name);

@@ -1956,8 +1956,8 @@ msgstr "EDITOVAT PROFIL KLÁVES. NA HER.OVLADAČI"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "VYTVOŘIT PROFIL KLAVES. NA HER.OVLADAČI"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "POKROČILÉ HERNÍ NASTAVENÍ"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2030,9 +2030,6 @@ msgstr "automaticky"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "PŘIZPŮSOBENÍ ZOBRAZENÍ"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "POKROČILÉ SYSTÉMOVÉ MOŽNOSTI"
 
 msgid "RESET FILTERS"
 msgstr "RESET FILTRŮ"
@@ -2493,6 +2490,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "NASTAVENÍ HRY"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "NASTAVENÍ UŽIVATELSKÉHO ROZHRANÍ"
 
@@ -2810,9 +2810,6 @@ msgstr "PAUZA NA PŘELOŽENÉ OBRAZOVCE"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "AUTO.NASTAVENÍ HER.OVLADAČE"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "POKROČILÁ KONFIGURACE SYSTÉMU"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "AUTO. UKLÁDÁNÍ/NAČÍTÁNÍ PŘI STARTU HRY"
@@ -5867,6 +5864,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d před sekundou"
 msgstr[1] "%d před sekundami"
 msgstr[2] "%d před sekundami"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "POKROČILÉ HERNÍ NASTAVENÍ"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "POKROČILÉ SYSTÉMOVÉ MOŽNOSTI"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "POKROČILÁ KONFIGURACE SYSTÉMU"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "NASTAVENÍ EMULÁTORU"

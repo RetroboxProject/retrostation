@@ -1949,8 +1949,8 @@ msgstr ""
 msgid "CREATE PADTOKEY PROFILE"
 msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "אפשרויות משחק מתקדמות"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2023,9 +2023,6 @@ msgstr "אוטומטי"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr ""
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "הגדרות מערכות מתקדמות"
 
 msgid "RESET FILTERS"
 msgstr "איפוס מסננים"
@@ -2486,6 +2483,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "הגדרות משחק"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "הגדרות ממשק משתמש"
 
@@ -2795,9 +2795,6 @@ msgstr "השהה במסך מתורגם"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "תצורת בקרים אוטומטית"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "הגדרות מתקדמות לפי מערכת"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr ""
@@ -5827,6 +5824,15 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "אפשרויות משחק מתקדמות"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "הגדרות מערכות מתקדמות"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "הגדרות מתקדמות לפי מערכת"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "הגדרות אמולטור (חַקַּאי)"

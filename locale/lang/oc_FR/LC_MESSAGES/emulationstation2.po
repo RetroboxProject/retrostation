@@ -1953,7 +1953,7 @@ msgstr ""
 msgid "CREATE PADTOKEY PROFILE"
 msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
+msgid "EMULATOR AND OPTIONS"
 msgstr ""
 
 msgid "PIN TO HOME"
@@ -2027,9 +2027,6 @@ msgstr "automatic"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr ""
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "CONFIGURACION AVANÇADA DEL SISTÈMA"
 
 msgid "RESET FILTERS"
 msgstr "RESTABLIR FILTRES"
@@ -2490,6 +2487,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr ""
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr ""
 
@@ -2798,9 +2798,6 @@ msgid "PAUSE ON TRANSLATED SCREEN"
 msgstr ""
 
 msgid "AUTOCONFIGURE CONTROLLERS"
-msgstr ""
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
 msgstr ""
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
@@ -5807,6 +5804,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Fa %d segonda"
 msgstr[1] "Fa %d segondas"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "CONFIGURACION AVANÇADA DEL SISTÈMA"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "PARAMÈTRES EMULATOR"

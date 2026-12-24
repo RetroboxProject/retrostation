@@ -161,6 +161,32 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 		mMenu.addWithLabel(_("SORT GAMES BY"), mListSort);	
 	}
 
+	if (file->getType() == FOLDER && (((FolderData*)file)->isVirtualStorage() || mSystem == CollectionSystemManager::get()->getCustomCollectionsBundle()))
+		fromPlaceholder = true;
+
+	// What plays the games of the system, and its options
+	if (UIModeController::getInstance()->isUIModeFull() && !fromPlaceholder)
+	{
+		auto srcSystem = file->getSourceFileData()->getSystem();
+		auto sysOptions = !mSystem->isGameSystem() || mSystem->isGroupSystem() ? srcSystem : mSystem;
+
+		if (sysOptions->hasConfiguration())
+		{
+			mMenu.addGroup(Utils::String::toUpper(sysOptions->getFullName()));
+			mMenu.addEntry(_("EMULATOR AND OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); });
+
+			const bool ofGame = file->hasKeyboardMapping();
+			if (ApiSystem::hasLauncherSettings() && (ofGame || srcSystem->getKeyboardMapping().isValid()))
+				mMenu.addEntry(_("VIEW PAD TO KEYBOARD INFORMATION"), true, [this, file, srcSystem, ofGame]
+				{
+					if (ofGame)
+						GuiMenu::editKeyboardMappings(mWindow, file, false);
+					else
+						GuiMenu::editKeyboardMappings(mWindow, srcSystem, false);
+				});
+		}
+	}
+
 	if (!isInRelevancyMode)
 	{
 		if (customCollection != customCollections.cend())
@@ -238,40 +264,6 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			{
 				GuiMenu::openThemeConfiguration(mWindow, this, nullptr, system);
 			});
-		}
-
-		if (file->getType() == FOLDER && ((FolderData*) file)->isVirtualStorage())
-			fromPlaceholder = true;
-		else if (file->getType() == FOLDER && mSystem->getName() == CollectionSystemManager::get()->getCustomCollectionsBundle()->getName())
-			fromPlaceholder = true;
-		
-		if (!fromPlaceholder)
-		{
-			auto srcSystem = file->getSourceFileData()->getSystem();
-			auto sysOptions = !mSystem->isGameSystem() || mSystem->isGroupSystem() ? srcSystem : mSystem;
-
-			bool showSystemOptions = ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::GAMESETTINGS) && (sysOptions->hasFeatures() || sysOptions->hasEmulatorSelection());
-			if (showSystemOptions)
-			{
-				mMenu.addGroup(_("OPTIONS"));
-
-				if (file && file->hasKeyboardMapping())
-				{
-					mMenu.addEntry(_("VIEW PAD TO KEYBOARD INFORMATION"), true, [this, file]
-					{
-						GuiMenu::editKeyboardMappings(mWindow, file, false);
-					});
-				}
-				else if (srcSystem->getKeyboardMapping().isValid())
-				{
-					mMenu.addEntry(_("VIEW PAD TO KEYBOARD INFORMATION"), true, [this, srcSystem]
-					{
-						GuiMenu::editKeyboardMappings(mWindow, srcSystem, false);
-					});
-				}
-					
-				mMenu.addEntry(_("ADVANCED SYSTEM OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); });
-			}
 		}
 	}
 

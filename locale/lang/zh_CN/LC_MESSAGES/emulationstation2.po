@@ -1954,8 +1954,8 @@ msgstr "编辑映射键盘文件"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "创建映射键盘文件（手柄映射键鼠）"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "高级游戏设置选项"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2028,9 +2028,6 @@ msgstr "自动"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "自定义视图"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "高级系统（模拟器）设置选项"
 
 msgid "RESET FILTERS"
 msgstr "重置筛选"
@@ -2491,6 +2488,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "游戏设置"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "用户界面设置"
 
@@ -2801,9 +2801,6 @@ msgstr "翻译时暂停游戏"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "自动配置控制器"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "按系统高级配置"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "自动保存/加载"
@@ -5819,6 +5816,15 @@ msgstr[0] "%d 分钟前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "高级游戏设置选项"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "高级系统（模拟器）设置选项"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "按系统高级配置"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "模拟器设置"

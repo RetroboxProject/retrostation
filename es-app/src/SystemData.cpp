@@ -2,6 +2,7 @@
 #ifdef __ANDROID__
 #include "AndroidApps.h"
 #endif
+#include "ApiSystem.h"
 #include "romm/RommCatalog.h"
 #include "SystemLoader.h"
 
@@ -1948,6 +1949,11 @@ bool SystemData::hasEmulatorSelection()
 	}
 
 	return ec > 1 || cc > 1;
+}
+
+bool SystemData::hasConfiguration()
+{
+	return hasEmulatorSelection() || (ApiSystem::hasLauncherSettings() && hasFeatures());
 }
 
 SystemData* SystemData::getSystem(const std::string& name)

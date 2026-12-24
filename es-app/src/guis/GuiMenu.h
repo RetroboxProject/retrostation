@@ -43,7 +43,7 @@ public:
         // The quick access: the song that plays and the screensaver, in the options of the first screen
         static void addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen);
 
-        static void popSystemConfigurationGui(Window* mWindow, SystemData *systemData);
+        static void popSystemConfigurationGui(Window* mWindow, SystemData *systemData, const std::function<void()>& onEmulatorChanged = nullptr);
         static void popGameConfigurationGui(Window* mWindow, FileData* fileData);
 
         static void openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shared_ptr<OptionListComponent<std::string>> theme_set, SystemData* system = nullptr);
@@ -79,7 +79,8 @@ private:
         void addBootAndBiosSettings(GuiSettings* s);
         void addDeviceSettings(GuiSettings* s);
         void addStorageAndAdvancedSettings(GuiSettings* s);
-        void openGamesSettings();       
+        void openGamesSettings();
+        void openEmulatorsSettings();
         void openNetworkSettings(bool selectWifiEnable = false);        
 #if !WIN32
         void openWifiNetworks(int cursorIndex = 0);
@@ -116,7 +117,7 @@ private:
 
         static std::shared_ptr<OptionListComponent<std::string>> createRatioOptionList(Window *window, std::string configname);
         static std::shared_ptr<OptionListComponent<std::string>> createVideoResolutionModeOptionList(Window *window, std::string configname, std::string configoptname = "videomode", const std::string output = "");
-	static void popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, bool selectCoreLine = false);
+	static void popSpecificConfigurationGui(Window* mWindow, std::string title, std::string configName, SystemData *systemData, FileData* fileData, const std::function<void()>& onEmulatorChanged = nullptr);
 	static void addEmulatorVideoOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore, const CustomFeatures& customFeatures);
 	static void addEmulatorDecorationOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore);
 	static void addEmulatorColorOptions(Window* mWindow, GuiSettings* systemConfiguration, const std::string& configName, SystemData* systemData, const std::string& currentEmulator, const std::string& currentCore);

@@ -1954,8 +1954,8 @@ msgstr ""
 msgid "CREATE PADTOKEY PROFILE"
 msgstr ""
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "OPSIYNAU GÊM UWCH"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2028,9 +2028,6 @@ msgstr "awtomatig"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr ""
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "OPSIYNAU SYSTEM UWCH"
 
 msgid "RESET FILTERS"
 msgstr "AILOSOD FFILTRAU"
@@ -2491,6 +2488,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr ""
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr ""
 
@@ -2800,9 +2800,6 @@ msgstr "SAIB AR SGRIN CYFIEITHU"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "AWTO-TRAWSWEDDU RHEOLYDDION"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "FFURFWEDDU UWCH I BOB SYSTEM"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "AWTO ARBED / LLWYTH"
@@ -5856,6 +5853,15 @@ msgstr[2] "%d eiliadau yn ôl"
 msgstr[3] "%d eiliadau yn ôl"
 msgstr[4] "%d eiliadau yn ôl"
 msgstr[5] "%d eiliadau yn ôl"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "OPSIYNAU GÊM UWCH"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "OPSIYNAU SYSTEM UWCH"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "FFURFWEDDU UWCH I BOB SYSTEM"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "GOSODIADAU EFELYCHWR"

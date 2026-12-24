@@ -1960,8 +1960,8 @@ msgstr "パッドキー設定の編集"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "パッドキー設定の作成"
 
-msgid "ADVANCED GAME OPTIONS"
-msgstr "このゲームの詳細設定"
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "PIN TO HOME"
 msgstr ""
@@ -2034,9 +2034,6 @@ msgstr "自動"
 
 msgid "VIEW CUSTOMIZATION"
 msgstr "表示のカスタマイズ"
-
-msgid "ADVANCED SYSTEM OPTIONS"
-msgstr "システム詳細設定"
 
 msgid "RESET FILTERS"
 msgstr "フィルタのリセット"
@@ -2505,6 +2502,9 @@ msgstr ""
 msgid "GAME SETTINGS"
 msgstr "ゲーム(エミュレータ)設定"
 
+msgid "CONSOLES AND EMULATORS"
+msgstr ""
+
 msgid "USER INTERFACE SETTINGS"
 msgstr "ユーザーインターフェイス 設定"
 
@@ -2816,9 +2816,6 @@ msgstr "翻訳画面で一時停止"
 
 msgid "AUTOCONFIGURE CONTROLLERS"
 msgstr "自動コントローラー設定"
-
-msgid "PER SYSTEM ADVANCED CONFIGURATION"
-msgstr "システム別詳細設定"
 
 msgid "AUTO SAVE/LOAD ON GAME LAUNCH"
 msgstr "自動ステート読込みでゲームを開始"
@@ -5880,6 +5877,15 @@ msgstr[0] "%d 分前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "ADVANCED GAME OPTIONS"
+#~ msgstr "このゲームの詳細設定"
+
+#~ msgid "ADVANCED SYSTEM OPTIONS"
+#~ msgstr "システム詳細設定"
+
+#~ msgid "PER SYSTEM ADVANCED CONFIGURATION"
+#~ msgstr "システム別詳細設定"
 
 #~ msgid "EMULATOR SETTINGS"
 #~ msgstr "エミュレーター設定"
