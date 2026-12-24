@@ -79,7 +79,7 @@
             android:name=".StationActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:windowSoftInputMode="adjustNothing|stateHidden"
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="false"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"

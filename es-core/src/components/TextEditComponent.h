@@ -67,10 +67,6 @@ private:
 
 	int mBlinkTime;
 	bool mDeferTextInputStart;
-
-	// Where the field is on the screen (set when it is drawn): the soft keyboard of the system is told, to keep it in view
-	int mScreenX = 0, mScreenY = 0, mScreenW = 0, mScreenH = 0;
-	void startTextInput();
 };
 
 #endif // ES_CORE_COMPONENTS_TEXT_EDIT_COMPONENT_H

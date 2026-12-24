@@ -9,7 +9,6 @@
 #include "components/HelpComponent.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
-#include "components/TextEditComponent.h"
 #include "resources/Font.h"
 #include "resources/TextureResource.h"
 #include "InputManager.h"
@@ -1706,17 +1705,11 @@ bool Window::processMouseButton(int button, bool down, int x, int y, unsigned in
 	auto ctrls = hitTest(point.x(), point.y());
 	std::reverse(ctrls.begin(), ctrls.end());
 
-	// where the keyboard comes over the screen (Android), a touch out of the field that is being written puts it away
-	const bool closesKeyboard = down && SDL_HasScreenKeyboardSupport() && SDL_IsTextInputActive() &&
-		std::none_of(ctrls.begin(), ctrls.end(), [](GuiComponent* ctrl) { return ctrl->isKindOf<TextEditComponent>(); });
-	if (closesKeyboard)
-		SDL_StopTextInput();
-
 	for (auto ctrl : ctrls)		
 		if (ctrl->onMouseClick(button, down, point.x(), point.y()))
 			return true;
 
-	return closesKeyboard; // (what nobody takes is the A button, which would open it again)
+	return false;
 }
 
 void Window::setReloadGamelistsCallback(const std::function<void()>& func)

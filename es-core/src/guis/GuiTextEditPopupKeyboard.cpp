@@ -6,6 +6,8 @@
 #include "LocaleES.h"
 #include "SystemConf.h"
 
+#include <SDL_hints.h>
+
 // (it takes the whole screen from 150 % on)
 #define OSK_WIDTH (Renderer::getScreenWidth() * std::min(1.0f, 0.34f + 0.44f * UiMetrics::scale()))
 #define OSK_HEIGHT (Renderer::getScreenHeight() * std::min(1.0f, 0.8f * UiMetrics::scale() - 0.2f))
@@ -103,6 +105,8 @@ GuiTextEditPopupKeyboard::GuiTextEditPopupKeyboard(Window* window, const std::st
 	: GuiTextEditPopupBase(window, title, initValue, multiLine, 6)
 {
 	mOkCallback = okCallback;
+
+	SDL_SetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD, "0"); // (it is the keyboard: the one of the system does not open)
 
 	mKeyboardGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(kbUs[0].size(), kbUs.size() / BUTTON_LAYER_SIZE));
 
