@@ -724,6 +724,22 @@ std::string FileData::getlaunchCommand(LaunchGameOptions& options, bool includeC
 	return command;
 }
 
+// What the launcher says about its last error, read once (empty when it said nothing)
+static std::string takeLaunchError()
+{
+#if WIN32
+	const std::string messageFile = Utils::FileSystem::combine(Utils::FileSystem::getTempPath(), "launch_error.log");
+#else
+	const std::string messageFile = "/tmp/launch_error.log";
+#endif
+	if (!Utils::FileSystem::exists(messageFile))
+		return "";
+
+	const std::string message = Utils::FileSystem::readAllText(messageFile);
+	Utils::FileSystem::removeFile(messageFile);
+	return message;
+}
+
 std::string FileData::getMessageFromExitCode(int exitCode)
 {
 	switch (exitCode)
@@ -739,27 +755,51 @@ std::string FileData::getMessageFromExitCode(int exitCode)
 	case 204:
 		return _("EMULATOR IS MISSING");
 	case 205:
-		return _("CORE IS MISSING");
+		{
+			// (the launcher says its name, as RetroArch lists it)
+			const std::string core = takeLaunchError();
+			if (core.empty())
+				return _("CORE IS MISSING");
+
+			return Utils::String::replace(_("THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"), "%s", core);
+		}
 	case 299:
 	case 250:
 		{
-	#if WIN32
-			std::string messageFile = Utils::FileSystem::combine(Utils::FileSystem::getTempPath(), "launch_error.log");
-	#else
-			std::string messageFile = "/tmp/launch_error.log";
-	#endif
-			if (Utils::FileSystem::exists(messageFile))
-			{
-				auto message = Utils::FileSystem::readAllText(messageFile);
-				Utils::FileSystem::removeFile(messageFile);
-
-				if (!message.empty())
-					return message;
-			}
+			const std::string message = takeLaunchError();
+			if (!message.empty())
+				return message;
 		}
 	}
 
 	return _("UKNOWN ERROR") + " : " + std::to_string(exitCode);
+}
+
+// The entry of emuconfig that opens RetroArch alone, where its cores are downloaded
+static FileData* retroarchEntry()
+{
+	SystemData* emulators = SystemData::getSystem("emuconfig");
+	return emulators == nullptr ? nullptr : emulators->getRootFolder()->FindByPath(emulators->getStartPath() + "/libretro.menu");
+}
+
+void FileData::showLaunchError(Window* window, int exitCode)
+{
+	const std::string text = _("AN ERROR OCCURRED") + ":\r\n" + getMessageFromExitCode(exitCode);
+
+	if (exitCode == 205 && retroarchEntry() != nullptr)
+	{
+		// (looked for again when it is chosen: the lists can be others by then)
+		auto open = []
+		{
+			FileData* retroarch = retroarchEntry();
+			if (retroarch != nullptr)
+				ViewController::get()->launch(retroarch);
+		};
+		window->pushGui(new GuiMsgBox(window, text, _("OPEN RETROARCH"), open, _("CLOSE"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+		return;
+	}
+
+	window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 }
 
 bool FileData::launchGame(Window* window, LaunchGameOptions options)
@@ -929,7 +969,7 @@ void FileData::finishOrphanedSession(Window* window, int exitCode, const std::st
 	ViewController::playMusic(true);
 
 	if (exitCode >= 200 && exitCode <= 300)
-		window->pushGui(new GuiMsgBox(window, _("AN ERROR OCCURRED") + ":\r\n" + getMessageFromExitCode(exitCode), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+		showLaunchError(window, exitCode);
 }
 
 // Run on the UI thread after the launched process has ended. The arguments and
@@ -1025,7 +1065,7 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 	ViewController::playMusic(true);
 
 	if (exitCode >= 200 && exitCode <= 300)
-		window->pushGui(new GuiMsgBox(window, _("AN ERROR OCCURRED") + ":\r\n" + getMessageFromExitCode(exitCode), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+		showLaunchError(window, exitCode);
 
 #ifdef BATOCERA
 	std::string restartFile;

@@ -192,6 +192,12 @@ msgstr "ЭМУЛЯТОР ОТСУТСТВУЕТ"
 msgid "CORE IS MISSING"
 msgstr "ЯДРО ОТСУТСТВУЕТ"
 
+msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
+msgstr "ЯДРО %s НЕ УСТАНОВЛЕНО. СКАЧАЙ ЕГО В RETROARCH: ГЛАВНОЕ МЕНЮ > ОНЛАЙН-ОБНОВЛЕНИЯ > ЗАГРУЗЧИК ЯДЕР"
+
+msgid "OPEN RETROARCH"
+msgstr "ОТКРЫТЬ RETROARCH"
+
 msgid "UKNOWN ERROR"
 msgstr "НЕИЗВЕСТНАЯ ОШИБКА"
 

@@ -188,6 +188,12 @@ msgstr "模擬器遺失"
 msgid "CORE IS MISSING"
 msgstr "核心遺失"
 
+msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
+msgstr ""
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
 msgid "UKNOWN ERROR"
 msgstr "未知的錯誤"
 

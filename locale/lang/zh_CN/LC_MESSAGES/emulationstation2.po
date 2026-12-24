@@ -186,6 +186,12 @@ msgstr "模拟器缺失"
 msgid "CORE IS MISSING"
 msgstr "核心缺失"
 
+msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
+msgstr ""
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
 msgid "UKNOWN ERROR"
 msgstr "未知错误"
 

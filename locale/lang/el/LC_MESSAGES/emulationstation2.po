@@ -187,6 +187,12 @@ msgstr "ΛΕΙΠΕΙ ΕΞΟΜΟΙΩΤΗΣ"
 msgid "CORE IS MISSING"
 msgstr "ΛΕΙΠΕΙ Ο ΠΥΡΗΝΑΣ"
 
+msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
+msgstr ""
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
 msgid "UKNOWN ERROR"
 msgstr "ΑΓΝΩΣΤΟ ΛΑΘΟΣ"
 

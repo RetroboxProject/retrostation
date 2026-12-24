@@ -208,6 +208,7 @@ private:
 		SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode, bool windowKept = false);
 	std::string getKeyboardMappingFilePath();
 	static std::string getMessageFromExitCode(int exitCode);
+	static void showLaunchError(Window* window, int exitCode);
 	MetaDataList mMetadata;
 
 protected:	

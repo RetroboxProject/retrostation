@@ -191,6 +191,12 @@ msgstr ""
 msgid "CORE IS MISSING"
 msgstr ""
 
+msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
+msgstr ""
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
 msgid "UKNOWN ERROR"
 msgstr ""
 

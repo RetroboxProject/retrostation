@@ -188,6 +188,12 @@ msgstr "에뮬레이터 누락"
 msgid "CORE IS MISSING"
 msgstr "코어 누락"
 
+msgid "THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"
+msgstr ""
+
+msgid "OPEN RETROARCH"
+msgstr ""
+
 msgid "UKNOWN ERROR"
 msgstr "알 수 없는 오류"
 
