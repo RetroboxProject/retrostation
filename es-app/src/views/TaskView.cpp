@@ -11,6 +11,7 @@
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
 #include "utils/FileSystemUtil.h"
+#include "utils/Platform.h"
 #include "utils/StringUtil.h"
 #include "views/MainTabs.h"
 
@@ -279,6 +280,8 @@ void TaskView::setPhase(Phase phase)
 
 	case Phase::Done:
 		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("OK"), _("OK"), [this] { finish(EXIT_INSTALLED); }));
+		if (mOptions.update)
+			buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("RESTART SYSTEM"), _("RESTART SYSTEM"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); }));
 		break;
 
 	case Phase::Running:
