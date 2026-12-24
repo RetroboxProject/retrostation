@@ -503,15 +503,14 @@ namespace Utils
 		}
 
 #if !defined(WIN32) && !defined(__ANDROID__)
-		// The batteries of the computer as one, with the rules of retrobox-overlay and of the lock screen (src/system/status.rs there:
-		// change all): the charge added up when they say it in energy or in charge, or else the mean of their percentages. It is
-		// charging too when it is full, or held back by a limit, with the charger in
+		// The batteries of the computer as one: the charge added up when they say it in energy or in charge, or else the mean of their
+		// percentages. It is charging too when it is full, or held back by a limit, with the charger in
 		static void readBatteries(const std::string& folder, BatteryInformation& ret)
 		{
 			double now = 0, full = 0;
 			int percents = 0, count = 0;
-			bool amounts = true, charging = false, discharging = false, held = false;
-			bool charger = false, mains = false; // whether a charger says if it is in, and whether one is
+			bool amounts = true, charging = false, held = false;
+			bool charger = false, plugged = false; // whether a charger says if it is in, and whether one is
 
 			for (const std::string& supply : Utils::FileSystem::getDirContent(folder))
 			{
@@ -524,7 +523,7 @@ namespace Utils
 				if (type == "Mains" || type == "USB")
 				{
 					charger = true;
-					mains |= read("online") == "1";
+					plugged |= read("online") == "1";
 					charging |= status == "Charging"; // (the one of the Switch says it, and its battery does not)
 					continue;
 				}
@@ -543,7 +542,6 @@ namespace Utils
 				full += most;
 
 				charging |= status == "Charging";
-				discharging |= status == "Discharging";
 				held |= status == "Full" || status == "Not charging";
 			}
 
@@ -552,8 +550,8 @@ namespace Utils
 
 			ret.hasBattery = true;
 			ret.level = (int)std::lround(amounts && count > 1 ? now * 100.0 / full : (double)percents / count);
-			// (one that is discharging is not, whatever is plugged in: a dock, a USB-C port that gives power)
-			ret.isCharging = charging || (!discharging && (mains || (held && !charger)));
+			// (the charger knows better than the battery, which in some ASUS says that it is discharging when it is full and plugged in)
+			ret.isCharging = charging || plugged || (held && !charger);
 		}
 #endif
 
