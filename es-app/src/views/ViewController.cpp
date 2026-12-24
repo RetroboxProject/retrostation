@@ -467,6 +467,8 @@ void ViewController::openTask(TaskView::Options options)
 		options.onClose = [this, onClose](int status)
 		{
 			goToTab(mTaskReturn);
+			if (status == TaskView::EXIT_INSTALLED)
+				finishTabTransition(); // (what starts now would leave it halfway behind its messages)
 			if (onClose)
 				onClose(status);
 		};
@@ -1277,7 +1279,15 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		if (offered || game == nullptr || game->getType() != GAME || game->isRemote())
 			return false;
 
-		return EmulatorUpdate::handleLaunch(mWindow, game->getEmulator(true), [this, game, options, center, targetSize, allowCheckLaunchOptions]
+		// (an entry of emuconfig, ares.menu, opens an emulator alone: its name is the file's, as the launcher reads it)
+		std::string emulator = game->getEmulator(true);
+		if (Utils::FileSystem::getLowerExtension(game->getPath()) == ".menu")
+		{
+			emulator = Utils::FileSystem::getStem(game->getPath());
+			emulator = emulator.substr(0, emulator.find('_'));
+		}
+
+		return EmulatorUpdate::handleLaunch(mWindow, emulator, [this, game, options, center, targetSize, allowCheckLaunchOptions]
 		{
 			offered = true;
 			launch(game, options, center, targetSize, allowCheckLaunchOptions);

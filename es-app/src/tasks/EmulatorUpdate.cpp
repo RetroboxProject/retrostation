@@ -12,13 +12,13 @@
 
 #include <cstdio>
 #include <cstring>
-#include <set>
+#include <map>
 #include <sys/wait.h>
 #include <vector>
 
 namespace
 {
-	const int EXIT_NO_INSTALLER = 3;
+	const int EXIT_NO_INSTALLER = 3; // (and, for a missing emulator, that there is nothing to offer)
 
 	// Names the command is given: what the systems' yaml has, nothing a shell could take
 	bool isPlainName(const std::string& name)
@@ -60,11 +60,18 @@ namespace
 		window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, ICON_ERROR));
 	}
 
-	// Emulators found installed: asked once per run, as asking starts Python
-	std::set<std::string>& knownInstalled()
+	// The emulators there was nothing to offer for, with their executable (none: Retrobox has no installer for it).
+	// Asking starts Python, so it is only asked again when the executable is gone
+	std::map<std::string, std::string>& known()
 	{
-		static std::set<std::string> emulators;
+		static std::map<std::string, std::string> emulators;
 		return emulators;
+	}
+
+	bool nothingToOffer(const std::string& emulator)
+	{
+		const auto it = known().find(emulator);
+		return it != known().cend() && (it->second.empty() || Utils::FileSystem::isRegularFile(it->second));
 	}
 
 	// L1+R1 held: the emulator is offered to be updated, and the game is not started
@@ -113,7 +120,7 @@ namespace
 	bool installEmulator(Window* window, const std::string& retrobox, const std::string& emulator, const std::function<void()>& proceed)
 	{
 		// anything odd means there is nothing to offer: the launch goes on, and fails its usual way
-		if (!isPlainName(emulator) || knownInstalled().count(emulator) != 0)
+		if (!isPlainName(emulator) || nothingToOffer(emulator))
 			return false;
 
 		std::vector<std::string> lines;
@@ -124,9 +131,11 @@ namespace
 
 		if (status != 0)
 		{
-			// 1: it is installed, or Retrobox has no installer for it. Other: it could not tell
-			if (status == 1)
-				knownInstalled().insert(emulator);
+			// it is installed (its executable is printed), or Retrobox has no installer for it. Other: it could not tell
+			if (status == EXIT_NO_INSTALLER)
+				known()[emulator] = lines.empty() ? "" : lines[0];
+			else
+				LOG(LogWarning) << "'retrobox --emulator-install-info " << emulator << "' ended with status " << status;
 
 			return false;
 		}
@@ -140,13 +149,9 @@ namespace
 		options.label = lines[0];
 		options.log = lines[1];
 		options.command = { retrobox, "--install-emulator", lines[2] };
-		options.onClose = [emulator, proceed](int result)
+		options.onClose = [proceed](int result)
 		{
-			if (result != TaskView::EXIT_INSTALLED)
-				return;
-
-			knownInstalled().insert(emulator);
-			if (proceed)
+			if (result == TaskView::EXIT_INSTALLED && proceed)
 				proceed();
 		};
 

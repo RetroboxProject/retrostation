@@ -17,8 +17,8 @@ class Window;
 //     (`--update-emulator-info NAME` prints the name to show and the log file, or fails when
 //     there is no installer for it; `--update-emulator NAME` does it), and nothing is launched.
 //   - the emulator is missing (`--emulator-install-info NAME` prints the name, the log file and
-//     the installer): it is offered to be installed (`--install-emulator INSTALLER`), and the
-//     game starts once it is.
+//     the installer, or its executable and status 3 when it is there): it is offered to be
+//     installed (`--install-emulator INSTALLER`), and the game starts once it is.
 // Without that command nothing is offered and the launch goes on.
 namespace EmulatorUpdate
 {
