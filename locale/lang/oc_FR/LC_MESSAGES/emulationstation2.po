@@ -37,10 +37,10 @@ msgstr ""
 msgid "THERE IS NO WAY TO START THIS EMULATOR ON ANDROID"
 msgstr ""
 
-msgid "CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM"
+msgid "Choose another one in the options of the game or of the system"
 msgstr ""
 
-msgid "THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:"
+msgid "The title ID of the game is missing. It goes in the name of its file:"
 msgstr ""
 
 msgid "Checking for latest upgrade script..."
@@ -53,15 +53,15 @@ msgid "CHECKING FOR UPDATES"
 msgstr ""
 
 msgid ""
-"RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO "
-"ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."
+"retrostation needs permission to install updates. Open Android settings to "
+"allow installation from this source, then try again."
 msgstr ""
 
 msgid "THERE IS NO NEW VERSION OF RETROSTATION."
 msgstr ""
 
 msgid ""
-"COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."
+"Could not download or start the update. Check the network and try again."
 msgstr ""
 
 msgid "The list of content could not be read."
@@ -198,8 +198,8 @@ msgstr ""
 
 #, c-format
 msgid ""
-"THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE "
-"UPDATER > CORE DOWNLOADER"
+"The core %s is not installed. Download it in RetroArch: Main Menu > Online "
+"Updater > Core Downloader"
 msgstr ""
 
 msgid "UNKNOWN ERROR"
@@ -421,10 +421,10 @@ msgstr ""
 msgid "WAIT FOR WHAT IS RUNNING TO END"
 msgstr ""
 
-msgid "THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ"
+msgid "The list of systems is not there, or it cannot be read"
 msgstr ""
 
-msgid "NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS"
+msgid "No system has games: check the folders of the list of systems"
 msgstr ""
 
 msgid "Name"
@@ -718,8 +718,8 @@ msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr ""
 
 msgid ""
-"THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES "
-"LOADED. CONTINUE?"
+"The list of systems (es_systems.cfg) will be generated again and the games "
+"loaded. Continue?"
 msgstr ""
 
 msgid "ROMS FOLDER"
@@ -927,8 +927,8 @@ msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
 msgstr ""
 
 msgid ""
-"IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND "
-"ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."
+"If Android refuses it, go to the info of the app, press the three dots and "
+"allow the restricted settings. Then try again."
 msgstr ""
 
 msgid "ACCESSIBILITY"
@@ -1245,16 +1245,16 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CONNECT A CONTROLLER"
+msgid "Connect a controller"
 msgstr ""
 
-msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
+msgid "The Bluetooth ones are paired by themselves: put them in pairing mode"
 msgstr ""
 
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgid "Or touch the screen to go on without one"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "Or press any key to go on without one"
 msgstr ""
 
 #, c-format
@@ -1506,10 +1506,10 @@ msgid "CONTROLLER MAPPING"
 msgstr ""
 
 msgid ""
-"YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
-"ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
-" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"You are going to map a controller. Map based on the button's position, not "
+"its physical label. If you do not have a special button for Hotkey, use the "
+"Select button. Skip all buttons/sticks you do not have by holding any button."
+" Press the south button to confirm when done."
 msgstr ""
 
 msgid "CONTROLLERS PRIORITY"
@@ -1624,7 +1624,7 @@ msgstr ""
 msgid "DECLARE A NEW GLOBAL HOTKEY"
 msgstr ""
 
-msgid "YOU'VE 4 SECONDS TO PRESS EXACTLY 2 TIMES THE GLOBAL HOTKEY"
+msgid "You've 4 seconds to press exactly 2 times the global hotkey"
 msgstr ""
 
 msgid "NO GLOBAL HOTKEY DETECTED"
@@ -1654,7 +1654,7 @@ msgstr ""
 msgid "DO YOU WANT TO REMOVE THIS SPINNER"
 msgstr ""
 
-msgid "YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"
+msgid "You've 8 seconds to move the device as much as possible"
 msgstr ""
 
 msgid "BORDER SIZE"
@@ -1768,19 +1768,19 @@ msgstr "ESQUÈRRA"
 msgid "RIGHT"
 msgstr "DRECHA"
 
-msgid "NO GAMEPADS DETECTED"
+msgid "No gamepads detected"
 msgstr ""
 
 #, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
+msgid "%i gamepad detected"
+msgid_plural "%i gamepads detected"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgid "Hold a button on your device to configure it."
 msgstr "QUICHATZ UN BOTON DE LA MANETA PER LA CONFIGURAR."
 
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgid "Press ESC or a hotkey to cancel."
 msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
@@ -1860,8 +1860,8 @@ msgid "THIS GAME IS RUNNING"
 msgstr ""
 
 msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
+"The app will stop being a game and go back to the drawer.\n"
+"It is not uninstalled."
 msgstr ""
 
 msgid ""
@@ -1930,9 +1930,9 @@ msgstr ""
 
 #, c-format
 msgid ""
-"IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n"
+"In order to write the launch command for\n"
 "'%s'\n"
-"PRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER"
+"press the write button and then place an NFC tag on the writer"
 msgstr ""
 
 msgid "WRITE"
@@ -2322,8 +2322,8 @@ msgid "GAMEPAD %i"
 msgstr ""
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
-" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"No Hotkey button has been assigned. This is required for exiting games with a"
+" controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
 
 msgid "SET SELECT AS HOTKEY"
@@ -2393,10 +2393,10 @@ msgid "THIS DISK CONTAINS ANDROID"
 msgstr ""
 
 msgid ""
-"BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID "
-"USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY "
-"OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED "
-"AND WILL START AS A NEWLY RESET DEVICE."
+"Batocera will be installed alongside Android, not replace it. The Android "
+"userdata partition will be shrunk and wiped: apps, games, photos and any "
+"other files stored in Android will be lost. Android itself stays installed "
+"and will start as a newly reset device."
 msgstr ""
 
 msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
@@ -3377,11 +3377,11 @@ msgid "CREATE A SUPPORT FILE"
 msgstr ""
 
 msgid ""
-"CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM "
-"INFORMATION (PASSWORDS ARE MASKED)."
+"Create a support file? It includes logs, configuration files and system "
+"information (passwords are masked)."
 msgstr ""
 
-msgid "CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER."
+msgid "Create a support file? This includes all data in your system folder."
 msgstr ""
 
 msgid "SUPPORT FILE CREATED IN SAVES FOLDER"
@@ -4037,8 +4037,8 @@ msgid "GENRES"
 msgstr ""
 
 msgid ""
-"SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
+"Some files you linked are located outside the gamelist path.\n"
+"Do you want to use a copy of these files relative to the gamelist?"
 msgstr ""
 
 msgid "THE PAGE COULD NOT START"
@@ -4242,7 +4242,7 @@ msgstr ""
 msgid "SEARCHING WI-FI NETWORKS"
 msgstr "RECÈRCA DE RET WI-FI"
 
-msgid "THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE."
+msgid "This network uses WEP or WPA-Enterprise, which cannot be set up here."
 msgstr ""
 
 #, c-format
@@ -4652,7 +4652,7 @@ msgid "SELECT AT LEAST ONE MEDIA TYPE."
 msgstr ""
 
 msgid ""
-"DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
+"Download the selected media again for all RomM games not on this device?"
 msgstr ""
 
 msgid "DOWNLOADING MEDIA AGAIN"
@@ -4683,7 +4683,7 @@ msgstr ""
 msgid "SELECT AT LEAST ONE COLLECTION."
 msgstr ""
 
-msgid "ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE."
+msgid "All the games of these collections are already on this device."
 msgstr ""
 
 msgid "DOWNLOAD"
@@ -4711,8 +4711,8 @@ msgid "REMOVING THE PREVIOUS LIBRARY..."
 msgstr ""
 
 msgid ""
-"UNPAIR THIS DEVICE FROM ROMM?\n"
-"DOWNLOADED GAMES ARE KEPT."
+"Unpair this device from RomM?\n"
+"Downloaded games are kept."
 msgstr ""
 
 msgid "SAVESTATE MANAGER"
@@ -4827,8 +4827,8 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
-"CONTINUE ANYWAY?"
+"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Continue anyway?"
 msgstr ""
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -4893,15 +4893,15 @@ msgstr "METRE A JORN PER DE BON ?"
 
 #, c-format
 msgid ""
-"YOU ARE CURRENTLY USING VERSION %s\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
+"You are currently using version %s\n"
+"Do you want to update to version %s?"
 msgstr ""
 
 #, c-format
 msgid ""
-"UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\n"
-"UPGRADING COULD BREAK YOUR SYSTEM.\n"
-"DO YOU WANT TO UPDATE TO VERSION %s?"
+"Unofficial system modifications detected.\n"
+"Upgrading could break your system.\n"
+"Do you want to update to version %s?"
 msgstr ""
 
 msgid "NETWORK CONNECTION NEEDED"
@@ -4932,7 +4932,7 @@ msgstr ""
 msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
 msgstr ""
 
-msgid "WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."
+msgid "Without an answer, the previous one comes back in a few seconds."
 msgstr ""
 
 msgid "KEEP"
@@ -5043,7 +5043,7 @@ msgstr ""
 msgid "SEARCHING"
 msgstr ""
 
-msgid "STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."
+msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
 msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
@@ -5052,7 +5052,7 @@ msgstr ""
 msgid "SELECT THE GAME"
 msgstr ""
 
-msgid "NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"
+msgid "Nothing to scrape: choose a source for at least one resource"
 msgstr ""
 
 msgid "NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"
@@ -5204,14 +5204,14 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."
+msgid "The emulator of this game is unknown, so it can't be updated."
 msgstr ""
 
-msgid "RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."
+msgid "Retrobox could not be asked about this emulator."
 msgstr ""
 
 #, c-format
-msgid "RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."
+msgid "Retrobox has no installer for %s, so it can't be updated."
 msgstr ""
 
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
@@ -5232,7 +5232,7 @@ msgstr ""
 msgid "RETROSTATION IS UP TO DATE"
 msgstr ""
 
-msgid "RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"
+msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr ""
 
 msgid "APPS"
@@ -5523,7 +5523,7 @@ msgstr ""
 msgid "The chosen interface mode has nothing to show: the full one is back"
 msgstr ""
 
-msgid "ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"
+msgid "Error: every system is hidden, re-displaying all of them now"
 msgstr ""
 
 msgid "QUICK SEARCH"
@@ -5569,8 +5569,8 @@ msgid "NAVIGATION BAR"
 msgstr ""
 
 msgid ""
-"UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO "
-"DATE."
+"Update the system? Retrobox and the system's programs will be brought up to "
+"date."
 msgstr ""
 
 msgid "UPDATING THE SYSTEM..."
@@ -5579,7 +5579,7 @@ msgstr ""
 msgid "COULD NOT UPDATE THE SYSTEM"
 msgstr ""
 
-msgid "THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED."
+msgid "The system is up to date. Restart to use what changed."
 msgstr ""
 
 #, c-format
@@ -5668,13 +5668,13 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
+"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Do you want to launch it anyway?"
 msgstr ""
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
-"DO YOU WANT TO LAUNCH IT ANYWAY?"
+"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Do you want to launch it anyway?"
 msgstr ""
 
 msgid "THE APP COULD NOT BE STARTED"

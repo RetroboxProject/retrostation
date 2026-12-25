@@ -1234,7 +1234,7 @@ bool ViewController::checkLaunchOptions(FileData* game, LaunchGameOptions option
 
 	if (!game->isExtensionCompatible())
 	{
-		auto gui = new GuiMsgBox(mWindow, _("WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\nDO YOU WANT TO LAUNCH IT ANYWAY?"),
+		auto gui = new GuiMsgBox(mWindow, _("Warning: the emulator/core currently set does not support this game's file format.\nDo you want to launch it anyway?"),
 			_("YES"), [this, game, options, center, targetSize] { launch(game, options, center, targetSize, false); },
 			_("NO"), nullptr, ICON_ERROR);
 
@@ -1264,7 +1264,7 @@ void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options
 	// Reset local coordinates before retrying the launch.
 	center -= mCurrentView->getPosition();
 
-	mWindow->pushGui(new GuiMsgBox(mWindow, _("WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\nDO YOU WANT TO LAUNCH IT ANYWAY?"),
+	mWindow->pushGui(new GuiMsgBox(mWindow, _("Warning: the system has missing BIOS file(s) and the game may not work correctly.\nDo you want to launch it anyway?"),
 		_("YES"), [this, game, options, center, targetSize] { launch(game, options, center, targetSize, false); },
 		_("NO"), nullptr, ICON_ERROR));
 }

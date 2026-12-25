@@ -718,10 +718,10 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	addEntry(_("CONTROLLER MAPPING"), true, [window, this]
 	{
 		window->pushGui(new GuiMsgBox(window,
-			_("YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, "
-				"NOT ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, "
-				"USE THE SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY "
-				"HOLDING ANY BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."),
+			_("You are going to map a controller. Map based on the button's position, "
+				"not its physical label. If you do not have a special button for Hotkey, "
+				"use the Select button. Skip all buttons/sticks you do not have by "
+				"holding any button. Press the south button to confirm when done."),
 			_("OK"), [window, this] { window->pushGui(new GuiDetectDevice(window, [window, this] { Window* parent = window; setSave(false); delete this; openControllersSettings(parent); })); },
 			_("CANCEL"), nullptr,
 			GuiMsgBoxIcon::ICON_INFORMATION));
@@ -1116,7 +1116,7 @@ void GuiControllersSettings::initializeGlobalHotkeys(Window* window, GuiSettings
 
 void GuiControllersSettings::declareGlobalHotkey(Window* window, GuiSettings* s)
 {
-	window->pushGui(new GuiLoading<int>(window, _("YOU'VE 4 SECONDS TO PRESS EXACTLY 2 TIMES THE GLOBAL HOTKEY"), [this, window](auto gui)
+	window->pushGui(new GuiLoading<int>(window, _("You've 4 seconds to press exactly 2 times the global hotkey"), [this, window](auto gui)
 		{
 			std::vector<GlobalHotkey> res = ApiSystem::getInstance()->detectGlobalHotkeys();
 			if (res.size() == 1)
@@ -1204,7 +1204,7 @@ void GuiControllersSettings::initializeTrackballSpinners(Window* window, GuiSett
 
 void GuiControllersSettings::declareTrackballSpinners(Window* window, GuiSettings* s, const std::string& type)
 {
-  window->pushGui(new GuiLoading<bool>(window, _("YOU'VE 8 SECONDS TO MOVE THE DEVICE AS MUCH AS POSSIBLE"), [this, window, type, s](auto gui)
+  window->pushGui(new GuiLoading<bool>(window, _("You've 8 seconds to move the device as much as possible"), [this, window, type, s](auto gui)
 		{
 		  ApiSystem::getInstance()->detectTrackballSpinners(type);
 		  initializeTrackballSpinners(window, s);

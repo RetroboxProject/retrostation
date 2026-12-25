@@ -15,18 +15,18 @@ static const int HOLD_TIME = 1000; // ms
 static std::string detected()
 {
 	const int count = InputManager::getInstance()->getNumJoysticks();
-	return count == 0 ? _("NO GAMEPADS DETECTED") : Utils::String::format(ngettext("%i GAMEPAD DETECTED", "%i GAMEPADS DETECTED", count), count);
+	return count == 0 ? _("No gamepads detected") : Utils::String::format(ngettext("%i gamepad detected", "%i gamepads detected", count), count);
 }
 
 GuiDetectDevice::GuiDetectDevice(Window* window, const std::function<void()>& doneCallback)
 	: GuiComponent(window), mHeader(window, _("CONTROLLER MAPPING"), [this] { delete this; }),
-	mMessage(window, ":/icons/retrobox-controller.svg", _("HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT.")), mDoneCallback(doneCallback)
+	mMessage(window, ":/icons/retrobox-controller.svg", _("Hold a button on your device to configure it.")), mDoneCallback(doneCallback)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	mHint = detected();
 #ifndef __ANDROID__
-	mHint += "\n" + _("PRESS ESC OR A HOTKEY TO CANCEL.");
+	mHint += "\n" + _("Press ESC or a hotkey to cancel.");
 #endif
 	mMessage.setHint(mHint);
 
@@ -44,7 +44,7 @@ void GuiDetectDevice::hold(InputConfig* config)
 	mHoldingConfig = config;
 	mHoldingDevice = config != nullptr ? config->getDeviceId() : 0;
 	mHeldTime = 0;
-	mMessage.setHint(config != nullptr ? Utils::String::toUpper(config->getDeviceName()) : mHint);
+	mMessage.setHint(config != nullptr ? config->getDeviceName() : mHint);
 }
 
 bool GuiDetectDevice::input(InputConfig* config, Input input)

@@ -90,9 +90,9 @@ void GuiUpdate::update(int deltaTime)
 			{
 				std::string versionExtra = ApiSystem::getInstance()->getVersion(true);
 				if (versionExtra == "none")
-					message = Utils::String::format(_("YOU ARE CURRENTLY USING VERSION %s\nDO YOU WANT TO UPDATE TO VERSION %s?").c_str(), ApiSystem::getInstance()->getVersion().c_str(), mUpdateVersion.c_str());
+					message = Utils::String::format(_("You are currently using version %s\nDo you want to update to version %s?").c_str(), ApiSystem::getInstance()->getVersion().c_str(), mUpdateVersion.c_str());
 				else
-					message = Utils::String::format(_("UNOFFICIAL SYSTEM MODIFICATIONS DETECTED.\nUPGRADING COULD BREAK YOUR SYSTEM.\nDO YOU WANT TO UPDATE TO VERSION %s?").c_str(), mUpdateVersion.c_str());
+					message = Utils::String::format(_("Unofficial system modifications detected.\nUpgrading could break your system.\nDo you want to update to version %s?").c_str(), mUpdateVersion.c_str());
 
 				window->pushGui(new GuiMsgBox(window, message, _("YES"), [this]
 				{

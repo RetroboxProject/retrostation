@@ -612,7 +612,7 @@ void GuiRommSettings::openMediaSelection(bool fromLibrary)
 			}
 
 			window->pushGui(new GuiMsgBox(window,
-				_("DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"),
+				_("Download the selected media again for all RomM games not on this device?"),
 				_("YES"), [window, switches, selected]
 				{
 					// The selection shown is the one used: keep it
@@ -807,7 +807,7 @@ void GuiRommSettings::openCollections()
 
 		if (games.empty())
 		{
-			window->pushGui(new GuiMsgBox(window, _("ALL THE GAMES OF THESE COLLECTIONS ARE ALREADY ON THIS DEVICE.")));
+			window->pushGui(new GuiMsgBox(window, _("All the games of these collections are already on this device.")));
 			return;
 		}
 
@@ -936,7 +936,7 @@ void GuiRommSettings::unpair()
 {
 	Window* window = mWindow;
 
-	window->pushGui(new GuiMsgBox(window, _("UNPAIR THIS DEVICE FROM ROMM?\nDOWNLOADED GAMES ARE KEPT."), _("YES"), [this]
+	window->pushGui(new GuiMsgBox(window, _("Unpair this device from RomM?\nDownloaded games are kept."), _("YES"), [this]
 	{
 		RommConfig::clearCredentials(true);
 		reopen();

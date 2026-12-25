@@ -106,7 +106,7 @@ void GuiNetworkWifi::onSelect(const NetworkManager::AccessPoint& network)
 	}
 	else if (!network.supported)
 	{
-		window->pushGui(new GuiMsgBox(window, _("THIS NETWORK USES WEP OR WPA-ENTERPRISE, WHICH CANNOT BE SET UP HERE.")));
+		window->pushGui(new GuiMsgBox(window, _("This network uses WEP or WPA-Enterprise, which cannot be set up here.")));
 	}
 	else if (network.secured)
 		askPassword(ssid);

@@ -30,7 +30,7 @@ int SteamGridDBScraper::getThreadCount(std::string& result)
 {
 	if (!hasApiKey())
 	{
-		result = _("STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS.");
+		result = _("SteamGridDB API key is missing. Set it in Scraper -> Accounts.");
 		return -1;
 	}
 
@@ -40,7 +40,7 @@ int SteamGridDBScraper::getThreadCount(std::string& result)
 void SteamGridDBScraper::generateRequests(const ScraperSearchParams& params, std::queue<std::unique_ptr<ScraperRequest>>& requests, std::vector<ScraperSearchResult>& results)
 {
 	if (!hasApiKey())
-		throw std::runtime_error(_("STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."));
+		throw std::runtime_error(_("SteamGridDB API key is missing. Set it in Scraper -> Accounts."));
 
 	requests.push(std::unique_ptr<ScraperRequest>(new SteamGridDBSearchRequest(requests, results, getSearchTerm(params.game, params.nameOverride), params.ownedIds)));
 }

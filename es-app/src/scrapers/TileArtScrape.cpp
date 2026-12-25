@@ -415,7 +415,7 @@ void TileArtScrape::start(Window* window, FileData* game, const std::function<vo
 
 	if (!SteamGridDB::hasApiKey())
 	{
-		showError(window, _("STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."));
+		showError(window, _("SteamGridDB API key is missing. Set it in Scraper -> Accounts."));
 		return;
 	}
 

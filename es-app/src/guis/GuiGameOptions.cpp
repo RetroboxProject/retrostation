@@ -189,7 +189,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				return;
 			}
 
-			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\nIT IS NOT UNINSTALLED.") : isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
+			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
 				[this, game]
 			{
 				deleteGame(game);
@@ -327,7 +327,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	  }
 		mMenu.addEntry(_("WRITE AN NFC TAG FOR THIS GAME"), false, [this, game, hasZaparoo]
 		{
-			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::format(_("IN ORDER TO WRITE THE LAUNCH COMMAND FOR\n'%s'\nPRESS THE WRITE BUTTON AND THEN PLACE AN NFC TAG ON THE WRITER").c_str(), game->getName().c_str()), _("WRITE"),
+			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::format(_("In order to write the launch command for\n'%s'\npress the write button and then place an NFC tag on the writer").c_str(), game->getName().c_str()), _("WRITE"),
 				[this, game, hasZaparoo]
 				{
 					mWindow->pushGui(new GuiLoading<bool>(mWindow, _("PLACE A TAG ON THE WRITER..."),

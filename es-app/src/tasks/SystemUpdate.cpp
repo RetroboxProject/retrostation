@@ -255,7 +255,7 @@ void SystemUpdate::check(Window* window)
 				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
 #else
 				// (the updater also brings the emulators and the packages of the system, which are not looked at here)
-				offer(window, _("RETROBOX IS UP TO DATE. DO YOU WANT TO UPDATE THE REST OF THE SYSTEM?"), _("UPDATE"));
+				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
 #endif
 		}));
 }

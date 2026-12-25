@@ -246,7 +246,7 @@ void SystemView::populate()
 
 			// refresh GUI
 			populate();
-			mWindow->pushGui(new GuiMsgBox(mWindow, _("ERROR: EVERY SYSTEM IS HIDDEN, RE-DISPLAYING ALL OF THEM NOW"), _("OK"), nullptr));
+			mWindow->pushGui(new GuiMsgBox(mWindow, _("Error: every system is hidden, re-displaying all of them now"), _("OK"), nullptr));
 		}
 
 		return;

@@ -234,7 +234,7 @@ void GuiScraperStart::pressedStart()
 		if (system->getPlatformIds().empty())
 		{
 			mWindow->pushGui(new GuiMsgBox(mWindow, 
-				_("WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\nCONTINUE ANYWAY?"),  
+				_("Warning: some of your selected systems do not have a platform set. Results may be for different systems!\nContinue anyway?"),  
 				_("YES"), std::bind(&GuiScraperStart::start, this),  
 				_("NO"), nullptr)); 
 

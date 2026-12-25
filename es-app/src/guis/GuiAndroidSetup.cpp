@@ -200,7 +200,7 @@ void GuiAndroidSetup::askForPowerMenu(Window* window)
 	if (allowed)
 		window->pushGui(new GuiMsgBox(window, text, _("OK"), open, _("CANCEL"), nullptr));
 	else
-		window->pushGui(new GuiMsgBox(window, text + ".\n\n" + _("IF ANDROID REFUSES IT, GO TO THE INFO OF THE APP, PRESS THE THREE DOTS AND ALLOW THE RESTRICTED SETTINGS. THEN TRY AGAIN."),
+		window->pushGui(new GuiMsgBox(window, text + ".\n\n" + _("If Android refuses it, go to the info of the app, press the three dots and allow the restricted settings. Then try again."),
 			_("ACCESSIBILITY"), open, _("APP INFO"), [window] { askFor(window, "info"); }, _("CANCEL"), nullptr));
 }
 

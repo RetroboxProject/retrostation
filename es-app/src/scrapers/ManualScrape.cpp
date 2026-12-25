@@ -236,7 +236,7 @@ namespace
 
 		if (!SteamGridDB::hasApiKey())
 		{
-			showError(window, _("STEAMGRIDDB API KEY IS MISSING. SET IT IN SCRAPER -> ACCOUNTS."));
+			showError(window, _("SteamGridDB API key is missing. Set it in Scraper -> Accounts."));
 			return;
 		}
 
@@ -339,7 +339,7 @@ void ManualScrape::start(Window* window, const ScraperSearchParams& params, cons
 {
 	if (ScrapePlan::isEmpty())
 	{
-		showError(window, _("NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE"));
+		showError(window, _("Nothing to scrape: choose a source for at least one resource"));
 		return;
 	}
 

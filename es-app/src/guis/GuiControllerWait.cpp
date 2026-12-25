@@ -48,7 +48,7 @@ void GuiControllerWait::openIfLost(Window* window)
 }
 
 GuiControllerWait::GuiControllerWait(Window* window, bool atStart)
-	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/icons/retrobox-controller.svg", _("CONNECT A CONTROLLER")), mSinceScan(SCAN_TIME)
+	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/icons/retrobox-controller.svg", _("Connect a controller")), mSinceScan(SCAN_TIME)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	addChild(&mMessage);
@@ -67,10 +67,10 @@ void GuiControllerWait::updateHint()
 	std::string hint;
 #ifndef __ANDROID__
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
-		hint = _("THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE");
+		hint = _("The Bluetooth ones are paired by themselves: put them in pairing mode");
 #endif
 	if (others != 0)
-		hint += (hint.empty() ? "" : "\n") + (others & 2 ? _("OR TOUCH THE SCREEN TO GO ON WITHOUT ONE") : _("OR PRESS ANY KEY TO GO ON WITHOUT ONE"));
+		hint += (hint.empty() ? "" : "\n") + (others & 2 ? _("Or touch the screen to go on without one") : _("Or press any key to go on without one"));
 	mMessage.setHint(hint);
 }
 

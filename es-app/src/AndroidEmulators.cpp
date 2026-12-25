@@ -525,7 +525,7 @@ namespace AndroidEmulators
 
 		if (emulator == nullptr)
 		{
-			error = _("THERE IS NO WAY TO START THIS EMULATOR ON ANDROID") + ":\n" + emulatorName + "\n\n" + _("CHOOSE ANOTHER ONE IN THE OPTIONS OF THE GAME OR OF THE SYSTEM");
+			error = _("THERE IS NO WAY TO START THIS EMULATOR ON ANDROID") + ":\n" + emulatorName + "\n\n" + _("Choose another one in the options of the game or of the system");
 			return false;
 		}
 
@@ -561,7 +561,7 @@ namespace AndroidEmulators
 				const std::string id = titleId(source->getPath());
 				if (id.empty())
 				{
-					error = _("THE TITLE ID OF THE GAME IS MISSING. IT GOES IN THE NAME OF ITS FILE:") + "\n" + "Game [PCSE00000].psvita";
+					error = _("The title ID of the game is missing. It goes in the name of its file:") + "\n" + "Game [PCSE00000].psvita";
 					return false;
 				}
 				one = Utils::String::replace(one, "%TITLEID%", id);

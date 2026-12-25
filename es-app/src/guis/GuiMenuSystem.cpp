@@ -577,9 +577,9 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 		s->addEntry(_("CREATE A SUPPORT FILE"), true, [window]
 		{
 #if WIN32
-			std::string question = _("CREATE A SUPPORT FILE? IT INCLUDES LOGS, CONFIGURATION FILES AND SYSTEM INFORMATION (PASSWORDS ARE MASKED).");
+			std::string question = _("Create a support file? It includes logs, configuration files and system information (passwords are masked).");
 #else
-			std::string question = _("CREATE A SUPPORT FILE? THIS INCLUDES ALL DATA IN YOUR SYSTEM FOLDER.");
+			std::string question = _("Create a support file? This includes all data in your system folder.");
 #endif
 			window->pushGui(new GuiMsgBox(window, question, _("YES"),
 			[window]

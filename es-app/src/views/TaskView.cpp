@@ -213,10 +213,10 @@ std::string TaskView::message() const
 	{
 		switch (mPhase)
 		{
-		case Phase::Ask: return _("UPDATE THE SYSTEM? RETROBOX AND THE SYSTEM'S PROGRAMS WILL BE BROUGHT UP TO DATE.");
+		case Phase::Ask: return _("Update the system? Retrobox and the system's programs will be brought up to date.");
 		case Phase::Running: return _("UPDATING THE SYSTEM...");
 		case Phase::Failed: return _("COULD NOT UPDATE THE SYSTEM");
-		case Phase::Done: return _("THE SYSTEM IS UP TO DATE. RESTART TO USE WHAT CHANGED.");
+		case Phase::Done: return _("The system is up to date. Restart to use what changed.");
 		}
 	}
 

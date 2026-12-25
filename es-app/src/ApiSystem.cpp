@@ -2317,11 +2317,11 @@ std::pair<std::string, int> ApiSystem::installAppUpdate(bool allowPrereleases, c
 	case 0:
 		return { "OK", result };
 	case AndroidBridge::RESULT_DENIED:
-		return { _("RETROSTATION NEEDS PERMISSION TO INSTALL UPDATES. OPEN ANDROID SETTINGS TO ALLOW INSTALLATION FROM THIS SOURCE, THEN TRY AGAIN."), result };
+		return { _("retrostation needs permission to install updates. Open Android settings to allow installation from this source, then try again."), result };
 	case AndroidBridge::RESULT_UP_TO_DATE:
 		return { _("THERE IS NO NEW VERSION OF RETROSTATION."), result };
 	default:
-		return { _("COULD NOT DOWNLOAD OR START THE UPDATE. CHECK THE NETWORK AND TRY AGAIN."), result };
+		return { _("Could not download or start the update. Check the network and try again."), result };
 	}
 }
 #endif

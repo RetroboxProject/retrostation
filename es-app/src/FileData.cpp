@@ -745,7 +745,7 @@ std::string FileData::getMessageFromExitCode(int exitCode)
 			if (core.empty())
 				return _("CORE IS MISSING");
 
-			return Utils::String::replace(_("THE CORE %s IS NOT INSTALLED. DOWNLOAD IT IN RETROARCH: MAIN MENU > ONLINE UPDATER > CORE DOWNLOADER"), "%s", core);
+			return Utils::String::replace(_("The core %s is not installed. Download it in RetroArch: Main Menu > Online Updater > Core Downloader"), "%s", core);
 		}
 	case 299:
 	case 250:

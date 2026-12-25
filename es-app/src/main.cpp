@@ -951,7 +951,7 @@ int main(int argc, char* argv[])
 			Window* pWindow = &window;
 			auto msgBox = new GuiMsgBox(pWindow,
 				_("KEEP THIS VIDEO OUTPUT AND MODE?") + "\n" + pendingDisplay + "\n\n" +
-				_("WITHOUT AN ANSWER, THE PREVIOUS ONE COMES BACK IN A FEW SECONDS."),
+				_("Without an answer, the previous one comes back in a few seconds."),
 				_("KEEP"), [pWindow]
 				{
 					auto result = ApiSystem::getInstance()->confirmSystemDisplay();

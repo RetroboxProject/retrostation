@@ -81,7 +81,7 @@ namespace
 
 		if (!isPlainName(emulator))
 		{
-			say(window, _("THE EMULATOR OF THIS GAME IS UNKNOWN, SO IT CAN'T BE UPDATED."));
+			say(window, _("The emulator of this game is unknown, so it can't be updated."));
 			return true;
 		}
 
@@ -90,20 +90,20 @@ namespace
 		const std::string quoted = Utils::FileSystem::getEscapedPath(retrobox);
 		if (!runCommand(quoted + " --update-emulator-info " + emulator + " 2>/dev/null", lines, status))
 		{
-			say(window, _("RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."));
+			say(window, _("Retrobox could not be asked about this emulator."));
 			return true;
 		}
 
 		if (status == EXIT_NO_INSTALLER)
 		{
-			say(window, Utils::String::replace(_("RETROBOX HAS NO INSTALLER FOR %s, SO IT CAN'T BE UPDATED."), "%s", emulator));
+			say(window, Utils::String::replace(_("Retrobox has no installer for %s, so it can't be updated."), "%s", emulator));
 			return true;
 		}
 
 		if (status != 0 || lines.size() < 2 || lines[0].empty() || lines[1].empty())
 		{
 			LOG(LogError) << "'retrobox --update-emulator-info " << emulator << "' ended with status " << status;
-			say(window, _("RETROBOX COULD NOT BE ASKED ABOUT THIS EMULATOR."));
+			say(window, _("Retrobox could not be asked about this emulator."));
 			return true;
 		}
 

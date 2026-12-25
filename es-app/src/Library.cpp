@@ -135,7 +135,7 @@ void Library::read(Window* window, bool showProgress)
 
 std::string Library::problem()
 {
-	return sFailed ? _("THE LIST OF SYSTEMS IS NOT THERE, OR IT CANNOT BE READ") : _("NO SYSTEM HAS GAMES: CHECK THE FOLDERS OF THE LIST OF SYSTEMS");
+	return sFailed ? _("The list of systems is not there, or it cannot be read") : _("No system has games: check the folders of the list of systems");
 }
 
 bool Library::canDefer()

@@ -87,7 +87,7 @@ void GuiInstallStart::start()
 
 		auto msg = new GuiMsgBox(mWindow,
 			_("THIS DISK CONTAINS ANDROID") + "\n\n" +
-			_("BATOCERA WILL BE INSTALLED ALONGSIDE ANDROID, NOT REPLACE IT. THE ANDROID USERDATA PARTITION WILL BE SHRUNK AND WIPED: APPS, GAMES, PHOTOS AND ANY OTHER FILES STORED IN ANDROID WILL BE LOST. ANDROID ITSELF STAYS INSTALLED AND WILL START AS A NEWLY RESET DEVICE.") + "\n\n" +
+			_("Batocera will be installed alongside Android, not replace it. The Android userdata partition will be shrunk and wiped: apps, games, photos and any other files stored in Android will be lost. Android itself stays installed and will start as a newly reset device.") + "\n\n" +
 			_("BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING.") + "\n\n" +
 			_("CONTINUE?"),
 			_("YES"), [this, device, info] { startInternal(device, info); },

@@ -244,7 +244,7 @@ namespace
 	void confirm(Window* window, const std::string& folder)
 	{
 		const std::string text = _("THE FOLDER OF THE ROMS WILL BE:") + "\n" + folder + "\n\n" +
-			_("THE LIST OF SYSTEMS (ES_SYSTEMS.CFG) WILL BE GENERATED AGAIN AND THE GAMES LOADED. CONTINUE?");
+			_("The list of systems (es_systems.cfg) will be generated again and the games loaded. Continue?");
 
 		window->pushGui(new GuiMsgBox(window, text, _("YES"), [window, folder] { apply(window, folder, [window] { reloadLibrary(window); }); }, _("NO"), nullptr));
 	}

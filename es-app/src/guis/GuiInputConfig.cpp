@@ -165,7 +165,7 @@ void GuiInputConfig::accept(const std::function<void()>& okCallback)
 	}
 
 	mWindow->pushGui(new GuiMsgBox(mWindow,
-		_("NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"),
+		_("No Hotkey button has been assigned. This is required for exiting games with a controller. Do you want to use the Select button as your Hotkey?"),
 		_("SET SELECT AS HOTKEY"), [this, keep]
 		{
 			Input select;

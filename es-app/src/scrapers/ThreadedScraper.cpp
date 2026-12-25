@@ -311,7 +311,7 @@ void ThreadedScraper::start(Window* window, const std::queue<ScraperSearchParams
 
 	if (ScrapePlan::isEmpty())
 	{
-		window->pushGui(new GuiMsgBox(window, _("NOTHING TO SCRAPE: CHOOSE A SOURCE FOR AT LEAST ONE RESOURCE")));
+		window->pushGui(new GuiMsgBox(window, _("Nothing to scrape: choose a source for at least one resource")));
 		return;
 	}
 
