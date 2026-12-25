@@ -68,13 +68,15 @@ private:
 	{
 		std::string key; // what the view was made for (the tile, its size and the size of a cell): the same key is the same view
 		FileData* game;
+		bool idle = false; // there is nothing to show in it: nothing running, nothing played yet
 		bool cover; // the picture covers the tile (a game's), instead of an icon in the middle
 		std::string name;
 		std::unique_ptr<ImageComponent> icon;
 		std::unique_ptr<TextComponent> label;
 		std::unique_ptr<TextComponent> initial;
 		std::unique_ptr<TextComponent> big;   // the time, the day
-		std::unique_ptr<TextComponent> small; // the date, the weekday
+		std::unique_ptr<TextComponent> small; // the date, the weekday, what the tile is
+		std::unique_ptr<ImageComponent> mark; // the picture before what the tile is, alone where the words would take the whole tile
 		int widgetW = 0, widgetH = 0; // Android widgets: the size in pixels it was shown with (0: not yet)
 		int widgetVersion = 0;        // and the version of the picture that `icon` has
 		int widgetFade = 1000;        // ms since its first picture came (it appears little by little, it does not blink in)
@@ -95,7 +97,7 @@ private:
 	Renderer::Rect scrollbarRect() const;
 	bool scrollbarAt(int x, int y) const;
 	void scrollbarTo(int x);
-	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool labels, float radius);
+	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool name, float radius);
 
 	// loading
 	void reload();

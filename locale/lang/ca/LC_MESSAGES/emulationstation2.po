@@ -5219,8 +5219,8 @@ msgstr "S'HAN TRET MOSAICS PERQUÈ ELS SEUS FITXERS NO EREN CORRECTES"
 msgid "NOTHING PLAYED YET"
 msgstr "ENCARA NO S'HA JUGAT A RES"
 
-msgid "APP"
-msgstr "APLICACIÓ"
+msgid "PLAY AGAIN"
+msgstr "TORNAR A JUGAR"
 
 msgid "NOTHING RUNNING"
 msgstr "NO HI HA RES OBERT"
@@ -5232,6 +5232,9 @@ msgstr "OBERTA ARA"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "JUGANT ARA"
+
+msgid "APP"
+msgstr "APLICACIÓ"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "AQUESTA DRECERA NO ESTÀ DISPONIBLE"

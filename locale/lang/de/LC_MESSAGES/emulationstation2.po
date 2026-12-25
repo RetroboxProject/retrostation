@@ -5257,8 +5257,8 @@ msgstr "KACHELN WURDEN ENTFERNT, WEIL IHRE DATEIEN FEHLERHAFT WAREN"
 msgid "NOTHING PLAYED YET"
 msgstr "NOCH NICHTS GESPIELT"
 
-msgid "APP"
-msgstr "APP"
+msgid "PLAY AGAIN"
+msgstr "NOCHMAL SPIELEN"
 
 msgid "NOTHING RUNNING"
 msgstr "NICHTS GEÖFFNET"
@@ -5270,6 +5270,9 @@ msgstr "JETZT GEÖFFNET"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "LÄUFT GERADE"
+
+msgid "APP"
+msgstr "APP"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "DIESE VERKNÜPFUNG IST NICHT VERFÜGBAR"

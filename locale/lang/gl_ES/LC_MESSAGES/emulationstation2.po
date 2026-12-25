@@ -5201,8 +5201,8 @@ msgstr "QUITÁRONSE MOSAICOS PORQUE OS SEUS FICHEIROS NON ERAN CORRECTOS"
 msgid "NOTHING PLAYED YET"
 msgstr "AÍNDA NON SE XOGOU A NADA"
 
-msgid "APP"
-msgstr "APLICACIÓN"
+msgid "PLAY AGAIN"
+msgstr "VOLVER XOGAR"
 
 msgid "NOTHING RUNNING"
 msgstr "NADA ABERTO"
@@ -5214,6 +5214,9 @@ msgstr "ABERTA AGORA"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "XOGANDO AGORA"
+
+msgid "APP"
+msgstr "APLICACIÓN"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "ESTE ATALLO NON ESTÁ DISPOÑIBLE"

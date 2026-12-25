@@ -5199,8 +5199,8 @@ msgstr "USUNIĘTO KAFELKI, BO ICH PLIKI BYŁY NIEPRAWIDŁOWE"
 msgid "NOTHING PLAYED YET"
 msgstr "JESZCZE W NIC NIE GRANO"
 
-msgid "APP"
-msgstr "APLIKACJA"
+msgid "PLAY AGAIN"
+msgstr "ZAGRAJ PONOWNIE"
 
 msgid "NOTHING RUNNING"
 msgstr "NIC NIE JEST OTWARTE"
@@ -5212,6 +5212,9 @@ msgstr "TERAZ OTWARTA"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "TERAZ GRASZ"
+
+msgid "APP"
+msgstr "APLIKACJA"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "TEN SKRÓT JEST NIEDOSTĘPNY"

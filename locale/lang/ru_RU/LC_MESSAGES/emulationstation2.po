@@ -5191,8 +5191,8 @@ msgstr "НЕКОТОРЫЕ ПЛИТКИ УБРАНЫ: ИХ ФАЙЛЫ БЫЛИ �
 msgid "NOTHING PLAYED YET"
 msgstr "ЕЩЁ НИ ВО ЧТО НЕ ИГРАЛИ"
 
-msgid "APP"
-msgstr "ПРИЛОЖЕНИЕ"
+msgid "PLAY AGAIN"
+msgstr "ИГРАТЬ СНОВА"
 
 msgid "NOTHING RUNNING"
 msgstr "НИЧЕГО НЕ ОТКРЫТО"
@@ -5204,6 +5204,9 @@ msgstr "СЕЙЧАС ОТКРЫТО"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "СЕЙЧАС В ИГРЕ"
+
+msgid "APP"
+msgstr "ПРИЛОЖЕНИЕ"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "ЭТОТ ЯРЛЫК НЕДОСТУПЕН"

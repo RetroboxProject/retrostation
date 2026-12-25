@@ -42,60 +42,55 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 	Renderer::drawRect(cx - radius * 0.04f, cy - radius * 0.04f, radius * 0.08f, radius * 0.08f, color);
 }
 
-// What the tile of the running game or app shows: the picture covers it, cropped (with a light fade to
-// dark above and below when it has words); up on the left what it is, down on the left the name (it moves
-// when it does not fit)
-void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool labels, float radius)
+// What the tile of a game or an app shows: the picture covers it, cropped; up on the left, in a dark tag that is a part of
+// the tile, what it is; at the bottom, if it has it, the name in a band like the tag (it moves when it does not fit)
+void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool name, float radius)
 {
 	float cell = cellSize();
 	float inset = cell * 0.03f;
 	float edge = cell * 0.06f;
-	bool picture = view.cover && !view.initial && view.icon->hasImage();
-
-	// over a picture, white (the edges are darkened); else the color of the tile's text
-	const unsigned int ink = picture ? 0xFFFFFFFF : textColor;
 
 	if (view.initial)
 	{
 		Renderer::setMatrix(tileTrans);
 		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), faint(0x18), radius);
-		view.initial->setColor(ink);
+		view.initial->setColor(textColor);
 		view.initial->render(tileTrans);
 	}
 	else
 		view.icon->render(tileTrans);
 
-	// only the tile that has words over its picture is shaded (above and below, where they are): the cursor already marks the
-	// edges of the others
-	if (picture && labels)
+	const float titleH = view.label->getSize().y();
+	const float titleY = h - inset - edge * 0.5f - titleH;
+	if (view.mark || name)
 	{
-		const float iw = w - 2 * inset, ih = h - 2 * inset, fade = std::min(w, h) * 0.12f;
-		const unsigned int dark = 0x00000060, none = 0x00000000;
-
 		Renderer::setMatrix(tileTrans);
-		Renderer::enableRoundCornerStencil(inset, inset, iw, ih, radius);
-		Renderer::drawRect(inset, inset, iw, fade, dark, none, true);
-		Renderer::drawRect(inset, inset + ih - fade, iw, fade, none, dark, true);
+		Renderer::enableRoundCornerStencil(inset, inset, w - 2 * inset, h - 2 * inset, radius);
+		const unsigned int dark = 0x101010F0;
+		if (name)
+			Renderer::drawRect(inset, titleY - edge * 0.5f, w - 2 * inset, h - inset - titleY + edge * 0.5f, dark, dark);
+		if (view.mark) // (it begins outside of the tile, which cuts it: only its last corner is its own)
+		{
+			const GuiComponent* last = view.small ? (GuiComponent*)view.small.get() : view.mark.get();
+			drawPanel(inset - radius, inset - radius, radius - inset + last->getPosition().x() + last->getSize().x() + edge, radius + edge + last->getSize().y(), dark, radius);
+		}
 		Renderer::disableStencil();
 	}
 
 	// the light and shade of the tile go over what it shows (a picture, an icon), never under it, and under the words
 	drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
-	if (!labels)
-		return;
+	if (view.mark)
+		view.mark->render(tileTrans);
+	if (view.small)
+		view.small->render(tileTrans);
 
-	// what it is: only as wide as the tile
-	view.small->setColor(ink);
-	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)tileTrans.translation().y(), (int)std::max(1.0f, w - 2 * (inset + edge)), (int)h));
-	view.small->render(tileTrans);
-	Renderer::popClipRect();
+	if (!name)
+		return;
 
 	// the name: still if it fits; if not, it waits, moves until its end is seen, waits and starts again
 	float availW = w - 2 * (inset + edge);
 	float textW = view.label->getSize().x() - 4;
-	float titleH = view.label->getSize().y();
-	float titleY = h - inset - edge * 0.6f - titleH;
 	float offset = 0;
 
 	if (textW > availW)
@@ -109,7 +104,7 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	}
 
 	view.label->setPosition(inset + edge - offset, titleY);
-	view.label->setColor(ink);
+	view.label->setColor(0xFFFFFFFF);
 
 	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)(tileTrans.translation().y() + titleY), (int)availW, (int)titleH));
 	view.label->render(tileTrans);
@@ -173,8 +168,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
-	const bool showsRunning = (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive() && view.small) ||
-		((tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue) && view.small && view.label && view.icon);
+	const bool showsRunning = !view.idle && (tile.kind == HomeLayout::Kind::NowPlaying || tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue);
 	if (!showsRunning)
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
@@ -189,35 +183,21 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	else if (tileIsClear(tile))
 		textColor = lightBackground() ? 0x000000FF : 0xFFFFFFFF;
 
-	// nothing running, nothing played yet: the icon and what it says, in the same color
-	const auto renderIdle = [&]
-	{
-		view.icon->setColorShift(textColor);
-		view.icon->render(tileTrans);
-		view.label->setColor(textColor);
-		view.label->render(tileTrans);
-	};
-
 	switch (tile.kind)
 	{
 	case HomeLayout::Kind::NowPlaying:
-		// (the views are built for what was running at the time: a game that starts or ends between the
-		// building and this has the tile drawn as it was built, until it is built again)
-		if (GameSession::isActive() && view.small)
-		{
-			renderRunning(tileTrans, view, x, y, w, h, textColor, true, radius);
-			break;
-		}
-		renderIdle();
-		break;
-
 	case HomeLayout::Kind::Shortcut:
 	case HomeLayout::Kind::Continue:
-		// as the tile of what is running, but without words: they are at the foot of the screen
-		if (view.small && view.label && view.icon)
-			renderRunning(tileTrans, view, x, y, w, h, textColor, false, radius);
-		else if (view.icon && view.label)
-			renderIdle();
+		if (view.idle)
+		{
+			// the icon and what it says, in the same color
+			view.icon->setColorShift(textColor);
+			view.icon->render(tileTrans);
+			view.label->setColor(textColor);
+			view.label->render(tileTrans);
+		}
+		else // (only what is running has its name: the ones of the others are at the foot of the screen)
+			renderRunning(tileTrans, view, x, y, w, h, textColor, tile.kind == HomeLayout::Kind::NowPlaying, radius);
 		break;
 
 	case HomeLayout::Kind::AnalogClock:

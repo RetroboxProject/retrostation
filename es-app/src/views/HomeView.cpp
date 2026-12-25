@@ -505,10 +505,10 @@ void HomeView::relayoutTiles(bool reuse)
 			return t;
 		};
 
-		const auto words = [&](float tx, float ty, float tw, float th, Alignment horizontal, const char* font = FONT_PATH_CONDENSED)
+		const auto words = [&](float tx, float ty, float tw, float th, Alignment horizontal)
 		{
 			auto t = text(wordSize, tx, ty, tw, th, horizontal);
-			t->setFont(UiMetrics::inPixels(font, wordSize));
+			t->setFont(UiMetrics::inPixels(FONT_PATH_CONDENSED, wordSize));
 			return t;
 		};
 
@@ -518,7 +518,7 @@ void HomeView::relayoutTiles(bool reuse)
 		// A game or an app in the way of the one that is running: its picture covers the tile (an app's
 		// icon stays whole, unless a picture was chosen for it), with what it is up on the left and the
 		// name down on the left (it moves when it does not fit, see renderRunning)
-		auto cover = [&](const std::string& head, bool app, bool labels)
+		auto cover = [&](const std::string& head, const std::string& headIcon, bool app)
 		{
 			float inset = cell * 0.03f;
 			float edge = cell * 0.06f;
@@ -533,9 +533,24 @@ void HomeView::relayoutTiles(bool reuse)
 			view.icon->setOrigin(0.5f, 0.5f);
 			view.icon->setRoundCorners(uiRadius());
 
-			// at the top, with more weight: what it is
-			view.small = words(inset + edge, inset + edge * 0.6f, w - 2 * (inset + edge), wordH, ALIGN_LEFT, FONT_PATH_BOLD);
-			view.small->setText(head);
+			// at the top: a picture of what it is, and the words where they do not take the whole tile
+			if (!head.empty())
+			{
+				const float headX = inset + edge, headY = inset + edge * 0.5f;
+				view.mark = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+				view.mark->setImage(headIcon);
+				view.mark->setResize(wordH, wordH);
+				view.mark->setPosition(headX, headY);
+
+				const float wordsX = headX + wordH + edge * 0.5f;
+				const float wordsW = UiMetrics::inPixels(FONT_PATH_CONDENSED, wordSize)->sizeText(head).x() + 1;
+				if (wordsX + wordsW <= w * 0.8f)
+				{
+					view.small = words(wordsX, headY, wordsW, wordH, ALIGN_LEFT);
+					view.small->setText(head);
+					view.small->setColor(0xFFFFFFFF);
+				}
+			}
 
 			// at the bottom: the name; if it does not fit, it moves
 			view.label = words(0, 0, 10, wordH, ALIGN_LEFT);
@@ -551,7 +566,7 @@ void HomeView::relayoutTiles(bool reuse)
 			}
 			else
 			{
-				float side = labels ? std::max(8.0f, std::min(w - 2 * pad, h - 2 * wordH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
+				float side = tile.kind == HomeLayout::Kind::NowPlaying ? std::max(8.0f, std::min(w - 2 * pad, h - 2 * wordH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
 				view.icon->setMaxSize(side, side);
 				view.icon->setPosition(w / 2, h / 2);
 
@@ -566,6 +581,7 @@ void HomeView::relayoutTiles(bool reuse)
 		// nothing to show (nothing running, nothing played yet): the generic icon and what it says
 		auto idleTile = [&]()
 		{
+			view.idle = true;
 			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 			view.icon->setImage(":/dock/controller.svg");
 			view.icon->setOrigin(0.5f, 0.5f);
@@ -590,7 +606,7 @@ void HomeView::relayoutTiles(bool reuse)
 			if (view.game == nullptr)
 				idleTile();
 			else
-				cover(_("CONTINUE"), false, false);
+				cover(_("PLAY AGAIN"), ":/history.svg", false);
 			break;
 		}
 
@@ -599,10 +615,8 @@ void HomeView::relayoutTiles(bool reuse)
 			view.game = findGame(tile.system, tile.path);
 			view.name = view.game ? view.game->getName() : Utils::FileSystem::getStem(tile.path);
 
-			bool app = view.game != nullptr && AppsView::isApp(view.game);
-			std::string head = app || view.game == nullptr || view.game->getSystem() == nullptr ? _("APP") : Utils::String::toUpper(view.game->getSystem()->getFullName());
-			// what a shortcut is goes at the foot of the screen (see refreshInfo), not over the tile
-			cover(head, app, false);
+			// (what a shortcut is goes at the foot of the screen, see refreshInfo, not over the tile)
+			cover("", "", view.game != nullptr && AppsView::isApp(view.game));
 			break;
 		}
 
@@ -622,7 +636,7 @@ void HomeView::relayoutTiles(bool reuse)
 				break;
 			}
 
-			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), app, true);
+			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), ":/menu/play.svg", app);
 
 			mMarqueeMs = 0;
 			break;

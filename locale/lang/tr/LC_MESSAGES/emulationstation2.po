@@ -5187,7 +5187,7 @@ msgstr ""
 msgid "NOTHING PLAYED YET"
 msgstr ""
 
-msgid "APP"
+msgid "PLAY AGAIN"
 msgstr ""
 
 msgid "NOTHING RUNNING"
@@ -5199,6 +5199,9 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
+msgstr ""
+
+msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

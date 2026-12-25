@@ -5225,8 +5225,8 @@ msgstr "FORAM RETIRADOS MOSAICOS PORQUE OS SEUS FICHEIROS NÃO ESTAVAM CORRETOS"
 msgid "NOTHING PLAYED YET"
 msgstr "AINDA NÃO SE JOGOU NADA"
 
-msgid "APP"
-msgstr "APLICAÇÃO"
+msgid "PLAY AGAIN"
+msgstr "JOGAR DE NOVO"
 
 msgid "NOTHING RUNNING"
 msgstr "NADA ABERTO"
@@ -5238,6 +5238,9 @@ msgstr "ABERTA AGORA"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "A JOGAR AGORA"
+
+msgid "APP"
+msgstr "APLICAÇÃO"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "ESTE ATALHO NÃO ESTÁ DISPONÍVEL"

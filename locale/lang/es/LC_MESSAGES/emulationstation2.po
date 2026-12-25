@@ -5225,8 +5225,8 @@ msgstr "TILES QUITADOS PORQUE SUS ARCHIVOS NO ESTABAN BIEN"
 msgid "NOTHING PLAYED YET"
 msgstr "AÚN NO HAS JUGADO A NADA"
 
-msgid "APP"
-msgstr "APLICACIÓN"
+msgid "PLAY AGAIN"
+msgstr "VOLVER A JUGAR"
 
 msgid "NOTHING RUNNING"
 msgstr "NADA ABIERTO"
@@ -5238,6 +5238,9 @@ msgstr "ABIERTA AHORA"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "JUGANDO AHORA"
+
+msgid "APP"
+msgstr "APLICACIÓN"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "ESTE ACCESO DIRECTO NO ESTÁ DISPONIBLE"
