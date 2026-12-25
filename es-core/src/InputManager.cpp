@@ -98,20 +98,17 @@ void InputManager::init()
 	mGunInputConfig = new InputConfig(DEVICE_GUN, -1, "Gun", GUN_GUID_STRING, 0, 0, 0);
 	loadDefaultGunConfig();
 
-	// Mouse input, hardcoded not configurable with es_input.cfg
+	// The buttons that are pressed with no controller (see Window::pressButton), hardcoded not configurable with es_input.cfg.
+	// L and R are "pageup" and "pagedown" for what listens to them, and "l" and "r" for the help
 	mMouseButtonsInputConfig = new InputConfig(DEVICE_MOUSE, -1, "Mouse", CEC_GUID_STRING, 0, 0, 0);
-	mapMouseButtons();
+	int id = 0;
+	for (const char* name : { "a", "b", "x", "y", "start", "select", "up", "down", "left", "right", "pageup", "pagedown" })
+		mMouseButtonsInputConfig->mapInput(name, Input(DEVICE_MOUSE, TYPE_BUTTON, id++, 1, true));
+
+	mMouseButtonsInputConfig->mapInput("l", Input(DEVICE_MOUSE, TYPE_BUTTON, id - 2, 1, true));
+	mMouseButtonsInputConfig->mapInput("r", Input(DEVICE_MOUSE, TYPE_BUTTON, id - 1, 1, true));
 
 	mGunManager = new GunManager();
-}
-
-void InputManager::mapMouseButtons()
-{
-	if (mMouseButtonsInputConfig == nullptr)
-		return;
-
-	mMouseButtonsInputConfig->clear();
-	mMouseButtonsInputConfig->mapInput(BUTTON_BACK, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 1, true));
 }
 
 std::vector<std::string> InputManager::getMice() {
@@ -795,8 +792,8 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 	case SDL_MOUSEBUTTONDOWN:        
 	case SDL_MOUSEBUTTONUP:
 		if (!getGunManager()->isReplacingMouse())
-			if (!window->processMouseButton(ev.button.button, ev.type == SDL_MOUSEBUTTONDOWN, ev.button.x, ev.button.y, ev.button.timestamp))
-				window->input(getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, ev.button.button, ev.type == SDL_MOUSEBUTTONDOWN, false));
+			if (!window->processMouseButton(ev.button.button, ev.type == SDL_MOUSEBUTTONDOWN, ev.button.x, ev.button.y, ev.button.timestamp) && ev.button.button == SDL_BUTTON_RIGHT)
+				window->pressButton(BUTTON_BACK, ev.type == SDL_MOUSEBUTTONDOWN);
 
 		return true;
 
@@ -825,7 +822,7 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 		if (ev.key.keysym.sym == SDLK_AC_BACK)
 		{
 			if (!ev.key.repeat)
-				window->input(mMouseButtonsInputConfig, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 1, true));
+				window->pressButton(BUTTON_BACK, true);
 			return true;
 		}
 #endif
@@ -854,7 +851,7 @@ bool InputManager::parseEvent(const SDL_Event& ev, Window* window)
 #ifdef __ANDROID__
 		if (ev.key.keysym.sym == SDLK_AC_BACK)
 		{
-			window->input(mMouseButtonsInputConfig, Input(DEVICE_MOUSE, TYPE_BUTTON, 3, 0, true));
+			window->pressButton(BUTTON_BACK, false);
 			return true;
 		}
 #endif

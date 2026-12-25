@@ -366,7 +366,7 @@ std::vector<HelpPrompt> GuiMenu::getHelpPrompts()
 	std::vector<HelpPrompt> prompts;
 	prompts.push_back(HelpPrompt("up/down", _("CHOOSE")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
-	prompts.push_back(HelpPrompt(BUTTON_MENU, _("CLOSE"), [&] { closeMenu(); }));
+	prompts.push_back(HelpPrompt(BUTTON_MENU, _("CLOSE")));
 	return prompts;
 }
 

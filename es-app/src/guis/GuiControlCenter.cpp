@@ -2035,7 +2035,7 @@ bool GuiControlCenter::input(InputConfig* config, Input input)
 	if (mClosing)
 		return true;
 
-	if (config->getDeviceId() != DEVICE_MOUSE)
+	if (!config->isMappedTo(BUTTON_BACK, input)) // (which a right click is too)
 		mShowFocus = true;
 
 	// The card holds the pads while it has the focus, the hotkey daemon doesn't see them :

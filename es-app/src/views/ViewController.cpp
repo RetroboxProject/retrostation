@@ -2398,15 +2398,15 @@ std::vector<HelpPrompt> ViewController::getHelpPrompts()
 
 	auto options = dynamic_cast<OptionsView*>(view.get());
 	if (options != nullptr && options->hasOptions())
-		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS"), [options] { options->openOptions(); }));
+		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS")));
 
 	if (!overTabs(mTab) && !UIModeController::getInstance()->isUIModeKid())
-		prompts.push_back(HelpPrompt(BUTTON_MENU, _("MENU"), [&] { openMenu(); }));
+		prompts.push_back(HelpPrompt(BUTTON_MENU, _("MENU")));
 
 	// The shortcuts of the keyboard in the sessions of Retrobox (which has the one of the terminal), in the first screen
 	if (mTab == (homeEnabled() ? TAB_HOME : TAB_LIBRARY) && UIModeController::getInstance()->isUIModeFull() && ApiSystem::hasFileManager())
 	{
-		prompts.push_back(HelpPrompt("F1", _("FILES"), [] { ApiSystem::launchFileManager(); }));
+		prompts.push_back(HelpPrompt("F1", _("FILES")));
 		prompts.push_back(HelpPrompt("win+t", _("TERMINAL")));
 	}
 

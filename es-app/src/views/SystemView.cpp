@@ -961,31 +961,31 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mCarousel.getHelpPrompts();
 
-	prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT"), [&] {ViewController::get()->goToGameList(getSelected()); }));
+	prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
 
 	bool netPlay = SystemData::isNetplayActivated() && SystemConf::getInstance()->getBool("global.netplay");
 
 	if (netPlay)
 	{
-		prompts.push_back(HelpPrompt("x", _("NETPLAY"), [&] { showNetplay(); }));
-		prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); })); // QUICK 
+		prompts.push_back(HelpPrompt("x", _("NETPLAY")));
+		prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM")));
 	}
 	else
 	{
-		prompts.push_back(HelpPrompt("x", _("RANDOM"), [this] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
+		prompts.push_back(HelpPrompt("x", _("RANDOM")));
 		if (SystemData::getSystem("all") != nullptr)
-			prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); })); // QUICK 
+			prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM")));
 		else
-			prompts.push_back(HelpPrompt("y", _("RANDOM"), [&] { mCarousel.setCursor(SystemData::getRandomSystem()); }));
+			prompts.push_back(HelpPrompt("y", _("RANDOM")));
 	}
 
 
 	// (held, the navigation bar)
 	const bool home = ViewController::homeEnabled();
 	if (home && SystemData::IsManufacturerSupported)
-		prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME") + "/" + _("NAVIGATION BAR"), [&] { goBack(); }));
+		prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME") + "/" + _("NAVIGATION BAR")));
 	else if (home || SystemData::IsManufacturerSupported)
-		prompts.push_back(HelpPrompt(BUTTON_BACK, home ? _("HOME") : _("NAVIGATION BAR"), [&] { goBack(); }));
+		prompts.push_back(HelpPrompt(BUTTON_BACK, home ? _("HOME") : _("NAVIGATION BAR")));
 
 	return prompts;
 }

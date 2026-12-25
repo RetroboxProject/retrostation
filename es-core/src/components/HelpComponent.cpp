@@ -8,6 +8,7 @@
 #include "Settings.h"
 #include "InputConfig.h"
 #include "LocaleES.h"
+#include "Window.h"
 
 // space between [icon] and [text] (px)
 #define ICON_TEXT_SPACING Renderer::getScreenWidth() * 0.0042f
@@ -15,7 +16,7 @@
 // space between [text] and next [icon] (px)
 #define ENTRY_SPACING (ICON_TEXT_SPACING * 2.0f)
 
-HelpComponent::HelpComponent(Window* window) : GuiComponent(window)
+HelpComponent::HelpComponent(Window* window) : GuiComponent(window), mHotPoint(Vector2f::Zero())
 {
 	mHotItem = -1;
 }
@@ -44,6 +45,7 @@ void HelpComponent::updateGrid()
 		return;
 
 	mChanged = false;
+	mItems.clear();
 
 	// (the first ones are set before there is a screen, and so a font)
 	if (!Settings::getInstance()->getBool("ShowHelpPrompts") || mPrompts.empty() || mStyle.font == nullptr)
@@ -56,8 +58,6 @@ void HelpComponent::updateGrid()
 	const std::shared_ptr<ComponentGrid> previous = mGrid; // (what both have is not loaded again)
 
 	// [icon] [spacer1] [text] [spacer2]
-
-	std::vector<std::pair<std::shared_ptr<ButtonGlyph>, std::shared_ptr<TextComponent>>> items;
 
 	int maxWidth = Renderer::getScreenWidth() - ENTRY_SPACING;
 	
@@ -116,35 +116,33 @@ void HelpComponent::updateGrid()
 			lbl->setGlowOffset(mStyle.glowOffset.x(), mStyle.glowOffset.y());
 		}
 
-		items.push_back({ icon, lbl });
+		mItems.push_back({ *it, icon, lbl });
 	}
 
-	mGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(items.size() * 4, 1));
-	mGrid->setSize(width, height);
-	for (unsigned int i = 0; i < items.size(); i++)
-	{
-		int n = i;
-		if(EsLocale::isRTL()) {
-		  n = items.size()-1-i;
-		}
-		auto item = items.at(n);
+	if (EsLocale::isRTL())
+		std::reverse(mItems.begin(), mItems.end());
 
+	mGrid = std::make_shared<ComponentGrid>(mWindow, Vector2i(mItems.size() * 4, 1));
+	mGrid->setSize(width, height);
+	for (unsigned int i = 0; i < mItems.size(); i++)
+	{
+		const Item& item = mItems[i];
 		const int col = i * 4;
 
 		if(EsLocale::isRTL()) {
-		  mGrid->setColWidthPerc(col, item.second->getSize().x() / width);
+		  mGrid->setColWidthPerc(col, item.label->getSize().x() / width);
 		  mGrid->setColWidthPerc(col + 1, ENTRY_SPACING / width);
-		  mGrid->setColWidthPerc(col + 2, item.first->getSize().x() / width);
+		  mGrid->setColWidthPerc(col + 2, item.icon->getSize().x() / width);
 		  mGrid->setColWidthPerc(col + 3, ICON_TEXT_SPACING / width);
-		  mGrid->setEntry(item.first, Vector2i(col + 2, 0), false, false);
-		  mGrid->setEntry(item.second, Vector2i(col, 0), false, false);
+		  mGrid->setEntry(item.icon, Vector2i(col + 2, 0), false, false);
+		  mGrid->setEntry(item.label, Vector2i(col, 0), false, false);
 		} else {
-		  mGrid->setColWidthPerc(col, item.first->getSize().x() / width);
+		  mGrid->setColWidthPerc(col, item.icon->getSize().x() / width);
 		  mGrid->setColWidthPerc(col + 1, ICON_TEXT_SPACING / width);
-		  mGrid->setColWidthPerc(col + 2, item.second->getSize().x() / width);
+		  mGrid->setColWidthPerc(col + 2, item.label->getSize().x() / width);
 		  mGrid->setColWidthPerc(col + 3, ENTRY_SPACING / width);
-		  mGrid->setEntry(item.first, Vector2i(col, 0), false, false);
-		  mGrid->setEntry(item.second, Vector2i(col + 2, 0), false, false);
+		  mGrid->setEntry(item.icon, Vector2i(col, 0), false, false);
+		  mGrid->setEntry(item.label, Vector2i(col + 2, 0), false, false);
 		}
 	}
 
@@ -258,6 +256,8 @@ bool HelpComponent::hitTest(int x, int y, Transform4x4f& parentTransform, std::v
 			if (rcItem.contains(x, y))
 			{
 				mHotItem = i / 4;
+				const float icon = (EsLocale::isRTL() ? mGrid->getColWidth(i) + mGrid->getColWidth(i + 1) : 0.0f) + mItems[mHotItem].icon->getSize().x() / 2.0f;
+				mHotPoint = Vector2f(x - rcItem.x - icon, y - rcItem.y - mGrid->getSize().y() / 2.0f);
 				break;
 			}
 
@@ -270,16 +270,47 @@ bool HelpComponent::hitTest(int x, int y, Transform4x4f& parentTransform, std::v
 	return ret;
 }
 
+// The button of the icon that the pointer is over. In one with several, the one on that side of its middle
+std::string HelpComponent::getHotButton() const
+{
+	const std::string& button = mItems[mHotItem].prompt.first;
+	const bool sideways = std::abs(mHotPoint.x()) > std::abs(mHotPoint.y());
+
+	if (button == "lr")
+		return mHotPoint.x() < 0 ? "l" : "r";
+
+	if (button == "up/down" || (button == "up/down/left/right" && !sideways))
+		return mHotPoint.y() < 0 ? "up" : "down";
+
+	if (button == "left/right" || button == "up/down/left/right")
+		return mHotPoint.x() < 0 ? "left" : "right";
+
+	return button;
+}
+
 bool HelpComponent::onMouseClick(int button, bool pressed, int x, int y)
 {
-	if (button == 1 && pressed && mHotItem >= 0 && mHotItem < mPrompts.size())
-	{
-		auto action = mPrompts[mHotItem].action;
-		if (action != nullptr)
-			action();
+	if (button != 1 || !mIsMouseOver)
+		return false;
 
-		return true;
+	if (pressed && mHotItem >= 0)
+	{
+		// (what is done by holding a button is waiting for it by itself: it is not let go)
+		const std::string hot = getHotButton();
+		mPressed = mItems[mHotItem].prompt.hold ? "" : hot;
+		mWindow->pressButton(hot, true);
 	}
 
-	return button == 1 && mIsMouseOver;
+	return true;
+}
+
+bool HelpComponent::release()
+{
+	if (mPressed.empty())
+		return false;
+
+	const std::string button = mPressed;
+	mPressed.clear();
+	mWindow->pressButton(button, false);
+	return true;
 }

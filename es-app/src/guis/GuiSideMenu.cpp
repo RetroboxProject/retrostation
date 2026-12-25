@@ -61,7 +61,7 @@ bool GuiSideMenu::input(InputConfig* config, Input input)
 std::vector<HelpPrompt> GuiSideMenu::getHelpPrompts()
 {
 	auto prompts = mMenu.getHelpPrompts();
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("CLOSE"), [this] { close(); }));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("CLOSE")));
 	return prompts;
 }
 

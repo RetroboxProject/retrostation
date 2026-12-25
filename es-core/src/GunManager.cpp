@@ -880,14 +880,13 @@ void GunManager::updateGuns(Window* window)
 		// gun pads
 		if (gun->isLButtonDown() != oldGun.isLButtonDown())
 		{
-			if (!window->processMouseButton(1, gun->isLButtonDown(), gun->x(), gun->y(), SDL_GetTicks()))
-				window->input(InputManager::getInstance()->getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, 1, gun->isLButtonDown() ? 1 : 0, false));
+			window->processMouseButton(1, gun->isLButtonDown(), gun->x(), gun->y(), SDL_GetTicks());
 		}
 
 		if (gun->isRButtonDown() != oldGun.isRButtonDown())
 		{
 			if (!window->processMouseButton(3, gun->isRButtonDown(), gun->x(), gun->y(), SDL_GetTicks()))
-				window->input(InputManager::getInstance()->getInputConfigByDevice(DEVICE_MOUSE), Input(DEVICE_MOUSE, TYPE_BUTTON, 3, gun->isRButtonDown() ? 1 : 0, false));
+				window->pressButton(BUTTON_BACK, gun->isRButtonDown());
 		}
 
 		if (gun->isMButtonDown() != oldGun.isMButtonDown())

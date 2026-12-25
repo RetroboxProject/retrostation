@@ -188,6 +188,6 @@ void GuiBatoceraStore::showSearch()
 std::vector<HelpPrompt> GuiBatoceraStore::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = GuiDownloader::getHelpPrompts();
-	prompts.push_back(HelpPrompt("y", _("SEARCH"), [this] { showSearch(); }));
+	prompts.push_back(HelpPrompt("y", _("SEARCH")));
 	return prompts;
 }

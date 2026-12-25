@@ -409,8 +409,6 @@ void InputConfig::AssignActionButtons()
 	BUTTON_BACK = invertButtons ? BBUTTON : ABUTTON;
 #endif
 
-	InputManager::getInstance()->mapMouseButtons();
-
 	const bool selectOpensMenu = Settings::getInstance()->getBool("SelectOpensMenu");
 	BUTTON_MENU = selectOpensMenu ? "select" : "start";
 	BUTTON_OPTIONS = selectOpensMenu ? "start" : "select";

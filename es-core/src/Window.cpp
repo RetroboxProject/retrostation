@@ -354,6 +354,20 @@ void Window::input(InputConfig* config, Input input)
 	}
 }
 
+void Window::pressButton(const std::string& name, bool down)
+{
+	InputConfig* buttons = InputManager::getInstance()->getInputConfigByDevice(DEVICE_MOUSE);
+
+	Input button;
+	if (buttons->getInputByName(name, &button))
+	{
+		button.value = down;
+		input(buttons, button);
+	}
+	else if (const SDL_Keycode key = SDL_GetKeyFromName(name.c_str()))
+		input(InputManager::getInstance()->getInputConfigByDevice(DEVICE_KEYBOARD), Input(DEVICE_KEYBOARD, TYPE_KEY, key, down, false));
+}
+
 // Notification messages
 static std::mutex mNotificationMessagesLock;
 
@@ -873,7 +887,7 @@ void Window::render()
 
 	if (mGuiStack.size() < 2 || !Renderer::ScreenSettings::fullScreenMenus())
 		if (!mRenderedHelpPrompts)
-			mHelp->render(transform);
+			renderHelpPromptsEarly(transform);
 
 	// FPS overlay
 	if (Settings::DrawFramerate() && mFrameDataText)
@@ -1608,7 +1622,7 @@ std::vector<GuiComponent*> Window::hitTest(int x, int y)
 	if (mClock && mClock->isVisible())
 		mClock->hitTest(x, y, trans, &ret);
 
-	if (mHelp && mHelp->isVisible())
+	if (mRenderedHelpPrompts) // (what is not seen is not clicked)
 		mHelp->hitTest(x, y, trans, &ret);
 
 	return ret;
@@ -1705,6 +1719,10 @@ void Window::choose(GuiComponent* component)
 
 bool Window::processMouseButton(int button, bool down, int x, int y, unsigned int time)
 {
+	// (the button of the help goes up wherever the pointer is now, and whatever its press did)
+	if (button == 1 && mHelp->release() && !down)
+		return true;
+
 	if (isInputBlocked())
 		return false;
 

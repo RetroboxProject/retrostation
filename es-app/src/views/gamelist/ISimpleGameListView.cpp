@@ -699,37 +699,37 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 
 	bool invertNorthButton = Settings::getInstance()->getBool("GameOptionsAtNorth");
 
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { goBack(); }));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 
 	if (invertNorthButton)
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("SAVESTATES (HOLD)"), [&] { showSelectedGameSaveSnapshots(); }));
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("SAVESTATES (HOLD)"), true));
 	else
-		prompts.push_back(HelpPrompt(BUTTON_OK, _("GAME OPTIONS (HOLD)"), [&] { showSelectedGameOptions(); }));
+		prompts.push_back(HelpPrompt(BUTTON_OK, _("GAME OPTIONS (HOLD)"), true));
 
 	if (!UIModeController::getInstance()->isUIModeKid())
-		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS"), [&] { showGamelistOptions(); }));
+		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS")));
 
 	if (cursorHasSaveStatesEnabled())
 	{
 		if (invertNorthButton)
 		{
 			if (UIModeController::getInstance()->isUIModeKid())
-				prompts.push_back(HelpPrompt("x", _("GAME OPTIONS"), [&] { showSelectedGameOptions(); }));
+				prompts.push_back(HelpPrompt("x", _("GAME OPTIONS")));
 			else
-				prompts.push_back(HelpPrompt("x", _("GAME OPTIONS") + std::string("/") + _("FAVORITE"), [&] { showSelectedGameOptions(); }));
+				prompts.push_back(HelpPrompt("x", _("GAME OPTIONS") + std::string("/") + _("FAVORITE")));
 		}
 		else
 		{
 			if (UIModeController::getInstance()->isUIModeKid())
-				prompts.push_back(HelpPrompt("x", _("SAVESTATES"), [&] { showSelectedGameSaveSnapshots(); }));
+				prompts.push_back(HelpPrompt("x", _("SAVESTATES")));
 			else
-				prompts.push_back(HelpPrompt("x", _("SAVESTATES") + std::string("/") + _("FAVORITE"), [&] { showSelectedGameSaveSnapshots(); }));
+				prompts.push_back(HelpPrompt("x", _("SAVESTATES") + std::string("/") + _("FAVORITE")));
 		}
 	}
 	else if (!UIModeController::getInstance()->isUIModeKid())
 		prompts.push_back(HelpPrompt("x", _("FAVORITE")));
 
-	prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM"), [&] { showQuickSearch(); }));
+	prompts.push_back(HelpPrompt("y", _("SEARCH") + std::string("/") + _("RANDOM")));
 
 	return prompts;
 }

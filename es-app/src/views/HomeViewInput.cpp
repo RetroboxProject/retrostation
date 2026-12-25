@@ -120,7 +120,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 				prompts.push_back(HelpPrompt("l", _("SIDE")));
 				prompts.push_back(HelpPrompt("r", _("SIDE")));
 				if (tileHasPictures(mTileSelected))
-					prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("PICTURE"), [this] { openArtworkPicker(); }));
+					prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("PICTURE")));
 				prompts.push_back(HelpPrompt("x", _("REMOVE")));
 			}
 			if (paletteAvailable())

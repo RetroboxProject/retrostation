@@ -720,13 +720,7 @@ std::vector<HelpPrompt> GuiGameOptions::getHelpPrompts()
 	auto prompts = GuiSideMenu::getHelpPrompts();
 
 	if (mHasAdvancedGameOptions)
-	{
-		prompts.push_back(HelpPrompt("x", _("EMULATOR AND OPTIONS"), [&]
-		{
-			GuiMenu::popGameConfigurationGui(mWindow, mGame);
-			close();
-		}));
-	}
+		prompts.push_back(HelpPrompt("x", _("EMULATOR AND OPTIONS")));
 
 	return prompts;
 }

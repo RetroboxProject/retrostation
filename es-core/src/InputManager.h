@@ -73,9 +73,6 @@ public:
 
 	GunManager* getGunManager() { return mGunManager; }
 
-	// A right click (or Android's back) goes back, whatever the button of the controller that does it: it has to be called when that
-	// changes. (A click is not a button: see Window::choose)
-	void mapMouseButtons();
 	InputConfig* getInputConfigByDevice(int deviceId);
 
 	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now:

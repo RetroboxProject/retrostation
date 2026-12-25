@@ -61,6 +61,9 @@ public:
 
 	void textInput(const char* text);
 	void input(InputConfig* config, Input input);
+	// What has no controller presses a button (or a key), or lets it go: a click on the help, the right one, the back of Android.
+	// (A click on what is chosen is not a button: see choose)
+	void pressButton(const std::string& name, bool down);
 	void update(int deltaTime);
 	void render();
 

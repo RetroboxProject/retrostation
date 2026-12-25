@@ -560,12 +560,12 @@ std::vector<HelpPrompt> TaskView::getHelpPrompts()
 		prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
 
 	if (mPhase == Phase::Running)
-		prompts.push_back(HelpPrompt("x", _("TYPE"), [this] { typeLine(); }));
+		prompts.push_back(HelpPrompt("x", _("TYPE")));
 	else
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
 
 	if (mPhase == Phase::Ask || (mPhase == Phase::Running && mOptions.download))
-		prompts.push_back(HelpPrompt(BUTTON_BACK, mPhase == Phase::Ask ? _("BACK") : _("CANCEL"), [this] { back(); }));
+		prompts.push_back(HelpPrompt(BUTTON_BACK, mPhase == Phase::Ask ? _("BACK") : _("CANCEL")));
 
 	return prompts;
 }

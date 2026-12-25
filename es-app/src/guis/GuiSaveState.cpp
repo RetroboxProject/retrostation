@@ -269,7 +269,7 @@ bool GuiSaveState::input(InputConfig* config, Input input)
 std::vector<HelpPrompt> GuiSaveState::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts;
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { delete this; }));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("LAUNCH")));
 
 	if (mGrid->size())

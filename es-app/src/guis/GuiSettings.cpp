@@ -191,12 +191,8 @@ std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 
-	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK"), [&] { goBack(); }));
-	prompts.push_back(HelpPrompt(closeButton(), _("CLOSE"), [&] 
-	{ 
-		// close everything
-		ViewController::closeMenus(mWindow);
-	}));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	prompts.push_back(HelpPrompt(closeButton(), _("CLOSE")));
 
 	return prompts;
 }
