@@ -77,6 +77,66 @@ float panelRadius(float height)
 	return std::max(4.0f, std::min(height * 0.3f, Renderer::getScreenHeight() * 0.022f));
 }
 
+// The contour of a rounded shape that is `grow` bigger at each side and `drop` lower, in the color it has there
+struct Contour
+{
+	float grow, drop;
+	unsigned int color;
+};
+
+// What is between each contour of a shape and the next one, each fading into the other: all of it in one draw. With `filled`, what is
+// inside of the first one too
+static void drawContours(float x, float y, float w, float h, float radius, const std::vector<Contour>& contours, bool filled = false)
+{
+	// around the four corners (the same centers for all), from the top left; the larger the corner, the more steps
+	const int steps = radius < 1.0f ? 1 : std::min(24, std::max(6, (int)std::ceil(radius * 0.35f)));
+	const float cx[4] = { x + radius, x + w - radius, x + w - radius, x + radius };
+	const float cy[4] = { y + radius, y + radius, y + h - radius, y + h - radius };
+
+	std::vector<Vector2f> around;
+	for (int corner = 0; corner < 4; corner++)
+		for (int i = 0; i <= steps; i++)
+		{
+			const float angle = (float)M_PI * (1.0f + 0.5f * (corner + (float)i / (float)steps));
+			around.push_back(Vector2f(std::cos(angle), std::sin(angle)));
+		}
+
+	const int count = (int)around.size();
+	const auto vertex = [&](const Contour& contour, int i)
+	{
+		const int corner = i % count / (steps + 1);
+		const float distance = std::max(0.0f, radius + contour.grow);
+		return Renderer::Vertex(Vector2f(cx[corner] + around[i % count].x() * distance, cy[corner] + around[i % count].y() * distance + contour.drop),
+			Vector2f(0, 0), Renderer::convertColor(contour.color));
+	};
+
+	std::vector<Renderer::Vertex> strip;
+	strip.reserve((contours.size() - 1) * (2 * count + 4) + count);
+
+	// (from one side to the other and back, around it)
+	for (int i = 0; filled && i < count; i++)
+		strip.push_back(vertex(contours[0], i % 2 == 0 ? i / 2 : count - (i + 1) / 2));
+
+	for (size_t band = 0; band + 1 < contours.size(); band++)
+	{
+		// (a point twice at each side of the joint: nothing is drawn between two bands)
+		if (!strip.empty())
+		{
+			strip.push_back(strip.back());
+			strip.push_back(vertex(contours[band], 0));
+		}
+
+		for (int i = 0; i <= count; i++) // closed: the last one is the first
+		{
+			strip.push_back(vertex(contours[band], i));
+			strip.push_back(vertex(contours[band + 1], i));
+		}
+	}
+
+	Renderer::bindTexture(0);
+	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
+}
+
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius)
 {
 	if (radius < 0)
@@ -85,8 +145,8 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 	radius = std::min(radius, std::min(w, h) / 2);
 	if (radius < 1.0f)
 		Renderer::drawRect(x, y, w, h, color);
-	else
-		Renderer::drawRoundRect(x, y, w, h, radius, color);
+	else // (the edge takes a pixel to fade, so the curves have no steps)
+		drawContours(x, y, w, h, radius, { { -0.5f, 0.0f, color }, { 0.5f, 0.0f, color & 0xFFFFFF00 } }, true);
 }
 
 void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius)
@@ -154,60 +214,6 @@ float uiLine()
 float uiRadius()
 {
 	return UiMetrics::radius();
-}
-
-// The contour of a rounded shape that is `grow` bigger at each side and `drop` lower, in the color it has there
-struct Contour
-{
-	float grow, drop;
-	unsigned int color;
-};
-
-// What is between each contour of a shape and the next one, each fading into the other: all of it in one draw
-static void drawContours(float x, float y, float w, float h, float radius, const std::vector<Contour>& contours)
-{
-	// around the four corners (the same centers for all), from the top left; the larger the corner, the more steps
-	const int steps = radius < 1.0f ? 1 : std::min(24, std::max(6, (int)std::ceil(radius * 0.35f)));
-	const float cx[4] = { x + radius, x + w - radius, x + w - radius, x + radius };
-	const float cy[4] = { y + radius, y + radius, y + h - radius, y + h - radius };
-
-	std::vector<Vector2f> around;
-	for (int corner = 0; corner < 4; corner++)
-		for (int i = 0; i <= steps; i++)
-		{
-			const float angle = (float)M_PI * (1.0f + 0.5f * (corner + (float)i / (float)steps));
-			around.push_back(Vector2f(std::cos(angle), std::sin(angle)));
-		}
-
-	const int count = (int)around.size();
-	const auto vertex = [&](const Contour& contour, int i)
-	{
-		const int corner = i % count / (steps + 1);
-		const float distance = std::max(0.0f, radius + contour.grow);
-		return Renderer::Vertex(Vector2f(cx[corner] + around[i % count].x() * distance, cy[corner] + around[i % count].y() * distance + contour.drop),
-			Vector2f(0, 0), Renderer::convertColor(contour.color));
-	};
-
-	std::vector<Renderer::Vertex> strip;
-	strip.reserve((contours.size() - 1) * (2 * count + 4));
-	for (size_t band = 0; band + 1 < contours.size(); band++)
-	{
-		// (a point twice at each side of the joint: nothing is drawn between two bands)
-		if (band > 0)
-		{
-			strip.push_back(strip.back());
-			strip.push_back(vertex(contours[band], 0));
-		}
-
-		for (int i = 0; i <= count; i++) // closed: the last one is the first
-		{
-			strip.push_back(vertex(contours[band], i));
-			strip.push_back(vertex(contours[band + 1], i));
-		}
-	}
-
-	Renderer::bindTexture(0);
-	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
 }
 
 // The ring of the cursor, around the shape without covering it, in two tones: the color given, between two thin
