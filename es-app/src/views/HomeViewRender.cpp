@@ -189,6 +189,15 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	else if (tileIsClear(tile))
 		textColor = lightBackground() ? 0x000000FF : 0xFFFFFFFF;
 
+	// nothing running, nothing played yet: the icon and what it says, in the same color
+	const auto renderIdle = [&]
+	{
+		view.icon->setColorShift(textColor);
+		view.icon->render(tileTrans);
+		view.label->setColor(textColor);
+		view.label->render(tileTrans);
+	};
+
 	switch (tile.kind)
 	{
 	case HomeLayout::Kind::NowPlaying:
@@ -199,10 +208,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 			renderRunning(tileTrans, view, x, y, w, h, textColor, true, radius);
 			break;
 		}
-		// nothing running: as a shortcut
-		view.icon->render(tileTrans);
-		view.label->setColor(textColor);
-		view.label->render(tileTrans);
+		renderIdle();
 		break;
 
 	case HomeLayout::Kind::Shortcut:
@@ -211,12 +217,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 		if (view.small && view.label && view.icon)
 			renderRunning(tileTrans, view, x, y, w, h, textColor, false, radius);
 		else if (view.icon && view.label)
-		{
-			// (nothing played yet)
-			view.icon->render(tileTrans);
-			view.label->setColor(textColor);
-			view.label->render(tileTrans);
-		}
+			renderIdle();
 		break;
 
 	case HomeLayout::Kind::AnalogClock:
