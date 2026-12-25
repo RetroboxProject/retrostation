@@ -4022,6 +4022,31 @@ msgstr "GOIAN ESKUINEAN"
 msgid "TOP LEFT"
 msgstr "GOIAN EZKERREAN"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "DOCKEKO BOTOIAK"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Homeren beheko aldekoak. Automatikoan koloretsuak dira, edo argiak ikono "
+"koloretsuekin gaia argia bada."
+
+msgid "COLORFUL"
+msgstr "KOLORETSUAK"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "ILUNAK IKONO KOLORETSUEKIN"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "ILUNAK IKONO ZURIEKIN"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "ARGIAK IKONO KOLORETSUEKIN"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "ARGIAK IKONO GRISEKIN"
+
 msgid "THEME SET"
 msgstr "GAI-MULTZOA"
 
@@ -6058,6 +6083,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "IRTEN EMULATIONSTATIONETIK"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "KONEXIOAK"
 
@@ -6674,6 +6702,3 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid "UPDATE FAILED, THE SYSTEM WILL NOW REBOOT"
 #~ msgstr "EGUNERAKETAK HUTS EGIN DU. SISTEMA BERRABIARAZIKO DA ORAIN"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "IRTEN EMULATIONSTATIONETIK"

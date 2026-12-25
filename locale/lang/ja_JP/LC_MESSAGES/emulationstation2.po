@@ -3951,6 +3951,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "テーマ選択"
 
@@ -5945,6 +5968,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION を終了"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "コントローラー＆BLUETOOTH 設定"
 
@@ -6159,6 +6185,3 @@ msgstr[0] "%d 秒前"
 
 #~ msgid "New drive content will be available after games list is refreshed..."
 #~ msgstr "ゲーム リストが更新されると、新しいドライブ コンテンツが利用できるようになります…"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "EMULATIONSTATION を終了"

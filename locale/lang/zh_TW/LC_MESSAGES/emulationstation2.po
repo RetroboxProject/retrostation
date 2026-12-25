@@ -3932,6 +3932,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "佈景主題"
 
@@ -5918,6 +5941,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 幾秒前"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "退出 EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "控制器與藍牙設定"
 
@@ -6142,6 +6168,3 @@ msgstr[0] "%d 幾秒前"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "含有媒體"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "退出 EMULATIONSTATION"

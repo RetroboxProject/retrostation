@@ -3983,6 +3983,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "PACHET TEMATIC"
 
@@ -5998,6 +6021,9 @@ msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ÎNCHIDE EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "SETĂRI CONTROLER ȘI BLUETOOTH"
 
@@ -6248,6 +6274,3 @@ msgstr[2] "acum %d de secunde"
 
 #~ msgid "FORGET A BLUETOOTH DEVICE"
 #~ msgstr "ELIMINĂ UN DISPOZITIV BLUETOOTH"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "ÎNCHIDE EMULATIONSTATION"

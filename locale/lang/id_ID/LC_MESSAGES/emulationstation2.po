@@ -3965,6 +3965,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "SET TEMA"
 
@@ -5955,6 +5978,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "KELUAR EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "PENGATURAN CONTROLLER & BLUETOOTH"
 
@@ -6211,6 +6237,3 @@ msgstr[0] "%d detik lalu"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "MEMILIKI MEDIA"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "KELUAR EMULATIONSTATION"

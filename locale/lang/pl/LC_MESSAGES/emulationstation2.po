@@ -4009,6 +4009,31 @@ msgstr "W PRAWYM GÓRNYM ROGU"
 msgid "TOP LEFT"
 msgstr "W LEWYM GÓRNYM ROGU"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "PRZYCISKI DOKU"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Te na dole ekranu Home. Automatycznie są kolorowe albo jasne z kolorowymi "
+"ikonami, jeśli motyw jest jasny."
+
+msgid "COLORFUL"
+msgstr "KOLOROWE"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "CIEMNE Z KOLOROWYMI IKONAMI"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "CIEMNE Z BIAŁYMI IKONAMI"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "JASNE Z KOLOROWYMI IKONAMI"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "JASNE Z SZARYMI IKONAMI"
+
 msgid "THEME SET"
 msgstr "WYBRANY MOTYW"
 
@@ -6038,6 +6063,9 @@ msgstr[0] "%d sekundę temu"
 msgstr[1] "%d sekundy temu"
 msgstr[2] "%d sekund temu"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "WYJDŹ Z EMULATIONSTATION"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "POŁĄCZENIA"
 
@@ -6645,6 +6673,3 @@ msgstr[2] "%d sekund temu"
 
 #~ msgid "LISTENING NOW"
 #~ msgstr "TERAZ SŁUCHA"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "WYJDŹ Z EMULATIONSTATION"

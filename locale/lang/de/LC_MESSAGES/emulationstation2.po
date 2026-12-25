@@ -4045,6 +4045,31 @@ msgstr "OBEN RECHTS"
 msgid "TOP LEFT"
 msgstr "OBEN LINKS"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "SCHALTFLÄCHEN DES DOCKS"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Die unten in Home. Automatisch sind sie bunt, oder hell mit bunten Symbolen, "
+"wenn das Theme hell ist."
+
+msgid "COLORFUL"
+msgstr "BUNT"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "DUNKEL MIT BUNTEN SYMBOLEN"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "DUNKEL MIT WEISSEN SYMBOLEN"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "HELL MIT BUNTEN SYMBOLEN"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "HELL MIT GRAUEN SYMBOLEN"
+
 msgid "THEME SET"
 msgstr "THEME-SET"
 
@@ -6096,6 +6121,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d Sekunde her"
 msgstr[1] "%d Sekunden her"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION BEENDEN"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "VERBINDUNGEN"
 
@@ -6310,6 +6338,3 @@ msgstr[1] "%d Sekunden her"
 
 #~ msgid "LAUNCH KODI AT BOOT"
 #~ msgstr "KODI BEIM BOOTVORGANG STARTEN"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "EMULATIONSTATION BEENDEN"

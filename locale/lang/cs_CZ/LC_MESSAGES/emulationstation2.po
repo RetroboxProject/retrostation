@@ -3961,6 +3961,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "VYBRANÝ MOTIV"
 
@@ -5968,6 +5991,9 @@ msgstr[0] "%d před sekundou"
 msgstr[1] "%d před sekundami"
 msgstr[2] "%d před sekundami"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "UKONČIT EMULÁTOR"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "NASTAVENÍ HER.OVLADAČE A BLUETOOTH"
 
@@ -6580,6 +6606,3 @@ msgstr[2] "%d před sekundami"
 
 #~ msgid "JUMP ON B"
 #~ msgstr "TLAČÍTKO B = NAHORU"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "UKONČIT EMULÁTOR"

@@ -452,11 +452,28 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 	mTrashIcon->render(trans);
 }
 
-// The color of each circle of the dock, from the palette and in the same tone as the tiles
-static unsigned int dockIconColor(int dock)
+static const unsigned int DOCK_DARK = 0x2A2B32FF, DOCK_LIGHT = 0xF2F2F5FF;
+
+// The colors of a button of the dock: the one of its circle and the one of its icon. Each has its own of the palette, in the same
+// tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "color", or "light-color" in a light theme)
+static std::pair<unsigned int, unsigned int> dockColors(int dock, const std::string& style)
 {
-	static const char* const colors[] = { "royal-blue", "spring-green", "neon-magenta", "electric-violet", "vivid-orange", "vivid-red" };
-	return imagoColor(colors[dock % 6])->dark;
+	// (with the one that it is over a dark circle, where all of them have the same lightness)
+	static const std::pair<const char*, unsigned int> colors[] = {
+		{ "royal-blue", 0x5BA3FEFF }, { "spring-green", 0x4CC76CFF }, { "neon-magenta", 0xDE72ECFF },
+		{ "electric-violet", 0xA685FEFF }, { "vivid-orange", 0xFD9330FF }, { "vivid-red", 0xFB6061FF } };
+	const unsigned int color = imagoColor(colors[dock % 6].first)->dark;
+
+	if (style == "light-color")
+		return { DOCK_LIGHT, color };
+	if (style == "light-gray")
+		return { DOCK_LIGHT, 0x44474FFF };
+	if (style == "dark-white")
+		return { DOCK_DARK, 0xFFFFFFFF };
+	if (style == "dark-color")
+		return { DOCK_DARK, colors[dock % 6].second };
+
+	return { color, 0xFFFFFFFF };
 }
 
 void HomeView::renderDock(const Transform4x4f& trans)
@@ -472,6 +489,10 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
 	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 	const unsigned int shade = (unsigned int)(255.0f * keep);
+
+	std::string style = Settings::getInstance()->getString("DockStyle");
+	if (style.empty())
+		style = lightScheme() ? "light-color" : "color";
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -489,9 +510,10 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		Renderer::setMatrix(trans);
 		drawShadow(cx - d / 2, cy - d / 2, d, d, d / 2);
 
-		// the circle is lighter under the mouse, and more when it is pressed
+		// the circle is lighter under the mouse (or darker, if it is a light one), and more when it is pressed
+		const auto colors = dockColors(i, style);
 		mDockDisc[variant]->setPosition(cx, cy);
-		mDockDisc[variant]->setColorShift(lighter(dockIconColor(i), 0.4f * mDockLight[i]));
+		mDockDisc[variant]->setColorShift(colors.first == DOCK_LIGHT ? Renderer::mixColors(DOCK_LIGHT, 0x000000FF, 0.2f * mDockLight[i]) : lighter(colors.first, 0.4f * mDockLight[i]));
 		mDockDisc[variant]->render(trans);
 
 		// light and shade over the circle
@@ -506,7 +528,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		}
 
 		mDockIcon[i]->setPosition(cx, cy);
-		mDockIcon[i]->setColorShift(0xFFFFFFFF);
+		mDockIcon[i]->setColorShift(colors.second);
 		mDockIcon[i]->render(trans);
 	}
 }

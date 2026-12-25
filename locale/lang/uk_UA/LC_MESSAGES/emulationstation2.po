@@ -3979,6 +3979,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "НАБІР ТЕМ"
 
@@ -5993,6 +6016,9 @@ msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ВИЙТИ З EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ І BLUETOOTH"
 
@@ -6179,6 +6205,3 @@ msgstr[2] "%d секунд тому"
 
 #~ msgid "LAUNCH KODI AT BOOT"
 #~ msgstr "ЗАПУСКАТИ KODI ПРИ ЗАВАНТАЖЕННІ"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "ВИЙТИ З EMULATIONSTATION"

@@ -3930,6 +3930,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "JÒC DE TÈMAS"
 
@@ -5911,6 +5934,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Fa %d segonda"
 msgstr[1] "Fa %d segondas"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "QUITAR EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "PARAMÈTRES DE MANETAS"
 
@@ -6190,6 +6216,3 @@ msgstr[1] "Fa %d segondas"
 
 #~ msgid "UNINSTALL BEZELS"
 #~ msgstr "DESINSTALLAR BEZELS"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "QUITAR EMULATIONSTATION"

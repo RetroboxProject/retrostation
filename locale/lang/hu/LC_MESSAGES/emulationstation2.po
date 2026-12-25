@@ -3978,6 +3978,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "TÉMAVÁLASZTÁS"
 
@@ -5979,6 +6002,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d másodperce"
 msgstr[1] "%d másodperce"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "KONTROLLER BEÁLLÍTÁSOK"
 
@@ -6260,6 +6286,3 @@ msgstr[1] "%d másodperce"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "RENDELKEZIK MÉDIÁVAL"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"

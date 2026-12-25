@@ -4003,6 +4003,31 @@ msgstr "СПРАВА ВВЕРХУ"
 msgid "TOP LEFT"
 msgstr "СЛЕВА ВВЕРХУ"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "КНОПКИ ДОКА"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Кнопки внизу экрана Home. Автоматически они цветные, а если тема светлая — "
+"светлые с цветными значками."
+
+msgid "COLORFUL"
+msgstr "ЦВЕТНЫЕ"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "ТЁМНЫЕ С ЦВЕТНЫМИ ЗНАЧКАМИ"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "ТЁМНЫЕ С БЕЛЫМИ ЗНАЧКАМИ"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "СВЕТЛЫЕ С ЦВЕТНЫМИ ЗНАЧКАМИ"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "СВЕТЛЫЕ С СЕРЫМИ ЗНАЧКАМИ"
+
 msgid "THEME SET"
 msgstr "ТЕМА"
 
@@ -6033,6 +6058,9 @@ msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ВЫЙТИ ИЗ EMULATIONSTATION"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "ПОДКЛЮЧЕНИЯ"
 
@@ -7347,6 +7375,3 @@ msgstr[2] "%d секунд назад"
 
 #~ msgid "sortname"
 #~ msgstr "название для сортировки"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "ВЫЙТИ ИЗ EMULATIONSTATION"

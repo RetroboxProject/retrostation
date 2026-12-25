@@ -3936,6 +3936,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "SET THEMA"
 
@@ -5957,6 +5980,9 @@ msgstr[3] "%d eiliadau yn ôl"
 msgstr[4] "%d eiliadau yn ôl"
 msgstr[5] "%d eiliadau yn ôl"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "GADAEL EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "GOSODIADAU RHEOLYDDION"
 
@@ -6589,6 +6615,3 @@ msgstr[5] "%d eiliadau yn ôl"
 
 #~ msgid "AN ERROR HAS OCCURED"
 #~ msgstr "MAE GWALL WEDI DIGWYDD"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "GADAEL EMULATIONSTATION"

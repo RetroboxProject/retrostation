@@ -3956,6 +3956,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "TEMA INSTILLINGER"
 
@@ -5953,6 +5976,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "AVSLUTT EMULATIONSTATION"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "KONTROLLER & BLUETOOTH INNSTILLINGER"
 
@@ -6191,6 +6217,3 @@ msgstr[1] "%d sekunder siden"
 
 #~ msgid "-10 for auto"
 #~ msgstr "-10 for auto"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "AVSLUTT EMULATIONSTATION"

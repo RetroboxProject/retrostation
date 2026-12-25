@@ -3962,6 +3962,29 @@ msgstr ""
 msgid "TOP LEFT"
 msgstr ""
 
+msgid "BUTTONS OF THE DOCK"
+msgstr ""
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+
+msgid "COLORFUL"
+msgstr ""
+
+msgid "DARK WITH COLORED ICONS"
+msgstr ""
+
+msgid "DARK WITH WHITE ICONS"
+msgstr ""
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr ""
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr ""
+
 msgid "THEME SET"
 msgstr "Sada tém"
 
@@ -5968,6 +5991,9 @@ msgstr[0] "Pred %d sekundou"
 msgstr[1] "Pred %d sekundami"
 msgstr[2] "Pred %d sekundami"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "Ukončiť EmulationStation"
+
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "Nastavenia ovládača a bluetooth"
 
@@ -6275,6 +6301,3 @@ msgstr[2] "Pred %d sekundami"
 #~ "osobitné tlačidlo pre Hotkey, použite tlačidlo Select. Preskočte všetky "
 #~ "tlačidlá/páčky, ktoré nemáte držaním nejakého tlačidla. Stlačte južné "
 #~ "tlačidlo na potvrdenie, ak ste hotoví."
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "Ukončiť EmulationStation"

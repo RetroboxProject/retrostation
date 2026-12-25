@@ -221,6 +221,7 @@ void Settings::setDefaults()
 	mStringMap["HomeView"] = ""; // Home and its sections: on, off, or what the machine asks for (see HomeViewByDefault)
 	mBoolMap["HomeViewByDefault"] = false; // (for the settings of the machine, see setDefaults)
 	mBoolMap["HomeAppsList"] = false;
+	mStringMap["DockStyle"] = ""; // the colors of the buttons of the dock: empty, as the theme (see HomeViewRender)
 	mBoolMap["AppsShowHidden"] = false;
 	mStringMap["TopBarMode"] = "indicators"; // what is at the top of the main screens: indicators (of the frontend), none, or (Android) system: its bar, transparent
 	mStringMap["AppsSort"] = "name"; // order of the drawer: name, name-desc, category, last, most

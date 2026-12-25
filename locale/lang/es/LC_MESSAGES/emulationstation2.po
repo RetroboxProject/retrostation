@@ -4023,6 +4023,31 @@ msgstr "ARRIBA A LA DERECHA"
 msgid "TOP LEFT"
 msgstr "ARRIBA A LA IZQUIERDA"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "BOTONES DEL DOCK"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Los de la parte de abajo de Home. En automático son de colores, o claros con "
+"iconos de colores si el tema es claro."
+
+msgid "COLORFUL"
+msgstr "DE COLORES"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "OSCUROS CON ICONOS DE COLORES"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "OSCUROS CON ICONOS BLANCOS"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "CLAROS CON ICONOS DE COLORES"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "CLAROS CON ICONOS GRISES"
+
 msgid "THEME SET"
 msgstr "TEMA ACTIVO"
 
@@ -6054,6 +6079,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "hace %d segundo"
 msgstr[1] "hace %d segundos"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "SALIR"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "CONEXIONES"
 
@@ -6362,6 +6390,3 @@ msgstr[1] "hace %d segundos"
 #~ msgstr ""
 #~ "PARA ESCRIBIR EL COMANDO DE INICIO PARA '%s' PRESIONE EL BOTÓN DE ESCRITURA Y"
 #~ " LUEGO COLOQUE UNA ETIQUETA EN EL LECTOR NFC"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "SALIR"

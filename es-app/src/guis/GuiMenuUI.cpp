@@ -944,6 +944,10 @@ void GuiMenu::openUISettings()
 
 	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
 
+	if (ViewController::homeEnabled())
+		s->addOptionList(_("BUTTONS OF THE DOCK"), _("The ones at the bottom of Home. In automatic they are colorful, or light with colored icons if the theme is light."),
+			{ { _("AUTO"), "" },{ _("COLORFUL"), "color" },{ _("DARK WITH COLORED ICONS"), "dark-color" },{ _("DARK WITH WHITE ICONS"), "dark-white" },{ _("LIGHT WITH COLORED ICONS"), "light-color" },{ _("LIGHT WITH GRAY ICONS"), "light-gray" } }, "DockStyle", true, nullptr);
+
 	if (!themeSets.empty())
 	{
 		auto selectedSet = themeSets.find(Settings::getInstance()->getString("ThemeSet"));

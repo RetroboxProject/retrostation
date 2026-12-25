@@ -4023,6 +4023,31 @@ msgstr "EN HAUT À DROITE"
 msgid "TOP LEFT"
 msgstr "EN HAUT À GAUCHE"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "BOUTONS DU DOCK"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Ceux du bas de Home. En automatique, ils sont colorés, ou clairs avec des "
+"icônes colorées si le thème est clair."
+
+msgid "COLORFUL"
+msgstr "COLORÉS"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "SOMBRES AVEC ICÔNES COLORÉES"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "SOMBRES AVEC ICÔNES BLANCHES"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "CLAIRS AVEC ICÔNES COLORÉES"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "CLAIRS AVEC ICÔNES GRISES"
+
 msgid "THEME SET"
 msgstr "PACK DE THÈMES"
 
@@ -6065,6 +6090,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Il y a %d seconde"
 msgstr[1] "Il y a %d secondes"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "QUITTER EMULATIONSTATION"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "CONNEXIONS"
 
@@ -6295,6 +6323,3 @@ msgstr[1] "Il y a %d secondes"
 
 #~ msgid "Building image cache"
 #~ msgstr "Génération du cache d’images"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "QUITTER EMULATIONSTATION"

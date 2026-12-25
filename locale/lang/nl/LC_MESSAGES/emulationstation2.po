@@ -4031,6 +4031,31 @@ msgstr "RECHTSBOVEN"
 msgid "TOP LEFT"
 msgstr "LINKSBOVEN"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "KNOPPEN VAN HET DOCK"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Die onderaan Home. Automatisch zijn ze gekleurd, of licht met gekleurde "
+"pictogrammen als het thema licht is."
+
+msgid "COLORFUL"
+msgstr "GEKLEURD"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "DONKER MET GEKLEURDE PICTOGRAMMEN"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "DONKER MET WITTE PICTOGRAMMEN"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "LICHT MET GEKLEURDE PICTOGRAMMEN"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "LICHT MET GRIJZE PICTOGRAMMEN"
+
 msgid "THEME SET"
 msgstr "THEMA SET"
 
@@ -6069,6 +6094,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION STOPPEN"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "VERBINDINGEN"
 
@@ -6289,6 +6317,3 @@ msgstr[1] "%d secondes geleden"
 #~ msgstr ""
 #~ "Laad de nieuwste savestate bij het starten van het spel en de savestate bij "
 #~ "het afsluiten van het spel."
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "EMULATIONSTATION STOPPEN"

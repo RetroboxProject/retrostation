@@ -4025,6 +4025,31 @@ msgstr "A DALT A LA DRETA"
 msgid "TOP LEFT"
 msgstr "A DALT A L'ESQUERRA"
 
+msgid "BUTTONS OF THE DOCK"
+msgstr "BOTONS DEL DOCK"
+
+msgid ""
+"The ones at the bottom of Home. In automatic they are colorful, or light with"
+" colored icons if the theme is light."
+msgstr ""
+"Els de la part de baix de Home. En automàtic són de colors, o clars amb "
+"icones de colors si el tema és clar."
+
+msgid "COLORFUL"
+msgstr "DE COLORS"
+
+msgid "DARK WITH COLORED ICONS"
+msgstr "FOSCOS AMB ICONES DE COLORS"
+
+msgid "DARK WITH WHITE ICONS"
+msgstr "FOSCOS AMB ICONES BLANQUES"
+
+msgid "LIGHT WITH COLORED ICONS"
+msgstr "CLARS AMB ICONES DE COLORS"
+
+msgid "LIGHT WITH GRAY ICONS"
+msgstr "CLARS AMB ICONES GRISES"
+
 msgid "THEME SET"
 msgstr "TEMA ESTABLERT"
 
@@ -6053,6 +6078,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
 
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "SORTIR D’EMULATIONSTATION"
+
 #~ msgid "CONNECTIONS"
 #~ msgstr "CONNEXIONS"
 
@@ -6316,6 +6344,3 @@ msgstr[1] "fa %d segons"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "TÉ CONTINGUTS"
-
-#~ msgid "QUIT EMULATIONSTATION"
-#~ msgstr "SORTIR D’EMULATIONSTATION"
