@@ -3,4 +3,6 @@
     <string name="app_name">RetroStation</string>
     <string name="power_menu_service_label">RetroStation power menu</string>
     <string name="power_menu_service_description">Lets the power button of the home screen show the power menu of Android (power off, restart). It does not read the screen or anything you do.</string>
+    <string name="keep_alive_channel">Home screen</string>
+    <string name="keep_alive_notification">RetroStation is waiting for you</string>
 </resources>

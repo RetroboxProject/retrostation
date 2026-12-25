@@ -73,7 +73,7 @@ class StationActivity : SDLActivity() {
             (if (previous == null) "none" else "#${previous.id} (finishing=${previous.isFinishing}, destroyed=${previous.isDestroyed})"))
 
         // Android starts the home activity of a task of its own kind, and does not reuse for it one that was started
-        // any other way (am start, an icon): a second StationActivity then comes while the first lives, and SDL can
+        // any other way (am start, or before it was the home app; for the icon see LaunchActivity): a second StationActivity then comes while the first lives, and SDL can
         // host a single frontend per process ("Android only supports one window", then a crash). The way out is a
         // clean start: the system starts the home activity again in a new process (the games are other apps and stay).
         if (previous != null && !previous.isDestroyed) {
@@ -91,6 +91,7 @@ class StationActivity : SDLActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             mSurface?.setSurfaceLifecycle(SurfaceView.SURFACE_LIFECYCLE_FOLLOWS_ATTACHMENT)
         }
+        KeepAliveService.start(this)
         Bridge.attachActivity(this)
         WidgetHost.attach(this)
         MediaGate.start(this)

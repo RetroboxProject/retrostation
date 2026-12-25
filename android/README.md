@@ -94,6 +94,8 @@ Fonts differ from the desktop build:
 | --- | --- |
 | `app/src/main/AndroidManifest.xml` | `HOME` + `DEFAULT` + `LAUNCHER` intent filter, package visibility (`<queries>`), storage permission |
 | `.../StationApp.kt` | Lives as long as the process: attaches the bridge, follows installs and removals, trims the icon cache |
+| `.../LaunchActivity.kt` | What the icon opens: starts `StationActivity` as the home button does |
+| `.../KeepAliveService.kt` | Keeps the process while a game is in front |
 | `.../StationActivity.kt` | `SDLActivity` subclass. Passes `--home <dir>` to `SDL_main()` |
 | `.../AppCatalog.kt` | The launcher apps and their icons, asked to `PackageManager` on demand (list cached per version, icons in an LRU cache in memory) |
 | `.../IntentLauncher.kt` | Runs `android-launch` and `android-am` commands as Intents (no shell involved) |
@@ -280,13 +282,20 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the
     emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice). Without root, a
     session older than 12 hours is dropped; with root its process says whether it is still open.
-  - There is no notification: the play time comes from the usage events.
-- **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
-  home button). Android puts the home activity of the system and an activity started any other way (`am start`, Run
-  in Android Studio, an icon) in different kinds of task and does not reuse one for the other, so the home button
-  would start a second `StationActivity` in the process, and SDL hosts one. When that happens (a second `onCreate`
-  while the first lives) the process is restarted at once and the system starts the home app again: it shows in the
-  log as `A second StationActivity ...`. The games are other apps and stay open.
+  - The play time needs no notification: it comes from the usage events. The one of `KeepAliveService` is for staying in memory (below).
+- **Staying there behind a game:** the frontend must be as it was on the way back, and not start again. Three things end it:
+  - *Memory.* What is behind a game is among the first to go when it asks for memory (a home app goes after the other apps, but
+    it goes). `KeepAliveService`, a foreground service that does nothing, keeps the process among the last ones. Android wants a
+    notification for it: it is the most silent one (Android 11 and 12 show it folded; from 13 on it is not seen, as the app does not ask for
+    the permission). Behind another app nothing of the frontend runs: SDL stops the main thread, and the watchers are paused.
+  - *A second activity.* Android puts the home activity of the system and an activity started any other way in different
+    kinds of task and does not reuse one for the other, so the home button would start a second `StationActivity` in the
+    process, and SDL hosts one. The icon of the app opens `LaunchActivity`, which starts the frontend as the home button does when it
+    is the home app. What is left is `am start`, Run in Android Studio, and making it the home app while it is open: the process is then restarted
+    at once (the log says `A second StationActivity ...`), only that time. For development, `android/scripts/restart-as-home.sh` ends the app and presses the home button.
+  - *A change of the configuration* that the manifest does not list in `configChanges`: Android would make the activity again.
+  - To know which one it was: `adb shell dumpsys activity exit-info org.retrobox.retrostation` (why Android says that each process ended:
+    `LOW_MEMORY`, `CRASH_NATIVE`, `SIGNALED`...) and, for a crash, `adb logcat -b crash -d`.
 - **Home button:** with this app as the home app, the home button of Android comes back to it from any
   emulator (`StationActivity.onNewIntent`). Menu > SYSTEM SETTINGS > ANDROID > HOME APP asks to make it so (the dialog of the
   system, or the settings of the home app when there is none).

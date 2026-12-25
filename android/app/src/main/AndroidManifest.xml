@@ -26,6 +26,10 @@
     <!-- Bringing it back to the front (its task is moved, see IntentLauncher) -->
     <uses-permission android:name="android.permission.REORDER_TASKS" />
 
+    <!-- Staying there while a game is in front (see KeepAliveService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <!-- Package visibility (Android 11+): lets PackageManager list the apps that have a launcher
          icon, without the broad QUERY_ALL_PACKAGES permission. -->
     <queries>
@@ -72,9 +76,31 @@
                 android:resource="@xml/power_menu_service" />
         </service>
 
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="The home screen stays in memory while a game is in front of it" />
+        </service>
+
+        <!-- The icon of the app, that starts the one below as it has to be started -->
+        <activity
+            android:name=".LaunchActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- HOME + DEFAULT is what makes Android offer this activity as a home app
-             (Settings > Apps > Default apps > Home app). LAUNCHER keeps it startable
-             while another launcher is still the default. -->
+             (Settings > Apps > Default apps > Home app). It takes every change of the configuration itself:
+             the ones that are not here would make Android start it again. -->
         <activity
             android:name=".StationActivity"
             android:exported="true"
@@ -83,12 +109,11 @@
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="false"
             android:theme="@style/StationTheme"
-            android:configChanges="keyboardHidden|keyboard|orientation|screenSize|screenLayout|uiMode|navigation|density|smallestScreenSize|layoutDirection|colorMode|locale|fontScale">
+            android:configChanges="keyboardHidden|keyboard|orientation|screenSize|screenLayout|uiMode|navigation|density|smallestScreenSize|layoutDirection|colorMode|locale|fontScale|fontWeightAdjustment|grammaticalGender|touchscreen|mcc|mnc">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
     </application>

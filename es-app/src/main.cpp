@@ -1138,6 +1138,7 @@ int main(int argc, char* argv[])
 				{
 					leftAt = SDL_GetTicks();
 					AndroidEmulators::onBackground();
+					WatchersManager::pause(); // (nobody sees the battery and the network)
 					releaseResourcesInBackground(&window);
 					continue;
 				}
@@ -1158,6 +1159,7 @@ int main(int argc, char* argv[])
 					Settings::setSystemAnimationsOff(AndroidBridge::animationsOff());
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
+					WatchersManager::resume();
 					continue;
 				}
 #endif
