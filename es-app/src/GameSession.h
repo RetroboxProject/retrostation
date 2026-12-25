@@ -77,7 +77,7 @@ public:
 	static HotkeyShortcut hotkeyShortcut(const SDL_Event& event);
 
 	// Asks the running game to quit, from wherever ES is (a no-op without a session)
-	static void closeGame();
+	static void closeGame(Window* window);
 
 	// Asks whether to close the running game, and closes it on a yes
 	static void confirmClose(Window* window);

@@ -249,8 +249,9 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     be deleted) until the system says that the emulator closed, or another game is started. The type of the
     event for the end of an activity is not in the public list of constants (24): the log (`AndroidEmulators: ...
     was in front ... (events: ...)`) shows which ones the system gives.
-  - Without it, the time this app spent behind another one counts (SDL's background and foreground events),
-    and the game is over when the frontend is back.
+    The end of an activity that is already behind another (the first screen of an emulator) is not the end of the game.
+  - Without it, the time this app spent behind the emulator counts (SDL's background and foreground events),
+    and (without root) the game is over when the frontend is back.
   - A session of less than 10 seconds is not counted: it is a launch that did not work.
   - **Two modes.** Android does not let an app see or end another one, so what the frontend can do depends on root:
     - *Without root* it starts the game and forgets it: nothing marks a game as open in the lists, there is no
@@ -261,15 +262,24 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
     - *With root*, switched on in the settings (SYSTEM SETTINGS > ANDROID > **ROOT MODE**, `AndroidRootMode`, off by default;
       the first time it is used the app asks root with `su -c id`, so the root manager asks the user, and a refusal
       leaves the mode off) the emulator is followed as on the desktop:
-      `AndroidEmulators::isOpen` is true while it has a process, so the game is marked in the lists, the Now playing
+      `AndroidEmulators::isOpen` is true while it is open, so the game is marked in the lists, the Now playing
       tile and screen exist, the info of the open game offers Resume and Close, and starting another game asks
-      first (QUIT IT AND START THE NEW ONE?), ends the emulator (`su -c "am force-stop"`) and starts the new one a
-      second later. The process is asked for every 3 s (`su -c "pidof"` on a thread of its own); when it has none
-      the game is over: its time is added and the session is dropped.
+      first (QUIT IT AND START THE NEW ONE?). Root is asked for at the start, and again with a launch if it was
+      refused (when the device starts, the root manager may not be ready yet).
+      - **Open** is to have a process (`ps`, also one with a name of its own, as `package:something`) and a task (`am
+        stack list`): Android keeps the process of an app that was closed for a while. It is asked for every 3 s, on a
+        thread of its own, and nothing else ends the game: the usage access only counts the time.
+      - **Closing** (`am force-stop`) waits until the process is gone (`android-stop`).
+      - **Every launch is a fresh one** (`android-fresh`): the emulator that is going to play is closed first if it was
+        open, whoever opened it. RetroArch with a game does not take another: up to 1.21 it starts it in the same
+        process and hangs, and since 1.22 it closes itself.
+      - To see what the frontend sees: `su -c 'ps -A -o NAME | grep retroarch; am stack list'`, and the log
+        (`AndroidEmulators: ...`, `Stop ... as root`).
   - The open game is kept in `android_session.txt` (in the user folder of the frontend: system, path, package, launch
     time, seconds counted). The system may end the frontend while the emulator goes on (and the activity ends the
     process when it is destroyed): the next start (`AndroidEmulators::restore`) finds the game again, adds the time the
-    emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice). A session older than 12 hours is dropped.
+    emulator was in front meanwhile (read from the usage events since the launch, so nothing is counted twice). Without root, a
+    session older than 12 hours is dropped; with root its process says whether it is still open.
   - There is no notification: the play time comes from the usage events.
 - **Starting it by hand (development):** run `android/scripts/restart-as-home.sh` (it ends the app and presses the
   home button). Android puts the home activity of the system and an activity started any other way (`am start`, Run

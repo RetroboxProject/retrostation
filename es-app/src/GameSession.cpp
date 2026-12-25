@@ -753,12 +753,17 @@ void GameSession::pollLauncher()
 	showClosingPopup(sCurrent->data.window, _("CLOSING GAME..."));
 }
 
-void GameSession::closeGame()
+void GameSession::closeGame(Window* window)
 {
+	const auto failed = [window] { window->pushGui(new GuiMsgBox(window, _("THE RUNNING GAME DID NOT QUIT"), _("OK"), nullptr, ICON_ERROR)); };
+
 #ifdef __ANDROID__
-	if (AndroidEmulators::close())
+	if (AndroidEmulators::isOpen())
 	{
-		ViewController::get()->resumeMusic();
+		if (AndroidEmulators::close())
+			ViewController::get()->resumeMusic();
+		else
+			failed();
 		return;
 	}
 #endif
@@ -767,7 +772,7 @@ void GameSession::closeGame()
 		return;
 
 	LOG(LogInfo) << "Closing the running game";
-	quitThen(nullptr, nullptr);
+	quitThen(nullptr, failed);
 }
 
 void GameSession::confirmClose(Window* window)
@@ -789,7 +794,7 @@ void GameSession::confirmClose(Window* window)
 
 	asking = true;
 	window->pushGui(new GuiMsgBox(window, (runningIsApp() ? _("CLOSE THE RUNNING APP?") : _("CLOSE THE RUNNING GAME?")) + "\r\n" + runningGameName(),
-		_("YES"), [] { asking = false; closeGame(); },
+		_("YES"), [window] { asking = false; closeGame(window); },
 		_("NO"), [] { asking = false; }));
 }
 
@@ -884,9 +889,9 @@ bool GameSession::quitThen(std::function<void()> then, std::function<void()> fai
 #ifdef __ANDROID__
 	if (AndroidEmulators::isOpen())
 	{
-		AndroidEmulators::closeAndWait();
-		if (then)
-			then();
+		const auto& next = AndroidEmulators::close() ? then : failed;
+		if (next)
+			next();
 		return true;
 	}
 #endif
@@ -972,7 +977,7 @@ bool GameSession::start(Data&&, const Utils::Platform::ProcessStartInfo&) { retu
 bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }
 bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
 GameSession::HotkeyShortcut GameSession::hotkeyShortcut(const SDL_Event&) { return HotkeyShortcut::None; }
-void GameSession::closeGame() {}
+void GameSession::closeGame(Window*) {}
 void GameSession::confirmClose(Window*) {}
 void GameSession::pollLauncher() {}
 bool GameSession::focusGraceActive() { return false; }

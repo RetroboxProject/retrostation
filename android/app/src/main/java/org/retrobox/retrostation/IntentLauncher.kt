@@ -19,8 +19,11 @@ import android.view.InputDevice
  *   android-launch <component>   starts an app by its component, "package/Activity" (see AppCatalog)
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
- *   android-kill <package>       ends the app that is behind (with root: force-stop; without it the system may ignore it)
- *   android-alive <package>       asks (as root) whether the app has a process: OK yes, NOT_FOUND no, FAILED if it cannot be known
+ *   android-fresh <command>      one of the two above, as root and with the app closed first if it was open: most emulators do not take
+ *                                another game while they have one (RetroArch closes itself, or hangs)
+ *   android-kill <package>       asks the system to end the app that is behind (it may ignore it)
+ *   android-stop <package>       ends the app as root, and waits until it is gone: FAILED if it is not
+ *   android-alive <package>      asks (as root) whether the app is open: OK yes, NOT_FOUND no, FAILED if it cannot be known
  *   android-rebooter             opens the Switchroot Android Rebooter (org.switchroot.rebooter), if it is installed
  *   android-power-dialog         shows the power menu of Android (through the accessibility service, see PowerMenuService)
  *   android-permission <name>    OK when the user has given it (see Permissions); with "ask" after the name, opens where it is given
@@ -100,6 +103,9 @@ class IntentLauncher(private val context: Context) {
         if (words[0] == COMMAND_KILL) {
             return kill(args.firstOrNull())
         }
+        if (words[0] == COMMAND_STOP) {
+            return stop(args.firstOrNull())
+        }
         if (words[0] == COMMAND_ALIVE) {
             return alive(args.firstOrNull())
         }
@@ -133,16 +139,24 @@ class IntentLauncher(private val context: Context) {
             return installed(args)
         }
 
+        val fresh = words[0] == COMMAND_FRESH
+        val command = if (fresh) args else words
         val romUris = ArrayList<Uri>()
-        val intent: Intent? = when (words[0]) {
-            COMMAND_LAUNCH -> intentForComponent(args)
-            COMMAND_AM -> AmArguments.parse(args, romUris)
+        val intent: Intent? = when (command.firstOrNull()) {
+            COMMAND_LAUNCH -> intentForComponent(command.drop(1))
+            COMMAND_AM -> AmArguments.parse(command.drop(1), romUris)
             else -> {
-                Log.e(TAG, "Unknown command: ${words[0]}")
+                Log.e(TAG, "Unknown command: $command")
                 null
             }
         }
-        return if (intent == null) FAILED else start(intent, romUris)
+        if (intent == null) {
+            return FAILED
+        }
+        if (fresh) {
+            stop(intent.component?.packageName ?: intent.`package`)
+        }
+        return start(intent, romUris)
     }
 
     private fun permission(args: List<String>): Int {
@@ -243,9 +257,9 @@ class IntentLauncher(private val context: Context) {
     }
 
     /**
-     * Brings an app that is running to the front as it was left. Its task is moved: opening the app by its icon puts its
+     * Brings an app that is open to the front as it was left. Its task is moved: opening the app by its icon puts its
      * first screen over the game in the emulators whose game is another activity. The icon is for when the task cannot be
-     * known (it takes root).
+     * known. NOT_FOUND when the app is not open any more: there is no game to go back to.
      */
     private fun resume(packageName: String?): Int {
         if (packageName.isNullOrEmpty()) {
@@ -253,7 +267,10 @@ class IntentLauncher(private val context: Context) {
         }
 
         return try {
-            val task = taskOf(packageName)
+            val task = openTaskOf(packageName)
+            if (task == CLOSED) {
+                return NOT_FOUND
+            }
             if (task != null) {
                 (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).moveTaskToFront(task, 0)
             } else {
@@ -272,33 +289,36 @@ class IntentLauncher(private val context: Context) {
     }
 
     /**
-     * The task of an app, the one used last, or null. As root: "am stack list" has a line for each task, as
-     * "taskId=12: package/.Activity bounds=..."
+     * The task in which an app is open, the one used last (as root); [CLOSED] when it is not, null when it cannot be known.
+     *
+     * It is open when it has a process and a task. A process alone is one that Android keeps for a while after the app was
+     * closed, and a task alone is one whose app was ended. The process may have a name of its own ("package:something").
+     * "am stack list" has a line for each task, as "taskId=12: package/.Activity bounds=..."
      */
-    private fun taskOf(packageName: String): Int? {
-        val tasks = RootShell.run("am stack list", ROOT_TIMEOUT_SECONDS)?.second ?: return null
-        return Regex("taskId=(\\d+): ${Regex.escape(packageName)}/").find(tasks)?.groupValues?.get(1)?.toIntOrNull()
+    private fun openTaskOf(packageName: String): Int? {
+        val output = asRoot(packageName) { "if ${hasProcess(it)}; then am stack list; else echo $NO_PROCESS; fi" }?.second ?: return null
+        if (output.contains(NO_PROCESS)) {
+            return CLOSED
+        }
+        if (!output.contains("taskId=")) {
+            return null
+        }
+        return Regex("taskId=(\\d+): ${Regex.escape(packageName)}/").find(output)?.groupValues?.get(1)?.toIntOrNull() ?: CLOSED
     }
 
-    /**
-     * Ends the processes of an app that is behind (the permission KILL_BACKGROUND_PROCESSES is a normal one). The
-     * system does it when it likes: an app that is in front is not touched.
-     */
+    /** The shell condition that an app has a process. */
+    private fun hasProcess(packageName: String): String = "ps -A -o NAME | grep -qE '^${packageName.replace(".", "\\.")}(:|$)'"
+
+    /** Asks the system to end the processes of an app that is behind: it does it when it likes, and only those of an app that is not in front. */
     private fun kill(packageName: String?): Int {
         if (packageName.isNullOrEmpty()) {
             return FAILED
         }
 
-        // With root the app is stopped for good (what "am force-stop" does). The system ignores the other way for an
-        // emulator that has just been left: its process stays and the next game finds it still running.
-        if (forceStopAsRoot(packageName)) {
-            return OK
-        }
-
         return try {
             val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             manager.killBackgroundProcesses(packageName)
-            Log.i(TAG, "Asked the system to end $packageName (without root it may not do it)")
+            Log.i(TAG, "Asked the system to end $packageName (it may not do it)")
             OK
         } catch (e: SecurityException) {
             Log.e(TAG, "Not allowed to end $packageName", e)
@@ -306,11 +326,17 @@ class IntentLauncher(private val context: Context) {
         }
     }
 
-    /** Stops the app as root, with "am force-stop". False when there is no root, it was not granted, or it failed. */
-    private fun forceStopAsRoot(packageName: String): Boolean {
-        val result = asRoot("am force-stop", packageName) ?: return false
-        Log.i(TAG, "Stopped $packageName as root: ${if (result.first == 0) "done" else "failed (${result.first}) ${result.second}"}")
-        return result.first == 0
+    /**
+     * Ends an app as root ("am force-stop") and waits until it has no process: what is started while the old one is on its
+     * way out goes to it, and is lost with it. OK at once when it was not running, FAILED if it is still there at the end.
+     */
+    private fun stop(packageName: String?): Int {
+        val result = asRoot(packageName ?: return FAILED) {
+            "if ${hasProcess(it)}; then am force-stop $it; i=0; " +
+                "while ${hasProcess(it)} && [ \$i -lt $STOP_CHECKS ]; do sleep 0.05; i=\$((i+1)); done; fi; ! { ${hasProcess(it)}; }"
+        }
+        Log.i(TAG, "Stop $packageName as root: ${if (result?.first == 0) "gone" else "failed $result"}")
+        return if (result?.first == 0) OK else FAILED
     }
 
     /** OK when this app can run commands as root: it asks the root manager, which may show its question to the user. */
@@ -321,32 +347,20 @@ class IntentLauncher(private val context: Context) {
         return if (granted) OK else FAILED
     }
 
-    /** Whether the app has a process (as root, "pidof"): OK, NOT_FOUND when it has none, FAILED when it cannot be known. */
-    private fun alive(packageName: String?): Int {
-        if (packageName.isNullOrEmpty()) {
-            return FAILED
-        }
-
-        val result = asRoot("pidof", packageName) ?: return FAILED
-        return when {
-            result.first == 0 && result.second.isNotEmpty() -> OK
-            result.first == 1 -> NOT_FOUND // pidof: no process with that name
-            else -> FAILED
-        }
+    /** Whether the app is open (see [openTaskOf]): OK, NOT_FOUND when it is not, FAILED when it cannot be known. */
+    private fun alive(packageName: String?): Int = when (openTaskOf(packageName ?: return FAILED)) {
+        null -> FAILED
+        CLOSED -> NOT_FOUND
+        else -> OK
     }
 
     /**
-     * Runs "<tool> <packageName>" as root, in the shell that is kept open (see RootShell), and returns the exit code
-     * and the output, or null when there is no root, it was not granted or it did not answer in time. The package name
-     * goes into a shell command: only what a package name can have is accepted.
+     * Runs a command about an app as root, in the shell that is kept open (see RootShell), and returns the exit code and the
+     * output, or null when there is no root, it was not granted or it did not answer in time. The package name goes into a
+     * shell command: only what a package name can have is accepted.
      */
-    private fun asRoot(tool: String, packageName: String): Pair<Int, String>? {
-        if (!PACKAGE_NAME.matches(packageName)) {
-            return null
-        }
-
-        return RootShell.run("$tool $packageName", ROOT_TIMEOUT_SECONDS)
-    }
+    private fun asRoot(packageName: String, command: (String) -> String): Pair<Int, String>? =
+        if (PACKAGE_NAME.matches(packageName)) RootShell.run(command(packageName), ROOT_TIMEOUT_SECONDS) else null
 
     private fun intentForComponent(args: List<String>): Intent? {
         val flat = args.firstOrNull()
@@ -398,7 +412,9 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_LAUNCH = "android-launch"
         const val COMMAND_AM = "android-am"
         const val COMMAND_RESUME = "android-resume"
+        const val COMMAND_FRESH = "android-fresh"
         const val COMMAND_KILL = "android-kill"
+        const val COMMAND_STOP = "android-stop"
         const val COMMAND_ROOT_TEST = "android-root-test"
         const val COMMAND_REBOOTER = "android-rebooter"
         const val COMMAND_POWER_DIALOG = "android-power-dialog"
@@ -422,6 +438,9 @@ class IntentLauncher(private val context: Context) {
         const val UP_TO_DATE = 4
 
         private const val TAG = "RetroStation"
+        private const val CLOSED = -1
+        private const val NO_PROCESS = "NO_PROCESS"
+        private const val STOP_CHECKS = 40 // (some 3 seconds)
         private const val ROOT_TIMEOUT_SECONDS = 10L
         private const val ROOT_ANSWER_TIMEOUT_SECONDS = 30L // the user has to answer the root manager
         private val PACKAGE_NAME = Regex("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+")

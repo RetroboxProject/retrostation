@@ -62,8 +62,8 @@ namespace AndroidBridge
 	// The user gave the app the usage access of the system
 	bool hasUsageAccess();
 
-	// What happened to the activities of a package since a time (milliseconds, wall clock): pairs of (type of
-	// the event, its time), oldest first. The types are the numbers of UsageEvents.Event (1 resumed,
+	// What happened to the activities of a package since a time (milliseconds, wall clock): threes of (type of
+	// the event, its time, a number for the activity), oldest first. The types are the numbers of UsageEvents.Event (1 resumed,
 	// 2 paused, 23 stopped, 24 destroyed). Empty without the access.
 	std::vector<long long> usageEvents(const std::string& packageName, long long sinceMillis);
 

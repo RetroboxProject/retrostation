@@ -192,7 +192,7 @@ object Bridge {
         return UsageAccess.hasAccess(current)
     }
 
-    /** What happened to the activities of a package since a time: (type, time) pairs, see UsageAccess.events. */
+    /** What happened to the activities of a package since a time: (type, time, activity) threes, see UsageAccess.events. */
     @JvmStatic
     fun usageEvents(packageName: String, sinceMillis: Long): LongArray {
         val current = context ?: return LongArray(0)

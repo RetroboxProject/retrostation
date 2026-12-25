@@ -48,12 +48,14 @@ namespace AndroidEmulators
 	//  - With it, the emulator's own time in front is read from the system and added to the time played of the
 	//    game (and sent to RomM), now and each time this is called; the game stays open until the system says
 	//    that the emulator closed. A session under 10 seconds in front is a launch that did not work.
-	//  - Without it, the game is over here and the time away from this app is what counts (also from 10 seconds).
+	//  - Without it, the time away from this app is what counts (also from 10 seconds).
+	// With root (see canClose) the game is over when its emulator is not open. Without it, when the usage access says that the
+	// emulator closed, or here if there is none.
 	void onForeground();
 
 	// At the start of this app, once the games are loaded: a game that was open when it ended (the emulator is
 	// another app and goes on) is open again, and the time that the emulator was in front meanwhile is added.
-	// Only with the usage access.
+	// Only with the usage access or the root mode. It is also where root is asked for, if the mode is on.
 	void restore();
 
 	// Asks the system now and then while a game is open (with the usage access), so the end of the emulator
@@ -79,10 +81,8 @@ namespace AndroidEmulators
 	// Brings the emulator of the open game to the front. If it cannot be done the game is over, and it is false
 	bool resume();
 
-	// Closes the open game and waits a moment, so that the next one does not find the emulator still alive
-	void closeAndWait();
-
-	// Asks the system to end the emulator of the open game (what was played is added first). False when no game is open.
+	// Ends the emulator of the open game (what was played is added first). With root it is gone when this returns, or it is false
+	// and the game is still open; without it the system is asked to, and it may not do it. False too when no game is open.
 	bool close();
 }
 

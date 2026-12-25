@@ -33,9 +33,9 @@ object UsageAccess {
     }
 
     /**
-     * What happened to the activities of [packageName] since [sinceMillis] (wall clock), oldest first, as
-     * pairs: the type of the event (the numbers of UsageEvents.Event, those that have no constant included)
-     * and its time. Empty without the access.
+     * What happened to the activities of [packageName] since [sinceMillis] (wall clock), oldest first, in
+     * threes: the type of the event (the numbers of UsageEvents.Event, those that have no constant included),
+     * its time and which activity it was (a number for each one). Empty without the access.
      */
     fun events(context: Context, packageName: String, sinceMillis: Long): LongArray {
         if (!hasAccess(context)) {
@@ -44,14 +44,20 @@ object UsageAccess {
         val manager = context.getSystemService(UsageStatsManager::class.java) ?: return LongArray(0)
 
         val found = ArrayList<Long>()
+        val activities = ArrayList<String>()
         try {
             val events = manager.queryEvents(sinceMillis, System.currentTimeMillis())
             val event = UsageEvents.Event()
             while (events.hasNextEvent()) {
                 events.getNextEvent(event)
                 if (event.packageName == packageName) {
+                    val activity = event.className ?: ""
+                    if (activity !in activities) {
+                        activities += activity
+                    }
                     found += event.eventType.toLong()
                     found += event.timeStamp
+                    found += activities.indexOf(activity).toLong()
                 }
             }
         } catch (e: SecurityException) {
