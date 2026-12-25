@@ -24,7 +24,7 @@ pre-release: see `CI.md`, "Android APKs", for the signing key and the command li
 `scripts/install-android-studio.sh` installs Android Studio on Debian from Google's tarball, for
 those who do not use JetBrains Toolbox.
 
-The first start lists what the app needs (`GuiAndroidSetup.cpp`, also in System settings): the permissions, the
+The first start lists what the app needs (`GuiAndroidSetup.cpp`, also in General settings): the permissions, the
 folder of the ROMs and the data folder (music, themes and wallpapers: `~/.local/share/retrobox` on Linux; it has a
 `.nomedia`, so the gallery does not show what is in it). Both folders are opened by their path from C++, which on
 Android 11+ needs "all files access": the permission for one folder that the picker of the system gives is only for
@@ -244,7 +244,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   system and of a game have it too (`GuiMenu::popSpecificConfigurationGui`). The options that Retrobox's launcher passes on
   to the emulators are not there: on Android there is no launcher (`ApiSystem::hasLauncherSettings`).
 - **Time played, and running games:** the emulator runs as another app, so there is no process to follow.
-  - With the **usage access** (menu > SYSTEM SETTINGS > ANDROID > USAGE ACCESS opens the settings of the system where the user
+  - With the **usage access** (menu > GENERAL SETTINGS > ANDROID > USAGE ACCESS opens the settings of the system where the user
     gives it; `UsageAccess.kt`), the system tells when the activities of the emulator (its package, taken from the
     intent that started it) were in front. That time, and only that, is added to the time played of the game each
     time the frontend comes back and while it is in front (every 5 seconds). The game stays *running* (it cannot
@@ -261,7 +261,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
       played is on the **Play again** tile, and the next game is just started. An emulator that keeps its game when it
       is started again would keep it (RetroArch is told to quit when it loses the focus, `-e QUITFOCUS true`, so it
       does not). Pressing a game shows its info first (the setting `GameInfoOnPress` is on by default on Android).
-    - *With root*, switched on in the settings (SYSTEM SETTINGS > ANDROID > **ROOT MODE**, `AndroidRootMode`, off by default;
+    - *With root*, switched on in the settings (GENERAL SETTINGS > ANDROID > **ROOT MODE**, `AndroidRootMode`, off by default;
       the first time it is used the app asks root with `su -c id`, so the root manager asks the user, and a refusal
       leaves the mode off) the emulator is followed as on the desktop:
       `AndroidEmulators::isOpen` is true while it is open, so the game is marked in the lists, the Now playing
@@ -297,7 +297,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   - To know which one it was: `adb shell dumpsys activity exit-info org.retrobox.retrostation` (why Android says that each process ended:
     `LOW_MEMORY`, `CRASH_NATIVE`, `SIGNALED`...) and, for a crash, `adb logcat -b crash -d`.
 - **Home button:** with this app as the home app, the home button of Android comes back to it from any
-  emulator (`StationActivity.onNewIntent`). Menu > SYSTEM SETTINGS > ANDROID > HOME APP asks to make it so (the dialog of the
+  emulator (`StationActivity.onNewIntent`). Menu > GENERAL SETTINGS > ANDROID > HOME APP asks to make it so (the dialog of the
   system, or the settings of the home app when there is none).
 - **Changing the catalog:** the generated `es_systems.cfg` is written again when the catalog version changes.
 

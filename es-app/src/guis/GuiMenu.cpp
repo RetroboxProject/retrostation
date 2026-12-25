@@ -58,10 +58,6 @@
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiWifi.h"
 #include "guis/GuiBluetoothPair.h"
-#if defined(HAVE_NETWORKMANAGER)
-#include "guis/GuiNetworkSettings.h"
-#include "NetworkManagerClient.h"
-#endif
 #include "guis/GuiBluetoothDevices.h"
 #include "scrapers/ThreadedScraper.h"
 #include "FileSorts.h"
@@ -204,17 +200,12 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	{
 		addEntry(_("GAME SETTINGS"), true, [this] { openGamesSettings(); }, "iconGames");
 		addEntry(_("USER INTERFACE SETTINGS"), true, [this] { openUISettings(); }, "iconUI");
-		addEntry(GuiControllersSettings::getControllersSettingsLabel(), true, [window] { GuiControllersSettings::openControllersSettings(window); }, "iconControllers");
+		addEntry(_("CONTROLLER SETTINGS"), true, [window] { GuiControllersSettings::openControllersSettings(window); }, "iconControllers");
 		addEntry(_("SOUND SETTINGS"), true, [this] { openSoundSettings(); }, "iconSound");
 
 #if BATOCERA
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::WIFI))
 			addEntry(_("NETWORK SETTINGS"), true, [this] { openNetworkSettings(); }, "iconNetwork");
-#else
-#if defined(HAVE_NETWORKMANAGER)
-		if (NetworkManager::isAvailable())
-			addEntry(_("NETWORK SETTINGS"), true, [window] { window->pushGui(new GuiNetworkSettings(window)); }, "iconNetwork");
-#endif
 #endif
 
 		addEntry(_("ACCOUNTS"), true, [window] { openAccountsSettings(window); }, "iconAccounts");
@@ -224,11 +215,14 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 			ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
 			addEntry(_("UPDATES & DOWNLOADS"), true, [this] { openUpdatesSettings(); }, "iconUpdates");
 
-		addEntry(_("SYSTEM SETTINGS").c_str(), true, [this] { openSystemSettings(); }, "iconSystem");
+		addEntry(_("GENERAL SETTINGS"), true, [this] { openGeneralSettings(); }, "iconSystem");
+
+		if (ApiSystem::getInstance()->hasConsoleSettings())
+			addEntry(_("SYSTEM SETTINGS"), true, [this] { openSystemSettings(); }, "iconDevice");
 	}
 	else
 	{
-		addEntry(_("INFORMATION").c_str(), true, [this] { openSystemInformations(); }, "iconSystem");
+		addEntry(_("ABOUT"), true, [this] { openSystemInformations(); }, "iconSystem");
 
 		if (!Settings::getInstance()->getBool("ForceKiosk") && !Settings::getInstance()->getBool("ForceKid"))
 			addEntry(_("UNLOCK USER INTERFACE MODE").c_str(), true, [this] { exitKidMode(); }, "iconAdvanced");
@@ -435,6 +429,13 @@ void GuiMenu::openAccountsSettings(Window* window, bool onRomm)
 	if (rommEnabled)
 		s->addEntry(_("ROMM"), true, [window] { GuiRommSettings::open(window); });
 #endif
+
+	for (auto service : MusicService::getAvailable())
+		if (service->getLoginType() != MusicService::LoginType::NONE)
+			s->addEntry(Utils::String::toUpper(service->getName()), true, [window, service] { openMusicServiceSettings(window, service); });
+
+	GuiScraperStart::addAccounts(s);
+	s->onFinalize([] { Settings::getInstance()->saveFile(); });
 
 	window->pushGui(s);
 }

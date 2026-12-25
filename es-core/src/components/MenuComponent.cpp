@@ -26,7 +26,7 @@ static std::string defaultMenuIcon(const std::string& name)
 		{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
 		{ "iconControllers", ":/dock/controller.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
 		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
-		{ "iconAccounts", ":/menu/accounts.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
+		{ "iconAccounts", ":/menu/accounts.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" }, { "iconDevice", ":/menu/device.svg" },
 		{ "iconQuit", ":/menu/quit.svg" }, { "iconAndroid", ":/menu/android.svg" }
 	};
 

@@ -413,6 +413,9 @@ public:
 	std::string getRetroboxSystemCommand();
 	// both return the last output line (the reason, when it fails) and the exit status
 	std::pair<std::string, int> setSystemTimezone(const std::string& tz);
+	std::string getSystemClockMode(); // "auto" (from the internet), "manual", "fixed" (it can only be manual) or nothing if it cannot be set
+	std::pair<std::string, int> setSystemClockAutomatic(bool automatic);
+	std::pair<std::string, int> setSystemClock(const std::string& date, const std::string& time); // YYYY-MM-DD and HH:MM:SS (or "": the one it has)
 	std::pair<std::string, int> setSystemKeyboard(const std::string& layout, const std::string& variant);
 	// retrobox: console mode's language (the system's locale): the languages the system
 	// has a locale for (es_ES...), the current one (en_US when none) and setting it

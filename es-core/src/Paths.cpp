@@ -38,6 +38,7 @@ Paths::Paths()
 	mMusicPath = mUserEmulationStationPath + "/music";
 	mKeyboardMappingsPath = mUserEmulationStationPath + "/padtokey";
 	mUserManualPath = mUserEmulationStationPath + "/notice.pdf";
+	mTimeZonesPath = "/usr/share/zoneinfo";
 
 #if defined(WIN32) && defined(_DEBUG)
 	mSystemConfFilePath = mUserEmulationStationPath + "/batocera.conf";
@@ -65,7 +66,6 @@ Paths::Paths()
 	mUserDecorationsPath = "/userdata/decorations";
 	mShadersPath = "/usr/share/batocera/shaders/configs";
 	mUserShadersPath = "/userdata/shaders/configs";
-	mTimeZonesPath = "/usr/share/zoneinfo/";
 	mRetroachivementSounds = "/usr/share/libretro/assets/sounds";
 	mUserRetroachivementSounds = "/userdata/sounds/retroachievements";
 	

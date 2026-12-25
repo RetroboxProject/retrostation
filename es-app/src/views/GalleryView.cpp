@@ -1,7 +1,7 @@
 #include "Sound.h"
 #include "views/GalleryView.h"
 
-#include "guis/GuiGalleryCalendar.h"
+#include "guis/GuiCalendar.h"
 #include "guis/GuiGameOptions.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
@@ -711,7 +711,7 @@ void GalleryView::openCalendar()
 	for (const Entry& entry : mEntries)
 		days.insert(entry.day);
 
-	mWindow->pushGui(new GuiGalleryCalendar(mWindow, days, mEntries[mSelected].day, [this](int day) { goToDay(day); }));
+	mWindow->pushGui(new GuiCalendar(mWindow, mEntries[mSelected].day, [this](int day) { goToDay(day); }, days));
 }
 
 void GalleryView::goToDay(int day)

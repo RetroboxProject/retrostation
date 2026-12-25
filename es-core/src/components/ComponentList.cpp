@@ -69,6 +69,8 @@ void ComponentList::removeLastRowIfGroup()
 
 void ComponentList::addGroup(const std::string& label, bool forceVisible)
 {	
+	removeLastRowIfGroup(); // (there is nothing in the one before)
+
 	auto theme = ThemeData::getMenuTheme();
 	if (!forceVisible && !theme->Group.visible)
 		return;

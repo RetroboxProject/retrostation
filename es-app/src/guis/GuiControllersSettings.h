@@ -23,8 +23,8 @@ public:
 class GuiControllersSettings : public GuiSettings
 {
 public:
-	static std::string getControllersSettingsLabel();
 	static void openControllersSettings(Window* wnd, int autoSel = 0);
+	static void openBluetoothSettings(Window* window);
 	
 	GuiControllersSettings(Window* wnd, int autosel = 0);
 	~GuiControllersSettings();
@@ -34,7 +34,7 @@ private:
 	void openControllersSpecificSettings_wiigun();
 	void openControllersSpecificSettings_steamdeckgun();
 	void addGunSettings();
-	void addBluetoothSettings(int autoSel);
+	void addBluetoothSettings();
 	void addFrontendSettings();
 	void addDisplaySettings(int autoSel);
 	void reopen(int autoSel);

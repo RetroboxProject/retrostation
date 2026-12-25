@@ -2846,6 +2846,21 @@ std::pair<std::string, int> ApiSystem::setSystemTimezone(const std::string& tz)
 	return executeScript(getRetroboxSystemCommand() + " timezone set \"" + tz + "\"", nullptr);
 }
 
+std::string ApiSystem::getSystemClockMode()
+{
+	return Utils::String::trim(Utils::String::join(executeEnumerationScript(getRetroboxSystemCommand() + " clock get 2>/dev/null"), ""));
+}
+
+std::pair<std::string, int> ApiSystem::setSystemClockAutomatic(bool automatic)
+{
+	return executeScript(getRetroboxSystemCommand() + " clock auto " + (automatic ? "on" : "off"), nullptr);
+}
+
+std::pair<std::string, int> ApiSystem::setSystemClock(const std::string& date, const std::string& time)
+{
+	return executeScript(getRetroboxSystemCommand() + " clock set \"" + date + "\" \"" + time + "\"", nullptr);
+}
+
 std::pair<std::string, int> ApiSystem::setSystemKeyboard(const std::string& layout, const std::string& variant)
 {
 	return executeScript(getRetroboxSystemCommand() + " keyboard set \"" + layout + "\" \"" + variant + "\"", nullptr);

@@ -30,23 +30,8 @@
 #include <sstream>
 #include <algorithm>
 
-#define gettext_controllers_settings				_("CONTROLLER SETTINGS")
-#define gettext_controllers_and_bluetooth_settings  _("CONTROLLER & BLUETOOTH SETTINGS")
-
-#define gettext_controllers_priority _("CONTROLLERS PRIORITY")
-#define gettext_controllers_player_assigments _("PLAYER ASSIGNMENTS")
-
 #define gettext_controllerid _("CONTROLLER #%i")
 #define gettext_playerid _("P%i'S CONTROLLER")
-
-// Windows and Android do not have bluetooth support here, so affect the label for them
-#if WIN32 || defined(__ANDROID__)
-#define controllers_settings_label		gettext_controllers_settings
-#define controllers_group_label		gettext_controllers_priority
-#else
-#define controllers_settings_label		gettext_controllers_and_bluetooth_settings
-#define controllers_group_label		gettext_controllers_player_assigments
-#endif
 
 struct hotkeyInputDefinition
 {
@@ -184,11 +169,6 @@ static std::string hotkeyTargetName(const std::vector<hotkeyTargetDefinition>& t
 	return code;
 }
 
-std::string GuiControllersSettings::getControllersSettingsLabel()
-{
-	return controllers_settings_label;
-}
-
 void GuiControllersSettings::openControllersSettings(Window* wnd, int autoSel)
 {
 	wnd->pushGui(new GuiControllersSettings(wnd, autoSel));
@@ -223,81 +203,55 @@ void GuiControllersSettings::addGunSettings()
 		addEntry(_("STEAMDECK MOUSE/GUN SETTINGS"), true, [this] { openControllersSpecificSettings_steamdeckgun(); });
 }
 
-void GuiControllersSettings::addBluetoothSettings(int autoSel)
+void GuiControllersSettings::addBluetoothSettings()
 {
 	Window* window = mWindow;
 
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
-	{
-		addGroup(_("BLUETOOTH"));
+	if (!ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
+		return;
 
-#if defined(HAVE_BLUEZ) && !defined(BATOCERA)
-		// Bluetooth enable: the switch is the power state of the adapter itself, as BlueZ reports it
-		bool btPowered = Bluez::isPowered();
-		auto enable_bt = std::make_shared<SwitchComponent>(mWindow);
-		enable_bt->setState(btPowered);
-		addWithLabel(_("ENABLE BLUETOOTH"), enable_bt, autoSel == 2);
-		enable_bt->setOnChangedCallback([this, window, enable_bt, btPowered]
-		{
-			bool btEnabled = enable_bt->getState();
-			if (btEnabled != btPowered)
-			{
-				if (btEnabled)
-					ApiSystem::getInstance()->enableBluetooth();
-				else
-					ApiSystem::getInstance()->disableBluetooth();
+	addGroup(_("BLUETOOTH"));
+	addEntry(_("PAIR BLUETOOTH PADS AUTOMATICALLY"), false, [window] { ThreadedBluetooth::start(window); });
 
-				reopen(2);
-			}
-		});
+	// (in the sessions of Retrobox the rest is with the settings of the system)
+	if (!ApiSystem::getInstance()->hasConsoleSettings())
+		addEntry(_("BLUETOOTH SETTINGS"), true, [window] { openBluetoothSettings(window); });
+}
+
+// The adapter and what is paired with it, controllers or not
+void GuiControllersSettings::openBluetoothSettings(Window* window)
+{
+	auto s = new GuiSettings(window, _("BLUETOOTH"));
+
+#if defined(HAVE_BLUEZ) || defined(BATOCERA)
+#if defined(BATOCERA)
+	const bool enabled = SystemConf::getInstance()->getBool("controllers.bluetooth.enabled");
+#else
+	const bool enabled = Bluez::isPowered(); // (the power of the adapter itself, as BlueZ says it)
 #endif
+	auto enable = std::make_shared<SwitchComponent>(window);
+	enable->setState(enabled);
+	s->addWithLabel(_("ENABLE BLUETOOTH"), enable);
+	enable->setOnChangedCallback([window, s, enabled, state = enable.get()]
+	{
+		if (state->getState() == enabled)
+			return;
 
 #if defined(BATOCERA)
-		// Bluetooth enable
-		bool baseBtEnabled = SystemConf::getInstance()->getBool("controllers.bluetooth.enabled");
-		auto enable_bt = std::make_shared<SwitchComponent>(mWindow);
-		enable_bt->setState(baseBtEnabled);
-		addWithLabel(_("ENABLE BLUETOOTH"), enable_bt, autoSel == 2);
-		enable_bt->setOnChangedCallback([this, window, enable_bt, baseBtEnabled]
-		{
-			bool btEnabled = enable_bt->getState();
-			if (btEnabled != baseBtEnabled)
-			{
-				SystemConf::getInstance()->setBool("controllers.bluetooth.enabled", btEnabled);
-				SystemConf::getInstance()->saveSystemConf();
-				if (btEnabled)
-					ApiSystem::getInstance()->enableBluetooth();
-				else
-					ApiSystem::getInstance()->disableBluetooth();
-
-				reopen(2);
-			}
-		});
-
-		addSaveFunc([enable_bt]
-		{
-			bool btEnabled = enable_bt->getState();
-			if (btEnabled != SystemConf::getInstance()->getBool("controllers.bluetooth.enabled"))
-			{
-				SystemConf::getInstance()->setBool("controllers.bluetooth.enabled", btEnabled);
-				SystemConf::getInstance()->saveSystemConf();
-				if (btEnabled)
-					ApiSystem::getInstance()->enableBluetooth();
-				else
-					ApiSystem::getInstance()->disableBluetooth();
-			}
-		});
-
-		if (baseBtEnabled)
-		{
+		SystemConf::getInstance()->setBool("controllers.bluetooth.enabled", !enabled);
+		SystemConf::getInstance()->saveSystemConf();
 #endif
+		if (enabled)
+			ApiSystem::getInstance()->disableBluetooth();
+		else
+			ApiSystem::getInstance()->enableBluetooth();
 
-		// PAIR A BLUETOOTH CONTROLLER
-		addEntry(_("PAIR BLUETOOTH PADS AUTOMATICALLY"), false, [window] { ThreadedBluetooth::start(window); });
+		// (when the switch is done with it)
+		window->postToUiThread([window, s] { delete s; openBluetoothSettings(window); });
+	});
 
-#if defined(BATOCERA) || defined(WIN32) || defined(HAVE_BLUEZ)
-		// PAIR A BLUETOOTH CONTROLLER OR BT AUDIO DEVICE
-		addEntry(_("PAIR A BLUETOOTH DEVICE MANUALLY"), false, [window]
+	if (enabled)
+		s->addEntry(_("PAIR A BLUETOOTH DEVICE MANUALLY"), true, [window]
 		{
 			if (ThreadedBluetooth::isRunning())
 				window->pushGui(new GuiMsgBox(window, _("BLUETOOTH SCAN IS ALREADY RUNNING.")));
@@ -305,13 +259,11 @@ void GuiControllersSettings::addBluetoothSettings(int autoSel)
 				window->pushGui(new GuiBluetoothPair(window));
 		});
 #endif
-		// FORGET BLUETOOTH CONTROLLERS OR BT AUDIO DEVICES
-		addEntry(_("BLUETOOTH DEVICE LIST"), false, [window] { window->pushGui(new GuiBluetoothDevices(window)); });
 
-#if defined(BATOCERA)
-		}
-#endif
-	}
+	// controllers, headphones...
+	s->addEntry(_("BLUETOOTH DEVICE LIST"), true, [window] { window->pushGui(new GuiBluetoothDevices(window)); });
+
+	window->pushGui(s);
 }
 
 // The menu again, with what a switch shows or hides; what was changed in it is kept
@@ -329,6 +281,7 @@ void GuiControllersSettings::addFrontendSettings()
 
 	addWithDescription(_("NAVIGATION"), _("What the buttons do in the frontend, and where it starts."), makeArrow(mWindow), [this] { GuiMenu::openNavigationSettings(mWindow, this); });
 	addSwitch(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), "FirstJoystickOnly", true);
+	addSwitch(_("ASK FOR A CONTROLLER WHEN THERE IS NONE"), _("Turn it off to use a keyboard, a mouse or the touch screen instead"), "AskForController", true, nullptr);
 
 #ifndef __ANDROID__ // (there the volume is of the system, and there are no guns)
 	addSwitch(_("RIGHT ANALOG STICK CHANGES VOLUME"), _("Move the right stick up/down to raise or lower the audio volume."), "RightStickVolume", true, nullptr);
@@ -345,8 +298,6 @@ void GuiControllersSettings::addDisplaySettings(int autoSel)
 	Window* window = mWindow;
 
 	addGroup(_("DISPLAY OPTIONS"));
-
-	addSwitch(_("ASK FOR A CONTROLLER WHEN THERE IS NONE"), _("Turn it off to use a keyboard, a mouse or the touch screen instead"), "AskForController", true, nullptr);
 
 	// CONTROLLER NOTIFICATION
 	addSwitch(_("SHOW CONTROLLER NOTIFICATIONS"), "ShowControllerNotifications", true);
@@ -757,14 +708,14 @@ void GuiControllersSettings::addPlayerSettings()
 	});
 }
 
-GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSettings(wnd, controllers_settings_label.c_str())
+GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSettings(wnd, _("CONTROLLER SETTINGS"))
 {
 	Window* window = mWindow;
 
 	addGroup(_("SETTINGS"));
 
 	// CONTROLLER CONFIGURATION
-	addEntry(_("CONTROLLER MAPPING"), false, [window, this]
+	addEntry(_("CONTROLLER MAPPING"), true, [window, this]
 	{
 		window->pushGui(new GuiMsgBox(window,
 			_("YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, "
@@ -778,7 +729,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 	addGunSettings();
 
-	addBluetoothSettings(autoSel);
+	addBluetoothSettings();
 
 	addFrontendSettings();
 
@@ -802,7 +753,11 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	if (!ApiSystem::hasLauncherSettings())
 		return;
 
-	addGroup(controllers_group_label);
+#if WIN32 || defined(__ANDROID__) // (the players are not assigned there)
+	addGroup(_("CONTROLLERS PRIORITY"));
+#else
+	addGroup(_("PLAYER ASSIGNMENTS"));
+#endif
 
 	// The running game keeps the order it was launched with (Home mode), so it cannot be changed
 	// until it is over. This has to stay the last group: nothing after it would be added.
@@ -1259,7 +1214,7 @@ void GuiControllersSettings::declareTrackballSpinners(Window* window, GuiSetting
 
 void GuiControllersSettings::openControllersSpecificSettings_sindengun()
 {
-	GuiSettings* s = new GuiSettings(mWindow, controllers_settings_label.c_str());
+	GuiSettings* s = new GuiSettings(mWindow, _("CONTROLLER SETTINGS"));
 
 	std::string selectedBordersSize = SystemConf::getInstance()->get("controllers.guns.borderssize");
 	auto borderssize_set = std::make_shared<OptionListComponent<std::string> >(mWindow, _("BORDER SIZE"), false);
@@ -1352,7 +1307,7 @@ void GuiControllersSettings::openControllersSpecificSettings_sindengun()
 
 void GuiControllersSettings::openControllersSpecificSettings_wiigun()
 {
-	GuiSettings* s = new GuiSettings(mWindow, controllers_settings_label.c_str());
+	GuiSettings* s = new GuiSettings(mWindow, _("CONTROLLER SETTINGS"));
 
 	std::string baseMode = SystemConf::getInstance()->get("controllers.wiimote.mode");
 	auto wiimode_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("MODE"), false);
@@ -1372,7 +1327,7 @@ void GuiControllersSettings::openControllersSpecificSettings_wiigun()
 
 void GuiControllersSettings::openControllersSpecificSettings_steamdeckgun()
 {
-	GuiSettings* s = new GuiSettings(mWindow, controllers_settings_label.c_str());
+	GuiSettings* s = new GuiSettings(mWindow, _("CONTROLLER SETTINGS"));
 
 	std::string baseMode = SystemConf::getInstance()->get("controllers.steamdeckmouse.gun");
 	auto mode_choices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("MODE"), false);

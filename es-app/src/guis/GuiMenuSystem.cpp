@@ -23,6 +23,8 @@
 #include "guis/GuiNetPlaySettings.h"
 #include "guis/GuiRetroAchievementsSettings.h"
 #include "guis/GuiSystemInformation.h"
+#include "guis/GuiCalendar.h"
+#include "guis/GuiClock.h"
 #include "guis/GuiControllersSettings.h"
 #include "views/UIModeController.h"
 #include "views/ViewController.h"
@@ -925,35 +927,37 @@ void GuiMenu::addLanguageSettings(GuiSettings* s)
 			ViewController::languageChanged(window);
 	});
 
+}
+
+// The one that the session starts with: only the ones that the system has installed are offered
+void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
+{
 #if !WIN32
-	// In console mode there is nothing else to set the one of the system with: only the ones that it has installed are offered
-	if (ApiSystem::getInstance()->hasConsoleSettings())
+	Window* window = mWindow;
+
+	const std::vector<std::string> installed = ApiSystem::getInstance()->getSystemLanguages();
+	if (installed.empty())
+		return;
+
+	const std::string current = ApiSystem::getInstance()->getSystemLanguage();
+	auto system = std::make_shared<OptionListComponent<std::string>>(window, _("LANGUAGE OF THE SYSTEM"), false);
+	for (const std::string& code : installed)
+		system->add(languageName(code), code, code == current);
+	if (!system->hasSelection())
+		system->add(languageName(current), current, true);
+
+	s->addWithLabel(_("LANGUAGE OF THE SYSTEM"), system);
+	s->addSaveFunc([window, system, s]
 	{
-		const std::vector<std::string> installed = ApiSystem::getInstance()->getSystemLanguages();
-		if (installed.empty())
+		if (!system->changed())
 			return;
 
-		const std::string current = ApiSystem::getInstance()->getSystemLanguage();
-		auto system = std::make_shared<OptionListComponent<std::string>>(window, _("LANGUAGE OF THE SYSTEM"), false);
-		for (const std::string& code : installed)
-			system->add(languageName(code), code, code == current);
-		if (!system->hasSelection())
-			system->add(languageName(current), current, true);
-
-		s->addWithLabel(_("LANGUAGE OF THE SYSTEM"), system);
-		s->addSaveFunc([window, system, s]
-		{
-			if (!system->changed())
-				return;
-
-			// (the session starts with it again)
-			auto result = ApiSystem::getInstance()->setSystemLanguage(system->getSelected());
-			if (result.second == 0)
-				s->setVariable("reboot", true);
-			else
-				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
-		});
-	}
+		auto result = ApiSystem::getInstance()->setSystemLanguage(system->getSelected());
+		if (result.second == 0)
+			s->setVariable("reboot", true);
+		else
+			window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+	});
 #endif
 }
 
@@ -961,13 +965,7 @@ void GuiMenu::addKeyboardSettings(GuiSettings* s)
 {
 	Window* window = mWindow;
 
-	// Keyboard layout & variant
-	// retrobox: the keyboard layout is the system's. On a desktop it belongs to the desktop
-	// session; in console mode (EmulationStation is the only screen) it is offered here when
-	// the machine has a system settings program, which reads and sets it.
 #if !WIN32
-	if (ApiSystem::getInstance()->hasConsoleSettings())
-	{
 	const std::string keyboardCmd = ApiSystem::getInstance()->getRetroboxSystemCommand() + " keyboard";
 
 	std::string curLayout = "us";
@@ -1052,41 +1050,90 @@ void GuiMenu::addKeyboardSettings(GuiSettings* s)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
 		}
 	});
-	}
 #endif
 }
 
-void GuiMenu::addTimezoneSettings(GuiSettings* s)
+// The clock and the time zone of the system, which change at once
+void GuiMenu::openDateSettings(Window* window, int cursor)
 {
-	// Timezone
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::TIMEZONES))
+	auto s = new GuiSettings(window, _("DATE AND TIME"));
+
+#if !WIN32
+	// With what it is now, and with the reason if it could not be changed
+	auto reopen = [window, s](int row, const std::pair<std::string, int>& result)
 	{
-		VectorEx<std::string> availableTimezones = ApiSystem::getInstance()->getTimezones();
-		if (availableTimezones.size() > 0)
+		// (when what changed it is done with it, and in its place already)
+		window->postToUiThread([window, s, row, result]
 		{
-			std::string currentTZ = ApiSystem::getInstance()->getCurrentTimezone();
-			if (currentTZ.empty() || !availableTimezones.any([currentTZ](const std::string& tz) { return tz == currentTZ; }))
-				currentTZ = "Europe/Paris";
+			s->close();
+			openDateSettings(window, row);
+			window->peekGui()->update(1000);
+			if (result.second != 0)
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+		});
+	};
 
-			auto tzChoices = std::make_shared<OptionListComponent<std::string> >(mWindow, _("SELECT YOUR TIME ZONE"), false);
-
-			for (auto tz : availableTimezones)
-				tzChoices->add(_(Utils::String::toUpper(tz).c_str()), tz, currentTZ == tz);
-
-			s->addWithLabel(_("TIME ZONE"), tzChoices);
-			// retrobox: the system's time zone, set at once by the system settings program
-			Window* tzWindow = mWindow;
-			s->addSaveFunc([tzChoices, tzWindow]
-			{
-				if (!tzChoices->changed())
-					return;
-
-				auto result = ApiSystem::getInstance()->setSystemTimezone(tzChoices->getSelected());
-				if (result.second != 0)
-					tzWindow->pushGui(new GuiMsgBox(tzWindow, result.first, _("OK"), nullptr));
-			});
-		}
+	// (an older system settings program says nothing)
+	const std::string mode = ApiSystem::getInstance()->getSystemClockMode();
+	const bool automatic = mode == "auto";
+	if (automatic || mode == "manual")
+	{
+		auto sync = std::make_shared<SwitchComponent>(window);
+		sync->setState(automatic);
+		s->addWithDescription(_("SET AUTOMATICALLY"), _("From the internet, whenever there is a connection."), sync);
+		sync->setOnChangedCallback([reopen, automatic] { reopen(0, ApiSystem::getInstance()->setSystemClockAutomatic(!automatic)); });
 	}
+
+	if (mode == "manual" || mode == "fixed")
+	{
+		const time_t now = time(nullptr);
+		const tm local = *localtime(&now);
+		const int today = (local.tm_year + 1900) * 10000 + (local.tm_mon + 1) * 100 + local.tm_mday;
+		const int row = s->getMenu().size();
+
+		auto theme = ThemeData::getMenuTheme();
+		auto value = [window, theme](const std::string& text) { return std::make_shared<TextComponent>(window, text, theme->Text.font, theme->Text.color); };
+
+		s->addWithLabel(_("DATE"), value(Utils::String::toUpper(EsLocale::formatTime("%d %B %Y", local))), cursor == row, [window, reopen, today, row]
+		{
+			window->pushGui(new GuiCalendar(window, today, [reopen, row](int day)
+			{
+				reopen(row, ApiSystem::getInstance()->setSystemClock(Utils::String::format("%04d-%02d-%02d", day / 10000, day / 100 % 100, day % 100), ""));
+			}));
+		});
+		s->addWithLabel(_("TIME"), value(Utils::Time::timeToString(now, Settings::ClockMode12() ? "%I:%M %p" : "%H:%M")), cursor == row + 1, [window, reopen, row]
+		{
+			window->pushGui(new GuiClock(window, [reopen, row](const std::string& chosen)
+			{
+				reopen(row + 1, ApiSystem::getInstance()->setSystemClock("", chosen));
+			}));
+		});
+	}
+#endif
+
+	const std::vector<std::string> zones = ApiSystem::getInstance()->getTimezones();
+	if (!zones.empty())
+	{
+		const std::string current = ApiSystem::getInstance()->getCurrentTimezone();
+		auto zone = std::make_shared<OptionListComponent<std::string>>(window, _("SELECT YOUR TIME ZONE"), false);
+		for (const std::string& name : zones)
+			zone->add(_(Utils::String::toUpper(name).c_str()), name, name == current);
+		if (!zone->hasSelection())
+			zone->add(current, current, true);
+
+		s->addWithLabel(_("TIME ZONE"), zone);
+		s->addSaveFunc([window, zone]
+		{
+			if (!zone->changed())
+				return;
+
+			auto result = ApiSystem::getInstance()->setSystemTimezone(zone->getSelected());
+			if (result.second != 0)
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+		});
+	}
+
+	window->pushGui(s);
 }
 
 void GuiMenu::addGeneralSettings(GuiSettings* s)
@@ -1372,130 +1419,6 @@ void GuiMenu::addDisplaySettings(GuiSettings* s)
 	    s->addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("es.resolution", videoModeOptionList->getSelected()); });
 	}
 #endif
-}
-
-void GuiMenu::addAudioSettings(GuiSettings* s)
-{
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::AUDIODEVICE))
-	{
-		{
-			// audio device
-			auto optionsAudio = std::make_shared<OptionListComponent<std::string> >(mWindow, _("AUDIO OUTPUT"), false);
-
-			std::string selectedAudio = SystemConf::getInstance()->get("audio.device");
-			if (selectedAudio.empty())
-				selectedAudio = "auto";
-
-			auto fillAudio = [selectedAudio](OptionListComponent<std::string>* list, const std::vector<std::string>& availableAudio)
-			{
-				bool afound = false;
-				for (auto it = availableAudio.begin(); it != availableAudio.end(); it++)
-				{
-					std::vector<std::string> tokens = Utils::String::split(*it, '\t');
-
-					if (selectedAudio == tokens.at(0))
-						afound = true;
-
-					if (tokens.size() >= 2)
-					{
-						// concatenat the ending words
-						std::string vname = "";
-						for (unsigned int i = 1; i < tokens.size(); i++)
-						{
-							if (i > 2) vname += " ";
-							vname += tokens.at(i);
-						}
-						list->add(vname, tokens.at(0), selectedAudio == tokens.at(0));
-					}
-					else
-						list->add((*it), (*it), selectedAudio == tokens.at(0));
-				}
-
-				if (!afound)
-					list->add(selectedAudio, selectedAudio, true);
-			};
-
-			fillAudio(optionsAudio.get(), {});
-			optionsAudio->populateAsync<std::vector<std::string>>([] { return ApiSystem::getInstance()->getAvailableAudioOutputDevices(); }, fillAudio);
-
-			s->addWithLabel(_("AUDIO OUTPUT"), optionsAudio);
-
-			s->addSaveFunc([this, optionsAudio, selectedAudio]
-			{
-				if (optionsAudio->changed())
-				{
-					SystemConf::getInstance()->set("audio.device", optionsAudio->getSelected());
-					ApiSystem::getInstance()->setAudioOutputDevice(optionsAudio->getSelected());
-				}
-				SystemConf::getInstance()->saveSystemConf();
-			});
-		}
-
-		// audio profile
-		{
-			auto optionsAudioProfile = std::make_shared<OptionListComponent<std::string> >(mWindow, _("AUDIO PROFILE"), false);
-
-			std::string selectedAudioProfile = SystemConf::getInstance()->get("audio.profile");
-			if (selectedAudioProfile.empty())
-				selectedAudioProfile = "auto";
-
-			auto fillAudioProfiles = [selectedAudioProfile](OptionListComponent<std::string>* list, const std::vector<std::string>& availableAudioProfiles)
-			{
-				bool afound = false;
-				for (auto it = availableAudioProfiles.begin(); it != availableAudioProfiles.end(); it++)
-				{
-					std::vector<std::string> tokens = Utils::String::split(*it, '\t');
-
-					if (selectedAudioProfile == tokens.at(0))
-						afound = true;
-
-					std::string vname = "";
-					if (tokens.size() >= 2)
-					{
-						// Check if the profile contains "bluez_card" and remove it from the display name
-						if (tokens.at(1).find("bluez_card") != std::string::npos)
-						{
-							// Skip the "bluez_card" token and use the remaining tokens for the display name
-							for (unsigned int i = 2; i < tokens.size(); i++)
-							{
-								if (i > 2) vname += " ";
-								vname += tokens.at(i);
-							}
-						}
-						else
-						{
-							// Normal concatenation for other profiles
-							for (unsigned int i = 1; i < tokens.size(); i++)
-							{
-								if (i > 1) vname += " ";
-								vname += tokens.at(i);
-							}
-						}
-						list->add(vname, tokens.at(0), selectedAudioProfile == tokens.at(0));
-					}
-					else
-						list->add((*it), (*it), selectedAudioProfile == tokens.at(0));
-				}
-
-				if (afound == false)
-					list->add(selectedAudioProfile, selectedAudioProfile, true);
-			};
-
-			fillAudioProfiles(optionsAudioProfile.get(), {});
-			optionsAudioProfile->populateAsync<std::vector<std::string>>([] { return ApiSystem::getInstance()->getAvailableAudioOutputProfiles(); }, fillAudioProfiles);
-
-			s->addWithDescription(_("AUDIO PROFILE"), _("Available options can change depending on current audio output."), optionsAudioProfile);
-
-			s->addSaveFunc([this, optionsAudioProfile, selectedAudioProfile]
-			{
-				if (optionsAudioProfile->changed()) {
-					SystemConf::getInstance()->set("audio.profile", optionsAudioProfile->getSelected());
-					ApiSystem::getInstance()->setAudioOutputProfile(optionsAudioProfile->getSelected());
-				}
-				SystemConf::getInstance()->saveSystemConf();
-			});
-		}
-	}
 }
 
 void GuiMenu::addBootAndBiosSettings(GuiSettings* s)
@@ -1901,32 +1824,24 @@ void GuiMenu::addStorageAndAdvancedSettings(GuiSettings* s)
 #endif
 }
 
-void GuiMenu::openSystemSettings()
+// What the frontend has that is of none of its other pages: the same everywhere
+void GuiMenu::openGeneralSettings()
 {
 	Window *window = mWindow;
 
-	auto s = new GuiSettings(mWindow, _("SYSTEM SETTINGS").c_str());
-	bool isFullUI = UIModeController::getInstance()->isUIModeFull();
+	auto s = new GuiSettings(mWindow, _("GENERAL SETTINGS"));
 
-	s->addGroup(_("SYSTEM"));
-
-	// System informations
-	s->addEntry(_("INFORMATION"), true, [this] { openSystemInformations(); });
+	s->addEntry(_("ABOUT"), true, [this] { openSystemInformations(); });
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::PDFEXTRACTION) && Utils::FileSystem::exists(Paths::getUserManualPath()))
 		s->addEntry(_("VIEW USER MANUAL"), false, [window] { GuiImageViewer::showPdf(window, Paths::getUserManualPath()); });
 
+	addMobileConfigSettings(s);
+
+	s->addGroup(_("OPTIONS"));
 	addLanguageSettings(s);
-	addKeyboardSettings(s);
-	addTimezoneSettings(s);
 	addGeneralSettings(s);
 	addKodiSettings(s);
-	addMobileConfigSettings(s);
-	addBrightnessSettings(s);
-	addDisplaySettings(s);
-	addAudioSettings(s);
-	addBootAndBiosSettings(s);
-	addDeviceSettings(s);
 
 #ifdef __ANDROID__
 	s->addGroup(_("ANDROID"));
@@ -1936,13 +1851,45 @@ void GuiMenu::openSystemSettings()
 	addStorageAndAdvancedSettings(s);
 
 	// Developer options: they show after the version was pressed 7 times (see GuiSystemInformation)
-	if (isFullUI && Settings::getInstance()->getBool("DeveloperOptions"))
+	if (UIModeController::getInstance()->isUIModeFull() && Settings::getInstance()->getBool("DeveloperOptions"))
 		s->addEntry(_("FRONTEND DEVELOPER OPTIONS"), true, [this] { openDeveloperSettings(); });
 
 	s->removeLastRowIfGroup();
 
-	GuiMenu* menu = ownMenu();
-	s->onFinalize([s, menu, window]
+	mWindow->pushGui(s);
+}
+
+// The machine itself, where there is nothing else to set it with (see ApiSystem::hasConsoleSettings)
+void GuiMenu::openSystemSettings()
+{
+	Window *window = mWindow;
+
+	auto s = new GuiSettings(mWindow, _("SYSTEM SETTINGS"));
+
+	s->addGroup(_("CONNECTIONS"));
+#if defined(HAVE_NETWORKMANAGER)
+	if (NetworkManager::isAvailable())
+		s->addEntry(_("NETWORK SETTINGS"), true, [window] { window->pushGui(new GuiNetworkSettings(window)); });
+#endif
+	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
+		s->addEntry(_("BLUETOOTH SETTINGS"), true, [window] { GuiControllersSettings::openBluetoothSettings(window); });
+
+	s->addGroup(_("SCREEN"));
+	addDisplaySettings(s);
+	addBrightnessSettings(s);
+
+	s->addGroup(_("REGION AND KEYBOARD"));
+	s->addEntry(_("DATE AND TIME"), true, [window] { openDateSettings(window); });
+	addSystemLanguageSettings(s);
+	addKeyboardSettings(s);
+
+	s->addGroup(_("HARDWARE"));
+	addBootAndBiosSettings(s);
+	addDeviceSettings(s);
+
+	s->removeLastRowIfGroup();
+
+	s->onFinalize([s, window]
 	{
 		// retrobox: a new main screen or video mode starts the session over, which applies it
 		// before Retrobox starts
@@ -1963,14 +1910,10 @@ void GuiMenu::openSystemSettings()
 
 		if (s->getVariable("reboot") || s->getVariable("exitreboot"))
 			window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
-
-		if (s->getVariable("reloadGuiMenu"))
-			reopen(menu, window);
 	});
 
 	mWindow->pushGui(s);
 }
-
 
 void GuiMenu::openFormatDriveSettings()
 {

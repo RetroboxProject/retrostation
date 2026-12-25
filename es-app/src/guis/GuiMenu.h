@@ -40,7 +40,7 @@ public:
         std::vector<HelpPrompt> getHelpPrompts() override;      
         static void openQuitMenu_static(Window* window);
 
-        // The way to Home from the options of the other screens
+        // The way to Home from the options of the other screens: the last of them, apart from the rest
         static void addHomeEntry(MenuComponent& menu, Window* window);
 
         // The quick access: the song that plays and the screensaver, in the options of the first screen
@@ -71,10 +71,12 @@ private:
         void openUISettings();
         void openUpdatesSettings(bool selectTorrentService = false);
         
+        void openGeneralSettings();
         void openSystemSettings();
+        static void openDateSettings(Window* window, int cursor = 0);
         void addLanguageSettings(GuiSettings* s);
+        void addSystemLanguageSettings(GuiSettings* s);
         void addKeyboardSettings(GuiSettings* s);
-        void addTimezoneSettings(GuiSettings* s);
         void addGeneralSettings(GuiSettings* s);
         void addKodiSettings(GuiSettings* s);
         void addMobileConfigSettings(GuiSettings* s);

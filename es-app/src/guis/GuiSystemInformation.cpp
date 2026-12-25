@@ -14,7 +14,7 @@ void GuiSystemInformation::show(Window* window)
 		[window](std::vector<SystemInfo::Group> groups) { window->pushGui(new GuiSystemInformation(window, groups)); }));
 }
 
-GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<SystemInfo::Group>& groups) : GuiSettings(window, _("INFORMATION").c_str())
+GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<SystemInfo::Group>& groups) : GuiSettings(window, _("ABOUT"))
 {
 	auto theme = ThemeData::getMenuTheme();
 	std::shared_ptr<Font> font = theme->Text.font;
@@ -98,7 +98,7 @@ void GuiSystemInformation::versionPressed()
 
 	Settings::getInstance()->setBool("DeveloperOptions", !shown);
 	Settings::getInstance()->saveFile();
-	window->displayNotificationMessage(shown ? _("THE DEVELOPER OPTIONS ARE HIDDEN") : _("THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"));
+	window->displayNotificationMessage(shown ? _("THE DEVELOPER OPTIONS ARE HIDDEN") : _("THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"));
 
 	// (the system settings under this one are the ones of before)
 	window->postToUiThread([window] { closeAll(window); });

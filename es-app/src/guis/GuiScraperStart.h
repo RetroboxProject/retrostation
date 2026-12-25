@@ -22,6 +22,8 @@ class GuiScraperStart : public GuiSettings
 public:
 	GuiScraperStart(Window* window);
 
+	// The users and the keys of the scrapers: they are with the other accounts too
+	static void addAccounts(GuiSettings* s);
 
 private:	
 	void pressedStart();
@@ -31,7 +33,6 @@ private:
 
 	void loadScrapPage();
 	void loadResourcesPage();
-	void loadAccountsPage();
 
 	void addScraperOptions();
 

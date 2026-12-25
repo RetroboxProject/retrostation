@@ -14,6 +14,11 @@
 
 #ifndef WIN32
 #include <dlfcn.h>
+#include <arpa/inet.h>
+#include <ifaddrs.h>
+#include <net/if.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
 #include <sys/utsname.h>
 #include <unistd.h>
 #endif
@@ -522,6 +527,34 @@ namespace
 #endif // WIN32
 }
 
+#ifndef WIN32
+// The address of each network interface that is up, but the ones that are only of this machine (the loopback, virtual machines)
+static std::vector<std::pair<std::string, std::string>> networkAddresses()
+{
+	std::vector<std::pair<std::string, std::string>> addresses;
+
+	ifaddrs* interfaces = nullptr;
+	if (getifaddrs(&interfaces) != 0)
+		return addresses;
+
+	for (const ifaddrs* it = interfaces; it != nullptr; it = it->ifa_next)
+	{
+		const std::string name = it->ifa_name;
+		const auto is = [&name](const char* prefix) { return Utils::String::startsWith(name, prefix); };
+		if (it->ifa_addr == nullptr || it->ifa_addr->sa_family != AF_INET || !(it->ifa_flags & IFF_UP) || (it->ifa_flags & IFF_LOOPBACK) ||
+			is("virbr") || is("docker") || is("br-") || is("veth"))
+			continue;
+
+		char text[INET_ADDRSTRLEN];
+		if (inet_ntop(AF_INET, &reinterpret_cast<const sockaddr_in*>(it->ifa_addr)->sin_addr, text, sizeof(text)) != nullptr)
+			addresses.push_back(std::make_pair((is("wl") ? _("WI-FI") + " " : is("e") ? _("ETHERNET") + " " : std::string()) + "(" + name + ")", text));
+	}
+
+	freeifaddrs(interfaces);
+	return addresses;
+}
+#endif
+
 std::string SystemInfo::retroboxVersion()
 {
 	const char* root = getenv("RETROBOX_ROOTDIR");
@@ -572,6 +605,10 @@ std::vector<SystemInfo::Group> SystemInfo::read(const Driver& driver)
 		add("VULKAN", gpu.vulkan);
 		add(_("DRIVER"), gpu.driver);
 	}
+
+	const auto addresses = networkAddresses();
+	if (!addresses.empty())
+		groups.push_back({ _("NETWORK"), addresses });
 #endif
 
 	return groups;

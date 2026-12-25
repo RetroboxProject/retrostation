@@ -44,7 +44,7 @@ void GuiScraperStart::loadActivePage()
 		loadResourcesPage();
 		break;
 	case 2:
-		loadAccountsPage();
+		addAccounts(this);
 		break;
 	}
 
@@ -212,18 +212,18 @@ void GuiScraperStart::addScraperOptions()
 	addSwitch(_("OVERWRITE MEDIAS"), "ScrapeOverWrite", true);
 }
 
-void GuiScraperStart::loadAccountsPage() 
+void GuiScraperStart::addAccounts(GuiSettings* s)
 {
-	addGroup(_("SCREENSCRAPER"));
-	addInputTextConfigRow(_("USERNAME"), "ScreenScraperUser", false, true);
-	addInputTextConfigRow(_("PASSWORD"), "ScreenScraperPass", true, true);
+	s->addGroup(_("SCREENSCRAPER"));
+	s->addInputTextConfigRow(_("USERNAME"), "ScreenScraperUser", false, true);
+	s->addInputTextConfigRow(_("PASSWORD"), "ScreenScraperPass", true, true);
 
-	addGroup(_("IGDB"));
-	addInputTextConfigRow(_("CLIENT ID"), "IGDBClientID", false, true);
-	addInputTextConfigRow(_("CLIENT SECRET"), "IGDBSecret", true, true);
+	s->addGroup(_("IGDB"));
+	s->addInputTextConfigRow(_("CLIENT ID"), "IGDBClientID", false, true);
+	s->addInputTextConfigRow(_("CLIENT SECRET"), "IGDBSecret", true, true);
 
-	addGroup(_("STEAMGRIDDB"));
-	addInputTextConfigRow(_("API KEY"), SteamGridDB::API_KEY_SETTING, true, true);
+	s->addGroup(_("STEAMGRIDDB"));
+	s->addInputTextConfigRow(_("API KEY"), SteamGridDB::API_KEY_SETTING, true, true);
 }
 
 void GuiScraperStart::pressedStart()
