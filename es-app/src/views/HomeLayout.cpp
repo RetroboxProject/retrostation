@@ -140,45 +140,6 @@ namespace HomeLayout
 		return tile.w <= 2 * tile.h && tile.h <= 2 * tile.w;
 	}
 
-	void ensureNowPlaying(std::vector<Tile>& tiles)
-	{
-#ifdef __ANDROID__
-		// The emulators of Android are other apps: what there is of them is the last game, open or not, which is the one of the tile
-		// that continues it
-		tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [](const Tile& tile) { return tile.kind == Kind::NowPlaying; }), tiles.end());
-#else
-		bool found = false;
-		for (size_t i = 0; i < tiles.size(); i++)
-		{
-			if (tiles[i].kind != Kind::NowPlaying)
-				continue;
-
-			// only one, in a shape it can have
-			if (found)
-			{
-				tiles.erase(tiles.begin() + i--);
-				continue;
-			}
-
-			found = true;
-			if (!validShape(tiles[i]))
-			{
-				tiles[i].w = 2;
-				tiles[i].h = 1;
-			}
-		}
-
-		if (!found)
-		{
-			Tile tile;
-			tile.kind = Kind::NowPlaying;
-			tile.w = 2;
-			tile.h = 1;
-			tiles.push_back(tile);
-		}
-#endif
-	}
-
 	std::vector<Tile> parse(const std::string& text)
 	{
 		std::vector<Tile> tiles;

@@ -62,6 +62,9 @@ public:
 	// it is read again, or drawn again, the next time Home is in front
 	static void invalidate(bool tilesChanged);
 
+	// Whether it is known what is open, for the tile of it (on Android it takes root)
+	static bool knowsWhatRuns();
+
 private:
 	// What a tile of the dashboard draws
 	struct TileView

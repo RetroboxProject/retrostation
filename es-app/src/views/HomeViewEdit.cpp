@@ -191,13 +191,6 @@ void HomeView::removeSelectedTile()
 	if (mTileSelected < 0 || mTileSelected >= (int)mTiles.size())
 		return;
 
-	// it can be moved and resized, but there is always one
-	if (mTiles[mTileSelected].kind == HomeLayout::Kind::NowPlaying)
-	{
-		mWindow->displayNotificationMessage(_("THIS TILE CANNOT BE REMOVED"));
-		return;
-	}
-
 #ifdef __ANDROID__
 	if (mTiles[mTileSelected].kind == HomeLayout::Kind::AndroidWidget)
 		AndroidBridge::widgetRelease(mTiles[mTileSelected].widgetId);
@@ -342,7 +335,6 @@ void HomeView::openArtworkPicker()
 void HomeView::pinShortcut(Window* window, FileData* game)
 {
 	std::vector<HomeLayout::Tile> tiles = loadSavedTiles(nullptr);
-	HomeLayout::ensureNowPlaying(tiles);
 
 	for (const HomeLayout::Tile& tile : tiles)
 		if (tile.sameShortcut(game->getSystemName(), game->getPath()))
@@ -392,7 +384,6 @@ void HomeView::applyStale()
 void HomeView::unpinShortcut(FileData* game)
 {
 	std::vector<HomeLayout::Tile> tiles = loadSavedTiles(nullptr);
-	HomeLayout::ensureNowPlaying(tiles);
 
 	const size_t before = tiles.size();
 	tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [game](const HomeLayout::Tile& tile)
@@ -638,14 +629,9 @@ void HomeView::endTileDrag()
 	{
 		mTiles = originalTiles;
 		applyTiles();
-		if (mTiles[tile].kind != HomeLayout::Kind::NowPlaying)
-		{
-			mTileSelected = tile;
-			removeSelectedTile();
-			return;
-		}
-
-		mWindow->displayNotificationMessage(_("THIS TILE CANNOT BE REMOVED"));
+		mTileSelected = tile;
+		removeSelectedTile();
+		return;
 	}
 	else if (!trash && !validDrop && tile >= 0)
 	{

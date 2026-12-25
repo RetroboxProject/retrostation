@@ -17,6 +17,7 @@
 #include "renderers/Renderer.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "views/HomeView.h"
 #include "views/ViewController.h"
 
 #include <SDL_system.h>
@@ -44,7 +45,7 @@ namespace
 			{ "files", _("ACCESS TO ALL THE FILES"), _("Android only lets the two folders below be read with it") },
 			{ "home", _("HOME APP"), _("The home button of the device comes back here, from any emulator") },
 			{ "power", _("POWER MENU"), _("The power button of the dock shows the power menu of Android. It is in the accessibility settings") },
-			{ "usage", _("USAGE ACCESS"), _("To know how long a game was played and whether it is still open") },
+			{ "usage", _("USAGE ACCESS"), _("To know how long each game was played") },
 			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
 		};
 	}
@@ -89,6 +90,7 @@ namespace
 
 		Settings::getInstance()->saveFile();
 		AndroidEmulators::rootModeChanged();
+		HomeView::invalidate(true); // (the tile of what is open is only there with root)
 	}
 
 	void toggleRootMode(Window* window)

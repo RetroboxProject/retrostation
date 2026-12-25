@@ -189,7 +189,12 @@ void HomeView::openWidgetPicker(GuiSettings* parent)
 	add(_("DIGITAL CLOCK"), HomeLayout::Kind::DigitalClock, 3, 1);
 	add(_("ANALOG CLOCK"), HomeLayout::Kind::AnalogClock, 2, 2);
 	add(_("DATE"), HomeLayout::Kind::Date, 1, 1);
-	add(_("CONTINUE PLAYING"), HomeLayout::Kind::Continue, 2, 2);
+	// (with the names that the tiles have on them)
+	add(_("PLAY AGAIN"), HomeLayout::Kind::Continue, 2, 2);
+	if (knowsWhatRuns())
+		add(pgettext("a running game", "NOW PLAYING"), HomeLayout::Kind::NowPlaying, 2, 1);
+	else
+		s->addEntry(pgettext("a running game", "NOW PLAYING"), false, [this] { mWindow->displayNotificationMessage(_("IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN")); });
 
 #ifdef __ANDROID__
 	s->addEntry(_("WIDGETS OF ANDROID"), true, [this, s, parent] { openAndroidWidgetPicker(s, parent); });

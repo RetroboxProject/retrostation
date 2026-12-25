@@ -168,7 +168,6 @@ std::vector<HomeLayout::Tile> loadSavedTiles(std::vector<std::string>* removed)
 
 		// nothing saved: the default layout; a layout emptied on purpose was saved as "-"
 		std::vector<HomeLayout::Tile> tiles = saved.empty() ? HomeLayout::defaults() : HomeLayout::parse(saved);
-		HomeLayout::ensureNowPlaying(tiles);
 
 		if (HomeLayout::save(dir, tiles) && !saved.empty())
 		{
@@ -177,7 +176,20 @@ std::vector<HomeLayout::Tile> loadSavedTiles(std::vector<std::string>* removed)
 		}
 	}
 
-	return HomeLayout::load(dir, pathOfFile, removed);
+	std::vector<HomeLayout::Tile> tiles = HomeLayout::load(dir, pathOfFile, removed);
+	if (!HomeView::knowsWhatRuns())
+		tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [](const HomeLayout::Tile& tile) { return tile.kind == HomeLayout::Kind::NowPlaying; }), tiles.end());
+
+	return tiles;
+}
+
+bool HomeView::knowsWhatRuns()
+{
+#ifdef __ANDROID__
+	return GameSession::canMinimize();
+#else
+	return true;
+#endif
 }
 
 void HomeView::reloadTiles()
@@ -187,7 +199,6 @@ void HomeView::reloadTiles()
 	if (!removed.empty())
 		mWindow->displayNotificationMessage(std::to_string(removed.size()) + " " + _("TILES REMOVED BECAUSE THEIR FILES WERE NOT RIGHT"));
 
-	HomeLayout::ensureNowPlaying(mTiles);
 	mCells = HomeLayout::place(mTiles);
 	HomeLayout::fix(mTiles); // each tile keeps the place it has: they only move when the user moves them
 	if (mTileSelected < 0)
