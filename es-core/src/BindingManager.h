@@ -66,6 +66,8 @@ public:
 class IBindable
 {
 public:
+	virtual ~IBindable() = default; // (they are deleted as this)
+
 	virtual BindableProperty getProperty(const std::string& name) = 0;
 	virtual std::string getBindableTypeName() = 0;
 	virtual IBindable* getBindableParent() { return nullptr; };
