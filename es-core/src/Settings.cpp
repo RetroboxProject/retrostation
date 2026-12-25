@@ -214,7 +214,7 @@ void Settings::setDefaults()
 	mBoolMap["ScrapeOverWrite"] = true;	
 	mBoolMap["IgnoreGamelist"] = false;
 	mBoolMap["HideConsole"] = true;
-	mBoolMap["QuickSystemSelect"] = true;
+	mBoolMap["QuickSystemSelect"] = false;
 	mStringMap["HomeView"] = ""; // Home and its sections: on, off, or what the machine asks for (see HomeViewByDefault)
 	mBoolMap["HomeViewByDefault"] = false; // (for the settings of the machine, see setDefaults)
 	mBoolMap["HomeAppsList"] = false;

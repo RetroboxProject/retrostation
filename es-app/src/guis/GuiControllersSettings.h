@@ -35,7 +35,7 @@ private:
 	void openControllersSpecificSettings_steamdeckgun();
 	void addGunSettings();
 	void addBluetoothSettings(int autoSel);
-	void addNavigationSettings();
+	void addFrontendSettings();
 	void addDisplaySettings(int autoSel);
 	void reopen(int autoSel);
 #ifdef BATOCERA

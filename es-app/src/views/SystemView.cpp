@@ -419,13 +419,13 @@ bool SystemView::input(InputConfig* config, Input input)
 					mCarousel.moveSelectionBy(1);
 					return true;
 				}
-				if ((Settings::getInstance()->getBool("QuickSystemSelect") && config->isMappedLike("down", input)) || config->isMappedTo("pagedown", input))
+				if (config->isMappedLike("down", input) || config->isMappedTo("pagedown", input))
 				{
 					int cursor = moveCursorFast(true);
 					mCarousel.moveSelectionBy(cursor - mCursor);
 					return true;
 				}
-				if ((Settings::getInstance()->getBool("QuickSystemSelect") && config->isMappedLike("up", input)) || config->isMappedTo("pageup", input))
+				if (config->isMappedLike("up", input) || config->isMappedTo("pageup", input))
 				{
 					int cursor = moveCursorFast(false);
 					mCarousel.moveSelectionBy(cursor - mCursor);
@@ -444,13 +444,13 @@ bool SystemView::input(InputConfig* config, Input input)
 					mCarousel.moveSelectionBy(1);
 					return true;
 				}
-				if ((Settings::getInstance()->getBool("QuickSystemSelect") && config->isMappedLike("right", input)) || config->isMappedTo("pagedown", input))
+				if (config->isMappedLike("right", input) || config->isMappedTo("pagedown", input))
 				{
 					int cursor = moveCursorFast(true);
 					mCarousel.moveSelectionBy(cursor - mCursor);
 					return true;
 				}
-				if ((Settings::getInstance()->getBool("QuickSystemSelect") && config->isMappedLike("left", input)) || config->isMappedTo("pageup", input))
+				if (config->isMappedLike("left", input) || config->isMappedTo("pageup", input))
 				{
 					int cursor = moveCursorFast(false);
 					mCarousel.moveSelectionBy(cursor - mCursor);

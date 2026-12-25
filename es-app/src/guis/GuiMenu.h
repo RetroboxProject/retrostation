@@ -50,6 +50,8 @@ public:
 
         static void updateGameLists(Window* window, bool confirm = true);
 
+        static void openNavigationSettings(Window* window, GuiSettings* parent);
+
         static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
 
 private:

@@ -254,54 +254,6 @@ void GuiCollectionSystemsOptions::initializeMenu()
 			setVariable("reloadAll", true);
 	});
 	
-	// START ON SYSTEM
-	std::string startupSystem = Settings::getInstance()->getString("StartupSystem");
-
-	auto systemfocus_list = std::make_shared< OptionListComponent<std::string> >(mWindow, _("START ON SYSTEM"), false);
-	systemfocus_list->add(_("NONE"), "", startupSystem == "");
-	systemfocus_list->add(_("RESTORE LAST SELECTED"), "lastsystem", startupSystem == "lastsystem");
-
-	if (SystemData::IsManufacturerSupported && (Settings::getInstance()->getString("SortSystems") == "manufacturer" || Settings::getInstance()->getString("SortSystems") == "subgroup"))
-	{
-		std::string man;
-		for (auto system : SystemData::sSystemVector)
-		{
-			if (!system->isVisible())
-				continue;
-
-			if (man != system->getSystemMetadata().manufacturer)
-			{
-				systemfocus_list->addGroup(system->getSystemMetadata().manufacturer);
-				man = system->getSystemMetadata().manufacturer;
-			}
-
-			systemfocus_list->add(system->getName(), system->getName(), startupSystem == system->getName());
-		}
-	}
-	else
-	{
-		for (auto system : SystemData::sSystemVector)
-			if (system->isVisible())
-				systemfocus_list->add(system->getName(), system->getName(), startupSystem == system->getName());
-	}
-
-	if (!systemfocus_list->hasSelection())
-		systemfocus_list->selectFirstItem();
-
-	addWithLabel(_("START ON SYSTEM"), systemfocus_list);
-	addSaveFunc([systemfocus_list] 
-	{ 
-		Settings::getInstance()->setString("StartupSystem", systemfocus_list->getSelected()); 
-		Settings::getInstance()->setString("LastSystem", "");
-	});
-
-	// START ON GAMELIST
-	auto startOnGamelist = std::make_shared<SwitchComponent>(mWindow);
-	startOnGamelist->setState(Settings::getInstance()->getBool("StartupOnGameList"));
-	addWithLabel(_("START ON GAMELIST"), startOnGamelist);
-	addSaveFunc([startOnGamelist] { Settings::getInstance()->setBool("StartupOnGameList", startOnGamelist->getState()); });
-
-
 	auto bundleCustomCollectionsEx = std::make_shared< OptionListComponent<std::string> >(mWindow, _("GROUP CUSTOM COLLECTIONS"), false);
 	bundleCustomCollectionsEx->addRange({ { _("UNTHEMED"), "" },{ _("NEVER"), "false" },{ _("ALWAYS"), "true" } }, Settings::getInstance()->getString("UseCustomCollectionsSystemEx"));
 	addWithLabel(_("GROUP CUSTOM COLLECTIONS"), bundleCustomCollectionsEx);

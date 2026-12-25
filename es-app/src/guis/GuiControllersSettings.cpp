@@ -11,6 +11,7 @@
 #include "guis/GuiBluetoothDevices.h"
 #include "guis/GuiKeyboardtopads.h"
 #include "GameSession.h"
+#include "guis/GuiMenu.h"
 
 #include "guis/GuiMsgBox.h"
 #include "GuiLoading.h"
@@ -321,19 +322,12 @@ void GuiControllersSettings::reopen(int autoSel)
 	openControllersSettings(window, autoSel);
 }
 
-// How the controllers move around the frontend itself
-void GuiControllersSettings::addNavigationSettings()
+// How the controllers are used in the frontend itself
+void GuiControllersSettings::addFrontendSettings()
 {
-	addGroup(_("NAVIGATION"));
+	addGroup(_("OPTIONS"));
 
-	const auto buttonsChanged = [this]
-	{
-		InputConfig::AssignActionButtons();
-		setVariable("reloadAll", true);
-	};
-	addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons in the frontend only: the games keep theirs."), "InvertButtons", true, buttonsChanged);
-	addSwitch(_("OPEN THE SETTINGS WITH SELECT"), _("Start opens the options of the screen. When this is off, it is the other way around, as in Batocera."), "SelectOpensMenu", true, buttonsChanged);
-	addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, [this] { setVariable("reloadAll", true); });
+	addWithDescription(_("NAVIGATION"), _("What the buttons do in the frontend, and where it starts."), makeArrow(mWindow), [this] { GuiMenu::openNavigationSettings(mWindow, this); });
 	addSwitch(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), "FirstJoystickOnly", true);
 
 #ifndef __ANDROID__ // (there the volume is of the system, and there are no guns)
@@ -786,7 +780,7 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 
 	addBluetoothSettings(autoSel);
 
-	addNavigationSettings();
+	addFrontendSettings();
 
 	addDisplaySettings(autoSel);
 
