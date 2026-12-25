@@ -26,7 +26,9 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
-OUT = Path(__file__).resolve().parent.parent / "resources" / "help"
+TOOLS = Path(__file__).resolve().parent
+OUT = TOOLS.parent / "resources" / "help"
+LOGOS = TOOLS / "logos"  # of the systems that a button is of
 SIZE = 24.0
 MIDDLE = SIZE / 2
 FAINT = 0.38  # what is not pressed
@@ -48,19 +50,10 @@ XBOX = {
     "west": ("X", "#2f74d8"),
     "north": ("Y", "#f2b92c"),
 }
+XBOX_BUTTON, XBOX_LIGHT = "#5b5f66", "#8ee02a"  # as the one of the Xbox 360
 PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
 PLAYSTATION_BUTTON = "#464851"
 PLAYSTATION_PRESSED = "#1f8fff"  # read over the button, and over light and dark screens
-# the logo of Windows, the one of es-theme-imago, on the grid of the glyphs
-WINDOWS = (
-    "M9.31 1.41C8.12 1.43 6.72 1.73 4.97 2.45L2.67 10.41C4.53 9.64 5.99 9.29 7.21 9.3"
-    "C9.07 9.31 10.38 10.08 11.59 10.9L13.89 2.98C12.62 2.13 11.28 1.38 9.31 1.41Z"
-    "M15.1 3.82 12.8 11.78C14.81 13.14 17.25 14.26 21.71 12.26L24 4.33"
-    "C19.35 6.25 17.11 5.17 15.1 3.82ZM6.63 10.81C5.45 10.84 4.04 11.15 2.3 11.86L2.27 11.88"
-    "L-0 19.78C4.66 17.85 6.86 18.97 8.88 20.33L11.2 12.34C9.95 11.48 8.6 10.77 6.63 10.81"
-    "L6.63 10.81ZM12.42 13.11 10.13 21.02C12.14 22.38 14.38 23.47 19.04 21.55L21.25 13.84"
-    "C16.51 15.47 14.44 14.47 12.42 13.11Z"
-)
 ON_COLOR, ON_LIGHT_COLOR = "#ffffff", "#2b2b2b"  # the letter over a color
 
 
@@ -89,6 +82,15 @@ def moved_in(points, distance):
         det = a * e - b * d
         result.append(((c * e - b * f) / det, (a * f - c * d) / det))
     return result
+
+
+def picture(file, scale=1.0, x=MIDDLE, y=MIDDLE):
+    """The path of a file that is drawn on the grid, with its middle in another place."""
+    path = pathops.Path()
+    place = (scale, 0, 0, scale, x - scale * MIDDLE, y - scale * MIDDLE)
+    data = re.search(r' d="([^"]*)"', file.read_text(encoding="utf-8")).group(1)
+    parse_path(data, TransformPen(path.getPen(), place))
+    return path
 
 
 def moved(path, distance):
@@ -374,23 +376,14 @@ def pill(name, symbol, width):
     button(name, box(0, 4.2, width, 15.6, (7.8,) * 4), symbol, width)
 
 
-def others(folder, nunito, color=None):
-    """The button of the house, which is the icon of Home, and the keys of a keyboard."""
-    home = pathops.Path()
-    file = (OUT.parent / "home.svg").read_text(encoding="utf-8")
-    parse_path(re.search(r' d="([^"]*)"', file).group(1), home.getPen())
-    if color is None:
-        write(f"{folder}button_hotkey", home)
-    else:
-        button(f"{folder}button_hotkey", circle(), cut(circle(), home), color=color)
+def keys(folder, nunito, color=None):
+    """The keys of a keyboard."""
 
     def key(width):
         return box(0, 1, width, 22, (5,) * 4)
 
     button(f"{folder}F1", key(SIZE), nunito.text("F1", 9.6)[0], color=color)
-    logo = pathops.Path()
-    place = (0.6, 0, 0, 0.6, 11 - 0.6 * MIDDLE, 0.4 * MIDDLE)
-    parse_path(WINDOWS, TransformPen(logo.getPen(), place))
+    logo = picture(LOGOS / "windows.svg", 0.6, 11)
     symbols = union(logo, moved(nunito.text("T", 11.4, 11)[0], 24))
     button(f"{folder}win_t", union(key(22), moved(key(22), 24)), symbols, 46, color)
 
@@ -404,7 +397,8 @@ def common(nunito):
     for name, text in (("button_start", "START"), ("button_select", "SELECT")):
         _, ink = nunito.text(text, 7.6)
         pill(name, nunito.text(text, 7.6, ink / 2 + 5)[0], ink + 10)
-    others("", nunito)
+    write("button_hotkey", picture(OUT.parent / "home.svg"))  # (the icon of Home)
+    keys("", nunito)
 
 
 def letter_sets(nunito, sans):
@@ -418,6 +412,10 @@ def letter_sets(nunito, sans):
         write(f"xbox_mono/buttons_{face}", cut(circle(), sans.text(char, 11.4)[0]))
         colored_letter(f"xbox_color/buttons_{face}", sans, char, color)
 
+    # (the logo is the whole button, that is lit through it)
+    logo = picture(LOGOS / "xbox.svg")
+    write("xbox_mono/button_hotkey", logo)
+    write("xbox_color/button_hotkey", (circle(radius=11.6), XBOX_LIGHT), (logo, XBOX_BUTTON))
     shoulders("xbox_mono/", sans, ("LB", "RB", "LT", "RT"))
     write(
         "xbox_mono/button_start",
@@ -460,13 +458,15 @@ def playstation(nunito):
     for folder, color in (("playstation_mono/", None), ("playstation_color/", PLAYSTATION_BUTTON)):
         for face, symbol in symbols.items():
             button(f"{folder}buttons_{face}", circle(), symbol, SIZE, color, PLAYSTATION[face])
+        logo = picture(LOGOS / "playstation.svg", 0.7)
+        button(f"{folder}button_hotkey", circle(), logo, color=color)
         playstation_directions(folder, color)
         shoulders(folder, nunito, ("L1", "R1", "L2", "R2"), color)
         for name, body, width in menu_buttons:
             write(f"{folder}button_{name}", (body, color or "#fff"), width=width)
 
     sticks("playstation_color/", PLAYSTATION_BUTTON)
-    others("playstation_color/", nunito, PLAYSTATION_BUTTON)
+    keys("playstation_color/", nunito, PLAYSTATION_BUTTON)
 
 
 def arcade():

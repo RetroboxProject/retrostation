@@ -47,7 +47,8 @@
 
 void GuiInputConfig::initInputConfigStructure(InputConfig* target)
 {
-	// (where each button is, and not the glyphs that are chosen: it is what the person has to go by here)
+	// (where each button is, and not the glyphs that are chosen: it is what the person has to go by here. The hotkey is
+	// the one of the house or of the logo, wherever it is)
 	GUI_INPUT_CONFIG_LIST =
 	{
 		{ "b",               false, "SOUTH",			  ":/help/buttons_south.svg" },
@@ -76,7 +77,7 @@ void GuiInputConfig::initInputConfigStructure(InputConfig* target)
 		{ "l3",              true,  "LEFT STICK PRESS",   ":/help/analog_thumb.svg" },
 		{ "r3",              true,  "RIGHT STICK PRESS",  ":/help/analog_thumb.svg" },
 
-		{ "hotkey",          false, "HOTKEY",             ":/help/button_hotkey.svg" }
+		{ "hotkey",          false, "HOTKEY",             "button_hotkey" }
 	};
 	
 #ifdef INVERTEDINPUTCONFIG

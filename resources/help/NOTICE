@@ -1,5 +1,6 @@
 The glyphs of the buttons are made by tools/make_button_glyphs.py. The letters are the outlines of Nunito Bold (Copyright 2014 The
 Nunito Project Authors) and, in the ones of Xbox, of Nunito Sans Bold (Copyright 2016 The Nunito Sans Project Authors), both under the
 SIL Open Font License 1.1. The rest is drawn in the script.
-win_t.svg has the logo of Windows, as it is drawn in es-theme-imago; Windows is a trademark of Microsoft Corporation. button_hotkey.svg is ../home.svg,
-drawn by Retrobox's author.
+The logos of Windows, PlayStation and Xbox (tools/logos) say which button or key a glyph is of. Windows and Xbox are trademarks of
+Microsoft Corporation, and PlayStation is one of Sony Interactive Entertainment Inc. The drawing of the PlayStation one is from Simple Icons
+(CC0 1.0), and the one of Windows is as it is in es-theme-imago. button_hotkey.svg is ../home.svg, drawn by Retrobox's author.
