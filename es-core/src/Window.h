@@ -143,6 +143,9 @@ public:
 	void processPostedFunctions();
 
 private:
+	// What the buttons do may be another thing after an input or a click: a click on the help has to do what it says
+	void refreshHelp();
+
 	std::vector<GuiComponent*> hitTest(int x, int y);
 
 	void renderSindenBorders();

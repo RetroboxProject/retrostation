@@ -350,8 +350,17 @@ void Window::input(InputConfig* config, Input input)
 			}
 			else if (handled && peekGui() != top && (menu || ok))
 				Sound::navigation(Sound::Nav::Select); // a menu opened over a view
+
+			if (handled)
+				refreshHelp();
 		}
 	}
+}
+
+void Window::refreshHelp()
+{
+	if (peekGui() != nullptr)
+		peekGui()->updateHelpPrompts();
 }
 
 void Window::pressButton(const std::string& name, bool down)
@@ -1755,6 +1764,7 @@ bool Window::processMouseButton(int button, bool down, int x, int y, unsigned in
 	{
 	//	auto hits = hitTest(x, y);
 		mMouseCapture->onMouseClick(button, down, point.x(), point.y());
+		refreshHelp();
 		return true;
 	}
 
@@ -1763,7 +1773,10 @@ bool Window::processMouseButton(int button, bool down, int x, int y, unsigned in
 
 	for (auto ctrl : ctrls)		
 		if (ctrl->onMouseClick(button, down, point.x(), point.y()))
+		{
+			refreshHelp();
 			return true;
+		}
 
 	// (a click on nothing is for the whole screen, if it has something to do with it: a video that closes)
 	if (button == 1 && down && peekGui() != nullptr)

@@ -316,7 +316,6 @@ void AppsView::openSearch()
 		mScroll = mShownScroll = 0;
 		fillItems();
 		relayout();
-		updateHelpPrompts();
 	};
 
 	// the same box as the search of the lists of games
@@ -394,7 +393,6 @@ void AppsView::selectSection(int index)
 	mScroll = mShownScroll = 0;
 	fillItems();
 	relayout();
-	updateHelpPrompts();
 }
 
 // Builds the texts, icons and positions for the current size
@@ -719,7 +717,6 @@ bool AppsView::input(InputConfig* config, Input input)
 			mScroll = mShownScroll = 0;
 			fillItems();
 			relayout();
-			updateHelpPrompts();
 			return true;
 		}
 
