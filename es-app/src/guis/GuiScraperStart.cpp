@@ -194,13 +194,13 @@ void GuiScraperStart::addScraperOptions()
 	if (hasRegion)
 	{
 		std::string region = Settings::getInstance()->getString("ScraperRegion");
-		auto regionCtrl = std::make_shared< OptionListComponent<std::string> >(mWindow, _("PREFERED REGION"), false);
+		auto regionCtrl = std::make_shared< OptionListComponent<std::string> >(mWindow, _("PREFERRED REGION"), false);
 		regionCtrl->addRange({ { _("AUTO"), "" }, { _("EUROPE"), "eu" }, { _("USA"), "us" }, { _("JAPAN"), "jp" }, { _("WORLD"), "wor" } }, region);
 
 		if (!regionCtrl->hasSelection())
 			regionCtrl->selectFirstItem();
 
-		addWithLabel(_("PREFERED REGION"), regionCtrl);
+		addWithLabel(_("PREFERRED REGION"), regionCtrl);
 		addSaveFunc([regionCtrl] { Settings::getInstance()->setString("ScraperRegion", regionCtrl->getSelected()); });
 	}
 
@@ -209,7 +209,7 @@ void GuiScraperStart::addScraperOptions()
 
 	addSwitch(_("OVERWRITE NAMES"), "ScrapeNames", true);
 	addSwitch(_("OVERWRITE DESCRIPTIONS"), "ScrapeDescription", true);
-	addSwitch(_("OVERWRITE MEDIAS"), "ScrapeOverWrite", true);
+	addSwitch(_("OVERWRITE MEDIA"), "ScrapeOverWrite", true);
 }
 
 void GuiScraperStart::addAccounts(GuiSettings* s)

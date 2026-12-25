@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
@@ -10,9 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n==3 ? 3 : n==6 ? 4 : 5);\n"
 "X-Generator: Poedit 2.4.2\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n==3 ? "
-"3 : n==6 ? 4 : 5);\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
 msgstr ""
@@ -201,7 +201,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr ""
 
 msgid "OPEN RETROARCH"
@@ -270,10 +270,10 @@ msgstr ""
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr ""
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr ""
 
 msgid "SEARCH"
@@ -654,16 +654,16 @@ msgstr "Chwaraewyd olaf"
 msgid "enter last played date"
 msgstr "gosod dyddiad chwaraewyd olaf"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "Crc32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Crc32 checksum"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Md5 checksum"
 
 msgid "Game time"
@@ -696,7 +696,7 @@ msgstr "ID Gêm Cheevo"
 msgid "Screenscraper Game ID"
 msgstr "ID Gêm Screenscraper"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr ""
 
 msgid "UPDATE AVAILABLE"
@@ -706,8 +706,8 @@ msgid "INVALID CONTENT"
 msgstr ""
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
 "Mae angen cyfrif dilys. Cofrestrwch gyfrif ar https://retroachievements.org"
 
@@ -1038,15 +1038,15 @@ msgid "FORGET"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr ""
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1065,7 +1065,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr ""
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1373,7 +1373,7 @@ msgstr ""
 msgid "WIIMOTE GUN SETTINGS"
 msgstr ""
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr ""
 
 msgid "BLUETOOTH"
@@ -1412,7 +1412,7 @@ msgstr ""
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr ""
 
 msgid "DISPLAY OPTIONS"
@@ -1445,7 +1445,7 @@ msgstr ""
 msgid "GLOBAL HOTKEYS"
 msgstr ""
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1508,8 +1508,8 @@ msgstr ""
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 
 msgid "CONTROLLERS PRIORITY"
@@ -2328,8 +2328,8 @@ msgid "GAMEPAD %i"
 msgstr "PAD-GÊM %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
 
 msgid "SET SELECT AS HOTKEY"
@@ -2749,7 +2749,7 @@ msgstr "AILGYCHWYN GO IAWN?"
 msgid "SUSPEND SYSTEM"
 msgstr ""
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr ""
 
 msgid "SHUTDOWN SYSTEM"
@@ -2818,7 +2818,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "GLANHAU RHESTR GEMAU & DIDDYMU CYFRYNGAU HEB EI DDEFNYDDIO"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr ""
 
 msgid "Cleaning"
@@ -3099,7 +3099,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3262,19 +3262,19 @@ msgstr ""
 msgid "SERVER"
 msgstr ""
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr ""
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr ""
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr ""
 
 msgid "FORMAT"
 msgstr ""
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr ""
 
 msgid "BRIGHTNESS"
@@ -3605,7 +3605,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr ""
 
 msgid "HDR"
@@ -3967,7 +3967,7 @@ msgstr ""
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRAWSNEWIDIAD LANSIO GÊM"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr ""
 
 msgid "INDICATORS"
@@ -4044,7 +4044,7 @@ msgstr ""
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 
 msgid "THE PAGE COULD NOT START"
@@ -4787,7 +4787,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr ""
 
 msgid "EUROPE"
@@ -4811,7 +4811,7 @@ msgstr ""
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr ""
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr ""
 
 msgid "SCREENSCRAPER"
@@ -4833,8 +4833,7 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
 
@@ -5158,7 +5157,7 @@ msgstr "Pwyntiau"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr ""
 
 msgid "The account is checked when you apply."
@@ -5687,14 +5686,12 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 
@@ -5744,7 +5741,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5906,7 +5903,7 @@ msgid "%d h"
 msgstr "%d a"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr ""
 
 #, c-format
@@ -6381,12 +6378,10 @@ msgstr[5] "%d eiliadau yn ôl"
 #~ msgstr "CRAFU'R SYSTEMAU HYN"
 
 #~ msgid ""
-#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. "
-#~ "RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
+#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
 #~ "CONTINUE ANYWAY?"
 #~ msgstr ""
-#~ "RHYBUDD: NID OES RHAI O'CH SYSTEMAU DETHOL YN CAEL SET SYSTEM. GELLIR "
-#~ "ACHOSI CANLYNIADAU MWY GWALLUS NAG ARFER!\n"
+#~ "RHYBUDD: NID OES RHAI O'CH SYSTEMAU DETHOL YN CAEL SET SYSTEM. GELLIR ACHOSI CANLYNIADAU MWY GWALLUS NAG ARFER!\n"
 #~ "PARHAU TA BETH?"
 
 #~ msgid "SELECT BEZELS TO INSTALL / REMOVE"
@@ -6428,8 +6423,7 @@ msgstr[5] "%d eiliadau yn ôl"
 #~ "To unlock and return to the full UI, enter this code:"
 #~ msgstr ""
 #~ "Rydych chi'n newid yr UI i fodd cyfyngedig:\n"
-#~ "Bydd hyn yn cuddio'r mwyafrif o opsiynau dewislen i atal newidiadau i'r "
-#~ "system.\n"
+#~ "Bydd hyn yn cuddio'r mwyafrif o opsiynau dewislen i atal newidiadau i'r system.\n"
 #~ "I ddatgloi a dychwelyd i'r UI llawn, rhowch y côd hwn:"
 
 #~ msgid "SHOW IN MAIN MENU"
@@ -6463,17 +6457,17 @@ msgstr[5] "%d eiliadau yn ôl"
 #~ msgstr "DIWEDDARU RHESTR GEMAU YN WIRIONEDDOL?"
 
 #~ msgid ""
-#~ "YOU ARE GOING TO REMAP A CONTROLLER. IF YOU HAVE ONLY ONE JOYSTICK, "
-#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A "
-#~ "BUTTON. IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT "
-#~ "BUTTON. SKIP ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES "
-#~ "ARE BASED ON THE SNES CONTROLLER."
+#~ "YOU ARE GOING TO REMAP A CONTROLLER. IF YOU HAVE ONLY ONE JOYSTICK, CONFIGURE"
+#~ " THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A BUTTON. IF YOU DO "
+#~ "NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT BUTTON. SKIP ALL BUTTONS"
+#~ " YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES ARE BASED ON THE SNES "
+#~ "CONTROLLER."
 #~ msgstr ""
-#~ "RYDYCH YN MYND I FFURFWEDDU RHEOLYDD. OS OES GYDA CHI UN FFON RHEOLI YN "
-#~ "UNIG, FFURFWEDDU CYFARWYDDIADAU ALLWEDDI A SGIPIO FFURFWEDD FFON RHEOLI "
-#~ "GAN DAL BOTWM. OS NAD OES GENNYCH CHI ALLWEDD ARBENNIG AR GYFER BYSELL "
-#~ "FRYS , DEWIS Y BOTWM DEWIS. SGIPIO POB BOTWM NAD SYDD GYDA CHI GAN DAL YR "
-#~ "ALLWEDD. MAE ENWAU BOTYMAU YN SEILIEDIG AR REOLYDD SNES."
+#~ "RYDYCH YN MYND I FFURFWEDDU RHEOLYDD. OS OES GYDA CHI UN FFON RHEOLI YN UNIG,"
+#~ " FFURFWEDDU CYFARWYDDIADAU ALLWEDDI A SGIPIO FFURFWEDD FFON RHEOLI GAN DAL "
+#~ "BOTWM. OS NAD OES GENNYCH CHI ALLWEDD ARBENNIG AR GYFER BYSELL FRYS , DEWIS Y"
+#~ " BOTWM DEWIS. SGIPIO POB BOTWM NAD SYDD GYDA CHI GAN DAL YR ALLWEDD. MAE "
+#~ "ENWAU BOTYMAU YN SEILIEDIG AR REOLYDD SNES."
 
 #~ msgid "INPUT P%i"
 #~ msgstr "MEWNBWN P %i"
@@ -6491,21 +6485,17 @@ msgstr[5] "%d eiliadau yn ôl"
 #~ msgstr "CHWYDDO+"
 
 #~ msgid ""
-#~ "WARNING : THIS GAME'S FORMAT IS NOT SUPPORTED BY THE CURRENT EMULATOR/"
-#~ "CORE.\n"
+#~ "WARNING : THIS GAME'S FORMAT IS NOT SUPPORTED BY THE CURRENT EMULATOR/CORE.\n"
 #~ "DO YOU WANT TO LAUNCH IT ANYWAY ?"
 #~ msgstr ""
-#~ "RHYBUDD: NI CHYFLWYNIR FFURF Y GÊM HON GAN YR EFELYCHWR / CRAIDD "
-#~ "PRESENNOL.\n"
+#~ "RHYBUDD: NI CHYFLWYNIR FFURF Y GÊM HON GAN YR EFELYCHWR / CRAIDD PRESENNOL.\n"
 #~ "A YDYCH AM LANSIO TA BETH?"
 
 #~ msgid ""
-#~ "WARNING : THE SYSTEM HAS MISSING BIOS AND THE GAME MAY NOT WORK "
-#~ "CORRECTLY.\n"
+#~ "WARNING : THE SYSTEM HAS MISSING BIOS AND THE GAME MAY NOT WORK CORRECTLY.\n"
 #~ "DO YOU WANT TO LAUNCH IT ANYWAY ?"
 #~ msgstr ""
-#~ "RHYBUDD: MAE'R SYSTEM GYDA BIOS AR GOLL A FALLE NI FYDD Y GÊM YN GWEITHIO "
-#~ "YN GYWIR.\n"
+#~ "RHYBUDD: MAE'R SYSTEM GYDA BIOS AR GOLL A FALLE NI FYDD Y GÊM YN GWEITHIO YN GYWIR.\n"
 #~ "A YDYCH AM LANSIO TA BETH?"
 
 #~ msgid "UPDATE GAME LISTS TO APPLY CHANGES."
@@ -6515,12 +6505,12 @@ msgstr[5] "%d eiliadau yn ôl"
 #~ msgstr "CYHOEDDWR / DATBLYGWR"
 
 #~ msgid ""
-#~ "YOU DIDN'T CHOOSE A HOTKEY ENABLE BUTTON. THIS IS REQUIRED FOR EXITING "
-#~ "GAMES WITH A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON DEFAULT ? "
-#~ "PLEASE ANSWER YES TO USE SELECT OR NO TO NOT SET A HOTKEY ENABLE BUTTON."
+#~ "YOU DIDN'T CHOOSE A HOTKEY ENABLE BUTTON. THIS IS REQUIRED FOR EXITING GAMES "
+#~ "WITH A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON DEFAULT ? PLEASE "
+#~ "ANSWER YES TO USE SELECT OR NO TO NOT SET A HOTKEY ENABLE BUTTON."
 #~ msgstr ""
-#~ "NID YDYCH CHI WEDI DEWIS BOTWM I ALLUOGI BYSELL FRYS. MAE ANGEN HYN ER "
-#~ "MWYN GADAEL GEMAU GYDA RHEOLYDD. A YDYCH AM DDEFNYDDIO BOTWM DEWIS FEL "
+#~ "NID YDYCH CHI WEDI DEWIS BOTWM I ALLUOGI BYSELL FRYS. MAE ANGEN HYN ER MWYN "
+#~ "GADAEL GEMAU GYDA RHEOLYDD. A YDYCH AM DDEFNYDDIO BOTWM DEWIS FEL "
 #~ "RHAGOSODIAD? ATEBWCH YDY I DDEFNYDDIO DEWIS NEU NAC OES I BEIDIO Â GOSOD "
 #~ "BOTWM ALLUOGI BYSELL FRYS."
 
@@ -6565,12 +6555,10 @@ msgstr[5] "%d eiliadau yn ôl"
 
 #~ msgid ""
 #~ "WE CAN'T FIND ANY SYSTEMS!\n"
-#~ "CHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, AND "
-#~ "YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION."
+#~ "CHECK THAT YOUR PATHS ARE CORRECT IN THE SYSTEMS CONFIGURATION FILE, AND YOUR GAME DIRECTORY HAS AT LEAST ONE GAME WITH THE CORRECT EXTENSION."
 #~ msgstr ""
 #~ "NI ALLWN DDOD O HYD I UNRHYW SYSTEMAU!\n"
-#~ "GWIRIWCH FOD EICH LLWYBRAU YN GYWIR YN Y FFEIL CADARNHAU SYSTEMAU, AC MAE "
-#~ "EICH CYFARWYDDIAETH GÊM GYDA O LEIAF UN GÊM GYDA'R ESTYNIAD CYWIR."
+#~ "GWIRIWCH FOD EICH LLWYBRAU YN GYWIR YN Y FFEIL CADARNHAU SYSTEMAU, AC MAE EICH CYFARWYDDIAETH GÊM GYDA O LEIAF UN GÊM GYDA'R ESTYNIAD CYWIR."
 
 #~ msgid "%i GAME SUCCESSFULLY SCRAPED!"
 #~ msgid_plural "%i GAMES SUCCESSFULLY SCRAPED!"

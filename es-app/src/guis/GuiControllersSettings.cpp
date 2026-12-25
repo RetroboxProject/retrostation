@@ -200,7 +200,7 @@ void GuiControllersSettings::addGunSettings()
 		addEntry(_("WIIMOTE GUN SETTINGS"), true, [this] { openControllersSpecificSettings_wiigun(); });
 
 	if (steamdeckguns_menu)
-		addEntry(_("STEAMDECK MOUSE/GUN SETTINGS"), true, [this] { openControllersSpecificSettings_steamdeckgun(); });
+		addEntry(_("STEAM DECK MOUSE/GUN SETTINGS"), true, [this] { openControllersSpecificSettings_steamdeckgun(); });
 }
 
 void GuiControllersSettings::addBluetoothSettings()
@@ -288,7 +288,7 @@ void GuiControllersSettings::addFrontendSettings()
 
 	auto gunTolerance = std::make_shared<SliderComponent>(mWindow, 0.f, 10.f, 0.1f, "%");
 	gunTolerance->setValue(Settings::getInstance()->getFloat("GunMoveTolerence"));
-	addWithLabel(_("GUN MOVE TOLERENCE"), gunTolerance);
+	addWithLabel(_("GUN MOVE TOLERANCE"), gunTolerance);
 	addSaveFunc([gunTolerance] { Settings::getInstance()->setFloat("GunMoveTolerence", gunTolerance->getValue()); });
 #endif
 }
@@ -338,7 +338,7 @@ void GuiControllersSettings::addBehaviorSettings()
 	addSaveFunc([restrictHotkeys] { SystemConf::getInstance()->setBool("global.exithotkeyonly", restrictHotkeys->getState()); });
 
 	addEntry(_("GLOBAL HOTKEYS"), true, [this] { openGlobalHotkeys(); });
-	addEntry(_("KEYBOARDTOPADS"), true, [this] { openKeyboardtopads(); });
+	addEntry(_("KEYBOARD TO PADS"), true, [this] { openKeyboardtopads(); });
 	addEntry(_("TRACKBALLS AND SPINNERS"), true, [this] { openTrackballSpinners(); });
 }
 #endif
@@ -1047,7 +1047,7 @@ void GuiControllersSettings::openTrackballSpinners()
 
 void GuiControllersSettings::openKeyboardtopads()
 {
-	GuiSettings* s = new GuiSettings(mWindow, _("KEYBOARDTOPADS"), true);
+	GuiSettings* s = new GuiSettings(mWindow, _("KEYBOARD TO PADS"), true);
 	Window* window = mWindow;
 
 	std::vector<Keyboardtopad> keyboardtopads = ApiSystem::getInstance()->getKeyboardtopads();

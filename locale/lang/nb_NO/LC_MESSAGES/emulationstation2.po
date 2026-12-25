@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: emulationstation\n"
@@ -11,9 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Loco-Source-Locale: nb_NO\n"
 "X-Generator: Poedit 3.5\n"
 "X-Loco-Parser: loco_parse_po\n"
+"X-Loco-Source-Locale: nb_NO\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
 msgstr ""
@@ -198,7 +199,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "Ukjent feil"
 
 msgid "OPEN RETROARCH"
@@ -267,10 +268,10 @@ msgstr "SPINNER"
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "HAR MEDIA"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "MANGLENDE MEDIA"
 
 msgid "SEARCH"
@@ -651,16 +652,16 @@ msgstr "Sist spilt"
 msgid "enter last played date"
 msgstr "skriv inn siste gang spilt"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "Crc32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Crc32 sjekksum"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Md5 sjekksum"
 
 msgid "Game time"
@@ -693,7 +694,7 @@ msgstr "Cheevos Spill ID"
 msgid "Screenscraper Game ID"
 msgstr "Skjermskraper spill-ID"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr ""
 
 msgid "UPDATE AVAILABLE"
@@ -703,11 +704,11 @@ msgid "INVALID CONTENT"
 msgstr "UGYLDIG INNHOLD"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
-"En gyldig konto er påkrevd. Vennligst registrer en konto på https://"
-"retroachievements.org"
+"En gyldig konto er påkrevd. Vennligst registrer en konto på "
+"https://retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1036,15 +1037,15 @@ msgid "FORGET"
 msgstr "GLEM"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "ER DU SIKKER PÅ AT DU VIL GLEMME '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "ER DU SIKKER PÅ AT DU VIL KOBLE TIL '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "ER DU SIKKER PÅ AT DU VIL KOBLE FRA '%s' ?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1063,7 +1064,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH ENHETER HAR BLITT SLETTET."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "ER DU SIKKER PÅ AT DU VIL SLETTE '%s'?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1371,7 +1372,7 @@ msgstr "SINDEN PISTOL INNSTILLINGER"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "WII KONTROLLER VÅPEN INNSTILLINGER"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK MUS/PISTOL INNSTILLINGER"
 
 msgid "BLUETOOTH"
@@ -1410,7 +1411,7 @@ msgstr ""
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "VÅPEN BEVEGELSE TOLERANSE"
 
 msgid "DISPLAY OPTIONS"
@@ -1443,7 +1444,7 @@ msgstr ""
 msgid "GLOBAL HOTKEYS"
 msgstr ""
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1506,8 +1507,8 @@ msgstr "KONTROLLKARTLEGGING"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "DU SKAL KARTLEGGE EN KONTROLL BASERT PÅ KNAPPENS POSISJON, IKKE DEN FYSISKE "
 "ETIKETTEN. HVIS DU IKKE HAR EN SPESIELL KNAPP FOR HURTIGTAST, BRUK SELECT-"
@@ -2326,8 +2327,8 @@ msgid "GAMEPAD %i"
 msgstr "KONTROLLER %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
 "INGEN HURTIGTAST ER TILDELT. DETTE KREVES FOR Å AVSLUTTE SPILL MED EN "
 "KONTROLL. VIL DU BRUKE SELECT-KNAPPEN SOM DIN HURTIGTAST?"
@@ -2749,7 +2750,7 @@ msgstr "VIL DU VIRKELIG STARTE PÅ NYTT?"
 msgid "SUSPEND SYSTEM"
 msgstr "SUSPENDER SYSTEM"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "VIRKELIG SUSPENDERE?"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2821,7 +2822,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "RENS SPILLISTER OG FJERN UBRUKTE MEDIER"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr "Fjern ubrukte oppføringer, og fjern referanser til manglende medier."
 
 msgid "Cleaning"
@@ -3107,7 +3108,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3270,19 +3271,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "SERVER"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "DMDSERVER (for ordentlig dmd)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "SIMULATOR (for web dmd)"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "dmd server"
 
 msgid "FORMAT"
 msgstr "FORMAT"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "dmd matrise størrelse"
 
 msgid "BRIGHTNESS"
@@ -3590,8 +3591,7 @@ msgid ""
 msgstr ""
 "Du endrer brukergrensesnittet til en begrenset modus:\n"
 "Dette vil skjule de fleste menyvalg for å forhindre endringer i systemet.\n"
-"For å låse opp og gå tilbake til hele brukergrensesnittet, skriv inn denne "
-"koden:"
+"For å låse opp og gå tilbake til hele brukergrensesnittet, skriv inn denne koden:"
 
 msgid "Do you want to proceed?"
 msgstr "Ønsker du å fortsette?"
@@ -3624,7 +3624,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "Stiller inn skjermens oppløsning for EmulationStation."
 
 msgid "HDR"
@@ -3987,7 +3987,7 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "SPILLLANSERINGSOVERGANG"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "SPILLEMEDIER UNDER RASK RULLING"
 
 msgid "INDICATORS"
@@ -4064,7 +4064,7 @@ msgstr "SJANGRE"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "NOEN FILER DU LINKET TIL ER PLASSERT UTENFOR SPILLLISTE-BANEN.\n"
 "VIL DU BRUKE EN KOPI AV DISSE FILENE RELATIVT TIL SPILLLISTEN?"
@@ -4810,7 +4810,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "FORTRUKKET REGION"
 
 msgid "EUROPE"
@@ -4834,7 +4834,7 @@ msgstr "SKRIV OVER NAVN"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "SKRIV OVER BESKRIVELSER"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "SKRIV OVER MEDIA"
 
 msgid "SCREENSCRAPER"
@@ -4856,12 +4856,10 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"ADVARSEL: NOEN AV DE VALGTE SYSTEMENE DINE HAR IKKE ET PLATTFORMSETT. "
-"RESULTATER KAN VÆRE FOR ULIKE SYSTEMER!\n"
+"ADVARSEL: NOEN AV DE VALGTE SYSTEMENE DINE HAR IKKE ET PLATTFORMSETT. RESULTATER KAN VÆRE FOR ULIKE SYSTEMER!\n"
 "FORTSETT UANSETT?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -5189,7 +5187,7 @@ msgstr "Poeng"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "VIL DU BYTTE SKJERM?"
 
 msgid "The account is checked when you apply."
@@ -5706,21 +5704,17 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"ADVARSEL: EMULATOREN/KJERNEN SOM ER SATT STØTTER IKKE DETTE SPILLETS "
-"FILFORMAT.\n"
+"ADVARSEL: EMULATOREN/KJERNEN SOM ER SATT STØTTER IKKE DETTE SPILLETS FILFORMAT.\n"
 "VIL DU KJØRE DEN LIKEVEL?"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"ADVARSEL: SYSTEMET MANGLER BIOS-FIL(ER), OG SPILLET FUNGERER KANSKJE IKKE "
-"RIKTIG.\n"
+"ADVARSEL: SYSTEMET MANGLER BIOS-FIL(ER), OG SPILLET FUNGERER KANSKJE IKKE RIKTIG.\n"
 "VIL DU KJØRE DET LIKEVEL?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -5765,7 +5759,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5925,7 +5919,7 @@ msgid "%d h"
 msgstr "%d t"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d min"
 
 #, c-format
@@ -6041,8 +6035,7 @@ msgstr[1] "%d sekunder siden"
 #~ msgstr "FORHÅNDSLAST UI ELEMENTER VED OPPSTART"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr ""
 #~ "Reduserer etterslep når du går inn i spilllister fra systemmenyen, øker "
 #~ "oppstartstiden"
@@ -6143,8 +6136,7 @@ msgstr[1] "%d sekunder siden"
 #~ msgid "up/down"
 #~ msgstr "opp/ned"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
 #~ "Last inn siste lagringstilstand ved spillstart og lagringstilstand når du "
 #~ "avslutter spillet."
@@ -6192,8 +6184,7 @@ msgstr[1] "%d sekunder siden"
 #~ msgstr "rgb dmd rekkefølge"
 
 #~ msgid "Reset values of GameTime, PlayCount and LastPlayed metadatas."
-#~ msgstr ""
-#~ "Tilbakestill verdiene for GameTime, PlayCount og LastPlayed metadata."
+#~ msgstr "Tilbakestill verdiene for GameTime, PlayCount og LastPlayed metadata."
 
 #~ msgid "SAVING METADATAS. PLEASE WAIT..."
 #~ msgstr "LAGRER METADATA. VENNLIGST VENT."

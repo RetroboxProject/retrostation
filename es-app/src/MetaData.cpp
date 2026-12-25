@@ -91,8 +91,8 @@ void MetaDataList::initMetadata()
 		{ PlayCount,        "playcount",   MD_INT,                 "0",                true,       _("Play count"),           _("enter number of times played"), false },
 		{ LastPlayed,       "lastplayed",  MD_TIME,                "0",                true,       _("Last played"),          _("enter last played date"), false },
 
-		{ Crc32,            "crc32",       MD_STRING,              "",                 true,       _("Crc32"),                _("Crc32 checksum"),			false },
-		{ Md5,              "md5",		   MD_STRING,              "",                 true,       _("Md5"),                  _("Md5 checksum"),			false },
+		{ Crc32,            "crc32",       MD_STRING,              "",                 true,       _("CRC32"),                _("CRC32 checksum"),			false },
+		{ Md5,              "md5",		   MD_STRING,              "",                 true,       _("MD5"),                  _("MD5 checksum"),			false },
 
 		{ GameTime,         "gametime",    MD_INT,                 "0",                true,       _("Game time"),            _("how long the game has been played in total (seconds)"), false },
 
@@ -104,7 +104,7 @@ void MetaDataList::initMetadata()
 
 		{ ScraperId,        "id",		   MD_INT,                 "",				   true,       _("Screenscraper Game ID"), _("Screenscraper Game ID"),	false, true },
 
-		{ MultiDisk,        "multidisk",   MD_STRING,              "",				   true,       _("MultiDisk"),             _("MultiDisk"),	false }
+		{ MultiDisk,        "multidisk",   MD_STRING,              "",				   true,       _("Multi-disk"),             _("Multi-disk"),	false }
 	};
 	
 	mMetaDataDecls = std::vector<MetaDataDecl>(gameDecls, gameDecls + sizeof(gameDecls) / sizeof(gameDecls[0]));

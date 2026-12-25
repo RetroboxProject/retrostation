@@ -200,7 +200,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr ""
 
 msgid "OPEN RETROARCH"
@@ -269,10 +269,10 @@ msgstr ""
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr ""
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr ""
 
 msgid "SEARCH"
@@ -653,16 +653,16 @@ msgstr ""
 msgid "enter last played date"
 msgstr ""
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr ""
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr ""
 
-msgid "Md5"
+msgid "MD5"
 msgstr ""
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr ""
 
 msgid "Game time"
@@ -695,7 +695,7 @@ msgstr ""
 msgid "Screenscraper Game ID"
 msgstr ""
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr ""
 
 msgid "UPDATE AVAILABLE"
@@ -1036,15 +1036,15 @@ msgid "FORGET"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr ""
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1063,7 +1063,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr ""
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1371,7 +1371,7 @@ msgstr ""
 msgid "WIIMOTE GUN SETTINGS"
 msgstr ""
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr ""
 
 msgid "BLUETOOTH"
@@ -1410,7 +1410,7 @@ msgstr ""
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr ""
 
 msgid "DISPLAY OPTIONS"
@@ -1443,7 +1443,7 @@ msgstr ""
 msgid "GLOBAL HOTKEYS"
 msgstr ""
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -2741,7 +2741,7 @@ msgstr ""
 msgid "SUSPEND SYSTEM"
 msgstr ""
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr ""
 
 msgid "SHUTDOWN SYSTEM"
@@ -2810,7 +2810,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr ""
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr ""
 
 msgid "Cleaning"
@@ -3091,7 +3091,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3254,19 +3254,19 @@ msgstr ""
 msgid "SERVER"
 msgstr ""
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr ""
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr ""
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr ""
 
 msgid "FORMAT"
 msgstr ""
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr ""
 
 msgid "BRIGHTNESS"
@@ -3597,7 +3597,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr ""
 
 msgid "HDR"
@@ -3959,7 +3959,7 @@ msgstr ""
 msgid "GAME LAUNCH TRANSITION"
 msgstr ""
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr ""
 
 msgid "INDICATORS"
@@ -4036,7 +4036,7 @@ msgstr ""
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 
 msgid "THE PAGE COULD NOT START"
@@ -4779,7 +4779,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr ""
 
 msgid "EUROPE"
@@ -4803,7 +4803,7 @@ msgstr ""
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr ""
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr ""
 
 msgid "SCREENSCRAPER"
@@ -5150,7 +5150,7 @@ msgstr ""
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr ""
 
 msgid "The account is checked when you apply."
@@ -5720,7 +5720,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5878,7 +5878,7 @@ msgid "%d h"
 msgstr ""
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr ""
 
 #, c-format

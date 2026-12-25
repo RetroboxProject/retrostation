@@ -201,7 +201,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "LỖI KHÔNG XÁC ĐỊNH"
 
 msgid "OPEN RETROARCH"
@@ -270,10 +270,10 @@ msgstr "XOAY"
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "CÓ PHƯƠNG TIỆN"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "THIẾU PHƯƠNG TIỆN"
 
 msgid "SEARCH"
@@ -654,16 +654,16 @@ msgstr "Lần chơi gần nhất"
 msgid "enter last played date"
 msgstr "nhập ngày chơi mới nhất"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "Crc32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Kiểm tra Crc32"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Kiểm tra Md5"
 
 msgid "Game time"
@@ -696,7 +696,7 @@ msgstr "Cheevos Game ID"
 msgid "Screenscraper Game ID"
 msgstr "Screenscraper Game ID"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr ""
 
 msgid "UPDATE AVAILABLE"
@@ -706,11 +706,11 @@ msgid "INVALID CONTENT"
 msgstr "NỘI DUNG KHÔNG HỢP LỆ"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
-"Cần có một tài khoản hợp lệ. Hãy đăng ký một tài khoản trên https://"
-"retroachievements.org"
+"Cần có một tài khoản hợp lệ. Hãy đăng ký một tài khoản trên "
+"https://retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1039,15 +1039,15 @@ msgid "FORGET"
 msgstr "QUÊN"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "BẠN CÓ CHẮC MUỐN QUÊN '%s' KHÔNG?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "BẠN CÓ CHẮC MUỐN KẾT NỐI VỚI '%s' KHÔNG?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "BẠN CÓ CHẮC MUỐN NGẮT KẾT NỐI '%s' KHÔNG?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1066,7 +1066,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "THIẾT BỊ BLUETOOTH ĐÃ ĐƯỢC XÓA."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "BẠN CÓ CHẮC BẠN MUỐN XÓA '%s' ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1374,7 +1374,7 @@ msgstr "CÀI ĐẶT SÚNG SINDEN"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "CÀI ĐẶT SÚNG WIIMOTE"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "CÀI ĐẶT CHUỘT/SÚNG STEAMDECK"
 
 msgid "BLUETOOTH"
@@ -1413,7 +1413,7 @@ msgstr ""
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "GUN MOVE TOLERENCE"
 
 msgid "DISPLAY OPTIONS"
@@ -1446,7 +1446,7 @@ msgstr ""
 msgid "GLOBAL HOTKEYS"
 msgstr ""
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1509,8 +1509,8 @@ msgstr "BẢN ĐỒ PHÍM"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "BẠN SẼ LẬP BẢN ĐỒ PHÍM. BẢN ĐỒ DỰA TRÊN VỊ TRÍ CỦA PHÍM, KHÔNG PHẢI NHÃN VẬT "
 "LÝ CỦA NÓ. NẾU BẠN KHÔNG CÓ PHÍM ĐẶC BIỆT CHO PHÍM NÓNG, HÃY SỬ DỤNG PHÍM "
@@ -2328,8 +2328,8 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
 "KHÔNG CÓ PHÍM NÓNG NÀO ĐƯỢC GÁN. ĐIỀU NÀY BẮT BUỘC ĐỂ THOÁT TRÒ CHƠI BẰNG BỘ "
 "ĐIỀU KHIỂN. BẠN CÓ MUỐN SỬ DỤNG NÚT CHỌN LÀM PHÍM NÓNG KHÔNG?"
@@ -2751,7 +2751,7 @@ msgstr "KHỞI ĐỘNG LẠI?"
 msgid "SUSPEND SYSTEM"
 msgstr "TẠM NGỪNG"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "TẠM NGỪNG?"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2797,8 +2797,8 @@ msgid ""
 "Automatically decrease frame delay temporarily to prevent frame drops. Can "
 "introduce stuttering."
 msgstr ""
-"Tự động giảm độ trễ khung hình tạm thời để tránh tình trạng khựng khung "
-"hình. Có thể gây ra hiện tượng giật."
+"Tự động giảm độ trễ khung hình tạm thời để tránh tình trạng khựng khung hình."
+" Có thể gây ra hiện tượng giật."
 
 msgid "VARIABLE REFRESH RATE (G-SYNC, FREESYNC)"
 msgstr "TỶ LỆ LÀM MỚI CÓ THỂ THAY ĐỔI (G-SYNC, FREESYNC)"
@@ -2824,7 +2824,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "DỌN DẸP DANH SÁCH TRÒ CHƠI VÀ XÓA MEDIA KHÔNG SỬ DỤNG"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr "Remove unused entries, and clean references to missing medias."
 
 msgid "Cleaning"
@@ -2871,8 +2871,8 @@ msgstr "TỰ ĐỘNG LƯU/NẠP"
 
 msgid "Load latest savestate on game launch and save state when exiting game."
 msgstr ""
-"Tải điểm lưu mới nhất khi khởi chạy trò chơi và lưu trạng thái khi thoát "
-"khỏi trò chơi."
+"Tải điểm lưu mới nhất khi khởi chạy trò chơi và lưu trạng thái khi thoát khỏi"
+" trò chơi."
 
 msgid "INCREMENTAL SAVESTATES"
 msgstr "TĂNG ĐIỂM LƯU"
@@ -3110,7 +3110,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3274,19 +3274,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "MÁY CHỦ"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "MÁY CHỦ DMD (cho dmd thực)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "GIẢ LẬP (cho dmd web)"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "máy chủ dmd"
 
 msgid "FORMAT"
 msgstr "ĐỊNH DẠNG"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "kích thước ma trận dmd"
 
 msgid "BRIGHTNESS"
@@ -3447,8 +3447,8 @@ msgid ""
 "If no image is specified in the gamelist, try to find media with the same "
 "filename to use."
 msgstr ""
-"Nếu không có hình ảnh nào được chỉ định trong danh sách trò chơi, hãy thử "
-"tìm phương tiện có cùng tên tệp để sử dụng."
+"Nếu không có hình ảnh nào được chỉ định trong danh sách trò chơi, hãy thử tìm"
+" phương tiện có cùng tên tệp để sử dụng."
 
 msgid "HOME VIEW"
 msgstr ""
@@ -3630,7 +3630,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "Đặt độ phân giải của màn hình cho trình giả lập."
 
 msgid "HDR"
@@ -3994,7 +3994,7 @@ msgstr "tự động"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "CHUYỂN CẢNH CHẠY TRÒ CHƠI"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIA TRÒ CHƠI KHI CUỘN NHANH"
 
 msgid "INDICATORS"
@@ -4071,11 +4071,10 @@ msgstr "THỂ LOẠI"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "MỘT SỐ TỆP BẠN LIÊN KẾT NẰM BÊN NGOÀI ĐƯỜNG DẪN DANH SÁCH TRÒ CHƠI.\n"
-"BẠN CÓ MUỐN SỬ DỤNG BẢN SAO CỦA CÁC TỆP NÀY LIÊN QUAN ĐẾN DANH SÁCH TRÒ CHƠI "
-"KHÔNG?"
+"BẠN CÓ MUỐN SỬ DỤNG BẢN SAO CỦA CÁC TỆP NÀY LIÊN QUAN ĐẾN DANH SÁCH TRÒ CHƠI KHÔNG?"
 
 msgid "THE PAGE COULD NOT START"
 msgstr ""
@@ -4821,7 +4820,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "KHU VỰC ƯU TIÊN"
 
 msgid "EUROPE"
@@ -4845,7 +4844,7 @@ msgstr "GHI ĐÈ TÊN"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "GHI ĐÈ MÔ TẢ"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "GHI ĐÈ MEDIA"
 
 msgid "SCREENSCRAPER"
@@ -4867,8 +4866,7 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
 "CẢNH BÁO: MỘT SỐ HỆ THỐNG BẠN LỰA CHỌN CHƯA ĐƯỢC CÀI ĐẶT NỀN TẢNG.\n"
@@ -5199,7 +5197,7 @@ msgstr "Điểm"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "BẠN CÓ MUỐN CHUYỂN MÀN HÌNH?"
 
 msgid "The account is checked when you apply."
@@ -5713,21 +5711,17 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"CẢNH BÁO: TRÌNH GIẢ LẬP/LÕI HIỆN TẠI KHÔNG HỖ TRỢ ĐỊNH DẠNG TỆP CỦA TRÒ CHƠI "
-"NÀY.\n"
+"CẢNH BÁO: TRÌNH GIẢ LẬP/LÕI HIỆN TẠI KHÔNG HỖ TRỢ ĐỊNH DẠNG TỆP CỦA TRÒ CHƠI NÀY.\n"
 "BẠN CÓ MUỐN KHỞI ĐỘNG NÓ KHÔNG?"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"CẢNH BÁO: HỆ THỐNG BỊ THIẾU CÁC TẬP TIN BIOS VÀ TRÒ CHƠI CÓ THỂ KHÔNG HOẠT "
-"ĐỘNG CHÍNH XÁC.\n"
+"CẢNH BÁO: HỆ THỐNG BỊ THIẾU CÁC TẬP TIN BIOS VÀ TRÒ CHƠI CÓ THỂ KHÔNG HOẠT ĐỘNG CHÍNH XÁC.\n"
 "BẠN CÓ MUỐN KHỞI ĐỘNG NÓ KHÔNG?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -5771,7 +5765,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5930,7 +5924,7 @@ msgid "%d h"
 msgstr "%d giờ"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d phút"
 
 #, c-format
@@ -6040,11 +6034,10 @@ msgstr[0] "%d giây trước"
 #~ msgstr "TẢI TRƯỚC GIAO DIỆN KHI KHỞI ĐỘNG"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr ""
-#~ "Giảm lag khi truy cập danh sách game từ menu hệ thống, có thể làm tăng "
-#~ "thời gian khởi động hệ thống"
+#~ "Giảm lag khi truy cập danh sách game từ menu hệ thống, có thể làm tăng thời "
+#~ "gian khởi động hệ thống"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "NẠP DỮ LIỆU THEO LUỒNG"
@@ -6142,11 +6135,10 @@ msgstr[0] "%d giây trước"
 #~ msgid "up/down"
 #~ msgstr "lên/xuống"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
-#~ "Nạp trạng thái lưu mới nhất khi khởi chạy trò chơi và lưu khi thoát khỏi "
-#~ "trò chơi."
+#~ "Nạp trạng thái lưu mới nhất khi khởi chạy trò chơi và lưu khi thoát khỏi trò "
+#~ "chơi."
 
 #~ msgid "FANART"
 #~ msgstr "FANART"

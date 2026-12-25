@@ -501,7 +501,7 @@ namespace Utils
 					if(m > 0)
 					{
 						std::string hours(buf);
-						snprintf(buf, 256, _("%d mn").c_str(), m);
+						snprintf(buf, 256, _("%d min").c_str(), m);
 						return days + " " + hours + " " + std::string(buf);
 					}
 					return days + " " + std::string(buf);
@@ -509,7 +509,7 @@ namespace Utils
 				else if (m > 0)
 				{
 					std::string days(buf);
-					snprintf(buf, 256, _("%d mn").c_str(), m);
+					snprintf(buf, 256, _("%d min").c_str(), m);
 					return days + " " + std::string(buf);
 				}
 			}
@@ -522,12 +522,12 @@ namespace Utils
 				if (m > 0)
 				{
 					std::string hours(buf);
-					snprintf(buf, 256, _("%d mn").c_str(), m);
+					snprintf(buf, 256, _("%d min").c_str(), m);
 					return hours + " " + std::string(buf);
 				}
 			}
 			else if (m > 0)
-				snprintf(buf, 256, _("%d mn").c_str(), m);
+				snprintf(buf, 256, _("%d min").c_str(), m);
 			else 
 				snprintf(buf, 256, _("%d sec").c_str(), s);
 

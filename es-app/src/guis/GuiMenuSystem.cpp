@@ -130,14 +130,14 @@ void GuiMenu::openDmdSettings()
 	  }
 	}
 	auto server = std::make_shared< OptionListComponent<std::string> >(window, _("SERVER"), false);
-	server->addRange({ { _("DISABLED"), "" }, { _("DMDSERVER (for real dmd)"), "dmd_real" }, { _("SIMULATOR (for web dmd)"), "dmd_simulator" } }, current_server);
-	s->addWithDescription(_("SERVER"), _("dmd server"), server);
+	server->addRange({ { _("DISABLED"), "" }, { _("DMDSERVER (for real DMD)"), "dmd_real" }, { _("SIMULATOR (for web DMD)"), "dmd_simulator" } }, current_server);
+	s->addWithDescription(_("SERVER"), _("DMD server"), server);
 
 	// format
 	auto format = std::make_shared< OptionListComponent<std::string> >(window, _("FORMAT"), false);
 	std::string current_format = SystemConf::getInstance()->get("dmd.format");
 	format->addRange({ { _("AUTO"), "" }, { "SD", "sd" }, { "HD", "hd" } }, current_format);
-	s->addWithDescription(_("FORMAT"), _("dmd matrix size"), format);
+	s->addWithDescription(_("FORMAT"), _("DMD matrix size"), format);
 
 	s->addGroup("ZEDMD");
 
@@ -1416,7 +1416,7 @@ void GuiMenu::addDisplaySettings(GuiSettings* s)
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::RESOLUTION))
 	{
 	    auto videoModeOptionList = createVideoResolutionModeOptionList(mWindow, "es", "resolution");
-	    s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution for emulationstation."), videoModeOptionList);
+	    s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution for EmulationStation."), videoModeOptionList);
 	    s->addSaveFunc([this, videoModeOptionList] { SystemConf::getInstance()->set("es.resolution", videoModeOptionList->getSelected()); });
 	}
 #endif

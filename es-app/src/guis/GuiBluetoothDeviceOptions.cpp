@@ -53,7 +53,7 @@ void GuiBluetoothDeviceOptions::onForgetDevice()
         return;
 
     Window* window = mWindow;
-    window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO FORGET '%s' ?").c_str(), mName.c_str()),
+    window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO FORGET '%s'?").c_str(), mName.c_str()),
         _("YES"), [this, window]
         {             
             window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),
@@ -78,7 +78,7 @@ void GuiBluetoothDeviceOptions::onConnectDevice()
         return;
 
     Window* window = mWindow;
-    window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?").c_str(), mName.c_str()),
+    window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO CONNECT TO '%s'?").c_str(), mName.c_str()),
         _("YES"), [this, window]
         {             
             window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),
@@ -103,7 +103,7 @@ void GuiBluetoothDeviceOptions::onDisconnectDevice()
         return;
 
     Window* window = mWindow;
-    window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?").c_str(), mName.c_str()),
+    window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO DISCONNECT '%s'?").c_str(), mName.c_str()),
         _("YES"), [this, window]
         {             
             window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),

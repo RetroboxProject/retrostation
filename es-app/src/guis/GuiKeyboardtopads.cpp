@@ -18,7 +18,7 @@ struct hotkeyTargetDefinition
 };
 
 GuiKeyboardtopads::GuiKeyboardtopads(Window* window, Keyboardtopad ktp)
-	: GuiSettings(window, _("KEYBOARDTOPADS"), true)
+	: GuiSettings(window, _("KEYBOARD TO PADS"), true)
 {
 	m_ktp = ktp;
 	m_devices = ApiSystem::getInstance()->getKeyboardtopadDevices(m_ktp.config);

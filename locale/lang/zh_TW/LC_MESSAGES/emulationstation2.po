@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: emulationstation\n"
@@ -11,9 +12,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Loco-Source-Locale: en_SG\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Parser: loco_parse_po\n"
+"X-Loco-Source-Locale: en_SG\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
 msgstr ""
@@ -197,7 +198,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "未知的錯誤"
 
 msgid "OPEN RETROARCH"
@@ -266,10 +267,10 @@ msgstr "旋轉盤"
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "擁有媒體"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "缺少媒體"
 
 msgid "SEARCH"
@@ -650,16 +651,16 @@ msgstr "上次遊玩日期"
 msgid "enter last played date"
 msgstr "輸入上次遊玩日期"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "CRC32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "CRC32 校驗值"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "MD5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "MD5 校驗值"
 
 msgid "Game time"
@@ -692,7 +693,7 @@ msgstr "Cheevos 遊戲 ID"
 msgid "Screenscraper Game ID"
 msgstr "Screenscraper 遊戲 ID"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr ""
 
 msgid "UPDATE AVAILABLE"
@@ -702,8 +703,8 @@ msgid "INVALID CONTENT"
 msgstr "無效的內容"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr "需要提供一個有效的帳號。請在 https://retroachievements.org 註冊帳號"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
@@ -1033,15 +1034,15 @@ msgid "FORGET"
 msgstr "忘記"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "你確定要忘記「%s」嗎？"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "你確定要連線「%s」嗎？"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "你確定要斷開「%s」連線嗎？"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1060,7 +1061,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "藍牙裝置已被刪除。"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "您確定要移除「%s」嗎？"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1368,7 +1369,7 @@ msgstr "SINDEN 光線槍設定"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "WIIMOTE 光線槍設定"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK 鼠標/槍設定"
 
 msgid "BLUETOOTH"
@@ -1407,7 +1408,7 @@ msgstr ""
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "光槍移動容忍度"
 
 msgid "DISPLAY OPTIONS"
@@ -1440,7 +1441,7 @@ msgstr ""
 msgid "GLOBAL HOTKEYS"
 msgstr ""
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr ""
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1503,12 +1504,11 @@ msgstr "遊戲控制器按鍵對映"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
-"您即將要設定控制器按鍵對映。 按鍵對映將以超任遊戲控制器的按鈕位置做為參照，而"
-"並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， 請將它指派給「選擇"
-"鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
+"您即將要設定控制器按鍵對映。 按鍵對映將以超任遊戲控制器的按鈕位置做為參照，而並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， "
+"請將它指派給「選擇鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
 
 msgid "CONTROLLERS PRIORITY"
 msgstr "控制器優先權"
@@ -2321,11 +2321,9 @@ msgid "GAMEPAD %i"
 msgstr "手把 %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"您沒有指派任何按鈕為「熱鍵」。 這是使用控制器退出遊戲所必須的按鈕。 您是否要"
-"將「選擇鍵」指派為「熱鍵」？"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr "您沒有指派任何按鈕為「熱鍵」。 這是使用控制器退出遊戲所必須的按鈕。 您是否要將「選擇鍵」指派為「熱鍵」？"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "指派「選擇鍵」為「熱鍵」"
@@ -2744,7 +2742,7 @@ msgstr "確定要重新啟動嗎?"
 msgid "SUSPEND SYSTEM"
 msgstr "系統休眠"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "確定要休眠？"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2813,7 +2811,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "清理遊戲清單 & 移除未使用的媒體"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr "刪除未使用的條目，並清除遺失媒體的引用"
 
 msgid "Cleaning"
@@ -3094,7 +3092,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3257,19 +3255,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "伺服器"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "DMD 伺服器 (用於實體DMD)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "模擬器（用於 Web DMD）"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "DMD 伺服器"
 
 msgid "FORMAT"
 msgstr "格式"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "dmd matrix size"
 
 msgid "BRIGHTNESS"
@@ -3603,7 +3601,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "設定模擬器的顯示器像素"
 
 msgid "HDR"
@@ -3965,7 +3963,7 @@ msgstr "自動"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "遊戲啟動過場"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "快速滾動時的遊戲媒體"
 
 msgid "INDICATORS"
@@ -4042,7 +4040,7 @@ msgstr "類型"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "您連結的部分檔案是放在遊戲清單路徑以外的地方。\n"
 "您是否想要使用與遊戲清單相關的這些檔案的副本？"
@@ -4787,7 +4785,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "喜好區域"
 
 msgid "EUROPE"
@@ -4811,7 +4809,7 @@ msgstr "覆蓋名稱"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "覆寫描述"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "覆蓋媒體"
 
 msgid "SCREENSCRAPER"
@@ -4833,8 +4831,7 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
 "警告：您選擇的部分遊戲平台並沒有平台集合。 結果可能會比原來更加不準確！\n"
@@ -5165,7 +5162,7 @@ msgstr "點數"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "您想要切換畫面嗎？"
 
 msgid "The account is checked when you apply."
@@ -5679,16 +5676,14 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "警告：此遊戲的檔案格式不被目前的模擬器/核心支援。\n"
 "您無論如何都要啟動嗎？"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "警告：該遊戲平台有缺少 BIOS 檔案， 並且該遊戲可能無法正常運作。\n"
@@ -5735,7 +5730,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5894,7 +5889,7 @@ msgid "%d h"
 msgstr "%d 時"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d 分"
 
 #, c-format
@@ -6004,8 +5999,7 @@ msgstr[0] "%d 幾秒前"
 #~ msgstr "於啟動期間預先載入 UI 元素"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr "減少從遊戲平台選單進入遊戲清單時的卡頓，會增加啟動時間"
 
 #~ msgid "THREADED LOADING"
@@ -6107,8 +6101,7 @@ msgstr[0] "%d 幾秒前"
 #~ msgid "up/down"
 #~ msgstr "上/下"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr "在遊戲啟動時載入最後的即時存檔，並在退出遊戲時儲存即時存檔。"
 
 #~ msgid "FANART"

@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: emulationstation\n"
@@ -196,7 +197,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "ISMERETLEN HIBA"
 
 msgid "OPEN RETROARCH"
@@ -265,10 +266,10 @@ msgstr "PÖRGETTYŰ"
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "MEGLÉVŐ MÉDIÁK"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "HIÁNYZÓ MÉDIÁK"
 
 msgid "SEARCH"
@@ -649,16 +650,16 @@ msgstr "Utoljára játszva"
 msgid "enter last played date"
 msgstr "utolsó játék idejének megadása"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "Crc32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Crc32 ellenőrző"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Md5 ellenőrző"
 
 msgid "Game time"
@@ -691,7 +692,7 @@ msgstr "Cheevos játék ID"
 msgid "Screenscraper Game ID"
 msgstr "Screenscaper játék ID"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr ""
 
 msgid "UPDATE AVAILABLE"
@@ -701,11 +702,11 @@ msgid "INVALID CONTENT"
 msgstr "ÉRVÉNYTELEN TARTALOM"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
-"Regisztráció szükséges! Kérlek készíts egyet itt: https://retroachievements."
-"org"
+"Regisztráció szükséges! Kérlek készíts egyet itt: "
+"https://retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1034,15 +1035,15 @@ msgid "FORGET"
 msgstr "ELFELEJT"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "BIZTOS, HOGY EL AKAROD FELEJTENI A '%s' -T?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "BIZTOS, HOGY A '%s'-HOZ AKARSZ CSATLAKOZNI?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "BIZTOS VAGY BENNE, HOGY A '%s'-T LE AKAROD VÁLASZTANI?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1061,7 +1062,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "A BLUETOOTH-ESZKÖZÖK TÖRÖLVE LETTEK."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "BIZTOSAN EL AKARJA TÁVOLÍTANI A '%s' -OKAT?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1370,7 +1371,7 @@ msgstr "SINDEN PUSKA BEÁLLÍTÁSOK"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "WIIMOTE PUSKA BEÁLLÍTÁSOK"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK EGÉR/PISZTOLY BEÁLLÍTÁSOK"
 
 msgid "BLUETOOTH"
@@ -1409,7 +1410,7 @@ msgstr ""
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "FEGYVERMOZGÁS TŰRÉSHATÁR"
 
 msgid "DISPLAY OPTIONS"
@@ -1442,7 +1443,7 @@ msgstr "KORLÁTOZZA A JOYSTICKOK GYORSBILLENTYŰIT A KILÉPÉSHEZ"
 msgid "GLOBAL HOTKEYS"
 msgstr "GLOBÁLIS GYORSBILLENTYŰK"
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr "BILLENTYŰZETBŐLGAMEPAD"
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1505,11 +1506,11 @@ msgstr "VEZÉRLŐ BEÁLLÍTÁSA"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
-"EGY VEZÉRLŐT FOG LEKÉPEZNI. A TÉRKÉP A GOMB POZÍCIÓJA ALAPJÁN TÖRTÉNIK, NEM "
-"A FIZIKAI CÍMKÉJE ALAPJÁN. HA NINCS SPECIÁLIS GOMBJA A GYORSBILLENTYŰHÖZ, "
+"EGY VEZÉRLŐT FOG LEKÉPEZNI. A TÉRKÉP A GOMB POZÍCIÓJA ALAPJÁN TÖRTÉNIK, NEM A"
+" FIZIKAI CÍMKÉJE ALAPJÁN. HA NINCS SPECIÁLIS GOMBJA A GYORSBILLENTYŰHÖZ, "
 "HASZNÁLJA A KIVÁLASZTÁS GOMBOT. HAGYJA KI AZ ÖSSZES NEM HASZNÁLT GOMBOT / "
 "KART BÁRMELYIK GOMB NYOMVA TARTÁSÁVAL. NYOMJA MEG A DÉL GOMBOT A "
 "MEGERŐSÍTÉSHEZ, HA KÉSZ."
@@ -1941,8 +1942,7 @@ msgid ""
 msgstr ""
 "AZ INDÍTÁSI PARANCS MEGÍRÁSÁHOZ AZ\n"
 "'%s'\n"
-"AZ INDÍTÁSHOZ NYOMJA MEG AZ ÍRÁS GOMBOT, MAJD HELYEZZEN EGY NFC TAGet AZ "
-"ÍRÓRA"
+"AZ INDÍTÁSHOZ NYOMJA MEG AZ ÍRÁS GOMBOT, MAJD HELYEZZEN EGY NFC TAGet AZ ÍRÓRA"
 
 msgid "WRITE"
 msgstr "ÍRÁS"
@@ -2331,8 +2331,8 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
 "NINCS GYORSBILLENTYŰ HOZZÁRENDELVE. EZ AKKOR SZÜKSÉGES, HA KONTROLLERREL "
 "SZERETNE KILÉPNI A JÁTÉKOKBÓL. SZERETNÉ A KIVÁLASZTÁS GOMBOT "
@@ -2755,7 +2755,7 @@ msgstr "BIZTOS ÚJRAINDÍTOD?"
 msgid "SUSPEND SYSTEM"
 msgstr "RENDSZER FELFÜGGESZTÉSE"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "TÉNYLEG FELFÜGGESZTENI?"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2827,7 +2827,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "JÁTÉKLISTA TISZTÍTÁSA ÉS A NEM HASZNÁLT MÉDIÁK ELTÁVOLÍTÁSA"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr ""
 "Távolítsa el a fel nem használt bejegyzéseket, és törölje a hiányzó "
 "adathordozókra vonatkozó hivatkozásokat."
@@ -3119,7 +3119,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3283,19 +3283,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "SZERVER"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "DMDSERVER (valódi dmd-hez)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "SZIMULÁTOR (web dmd-hez)"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "dmd szerver"
 
 msgid "FORMAT"
 msgstr "FORMÁTUM"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "dmd mátrix méret"
 
 msgid "BRIGHTNESS"
@@ -3611,10 +3611,8 @@ msgid ""
 "To unlock and return to the full user interface, enter this code:"
 msgstr ""
 "A felhasználói felületet korlátozott módra módosítja:\n"
-"Ez elrejti a legtöbb menüopciót, hogy megakadályozza a rendszer "
-"módosítását.\n"
-"A zárolás feloldásához és a teljes felhasználói felülethez való "
-"visszatéréshez írja be a következő kódot:"
+"Ez elrejti a legtöbb menüopciót, hogy megakadályozza a rendszer módosítását.\n"
+"A zárolás feloldásához és a teljes felhasználói felülethez való visszatéréshez írja be a következő kódot:"
 
 msgid "Do you want to proceed?"
 msgstr "Akarod folytatni?"
@@ -3647,7 +3645,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "Kijelző felbontás beállítása az emulációhoz."
 
 msgid "HDR"
@@ -4011,7 +4009,7 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "JÁTÉK INDÍTÁSI ÁTMENET"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "JÁTÉKMÉDIÁK GYORS GÖRGETÉS KÖZBEN"
 
 msgid "INDICATORS"
@@ -4068,8 +4066,7 @@ msgid "IGNORE LEADING ARTICLES WHEN SORTING"
 msgstr "VEZETŐ NÉVELŐK FIGYELMEN KÍVÜL HAGYÁSA RENDEZÉSKOR"
 
 msgid "Ignore 'The' and 'A' if at the start."
-msgstr ""
-"Hagyja figyelmen kívül a \"The\" és az \"A\" névelőt, ha az elején van."
+msgstr "Hagyja figyelmen kívül a \"The\" és az \"A\" névelőt, ha az elején van."
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4089,7 +4086,7 @@ msgstr "MŰFAJ"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "NÉHÁNY FÁJL A JÁTÉLKLISTA ELÉRHETŐSÉGI ÚTJÁN KÍVÜL TALÁLHATÓ MAG.\n"
 "AKARSZ EZEKBŐL MÁSOLATOT HASZNÁLNI, AMI RELATÍV A JÁTÉKLISTÁHOZ KÉPEST?"
@@ -4839,7 +4836,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "ELŐNYBEN RÉSZESÍTETT RÉGIÓ"
 
 msgid "EUROPE"
@@ -4863,7 +4860,7 @@ msgstr "NEVEK FELÜLÍRÁSA"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "A LEÍRÁSOK FELÜLÍRÁSA"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "MÉDIÁK FELÜLÍRÁSA"
 
 msgid "SCREENSCRAPER"
@@ -4885,12 +4882,10 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"FIGYELMEZTETÉS: EGYES KIVÁLASZTOTT RENDSZEREK NEM RENDELKEZNEK PLATFORM "
-"BEÁLLÍTÁSSAL. AZ EREDMÉNYEK KÜLÖNBÖZŐ RENDSZEREKRE VONATKOZHATNAK!\n"
+"FIGYELMEZTETÉS: EGYES KIVÁLASZTOTT RENDSZEREK NEM RENDELKEZNEK PLATFORM BEÁLLÍTÁSSAL. AZ EREDMÉNYEK KÜLÖNBÖZŐ RENDSZEREKRE VONATKOZHATNAK!\n"
 "MÉGIS FOLYTATJA?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -5218,7 +5213,7 @@ msgstr "Pontok"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "SZERETNÉ VÁLTANI A KÉPERNYŐT?"
 
 msgid "The account is checked when you apply."
@@ -5735,21 +5730,17 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"FIGYELEM: A JELENLEG BEÁLLÍTOTT EMULÁTOR / MAG NEM TÁMOGATJA A JÁTÉK "
-"FÁJLFORMÁTUMÁT.\n"
+"FIGYELEM: A JELENLEG BEÁLLÍTOTT EMULÁTOR / MAG NEM TÁMOGATJA A JÁTÉK FÁJLFORMÁTUMÁT.\n"
 "MINDENKÉPPEN EL AKARJA INDÍTANI?"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"FIGYELEM: A RENDSZERBŐL HIÁNYOZNAK A BIOS-FÁJLOK, ÉS ELŐFORDULHAT, HOGY A "
-"JÁTÉK NEM MŰKÖDIK MEGFELELŐEN.\n"
+"FIGYELEM: A RENDSZERBŐL HIÁNYOZNAK A BIOS-FÁJLOK, ÉS ELŐFORDULHAT, HOGY A JÁTÉK NEM MŰKÖDIK MEGFELELŐEN.\n"
 "MINDENKÉPPEN EL AKARJA INDÍTANI?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -5794,7 +5785,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5954,7 +5945,7 @@ msgid "%d h"
 msgstr "%d ó"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d p"
 
 #, c-format
@@ -6070,11 +6061,10 @@ msgstr[1] "%d másodperce"
 #~ msgstr "FELHASZNÁLÓI FELÜLETI ELEMEK ELŐZETES BETÖLTÉSE RENDSZERINDÍTÁSKOR"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr ""
-#~ "Csökkenti a késést, amikor a játéklistákat a rendszermenüből adja meg, "
-#~ "növeli a rendszerindítási időt"
+#~ "Csökkenti a késést, amikor a játéklistákat a rendszermenüből adja meg, növeli"
+#~ " a rendszerindítási időt"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "TÖBBSZÁLAS TÖLTÉS"
@@ -6101,8 +6091,7 @@ msgstr[1] "%d másodperce"
 #~ msgstr "RETROACHIEVEMENTS BEJEGYZÉS MEGJELENÍTÉSE A FŐMENÜBEN"
 
 #~ msgid "View your RetroAchievements stats right from the main menu!"
-#~ msgstr ""
-#~ "Tekintse meg RetroAchievements statisztikáit közvetlenül a főmenüből!"
+#~ msgstr "Tekintse meg RetroAchievements statisztikáit közvetlenül a főmenüből!"
 
 #~ msgid "Unlocked on"
 #~ msgstr "Feloldva"
@@ -6182,11 +6171,10 @@ msgstr[1] "%d másodperce"
 #~ msgid "up/down"
 #~ msgstr "fel/le"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
-#~ "Töltse be a legújabb játékállást a játék indításakor és mentse a "
-#~ "játékállást a játékból való kilépéskor."
+#~ "Töltse be a legújabb játékállást a játék indításakor és mentse a játékállást "
+#~ "a játékból való kilépéskor."
 
 #~ msgid "FANART"
 #~ msgstr "RAJONGÓI ALKOTÁS"
@@ -6229,8 +6217,8 @@ msgstr[1] "%d másodperce"
 
 #~ msgid "Allows choice of online, offline, or joining another game."
 #~ msgstr ""
-#~ "Lehetővé teszi az online és offline választást, vagy egy másik játékhoz "
-#~ "való csatlakozást."
+#~ "Lehetővé teszi az online és offline választást, vagy egy másik játékhoz való "
+#~ "csatlakozást."
 
 #~ msgid "Select a game lobby to create or join"
 #~ msgstr ""
@@ -6253,8 +6241,7 @@ msgstr[1] "%d másodperce"
 #~ msgstr "rgb dmd sorrend"
 
 #~ msgid "Reset values of GameTime, PlayCount and LastPlayed metadatas."
-#~ msgstr ""
-#~ "Állítsa vissza a GameTime, PlayCount és LastPlayed metaadatok értékét."
+#~ msgstr "Állítsa vissza a GameTime, PlayCount és LastPlayed metaadatok értékét."
 
 #~ msgid "SAVING METADATAS. PLEASE WAIT..."
 #~ msgstr "METAADAT MENTÉSE. VÁRJ…"

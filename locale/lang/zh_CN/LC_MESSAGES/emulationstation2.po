@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: batocera-es v34beta(2022/04/06)\n"
@@ -195,7 +196,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "未知错误"
 
 msgid "OPEN RETROARCH"
@@ -264,10 +265,10 @@ msgstr "微调器"
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "拥有媒体"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "缺少媒体"
 
 msgid "SEARCH"
@@ -648,16 +649,16 @@ msgstr "最后游玩时间"
 msgid "enter last played date"
 msgstr "输入最后游玩时间"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "CRC32值"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Crc32校验"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5值"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Md5校验"
 
 msgid "Game time"
@@ -690,7 +691,7 @@ msgstr "Cheevos游戏ID"
 msgid "Screenscraper Game ID"
 msgstr "Screenscraper游戏ID"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr "多光盘"
 
 msgid "UPDATE AVAILABLE"
@@ -700,10 +701,9 @@ msgid "INVALID CONTENT"
 msgstr "无效内容"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
-msgstr ""
-"需要一个有效的帐户，请访问 https://retroachievements.org 来注册一个帐户"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
+msgstr "需要一个有效的帐户，请访问 https://retroachievements.org 来注册一个帐户"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1032,15 +1032,15 @@ msgid "FORGET"
 msgstr "忘记"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "你确定要忘记 '%s' 吗?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "您确定要连接到 '%s' 吗?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "您确定要断开 '%s' 的连接吗?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1059,7 +1059,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "已删除蓝牙设备。"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "你确定要移除 '%s' 吗?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1367,7 +1367,7 @@ msgstr "SINDEN枪设置"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "WIIMOTE枪设置"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK鼠标/枪设置"
 
 msgid "BLUETOOTH"
@@ -1406,7 +1406,7 @@ msgstr "右侧模拟摇杆改变音量"
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr "向上/向下移动右侧操纵杆可提高或降低音量."
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "枪支移动容忍度"
 
 msgid "DISPLAY OPTIONS"
@@ -1439,7 +1439,7 @@ msgstr "禁止使用手柄热键退出"
 msgid "GLOBAL HOTKEYS"
 msgstr "全局热键"
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr "键盘支架"
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1502,8 +1502,8 @@ msgstr "手柄按键映射"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "即将开始映射一个手柄。请您基于按键的位置而不是其物理标签进行映射。\n"
 "如果没有专门用于热键的按键，请使用SELECT按键。\n"
@@ -2323,11 +2323,9 @@ msgid "GAMEPAD %i"
 msgstr "游戏手柄 %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"温馨提示：您没有为热键分配按钮。如果不分配热键，您将无法使用手柄退出游戏。是"
-"否要使用“选择”按钮作为热键？"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr "温馨提示：您没有为热键分配按钮。如果不分配热键，您将无法使用手柄退出游戏。是否要使用“选择”按钮作为热键？"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "设置选择键为热键"
@@ -2746,7 +2744,7 @@ msgstr "是否重新启动?"
 msgid "SUSPEND SYSTEM"
 msgstr "挂起"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "挂起系统吗？"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2801,8 +2799,7 @@ msgstr "可变刷新率"
 
 msgid ""
 "Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr ""
-"不要设置过高的响应时间（分辨率及刷新率），G-Sync、FreeSync、HDMI 2.1 VRR。"
+msgstr "不要设置过高的响应时间（分辨率及刷新率），G-Sync、FreeSync、HDMI 2.1 VRR。"
 
 msgid "DECORATION SET"
 msgstr "装饰框设置"
@@ -2816,7 +2813,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "清除游戏列表并删除未使用的媒体"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr "删除未使用的条目， 并清除对缺失媒体的引用。"
 
 msgid "Cleaning"
@@ -3097,7 +3094,7 @@ msgstr "Torrent更新服务已停止"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "从Torrent文件开始更新"
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr "确定从Torrent文件开始更新？"
 
 msgid "DOWNLOAD STATUS"
@@ -3260,19 +3257,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "服务器"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "DMD服务器(用于真正的DMD)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "模拟器(用于网页DMD)"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "DMD服务器"
 
 msgid "FORMAT"
 msgstr "格式"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "dmd矩阵大小"
 
 msgid "BRIGHTNESS"
@@ -3606,7 +3603,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "为EmulationStation设置显示器分辨率。"
 
 msgid "HDR"
@@ -3709,9 +3706,7 @@ msgstr "CPU安全缓解措施"
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
-msgstr ""
-"禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护"
-"能力。"
+msgstr "禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护能力。"
 
 msgid "VIEW USER MANUAL"
 msgstr "查看用户手册"
@@ -3970,7 +3965,7 @@ msgstr "自动"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "游戏启动过渡动画"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "快速滚动时的游戏媒体"
 
 msgid "INDICATORS"
@@ -4047,7 +4042,7 @@ msgstr "类型"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "你链接的一些文件位于游戏列表路径之外。\n"
 "是否要使用这些文件相对于游戏列表的副本？"
@@ -4792,7 +4787,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "首选区域"
 
 msgid "EUROPE"
@@ -4816,7 +4811,7 @@ msgstr "覆盖名称"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "覆盖描述"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "覆盖媒体"
 
 msgid "SCREENSCRAPER"
@@ -4838,8 +4833,7 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
 "警告：您选择的某些系统没有平台集。结果可能是提供给其他系统的！\n"
@@ -5170,7 +5164,7 @@ msgstr "得分"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "你想切换屏幕吗？"
 
 msgid "The account is checked when you apply."
@@ -5684,16 +5678,14 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "警告：当前设置的模拟器或核心不支持此游戏的文件格式。\n"
 "仍要启动它吗？"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "警告：系统缺少BIOS文件，游戏可能无法正常运行。\n"
@@ -5740,7 +5732,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5899,7 +5891,7 @@ msgid "%d h"
 msgstr "%d 小时"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d 分钟"
 
 #, c-format
@@ -6009,8 +6001,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "在启动时预加载UI元素"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr "减少从系统菜单输入游戏列表时的延迟，增加启动时间"
 
 #~ msgid "THREADED LOADING"
@@ -6118,8 +6109,7 @@ msgstr[0] "%d 秒前"
 #~ msgid "up/down"
 #~ msgstr "上/下"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr "在游戏启动时加载最新的存档，在退出游戏时保存存档。"
 
 #~ msgid "FANART"
@@ -6310,14 +6300,12 @@ msgstr[0] "%d 秒前"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "
-#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. "
-#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP "
-#~ "ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH "
-#~ "BUTTON TO CONFIRM WHEN DONE."
+#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. IF "
+#~ "YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP ALL "
+#~ "BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH BUTTON TO "
+#~ "CONFIRM WHEN DONE."
 #~ msgstr ""
-#~ "认真看谢谢：你正在设置一个控制器，按钮基于任天堂控制器上等效按钮的位置进行"
-#~ "设置，而不是按键上的图标。如果没有热键专用键，请使用“选择”按钮。按住任何"
-#~ "键，跳过所有您没有的按钮/摇杆。按下“A”按钮确认完成。"
+#~ "认真看谢谢：你正在设置一个控制器，按钮基于任天堂控制器上等效按钮的位置进行设置，而不是按键上的图标。如果没有热键专用键，请使用“选择”按钮。按住任何键，跳过所有您没有的按钮/摇杆。按下“A”按钮确认完成。"
 
 #~ msgid ""
 #~ "You are changing the UI to a restricted mode:\n"
@@ -7266,8 +7254,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Automatically decrease frame delay temporarily to prevent frame drops. "
-#~ "Can introduce stuttering."
+#~ "Automatically decrease frame delay temporarily to prevent frame drops. Can "
+#~ "introduce stuttering."
 #~ msgstr "自动暂时减少帧延迟以防止帧丢失导致卡卡顿"
 
 #~ msgctxt "game_options"
@@ -7790,8 +7778,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Change behaviour when emulating GB games. Auto uses SGB for GB and GBC "
-#~ "for GBC."
+#~ "Change behaviour when emulating GB games. Auto uses SGB for GB and GBC for "
+#~ "GBC."
 #~ msgstr "在模拟GB游戏时，自动为GB和GBC使用SGB"
 
 #~ msgctxt "game_options"
@@ -7873,14 +7861,12 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Choose which graphics API library to use. Vulkan is better, when "
-#~ "supported."
+#~ "Choose which graphics API library to use. Vulkan is better, when supported."
 #~ msgstr "选择图形API，对支持VULKAN模式较好"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Choose which graphics API library to use. Vulkan may not work for every "
-#~ "core."
+#~ "Choose which graphics API library to use. Vulkan may not work for every core."
 #~ msgstr "选择图形API，VULKAN可能不支持所有核心"
 
 #~ msgctxt "game_options"
@@ -8428,8 +8414,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "在控制器扩展端口中模拟一个PAK"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Emulate the Super Game Boy 2 for SGB. Runs games at the correct speed."
+#~ msgid "Emulate the Super Game Boy 2 for SGB. Runs games at the correct speed."
 #~ msgstr "用SGB2模拟SGB,让游戏运行正常速度"
 
 #~ msgctxt "game_options"
@@ -8509,8 +8494,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "启用DEBUG调试菜单和穿插按键"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Enable the legacy or the new 3D engine (choose legacy for older GPUs)."
+#~ msgid "Enable the legacy or the new 3D engine (choose legacy for older GPUs)."
 #~ msgstr "启用传统或者新的3D引擎（选择传统或者旧GPU）"
 
 #~ msgctxt "game_options"
@@ -8554,8 +8538,7 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enables mipmap usage and trilinear filtering. Doesn't work with some "
-#~ "games."
+#~ "Enables mipmap usage and trilinear filtering. Doesn't work with some games."
 #~ msgstr "启用贴图缩小和三线性过滤。但某些游戏可能不适用."
 
 #~ msgctxt "game_options"
@@ -8585,8 +8568,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "改善.N64 3精确重点，更好的标准"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Enhancement. Double the rendering resolution. Makes 3D objects clearer."
+#~ msgid "Enhancement. Double the rendering resolution. Makes 3D objects clearer."
 #~ msgstr "改善.将渲染分辨率提高一倍,使3D对象更清晰。"
 
 #~ msgctxt "game_options"
@@ -8601,8 +8583,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enhancement. Increase the rendering resolution when in 16:9 ratio. Makes "
-#~ "3D objects clearer."
+#~ "Enhancement. Increase the rendering resolution when in 16:9 ratio. Makes 3D "
+#~ "objects clearer."
 #~ msgstr "改善.以16:9的比例增加渲染分辨率。使3D对象更清晰"
 
 #~ msgctxt "game_options"
@@ -8648,8 +8630,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enhancement. Remove the thirty-two sprites per line limit. Crashes "
-#~ "certain games."
+#~ "Enhancement. Remove the thirty-two sprites per line limit. Crashes certain "
+#~ "games."
 #~ msgstr "改善.移除32 sprites限制"
 
 #~ msgctxt "game_options"
@@ -8678,8 +8660,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enhancement. Swap from SNES' guassian interpolation to cubic. Improves "
-#~ "sound quality."
+#~ "Enhancement. Swap from SNES' guassian interpolation to cubic. Improves sound "
+#~ "quality."
 #~ msgstr "改善.把SNES的高斯转换为立体声，提高音质"
 
 #~ msgctxt "game_options"
@@ -9146,8 +9128,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "德国"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Good speedup and high compatibility; recommended but may cause issues."
+#~ msgid "Good speedup and high compatibility; recommended but may cause issues."
 #~ msgstr "加速性能好，兼容性强；建议使用但可能会导致问题"
 
 #~ msgctxt "game_options"
@@ -9239,8 +9220,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "高分辨率720P"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Higher number for higher picture quality, but requires more bandwidth."
+#~ msgid "Higher number for higher picture quality, but requires more bandwidth."
 #~ msgstr "数字越大，图像质量越高，但需要更多带宽"
 
 #~ msgctxt "game_options"
@@ -9249,8 +9229,7 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "How much RAM the emulated Mac will have installed (Mac IIx & Mac LC 3 "
-#~ "only)"
+#~ "How much RAM the emulated Mac will have installed (Mac IIx & Mac LC 3 only)"
 #~ msgstr "模拟Mac安装多少RAM（仅限Mac IIx和Mac LC 3）"
 
 #~ msgctxt "game_options"
@@ -9306,8 +9285,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "冰岛"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "If game crashes, try ASMJIT. If still crashing, try Fast Interpreter."
+#~ msgid "If game crashes, try ASMJIT. If still crashing, try Fast Interpreter."
 #~ msgstr "若游戏崩溃，尝试用ASMJIT，如果不行，可以试试FAST INTERPRETER"
 
 #~ msgctxt "game_options"
@@ -9345,8 +9323,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "提高远景纹理清晰度"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Improves performance at the cost of latency and more video stuttering."
+#~ msgid "Improves performance at the cost of latency and more video stuttering."
 #~ msgstr "启用高延迟和视频卡顿来提升性能"
 
 #~ msgctxt "game_options"
@@ -9370,8 +9347,7 @@ msgstr[0] "%d 秒前"
 #~ msgstr "在启动画面时插入CD，防止加载失败"
 
 #~ msgctxt "game_options"
-#~ msgid ""
-#~ "Install the image reader card to read idks image files (Mac IIx only)"
+#~ msgid "Install the image reader card to read idks image files (Mac IIx only)"
 #~ msgstr "安装镜像读取器以读取idks文件（仅限Mac IIx）"
 
 #~ msgctxt "game_options"

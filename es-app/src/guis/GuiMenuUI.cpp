@@ -1042,7 +1042,7 @@ void GuiMenu::openUISettings()
 #endif
 	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
 	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
-	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", true);
+	s->addSwitch(_("GAME MEDIA DURING FAST SCROLLING"), "ScrollLoadMedias", true);
 
 	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
 	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.

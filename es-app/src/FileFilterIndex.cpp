@@ -47,8 +47,8 @@ FileFilterIndex::FileFilterIndex()
 		{ TRACKBALL_FILTER, 	&trackballIndexAllKeys,     &filterByTrackball,	    &trackballIndexFilteredKeys,    "trackball",		false,				"",				_("TRACKBALL") },
 		{ SPINNER_FILTER, 	&spinnerIndexAllKeys,     &filterBySpinner,	    &spinnerIndexFilteredKeys,    "spinner",		false,				"",				_("SPINNER") },
 		{ ROMM_FILTER, 		&downloadedIndexAllKeys, &filterByDownloaded, &downloadedIndexFilteredKeys, "downloaded",	false,				"",				_("DOWNLOADED") },
-		{ HASMEDIA_FILTER, 	&hasMediasIndexAllKeys, &filterByHasMedia,	&hasMediaIndexFilteredKeys, "hasMedia",		false,				"",				_("HAVING MEDIAS") },
-		{ MISSING_MEDIA_FILTER, &missingMediasIndexAllKeys, &filterByMissingMedia, &missingMediaIndexFilteredKeys, "missingMedia",		false,				"",				_("MISSING MEDIAS") }
+		{ HASMEDIA_FILTER, 	&hasMediasIndexAllKeys, &filterByHasMedia,	&hasMediaIndexFilteredKeys, "hasMedia",		false,				"",				_("HAVING MEDIA") },
+		{ MISSING_MEDIA_FILTER, &missingMediasIndexAllKeys, &filterByMissingMedia, &missingMediaIndexFilteredKeys, "missingMedia",		false,				"",				_("MISSING MEDIA") }
 	};
 
 	std::vector<FilterDataDecl> filterDataDecl = std::vector<FilterDataDecl>(filterDecls, filterDecls + sizeof(filterDecls) / sizeof(filterDecls[0]));

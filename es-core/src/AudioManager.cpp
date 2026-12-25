@@ -1088,7 +1088,7 @@ void AudioManager::updateStreamMusic()
 		if (service->isUnplayable() && service->getStatus().offline)
 			mStreamError = Utils::String::format(_("%s IS OFFLINE").c_str(), service->getName().c_str());
 		else if (service->isUnplayable())
-			mStreamError = Utils::String::format(_("%s : NOTHING TO PLAY IN THIS PLAYLIST").c_str(), service->getName().c_str());
+			mStreamError = Utils::String::format(_("%s: NOTHING TO PLAY IN THIS PLAYLIST").c_str(), service->getName().c_str());
 		else
 			mStreamError = Utils::String::format(_("%s IS NOT ANSWERING").c_str(), service->getName().c_str());
 

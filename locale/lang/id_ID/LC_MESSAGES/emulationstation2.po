@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: batocera-es v35beta\n"
@@ -197,7 +198,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "ERROR TAK DIKETAHUI"
 
 msgid "OPEN RETROARCH"
@@ -266,10 +267,10 @@ msgstr "SPINNER"
 msgid "DOWNLOADED"
 msgstr ""
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "PUNYA MEDIA"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "TANPA MEDIA"
 
 msgid "SEARCH"
@@ -650,16 +651,16 @@ msgstr "Terakhir Dimainkan"
 msgid "enter last played date"
 msgstr "masukkan tanggal terakhir dimainkan"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "Crc32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Ceksum Crc32"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Ceksum Md5"
 
 msgid "Game time"
@@ -692,7 +693,7 @@ msgstr "ID Game Cheevos"
 msgid "Screenscraper Game ID"
 msgstr "ID Game Screenscraper"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr "BANYAK KASET / MULTI DISK"
 
 msgid "UPDATE AVAILABLE"
@@ -702,11 +703,11 @@ msgid "INVALID CONTENT"
 msgstr "KONTEN TIDAK VALID"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
-"Diperlukan akun yang valid. Silahkan daftarkan akun di https://"
-"retroachievements.org"
+"Diperlukan akun yang valid. Silahkan daftarkan akun di "
+"https://retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1035,15 +1036,15 @@ msgid "FORGET"
 msgstr "LUPAKAN"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "ANDA YAKIN INGIN MELUPAKAN '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "ANDA YAKIN INGIN MENYAMBUNGKAN KE '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "ANDA YAKIN INGIN MEMUTUS SAMBUNGAN '%s' ?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1062,7 +1063,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "PERANGKAT BLUETOOTH DIHAPUS."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "ANDA YAKIN INGIN MENGHAPUS '%s'?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1370,7 +1371,7 @@ msgstr "PENGATURAN GUN SINDEN"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "PENGATURAN GUN WIIMOTE"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "PENGATURAN MOUSE/PISTOL STEAMDECK"
 
 msgid "BLUETOOTH"
@@ -1411,7 +1412,7 @@ msgstr ""
 "Gerakkan stik kanan ke atas/bawah untuk menaikkan atau menurunkan volume "
 "audio."
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "TOLERANSI GUN MOVE"
 
 msgid "DISPLAY OPTIONS"
@@ -1444,7 +1445,7 @@ msgstr "BATASI TOMBOL PINTAS JOYSTICK HANYA UNTUK KELUAR"
 msgid "GLOBAL HOTKEYS"
 msgstr "TOMBOL PINTAS GLOBAL"
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr "KEYBOARD KE PAD"
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1507,8 +1508,8 @@ msgstr "PEMETAAN KONTROLER"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "ANDA AKAN MEMETAKAN TOMBOL KONTROLLER. SESUAIKAN DENGAN POSISI TOMBOL, BUKAN "
 "LABELNYA. BILA TIDAK ADA TOMBOL KHUSUS (HOTKEY), GUNAKAN TOMBOL 'SELECT'. "
@@ -2329,8 +2330,8 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
 "TIDAK ADA TOMBOL HOTKEY YANG DIPILIH. HOTKEY DIPERLUKAN UNTUK KELUAR GAME "
 "DENGAN KONTROLER. GUNAKAN TOMBOL SELECT SEBAGAI HOTKEY?"
@@ -2752,7 +2753,7 @@ msgstr "YAKIN NYALAKAN ULANG?"
 msgid "SUSPEND SYSTEM"
 msgstr "TIDURKAN SISTEM"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "YAKIN TIDUR?"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2825,7 +2826,7 @@ msgstr ""
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "BERSIHKAN LIST GAME dan HAPUS MEDIA YANG TIDAK DIGUNAKAN"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr "Buang entri tidak terpakai, dan hapus referensi ke media yang hilang."
 
 msgid "Cleaning"
@@ -3109,7 +3110,7 @@ msgstr "Layanan pembaruan Torrent telah dihentikan"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "MULAI PEMBARUAN DARI FILE TORRENT"
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr "YAKIN INGIN MEMPERBARUI DARI FILE TORRENT?"
 
 msgid "DOWNLOAD STATUS"
@@ -3273,19 +3274,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "SERVER"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "DMDSERVER (untuk dmd asli)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "SIMULATOR (untuk dmd web)"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "server dmd"
 
 msgid "FORMAT"
 msgstr "FORMAT"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "ukuran matrix dmd"
 
 msgid "BRIGHTNESS"
@@ -3546,8 +3547,8 @@ msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
 msgstr ""
-"Pilih tata letak fisik keyboard. Mulai ulang (reboot) mungkin diperlukan "
-"agar perubahan diterapkan sepenuhnya."
+"Pilih tata letak fisik keyboard. Mulai ulang (reboot) mungkin diperlukan agar"
+" perubahan diterapkan sepenuhnya."
 
 msgid "DATE AND TIME"
 msgstr ""
@@ -3629,7 +3630,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "Atur resolusi layar emulationstation."
 
 msgid "HDR"
@@ -3995,7 +3996,7 @@ msgstr "otomatis"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSISI PELUNCURAN GAME"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
 
 msgid "INDICATORS"
@@ -4072,7 +4073,7 @@ msgstr "GENRE"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "BEBERAPA FILE YANG ANDA TAUTkAN BERADA DI LUAR JALUR LISTGAME.\n"
 "INGIN MEMAKAI SALINAN FILE RELATIVE INI KE GAMELIST ?"
@@ -4821,7 +4822,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "WILAYAH PILIHAN"
 
 msgid "EUROPE"
@@ -4845,7 +4846,7 @@ msgstr "TIMPA NAMA"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "TIMPA DESKRIPSI"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "TIMPA MEDIA"
 
 msgid "SCREENSCRAPER"
@@ -4867,12 +4868,10 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"PERINGATAN: BEBERAPA SISTEM YANG ANDA PILIH TIDAK MEMILIKI SET PLATFORM. "
-"HASIL MUNGKIN UNTUK SISTEM YANG BERBEDA!\n"
+"PERINGATAN: BEBERAPA SISTEM YANG ANDA PILIH TIDAK MEMILIKI SET PLATFORM. HASIL MUNGKIN UNTUK SISTEM YANG BERBEDA!\n"
 "INGIN LANJUTKAN?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -5200,7 +5199,7 @@ msgstr "Poin"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "APAKAH INGIN BERALIH LAYAR?"
 
 msgid "The account is checked when you apply."
@@ -5714,20 +5713,17 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "PERINGATAN: EMULATOR/CORE YANG DIPAKAI TIDAK SUPPORT FORMAT FILE GAME INI.\n"
 "APAKAH ANDA INGIN TETAP MENJALANKAN - NYA?"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"PERINGATAN: FILE SISTEM MEMILIKI FILE BIOS YANG HILANG, DAN MUNGKIN GAME "
-"TIDAK AKAN BERJALAN GABENER.\n"
+"PERINGATAN: FILE SISTEM MEMILIKI FILE BIOS YANG HILANG, DAN MUNGKIN GAME TIDAK AKAN BERJALAN GABENER.\n"
 "APAKAH TETAP INGIN COBA JALANKAN?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -5771,7 +5767,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5930,7 +5926,7 @@ msgid "%d h"
 msgstr "%d jam"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d menit"
 
 #, c-format
@@ -6004,8 +6000,7 @@ msgstr[0] "%d detik lalu"
 #~ msgstr "MENU UTAMA"
 
 #~ msgid "Switches the South and East buttons' functionality"
-#~ msgstr ""
-#~ "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
+#~ msgstr "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "SKALA FONT MENU"
@@ -6041,11 +6036,10 @@ msgstr[0] "%d detik lalu"
 #~ msgstr "PRAMUAT ELEMEN UI SAAT BOOT"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr ""
-#~ "Mengurangi lag saat memasukkan daftar game dari menu sistem, menambah "
-#~ "waktu boot"
+#~ "Mengurangi lag saat memasukkan daftar game dari menu sistem, menambah waktu "
+#~ "boot"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "MEMUAT THREAD"
@@ -6152,8 +6146,7 @@ msgstr[0] "%d detik lalu"
 #~ msgid "up/down"
 #~ msgstr "atas/bawah"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr "Muat kondisi terbaru ketika mulai dan simpan status ketika keluar."
 
 #~ msgid "FANART"

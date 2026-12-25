@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: emulationstation\n"
@@ -82,7 +83,8 @@ msgstr "TÜM OYUNLAR"
 msgid "last played"
 msgstr "SON OYNANAN"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "favorites"
 msgstr "FAVORİLER"
 
@@ -92,8 +94,10 @@ msgstr "2 OYUNCU"
 msgid "4 players"
 msgstr "4 OYUNCU"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda.
-# ''hiç oynanmadı'' diye çevrilirse ''HIÇ OYNANMADI'' olarak kötü ve yanlış görünür.
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda.
+# ''hiç oynanmadı'' diye çevrilirse ''HIÇ OYNANMADI'' olarak kötü ve yanlış
+# görünür.
 msgid "never played"
 msgstr "HİÇ OYNANMADI"
 
@@ -103,15 +107,18 @@ msgstr "RETROBAŞARIMLAR"
 msgid "arcade"
 msgstr "ARCADE"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "vertical arcade"
 msgstr "DİKEY ARCADE"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "lightgun games"
 msgstr "SİLAH OYUNLARI"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "wheel games"
 msgstr "DİREKSİYONLU OYUNLAR"
 
@@ -123,7 +130,8 @@ msgstr "TRACKBALL OYUNLARI"
 msgid "spinner games"
 msgstr "SPINNER OYUNLARI"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "collections"
 msgstr "KOLEKSİYONLAR"
 
@@ -205,7 +213,7 @@ msgid ""
 "UPDATER > CORE DOWNLOADER"
 msgstr ""
 
-msgid "UKNOWN ERROR"
+msgid "UNKNOWN ERROR"
 msgstr "BİLİNMEYEN HATA"
 
 msgid "OPEN RETROARCH"
@@ -276,10 +284,10 @@ msgstr "SPINNER"
 msgid "DOWNLOADED"
 msgstr "İNDİRİLDİ"
 
-msgid "HAVING MEDIAS"
+msgid "HAVING MEDIA"
 msgstr "MEDYALARINIZ"
 
-msgid "MISSING MEDIAS"
+msgid "MISSING MEDIA"
 msgstr "KAYIP MEDYALAR"
 
 msgid "SEARCH"
@@ -660,16 +668,16 @@ msgstr "Son oynanma"
 msgid "enter last played date"
 msgstr "son oynanma tarihini girin"
 
-msgid "Crc32"
+msgid "CRC32"
 msgstr "Crc32"
 
-msgid "Crc32 checksum"
+msgid "CRC32 checksum"
 msgstr "Crc32 sağlaması"
 
-msgid "Md5"
+msgid "MD5"
 msgstr "Md5"
 
-msgid "Md5 checksum"
+msgid "MD5 checksum"
 msgstr "Md5 sağlaması"
 
 msgid "Game time"
@@ -702,7 +710,7 @@ msgstr "Cheevos Oyun ID"
 msgid "Screenscraper Game ID"
 msgstr "Ekran bilgileri Oyun ID"
 
-msgid "MultiDisk"
+msgid "Multi-disk"
 msgstr "Çoklu Disk"
 
 msgid "UPDATE AVAILABLE"
@@ -712,11 +720,11 @@ msgid "INVALID CONTENT"
 msgstr "GEÇERSİZ İÇERİK"
 
 msgid ""
-"A valid account is required. Please register an account on https://"
-"retroachievements.org"
+"A valid account is required. Please register an account on "
+"https://retroachievements.org"
 msgstr ""
-"Geçerli bir hesap gerekli. Lütfen bu adresten hesap oluşturun https://"
-"retroachievements.org"
+"Geçerli bir hesap gerekli. Lütfen bu adresten hesap oluşturun "
+"https://retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1045,15 +1053,15 @@ msgid "FORGET"
 msgstr "UNUT"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
 msgstr "UNUTMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
 msgstr "'%s' ile BAĞLANMAK İSTİYOR MUSUN?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
 msgstr "'%s' ile BAĞLANTIYI KESMEK İSTİYOR MUSUN?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1072,7 +1080,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH CİHAZLARI SİLİNDİ."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s' ?"
+msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
 msgstr "BUNU SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ '%s' ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1380,7 +1388,7 @@ msgstr "SINDEN SİLAH AYARLARI"
 msgid "WIIMOTE GUN SETTINGS"
 msgstr "WIIMOTE SİLAH AYARLARI"
 
-msgid "STEAMDECK MOUSE/GUN SETTINGS"
+msgid "STEAM DECK MOUSE/GUN SETTINGS"
 msgstr "STEAMDECK FARE/SİLAH AYARLARI"
 
 msgid "BLUETOOTH"
@@ -1418,10 +1426,10 @@ msgstr "SAĞ ANALOG ÇUBUĞU SES SEVİYESİNİ DEĞİŞTİRİR"
 
 msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
-"Ses seviyesini yükseltmek veya alçaltmak için sağ çubuğu yukarı/aşağı "
-"hareket ettirin."
+"Ses seviyesini yükseltmek veya alçaltmak için sağ çubuğu yukarı/aşağı hareket"
+" ettirin."
 
-msgid "GUN MOVE TOLERENCE"
+msgid "GUN MOVE TOLERANCE"
 msgstr "SİLAH HAREKET TÖLERANSI"
 
 msgid "DISPLAY OPTIONS"
@@ -1454,7 +1462,7 @@ msgstr "JOYSTICK KISAYOLLARININ ÇIKIŞ İÇİN KULLANILMASINI KISITLA"
 msgid "GLOBAL HOTKEYS"
 msgstr "GENEL KISAYOL TUŞLARI"
 
-msgid "KEYBOARDTOPADS"
+msgid "KEYBOARD TO PADS"
 msgstr "KLAVYE ÜST PANELİ"
 
 msgid "TRACKBALLS AND SPINNERS"
@@ -1517,8 +1525,8 @@ msgstr "KONTROLCÜ EŞLEMESİ"
 msgid ""
 "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION, NOT "
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
-"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
-"BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+"SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY BUTTON."
+" PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
 msgstr ""
 "BİR KONTROLCÜ EŞLEYECEKSİNİZ. FİZİKSEL ETİKETİNE DEĞİL TUŞ KONUMUNA GÖRE "
 "EŞLEME YAPIN. KISAYOL TUŞU İÇİN ÖZEL TUŞUNUZ YOKSA SELECT TUŞUNU KULLANIN. "
@@ -2078,7 +2086,8 @@ msgstr "KOLEKSİYON"
 msgid "GAMELIST VIEW STYLE"
 msgstr "OYUN LİSTESİ GÖRÜNÜMÜ"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "automatic"
 msgstr "OTOMATİK"
 
@@ -2097,15 +2106,18 @@ msgstr "Yükleniyor..."
 msgid "dim"
 msgstr "KARART"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "black"
 msgstr "SİYAH"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "random video"
 msgstr "RASGELE VİDEO"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "slideshow"
 msgstr "SLAYT GÖSTERİSİ"
 
@@ -2344,11 +2356,11 @@ msgid "GAMEPAD %i"
 msgstr "OYUN KOLU %i"
 
 msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH A"
+" CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
 msgstr ""
-"KISAYOL TUŞU ATANMADI. BU KONTROLCÜ BİR OYUNDAN ÇIKARKEN GEREKECEKTİR. "
-"SELECT TUŞU KISAYOL TUŞU OLARAK KULLANILSIN MI?"
+"KISAYOL TUŞU ATANMADI. BU KONTROLCÜ BİR OYUNDAN ÇIKARKEN GEREKECEKTİR. SELECT"
+" TUŞU KISAYOL TUŞU OLARAK KULLANILSIN MI?"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "KISAYOL TUŞU ATA"
@@ -2773,7 +2785,7 @@ msgstr "YENİDEN BAŞLATILSIN MI?"
 msgid "SUSPEND SYSTEM"
 msgstr "SİSTEMİ ASKIYA AL"
 
-msgid "REALLY SUSPEND ?"
+msgid "REALLY SUSPEND?"
 msgstr "ASKIYA ALINSIN MI ?"
 
 msgid "SHUTDOWN SYSTEM"
@@ -2845,7 +2857,7 @@ msgstr "BAKIM"
 msgid "CLEAN GAMELISTS & REMOVE UNUSED MEDIA"
 msgstr "OYUN LİSTELERİNİ TEMİZLE & BOŞ MEDYALARI KALDIR"
 
-msgid "Remove unused entries, and clean references to missing medias."
+msgid "Remove unused entries, and clean references to missing media."
 msgstr ""
 "Kullanılmayan girişleri kaldırın ve eksik medyalara yönelik referansları "
 "temizleyin."
@@ -3132,7 +3144,7 @@ msgstr "Torrent güncelleme hizmeti durduruldu"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "TORRENT DOSYASINDAN GÜNCELLEMEYİ BAŞLAT"
 
-msgid "REALLY UPDATE FROM TORRENT FILE ?"
+msgid "REALLY UPDATE FROM TORRENT FILE?"
 msgstr "GERÇEKTEN TORRENT DOSYASINDAN GÜNCELLENSİN Mİ?"
 
 msgid "DOWNLOAD STATUS"
@@ -3295,19 +3307,19 @@ msgstr "DMD"
 msgid "SERVER"
 msgstr "SUNUCU"
 
-msgid "DMDSERVER (for real dmd)"
+msgid "DMDSERVER (for real DMD)"
 msgstr "DMDSUNUCU (gerçek dmd için)"
 
-msgid "SIMULATOR (for web dmd)"
+msgid "SIMULATOR (for web DMD)"
 msgstr "SİMÜLATÖR (web dmd için)"
 
-msgid "dmd server"
+msgid "DMD server"
 msgstr "dmd sunucu"
 
 msgid "FORMAT"
 msgstr "BİÇİM"
 
-msgid "dmd matrix size"
+msgid "DMD matrix size"
 msgstr "dmd matris boyutu"
 
 msgid "BRIGHTNESS"
@@ -3571,8 +3583,8 @@ msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
 msgstr ""
-"Fiziksel klavye düzenini seçin. Değişikliklerin tam olarak etkili olması "
-"için yeniden başlatma gerekebilir."
+"Fiziksel klavye düzenini seçin. Değişikliklerin tam olarak etkili olması için"
+" yeniden başlatma gerekebilir."
 
 msgid "DATE AND TIME"
 msgstr ""
@@ -3621,8 +3633,7 @@ msgid ""
 "To unlock and return to the full user interface, enter this code:"
 msgstr ""
 "Kullanıcı arayüzünü kısıtlı bir moda değiştiriyorsunuz:\n"
-"Bu, sistemdeki değişiklikleri önlemek için çoğu menü seçeneğini "
-"gizleyecektir.\n"
+"Bu, sistemdeki değişiklikleri önlemek için çoğu menü seçeneğini gizleyecektir.\n"
 "Kilidi açmak ve tam kullanıcı arayüzüne geri dönmek için şu kodu girin:"
 
 msgid "Do you want to proceed?"
@@ -3658,7 +3669,7 @@ msgstr ""
 msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
-msgid "Sets the display's resolution for emulationstation."
+msgid "Sets the display's resolution for EmulationStation."
 msgstr "Emulationstation için ekran çözünürlüğünü ayarlar."
 
 msgid "HDR"
@@ -3763,9 +3774,8 @@ msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
-"Güvenlik önlemlerini devre dışı bırakmak, belirli işlemci güvenlik "
-"açıklarına karşı korumanın azalması pahasına bazı sistemlerde performansı "
-"artırabilir."
+"Güvenlik önlemlerini devre dışı bırakmak, belirli işlemci güvenlik açıklarına"
+" karşı korumanın azalması pahasına bazı sistemlerde performansı artırabilir."
 
 msgid "VIEW USER MANUAL"
 msgstr "KULLANICI KILAVUZUNU GÖR"
@@ -4022,14 +4032,15 @@ msgstr "TAM EKRAN MENÜLER"
 msgid "LIST TRANSITION"
 msgstr "GEÇİŞLERİ SIRALA"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 msgid "auto"
 msgstr "OTOMATİK"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "OYUN BAŞLATICI GEÇİŞİ"
 
-msgid "GAME MEDIAS DURING FAST SCROLLING"
+msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "HIZLI KAYDIRMA SIRASINDA OYUN MEDYALARI"
 
 msgid "INDICATORS"
@@ -4106,7 +4117,7 @@ msgstr "TÜRLER"
 
 msgid ""
 "SOME FILES YOU LINKED ARE LOCATED OUTSIDE THE GAMELIST PATH.\n"
-"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST ?"
+"DO YOU WANT TO USE A COPY OF THESE FILES RELATIVE TO THE GAMELIST?"
 msgstr ""
 "BAĞLADIĞINIZ BAZI DOSYALAR OYUN LİSTESİ YOLUNUN DIŞINDA BULUNMAKTADIR.\n"
 "OYUN LİSTESİNE GÖRE BU DOSYALARIN BİR KOPYASINI KULLANMAK İSTER MİSİNİZ?"
@@ -4476,8 +4487,8 @@ msgid ""
 "This in-game save was made outside hardcore mode on this device. Play it in "
 "hardcore mode anyway?"
 msgstr ""
-"Bu oyun içi kayıt, bu cihazda zor mod dışında oluşturulmuş. Yine de zor "
-"modda oynamak ister misiniz?"
+"Bu oyun içi kayıt, bu cihazda zor mod dışında oluşturulmuş. Yine de zor modda"
+" oynamak ister misiniz?"
 
 #, c-format
 msgid ""
@@ -4741,8 +4752,8 @@ msgstr "EN AZ BİR MEDYA TÜRÜ SEÇİN."
 msgid ""
 "DOWNLOAD THE SELECTED MEDIA AGAIN FOR ALL ROMM GAMES NOT ON THIS DEVICE?"
 msgstr ""
-"BU CİHAZDA BULUNMAYAN TÜM ROMM OYUNLARI İÇİN SEÇİLEN MEDYA DOSYALARINI "
-"TEKRAR İNDİRMEK İSTER MİSİNİZ?"
+"BU CİHAZDA BULUNMAYAN TÜM ROMM OYUNLARI İÇİN SEÇİLEN MEDYA DOSYALARINI TEKRAR"
+" İNDİRMEK İSTER MİSİNİZ?"
 
 msgid "DOWNLOADING MEDIA AGAIN"
 msgstr "MEDYA YENİDEN İNDİRİLİYOR"
@@ -4874,7 +4885,7 @@ msgstr ""
 msgid "EXTRA MEDIA"
 msgstr ""
 
-msgid "PREFERED REGION"
+msgid "PREFERRED REGION"
 msgstr "TERCİH EDİLEN BÖLGE"
 
 msgid "EUROPE"
@@ -4898,7 +4909,7 @@ msgstr "İSİMLERİ ÜZERİNE YAZ"
 msgid "OVERWRITE DESCRIPTIONS"
 msgstr "AÇIKLAMALARI ÜZERİNE YAZ"
 
-msgid "OVERWRITE MEDIAS"
+msgid "OVERWRITE MEDIA"
 msgstr "MEDYALARI ÜZERİNE YAZ"
 
 msgid "SCREENSCRAPER"
@@ -4920,12 +4931,10 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS "
-"MAY BE FOR DIFFERENT SYSTEMS!\n"
+"WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE FOR DIFFERENT SYSTEMS!\n"
 "CONTINUE ANYWAY?"
 msgstr ""
-"UYARI: SEÇTİĞİNİZ SİSTEMLERDEN BAZILARINDA PLATFORM SETİ BULUNMAMAKTADIR. "
-"SONUÇLAR FARKLI SİSTEMLER İÇİN OLABİLİR!\n"
+"UYARI: SEÇTİĞİNİZ SİSTEMLERDEN BAZILARINDA PLATFORM SETİ BULUNMAMAKTADIR. SONUÇLAR FARKLI SİSTEMLER İÇİN OLABİLİR!\n"
 "YİNE DE DEVAM EDİLSİN Mİ?"
 
 msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
@@ -5253,7 +5262,7 @@ msgstr "Puanlar"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN ?"
+msgid "DO YOU WANT TO SWITCH THE SCREEN?"
 msgstr "EKRANI DEĞİŞTİRMEK İSTİYOR MUSUN ?"
 
 msgid "The account is checked when you apply."
@@ -5770,17 +5779,14 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
-"FORMAT.\n"
+"WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE FORMAT.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
-"UYARI: ŞU ANDA AYARLI OLAN EMÜLATOR/ÇEKİRDEK BU OYUNUN DOSYA BİÇİMİNİ "
-"DESTEKLEMEZ.\n"
+"UYARI: ŞU ANDA AYARLI OLAN EMÜLATOR/ÇEKİRDEK BU OYUNUN DOSYA BİÇİMİNİ DESTEKLEMEZ.\n"
 "YİNE DE BAŞLATMAK İSTER MİSİNİZ?"
 
 msgid ""
-"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK "
-"CORRECTLY.\n"
+"WARNING: THE SYSTEM HAS MISSING BIOS FILE(S) AND THE GAME MAY NOT WORK CORRECTLY.\n"
 "DO YOU WANT TO LAUNCH IT ANYWAY?"
 msgstr ""
 "UYARI: SİSTEMDE EKSİK BIOS DOSYALARI VAR VE OYUN DOĞRU ÇALIŞMAYABİLİR.\n"
@@ -5828,7 +5834,7 @@ msgid "%s IS OFFLINE"
 msgstr ""
 
 #, c-format
-msgid "%s : NOTHING TO PLAY IN THIS PLAYLIST"
+msgid "%s: NOTHING TO PLAY IN THIS PLAYLIST"
 msgstr ""
 
 #, c-format
@@ -5988,7 +5994,7 @@ msgid "%d h"
 msgstr "%d s"
 
 #, c-format
-msgid "%d mn"
+msgid "%d min"
 msgstr "%d dk"
 
 #, c-format
@@ -6104,11 +6110,10 @@ msgstr[1] "%d saniye önce"
 #~ msgstr "ARAYÜZ UNSURLARINI AÇILIŞTA ÖNYÜKLE"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot "
-#~ "time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
 #~ msgstr ""
-#~ "Sistem menüsünden oyun listelerine girerken gecikmeyi azalt, açılış "
-#~ "süresini uzatır"
+#~ "Sistem menüsünden oyun listelerine girerken gecikmeyi azalt, açılış süresini "
+#~ "uzatır"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "İŞ PARÇACIKLARI YÜKLENİYOR"
@@ -6116,14 +6121,16 @@ msgstr[1] "%d saniye önce"
 #~ msgid "LANGUAGE (REGION)"
 #~ msgstr "DİL (BÖLGE)"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 #~ msgid "basic"
 #~ msgstr "BASİT"
 
 #~ msgid "detailed"
 #~ msgstr "AYRINTILI"
 
-# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
+# Büyük harflerle çevrilmek zorunda, lütfen değiştirmeyin. ''uppercase'' kodu i
+# harfini İ olarak çeviremediği için bu şekilde olmak zorunda..
 #~ msgid "video"
 #~ msgstr "VİDEO"
 
@@ -6217,11 +6224,10 @@ msgstr[1] "%d saniye önce"
 #~ msgid "up/down"
 #~ msgstr "yukarı/aşağı"
 
-#~ msgid ""
-#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
-#~ "Oyun başlatıldığında son durum kaydını yükle, oyundan çıkarken durum "
-#~ "kaydını kaydet."
+#~ "Oyun başlatıldığında son durum kaydını yükle, oyundan çıkarken durum kaydını "
+#~ "kaydet."
 
 #~ msgid "FANART"
 #~ msgstr "FAN GÖRSELİ"
@@ -6245,8 +6251,7 @@ msgstr[1] "%d saniye önce"
 #~ msgstr "Sürücü birleştiriliyor... Lütfen bekleyin."
 
 #~ msgid "New drive content will be available after games list is refreshed..."
-#~ msgstr ""
-#~ "Oyun listesi yenilendikten sonra yeni sürücü içeriği mevcut olacak..."
+#~ msgstr "Oyun listesi yenilendikten sonra yeni sürücü içeriği mevcut olacak..."
 
 #~ msgid "SCRAPER SETTINGS"
 #~ msgstr "OYUN BİLGİ AYARLARI"

@@ -113,7 +113,7 @@ GuiNetworkSettings::GuiNetworkSettings(Window* window, int autoSel) : GuiSetting
 				break;
 
 			case NetworkManager::Ethernet::Connected:
-				window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO DISCONNECT '%s' ?").c_str(), ethernet.iface.c_str()),
+				window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO DISCONNECT '%s'?").c_str(), ethernet.iface.c_str()),
 					_("YES"), [this, ethernet, sel] { runEthernet(ethernet.path, false, sel); },
 					_("NO"), nullptr));
 				break;

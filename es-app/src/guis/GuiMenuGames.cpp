@@ -654,7 +654,7 @@ void GuiMenu::openGamesMaintenance()
 {
 	auto s = new GuiSettings(mWindow, _("MAINTENANCE").c_str());
 
-	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing medias."), nullptr, [this]
+	s->addWithDescription(_("CLEAN GAMELISTS & REMOVE UNUSED MEDIA"), _("Remove unused entries, and clean references to missing media."), nullptr, [this]
 	{
 		if (!Library::ready(mWindow))
 			return;

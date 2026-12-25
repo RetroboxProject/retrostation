@@ -756,7 +756,7 @@ std::string FileData::getMessageFromExitCode(int exitCode)
 		}
 	}
 
-	return _("UKNOWN ERROR") + " : " + std::to_string(exitCode);
+	return _("UNKNOWN ERROR") + " : " + std::to_string(exitCode);
 }
 
 // The entry of emuconfig that opens RetroArch alone, where its cores are downloaded
