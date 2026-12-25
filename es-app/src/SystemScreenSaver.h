@@ -88,7 +88,7 @@ public:
 	virtual bool allowSleep();
 	virtual void update(int deltaTime);
 	virtual bool isScreenSaverActive();
-	int getNextUpdateTimeout();
+	int getNextUpdateTimeout() override;
 
 	virtual FileData* getCurrentGame();
 	virtual void launchGame();

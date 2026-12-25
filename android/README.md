@@ -30,6 +30,8 @@ folder of the ROMs and the data folder (music, themes and wallpapers: `~/.local/
 Android 11+ needs "all files access": the permission for one folder that the picker of the system gives is only for
 `content://` addresses.
 
+There are no screensavers here: Android has its own.
+
 The settings, the logs and what the frontend makes for itself (the tiles of Home and their pictures) live in the
 private storage of the app, `/data/data/org.retrobox.retrostation/files/home`, which takes root to be seen
 (`adb logcat -s RetroStation` shows the log without it). They go away with the app when it is uninstalled. The first

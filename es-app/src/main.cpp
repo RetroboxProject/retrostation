@@ -29,7 +29,9 @@
 #include "PowerSaver.h"
 #include "Settings.h"
 #include "SystemData.h"
+#ifndef __ANDROID__
 #include "SystemScreenSaver.h"
+#endif
 #include <SDL_events.h>
 #include <SDL_hints.h>
 #include <SDL_main.h>
@@ -849,7 +851,9 @@ int main(int argc, char* argv[])
 
 	Scripting::fireEvent("start");
 
+#ifndef __ANDROID__ // (the system has its own)
 	SystemScreenSaver screensaver(&window);
+#endif
 	CollectionSystemManager::init(&window);
 	
 	Zaparoo::checkZaparooEnabledAsync();
@@ -1015,7 +1019,7 @@ int main(int argc, char* argv[])
 
 		SDL_Event event;
 
-		int screenSaverTimeout = screensaver.getNextUpdateTimeout();
+		int screenSaverTimeout = window.nextScreenSaverUpdate();
 		bool screenSaverWait = screenSaverTimeout > 0;
 
 		bool ps_standby =
@@ -1204,7 +1208,7 @@ int main(int argc, char* argv[])
 			InputManager::getInstance()->updateGuns(&window);
 
 			// triggered if exiting from SDL_WaitEvent due to event
-			if (ps_standby || (screenSaverWait && !screensaver.isScreenSaverActive()))
+			if (ps_standby || (screenSaverWait && !window.isScreenSaverRendering()))
 				// show as if continuing from last event
 				lastTime = SDL_GetTicks();
 

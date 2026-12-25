@@ -35,7 +35,7 @@ IMPLEMENT_STATIC_BOOL_SETTING(IgnoreLeadingArticles, false)
 IMPLEMENT_STATIC_BOOL_SETTING(ShowFoldersFirst, true)
 IMPLEMENT_STATIC_BOOL_SETTING(ScrollLoadMedias, false)
 #ifdef __ANDROID__
-// Android turns the screen off (and dims it) by itself: ours is only for the media of the games, and it is off
+// (there is none: it is the system that dims the screen, turns it off and has screensavers)
 IMPLEMENT_STATIC_INT_SETTING(ScreenSaverTime, 0)
 #else
 IMPLEMENT_STATIC_INT_SETTING(ScreenSaverTime, 5 * 60 * 1000)
@@ -320,11 +320,7 @@ void Settings::setDefaults()
 	mStringMap["GameTransitionStyle"] = "auto";
 
 	mStringMap["ThemeSet"] = "";
-#ifdef __ANDROID__
-	mStringMap["ScreenSaverBehavior"] = "random video";
-#else
 	mStringMap["ScreenSaverBehavior"] = "dim";
-#endif
 	mStringMap["GamelistViewStyle"] = "automatic";
 
 	mStringMap["Scraper"] = "ScreenScraper";
@@ -647,12 +643,7 @@ void Settings::loadFile()
 	}
 
 #ifdef __ANDROID__
-	// dim, black, fade and suspend are the business of Android: only the screensavers made of media remain
-	{
-		const std::string behavior = mStringMap["ScreenSaverBehavior"];
-		if (behavior != "random video" && behavior != "slideshow")
-			mStringMap["ScreenSaverBehavior"] = "random video";
-	}
+	setInt("ScreenSaverTime", 0); // (from when there was one)
 #endif
 
 	mWasChanged = false;

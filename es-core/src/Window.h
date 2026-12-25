@@ -42,6 +42,7 @@ public:
 		virtual bool allowSleep() = 0;
 		virtual void update(int deltaTime) = 0;
 		virtual bool isScreenSaverActive() = 0;
+		virtual int getNextUpdateTimeout() = 0; // ms until what it shows changes (0: it is always changing, or there is none)
 		virtual FileData* getCurrentGame() = 0;
 		virtual void launchGame() = 0;
 		virtual void resetCounts() = 0;
@@ -85,6 +86,7 @@ public:
 	void setHelpPrompts(const std::vector<HelpPrompt>& prompts, const HelpStyle& style);
 
 	void setScreenSaver(ScreenSaver* screenSaver) { mScreenSaver = screenSaver; }
+	int nextScreenSaverUpdate() { return mScreenSaver == nullptr ? 0 : mScreenSaver->getNextUpdateTimeout(); }
 
 	void stopNotificationPopups();
 

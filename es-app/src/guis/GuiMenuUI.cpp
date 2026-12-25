@@ -1,3 +1,6 @@
+#ifndef __ANDROID__
+#include "guis/GuiGeneralScreensaverOptions.h"
+#endif
 #include "guis/GuiMenu.h"
 #include "GameSession.h"
 
@@ -7,7 +10,6 @@
 #include "components/SwitchComponent.h"
 #include "guis/GuiCollectionSystemsOptions.h"
 #include "guis/GuiDetectDevice.h"
-#include "guis/GuiGeneralScreensaverOptions.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiScraperStart.h"
 #include "guis/GuiHashStart.h"
@@ -1035,7 +1037,9 @@ void GuiMenu::openUISettings()
 	s->addSaveFunc([s, fullScreenMenus] { if (Settings::getInstance()->setString("FullScreenMenu", fullScreenMenus->getSelected())) s->setVariable("reboot", true); });
 
 	s->addGroup(_("DISPLAY OPTIONS"));
-	s->addEntry(_("SCREENSAVER SETTINGS"), true, std::bind(&GuiMenu::openScreensaverOptions, this));
+#ifndef __ANDROID__ // (the system has its own)
+	s->addEntry(_("SCREENSAVER SETTINGS"), true, [this] { mWindow->pushGui(new GuiGeneralScreensaverOptions(mWindow)); });
+#endif
 	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
 	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
 	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", true);

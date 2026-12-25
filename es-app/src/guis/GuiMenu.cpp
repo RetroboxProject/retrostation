@@ -9,7 +9,6 @@
 #include "components/SwitchComponent.h"
 #include "guis/GuiCollectionSystemsOptions.h"
 #include "guis/GuiDetectDevice.h"
-#include "guis/GuiGeneralScreensaverOptions.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiScraperStart.h"
 #include "guis/GuiHashStart.h"
@@ -290,11 +289,6 @@ void GuiMenu::addVersionInfo()
 		mVersion->setText(label);
 		mMenu.setButtonGrid(mVersion, false, false);
 	}
-}
-
-void GuiMenu::openScreensaverOptions()
-{
-	mWindow->pushGui(new GuiGeneralScreensaverOptions(mWindow));
 }
 
 void GuiMenu::openCollectionSystemSettings()
@@ -594,6 +588,9 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
                 }
             }
 
+#ifdef __ANDROID__ // (the system has its own)
+		s->removeLastRowIfGroup();
+#else
 		s->addEntry(_("LAUNCH SCREENSAVER"), false, [s, window]
 			{
 				Window* w = window;
@@ -605,6 +602,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
 				delete s;
 
 			}, ":/icons/slideshow-line.svg", true);
+#endif
 }
 
 void GuiMenu::openQuitMenu_static(Window* window)

@@ -932,12 +932,7 @@ void Window::render()
 
 	Renderer::setMatrix(transform);
 
-#ifdef __ANDROID__
-	// No screensaver on Android: the system turns the screen off by itself, and nothing of ours goes black or dims
-	unsigned int screensaverTime = 0;
-#else
 	unsigned int screensaverTime = (unsigned int)Settings::ScreenSaverTime();
-#endif
 	// not while the window is away behind a game: nothing of it is shown then
 	if (mTimeSinceLastInput >= screensaverTime && screensaverTime != 0 && WindowFocus::hasFocus())
 		startScreenSaver();
@@ -1260,21 +1255,6 @@ void Window::startScreenSaver()
 			(*i)->onScreenSaverActivate();
 
 		mScreenSaver->startScreenSaver();
-
-#ifdef __ANDROID__
-		// nothing to show (no media of the games): the screen stays as it is, and the count starts again
-		if (!mScreenSaver->isScreenSaverActive())
-		{
-			for(auto i = mGuiStack.cbegin(); i != mGuiStack.cend(); i++)
-				(*i)->onScreenSaverDeactivate();
-
-			for (auto extra : mScreenExtras)
-				extra->onScreenSaverDeactivate();
-
-			mTimeSinceLastInput = 0;
-			return;
-		}
-#endif
 
 		mRenderScreenSaver = true;
 	}

@@ -65,7 +65,6 @@ private:
         void openGamesMaintenance();
         void openIconsSettings(GuiSettings* parent);
         void openScraperSettings();
-        void openScreensaverOptions();  
         void openSoundSettings();
 	static void openMusicServiceSettings(Window* window, MusicService* service);
         void openUISettings();
