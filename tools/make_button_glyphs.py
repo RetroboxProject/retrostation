@@ -295,12 +295,15 @@ DIRECTIONS = {
 
 
 def directions():
-    """One solid cross, that is not taken for four buttons when it is small."""
+    """One solid cross, that is not taken for four buttons when it is small. It has a line sunk
+    along each arm, as the ones of a Nintendo DS or a Wii."""
     width = 8.2
     left = MIDDLE - width / 2
+    groove = box(MIDDLE - 0.8, 2.3, 1.6, 4.0, (0.8,) * 4)
     upright = box(left, 0, width, SIZE, (2.0,) * 4)
     cross = union(upright, turned(upright, 90))
-    arm = cut(upright, box(0, left, SIZE, SIZE, (0,) * 4))
+    cross = cut(cross, *[turned(groove, 90 * i) for i in range(4)])
+    arm = cut(upright, box(0, left, SIZE, SIZE, (0,) * 4), groove)
     middle = box(left, left, width, width, (0,) * 4)
     for name, which in DIRECTIONS.items():
         lit = union(*[turned(arm, 90 * i) for i in which])
