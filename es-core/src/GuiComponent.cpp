@@ -977,7 +977,7 @@ void GuiComponent::animateTo(Vector2f from, Vector2f to, unsigned int  flags, in
 	float y1 = from.y();
 	float y2 = to.y();
 
-	if (Settings::PowerSaverMode() == "instant" || Settings::TransitionStyle() == "instant")
+	if (Settings::animationsOff() || Settings::TransitionStyle() == "instant")
 		setPosition(x2, y2);
 	else
 	{

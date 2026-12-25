@@ -11,6 +11,7 @@
 #include "Paths.h"
 
 Settings* Settings::sInstance = NULL;
+bool Settings::sSystemAnimationsOff = false;
 static std::string mEmptyString = "";
 Delegate<ISettingsChangedEvent> Settings::settingChanged;
 

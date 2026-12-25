@@ -279,7 +279,7 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 
 	Animation* anim;
 	bool move_carousel = Settings::getInstance()->getBool("MoveCarousel");
-	if (Settings::PowerSaverMode() == "instant")
+	if (Settings::animationsOff())
 		move_carousel = false;
 
 	if (transition_style == "fade" || transition_style == "fade & slide")

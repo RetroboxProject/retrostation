@@ -3,6 +3,7 @@ package org.retrobox.retrostation
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
+import android.provider.Settings
 import android.util.Log
 
 /**
@@ -165,6 +166,14 @@ object Bridge {
     fun darkTheme(): Boolean {
         val mode = activity?.resources?.configuration?.uiMode ?: return true
         return (mode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
+
+    /** Whether the user has turned the animations off: "remove animations" (accessibility) or the scales of the developer options. */
+    @JvmStatic
+    fun animationsOff(): Boolean {
+        val resolver = context?.contentResolver ?: return false
+        return listOf(Settings.Global.TRANSITION_ANIMATION_SCALE, Settings.Global.ANIMATOR_DURATION_SCALE)
+            .any { Settings.Global.getFloat(resolver, it, 1f) == 0f }
     }
 
     /** Whether Android has finished with the storage that has the path (see MediaGate). */

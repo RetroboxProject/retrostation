@@ -281,7 +281,7 @@ float sectionFadeOpacity(float elapsed)
 
 std::string sectionTransitionStyle()
 {
-	if (Settings::PowerSaverMode() == "instant")
+	if (Settings::animationsOff())
 		return "instant";
 
 	const std::string style = Settings::TransitionStyle();

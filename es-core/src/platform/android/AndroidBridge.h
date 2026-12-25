@@ -79,6 +79,9 @@ namespace AndroidBridge
 	// Whether Android has its dark theme on
 	bool darkTheme();
 
+	// Whether the animations are turned off in the settings of Android (accessibility, or the scales of the developer options)
+	bool animationsOff();
+
 	// ---- Folder picker of the system ----
 
 	// Opens it: the answer is asked for later with pickFolderState (the activity of the picker takes the

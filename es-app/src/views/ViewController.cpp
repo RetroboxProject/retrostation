@@ -959,7 +959,7 @@ void ViewController::playViewTransition(bool forceImmediate)
 			transition_style = defaultTransition;
 	}
 
-	if (Settings::PowerSaverMode() == "instant")
+	if (Settings::animationsOff())
 		transition_style = "instant";
 
 	if (transition_style == "fade & slide")
@@ -1513,14 +1513,11 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	if (transition_style.empty() || transition_style == "auto")
 		transition_style = Settings::TransitionStyle();
 	
-	if (Settings::PowerSaverMode() == "instant")
+	if (Settings::animationsOff())
 		transition_style = "instant";
 
 	if(transition_style == "auto")
 		transition_style = "fast slide";
-
-	if (Settings::PowerSaverMode() == "instant")
-		transition_style = "instant";
 
 	if (transition_style == "fade & slide")
 		transition_style = "slide";

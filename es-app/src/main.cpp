@@ -74,6 +74,7 @@
 #include <fstream>
 #include "AndroidApps.h"
 #include "AndroidEmulators.h"
+#include "platform/android/AndroidBridge.h"
 #include <EGL/egl.h>
 #include <SDL_syswm.h>
 #endif
@@ -997,6 +998,10 @@ int main(int argc, char* argv[])
 	bool hotkeyPressed = false;
 #endif
 
+#ifdef __ANDROID__
+	Settings::setSystemAnimationsOff(AndroidBridge::animationsOff()); // (and with every way back, as they may have been changed)
+#endif
+
 	bool repaint = false; // what the window showed when it lost the focus is not there any more
 
 	while(running)
@@ -1155,6 +1160,7 @@ int main(int argc, char* argv[])
 					}
 
 					StatusBar::onForeground();
+					Settings::setSystemAnimationsOff(AndroidBridge::animationsOff());
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
 					continue;

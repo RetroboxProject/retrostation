@@ -136,12 +136,17 @@ public:
 	DEFINE_INT_SETTING(ScraperMediaFilter)
 	DEFINE_INT_SETTING(IndexDirectoryDepth)
 
+	// Without animations, whatever the transitions that are chosen: by the power saver, or (Android) by the system
+	static bool animationsOff() { return sSystemAnimationsOff || PowerSaverMode() == "instant"; }
+	static void setSystemAnimationsOff(bool off) { sSystemAnimationsOff = off; }
+
 	static Delegate<ISettingsChangedEvent> settingChanged;
 
 	const std::set<std::string>& getHiddenSystems() { return mHiddenSystems; }
 
 private:
 	static Settings* sInstance;
+	static bool sSystemAnimationsOff;
 	std::function<void()> mSavedCallback;
 
 	Settings();
