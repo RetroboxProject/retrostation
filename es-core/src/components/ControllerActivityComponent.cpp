@@ -448,26 +448,9 @@ void ControllerActivityComponent::applyTheme(const std::shared_ptr<ThemeData>& t
 		}
 
 		// Battery
-		if (elem->has("incharge") && ResourceManager::getInstance()->fileExists(elem->get<std::string>("incharge")))
-		{
+		mBatteryIcons.applyTheme(elem);
+		if (!mBatteryIcons.incharge.empty())
 			mView |= ActivityView::BATTERY;
-			mIncharge = elem->get<std::string>("incharge");
-		}
-
-		if (elem->has("full") && ResourceManager::getInstance()->fileExists(elem->get<std::string>("full")))
-			mFull = elem->get<std::string>("full");
-
-		if (elem->has("at75") && ResourceManager::getInstance()->fileExists(elem->get<std::string>("at75")))
-			mAt75 = elem->get<std::string>("at75");
-
-		if (elem->has("at50") && ResourceManager::getInstance()->fileExists(elem->get<std::string>("at50")))
-			mAt50 = elem->get<std::string>("at50");
-
-		if (elem->has("at25") && ResourceManager::getInstance()->fileExists(elem->get<std::string>("at25")))
-			mAt25 = elem->get<std::string>("at25");
-
-		if (elem->has("empty") && ResourceManager::getInstance()->fileExists(elem->get<std::string>("empty")))
-			mEmpty = elem->get<std::string>("empty");
 	}
 
 	if (properties & COLOR)
@@ -536,20 +519,7 @@ void ControllerActivityComponent::updateBatteryInfo()
 
 	if (mBatteryInfo.hasBattery)
 	{
-		std::string txName = mIncharge;
-
-		if (mBatteryInfo.isCharging && !mIncharge.empty())
-			txName = mIncharge;
-		else if (mBatteryInfo.level > 75 && !mFull.empty())
-			txName = mFull;
-		else if (mBatteryInfo.level > 50 && !mAt75.empty())
-			txName = mAt75;
-		else if (mBatteryInfo.level > 25 && !mAt50.empty())
-			txName = mAt50;
-		else if (mBatteryInfo.level > 5 && !mAt25.empty())
-			txName = mAt25;
-		else
-			txName = mEmpty;
+		const std::string& txName = mBatteryIcons.of(mBatteryInfo);
 
 		if (mCurrentBatteryTexture != txName)
 		{

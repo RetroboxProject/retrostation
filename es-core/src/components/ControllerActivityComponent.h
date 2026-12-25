@@ -2,6 +2,7 @@
 #ifndef ES_APP_COMPONENTS_CONTROLLERACTIVITY_COMPONENT_H
 #define ES_APP_COMPONENTS_CONTROLLERACTIVITY_COMPONENT_H
 
+#include "components/BatteryIcons.h"
 #include "renderers/Renderer.h"
 #include "GuiComponent.h"
 #include "resources/Font.h"
@@ -131,12 +132,7 @@ protected:
 	
 	void updateBatteryInfo();
 
-	std::string mIncharge;
-	std::string mFull;
-	std::string mAt75;
-	std::string mAt50;
-	std::string mAt25;
-	std::string mEmpty;
+	BatteryIcons mBatteryIcons;
 };
 
 #endif // ES_APP_COMPONENTS_RATING_COMPONENT_H

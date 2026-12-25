@@ -6,18 +6,11 @@
 #include "watchers/NetworkStateWatcher.h"
 
 // (read at once: what is on the screen all the time cannot be gone while another picture is read)
-NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mConnected(false), mPlaneMode(false), mDirty(true)
+NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mDirty(true), mPlanemodeIcon(":/status/wifi-off.svg")
 {	
 	setVisible(false);
 
 	WatchersManager::getInstance()->RegisterNotify(this);
-
-	NetworkStateWatcher* watcher = WatchersManager::GetComponent<NetworkStateWatcher>();
-	if (watcher != nullptr)
-	{
-		mConnected = watcher->isConnected();
-		mPlaneMode = watcher->isPlaneMode();
-	}
 }
 
 NetworkIconComponent::~NetworkIconComponent()
@@ -27,38 +20,40 @@ NetworkIconComponent::~NetworkIconComponent()
 
 void NetworkIconComponent::OnWatcherChanged(IWatcher* component)
 {
-	NetworkStateWatcher* watcher = dynamic_cast<NetworkStateWatcher*>(component);
-	if (watcher != nullptr)
-	{
-		mConnected = watcher->isConnected();
-		mPlaneMode = watcher->isPlaneMode();
+	if (dynamic_cast<NetworkStateWatcher*>(component) != nullptr)
 		mDirty = true;
-	}	
 }
 
 void NetworkIconComponent::update(int deltaTime)
 {
 	ImageComponent::update(deltaTime);
 
-	if (mDirty)
-	{		
-		bool networkConnected = Settings::ShowNetworkIndicator() && mConnected;
-		bool planemodeEnabled = Settings::ShowNetworkIndicator() && mPlaneMode;
+	if (!mDirty.exchange(false)) // (a change that comes from here on is for the next time)
+		return;
 
-		setVisible(networkConnected || planemodeEnabled);
+	NetworkStateWatcher* watcher = WatchersManager::GetComponent<NetworkStateWatcher>();
+	const bool planeMode = watcher != nullptr && watcher->isPlaneMode();
+	const auto network = NetworkStateWatcher::current();
 
-		if (networkConnected || planemodeEnabled)
-		{
-			std::string txName = mNetworkIcon;
+	setVisible(Settings::ShowNetworkIndicator() && (network.isConnected || planeMode));
+	if (!isVisible())
+		return;
 
-			if (planemodeEnabled && !mPlanemodeIcon.empty())
-				txName = mPlanemodeIcon;
-
-			setImage(txName);
-		}
-
-		mDirty = false;
+	std::string icon = mNetworkIcon;
+	if (planeMode)
+		icon = mPlanemodeIcon;
+	else if (icon.empty())
+	{
+		// (the icons of the overlay, and what each one is for there too)
+		if (network.isWired)
+			icon = ":/status/ethernet.svg";
+		else if (network.strength < 0 || network.strength >= 66)
+			icon = ":/status/wifi.svg";
+		else
+			icon = network.strength >= 40 ? ":/status/wifi-high.svg" : network.strength >= 15 ? ":/status/wifi-low.svg" : ":/status/wifi-empty.svg";
 	}
+
+	setImage(icon);
 }
 
 void NetworkIconComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties)

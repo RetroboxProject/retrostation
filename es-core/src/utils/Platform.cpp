@@ -30,11 +30,13 @@
 #include "Scripting.h"
 #include "Paths.h"
 #include <fstream>
+#include <sstream>
 #include <string>
 #include <vector>
 #include <errno.h>
 #include "WindowFocus.h"
 #include "renderers/Renderer.h"
+#include "NetworkManagerClient.h"
 #ifdef __ANDROID__
 #include "platform/android/AndroidBridge.h"
 #endif
@@ -554,6 +556,37 @@ namespace Utils
 			ret.isCharging = charging || plugged || (held && !charger);
 		}
 #endif
+
+		NetworkInformation queryNetworkInformation()
+		{
+			NetworkInformation ret;
+#ifdef __ANDROID__
+			const int strength = AndroidBridge::networkStrength();
+			ret.isConnected = strength != AndroidBridge::NETWORK_NONE;
+			ret.isWired = strength == AndroidBridge::NETWORK_WIRED;
+			if (ret.isConnected && !ret.isWired)
+				ret.strength = strength;
+#else
+#ifdef HAVE_NETWORKMANAGER
+			if (NetworkManager::primaryConnection(ret.isWired, ret.strength))
+			{
+				ret.isConnected = true;
+				return ret;
+			}
+#endif
+			// (without NetworkManager, or with a network that is not its own: what the route to the rest of the world goes out by)
+			ret.isConnected = !queryIPAddress().empty();
+			if (ret.isConnected)
+			{
+				std::ifstream routes("/proc/net/route");
+				std::string line, interface, destination;
+				while (std::getline(routes, line) && !ret.isWired)
+					if (std::istringstream(line) >> interface >> destination && destination == "00000000")
+						ret.isWired = !Utils::FileSystem::exists("/sys/class/net/" + interface + "/wireless");
+			}
+#endif
+			return ret;
+		}
 
 		BatteryInformation queryBatteryInformation()
 		{

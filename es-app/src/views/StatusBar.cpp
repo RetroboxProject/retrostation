@@ -14,7 +14,6 @@
 #include <cstdlib>
 #include <ctime>
 #include "utils/FileSystemUtil.h"
-#include "watchers/BatteryLevelWatcher.h"
 
 #include <algorithm>
 
@@ -24,18 +23,6 @@ namespace
 	unsigned int statusColor(bool light) { return statusTextColor(light); }
 	unsigned int activityColor(bool light) { return light ? 0x2563D8FF : 0x8DB4FFFF; }
 	unsigned int hotkeyColor(bool light) { return light ? 0xC83C3CFF : 0xFF9B9BFF; }
-
-	// Red when little is left, green when it is full and plugged in, and as the rest of the line if not
-	unsigned int batteryColor(bool light)
-	{
-		const auto battery = BatteryLevelWatcher::current();
-		if (battery.isCharging && battery.level >= 100)
-			return light ? 0x1E8E3EFF : 0x5EDC7AFF;
-		if (!battery.isCharging && battery.level <= 15)
-			return light ? 0xC62828FF : 0xFF5A5AFF;
-
-		return statusColor(light);
-	}
 
 	// The overlay's status line (retrobox-overlay, src/ui/panel.rs), in the fractions of its unit
 	const float OVERLAY_FONT = 0.0183f;   // FONT_SIZE_SMALL
@@ -86,8 +73,6 @@ StatusBar::StatusBar(Window* window)
 	mNetwork = std::unique_ptr<NetworkIconComponent>(new NetworkIconComponent(window));
 	mClock = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mMeridiem = std::unique_ptr<TextComponent>(new TextComponent(window));
-	// the icons of the overlay (Remix Icon): connected, and without network
-	mNetwork->setIcons(":/status/wifi.svg", ":/status/wifi-off.svg");
 
 	mHeight = std::max(22.0f, Renderer::getScreenHeight() * 0.036f);
 	sizes();
@@ -145,6 +130,7 @@ void StatusBar::update(int deltaTime)
 		mMeridiem->setFont(Font::get((int)std::round(mFontSize * MERIDIEM_SCALE), statusFontPath()));
 		mMeridiem->setColor(color);
 		mBatteryIcon->setMaxSize(std::round(mIconSize * BATTERY_SCALE), std::round(mIconSize * BATTERY_SCALE));
+		mBatteryIcon->setBaseColor(color);
 		mNetwork->setColorShift(color);
 		mPads->setColorShift(color);
 		mPads->setActivityColor(activityColor(light));
@@ -176,7 +162,6 @@ void StatusBar::update(int deltaTime)
 
 	mPads->update(deltaTime);
 	mBatteryIcon->update(deltaTime);
-	mBatteryIcon->setColorShift(batteryColor(light));
 	mBatteryText->update(deltaTime);
 	mNetwork->update(deltaTime);
 

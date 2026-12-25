@@ -716,6 +716,29 @@ namespace NetworkManager
 		return getString(bus.get(), NM_PATH, NM_IFACE, "Version", version);
 	}
 
+	bool primaryConnection(bool& wired, int& strength)
+	{
+		Bus bus(PROBE_TIMEOUT);
+		std::string type, connection, accessPoint;
+		if (!bus || !getString(bus.get(), NM_PATH, NM_IFACE, "PrimaryConnectionType", type))
+			return false;
+
+		wired = type == "802-3-ethernet";
+		if (wired)
+			return true;
+
+		if (type != "802-11-wireless")
+			return false;
+
+		uint8_t value = 0;
+		if (getString(bus.get(), NM_PATH, NM_IFACE, "PrimaryConnection", connection, "o") &&
+			getString(bus.get(), connection, ACTIVE_IFACE, "SpecificObject", accessPoint, "o") && hasObject(accessPoint) &&
+			sd_bus_get_property_trivial(bus.get(), NM_SERVICE, accessPoint.c_str(), AP_IFACE, "Strength", nullptr, 'y', &value) >= 0)
+			strength = value;
+
+		return true;
+	}
+
 	WifiStatus wifiStatus()
 	{
 		WifiStatus status;

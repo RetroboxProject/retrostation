@@ -79,6 +79,11 @@ namespace AndroidBridge
 	// Whether Android has its dark theme on
 	bool darkTheme();
 
+	// How strong the signal of the network in use is (Wi-Fi or mobile data), 0 to 100, or one of these
+	const int NETWORK_NONE = -1;
+	const int NETWORK_WIRED = -2;
+	int networkStrength();
+
 	// Whether the animations are turned off in the settings of Android (accessibility, or the scales of the developer options)
 	bool animationsOff();
 

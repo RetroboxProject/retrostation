@@ -44,6 +44,9 @@ namespace NetworkManager
 	// NetworkManager answers on the system bus.
 	bool isAvailable();
 
+	// The connection that everything goes out by, when it is a cable or a Wi-Fi: `strength` (0-100) is only set for the Wi-Fi
+	bool primaryConnection(bool& wired, int& strength);
+
 	WifiStatus wifiStatus();
 	bool setWifiEnabled(bool enabled, std::string* error = nullptr);
 

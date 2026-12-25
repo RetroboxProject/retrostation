@@ -1,0 +1,36 @@
+#include "components/BatteryIcons.h"
+
+#include "resources/ResourceManager.h"
+
+BatteryIcons BatteryIcons::defaults()
+{
+	return { ":/battery/incharge.svg", ":/battery/full.svg", ":/battery/75.svg", ":/battery/50.svg", ":/battery/25.svg", ":/battery/empty.svg" };
+}
+
+void BatteryIcons::applyTheme(const ThemeData::ThemeElement* elem)
+{
+	const std::pair<const char*, std::string*> icons[] =
+	{
+		{ "incharge", &incharge }, { "full", &full }, { "at75", &at75 }, { "at50", &at50 }, { "at25", &at25 }, { "empty", &empty }
+	};
+
+	for (const auto& icon : icons)
+		if (elem->has(icon.first) && ResourceManager::getInstance()->fileExists(elem->get<std::string>(icon.first)))
+			*icon.second = elem->get<std::string>(icon.first);
+}
+
+const std::string& BatteryIcons::of(const Utils::Platform::BatteryInformation& battery) const
+{
+	if (battery.isCharging && !incharge.empty())
+		return incharge;
+	if (battery.level > 90 && !full.empty())
+		return full;
+	if (battery.level > 66 && !at75.empty())
+		return at75;
+	if (battery.level > 39 && !at50.empty())
+		return at50;
+	if (battery.level > 10 && !at25.empty())
+		return at25;
+
+	return empty;
+}

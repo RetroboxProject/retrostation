@@ -7,6 +7,8 @@
 #include "components/ImageComponent.h"
 #include "watchers/WatchersManager.h"
 
+#include <atomic>
+
 class Window;
 
 class NetworkIconComponent : public ImageComponent, IWatcherNotify
@@ -22,15 +24,10 @@ public:
 
 	void OnWatcherChanged(IWatcher* component) override;
 
-	// for when it is not in a theme
-	void setIcons(const std::string& network, const std::string& planeMode) { mNetworkIcon = network; mPlanemodeIcon = planeMode; mDirty = true; }
-	
 private:
-	bool mConnected;
-	bool mPlaneMode;
-	bool mDirty;
+	std::atomic<bool> mDirty; // (the watcher has a thread of its own)
 	
-	std::string mNetworkIcon;
+	std::string mNetworkIcon; // the one of a theme, that is the same for every network; the ones of the frontend if it is empty
 	std::string mPlanemodeIcon;
 };
 

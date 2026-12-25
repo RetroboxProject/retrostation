@@ -47,6 +47,7 @@ namespace
 	jmethodID sStatusBarMethod = nullptr;
 	jmethodID sDarkThemeMethod = nullptr;
 	jmethodID sAnimationsOffMethod = nullptr;
+	jmethodID sNetworkStrengthMethod = nullptr;
 	jmethodID sPickStartMethod = nullptr;
 	jmethodID sPickStateMethod = nullptr;
 	jmethodID sPickResultMethod = nullptr;
@@ -230,6 +231,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sStatusBarMethod = findStatic(env, "statusBar", "(ZZ)I");
 	sDarkThemeMethod = findStatic(env, "darkTheme", "()Z");
 	sAnimationsOffMethod = findStatic(env, "animationsOff", "()Z");
+	sNetworkStrengthMethod = findStatic(env, "networkStrength", "()I");
 	sPickStartMethod = findStatic(env, "pickStart", "(Z)Z");
 	sPickStateMethod = findStatic(env, "pickState", "()I");
 	sPickResultMethod = findStatic(env, "pickResult", "()Ljava/lang/String;");
@@ -247,7 +249,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sAnimationsOffMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -678,6 +680,17 @@ namespace AndroidBridge
 
 		const jboolean dark = env->CallStaticBooleanMethod(sBridgeClass, sDarkThemeMethod);
 		return failed(env) || dark;
+	}
+
+	int networkStrength()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return NETWORK_NONE;
+
+		const jint strength = env->CallStaticIntMethod(sBridgeClass, sNetworkStrengthMethod);
+		return failed(env) ? NETWORK_NONE : static_cast<int>(strength);
 	}
 
 	bool animationsOff()

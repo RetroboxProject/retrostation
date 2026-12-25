@@ -1,2 +1,4 @@
-wifi.svg and wifi-off.svg are the network icons of retrobox-overlay (signal-wifi-fill and signal-wifi-off-line):
-Remix Icon 4.5.0 (https://remixicon.com), Copyright (c) 2017 Remix Design, Apache License 2.0.
+The icons of the network are the ones of retrobox-overlay, with what fills them cut into their shape: wifi.svg and wifi-off.svg are
+signal-wifi-fill and signal-wifi-off-line of Remix Icon 4.5.0 (https://remixicon.com), Copyright (c) 2017 Remix Design, Apache License 2.0
+(../menu/LICENSE-remixicon); wifi-empty.svg is signal-wifi-line, and wifi-low.svg and wifi-high.svg are made from it by Retrobox's author.
+ethernet.svg is changed from ethernet-port of Lucide (https://lucide.dev), ISC License (../menu/LICENSE-lucide).

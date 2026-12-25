@@ -4,6 +4,7 @@
 #define ES_CORE_COMPONENTS_BATTERYICON_COMPONENT_H
 
 #include "GuiComponent.h"
+#include "components/BatteryIcons.h"
 #include "components/ImageComponent.h"
 #include "utils/Platform.h"
 #include "watchers/WatchersManager.h"
@@ -25,17 +26,16 @@ public:
 
 	void OnWatcherChanged(IWatcher* component) override;
 
+	// The one of the icon while there is nothing to tell with it (see update)
+	void setBaseColor(unsigned int color) { mBaseColor = color; mDirty = true; }
+
 private:
 	Utils::Platform::BatteryInformation mBatteryInfo;
 	std::atomic<bool> mDirty; // (the watcher has a thread of its own)
 	std::string mShown; // what the options say to show
 
-	std::string mIncharge;
-	std::string mFull;
-	std::string mAt75;
-	std::string mAt50;
-	std::string mAt25;
-	std::string mEmpty;
+	BatteryIcons mIcons;
+	unsigned int mBaseColor = 0xFFFFFFFF;
 };
 
 #endif // ES_CORE_COMPONENTS_NETWORK_COMPONENT_H

@@ -3,7 +3,10 @@ package org.retrobox.retrostation
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import android.util.Log
 
 /**
@@ -166,6 +169,26 @@ object Bridge {
     fun darkTheme(): Boolean {
         val mode = activity?.resources?.configuration?.uiMode ?: return true
         return (mode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
+
+    /**
+     * How strong the signal of the network in use is (Wi-Fi or mobile data), 0 to 100 (all of it when Android does not say);
+     * -1 without network and -2 with a cable.
+     */
+    @JvmStatic
+    fun networkStrength(): Int {
+        val current = context ?: return -1
+        val connectivity = current.getSystemService(ConnectivityManager::class.java)
+        val network = connectivity.getNetworkCapabilities(connectivity.activeNetwork) ?: return -1
+        if (network.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) return -2
+        if (network.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+            val bars = runCatching { current.getSystemService(TelephonyManager::class.java).signalStrength?.level }.getOrNull()
+            return (bars ?: 4) * 25
+        }
+
+        val dbm = network.signalStrength
+        // (-100 dBm is nothing and -40 all of it, as for NetworkManager)
+        return if (dbm == NetworkCapabilities.SIGNAL_STRENGTH_UNSPECIFIED) 100 else ((dbm + 100) * 100 / 60).coerceIn(0, 100)
     }
 
     /** Whether the user has turned the animations off: "remove animations" (accessibility) or the scales of the developer options. */

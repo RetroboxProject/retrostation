@@ -85,6 +85,19 @@ namespace Utils
 		// Reads it: what shows it asks BatteryLevelWatcher, that does it from time to time
 		BatteryInformation queryBatteryInformation();
 
+		// What the machine is connected through: a cable or not (Wi-Fi, mobile data), and how strong the signal is
+		struct NetworkInformation
+		{
+			bool operator==(const NetworkInformation& other) const { return isConnected == other.isConnected && isWired == other.isWired && strength == other.strength; }
+
+			bool isConnected = false;
+			bool isWired = false;
+			int  strength = -1; // 0 to 100, -1 when it is not known
+		};
+
+		// Reads it: what shows it asks NetworkStateWatcher, that does it from time to time
+		NetworkInformation queryNetworkInformation();
+
 		std::string queryIPAddress();
 		std::string getArchString();
 		unsigned long long getTotalSystemMemory();

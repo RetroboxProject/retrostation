@@ -178,6 +178,8 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image_resize2.h
 
 	# Watchers
+	${CMAKE_CURRENT_SOURCE_DIR}/src/NetworkManagerClient.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/BatteryIcons.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/WatchersManager.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/BatteryLevelWatcher.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/NetworkStateWatcher.h
@@ -313,6 +315,8 @@ set(CORE_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/HtmlColor.cpp
 
 	# Watchers
+	${CMAKE_CURRENT_SOURCE_DIR}/src/NetworkManagerClient.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/src/components/BatteryIcons.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/WatchersManager.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/BatteryLevelWatcher.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/watchers/NetworkStateWatcher.cpp
