@@ -228,7 +228,10 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 	}
 
 #ifndef __ANDROID__ // (the home app is not left, and the power has its button in the dock)
-	addEntry(_("QUIT"), !Settings::getInstance()->getBool("ShowOnlyExit") || !Settings::getInstance()->getBool("ShowExit"), [this] { openQuitMenu(); }, "iconQuit");
+	if (offersPower())
+		addEntry(_("SHUT DOWN"), true, [window] { openPowerMenu(window); }, "iconShutdown");
+	if (Settings::getInstance()->getBool("ShowExit"))
+		addEntry(_("QUIT"), false, [window] { confirmQuit(window); }, "iconQuit");
 #endif
 
 	addChild(&mMenu);
@@ -481,11 +484,6 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 		_("NO"), nullptr));
 }
 
-void GuiMenu::openQuitMenu()
-{
-	GuiMenu::openQuitMenu_static(mWindow);
-}
-
 void GuiMenu::addHomeEntry(MenuComponent& menu, Window* window)
 {
 	if (!ViewController::homeEnabled())
@@ -605,17 +603,27 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
 #endif
 }
 
-void GuiMenu::openQuitMenu_static(Window* window)
+bool GuiMenu::offersPower()
 {
-	if (Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
+	return !Settings::getInstance()->getBool("ShowOnlyExit") || !Settings::getInstance()->getBool("ShowExit");
+}
+
+void GuiMenu::confirmQuit(Window* window)
+{
+	window->pushGui(new GuiMsgBox(window, _("Really quit?"),
+		_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
+		_("NO"), nullptr));
+}
+
+void GuiMenu::openPowerMenu(Window* window)
+{
+	if (!offersPower())
 	{
-		window->pushGui(new GuiMsgBox(window, _("Really quit?"),
-			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
-			_("NO"), nullptr));
+		confirmQuit(window);
 		return;
 	}
 
-	auto s = new GuiSettings(window, _("QUIT").c_str(), "", nullptr, true);
+	auto s = new GuiSettings(window, _("SHUT DOWN").c_str(), "", nullptr, true);
 
 	s->addEntry(_("RESTART SYSTEM"), false, [window] {
 		window->pushGui(new GuiMsgBox(window, _("Really restart?"),
@@ -643,15 +651,6 @@ void GuiMenu::openQuitMenu_static(Window* window)
 			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::FAST_SHUTDOWN); },
 			_("NO"), nullptr));
 	}, "iconFastShutdown");
-
-	if (Settings::getInstance()->getBool("ShowExit"))
-	{
-		s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
-			window->pushGui(new GuiMsgBox(window, _("Really quit?"),
-				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
-				_("NO"), nullptr));
-		}, "iconQuit");
-	}
 
 	window->pushGui(s);
 }

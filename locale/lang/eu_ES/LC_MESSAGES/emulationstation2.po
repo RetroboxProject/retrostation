@@ -2392,7 +2392,7 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "ITZALI"
 
 msgid "LATER"
 msgstr ""
@@ -2789,9 +2789,6 @@ msgstr "Itzali metadatuak gorde gabe."
 
 msgid "Really shutdown without saving metadata?"
 msgstr "Benetan itzali metadatuak gorde gabe?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "IRTEN EMULATIONSTATIONETIK"
 
 msgid "LATENCY REDUCTION"
 msgstr "LATENTZIA MURRIZTEA"
@@ -6677,3 +6674,6 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid "UPDATE FAILED, THE SYSTEM WILL NOW REBOOT"
 #~ msgstr "EGUNERAKETAK HUTS EGIN DU. SISTEMA BERRABIARAZIKO DA ORAIN"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "IRTEN EMULATIONSTATIONETIK"

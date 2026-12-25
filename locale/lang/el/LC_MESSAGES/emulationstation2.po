@@ -2763,9 +2763,6 @@ msgstr ""
 msgid "Really shutdown without saving metadata?"
 msgstr "Θελετε απενεργοποιηση χωρις την αποθηκευση μεταδεδομενων;"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "ΜΕΙΩΣΗ LATENCY"
 
@@ -6563,3 +6560,6 @@ msgstr[1] "%d δευτερολεπτα πριν"
 
 #~ msgid "AN UPDATE IS AVAILABLE FOR BATOCERA.LINUX"
 #~ msgstr "ΜΙΑ ΑΝΑΒΑΘΜΙΣΗ ΕΙΝΑΙ ΔΙΑΘΕΣΙΜΗ ΓΙΑ ΤΟ BATOCERA.LINUX"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ EMULATIONSTATION"

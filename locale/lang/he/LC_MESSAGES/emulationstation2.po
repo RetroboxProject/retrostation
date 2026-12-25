@@ -2760,9 +2760,6 @@ msgstr ""
 msgid "Really shutdown without saving metadata?"
 msgstr ""
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "יציאה מהאימולטור"
-
 msgid "LATENCY REDUCTION"
 msgstr "הפחתת השהייה"
 
@@ -6559,3 +6556,6 @@ msgstr[3] ""
 
 #~ msgid "REALLY SHUTDOWN WITHOUT SAVING METADATAS?"
 #~ msgstr "בטוח לכבות בלי לשמור METADATA"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "יציאה מהאימולטור"

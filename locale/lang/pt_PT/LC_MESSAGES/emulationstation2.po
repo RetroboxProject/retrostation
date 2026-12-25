@@ -2804,9 +2804,6 @@ msgstr "Desligar sem guardar as informações alteradas."
 msgid "Really shutdown without saving metadata?"
 msgstr "Queres desligar sem guardar as informações?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "SAIR DO EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "REDUÇÃO DE LATÊNCIA"
 
@@ -6287,3 +6284,6 @@ msgstr[1] "%d segundos atrás"
 #~ "PARA A TECLA DE ATALHO (HOTKEY), USE O BOTÃO SELECT. PRESSIONE QUALQUER TECLA"
 #~ " PARA IGNORAR TODOS OS BOTÕES / ANALÒGICOS QUE NÃO POSSUA.PRESSIONE A SETA "
 #~ "PARA BAIXO PARA CONFIRMAR QUANDO CONCLUÍDO."
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "SAIR DO EMULATIONSTATION"

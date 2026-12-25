@@ -2769,9 +2769,6 @@ msgstr "Shutdown without saving metadata."
 msgid "Really shutdown without saving metadata?"
 msgstr "Really shutdown without saving metadata?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "QUIT EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "LATENCY REDUCTION"
 
@@ -6177,3 +6174,6 @@ msgstr[1] "%d seconds ago"
 
 #~ msgid "GROUP UNTHEMED CUSTOM COLLECTIONS"
 #~ msgstr "GROUP UNTHEMED CUSTOM COLLECTIONS"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "QUIT EMULATIONSTATION"

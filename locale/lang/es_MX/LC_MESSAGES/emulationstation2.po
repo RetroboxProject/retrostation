@@ -2772,9 +2772,6 @@ msgstr "Apaga el sistema sin guardar los metadatos."
 msgid "Really shutdown without saving metadata?"
 msgstr "¿Seguro que quieres apagar el sistema sin guardar los metadatos?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "SALIR DE EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "REDUCCIÓN DE LA LATENCIA"
 
@@ -6231,3 +6228,6 @@ msgstr[1] "hace %d segundos"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "TIENE ARCHIVOS MULTIMEDIA"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "SALIR DE EMULATIONSTATION"

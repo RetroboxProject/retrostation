@@ -2762,9 +2762,6 @@ msgstr "Sammuta tallentamatta metatietoja."
 msgid "Really shutdown without saving metadata?"
 msgstr "Sammutetaanko tallentamatta metatietoja?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "LOPETA EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "VIIVEEN VÄHENTÄMINEN"
 
@@ -6078,3 +6075,6 @@ msgstr[1] "%d sekunttia sitten"
 
 #~ msgid "SWITCH A & B BUTTONS IN EMULATIONSTATION"
 #~ msgstr "VAIHDA A JA B NÄPPÄIMIÄ EMULATIONSTATIONISSA"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "LOPETA EMULATIONSTATION"

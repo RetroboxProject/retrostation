@@ -2398,7 +2398,7 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "UITSCHAKELEN"
 
 msgid "LATER"
 msgstr ""
@@ -2797,9 +2797,6 @@ msgstr "Afsluiten zonder metadata op te slaan."
 
 msgid "Really shutdown without saving metadata?"
 msgstr "Wil je echt afsluiten zonder metadata op te slaan?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "EMULATIONSTATION STOPPEN"
 
 msgid "LATENCY REDUCTION"
 msgstr "LATENCY REDUCTIE"
@@ -6292,3 +6289,6 @@ msgstr[1] "%d secondes geleden"
 #~ msgstr ""
 #~ "Laad de nieuwste savestate bij het starten van het spel en de savestate bij "
 #~ "het afsluiten van het spel."
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION STOPPEN"

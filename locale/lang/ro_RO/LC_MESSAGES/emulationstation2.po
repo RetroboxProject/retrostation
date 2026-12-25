@@ -2774,9 +2774,6 @@ msgstr "Închide fără să salvezi metadatele."
 msgid "Really shutdown without saving metadata?"
 msgstr "Dorești să închizi fără să salvezi metadatele?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "ÎNCHIDE EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "REDUCEREA LATENȚEI"
 
@@ -6251,3 +6248,6 @@ msgstr[2] "acum %d de secunde"
 
 #~ msgid "FORGET A BLUETOOTH DEVICE"
 #~ msgstr "ELIMINĂ UN DISPOZITIV BLUETOOTH"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ÎNCHIDE EMULATIONSTATION"

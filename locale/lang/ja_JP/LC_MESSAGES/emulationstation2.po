@@ -2768,9 +2768,6 @@ msgstr "メタ情報を保存せずにシャットダウンします"
 msgid "Really shutdown without saving metadata?"
 msgstr "メタ情報を保存せずに シャットダウンしますか？"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "EMULATIONSTATION を終了"
-
 msgid "LATENCY REDUCTION"
 msgstr "ちらつき軽減"
 
@@ -6162,3 +6159,6 @@ msgstr[0] "%d 秒前"
 
 #~ msgid "New drive content will be available after games list is refreshed..."
 #~ msgstr "ゲーム リストが更新されると、新しいドライブ コンテンツが利用できるようになります…"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION を終了"

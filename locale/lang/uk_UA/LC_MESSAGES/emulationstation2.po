@@ -2772,9 +2772,6 @@ msgstr "Вимкнення без збереження метаданих."
 msgid "Really shutdown without saving metadata?"
 msgstr "Точно вимкнути без збереження метаданих?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "ВИЙТИ З EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "ЗМЕНШЕННЯ ЗАТРИМКИ"
 
@@ -6182,3 +6179,6 @@ msgstr[2] "%d секунд тому"
 
 #~ msgid "LAUNCH KODI AT BOOT"
 #~ msgstr "ЗАПУСКАТИ KODI ПРИ ЗАВАНТАЖЕННІ"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ВИЙТИ З EMULATIONSTATION"

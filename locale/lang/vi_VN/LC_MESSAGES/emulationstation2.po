@@ -2769,9 +2769,6 @@ msgstr "Tắt máy không lưu metadata."
 msgid "Really shutdown without saving metadata?"
 msgstr "Tắt máy, không lưu metadata?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "THOÁT TRÌNH GIẢ LẬP"
-
 msgid "LATENCY REDUCTION"
 msgstr "GIẢM ĐỘ TRỄ"
 
@@ -6190,3 +6187,6 @@ msgstr[0] "%d giây trước"
 
 #~ msgid "model"
 #~ msgstr "Model"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "THOÁT TRÌNH GIẢ LẬP"

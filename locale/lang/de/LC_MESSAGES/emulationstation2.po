@@ -2808,9 +2808,6 @@ msgstr "Herunterfahren ohne Metadaten zu speichern."
 msgid "Really shutdown without saving metadata?"
 msgstr "Wirklich herunterfahren ohne Metadaten zu speichern?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "EMULATIONSTATION BEENDEN"
-
 msgid "LATENCY REDUCTION"
 msgstr "LATENZREDUKTION"
 
@@ -6313,3 +6310,6 @@ msgstr[1] "%d Sekunden her"
 
 #~ msgid "LAUNCH KODI AT BOOT"
 #~ msgstr "KODI BEIM BOOTVORGANG STARTEN"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION BEENDEN"

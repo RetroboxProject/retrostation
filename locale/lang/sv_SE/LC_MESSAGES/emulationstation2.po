@@ -2772,9 +2772,6 @@ msgstr "Avstängning utan att spara metadata."
 msgid "Really shutdown without saving metadata?"
 msgstr "Verkligen stängas av utan att spara metadata?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "AVSLUTA EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "MINSKAD LATENSTID"
 
@@ -6219,3 +6216,6 @@ msgstr[1] "%d sekunder sedan"
 
 #~ msgid "ZFAST"
 #~ msgstr "ZFAST"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "AVSLUTA EMULATIONSTATION"

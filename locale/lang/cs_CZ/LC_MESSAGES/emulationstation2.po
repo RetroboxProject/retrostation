@@ -2769,9 +2769,6 @@ msgstr "Vypnutí bez uložení dat."
 msgid "Really shutdown without saving metadata?"
 msgstr "Skutečně vypnout bez uložení dat?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "UKONČIT EMULÁTOR"
-
 msgid "LATENCY REDUCTION"
 msgstr "REDUKCE SPOŽDĚNÍ"
 
@@ -6583,3 +6580,6 @@ msgstr[2] "%d před sekundami"
 
 #~ msgid "JUMP ON B"
 #~ msgstr "TLAČÍTKO B = NAHORU"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "UKONČIT EMULÁTOR"

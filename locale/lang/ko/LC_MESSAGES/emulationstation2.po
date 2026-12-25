@@ -2764,9 +2764,6 @@ msgstr "메타데이터 저장하지 않고 종료합니다."
 msgid "Really shutdown without saving metadata?"
 msgstr "메타데이터를 저장하지 않고 정말 종료할까요?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "에뮬레이션스테이션 종료"
-
 msgid "LATENCY REDUCTION"
 msgstr "지연시간 개선"
 
@@ -6155,3 +6152,6 @@ msgstr[0] "%d 초 전"
 
 #~ msgid "THE USER INTERFACE MODE IS NOW UNLOCKED"
 #~ msgstr "사용자 인터페이스 모드가 사용 해제됨"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "에뮬레이션스테이션 종료"

@@ -2760,9 +2760,6 @@ msgstr "關機並且不儲存中繼資料。"
 msgid "Really shutdown without saving metadata?"
 msgstr "確定不儲存中繼資料就直接關機嗎?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "退出 EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "降低延遲"
 
@@ -6145,3 +6142,6 @@ msgstr[0] "%d 幾秒前"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "含有媒體"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "退出 EMULATIONSTATION"

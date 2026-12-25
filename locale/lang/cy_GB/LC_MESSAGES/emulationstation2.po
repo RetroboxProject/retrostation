@@ -2767,9 +2767,6 @@ msgstr ""
 msgid "Really shutdown without saving metadata?"
 msgstr "Yn wir cau lawr system heb arbed metadata?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "GADAEL EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "LLEIHAU HWYRNI"
 
@@ -6592,3 +6589,6 @@ msgstr[5] "%d eiliadau yn ôl"
 
 #~ msgid "AN ERROR HAS OCCURED"
 #~ msgstr "MAE GWALL WEDI DIGWYDD"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "GADAEL EMULATIONSTATION"

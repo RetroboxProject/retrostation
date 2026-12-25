@@ -45,7 +45,7 @@ CODES = {
     0xF006: "star-line",
     0xF007: "user-fill",
     0xF008: "film-line",
-    0xF011: "shut-down-line",
+    0xF011: "retrobox-shut-down",
     0xF013: "settings-3-fill",
     0xF014: "delete-bin-line",
     0xF019: "download-2-line",

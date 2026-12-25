@@ -2803,9 +2803,6 @@ msgstr "Üst veri kaydedilmeden kapatılıyor."
 msgid "Really shutdown without saving metadata?"
 msgstr "Üst veriler kaydedilmeden kapatılsın mı?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "EMULATIONSTATION'DAN ÇIK"
-
 msgid "LATENCY REDUCTION"
 msgstr "GECİKMEYİ AZALT"
 
@@ -6255,3 +6252,6 @@ msgstr[1] "%d saniye önce"
 
 #~ msgid "SCRAPER SETTINGS"
 #~ msgstr "OYUN BİLGİ AYARLARI"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "EMULATIONSTATION'DAN ÇIK"

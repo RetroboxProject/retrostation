@@ -2761,9 +2761,6 @@ msgstr ""
 msgid "Really shutdown without saving metadata?"
 msgstr "Volètz atudar per de bon sens enregistrar las metadonadas ?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "QUITAR EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr ""
 
@@ -6193,3 +6190,6 @@ msgstr[1] "Fa %d segondas"
 
 #~ msgid "UNINSTALL BEZELS"
 #~ msgstr "DESINSTALLAR BEZELS"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "QUITAR EMULATIONSTATION"

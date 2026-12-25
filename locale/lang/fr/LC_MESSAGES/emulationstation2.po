@@ -2398,7 +2398,7 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "ÉTEINDRE"
 
 msgid "LATER"
 msgstr ""
@@ -2795,9 +2795,6 @@ msgstr "Éteindre sans sauvegarder les métadonnées."
 
 msgid "Really shutdown without saving metadata?"
 msgstr "Veux-tu vraiment éteindre sans sauvegarder les métadonnées ?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "QUITTER EMULATIONSTATION"
 
 msgid "LATENCY REDUCTION"
 msgstr "RÉDUCTION DE LA LATENCE"
@@ -6298,3 +6295,6 @@ msgstr[1] "Il y a %d secondes"
 
 #~ msgid "Building image cache"
 #~ msgstr "Génération du cache d’images"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "QUITTER EMULATIONSTATION"

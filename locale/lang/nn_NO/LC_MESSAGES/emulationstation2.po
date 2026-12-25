@@ -2753,9 +2753,6 @@ msgstr ""
 msgid "Really shutdown without saving metadata?"
 msgstr "Vil du virkelig slå av uten å lagre metadata?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr ""
-
 msgid "LATENCY REDUCTION"
 msgstr ""
 

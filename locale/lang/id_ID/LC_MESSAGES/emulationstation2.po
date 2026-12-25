@@ -2771,9 +2771,6 @@ msgstr "Matikan tanpa menyimpan metadata."
 msgid "Really shutdown without saving metadata?"
 msgstr "Yakin mematikan tanpa menyimpan metadata?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "KELUAR EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "KURANGI LATENSI"
 
@@ -6214,3 +6211,6 @@ msgstr[0] "%d detik lalu"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "MEMILIKI MEDIA"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "KELUAR EMULATIONSTATION"

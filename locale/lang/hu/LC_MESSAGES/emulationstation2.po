@@ -2773,9 +2773,6 @@ msgstr "Leállítás metaadatok mentése nélkül."
 msgid "Really shutdown without saving metadata?"
 msgstr "Biztos leállítod a metaadatok mentése nélkül?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"
-
 msgid "LATENCY REDUCTION"
 msgstr "KÉSLELTETÉS CSÖKKENTÉSE"
 
@@ -6263,3 +6260,6 @@ msgstr[1] "%d másodperce"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "RENDELKEZIK MÉDIÁVAL"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"

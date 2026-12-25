@@ -263,7 +263,7 @@ void HomeView::relayoutDock()
 	// (menuIcons, the same element that carries the icons of the main menu: the names are the ones of
 	// themeNames); they are drawn in white over the circles
 	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/settings-3-fill.svg", ":/icons/shut-down-line.svg" };
+	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/settings-3-fill.svg", ":/icons/retrobox-shut-down.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
@@ -340,8 +340,9 @@ void HomeView::relayoutDock()
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
-		std::string path = theme->getMenuIcon(themeNames[i]);
-		mDockIcon[i]->setImage(path.empty() ? defaults[i] : path);
+		const bool quit = i == DOCK_POWER && !GuiMenu::offersPower(); // (on a desktop it leaves the program)
+		std::string path = theme->getMenuIcon(quit ? "iconDockQuit" : themeNames[i]);
+		mDockIcon[i]->setImage(!path.empty() ? path : quit ? ":/icons/retrobox-log-out.svg" : defaults[i]);
 		mDockIcon[i]->setMaxSize(side, side);
 		mDockIcon[i]->setOrigin(0.5f, 0.5f);
 		mDockIcon[i]->setPosition(dock.x + (i + 0.5f) * cell, dock.y + dock.h / 2.0f);
@@ -945,7 +946,7 @@ void HomeView::activateDock(int index)
 		if (AndroidBridge::run("android-rebooter") != 0 && AndroidBridge::run("android-power-dialog") != 0)
 			GuiAndroidSetup::askForPowerMenu(window);
 #else
-		GuiMenu::openQuitMenu_static(window);
+		GuiMenu::openPowerMenu(window);
 #endif
 		break;
 	}

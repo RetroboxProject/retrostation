@@ -2780,9 +2780,6 @@ msgstr "Desligar sem salvar as informações alteradas."
 msgid "Really shutdown without saving metadata?"
 msgstr "Deseja desligar sem salvar as informações ?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "SAIR DO EMULATIONSTATION"
-
 msgid "LATENCY REDUCTION"
 msgstr "REDUÇÃO DE LATÊNCIA"
 
@@ -6219,3 +6216,6 @@ msgstr[1] "%d segundos atrás"
 
 #~ msgid "RESTRICT HOTKEYS TO EXIT"
 #~ msgstr "RESTRINGIR ATALHOS PARA SAIR"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "SAIR DO EMULATIONSTATION"

@@ -2774,9 +2774,6 @@ msgstr "Vypnúť bez uloženia metadát."
 msgid "Really shutdown without saving metadata?"
 msgstr "Naozaj vypnúť bez uloženia metadát?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "Ukončiť EmulationStation"
-
 msgid "LATENCY REDUCTION"
 msgstr "Redukcia latencie"
 
@@ -6278,3 +6275,6 @@ msgstr[2] "Pred %d sekundami"
 #~ "osobitné tlačidlo pre Hotkey, použite tlačidlo Select. Preskočte všetky "
 #~ "tlačidlá/páčky, ktoré nemáte držaním nejakého tlačidla. Stlačte južné "
 #~ "tlačidlo na potvrdenie, ak ste hotoví."
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "Ukončiť EmulationStation"

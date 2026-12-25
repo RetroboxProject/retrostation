@@ -2393,7 +2393,7 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "ВЫКЛЮЧИТЬ"
 
 msgid "LATER"
 msgstr ""
@@ -2790,9 +2790,6 @@ msgstr "Выключение без сохранения метаданных."
 
 msgid "Really shutdown without saving metadata?"
 msgstr "Выключить без сохранения метаданных?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "ВЫЙТИ ИЗ EMULATIONSTATION"
 
 msgid "LATENCY REDUCTION"
 msgstr "УМЕНЬШЕНИЕ ЗАДЕРЖКИ"
@@ -7350,3 +7347,6 @@ msgstr[2] "%d секунд назад"
 
 #~ msgid "sortname"
 #~ msgstr "название для сортировки"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "ВЫЙТИ ИЗ EMULATIONSTATION"

@@ -2392,7 +2392,7 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "APAGAR"
 
 msgid "LATER"
 msgstr ""
@@ -2789,9 +2789,6 @@ msgstr "Apaga sen gardar metadatos."
 
 msgid "Really shutdown without saving metadata?"
 msgstr "Seguro de apagar sen gardar metadatos?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "SAIR DO EMULATIONSSTATION"
 
 msgid "LATENCY REDUCTION"
 msgstr "REDUCIÓN DE LATENCIA"
@@ -6322,3 +6319,6 @@ msgstr[1] "hai %d segundos"
 #~ msgstr ""
 #~ "PARA ESCRIBIR O COMANDO DE INICIO PARA '%s' PREME O BOTÓN DE ESCRIBIR E "
 #~ "DESPOIS COLOCA UNHA ETIQUETA NFC NO GRAVADOR"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "SAIR DO EMULATIONSSTATION"

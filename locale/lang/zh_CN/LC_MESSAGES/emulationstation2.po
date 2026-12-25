@@ -2762,9 +2762,6 @@ msgstr "关闭之前不保存元数据。"
 msgid "Really shutdown without saving metadata?"
 msgstr "是否不保存元数据并直接关机?"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "退出EmulationStation"
-
 msgid "LATENCY REDUCTION"
 msgstr "减少延迟"
 
@@ -9473,3 +9470,6 @@ msgstr[0] "%d 秒前"
 #~ msgctxt "game_options"
 #~ msgid "Joystick"
 #~ msgstr "摇杆"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "退出EmulationStation"

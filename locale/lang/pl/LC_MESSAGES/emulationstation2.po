@@ -2393,7 +2393,7 @@ msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
 msgstr ""
 
 msgid "SHUT DOWN"
-msgstr ""
+msgstr "WYŁĄCZ"
 
 msgid "LATER"
 msgstr ""
@@ -2790,9 +2790,6 @@ msgstr "Wyłączenie bez zapisywania metadanych."
 
 msgid "Really shutdown without saving metadata?"
 msgstr "Wyłączyć system bez zapisu metadanych?"
-
-msgid "QUIT EMULATIONSTATION"
-msgstr "WYJDŹ Z EMULATIONSTATION"
 
 msgid "LATENCY REDUCTION"
 msgstr "REDUKCJA OPÓŹNIEŃ"
@@ -6648,3 +6645,6 @@ msgstr[2] "%d sekund temu"
 
 #~ msgid "LISTENING NOW"
 #~ msgstr "TERAZ SŁUCHA"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "WYJDŹ Z EMULATIONSTATION"

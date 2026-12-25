@@ -2810,9 +2810,6 @@ msgstr "إيقاف التشغيل دون حفظ البيانات."
 msgid "Really shutdown without saving metadata?"
 msgstr "هل فعلا تريد إيقاف التشغيل بدون حفظ البيانات؟"
 
-msgid "QUIT EMULATIONSTATION"
-msgstr "خروج من المُحاكي"
-
 msgid "LATENCY REDUCTION"
 msgstr "خفض الاستجابة"
 
@@ -6245,3 +6242,6 @@ msgstr[5] "منذ %d ثانية"
 
 #~ msgid "RESTRICT HOTKEYS TO EXIT"
 #~ msgstr "تقييد زر الاختصار للخروج"
+
+#~ msgid "QUIT EMULATIONSTATION"
+#~ msgstr "خروج من المُحاكي"
