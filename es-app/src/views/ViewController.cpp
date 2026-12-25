@@ -120,8 +120,10 @@ ViewController::ViewController(Window* window)
 	// before the theme is there: the frontend draws the clock, battery and network itself
 	window->setStatusHidden(homeEnabled());
 	window->setStatusBarUpdateCallback([this](int deltaTime) {
-		if (mStatusBar == nullptr)
+		if (!homeEnabled())
 			return;
+		if (mStatusBar == nullptr) // (here: a page of the menus may be in front when it has to be made again)
+			mStatusBar.reset(new StatusBar(mWindow));
 
 		mStatusBar->setOverStrip(mTab == TAB_LIBRARY && !mWindow->isPageInFront());
 		mStatusBar->update(deltaTime);
@@ -1932,13 +1934,7 @@ void ViewController::update(int deltaTime)
 	mSize = Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 
 	// the frontend draws the controllers, battery, network and clock itself on the main screens (not the themes)
-	const bool ownStatus = homeEnabled();
-	mWindow->setStatusHidden(ownStatus);
-	if (ownStatus)
-	{
-		if (mStatusBar == nullptr)
-			mStatusBar.reset(new StatusBar(mWindow));
-	}
+	mWindow->setStatusHidden(homeEnabled());
 
 	updateTabs();
 
