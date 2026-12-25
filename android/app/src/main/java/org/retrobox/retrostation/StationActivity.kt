@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.os.Build
 import android.util.Log
 import android.view.KeyEvent
+import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -84,6 +85,12 @@ class StationActivity : SDLActivity() {
         alive = this
 
         super.onCreate(savedInstanceState)
+
+        // The surface is kept, with its last picture, while another app is in front: the way back begins with it and not with
+        // black. Before Android 14 the system always takes it away
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            mSurface?.setSurfaceLifecycle(SurfaceView.SURFACE_LIFECYCLE_FOLLOWS_ATTACHMENT)
+        }
         Bridge.attachActivity(this)
         WidgetHost.attach(this)
         MediaGate.start(this)

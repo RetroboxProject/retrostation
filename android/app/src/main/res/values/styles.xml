@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The frontend is there at once when it comes back, without the fade of the windows of Android (which only the system
+         decides from Android 13 on) -->
+    <style name="StationTheme" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

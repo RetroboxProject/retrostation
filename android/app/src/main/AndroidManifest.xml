@@ -82,7 +82,7 @@
             android:windowSoftInputMode="adjustNothing|stateHidden"
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="false"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:theme="@style/StationTheme"
             android:configChanges="keyboardHidden|keyboard|orientation|screenSize|screenLayout|uiMode|navigation|density|smallestScreenSize|layoutDirection|colorMode|locale|fontScale">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
