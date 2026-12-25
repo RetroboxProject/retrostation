@@ -14,7 +14,7 @@
 // Focus state of ES' window.
 //
 // While the window is not focused (typically because a game is running on top of it) it
-// neither plays nor draws anything: the music is paused and the screen is black.
+// neither plays nor draws anything: the music is paused and the screen stays as it was.
 // Header only, the state lives in function-local statics.
 namespace WindowFocus
 {
@@ -56,7 +56,7 @@ namespace WindowFocus
 			close();
 	}
 
-	// Fills the screen with black, the only thing an unfocused window draws
+	// Fills the screen with black: what is behind a game that blocks the UI, or that may be closing
 	inline void drawBlank(bool swapBuffers)
 	{
 		Renderer::setMatrix(Transform4x4f::Identity());

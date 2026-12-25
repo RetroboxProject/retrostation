@@ -624,8 +624,7 @@ void Window::update(int deltaTime)
 	if (mScreenSaver)
 		mScreenSaver->update(deltaTime);
 
-	// whatever took the screen away (a game, in Home mode), ES shows up from black
-	// when it is back, and only then: it is the one place that sees every way back
+	// something else (a game, the overlay) takes the focus, or it is back: the one place that sees every way
 	if (hasFocus != mHadFocus)
 	{
 		// the count starts again from zero on both sides of the change (a screensaver
@@ -633,8 +632,17 @@ void Window::update(int deltaTime)
 		cancelScreenSaver();
 		mTimeSinceLastInput = 0;
 
+		// as with a menu in front: the videos wait
+		if (peekGui())
+			peekGui()->topWindow(hasFocus);
+
+		// ES is there at once when it is back, whatever black it went away with (the one of a game that starts stays behind it)
+		mFadeFromBlack = 0.0f;
 		if (hasFocus)
-			fadeFromBlack();
+		{
+			mHoldBlack = false;
+			mFadeToBlack = 0.0f;
+		}
 	}
 	mHadFocus = hasFocus;
 

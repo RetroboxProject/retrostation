@@ -997,6 +997,8 @@ int main(int argc, char* argv[])
 	bool hotkeyPressed = false;
 #endif
 
+	bool repaint = false; // what the window showed when it lost the focus is not there any more
+
 	while(running)
 	{
 		goOnStarting();
@@ -1166,8 +1168,11 @@ int main(int argc, char* argv[])
 
 				TRYCATCH("InputManager::parseEvent", InputManager::getInstance()->parseEvent(event, &window));
 
-				// the window stops playing and drawing while it is not focused
-				WindowFocus::handleEvent(event);
+				// the window stops playing and drawing while it is not focused, with what it had on the screen (but not a screensaver)
+				if (WindowFocus::handleEvent(event))
+					repaint |= window.cancelScreenSaver();
+				else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_EXPOSED)
+					repaint = true;
 
 				if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_RESIZED && Settings::getInstance()->getBool("Windowed"))
 				{
@@ -1268,22 +1273,28 @@ int main(int argc, char* argv[])
 				AudioManager::getInstance()->setSuspended(GameSession::isProcessSession());
 
 			TRYCATCH("Window.render", window.render())
+			repaint = false;
 		}
 		else
 		{
-			// nothing is drawn nor played while the window is not focused, and there is
-			// no point in spinning fast either
 			if (AudioManager::isInitialized())
 				AudioManager::getInstance()->setSuspended(true);
 
-#ifdef __ANDROID__
-			// The screen stays as it was when the focus went: nothing is drawn (not even black) and nothing is shown again
+			// Nothing is played nor drawn while the window is not focused: the screen stays as it was, which takes nothing from
+			// the game that is in front (a frame does, even a black one). Only what the system lost is drawn, once
+#ifndef __ANDROID__
+			if (repaint)
+			{
+				if (WindowFocus::hasFocus())
+					WindowFocus::drawBlank(false); // (a game that may be closing: see GameSession::focusGraceActive)
+				else
+					TRYCATCH("Window.render", window.render())
+				Renderer::swapBuffers();
+				repaint = false;
+			}
+#endif
 			SDL_Delay(30);
 			continue;
-#else
-			WindowFocus::drawBlank(false);
-			SDL_Delay(30);
-#endif
 		}
 
 		int fpsLimit = Settings::FpsLimit();
