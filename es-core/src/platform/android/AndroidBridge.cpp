@@ -47,11 +47,11 @@ namespace
 	jmethodID sStatusBarMethod = nullptr;
 	jmethodID sDarkThemeMethod = nullptr;
 	jmethodID sAnimationsOffMethod = nullptr;
-	jmethodID sPickFolderStartMethod = nullptr;
-	jmethodID sPickFolderStateMethod = nullptr;
-	jmethodID sPickFolderResultMethod = nullptr;
+	jmethodID sPickStartMethod = nullptr;
+	jmethodID sPickStateMethod = nullptr;
+	jmethodID sPickResultMethod = nullptr;
 	jmethodID sUpdateProgressMethod = nullptr;
-	jmethodID sPickFolderResetMethod = nullptr;
+	jmethodID sPickResetMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
 	jmethodID sHttpPollMethod = nullptr;
 	jmethodID sHttpErrorMethod = nullptr;
@@ -230,11 +230,11 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sStatusBarMethod = findStatic(env, "statusBar", "(ZZ)I");
 	sDarkThemeMethod = findStatic(env, "darkTheme", "()Z");
 	sAnimationsOffMethod = findStatic(env, "animationsOff", "()Z");
-	sPickFolderStartMethod = findStatic(env, "pickFolderStart", "()Z");
-	sPickFolderStateMethod = findStatic(env, "pickFolderState", "()I");
-	sPickFolderResultMethod = findStatic(env, "pickFolderResult", "()Ljava/lang/String;");
+	sPickStartMethod = findStatic(env, "pickStart", "(Z)Z");
+	sPickStateMethod = findStatic(env, "pickState", "()I");
+	sPickResultMethod = findStatic(env, "pickResult", "()Ljava/lang/String;");
 	sUpdateProgressMethod = findStatic(env, "updateProgress", "()I");
-	sPickFolderResetMethod = findStatic(env, "pickFolderReset", "()V");
+	sPickResetMethod = findStatic(env, "pickReset", "()V");
 
 	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
 	sHttpPollMethod = findStatic(env, "httpPoll", "(I)[J");
@@ -247,7 +247,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sAnimationsOffMethod && sPickFolderStartMethod && sPickFolderStateMethod && sPickFolderResultMethod && sPickFolderResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sAnimationsOffMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -691,36 +691,36 @@ namespace AndroidBridge
 		return !failed(env) && off;
 	}
 
-	bool pickFolderStart()
+	bool pickStart(bool picture)
 	{
 		ScopedEnv scoped;
 		JNIEnv* env = scoped.get();
 		if (!isReady(env))
 			return false;
 
-		const jboolean started = env->CallStaticBooleanMethod(sBridgeClass, sPickFolderStartMethod);
+		const jboolean started = env->CallStaticBooleanMethod(sBridgeClass, sPickStartMethod, (jboolean) picture);
 		return !failed(env) && started;
 	}
 
-	int pickFolderState()
+	int pickState()
 	{
 		ScopedEnv scoped;
 		JNIEnv* env = scoped.get();
 		if (!isReady(env))
 			return 3;
 
-		const jint state = env->CallStaticIntMethod(sBridgeClass, sPickFolderStateMethod);
+		const jint state = env->CallStaticIntMethod(sBridgeClass, sPickStateMethod);
 		return failed(env) ? 3 : static_cast<int>(state);
 	}
 
-	std::string pickFolderResult()
+	std::string pickResult()
 	{
 		ScopedEnv scoped;
 		JNIEnv* env = scoped.get();
 		if (!isReady(env))
 			return "";
 
-		jstring result = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sPickFolderResultMethod));
+		jstring result = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sPickResultMethod));
 		if (failed(env) || result == nullptr)
 			return "";
 
@@ -729,14 +729,14 @@ namespace AndroidBridge
 		return text;
 	}
 
-	void pickFolderReset()
+	void pickReset()
 	{
 		ScopedEnv scoped;
 		JNIEnv* env = scoped.get();
 		if (!isReady(env))
 			return;
 
-		env->CallStaticVoidMethod(sBridgeClass, sPickFolderResetMethod);
+		env->CallStaticVoidMethod(sBridgeClass, sPickResetMethod);
 		failed(env);
 	}
 

@@ -9,8 +9,8 @@
 #include "FileData.h"
 #include "LocaleES.h"
 #include "Paths.h"
+#include "SystemPicker.h"
 #include "Window.h"
-#include "guis/GuiFileBrowser.h"
 #include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSettings.h"
@@ -323,6 +323,35 @@ std::string TileArtScrape::pictureKind(FileData* game, const std::string& path)
 	return "";
 }
 
+// The picture of the person for the tile: <name>_image-<when>, so that a new one is not taken for the one that was read before
+static const std::string OWN_PICTURE = "image-";
+
+static void removeOwnPicture(const std::string& dir, const std::string& stem, const std::string& except = "")
+{
+	for (const std::string& file : Utils::FileSystem::getDirContent(dir))
+		if (file != except && Utils::String::startsWith(Utils::FileSystem::getStem(file), stem + "_" + OWN_PICTURE))
+			Utils::FileSystem::removeFile(file);
+}
+
+// Where a picture that comes from "source" goes in the media of a game, with what its name says of it
+static std::string copyPicture(FileData* game, const std::string& suffix, const std::string& source)
+{
+	const std::string dir = TileArtScrape::mediaDir(game->getSystemName());
+	const std::string target = dir + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + suffix + Utils::FileSystem::getLowerExtension(source);
+
+	Utils::FileSystem::createDirectory(dir);
+	return target == source || Utils::FileSystem::copyFile(source, target) ? target : "";
+}
+
+std::string TileArtScrape::savePicture(FileData* game, const std::string& source)
+{
+	const std::string saved = copyPicture(game, OWN_PICTURE + std::to_string(time(nullptr)), source);
+	if (!saved.empty())
+		removeOwnPicture(Utils::FileSystem::getParent(saved), Utils::FileSystem::getStem(game->getPath()), saved);
+
+	return saved;
+}
+
 void TileArtScrape::removePictures(FileData* game)
 {
 	if (game == nullptr)
@@ -334,6 +363,8 @@ void TileArtScrape::removePictures(FileData* game)
 
 	// <name>_<kind>: other names that start the same ("App" and "App_2") are not touched
 	const std::string stem = Utils::FileSystem::getStem(game->getPath());
+	removeOwnPicture(dir, stem);
+
 	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
 	for (const std::string& file : list)
 	{
@@ -370,7 +401,8 @@ std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 		if (suffix == "screenshot" || suffix == "media")
 			continue;
 
-		pictures.push_back({ Utils::String::toUpper(suffix) + " (STEAMGRIDDB)", file });
+		const bool own = Utils::String::startsWith(suffix, OWN_PICTURE);
+		pictures.push_back({ own ? _("YOUR PICTURE") : Utils::String::toUpper(suffix) + " (STEAMGRIDDB)", file });
 	}
 
 	return pictures;
@@ -453,29 +485,19 @@ namespace
 	// Puts a picture of the person in the media folder as the icon or banner of the app (the one that was there goes)
 	std::string saveFromFile(FileData* app, const std::string& kind, const std::string& source)
 	{
-		const std::string dir = TileArtScrape::mediaDir(app->getSystemName());
-		const std::string stem = Utils::FileSystem::getStem(app->getPath()) + "_" + kind;
-
-		Utils::FileSystem::createDirectory(dir);
-
-		const std::string old = TileArtScrape::picturePath(app, kind);
-		std::string extension = Utils::FileSystem::getLowerExtension(source);
-		if (extension.size() < 2 || extension.size() > 5)
-			extension = ".png";
-
-		const std::string target = dir + "/" + stem + extension;
-		if (target != source && !Utils::FileSystem::copyFile(source, target))
+		const std::string target = copyPicture(app, kind, source);
+		if (target.empty())
 			return "";
 
 		// whatever else there was for it (another extension, or a hero downloaded for the tiles)
-		for (const std::string& file : Utils::FileSystem::getDirContent(dir))
+		const std::string stem = Utils::FileSystem::getStem(target);
+		for (const std::string& file : Utils::FileSystem::getDirContent(Utils::FileSystem::getParent(target)))
 		{
 			const std::string name = Utils::FileSystem::getStem(file);
 			if (file != target && Utils::FileSystem::isImage(file) && (name == stem || (kind == "banner" && name == Utils::FileSystem::getStem(app->getPath()) + "_hero")))
 				Utils::FileSystem::removeFile(file);
 		}
 
-		(void) old;
 		return target;
 	}
 }
@@ -516,20 +538,14 @@ void TileArtScrape::scrapeApp(Window* window, FileData* app, const std::function
 				return;
 			}
 
-			const std::string current = picturePath(app, kind);
-			const std::string folder = Utils::FileSystem::exists(current) ? Utils::FileSystem::getParent(current) : Paths::getHomePath();
-
-			window->pushGui(new GuiFileBrowser(window, folder, current, GuiFileBrowser::IMAGES, [window, app, kind, saved](const std::string& path)
+			SystemPicker::image(window, kind == "icon" ? _("CHOOSE THE ICON") : _("CHOOSE THE BANNER"), "", [window, app, kind, saved](const std::string& path)
 			{
-				if (path.empty())
-					return;
-
 				const std::string target = saveFromFile(app, kind, path);
 				if (target.empty())
 					showError(window, _("THE IMAGE COULD NOT BE SAVED"));
 				else
 					saved(target);
-			}, kind == "icon" ? _("CHOOSE THE ICON") : _("CHOOSE THE BANNER")));
+			});
 		});
 	});
 }

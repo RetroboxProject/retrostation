@@ -82,20 +82,20 @@ namespace AndroidBridge
 	// Whether the animations are turned off in the settings of Android (accessibility, or the scales of the developer options)
 	bool animationsOff();
 
-	// ---- Folder picker of the system ----
+	// ---- Picker of the system ----
 
-	// Opens it: the answer is asked for later with pickFolderState (the activity of the picker takes the
+	// Opens it, for a picture or for a folder: the answer is asked for later with pickState (the activity of the picker takes the
 	// screen meanwhile). False if it could not be opened.
-	bool pickFolderStart();
+	bool pickStart(bool picture);
 
-	// 0 nothing asked, 1 waiting for the user, 2 a folder was chosen, 3 none was (cancelled, or it cannot be used)
-	int pickFolderState();
+	// 0 nothing asked, 1 waiting for the user, 2 something was chosen, 3 nothing was (cancelled, or it cannot be used)
+	int pickState();
 
-	// The path of the folder (state 2). In state 3 the reason, empty when the user only cancelled.
-	std::string pickFolderResult();
+	// The path of the folder, or of a copy of the picture (state 2). In state 3 the reason, empty when the user only cancelled.
+	std::string pickResult();
 
 	// The answer was taken: back to 0
-	void pickFolderReset();
+	void pickReset();
 
 	// ---- Widgets of Android (hosted on the Kotlin side, see WidgetHost.kt; the native code only gets their picture) ----
 

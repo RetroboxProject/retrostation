@@ -68,6 +68,7 @@
 #include "resources/ResourceManager.h"
 #include "Library.h"
 #include "RomsFolder.h"
+#include "SystemPicker.h"
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
 #include <malloc.h>
@@ -1266,7 +1267,7 @@ int main(int argc, char* argv[])
 #endif
 
 		GameSession::pollLauncher();
-		RomsFolder::update(); // (the answer of the picker of folders of Android)
+		SystemPicker::update();
 		if (step == steps.size())
 		{
 			Library::update(&window);

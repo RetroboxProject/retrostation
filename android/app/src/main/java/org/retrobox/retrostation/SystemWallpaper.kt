@@ -41,10 +41,9 @@ object SystemWallpaper {
         change.countDown()
         change = CountDownLatch(1)
 
-        val pictures = Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE)
         activity.runOnUiThread {
             @Suppress("DEPRECATION")
-            activity.startActivityForResult(Intent.createChooser(pictures, null), REQUEST)
+            activity.startActivityForResult(SystemPicker.pictures(), REQUEST)
         }
     }
 

@@ -72,23 +72,23 @@ object Bridge {
         return AppCatalog.iconPixels(current, component, size)
     }
 
-    // ---- Folder picker (the details are in FolderPicker) ----
+    // ---- Picker of folders and pictures (the details are in SystemPicker) ----
 
-    /** Opens the picker of folders of the system. */
+    /** Opens the picker of the system: for a picture, or for a folder. */
     @JvmStatic
-    fun pickFolderStart(): Boolean = FolderPicker.start(activity)
+    fun pickStart(picture: Boolean): Boolean = SystemPicker.start(activity, picture)
 
-    /** 0 idle, 1 waiting for the user, 2 a folder was chosen, 3 nothing was chosen (or it cannot be used). */
+    /** 0 idle, 1 waiting for the user, 2 something was chosen, 3 nothing was chosen (or it cannot be used). */
     @JvmStatic
-    fun pickFolderState(): Int = FolderPicker.state()
+    fun pickState(): Int = SystemPicker.state()
 
     /** The path (state 2) or the reason (state 3, empty when the user just cancelled). */
     @JvmStatic
-    fun pickFolderResult(): String = FolderPicker.result()
+    fun pickResult(): String = SystemPicker.result()
 
     /** The answer was taken. */
     @JvmStatic
-    fun pickFolderReset() = FolderPicker.reset()
+    fun pickReset() = SystemPicker.reset()
 
     // ---- Widgets of Android (the details are in WidgetHost) ----
 

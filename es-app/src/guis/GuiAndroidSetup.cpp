@@ -7,6 +7,7 @@
 #include "Log.h"
 #include "Paths.h"
 #include "RomsFolder.h"
+#include "SystemPicker.h"
 #include "Settings.h"
 #include "Window.h"
 #include "components/SwitchComponent.h"
@@ -283,7 +284,7 @@ void GuiAndroidSetup::fill()
 	{
 		withFiles(window, [window, data, atStart]
 		{
-			RomsFolder::pick(window, _("DATA FOLDER"), data, [window, atStart](const std::string& folder) { setDataFolder(window, folder, atStart); });
+			SystemPicker::folder(window, _("DATA FOLDER"), data, [window, atStart](const std::string& folder) { setDataFolder(window, folder, atStart); });
 		});
 	});
 }

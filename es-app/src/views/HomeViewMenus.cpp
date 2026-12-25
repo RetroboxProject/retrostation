@@ -158,13 +158,7 @@ void HomeView::openWallpaperPicker()
 
 	s->addEntry(_("ANOTHER IMAGE..."), true, [window, choose]
 	{
-		std::string current = Settings::getInstance()->getString("WallpaperFixed");
-		std::string start = Utils::FileSystem::exists(current) ? Utils::FileSystem::getParent(current) : Paths::getHomePath();
-		window->pushGui(new GuiFileBrowser(window, start, current, GuiFileBrowser::IMAGES, [choose](const std::string& path)
-		{
-			if (!path.empty())
-				choose(path);
-		}, _("CHOOSE THE WALLPAPER")));
+		SystemPicker::image(window, _("CHOOSE THE WALLPAPER"), Settings::getInstance()->getString("WallpaperFixed"), choose);
 	});
 
 	mWindow->pushGui(s);

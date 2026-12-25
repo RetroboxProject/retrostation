@@ -86,9 +86,9 @@ void GuiTileArtPicker::report()
 
 void GuiTileArtPicker::renderCell(const Transform4x4f& trans, int cell, const Vector4f& rect)
 {
-	if (mEntries[mPage * perPage() + cell].scrape)
+	if (mEntries[mPage * perPage() + cell].more)
 	{
-		// the last option: a plus sign where a picture would be
+		// one of the last options: a plus sign where a picture would be
 		auto theme = ThemeData::getMenuTheme();
 
 		Renderer::setMatrix(trans);

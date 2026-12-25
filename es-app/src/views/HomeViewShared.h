@@ -19,7 +19,7 @@
 #include "guis/GuiMenu.h"
 #include "guis/GuiMsgBox.h"
 #include "ApiSystem.h"
-#include "guis/GuiFileBrowser.h"
+#include "SystemPicker.h"
 #include "guis/GuiTileArtPicker.h"
 #include "guis/GuiSideMenu.h"
 #include "scrapers/TileArtScrape.h"

@@ -34,7 +34,7 @@ import java.nio.ByteBuffer
  * activity, where it lives as in any launcher (its own updates, the clock that ticks), and it is drawn into a bitmap that the
  * native code takes as a texture. The touches go the other way: the native code gives them here, and they are sent to the view.
  *
- * Adding one is asked and answered like the folder picker (see [FolderPicker]): [addStart], then [addState] until it is not
+ * Adding one is asked and answered like the picker of folders and pictures (see [SystemPicker]): [addStart], then [addState] until it is not
  * [WAITING], then [addResult].
  */
 object WidgetHost {

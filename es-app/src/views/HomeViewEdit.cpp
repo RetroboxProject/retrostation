@@ -268,7 +268,7 @@ bool HomeView::tileHasPictures(int index) const
 }
 
 // The picture of the tile: a preview of each one the game has (the usual one, those of its media, those scraped
-// from SteamGridDB before) and a last option that scrapes another
+// from SteamGridDB before or taken from a file) and the options to get another
 void HomeView::openArtworkPicker()
 {
 	if (!tileHasPictures(mTileSelected))
@@ -295,9 +295,9 @@ void HomeView::openArtworkPicker()
 		entries.push_back({ art.label, art.path, art.path });
 	}
 
-	GuiTileArtPicker::Entry scrape = { "STEAMGRIDDB", "", "" };
-	scrape.scrape = true;
-	entries.push_back(scrape);
+	const int fromFile = (int)entries.size();
+	entries.push_back({ _("FROM A FILE"), "", "", true });
+	entries.push_back({ "STEAMGRIDDB", "", "", true });
 
 	Window* window = mWindow;
 	const std::string name = game->getName();
@@ -312,18 +312,30 @@ void HomeView::openArtworkPicker()
 				mTiles[i].picture = TileArtScrape::pictureKind(game, art);
 				mTiles[i].art = mTiles[i].picture.empty() ? art : "";
 				saveTiles();
-				applyTiles();
+				relayoutTiles(); // (the view of the tile is not the one it had)
 				return;
 			}
 	};
 
 	window->pushGui(new GuiTileArtPicker(window, _("CHANGE THE PICTURE"), name, entries, current,
-		[window, entries, choose, game](GuiTileArtPicker::Result result, int picked)
+		[window, entries, fromFile, choose, game](GuiTileArtPicker::Result result, int picked)
 		{
-			if (result == GuiTileArtPicker::Result::Picked && picked >= 0 && picked < (int)entries.size())
+			if (result != GuiTileArtPicker::Result::Picked || picked < 0 || picked >= (int)entries.size())
+				return;
+
+			if (!entries[picked].more)
 				choose(entries[picked].value);
-			else if (result == GuiTileArtPicker::Result::Scrape)
+			else if (picked != fromFile)
 				TileArtScrape::start(window, game, choose);
+			else
+				SystemPicker::image(window, _("CHANGE THE PICTURE"), "", [window, choose, game](const std::string& path)
+				{
+					const std::string saved = TileArtScrape::savePicture(game, path);
+					if (saved.empty())
+						window->pushGui(new GuiMsgBox(window, _("THE IMAGE COULD NOT BE SAVED")));
+					else
+						choose(saved);
+				});
 		}));
 }
 
