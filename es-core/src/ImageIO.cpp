@@ -437,7 +437,7 @@ unsigned char* ImageIO::loadFromMemoryRGBA32(const unsigned char * data, const s
 	}
 
 #ifndef ES_NO_FREEIMAGE
-	FIMEMORY * fiMemory = FreeImage_OpenMemory((BYTE *)data, (DWORD)size);
+	FIMEMORY * fiMemory = FreeImage_OpenMemory((uint8_t*)data, (uint32_t)size);
 
 	if (fiMemory != nullptr) 
 	{
@@ -543,53 +543,30 @@ unsigned char* ImageIO::loadFromMemoryRGBA32(const unsigned char * data, const s
 					const unsigned char* bits = FreeImage_GetBits(fiBitmap);
 					const int bpp = FreeImage_GetBPP(fiBitmap);
 
-					if (bpp == 32)
+					// FreeImage 3 has the colors as BGR and FreeImage 4 as RGB, in the pixels and in the palette
+					auto abgr = [](const unsigned char* color, unsigned int alpha)
 					{
-						for (size_t y = 0; y < h; y++)
-						{
-							const unsigned int* argb = (const unsigned int*)(bits + y * pitch);
-							unsigned int* abgr = (unsigned int*)(tempData + y * w * 4);
+						return (alpha << 24) | (color[FI_RGBA_BLUE] << 16) | (color[FI_RGBA_GREEN] << 8) | color[FI_RGBA_RED];
+					};
 
-							for (size_t x = 0; x < w; x++)
-							{
-								const unsigned int c = argb[x];
-								abgr[x] = (c & 0xFF00FF00) | ((c & 0xFF) << 16) | ((c >> 16) & 0xFF);
-							}
-						}
-					}
-					else if (bpp == 24)
-					{
-						for (size_t y = 0; y < h; y++)
-						{
-							const unsigned char* src = bits + y * pitch;
-							unsigned int* abgr = (unsigned int*)(tempData + y * w * 4);
-							for (size_t x = 0; x < w; x++)
-							{
-								const unsigned char r = src[x * 3 + 0];
-								const unsigned char g = src[x * 3 + 1];
-								const unsigned char b = src[x * 3 + 2];
-								abgr[x] = (0xFF << 24) | (r << 16) | (g << 8) | b;
-							}
-						}
-					}
-					else if (bpp == 8)
-					{
-						RGBQUAD* palette = FreeImage_GetPalette(fiBitmap);
-						BOOL hasTransparency = FreeImage_IsTransparent(fiBitmap);
-						BYTE* transTable = FreeImage_GetTransparencyTable(fiBitmap); // alpha par index de palette
+					// (an image of 8 bits is of the colors of its palette, that may have their own transparency)
+					const unsigned char* palette = (const unsigned char*)FreeImage_GetPalette(fiBitmap);
+					const unsigned char* transparency = bpp == 8 && FreeImage_IsTransparent(fiBitmap) ? FreeImage_GetTransparencyTable(fiBitmap) : nullptr;
 
-						for (size_t y = 0; y < h; y++)
-						{
-							const unsigned char* src = bits + y * pitch;
-							unsigned int* abgr = (unsigned int*)(tempData + y * w * 4);
+					for (size_t y = 0; y < h; y++)
+					{
+						const unsigned char* src = bits + y * pitch;
+						unsigned int* dst = (unsigned int*)(tempData + y * w * 4);
+
+						if (bpp == 32)
 							for (size_t x = 0; x < w; x++)
-							{
-								const BYTE idx = src[x];
-								const RGBQUAD& color = palette[idx];
-								const BYTE alpha = (hasTransparency && transTable) ? transTable[idx] : 0xFF;
-								abgr[x] = (alpha << 24) | (color.rgbBlue << 16) | (color.rgbGreen << 8) | color.rgbRed;
-							}
-						}
+								dst[x] = abgr(src + x * 4, src[x * 4 + FI_RGBA_ALPHA]);
+						else if (bpp == 24)
+							for (size_t x = 0; x < w; x++)
+								dst[x] = abgr(src + x * 3, 0xFF);
+						else if (bpp == 8)
+							for (size_t x = 0; x < w; x++)
+								dst[x] = abgr(palette + src[x] * 4, transparency != nullptr ? transparency[src[x]] : 0xFF);
 					}
 
 					if (fiMultiBitmap)
@@ -928,7 +905,7 @@ bool ImageIO::getMultiBitmapInformation(const std::string& path, int& totalFrame
 
 	bool result = false;
 
-	FIMEMORY* fiMemory = FreeImage_OpenMemory((BYTE *)data, (DWORD)size);
+	FIMEMORY* fiMemory = FreeImage_OpenMemory((uint8_t*)data, (uint32_t)size);
 	if (fiMemory != nullptr)
 	{
 		auto fiMultiBitmap = FreeImage_LoadMultiBitmapFromMemory(fileFormat, fiMemory);
