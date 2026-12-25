@@ -2,7 +2,7 @@
 """Resolve the distribution matrix of the build, so the workflow never needs
 editing when a distribution is released:
 
-  - Debian:  the two latest stable releases
+  - Debian:  the two latest stable releases, and testing
   - Ubuntu:  the latest LTS and the previous LTS
   - Fedora:  the latest release and the previous one
 
@@ -10,7 +10,8 @@ Releases come from endoflife.date and only count once their release date has
 passed and their container image exists, so a release announced but not yet on
 the registries is skipped and the previous ones are used instead.
 
-Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64).
+Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64). The ones of testing
+are optional: what it has changes every day, so the workflow goes on without them.
 
 The registries that serve the images refuse the runners of GitHub from time to
 time (their quotas are per address, and the runners share theirs), and the pull
@@ -156,7 +157,7 @@ def pick(entries, count, image_of):
     return chosen
 
 
-def targets(slug, image, kind):
+def targets(slug, image, kind, optional=False):
     """The jobs of a distribution, one for each architecture."""
     return [
         {
@@ -165,6 +166,7 @@ def targets(slug, image, kind):
             "kind": kind,
             "runner": runner,
             "glob": f"*.{kind}",
+            "optional": optional,
         }
         for arch, runner in RUNNERS.items()
     ]
@@ -182,6 +184,10 @@ def main():
     for e in debian:
         include += targets(f"debian-{e['cycle']}", debian_image(e), "deb")
     labels.append("Debian " + " / ".join(str(e["cycle"]) for e in reversed(debian)))
+
+    if available("debian:testing"):
+        include += targets("debian-testing", "debian:testing", "deb", optional=True)
+        labels.append("Debian testing")
 
     ubuntu = pick(
         [e for e in released(fetch("ubuntu")) if e.get("lts") is True],

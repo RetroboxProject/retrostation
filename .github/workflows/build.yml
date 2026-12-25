@@ -1,9 +1,10 @@
 name: Build packages
 
 # Builds retrostation (.deb and .rpm, amd64 and arm64 each) on the two latest Ubuntu
-# LTS, the two latest stable Debian and the two latest Fedora, smoke-tests each
-# package in a clean container and publishes them. It also builds the Android APKs
-# (arm64 and armhf: arm64-v8a and armeabi-v7a), always release builds, signed.
+# LTS, the two latest stable Debian, Debian testing and the two latest Fedora,
+# smoke-tests each package in a clean container and publishes them. It also builds the
+# Android APKs (arm64 and armhf: arm64-v8a and armeabi-v7a), always release builds, signed.
+# Testing is optional: when it cannot be built, the rest is published without it.
 #
 # * a push to master publishes the continuous pre-release (tag "continuous", made
 #   again on each push): version <last release>.<UTC timestamp>, which installs
@@ -130,6 +131,7 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ github.token }}
+    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
@@ -189,6 +191,7 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ github.token }}
+    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}

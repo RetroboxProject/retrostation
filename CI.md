@@ -5,7 +5,7 @@
 [retrobox-core](https://github.com/RetroboxProject/retrobox-core), and as Android APKs
 for arm64 (`arm64-v8a`) and armhf (`armeabi-v7a`). Every release and every continuous
 pre-release carries the packages and the two APKs: nothing is published unless all of
-them were built.
+them were built, except the ones of Debian testing.
 
 | What | When | Result |
 | --- | --- | --- |
@@ -17,8 +17,13 @@ them were built.
 newer than the last release and older than the next one.
 
 Distributions (resolved on every run with endoflife.date, `.github/scripts/resolve-matrix.py`):
-the two latest Ubuntu LTS, the two latest stable Debian and the two latest Fedora,
-each on `amd64`/`x86_64` and `arm64`/`aarch64` runners (12 builds, 12 smoke tests).
+the two latest Ubuntu LTS, the two latest stable Debian, Debian testing and the two latest
+Fedora, each on `amd64`/`x86_64` and `arm64`/`aarch64` runners (14 builds, 14 smoke tests).
+
+Debian testing is the one for what is newer than the stable release (PikaOS, which is made
+from Debian unstable, and testing itself). A library can be missing from it for some days, so
+its jobs are optional (`continue-on-error`): when they fail, the rest is published without its
+packages. Their name has the codename (`…-1debforky_amd64.deb`) until the release has a number.
 
 The packages and the APKs go through the same jobs (`build (...)`, `test (...)`, `publish`) and steps, and what
 a step does is in a script, which can be run by hand:
