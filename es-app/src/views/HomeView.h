@@ -168,7 +168,7 @@ private:
 	void applyTiles();
 
 	// editing with a finger or the mouse
-	void beginEdit(int selected);
+	void beginEdit();
 	void editTile(int tile);
 	void endEdit();
 	void editTap(int x, int y);

@@ -416,17 +416,16 @@ bool HomeView::inPanelAt(int x, int y) const
 	return x >= view.x && x < view.x + view.w && y >= view.y && y < view.y + view.h;
 }
 
-void HomeView::beginEdit(int selected)
+void HomeView::beginEdit()
 {
 	if (mTileMode != TileMode::None)
 		return;
 
 	HomeLayout::fix(mTiles);
-	LOG(LogInfo) << "Home: editing the tiles (selected " << selected << ")";
+	LOG(LogInfo) << "Home: editing the tiles (selected " << mTileSelected << ")";
 	mTileMode = TileMode::Edit;
 	mDockFocus = false;
-	mLastTouched = selected >= 0 ? selected : mTileSelected; // (nothing touched yet: the one the cursor was on)
-	mTileSelected = selected;
+	mLastTouched = mTileSelected; // (nothing touched yet: the one the cursor is on)
 	mLiftTile = mDragTile = mHandle = -1;
 	mPadGrab = false;
 	mPadHandle = -1;
@@ -440,7 +439,7 @@ void HomeView::editTile(int tile)
 {
 	mDockFocus = false;
 	if (mTileMode == TileMode::None)
-		beginEdit(tile);
+		beginEdit();
 	touchTile(tile);
 }
 
@@ -470,13 +469,12 @@ void HomeView::endEdit()
 	mPadGrab = false;
 	mPadHandle = -1;
 
-	// the cursor stays on the tile that was touched last, or on the first one if none was
-	const int target = mLastTouched >= 0 && mLastTouched < (int)mCells.size() ? mLastTouched : mCells.empty() ? -1 : 0;
-	if (target >= 0)
+	// the cursor stays on the tile that was touched last, or on the empty cell where it is if none was
+	if (mLastTouched >= 0 && mLastTouched < (int)mCells.size())
 	{
-		mTileSelected = target;
-		mCursorCol = mCells[target].col;
-		mCursorRow = mCells[target].row;
+		mTileSelected = mLastTouched;
+		mCursorCol = mCells[mTileSelected].col;
+		mCursorRow = mCells[mTileSelected].row;
 	}
 	mLastTouched = -1;
 	saveTiles();
@@ -536,7 +534,7 @@ void HomeView::beginTileDrag(int x, int y)
 		return;
 
 	if (mTileMode == TileMode::None)
-		beginEdit(tile);
+		beginEdit();
 	else
 		HomeLayout::fix(mTiles);
 

@@ -1240,7 +1240,8 @@ void HomeView::update(int deltaTime)
 		{
 			mPointer.cancel();
 			mWindow->releaseMouseCapture();
-			beginEdit(-1);
+			freeCellAt(mPointer.pressX, mPointer.pressY); // (the cursor goes there)
+			beginEdit();
 			return;
 		}
 	}
