@@ -74,6 +74,7 @@ public:
 	GunManager* getGunManager() { return mGunManager; }
 
 	InputConfig* getInputConfigByDevice(int deviceId);
+	void restoreDeviceConfig(InputConfig* config); // what it was the last time that it was saved
 
 	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now:
 	// what asks for an emulator to be updated instead of launching it (see EmulatorUpdate)

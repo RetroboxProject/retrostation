@@ -1163,6 +1163,12 @@ bool InputManager::loadFromSdlMapping(InputConfig* config, const std::string& ma
 	return isConfigured;
 }
 
+void InputManager::restoreDeviceConfig(InputConfig* config)
+{
+	config->clear();
+	loadInputConfig(config);
+}
+
 bool InputManager::loadInputConfig(InputConfig* config)
 {
 	std::string path = getConfigPath();

@@ -80,6 +80,7 @@ set(ES_HEADERS
 
     # GuiComponents    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageHeader.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageMessage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RoundButton.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.h    
 
@@ -96,6 +97,8 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSideMenu.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGalleryCalendar.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDetectDevice.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiInputConfig.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.h		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistFilter.h
@@ -257,6 +260,7 @@ set(ES_SOURCES
 
     # GuiComponents    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageHeader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageMessage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RoundButton.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.cpp	
 
@@ -278,6 +282,8 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiTileArtPicker.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSideMenu.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGalleryCalendar.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDetectDevice.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiInputConfig.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.cpp		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.cpp	
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiGamelistFilter.cpp

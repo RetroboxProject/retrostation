@@ -3,12 +3,11 @@
 #define ES_APP_GUIS_GUI_CONTROLLER_WAIT_H
 
 #include "GuiComponent.h"
-#include "components/ImageComponent.h"
-#include "components/TextComponent.h"
+#include "components/PageMessage.h"
 
-// Asks for a controller: at the start, when there is nothing to use the frontend with (neither controllers nor a keyboard), and
-// later when the last controller goes away. It fades to black as soon as there is one, or with whatever else is pressed or
-// touched. Meanwhile, the bluetooth controllers that are being paired are looked for, as the menu of the controllers does.
+// Asks for a controller when there is none: at the start, and later when the last one goes away. It fades to black as soon as
+// there is one, or with whatever else is pressed (a key) or touched, to go on without it. Meanwhile, the bluetooth controllers that
+// are being paired are looked for, as the menu of the controllers does.
 //
 // Setting: AskForController (off for who uses the frontend without controllers).
 class GuiControllerWait : public GuiComponent
@@ -29,13 +28,13 @@ public:
 private:
 	GuiControllerWait(Window* window, bool atStart);
 
+	void updateHint();
 	void pairControllers();
 
 	const bool mAtStart;
 
-	ImageComponent mIcon;
-	TextComponent mText;
-	TextComponent mHint;
+	PageMessage mMessage;
+	int mOthers = -1; // what there is instead: 1 a keyboard, 2 a touch screen
 
 	int mSinceCheck = 0;
 	int mSinceScan;

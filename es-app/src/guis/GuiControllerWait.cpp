@@ -7,7 +7,6 @@
 #include "Settings.h"
 #include "ThemeData.h"
 #include "ThreadedBluetooth.h"
-#include "UiMetrics.h"
 #include "Window.h"
 #include "WindowFocus.h"
 #include "renderers/Renderer.h"
@@ -26,10 +25,10 @@ static bool hasController()
 
 void GuiControllerWait::openIfNeeded(Window* window)
 {
-	if (hasController() || InputManager::hasKeyboard() || !Settings::getInstance()->getBool("AskForController"))
+	if (hasController() || !Settings::getInstance()->getBool("AskForController"))
 		return;
 
-	LOG(LogInfo) << "No controllers and no keyboard: waiting for one";
+	LOG(LogInfo) << "No controllers: waiting for one, or for what is used instead";
 	ViewController::loadMenuTheme(); // (nothing of the theme is loaded yet)
 	window->closeSplashScreen();
 	window->pushGui(new GuiControllerWait(window, true));
@@ -49,50 +48,30 @@ void GuiControllerWait::openIfLost(Window* window)
 }
 
 GuiControllerWait::GuiControllerWait(Window* window, bool atStart)
-	: GuiComponent(window), mAtStart(atStart), mIcon(window), mText(window), mHint(window), mSinceScan(SCAN_TIME)
+	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/dock/controller.svg", _("CONNECT A CONTROLLER")), mSinceScan(SCAN_TIME)
 {
-	const auto theme = ThemeData::getMenuTheme();
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	addChild(&mMessage);
+	updateHint();
+}
 
-	const float icon = std::round(UiMetrics::unit() * 0.32f);
-	const float gap = std::round(UiMetrics::unit() * 0.03f);
-	const float width = mSize.x() - 2.0f * UiMetrics::pageMargin();
+// What there is to go on with instead of a controller: it may be connected while this is on the screen
+void GuiControllerWait::updateHint()
+{
+	const int others = (InputManager::hasKeyboard() ? 1 : 0) | (SDL_GetNumTouchDevices() > 0 ? 2 : 0);
+	if (others == mOthers)
+		return;
 
-	mText.setFont(theme->Title.font);
-	mText.setColor(theme->Title.color);
-	mText.setText(_("CONNECT A CONTROLLER"));
-
-	mHint.setFont(theme->Text.font);
-	mHint.setColor(theme->Text.color);
+	mOthers = others;
 
 	std::string hint;
-#ifdef __ANDROID__
-	hint = _("OR TOUCH THE SCREEN TO GO ON WITHOUT ONE");
-#else
+#ifndef __ANDROID__
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
 		hint = _("THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE");
-	if (!mAtStart && InputManager::hasKeyboard())
-		hint += (hint.empty() ? "" : "\n") + _("OR PRESS ANY KEY TO GO ON WITHOUT ONE");
 #endif
-	mHint.setText(hint);
-
-	for (TextComponent* text : { &mText, &mHint })
-	{
-		text->setHorizontalAlignment(ALIGN_CENTER);
-		text->setSize(width, 0);
-		addChild(text);
-	}
-
-	const float top = std::round((mSize.y() - icon - 2.0f * gap - mText.getSize().y() - mHint.getSize().y()) / 2.0f);
-	mIcon.setOrigin(0.5f, 0.0f);
-	mIcon.setPosition(mSize.x() / 2.0f, top);
-	mIcon.setMaxSize(icon, icon);
-	mIcon.setImage(":/dock/controller.svg");
-	mIcon.setColorShift(theme->Text.color);
-	addChild(&mIcon);
-
-	mText.setPosition(UiMetrics::pageMargin(), top + icon + gap);
-	mHint.setPosition(UiMetrics::pageMargin(), mText.getPosition().y() + mText.getSize().y() + gap);
+	if (others != 0)
+		hint += (hint.empty() ? "" : "\n") + (others & 2 ? _("OR TOUCH THE SCREEN TO GO ON WITHOUT ONE") : _("OR PRESS ANY KEY TO GO ON WITHOUT ONE"));
+	mMessage.setHint(hint);
 }
 
 // (whatever sends a button is something to use the frontend with, even if it did not look like it)
@@ -145,9 +124,12 @@ void GuiControllerWait::update(int deltaTime)
 		return;
 
 	mSinceCheck = 0;
-	mClosing = hasController() || (mAtStart && InputManager::hasKeyboard());
+	mClosing = hasController();
 	if (!mClosing)
+	{
+		updateHint();
 		pairControllers();
+	}
 }
 
 void GuiControllerWait::render(const Transform4x4f& parentTrans)
