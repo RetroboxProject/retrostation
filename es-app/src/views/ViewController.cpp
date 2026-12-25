@@ -129,10 +129,11 @@ ViewController::ViewController(Window* window)
 		mStatusBar->update(deltaTime);
 	});
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
+		if (GuiSideMenu::isOpen())
+			return true;
 		if (!homeEnabled() || (getScreen() == SCREEN_LIBRARY && mTab != TAB_MENU)) // (the pages show them wherever they were opened)
 			return false;
-		if (dynamic_cast<GuiSideMenu*>(mWindow->peekGui()) == nullptr) // (its title is where they are)
-			renderStatusBar(transform, true);
+		renderStatusBar(transform, true);
 		return true;
 	});
 }
@@ -1918,7 +1919,7 @@ MainScreen ViewController::getScreen() const
 void ViewController::renderStatusBar(const Transform4x4f& trans, bool force)
 {
 	// (forced: a menu that covers the whole screen draws them over itself, whatever the section is)
-	if (homeEnabled() && mStatusBar != nullptr && (mTab == TAB_LIBRARY || force))
+	if (homeEnabled() && mStatusBar != nullptr && !GuiSideMenu::isOpen() && (mTab == TAB_LIBRARY || force))
 		mStatusBar->render(trans, true);
 }
 

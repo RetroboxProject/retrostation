@@ -15,6 +15,10 @@ class GuiSideMenu : public GuiComponent
 {
 public:
 	GuiSideMenu(Window* window, const std::string& title);
+	~GuiSideMenu();
+
+	// It is where the indicators of the system are: they are not drawn while there is one, even under a question
+	static bool isOpen() { return sOpen > 0; }
 
 	void addEntry(const std::string& label, const std::function<void()>& action);
 
@@ -32,6 +36,9 @@ protected:
 	void layout();
 
 	MenuComponent mMenu;
+
+private:
+	static int sOpen;
 };
 
 #endif // ES_APP_GUIS_GUI_SIDE_MENU_H

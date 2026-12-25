@@ -68,6 +68,9 @@ public:
 
 	float getButtonGridHeight() const;
 
+	// Whether there is room under the list for the buttons, even if there are none (what is not a page has it)
+	void setFooter(bool footer) { mFooter = footer; updateSize(); }
+
 	// A page takes the whole screen (the main menu and what opens from it are pages when they are fullscreen); a window has the frame of the theme
 	void setPageStyle(bool enabled);
 	bool isPageStyle() const { return mPageStyle; }
@@ -128,6 +131,7 @@ private:
 
 	float mMaxHeight;
 	bool mPageStyle;
+	bool mFooter = true;
 	std::shared_ptr<ThemeData::ThemeMenu> mTheme; // the one that was drawn last
 	std::function<void()> mOnTabIndexChanged;
 };

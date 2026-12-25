@@ -518,7 +518,7 @@ float MenuComponent::getButtonGridHeight() const
 	if (mButtonGrid)
 		return mButtonGrid->getSize().y();
 
-	return mPageStyle ? 0.0f : ThemeData::getMenuTheme()->Text.font->getHeight() + BUTTON_GRID_VERT_PADDING;
+	return mPageStyle || !mFooter ? 0.0f : ThemeData::getMenuTheme()->Text.font->getHeight() + BUTTON_GRID_VERT_PADDING;
 }
 
 void MenuComponent::updateSize()

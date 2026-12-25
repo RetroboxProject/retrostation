@@ -5,10 +5,19 @@
 #include "Window.h"
 #include "renderers/Renderer.h"
 
+int GuiSideMenu::sOpen = 0;
+
 GuiSideMenu::GuiSideMenu(Window* window, const std::string& title)
 	: GuiComponent(window), mMenu(window, title)
 {
+	sOpen++;
+	mMenu.setFooter(false);
 	addChild(&mMenu);
+}
+
+GuiSideMenu::~GuiSideMenu()
+{
+	sOpen--;
 }
 
 void GuiSideMenu::addEntry(const std::string& label, const std::function<void()>& action)
@@ -32,8 +41,10 @@ void GuiSideMenu::layout()
 	width = Math::max(width, screenWidth / 3.0f);
 
 	setSize(screenWidth, screenHeight);
-	mMenu.setSize(width, screenHeight + 2);
-	mMenu.animateTo(Vector2f(screenWidth, -1), Vector2f(screenWidth - width - 1, -1), AnimateFlags::OPACITY | AnimateFlags::POSITION);
+	// (under the bar of Android, when that is what is at the top)
+	const float top = (float)Renderer::getTopInset() - 1;
+	mMenu.setSize(width, screenHeight + 1 - top);
+	mMenu.animateTo(Vector2f(screenWidth, top), Vector2f(screenWidth - width - 1, top), AnimateFlags::OPACITY | AnimateFlags::POSITION);
 }
 
 void GuiSideMenu::open()
