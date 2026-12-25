@@ -27,8 +27,8 @@ class TextureResource;
 #else
 #define UI_FONT_DIR "/usr/share/retrobox/fonts/"
 #endif
-#define FONT_PATH_LIGHT UI_FONT_DIR "Nunito-Light.ttf"
-#define FONT_PATH_REGULAR UI_FONT_DIR "Nunito-Regular.ttf"
+#define FONT_PATH_REGULAR UI_FONT_DIR "Nunito-Regular.ttf" // the small texts, that are under the others
+#define FONT_PATH_MEDIUM UI_FONT_DIR "Nunito-Medium.ttf"
 #define FONT_PATH_BOLD UI_FONT_DIR "Nunito-Bold.ttf"
 #define FONT_PATH_CONDENSED UI_FONT_DIR "RetroboxCondensed-Regular.ttf"
 
@@ -89,7 +89,7 @@ public:
 	// the fonts of the interface. The bundled condensed one when it is not installed.
 	static std::string getNotoSansPath(const std::string& style = "Regular");
 
-	inline static const char* getDefaultPath() { return FONT_PATH_REGULAR; }
+	inline static const char* getDefaultPath() { return FONT_PATH_MEDIUM; }
 
 	static std::shared_ptr<Font> getFromTheme(const ThemeData::ThemeElement* elem, unsigned int properties, const std::shared_ptr<Font>& orig, bool menu = false);
 

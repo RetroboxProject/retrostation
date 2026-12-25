@@ -266,7 +266,7 @@ void SliderComponent::sayValue()
 void SliderComponent::onSizeChanged()
 {
 	GuiComponent::onSizeChanged();
-	mFont = Font::get((int)(mSize.y()), FONT_PATH_LIGHT);
+	mFont = Font::get((int)(mSize.y()), FONT_PATH_REGULAR);
 	onValueChanged();
 }
 

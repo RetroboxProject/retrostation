@@ -200,7 +200,10 @@ static std::string interfaceFont(const std::string& path)
 	if (path == FONT_PATH_CONDENSED)
 		return FONT_PATH_FALLBACK;
 
-	return Font::getNotoSansPath(path == FONT_PATH_LIGHT ? "Light" : path == FONT_PATH_BOLD ? "Bold" : "Regular");
+	if (path == FONT_PATH_MEDIUM) // (a retrobox-core that does not have it yet)
+		return interfaceFont(FONT_PATH_REGULAR);
+
+	return Font::getNotoSansPath(path == FONT_PATH_BOLD ? "Bold" : "Regular");
 #else
 	return path;
 #endif

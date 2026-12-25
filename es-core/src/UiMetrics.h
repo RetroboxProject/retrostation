@@ -51,6 +51,8 @@ namespace UiMetrics
 		return inPixels(path, std::floor(std::floor(size * shortSide()) * Renderer::ScreenSettings::menuFontScale() / scale()));
 	}
 
+	inline std::shared_ptr<Font> smallFont() { return uiFont(TEXT_SMALL, FONT_PATH_REGULAR); }
+
 	// The same font, no smaller than `pixels` (never smaller than it was)
 	inline std::shared_ptr<Font> atLeast(const std::shared_ptr<Font>& font, float pixels)
 	{

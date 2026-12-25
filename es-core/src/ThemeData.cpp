@@ -903,7 +903,8 @@ const std::shared_ptr<ThemeData::ThemeMenu>& ThemeData::getMenuTheme()
 			// (no theme yet, as the first time, when it is still to be installed: the sizes are the ones of the default theme)
 			mMenuTheme->Title.font = UiMetrics::uiFont(UiMetrics::TITLE);
 			mMenuTheme->Text.font = UiMetrics::uiFont(UiMetrics::TEXT);
-			mMenuTheme->Footer.font = mMenuTheme->TextSmall.font = mMenuTheme->Group.font = UiMetrics::uiFont(UiMetrics::TEXT_SMALL);
+			mMenuTheme->Footer.font = mMenuTheme->TextSmall.font = UiMetrics::smallFont();
+			mMenuTheme->Group.font = UiMetrics::uiFont(UiMetrics::TEXT_SMALL);
 		}
 
 		mMenuTheme->setFontSizes();
@@ -2496,9 +2497,9 @@ static unsigned int centerPixel(const std::string& path)
 ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 {
 	Title.font = Font::get(FONT_SIZE_LARGE, Font::getDefaultPath(), true);
-	Footer.font = Font::get(FONT_SIZE_SMALL, Font::getDefaultPath(), true);
+	Footer.font = Font::get(FONT_SIZE_SMALL, FONT_PATH_REGULAR, true);
 	Text.font = Font::get(FONT_SIZE_MEDIUM, Font::getDefaultPath(), true);
-	TextSmall.font = Font::get(FONT_SIZE_SMALL, Font::getDefaultPath(), true);
+	TextSmall.font = Font::get(FONT_SIZE_SMALL, FONT_PATH_REGULAR, true);
 	Group.font = Font::get(FONT_SIZE_SMALL, Font::getDefaultPath(), true);
 
 	auto elem = theme->getElement("menu", "menubg", "menuBackground");

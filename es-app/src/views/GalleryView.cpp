@@ -136,7 +136,7 @@ void GalleryView::relayout()
 	mName->setPosition(margin, H - bottomSpace + H * 0.01f);
 	mName->setSize(width, nameH);
 
-	mCount->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
+	mCount->setFont(UiMetrics::smallFont());
 	mCount->setHorizontalAlignment(ALIGN_CENTER);
 	mCount->setVerticalAlignment(ALIGN_CENTER);
 	mCount->setPosition(margin, H - bottomSpace + H * 0.01f + nameH);
@@ -146,7 +146,7 @@ void GalleryView::relayout()
 	mHeader->setColor(theme->Text.color);
 	mHeader->setHorizontalAlignment(ALIGN_LEFT);
 	mHeader->setVerticalAlignment(ALIGN_CENTER);
-	mHeaderCount->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
+	mHeaderCount->setFont(UiMetrics::smallFont());
 	mHeaderCount->setColor(faintText(0xA0));
 	mHeaderCount->setHorizontalAlignment(ALIGN_RIGHT);
 	mHeaderCount->setVerticalAlignment(ALIGN_CENTER);

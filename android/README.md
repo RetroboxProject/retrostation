@@ -85,7 +85,7 @@ install or an update, and `StationActivity` passes the folder as `--resources <d
 
 Fonts differ from the desktop build:
 
-* **Nunito** (Light, Regular, Bold; `android/fonts`, SIL OFL) is the interface font. They are static
+* **Nunito** (Regular, Medium, Bold; `android/fonts`, SIL OFL) is the interface font. They are static
   instances of the variable font of the Nunito project. It covers Latin and Cyrillic.
 * **Retrobox Condensed** (`android/fonts`, SIL OFL) is its condensed companion, a modified Nunito Sans.
   Both are the same files as in retrobox-core's `share/fonts`, which the desktop builds use: update them together.

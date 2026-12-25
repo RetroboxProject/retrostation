@@ -497,7 +497,7 @@ void GameView::relayout()
 		}
 	}
 
-	mEmpty->setFont(UiMetrics::atLeast(UiMetrics::uiFont(UiMetrics::TEXT_SMALL), UiMetrics::small()));
+	mEmpty->setFont(UiMetrics::atLeast(UiMetrics::smallFont(), UiMetrics::small()));
 
 	clampScroll();
 	ensureThumbVisible();
@@ -1037,7 +1037,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 			glyph.render(trans);
 
 			TextComponent label(mWindow);
-			auto labelFont = UiMetrics::atLeast(UiMetrics::uiFont(UiMetrics::TEXT_SMALL), UiMetrics::small());
+			auto labelFont = UiMetrics::atLeast(UiMetrics::smallFont(), UiMetrics::small());
 			label.setFont(labelFont);
 			label.setText(_("VIDEO"));
 			label.setColor(0xFFFFFFFF);

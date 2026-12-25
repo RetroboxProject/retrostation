@@ -237,7 +237,7 @@ void HomeView::relayout()
 
 	float y = UiMetrics::titleTop();
 
-	mEditHint->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL));
+	mEditHint->setFont(UiMetrics::smallFont());
 	mEditHint->setHorizontalAlignment(ALIGN_RIGHT);
 	mEditHint->setVerticalAlignment(ALIGN_CENTER);
 	mEditHint->setPosition((float)viewport().x, y);
