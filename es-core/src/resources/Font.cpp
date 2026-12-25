@@ -206,6 +206,16 @@ static std::string interfaceFont(const std::string& path)
 #endif
 }
 
+std::string Font::boldOf(const std::string& path)
+{
+	const size_t dash = path.rfind('-'), dot = path.rfind('.');
+	if (dash == std::string::npos || dot == std::string::npos || dot < dash || path.find('/', dash) != std::string::npos)
+		return path;
+
+	const std::string bold = path.substr(0, dash + 1) + "Bold" + path.substr(dot);
+	return ResourceManager::getInstance()->fileExists(bold) ? bold : path;
+}
+
 std::shared_ptr<Font> Font::get(int size, const std::string& path, bool menuScaling)
 {
 	const std::string canonicalPath = Utils::FileSystem::getCanonicalPath(path);

@@ -6,8 +6,9 @@
 #include "Settings.h"
 #include "Window.h"
 #include "utils/HtmlColor.h"
+#include "UiMetrics.h"
 
-#define TEXT_PADDING Math::max(12, Renderer::getScreenWidth() * 0.014)
+#define TEXT_PADDING Math::max(24, Renderer::getScreenWidth() * 0.028)
 
 ButtonComponent::ButtonComponent(Window* window, const std::string& text, const std::string& helpText, const std::function<void()>& func, bool upperCase) : GuiComponent(window),
 	mBox(window, ThemeData::getMenuTheme()->Button.path),	
@@ -17,7 +18,7 @@ ButtonComponent::ButtonComponent(Window* window, const std::string& text, const 
 {
 	auto menuTheme = ThemeData::getMenuTheme();
 
-	mFont = menuTheme->Text.font;
+	mFont = UiMetrics::inPixels(Font::boldOf(menuTheme->Text.font->getPath()), menuTheme->Text.font->getSize());
 	mTextColorUnfocused = menuTheme->Text.color;
 	mTextColorFocused = menuTheme->Text.selectedColor;
 	mColor = menuTheme->Text.color;
@@ -85,7 +86,7 @@ void ButtonComponent::setText(const std::string& text, const std::string& helpTe
 
 	float padding = TEXT_PADDING;
 	float minWidth = mFont->sizeText("DELETE").x() + padding;
-	setSize(Math::max(mTextCache->metrics.size.x() + padding, minWidth), mTextCache->metrics.size.y());
+	setSize(Math::max(mTextCache->metrics.size.x() + padding, minWidth), Math::max(mTextCache->metrics.size.y(), UiMetrics::rowHeight())); // (as tall as an entry of the menus)
 
 	updateHelpPrompts();
 }

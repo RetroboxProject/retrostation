@@ -58,6 +58,9 @@ public:
 	// The character of a flag, by its code ("" if there is none)
 	static std::string flag(const std::string& code);
 
+	// The bold of the family of a font, if it is beside it (Nunito-Regular.ttf, Nunito-Bold.ttf): otherwise, the same one
+	static std::string boldOf(const std::string& path);
+
 	virtual ~Font();
 
 	Vector2f sizeText(const std::string& text, float lineSpacing = 1.5f); // Returns the expected size of a string when rendered.  Extra spacing is applied to the Y axis.
