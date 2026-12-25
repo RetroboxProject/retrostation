@@ -15,7 +15,6 @@ if command -v apt-get >/dev/null 2>&1; then
         pkg-config python3 \
         libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype-dev \
         libcurl4-openssl-dev libgl1-mesa-dev \
-        libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev \
         libpugixml-dev rapidjson-dev libvlc-dev libvlccore-dev libasound2-dev \
         libssl-dev libfribidi-dev libudev-dev libsystemd-dev
 elif command -v dnf >/dev/null 2>&1; then
@@ -26,7 +25,7 @@ elif command -v dnf >/dev/null 2>&1; then
     dnf install -y \
         git cmake ninja-build gcc-c++ binutils rpm-build pkgconf-pkg-config python3 \
         SDL2-devel SDL2_mixer-devel freeimage-devel freetype-devel libcurl-devel \
-        mesa-libGL-devel boost-devel pugixml-devel rapidjson-devel vlc-devel \
+        mesa-libGL-devel pugixml-devel rapidjson-devel vlc-devel \
         alsa-lib-devel openssl-devel fribidi-devel systemd-devel
 else
     echo "install-build-deps.sh: neither apt-get nor dnf found" >&2

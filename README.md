@@ -15,7 +15,7 @@ All of this can be easily installed with `apt-get`:
 ```bash
 sudo apt-get install libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype6-dev \
   libcurl4-openssl-dev rapidjson-dev libasound2-dev libgl1-mesa-dev build-essential \
-  libboost-all-dev cmake fonts-droid-fallback fonts-noto-core libvlc-dev libvlccore-dev vlc-bin
+  cmake fonts-droid-fallback fonts-noto-core libvlc-dev libvlccore-dev vlc-bin
 ```
 **On Fedora:**
 All of this can be easily installed with `dnf` (with rpmfusion activated) :
@@ -27,7 +27,7 @@ sudo dnf install SDL2-devel freeimage-devel freetype-devel curl-devel \
 **On Arch/Manjaro:**
 All of this can be easily installed with `pacman`:
 ```bash
-sudo pacman -S base-devel cmake freeimage sdl2_mixer sdl2 rapidjson boost
+sudo pacman -S base-devel cmake freeimage sdl2_mixer sdl2 rapidjson
 ```
 **On Solus:**
 All of this can be easily installed with `eopkg`:
