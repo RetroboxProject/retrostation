@@ -2,6 +2,7 @@ icons.ttf is made by tools/make_icon_font.py from the drawings in tools/icons of
 (https://remixicon.com), Copyright (c) 2017 Remix Design, Apache License 2.0 (LICENSE-remixicon), as glyphs of a font and with no
 other change, but these ones:
 
+bluetooth-fill: with a point at the top and at the bottom.
 retrobox-wifi-*: signal-wifi-line of Remix Icon 4.5.0, and what Retrobox's author made from it.
 retrobox-ethernet: changed from ethernet-port of Lucide (https://lucide.dev), ISC License (LICENSE-lucide).
 retrobox-battery-*: of batocera-emulationstation (MIT License).
