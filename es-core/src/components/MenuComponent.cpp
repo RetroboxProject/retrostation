@@ -28,7 +28,7 @@ static std::string defaultMenuIcon(const std::string& name)
 		{ "iconControllers", ":/icons/retrobox-controller.svg" }, { "iconUI", ":/icons/palette-line.svg" }, { "iconSound", ":/icons/volume-up-line.svg" },
 		{ "iconNetwork", ":/icons/signal-wifi-fill.svg" }, { "iconAdvanced", ":/icons/book-open-line.svg" }, { "iconScraper", ":/icons/camera-line.svg" },
 		{ "iconAccounts", ":/icons/at-line.svg" }, { "iconUpdates", ":/icons/loop-right-line.svg" }, { "iconSystem", ":/icons/settings-3-fill.svg" }, { "iconDevice", ":/icons/computer-fill.svg" },
-		{ "iconQuit", ":/icons/shut-down-line.svg" }, { "iconAndroid", ":/icons/android-fill.svg" }
+		{ "iconQuit", ":/icons/shut-down-line.svg" }, { "iconAndroid", ":/icons/simpleicons-android.svg" }
 	};
 
 	auto it = icons.find(name);

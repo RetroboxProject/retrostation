@@ -1320,7 +1320,7 @@ BATOCERA 5.24 - Add images to menuitems
 * `*` - type: PATH. 
   - Element name must be the image name in the list : iconSystem, iconUpdates, iconControllers, iconGames, iconUI, iconSound, iconNetwork, iconScraper, iconAdvanced, iconQuit, iconRetroachievements, iconKodi, iconRestart, iconShutdown, iconFastShutdown
 
-RETROSTATION - The icons of the program are in one font, with the names of [Remix Icon](https://remixicon.com), and any image of a theme can be one of the ones it has: `:/icons/<name>.svg` (`tools/icons` and `tools/make_icon_font.py` say which ones). They are white, to be tinted. In the texts, the icons of Font Awesome are still there for the codes that this font does not have.
+RETROSTATION - The icons of the program are in one font, with the names of [Remix Icon](https://remixicon.com), and any image of a theme can be one of the ones it has: `:/icons/<name>.svg` (their drawings are in `tools/icons`, and `tools/make_icon_font.py` makes the font from them). They are white, to be tinted. In the texts, the icons of Font Awesome are still there for the codes that this font does not have.
 
 RETROSTATION - The dock of the Home screen draws its four icons from this element too (they are tinted with the color of the menu text, so a white or single-color icon is best): `iconDockApps`, `iconDockLibrary`, `iconDockSettings` and `iconDockPower`. A theme that does not define them gets the ones of the application, and an EmulationStation that does not know them ignores them, so the same theme works with both.
 

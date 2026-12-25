@@ -35,6 +35,9 @@ Open Sans font
 Remix Icon (the icons, resources/icons; Apache License 2.0, version 4.7.0)
 	https://remixicon.com
 
+Simple Icons (the icon of Android; CC0 1.0)
+	https://simpleicons.org
+
 Lucide (the icon of the wired network, changed; ISC License)
 	https://lucide.dev
 

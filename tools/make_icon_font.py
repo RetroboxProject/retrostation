@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Write the font of the icons (resources/icons/icons.ttf).
+"""Write the font of the icons (resources/icons/icons.ttf) from the SVG files in tools/icons.
 
-It has the icons that the sources name (":/icons/NAME.svg", see es-core/src/resources/IconFont.h),
-found by the names of their glyphs, and the ones that are written in the texts, with the codes that
-Font Awesome gave them, which the themes know too. They are of Remix Icon, but the ones in
-tools/icons. To use another icon, name it in the sources and run this again.
+To change an icon, edit its file and run this again. To use another one, name it in the sources
+(":/icons/NAME.svg", see es-core/src/resources/IconFont.h) or in CODES, and run this: if there is
+no file with that name, it is brought from Remix Icon. What nothing names is left out of the font.
 
-The square of an icon is as large as the font, and a little under the line of the letters.
+CODES has the icons that are written in the texts, with the codes that Font Awesome gave them, which
+the themes know too. The square of an icon is as large as the font, and a little under the line of
+the letters. Only the shapes count: the font has no colors.
 
 Needs fontTools, skia-pathops and picosvg. Usage: make_icon_font.py
 """
@@ -27,7 +28,7 @@ from fontTools.svgLib.path import parse_path
 from picosvg.svg import SVG
 
 ROOT = Path(__file__).resolve().parent.parent
-OWN = ROOT / "tools" / "icons"
+ICONS = ROOT / "tools" / "icons"
 OUT = ROOT / "resources" / "icons" / "icons.ttf"
 
 # The last one with the Apache License 2.0: the ones after it are not free software
@@ -132,18 +133,18 @@ def used():
     return names
 
 
-def remix():
-    """The icons of Remix Icon: their names and what draws them."""
+def bring(names):
+    """Bring these icons from Remix Icon to the folder."""
+    print("From Remix Icon:", ", ".join(names))
     with urllib.request.urlopen(REMIX) as answer:
         data = answer.read()
     if hashlib.sha256(data).hexdigest() != REMIX_SHA256:
         sys.exit("The package of Remix Icon is not the one that was expected")
     with tarfile.open(fileobj=io.BytesIO(data)) as package:
-        return {
-            Path(member.name).stem: package.extractfile(member).read().decode()
-            for member in package
-            if member.name.endswith(".svg") and "/icons/" in member.name
-        }
+        for member in package:
+            path = Path(member.name)
+            if path.suffix == ".svg" and path.stem in names and "/icons/" in member.name:
+                (ICONS / path.name).write_bytes(package.extractfile(member).read())
 
 
 def glyph(text):
@@ -161,15 +162,15 @@ def glyph(text):
 
 def main():
     """Write the font."""
-    icons = remix()
-    icons.update((path.stem, path.read_text(encoding="utf-8")) for path in OWN.glob("*.svg"))
     names = sorted(used() | set(CODES.values()))
-    missing = [name for name in names if name not in icons]
-    if missing:
-        sys.exit("There is no " + ", ".join(missing))
+    files = {name: ICONS / f"{name}.svg" for name in names}
+    if absent := [name for name in names if not files[name].exists()]:
+        bring(absent)
+    if absent := [name for name in names if not files[name].exists()]:
+        sys.exit("There is no " + ", ".join(absent))
 
     glyphs = {".notdef": TTGlyphPen(None).glyph()}
-    glyphs.update((name, glyph(icons[name])) for name in names)
+    glyphs.update((name, glyph(files[name].read_text(encoding="utf-8"))) for name in names)
 
     font = FontBuilder(EM, isTTF=True)
     font.setupGlyphOrder(list(glyphs))
