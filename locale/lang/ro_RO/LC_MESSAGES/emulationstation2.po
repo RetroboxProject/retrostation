@@ -3540,11 +3540,11 @@ msgstr "OPTIMIZEAZĂ NECESARUL DE VRAM PENTRU VIDEO"
 msgid "USE FILESYSTEM CACHE"
 msgstr "FOLOSEȘTE CACHE SISTEM DE FIȘIERE"
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "OPȚIUNI DEZVOLTATOR"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "ESTE NECESARĂ O REPORNIRE PENTRU A APLICA NOUA CONFIGURAȚIE"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "OPȚIUNI DEZVOLTATOR"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3617,9 +3617,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Dorești să continui?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3762,13 +3759,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "VEZI MANUALUL"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

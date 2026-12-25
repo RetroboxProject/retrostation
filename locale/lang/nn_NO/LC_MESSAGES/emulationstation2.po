@@ -3494,10 +3494,10 @@ msgstr ""
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
-msgid "FRONTEND DEVELOPER OPTIONS"
+msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr ""
 
-msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
+msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr ""
 
 msgid "LANGUAGE OF THE SYSTEM"
@@ -3560,9 +3560,6 @@ msgid ""
 msgstr ""
 
 msgid "Do you want to proceed?"
-msgstr ""
-
-msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "KODI INTEGRATION"
@@ -3701,13 +3698,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr ""
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

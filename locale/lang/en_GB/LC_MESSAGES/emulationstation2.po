@@ -3520,11 +3520,11 @@ msgstr "OPTIMISE VIDEO VRAM USAGE"
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "FRONTEND DEVELOPER OPTIONS"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "FRONTEND DEVELOPER OPTIONS"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3590,9 +3590,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Do you want to proceed?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3730,13 +3727,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "VIEW USER MANUAL"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

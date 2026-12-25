@@ -783,6 +783,11 @@ void GuiMenu::addDeveloperOptimizationSettings(GuiSettings* s)
 	s->addSwitch(_("USE FILESYSTEM CACHE"), "UseFileCache", true, [s] { Utils::FileSystem::FileSystemCache::reset(); });
 }
 
+void GuiMenu::askForReboot(Window* window)
+{
+	window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
+}
+
 void GuiMenu::openDeveloperSettings()
 {
 	Window *window = mWindow;
@@ -798,7 +803,7 @@ void GuiMenu::openDeveloperSettings()
 	s->onFinalize([s, window]
 	{
 		if (s->getVariable("reboot"))
-			window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
+			askForReboot(window);
 
 		if (s->getVariable("reloadGames"))
 			ViewController::reloadAllGames(window, false);
@@ -947,7 +952,7 @@ void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
 	if (!system->hasSelection())
 		system->add(languageName(current), current, true);
 
-	s->addWithLabel(_("LANGUAGE OF THE SYSTEM"), system);
+	s->addWithLabel(_("LANGUAGE OF THE SYSTEM"), system, false, nullptr, ":/icons/translate-2.svg");
 	s->addSaveFunc([window, system, s]
 	{
 		if (!system->changed())
@@ -962,11 +967,12 @@ void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
 #endif
 }
 
-void GuiMenu::addKeyboardSettings(GuiSettings* s)
+// (in a menu of its own: its lists take a while to be read)
+void GuiMenu::openKeyboardSettings(Window* window)
 {
-	Window* window = mWindow;
-
 #if !WIN32
+	auto s = new GuiSettings(window, _("KEYBOARD"));
+
 	const std::string keyboardCmd = ApiSystem::getInstance()->getRetroboxSystemCommand() + " keyboard";
 
 	std::string curLayout = "us";
@@ -1032,10 +1038,8 @@ void GuiMenu::addKeyboardSettings(GuiSettings* s)
 		keyboard_variant->invalidate();
 	});
 
-	std::string kbHelpText = _("Select the physical keyboard layout. A reboot may be required for changes to take full effect.");
-
-	s->addWithDescription(_("KEYBOARD LAYOUT"), kbHelpText, keyboard_layout);
-	s->addWithDescription(_("KEYBOARD VARIANT"), kbHelpText, keyboard_variant);
+	s->addWithDescription(_("KEYBOARD LAYOUT"), _("Select the physical keyboard layout. A reboot may be required for changes to take full effect."), keyboard_layout);
+	s->addWithLabel(_("KEYBOARD VARIANT"), keyboard_variant);
 
 	s->addSaveFunc([keyboard_layout, keyboard_variant, s, window] {
 		if (keyboard_layout->changed() || keyboard_variant->changed())
@@ -1051,6 +1055,13 @@ void GuiMenu::addKeyboardSettings(GuiSettings* s)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
 		}
 	});
+	s->onFinalize([s, window]
+	{
+		if (s->getVariable("reboot"))
+			askForReboot(window);
+	});
+
+	window->pushGui(s);
 #endif
 }
 
@@ -1199,17 +1210,6 @@ void GuiMenu::addGeneralSettings(GuiSettings* s)
 	});
 }
 
-// The page to set what is hard to type with a controller from a phone (its QR code): only where retrobox-system-settings
-// is, which opens the page's port in the firewall
-void GuiMenu::addMobileConfigSettings(GuiSettings* s)
-{
-	if (!GuiMobileConfig::isAvailable())
-		return;
-
-	Window* window = mWindow;
-	s->addEntry(_("CONFIGURE FROM YOUR PHONE"), true, [window] { GuiMobileConfig::show(window); });
-}
-
 void GuiMenu::addKodiSettings(GuiSettings* s)
 {
 	// KODI: the app Kodi.kodi of the apps is made (or deleted) when Retrobox starts
@@ -1255,7 +1255,7 @@ void GuiMenu::addBrightnessSettings(GuiSettings* s)
 	    if(n > 1) {
 	      lnstr = " " + std::to_string(n);
 	    }
-	    s->addWithLabel(_("BRIGHTNESS") + lnstr, brightnessComponent);
+	    s->addWithLabel(_("BRIGHTNESS") + lnstr, brightnessComponent, false, nullptr, ":/icons/sun-fill.svg");
 	  }
 	}
 
@@ -1361,8 +1361,8 @@ void GuiMenu::addDisplaySettings(GuiSettings* s)
 			populateModes(newOutput, "auto");
 		});
 
-		s->addWithDescription(_("VIDEO OUTPUT"), _("Sets the main screen. The other screens are turned off."), display_output);
-		s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. The session restarts to apply it."), display_mode);
+		s->addWithDescription(_("VIDEO OUTPUT"), _("Sets the main screen. The other screens are turned off."), display_output, nullptr, ":/icons/tv-2-fill.svg", false, true);
+		s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. The session restarts to apply it."), display_mode, nullptr, ":/icons/aspect-ratio-fill.svg", false, true);
 		s->addSaveFunc([display_output, display_mode, curOutput, curMode, s, window]
 		{
 			std::string newOutput = display_output->getSelected();
@@ -1837,8 +1837,6 @@ void GuiMenu::openGeneralSettings()
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::PDFEXTRACTION) && Utils::FileSystem::exists(Paths::getUserManualPath()))
 		s->addEntry(_("VIEW USER MANUAL"), false, [window] { GuiImageViewer::showPdf(window, Paths::getUserManualPath()); });
 
-	addMobileConfigSettings(s);
-
 	s->addGroup(_("OPTIONS"));
 	addLanguageSettings(s);
 	addGeneralSettings(s);
@@ -1867,22 +1865,24 @@ void GuiMenu::openSystemSettings()
 
 	auto s = new GuiSettings(mWindow, _("SYSTEM SETTINGS"));
 
-	s->addGroup(_("CONNECTIONS"));
+	s->addGroup(_("CONNECTIONS AND DEVICES"));
 #if defined(HAVE_NETWORKMANAGER)
 	if (NetworkManager::isAvailable())
-		s->addEntry(_("NETWORK SETTINGS"), true, [window] { window->pushGui(new GuiNetworkSettings(window)); });
+		s->addEntry(_("NETWORK SETTINGS"), true, [window] { window->pushGui(new GuiNetworkSettings(window)); }, ":/icons/signal-wifi-fill.svg");
 #endif
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
-		s->addEntry(_("BLUETOOTH SETTINGS"), true, [window] { GuiControllersSettings::openBluetoothSettings(window); });
+		s->addEntry(_("BLUETOOTH SETTINGS"), true, [window] { GuiControllersSettings::openBluetoothSettings(window); }, ":/icons/bluetooth-fill.svg");
+	s->addEntry(_("KEYBOARD"), true, [window] { openKeyboardSettings(window); }, ":/icons/keyboard-box-fill.svg");
+	if (GuiMobileConfig::isAvailable()) // (what is hard to type with a controller)
+		s->addEntry(_("CONFIGURE FROM YOUR PHONE"), true, [window] { GuiMobileConfig::show(window); }, ":/icons/smartphone-fill.svg");
 
 	s->addGroup(_("SCREEN"));
 	addDisplaySettings(s);
 	addBrightnessSettings(s);
 
-	s->addGroup(_("REGION AND KEYBOARD"));
-	s->addEntry(_("DATE AND TIME"), true, [window] { openDateSettings(window); });
+	s->addGroup(_("TIME AND LANGUAGE"));
+	s->addEntry(_("DATE AND TIME"), true, [window] { openDateSettings(window); }, ":/icons/calendar-fill.svg");
 	addSystemLanguageSettings(s);
-	addKeyboardSettings(s);
 
 	s->addGroup(_("HARDWARE"));
 	addBootAndBiosSettings(s);
@@ -1910,7 +1910,7 @@ void GuiMenu::openSystemSettings()
 		}
 
 		if (s->getVariable("reboot") || s->getVariable("exitreboot"))
-			window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
+			askForReboot(window);
 	});
 
 	mWindow->pushGui(s);

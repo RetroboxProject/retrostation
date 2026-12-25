@@ -1115,7 +1115,7 @@ void GuiMenu::openUISettings()
 	s->onFinalize([s, menu, window]
 	{
 		if (s->getVariable("reboot"))
-			window->displayNotificationMessage(_U("\uF011  ") + _("REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"));
+			askForReboot(window);
 
 		if (s->getVariable("reloadCollections"))
 			CollectionSystemManager::get()->updateSystemsList();

@@ -3529,11 +3529,11 @@ msgstr "TỐI ƯU HÓA SỬ DỤNG VRAM CHO VIDEO"
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "TÙY CHỌN CHO LẬP TRÌNH VIÊN"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "KHỞI ĐỘNG LẠI ĐỂ ÁP DỤNG CẤU HÌNH MỚI"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "TÙY CHỌN CHO LẬP TRÌNH VIÊN"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3601,9 +3601,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Bạn có muốn tiếp tục?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3741,13 +3738,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "XEM HƯỚNG DẪN SỬ DỤNG"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

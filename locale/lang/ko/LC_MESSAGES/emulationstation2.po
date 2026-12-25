@@ -3517,11 +3517,11 @@ msgstr "비디오 VRAM 사용 최적화"
 msgid "USE FILESYSTEM CACHE"
 msgstr "파일 시스템 캐시 사용"
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "프론트엔드 개발자 옵션"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "새 구성을 적용하려면 재부팅이 필요함"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "프론트엔드 개발자 옵션"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3589,9 +3589,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "계속 진행할까요?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3733,13 +3730,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "사용자 매뉴얼 보기"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

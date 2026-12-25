@@ -3531,11 +3531,11 @@ msgstr "Optimalizovať využitie video VRAM"
 msgid "USE FILESYSTEM CACHE"
 msgstr "Použiť cache filesystému"
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "Vývojárske voľby frontendu"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "Na použitie zmien je potrebný reštart"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "Vývojárske voľby frontendu"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3601,9 +3601,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Chcete pokračovať?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3741,13 +3738,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "Zobraziť používateľskú príručku"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

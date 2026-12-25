@@ -3539,11 +3539,11 @@ msgstr "ОПТИМІЗУВАТИ ВИКОРИСТАННЯ VRAM ВІДЕО"
 msgid "USE FILESYSTEM CACHE"
 msgstr "ВИКОРИСТОВУВАТИ КЕШ ФАЙЛОВОЇ СИСТЕМИ"
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "ПАРАМЕТРИ РОЗРОБНИКА ІНТЕРФЕЙСУ"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "ДЛЯ ЗАСТОСУВАННЯ НОВОЇ КОНФІГУРАЦІЇ ПОТРІБНЕ ПЕРЕЗАВАНТАЖЕННЯ"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "ПАРАМЕТРИ РОЗРОБНИКА ІНТЕРФЕЙСУ"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3613,9 +3613,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Бажаєте продовжити?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3758,13 +3755,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "ПЕРЕГЛЯНУТИ ПОСІБНИК КОРИСТУВАЧА"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

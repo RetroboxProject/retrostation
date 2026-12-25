@@ -3571,11 +3571,11 @@ msgstr "OTIMIZAR UTILIZAÇÃO DE RAM GRÁFICA"
 msgid "USE FILESYSTEM CACHE"
 msgstr "USAR CACHE DO SISTEMA DE FICHEIROS"
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "OPÇÕES DE INTERFACE DO DESENVOLVEDOR"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "É NECESSÁRIO REINICIAR O SISTEMA PARA APLICAR A CONFIGURAÇÃO"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "OPÇÕES DE INTERFACE DO DESENVOLVEDOR"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "IDIOMA DO SISTEMA"
@@ -3646,9 +3646,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Queres continuar?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr "CONFIGURAR A PARTIR DO TELEMÓVEL"
 
 msgid "KODI INTEGRATION"
 msgstr "INTEGRAÇÃO COM O KODI"
@@ -3793,14 +3790,17 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "VISUALIZAR MANUAL DO UTILIZADOR"
 
-msgid "CONNECTIONS"
-msgstr "LIGAÇÕES"
+msgid "CONNECTIONS AND DEVICES"
+msgstr "LIGAÇÕES E DISPOSITIVOS"
+
+msgid "CONFIGURE FROM YOUR PHONE"
+msgstr "CONFIGURAR A PARTIR DO TELEMÓVEL"
 
 msgid "SCREEN"
 msgstr "ECRÃ"
 
-msgid "REGION AND KEYBOARD"
-msgstr "REGIÃO E TECLADO"
+msgid "TIME AND LANGUAGE"
+msgstr "HORA E IDIOMA"
 
 msgid "FORMAT DEVICE"
 msgstr "FORMATAR DISPOSITIVO"
@@ -6062,6 +6062,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d segundo atrás"
 msgstr[1] "%d segundos atrás"
+
+#~ msgid "CONNECTIONS"
+#~ msgstr "LIGAÇÕES"
+
+#~ msgid "REGION AND KEYBOARD"
+#~ msgstr "REGIÃO E TECLADO"
 
 #~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
 #~ msgstr "DEFINIÇÕES COMANDOS & BLUETOOTH"

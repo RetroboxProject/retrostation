@@ -3515,11 +3515,11 @@ msgstr "OPTIMOI VIDEOIDEN VIDEOMUISTIN KÄYTÖN"
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr "KÄYTTÖLIITTYMÄN KEHITTÄJÄASETUKSET"
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "UUDELLEEN KÄYNNISTYS VAADITAAN UUDEN KOKOONPANON KÄYTTÖÖN OTTAMISEKSI"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr "KÄYTTÖLIITTYMÄN KEHITTÄJÄASETUKSET"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3587,9 +3587,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Haluatko jatkaa?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3727,13 +3724,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr "NÄYTÄ OHJEKIRJA"
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"

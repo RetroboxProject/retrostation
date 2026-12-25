@@ -75,10 +75,10 @@ private:
         static void openDateSettings(Window* window, int cursor = 0);
         void addLanguageSettings(GuiSettings* s);
         void addSystemLanguageSettings(GuiSettings* s);
-        void addKeyboardSettings(GuiSettings* s);
+        static void openKeyboardSettings(Window* window);
+        static void askForReboot(Window* window);
         void addGeneralSettings(GuiSettings* s);
         void addKodiSettings(GuiSettings* s);
-        void addMobileConfigSettings(GuiSettings* s);
         void addBrightnessSettings(GuiSettings* s);
         void addDisplaySettings(GuiSettings* s);
         void addAudioSettings(GuiSettings* s);

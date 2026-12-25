@@ -3509,11 +3509,11 @@ msgstr "OPTIMEIDDIO FIDEOS MAE VRAM YN DEFNYDDIO"
 msgid "USE FILESYSTEM CACHE"
 msgstr ""
 
-msgid "FRONTEND DEVELOPER OPTIONS"
-msgstr ""
-
 msgid "REBOOT REQUIRED TO APPLY THE NEW CONFIGURATION"
 msgstr "GOFYNNIR I AILGYCHWYN Y SYSTEM I GADARNHAU'R FFURFWEDD NEWYDD"
+
+msgid "FRONTEND DEVELOPER OPTIONS"
+msgstr ""
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
@@ -3576,9 +3576,6 @@ msgstr ""
 
 msgid "Do you want to proceed?"
 msgstr "Ydych chi am barhau?"
-
-msgid "CONFIGURE FROM YOUR PHONE"
-msgstr ""
 
 msgid "KODI INTEGRATION"
 msgstr ""
@@ -3716,13 +3713,16 @@ msgstr ""
 msgid "VIEW USER MANUAL"
 msgstr ""
 
-msgid "CONNECTIONS"
+msgid "CONNECTIONS AND DEVICES"
+msgstr ""
+
+msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
 msgstr ""
 
-msgid "REGION AND KEYBOARD"
+msgid "TIME AND LANGUAGE"
 msgstr ""
 
 msgid "FORMAT DEVICE"
