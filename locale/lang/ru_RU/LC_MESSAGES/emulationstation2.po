@@ -392,6 +392,9 @@ msgstr "ЗАКРЫТИЕ ПРЕДЫДУЩЕЙ ИГРЫ..."
 msgid "CLOSING GAME..."
 msgstr "ЗАКРЫТИЕ ИГРЫ..."
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr "ОТКРЫТАЯ ИГРА НЕ ЗАКРЫЛАСЬ"
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr "ЗАКРЫТЬ ОТКРЫТОЕ ПРИЛОЖЕНИЕ?"
 
@@ -891,8 +894,8 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr "ДОСТУП К ИСТОРИИ ИСПОЛЬЗОВАНИЯ"
 
-msgid "To know how long a game was played and whether it is still open"
-msgstr "Чтобы знать, сколько времени играли в игру и открыта ли она ещё"
+msgid "To know how long each game was played"
+msgstr "Чтобы знать, сколько ты играл в каждую игру"
 
 msgid "INSTALL UPDATES"
 msgstr "УСТАНОВКА ОБНОВЛЕНИЙ"
@@ -1128,18 +1131,6 @@ msgstr "ПО ГОДУ ВЫПУСКА"
 
 msgid "SORT SYSTEMS"
 msgstr "СОРТИРОВКА СИСТЕМ"
-
-msgid "START ON SYSTEM"
-msgstr "СИСТЕМА ПО УМОЛЧАНИЮ"
-
-msgid "NONE"
-msgstr "НЕТ"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "ЗАПОМНИТЬ ПОСЛЕДНЮЮ"
-
-msgid "START ON GAMELIST"
-msgstr "НАЧИНАТЬ СО СПИСКА ИГР"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "ГРУППИРОВАТЬ СВОИ КОЛЛЕКЦИИ"
@@ -1380,35 +1371,8 @@ msgstr "РУЧНОЕ СОПРЯЖЕНИЕ BLUETOOTH УСТРОЙСТВ"
 msgid "NAVIGATION"
 msgstr "НАВИГАЦИЯ"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "ПЕРЕКЛЮЧЕНИЕ КНОПОК ПОДТВЕРЖДЕНИЯ И ОТМЕНЫ В EMULATIONSTATION"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
-msgstr ""
-"Меняет местами южную и восточную кнопки только в оболочке: в играх они "
-"остаются прежними."
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr "ОТКРЫВАТЬ НАСТРОЙКИ КНОПКОЙ SELECT"
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-"Start открывает параметры экрана. Если отключить, будет наоборот, как в "
-"Batocera."
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "ДОСТУП К ПАРАМЕТРАМ ИГРЫ СЕВЕРНОЙ КНОПКОЙ"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Поменять нажатие северной кнопки (сохранения) и удержание южной (параметры "
-"игры)"
+msgid "What the buttons do in the frontend, and where it starts."
+msgstr "Что делают кнопки в оболочке и с чего она начинается."
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "УПРАВЛЯТЬ EMULATIONSTATION ТОЛЬКО ПЕРВЫМ КОНТРОЛЛЕРОМ"
@@ -1620,6 +1584,9 @@ msgstr "НАЖАТИЕ ПРАВОГО СТИКА"
 
 msgid "HOTKEY"
 msgstr "ГОРЯЧАЯ КНОПКА"
+
+msgid "NONE"
+msgstr "НЕТ"
 
 msgid "DEFAULT"
 msgstr "ПО УМОЛЧАНИЮ"
@@ -3323,12 +3290,6 @@ msgstr "ИНТЕРФЕЙС"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "АНИМАЦИЯ КАРУСЕЛИ"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "БЫСТРОЕ ПЕРЕКЛЮЧЕНИЕ СИСТЕМ"
-
-msgid "QUICK JUMP LETTER"
-msgstr "QUICK JUMP LETTER"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "СКРЫТЬ EMULATIONSTATION ПРИ ЗАПУСКЕ ИГРЫ"
 
@@ -3724,6 +3685,94 @@ msgstr "НАСТРОЙКА ТЕМЫ"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "СБРОСИТЬ НАСТРОЙКИ"
 
+msgid "START IN"
+msgstr "НАЧИНАТЬ С"
+
+msgid "home"
+msgstr "home"
+
+msgid "library"
+msgstr "библиотека"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "ПРИ СВОРАЧИВАНИИ ПЕРЕХОДИТЬ В"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+"То, что ты видишь, когда выходишь из игры или приложения, не закрывая их."
+
+msgid "now playing"
+msgstr "сейчас запущено"
+
+msgid "LIBRARY"
+msgstr "БИБЛИОТЕКА"
+
+msgid "START ON SYSTEM"
+msgstr "СИСТЕМА ПО УМОЛЧАНИЮ"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "ЗАПОМНИТЬ ПОСЛЕДНЮЮ"
+
+msgid "START ON GAMELIST"
+msgstr "НАЧИНАТЬ СО СПИСКА ИГР"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr "ОТКРЫВАТЬ ИНФОРМАЦИЮ ОБ ИГРЕ КНОПКОЙ A"
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+"A показывает информацию об игре с кнопкой запуска, а не запускает её сразу. "
+"Удерживай A, чтобы открыть настройки"
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr "СМЕНА КОНСОЛИ КНОПКАМИ ВЛЕВО И ВПРАВО"
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr "В списках игр, не возвращаясь к консолям. L2 и R2 тоже это делают."
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr "ПЕРЕХОД К ДРУГОЙ БУКВЕ КНОПКАМИ L2 И R2"
+
+msgid "In the lists of games, instead of changing console."
+msgstr "В списках игр, вместо смены консоли."
+
+msgid "BUTTONS"
+msgstr "КНОПКИ"
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "ПЕРЕКЛЮЧЕНИЕ КНОПОК ПОДТВЕРЖДЕНИЯ И ОТМЕНЫ В EMULATIONSTATION"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+"Меняет местами южную и восточную кнопки только в оболочке: в играх они "
+"остаются прежними."
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "ОТКРЫВАТЬ НАСТРОЙКИ КНОПКОЙ SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start открывает параметры экрана. Если отключить, будет наоборот, как в "
+"Batocera."
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "ДОСТУП К ПАРАМЕТРАМ ИГРЫ СЕВЕРНОЙ КНОПКОЙ"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Поменять нажатие северной кнопки (сохранения) и удержание южной (параметры "
+"игры)"
+
 msgid "APPEARANCE"
 msgstr "ВНЕШНИЙ ВИД"
 
@@ -3763,25 +3812,6 @@ msgstr "авто"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "АНИМАЦИЯ ЗАПУСКА ИГРЫ"
-
-msgid "START IN"
-msgstr "НАЧИНАТЬ С"
-
-msgid "home"
-msgstr "home"
-
-msgid "library"
-msgstr "библиотека"
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr "ПРИ СВОРАЧИВАНИИ ПЕРЕХОДИТЬ В"
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-"То, что ты видишь, когда выходишь из игры или приложения, не закрывая их."
-
-msgid "now playing"
-msgstr "сейчас запущено"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
@@ -3843,16 +3873,6 @@ msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Игнорует 'The' и 'A', если они находятся в начале."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr "ОТКРЫВАТЬ ИНФОРМАЦИЮ ОБ ИГРЕ КНОПКОЙ A"
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-"A показывает информацию об игре с кнопкой запуска, а не запускает её сразу. "
-"Удерживай A, чтобы открыть настройки"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "СТРОКА ЗАГОЛОВКА В СВЕДЕНИЯХ ОБ ИГРЕ"
@@ -4346,9 +4366,6 @@ msgstr "СОПРЯЧЬ ЭТО УСТРОЙСТВО"
 
 msgid "ENTER A PAIRING CODE"
 msgstr "ВВЕСТИ КОД СОПРЯЖЕНИЯ"
-
-msgid "LIBRARY"
-msgstr "БИБЛИОТЕКА"
 
 msgid "PAUSED"
 msgstr "ПРИОСТАНОВЛЕНО"
@@ -5239,9 +5256,6 @@ msgstr "РЕДАКТИРОВАНИЕ ПЛИТОК"
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr "НА HOME УЖЕ ЕСТЬ ПЛИТКА ДЛЯ ЭТОГО"
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr "ЭТУ ПЛИТКУ НЕЛЬЗЯ УБРАТЬ"
-
 msgid "CHANGE THE PICTURE"
 msgstr "СМЕНИТЬ ИЗОБРАЖЕНИЕ"
 
@@ -5338,8 +5352,9 @@ msgstr "ЦИФРОВЫЕ ЧАСЫ"
 msgid "ANALOG CLOCK"
 msgstr "АНАЛОГОВЫЕ ЧАСЫ"
 
-msgid "CONTINUE PLAYING"
-msgstr "ПРОДОЛЖИТЬ ИГРУ"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
+msgstr "НУЖЕН РЕЖИМ ROOT: БЕЗ НЕГО ANDROID НЕ СООБЩАЕТ, КАКАЯ ИГРА ОТКРЫТА"
 
 msgid "WIDGETS OF ANDROID"
 msgstr "ВИДЖЕТЫ ANDROID"
@@ -5553,9 +5568,6 @@ msgstr "ИГРА НЕДОСТУПНА"
 
 msgid "THE RUNNING APP DID NOT QUIT"
 msgstr "ОТКРЫТОЕ ПРИЛОЖЕНИЕ НЕ ЗАКРЫЛОСЬ"
-
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "ОТКРЫТАЯ ИГРА НЕ ЗАКРЫЛАСЬ"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -5988,6 +6000,21 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "To know how long a game was played and whether it is still open"
+#~ msgstr "Чтобы знать, сколько времени играли в игру и открыта ли она ещё"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "БЫСТРОЕ ПЕРЕКЛЮЧЕНИЕ СИСТЕМ"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "QUICK JUMP LETTER"
+
+#~ msgid "THIS TILE CANNOT BE REMOVED"
+#~ msgstr "ЭТУ ПЛИТКУ НЕЛЬЗЯ УБРАТЬ"
+
+#~ msgid "CONTINUE PLAYING"
+#~ msgstr "ПРОДОЛЖИТЬ ИГРУ"
 
 #~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
 #~ msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ ВЫБОР ПАПКИ"

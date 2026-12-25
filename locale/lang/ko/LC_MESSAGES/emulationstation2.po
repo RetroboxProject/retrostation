@@ -386,6 +386,9 @@ msgstr ""
 msgid "CLOSING GAME..."
 msgstr ""
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr ""
 
@@ -879,7 +882,7 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr ""
 
-msgid "To know how long a game was played and whether it is still open"
+msgid "To know how long each game was played"
 msgstr ""
 
 msgid "INSTALL UPDATES"
@@ -1110,18 +1113,6 @@ msgstr "출시 년도 순"
 
 msgid "SORT SYSTEMS"
 msgstr "시스템 정렬"
-
-msgid "START ON SYSTEM"
-msgstr "시스템에서 시작"
-
-msgid "NONE"
-msgstr "없음"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "최근 선택 복구"
-
-msgid "START ON GAMELIST"
-msgstr "게임목록에서 시작"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "커스텀 컬렉션 그룹"
@@ -1362,31 +1353,8 @@ msgstr "수동으로 블루투스 장치 페어링"
 msgid "NAVIGATION"
 msgstr "네비게이션"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "에뮬레이션스테이션에서 확인 / 취소 버튼 전환"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
+msgid "What the buttons do in the frontend, and where it starts."
 msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "위쪽 버튼으로 게임 옵션 열기"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"저장상태를 위해 위쪽 버튼(상태저장)을 짧게 누르고게임 옵션을 위해 아래 버튼"
-"(게임 옵션)을 길게 눌러 변경"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "첫 번째 조이스틱으로만 에뮬레이션스테이션 제어"
@@ -1597,6 +1565,9 @@ msgstr "오른쪽 스틱 누르기"
 
 msgid "HOTKEY"
 msgstr "단축키"
+
+msgid "NONE"
+msgstr "없음"
 
 msgid "DEFAULT"
 msgstr "기본"
@@ -3281,12 +3252,6 @@ msgstr "사용자 인터페이스"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "회전메뉴 화면전환"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "빠른 시스템 선택"
-
-msgid "QUICK JUMP LETTER"
-msgstr "빠른 점프 문자"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "게임 실행 시 에뮬레이션스테이션 숨기기"
 
@@ -3681,6 +3646,87 @@ msgstr "테마 구성"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "커스텀 재설정"
 
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "START ON SYSTEM"
+msgstr "시스템에서 시작"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "최근 선택 복구"
+
+msgid "START ON GAMELIST"
+msgstr "게임목록에서 시작"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "BUTTONS"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "에뮬레이션스테이션에서 확인 / 취소 버튼 전환"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "위쪽 버튼으로 게임 옵션 열기"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"저장상태를 위해 위쪽 버튼(상태저장)을 짧게 누르고게임 옵션을 위해 아래 버튼"
+"(게임 옵션)을 길게 눌러 변경"
+
 msgid "APPEARANCE"
 msgstr "모양"
 
@@ -3720,24 +3766,6 @@ msgstr "자동"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "게임 실행 전환"
-
-msgid "START IN"
-msgstr ""
-
-msgid "home"
-msgstr ""
-
-msgid "library"
-msgstr ""
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "빠른 스크롤 중 게임 미디어"
@@ -3797,14 +3825,6 @@ msgstr "정렬 시 주요 항목 무시"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "'The', 'A' 관사를 무시합니다."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4287,9 +4307,6 @@ msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
 msgstr ""
 
 msgid "PAUSED"
@@ -5170,9 +5187,6 @@ msgstr ""
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr ""
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
-
 msgid "CHANGE THE PICTURE"
 msgstr ""
 
@@ -5269,7 +5283,8 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
 msgstr ""
 
 msgid "WIDGETS OF ANDROID"
@@ -5477,9 +5492,6 @@ msgid "THE GAME IS NOT AVAILABLE"
 msgstr ""
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
-
-msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
 msgid ""
@@ -5897,6 +5909,12 @@ msgstr[0] "%d 분 전"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 초 전"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "빠른 시스템 선택"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "빠른 점프 문자"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "설치/제거할 컨텐츠 선택"

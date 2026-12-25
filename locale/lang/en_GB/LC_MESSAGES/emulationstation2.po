@@ -385,6 +385,9 @@ msgstr ""
 msgid "CLOSING GAME..."
 msgstr ""
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr ""
 
@@ -880,7 +883,7 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr ""
 
-msgid "To know how long a game was played and whether it is still open"
+msgid "To know how long each game was played"
 msgstr ""
 
 msgid "INSTALL UPDATES"
@@ -1111,18 +1114,6 @@ msgstr "BY RELEASE YEAR"
 
 msgid "SORT SYSTEMS"
 msgstr "SORT SYSTEMS"
-
-msgid "START ON SYSTEM"
-msgstr "START ON SYSTEM"
-
-msgid "NONE"
-msgstr "NONE"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "RESTORE LAST SELECTED"
-
-msgid "START ON GAMELIST"
-msgstr "START ON GAMELIST"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "GROUP CUSTOM COLLECTIONS"
@@ -1363,31 +1354,8 @@ msgstr "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgid "NAVIGATION"
 msgstr "NAVIGATION"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
+msgid "What the buttons do in the frontend, and where it starts."
 msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
@@ -1598,6 +1566,9 @@ msgstr ""
 
 msgid "HOTKEY"
 msgstr ""
+
+msgid "NONE"
+msgstr "NONE"
 
 msgid "DEFAULT"
 msgstr "DEFAULT"
@@ -3284,12 +3255,6 @@ msgstr "USER INTERFACE"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CAROUSEL TRANSITIONS"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "QUICK SYSTEM SELECT"
-
-msgid "QUICK JUMP LETTER"
-msgstr ""
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 
@@ -3677,6 +3642,87 @@ msgstr "THEME CONFIGURATION"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "RESET CUSTOMISATIONS"
 
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "START ON SYSTEM"
+msgstr "START ON SYSTEM"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "RESTORE LAST SELECTED"
+
+msgid "START ON GAMELIST"
+msgstr "START ON GAMELIST"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "BUTTONS"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+
 msgid "APPEARANCE"
 msgstr "APPEARANCE"
 
@@ -3716,24 +3762,6 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "GAME LAUNCH TRANSITION"
-
-msgid "START IN"
-msgstr ""
-
-msgid "home"
-msgstr ""
-
-msgid "library"
-msgstr ""
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "GAME MEDIAS DURING FAST SCROLLING"
@@ -3793,14 +3821,6 @@ msgstr "IGNORE LEADING ARTICLES WHEN SORTING"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignore 'The' and 'A' if at the start."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4284,9 +4304,6 @@ msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
 msgstr ""
 
 msgid "PAUSED"
@@ -5167,9 +5184,6 @@ msgstr ""
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr ""
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
-
 msgid "CHANGE THE PICTURE"
 msgstr ""
 
@@ -5266,7 +5280,8 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
 msgstr ""
 
 msgid "WIDGETS OF ANDROID"
@@ -5477,9 +5492,6 @@ msgid "THE GAME IS NOT AVAILABLE"
 msgstr ""
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
-
-msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
 msgid ""
@@ -5906,6 +5918,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d second ago"
 msgstr[1] "%d seconds ago"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "QUICK SYSTEM SELECT"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "SELECT CONTENT TO INSTALL/REMOVE"

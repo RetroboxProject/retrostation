@@ -390,6 +390,9 @@ msgstr ""
 msgid "CLOSING GAME..."
 msgstr ""
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr ""
 
@@ -885,7 +888,7 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr ""
 
-msgid "To know how long a game was played and whether it is still open"
+msgid "To know how long each game was played"
 msgstr ""
 
 msgid "INSTALL UPDATES"
@@ -1116,18 +1119,6 @@ msgstr "THEO NĂM PHÁT HÀNH"
 
 msgid "SORT SYSTEMS"
 msgstr "SẮP XẾP THEO HỆ THỐNG"
-
-msgid "START ON SYSTEM"
-msgstr "BẮT ĐẦU TRÊN HỆ THỐNG"
-
-msgid "NONE"
-msgstr "KHÔNG CÓ"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "KHÔI PHỤC LỰA CHỌN GẦN NHẤT"
-
-msgid "START ON GAMELIST"
-msgstr "BẮT ĐẦU TRÊN DANH SÁCH TRÒ CHƠI"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "NHÓM BỘ SƯU TẬP TÙY CHỈNH"
@@ -1368,31 +1359,8 @@ msgstr "KẾT NỐI THIẾT BỊ BLUETOOTH THỦ CÔNG"
 msgid "NAVIGATION"
 msgstr "ĐIỀU HƯỚNG"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "CHUYỂN ĐỔI NÚT XÁC NHẬN VÀ HỦY TRONG TRÌNH GIẢ LẬP"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
+msgid "What the buttons do in the frontend, and where it starts."
 msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "TRUY CẬP TÙY CHỌN TRÒ CHƠI BẰNG PHÍM HƯỚNG BẮC"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Chuyển đổi thành giữ ngắn phím Bắc để truy cập Lưu game và giữ dài phím Nam "
-"để truy cập Tùy chọn game"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "CHỈ TAY CẦM 1 CÓ THỂ ĐIỀU KHIỂN HỆ THỐNG"
@@ -1603,6 +1571,9 @@ msgstr ""
 
 msgid "HOTKEY"
 msgstr ""
+
+msgid "NONE"
+msgstr "KHÔNG CÓ"
 
 msgid "DEFAULT"
 msgstr "MẶC ĐỊNH"
@@ -3293,12 +3264,6 @@ msgstr "GIAO DIỆN NGƯỜI DÙNG"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CHUYỂN ĐỔI CAROUSEL"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "HỆ THỐNG LỰA CHỌN NHANH"
-
-msgid "QUICK JUMP LETTER"
-msgstr "QUICK JUMP LETTER"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ẨN TRÌNH GIẢ LẬP KHI CHẠY TRÒ CHƠI"
 
@@ -3689,6 +3654,87 @@ msgstr "CẤU HÌNH GIAO DIỆN"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "THIẾT LẬP LẠI TÙY CHỈNH"
 
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "START ON SYSTEM"
+msgstr "BẮT ĐẦU TRÊN HỆ THỐNG"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "KHÔI PHỤC LỰA CHỌN GẦN NHẤT"
+
+msgid "START ON GAMELIST"
+msgstr "BẮT ĐẦU TRÊN DANH SÁCH TRÒ CHƠI"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "BUTTONS"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "CHUYỂN ĐỔI NÚT XÁC NHẬN VÀ HỦY TRONG TRÌNH GIẢ LẬP"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "TRUY CẬP TÙY CHỌN TRÒ CHƠI BẰNG PHÍM HƯỚNG BẮC"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Chuyển đổi thành giữ ngắn phím Bắc để truy cập Lưu game và giữ dài phím Nam "
+"để truy cập Tùy chọn game"
+
 msgid "APPEARANCE"
 msgstr "GIAO DIỆN"
 
@@ -3728,24 +3774,6 @@ msgstr "tự động"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "CHUYỂN CẢNH CHẠY TRÒ CHƠI"
-
-msgid "START IN"
-msgstr ""
-
-msgid "home"
-msgstr ""
-
-msgid "library"
-msgstr ""
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIA TRÒ CHƠI KHI CUỘN NHANH"
@@ -3805,14 +3833,6 @@ msgstr "BỎ QUA BÀI VIẾT HÀNG ĐẦU KHI SẮP XẾP"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Bỏ qua 'The' và 'A' nếu ở đầu."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4299,9 +4319,6 @@ msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
 msgstr ""
 
 msgid "PAUSED"
@@ -5181,9 +5198,6 @@ msgstr ""
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr ""
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
-
 msgid "CHANGE THE PICTURE"
 msgstr ""
 
@@ -5280,7 +5294,8 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
 msgstr ""
 
 msgid "WIDGETS OF ANDROID"
@@ -5488,9 +5503,6 @@ msgid "THE GAME IS NOT AVAILABLE"
 msgstr ""
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
-
-msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
 msgid ""
@@ -5908,6 +5920,12 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "HỆ THỐNG LỰA CHỌN NHANH"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "QUICK JUMP LETTER"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "CHỌN NỘI DUNG ĐỂ CÀI ĐẶT/XÓA"

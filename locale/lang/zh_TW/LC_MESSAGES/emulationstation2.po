@@ -386,6 +386,9 @@ msgstr ""
 msgid "CLOSING GAME..."
 msgstr ""
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr ""
 
@@ -879,7 +882,7 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr ""
 
-msgid "To know how long a game was played and whether it is still open"
+msgid "To know how long each game was played"
 msgstr ""
 
 msgid "INSTALL UPDATES"
@@ -1110,18 +1113,6 @@ msgstr "依發行年分"
 
 msgid "SORT SYSTEMS"
 msgstr "遊戲平台排序"
-
-msgid "START ON SYSTEM"
-msgstr "啟動至遊戲平台"
-
-msgid "NONE"
-msgstr "無"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "恢復最後選擇的"
-
-msgid "START ON GAMELIST"
-msgstr "啟動至遊戲清單"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "群組化自訂合輯"
@@ -1362,29 +1353,8 @@ msgstr "手動配對藍牙裝置"
 msgid "NAVIGATION"
 msgstr "導覽"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "在 EMULATIONSTATION 中調換確認鍵與取消鍵"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
+msgid "What the buttons do in the frontend, and where it starts."
 msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "透過北功能鍵存取遊戲選項"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr "調換北功能鍵（即時存檔）與長按南功能鍵（遊戲選項）的按鍵功能"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "僅透過第一支遊戲搖桿操作 EMULATIONSTATION"
@@ -1594,6 +1564,9 @@ msgstr ""
 
 msgid "HOTKEY"
 msgstr ""
+
+msgid "NONE"
+msgstr "無"
 
 msgid "DEFAULT"
 msgstr "預設"
@@ -3269,12 +3242,6 @@ msgstr "使用者介面"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "循環轉場效果"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "快速遊戲平台選擇"
-
-msgid "QUICK JUMP LETTER"
-msgstr "快速跳到特定字母"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "執行遊戲時隱藏 EMULATIONSTATION"
 
@@ -3660,6 +3627,85 @@ msgstr "佈景主題設定"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "重設自定義選項"
 
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "START ON SYSTEM"
+msgstr "啟動至遊戲平台"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "恢復最後選擇的"
+
+msgid "START ON GAMELIST"
+msgstr "啟動至遊戲清單"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "BUTTONS"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "在 EMULATIONSTATION 中調換確認鍵與取消鍵"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "透過北功能鍵存取遊戲選項"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr "調換北功能鍵（即時存檔）與長按南功能鍵（遊戲選項）的按鍵功能"
+
 msgid "APPEARANCE"
 msgstr "外觀"
 
@@ -3699,24 +3745,6 @@ msgstr "自動"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "遊戲啟動過場"
-
-msgid "START IN"
-msgstr ""
-
-msgid "home"
-msgstr ""
-
-msgid "library"
-msgstr ""
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "快速滾動時的遊戲媒體"
@@ -3776,14 +3804,6 @@ msgstr "排序時忽略冠詞"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "如果 'The' 和 'A' 在最前面則忽略它們。"
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4265,9 +4285,6 @@ msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
 msgstr ""
 
 msgid "PAUSED"
@@ -5147,9 +5164,6 @@ msgstr ""
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr ""
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
-
 msgid "CHANGE THE PICTURE"
 msgstr ""
 
@@ -5246,7 +5260,8 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
 msgstr ""
 
 msgid "WIDGETS OF ANDROID"
@@ -5454,9 +5469,6 @@ msgid "THE GAME IS NOT AVAILABLE"
 msgstr ""
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
-
-msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
 msgid ""
@@ -5872,6 +5884,12 @@ msgstr[0] "%d 分鐘前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 幾秒前"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "快速遊戲平台選擇"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "快速跳到特定字母"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "選擇要安裝或移除的內容"

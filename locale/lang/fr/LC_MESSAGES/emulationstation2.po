@@ -392,6 +392,9 @@ msgstr "FERMETURE DU JEU PRÉCÉDENT..."
 msgid "CLOSING GAME..."
 msgstr "FERMETURE DU JEU..."
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr "LE JEU OUVERT NE S’EST PAS FERMÉ"
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr "FERMER L’APPLICATION OUVERTE ?"
 
@@ -894,9 +897,8 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr "ACCÈS AUX DONNÉES D’UTILISATION"
 
-msgid "To know how long a game was played and whether it is still open"
-msgstr ""
-"Pour savoir combien de temps un jeu a été joué et s’il est encore ouvert"
+msgid "To know how long each game was played"
+msgstr "Pour savoir combien de temps tu as joué à chaque jeu"
 
 msgid "INSTALL UPDATES"
 msgstr "INSTALLER LES MISES À JOUR"
@@ -1132,18 +1134,6 @@ msgstr "PAR ANNÉE DE SORTIE"
 
 msgid "SORT SYSTEMS"
 msgstr "TRIER LES SYSTÈMES"
-
-msgid "START ON SYSTEM"
-msgstr "DÉMARRER SUR LE SYSTÈME"
-
-msgid "NONE"
-msgstr "AUCUN"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "RESTAURER LA DERNIÈRE SÉLECTION"
-
-msgid "START ON GAMELIST"
-msgstr "DÉMARRER SUR LA LISTE DE JEUX"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "REGROUPER LES COLLECTIONS PERSONNALISÉES"
@@ -1385,36 +1375,8 @@ msgstr "ASSOCIER UN PÉRIPHÉRIQUE BLUETOOTH MANUELLEMENT"
 msgid "NAVIGATION"
 msgstr "NAVIGATION"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr ""
-"INTERVERTIR LES BOUTONS DE CONFIRMATION ET ANNULATION DANS EMULATIONSTATION"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
-msgstr ""
-"Échange les boutons Sud et Est uniquement dans le frontend : les jeux "
-"gardent les leurs."
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr "OUVRIR LES PARAMÈTRES AVEC SELECT"
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-"Start ouvre les options de l’écran. Si tu le désactives, c’est l’inverse, "
-"comme dans Batocera."
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "ACCÉDER AUX OPTIONS DU JEU AVEC LE BOUTON NORD"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Intervertit le bouton Nord pour les sauvegardes d'état et la pression longue "
-"du bouton Sud pour les options du jeu"
+msgid "What the buttons do in the frontend, and where it starts."
+msgstr "Ce que font les boutons dans le frontend, et où il démarre."
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "CONTRÔLER EMULATIONSTATION AVEC LA 1ÈRE MANETTE UNIQUEMENT"
@@ -1627,6 +1589,9 @@ msgstr "CLIC STICK DROIT"
 
 msgid "HOTKEY"
 msgstr "RACCOURCI"
+
+msgid "NONE"
+msgstr "AUCUN"
 
 msgid "DEFAULT"
 msgstr "PAR DÉFAUT"
@@ -3338,12 +3303,6 @@ msgstr "INTERFACE UTILISATEUR"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "TRANSITION DU CARROUSEL"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "SÉLECTION RAPIDE DU SYSTÈME"
-
-msgid "QUICK JUMP LETTER"
-msgstr "SAUT RAPIDE PAR LETTRE"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "CACHER EMULATIONSTATION AU LANCEMENT D’UN JEU"
 
@@ -3744,6 +3703,95 @@ msgstr "CONFIGURATION DU THÈME"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "RÉINITIALISER LES PERSONNALISATIONS"
 
+msgid "START IN"
+msgstr "COMMENCER DANS"
+
+msgid "home"
+msgstr "home"
+
+msgid "library"
+msgstr "bibliothèque"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "EN RÉDUISANT, ALLER À"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Ce que tu vois en quittant un jeu ou une application sans les fermer."
+
+msgid "now playing"
+msgstr "en cours de jeu"
+
+msgid "LIBRARY"
+msgstr "BIBLIOTHÈQUE"
+
+msgid "START ON SYSTEM"
+msgstr "DÉMARRER SUR LE SYSTÈME"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "RESTAURER LA DERNIÈRE SÉLECTION"
+
+msgid "START ON GAMELIST"
+msgstr "DÉMARRER SUR LA LISTE DE JEUX"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr "OUVRIR LES INFOS DU JEU AVEC A"
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+"A affiche les infos du jeu, avec son bouton jouer, au lieu de le lancer. "
+"Maintiens A pour les options"
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr "CHANGER DE CONSOLE AVEC GAUCHE ET DROITE"
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+"Dans les listes de jeux, sans revenir aux consoles. L2 et R2 le font aussi."
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr "CHANGER DE LETTRE AVEC L2 ET R2"
+
+msgid "In the lists of games, instead of changing console."
+msgstr "Dans les listes de jeux, au lieu de changer de console."
+
+msgid "BUTTONS"
+msgstr "BOUTONS"
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr ""
+"INTERVERTIR LES BOUTONS DE CONFIRMATION ET ANNULATION DANS EMULATIONSTATION"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+"Échange les boutons Sud et Est uniquement dans le frontend : les jeux "
+"gardent les leurs."
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "OUVRIR LES PARAMÈTRES AVEC SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start ouvre les options de l’écran. Si tu le désactives, c’est l’inverse, "
+"comme dans Batocera."
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "ACCÉDER AUX OPTIONS DU JEU AVEC LE BOUTON NORD"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Intervertit le bouton Nord pour les sauvegardes d'état et la pression longue "
+"du bouton Sud pour les options du jeu"
+
 msgid "APPEARANCE"
 msgstr "APPARENCE"
 
@@ -3785,24 +3833,6 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSITION AU LANCEMENT D’UN JEU"
-
-msgid "START IN"
-msgstr "COMMENCER DANS"
-
-msgid "home"
-msgstr "home"
-
-msgid "library"
-msgstr "bibliothèque"
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr "EN RÉDUISANT, ALLER À"
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr "Ce que tu vois en quittant un jeu ou une application sans les fermer."
-
-msgid "now playing"
-msgstr "en cours de jeu"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MÉDIAS DU JEU LORS DES DÉFILEMENTS RAPIDES"
@@ -3866,16 +3896,6 @@ msgstr "IGNORER LES ARTICLES LORS DU TRI"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignore 'The' et 'A' en début de titre."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr "OUVRIR LES INFOS DU JEU AVEC A"
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-"A affiche les infos du jeu, avec son bouton jouer, au lieu de le lancer. "
-"Maintiens A pour les options"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRE DE TITRE DANS LES INFOS DU JEU"
@@ -4378,9 +4398,6 @@ msgstr "APPAIRER CET APPAREIL"
 
 msgid "ENTER A PAIRING CODE"
 msgstr "SAISIR UN CODE D’APPAIRAGE"
-
-msgid "LIBRARY"
-msgstr "BIBLIOTHÈQUE"
 
 msgid "PAUSED"
 msgstr "EN PAUSE"
@@ -5275,9 +5292,6 @@ msgstr "MODIFICATION DES TUILES"
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr "IL Y A DÉJÀ UNE TUILE POUR ÇA SUR HOME"
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr "CETTE TUILE NE PEUT PAS ÊTRE RETIRÉE"
-
 msgid "CHANGE THE PICTURE"
 msgstr "CHANGER L’IMAGE"
 
@@ -5374,8 +5388,10 @@ msgstr "HORLOGE NUMÉRIQUE"
 msgid "ANALOG CLOCK"
 msgstr "HORLOGE ANALOGIQUE"
 
-msgid "CONTINUE PLAYING"
-msgstr "CONTINUER À JOUER"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
+msgstr ""
+"IL FAUT LE MODE ROOT : SANS LUI, ANDROID NE DIT PAS QUEL JEU EST OUVERT"
 
 msgid "WIDGETS OF ANDROID"
 msgstr "WIDGETS D’ANDROID"
@@ -5589,9 +5605,6 @@ msgstr "LE JEU N’EST PAS DISPONIBLE"
 
 msgid "THE RUNNING APP DID NOT QUIT"
 msgstr "L’APPLICATION OUVERTE NE S’EST PAS FERMÉE"
-
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "LE JEU OUVERT NE S’EST PAS FERMÉ"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -6017,6 +6030,22 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Il y a %d seconde"
 msgstr[1] "Il y a %d secondes"
+
+#~ msgid "To know how long a game was played and whether it is still open"
+#~ msgstr ""
+#~ "Pour savoir combien de temps un jeu a été joué et s’il est encore ouvert"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "SÉLECTION RAPIDE DU SYSTÈME"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "SAUT RAPIDE PAR LETTRE"
+
+#~ msgid "THIS TILE CANNOT BE REMOVED"
+#~ msgstr "CETTE TUILE NE PEUT PAS ÊTRE RETIRÉE"
+
+#~ msgid "CONTINUE PLAYING"
+#~ msgstr "CONTINUER À JOUER"
 
 #~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
 #~ msgstr "IMPOSSIBLE D’OUVRIR LE SÉLECTEUR DE DOSSIERS"

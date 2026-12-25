@@ -390,6 +390,9 @@ msgstr "AURREKO JOKOA IXTEN..."
 msgid "CLOSING GAME..."
 msgstr "JOKOA IXTEN..."
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr "IREKITA ZEGOEN JOKOA EZ DA ITXI"
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr "IREKITA DAGOEN APLIKAZIOA ITXI?"
 
@@ -890,8 +893,8 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr "ERABILERA-DATUETARAKO SARBIDEA"
 
-msgid "To know how long a game was played and whether it is still open"
-msgstr "Joko batean zenbat jokatu den eta oraindik irekita dagoen jakiteko"
+msgid "To know how long each game was played"
+msgstr "Joko bakoitzean zenbat jokatu duzun jakiteko"
 
 msgid "INSTALL UPDATES"
 msgstr "EGUNERAKETAK INSTALATU"
@@ -1127,18 +1130,6 @@ msgstr "ARGITARATZE-URTEAREN ARABERA"
 
 msgid "SORT SYSTEMS"
 msgstr "ORDENATU SISTEMAK"
-
-msgid "START ON SYSTEM"
-msgstr "HASI SISTEMA HONETAN"
-
-msgid "NONE"
-msgstr "BAT ERE EZ"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "LEHENERATU AZKEN HAUTAPENA"
-
-msgid "START ON GAMELIST"
-msgstr "HASI JOKO-ZERRENDAN"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "TALDEKATU BILDUMA PERTSONALIZATUAK"
@@ -1379,35 +1370,8 @@ msgstr "PAREKATU BLUETOOTH GAILU BAT ESKUZ"
 msgid "NAVIGATION"
 msgstr "NABIGAZIOA"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "TRUKATU BERRESTEKO ETA UTZIKO BOTOIAK EMULATIONSTATIONEN"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
-msgstr ""
-"Hegoaldeko eta ekialdeko botoiak frontendean bakarrik trukatzen ditu: jokoek "
-"bereak mantentzen dituzte."
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr "IREKI EZARPENAK SELECT BOTOIAREKIN"
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-"Start botoiak pantailaren aukerak irekitzen ditu. Desaktibatzen baduzu, "
-"alderantziz da, Batoceran bezala."
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "SARTU JOKOAREN AUKERETAN IPARRALDEKO BOTOIAREKIN"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Iparraldeko botoia laburki sakatuz gordetako egoerak, eta hegoaldekoa luze "
-"sakatuz jokoaren aukerak"
+msgid "What the buttons do in the frontend, and where it starts."
+msgstr "Zer egiten duten botoiek frontendean, eta non hasten den."
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "KONTROLATU EMULATIONSTATION LEHEN JOYSTICKAREKIN SOILIK"
@@ -1619,6 +1583,9 @@ msgstr "ESKUINEKO PALANKA SAKATU"
 
 msgid "HOTKEY"
 msgstr "LASTER-TEKLA"
+
+msgid "NONE"
+msgstr "BAT ERE EZ"
 
 msgid "DEFAULT"
 msgstr "LEHENETSIA"
@@ -3334,12 +3301,6 @@ msgstr "ERABILTZAILE-INTERFAZEA"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "KARRUSELAREN TRANTSIZIOAK"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "SISTEMA AZKAR HAUTATZEA"
-
-msgid "QUICK JUMP LETTER"
-msgstr "LETRAZ LETRA SALTO AZKARRA"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "EZKUTATU EMULATIONSTATION JOKO BAT EXEKUTATZEAN"
 
@@ -3743,6 +3704,95 @@ msgstr "GAIAREN KONFIGURAZIOA"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "BERREZARRI PERTSONALIZAZIOAK"
 
+msgid "START IN"
+msgstr "HASI HEMEN"
+
+msgid "home"
+msgstr "home"
+
+msgid "library"
+msgstr "liburutegia"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "MINIMIZATZEAN, JOAN HONA"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Joko edo aplikazio batetik itxi gabe irtetean ikusten duzuna."
+
+msgid "now playing"
+msgstr "orain jokatzen"
+
+msgid "LIBRARY"
+msgstr "LIBURUTEGIA"
+
+msgid "START ON SYSTEM"
+msgstr "HASI SISTEMA HONETAN"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "LEHENERATU AZKEN HAUTAPENA"
+
+msgid "START ON GAMELIST"
+msgstr "HASI JOKO-ZERRENDAN"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr "IREKI JOKOAREN INFORMAZIOA A BOTOIAREKIN"
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+"A botoiak jokoaren informazioa erakusten du, jokatzeko botoiarekin, jokoa "
+"ireki beharrean. Eutsi A sakatuta aukeretarako"
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr "ALDATU KONTSOLAZ EZKER ETA ESKUINEKIN"
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+"Jokoen zerrendetan, kontsoletara itzuli gabe. L2 eta R2 botoiek ere egiten "
+"dute."
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr "JAUZI LETRAZ L2 ETA R2 BOTOIEKIN"
+
+msgid "In the lists of games, instead of changing console."
+msgstr "Jokoen zerrendetan, kontsolaz aldatu ordez."
+
+msgid "BUTTONS"
+msgstr "BOTOIAK"
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "TRUKATU BERRESTEKO ETA UTZIKO BOTOIAK EMULATIONSTATIONEN"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+"Hegoaldeko eta ekialdeko botoiak frontendean bakarrik trukatzen ditu: jokoek "
+"bereak mantentzen dituzte."
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "IREKI EZARPENAK SELECT BOTOIAREKIN"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start botoiak pantailaren aukerak irekitzen ditu. Desaktibatzen baduzu, "
+"alderantziz da, Batoceran bezala."
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "SARTU JOKOAREN AUKERETAN IPARRALDEKO BOTOIAREKIN"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Iparraldeko botoia laburki sakatuz gordetako egoerak, eta hegoaldekoa luze "
+"sakatuz jokoaren aukerak"
+
 msgid "APPEARANCE"
 msgstr "ITXURA"
 
@@ -3784,24 +3834,6 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "JOKOA ABIARAZTEKO TRANTSIZIOA"
-
-msgid "START IN"
-msgstr "HASI HEMEN"
-
-msgid "home"
-msgstr "home"
-
-msgid "library"
-msgstr "liburutegia"
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr "MINIMIZATZEAN, JOAN HONA"
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr "Joko edo aplikazio batetik itxi gabe irtetean ikusten duzuna."
-
-msgid "now playing"
-msgstr "orain jokatzen"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "JOKOAREN MULTIMEDIA KORRITZE AZKARREAN"
@@ -3864,16 +3896,6 @@ msgstr "BAZTERTU HASIERAKO ARTIKULUAK ORDENATZEAN"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Baztertu 'The' eta 'A' hasieran badaude."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr "IREKI JOKOAREN INFORMAZIOA A BOTOIAREKIN"
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-"A botoiak jokoaren informazioa erakusten du, jokatzeko botoiarekin, jokoa "
-"ireki beharrean. Eutsi A sakatuta aukeretarako"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITULU-BARRA JOKOAREN INFORMAZIOAN"
@@ -4373,9 +4395,6 @@ msgstr "PAREKATU GAILU HAU"
 
 msgid "ENTER A PAIRING CODE"
 msgstr "IDATZI PAREKATZE-KODE BAT"
-
-msgid "LIBRARY"
-msgstr "LIBURUTEGIA"
 
 msgid "PAUSED"
 msgstr "PAUSATUTA"
@@ -5270,9 +5289,6 @@ msgstr "LAUZAK EDITATZEN"
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr "HOMEN BADAGO HONETARAKO LAUZA BAT"
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr "LAUZA HAU EZIN DA KENDU"
-
 msgid "CHANGE THE PICTURE"
 msgstr "ALDATU IRUDIA"
 
@@ -5369,8 +5385,11 @@ msgstr "ERLOJU DIGITALA"
 msgid "ANALOG CLOCK"
 msgstr "ERLOJU ANALOGIKOA"
 
-msgid "CONTINUE PLAYING"
-msgstr "JARRAITU JOKATZEN"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
+msgstr ""
+"ROOT MODUA BEHAR DU: HORI GABE, ANDROIDEK EZ DU ESATEN ZEIN JOKO DAGOEN "
+"IREKITA"
 
 msgid "WIDGETS OF ANDROID"
 msgstr "ANDROIDEN WIDGETAK"
@@ -5583,9 +5602,6 @@ msgstr "JOKOA EZ DAGO ERABILGARRI"
 
 msgid "THE RUNNING APP DID NOT QUIT"
 msgstr "IREKITA ZEGOEN APLIKAZIOA EZ DA ITXI"
-
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "IREKITA ZEGOEN JOKOA EZ DA ITXI"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -6011,6 +6027,21 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
+
+#~ msgid "To know how long a game was played and whether it is still open"
+#~ msgstr "Joko batean zenbat jokatu den eta oraindik irekita dagoen jakiteko"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "SISTEMA AZKAR HAUTATZEA"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "LETRAZ LETRA SALTO AZKARRA"
+
+#~ msgid "THIS TILE CANNOT BE REMOVED"
+#~ msgstr "LAUZA HAU EZIN DA KENDU"
+
+#~ msgid "CONTINUE PLAYING"
+#~ msgstr "JARRAITU JOKATZEN"
 
 #~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
 #~ msgstr "EZIN IZAN DA KARPETA-HAUTATZAILEA IREKI"

@@ -386,6 +386,9 @@ msgstr ""
 msgid "CLOSING GAME..."
 msgstr ""
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr ""
 
@@ -881,7 +884,7 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr ""
 
-msgid "To know how long a game was played and whether it is still open"
+msgid "To know how long each game was played"
 msgstr ""
 
 msgid "INSTALL UPDATES"
@@ -1112,18 +1115,6 @@ msgstr "リリース年別"
 
 msgid "SORT SYSTEMS"
 msgstr "各システムの並び替え"
-
-msgid "START ON SYSTEM"
-msgstr "最初に表示するシステム"
-
-msgid "NONE"
-msgstr "無し"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "最終選択を復元"
-
-msgid "START ON GAMELIST"
-msgstr "起動時にゲームリストを表示"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "カスタムコレクションのグループ化"
@@ -1364,30 +1355,8 @@ msgstr "BLUETOOTH デバイスをペアリング"
 msgid "NAVIGATION"
 msgstr "操作"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "ESメニューの 決定 とキャンセル のボタン入れ替え"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
+msgid "What the buttons do in the frontend, and where it starts."
 msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "上(北)ボタン長押しでゲーム設定を開く"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"上(北)ボタン短押(ステートセーブ)、下(南)ボタン長押(ゲーム設定)を入れ替えます"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "最初のコントローラだけでESメニューを操作する"
@@ -1599,6 +1568,9 @@ msgstr "右 アナログST押(R3)"
 
 msgid "HOTKEY"
 msgstr "ホットキー"
+
+msgid "NONE"
+msgstr "無し"
 
 msgid "DEFAULT"
 msgstr "標準"
@@ -3295,12 +3267,6 @@ msgstr "ユーザーインターフェイス"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "メニュー回転(カルーセル)効果"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "クイックシステム選択"
-
-msgid "QUICK JUMP LETTER"
-msgstr "前後の英数字に移動"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ゲーム開始時のイメージ画、ゲーム名を非表示"
 
@@ -3700,6 +3666,86 @@ msgstr "テーマ設定"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "カスタマイズをリセット"
 
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr "ライブラリー"
+
+msgid "START ON SYSTEM"
+msgstr "最初に表示するシステム"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "最終選択を復元"
+
+msgid "START ON GAMELIST"
+msgstr "起動時にゲームリストを表示"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "BUTTONS"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "ESメニューの 決定 とキャンセル のボタン入れ替え"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "上(北)ボタン長押しでゲーム設定を開く"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"上(北)ボタン短押(ステートセーブ)、下(南)ボタン長押(ゲーム設定)を入れ替えます"
+
 msgid "APPEARANCE"
 msgstr "外観"
 
@@ -3739,24 +3785,6 @@ msgstr "自動"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ゲーム開始の画面遷移"
-
-msgid "START IN"
-msgstr ""
-
-msgid "home"
-msgstr ""
-
-msgid "library"
-msgstr ""
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "ゲームメディアの高速スクロール表示"
@@ -3816,14 +3844,6 @@ msgstr "ソート時に「The,a,an」を無視"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "「The」と「A」を無視してソートします"
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4315,9 +4335,6 @@ msgstr "このデバイスとペアリング"
 
 msgid "ENTER A PAIRING CODE"
 msgstr "ペアリングコードを入力してください"
-
-msgid "LIBRARY"
-msgstr "ライブラリー"
 
 msgid "PAUSED"
 msgstr "一時停止中"
@@ -5211,9 +5228,6 @@ msgstr ""
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr ""
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
-
 msgid "CHANGE THE PICTURE"
 msgstr ""
 
@@ -5310,7 +5324,8 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
 msgstr ""
 
 msgid "WIDGETS OF ANDROID"
@@ -5518,9 +5533,6 @@ msgid "THE GAME IS NOT AVAILABLE"
 msgstr ""
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
-
-msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
 msgid ""
@@ -5938,6 +5950,12 @@ msgstr[0] "%d 分前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "クイックシステム選択"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "前後の英数字に移動"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "インストール/削除するコンテンツを選択"

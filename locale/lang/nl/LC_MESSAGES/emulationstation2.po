@@ -395,6 +395,9 @@ msgstr "VORIG SPEL SLUITEN..."
 msgid "CLOSING GAME..."
 msgstr "SPEL SLUITEN..."
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr "HET GEOPENDE SPEL IS NIET GESLOTEN"
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr "DE GEOPENDE APP SLUITEN?"
 
@@ -896,8 +899,8 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr "TOEGANG TOT GEBRUIKSGEGEVENS"
 
-msgid "To know how long a game was played and whether it is still open"
-msgstr "Om te weten hoelang een spel is gespeeld en of het nog open is"
+msgid "To know how long each game was played"
+msgstr "Om te weten hoelang je elk spel hebt gespeeld"
 
 msgid "INSTALL UPDATES"
 msgstr "UPDATES INSTALLEREN"
@@ -1133,18 +1136,6 @@ msgstr "OP UITGAVEJAAR"
 
 msgid "SORT SYSTEMS"
 msgstr "SORTEER SYSTEMEN"
-
-msgid "START ON SYSTEM"
-msgstr "START OP SYSTEEM"
-
-msgid "NONE"
-msgstr "GEEN"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "HERSTEL LAATST GESELECTEERDE"
-
-msgid "START ON GAMELIST"
-msgstr "START OP SPELLIJST"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "GROEPEER AANGEPASTE COLLECTIES"
@@ -1385,35 +1376,8 @@ msgstr "KOPPEL EEN BLUETOOTH APPARAAT HANDMATIG"
 msgid "NAVIGATION"
 msgstr "NAVIGATIE"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "VERWISSEL BEVESTIG EN ANNULEER KNOPPEN IN EMULATIONSTATION"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
-msgstr ""
-"Verwisselt de Zuid- en Oostknop alleen in de frontend: de games houden hun "
-"eigen knoppen."
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr "INSTELLINGEN OPENEN MET SELECT"
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-"Start opent de opties van het scherm. Als je dit uitzet, is het andersom, "
-"zoals in Batocera."
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "SPELOPTIES OPENEN MET NOORD KNOP"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Wisselt naar kort-indrukken Noord voor Savestates & lang-indrukken Zuid knop "
-"voor Spel Opties"
+msgid "What the buttons do in the frontend, and where it starts."
+msgstr "Wat de knoppen in de frontend doen en waar die begint."
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "BESTUUR EMULATIONSTATION ALLEEN MET DE EERSTE JOYSTICK"
@@ -1627,6 +1591,9 @@ msgstr "RECHTER STICK DRUKKEN"
 
 msgid "HOTKEY"
 msgstr "SNELTOETS"
+
+msgid "NONE"
+msgstr "GEEN"
 
 msgid "DEFAULT"
 msgstr "STANDAARD"
@@ -3342,12 +3309,6 @@ msgstr "GEBRUIKERSINTERFACE"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CARROUSEL OVERGANGEN"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "SNELLE SYSTEEMSELECTIE"
-
-msgid "QUICK JUMP LETTER"
-msgstr "SPRING SNEL NAAR LETTER"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "EMULATIONSTATION VERBERGEN TIJDENS EEN SPEL"
 
@@ -3754,6 +3715,95 @@ msgstr "THEMA CONFIGURATIE"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "RESET AANPASSINGEN"
 
+msgid "START IN"
+msgstr "STARTEN IN"
+
+msgid "home"
+msgstr "home"
+
+msgid "library"
+msgstr "bibliotheek"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "BIJ MINIMALISEREN, GA NAAR"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Wat je ziet als je een spel of app verlaat zonder te sluiten."
+
+msgid "now playing"
+msgstr "nu bezig"
+
+msgid "LIBRARY"
+msgstr "BIBLIOTHEEK"
+
+msgid "START ON SYSTEM"
+msgstr "START OP SYSTEEM"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "HERSTEL LAATST GESELECTEERDE"
+
+msgid "START ON GAMELIST"
+msgstr "START OP SPELLIJST"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr "OPEN DE SPELINFO MET A"
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+"A toont de info van het spel, met de speelknop, in plaats van het te "
+"starten. Houd A ingedrukt voor de opties"
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr "VAN CONSOLE WISSELEN MET LINKS EN RECHTS"
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+"In de spellenlijsten, zonder terug te gaan naar de consoles. L2 en R2 doen "
+"het ook."
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr "NAAR EEN ANDERE LETTER SPRINGEN MET L2 EN R2"
+
+msgid "In the lists of games, instead of changing console."
+msgstr "In de spellenlijsten, in plaats van van console te wisselen."
+
+msgid "BUTTONS"
+msgstr "KNOPPEN"
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "VERWISSEL BEVESTIG EN ANNULEER KNOPPEN IN EMULATIONSTATION"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+"Verwisselt de Zuid- en Oostknop alleen in de frontend: de games houden hun "
+"eigen knoppen."
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr "INSTELLINGEN OPENEN MET SELECT"
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+"Start opent de opties van het scherm. Als je dit uitzet, is het andersom, "
+"zoals in Batocera."
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "SPELOPTIES OPENEN MET NOORD KNOP"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Wisselt naar kort-indrukken Noord voor Savestates & lang-indrukken Zuid knop "
+"voor Spel Opties"
+
 msgid "APPEARANCE"
 msgstr "THEMA WEERGAVE"
 
@@ -3795,24 +3845,6 @@ msgstr "auto"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "SPEL START TRANSITIE"
-
-msgid "START IN"
-msgstr "STARTEN IN"
-
-msgid "home"
-msgstr "home"
-
-msgid "library"
-msgstr "bibliotheek"
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr "BIJ MINIMALISEREN, GA NAAR"
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr "Wat je ziet als je een spel of app verlaat zonder te sluiten."
-
-msgid "now playing"
-msgstr "nu bezig"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "SPELMEDIA TIJDENS SNEL SCROLLEN"
@@ -3876,16 +3908,6 @@ msgstr "NEGEER LEADING ARTIKELEN BIJ HET SORTEREN"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Negeer 'De' en 'Een' aan het begin."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr "OPEN DE SPELINFO MET A"
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
-"A toont de info van het spel, met de speelknop, in plaats van het te "
-"starten. Houd A ingedrukt voor de opties"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITELBALK IN DE GAME-INFO"
@@ -4386,9 +4408,6 @@ msgstr "DIT APPARAAT KOPPELEN"
 
 msgid "ENTER A PAIRING CODE"
 msgstr "KOPPELCODE INVOEREN"
-
-msgid "LIBRARY"
-msgstr "BIBLIOTHEEK"
 
 msgid "PAUSED"
 msgstr "GEPAUZEERD"
@@ -5282,9 +5301,6 @@ msgstr "TEGELS BEWERKEN"
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr "HIERVOOR IS AL EEN TEGEL OP HOME"
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr "DEZE TEGEL KAN NIET WORDEN VERWIJDERD"
-
 msgid "CHANGE THE PICTURE"
 msgstr "AFBEELDING WIJZIGEN"
 
@@ -5381,8 +5397,9 @@ msgstr "DIGITALE KLOK"
 msgid "ANALOG CLOCK"
 msgstr "ANALOGE KLOK"
 
-msgid "CONTINUE PLAYING"
-msgstr "VERDER SPELEN"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
+msgstr "DE ROOTMODUS IS NODIG: ZONDER ZEGT ANDROID NIET WELK SPEL OPEN IS"
 
 msgid "WIDGETS OF ANDROID"
 msgstr "WIDGETS VAN ANDROID"
@@ -5597,9 +5614,6 @@ msgstr "HET SPEL IS NIET BESCHIKBAAR"
 
 msgid "THE RUNNING APP DID NOT QUIT"
 msgstr "DE GEOPENDE APP IS NIET GESLOTEN"
-
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "HET GEOPENDE SPEL IS NIET GESLOTEN"
 
 msgid ""
 "WARNING: THE EMULATOR/CORE CURRENTLY SET DOES NOT SUPPORT THIS GAME'S FILE "
@@ -6025,6 +6039,21 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#~ msgid "To know how long a game was played and whether it is still open"
+#~ msgstr "Om te weten hoelang een spel is gespeeld en of het nog open is"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "SNELLE SYSTEEMSELECTIE"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "SPRING SNEL NAAR LETTER"
+
+#~ msgid "THIS TILE CANNOT BE REMOVED"
+#~ msgstr "DEZE TEGEL KAN NIET WORDEN VERWIJDERD"
+
+#~ msgid "CONTINUE PLAYING"
+#~ msgstr "VERDER SPELEN"
 
 #~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
 #~ msgstr "DE MAPKIEZER KON NIET WORDEN GEOPEND"

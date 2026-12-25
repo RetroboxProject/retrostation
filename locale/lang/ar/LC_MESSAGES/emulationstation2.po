@@ -425,6 +425,9 @@ msgstr ""
 msgid "CLOSING GAME..."
 msgstr ""
 
+msgid "THE RUNNING GAME DID NOT QUIT"
+msgstr ""
+
 msgid "CLOSE THE RUNNING APP?"
 msgstr ""
 
@@ -919,7 +922,7 @@ msgstr ""
 msgid "USAGE ACCESS"
 msgstr ""
 
-msgid "To know how long a game was played and whether it is still open"
+msgid "To know how long each game was played"
 msgstr ""
 
 msgid "INSTALL UPDATES"
@@ -1150,18 +1153,6 @@ msgstr "حسب سنة الصدور"
 
 msgid "SORT SYSTEMS"
 msgstr "ترتيب الانظمة"
-
-msgid "START ON SYSTEM"
-msgstr "النظام المحدد في أثناء البداية"
-
-msgid "NONE"
-msgstr "لاشيء"
-
-msgid "RESTORE LAST SELECTED"
-msgstr "آخر نظام تم تحديده"
-
-msgid "START ON GAMELIST"
-msgstr "بدء مع قائمة الألعاب"
 
 msgid "GROUP CUSTOM COLLECTIONS"
 msgstr "مجموعات مخصصة للمجموعة"
@@ -1402,31 +1393,8 @@ msgstr "اقتران بلوتوث يدوي"
 msgid "NAVIGATION"
 msgstr "تنقل"
 
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "تبديل أزرار الموافقة والرفض في EMULATIONSTATION"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
+msgid "What the buttons do in the frontend, and where it starts."
 msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "عرض قائمة خيارات اللعبة بالزر العُلوي(شَمال)"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"يقوم بتبديل وظيفة الضغطة الخفيفة على زر شمال لحالات الحفظ مع الضغط المطول "
-"لخيارات اللعبة"
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "التحكم بـِ EMULATIONSTATION بذراع التحكم الأولى فقط"
@@ -1637,6 +1605,9 @@ msgstr "ضغط العصا اليمنى"
 
 msgid "HOTKEY"
 msgstr "مفتاح اختصار"
+
+msgid "NONE"
+msgstr "لاشيء"
 
 msgid "DEFAULT"
 msgstr "افتراضي"
@@ -3318,12 +3289,6 @@ msgstr "واجهة المستخدم"
 msgid "CAROUSEL TRANSITIONS"
 msgstr "تنقل دائري"
 
-msgid "QUICK SYSTEM SELECT"
-msgstr "تحديد نظام سريع"
-
-msgid "QUICK JUMP LETTER"
-msgstr "حرف القفز السريع"
-
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "إخفاء EMULATIONSTATION في أثناء تشغيل اللعبة"
 
@@ -3718,6 +3683,87 @@ msgstr "خصائص السِمَة"
 msgid "RESET CUSTOMIZATIONS"
 msgstr "إعادة تعيين الإعدادات"
 
+msgid "START IN"
+msgstr ""
+
+msgid "home"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
+msgstr ""
+
+msgid "LIBRARY"
+msgstr ""
+
+msgid "START ON SYSTEM"
+msgstr "النظام المحدد في أثناء البداية"
+
+msgid "RESTORE LAST SELECTED"
+msgstr "آخر نظام تم تحديده"
+
+msgid "START ON GAMELIST"
+msgstr "بدء مع قائمة الألعاب"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "BUTTONS"
+msgstr ""
+
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "تبديل أزرار الموافقة والرفض في EMULATIONSTATION"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "عرض قائمة خيارات اللعبة بالزر العُلوي(شَمال)"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"يقوم بتبديل وظيفة الضغطة الخفيفة على زر شمال لحالات الحفظ مع الضغط المطول "
+"لخيارات اللعبة"
+
 msgid "APPEARANCE"
 msgstr "المظهر"
 
@@ -3757,24 +3803,6 @@ msgstr "تلقائي"
 
 msgid "GAME LAUNCH TRANSITION"
 msgstr "انتقالات تشغيل لعبة"
-
-msgid "START IN"
-msgstr ""
-
-msgid "home"
-msgstr ""
-
-msgid "library"
-msgstr ""
-
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "وسائط اللعبة أثناء التمرير السريع"
@@ -3834,14 +3862,6 @@ msgstr "تجاهل أدوات التعريف في بداية الكلمات عن
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "تجاهل ('The'وَ'A') في بداية اسم اللعبة."
-
-msgid "OPEN THE GAME INFO WITH A"
-msgstr ""
-
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
-msgstr ""
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
@@ -4323,9 +4343,6 @@ msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
-msgstr ""
-
-msgid "LIBRARY"
 msgstr ""
 
 msgid "PAUSED"
@@ -5206,9 +5223,6 @@ msgstr ""
 msgid "THERE IS ALREADY A TILE FOR THIS ON HOME"
 msgstr ""
 
-msgid "THIS TILE CANNOT BE REMOVED"
-msgstr ""
-
 msgid "CHANGE THE PICTURE"
 msgstr ""
 
@@ -5305,7 +5319,8 @@ msgstr ""
 msgid "ANALOG CLOCK"
 msgstr ""
 
-msgid "CONTINUE PLAYING"
+msgid ""
+"IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN"
 msgstr ""
 
 msgid "WIDGETS OF ANDROID"
@@ -5528,9 +5543,6 @@ msgid "THE GAME IS NOT AVAILABLE"
 msgstr ""
 
 msgid "THE RUNNING APP DID NOT QUIT"
-msgstr ""
-
-msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
 msgid ""
@@ -5991,6 +6003,12 @@ msgstr[2] "منذ %d ثانيتين"
 msgstr[3] "منذ %d ثوانٍ"
 msgstr[4] "منذ %d ثانية"
 msgstr[5] "منذ %d ثانية"
+
+#~ msgid "QUICK SYSTEM SELECT"
+#~ msgstr "تحديد نظام سريع"
+
+#~ msgid "QUICK JUMP LETTER"
+#~ msgstr "حرف القفز السريع"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "اختر المحتوى لتثبيته/إزالته"
