@@ -29,6 +29,7 @@ IMPLEMENT_STATIC_BOOL_SETTING(UseFileCache, true)
 IMPLEMENT_STATIC_BOOL_SETTING(VolumePopup, true)
 IMPLEMENT_STATIC_BOOL_SETTING(BackgroundMusic, true)
 IMPLEMENT_STATIC_BOOL_SETTING(VSync, true)
+IMPLEMENT_STATIC_BOOL_SETTING(ForceRTL, false)
 IMPLEMENT_STATIC_BOOL_SETTING(PreloadMedias, false)
 IMPLEMENT_STATIC_BOOL_SETTING(IgnoreLeadingArticles, false)
 IMPLEMENT_STATIC_BOOL_SETTING(ShowFoldersFirst, true)
@@ -65,6 +66,7 @@ void Settings::updateCachedSetting(const std::string& name)
 	UPDATE_STATIC_BOOL_SETTING(ScrollLoadMedias)
 	UPDATE_STATIC_BOOL_SETTING(VolumePopup)
 	UPDATE_STATIC_BOOL_SETTING(VSync)
+	UPDATE_STATIC_BOOL_SETTING(ForceRTL)
 	UPDATE_STATIC_BOOL_SETTING(PreloadMedias)
 	UPDATE_STATIC_BOOL_SETTING(IgnoreLeadingArticles)		
 	UPDATE_STATIC_BOOL_SETTING(ShowFoldersFirst)
@@ -181,6 +183,7 @@ void Settings::setDefaults()
     mBoolMap["DrawClock"] = Settings::_DrawClock;
 	mBoolMap["ClockMode12"] = Settings::_ClockMode12;
 	mBoolMap["ClockSeconds"] = Settings::_ClockSeconds;
+	mBoolMap["ForceRTL"] = Settings::_ForceRTL;
 	mBoolMap["ShowControllerNotifications"] = true;	
 	mBoolMap["AskForController"] = true; // when there is none (see GuiControllerWait)
 	mBoolMap["ShowGunsNotifications"] = true;

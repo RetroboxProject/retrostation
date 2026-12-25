@@ -682,6 +682,8 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	s->addWithLabel(_("CAROUSEL TRANSITIONS"), move_carousel);
 	s->addSaveFunc([move_carousel] { Settings::getInstance()->setBool("MoveCarousel", move_carousel->getState()); });
 
+	s->addSwitch(_("RIGHT TO LEFT TEXT"), _("With any language, not only with those that are written that way."), "ForceRTL", true, [s] { s->setVariable("reloadAll", true); });
+
 #if defined(_WIN32) || defined(X86) || defined(X86_64)
 	// Hide EmulationStation Window when running a game ( windows only )
 	auto hideWindowScreen = std::make_shared<SwitchComponent>(mWindow);

@@ -1,6 +1,7 @@
 #include "LocaleES.h"
 
 #include "Log.h"
+#include "Settings.h"
 #include "SystemConf.h"
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
@@ -334,5 +335,5 @@ std::string EsLocale::formatTime(const std::string& format, const struct tm& tim
 bool EsLocale::isRTL()
 {
 	const std::string folder = std::atomic_load(&sCatalog)->folder;
-	return folder == "ar" || folder == "he";
+	return folder == "ar" || folder == "he" || Settings::ForceRTL();
 }
