@@ -115,10 +115,6 @@ void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
 	auto ss_info = std::make_shared< OptionListComponent<std::string> >(mWindow, _("SHOW GAME INFO"), false);	
 	ss_info->addRange({ "always", "start & end", "never" }, Settings::getInstance()->getString("ScreenSaverGameInfo"));
 
-	std::vector<std::string> info_type = { "always", "start & end", "never" };
-	for (auto it = info_type.cbegin(); it != info_type.cend(); it++)
-		ss_info->add(_(it->c_str()), *it, Settings::getInstance()->getString("ScreenSaverGameInfo") == *it);
-
 	addWithLabel(_("SHOW GAME INFO"), ss_info);
 	addSaveFunc([ss_info, this] { Settings::getInstance()->setString("ScreenSaverGameInfo", ss_info->getSelected()); });
 
