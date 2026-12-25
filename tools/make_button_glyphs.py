@@ -28,7 +28,7 @@ from fontTools.ttLib import TTFont
 
 TOOLS = Path(__file__).resolve().parent
 OUT = TOOLS.parent / "resources" / "help"
-LOGOS = TOOLS / "logos"  # of the systems that a button is of
+LOGOS = TOOLS / "logos"  # what a button is of: a system, or Home
 SIZE = 24.0
 MIDDLE = SIZE / 2
 FAINT = 0.38  # what is not pressed
@@ -50,9 +50,9 @@ XBOX = {
     "west": ("X", "#2f74d8"),
     "north": ("Y", "#f2b92c"),
 }
-XBOX_BUTTON, XBOX_LIGHT = "#5b5f66", "#8ee02a"  # as the one of the Xbox 360
+XBOX_BUTTON, XBOX_LIGHT = "#979ca3", "#8ee02a"  # as the one of the Xbox 360
 PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
-PLAYSTATION_BUTTON = "#464851"
+PLAYSTATION_BUTTON = "#35363b"
 PLAYSTATION_PRESSED = "#1f8fff"  # read over the button, and over light and dark screens
 ON_COLOR, ON_LIGHT_COLOR = "#ffffff", "#2b2b2b"  # the letter over a color
 
@@ -116,8 +116,8 @@ def polygon(points, radius=0.0):
 
 
 def frame(points):
-    """The line of a shape with corners that are only a little round."""
-    return cut(polygon(points, 0.8), polygon(moved_in(points, STROKE), 0.3))
+    """The line of a shape with corners that are only a little round, and sharp inside."""
+    return cut(polygon(points, 0.8), polygon(moved_in(points, STROKE)))
 
 
 def box(x, y, width, height, corners):
@@ -400,7 +400,7 @@ def common(nunito):
     for name, text in (("button_start", "START"), ("button_select", "SELECT")):
         _, ink = nunito.text(text, 7.6)
         pill(name, nunito.text(text, 7.6, ink / 2 + 5)[0], ink + 10)
-    write("button_hotkey", picture(OUT.parent / "home.svg"))  # (the icon of Home)
+    write("button_hotkey", picture(LOGOS / "home.svg"))
     keys("", nunito)
 
 
