@@ -97,7 +97,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				GuiImageViewer::showPdf(window, game->getMetadata(MetaDataId::Manual));
 				close();
-			});
+			}, ":/icons/book-open-line.svg");
 		}
 
 		if (hasMagazine)
@@ -106,7 +106,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				GuiImageViewer::showPdf(window, game->getMetadata(MetaDataId::Magazine));
 				close();
-			});
+			}, ":/icons/newspaper-line.svg");
 		}
 
 		if (hasMap)
@@ -116,7 +116,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				auto imagePath = game->getMetadata(MetaDataId::Map);
 				GuiImageViewer::showImage(window, imagePath, Utils::FileSystem::getLowerExtension(imagePath) != ".pdf");
 				close();
-			});
+			}, ":/icons/map-2-line.svg");
 		}
 
 		if (hasVideo)
@@ -126,7 +126,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				auto imagePath = game->getMetadata(MetaDataId::Video);
 				GuiVideoViewer::playVideo(mWindow, imagePath);
 				close();
-			});
+			}, ":/icons/film-line.svg");
 		}
 
 		if (hasAlternateMedias)
@@ -136,7 +136,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				auto imageList = game->getSourceFileData()->getFileMedias();
 				GuiImageViewer::showImages(mWindow, imageList);
 				close();
-			});
+			}, ":/icons/multi-image-line.svg");
 		}
 
 		if (hasCheevos)
@@ -156,7 +156,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				{
 					GuiAchievementsPage::show(window, game);
 					close();
-				}, "", false, true);
+				}, ":/icons/trophy-line.svg", false, true);
 			}
 			else
 			{
@@ -164,15 +164,44 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				{
 					GuiAchievementsPage::show(window, game);
 					close();
-				});
+				}, ":/icons/trophy-line.svg");
 			}
 		}
 	}
 
 
+	// Always the last of its group: first what adds something, then what changes it, and what takes it away at the end
+	const auto addDeletion = [&]
+	{
+		if (!UIModeController::getInstance()->isUIModeFull() || isInstalledApp)
+			return;
+
+#ifdef __ANDROID__
+		const bool isMarkedApp = AndroidApps::isMarkedGame(game);
+#else
+		const bool isMarkedApp = false;
+#endif
+		mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp, isMarkedApp]
+		{
+			if (GameSession::isRunningGame(game))
+			{
+				mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
+				return;
+			}
+
+			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\nIT IS NOT UNINSTALLED.") : isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
+				[this, game]
+			{
+				deleteGame(game);
+				close();
+			},
+				_("NO"), nullptr));
+		}, isMarkedApp ? ":/icons/arrow-go-back-line.svg" : ":/icons/delete-bin-line.svg");
+	};
+
 	if (game->getType() == GAME)
 	{
-		mMenu.addGroup(_("GAME"));
+		mMenu.addGroup(isApp ? _("APP") : _("GAME"));
 
 		if (hasInfo)
 		{
@@ -181,7 +210,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				FileData* g = game;
 				this->close();
 				ViewController::get()->showGameInfo(g);
-			});
+			}, ":/icons/information-line.svg");
 		}
 
 		if (!isApp && SaveStateRepository::isEnabled(game))
@@ -206,7 +235,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				// RomM: sync first
 				if (!GuiRommSaves::syncBeforeChoice(w, g, open))
 					open();
-			});
+			}, ":/icons/save-3-line.svg");
 		}
 		else if (!hasInfo)
 		{
@@ -214,7 +243,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				ViewController::get()->launch(game);
 				this->close();
-			});
+			}, ":/icons/play-large-line.svg");
 		}
 
 		if (!isApp && game->isNetplaySupported())
@@ -248,7 +277,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					msgBox->addInputTextConfigRow(_("VIEWER PASSWORD"), "global.netplay.spectatepassword", false);
 					mWindow->pushGui(msgBox);
 					close();
-				});
+				}, ":/icons/team-line.svg");
 		}
 
 		SystemData* all = SystemData::getSystem("all");
@@ -273,7 +302,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				});
 
 				close();
-			});
+			}, ":/icons/search-eye-line.svg");
 		}
 
 		if (game->isRemote())
@@ -284,34 +313,10 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				Window* window = mWindow;
 				close();
 				GuiRommDownload::downloadThenRun(window, game, [window] { window->displayNotificationMessage(_("GAME DOWNLOADED")); });
-			});
+			}, ":/icons/download-2-line.svg");
 		}
-		else if (UIModeController::getInstance()->isUIModeFull() && !isInstalledApp)
-		{
-#ifdef __ANDROID__
-			const bool isMarkedApp = AndroidApps::isMarkedGame(game);
-#else
-			const bool isMarkedApp = false;
-#endif
-			mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp, isMarkedApp]
-			{
-				if (GameSession::isRunningGame(game))
-				{
-					mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
-					return;
-				}
-
-				mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\nIT IS NOT UNINSTALLED.") : isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
-					[this, game]
-				{
-					deleteGame(game);
-					close();
-				},
-					_("NO"), nullptr));
-
-
-			});
-		}
+		else if (!isApp)
+			addDeletion();
 	}
 
 	if (hasZaparoo || (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::NFC) && ApiSystem::getInstance()->nfc_is_available())) {
@@ -347,7 +352,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					return;
 				},
 				_("CANCEL"), nullptr));
-		});
+		}, ":/icons/rfid-line.svg");
 	}
 
 	bool isCustomCollection = (mSystem->isCollection() && game->getType() == FOLDER && CollectionSystemManager::get()->isCustomCollection(mSystem->getName()));
@@ -360,76 +365,73 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 		if (isAppendableToCollection)
 		{
-			char trstring[1024];
-
-			snprintf(trstring, 1024, std::string(game->getFavorite() ? _("REMOVE FROM %s") : _("ADD TO %s")).c_str(), _("FAVORITES").c_str());
-			mMenu.addEntry(trstring, false, [this, game]
+			const auto addToggle = [this, game](const std::string& name, const std::string& label, bool isIn, const std::string& icon)
 			{
-				CollectionSystemManager::get()->toggleGameInCollection(game, "Favorites");
-				close();
-			});
+				mMenu.addEntry(Utils::String::format((isIn ? _("REMOVE FROM %s") : _("ADD TO %s")).c_str(), label.c_str()), false, [this, game, name]
+				{
+					CollectionSystemManager::get()->toggleGameInCollection(game, name);
+					close();
+				}, icon);
+			};
 
 			int addToCollectionCount = 0;
 			for (auto customCollection : CollectionSystemManager::get()->getCustomCollectionSystems())
 				if (customCollection.second.filteredIndex == nullptr && customCollection.second.isEnabled && !CollectionSystemManager::get()->inInCustomCollection(game, customCollection.first))
 					addToCollectionCount++;
 
-			if (addToCollectionCount > 1)
+			// (the ones that it can be added to, and then the ones that it can be taken out of)
+			for (const bool isIn : { false, true })
 			{
-				mMenu.addEntry(_("ADD TO CUSTOM COLLECTION..."), false, [this, game]
+				if (game->getFavorite() == isIn)
+					addToggle("Favorites", _("FAVORITES"), isIn, isIn ? ":/icons/star-off-line.svg" : ":/icons/star-line.svg");
+
+				if (!isIn && addToCollectionCount > 1)
 				{
-					auto pThis = this;
-					Window* window = mWindow;
-
-					GuiSettings* msgBox = new GuiSettings(mWindow, _("ADD TO CUSTOM COLLECTION..."));
-					msgBox->setTag("popup");
-
-					for (auto customCollection : CollectionSystemManager::get()->getCustomCollectionSystems())
+					mMenu.addEntry(_("ADD TO CUSTOM COLLECTION..."), false, [this, game]
 					{
-						if (customCollection.second.filteredIndex != nullptr || !customCollection.second.isEnabled)
-							continue;
+						auto pThis = this;
+						Window* window = mWindow;
 
-						std::string collectionName = customCollection.first;
-						if (CollectionSystemManager::get()->inInCustomCollection(game, collectionName))
-							continue;
+						GuiSettings* msgBox = new GuiSettings(mWindow, _("ADD TO CUSTOM COLLECTION..."));
+						msgBox->setTag("popup");
 
-						msgBox->addEntry(Utils::String::toUpper(collectionName), false, [pThis, window, msgBox, collectionName, game]
+						for (auto customCollection : CollectionSystemManager::get()->getCustomCollectionSystems())
 						{
-							auto parent = pThis;
-							CollectionSystemManager::get()->toggleGameInCollection(game, collectionName);
-							msgBox->close();
-							parent->close();
-						});
-					}
+							if (customCollection.second.filteredIndex != nullptr || !customCollection.second.isEnabled)
+								continue;
 
-					mWindow->pushGui(msgBox);
-				//	close();
-				});
-			}
+							std::string collectionName = customCollection.first;
+							if (CollectionSystemManager::get()->inInCustomCollection(game, collectionName))
+								continue;
 
-			for (auto customCollection : CollectionSystemManager::get()->getCustomCollectionSystems())
-			{
-				if (customCollection.second.filteredIndex != nullptr || !customCollection.second.isEnabled)
-					continue;
+							msgBox->addEntry(Utils::String::toUpper(collectionName), false, [pThis, window, msgBox, collectionName, game]
+							{
+								auto parent = pThis;
+								CollectionSystemManager::get()->toggleGameInCollection(game, collectionName);
+								msgBox->close();
+								parent->close();
+							});
+						}
 
-				std::string collectionName = customCollection.first;
-				bool exists = CollectionSystemManager::get()->inInCustomCollection(game, collectionName);
-				if (!exists && addToCollectionCount > 1)
-					continue;
+						mWindow->pushGui(msgBox);
+					//	close();
+					}, ":/icons/folder-add-line.svg");
+				}
 
-				snprintf(trstring, 1024, std::string(exists ? _("REMOVE FROM %s") : _("ADD TO %s")).c_str(), Utils::String::toUpper(collectionName).c_str());
-				mMenu.addEntry(trstring, false, [this, game, collectionName]
+				for (auto customCollection : CollectionSystemManager::get()->getCustomCollectionSystems())
 				{
-					CollectionSystemManager::get()->toggleGameInCollection(game, collectionName);
-					close();
-				});
+					if (customCollection.second.filteredIndex != nullptr || !customCollection.second.isEnabled)
+						continue;
+
+					const std::string name = customCollection.first;
+					if (CollectionSystemManager::get()->inInCustomCollection(game, name) == isIn && (isIn || addToCollectionCount <= 1))
+						addToggle(name, Utils::String::toUpper(name), isIn, isIn ? ":/icons/folder-reduce-line.svg" : ":/icons/folder-add-line.svg");
+				}
 			}
-
-
 		}
 
 		if (isCustomCollection)
-			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGameOptions::deleteCollection, this));
+			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGameOptions::deleteCollection, this), ":/icons/delete-bin-line.svg");
 	}
 
 	bool fromPlaceholder = game->isPlaceHolder();
@@ -444,18 +446,16 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	{
 		mMenu.addGroup(_("OPTIONS"));
 
-		// (the apps have no game to find: they are given an icon and a banner)
-		if (AppsView::isApp(game))
-		{
-			// hidden from the drawer of apps (the tile of Home stays)
-			mMenu.addEntry(game->getHidden() ? _("SHOW IN THE APPS") : _("HIDE FROM THE APPS"), false, [this, game]
+		// a shortcut to the game on the Home tab's dashboard
+		if (game->getType() == GAME && !game->isRemote() && ViewController::homeEnabled())
+			mMenu.addEntry(_("PIN TO HOME"), false, [this, game]
 			{
-				FileData* target = game->getSourceFileData();
-				target->setMetadata(MetaDataId::Hidden, target->getHidden() ? "false" : "true");
-				updateGamelist(target->getSystem());
+				HomeView::pinShortcut(mWindow, game->getSourceFileData());
 				close();
-			});
+			}, ":/icons/pushpin-line.svg");
 
+		// (the apps have no game to find: they are given an icon and a banner)
+		if (isApp)
 			mMenu.addEntry(_("SCRAPE APP"), false, [this, game]
 			{
 				// (closing the menu destroys this very lambda: what it needs is copied first)
@@ -463,8 +463,70 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				FileData* target = game;
 				close();
 				TileArtScrape::scrapeApp(window, target, [target] { ViewController::get()->onFileChanged(target, FILE_METADATA_CHANGED); });
-			});
+			}, ":/icons/camera-line.svg");
+		else
+			mMenu.addEntry(_("SCRAPE"), false, [this, game]
+			{
+				ScraperSearchParams scraperParams;
+				scraperParams.game = game;
+				scraperParams.system = game->getSourceFileData()->getSystem();
 
+				ManualScrape::start(mWindow, scraperParams, [game, scraperParams](const ScraperSearchResult& result)
+				{
+					game->importP2k(result.p2k);
+					game->getMetadata().importScrappedMetadata(result.mdl, result.importIds);
+
+					// The language and region come from the name of the game: only if the name was scraped
+					if (result.importIds.count(MetaDataId::Name) != 0)
+						game->detectLanguageAndRegion(true);
+
+					game->getMetadata().setScrapeDate(result.scraper);
+
+					updateGamelist(scraperParams.system);
+
+					ViewController::get()->onFileChanged(game, FILE_METADATA_CHANGED);
+				});
+
+				close();
+			}, ":/icons/camera-line.svg");
+
+		if (game->getType() == FOLDER)
+			mMenu.addEntry(_("EDIT FOLDER METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-line.svg");
+		else
+			mMenu.addEntry(_("EDIT THIS GAME'S METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-line.svg");
+
+		if (game->getType() != FOLDER && game->getSourceFileData()->getSystem()->hasConfiguration())
+		{
+			mHasAdvancedGameOptions = true;
+			mMenu.addEntry(_("EMULATOR AND OPTIONS"), false, [this, game]
+			{
+				GuiMenu::popGameConfigurationGui(mWindow, game);
+				close();
+			}, ":/icons/equalizer-line.svg");
+		}
+
+		if (!isApp && ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
+		{
+			if (game->hasKeyboardMapping())
+			{
+				mMenu.addEntry(_("EDIT PADTOKEY PROFILE"), false, [this, game]
+				{
+					GuiMenu::editKeyboardMappings(mWindow, game, true);
+					close();
+				}, ":/icons/keyboard-box-line.svg");
+			}
+			else if (game->isFeatureSupported(EmulatorFeatures::Features::padTokeyboard))
+			{
+				mMenu.addEntry(_("CREATE PADTOKEY PROFILE"), false, [this, game]
+				{
+					GuiMenu::editKeyboardMappings(mWindow, game, true);
+					close();
+				}, ":/icons/keyboard-box-line.svg");
+			}
+		}
+
+		if (isApp)
+		{
 #ifdef __ANDROID__
 			if (isInstalledApp)
 			{
@@ -475,7 +537,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE INFO OF THE APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 					else
 						close();
-				});
+				}, ":/icons/information-line.svg");
 
 				// the app becomes a game of the library (system "androidapps") and leaves the drawer; to bring it back, the
 				// game is deleted from its list (that does not uninstall it)
@@ -486,8 +548,22 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					if (!AndroidApps::mark(game, window, error))
 						window->pushGui(new GuiMsgBox(window, error, _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 					// (the games are loaded again: this menu is gone with them)
-				});
+				}, ":/icons/retrobox-controller.svg");
+			}
+#endif
 
+			// hidden from the drawer of apps (the tile of Home stays)
+			mMenu.addEntry(game->getHidden() ? _("SHOW IN THE APPS") : _("HIDE FROM THE APPS"), false, [this, game]
+			{
+				FileData* target = game->getSourceFileData();
+				target->setMetadata(MetaDataId::Hidden, target->getHidden() ? "false" : "true");
+				updateGamelist(target->getSystem());
+				close();
+			}, game->getHidden() ? ":/icons/eye-line.svg" : ":/icons/eye-off-line.svg");
+
+#ifdef __ANDROID__
+			if (isInstalledApp)
+			{
 				// Android asks the user in its own dialog; when the app is gone the list of apps changes and its
 				// pictures and its tile are taken away (see AndroidApps::refresh)
 				mMenu.addEntry(_("UNINSTALL APP"), false, [this, game]
@@ -502,78 +578,11 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE UNINSTALLED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 					else
 						close();
-				});
+				}, ":/icons/delete-bin-line.svg");
 			}
 #endif
+			addDeletion();
 		}
-		else
-		mMenu.addEntry(_("SCRAPE"), false, [this, game]
-		{
-			ScraperSearchParams scraperParams;
-			scraperParams.game = game;
-			scraperParams.system = game->getSourceFileData()->getSystem();
-
-			ManualScrape::start(mWindow, scraperParams, [game, scraperParams](const ScraperSearchResult& result)
-			{
-				game->importP2k(result.p2k);
-				game->getMetadata().importScrappedMetadata(result.mdl, result.importIds);
-
-				// The language and region come from the name of the game: only if the name was scraped
-				if (result.importIds.count(MetaDataId::Name) != 0)
-					game->detectLanguageAndRegion(true);
-
-				game->getMetadata().setScrapeDate(result.scraper);
-
-				updateGamelist(scraperParams.system);
-
-				ViewController::get()->onFileChanged(game, FILE_METADATA_CHANGED);
-			});
-
-			close();
-		});
-
-		if (!isApp && ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
-		{
-			if (game->hasKeyboardMapping())
-			{
-				mMenu.addEntry(_("EDIT PADTOKEY PROFILE"), false, [this, game]
-				{
-					GuiMenu::editKeyboardMappings(mWindow, game, true);
-					close();
-				});
-			}
-			else if (game->isFeatureSupported(EmulatorFeatures::Features::padTokeyboard))
-			{
-				mMenu.addEntry(_("CREATE PADTOKEY PROFILE"), false, [this, game]
-				{
-					GuiMenu::editKeyboardMappings(mWindow, game, true);
-					close();
-				});
-			}
-		}
-
-		if (game->getType() != FOLDER && game->getSourceFileData()->getSystem()->hasConfiguration())
-		{
-			mHasAdvancedGameOptions = true;
-			mMenu.addEntry(_("EMULATOR AND OPTIONS"), false, [this, game]
-			{
-				GuiMenu::popGameConfigurationGui(mWindow, game);
-				close();
-			});
-		}
-
-		// a shortcut to the game on the Home tab's dashboard
-		if (game->getType() == GAME && !game->isRemote() && ViewController::homeEnabled())
-			mMenu.addEntry(_("PIN TO HOME"), false, [this, game]
-			{
-				HomeView::pinShortcut(mWindow, game->getSourceFileData());
-				close();
-			});
-
-		if (game->getType() == FOLDER)
-			mMenu.addEntry(_("EDIT FOLDER METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this));
-		else
-			mMenu.addEntry(_("EDIT THIS GAME'S METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this));
 	}
 	else if (game->hasKeyboardMapping())
 	{
@@ -581,7 +590,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		{
 			GuiMenu::editKeyboardMappings(mWindow, game, false);
 			close();
-		});
+		}, ":/icons/keyboard-box-line.svg");
 	}
 
 	layout();

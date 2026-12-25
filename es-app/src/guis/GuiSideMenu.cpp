@@ -20,7 +20,7 @@ GuiSideMenu::~GuiSideMenu()
 	sOpen--;
 }
 
-void GuiSideMenu::addEntry(const std::string& label, const std::function<void()>& action)
+void GuiSideMenu::addEntry(const std::string& label, const std::function<void()>& action, const std::string& iconName)
 {
 	mMenu.addEntry(label, false, [this, action]
 	{
@@ -30,7 +30,7 @@ void GuiSideMenu::addEntry(const std::string& label, const std::function<void()>
 
 		if (run != nullptr)
 			run();
-	});
+	}, iconName);
 }
 
 void GuiSideMenu::layout()

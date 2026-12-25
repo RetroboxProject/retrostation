@@ -20,7 +20,7 @@ public:
 	// It is where the indicators of the system are: they are not drawn while there is one, even under a question
 	static bool isOpen() { return sOpen > 0; }
 
-	void addEntry(const std::string& label, const std::function<void()>& action);
+	void addEntry(const std::string& label, const std::function<void()>& action, const std::string& iconName);
 
 	// lays it out and puts it on the screen (after the entries are in)
 	void open();

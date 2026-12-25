@@ -108,12 +108,12 @@ void StatsView::openOptions()
 	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));
 	for (SystemData* system : mSystems)
 		systems.push_back(std::make_pair(Utils::String::toUpper(system->getFullName()), system->getName()));
-	s->addOptionList(_("SYSTEM"), systems, "StatsSystem", true);
+	s->addOptionList(_("SYSTEM"), systems, "StatsSystem", true, nullptr, ":/icons/retrobox-controller.svg");
 
 	std::vector<std::pair<std::string, std::string>> tops;
 	for (int top : TOP_STEPS)
 		tops.push_back(std::make_pair(_("TOP") + " " + std::to_string(top), std::to_string(top)));
-	s->addOptionList(_("ENTRIES IN THE LISTS"), tops, "StatsTop", true);
+	s->addOptionList(_("ENTRIES IN THE LISTS"), tops, "StatsTop", true, nullptr, ":/icons/list-ordered.svg");
 
 	s->onFinalize([this]
 	{

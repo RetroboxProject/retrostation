@@ -76,9 +76,9 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 				filterInfo = idx->getDisplayLabel(false);
 
 			if (!filterInfo.empty())
-				mMenu.addWithDescription(_("OTHER FILTERS"), filterInfo, nullptr, std::bind(&GuiGamelistOptions::openGamelistFilter, this));
+				mMenu.addWithDescription(_("OTHER FILTERS"), filterInfo, nullptr, std::bind(&GuiGamelistOptions::openGamelistFilter, this), ":/icons/filter-3-line.svg");
 			else
-				mMenu.addEntry(_("OTHER FILTERS"), true, std::bind(&GuiGamelistOptions::openGamelistFilter, this));			
+				mMenu.addEntry(_("OTHER FILTERS"), true, std::bind(&GuiGamelistOptions::openGamelistFilter, this), ":/icons/filter-3-line.svg");
 		}
 
 		ISimpleGameListView* simpleView = dynamic_cast<ISimpleGameListView*>(getGamelist());
@@ -88,7 +88,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			{
 				simpleView->moveToRandomGame();
 				delete this;
-			});
+			}, ":/icons/dice-line.svg");
 		}
 		
 		if (!fromPlaceholder)
@@ -126,6 +126,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 				for (const auto& letter : letters)
 					mJumpToLetterList->add(letter, letter, letter == curChar);
 
+				MenuComponent::addMenuIcon(mWindow, row, ":/icons/font-size.svg");
 				row.addElement(std::make_shared<TextComponent>(mWindow, _("JUMP TO GAME BEGINNING WITH THE LETTER"), theme->Text.font, theme->Text.color,
 									       EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT), true);
 				row.addElement(mJumpToLetterList, false);
@@ -147,7 +148,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			mListSort->add(sort.icon + sort.description, sort.id, sort.id == currentSortId); // TODO - actually make the sort type persistent
 		}
 
-		mMenu.addWithLabel(_("SORT GAMES BY"), mListSort);	
+		mMenu.addWithLabel(_("SORT GAMES BY"), mListSort, nullptr, ":/icons/sort-asc.svg");
 	}
 
 	if (file->getType() == FOLDER && (((FolderData*)file)->isVirtualStorage() || mSystem == CollectionSystemManager::get()->getCustomCollectionsBundle()))
@@ -162,7 +163,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 		if (sysOptions->hasConfiguration())
 		{
 			mMenu.addGroup(Utils::String::toUpper(sysOptions->getFullName()));
-			mMenu.addEntry(_("EMULATOR AND OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); });
+			mMenu.addEntry(_("EMULATOR AND OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); }, ":/icons/equalizer-line.svg");
 
 			const bool ofGame = file->hasKeyboardMapping();
 			if (ApiSystem::hasLauncherSettings() && (ofGame || srcSystem->getKeyboardMapping().isValid()))
@@ -172,7 +173,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 						GuiMenu::editKeyboardMappings(mWindow, file, false);
 					else
 						GuiMenu::editKeyboardMappings(mWindow, srcSystem, false);
-				});
+				}, ":/icons/keyboard-box-line.svg");
 		}
 	}
 
@@ -189,19 +190,19 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 					filterInfo = customCollection->second.filteredIndex->getDisplayLabel(true);
 
 				if (!filterInfo.empty())
-					mMenu.addWithDescription(_("EDIT DYNAMIC COLLECTION FILTERS"), filterInfo, nullptr, std::bind(&GuiGamelistOptions::editCollectionFilters, this));
+					mMenu.addWithDescription(_("EDIT DYNAMIC COLLECTION FILTERS"), filterInfo, nullptr, std::bind(&GuiGamelistOptions::editCollectionFilters, this), ":/icons/filter-3-line.svg");
 				else
-					mMenu.addEntry(_("EDIT DYNAMIC COLLECTION FILTERS"), false, std::bind(&GuiGamelistOptions::editCollectionFilters, this));
+					mMenu.addEntry(_("EDIT DYNAMIC COLLECTION FILTERS"), false, std::bind(&GuiGamelistOptions::editCollectionFilters, this), ":/icons/filter-3-line.svg");
 			}
 			else 
 				mMenu.addGroup(_("CUSTOM COLLECTION"));
 
-			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGamelistOptions::deleteCollection, this));
+			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGamelistOptions::deleteCollection, this), ":/icons/delete-bin-line.svg");
 		}
 		else if ((!mSystem->isCollection() || mSystem->getName() == "all") && mSystem->getIndex(false) != nullptr)
 		{
 			mMenu.addGroup(_("COLLECTION"));
-			mMenu.addEntry(_("CREATE NEW DYNAMIC COLLECTION"), false, std::bind(&GuiGamelistOptions::createNewCollectionFilter, this));
+			mMenu.addEntry(_("CREATE NEW DYNAMIC COLLECTION"), false, std::bind(&GuiGamelistOptions::createNewCollectionFilter, this), ":/icons/folder-add-line.svg");
 		}
 	}
 
@@ -247,12 +248,12 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			mMenu.addGroup(_("VIEW OPTIONS"));
 
 			if (showViewStyle)
-				mMenu.addWithLabel(_("GAMELIST VIEW STYLE"), mViewMode);
+				mMenu.addWithLabel(_("GAMELIST VIEW STYLE"), mViewMode, nullptr, ":/icons/layout-grid-line.svg");
 
 			mMenu.addEntry(_("VIEW CUSTOMIZATION"), true, [this, system]()
 			{
 				GuiMenu::openThemeConfiguration(mWindow, this, nullptr, system);
-			});
+			}, ":/icons/palette-line.svg");
 		}
 	}
 
@@ -280,11 +281,12 @@ void GuiGamelistOptions::addTextFilterToMenu()
 			mSystem->deleteIndex();
 			mFiltersChanged = true;
 			delete this;
-		});
+		}, ":/icons/filter-off-line.svg");
 	}
 
 	ComponentListRow row;
-	
+	MenuComponent::addMenuIcon(mWindow, row, theme->getMenuIcon("searchIcon").empty() ? ":/icons/search-line.svg" : "searchIcon");
+
 	auto lbl = std::make_shared<TextComponent>(mWindow, _("FILTER GAMES BY TEXT"), font, color, EsLocale::isRTL() ? Alignment::ALIGN_RIGHT : Alignment::ALIGN_LEFT);
 	row.addElement(lbl, true); // label
 
@@ -295,18 +297,6 @@ void GuiGamelistOptions::addTextFilterToMenu()
 
 	mTextFilter = std::make_shared<TextComponent>(mWindow, searchText, font, color, ALIGN_RIGHT);
 	row.addElement(mTextFilter, true);
-
-	auto spacer = std::make_shared<GuiComponent>(mWindow);
-	spacer->setSize(Renderer::getScreenWidth() * 0.005f, 0);
-	row.addElement(spacer, false);
-
-	auto bracket = std::make_shared<ImageComponent>(mWindow);
-
-	auto searchIcon = theme->getMenuIcon("searchIcon");
-	bracket->setImage(searchIcon.empty() ? ":/icons/search-line.svg" : searchIcon);
-
-	bracket->setResize(Vector2f(0, lbl->getFont()->getLetterHeight()));
-	row.addElement(bracket, false);
 
 	auto updateVal = [this](const std::string& newVal)
 	{

@@ -636,7 +636,7 @@ void GameView::openOptions()
 			GameView* self = this;
 			s->close();
 			self->editMetadata();
-		});
+		}, ":/icons/edit-line.svg");
 
 	if (!mInfo || isOpenGame())
 		s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
@@ -644,7 +644,7 @@ void GameView::openOptions()
 			GameView* self = this;
 			s->close();
 			self->askClose();
-		});
+		}, ":/icons/close-circle-line.svg");
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);

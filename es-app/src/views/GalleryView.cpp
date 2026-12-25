@@ -513,8 +513,8 @@ void GalleryView::openMenu()
 		return;
 
 	auto menu = new GuiSideMenu(mWindow, mEntries[mSelected].name);
-	menu->addEntry(_("OPEN"), [this] { openViewer(); });
-	menu->addEntry(_("DELETE"), [this] { confirmDelete(); });
+	menu->addEntry(_("OPEN"), [this] { openViewer(); }, ":/icons/image-line.svg");
+	menu->addEntry(_("DELETE"), [this] { confirmDelete(); }, ":/icons/delete-bin-line.svg");
 	menu->open();
 }
 
@@ -677,7 +677,7 @@ void GalleryView::openOptions()
 	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
 
 	s->addGroup(_("LOOK"));
-	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true);
+	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true, nullptr, ":/icons/stack-line.svg");
 
 	s->onFinalize([this]
 	{
@@ -692,7 +692,7 @@ void GalleryView::openOptions()
 			GalleryView* self = this;
 			s->close();
 			self->openCalendar();
-		});
+		}, ":/icons/calendar-line.svg");
 	}
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);

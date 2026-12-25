@@ -605,14 +605,14 @@ void AppsView::openOptions()
 		if (runner->hasConfiguration())
 		{
 			s->addGroup(_("OPTIONS"));
-			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); });
+			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); }, ":/icons/equalizer-line.svg");
 		}
 	}
 
 	s->addGroup(_("LOOK"));
 
 	// the apps that were hidden from the drawer (each one is hidden or shown in its own menu, holding A)
-	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); });
+	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); }, ":/icons/eye-line.svg");
 
 	// the order of the drawer (on Android the starts of an app are not counted yet, so those two orders are not offered there)
 	{
@@ -625,7 +625,7 @@ void AppsView::openOptions()
 		sorts.push_back(std::make_pair(_("LAST STARTED"), std::string("last")));
 		sorts.push_back(std::make_pair(_("MOST STARTED"), std::string("most")));
 #endif
-		s->addOptionList(_("SORT BY"), sorts, "AppsSort", true);
+		s->addOptionList(_("SORT BY"), sorts, "AppsSort", true, nullptr, ":/icons/sort-asc.svg");
 	}
 
 	s->addEntry(mList ? _("SHOW AS GRID") : _("SHOW AS LIST"), false, [this, s]
@@ -637,7 +637,7 @@ void AppsView::openOptions()
 		Settings::getInstance()->saveFile();
 		self->mScroll = self->mShownScroll = 0;
 		self->relayout();
-	});
+	}, mList ? ":/icons/grid-line.svg" : ":/icons/list-unordered.svg");
 
 	// how many apps are in a row of the grid
 	std::vector<std::pair<std::string, std::string>> columnValues;
@@ -645,7 +645,7 @@ void AppsView::openOptions()
 	for (int n = 2; n <= 10; n++)
 		columnValues.push_back(std::make_pair(std::to_string(n), std::to_string(n)));
 
-	s->addOptionList(_("COLUMNS OF THE GRID"), columnValues, "AppsColumns", true);
+	s->addOptionList(_("COLUMNS OF THE GRID"), columnValues, "AppsColumns", true, nullptr, ":/icons/layout-column-line.svg");
 
 	s->onFinalize([this]
 	{

@@ -499,7 +499,7 @@ void GuiMenu::addHomeEntry(MenuComponent& menu, Window* window)
 
 	// (when the menu that has it is not running it any more, as it goes away)
 	menu.addGroup(_("HOME"));
-	menu.addEntry(_("GO TO HOME"), false, [window] { window->postToUiThread([] { ViewController::get()->goHomeFromSystem(false); }); }, "iconHome");
+	menu.addEntry(_("GO TO HOME"), false, [window] { window->postToUiThread([] { ViewController::get()->goHomeFromSystem(false); }); }, ":/icons/home-4-fill.svg");
 }
 
 // `reopen` shows the menu again when one of them changes it (the song)
@@ -535,7 +535,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
                                               delete s;
                                               reopen();
                                           },
-                                          "iconSound");
+                                          ":/icons/skip-forward-line.svg");
 
                     // A streamed track has no file to keep in the favorites
                     if (!AudioManager::getInstance()->isStreaming())
@@ -572,7 +572,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
                                                       reopen();
                                                   }
                                               },
-                                              "iconSound");
+                                              ":/icons/star-off-line.svg");
                         }
                         else
                         {
@@ -588,7 +588,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
                                                       reopen();
                                                   }
                                               },
-                                              "iconSound");
+                                              ":/icons/star-line.svg");
                         }
                     }
                 }
@@ -604,7 +604,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
 					});
 				delete s;
 
-			}, "iconScraper", true);
+			}, ":/icons/slideshow-line.svg", true);
 }
 
 void GuiMenu::openQuitMenu_static(Window* window)

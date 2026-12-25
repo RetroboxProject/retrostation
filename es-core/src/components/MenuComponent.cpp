@@ -1,6 +1,7 @@
 #include "components/MenuComponent.h"
 #include <map>
 #include "UiMetrics.h"
+#include "resources/IconFont.h"
 #include "Window.h"
 #include "components/ButtonComponent.h"
 #include "components/ImageComponent.h"
@@ -23,7 +24,7 @@ static std::string defaultMenuIcon(const std::string& name)
 {
 	static const std::map<std::string, std::string> icons =
 	{
-		{ "iconGame", ":/icons/play-large-line.svg" }, { "iconHome", ":/icons/home-4-fill.svg" }, { "iconGames", ":/icons/dice-line.svg" },
+		{ "iconGame", ":/icons/play-large-line.svg" }, { "iconGames", ":/icons/dice-line.svg" },
 		{ "iconControllers", ":/icons/retrobox-controller.svg" }, { "iconUI", ":/icons/palette-line.svg" }, { "iconSound", ":/icons/volume-up-line.svg" },
 		{ "iconNetwork", ":/icons/signal-wifi-fill.svg" }, { "iconAdvanced", ":/icons/book-open-line.svg" }, { "iconScraper", ":/icons/camera-line.svg" },
 		{ "iconAccounts", ":/icons/at-line.svg" }, { "iconUpdates", ":/icons/loop-right-line.svg" }, { "iconSystem", ":/icons/settings-3-fill.svg" }, { "iconDevice", ":/icons/computer-fill.svg" },
@@ -279,7 +280,7 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 		
 	auto theme = ThemeData::getMenuTheme();
 
-	std::string iconPath = theme->getMenuIcon(iconName);
+	std::string iconPath = IconFont::isIcon(iconName) ? iconName : theme->getMenuIcon(iconName);
 
 	// a page has icons whatever the theme; in a window, only if the theme draws them (it does not know all of the entries)
 	if (iconPath.empty() && (Renderer::ScreenSettings::fullScreenMenus() || !theme->getMenuIcon("iconQuit").empty()))

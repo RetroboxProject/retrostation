@@ -956,9 +956,9 @@ void SystemView::openOptions()
 		s->addGroup(Utils::String::toUpper(system->getFullName()));
 
 		if (system->isGameSystem() && system->hasConfiguration())
-			s->addEntry(_("EMULATOR AND OPTIONS"), true, [this, system] { GuiMenu::popSystemConfigurationGui(mWindow, system); });
+			s->addEntry(_("EMULATOR AND OPTIONS"), true, [this, system] { GuiMenu::popSystemConfigurationGui(mWindow, system); }, ":/icons/equalizer-line.svg");
 
-		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); });
+		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); }, ":/icons/palette-line.svg");
 	}
 
 	if (!ViewController::homeEnabled())

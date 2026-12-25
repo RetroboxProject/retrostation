@@ -9,14 +9,14 @@ void HomeView::openOptions()
 	// (the information of the game under the cursor)
 	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
 	if (game != nullptr && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying && !AppsView::isApp(game))
-		s->addEntry(_("INFO"), true, [this, game] { closeMenusThen([game] { ViewController::get()->showGameInfo(game); }); });
+		s->addEntry(_("INFO"), true, [this, game] { closeMenusThen([game] { ViewController::get()->showGameInfo(game); }); }, ":/icons/information-line.svg");
 
 	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
 	// the submenus open over this one: B in them comes back here (what they add closes this one too)
-	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); });
-	s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); });
+	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); }, ":/icons/function-add-line.svg");
+	s->addEntry(_("ADD APP SHORTCUT"), true, [this, s] { openShortcutPicker(s); }, ":/icons/apps-2-add-line.svg");
 
-	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); });
+	s->addEntry(_("WALLPAPERS"), true, [this] { openWallpaperMenu(); }, ":/icons/landscape-line.svg");
 
 	GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
@@ -236,8 +236,8 @@ void HomeView::openShortcutPicker(GuiSettings* parent)
 void HomeView::openFreeCellMenu()
 {
 	auto menu = new GuiSideMenu(mWindow, _("EMPTY CELL"));
-	menu->addEntry(_("ADD WIDGET"), [this] { openWidgetPicker(); });
-	menu->addEntry(_("ADD APP SHORTCUT"), [this] { openShortcutPicker(); });
-	menu->addEntry(_("WALLPAPERS"), [this] { openWallpaperMenu(); });
+	menu->addEntry(_("ADD WIDGET"), [this] { openWidgetPicker(); }, ":/icons/function-add-line.svg");
+	menu->addEntry(_("ADD APP SHORTCUT"), [this] { openShortcutPicker(); }, ":/icons/apps-2-add-line.svg");
+	menu->addEntry(_("WALLPAPERS"), [this] { openWallpaperMenu(); }, ":/icons/landscape-line.svg");
 	menu->open();
 }

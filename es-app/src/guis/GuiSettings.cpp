@@ -438,7 +438,7 @@ void GuiSettings::addFileBrowser(const std::string& title, const std::string& se
 	addRow(row);
 }
 
-std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged)
+std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged, const std::string& iconName)
 {
 	Window* window = mWindow;
 
@@ -448,9 +448,9 @@ std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title
 	comp->setState(value);
 
 	if (!description.empty())
-		addWithDescription(title, description, comp);
+		addWithDescription(title, description, comp, nullptr, iconName, false, true);
 	else 
-		addWithLabel(title, comp);
+		addWithLabel(title, comp, false, nullptr, iconName);
 
 	std::string localSettingsID = settingsID;
 	bool localStoreInSettings = storeInSettings;
@@ -465,7 +465,7 @@ std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title
 	return comp;
 }
 
-std::shared_ptr<OptionListComponent<std::string>> GuiSettings::addOptionList(const std::string& title, const std::string& description, const std::vector<std::pair<std::string, std::string>>& values, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged)
+std::shared_ptr<OptionListComponent<std::string>> GuiSettings::addOptionList(const std::string& title, const std::string& description, const std::vector<std::pair<std::string, std::string>>& values, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged, const std::string& iconName)
 {
 	Window* window = mWindow;
 
@@ -475,9 +475,9 @@ std::shared_ptr<OptionListComponent<std::string>> GuiSettings::addOptionList(con
 	comp->addRange(values, value);
 
 	if (!description.empty())
-		addWithDescription(title, description, comp);
+		addWithDescription(title, description, comp, nullptr, iconName, false, true);
 	else 
-		addWithLabel(title, comp);
+		addWithLabel(title, comp, false, nullptr, iconName);
 
 	std::string localSettingsID = settingsID;
 	bool localStoreInSettings = storeInSettings;
