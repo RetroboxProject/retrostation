@@ -454,7 +454,7 @@ void Window::processNotificationMessages()
 		text = Utils::String::trim(text.substr(3));
 	}
 
-	// the controller glyph of the icon font is replaced by the one of the menus (same as the dock)
+	// the controller glyph of the icon font is replaced by the one of the menus
 	std::string image = msg.image;
 	if (image.empty() && icon == _U("\uF11B"))
 	{

@@ -259,11 +259,11 @@ void HomeView::relayout()
 
 void HomeView::relayoutDock()
 {
-	// Remix Icon's, which a theme can replace with the icons of its menu (menuIcons, the same element
-	// that carries the icons of the main menu: the names are iconDockApps, iconDockLibrary,
-	// iconDockSettings and iconDockPower); they are drawn in the color of the menu text
+	// Remix Icon's (and a gamepad of Retrobox's), which a theme can replace with the icons of its menu
+	// (menuIcons, the same element that carries the icons of the main menu: the names are the ones of
+	// themeNames); they are drawn in white over the circles
 	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-controller.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/settings-3-fill.svg", ":/icons/shut-down-line.svg" };
+	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/settings-3-fill.svg", ":/icons/shut-down-line.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
