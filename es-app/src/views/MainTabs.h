@@ -58,11 +58,11 @@ public:
 unsigned int menuSelectionColor();
 unsigned int menuSelectionTextColor();
 
-// The times of the move between sections (ms). A fade is the one of the game lists: to dark, a wait, back
+// The times of the move between sections (ms). A fade goes to dark and comes back
 constexpr float SECTION_SLIDE_TIME = 280.0f;
 constexpr int SECTION_FRAME_MAX = 50; // a frame that takes longer (a view that is made, its pictures) delays the move, it does not skip it
 constexpr float SECTION_FADE_OUT = 240.0f;
-constexpr float SECTION_FADE_WAIT = 320.0f;
+constexpr float SECTION_FADE_WAIT = 40.0f; // (what takes time to be there delays it already, see above)
 constexpr float SECTION_FADE_IN = 240.0f;
 
 // How the sections change: "slide", "fade" or "instant", from the list transition of the appearance

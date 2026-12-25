@@ -100,6 +100,7 @@ private:
 	int		 moveCursorFast(bool forward = true);
 
 	void	 showNetplay();
+	bool	 hasNavigationBar();
 	bool	 showNavigationBar();
 	void	 goBack(); // to Home
 	void	 showNavigationBar(const std::string& title, const std::function<std::string(SystemData* system)>& selector);

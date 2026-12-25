@@ -1964,7 +1964,7 @@ void ViewController::update(int deltaTime)
 				view->update(deltaTime);
 		}
 
-		// (the time that has gone; a fade is the same as the one between the screens of the game lists)
+		// (the time that has gone)
 		mTabProgress += std::min(deltaTime, SECTION_FRAME_MAX);
 		if (mTabStyle == "slide")
 		{

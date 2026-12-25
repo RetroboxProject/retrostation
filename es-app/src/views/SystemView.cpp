@@ -393,7 +393,8 @@ bool SystemView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	if (mBackButton.isShortPressed(config, input))
+	// (it only waits to know whether it is held when that does something)
+	if (hasNavigationBar() ? mBackButton.isShortPressed(config, input) : input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
 	{
 		goBack();
 		return true;
@@ -523,13 +524,23 @@ void SystemView::goBack()
 		showNavigationBar();
 }
 
-bool SystemView::showNavigationBar()
+// Whether the systems are in an order that it can go through
+bool SystemView::hasNavigationBar()
 {
 	if (!SystemData::IsManufacturerSupported)
 		return false;
 
 	auto grid = mCarousel.asGrid();
 	if (grid && !grid->getGroupBy().empty())
+		return false;
+
+	static const std::set<std::string> modes = { "alpha", "manufacturer", "subgroup", "hardware", "hardware-year", "releaseDate" };
+	return modes.count(Settings::getInstance()->getString("SortSystems")) != 0;
+}
+
+bool SystemView::showNavigationBar()
+{
+	if (!hasNavigationBar())
 		return false;
 
 	auto sortMode = Settings::getInstance()->getString("SortSystems");
@@ -982,9 +993,9 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 
 	// (held, the navigation bar)
 	const bool home = ViewController::homeEnabled();
-	if (home && SystemData::IsManufacturerSupported)
+	if (home && hasNavigationBar())
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME") + "/" + _("NAVIGATION BAR")));
-	else if (home || SystemData::IsManufacturerSupported)
+	else if (home || hasNavigationBar())
 		prompts.push_back(HelpPrompt(BUTTON_BACK, home ? _("HOME") : _("NAVIGATION BAR")));
 
 	return prompts;

@@ -38,13 +38,17 @@ bool HomeView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	// A is short (launch, or the info) or long (the tile is edited, from update())
-	if (mTileMode == TileMode::None && mOKButton.isShortPressed(config, input))
+	// in the dock A is only one thing: there is no need to wait until it is let go
+	if (mDockFocus && input.value != 0 && config->isMappedTo(BUTTON_OK, input))
 	{
-		if (mDockFocus)
-			activateDock(mDock);
-		else
-			activate(mTileSelected);
+		activateDock(mDock);
+		return true;
+	}
+
+	// A is short (launch, or the info) or long (the tile is edited, from update())
+	if (mTileMode == TileMode::None && !mDockFocus && mOKButton.isShortPressed(config, input))
+	{
+		activate(mTileSelected);
 		return true;
 	}
 
