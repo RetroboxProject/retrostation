@@ -7,13 +7,7 @@
 class Window;
 class TextureResource;
 
-#if WIN32
-#define DEFAULT_SPLASH_IMAGE ":/splash.svg"
-#define OLD_SPLASH_LAYOUT true
-#else
-#define DEFAULT_SPLASH_IMAGE ":/logo.png"
-#define OLD_SPLASH_LAYOUT false
-#endif
+#define DEFAULT_SPLASH_IMAGE ":/logo.png" // (see tools/make_splash.py)
 
 class Splash
 {
