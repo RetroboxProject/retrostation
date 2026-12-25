@@ -629,7 +629,6 @@ void GameView::editMetadata()
 void GameView::openOptions()
 {
 	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW PLAYING"), "", nullptr, true);
-	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]
@@ -647,6 +646,7 @@ void GameView::openOptions()
 			self->askClose();
 		});
 
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
 }
 

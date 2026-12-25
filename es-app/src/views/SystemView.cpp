@@ -939,7 +939,6 @@ void SystemView::openOptions()
 		return;
 
 	auto s = new GuiSettings(mWindow, _("OPTIONS"), "", nullptr, true);
-	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	if (UIModeController::getInstance()->isUIModeFull())
 	{
@@ -954,6 +953,7 @@ void SystemView::openOptions()
 	if (!ViewController::homeEnabled())
 		GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });
 
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
 }
 

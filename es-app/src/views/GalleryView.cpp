@@ -675,7 +675,6 @@ void GalleryView::openOptions()
 	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
-	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	s->addGroup(_("LOOK"));
 	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true);
@@ -696,6 +695,7 @@ void GalleryView::openOptions()
 		});
 	}
 
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
 }
 

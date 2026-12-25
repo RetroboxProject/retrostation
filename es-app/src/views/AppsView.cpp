@@ -594,7 +594,6 @@ void AppsView::openOptions()
 	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("APPS"), "", nullptr, true);
-	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	// only what is of everything here: how it looks and what runs the apps (what edits one app is in the menu that
 	// holding A opens over it, as in the lists of games)
@@ -653,6 +652,7 @@ void AppsView::openOptions()
 		mShownScroll = mScroll;
 	});
 
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
 }
 

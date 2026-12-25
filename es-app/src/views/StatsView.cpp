@@ -103,7 +103,6 @@ void StatsView::openOptions()
 	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("STATISTICS"), "", nullptr, true);
-	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	std::vector<std::pair<std::string, std::string>> systems;
 	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));
@@ -122,6 +121,7 @@ void StatsView::openOptions()
 		rebuild();
 	});
 
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
 }
 

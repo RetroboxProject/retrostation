@@ -491,14 +491,17 @@ void GuiMenu::openQuitMenu()
 	GuiMenu::openQuitMenu_static(mWindow);
 }
 
-// `reopen` shows the menu again when one of them changes it (the song)
 void GuiMenu::addHomeEntry(MenuComponent& menu, Window* window)
 {
+	if (!ViewController::homeEnabled())
+		return;
+
 	// (when the menu that has it is not running it any more, as it goes away)
-	if (ViewController::homeEnabled())
-		menu.addEntry(_("GO TO HOME"), false, [window] { window->postToUiThread([] { ViewController::get()->goHomeFromSystem(false); }); }, "iconHome");
+	menu.addGroup(_("HOME"));
+	menu.addEntry(_("GO TO HOME"), false, [window] { window->postToUiThread([] { ViewController::get()->goHomeFromSystem(false); }); }, "iconHome");
 }
 
+// `reopen` shows the menu again when one of them changes it (the song)
 void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen)
 {
     		s->addGroup(_("QUICK ACCESS"));
