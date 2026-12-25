@@ -1,4 +1,5 @@
 #include "resources/TextureData.h"
+#include "resources/IconFont.h"
 
 #include "math/Misc.h"
 #include "renderers/Renderer.h"
@@ -120,25 +121,49 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 		return false;
 	}
 
-	float sourceWidth = svgImage->width;
-	float sourceHeight = svgImage->height;
+	const bool drawn = initVector(svgImage->width, svgImage->height, [svgImage](unsigned char* rgba, int width, int height)
+	{
+		const double scale = std::min((double)((float)height / svgImage->height), (double)((float)width / svgImage->width));
+
+		NSVGrasterizer* rast = nsvgCreateRasterizer();
+		nsvgRasterize(rast, svgImage, 0, 0, scale, rgba, width, height, width * 4);
+		nsvgDeleteRasterizer(rast);
+		return true;
+	});
+
+	nsvgDelete(svgImage);
+	return drawn;
+}
+
+// An icon of the font of the icons, as if it was an SVG file of its own
+bool TextureData::initIcon()
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+	if (mDataRGBA || (mTextureID != 0))
+		return true;
+
+	return initVector(IconFont::SIZE, IconFont::SIZE, [this](unsigned char* rgba, int width, int height) { return IconFont::draw(mPath, rgba, width, height); });
+}
+
+// Whatever has no pixels of its own: the size that it needs is worked out, and `draw` fills it from the top
+bool TextureData::initVector(float intrinsicWidth, float intrinsicHeight, const std::function<bool(unsigned char* rgba, int width, int height)>& draw)
+{
+	float sourceWidth = intrinsicWidth;
+	float sourceHeight = intrinsicHeight;
 
 	if (mScalableMinimumSize.empty())
 	{
-		sourceWidth = svgImage->width;
-		sourceHeight = svgImage->height;
-		
 		if (!mMaxSize.empty() && sourceWidth < mMaxSize.x() && sourceHeight < mMaxSize.y())
 		{
 			auto sz = ImageIO::adjustPictureSizeF(sourceWidth, sourceHeight, mMaxSize.x(), mMaxSize.y(), mMaxSize.externalZoom());
 			sourceHeight = sz.y();
-			sourceWidth = (sourceHeight * svgImage->width) / svgImage->height; // FCA : Always compute width using source aspect ratio
+			sourceWidth = (sourceHeight * intrinsicWidth) / intrinsicHeight; // FCA : Always compute width using source aspect ratio
 		}
 	}
 	else
 	{
 		sourceHeight = mScalableMinimumSize.y();
-		sourceWidth = (sourceHeight * svgImage->width) / svgImage->height; // FCA : Always compute width using source aspect ratio
+		sourceWidth = (sourceHeight * intrinsicWidth) / intrinsicHeight; // FCA : Always compute width using source aspect ratio
 	}
 
 	mScalableMinimumSize = Vector2f(sourceWidth, sourceHeight);
@@ -150,12 +175,12 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 	if (width == 0)
 	{
 		// auto scale width to keep aspect
-		width = (size_t)Math::round(((float)height / svgImage->height) * svgImage->width);
+		width = (size_t)Math::round(((float)height / intrinsicHeight) * intrinsicWidth);
 	}
 	else if (height == 0)
 	{
 		// auto scale height to keep aspect
-		height = (size_t)Math::round(((float)width / svgImage->width) * svgImage->height);
+		height = (size_t)Math::round(((float)width / intrinsicWidth) * intrinsicHeight);
 	}
 
 	if (!mMaxSize.empty() && (width > mMaxSize.x() || height > mMaxSize.y()))
@@ -167,12 +192,12 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 		if (sz.x() == displaySize.x())
 		{
 			width = sz.x();
-			height = Math::round((width * svgImage->height) / svgImage->width);
+			height = Math::round((width * intrinsicHeight) / intrinsicWidth);
 		}
 		else
 		{
 			height = sz.y();
-			width = Math::round((height * svgImage->width) / svgImage->height);
+			width = Math::round((height * intrinsicWidth) / intrinsicHeight);
 		}
 	}
 	
@@ -186,28 +211,24 @@ bool TextureData::initSVGFromMemory(const unsigned char* fileData, size_t length
 		height = std::max<size_t>(1, (size_t)Math::round((float)(height * ratio)));
 	}
 
-	LOG(LogDebug) << "TextureData::initSVGFromMemory " << mPath << " rasterized at " << width << "x" << height
-		<< " (intrinsic " << svgImage->width << "x" << svgImage->height << ", maxSize " << mMaxSize.x() << "x" << mMaxSize.y() << ")";
+	LOG(LogDebug) << "TextureData::initVector " << mPath << " rasterized at " << width << "x" << height
+		<< " (intrinsic " << intrinsicWidth << "x" << intrinsicHeight << ", maxSize " << mMaxSize.x() << "x" << mMaxSize.y() << ")";
 
 	mSize = Vector2i(width, height);
 
 	if (width * height <= 0)
 	{
-		LOG(LogError) << "Error parsing SVG image size.";
+		LOG(LogError) << "Error in the size of a vector image.";
 		return false;
 	}
 
-	unsigned char* dataRGBA = new unsigned char[width * height * 4];
+	unsigned char* dataRGBA = new unsigned char[width * height * 4]();
 
-	double scale = ((float)((int)height)) / svgImage->height;
-	double scaleV = ((float)((int)width)) / svgImage->width;
-	if (scaleV < scale)
-		scale = scaleV;
-
-	NSVGrasterizer* rast = nsvgCreateRasterizer();
-	nsvgRasterize(rast, svgImage, 0, 0, scale, dataRGBA, (int)width, (int)height, (int)width * 4);
-	nsvgDeleteRasterizer(rast);
-	nsvgDelete(svgImage);
+	if (!draw(dataRGBA, (int)width, (int)height))
+	{
+		delete[] dataRGBA;
+		return false;
+	}
 
 	ImageIO::flipPixelsVert(dataRGBA, width, height);
 
@@ -515,6 +536,12 @@ bool TextureData::load()
 
 	if (Utils::FileSystem::isVideo(mPath))
 		return loadFromVideo();
+
+	if (IconFont::isIcon(mPath))
+	{
+		mScalable = true;
+		return initIcon();
+	}
 
 	std::string path = mPath;
 	int subImageIndex = -1;

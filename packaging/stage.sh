@@ -37,7 +37,7 @@ strip --strip-unneeded "${ROOT}/emulationstation"
 cp -a "${SRC}/resources" "${ROOT}/resources"
 find "${ROOT}/resources" -type f \( -name '*.py' -o -name '*.sh' \) -delete
 # Desktop fonts come from retrobox-core and the system; only the last fallback (Noto Sans Condensed)
-# and the icon glyph font are frontend assets.
+# and Font Awesome, for the icons of the themes, are frontend assets.
 find "${ROOT}/resources" -maxdepth 1 -type f -name '*.ttf' ! -name 'NotoSans-Condensed.ttf' ! -name 'fontawesome-webfont.ttf' -delete
 
 cp -a "${SRC}/locale" "${ROOT}/locale"

@@ -303,7 +303,7 @@ void GuiGamelistOptions::addTextFilterToMenu()
 	auto bracket = std::make_shared<ImageComponent>(mWindow);
 
 	auto searchIcon = theme->getMenuIcon("searchIcon");
-	bracket->setImage(searchIcon.empty() ? ":/menu/search.svg" : searchIcon);
+	bracket->setImage(searchIcon.empty() ? ":/icons/search-line.svg" : searchIcon);
 
 	bracket->setResize(Vector2f(0, lbl->getFont()->getLetterHeight()));
 	row.addElement(bracket, false);

@@ -128,7 +128,7 @@ AppsView::AppsView(Window* window)
 {
 	// before setSize(): the layout it triggers needs them
 	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("APPS"), [] { ViewController::get()->goToTab(TAB_HOME); }));
-	mHeader->setAction(":/menu/search.svg", [this] { openSearch(); });
+	mHeader->setAction(":/icons/search-line.svg", [this] { openSearch(); });
 	addChild(mHeader.get());
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("NO APPS"));

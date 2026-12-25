@@ -59,9 +59,9 @@ GuiClock::GuiClock(Window* window, const std::function<void(const std::string&)>
 		const float x = mX + 2.0f * gap + i * column;
 		const float center = std::round(x + (column - arrow) / 2.0f);
 
-		it.up = std::unique_ptr<RoundButton>(new RoundButton(window, ":/menu/up.svg", [this, i] { select(i); change(i, 1); }));
+		it.up = std::unique_ptr<RoundButton>(new RoundButton(window, ":/icons/arrow-up-s-fill.svg", [this, i] { select(i); change(i, 1); }));
 		it.up->setPosition(center, top);
-		it.down = std::unique_ptr<RoundButton>(new RoundButton(window, ":/menu/down.svg", [this, i] { select(i); change(i, -1); }));
+		it.down = std::unique_ptr<RoundButton>(new RoundButton(window, ":/icons/arrow-down-s-fill.svg", [this, i] { select(i); change(i, -1); }));
 		it.down->setPosition(center, top + arrow + figures + 2.0f * gap);
 		for (auto button : { it.up.get(), it.down.get() })
 		{

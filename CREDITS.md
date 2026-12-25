@@ -32,8 +32,11 @@ Resources
 Open Sans font
 	http://www.google.com/fonts/specimen/Open+Sans
 
-Remix Icon (the icons of the dock of the Home screen, resources/dock; Apache License 2.0, version 4.2.0)
+Remix Icon (the icons, resources/icons; Apache License 2.0, version 4.7.0)
 	https://remixicon.com
+
+Lucide (the icon of the wired network, changed; ISC License)
+	https://lucide.dev
 
 ES-DE
 	https://es-de.org (MIT) - the intents to start the emulators on Android

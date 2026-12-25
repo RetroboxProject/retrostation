@@ -43,27 +43,27 @@ GuiMsgBox::GuiMsgBox(Window* window, const std::string& text,
 	switch (icon)
 	{
 	case ICON_INFORMATION:
-		imageFile = ":/info.svg";
+		imageFile = ":/icons/information-line.svg";
 		break;
 	case ICON_QUESTION:
-		imageFile = ":/question.svg";
+		imageFile = ":/icons/question-line.svg";
 		break;
 	case ICON_WARNING:
-		imageFile = ":/warning.svg";
+		imageFile = ":/icons/alert-line.svg";
 		break;
 	case ICON_ERROR:
-		imageFile = ":/alert.svg";
+		imageFile = ":/icons/error-warning-line.svg";
 		break;
 	case ICON_AUTOMATIC:
 
 		if (text.rfind("?") != std::string::npos || name1 == _("YES"))
-			imageFile = ":/question.svg";
+			imageFile = ":/icons/question-line.svg";
 		else if (name1 == _("OK"))
 		{
 			if (name2.empty())
-				imageFile = ":/info.svg";
+				imageFile = ":/icons/information-line.svg";
 			else
-				imageFile = ":/question.svg";
+				imageFile = ":/icons/question-line.svg";
 		}
 
 		break;

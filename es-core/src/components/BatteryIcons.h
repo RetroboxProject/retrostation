@@ -17,7 +17,7 @@ struct BatteryIcons
 	std::string at25;
 	std::string empty;
 
-	// The ones of the frontend (resources/battery)
+	// The ones of the frontend (see IconFont.h)
 	static BatteryIcons defaults();
 
 	// Takes the ones that a theme has

@@ -48,7 +48,7 @@ void GuiControllerWait::openIfLost(Window* window)
 }
 
 GuiControllerWait::GuiControllerWait(Window* window, bool atStart)
-	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/dock/controller.svg", _("CONNECT A CONTROLLER")), mSinceScan(SCAN_TIME)
+	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/icons/retrobox-controller.svg", _("CONNECT A CONTROLLER")), mSinceScan(SCAN_TIME)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	addChild(&mMessage);

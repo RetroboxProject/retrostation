@@ -1,0 +1,10 @@
+icons.ttf is made by tools/make_icon_font.py. The icons are of Remix Icon 4.7.0 (https://remixicon.com), Copyright (c) 2017 Remix Design,
+Apache License 2.0 (LICENSE-remixicon), as glyphs of a font and with no other change, but the ones that are named "retrobox-", which are
+in tools/icons of the sources:
+
+retrobox-wifi-*: signal-wifi-line of Remix Icon 4.5.0, and what Retrobox's author made from it.
+retrobox-ethernet: changed from ethernet-port of Lucide (https://lucide.dev), ISC License (LICENSE-lucide).
+retrobox-battery-*: of batocera-emulationstation (MIT License).
+retrobox-controller, retrobox-gun: the ones that Retrostation already had.
+
+The later versions of Remix Icon have another license, with restrictions of use: this is the last one with the Apache License.

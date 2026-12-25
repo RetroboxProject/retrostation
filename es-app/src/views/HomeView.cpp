@@ -263,7 +263,7 @@ void HomeView::relayoutDock()
 	// that carries the icons of the main menu: the names are iconDockApps, iconDockLibrary,
 	// iconDockSettings and iconDockPower); they are drawn in the color of the menu text
 	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/dock/apps.svg", ":/dock/library.svg", ":/dock/screenshots.svg", ":/dock/stats.svg", ":/dock/settings.svg", ":/dock/power.svg" };
+	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-line.svg", ":/icons/retrobox-controller.svg", ":/icons/image-line.svg", ":/icons/line-chart-line.svg", ":/icons/settings-3-line.svg", ":/icons/shut-down-line.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
@@ -590,7 +590,7 @@ void HomeView::relayoutTiles(bool reuse)
 		{
 			view.idle = true;
 			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-			view.icon->setImage(":/dock/controller.svg");
+			view.icon->setImage(":/icons/retrobox-controller.svg");
 			view.icon->setOrigin(0.5f, 0.5f);
 
 			const float labelH = wordSize * 2.6f; // (two lines)
@@ -613,7 +613,7 @@ void HomeView::relayoutTiles(bool reuse)
 			if (view.game == nullptr)
 				idleTile();
 			else
-				cover(_("PLAY AGAIN"), ":/history.svg", false);
+				cover(_("PLAY AGAIN"), ":/icons/history-line.svg", false);
 			break;
 		}
 
@@ -643,7 +643,7 @@ void HomeView::relayoutTiles(bool reuse)
 				break;
 			}
 
-			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), ":/menu/play.svg", app);
+			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), ":/icons/play-large-line.svg", app);
 
 			mMarqueeMs = 0;
 			break;

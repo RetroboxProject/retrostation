@@ -2,6 +2,7 @@
 #ifndef ES_CORE_RESOURCES_TEXTURE_DATA_H
 #define ES_CORE_RESOURCES_TEXTURE_DATA_H
 
+#include <functional>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -30,6 +31,8 @@ public:
 	//!!!! Needs to be canonical path. Caller should check for duplicates before calling this
 	void initFromPath(const std::string& path);
 	bool initSVGFromMemory(const unsigned char* fileData, size_t length);
+	bool initIcon();
+	bool initVector(float intrinsicWidth, float intrinsicHeight, const std::function<bool(unsigned char* rgba, int width, int height)>& draw);
 	bool initImageFromMemory(const unsigned char* fileData, size_t length, int subImageIndex = -1);
 	bool initFromRGBA(unsigned char* dataRGBA, size_t width, size_t height, bool copyData = true);
 

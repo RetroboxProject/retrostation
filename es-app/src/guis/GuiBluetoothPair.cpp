@@ -22,7 +22,7 @@ GuiBluetoothPair::GuiBluetoothPair(Window* window)
 	auto theme = ThemeData::getMenuTheme();
 		
 	if (isPageStyle())
-		setBackButton(std::make_shared<RoundButton>(window, ":/menu/back.svg", [this] { delete this; }));
+		setBackButton(std::make_shared<RoundButton>(window, ":/icons/arrow-left-line.svg", [this] { delete this; }));
 	else
 		addButton(_("CANCEL"), "back", [&] { delete this; });
 

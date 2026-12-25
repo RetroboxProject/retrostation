@@ -1,4 +1,5 @@
 #include "ResourceManager.h"
+#include "IconFont.h"
 
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
@@ -164,6 +165,9 @@ ResourceData ResourceManager::loadFile(const std::string& path, size_t size) con
 
 bool ResourceManager::fileExists(const std::string& path) const
 {
+	if (IconFont::isIcon(path))
+		return true;
+
 	// Animated Gifs : Check if the extension contains a ',' -> If it's the case, we have the multi-image index as argument
 	if (Utils::FileSystem::getExtension(path).find(',') != std::string::npos)
 	{

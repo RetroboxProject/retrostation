@@ -19,7 +19,7 @@ PageHeader::PageHeader(Window* window, const std::string& title, const std::func
 	const float left = UiMetrics::titleLeft(back != nullptr);
 
 	if (back != nullptr)
-		mBack = makeButton(":/menu/back.svg", back, UiMetrics::pageMargin());
+		mBack = makeButton(":/icons/arrow-left-line.svg", back, UiMetrics::pageMargin());
 
 	mTitle.setFont(UiMetrics::titleFont());
 	mTitle.setColor(ThemeData::getMenuTheme()->Title.color);

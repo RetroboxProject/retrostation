@@ -581,6 +581,7 @@ std::vector<SystemInfo::Group> SystemInfo::read(const Driver& driver)
 	struct utsname kernel;
 	if (uname(&kernel) == 0)
 		add("KERNEL", std::string(kernel.sysname) + " " + kernel.release + " (" + kernel.machine + ")");
+	add(_("ICONS"), "Remix Icon");
 
 	groups.push_back({ "HARDWARE", {} });
 	add(_("DEVICE"), deviceName());

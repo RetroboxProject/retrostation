@@ -7,7 +7,8 @@ EmulationStation by Alec Lofquist. It is distributed under the MIT licence
 under the same terms.
 
 The source tree contains third-party code and font assets under their own licences.
-Desktop packages ship only Noto Sans Condensed and the Font Awesome icon font; Nunito
+Desktop packages ship only Noto Sans Condensed, the font of the icons and the Font Awesome
+icon font, for the themes that ask for its icons; Nunito
 and Retrobox Condensed are provided by retrobox-core. Notices are in /usr/share/doc/retrostation/licenses/:
 
   id3v2lib   BSD-2-Clause      id3v2lib.LICENSE
@@ -15,6 +16,8 @@ and Retrobox Condensed are provided by retrobox-core. Notices are in /usr/share/
   rcheevos   MIT               rcheevos.LICENSE
   Open Sans  Apache-2.0        opensans_license.txt
   Noto Sans  OFL-1.1           notosans_licence.txt
+
+The icons are of Remix Icon 4.7.0 (Apache-2.0), but a few: see icons/NOTICE in the resources.
 
 The flags are of Twemoji (CC-BY-4.0), and the ones of the autonomous communities of Spain
 by Liggliluff (pull request 233 of Twemoji): see flags/NOTICE in the resources.

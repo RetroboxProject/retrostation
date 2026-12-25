@@ -932,7 +932,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		// have their own space above and below and never sit at the center of it
 		if (mIconImages[i] == nullptr)
 		{
-			static const char* const files[] = { ":/dock/manual.svg", ":/star_inset.svg", ":/dock/trophy.svg" };
+			static const char* const files[] = { ":/icons/book-open-fill.svg", ":/icons/star-fill.svg", ":/icons/trophy-fill.svg" };
 
 			mIconImages[i].reset(new ImageComponent(mWindow));
 			mIconImages[i]->setImage(files[i]);
@@ -1027,7 +1027,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 			Renderer::drawRect(x + (boxW - badge) / 2, y + (boxH - badge) / 2, badge, badge, 0x000000A0);
 
 			TextComponent glyph(mWindow);
-			glyph.setFont(Font::get((int)(badge * 0.55f), ":/fontawesome-webfont.ttf"));
+			glyph.setFont(Font::get((int)(badge * 0.55f), ":/icons/icons.ttf"));
 			glyph.setText(GLYPH_PLAY);
 			glyph.setColor(0xFFFFFFFF);
 			glyph.setHorizontalAlignment(ALIGN_CENTER);

@@ -371,7 +371,7 @@ std::vector<std::string> getFallbackFontPaths()
 	// system, which Android keeps one file per script: the ones this device has are used, in this order.
 	std::vector<std::string> fallbackFonts =
 	{
-		":/fontawesome-webfont.ttf",
+		":/icons/icons.ttf", // (the icons in the texts: see IconFont.h)
 		"/system/fonts/NotoSans-Regular.ttf",       // some ROMs carry the full Noto Sans
 		"/system/fonts/Roboto-Regular.ttf",         // Latin extended, Greek, Cyrillic
 		"/system/fonts/NotoSansCJK-Regular.ttc",    // japanese, chinese, korean
@@ -380,12 +380,13 @@ std::vector<std::string> getFallbackFontPaths()
 		"/system/fonts/NotoSansThai-Regular.ttf",
 		"/system/fonts/NotoSansDevanagari-Regular.ttf",
 		"/system/fonts/NotoSansSymbols-Regular-Subsetted.ttf",
-		FONT_PATH_FALLBACK
+		FONT_PATH_FALLBACK,
+		":/fontawesome-webfont.ttf" // (only for the icons that a theme has and the frontend does not)
 	};
 #else
 	std::vector<std::string> fallbackFonts = 
 	{
-		":/fontawesome-webfont.ttf",
+		":/icons/icons.ttf", // (the icons in the texts: see IconFont.h)
 		":/DroidSansFallbackFull.ttf",// japanese, chinese, present on Debian
 		":/PyeojinGothic-Medium.ttf", // korean font		
 		":/Vazirmatn-Regular.ttf", // arabic
@@ -396,6 +397,7 @@ std::vector<std::string> getFallbackFontPaths()
 	const std::string noto = Font::getNotoSansPath();
 	if (!noto.empty())
 		fallbackFonts.push_back(noto);
+	fallbackFonts.push_back(":/fontawesome-webfont.ttf"); // (only for the icons that a theme has and the frontend does not)
 #endif
 
 	std::vector<std::string> paths;

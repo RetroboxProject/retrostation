@@ -6,7 +6,7 @@
 #include "watchers/NetworkStateWatcher.h"
 
 // (read at once: what is on the screen all the time cannot be gone while another picture is read)
-NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mDirty(true), mPlanemodeIcon(":/status/wifi-off.svg")
+NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mDirty(true), mPlanemodeIcon(":/icons/signal-wifi-off-line.svg")
 {	
 	setVisible(false);
 
@@ -46,11 +46,11 @@ void NetworkIconComponent::update(int deltaTime)
 	{
 		// (the icons of the overlay, and what each one is for there too)
 		if (network.isWired)
-			icon = ":/status/ethernet.svg";
+			icon = ":/icons/retrobox-ethernet.svg";
 		else if (network.strength < 0 || network.strength >= 66)
-			icon = ":/status/wifi.svg";
+			icon = ":/icons/signal-wifi-fill.svg";
 		else
-			icon = network.strength >= 40 ? ":/status/wifi-high.svg" : network.strength >= 15 ? ":/status/wifi-low.svg" : ":/status/wifi-empty.svg";
+			icon = network.strength >= 40 ? ":/icons/retrobox-wifi-high.svg" : network.strength >= 15 ? ":/icons/retrobox-wifi-low.svg" : ":/icons/retrobox-wifi-empty.svg";
 	}
 
 	setImage(icon);

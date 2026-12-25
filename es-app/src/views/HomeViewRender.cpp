@@ -442,7 +442,7 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 	{
 		mTrashIcon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 		mTrashIcon->setOrigin(0.5f, 0.5f);
-		mTrashIcon->setImage(":/dock/trash.svg");
+		mTrashIcon->setImage(":/icons/delete-bin-line.svg");
 	}
 
 	const float side = cell * (mDragOverTrash ? 0.5f : 0.4f);

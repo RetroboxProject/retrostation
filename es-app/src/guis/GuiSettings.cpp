@@ -33,7 +33,7 @@ GuiSettings::GuiSettings(Window* window,
 
 	addChild(&mMenu);
 	if (mMenu.isPageStyle())
-		mMenu.setBackButton(std::make_shared<RoundButton>(window, ":/menu/back.svg", [this] { goBack(); }));
+		mMenu.setBackButton(std::make_shared<RoundButton>(window, ":/icons/arrow-left-line.svg", [this] { goBack(); }));
 
 	if (tabbedUI)
 		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });

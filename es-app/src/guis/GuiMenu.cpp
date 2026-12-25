@@ -239,7 +239,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 
 	if (mHosted)
 	{
-		mMenu.setBackButton(std::make_shared<RoundButton>(mWindow, ":/menu/back.svg", [this] { closeMenu(); }));
+		mMenu.setBackButton(std::make_shared<RoundButton>(mWindow, ":/icons/arrow-left-line.svg", [this] { closeMenu(); }));
 		setSize(mMenu.getSize());
 		return;
 	}

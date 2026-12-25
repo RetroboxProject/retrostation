@@ -4,7 +4,7 @@
 
 BatteryIcons BatteryIcons::defaults()
 {
-	return { ":/battery/incharge.svg", ":/battery/full.svg", ":/battery/75.svg", ":/battery/50.svg", ":/battery/25.svg", ":/battery/empty.svg" };
+	return { ":/icons/retrobox-battery-charging.svg", ":/icons/retrobox-battery-full.svg", ":/icons/retrobox-battery-75.svg", ":/icons/retrobox-battery-50.svg", ":/icons/retrobox-battery-25.svg", ":/icons/retrobox-battery-empty.svg" };
 }
 
 void BatteryIcons::applyTheme(const ThemeData::ThemeElement* elem)
