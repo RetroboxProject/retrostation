@@ -1769,20 +1769,20 @@ msgid "RIGHT"
 msgstr "DDE"
 
 msgid "No gamepads detected"
-msgstr "DIM PADIAU-GÊM WEDI CANFOD"
+msgstr "Dim padiau-gêm wedi canfod"
 
 #, c-format
 msgid "%i gamepad detected"
 msgid_plural "%i gamepads detected"
-msgstr[0] "%i PAD-GÊM WEDI CANFOD"
-msgstr[1] "%i PAD-GÊM WEDI CANFOD"
-msgstr[2] "%i PADIAU-GÊM WEDI CANFOD"
-msgstr[3] "%i PADIAU-GÊM WEDI CANFOD"
-msgstr[4] "%i PADIAU-GÊM WEDI CANFOD"
-msgstr[5] "%i PADIAU-GÊM WEDI CANFOD"
+msgstr[0] "%i pad-gêm wedi canfod"
+msgstr[1] "%i pad-gêm wedi canfod"
+msgstr[2] "%i padiau-gêm wedi canfod"
+msgstr[3] "%i padiau-gêm wedi canfod"
+msgstr[4] "%i padiau-gêm wedi canfod"
+msgstr[5] "%i padiau-gêm wedi canfod"
 
 msgid "Hold a button on your device to configure it."
-msgstr "DALWCH BOTWM AR EICH DYFAIS I'W GADARNHAU."
+msgstr "Dalwch botwm ar eich dyfais i'w gadarnhau."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr ""
@@ -2737,8 +2737,8 @@ msgstr "CADW'R GANIAD PRESENNOL YN Y RESTR HOFF GANIADAU"
 msgid "LAUNCH SCREENSAVER"
 msgstr "LANSIO ARBEDYDD SGRIN"
 
-msgid "REALLY QUIT?"
-msgstr "GADAEL GO IAWN?"
+msgid "Really quit?"
+msgstr "Gadael go iawn?"
 
 msgid "RESTART SYSTEM"
 msgstr "AILGYCHWYN SYSTEM"
@@ -5530,7 +5530,7 @@ msgid "The chosen interface mode has nothing to show: the full one is back"
 msgstr ""
 
 msgid "Error: every system is hidden, re-displaying all of them now"
-msgstr "GWALL: MAE POB SYSTEM WEDI CUDDIO, YN AIL-DDANGOS POB UN OHONYNT NAWR"
+msgstr "Gwall: mae pob system wedi cuddio, yn ail-ddangos pob un ohonynt nawr"
 
 msgid "QUICK SEARCH"
 msgstr "CHWILIO CYFLYM"

@@ -2730,7 +2730,7 @@ msgstr "שמור את השיר הנוכחי לרשימת המועדפים"
 msgid "LAUNCH SCREENSAVER"
 msgstr "הפעלת שומר מסך"
 
-msgid "REALLY QUIT?"
+msgid "Really quit?"
 msgstr "לצאת, בטוח?"
 
 msgid "RESTART SYSTEM"

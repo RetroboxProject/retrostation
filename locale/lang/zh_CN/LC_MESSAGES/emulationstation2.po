@@ -1506,7 +1506,7 @@ msgid ""
 " Press the south button to confirm when done."
 msgstr ""
 "即将开始映射一个手柄。请您基于按键的位置而不是其物理标签进行映射。\n"
-"如果没有专门用于热键的按键，请使用SELECT按键。\n"
+"如果没有专门用于热键的按键，请使用Select按键。\n"
 "遇到没有的按钮或摇杆时可以通过长按任意键来跳过。完成后请按南方向按键确认。"
 
 msgid "CONTROLLERS PRIORITY"
@@ -2732,7 +2732,7 @@ msgstr "将当前音乐保存到收藏夹播放列表"
 msgid "LAUNCH SCREENSAVER"
 msgstr "启动屏保"
 
-msgid "REALLY QUIT?"
+msgid "Really quit?"
 msgstr "确定退出?"
 
 msgid "RESTART SYSTEM"

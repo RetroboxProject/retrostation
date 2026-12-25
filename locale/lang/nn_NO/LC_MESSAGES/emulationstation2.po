@@ -1761,7 +1761,7 @@ msgid "RIGHT"
 msgstr "HØYRE"
 
 msgid "No gamepads detected"
-msgstr "INGEN KONTROLLERE OPPDAGET"
+msgstr "Ingen kontrollere oppdaget"
 
 #, c-format
 msgid "%i gamepad detected"
@@ -1770,7 +1770,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Hold a button on your device to configure it."
-msgstr "HOLD EN KNAPP PÅ ENHETEN DIN FOR Å KONFIGUERE DEN."
+msgstr "Hold en knapp på enheten din for å konfiguere den."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr ""
@@ -2723,7 +2723,7 @@ msgstr "LAGRE NOVERANDE SONG I SPELELISTA MED FAVORITTAR"
 msgid "LAUNCH SCREENSAVER"
 msgstr ""
 
-msgid "REALLY QUIT?"
+msgid "Really quit?"
 msgstr ""
 
 msgid "RESTART SYSTEM"

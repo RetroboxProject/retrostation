@@ -609,7 +609,7 @@ void GuiMenu::openQuitMenu_static(Window* window)
 {
 	if (Settings::getInstance()->getBool("ShowOnlyExit") && Settings::getInstance()->getBool("ShowExit"))
 	{
-		window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
+		window->pushGui(new GuiMsgBox(window, _("Really quit?"),
 			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
 			_("NO"), nullptr));
 		return;
@@ -647,7 +647,7 @@ void GuiMenu::openQuitMenu_static(Window* window)
 	if (Settings::getInstance()->getBool("ShowExit"))
 	{
 		s->addEntry(_("QUIT EMULATIONSTATION"), false, [window] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY QUIT?"),
+			window->pushGui(new GuiMsgBox(window, _("Really quit?"),
 				_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT); },
 				_("NO"), nullptr));
 		}, "iconQuit");

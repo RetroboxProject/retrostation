@@ -2744,7 +2744,7 @@ msgstr "ULOŽIŤ AKTUÁLNU PESNIČKU DO ZOZNAMU OBĽÚBENÝCH"
 msgid "LAUNCH SCREENSAVER"
 msgstr "Spustiť šetrič obrazovky"
 
-msgid "REALLY QUIT?"
+msgid "Really quit?"
 msgstr "Naozaj ukončiť?"
 
 msgid "RESTART SYSTEM"

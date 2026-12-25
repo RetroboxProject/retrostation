@@ -2729,7 +2729,7 @@ msgstr ""
 msgid "LAUNCH SCREENSAVER"
 msgstr ""
 
-msgid "REALLY QUIT?"
+msgid "Really quit?"
 msgstr ""
 
 msgid "RESTART SYSTEM"

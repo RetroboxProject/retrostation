@@ -2739,8 +2739,8 @@ msgstr "SAVE CURRENT SONG TO THE FAVORITES PLAYLIST"
 msgid "LAUNCH SCREENSAVER"
 msgstr "LAUNCH SCREENSAVER"
 
-msgid "REALLY QUIT?"
-msgstr "REALLY QUIT?"
+msgid "Really quit?"
+msgstr "Really quit?"
 
 msgid "RESTART SYSTEM"
 msgstr "RESTART SYSTEM"

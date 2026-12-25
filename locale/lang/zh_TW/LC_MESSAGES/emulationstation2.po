@@ -2730,7 +2730,7 @@ msgstr "將目前的歌曲儲存到最愛播放清單"
 msgid "LAUNCH SCREENSAVER"
 msgstr "啟動螢幕保護程式"
 
-msgid "REALLY QUIT?"
+msgid "Really quit?"
 msgstr "確定要退出？"
 
 msgid "RESTART SYSTEM"

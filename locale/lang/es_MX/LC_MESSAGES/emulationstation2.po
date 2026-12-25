@@ -2742,8 +2742,8 @@ msgstr "AÑADIR LA CANCIÓN ACTUAL A LA LISTA DE FAVORITOS"
 msgid "LAUNCH SCREENSAVER"
 msgstr "INICIAR EL SALVAPANTALLAS"
 
-msgid "REALLY QUIT?"
-msgstr "¿SEGURO QUE QUIERES SALIR?"
+msgid "Really quit?"
+msgstr "¿Seguro que quieres salir?"
 
 msgid "RESTART SYSTEM"
 msgstr "REINICIAR EL SISTEMA"

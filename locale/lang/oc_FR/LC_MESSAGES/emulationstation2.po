@@ -1778,7 +1778,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Hold a button on your device to configure it."
-msgstr "QUICHATZ UN BOTON DE LA MANETA PER LA CONFIGURAR."
+msgstr "Quichatz un boton de la maneta per la configurar."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr ""
@@ -2731,8 +2731,8 @@ msgstr "ENREGISTRAR LA CANÇON ACTUALA DINS LA LISTA DE FAVORITS"
 msgid "LAUNCH SCREENSAVER"
 msgstr "AVIAR L'ESTALVIADOR D'ECRAN"
 
-msgid "REALLY QUIT?"
-msgstr "QUITAR PER DE BON ?"
+msgid "Really quit?"
+msgstr "Quitar per de bon ?"
 
 msgid "RESTART SYSTEM"
 msgstr "REAVIAR LO SISTÈMA"
