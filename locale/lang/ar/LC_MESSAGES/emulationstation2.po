@@ -766,6 +766,12 @@ msgstr "المجموعات"
 msgid "Unknown"
 msgstr "غير معروف"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -776,6 +782,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1097,6 +1106,45 @@ msgstr "اقتران جهاز بلوتوث"
 msgid "PAIR"
 msgstr "اقتران"
 
+msgid "CHOOSE"
+msgstr "حدد"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "تكبير"
+
+msgid "SELECT"
+msgstr "اختار"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "تصغير"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "تغيير"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "إعدادات مجموعة الألعاب"
 
@@ -1229,35 +1277,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "مركز التحكم"
 
-msgid "CHOOSE"
-msgstr "حدد"
-
-msgid "SELECT"
-msgstr "اختار"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "خصائص وحدة التحكم"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "إعدادات وحدات التحكم"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "اولوية وحدات التحكم"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "مهام اللاعب"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1381,11 +1411,14 @@ msgstr "جهاز ستيم/إعدادات المسدس"
 msgid "BLUETOOTH"
 msgstr "بلوتوث"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "تمكين البلوتوث"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "اقتران البلوتوث بذراع التحكم تِلقائيا"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "تمكين البلوتوث"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "اقتران بلوتوث يدوي"
@@ -1399,6 +1432,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "التحكم بـِ EMULATIONSTATION بذراع التحكم الأولى فقط"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "عصا التحكم التناظرية (ANALOG ) اليمنى تُغَير مستوى الصوت"
 
@@ -1410,12 +1449,6 @@ msgstr "حساسية حركة المسدس"
 
 msgid "DISPLAY OPTIONS"
 msgstr "خيارات العرض"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "عرض إشعارات وحدة التحكم"
@@ -1495,6 +1528,9 @@ msgstr "افتراضي"
 msgid "NOT CONNECTED"
 msgstr "غير متصل"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "خصائص وحدة التحكم"
+
 msgid "SETTINGS"
 msgstr "إعدادات"
 
@@ -1511,6 +1547,12 @@ msgstr ""
 "المكتوب عليه. إن لم يكن لديك زر خاص بزر الاختصار، استعمل الزر (SELECT). "
 "لتخطي (الأزرار) / (عصيان اللعب) التي ليست لديك اضغط مطولاً على اي زر. اضغط "
 "على زر الأسفل (الجنوب) للتأكيد عندما تنتهي من التعديل."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "اولوية وحدات التحكم"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "مهام اللاعب"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1762,6 +1804,25 @@ msgstr "يسار"
 msgid "RIGHT"
 msgstr "يمين"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "لم يتم اكتشاف أي يد تحكم"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i يد تحكم تم اكتشافها"
+msgstr[1] "تم اكتشاف يد تحكم ‫%i"
+msgstr[2] "تم اكتشاف يدا تحكم ‫%i"
+msgstr[3] "%i أيادي تحكم تم اكتشافها"
+msgstr[4] "%i يد تحكم تم اكتشافها"
+msgstr[5] "%i يد تحكم تم اكتشافها"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "اضغط زر ذراع التحكم أو لوحة المفاتيح باستمرار لتعيينه."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "للإلغاءاضغط على (ESC) أو زر اختصار ."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "في انتظار اكتمال التنزيل"
 
@@ -1792,21 +1853,6 @@ msgstr "المجلد الأصل"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "مجلد لقطات الشاشة"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "تكبير"
-
-msgid "ZOOM OUT"
-msgstr "تصغير"
 
 msgid "GAME MEDIA"
 msgstr "وسائط اللعبة"
@@ -2203,6 +2249,145 @@ msgstr "الأنظمة المعنية"
 msgid "MOVE"
 msgstr "تحريك"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "شمال"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "جنوب"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "شرق"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "غرب"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "ابدأ (START)"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "اختار (SELECT)"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "أعلى"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "أسفل"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "يسار"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "يمين"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "الأنالوج اليسرى أعلى"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "الأنالوج اليسرى أسفل"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "الأنالوج اليسرى يسار"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "الأنالوج اليسرى يمين"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "الأنالوج اليمنى أعلى"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "الأنالوج اليمنى أسفل"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "الأنالوج اليمنى يسار"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "الأنالوج اليمنى يمين"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "الكتف اليسرى"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "الكتف اليمنى"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "الزناد الأيسر"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "الزناد الأيمن"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "ضغط العصا اليسرى"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "ضغط العصا اليمنى"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "مفتاح الاختصار"
+
+msgid "KEYBOARD"
+msgstr "لوحة مفاتيح"
+
+msgid "CEC"
+msgstr "تحكم من التلفاز CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "يد التحكم %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"لم يتم تعيين مفتاح اختصار. هذا هام جدا للخروج من الألعاب التي تشتغل بوحدة "
+"التحكم. أترغب في استعمال سيليكت (SELECT) كمفتاح الاختصار الخاص بك؟"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "تعيين سيليكت (SELECT) كمفتاح اختصار"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "لا تقم بتعيين مفتاح اختصار"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "اضغط أي مفتاح"
+
+msgid "-NOT DEFINED-"
+msgstr "-غير محدد-"
+
+msgid "ALREADY TAKEN"
+msgstr "تم تكوينه مسبقا"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2533,11 +2718,14 @@ msgstr "حسابات"
 msgid "UPDATES & DOWNLOADS"
 msgstr "تحديثات و تنزيلات"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "إعدادات النظام"
 
-msgid "INFORMATION"
-msgstr "المعلومات"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "فك نمط واجهة المستخدم"
@@ -2562,6 +2750,9 @@ msgstr "الجالِب يعمل حالياً. أترغب في إيقافه؟"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "أترغب حقا في تحديث قائمة الألعاب؟"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2979,6 +3170,9 @@ msgstr "كلمة سر الواي فاي"
 msgid "USE"
 msgstr "استخدم"
 
+msgid "INFORMATION"
+msgstr "المعلومات"
+
 msgid "IP ADDRESS"
 msgstr "عنوان بروتوكول الإنترنت"
 
@@ -3062,6 +3256,15 @@ msgstr "تفعيل أصوات التنقل"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "تفعيل صوت فيديو المعاينة"
+
+msgid "AUDIO OUTPUT"
+msgstr "مخرج الصوت"
+
+msgid "AUDIO PROFILE"
+msgstr "وضع الصوت"
+
+msgid "Available options can change depending on current audio output."
+msgstr "بعض الميزات تظهر حسب مخرج الصوت الحالي."
 
 msgid "ACCOUNT"
 msgstr ""
@@ -3270,9 +3473,6 @@ msgid ""
 "filename to use."
 msgstr "إن لم تكن هناك صورة في قائمة الألعاب.جرب إيجادها بنفس اسم اللعبة."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3291,6 +3491,12 @@ msgstr "واجهة المستخدم"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "تنقل دائري"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "إخفاء EMULATIONSTATION في أثناء تشغيل اللعبة"
@@ -3370,6 +3576,18 @@ msgstr ""
 "إختر تخطيط لوحة المفاتيح الفعلية. قد يلزم إعادة التشغيل لتطبيق التغييرات "
 "بالكامل."
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "قم باختيار منطقتك الزمنية"
 
@@ -3443,15 +3661,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "ضبط دقة العرض لمحطة المحاكاة."
-
-msgid "AUDIO OUTPUT"
-msgstr "مخرج الصوت"
-
-msgid "AUDIO PROFILE"
-msgstr "وضع الصوت"
-
-msgid "Available options can change depending on current audio output."
-msgstr "بعض الميزات تظهر حسب مخرج الصوت الحالي."
 
 msgid "HDR"
 msgstr "النطاق الديناميكي العالي HDR"
@@ -3557,11 +3766,17 @@ msgstr ""
 "قد يؤدي تعطيل التخفيفات إلى تحسين الأداء على بعض الأنظمة على حساب تقليل "
 "الحماية ضد بعض ثغرات المعالج."
 
-msgid "SYSTEM"
-msgstr "النظام"
-
 msgid "VIEW USER MANUAL"
 msgstr "قراءة دليل المستخدم"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "تهيئة الجهاز"
@@ -4044,9 +4259,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4057,9 +4269,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4710,6 +4919,9 @@ msgstr "حجم تخزين النظام"
 msgid "DISK USAGE"
 msgstr "استخدام القرص"
 
+msgid "SYSTEM"
+msgstr "النظام"
+
 msgid "VIDEO DRIVER"
 msgstr "برنامج تشغيل الرسوميات"
 
@@ -4722,7 +4934,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5158,9 +5370,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5518,9 +5727,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "كامل"
 
@@ -5741,9 +5947,6 @@ msgstr[3] "%i تم تحديدهم"
 msgstr[4] "%i تم تحديدهم"
 msgstr[5] "%i تم تحديده"
 
-msgid "CHANGE"
-msgstr "تغيير"
-
 msgid "MOVE CURSOR"
 msgstr "تحريك المؤشر"
 
@@ -5752,182 +5955,6 @@ msgstr "تعديل"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "مرحباً"
-
-msgid "CONFIGURE INPUT"
-msgstr "إعدادات الإدخال"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i يد تحكم تم اكتشافها"
-msgstr[1] "تم اكتشاف يد تحكم ‫%i"
-msgstr[2] "تم اكتشاف يدا تحكم ‫%i"
-msgstr[3] "%i أيادي تحكم تم اكتشافها"
-msgstr[4] "%i يد تحكم تم اكتشافها"
-msgstr[5] "%i يد تحكم تم اكتشافها"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "لم يتم اكتشاف أي يد تحكم"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "اضغط زر ذراع التحكم أو لوحة المفاتيح باستمرار لتعيينه."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "للخروج اضغط على (ESC)."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "للإلغاءاضغط على (ESC) أو زر اختصار ."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "شمال"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "جنوب"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "شرق"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "غرب"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "ابدأ (START)"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "اختار (SELECT)"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "أعلى"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "أسفل"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "يسار"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "يمين"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "الأنالوج اليسرى أعلى"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "الأنالوج اليسرى أسفل"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "الأنالوج اليسرى يسار"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "الأنالوج اليسرى يمين"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "الأنالوج اليمنى أعلى"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "الأنالوج اليمنى أسفل"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "الأنالوج اليمنى يسار"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "الأنالوج اليمنى يمين"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "الكتف اليسرى"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "الكتف اليمنى"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "الزناد الأيسر"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "الزناد الأيمن"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "ضغط العصا اليسرى"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "ضغط العصا اليمنى"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "مفتاح الاختصار"
-
-msgid "CONFIGURING"
-msgstr "ضبط"
-
-msgid "KEYBOARD"
-msgstr "لوحة مفاتيح"
-
-msgid "CEC"
-msgstr "تحكم من التلفاز CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "يد التحكم %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "اضعط مطولا على أي زر للتجاهل"
-
-msgid "-NOT DEFINED-"
-msgstr "-غير محدد-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"لم يتم تعيين مفتاح اختصار. هذا هام جدا للخروج من الألعاب التي تشتغل بوحدة "
-"التحكم. أترغب في استعمال سيليكت (SELECT) كمفتاح الاختصار الخاص بك؟"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "تعيين سيليكت (SELECT) كمفتاح اختصار"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "لا تقم بتعيين مفتاح اختصار"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "اضغط مطولا لـ %i للتجاهل"
-msgstr[1] "اضغط مطولا لـ %i للتجاهل"
-msgstr[2] "اضغط مطولا لـ %i للتجاهل"
-msgstr[3] "اضغط مطولا لـ %i للتجاهل"
-msgstr[4] "اضغط مطولا لـ %i للتجاهل"
-msgstr[5] "اضغط مطولا لـ %i للتجاهل"
-
-msgid "PRESS ANYTHING"
-msgstr "اضغط أي مفتاح"
-
-msgid "ALREADY TAKEN"
-msgstr "تم تكوينه مسبقا"
 
 msgid "DISCARD CHANGES"
 msgstr "تجاهل التغييرات"
@@ -6009,6 +6036,34 @@ msgstr[2] "منذ %d ثانيتين"
 msgstr[3] "منذ %d ثوانٍ"
 msgstr[4] "منذ %d ثانية"
 msgstr[5] "منذ %d ثانية"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "إعدادات وحدات التحكم"
+
+#~ msgid "WELCOME"
+#~ msgstr "مرحباً"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "إعدادات الإدخال"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "للخروج اضغط على (ESC)."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "ضبط"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "اضعط مطولا على أي زر للتجاهل"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "اضغط مطولا لـ %i للتجاهل"
+#~ msgstr[1] "اضغط مطولا لـ %i للتجاهل"
+#~ msgstr[2] "اضغط مطولا لـ %i للتجاهل"
+#~ msgstr[3] "اضغط مطولا لـ %i للتجاهل"
+#~ msgstr[4] "اضغط مطولا لـ %i للتجاهل"
+#~ msgstr[5] "اضغط مطولا لـ %i للتجاهل"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "تحديد نظام سريع"

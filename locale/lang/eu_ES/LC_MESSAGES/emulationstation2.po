@@ -735,6 +735,12 @@ msgstr "Bildumak"
 msgid "Unknown"
 msgstr "Ezezaguna"
 
+msgid "WI-FI"
+msgstr "WIFIA"
+
+msgid "ETHERNET"
+msgstr "ETHERNET"
+
 msgid "OPERATING SYSTEM"
 msgstr "SISTEMA ERAGILEA"
 
@@ -746,6 +752,9 @@ msgstr "IZENA"
 
 msgid "DRIVER"
 msgstr "KONTROLATZAILEA"
+
+msgid "NETWORK"
+msgstr "SAREA"
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
 msgstr "EZIN IZAN DA ANDROIDEN HAUTATZAILEA IREKI"
@@ -1074,6 +1083,45 @@ msgstr "PAREKATU BLUETOOTH GAILU BAT"
 msgid "PAIR"
 msgstr "PAREKATU"
 
+msgid "CHOOSE"
+msgstr "AUKERATU"
+
+msgid "MONTH"
+msgstr "HILABETEA"
+
+msgid "DECADE"
+msgstr "HAMARKADA"
+
+msgid "ZOOM IN"
+msgstr "HANDIAGOTU"
+
+msgid "SELECT"
+msgstr "HAUTATU"
+
+msgid "GO"
+msgstr "JOAN"
+
+msgid "ZOOM OUT"
+msgstr "TXIKIAGOTU"
+
+msgid "TIME"
+msgstr "ORDUA"
+
+msgid "HOURS"
+msgstr "ORDUAK"
+
+msgid "MINUTES"
+msgstr "MINUTUAK"
+
+msgid "SECONDS"
+msgstr "SEGUNDOAK"
+
+msgid "CHANGE"
+msgstr "ALDATU"
+
+msgid "TYPE"
+msgstr "IDATZI"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "JOKO-BILDUMEN EZARPENAK"
 
@@ -1206,35 +1254,17 @@ msgstr "ZUZENEAN"
 msgid "CONTROL CENTER"
 msgstr "KONTROL-ZENTROA"
 
-msgid "CHOOSE"
-msgstr "AUKERATU"
-
-msgid "SELECT"
-msgstr "HAUTATU"
-
 msgid "CONNECT A CONTROLLER"
 msgstr "KONEKTATU AGINTE BAT"
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr "EDO UKITU PANTAILA AGINTERIK GABE JARRAITZEKO"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr "BLUETOOTH AGINTEAK BEREZ PAREKATZEN DIRA: JARRI PAREKATZE MODUAN"
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr "EDO UKITU PANTAILA AGINTERIK GABE JARRAITZEKO"
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
 msgstr "EDO SAKATU EDOZEIN TEKLA AGINTERIK GABE JARRAITZEKO"
-
-msgid "CONTROLLER SETTINGS"
-msgstr "AGINTE-KONTROLEN EZARPENAK"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "AGINTE-KONTROLEN ETA BLUETOOTHAREN EZARPENAK"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "AGINTE-KONTROLEN LEHENTASUNA"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "JOKALARIEN ESLEIPENAK"
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1358,11 +1388,14 @@ msgstr "STEAM DECK XAGU/PISTOLAREN EZARPENAK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "GAITU BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "PAREKATU BLUETOOTH AGINTE-KONTROLAK AUTOMATIKOKI"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr "BLUETOOTH EZARPENAK"
+
+msgid "ENABLE BLUETOOTH"
+msgstr "GAITU BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "PAREKATU BLUETOOTH GAILU BAT ESKUZ"
@@ -1376,6 +1409,12 @@ msgstr "Zer egiten duten botoiek frontendean, eta non hasten den."
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "KONTROLATU EMULATIONSTATION LEHEN JOYSTICKAREKIN SOILIK"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr "ESKATU AGINTE BAT BATERE EZ DAGOENEAN"
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr "Desaktibatu teklatua, sagua edo ukipen-pantaila erabiltzeko"
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "ESKUINEKO PALANKAK BOLUMENA ALDATZEN DU"
 
@@ -1387,12 +1426,6 @@ msgstr "PISTOLAREN MUGIMENDU-TOLERANTZIA"
 
 msgid "DISPLAY OPTIONS"
 msgstr "BISTARATZE-AUKERAK"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr "ESKATU AGINTE BAT BATERE EZ DAGOENEAN"
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr "Desaktibatu teklatua, sagua edo ukipen-pantaila erabiltzeko"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ERAKUTSI AGINTE-KONTROLEN JAKINARAZPENAK"
@@ -1472,6 +1505,9 @@ msgstr "lehenetsia"
 msgid "NOT CONNECTED"
 msgstr "KONEKTATU GABE"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "AGINTE-KONTROLEN EZARPENAK"
+
 msgid "SETTINGS"
 msgstr "EZARPENAK"
 
@@ -1489,6 +1525,12 @@ msgstr ""
 "BEREZIRIK EZ BADUZU, ERABILI SELECT BOTOIA. EZ DITUZUN BOTOI/PALANKAK "
 "SALTATZEKO, EUTSI EDOZEIN BOTOI SAKATUTA. AMAITZEAN, SAKATU HEGOALDEKO "
 "BOTOIA BERRESTEKO."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "AGINTE-KONTROLEN LEHENTASUNA"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "JOKALARIEN ESLEIPENAK"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr "EZ DAGO ERABILGARRI JOKO BAT IREKITA DAGOELA"
@@ -1740,6 +1782,21 @@ msgstr "EZKERRA"
 msgid "RIGHT"
 msgstr "ESKUINA"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "EZ DA AGINTE-KONTROLIK HAUTEMAN"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "AGINTE-KONTROL %i HAUTEMAN DA"
+msgstr[1] "%i AGINTE-KONTROL HAUTEMAN DIRA"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "EUTSI SAKATUTA ZURE GAILUKO BOTOI BAT HURA KONFIGURATZEKO."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "SAKATU ESC EDO LASTER-TEKLA BAT UZTEKO."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "DESKARGA-ILARAN DAGO DAGOENEKO"
 
@@ -1770,21 +1827,6 @@ msgstr "KARPETA GURASOA"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "PANTAILA-ARGAZKIEN KARPETA"
-
-msgid "MONTH"
-msgstr "HILABETEA"
-
-msgid "DECADE"
-msgstr "HAMARKADA"
-
-msgid "GO"
-msgstr "JOAN"
-
-msgid "ZOOM IN"
-msgstr "HANDIAGOTU"
-
-msgid "ZOOM OUT"
-msgstr "TXIKIAGOTU"
 
 msgid "GAME MEDIA"
 msgstr "JOKOAREN MULTIMEDIA"
@@ -2185,6 +2227,145 @@ msgstr "BARNE HARTUTAKO SISTEMAK"
 msgid "MOVE"
 msgstr "MUGITU"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "IPARRA"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "HEGOA"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "EKIALDEA"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "MENDEBALDEA"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "GURUTZEA GORA"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "GURUTZEA BEHERA"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "GURUTZEA EZKERRERA"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "GURUTZEA ESKUINERA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "EZKERREKO ANALOGIKOA GORA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "EZKERREKO ANALOGIKOA BEHERA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "EZKERREKO ANALOGIKOA EZKERRERA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "EZKERREKO ANALOGIKOA ESKUINERA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "ESKUINEKO ANALOGIKOA GORA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "ESKUINEKO ANALOGIKOA BEHERA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "ESKUINEKO ANALOGIKOA EZKERRERA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "ESKUINEKO ANALOGIKOA ESKUINERA"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "EZKERREKO SORBALDA-BOTOIA"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "ESKUINEKO SORBALDA-BOTOIA"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "EZKERREKO KATUA"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "ESKUINEKO KATUA"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "EZKERREKO PALANKA SAKATU"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "ESKUINEKO PALANKA SAKATU"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "LASTER-TEKLA"
+
+msgid "KEYBOARD"
+msgstr "TEKLATUA"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr "KONFIGURATU: %s"
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "%i. AGINTE-KONTROLA"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"EZ DA LASTER-TEKLARIK ESLEITU. BEHARREZKOA DA AGINTE-KONTROLAREKIN "
+"JOKOETATIK IRTETEKO. SELECT BOTOIA LASTER-TEKLA GISA ERABILI NAHI DUZU?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "EZARRI SELECT LASTER-TEKLA GISA"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "EZ ESLEITU LASTER-TEKLARIK"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr "SAKATU ZERBAIT (EUTSI SALTATZEKO)"
+
+msgid "PRESS ANYTHING"
+msgstr "SAKATU EDOZER"
+
+msgid "-NOT DEFINED-"
+msgstr "-DEFINITU GABE-"
+
+msgid "ALREADY TAKEN"
+msgstr "ESLEITUTA DAGO DAGOENEKO"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2515,11 +2696,14 @@ msgstr "KONTUAK"
 msgid "UPDATES & DOWNLOADS"
 msgstr "EGUNERATZEAK ETA DESKARGAK"
 
+msgid "GENERAL SETTINGS"
+msgstr "EZARPEN OROKORRAK"
+
 msgid "SYSTEM SETTINGS"
 msgstr "SISTEMAREN EZARPENAK"
 
-msgid "INFORMATION"
-msgstr "INFORMAZIOA"
+msgid "ABOUT"
+msgstr "HONI BURUZ"
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "DESBLOKEATU ERABILTZAILE-INTERFAZEAREN MODUA"
@@ -2544,6 +2728,9 @@ msgstr "DATU-BILTZAILEA MARTXAN DAGO. GELDITU NAHI DUZU?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENETAN EGUNERATU JOKO-ZERRENDAK?"
+
+msgid "HOME"
+msgstr "HOME"
 
 msgid "GO TO HOME"
 msgstr "JOAN HOMERA"
@@ -2977,6 +3164,9 @@ msgstr "WIFI GAKOA"
 msgid "USE"
 msgstr "ERABILI"
 
+msgid "INFORMATION"
+msgstr "INFORMAZIOA"
+
 msgid "IP ADDRESS"
 msgstr "IP HELBIDEA"
 
@@ -3060,6 +3250,15 @@ msgstr "GAITU NABIGAZIO-SOINUAK"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GAITU BIDEO-AURREBISTAREN AUDIOA"
+
+msgid "AUDIO OUTPUT"
+msgstr "AUDIO-IRTEERA"
+
+msgid "AUDIO PROFILE"
+msgstr "AUDIO-PROFILA"
+
+msgid "Available options can change depending on current audio output."
+msgstr "Aukera erabilgarriak alda daitezke uneko audio-irteeraren arabera."
 
 msgid "ACCOUNT"
 msgstr "KONTUA"
@@ -3280,9 +3479,6 @@ msgstr ""
 "Joko-zerrendan irudirik zehaztuta ez badago, saiatu fitxategi-izen bereko "
 "multimedia aurkitzen eta erabiltzen."
 
-msgid "HOME"
-msgstr "HOME"
-
 msgid "HOME VIEW"
 msgstr "HOME IKUSPEGIA"
 
@@ -3303,6 +3499,12 @@ msgstr "ERABILTZAILE-INTERFAZEA"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "KARRUSELAREN TRANTSIZIOAK"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr "ESKUINETIK EZKERRERAKO TESTUA"
+
+msgid "With any language, not only with those that are written that way."
+msgstr "Edozein hizkuntzarekin, ez bakarrik horrela idazten direnekin."
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "EZKUTATU EMULATIONSTATION JOKO BAT EXEKUTATZEAN"
@@ -3382,6 +3584,18 @@ msgstr ""
 "Hautatu teklatu fisikoaren diseinua. Baliteke berrabiarazi behar izatea "
 "aldaketek guztiz eragina izan dezaten."
 
+msgid "DATE AND TIME"
+msgstr "DATA ETA ORDUA"
+
+msgid "SET AUTOMATICALLY"
+msgstr "EZARRI AUTOMATIKOKI"
+
+msgid "From the internet, whenever there is a connection."
+msgstr "Internetetik, konexioa dagoenean."
+
+msgid "DATE"
+msgstr "DATA"
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "HAUTATU ZURE ORDU-ZONA"
 
@@ -3460,15 +3674,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Pantailaren bereizmena ezartzen du EmulationStationerako."
-
-msgid "AUDIO OUTPUT"
-msgstr "AUDIO-IRTEERA"
-
-msgid "AUDIO PROFILE"
-msgstr "AUDIO-PROFILA"
-
-msgid "Available options can change depending on current audio output."
-msgstr "Aukera erabilgarriak alda daitezke uneko audio-irteeraren arabera."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3578,11 +3783,17 @@ msgstr ""
 "Arinduak desgaitzeak errendimendua hobe dezake sistema batzuetan, baina "
 "PUZaren zenbait ahuleziaren aurkako babesa murrizten du."
 
-msgid "SYSTEM"
-msgstr "SISTEMA"
-
 msgid "VIEW USER MANUAL"
 msgstr "IKUSI ERABILTZAILE-ESKULIBURUA"
+
+msgid "CONNECTIONS"
+msgstr "KONEXIOAK"
+
+msgid "SCREEN"
+msgstr "PANTAILA"
+
+msgid "REGION AND KEYBOARD"
+msgstr "ESKUALDEA ETA TEKLATUA"
 
 msgid "FORMAT DEVICE"
 msgstr "FORMATEATU GAILUA"
@@ -4079,9 +4290,6 @@ msgstr "KONEXIOAK HUTS EGIN DU"
 msgid "NO CABLE"
 msgstr "KABLERIK EZ"
 
-msgid "WI-FI"
-msgstr "WIFIA"
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr "EZ DA WIFI EGOKITZAILERIK AURKITU"
 
@@ -4093,9 +4301,6 @@ msgstr "KONEKTATUTAKO SAREA"
 
 msgid "AVAILABLE NETWORKS"
 msgstr "SARE ERABILGARRIAK"
-
-msgid "ETHERNET"
-msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
 msgstr "EZ DA ETHERNET EGOKITZAILERIK AURKITU"
@@ -4771,6 +4976,9 @@ msgstr "SISTEMA-DISKOAREN ERABILERA"
 msgid "DISK USAGE"
 msgstr "DISKOAREN ERABILERA"
 
+msgid "SYSTEM"
+msgstr "SISTEMA"
+
 msgid "VIDEO DRIVER"
 msgstr "BIDEO-KONTROLATZAILEA"
 
@@ -4783,8 +4991,8 @@ msgstr "SAKATU BESTE 3 ALDIZ GARATZAILE-AUKERAK ERAKUSTEKO"
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr "GARATZAILE-AUKERAK EZKUTATUTA DAUDE"
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr "GARATZAILE-AUKERAK SISTEMAREN EZARPENETAN DAUDE ORAIN"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
+msgstr "GARATZAILEEN AUKERAK EZARPEN OROKORRETAN DAUDE ORAIN"
 
 msgid "THEMES DOWNLOADER"
 msgstr "GAI-DESKARGATZAILEA"
@@ -5224,9 +5432,6 @@ msgstr "PANTAILA-ARGAZKI HAU EZABATU?"
 msgid "GROUP BY"
 msgstr "MULTZOKATU"
 
-msgid "DATE"
-msgstr "DATA"
-
 msgid "GO TO DATE"
 msgstr "JOAN DATARA"
 
@@ -5576,9 +5781,6 @@ msgstr "ERREGISTROA: %s"
 msgid "TYPE FOR THE INSTALLER"
 msgstr "IDATZI INSTALATZAILEARENTZAT"
 
-msgid "TYPE"
-msgstr "IDATZI"
-
 msgid "Full"
 msgstr "Osoa"
 
@@ -5793,9 +5995,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i HAUTATUTA"
 msgstr[1] "%i HAUTATUTA"
 
-msgid "CHANGE"
-msgstr "ALDATU"
-
 msgid "MOVE CURSOR"
 msgstr "MUGITU KURTSOREA"
 
@@ -5804,174 +6003,6 @@ msgstr "EDITATU"
 
 msgid "MUTED"
 msgstr "SOINURIK GABE"
-
-msgid "WELCOME"
-msgstr "ONGI ETORRI"
-
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGURATU SARRERA"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "AGINTE-KONTROL %i HAUTEMAN DA"
-msgstr[1] "%i AGINTE-KONTROL HAUTEMAN DIRA"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "EZ DA AGINTE-KONTROLIK HAUTEMAN"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "EUTSI SAKATUTA ZURE GAILUKO BOTOI BAT HURA KONFIGURATZEKO."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "SAKATU ESC UZTEKO."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "SAKATU ESC EDO LASTER-TEKLA BAT UZTEKO."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "IPARRA"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "HEGOA"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "EKIALDEA"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "MENDEBALDEA"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "GURUTZEA GORA"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "GURUTZEA BEHERA"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "GURUTZEA EZKERRERA"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "GURUTZEA ESKUINERA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "EZKERREKO ANALOGIKOA GORA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "EZKERREKO ANALOGIKOA BEHERA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "EZKERREKO ANALOGIKOA EZKERRERA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "EZKERREKO ANALOGIKOA ESKUINERA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "ESKUINEKO ANALOGIKOA GORA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "ESKUINEKO ANALOGIKOA BEHERA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "ESKUINEKO ANALOGIKOA EZKERRERA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "ESKUINEKO ANALOGIKOA ESKUINERA"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "EZKERREKO SORBALDA-BOTOIA"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "ESKUINEKO SORBALDA-BOTOIA"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "EZKERREKO KATUA"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "ESKUINEKO KATUA"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "EZKERREKO PALANKA SAKATU"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "ESKUINEKO PALANKA SAKATU"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "LASTER-TEKLA"
-
-msgid "CONFIGURING"
-msgstr "KONFIGURATZEN"
-
-msgid "KEYBOARD"
-msgstr "TEKLATUA"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "%i. AGINTE-KONTROLA"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "EUTSI EDOZEIN BOTOI SAKATUTA SALTATZEKO"
-
-msgid "-NOT DEFINED-"
-msgstr "-DEFINITU GABE-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"EZ DA LASTER-TEKLARIK ESLEITU. BEHARREZKOA DA AGINTE-KONTROLAREKIN "
-"JOKOETATIK IRTETEKO. SELECT BOTOIA LASTER-TEKLA GISA ERABILI NAHI DUZU?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "EZARRI SELECT LASTER-TEKLA GISA"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "EZ ESLEITU LASTER-TEKLARIK"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "EUTSI %i S SALTATZEKO"
-msgstr[1] "EUTSI %i S SALTATZEKO"
-
-msgid "PRESS ANYTHING"
-msgstr "SAKATU EDOZER"
-
-msgid "ALREADY TAKEN"
-msgstr "ESLEITUTA DAGO DAGOENEKO"
 
 msgid "DISCARD CHANGES"
 msgstr "BAZTERTU ALDAKETAK"
@@ -6033,6 +6064,33 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "AGINTE-KONTROLEN ETA BLUETOOTHAREN EZARPENAK"
+
+#~ msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+#~ msgstr "GARATZAILE-AUKERAK SISTEMAREN EZARPENETAN DAUDE ORAIN"
+
+#~ msgid "WELCOME"
+#~ msgstr "ONGI ETORRI"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "KONFIGURATU SARRERA"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "SAKATU ESC UZTEKO."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "KONFIGURATZEN"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "EUTSI EDOZEIN BOTOI SAKATUTA SALTATZEKO"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "EUTSI %i S SALTATZEKO"
+#~ msgstr[1] "EUTSI %i S SALTATZEKO"
 
 #~ msgid "To know how long a game was played and whether it is still open"
 #~ msgstr "Joko batean zenbat jokatu den eta oraindik irekita dagoen jakiteko"

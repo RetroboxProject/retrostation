@@ -738,6 +738,12 @@ msgstr "Koleksiyonlar"
 msgid "Unknown"
 msgstr "Bilinmeyen"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -748,6 +754,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1069,6 +1078,45 @@ msgstr "BİR BLUETOOTH CİHAZI EŞLE"
 msgid "PAIR"
 msgstr "EŞLE"
 
+msgid "CHOOSE"
+msgstr "SEÇ"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "YAKINLAŞ"
+
+msgid "SELECT"
+msgstr "SEÇ"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "UZAKLAŞ"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "DEĞİŞTİR"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "OYUN KOLEKSİYONU AYARLARI"
 
@@ -1201,35 +1249,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "KONTROL MERKEZİ"
 
-msgid "CHOOSE"
-msgstr "SEÇ"
-
-msgid "SELECT"
-msgstr "SEÇ"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "KONTROLCÜ AYARLARI"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "KONTROLCÜ & BLUETOOTH AYARLARI"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ÖNCELİKLİ KONTROLCÜ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "OYUNCU GÖREVLERİ"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1353,11 +1383,14 @@ msgstr "STEAMDECK FARE/SİLAH AYARLARI"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "BLUETOOTH ETKİNLEŞTİR"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "BLUETOOTH PADLERİ OTOMATİK EŞLE"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "BLUETOOTH ETKİNLEŞTİR"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "BLUETOOTH CİHAZINI EL İLE EŞLE"
@@ -1370,6 +1403,12 @@ msgstr ""
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "EMULATIONSTATION BİRİNCİL KONTROLCÜ İLE YÖNETİLSİN"
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
 
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "SAĞ ANALOG ÇUBUĞU SES SEVİYESİNİ DEĞİŞTİRİR"
@@ -1384,12 +1423,6 @@ msgstr "SİLAH HAREKET TÖLERANSI"
 
 msgid "DISPLAY OPTIONS"
 msgstr "GÖRÜNTÜLEME SEÇENEKLERİ"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "KONTROLCÜ BİLDİRİMLERİNİ GÖSTER"
@@ -1469,6 +1502,9 @@ msgstr "varsayılan"
 msgid "NOT CONNECTED"
 msgstr "BAĞLI DEĞİL"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "KONTROLCÜ AYARLARI"
+
 msgid "SETTINGS"
 msgstr "AYARLAR"
 
@@ -1485,6 +1521,12 @@ msgstr ""
 "EŞLEME YAPIN. KISAYOL TUŞU İÇİN ÖZEL TUŞUNUZ YOKSA SELECT TUŞUNU KULLANIN. "
 "ELİNİZDE BULUNMAYAN TÜM TUŞLARI/ÇUBUKLARI HERHANGİ TUŞA BASILI TUTARAK "
 "ATLAYIN. İŞLEMİN YAPILDIĞINI ONAYLAMAK İÇİN GÜNEY TUŞUNA BASIN."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "ÖNCELİKLİ KONTROLCÜ"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "OYUNCU GÖREVLERİ"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1736,6 +1778,21 @@ msgstr "SOL"
 msgid "RIGHT"
 msgstr "SAĞ"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "OYUN KOLU ALGILANMADI"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i OYUN KOLU ALGILANDI"
+msgstr[1] "%i OYUN KOLU ALGILANDI"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "CİHAZI YAPILANDIRMAK İÇİN BİR TUŞA BASILI TUT."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "İPTAL İÇİN ESC VEYA KISAYOL TUŞUNA BAS."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ŞU ANDA İNDİRME KUYRUĞUNDA"
 
@@ -1766,21 +1823,6 @@ msgstr "ÜST KLASÖR"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "EKRAN GÖRÜNTÜSÜ KLASÖRÜ"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "YAKINLAŞ"
-
-msgid "ZOOM OUT"
-msgstr "UZAKLAŞ"
 
 msgid "GAME MEDIA"
 msgstr "OYUN MEDYASI"
@@ -2181,6 +2223,145 @@ msgstr "DAHİL OLAN SİSTEMLER"
 msgid "MOVE"
 msgstr "TAŞI"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "KUZEY"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "GÜNEY"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "DOĞU"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "BATI"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "BAŞLAT"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SEÇ"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD YUKARI"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD AŞAĞI"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD SOL"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD SAĞ"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "SOL ANALOG YUKARI"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "SOL ANALOG AŞAĞI"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "SOL ANALOG SOLA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "SOL ANALOG SAĞA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "SAĞ ANALOG YUKARI"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "SAĞ ANALOG AŞAĞI"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "SAĞ ANALOG SOLA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "SAĞ ANALOG SAĞA"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "SOL OMUZ"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "SAĞ OMUZ"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "SOL TETİK"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "SAĞ TETİK"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "SOL ÇUBUK BASINCI"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "SAĞ ÇUBUK BASINCI"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "KISAYOL TUŞU"
+
+msgid "KEYBOARD"
+msgstr "KLAVYE"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "OYUN KOLU %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"KISAYOL TUŞU ATANMADI. BU KONTROLCÜ BİR OYUNDAN ÇIKARKEN GEREKECEKTİR. "
+"SELECT TUŞU KISAYOL TUŞU OLARAK KULLANILSIN MI?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "KISAYOL TUŞU ATA"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "KISAYOL TUŞU ATANMASIN"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "BİR TUŞA BASIN"
+
+msgid "-NOT DEFINED-"
+msgstr "-TANIMLI DEĞİL-"
+
+msgid "ALREADY TAKEN"
+msgstr "ZATEN ALINMIŞ"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr "DAHİLİ DEPOLAMA BİRİMİNE YÜKLE"
 
@@ -2517,11 +2698,14 @@ msgstr "HESAPLAR"
 msgid "UPDATES & DOWNLOADS"
 msgstr "GÜNCELLEMELER & İNDİRMELER"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "SİSTEM AYARLARI"
 
-msgid "INFORMATION"
-msgstr "BİLGİ"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "KULLANICI ARAYÜZÜ MODU KİLİDİNİ AÇ"
@@ -2546,6 +2730,9 @@ msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "OYUN LİSTESİ GÜNCELLENSİN Mİ?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2970,6 +3157,9 @@ msgstr "WİFİ ANAHTARI"
 msgid "USE"
 msgstr "KULLAN"
 
+msgid "INFORMATION"
+msgstr "BİLGİ"
+
 msgid "IP ADDRESS"
 msgstr "IP ADRESİ"
 
@@ -3053,6 +3243,15 @@ msgstr "GEZİNTİ SESLERİNİ ETKİNLEŞTİR"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VİDEO ÖNİZLEME SESİNİ ETKİNLEŞTİR"
+
+msgid "AUDIO OUTPUT"
+msgstr "SES ÇIKIŞI"
+
+msgid "AUDIO PROFILE"
+msgstr "SES PROFİLİ"
+
+msgid "Available options can change depending on current audio output."
+msgstr "Mevcut seçenekler mevcut ses çıkışına bağlı olarak değişebilir."
 
 msgid "ACCOUNT"
 msgstr "HESAP"
@@ -3266,9 +3465,6 @@ msgstr ""
 "Oyun listesinde bir resim belirtilmemişse, kullanmak için aynı dosya adına "
 "sahip medya bulmayı deneyin."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3287,6 +3483,12 @@ msgstr "KULLANICI ARAYÜZÜ"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "GEÇİŞ DÖNGÜLERİ"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "OYUN ÇALIŞIRKEN EMULATIONSTATION GİZLENSİN"
@@ -3366,6 +3568,18 @@ msgstr ""
 "Fiziksel klavye düzenini seçin. Değişikliklerin tam olarak etkili olması "
 "için yeniden başlatma gerekebilir."
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "SAAT DİLİMİNİ SEÇ"
 
@@ -3443,15 +3657,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Emulationstation için ekran çözünürlüğünü ayarlar."
-
-msgid "AUDIO OUTPUT"
-msgstr "SES ÇIKIŞI"
-
-msgid "AUDIO PROFILE"
-msgstr "SES PROFİLİ"
-
-msgid "Available options can change depending on current audio output."
-msgstr "Mevcut seçenekler mevcut ses çıkışına bağlı olarak değişebilir."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3559,11 +3764,17 @@ msgstr ""
 "açıklarına karşı korumanın azalması pahasına bazı sistemlerde performansı "
 "artırabilir."
 
-msgid "SYSTEM"
-msgstr "SİSTEM"
-
 msgid "VIEW USER MANUAL"
 msgstr "KULLANICI KILAVUZUNU GÖR"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "CİHAZI BİÇİMLENDİR"
@@ -4049,9 +4260,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4062,9 +4270,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4738,6 +4943,9 @@ msgstr "SİSTEM DİSK KULLANIMI"
 msgid "DISK USAGE"
 msgstr "DİSK KULLANIMI"
 
+msgid "SYSTEM"
+msgstr "SİSTEM"
+
 msgid "VIDEO DRIVER"
 msgstr "VİDEO SÜRÜCÜSÜ"
 
@@ -4750,7 +4958,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5186,9 +5394,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5534,9 +5739,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Tam"
 
@@ -5750,9 +5952,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i SEÇİLİ"
 msgstr[1] "%i SEÇİLİ"
 
-msgid "CHANGE"
-msgstr "DEĞİŞTİR"
-
 msgid "MOVE CURSOR"
 msgstr "İMLECİ TAŞI"
 
@@ -5761,174 +5960,6 @@ msgstr "DÜZENLE"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "HOŞ GELDİNİZ"
-
-msgid "CONFIGURE INPUT"
-msgstr "GİRDİ YAPILANDIRMASI"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i OYUN KOLU ALGILANDI"
-msgstr[1] "%i OYUN KOLU ALGILANDI"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "OYUN KOLU ALGILANMADI"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "CİHAZI YAPILANDIRMAK İÇİN BİR TUŞA BASILI TUT."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "İPTAL İÇİN ESC TUŞUNA BAS."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "İPTAL İÇİN ESC VEYA KISAYOL TUŞUNA BAS."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "KUZEY"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "GÜNEY"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "DOĞU"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "BATI"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "BAŞLAT"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SEÇ"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD YUKARI"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD AŞAĞI"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD SOL"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD SAĞ"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "SOL ANALOG YUKARI"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "SOL ANALOG AŞAĞI"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "SOL ANALOG SOLA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "SOL ANALOG SAĞA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "SAĞ ANALOG YUKARI"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "SAĞ ANALOG AŞAĞI"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "SAĞ ANALOG SOLA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "SAĞ ANALOG SAĞA"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "SOL OMUZ"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "SAĞ OMUZ"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "SOL TETİK"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "SAĞ TETİK"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "SOL ÇUBUK BASINCI"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "SAĞ ÇUBUK BASINCI"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "KISAYOL TUŞU"
-
-msgid "CONFIGURING"
-msgstr "YAPILANDIRILIYOR"
-
-msgid "KEYBOARD"
-msgstr "KLAVYE"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "OYUN KOLU %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "GEÇMEK İÇİN BİR TUŞA BASILI TUT"
-
-msgid "-NOT DEFINED-"
-msgstr "-TANIMLI DEĞİL-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"KISAYOL TUŞU ATANMADI. BU KONTROLCÜ BİR OYUNDAN ÇIKARKEN GEREKECEKTİR. "
-"SELECT TUŞU KISAYOL TUŞU OLARAK KULLANILSIN MI?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "KISAYOL TUŞU ATA"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "KISAYOL TUŞU ATANMASIN"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "GEÇMEK İÇİN %iS BASILI TUT"
-msgstr[1] "GEÇMEK İÇİN %iS BASILI TUT"
-
-msgid "PRESS ANYTHING"
-msgstr "BİR TUŞA BASIN"
-
-msgid "ALREADY TAKEN"
-msgstr "ZATEN ALINMIŞ"
 
 msgid "DISCARD CHANGES"
 msgstr "DEĞİŞİKLİKLERİ YOKSAY"
@@ -5990,6 +6021,30 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "KONTROLCÜ & BLUETOOTH AYARLARI"
+
+#~ msgid "WELCOME"
+#~ msgstr "HOŞ GELDİNİZ"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "GİRDİ YAPILANDIRMASI"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "İPTAL İÇİN ESC TUŞUNA BAS."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "YAPILANDIRILIYOR"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "GEÇMEK İÇİN BİR TUŞA BASILI TUT"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "GEÇMEK İÇİN %iS BASILI TUT"
+#~ msgstr[1] "GEÇMEK İÇİN %iS BASILI TUT"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "HIZLI SİSTEM SEÇİMİ"

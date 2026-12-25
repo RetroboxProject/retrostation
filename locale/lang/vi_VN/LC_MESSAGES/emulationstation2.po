@@ -732,6 +732,12 @@ msgstr "Bộ sưu tập"
 msgid "Unknown"
 msgstr "Không rõ"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -742,6 +748,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1063,6 +1072,45 @@ msgstr "GHÉP NỐI THIẾT BỊ BLUETOOTH"
 msgid "PAIR"
 msgstr "GHÉP NỐI"
 
+msgid "CHOOSE"
+msgstr "CHỌN"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "PHÓNG TO"
+
+msgid "SELECT"
+msgstr "CHỌN"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "THU NHỎ"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "THAY ĐỔI"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "CÀI ĐẶT BỘ SƯU TẬP TRÒ CHƠI"
 
@@ -1195,35 +1243,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CHOOSE"
-msgstr "CHỌN"
-
-msgid "SELECT"
-msgstr "CHỌN"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "CÀI ĐẶT BỘ ĐIỀU KHIỂN"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "CÀI ĐẶT BỘ ĐIỀU KHIỂN & BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ƯU TIÊN BỘ ĐIỀU KHIỂN"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "NHIỆM VỤ CỦA NGƯỜI CHƠI"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1347,11 +1377,14 @@ msgstr "CÀI ĐẶT CHUỘT/SÚNG STEAMDECK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "BẬT BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "KẾT NỐI BLUETOOTH PADS TỰ ĐỘNG"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "BẬT BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "KẾT NỐI THIẾT BỊ BLUETOOTH THỦ CÔNG"
@@ -1365,6 +1398,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "CHỈ TAY CẦM 1 CÓ THỂ ĐIỀU KHIỂN HỆ THỐNG"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1376,12 +1415,6 @@ msgstr "GUN MOVE TOLERENCE"
 
 msgid "DISPLAY OPTIONS"
 msgstr "TÙY CHỌN HIỂN THỊ"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "HIỂN THỊ THÔNG BÁO BỘ ĐIỀU KHIỂN"
@@ -1461,6 +1494,9 @@ msgstr "mặc định"
 msgid "NOT CONNECTED"
 msgstr "KHÔNG KẾT NỐI"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "CÀI ĐẶT BỘ ĐIỀU KHIỂN"
+
 msgid "SETTINGS"
 msgstr "CÀI ĐẶT"
 
@@ -1477,6 +1513,12 @@ msgstr ""
 "LÝ CỦA NÓ. NẾU BẠN KHÔNG CÓ PHÍM ĐẶC BIỆT CHO PHÍM NÓNG, HÃY SỬ DỤNG PHÍM "
 "CHỌN. BỎ QUA TẤT CẢ CÁC PHÍM/STICKS BẠN KHÔNG CÓ BẰNG CÁCH GIỮ PHÍM BẤT KỲ. "
 "NHẤN PHÍM HƯỚNG NAM ĐỂ XÁC NHẬN KHI HOÀN TẤT."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "ƯU TIÊN BỘ ĐIỀU KHIỂN"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "NHIỆM VỤ CỦA NGƯỜI CHƠI"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1728,6 +1770,20 @@ msgstr "TRÁI"
 msgid "RIGHT"
 msgstr "PHẢI"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "KHÔNG PHÁT HIỆN GAMEPAD NÀO"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "ĐÃ PHÁT HIỆN %i GAMEPAD"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "GIỮ NÚT A TRÊN THIẾT BỊ CỦA BẠN ĐỂ CẤU HÌNH NÓ."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "NHẤN ESC HOẶC PHÍM NÓNG A ĐỂ HỦY."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ĐANG TRONG HÀNG CHỜ TẢI XUỐNG"
 
@@ -1758,21 +1814,6 @@ msgstr "THƯ MỤC CHÍNH"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "THƯ MỤC ẢNH CHỤP MÀN HÌNH"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "PHÓNG TO"
-
-msgid "ZOOM OUT"
-msgstr "THU NHỎ"
 
 msgid "GAME MEDIA"
 msgstr "GAME MEDIA"
@@ -2166,6 +2207,145 @@ msgstr "BAO GỒM HỆ THỐNG"
 msgid "MOVE"
 msgstr "DI CHUYỂN"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "BẮC"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "NAM"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "ĐÔNG"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "TÂY"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "BẮT ĐẦU"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "CHỌN"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD TRÊN"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD DƯỚI"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD TRÁI"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD PHẢI"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "ANALOG TRÁI TRÊN"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "ANALOG TRÁI DƯỚI"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "ANALOG TRÁI TRÁI"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "ANALOG TRÁI PHẢI"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "ANALOG PHẢI TRÊN"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "ANALOG PHẢI DƯỚI"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "ANALOG PHẢI TRÁI"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "ANALOG PHẢI PHẢI"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "VAI TRÁI"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "VAI PHẢI"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "NÚT BẤM TRÁI"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "NÚT BẤM PHẢI"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "NHẤN STICK TRÁI"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "NHẤN STICK PHẢI"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "PHÍM NÓNG"
+
+msgid "KEYBOARD"
+msgstr "BÀN PHÍM"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "GAMEPAD %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"KHÔNG CÓ PHÍM NÓNG NÀO ĐƯỢC GÁN. ĐIỀU NÀY BẮT BUỘC ĐỂ THOÁT TRÒ CHƠI BẰNG BỘ "
+"ĐIỀU KHIỂN. BẠN CÓ MUỐN SỬ DỤNG NÚT CHỌN LÀM PHÍM NÓNG KHÔNG?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "ĐẶT NÚT CHỌN LÀM PHÍM NÓNG"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "KHÔNG GÁN PHÍM NÓNG"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "NHẤN PHÍM BẤT KỲ"
+
+msgid "-NOT DEFINED-"
+msgstr "-KHÔNG XÁC ĐỊNH-"
+
+msgid "ALREADY TAKEN"
+msgstr "ĐÃ ĐƯỢC CHỌN"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2496,11 +2676,14 @@ msgstr "TÀI KHOẢN"
 msgid "UPDATES & DOWNLOADS"
 msgstr "CẬP NHẬT & TẢI XUỐNG"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "CÀI ĐẶT HỆ THỐNG"
 
-msgid "INFORMATION"
-msgstr "THÔNG TIN"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "MỞ KHÓA GIAO DIỆN NGƯỜI DÙNG"
@@ -2525,6 +2708,9 @@ msgstr "TRÌNH LẤY DỮ LIỆU ĐANG CHẠY. BẠN CÓ MUỐN DỪNG LẠI KH�
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "CẬP NHẬT DANH SÁCH TRÒ CHƠI?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2949,6 +3135,9 @@ msgstr "WI-FI KEY"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "THÔNG TIN"
+
 msgid "IP ADDRESS"
 msgstr "ĐỊA CHỈ IP"
 
@@ -3032,6 +3221,16 @@ msgstr "BẬT ĐIỀU HƯỚNG ÂM THANH"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "BẬT NGHE TRƯỚC ÂM THANH VIDEO"
+
+msgid "AUDIO OUTPUT"
+msgstr "ĐẦU RA ÂM THANH"
+
+msgid "AUDIO PROFILE"
+msgstr "HỒ SƠ ÂM THANH"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Các tùy chọn khả dụng có thể thay đổi tùy thuộc vào đầu ra âm thanh hiện tại."
 
 msgid "ACCOUNT"
 msgstr "TÀI KHOẢN"
@@ -3245,9 +3444,6 @@ msgstr ""
 "Nếu không có hình ảnh nào được chỉ định trong danh sách trò chơi, hãy thử "
 "tìm phương tiện có cùng tên tệp để sử dụng."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3266,6 +3462,12 @@ msgstr "GIAO DIỆN NGƯỜI DÙNG"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CHUYỂN ĐỔI CAROUSEL"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ẨN TRÌNH GIẢ LẬP KHI CHẠY TRÒ CHƠI"
@@ -3339,6 +3541,18 @@ msgstr ""
 msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
+msgstr ""
+
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
 msgstr ""
 
 msgid "SELECT YOUR TIME ZONE"
@@ -3415,16 +3629,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Đặt độ phân giải của màn hình cho trình giả lập."
-
-msgid "AUDIO OUTPUT"
-msgstr "ĐẦU RA ÂM THANH"
-
-msgid "AUDIO PROFILE"
-msgstr "HỒ SƠ ÂM THANH"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Các tùy chọn khả dụng có thể thay đổi tùy thuộc vào đầu ra âm thanh hiện tại."
 
 msgid "HDR"
 msgstr ""
@@ -3528,11 +3732,17 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "HỆ THỐNG"
-
 msgid "VIEW USER MANUAL"
 msgstr "XEM HƯỚNG DẪN SỬ DỤNG"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "ĐỊNH DẠNG THIẾT BỊ"
@@ -4016,9 +4226,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4029,9 +4236,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4685,6 +4889,9 @@ msgstr "LƯỢNG SỬ DỤNG Ổ ĐĨA CỦA HỆ THỐNG"
 msgid "DISK USAGE"
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "HỆ THỐNG"
+
 msgid "VIDEO DRIVER"
 msgstr "VIDEO DRIVER"
 
@@ -4697,7 +4904,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5133,9 +5340,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5478,9 +5682,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Đầy đủ"
 
@@ -5693,9 +5894,6 @@ msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "ĐÃ CHỌN %i"
 
-msgid "CHANGE"
-msgstr "THAY ĐỔI"
-
 msgid "MOVE CURSOR"
 msgstr "DI CHUYỂN CON TRỎ"
 
@@ -5704,172 +5902,6 @@ msgstr "CHỈNH SỬA"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "CHÀO MỪNG"
-
-msgid "CONFIGURE INPUT"
-msgstr "CẤU HÌNH ĐẦU VÀO"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "ĐÃ PHÁT HIỆN %i GAMEPAD"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "KHÔNG PHÁT HIỆN GAMEPAD NÀO"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "GIỮ NÚT A TRÊN THIẾT BỊ CỦA BẠN ĐỂ CẤU HÌNH NÓ."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "NHẤN ESC ĐỂ HỦY."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "NHẤN ESC HOẶC PHÍM NÓNG A ĐỂ HỦY."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "BẮC"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "NAM"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "ĐÔNG"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "TÂY"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "BẮT ĐẦU"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "CHỌN"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD TRÊN"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD DƯỚI"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD TRÁI"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD PHẢI"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "ANALOG TRÁI TRÊN"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "ANALOG TRÁI DƯỚI"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "ANALOG TRÁI TRÁI"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "ANALOG TRÁI PHẢI"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "ANALOG PHẢI TRÊN"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "ANALOG PHẢI DƯỚI"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "ANALOG PHẢI TRÁI"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "ANALOG PHẢI PHẢI"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "VAI TRÁI"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "VAI PHẢI"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "NÚT BẤM TRÁI"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "NÚT BẤM PHẢI"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "NHẤN STICK TRÁI"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "NHẤN STICK PHẢI"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "PHÍM NÓNG"
-
-msgid "CONFIGURING"
-msgstr "CẤU HÌNH"
-
-msgid "KEYBOARD"
-msgstr "BÀN PHÍM"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "GAMEPAD %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "GIỮ BẤT KỲ NÚT NÀO ĐỂ BỎ QUA"
-
-msgid "-NOT DEFINED-"
-msgstr "-KHÔNG XÁC ĐỊNH-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"KHÔNG CÓ PHÍM NÓNG NÀO ĐƯỢC GÁN. ĐIỀU NÀY BẮT BUỘC ĐỂ THOÁT TRÒ CHƠI BẰNG BỘ "
-"ĐIỀU KHIỂN. BẠN CÓ MUỐN SỬ DỤNG NÚT CHỌN LÀM PHÍM NÓNG KHÔNG?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "ĐẶT NÚT CHỌN LÀM PHÍM NÓNG"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "KHÔNG GÁN PHÍM NÓNG"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "GIỮ %i ĐỂ BỎ QUA"
-
-msgid "PRESS ANYTHING"
-msgstr "NHẤN PHÍM BẤT KỲ"
-
-msgid "ALREADY TAKEN"
-msgstr "ĐÃ ĐƯỢC CHỌN"
 
 msgid "DISCARD CHANGES"
 msgstr "HỦY THAY ĐỔI"
@@ -5926,6 +5958,29 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "CÀI ĐẶT BỘ ĐIỀU KHIỂN & BLUETOOTH"
+
+#~ msgid "WELCOME"
+#~ msgstr "CHÀO MỪNG"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "CẤU HÌNH ĐẦU VÀO"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "NHẤN ESC ĐỂ HỦY."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "CẤU HÌNH"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "GIỮ BẤT KỲ NÚT NÀO ĐỂ BỎ QUA"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "GIỮ %i ĐỂ BỎ QUA"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "HỆ THỐNG LỰA CHỌN NHANH"

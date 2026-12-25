@@ -730,6 +730,12 @@ msgstr "Колекції"
 msgid "Unknown"
 msgstr "Невідомо"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -740,6 +746,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1061,6 +1070,45 @@ msgstr "СПАРУВАТИ BLUETOOTH-ПРИСТРІЙ"
 msgid "PAIR"
 msgstr "СПАРУВАТИ"
 
+msgid "CHOOSE"
+msgstr "ОБРАТИ"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "ЗБІЛЬШИТИ"
+
+msgid "SELECT"
+msgstr "ВИБРАТИ"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "ЗМЕНШИТИ"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "ЗМІНИТИ"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "НАЛАШТУВАННЯ КОЛЕКЦІЙ ІГОР"
 
@@ -1193,35 +1241,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "ЦЕНТР КЕРУВАННЯ"
 
-msgid "CHOOSE"
-msgstr "ОБРАТИ"
-
-msgid "SELECT"
-msgstr "ВИБРАТИ"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ І BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ПРІОРИТЕТ КОНТРОЛЕРІВ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ПРИЗНАЧЕННЯ ГРАВЦІВ"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1345,11 +1375,14 @@ msgstr "НАЛАШТУВАННЯ МИШІ/ПІСТОЛЕТА STEAM DECK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "УВІМКНУТИ BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "АВТОМАТИЧНО СПАРЮВАТИ BLUETOOTH-ГЕЙМПАДИ"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "УВІМКНУТИ BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "СПАРУВАТИ BLUETOOTH-ПРИСТРІЙ ВРУЧНУ"
@@ -1363,6 +1396,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "КЕРУВАТИ EMULATIONSTATION ЛИШЕ ПЕРШИМ ДЖОЙСТИКОМ"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "ПРАВИЙ АНАЛОГОВИЙ СТІК ЗМІНЮЄ ГУЧНІСТЬ"
 
@@ -1374,12 +1413,6 @@ msgstr "ДОПУСК РУХУ ПІСТОЛЕТА"
 
 msgid "DISPLAY OPTIONS"
 msgstr "ПАРАМЕТРИ ВІДОБРАЖЕННЯ"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ПОКАЗУВАТИ СПОВІЩЕННЯ КОНТРОЛЕРІВ"
@@ -1459,6 +1492,9 @@ msgstr "типово"
 msgid "NOT CONNECTED"
 msgstr "НЕ ПІДКЛЮЧЕНО"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ"
+
 msgid "SETTINGS"
 msgstr "НАЛАШТУВАННЯ"
 
@@ -1476,6 +1512,12 @@ msgstr ""
 "ВИКОРИСТАЙТЕ КНОПКУ SELECT. ПРОПУСТІТЬ УСІ КНОПКИ/СТІКИ, ЯКИХ У ВАС НЕМАЄ, "
 "УТРИМУЮЧИ БУДЬ-ЯКУ КНОПКУ. ПО ЗАВЕРШЕННІ НАТИСНІТЬ ПІВДЕННУ КНОПКУ ДЛЯ "
 "ПІДТВЕРДЖЕННЯ."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "ПРІОРИТЕТ КОНТРОЛЕРІВ"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ПРИЗНАЧЕННЯ ГРАВЦІВ"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1727,6 +1769,22 @@ msgstr "ЛІВА"
 msgid "RIGHT"
 msgstr "ПРАВА"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "ГЕЙМПАДІВ НЕ ВИЯВЛЕНО"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i ГЕЙМПАД ВИЯВЛЕНО"
+msgstr[1] "%i ГЕЙМПАДИ ВИЯВЛЕНО"
+msgstr[2] "%i ГЕЙМПАДІВ ВИЯВЛЕНО"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "УТРИМУЙТЕ КНОПКУ НА ПРИСТРОЇ, ЩОБ НАЛАШТУВАТИ ЙОГО."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "НАТИСНІТЬ ESC АБО ГАРЯЧУ КЛАВІШУ, ЩОБ СКАСУВАТИ."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "УЖЕ В ЧЕРЗІ ЗАВАНТАЖЕННЯ"
 
@@ -1757,21 +1815,6 @@ msgstr "БАТЬКІВСЬКА ТЕКА"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "ТЕКА СКРІНШОТІВ"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "ЗБІЛЬШИТИ"
-
-msgid "ZOOM OUT"
-msgstr "ЗМЕНШИТИ"
 
 msgid "GAME MEDIA"
 msgstr "МЕДІА ГРИ"
@@ -2168,6 +2211,145 @@ msgstr "ВКЛЮЧЕНІ СИСТЕМИ"
 msgid "MOVE"
 msgstr "ПЕРЕМІСТИТИ"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "ПІВНІЧ"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "ПІВДЕНЬ"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "СХІД"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "ЗАХІД"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "ХРЕСТОВИНА ВГОРУ"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "ХРЕСТОВИНА ВНИЗ"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "ХРЕСТОВИНА ВЛІВО"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "ХРЕСТОВИНА ВПРАВО"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "ЛІВИЙ СТІК ВГОРУ"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "ЛІВИЙ СТІК ВНИЗ"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "ЛІВИЙ СТІК ВЛІВО"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "ЛІВИЙ СТІК ВПРАВО"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "ПРАВИЙ СТІК ВГОРУ"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "ПРАВИЙ СТІК ВНИЗ"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "ПРАВИЙ СТІК ВЛІВО"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "ПРАВИЙ СТІК ВПРАВО"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "ЛІВИЙ БАМПЕР"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "ПРАВИЙ БАМПЕР"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "ЛІВИЙ ТРИГЕР"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "ПРАВИЙ ТРИГЕР"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "НАТИСКАННЯ ЛІВОГО СТІКА"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "НАТИСКАННЯ ПРАВОГО СТІКА"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "HOTKEY"
+
+msgid "KEYBOARD"
+msgstr "КЛАВІАТУРА"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "ГЕЙМПАД %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"КНОПКУ HOTKEY НЕ ПРИЗНАЧЕНО. ВОНА ПОТРІБНА ДЛЯ ВИХОДУ З ІГОР ЗА ДОПОМОГОЮ "
+"КОНТРОЛЕРА. ВИКОРИСТОВУВАТИ КНОПКУ SELECT ЯК HOTKEY?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "ПРИЗНАЧИТИ SELECT ЯК HOTKEY"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "НЕ ПРИЗНАЧАТИ HOTKEY"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "НАТИСНІТЬ БУДЬ-ЩО"
+
+msgid "-NOT DEFINED-"
+msgstr "-НЕ ВИЗНАЧЕНО-"
+
+msgid "ALREADY TAKEN"
+msgstr "УЖЕ ЗАЙНЯТО"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2498,11 +2680,14 @@ msgstr "ОБЛІКОВІ ЗАПИСИ"
 msgid "UPDATES & DOWNLOADS"
 msgstr "ОНОВЛЕННЯ ТА ЗАВАНТАЖЕННЯ"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "НАЛАШТУВАННЯ СИСТЕМИ"
 
-msgid "INFORMATION"
-msgstr "ІНФОРМАЦІЯ"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "РОЗБЛОКУВАТИ РЕЖИМ ІНТЕРФЕЙСУ"
@@ -2527,6 +2712,9 @@ msgstr "СКРЕЙПЕР ПРАЦЮЄ. ЗУПИНИТИ ЙОГО?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ТОЧНО ОНОВИТИ СПИСКИ ІГОР?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2955,6 +3143,9 @@ msgstr "КЛЮЧ WI-FI"
 msgid "USE"
 msgstr "ВИКОРИСТАТИ"
 
+msgid "INFORMATION"
+msgstr "ІНФОРМАЦІЯ"
+
 msgid "IP ADDRESS"
 msgstr "IP-АДРЕСА"
 
@@ -3038,6 +3229,16 @@ msgstr "УВІМКНУТИ ЗВУКИ НАВІГАЦІЇ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "УВІМКНУТИ ЗВУК ПОПЕРЕДНЬОГО ПЕРЕГЛЯДУ ВІДЕО"
+
+msgid "AUDIO OUTPUT"
+msgstr "АУДІОВИХІД"
+
+msgid "AUDIO PROFILE"
+msgstr "АУДІОПРОФІЛЬ"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Доступні параметри можуть змінюватися залежно від поточного аудіовиходу."
 
 msgid "ACCOUNT"
 msgstr ""
@@ -3251,9 +3452,6 @@ msgstr ""
 "Якщо в списку ігор не вказано зображення, спробувати знайти медіа з тією "
 "самою назвою файлу."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3272,6 +3470,12 @@ msgstr "ІНТЕРФЕЙС КОРИСТУВАЧА"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "ПЕРЕХОДИ КАРУСЕЛІ"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ПРИХОВУВАТИ EMULATIONSTATION ПІД ЧАС ГРИ"
@@ -3351,6 +3555,18 @@ msgstr ""
 "Оберіть фізичну розкладку клавіатури. Щоб зміни повністю набрали чинності, "
 "може знадобитися перезавантаження."
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "ОБЕРІТЬ СВІЙ ЧАСОВИЙ ПОЯС"
 
@@ -3425,16 +3641,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Задає роздільну здатність дисплея для emulationstation."
-
-msgid "AUDIO OUTPUT"
-msgstr "АУДІОВИХІД"
-
-msgid "AUDIO PROFILE"
-msgstr "АУДІОПРОФІЛЬ"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Доступні параметри можуть змінюватися залежно від поточного аудіовиходу."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3543,11 +3749,17 @@ msgstr ""
 "Вимкнення захисту може підвищити продуктивність на деяких системах ціною "
 "зниження захисту від певних уразливостей ЦП."
 
-msgid "SYSTEM"
-msgstr "СИСТЕМА"
-
 msgid "VIEW USER MANUAL"
 msgstr "ПЕРЕГЛЯНУТИ ПОСІБНИК КОРИСТУВАЧА"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "ФОРМАТУВАТИ ПРИСТРІЙ"
@@ -4031,9 +4243,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4044,9 +4253,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4704,6 +4910,9 @@ msgstr "ВИКОРИСТАННЯ СИСТЕМНОГО ДИСКА"
 msgid "DISK USAGE"
 msgstr "ВИКОРИСТАННЯ ДИСКА"
 
+msgid "SYSTEM"
+msgstr "СИСТЕМА"
+
 msgid "VIDEO DRIVER"
 msgstr "ВІДЕОДРАЙВЕР"
 
@@ -4716,7 +4925,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5152,9 +5361,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5503,9 +5709,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Повний"
 
@@ -5722,9 +5925,6 @@ msgstr[0] "ВИБРАНО: %i"
 msgstr[1] "ВИБРАНО: %i"
 msgstr[2] "ВИБРАНО: %i"
 
-msgid "CHANGE"
-msgstr "ЗМІНИТИ"
-
 msgid "MOVE CURSOR"
 msgstr "ПЕРЕМІСТИТИ КУРСОР"
 
@@ -5733,176 +5933,6 @@ msgstr "РЕДАГУВАТИ"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "ВІТАЄМО"
-
-msgid "CONFIGURE INPUT"
-msgstr "НАЛАШТУВАННЯ ВВОДУ"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i ГЕЙМПАД ВИЯВЛЕНО"
-msgstr[1] "%i ГЕЙМПАДИ ВИЯВЛЕНО"
-msgstr[2] "%i ГЕЙМПАДІВ ВИЯВЛЕНО"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "ГЕЙМПАДІВ НЕ ВИЯВЛЕНО"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "УТРИМУЙТЕ КНОПКУ НА ПРИСТРОЇ, ЩОБ НАЛАШТУВАТИ ЙОГО."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "НАТИСНІТЬ ESC, ЩОБ СКАСУВАТИ."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "НАТИСНІТЬ ESC АБО ГАРЯЧУ КЛАВІШУ, ЩОБ СКАСУВАТИ."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "ПІВНІЧ"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "ПІВДЕНЬ"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "СХІД"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "ЗАХІД"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "ХРЕСТОВИНА ВГОРУ"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "ХРЕСТОВИНА ВНИЗ"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "ХРЕСТОВИНА ВЛІВО"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "ХРЕСТОВИНА ВПРАВО"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "ЛІВИЙ СТІК ВГОРУ"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "ЛІВИЙ СТІК ВНИЗ"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "ЛІВИЙ СТІК ВЛІВО"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "ЛІВИЙ СТІК ВПРАВО"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "ПРАВИЙ СТІК ВГОРУ"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "ПРАВИЙ СТІК ВНИЗ"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "ПРАВИЙ СТІК ВЛІВО"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "ПРАВИЙ СТІК ВПРАВО"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "ЛІВИЙ БАМПЕР"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "ПРАВИЙ БАМПЕР"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "ЛІВИЙ ТРИГЕР"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "ПРАВИЙ ТРИГЕР"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "НАТИСКАННЯ ЛІВОГО СТІКА"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "НАТИСКАННЯ ПРАВОГО СТІКА"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "HOTKEY"
-
-msgid "CONFIGURING"
-msgstr "НАЛАШТУВАННЯ"
-
-msgid "KEYBOARD"
-msgstr "КЛАВІАТУРА"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "ГЕЙМПАД %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "УТРИМУЙТЕ БУДЬ-ЯКУ КНОПКУ, ЩОБ ПРОПУСТИТИ"
-
-msgid "-NOT DEFINED-"
-msgstr "-НЕ ВИЗНАЧЕНО-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"КНОПКУ HOTKEY НЕ ПРИЗНАЧЕНО. ВОНА ПОТРІБНА ДЛЯ ВИХОДУ З ІГОР ЗА ДОПОМОГОЮ "
-"КОНТРОЛЕРА. ВИКОРИСТОВУВАТИ КНОПКУ SELECT ЯК HOTKEY?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "ПРИЗНАЧИТИ SELECT ЯК HOTKEY"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "НЕ ПРИЗНАЧАТИ HOTKEY"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "УТРИМУЙТЕ %i С, ЩОБ ПРОПУСТИТИ"
-msgstr[1] "УТРИМУЙТЕ %i С, ЩОБ ПРОПУСТИТИ"
-msgstr[2] "УТРИМУЙТЕ %i С, ЩОБ ПРОПУСТИТИ"
-
-msgid "PRESS ANYTHING"
-msgstr "НАТИСНІТЬ БУДЬ-ЩО"
-
-msgid "ALREADY TAKEN"
-msgstr "УЖЕ ЗАЙНЯТО"
 
 msgid "DISCARD CHANGES"
 msgstr "СКАСУВАТИ ЗМІНИ"
@@ -5969,6 +5999,31 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ І BLUETOOTH"
+
+#~ msgid "WELCOME"
+#~ msgstr "ВІТАЄМО"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "НАЛАШТУВАННЯ ВВОДУ"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "НАТИСНІТЬ ESC, ЩОБ СКАСУВАТИ."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "НАЛАШТУВАННЯ"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "УТРИМУЙТЕ БУДЬ-ЯКУ КНОПКУ, ЩОБ ПРОПУСТИТИ"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "УТРИМУЙТЕ %i С, ЩОБ ПРОПУСТИТИ"
+#~ msgstr[1] "УТРИМУЙТЕ %i С, ЩОБ ПРОПУСТИТИ"
+#~ msgstr[2] "УТРИМУЙТЕ %i С, ЩОБ ПРОПУСТИТИ"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "ШВИДКИЙ ВИБІР СИСТЕМИ"

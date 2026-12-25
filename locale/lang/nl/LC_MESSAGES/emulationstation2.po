@@ -741,6 +741,12 @@ msgstr "Collecties"
 msgid "Unknown"
 msgstr "Onbekend"
 
+msgid "WI-FI"
+msgstr "WIFI"
+
+msgid "ETHERNET"
+msgstr "ETHERNET"
+
 msgid "OPERATING SYSTEM"
 msgstr "BESTURINGSSYSTEEM"
 
@@ -752,6 +758,9 @@ msgstr "NAAM"
 
 msgid "DRIVER"
 msgstr "STUURPROGRAMMA"
+
+msgid "NETWORK"
+msgstr "NETWERK"
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
 msgstr "DE KIEZER VAN ANDROID KON NIET WORDEN GEOPEND"
@@ -1080,6 +1089,45 @@ msgstr "KOPPEL EEN BLUETOOTH APPARAAT"
 msgid "PAIR"
 msgstr "KOPPELEN"
 
+msgid "CHOOSE"
+msgstr "KIES"
+
+msgid "MONTH"
+msgstr "MAAND"
+
+msgid "DECADE"
+msgstr "DECENNIUM"
+
+msgid "ZOOM IN"
+msgstr "ZOOM IN"
+
+msgid "SELECT"
+msgstr "SELECTEER"
+
+msgid "GO"
+msgstr "GA"
+
+msgid "ZOOM OUT"
+msgstr "ZOOM UIT"
+
+msgid "TIME"
+msgstr "TIJD"
+
+msgid "HOURS"
+msgstr "UREN"
+
+msgid "MINUTES"
+msgstr "MINUTEN"
+
+msgid "SECONDS"
+msgstr "SECONDEN"
+
+msgid "CHANGE"
+msgstr "WIJZIGEN"
+
+msgid "TYPE"
+msgstr "TYPEN"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "INSTELLINGEN SPELCOLLECTIE"
 
@@ -1212,35 +1260,17 @@ msgstr "LIVE"
 msgid "CONTROL CENTER"
 msgstr "CONTROLE CENTRUM"
 
-msgid "CHOOSE"
-msgstr "KIES"
-
-msgid "SELECT"
-msgstr "SELECTEER"
-
 msgid "CONNECT A CONTROLLER"
 msgstr "SLUIT EEN CONTROLLER AAN"
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr "OF RAAK HET SCHERM AAN OM ZONDER VERDER TE GAAN"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr "BLUETOOTH-CONTROLLERS KOPPELEN VANZELF: ZET ZE IN DE KOPPELMODUS"
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr "OF RAAK HET SCHERM AAN OM ZONDER VERDER TE GAAN"
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
 msgstr "OF DRUK OP EEN TOETS OM ZONDER VERDER TE GAAN"
-
-msgid "CONTROLLER SETTINGS"
-msgstr "INSTELLINGEN CONTROLLER"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "INSTELLINGEN CONTROLLER & BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "CONTROLLERS PRIORITEIT"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "SPELER TOEWIJZINGEN"
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1364,11 +1394,14 @@ msgstr "INSTELLINGEN VAN STEAMDECK MUIS/GUN"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "BLUETOOTH INSCHAKELEN"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "KOPPEL BLUETOOTH PADS AUTOMATISCH"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr "BLUETOOTH-INSTELLINGEN"
+
+msgid "ENABLE BLUETOOTH"
+msgstr "BLUETOOTH INSCHAKELEN"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "KOPPEL EEN BLUETOOTH APPARAAT HANDMATIG"
@@ -1381,6 +1414,12 @@ msgstr "Wat de knoppen in de frontend doen en waar die begint."
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "BESTUUR EMULATIONSTATION ALLEEN MET DE EERSTE JOYSTICK"
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr "OM EEN CONTROLLER VRAGEN ALS ER GEEN IS"
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr "Zet dit uit om een toetsenbord, muis of het aanraakscherm te gebruiken"
 
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "Rechter-analoge stick wijzigt het volume"
@@ -1395,12 +1434,6 @@ msgstr "GUN BEWEGING TOLERANTIE"
 
 msgid "DISPLAY OPTIONS"
 msgstr "WEERGAVEOPTIES"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr "OM EEN CONTROLLER VRAGEN ALS ER GEEN IS"
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr "Zet dit uit om een toetsenbord, muis of het aanraakscherm te gebruiken"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "TOON CONTROLLERMELDINGEN"
@@ -1480,6 +1513,9 @@ msgstr "standaard"
 msgid "NOT CONNECTED"
 msgstr "NIET VERBONDEN"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "INSTELLINGEN CONTROLLER"
+
 msgid "SETTINGS"
 msgstr "INSTELLINGEN"
 
@@ -1497,6 +1533,12 @@ msgstr ""
 "GEBRUIK DAN DE SELECTEERKNOP. SLA ALLE KNOPPEN/STICKS DIE JE NIET HEBT OVER "
 "DOOR EEN KNOP INGEDRUKT TE HOUDEN. DRUK OP DE ZUID-KNOP OM TE BEVESTIGEN "
 "WANNEER JE KLAAR BENT."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "CONTROLLERS PRIORITEIT"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "SPELER TOEWIJZINGEN"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr "NIET BESCHIKBAAR TERWIJL ER EEN SPEL OPEN IS"
@@ -1749,6 +1791,21 @@ msgstr "LINKS"
 msgid "RIGHT"
 msgstr "RECHTS"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "GEEN CONTROLLERS GEVONDEN"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i CONTROLLER GEVONDEN"
+msgstr[1] "%i CONTROLLERS GEVONDEN"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "HOUD EEN KNOP INGEDRUKT OP JE CONTROLLER OM DEZE TE CONFIGUREREN."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "DRUK OP ESC OF EEN HOTKEY OM TE ANNULEREN"
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "MOMENTEEL IN DOWNLOAD WACHTRIJ"
 
@@ -1779,21 +1836,6 @@ msgstr "BOVENLIGGENDE MAP"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "SCREENSHOTS MAP"
-
-msgid "MONTH"
-msgstr "MAAND"
-
-msgid "DECADE"
-msgstr "DECENNIUM"
-
-msgid "GO"
-msgstr "GA"
-
-msgid "ZOOM IN"
-msgstr "ZOOM IN"
-
-msgid "ZOOM OUT"
-msgstr "ZOOM UIT"
 
 msgid "GAME MEDIA"
 msgstr "SPELMEDIA"
@@ -2192,6 +2234,145 @@ msgstr "INBEGREPEN SYSTEMEN"
 msgid "MOVE"
 msgstr "VERPLAATS"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "NOORD"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "ZUID"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "OOST"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "WEST"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD OMHOOG"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD OMLAAG"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD LINKS"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD RECHTS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "LINKER ANALOGE STICK OMHOOG"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "LINKER ANALOGE STICK OMLAAG"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "LINKER ANALOGE STICK LINKS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "LINKER ANALOGE STICK RECHTS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "RECHTER ANALOGE STICK OMHOOG"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "RECHTER ANALOGE STICK OMLAAG"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "RECHTER ANALOGE STICK LINKS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "RECHTER ANALOGE STICK RECHTS"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "LINKER SCHOUDER"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "RECHTER SCHOUDER"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "LINKER TREKKER"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "RECHTER TREKKER"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "LINKER STICK DRUKKEN"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "RECHTER STICK DRUKKEN"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "HOTKEY"
+
+msgid "KEYBOARD"
+msgstr "TOETSENBORD"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr "%s CONFIGUREREN"
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "CONTROLLER %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"GEEN HOTKEY IS TOEGEWEZEN. DIT IS VEREIST OM SPELLEN AF TE SLUITEN MET EEN "
+"CONTROLLER. WIL JE DE SELECT KNOP GEBRUIKEN ALS HOTKEY?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "STEL SELECT IN ALS HOTKEY"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "HOTKEY NIET TOEWIJZEN"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr "DRUK OP IETS (VASTHOUDEN: OVERSLAAN)"
+
+msgid "PRESS ANYTHING"
+msgstr "DRUK OP EEN WILLEKEURIGE KNOP/TOETS"
+
+msgid "-NOT DEFINED-"
+msgstr "-NIET GEDEFINIEERD-"
+
+msgid "ALREADY TAKEN"
+msgstr "AL GEBRUIKT"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2524,11 +2705,14 @@ msgstr "ACCOUNTS"
 msgid "UPDATES & DOWNLOADS"
 msgstr "DOWNLOADS & UPDATES"
 
+msgid "GENERAL SETTINGS"
+msgstr "ALGEMENE INSTELLINGEN"
+
 msgid "SYSTEM SETTINGS"
 msgstr "INSTELLINGEN SYSTEEM"
 
-msgid "INFORMATION"
-msgstr "INFORMATIE"
+msgid "ABOUT"
+msgstr "OVER"
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "ONTGRENDELEN GEBRUIKERSINTERFACE MODUS"
@@ -2553,6 +2737,9 @@ msgstr "DE SCRAPER IS BEZIG. WIL JE DIT STOPPEN?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "WIL JE ECHT DE SPELLIJSTEN UPDATEN?"
+
+msgid "HOME"
+msgstr "HOME"
 
 msgid "GO TO HOME"
 msgstr "NAAR HOME"
@@ -2986,6 +3173,9 @@ msgstr "WI-FI KEY"
 msgid "USE"
 msgstr "GEBRUIKEN"
 
+msgid "INFORMATION"
+msgstr "INFORMATIE"
+
 msgid "IP ADDRESS"
 msgstr "IP ADRES"
 
@@ -3069,6 +3259,17 @@ msgstr "NAVIGATIEGELUIDEN INSCHAKELEN"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VIDEO PREVIEW AUDIO INSCHAKELEN"
+
+msgid "AUDIO OUTPUT"
+msgstr "AUDIO UITVOER"
+
+msgid "AUDIO PROFILE"
+msgstr "AUDIO PROFIEL"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Beschikbare opties kunnen veranderen afhankelijk van de huidige audio-"
+"uitvoer."
 
 msgid "ACCOUNT"
 msgstr "ACCOUNT"
@@ -3288,9 +3489,6 @@ msgstr ""
 "Als er geen afbeelding is opgegeven in de spellijst, probeer dan media te "
 "vinden met dezelfde bestandsnaam om te gebruiken."
 
-msgid "HOME"
-msgstr "HOME"
-
 msgid "HOME VIEW"
 msgstr "HOME-WEERGAVE"
 
@@ -3311,6 +3509,12 @@ msgstr "GEBRUIKERSINTERFACE"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CARROUSEL OVERGANGEN"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr "TEKST VAN RECHTS NAAR LINKS"
+
+msgid "With any language, not only with those that are written that way."
+msgstr "Met elke taal, niet alleen met talen die zo worden geschreven."
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "EMULATIONSTATION VERBERGEN TIJDENS EEN SPEL"
@@ -3389,6 +3593,18 @@ msgid ""
 msgstr ""
 "Selecteer de gewenste toetsenbordindeling. Mogelijk moet de computer opnieuw "
 "worden opgestart om de wijzigingen volledig door te voeren."
+
+msgid "DATE AND TIME"
+msgstr "DATUM EN TIJD"
+
+msgid "SET AUTOMATICALLY"
+msgstr "AUTOMATISCH INSTELLEN"
+
+msgid "From the internet, whenever there is a connection."
+msgstr "Via internet, zodra er verbinding is."
+
+msgid "DATE"
+msgstr "DATUM"
 
 msgid "SELECT YOUR TIME ZONE"
 msgstr "SELECTEER JE TIJDZONE"
@@ -3471,17 +3687,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Stelt de schermresolutie voor emulationstation in."
-
-msgid "AUDIO OUTPUT"
-msgstr "AUDIO UITVOER"
-
-msgid "AUDIO PROFILE"
-msgstr "AUDIO PROFIEL"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Beschikbare opties kunnen veranderen afhankelijk van de huidige audio-"
-"uitvoer."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3589,11 +3794,17 @@ msgstr ""
 "verbeteren, ten koste van een verminderde bescherming tegen bepaalde CPU-"
 "kwetsbaarheden."
 
-msgid "SYSTEM"
-msgstr "SYSTEEM"
-
 msgid "VIEW USER MANUAL"
 msgstr "BEKIJK GEBRUIKERSHANDLEIDING"
+
+msgid "CONNECTIONS"
+msgstr "VERBINDINGEN"
+
+msgid "SCREEN"
+msgstr "SCHERM"
+
+msgid "REGION AND KEYBOARD"
+msgstr "REGIO EN TOETSENBORD"
 
 msgid "FORMAT DEVICE"
 msgstr "FORMATTEER APPARAAT"
@@ -4093,9 +4304,6 @@ msgstr "VERBINDING MISLUKT"
 msgid "NO CABLE"
 msgstr "GEEN KABEL"
 
-msgid "WI-FI"
-msgstr "WIFI"
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr "GEEN WIFI-ADAPTER GEVONDEN"
 
@@ -4107,9 +4315,6 @@ msgstr "VERBONDEN NETWERK"
 
 msgid "AVAILABLE NETWORKS"
 msgstr "BESCHIKBARE NETWERKEN"
-
-msgid "ETHERNET"
-msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
 msgstr "GEEN ETHERNETADAPTER GEVONDEN"
@@ -4782,6 +4987,9 @@ msgstr "GEBRUIK SCHIJFRUIMTE VAN SYSTEEM"
 msgid "DISK USAGE"
 msgstr "SCHIJFGEBRUIK"
 
+msgid "SYSTEM"
+msgstr "SYSTEEM"
+
 msgid "VIDEO DRIVER"
 msgstr "VIDEO DRIVER"
 
@@ -4794,8 +5002,8 @@ msgstr "DRUK NOG 3 KEER OM DE ONTWIKKELAARSOPTIES TE TONEN"
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr "DE ONTWIKKELAARSOPTIES ZIJN VERBORGEN"
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr "DE ONTWIKKELAARSOPTIES STAAN NU IN DE SYSTEEMINSTELLINGEN"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
+msgstr "DE ONTWIKKELAARSOPTIES STAAN NU BIJ DE ALGEMENE INSTELLINGEN"
 
 msgid "THEMES DOWNLOADER"
 msgstr "THEMA DOWNLOADER"
@@ -5236,9 +5444,6 @@ msgstr "DEZE SCHERMAFBEELDING VERWIJDEREN?"
 msgid "GROUP BY"
 msgstr "GROEPEREN OP"
 
-msgid "DATE"
-msgstr "DATUM"
-
 msgid "GO TO DATE"
 msgstr "GA NAAR DATUM"
 
@@ -5588,9 +5793,6 @@ msgstr "LOGBOEK: %s"
 msgid "TYPE FOR THE INSTALLER"
 msgstr "TYP VOOR HET INSTALLATIEPROGRAMMA"
 
-msgid "TYPE"
-msgstr "TYPEN"
-
 msgid "Full"
 msgstr "Volledig"
 
@@ -5805,9 +6007,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i GESELECTEERD"
 msgstr[1] "%i GESELECTEERD"
 
-msgid "CHANGE"
-msgstr "WIJZIGEN"
-
 msgid "MOVE CURSOR"
 msgstr "BEWEEG CURSOR"
 
@@ -5816,174 +6015,6 @@ msgstr "BEWERKEN"
 
 msgid "MUTED"
 msgstr "GEDEMPT"
-
-msgid "WELCOME"
-msgstr "WELKOM"
-
-msgid "CONFIGURE INPUT"
-msgstr "CONFIGUREER INVOER"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i CONTROLLER GEVONDEN"
-msgstr[1] "%i CONTROLLERS GEVONDEN"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "GEEN CONTROLLERS GEVONDEN"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "HOUD EEN KNOP INGEDRUKT OP JE CONTROLLER OM DEZE TE CONFIGUREREN."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "DRUK OP ESC OM TE ANNULEREN"
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "DRUK OP ESC OF EEN HOTKEY OM TE ANNULEREN"
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "NOORD"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "ZUID"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "OOST"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "WEST"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD OMHOOG"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD OMLAAG"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD LINKS"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD RECHTS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "LINKER ANALOGE STICK OMHOOG"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "LINKER ANALOGE STICK OMLAAG"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "LINKER ANALOGE STICK LINKS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "LINKER ANALOGE STICK RECHTS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "RECHTER ANALOGE STICK OMHOOG"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "RECHTER ANALOGE STICK OMLAAG"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "RECHTER ANALOGE STICK LINKS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "RECHTER ANALOGE STICK RECHTS"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "LINKER SCHOUDER"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "RECHTER SCHOUDER"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "LINKER TREKKER"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "RECHTER TREKKER"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "LINKER STICK DRUKKEN"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "RECHTER STICK DRUKKEN"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "HOTKEY"
-
-msgid "CONFIGURING"
-msgstr "BEZIG MET CONFIGUREREN"
-
-msgid "KEYBOARD"
-msgstr "TOETSENBORD"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "CONTROLLER %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "HOUD EEN KNOP INGEDRUKT OM OVER TE SLAAN"
-
-msgid "-NOT DEFINED-"
-msgstr "-NIET GEDEFINIEERD-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"GEEN HOTKEY IS TOEGEWEZEN. DIT IS VEREIST OM SPELLEN AF TE SLUITEN MET EEN "
-"CONTROLLER. WIL JE DE SELECT KNOP GEBRUIKEN ALS HOTKEY?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "STEL SELECT IN ALS HOTKEY"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "HOTKEY NIET TOEWIJZEN"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "HOUD %iS INGEDRUKT OM OVER TE SLAAN"
-msgstr[1] "HOUD %iS INGEDRUKT OM OVER TE SLAAN"
-
-msgid "PRESS ANYTHING"
-msgstr "DRUK OP EEN WILLEKEURIGE KNOP/TOETS"
-
-msgid "ALREADY TAKEN"
-msgstr "AL GEBRUIKT"
 
 msgid "DISCARD CHANGES"
 msgstr "ANNULEER VERANDERINGEN"
@@ -6045,6 +6076,33 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "INSTELLINGEN CONTROLLER & BLUETOOTH"
+
+#~ msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+#~ msgstr "DE ONTWIKKELAARSOPTIES STAAN NU IN DE SYSTEEMINSTELLINGEN"
+
+#~ msgid "WELCOME"
+#~ msgstr "WELKOM"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "CONFIGUREER INVOER"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "DRUK OP ESC OM TE ANNULEREN"
+
+#~ msgid "CONFIGURING"
+#~ msgstr "BEZIG MET CONFIGUREREN"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "HOUD EEN KNOP INGEDRUKT OM OVER TE SLAAN"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "HOUD %iS INGEDRUKT OM OVER TE SLAAN"
+#~ msgstr[1] "HOUD %iS INGEDRUKT OM OVER TE SLAAN"
 
 #~ msgid "To know how long a game was played and whether it is still open"
 #~ msgstr "Om te weten hoelang een spel is gespeeld en of het nog open is"

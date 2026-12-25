@@ -729,6 +729,12 @@ msgstr "Colecții"
 msgid "Unknown"
 msgstr "Necunoscut"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -739,6 +745,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1060,6 +1069,45 @@ msgstr "CONECTEAZĂ UN DISPOZITIV BLUETOOTH"
 msgid "PAIR"
 msgstr "CONECTEAZĂ"
 
+msgid "CHOOSE"
+msgstr "ALEGE"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "MĂREȘTE"
+
+msgid "SELECT"
+msgstr "SELECTEAZĂ"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "MICȘOREAZĂ"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "SCHIMBĂ"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "SETĂRI COLECȚIE JOCURI"
 
@@ -1192,35 +1240,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "CENTRU DE CONTROL"
 
-msgid "CHOOSE"
-msgstr "ALEGE"
-
-msgid "SELECT"
-msgstr "SELECTEAZĂ"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "SETĂRI CONTROLER"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "SETĂRI CONTROLER ȘI BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITĂȚI CONTROLERE"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ASOCIERI JUCĂTORI"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1344,11 +1374,14 @@ msgstr "SETĂRI MAUS/PISTOL STEAMDECK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "ACTIVEAZĂ BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "CONECTEAZĂ CONTROLERELE BLUETOOTH AUTOMAT"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "ACTIVEAZĂ BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "CONECTEAZĂ UN DISPOZITIV BLUETOOTH MANUAL"
@@ -1362,6 +1395,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "CONTROLEAZĂ ES DOAR CU PRIMUL JOYSTICK"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "JOYSTICK-UL ANALOGIC DREPT AJUSTEAZĂ VOLUMUL"
 
@@ -1374,12 +1413,6 @@ msgstr "TOLERANȚA LA MIȘCAREA PUȘTII"
 
 msgid "DISPLAY OPTIONS"
 msgstr "OPȚIUNI AFIȘARE"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "AFIȘEAZĂ NOTIFICĂRILE CONTROLERELOR"
@@ -1459,6 +1492,9 @@ msgstr "implicit"
 msgid "NOT CONNECTED"
 msgstr "DECONECTAT"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "SETĂRI CONTROLER"
+
 msgid "SETTINGS"
 msgstr "SETĂRI"
 
@@ -1476,6 +1512,12 @@ msgstr ""
 "DEDICAT PENTRU TASTA RAPIDĂ, FOLOSEȘTE BUTONUL SELECT. OMITE TOATE BUTOANELE/"
 "MANETELE PE CARE NU LE AI ȚINÂND APĂSAT ORICE BUTON. APASĂ BUNTONUL DIN SUD "
 "PENTRU A CONFIRMA DUPĂ CE AI TERMINAT."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "PRIORITĂȚI CONTROLERE"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ASOCIERI JUCĂTORI"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1727,6 +1769,22 @@ msgstr "STÂNGA"
 msgid "RIGHT"
 msgstr "DREAPTA"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "NICIUN GAMEPAD DETECTAT"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i GAMEPAD DETECTAT"
+msgstr[1] "%i GAMEPAD-URI DETECTATE"
+msgstr[2] "%i DE GAMEPAD-URI DETECTATE"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "ȚINE APĂSAT UN BUTON PE DISPOZITIVUL TĂU PENTRU A-L CONFIGURA."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "APASĂ ESC SAU O TASTĂ RAPIDĂ PENTRU A ANULA."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ÎN COADA DE DESCĂRCARE"
 
@@ -1757,21 +1815,6 @@ msgstr "DOSAR PĂRINTE"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "DOSAR CAPTURI DE ECRAN"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "MĂREȘTE"
-
-msgid "ZOOM OUT"
-msgstr "MICȘOREAZĂ"
 
 msgid "GAME MEDIA"
 msgstr "FIȘIERE MEDIA JOCURI"
@@ -2168,6 +2211,146 @@ msgstr "SISTEME INCLUSE"
 msgid "MOVE"
 msgstr "MUTĂ"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "NORD"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "SUD"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "EST"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "VEST"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD SUS"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD JOS"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD STÂNGA"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD DREAPTA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "MANETA STÂNGĂ SUS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "MANETA STÂNGĂ JOS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "MANETA STÂNGĂ STÂNGA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "MANETA STÂNGĂ DREAPTA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "MANETA DREAPTĂ SUS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "MANETA DREAPTĂ JOS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "MANETA DREAPTĂ STÂNGA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "MANETA DREAPTĂ DREAPTA"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "UMĂR STÂNG"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "UMĂR DREPT"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "TRĂGACI STÂNG"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "TRĂGACI DREPT"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "MANETĂ ANALOGICĂ STÂNGĂ APĂSAT"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "MANETĂ ANALOGICĂ DREAPTĂ APĂSAT"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "BUTON RAPID"
+
+msgid "KEYBOARD"
+msgstr "TASTATURĂ"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "GAMEPAD %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"NU S-A DEFINIT NICIUN BUTON RAPID. ACEST LUCRU ESTE NECESAR PENTRU A PUTEA "
+"ÎNCHIDE JOCURILE CU UN CONTROLER. DOREȘTI SĂ FOLOSEȘTI BUTONUL SELECT CA "
+"BUTON RAPID?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "SETEAZĂ SELECT CA BUTON RAPID"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "NU ASOCIA UN BUTON RAPID"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "APASĂ ORICE"
+
+msgid "-NOT DEFINED-"
+msgstr "-NEDEFINIT-"
+
+msgid "ALREADY TAKEN"
+msgstr "DEJA FOLOSIT"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2498,11 +2681,14 @@ msgstr "CONTURI"
 msgid "UPDATES & DOWNLOADS"
 msgstr "ACTUALIZĂRI ȘI DESCĂRCĂRI"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "SETĂRI SISTEM"
 
-msgid "INFORMATION"
-msgstr "INFORMAȚII"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "DEBLOCHEAZĂ INTERFAȚA"
@@ -2527,6 +2713,9 @@ msgstr "PRELUAREA INFORMAȚIILOR ESTE ÎN CURS. DOREȘTI SĂ O OPREȘTI?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "DOREȘTI ACTUALIZAREA LISTELOR DE JOCURI?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2952,6 +3141,9 @@ msgstr "CHEIE WI-FI"
 msgid "USE"
 msgstr "FOLOSEȘTE"
 
+msgid "INFORMATION"
+msgstr "INFORMAȚII"
+
 msgid "IP ADDRESS"
 msgstr "ADRESĂ IP"
 
@@ -3035,6 +3227,16 @@ msgstr "ACTIVEAZĂ SUNETELE ÎN NAVIGARE"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVEAZĂ PREVIZUALIZARE VIDEO CU SUNET"
+
+msgid "AUDIO OUTPUT"
+msgstr "IEȘIRE AUDIO"
+
+msgid "AUDIO PROFILE"
+msgstr "PROFIL AUDIO"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Opțiunile disponibile se pot schimba în funcție de ieșirea audio curentă."
 
 msgid "ACCOUNT"
 msgstr "CONT"
@@ -3251,9 +3453,6 @@ msgstr ""
 "Dacă nicio imagine nu este specificată în lista de jocuri, încearcă să "
 "găsească fișiere media cu același nume pentru a le folosi."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3272,6 +3471,12 @@ msgstr "INTERFAȚĂ"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "TRANZIȚII CARUSEL"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ASCUNDE EMULATIONSTATION CÂND SE RULEAZĂ UN JOC"
@@ -3351,6 +3556,18 @@ msgstr ""
 "Alege aspectul fizic al tastaturii. O repornire poate fi necesară ca "
 "schimbările să fie aplicate pe deplin."
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "ALEGE FUSUL TĂU ORAR"
 
@@ -3428,16 +3645,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Setează rezoluția ecranului pentru emulationstation."
-
-msgid "AUDIO OUTPUT"
-msgstr "IEȘIRE AUDIO"
-
-msgid "AUDIO PROFILE"
-msgstr "PROFIL AUDIO"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Opțiunile disponibile se pot schimba în funcție de ieșirea audio curentă."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3546,11 +3753,17 @@ msgstr ""
 "sisteme cu costul protecției mai reduse împotriva unor vulnerabilități ale "
 "procesorului."
 
-msgid "SYSTEM"
-msgstr "SISTEM"
-
 msgid "VIEW USER MANUAL"
 msgstr "VEZI MANUALUL"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "FORMATEAZĂ DISPOZITIVUL"
@@ -4035,9 +4248,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4048,9 +4258,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4708,6 +4915,9 @@ msgstr "OCUPAREA DISCULUI SISTEM"
 msgid "DISK USAGE"
 msgstr "UTILIZARE DISC"
 
+msgid "SYSTEM"
+msgstr "SISTEM"
+
 msgid "VIDEO DRIVER"
 msgstr "DRIVER VIDEO"
 
@@ -4720,7 +4930,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5156,9 +5366,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5507,9 +5714,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Complet"
 
@@ -5726,9 +5930,6 @@ msgstr[0] "%i SELECTAT"
 msgstr[1] "%i SELECTATE"
 msgstr[2] "%i SELECTATE"
 
-msgid "CHANGE"
-msgstr "SCHIMBĂ"
-
 msgid "MOVE CURSOR"
 msgstr "MUTĂ CURSORUL"
 
@@ -5737,177 +5938,6 @@ msgstr "EDITEAZĂ"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "BUN VENIT"
-
-msgid "CONFIGURE INPUT"
-msgstr "CONFIGUREAZĂ INTRARE"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i GAMEPAD DETECTAT"
-msgstr[1] "%i GAMEPAD-URI DETECTATE"
-msgstr[2] "%i DE GAMEPAD-URI DETECTATE"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "NICIUN GAMEPAD DETECTAT"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "ȚINE APĂSAT UN BUTON PE DISPOZITIVUL TĂU PENTRU A-L CONFIGURA."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "APASĂ ESC PENTRU A ANULA."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "APASĂ ESC SAU O TASTĂ RAPIDĂ PENTRU A ANULA."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "NORD"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "SUD"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "EST"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "VEST"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD SUS"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD JOS"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD STÂNGA"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD DREAPTA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "MANETA STÂNGĂ SUS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "MANETA STÂNGĂ JOS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "MANETA STÂNGĂ STÂNGA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "MANETA STÂNGĂ DREAPTA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "MANETA DREAPTĂ SUS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "MANETA DREAPTĂ JOS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "MANETA DREAPTĂ STÂNGA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "MANETA DREAPTĂ DREAPTA"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "UMĂR STÂNG"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "UMĂR DREPT"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "TRĂGACI STÂNG"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "TRĂGACI DREPT"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "MANETĂ ANALOGICĂ STÂNGĂ APĂSAT"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "MANETĂ ANALOGICĂ DREAPTĂ APĂSAT"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "BUTON RAPID"
-
-msgid "CONFIGURING"
-msgstr "SE CONFIGUREAZĂ"
-
-msgid "KEYBOARD"
-msgstr "TASTATURĂ"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "GAMEPAD %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "ȚINE APĂSAT ORICE BUTON PENTRU A OMITE"
-
-msgid "-NOT DEFINED-"
-msgstr "-NEDEFINIT-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"NU S-A DEFINIT NICIUN BUTON RAPID. ACEST LUCRU ESTE NECESAR PENTRU A PUTEA "
-"ÎNCHIDE JOCURILE CU UN CONTROLER. DOREȘTI SĂ FOLOSEȘTI BUTONUL SELECT CA "
-"BUTON RAPID?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "SETEAZĂ SELECT CA BUTON RAPID"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "NU ASOCIA UN BUTON RAPID"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "ȚINE APĂSAT %iS PENTRU A OMITE"
-msgstr[1] "ȚINE APĂSAT %iS PENTRU A OMITE"
-msgstr[2] "ȚINE APĂSAT %iS PENTRU A OMITE"
-
-msgid "PRESS ANYTHING"
-msgstr "APASĂ ORICE"
-
-msgid "ALREADY TAKEN"
-msgstr "DEJA FOLOSIT"
 
 msgid "DISCARD CHANGES"
 msgstr "ANULEAZĂ MODIFICĂRILE"
@@ -5974,6 +6004,31 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "SETĂRI CONTROLER ȘI BLUETOOTH"
+
+#~ msgid "WELCOME"
+#~ msgstr "BUN VENIT"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "CONFIGUREAZĂ INTRARE"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "APASĂ ESC PENTRU A ANULA."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "SE CONFIGUREAZĂ"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "ȚINE APĂSAT ORICE BUTON PENTRU A OMITE"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "ȚINE APĂSAT %iS PENTRU A OMITE"
+#~ msgstr[1] "ȚINE APĂSAT %iS PENTRU A OMITE"
+#~ msgstr[2] "ȚINE APĂSAT %iS PENTRU A OMITE"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "SELECȚIA RAPIDĂ A SISTEMULUI"

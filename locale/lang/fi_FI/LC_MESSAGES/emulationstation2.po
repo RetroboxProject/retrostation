@@ -730,6 +730,12 @@ msgstr ""
 msgid "Unknown"
 msgstr "Tuntematon"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -740,6 +746,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1061,6 +1070,45 @@ msgstr "PARITA BLUETOOTH-LAITE"
 msgid "PAIR"
 msgstr "PARITA"
 
+msgid "CHOOSE"
+msgstr "VALITSE"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr ""
+
+msgid "SELECT"
+msgstr "VALITSE"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr ""
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr ""
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "PELIKOKOELMAN ASETUKSET"
 
@@ -1193,34 +1241,16 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CHOOSE"
-msgstr "VALITSE"
-
-msgid "SELECT"
-msgstr "VALITSE"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr ""
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
-
-msgid "CONTROLLER SETTINGS"
-msgstr "OHJAIMEN ASETUKSET"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "OHJAIMEN JA BLUETOOTH ASETUKSET"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr ""
-
-msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
 #, c-format
@@ -1345,11 +1375,14 @@ msgstr ""
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr ""
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "YHDISTÄ BLUETOOTH-OHJAIMET AUTOMAATTISESTI"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr ""
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "YHDISTÄ BLUETOOTH-LAITE AUTOMAATTISESTI"
@@ -1363,6 +1396,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "OHJAA EMULATIONSTATIONIA PELKÄLLÄ OHJAUSSAUVALLA"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1373,12 +1412,6 @@ msgid "GUN MOVE TOLERENCE"
 msgstr ""
 
 msgid "DISPLAY OPTIONS"
-msgstr ""
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
 msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
@@ -1459,6 +1492,9 @@ msgstr "oletus"
 msgid "NOT CONNECTED"
 msgstr "EI YHDISTETTY"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "OHJAIMEN ASETUKSET"
+
 msgid "SETTINGS"
 msgstr "ASETUKSET"
 
@@ -1470,6 +1506,12 @@ msgid ""
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
 "SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+
+msgid "CONTROLLERS PRIORITY"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
@@ -1722,6 +1764,21 @@ msgstr ""
 msgid "RIGHT"
 msgstr ""
 
+msgid "NO GAMEPADS DETECTED"
+msgstr ""
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr ""
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr ""
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "TÄLLÄ HETKELLÄ LATAUSJONOSSA"
 
@@ -1752,21 +1809,6 @@ msgstr "YLÄTASON KANSION"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "KUVAKAAPPAUSTEN KANSION"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr ""
-
-msgid "ZOOM OUT"
-msgstr ""
 
 msgid "GAME MEDIA"
 msgstr "PELIN VIDEO"
@@ -2160,6 +2202,143 @@ msgstr "SISÄLLETYT JÄRJESTELMÄT"
 msgid "MOVE"
 msgstr ""
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "POHJOINEN"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "ETELÄ"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "ITÄ"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "LÄNSI"
+
+msgctxt "joystick"
+msgid "START"
+msgstr ""
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "RISTIOHJAIN YLÖS"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "RISTIOHJAIN ALAS"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "RISTIOHJAIN VASEMALLE"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "RISTIOHJAIN OIKEALLE"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "VASEN ANALOGINEN YLÖS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "VASEN ANALOGINEN ALAS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "VASEN ANALOGINEN VASEMALLE"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "VASEN ANALOGINEN OIKEALLE"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "OIKEA ANALOGINEN YLÖS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "VASEN ANALOGINEN ALAS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "VASEN ANALOGINEN VASEMALLE"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "VASEN ANALOGINEN OIKEALLE"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr ""
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr ""
+
+msgid "KEYBOARD"
+msgstr ""
+
+msgid "CEC"
+msgstr ""
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr ""
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+
+msgid "SET SELECT AS HOTKEY"
+msgstr ""
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr ""
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr ""
+
+msgid "-NOT DEFINED-"
+msgstr ""
+
+msgid "ALREADY TAKEN"
+msgstr ""
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2490,11 +2669,14 @@ msgstr ""
 msgid "UPDATES & DOWNLOADS"
 msgstr "PÄIVITYKSET JA LATAUKSET"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "JÄRJESTELMÄN ASETUKSET"
 
-msgid "INFORMATION"
-msgstr "JÄRJESTELMÄN TIEDOT"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "AVAA KÄYTTÖLIITTYMÄTILA"
@@ -2518,6 +2700,9 @@ msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
 msgid "REALLY UPDATE GAMELISTS?"
+msgstr ""
+
+msgid "HOME"
 msgstr ""
 
 msgid "GO TO HOME"
@@ -2940,6 +3125,9 @@ msgstr "WI-FI:N SALASANA"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "JÄRJESTELMÄN TIEDOT"
+
 msgid "IP ADDRESS"
 msgstr "IP-OSOITE"
 
@@ -3023,6 +3211,17 @@ msgstr ""
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "OTA KÄYTTÖÖN VIDEOIDEN ESIKATSELUN ÄÄNI"
+
+msgid "AUDIO OUTPUT"
+msgstr "ÄÄNEN ULOSTULO"
+
+msgid "AUDIO PROFILE"
+msgstr "ÄÄNIPROFIILI"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Saatavilla olevat asetukset voivat muuttua riippuen nykyisestä äänen "
+"ulostulosta."
 
 msgid "ACCOUNT"
 msgstr ""
@@ -3233,9 +3432,6 @@ msgid ""
 "filename to use."
 msgstr ""
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3254,6 +3450,12 @@ msgstr "KÄYTTÖLIITTYMÄ"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "KARUSELLI SIIRTYMÄT"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "PIILOTA EMULATIONSTATION KUN PELIÄ AJETAAN"
@@ -3325,6 +3527,18 @@ msgstr ""
 msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
+msgstr ""
+
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
 msgstr ""
 
 msgid "SELECT YOUR TIME ZONE"
@@ -3401,17 +3615,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr ""
-
-msgid "AUDIO OUTPUT"
-msgstr "ÄÄNEN ULOSTULO"
-
-msgid "AUDIO PROFILE"
-msgstr "ÄÄNIPROFIILI"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Saatavilla olevat asetukset voivat muuttua riippuen nykyisestä äänen "
-"ulostulosta."
 
 msgid "HDR"
 msgstr ""
@@ -3515,11 +3718,17 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "JÄRJESTELMÄ"
-
 msgid "VIEW USER MANUAL"
 msgstr "NÄYTÄ OHJEKIRJA"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "ALUSTA LAITE"
@@ -4001,9 +4210,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4014,9 +4220,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4666,6 +4869,9 @@ msgstr "JÄRJESTELMÄN LEVYN KÄYTTÖ"
 msgid "DISK USAGE"
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "JÄRJESTELMÄ"
+
 msgid "VIDEO DRIVER"
 msgstr "VIDEOAJURI"
 
@@ -4678,7 +4884,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5114,9 +5320,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5464,9 +5667,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Täysi"
 
@@ -5678,9 +5878,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "CHANGE"
-msgstr ""
-
 msgid "MOVE CURSOR"
 msgstr ""
 
@@ -5688,172 +5885,6 @@ msgid "EDIT"
 msgstr ""
 
 msgid "MUTED"
-msgstr ""
-
-msgid "WELCOME"
-msgstr ""
-
-msgid "CONFIGURE INPUT"
-msgstr "MÄÄRITTELE SYÖTE"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "NO GAMEPADS DETECTED"
-msgstr ""
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr ""
-
-msgid "PRESS ESC TO CANCEL."
-msgstr ""
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr ""
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "POHJOINEN"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "ETELÄ"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "ITÄ"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "LÄNSI"
-
-msgctxt "joystick"
-msgid "START"
-msgstr ""
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "RISTIOHJAIN YLÖS"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "RISTIOHJAIN ALAS"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "RISTIOHJAIN VASEMALLE"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "RISTIOHJAIN OIKEALLE"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "VASEN ANALOGINEN YLÖS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "VASEN ANALOGINEN ALAS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "VASEN ANALOGINEN VASEMALLE"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "VASEN ANALOGINEN OIKEALLE"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "OIKEA ANALOGINEN YLÖS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "VASEN ANALOGINEN ALAS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "VASEN ANALOGINEN VASEMALLE"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "VASEN ANALOGINEN OIKEALLE"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr ""
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr ""
-
-msgid "CONFIGURING"
-msgstr ""
-
-msgid "KEYBOARD"
-msgstr ""
-
-msgid "CEC"
-msgstr ""
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr ""
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr ""
-
-msgid "-NOT DEFINED-"
-msgstr ""
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-
-msgid "SET SELECT AS HOTKEY"
-msgstr ""
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr ""
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "PRESS ANYTHING"
-msgstr ""
-
-msgid "ALREADY TAKEN"
 msgstr ""
 
 msgid "DISCARD CHANGES"
@@ -5916,6 +5947,12 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekuntti sitten"
 msgstr[1] "%d sekunttia sitten"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "OHJAIMEN JA BLUETOOTH ASETUKSET"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "MÄÄRITTELE SYÖTE"
 
 #~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
 #~ msgstr "VALITSE SISÄLTÖÄ ASENNETTAVAKSI/POISTETTAVAKSI"

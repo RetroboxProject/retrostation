@@ -734,6 +734,12 @@ msgstr "Coleções"
 msgid "Unknown"
 msgstr "Desconhecido"
 
+msgid "WI-FI"
+msgstr "WI-FI"
+
+msgid "ETHERNET"
+msgstr "ETHERNET"
+
 msgid "OPERATING SYSTEM"
 msgstr "SISTEMA OPERATIVO"
 
@@ -745,6 +751,9 @@ msgstr "NOME"
 
 msgid "DRIVER"
 msgstr "CONTROLADOR"
+
+msgid "NETWORK"
+msgstr "REDE"
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
 msgstr "NÃO FOI POSSÍVEL ABRIR O SELETOR DO ANDROID"
@@ -1074,6 +1083,45 @@ msgstr "EMPARELHAR DISPOSITIVO BLUETOOTH"
 msgid "PAIR"
 msgstr "EMPARELHAR"
 
+msgid "CHOOSE"
+msgstr "ESCOLHE"
+
+msgid "MONTH"
+msgstr "MÊS"
+
+msgid "DECADE"
+msgstr "DÉCADA"
+
+msgid "ZOOM IN"
+msgstr "AMPLIAR ZOOM"
+
+msgid "SELECT"
+msgstr "SELECIONAR"
+
+msgid "GO"
+msgstr "IR"
+
+msgid "ZOOM OUT"
+msgstr "REDUZIR ZOOM"
+
+msgid "TIME"
+msgstr "HORA"
+
+msgid "HOURS"
+msgstr "HORAS"
+
+msgid "MINUTES"
+msgstr "MINUTOS"
+
+msgid "SECONDS"
+msgstr "SEGUNDOS"
+
+msgid "CHANGE"
+msgstr "MODIFICAR"
+
+msgid "TYPE"
+msgstr "ESCREVER"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "DEFINIÇÕES DA COLEÇÃO DE JOGOS"
 
@@ -1206,35 +1254,17 @@ msgstr "EM DIRETO"
 msgid "CONTROL CENTER"
 msgstr "CENTRO DE CONTROLO"
 
-msgid "CHOOSE"
-msgstr "ESCOLHE"
-
-msgid "SELECT"
-msgstr "SELECIONAR"
-
 msgid "CONNECT A CONTROLLER"
 msgstr "LIGA UM COMANDO"
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr "OU TOCA NO ECRÃ PARA CONTINUAR SEM COMANDO"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr "OS BLUETOOTH EMPARELHAM-SE SOZINHOS: PÕE-NOS EM MODO DE EMPARELHAMENTO"
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr "OU TOCA NO ECRÃ PARA CONTINUAR SEM COMANDO"
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
 msgstr "OU CARREGA EM QUALQUER TECLA PARA CONTINUAR SEM COMANDO"
-
-msgid "CONTROLLER SETTINGS"
-msgstr "DEFINIÇÕES DO COMANDO"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "DEFINIÇÕES COMANDOS & BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORIDADE DOS COMANDOS"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ATRIBUIÇÕES DO JOGADOR"
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1358,11 +1388,14 @@ msgstr "DEFINIÇÕES RATO/PISTOLA DO STEAMDECK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "LIGAR BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "EMPARELHAR COMANDOS BLUETOOTH AUTOMATICAMENTE"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr "DEFINIÇÕES DE BLUETOOTH"
+
+msgid "ENABLE BLUETOOTH"
+msgstr "LIGAR BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "EMPARELHAR UM DISPOSITIVO BLUETOOTH MANUALMENTE"
@@ -1375,6 +1408,12 @@ msgstr "O que fazem os botões no frontend e por onde começa."
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "EMULATIONSTATION APENAS COM O PRIMEIRO COMANDO"
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr "PEDIR UM COMANDO QUANDO NÃO HÁ NENHUM"
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr "Desliga para usares o teclado, o rato ou o ecrã tátil"
 
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "O ANALÓGICO DIREITO ALTERA O VOLUME"
@@ -1389,12 +1428,6 @@ msgstr "TOLERÂNCIA NO MOVIMENTO DA ARMA"
 
 msgid "DISPLAY OPTIONS"
 msgstr "OPÇÕES DE EXIBIÇÃO"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr "PEDIR UM COMANDO QUANDO NÃO HÁ NENHUM"
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr "Desliga para usares o teclado, o rato ou o ecrã tátil"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "MOSTRAR NOTIFICAÇÕES DO COMANDO"
@@ -1474,6 +1507,9 @@ msgstr "predefinição"
 msgid "NOT CONNECTED"
 msgstr "DESCONECTADO"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "DEFINIÇÕES DO COMANDO"
+
 msgid "SETTINGS"
 msgstr "DEFINIÇÕES"
 
@@ -1490,6 +1526,12 @@ msgstr ""
 "RÓTULO. SE NÃO TIVERES UM BOTÃO ESPECIAL PARA HOTKEY, USA O SELECT. PARA "
 "SALTAR OS BOTÕES OU ANALÓGICOS QUE NÃO TENS, MANTÉM QUALQUER BOTÃO "
 "PRESSIONADO. QUANDO ACABARES, CARREGA NO BOTÃO SUL PARA CONFIRMAR."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "PRIORIDADE DOS COMANDOS"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ATRIBUIÇÕES DO JOGADOR"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr "NÃO DISPONÍVEL COM UM JOGO ABERTO"
@@ -1741,6 +1783,21 @@ msgstr "ESQUERDA"
 msgid "RIGHT"
 msgstr "DIREITA"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "NENHUM COMANDO DETECTADO"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i COMANDO DETECTADO"
+msgstr[1] "%i COMANDOS DETECTADOS"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "MANTÉM UM BOTÃO DO COMANDO PRESSIONADO PARA O CONFIGURAR."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "CARREGA EM ESC OU NA TECLA DE ATALHO PARA CANCELAR."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "EM LISTA DE TRANSFERÊNCIAS"
 
@@ -1771,21 +1828,6 @@ msgstr "PASTA PRINCIPAL"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "PASTA DE CAPTURAS DE ECRÃ"
-
-msgid "MONTH"
-msgstr "MÊS"
-
-msgid "DECADE"
-msgstr "DÉCADA"
-
-msgid "GO"
-msgstr "IR"
-
-msgid "ZOOM IN"
-msgstr "AMPLIAR ZOOM"
-
-msgid "ZOOM OUT"
-msgstr "REDUZIR ZOOM"
 
 msgid "GAME MEDIA"
 msgstr "MEDIA DE JOGO"
@@ -2188,6 +2230,145 @@ msgstr "SISTEMAS INCLUÍDOS"
 msgid "MOVE"
 msgstr "MOVER"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "NORTE"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "SUL"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "ESTE"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "OESTE"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "DIRECIONAL CIMA"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "DIRECIONAL BAIXO"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "DIRECIONAL ESQUERDA"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "DIRECIONAL DIREITA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "ANALÓGICO ESQUERDO - CIMA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "ANALÓGICO ESQUERDO - BAIXO"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "ANALÓGICO ESQUERDO - ESQUERDA"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "ANALÓGICO ESQUERDO - DIREITA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "ANALÓGICO DIREITO - CIMA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "ANALÓGICO DIREITO - BAIXO"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "ANALÓGICO DIREITO - ESQUERDA"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "ANALÓGICO DIREITO - DIREITA"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "SUPERIOR ESQUERDO"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "SUPERIOR DIREITO"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "GATILHO ESQUERDO"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "GATILHO DIREITO"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "PRESSAO ANALÓGICO ESQUERDO"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "PRESSAO ANALÓGICO DIREITO"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "TECLA DE ATALHO"
+
+msgid "KEYBOARD"
+msgstr "TECLADO"
+
+msgid "CEC"
+msgstr "HDMI-CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr "CONFIGURAR %s"
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "COMANDO %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"NENHUM BOTÃO DA TECLA DE ATALHO FOI ATRIBUÍDO. ISTO É NECESSÁRIO PARA SAIR "
+"DOS JOGOS COM UM COMANDO. QUERES USAR O BOTÃO SELECT COMO TECLA DE ATALHO?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "DEFINIR O BOTÃO SELECT COMO TECLA DE ATALHO"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "NÃO ATRIBUIR TECLA DE ATALHO"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr "PREME ALGO (MANTÉM PARA IGNORAR)"
+
+msgid "PRESS ANYTHING"
+msgstr "CARREGA EM QUALQUER BOTÃO"
+
+msgid "-NOT DEFINED-"
+msgstr "-NÃO DEFINIDO-"
+
+msgid "ALREADY TAKEN"
+msgstr "BOTÃO JÁ CONFIGURADO"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr "INSTALAR NO ARMAZENAMENTO INTERNO"
 
@@ -2529,11 +2710,14 @@ msgstr "CONTAS"
 msgid "UPDATES & DOWNLOADS"
 msgstr "ATUALIZAÇÕES & TRANSFERÊNCIAS"
 
+msgid "GENERAL SETTINGS"
+msgstr "DEFINIÇÕES GERAIS"
+
 msgid "SYSTEM SETTINGS"
 msgstr "DEFINIÇÕES DO SISTEMA"
 
-msgid "INFORMATION"
-msgstr "INFORMAÇÃO"
+msgid "ABOUT"
+msgstr "ACERCA DE"
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "DESBLOQUEAR O MODO DE INTERFACE DO UTILIZADOR"
@@ -2558,6 +2742,9 @@ msgstr "PROCURA EM EXECUÇÃO. QUERES INTERROMPÊ-LA?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "QUERES ATUALIZAR A LISTA DE JOGOS?"
+
+msgid "HOME"
+msgstr "HOME"
 
 msgid "GO TO HOME"
 msgstr "IR PARA O HOME"
@@ -2984,6 +3171,9 @@ msgstr "SENHA DO WIFI"
 msgid "USE"
 msgstr "USAR"
 
+msgid "INFORMATION"
+msgstr "INFORMAÇÃO"
+
 msgid "IP ADDRESS"
 msgstr "ENDEREÇO IP"
 
@@ -3067,6 +3257,15 @@ msgstr "ATIVAR SOM DE NAVEGAÇÃO"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ATIVAR SOM DE VÍDEOS DE PRÉ-VISUALIZAÇÃO"
+
+msgid "AUDIO OUTPUT"
+msgstr "SAÍDA DE ÁUDIO"
+
+msgid "AUDIO PROFILE"
+msgstr "PERFIL DE ÁUDIO"
+
+msgid "Available options can change depending on current audio output."
+msgstr "Opções disponíveis podem mudar dependendo da saída de áudio atual."
 
 msgid "ACCOUNT"
 msgstr "CONTA"
@@ -3284,9 +3483,6 @@ msgstr ""
 "Se nenhuma imagem for especificada na lista de jogos, tenta encontrar uma "
 "com o mesmo nome de ficheiro."
 
-msgid "HOME"
-msgstr "HOME"
-
 msgid "HOME VIEW"
 msgstr "VISTA HOME"
 
@@ -3306,6 +3502,12 @@ msgstr "INTERFACE DO UTILIZADOR"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "ANIMAÇÃO DE TRANSIÇÃO CARROSSEL"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr "TEXTO DA DIREITA PARA A ESQUERDA"
+
+msgid "With any language, not only with those that are written that way."
+msgstr "Com qualquer idioma, não só com os que se escrevem assim."
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "OCULTAR EMULATIONSTATION AO EXECUTAR UM JOGO"
@@ -3385,6 +3587,18 @@ msgstr ""
 "Escolhe a disposição física do teclado. Pode ser necessário reiniciar para "
 "que a alteração tenha pleno efeito."
 
+msgid "DATE AND TIME"
+msgstr "DATA E HORA"
+
+msgid "SET AUTOMATICALLY"
+msgstr "ACERTO AUTOMÁTICO"
+
+msgid "From the internet, whenever there is a connection."
+msgstr "A partir da internet, sempre que houver ligação."
+
+msgid "DATE"
+msgstr "DATA"
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "ESCOLHE O TEU FUSO HORÁRIO"
 
@@ -3462,15 +3676,6 @@ msgstr "Muda a resolução do ecrã. A sessão é reiniciada para a aplicar."
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Defina a resolução do monitor para o emulationstation."
-
-msgid "AUDIO OUTPUT"
-msgstr "SAÍDA DE ÁUDIO"
-
-msgid "AUDIO PROFILE"
-msgstr "PERFIL DE ÁUDIO"
-
-msgid "Available options can change depending on current audio output."
-msgstr "Opções disponíveis podem mudar dependendo da saída de áudio atual."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3579,11 +3784,17 @@ msgstr ""
 "Desativar as mitigações pode melhorar o desempenho em alguns sistemas, à "
 "custa de reduzir a proteção contra determinadas vulnerabilidades do CPU."
 
-msgid "SYSTEM"
-msgstr "SISTEMA"
-
 msgid "VIEW USER MANUAL"
 msgstr "VISUALIZAR MANUAL DO UTILIZADOR"
+
+msgid "CONNECTIONS"
+msgstr "LIGAÇÕES"
+
+msgid "SCREEN"
+msgstr "ECRÃ"
+
+msgid "REGION AND KEYBOARD"
+msgstr "REGIÃO E TECLADO"
 
 msgid "FORMAT DEVICE"
 msgstr "FORMATAR DISPOSITIVO"
@@ -4080,9 +4291,6 @@ msgstr "A LIGAÇÃO FALHOU"
 msgid "NO CABLE"
 msgstr "SEM CABO"
 
-msgid "WI-FI"
-msgstr "WI-FI"
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr "NÃO FOI ENCONTRADO NENHUM ADAPTADOR WI-FI"
 
@@ -4094,9 +4302,6 @@ msgstr "REDE LIGADA"
 
 msgid "AVAILABLE NETWORKS"
 msgstr "REDES DISPONÍVEIS"
-
-msgid "ETHERNET"
-msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
 msgstr "NÃO FOI ENCONTRADO NENHUM ADAPTADOR ETHERNET"
@@ -4772,6 +4977,9 @@ msgstr "DISCO DO SISTEMA"
 msgid "DISK USAGE"
 msgstr "USO DO DISCO"
 
+msgid "SYSTEM"
+msgstr "SISTEMA"
+
 msgid "VIDEO DRIVER"
 msgstr "DRIVER DE VÍDEO"
 
@@ -4784,8 +4992,8 @@ msgstr "CARREGA MAIS 3 VEZES PARA MOSTRAR AS OPÇÕES DE PROGRAMADOR"
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr "AS OPÇÕES DE PROGRAMADOR ESTÃO ESCONDIDAS"
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr "AS OPÇÕES DE PROGRAMADOR JÁ ESTÃO NAS DEFINIÇÕES DO SISTEMA"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
+msgstr "AS OPÇÕES DE PROGRAMADOR ESTÃO AGORA NAS DEFINIÇÕES GERAIS"
 
 msgid "THEMES DOWNLOADER"
 msgstr "TRANSFERÊNCIA DE TEMAS"
@@ -5224,9 +5432,6 @@ msgstr "APAGAR ESTA CAPTURA?"
 msgid "GROUP BY"
 msgstr "AGRUPAR POR"
 
-msgid "DATE"
-msgstr "DATA"
-
 msgid "GO TO DATE"
 msgstr "IR PARA A DATA"
 
@@ -5574,9 +5779,6 @@ msgstr "REGISTO: %s"
 msgid "TYPE FOR THE INSTALLER"
 msgstr "ESCREVE PARA O INSTALADOR"
 
-msgid "TYPE"
-msgstr "ESCREVER"
-
 msgid "Full"
 msgstr "Completo"
 
@@ -5791,9 +5993,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i SELECIONADO"
 msgstr[1] "%i SELECIONADOS"
 
-msgid "CHANGE"
-msgstr "MODIFICAR"
-
 msgid "MOVE CURSOR"
 msgstr "MOVER CURSOR"
 
@@ -5802,174 +6001,6 @@ msgstr "EDITAR"
 
 msgid "MUTED"
 msgstr "SEM SOM"
-
-msgid "WELCOME"
-msgstr "BEM-VINDO"
-
-msgid "CONFIGURE INPUT"
-msgstr "CONFIGURAÇÃO DOS COMANDOS"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i COMANDO DETECTADO"
-msgstr[1] "%i COMANDOS DETECTADOS"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "NENHUM COMANDO DETECTADO"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "MANTÉM UM BOTÃO DO COMANDO PRESSIONADO PARA O CONFIGURAR."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "CARREGA EM ESC PARA CANCELAR."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "CARREGA EM ESC OU NA TECLA DE ATALHO PARA CANCELAR."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "NORTE"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "SUL"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "ESTE"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "OESTE"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "DIRECIONAL CIMA"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "DIRECIONAL BAIXO"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "DIRECIONAL ESQUERDA"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "DIRECIONAL DIREITA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "ANALÓGICO ESQUERDO - CIMA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "ANALÓGICO ESQUERDO - BAIXO"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "ANALÓGICO ESQUERDO - ESQUERDA"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "ANALÓGICO ESQUERDO - DIREITA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "ANALÓGICO DIREITO - CIMA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "ANALÓGICO DIREITO - BAIXO"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "ANALÓGICO DIREITO - ESQUERDA"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "ANALÓGICO DIREITO - DIREITA"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "SUPERIOR ESQUERDO"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "SUPERIOR DIREITO"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "GATILHO ESQUERDO"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "GATILHO DIREITO"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "PRESSAO ANALÓGICO ESQUERDO"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "PRESSAO ANALÓGICO DIREITO"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "TECLA DE ATALHO"
-
-msgid "CONFIGURING"
-msgstr "CONFIGURAÇÃO"
-
-msgid "KEYBOARD"
-msgstr "TECLADO"
-
-msgid "CEC"
-msgstr "HDMI-CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "COMANDO %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "SEGURE QUALQUER BOTÃO PARA SALTAR"
-
-msgid "-NOT DEFINED-"
-msgstr "-NÃO DEFINIDO-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"NENHUM BOTÃO DA TECLA DE ATALHO FOI ATRIBUÍDO. ISTO É NECESSÁRIO PARA SAIR "
-"DOS JOGOS COM UM COMANDO. QUERES USAR O BOTÃO SELECT COMO TECLA DE ATALHO?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "DEFINIR O BOTÃO SELECT COMO TECLA DE ATALHO"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "NÃO ATRIBUIR TECLA DE ATALHO"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "PRESSIONE POR %i SEG PARA SALTAR"
-msgstr[1] "PRESSIONE POR %i SEGS PARA SALTAR"
-
-msgid "PRESS ANYTHING"
-msgstr "CARREGA EM QUALQUER BOTÃO"
-
-msgid "ALREADY TAKEN"
-msgstr "BOTÃO JÁ CONFIGURADO"
 
 msgid "DISCARD CHANGES"
 msgstr "DESCARTAR MODIFICAÇÕES"
@@ -6031,6 +6062,33 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d segundo atrás"
 msgstr[1] "%d segundos atrás"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "DEFINIÇÕES COMANDOS & BLUETOOTH"
+
+#~ msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+#~ msgstr "AS OPÇÕES DE PROGRAMADOR JÁ ESTÃO NAS DEFINIÇÕES DO SISTEMA"
+
+#~ msgid "WELCOME"
+#~ msgstr "BEM-VINDO"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "CONFIGURAÇÃO DOS COMANDOS"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "CARREGA EM ESC PARA CANCELAR."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "CONFIGURAÇÃO"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "SEGURE QUALQUER BOTÃO PARA SALTAR"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "PRESSIONE POR %i SEG PARA SALTAR"
+#~ msgstr[1] "PRESSIONE POR %i SEGS PARA SALTAR"
 
 #~ msgid "To know how long a game was played and whether it is still open"
 #~ msgstr "Para saber quanto tempo se jogou um jogo e se ainda está aberto"

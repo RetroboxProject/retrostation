@@ -728,6 +728,12 @@ msgstr "Koleksi"
 msgid "Unknown"
 msgstr "Tidak dikenal"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -738,6 +744,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1059,6 +1068,45 @@ msgstr "PASANGKAN PERANGKAT BLUETOOTH"
 msgid "PAIR"
 msgstr "PASANGKAN"
 
+msgid "CHOOSE"
+msgstr "PILIH"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "PERBESAR"
+
+msgid "SELECT"
+msgstr "PILIH"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "PERKECIL"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "UBAH"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "PENGATURAN KOLEKSI GAME"
 
@@ -1191,35 +1239,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "PUSAT KONTROL"
 
-msgid "CHOOSE"
-msgstr "PILIH"
-
-msgid "SELECT"
-msgstr "PILIH"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "PENGATURAN CONTROLLER"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "PENGATURAN CONTROLLER & BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITAS KONTROLER"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "TUGAS PEMAIN"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1343,11 +1373,14 @@ msgstr "PENGATURAN MOUSE/PISTOL STEAMDECK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "NYALAKAN BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "PASANGKAN PAD BLUETOOTH SECARA OTOMATIS"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "NYALAKAN BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "PASANGKAN PERANGKAT BLUETOOTH SECARA MANUAL"
@@ -1360,6 +1393,12 @@ msgstr ""
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "KONTROL EMULATIONSTATION DENGAN JOYSTICK PERTAMA"
+
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
 
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "STIK ANALOG KANAN UNTUK MENGUBAH VOLUME"
@@ -1374,12 +1413,6 @@ msgstr "TOLERANSI GUN MOVE"
 
 msgid "DISPLAY OPTIONS"
 msgstr "TAMPILAN PILIHAN"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "TAMPILKAN NOTIFIKASI KONTROLER"
@@ -1459,6 +1492,9 @@ msgstr "standar"
 msgid "NOT CONNECTED"
 msgstr "TIDAK TERHUBUNG"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "PENGATURAN CONTROLLER"
+
 msgid "SETTINGS"
 msgstr "PENGATURAN"
 
@@ -1475,6 +1511,12 @@ msgstr ""
 "LABELNYA. BILA TIDAK ADA TOMBOL KHUSUS (HOTKEY), GUNAKAN TOMBOL 'SELECT'. "
 "LEWATI TOMBOL/STICKS YANG TIDAK TERSEDIA DENGAN MENAHAN TOMBOL APAPUN. TEKAN "
 "TOMBOL SELATAN(BAWAH) UNTUK KONFIRMASI KETIKA SELESAI."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "PRIORITAS KONTROLER"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "TUGAS PEMAIN"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1726,6 +1768,20 @@ msgstr "KIRI"
 msgid "RIGHT"
 msgstr "KANAN"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "TIDAK, GAMEPAD TIDAK TERDETEKSI"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i GAMEPAD TERDETEKSI"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "TAHAN TOMBOL DI PERANGKATMU UNTUK KONFIGURASI."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "TEKAN ESC ATAU HOTKEY UNTUK BATAL."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "SEDANG ANTRI MENGUNDUH"
 
@@ -1756,21 +1812,6 @@ msgstr "FOLDER ROOT"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "FOLDER TANGKAPAN LAYAR"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "PERBESAR"
-
-msgid "ZOOM OUT"
-msgstr "PERKECIL"
 
 msgid "GAME MEDIA"
 msgstr "MEDIA GAME"
@@ -2167,6 +2208,145 @@ msgstr "SISTEM TERMASUK"
 msgid "MOVE"
 msgstr "PINDAH"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "UTARA / ATAS"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "SELATAN / BAWAH"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "TIMUR / KANAN"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "BARAT / KIRI"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD ATAS"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD BAWAH"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD KIRI"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD KANAN"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "ANALOG KIRI- ATAS"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "ANALOG KIRI- BAWAH"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "ANALOG KIRI- KIRI"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "ANALOG KIRI- KANAN"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "ANALOG KANAN- ATAS"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "ANALOG KANAN- BAWAH"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "ANALOG KANAN, KIRI"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "ANALOG KANAN, KANAN"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "BAHU TANGAN KANAN-(R1)"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "BAHU TANGAN KANAN-(R1)"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "PEMICU KIRI-(L2)"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "PEMICU KANAN-(R2)"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "STIK KIRI TEKAN-(L3)"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "STIK KANAN TEKAN-(R3)"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "HOTKEY"
+
+msgid "KEYBOARD"
+msgstr "KEYBOARD"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "GAMEPAD %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"TIDAK ADA TOMBOL HOTKEY YANG DIPILIH. HOTKEY DIPERLUKAN UNTUK KELUAR GAME "
+"DENGAN KONTROLER. GUNAKAN TOMBOL SELECT SEBAGAI HOTKEY?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "PILIH SELECT SEBAGAI HOTKEY"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "JANGAN MASUKAN HOTKEY"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "TEKAN APA SAJA"
+
+msgid "-NOT DEFINED-"
+msgstr "-TIDAK TERDEFINISI-"
+
+msgid "ALREADY TAKEN"
+msgstr "SUDAH DIGUNAKAN"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2497,11 +2677,14 @@ msgstr "AKUN"
 msgid "UPDATES & DOWNLOADS"
 msgstr "PEMBARUAN & UNDUHAN"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "PENGATURAN SISTEM"
 
-msgid "INFORMATION"
-msgstr "INFORMASI"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "BUKA MODE ANTARMUKA PENGGUNA"
@@ -2526,6 +2709,9 @@ msgstr "SCRAPER SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENERAN UPDATE LISTGAME?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2948,6 +3134,9 @@ msgstr "PASSWORD WI-FI"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "INFORMASI"
+
 msgid "IP ADDRESS"
 msgstr "ALAMAT IP"
 
@@ -3031,6 +3220,16 @@ msgstr "AKTIFKAN SUARA NAVIGASI"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "AKTIFKAN AUDIO PREVIEW VIDEO"
+
+msgid "AUDIO OUTPUT"
+msgstr "KELUARAN AUDIO"
+
+msgid "AUDIO PROFILE"
+msgstr "PROFIL AUDIO"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Pilihan yang tersedia dapat berubah tergantung pada output audio saat ini."
 
 msgid "ACCOUNT"
 msgstr "AKUN"
@@ -3243,9 +3442,6 @@ msgstr ""
 "Jika tidak ada gambar tertentu dalam daftar game, coba cari media bernama "
 "sama untuk digunakan."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3264,6 +3460,12 @@ msgstr "ANTARMUKA PENGGUNA"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "TRANSISI CAROUSEL"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "SEMBUNYIKAN EMULATIONSTATION SAAT MENJALANKAN GAME"
@@ -3341,6 +3543,18 @@ msgstr ""
 "Pilih tata letak fisik keyboard. Mulai ulang (reboot) mungkin diperlukan "
 "agar perubahan diterapkan sepenuhnya."
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "PILIH ZONA WAKTU ANDA"
 
@@ -3414,16 +3628,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Atur resolusi layar emulationstation."
-
-msgid "AUDIO OUTPUT"
-msgstr "KELUARAN AUDIO"
-
-msgid "AUDIO PROFILE"
-msgstr "PROFIL AUDIO"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Pilihan yang tersedia dapat berubah tergantung pada output audio saat ini."
 
 msgid "HDR"
 msgstr ""
@@ -3529,11 +3733,17 @@ msgstr ""
 "Mematikan mitigasi dapat meningkatkan kinerja pada beberapa sistem,namun "
 "mengurangi perlindungan terhadap kerentanan CPU tertentu."
 
-msgid "SYSTEM"
-msgstr "SISTEM"
-
 msgid "VIEW USER MANUAL"
 msgstr "LIHAT PANDUAN PENGGUNA"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "FORMAT PERANGKAT"
@@ -4017,9 +4227,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4030,9 +4237,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4686,6 +4890,9 @@ msgstr "PENGGUNAAN DISK SISTEM"
 msgid "DISK USAGE"
 msgstr "PENGGUNAAN DISK"
 
+msgid "SYSTEM"
+msgstr "SISTEM"
+
 msgid "VIDEO DRIVER"
 msgstr "DRIVER VIDEO"
 
@@ -4698,7 +4905,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5134,9 +5341,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5479,9 +5683,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Penuh"
 
@@ -5693,9 +5894,6 @@ msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "%i DIPILIH"
 
-msgid "CHANGE"
-msgstr "UBAH"
-
 msgid "MOVE CURSOR"
 msgstr "GERAK KURSOR"
 
@@ -5704,172 +5902,6 @@ msgstr "UBAH"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "SELAMAT DATANG"
-
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGURASI INPUT"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i GAMEPAD TERDETEKSI"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "TIDAK, GAMEPAD TIDAK TERDETEKSI"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "TAHAN TOMBOL DI PERANGKATMU UNTUK KONFIGURASI."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "TEKAN ESC UNTUK BATAL."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "TEKAN ESC ATAU HOTKEY UNTUK BATAL."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "UTARA / ATAS"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "SELATAN / BAWAH"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "TIMUR / KANAN"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "BARAT / KIRI"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD ATAS"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD BAWAH"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD KIRI"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD KANAN"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "ANALOG KIRI- ATAS"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "ANALOG KIRI- BAWAH"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "ANALOG KIRI- KIRI"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "ANALOG KIRI- KANAN"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "ANALOG KANAN- ATAS"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "ANALOG KANAN- BAWAH"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "ANALOG KANAN, KIRI"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "ANALOG KANAN, KANAN"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "BAHU TANGAN KANAN-(R1)"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "BAHU TANGAN KANAN-(R1)"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "PEMICU KIRI-(L2)"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "PEMICU KANAN-(R2)"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "STIK KIRI TEKAN-(L3)"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "STIK KANAN TEKAN-(R3)"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "HOTKEY"
-
-msgid "CONFIGURING"
-msgstr "MENGKONFIGURASI"
-
-msgid "KEYBOARD"
-msgstr "KEYBOARD"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "GAMEPAD %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "TAHAN TOMBOL APAPUN UNTUK LEWATI"
-
-msgid "-NOT DEFINED-"
-msgstr "-TIDAK TERDEFINISI-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"TIDAK ADA TOMBOL HOTKEY YANG DIPILIH. HOTKEY DIPERLUKAN UNTUK KELUAR GAME "
-"DENGAN KONTROLER. GUNAKAN TOMBOL SELECT SEBAGAI HOTKEY?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "PILIH SELECT SEBAGAI HOTKEY"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "JANGAN MASUKAN HOTKEY"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "TAHAN %i UNTUK LEWATI"
-
-msgid "PRESS ANYTHING"
-msgstr "TEKAN APA SAJA"
-
-msgid "ALREADY TAKEN"
-msgstr "SUDAH DIGUNAKAN"
 
 msgid "DISCARD CHANGES"
 msgstr "BATALKAN PERUBAHAN"
@@ -5926,6 +5958,29 @@ msgstr[0] "%d menit lalu"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "PENGATURAN CONTROLLER & BLUETOOTH"
+
+#~ msgid "WELCOME"
+#~ msgstr "SELAMAT DATANG"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "KONFIGURASI INPUT"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "TEKAN ESC UNTUK BATAL."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "MENGKONFIGURASI"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "TAHAN TOMBOL APAPUN UNTUK LEWATI"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "TAHAN %i UNTUK LEWATI"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "PILIH SISTEM CEPAT"

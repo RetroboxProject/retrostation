@@ -727,6 +727,12 @@ msgstr "Συλλογες"
 msgid "Unknown"
 msgstr "Aγνωστο"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -737,6 +743,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1058,6 +1067,45 @@ msgstr "ΖΕΥΞΗ ΣΥΣΚΕΥΗΣ BLUETOOTH"
 msgid "PAIR"
 msgstr ""
 
+msgid "CHOOSE"
+msgstr "ΕΠΙΛΟΓΗ"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "ΜΕΓΕΝΘΥΣΗ"
+
+msgid "SELECT"
+msgstr "ΕΠΙΛΟΓΗ"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "ΣΜΙΚΡΥΝΣΗ"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "ΑΛΛΑΓΗ"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "ΡΥΘΜΙΣΕΙΣ ΣΥΛΛΟΓΩΝ ΠΑΙΧΝΙΔΙΩΝ"
 
@@ -1190,34 +1238,16 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CHOOSE"
-msgstr "ΕΠΙΛΟΓΗ"
-
-msgid "SELECT"
-msgstr "ΕΠΙΛΟΓΗ"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr ""
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
-
-msgid "CONTROLLER SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΧΕΙΡΙΣΤΗΡΙΩΝ"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "ΡΥΘΜΙΣΕΙΣ ΧΕΙΡΙΣΤΗΡΙΩΝ & BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr ""
-
-msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
 #, c-format
@@ -1342,11 +1372,14 @@ msgstr ""
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "ΑΥΤΟΜΑΤΗ ΣΥΖΕΥΞΗ ΑΥΤΟΜΑΤΑ BLUETOOTH PADS"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "ΧΕΙΡΟΚΙΝΗΤΗ ΣΥΖΕΥΞΗ ΣΥΣΚΕΥΗΣ BLUETOOTH"
@@ -1360,6 +1393,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "ΕΛΕΓΧΟΣ EMULATIONSTATION ΜΟΝΟ ΜΕ ΤΟ ΠΡΩΤΟ ΧΕΙΡΙΣΤΗΡΙΟ"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1371,12 +1410,6 @@ msgstr ""
 
 msgid "DISPLAY OPTIONS"
 msgstr "ΕΠΙΛΟΓΕΣ ΕΜΦΑΝΙΣΗΣ"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ΠΡΟΒΟΛΗ ΕΙΔΟΠΟΙΗΣΕΩΝ ΧΕΙΡΙΣΤΗΡΙΟΥ"
@@ -1456,6 +1489,9 @@ msgstr "προεπιλεγμενο"
 msgid "NOT CONNECTED"
 msgstr "ΜΗ ΣΥΝΔΕΔΕΜΕΝΟ"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "ΡΥΘΜΙΣΕΙΣ ΧΕΙΡΙΣΤΗΡΙΩΝ"
+
 msgid "SETTINGS"
 msgstr "ΡΥΘΜΙΣΕΙΣ"
 
@@ -1467,6 +1503,12 @@ msgid ""
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
 "SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+
+msgid "CONTROLLERS PRIORITY"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
@@ -1719,6 +1761,21 @@ msgstr "ΑΡΙΣΤΕΡΑ"
 msgid "RIGHT"
 msgstr "ΔΕΞΙΑ"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "ΔΕΝ ΕΝΤΟΠΙΣΤΗΚΑΝ ΧΕΙΡΙΣΤΗΡΙΑ"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i ΧΕΙΡΙΣΤΗΡΙΟ ΠΑΙΧΝΙΔΙΩΝ ΕΝΤΟΠΙΣΤΗΚΕ"
+msgstr[1] "%i ΧΕΙΡΙΣΤΗΡΙΑ ΠΑΙΧΝΙΔΙΩΝ ΕΝΤΟΠΙΣΤΗΚΑΝ"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "ΠΑΤΗΣΤΕ ΕΝΑ ΚΟΥΜΠΙ ΣΤΗΝ ΣΥΣΚΕΥΗ ΣΑΣ ΓΙΑ ΝΑ ΤΟ ΡΥΘΜΙΣΕΤΕ."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "ΠΑΤΗΣΤΕ ESC η ΤΟ ΚΟΥΜΠΙ ΣΥΝΤΟΜΕΥΣΗΣ ΓΙΑ ΑΚΥΡΩΣΗΣ."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ΣΤΗΝ ΟΥΡΑ ΜΕΤΑΦΟΡΤΩΣΗΣ ΑΥΤΗ ΤΗΝ ΣΤΙΓΜΗ"
 
@@ -1749,21 +1806,6 @@ msgstr "ΓΟΝΙΚΟΣ ΦΑΚΕΛΟΣ"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "ΦΑΚΕΛΟΣ ΣΤΙΓΜΙΟΤΥΠΩΝ"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "ΜΕΓΕΝΘΥΣΗ"
-
-msgid "ZOOM OUT"
-msgstr "ΣΜΙΚΡΥΝΣΗ"
 
 msgid "GAME MEDIA"
 msgstr "ΜΕΣΑ ΠΑΙΧΝΙΔΙΟΥ"
@@ -2157,6 +2199,146 @@ msgstr "ΣΥΣΤΗΜΑΤΑ ΠΟΥ ΠΕΡΙΕΧΟΝΤΑΙ"
 msgid "MOVE"
 msgstr "METAKINHΣH"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "ΒΟΡΕΙΑ"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "ΝΟΤΙΑ"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "ΑΝΑΤΟΛΙΚΑ"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "ΔΥΤΙΚΑ"
+
+msgctxt "joystick"
+msgid "START"
+msgstr ""
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr ""
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "ΠΛΗΚΤΡΟ ΣΥΝΤΟΜΕΥΣΗΣ"
+
+msgid "KEYBOARD"
+msgstr "ΠΛΗΚΤΡΟΛΟΓΙΟ"
+
+msgid "CEC"
+msgstr ""
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "ΧΕΙΡΙΣΤΗΡΙΟ ΠΑΙΧΝΙΔΙΩΝ %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"ΔΕΝ ΕΧΕΙ ΟΡΙΣΤΕΙ ΠΛΗΚΤΡΟ ΣΥΝΤΟΜΕΥΣΗΣ. ΑΥΤΟ ΕΙΝΑΙ ΑΠΑΡΑΙΤΗΤΟ ΓΙΑ ΕΞΟΔΟ ΑΠΟ ΤΑ "
+"ΠΑΙΧΝΙΔΙΑ ΜΕ ΧΕΙΡΙΣΤΗΡΙΟ. ΘΕΛΕΤΕ ΝΑ ΟΡΙΣΕΤΕ ΤΟ ΚΟΥΜΠΙ SELECT ΩΣ ΠΛΗΚΤΡΟ "
+"ΣΥΝΤΟΜΕΥΣΗΣ?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "ΟΡΙΣΜΟΣ SELECT ΩΣ ΠΛΗΚΤΡΟ ΣΥΝΤΟΜΕΥΣΗΣ"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "ΜΗΝ ΟΡΙΣΕΤΕ ΚΟΥΜΠΙ ΣΥΝΤΟΜΕΥΣΗΣ"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "ΠΑΤΗΣΤΕ Ο,ΤΙΔΗΠΟΤΕ"
+
+msgid "-NOT DEFINED-"
+msgstr "-ΜΗ ΚΑΘΟΡΙΣΜΕΝΟ-"
+
+msgid "ALREADY TAKEN"
+msgstr "ΗΔΗ ΠΙΑΣΜΕΝΟ"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2487,11 +2669,14 @@ msgstr ""
 msgid "UPDATES & DOWNLOADS"
 msgstr "ΑΝΑΒΑΘΜΙΣΕΙΣ & ΛΗΨΕΙΣ"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "ΡΥΘΜΙΣΕΙΣ ΣΥΣΤΗΜΑΤΟΣ"
 
-msgid "INFORMATION"
-msgstr "ΠΛΗΡΟΦΟΡΙΕΣ"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "ΞΕΚΛΕΙΔΩΜΑ ΛΕΙΤΟΥΡΓΙΑΣ ΔΙΕΠΑΦΗΣ ΧΡΗΣΤΗ"
@@ -2516,6 +2701,9 @@ msgstr "Ο SCRAPER ΤΡΕΧΕΙ. ΘΕΛΕΤΕ ΝΑ ΣΤΑΜΑΤΗΣΕΙ?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ΝΑ ΓΙΝΕΙ ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΧΝΙΔΙΩΝ?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2933,6 +3121,9 @@ msgstr "ΚΛΕΙΔΙ ΑΣΥΡΜΑΤΟΥ ΔΙΚΤΥΟΥ"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "ΠΛΗΡΟΦΟΡΙΕΣ"
+
 msgid "IP ADDRESS"
 msgstr "ΔΙΕΥΘΥΝΣΗ IP"
 
@@ -3016,6 +3207,15 @@ msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΠΛΟΗΓΗΣΗΣ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΒΙΝΤΕΟ"
+
+msgid "AUDIO OUTPUT"
+msgstr "ΕΞΟΔΟΣ ΗΧΟΥ"
+
+msgid "AUDIO PROFILE"
+msgstr "ΠΡΟΦΙΛ ΗΧΟΥ"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
 
 msgid "ACCOUNT"
 msgstr "ΛΟΓΑΡΙΑΣΜΟΣ"
@@ -3225,9 +3425,6 @@ msgid ""
 "filename to use."
 msgstr ""
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3246,6 +3443,12 @@ msgstr ""
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "ΤΥΠΟΣ ΜΕΤΑΒΑΣΕΩΝ ΚΑΡΟΥΖΕΛ"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ΑΠΟΚΡΥΨΗ EMULATIONSTATION ΟΤΑΝ ΤΡΕΧΕΙ ΠΑΙΧΝΙΔΙ"
@@ -3320,6 +3523,18 @@ msgid ""
 "take full effect."
 msgstr ""
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "ΕΠΙΛΕΞΤΕ ΤΗΝ ΖΩΝΗ ΩΡΑΣ"
 
@@ -3390,15 +3605,6 @@ msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
-msgstr ""
-
-msgid "AUDIO OUTPUT"
-msgstr "ΕΞΟΔΟΣ ΗΧΟΥ"
-
-msgid "AUDIO PROFILE"
-msgstr "ΠΡΟΦΙΛ ΗΧΟΥ"
-
-msgid "Available options can change depending on current audio output."
 msgstr ""
 
 msgid "HDR"
@@ -3503,11 +3709,17 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "ΣΥΣΤΗΜΑ"
-
 msgid "VIEW USER MANUAL"
 msgstr "ΠΡΟΒΟΛΗ ΕΓΧΕΙΡΙΔΙΟΥ ΧΡΗΣΤΗ"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "ΔΙΑΜΟΡΦΩΣΗ ΣΥΣΚΕΥΗΣ"
@@ -3991,9 +4203,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4004,9 +4213,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4661,6 +4867,9 @@ msgstr "ΧΡΗΣΗ ΔΙΣΚΟΥ (ΑΠΟ) ΣΥΣΤΗΜΑ"
 msgid "DISK USAGE"
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "ΣΥΣΤΗΜΑ"
+
 msgid "VIDEO DRIVER"
 msgstr "ΟΔΗΓΟΣ ΒΙΝΤΕΟ"
 
@@ -4673,7 +4882,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5109,9 +5318,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5457,9 +5663,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Ολοκληρο"
 
@@ -5674,9 +5877,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i ΕΠΙΛΕΓΜΕΝΟ"
 msgstr[1] "%i ΕΠΙΛΕΓΜΕΝΑ"
 
-msgid "CHANGE"
-msgstr "ΑΛΛΑΓΗ"
-
 msgid "MOVE CURSOR"
 msgstr "ΜΕΤΑΚΙΝΗΣΗ ΚΕΡΣΟΡΑ"
 
@@ -5685,175 +5885,6 @@ msgstr "ΕΠΕΞΕΡΓΑΣΙΑ"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "ΚΑΛΩΣ ΗΡΘΑΤΕ"
-
-msgid "CONFIGURE INPUT"
-msgstr "ΡΥΘΜΙΣΗ ΕΙΣΟΔΟΥ"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i ΧΕΙΡΙΣΤΗΡΙΟ ΠΑΙΧΝΙΔΙΩΝ ΕΝΤΟΠΙΣΤΗΚΕ"
-msgstr[1] "%i ΧΕΙΡΙΣΤΗΡΙΑ ΠΑΙΧΝΙΔΙΩΝ ΕΝΤΟΠΙΣΤΗΚΑΝ"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "ΔΕΝ ΕΝΤΟΠΙΣΤΗΚΑΝ ΧΕΙΡΙΣΤΗΡΙΑ"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "ΠΑΤΗΣΤΕ ΕΝΑ ΚΟΥΜΠΙ ΣΤΗΝ ΣΥΣΚΕΥΗ ΣΑΣ ΓΙΑ ΝΑ ΤΟ ΡΥΘΜΙΣΕΤΕ."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "ΠΑΤΗΣΤΕ ESC ΓΙΑ ΑΚΥΡΩΣΗ."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "ΠΑΤΗΣΤΕ ESC η ΤΟ ΚΟΥΜΠΙ ΣΥΝΤΟΜΕΥΣΗΣ ΓΙΑ ΑΚΥΡΩΣΗΣ."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "ΒΟΡΕΙΑ"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "ΝΟΤΙΑ"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "ΑΝΑΤΟΛΙΚΑ"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "ΔΥΤΙΚΑ"
-
-msgctxt "joystick"
-msgid "START"
-msgstr ""
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr ""
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "ΠΛΗΚΤΡΟ ΣΥΝΤΟΜΕΥΣΗΣ"
-
-msgid "CONFIGURING"
-msgstr "ΤΡΟΠΟΠΟΙΗΣΗ"
-
-msgid "KEYBOARD"
-msgstr "ΠΛΗΚΤΡΟΛΟΓΙΟ"
-
-msgid "CEC"
-msgstr ""
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "ΧΕΙΡΙΣΤΗΡΙΟ ΠΑΙΧΝΙΔΙΩΝ %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "ΠΑΤΗΣΤΕ ΠΑΡΑΤΕΤΑΜΕΝΑ ΟΠΟΙΟΔΗΠΟΤΕ ΚΟΥΜΠΙ ΓΙΑ ΠΑΡΑΛΕΙΨΗ"
-
-msgid "-NOT DEFINED-"
-msgstr "-ΜΗ ΚΑΘΟΡΙΣΜΕΝΟ-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"ΔΕΝ ΕΧΕΙ ΟΡΙΣΤΕΙ ΠΛΗΚΤΡΟ ΣΥΝΤΟΜΕΥΣΗΣ. ΑΥΤΟ ΕΙΝΑΙ ΑΠΑΡΑΙΤΗΤΟ ΓΙΑ ΕΞΟΔΟ ΑΠΟ ΤΑ "
-"ΠΑΙΧΝΙΔΙΑ ΜΕ ΧΕΙΡΙΣΤΗΡΙΟ. ΘΕΛΕΤΕ ΝΑ ΟΡΙΣΕΤΕ ΤΟ ΚΟΥΜΠΙ SELECT ΩΣ ΠΛΗΚΤΡΟ "
-"ΣΥΝΤΟΜΕΥΣΗΣ?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "ΟΡΙΣΜΟΣ SELECT ΩΣ ΠΛΗΚΤΡΟ ΣΥΝΤΟΜΕΥΣΗΣ"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "ΜΗΝ ΟΡΙΣΕΤΕ ΚΟΥΜΠΙ ΣΥΝΤΟΜΕΥΣΗΣ"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "ΠΕΡΙΜΕΝΕΤΕ ΝΑ ΠΑΡΑΛΕΙΦΘΕΙ ΤΟ %iS"
-msgstr[1] "ΠΕΡΙΜΕΝΕΤΕ ΝΑ ΠΑΡΑΛΕΙΦΘΟΥΝ ΤΑ %iS"
-
-msgid "PRESS ANYTHING"
-msgstr "ΠΑΤΗΣΤΕ Ο,ΤΙΔΗΠΟΤΕ"
-
-msgid "ALREADY TAKEN"
-msgstr "ΗΔΗ ΠΙΑΣΜΕΝΟ"
 
 msgid "DISCARD CHANGES"
 msgstr "ΑΚΥΡΩΣΗ ΑΛΛΑΓΩΝ"
@@ -5915,6 +5946,30 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d δευτεροπλεπτο πριν"
 msgstr[1] "%d δευτερολεπτα πριν"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "ΡΥΘΜΙΣΕΙΣ ΧΕΙΡΙΣΤΗΡΙΩΝ & BLUETOOTH"
+
+#~ msgid "WELCOME"
+#~ msgstr "ΚΑΛΩΣ ΗΡΘΑΤΕ"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "ΡΥΘΜΙΣΗ ΕΙΣΟΔΟΥ"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "ΠΑΤΗΣΤΕ ESC ΓΙΑ ΑΚΥΡΩΣΗ."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "ΤΡΟΠΟΠΟΙΗΣΗ"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "ΠΑΤΗΣΤΕ ΠΑΡΑΤΕΤΑΜΕΝΑ ΟΠΟΙΟΔΗΠΟΤΕ ΚΟΥΜΠΙ ΓΙΑ ΠΑΡΑΛΕΙΨΗ"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "ΠΕΡΙΜΕΝΕΤΕ ΝΑ ΠΑΡΑΛΕΙΦΘΕΙ ΤΟ %iS"
+#~ msgstr[1] "ΠΕΡΙΜΕΝΕΤΕ ΝΑ ΠΑΡΑΛΕΙΦΘΟΥΝ ΤΑ %iS"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "ΓΡΗΓΟΡΗ ΕΠΙΛΟΓΗ ΣΥΣΤΗΜΑΤΟΣ"

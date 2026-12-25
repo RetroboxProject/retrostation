@@ -731,6 +731,12 @@ msgstr "Casgliadau"
 msgid "Unknown"
 msgstr "Anhysbys"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -741,6 +747,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1062,6 +1071,45 @@ msgstr ""
 msgid "PAIR"
 msgstr ""
 
+msgid "CHOOSE"
+msgstr "DEWIS"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr ""
+
+msgid "SELECT"
+msgstr "DETHOL"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr ""
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "NEWID"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "GOSODIADAU CASGLIADAU GEMAU"
 
@@ -1194,34 +1242,16 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CHOOSE"
-msgstr "DEWIS"
-
-msgid "SELECT"
-msgstr "DETHOL"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr ""
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
-msgstr ""
-
-msgid "CONTROLLER SETTINGS"
-msgstr ""
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "GOSODIADAU RHEOLYDDION"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr ""
-
-msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
 #, c-format
@@ -1346,10 +1376,13 @@ msgstr ""
 msgid "BLUETOOTH"
 msgstr ""
 
-msgid "ENABLE BLUETOOTH"
+msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr ""
 
-msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
 msgstr ""
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
@@ -1364,6 +1397,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr ""
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1375,12 +1414,6 @@ msgstr ""
 
 msgid "DISPLAY OPTIONS"
 msgstr "ARDDANGOS OPSIYNAU"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr ""
@@ -1460,6 +1493,9 @@ msgstr "rhagosodiad"
 msgid "NOT CONNECTED"
 msgstr "HEB EI GYSYLLTU"
 
+msgid "CONTROLLER SETTINGS"
+msgstr ""
+
 msgid "SETTINGS"
 msgstr "GOSODIADAU"
 
@@ -1471,6 +1507,12 @@ msgid ""
 "ITS PHYSICAL LABEL. IF YOU DO NOT HAVE A SPECIAL BUTTON FOR HOTKEY, USE THE "
 "SELECT BUTTON. SKIP ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY "
 "BUTTON. PRESS THE SOUTH BUTTON TO CONFIRM WHEN DONE."
+msgstr ""
+
+msgid "CONTROLLERS PRIORITY"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
@@ -1723,6 +1765,25 @@ msgstr "CHWITH"
 msgid "RIGHT"
 msgstr "DDE"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "DIM PADIAU-GÊM WEDI CANFOD"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i PAD-GÊM WEDI CANFOD"
+msgstr[1] "%i PAD-GÊM WEDI CANFOD"
+msgstr[2] "%i PADIAU-GÊM WEDI CANFOD"
+msgstr[3] "%i PADIAU-GÊM WEDI CANFOD"
+msgstr[4] "%i PADIAU-GÊM WEDI CANFOD"
+msgstr[5] "%i PADIAU-GÊM WEDI CANFOD"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "DALWCH BOTWM AR EICH DYFAIS I'W GADARNHAU."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr ""
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "YN BRESENNOL YN Y CIW LAWRLWYTHO"
 
@@ -1752,21 +1813,6 @@ msgid "PARENT FOLDER"
 msgstr ""
 
 msgid "SCREENSHOTS FOLDER"
-msgstr ""
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr ""
-
-msgid "ZOOM OUT"
 msgstr ""
 
 msgid "GAME MEDIA"
@@ -2161,6 +2207,143 @@ msgstr ""
 msgid "MOVE"
 msgstr "SYMUD"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr ""
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr ""
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr ""
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr ""
+
+msgctxt "joystick"
+msgid "START"
+msgstr ""
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr ""
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr ""
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr ""
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr ""
+
+msgid "KEYBOARD"
+msgstr "ALWEDDFWRDD"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "PAD-GÊM %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+
+msgid "SET SELECT AS HOTKEY"
+msgstr ""
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr ""
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "PWYSO UNRHYWBETH"
+
+msgid "-NOT DEFINED-"
+msgstr "-HEB EI DDIFFINIO-"
+
+msgid "ALREADY TAKEN"
+msgstr "WEDI CYMRYD YN BAROD"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2491,11 +2674,14 @@ msgstr ""
 msgid "UPDATES & DOWNLOADS"
 msgstr "DIWEDDARIADAU A LAWRLWYTHO"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "GOSODIADAU SYSTEM"
 
-msgid "INFORMATION"
-msgstr "GWYBODAETH"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr ""
@@ -2519,6 +2705,9 @@ msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
 msgid "REALLY UPDATE GAMELISTS?"
+msgstr ""
+
+msgid "HOME"
 msgstr ""
 
 msgid "GO TO HOME"
@@ -2935,6 +3124,9 @@ msgstr "ALLWEDD WI-FI"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "GWYBODAETH"
+
 msgid "IP ADDRESS"
 msgstr "CYFEIRIAD IP"
 
@@ -3018,6 +3210,15 @@ msgstr "GALLUOGI SEINIAU MORDWYO"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GALLUOGI SAIN FIDEO"
+
+msgid "AUDIO OUTPUT"
+msgstr "ALLBWN SAIN"
+
+msgid "AUDIO PROFILE"
+msgstr ""
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
 
 msgid "ACCOUNT"
 msgstr ""
@@ -3225,9 +3426,6 @@ msgid ""
 "filename to use."
 msgstr ""
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3246,6 +3444,12 @@ msgstr ""
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CARWSEL TRAWSNEWIDIADAU"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr ""
@@ -3319,6 +3523,18 @@ msgid ""
 "take full effect."
 msgstr ""
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr ""
 
@@ -3387,15 +3603,6 @@ msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
-msgstr ""
-
-msgid "AUDIO OUTPUT"
-msgstr "ALLBWN SAIN"
-
-msgid "AUDIO PROFILE"
-msgstr ""
-
-msgid "Available options can change depending on current audio output."
 msgstr ""
 
 msgid "HDR"
@@ -3500,10 +3707,16 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "SYSTEM"
-
 msgid "VIEW USER MANUAL"
+msgstr ""
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
 msgstr ""
 
 msgid "FORMAT DEVICE"
@@ -3983,9 +4196,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -3996,9 +4206,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4646,6 +4853,9 @@ msgstr "SYSTEM DISG A DEFNYDDIWYD"
 msgid "DISK USAGE"
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "SYSTEM"
+
 msgid "VIDEO DRIVER"
 msgstr ""
 
@@ -4658,7 +4868,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5089,9 +5299,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5449,9 +5656,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Llawn"
 
@@ -5666,9 +5870,6 @@ msgstr[3] "%i WEDI DEWIS"
 msgstr[4] "%i WEDI DEWIS"
 msgstr[5] "%i WEDI DEWIS"
 
-msgid "CHANGE"
-msgstr "NEWID"
-
 msgid "MOVE CURSOR"
 msgstr "SYMUD CYRCHWR"
 
@@ -5677,180 +5878,6 @@ msgstr "GOLYGU"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "CROESO"
-
-msgid "CONFIGURE INPUT"
-msgstr "FFURFWEDDU MEWNBWN"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i PAD-GÊM WEDI CANFOD"
-msgstr[1] "%i PAD-GÊM WEDI CANFOD"
-msgstr[2] "%i PADIAU-GÊM WEDI CANFOD"
-msgstr[3] "%i PADIAU-GÊM WEDI CANFOD"
-msgstr[4] "%i PADIAU-GÊM WEDI CANFOD"
-msgstr[5] "%i PADIAU-GÊM WEDI CANFOD"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "DIM PADIAU-GÊM WEDI CANFOD"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "DALWCH BOTWM AR EICH DYFAIS I'W GADARNHAU."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr ""
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr ""
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr ""
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr ""
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr ""
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr ""
-
-msgctxt "joystick"
-msgid "START"
-msgstr ""
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr ""
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr ""
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr ""
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr ""
-
-msgid "CONFIGURING"
-msgstr "YN FFURFWEDDU"
-
-msgid "KEYBOARD"
-msgstr "ALWEDDFWRDD"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "PAD-GÊM %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "DALU UNRHYW BOTWM I SGIPIO"
-
-msgid "-NOT DEFINED-"
-msgstr "-HEB EI DDIFFINIO-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-
-msgid "SET SELECT AS HOTKEY"
-msgstr ""
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr ""
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "DAL AM %i EILIAD I SGIPIO"
-msgstr[1] "DAL AM %i EILIAD I SGIPIO"
-msgstr[2] "DAL AM %i EILIADAU I SGIPIO"
-msgstr[3] "DAL AM %i EILIADAU I SGIPIO"
-msgstr[4] "DAL AM %i EILIADAU I SGIPIO"
-msgstr[5] "DAL AM %i EILIADAU I SGIPIO"
-
-msgid "PRESS ANYTHING"
-msgstr "PWYSO UNRHYWBETH"
-
-msgid "ALREADY TAKEN"
-msgstr "WEDI CYMRYD YN BAROD"
 
 msgid "DISCARD CHANGES"
 msgstr "TAFLU NEWIDIADAU"
@@ -5932,6 +5959,31 @@ msgstr[2] "%d eiliadau yn ôl"
 msgstr[3] "%d eiliadau yn ôl"
 msgstr[4] "%d eiliadau yn ôl"
 msgstr[5] "%d eiliadau yn ôl"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "GOSODIADAU RHEOLYDDION"
+
+#~ msgid "WELCOME"
+#~ msgstr "CROESO"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "FFURFWEDDU MEWNBWN"
+
+#~ msgid "CONFIGURING"
+#~ msgstr "YN FFURFWEDDU"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "DALU UNRHYW BOTWM I SGIPIO"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "DAL AM %i EILIAD I SGIPIO"
+#~ msgstr[1] "DAL AM %i EILIAD I SGIPIO"
+#~ msgstr[2] "DAL AM %i EILIADAU I SGIPIO"
+#~ msgstr[3] "DAL AM %i EILIADAU I SGIPIO"
+#~ msgstr[4] "DAL AM %i EILIADAU I SGIPIO"
+#~ msgstr[5] "DAL AM %i EILIADAU I SGIPIO"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "DETHOL SYSTEM CYFLYM"

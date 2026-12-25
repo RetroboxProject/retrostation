@@ -727,6 +727,12 @@ msgstr "Gyűjtemények"
 msgid "Unknown"
 msgstr "Ismeretlen"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -737,6 +743,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1058,6 +1067,45 @@ msgstr "BLUETOOTH-ESZKÖZ PÁROSÍTÁSA"
 msgid "PAIR"
 msgstr "PÁR"
 
+msgid "CHOOSE"
+msgstr "VÁLASZT"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "NAGYÍTÁS"
+
+msgid "SELECT"
+msgstr "KIVÁLASZT"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "KICSINYÍTÉS"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "VÁLTOZTAT"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "JÁTÉK GYŰJTEMÉNY BEÁLLÍTÁSOK"
 
@@ -1191,35 +1239,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "VEZÉRLŐKÖZPONT"
 
-msgid "CHOOSE"
-msgstr "VÁLASZT"
-
-msgid "SELECT"
-msgstr "KIVÁLASZT"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "VEZÉRLŐ BEÁLLÍTÁSAI"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "KONTROLLER BEÁLLÍTÁSOK"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "A VEZÉRLŐK PRIORITÁSA"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "JÁTÉKOS FELADATOK"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1343,11 +1373,14 @@ msgstr "STEAMDECK EGÉR/PISZTOLY BEÁLLÍTÁSOK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "BLUETOOTH ENGEDÉLYEZÉSE"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "BLUETOOTH-PADOK AUTOMATIKUS PÁROSÍTÁSA"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "BLUETOOTH ENGEDÉLYEZÉSE"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "BLUETOOTH-ESZKÖZ MANUÁLIS PÁROSÍTÁSA"
@@ -1361,6 +1394,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "AZ ES VEZÉRLÉSE CSAK AZ EGYES SZÁMÚ VEZÉRLŐVEL"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1372,12 +1411,6 @@ msgstr "FEGYVERMOZGÁS TŰRÉSHATÁR"
 
 msgid "DISPLAY OPTIONS"
 msgstr "BEÁLLÍTÁSOK MEGJELENÍTÉSE"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "MUTASSA A VEZÉRLŐ ÉRTESÍTÉSÉT"
@@ -1457,6 +1490,9 @@ msgstr "alap"
 msgid "NOT CONNECTED"
 msgstr "NINCS CSATLAKOZVA"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "VEZÉRLŐ BEÁLLÍTÁSAI"
+
 msgid "SETTINGS"
 msgstr "BEÁLLÍTÁSOK"
 
@@ -1474,6 +1510,12 @@ msgstr ""
 "HASZNÁLJA A KIVÁLASZTÁS GOMBOT. HAGYJA KI AZ ÖSSZES NEM HASZNÁLT GOMBOT / "
 "KART BÁRMELYIK GOMB NYOMVA TARTÁSÁVAL. NYOMJA MEG A DÉL GOMBOT A "
 "MEGERŐSÍTÉSHEZ, HA KÉSZ."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "A VEZÉRLŐK PRIORITÁSA"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "JÁTÉKOS FELADATOK"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1726,6 +1768,21 @@ msgstr "BAL"
 msgid "RIGHT"
 msgstr "JOBB"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "NINCS GAMEPAD"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i GAMEPAD ÉRZÉKELVE"
+msgstr[1] "%i GAMEPAD ÉRZÉKELVE"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "TARTS NYOMVA EGY GOMBOT A KONFIGURÁLÁSHOZ."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "NYOMJA MEG az ESC billentyűt vagy a HOTKEY-t a TÖRLÉSHEZ."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ÉPPEN A LETÖLTÉSI SORBAN"
 
@@ -1756,21 +1813,6 @@ msgstr "SZÜLŐ KÖNYVTÁR"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "KÉPERNYŐKÉP KÖNYVTÁR"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "NAGYÍTÁS"
-
-msgid "ZOOM OUT"
-msgstr "KICSINYÍTÉS"
 
 msgid "GAME MEDIA"
 msgstr "JÁTÉK MÉDIA"
@@ -2168,6 +2210,146 @@ msgstr "RENDSZEREK TARTALMAZZÁK"
 msgid "MOVE"
 msgstr "MOZGAT"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "ÉSZAK"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "DÉL"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "KELET"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "NYUGAT"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "KIVÁLASZT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "IRÁNYVÁLASZTÓ FEL"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "IRÁNYVÁLASZTÓ LE"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "IRÁNYVÁLASZTÓ BAL"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "IRÁNYVÁLASZTÓ JOBB"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "BAL ANALÓG FEL"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "BAL ANALÓG LE"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "BAL ANALÓG BAL"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "BAL ANALÓG JOBB"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "JOBB ANALÓG FEL"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "JOBB ANALÓG LE"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "JOBB ANALÓG BAL"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "JOBB ANALÓG JOBB"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "BAL ÜTKÖZŐ"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "JOBB ÜTKÖZŐ"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "BAL RAVASZ"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "JOBB RAVASZ"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "BAL KAR LENYOMÁS"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "JOBB KAR LENYOMÁS"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "GYORSBILLENTYŰ"
+
+msgid "KEYBOARD"
+msgstr "BILLENTYŰZET"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "GAMEPAD %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"NINCS GYORSBILLENTYŰ HOZZÁRENDELVE. EZ AKKOR SZÜKSÉGES, HA KONTROLLERREL "
+"SZERETNE KILÉPNI A JÁTÉKOKBÓL. SZERETNÉ A KIVÁLASZTÁS GOMBOT "
+"GYORSBILLENTYŰKÉNT HASZNÁLNI?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "KIVÁLASZTÁS GOMB BEÁLLÍTÁSA GYORSBILLENTYŰNEK"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "NE RENDELJEN HOZZÁ GYORSBILLENTYŰT"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "NYOMJ LE EGY GOMBOT"
+
+msgid "-NOT DEFINED-"
+msgstr "-NINCS BEÁLLÍTVA-"
+
+msgid "ALREADY TAKEN"
+msgstr "MÁR BE VAN ÁLLÍTVA"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2498,11 +2680,14 @@ msgstr "FIÓKOK"
 msgid "UPDATES & DOWNLOADS"
 msgstr "FRISSÍTÉSEK ÉS LETÖLTÉSEK"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "RENDSZERBEÁLLÍTÁSOK"
 
-msgid "INFORMATION"
-msgstr "INFORMÁCIÓ"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "FELHASZNÁLÓI FELÜLET MÓD FELOLDÁSA"
@@ -2527,6 +2712,9 @@ msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "TÉNYLEG FRISSÍTSE A JÁTÉKLISTÁKAT?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2956,6 +3144,9 @@ msgstr "WI-FI JELSZÓ"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "INFORMÁCIÓ"
+
 msgid "IP ADDRESS"
 msgstr "IP CÍM"
 
@@ -3039,6 +3230,16 @@ msgstr "NAVIGÁCIÓS HANGOK ENGEDÉLYEZÉSE"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VIDEÓ HANGJÁNAK ENGEDÉLYEZÉSE"
+
+msgid "AUDIO OUTPUT"
+msgstr "HANG KIMENET"
+
+msgid "AUDIO PROFILE"
+msgstr "HANGPROFIL"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Az elérhető beállítások az aktuális hangkimenettől függően változhatnak."
 
 msgid "ACCOUNT"
 msgstr "FIÓK"
@@ -3254,9 +3455,6 @@ msgstr ""
 "Ha nincs megadva kép a játéklistában, próbáljon meg azonos fájlnévvel "
 "rendelkezőt keresni."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3275,6 +3473,12 @@ msgstr "FELHASZNÁLÓI FELÜLET"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CAROUSEL VÁLTÁSOK"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "AZ EMULATIONSTATION ELREJTÉSE JÁTÉK FUTTATÁSAKOR"
@@ -3351,6 +3555,18 @@ msgid ""
 msgstr ""
 "Válassza ki a fizikai billentyűzetkiosztást. A módosítások teljes érvénybe "
 "lépéséhez újraindításra lehet szükség."
+
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
 
 msgid "SELECT YOUR TIME ZONE"
 msgstr "VÁLASSZA KI AZ IDŐZÓNÁT"
@@ -3430,16 +3646,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Kijelző felbontás beállítása az emulációhoz."
-
-msgid "AUDIO OUTPUT"
-msgstr "HANG KIMENET"
-
-msgid "AUDIO PROFILE"
-msgstr "HANGPROFIL"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Az elérhető beállítások az aktuális hangkimenettől függően változhatnak."
 
 msgid "HDR"
 msgstr ""
@@ -3543,11 +3749,17 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "RENDSZER"
-
 msgid "VIEW USER MANUAL"
 msgstr "FELHASZNÁLÓI KÉZIKÖNYV MEGTEKINTÉSE"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "ESZKÖZ FORMÁZÁSA"
@@ -4031,9 +4243,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4044,9 +4253,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4702,6 +4908,9 @@ msgstr "RENDSZER TÁRHELY HASZNÁLAT"
 msgid "DISK USAGE"
 msgstr "LEMEZ HASZNÁLAT"
 
+msgid "SYSTEM"
+msgstr "RENDSZER"
+
 msgid "VIDEO DRIVER"
 msgstr "VIDEÓ ILLESZTŐPROGRAM"
 
@@ -4714,7 +4923,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5150,9 +5359,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5498,9 +5704,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Teljes"
 
@@ -5715,9 +5918,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i KIJELÖLVE"
 msgstr[1] "%i KIJELÖLVE"
 
-msgid "CHANGE"
-msgstr "VÁLTOZTAT"
-
 msgid "MOVE CURSOR"
 msgstr "KURZOR MOZGATÁSA"
 
@@ -5726,175 +5926,6 @@ msgstr "SZERKESZT"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "ÜDVÖZÖLLEK"
-
-msgid "CONFIGURE INPUT"
-msgstr "BEMENET KONFIGURÁLÁS"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i GAMEPAD ÉRZÉKELVE"
-msgstr[1] "%i GAMEPAD ÉRZÉKELVE"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "NINCS GAMEPAD"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "TARTS NYOMVA EGY GOMBOT A KONFIGURÁLÁSHOZ."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "NYOMJA MEG az ESC billentyűt a TÖRLÉSHEZ."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "NYOMJA MEG az ESC billentyűt vagy a HOTKEY-t a TÖRLÉSHEZ."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "ÉSZAK"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "DÉL"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "KELET"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "NYUGAT"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "KIVÁLASZT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "IRÁNYVÁLASZTÓ FEL"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "IRÁNYVÁLASZTÓ LE"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "IRÁNYVÁLASZTÓ BAL"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "IRÁNYVÁLASZTÓ JOBB"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "BAL ANALÓG FEL"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "BAL ANALÓG LE"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "BAL ANALÓG BAL"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "BAL ANALÓG JOBB"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "JOBB ANALÓG FEL"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "JOBB ANALÓG LE"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "JOBB ANALÓG BAL"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "JOBB ANALÓG JOBB"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "BAL ÜTKÖZŐ"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "JOBB ÜTKÖZŐ"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "BAL RAVASZ"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "JOBB RAVASZ"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "BAL KAR LENYOMÁS"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "JOBB KAR LENYOMÁS"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "GYORSBILLENTYŰ"
-
-msgid "CONFIGURING"
-msgstr "BEÁLLÍTÁS"
-
-msgid "KEYBOARD"
-msgstr "BILLENTYŰZET"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "GAMEPAD %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "TARTS NYOMVA EGY GOMBOT A KIHAGYÁSHOZ"
-
-msgid "-NOT DEFINED-"
-msgstr "-NINCS BEÁLLÍTVA-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"NINCS GYORSBILLENTYŰ HOZZÁRENDELVE. EZ AKKOR SZÜKSÉGES, HA KONTROLLERREL "
-"SZERETNE KILÉPNI A JÁTÉKOKBÓL. SZERETNÉ A KIVÁLASZTÁS GOMBOT "
-"GYORSBILLENTYŰKÉNT HASZNÁLNI?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "KIVÁLASZTÁS GOMB BEÁLLÍTÁSA GYORSBILLENTYŰNEK"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "NE RENDELJEN HOZZÁ GYORSBILLENTYŰT"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "NYOMD %i MÁSODPERCIG A KIHAGYÁSHOZ"
-msgstr[1] "NYOMD %i MÁSODPERCIG A KIHAGYÁSHOZ"
-
-msgid "PRESS ANYTHING"
-msgstr "NYOMJ LE EGY GOMBOT"
-
-msgid "ALREADY TAKEN"
-msgstr "MÁR BE VAN ÁLLÍTVA"
 
 msgid "DISCARD CHANGES"
 msgstr "MÓDOSÍTÁSOK ELVETÉSE"
@@ -5956,6 +5987,30 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d másodperce"
 msgstr[1] "%d másodperce"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "KONTROLLER BEÁLLÍTÁSOK"
+
+#~ msgid "WELCOME"
+#~ msgstr "ÜDVÖZÖLLEK"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "BEMENET KONFIGURÁLÁS"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "NYOMJA MEG az ESC billentyűt a TÖRLÉSHEZ."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "BEÁLLÍTÁS"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "TARTS NYOMVA EGY GOMBOT A KIHAGYÁSHOZ"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "NYOMD %i MÁSODPERCIG A KIHAGYÁSHOZ"
+#~ msgstr[1] "NYOMD %i MÁSODPERCIG A KIHAGYÁSHOZ"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "GYORS RENDSZERVÁLTÁS"

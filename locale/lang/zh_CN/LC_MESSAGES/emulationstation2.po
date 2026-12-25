@@ -725,6 +725,12 @@ msgstr "合辑"
 msgid "Unknown"
 msgstr "未知"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -735,6 +741,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1056,6 +1065,45 @@ msgstr "配对蓝牙手柄"
 msgid "PAIR"
 msgstr "配对"
 
+msgid "CHOOSE"
+msgstr "选择"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "放大"
+
+msgid "SELECT"
+msgstr "选择"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "缩小"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "更改"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "游戏合辑设置"
 
@@ -1188,35 +1236,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "控制中心"
 
-msgid "CHOOSE"
-msgstr "选择"
-
-msgid "SELECT"
-msgstr "选择"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "手柄按键设置"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "手柄和蓝牙设置"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "控制器优先级"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "玩家分配"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1340,11 +1370,14 @@ msgstr "STEAMDECK鼠标/枪设置"
 msgid "BLUETOOTH"
 msgstr "蓝牙"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "启用蓝牙"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "自动配对蓝牙键盘"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "启用蓝牙"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "手动配对蓝牙设备"
@@ -1358,6 +1391,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "仅使用第一个手柄控制主界面"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "右侧模拟摇杆改变音量"
 
@@ -1369,12 +1408,6 @@ msgstr "枪支移动容忍度"
 
 msgid "DISPLAY OPTIONS"
 msgstr "视图画面选项"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "显示控制器通知"
@@ -1454,6 +1487,9 @@ msgstr "默认"
 msgid "NOT CONNECTED"
 msgstr "未连接"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "手柄按键设置"
+
 msgid "SETTINGS"
 msgstr "设置"
 
@@ -1469,6 +1505,12 @@ msgstr ""
 "即将开始映射一个手柄。请您基于按键的位置而不是其物理标签进行映射。\n"
 "如果没有专门用于热键的按键，请使用SELECT按键。\n"
 "遇到没有的按钮或摇杆时可以通过长按任意键来跳过。完成后请按南方向按键确认。"
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "控制器优先级"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "玩家分配"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1720,6 +1762,20 @@ msgstr "左"
 msgid "RIGHT"
 msgstr "右"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "未检测到游戏手柄"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "检测到有 %i 个手柄/控制器"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "请按住控制器上的任意按键以继续配置。"
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "按ESC或热键取消。"
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "当前下载队列"
 
@@ -1750,21 +1806,6 @@ msgstr "父文件夹"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "截图文件夹"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "放大"
-
-msgid "ZOOM OUT"
-msgstr "缩小"
 
 msgid "GAME MEDIA"
 msgstr "游戏媒体"
@@ -2161,6 +2202,145 @@ msgstr "包含的游戏系统"
 msgid "MOVE"
 msgstr "移动"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "北按钮"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "南按钮"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "东按钮"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "西按钮"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "开始"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "选择"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "十字方向键上"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "十字方向键下"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "十字方向键左"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "十字方向键右"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "左摇杆上"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "左摇杆下"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "左摇杆左"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "左摇杆右"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "右摇杆上"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "右摇杆下"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "右摇杆左"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "右摇杆右"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "肩键L1"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "肩键R1"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "扳机键L2"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "扳机键R2"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "左摇杆按压键（L3）"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "右摇杆按压键（R3）"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "热键"
+
+msgid "KEYBOARD"
+msgstr "键盘"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "游戏手柄 %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"温馨提示：您没有为热键分配按钮。如果不分配热键，您将无法使用手柄退出游戏。是"
+"否要使用“选择”按钮作为热键？"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "设置选择键为热键"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "不分配热键（不建议）"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "按任意键"
+
+msgid "-NOT DEFINED-"
+msgstr "-未定义-"
+
+msgid "ALREADY TAKEN"
+msgstr "按键已被占用"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2491,11 +2671,14 @@ msgstr "账户"
 msgid "UPDATES & DOWNLOADS"
 msgstr "更新和下载"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "系统设置"
 
-msgid "INFORMATION"
-msgstr "信息"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "解锁用户界面模式"
@@ -2520,6 +2703,9 @@ msgstr "抓取工具正在运行，是否停止？"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "确定更新游戏列表吗?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2936,6 +3122,9 @@ msgstr "WI-FI 密码"
 msgid "USE"
 msgstr "使用"
 
+msgid "INFORMATION"
+msgstr "信息"
+
 msgid "IP ADDRESS"
 msgstr "IP地址"
 
@@ -3019,6 +3208,15 @@ msgstr "启用导航声音"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "启用视频预览声音"
+
+msgid "AUDIO OUTPUT"
+msgstr "音频输出"
+
+msgid "AUDIO PROFILE"
+msgstr "音频输出配置文件"
+
+msgid "Available options can change depending on current audio output."
+msgstr "可用选项会根据当前音频输出而改变。"
 
 msgid "ACCOUNT"
 msgstr "帐户"
@@ -3226,9 +3424,6 @@ msgid ""
 "filename to use."
 msgstr "如果游戏列表中没有指定图像，尝试查找具有相同文件名的媒体。"
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3247,6 +3442,12 @@ msgstr "用户界面"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "循环画面转场"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "运行游戏时隐藏界面"
@@ -3320,6 +3521,18 @@ msgid ""
 "take full effect."
 msgstr "选择物理键盘布局. 为使更改完全生效, 可能需要重新启动."
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "选择你的时区"
 
@@ -3392,15 +3605,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "为EmulationStation设置显示器分辨率。"
-
-msgid "AUDIO OUTPUT"
-msgstr "音频输出"
-
-msgid "AUDIO PROFILE"
-msgstr "音频输出配置文件"
-
-msgid "Available options can change depending on current audio output."
-msgstr "可用选项会根据当前音频输出而改变。"
 
 msgid "HDR"
 msgstr "HDR（高动态范围）"
@@ -3506,11 +3710,17 @@ msgstr ""
 "禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护"
 "能力。"
 
-msgid "SYSTEM"
-msgstr "系统"
-
 msgid "VIEW USER MANUAL"
 msgstr "查看用户手册"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "格式化设备"
@@ -3991,9 +4201,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4004,9 +4211,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4656,6 +4860,9 @@ msgstr "系统磁盘使用"
 msgid "DISK USAGE"
 msgstr "磁盘使用情况"
 
+msgid "SYSTEM"
+msgstr "系统"
+
 msgid "VIDEO DRIVER"
 msgstr "显卡驱动"
 
@@ -4668,7 +4875,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5104,9 +5311,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5449,9 +5653,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "完整"
 
@@ -5662,9 +5863,6 @@ msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "%i 已选择"
 
-msgid "CHANGE"
-msgstr "更改"
-
 msgid "MOVE CURSOR"
 msgstr "移动鼠标"
 
@@ -5673,172 +5871,6 @@ msgstr "编辑"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "欢迎"
-
-msgid "CONFIGURE INPUT"
-msgstr "配置控制器"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "检测到有 %i 个手柄/控制器"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "未检测到游戏手柄"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "请按住控制器上的任意按键以继续配置。"
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "按ESC取消。"
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "按ESC或热键取消。"
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "北按钮"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "南按钮"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "东按钮"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "西按钮"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "开始"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "选择"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "十字方向键上"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "十字方向键下"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "十字方向键左"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "十字方向键右"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "左摇杆上"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "左摇杆下"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "左摇杆左"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "左摇杆右"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "右摇杆上"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "右摇杆下"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "右摇杆左"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "右摇杆右"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "肩键L1"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "肩键R1"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "扳机键L2"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "扳机键R2"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "左摇杆按压键（L3）"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "右摇杆按压键（R3）"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "热键"
-
-msgid "CONFIGURING"
-msgstr "配置"
-
-msgid "KEYBOARD"
-msgstr "键盘"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "游戏手柄 %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "长按任意键跳过"
-
-msgid "-NOT DEFINED-"
-msgstr "-未定义-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"温馨提示：您没有为热键分配按钮。如果不分配热键，您将无法使用手柄退出游戏。是"
-"否要使用“选择”按钮作为热键？"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "设置选择键为热键"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "不分配热键（不建议）"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "长按 %iS 跳过"
-
-msgid "PRESS ANYTHING"
-msgstr "按任意键"
-
-msgid "ALREADY TAKEN"
-msgstr "按键已被占用"
 
 msgid "DISCARD CHANGES"
 msgstr "放弃更改"
@@ -5895,6 +5927,29 @@ msgstr[0] "%d 分钟前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "手柄和蓝牙设置"
+
+#~ msgid "WELCOME"
+#~ msgstr "欢迎"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "配置控制器"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "按ESC取消。"
+
+#~ msgid "CONFIGURING"
+#~ msgstr "配置"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "长按任意键跳过"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "长按 %iS 跳过"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "快速系统选择"

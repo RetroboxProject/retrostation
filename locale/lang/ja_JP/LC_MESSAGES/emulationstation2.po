@@ -728,6 +728,12 @@ msgstr "コレクション"
 msgid "Unknown"
 msgstr "---"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -738,6 +744,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1059,6 +1068,45 @@ msgstr "BLUETOOTH デバイスのペアリング"
 msgid "PAIR"
 msgstr "ペアリング中"
 
+msgid "CHOOSE"
+msgstr "移動選択"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "拡大+"
+
+msgid "SELECT"
+msgstr "セレクト(選択)"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "縮小-"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "変更"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "ゲームコレクション設定"
 
@@ -1191,35 +1239,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr "コントロールセンター"
 
-msgid "CHOOSE"
-msgstr "移動選択"
-
-msgid "SELECT"
-msgstr "セレクト(選択)"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "コントローラー 設定"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "コントローラー＆BLUETOOTH 設定"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "コントローラーの優先順位"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "プレイヤーの割当"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1343,11 +1373,14 @@ msgstr "STEAMDECK マウス/銃 設定"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "BLUETOOTH を有効"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "BLUETOOTH コントローラーをペアリング"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "BLUETOOTH を有効"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "BLUETOOTH デバイスをペアリング"
@@ -1361,6 +1394,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "最初のコントローラだけでESメニューを操作する"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "右アナログスティックで音量調整をします"
 
@@ -1372,12 +1411,6 @@ msgstr "ガンコン移動公差(許容誤差範囲)"
 
 msgid "DISPLAY OPTIONS"
 msgstr "表示設定"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "コントローラーからの通知を表示"
@@ -1457,6 +1490,9 @@ msgstr "標準"
 msgid "NOT CONNECTED"
 msgstr "未接続"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "コントローラー 設定"
+
 msgid "SETTINGS"
 msgstr "設定"
 
@@ -1474,6 +1510,12 @@ msgstr ""
 "置） ホットキー用の特別なボタン(PSやHOME)が ない場合は、「セレクト」ボタンを"
 "使用して ください。ボタンを長押しで、割り当てられない ボタン/スティックをス"
 "キップします。 完了したら、決定（南）ボタンを押して確認してください。"
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "コントローラーの優先順位"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "プレイヤーの割当"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1725,6 +1767,20 @@ msgstr "左"
 msgid "RIGHT"
 msgstr "右"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "ゲームパッドが検出されませんでした"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i パッドが検出されました"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "ボタンを押し続けると、 コントローラーの設定をします"
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "ESC またはホットキーを押すと、キャンセルします"
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "現在ダウンロードキューにあります"
 
@@ -1755,21 +1811,6 @@ msgstr "親フォルダ"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "スクリーンショットフォルダ"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "拡大+"
-
-msgid "ZOOM OUT"
-msgstr "縮小-"
 
 msgid "GAME MEDIA"
 msgstr "ゲームメディア"
@@ -2166,6 +2207,145 @@ msgstr "スクレイプするシステム"
 msgid "MOVE"
 msgstr "移動"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "N ボタン / 上位置"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "S ボタン / 下位置"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "E ボタン / 右位置"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "W ボタン / 左位置"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "スタート"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "セレクト"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "十字キー上"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "十字キー下"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "十字キー左"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "十字キー右"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "左アナログST 上"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "左アナログST 下"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "左アナログST 左"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "左アナログST 右"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "右アナログST 上"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "右アナログST 下"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "右アナログST 左"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "右アナログST 右"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "左 ショルダー(L1)"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "右 ショルダー(R1)"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "左 トリガー(L2)"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "右 トリガー(R2)"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "左 アナログST押(L3)"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "右 アナログST押(R3)"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "ホットキー"
+
+msgid "KEYBOARD"
+msgstr "キーボード"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "ゲームパッド %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"ホットキーを使用するボタンを選択しませんでした。 これは、コントローラーでゲー"
+"ムを終了するために必要です。 ホットキーに「セレクト」ボタンを 使用しますか?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "「セレクト」をホットキーに設定"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "ホットキーの割り当てをしない"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "割当ボタンを押す"
+
+msgid "-NOT DEFINED-"
+msgstr "-未割当-"
+
+msgid "ALREADY TAKEN"
+msgstr "既に割り当て済み"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr "内部ストレージにインストール"
 
@@ -2504,11 +2684,14 @@ msgstr "アカウント"
 msgid "UPDATES & DOWNLOADS"
 msgstr "更新とダウンロード"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "システム 設定"
 
-msgid "INFORMATION"
-msgstr "情報"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "ユーザーインターフェイスモードのロック解除"
@@ -2533,6 +2716,9 @@ msgstr "スクレイプが実行されています。中止しますか?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ゲームリストを更新しますか？"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2950,6 +3136,9 @@ msgstr "WI-FI キー"
 msgid "USE"
 msgstr "使用"
 
+msgid "INFORMATION"
+msgstr "情報"
+
 msgid "IP ADDRESS"
 msgstr "IP アドレス"
 
@@ -3033,6 +3222,15 @@ msgstr "操作音を有効"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "デモ動画のBGMを有効"
+
+msgid "AUDIO OUTPUT"
+msgstr "音声出力"
+
+msgid "AUDIO PROFILE"
+msgstr "音声プロファイル"
+
+msgid "Available options can change depending on current audio output."
+msgstr "現在の音声出力設定に応じて設定項目が変わる場合があります"
 
 msgid "ACCOUNT"
 msgstr "アカウント"
@@ -3248,9 +3446,6 @@ msgstr ""
 "gamelist.xmlにイメージ画像の指定が無い場合、\n"
 "同じファイル名の画像を検索し設定します"
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3269,6 +3464,12 @@ msgstr "ユーザーインターフェイス"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "メニュー回転(カルーセル)効果"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "ゲーム開始時のイメージ画、ゲーム名を非表示"
@@ -3348,6 +3549,18 @@ msgstr ""
 "物理キーボードレイアウトを選択します。変更を完全に有効にするには再起動が必要"
 "になる場合があります"
 
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
+msgstr ""
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "タイムゾーンを選択"
 
@@ -3423,15 +3636,6 @@ msgid "Sets the display's resolution for emulationstation."
 msgstr ""
 "ESで表示する解像度を設定します(自動＝最大)\n"
 "問題がでる場合は1920x1080以下を試してください"
-
-msgid "AUDIO OUTPUT"
-msgstr "音声出力"
-
-msgid "AUDIO PROFILE"
-msgstr "音声プロファイル"
-
-msgid "Available options can change depending on current audio output."
-msgstr "現在の音声出力設定に応じて設定項目が変わる場合があります"
 
 msgid "HDR"
 msgstr "HDR"
@@ -3540,11 +3744,17 @@ msgstr ""
 "緩和策を無効にすると、一部のシステムではパフォーマンスが向上する可能性がある"
 "一方で、特定のCPUの脆弱性に対する保護機能が低下することになります。"
 
-msgid "SYSTEM"
-msgstr "システム"
-
 msgid "VIEW USER MANUAL"
 msgstr "ユーザーズマニュアルを表示"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "ファイルシステムの変更とフォーマット"
@@ -4027,9 +4237,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4040,9 +4247,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4712,6 +4916,9 @@ msgstr "システムデータ使用量/容量"
 msgid "DISK USAGE"
 msgstr "データ使用量/容量"
 
+msgid "SYSTEM"
+msgstr "システム"
+
 msgid "VIDEO DRIVER"
 msgstr "ビデオ ドライバ"
 
@@ -4724,7 +4931,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5163,9 +5370,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5508,9 +5712,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "フルモード"
 
@@ -5723,9 +5924,6 @@ msgid "%i SELECTED"
 msgid_plural "%i SELECTED"
 msgstr[0] "%i 種 選択"
 
-msgid "CHANGE"
-msgstr "変更"
-
 msgid "MOVE CURSOR"
 msgstr "カーソル移動"
 
@@ -5734,172 +5932,6 @@ msgstr "編集"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "ようこそ"
-
-msgid "CONFIGURE INPUT"
-msgstr "ボタン設定"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i パッドが検出されました"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "ゲームパッドが検出されませんでした"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "ボタンを押し続けると、 コントローラーの設定をします"
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "ESCキーでキャンセルします"
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "ESC またはホットキーを押すと、キャンセルします"
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "N ボタン / 上位置"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "S ボタン / 下位置"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "E ボタン / 右位置"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "W ボタン / 左位置"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "スタート"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "セレクト"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "十字キー上"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "十字キー下"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "十字キー左"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "十字キー右"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "左アナログST 上"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "左アナログST 下"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "左アナログST 左"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "左アナログST 右"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "右アナログST 上"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "右アナログST 下"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "右アナログST 左"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "右アナログST 右"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "左 ショルダー(L1)"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "右 ショルダー(R1)"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "左 トリガー(L2)"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "右 トリガー(R2)"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "左 アナログST押(L3)"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "右 アナログST押(R3)"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "ホットキー"
-
-msgid "CONFIGURING"
-msgstr "設定中"
-
-msgid "KEYBOARD"
-msgstr "キーボード"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "ゲームパッド %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "キー/ボタンを押し続けるとスキップ"
-
-msgid "-NOT DEFINED-"
-msgstr "-未割当-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"ホットキーを使用するボタンを選択しませんでした。 これは、コントローラーでゲー"
-"ムを終了するために必要です。 ホットキーに「セレクト」ボタンを 使用しますか?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "「セレクト」をホットキーに設定"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "ホットキーの割り当てをしない"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "%iS 長押しでスキップ"
-
-msgid "PRESS ANYTHING"
-msgstr "割当ボタンを押す"
-
-msgid "ALREADY TAKEN"
-msgstr "既に割り当て済み"
 
 msgid "DISCARD CHANGES"
 msgstr "変更をしない"
@@ -5956,6 +5988,29 @@ msgstr[0] "%d 分前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "コントローラー＆BLUETOOTH 設定"
+
+#~ msgid "WELCOME"
+#~ msgstr "ようこそ"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "ボタン設定"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "ESCキーでキャンセルします"
+
+#~ msgid "CONFIGURING"
+#~ msgstr "設定中"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "キー/ボタンを押し続けるとスキップ"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "%iS 長押しでスキップ"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "クイックシステム選択"

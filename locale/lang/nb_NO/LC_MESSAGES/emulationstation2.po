@@ -729,6 +729,12 @@ msgstr "Samlinger"
 msgid "Unknown"
 msgstr "Ukjent"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -739,6 +745,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1060,6 +1069,45 @@ msgstr "PAR EN BLUETOOTH ENHET"
 msgid "PAIR"
 msgstr "PAR"
 
+msgid "CHOOSE"
+msgstr "VELG"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "ZOOM IN"
+
+msgid "SELECT"
+msgstr "VELG"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "ZOOM OUT"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "ENDRE"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "INNSTILLINGER FOR SPILL SAMLING"
 
@@ -1192,35 +1240,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CHOOSE"
-msgstr "VELG"
-
-msgid "SELECT"
-msgstr "VELG"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "KONTROLLINNSTILLINGER"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "KONTROLLER & BLUETOOTH INNSTILLINGER"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "KONTROLLERES PRIORITET"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "SPILLEROPPDRAG"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1344,11 +1374,14 @@ msgstr "STEAMDECK MUS/PISTOL INNSTILLINGER"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "AKTIVER BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "PAR BLUETOOTH PAD-ER AUTOMATISK"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "AKTIVER BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "PAR EN BLUETOOTH ENHET MANUELT"
@@ -1362,6 +1395,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "KONTROLLER EMULATIONSTATION KUN MED FØRSTE JOYSTICK"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1373,12 +1412,6 @@ msgstr "VÅPEN BEVEGELSE TOLERANSE"
 
 msgid "DISPLAY OPTIONS"
 msgstr "VISNINGSVALG"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "VIS KONTROLLER VARSLER"
@@ -1458,6 +1491,9 @@ msgstr "standard"
 msgid "NOT CONNECTED"
 msgstr "FRAKOBLET"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "KONTROLLINNSTILLINGER"
+
 msgid "SETTINGS"
 msgstr "INNSTILLINGER"
 
@@ -1474,6 +1510,12 @@ msgstr ""
 "ETIKETTEN. HVIS DU IKKE HAR EN SPESIELL KNAPP FOR HURTIGTAST, BRUK SELECT-"
 "KNAPPEN. HOPP OVER ALLE KNAPPER/PINNER DU IKKE HAR VED Å HOLDE INN EN KNAPP. "
 "TRYKK PÅ SØR-KNAPPEN FOR Å BEKREFTE NÅR FERDIG."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "KONTROLLERES PRIORITET"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "SPILLEROPPDRAG"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1725,6 +1767,21 @@ msgstr "VENSTRE"
 msgid "RIGHT"
 msgstr "HØYRE"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "INGEN KONTROLLERE OPPDAGET"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "%i KONTROLLER OPPDAGET"
+msgstr[1] "%i KONTROLLERE OPPDAGET"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "HOLD EN KNAPP PÅ ENHETEN DIN FOR Å KONFIGUERE DEN."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "TRYKK ESC ELLER EN HURTIGTAST FOR Å AVBRYTE."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ER I NEDLASTINGSKØ"
 
@@ -1755,21 +1812,6 @@ msgstr "FORELDREMAPPE"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "SKJERMBILDEMAPPE"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "ZOOM IN"
-
-msgid "ZOOM OUT"
-msgstr "ZOOM OUT"
 
 msgid "GAME MEDIA"
 msgstr "SPILL MEDIA"
@@ -2163,6 +2205,145 @@ msgstr "SYSTEMER INKLUDERT"
 msgid "MOVE"
 msgstr "FLYTT"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "NORD"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "SØR"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "ØST"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "VEST"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD OPP"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD NED"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD VENSTRE"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD HØYRE"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "VENSTRE ANALOG OPP"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "VENSTRE ANALOG NED"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "VENSTRE ANALOG VENSTRE"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "VENSTRE ANALOG HØYRE"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "HØYRE ANALOG OPP"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "HØYRE ANALOG NED"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "HØYRE ANALOG VENSTRE"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "HØYRE ANALOG HØYRE"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "VENSTRE SKULDER"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "HØYRE SKULDER"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "VENSTRE TRIGGER"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "HØYRE TRIGGER"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "VENSTRE PINNE PRESS"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "HØYRE PINNE PRESS"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "HOTKEY"
+
+msgid "KEYBOARD"
+msgstr "TASTATUR"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "KONTROLLER %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"INGEN HURTIGTAST ER TILDELT. DETTE KREVES FOR Å AVSLUTTE SPILL MED EN "
+"KONTROLL. VIL DU BRUKE SELECT-KNAPPEN SOM DIN HURTIGTAST?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "SET SELECT SOM HURTIGTAST"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "IKKE TILDEL HOTKEY"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "TRYKK HVA SOM HELST"
+
+msgid "-NOT DEFINED-"
+msgstr "-IKKE DEFINERT-"
+
+msgid "ALREADY TAKEN"
+msgstr "ALLEREDE OPPTATT"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2493,11 +2674,14 @@ msgstr "KONTOER"
 msgid "UPDATES & DOWNLOADS"
 msgstr "OPPDATERINGER & NEDLASTNINGER"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "SYSTEM INSTILLINGER"
 
-msgid "INFORMATION"
-msgstr "INFORMASJON"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "LÅS OPP BRUKERGRENSESNITT MODUS"
@@ -2522,6 +2706,9 @@ msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "VIRKELIG OPPDATERE SPILLLISTER?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2945,6 +3132,9 @@ msgstr "NETTVERKSPASSORD"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "INFORMASJON"
+
 msgid "IP ADDRESS"
 msgstr "IP ADRESSE"
 
@@ -3028,6 +3218,15 @@ msgstr "AKTIVER NAVIGASJONSLYDER"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "AKTIVER VIDEO FORHÅNDSVISNING LYD"
+
+msgid "AUDIO OUTPUT"
+msgstr "LYDUTGANG"
+
+msgid "AUDIO PROFILE"
+msgstr "LYDPROFIL"
+
+msgid "Available options can change depending on current audio output."
+msgstr "Tilgjengelige valg kan endres avhengig av gjeldende lydutgang."
 
 msgid "ACCOUNT"
 msgstr "KONTO"
@@ -3239,9 +3438,6 @@ msgstr ""
 "Hvis det ikke er angitt noe bilde i spilllisten, prøv å finne medier med "
 "samme filnavn som skal brukes."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3260,6 +3456,12 @@ msgstr "BRUKERGRENSESNITT"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "Karusell overganger"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "SKJUL EMULATIONSTATION NÅR ET SPILL KJØRER"
@@ -3333,6 +3535,18 @@ msgstr ""
 msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
+msgstr ""
+
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
 msgstr ""
 
 msgid "SELECT YOUR TIME ZONE"
@@ -3409,15 +3623,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Stiller inn skjermens oppløsning for EmulationStation."
-
-msgid "AUDIO OUTPUT"
-msgstr "LYDUTGANG"
-
-msgid "AUDIO PROFILE"
-msgstr "LYDPROFIL"
-
-msgid "Available options can change depending on current audio output."
-msgstr "Tilgjengelige valg kan endres avhengig av gjeldende lydutgang."
 
 msgid "HDR"
 msgstr ""
@@ -3521,11 +3726,17 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "SYSTEM"
-
 msgid "VIEW USER MANUAL"
 msgstr "VIS BRUKERMANUAL"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "FORMATER ENHET"
@@ -4007,9 +4218,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4020,9 +4228,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4674,6 +4879,9 @@ msgstr "BRUK AV DISKPLASS"
 msgid "DISK USAGE"
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "SYSTEM"
+
 msgid "VIDEO DRIVER"
 msgstr "VIDEO DRIVER"
 
@@ -4686,7 +4894,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5122,9 +5330,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5470,9 +5675,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Full"
 
@@ -5687,9 +5889,6 @@ msgid_plural "%i SELECTED"
 msgstr[0] "%i valgt"
 msgstr[1] "%i valgt"
 
-msgid "CHANGE"
-msgstr "ENDRE"
-
 msgid "MOVE CURSOR"
 msgstr "FLYTT MUSEPEKER"
 
@@ -5698,174 +5897,6 @@ msgstr "ENDRE"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "VELKOMMEN"
-
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGUER INNDATA"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "%i KONTROLLER OPPDAGET"
-msgstr[1] "%i KONTROLLERE OPPDAGET"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "INGEN KONTROLLERE OPPDAGET"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "HOLD EN KNAPP PÅ ENHETEN DIN FOR Å KONFIGUERE DEN."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "TRYKK ESC FOR Å AVBRYTE."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "TRYKK ESC ELLER EN HURTIGTAST FOR Å AVBRYTE."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "NORD"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "SØR"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "ØST"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "VEST"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD OPP"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD NED"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD VENSTRE"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD HØYRE"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "VENSTRE ANALOG OPP"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "VENSTRE ANALOG NED"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "VENSTRE ANALOG VENSTRE"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "VENSTRE ANALOG HØYRE"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "HØYRE ANALOG OPP"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "HØYRE ANALOG NED"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "HØYRE ANALOG VENSTRE"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "HØYRE ANALOG HØYRE"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "VENSTRE SKULDER"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "HØYRE SKULDER"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "VENSTRE TRIGGER"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "HØYRE TRIGGER"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "VENSTRE PINNE PRESS"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "HØYRE PINNE PRESS"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "HOTKEY"
-
-msgid "CONFIGURING"
-msgstr "KONFIGUERER"
-
-msgid "KEYBOARD"
-msgstr "TASTATUR"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "KONTROLLER %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "HOLD HVILKEN SOM HELST KNAPP FOR Å HOPPE OVER"
-
-msgid "-NOT DEFINED-"
-msgstr "-IKKE DEFINERT-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"INGEN HURTIGTAST ER TILDELT. DETTE KREVES FOR Å AVSLUTTE SPILL MED EN "
-"KONTROLL. VIL DU BRUKE SELECT-KNAPPEN SOM DIN HURTIGTAST?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "SET SELECT SOM HURTIGTAST"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "IKKE TILDEL HOTKEY"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "HOLD I %iS FOR Å HOPPE OVER"
-msgstr[1] "HOLD I %iS FOR Å HOPPE OVER"
-
-msgid "PRESS ANYTHING"
-msgstr "TRYKK HVA SOM HELST"
-
-msgid "ALREADY TAKEN"
-msgstr "ALLEREDE OPPTATT"
 
 msgid "DISCARD CHANGES"
 msgstr "FORKAST ENDRINGER"
@@ -5927,6 +5958,30 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "KONTROLLER & BLUETOOTH INNSTILLINGER"
+
+#~ msgid "WELCOME"
+#~ msgstr "VELKOMMEN"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "KONFIGUER INNDATA"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "TRYKK ESC FOR Å AVBRYTE."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "KONFIGUERER"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "HOLD HVILKEN SOM HELST KNAPP FOR Å HOPPE OVER"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "HOLD I %iS FOR Å HOPPE OVER"
+#~ msgstr[1] "HOLD I %iS FOR Å HOPPE OVER"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "RASKT PLATTFORM VALG"

@@ -736,6 +736,12 @@ msgstr "Коллекции"
 msgid "Unknown"
 msgstr "Неизвестно"
 
+msgid "WI-FI"
+msgstr "WI-FI"
+
+msgid "ETHERNET"
+msgstr "ETHERNET"
+
 msgid "OPERATING SYSTEM"
 msgstr "ОПЕРАЦИОННАЯ СИСТЕМА"
 
@@ -747,6 +753,9 @@ msgstr "НАЗВАНИЕ"
 
 msgid "DRIVER"
 msgstr "ДРАЙВЕР"
+
+msgid "NETWORK"
+msgstr "СЕТЬ"
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
 msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ СИСТЕМНЫЙ ВЫБОР ANDROID"
@@ -1075,6 +1084,45 @@ msgstr "СОПРЯЖЕНИЕ BLUETOOTH УСТРОЙСТВ"
 msgid "PAIR"
 msgstr "CОПРЯЖЕНИЕ"
 
+msgid "CHOOSE"
+msgstr "ВЫБРАТЬ"
+
+msgid "MONTH"
+msgstr "МЕСЯЦ"
+
+msgid "DECADE"
+msgstr "ДЕСЯТИЛЕТИЕ"
+
+msgid "ZOOM IN"
+msgstr "УВЕЛИЧИТЬ"
+
+msgid "SELECT"
+msgstr "ВЫБОР"
+
+msgid "GO"
+msgstr "ПЕРЕЙТИ"
+
+msgid "ZOOM OUT"
+msgstr "УМЕНЬШИТЬ"
+
+msgid "TIME"
+msgstr "ВРЕМЯ"
+
+msgid "HOURS"
+msgstr "ЧАСЫ"
+
+msgid "MINUTES"
+msgstr "МИНУТЫ"
+
+msgid "SECONDS"
+msgstr "СЕКУНДЫ"
+
+msgid "CHANGE"
+msgstr "ИЗМЕНИТЬ"
+
+msgid "TYPE"
+msgstr "ВВОД"
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "НАСТРОЙКИ КОЛЛЕКЦИИ ИГР"
 
@@ -1207,35 +1255,17 @@ msgstr "ПРЯМОЙ ЭФИР"
 msgid "CONTROL CENTER"
 msgstr "ЦЕНТР УПРАВЛЕНИЯ"
 
-msgid "CHOOSE"
-msgstr "ВЫБРАТЬ"
-
-msgid "SELECT"
-msgstr "ВЫБОР"
-
 msgid "CONNECT A CONTROLLER"
 msgstr "ПОДКЛЮЧИ КОНТРОЛЛЕР"
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
-msgstr "ИЛИ КОСНИСЬ ЭКРАНА, ЧТОБЫ ПРОДОЛЖИТЬ БЕЗ НЕГО"
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr "BLUETOOTH-КОНТРОЛЛЕРЫ СОПРЯГАЮТСЯ САМИ: ВКЛЮЧИ НА НИХ РЕЖИМ СОПРЯЖЕНИЯ"
 
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
+msgstr "ИЛИ КОСНИСЬ ЭКРАНА, ЧТОБЫ ПРОДОЛЖИТЬ БЕЗ НЕГО"
+
 msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
 msgstr "ИЛИ НАЖМИ ЛЮБУЮ КЛАВИШУ, ЧТОБЫ ПРОДОЛЖИТЬ БЕЗ НЕГО"
-
-msgid "CONTROLLER SETTINGS"
-msgstr "НАСТРОЙКИ КОНТРОЛЛЕРА"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "НАСТРОЙКИ КОНТРОЛЛЕРОВ И УСТРОЙСТВ"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ПРИОРИТЕТ КОНТРОЛЛЕРОВ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "НАЗНАЧЕНИЯ ИГРОКА"
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1359,11 +1389,14 @@ msgstr "STEAMDECK МЫШЬ/НАСТРОЙКИ ПИСТОЛЕТА"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "ВКЛЮЧИТЬ BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "АВТОМАТИЧЕСКОЕ СОПРЯЖЕНИЕ BLUETOOTH УСТРОЙСТВ"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr "НАСТРОЙКИ BLUETOOTH"
+
+msgid "ENABLE BLUETOOTH"
+msgstr "ВКЛЮЧИТЬ BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "РУЧНОЕ СОПРЯЖЕНИЕ BLUETOOTH УСТРОЙСТВ"
@@ -1377,6 +1410,12 @@ msgstr "Что делают кнопки в оболочке и с чего он
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "УПРАВЛЯТЬ EMULATIONSTATION ТОЛЬКО ПЕРВЫМ КОНТРОЛЛЕРОМ"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr "ПРОСИТЬ КОНТРОЛЛЕР, КОГДА ЕГО НЕТ"
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr "Отключи, чтобы пользоваться клавиатурой, мышью или сенсорным экраном"
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr "ПРАВЫЙ СТИК МЕНЯЕТ ГРОМКОСТЬ"
 
@@ -1389,12 +1428,6 @@ msgstr "ДОПУСТИМОСТЬ ПЕРЕМЕЩЕНИЯ ПИСТОЛЕТА"
 
 msgid "DISPLAY OPTIONS"
 msgstr "НАСТРОЙКИ ЭКРАНА"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr "ПРОСИТЬ КОНТРОЛЛЕР, КОГДА ЕГО НЕТ"
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr "Отключи, чтобы пользоваться клавиатурой, мышью или сенсорным экраном"
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ПОКАЗЫВАТЬ УВЕДОМЛЕНИЯ КОНТРОЛЛЕРА"
@@ -1474,6 +1507,9 @@ msgstr "по умолчанию"
 msgid "NOT CONNECTED"
 msgstr "НЕ ПОДКЛЮЧЕНО"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "НАСТРОЙКИ КОНТРОЛЛЕРА"
+
 msgid "SETTINGS"
 msgstr "НАСТРОЙКИ"
 
@@ -1490,6 +1526,12 @@ msgstr ""
 "НАДПИСИ. ЕСЛИ НЕТ ОТДЕЛЬНОЙ КНОПКИ ДЛЯ ХОТКЕЯ, ИСПОЛЬЗУЙ SELECT. ЧТОБЫ "
 "ПРОПУСТИТЬ КНОПКИ/СТИКИ, КОТОРЫХ НЕТ, УДЕРЖИВАЙ ЛЮБУЮ КНОПКУ. КОГДА "
 "ЗАКОНЧИШЬ, НАЖМИ НИЖНЮЮ КНОПКУ ДЛЯ ПОДТВЕРЖДЕНИЯ."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "ПРИОРИТЕТ КОНТРОЛЛЕРОВ"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "НАЗНАЧЕНИЯ ИГРОКА"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr "НЕДОСТУПНО, ПОКА ОТКРЫТА ИГРА"
@@ -1741,6 +1783,22 @@ msgstr "ВЛЕВО"
 msgid "RIGHT"
 msgstr "ВПРАВО"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "КОНТРОЛЛЕРЫ НЕ ОБНАРУЖЕНЫ"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "ОБНАРУЖЕН %i КОНТРОЛЛЕР"
+msgstr[1] "ОБНАРУЖЕНО %i КОНТРОЛЛЕРА"
+msgstr[2] "ОБНАРУЖЕНО %i КОНТРОЛЛЕРОВ"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "УДЕРЖИВАЙ КНОПКУ НА УСТРОЙСТВЕ ДЛЯ НАСТРОЙКИ."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "НАЖМИ ESC ИЛИ ХОТКЕЙ ДЛЯ ОТМЕНЫ."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "В ОЧЕРЕДИ ЗАГРУЗКИ"
 
@@ -1771,21 +1829,6 @@ msgstr "РОДИТЕЛЬСКАЯ ПАПКА"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "ПАПКА СКРИНШОТОВ"
-
-msgid "MONTH"
-msgstr "МЕСЯЦ"
-
-msgid "DECADE"
-msgstr "ДЕСЯТИЛЕТИЕ"
-
-msgid "GO"
-msgstr "ПЕРЕЙТИ"
-
-msgid "ZOOM IN"
-msgstr "УВЕЛИЧИТЬ"
-
-msgid "ZOOM OUT"
-msgstr "УМЕНЬШИТЬ"
 
 msgid "GAME MEDIA"
 msgstr "МЕДИА ИГРЫ"
@@ -2186,6 +2229,145 @@ msgstr "ВЫБРАННЫЕ СИСТЕМЫ"
 msgid "MOVE"
 msgstr "ДВИГАТЬ"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "СЕВЕР (СВЕРХУ)"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "ЮГ (СНИЗУ)"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "ВОСТОК (СПРАВА)"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "ЗАПАД (СЛЕВА)"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "КРЕСТОВИНА - ВВЕРХ"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "КРЕСТОВИНА - ВНИЗ"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "КРЕСТОВИНА - ВЛЕВО"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "КРЕСТОВИНА - ВПРАВО"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "ЛЕВЫЙ АНАЛОГ ВВЕРХ"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "ЛЕВЫЙ АНАЛОГ ВНИЗ"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "ЛЕВЫЙ АНАЛОГ ВЛЕВО"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "ЛЕВЫЙ АНАЛОГ ВПРАВО"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "ПРАВЫЙ АНАЛОГ ВВЕРХ"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "ПРАВЫЙ АНАЛОГ ВНИЗ"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "ПРАВЫЙ АНАЛОГ ВЛЕВО"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "ПРАВЫЙ АНАЛОГ ВПРАВО"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "ЛЕВЫЙ БАМПЕР"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "ПРАВЫЙ БАМПЕР"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "ЛЕВЫЙ ТРИГГЕР"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "ПРАВЫЙ ТРИГГЕР"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "НАЖАТИЕ НА ЛЕВЫЙ СТИК"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "НАЖАТИЕ НА ПРАВЫЙ СТИК"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "ХОТКЕЙ"
+
+msgid "KEYBOARD"
+msgstr "КЛАВИАТУРА"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr "НАСТРОЙКА: %s"
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "КОНТРОЛЛЕР %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"ХОТКЕЙ НЕ НАЗНАЧЕН. ОН НУЖЕН ДЛЯ ВЫХОДА ИЗ ИГР С КОНТРОЛЛЕРА. ХОЧЕШЬ "
+"ИСПОЛЬЗОВАТЬ SELECT КАК ХОТКЕЙ?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "УСТАНОВИТЬ ХОТКЕЙ НА SELECT"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "НЕ УСТАНАВЛИВАТЬ ХОТКЕЙ"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr "НАЖМИ ЧТО-НИБУДЬ (УДЕРЖИВАЙ — ПРОПУСК)"
+
+msgid "PRESS ANYTHING"
+msgstr "НАЖМИ ЛЮБУЮ КНОПКУ"
+
+msgid "-NOT DEFINED-"
+msgstr "-НЕ НАЗНАЧЕНО-"
+
+msgid "ALREADY TAKEN"
+msgstr "УЖЕ ЗАНЯТО"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2516,11 +2698,14 @@ msgstr "АККАУНТЫ"
 msgid "UPDATES & DOWNLOADS"
 msgstr "ОБНОВЛЕНИЯ И ЗАГРУЗКИ"
 
+msgid "GENERAL SETTINGS"
+msgstr "ОБЩИЕ НАСТРОЙКИ"
+
 msgid "SYSTEM SETTINGS"
 msgstr "НАСТРОЙКИ СИСТЕМЫ"
 
-msgid "INFORMATION"
-msgstr "ХАРАКТЕРИСТИКИ"
+msgid "ABOUT"
+msgstr "О ПРОГРАММЕ"
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "РАЗБЛОКИРОВАТЬ ИНТЕРФЕЙС"
@@ -2545,6 +2730,9 @@ msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ТОЧНО ОБНОВИТЬ СПИСОК ИГР?"
+
+msgid "HOME"
+msgstr "HOME"
 
 msgid "GO TO HOME"
 msgstr "ПЕРЕЙТИ В HOME"
@@ -2970,6 +3158,9 @@ msgstr "ПАРОЛЬ СЕТИ WI-FI"
 msgid "USE"
 msgstr "ИСПОЛЬЗОВАТЬ"
 
+msgid "INFORMATION"
+msgstr "ХАРАКТЕРИСТИКИ"
+
 msgid "IP ADDRESS"
 msgstr "IP АДРЕС"
 
@@ -3053,6 +3244,15 @@ msgstr "ВКЛЮЧИТЬ ЗВУКИ НАВИГАЦИИ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ВКЛЮЧИТЬ ЗВУК В ВИДЕО"
+
+msgid "AUDIO OUTPUT"
+msgstr "АУДИО ВЫХОД"
+
+msgid "AUDIO PROFILE"
+msgstr "АУДИО ПРОФИЛЬ"
+
+msgid "Available options can change depending on current audio output."
+msgstr "Доступные опции могут меняться в зависимости от текущего аудио выхода."
 
 msgid "ACCOUNT"
 msgstr "АККАУНТ"
@@ -3271,9 +3471,6 @@ msgstr ""
 "Если в геймлисте нет изображения, попытаться найти медиа с таким же именем "
 "файла для использования."
 
-msgid "HOME"
-msgstr "HOME"
-
 msgid "HOME VIEW"
 msgstr "ВИД HOME"
 
@@ -3292,6 +3489,12 @@ msgstr "ИНТЕРФЕЙС"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "АНИМАЦИЯ КАРУСЕЛИ"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr "ТЕКСТ СПРАВА НАЛЕВО"
+
+msgid "With any language, not only with those that are written that way."
+msgstr "С любым языком, а не только с теми, где так пишут."
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "СКРЫТЬ EMULATIONSTATION ПРИ ЗАПУСКЕ ИГРЫ"
@@ -3370,6 +3573,18 @@ msgstr ""
 "Выбери раскладку клавиатуры. Для применения изменений может потребоваться "
 "перезагрузка."
 
+msgid "DATE AND TIME"
+msgstr "ДАТА И ВРЕМЯ"
+
+msgid "SET AUTOMATICALLY"
+msgstr "УСТАНАВЛИВАТЬ АВТОМАТИЧЕСКИ"
+
+msgid "From the internet, whenever there is a connection."
+msgstr "Из интернета, когда есть подключение."
+
+msgid "DATE"
+msgstr "ДАТА"
+
 msgid "SELECT YOUR TIME ZONE"
 msgstr "ВЫБЕРИ СВОЙ ЧАСОВОЙ ПОЯС"
 
@@ -3445,15 +3660,6 @@ msgstr "Меняет разрешение экрана. Для применен�
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Устанавливает разрешение экрана для emulationstation."
-
-msgid "AUDIO OUTPUT"
-msgstr "АУДИО ВЫХОД"
-
-msgid "AUDIO PROFILE"
-msgstr "АУДИО ПРОФИЛЬ"
-
-msgid "Available options can change depending on current audio output."
-msgstr "Доступные опции могут меняться в зависимости от текущего аудио выхода."
 
 msgid "HDR"
 msgstr "HDR"
@@ -3559,11 +3765,17 @@ msgstr ""
 "Отключение мер защиты может повысить производительность на некоторых "
 "системах, но снизит защиту от некоторых уязвимостей CPU."
 
-msgid "SYSTEM"
-msgstr "СИСТЕМА"
-
 msgid "VIEW USER MANUAL"
 msgstr "РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ"
+
+msgid "CONNECTIONS"
+msgstr "ПОДКЛЮЧЕНИЯ"
+
+msgid "SCREEN"
+msgstr "ЭКРАН"
+
+msgid "REGION AND KEYBOARD"
+msgstr "РЕГИОН И КЛАВИАТУРА"
 
 msgid "FORMAT DEVICE"
 msgstr "ФОРМАТИРОВАТЬ"
@@ -4056,9 +4268,6 @@ msgstr "НЕ УДАЛОСЬ ПОДКЛЮЧИТЬСЯ"
 msgid "NO CABLE"
 msgstr "НЕТ КАБЕЛЯ"
 
-msgid "WI-FI"
-msgstr "WI-FI"
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr "АДАПТЕР WI-FI НЕ НАЙДЕН"
 
@@ -4070,9 +4279,6 @@ msgstr "ПОДКЛЮЧЁННАЯ СЕТЬ"
 
 msgid "AVAILABLE NETWORKS"
 msgstr "ДОСТУПНЫЕ СЕТИ"
-
-msgid "ETHERNET"
-msgstr "ETHERNET"
 
 msgid "NO ETHERNET ADAPTER FOUND"
 msgstr "АДАПТЕР ETHERNET НЕ НАЙДЕН"
@@ -4740,6 +4946,9 @@ msgstr "ЗАНЯТО НА СИСТЕМНОМ ДИСКЕ"
 msgid "DISK USAGE"
 msgstr "ИСПОЛЬЗОВАНИЕ ДИСКА"
 
+msgid "SYSTEM"
+msgstr "СИСТЕМА"
+
 msgid "VIDEO DRIVER"
 msgstr "ВИДЕО ДРАЙВЕР"
 
@@ -4752,8 +4961,8 @@ msgstr "НАЖМИ ЕЩЁ 3 РАЗА, ЧТОБЫ ПОКАЗАТЬ НАСТРОЙ
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА СКРЫТЫ"
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
-msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА ТЕПЕРЬ В НАСТРОЙКАХ СИСТЕМЫ"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
+msgstr "ПАРАМЕТРЫ РАЗРАБОТЧИКА ТЕПЕРЬ В ОБЩИХ НАСТРОЙКАХ"
 
 msgid "THEMES DOWNLOADER"
 msgstr "ЗАГРУЗКА ТЕМ"
@@ -5191,9 +5400,6 @@ msgstr "УДАЛИТЬ ЭТОТ СНИМОК ЭКРАНА?"
 msgid "GROUP BY"
 msgstr "ГРУППИРОВКА"
 
-msgid "DATE"
-msgstr "ДАТА"
-
 msgid "GO TO DATE"
 msgstr "ПЕРЕЙТИ К ДАТЕ"
 
@@ -5542,9 +5748,6 @@ msgstr "ЖУРНАЛ: %s"
 msgid "TYPE FOR THE INSTALLER"
 msgstr "ВВОД ДЛЯ УСТАНОВЩИКА"
 
-msgid "TYPE"
-msgstr "ВВОД"
-
 msgid "Full"
 msgstr "Полный"
 
@@ -5759,9 +5962,6 @@ msgstr[0] "%i ВЫБРАН"
 msgstr[1] "%i ВЫБРАНО"
 msgstr[2] "%i ВЫБРАНО"
 
-msgid "CHANGE"
-msgstr "ИЗМЕНИТЬ"
-
 msgid "MOVE CURSOR"
 msgstr "ПЕРЕДВИНУТЬ КУРСОР"
 
@@ -5770,176 +5970,6 @@ msgstr "РЕДАКТИРОВАТЬ"
 
 msgid "MUTED"
 msgstr "БЕЗ ЗВУКА"
-
-msgid "WELCOME"
-msgstr "ДОБРО ПОЖАЛОВАТЬ"
-
-msgid "CONFIGURE INPUT"
-msgstr "НАСТРОЙКИ УПРАВЛЕНИЯ"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "ОБНАРУЖЕН %i КОНТРОЛЛЕР"
-msgstr[1] "ОБНАРУЖЕНО %i КОНТРОЛЛЕРА"
-msgstr[2] "ОБНАРУЖЕНО %i КОНТРОЛЛЕРОВ"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "КОНТРОЛЛЕРЫ НЕ ОБНАРУЖЕНЫ"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "УДЕРЖИВАЙ КНОПКУ НА УСТРОЙСТВЕ ДЛЯ НАСТРОЙКИ."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "НАЖМИ ESC ДЛЯ ОТМЕНЫ."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "НАЖМИ ESC ИЛИ ХОТКЕЙ ДЛЯ ОТМЕНЫ."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "СЕВЕР (СВЕРХУ)"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "ЮГ (СНИЗУ)"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "ВОСТОК (СПРАВА)"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "ЗАПАД (СЛЕВА)"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "КРЕСТОВИНА - ВВЕРХ"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "КРЕСТОВИНА - ВНИЗ"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "КРЕСТОВИНА - ВЛЕВО"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "КРЕСТОВИНА - ВПРАВО"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "ЛЕВЫЙ АНАЛОГ ВВЕРХ"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "ЛЕВЫЙ АНАЛОГ ВНИЗ"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "ЛЕВЫЙ АНАЛОГ ВЛЕВО"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "ЛЕВЫЙ АНАЛОГ ВПРАВО"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "ПРАВЫЙ АНАЛОГ ВВЕРХ"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "ПРАВЫЙ АНАЛОГ ВНИЗ"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "ПРАВЫЙ АНАЛОГ ВЛЕВО"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "ПРАВЫЙ АНАЛОГ ВПРАВО"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "ЛЕВЫЙ БАМПЕР"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "ПРАВЫЙ БАМПЕР"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "ЛЕВЫЙ ТРИГГЕР"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "ПРАВЫЙ ТРИГГЕР"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "НАЖАТИЕ НА ЛЕВЫЙ СТИК"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "НАЖАТИЕ НА ПРАВЫЙ СТИК"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "ХОТКЕЙ"
-
-msgid "CONFIGURING"
-msgstr "НАСТРОЙКА"
-
-msgid "KEYBOARD"
-msgstr "КЛАВИАТУРА"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "КОНТРОЛЛЕР %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "УДЕРЖИВАЙ КНОПКУ ДЛЯ ПРОПУСКА"
-
-msgid "-NOT DEFINED-"
-msgstr "-НЕ НАЗНАЧЕНО-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"ХОТКЕЙ НЕ НАЗНАЧЕН. ОН НУЖЕН ДЛЯ ВЫХОДА ИЗ ИГР С КОНТРОЛЛЕРА. ХОЧЕШЬ "
-"ИСПОЛЬЗОВАТЬ SELECT КАК ХОТКЕЙ?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "УСТАНОВИТЬ ХОТКЕЙ НА SELECT"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "НЕ УСТАНАВЛИВАТЬ ХОТКЕЙ"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
-msgstr[1] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
-msgstr[2] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
-
-msgid "PRESS ANYTHING"
-msgstr "НАЖМИ ЛЮБУЮ КНОПКУ"
-
-msgid "ALREADY TAKEN"
-msgstr "УЖЕ ЗАНЯТО"
 
 msgid "DISCARD CHANGES"
 msgstr "ОТМЕНИТЬ ИЗМЕНЕНИЯ"
@@ -6006,6 +6036,34 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "НАСТРОЙКИ КОНТРОЛЛЕРОВ И УСТРОЙСТВ"
+
+#~ msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+#~ msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА ТЕПЕРЬ В НАСТРОЙКАХ СИСТЕМЫ"
+
+#~ msgid "WELCOME"
+#~ msgstr "ДОБРО ПОЖАЛОВАТЬ"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "НАСТРОЙКИ УПРАВЛЕНИЯ"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "НАЖМИ ESC ДЛЯ ОТМЕНЫ."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "НАСТРОЙКА"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "УДЕРЖИВАЙ КНОПКУ ДЛЯ ПРОПУСКА"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
+#~ msgstr[1] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
+#~ msgstr[2] "УДЕРЖИВАЙТЕ %iS ДЛЯ ПРОПУСКА"
 
 #~ msgid "To know how long a game was played and whether it is still open"
 #~ msgstr "Чтобы знать, сколько времени играли в игру и открыта ли она ещё"

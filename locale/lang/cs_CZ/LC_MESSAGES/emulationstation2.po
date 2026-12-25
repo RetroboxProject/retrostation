@@ -728,6 +728,12 @@ msgstr "Sbírka"
 msgid "Unknown"
 msgstr "Neznámý"
 
+msgid "WI-FI"
+msgstr ""
+
+msgid "ETHERNET"
+msgstr ""
+
 msgid "OPERATING SYSTEM"
 msgstr ""
 
@@ -738,6 +744,9 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "NETWORK"
 msgstr ""
 
 msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
@@ -1059,6 +1068,45 @@ msgstr "PŘIPOJENÍ OVLADAČE PŘES BLUETOOTH"
 msgid "PAIR"
 msgstr "PÁROVÁNÍ"
 
+msgid "CHOOSE"
+msgstr "POHYB"
+
+msgid "MONTH"
+msgstr ""
+
+msgid "DECADE"
+msgstr ""
+
+msgid "ZOOM IN"
+msgstr "ZOOM+"
+
+msgid "SELECT"
+msgstr "VÝBĚR"
+
+msgid "GO"
+msgstr ""
+
+msgid "ZOOM OUT"
+msgstr "ZOOM-"
+
+msgid "TIME"
+msgstr ""
+
+msgid "HOURS"
+msgstr ""
+
+msgid "MINUTES"
+msgstr ""
+
+msgid "SECONDS"
+msgstr ""
+
+msgid "CHANGE"
+msgstr "ZMĚNIT"
+
+msgid "TYPE"
+msgstr ""
+
 msgid "GAME COLLECTION SETTINGS"
 msgstr "NASTAVENÍ SBÍRKY HER"
 
@@ -1191,35 +1239,17 @@ msgstr ""
 msgid "CONTROL CENTER"
 msgstr ""
 
-msgid "CHOOSE"
-msgstr "POHYB"
-
-msgid "SELECT"
-msgstr "VÝBĚR"
-
 msgid "CONNECT A CONTROLLER"
-msgstr ""
-
-msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
 msgid "THE BLUETOOTH ONES ARE PAIRED BY THEMSELVES: PUT THEM IN PAIRING MODE"
 msgstr ""
 
-msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgid "OR TOUCH THE SCREEN TO GO ON WITHOUT ONE"
 msgstr ""
 
-msgid "CONTROLLER SETTINGS"
-msgstr "NASTAVENÍ OVLADAČE"
-
-msgid "CONTROLLER & BLUETOOTH SETTINGS"
-msgstr "NASTAVENÍ HER.OVLADAČE A BLUETOOTH"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITA OVLADAČŮ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "PŘIDĚLENÍ HRÁČŮ"
+msgid "OR PRESS ANY KEY TO GO ON WITHOUT ONE"
+msgstr ""
 
 #, c-format
 msgid "CONTROLLER #%i"
@@ -1343,11 +1373,14 @@ msgstr "NASTAVENÍ MYŠI/PISTOLE STEAMDECK"
 msgid "BLUETOOTH"
 msgstr "BLUETOOTH"
 
-msgid "ENABLE BLUETOOTH"
-msgstr "ZAPNOUT BLUETOOTH"
-
 msgid "PAIR BLUETOOTH PADS AUTOMATICALLY"
 msgstr "AUTOMATICKÉ PÁROVÁNÍ BLUETOOTH OVLADAČE"
+
+msgid "BLUETOOTH SETTINGS"
+msgstr ""
+
+msgid "ENABLE BLUETOOTH"
+msgstr "ZAPNOUT BLUETOOTH"
 
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "RUČNÍ SPÁROVÁNÍ ZAŘÍZENÍ BLUETOOTH"
@@ -1361,6 +1394,12 @@ msgstr ""
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
 msgstr "OVLÁDÁNÍ EMULÁTORU POUZE PRVNÍM JOYSTICKEM"
 
+msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
+msgstr ""
+
+msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
+msgstr ""
+
 msgid "RIGHT ANALOG STICK CHANGES VOLUME"
 msgstr ""
 
@@ -1372,12 +1411,6 @@ msgstr "TOLERANCE POHYBU ZBRANĚ"
 
 msgid "DISPLAY OPTIONS"
 msgstr "MOŽNOSTI DISPLEJE"
-
-msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
-msgstr ""
-
-msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
 
 msgid "SHOW CONTROLLER NOTIFICATIONS"
 msgstr "ZOBRAZIT OZNÁMENÍ OVLADAČE"
@@ -1457,6 +1490,9 @@ msgstr "výchozí"
 msgid "NOT CONNECTED"
 msgstr "NEPŘIPOJEN"
 
+msgid "CONTROLLER SETTINGS"
+msgstr "NASTAVENÍ OVLADAČE"
+
 msgid "SETTINGS"
 msgstr "NASTAVENÍ"
 
@@ -1474,6 +1510,12 @@ msgstr ""
 "POUŽIJTE TLAČÍTKO VÝBĚRU. PODRŽENÍM LIBOVOLNÉHO TLAČÍTKA PŘESKOČTE VŠECHNA "
 "TLAČÍTKA/KLÁVESY, KTERÉ NEMÁTE. PO DOKONČENÍ STISKNĚTE JIŽNÍ TLAČÍTKO PRO "
 "POTVRZENÍ."
+
+msgid "CONTROLLERS PRIORITY"
+msgstr "PRIORITA OVLADAČŮ"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "PŘIDĚLENÍ HRÁČŮ"
 
 msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
@@ -1725,6 +1767,22 @@ msgstr "LEVÁ"
 msgid "RIGHT"
 msgstr "PRAVÁ"
 
+msgid "NO GAMEPADS DETECTED"
+msgstr "NEBYLY ZJIŠTĚNY ŽÁDNÉ GAMEPADY"
+
+#, c-format
+msgid "%i GAMEPAD DETECTED"
+msgid_plural "%i GAMEPADS DETECTED"
+msgstr[0] "DETEKOVÁN %i GAMEPAD"
+msgstr[1] "DETEKOVANÉ %i GAMEPADY"
+msgstr[2] "DETEKOVÁNO %i GAMEPADŮ"
+
+msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
+msgstr "PODRŽENÍM TLAČÍTKA NA ZAŘÍZENÍ JEJ NAKONFIGURUJETE."
+
+msgid "PRESS ESC OR A HOTKEY TO CANCEL."
+msgstr "STISKNĚTE ESC NEBO HOTKEY PRO ZRUŠENÍ."
+
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "AKTUÁLNĚ VE FRONTĚ KE STAŽENÍ"
 
@@ -1755,21 +1813,6 @@ msgstr "NADŘAZENÁ SLOŽKA"
 
 msgid "SCREENSHOTS FOLDER"
 msgstr "SLOŽKA SNÍMKŮ OBRAZOVKY"
-
-msgid "MONTH"
-msgstr ""
-
-msgid "DECADE"
-msgstr ""
-
-msgid "GO"
-msgstr ""
-
-msgid "ZOOM IN"
-msgstr "ZOOM+"
-
-msgid "ZOOM OUT"
-msgstr "ZOOM-"
 
 msgid "GAME MEDIA"
 msgstr "MÉDIA HRY"
@@ -2163,6 +2206,145 @@ msgstr "OBSAŽENÉ SYSTÉMY"
 msgid "MOVE"
 msgstr "PŘESUŇ"
 
+msgctxt "joystick"
+msgid "NORTH"
+msgstr "SEVER"
+
+msgctxt "joystick"
+msgid "SOUTH"
+msgstr "JIH"
+
+msgctxt "joystick"
+msgid "EAST"
+msgstr "VÝCHOD"
+
+msgctxt "joystick"
+msgid "WEST"
+msgstr "ZÁPAD"
+
+msgctxt "joystick"
+msgid "START"
+msgstr "START"
+
+msgctxt "joystick"
+msgid "SELECT"
+msgstr "SELECT"
+
+msgctxt "joystick"
+msgid "D-PAD UP"
+msgstr "D-PAD NAHORU"
+
+msgctxt "joystick"
+msgid "D-PAD DOWN"
+msgstr "D-PAD DOLŮ"
+
+msgctxt "joystick"
+msgid "D-PAD LEFT"
+msgstr "D-PAD VLEVO"
+
+msgctxt "joystick"
+msgid "D-PAD RIGHT"
+msgstr "D-PAD VPRAVO"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG UP"
+msgstr "LEVÝ ANALOG NAHORU"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG DOWN"
+msgstr "LEVÝ ANALOG DOLŮ"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG LEFT"
+msgstr "LEVÝ ANALOG VLEVO"
+
+msgctxt "joystick"
+msgid "LEFT ANALOG RIGHT"
+msgstr "LEVÝ ANALOG VPRAVO"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG UP"
+msgstr "PRAVÝ ANALOG NAHORU"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG DOWN"
+msgstr "PRAVÝ ANALOG DOLŮ"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG LEFT"
+msgstr "PRAVÝ ANALOG VLEVO"
+
+msgctxt "joystick"
+msgid "RIGHT ANALOG RIGHT"
+msgstr "PRAVÝ ANALOG VPRAVO"
+
+msgctxt "joystick"
+msgid "LEFT SHOULDER"
+msgstr "LEVÁ PÁČKA VLEVO"
+
+msgctxt "joystick"
+msgid "RIGHT SHOULDER"
+msgstr "LEVÁ PÁČKA VPRAVO"
+
+msgctxt "joystick"
+msgid "LEFT TRIGGER"
+msgstr "PRAVÁ PÁČKA VLEVO"
+
+msgctxt "joystick"
+msgid "RIGHT TRIGGER"
+msgstr "PRAVÁ PÁČKA VPRAVO"
+
+msgctxt "joystick"
+msgid "LEFT STICK PRESS"
+msgstr "STISKNOUT LEVOU PÁČKU"
+
+msgctxt "joystick"
+msgid "RIGHT STICK PRESS"
+msgstr "STISKNOUT PRAVOU PÁČKU"
+
+msgctxt "joystick"
+msgid "HOTKEY"
+msgstr "HOTKEY"
+
+msgid "KEYBOARD"
+msgstr "KLÁVESNICE"
+
+msgid "CEC"
+msgstr "CEC"
+
+#, c-format
+msgid "CONFIGURE %s"
+msgstr ""
+
+#, c-format
+msgid "GAMEPAD %i"
+msgstr "GAMEPAD %i"
+
+msgid ""
+"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
+"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
+msgstr ""
+"NEZVOLILI JSTE TLAČÍTKO -HOTKEY-. JE TO NUTNÉ PRO UKONČENÍ HRY POMOCI HER. "
+"OVLADAČE. CHCETE POUŽÍT TLAČÍTKO -SELECT- JAKO -HOTKEY-?"
+
+msgid "SET SELECT AS HOTKEY"
+msgstr "-SELECT- JAKO -HOTKEY-"
+
+msgid "DO NOT ASSIGN HOTKEY"
+msgstr "NEPŘIDÁVAT -HOTKEY-"
+
+msgid "PRESS ANYTHING (HOLD TO SKIP)"
+msgstr ""
+
+msgid "PRESS ANYTHING"
+msgstr "STISKNĚTE COKOLI"
+
+msgid "-NOT DEFINED-"
+msgstr "-NEDEFINOVÁNO-"
+
+msgid "ALREADY TAKEN"
+msgstr "JIŽ PŘIJATO"
+
 msgid "INSTALL TO INTERNAL STORAGE"
 msgstr ""
 
@@ -2493,11 +2675,14 @@ msgstr "ÚČTY"
 msgid "UPDATES & DOWNLOADS"
 msgstr "AKTUALIZACE A STAHOVÁNÍ"
 
+msgid "GENERAL SETTINGS"
+msgstr ""
+
 msgid "SYSTEM SETTINGS"
 msgstr "NASTAVENÍ SYSTÉMU"
 
-msgid "INFORMATION"
-msgstr "INFORMACE"
+msgid "ABOUT"
+msgstr ""
 
 msgid "UNLOCK USER INTERFACE MODE"
 msgstr "REŽIM ODEMKNUTÍ UŽIVATELSKÉHO ROZHRANÍ"
@@ -2522,6 +2707,9 @@ msgstr "VYHLEDAVAČ JE SPUŠTĚN. CHCETE HO ZASTAVIT?"
 
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "OPRAVDU AKTUALIZOVAT SEZNAMY HER?"
+
+msgid "HOME"
+msgstr ""
 
 msgid "GO TO HOME"
 msgstr ""
@@ -2945,6 +3133,9 @@ msgstr "HESLO WI-FI"
 msgid "USE"
 msgstr ""
 
+msgid "INFORMATION"
+msgstr "INFORMACE"
+
 msgid "IP ADDRESS"
 msgstr "IP ADRESA"
 
@@ -3028,6 +3219,16 @@ msgstr "POVOLIT NAVIGAČNÍ ZVUKY"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "POVOLIT NÁHLED VIDEA SE ZVUKEM"
+
+msgid "AUDIO OUTPUT"
+msgstr "AUDIO VÝSTUP"
+
+msgid "AUDIO PROFILE"
+msgstr "AUDIO PROFIL"
+
+msgid "Available options can change depending on current audio output."
+msgstr ""
+"Dostupné možnosti se mohou měnit v závislosti na aktuálním zvukovém výstupu."
 
 msgid "ACCOUNT"
 msgstr "ÚČET"
@@ -3241,9 +3442,6 @@ msgstr ""
 "Pokud není v seznamu her zadán žádný obrázek, pokusí se najít médium se "
 "stejným názvem souboru, které lze použít."
 
-msgid "HOME"
-msgstr ""
-
 msgid "HOME VIEW"
 msgstr ""
 
@@ -3262,6 +3460,12 @@ msgstr "UŽIVATELSKÉ ROZHRANÍ"
 
 msgid "CAROUSEL TRANSITIONS"
 msgstr "CAROUSEL TRANZITY"
+
+msgid "RIGHT TO LEFT TEXT"
+msgstr ""
+
+msgid "With any language, not only with those that are written that way."
+msgstr ""
 
 msgid "HIDE EMULATIONSTATION WHEN RUNNING A GAME"
 msgstr "SKRÝT EMULÁTOR PŘI SPUŠTĚNÍ HRY"
@@ -3335,6 +3539,18 @@ msgstr ""
 msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
+msgstr ""
+
+msgid "DATE AND TIME"
+msgstr ""
+
+msgid "SET AUTOMATICALLY"
+msgstr ""
+
+msgid "From the internet, whenever there is a connection."
+msgstr ""
+
+msgid "DATE"
 msgstr ""
 
 msgid "SELECT YOUR TIME ZONE"
@@ -3413,16 +3629,6 @@ msgstr ""
 
 msgid "Sets the display's resolution for emulationstation."
 msgstr "Nastaví rozlišení displeje pro emulační stanici."
-
-msgid "AUDIO OUTPUT"
-msgstr "AUDIO VÝSTUP"
-
-msgid "AUDIO PROFILE"
-msgstr "AUDIO PROFIL"
-
-msgid "Available options can change depending on current audio output."
-msgstr ""
-"Dostupné možnosti se mohou měnit v závislosti na aktuálním zvukovém výstupu."
 
 msgid "HDR"
 msgstr ""
@@ -3526,11 +3732,17 @@ msgid ""
 "reduced protection against certain CPU vulnerabilities."
 msgstr ""
 
-msgid "SYSTEM"
-msgstr "SYSTÉM"
-
 msgid "VIEW USER MANUAL"
 msgstr "ZOBRAZIT UŽIVATELSKÝ MANUÁL"
+
+msgid "CONNECTIONS"
+msgstr ""
+
+msgid "SCREEN"
+msgstr ""
+
+msgid "REGION AND KEYBOARD"
+msgstr ""
 
 msgid "FORMAT DEVICE"
 msgstr "FORMÁTOVAT ZAŘÍZENÍ"
@@ -4012,9 +4224,6 @@ msgstr ""
 msgid "NO CABLE"
 msgstr ""
 
-msgid "WI-FI"
-msgstr ""
-
 msgid "NO WI-FI ADAPTER FOUND"
 msgstr ""
 
@@ -4025,9 +4234,6 @@ msgid "CONNECTED NETWORK"
 msgstr ""
 
 msgid "AVAILABLE NETWORKS"
-msgstr ""
-
-msgid "ETHERNET"
 msgstr ""
 
 msgid "NO ETHERNET ADAPTER FOUND"
@@ -4679,6 +4885,9 @@ msgstr "VYUŽITÍ SYSTÉMOVÉHO DISKU"
 msgid "DISK USAGE"
 msgstr ""
 
+msgid "SYSTEM"
+msgstr "SYSTÉM"
+
 msgid "VIDEO DRIVER"
 msgstr "OVLADAČ VIDEA"
 
@@ -4691,7 +4900,7 @@ msgstr ""
 msgid "THE DEVELOPER OPTIONS ARE HIDDEN"
 msgstr ""
 
-msgid "THE DEVELOPER OPTIONS ARE NOW IN THE SYSTEM SETTINGS"
+msgid "THE DEVELOPER OPTIONS ARE NOW IN THE GENERAL SETTINGS"
 msgstr ""
 
 msgid "THEMES DOWNLOADER"
@@ -5127,9 +5336,6 @@ msgstr ""
 msgid "GROUP BY"
 msgstr ""
 
-msgid "DATE"
-msgstr ""
-
 msgid "GO TO DATE"
 msgstr ""
 
@@ -5478,9 +5684,6 @@ msgstr ""
 msgid "TYPE FOR THE INSTALLER"
 msgstr ""
 
-msgid "TYPE"
-msgstr ""
-
 msgid "Full"
 msgstr "Plný"
 
@@ -5696,9 +5899,6 @@ msgstr[0] "%i VYBRANÁ"
 msgstr[1] "%i VYBRANÉ"
 msgstr[2] "%i VYBRANÝCH"
 
-msgid "CHANGE"
-msgstr "ZMĚNIT"
-
 msgid "MOVE CURSOR"
 msgstr "PŘESUNOUT KURZOR"
 
@@ -5707,176 +5907,6 @@ msgstr "UPRAVIT"
 
 msgid "MUTED"
 msgstr ""
-
-msgid "WELCOME"
-msgstr "VÍTEJ"
-
-msgid "CONFIGURE INPUT"
-msgstr "KONFIGURACE VSTUPU"
-
-#, c-format
-msgid "%i GAMEPAD DETECTED"
-msgid_plural "%i GAMEPADS DETECTED"
-msgstr[0] "DETEKOVÁN %i GAMEPAD"
-msgstr[1] "DETEKOVANÉ %i GAMEPADY"
-msgstr[2] "DETEKOVÁNO %i GAMEPADŮ"
-
-msgid "NO GAMEPADS DETECTED"
-msgstr "NEBYLY ZJIŠTĚNY ŽÁDNÉ GAMEPADY"
-
-msgid "HOLD A BUTTON ON YOUR DEVICE TO CONFIGURE IT."
-msgstr "PODRŽENÍM TLAČÍTKA NA ZAŘÍZENÍ JEJ NAKONFIGURUJETE."
-
-msgid "PRESS ESC TO CANCEL."
-msgstr "STISKNĚTE ESC PRO ZRUŠENÍ."
-
-msgid "PRESS ESC OR A HOTKEY TO CANCEL."
-msgstr "STISKNĚTE ESC NEBO HOTKEY PRO ZRUŠENÍ."
-
-msgctxt "joystick"
-msgid "NORTH"
-msgstr "SEVER"
-
-msgctxt "joystick"
-msgid "SOUTH"
-msgstr "JIH"
-
-msgctxt "joystick"
-msgid "EAST"
-msgstr "VÝCHOD"
-
-msgctxt "joystick"
-msgid "WEST"
-msgstr "ZÁPAD"
-
-msgctxt "joystick"
-msgid "START"
-msgstr "START"
-
-msgctxt "joystick"
-msgid "SELECT"
-msgstr "SELECT"
-
-msgctxt "joystick"
-msgid "D-PAD UP"
-msgstr "D-PAD NAHORU"
-
-msgctxt "joystick"
-msgid "D-PAD DOWN"
-msgstr "D-PAD DOLŮ"
-
-msgctxt "joystick"
-msgid "D-PAD LEFT"
-msgstr "D-PAD VLEVO"
-
-msgctxt "joystick"
-msgid "D-PAD RIGHT"
-msgstr "D-PAD VPRAVO"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG UP"
-msgstr "LEVÝ ANALOG NAHORU"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG DOWN"
-msgstr "LEVÝ ANALOG DOLŮ"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG LEFT"
-msgstr "LEVÝ ANALOG VLEVO"
-
-msgctxt "joystick"
-msgid "LEFT ANALOG RIGHT"
-msgstr "LEVÝ ANALOG VPRAVO"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG UP"
-msgstr "PRAVÝ ANALOG NAHORU"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG DOWN"
-msgstr "PRAVÝ ANALOG DOLŮ"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG LEFT"
-msgstr "PRAVÝ ANALOG VLEVO"
-
-msgctxt "joystick"
-msgid "RIGHT ANALOG RIGHT"
-msgstr "PRAVÝ ANALOG VPRAVO"
-
-msgctxt "joystick"
-msgid "LEFT SHOULDER"
-msgstr "LEVÁ PÁČKA VLEVO"
-
-msgctxt "joystick"
-msgid "RIGHT SHOULDER"
-msgstr "LEVÁ PÁČKA VPRAVO"
-
-msgctxt "joystick"
-msgid "LEFT TRIGGER"
-msgstr "PRAVÁ PÁČKA VLEVO"
-
-msgctxt "joystick"
-msgid "RIGHT TRIGGER"
-msgstr "PRAVÁ PÁČKA VPRAVO"
-
-msgctxt "joystick"
-msgid "LEFT STICK PRESS"
-msgstr "STISKNOUT LEVOU PÁČKU"
-
-msgctxt "joystick"
-msgid "RIGHT STICK PRESS"
-msgstr "STISKNOUT PRAVOU PÁČKU"
-
-msgctxt "joystick"
-msgid "HOTKEY"
-msgstr "HOTKEY"
-
-msgid "CONFIGURING"
-msgstr "KONFIGUROVÁNÍ"
-
-msgid "KEYBOARD"
-msgstr "KLÁVESNICE"
-
-msgid "CEC"
-msgstr "CEC"
-
-#, c-format
-msgid "GAMEPAD %i"
-msgstr "GAMEPAD %i"
-
-msgid "HOLD ANY BUTTON TO SKIP"
-msgstr "PODRŽENÍM LIBOVOLNÉHO TLAČÍTKA PŘESKOČÍTE"
-
-msgid "-NOT DEFINED-"
-msgstr "-NEDEFINOVÁNO-"
-
-msgid ""
-"NO HOTKEY BUTTON HAS BEEN ASSIGNED. THIS IS REQUIRED FOR EXITING GAMES WITH "
-"A CONTROLLER. DO YOU WANT TO USE THE SELECT BUTTON AS YOUR HOTKEY?"
-msgstr ""
-"NEZVOLILI JSTE TLAČÍTKO -HOTKEY-. JE TO NUTNÉ PRO UKONČENÍ HRY POMOCI HER. "
-"OVLADAČE. CHCETE POUŽÍT TLAČÍTKO -SELECT- JAKO -HOTKEY-?"
-
-msgid "SET SELECT AS HOTKEY"
-msgstr "-SELECT- JAKO -HOTKEY-"
-
-msgid "DO NOT ASSIGN HOTKEY"
-msgstr "NEPŘIDÁVAT -HOTKEY-"
-
-#, c-format
-msgid "HOLD FOR %iS TO SKIP"
-msgid_plural "HOLD FOR %iS TO SKIP"
-msgstr[0] "PODRŽET PRO %iS K PŘESKOČENÍ"
-msgstr[1] "PODRŽET PRO %iS K PŘESKOČENÍ"
-msgstr[2] "PODRŽET PRO %iS K PŘESKOČENÍ"
-
-msgid "PRESS ANYTHING"
-msgstr "STISKNĚTE COKOLI"
-
-msgid "ALREADY TAKEN"
-msgstr "JIŽ PŘIJATO"
 
 msgid "DISCARD CHANGES"
 msgstr "ZAHODIT ZMĚNY"
@@ -5943,6 +5973,31 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d před sekundou"
 msgstr[1] "%d před sekundami"
 msgstr[2] "%d před sekundami"
+
+#~ msgid "CONTROLLER & BLUETOOTH SETTINGS"
+#~ msgstr "NASTAVENÍ HER.OVLADAČE A BLUETOOTH"
+
+#~ msgid "WELCOME"
+#~ msgstr "VÍTEJ"
+
+#~ msgid "CONFIGURE INPUT"
+#~ msgstr "KONFIGURACE VSTUPU"
+
+#~ msgid "PRESS ESC TO CANCEL."
+#~ msgstr "STISKNĚTE ESC PRO ZRUŠENÍ."
+
+#~ msgid "CONFIGURING"
+#~ msgstr "KONFIGUROVÁNÍ"
+
+#~ msgid "HOLD ANY BUTTON TO SKIP"
+#~ msgstr "PODRŽENÍM LIBOVOLNÉHO TLAČÍTKA PŘESKOČÍTE"
+
+#, c-format
+#~ msgid "HOLD FOR %iS TO SKIP"
+#~ msgid_plural "HOLD FOR %iS TO SKIP"
+#~ msgstr[0] "PODRŽET PRO %iS K PŘESKOČENÍ"
+#~ msgstr[1] "PODRŽET PRO %iS K PŘESKOČENÍ"
+#~ msgstr[2] "PODRŽET PRO %iS K PŘESKOČENÍ"
 
 #~ msgid "QUICK SYSTEM SELECT"
 #~ msgstr "RYCHLÝ VÝBĚR SYSTÉMU"
