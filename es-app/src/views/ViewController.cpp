@@ -429,18 +429,21 @@ void ViewController::explainLibrary(const std::string& button, const std::functi
 		window->pushGui(new GuiMsgBox(window, Library::problem(), button, func));
 }
 
-void ViewController::openMenu()
+GuiMenu* ViewController::openMenu()
 {
 	if (!Renderer::ScreenSettings::fullScreenMenusOption())
 	{
-		mWindow->pushGui(new GuiMenu(mWindow));
-		return;
+		auto menu = new GuiMenu(mWindow);
+		mWindow->pushGui(menu);
+		return menu;
 	}
 
-	if (mTab == TAB_MENU)
-		return;
-	mMenuReturn = mTab;
-	goToTab(TAB_MENU);
+	if (mTab != TAB_MENU)
+	{
+		mMenuReturn = mTab;
+		goToTab(TAB_MENU);
+	}
+	return std::static_pointer_cast<MenuView>(getTabView(TAB_MENU))->menu();
 }
 
 void ViewController::closeMenu()
@@ -2455,7 +2458,12 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	// (there may be no selected system: the library may be empty)
 	auto selectedSystem = ViewController::get()->getSelectedSystem();
 	std::string systemName = selectedSystem != nullptr ? selectedSystem->getName() : "";
-	const MainTab tab = ViewController::get()->getContextTab(); // (the refresh comes back to the same section)
+
+	// The refresh comes back to where it was: the section, the page of the menus over it and the game of the list
+	const MainTab tab = ViewController::get()->getContextTab();
+	const bool inMenu = ViewController::get()->mTab == TAB_MENU;
+	const auto list = viewMode == GAME_LIST && selectedSystem != nullptr ? ViewController::get()->getGameListView(selectedSystem, false) : nullptr;
+	const std::string game = list != nullptr && list->getCursor() != nullptr ? list->getCursor()->getPath() : "";
 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
@@ -2493,15 +2501,23 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	
 	ViewController::get()->reloadAll(nullptr, false); // Avoid reloading themes a second time
 
+	SystemData* system = game.empty() ? nullptr : SystemData::getSystem(systemName);
+	FileData* file = system != nullptr && system->isVisible() ? system->getRootFolder()->FindByPath(game) : nullptr;
+	if (file != nullptr)
+		ViewController::get()->getGameListView(system)->setCursor(file);
+
+	sQuietTabs = true;
 	if (tab == TAB_HOME || belowHome(tab))
-	{
-		sQuietTabs = true;
 		ViewController::get()->goToTab(tab);
-		sQuietTabs = false;
-	}
+	if (inMenu)
+		ViewController::get()->openMenu();
+	sQuietTabs = false;
+	ViewController::get()->settleLibrary(); // (nothing moves: it is where it was)
+	ViewController::get()->finishTabTransition();
 
 	window->closeSplashScreen();
 	window->pushGui(ViewController::get());
+	ViewController::get()->update(0); // (it has its clock too when there is a menu in front of it)
 
 	if (updateGameLists)
 	{

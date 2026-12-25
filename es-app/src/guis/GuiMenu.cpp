@@ -475,6 +475,13 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 		{
 			Scripting::fireEvent("update-gamelists");
 			ViewController::reloadAllGames(window, true, true, true);
+
+			// Back in the page this was asked for from, in its place already (with a game running, it did not go: the lists wait)
+			if (!GameSession::isProcessSession())
+			{
+				ViewController::get()->openMenu()->openGamesSettings();
+				window->peekGui()->update(1000);
+			}
 		},
 		_("NO"), nullptr));
 }

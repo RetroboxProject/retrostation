@@ -13,6 +13,7 @@
 #include <vector>
 #include <functional>
 
+class GuiMenu;
 class IGameListView;
 class ISimpleGameListView;
 class SystemData;
@@ -84,7 +85,7 @@ public:
 	// The home button of the system (Android): closes what is over the views and goes to Home
 	void goHomeFromSystem();
 	MainTab getTab() const { return mTab; }
-	void openMenu();
+	GuiMenu* openMenu(); // (or the one that is open)
 	void closeMenu();
 	static void closeMenus(Window* window); // with everything that is open over it
 	void rebuildMenu();

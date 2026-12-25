@@ -27,6 +27,8 @@ public:
 	// The menu is made again with the next frame (what it offers changed)
 	void rebuild() { mRebuild = true; }
 
+	GuiMenu* menu() const { return mMenu.get(); }
+
 private:
 	void build();
 
