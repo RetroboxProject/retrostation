@@ -721,12 +721,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -746,6 +740,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -976,9 +979,6 @@ msgstr "Spustiť"
 msgid "CONTENT DOWNLOADER"
 msgstr "Sťahovač obsahu"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "Vyberte obsah na nainštalovanie/odstránenie"
-
 msgid "REFRESH"
 msgstr "Obnoviť"
 
@@ -993,9 +993,6 @@ msgstr "Odinštalovanie pridané do fronty"
 
 msgid "THE BEZEL PROJECT"
 msgstr "Projekt Bezel"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "Vyberte okraje na inštaláciu/odstránenie"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "Žiadne chýbajúce BIOS súbory"
@@ -2897,8 +2894,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "Preberania"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "Témy"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "Aktualizácie softvéru"
@@ -3728,6 +3734,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4663,9 +4678,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "Sťahovač tém"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "Vyberte témy na inštaláciu/odstránenie"
-
 msgid "Installed"
 msgstr "Nainštalované"
 
@@ -4922,19 +4934,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5910,6 +5925,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "Pred %d sekundou"
 msgstr[1] "Pred %d sekundami"
 msgstr[2] "Pred %d sekundami"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "Vyberte obsah na nainštalovanie/odstránenie"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "Vyberte okraje na inštaláciu/odstránenie"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "Vyberte témy na inštaláciu/odstránenie"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "Hlavná ponuka"

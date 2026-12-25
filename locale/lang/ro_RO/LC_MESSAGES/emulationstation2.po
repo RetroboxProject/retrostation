@@ -717,12 +717,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -742,6 +736,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -972,9 +975,6 @@ msgstr "ÎNCEPE"
 msgid "CONTENT DOWNLOADER"
 msgstr "CONȚINUT"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SELECTEAZĂ CONȚINUTUL PENTRU INSTALARE/ELIMINARE"
-
 msgid "REFRESH"
 msgstr "REÎMPROSPĂTEAZĂ"
 
@@ -989,9 +989,6 @@ msgstr "DEZINSTALAREA A FOST ADĂUGATĂ ÎN COADĂ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "RAME"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SELECTEAZĂ RAMELE PENTRU A FI INSTALATE/ELIMINATE"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "NICIUN FIȘIER BIOS LIPSĂ"
@@ -2899,8 +2896,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "DESCĂRCĂRI"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "TEME"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "ACTUALIZĂRI SOFTWARE"
@@ -3748,6 +3754,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4691,9 +4706,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "TEME"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "ALEGE TEMELE PENTRU INSTALARE/ELIMINARE"
-
 msgid "Installed"
 msgstr "Instalate"
 
@@ -4950,19 +4962,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5941,6 +5956,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SELECTEAZĂ CONȚINUTUL PENTRU INSTALARE/ELIMINARE"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "SELECTEAZĂ RAMELE PENTRU A FI INSTALATE/ELIMINATE"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "ALEGE TEMELE PENTRU INSTALARE/ELIMINARE"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "MENIU PRINCIPAL"

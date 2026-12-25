@@ -715,12 +715,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -740,6 +734,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -970,9 +973,6 @@ msgstr "ΕΚΚΙΝΗΣΗ"
 msgid "CONTENT DOWNLOADER"
 msgstr "ΛΗΠΤΗΣ ΠΕΡΙΕΧΟΜΕΝΟΥ"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "ΕΠΙΛΕΞΤΕ ΠΕΡΙΕΧΟΜΕΝΟ ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
-
 msgid "REFRESH"
 msgstr "ΑΝΑΝΕΩΣΗ"
 
@@ -987,9 +987,6 @@ msgstr "Η ΑΠΕΓΚΑΤΑΣΤΑΣΗ ΠΡΟΣΤΕΘΗΚΕ ΣΤΗΝ ΟΥΡΑ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "ΕΠΙΛΕΞΤΕ BEZELS ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "ΔΕΝ ΛΕΙΠΟΥΝ ΑΡΧΕΙΑ BIOS"
@@ -2880,8 +2877,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "ΛΗΨΕΙΣ"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "ΘΕΜΑΤΑ"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "ΑΝΑΒΑΘΜΙΣΕΙΣ ΛΟΓΙΣΜΙΚΟΥ"
@@ -3705,6 +3711,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4644,9 +4659,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "DOWNLOADER ΘΕΜΑΤΩΝ"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "ΕΠΙΛΟΓΗ ΘΕΜΑΤΩΝ ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
-
 msgid "Installed"
 msgstr "Εγκατεστημενα"
 
@@ -4903,19 +4915,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5882,6 +5897,15 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d δευτεροπλεπτο πριν"
 msgstr[1] "%d δευτερολεπτα πριν"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "ΕΠΙΛΕΞΤΕ ΠΕΡΙΕΧΟΜΕΝΟ ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "ΕΠΙΛΕΞΤΕ BEZELS ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "ΕΠΙΛΟΓΗ ΘΕΜΑΤΩΝ ΓΙΑ ΕΓΚΑΤΑΣΤΑΣΗ/ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "ΚΕΝΤΡΙΚΟ ΜΕΝΟΥ"

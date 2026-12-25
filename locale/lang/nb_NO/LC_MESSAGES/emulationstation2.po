@@ -717,12 +717,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -742,6 +736,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -972,9 +975,6 @@ msgstr "START"
 msgid "CONTENT DOWNLOADER"
 msgstr "INNHOLDSNEDLASTER"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "VELG INNHOLD SOM SKAL INSTALLERES/FJERNES"
-
 msgid "REFRESH"
 msgstr "FORFRISKE"
 
@@ -989,9 +989,6 @@ msgstr "UINSTALLASJON LAGT TIL I KØ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "RAMME PROSJEKTET"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "VELG RAMMER SOM SKAL INSTALLERES/FJERNES"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "INGEN MANGLENDE BIOS FILER"
@@ -2891,8 +2888,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "NEDLASTNINGER"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "TEMAER"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "PROGRAMVAREOPPDATERINGER"
@@ -3722,6 +3728,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4657,9 +4672,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "TEMANEDLASTER"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "VELG TEMAER SOM SKAL INSTALLERES/FJERNES"
-
 msgid "Installed"
 msgstr "Installert"
 
@@ -4916,19 +4928,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5894,6 +5909,15 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund siden"
 msgstr[1] "%d sekunder siden"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "VELG INNHOLD SOM SKAL INSTALLERES/FJERNES"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "VELG RAMMER SOM SKAL INSTALLERES/FJERNES"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "VELG TEMAER SOM SKAL INSTALLERES/FJERNES"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "HOVEDMENY"

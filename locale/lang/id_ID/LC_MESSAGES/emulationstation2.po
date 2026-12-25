@@ -716,12 +716,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -741,6 +735,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -971,9 +974,6 @@ msgstr "MULAI"
 msgid "CONTENT DOWNLOADER"
 msgstr "PENGUNDUH KONTEN"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "PILIH KONTEN UNTUK DI PASANG/HAPUS"
-
 msgid "REFRESH"
 msgstr "SEGARKAN"
 
@@ -988,9 +988,6 @@ msgstr "DITAMBAHKAN KE ANTRIAN PENCOPOTAN"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROYEK BEZEL"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "PILIH BEZEL UNTUK DIINSTALL/HAPUS"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "TIDAK ADA FILE BIOS YANG HILANG"
@@ -2895,8 +2892,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "UNDUHAN"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "TEMA"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "PEMBARUAN SOFTWARE"
@@ -3731,6 +3737,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4669,9 +4684,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "PENGUNDUH TEMA"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "PILIH TEMA YANG AKAN DIPASANG/HAPUS"
-
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -4928,19 +4940,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5893,6 +5908,15 @@ msgstr[0] "%d menit lalu"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "PILIH KONTEN UNTUK DI PASANG/HAPUS"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "PILIH BEZEL UNTUK DIINSTALL/HAPUS"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "PILIH TEMA YANG AKAN DIPASANG/HAPUS"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "MENU UTAMA"

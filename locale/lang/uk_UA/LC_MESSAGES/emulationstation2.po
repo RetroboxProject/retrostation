@@ -718,12 +718,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -743,6 +737,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -973,9 +976,6 @@ msgstr "СТАРТ"
 msgid "CONTENT DOWNLOADER"
 msgstr "ЗАВАНТАЖЕННЯ КОНТЕНТУ"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "ОБЕРІТЬ КОНТЕНТ ДЛЯ ВСТАНОВЛЕННЯ/ВИДАЛЕННЯ"
-
 msgid "REFRESH"
 msgstr "ОНОВИТИ"
 
@@ -990,9 +990,6 @@ msgstr "ВИДАЛЕННЯ ДОДАНО ДО ЧЕРГИ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "ОБЕРІТЬ БЕЗЕЛІ ДЛЯ ВСТАНОВЛЕННЯ/ВИДАЛЕННЯ"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "ВІДСУТНІХ ФАЙЛІВ BIOS НЕМАЄ"
@@ -2902,8 +2899,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "ЗАВАНТАЖЕННЯ"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "ТЕМИ"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "ОНОВЛЕННЯ ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ"
@@ -3745,6 +3751,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4687,9 +4702,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "ЗАВАНТАЖЕННЯ ТЕМ"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "ОБЕРІТЬ ТЕМИ ДЛЯ ВСТАНОВЛЕННЯ/ВИДАЛЕННЯ"
-
 msgid "Installed"
 msgstr "Встановлено"
 
@@ -4946,19 +4958,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5936,6 +5951,15 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "ОБЕРІТЬ КОНТЕНТ ДЛЯ ВСТАНОВЛЕННЯ/ВИДАЛЕННЯ"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "ОБЕРІТЬ БЕЗЕЛІ ДЛЯ ВСТАНОВЛЕННЯ/ВИДАЛЕННЯ"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "ОБЕРІТЬ ТЕМИ ДЛЯ ВСТАНОВЛЕННЯ/ВИДАЛЕННЯ"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "ГОЛОВНЕ МЕНЮ"

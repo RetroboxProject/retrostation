@@ -720,12 +720,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -745,6 +739,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -975,9 +978,6 @@ msgstr "BẮT ĐẦU"
 msgid "CONTENT DOWNLOADER"
 msgstr "TRÌNH TẢI XUỐNG NỘI DUNG"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "CHỌN NỘI DUNG ĐỂ CÀI ĐẶT/XÓA"
-
 msgid "REFRESH"
 msgstr "LÀM MỚI"
 
@@ -992,9 +992,6 @@ msgstr "ĐÃ THÊM VÀO HÀNG CHỜ GỠ CÀI ĐẶT"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "CÀI/XÓA BEZELS"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "KHÔNG THIẾU TỆP TIN BIOS"
@@ -2896,8 +2893,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "TẢI XUỐNG"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "GIAO DIỆN"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "CẬP NHẬT PHẦN MỀM"
@@ -3730,6 +3736,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4668,9 +4683,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "TẢI GIAO DIỆN"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "CÀI ĐẶT/GỠ BỎ GIAO DIỆN"
-
 msgid "Installed"
 msgstr "Đã cài đặt"
 
@@ -4927,19 +4939,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5893,6 +5908,15 @@ msgstr[0] "%d phút trước"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d giây trước"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "CHỌN NỘI DUNG ĐỂ CÀI ĐẶT/XÓA"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "CÀI/XÓA BEZELS"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "CÀI ĐẶT/GỠ BỎ GIAO DIỆN"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "MENU CHÍNH"

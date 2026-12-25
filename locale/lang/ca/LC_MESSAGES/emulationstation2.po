@@ -727,12 +727,6 @@ msgstr ""
 "ES TORNARÀ A GENERAR LA LLISTA DE SISTEMES (ES_SYSTEMS.CFG) I ES CARREGARAN "
 "ELS JOCS. VOLS CONTINUAR?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "NO S'HA POGUT OBRIR EL SELECTOR DE CARPETES"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "AQUESTA CARPETA NO ES POT FER SERVIR:"
-
 msgid "ROMS FOLDER"
 msgstr "CARPETA DE ROMS"
 
@@ -753,6 +747,15 @@ msgstr "NOM"
 
 msgid "DRIVER"
 msgstr "CONTROLADOR"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "NO S'HA POGUT OBRIR EL SELECTOR D'ANDROID"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "AQUESTA CARPETA NO ES POT FER SERVIR:"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "AQUESTA IMATGE NO ES POT FER SERVIR:"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "ESCANEJANT BLUETOOTH"
@@ -990,9 +993,6 @@ msgstr "COMENÇA"
 msgid "CONTENT DOWNLOADER"
 msgstr "GESTOR DE CONTINGUT DESCARREGABLE"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SELECCIONAR CONTINGUT A INSTAL·LAR O ELIMINAR"
-
 msgid "REFRESH"
 msgstr "ACTUALITZAR"
 
@@ -1007,9 +1007,6 @@ msgstr "DESISNTAL·LACIÓ AFEGIDA A LA CUA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT (MOTLLURES)"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "TRIA ELS MARCS PER INSTAL·LAR/ELIMINAR"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "NO FALTEN ARXIUS DE BIOS"
@@ -2932,8 +2929,17 @@ msgstr "També les versions que encara es proven: més noves, però poden fallar
 msgid "DOWNLOADS"
 msgstr "DESCÀRREGUES"
 
+msgid "Install, update or remove content."
+msgstr "Instal·la, actualitza o elimina contingut."
+
 msgid "THEMES"
 msgstr "TEMES"
+
+msgid "Install, update or remove themes."
+msgstr "Instal·la, actualitza o elimina temes."
+
+msgid "Install, update or remove bezels."
+msgstr "Instal·la, actualitza o elimina marcs."
 
 msgid "SOFTWARE UPDATES"
 msgstr "ACTUALIZACIONS"
@@ -3790,6 +3796,15 @@ msgstr "home"
 
 msgid "library"
 msgstr "biblioteca"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "EN MINIMITZAR, VES A"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "El que veus en sortir d'un joc o una aplicació sense tancar-los."
+
+msgid "now playing"
+msgstr "jugant ara"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "CONTINGUTS DE JOC DURANT EL DESPLAÇAMENT RÀPID"
@@ -4751,9 +4766,6 @@ msgstr "LES OPCIONS DE DESENVOLUPADOR JA SÓN ALS AJUSTOS DEL SISTEMA"
 msgid "THEMES DOWNLOADER"
 msgstr "GESTOR DE TEMES"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SELECCIONAR TEMES A INSTAL·LAR/ELIMINAR"
-
 msgid "Installed"
 msgstr "Instal·lat"
 
@@ -5010,20 +5022,23 @@ msgstr "NO HI HA IMATGES A STEAMGRIDDB"
 msgid "WHICH KIND OF PICTURE"
 msgstr "QUIN TIPUS D'IMATGE"
 
+msgid "YOUR PICTURE"
+msgstr "LA TEVA IMATGE"
+
 msgid "NOT SAVED"
 msgstr "SENSE DESAR"
 
 msgid "FROM A FILE"
 msgstr "DES D'UN FITXER"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "NO S'HA POGUT DESAR LA IMATGE"
-
 msgid "CHOOSE THE ICON"
 msgstr "TRIA LA ICONA"
 
 msgid "CHOOSE THE BANNER"
 msgstr "TRIA EL BÀNER"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "NO S'HA POGUT DESAR LA IMATGE"
 
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENCIALS NO VÀLIDES"
@@ -5992,6 +6007,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "fa %d segon"
 msgstr[1] "fa %d segons"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "NO S'HA POGUT OBRIR EL SELECTOR DE CARPETES"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SELECCIONAR CONTINGUT A INSTAL·LAR O ELIMINAR"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "TRIA ELS MARCS PER INSTAL·LAR/ELIMINAR"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "SELECCIONAR TEMES A INSTAL·LAR/ELIMINAR"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "OBRIR EL MENÚ PRINCIPAL AMB SELECT"

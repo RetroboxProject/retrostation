@@ -714,12 +714,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -739,6 +733,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -969,9 +972,6 @@ msgstr "시작"
 msgid "CONTENT DOWNLOADER"
 msgstr "컨텐츠 다운로더"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "설치/제거할 컨텐츠 선택"
-
 msgid "REFRESH"
 msgstr "새로고침"
 
@@ -986,9 +986,6 @@ msgstr "대기열에 제거가 추가됨"
 
 msgid "THE BEZEL PROJECT"
 msgstr "베젤 프로젝트"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "설치/제거할 베젤 선택"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "누락된 바이오스 파일 없음"
@@ -2886,8 +2883,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "다운로드"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "테마"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "소프트웨어 업데이트"
@@ -3722,6 +3728,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4657,9 +4672,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "테마 다운로더"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "설치/제거 할 테마 선택"
-
 msgid "Installed"
 msgstr "설치됨"
 
@@ -4916,19 +4928,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5882,6 +5897,15 @@ msgstr[0] "%d 분 전"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 초 전"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "설치/제거할 컨텐츠 선택"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "설치/제거할 베젤 선택"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "설치/제거 할 테마 선택"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "메인 메뉴"

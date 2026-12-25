@@ -729,12 +729,6 @@ msgstr ""
 "DE LIJST MET SYSTEMEN (ES_SYSTEMS.CFG) WORDT OPNIEUW GEMAAKT EN DE SPELLEN "
 "WORDEN GELADEN. DOORGAAN?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "DE MAPKIEZER KON NIET WORDEN GEOPEND"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "DEZE MAP KAN NIET WORDEN GEBRUIKT:"
-
 msgid "ROMS FOLDER"
 msgstr "MAP MET ROMS"
 
@@ -755,6 +749,15 @@ msgstr "NAAM"
 
 msgid "DRIVER"
 msgstr "STUURPROGRAMMA"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "DE KIEZER VAN ANDROID KON NIET WORDEN GEOPEND"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "DEZE MAP KAN NIET WORDEN GEBRUIKT:"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "DIE AFBEELDING KAN NIET WORDEN GEBRUIKT:"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH WORDT GESCAND"
@@ -992,9 +995,6 @@ msgstr "START"
 msgid "CONTENT DOWNLOADER"
 msgstr "CONTENT DOWNLOADER"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SELECTEER CONTENT OM TE INSTALLEREN/VERWIJDEREN"
-
 msgid "REFRESH"
 msgstr "VERVERS"
 
@@ -1009,9 +1009,6 @@ msgstr "DEÏNSTALLATIE AAN WACHTRIJ TOEGEVOEGD"
 
 msgid "THE BEZEL PROJECT"
 msgstr "HET SCHERMRAND PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SELECTEER SCHERMRANDEN OM TE INSTALLEREN/VERWIJDEREN"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "GEEN ONTBREKENDE BIOS BESTANDEN"
@@ -2937,8 +2934,17 @@ msgstr "Ook versies die nog worden getest: nieuwer, maar er kan iets misgaan."
 msgid "DOWNLOADS"
 msgstr "DOWNLOADS"
 
+msgid "Install, update or remove content."
+msgstr "Installeer, update of verwijder inhoud."
+
 msgid "THEMES"
 msgstr "THEMA'S"
+
+msgid "Install, update or remove themes."
+msgstr "Installeer, update of verwijder thema's."
+
+msgid "Install, update or remove bezels."
+msgstr "Installeer, update of verwijder randen."
 
 msgid "SOFTWARE UPDATES"
 msgstr "SOFTWARE UPDATES"
@@ -3798,6 +3804,15 @@ msgstr "home"
 
 msgid "library"
 msgstr "bibliotheek"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "BIJ MINIMALISEREN, GA NAAR"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Wat je ziet als je een spel of app verlaat zonder te sluiten."
+
+msgid "now playing"
+msgstr "nu bezig"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "SPELMEDIA TIJDENS SNEL SCROLLEN"
@@ -4763,9 +4778,6 @@ msgstr "DE ONTWIKKELAARSOPTIES STAAN NU IN DE SYSTEEMINSTELLINGEN"
 msgid "THEMES DOWNLOADER"
 msgstr "THEMA DOWNLOADER"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SELECTEER THEMA'S OM TE INSTALLEREN/VERWIJDEREN"
-
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
@@ -5024,20 +5036,23 @@ msgstr "GEEN AFBEELDINGEN GEVONDEN OP STEAMGRIDDB"
 msgid "WHICH KIND OF PICTURE"
 msgstr "WELK SOORT AFBEELDING"
 
+msgid "YOUR PICTURE"
+msgstr "JOUW AFBEELDING"
+
 msgid "NOT SAVED"
 msgstr "NIET OPGESLAGEN"
 
 msgid "FROM A FILE"
 msgstr "UIT EEN BESTAND"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "DE AFBEELDING KON NIET WORDEN OPGESLAGEN"
-
 msgid "CHOOSE THE ICON"
 msgstr "KIES HET PICTOGRAM"
 
 msgid "CHOOSE THE BANNER"
 msgstr "KIES DE BANNER"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "DE AFBEELDING KON NIET WORDEN OPGESLAGEN"
 
 msgid "INVALID CREDENTIALS"
 msgstr "ONGELDIGE INLOGGEGEVENS"
@@ -6010,6 +6025,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d seconden geleden"
 msgstr[1] "%d secondes geleden"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "DE MAPKIEZER KON NIET WORDEN GEOPEND"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SELECTEER CONTENT OM TE INSTALLEREN/VERWIJDEREN"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "SELECTEER SCHERMRANDEN OM TE INSTALLEREN/VERWIJDEREN"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "SELECTEER THEMA'S OM TE INSTALLEREN/VERWIJDEREN"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "HOOFDMENU OPENEN MET SELECT"

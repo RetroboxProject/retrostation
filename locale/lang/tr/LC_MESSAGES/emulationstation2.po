@@ -726,12 +726,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -751,6 +745,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -981,9 +984,6 @@ msgstr "BAŞLAT"
 msgid "CONTENT DOWNLOADER"
 msgstr "İÇERİK İNDİRİCİ"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SEÇİLİ İÇERİĞİ KUR/KALDIR"
-
 msgid "REFRESH"
 msgstr "YENİLE"
 
@@ -998,9 +998,6 @@ msgstr "KALDIRMA KUYRUĞA EKLENDİ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "ÇERÇEVE PROJESİ"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SEÇİLİ ÇERÇEVELERİ KUR/KALDIR"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "EKSİK BIOS DOSYASI YOK"
@@ -2917,8 +2914,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "İNDİRMELER"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "TEMALAR"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "YAZILIM GÜNCELLEMELERİ"
@@ -3764,6 +3770,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4721,9 +4736,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "TEMA İNDİRİCİ"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SEÇİLİ TEMALARI KUR/KALDIR"
-
 msgid "Installed"
 msgstr "Kurulu"
 
@@ -4980,19 +4992,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5957,6 +5972,15 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d saniye önce"
 msgstr[1] "%d saniye önce"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SEÇİLİ İÇERİĞİ KUR/KALDIR"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "SEÇİLİ ÇERÇEVELERİ KUR/KALDIR"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "SEÇİLİ TEMALARI KUR/KALDIR"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "ANA MENÜ"

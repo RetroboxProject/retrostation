@@ -720,12 +720,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -745,6 +739,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -975,9 +978,6 @@ msgstr "COMENÇAR"
 msgid "CONTENT DOWNLOADER"
 msgstr "TELECARGADOR DE CONTENGUT"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr ""
-
 msgid "REFRESH"
 msgstr "ACTUALIZAR"
 
@@ -991,9 +991,6 @@ msgid "UNINSTALLATION ADDED TO QUEUE"
 msgstr ""
 
 msgid "THE BEZEL PROJECT"
-msgstr ""
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
 msgstr ""
 
 msgid "NO MISSING BIOS FILES"
@@ -2879,8 +2876,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr ""
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "TÈMAS"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "MESAS A JORN LOGICIALAS"
@@ -3699,6 +3705,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4628,9 +4643,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "TELECARGAMENT DE TÈMAS"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr ""
-
 msgid "Installed"
 msgstr ""
 
@@ -4882,19 +4894,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"

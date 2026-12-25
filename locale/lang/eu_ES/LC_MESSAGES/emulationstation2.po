@@ -723,12 +723,6 @@ msgstr ""
 "SISTEMEN ZERRENDA (ES_SYSTEMS.CFG) BERRIRO SORTUKO DA ETA JOKOAK KARGATUKO "
 "DIRA. JARRAITU?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "EZIN IZAN DA KARPETA-HAUTATZAILEA IREKI"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "KARPETA HORI EZIN DA ERABILI:"
-
 msgid "ROMS FOLDER"
 msgstr "ROMEN KARPETA"
 
@@ -749,6 +743,15 @@ msgstr "IZENA"
 
 msgid "DRIVER"
 msgstr "KONTROLATZAILEA"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "EZIN IZAN DA ANDROIDEN HAUTATZAILEA IREKI"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "KARPETA HORI EZIN DA ERABILI:"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "IRUDI HORI EZIN DA ERABILI:"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH GAILUAK BILATZEN"
@@ -986,9 +989,6 @@ msgstr "HASI"
 msgid "CONTENT DOWNLOADER"
 msgstr "EDUKI-DESKARGATZAILEA"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "HAUTATU INSTALATU/KENDU BEHARREKO EDUKIA"
-
 msgid "REFRESH"
 msgstr "FRESKATU"
 
@@ -1003,9 +1003,6 @@ msgstr "DESINSTALAZIOA ILARARA GEHITU DA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "THE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "HAUTATU INSTALATU/KENDU BEHARREKO MARKOAK"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "EZ DA BIOS FITXATEGIRIK FALTA"
@@ -2928,8 +2925,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "DESKARGAK"
 
+msgid "Install, update or remove content."
+msgstr "Instalatu, eguneratu edo kendu edukia."
+
 msgid "THEMES"
 msgstr "GAIAK"
+
+msgid "Install, update or remove themes."
+msgstr "Instalatu, eguneratu edo kendu gaiak."
+
+msgid "Install, update or remove bezels."
+msgstr "Instalatu, eguneratu edo kendu markoak."
 
 msgid "SOFTWARE UPDATES"
 msgstr "SOFTWARE-EGUNERATZEAK"
@@ -3787,6 +3793,15 @@ msgstr "home"
 
 msgid "library"
 msgstr "liburutegia"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "MINIMIZATZEAN, JOAN HONA"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Joko edo aplikazio batetik itxi gabe irtetean ikusten duzuna."
+
+msgid "now playing"
+msgstr "orain jokatzen"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "JOKOAREN MULTIMEDIA KORRITZE AZKARREAN"
@@ -4752,9 +4767,6 @@ msgstr "GARATZAILE-AUKERAK SISTEMAREN EZARPENETAN DAUDE ORAIN"
 msgid "THEMES DOWNLOADER"
 msgstr "GAI-DESKARGATZAILEA"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "HAUTATU INSTALATU/KENDU BEHARREKO GAIAK"
-
 msgid "Installed"
 msgstr "Instalatuta"
 
@@ -5012,20 +5024,23 @@ msgstr "EZ DAGO IRUDIRIK STEAMGRIDDBN"
 msgid "WHICH KIND OF PICTURE"
 msgstr "ZEIN IRUDI MOTA"
 
+msgid "YOUR PICTURE"
+msgstr "ZURE IRUDIA"
+
 msgid "NOT SAVED"
 msgstr "GORDE GABE"
 
 msgid "FROM A FILE"
 msgstr "FITXATEGI BATETIK"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "EZIN IZAN DA IRUDIA GORDE"
-
 msgid "CHOOSE THE ICON"
 msgstr "AUKERATU IKONOA"
 
 msgid "CHOOSE THE BANNER"
 msgstr "AUKERATU BANNERRA"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "EZIN IZAN DA IRUDIA GORDE"
 
 msgid "INVALID CREDENTIALS"
 msgstr "KREDENTZIAL BALIOGABEAK"
@@ -5996,6 +6011,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "duela segundo %d"
 msgstr[1] "duela %d segundo"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "EZIN IZAN DA KARPETA-HAUTATZAILEA IREKI"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "HAUTATU INSTALATU/KENDU BEHARREKO EDUKIA"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "HAUTATU INSTALATU/KENDU BEHARREKO MARKOAK"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "HAUTATU INSTALATU/KENDU BEHARREKO GAIAK"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "IREKI MENU NAGUSIA SELECT BOTOIAREKIN"

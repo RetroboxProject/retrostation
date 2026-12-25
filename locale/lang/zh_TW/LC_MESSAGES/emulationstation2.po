@@ -714,12 +714,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -739,6 +733,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -969,9 +972,6 @@ msgstr "開始"
 msgid "CONTENT DOWNLOADER"
 msgstr "內容下載器"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "選擇要安裝或移除的內容"
-
 msgid "REFRESH"
 msgstr "重新整理"
 
@@ -986,9 +986,6 @@ msgstr "已將移除請求加入至隊列"
 
 msgid "THE BEZEL PROJECT"
 msgstr "框體專案"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "選擇要安裝或移除的框體"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "沒有缺少的 BIOS 檔案"
@@ -2878,8 +2875,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "下載"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "主題"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "軟體更新"
@@ -3701,6 +3707,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4634,9 +4649,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "佈景主題下載器"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "選擇要安裝或移除的佈景主題"
-
 msgid "Installed"
 msgstr "已安裝"
 
@@ -4893,19 +4905,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5857,6 +5872,15 @@ msgstr[0] "%d 分鐘前"
 msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 幾秒前"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "選擇要安裝或移除的內容"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "選擇要安裝或移除的框體"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "選擇要安裝或移除的佈景主題"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "主選單"

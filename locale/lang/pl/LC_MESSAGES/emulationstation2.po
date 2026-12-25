@@ -724,12 +724,6 @@ msgstr ""
 "LISTA SYSTEMÓW (ES_SYSTEMS.CFG) ZOSTANIE UTWORZONA OD NOWA, A GRY WCZYTANE. "
 "KONTYNUOWAĆ?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "NIE UDAŁO SIĘ OTWORZYĆ WYBORU FOLDERU"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "TEGO FOLDERU NIE MOŻNA UŻYĆ:"
-
 msgid "ROMS FOLDER"
 msgstr "FOLDER ROMÓW"
 
@@ -750,6 +744,15 @@ msgstr "NAZWA"
 
 msgid "DRIVER"
 msgstr "STEROWNIK"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "NIE UDAŁO SIĘ OTWORZYĆ SELEKTORA ANDROIDA"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "TEGO FOLDERU NIE MOŻNA UŻYĆ:"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "TEGO OBRAZU NIE MOŻNA UŻYĆ:"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "SKANOWANIE BLUETOOTH"
@@ -987,9 +990,6 @@ msgstr "URUCHOM"
 msgid "CONTENT DOWNLOADER"
 msgstr "POBIERACZ TREŚCI"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "WYBIERZ TREŚĆ DO ZAINSTALOWANIA/USUNIĘCIA"
-
 msgid "REFRESH"
 msgstr "ODŚWIEŻ"
 
@@ -1004,9 +1004,6 @@ msgstr "DEINSTALACJA DODANA DO KOLEJKI"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROJEKT RAMEK"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "WYBIERZ RAMKI DO ZAINSTALOWANIA/USUNIĘCIA"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "PLIKI BIOS'ÓW NA MIEJSCU"
@@ -2920,8 +2917,17 @@ msgstr "Także wersje, które są jeszcze testowane: nowsze, ale mogą zawodzić
 msgid "DOWNLOADS"
 msgstr "DO ŚCIĄGNIĘCIA"
 
+msgid "Install, update or remove content."
+msgstr "Instaluj, aktualizuj lub usuwaj zawartość."
+
 msgid "THEMES"
 msgstr "MOTYWY"
+
+msgid "Install, update or remove themes."
+msgstr "Instaluj, aktualizuj lub usuwaj motywy."
+
+msgid "Install, update or remove bezels."
+msgstr "Instaluj, aktualizuj lub usuwaj ramki."
 
 msgid "SOFTWARE UPDATES"
 msgstr "AKTUALIZACJE OPROGRAMOWANIA"
@@ -3776,6 +3782,15 @@ msgstr "home"
 
 msgid "library"
 msgstr "biblioteka"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "PO ZMINIMALIZOWANIU PRZEJDŹ DO"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "To, co widzisz po wyjściu z gry lub aplikacji bez ich zamykania."
+
+msgid "now playing"
+msgstr "teraz grane"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIA GRY PODCZAS SZYBKIEGO PRZEWIJANIA"
@@ -4732,9 +4747,6 @@ msgstr "OPCJE PROGRAMISTYCZNE SĄ TERAZ W USTAWIENIACH SYSTEMU"
 msgid "THEMES DOWNLOADER"
 msgstr "POBIERACZ MOTYWÓW"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "WYBIERZ MOTYWY DO INSTALACJI/USUNIĘCIA"
-
 msgid "Installed"
 msgstr "Zainstalowane"
 
@@ -4991,20 +5003,23 @@ msgstr "NIE ZNALEZIONO OBRAZÓW W STEAMGRIDDB"
 msgid "WHICH KIND OF PICTURE"
 msgstr "JAKI RODZAJ OBRAZU"
 
+msgid "YOUR PICTURE"
+msgstr "TWÓJ OBRAZ"
+
 msgid "NOT SAVED"
 msgstr "NIE ZAPISANO"
 
 msgid "FROM A FILE"
 msgstr "Z PLIKU"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "NIE UDAŁO SIĘ ZAPISAĆ OBRAZU"
-
 msgid "CHOOSE THE ICON"
 msgstr "WYBIERZ IKONĘ"
 
 msgid "CHOOSE THE BANNER"
 msgstr "WYBIERZ BANER"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "NIE UDAŁO SIĘ ZAPISAĆ OBRAZU"
 
 msgid "INVALID CREDENTIALS"
 msgstr "BŁĘDNE DANE DOSTĘPU"
@@ -5981,6 +5996,18 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekundę temu"
 msgstr[1] "%d sekundy temu"
 msgstr[2] "%d sekund temu"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "NIE UDAŁO SIĘ OTWORZYĆ WYBORU FOLDERU"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "WYBIERZ TREŚĆ DO ZAINSTALOWANIA/USUNIĘCIA"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "WYBIERZ RAMKI DO ZAINSTALOWANIA/USUNIĘCIA"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "WYBIERZ MOTYWY DO INSTALACJI/USUNIĘCIA"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "OTWIERAJ MENU GŁÓWNE PRZYCISKIEM SELECT"

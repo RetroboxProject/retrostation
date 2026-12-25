@@ -724,12 +724,6 @@ msgstr ""
 "СПИСОК СИСТЕМ (ES_SYSTEMS.CFG) БУДЕТ СОЗДАН ЗАНОВО, А ИГРЫ ЗАГРУЖЕНЫ. "
 "ПРОДОЛЖИТЬ?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ ВЫБОР ПАПКИ"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "ЭТУ ПАПКУ НЕЛЬЗЯ ИСПОЛЬЗОВАТЬ:"
-
 msgid "ROMS FOLDER"
 msgstr "ПАПКА С ROM"
 
@@ -750,6 +744,15 @@ msgstr "НАЗВАНИЕ"
 
 msgid "DRIVER"
 msgstr "ДРАЙВЕР"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ СИСТЕМНЫЙ ВЫБОР ANDROID"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "ЭТУ ПАПКУ НЕЛЬЗЯ ИСПОЛЬЗОВАТЬ:"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "ЭТУ КАРТИНКУ НЕЛЬЗЯ ИСПОЛЬЗОВАТЬ:"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "BLUETOOTH СКАНИРОВАНИЕ"
@@ -987,9 +990,6 @@ msgstr "НАЧАТЬ"
 msgid "CONTENT DOWNLOADER"
 msgstr "ЗАГРУЗКА КОНТЕНТА"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИ КОНТЕНТ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
-
 msgid "REFRESH"
 msgstr "ОБНОВИТЬ"
 
@@ -1004,9 +1004,6 @@ msgstr "УДАЛЕНИЕ ДОБАВЛЕНО В ОЧЕРЕДЬ"
 
 msgid "THE BEZEL PROJECT"
 msgstr "НАБОР РАМОК (ОВЕРЛЕЕВ)"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИ РАМКИ (ОВЕРЛЕИ) ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "НЕТ ОТСУТСТВУЮЩИХ БИОСОВ"
@@ -2921,8 +2918,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "ЗАГРУЗКИ"
 
+msgid "Install, update or remove content."
+msgstr "Устанавливай, обновляй или удаляй контент."
+
 msgid "THEMES"
 msgstr "ТЕМЫ"
+
+msgid "Install, update or remove themes."
+msgstr "Устанавливай, обновляй или удаляй темы."
+
+msgid "Install, update or remove bezels."
+msgstr "Устанавливай, обновляй или удаляй рамки."
 
 msgid "SOFTWARE UPDATES"
 msgstr "ПРОГРАММНОЕ ОБНОВЛЕНИЕ"
@@ -3766,6 +3772,16 @@ msgstr "home"
 
 msgid "library"
 msgstr "библиотека"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "ПРИ СВОРАЧИВАНИИ ПЕРЕХОДИТЬ В"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+"То, что ты видишь, когда выходишь из игры или приложения, не закрывая их."
+
+msgid "now playing"
+msgstr "сейчас запущено"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
@@ -4722,9 +4738,6 @@ msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА ТЕПЕРЬ В НАСТРО
 msgid "THEMES DOWNLOADER"
 msgstr "ЗАГРУЗКА ТЕМ"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "ВЫБЕРИ ТЕМЫ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
-
 msgid "Installed"
 msgstr "Установлено"
 
@@ -4981,20 +4994,23 @@ msgstr "В STEAMGRIDDB НЕТ ИЗОБРАЖЕНИЙ"
 msgid "WHICH KIND OF PICTURE"
 msgstr "КАКОЙ ТИП ИЗОБРАЖЕНИЯ"
 
+msgid "YOUR PICTURE"
+msgstr "ТВОЯ КАРТИНКА"
+
 msgid "NOT SAVED"
 msgstr "НЕ СОХРАНЕНО"
 
 msgid "FROM A FILE"
 msgstr "ИЗ ФАЙЛА"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ ИЗОБРАЖЕНИЕ"
-
 msgid "CHOOSE THE ICON"
 msgstr "ВЫБЕРИ ЗНАЧОК"
 
 msgid "CHOOSE THE BANNER"
 msgstr "ВЫБЕРИ БАННЕР"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ ИЗОБРАЖЕНИЕ"
 
 msgid "INVALID CREDENTIALS"
 msgstr "НЕВЕРНЫЕ ЛОГИН/ПАРОЛЬ"
@@ -5972,6 +5988,18 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d секунду назад"
 msgstr[1] "%d секунды назад"
 msgstr[2] "%d секунд назад"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ ВЫБОР ПАПКИ"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "ВЫБЕРИ КОНТЕНТ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "ВЫБЕРИ РАМКИ (ОВЕРЛЕИ) ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "ВЫБЕРИ ТЕМЫ ДЛЯ УСТАНОВКИ/УДАЛЕНИЯ"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "ОТКРЫВАТЬ ГЛАВНОЕ МЕНЮ КНОПКОЙ SELECT"

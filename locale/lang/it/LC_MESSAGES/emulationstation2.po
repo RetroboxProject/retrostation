@@ -723,12 +723,6 @@ msgstr ""
 "L'ELENCO DEI SISTEMI (ES_SYSTEMS.CFG) SARÀ RIGENERATO E I GIOCHI SARANNO "
 "CARICATI. CONTINUARE?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "IMPOSSIBILE APRIRE IL SELETTORE DI CARTELLE"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "QUESTA CARTELLA NON SI PUÒ USARE:"
-
 msgid "ROMS FOLDER"
 msgstr "CARTELLA DELLE ROM"
 
@@ -749,6 +743,15 @@ msgstr "NOME"
 
 msgid "DRIVER"
 msgstr "DRIVER"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "IMPOSSIBILE APRIRE IL SELETTORE DI ANDROID"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "QUESTA CARTELLA NON SI PUÒ USARE:"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "QUELL'IMMAGINE NON SI PUÒ USARE:"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "SCANSIONE BLUETOOTH"
@@ -986,9 +989,6 @@ msgstr "START"
 msgid "CONTENT DOWNLOADER"
 msgstr "DOWNLOADER DEI CONTENUTI"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SCEGLI IL CONTENUTO DA INSTALLARE/RIMUOVERE"
-
 msgid "REFRESH"
 msgstr "AGGIORNA"
 
@@ -1003,9 +1003,6 @@ msgstr "DISINSTALLAZIONE AGGIUNTA IN CODA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "IL PROGETTO BEZEL"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SELEZIONA CORNICI DA INSTALLARE/RIMUOVERE"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "NESSUN BIOS MANCANTE"
@@ -2920,8 +2917,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "DOWNLOADS"
 
+msgid "Install, update or remove content."
+msgstr "Installa, aggiorna o rimuovi contenuti."
+
 msgid "THEMES"
 msgstr "TEMI"
+
+msgid "Install, update or remove themes."
+msgstr "Installa, aggiorna o rimuovi temi."
+
+msgid "Install, update or remove bezels."
+msgstr "Installa, aggiorna o rimuovi cornici."
 
 msgid "SOFTWARE UPDATES"
 msgstr "AGGIORNAMENTI SOFTWARE"
@@ -3772,6 +3778,15 @@ msgstr "home"
 
 msgid "library"
 msgstr "libreria"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "RIDUCENDO A ICONA, VAI A"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Ciò che vedi quando lasci un gioco o un'app senza chiuderli."
+
+msgid "now playing"
+msgstr "in esecuzione"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MEDIA DEI GIOCHI DURANTE SCROLLING  VELOCE"
@@ -4730,9 +4745,6 @@ msgstr "LE OPZIONI SVILUPPATORE ORA SONO NELLE IMPOSTAZIONI DI SISTEMA"
 msgid "THEMES DOWNLOADER"
 msgstr "DOWNLOADER TEMI"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SELEZIONA IL TEMA DA INSTALLARE/RIMUOVERE"
-
 msgid "Installed"
 msgstr "Installato"
 
@@ -4989,20 +5001,23 @@ msgstr "NESSUNA IMMAGINE TROVATA SU STEAMGRIDDB"
 msgid "WHICH KIND OF PICTURE"
 msgstr "CHE TIPO DI IMMAGINE"
 
+msgid "YOUR PICTURE"
+msgstr "LA TUA IMMAGINE"
+
 msgid "NOT SAVED"
 msgstr "NON SALVATA"
 
 msgid "FROM A FILE"
 msgstr "DA UN FILE"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "IMPOSSIBILE SALVARE L'IMMAGINE"
-
 msgid "CHOOSE THE ICON"
 msgstr "SCEGLI L'ICONA"
 
 msgid "CHOOSE THE BANNER"
 msgstr "SCEGLI IL BANNER"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "IMPOSSIBILE SALVARE L'IMMAGINE"
 
 msgid "INVALID CREDENTIALS"
 msgstr "CREDENZIALI INVALIDE"
@@ -5974,6 +5989,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d secondo fa"
 msgstr[1] "%d secondi fa"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "IMPOSSIBILE APRIRE IL SELETTORE DI CARTELLE"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SCEGLI IL CONTENUTO DA INSTALLARE/RIMUOVERE"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "SELEZIONA CORNICI DA INSTALLARE/RIMUOVERE"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "SELEZIONA IL TEMA DA INSTALLARE/RIMUOVERE"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "APRI IL MENU PRINCIPALE CON SELECT"

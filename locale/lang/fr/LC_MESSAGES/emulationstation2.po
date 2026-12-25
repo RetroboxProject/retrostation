@@ -725,12 +725,6 @@ msgstr ""
 "LA LISTE DES SYSTÈMES (ES_SYSTEMS.CFG) SERA GÉNÉRÉE À NOUVEAU ET LES JEUX "
 "SERONT CHARGÉS. CONTINUER ?"
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr "IMPOSSIBLE D’OUVRIR LE SÉLECTEUR DE DOSSIERS"
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr "CE DOSSIER NE PEUT PAS ÊTRE UTILISÉ :"
-
 msgid "ROMS FOLDER"
 msgstr "DOSSIER DES ROMS"
 
@@ -751,6 +745,15 @@ msgstr "NOM"
 
 msgid "DRIVER"
 msgstr "PILOTE"
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr "IMPOSSIBLE D'OUVRIR LE SÉLECTEUR D'ANDROID"
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr "CE DOSSIER NE PEUT PAS ÊTRE UTILISÉ :"
+
+msgid "THAT IMAGE CANNOT BE USED:"
+msgstr "CETTE IMAGE NE PEUT PAS ÊTRE UTILISÉE :"
 
 msgid "SCANNING BLUETOOTH"
 msgstr "DÉCOUVERTE BLUETOOTH"
@@ -991,9 +994,6 @@ msgstr "DÉMARRER"
 msgid "CONTENT DOWNLOADER"
 msgstr "TÉLÉCHARGEMENT DE CONTENU"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SÉLECTIONNER LE CONTENU À INSTALLER/SUPPRIMER"
-
 msgid "REFRESH"
 msgstr "RAFRAÎCHIR"
 
@@ -1008,9 +1008,6 @@ msgstr "DÉSINSTALLATION AJOUTÉE À LA FILE D’ATTENTE"
 
 msgid "THE BEZEL PROJECT"
 msgstr "LE BEZEL PROJECT"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SÉLECTIONNER LES DÉCORATIONS À INSTALLER/SUPPRIMER"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "AUCUN BIOS MANQUANT"
@@ -2934,8 +2931,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "TÉLÉCHARGEMENTS"
 
+msgid "Install, update or remove content."
+msgstr "Installe, mets à jour ou supprime du contenu."
+
 msgid "THEMES"
 msgstr "THÈMES"
+
+msgid "Install, update or remove themes."
+msgstr "Installe, mets à jour ou supprime des thèmes."
+
+msgid "Install, update or remove bezels."
+msgstr "Installe, mets à jour ou supprime des cadres."
 
 msgid "SOFTWARE UPDATES"
 msgstr "MISES À JOUR LOGICIEL"
@@ -3788,6 +3794,15 @@ msgstr "home"
 
 msgid "library"
 msgstr "bibliothèque"
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr "EN RÉDUISANT, ALLER À"
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr "Ce que tu vois en quittant un jeu ou une application sans les fermer."
+
+msgid "now playing"
+msgstr "en cours de jeu"
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
 msgstr "MÉDIAS DU JEU LORS DES DÉFILEMENTS RAPIDES"
@@ -4755,9 +4770,6 @@ msgstr "LES OPTIONS DE DÉVELOPPEUR SONT MAINTENANT DANS LES PARAMÈTRES SYSTÈM
 msgid "THEMES DOWNLOADER"
 msgstr "TÉLÉCHARGEMENT DE THÈMES"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SÉLECTIONNER LES THÈMES À INSTALLER/SUPPRIMER"
-
 msgid "Installed"
 msgstr "Installé"
 
@@ -5015,20 +5027,23 @@ msgstr "AUCUNE IMAGE TROUVÉE SUR STEAMGRIDDB"
 msgid "WHICH KIND OF PICTURE"
 msgstr "QUEL TYPE D’IMAGE"
 
+msgid "YOUR PICTURE"
+msgstr "TON IMAGE"
+
 msgid "NOT SAVED"
 msgstr "NON ENREGISTRÉE"
 
 msgid "FROM A FILE"
 msgstr "DEPUIS UN FICHIER"
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr "IMPOSSIBLE D’ENREGISTRER L’IMAGE"
-
 msgid "CHOOSE THE ICON"
 msgstr "CHOISIS L’ICÔNE"
 
 msgid "CHOOSE THE BANNER"
 msgstr "CHOISIS LA BANNIÈRE"
+
+msgid "THE IMAGE COULD NOT BE SAVED"
+msgstr "IMPOSSIBLE D’ENREGISTRER L’IMAGE"
 
 msgid "INVALID CREDENTIALS"
 msgstr "IDENTIFIANTS INVALIDES"
@@ -6002,6 +6017,18 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "Il y a %d seconde"
 msgstr[1] "Il y a %d secondes"
+
+#~ msgid "THE FOLDER PICKER COULD NOT BE OPENED"
+#~ msgstr "IMPOSSIBLE D’OUVRIR LE SÉLECTEUR DE DOSSIERS"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SÉLECTIONNER LE CONTENU À INSTALLER/SUPPRIMER"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "SÉLECTIONNER LES DÉCORATIONS À INSTALLER/SUPPRIMER"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "SÉLECTIONNER LES THÈMES À INSTALLER/SUPPRIMER"
 
 #~ msgid "OPEN THE MAIN MENU WITH SELECT"
 #~ msgstr "OUVRIR LE MENU PRINCIPAL AVEC SELECT"

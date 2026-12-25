@@ -718,12 +718,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -743,6 +737,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -974,9 +977,6 @@ msgstr "INICIAR"
 msgid "CONTENT DOWNLOADER"
 msgstr "GERENCIAR CONTEÚDO"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "SELECIONE QUAIS CONTEÚDOS INSTALAR/REMOVER"
-
 msgid "REFRESH"
 msgstr "ATUALIZAR"
 
@@ -991,9 +991,6 @@ msgstr "DESINSTALAÇÃO ADICIONADA À FILA"
 
 msgid "THE BEZEL PROJECT"
 msgstr "PROJETO BEZEL (MOLDURAS)"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr "SELECIONAR QUAIS MOLDURAS INSTALAR/REMOVER"
 
 msgid "NO MISSING BIOS FILES"
 msgstr "NENHUM ARQUIVO DE BIOS FALTANDO"
@@ -2908,8 +2905,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "TRANSFERÊNCIAS"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "TEMAS"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "ATUALIZAÇÕES DO SISTEMA"
@@ -3750,6 +3756,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4695,9 +4710,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "GERENCIADOR DE TEMAS"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr "SELECIONAR QUAIS TEMAS INSTALAR/REMOVER"
-
 msgid "Installed"
 msgstr "Instalado(s)"
 
@@ -4954,19 +4966,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5933,6 +5948,15 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d segundo atrás"
 msgstr[1] "%d segundos atrás"
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "SELECIONE QUAIS CONTEÚDOS INSTALAR/REMOVER"
+
+#~ msgid "SELECT BEZELS TO INSTALL/REMOVE"
+#~ msgstr "SELECIONAR QUAIS MOLDURAS INSTALAR/REMOVER"
+
+#~ msgid "SELECT THEMES TO INSTALL/REMOVE"
+#~ msgstr "SELECIONAR QUAIS TEMAS INSTALAR/REMOVER"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "MENU PRINCIPAL"

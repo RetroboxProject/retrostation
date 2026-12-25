@@ -716,12 +716,6 @@ msgid ""
 "LOADED. CONTINUE?"
 msgstr ""
 
-msgid "THE FOLDER PICKER COULD NOT BE OPENED"
-msgstr ""
-
-msgid "THAT FOLDER CANNOT BE USED:"
-msgstr ""
-
 msgid "ROMS FOLDER"
 msgstr ""
 
@@ -741,6 +735,15 @@ msgid "NAME"
 msgstr ""
 
 msgid "DRIVER"
+msgstr ""
+
+msgid "THE PICKER OF ANDROID COULD NOT BE OPENED"
+msgstr ""
+
+msgid "THAT FOLDER CANNOT BE USED:"
+msgstr ""
+
+msgid "THAT IMAGE CANNOT BE USED:"
 msgstr ""
 
 msgid "SCANNING BLUETOOTH"
@@ -971,9 +974,6 @@ msgstr "התחלה"
 msgid "CONTENT DOWNLOADER"
 msgstr "מוריד התכנים"
 
-msgid "SELECT CONTENT TO INSTALL/REMOVE"
-msgstr "בחר תוכן להתקנה/הסרה"
-
 msgid "REFRESH"
 msgstr "ריענון"
 
@@ -988,9 +988,6 @@ msgstr ""
 
 msgid "THE BEZEL PROJECT"
 msgstr "פרויקט BEZEL"
-
-msgid "SELECT BEZELS TO INSTALL/REMOVE"
-msgstr ""
 
 msgid "NO MISSING BIOS FILES"
 msgstr ""
@@ -2875,8 +2872,17 @@ msgstr ""
 msgid "DOWNLOADS"
 msgstr "הורדות"
 
+msgid "Install, update or remove content."
+msgstr ""
+
 msgid "THEMES"
 msgstr "ערכות נושא"
+
+msgid "Install, update or remove themes."
+msgstr ""
+
+msgid "Install, update or remove bezels."
+msgstr ""
 
 msgid "SOFTWARE UPDATES"
 msgstr "עידכוני תוכנה"
@@ -3695,6 +3701,15 @@ msgid "home"
 msgstr ""
 
 msgid "library"
+msgstr ""
+
+msgid "WHEN MINIMIZING, GO TO"
+msgstr ""
+
+msgid "What is seen when you leave a game or an app without closing it."
+msgstr ""
+
+msgid "now playing"
 msgstr ""
 
 msgid "GAME MEDIAS DURING FAST SCROLLING"
@@ -4624,9 +4639,6 @@ msgstr ""
 msgid "THEMES DOWNLOADER"
 msgstr "מוריד ערכות הנושא"
 
-msgid "SELECT THEMES TO INSTALL/REMOVE"
-msgstr ""
-
 msgid "Installed"
 msgstr "מותקן"
 
@@ -4878,19 +4890,22 @@ msgstr ""
 msgid "WHICH KIND OF PICTURE"
 msgstr ""
 
+msgid "YOUR PICTURE"
+msgstr ""
+
 msgid "NOT SAVED"
 msgstr ""
 
 msgid "FROM A FILE"
 msgstr ""
 
-msgid "THE IMAGE COULD NOT BE SAVED"
-msgstr ""
-
 msgid "CHOOSE THE ICON"
 msgstr ""
 
 msgid "CHOOSE THE BANNER"
+msgstr ""
+
+msgid "THE IMAGE COULD NOT BE SAVED"
 msgstr ""
 
 msgid "INVALID CREDENTIALS"
@@ -5870,6 +5885,9 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
+
+#~ msgid "SELECT CONTENT TO INSTALL/REMOVE"
+#~ msgstr "בחר תוכן להתקנה/הסרה"
 
 #~ msgid "MAIN MENU"
 #~ msgstr "תפריט ראשי"
