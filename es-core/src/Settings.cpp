@@ -584,7 +584,10 @@ bool Settings::saveFile()
 		node.append_attribute("value").set_value(iter->second.c_str());
 	}
 
-	doc.save_file(WINSTRINGW(path).c_str());
+	// (under another name until it is whole: this app may be ended at any moment)
+	const std::string temporary = path + ".tmp";
+	if (!doc.save_file(WINSTRINGW(temporary).c_str()) || !Utils::FileSystem::renameFile(temporary, path))
+		LOG(LogError) << "Could not save " << path;
 
 	Scripting::fireEvent("config-changed");
 	Scripting::fireEvent("settings-changed");

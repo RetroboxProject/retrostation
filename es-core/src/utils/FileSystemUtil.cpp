@@ -1462,13 +1462,15 @@ namespace Utils
 			if (!exists(path, false))
 				return true;
 
+#if WIN32
 			if (overWrite && exists(dst, false))
-				removeFile(dst);
+				removeFile(dst); // (elsewhere the rename replaces it, and there is always one of the two)
+#endif
 
 			FileCache::remove(path);
 			FileCache::remove(dst);
 
-#if WIN32			
+#if WIN32
 			return MoveFileW(Utils::String::convertToWideString(path).c_str(), Utils::String::convertToWideString(dst).c_str());
 #else
 			return std::rename(src.c_str(), dst.c_str()) == 0;
