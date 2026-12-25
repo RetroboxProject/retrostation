@@ -394,11 +394,11 @@ msgstr "JOKOA IXTEN..."
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr "IREKITA ZEGOEN JOKOA EZ DA ITXI"
 
-msgid "CLOSE THE RUNNING APP?"
-msgstr "IREKITA DAGOEN APLIKAZIOA ITXI?"
+msgid "Close the running app?"
+msgstr "Irekita dagoen aplikazioa itxi?"
 
-msgid "CLOSE THE RUNNING GAME?"
-msgstr "IREKITA DAGOEN JOKOA ITXI?"
+msgid "Close the running game?"
+msgstr "Irekita dagoen jokoa itxi?"
 
 msgid "YES"
 msgstr "BAI"
@@ -802,8 +802,8 @@ msgstr "INDEXATZEA AMAITU DA"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "EGUNERATU JOKO-ZERRENDAK ALDAKETAK APLIKATZEKO."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "JOKOEN HASH KALKULUA MARTXAN DAGO. GELDITU NAHI DUZU?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "Jokoen hash kalkulua martxan dago. Gelditu nahi duzu?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "EZ DAGO IRIZPIDE HORIEK BETETZEN DITUEN JOKORIK."
@@ -2428,10 +2428,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2464,7 +2464,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2512,8 +2512,8 @@ msgstr "EDITATU DESKRIBAPENA"
 msgid "DELETE MAPPING"
 msgstr "EZABATU ESLEIPENA"
 
-msgid "SAVE CHANGES?"
-msgstr "ALDAKETAK GORDE?"
+msgid "Save changes?"
+msgstr "Aldaketak gorde?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "GEHITU KONBINAZIO-TEKLA"
@@ -2730,8 +2730,8 @@ msgstr "GAITU ROMM INTEGRAZIOA"
 msgid "ROMM"
 msgstr "ROMM"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "DATU-BILTZAILEA MARTXAN DAGO. GELDITU NAHI DUZU?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "Datu-biltzailea martxan dago. Gelditu nahi duzu?"
 
 msgid "Really update gamelists?"
 msgstr "Benetan eguneratu joko-zerrendak?"
@@ -3282,8 +3282,8 @@ msgstr "HONEKIN LOTUTA"
 msgid "UNLINK ACCOUNT"
 msgstr "KENDU KONTUAREN LOTURA"
 
-msgid "UNLINK THIS ACCOUNT?"
-msgstr "KONTU HONEN LOTURA KENDU?"
+msgid "Unlink this account?"
+msgstr "Kontu honen lotura kendu?"
 
 msgid "PLAYBACK"
 msgstr "ERREPRODUKZIOA"
@@ -4785,8 +4785,8 @@ msgid "DOWNLOAD AGAIN"
 msgstr "DESKARGATU BERRIRO"
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "ROMMETIK DESKARGATUTAKO %d JOKOETARAKO?"
+msgid "For the %d games downloaded from RomM?"
+msgstr "RomMetik deskargatutako %d jokoetarako?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "MULTIMEDIA BERRIRO DESKARGATZEN ATZEKO PLANOAN"
@@ -4958,8 +4958,8 @@ msgstr ""
 "Kontuz: hautatu dituzun sistema batzuek ez dute plataformarik ezarrita. Emaitzak beste sistema batzuetakoak izan daitezke!\n"
 "Hala ere jarraitu?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "DATU-BILKETA MARTXAN DAGO. GELDITU NAHI DUZU?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Datu-bilketa martxan dago. Gelditu nahi duzu?"
 
 msgid "PAGE"
 msgstr "ORRIA"
@@ -5284,8 +5284,8 @@ msgstr "Puntuak"
 msgid "Local files"
 msgstr "Fitxategi lokalak"
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "PANTAILA ALDATU NAHI DUZU?"
+msgid "Do you want to switch the screen?"
+msgstr "Pantaila aldatu nahi duzu?"
 
 msgid "The account is checked when you apply."
 msgstr "Kontua aplikatzean egiaztatzen da."
@@ -5429,8 +5429,8 @@ msgstr "PANTAILA-ARGAZKIAK"
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr "EZ DAGO PANTAILA-ARGAZKIRIK"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr "PANTAILA-ARGAZKI HAU EZABATU?"
+msgid "Delete this screenshot?"
+msgstr "Pantaila-argazki hau ezabatu?"
 
 msgid "GROUP BY"
 msgstr "MULTZOKATU"
@@ -5732,8 +5732,8 @@ msgid "DOWNLOADING %s..."
 msgstr "%s DESKARGATZEN..."
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr "%s BERRIRO INSTALATU? EGUNERATU EGINGO DA."
+msgid "Install %s again? It will be updated."
+msgstr "%s berriro instalatu? Eguneratu egingo da."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
@@ -5748,8 +5748,8 @@ msgid "%s IS UP TO DATE"
 msgstr "%s EGUNERATUTA DAGO"
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr "%s EZ DAGO INSTALATUTA. ORAIN INSTALATU?"
+msgid "%s is not installed. Install it now?"
+msgstr "%s ez dago instalatuta. Orain instalatu?"
 
 #, c-format
 msgid "INSTALLING %s..."
@@ -5799,8 +5799,8 @@ msgstr "APLIKAZIO BAT IREKITA DAGO DAGOENEKO"
 msgid "A GAME IS ALREADY RUNNING"
 msgstr "JOKO BAT IREKITA DAGO DAGOENEKO"
 
-msgid "QUIT IT AND START THE NEW ONE?"
-msgstr "ITXI ETA BERRIA IREKI?"
+msgid "Quit it and start the new one?"
+msgstr "Itxi eta berria ireki?"
 
 msgid "THE GAME IS NOT AVAILABLE"
 msgstr "JOKOA EZ DAGO ERABILGARRI"

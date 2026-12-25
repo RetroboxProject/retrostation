@@ -321,7 +321,7 @@ void GuiMenu::openMusicServiceSettings(Window* window, MusicService* service)
 		s->addWithDescription(_("LINKED AS"), service->getAccount(), nullptr, nullptr);
 		s->addEntry(_("UNLINK ACCOUNT"), false, [window, s, service]
 		{
-			window->pushGui(new GuiMsgBox(window, _("UNLINK THIS ACCOUNT?"), _("YES"), [window, s, service]
+			window->pushGui(new GuiMsgBox(window, _("Unlink this account?"), _("YES"), [window, s, service]
 			{
 				bool active = MusicService::getSelected() == service;
 				if (active)

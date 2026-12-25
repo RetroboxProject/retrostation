@@ -520,7 +520,7 @@ void GalleryView::openMenu()
 
 void GalleryView::confirmDelete()
 {
-	mWindow->pushGui(new GuiMsgBox(mWindow, _("DELETE THIS SCREENSHOT?") + "\n" + mEntries[mSelected].name,
+	mWindow->pushGui(new GuiMsgBox(mWindow, _("Delete this screenshot?") + "\n" + mEntries[mSelected].name,
 		_("YES"), [this] { deleteSelected(); }, _("NO"), nullptr));
 }
 

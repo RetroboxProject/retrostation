@@ -568,7 +568,7 @@ void GuiMetaDataEd::close(bool closeAllWindows)
 	{
 		// changes were made, ask if the user wants to save them
 		mWindow->pushGui(new GuiMsgBox(mWindow,
-			_("SAVE CHANGES?"), 
+			_("Save changes?"), 
 			_("YES"), [this, closeFunc] { if (save()) closeFunc(); }, 
 			_("NO"), closeFunc 
 		));

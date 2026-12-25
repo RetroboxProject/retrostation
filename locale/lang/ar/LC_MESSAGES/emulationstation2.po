@@ -427,10 +427,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -831,7 +831,7 @@ msgstr "تمت الفهرسة"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "قم بتحديث قائمة الألعاب لتطبيق التغييرات."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Game hashing is running. Do you want to stop it?"
 msgstr "تجزئة اللعبة تعمل حالياً. هل تريد ايقافها ؟"
 
 msgid "NO GAMES FIT THAT CRITERIA."
@@ -2448,10 +2448,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2484,7 +2484,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2532,7 +2532,7 @@ msgstr "تعديل التفاصيل"
 msgid "DELETE MAPPING"
 msgstr "إزالة ضبط الأزرار"
 
-msgid "SAVE CHANGES?"
+msgid "Save changes?"
 msgstr "حفظ التغييرات؟"
 
 msgid "ADD COMBINATION KEY"
@@ -2750,7 +2750,7 @@ msgstr ""
 msgid "ROMM"
 msgstr ""
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraper is running. Do you want to stop it?"
 msgstr "الجالِب يعمل حالياً. أترغب في إيقافه؟"
 
 msgid "Really update gamelists?"
@@ -3287,7 +3287,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4734,7 +4734,7 @@ msgid "DOWNLOAD AGAIN"
 msgstr ""
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgid "For the %d games downloaded from RomM?"
 msgstr ""
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
@@ -4902,7 +4902,7 @@ msgstr ""
 "انتباه: بعض من الأنظمة التي اخترتها لا تحتوي على منصة محددة. النتائج قد تكون !مختلفة من نظام لآخر\n"
 "أترغب في المواصلة؟"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraping is running. Do you want to stop it?"
 msgstr "الجلب يشتغل حاليا. أترغب في إيقافه؟"
 
 msgid "PAGE"
@@ -5227,7 +5227,7 @@ msgstr "النقاط"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
+msgid "Do you want to switch the screen?"
 msgstr "أترغب في تبديل الشاشة ؟"
 
 msgid "The account is checked when you apply."
@@ -5368,7 +5368,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5679,7 +5679,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5695,7 +5695,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5746,7 +5746,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

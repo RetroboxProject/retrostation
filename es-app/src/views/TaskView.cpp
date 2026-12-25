@@ -232,7 +232,7 @@ std::string TaskView::message() const
 	{
 		switch (mPhase)
 		{
-		case Phase::Ask: return withLabel(_("INSTALL %s AGAIN? IT WILL BE UPDATED."), label);
+		case Phase::Ask: return withLabel(_("Install %s again? It will be updated."), label);
 		case Phase::Running: return withLabel(_("INSTALLING %s AGAIN..."), label);
 		case Phase::Failed: return withLabel(_("COULD NOT UPDATE %s"), label);
 		case Phase::Done: return withLabel(_("%s IS UP TO DATE"), label);
@@ -241,7 +241,7 @@ std::string TaskView::message() const
 
 	switch (mPhase)
 	{
-	case Phase::Ask: return withLabel(_("%s IS NOT INSTALLED. INSTALL IT NOW?"), label);
+	case Phase::Ask: return withLabel(_("%s is not installed. Install it now?"), label);
 	case Phase::Running: return withLabel(_("INSTALLING %s..."), label);
 	case Phase::Failed: return withLabel(_("COULD NOT INSTALL %s"), label);
 	case Phase::Done: return withLabel(_("%s IS INSTALLED"), label);

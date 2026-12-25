@@ -391,10 +391,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -796,8 +796,8 @@ msgstr "INDEKSERING ER FERDIG"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "OPPDATER SPILLLISTE FOR Å BRUKE ENDRINGER."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SPILL HASHING KJØRER. ØNSKER DU Å STOPPE DET?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "Spill hashing kjører. Ønsker du å stoppe det?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "INGEN SPILL MATCHER DISSE KRITERIENE."
@@ -2406,10 +2406,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2442,7 +2442,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2490,8 +2490,8 @@ msgstr "REDIGER BESKRIVELSE"
 msgid "DELETE MAPPING"
 msgstr "SLETT KARTLEGGING"
 
-msgid "SAVE CHANGES?"
-msgstr "LAGRE ENDRINGER?"
+msgid "Save changes?"
+msgstr "Lagre endringer?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "LEGG TIL KOMBINASJONSNØKKEL"
@@ -2708,8 +2708,8 @@ msgstr ""
 msgid "ROMM"
 msgstr ""
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "Skraping kjører. Vil du stoppe det?"
 
 msgid "Really update gamelists?"
 msgstr "Virkelig oppdatere spilllister?"
@@ -3250,7 +3250,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4694,7 +4694,7 @@ msgid "DOWNLOAD AGAIN"
 msgstr ""
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgid "For the %d games downloaded from RomM?"
 msgstr ""
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
@@ -4862,8 +4862,8 @@ msgstr ""
 "Advarsel: noen av de valgte systemene dine har ikke et plattformsett. Resultater kan være for ulike systemer!\n"
 "Fortsett uansett?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Skraping kjører. Vil du stoppe det?"
 
 msgid "PAGE"
 msgstr ""
@@ -5187,8 +5187,8 @@ msgstr "Poeng"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "VIL DU BYTTE SKJERM?"
+msgid "Do you want to switch the screen?"
+msgstr "Vil du bytte skjerm?"
 
 msgid "The account is checked when you apply."
 msgstr ""
@@ -5328,7 +5328,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5627,7 +5627,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5643,7 +5643,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5694,7 +5694,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

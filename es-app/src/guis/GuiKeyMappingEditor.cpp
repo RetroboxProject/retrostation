@@ -383,7 +383,7 @@ void GuiKeyMappingEditor::goBack()
 	}
 	
 	mWindow->pushGui(new GuiMsgBox(mWindow,
-		_("SAVE CHANGES?"),
+		_("Save changes?"),
 		_("YES"), [this] { save(); delete this; },
 		_("NO"), [this] { delete this; }
 	));	

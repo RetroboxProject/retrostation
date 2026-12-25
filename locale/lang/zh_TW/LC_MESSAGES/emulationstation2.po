@@ -390,10 +390,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -793,7 +793,7 @@ msgstr "已完成索引"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "更新遊戲清單來套用變更。"
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Game hashing is running. Do you want to stop it?"
 msgstr "遊戲校驗正在進行中。您想要終止嗎？"
 
 msgid "NO GAMES FIT THAT CRITERIA."
@@ -2398,10 +2398,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2434,7 +2434,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2482,7 +2482,7 @@ msgstr "編輯簡介"
 msgid "DELETE MAPPING"
 msgstr "刪除映射"
 
-msgid "SAVE CHANGES?"
+msgid "Save changes?"
 msgstr "要儲存修改嗎？"
 
 msgid "ADD COMBINATION KEY"
@@ -2700,7 +2700,7 @@ msgstr ""
 msgid "ROMM"
 msgstr ""
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraper is running. Do you want to stop it?"
 msgstr "搜刮器正在執行中。您要終止它嗎？"
 
 msgid "Really update gamelists?"
@@ -3234,7 +3234,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4669,7 +4669,7 @@ msgid "DOWNLOAD AGAIN"
 msgstr ""
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgid "For the %d games downloaded from RomM?"
 msgstr ""
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
@@ -4837,7 +4837,7 @@ msgstr ""
 "警告：您選擇的部分遊戲平台並沒有平台集合。 結果可能會比原來更加不準確！\n"
 "仍然要繼續嗎？"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraping is running. Do you want to stop it?"
 msgstr "搜刮器已在執行中。您要停止它嗎？"
 
 msgid "PAGE"
@@ -5162,7 +5162,7 @@ msgstr "點數"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
+msgid "Do you want to switch the screen?"
 msgstr "您想要切換畫面嗎？"
 
 msgid "The account is checked when you apply."
@@ -5303,7 +5303,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5599,7 +5599,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5615,7 +5615,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5666,7 +5666,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

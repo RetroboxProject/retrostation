@@ -399,11 +399,11 @@ msgstr "TANCANT EL JOC..."
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr "EL JOC OBERT NO S'HA TANCAT"
 
-msgid "CLOSE THE RUNNING APP?"
-msgstr "VOLS TANCAR L'APLICACIÓ OBERTA?"
+msgid "Close the running app?"
+msgstr "Vols tancar l'aplicació oberta?"
 
-msgid "CLOSE THE RUNNING GAME?"
-msgstr "VOLS TANCAR EL JOC OBERT?"
+msgid "Close the running game?"
+msgstr "Vols tancar el joc obert?"
 
 msgid "YES"
 msgstr "SÍ"
@@ -806,8 +806,8 @@ msgstr "INDEXAT COMPLETAT"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "ACTUALITZA LES LLISTES DE JOCS PER A APLICAR ELS CANVIS."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "LA VALIDACIÓ DE JOCS S'ESTÀ REALITZANT. VOLS ATURAR-LA?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "La validació de jocs s'està realitzant. Vols aturar-la?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "NO HI HA CAP JOC QUE COMPLEIXI AQUESTS CRITERIS."
@@ -2435,12 +2435,12 @@ msgstr ""
 "fotos i qualsevol altre fitxer emmagatzemat a Android. Android com a tal es "
 "mantindrà instal·lat i començarà com un nou dispositiu resetejat."
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
-"FES CÒPIA DE SEGURETAT DE TOT EL QUE VULGUIS CONSERVAR ABANS DE CONTINUAR."
+"Fes còpia de seguretat de tot el que vulguis conservar abans de continuar."
 
-msgid "CONTINUE?"
-msgstr "CONTINUAR?"
+msgid "Continue?"
+msgstr "Continuar?"
 
 msgid "ANDROID"
 msgstr "ANDROID"
@@ -2472,8 +2472,8 @@ msgstr "ENDOLLA EL CARREGADOR ABANS D’INSTAL·LAR EN L’EMMAGATZEMATGE INTERN
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr "LA SELECCIÓ NO HI CAP EN L’EMMAGATZEMATGE INTERN."
 
-msgid "START THE INSTALL?"
-msgstr "COMENÇAR LA INSTAL·LACIÓ?"
+msgid "Start the install?"
+msgstr "Començar la instal·lació?"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "CONFIGURACIÓ DE COMANDAMENT A TECLAT"
@@ -2520,8 +2520,8 @@ msgstr "EDITAR DESCRIPCIÓ"
 msgid "DELETE MAPPING"
 msgstr "ELIMINA EL MAPATGE"
 
-msgid "SAVE CHANGES?"
-msgstr "VOLS DESAR ELS CANVIS?"
+msgid "Save changes?"
+msgstr "Vols desar els canvis?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "AFEGIR COMBINACIÓ DE TECLES"
@@ -2738,8 +2738,8 @@ msgstr "ACTIVAR INTEGRACIÓ ROMM"
 msgid "ROMM"
 msgstr "ROMM"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "S’ESTÀ OBTENINT INFORMACIÓ DELS JOCS. VOLS PARAR EL PROCÉS?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "S’està obtenint informació dels jocs. Vols parar el procés?"
 
 msgid "Really update gamelists?"
 msgstr "Realment vols actualitzar les llistes de jocs?"
@@ -3287,8 +3287,8 @@ msgstr "ENLLAÇAT COM A"
 msgid "UNLINK ACCOUNT"
 msgstr "DESENLLAÇAR COMPTE"
 
-msgid "UNLINK THIS ACCOUNT?"
-msgstr "VOLS DESENLLAÇAR AQUEST COMPTE?"
+msgid "Unlink this account?"
+msgstr "Vols desenllaçar aquest compte?"
 
 msgid "PLAYBACK"
 msgstr "REPRODUCCIÓ"
@@ -4784,8 +4784,8 @@ msgid "DOWNLOAD AGAIN"
 msgstr "TORNAR A DESCARREGAR"
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "PER ALS %d JOCS DESCARREGADS DES DE ROMM?"
+msgid "For the %d games downloaded from RomM?"
+msgstr "Per als %d jocs descarregads des de RomM?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "TORNANT A DESCARREGAR MULTIMÈDIA EN SEGON PLA"
@@ -4958,8 +4958,8 @@ msgstr ""
 "Els resultats poder ser de diferents sistemes!\n"
 "Vols continuar?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "OBTENCIÓ D’INFORMACIÓ EXECUTANT-SE. VOLS PARAR-LO?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Obtenció d’informació executant-se. Vols parar-lo?"
 
 msgid "PAGE"
 msgstr "PÀGINA"
@@ -5283,8 +5283,8 @@ msgstr "Punts"
 msgid "Local files"
 msgstr "Fitxers locals"
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "VOL ALTERNAR LA PANTALLA?"
+msgid "Do you want to switch the screen?"
+msgstr "Vol alternar la pantalla?"
 
 msgid "The account is checked when you apply."
 msgstr "El compte es comprova en aplicar."
@@ -5426,8 +5426,8 @@ msgstr "CAPTURES"
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr "NO HI HA CAPTURES"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr "VOLS ESBORRAR AQUESTA CAPTURA?"
+msgid "Delete this screenshot?"
+msgstr "Vols esborrar aquesta captura?"
 
 msgid "GROUP BY"
 msgstr "AGRUPAR PER"
@@ -5727,8 +5727,8 @@ msgid "DOWNLOADING %s..."
 msgstr "BAIXANT %s..."
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr "VOLS TORNAR A INSTAL·LAR %s? S'ACTUALITZARÀ."
+msgid "Install %s again? It will be updated."
+msgstr "Vols tornar a instal·lar %s? S'actualitzarà."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
@@ -5743,8 +5743,8 @@ msgid "%s IS UP TO DATE"
 msgstr "%s ESTÀ AL DIA"
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr "%s NO ESTÀ INSTAL·LAT. VOLS INSTAL·LAR-LO ARA?"
+msgid "%s is not installed. Install it now?"
+msgstr "%s no està instal·lat. Vols instal·lar-lo ara?"
 
 #, c-format
 msgid "INSTALLING %s..."
@@ -5794,8 +5794,8 @@ msgstr "JA HI HA UNA APLICACIÓ OBERTA"
 msgid "A GAME IS ALREADY RUNNING"
 msgstr "JA HI HA UN JOC OBERT"
 
-msgid "QUIT IT AND START THE NEW ONE?"
-msgstr "VOLS TANCAR-LO I OBRIR EL NOU?"
+msgid "Quit it and start the new one?"
+msgstr "Vols tancar-lo i obrir el nou?"
 
 msgid "THE GAME IS NOT AVAILABLE"
 msgstr "EL JOC NO ESTÀ DISPONIBLE"

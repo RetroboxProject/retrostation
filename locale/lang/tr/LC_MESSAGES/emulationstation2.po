@@ -407,10 +407,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -812,8 +812,8 @@ msgstr "DİZİNLEME TAMAMLANDI"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "DEĞİŞİKLİKLERİ UYGULAMAK İÇİN OYUN LİSTELERİNİ GÜNCELLE."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "OYUN SAĞLAMASI DEVAM EDİYOR. DURDURMAK İSTERMİSİNİZ?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "Oyun sağlaması devam ediyor. Durdurmak istermisiniz?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "HİÇBİR OYUN BU KRİTERE UYMUYOR."
@@ -2440,11 +2440,11 @@ msgstr ""
 "Android'in kendisi kurulu kalacak ve yeniden sıfırlanmış bir cihaz gibi "
 "başlayacaktır."
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
-msgstr "DEVAM ETMEDEN ÖNCE SAKLAMAK İSTEDİĞİNİZ HER ŞEYİ YEDEKLEYİN."
+msgid "Back up anything you want to keep before continuing."
+msgstr "Devam etmeden önce saklamak istediğiniz her şeyi yedekleyin."
 
-msgid "CONTINUE?"
-msgstr "DEVAM ET?"
+msgid "Continue?"
+msgstr "Devam et?"
 
 msgid "ANDROID"
 msgstr "ANDROİD"
@@ -2477,8 +2477,8 @@ msgstr "DAHİLİ DEPOLAMA BİRİMİNE KURMADAN ÖNCE ŞARJ CİHAZINI TAKIN."
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr "SEÇİLEN VERİLER DAHİLİ DEPOLAMA ALANINA SIĞMIYOR."
 
-msgid "START THE INSTALL?"
-msgstr "KURULUM BAŞLATILSIN MI?"
+msgid "Start the install?"
+msgstr "Kurulum başlatılsın mı?"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "KOL İLE KLAVYE YAPILANDIRMASI"
@@ -2525,8 +2525,8 @@ msgstr "AÇIKLAMAYI DÜZENLE"
 msgid "DELETE MAPPING"
 msgstr "EŞLEMEYİ SİL"
 
-msgid "SAVE CHANGES?"
-msgstr "DEĞİŞİKLİKLERİ KAYDET?"
+msgid "Save changes?"
+msgstr "Değişiklikleri kaydet?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "KOMBİNASYON TUŞU EKLE"
@@ -2743,8 +2743,8 @@ msgstr "ROMM ENTEGRASYONUNU ETKİNLEŞTİR"
 msgid "ROMM"
 msgstr "ROMM"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "Bilgi getirici çalışıyor. Durdurmak ister misin?"
 
 msgid "Really update gamelists?"
 msgstr "Oyun listesi güncellensin mi?"
@@ -3286,7 +3286,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4765,8 +4765,8 @@ msgid "DOWNLOAD AGAIN"
 msgstr "YENİDEN İNDİR"
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "ROMM'DAN İNDİRİLEN %d OYUN İÇİN Mİ?"
+msgid "For the %d games downloaded from RomM?"
+msgstr "RomM'dan indirilen %d oyun için mi?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "ARKA PLANDA MEDYA YENİDEN İNDİRİLİYOR"
@@ -4937,8 +4937,8 @@ msgstr ""
 "Uyarı: seçtiğiniz sistemlerden bazılarında platform seti bulunmamaktadır. Sonuçlar farklı sistemler için olabilir!\n"
 "Yine de devam edilsin mi?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "BİLGİLER GETİRİLİYOR. İŞLEM İPTAL EDİLSİN Mİ?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Bilgiler getiriliyor. İşlem iptal edilsin mi?"
 
 msgid "PAGE"
 msgstr ""
@@ -5262,8 +5262,8 @@ msgstr "Puanlar"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "EKRANI DEĞİŞTİRMEK İSTİYOR MUSUN ?"
+msgid "Do you want to switch the screen?"
+msgstr "Ekranı değiştirmek istiyor musun ?"
 
 msgid "The account is checked when you apply."
 msgstr ""
@@ -5403,7 +5403,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5702,7 +5702,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5718,7 +5718,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5769,7 +5769,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

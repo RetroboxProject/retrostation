@@ -396,11 +396,11 @@ msgstr "A FECHAR O JOGO..."
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr "O JOGO ABERTO NÃO SE FECHOU"
 
-msgid "CLOSE THE RUNNING APP?"
-msgstr "FECHAR A APLICAÇÃO ABERTA?"
+msgid "Close the running app?"
+msgstr "Fechar a aplicação aberta?"
 
-msgid "CLOSE THE RUNNING GAME?"
-msgstr "FECHAR O JOGO ABERTO?"
+msgid "Close the running game?"
+msgstr "Fechar o jogo aberto?"
 
 msgid "YES"
 msgstr "SIM"
@@ -801,8 +801,8 @@ msgstr "INDEXAÇÃO CONCLUÍDA"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "ATUALIZE A LISTA DE JOGOS PARA APLICAR AS MODIFICAÇÕES."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "A VALIDAÇÃO DOS JOGOS ESTÁ EM EXECUÇÃO. QUERES INTERROMPER?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "A validação dos jogos está em execução. Queres interromper?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "NENHUM JOGO CORRESPONDE A ESSE CRITÉRIO."
@@ -2438,13 +2438,13 @@ msgstr ""
 "Android serão perdidos. O próprio Android permanecerá instalado e iniciará "
 "como um dispositivo reposto de fábrica."
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
-"FAÇA UMA CÓPIA DE SEGURANÇA DE TUDO O QUE PRETENDE CONSERVAR ANTES DE "
-"CONTINUAR."
+"Faça uma cópia de segurança de tudo o que pretende conservar antes de "
+"continuar."
 
-msgid "CONTINUE?"
-msgstr "CONTINUAR?"
+msgid "Continue?"
+msgstr "Continuar?"
 
 msgid "ANDROID"
 msgstr "ANDROID"
@@ -2478,8 +2478,8 @@ msgstr "LIGUE O CARREGADOR ANTES DE INSTALAR NO ARMAZENAMENTO INTERNO."
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr "OS DADOS SELECIONADOS NÃO CABEM NO ARMAZENAMENTO INTERNO."
 
-msgid "START THE INSTALL?"
-msgstr "INICIAR A INSTALAÇÃO?"
+msgid "Start the install?"
+msgstr "Iniciar a instalação?"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "AJUSTE DE PAD2KEY"
@@ -2526,8 +2526,8 @@ msgstr "EDITAR DESCRIÇÃO"
 msgid "DELETE MAPPING"
 msgstr "ELIMINAR MAPEAMENTO"
 
-msgid "SAVE CHANGES?"
-msgstr "GUARDAR MODIFICAÇÕES?"
+msgid "Save changes?"
+msgstr "Guardar modificações?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "ADICIONAR UMA COMBINAÇÃO DE TECLAS"
@@ -2744,8 +2744,8 @@ msgstr "ATIVAR A INTEGRAÇÃO COM O ROMM"
 msgid "ROMM"
 msgstr "ROMM"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "PROCURA EM EXECUÇÃO. QUERES INTERROMPÊ-LA?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "Procura em execução. Queres interrompê-la?"
 
 msgid "Really update gamelists?"
 msgstr "Queres atualizar a lista de jogos?"
@@ -3289,8 +3289,8 @@ msgstr "ASSOCIADA COMO"
 msgid "UNLINK ACCOUNT"
 msgstr "DESASSOCIAR CONTA"
 
-msgid "UNLINK THIS ACCOUNT?"
-msgstr "DESASSOCIAR ESTA CONTA?"
+msgid "Unlink this account?"
+msgstr "Desassociar esta conta?"
 
 msgid "PLAYBACK"
 msgstr "REPRODUÇÃO"
@@ -4786,8 +4786,8 @@ msgid "DOWNLOAD AGAIN"
 msgstr "TRANSFERIR NOVAMENTE"
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "PARA OS %d JOGOS TRANSFERIDOS DO ROMM?"
+msgid "For the %d games downloaded from RomM?"
+msgstr "Para os %d jogos transferidos do RomM?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "A TRANSFERIR NOVAMENTE OS FICHEIROS MULTIMÉDIA EM SEGUNDO PLANO"
@@ -4959,8 +4959,8 @@ msgstr ""
 "Aviso: alguns dos sistemas selecionados não possuem plataforma. Os resultados podem ser de diferentes sistemas!\n"
 "Continuar mesmo assim?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "A PROCURA ESTÁ EM CURSO. QUERES INTERROMPER?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "A procura está em curso. Queres interromper?"
 
 msgid "PAGE"
 msgstr "PÁGINA"
@@ -5284,8 +5284,8 @@ msgstr "Pontos"
 msgid "Local files"
 msgstr "Ficheiros locais"
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "DESEJA TROCAR DE ECRÃ ?"
+msgid "Do you want to switch the screen?"
+msgstr "Deseja trocar de ecrã ?"
 
 msgid "The account is checked when you apply."
 msgstr "A conta é verificada ao aplicar."
@@ -5429,8 +5429,8 @@ msgstr "CAPTURAS DE ECRÃ"
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr "NÃO HÁ CAPTURAS DE ECRÃ"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr "APAGAR ESTA CAPTURA?"
+msgid "Delete this screenshot?"
+msgstr "Apagar esta captura?"
 
 msgid "GROUP BY"
 msgstr "AGRUPAR POR"
@@ -5730,8 +5730,8 @@ msgid "DOWNLOADING %s..."
 msgstr "A TRANSFERIR %s..."
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr "REINSTALAR %s? SERÁ ATUALIZADO."
+msgid "Install %s again? It will be updated."
+msgstr "Reinstalar %s? Será atualizado."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
@@ -5746,8 +5746,8 @@ msgid "%s IS UP TO DATE"
 msgstr "%s ESTÁ ATUALIZADO"
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr "%s NÃO ESTÁ INSTALADO. INSTALAR AGORA?"
+msgid "%s is not installed. Install it now?"
+msgstr "%s não está instalado. Instalar agora?"
 
 #, c-format
 msgid "INSTALLING %s..."
@@ -5797,8 +5797,8 @@ msgstr "JÁ HÁ UMA APLICAÇÃO ABERTA"
 msgid "A GAME IS ALREADY RUNNING"
 msgstr "JÁ HÁ UM JOGO ABERTO"
 
-msgid "QUIT IT AND START THE NEW ONE?"
-msgstr "FECHÁ-LO E ABRIR O NOVO?"
+msgid "Quit it and start the new one?"
+msgstr "Fechá-lo e abrir o novo?"
 
 msgid "THE GAME IS NOT AVAILABLE"
 msgstr "O JOGO NÃO ESTÁ DISPONÍVEL"

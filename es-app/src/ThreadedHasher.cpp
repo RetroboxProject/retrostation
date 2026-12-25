@@ -161,7 +161,7 @@ bool ThreadedHasher::checkCloseIfRunning(Window* window)
 {
 	if (ThreadedHasher::mInstance != nullptr)
 	{
-		window->pushGui(new GuiMsgBox(window, _("GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"), _("YES"), []
+		window->pushGui(new GuiMsgBox(window, _("Game hashing is running. Do you want to stop it?"), _("YES"), []
 		{
 			ThreadedHasher::stop();
 		}, _("NO"), nullptr));

@@ -395,11 +395,11 @@ msgstr "ЗАКРЫТИЕ ИГРЫ..."
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr "ОТКРЫТАЯ ИГРА НЕ ЗАКРЫЛАСЬ"
 
-msgid "CLOSE THE RUNNING APP?"
-msgstr "ЗАКРЫТЬ ОТКРЫТОЕ ПРИЛОЖЕНИЕ?"
+msgid "Close the running app?"
+msgstr "Закрыть открытое приложение?"
 
-msgid "CLOSE THE RUNNING GAME?"
-msgstr "ЗАКРЫТЬ ОТКРЫТУЮ ИГРУ?"
+msgid "Close the running game?"
+msgstr "Закрыть открытую игру?"
 
 msgid "YES"
 msgstr "ДА"
@@ -802,8 +802,8 @@ msgstr "ИНДЕКСАЦИЯ ЗАВЕРШЕНА"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "ОБНОВИ СПИСОК ИГР, ЧТОБЫ ПРИМЕНИТЬ ИЗМЕНЕНИЯ."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ЗАПУЩЕНО ХЕШИРОВАНИЕ ИГР. ОСТАНОВИТЬ?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "Запущено хеширование игр. Остановить?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "НЕТ ПОДХОДЯЩИХ ИГР."
@@ -2429,10 +2429,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2465,7 +2465,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2513,8 +2513,8 @@ msgstr "ИЗМЕНИТЬ ОПИСАНИЕ"
 msgid "DELETE MAPPING"
 msgstr "УДАЛИТЬ СОПОСТАВЛЕНИЕ"
 
-msgid "SAVE CHANGES?"
-msgstr "СОХРАНИТЬ ИЗМЕНЕНИЯ?"
+msgid "Save changes?"
+msgstr "Сохранить изменения?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "ДОБАВИТЬ КОМБИНАЦИЮ"
@@ -2731,8 +2731,8 @@ msgstr "ВКЛЮЧИТЬ ИНТЕГРАЦИЮ С ROMM"
 msgid "ROMM"
 msgstr "ROMM"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "Данные загружаются. Остановить?"
 
 msgid "Really update gamelists?"
 msgstr "Точно обновить список игр?"
@@ -3275,8 +3275,8 @@ msgstr "ПРИВЯЗАН КАК"
 msgid "UNLINK ACCOUNT"
 msgstr "ОТВЯЗАТЬ АККАУНТ"
 
-msgid "UNLINK THIS ACCOUNT?"
-msgstr "ОТВЯЗАТЬ ЭТОТ АККАУНТ?"
+msgid "Unlink this account?"
+msgstr "Отвязать этот аккаунт?"
 
 msgid "PLAYBACK"
 msgstr "ВОСПРОИЗВЕДЕНИЕ"
@@ -4757,8 +4757,8 @@ msgid "DOWNLOAD AGAIN"
 msgstr "ЗАГРУЗИТЬ СНОВА"
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "ДЛЯ ИГР, ЗАГРУЖЕННЫХ ИЗ ROMM (%d)?"
+msgid "For the %d games downloaded from RomM?"
+msgstr "Для игр, загруженных из RomM (%d)?"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "ПОВТОРНАЯ ЗАГРУЗКА МЕДИА В ФОНОВОМ РЕЖИМЕ"
@@ -4929,8 +4929,8 @@ msgstr ""
 "Внимание: некоторые из выбранных систем не содержат данных о платформе. Результат может затронуть другие системы!\n"
 "Продолжить в любом случае?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Данные загружаются. Остановить?"
 
 msgid "PAGE"
 msgstr "СТРАНИЦА"
@@ -5254,8 +5254,8 @@ msgstr "Очки"
 msgid "Local files"
 msgstr "Локальные файлы"
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "ВЫ ХОТИТЕ ПЕРЕКЛЮЧИТЬ ЭКРАН?"
+msgid "Do you want to switch the screen?"
+msgstr "Вы хотите переключить экран?"
 
 msgid "The account is checked when you apply."
 msgstr "Аккаунт проверяется при применении."
@@ -5398,8 +5398,8 @@ msgstr "СНИМКИ ЭКРАНА"
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr "СНИМКОВ ЭКРАНА НЕТ"
 
-msgid "DELETE THIS SCREENSHOT?"
-msgstr "УДАЛИТЬ ЭТОТ СНИМОК ЭКРАНА?"
+msgid "Delete this screenshot?"
+msgstr "Удалить этот снимок экрана?"
 
 msgid "GROUP BY"
 msgstr "ГРУППИРОВКА"
@@ -5700,8 +5700,8 @@ msgid "DOWNLOADING %s..."
 msgstr "ЗАГРУЗКА %s..."
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
-msgstr "УСТАНОВИТЬ %s ЗАНОВО? ПРОГРАММА БУДЕТ ОБНОВЛЕНА."
+msgid "Install %s again? It will be updated."
+msgstr "Установить %s заново? Программа будет обновлена."
 
 #, c-format
 msgid "INSTALLING %s AGAIN..."
@@ -5716,8 +5716,8 @@ msgid "%s IS UP TO DATE"
 msgstr "%s: УСТАНОВЛЕНА ПОСЛЕДНЯЯ ВЕРСИЯ"
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
-msgstr "%s: НЕ УСТАНОВЛЕНО. УСТАНОВИТЬ СЕЙЧАС?"
+msgid "%s is not installed. Install it now?"
+msgstr "%s: не установлено. Установить сейчас?"
 
 #, c-format
 msgid "INSTALLING %s..."
@@ -5767,8 +5767,8 @@ msgstr "УЖЕ ОТКРЫТО ДРУГОЕ ПРИЛОЖЕНИЕ"
 msgid "A GAME IS ALREADY RUNNING"
 msgstr "УЖЕ ОТКРЫТА ДРУГАЯ ИГРА"
 
-msgid "QUIT IT AND START THE NEW ONE?"
-msgstr "ЗАКРЫТЬ И ЗАПУСТИТЬ НОВОЕ?"
+msgid "Quit it and start the new one?"
+msgstr "Закрыть и запустить новое?"
 
 msgid "THE GAME IS NOT AVAILABLE"
 msgstr "ИГРА НЕДОСТУПНА"

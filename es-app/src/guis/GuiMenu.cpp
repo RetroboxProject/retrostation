@@ -444,7 +444,7 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 {
 	if (ThreadedScraper::isRunning())
 	{
-		window->pushGui(new GuiMsgBox(window, _("SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"),
+		window->pushGui(new GuiMsgBox(window, _("Scraper is running. Do you want to stop it?"),
 			_("YES"), [] { ThreadedScraper::stop(); },
 			_("NO"), nullptr));
 
@@ -453,7 +453,7 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 
 	if (ThreadedHasher::isRunning())
 	{
-		window->pushGui(new GuiMsgBox(window, _("GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"),
+		window->pushGui(new GuiMsgBox(window, _("Game hashing is running. Do you want to stop it?"),
 			_("YES"), [] { ThreadedHasher::stop(); },
 			_("NO"), nullptr));
 

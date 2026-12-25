@@ -390,10 +390,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -793,7 +793,7 @@ msgstr "インデックス作成が完了しました"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "「ゲームリストを更新」で変更を適用します"
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Game hashing is running. Do you want to stop it?"
 msgstr "ゲームのハッシュ化が実行されています。 中止しますか？"
 
 msgid "NO GAMES FIT THAT CRITERIA."
@@ -2406,10 +2406,10 @@ msgstr ""
 "BatoceraはAndroidと並行してインストールされ、 Android を置き換えません。Android "
 "のユーザーデータパーティションは縮小され、データが消去されます。アプリ、ゲーム、写真、その他Androidに保存されているファイルはすべて失われます。Android自体はインストールされたままで、新規にリセットされたデバイスとして起動します"
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr "作業を続ける前に、保存しておきたいデータはすべてバックアップしてください"
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr "続行しますか？"
 
 msgid "ANDROID"
@@ -2442,7 +2442,7 @@ msgstr "内部ストレージに取り付ける前に、充電器を接続して
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr "選択されたデータは内部ストレージに収まりません"
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr "インストールを開始しますか？"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2490,7 +2490,7 @@ msgstr "説明を編集"
 msgid "DELETE MAPPING"
 msgstr "パッドキー設定を削除"
 
-msgid "SAVE CHANGES?"
+msgid "Save changes?"
 msgstr "変更を保存しますか？"
 
 msgid "ADD COMBINATION KEY"
@@ -2708,7 +2708,7 @@ msgstr "ROMM統合を有効"
 msgid "ROMM"
 msgstr "ROMM"
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraper is running. Do you want to stop it?"
 msgstr "スクレイプが実行されています。中止しますか?"
 
 msgid "Really update gamelists?"
@@ -3242,7 +3242,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4689,8 +4689,8 @@ msgid "DOWNLOAD AGAIN"
 msgstr "再度コピー"
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
-msgstr "ROMMからコピーした %d 個のゲームをどうしますか？"
+msgid "For the %d games downloaded from RomM?"
+msgstr "RomMからコピーした %d 個のゲームをどうしますか？"
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
 msgstr "バックグラウンドでメディアを再度コピーしています"
@@ -4859,7 +4859,7 @@ msgstr ""
 "警告: 選択した いくつかの システムは プラットフォームが設定 されてないものが あります。 正確な 結果と ならない可能性が あります！ \n"
 "続けますか？"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraping is running. Do you want to stop it?"
 msgstr "スクレイプが実行されています。中止しますか?"
 
 msgid "PAGE"
@@ -5187,7 +5187,7 @@ msgstr "ポイント"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
+msgid "Do you want to switch the screen?"
 msgstr "画面を切り替えますか？"
 
 msgid "The account is checked when you apply."
@@ -5328,7 +5328,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5624,7 +5624,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5640,7 +5640,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5691,7 +5691,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

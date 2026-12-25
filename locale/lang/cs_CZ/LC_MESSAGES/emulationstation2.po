@@ -390,10 +390,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -795,8 +795,8 @@ msgstr "NDEXOVÁNÍ DOKONČENO"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr "AKTUALIZOVAT SEZNAMY HER A POUŽÍT ZMĚNY."
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "HERNÍ HASHING JE SPUŠTĚN.  CHCETE HO ZASTAVIT?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "Herní hashing je spuštěn.  Chcete ho zastavit?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "ŽÁDNÁ HRA NESPLŇUJE TYTO KRITÉRIA."
@@ -2407,10 +2407,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2443,7 +2443,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2491,8 +2491,8 @@ msgstr "UPRAVIT POPIS"
 msgid "DELETE MAPPING"
 msgstr "ODSTRANIT MAPOVÁNÍ"
 
-msgid "SAVE CHANGES?"
-msgstr "ULOŽIT ZMĚNY?"
+msgid "Save changes?"
+msgstr "Uložit změny?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "PŘIDAT KOMBINAČNÍ KLÍČ"
@@ -2709,8 +2709,8 @@ msgstr ""
 msgid "ROMM"
 msgstr ""
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "VYHLEDAVAČ JE SPUŠTĚN. CHCETE HO ZASTAVIT?"
+msgid "Scraper is running. Do you want to stop it?"
+msgstr "Vyhledavač je spuštěn. Chcete ho zastavit?"
 
 msgid "Really update gamelists?"
 msgstr "Opravdu aktualizovat seznamy her?"
@@ -3252,7 +3252,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4699,7 +4699,7 @@ msgid "DOWNLOAD AGAIN"
 msgstr ""
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgid "For the %d games downloaded from RomM?"
 msgstr ""
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
@@ -4867,8 +4867,8 @@ msgstr ""
 "Upozornění: některé z vašich vybraných systémů nemají nastavenou platformu. Výsledky můžou být pro různé systémy!\n"
 "Přesto pokračovat?"
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "PROBÍHÁ VYHLEDÁVÁNÍ. CHCETE HO ZASTAVIT?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Probíhá vyhledávání. Chcete ho zastavit?"
 
 msgid "PAGE"
 msgstr ""
@@ -5192,8 +5192,8 @@ msgstr "Body"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
-msgstr "CHCETE PŘEPNOUT OBRAZOVKU ?"
+msgid "Do you want to switch the screen?"
+msgstr "Chcete přepnout obrazovku ?"
 
 msgid "The account is checked when you apply."
 msgstr ""
@@ -5333,7 +5333,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5635,7 +5635,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5651,7 +5651,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5702,7 +5702,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

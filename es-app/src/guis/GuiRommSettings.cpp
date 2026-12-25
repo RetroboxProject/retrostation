@@ -688,10 +688,10 @@ void GuiRommSettings::openMediaSelection(bool fromLibrary)
 				return;
 			}
 
-			// e.g. "DOWNLOAD AGAIN: COVER, MARQUEE / FOR THE 12 GAMES DOWNLOADED FROM ROMM?"
+			// e.g. "DOWNLOAD AGAIN: COVER, MARQUEE / For the 12 games downloaded from RomM?"
 			window->pushGui(new GuiMsgBox(window,
 				_("DOWNLOAD AGAIN") + ": " + mediaNames + "\n" +
-				Utils::String::format(_("FOR THE %d GAMES DOWNLOADED FROM ROMM?").c_str(), (int)games.size()),
+				Utils::String::format(_("For the %d games downloaded from RomM?").c_str(), (int)games.size()),
 				_("YES"), [window, games]
 				{
 					// In the background, like a synchronization (SYNC STATUS: pause / cancel)

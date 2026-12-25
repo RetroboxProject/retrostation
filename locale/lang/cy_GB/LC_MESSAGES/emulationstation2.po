@@ -393,10 +393,10 @@ msgstr ""
 msgid "THE RUNNING GAME DID NOT QUIT"
 msgstr ""
 
-msgid "CLOSE THE RUNNING APP?"
+msgid "Close the running app?"
 msgstr ""
 
-msgid "CLOSE THE RUNNING GAME?"
+msgid "Close the running game?"
 msgstr ""
 
 msgid "YES"
@@ -797,8 +797,8 @@ msgstr "MYNEGAI WEDI CWBLHAU"
 msgid "UPDATE GAMELISTS TO APPLY CHANGES."
 msgstr ""
 
-msgid "GAME HASHING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "HASHIO GÊM YN RHEDEG. A YDYCH AM EI STOPIO?"
+msgid "Game hashing is running. Do you want to stop it?"
+msgstr "Hashio gêm yn rhedeg. A ydych am ei stopio?"
 
 msgid "NO GAMES FIT THAT CRITERIA."
 msgstr "DIM GEMAU SY'N FFITIO'R MEINI PRAWF YNA."
@@ -2405,10 +2405,10 @@ msgid ""
 "and will start as a newly reset device."
 msgstr ""
 
-msgid "BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING."
+msgid "Back up anything you want to keep before continuing."
 msgstr ""
 
-msgid "CONTINUE?"
+msgid "Continue?"
 msgstr ""
 
 msgid "ANDROID"
@@ -2441,7 +2441,7 @@ msgstr ""
 msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
 msgstr ""
 
-msgid "START THE INSTALL?"
+msgid "Start the install?"
 msgstr ""
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
@@ -2489,8 +2489,8 @@ msgstr "GOLYGU DISGRIFIAD"
 msgid "DELETE MAPPING"
 msgstr "DILEU MAPIO"
 
-msgid "SAVE CHANGES?"
-msgstr "ARBED NEWIDIADAU?"
+msgid "Save changes?"
+msgstr "Arbed newidiadau?"
 
 msgid "ADD COMBINATION KEY"
 msgstr "YCHWANEGU ALLWEDD CYFUNO"
@@ -2707,7 +2707,7 @@ msgstr ""
 msgid "ROMM"
 msgstr ""
 
-msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
+msgid "Scraper is running. Do you want to stop it?"
 msgstr ""
 
 msgid "Really update gamelists?"
@@ -3241,7 +3241,7 @@ msgstr ""
 msgid "UNLINK ACCOUNT"
 msgstr ""
 
-msgid "UNLINK THIS ACCOUNT?"
+msgid "Unlink this account?"
 msgstr ""
 
 msgid "PLAYBACK"
@@ -4671,7 +4671,7 @@ msgid "DOWNLOAD AGAIN"
 msgstr ""
 
 #, c-format
-msgid "FOR THE %d GAMES DOWNLOADED FROM ROMM?"
+msgid "For the %d games downloaded from RomM?"
 msgstr ""
 
 msgid "DOWNLOADING MEDIA AGAIN IN THE BACKGROUND"
@@ -4837,8 +4837,8 @@ msgid ""
 "Continue anyway?"
 msgstr ""
 
-msgid "SCRAPING IS RUNNING. DO YOU WANT TO STOP IT?"
-msgstr "MAE CRAFU YN RHEDEG. A YDYCH AM STOPIO?"
+msgid "Scraping is running. Do you want to stop it?"
+msgstr "Mae crafu yn rhedeg. A ydych am stopio?"
 
 msgid "PAGE"
 msgstr ""
@@ -5157,7 +5157,7 @@ msgstr "Pwyntiau"
 msgid "Local files"
 msgstr ""
 
-msgid "DO YOU WANT TO SWITCH THE SCREEN?"
+msgid "Do you want to switch the screen?"
 msgstr ""
 
 msgid "The account is checked when you apply."
@@ -5298,7 +5298,7 @@ msgstr ""
 msgid "THERE ARE NO SCREENSHOTS"
 msgstr ""
 
-msgid "DELETE THIS SCREENSHOT?"
+msgid "Delete this screenshot?"
 msgstr ""
 
 msgid "GROUP BY"
@@ -5609,7 +5609,7 @@ msgid "DOWNLOADING %s..."
 msgstr ""
 
 #, c-format
-msgid "INSTALL %s AGAIN? IT WILL BE UPDATED."
+msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
@@ -5625,7 +5625,7 @@ msgid "%s IS UP TO DATE"
 msgstr ""
 
 #, c-format
-msgid "%s IS NOT INSTALLED. INSTALL IT NOW?"
+msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
@@ -5676,7 +5676,7 @@ msgstr ""
 msgid "A GAME IS ALREADY RUNNING"
 msgstr ""
 
-msgid "QUIT IT AND START THE NEW ONE?"
+msgid "Quit it and start the new one?"
 msgstr ""
 
 msgid "THE GAME IS NOT AVAILABLE"

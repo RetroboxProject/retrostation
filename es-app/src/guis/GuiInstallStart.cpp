@@ -88,8 +88,8 @@ void GuiInstallStart::start()
 		auto msg = new GuiMsgBox(mWindow,
 			_("THIS DISK CONTAINS ANDROID") + "\n\n" +
 			_("Batocera will be installed alongside Android, not replace it. The Android userdata partition will be shrunk and wiped: apps, games, photos and any other files stored in Android will be lost. Android itself stays installed and will start as a newly reset device.") + "\n\n" +
-			_("BACK UP ANYTHING YOU WANT TO KEEP BEFORE CONTINUING.") + "\n\n" +
-			_("CONTINUE?"),
+			_("Back up anything you want to keep before continuing.") + "\n\n" +
+			_("Continue?"),
 			_("YES"), [this, device, info] { startInternal(device, info); },
 			_("NO"), nullptr,
 			ICON_WARNING);
@@ -162,7 +162,7 @@ void GuiInstallStart::startInternal(const std::string& device, std::map<std::str
 		std::string summary =
 			_("ANDROID") + ": " + std::to_string(size) + " GB  -  BATOCERA: 8 GB  -  SHARE: " + std::to_string(androidGb - size - 8) + " GB\n" +
 			_("COPY FROM THE SD CARD") + ": " + copyText + "\n\n" +
-			_("START THE INSTALL?");
+			_("Start the install?");
 
 		window->pushGui(new GuiMsgBox(window, summary,
 			_("YES"), [this, window, s, device, options]

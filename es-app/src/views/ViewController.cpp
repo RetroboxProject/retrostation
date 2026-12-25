@@ -1117,7 +1117,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 	options.saveStateInfo = nullptr;
 
 	const std::string text = (GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING")) + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
-		_("QUIT IT AND START THE NEW ONE?") + "\r\n" + newName;
+		_("Quit it and start the new one?") + "\r\n" + newName;
 
 	mWindow->pushGui(new GuiMsgBox(mWindow, text,
 		_("YES"), [this, systemName, path, options, state, center, targetSize, allowCheckLaunchOptions]() mutable

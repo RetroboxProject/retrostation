@@ -793,7 +793,7 @@ void GameSession::confirmClose(Window* window)
 		return;
 
 	asking = true;
-	window->pushGui(new GuiMsgBox(window, (runningIsApp() ? _("CLOSE THE RUNNING APP?") : _("CLOSE THE RUNNING GAME?")) + "\r\n" + runningGameName(),
+	window->pushGui(new GuiMsgBox(window, (runningIsApp() ? _("Close the running app?") : _("Close the running game?")) + "\r\n" + runningGameName(),
 		_("YES"), [window] { asking = false; closeGame(window); },
 		_("NO"), [] { asking = false; }));
 }
