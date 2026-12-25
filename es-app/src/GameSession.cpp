@@ -256,8 +256,7 @@ namespace
 		return fresh ? section : std::string();
 	}
 
-	// ES is in front of a running game: it shows itself, on the screen that was asked for (a game that
-	// is minimized is looked at in the Game tab, unless retrobox-home asked for Home)
+	// ES is in front of a running game: it shows itself, on the screen that was asked for (see retrobox-home), if any
 	void showFrontend(Window* window, const std::string& section)
 	{
 		window->reactivateGui();
@@ -265,9 +264,7 @@ namespace
 
 		if (ViewController::hasInstance() && !sCurrent->ending && !sLauncherEnding)
 		{
-			// the screen of the frontend is there as soon as it has the focus: no transition to wait for
-			ViewController::get()->goToTab(section == "home" ? TAB_HOME : TAB_GAME);
-			ViewController::get()->finishTabTransition();
+			ViewController::get()->showAfterMinimizing(section);
 		}
 	}
 
@@ -431,6 +428,15 @@ bool GameSession::homeModeEnabled()
 	return Utils::Platform::isRetroboxSession() && Settings::getInstance()->getBool("HomeMode");
 }
 
+bool GameSession::canMinimize()
+{
+#ifdef __ANDROID__
+	return Settings::getInstance()->getBool("AndroidRootMode");
+#else
+	return homeModeEnabled();
+#endif
+}
+
 bool GameSession::isActive()
 {
 #ifdef __ANDROID__
@@ -584,7 +590,7 @@ static bool isDedicatedHotkey(InputConfig* config, const Input& input)
 
 // What the hotkey does while ES is in front, per controller:
 // - a tap of a dedicated hotkey (Home/Guide, not a button of the games) is the Tap shortcut: main.cpp turns it
-//   into Home with something open (from Home: the Now playing screen, or the app itself for an app), or the games from Home;
+//   into Home with something open (from Home: the Now playing screen), or the games from Home;
 // - Hotkey + A (setting HomeHomeButton) goes to Home too, and it is the way when the hotkey is Select;
 // - Hotkey + B (setting HomeNowPlayingButton) goes to the Now playing screen.
 // They act when the button is let go, not when it goes down: the game must not see the press go by as it
@@ -958,6 +964,7 @@ void GameSession::shutdown(Window* window)
 #else // WIN32: a game always blocks ES there
 
 bool GameSession::homeModeEnabled() { return false; }
+bool GameSession::canMinimize() { return false; }
 bool GameSession::isActive() { return false; }
 bool GameSession::isProcessSession() { return false; }
 bool GameSession::isRunningGame(FileData*) { return false; }

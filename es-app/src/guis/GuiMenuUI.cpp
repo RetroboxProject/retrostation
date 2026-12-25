@@ -962,6 +962,8 @@ void GuiMenu::openUISettings()
 	if (ViewController::homeEnabled())
 		s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
 #endif
+	if (ViewController::homeEnabled() && GameSession::canMinimize())
+		s->addOptionList(_("WHEN MINIMIZING, GO TO"), _("What is seen when you leave a game or an app without closing it."), { { _("home"), "home" },{ _("now playing"), "now-playing" } }, "MinimizedSection", true, nullptr);
 
 	s->addSwitch(_("GAME MEDIAS DURING FAST SCROLLING"), "ScrollLoadMedias", true);
 

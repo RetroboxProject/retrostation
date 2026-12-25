@@ -240,6 +240,11 @@ void Settings::setDefaults()
 	mStringMap["WallpaperColor"] = "auto"; // white or black, as the menu, or the id of a color of ImagoPalette.h
 	mStringMap["WallpaperPattern"] = "squares";
 	mStringMap["StartupSection"] = "home";
+#ifdef __ANDROID__
+	mStringMap["MinimizedSection"] = "home"; // (it is its button that does it)
+#else
+	mStringMap["MinimizedSection"] = "now-playing"; // what is seen when a game or an app is minimized: home or now-playing
+#endif
 	mStringMap["WallpaperFade"] = "1000";
 	mStringMap["StatsSystem"] = "";
 	mStringMap["StatsTop"] = "5";

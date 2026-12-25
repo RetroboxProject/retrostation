@@ -82,8 +82,14 @@ public:
 	void goToTab(MainTab tab);
 	void returnFromMenu();
 
-	// The home button of the system (Android): closes what is over the views and goes to Home
-	void goHomeFromSystem();
+	// The home button of the system (Android): closes what is over the views and goes to Home (or, if it was pressed in
+	// another app, where minimizing goes)
+	void goHomeFromSystem(bool minimizing);
+
+	// The frontend is in front again because the game or the app that is open was minimized: it is at once on the screen that was
+	// asked for ("home" or "now-playing"), or on the one of the settings
+	void showAfterMinimizing(const std::string& asked = "");
+
 	MainTab getTab() const { return mTab; }
 	GuiMenu* openMenu(); // (or the one that is open)
 	void closeMenu();

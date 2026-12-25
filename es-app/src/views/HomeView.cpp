@@ -1067,12 +1067,7 @@ void HomeView::activate(int index)
 	}
 	else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
 	{
-		// a game: its view; an app: back to the app
-		FileData* running = GameSession::runningGame();
-		if (running != nullptr && AppsView::isApp(running))
-			GameSession::resume();
-		else
-			ViewController::get()->goToTab(TAB_GAME);
+		ViewController::get()->goToTab(TAB_GAME);
 	}
 }
 

@@ -42,6 +42,9 @@ public:
 	// The setting is on and this is a session of Retrobox, which can do it
 	static bool homeModeEnabled();
 
+	// Whether a game can be left open behind the frontend (Android: with root, or it cannot be known whether it is open)
+	static bool canMinimize();
+
 	// A session exists, from the start of the process until its end has been handled. On Android it is also true
 	// while the game of an emulator is open, but only with root: the emulators are other apps, and only with root
 	// can the frontend see them (see AndroidEmulators). Without it nothing is followed.

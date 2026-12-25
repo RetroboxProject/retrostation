@@ -1002,6 +1002,10 @@ int main(int argc, char* argv[])
 	Settings::setSystemAnimationsOff(AndroidBridge::animationsOff()); // (and with every way back, as they may have been changed)
 #endif
 
+#ifdef __ANDROID__
+	Uint32 leftAt = 0; // when ES went behind another app (0: it is in front)
+#endif
+
 	bool repaint = false; // what the window showed when it lost the focus is not there any more
 
 	while(running)
@@ -1091,14 +1095,12 @@ int main(int argc, char* argv[])
 							ViewController* views = ViewController::get();
 							if (shortcut == GameSession::HotkeyShortcut::Tap)
 							{
-								// something open: from Home, its screen (or the app itself); from any other screen, Home.
+								// something open: from Home, its screen; from any other screen, Home.
 								// nothing open: Home, and from Home, the games
 								if (GameSession::isActive())
 								{
 									if (views->getTab() != TAB_HOME)
 										views->goToTab(TAB_HOME);
-									else if (GameSession::runningIsApp())
-										GameSession::resume();
 									else
 										views->goToTab(TAB_GAME);
 								}
@@ -1125,11 +1127,12 @@ int main(int argc, char* argv[])
 					continue;
 				}
 
-				// The home button of the system (see StationActivity.onNewIntent)
+				// The home button of the system (see StationActivity.onNewIntent). It comes before the event of being in front again. With
+				// ES in front the system takes the screen from it too, but only for a moment
 				if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_AC_HOME)
 				{
 					if (step == steps.size()) // (the screens of the start stay)
-						ViewController::get()->goHomeFromSystem();
+						ViewController::get()->goHomeFromSystem(leftAt != 0 && SDL_GetTicks() - leftAt > 1000);
 					continue;
 				}
 				if (event.type == SDL_KEYUP && event.key.keysym.sym == SDLK_AC_HOME)
@@ -1144,12 +1147,15 @@ int main(int argc, char* argv[])
 				// Behind another app (this one is a launcher, so it stays alive for long): its memory is given back
 				if (event.type == SDL_APP_DIDENTERBACKGROUND)
 				{
+					leftAt = SDL_GetTicks();
 					AndroidEmulators::onBackground();
 					releaseResourcesInBackground(&window);
 					continue;
 				}
 				if (event.type == SDL_APP_DIDENTERFOREGROUND)
 				{
+					leftAt = 0;
+
 					// The window of ES draws only black while it has no focus. The system tells it when the focus comes
 					// back, but not when the app that had it dies while this one comes forward (an emulator that is
 					// closed from itself): the screen would stay black. Being in front, ES has the focus.

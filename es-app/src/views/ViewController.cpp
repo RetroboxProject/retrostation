@@ -558,13 +558,23 @@ void ViewController::returnFromMenu()
 	}
 }
 
-void ViewController::goHomeFromSystem()
+void ViewController::goHomeFromSystem(bool minimizing)
 {
 	// menus and messages that are over the views (the views are in the stack too, below them)
 	while (mWindow->getGuiStackSize() > 1 && mWindow->peekGui() != this)
 		delete mWindow->peekGui();
 
-	goToTab(TAB_HOME);
+	if (minimizing)
+		showAfterMinimizing();
+	else
+		goToTab(TAB_HOME);
+}
+
+void ViewController::showAfterMinimizing(const std::string& asked)
+{
+	const std::string section = asked.empty() ? Settings::getInstance()->getString("MinimizedSection") : asked;
+	goToTab(section == "home" || !GameSession::isActive() ? TAB_HOME : TAB_GAME);
+	finishTabTransition();
 }
 
 void ViewController::updateTabs()
