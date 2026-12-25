@@ -27,6 +27,7 @@ PageHeader::PageHeader(Window* window, const std::string& title, const std::func
 	mTitle.setPosition(left, top);
 	mTitle.setText(title);
 	mTitle.setSize(std::min(std::ceil(mTitle.getFont()->sizeText(title).x()) + 1.0f, end() - left), height);
+	mTitle.scrollIfLong();
 	addChild(&mTitle);
 
 	mDetail.setFont(UiMetrics::titleFont(0.6f));
@@ -65,6 +66,7 @@ void PageHeader::setDetail(const std::string& detail)
 {
 	mDetail.setSize(end() - right(), UiMetrics::titleHeight());
 	mDetail.setText(detail);
+	mDetail.scrollIfLong();
 }
 
 float PageHeader::right() const

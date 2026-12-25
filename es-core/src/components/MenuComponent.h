@@ -108,7 +108,6 @@ private:
 	void followTheme();
 	float getTitleHeight() const;
 	void updateTitleRows();
-	void fitTitle();
 
 	NinePatchComponent mBackground;
 	ComponentGrid mGrid;

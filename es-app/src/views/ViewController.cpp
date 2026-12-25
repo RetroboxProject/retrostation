@@ -6,6 +6,7 @@
 #include "guis/GuiRommSaves.h"
 #include "SaveStateRepository.h"
 #include "guis/GuiSaveState.h"
+#include "guis/GuiSideMenu.h"
 #include "romm/RommSaves.h"
 #include "romm/RommBios.h"
 
@@ -128,7 +129,8 @@ ViewController::ViewController(Window* window)
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
 		if (!homeEnabled() || (getScreen() == SCREEN_LIBRARY && mTab != TAB_MENU)) // (the pages show them wherever they were opened)
 			return false;
-		renderStatusBar(transform, true);
+		if (dynamic_cast<GuiSideMenu*>(mWindow->peekGui()) == nullptr) // (its title is where they are)
+			renderStatusBar(transform, true);
 		return true;
 	});
 }

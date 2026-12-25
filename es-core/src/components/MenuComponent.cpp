@@ -75,7 +75,6 @@ MenuComponent::MenuComponent(Window* window,
 	// set up title
 	mTitle = std::make_shared<TextComponent>(mWindow);
 	mTitle->setColor(theme->Title.color); // 0x555555FF
-	mTitle->setMarquee(0, 1.0f);
 
 	if (theme->Title.selectorColor != 0x555555FF)
 	{
@@ -180,14 +179,6 @@ void MenuComponent::updateTitleRows()
 
 	mHeaderGrid->setRowHeightPerc(0, mSubtitle != nullptr ? title / getTitleHeight() : 1);
 	mHeaderGrid->setRowHeightPerc(1, 0);
-}
-
-// A title that is wider than the menu moves
-void MenuComponent::fitTitle()
-{
-	const Vector4f& padding = mTitle->getPadding();
-	const bool fits = mTitle->getFont()->sizeText(mTitle->getText()).x() <= mTitle->getSize().x() - padding.x() - padding.z() + 1;
-	mTitle->setAutoScroll(fits ? TextComponent::AutoScrollType::NONE : TextComponent::AutoScrollType::HORIZONTAL);
 }
 
 void MenuComponent::setPageStyle(bool enabled)
@@ -430,7 +421,7 @@ void MenuComponent::setTitle(const std::string& title, const std::shared_ptr<Fon
 	if (font != nullptr)
 		mTitle->setFont(font);
 
-	fitTitle();
+	mTitle->scrollIfLong();
 }
 
 void MenuComponent::setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle)
@@ -599,7 +590,7 @@ void MenuComponent::onSizeChanged()
 		mGrid.setSize(mSize);
 	}
 
-	fitTitle();
+	mTitle->scrollIfLong();
 
 	// Fix size if the Title Image replaces the title
 	if (mTitleImage != nullptr && (mTitle == nullptr || !mTitle->isVisible()))

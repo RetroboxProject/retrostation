@@ -433,6 +433,7 @@ void AppsView::relayoutItems()
 {
 	auto theme = ThemeData::getMenuTheme();
 	Vector2f size = cell();
+	mMovingLabel = nullptr; // (its label is about to be made again)
 
 	// the names are a little larger than the titles, or as large as what a grid of many columns has for them
 	const float labelH = mList ? size.y() : size.y() * 0.24f;
@@ -796,6 +797,22 @@ void AppsView::update(int deltaTime)
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { move(dx, dy); });
+
+	// the name of the selected app goes around if there is no room for it
+	TextComponent* label = mSelected >= 0 && mSelected < (int)mItems.size() ? mItems[mSelected]->label.get() : nullptr;
+	if (label != mMovingLabel)
+	{
+		if (mMovingLabel != nullptr)
+			mMovingLabel->setAutoScroll(false);
+		mMovingLabel = label;
+		if (label != nullptr)
+		{
+			label->onShow();
+			label->scrollIfLong();
+		}
+	}
+	if (label != nullptr)
+		label->update(deltaTime);
 
 	// the scroll goes after where it has to be: an exponential approach, the same at any frame rate
 	if (std::fabs(mScroll - mShownScroll) < 0.5f)

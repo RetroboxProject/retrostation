@@ -121,6 +121,7 @@ private:
 	std::unique_ptr<TextComponent> mEmpty;
 	int mSection;
 	int mSelected;
+	TextComponent* mMovingLabel = nullptr; // the name of the selected one, that moves if it is too long
 	std::string mSearch; // what the apps shown have to contain in their name ("" shows them all; commas: any of the words)
 	bool mList;
 

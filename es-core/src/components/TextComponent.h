@@ -65,7 +65,10 @@ public:
 
 	// A text that scrolls sideways: the wait before it starts (ms) and a factor of its speed (1: the one of the
 	// themes). The speed it has, in pixels per second, is what the time to read all of it is made from.
-	void setMarquee(int startDelay, float speedFactor);
+	void setMarquee(int startDelay, float speedFactor, int pause = 1000); // pause: ms at the start of each turn
+
+	// For a title: if there is no room for it, it goes slowly all the way around, and waits a while before it does it again
+	void scrollIfLong();
 	float getMarqueeSpeed() const;
 
 	std::string getOriginalThemeText() { return mSourceText; }
@@ -132,6 +135,7 @@ private:
 	int mAutoScrollDelay;
 	int mAutoScrollSpeed;
 	float mMarqueeSpeedFactor = 1.0f;
+	int mMarqueePause = 1000;
 
 	unsigned int mBonusColor;
 	bool mHasBonusColor;
