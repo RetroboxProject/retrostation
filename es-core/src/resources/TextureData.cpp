@@ -442,13 +442,18 @@ bool TextureData::loadFromVideo()
 	return false;
 }
 
+bool TextureData::loadCard(const std::string& path)
+{
+	const ResourceData& data = ResourceManager::getInstance()->getFileData(path);
+	mScalable = true;
+	return data.length != 0 && initSVGFromMemory((const unsigned char*)data.ptr.get(), data.length);
+}
+
 bool TextureData::loadFromPdf(int pageIndex)
 {
 	if (PdfHandler == nullptr)
 		return false;
 	
-	bool retval = false;
-
 	Utils::StringListLock lock(mImageExtractorLock, mPath);
 	
 	int dpi = 48;
@@ -463,10 +468,10 @@ bool TextureData::loadFromPdf(int pageIndex)
 		const ResourceData& data = rm->getFileData(files[0]);
 		Utils::FileSystem::removeFile(files[0]);
 
-		initImageFromMemory((const unsigned char*)data.ptr.get(), data.length);
+		return initImageFromMemory((const unsigned char*)data.ptr.get(), data.length);
 	}
 
-	return retval;
+	return false;
 }
 
 bool TextureData::loadFromCbz()
@@ -531,11 +536,15 @@ bool TextureData::load()
 	if (ext == ".cbz")
 		return loadFromCbz();
 
+	// (a card stands for what there is no picture of)
 	if (ext == ".pdf")
-		return PdfHandler != nullptr ? loadFromPdf() : false;
+		return loadFromPdf() || loadCard(":/pdf.svg");
 
 	if (Utils::FileSystem::isVideo(mPath))
-		return loadFromVideo();
+		return loadFromVideo() || loadCard(":/video.svg");
+
+	if (Utils::FileSystem::isAudio(mPath))
+		return loadCard(":/music.svg");
 
 	if (IconFont::isIcon(mPath))
 	{

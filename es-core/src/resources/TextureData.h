@@ -41,6 +41,7 @@ public:
 	bool loadFromCbz();
 	bool loadFromPdf(int pageIndex = 1);
 	bool loadFromVideo();
+	bool loadCard(const std::string& path);
 
 	bool isLoaded();
 

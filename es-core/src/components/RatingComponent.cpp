@@ -155,10 +155,10 @@ void RatingComponent::updateColors()
 void RatingComponent::render(const Transform4x4f& parentTrans)
 {
 	if (mFilledTexture == nullptr)
-		mFilledTexture = TextureResource::get(":/star_filled.svg", true, true);
+		mFilledTexture = TextureResource::get(":/icons/star-fill.svg", true, true);
 
 	if (mUnfilledTexture == nullptr)
-		mUnfilledTexture = TextureResource::get(":/star_unfilled.svg", true, true);
+		mUnfilledTexture = TextureResource::get(":/icons/star-line.svg", true, true);
 
 	if (!isVisible() || mFilledTexture == nullptr || mUnfilledTexture == nullptr)
 		return;

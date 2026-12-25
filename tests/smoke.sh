@@ -74,7 +74,7 @@ done
 # Licence notices must travel with the binary (checked in the package itself).
 DOC=/usr/share/doc/retrostation
 for f in copyright BUILDINFO licenses/batocera-emulationstation.LICENSE.md \
-         licenses/opensans_license.txt licenses/nanosvg.NOTICE; do
+         licenses/nanosvg.NOTICE; do
     grep -qxF "${DOC}/${f}" <<<"${FILES}" || fail "${DOC}/${f} is not in the package"
 done
 

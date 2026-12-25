@@ -41,7 +41,6 @@
 #include "LocaleES.h"
 #include "guis/GuiMsgBox.h"
 #include "Paths.h"
-#include "resources/TextureData.h"
 #include "views/gamelist/GameNameFormatter.h"
 #include "views/ViewController.h"
 #include "watchers/WatchersManager.h"
@@ -283,13 +282,7 @@ const std::string FileData::getThumbnailPath(bool fallbackWithImage)
 			if (getType() == FOLDER && ((FolderData*)this)->mChildren.size())
 				return ((FolderData*)this)->mChildren[0]->getThumbnailPath();
 			else if (getType() == GAME)
-			{
 				thumbnail = getPath();
-
-				auto ext = Utils::FileSystem::getLowerExtension(thumbnail);
-				if (TextureData::PdfHandler == nullptr && ext == ".pdf" && ResourceManager::getInstance()->fileExists(":/pdf.jpg"))
-					return ":/pdf.jpg";
-			}
 		}
 
 	}
@@ -471,16 +464,7 @@ const std::string FileData::getImagePath()
 			if (getType() == FOLDER && ((FolderData*)this)->mChildren.size())
 				return ((FolderData*)this)->mChildren[0]->getImagePath();
 			else if (getType() == GAME)
-			{
 				image = getPath();
-
-				auto ext = Utils::FileSystem::getLowerExtension(image);
-				if (TextureData::PdfHandler == nullptr && ext == ".pdf" && ResourceManager::getInstance()->fileExists(":/pdf.jpg"))
-					return ":/pdf.jpg";
-
-				if (Utils::FileSystem::isAudio(image) && ResourceManager::getInstance()->fileExists(":/mp3.jpg"))
-					return ":/mp3.jpg";
-			}
 		}
 	}
 

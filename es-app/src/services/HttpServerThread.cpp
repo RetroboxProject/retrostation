@@ -231,8 +231,6 @@ void HttpServerThread::run()
 
 			"</script>\r\n"
 
-			"<img src='vid.jpg'/>\r\n"
-
 			"<input type='button' value='Reload games' onClick='reloadGamelists()'/>\r\n"
 			"<br/>"
 			"<input type='button' value='Quit' onClick='quitES()'/>\r\n"

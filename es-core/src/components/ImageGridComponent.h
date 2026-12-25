@@ -2352,16 +2352,11 @@ void ImageGridComponent<T>::loadTile(std::shared_ptr<GridTileComponent> tile, ty
 	std::string videoPath = bindable ? bindable->getProperty("video").toString() : ""; // entry.data.marqueePath;
 	
 	if (Utils::FileSystem::isAudio(imagePath) && videoPath.empty())
-	{
 		videoPath = imagePath;
-
-		if (ResourceManager::getInstance()->fileExists(":/mp3.jpg"))
-			imagePath = ":/mp3.jpg";
-	}
 	else if (Utils::FileSystem::isVideo(imagePath) && videoPath.empty())
 	{
 		videoPath = imagePath;
-		imagePath = "";
+		imagePath = ":/video.svg";
 	}
 
 	bool cheevos = bindable ? bindable->getProperty("cheevos").toBoolean() : false;

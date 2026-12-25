@@ -627,24 +627,8 @@ void GuiImageViewer::add(const std::string imagePath)
 {
 	if (!Utils::FileSystem::exists(imagePath))
 		return;
-	/*
-	std::string img;
-	std::string vid;
 
-	if (Utils::FileSystem::isAudio(imagePath))
-	{
-		vid = imagePath;
-		img = imagePath;
-
-		if (ResourceManager::getInstance()->fileExists(":/mp3.jpg"))
-			img = ":/mp3.jpg";
-	}
-	else if (Utils::FileSystem::isVideo(imagePath))
-		vid = imagePath;
-	else
-		img = imagePath;
-	*/
-	mGrid.add("", imagePath, imagePath); // vid, "", false, false, false, false, 
+	mGrid.add("", imagePath, imagePath);
 }
 
 void GuiImageViewer::setCursor(const std::string imagePath)

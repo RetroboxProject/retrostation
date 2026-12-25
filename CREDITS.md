@@ -29,11 +29,11 @@ nanosvg
 Resources
 =========
 
-Open Sans font
-	http://www.google.com/fonts/specimen/Open+Sans
-
-Remix Icon (the icons, resources/icons; Apache License 2.0, version 4.7.0)
+Remix Icon (the icons, resources/icons; Apache License 2.0, version 4.7.0; also the stars and what the cards of the PDFs, the music and the videos have)
 	https://remixicon.com
+
+es-theme-imago (the folder; CC0 1.0)
+	https://github.com/manu-creative-411/es-theme-imago
 
 Simple Icons (the icon of Android; CC0 1.0)
 	https://simpleicons.org

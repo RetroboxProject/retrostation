@@ -25,8 +25,8 @@
 // always
 // * press a -> open full list
 
-#define CHECKED_PATH ":/checkbox_checked.svg"
-#define UNCHECKED_PATH ":/checkbox_unchecked.svg"
+#define CHECKED_PATH ":/icons/checkbox-fill.svg"
+#define UNCHECKED_PATH ":/icons/checkbox-blank-line.svg"
 
 template<typename T>
 class OptionListComponent : public GuiComponent
@@ -126,7 +126,8 @@ private:
 						// add checkbox
 						auto checkbox = std::make_shared<ImageComponent>(mWindow);
 						checkbox->setImage(it->selected ? CHECKED_PATH : UNCHECKED_PATH);
-						checkbox->setResize(0, font->getLetterHeight());
+						checkbox->setColorShift(color);
+						checkbox->setResize(0, std::round(font->getLetterHeight() * 1.5f)); // (a quarter of it is around the box)
 						row.addElement(checkbox, false);
 
 						// input handler
