@@ -9,9 +9,8 @@ PageMessage::PageMessage(Window* window, const std::string& icon, const std::str
 	const auto theme = ThemeData::getMenuTheme();
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
-	const float side = std::round(UiMetrics::unit() * 0.32f);
 	mIcon.setOrigin(0.5f, 0.0f);
-	mIcon.setMaxSize(side, side);
+	mIcon.setMaxSize(mSize.x() - 2.0f * UiMetrics::pageMargin(), std::round(UiMetrics::unit() * 0.28f));
 	mIcon.setImage(icon);
 	mIcon.setColorShift(theme->Text.color);
 	addChild(&mIcon);
@@ -37,7 +36,7 @@ void PageMessage::setHint(const std::string& hint)
 	mHint.setText(hint);
 
 	const float gap = std::round(UiMetrics::unit() * 0.03f);
-	const float icon = std::round(UiMetrics::unit() * 0.32f);
+	const float icon = mIcon.getSize().y(); // (a wide picture is not as tall as it can be)
 	const float top = std::round((mSize.y() - icon - 2.0f * gap - mText.getSize().y() - mHint.getSize().y()) / 2.0f);
 	mIcon.setPosition(mSize.x() / 2.0f, top);
 	mText.setPosition(UiMetrics::pageMargin(), top + icon + gap);

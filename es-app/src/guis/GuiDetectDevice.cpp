@@ -20,7 +20,7 @@ static std::string detected()
 
 GuiDetectDevice::GuiDetectDevice(Window* window, const std::function<void()>& doneCallback)
 	: GuiComponent(window), mHeader(window, _("CONTROLLER MAPPING"), [this] { delete this; }),
-	mMessage(window, ":/icons/retrobox-controller.svg", _("Hold a button on your device to configure it.")), mDoneCallback(doneCallback)
+	mMessage(window, ":/controller_setup.svg", _("Hold a button on your device to configure it.")), mDoneCallback(doneCallback)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
