@@ -61,6 +61,8 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 
 	auto theme = ThemeData::getMenuTheme();
 
+	GuiMenu::addHomeEntry(mMenu, mWindow);
+
 	if (!isInRelevancyMode)
 	{
 		mMenu.addGroup(_("NAVIGATION"));

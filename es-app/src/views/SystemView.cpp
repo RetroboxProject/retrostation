@@ -949,6 +949,7 @@ void SystemView::openOptions()
 		return;
 
 	auto s = new GuiSettings(mWindow, _("OPTIONS"), "", nullptr, true);
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	if (UIModeController::getInstance()->isUIModeFull())
 	{

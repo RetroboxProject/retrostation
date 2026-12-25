@@ -3,6 +3,7 @@
 
 #include "guis/GuiGalleryCalendar.h"
 #include "guis/GuiGameOptions.h"
+#include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
 #include "Settings.h"
 #include "guis/GuiImageViewer.h"
@@ -674,6 +675,7 @@ void GalleryView::openOptions()
 	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	s->addGroup(_("LOOK"));
 	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true);

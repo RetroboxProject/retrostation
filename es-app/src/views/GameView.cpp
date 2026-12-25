@@ -5,6 +5,7 @@
 
 #include "guis/GuiImageViewer.h"
 #include "guis/GuiMetaDataEd.h"
+#include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
 #include "CollectionSystemManager.h"
 #include "ImageIO.h"
@@ -628,6 +629,7 @@ void GameView::editMetadata()
 void GameView::openOptions()
 {
 	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW PLAYING"), "", nullptr, true);
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]

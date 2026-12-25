@@ -562,8 +562,8 @@ void ViewController::goHomeFromSystem(bool minimizing)
 {
 	// menus and messages that are over the views (the views are in the stack too, below them)
 	const bool covered = mWindow->peekGui() != this;
-	while (mWindow->getGuiStackSize() > 1 && mWindow->peekGui() != this)
-		delete mWindow->peekGui();
+	GuiSettings::closeAll(mWindow);
+	menuNavigated();
 
 	if (minimizing)
 		showAfterMinimizing();

@@ -1,6 +1,7 @@
 #include "Sound.h"
 #include "views/StatsView.h"
 
+#include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
 #include "views/ImagoPalette.h"
 #include "views/MainTabs.h"
@@ -102,6 +103,7 @@ void StatsView::openOptions()
 	mHeld.release();
 
 	auto s = new GuiSettings(mWindow, _("STATISTICS"), "", nullptr, true);
+	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 
 	std::vector<std::pair<std::string, std::string>> systems;
 	systems.push_back(std::make_pair(_("ALL SYSTEMS"), std::string()));

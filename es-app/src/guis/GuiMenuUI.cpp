@@ -861,6 +861,7 @@ void GuiMenu::openNavigationSettings(Window* window, GuiSettings* parent)
 #endif
 		if (GameSession::canMinimize())
 			s->addOptionList(_("WHEN MINIMIZING, GO TO"), _("What is seen when you leave a game or an app without closing it."), { { _("home"), "home" },{ _("now playing"), "now-playing" } }, "MinimizedSection", true, nullptr);
+		s->removeLastRowIfGroup(); // (on Android without root there is nothing to choose)
 	}
 
 	s->addGroup(_("LIBRARY"));

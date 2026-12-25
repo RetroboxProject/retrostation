@@ -40,6 +40,9 @@ public:
         std::vector<HelpPrompt> getHelpPrompts() override;      
         static void openQuitMenu_static(Window* window);
 
+        // The way to Home from the options of the other screens
+        static void addHomeEntry(MenuComponent& menu, Window* window);
+
         // The quick access: the song that plays and the screensaver, in the options of the first screen
         static void addQuickAccessEntries(GuiSettings* s, Window* window, const std::function<void()>& reopen);
 
