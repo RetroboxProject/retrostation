@@ -328,7 +328,10 @@ static bool sQuietTabs = false; // (the views come back to where they were after
 void ViewController::startTabTransition(MainTab from, MainTab to)
 {
 	std::string style = sectionTransitionStyle();
-	if (style != "instant" && (overTabs(from) || overTabs(to)))
+	// (the installer is no step of the menus nor of the library: it always fades)
+	if (style != "instant" && (from == TAB_TASK || to == TAB_TASK))
+		style = "fade";
+	else if (style != "instant" && (overTabs(from) || overTabs(to)))
 		style = "slide";
 	mTabAnimating = style != "instant";
 	mTabStyle = style;
@@ -476,6 +479,8 @@ void ViewController::openTask(TaskView::Options options)
 		mTaskView = std::make_shared<TaskView>(mWindow, options);
 		mTaskView->setParent(this); // (its help changes with what it does)
 		goToTab(TAB_TASK);
+		if (mWindow->isFadingFromBlack())
+			finishTabTransition(); // (the screen is black already, for the game that needs an emulator: that is the fade)
 	});
 }
 
@@ -1458,7 +1463,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 				resumeMusic();
 				GuiComponent::isLaunchTransitionRunning = false;
 				mLockInput = false;
-				mWindow->fadeFromBlack();
+				mWindow->fadeFromBlack(sectionTransitionStyle() == "instant" ? 1.0f : 0.0f);
 				mWindow->normalizeNextUpdate();
 				return;
 			}

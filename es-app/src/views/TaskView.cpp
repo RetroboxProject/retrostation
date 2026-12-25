@@ -178,7 +178,9 @@ TaskView::TaskView(Window* window, const Options& options)
 
 	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("UPDATES & DOWNLOADS")));
 
-	mMessage = std::make_shared<TextComponent>(window, "", theme->Text.font, theme->Text.color, ALIGN_CENTER);
+	// (read from afar, and alone in the page: larger than the entries of a menu)
+	const auto font = UiMetrics::inPixels(theme->Text.font->getPath(), theme->Text.font->getSize() * 1.35f);
+	mMessage = std::make_shared<TextComponent>(window, "", font, theme->Text.color, ALIGN_CENTER);
 
 	mOutput = std::make_shared<TaskOutputComponent>(window, mTerminal);
 

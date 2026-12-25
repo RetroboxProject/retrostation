@@ -27,7 +27,11 @@ namespace EmulatorUpdate
 	// that the caller launches nothing for now. `proceed` launches it (it is called once the
 	// emulator got installed, never after an update). `emulator` is the emulator's name, as in
 	// the systems' yaml.
+#ifdef __ANDROID__
+	inline bool handleLaunch(Window*, const std::string&, const std::function<void()>&) { return false; } // (there is no Retrobox)
+#else
 	bool handleLaunch(Window* window, const std::string& emulator, const std::function<void()>& proceed);
+#endif
 }
 
 #endif // ES_APP_TASKS_EMULATOR_UPDATE_H
