@@ -52,7 +52,7 @@ XBOX = {
 }
 XBOX_BUTTON, XBOX_LIGHT = "#979ca3", "#8ee02a"  # as the one of the Xbox 360
 PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
-PLAYSTATION_BUTTON = "#35363b"
+PLAYSTATION_BUTTON = "#3e3f46"
 PLAYSTATION_PRESSED = "#1f8fff"  # read over the button, and over light and dark screens
 ON_COLOR, ON_LIGHT_COLOR = "#ffffff", "#2b2b2b"  # the letter over a color
 
