@@ -20,14 +20,37 @@ Distributions (resolved on every run with endoflife.date, `.github/scripts/resol
 the two latest Ubuntu LTS, the two latest stable Debian and the two latest Fedora,
 each on `amd64`/`x86_64` and `arm64`/`aarch64` runners (12 builds, 12 smoke tests).
 
+The packages and the APKs go through the same jobs (`build (...)`, `test (...)`, `publish`) and steps, and what
+a step does is in a script, which can be run by hand:
+
+| | Packages | APKs |
+| --- | --- | --- |
+| Install build dependencies | `packaging/install-build-deps.sh` | `.github/scripts/install-android-deps.sh` |
+| Mask the ScreenScraper login | `.github/scripts/mask-screenscraper.sh` | the same |
+| Prepare the signing key | | `.github/scripts/android-signing-key.sh` |
+| Build, package | `packaging/build.sh`, `packaging/build-deb.sh` or `build-rpm.sh` | `packaging/build-apk.sh` |
+| Test | `tests/smoke.sh` | `tests/smoke-apk.sh` |
+
+### Images of the distributions
+
+Docker Hub and its mirrors limit what an address can pull, and the runners of GitHub share theirs with everybody
+(`Data limit exceeded`, `toomanyrequests`); the pull of the `container:` of a job is tried three times on the same
+registry and that is all. So the jobs do not pull from them: `resolve` copies each image to the registry of GitHub, as
+`ghcr.io/<owner>/<repository>-ci:<distribution>-<release>-<architecture>`, and they pull that copy with the token of
+the run.
+
+`resolve` tries Docker Hub, Amazon's mirror and Google's (and the registries of Fedora for its images), three times
+round. When none of them answers, the copy of an earlier run is used, with a warning. The package is made by the first
+run (Packages, in the page of the organization) and needs no secret nor setting.
+
 ## Android APKs
 
-Two jobs (`android (arm64)`, `android (armhf)`) build `retrostation_<version>_android_arm64.apk`
+Two jobs (`build (android-arm64)`, `build (android-armhf)`) build `retrostation_<version>_android_arm64.apk`
 and `retrostation_<version>_android_armhf.apk` with `gradle :app:assembleRelease` (the
 wrapper is not in the repository: the workflow installs the Gradle of
 `android/gradle/wrapper`, JDK 21 from JetBrains, and the NDK and CMake that
 `android/app/build.gradle.kts` names). All of them are release builds, never debug ones: the
-job checks that the APK is signed, is not debuggable and carries the libraries of its own ABI
+`test` jobs check that the APK is signed, is not debuggable and carries the libraries of its own ABI
 and no other. They are in the same release as the packages, and in `SHA256SUMS`.
 
 The version name is the one of the packages. The version code is the time of the build in
@@ -61,7 +84,7 @@ per row, name exactly as written here: no `ANDROID_` prefix missing, no spaces):
 | `ANDROID_KEY_ALIAS` | the alias (`retrostation` above) | `retrostation` |
 | `ANDROID_KEY_PASSWORD` | the password of the key (for a PKCS12, the same one as the keystore) | the same |
 
-Things that make the four secrets silently useless (the `Signing key` step of the workflow checks
+Things that make the four secrets silently useless (the `Prepare the signing key` step of the workflow checks
 them and stops the run with a message instead):
 
 * pasting the *file* or `base64 retrostation.jks` with line breaks in it: use `base64 -w0`;

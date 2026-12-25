@@ -7,57 +7,73 @@ editing when a distribution is released:
   - Fedora:  the latest release and the previous one
 
 Releases come from endoflife.date and only count once their release date has
-passed and their container image exists (asked to the registry), so a release
-announced but not yet on the registry is skipped and the previous ones are used
-instead.
+passed and their container image exists, so a release announced but not yet on
+the registries is skipped and the previous ones are used instead.
 
 Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64).
 
+The registries that serve the images refuse the runners of GitHub from time to
+time (their quotas are per address, and the runners share theirs), and the pull
+of a job's `container:` cannot be sent anywhere else. So this is the only place
+that asks them: each image is copied (skopeo) to the GitHub registry of the
+repository, from the first registry that gives it, and the jobs pull that copy.
+When no registry answers, the copy of an earlier run is used.
+
 Environment (all optional, for testing):
-  EOL_API              base URL of the API (file:// works), default https://endoflife.date/api
-  TODAY                YYYY-MM-DD, default today (UTC)
-  SKIP_IMAGE_CHECK=1   do not query the registry
-  IMAGE_REGISTRY       where the images come from, default public.ecr.aws/docker/library (the
-                       official images, mirrored: Docker Hub refuses the pulls of the runners
-                       from time to time); empty for Docker Hub itself
+  EOL_API        base URL of the API (file:// works), default https://endoflife.date/api
+  TODAY          YYYY-MM-DD, default today (UTC)
+  IMAGE_MIRROR   where the images are copied (ghcr.io/<owner>/<name>, logged in with
+                 skopeo). Empty: nothing is copied nor asked, and they are Docker Hub's
 
 Writes `matrix` (JSON for fromJSON) and `distros` (text for the job summary) to
 $GITHUB_OUTPUT when set, and always prints the result to stderr.
 """
+
 import json
 import os
+import re
+import subprocess
 import sys
 import time
-import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
 
 API = os.environ.get("EOL_API", "https://endoflife.date/api").rstrip("/")
-TODAY = (date.fromisoformat(os.environ["TODAY"]) if os.environ.get("TODAY")
-         else datetime.now(timezone.utc).date())
+TODAY = (
+    date.fromisoformat(os.environ["TODAY"])
+    if os.environ.get("TODAY")
+    else datetime.now(timezone.utc).date()
+)
 
-RUNNER_X86 = "ubuntu-latest"
-RUNNER_ARM = "ubuntu-24.04-arm"
+RUNNERS = {"amd64": "ubuntu-latest", "arm64": "ubuntu-24.04-arm"}
+
+# Where an image is looked for, in this order: Docker Hub and its mirrors have the official ones
+MIRROR = os.environ.get("IMAGE_MIRROR", "").lower()
+REGISTRIES = ["docker.io/library/", "public.ecr.aws/docker/library/", "mirror.gcr.io/library/"]
+MORE_REGISTRIES = {"fedora": ["registry.fedoraproject.org/", "quay.io/fedora/"]}
+ROUNDS = 3
 
 
 def fetch(product):
+    """The releases of a distribution."""
     last = None
     for attempt in range(5):
         try:
             with urllib.request.urlopen(f"{API}/{product}.json", timeout=30) as r:
                 return json.load(r)
-        except Exception as exc:  # network hiccup: retry, then fail loudly
+        except (OSError, ValueError) as exc:  # network hiccup: retry, then fail loudly
             last = exc
-            time.sleep(2 ** attempt)
+            time.sleep(2**attempt)
     sys.exit(f"resolve-matrix: cannot read {API}/{product}.json: {last}")
 
 
 def version_key(cycle):
+    """Version numbers in their order."""
     return tuple(int(p) for p in cycle.split("."))
 
 
 def released(entries):
+    """The ones that are out, the newest first."""
     out = []
     for e in entries:
         rd, cycle = e.get("releaseDate"), str(e.get("cycle", ""))
@@ -68,83 +84,70 @@ def released(entries):
     return sorted(out, key=lambda e: version_key(str(e["cycle"])), reverse=True)
 
 
-REGISTRY = os.environ.get("IMAGE_REGISTRY", "public.ecr.aws/docker/library").rstrip("/")
+def ref(name, arch):
+    """What a job pulls for an image: its copy, or the one of Docker Hub if there are no copies."""
+    return f"{MIRROR}:{name.replace(':', '-')}-{arch}" if MIRROR else name
 
 
-def ref(name):
-    """The image `name` (as it is on Docker Hub) on the registry that is used."""
-    return f"{REGISTRY}/{name}" if REGISTRY else name
+def skopeo(*args):
+    """Run skopeo: empty when it worked, else what it said."""
+    done = subprocess.run(["skopeo", *args], capture_output=True, text=True, check=False)
+    return "" if done.returncode == 0 else done.stderr.strip() or f"exit {done.returncode}"
 
 
-def registry_split(image):
-    """(host, repository, tag) of an image reference."""
-    name, _, tag = image.rpartition(":")
-    first, _, rest = name.partition("/")
-    if rest and ("." in first or ":" in first):
-        return first, rest, tag
-    return "registry-1.docker.io", name if "/" in name else f"library/{name}", tag
+def copy(source, name):
+    """Copy an image, for each architecture (what is there already is not sent again)."""
+    for arch in RUNNERS:
+        error = skopeo(
+            "copy",
+            "--quiet",
+            "--override-os",
+            "linux",
+            "--override-arch",
+            arch,
+            f"docker://{source}",
+            f"docker://{ref(name, arch)}",
+        )
+        if error:
+            return error
+    return ""
 
 
-def manifest_status(host, repo, tag, token=None):
-    """HTTP status of the manifest of an image (and the `WWW-Authenticate` header of a refusal)."""
-    request = urllib.request.Request(
-        f"https://{host}/v2/{repo}/manifests/{tag}", method="HEAD",
-        headers={"Accept": ", ".join([
-            "application/vnd.oci.image.index.v1+json",
-            "application/vnd.docker.distribution.manifest.list.v2+json",
-            "application/vnd.oci.image.manifest.v1+json",
-            "application/vnd.docker.distribution.manifest.v2+json"])})
-    if token:
-        request.add_header("Authorization", f"Bearer {token}")
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return response.status, ""
-    except urllib.error.HTTPError as error:
-        return error.code, error.headers.get("WWW-Authenticate", "")
-
-
-def anonymous_token(challenge, repo):
-    """A pull token from the realm a registry names in its `WWW-Authenticate` challenge."""
-    parts = challenge.partition(" ")[2].split(",")
-    fields = dict(part.strip().split("=", 1) for part in parts if "=" in part)
-    realm = fields["realm"].strip('"')
-    query = urllib.parse.urlencode({"service": fields.get("service", "").strip('"'),
-                                    "scope": f"repository:{repo}:pull"})
-    with urllib.request.urlopen(f"{realm}?{query}", timeout=30) as response:
-        answer = json.load(response)
-    return answer.get("token") or answer.get("access_token")
-
-
-def image_exists(image):
-    """Whether the registry has the image. Only a 404 says it has not: any other failure stops the
-    script (a registry that does not answer must not look like a release without an image)."""
-    if os.environ.get("SKIP_IMAGE_CHECK") == "1":
+def available(name):
+    """Whether the jobs can pull the image `name` (as it is on Docker Hub), which is copied for them.
+    It is not when the registries that answer say that they do not have it: when none does, the
+    script stops, as that must not look like a release without an image."""
+    if not MIRROR:
         return True
-    host, repo, tag = registry_split(image)
-    for attempt in range(4):
-        try:
-            status, challenge = manifest_status(host, repo, tag)
-            if status == 401 and challenge.lower().startswith("bearer"):
-                token = anonymous_token(challenge, repo)
-                status, challenge = manifest_status(host, repo, tag, token)
-        except (OSError, KeyError, ValueError) as error:
-            status, challenge = 0, str(error)
-        if status == 200:
-            return True
-        if status == 404:
+    sources = [r + name for r in REGISTRIES + MORE_REGISTRIES.get(name.partition(":")[0], [])]
+    for attempt in range(1, ROUNDS + 1):
+        missing = 0
+        for source in sources:
+            error = copy(source, name)
+            if not error:
+                print(f"resolve-matrix: {name} from {source}", file=sys.stderr)
+                return True
+            missing += bool(re.search(r"(manifest|name) unknown|not found", error, re.I))
+            print(f"resolve-matrix: {source} ({attempt} of {ROUNDS}): {error}", file=sys.stderr)
+        if missing == len(sources):
             return False
-        print(f"resolve-matrix: {image}: HTTP {status} {challenge} (attempt {attempt + 1})",
-              file=sys.stderr)
-        time.sleep(2 * (attempt + 1))
-    sys.exit(f"resolve-matrix: cannot tell if {image} exists")
+        if attempt < ROUNDS:
+            time.sleep(15 * attempt)
+    if not any(skopeo("inspect", "--raw", f"docker://{ref(name, arch)}") for arch in RUNNERS):
+        print(f"::warning title=Images::No registry gives {name}: an earlier copy is used")
+        return True
+    if missing:
+        return False
+    sys.exit(f"resolve-matrix: no registry gives {name}, and there is no copy of it")
 
 
 def pick(entries, count, image_of):
+    """The first `count` releases that have an image."""
     chosen = []
     for e in entries:
         if len(chosen) == count:
             break
-        if image_of(e) is None or image_exists(image_of(e)):
+        if available(image_of(e)):
             chosen.append(e)
         else:
             print(f"resolve-matrix: skipping {image_of(e)} (no image yet)", file=sys.stderr)
@@ -154,33 +157,44 @@ def pick(entries, count, image_of):
 
 
 def targets(slug, image, kind):
-    glob = "*.deb" if kind == "deb" else "*.rpm"
+    """The jobs of a distribution, one for each architecture."""
     return [
-        {"name": f"{slug}-amd64", "image": image, "kind": kind,
-         "runner": RUNNER_X86, "glob": glob},
-        {"name": f"{slug}-arm64", "image": image, "kind": kind,
-         "runner": RUNNER_ARM, "glob": glob},
+        {
+            "name": f"{slug}-{arch}",
+            "image": ref(image, arch),
+            "kind": kind,
+            "runner": runner,
+            "glob": f"*.{kind}",
+        }
+        for arch, runner in RUNNERS.items()
     ]
 
 
 def main():
+    """Write the matrix."""
     include, labels = [], []
 
-    debian = pick(released(fetch("debian")), 2,
-                  lambda e: ref(f"debian:{str(e['codename']).lower()}"))
+    def debian_image(e):
+        """Its images have the name of the release."""
+        return f"debian:{str(e['codename']).lower()}"
+
+    debian = pick(released(fetch("debian")), 2, debian_image)
     for e in debian:
-        include += targets(f"debian-{e['cycle']}", ref(f"debian:{str(e['codename']).lower()}"), "deb")
+        include += targets(f"debian-{e['cycle']}", debian_image(e), "deb")
     labels.append("Debian " + " / ".join(str(e["cycle"]) for e in reversed(debian)))
 
-    ubuntu = pick([e for e in released(fetch("ubuntu")) if e.get("lts") is True], 2,
-                  lambda e: ref(f"ubuntu:{e['cycle']}"))
+    ubuntu = pick(
+        [e for e in released(fetch("ubuntu")) if e.get("lts") is True],
+        2,
+        lambda e: f"ubuntu:{e['cycle']}",
+    )
     for e in ubuntu:
-        include += targets(f"ubuntu-{e['cycle']}", ref(f"ubuntu:{e['cycle']}"), "deb")
+        include += targets(f"ubuntu-{e['cycle']}", f"ubuntu:{e['cycle']}", "deb")
     labels.append("Ubuntu " + " / ".join(str(e["cycle"]) for e in reversed(ubuntu)))
 
-    fedora = pick(released(fetch("fedora")), 2, lambda e: ref(f"fedora:{e['cycle']}"))
+    fedora = pick(released(fetch("fedora")), 2, lambda e: f"fedora:{e['cycle']}")
     for e in fedora:
-        include += targets(f"fedora-{e['cycle']}", ref(f"fedora:{e['cycle']}"), "rpm")
+        include += targets(f"fedora-{e['cycle']}", f"fedora:{e['cycle']}", "rpm")
     labels.append("Fedora " + " / ".join(str(e["cycle"]) for e in reversed(fedora)))
 
     matrix = json.dumps({"include": include}, separators=(",", ":"))
