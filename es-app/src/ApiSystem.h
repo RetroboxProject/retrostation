@@ -239,7 +239,10 @@ public:
     virtual std::string torrentStatus();
     virtual std::pair<std::string, int> torrentUpdateSystem(const std::function<void(const std::string)>& func = nullptr);
 
-    bool launchFileManager(Window *window);
+
+    // The file manager of the sessions of Retrobox (retrobox-files): F1 opens it over the frontend, in the folder of the user's data
+    static bool hasFileManager();
+    static void launchFileManager();
 
 #ifdef BATOCERA
     virtual void launchControlcenter();

@@ -17,7 +17,7 @@ static const std::vector<std::pair<std::string, std::string>> BUTTONS
 	{ "up/down", "dpad_updown" }, { "left/right", "dpad_leftright" }, { "up/down/left/right", "dpad_all" },
 	{ "a", "buttons_east" }, { "b", "buttons_south" }, { "x", "buttons_north" }, { "y", "buttons_west" },
 	{ "l", "button_l" }, { "r", "button_r" }, { "lr", "button_lr" },
-	{ "start", "button_start" }, { "select", "button_select" }, { "F1", "F1" }
+	{ "start", "button_start" }, { "select", "button_select" }, { "F1", "F1" }, { "win+t", "win_t" }
 };
 
 std::string ButtonGlyph::ofButton(const std::string& button)

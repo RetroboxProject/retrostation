@@ -22,6 +22,7 @@ import pathops
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
 OUT = Path(__file__).resolve().parent.parent / "resources" / "help"
@@ -48,6 +49,16 @@ XBOX = {
 }
 PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
 PLAYSTATION_BUTTON = "#464851"
+# the logo of Windows, the one of es-theme-imago, on the grid of the glyphs
+WINDOWS = (
+    "M9.31 1.41C8.12 1.43 6.72 1.73 4.97 2.45L2.67 10.41C4.53 9.64 5.99 9.29 7.21 9.3"
+    "C9.07 9.31 10.38 10.08 11.59 10.9L13.89 2.98C12.62 2.13 11.28 1.38 9.31 1.41Z"
+    "M15.1 3.82 12.8 11.78C14.81 13.14 17.25 14.26 21.71 12.26L24 4.33"
+    "C19.35 6.25 17.11 5.17 15.1 3.82ZM6.63 10.81C5.45 10.84 4.04 11.15 2.3 11.86L2.27 11.88"
+    "L-0 19.78C4.66 17.85 6.86 18.97 8.88 20.33L11.2 12.34C9.95 11.48 8.6 10.77 6.63 10.81"
+    "L6.63 10.81ZM12.42 13.11 10.13 21.02C12.14 22.38 14.38 23.47 19.04 21.55L21.25 13.84"
+    "C16.51 15.47 14.44 14.47 12.42 13.11Z"
+)
 ON_COLOR, ON_LIGHT_COLOR = "#ffffff", "#2b2b2b"  # the letter over a color
 
 
@@ -338,6 +349,11 @@ def pill(name, symbol, width):
     write(name, cut(box(0, 4.2, width, 15.6, (7.8,) * 4), symbol), width=width)
 
 
+def key(symbol, width):
+    """A key of a keyboard."""
+    return cut(box(0, 1, width, 22, (5,) * 4), symbol)
+
+
 def common(nunito):
     """The glyphs that no set has, or that every set shares."""
     directions()
@@ -347,16 +363,16 @@ def common(nunito):
     for name, text in (("button_start", "START"), ("button_select", "SELECT")):
         _, ink = nunito.text(text, 7.6)
         pill(name, nunito.text(text, 7.6, ink / 2 + 5)[0], ink + 10)
-    write(
-        "button_hotkey",
-        cut(
-            circle(),
-            polygon(
-                [(12, 4.9), (18.6, 10.9), (17, 10.9), (17, 17.8), (7, 17.8), (7, 10.9), (5.4, 10.9)]
-            ),
-        ),
-    )
-    write("F1", cut(box(0, 1, 24, 22, (5,) * 4), nunito.text("F1", 9.6)[0]))
+    # (the button of the house is the icon of Home)
+    (OUT / "button_hotkey.svg").write_bytes((OUT.parent / "home.svg").read_bytes())
+    write("F1", key(nunito.text("F1", 9.6)[0], SIZE))
+    logo = pathops.Path()
+    place = (0.6, 0, 0, 0.6, 11 - 0.6 * MIDDLE, 0.4 * MIDDLE)
+    parse_path(WINDOWS, TransformPen(logo.getPen(), place))
+    letter = key(nunito.text("T", 11.4, 11)[0], 22)
+    moved = pathops.Path()
+    letter.draw(TransformPen(moved.getPen(), (1, 0, 0, 1, 24, 0)))
+    write("win_t", union(key(logo, 22), moved), width=46)
 
 
 def letter_sets(nunito, sans):

@@ -491,16 +491,6 @@ bool SystemView::input(InputConfig* config, Input input)
 			return true;
 		}
 
-#ifdef _ENABLE_FILEMANAGER_
-		if (UIModeController::getInstance()->isUIModeFull()) {
-			if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_F1)
-			{
-				ApiSystem::getInstance()->launchFileManager(mWindow);
-				return true;
-			}
-		}
-#endif
-
 		if (config->isMappedTo(BUTTON_OK, input))
 			return accept();
 
@@ -996,12 +986,6 @@ std::vector<HelpPrompt> SystemView::getHelpPrompts()
 		prompts.push_back(HelpPrompt(BUTTON_BACK, _("HOME") + "/" + _("NAVIGATION BAR"), [&] { goBack(); }));
 	else if (home || SystemData::IsManufacturerSupported)
 		prompts.push_back(HelpPrompt(BUTTON_BACK, home ? _("HOME") : _("NAVIGATION BAR"), [&] { goBack(); }));
-
-#ifdef _ENABLE_FILEMANAGER_
-	if (UIModeController::getInstance()->isUIModeFull()) {
-		prompts.push_back(HelpPrompt("F1", _("FILES")));
-	}
-#endif
 
 	return prompts;
 }

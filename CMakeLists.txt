@@ -26,7 +26,6 @@ option(BCM "BCM host" OFF)
 option(BATOCERA "Set to ON to enable BATOCERA specific code" OFF)
 option(RETROBAT "Set to ON to enable RETROBAT specific code" OFF)
 
-option(ENABLE_FILEMANAGER "Set to ON to enable f1 shortcut for filesystem" OFF)
 option(DISABLE_KODI "Set to ON to disable kodi in menu" OFF)
 option(ENABLE_PULSE "Set to ON to enable pulse audio (versus alsa)" OFF)
 option(ENABLE_TTS "Set to ON to enable text to speech" OFF)
@@ -141,13 +140,6 @@ endif()
 
 if(NOT NO_ROMM)
   add_definitions(-DHAVE_ROMM)
-endif()
-
-# batocera / file manager f1 button
-# disable file manager
-if(ENABLE_FILEMANAGER)
-  MESSAGE("file manager enabled")
-  add_definitions(-D_ENABLE_FILEMANAGER_)
 endif()
 
 if(BCM)

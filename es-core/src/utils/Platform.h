@@ -58,6 +58,9 @@ namespace Utils
 #endif
 		};
 
+		// Runs it and waits: true when it ended well
+		bool executeCommand(const char* command);
+
 		int quitES(QuitMode mode = QuitMode::QUIT);
 		bool isFastShutdown();
 

@@ -619,21 +619,19 @@ void ApiSystem::launchControlcenter() {
 }
 #endif
 
-bool ApiSystem::launchFileManager(Window *window) 
+bool ApiSystem::hasFileManager()
 {
-	LOG(LogDebug) << "ApiSystem::launchFileManager";
+	static const bool found = Utils::Platform::isRetroboxSession() && Utils::Platform::executeCommand("retrobox-files --check > /dev/null 2>&1");
+	return found;
+}
 
-	std::string command = "filemanagerlauncher";
-
-	ApiSystem::launchExternalWindow_before(window);
-
-	int exitCode = system(command.c_str());
-	if (WIFEXITED(exitCode))
-		exitCode = WEXITSTATUS(exitCode);
-
-	ApiSystem::launchExternalWindow_after(window);
-
-	return exitCode == 0;
+void ApiSystem::launchFileManager()
+{
+	Utils::Platform::ProcessStartInfo info("retrobox-files " + Utils::FileSystem::getEscapedPath(Paths::getDataPath()));
+	info.waitForExit = false;
+	info.stdoutFilename = "es_files_stdout.log";
+	info.stderrFilename = "es_files_stderr.log";
+	info.run();
 }
 
 #if !WIN32
