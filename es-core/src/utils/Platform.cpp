@@ -582,7 +582,8 @@ namespace Utils
 				std::string line, interface, destination;
 				while (std::getline(routes, line) && !ret.isWired)
 					if (std::istringstream(line) >> interface >> destination && destination == "00000000")
-						ret.isWired = !Utils::FileSystem::exists("/sys/class/net/" + interface + "/wireless");
+						ret.isWired = !Utils::FileSystem::exists("/sys/class/net/" + interface + "/wireless") &&
+							!Utils::FileSystem::exists("/sys/class/net/" + interface + "/phy80211"); // (what the newest drivers have instead)
 			}
 #endif
 			return ret;
