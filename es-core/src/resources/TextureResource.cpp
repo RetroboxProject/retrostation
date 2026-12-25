@@ -93,6 +93,9 @@ std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, b
 		return tex;
 	}
 
+	// (what is drawn from an SVG is never at the exact place or size: without the filter it loses lines of pixels)
+	linear = linear || Utils::FileSystem::isSVG(canonicalPath);
+
 	// internal resources should not be dynamic
 	if (canonicalPath.length() > 0 && canonicalPath[0] == ':')
 		dynamic = false;

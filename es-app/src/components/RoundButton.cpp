@@ -7,7 +7,6 @@
 RoundButton::RoundButton(Window* window, const std::string& icon, const std::function<void()>& action)
 	: GuiComponent(window), mIcon(window), mAction(action)
 {
-	mIcon.setIsLinear(true);
 	mIcon.setImage(icon);
 	mIcon.setOrigin(0.5f, 0.5f);
 }

@@ -383,7 +383,6 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 	}
 
 	auto image = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-	image->setIsLinear(true);
 	image->setImage(path);
 	image->setResize(w, h);
 	image->setOrigin(0.0f, 0.0f);

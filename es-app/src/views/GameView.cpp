@@ -933,7 +933,6 @@ void GameView::renderIcons(const Transform4x4f& trans)
 			static const char* const files[] = { ":/dock/manual.svg", ":/star_inset.svg", ":/dock/trophy.svg" };
 
 			mIconImages[i].reset(new ImageComponent(mWindow));
-			mIconImages[i]->setIsLinear(true);
 			mIconImages[i]->setImage(files[i]);
 			mIconImages[i]->setOrigin(0.5f, 0.5f);
 		}

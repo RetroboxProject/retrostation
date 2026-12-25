@@ -27,13 +27,9 @@ HomeView::HomeView(Window* window)
 	}
 
 	for (int i = 0; i < 2; i++)
-	{
 		mDockDisc[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-		mDockDisc[i]->setIsLinear(true);
-	}
 
 	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-	mDockRing->setIsLinear(true);
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
