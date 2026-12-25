@@ -209,7 +209,10 @@ void GuiAndroidSetup::openIfNeeded(Window* window)
 	const std::string confirmed = Settings::getInstance()->getString(CONFIRMED);
 	const auto known = Utils::String::split(confirmed, ',');
 	const auto names = Utils::String::split(missing(), ',', true);
-	if (!confirmed.empty() && std::all_of(names.cbegin(), names.cend(), [&known](const std::string& name) { return std::find(known.cbegin(), known.cend(), name) != known.cend(); }))
+	// Once it was set up, only for what the frontend cannot do without. The rest comes and goes: Android takes the accessibility (the
+	// power menu) away from an app that is forced to stop
+	const auto isNeeded = [&known](const std::string& name) { return (name == "files" || name == "roms") && std::find(known.cbegin(), known.cend(), name) == known.cend(); };
+	if (!confirmed.empty() && std::none_of(names.cbegin(), names.cend(), isNeeded))
 		return;
 
 	LOG(LogInfo) << "Setup: missing " << missing() << ", confirmed " << confirmed;

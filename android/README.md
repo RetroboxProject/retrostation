@@ -30,6 +30,10 @@ folder of the ROMs and the data folder (music, themes and wallpapers: `~/.local/
 Android 11+ needs "all files access": the permission for one folder that the picker of the system gives is only for
 `content://` addresses.
 
+Later it opens again only when the access to the files or the folder of the ROMs is missing. The rest is not worth it:
+Android takes the accessibility service (the power menu) away from an app that is forced to stop, and it has to be turned
+on again.
+
 There are no screensavers here: Android has its own.
 
 The settings, the logs and what the frontend makes for itself (the tiles of Home and their pictures) live in the
