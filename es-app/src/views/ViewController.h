@@ -86,6 +86,10 @@ public:
 	// another app, where minimizing goes)
 	void goHomeFromSystem(bool minimizing);
 
+	// What a button for Home does with ES in front (the hotkey on its own, the home button of Android): it goes to Home, and from
+	// Home to what is open or, if there is nothing, to the games
+	void pressHome();
+
 	// The frontend is in front again because the game or the app that is open was minimized: it is at once on the screen that was
 	// asked for ("home" or "now-playing"), or on the one of the settings
 	void showAfterMinimizing(const std::string& asked = "");

@@ -1095,19 +1095,7 @@ int main(int argc, char* argv[])
 						{
 							ViewController* views = ViewController::get();
 							if (shortcut == GameSession::HotkeyShortcut::Tap)
-							{
-								// something open: from Home, its screen; from any other screen, Home.
-								// nothing open: Home, and from Home, the games
-								if (GameSession::isActive())
-								{
-									if (views->getTab() != TAB_HOME)
-										views->goToTab(TAB_HOME);
-									else
-										views->goToTab(TAB_GAME);
-								}
-								else
-									views->goToTab(views->getTab() == TAB_HOME ? TAB_LIBRARY : TAB_HOME);
-							}
+								views->pressHome();
 							else
 								views->goToTab(shortcut == GameSession::HotkeyShortcut::Home ? TAB_HOME : TAB_GAME);
 						}

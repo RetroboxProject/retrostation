@@ -706,9 +706,12 @@ bool GameView::input(InputConfig* config, Input input)
 	if (mEntering > 0 && (config->isMappedLike("up", input) || config->isMappedLike("down", input) || config->isMappedLike("left", input) || config->isMappedLike("right", input)))
 		return true;
 
-	if (mInfo && config->isMappedTo(BUTTON_BACK, input))
+	if (config->isMappedTo(BUTTON_BACK, input))
 	{
-		ViewController::get()->closeGameInfo();
+		if (mInfo)
+			ViewController::get()->closeGameInfo();
+		else
+			ViewController::get()->goToTab(TAB_HOME);
 		return true;
 	}
 
@@ -822,8 +825,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (!mInfo || isOpenGame())
 		prompts.push_back(HelpPrompt("x", GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
 
-	if (mInfo)
-		prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, mInfo ? _("BACK") : _("HOME")));
 
 	return prompts;
 }

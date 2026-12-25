@@ -232,7 +232,8 @@ class StationActivity : SDLActivity() {
     /**
      * The home button (when this app is the home app) starts this activity again with the HOME
      * category. It is the one place to know that it was pressed, as it never reaches the views as a key.
-     * The native side answers it as the key AC_HOME: it goes to the Home section and closes what is over it.
+     * The native side answers it as the key AC_HOME: it goes to the Home section and closes what is over it,
+     * or from Home to what is open or the library.
      */
     override fun onNewIntent(intent: Intent) {
         Log.i(TAG, "onNewIntent #$id: $intent")

@@ -191,7 +191,7 @@ at hand): expect small fixes on the first sync.
   finish on it.
 - The home button, when this app is the home app, starts the activity again with the HOME category
   (`StationActivity.onNewIntent`): it arrives as `AC_HOME`, which closes what is over the views and goes to
-  Home. If the target SDK goes to 36 or more, the back button needs an `OnBackInvokedCallback` instead
+  Home, or from Home to what is open (with root) or to the library. If the target SDK goes to 36 or more, the back button needs an `OnBackInvokedCallback` instead
   of `onBackPressed`.
 
 ## ROMs folder
@@ -256,7 +256,7 @@ ones of retrobox-core, in the same way as the ones of Retrobox) and starts that 
   - **Two modes.** Android does not let an app see or end another one, so what the frontend can do depends on root:
     - *Without root* it starts the game and forgets it: nothing marks a game as open in the lists, there is no
       **Now playing** tile or screen and no Resume / Close in the info (`GameSession` sees nothing), the last game
-      played is on the **Continue** tile, and the next game is just started. An emulator that keeps its game when it
+      played is on the **Play again** tile, and the next game is just started. An emulator that keeps its game when it
       is started again would keep it (RetroArch is told to quit when it loses the focus, `-e QUITFOCUS true`, so it
       does not). Pressing a game shows its info first (the setting `GameInfoOnPress` is on by default on Android).
     - *With root*, switched on in the settings (SYSTEM SETTINGS > ANDROID > **ROOT MODE**, `AndroidRootMode`, off by default;
