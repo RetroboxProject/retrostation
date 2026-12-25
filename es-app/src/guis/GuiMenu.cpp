@@ -217,7 +217,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 #endif
 #endif
 
-		addEntry(_("ACCOUNTS"), true, [window] { openAccountsSettings(window); }, "iconCloud");
+		addEntry(_("ACCOUNTS"), true, [window] { openAccountsSettings(window); }, "iconAccounts");
 
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE) || ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER) ||
 			(ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS)) ||

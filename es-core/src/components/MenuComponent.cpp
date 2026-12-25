@@ -18,7 +18,7 @@
 static float windowPadding() { return Renderer::getScreenWidth() * 0.012f; } // (of the title)
 static float pageGap() { return std::round(Renderer::getScreenHeight() * 0.02f); }
 
-// What the entries of the menus are drawn with in a page when the theme has no icon of its own for them
+// What the entries of the menus are drawn with when the theme has no icon of its own for them
 static std::string defaultMenuIcon(const std::string& name)
 {
 	static const std::map<std::string, std::string> icons =
@@ -26,7 +26,7 @@ static std::string defaultMenuIcon(const std::string& name)
 		{ "iconGame", ":/menu/play.svg" }, { "iconHome", ":/home.svg" }, { "iconGames", ":/menu/games.svg" },
 		{ "iconControllers", ":/dock/controller.svg" }, { "iconUI", ":/menu/ui.svg" }, { "iconSound", ":/menu/sound.svg" },
 		{ "iconNetwork", ":/menu/network.svg" }, { "iconAdvanced", ":/menu/collections.svg" }, { "iconScraper", ":/menu/scraper.svg" },
-		{ "iconCloud", ":/cloud.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
+		{ "iconAccounts", ":/menu/accounts.svg" }, { "iconUpdates", ":/menu/updates.svg" }, { "iconSystem", ":/menu/system.svg" },
 		{ "iconQuit", ":/menu/quit.svg" }, { "iconAndroid", ":/menu/android.svg" }
 	};
 
@@ -289,22 +289,9 @@ void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std
 	auto theme = ThemeData::getMenuTheme();
 
 	std::string iconPath = theme->getMenuIcon(iconName);
-	if (iconPath.empty() && iconName == "iconCloud")
-		iconPath = ":/cloud.svg"; // themes may set their own
 
-	// the entries that move between the sections of the main screen get one when the theme draws
-	// icons in its menus
-	if (iconPath.empty() && !theme->getMenuIcon("iconQuit").empty())
-	{
-		if (iconName == "iconHome")
-			iconPath = ":/home.svg";
-		else if (iconName == "iconGame")
-			iconPath = ":/game.svg";
-		else if (iconName == "iconAndroid")
-			iconPath = ":/menu/android.svg";
-	}
-
-	if (iconPath.empty() && Renderer::ScreenSettings::fullScreenMenus())
+	// a page has icons whatever the theme; in a window, only if the theme draws them (it does not know all of the entries)
+	if (iconPath.empty() && (Renderer::ScreenSettings::fullScreenMenus() || !theme->getMenuIcon("iconQuit").empty()))
 		iconPath = defaultMenuIcon(iconName);
 
 	if (!iconPath.empty())
