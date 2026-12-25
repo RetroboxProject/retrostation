@@ -1493,6 +1493,7 @@ void Window::unregisterPostedFunctions(void* data)
 	if (data == nullptr)
 		return;
 
+	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 	for (auto it = mFunctions.cbegin(); it != mFunctions.cend(); )
 	{
 		if ((*it).container == data)

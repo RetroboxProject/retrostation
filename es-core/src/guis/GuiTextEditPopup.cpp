@@ -77,15 +77,15 @@ bool GuiTextEditPopup::hitTest(int x, int y, Transform4x4f& parentTransform, std
 	return GuiComponent::hitTest(x, y, parentTransform, pResult) || SOFT_KEYBOARD;
 }
 
-// A touch out of the window closes the soft keyboard, and the window when there is none
+// A touch out of the field closes the soft keyboard; one out of the window, the window when there is none
 bool GuiTextEditPopup::onMouseClick(int button, bool pressed, int x, int y)
 {
-	if (!SOFT_KEYBOARD || button != 1 || !pressed || mIsMouseOver)
+	if (!SOFT_KEYBOARD || button != 1 || !pressed || mText->isMouseOver())
 		return GuiTextEditPopupBase::onMouseClick(button, pressed, x, y);
 
 	if (SDL_IsTextInputActive())
 		SDL_StopTextInput();
-	else
+	else if (!mIsMouseOver)
 		delete this;
 
 	return true;

@@ -31,12 +31,20 @@ TextEditComponent::TextEditComponent(Window* window) : GuiComponent(window),
 	setSize(4096, mFont->getHeight() + TEXT_PADDING_VERT);
 }
 
+// (the window closes with the text still being written: a button of it was touched)
+TextEditComponent::~TextEditComponent()
+{
+	mWindow->unregisterPostedFunctions(this);
+	if (mEditing)
+		SDL_StopTextInput();
+}
+
 void TextEditComponent::onFocusGained()
 {
 	mFocused = true;
 	mBox.setImagePath(ThemeData::getMenuTheme()->Icons.textinput_ninepatch_active);	
 
-	mWindow->postToUiThread([this]() { startEditing(); });
+	mWindow->postToUiThread([this]() { startEditing(); }, this);
 }
 
 void TextEditComponent::onFocusLost()
@@ -44,7 +52,7 @@ void TextEditComponent::onFocusLost()
 	mFocused = false;
 	mBox.setImagePath(ThemeData::getMenuTheme()->Icons.textinput_ninepatch);
 	
-	mWindow->postToUiThread([this]() { stopEditing(); });
+	mWindow->postToUiThread([this]() { stopEditing(); }, this);
 }
 
 void TextEditComponent::onSizeChanged()

@@ -13,6 +13,7 @@ class TextEditComponent : public GuiComponent
 {
 public:
 	TextEditComponent(Window* window);
+	~TextEditComponent();
 	
 	void textInput(const char* text) override;
 	bool input(InputConfig* config, Input input) override;
