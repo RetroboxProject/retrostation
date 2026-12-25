@@ -4,7 +4,6 @@
 #include "Settings.h"
 #include "SystemData.h"
 #include "Window.h"
-#include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
@@ -15,7 +14,7 @@
 #include <set>
 
 GuiBatoceraStore::GuiBatoceraStore(Window* window)
-	: GuiDownloader(window, _("CONTENT DOWNLOADER"), _("SELECT CONTENT TO INSTALL/REMOVE"), true, ContentInstaller::CONTENT_STORE_INSTALL, ContentInstaller::CONTENT_STORE_UNINSTALL),
+	: GuiDownloader(window, _("CONTENT DOWNLOADER"), true, ContentInstaller::CONTENT_STORE_INSTALL, ContentInstaller::CONTENT_STORE_UNINSTALL),
 	mArchitecture(ApiSystem::getInstance()->getRunningArchitecture())
 {
 	mMenu.addButton(_("SEARCH"), _("SEARCH"), [this] { showSearch(); });
@@ -84,8 +83,7 @@ void GuiBatoceraStore::loadPackages(Update update)
 	// a repository that can't be read (the server is down or blocked) is said, not just empty
 	auto errors = std::make_shared<std::vector<std::string>>();
 
-	mWindow->pushGui(new GuiLoading<std::vector<PacmanPackage>>(mWindow, _("PLEASE WAIT"),
-		[update, errors](auto /*gui*/)
+	loadWith<std::vector<PacmanPackage>>([update, errors]
 		{
 			if (update == Update::PACKAGE_LIST)
 				ApiSystem::getInstance()->refreshBatoceraStorePackageList();
@@ -94,14 +92,14 @@ void GuiBatoceraStore::loadPackages(Update update)
 
 			return queryPackages(errors.get());
 		},
-		[this, update, errors](std::vector<PacmanPackage> packages)
+		[this, update, errors](const std::vector<PacmanPackage>& packages)
 		{
 			mPackages = packages;
 			loadList(update == Update::NOTHING);
 
 			if (!errors->empty())
 				mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::join(*errors, "\n"), _("OK"), nullptr));
-		}));
+		});
 }
 
 bool GuiBatoceraStore::isForThisMachine(const PacmanPackage& package) const

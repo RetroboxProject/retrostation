@@ -4,10 +4,9 @@
 #include "SystemConf.h"
 #include "SystemData.h"
 #include "Window.h"
-#include "guis/GuiLoading.h"
 
 GuiBezelInstaller::GuiBezelInstaller(Window* window)
-	: GuiDownloader(window, _("THE BEZEL PROJECT"), _("SELECT BEZELS TO INSTALL/REMOVE"), false, ContentInstaller::CONTENT_BEZEL_INSTALL, ContentInstaller::CONTENT_BEZEL_UNINSTALL)
+	: GuiDownloader(window, _("THE BEZEL PROJECT"), false, ContentInstaller::CONTENT_BEZEL_INSTALL, ContentInstaller::CONTENT_BEZEL_UNINSTALL)
 {
 	addBackButton();
 }
@@ -42,13 +41,12 @@ void GuiBezelInstaller::load(Reload what)
 		return;
 	}
 
-	mWindow->pushGui(new GuiLoading<std::vector<BatoceraBezel>>(mWindow, _("PLEASE WAIT"),
-		[](auto /*gui*/) { return ApiSystem::getInstance()->getBatoceraBezelsList(); },
-		[this](std::vector<BatoceraBezel> bezels)
+	loadWith<std::vector<BatoceraBezel>>([] { return ApiSystem::getInstance()->getBatoceraBezelsList(); },
+		[this](const std::vector<BatoceraBezel>& bezels)
 		{
 			mBezels = bezels;
 			loadList();
-		}));
+		});
 }
 
 void GuiBezelInstaller::loadList()

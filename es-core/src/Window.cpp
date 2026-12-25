@@ -814,9 +814,17 @@ void Window::render()
 	{
 		auto& top = mGuiStack.back();
 
-		// a page of the menus takes the whole screen: what is seen while it slides is the one that it comes from, as it is
+		// a page of the menus takes the whole screen: what is seen while it slides is the one that it comes from, as it is,
+		// and under a window that is over a page there is that page
 		const bool page = mGuiStack.size() > 1 && top->isPage();
-		auto& bottom = page ? mGuiStack[mGuiStack.size() - 2] : mGuiStack.front();
+		size_t under = page ? mGuiStack.size() - 2 : mGuiStack.size() - 1;
+		while (!page && under > 0 && (under == mGuiStack.size() - 1 || !mGuiStack[under]->isPage()))
+			under--;
+		auto& bottom = mGuiStack[under];
+
+		// (the shader is only for what is under a window)
+		if (page)
+			resetMenuBackgroundShader();
 
 		auto menuBackground = ThemeData::getMenuTheme()->Background;
 

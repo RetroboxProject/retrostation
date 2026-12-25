@@ -136,6 +136,7 @@ public:
 	void keepMenuPosition() { mKeepMenuPosition = true; }
 
 	void update(int deltaTime) override;
+	void topWindow(bool isTop) override;
 	void setVariable(const std::string name, bool value) { mVariableMap[name] = value; }
 
 	void setTitle(const std::string title) { mMenu.setTitle(title); }
@@ -163,6 +164,10 @@ protected:
 
 	// B, the arrow and the button to go back: a menu can ask before
 	virtual void goBack() { closeAnimated(); }
+
+	// Whether it is still coming in (see render())
+	bool isArriving() const;
+	bool isClosing() const { return mClosing; }
 
 	MenuComponent mMenu;
 

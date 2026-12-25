@@ -77,6 +77,20 @@ void GuiSettings::update(int deltaTime)
 	GuiComponent::update(deltaTime);
 }
 
+// (a page that something is put over does not wait half way for it to go)
+void GuiSettings::topWindow(bool isTop)
+{
+	if (!isTop && !mClosing)
+		mSlideIn = PAGE_SLIDE_TIME;
+
+	GuiComponent::topWindow(isTop);
+}
+
+bool GuiSettings::isArriving() const
+{
+	return mMenu.isPageStyle() && !mClosing && mSlideIn < PAGE_SLIDE_TIME && sectionTransitionStyle() != "instant";
+}
+
 void GuiSettings::setOnTabIndexChanged(const std::function<void()>& callback)
 {
 	mMenu.setOnTabIndexChanged(callback);
@@ -515,7 +529,7 @@ void GuiSettings::render(const Transform4x4f& parentTrans)
 {
 	// Each page slides in over the one that it comes from
 	Transform4x4f trans = parentTrans;
-	if (mMenu.isPageStyle() && mSlideIn < PAGE_SLIDE_TIME && (mClosing || sectionTransitionStyle() != "instant"))
+	if (isArriving() || (mMenu.isPageStyle() && mClosing))
 	{
 		const float t = std::min(1.0f, (float)mSlideIn / PAGE_SLIDE_TIME);
 		const float eased = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);

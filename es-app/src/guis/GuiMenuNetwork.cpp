@@ -124,7 +124,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE))
 	{
-		updateGui->addEntry(_("CONTENT DOWNLOADER"), true, [this]
+		updateGui->addWithDescription(_("CONTENT DOWNLOADER"), _("Install, update or remove content."), makeArrow(mWindow), [this]
 		{
 			if (!checkNetwork())
 				return;
@@ -136,7 +136,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 	// Themes installer/browser
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER))
 	{
-		updateGui->addEntry(_("THEMES"), true, [this]
+		updateGui->addWithDescription(_("THEMES"), _("Install, update or remove themes."), makeArrow(mWindow), [this]
 		{
 			if (!checkNetwork())
 				return;
@@ -148,7 +148,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 	// integration with theBezelProject
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT))
 	{
-		updateGui->addEntry(_("THE BEZEL PROJECT"), true, [this]
+		updateGui->addWithDescription(_("THE BEZEL PROJECT"), _("Install, update or remove bezels."), makeArrow(mWindow), [this]
 		{
 			if (!checkNetwork())
 				return;

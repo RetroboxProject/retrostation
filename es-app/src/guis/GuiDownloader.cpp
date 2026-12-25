@@ -79,10 +79,9 @@ namespace
 	};
 }
 
-GuiDownloader::GuiDownloader(Window* window, const std::string& title, const std::string& subtitle, bool tabbedUI, ContentInstaller::ContentType install, ContentInstaller::ContentType uninstall)
+GuiDownloader::GuiDownloader(Window* window, const std::string& title, bool tabbedUI, ContentInstaller::ContentType install, ContentInstaller::ContentType uninstall)
 	: GuiSettings(window, title, "-----", nullptr, false, tabbedUI), mInstall(install), mUninstall(uninstall)
 {
-	mMenu.setSubTitle(subtitle);
 	mMenu.setUpdateType(ComponentListFlags::UpdateType::UPDATE_ALWAYS);
 
 	ContentInstaller::RegisterNotify(this);
@@ -101,11 +100,31 @@ void GuiDownloader::OnContentInstalled(int contentType, std::string /*contentNam
 
 void GuiDownloader::update(int deltaTime)
 {
-	const Reload what = mReload.exchange(Reload::NOTHING);
-	if (what != Reload::NOTHING)
-		load(what);
+	if (mBusy != nullptr)
+	{
+		mBusy->update(deltaTime);
+		if (!isArriving() && mIsReady())
+		{
+			mBusy.reset();
+			mDone();
+		}
+	}
+	else
+	{
+		const Reload what = mReload.exchange(Reload::NOTHING);
+		if (what != Reload::NOTHING)
+			load(what);
+	}
 
 	GuiSettings::update(deltaTime); // (the last thing: it may be the end of the menu)
+}
+
+void GuiDownloader::render(const Transform4x4f& parentTrans)
+{
+	GuiSettings::render(parentTrans);
+
+	if (mBusy != nullptr && !isArriving() && !isClosing())
+		mBusy->render(parentTrans);
 }
 
 void GuiDownloader::beginList(bool keepCursor)

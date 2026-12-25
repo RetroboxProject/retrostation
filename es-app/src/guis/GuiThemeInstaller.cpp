@@ -3,13 +3,12 @@
 #include "LocaleES.h"
 #include "Settings.h"
 #include "Window.h"
-#include "guis/GuiLoading.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "views/ViewController.h"
 
 GuiThemeInstaller::GuiThemeInstaller(Window* window)
-	: GuiDownloader(window, _("THEMES DOWNLOADER"), _("SELECT THEMES TO INSTALL/REMOVE"), true, ContentInstaller::CONTENT_THEME_INSTALL, ContentInstaller::CONTENT_THEME_UNINSTALL)
+	: GuiDownloader(window, _("THEMES DOWNLOADER"), true, ContentInstaller::CONTENT_THEME_INSTALL, ContentInstaller::CONTENT_THEME_UNINSTALL)
 {
 	addTab(_("All"));
 	addTab(_("Installed"));
@@ -48,13 +47,12 @@ void GuiThemeInstaller::load(Reload what)
 {
 	if (what == Reload::DOWNLOAD)
 	{
-		mWindow->pushGui(new GuiLoading<std::vector<BatoceraTheme>>(mWindow, _("PLEASE WAIT"),
-			[](auto /*gui*/) { return ApiSystem::getInstance()->getBatoceraThemesList(); },
-			[this](std::vector<BatoceraTheme> themes)
+		loadWith<std::vector<BatoceraTheme>>([] { return ApiSystem::getInstance()->getBatoceraThemesList(); },
+			[this](const std::vector<BatoceraTheme>& themes)
 			{
 				mThemes = themes;
 				loadList();
-			}));
+			});
 		return;
 	}
 
