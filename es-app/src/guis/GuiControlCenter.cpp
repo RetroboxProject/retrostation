@@ -3284,7 +3284,7 @@ HelpStyle GuiControlCenter::getHelpStyle()
 	HelpStyle style = GuiComponent::getHelpStyle();
 
 	// the help font follows the window size, which a compositor can oversize
-	style.font = Font::get((int)(mFontText->getSize() * 0.9f), style.font->getPath());
+	style.font = Font::get((int)(mFontText->getSize() * 0.77f), style.font->getPath());
 
 	if (mFitContent)
 	{

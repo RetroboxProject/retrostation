@@ -3,10 +3,11 @@
 #include "resources/Font.h"
 #include "renderers/Renderer.h"
 #include <algorithm>
+#include <cmath>
 
 HelpStyle::HelpStyle()
 {
-	position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.9515f);
+	position = Vector2f(Renderer::getScreenWidth() * 0.012f, Renderer::getScreenHeight() * 0.957f);
 	origin = Vector2f(0.0f, 0.0f);
 	iconColor = 0x777777FF;
 	textColor = 0x777777FF;
@@ -16,7 +17,7 @@ HelpStyle::HelpStyle()
 	font = nullptr;
 
 	if (FONT_SIZE_SMALL != 0)
-		font = Font::get(FONT_SIZE_SMALL, FONT_PATH_CONDENSED);
+		font = Font::get((int)std::round(FONT_SIZE_SMALL * 0.85f), FONT_PATH_CONDENSED);
 }
 
 void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view)

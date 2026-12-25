@@ -86,7 +86,7 @@ namespace UiMetrics
 	inline float titleTop() { return std::max(32.0f, Renderer::getScreenHeight() * 0.055f) * 1.1f; }
 	inline float titleHeight() { return std::round(titleTop() * 0.93f * std::max(1.0f, scale() / 1.25f)); } // (always over the entries)
 	inline float pageTop() { return std::round(titleTop() + titleHeight() + titleTop() * 0.23f); }
-	inline float pageBottom() { return std::round(Renderer::getScreenHeight() * 0.934f); }
+	inline float pageBottom() { return std::round(Renderer::getScreenHeight() * 0.94f); }
 	inline float pageMargin() { return std::floor(Renderer::getScreenWidth() * 0.03f); }
 
 	// What the row of the title has, the same in the pages of the menus and in the other screens: the button to go back, if there is
