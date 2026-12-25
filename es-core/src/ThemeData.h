@@ -383,6 +383,10 @@ public:
 	};
 
 	bool hasView(const std::string& view);
+
+	// The view to use for "view": the same one, but for a "grid" that is only the common part of a custom view that inherits it (alone
+	// it has no grid, and nothing of the games is seen): that custom view
+	std::string usableView(const std::string& view);
 	ThemeView* getView(const std::string& view);
 
 	bool isCustomView(const std::string& view);

@@ -162,7 +162,7 @@ static std::shared_ptr<OptionListComponent<std::string>> addGamelistStyleOption(
 				styles.push_back(*it);
 		}
 
-		auto viewPreference = Settings::getInstance()->getString("GamelistViewStyle");
+		auto viewPreference = theme->usableView(Settings::getInstance()->getString("GamelistViewStyle"));
 		if (!theme->hasView(viewPreference))
 			viewPreference = "automatic";
 
@@ -918,7 +918,7 @@ void GuiMenu::openUISettings()
 			for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
 				styles.push_back(*it);
 
-			auto viewPreference = Settings::getInstance()->getString("GamelistViewStyle");
+			auto viewPreference = theme->usableView(Settings::getInstance()->getString("GamelistViewStyle"));
 			if (!theme->hasView(viewPreference))
 				viewPreference = "automatic";
 

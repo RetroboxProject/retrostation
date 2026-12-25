@@ -2241,6 +2241,24 @@ bool ThemeData::hasView(const std::string& view)
 	return (viewIt != mViews.cend());
 }
 
+std::string ThemeData::usableView(const std::string& view)
+{
+	const auto hasGrid = [](const ThemeView& of)
+	{
+		return std::any_of(of.elements.cbegin(), of.elements.cend(), [](const std::pair<const std::string, ThemeElement>& element) { return element.second.type == "imagegrid"; });
+	};
+
+	const auto grid = mViews.find(view);
+	if (view != "grid" || grid == mViews.cend() || hasGrid(grid->second))
+		return view;
+
+	for (const auto& custom : mViews)
+		if (custom.second.isCustomView && custom.second.baseType == view && hasGrid(custom.second))
+			return custom.first;
+
+	return view;
+}
+
 ThemeData::ThemeView* ThemeData::getView(const std::string& view)
 {
 	auto viewIt = mViews.find(view);
@@ -2727,7 +2745,7 @@ std::vector<std::pair<std::string, std::string>> ThemeData::getViewsOfTheme()
 	std::vector<std::pair<std::string, std::string>> ret;
 	for (auto it = mViews.cbegin(); it != mViews.cend(); ++it)
 	{
-		if (it->first == "menu" || it->first == "system" || it->first == "screen" || it->first == "splash")
+		if (it->first == "menu" || it->first == "system" || it->first == "screen" || it->first == "splash" || usableView(it->first) != it->first)
 			continue;
 
 		ret.emplace_back(it->first, it->second.displayName.empty() ? it->first : it->second.displayName);

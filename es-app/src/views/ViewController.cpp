@@ -1633,6 +1633,7 @@ std::shared_ptr<IGameListView> ViewController::getGameListView(SystemData* syste
 			viewPreference = defaultView;
 	}
 
+	viewPreference = system->getTheme()->usableView(viewPreference);
 	if (system->getTheme()->isCustomView(viewPreference))
 	{
 		auto baseClass = system->getTheme()->getCustomViewBaseType(viewPreference);

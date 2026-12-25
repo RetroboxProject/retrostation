@@ -225,7 +225,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			styles.push_back(*it);
 	}
 
-	std::string viewMode = system->getSystemViewMode();
+	std::string viewMode = system->getTheme()->usableView(system->getSystemViewMode());
 
 	bool found = false;
 	for (auto it = styles.cbegin(); it != styles.cend(); it++)
