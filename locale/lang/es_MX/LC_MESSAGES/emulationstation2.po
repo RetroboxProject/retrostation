@@ -2527,6 +2527,9 @@ msgstr ""
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "¿REALMENTE DESEAS ACTUALIZAR LAS LISTAS DE JUEGOS?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "ACCESO RÁPIDO"
 
@@ -5565,6 +5568,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Cargando las listas de juegos"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Veces jugado"

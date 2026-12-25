@@ -2562,6 +2562,9 @@ msgstr "SCRAPER LÄUFT GERADE. MÖCHTEST DU DIESEN VORGANG STOPPEN?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "SPIELELISTEN WIRKLICH UPDATEN?"
 
+msgid "GO TO HOME"
+msgstr "ZU HOME"
+
 msgid "QUICK ACCESS"
 msgstr "SCHNELLZUGRIFF"
 
@@ -5664,6 +5667,9 @@ msgstr "DIE APP KONNTE NICHT GESTARTET WERDEN"
 
 msgid "Loading gamelists"
 msgstr "Lade Spielelisten"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Anzahl der Spielaufrufe"

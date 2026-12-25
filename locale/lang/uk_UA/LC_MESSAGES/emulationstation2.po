@@ -2528,6 +2528,9 @@ msgstr "СКРЕЙПЕР ПРАЦЮЄ. ЗУПИНИТИ ЙОГО?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ТОЧНО ОНОВИТИ СПИСКИ ІГОР?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "ШВИДКИЙ ДОСТУП"
 
@@ -5553,6 +5556,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Завантаження списків ігор"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Кількість запусків"

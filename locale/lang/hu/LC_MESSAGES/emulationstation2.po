@@ -2528,6 +2528,9 @@ msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "TÉNYLEG FRISSÍTSE A JÁTÉKLISTÁKAT?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "GYORS ELÉRÉS"
 
@@ -5548,6 +5551,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Játéklista betöltése"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Játszott idő"

@@ -2551,6 +2551,9 @@ msgstr "UN SCRAPE EST EN COURS. VEUX-TU L’INTERROMPRE ?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "VEUX-TU VRAIMENT METTRE À JOUR LES LISTES DES JEUX ?"
 
+msgid "GO TO HOME"
+msgstr "ALLER À HOME"
+
 msgid "QUICK ACCESS"
 msgstr "ACCÈS RAPIDE"
 
@@ -5629,6 +5632,9 @@ msgstr "IMPOSSIBLE D’OUVRIR L’APPLICATION"
 
 msgid "Loading gamelists"
 msgstr "Chargement des listes de jeux"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Nombre de parties"

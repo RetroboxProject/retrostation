@@ -2524,6 +2524,9 @@ msgstr "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "REALLY UPDATE GAMELISTS?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "QUICK ACCESS"
 
@@ -5517,6 +5520,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Loading gamelists"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Times played"

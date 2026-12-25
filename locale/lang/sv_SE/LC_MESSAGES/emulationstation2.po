@@ -2528,6 +2528,9 @@ msgstr "SKRAPNING PÅGÅR. VILL DU STOPPA DEN?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "VERKLIGEN UPPDATERA SPELLISTOR?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "SNABB ÅTKOMST"
 
@@ -5538,6 +5541,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Laddar spellistor"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Spelade tider"

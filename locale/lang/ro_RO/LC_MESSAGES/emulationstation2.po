@@ -2528,6 +2528,9 @@ msgstr "PRELUAREA INFORMAȚIILOR ESTE ÎN CURS. DOREȘTI SĂ O OPREȘTI?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "DOREȘTI ACTUALIZAREA LISTELOR DE JOCURI?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "ACCES RAPID"
 
@@ -5557,6 +5560,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Se încarcă listele de jocuri"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Număr partide jucate"

@@ -2553,6 +2553,9 @@ msgstr "S’ESTÀ OBTENINT INFORMACIÓ DELS JOCS. VOLS PARAR EL PROCÉS?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "REALMENT VOLS ACTUALITZAR LES LLISTES DE JOCS?"
 
+msgid "GO TO HOME"
+msgstr "VES A HOME"
+
 msgid "QUICK ACCESS"
 msgstr "ACCÈS RÀPID"
 
@@ -5619,6 +5622,9 @@ msgstr "NO S'HA POGUT OBRIR L'APLICACIÓ"
 
 msgid "Loading gamelists"
 msgstr "Carregant llistes de jocs"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Nombre de vegades que s'ha jugat"

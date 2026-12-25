@@ -2519,6 +2519,9 @@ msgstr "搜刮器正在執行中。您要終止它嗎？"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "確定要更新遊戲清單嗎？"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "快速存取"
 
@@ -5492,6 +5495,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "正在載入遊戲清單"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "遊戲執行次數"

@@ -2546,6 +2546,9 @@ msgstr "ДАННЫЕ ЗАГРУЖАЮТСЯ. ОСТАНОВИТЬ?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ТОЧНО ОБНОВИТЬ СПИСОК ИГР?"
 
+msgid "GO TO HOME"
+msgstr "ПЕРЕЙТИ В HOME"
+
 msgid "QUICK ACCESS"
 msgstr "БЫСТРЫЙ ДОСТУП"
 
@@ -5590,6 +5593,9 @@ msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ ПРИЛОЖЕНИЕ"
 
 msgid "Loading gamelists"
 msgstr "Загрузка списка игр"
+
+msgid "TERMINAL"
+msgstr "ТЕРМИНАЛ"
 
 msgid "Times played"
 msgstr "Сыграно раз"

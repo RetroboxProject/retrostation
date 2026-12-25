@@ -2516,6 +2516,9 @@ msgstr ""
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr ""
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "גישה מהירה "
 
@@ -5482,6 +5485,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "טוען רשימת משחקים"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr ""

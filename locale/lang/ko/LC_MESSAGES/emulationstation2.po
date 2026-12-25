@@ -2523,6 +2523,9 @@ msgstr "스크랩 실행중입니다. 중지할까요?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "정말 게임목록을 업데이트할까요?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "빠른 연결"
 
@@ -5517,6 +5520,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "게임목록 불러오는 중"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "플레이 시간"

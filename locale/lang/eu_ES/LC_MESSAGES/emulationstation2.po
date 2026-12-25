@@ -2545,6 +2545,9 @@ msgstr "DATU-BILTZAILEA MARTXAN DAGO. GELDITU NAHI DUZU?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENETAN EGUNERATU JOKO-ZERRENDAK?"
 
+msgid "GO TO HOME"
+msgstr "JOAN HOMERA"
+
 msgid "QUICK ACCESS"
 msgstr "SARBIDE AZKARRA"
 
@@ -5626,6 +5629,9 @@ msgstr "EZIN IZAN DA APLIKAZIOA IREKI"
 
 msgid "Loading gamelists"
 msgstr "Joko-zerrendak kargatzen"
+
+msgid "TERMINAL"
+msgstr "TERMINALA"
 
 msgid "Times played"
 msgstr "Zenbat aldiz jokatua"

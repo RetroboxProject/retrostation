@@ -2563,6 +2563,9 @@ msgstr "الجالِب يعمل حالياً. أترغب في إيقافه؟"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "أترغب حقا في تحديث قائمة الألعاب؟"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "الوصول السريع"
 
@@ -5566,6 +5569,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "تحميل قائمة الألعاب"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "مرات اللعب"

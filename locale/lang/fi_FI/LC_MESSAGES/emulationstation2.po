@@ -2520,6 +2520,9 @@ msgstr ""
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr ""
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr ""
 
@@ -5513,6 +5516,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Ladataan pelilistaa"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Kertoja pelattu"

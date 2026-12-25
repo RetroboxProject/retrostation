@@ -2523,6 +2523,9 @@ msgstr "SKRAPING KJØRER. VIL DU STOPPE DET?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "VIRKELIG OPPDATERE SPILLLISTER?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "RASK TILGANG"
 
@@ -5520,6 +5523,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Oppdaterer spillliste"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Ganger spilt"

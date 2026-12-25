@@ -2517,6 +2517,9 @@ msgstr "Ο SCRAPER ΤΡΕΧΕΙ. ΘΕΛΕΤΕ ΝΑ ΣΤΑΜΑΤΗΣΕΙ?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ΝΑ ΓΙΝΕΙ ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΧΝΙΔΙΩΝ?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "ΓΡΗΓΟΡΗ ΠΡΟΣΒΑΣΗ"
 
@@ -5507,6 +5510,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Φορτωση λιστων παιχνιδιων"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Φορες που παιχτηκε"

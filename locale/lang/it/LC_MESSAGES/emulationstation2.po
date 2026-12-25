@@ -2545,6 +2545,9 @@ msgstr "SCRAPER IN ESECUZIONE. VUOI FERMARLO ORA?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "VUOI AGGIORNARE LA LISTA?"
 
+msgid "GO TO HOME"
+msgstr "VAI A HOME"
+
 msgid "QUICK ACCESS"
 msgstr "ACCESSO RAPIDO"
 
@@ -5600,6 +5603,9 @@ msgstr "IMPOSSIBILE APRIRE L'APPLICAZIONE"
 
 msgid "Loading gamelists"
 msgstr "Caricamento liste giochi"
+
+msgid "TERMINAL"
+msgstr "TERMINALE"
 
 msgid "Times played"
 msgstr "Numero partite"

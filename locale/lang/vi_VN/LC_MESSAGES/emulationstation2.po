@@ -2526,6 +2526,9 @@ msgstr "TRÌNH LẤY DỮ LIỆU ĐANG CHẠY. BẠN CÓ MUỐN DỪNG LẠI KH�
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "CẬP NHẬT DANH SÁCH TRÒ CHƠI?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "TRUY CẬP NHANH"
 
@@ -5528,6 +5531,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Đang nạp danh sách trò chơi"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Số lần chơi"

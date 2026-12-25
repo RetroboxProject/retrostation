@@ -2520,6 +2520,9 @@ msgstr ""
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr ""
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr ""
 
@@ -5479,6 +5482,9 @@ msgid "THE APP COULD NOT BE STARTED"
 msgstr ""
 
 msgid "Loading gamelists"
+msgstr ""
+
+msgid "TERMINAL"
 msgstr ""
 
 msgid "Times played"

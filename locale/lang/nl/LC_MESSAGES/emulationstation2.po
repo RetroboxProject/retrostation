@@ -2554,6 +2554,9 @@ msgstr "DE SCRAPER IS BEZIG. WIL JE DIT STOPPEN?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "WIL JE ECHT DE SPELLIJSTEN UPDATEN?"
 
+msgid "GO TO HOME"
+msgstr "NAAR HOME"
+
 msgid "QUICK ACCESS"
 msgstr "SNELLE TOEGANG"
 
@@ -5638,6 +5641,9 @@ msgstr "DE APP KON NIET WORDEN GESTART"
 
 msgid "Loading gamelists"
 msgstr "Spellijsten worden geladen"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Aantal keer gespeeld"

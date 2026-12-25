@@ -2530,6 +2530,9 @@ msgstr "Vyhľadávač beží. Chcete ho zastaviť?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "Naozaj aktualizovať zoznamy hier?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "Rýchly prístup"
 
@@ -5527,6 +5530,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Načítavam zoznamy hier"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Počet hraní"

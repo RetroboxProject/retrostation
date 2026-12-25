@@ -2523,6 +2523,9 @@ msgstr "VYHLEDAVAČ JE SPUŠTĚN. CHCETE HO ZASTAVIT?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "OPRAVDU AKTUALIZOVAT SEZNAMY HER?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "RYCHLÝ PŘÍSTUP"
 
@@ -5527,6 +5530,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Načítání seznamu her"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Přehrané časy"

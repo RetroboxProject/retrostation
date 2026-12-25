@@ -2534,6 +2534,9 @@ msgstr "スクレイプが実行されています。中止しますか?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ゲームリストを更新しますか？"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "クイック アクセス"
 
@@ -5556,6 +5559,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "ゲームリストを読み込んでいます"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "プレイ回数"

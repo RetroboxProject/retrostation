@@ -2547,6 +2547,9 @@ msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "OYUN LİSTESİ GÜNCELLENSİN Mİ?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "HIZLI ERİŞİM"
 
@@ -5583,6 +5586,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Oyun listeleri yükleniyor"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Oynanan zaman"

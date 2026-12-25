@@ -2521,6 +2521,9 @@ msgstr "抓取工具正在运行，是否停止？"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "确定更新游戏列表吗?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "快速进入"
 
@@ -5497,6 +5500,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "正在加载游戏列表"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "游玩次数"

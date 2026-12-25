@@ -2559,6 +2559,9 @@ msgstr "PROCURA EM EXECUÇÃO. QUERES INTERROMPÊ-LA?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "QUERES ATUALIZAR A LISTA DE JOGOS?"
 
+msgid "GO TO HOME"
+msgstr "IR PARA O HOME"
+
 msgid "QUICK ACCESS"
 msgstr "ACESSO RÁPIDO"
 
@@ -5624,6 +5627,9 @@ msgstr "NÃO FOI POSSÍVEL ABRIR A APLICAÇÃO"
 
 msgid "Loading gamelists"
 msgstr "Carregar lista de jogos"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Número de partidas"

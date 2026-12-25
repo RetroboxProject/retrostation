@@ -2547,6 +2547,9 @@ msgstr "SCRAPE JEST W TRAKCIE DZIAŁANIA. CZY CHCESZ GO ZATRZYMAĆ?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "ZAKTUALIZOWAĆ LISTY GIER?"
 
+msgid "GO TO HOME"
+msgstr "PRZEJDŹ DO HOME"
+
 msgid "QUICK ACCESS"
 msgstr "SZYBKI DOSTĘP"
 
@@ -5599,6 +5602,9 @@ msgstr "NIE UDAŁO SIĘ URUCHOMIĆ APLIKACJI"
 
 msgid "Loading gamelists"
 msgstr "Wczytywanie list gier"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Rozegrano razy"

@@ -2527,6 +2527,9 @@ msgstr "SCRAPER SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "BENERAN UPDATE LISTGAME?"
 
+msgid "GO TO HOME"
+msgstr ""
+
 msgid "QUICK ACCESS"
 msgstr "AKSES CEPAT"
 
@@ -5528,6 +5531,9 @@ msgstr ""
 
 msgid "Loading gamelists"
 msgstr "Memuat listgame"
+
+msgid "TERMINAL"
+msgstr ""
 
 msgid "Times played"
 msgstr "Waktu bermain"

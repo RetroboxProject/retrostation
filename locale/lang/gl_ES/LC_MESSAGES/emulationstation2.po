@@ -2545,6 +2545,9 @@ msgstr "ESTASE AUDITANDO. QUERES DETELO PROCESO?"
 msgid "REALLY UPDATE GAMELISTS?"
 msgstr "QUERES ACTUALIZAR AS LISTAS DE XOGOS?"
 
+msgid "GO TO HOME"
+msgstr "IR A HOME"
+
 msgid "QUICK ACCESS"
 msgstr "ACCESO RAPIDO"
 
@@ -5600,6 +5603,9 @@ msgstr "NON SE PUIDO ABRIR A APLICACIÓN"
 
 msgid "Loading gamelists"
 msgstr "Cargando listas de xogos"
+
+msgid "TERMINAL"
+msgstr "TERMINAL"
 
 msgid "Times played"
 msgstr "Veces xogado"
