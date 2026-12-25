@@ -812,8 +812,11 @@ void Window::render()
 	// draw only bottom and top of GuiStack (if they are different)
 	if (mGuiStack.size())
 	{
-		auto& bottom = mGuiStack.front();
 		auto& top = mGuiStack.back();
+
+		// a page of the menus takes the whole screen: what is seen while it slides is the one that it comes from, as it is
+		const bool page = mGuiStack.size() > 1 && top->isPage();
+		auto& bottom = page ? mGuiStack[mGuiStack.size() - 2] : mGuiStack.front();
 
 		auto menuBackground = ThemeData::getMenuTheme()->Background;
 
@@ -843,8 +846,11 @@ void Window::render()
 						middle->render(transform);
 				}
 
-				mBackgroundOverlay->render(transform);
-				renderMenuBackgroundShader();
+				if (!page)
+				{
+					mBackgroundOverlay->render(transform);
+					renderMenuBackgroundShader();
+				}
 
 				top->render(transform);
 			}
