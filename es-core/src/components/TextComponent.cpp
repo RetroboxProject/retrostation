@@ -343,7 +343,7 @@ void TextComponent::onTextChanged()
 		if (mMultiline == MultiLineType::SINGLELINE)
 			mSize[1] = mFont->getHeight() + mPadding.y() + mPadding.w();
 		else
-			mSize[1] = mFont->sizeWrappedText(mUppercase ? Utils::String::toUpper(mText) : mText, getSize().x(), mLineSpacing).y() + mPadding.y() + mPadding.w();
+			mSize[1] = mFont->sizeWrappedText(mUppercase ? Utils::String::toUpper(mText) : mText, mSize.x() - mPadding.x() - mPadding.z(), mLineSpacing).y() + mPadding.y() + mPadding.w();
 	}
 }
 
