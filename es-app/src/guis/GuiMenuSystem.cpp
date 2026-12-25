@@ -1880,6 +1880,9 @@ void GuiMenu::openSystemSettings()
 	addDisplaySettings(s);
 	addBrightnessSettings(s);
 
+	s->addGroup(_("SOUND"));
+	addSystemSoundSettings(s, true);
+
 	s->addGroup(_("TIME AND LANGUAGE"));
 	s->addEntry(_("DATE AND TIME"), true, [window] { openDateSettings(window); }, ":/icons/calendar-fill.svg");
 	addSystemLanguageSettings(s);

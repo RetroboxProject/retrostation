@@ -3212,9 +3212,6 @@ msgstr "خطأ في إعدادات الواي فاي"
 msgid "VOLUME"
 msgstr "مستوى الصوت"
 
-msgid "SYSTEM VOLUME"
-msgstr "مستوى صوت النظام"
-
 msgid "MUSIC VOLUME"
 msgstr "مستوى صوت الموسيقى"
 
@@ -3262,6 +3259,9 @@ msgstr "تفعيل أصوات التنقل"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "تفعيل صوت فيديو المعاينة"
+
+msgid "SYSTEM VOLUME"
+msgstr "مستوى صوت النظام"
 
 msgid "AUDIO OUTPUT"
 msgstr "مخرج الصوت"
@@ -3779,6 +3779,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

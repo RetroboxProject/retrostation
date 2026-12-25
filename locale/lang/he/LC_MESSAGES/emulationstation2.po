@@ -3159,9 +3159,6 @@ msgstr "שגיאה בתצורת WI-FI"
 msgid "VOLUME"
 msgstr "עוצמת שמע"
 
-msgid "SYSTEM VOLUME"
-msgstr "עוצמת שמע של מערכת"
-
 msgid "MUSIC VOLUME"
 msgstr "עוצמת שמע של מוזיקה"
 
@@ -3209,6 +3206,9 @@ msgstr "הוך צלילי ניווט לפעילים"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr ""
+
+msgid "SYSTEM VOLUME"
+msgstr "עוצמת שמע של מערכת"
 
 msgid "AUDIO OUTPUT"
 msgstr "פלט שמע"
@@ -3713,6 +3713,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

@@ -50,6 +50,7 @@ Requires:       font(notosans)
 Recommends:     bluez
 Recommends:     NetworkManager
 Recommends:     NetworkManager-wifi
+Recommends:     pulseaudio-utils
 Provides:       retrobox-emulationstation = %{version}-%{release}
 Obsoletes:      retrobox-emulationstation
 

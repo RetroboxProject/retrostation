@@ -91,7 +91,6 @@ static std::string findSevenZip()
 #define script_systems "batocera-systems"; // --filter
 #define script_suport "batocera-support";
 #define script_gameforce "batocera-gameforce"; // buttonColorLed X, powerLed X
-#define script_audio "batocera-audio"; // list, list-profiles, get-profile, set-profile 'X', get, set 'X'
 #define script_bezelproject "batocera-es-thebezelproject"; // list, install X, remove X
 #define script_format "batocera-format"; // listDisks, listFstypes
 #define script_store "batocera-store"; // list, update, refresh, clean-all, install "X", remove "X"
@@ -979,108 +978,6 @@ std::string ApiSystem::getRootPassword()
 std::vector<std::string> ApiSystem::getAvailableVideoOutputDevices() 
 {
 	return executeEnumerationScript("batocera-config lsoutputs");
-}
-
-std::vector<std::string> ApiSystem::getAvailableAudioOutputDevices() 
-{
-#if WIN32
-	std::vector<std::string> res;
-	res.push_back("auto");
-	return res;
-#endif
-
-	return executeEnumerationScript("batocera-audio list");
-}
-
-std::string ApiSystem::getCurrentAudioOutputDevice() 
-{
-#if WIN32
-	return "auto";
-#endif
-
-	LOG(LogDebug) << "ApiSystem::getCurrentAudioOutputDevice";
-
-	std::ostringstream oss;
-	oss << "batocera-audio get";
-	FILE *pipe = popen(oss.str().c_str(), "r");
-	char line[1024];
-
-	if (pipe == NULL)
-		return "";	
-
-	if (fgets(line, 1024, pipe)) 
-	{
-		strtok(line, "\n");
-		pclose(pipe);
-		return std::string(line);
-	}
-
-	return "";
-}
-
-bool ApiSystem::setAudioOutputDevice(std::string selected) 
-{
-	LOG(LogDebug) << "ApiSystem::setAudioOutputDevice";
-
-	std::ostringstream oss;
-
-	oss << "batocera-audio set" << " '" << selected << "'";
-	int exitcode = system(oss.str().c_str());
-
-	Sound::get(":/checksound.ogg")->play();
-
-	return exitcode == 0;
-}
-
-std::vector<std::string> ApiSystem::getAvailableAudioOutputProfiles()
-{
-#if WIN32
-	std::vector<std::string> res;
-	res.push_back("auto");
-	return res;
-#endif
-
-	return executeEnumerationScript("batocera-audio list-profiles");
-}
-
-std::string ApiSystem::getCurrentAudioOutputProfile() 
-{
-#if WIN32
-	return "auto";
-#endif
-
-	LOG(LogDebug) << "ApiSystem::getCurrentAudioOutputProfile";
-
-	std::ostringstream oss;
-	oss << "batocera-audio get-profile";
-	FILE *pipe = popen(oss.str().c_str(), "r");
-	char line[1024];
-
-	if (pipe == NULL)
-		return "";	
-
-	if (fgets(line, 1024, pipe)) 
-	{
-		strtok(line, "\n");
-		pclose(pipe);
-		return std::string(line);
-	}
-
-	return "";
-}
-
-bool ApiSystem::setAudioOutputProfile(std::string selected) 
-{
-	LOG(LogDebug) << "ApiSystem::setAudioOutputProfile";
-
-	std::ostringstream oss;
-
-	oss << "batocera-audio set-profile" << " '" << selected << "'";
-	int exitcode = system(oss.str().c_str());
-	
-	Sound::get(":/checksound.ogg")->play();
-
-	return exitcode == 0;
 }
 
 std::string ApiSystem::getUpdateUrl()
@@ -2323,9 +2220,6 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		break;
 	case ApiSystem::TIMEZONES:
 		return hasConsoleSettings();
-	case ApiSystem::AUDIODEVICE:
-		executables.push_back("batocera-audio");
-		break;		
 	case ApiSystem::BACKUP:
 		executables.push_back("batocera-sync");
 		break;

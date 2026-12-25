@@ -172,7 +172,6 @@ public:
 		PADSINFO = 17,
 		BATOCERAPREGAMELISTSHOOK = 18,
 		TIMEZONES = 19,
-		AUDIODEVICE = 20,
 		BACKUP = 21,
 		INSTALL = 22,
 		SUPPORTFILE = 23,
@@ -321,14 +320,6 @@ public:
 	bool setButtonColorR36Ultra(const std::string& basic_string);
 
 	bool setPowerLedR36(const std::string& basic_string);
-
-    /* audio card */
-    bool setAudioOutputDevice(std::string device);
-    std::vector<std::string> getAvailableAudioOutputDevices();
-    std::string getCurrentAudioOutputDevice();
-    bool setAudioOutputProfile(std::string profile);
-    std::vector<std::string> getAvailableAudioOutputProfiles();
-    std::string getCurrentAudioOutputProfile();
 
     /* video output */
     std::vector<std::string> getAvailableVideoOutputDevices();

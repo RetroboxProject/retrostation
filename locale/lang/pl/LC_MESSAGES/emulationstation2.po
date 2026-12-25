@@ -3200,9 +3200,6 @@ msgstr "BŁĄD KONFIGURACJI WI-FI"
 msgid "VOLUME"
 msgstr "GŁOŚNOŚĆ"
 
-msgid "SYSTEM VOLUME"
-msgstr "GŁOŚNOŚĆ SYSTEMOWA"
-
 msgid "MUSIC VOLUME"
 msgstr "GŁOŚNOŚĆ MUZYKI"
 
@@ -3250,6 +3247,9 @@ msgstr "WŁĄCZ DŹWIĘKI NAWIGACJI"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "WŁĄCZ DŹWIĘK WIDEO"
+
+msgid "SYSTEM VOLUME"
+msgstr "GŁOŚNOŚĆ SYSTEMOWA"
 
 msgid "AUDIO OUTPUT"
 msgstr "WYJŚCIE AUDIO"
@@ -3790,6 +3790,9 @@ msgstr "SKONFIGURUJ Z TELEFONU"
 
 msgid "SCREEN"
 msgstr "EKRAN"
+
+msgid "SOUND"
+msgstr "DŹWIĘK"
 
 msgid "TIME AND LANGUAGE"
 msgstr "CZAS I JĘZYK"

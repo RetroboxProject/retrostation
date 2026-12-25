@@ -3163,9 +3163,6 @@ msgstr "ΣΦΑΛΜΑ ΔΙΜΟΡΦΩΣΗΣ ΑΣΥΡΜΑΤΗΣ ΣΥΝΔΕΣΗΣ"
 msgid "VOLUME"
 msgstr "ΕΝΤΑΣΗ"
 
-msgid "SYSTEM VOLUME"
-msgstr "ΕΝΤΑΣΗ ΣΥΣΤΗΜΑΤΟΣ"
-
 msgid "MUSIC VOLUME"
 msgstr "ΕΝΤΑΣΗ ΜΟΥΣΙΚΗΣ"
 
@@ -3213,6 +3210,9 @@ msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΠΛΟΗΓΗΣΗΣ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΗΧΩΝ ΒΙΝΤΕΟ"
+
+msgid "SYSTEM VOLUME"
+msgstr "ΕΝΤΑΣΗ ΣΥΣΤΗΜΑΤΟΣ"
 
 msgid "AUDIO OUTPUT"
 msgstr "ΕΞΟΔΟΣ ΗΧΟΥ"
@@ -3722,6 +3722,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

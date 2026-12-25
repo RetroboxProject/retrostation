@@ -3183,9 +3183,6 @@ msgstr "EROARE DE CONFIGURARE WI-FI"
 msgid "VOLUME"
 msgstr "VOLUM"
 
-msgid "SYSTEM VOLUME"
-msgstr "VOLUM SISTEM"
-
 msgid "MUSIC VOLUME"
 msgstr "VOLUM MUZICĂ"
 
@@ -3233,6 +3230,9 @@ msgstr "ACTIVEAZĂ SUNETELE ÎN NAVIGARE"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ACTIVEAZĂ PREVIZUALIZARE VIDEO CU SUNET"
+
+msgid "SYSTEM VOLUME"
+msgstr "VOLUM SISTEM"
 
 msgid "AUDIO OUTPUT"
 msgstr "IEȘIRE AUDIO"
@@ -3766,6 +3766,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

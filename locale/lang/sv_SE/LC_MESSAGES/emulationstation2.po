@@ -3180,9 +3180,6 @@ msgstr "FEL I WI-FI-KONFIGURATIONEN"
 msgid "VOLUME"
 msgstr "VOLYM"
 
-msgid "SYSTEM VOLUME"
-msgstr "SYSTEMVOLYM"
-
 msgid "MUSIC VOLUME"
 msgstr "MUSIK VOLYM"
 
@@ -3230,6 +3227,9 @@ msgstr "AKTIVERA NAVIGATIONSLJUD"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "AKTIVERA FÖRHANDSGRANSKNING AV VIDEO LJUD"
+
+msgid "SYSTEM VOLUME"
+msgstr "SYSTEMVOLYM"
 
 msgid "AUDIO OUTPUT"
 msgstr "AUDIO-UTGÅNG"
@@ -3754,6 +3754,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

@@ -3167,9 +3167,6 @@ msgstr "WI-FI 구성 오류"
 msgid "VOLUME"
 msgstr "볼륨"
 
-msgid "SYSTEM VOLUME"
-msgstr "시스템 볼륨"
-
 msgid "MUSIC VOLUME"
 msgstr "음악 볼륨"
 
@@ -3217,6 +3214,9 @@ msgstr "탐색 사운드 활성화"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "비디오 미리보기 오디오 활성화"
+
+msgid "SYSTEM VOLUME"
+msgstr "시스템 볼륨"
 
 msgid "AUDIO OUTPUT"
 msgstr "오디오 출력"
@@ -3737,6 +3737,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

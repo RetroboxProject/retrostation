@@ -673,6 +673,10 @@ private:
 		const T initial = firstSelected;
 		const T current = hasSelection() ? getSelected() : initial;
 
+		// (nobody chooses anything here)
+		auto callback = mSelectedChangedCallback;
+		mSelectedChangedCallback = nullptr;
+
 		mEntries.clear();
 		firstSelected = T();
 		fill(this, result);
@@ -696,6 +700,7 @@ private:
 			selectFirstItem();
 
 		onSelectedChanged();
+		mSelectedChangedCallback = callback;
 	}
 
 	void onSelectedChanged()

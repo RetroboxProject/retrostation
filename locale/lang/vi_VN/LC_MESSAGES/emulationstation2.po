@@ -3177,9 +3177,6 @@ msgstr "LỖI CẤU HÌNH WI-FI"
 msgid "VOLUME"
 msgstr "ÂM LƯỢNG"
 
-msgid "SYSTEM VOLUME"
-msgstr "ÂM LƯỢNG HỆ THỐNG"
-
 msgid "MUSIC VOLUME"
 msgstr "ÂM LƯỢNG NHẠC"
 
@@ -3227,6 +3224,9 @@ msgstr "BẬT ĐIỀU HƯỚNG ÂM THANH"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "BẬT NGHE TRƯỚC ÂM THANH VIDEO"
+
+msgid "SYSTEM VOLUME"
+msgstr "ÂM LƯỢNG HỆ THỐNG"
 
 msgid "AUDIO OUTPUT"
 msgstr "ĐẦU RA ÂM THANH"
@@ -3745,6 +3745,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

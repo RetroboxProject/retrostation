@@ -3151,9 +3151,6 @@ msgstr "WI-FI KONFIGURASJONSFEIL"
 msgid "VOLUME"
 msgstr ""
 
-msgid "SYSTEM VOLUME"
-msgstr "SYSTEM VOLUM"
-
 msgid "MUSIC VOLUME"
 msgstr ""
 
@@ -3201,6 +3198,9 @@ msgstr ""
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr ""
+
+msgid "SYSTEM VOLUME"
+msgstr "SYSTEM VOLUM"
 
 msgid "AUDIO OUTPUT"
 msgstr ""
@@ -3705,6 +3705,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

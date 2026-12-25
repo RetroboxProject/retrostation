@@ -68,7 +68,7 @@ Priority: optional
 Architecture: ${ARCH}
 Maintainer: Retrobox Project <noreply@users.noreply.github.com>
 Depends: ${DEPENDS}
-Recommends: bluez, network-manager
+Recommends: bluez, network-manager, pulseaudio-utils
 Provides: ${REPLACES_PKG}
 Conflicts: ${REPLACES_PKG}
 Replaces: ${REPLACES_PKG}

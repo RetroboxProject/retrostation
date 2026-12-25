@@ -3180,9 +3180,6 @@ msgstr "Chyba konfigurácie Wi-Fi"
 msgid "VOLUME"
 msgstr "Hlasitosť"
 
-msgid "SYSTEM VOLUME"
-msgstr "Systémová hlasitosť"
-
 msgid "MUSIC VOLUME"
 msgstr "Hlasitosť hudby"
 
@@ -3230,6 +3227,9 @@ msgstr "Povoliť zvuky navigácie"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "Povoliť zvuk pri video náhľade"
+
+msgid "SYSTEM VOLUME"
+msgstr "Systémová hlasitosť"
 
 msgid "AUDIO OUTPUT"
 msgstr "Zvukový výstup"
@@ -3745,6 +3745,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

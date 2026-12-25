@@ -3185,9 +3185,6 @@ msgstr "ПОМИЛКА НАЛАШТУВАННЯ WI-FI"
 msgid "VOLUME"
 msgstr "ГУЧНІСТЬ"
 
-msgid "SYSTEM VOLUME"
-msgstr "ГУЧНІСТЬ СИСТЕМИ"
-
 msgid "MUSIC VOLUME"
 msgstr "ГУЧНІСТЬ МУЗИКИ"
 
@@ -3235,6 +3232,9 @@ msgstr "УВІМКНУТИ ЗВУКИ НАВІГАЦІЇ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "УВІМКНУТИ ЗВУК ПОПЕРЕДНЬОГО ПЕРЕГЛЯДУ ВІДЕО"
+
+msgid "SYSTEM VOLUME"
+msgstr "ГУЧНІСТЬ СИСТЕМИ"
 
 msgid "AUDIO OUTPUT"
 msgstr "АУДІОВИХІД"
@@ -3762,6 +3762,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

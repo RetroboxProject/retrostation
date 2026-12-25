@@ -3158,9 +3158,6 @@ msgstr ""
 msgid "VOLUME"
 msgstr ""
 
-msgid "SYSTEM VOLUME"
-msgstr ""
-
 msgid "MUSIC VOLUME"
 msgstr ""
 
@@ -3207,6 +3204,9 @@ msgid "ENABLE NAVIGATION SOUNDS"
 msgstr ""
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
+msgstr ""
+
+msgid "SYSTEM VOLUME"
 msgstr ""
 
 msgid "AUDIO OUTPUT"
@@ -3712,6 +3712,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

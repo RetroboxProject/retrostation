@@ -70,6 +70,7 @@
 #include "guis/GuiKeyMappingEditor.h"
 #include "Gamelist.h"
 #include "TextToSpeech.h"
+#include "AudioSetup.h"
 #include "Paths.h"
 #include <set>
 
@@ -93,24 +94,12 @@ void GuiMenu::openSoundSettings()
 {
 	auto s = new GuiSettings(mWindow, _("SOUND SETTINGS").c_str());
 
+	s->addGroup(_("VOLUME"));
+	if (!ApiSystem::getInstance()->hasConsoleSettings()) // (they are in the ones of the system)
+		addSystemSoundSettings(s, false);
+
 	if (VolumeControl::getInstance()->isAvailable())
 	{
-		s->addGroup(_("VOLUME"));
-
-		// volume
-		auto volume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
-		volume->setValue((float)VolumeControl::getInstance()->getVolume());
-		volume->setOnValueChanged([](const float &newVal) { VolumeControl::getInstance()->setVolume((int)Math::round(newVal)); });
-		s->addWithLabel(_("SYSTEM VOLUME"), volume);
-		s->addSaveFunc([this, volume]
-		{
-			VolumeControl::getInstance()->setVolume((int)Math::round(volume->getValue()));
-#if !WIN32
-			SystemConf::getInstance()->set("audio.volume", std::to_string((int)round(volume->getValue())));
-#endif
-		});
-
-
 		// Music Volume
 		auto musicVolume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
 		musicVolume->setValue(Settings::getInstance()->getInt("MusicVolume"));
@@ -119,8 +108,6 @@ void GuiMenu::openSoundSettings()
 
 		s->addSwitch(_("SHOW OVERLAY WHEN VOLUME CHANGES"), "VolumePopup", true);
 	}
-
-	addAudioSettings(s);
 
 	s->addGroup(_("MUSIC"));
 
@@ -224,128 +211,73 @@ void GuiMenu::openSoundSettings()
 	mWindow->pushGui(s);
 }
 
-void GuiMenu::addAudioSettings(GuiSettings* s)
+// The volume of the system, and where it sounds
+void GuiMenu::addSystemSoundSettings(GuiSettings* s, bool icons)
 {
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::AUDIODEVICE))
+	std::shared_ptr<SliderComponent> volume;
+	if (VolumeControl::getInstance()->isAvailable())
 	{
+		volume = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
+		volume->setValue((float)VolumeControl::getInstance()->getVolume());
+		volume->setOnValueChanged([](const float &newVal) { VolumeControl::getInstance()->setVolume((int)Math::round(newVal)); });
+		s->addWithLabel(_("SYSTEM VOLUME"), volume, false, nullptr, icons ? ":/icons/volume-up-fill.svg" : "");
+		s->addSaveFunc([volume]
 		{
-			// audio device
-			auto optionsAudio = std::make_shared<OptionListComponent<std::string> >(mWindow, _("AUDIO OUTPUT"), false);
-
-			std::string selectedAudio = SystemConf::getInstance()->get("audio.device");
-			if (selectedAudio.empty())
-				selectedAudio = "auto";
-
-			auto fillAudio = [selectedAudio](OptionListComponent<std::string>* list, const std::vector<std::string>& availableAudio)
-			{
-				bool afound = false;
-				for (auto it = availableAudio.begin(); it != availableAudio.end(); it++)
-				{
-					std::vector<std::string> tokens = Utils::String::split(*it, '\t');
-
-					if (selectedAudio == tokens.at(0))
-						afound = true;
-
-					if (tokens.size() >= 2)
-					{
-						// concatenat the ending words
-						std::string vname = "";
-						for (unsigned int i = 1; i < tokens.size(); i++)
-						{
-							if (i > 2) vname += " ";
-							vname += tokens.at(i);
-						}
-						list->add(vname, tokens.at(0), selectedAudio == tokens.at(0));
-					}
-					else
-						list->add((*it), (*it), selectedAudio == tokens.at(0));
-				}
-
-				if (!afound)
-					list->add(selectedAudio, selectedAudio, true);
-			};
-
-			fillAudio(optionsAudio.get(), {});
-			optionsAudio->populateAsync<std::vector<std::string>>([] { return ApiSystem::getInstance()->getAvailableAudioOutputDevices(); }, fillAudio);
-
-			s->addWithLabel(_("AUDIO OUTPUT"), optionsAudio);
-
-			s->addSaveFunc([this, optionsAudio, selectedAudio]
-			{
-				if (optionsAudio->changed())
-				{
-					SystemConf::getInstance()->set("audio.device", optionsAudio->getSelected());
-					ApiSystem::getInstance()->setAudioOutputDevice(optionsAudio->getSelected());
-				}
-				SystemConf::getInstance()->saveSystemConf();
-			});
-		}
-
-		// audio profile
-		{
-			auto optionsAudioProfile = std::make_shared<OptionListComponent<std::string> >(mWindow, _("AUDIO PROFILE"), false);
-
-			std::string selectedAudioProfile = SystemConf::getInstance()->get("audio.profile");
-			if (selectedAudioProfile.empty())
-				selectedAudioProfile = "auto";
-
-			auto fillAudioProfiles = [selectedAudioProfile](OptionListComponent<std::string>* list, const std::vector<std::string>& availableAudioProfiles)
-			{
-				bool afound = false;
-				for (auto it = availableAudioProfiles.begin(); it != availableAudioProfiles.end(); it++)
-				{
-					std::vector<std::string> tokens = Utils::String::split(*it, '\t');
-
-					if (selectedAudioProfile == tokens.at(0))
-						afound = true;
-
-					std::string vname = "";
-					if (tokens.size() >= 2)
-					{
-						// Check if the profile contains "bluez_card" and remove it from the display name
-						if (tokens.at(1).find("bluez_card") != std::string::npos)
-						{
-							// Skip the "bluez_card" token and use the remaining tokens for the display name
-							for (unsigned int i = 2; i < tokens.size(); i++)
-							{
-								if (i > 2) vname += " ";
-								vname += tokens.at(i);
-							}
-						}
-						else
-						{
-							// Normal concatenation for other profiles
-							for (unsigned int i = 1; i < tokens.size(); i++)
-							{
-								if (i > 1) vname += " ";
-								vname += tokens.at(i);
-							}
-						}
-						list->add(vname, tokens.at(0), selectedAudioProfile == tokens.at(0));
-					}
-					else
-						list->add((*it), (*it), selectedAudioProfile == tokens.at(0));
-				}
-
-				if (afound == false)
-					list->add(selectedAudioProfile, selectedAudioProfile, true);
-			};
-
-			fillAudioProfiles(optionsAudioProfile.get(), {});
-			optionsAudioProfile->populateAsync<std::vector<std::string>>([] { return ApiSystem::getInstance()->getAvailableAudioOutputProfiles(); }, fillAudioProfiles);
-
-			s->addWithDescription(_("AUDIO PROFILE"), _("Available options can change depending on current audio output."), optionsAudioProfile);
-
-			s->addSaveFunc([this, optionsAudioProfile, selectedAudioProfile]
-			{
-				if (optionsAudioProfile->changed()) {
-					SystemConf::getInstance()->set("audio.profile", optionsAudioProfile->getSelected());
-					ApiSystem::getInstance()->setAudioOutputProfile(optionsAudioProfile->getSelected());
-				}
-				SystemConf::getInstance()->saveSystemConf();
-			});
-		}
+			VolumeControl::getInstance()->setVolume((int)Math::round(volume->getValue()));
+#if !WIN32
+			SystemConf::getInstance()->set("audio.volume", std::to_string((int)round(volume->getValue())));
+#endif
+		});
 	}
+
+	const AudioSetup setup = AudioSetup::read();
+	if (setup.outputs.empty())
+		return;
+
+	typedef OptionListComponent<std::string> List;
+	auto fillOutputs = [](List* list, const AudioSetup& now)
+	{
+		for (const auto& output : now.outputs)
+			list->add(output.second, output.first, output.first == now.output, false);
+	};
+	auto fillProfiles = [](List* list, const AudioSetup& now)
+	{
+		for (const auto& profile : now.profiles)
+			list->add(profile.second, profile.first, profile.first == now.profile, false);
+		if (now.profiles.empty())
+			list->add(_("NONE"), "", true);
+	};
+
+	auto outputs = std::make_shared<List>(mWindow, _("AUDIO OUTPUT"), false);
+	fillOutputs(outputs.get(), setup);
+	s->addWithLabel(_("AUDIO OUTPUT"), outputs, false, nullptr, icons ? ":/icons/speaker-2-fill.svg" : "");
+
+	auto profiles = std::make_shared<List>(mWindow, _("AUDIO PROFILE"), false);
+	fillProfiles(profiles.get(), setup);
+	s->addWithDescription(_("AUDIO PROFILE"), _("Available options can change depending on current audio output."), profiles, nullptr, icons ? ":/icons/equalizer-fill.svg" : "", false, true);
+
+	// They change at once, and with one of them what there is in the other (the three are of this menu, and go with it)
+	auto changed = [volume = volume.get(), outputs = outputs.get(), profiles = profiles.get(), fillOutputs, fillProfiles]
+	{
+		VolumeControl::getInstance()->deinit(); // (it is the one of the output)
+		VolumeControl::getInstance()->init();
+		Sound::get(":/checksound.ogg")->play();
+
+		auto read = []
+		{
+			std::this_thread::sleep_for(std::chrono::milliseconds(300)); // (the server takes a moment to have the outputs of a profile)
+			return AudioSetup::read();
+		};
+		outputs->populateAsync<AudioSetup>(read, [fillOutputs, volume](List* list, const AudioSetup& now)
+		{
+			fillOutputs(list, now);
+			if (volume != nullptr)
+				volume->setValue((float)VolumeControl::getInstance()->getVolume());
+		});
+		profiles->populateAsync<AudioSetup>(read, fillProfiles);
+	};
+	outputs->setSelectedChangedCallback([changed](const std::string& name) { AudioSetup::setOutput(name); changed(); });
+	profiles->setSelectedChangedCallback([changed](const std::string& name) { AudioSetup::read().setProfile(name); changed(); });
 }
 
 void GuiMenu::openMusicServiceSettings(Window* window, MusicService* service)

@@ -3171,9 +3171,6 @@ msgstr "WI-FI CONFIGURATION ERROR"
 msgid "VOLUME"
 msgstr "VOLUME"
 
-msgid "SYSTEM VOLUME"
-msgstr "SYSTEM VOLUME"
-
 msgid "MUSIC VOLUME"
 msgstr "MUSIC VOLUME"
 
@@ -3221,6 +3218,9 @@ msgstr "ENABLE NAVIGATION SOUNDS"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ENABLE VIDEO PREVIEW AUDIO"
+
+msgid "SYSTEM VOLUME"
+msgstr "SYSTEM VOLUME"
 
 msgid "AUDIO OUTPUT"
 msgstr "AUDIO OUTPUT"
@@ -3734,6 +3734,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

@@ -3167,9 +3167,6 @@ msgstr "VIRHE WI-FI:N ASETUKSISSA"
 msgid "VOLUME"
 msgstr "ÄÄNENVOIMAKKUUS"
 
-msgid "SYSTEM VOLUME"
-msgstr "JÄRJESTELMÄN ÄÄNENVOIMAKKUUS"
-
 msgid "MUSIC VOLUME"
 msgstr "MUSIIKIN ÄÄNENVOIMAKKUUS"
 
@@ -3217,6 +3214,9 @@ msgstr ""
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "OTA KÄYTTÖÖN VIDEOIDEN ESIKATSELUN ÄÄNI"
+
+msgid "SYSTEM VOLUME"
+msgstr "JÄRJESTELMÄN ÄÄNENVOIMAKKUUS"
 
 msgid "AUDIO OUTPUT"
 msgstr "ÄÄNEN ULOSTULO"
@@ -3731,6 +3731,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

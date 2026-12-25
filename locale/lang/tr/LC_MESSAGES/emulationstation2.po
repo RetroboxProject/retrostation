@@ -3199,9 +3199,6 @@ msgstr "WİFİ YAPILANDIRMA HATASI"
 msgid "VOLUME"
 msgstr "SES"
 
-msgid "SYSTEM VOLUME"
-msgstr "SİSTEM SESİ"
-
 msgid "MUSIC VOLUME"
 msgstr "MÜZİK SESİ"
 
@@ -3249,6 +3246,9 @@ msgstr "GEZİNTİ SESLERİNİ ETKİNLEŞTİR"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VİDEO ÖNİZLEME SESİNİ ETKİNLEŞTİR"
+
+msgid "SYSTEM VOLUME"
+msgstr "SİSTEM SESİ"
 
 msgid "AUDIO OUTPUT"
 msgstr "SES ÇIKIŞI"
@@ -3777,6 +3777,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

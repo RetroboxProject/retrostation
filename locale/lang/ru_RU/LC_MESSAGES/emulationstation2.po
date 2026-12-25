@@ -3200,9 +3200,6 @@ msgstr "ОШИБКА WI-FI КОНФИГУРАЦИИ"
 msgid "VOLUME"
 msgstr "ГРОМКОСТЬ"
 
-msgid "SYSTEM VOLUME"
-msgstr "ГРОМКОСТЬ СИСТЕМЫ"
-
 msgid "MUSIC VOLUME"
 msgstr "ГРОМКОСТЬ МУЗЫКИ"
 
@@ -3250,6 +3247,9 @@ msgstr "ВКЛЮЧИТЬ ЗВУКИ НАВИГАЦИИ"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "ВКЛЮЧИТЬ ЗВУК В ВИДЕО"
+
+msgid "SYSTEM VOLUME"
+msgstr "ГРОМКОСТЬ СИСТЕМЫ"
 
 msgid "AUDIO OUTPUT"
 msgstr "АУДИО ВЫХОД"
@@ -3779,6 +3779,9 @@ msgstr "НАСТРОИТЬ С ТЕЛЕФОНА"
 
 msgid "SCREEN"
 msgstr "ЭКРАН"
+
+msgid "SOUND"
+msgstr "ЗВУК"
 
 msgid "TIME AND LANGUAGE"
 msgstr "ВРЕМЯ И ЯЗЫК"

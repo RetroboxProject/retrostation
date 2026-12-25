@@ -81,7 +81,7 @@ private:
         void addKodiSettings(GuiSettings* s);
         void addBrightnessSettings(GuiSettings* s);
         void addDisplaySettings(GuiSettings* s);
-        void addAudioSettings(GuiSettings* s);
+        void addSystemSoundSettings(GuiSettings* s, bool icons);
         void addBootAndBiosSettings(GuiSettings* s);
         void addDeviceSettings(GuiSettings* s);
         void addStorageAndAdvancedSettings(GuiSettings* s);

@@ -3175,9 +3175,6 @@ msgstr "CHYBA KONFIGURACE WI-FI"
 msgid "VOLUME"
 msgstr "HLASITOST"
 
-msgid "SYSTEM VOLUME"
-msgstr "HLASITOST SYSTÉMU"
-
 msgid "MUSIC VOLUME"
 msgstr "HLASITOST HUDBY"
 
@@ -3225,6 +3222,9 @@ msgstr "POVOLIT NAVIGAČNÍ ZVUKY"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "POVOLIT NÁHLED VIDEA SE ZVUKEM"
+
+msgid "SYSTEM VOLUME"
+msgstr "HLASITOST SYSTÉMU"
 
 msgid "AUDIO OUTPUT"
 msgstr "AUDIO VÝSTUP"
@@ -3745,6 +3745,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

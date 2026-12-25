@@ -3186,9 +3186,6 @@ msgstr "WI-FI BEÁLLÍTÁSI HIBA"
 msgid "VOLUME"
 msgstr "HANGERŐ"
 
-msgid "SYSTEM VOLUME"
-msgstr "RENDSZER HANGERŐ"
-
 msgid "MUSIC VOLUME"
 msgstr "ZENE HANGERŐ"
 
@@ -3236,6 +3233,9 @@ msgstr "NAVIGÁCIÓS HANGOK ENGEDÉLYEZÉSE"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "VIDEÓ HANGJÁNAK ENGEDÉLYEZÉSE"
+
+msgid "SYSTEM VOLUME"
+msgstr "RENDSZER HANGERŐ"
 
 msgid "AUDIO OUTPUT"
 msgstr "HANG KIMENET"
@@ -3762,6 +3762,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

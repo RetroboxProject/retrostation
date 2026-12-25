@@ -3164,9 +3164,6 @@ msgstr "WI-FI 配置错误"
 msgid "VOLUME"
 msgstr "音量"
 
-msgid "SYSTEM VOLUME"
-msgstr "系统音量"
-
 msgid "MUSIC VOLUME"
 msgstr "音乐音量"
 
@@ -3214,6 +3211,9 @@ msgstr "启用导航声音"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "启用视频预览声音"
+
+msgid "SYSTEM VOLUME"
+msgstr "系统音量"
 
 msgid "AUDIO OUTPUT"
 msgstr "音频输出"
@@ -3723,6 +3723,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

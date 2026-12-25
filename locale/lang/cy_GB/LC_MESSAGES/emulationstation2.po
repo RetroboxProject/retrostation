@@ -3166,9 +3166,6 @@ msgstr "GWALL TRAWSWEDDU WI-FI"
 msgid "VOLUME"
 msgstr "LEFEL SAIN"
 
-msgid "SYSTEM VOLUME"
-msgstr "LEFEL SAIN SYSTEM"
-
 msgid "MUSIC VOLUME"
 msgstr "LEFEL SAIN CERDDORIAETH"
 
@@ -3216,6 +3213,9 @@ msgstr "GALLUOGI SEINIAU MORDWYO"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "GALLUOGI SAIN FIDEO"
+
+msgid "SYSTEM VOLUME"
+msgstr "LEFEL SAIN SYSTEM"
 
 msgid "AUDIO OUTPUT"
 msgstr "ALLBWN SAIN"
@@ -3720,6 +3720,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

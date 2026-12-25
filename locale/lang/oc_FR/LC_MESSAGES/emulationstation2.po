@@ -3161,9 +3161,6 @@ msgstr "ERROR DE CONFIGURACION WI-FI"
 msgid "VOLUME"
 msgstr "VOLUM"
 
-msgid "SYSTEM VOLUME"
-msgstr "VOLUM SISTÈMA"
-
 msgid "MUSIC VOLUME"
 msgstr "VOLUM MUSICA"
 
@@ -3211,6 +3208,9 @@ msgstr ""
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr ""
+
+msgid "SYSTEM VOLUME"
+msgstr "VOLUM SISTÈMA"
 
 msgid "AUDIO OUTPUT"
 msgstr "SORTIDA ÀUDIO"
@@ -3715,6 +3715,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

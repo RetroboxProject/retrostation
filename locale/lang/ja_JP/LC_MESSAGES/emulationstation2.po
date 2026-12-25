@@ -3178,9 +3178,6 @@ msgstr "WI-FI 設定エラー"
 msgid "VOLUME"
 msgstr "音量"
 
-msgid "SYSTEM VOLUME"
-msgstr "メイン音量"
-
 msgid "MUSIC VOLUME"
 msgstr "ES-BGM音量"
 
@@ -3228,6 +3225,9 @@ msgstr "操作音を有効"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "デモ動画のBGMを有効"
+
+msgid "SYSTEM VOLUME"
+msgstr "メイン音量"
 
 msgid "AUDIO OUTPUT"
 msgstr "音声出力"
@@ -3757,6 +3757,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"

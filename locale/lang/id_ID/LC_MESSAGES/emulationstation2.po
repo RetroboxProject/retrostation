@@ -3176,9 +3176,6 @@ msgstr "KESALAHAN KONFIGURASI WI-FI"
 msgid "VOLUME"
 msgstr "VOLUME"
 
-msgid "SYSTEM VOLUME"
-msgstr "VOLUME SISTEM"
-
 msgid "MUSIC VOLUME"
 msgstr "VOLUME MUSIK"
 
@@ -3226,6 +3223,9 @@ msgstr "AKTIFKAN SUARA NAVIGASI"
 
 msgid "ENABLE VIDEO PREVIEW AUDIO"
 msgstr "AKTIFKAN AUDIO PREVIEW VIDEO"
+
+msgid "SYSTEM VOLUME"
+msgstr "VOLUME SISTEM"
 
 msgid "AUDIO OUTPUT"
 msgstr "KELUARAN AUDIO"
@@ -3746,6 +3746,9 @@ msgid "CONFIGURE FROM YOUR PHONE"
 msgstr ""
 
 msgid "SCREEN"
+msgstr ""
+
+msgid "SOUND"
 msgstr ""
 
 msgid "TIME AND LANGUAGE"
