@@ -12,9 +12,10 @@ Usage: make_button_glyphs.py FONTS_FOLDER
 """
 
 # (what draws has many points)
-# pylint: disable=too-many-locals
+# pylint: disable=too-many-locals,too-many-arguments,too-many-positional-arguments
 
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +50,7 @@ XBOX = {
 }
 PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
 PLAYSTATION_BUTTON = "#464851"
+PLAYSTATION_PRESSED = "#1f8fff"  # read over the button, and over light and dark screens
 # the logo of Windows, the one of es-theme-imago, on the grid of the glyphs
 WINDOWS = (
     "M9.31 1.41C8.12 1.43 6.72 1.73 4.97 2.45L2.67 10.41C4.53 9.64 5.99 9.29 7.21 9.3"
@@ -86,6 +88,13 @@ def moved_in(points, distance):
     for (a, b, c), (d, e, f) in zip(sides[-1:] + sides[:-1], sides):
         det = a * e - b * d
         result.append(((c * e - b * f) / det, (a * f - c * d) / det))
+    return result
+
+
+def moved(path, distance):
+    """The same shape, that much to the right."""
+    result = pathops.Path()
+    path.draw(TransformPen(result.getPen(), (1, 0, 0, 1, distance, 0)))
     return result
 
 
@@ -251,11 +260,22 @@ def write(name, *layers, width=SIZE):
     )
 
 
-def pressed(name, shapes, which, width=SIZE):
-    """Some shapes, of which the ones that are pressed are solid and the rest faint."""
+def button(name, body, symbol, width=SIZE, color=None, ink=ON_COLOR):
+    """A shape with what it says cut out of it or, when it has a color, over it."""
+    if color is None:
+        write(name, cut(body, symbol), width=width)
+    else:
+        write(name, (body, color), (symbol, ink), width=width)
+
+
+def pressed(name, shapes, which, width=SIZE, color=None):
+    """Some shapes, of which the ones that are pressed stand out from the rest."""
     rest = [shape for i, shape in enumerate(shapes) if i not in which]
-    layers = [(union(*rest), "#fff", FAINT)] if rest else []
-    write(name, *layers, union(*[shapes[i] for i in which]), width=width)
+    lit = union(*[shapes[i] for i in which])
+    layers = [lit if color is None else (lit, PLAYSTATION_PRESSED)]
+    if rest:
+        layers.insert(0, (union(*rest), "#fff", FAINT) if color is None else (union(*rest), color))
+    write(name, *layers, width=width)
 
 
 # --- glyphs
@@ -291,12 +311,12 @@ def directions():
         write(f"dpad_{name}", (cut(cross, lit), "#fff", FAINT), lit)
 
 
-def playstation_directions():
+def playstation_directions(folder, color=None):
     """Four arms that point to the middle."""
     arm = polygon([(7.7, 0.4), (16.3, 0.4), (16.3, 6.9), (12, 11.2), (7.7, 6.9)], 1.5)
     arms = [turned(arm, 90 * i) for i in range(4)]
     for name, which in DIRECTIONS.items():
-        pressed(f"playstation_mono/dpad_{name}", arms, which)
+        pressed(f"{folder}dpad_{name}", arms, which, color=color)
 
 
 def positions():
@@ -307,17 +327,17 @@ def positions():
         pressed(f"buttons_{name}", shapes, (i,))
 
 
-def sticks():
+def sticks(folder="", color=None):
     """The knob moved in its hole, or pressed."""
     rim = cut(circle(), circle(radius=MIDDLE - 1.9))
+    hole = (rim, "#fff", FAINT) if color is None else (circle(), color)
     for name, x, y in (("up", 0, -1), ("down", 0, 1), ("left", -1, 0), ("right", 1, 0)):
-        write(
-            f"analog_{name}", (rim, "#fff", FAINT), circle(MIDDLE + 4.6 * x, MIDDLE + 4.6 * y, 6.2)
-        )
-    write("analog_thumb", rim, cut(circle(radius=7.4), line((8.9, 10.9), (12, 14), (15.1, 10.9))))
+        write(f"{folder}analog_{name}", hole, circle(MIDDLE + 4.6 * x, MIDDLE + 4.6 * y, 6.2))
+    knob = cut(circle(radius=7.4), line((8.9, 10.9), (12, 14), (15.1, 10.9)))
+    write(f"{folder}analog_thumb", rim if color is None else hole, knob)
 
 
-def shoulders(folder, letters, names):
+def shoulders(folder, letters, names, color=None):
     """The two over the pad and, taller, the two triggers behind them: round at their outer side."""
     left, right, left_trigger, right_trigger = names
     shapes = {}
@@ -335,23 +355,44 @@ def shoulders(folder, letters, names):
         words, _ = letters.text(
             text, 9.6, width / 2 + (-0.5 if mirrored else 0.5), top + height / 2 + 0.3
         )
-        shapes[name] = (cut(box(0, top, width, height, corners), words), width)
-        write(f"{folder}{name}", shapes[name][0], width=width)
+        shapes[name] = (box(0, top, width, height, corners), words, width)
+        button(f"{folder}{name}", *shapes[name], color=color)
 
-    (l_shape, l_width), (r_shape, r_width) = shapes["button_l"], shapes["button_r"]
-    moved = pathops.Path()
-    r_shape.draw(TransformPen(moved.getPen(), (1, 0, 0, 1, l_width + 1.6, 0)))
-    write(f"{folder}button_lr", union(l_shape, moved), width=l_width + 1.6 + r_width)
+    (l_body, l_words, l_width), (r_body, r_words, r_width) = shapes["button_l"], shapes["button_r"]
+    side = l_width + 1.6
+    button(
+        f"{folder}button_lr",
+        union(l_body, moved(r_body, side)),
+        union(l_words, moved(r_words, side)),
+        side + r_width,
+        color,
+    )
 
 
 def pill(name, symbol, width):
     """A flat round button."""
-    write(name, cut(box(0, 4.2, width, 15.6, (7.8,) * 4), symbol), width=width)
+    button(name, box(0, 4.2, width, 15.6, (7.8,) * 4), symbol, width)
 
 
-def key(symbol, width):
-    """A key of a keyboard."""
-    return cut(box(0, 1, width, 22, (5,) * 4), symbol)
+def others(folder, nunito, color=None):
+    """The button of the house, which is the icon of Home, and the keys of a keyboard."""
+    home = pathops.Path()
+    file = (OUT.parent / "home.svg").read_text(encoding="utf-8")
+    parse_path(re.search(r' d="([^"]*)"', file).group(1), home.getPen())
+    if color is None:
+        write(f"{folder}button_hotkey", home)
+    else:
+        button(f"{folder}button_hotkey", circle(), cut(circle(), home), color=color)
+
+    def key(width):
+        return box(0, 1, width, 22, (5,) * 4)
+
+    button(f"{folder}F1", key(SIZE), nunito.text("F1", 9.6)[0], color=color)
+    logo = pathops.Path()
+    place = (0.6, 0, 0, 0.6, 11 - 0.6 * MIDDLE, 0.4 * MIDDLE)
+    parse_path(WINDOWS, TransformPen(logo.getPen(), place))
+    symbols = union(logo, moved(nunito.text("T", 11.4, 11)[0], 24))
+    button(f"{folder}win_t", union(key(22), moved(key(22), 24)), symbols, 46, color)
 
 
 def common(nunito):
@@ -363,16 +404,7 @@ def common(nunito):
     for name, text in (("button_start", "START"), ("button_select", "SELECT")):
         _, ink = nunito.text(text, 7.6)
         pill(name, nunito.text(text, 7.6, ink / 2 + 5)[0], ink + 10)
-    # (the button of the house is the icon of Home)
-    (OUT / "button_hotkey.svg").write_bytes((OUT.parent / "home.svg").read_bytes())
-    write("F1", key(nunito.text("F1", 9.6)[0], SIZE))
-    logo = pathops.Path()
-    place = (0.6, 0, 0, 0.6, 11 - 0.6 * MIDDLE, 0.4 * MIDDLE)
-    parse_path(WINDOWS, TransformPen(logo.getPen(), place))
-    letter = key(nunito.text("T", 11.4, 11)[0], 22)
-    moved = pathops.Path()
-    letter.draw(TransformPen(moved.getPen(), (1, 0, 0, 1, 24, 0)))
-    write("win_t", union(key(logo, 22), moved), width=46)
+    others("", nunito)
 
 
 def letter_sets(nunito, sans):
@@ -400,7 +432,7 @@ def letter_sets(nunito, sans):
 
 def colored_letter(name, font, char, color):
     """A button of its color, with its letter."""
-    write(name, (circle(), color), (font.text(char, 11.4)[0], letter_over(color)))
+    button(name, circle(), font.text(char, 11.4)[0], color=color, ink=letter_over(color))
 
 
 def letter_over(color):
@@ -410,8 +442,8 @@ def letter_over(color):
 
 
 def playstation(nunito):
-    """The symbols, and what else its controller has of its own."""
-    playstation_directions()
+    """The symbols, and what else its controller has of its own. In color it has every glyph, over
+    the grey of its buttons."""
     # with the line of Nunito: as thick as the one of its letters, and with the ends as round
     symbols = {
         "south": union(line((7.2, 7.2), (16.8, 16.8)), line((16.8, 7.2), (7.2, 16.8))),
@@ -419,18 +451,22 @@ def playstation(nunito):
         "west": frame([(5.7, 5.7), (18.3, 5.7), (18.3, 18.3), (5.7, 18.3)]),
         "north": frame([(12, 3.2), (19.8, 16.7), (4.2, 16.7)]),
     }
-    for face, symbol in symbols.items():
-        write(f"playstation_mono/buttons_{face}", cut(circle(), symbol))
-        write(
-            f"playstation_color/buttons_{face}",
-            (circle(), PLAYSTATION_BUTTON),
-            (symbol, PLAYSTATION[face]),
-        )
-
-    shoulders("playstation_mono/", nunito, ("L1", "R1", "L2", "R2"))
     # (their shape on the controller, up to the PlayStation 2)
-    write("playstation_mono/button_start", polygon([(0, 3.4), (23, 12), (0, 20.6)], 1.7), width=20)
-    write("playstation_mono/button_select", box(0, 5.4, 24, 13.2, (2.8,) * 4))
+    start = [(0, 3.4), (23, 12), (0, 20.6)]
+    menu_buttons = (
+        ("start", polygon(start, 1.7), 20),
+        ("select", box(0, 5.4, 24, 13.2, (2.8,) * 4), SIZE),
+    )
+    for folder, color in (("playstation_mono/", None), ("playstation_color/", PLAYSTATION_BUTTON)):
+        for face, symbol in symbols.items():
+            button(f"{folder}buttons_{face}", circle(), symbol, SIZE, color, PLAYSTATION[face])
+        playstation_directions(folder, color)
+        shoulders(folder, nunito, ("L1", "R1", "L2", "R2"), color)
+        for name, body, width in menu_buttons:
+            write(f"{folder}button_{name}", (body, color or "#fff"), width=width)
+
+    sticks("playstation_color/", PLAYSTATION_BUTTON)
+    others("playstation_color/", nunito, PLAYSTATION_BUTTON)
 
 
 def arcade():
