@@ -2,7 +2,8 @@
 #include "Settings.h"
 #include "watchers/BatteryLevelWatcher.h"
 
-BatteryIconComponent::BatteryIconComponent(Window* window) : ImageComponent(window), mDirty(true)
+// (read at once: what is on the screen all the time cannot be gone while another picture is read)
+BatteryIconComponent::BatteryIconComponent(Window* window) : ImageComponent(window, true), mDirty(true)
 {	
 	mIncharge = ResourceManager::getInstance()->getResourcePath(":/battery/incharge.svg");
 	mFull = ResourceManager::getInstance()->getResourcePath(":/battery/full.svg");

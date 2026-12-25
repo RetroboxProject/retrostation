@@ -5,7 +5,8 @@
 
 #include "watchers/NetworkStateWatcher.h"
 
-NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window), mConnected(false), mPlaneMode(false), mDirty(true)
+// (read at once: what is on the screen all the time cannot be gone while another picture is read)
+NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mConnected(false), mPlaneMode(false), mDirty(true)
 {	
 	setVisible(false);
 
