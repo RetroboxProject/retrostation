@@ -745,6 +745,9 @@ msgstr "ETHERNET"
 msgid "OPERATING SYSTEM"
 msgstr "ОПЕРАЦИОННАЯ СИСТЕМА"
 
+msgid "ICONS"
+msgstr "ЗНАЧКИ"
+
 msgid "DEVICE"
 msgstr "УСТРОЙСТВО"
 
@@ -1857,6 +1860,48 @@ msgstr "СОВМЕСТИМЫЕ ЯДРА"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "ПОСМОТРЕТЬ ДОСТИЖЕНИЯ ИГРЫ"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr "УБРАТЬ ИЗ ИГР"
+
+msgid "DELETE APP"
+msgstr "УДАЛИТЬ ПРИЛОЖЕНИЕ"
+
+msgid "DELETE ITEM"
+msgstr "УДАЛИТЬ ОБЪЕКТ"
+
+msgid "DELETE GAME"
+msgstr "УДАЛИТЬ ИГРУ"
+
+msgid "THIS APP IS RUNNING"
+msgstr "ЭТО ПРИЛОЖЕНИЕ ОТКРЫТО"
+
+msgid "THIS GAME IS RUNNING"
+msgstr "ЭТА ИГРА ОТКРЫТА"
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+"ПРИЛОЖЕНИЕ ПЕРЕСТАНЕТ БЫТЬ ИГРОЙ И ВЕРНЁТСЯ В СПИСОК ПРИЛОЖЕНИЙ.\n"
+"ОНО НЕ УДАЛЯЕТСЯ."
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+"ПРИЛОЖЕНИЕ И ЕГО ИЗОБРАЖЕНИЯ БУДУТ УДАЛЕНЫ!\n"
+"ТОЧНО?"
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"ФАЙЛЫ ИГРЫ БУДУТ УДАЛЕНЫ!\n"
+"ТОЧНО?"
+
+msgid "APP"
+msgstr "ПРИЛОЖЕНИЕ"
+
 msgid "GAME"
 msgstr "ИГРА"
 
@@ -1902,45 +1947,6 @@ msgstr "ЗАГРУЗИТЬ ИЗ ROMM"
 msgid "GAME DOWNLOADED"
 msgstr "ИГРА ЗАГРУЖЕНА"
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr "УБРАТЬ ИЗ ИГР"
-
-msgid "DELETE APP"
-msgstr "УДАЛИТЬ ПРИЛОЖЕНИЕ"
-
-msgid "DELETE ITEM"
-msgstr "УДАЛИТЬ ОБЪЕКТ"
-
-msgid "DELETE GAME"
-msgstr "УДАЛИТЬ ИГРУ"
-
-msgid "THIS APP IS RUNNING"
-msgstr "ЭТО ПРИЛОЖЕНИЕ ОТКРЫТО"
-
-msgid "THIS GAME IS RUNNING"
-msgstr "ЭТА ИГРА ОТКРЫТА"
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-"ПРИЛОЖЕНИЕ ПЕРЕСТАНЕТ БЫТЬ ИГРОЙ И ВЕРНЁТСЯ В СПИСОК ПРИЛОЖЕНИЙ.\n"
-"ОНО НЕ УДАЛЯЕТСЯ."
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-"ПРИЛОЖЕНИЕ И ЕГО ИЗОБРАЖЕНИЯ БУДУТ УДАЛЕНЫ!\n"
-"ТОЧНО?"
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"ФАЙЛЫ ИГРЫ БУДУТ УДАЛЕНЫ!\n"
-"ТОЧНО?"
-
 msgid "NFC"
 msgstr "NFC"
 
@@ -1983,29 +1989,23 @@ msgstr "ДОБАВИТЬ В КОЛЛЕКЦИЮ…"
 msgid "DELETE COLLECTION"
 msgstr "УДАЛИТЬ КОЛЛЕКЦИЮ"
 
-msgid "SHOW IN THE APPS"
-msgstr "ПОКАЗЫВАТЬ В ПРИЛОЖЕНИЯХ"
-
-msgid "HIDE FROM THE APPS"
-msgstr "СКРЫТЬ ИЗ ПРИЛОЖЕНИЙ"
+msgid "PIN TO HOME"
+msgstr "ЗАКРЕПИТЬ НА HOME"
 
 msgid "SCRAPE APP"
 msgstr "ЗАГРУЗИТЬ ДАННЫЕ ПРИЛОЖЕНИЯ"
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ СВЕДЕНИЯ О ПРИЛОЖЕНИИ"
-
-msgid "MARK AS GAME"
-msgstr "ОТМЕТИТЬ КАК ИГРУ"
-
-msgid "UNINSTALL APP"
-msgstr "УДАЛИТЬ ПРИЛОЖЕНИЕ"
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr "НЕ УДАЛОСЬ УДАЛИТЬ ПРИЛОЖЕНИЕ"
-
 msgid "SCRAPE"
 msgstr "ЗАГРУЗИТЬ ДАННЫЕ"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ ПАПКИ"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr "ЭМУЛЯТОР И ПАРАМЕТРЫ"
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "ИЗМЕНИТЬ ПРОФИЛЬ PADTOKEY"
@@ -2013,17 +2013,23 @@ msgstr "ИЗМЕНИТЬ ПРОФИЛЬ PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "СОЗДАТЬ ПРОФИЛЬ PADTOKEY"
 
-msgid "EMULATOR AND OPTIONS"
-msgstr "ЭМУЛЯТОР И ПАРАМЕТРЫ"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
+msgstr "НЕ УДАЛОСЬ ОТКРЫТЬ СВЕДЕНИЯ О ПРИЛОЖЕНИИ"
 
-msgid "PIN TO HOME"
-msgstr "ЗАКРЕПИТЬ НА HOME"
+msgid "MARK AS GAME"
+msgstr "ОТМЕТИТЬ КАК ИГРУ"
 
-msgid "EDIT FOLDER METADATA"
-msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ ПАПКИ"
+msgid "SHOW IN THE APPS"
+msgstr "ПОКАЗЫВАТЬ В ПРИЛОЖЕНИЯХ"
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "РЕДАКТИРОВАТЬ МЕТАДАННЫЕ"
+msgid "HIDE FROM THE APPS"
+msgstr "СКРЫТЬ ИЗ ПРИЛОЖЕНИЙ"
+
+msgid "UNINSTALL APP"
+msgstr "УДАЛИТЬ ПРИЛОЖЕНИЕ"
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr "НЕ УДАЛОСЬ УДАЛИТЬ ПРИЛОЖЕНИЕ"
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "ПОСМОТРЕТЬ ДАННЫЕ PADTOKEY"
@@ -3846,9 +3852,6 @@ msgstr "несколько игр"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "ПОКАЗАТЬ '..' РОДИТЕЛЬСКОЙ ПАПКИ"
 
-msgid "ICONS"
-msgstr "ИКОНКИ"
-
 msgid "AFTER NAME"
 msgstr "ПОСЛЕ НАЗВАНИЯ"
 
@@ -5446,9 +5449,6 @@ msgstr "СЕЙЧАС ОТКРЫТО"
 msgctxt "a running game"
 msgid "NOW PLAYING"
 msgstr "СЕЙЧАС В ИГРЕ"
-
-msgid "APP"
-msgstr "ПРИЛОЖЕНИЕ"
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
 msgstr "ЭТОТ ЯРЛЫК НЕДОСТУПЕН"

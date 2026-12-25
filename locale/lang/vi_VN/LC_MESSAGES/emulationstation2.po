@@ -741,6 +741,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr ""
+
 msgid "DEVICE"
 msgstr ""
 
@@ -1842,6 +1845,44 @@ msgstr "CÁC LÕI TƯƠNG THÍCH"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "XEM THÀNH TÍCH CỦA TRÒ CHƠI NÀY"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "XÓA MỤC"
+
+msgid "DELETE GAME"
+msgstr "XÓA TRÒ CHƠI"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"XÓA HẾT CÁC TỆP TRÒ CHƠI!\n"
+"BẠN CÓ CHẮC CHẮN KHÔNG?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "TRÒ CHƠI"
 
@@ -1887,41 +1928,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "XÓA MỤC"
-
-msgid "DELETE GAME"
-msgstr "XÓA TRÒ CHƠI"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"XÓA HẾT CÁC TỆP TRÒ CHƠI!\n"
-"BẠN CÓ CHẮC CHẮN KHÔNG?"
-
 msgid "NFC"
 msgstr ""
 
@@ -1961,29 +1967,23 @@ msgstr "THÊM VÀO BỘ SƯU TẬP TÙY CHỈNH…"
 msgid "DELETE COLLECTION"
 msgstr "XÓA BỘ SƯU TẬP"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "LẤY DỮ LIỆU TRÒ CHƠI"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "CHỈNH SỬA THƯ MỤC METADATA"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "CHỈNH METADATA CỦA TRÒ CHƠI NÀY"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "CHỈNH SỬA HỒ SƠ PADTOKEY"
@@ -1991,17 +1991,23 @@ msgstr "CHỈNH SỬA HỒ SƠ PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "TẠO HỒ SƠ PADTOKEY"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "CHỈNH SỬA THƯ MỤC METADATA"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "CHỈNH METADATA CỦA TRÒ CHƠI NÀY"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "XEM THÔNG TIN PAD TO KEYBOARD"
@@ -3813,9 +3819,6 @@ msgstr "có nhiều trò chơi"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "HIỆN '..' THƯ MỤC CHÍNH"
 
-msgid "ICONS"
-msgstr ""
-
 msgid "AFTER NAME"
 msgstr "SAU TÊN"
 
@@ -5385,9 +5388,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

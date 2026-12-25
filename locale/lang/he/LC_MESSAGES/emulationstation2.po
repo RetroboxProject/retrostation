@@ -737,6 +737,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr ""
+
 msgid "DEVICE"
 msgstr ""
 
@@ -1837,6 +1840,42 @@ msgstr ""
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr ""
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "מחיקת פריט"
+
+msgid "DELETE GAME"
+msgstr "מחיקת משחק"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr "פעולה זו תמחק את קובצי המשחק סופית, האם להמשיך בפעולה ?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "משחק"
 
@@ -1882,39 +1921,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "מחיקת פריט"
-
-msgid "DELETE GAME"
-msgstr "מחיקת משחק"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr "פעולה זו תמחק את קובצי המשחק סופית, האם להמשיך בפעולה ?"
-
 msgid "NFC"
 msgstr ""
 
@@ -1954,13 +1960,28 @@ msgstr "הוסף לאוסף מותאם אישית…"
 msgid "DELETE COLLECTION"
 msgstr "מחיקת אוסף"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
+msgstr ""
+
+msgid "SCRAPE"
+msgstr "SCRAPE"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "עריכת METADATA  של תיקיה"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "ערוך METADATA של משחק זה"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
+
+msgid "EDIT PADTOKEY PROFILE"
+msgstr ""
+
+msgid "CREATE PADTOKEY PROFILE"
 msgstr ""
 
 msgid "THE INFO OF THE APP COULD NOT BE OPENED"
@@ -1969,32 +1990,17 @@ msgstr ""
 msgid "MARK AS GAME"
 msgstr ""
 
+msgid "SHOW IN THE APPS"
+msgstr ""
+
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
 msgid "UNINSTALL APP"
 msgstr ""
 
 msgid "THE APP COULD NOT BE UNINSTALLED"
 msgstr ""
-
-msgid "SCRAPE"
-msgstr "SCRAPE"
-
-msgid "EDIT PADTOKEY PROFILE"
-msgstr ""
-
-msgid "CREATE PADTOKEY PROFILE"
-msgstr ""
-
-msgid "EMULATOR AND OPTIONS"
-msgstr ""
-
-msgid "PIN TO HOME"
-msgstr ""
-
-msgid "EDIT FOLDER METADATA"
-msgstr "עריכת METADATA  של תיקיה"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "ערוך METADATA של משחק זה"
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "צפייה במידע משטח למקלדת"
@@ -3781,9 +3787,6 @@ msgstr ""
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "הצגת '..' תיקיית אם"
 
-msgid "ICONS"
-msgstr ""
-
 msgid "AFTER NAME"
 msgstr "שם נוסף"
 
@@ -5337,9 +5340,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

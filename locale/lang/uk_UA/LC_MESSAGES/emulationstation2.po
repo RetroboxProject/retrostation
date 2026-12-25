@@ -739,6 +739,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr "ЗНАЧКИ"
+
 msgid "DEVICE"
 msgstr "ПРИСТРІЙ"
 
@@ -1843,6 +1846,44 @@ msgstr "СУМІСНІ ЯДРА"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "ПЕРЕГЛЯНУТИ ДОСЯГНЕННЯ ЦІЄЇ ГРИ"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "ВИДАЛИТИ ЕЛЕМЕНТ"
+
+msgid "DELETE GAME"
+msgstr "ВИДАЛИТИ ГРУ"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"ЦЕ ВИДАЛИТЬ САМІ ФАЙЛИ ГРИ!\n"
+"ВИ ВПЕВНЕНІ?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "ГРА"
 
@@ -1888,41 +1929,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ВИДАЛИТИ ЕЛЕМЕНТ"
-
-msgid "DELETE GAME"
-msgstr "ВИДАЛИТИ ГРУ"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"ЦЕ ВИДАЛИТЬ САМІ ФАЙЛИ ГРИ!\n"
-"ВИ ВПЕВНЕНІ?"
-
 msgid "NFC"
 msgstr "NFC"
 
@@ -1965,29 +1971,23 @@ msgstr "ДОДАТИ ДО КОРИСТУВАЦЬКОЇ КОЛЕКЦІЇ..."
 msgid "DELETE COLLECTION"
 msgstr "ВИДАЛИТИ КОЛЕКЦІЮ"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "СКРЕЙПИТИ"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "РЕДАГУВАТИ МЕТАДАНІ ТЕКИ"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "РЕДАГУВАТИ МЕТАДАНІ ЦІЄЇ ГРИ"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "РЕДАГУВАТИ ПРОФІЛЬ PADTOKEY"
@@ -1995,17 +1995,23 @@ msgstr "РЕДАГУВАТИ ПРОФІЛЬ PADTOKEY"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "СТВОРИТИ ПРОФІЛЬ PADTOKEY"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "РЕДАГУВАТИ МЕТАДАНІ ТЕКИ"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "РЕДАГУВАТИ МЕТАДАНІ ЦІЄЇ ГРИ"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "ПЕРЕГЛЯНУТИ ІНФОРМАЦІЮ PAD TO KEYBOARD"
@@ -3830,9 +3836,6 @@ msgstr "з кількома іграми"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "ПОКАЗУВАТИ БАТЬКІВСЬКУ ТЕКУ '..'"
 
-msgid "ICONS"
-msgstr "ЗНАЧКИ"
-
 msgid "AFTER NAME"
 msgstr "ПІСЛЯ НАЗВИ"
 
@@ -5406,9 +5409,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

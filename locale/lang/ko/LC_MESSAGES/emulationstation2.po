@@ -735,6 +735,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr "아이콘"
+
 msgid "DEVICE"
 msgstr "장치"
 
@@ -1836,6 +1839,44 @@ msgstr "코어 호환"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "현제 개임 업적 보기"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "아이템 삭제"
+
+msgid "DELETE GAME"
+msgstr "게임 삭제"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"실제 게임 파일이 삭제됩니다!\n"
+"확실합니까?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "게임"
 
@@ -1881,41 +1922,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "아이템 삭제"
-
-msgid "DELETE GAME"
-msgstr "게임 삭제"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"실제 게임 파일이 삭제됩니다!\n"
-"확실합니까?"
-
 msgid "NFC"
 msgstr "NFC"
 
@@ -1958,29 +1964,23 @@ msgstr "커스텀 컬렉션에 추가…"
 msgid "DELETE COLLECTION"
 msgstr "컬렉션 삭제"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "스크랩"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "폴더 메타데이터 편집"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "게임 메타데이터 편집"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "패드-키 프로파일 편집"
@@ -1988,17 +1988,23 @@ msgstr "패드-키 프로파일 편집"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "패드-키 프로파일 만들기"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "폴더 메타데이터 편집"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "게임 메타데이터 편집"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "패드에서 키보드 정보 보기"
@@ -3805,9 +3811,6 @@ msgstr "게임이 다수 있을 시"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "'..' 상위 폴더 표시"
 
-msgid "ICONS"
-msgstr "아이콘"
-
 msgid "AFTER NAME"
 msgstr "이름 뒤"
 
@@ -5374,9 +5377,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

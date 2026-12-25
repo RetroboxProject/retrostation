@@ -738,6 +738,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr ""
+
 msgid "DEVICE"
 msgstr ""
 
@@ -1840,6 +1843,44 @@ msgstr "KOMPATIBLE KJERNE(R)"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "SE DETTE SPILLETS PRESTASJONER"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "SLETT ELEMENT"
+
+msgid "DELETE GAME"
+msgstr "SLETT SPILL"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"DETTE VIL SLETTE DEN FAKTISKE SPILLFILEN(E)!\n"
+"ER DU SIKKER?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "SPILL"
 
@@ -1885,41 +1926,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "SLETT ELEMENT"
-
-msgid "DELETE GAME"
-msgstr "SLETT SPILL"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"DETTE VIL SLETTE DEN FAKTISKE SPILLFILEN(E)!\n"
-"ER DU SIKKER?"
-
 msgid "NFC"
 msgstr ""
 
@@ -1959,29 +1965,23 @@ msgstr "LAGT TIL EGENDEFINERT SAMLING."
 msgid "DELETE COLLECTION"
 msgstr "SLETT SAMLING"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "SØK"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "REDIGER MAPPE METADATA"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "ENDRE DETTE SPILLETS METADATA"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "REDIGER PADTOKEY PROFIL"
@@ -1989,17 +1989,23 @@ msgstr "REDIGER PADTOKEY PROFIL"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "LAG PADTOKEY PROFIL"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "REDIGER MAPPE METADATA"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "ENDRE DETTE SPILLETS METADATA"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "SE PAD TIL TASTATURINFORMASJON"
@@ -3807,9 +3813,6 @@ msgstr "har flere spill"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "VIS '..' FORELDRMAPPE"
 
-msgid "ICONS"
-msgstr ""
-
 msgid "AFTER NAME"
 msgstr "ETTERNAVN"
 
@@ -5375,9 +5378,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

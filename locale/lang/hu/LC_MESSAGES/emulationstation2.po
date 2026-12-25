@@ -736,6 +736,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr "IKONOK"
+
 msgid "DEVICE"
 msgstr "MEGHAJTÓ"
 
@@ -1841,6 +1844,44 @@ msgstr "KOMPATIBILIS MAG(OK)"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "A JÁTÉK EREDMÉNYEINEK MEGTEKINTÉSE"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "TÉTEL TÖRLÉSE"
+
+msgid "DELETE GAME"
+msgstr "JÁTÉK TÖRLÉSE"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"EZZEL LETÖRLÖD AZ AKTUÁLIS JÁTÉK FÁJLOKAT!\n"
+"BIZTOS VAGY BENNE?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "JÁTÉK"
 
@@ -1886,41 +1927,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "TÉTEL TÖRLÉSE"
-
-msgid "DELETE GAME"
-msgstr "JÁTÉK TÖRLÉSE"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"EZZEL LETÖRLÖD AZ AKTUÁLIS JÁTÉK FÁJLOKAT!\n"
-"BIZTOS VAGY BENNE?"
-
 msgid "NFC"
 msgstr "NFC"
 
@@ -1964,29 +1970,23 @@ msgstr "HOZZÁADÁS EGYEDI GYŰJTEMÉNYHEZ…"
 msgid "DELETE COLLECTION"
 msgstr "GYŰJTEMÉNY TÖRLÉSE"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "LEKÉRÉS"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "KÖNYVTÁR METAADATAINAK SZERKESZTÉSE"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "JÁTÉK METAADATAINAK SZERKESZTÉSE"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
@@ -1994,17 +1994,23 @@ msgstr "PADTOKEY PROFIL SZERKESZTÉSE"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "PADTOKEY PROFIL LÉTREHOZÁSA"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "KÖNYVTÁR METAADATAINAK SZERKESZTÉSE"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "JÁTÉK METAADATAINAK SZERKESZTÉSE"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "PAD2KEY INFORMÁCIÓ"
@@ -3830,9 +3836,6 @@ msgstr "több játék található"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "'..' SZÜLŐ KÖNYVTÁR MEGJELENÍTÉSE"
 
-msgid "ICONS"
-msgstr "IKONOK"
-
 msgid "AFTER NAME"
 msgstr "NÉV UTÁN"
 
@@ -5404,9 +5407,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

@@ -734,6 +734,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr "图标"
+
 msgid "DEVICE"
 msgstr "设备"
 
@@ -1834,6 +1837,44 @@ msgstr "兼容内核"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "查看此游戏的成就"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "删除项目"
+
+msgid "DELETE GAME"
+msgstr "删除游戏"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"这个操作会删除实际的游戏文件!\n"
+"确定要执行吗?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "游戏"
 
@@ -1879,41 +1920,6 @@ msgstr ""
 msgid "GAME DOWNLOADED"
 msgstr ""
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "删除项目"
-
-msgid "DELETE GAME"
-msgstr "删除游戏"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"这个操作会删除实际的游戏文件!\n"
-"确定要执行吗?"
-
 msgid "NFC"
 msgstr "NFC"
 
@@ -1956,29 +1962,23 @@ msgstr "添加到自定义合辑…"
 msgid "DELETE COLLECTION"
 msgstr "删除合辑"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "抓取封面元数据"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "编辑文件夹元数据"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "编辑此游戏元数据"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "编辑映射键盘文件"
@@ -1986,17 +1986,23 @@ msgstr "编辑映射键盘文件"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "创建映射键盘文件（手柄映射键鼠）"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "编辑文件夹元数据"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "编辑此游戏元数据"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "查看键盘映射信息"
@@ -3791,9 +3797,6 @@ msgstr "有多个游戏"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "显示 '..' 父文件夹（上级）"
 
-msgid "ICONS"
-msgstr "图标"
-
 msgid "AFTER NAME"
 msgstr "游戏名的后面"
 
@@ -5356,9 +5359,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"

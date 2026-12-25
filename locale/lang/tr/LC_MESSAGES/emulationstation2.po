@@ -747,6 +747,9 @@ msgstr ""
 msgid "OPERATING SYSTEM"
 msgstr ""
 
+msgid "ICONS"
+msgstr "SİMGELER"
+
 msgid "DEVICE"
 msgstr "CİHAZ"
 
@@ -1851,6 +1854,44 @@ msgstr "UYUMLU ÇEKİRDEKLER"
 msgid "VIEW THIS GAME'S ACHIEVEMENTS"
 msgstr "BU OYUNUN BAŞARIMLARINI GÖSTER"
 
+msgid "TAKE OUT OF THE GAMES"
+msgstr ""
+
+msgid "DELETE APP"
+msgstr ""
+
+msgid "DELETE ITEM"
+msgstr "ÖĞEYİ SİL"
+
+msgid "DELETE GAME"
+msgstr "OYUNU SİL"
+
+msgid "THIS APP IS RUNNING"
+msgstr ""
+
+msgid "THIS GAME IS RUNNING"
+msgstr ""
+
+msgid ""
+"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
+"IT IS NOT UNINSTALLED."
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
+"ARE YOU SURE?"
+msgstr ""
+
+msgid ""
+"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
+"ARE YOU SURE?"
+msgstr ""
+"BU, GERÇEK OYUN DOSYALARINI SİLECEKTİR!\n"
+"EMİN MİSİN?"
+
+msgid "APP"
+msgstr ""
+
 msgid "GAME"
 msgstr "OYUN"
 
@@ -1896,41 +1937,6 @@ msgstr "ROMM'DAN İNDİR"
 msgid "GAME DOWNLOADED"
 msgstr "OYUN İNDİRİLDİ"
 
-msgid "TAKE OUT OF THE GAMES"
-msgstr ""
-
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ÖĞEYİ SİL"
-
-msgid "DELETE GAME"
-msgstr "OYUNU SİL"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
-msgid ""
-"THE APP WILL STOP BEING A GAME AND GO BACK TO THE DRAWER.\n"
-"IT IS NOT UNINSTALLED."
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
-msgstr ""
-
-msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr ""
-"BU, GERÇEK OYUN DOSYALARINI SİLECEKTİR!\n"
-"EMİN MİSİN?"
-
 msgid "NFC"
 msgstr "NFC"
 
@@ -1973,29 +1979,23 @@ msgstr "ÖZEL KOLEKSİYONA EKLE..."
 msgid "DELETE COLLECTION"
 msgstr "KOLEKSİYONU SİL"
 
-msgid "SHOW IN THE APPS"
-msgstr ""
-
-msgid "HIDE FROM THE APPS"
+msgid "PIN TO HOME"
 msgstr ""
 
 msgid "SCRAPE APP"
 msgstr ""
 
-msgid "THE INFO OF THE APP COULD NOT BE OPENED"
-msgstr ""
-
-msgid "MARK AS GAME"
-msgstr ""
-
-msgid "UNINSTALL APP"
-msgstr ""
-
-msgid "THE APP COULD NOT BE UNINSTALLED"
-msgstr ""
-
 msgid "SCRAPE"
 msgstr "BİLGİ GETİRİCİ"
+
+msgid "EDIT FOLDER METADATA"
+msgstr "KLASÖR ÜST VERİLERİNİ DÜZENLE"
+
+msgid "EDIT THIS GAME'S METADATA"
+msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
+
+msgid "EMULATOR AND OPTIONS"
+msgstr ""
 
 msgid "EDIT PADTOKEY PROFILE"
 msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
@@ -2003,17 +2003,23 @@ msgstr "KOL İLE TUŞ PROFİLİNİ DÜZENLE"
 msgid "CREATE PADTOKEY PROFILE"
 msgstr "KOL İLE TUŞ PROFİLİ OLUŞTUR"
 
-msgid "EMULATOR AND OPTIONS"
+msgid "THE INFO OF THE APP COULD NOT BE OPENED"
 msgstr ""
 
-msgid "PIN TO HOME"
+msgid "MARK AS GAME"
 msgstr ""
 
-msgid "EDIT FOLDER METADATA"
-msgstr "KLASÖR ÜST VERİLERİNİ DÜZENLE"
+msgid "SHOW IN THE APPS"
+msgstr ""
 
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
+msgid "HIDE FROM THE APPS"
+msgstr ""
+
+msgid "UNINSTALL APP"
+msgstr ""
+
+msgid "THE APP COULD NOT BE UNINSTALLED"
+msgstr ""
 
 msgid "VIEW PAD TO KEYBOARD INFORMATION"
 msgstr "KOL İLE KLAVYE BİLGİLERİNİ GÖRÜNTÜLE"
@@ -3845,9 +3851,6 @@ msgstr "çoklu oyun mevcutsa"
 msgid "SHOW '..' PARENT FOLDER"
 msgstr "'..' ÜST KLASÖRÜNÜ GÖSTER"
 
-msgid "ICONS"
-msgstr "SİMGELER"
-
 msgid "AFTER NAME"
 msgstr "SONRAKİ İSİM"
 
@@ -5439,9 +5442,6 @@ msgstr ""
 
 msgctxt "a running game"
 msgid "NOW PLAYING"
-msgstr ""
-
-msgid "APP"
 msgstr ""
 
 msgid "THIS SHORTCUT IS NOT AVAILABLE"
