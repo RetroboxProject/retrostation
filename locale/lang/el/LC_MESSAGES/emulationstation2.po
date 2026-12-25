@@ -1035,15 +1035,15 @@ msgid "FORGET"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
+msgid "Are you sure you want to forget '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
+msgid "Are you sure you want to connect to '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
+msgid "Are you sure you want to disconnect '%s'?"
 msgstr ""
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1062,8 +1062,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "ΟΙ ΣΥΣΚΕΥΕΣ BLUETOOTH ΔΙΑΓΡΑΦΗΚΑΝ."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "ΕΙΣΕ ΣΙΓΟΥΡΟΣ ΓΙΑ ΔΙΑΓΡΑΦΗ ΤΟΥ '%s'  ?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Εισε σιγουρος για διαγραφη του '%s'  ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "ΖΕΥΞΗ ΣΥΣΚΕΥΗΣ BLUETOOTH"
@@ -1862,16 +1862,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"ΑΥΤΟ ΘΑ ΔΙΑΓΡΑΨΕΙ ΤΟ/Α ΠΡΑΓΜΑΤΙΚΟ/Α ΑΡΧΕΙΟ/Α ΠΑΙΧΝΙΔΙΟΥ/ΩΝ!\n"
-"ΕΙΣΤΕ ΣΙΓΟΥΡΟΣ;"
+"Αυτο θα διαγραψει το/α πραγματικο/α αρχειο/α παιχνιδιου/ων!\n"
+"Ειστε σιγουρος;"
 
 msgid "APP"
 msgstr ""
@@ -2008,8 +2008,8 @@ msgstr "ΠΡΟΒΟΛΗ PAD ΣΤΙΣ ΠΛΗΡΟΦΟΡΙΕΣ ΠΛΗΚΤΡΟΛΟΓ�
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "ΑΥΤΗ Η ΕΠΙΛΟΓΗ ΕΙΝΑΙ ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΗ ΟΤΑΝ ΤΡΕΧΕΙ Ο SCRAPER"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ΕΙΣΤΕ ΣΙΓΟΥΡΟΣ ΠΩΣ ΘΕΛΕΤΕ ΝΑ ΔΙΑΓΡΑΨΕΤΕ ΑΥΤΟ ΤΟ ΑΝΤΙΚΕΙΜΕΝΟ ;"
+msgid "Are you sure you want to delete this item?"
+msgstr "Ειστε σιγουρος πως θελετε να διαγραψετε αυτο το αντικειμενο ;"
 
 msgid "INPUT"
 msgstr "ΕΙΣΑΓΩΓΗ"
@@ -2379,8 +2379,8 @@ msgstr "ΕΓΚΑΤΑΣΤΑΣΗ ΣΕ ΝΕΟ ΔΙΣΚΟ"
 msgid "TARGET ARCHITECTURE"
 msgstr "ΕΝΔΕΙΚΤΙΚΗ ΑΡΧΙΤΕΚΤΟΝΙΚΗ"
 
-msgid "ARE YOU SURE?"
-msgstr "ΕΙΣΤΕ ΣΙΓΟΥΡΟΣ?"
+msgid "Are you sure?"
+msgstr "Ειστε σιγουρος?"
 
 msgid "NETWORK REQUIRED"
 msgstr "ΑΠΑΙΤΕΙΤΑΙ ΔΙΚΤΥΟ"
@@ -2706,8 +2706,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "Ο SCRAPER ΤΡΕΧΕΙ. ΘΕΛΕΤΕ ΝΑ ΣΤΑΜΑΤΗΣΕΙ?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "ΝΑ ΓΙΝΕΙ ΑΝΑΝΕΩΣΗ ΛΙΣΤΑΣ ΠΑΧΝΙΔΙΩΝ?"
+msgid "Really update gamelists?"
+msgstr "Να γινει ανανεωση λιστας παχνιδιων?"
 
 msgid "HOME"
 msgstr ""
@@ -2739,20 +2739,20 @@ msgstr "Θελετε απενεργοποιηση;"
 msgid "RESTART SYSTEM"
 msgstr "ΕΠΑΝΕΚΚΙΝΗΣΗ ΣΥΣΤΗΜΑΤΟΣ"
 
-msgid "REALLY RESTART?"
-msgstr "ΘΕΛΕΤΕ ΝΑ ΚΑΝΕΤΕ ΕΠΑΝΕΚΚΙΝΗΣΗ;"
+msgid "Really restart?"
+msgstr "Θελετε να κανετε επανεκκινηση;"
 
 msgid "SUSPEND SYSTEM"
 msgstr ""
 
-msgid "REALLY SUSPEND?"
+msgid "Really suspend?"
 msgstr ""
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ ΣΥΣΤΗΜΑΤΟΣ"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "ΘΕΛΕΤΕ ΝΑ ΚΑΝΕΤΕ ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ;"
+msgid "Really shutdown?"
+msgstr "Θελετε να κανετε απενεργοποιηση;"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "ΓΡΗΓΟΡΗ ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ ΣΥΣΤΗΜΑΤΟΣ"
@@ -2760,8 +2760,8 @@ msgstr "ΓΡΗΓΟΡΗ ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ ΣΥΣΤΗΜΑΤΟΣ"
 msgid "Shutdown without saving metadata."
 msgstr ""
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "ΘΕΛΕΤΕ ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ ΧΩΡΙΣ ΤΗΝ ΑΠΟΘΗΚΕΥΣΗ ΜΕΤΑΔΕΔΟΜΕΝΩΝ;"
+msgid "Really shutdown without saving metadata?"
+msgstr "Θελετε απενεργοποιηση χωρις την αποθηκευση μεταδεδομενων;"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ EMULATIONSTATION"
@@ -3079,7 +3079,7 @@ msgstr ""
 msgid "START LOCAL MEDIA UPDATE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgid "Really update from local media?"
 msgstr ""
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
@@ -3097,7 +3097,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3442,7 +3442,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3746,8 +3746,8 @@ msgstr "ΔΙΑΜΟΡΦΩΣΗ ΤΩΡΑ"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "ΟΙ ΕΠΙΛΕΓΜΕΝΕΣ ΕΠΙΛΟΓΕΣ ΔΕΝ ΕΙΝΑΙ ΕΓΚΥΡΕΣ"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ΕΙΣΤΕ ΣΙΓΟΥΡΟΣ ΠΩΣ ΘΕΛΕΤΕ ΝΑ ΔΙΑΜΟΡΦΩΣΕΤΕ ΑΥΤΟΝ ΤΟΝ ΔΙΣΚΟ ;"
+msgid "Are you sure you want to format this drive?"
+msgstr "Ειστε σιγουρος πως θελετε να διαμορφωσετε αυτον τον δισκο ;"
 
 msgid "SAFELY EJECT A DISK"
 msgstr ""
@@ -4907,8 +4907,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "ΤΡΕΧΟΝ ΘΕΜΑ"
 
-msgid "REALLY UPDATE?"
-msgstr "ΘΕΛΕΤΕ ΝΑ ΚΑΝΕΤΕ ΑΝΑΒΑΘΜΙΣΗ;"
+msgid "Really update?"
+msgstr "Θελετε να κανετε αναβαθμιση;"
 
 #, c-format
 msgid ""

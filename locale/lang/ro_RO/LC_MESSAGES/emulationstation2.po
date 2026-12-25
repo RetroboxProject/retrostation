@@ -1036,16 +1036,16 @@ msgid "FORGET"
 msgstr "UITĂ"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "EȘTI SIGUR CĂ VREI SĂ UIȚI „%s”?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Ești sigur că vrei să uiți „%s”?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "EȘTI SIGUR CĂ VREI SĂ TE CONECTEZI LA „%s”?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Ești sigur că vrei să te conectezi la „%s”?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "EȘTI SIGUR CĂ VREI SĂ TE DECONECTEZI DE LA „%s”?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Ești sigur că vrei să te deconectezi de la „%s”?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "LISTĂ DISPOZITIVE BLUETOOTH"
@@ -1063,8 +1063,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "DISPOZITIVELE BLUETOOTH AU FOST ȘTERSE."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "EȘTI SIGUR CĂ DOREȘTI SĂ ELIMINI „%s”?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Ești sigur că dorești să elimini „%s”?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "CONECTEAZĂ UN DISPOZITIV BLUETOOTH"
@@ -1870,16 +1870,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"ACEST LUCRU VA ȘTERGE FIȘIERUL JOCULUI!\n"
-"EȘTI SIGUR?"
+"Acest lucru va șterge fișierul jocului!\n"
+"Ești sigur?"
 
 msgid "APP"
 msgstr ""
@@ -2019,8 +2019,8 @@ msgstr "VEZI INFORMAȚIA PADTOKEY"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "ACEASTĂ FUNCȚIE ESTE DEZACTIVATĂ CÂT TIMP SE PREIAU INFORMAȚII"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "EȘTI SIGUR CĂ DOREȘTI SĂ ȘTERGI ACEST ELEMENT?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Ești sigur că dorești să ștergi acest element?"
 
 msgid "INPUT"
 msgstr "INTRARE"
@@ -2390,8 +2390,8 @@ msgstr "INSTALEAZĂ PE UN DISC NOU"
 msgid "TARGET ARCHITECTURE"
 msgstr "ARHITECTURĂ ȚINTĂ"
 
-msgid "ARE YOU SURE?"
-msgstr "EȘTI SIGUR?"
+msgid "Are you sure?"
+msgstr "Ești sigur?"
 
 msgid "NETWORK REQUIRED"
 msgstr "REȚEA NECESARĂ"
@@ -2717,8 +2717,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "PRELUAREA INFORMAȚIILOR ESTE ÎN CURS. DOREȘTI SĂ O OPREȘTI?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "DOREȘTI ACTUALIZAREA LISTELOR DE JOCURI?"
+msgid "Really update gamelists?"
+msgstr "Dorești actualizarea listelor de jocuri?"
 
 msgid "HOME"
 msgstr ""
@@ -2750,20 +2750,20 @@ msgstr "Dorești să închizi?"
 msgid "RESTART SYSTEM"
 msgstr "REPORNEȘTE SISTEMUL"
 
-msgid "REALLY RESTART?"
-msgstr "DOREȘTI REPORNIREA?"
+msgid "Really restart?"
+msgstr "Dorești repornirea?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SUSPENDĂ SISTEMUL"
 
-msgid "REALLY SUSPEND?"
-msgstr "DOREȘTI SUSPENDAREA?"
+msgid "Really suspend?"
+msgstr "Dorești suspendarea?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "ÎNCHIDE SISTEMUL"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "DOREȘTI ÎNCHIDEREA?"
+msgid "Really shutdown?"
+msgstr "Dorești închiderea?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "ÎNCHIDE SISTEMUL RAPID"
@@ -2771,8 +2771,8 @@ msgstr "ÎNCHIDE SISTEMUL RAPID"
 msgid "Shutdown without saving metadata."
 msgstr "Închide fără să salvezi metadatele."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "DOREȘTI SĂ ÎNCHIZI FĂRĂ SĂ SALVEZI METADATELE?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Dorești să închizi fără să salvezi metadatele?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "ÎNCHIDE EMULATIONSTATION"
@@ -3098,8 +3098,8 @@ msgstr "ACTUALIZATORUL DEJA RULEAZĂ"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "ÎNCEPE ACTUALIZAREA DIN FIȘIER LOCAL"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "DOREȘTI SĂ ACTUALIZEZI DIN FIȘIER LOCAL?"
+msgid "Really update from local media?"
+msgstr "Dorești să actualizezi din fișier local?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "ACTUALIZĂRI SOFTWARE VIA TORRENT"
@@ -3116,8 +3116,8 @@ msgstr "Serviciu de actualizare via torrent oprit"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "ÎNCEPE ACTUALIZAREA DIN FIȘIER TORRENT"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "DOREȘTI SĂ ACTUALIZEZI DIN FIȘIER TORRENT?"
+msgid "Really update from torrent file?"
+msgstr "Dorești să actualizezi din fișier torrent?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "STARE DESCĂRCARE"
@@ -3469,7 +3469,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3788,8 +3788,8 @@ msgstr "FORMATEAZĂ ACUM"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "OPȚIUNILE SELECTATE SUNT INVALIDE"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "EȘTI SIGUR CĂ DOREȘTI SĂ FORMATEZI ACEASTĂ UNITATE?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Ești sigur că dorești să formatezi această unitate?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "SCOATE ÎN SIGURANȚĂ UN DISC"
@@ -4954,8 +4954,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "TEMA CURENTĂ"
 
-msgid "REALLY UPDATE?"
-msgstr "DOREȘTI SĂ ACTUALIZEZI?"
+msgid "Really update?"
+msgstr "Dorești să actualizezi?"
 
 #, c-format
 msgid ""

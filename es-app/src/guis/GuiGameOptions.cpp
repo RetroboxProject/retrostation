@@ -189,7 +189,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				return;
 			}
 
-			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : isApp ? _("THIS WILL DELETE THE APP AND ITS PICTURES!\nARE YOU SURE?") : _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"),
+			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : isApp ? _("This will delete the app and its pictures!\nAre you sure?") : _("This will delete the actual game file(s)!\nAre you sure?"), _("YES"),
 				[this, game]
 			{
 				deleteGame(game);
@@ -744,7 +744,7 @@ void GuiGameOptions::deleteCollection()
 	if (getCustomCollectionName() == CollectionSystemManager::get()->getCustomCollectionsBundle()->getName())
 		return;
 
-	mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"), _("YES"),
+	mWindow->pushGui(new GuiMsgBox(mWindow, _("Are you sure you want to delete this item?"), _("YES"),
 		[this]
 		{
 			std::map<std::string, CollectionSystemData> customCollections = CollectionSystemManager::get()->getCustomCollectionSystems();

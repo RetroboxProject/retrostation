@@ -57,7 +57,7 @@ GuiInstallStart::GuiInstallStart(Window* window) : GuiSettings(window, _("INSTAL
 			mMenu.addWithLabel(_("TARGET ARCHITECTURE"), moptionsArchitecture);
 
 		moptionsValidation = std::make_shared<SwitchComponent>(mWindow);
-		mMenu.addWithLabel(_("ARE YOU SURE?"), moptionsValidation);
+		mMenu.addWithLabel(Utils::String::toUpper(_("Are you sure?")), moptionsValidation);
 		
 		mMenu.addButton(_("INSTALL"), "install", std::bind(&GuiInstallStart::start, this));
 		addBackButton();

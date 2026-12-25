@@ -466,7 +466,7 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 		return;
 	}
 
-	window->pushGui(new GuiMsgBox(window, _("REALLY UPDATE GAMELISTS?"), _("YES"), [window]
+	window->pushGui(new GuiMsgBox(window, _("Really update gamelists?"), _("YES"), [window]
 		{
 			Scripting::fireEvent("update-gamelists");
 			ViewController::reloadAllGames(window, true, true, true);
@@ -618,7 +618,7 @@ void GuiMenu::openQuitMenu_static(Window* window)
 	auto s = new GuiSettings(window, _("QUIT").c_str(), "", nullptr, true);
 
 	s->addEntry(_("RESTART SYSTEM"), false, [window] {
-		window->pushGui(new GuiMsgBox(window, _("REALLY RESTART?"),
+		window->pushGui(new GuiMsgBox(window, _("Really restart?"),
 			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); },
 			_("NO"), nullptr));
 	}, "iconRestart");
@@ -626,20 +626,20 @@ void GuiMenu::openQuitMenu_static(Window* window)
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::SUSPEND))
 	{
 		s->addEntry(_("SUSPEND SYSTEM"), false, [window, s] {
-			window->pushGui(new GuiMsgBox(window, _("REALLY SUSPEND?"),
+			window->pushGui(new GuiMsgBox(window, _("Really suspend?"),
 				_("YES"), [s] { s->close(); ApiSystem::getInstance()->suspend(); },
 				_("NO"), nullptr));
 		}, "iconFastShutdown");
 	}
 
 	s->addEntry(_("SHUTDOWN SYSTEM"), false, [window] {
-		window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN?"),
+		window->pushGui(new GuiMsgBox(window, _("Really shutdown?"),
 			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::SHUTDOWN); },
 			_("NO"), nullptr));
 	}, "iconShutdown");
 
 	s->addWithDescription(_("FAST SHUTDOWN SYSTEM"),_("Shutdown without saving metadata."), nullptr, [window] {
-		window->pushGui(new GuiMsgBox(window, _("REALLY SHUTDOWN WITHOUT SAVING METADATA?"),
+		window->pushGui(new GuiMsgBox(window, _("Really shutdown without saving metadata?"),
 			_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::FAST_SHUTDOWN); },
 			_("NO"), nullptr));
 	}, "iconFastShutdown");

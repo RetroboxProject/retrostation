@@ -1053,16 +1053,16 @@ msgid "FORGET"
 msgstr "UNUT"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "UNUTMAK İSTEDİĞİNİZDEN EMİN MİSİNİZ '%s' ?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Unutmak istediğinizden emin misiniz '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "'%s' ile BAĞLANMAK İSTİYOR MUSUN?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "'%s' ile bağlanmak istiyor musun?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "'%s' ile BAĞLANTIYI KESMEK İSTİYOR MUSUN?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "'%s' ile bağlantıyı kesmek istiyor musun?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "BLUETOOTH CİHAZ LİSTESİ"
@@ -1080,8 +1080,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH CİHAZLARI SİLİNDİ."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "BUNU SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ '%s' ?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Bunu silmek istediğinize emin misiniz '%s' ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "BİR BLUETOOTH CİHAZI EŞLE"
@@ -1886,16 +1886,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"BU, GERÇEK OYUN DOSYALARINI SİLECEKTİR!\n"
-"EMİN MİSİN?"
+"Bu, gerçek oyun dosyalarını silecektir!\n"
+"Emin misin?"
 
 msgid "APP"
 msgstr ""
@@ -2035,8 +2035,8 @@ msgstr "KOL İLE KLAVYE BİLGİLERİNİ GÖRÜNTÜLE"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "BİLGİ GETİRİCİ ÇALIŞIRKEN BU ÖZELLİK DEVRE DIŞIDIR"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "BUNU SİLMEK İSTEDİĞİNİZDEN EMİN MİSİNİZ?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Bunu silmek istediğinizden emin misiniz?"
 
 msgid "INPUT"
 msgstr "GİRDİ"
@@ -2413,8 +2413,8 @@ msgstr "YENİ BİR DİSKE KUR"
 msgid "TARGET ARCHITECTURE"
 msgstr "HEDEF MİMARİ"
 
-msgid "ARE YOU SURE?"
-msgstr "EMİN MİSİN?"
+msgid "Are you sure?"
+msgstr "Emin misin?"
 
 msgid "NETWORK REQUIRED"
 msgstr "AĞ GEREKLİ"
@@ -2746,8 +2746,8 @@ msgstr "ROMM"
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "BİLGİ GETİRİCİ ÇALIŞIYOR. DURDURMAK İSTER MİSİN?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "OYUN LİSTESİ GÜNCELLENSİN Mİ?"
+msgid "Really update gamelists?"
+msgstr "Oyun listesi güncellensin mi?"
 
 msgid "HOME"
 msgstr ""
@@ -2779,20 +2779,20 @@ msgstr "Çıkılsın mı?"
 msgid "RESTART SYSTEM"
 msgstr "SİSTEMİ YENİDEN BAŞLAT"
 
-msgid "REALLY RESTART?"
-msgstr "YENİDEN BAŞLATILSIN MI?"
+msgid "Really restart?"
+msgstr "Yeniden başlatılsın mı?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SİSTEMİ ASKIYA AL"
 
-msgid "REALLY SUSPEND?"
-msgstr "ASKIYA ALINSIN MI ?"
+msgid "Really suspend?"
+msgstr "Askıya alınsın mı ?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "SİSTEMİ KAPAT"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "KAPATILSIN MI?"
+msgid "Really shutdown?"
+msgstr "Kapatılsın mı?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "SİSTEMİ HIZLI KAPAT"
@@ -2800,8 +2800,8 @@ msgstr "SİSTEMİ HIZLI KAPAT"
 msgid "Shutdown without saving metadata."
 msgstr "Üst veri kaydedilmeden kapatılıyor."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "ÜST VERİLER KAYDEDİLMEDEN KAPATILSIN MI?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Üst veriler kaydedilmeden kapatılsın mı?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "EMULATIONSTATION'DAN ÇIK"
@@ -3126,8 +3126,8 @@ msgstr "GÜNCELLEYİCİ ZATEN ÇALIŞIYOR"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "YEREL MEDYA GÜNCELLEMESİNİ BAŞLAT"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "GERÇEKTEN YEREL MEDYADAN GÜNCELLENSİN Mİ?"
+msgid "Really update from local media?"
+msgstr "Gerçekten yerel medyadan güncellensin mi?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "TORRENT ÜZERİNDEN YAZILIM GÜNCELLEMELERİ"
@@ -3144,8 +3144,8 @@ msgstr "Torrent güncelleme hizmeti durduruldu"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "TORRENT DOSYASINDAN GÜNCELLEMEYİ BAŞLAT"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "GERÇEKTEN TORRENT DOSYASINDAN GÜNCELLENSİN Mİ?"
+msgid "Really update from torrent file?"
+msgstr "Gerçekten torrent dosyasından güncellensin mi?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "İNDİRME DURUMU"
@@ -3493,7 +3493,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3810,8 +3810,8 @@ msgstr "ŞİMDİ BİÇİMLENDİR"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "SEÇİLEN AYARLAR GEÇERSİZ"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "BU SÜRÜCÜYÜ BİÇİMLENDİRMEK İSTİYOR MUSUNUZ?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Bu sürücüyü biçimlendirmek istiyor musunuz?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "DİSKİ GÜVENLİ BİR ŞEKİLDE ÇIKAR"
@@ -4994,8 +4994,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "MEVCUT TEMA"
 
-msgid "REALLY UPDATE?"
-msgstr "GÜNCELLENSİN Mİ?"
+msgid "Really update?"
+msgstr "Güncellensin mi?"
 
 #, c-format
 msgid ""

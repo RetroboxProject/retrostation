@@ -1054,16 +1054,16 @@ msgid "FORGET"
 msgstr "VERGESSEN"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "BIST DU SICHER, DASS DU '%s' VERGESSEN WILLST?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Bist du sicher, dass du '%s' vergessen willst?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "EINE VERBINDUNG ZU '%s' HERSTELLEN?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Eine Verbindung zu '%s' herstellen?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "DIE VERBINDUNG ZU '%s' TRENNEN?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Die Verbindung zu '%s' trennen?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "BLUETOOTH GERÄTELISTE"
@@ -1081,8 +1081,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH-GERÄTE WURDEN GELÖSCHT."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "BIST DU SICHER, DASS DU '%s' ENTFERNEN MÖCHTEST?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Bist du sicher, dass du '%s' entfernen möchtest?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "BLUETOOTH-GERÄT KOPPELN"
@@ -1893,18 +1893,18 @@ msgstr ""
 "Sie wird nicht deinstalliert."
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
-"DIE APP UND IHRE BILDER WERDEN GELÖSCHT!\n"
-"BIST DU SICHER?"
+"Die App und ihre Bilder werden gelöscht!\n"
+"Bist du sicher?"
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"DIES WIRD DIE AKTUELLE(N) SPIELE-DATEI(EN) LÖSCHEN!\n"
-"BIST DU SICHER?"
+"Dies wird die aktuelle(n) Spiele-Datei(en) löschen!\n"
+"Bist du sicher?"
 
 msgid "APP"
 msgstr "APP"
@@ -2044,8 +2044,8 @@ msgstr "PAD-TO-KEYBOARD INFORMATIONEN ANZEIGEN"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "DIESE FUNKTION IST DEAKTIVIERT, WÄHREND DER SCRAPER LÄUFT"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "BIST DU SICHER, DASS DU DIESES ELEMENT ENTFERNEN MÖCHTEST?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Bist du sicher, dass du dieses Element entfernen möchtest?"
 
 msgid "INPUT"
 msgstr "EINGABE"
@@ -2416,8 +2416,8 @@ msgstr "AUF EINEM NEUEN DATENTRÄGER INSTALLIEREN"
 msgid "TARGET ARCHITECTURE"
 msgstr "ZIELARCHITEKTUR"
 
-msgid "ARE YOU SURE?"
-msgstr "BIST DU SICHER?"
+msgid "Are you sure?"
+msgstr "Bist du sicher?"
 
 msgid "NETWORK REQUIRED"
 msgstr "NETZWERK BENÖTIGT"
@@ -2751,8 +2751,8 @@ msgstr "ROMM"
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SCRAPER LÄUFT GERADE. MÖCHTEST DU DIESEN VORGANG STOPPEN?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "SPIELELISTEN WIRKLICH UPDATEN?"
+msgid "Really update gamelists?"
+msgstr "Spielelisten wirklich updaten?"
 
 msgid "HOME"
 msgstr "HOME"
@@ -2784,20 +2784,20 @@ msgstr "Wirklich beenden?"
 msgid "RESTART SYSTEM"
 msgstr "SYSTEM NEUSTARTEN"
 
-msgid "REALLY RESTART?"
-msgstr "WIRKLICH NEUSTARTEN?"
+msgid "Really restart?"
+msgstr "Wirklich neustarten?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SYSTEM IN RUHEZUSTAND VERSETZEN"
 
-msgid "REALLY SUSPEND?"
-msgstr "WIRKLICH IN RUHEZUSTAND VERSETZEN?"
+msgid "Really suspend?"
+msgstr "Wirklich in Ruhezustand versetzen?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "SYSTEM HERUNTERFAHREN"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "WIRKLICH HERUNTERFAHREN?"
+msgid "Really shutdown?"
+msgstr "Wirklich herunterfahren?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "SYSTEM SCHNELL HERUNTERFAHREN"
@@ -2805,8 +2805,8 @@ msgstr "SYSTEM SCHNELL HERUNTERFAHREN"
 msgid "Shutdown without saving metadata."
 msgstr "Herunterfahren ohne Metadaten zu speichern."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "WIRKLICH HERUNTERFAHREN OHNE METADATEN ZU SPEICHERN?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Wirklich herunterfahren ohne Metadaten zu speichern?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "EMULATIONSTATION BEENDEN"
@@ -3143,8 +3143,8 @@ msgstr "UPDATER LÄUFT BEREITS"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "LOKALES MEDIEN-UPDATE STARTEN"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "WIRKLICH AUS LOKALEN MEDIEN AKTUALISIEREN?"
+msgid "Really update from local media?"
+msgstr "Wirklich aus lokalen Medien aktualisieren?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "SOFTWARE-UPDATES ÜBER TORRENT"
@@ -3161,8 +3161,8 @@ msgstr "Torrent-Update-Dienst gestoppt"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "UPDATE AUS TORRENT-DATEI STARTEN"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "WIRKLICH AUS TORRENT-DATEI AKTUALISIEREN?"
+msgid "Really update from torrent file?"
+msgstr "Wirklich aus Torrent-Datei aktualisieren?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "DOWNLOAD-STATUS"
@@ -3519,9 +3519,9 @@ msgstr ""
 msgid "RESET TILES"
 msgstr "KACHELN ZURÜCKSETZEN"
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
-"DIE KACHELN WERDEN AUF DIE URSPRÜNGLICHEN ZURÜCKGESETZT. BIST DU SICHER?"
+"Die Kacheln werden auf die ursprünglichen zurückgesetzt. Bist du sicher?"
 
 msgid "USER INTERFACE"
 msgstr "BENUTZEROBERFLÄCHE"
@@ -3840,8 +3840,8 @@ msgstr "JETZT FORMATIEREN"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "GEWÄHLTE OPIONEN SIND UNGÜLTIG"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "BIST DU SICHER, DASS DU DIESES LAUFWERK FORMATIEREN WILLST?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Bist du sicher, dass du dieses Laufwerk formatieren willst?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "LAUFWERK SICHER AUSWERFEN"
@@ -5045,8 +5045,8 @@ msgstr "WEITERE THEMES"
 msgid "CURRENT THEME"
 msgstr "AKTUELLES THEME"
 
-msgid "REALLY UPDATE?"
-msgstr "WIRKLICH UPDATEN?"
+msgid "Really update?"
+msgstr "Wirklich updaten?"
 
 #, c-format
 msgid ""

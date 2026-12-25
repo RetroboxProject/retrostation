@@ -1055,16 +1055,16 @@ msgid "FORGET"
 msgstr "OBLIDAR"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "ESTÀS SEGUR DE VOLER OBLIDAR ‘%s’?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Estàs segur de voler oblidar ‘%s’?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "ESTÀS SEGUR DE VOLER CONNECTAR ‘%s’?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Estàs segur de voler connectar ‘%s’?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "ESTÀS SEGUR DE VOLER DESCONNECTAR ‘%s’?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Estàs segur de voler desconnectar ‘%s’?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "LLISTA DE DISPOSITIUS BLUETOOTH"
@@ -1082,8 +1082,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "ELS DISPOSITIUS BLUETOOTH S'HAN ELIMINAT."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "SEGUR QUE VOLS ELIMINAR '%s'?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Segur que vols eliminar '%s'?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "APARELLAR UN DISPOSITIU BLUETOOTH"
@@ -1888,18 +1888,18 @@ msgstr ""
 "No es desinstal·la."
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
-"S'ESBORRARAN L'APLICACIÓ I LES SEVES IMATGES!\n"
-"N'ESTÀS SEGUR?"
+"S'esborraran l'aplicació i les seves imatges!\n"
+"N'estàs segur?"
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"AIXÒ ELIMINARÀ L’ARXIU(S) DEL JOC ACTUAL!\n"
-"ESTÀS SEGUR?"
+"Això eliminarà l’arxiu(s) del joc actual!\n"
+"Estàs segur?"
 
 msgid "APP"
 msgstr "APLICACIÓ"
@@ -2039,8 +2039,8 @@ msgstr "VEURE INFORMACIÓ DE COMANDAMENT A TECLAT"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "AQUESTA FUNCIÓ ESTÀ DESHABILITADA MENTRE S'OBTENEN DADES"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ESTÀS SEGUR QUE VOLS ESBORRAR AQUEST ELEMENT?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Estàs segur que vols esborrar aquest element?"
 
 msgid "INPUT"
 msgstr "ENTRADA"
@@ -2409,8 +2409,8 @@ msgstr "INSTAL·LACIÓ EN UN NOU DISC"
 msgid "TARGET ARCHITECTURE"
 msgstr "ARQUITECTURA DE DESTINACIÓ"
 
-msgid "ARE YOU SURE?"
-msgstr "ESTÀS SEGUR?"
+msgid "Are you sure?"
+msgstr "Estàs segur?"
 
 msgid "NETWORK REQUIRED"
 msgstr "ES REQUEREIX CONNEXIÓ A INTERNET"
@@ -2741,8 +2741,8 @@ msgstr "ROMM"
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "S’ESTÀ OBTENINT INFORMACIÓ DELS JOCS. VOLS PARAR EL PROCÉS?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "REALMENT VOLS ACTUALITZAR LES LLISTES DE JOCS?"
+msgid "Really update gamelists?"
+msgstr "Realment vols actualitzar les llistes de jocs?"
 
 msgid "HOME"
 msgstr "HOME"
@@ -2774,20 +2774,20 @@ msgstr "Estàs segur de voler sortir?"
 msgid "RESTART SYSTEM"
 msgstr "REINICIAR EL SISTEMA"
 
-msgid "REALLY RESTART?"
-msgstr "SEGUR QUE VOLS REINICIAR?"
+msgid "Really restart?"
+msgstr "Segur que vols reiniciar?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SUSPENDRE EL SISTEMA"
 
-msgid "REALLY SUSPEND?"
-msgstr "ESTÀ SEGUR DE VOLER SUSPENDRE?"
+msgid "Really suspend?"
+msgstr "Està segur de voler suspendre?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "APAGAR EL SISTEMA"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "SEGUR QUE VOLS APAGAR?"
+msgid "Really shutdown?"
+msgstr "Segur que vols apagar?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "APAGAR EL SISTEMA RÀPIDAMENT"
@@ -2795,8 +2795,8 @@ msgstr "APAGAR EL SISTEMA RÀPIDAMENT"
 msgid "Shutdown without saving metadata."
 msgstr "Apaga el sistema sense desar metadades."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "SEGUR QUE VOLS APAGAR SENSE DESAR LES METADADES?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Segur que vols apagar sense desar les metadades?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "SORTIR D’EMULATIONSTATION"
@@ -3126,8 +3126,8 @@ msgstr "L'ACTUALITZADOR ENCARA S'ESTÀ EXECUTANT"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "ACTUALITZAR MITJANÇANT DISPOSITIU LOCAL"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "SEGUR QUE VOLS ACTUALITZAR DES DE DISPOSITIU LOCAL?"
+msgid "Really update from local media?"
+msgstr "Segur que vols actualitzar des de dispositiu local?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "ACTUALITZACIONS VIA TORRENT"
@@ -3144,8 +3144,8 @@ msgstr "S’ha aturat el servei d’actualització Torrent"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "INICIAR ACTUALITZACIÓ DES D’ARXIU TORRENT"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "REALMENT VOLS ACTUALITZAR D’ARXIU TORRENT?"
+msgid "Really update from torrent file?"
+msgstr "Realment vols actualitzar d’arxiu torrent?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "ESTAT DE LA DESCÀRREGA"
@@ -3502,8 +3502,8 @@ msgstr ""
 msgid "RESET TILES"
 msgstr "RESTABLIR MOSAICS"
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr "ELS MOSAICS TORNARAN A SER ELS INICIALS. N'ESTÀS SEGUR?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
+msgstr "Els mosaics tornaran a ser els inicials. N'estàs segur?"
 
 msgid "USER INTERFACE"
 msgstr "INTERFÍCIE D'USUARI"
@@ -3823,8 +3823,8 @@ msgstr "FORMATAR ARA"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "LES OPCIONS SELECCIONADES NO SÓN VÀLIDES"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ESTÀ SEGUR DE VOLER FORMATAR AQUESTA UNITAT?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Està segur de voler formatar aquesta unitat?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "EXTREURE UN DISC DE FORMA SEGURA"
@@ -5015,8 +5015,8 @@ msgstr "MÉS TEMES"
 msgid "CURRENT THEME"
 msgstr "TEMA ACTUAL"
 
-msgid "REALLY UPDATE?"
-msgstr "SEGUR QUE VOLS ACTUALITZAR?"
+msgid "Really update?"
+msgstr "Segur que vols actualitzar?"
 
 #, c-format
 msgid ""

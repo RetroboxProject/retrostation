@@ -1901,7 +1901,7 @@ void Window::processStorageRequest(std::string line)
 		};
 
 		auto confirmLambda = [this, formatLambda, processNext] {
-			this->pushGui(new GuiMsgBox(this, _("ARE YOU SURE?"), 
+			this->pushGui(new GuiMsgBox(this, _("Are you sure?"), 
 				_("NO"), [processNext] { processNext(); }, 
 				_("YES"), formatLambda));
 		};

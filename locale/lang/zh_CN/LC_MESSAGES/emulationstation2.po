@@ -1032,15 +1032,15 @@ msgid "FORGET"
 msgstr "忘记"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
+msgid "Are you sure you want to forget '%s'?"
 msgstr "你确定要忘记 '%s' 吗?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
+msgid "Are you sure you want to connect to '%s'?"
 msgstr "您确定要连接到 '%s' 吗?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
+msgid "Are you sure you want to disconnect '%s'?"
 msgstr "您确定要断开 '%s' 的连接吗?"
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1059,7 +1059,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "已删除蓝牙设备。"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
+msgid "Are you sure you want to remove '%s'?"
 msgstr "你确定要移除 '%s' 吗?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1861,13 +1861,13 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
 "这个操作会删除实际的游戏文件!\n"
 "确定要执行吗?"
@@ -2010,7 +2010,7 @@ msgstr "查看键盘映射信息"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "抓取器运行时此功能被禁用"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
+msgid "Are you sure you want to delete this item?"
 msgstr "是否确定删除这个组件？"
 
 msgid "INPUT"
@@ -2378,7 +2378,7 @@ msgstr "安装到新的磁盘"
 msgid "TARGET ARCHITECTURE"
 msgstr "目标架构"
 
-msgid "ARE YOU SURE?"
+msgid "Are you sure?"
 msgstr "确定吗？"
 
 msgid "NETWORK REQUIRED"
@@ -2705,7 +2705,7 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "抓取工具正在运行，是否停止？"
 
-msgid "REALLY UPDATE GAMELISTS?"
+msgid "Really update gamelists?"
 msgstr "确定更新游戏列表吗?"
 
 msgid "HOME"
@@ -2738,19 +2738,19 @@ msgstr "确定退出?"
 msgid "RESTART SYSTEM"
 msgstr "重启"
 
-msgid "REALLY RESTART?"
+msgid "Really restart?"
 msgstr "是否重新启动?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "挂起"
 
-msgid "REALLY SUSPEND?"
+msgid "Really suspend?"
 msgstr "挂起系统吗？"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "关机"
 
-msgid "REALLY SHUTDOWN?"
+msgid "Really shutdown?"
 msgstr "是否关机?"
 
 msgid "FAST SHUTDOWN SYSTEM"
@@ -2759,7 +2759,7 @@ msgstr "快速关机"
 msgid "Shutdown without saving metadata."
 msgstr "关闭之前不保存元数据。"
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
+msgid "Really shutdown without saving metadata?"
 msgstr "是否不保存元数据并直接关机?"
 
 msgid "QUIT EMULATIONSTATION"
@@ -3076,7 +3076,7 @@ msgstr "更新程序已经运行"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "启动本地媒体更新"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgid "Really update from local media?"
 msgstr "确定从本地介质更新？"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
@@ -3094,7 +3094,7 @@ msgstr "Torrent更新服务已停止"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "从Torrent文件开始更新"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr "确定从Torrent文件开始更新？"
 
 msgid "DOWNLOAD STATUS"
@@ -3437,7 +3437,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3741,7 +3741,7 @@ msgstr "现在格式化"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "所选的选项无效"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
+msgid "Are you sure you want to format this drive?"
 msgstr "您确定要格式化这个磁盘驱动器吗？"
 
 msgid "SAFELY EJECT A DISK"
@@ -4896,7 +4896,7 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "当前主题"
 
-msgid "REALLY UPDATE?"
+msgid "Really update?"
 msgstr "确定要更新?"
 
 #, c-format

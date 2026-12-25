@@ -107,7 +107,7 @@ void GuiBluetoothDevices::onRemoveDevice(const std::string& id, const std::strin
 		deviceName = macAddress;
 
 	Window* window = mWindow;
-	window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO REMOVE '%s'?").c_str(), deviceName.c_str()),
+	window->pushGui(new GuiMsgBox(window, Utils::String::format(_("Are you sure you want to remove '%s'?").c_str(), deviceName.c_str()),
 		_("YES"), [this, window, macAddress]
 		{ 			
 			window->pushGui(new GuiLoading<bool>(window, _("PLEASE WAIT"),

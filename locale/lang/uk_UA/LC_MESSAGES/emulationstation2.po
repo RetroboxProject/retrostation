@@ -1036,16 +1036,16 @@ msgid "FORGET"
 msgstr "ЗАБУТИ"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "ВИ ВПЕВНЕНІ, ЩО ХОЧЕТЕ ЗАБУТИ '%s' ?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Ви впевнені, що хочете забути '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "ВИ ВПЕВНЕНІ, ЩО ХОЧЕТЕ ПІДКЛЮЧИТИСЯ ДО '%s' ?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Ви впевнені, що хочете підключитися до '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "ВИ ВПЕВНЕНІ, ЩО ХОЧЕТЕ ВІДКЛЮЧИТИСЯ ВІД '%s' ?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Ви впевнені, що хочете відключитися від '%s' ?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "СПИСОК BLUETOOTH-ПРИСТРОЇВ"
@@ -1063,8 +1063,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH-ПРИСТРОЇ ВИДАЛЕНО."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "ВИ ВПЕВНЕНІ, ЩО ХОЧЕТЕ ВИДАЛИТИ '%s' ?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Ви впевнені, що хочете видалити '%s' ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "СПАРУВАТИ BLUETOOTH-ПРИСТРІЙ"
@@ -1869,16 +1869,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"ЦЕ ВИДАЛИТЬ САМІ ФАЙЛИ ГРИ!\n"
-"ВИ ВПЕВНЕНІ?"
+"Це видалить самі файли гри!\n"
+"Ви впевнені?"
 
 msgid "APP"
 msgstr ""
@@ -2018,8 +2018,8 @@ msgstr "ПЕРЕГЛЯНУТИ ІНФОРМАЦІЮ PAD TO KEYBOARD"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "ЦЯ ФУНКЦІЯ НЕДОСТУПНА, ПОКИ ПРАЦЮЄ СКРЕЙПЕР"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ВИ ВПЕВНЕНІ, ЩО ХОЧЕТЕ ВИДАЛИТИ ЦЕЙ ЕЛЕМЕНТ?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Ви впевнені, що хочете видалити цей елемент?"
 
 msgid "INPUT"
 msgstr "ВВІД"
@@ -2388,8 +2388,8 @@ msgstr "ВСТАНОВИТИ НА НОВИЙ ДИСК"
 msgid "TARGET ARCHITECTURE"
 msgstr "ЦІЛЬОВА АРХІТЕКТУРА"
 
-msgid "ARE YOU SURE?"
-msgstr "ВИ ВПЕВНЕНІ?"
+msgid "Are you sure?"
+msgstr "Ви впевнені?"
 
 msgid "NETWORK REQUIRED"
 msgstr "ПОТРІБНА МЕРЕЖА"
@@ -2715,8 +2715,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "СКРЕЙПЕР ПРАЦЮЄ. ЗУПИНИТИ ЙОГО?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "ТОЧНО ОНОВИТИ СПИСКИ ІГОР?"
+msgid "Really update gamelists?"
+msgstr "Точно оновити списки ігор?"
 
 msgid "HOME"
 msgstr ""
@@ -2748,20 +2748,20 @@ msgstr "Точно вийти?"
 msgid "RESTART SYSTEM"
 msgstr "ПЕРЕЗАВАНТАЖИТИ СИСТЕМУ"
 
-msgid "REALLY RESTART?"
-msgstr "ТОЧНО ПЕРЕЗАВАНТАЖИТИ?"
+msgid "Really restart?"
+msgstr "Точно перезавантажити?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "ПРИЗУПИНИТИ СИСТЕМУ"
 
-msgid "REALLY SUSPEND?"
-msgstr "ТОЧНО ПРИЗУПИНИТИ ?"
+msgid "Really suspend?"
+msgstr "Точно призупинити ?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "ВИМКНУТИ СИСТЕМУ"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "ТОЧНО ВИМКНУТИ?"
+msgid "Really shutdown?"
+msgstr "Точно вимкнути?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "ШВИДКЕ ВИМКНЕННЯ СИСТЕМИ"
@@ -2769,8 +2769,8 @@ msgstr "ШВИДКЕ ВИМКНЕННЯ СИСТЕМИ"
 msgid "Shutdown without saving metadata."
 msgstr "Вимкнення без збереження метаданих."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "ТОЧНО ВИМКНУТИ БЕЗ ЗБЕРЕЖЕННЯ МЕТАДАНИХ?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Точно вимкнути без збереження метаданих?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "ВИЙТИ З EMULATIONSTATION"
@@ -3099,8 +3099,8 @@ msgstr "ОНОВЛЕННЯ ВЖЕ ВИКОНУЄТЬСЯ"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "ПОЧАТИ ОНОВЛЕННЯ З ЛОКАЛЬНОГО НОСІЯ"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "ТОЧНО ОНОВИТИ З ЛОКАЛЬНОГО НОСІЯ?"
+msgid "Really update from local media?"
+msgstr "Точно оновити з локального носія?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "ОНОВЛЕННЯ ПЗ ЧЕРЕЗ ТОРЕНТ"
@@ -3117,8 +3117,8 @@ msgstr "Службу оновлення через торент зупинено
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "ПОЧАТИ ОНОВЛЕННЯ З ТОРЕНТ-ФАЙЛУ"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "ТОЧНО ОНОВИТИ З ТОРЕНТ-ФАЙЛУ ?"
+msgid "Really update from torrent file?"
+msgstr "Точно оновити з торент-файлу ?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "СТАН ЗАВАНТАЖЕННЯ"
@@ -3467,7 +3467,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3784,8 +3784,8 @@ msgstr "ФОРМАТУВАТИ ЗАРАЗ"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "ВИБРАНІ ПАРАМЕТРИ НЕДІЙСНІ"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ВИ ВПЕВНЕНІ, ЩО ХОЧЕТЕ ВІДФОРМАТУВАТИ ЦЕЙ ДИСК?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Ви впевнені, що хочете відформатувати цей диск?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "БЕЗПЕЧНО ВІДКЛЮЧИТИ ДИСК"
@@ -4949,8 +4949,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "ПОТОЧНА ТЕМА"
 
-msgid "REALLY UPDATE?"
-msgstr "ТОЧНО ОНОВИТИ?"
+msgid "Really update?"
+msgstr "Точно оновити?"
 
 #, c-format
 msgid ""

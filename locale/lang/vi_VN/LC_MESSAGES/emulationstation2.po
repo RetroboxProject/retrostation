@@ -1039,16 +1039,16 @@ msgid "FORGET"
 msgstr "QUÊN"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "BẠN CÓ CHẮC MUỐN QUÊN '%s' KHÔNG?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Bạn có chắc muốn quên '%s' không?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "BẠN CÓ CHẮC MUỐN KẾT NỐI VỚI '%s' KHÔNG?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Bạn có chắc muốn kết nối với '%s' không?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "BẠN CÓ CHẮC MUỐN NGẮT KẾT NỐI '%s' KHÔNG?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Bạn có chắc muốn ngắt kết nối '%s' không?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "DANH SÁCH THIẾT BỊ BLUETOOTH"
@@ -1066,8 +1066,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "THIẾT BỊ BLUETOOTH ĐÃ ĐƯỢC XÓA."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "BẠN CÓ CHẮC BẠN MUỐN XÓA '%s' ?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Bạn có chắc bạn muốn xóa '%s' ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "GHÉP NỐI THIẾT BỊ BLUETOOTH"
@@ -1869,16 +1869,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"XÓA HẾT CÁC TỆP TRÒ CHƠI!\n"
-"BẠN CÓ CHẮC CHẮN KHÔNG?"
+"Xóa hết các tệp trò chơi!\n"
+"Bạn có chắc chắn không?"
 
 msgid "APP"
 msgstr ""
@@ -2015,8 +2015,8 @@ msgstr "XEM THÔNG TIN PAD TO KEYBOARD"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "CHỨC NĂNG NÀY BỊ VÔ HIỆU HÓA TRONG KHI TRÌNH LẤY DỮ LIỆU ĐANG CHẠY"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "BẠN CÓ MUỐN XOÁ MỤC NÀY KHÔNG?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Bạn có muốn xoá mục này không?"
 
 msgid "INPUT"
 msgstr "NHẬP"
@@ -2385,8 +2385,8 @@ msgstr "CÀI ĐẶT TRÊN ĐĨA MỚI"
 msgid "TARGET ARCHITECTURE"
 msgstr "KIẾN TRÚC MỤC TIÊU"
 
-msgid "ARE YOU SURE?"
-msgstr "BẠN CHẮC CHỨ?"
+msgid "Are you sure?"
+msgstr "Bạn chắc chứ?"
 
 msgid "NETWORK REQUIRED"
 msgstr "YÊU CẦU KẾT NỐI MẠNG"
@@ -2712,8 +2712,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "TRÌNH LẤY DỮ LIỆU ĐANG CHẠY. BẠN CÓ MUỐN DỪNG LẠI KHÔNG?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "CẬP NHẬT DANH SÁCH TRÒ CHƠI?"
+msgid "Really update gamelists?"
+msgstr "Cập nhật danh sách trò chơi?"
 
 msgid "HOME"
 msgstr ""
@@ -2745,20 +2745,20 @@ msgstr "Xác nhận thoát?"
 msgid "RESTART SYSTEM"
 msgstr "KHỞI ĐỘNG LẠI"
 
-msgid "REALLY RESTART?"
-msgstr "KHỞI ĐỘNG LẠI?"
+msgid "Really restart?"
+msgstr "Khởi động lại?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "TẠM NGỪNG"
 
-msgid "REALLY SUSPEND?"
-msgstr "TẠM NGỪNG?"
+msgid "Really suspend?"
+msgstr "Tạm ngừng?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "TẮT NGUỒN"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "CHẮC CHẮN TẮT NGUỒN?"
+msgid "Really shutdown?"
+msgstr "Chắc chắn tắt nguồn?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "TẮT NGUỒN NHANH"
@@ -2766,8 +2766,8 @@ msgstr "TẮT NGUỒN NHANH"
 msgid "Shutdown without saving metadata."
 msgstr "Tắt máy không lưu metadata."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "TẮT MÁY, KHÔNG LƯU METADATA?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Tắt máy, không lưu metadata?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "THOÁT TRÌNH GIẢ LẬP"
@@ -3092,7 +3092,7 @@ msgstr "CẬP NHẬT ĐANG CHẠY"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgid "Really update from local media?"
 msgstr ""
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
@@ -3110,7 +3110,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3460,7 +3460,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3768,8 +3768,8 @@ msgstr "ĐỊNH DẠNG NGAY"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "CÁC TÙY CHỌN ĐÃ CHỌN KHÔNG HỢP LỆ"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "BẠN CÓ CHẮC CHẮN MUỐN ĐỊNH DẠNG Ổ ĐĨA NÀY KHÔNG?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Bạn có chắc chắn muốn định dạng ổ đĩa này không?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr ""
@@ -4929,8 +4929,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "GIAO DIỆN HIỆN TẠI"
 
-msgid "REALLY UPDATE?"
-msgstr "BẠN CÓ THỰC SỰ MUỐN CẬP NHẬP KHÔNG?"
+msgid "Really update?"
+msgstr "Bạn có thực sự muốn cập nhập không?"
 
 #, c-format
 msgid ""

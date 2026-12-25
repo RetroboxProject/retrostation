@@ -1057,16 +1057,16 @@ msgid "FORGET"
 msgstr "VERGEET"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "WEET JE ZEKER DAT JE '%s' WILT VERGETEN?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Weet je zeker dat je '%s' wilt vergeten?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "WEET JE ZEKER DAT JE MET '%s' WILT VERBINDEN?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Weet je zeker dat je met '%s' wilt verbinden?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "WEET JE ZEKER DAT JE '%s' WILT VERBREKEN?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Weet je zeker dat je '%s' wilt verbreken?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "BLUETOOTH APPARAATLIJST"
@@ -1084,8 +1084,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH APPARATEN ZIJN VERWIJDERD."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "WEET JE ZEKER DAT JE '%s' WILT VERWIJDEREN?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Weet je zeker dat je '%s' wilt verwijderen?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "KOPPEL EEN BLUETOOTH APPARAAT"
@@ -1894,16 +1894,16 @@ msgstr ""
 "Hij wordt niet verwijderd."
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
-"DE APP EN DE AFBEELDINGEN ERVAN WORDEN VERWIJDERD!\n"
-"WEET JE HET ZEKER?"
+"De app en de afbeeldingen ervan worden verwijderd!\n"
+"Weet je het zeker?"
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
-msgstr "DIT ZAL DE BESTANDEN VAN HET SPEL VERWIJDEREN! WEET JE HET ZEKER?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
+msgstr "Dit zal de bestanden van het spel verwijderen! Weet je het zeker?"
 
 msgid "APP"
 msgstr "APP"
@@ -2042,8 +2042,8 @@ msgstr "BEKIJK PAD-TO-KEY INFORMATIE"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "DEZE FUNCTIE IS UITGESCHAKELD ALS DE SCRAPER BEZIG IS"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "WEET JE ZEKER DAT JE DIT ITEM WILT VERWIJDEREN?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Weet je zeker dat je dit item wilt verwijderen?"
 
 msgid "INPUT"
 msgstr "INVOER"
@@ -2412,8 +2412,8 @@ msgstr "INSTALLEER OP EEN NIEUWE SCHIJF"
 msgid "TARGET ARCHITECTURE"
 msgstr "DOELARCHITECTUUR"
 
-msgid "ARE YOU SURE?"
-msgstr "WEET JE HET ZEKER?"
+msgid "Are you sure?"
+msgstr "Weet je het zeker?"
 
 msgid "NETWORK REQUIRED"
 msgstr "NETWERK VEREIST"
@@ -2741,8 +2741,8 @@ msgstr "ROMM"
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "DE SCRAPER IS BEZIG. WIL JE DIT STOPPEN?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "WIL JE ECHT DE SPELLIJSTEN UPDATEN?"
+msgid "Really update gamelists?"
+msgstr "Wil je echt de spellijsten updaten?"
 
 msgid "HOME"
 msgstr "HOME"
@@ -2774,20 +2774,20 @@ msgstr "Wil je echt stoppen?"
 msgid "RESTART SYSTEM"
 msgstr "SYSTEEM OPNIEUW OPSTARTEN"
 
-msgid "REALLY RESTART?"
-msgstr "WIL JE ECHT OPNIEUW OPSTARTEN?"
+msgid "Really restart?"
+msgstr "Wil je echt opnieuw opstarten?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SYSTEEM IN SLAAPSTAND"
 
-msgid "REALLY SUSPEND?"
-msgstr "WIL JE ECHT DE SLAAPSTAND INSTELLEN?"
+msgid "Really suspend?"
+msgstr "Wil je echt de slaapstand instellen?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "SYSTEEM AFSLUITEN"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "WIL JE ECHT AFSLUITEN?"
+msgid "Really shutdown?"
+msgstr "Wil je echt afsluiten?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "SYSTEEM SNEL AFSLUITEN"
@@ -2795,8 +2795,8 @@ msgstr "SYSTEEM SNEL AFSLUITEN"
 msgid "Shutdown without saving metadata."
 msgstr "Afsluiten zonder metadata op te slaan."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "WIL JE ECHT AFSLUITEN ZONDER METADATA OP TE SLAAN?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Wil je echt afsluiten zonder metadata op te slaan?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "EMULATIONSTATION STOPPEN"
@@ -3130,8 +3130,8 @@ msgstr "DE UPDATER IS AL BEZIG"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "START UPDATE VANAF LOKALE MEDIA"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "WIL JE ECHT UPDATEN VANAF LOKALE MEDIA?"
+msgid "Really update from local media?"
+msgstr "Wil je echt updaten vanaf lokale media?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "Software-updates via torrent"
@@ -3148,7 +3148,7 @@ msgstr "Torrent update-service gestopt"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "Update starten vanaf torrent-bestand"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr "Wil je echt vanaf het torrent-bestand bijwerken?"
 
 msgid "DOWNLOAD STATUS"
@@ -3507,8 +3507,8 @@ msgstr ""
 msgid "RESET TILES"
 msgstr "TEGELS HERSTELLEN"
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
-msgstr "DE TEGELS WORDEN WEER DIE VAN HET BEGIN. WEET JE HET ZEKER?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
+msgstr "De tegels worden weer die van het begin. Weet je het zeker?"
 
 msgid "USER INTERFACE"
 msgstr "GEBRUIKERSINTERFACE"
@@ -3828,8 +3828,8 @@ msgstr "NU FORMATTEREN"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "GESELECTEERDE OPTIES ZIJN ONGELDIG"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "WEET JE ZEKER DAT JE DEZE SCHIJF WILT FORMATTEREN?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Weet je zeker dat je deze schijf wilt formatteren?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "EEN SCHIJF VEILIG UITWERPEN"
@@ -5025,8 +5025,8 @@ msgstr "MEER THEMA'S"
 msgid "CURRENT THEME"
 msgstr "HUIDIG THEMA"
 
-msgid "REALLY UPDATE?"
-msgstr "WIL JE ECHT UPDATEN?"
+msgid "Really update?"
+msgstr "Wil je echt updaten?"
 
 #, c-format
 msgid ""

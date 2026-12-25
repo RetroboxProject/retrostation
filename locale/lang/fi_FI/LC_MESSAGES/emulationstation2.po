@@ -1037,15 +1037,15 @@ msgid "FORGET"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
+msgid "Are you sure you want to forget '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
+msgid "Are you sure you want to connect to '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
+msgid "Are you sure you want to disconnect '%s'?"
 msgstr ""
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1064,8 +1064,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH-LAITTEET ON POISTETTU."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "OLETKO VARMA, ETTÄ HALUAT POISTAA '%s' ?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Oletko varma, että haluat poistaa '%s' ?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "PARITA BLUETOOTH-LAITE"
@@ -1864,16 +1864,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"TÄMÄ POISTAA PELI(EN) TIEDOSTOT!\n"
-"HALUATKO JATKAA?"
+"Tämä poistaa peli(en) tiedostot!\n"
+"Haluatko jatkaa?"
 
 msgid "APP"
 msgstr ""
@@ -2010,8 +2010,8 @@ msgstr "NÄYTÄ OHJAIMESTA-NÄPPÄIMISTÖÖN TIEDOT"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "TÄMÄ TOIMINTO ON POIS KÄYTÖSTÄ, KUN TIEDON ETSINTÄ ON KÄYNNISSÄ"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "OLETKO VARMA ETTÄ HALUAT POISTAA TÄMÄN KOHTEEN?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Oletko varma että haluat poistaa tämän kohteen?"
 
 msgid "INPUT"
 msgstr "SYÖTE"
@@ -2378,8 +2378,8 @@ msgstr "ASENNA UUDELLE LEVYLLE"
 msgid "TARGET ARCHITECTURE"
 msgstr "KOHDE ARKKITEHTUURI"
 
-msgid "ARE YOU SURE?"
-msgstr "OLETKO VARMA?"
+msgid "Are you sure?"
+msgstr "Oletko varma?"
 
 msgid "NETWORK REQUIRED"
 msgstr "VERKKOYHTEYS VAADITAAN"
@@ -2705,7 +2705,7 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
-msgid "REALLY UPDATE GAMELISTS?"
+msgid "Really update gamelists?"
 msgstr ""
 
 msgid "HOME"
@@ -2738,20 +2738,20 @@ msgstr "Lopetetaanko?"
 msgid "RESTART SYSTEM"
 msgstr "KÄYNNISTÄ JÄRJESTELMÄ UUDELLEEN"
 
-msgid "REALLY RESTART?"
-msgstr "KÄYNNISTETÄÄNKÖ UUDELLEEN?"
+msgid "Really restart?"
+msgstr "Käynnistetäänkö uudelleen?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SIIRRY LEPOTILAAN"
 
-msgid "REALLY SUSPEND?"
-msgstr "SIIRRYTÄÄNKÖ LEPOTILAAN?"
+msgid "Really suspend?"
+msgstr "Siirrytäänkö lepotilaan?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "SAMMUTA JÄRJESTELMÄ"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "SAMMUTETAANKO?"
+msgid "Really shutdown?"
+msgstr "Sammutetaanko?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "NOPEA JÄRJESTELMÄN SAMMUTUS"
@@ -2759,8 +2759,8 @@ msgstr "NOPEA JÄRJESTELMÄN SAMMUTUS"
 msgid "Shutdown without saving metadata."
 msgstr "Sammuta tallentamatta metatietoja."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "SAMMUTETAANKO TALLENTAMATTA METATIETOJA?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Sammutetaanko tallentamatta metatietoja?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "LOPETA EMULATIONSTATION"
@@ -3082,7 +3082,7 @@ msgstr "PÄIVITYS ON JO KÄYNNISSÄ"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgid "Really update from local media?"
 msgstr ""
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
@@ -3100,7 +3100,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3448,7 +3448,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3752,8 +3752,8 @@ msgstr "ALUSTA NYT"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "VALITUT ASETUKSET EIVÄT KELPAA"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "OLETKO VARMA ETTÄ HALUAT ALUSTAA TÄMÄN LEVYN?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Oletko varma että haluat alustaa tämän levyn?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr ""
@@ -4908,8 +4908,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "NYKYINEN TEEMA"
 
-msgid "REALLY UPDATE?"
-msgstr "HALUATKO VARMASTI PÄIVITTÄÄ?"
+msgid "Really update?"
+msgstr "Haluatko varmasti päivittää?"
 
 #, c-format
 msgid ""

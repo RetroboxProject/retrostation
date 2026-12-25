@@ -347,7 +347,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 	if (mDeleteFunc && !(file != nullptr && GameSession::isRunningGame(file)))
 	{
 		auto deleteFileAndSelf = [&] { mDeleteFunc(); delete this; };
-		auto deleteBtnFunc = [this, deleteFileAndSelf] { mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS WILL DELETE THE ACTUAL GAME FILE(S)!\nARE YOU SURE?"), _("YES"), deleteFileAndSelf, _("NO"), nullptr)); };
+		auto deleteBtnFunc = [this, deleteFileAndSelf] { mWindow->pushGui(new GuiMsgBox(mWindow, _("This will delete the actual game file(s)!\nAre you sure?"), _("YES"), deleteFileAndSelf, _("NO"), nullptr)); };
 		mMenu.addButton(_("DELETE"), _("DELETE"), deleteBtnFunc);
 	}
 

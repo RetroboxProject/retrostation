@@ -1035,16 +1035,16 @@ msgid "FORGET"
 msgstr "ELFELEJT"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "BIZTOS, HOGY EL AKAROD FELEJTENI A '%s' -T?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Biztos, hogy el akarod felejteni a '%s' -t?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "BIZTOS, HOGY A '%s'-HOZ AKARSZ CSATLAKOZNI?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Biztos, hogy a '%s'-hoz akarsz csatlakozni?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "BIZTOS VAGY BENNE, HOGY A '%s'-T LE AKAROD VÁLASZTANI?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Biztos vagy benne, hogy a '%s'-t le akarod választani?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "BLUETOOTH ESZKÖZÖK LISTÁJA"
@@ -1062,8 +1062,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "A BLUETOOTH-ESZKÖZÖK TÖRÖLVE LETTEK."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "BIZTOSAN EL AKARJA TÁVOLÍTANI A '%s' -OKAT?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Biztosan el akarja távolítani a '%s' -okat?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "BLUETOOTH-ESZKÖZ PÁROSÍTÁSA"
@@ -1869,16 +1869,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"EZZEL LETÖRLÖD AZ AKTUÁLIS JÁTÉK FÁJLOKAT!\n"
-"BIZTOS VAGY BENNE?"
+"Ezzel letörlöd az aktuális játék fájlokat!\n"
+"Biztos vagy benne?"
 
 msgid "APP"
 msgstr ""
@@ -2018,8 +2018,8 @@ msgstr "PAD2KEY INFORMÁCIÓ"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "EZ A FUNKCIÓ LE VAN TILTVA, AMÍG A LEKÉRÉS FUT"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "BIZTOSAN TÖRÖLNI SZERETNÉD?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Biztosan törölni szeretnéd?"
 
 msgid "INPUT"
 msgstr "BEMENET"
@@ -2389,8 +2389,8 @@ msgstr "TELEPÍTÉS ÚJ LEMEZRE"
 msgid "TARGET ARCHITECTURE"
 msgstr "CÉL ARCHITEKTÚRA"
 
-msgid "ARE YOU SURE?"
-msgstr "BIZTOS VAGY BENNE?"
+msgid "Are you sure?"
+msgstr "Biztos vagy benne?"
 
 msgid "NETWORK REQUIRED"
 msgstr "HÁLÓZAT SZÜKSÉGES"
@@ -2716,8 +2716,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "LEKÉRÉS FUT. MEG AKAROD ÁLLÍTANI?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "TÉNYLEG FRISSÍTSE A JÁTÉKLISTÁKAT?"
+msgid "Really update gamelists?"
+msgstr "Tényleg frissítse a játéklistákat?"
 
 msgid "HOME"
 msgstr ""
@@ -2749,20 +2749,20 @@ msgstr "Biztos kilépsz?"
 msgid "RESTART SYSTEM"
 msgstr "ÚJRAINDÍTÁS"
 
-msgid "REALLY RESTART?"
-msgstr "BIZTOS ÚJRAINDÍTOD?"
+msgid "Really restart?"
+msgstr "Biztos újraindítod?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "RENDSZER FELFÜGGESZTÉSE"
 
-msgid "REALLY SUSPEND?"
-msgstr "TÉNYLEG FELFÜGGESZTENI?"
+msgid "Really suspend?"
+msgstr "Tényleg felfüggeszteni?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "LEÁLLÍTÁS"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "BIZTOS, HOGY LEÁLLÍTOD?"
+msgid "Really shutdown?"
+msgstr "Biztos, hogy leállítod?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "GYORS LEÁLLÍTÁS"
@@ -2770,8 +2770,8 @@ msgstr "GYORS LEÁLLÍTÁS"
 msgid "Shutdown without saving metadata."
 msgstr "Leállítás metaadatok mentése nélkül."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "BIZTOS LEÁLLÍTOD A METAADATOK MENTÉSE NÉLKÜL?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Biztos leállítod a metaadatok mentése nélkül?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "KILÉPÉS AZ EMULATIONSTATION-BÓL"
@@ -3101,7 +3101,7 @@ msgstr "A FRISSÍTŐ MÁR FUT"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgid "Really update from local media?"
 msgstr ""
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
@@ -3119,7 +3119,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3471,7 +3471,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3783,8 +3783,8 @@ msgstr "FORMÁZ"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "A KIVÁLASZTOTT LEHETŐSÉGEK HIBÁSAK"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "BIZTOS, HOGY FORMÁZNI SZERETNÉD EZT A MEGHAJTÓT?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Biztos, hogy formázni szeretnéd ezt a meghajtót?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "LEMEZ BIZTONSÁGOS KIADÁSA"
@@ -4945,8 +4945,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "JELENLEGI TÉMA"
 
-msgid "REALLY UPDATE?"
-msgstr "BIZTOS FRISSÍTESZ?"
+msgid "Really update?"
+msgstr "Biztos frissítesz?"
 
 #, c-format
 msgid ""

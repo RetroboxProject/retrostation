@@ -84,7 +84,7 @@ void GuiUpdate::update(int deltaTime)
 		{
 			mState = 0;
 
-			std::string message = _("REALLY UPDATE?");
+			std::string message = _("Really update?");
 
 			if (!mUpdateVersion.empty()) 
 			{

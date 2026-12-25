@@ -670,7 +670,7 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	if (ViewController::homeEnabled())
 		s->addEntry(_("RESET TILES"), false, [window]
 		{
-			window->pushGui(new GuiMsgBox(window, _("THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"), _("YES"), [] { HomeView::resetTiles(); }, _("NO"), nullptr));
+			window->pushGui(new GuiMsgBox(window, _("The tiles will go back to the initial ones. Are you sure?"), _("YES"), [] { HomeView::resetTiles(); }, _("NO"), nullptr));
 		});
 
 	s->addGroup(_("USER INTERFACE"));
@@ -1970,7 +1970,7 @@ void GuiMenu::openFormatDriveSettings()
 				return;
 			}
 
-			window->pushGui(new GuiMsgBox(window, _("ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"), _("YES"), [s, window, disk, fs]
+			window->pushGui(new GuiMsgBox(window, _("Are you sure you want to format this drive?"), _("YES"), [s, window, disk, fs]
 			{
 				ThreadedFormatter::start(window, disk, fs);
 				s->close();
@@ -2020,7 +2020,7 @@ void GuiMenu::openUnmountDriveSettings()
 			return;
 		}
 
-		window->pushGui(new GuiMsgBox(window, "ARE YOU SURE YOU WANT TO EJECT THIS DRIVE?\n\nThis will unmount the drive and remove it from the boot configuration.",
+		window->pushGui(new GuiMsgBox(window, "Are you sure you want to eject this drive?\n\nThis will unmount the drive and remove it from the boot configuration.",
 			"YES, EJECT", [s, window, path]
 			{
 				auto* ac = window->createAsyncNotificationComponent();

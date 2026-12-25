@@ -1038,15 +1038,15 @@ msgid "FORGET"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
+msgid "Are you sure you want to forget '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
+msgid "Are you sure you want to connect to '%s'?"
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
+msgid "Are you sure you want to disconnect '%s'?"
 msgstr ""
 
 msgid "BLUETOOTH DEVICE LIST"
@@ -1065,7 +1065,7 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr ""
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
+msgid "Are you sure you want to remove '%s'?"
 msgstr ""
 
 msgid "PAIR A BLUETOOTH DEVICE"
@@ -1869,16 +1869,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"BYDD HYN YN DILEU'R FFEIL(IAU) GÊM GWIRIONEDDOL!\n"
-"WYT TI'N SIWR?"
+"Bydd hyn yn dileu'r ffeil(iau) gêm gwirioneddol!\n"
+"Wyt ti'n siwr?"
 
 msgid "APP"
 msgstr ""
@@ -2015,8 +2015,8 @@ msgstr "GWELD GWYBODAETH PAD I ALWEDDFWRDD"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr ""
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "A YDYCH CHI'N SIWR CHI EISIAU DILEU'R EITEM HON ?"
+msgid "Are you sure you want to delete this item?"
+msgstr "A ydych chi'n siwr chi eisiau dileu'r eitem hon ?"
 
 msgid "INPUT"
 msgstr "MEWNBWN"
@@ -2383,8 +2383,8 @@ msgstr ""
 msgid "TARGET ARCHITECTURE"
 msgstr "SYSTEM TARGED"
 
-msgid "ARE YOU SURE?"
-msgstr "WYT TI'N SIWR ?"
+msgid "Are you sure?"
+msgstr "Wyt ti'n siwr ?"
 
 msgid "NETWORK REQUIRED"
 msgstr "ANGEN RHWYDWAITH"
@@ -2710,7 +2710,7 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr ""
 
-msgid "REALLY UPDATE GAMELISTS?"
+msgid "Really update gamelists?"
 msgstr ""
 
 msgid "HOME"
@@ -2743,20 +2743,20 @@ msgstr "Gadael go iawn?"
 msgid "RESTART SYSTEM"
 msgstr "AILGYCHWYN SYSTEM"
 
-msgid "REALLY RESTART?"
-msgstr "AILGYCHWYN GO IAWN?"
+msgid "Really restart?"
+msgstr "Ailgychwyn go iawn?"
 
 msgid "SUSPEND SYSTEM"
 msgstr ""
 
-msgid "REALLY SUSPEND?"
+msgid "Really suspend?"
 msgstr ""
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "CAU LAWR SYSTEM"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "CAU LAWR SYSTEM GO IAWN?"
+msgid "Really shutdown?"
+msgstr "Cau lawr system go iawn?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "CAU LAWR SYSTEM GYFLYM"
@@ -2764,8 +2764,8 @@ msgstr "CAU LAWR SYSTEM GYFLYM"
 msgid "Shutdown without saving metadata."
 msgstr ""
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "YN WIR CAU LAWR SYSTEM HEB ARBED METADATA?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Yn wir cau lawr system heb arbed metadata?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "GADAEL EMULATIONSTATION"
@@ -3081,7 +3081,7 @@ msgstr ""
 msgid "START LOCAL MEDIA UPDATE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
+msgid "Really update from local media?"
 msgstr ""
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
@@ -3099,7 +3099,7 @@ msgstr ""
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr ""
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
+msgid "Really update from torrent file?"
 msgstr ""
 
 msgid "DOWNLOAD STATUS"
@@ -3442,7 +3442,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3743,8 +3743,8 @@ msgstr "FFORMATIO NAWR"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "MAE OPSIYNAU WEDI'I DDEWIS YN ANNILYS"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "A YDYCH CHI'N SIWR EICH BOD EISIAU FFORMATIO'R GYRRWR HWN?"
+msgid "Are you sure you want to format this drive?"
+msgstr "A ydych chi'n siwr eich bod eisiau fformatio'r gyrrwr hwn?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr ""
@@ -4894,8 +4894,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "THEMA PRESENNOL"
 
-msgid "REALLY UPDATE?"
-msgstr "IAWN I DDIWEDDARU?"
+msgid "Really update?"
+msgstr "Iawn i ddiweddaru?"
 
 #, c-format
 msgid ""

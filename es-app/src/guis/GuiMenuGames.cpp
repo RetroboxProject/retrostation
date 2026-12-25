@@ -659,7 +659,7 @@ void GuiMenu::openGamesMaintenance()
 		if (!Library::ready(mWindow))
 			return;
 
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("Are you sure?"), _("YES"), [&]
 		{
 			int idx = 0;
 			for (auto system : SystemData::sSystemVector)
@@ -678,7 +678,7 @@ void GuiMenu::openGamesMaintenance()
 			if (!Library::ready(mWindow))
 				return;
 
-			mWindow->pushGui(new GuiMsgBox(mWindow, _("ARE YOU SURE?"), _("YES"), [&]
+			mWindow->pushGui(new GuiMsgBox(mWindow, _("Are you sure?"), _("YES"), [&]
 				{
 					int idx = 0;
 					for (auto system : SystemData::sSystemVector)

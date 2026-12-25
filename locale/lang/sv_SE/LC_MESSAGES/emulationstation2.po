@@ -1035,16 +1035,16 @@ msgid "FORGET"
 msgstr "FÖRGLÖM"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL GLÖMMA \\\"%s\\\"?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Är du säker på att du vill glömma \\\"%s\\\"?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL ANSLUTA TILL \\\"%s\\\"?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Är du säker på att du vill ansluta till \\\"%s\\\"?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL AVBRYTA KOPPLINGEN AV \\\"%s\\\"?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Är du säker på att du vill avbryta kopplingen av \\\"%s\\\"?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "LISTA ÖVER BLUETOOTH-ENHETER"
@@ -1062,8 +1062,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "BLUETOOTH-ENHETER HAR TAGITS BORT."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL TA BORT \\\"%s\\\"?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Är du säker på att du vill ta bort \\\"%s\\\"?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "PARA IHOP EN BLUETOOTH-ENHET"
@@ -1869,16 +1869,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"DETTA KOMMER ATT RADERA DEN AKTUELLA SPELFILEN/SPELFILERNA!\n"
-"ÄR DU SÄKER?"
+"Detta kommer att radera den aktuella spelfilen/spelfilerna!\n"
+"Är du säker?"
 
 msgid "APP"
 msgstr ""
@@ -2018,8 +2018,8 @@ msgstr "VISA INFORMATION FRÅN handkontrollDA TILL TANGENTBORD"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "DENNA FUNKTION ÄR AVAKTIVERAD NÄR SKRAPAN ÄR IGÅNG"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL TA BORT DET HÄR OBJEKTET?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Är du säker på att du vill ta bort det här objektet?"
 
 msgid "INPUT"
 msgstr "INMATNING"
@@ -2388,8 +2388,8 @@ msgstr "INSTALLERA PÅ EN NY DISK"
 msgid "TARGET ARCHITECTURE"
 msgstr "MÅLARKITEKTUR"
 
-msgid "ARE YOU SURE?"
-msgstr "ÄR DU SÄKER?"
+msgid "Are you sure?"
+msgstr "Är du säker?"
 
 msgid "NETWORK REQUIRED"
 msgstr "NÄTVERK KRÄVS"
@@ -2715,8 +2715,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SKRAPNING PÅGÅR. VILL DU STOPPA DEN?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "VERKLIGEN UPPDATERA SPELLISTOR?"
+msgid "Really update gamelists?"
+msgstr "Verkligen uppdatera spellistor?"
 
 msgid "HOME"
 msgstr ""
@@ -2748,20 +2748,20 @@ msgstr "Slutade du verkligen?"
 msgid "RESTART SYSTEM"
 msgstr "ÅTERSTARTA SYSTEMET"
 
-msgid "REALLY RESTART?"
-msgstr "VERKLIGEN STARTA OM?"
+msgid "Really restart?"
+msgstr "Verkligen starta om?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "SYSTEM FÖR UPPHÄNGNING"
 
-msgid "REALLY SUSPEND?"
-msgstr "VERKLIGEN AVBRYTA?"
+msgid "Really suspend?"
+msgstr "Verkligen avbryta?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "AVSTÄNGNINGSSYSTEM"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "ÄR DET VERKLIGEN AVSTÄNGT?"
+msgid "Really shutdown?"
+msgstr "Är det verkligen avstängt?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "SYSTEM FÖR SNABB AVSTÄNGNING"
@@ -2769,8 +2769,8 @@ msgstr "SYSTEM FÖR SNABB AVSTÄNGNING"
 msgid "Shutdown without saving metadata."
 msgstr "Avstängning utan att spara metadata."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "VERKLIGEN STÄNGAS AV UTAN ATT SPARA METADATA?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Verkligen stängas av utan att spara metadata?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "AVSLUTA EMULATIONSTATION"
@@ -3095,8 +3095,8 @@ msgstr "UPPDATERINGSPROGRAMMET ÄR REDAN IGÅNG"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "STARTA UPPDATERING FRÅN LOKALT MEDIA"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "VILL DU VERKLIGEN UPPDATERA FRÅN LOKALT MEDIA?"
+msgid "Really update from local media?"
+msgstr "Vill du verkligen uppdatera från lokalt media?"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "PROGRAMUPPDATERINGAR VIA TORRENT"
@@ -3113,8 +3113,8 @@ msgstr "Torrents uppdateringstjänst har stoppats"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "STARTA UPPDATERING FRÅN TORRENTFIL"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "VILL DU VERKLIGEN UPPDATERA FRÅN TORRENTFIL?"
+msgid "Really update from torrent file?"
+msgstr "Vill du verkligen uppdatera från torrentfil?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "NEDLADDNINGSSTATUS"
@@ -3462,7 +3462,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3776,8 +3776,8 @@ msgstr "FORMAT NU"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "VALDA ALTERNATIV ÄR OGILTIGA"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "ÄR DU SÄKER PÅ ATT DU VILL FORMATERA DEN HÄR ENHETEN?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Är du säker på att du vill formatera den här enheten?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "MATA UT EN DISK PÅ ETT SÄKERT SÄTT"
@@ -4936,8 +4936,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "AKTUELLT TEMA"
 
-msgid "REALLY UPDATE?"
-msgstr "VERKLIGEN UPPDATERING?"
+msgid "Really update?"
+msgstr "Verkligen uppdatering?"
 
 #, c-format
 msgid ""

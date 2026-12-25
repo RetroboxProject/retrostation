@@ -1036,16 +1036,16 @@ msgid "FORGET"
 msgstr "LUPAKAN"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO FORGET '%s'?"
-msgstr "ANDA YAKIN INGIN MELUPAKAN '%s' ?"
+msgid "Are you sure you want to forget '%s'?"
+msgstr "Anda yakin ingin melupakan '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO CONNECT TO '%s'?"
-msgstr "ANDA YAKIN INGIN MENYAMBUNGKAN KE '%s' ?"
+msgid "Are you sure you want to connect to '%s'?"
+msgstr "Anda yakin ingin menyambungkan ke '%s' ?"
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO DISCONNECT '%s'?"
-msgstr "ANDA YAKIN INGIN MEMUTUS SAMBUNGAN '%s' ?"
+msgid "Are you sure you want to disconnect '%s'?"
+msgstr "Anda yakin ingin memutus sambungan '%s' ?"
 
 msgid "BLUETOOTH DEVICE LIST"
 msgstr "DAFTAR PERANGKAT BLUETOOTH"
@@ -1063,8 +1063,8 @@ msgid "BLUETOOTH DEVICES HAVE BEEN DELETED."
 msgstr "PERANGKAT BLUETOOTH DIHAPUS."
 
 #, c-format
-msgid "ARE YOU SURE YOU WANT TO REMOVE '%s'?"
-msgstr "ANDA YAKIN INGIN MENGHAPUS '%s'?"
+msgid "Are you sure you want to remove '%s'?"
+msgstr "Anda yakin ingin menghapus '%s'?"
 
 msgid "PAIR A BLUETOOTH DEVICE"
 msgstr "PASANGKAN PERANGKAT BLUETOOTH"
@@ -1868,16 +1868,16 @@ msgid ""
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE APP AND ITS PICTURES!\n"
-"ARE YOU SURE?"
+"This will delete the app and its pictures!\n"
+"Are you sure?"
 msgstr ""
 
 msgid ""
-"THIS WILL DELETE THE ACTUAL GAME FILE(S)!\n"
-"ARE YOU SURE?"
+"This will delete the actual game file(s)!\n"
+"Are you sure?"
 msgstr ""
-"INI AKAN MENGHAPUS FILE GAME!\n"
-"KAU YAKIN?"
+"Ini akan menghapus file game!\n"
+"Kau yakin?"
 
 msgid "APP"
 msgstr ""
@@ -2017,8 +2017,8 @@ msgstr "LIHAT INFORMASI PAD KE KEYBOARD"
 msgid "THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING"
 msgstr "FUNGSI INI DINONAKTIFKAN SAAT SCRAPER BERJALAN"
 
-msgid "ARE YOU SURE YOU WANT TO DELETE THIS ITEM?"
-msgstr "ANDA YAKIN INGIN MENGHAPUS ITEM INI?"
+msgid "Are you sure you want to delete this item?"
+msgstr "Anda yakin ingin menghapus item ini?"
 
 msgid "INPUT"
 msgstr "MASUKAN"
@@ -2387,8 +2387,8 @@ msgstr "INSTALL PADA DISK BARU"
 msgid "TARGET ARCHITECTURE"
 msgstr "ARSITEKTUR TARGET"
 
-msgid "ARE YOU SURE?"
-msgstr "YAKIN?"
+msgid "Are you sure?"
+msgstr "Yakin?"
 
 msgid "NETWORK REQUIRED"
 msgstr "JARINGAN DIPERLUKAN"
@@ -2714,8 +2714,8 @@ msgstr ""
 msgid "SCRAPER IS RUNNING. DO YOU WANT TO STOP IT?"
 msgstr "SCRAPER SEDANG BERJALAN. INGIN MENGHENTIKANNYA?"
 
-msgid "REALLY UPDATE GAMELISTS?"
-msgstr "BENERAN UPDATE LISTGAME?"
+msgid "Really update gamelists?"
+msgstr "Beneran update listgame?"
 
 msgid "HOME"
 msgstr ""
@@ -2747,20 +2747,20 @@ msgstr "Yakin keluar?"
 msgid "RESTART SYSTEM"
 msgstr "NYALAKAN ULANG SISTEM"
 
-msgid "REALLY RESTART?"
-msgstr "YAKIN NYALAKAN ULANG?"
+msgid "Really restart?"
+msgstr "Yakin nyalakan ulang?"
 
 msgid "SUSPEND SYSTEM"
 msgstr "TIDURKAN SISTEM"
 
-msgid "REALLY SUSPEND?"
-msgstr "YAKIN TIDUR?"
+msgid "Really suspend?"
+msgstr "Yakin tidur?"
 
 msgid "SHUTDOWN SYSTEM"
 msgstr "MATIKAN SISTEM"
 
-msgid "REALLY SHUTDOWN?"
-msgstr "YAKIN MEMATIKAN?"
+msgid "Really shutdown?"
+msgstr "Yakin mematikan?"
 
 msgid "FAST SHUTDOWN SYSTEM"
 msgstr "MATIKAN SISTEM DENGAN CEPAT"
@@ -2768,8 +2768,8 @@ msgstr "MATIKAN SISTEM DENGAN CEPAT"
 msgid "Shutdown without saving metadata."
 msgstr "Matikan tanpa menyimpan metadata."
 
-msgid "REALLY SHUTDOWN WITHOUT SAVING METADATA?"
-msgstr "YAKIN MEMATIKAN TANPA MENYIMPAN METADATA?"
+msgid "Really shutdown without saving metadata?"
+msgstr "Yakin mematikan tanpa menyimpan metadata?"
 
 msgid "QUIT EMULATIONSTATION"
 msgstr "KELUAR EMULATIONSTATION"
@@ -3092,8 +3092,8 @@ msgstr "PEMBARUAN SEDANG BERLANGSUNG"
 msgid "START LOCAL MEDIA UPDATE"
 msgstr "MULAI PEMBAHARUAN LOCAL MEDIA"
 
-msgid "REALLY UPDATE FROM LOCAL MEDIA?"
-msgstr "SUNGGUH INGIN PEMBAHARUAN LOCAL MEDIA"
+msgid "Really update from local media?"
+msgstr "Sungguh ingin pembaharuan local media"
 
 msgid "SOFTWARE UPDATES VIA TORRENT"
 msgstr "PEMBARUAN PERANGKAT LUNAK VIA TORRENT"
@@ -3110,8 +3110,8 @@ msgstr "Layanan pembaruan Torrent telah dihentikan"
 msgid "START UPDATE FROM TORRENT FILE"
 msgstr "MULAI PEMBARUAN DARI FILE TORRENT"
 
-msgid "REALLY UPDATE FROM TORRENT FILE?"
-msgstr "YAKIN INGIN MEMPERBARUI DARI FILE TORRENT?"
+msgid "Really update from torrent file?"
+msgstr "Yakin ingin memperbarui dari file torrent?"
 
 msgid "DOWNLOAD STATUS"
 msgstr "STATUS PENGUNDUHAN"
@@ -3459,7 +3459,7 @@ msgstr ""
 msgid "RESET TILES"
 msgstr ""
 
-msgid "THE TILES WILL GO BACK TO THE INITIAL ONES. ARE YOU SURE?"
+msgid "The tiles will go back to the initial ones. Are you sure?"
 msgstr ""
 
 msgid "USER INTERFACE"
@@ -3770,8 +3770,8 @@ msgstr "FORMAT SEKARANG"
 msgid "SELECTED OPTIONS ARE INVALID"
 msgstr "PILIHAN TIDAK VALID"
 
-msgid "ARE YOU SURE YOU WANT TO FORMAT THIS DRIVE?"
-msgstr "YAKIN MAU FORMAT DRIVE INI?"
+msgid "Are you sure you want to format this drive?"
+msgstr "Yakin mau format drive ini?"
 
 msgid "SAFELY EJECT A DISK"
 msgstr "KELUARKAN DISK DENGAN AMAN"
@@ -4931,8 +4931,8 @@ msgstr ""
 msgid "CURRENT THEME"
 msgstr "TEMA SAAT INI"
 
-msgid "REALLY UPDATE?"
-msgstr "YAKIN MEMPERBARUI?"
+msgid "Really update?"
+msgstr "Yakin memperbarui?"
 
 #, c-format
 msgid ""

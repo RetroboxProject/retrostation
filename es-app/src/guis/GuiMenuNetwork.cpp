@@ -227,7 +227,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 		  {
 		    updateGui->addEntry(_("START LOCAL MEDIA UPDATE"), false, [this]
 		    {
-		      mWindow->pushGui(new GuiMsgBox(mWindow, _("REALLY UPDATE FROM LOCAL MEDIA?"),
+		      mWindow->pushGui(new GuiMsgBox(mWindow, _("Really update from local media?"),
 						     _("YES"), [this] { new ThreadedUpdater(mWindow, "LOCAL"); },
 						     _("NO"), nullptr));
 		    });
@@ -280,7 +280,7 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 					std::make_shared<TextComponent>(mWindow, torrent_status, ThemeData::getMenuTheme()->Text.font, ThemeData::getMenuTheme()->Text.color),
 					false, [this]
 		{
-		  mWindow->pushGui(new GuiMsgBox(mWindow, _("REALLY UPDATE FROM TORRENT FILE?"),
+		  mWindow->pushGui(new GuiMsgBox(mWindow, _("Really update from torrent file?"),
 						 _("YES"), [this] { new ThreadedUpdater(mWindow, "TORRENT"); },
 						 _("NO"), nullptr));
 		});
@@ -514,7 +514,7 @@ void GuiMenu::openWifiNetwork(const std::string& slot, const std::function<void(
 
 		s->getMenu().addButton(_("FORGET"), "forget", [window, slot, ssid, s]
 		{
-			window->pushGui(new GuiMsgBox(window, Utils::String::format(_("ARE YOU SURE YOU WANT TO FORGET '%s'?").c_str(), ssid.c_str()),
+			window->pushGui(new GuiMsgBox(window, Utils::String::format(_("Are you sure you want to forget '%s'?").c_str(), ssid.c_str()),
 				_("YES"), [slot, s]
 				{
 					SystemConf::getInstance()->set(slot + ".ssid", "");
