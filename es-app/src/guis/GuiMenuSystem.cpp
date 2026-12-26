@@ -619,10 +619,7 @@ void GuiMenu::addDeveloperDataSettings(GuiSettings* s)
 	s->addGroup(_("DATA MANAGEMENT"));
 
 	// ExcludeMultiDiskContent
-	auto excludeMultiDiskContent = std::make_shared<SwitchComponent>(mWindow);
-	excludeMultiDiskContent->setState(Settings::getInstance()->getBool("RemoveMultiDiskContent"));
-	s->addWithLabel(_("IGNORE MULTI-FILE DISK CONTENT (CUE/GDI/CCD/M3U)"), excludeMultiDiskContent);
-	s->addSaveFunc([excludeMultiDiskContent] { Settings::getInstance()->setBool("RemoveMultiDiskContent", excludeMultiDiskContent->getState()); });
+	s->addSwitch(_("IGNORE MULTI-FILE DISK CONTENT (CUE/GDI/CCD/M3U)"), "RemoveMultiDiskContent", true);
 
 	// enable filters (ForceDisableFilters)
 	auto enable_filter = std::make_shared<SwitchComponent>(mWindow);
@@ -634,22 +631,13 @@ void GuiMenu::addDeveloperDataSettings(GuiSettings* s)
 	});
 
 	// gamelist saving
-	auto save_gamelists = std::make_shared<SwitchComponent>(mWindow);
-	save_gamelists->setState(Settings::getInstance()->getBool("SaveGamelistsOnExit"));
-	s->addWithLabel(_("SAVE METADATA ON EXIT"), save_gamelists);
-	s->addSaveFunc([save_gamelists] { Settings::getInstance()->setBool("SaveGamelistsOnExit", save_gamelists->getState()); });
+	s->addSwitch(_("SAVE METADATA ON EXIT"), "SaveGamelistsOnExit", true);
 
 	// gamelist
-	auto parse_gamelists = std::make_shared<SwitchComponent>(mWindow);
-	parse_gamelists->setState(Settings::getInstance()->getBool("ParseGamelistOnly"));
-	s->addWithDescription(_("PARSE GAMELISTS ONLY"), _("Debug tool: Don't check if the ROMs actually exist. Can cause problems!"), parse_gamelists);
-	s->addSaveFunc([parse_gamelists] { Settings::getInstance()->setBool("ParseGamelistOnly", parse_gamelists->getState()); });
+	s->addSwitch(_("PARSE GAMELISTS ONLY"), _("Debug tool: Don't check if the ROMs actually exist. Can cause problems!"), "ParseGamelistOnly", true, nullptr);
 
 	// Local Art
-	auto local_art = std::make_shared<SwitchComponent>(mWindow);
-	local_art->setState(Settings::getInstance()->getBool("LocalArt"));
-	s->addWithDescription(_("SEARCH FOR LOCAL ART"), _("If no image is specified in the gamelist, try to find media with the same filename to use."), local_art);
-	s->addSaveFunc([local_art] { Settings::getInstance()->setBool("LocalArt", local_art->getState()); });
+	s->addSwitch(_("SEARCH FOR LOCAL ART"), _("If no image is specified in the gamelist, try to find media with the same filename to use."), "LocalArt", true, nullptr);
 }
 
 void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
@@ -680,19 +668,13 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	s->addGroup(_("USER INTERFACE"));
 
 	// carousel transition option
-	auto move_carousel = std::make_shared<SwitchComponent>(mWindow);
-	move_carousel->setState(Settings::getInstance()->getBool("MoveCarousel"));
-	s->addWithLabel(_("CAROUSEL TRANSITIONS"), move_carousel);
-	s->addSaveFunc([move_carousel] { Settings::getInstance()->setBool("MoveCarousel", move_carousel->getState()); });
+	s->addSwitch(_("CAROUSEL TRANSITIONS"), "MoveCarousel", true);
 
 	s->addSwitch(_("RIGHT TO LEFT TEXT"), _("With any language, not only with those that are written that way."), "ForceRTL", true, [s] { s->setVariable("reloadAll", true); });
 
 #if defined(_WIN32) || defined(X86) || defined(X86_64)
 	// Hide EmulationStation Window when running a game ( windows only )
-	auto hideWindowScreen = std::make_shared<SwitchComponent>(mWindow);
-	hideWindowScreen->setState(Settings::getInstance()->getBool("HideWindow"));
-	s->addWithLabel(_("HIDE EMULATIONSTATION WHEN RUNNING A GAME"), hideWindowScreen);
-	s->addSaveFunc([hideWindowScreen] { Settings::getInstance()->setBool("HideWindow", hideWindowScreen->getState()); });
+	s->addSwitch(_("HIDE EMULATIONSTATION WHEN RUNNING A GAME"), "HideWindow", true);
 #endif
 
 #ifndef WIN32
@@ -700,10 +682,7 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	// only in Retrobox's own sessions, where a window can be brought to the front
 	if (Utils::Platform::isRetroboxSession())
 	{
-		auto homeMode = std::make_shared<SwitchComponent>(mWindow);
-		homeMode->setState(Settings::getInstance()->getBool("HomeMode"));
-		s->addWithLabel(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), homeMode);
-		s->addSaveFunc([homeMode] { Settings::getInstance()->setBool("HomeMode", homeMode->getState()); });
+		s->addSwitch(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), "HomeMode", true);
 	}
 #endif
 
@@ -734,10 +713,7 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 
 #if defined(WIN32)
 
-	auto hidJoysticks = std::make_shared<SwitchComponent>(mWindow);
-	hidJoysticks->setState(Settings::getInstance()->getBool("HidJoysticks"));
-	s->addWithLabel(_("ENABLE HID JOYSTICK DRIVERS"), hidJoysticks);
-	s->addSaveFunc([this, hidJoysticks] { Settings::getInstance()->setBool("HidJoysticks", hidJoysticks->getState()); });
+	s->addSwitch(_("ENABLE HID JOYSTICK DRIVERS"), "HidJoysticks", true);
 #endif
 }
 
@@ -746,10 +722,7 @@ void GuiMenu::addDeveloperOptimizationSettings(GuiSettings* s)
 	s->addGroup(_("OPTIMIZATIONS"));
 
 	// preload Medias
-	auto preloadMedias = std::make_shared<SwitchComponent>(mWindow);
-	preloadMedias->setState(Settings::getInstance()->getBool("PreloadMedias"));
-	s->addWithDescription(_("PRELOAD METADATA MEDIA ON BOOT"), _("Reduces lag when scrolling through a fully scraped gamelist, increases boot time"), preloadMedias);
-	s->addSaveFunc([preloadMedias] { Settings::getInstance()->setBool("PreloadMedias", preloadMedias->getState()); });
+	s->addSwitch(_("PRELOAD METADATA MEDIA ON BOOT"), _("Reduces lag when scrolling through a fully scraped gamelist, increases boot time"), "PreloadMedias", true, nullptr);
 
 	// directory depth to index
 	int curDepth = Settings::IndexDirectoryDepth();
@@ -767,22 +740,13 @@ void GuiMenu::addDeveloperOptimizationSettings(GuiSettings* s)
 	});
 
 	// async images
-	auto asyncImages = std::make_shared<SwitchComponent>(mWindow);
-	asyncImages->setState(Settings::getInstance()->getBool("AsyncImages"));
-	s->addWithLabel(_("ASYNC IMAGE LOADING"), asyncImages);
-	s->addSaveFunc([asyncImages] { Settings::getInstance()->setBool("AsyncImages", asyncImages->getState()); });
+	s->addSwitch(_("ASYNC IMAGE LOADING"), "AsyncImages", true);
 
 	// optimizeVram
-	auto optimizeVram = std::make_shared<SwitchComponent>(mWindow);
-	optimizeVram->setState(Settings::getInstance()->getBool("OptimizeVRAM"));
-	s->addWithLabel(_("OPTIMIZE IMAGES VRAM USE"), optimizeVram);
-	s->addSaveFunc([optimizeVram] { Settings::getInstance()->setBool("OptimizeVRAM", optimizeVram->getState()); });
+	s->addSwitch(_("OPTIMIZE IMAGES VRAM USE"), "OptimizeVRAM", true);
 
 	// optimizeVideo
-	auto optimizeVideo = std::make_shared<SwitchComponent>(mWindow);
-	optimizeVideo->setState(Settings::getInstance()->getBool("OptimizeVideo"));
-	s->addWithLabel(_("OPTIMIZE VIDEO VRAM USAGE"), optimizeVideo);
-	s->addSaveFunc([optimizeVideo] { Settings::getInstance()->setBool("OptimizeVideo", optimizeVideo->getState()); });
+	s->addSwitch(_("OPTIMIZE VIDEO VRAM USAGE"), "OptimizeVideo", true);
 
 	s->addSwitch(_("USE FILESYSTEM CACHE"), "UseFileCache", true, [s] { Utils::FileSystem::FileSystemCache::reset(); });
 }

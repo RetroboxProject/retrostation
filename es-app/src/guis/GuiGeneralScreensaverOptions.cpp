@@ -64,10 +64,7 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 	// Screensaver stops music 
 	if (Settings::getInstance()->getBool("audio.bgmusic"))
 	{
-		auto ctlStopMusic = std::make_shared<SwitchComponent>(mWindow);
-		ctlStopMusic->setState(Settings::getInstance()->getBool("StopMusicOnScreenSaver"));
-		addWithLabel(_("STOP MUSIC ON SCREENSAVER"), ctlStopMusic);
-		addSaveFunc([ctlStopMusic] { Settings::getInstance()->setBool("StopMusicOnScreenSaver", ctlStopMusic->getState()); });
+		addSwitch(_("STOP MUSIC ON SCREENSAVER"), "StopMusicOnScreenSaver", true);
 	}
 
 	if (ssBehavior == "random video")
@@ -157,10 +154,7 @@ void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
 
 	if (advancedOptions && !useCustomVideoSource)
 	{
-		auto marquee_screensaver = std::make_shared<SwitchComponent>(mWindow);
-		marquee_screensaver->setState(Settings::getInstance()->getBool("ScreenSaverMarquee"));
-		addWithLabel(_("USE MARQUEE AS GAME INFO"), marquee_screensaver);
-		addSaveFunc([marquee_screensaver] { Settings::getInstance()->setBool("ScreenSaverMarquee", marquee_screensaver->getState()); });
+		addSwitch(_("USE MARQUEE AS GAME INFO"), "ScreenSaverMarquee", true);
 
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS))
 		{
@@ -171,21 +165,12 @@ void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
 		}
 	}
 
-	auto stretch_screensaver = std::make_shared<SwitchComponent>(mWindow);
-	stretch_screensaver->setState(Settings::getInstance()->getBool("StretchVideoOnScreenSaver"));
-	addWithLabel(_("STRETCH VIDEOS"), stretch_screensaver);
-	addSaveFunc([stretch_screensaver] { Settings::getInstance()->setBool("StretchVideoOnScreenSaver", stretch_screensaver->getState()); });
+	addSwitch(_("STRETCH VIDEOS"), "StretchVideoOnScreenSaver", true);
 
-	auto ss_video_mute = std::make_shared<SwitchComponent>(mWindow);
-	ss_video_mute->setState(Settings::getInstance()->getBool("ScreenSaverVideoMute"));
-	addWithLabel(_("MUTE VIDEO AUDIO"), ss_video_mute);
-	addSaveFunc([ss_video_mute] { Settings::getInstance()->setBool("ScreenSaverVideoMute", ss_video_mute->getState()); });
+	addSwitch(_("MUTE VIDEO AUDIO"), "ScreenSaverVideoMute", true);
 
 	// Allow ScreenSaver Controls - ScreenSaverControls
-	auto controls = std::make_shared<SwitchComponent>(mWindow);
-	controls->setState(Settings::getInstance()->getBool("ScreenSaverControls"));
-	addWithLabel(_("SCREENSAVER CONTROLS"), controls);
-	addSaveFunc([controls] { Settings::getInstance()->setBool("ScreenSaverControls", controls->getState()); });
+	addSwitch(_("SCREENSAVER CONTROLS"), "ScreenSaverControls", true);
 
 	// video source
 	auto sss_custom_source = std::make_shared<SwitchComponent>(mWindow);
@@ -235,10 +220,7 @@ void GuiGeneralScreensaverOptions::addSlideShowScreensaverOptions(int selectItem
 	});
 
 	// SHOW GAME NAME
-	auto ss_controls = std::make_shared<SwitchComponent>(mWindow);
-	ss_controls->setState(Settings::getInstance()->getBool("SlideshowScreenSaverGameName"));
-	addWithLabel(_("SHOW GAME INFO"), ss_controls);
-	addSaveFunc([ss_controls] { Settings::getInstance()->setBool("SlideshowScreenSaverGameName", ss_controls->getState()); });
+	addSwitch(_("SHOW GAME INFO"), "SlideshowScreenSaverGameName", true);
 
 	// SHOW DATE TIME
 	{
@@ -272,10 +254,7 @@ void GuiGeneralScreensaverOptions::addSlideShowScreensaverOptions(int selectItem
 		}
 	}
 
-	auto marquee_screensaver = std::make_shared<SwitchComponent>(mWindow);
-	marquee_screensaver->setState(Settings::getInstance()->getBool("ScreenSaverMarquee"));
-	addWithLabel(_("USE MARQUEE AS GAME INFO"), marquee_screensaver);
-	addSaveFunc([marquee_screensaver] { Settings::getInstance()->setBool("ScreenSaverMarquee", marquee_screensaver->getState()); });
+	addSwitch(_("USE MARQUEE AS GAME INFO"), "ScreenSaverMarquee", true);
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS))
 	{
@@ -286,19 +265,11 @@ void GuiGeneralScreensaverOptions::addSlideShowScreensaverOptions(int selectItem
 	}
 
 	// stretch
-	auto sss_stretch = std::make_shared<SwitchComponent>(mWindow);
-	sss_stretch->setState(Settings::getInstance()->getBool("SlideshowScreenSaverStretch"));
-	addWithLabel(_("STRETCH IMAGES"), sss_stretch);
-	addSaveFunc([sss_stretch] {
-		Settings::getInstance()->setBool("SlideshowScreenSaverStretch", sss_stretch->getState());
-	});
+	addSwitch(_("STRETCH IMAGES"), "SlideshowScreenSaverStretch", true);
 
 
 	// Allow ScreenSaver Controls - ScreenSaverControls
-	auto controls = std::make_shared<SwitchComponent>(mWindow);
-	controls->setState(Settings::getInstance()->getBool("ScreenSaverControls"));
-	addWithLabel(_("SCREENSAVER CONTROLS"), controls);
-	addSaveFunc([controls] { Settings::getInstance()->setBool("ScreenSaverControls", controls->getState()); });
+	addSwitch(_("SCREENSAVER CONTROLS"), "ScreenSaverControls", true);
 
 	/*
 	// background audio file

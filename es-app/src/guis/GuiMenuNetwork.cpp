@@ -570,10 +570,7 @@ void GuiMenu::openNetworkSettings(bool selectWifiEnable)
 	s->addWithLabel(_("INTERNET STATUS"), status);
 
 	// Network Indicator
-	auto networkIndicator = std::make_shared<SwitchComponent>(mWindow);
-	networkIndicator->setState(Settings::getInstance()->getBool("ShowNetworkIndicator"));
-	s->addWithLabel(_("SHOW NETWORK INDICATOR"), networkIndicator);
-	s->addSaveFunc([networkIndicator] { Settings::getInstance()->setBool("ShowNetworkIndicator", networkIndicator->getState()); });
+	s->addSwitch(_("SHOW NETWORK INDICATOR"), "ShowNetworkIndicator", true);
 
 	s->addGroup(_("SETTINGS"));
 
