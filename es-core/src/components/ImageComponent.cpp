@@ -1040,6 +1040,9 @@ void ImageComponent::onShow()
 
 	GuiComponent::onShow();	
 
+	if (mLoadingTexture != nullptr)
+		mLoadingTexture->reload(); // (hiding it may have cancelled it)
+
 	if (mTexture != nullptr)
 	{
 		mTexture->reload();			
