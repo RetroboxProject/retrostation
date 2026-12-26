@@ -354,7 +354,7 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 
 unsigned int WallpaperView::automaticColor()
 {
-	return lightScheme() ? 0xFFFFFFFF : 0x000000FF;
+	return lightScheme() ? 0xE8E8E8FF : 0x000000FF;
 }
 
 bool WallpaperView::lightColor(const std::string& id)

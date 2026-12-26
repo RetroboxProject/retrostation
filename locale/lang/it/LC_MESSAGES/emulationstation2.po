@@ -5559,8 +5559,8 @@ msgstr "QUESTA OPZIONE SI APPLICA SOLO ALLO SFONDO PREDEFINITO"
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "COLORE DI SFONDO AUTOMATICO"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Bianco con un tema chiaro o senza tema, nero con un tema scuro."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr "Grigio chiaro con un tema chiaro o senza tema, nero con un tema scuro."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "COLORE DELLO SFONDO PREDEFINITO"

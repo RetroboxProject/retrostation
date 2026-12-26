@@ -212,7 +212,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 
 		// the own color (or the automatic one) is marked with a dot: it is what there is when none is chosen
 		if (i == 0)
-			drawPanel(x + w * 0.4f, y + h * 0.4f, w * 0.2f, h * 0.2f, color == 0xFFFFFFFF ? 0x000000A0 : 0xFFFFFFC0, w * 0.1f);
+			drawPanel(x + w * 0.4f, y + h * 0.4f, w * 0.2f, h * 0.2f, ThemeData::ThemeMenu::luminance(color) > 0.5f ? 0x000000A0 : 0xFFFFFFC0, w * 0.1f);
 	}
 	(void) theme;
 }

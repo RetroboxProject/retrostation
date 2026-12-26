@@ -5582,8 +5582,8 @@ msgstr "AUKERA HAU ATZEKO PLANO LEHENETSIARI BAKARRIK APLIKATZEN ZAIO"
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "ATZEKO PLANOAREN KOLORE AUTOMATIKOA"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Zuria gai argiarekin edo gairik gabe, beltza gai ilunarekin."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr "Gris argia gai argiarekin edo gairik gabe, beltza gai ilunarekin."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "ATZEKO PLANO LEHENETSIAREN KOLOREA"

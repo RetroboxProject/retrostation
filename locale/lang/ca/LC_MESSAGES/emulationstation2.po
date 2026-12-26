@@ -5579,8 +5579,8 @@ msgstr "AQUESTA OPCIÓ NOMÉS S'APLICA AL FONS PER DEFECTE"
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "COLOR DE FONS AUTOMÀTIC"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Blanc amb un tema clar o sense tema, negre amb un tema fosc."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr "Gris clar amb un tema clar o sense tema, negre amb un tema fosc."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "COLOR DEL FONS PER DEFECTE"

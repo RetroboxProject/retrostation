@@ -77,7 +77,7 @@ void HomeView::openWallpaperMenu()
 		else
 			chooseColor();
 	});
-	s->addWithDescription(_("AUTOMATIC BACKGROUND COLOR"), _("White with a light theme or with none, black with a dark theme."), automatic);
+	s->addWithDescription(_("AUTOMATIC BACKGROUND COLOR"), _("Light gray with a light theme or with none, black with a dark theme."), automatic);
 
 	s->addEntry(_("DEFAULT BACKGROUND COLOR"), false, [onlyDefault, chooseColor]
 	{

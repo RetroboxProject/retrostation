@@ -5456,7 +5456,7 @@ msgstr ""
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr ""
 
-msgid "White with a light theme or with none, black with a dark theme."
+msgid "Light gray with a light theme or with none, black with a dark theme."
 msgstr ""
 
 msgid "DEFAULT BACKGROUND COLOR"

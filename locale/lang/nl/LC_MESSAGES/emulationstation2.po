@@ -5593,8 +5593,9 @@ msgstr "DEZE OPTIE GELDT ALLEEN VOOR DE STANDAARDACHTERGROND"
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "AUTOMATISCHE ACHTERGRONDKLEUR"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Wit met een licht thema of zonder thema, zwart met een donker thema."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr ""
+"Lichtgrijs met een licht thema of zonder thema, zwart met een donker thema."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "KLEUR VAN DE STANDAARDACHTERGROND"

@@ -5617,8 +5617,8 @@ msgstr "DIESE OPTION GILT NUR FÜR DEN STANDARDHINTERGRUND"
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "AUTOMATISCHE HINTERGRUNDFARBE"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Weiß bei einem hellen oder ohne Theme, schwarz bei einem dunklen."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr "Hellgrau bei einem hellen oder ohne Theme, schwarz bei einem dunklen."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "FARBE DES STANDARDHINTERGRUNDS"

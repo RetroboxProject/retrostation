@@ -5579,8 +5579,8 @@ msgstr "ESTA OPCIÓN SOLO VALE PARA EL FONDO POR DEFECTO"
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "COLOR DE FONDO AUTOMÁTICO"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Blanco con un tema claro o sin tema, negro con un tema oscuro."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr "Gris claro con un tema claro o sin tema, negro con un tema oscuro."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "COLOR DEL FONDO POR DEFECTO"

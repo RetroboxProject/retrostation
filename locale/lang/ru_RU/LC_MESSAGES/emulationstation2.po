@@ -5551,8 +5551,8 @@ msgstr "ЭТА НАСТРОЙКА ДЕЙСТВУЕТ ТОЛЬКО ДЛЯ СТА�
 msgid "AUTOMATIC BACKGROUND COLOR"
 msgstr "АВТОМАТИЧЕСКИЙ ЦВЕТ ФОНА"
 
-msgid "White with a light theme or with none, black with a dark theme."
-msgstr "Белый со светлой темой или без темы, чёрный с тёмной темой."
+msgid "Light gray with a light theme or with none, black with a dark theme."
+msgstr "Светло-серый со светлой темой или без темы, чёрный с тёмной темой."
 
 msgid "DEFAULT BACKGROUND COLOR"
 msgstr "ЦВЕТ СТАНДАРТНОГО ФОНА"
