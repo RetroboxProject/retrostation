@@ -23,11 +23,12 @@ const std::string& BatteryIcons::of(const Utils::Platform::BatteryInformation& b
 {
 	if (battery.isCharging && !incharge.empty())
 		return incharge;
-	if (battery.level > 90 && !full.empty())
+	// each step ends halfway between what two icons draw: their bars fill 0, 20, 50, 70 and 100 %
+	if (battery.level > 85 && !full.empty())
 		return full;
-	if (battery.level > 66 && !at75.empty())
+	if (battery.level > 60 && !at75.empty())
 		return at75;
-	if (battery.level > 39 && !at50.empty())
+	if (battery.level > 35 && !at50.empty())
 		return at50;
 	if (battery.level > 10 && !at25.empty())
 		return at25;
