@@ -4,7 +4,7 @@
 
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
-#include "views/PageView.h"
+#include "views/ScrollPage.h"
 
 #include <memory>
 #include <string>
@@ -18,14 +18,12 @@ class SystemData;
 // It is a section of its own, below Home, at the level of the statistics and the gallery: B goes back to Home, and
 // so does the end of an app that was opened from here. The background is a plain gradient of grays (dark, or
 // light under a light scheme). The look of the grid is set from its options.
-class AppsView : public PageView
+class AppsView : public ScrollPage
 {
 public:
 	explicit AppsView(Window* window);
 
 	bool input(InputConfig* config, Input input) override;
-	void update(int deltaTime) override;
-	void render(const Transform4x4f& parentTrans) override;
 	void onShow() override;
 	void onSizeChanged() override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
@@ -51,8 +49,12 @@ public:
 	static std::vector<FileData*> apps();
 
 protected:
+	void renderPage(const Transform4x4f& trans) override;
+	void updatePage(int deltaTime) override;
 	void move(int dx, int dy) override;
-	float maxScroll() const override;
+	float scrollTop() const override { return (float)viewport().y; }
+	float scrollRoom() const override { return (float)viewport().h; }
+	float contentHeight() const override;
 	float wheelStep() const override { return cell().y() * 0.5f; }
 	int itemAt(int x, int y) const override;
 	void select(int index) override { mSelected = index; }

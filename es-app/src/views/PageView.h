@@ -3,59 +3,55 @@
 #define ES_APP_VIEWS_PAGE_VIEW_H
 
 #include "GuiComponent.h"
-#include "MultiStateInput.h"
 #include "components/PageHeader.h"
-#include "views/HeldDirection.h"
-#include "views/MainTabs.h"
-#include "views/PointerScroll.h"
 
 #include <memory>
 #include <string>
 
-// A section that hangs from Home and is a page (the apps, the statistics, the captures): its title, with the button to go back, and
-// under it what scrolls, with the pad (a direction that is held repeats), the wheel and the finger. Each one says what a step of
-// the pad does, how far its content goes, what is under a point and what is done with it.
-class PageView : public GuiComponent, public OptionsView
+// What every screen that is a page is made of (the sections that hang from Home, the settings, the welcome, the ones of the
+// controllers, the achievements...): the background and the title, with the button to go back, and what they do. Over another one it
+// slides in, and out again when it is left; meanwhile it takes nothing.
+class PageView : public GuiComponent
 {
 public:
-	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
-	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	void onMouseMove(int x, int y) override;
-	bool onMouseWheel(int delta) override;
-	bool flings() const override { return mPointer.dragging; }
+	void render(const Transform4x4f& parentTrans) override;
+	void topWindow(bool isTop) override;
+	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
+	bool isPage() const override { return mKind != Kind::WINDOW; }
+	bool coversScreen() const override { return mKind == Kind::PAGE && mSlide == 0.0f; }
 
 protected:
-	PageView(Window* window, const std::string& title);
+	enum class Kind
+	{
+		SECTION, // one of the views of the main screen (see ViewController)
+		PAGE,    // over what opened it
+		WINDOW   // a menu that does not take the whole screen: it has nothing of a page
+	};
 
-	virtual void move(int dx, int dy) = 0;
-	virtual float maxScroll() const = 0;
-	virtual float wheelStep() const = 0;
+	PageView(Window* window, const std::string& title, Kind kind = Kind::PAGE);
 
-	virtual int itemAt(int x, int y) const { return -1; } // -1: none
-	virtual void select(int index) { }
-	virtual void open() { }     // the selected one: A, or a tap on it
-	virtual void openMenu() { } // the same, held
-	virtual void tap(int x, int y);
-	virtual void back() { close(); }
+	// B, and the arrow by the title
+	virtual void back() { leave(); }
 
-	void close(); // to Home
+	// What the page has, over its background, and what it does with time (not when it is leaving)
+	virtual void renderPage(const Transform4x4f& trans) { }
+	virtual void updatePage(int deltaTime) { }
+
+	// Goes away: a section to Home, and the others to what opened them
+	void leave();
+	bool isLeaving() const { return mLeaving; }
+	bool isMoving() const { return mSlide != 0.0f; }
 	bool inFront() const;
 
-	// The content goes there, inside its limits: little by little, or at once
-	void scrollTo(float position, bool atOnce = false);
-	// ...so that what is between these two is seen, in a room of that height
-	void scrollToShow(float top, float bottom, float room);
-
-	std::unique_ptr<PageHeader> mPageHeader;
-	HeldDirection mHeld;
-	float mScroll = 0.0f; // the one that is drawn, on its way to mTarget
-	float mTarget = 0.0f;
+	std::unique_ptr<PageHeader> mPageHeader; // (null in a window)
 
 private:
-	MultiStateInput mOKButton;
-	PointerScroll mPointer; // a press that travels scrolls, one that does not is a tap
+	const Kind mKind;
+	bool mLeaving = false;
+	int mSlideTime = 0;
+	float mSlide = 0.0f; // how much of it is out of the screen
 };
 
 #endif // ES_APP_VIEWS_PAGE_VIEW_H

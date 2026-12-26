@@ -52,7 +52,7 @@ public:
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 protected:
-	void goBack() override;
+	void back() override;
 	void OnTabChanged(int newIndex) override;
 
 private:

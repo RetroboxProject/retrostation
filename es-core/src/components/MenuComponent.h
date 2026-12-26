@@ -30,9 +30,6 @@ public:
 	void onSizeChanged() override;
 	void render(const Transform4x4f& parentTrans) override;
 
-	// What a page has behind it, whoever makes it: the panel, and the title and the help over darker bands with a line at the edge
-	static void renderPage(const Transform4x4f& trans, const Vector2f& size, float header);
-
 	inline void setUpdateType(ComponentListFlags::UpdateType updateType) { mList->setUpdateType(updateType); }
 
 	inline void addRow(const ComponentListRow& row, bool setCursorHere = false, bool doUpdateSize = true, const std::string& userData = "") { mList->addRow(row, setCursorHere, true, userData); if (doUpdateSize) updateSize(); }
@@ -71,12 +68,11 @@ public:
 	// Whether there is room under the list for the buttons, even if there are none (what is not a page has it)
 	void setFooter(bool footer) { mFooter = footer; updateSize(); }
 
-	// A page takes the whole screen (the main menu and what opens from it are pages when they are fullscreen); a window has the frame of the theme
+	// In a page it takes the whole screen, and the background and the title are the ones of the page; a window has the frame of the theme
 	void setPageStyle(bool enabled);
-	bool isPageStyle() const { return mPageStyle; }
 
-	// A page has a button before its title to go back (nullptr: there is nowhere to go back to)
-	void setBackButton(const std::shared_ptr<GuiComponent>& button);
+	// How tall the band of the title is, with the subtitle
+	float getTitleHeight() const;
 
 	// Only windows have a height of their own
 	void setMaxHeight(float maxHeight) 
@@ -109,7 +105,6 @@ private:
 	void updateGrid();
 	void applyPageStyle();
 	void followTheme();
-	float getTitleHeight() const;
 	void updateTitleRows();
 
 	NinePatchComponent mBackground;
@@ -120,7 +115,6 @@ private:
 	std::shared_ptr<TextComponent> mSubtitle;
 	float mSubtitleHeight = 0.0f; // of its text (the grid stretches it)
 	std::shared_ptr<ImageComponent> mTitleImage;
-	std::shared_ptr<GuiComponent> mBackButton;
 	std::shared_ptr<ComponentList> mList;
 	std::shared_ptr<GuiComponent>  mButtonGrid;
 	bool mButtonGridFocusable = true;

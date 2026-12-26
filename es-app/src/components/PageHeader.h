@@ -11,13 +11,20 @@
 
 class RoundButton;
 
-// What every screen has that is a page and not a menu (the apps, the statistics, the captures, a task): the background of the
-// pages of the menus, with their title and their button to go back in the same places (see UiMetrics and MenuComponent)
+// The background of a page (see PageView), with its title and the button to go back in their places (see UiMetrics)
 class PageHeader : public GuiComponent
 {
 public:
 	PageHeader(Window* window, const std::string& title, const std::function<void()>& back = nullptr);
 	~PageHeader();
+
+	void setTitle(const std::string& title);
+
+	// What the arrow before the title does (nullptr: there is nowhere to go back to, and no arrow)
+	void setBack(const std::function<void()>& back);
+
+	// The band of the title can be taller, with more of the page under it
+	void setBand(float height) { mBand = height; }
 
 	// What the page is about, smaller and after the title
 	void setDetail(const std::string& detail);
@@ -35,6 +42,7 @@ public:
 	void render(const Transform4x4f& parentTrans) override;
 
 private:
+	void layoutTitle();
 	std::unique_ptr<RoundButton> makeButton(const std::string& icon, const std::function<void()>& action, float x);
 	float end() const; // where the row of the title ends
 
@@ -42,6 +50,7 @@ private:
 	TextComponent mDetail;
 	std::unique_ptr<RoundButton> mBack;
 	std::unique_ptr<RoundButton> mAction;
+	float mBand;
 	bool mOverPicture = false;
 };
 

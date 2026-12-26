@@ -122,7 +122,7 @@ static std::string categoryLabel(int category)
 }
 
 AppsView::AppsView(Window* window)
-	: PageView(window, _("APPS")), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0)
+	: ScrollPage(window, _("APPS")), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0)
 {
 	mPageHeader->setAction(":/icons/search-line.svg", [this] { openSearch(); });
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -168,13 +168,10 @@ Vector2f AppsView::cell() const
 	return Vector2f(w, std::abs(whole - h) < h * 0.05f ? whole : h);
 }
 
-float AppsView::maxScroll() const
+float AppsView::contentHeight() const
 {
 	const int cols = columns();
-	const int rows = ((int)mItems.size() + cols - 1) / cols;
-	const float extent = rows * cell().y();
-
-	return std::max(0.0f, extent - (float)viewport().h);
+	return ((int)mItems.size() + cols - 1) / cols * cell().y();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -497,7 +494,7 @@ void AppsView::onSizeChanged()
 // Coming back costs nothing when nothing changed: the cursor stays on the app it was on
 void AppsView::onShow()
 {
-	PageView::onShow();
+	ScrollPage::onShow();
 
 	const size_t stamp = sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
@@ -518,7 +515,7 @@ void AppsView::ensureVisible()
 
 	const float cellH = cell().y();
 	const float top = (mSelected / columns()) * cellH;
-	scrollToShow(top, top + cellH, (float)viewport().h);
+	scrollToShow(top, top + cellH);
 }
 
 void AppsView::move(int dx, int dy)
@@ -663,7 +660,7 @@ bool AppsView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	return PageView::input(config, input);
+	return ScrollPage::input(config, input);
 }
 
 // With a search on, it goes back to all the apps first
@@ -671,7 +668,7 @@ void AppsView::back()
 {
 	if (mSearch.empty())
 	{
-		close();
+		leave();
 		return;
 	}
 
@@ -696,9 +693,9 @@ std::vector<HelpPrompt> AppsView::getHelpPrompts()
 	return prompts;
 }
 
-void AppsView::update(int deltaTime)
+void AppsView::updatePage(int deltaTime)
 {
-	PageView::update(deltaTime);
+	ScrollPage::updatePage(deltaTime);
 
 	// back from the menu of an app: its name or its pictures may have changed
 	if (mAppMenuOpen && inFront())
@@ -817,13 +814,8 @@ void AppsView::renderItems(const Transform4x4f& trans)
 	Renderer::popClipRect();
 }
 
-void AppsView::render(const Transform4x4f& parentTrans)
+void AppsView::renderPage(const Transform4x4f& trans)
 {
-	Transform4x4f trans = parentTrans * getTransform();
-	Renderer::setMatrix(trans);
-
-	mPageHeader->render(trans);
-
 	renderChips(trans);
 	renderItems(trans);
 }
@@ -865,5 +857,5 @@ void AppsView::tap(int x, int y)
 	if (section >= 0)
 		selectSection(section);
 	else
-		PageView::tap(x, y);
+		ScrollPage::tap(x, y);
 }

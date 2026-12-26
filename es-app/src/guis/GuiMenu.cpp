@@ -4,7 +4,6 @@
 #include "romm/RommConfig.h"
 
 #include "components/OptionListComponent.h"
-#include "components/RoundButton.h"
 #include "components/SliderComponent.h"
 #include "components/SwitchComponent.h"
 #include "guis/GuiCollectionSystemsOptions.h"
@@ -170,8 +169,9 @@ void GuiMenu::reopen(GuiMenu* menu, Window* window)
 	window->pushGui(new GuiMenu(window, false));
 }
 
-GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(window), mMenu(window, _("SETTINGS").c_str()), mHosted(hosted)
+GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : PageView(window, _("SETTINGS"), hosted ? Kind::SECTION : Kind::WINDOW), mMenu(window, _("SETTINGS")), mHosted(hosted)
 {
+	mMenu.setPageStyle(isPage());
 	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	if (!mHosted)
 		ViewController::menuOpened();
@@ -233,16 +233,11 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : GuiComponent(windo
 #endif
 
 	addChild(&mMenu);
-	if (!mHosted)
-		addVersionInfo();
-	setSize(mMenu.getSize());
-
 	if (mHosted)
-	{
-		mMenu.setBackButton(std::make_shared<RoundButton>(mWindow, ":/icons/arrow-left-line.svg", [this] { closeMenu(); }));
-		setSize(mMenu.getSize());
 		return;
-	}
+
+	addVersionInfo();
+	setSize(mMenu.getSize());
 
 	const Vector2f center((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
 	if (animate)
@@ -338,10 +333,10 @@ void GuiMenu::addEntry(const std::string& name, bool add_arrow, const std::funct
 
 bool GuiMenu::input(InputConfig* config, Input input)
 {
-	if(GuiComponent::input(config, input))
+	if (PageView::input(config, input))
 		return true;
 
-	if((config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_MENU, input)) && input.value != 0)
+	if (config->isMappedTo(BUTTON_MENU, input) && input.value != 0)
 	{
 		closeMenu();
 		return true;
@@ -661,7 +656,7 @@ void GuiMenu::editKeyboardMappings(Window *window, IKeyboardMapContainer* mappin
 bool GuiMenu::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
 {
 	if (pResult) pResult->push_back(this); // Always return this as it's a fake fullscreen, so we always have click events
-	GuiComponent::hitTest(x, y, parentTransform, pResult);
+	PageView::hitTest(x, y, parentTransform, pResult);
 	return true;
 }
 
@@ -679,7 +674,7 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 // (the main menu and the options show the indicators of the system over the library)
 void GuiMenu::render(const Transform4x4f& parentTrans)
 {
-	GuiComponent::render(parentTrans);
+	PageView::render(parentTrans);
 
 	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
 		ViewController::get()->renderStatusBar(parentTrans);

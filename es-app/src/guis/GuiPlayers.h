@@ -2,12 +2,11 @@
 #ifndef ES_APP_GUIS_GUI_PLAYERS_H
 #define ES_APP_GUIS_GUI_PLAYERS_H
 
-#include "GuiComponent.h"
 #include "InputManager.h"
 #include "components/ImageComponent.h"
-#include "components/PageHeader.h"
 #include "components/PageMessage.h"
 #include "components/TextComponent.h"
+#include "views/PageView.h"
 #include "views/PointerScroll.h"
 
 #include <memory>
@@ -19,7 +18,7 @@ class MenuComponent;
 // Which controller is of each player: a card for each one, in the order of the players. A card is taken with A, or dragged, to change
 // its place with another one. The picture of a controller lights up when anything is pressed on it, to know which one it is. The
 // one with the cursor can be mapped again, and one that is not here yet too.
-class GuiPlayers : public GuiComponent, public IJoystickChangedEvent
+class GuiPlayers : public PageView, public IJoystickChangedEvent
 {
 public:
 	// It is the launcher that tells the emulators who has each controller: there is nothing to choose without it
@@ -33,11 +32,13 @@ public:
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
 	void onJoystickChanged() override;
-	void update(int deltaTime) override;
-	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
-	bool isPage() const override { return true; }
 	bool showsControllers() const override { return true; }
+
+protected:
+	void back() override;
+	void updatePage(int deltaTime) override;
+	void renderPage(const Transform4x4f& trans) override;
 
 private:
 	struct Card
@@ -63,7 +64,6 @@ private:
 	void renderIcon(const Transform4x4f& trans, float offset, unsigned int top, unsigned int bottom);
 	void renderCard(const Transform4x4f& trans, int player);
 
-	PageHeader mHeader;
 	PageMessage mNone; // when there are no controllers
 	TextComponent mHint;
 	TextComponent mNumber;

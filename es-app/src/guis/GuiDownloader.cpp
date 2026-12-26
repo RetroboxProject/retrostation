@@ -103,7 +103,7 @@ void GuiDownloader::update(int deltaTime)
 	if (mBusy != nullptr)
 	{
 		mBusy->update(deltaTime);
-		if (!isArriving() && mIsReady())
+		if (!isMoving() && mIsReady())
 		{
 			mBusy.reset();
 			mDone();
@@ -123,7 +123,7 @@ void GuiDownloader::render(const Transform4x4f& parentTrans)
 {
 	GuiSettings::render(parentTrans);
 
-	if (mBusy != nullptr && !isArriving() && !isClosing())
+	if (mBusy != nullptr && !isMoving())
 		mBusy->render(parentTrans);
 }
 

@@ -44,11 +44,8 @@ void GuiMobileConfig::show(Window* window)
 }
 
 GuiMobileConfig::GuiMobileConfig(Window* window, std::unique_ptr<MobileConfigServer> server)
-	: GuiComponent(window), mHeader(window, _("CONFIGURE FROM YOUR PHONE"), [this] { close(); }), mServer(std::move(server)), mCodeSize(0)
+	: PageView(window, _("CONFIGURE FROM YOUR PHONE")), mServer(std::move(server)), mCodeSize(0)
 {
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	addChild(&mHeader);
-
 	mStatus = _("Waiting for your phone...");
 	mServer->setOnApplied([this](int changed)
 	{
@@ -77,33 +74,24 @@ void GuiMobileConfig::buildCode()
 }
 
 // (the server stops with this screen: the page does not load any more)
-void GuiMobileConfig::close()
-{
-	delete this;
-}
-
 bool GuiMobileConfig::accept()
 {
 	Sound::navigation(Sound::Nav::Back);
-	close();
+	leave();
 	return true;
 }
 
 bool GuiMobileConfig::input(InputConfig* config, Input input)
 {
-	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OK, input)))
+	if (input.value != 0 && config->isMappedTo(BUTTON_OK, input))
 		return accept();
 
 	// nothing else is for the screens below
-	return input.value != 0 || GuiComponent::input(config, input);
+	return PageView::input(config, input) || input.value != 0;
 }
 
-void GuiMobileConfig::render(const Transform4x4f& parentTrans)
+void GuiMobileConfig::renderPage(const Transform4x4f& trans)
 {
-	const Transform4x4f trans = parentTrans * getTransform();
-	Renderer::setMatrix(trans);
-	mHeader.render(trans);
-
 	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
 	const unsigned int color = theme->Text.color;

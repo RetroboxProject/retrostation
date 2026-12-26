@@ -45,11 +45,9 @@ void GuiPlayers::addEntry(MenuComponent& menu, Window* window, bool ownGroup)
 }
 
 GuiPlayers::GuiPlayers(Window* window)
-	: GuiComponent(window), mHeader(window, _("PLAYER ASSIGNMENTS"), [this] { delete this; }),
-	mNone(window, ICON, _("No gamepads detected")), mHint(window), mNumber(window), mIcon(window), mColored(InputManager::getInstance()->isHeld({ "r2" }))
+	: PageView(window, _("PLAYER ASSIGNMENTS")), mNone(window, ICON, _("No gamepads detected")), mHint(window), mNumber(window), mIcon(window), mColored(InputManager::getInstance()->isHeld({ "r2" }))
 {
 	const auto theme = ThemeData::getMenuTheme();
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	mHint.setFont(theme->Text.font);
 	mHint.setColor(theme->Text.color);
@@ -65,7 +63,6 @@ GuiPlayers::GuiPlayers(Window* window)
 	mIcon.setOrigin(0.5f, 0.5f);
 	mIcon.setImage(ICON);
 
-	addChild(&mHeader);
 	addChild(&mNone);
 	addChild(&mHint);
 
@@ -187,9 +184,18 @@ void GuiPlayers::drop()
 	InputManager::getInstance()->assignPlayers(players);
 }
 
+// (a card that is taken is left where it is first)
+void GuiPlayers::back()
+{
+	if (taken())
+		drop();
+	else
+		leave();
+}
+
 bool GuiPlayers::input(InputConfig* config, Input input)
 {
-	if (input.value == 0)
+	if (input.value == 0 || isLeaving())
 		return true;
 
 	for (Card& card : mCards)
@@ -225,14 +231,8 @@ bool GuiPlayers::input(InputConfig* config, Input input)
 		mWindow->pushGui(new GuiInputConfig(mWindow, mCards[mCursor].config, [this] { load(); }));
 	else if (config->isMappedTo("y", input) && !taken())
 		mWindow->pushGui(new GuiDetectDevice(mWindow, [this] { load(); }));
-	else if (config->isMappedTo(BUTTON_BACK, input))
-	{
-		Sound::navigation(Sound::Nav::Back);
-		if (taken())
-			drop();
-		else
-			delete this;
-	}
+	else
+		return PageView::input(config, input);
 
 	return true;
 }
@@ -284,10 +284,8 @@ void GuiPlayers::onMouseMove(int x, int y)
 		moveTo(player);
 }
 
-void GuiPlayers::update(int deltaTime)
+void GuiPlayers::updatePage(int deltaTime)
 {
-	GuiComponent::update(deltaTime);
-
 	const float follow = 1.0f - std::exp(-(float)deltaTime / 55.0f); // (as the tiles of Home)
 	for (int i = 0; i < (int)mCards.size(); i++)
 	{
@@ -347,11 +345,8 @@ void GuiPlayers::renderCard(const Transform4x4f& trans, int player)
 	}
 }
 
-void GuiPlayers::render(const Transform4x4f& parentTrans)
+void GuiPlayers::renderPage(const Transform4x4f& trans)
 {
-	GuiComponent::render(parentTrans);
-
-	const Transform4x4f trans = parentTrans * getTransform();
 	for (int i = 0; i < (int)mCards.size(); i++)
 		if (i != mCursor)
 			renderCard(trans, i);

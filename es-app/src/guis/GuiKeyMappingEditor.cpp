@@ -370,11 +370,11 @@ std::vector<HelpPrompt> GuiKeyMappingEditor::getHelpPrompts()
 	return prompts;
 }
 
-void GuiKeyMappingEditor::goBack()
+void GuiKeyMappingEditor::back()
 {
 	if (!mDirty)
 	{
-		GuiSettings::goBack();
+		GuiSettings::back();
 		return;
 	}
 	

@@ -50,7 +50,7 @@ bool GalleryView::hasScreenshots()
 }
 
 GalleryView::GalleryView(Window* window)
-	: PageView(window, _("SCREENSHOTS")), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0)
+	: ScrollPage(window, _("SCREENSHOTS")), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0)
 {
 	mName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -333,15 +333,10 @@ void GalleryView::ensureVisible()
 	if (index > 0 && mRowList[index - 1].header)
 		top = mRowList[index - 1].y;
 
-	scrollToShow(top, mRowList[index].y + mCell, mRows * (mCell + mGap) - mGap);
+	scrollToShow(top, mRowList[index].y + mCell + mGap);
 }
 
 // How far the rows can go up: the last one ends at the bottom of the band they glide in
-float GalleryView::maxScroll() const
-{
-	return std::max(0.0f, mContentH - mRows * (mCell + mGap));
-}
-
 // The pictures of the thumbnails are kept by file while the captures change place (grouping them another way,
 // showing the gallery again), so that they are not loaded again: the ones that are still there get them back
 void GalleryView::stashThumbs()
@@ -462,7 +457,7 @@ void GalleryView::move(int dx, int dy)
 // The screenshots may have changed since it was last shown: the cursor stays on the same one if it is still there
 void GalleryView::onShow()
 {
-	PageView::onShow();
+	ScrollPage::onShow();
 
 	const std::string current = mEntries.empty() ? "" : mEntries[mSelected].path;
 	stashThumbs();
@@ -522,7 +517,7 @@ void GalleryView::deleteSelected()
 	if (mEntries.empty())
 	{
 		mStash.clear();
-		close();
+		leave();
 		return;
 	}
 
@@ -539,7 +534,7 @@ bool GalleryView::input(InputConfig* config, Input input)
 		return true;
 	}
 
-	return PageView::input(config, input);
+	return ScrollPage::input(config, input);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -635,9 +630,9 @@ void GalleryView::goToDay(int day)
 		}
 }
 
-void GalleryView::update(int deltaTime)
+void GalleryView::updatePage(int deltaTime)
 {
-	PageView::update(deltaTime);
+	ScrollPage::updatePage(deltaTime);
 
 	// only what is on screen keeps its picture
 	const float view = mRows * (mCell + mGap);
@@ -653,18 +648,13 @@ void GalleryView::update(int deltaTime)
 		it = (it->first < first - mColumns || it->first > last + mColumns) ? mThumbs.erase(it) : std::next(it);
 }
 
-void GalleryView::render(const Transform4x4f& parentTrans)
+void GalleryView::renderPage(const Transform4x4f& trans)
 {
-	const Transform4x4f trans = parentTrans * getTransform();
-	Renderer::setMatrix(trans);
-	mPageHeader->render(trans);
-
 	auto theme = ThemeData::getMenuTheme();
 	const float radius = uiRadius();
 
 	// the cells are cut at the band the rows glide in
-	const float bandTop = mTop - mGap * 0.5f;
-	const float bandH = mRows * (mCell + mGap);
+	const float bandTop = scrollTop(), bandH = scrollRoom();
 	Renderer::pushClipRect(Renderer::Rect((int)(trans.translation().x()), (int)(trans.translation().y() + bandTop), (int)mSize.x(), (int)bandH));
 
 	const float gridW = mColumns * mCell + (mColumns - 1) * mGap;

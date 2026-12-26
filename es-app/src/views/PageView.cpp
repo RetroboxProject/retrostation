@@ -8,71 +8,46 @@
 #include <algorithm>
 #include <cmath>
 
-PageView::PageView(Window* window, const std::string& title)
-	: GuiComponent(window), mPageHeader(new PageHeader(window, title, [this] { close(); })), mOKButton("OK")
-{
-	addChild(mPageHeader.get());
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-}
+static const int SLIDE_TIME = 220; // ms that a page takes to come in
 
-void PageView::close()
+PageView::PageView(Window* window, const std::string& title, Kind kind) : GuiComponent(window), mKind(kind)
 {
-	mHeld.release();
-	ViewController::get()->goToTab(TAB_HOME);
+	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	if (kind == Kind::WINDOW)
+		return;
+
+	mPageHeader.reset(new PageHeader(window, title, [this] { back(); }));
+	addChild(mPageHeader.get());
+
+	// (the first screens have nothing under them)
+	if (kind == Kind::PAGE && ViewController::hasInstance() && sectionTransitionStyle() != "instant")
+		mSlide = 1.0f;
 }
 
 bool PageView::inFront() const
 {
-	return mWindow->peekGui() == ViewController::get();
+	return mWindow->peekGui() == (mKind == Kind::SECTION ? ViewController::get() : (const GuiComponent*)this);
 }
 
-void PageView::onShow()
+void PageView::leave()
 {
-	GuiComponent::onShow();
-	mHeld.release(); // (a direction that was held when it went away has no release to end it)
-}
-
-void PageView::scrollTo(float position, bool atOnce)
-{
-	const float end = maxScroll();
-	mTarget = std::max(0.0f, std::min(position, end));
-	mScroll = atOnce ? mTarget : std::max(0.0f, std::min(mScroll, end));
-}
-
-void PageView::scrollToShow(float top, float bottom, float room)
-{
-	scrollTo(top < mTarget ? top : std::max(mTarget, bottom - room));
+	if (mKind == Kind::SECTION)
+		ViewController::get()->goToTab(TAB_HOME);
+	else if (mKind == Kind::WINDOW)
+		delete this;
+	else if (!mLeaving)
+	{
+		mLeaving = true;
+		mSlideTime = 0;
+	}
 }
 
 bool PageView::input(InputConfig* config, Input input)
 {
-	if (mOKButton.isShortPressed(config, input))
-	{
-		open();
+	if (mLeaving)
 		return true;
-	}
 
-	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
-	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
-	if (dx != 0 || dy != 0)
-	{
-		if (input.value != 0)
-		{
-			mHeld.press(dx, dy);
-			move(dx, dy);
-		}
-		else
-			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
-
-		return true;
-	}
-
-	if (input.value == 0)
-		return GuiComponent::input(config, input);
-
-	mHeld.release();
-
-	if (config->isMappedTo(BUTTON_BACK, input))
+	if (config->isMappedTo(BUTTON_BACK, input) && input.value != 0)
 	{
 		back();
 		return true;
@@ -83,73 +58,49 @@ bool PageView::input(InputConfig* config, Input input)
 
 void PageView::update(int deltaTime)
 {
-	GuiComponent::update(deltaTime);
-
-	if (mOKButton.isLongPressed(deltaTime) && inFront())
-		openMenu();
-
-	if (mPointer.longPress(deltaTime))
+	mSlideTime += deltaTime;
+	if (mLeaving)
 	{
-		const int index = itemAt(mPointer.pressX, mPointer.pressY);
-		if (index >= 0)
+		// (gone as soon as it is out: drawn once more it would be back in its place)
+		if (mSlideTime >= SLIDE_TIME || sectionTransitionStyle() == "instant")
 		{
-			mPointer.cancel();
-			mWindow->releaseMouseCapture();
-			select(index);
-			openMenu();
+			delete this;
+			return;
 		}
-	}
-
-	mHeld.update(deltaTime, inFront(), [this](int dx, int dy) { move(dx, dy); });
-
-	// (the same at any frame rate)
-	if (std::fabs(mTarget - mScroll) < 0.5f)
-		mScroll = mTarget;
-	else
-		mScroll += (mTarget - mScroll) * (1.0f - std::exp(-(float)deltaTime / 70.0f));
-}
-
-void PageView::tap(int x, int y)
-{
-	const int index = itemAt(x, y);
-	if (index < 0)
+		mSlide = 1.0f - std::pow(1.0f - (float)mSlideTime / SLIDE_TIME, 3.0f);
 		return;
-
-	select(index);
-	open();
-}
-
-bool PageView::onMouseClick(int button, bool pressed, int x, int y)
-{
-	if (button != 1)
-		return false;
-
-	if (pressed)
-	{
-		mPointer.press(x, y);
-		mWindow->setMouseCapture(this);
-		return true;
 	}
 
-	if (!mPointer.pressed)
-		return false;
+	if (mSlide > 0.0f)
+		mSlide = std::pow(std::max(0.0f, 1.0f - (float)mSlideTime / SLIDE_TIME), 3.0f);
 
-	mWindow->releaseMouseCapture();
-	if (mPointer.release())
-		tap(x, y);
-
-	return true;
+	GuiComponent::update(deltaTime);
+	updatePage(deltaTime);
 }
 
-void PageView::onMouseMove(int x, int y)
+// (a page that something is put over does not wait half way for it to go)
+void PageView::topWindow(bool isTop)
 {
-	float position = mScroll;
-	if (mPointer.drag(x, y, false, position))
-		scrollTo(position, true); // (it goes with the finger)
+	if (!isTop && !mLeaving)
+		mSlide = 0.0f;
+
+	GuiComponent::topWindow(isTop);
 }
 
-bool PageView::onMouseWheel(int delta)
+bool PageView::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
 {
-	scrollTo(mTarget - delta * wheelStep());
-	return true;
+	return mLeaving || GuiComponent::hitTest(x, y, parentTransform, pResult);
+}
+
+void PageView::render(const Transform4x4f& parentTrans)
+{
+	Transform4x4f trans = parentTrans;
+	if (mSlide > 0.0f)
+		trans.translate(Vector3f(std::round(mSlide * mSize.x()), 0, 0));
+
+	GuiComponent::render(trans);
+
+	trans = trans * getTransform();
+	Renderer::setMatrix(trans);
+	renderPage(trans);
 }

@@ -1,5 +1,6 @@
 #include "components/PageHeader.h"
 
+#include "LocaleES.h"
 #include "ThemeData.h"
 #include "UiMetrics.h"
 #include "Window.h"
@@ -11,34 +12,45 @@
 static const float END = 0.9f;
 
 PageHeader::PageHeader(Window* window, const std::string& title, const std::function<void()>& back)
-	: GuiComponent(window), mTitle(window), mDetail(window)
+	: GuiComponent(window), mTitle(window), mDetail(window), mBand(UiMetrics::pageTop())
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
-	const float top = UiMetrics::titleTop(), height = UiMetrics::titleHeight();
-	const float left = UiMetrics::titleLeft(back != nullptr);
-
-	if (back != nullptr)
-		mBack = makeButton(":/icons/arrow-left-line.svg", back, UiMetrics::pageMargin());
-
 	mTitle.setFont(UiMetrics::titleFont());
-	mTitle.setColor(ThemeData::getMenuTheme()->Title.color);
 	mTitle.setVerticalAlignment(ALIGN_CENTER);
-	mTitle.setPosition(left, top);
 	mTitle.setText(title);
-	mTitle.setSize(std::min(std::ceil(mTitle.getFont()->sizeText(title).x()) + 1.0f, end() - left), height);
-	mTitle.scrollIfLong();
 	addChild(&mTitle);
+	setBack(back);
 
 	mDetail.setFont(UiMetrics::titleFont(0.6f));
 	mDetail.setColor(faintText(0xA8));
 	mDetail.setVerticalAlignment(ALIGN_CENTER);
-	mDetail.setPosition(right(), top);
 	addChild(&mDetail);
 }
 
 PageHeader::~PageHeader()
 {
+}
+
+void PageHeader::setTitle(const std::string& title)
+{
+	mTitle.setText(title);
+	layoutTitle();
+}
+
+void PageHeader::setBack(const std::function<void()>& back)
+{
+	mBack = back != nullptr ? makeButton(":/icons/arrow-left-line.svg", back, UiMetrics::pageMargin()) : nullptr;
+	layoutTitle();
+}
+
+void PageHeader::layoutTitle()
+{
+	const float left = UiMetrics::titleLeft(mBack != nullptr);
+	const float width = std::min(std::ceil(mTitle.getFont()->sizeText(mTitle.getText()).x()) + 1.0f, end() - left);
+	mTitle.setPosition(EsLocale::isRTL() ? mSize.x() - UiMetrics::pageMargin() - width : left, UiMetrics::titleTop());
+	mTitle.setSize(width, UiMetrics::titleHeight());
+	mTitle.scrollIfLong();
 }
 
 std::unique_ptr<RoundButton> PageHeader::makeButton(const std::string& icon, const std::function<void()>& action, float x)
@@ -64,6 +76,7 @@ float PageHeader::end() const
 
 void PageHeader::setDetail(const std::string& detail)
 {
+	mDetail.setPosition(right(), UiMetrics::titleTop());
 	mDetail.setSize(end() - right(), UiMetrics::titleHeight());
 	mDetail.setText(detail);
 	mDetail.scrollIfLong();
@@ -76,17 +89,23 @@ float PageHeader::right() const
 
 void PageHeader::render(const Transform4x4f& parentTrans)
 {
-	const Transform4x4f trans = parentTrans * getTransform();
-	if (mOverPicture)
+	mTitle.setColor(ThemeData::getMenuTheme()->Title.color); // (the theme may change with the page open: its options are in one)
+
+	// the panel, with the title and the help over darker bands that have a line at the edge
+	const auto theme = ThemeData::getMenuTheme();
+	const float width = mSize.x(), bottom = UiMetrics::pageBottom();
+	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 540.0f));
+	const unsigned int edge = theme->getPageEdgeColor();
+
+	Renderer::setMatrix(parentTrans * getTransform());
+	Renderer::drawRect(0.0f, 0.0f, width, mBand, mOverPicture ? (edge & 0xFFFFFF00) | 0xD0 : edge);
+	Renderer::drawRect(0.0f, mBand, width, line, faintText(0x40));
+	if (!mOverPicture)
 	{
-		const float bottom = UiMetrics::pageTop();
-		const auto theme = ThemeData::getMenuTheme();
-		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), bottom, (theme->getPageEdgeColor() & 0xFFFFFF00) | 0xD0);
-		Renderer::drawRect(0.0f, bottom, mSize.x(), 1.0f, (theme->Text.color & 0xFFFFFF00) | 0x40);
+		Renderer::drawRect(0.0f, mBand + line, width, bottom - mBand - line, theme->getPageColor());
+		Renderer::drawRect(0.0f, bottom, width, mSize.y() - bottom, edge);
+		Renderer::drawRect(0.0f, bottom, width, line, faintText(0x40));
 	}
-	else
-		drawViewBackground(trans, mSize.x(), mSize.y());
 
 	GuiComponent::render(parentTrans);
 

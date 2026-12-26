@@ -9,14 +9,21 @@
 #include "SystemConf.h"
 #include "guis/GuiTextEditPopup.h"
 #include "guis/GuiMsgBox.h"
-#include "components/RoundButton.h"
 #include "components/SwitchComponent.h"
 #include "components/OptionListComponent.h"
 #include "components/TextComponent.h"
 #include <algorithm>
 #include <cmath>
 
-static const int PAGE_SLIDE_TIME = 220; // ms that a page takes to come in
+GuiSettings::GuiSettings(Window* window, const std::string& title, Kind kind, bool tabbedUI)
+	: PageView(window, Utils::String::toUpper(title), kind), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
+{
+	mMenu.setPageStyle(isPage());
+	addChild(&mMenu);
+
+	if (tabbedUI)
+		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
+}
 
 GuiSettings::GuiSettings(Window* window, const std::string& title, bool tabbedUI) : GuiSettings(window, title, "", nullptr, false, tabbedUI) { }
 
@@ -25,69 +32,36 @@ GuiSettings::GuiSettings(Window* window,
 	const std::string& customButton,
 	const std::function<void(GuiSettings*)>& func,
 	bool popup,
-	bool tabbedUI) : GuiComponent(window), mMenu(window, title, Font::get(FONT_SIZE_LARGE), "", tabbedUI)
+	bool tabbedUI) : GuiSettings(window, title, popup || !Renderer::ScreenSettings::fullScreenMenus() ? Kind::WINDOW : Kind::PAGE, tabbedUI)
 {
-	if (popup)
-		mMenu.setPageStyle(false);
-
-	addChild(&mMenu);
-	if (mMenu.isPageStyle())
-		mMenu.setBackButton(std::make_shared<RoundButton>(window, ":/icons/arrow-left-line.svg", [this] { goBack(); }));
-
-	if (tabbedUI)
-		mMenu.setOnTabIndexChanged([this] { OnTabChanged(mMenu.getTabIndex()); });
-
 	if (!customButton.empty() && func != nullptr && customButton != "-----")
 		mMenu.addButton(customButton, customButton, [this, func] { func(this); });
 
 	if (customButton != "-----")
 		addBackButton();
 
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	
 	mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
 }
 
 void GuiSettings::addBackButton()
 {
-	if (!mMenu.isPageStyle())
-		mMenu.addButton(_("BACK"), _("go back"), [this] { goBack(); });
+	if (!isPage())
+		mMenu.addButton(_("BACK"), _("go back"), [this] { back(); });
 }
 
 void GuiSettings::update(int deltaTime)
 {
-	if (mClosing)
-	{
-		// (gone as soon as it is out: drawn once more it would be back in its place)
-		mSlideIn += deltaTime;
-		if (sectionTransitionStyle() == "instant" || mSlideIn >= PAGE_SLIDE_TIME)
-			delete this;
-		return;
-	}
-
-	const float screenW = (float)Renderer::getScreenWidth();
-	const float screenH = (float)Renderer::getScreenHeight();
 	if (!mKeepMenuPosition)
-		mMenu.setPosition((screenW - mMenu.getSize().x()) / 2.0f, (screenH - mMenu.getSize().y()) / 2.0f);
+		mMenu.setPosition((mSize.x() - mMenu.getSize().x()) / 2.0f, (mSize.y() - mMenu.getSize().y()) / 2.0f);
 
-	if (mSlideIn < PAGE_SLIDE_TIME)
-		mSlideIn += deltaTime;
-
-	GuiComponent::update(deltaTime);
+	PageView::update(deltaTime); // (last: it may take this away)
 }
 
-// (a page that something is put over does not wait half way for it to go)
-void GuiSettings::topWindow(bool isTop)
+void GuiSettings::setTitle(const std::string& title)
 {
-	if (!isTop && !mClosing)
-		mSlideIn = PAGE_SLIDE_TIME;
-
-	GuiComponent::topWindow(isTop);
-}
-
-bool GuiSettings::isArriving() const
-{
-	return mMenu.isPageStyle() && !mClosing && mSlideIn < PAGE_SLIDE_TIME && sectionTransitionStyle() != "instant";
+	mMenu.setTitle(title);
+	if (mPageHeader != nullptr)
+		mPageHeader->setTitle(Utils::String::toUpper(title));
 }
 
 void GuiSettings::setOnTabIndexChanged(const std::function<void()>& callback)
@@ -135,23 +109,15 @@ void GuiSettings::close()
 	delete this;
 }
 
-void GuiSettings::closeAnimated()
+void GuiSettings::back()
 {
-	if (!mMenu.isPageStyle())
-	{
-		close();
-		return;
-	}
-
-	if (mClosing)
+	if (isLeaving())
 		return;
 
 	save();
 	if (mOnFinalizeFunc != nullptr)
 		mOnFinalizeFunc();
-
-	mClosing = true;
-	mSlideIn = 0;
+	leave();
 }
 
 void GuiSettings::save()
@@ -171,23 +137,14 @@ void GuiSettings::save()
 
 bool GuiSettings::input(InputConfig* config, Input input)
 {
-	if (mClosing)
-		return true;
-
-	if(config->isMappedTo(BUTTON_BACK, input) && input.value != 0)
-	{
-		goBack();
-		return true;
-	}
-
-	if(config->isMappedTo(closeButton(), input) && input.value != 0)
+	if (!isLeaving() && config->isMappedTo(closeButton(), input) && input.value != 0)
 	{
 		// close everything
 		ViewController::closeMenus(mWindow);
 		return true;
 	}
-	
-	return GuiComponent::input(config, input);
+
+	return PageView::input(config, input);
 }
 
 std::vector<HelpPrompt> GuiSettings::getHelpPrompts()
@@ -502,17 +459,11 @@ bool GuiSettings::checkNetwork()
 	return true;
 }
 
-// (a page that is going away takes nothing, as with the buttons)
-bool GuiSettings::hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult)
-{
-	return mClosing || GuiComponent::hitTest(x, y, parentTransform, pResult);
-}
-
 bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 {
 	if (pressed && button == 1 && !mMenu.isMouseOver())
 	{
-		goBack(); // Keep settings changes and slide back to the previous page.
+		back(); // Keep settings changes and slide back to the previous page.
 		return true;
 	}
 
@@ -522,17 +473,9 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 // (the main menu and the options show the indicators of the system over the library)
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
-	// Each page slides in over the one that it comes from
-	Transform4x4f trans = parentTrans;
-	if (isArriving() || (mMenu.isPageStyle() && mClosing))
-	{
-		const float t = std::min(1.0f, (float)mSlideIn / PAGE_SLIDE_TIME);
-		const float eased = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
-		const float offset = mClosing ? eased : 1.0f - eased;
-		trans.translate(Vector3f(std::round(offset * (float)Renderer::getScreenWidth()), 0, 0));
-	}
-
-	GuiComponent::render(trans);
+	if (mPageHeader != nullptr)
+		mPageHeader->setBand(mMenu.getTitleHeight());
+	PageView::render(parentTrans);
 
 	if (getTag() == "statusmenu" && ViewController::hasInstance())
 		ViewController::get()->renderStatusBar(parentTrans);

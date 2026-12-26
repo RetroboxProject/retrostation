@@ -19,18 +19,14 @@ static std::string detected()
 }
 
 GuiDetectDevice::GuiDetectDevice(Window* window, const std::function<void()>& doneCallback)
-	: GuiComponent(window), mHeader(window, _("CONTROLLER MAPPING"), [this] { delete this; }),
-	mMessage(window, ":/controller_setup.svg", _("Hold a button on your device to configure it.")), mDoneCallback(doneCallback)
+	: PageView(window, _("CONTROLLER MAPPING")), mMessage(window, ":/controller_setup.svg", _("Hold a button on your device to configure it.")), mDoneCallback(doneCallback)
 {
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-
 	mHint = detected();
 #ifndef __ANDROID__
 	mHint += "\n" + _("Press ESC or a hotkey to cancel.");
 #endif
 	mMessage.setHint(mHint);
 
-	addChild(&mHeader);
 	addChild(&mMessage);
 }
 
@@ -49,6 +45,9 @@ void GuiDetectDevice::hold(InputConfig* config)
 
 bool GuiDetectDevice::input(InputConfig* config, Input input)
 {
+	if (isLeaving())
+		return true;
+
 	const bool down = input.value != 0;
 	const bool back = config->isMappedTo(BUTTON_BACK, input);
 
@@ -58,7 +57,7 @@ bool GuiDetectDevice::input(InputConfig* config, Input input)
 	{
 		if (mHoldingConfig != nullptr)
 			hold(nullptr);
-		delete this;
+		leave();
 		return true;
 	}
 
@@ -71,16 +70,14 @@ bool GuiDetectDevice::input(InputConfig* config, Input input)
 	{
 		hold(nullptr);
 		if (back)
-			delete this;
+			leave();
 	}
 
 	return true;
 }
 
-void GuiDetectDevice::update(int deltaTime)
+void GuiDetectDevice::updatePage(int deltaTime)
 {
-	GuiComponent::update(deltaTime);
-
 	if (mHoldingConfig == nullptr)
 		return;
 
@@ -99,10 +96,8 @@ void GuiDetectDevice::update(int deltaTime)
 	delete this;
 }
 
-void GuiDetectDevice::render(const Transform4x4f& parentTrans)
+void GuiDetectDevice::renderPage(const Transform4x4f& trans)
 {
-	GuiComponent::render(parentTrans);
-
 	if (mHoldingConfig == nullptr)
 		return;
 
@@ -111,7 +106,7 @@ void GuiDetectDevice::render(const Transform4x4f& parentTrans)
 	const float w = std::round(UiMetrics::unit() * 0.4f), h = std::round(UiMetrics::unit() * 0.012f);
 	const float x = std::round((mSize.x() - w) / 2.0f), y = std::round(mMessage.bottom() + 2.0f * h);
 
-	Renderer::setMatrix(parentTrans * getTransform());
+	Renderer::setMatrix(trans);
 	drawPanel(x, y, w, h, faintText(0x40), h / 2.0f);
 	drawPanel(x, y, std::max(h, w * std::min(1.0f, mHeldTime / (float)HOLD_TIME)), h, theme->Text.selectorColor, h / 2.0f);
 }

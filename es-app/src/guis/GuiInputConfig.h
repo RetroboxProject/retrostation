@@ -27,7 +27,7 @@ public:
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
 protected:
-	void goBack() override;
+	void back() override;
 
 private:
 	void setPress(int row);

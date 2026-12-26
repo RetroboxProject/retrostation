@@ -9,7 +9,6 @@
 #include "LocaleES.h"
 #include "Window.h"
 #include "components/ImageComponent.h"
-#include "components/MenuComponent.h"
 #include "Paths.h"
 #include "utils/FileSystemUtil.h"
 #include <map>
@@ -209,7 +208,10 @@ float viewTop()
 
 void drawViewBackground(const Transform4x4f& trans, float width, float height, float header)
 {
-	MenuComponent::renderPage(trans, Vector2f(width, height), header < 0 ? UiMetrics::pageTop() : header);
+	const auto& theme = ThemeData::getMenuTheme();
+	Renderer::setMatrix(trans);
+	Renderer::drawRect(0.0f, 0.0f, width, height, theme->getPageEdgeColor());
+	Renderer::drawRect(0.0f, header, width, UiMetrics::pageBottom() - header, theme->getPageColor());
 }
 
 float uiLine()

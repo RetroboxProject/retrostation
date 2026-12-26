@@ -1,35 +1,30 @@
 #pragma once
 
-#include "GuiComponent.h"
-#include "components/MenuComponent.h"
+#include "guis/GuiSettings.h"
 #include "components/BusyComponent.h"
 
+#include <string>
 #include <thread>
 
-class GuiBluetoothPair : public MenuComponent
+class GuiBluetoothPair : public GuiSettings
 {
 public:
 	GuiBluetoothPair(Window* window);
 	~GuiBluetoothPair();
 
-	virtual bool input(InputConfig* config, Input input) override;
-	virtual std::vector<HelpPrompt> getHelpPrompts() override;
-	virtual void updateSize() override;
+	std::vector<HelpPrompt> getHelpPrompts() override;
+	void render(const Transform4x4f& parentTrans) override;
 
-	virtual void render(const Transform4x4f &parentTrans) override;
-	virtual void update(int deltaTime) override;
+protected:
+	void updatePage(int deltaTime) override { mBusyAnim.update(deltaTime); }
 
 private:
 	std::thread* mThread;
-	void		 loadDevicesAsync();
-
-	void		 onPairDevice(const std::string& macAddress);
-
-	std::function<void(std::string)> mSaveFunction;
+	void loadDevicesAsync();
+	void onPairDevice(const std::string& macAddress);
 
 	BusyComponent mBusyAnim;
+	bool mIsPairing = false;
 
-	bool mIsPairing;
-
-	static GuiBluetoothPair*	Instance;
+	static GuiBluetoothPair* Instance;
 };

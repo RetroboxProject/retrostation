@@ -8,35 +8,20 @@
 #include "LocaleES.h"
 #include "GuiBluetoothPair.h"
 #include "GuiLoading.h"
-#include "components/RoundButton.h"
-
-#define WINDOW_WIDTH (float)Math::min(Renderer::getScreenHeight() * 1.125f, Renderer::getScreenWidth() * 0.90f)
 
 GuiBluetoothPair* GuiBluetoothPair::Instance = nullptr;
 
-GuiBluetoothPair::GuiBluetoothPair(Window* window)
-	: MenuComponent(window, _("PAIR A BLUETOOTH DEVICE")), mBusyAnim(window), mIsPairing(false)
+GuiBluetoothPair::GuiBluetoothPair(Window* window) : GuiSettings(window, _("PAIR A BLUETOOTH DEVICE"), "-----"), mBusyAnim(window)
 {
-	auto theme = ThemeData::getMenuTheme();
-		
-	if (isPageStyle())
-		setBackButton(std::make_shared<RoundButton>(window, ":/icons/arrow-left-line.svg", [this] { delete this; }));
-	else
-		addButton(_("CANCEL"), "back", [&] { delete this; });
-
-	if (Renderer::ScreenSettings::fullScreenMenus())
+	if (!isPage())
 	{
-		setPosition((Renderer::getScreenWidth() - getSize().x()) / 2, (Renderer::getScreenHeight() - getSize().y()) / 2);
-		setSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());
-	}
-	else
-	{
-		setPosition((Renderer::getScreenWidth() - getSize().x()) / 2, Renderer::getScreenHeight() * 0.15f);
-		setSize(getSize().x(), Renderer::getScreenHeight() * 0.60f);
+		// (it does not grow with what is found)
+		mMenu.addButton(_("CANCEL"), "back", [this] { back(); });
+		mMenu.setSize(mMenu.getSize().x(), Renderer::getScreenHeight() * 0.60f);
 	}
 
 	mBusyAnim.setText(_("SCANNING BLUETOOTH"));
-	mBusyAnim.setSize(getSize());
+	mBusyAnim.setSize(mMenu.getSize());
 
 	Instance = this;
 	mThread = new std::thread(&GuiBluetoothPair::loadDevicesAsync, this);
@@ -48,25 +33,12 @@ GuiBluetoothPair::~GuiBluetoothPair()
 	ApiSystem::getInstance()->stopBluetoothLiveDevices();
 }
 
-void GuiBluetoothPair::updateSize()
-{
-	MenuComponent::onSizeChanged();
-}
-
 void GuiBluetoothPair::render(const Transform4x4f& parentTrans)
 {
-	MenuComponent::render(parentTrans);
+	GuiSettings::render(parentTrans);
 
-	Transform4x4f trans = parentTrans * getTransform();		
-
-	if (size() == 0 && !mIsPairing)
-		mBusyAnim.render(trans);
-}
-
-void GuiBluetoothPair::update(int deltaTime)
-{
-	GuiComponent::update(deltaTime);
-	mBusyAnim.update(deltaTime);
+	if (mMenu.size() == 0 && !mIsPairing && !isMoving())
+		mBusyAnim.render(parentTrans * mMenu.getTransform());
 }
 
 void GuiBluetoothPair::loadDevicesAsync()
@@ -88,11 +60,11 @@ void GuiBluetoothPair::loadDevicesAsync()
 					return;
 
 				if (status == "removed")
-					Instance->removeEntry(id);
+					Instance->mMenu.removeEntry(id, false);
 				else
 				{
 					std::string icon = type.empty() ? "unknown" : type;
-					Instance->addWithDescription(name, id, nullptr, [id]()
+					Instance->mMenu.addWithDescription(name, id, nullptr, [id]()
 					{
 						if (Instance != nullptr)
 							Instance->onPairDevice(id);
@@ -103,23 +75,9 @@ void GuiBluetoothPair::loadDevicesAsync()
 	});	
 }
 
-bool GuiBluetoothPair::input(InputConfig* config, Input input)
-{
-	if (MenuComponent::input(config, input))
-		return true;
-
-	if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-	{			
-		delete this;
-		return true;
-	}
-
-	return false;
-}
-
 std::vector<HelpPrompt> GuiBluetoothPair::getHelpPrompts()
 {
-	std::vector<HelpPrompt> prompts = MenuComponent::getHelpPrompts();
+	std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("CANCEL")));
 	prompts.push_back(HelpPrompt(BUTTON_OK, _("PAIR")));
 	return prompts;
@@ -139,6 +97,6 @@ void GuiBluetoothPair::onPairDevice(const std::string& macAddress)
 		mIsPairing = false;
 
 		if (ret)
-			delete this;
+			back();
 	}));
 }

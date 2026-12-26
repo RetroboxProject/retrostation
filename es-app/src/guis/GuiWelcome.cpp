@@ -17,7 +17,7 @@ GuiWelcome::GuiWelcome(Window* window, bool atStart, const std::string& title)
 {
 	if (mAtStart)
 	{
-		mMenu.setBackButton(nullptr);
+		mPageHeader->setBack(nullptr);
 		onFinalize([] { Renderer::ScreenSettings::setFullScreenMenus(false); });
 	}
 

@@ -4,10 +4,8 @@
 #include "ApiSystem.h"
 
 GuiBluetoothDeviceOptions::GuiBluetoothDeviceOptions(Window* window, const std::string& id, const std::string& name, bool isConnected, std::function<void()> onComplete)
-    : GuiComponent(window), mMenu(window, _("DEVICE OPTIONS").c_str()), mId(id), mName(name), mIsConnected(isConnected), mWaitingLoad(false), mOnComplete(onComplete)
+    : GuiSettings(window, _("DEVICE OPTIONS"), "-----"), mId(id), mName(name), mIsConnected(isConnected), mWaitingLoad(false), mOnComplete(onComplete)
 {
-    addChild(&mMenu);
-
     mMenu.setSubTitle(name);
 
     if (mIsConnected)
@@ -19,32 +17,7 @@ GuiBluetoothDeviceOptions::GuiBluetoothDeviceOptions(Window* window, const std::
         mMenu.addButton(_("CONNECT"), "connect", [&] { onConnectDevice(); });
     }
     mMenu.addButton(_("FORGET"), "forget", [&] { onForgetDevice(); });
-    mMenu.addButton(_("BACK"), "back", [&] { delete this; });
-
-    mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
-}
-
-bool GuiBluetoothDeviceOptions::input(InputConfig* config, Input input)
-{
-    if (GuiComponent::input(config, input))
-        return true;
-
-    if (input.value != 0 && config->isMappedTo(BUTTON_BACK, input))
-    {
-        if (!mWaitingLoad)
-            delete this;
-
-        return true;
-    }
-
-    return false;
-}
-
-std::vector<HelpPrompt> GuiBluetoothDeviceOptions::getHelpPrompts()
-{
-    std::vector<HelpPrompt> prompts = mMenu.getHelpPrompts();
-    prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
-    return prompts;
+    addBackButton();
 }
 
 void GuiBluetoothDeviceOptions::onForgetDevice()

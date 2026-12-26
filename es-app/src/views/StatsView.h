@@ -3,7 +3,7 @@
 #define ES_APP_VIEWS_STATS_VIEW_H
 
 #include "components/TextComponent.h"
-#include "views/PageView.h"
+#include "views/ScrollPage.h"
 
 #include <memory>
 #include <string>
@@ -15,19 +15,21 @@ class SystemData;
 // been played (those stay in place), and under them the lists of the most played, the last played and the
 // systems, which scroll when they do not fit. Select chooses the system they are about and how many entries
 // the lists have.
-class StatsView : public PageView
+class StatsView : public ScrollPage
 {
 public:
 	explicit StatsView(Window* window);
 
 	void onShow() override;
-	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	void openOptions() override;
 
 protected:
+	void renderPage(const Transform4x4f& trans) override;
 	void move(int dx, int dy) override;
-	float maxScroll() const override;
+	float scrollTop() const override { return mAreaY; }
+	float scrollRoom() const override { return mAreaH; }
+	float contentHeight() const override { return mContentH; }
 	float wheelStep() const override { return mLine; }
 
 private:

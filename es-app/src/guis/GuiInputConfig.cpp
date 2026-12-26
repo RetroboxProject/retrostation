@@ -181,16 +181,16 @@ void GuiInputConfig::accept(const std::function<void()>& okCallback)
 		}));
 }
 
-void GuiInputConfig::goBack()
+void GuiInputConfig::back()
 {
 	mRow = -1;
 	InputManager::getInstance()->restoreDeviceConfig(mTargetConfig);
-	GuiSettings::goBack();
+	GuiSettings::back();
 }
 
 bool GuiInputConfig::input(InputConfig* config, Input input)
 {
-	if (mRow < 0 || isClosing() || config != mTargetConfig)
+	if (mRow < 0 || isLeaving() || config != mTargetConfig)
 		return GuiSettings::input(config, input);
 
 	takeInput(input);

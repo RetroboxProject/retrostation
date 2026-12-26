@@ -2,12 +2,11 @@
 #ifndef ES_APP_VIEWS_TASK_VIEW_H
 #define ES_APP_VIEWS_TASK_VIEW_H
 
-#include "GuiComponent.h"
-#include "components/PageHeader.h"
 #include "components/ComponentGrid.h"
 #include "components/TextComponent.h"
 #include "tasks/TaskProcess.h"
 #include "tasks/TaskTerminal.h"
+#include "views/PageView.h"
 
 #include <functional>
 #include <memory>
@@ -23,7 +22,7 @@ class TaskOutputComponent;
 // Retrobox's launcher runs for the emulators and the default content.
 //
 // Exit status: 0 done, 10 declined (or a download cancelled), 11 failed.
-class TaskView : public GuiComponent
+class TaskView : public PageView
 {
 public:
 	static const int EXIT_INSTALLED = 0;
@@ -71,8 +70,6 @@ public:
 	bool input(InputConfig* config, Input input) override;
 	void textInput(const char* text) override;
 	void onSizeChanged() override;
-	bool isPage() const override { return true; }
-	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
 	// What a close leads to: whatever was going on is not launched
@@ -88,7 +85,7 @@ private:
 	void onExit(int status);
 	void fail(const std::string& line);
 	void finish(int status);
-	void back();
+	void back() override;
 	void typeLine();
 	std::string message() const;
 
@@ -96,7 +93,6 @@ private:
 	Phase mPhase = Phase::Ask;
 
 	ComponentGrid mGrid;
-	std::unique_ptr<PageHeader> mHeader;
 	std::shared_ptr<TextComponent> mMessage;
 	std::shared_ptr<TaskOutputComponent> mOutput;
 	std::shared_ptr<ComponentGrid> mButtonGrid;

@@ -191,11 +191,11 @@ private:
 };
 
 TaskView::TaskView(Window* window, const Options& options)
-	: GuiComponent(window), mOptions(options), mGrid(window, Vector2i(1, 3))
+	: PageView(window, options.title.empty() ? _("UPDATES & DOWNLOADS") : options.title, Kind::SECTION), mOptions(options), mGrid(window, Vector2i(1, 3))
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, mOptions.title.empty() ? _("UPDATES & DOWNLOADS") : mOptions.title));
+	mPageHeader->setBack(nullptr); // (what is going on is not left half way)
 
 	// (read from afar, and alone in the page: larger than the entries of a menu)
 	const auto font = UiMetrics::inPixels(theme->Text.font->getPath(), theme->Text.font->getSize() * 1.35f);
@@ -206,10 +206,7 @@ TaskView::TaskView(Window* window, const Options& options)
 	mGrid.setEntry(mMessage, Vector2i(0, 0), false, false);
 	mGrid.setEntry(mOutput, Vector2i(0, 1), false, true);
 
-	addChild(mHeader.get());
 	addChild(&mGrid);
-
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	// downloads and what was asked for before start by themselves, the rest ask first
 	if (mOptions.download || mOptions.confirmed)
@@ -353,12 +350,6 @@ void TaskView::layout()
 	mGrid.setRowHeight(0, showOutput ? messageHeight : freeHeight, false);
 	mGrid.setRowHeight(1, showOutput ? freeHeight - messageHeight : 0.0f, false);
 	mGrid.setRowHeight(2, buttonsHeight, true);
-}
-
-void TaskView::render(const Transform4x4f& parentTrans)
-{
-	const Transform4x4f trans = parentTrans * getTransform();
-	renderChildren(trans);
 }
 
 void TaskView::start()
@@ -558,12 +549,6 @@ bool TaskView::input(InputConfig* config, Input input)
 			return true;
 		}
 
-		if (config->isMappedTo(BUTTON_BACK, input))
-		{
-			back();
-			return true;
-		}
-
 		if (config->isMappedTo("x", input) && mPhase == Phase::Running)
 		{
 			typeLine();
@@ -571,7 +556,7 @@ bool TaskView::input(InputConfig* config, Input input)
 		}
 	}
 
-	return GuiComponent::input(config, input);
+	return PageView::input(config, input);
 }
 
 std::vector<HelpPrompt> TaskView::getHelpPrompts()

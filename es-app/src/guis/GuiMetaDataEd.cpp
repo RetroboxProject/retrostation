@@ -550,7 +550,7 @@ void GuiMetaDataEd::close(bool closeAllWindows)
 	std::function<void()> closeFunc;
 	if(!closeAllWindows)
 	{
-		closeFunc = [this] { GuiSettings::goBack(); };
+		closeFunc = [this] { GuiSettings::back(); };
 	}else{
 		Window* window = mWindow;
 		closeFunc = [window, this] {

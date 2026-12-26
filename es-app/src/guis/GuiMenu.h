@@ -25,7 +25,7 @@ struct DecorationSetInfo
         std::string imageUrl;
 };
 
-class GuiMenu : public GuiComponent
+class GuiMenu : public PageView
 {
 public:
         GuiMenu(Window* window, bool animate = true, bool hosted = false);
@@ -130,6 +130,7 @@ private:
 
         MenuComponent mMenu;
         bool mHosted;
+        void back() override { closeMenu(); }
         void closeMenu();
         GuiMenu* ownMenu() { return mHosted ? nullptr : this; } // (see reopen: the page goes away with its view)
         std::shared_ptr<TextComponent> mVersion;

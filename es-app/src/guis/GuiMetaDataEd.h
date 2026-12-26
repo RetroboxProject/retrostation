@@ -18,7 +18,7 @@ public:
 	bool input(InputConfig* config, Input input) override;
 
 protected:
-	void goBack() override { close(false); }
+	void back() override { close(false); }
 
 private:
 	bool isStatistic(const std::string name);

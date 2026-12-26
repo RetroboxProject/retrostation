@@ -3,6 +3,7 @@
 #define ES_APP_GUIS_GUI_SETTINGS_H
 
 #include "components/MenuComponent.h"
+#include "views/PageView.h"
 
 class SwitchComponent;
 template<typename T>
@@ -23,8 +24,8 @@ struct FileBrowserTypes
 	};
 };
 
-// This is just a really simple template for a GUI that calls some save functions when closed.
-class GuiSettings : public GuiComponent
+// A menu that calls some save functions when it is closed. It is a page when the menus take the whole screen, or else a window
+class GuiSettings : public PageView
 {
 public:
 	GuiSettings(Window* window, 
@@ -116,7 +117,6 @@ public:
 
 	// There is nothing under it yet: closing everything leaves it (see GuiWelcome)
 	virtual bool isFirstScreen() const { return false; }
-	bool coversScreen() const override { return mMenu.isPageStyle() && !mClosing && !isArriving(); }
 
 	// The button that does it: the one that opened what is in front
 	static const char* closeButton();
@@ -140,18 +140,16 @@ public:
 	void keepMenuPosition() { mKeepMenuPosition = true; }
 
 	void update(int deltaTime) override;
-	void topWindow(bool isTop) override;
 	void setVariable(const std::string name, bool value) { mVariableMap[name] = value; }
 
-	void setTitle(const std::string title) { mMenu.setTitle(title); }
+	void setTitle(const std::string& title);
 	void setSubTitle(const std::string text) { mMenu.setSubTitle(text); }
 	void setTitleImage(std::shared_ptr<ImageComponent> titleImage, bool replaceTitle = false) { mMenu.setTitleImage(titleImage, replaceTitle); }
 
 	bool checkNetwork();
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y);
-	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;
-	
+
 	// Tabs
 	void addTab(const std::string label, const std::string value = "", bool setCursorHere = false) { mMenu.addTab(label, value, setCursorHere); }
 	void setOnTabIndexChanged(const std::function<void()>& callback);
@@ -159,26 +157,21 @@ public:
 
 	void clearSaveFuncs() { mSaveFuncs.clear(); }
 
-protected:		
+protected:
+	GuiSettings(Window* window, const std::string& title, Kind kind, bool tabbedUI = false);
+
 	virtual void OnTabChanged(int newIndex) { };
 
 	// The last of the buttons, for the menus that have others (they pass "-----" and say when). A page goes back with the
 	// arrow by its title, and does not have it
 	void addBackButton();
 
-	// B, the arrow and the button to go back: a menu can ask before
-	virtual void goBack() { closeAnimated(); }
-
-	// Whether it is still coming in (see render())
-	bool isArriving() const;
-	bool isClosing() const { return mClosing; }
+	// It keeps what was changed. A menu can ask before
+	void back() override;
 
 	MenuComponent mMenu;
 
 private:
-	void closeAnimated();
-	int mSlideIn = 0;
-	bool mClosing = false;
 	bool mDoSave = true;
 
 	std::vector< std::function<void()> > mSaveFuncs;

@@ -1,25 +1,22 @@
 #pragma once
 
-#include "GuiComponent.h"
-#include "components/MenuComponent.h"
-#include "components/BusyComponent.h"
+#include "guis/GuiSettings.h"
 
 #include <functional>
 
-class GuiBluetoothDeviceOptions : public GuiComponent
+class GuiBluetoothDeviceOptions : public GuiSettings
 {
 public:
     GuiBluetoothDeviceOptions(Window* window, const std::string& id, const std::string& name, bool isConnected, std::function<void()> onComplete);
 
-    bool input(InputConfig* config, Input input) override;
-    std::vector<HelpPrompt> getHelpPrompts() override;
+protected:
+    void back() override { if (!mWaitingLoad) GuiSettings::back(); }
 
 private:
     void onForgetDevice();
     void onConnectDevice();
     void onDisconnectDevice();
 
-    MenuComponent mMenu;
     std::string mId;
     std::string mName;
     bool mIsConnected;

@@ -141,24 +141,9 @@ void MenuComponent::applyPageStyle()
 			text->setPadding(mPageStyle ? Vector4f::Zero() : Vector4f(windowPadding(), 0.0f, windowPadding(), 0.0f));
 		}
 
-	mTitle->setFont(mPageStyle ? UiMetrics::titleFont() : ThemeData::getMenuTheme()->Title.font);
-	if (mBackButton != nullptr)
-		mBackButton->setVisible(mPageStyle);
-	if (mPageStyle)
-	{
-		// (after the button to go back, and from the middle of the header to the one of the row of the title)
-		const float row = UiMetrics::titleHeight();
-		const float left = mBackButton != nullptr && !EsLocale::isRTL() ? UiMetrics::titleLeft(true) - UiMetrics::pageMargin() : 0.0f;
-		if (mBackButton != nullptr)
-		{
-			const float side = UiMetrics::backButtonSide();
-			mBackButton->setSize(side, side);
-			mBackButton->setPosition(UiMetrics::pageMargin(), std::round(UiMetrics::titleTop() + (row - side) / 2.0f));
-		}
-		mTitle->setPadding(Vector4f(left, UiMetrics::titleTop() + (row - UiMetrics::pageTop()) / 2.0f, 0, 0));
-		if (mSubtitle != nullptr)
-			mSubtitle->setPadding(Vector4f(left, 0, 0, 0));
-	}
+	mTitle->setVisible(!mPageStyle);
+	if (mPageStyle && mSubtitle != nullptr && !EsLocale::isRTL())
+		mSubtitle->setPadding(Vector4f(UiMetrics::titleLeft(true) - UiMetrics::pageMargin(), 0, 0, 0)); // (under the title)
 	updateTitleRows();
 
 	mBackground.setVisible(!mPageStyle); // (the panel of a page is flat)
@@ -193,20 +178,6 @@ void MenuComponent::setPageStyle(bool enabled)
 	updateSize();
 }
 
-void MenuComponent::setBackButton(const std::shared_ptr<GuiComponent>& button)
-{
-	if (mBackButton != nullptr)
-		removeChild(mBackButton.get());
-
-	mBackButton = button;
-	if (mBackButton != nullptr)
-	{
-		mBackButton->setZIndex(11);
-		addChild(mBackButton.get());
-	}
-	applyPageStyle();
-}
-
 bool MenuComponent::input(InputConfig* config, Input input)
 {	
 	if (mTabs != nullptr && mTabs->size() && mGrid.getSelectedComponent() != mButtonGrid && (config->isMappedLike("left", input) || config->isMappedLike("right", input)))
@@ -231,21 +202,6 @@ void MenuComponent::addTab(const std::string label, const std::string value, boo
 		mTabs->addTab(label, value, setCursorHere);
 }
 
-void MenuComponent::renderPage(const Transform4x4f& trans, const Vector2f& size, float header)
-{
-	const auto& theme = ThemeData::getMenuTheme();
-	const unsigned int lineColor = (theme->Text.color & 0xFFFFFF00) | 0x40;
-	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 540.0f));
-	const float bottom = UiMetrics::pageBottom();
-
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, header, size.x(), bottom - header, theme->getPageColor());
-	Renderer::drawRect(0.0f, 0.0f, size.x(), header, theme->getPageEdgeColor());
-	Renderer::drawRect(0.0f, bottom, size.x(), size.y() - bottom, theme->getPageEdgeColor());
-	Renderer::drawRect(0.0f, header, size.x(), line, lineColor);
-	Renderer::drawRect(0.0f, bottom, size.x(), line, lineColor);
-}
-
 // The theme may change with the menu open (its options are in one): the list takes its colors as it draws, the rest here
 void MenuComponent::followTheme()
 {
@@ -263,15 +219,7 @@ void MenuComponent::followTheme()
 void MenuComponent::render(const Transform4x4f& parentTrans)
 {
 	followTheme();
-
-	if (mPageStyle)
-		renderPage(parentTrans * getTransform(), mSize, getTitleHeight());
-
 	GuiComponent::render(parentTrans);
-
-	// (the help is under what is pushed over the main view: a page has its own)
-	if (mPageStyle && mWindow->peekGui() == getParent())
-		mWindow->renderHelpPromptsEarly(parentTrans);
 }
 
 void MenuComponent::addMenuIcon(Window* window, ComponentListRow& row, const std::string& iconName)
@@ -465,6 +413,15 @@ void MenuComponent::setTitleImage(std::shared_ptr<ImageComponent> titleImage, bo
 		float iw = TITLE_HEIGHT / width;
 
 		mTitleImage->setMaxSize(1.3f * iw * mSize.x(), TITLE_HEIGHT);
+		if (mPageStyle)
+		{
+			// at the end of the band of the title, and under the indicators
+			const float gap = pageGap(), side = getTitleHeight() - UiMetrics::titleTop() - gap;
+			const float down = (UiMetrics::titleTop() - gap) / 2.0f; // (from the middle of the band, where the grid has it)
+			mTitleImage->setPadding(Vector4f(0, down, 0, 0));
+			mTitleImage->setMaxSize(side, side + down);
+			iw = side / (Renderer::getScreenWidth() - 2 * UiMetrics::pageMargin());
+		}
 
 		mHeaderGrid->setColWidthPerc(0, 1 - iw);
 		mHeaderGrid->setColWidthPerc(1, iw);
@@ -576,7 +533,7 @@ void MenuComponent::onSizeChanged()
 		mGrid.setRowHeight(1, 0.00001f);
 	else
 	{
-		const float titleHeight = mTitle->getFont()->getLetterHeight();
+		const float titleHeight = (mPageStyle ? UiMetrics::titleFont() : mTitle->getFont())->getLetterHeight();
 		mGrid.setRowHeight(1, titleHeight * 2);
 	}
 
@@ -595,7 +552,7 @@ void MenuComponent::onSizeChanged()
 	mTitle->scrollIfLong();
 
 	// Fix size if the Title Image replaces the title
-	if (mTitleImage != nullptr && (mTitle == nullptr || !mTitle->isVisible()))
+	if (mTitleImage != nullptr && !mPageStyle && !mTitle->isVisible())
 	{		
 		mTitleImage->setOrigin(0.5f, 0.5f);
 		mTitleImage->setPosition(getPosition().x() + mSize.x() / 2.0f, getPosition().y() + TITLE_HEIGHT / 2.0f);

@@ -74,7 +74,7 @@ namespace
 static const int TOP_STEPS[] = { 5, 10, 25, 50, 100 };
 
 StatsView::StatsView(Window* window)
-	: PageView(window, _("STATISTICS")), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0)
+	: ScrollPage(window, _("STATISTICS")), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0)
 {
 	rebuild();
 }
@@ -82,7 +82,7 @@ StatsView::StatsView(Window* window)
 // What was played may have changed since it was last shown
 void StatsView::onShow()
 {
-	PageView::onShow();
+	ScrollPage::onShow();
 	rebuild();
 }
 
@@ -335,11 +335,6 @@ void StatsView::rebuild()
 	scrollTo(mTarget);
 }
 
-float StatsView::maxScroll() const
-{
-	return std::max(0.0f, mContentH - mAreaH);
-}
-
 void StatsView::move(int, int dy)
 {
 	const float before = mTarget;
@@ -348,12 +343,8 @@ void StatsView::move(int, int dy)
 		Sound::navigation(Sound::Nav::Scroll);
 }
 
-void StatsView::render(const Transform4x4f& parentTrans)
+void StatsView::renderPage(const Transform4x4f& trans)
 {
-	const Transform4x4f trans = parentTrans * getTransform();
-	Renderer::setMatrix(trans);
-	mPageHeader->render(trans);
-
 	auto drawBox = [&](const Transform4x4f& t, const Box& box)
 	{
 		Renderer::setMatrix(t);
@@ -383,17 +374,6 @@ void StatsView::render(const Transform4x4f& parentTrans)
 		t->render(area);
 
 	Renderer::popClipRect();
-
-	// where the lists are, if they do not fit
-	if (mContentH > mAreaH)
-	{
-		const float barW = mSize.x() * 0.004f;
-		const float barH = mAreaH * mAreaH / mContentH;
-		const float barY = mAreaY + (mAreaH - barH) * (mScroll / (mContentH - mAreaH));
-		Renderer::setMatrix(trans);
-		Renderer::drawRect(mSize.x() - mSize.x() * 0.015f, barY, barW, barH, ThemeData::getMenuTheme()->Text.color & 0xFFFFFFA0);
-	}
-
 }
 
 std::vector<HelpPrompt> StatsView::getHelpPrompts()

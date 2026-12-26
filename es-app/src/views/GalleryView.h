@@ -5,7 +5,7 @@
 #include "CacheMaker.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
-#include "views/PageView.h"
+#include "views/ScrollPage.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -22,7 +22,7 @@ class SystemData;
 
 // A photo gallery of the screenshots: thumbnails in a grid, like the tiles of Home, and under them the full
 // name of the file that has the cursor (usually the game and the date and time of the capture)
-class GalleryView : public PageView
+class GalleryView : public ScrollPage
 {
 public:
 	explicit GalleryView(Window* window);
@@ -35,14 +35,16 @@ public:
 
 	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
-	void update(int deltaTime) override;
-	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	void openOptions() override;
 
 protected:
+	void renderPage(const Transform4x4f& trans) override;
+	void updatePage(int deltaTime) override;
 	void move(int dx, int dy) override;
-	float maxScroll() const override;
+	float scrollTop() const override { return mTop - mGap * 0.5f; }
+	float scrollRoom() const override { return mRows * (mCell + mGap); }
+	float contentHeight() const override { return mContentH; }
 	float wheelStep() const override { return (mCell + mGap) * 0.5f; }
 	int itemAt(int x, int y) const override;
 	void select(int index) override;

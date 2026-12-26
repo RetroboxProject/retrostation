@@ -119,10 +119,9 @@ void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect
 // thin rim), so that it looks a little solid. Drawn with `trans`, over the fill and under whatever goes on the shape.
 void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius);
 
-// The background of what takes the whole screen (Apps, Gallery, Stats, an info without a picture...): the one of the pages of the
-// menus, with the bands of their title (`header` is how tall it is, the one of a page if it is not said) and of the help
-float viewTop(); // where what it shows begins, under the title
-void drawViewBackground(const Transform4x4f& trans, float width, float height, float header = -1);
+// Where what a page shows begins, under its title
+float viewTop();
+void drawViewBackground(const Transform4x4f& trans, float width, float height, float header);
 
 // What marks the element that has the cursor, the same everywhere: an outline of `uiLine()` with the corners of
 // `uiRadius()`. The stroke is as thick in the corners as along the sides (a ring, not a rounded box inside another).
