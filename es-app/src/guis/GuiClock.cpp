@@ -8,7 +8,6 @@
 #include "UiMetrics.h"
 #include "Window.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "utils/StringUtil.h"
 #include "views/MainTabs.h"
 
@@ -161,10 +160,7 @@ void GuiClock::askFigures()
 			set(part, Utils::String::toInteger(text));
 	};
 
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, value, write, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, title, value, write, false));
+	GuiTextEditPopup::open(mWindow, title, value, write);
 }
 
 bool GuiClock::accept()

@@ -16,7 +16,6 @@
 #include "GuiLoading.h"
 #include "guis/GuiKeyboardLayout.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "views/UIModeController.h"
 
 #include <unordered_set>
@@ -332,10 +331,7 @@ bool GuiKeyMappingEditor::input(InputConfig* config, Input input)
 				}
 			};
 
-			if (Settings::getInstance()->getBool("UseOSK"))
-				mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("EDIT DESCRIPTION"), mappingDescription, updateVal, false));
-			else
-				mWindow->pushGui(new GuiTextEditPopup(mWindow, _("EDIT DESCRIPTION"), mappingDescription, updateVal, false));
+			GuiTextEditPopup::open(mWindow, _("EDIT DESCRIPTION"), mappingDescription, updateVal);
 
 			return true;
 		}		

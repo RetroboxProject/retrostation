@@ -1,6 +1,9 @@
 #include "guis/GuiTextEditPopup.h"
 
 #include "components/ButtonComponent.h"
+#include "guis/GuiTextEditPopupKeyboard.h"
+#include "Settings.h"
+#include "Window.h"
 #include "components/MenuComponent.h"
 #include "LocaleES.h"
 #include "components/TextEditComponent.h"
@@ -14,6 +17,15 @@ static const bool SOFT_KEYBOARD = true;
 #else
 static const bool SOFT_KEYBOARD = false;
 #endif
+
+void GuiTextEditPopup::open(Window* window, const std::string& title, const std::string& initValue,
+	const std::function<void(const std::string&)>& okCallback, bool multiLine, const char* acceptBtnText)
+{
+	if (Settings::getInstance()->getBool("UseOSK"))
+		window->pushGui(new GuiTextEditPopupKeyboard(window, title, initValue, okCallback, multiLine, acceptBtnText));
+	else
+		window->pushGui(new GuiTextEditPopup(window, title, initValue, okCallback, multiLine, acceptBtnText));
+}
 
 GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, const std::string& initValue, 
 	const std::function<void(const std::string&)>& okCallback, bool multiLine, const char* acceptBtnText)

@@ -9,7 +9,6 @@
 #include "Window.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "utils/StringUtil.h"
 
 #include <utility>
@@ -123,10 +122,7 @@ void GuiNetworkWifi::askPassword(const std::string& ssid)
 			connect(ssid, key);
 	};
 
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, "", onKey, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, title, "", onKey, false));
+	GuiTextEditPopup::open(mWindow, title, "", onKey);
 }
 
 void GuiNetworkWifi::connect(const std::string& ssid, const std::string& key)

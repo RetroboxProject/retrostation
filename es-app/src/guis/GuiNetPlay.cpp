@@ -17,8 +17,6 @@
 #include "components/ButtonComponent.h"
 #include "views/ViewController.h"
 #include "guis/GuiSettings.h"
-#include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 
 #include <rapidjson/rapidjson.h>
 #include <rapidjson/pointer.h>

@@ -7,8 +7,6 @@
 #include "ApiSystem.h"
 #include "LocaleES.h"
 #include "GuiBluetoothDevices.h"
-#include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "GuiLoading.h"
 #include "GuiBluetoothDeviceOptions.h"
 

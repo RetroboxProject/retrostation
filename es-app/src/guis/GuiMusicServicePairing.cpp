@@ -6,7 +6,6 @@
 #include "components/QrCodeComponent.h"
 #include "components/TextComponent.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "Settings.h"
 #include "InputConfig.h"
 #include "LocaleES.h"
@@ -116,10 +115,7 @@ void GuiMusicServicePairing::askField(size_t index, std::vector<std::pair<std::s
 		askField(index + 1, values);
 	};
 
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, "", onSave, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, title, "", onSave, false));
+	GuiTextEditPopup::open(mWindow, title, "", onSave);
 }
 
 GuiMusicServicePairing::~GuiMusicServicePairing()

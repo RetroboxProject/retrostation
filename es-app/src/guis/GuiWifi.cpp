@@ -8,7 +8,6 @@
 #include "LocaleES.h"
 #include "GuiWifi.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "GuiLoading.h"
 
 GuiWifi::GuiWifi(Window* window, const std::string title, std::string data, const std::function<void(std::string)>& onsave)
@@ -69,10 +68,7 @@ void GuiWifi::load(std::vector<std::string> ssids)
 
 void GuiWifi::onManualInput()
 {
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, mTitle, mInitialData, [this](const std::string& value) { onSave(value); }, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, mTitle, mInitialData, [this](const std::string& value) { onSave(value); }, false));
+	GuiTextEditPopup::open(mWindow, mTitle, mInitialData, [this](const std::string& value) { onSave(value); });
 }
 
 void GuiWifi::onSave(const std::string& value)

@@ -6,7 +6,6 @@
 #include "Window.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
@@ -179,10 +178,7 @@ void GuiBatoceraStore::showSearch()
 		reload(Reload::LIST);
 	};
 
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("SEARCH"), mTextFilter, updateVal, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, _("SEARCH"), mTextFilter, updateVal, false));
+	GuiTextEditPopup::open(mWindow, _("SEARCH"), mTextFilter, updateVal);
 }
 
 std::vector<HelpPrompt> GuiBatoceraStore::getHelpPrompts()

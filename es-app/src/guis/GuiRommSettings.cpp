@@ -892,10 +892,7 @@ void GuiRommSettings::addServerAddressRow(GuiSettings* gui)
 					_("CANCEL"), nullptr));
 			};
 
-			if (Settings::getInstance()->getBool("UseOSK"))
-				window->pushGui(new GuiTextEditPopupKeyboard(window, title, value, onEdited, false));
-			else
-				window->pushGui(new GuiTextEditPopup(window, title, value, onEdited, false));
+			GuiTextEditPopup::open(window, title, value, onEdited);
 		});
 }
 

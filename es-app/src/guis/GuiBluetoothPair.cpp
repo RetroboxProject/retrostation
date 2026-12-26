@@ -7,8 +7,6 @@
 #include "ApiSystem.h"
 #include "LocaleES.h"
 #include "GuiBluetoothPair.h"
-#include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "GuiLoading.h"
 #include "components/RoundButton.h"
 

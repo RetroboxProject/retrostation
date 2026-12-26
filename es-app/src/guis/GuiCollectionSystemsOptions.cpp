@@ -4,7 +4,6 @@
 #include "components/OptionListComponent.h"
 #include "components/SwitchComponent.h"
 #include "guis/GuiSettings.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiTextEditPopup.h"
 #include "utils/StringUtil.h"
 #include "views/ViewController.h"
@@ -186,10 +185,7 @@ void GuiCollectionSystemsOptions::initializeMenu()
 
 		if (unusedFolders.size() == 0)
 		{
-			if (Settings::getInstance()->getBool("UseOSK"))
-				mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("New Collection Name"), "", finalCreateCollection, false));
-			else
-				mWindow->pushGui(new GuiTextEditPopup(mWindow, _("New Collection Name"), "", finalCreateCollection, false));
+			GuiTextEditPopup::open(mWindow, _("New Collection Name"), "", finalCreateCollection);
 
 			return;
 		}
@@ -199,10 +195,7 @@ void GuiCollectionSystemsOptions::initializeMenu()
 		s->addGroup(_("CREATE CUSTOM COLLECTION"));
 		s->addEntry(_("ENTER NAME"), true, [this, window, finalCreateCollection]
 			{
-				if (Settings::getInstance()->getBool("UseOSK"))
-					window->pushGui(new GuiTextEditPopupKeyboard(window, _("New Collection Name"), "", finalCreateCollection, false));
-				else
-					window->pushGui(new GuiTextEditPopup(window, _("New Collection Name"), "", finalCreateCollection, false));
+				GuiTextEditPopup::open(window, _("New Collection Name"), "", finalCreateCollection);
 			});
 
 		s->addGroup(_("CREATE FROM THEME"));

@@ -17,7 +17,6 @@
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "scrapers/TileArtScrape.h"
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
@@ -313,10 +312,7 @@ void AppsView::openSearch()
 	};
 
 	// the same box as the search of the lists of games
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("SEARCH APPS"), mSearch, apply, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, _("SEARCH APPS"), mSearch, apply, false));
+	GuiTextEditPopup::open(mWindow, _("SEARCH APPS"), mSearch, apply);
 }
 
 // The row on the top: the categories that have apps ("all" only if there is more than one)

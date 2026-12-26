@@ -4,7 +4,6 @@
 #include "views/UIModeController.h"
 #include "SystemData.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "Genres.h"
 #include "FileTag.h"
 
@@ -82,10 +81,7 @@ void GuiGamelistFilter::addTextFilterToMenu()
 
 	row.makeAcceptInputHandler([this, updateVal] 
 	{
-		if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("FIND GAMES"), mTextFilter->getValue(), updateVal, false));		
-		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("FIND GAMES"), mTextFilter->getValue(), updateVal, false));		
+		GuiTextEditPopup::open(mWindow, _("FIND GAMES"), mTextFilter->getValue(), updateVal);
 	});
 
 	mMenu.addRow(row);

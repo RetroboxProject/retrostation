@@ -20,7 +20,6 @@
 #include "animations/LambdaAnimation.h"
 #include "guis/GuiGameOptions.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "SaveStateRepository.h"
 #include "guis/GuiSaveState.h"
 #include "guis/GuiGamelistOptions.h"
@@ -471,10 +470,7 @@ void ISimpleGameListView::showQuickSearch()
 			ViewController::get()->reloadGameListView(mRoot->getSystem());
 	};
 
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("FILTER GAMES BY TEXT"), searchText, updateVal, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, _("FILTER GAMES BY TEXT"), searchText, updateVal, false));
+	GuiTextEditPopup::open(mWindow, _("FILTER GAMES BY TEXT"), searchText, updateVal);
 }
 
 void ISimpleGameListView::moveToRandomGame()

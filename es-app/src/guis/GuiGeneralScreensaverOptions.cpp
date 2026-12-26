@@ -8,7 +8,6 @@
 #include "LocaleES.h"
 #include "ApiSystem.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiFileBrowser.h"
 
 #define fake_gettext_dim			_("dim")
@@ -368,10 +367,7 @@ std::shared_ptr<TextComponent> GuiGeneralScreensaverOptions::addEditableTextComp
 	auto updateVal = [ed](const std::string& newVal) { ed->setValue(newVal); }; // ok callback (apply new value to ed)
 	row.makeAcceptInputHandler([this, label, ed, updateVal] 
 	{
-		if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, label, ed->getValue(), updateVal, false));
-		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, label, ed->getValue(), updateVal, false));		
+		GuiTextEditPopup::open(mWindow, label, ed->getValue(), updateVal);
 	});
 
 	ed->setValue(value);

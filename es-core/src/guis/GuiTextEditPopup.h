@@ -7,6 +7,10 @@
 class GuiTextEditPopup : public GuiTextEditPopupBase
 {
 public:
+	// Asks for a text with the on-screen keyboard, or with this window when it is off (see UseOSK)
+	static void open(Window* window, const std::string& title, const std::string& initValue,
+		const std::function<void(const std::string&)>& okCallback, bool multiLine = false, const char* acceptBtnText = "OK");
+
 	GuiTextEditPopup(Window* window, const std::string& title, const std::string& initValue, 
 		const std::function<void(const std::string&)>& okCallback, bool multiLine, const char* acceptBtnText = "OK");
 

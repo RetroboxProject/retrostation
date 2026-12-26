@@ -14,7 +14,6 @@
 #include "guis/GuiMenu.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "scrapers/ThreadedScraper.h"
 #include "ThreadedHasher.h"
 #include "guis/GuiMenu.h"
@@ -319,10 +318,7 @@ void GuiGamelistOptions::addTextFilterToMenu()
 
 	row.makeAcceptInputHandler([this, updateVal]
 	{
-		if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("FILTER GAMES BY TEXT"), mTextFilter->getValue(), updateVal, false));
-		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, _("FILTER GAMES BY TEXT"), mTextFilter->getValue(), updateVal, false));
+		GuiTextEditPopup::open(mWindow, _("FILTER GAMES BY TEXT"), mTextFilter->getValue(), updateVal);
 	});
 
 	mMenu.addRow(row);
@@ -582,10 +578,7 @@ void GuiGamelistOptions::createNewCollectionFilter()
 {
 	std::string defName = Utils::String::toLower(mSystem->getIndex(false)->getTextFilter());
 
-	if (Settings::getInstance()->getBool("UseOSK"))
-		mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("New Collection Name"), defName, [this](const std::string& val) { createCollection(val); }, false));
-	else
-		mWindow->pushGui(new GuiTextEditPopup(mWindow, _("New Collection Name"), defName, [this](const std::string& val) { createCollection(val); }, false));
+	GuiTextEditPopup::open(mWindow, _("New Collection Name"), defName, [this](const std::string& val) { createCollection(val); });
 
 }
 

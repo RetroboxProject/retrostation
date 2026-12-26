@@ -8,7 +8,6 @@
 #include "LocaleES.h"
 #include "SystemConf.h"
 #include "guis/GuiTextEditPopup.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiMsgBox.h"
 #include "components/RoundButton.h"
 #include "components/SwitchComponent.h"
@@ -302,10 +301,8 @@ void GuiSettings::addInputTextConfigRow(const std::string& title, const std::str
 #endif
 		if (customEditor != nullptr)
 			customEditor(mWindow, title, data, updateVal);
-		else if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, data, updateVal, false));
 		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, title, data, updateVal, false));
+			GuiTextEditPopup::open(mWindow, title, data, updateVal);
 	});
 
 	addRow(row);
@@ -381,10 +378,8 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& v
 #endif
 		if (customEditor != nullptr)
 			customEditor(mWindow, title, data, updateVal);
-		else if (Settings::getInstance()->getBool("UseOSK"))
-			mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, title, data, updateVal, false));
 		else
-			mWindow->pushGui(new GuiTextEditPopup(mWindow, title, data, updateVal, false));
+			GuiTextEditPopup::open(mWindow, title, data, updateVal);
 	});
 
 	addRow(row);

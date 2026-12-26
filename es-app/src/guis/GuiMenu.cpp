@@ -52,9 +52,7 @@
 #include <LibretroRatio.h>
 #include "guis/GuiUpdate.h"
 #include "guis/GuiInstallStart.h"
-#include "guis/GuiTextEditPopupKeyboard.h"
 #include "guis/GuiBackupStart.h"
-#include "guis/GuiTextEditPopup.h"
 #include "guis/GuiWifi.h"
 #include "guis/GuiBluetoothPair.h"
 #include "guis/GuiBluetoothDevices.h"
