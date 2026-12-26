@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <random>
+#include <utility>
 
 namespace
 {
@@ -139,24 +140,34 @@ namespace
 	// ---------------------------------------------------------------------------------------------
 	// the patterns
 
-	// the grid of squares of imago: the same sizes, the small ones in the middle and the big ones towards the sides
+	// The side of a square by its distance to the middle, counted in squares: each step adds the next number of Fibonacci (1, 1, 2, 3,
+	// 5...) to the one in the middle, up to almost touching the others
+	float squareSide(float distance)
+	{
+		float side = 34, step = 1, next = 1;
+		for (; distance > 0; distance--)
+		{
+			side += step * std::min(1.0f, distance);
+			step = std::exchange(next, step + next);
+		}
+
+		return std::min(81.0f, side);
+	}
+
+	// a grid of squares over the whole screen, with one in the middle: they grow towards the edges, which cut the last ones
 	void squares(Batch& batch, const Area& area)
 	{
-		static const float SIZES[] = { 50, 54, 58, 62, 66, 68, 72 }; // by the distance to the middle
-		int columns = std::max(1, (int)(area.width / area.pitch));
-		int rows = std::max(1, (int)(area.height / area.pitch));
-		float offsetX = (area.width - columns * area.pitch) / 2;
-		float offsetY = (area.height - rows * area.pitch) / 2;
+		const int columns = (int)(area.width / 2 / area.pitch) + 1;
+		const int rows = (int)(area.height / 2 / area.pitch) + 1;
 
-		for (int row = 0; row < rows; row++)
-			for (int column = 0; column < columns; column++)
+		for (int row = -rows; row <= rows; row++)
+			for (int column = -columns; column <= columns; column++)
 			{
-				float distance = std::fabs(column + 0.5f - columns / 2.0f);
-				float side = SIZES[std::min(6, (int)distance)] * area.scale;
-				float cx = offsetX + (column + 0.5f) * area.pitch;
-				float cy = offsetY + (row + 0.5f) * area.pitch;
+				const float half = squareSide(std::sqrt((float)(row * row + column * column))) * area.scale / 2;
+				const float cx = area.width / 2 + column * area.pitch;
+				const float cy = area.height / 2 + row * area.pitch;
 
-				quad(batch, area, cx - side / 2, cy - side / 2, cx + side / 2, cy - side / 2, cx + side / 2, cy + side / 2, cx - side / 2, cy + side / 2);
+				quad(batch, area, cx - half, cy - half, cx + half, cy - half, cx + half, cy + half, cx - half, cy + half);
 			}
 	}
 
