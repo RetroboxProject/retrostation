@@ -108,12 +108,20 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 
 		// (it is here and not with the developer options: it decides what the two above find)
 		auto prereleases = std::make_shared<SwitchComponent>(mWindow);
-		prereleases->setState(SystemConf::getInstance()->get("updates.allow_prereleases") == "1");
+		prereleases->setState(ApiSystem::getInstance()->allowsPrereleases());
 		updateGui->addWithDescription(_("ALLOW PRERELEASES"), _("Also the versions that are still being tested: newer, but they may fail."), prereleases);
-		prereleases->setOnChangedCallback([prereleases]
+		prereleases->setOnChangedCallback([this, prereleases]
 		{
-			SystemConf::getInstance()->set("updates.allow_prereleases", prereleases->getState() ? "1" : "");
-			SystemConf::getInstance()->saveSystemConf();
+			const bool allow = prereleases->getState();
+			if (allow == ApiSystem::getInstance()->allowsPrereleases()) // (setState comes here too)
+				return;
+
+			const auto result = ApiSystem::getInstance()->allowPrereleases(allow);
+			if (result.second != 0)
+			{
+				prereleases->setState(!allow);
+				mWindow->pushGui(new GuiMsgBox(mWindow, result.first, _("OK"), nullptr));
+			}
 		});
 	}
 

@@ -8,7 +8,6 @@
 #include "LocaleES.h"
 #include "Log.h"
 #include "Settings.h"
-#include "SystemConf.h"
 #include "SystemInfo.h"
 #include "Window.h"
 #include "guis/GuiLoading.h"
@@ -25,11 +24,6 @@
 
 namespace
 {
-	bool allowPrereleases()
-	{
-		return SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
-	}
-
 	// ---------------------------------------------------------------------------------------------
 	// is there something new?
 
@@ -155,7 +149,7 @@ namespace
 		if (result.empty() && !ApiSystem::getInstance()->hasConsoleSettings() && Utils::FileSystem::isRegularFile(retroboxScript("retrobox")))
 			result = { retroboxScript("retrobox"), "--update" };
 
-		if (!result.empty() && allowPrereleases())
+		if (!result.empty() && ApiSystem::getInstance()->allowsPrereleases())
 			result.push_back("--allow-prereleases");
 		return result;
 	}
@@ -163,7 +157,7 @@ namespace
 	void start(Window* window)
 	{
 #ifdef __ANDROID__
-		ContentInstaller::Enqueue(window, ContentInstaller::CONTENT_APP_UPDATE, allowPrereleases() ? "1" : "0");
+		ContentInstaller::Enqueue(window, ContentInstaller::CONTENT_APP_UPDATE, ApiSystem::getInstance()->allowsPrereleases() ? "1" : "0");
 #else
 		TaskView::Options options;
 		options.label = "Retrobox";
@@ -218,7 +212,7 @@ bool SystemUpdate::available()
 
 void SystemUpdate::check(Window* window)
 {
-	const bool prereleases = allowPrereleases();
+	const bool prereleases = ApiSystem::getInstance()->allowsPrereleases();
 	window->pushGui(new GuiLoading<News>(window, _("LOOKING FOR UPDATES"),
 		[prereleases](auto gui) { return readNews(prereleases); },
 		[window](News news)
@@ -240,7 +234,7 @@ void SystemUpdate::checkAtStart(Window* window)
 		return;
 
 	// Not with the watchers of NetworkThread: the interface waits for them, and GitHub can take a while to answer
-	const bool prereleases = allowPrereleases();
+	const bool prereleases = ApiSystem::getInstance()->allowsPrereleases();
 	std::thread([window, prereleases]
 	{
 		News news;

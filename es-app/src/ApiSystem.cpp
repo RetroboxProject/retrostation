@@ -2768,6 +2768,29 @@ std::vector<std::string> ApiSystem::getSystemUpdateCommand()
 	return { Settings::getInstance()->getString("RetroboxSystemSettings"), "update", "run" };
 }
 
+bool ApiSystem::allowsPrereleases()
+{
+	if (hasConsoleSettings())
+	{
+		// (an older system settings program does not have it: then it is the setting)
+		auto state = executeScript(getRetroboxSystemCommand() + " prereleases get 2>/dev/null", nullptr);
+		if (state.second == 0)
+			return Utils::String::trim(state.first) == "on";
+	}
+
+	return SystemConf::getInstance()->get("updates.allow_prereleases") == "1";
+}
+
+std::pair<std::string, int> ApiSystem::allowPrereleases(bool allow)
+{
+	if (hasConsoleSettings())
+		return executeScript(getRetroboxSystemCommand() + " prereleases " + (allow ? "on" : "off"), nullptr);
+
+	SystemConf::getInstance()->set("updates.allow_prereleases", allow ? "1" : "");
+	SystemConf::getInstance()->saveSystemConf();
+	return { "", 0 };
+}
+
 std::vector<std::string> ApiSystem::getSystemLanguages()
 {
 	std::vector<std::string> languages;

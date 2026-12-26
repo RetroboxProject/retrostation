@@ -413,6 +413,10 @@ public:
 	// the command that updates (none when it cannot)
 	std::vector<std::string> getPendingPackages();
 	std::vector<std::string> getSystemUpdateCommand();
+	// retrobox: whether the updates bring the pre-releases too. On a console the machine knows it (Retrobox's apt repository of the
+	// pre-releases is there or not); elsewhere it is a setting
+	bool allowsPrereleases();
+	std::pair<std::string, int> allowPrereleases(bool allow);
 	// retrobox: console mode's main screen and its resolution (the system settings program's
 	// "display"): whether the session's outputs can be read and set, putting a choice on it (an
 	// output and a mode, "auto" for either) and starting the session over
