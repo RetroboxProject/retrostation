@@ -11,11 +11,11 @@ if command -v apt-get >/dev/null 2>&1; then
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
     apt-get install -y --no-install-recommends \
-        ca-certificates git cmake ninja-build build-essential binutils dpkg-dev \
+        ca-certificates curl git cmake ninja-build build-essential binutils dpkg-dev \
         pkg-config python3 \
         libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype-dev \
         libcurl4-openssl-dev libgl1-mesa-dev \
-        libpugixml-dev rapidjson-dev libvlc-dev libvlccore-dev libasound2-dev \
+        libpugixml-dev rapidjson-dev libvlc-dev libvlccore-dev vlc-plugin-base libasound2-dev \
         libssl-dev libfribidi-dev libudev-dev libsystemd-dev
 elif command -v dnf >/dev/null 2>&1; then
     if ! rpm -q rpmfusion-free-release >/dev/null 2>&1; then

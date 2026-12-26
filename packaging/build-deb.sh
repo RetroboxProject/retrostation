@@ -31,7 +31,7 @@ OUTDIR="$(cd "${OUTDIR}" >/dev/null 2>&1 && pwd -P)"
 # shellcheck disable=SC1091
 . /etc/os-release
 case "${ID}" in
-    debian) TAG="deb${VERSION_ID:-${VERSION_CODENAME}}" ;; # (testing has no number yet: debforky)
+    debian) TAG="deb${VERSION_ID}" ;;
     ubuntu) TAG="ubuntu${VERSION_ID}" ;;
     *)      TAG="${ID}${VERSION_ID}" ;;
 esac

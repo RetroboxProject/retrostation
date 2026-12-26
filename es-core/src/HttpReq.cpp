@@ -189,6 +189,14 @@ void HttpReq::performRequest(const std::string& url, HttpReqOptions* options)
 	{
 		curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYPEER, 1L);
 		curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYHOST, 2L);
+
+		// The certificates of the system: in an AppImage, the library looks for them where the distribution it comes from has them
+		for (auto bundle : { "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/ca-bundle.pem", "/etc/ssl/cert.pem" })
+			if (Utils::FileSystem::exists(bundle))
+			{
+				curl_easy_setopt(mHandle, CURLOPT_CAINFO, bundle);
+				break;
+			}
 	}
 	else
 		curl_easy_setopt(mHandle, CURLOPT_SSL_VERIFYPEER, 0L);

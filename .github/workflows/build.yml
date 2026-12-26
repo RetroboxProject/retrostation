@@ -1,16 +1,18 @@
 name: Build packages
 
 # Builds retrostation (.deb and .rpm, amd64 and arm64 each) on the two latest Ubuntu
-# LTS, the two latest stable Debian, Debian testing and the two latest Fedora,
-# smoke-tests each package in a clean container and publishes them. It also builds the
-# Android APKs (arm64 and armhf: arm64-v8a and armeabi-v7a), always release builds, signed.
-# Testing is optional: when it cannot be built, the rest is published without it.
+# LTS, the two latest stable Debian and the two latest Fedora, and a tarball with an AppImage
+# for the rest of the distributions, smoke-tests each one in a clean container and publishes
+# them. It also builds the Android APKs (arm64 and armhf: arm64-v8a and armeabi-v7a), always
+# release builds, signed.
 #
 # * a push to master publishes the continuous pre-release (tag "continuous", made
 #   again on each push): version <last release>.<UTC timestamp>, which installs
 #   over the last release and over the previous build (.github/scripts);
 # * this workflow run by hand with a version (e.g. v0.3 or v0.3.1) publishes a
-#   release of that tag (tick "prerelease" for a pre-release);
+#   release of that tag (tick "prerelease" for a pre-release). If it is already published, it
+#   gets the packages of the distributions that came out after it, built from its tag;
+# * once a month, that is done with the last release: a new distribution needs no new version;
 # * run by hand with no version, it only builds and tests.
 #
 # The packages and the APKs go through the same steps, with the same names: build, test
@@ -44,6 +46,8 @@ on:
         required: false
         type: boolean
         default: false
+  schedule:
+    - cron: '41 4 14 * *'
 
 permissions:
   contents: read
@@ -65,6 +69,8 @@ jobs:
       contents: read
       packages: write
     outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      released: ${{ steps.release.outputs.released }}
       matrix: ${{ steps.matrix.outputs.matrix }}
       version: ${{ steps.version.outputs.version }}
       versioncode: ${{ steps.version.outputs.versioncode }}
@@ -74,6 +80,24 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0 # (the version comes from the tags)
+
+      # The release to publish, and the commit of the packages: its tag, when it is published already
+      - name: Choose the release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.version }}
+        run: |
+          [[ "${GITHUB_EVENT_NAME}" != schedule ]] || TAG="$(gh release view --json tagName --jq .tagName)"
+          if [[ -n "${TAG}" && ! "${TAG}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "Invalid version: ${TAG}" >&2
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          if [[ -n "${TAG}" ]] && assets="$(gh release view "${TAG}" --json assets --jq '.assets[].name')"; then
+            echo "released=${TAG}" >> "${GITHUB_OUTPUT}"
+            printf 'RELEASED_ASSETS<<END\n%s\nEND\n' "${assets}" >> "${GITHUB_ENV}"
+          fi
 
       - name: Resolve the distributions and copy their images
         id: matrix
@@ -90,17 +114,10 @@ jobs:
       - name: Choose the version
         id: version
         env:
-          REQUESTED: ${{ inputs.version }}
+          TAG: ${{ steps.release.outputs.tag }}
         run: |
-          if [[ -n "${REQUESTED}" ]]; then
-            if [[ ! "${REQUESTED}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
-              echo "Invalid version: ${REQUESTED}" >&2
-              exit 1
-            fi
-            version="${REQUESTED#v}"
-          else
-            version="$(.github/scripts/continuous-version.sh)"
-          fi
+          version="${TAG#v}"
+          version="${version:-$(.github/scripts/continuous-version.sh)}"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
           echo "version: ${version}"
 
@@ -122,6 +139,7 @@ jobs:
   build-linux:
     name: build (${{ matrix.name }})
     needs: resolve
+    if: needs.resolve.outputs.matrix != ''
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
@@ -131,7 +149,6 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ github.token }}
-    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
@@ -147,6 +164,8 @@ jobs:
 
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.released }}
 
       - name: Install build dependencies
         run: packaging/install-build-deps.sh
@@ -175,6 +194,7 @@ jobs:
           path: |
             dist/*.deb
             dist/*.rpm
+            dist/*.tar.gz
           if-no-files-found: error
 
   # Install each package in a clean container, which proves that its
@@ -191,13 +211,14 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ github.token }}
-    continue-on-error: ${{ matrix.optional }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
     steps:
       - name: Check out
         uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.released }}
 
       - name: Download the package
         uses: actions/download-artifact@v8
@@ -208,16 +229,18 @@ jobs:
       - name: Install and check
         env:
           GLOB: ${{ matrix.glob }}
+          SMOKE: ${{ matrix.kind == 'tarball' && 'smoke-tarball' || 'smoke' }}
           EXPECT_SCREENSCRAPER: ${{ needs.resolve.outputs.screenscraper }}
         run: |
           file="$(find pkg -name "${GLOB}" | head -n1)"
-          bash tests/smoke.sh "${file}"
+          bash tests/"${SMOKE}".sh "${file}"
 
   # The APKs, one per ABI: arm64 (arm64-v8a, the Switch and any current phone) and armhf (armeabi-v7a, 32 bit
   # systems). Always release builds, signed (the key of the repository, or one made for the build).
   build-android:
     name: build (${{ matrix.name }})
     needs: resolve
+    if: needs.resolve.outputs.released == ''
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -320,7 +343,9 @@ jobs:
   # The continuous pre-release of a push, or the release asked for by hand.
   publish:
     name: publish
-    if: github.event_name == 'push' || inputs.version != ''
+    if: >-
+      !failure() && !cancelled() && needs.test-linux.result == 'success' &&
+      (github.event_name == 'push' || needs.resolve.outputs.tag != '')
     needs: [resolve, test-linux, test-android]
     runs-on: ubuntu-latest
     permissions:
@@ -343,16 +368,24 @@ jobs:
           merge-multiple: true
 
       - name: Publish the continuous pre-release
-        if: inputs.version == ''
+        if: needs.resolve.outputs.tag == ''
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.resolve.outputs.version }}
         run: .github/scripts/publish-release.sh continuous dist "${VERSION}"
 
-      - name: Publish the GitHub Release
-        if: inputs.version != ''
+      # (for its SHA256SUMS, which is made again)
+      - name: Get what the release has already
+        if: needs.resolve.outputs.released != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.version }}
+          TAG: ${{ needs.resolve.outputs.released }}
+        run: gh release download "${TAG}" --repo "${GITHUB_REPOSITORY}" --dir dist --skip-existing
+
+      - name: Publish the GitHub Release
+        if: needs.resolve.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.resolve.outputs.tag }}
           PRERELEASE: ${{ inputs.prerelease && '--prerelease' || '' }}
         run: .github/scripts/publish-release.sh tag "${TAG}" dist ${PRERELEASE}

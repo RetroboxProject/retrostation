@@ -75,7 +75,8 @@ chmod 644 "${LIC}/nanosvg.NOTICE"
 # The scraper only exists in the binary when the ScreenScraper login was compiled in.
 screenscraper="no"
 if grep -aq 'jeuInfos.php' "${ROOT}/emulationstation"; then screenscraper="yes"; fi
-commit="${GITHUB_SHA:-$(git -C "${SRC}" rev-parse HEAD 2>/dev/null || echo unknown)}"
+# (in the workflow GITHUB_SHA is the default branch's, which is not what is built for a release that exists)
+commit="$(git -C "${SRC}" rev-parse HEAD 2>/dev/null || echo "${GITHUB_SHA:-unknown}")"
 cat > "${DOC}/BUILDINFO" <<EOF2
 source:   https://github.com/RetroboxProject/retrostation
 commit:   ${commit}

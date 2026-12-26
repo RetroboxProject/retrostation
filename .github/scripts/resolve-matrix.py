@@ -2,7 +2,7 @@
 """Resolve the distribution matrix of the build, so the workflow never needs
 editing when a distribution is released:
 
-  - Debian:  the two latest stable releases, and testing
+  - Debian:  the two latest stable releases
   - Ubuntu:  the latest LTS and the previous LTS
   - Fedora:  the latest release and the previous one
 
@@ -10,8 +10,12 @@ Releases come from endoflife.date and only count once their release date has
 passed and their container image exists, so a release announced but not yet on
 the registries is skipped and the previous ones are used instead.
 
-Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64). The ones of testing
-are optional: what it has changes every day, so the workflow goes on without them.
+Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64). The tarball, for
+the distributions without a package, is built on the older Debian: it runs with its glibc
+or a later one.
+
+With RELEASED_ASSETS (the names of the files of a release, one per line), only the
+distributions that it has no package for: the ones that came out after it.
 
 The registries that serve the images refuse the runners of GitHub from time to
 time (their quotas are per address, and the runners share theirs), and the pull
@@ -26,8 +30,8 @@ Environment (all optional, for testing):
   IMAGE_MIRROR   where the images are copied (ghcr.io/<owner>/<name>, logged in with
                  skopeo). Empty: nothing is copied nor asked, and they are Docker Hub's
 
-Writes `matrix` (JSON for fromJSON) and `distros` (text for the job summary) to
-$GITHUB_OUTPUT when set, and always prints the result to stderr.
+Writes `matrix` (JSON for fromJSON, empty when there is nothing to build) and `distros`
+(text for the job summary) to $GITHUB_OUTPUT when set, and always prints the result to stderr.
 """
 
 import json
@@ -38,6 +42,7 @@ import sys
 import time
 import urllib.request
 from datetime import date, datetime, timezone
+from fnmatch import filter as matching
 
 API = os.environ.get("EOL_API", "https://endoflife.date/api").rstrip("/")
 TODAY = (
@@ -46,6 +51,7 @@ TODAY = (
     else datetime.now(timezone.utc).date()
 )
 
+MACHINES = {"amd64": "x86_64", "arm64": "aarch64"}
 RUNNERS = {"amd64": "ubuntu-latest", "arm64": "ubuntu-24.04-arm"}
 
 # Where an image is looked for, in this order: Docker Hub and its mirrors have the official ones
@@ -157,16 +163,16 @@ def pick(entries, count, image_of):
     return chosen
 
 
-def targets(slug, image, kind, optional=False):
-    """The jobs of a distribution, one for each architecture."""
+def targets(slug, image, kind, end):
+    """The jobs of a distribution, one for each architecture. `end` is the end of the name of
+    its package, with {arch} or {machine}."""
     return [
         {
             "name": f"{slug}-{arch}",
             "image": ref(image, arch),
             "kind": kind,
             "runner": runner,
-            "glob": f"*.{kind}",
-            "optional": optional,
+            "glob": "*" + end.format(arch=arch, machine=MACHINES[arch]),
         }
         for arch, runner in RUNNERS.items()
     ]
@@ -182,12 +188,11 @@ def main():
 
     debian = pick(released(fetch("debian")), 2, debian_image)
     for e in debian:
-        include += targets(f"debian-{e['cycle']}", debian_image(e), "deb")
+        end = f"-1deb{e['cycle']}_{{arch}}.deb"
+        include += targets(f"debian-{e['cycle']}", debian_image(e), "deb", end)
     labels.append("Debian " + " / ".join(str(e["cycle"]) for e in reversed(debian)))
 
-    if available("debian:testing"):
-        include += targets("debian-testing", "debian:testing", "deb", optional=True)
-        labels.append("Debian testing")
+    include += targets("tarball", debian_image(debian[-1]), "tarball", "-{arch}.tar.gz")
 
     ubuntu = pick(
         [e for e in released(fetch("ubuntu")) if e.get("lts") is True],
@@ -195,15 +200,23 @@ def main():
         lambda e: f"ubuntu:{e['cycle']}",
     )
     for e in ubuntu:
-        include += targets(f"ubuntu-{e['cycle']}", f"ubuntu:{e['cycle']}", "deb")
+        end = f"-1ubuntu{e['cycle']}_{{arch}}.deb"
+        include += targets(f"ubuntu-{e['cycle']}", f"ubuntu:{e['cycle']}", "deb", end)
     labels.append("Ubuntu " + " / ".join(str(e["cycle"]) for e in reversed(ubuntu)))
 
     fedora = pick(released(fetch("fedora")), 2, lambda e: f"fedora:{e['cycle']}")
     for e in fedora:
-        include += targets(f"fedora-{e['cycle']}", f"fedora:{e['cycle']}", "rpm")
+        end = f"-1.fc{e['cycle']}.{{machine}}.rpm"
+        include += targets(f"fedora-{e['cycle']}", f"fedora:{e['cycle']}", "rpm", end)
     labels.append("Fedora " + " / ".join(str(e["cycle"]) for e in reversed(fedora)))
 
-    matrix = json.dumps({"include": include}, separators=(",", ":"))
+    assets = os.environ.get("RELEASED_ASSETS", "").split()
+    if assets:
+        include = [t for t in include if t["kind"] != "tarball" and not matching(assets, t["glob"])]
+        missing = " ".join(t["name"] for t in include)
+        labels.append(f"only what the release lacks: {missing or 'nothing'}")
+
+    matrix = json.dumps({"include": include}, separators=(",", ":")) if include else ""
     distros = ", ".join(labels)
     print(f"resolve-matrix: {distros} ({len(include)} jobs)", file=sys.stderr)
     out = os.environ.get("GITHUB_OUTPUT")

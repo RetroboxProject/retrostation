@@ -4,26 +4,28 @@
 `.rpm` (Fedora) packages for amd64 and arm64, with the same mechanism as
 [retrobox-core](https://github.com/RetroboxProject/retrobox-core), and as Android APKs
 for arm64 (`arm64-v8a`) and armhf (`armeabi-v7a`). Every release and every continuous
-pre-release carries the packages and the two APKs: nothing is published unless all of
-them were built, except the ones of Debian testing.
+pre-release carries the packages, the tarballs and the two APKs: nothing is published
+unless all of them were built.
 
 | What | When | Result |
 | --- | --- | --- |
 | Continuous pre-release | every push to `master` | release `continuous` (pre-release), version `X.Y.Z.<UTC timestamp>` |
 | Release | run the *Build packages* workflow by hand with a `version` (`v0.3`, `v0.3.1`) | release of that tag; tick `prerelease` for a pre-release |
+| New distributions | once a month (or by hand, with the `version` of a release that exists) | the last release gets the packages of the distributions that came out after it |
 | Build only | run the workflow by hand with no version | nothing is published |
 
 `X.Y.Z` is the highest `vX.Y[.Z]` tag (`0.0.0` with none), so a continuous build is
 newer than the last release and older than the next one.
 
 Distributions (resolved on every run with endoflife.date, `.github/scripts/resolve-matrix.py`):
-the two latest Ubuntu LTS, the two latest stable Debian, Debian testing and the two latest
-Fedora, each on `amd64`/`x86_64` and `arm64`/`aarch64` runners (14 builds, 14 smoke tests).
+the two latest Ubuntu LTS, the two latest stable Debian and the two latest Fedora, each on
+`amd64`/`x86_64` and `arm64`/`aarch64` runners. The packages that are missing from a release are
+built from its tag, with its version: nobody who has it installed gets an update for that.
 
-Debian testing is the one for what is newer than the stable release (PikaOS, which is made
-from Debian unstable, and testing itself). A library can be missing from it for some days, so
-its jobs are optional (`continue-on-error`): when they fail, the rest is published without its
-packages. Their name has the codename (`…-1debforky_amd64.deb`) until the release has a number.
+The rest of the distributions (Bazzite, Arch...) have a tarball,
+`retrostation-<version>-<amd64|arm64>.tar.gz`: a component of
+[retrobox-core](https://github.com/RetroboxProject/retrobox-core), whose `install.sh` installs it. The program is an
+AppImage there, built on the older Debian, so that it runs with its glibc or any later one.
 
 The packages and the APKs go through the same jobs (`build (...)`, `test (...)`, `publish`) and steps, and what
 a step does is in a script, which can be run by hand:
@@ -33,8 +35,8 @@ a step does is in a script, which can be run by hand:
 | Install build dependencies | `packaging/install-build-deps.sh` | `.github/scripts/install-android-deps.sh` |
 | Mask the ScreenScraper login | `.github/scripts/mask-screenscraper.sh` | the same |
 | Prepare the signing key | | `.github/scripts/android-signing-key.sh` |
-| Build, package | `packaging/build.sh`, `packaging/build-deb.sh` or `build-rpm.sh` | `packaging/build-apk.sh` |
-| Test | `tests/smoke.sh` | `tests/smoke-apk.sh` |
+| Build, package | `packaging/build.sh`, `packaging/build-deb.sh`, `build-rpm.sh` or `build-tarball.sh` | `packaging/build-apk.sh` |
+| Test | `tests/smoke.sh`, `tests/smoke-tarball.sh` | `tests/smoke-apk.sh` |
 
 ### Images of the distributions
 
