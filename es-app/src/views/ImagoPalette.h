@@ -4,7 +4,7 @@
 
 #include <string>
 
-// The colors of the folders of the imago theme (tools/colors.yml, there): the light and the dark stop of the gradient of each
+// The colors of the folders of the imago theme (tools/colors.yml, there), and black: the light and the dark stop of the gradient of each
 struct ImagoColor
 {
 	const char* id;
@@ -33,6 +33,7 @@ inline const ImagoColor* imagoColors(int& count)
 		{ "royal-blue",      0x1B4FB8FF, 0x12378AFF },
 		{ "electric-violet", 0x7A3CF5FF, 0x5628BDFF },
 		{ "neon-magenta",    0xD018F5FF, 0x9A10B5FF },
+		{ "black",           0x2A2C32FF, 0x131418FF },
 		{ "slate-gray",      0x565E68FF, 0x383E46FF },
 		{ "dusk-blue",       0x2A6486FF, 0x1B4560FF },
 		{ "silver",          0xBDC6CFFF, 0x8B9198FF },
