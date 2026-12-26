@@ -923,7 +923,7 @@ void Window::render()
 
 	if (!overlayOwnsStatus && !mStatusHidden)
 	{
-		if (Settings::ShowControllerActivity() && mControllerActivity != nullptr)
+		if (Settings::ShowControllerActivity() && mControllerActivity != nullptr && !peekGui()->showsControllers())
 			mControllerActivity->render(transform);
 
 		if (mBatteryIndicator != nullptr)

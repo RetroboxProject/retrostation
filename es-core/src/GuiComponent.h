@@ -134,6 +134,9 @@ public:
 	// It is, or has, a page of the menus: it takes the whole screen with the colors of the menus
 	virtual bool	isPage() const;
 
+	// The small ones of the top of the screen are not seen over it, as it has them itself
+	virtual bool	showsControllers() const { return false; }
+
 	void			setParent(GuiComponent* parent);
 	GuiComponent*	getParent() const;
 

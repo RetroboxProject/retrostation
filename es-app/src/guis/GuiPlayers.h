@@ -36,6 +36,7 @@ public:
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	bool isPage() const override { return true; }
+	bool showsControllers() const override { return true; }
 
 private:
 	struct Card
@@ -58,6 +59,7 @@ private:
 	void moveTo(int player);
 	void drop();
 
+	void renderIcon(const Transform4x4f& trans, float offset, unsigned int top, unsigned int bottom);
 	void renderCard(const Transform4x4f& trans, int player);
 
 	PageHeader mHeader;

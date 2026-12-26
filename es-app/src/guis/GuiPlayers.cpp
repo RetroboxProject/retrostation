@@ -19,10 +19,6 @@
 static const char* const ICON = ":/icons/retrobox-gamepad.svg";
 static const float LIGHT_TIME = 900.0f; // ms
 
-// The lights of each player, as the ones of the controllers of a console
-static const int LEDS = 4;
-static const bool LIGHTS[MAX_PLAYERS][LEDS] = { { 1, 0, 0, 0 }, { 1, 1, 0, 0 }, { 1, 1, 1, 0 }, { 1, 1, 1, 1 }, { 1, 0, 0, 1 }, { 1, 0, 1, 0 }, { 1, 0, 1, 1 }, { 0, 1, 1, 0 } };
-
 bool GuiPlayers::isAvailable()
 {
 	return ApiSystem::hasLauncherSettings() && UIModeController::getInstance()->isUIModeFull();
@@ -298,6 +294,14 @@ void GuiPlayers::update(int deltaTime)
 	}
 }
 
+void GuiPlayers::renderIcon(const Transform4x4f& trans, float offset, unsigned int top, unsigned int bottom)
+{
+	mIcon.setPosition(mSide / 2.0f, mSide * 0.45f + offset);
+	mIcon.setColorShift(top);
+	mIcon.setColorShiftEnd(bottom);
+	mIcon.render(trans);
+}
+
 void GuiPlayers::renderCard(const Transform4x4f& trans, int player)
 {
 	const Card& card = mCards[player];
@@ -312,17 +316,20 @@ void GuiPlayers::renderCard(const Transform4x4f& trans, int player)
 	Renderer::setMatrix(cardTrans);
 	drawPanel(0, 0, mSide, mSide, withAlpha(card.color, (unsigned int)(card.light * 0xA0)), uiRadius());
 
-	const float led = std::round(mSide * 0.045f);
-	for (int i = 0; i < LEDS; i++)
-		drawPanel(mSide / 2.0f + (2 * i - LEDS + 0.5f) * led, mSide * 0.07f, led, led, LIGHTS[player][i] ? card.color : faintText(0x30), led / 2.0f);
+	// a dot for each player that there can be, lit up to this one
+	const float dot = std::round(mSide * 0.036f);
+	for (int i = 0; i < MAX_PLAYERS; i++)
+		drawPanel(mSide / 2.0f + (2 * i - MAX_PLAYERS + 0.5f) * dot, mSide * 0.07f, dot, dot, i <= player ? ThemeData::getMenuTheme()->Text.selectorColor : faintText(0x30), dot / 2.0f);
 
 	mPlayer.setText(Utils::String::format(_("PLAYER %i").c_str(), player + 1));
 	mPlayer.setPosition(0, mSide * 0.13f);
 	mPlayer.render(cardTrans);
 
-	mIcon.setPosition(mSide / 2.0f, mSide * 0.45f);
-	mIcon.setColorShift(card.color);
-	mIcon.render(cardTrans);
+	// lit from above, as the tiles: its shadow, the light on its upper edge, and itself
+	const float edge = mSide * 0.006f;
+	renderIcon(cardTrans, 2.0f * edge, 0x00000040, 0x00000040);
+	renderIcon(cardTrans, -edge, Renderer::mixColors(card.color, 0xFFFFFFFF, 0.6f), card.color);
+	renderIcon(cardTrans, 0.0f, Renderer::mixColors(card.color, 0xFFFFFFFF, 0.12f), Renderer::mixColors(card.color, 0x000000FF, 0.28f));
 
 	card.name->render(cardTrans);
 
