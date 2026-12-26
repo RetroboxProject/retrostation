@@ -3919,13 +3919,23 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ULKOASU"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "TEEMA"
+
+msgid "FONT SCALE"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid "THEME FONT SCALE"
 msgstr ""
 
-msgid "TOP LEFT"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+
+msgid "FULL SCREEN MENUS"
 msgstr ""
 
 msgid "BUTTONS OF THE DOCK"
@@ -3951,23 +3961,12 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "TEEMA"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
-msgstr ""
-
-msgid "FONT SCALE"
-msgstr ""
-
-msgid "THEME FONT SCALE"
-msgstr ""
-
-msgid "FULL SCREEN MENUS"
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
 
 msgid "LIST TRANSITION"
@@ -3979,8 +3978,11 @@ msgstr ""
 msgid "GAME LAUNCH TRANSITION"
 msgstr "PELIN KÄYNNISTYKSEN SIIRTYMÄ"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "PELIN MEDIAT NOPEAN SELAAMISEN AIKANA"
+msgid "ON-SCREEN HELP"
+msgstr ""
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "NÄYTTÖNÄPPÄIMISTÖ"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4015,19 +4017,14 @@ msgstr "KUVAKE"
 msgid "ICON AND TEXT"
 msgstr "KUVAKE JA TEKSTI"
 
-msgid "ON-SCREEN HELP"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid "BUTTON ICONS"
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP LEFT"
 msgstr ""
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "NÄYTTÖNÄPPÄIMISTÖ"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr ""
@@ -4037,6 +4034,9 @@ msgstr "OHITA ALKUARTIKKELIT LAJITELTAESSA"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Älä huomioi 'The' ja 'A' nimen alussa."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "PELIN MEDIAT NOPEAN SELAAMISEN AIKANA"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

@@ -3971,14 +3971,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "المظهر"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "السِمَة"
+
+msgid "FONT SCALE"
+msgstr "مقياس الخط"
+
+msgid "THEME FONT SCALE"
+msgstr "مقياس خط السِمَة"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "قوائم ملء الشاشة"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -4003,24 +4013,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "السِمَة"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "مقياس الخط"
-
-msgid "THEME FONT SCALE"
-msgstr "مقياس خط السِمَة"
-
-msgid "FULL SCREEN MENUS"
-msgstr "قوائم ملء الشاشة"
 
 msgid "LIST TRANSITION"
 msgstr "انتقال القائمة"
@@ -4031,8 +4030,11 @@ msgstr "تلقائي"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "انتقالات تشغيل لعبة"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "وسائط اللعبة أثناء التمرير السريع"
+msgid "ON-SCREEN HELP"
+msgstr "مساعدة على الشاشة"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "لوحة مفاتيح على الشاشة"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4067,19 +4069,14 @@ msgstr "أيقونة"
 msgid "ICON AND TEXT"
 msgstr "أيقونة ونَص"
 
-msgid "ON-SCREEN HELP"
-msgstr "مساعدة على الشاشة"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "لوحة مفاتيح على الشاشة"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "إظهار المجلدات أولاً"
@@ -4089,6 +4086,9 @@ msgstr "تجاهل أدوات التعريف في بداية الكلمات عن
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "تجاهل ('The'وَ'A') في بداية اسم اللعبة."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "وسائط اللعبة أثناء التمرير السريع"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

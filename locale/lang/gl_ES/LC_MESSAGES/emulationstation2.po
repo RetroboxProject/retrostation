@@ -3981,14 +3981,26 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "APARENCIA"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "POSICIÓN DAS NOTIFICACIÓNS"
+msgid "THEME SET"
+msgstr "CONXUNTO DE TEMAS"
 
-msgid "TOP RIGHT"
-msgstr "ARRIBA Á DEREITA"
+msgid "FONT SCALE"
+msgstr "ESCALA DO TIPO DE LETRA"
 
-msgid "TOP LEFT"
-msgstr "ARRIBA Á ESQUERDA"
+msgid "THEME FONT SCALE"
+msgstr "ESCALA DO TIPO D ELETRA DO TEMA"
+
+msgid "SIZE OF THE MENUS"
+msgstr "TAMAÑO DOS MENÚS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Tamén o das súas xanelas e as notificacións. Canto maior, máis doado de "
+"tocar."
+
+msgid "FULL SCREEN MENUS"
+msgstr "MENÚS DE PANTALLA COMPLETA"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "BOTÓNS DO DOCK"
@@ -4015,26 +4027,15 @@ msgstr "CLAROS CON ICONAS DE CORES"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "CLAROS CON ICONAS GRISES"
 
-msgid "THEME SET"
-msgstr "CONXUNTO DE TEMAS"
-
-msgid "SIZE OF THE MENUS"
-msgstr "TAMAÑO DOS MENÚS"
+msgid "BUTTON ICONS"
+msgstr "ICONAS DOS BOTÓNS"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-"Tamén o das súas xanelas e as notificacións. Canto maior, máis doado de "
-"tocar."
-
-msgid "FONT SCALE"
-msgstr "ESCALA DO TIPO DE LETRA"
-
-msgid "THEME FONT SCALE"
-msgstr "ESCALA DO TIPO D ELETRA DO TEMA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENÚS DE PANTALLA COMPLETA"
+"As da axuda e as de calquera sitio onde saia un botón. Se o tema non ten, "
+"indican a posición do botón."
 
 msgid "LIST TRANSITION"
 msgstr "TRANSICIÓN NA LISTA"
@@ -4045,8 +4046,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSICIÓN AO INICIAR XOGO"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDIOS DO XOGO DURANTE O DESPRAZAMENTO RÁPIDO"
+msgid "ON-SCREEN HELP"
+msgstr "AXUDA EN PANTALLA"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "TECLADO EN PANTALLA"
 
 msgid "INDICATORS"
 msgstr "INDICADORES"
@@ -4083,21 +4087,14 @@ msgstr "ICONA"
 msgid "ICON AND TEXT"
 msgstr "ICONA E TEXTO"
 
-msgid "ON-SCREEN HELP"
-msgstr "AXUDA EN PANTALLA"
+msgid "NOTIFICATIONS POSITION"
+msgstr "POSICIÓN DAS NOTIFICACIÓNS"
 
-msgid "BUTTON ICONS"
-msgstr "ICONAS DOS BOTÓNS"
+msgid "TOP RIGHT"
+msgstr "ARRIBA Á DEREITA"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"As da axuda e as de calquera sitio onde saia un botón. Se o tema non ten, "
-"indican a posición do botón."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "TECLADO EN PANTALLA"
+msgid "TOP LEFT"
+msgstr "ARRIBA Á ESQUERDA"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "AMOSAR PRIMEIRO OS CARTAFOLES"
@@ -4107,6 +4104,9 @@ msgstr "IGNORAR O ARTIGO AO ORDENAR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignora \"O\" e \"A\" se están no principio."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDIOS DO XOGO DURANTE O DESPRAZAMENTO RÁPIDO"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DE TÍTULO NA INFO DO XOGO"

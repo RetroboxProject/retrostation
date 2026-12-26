@@ -942,12 +942,6 @@ void GuiMenu::openUISettings()
 
 	s->addGroup(_("APPEARANCE"));
 
-	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
-
-	if (ViewController::homeEnabled())
-		s->addOptionList(_("BUTTONS OF THE DOCK"), _("The ones at the bottom of Home. In automatic they are dark or light, as the theme, with colored icons."),
-			{ { _("AUTO"), "" },{ _("COLORFUL"), "color" },{ _("DARK WITH COLORED ICONS"), "dark-color" },{ _("DARK WITH WHITE ICONS"), "dark-white" },{ _("LIGHT WITH COLORED ICONS"), "light-color" },{ _("LIGHT WITH GRAY ICONS"), "light-gray" } }, "DockStyle", true, nullptr);
-
 	if (!themeSets.empty())
 	{
 		auto selectedSet = themeSets.find(Settings::getInstance()->getString("ThemeSet"));
@@ -1022,6 +1016,12 @@ void GuiMenu::openUISettings()
 		}
 	}
 
+	auto fontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FONT SCALE"), false);
+	fontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
+		Settings::getInstance()->getString("FontScale"));
+	s->addWithLabel(_("THEME FONT SCALE"), fontScale);
+	s->addSaveFunc([s, fontScale] { if (Settings::getInstance()->setString("FontScale", fontScale->getSelected())) s->setVariable("reboot", true); });
+
 	s->addOptionList(_("SIZE OF THE MENUS"), _("With their windows and the notifications. The larger, the easier to touch."),
 		{ { "75%", "0.75" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" } }, "MenuFontScale", true, [s]
 	{
@@ -1029,16 +1029,22 @@ void GuiMenu::openUISettings()
 		s->setVariable("reloadGuiMenu", true);
 	});
 
-	auto fontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FONT SCALE"), false);
-	fontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
-		Settings::getInstance()->getString("FontScale"));
-	s->addWithLabel(_("THEME FONT SCALE"), fontScale);
-	s->addSaveFunc([s, fontScale] { if (Settings::getInstance()->setString("FontScale", fontScale->getSelected())) s->setVariable("reboot", true); });
-
 	auto fullScreenMenus = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FULL SCREEN MENUS"), false);
 	fullScreenMenus->addRange({ { _("AUTO"), "" },{ _("YES"), "true" },{ _("NO"), "false" } }, Settings::getInstance()->getString("FullScreenMenu"));
 	s->addWithLabel(_("FULL SCREEN MENUS"), fullScreenMenus);
 	s->addSaveFunc([s, fullScreenMenus] { if (Settings::getInstance()->setString("FullScreenMenu", fullScreenMenus->getSelected())) s->setVariable("reboot", true); });
+
+	if (ViewController::homeEnabled())
+		s->addOptionList(_("BUTTONS OF THE DOCK"), _("The ones at the bottom of Home. In automatic they are dark or light, as the theme, with colored icons."),
+			{ { _("AUTO"), "" },{ _("COLORFUL"), "color" },{ _("DARK WITH COLORED ICONS"), "dark-color" },{ _("DARK WITH WHITE ICONS"), "dark-white" },{ _("LIGHT WITH COLORED ICONS"), "light-color" },{ _("LIGHT WITH GRAY ICONS"), "light-gray" } }, "DockStyle", true, nullptr);
+
+	// (seen at once in the help of this menu)
+	auto glyphs = s->addOptionList(_("BUTTON ICONS"), _("The ones of the help, and wherever a button is shown. If the theme has none, they show where the button is."), ButtonGlyph::sets(), "ButtonGlyphs", true, nullptr);
+	glyphs->setSelectedChangedCallback([s](const std::string& set)
+	{
+		Settings::getInstance()->setString("ButtonGlyphs", set);
+		s->updateHelpPrompts();
+	});
 
 	s->addGroup(_("DISPLAY OPTIONS"));
 #ifndef __ANDROID__ // (the system has its own)
@@ -1046,8 +1052,10 @@ void GuiMenu::openUISettings()
 #endif
 	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
 	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
-	s->addSwitch(_("GAME MEDIA DURING FAST SCROLLING"), "ScrollLoadMedias", true);
+	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
 
+	s->addGroup(_("INDICATORS"));
 	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
 	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
 	// The clock and the battery are of the indicators: with the other two the rows say so when they are used. Without Home there is
@@ -1084,18 +1092,7 @@ void GuiMenu::openUISettings()
 		if (BatteryLevelWatcher::current().hasBattery)
 			s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
 	}
-
-	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
-
-	// (seen at once in the help of this menu)
-	auto glyphs = s->addOptionList(_("BUTTON ICONS"), _("The ones of the help, and wherever a button is shown. If the theme has none, they show where the button is."), ButtonGlyph::sets(), "ButtonGlyphs", true, nullptr);
-	glyphs->setSelectedChangedCallback([s](const std::string& set)
-	{
-		Settings::getInstance()->setString("ButtonGlyphs", set);
-		s->updateHelpPrompts();
-	});
-
-	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
+	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
 
 	s->addGroup(_("GAMELIST OPTIONS"));
 	s->addSwitch(_("SHOW FAVORITES ON TOP"), "FavoritesFirst", true, [s] { s->setVariable("reloadAll", true); });
@@ -1112,6 +1109,7 @@ void GuiMenu::openUISettings()
 			s->setVariable("reloadAll", true);
 		});
 	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("GAME MEDIA DURING FAST SCROLLING"), "ScrollLoadMedias", true);
 	if (ViewController::homeEnabled())
 		s->addSwitch(_("TITLE BAR IN THE GAME INFO"), _("The name of the game and the button to go back at the top, as in the menus"), "GameInfoHeader", true, nullptr);
 	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });

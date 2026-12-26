@@ -3939,14 +3939,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "TAMPILAN"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "SET TEMA"
+
+msgid "FONT SCALE"
+msgstr "SKALA FONT"
+
+msgid "THEME FONT SCALE"
+msgstr "SKALA TEMA FONT"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "MENU LAYAR PENUH"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3971,24 +3981,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "SET TEMA"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "SKALA FONT"
-
-msgid "THEME FONT SCALE"
-msgstr "SKALA TEMA FONT"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENU LAYAR PENUH"
 
 msgid "LIST TRANSITION"
 msgstr "DAFTAR TRANSISI"
@@ -3999,8 +3998,11 @@ msgstr "otomatis"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSISI PELUNCURAN GAME"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
+msgid "ON-SCREEN HELP"
+msgstr "BANTUAN DI LAYAR"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "KEYBOARD DI LAYAR"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4035,19 +4037,14 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON DAN TEKS"
 
-msgid "ON-SCREEN HELP"
-msgstr "BANTUAN DI LAYAR"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "KEYBOARD DI LAYAR"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "TAMPILKAN FOLDER DULU"
@@ -4057,6 +4054,9 @@ msgstr "ABAIKAN ARTIKEL TERKEMUKA SAAT MENYORTIR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Abaikan 'The' dan 'A' jika di awal."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

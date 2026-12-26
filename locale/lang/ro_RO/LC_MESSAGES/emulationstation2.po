@@ -3957,14 +3957,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ASPECT"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "PACHET TEMATIC"
+
+msgid "FONT SCALE"
+msgstr "SCALARE FONT"
+
+msgid "THEME FONT SCALE"
+msgstr "SCALARE FONT TEMĂ"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "MENIURI PE ÎNTREG ECRANUL"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3989,24 +3999,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "PACHET TEMATIC"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "SCALARE FONT"
-
-msgid "THEME FONT SCALE"
-msgstr "SCALARE FONT TEMĂ"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENIURI PE ÎNTREG ECRANUL"
 
 msgid "LIST TRANSITION"
 msgstr "TRANZIȚIE LISTĂ"
@@ -4017,8 +4016,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANZIȚIE LANSARE JOC"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDII JOC ÎN TIMPUL DERULĂRII RAPIDE"
+msgid "ON-SCREEN HELP"
+msgstr "AJUTOR PE ECRAN"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "TASTATURĂ PE ECRAN"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4053,19 +4055,14 @@ msgstr "PICTOGRAMĂ"
 msgid "ICON AND TEXT"
 msgstr "PICTOGRAMĂ ȘI TEXT"
 
-msgid "ON-SCREEN HELP"
-msgstr "AJUTOR PE ECRAN"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "TASTATURĂ PE ECRAN"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ARATĂ DOSARELE LA ÎNCEPUT"
@@ -4075,6 +4072,9 @@ msgstr "IGNORĂ ARTICOLELE PREPUSE ÎN SORTARE"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignoră „The” și „A” dacă sunt la începutul numelui."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDII JOC ÎN TIMPUL DERULĂRII RAPIDE"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

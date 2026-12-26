@@ -3906,14 +3906,24 @@ msgstr "調換北功能鍵（即時存檔）與長按南功能鍵（遊戲選項
 msgid "APPEARANCE"
 msgstr "外觀"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "佈景主題"
+
+msgid "FONT SCALE"
+msgstr "字體比例"
+
+msgid "THEME FONT SCALE"
+msgstr "主題字體比例"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "全螢幕選單"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3938,24 +3948,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "佈景主題"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "字體比例"
-
-msgid "THEME FONT SCALE"
-msgstr "主題字體比例"
-
-msgid "FULL SCREEN MENUS"
-msgstr "全螢幕選單"
 
 msgid "LIST TRANSITION"
 msgstr "列表轉場"
@@ -3966,8 +3965,11 @@ msgstr "自動"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "遊戲啟動過場"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "快速滾動時的遊戲媒體"
+msgid "ON-SCREEN HELP"
+msgstr "螢幕上顯示說明"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "螢幕虛擬鍵盤"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4002,19 +4004,14 @@ msgstr "圖示"
 msgid "ICON AND TEXT"
 msgstr "圖示與文字"
 
-msgid "ON-SCREEN HELP"
-msgstr "螢幕上顯示說明"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "螢幕虛擬鍵盤"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "優先顯示資料夾"
@@ -4024,6 +4021,9 @@ msgstr "排序時忽略冠詞"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "如果 'The' 和 'A' 在最前面則忽略它們。"
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "快速滾動時的遊戲媒體"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

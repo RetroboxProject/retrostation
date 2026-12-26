@@ -3953,14 +3953,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ВИГЛЯД"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "НАБІР ТЕМ"
+
+msgid "FONT SCALE"
+msgstr "МАСШТАБ ШРИФТУ"
+
+msgid "THEME FONT SCALE"
+msgstr "МАСШТАБ ШРИФТУ ТЕМИ"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "МЕНЮ НА ВЕСЬ ЕКРАН"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3985,24 +3995,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "НАБІР ТЕМ"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "МАСШТАБ ШРИФТУ"
-
-msgid "THEME FONT SCALE"
-msgstr "МАСШТАБ ШРИФТУ ТЕМИ"
-
-msgid "FULL SCREEN MENUS"
-msgstr "МЕНЮ НА ВЕСЬ ЕКРАН"
 
 msgid "LIST TRANSITION"
 msgstr "ПЕРЕХІД ДО СПИСКУ"
@@ -4013,8 +4012,11 @@ msgstr "авто"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ПЕРЕХІД ПРИ ЗАПУСКУ ГРИ"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "МЕДІА ІГОР ПІД ЧАС ШВИДКОЇ ПРОКРУТКИ"
+msgid "ON-SCREEN HELP"
+msgstr "ДОВІДКА НА ЕКРАНІ"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "ЕКРАННА КЛАВІАТУРА"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4049,19 +4051,14 @@ msgstr "ЗНАЧОК"
 msgid "ICON AND TEXT"
 msgstr "ЗНАЧОК І ТЕКСТ"
 
-msgid "ON-SCREEN HELP"
-msgstr "ДОВІДКА НА ЕКРАНІ"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "ЕКРАННА КЛАВІАТУРА"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ПОКАЗУВАТИ ТЕКИ ПЕРШИМИ"
@@ -4071,6 +4068,9 @@ msgstr "ІГНОРУВАТИ ПОЧАТКОВІ АРТИКЛІ ПРИ СОРТУ
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ігнорувати 'The' та 'A' на початку."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "МЕДІА ІГОР ПІД ЧАС ШВИДКОЇ ПРОКРУТКИ"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

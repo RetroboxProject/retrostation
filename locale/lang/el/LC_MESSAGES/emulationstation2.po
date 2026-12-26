@@ -3915,13 +3915,23 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ΕΜΦΑΝΙΣΗ"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ"
+
+msgid "FONT SCALE"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid "THEME FONT SCALE"
 msgstr ""
 
-msgid "TOP LEFT"
+msgid "SIZE OF THE MENUS"
+msgstr ""
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+
+msgid "FULL SCREEN MENUS"
 msgstr ""
 
 msgid "BUTTONS OF THE DOCK"
@@ -3947,23 +3957,12 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "ΟΡΙΣΜΟΣ ΘΕΜΑΤΟΣ"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
-msgstr ""
-
-msgid "FONT SCALE"
-msgstr ""
-
-msgid "THEME FONT SCALE"
-msgstr ""
-
-msgid "FULL SCREEN MENUS"
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
 
 msgid "LIST TRANSITION"
@@ -3975,8 +3974,11 @@ msgstr "αυτοματο"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ΜΕΤΑΒΑΣΗ ΕΚΚΙΝΗΣΗΣ ΠΑΙΧΝΙΔΙΟΥ"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "ΜΕΣΩΝ ΚΑΤΑ ΤΗ ΔΙΑΡΚΕΙΑ ΓΡΗΓΟΡΗΣ ΚΥΛΙΣΗΣ"
+msgid "ON-SCREEN HELP"
+msgstr "ΕΜΦΑΝΙΣΗ ΒΟΗΘΗΤΙΚΟΥ ΚΑΤΩ ΜΕΡΟΥΣ ΟΘΟΝΗΣ"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "ΠΛΗΚΤΡΟΛΟΓΙΟ ΟΘΟΝΗΣ"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4011,19 +4013,14 @@ msgstr "ΕΙΚΟΝΙΔΙΟ"
 msgid "ICON AND TEXT"
 msgstr "ΕΙΚΟΝΙΔΙΟ ΚΑΙ ΚΕΙΜΕΝΟ"
 
-msgid "ON-SCREEN HELP"
-msgstr "ΕΜΦΑΝΙΣΗ ΒΟΗΘΗΤΙΚΟΥ ΚΑΤΩ ΜΕΡΟΥΣ ΟΘΟΝΗΣ"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "ΠΛΗΚΤΡΟΛΟΓΙΟ ΟΘΟΝΗΣ"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ΠΡΟΒΟΛΗ ΦΑΚΕΛΩΝ ΠΡΩΤΑ"
@@ -4033,6 +4030,9 @@ msgstr "ΑΓΝΟΗΣΗ ΚΥΡΙΩΝ ΑΡΘΡΩΝ ΚΑΤΑ ΤΗΝ ΤΑΞΙΝΟΜ�
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr ""
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "ΜΕΣΩΝ ΚΑΤΑ ΤΗ ΔΙΑΡΚΕΙΑ ΓΡΗΓΟΡΗΣ ΚΥΛΙΣΗΣ"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

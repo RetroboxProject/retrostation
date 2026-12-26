@@ -3952,14 +3952,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "MEGJELENÉS"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "TÉMAVÁLASZTÁS"
+
+msgid "FONT SCALE"
+msgstr "BETŰMÉRET"
+
+msgid "THEME FONT SCALE"
+msgstr "TÉMA BETŰTÍPUS SKÁLA"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "TELJES KÉPERNYŐS MENÜK"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3984,24 +3994,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "TÉMAVÁLASZTÁS"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "BETŰMÉRET"
-
-msgid "THEME FONT SCALE"
-msgstr "TÉMA BETŰTÍPUS SKÁLA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "TELJES KÉPERNYŐS MENÜK"
 
 msgid "LIST TRANSITION"
 msgstr "LISTA ÁTMENET"
@@ -4012,8 +4011,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "JÁTÉK INDÍTÁSI ÁTMENET"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "JÁTÉKMÉDIÁK GYORS GÖRGETÉS KÖZBEN"
+msgid "ON-SCREEN HELP"
+msgstr "KÉPERNYŐ SÚGÓ"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "KÉPERNYŐ BILLENTYŰZET"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4048,19 +4050,14 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON ÉS SZÖVEG"
 
-msgid "ON-SCREEN HELP"
-msgstr "KÉPERNYŐ SÚGÓ"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "KÉPERNYŐ BILLENTYŰZET"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ELŐSZÖR MUTASD MEG A MAPPÁKAT"
@@ -4070,6 +4067,9 @@ msgstr "VEZETŐ NÉVELŐK FIGYELMEN KÍVÜL HAGYÁSA RENDEZÉSKOR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Hagyja figyelmen kívül a \"The\" és az \"A\" névelőt, ha az elején van."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "JÁTÉKMÉDIÁK GYORS GÖRGETÉS KÖZBEN"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

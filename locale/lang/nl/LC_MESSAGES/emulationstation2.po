@@ -4003,14 +4003,26 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "THEMA WEERGAVE"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "POSITIE VAN DE MELDINGEN"
+msgid "THEME SET"
+msgstr "THEMA SET"
 
-msgid "TOP RIGHT"
-msgstr "RECHTSBOVEN"
+msgid "FONT SCALE"
+msgstr "LETTERTYPESCHAAL"
 
-msgid "TOP LEFT"
-msgstr "LINKSBOVEN"
+msgid "THEME FONT SCALE"
+msgstr "THEMA LETTERTYPESCHAAL"
+
+msgid "SIZE OF THE MENUS"
+msgstr "GROOTTE VAN DE MENU'S"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Ook die van de vensters en de meldingen. Hoe groter, hoe makkelijker aan te "
+"raken."
+
+msgid "FULL SCREEN MENUS"
+msgstr "MENU'S OP VOLLEDIG SCHERM"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "KNOPPEN VAN HET DOCK"
@@ -4037,26 +4049,15 @@ msgstr "LICHT MET GEKLEURDE PICTOGRAMMEN"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "LICHT MET GRIJZE PICTOGRAMMEN"
 
-msgid "THEME SET"
-msgstr "THEMA SET"
-
-msgid "SIZE OF THE MENUS"
-msgstr "GROOTTE VAN DE MENU'S"
+msgid "BUTTON ICONS"
+msgstr "KNOPPICTOGRAMMEN"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-"Ook die van de vensters en de meldingen. Hoe groter, hoe makkelijker aan te "
-"raken."
-
-msgid "FONT SCALE"
-msgstr "LETTERTYPESCHAAL"
-
-msgid "THEME FONT SCALE"
-msgstr "THEMA LETTERTYPESCHAAL"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENU'S OP VOLLEDIG SCHERM"
+"Die van de hulp en overal waar een knop te zien is. Heeft het thema er geen, "
+"dan tonen ze waar de knop zit."
 
 msgid "LIST TRANSITION"
 msgstr "LIJST TRANSITIE"
@@ -4067,8 +4068,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "SPEL START TRANSITIE"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "SPELMEDIA TIJDENS SNEL SCROLLEN"
+msgid "ON-SCREEN HELP"
+msgstr "ON-SCREEN HELP"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "ON-SCREEN TOETSENBORD"
 
 msgid "INDICATORS"
 msgstr "INDICATOREN"
@@ -4105,21 +4109,14 @@ msgstr "ICOON"
 msgid "ICON AND TEXT"
 msgstr "ICOON EN TEKST"
 
-msgid "ON-SCREEN HELP"
-msgstr "ON-SCREEN HELP"
+msgid "NOTIFICATIONS POSITION"
+msgstr "POSITIE VAN DE MELDINGEN"
 
-msgid "BUTTON ICONS"
-msgstr "KNOPPICTOGRAMMEN"
+msgid "TOP RIGHT"
+msgstr "RECHTSBOVEN"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"Die van de hulp en overal waar een knop te zien is. Heeft het thema er geen, "
-"dan tonen ze waar de knop zit."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "ON-SCREEN TOETSENBORD"
+msgid "TOP LEFT"
+msgstr "LINKSBOVEN"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "TOON MAPPEN EERST"
@@ -4129,6 +4126,9 @@ msgstr "NEGEER LEADING ARTIKELEN BIJ HET SORTEREN"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Negeer 'De' en 'Een' aan het begin."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "SPELMEDIA TIJDENS SNEL SCROLLEN"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITELBALK IN DE GAME-INFO"

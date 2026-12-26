@@ -3908,14 +3908,24 @@ msgstr "切换为短按北按键呼出存档，长按南按键呼出游戏选项
 msgid "APPEARANCE"
 msgstr "外观"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "主题集"
+
+msgid "FONT SCALE"
+msgstr "字体比例"
+
+msgid "THEME FONT SCALE"
+msgstr "主题字体比例"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "全屏菜单"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3940,24 +3950,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "主题集"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "字体比例"
-
-msgid "THEME FONT SCALE"
-msgstr "主题字体比例"
-
-msgid "FULL SCREEN MENUS"
-msgstr "全屏菜单"
 
 msgid "LIST TRANSITION"
 msgstr "列表过渡动画"
@@ -3968,8 +3967,11 @@ msgstr "自动"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "游戏启动过渡动画"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "快速滚动时的游戏媒体"
+msgid "ON-SCREEN HELP"
+msgstr "显示帮助"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "虚拟键盘"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4004,19 +4006,14 @@ msgstr "图标"
 msgid "ICON AND TEXT"
 msgstr "图标和文字"
 
-msgid "ON-SCREEN HELP"
-msgstr "显示帮助"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "虚拟键盘"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "首先显示文件夹"
@@ -4026,6 +4023,9 @@ msgstr "排序时忽略前导"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "忽略开头的“The”和“A”。"
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "快速滚动时的游戏媒体"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

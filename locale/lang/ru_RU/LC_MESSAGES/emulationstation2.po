@@ -3977,14 +3977,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ВНЕШНИЙ ВИД"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "РАСПОЛОЖЕНИЕ УВЕДОМЛЕНИЙ"
+msgid "THEME SET"
+msgstr "ТЕМА"
 
-msgid "TOP RIGHT"
-msgstr "СПРАВА ВВЕРХУ"
+msgid "FONT SCALE"
+msgstr "МАСШТАБ ШРИФТОВ"
 
-msgid "TOP LEFT"
-msgstr "СЛЕВА ВВЕРХУ"
+msgid "THEME FONT SCALE"
+msgstr "МАСШТАБ ШРИФТОВ ТЕМЫ"
+
+msgid "SIZE OF THE MENUS"
+msgstr "РАЗМЕР МЕНЮ"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr "А также окон и уведомлений. Чем больше, тем удобнее касаться."
+
+msgid "FULL SCREEN MENUS"
+msgstr "ПОЛНОЭКРАННОЕ МЕНЮ"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "КНОПКИ ДОКА"
@@ -4011,24 +4021,15 @@ msgstr "СВЕТЛЫЕ С ЦВЕТНЫМИ ЗНАЧКАМИ"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "СВЕТЛЫЕ С СЕРЫМИ ЗНАЧКАМИ"
 
-msgid "THEME SET"
-msgstr "ТЕМА"
-
-msgid "SIZE OF THE MENUS"
-msgstr "РАЗМЕР МЕНЮ"
+msgid "BUTTON ICONS"
+msgstr "ЗНАЧКИ КНОПОК"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
-msgstr "А также окон и уведомлений. Чем больше, тем удобнее касаться."
-
-msgid "FONT SCALE"
-msgstr "МАСШТАБ ШРИФТОВ"
-
-msgid "THEME FONT SCALE"
-msgstr "МАСШТАБ ШРИФТОВ ТЕМЫ"
-
-msgid "FULL SCREEN MENUS"
-msgstr "ПОЛНОЭКРАННОЕ МЕНЮ"
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"В подсказках и везде, где показана кнопка. Если в теме их нет, они показывают"
+" расположение кнопки."
 
 msgid "LIST TRANSITION"
 msgstr "СТИЛЬ ПЕРЕХОДОВ"
@@ -4039,8 +4040,11 @@ msgstr "авто"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "АНИМАЦИЯ ЗАПУСКА ИГРЫ"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
+msgid "ON-SCREEN HELP"
+msgstr "ЭКРАННЫЕ ПОДСКАЗКИ"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "ЭКРАННАЯ КЛАВИАТУРА"
 
 msgid "INDICATORS"
 msgstr "ИНДИКАТОРЫ"
@@ -4075,21 +4079,14 @@ msgstr "ИКОНКА"
 msgid "ICON AND TEXT"
 msgstr "ИКОНКА И ТЕКСТ"
 
-msgid "ON-SCREEN HELP"
-msgstr "ЭКРАННЫЕ ПОДСКАЗКИ"
+msgid "NOTIFICATIONS POSITION"
+msgstr "РАСПОЛОЖЕНИЕ УВЕДОМЛЕНИЙ"
 
-msgid "BUTTON ICONS"
-msgstr "ЗНАЧКИ КНОПОК"
+msgid "TOP RIGHT"
+msgstr "СПРАВА ВВЕРХУ"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"В подсказках и везде, где показана кнопка. Если в теме их нет, они показывают"
-" расположение кнопки."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "ЭКРАННАЯ КЛАВИАТУРА"
+msgid "TOP LEFT"
+msgstr "СЛЕВА ВВЕРХУ"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ПОКАЗЫВАТЬ ПАПКИ ПЕРВЫМИ"
@@ -4099,6 +4096,9 @@ msgstr "ИГНОРИРОВАТЬ АРТИКЛЬ ПРИ СОРТИРОВКЕ"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Игнорует 'The' и 'A', если они находятся в начале."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "СТРОКА ЗАГОЛОВКА В СВЕДЕНИЯХ ОБ ИГРЕ"

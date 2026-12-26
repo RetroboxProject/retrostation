@@ -3935,14 +3935,24 @@ msgstr "Obrátit horní tlačítko (uložit) a dlouhý stisk dolního (nastaven�
 msgid "APPEARANCE"
 msgstr "VZHLED"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "VYBRANÝ MOTIV"
+
+msgid "FONT SCALE"
+msgstr "STUPNICE PÍSMA"
+
+msgid "THEME FONT SCALE"
+msgstr "STUPNICE PÍSMA TÉMATU"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "MENU PŘES CELOU OBRAZOVKU"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3967,24 +3977,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "VYBRANÝ MOTIV"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "STUPNICE PÍSMA"
-
-msgid "THEME FONT SCALE"
-msgstr "STUPNICE PÍSMA TÉMATU"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENU PŘES CELOU OBRAZOVKU"
 
 msgid "LIST TRANSITION"
 msgstr "PŘECHOD NA SEZNAM"
@@ -3995,8 +3994,11 @@ msgstr "automaticky"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "PŘECHOD PO SPUŠTĚNÍ HRY"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "HERNÍ MÉDIA PŘI RYCHLÉM POSOUVÁNÍ"
+msgid "ON-SCREEN HELP"
+msgstr "NÁPOVĚDA NA OBRAZOVCE"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "KLÁVESNICE NA OBRAZOVCE"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4031,19 +4033,14 @@ msgstr "IKONA"
 msgid "ICON AND TEXT"
 msgstr "IKONA A TEXT"
 
-msgid "ON-SCREEN HELP"
-msgstr "NÁPOVĚDA NA OBRAZOVCE"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "KLÁVESNICE NA OBRAZOVCE"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ZOBRAZIT SLOŽKY JAKO PRVNÍ"
@@ -4053,6 +4050,9 @@ msgstr "PŘI ŘAZENÍ IGNOROVAT ÚVODNÍ ČLÁNKY"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorovat slova \"The\" a \"A\", pokud jsou na začátku."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "HERNÍ MÉDIA PŘI RYCHLÉM POSOUVÁNÍ"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

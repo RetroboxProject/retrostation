@@ -3958,14 +3958,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "APARÊNCIA"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "DEFINIR TEMA"
+
+msgid "FONT SCALE"
+msgstr "ESCALA DAS FONTES"
+
+msgid "THEME FONT SCALE"
+msgstr "ESCALA DAS FONTES DO TEMA"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "MENUS EM MODO DE TELA CHEIA"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3990,24 +4000,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "DEFINIR TEMA"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "ESCALA DAS FONTES"
-
-msgid "THEME FONT SCALE"
-msgstr "ESCALA DAS FONTES DO TEMA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENUS EM MODO DE TELA CHEIA"
 
 msgid "LIST TRANSITION"
 msgstr "ESTILO DE TRANSIÇÃO PARA LISTA DE JOGO"
@@ -4018,8 +4017,11 @@ msgstr "automático"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ESTILO DE TRANSIÇÃO AO CARREGAR JOGO"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MÍDIAS DE JOGO DURANTE A ROLAGEM RÁPIDA"
+msgid "ON-SCREEN HELP"
+msgstr "AJUDA NA TELA"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "TECLADO NA TELA"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4054,19 +4056,14 @@ msgstr "ÍCONE"
 msgid "ICON AND TEXT"
 msgstr "ÍCONE E TEXTO"
 
-msgid "ON-SCREEN HELP"
-msgstr "AJUDA NA TELA"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "TECLADO NA TELA"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "EXIBIR PASTAS PRIMEIRO"
@@ -4076,6 +4073,9 @@ msgstr "IGNORAR ARTIGOS DEFINIDOS E INDEFINIDOS AO ORDENAR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignora 'O/A' e 'Um/Uma' se estiver no início do nome do jogo."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MÍDIAS DE JOGO DURANTE A ROLAGEM RÁPIDA"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

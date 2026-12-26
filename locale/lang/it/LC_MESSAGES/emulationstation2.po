@@ -3980,14 +3980,26 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ASPETTO"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "POSIZIONE DELLE NOTIFICHE"
+msgid "THEME SET"
+msgstr "TEMA SELEZIONATO"
 
-msgid "TOP RIGHT"
-msgstr "IN ALTO A DESTRA"
+msgid "FONT SCALE"
+msgstr "SCALA CARATTERI"
 
-msgid "TOP LEFT"
-msgstr "IN ALTO A SINISTRA"
+msgid "THEME FONT SCALE"
+msgstr "SCALA CARATTERI DEL TEMA"
+
+msgid "SIZE OF THE MENUS"
+msgstr "DIMENSIONE DEI MENU"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Anche quella delle finestre e delle notifiche. Più è grande, più è facile da "
+"toccare."
+
+msgid "FULL SCREEN MENUS"
+msgstr "MENU A TUTTO SCHERMO"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "PULSANTI DEL DOCK"
@@ -4014,26 +4026,15 @@ msgstr "CHIARI CON ICONE COLORATE"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "CHIARI CON ICONE GRIGIE"
 
-msgid "THEME SET"
-msgstr "TEMA SELEZIONATO"
-
-msgid "SIZE OF THE MENUS"
-msgstr "DIMENSIONE DEI MENU"
+msgid "BUTTON ICONS"
+msgstr "ICONE DEI PULSANTI"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-"Anche quella delle finestre e delle notifiche. Più è grande, più è facile da "
-"toccare."
-
-msgid "FONT SCALE"
-msgstr "SCALA CARATTERI"
-
-msgid "THEME FONT SCALE"
-msgstr "SCALA CARATTERI DEL TEMA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENU A TUTTO SCHERMO"
+"Quelle della guida e ovunque compaia un pulsante. Se il tema non ne ha, "
+"indicano la posizione del pulsante."
 
 msgid "LIST TRANSITION"
 msgstr "LISTA TRANSIZIONI"
@@ -4044,8 +4045,11 @@ msgstr "automatico"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSIZIONE AVVIO DEL GIOCO"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDIA DEI GIOCHI DURANTE SCROLLING  VELOCE"
+msgid "ON-SCREEN HELP"
+msgstr "MOSTRA AIUTO SU SCHERMO"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "MOSTRA TASTIERA SULLO SCHERMO"
 
 msgid "INDICATORS"
 msgstr "INDICATORI"
@@ -4081,21 +4085,14 @@ msgstr "ICONA"
 msgid "ICON AND TEXT"
 msgstr "ICONA E TESTO"
 
-msgid "ON-SCREEN HELP"
-msgstr "MOSTRA AIUTO SU SCHERMO"
+msgid "NOTIFICATIONS POSITION"
+msgstr "POSIZIONE DELLE NOTIFICHE"
 
-msgid "BUTTON ICONS"
-msgstr "ICONE DEI PULSANTI"
+msgid "TOP RIGHT"
+msgstr "IN ALTO A DESTRA"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"Quelle della guida e ovunque compaia un pulsante. Se il tema non ne ha, "
-"indicano la posizione del pulsante."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "MOSTRA TASTIERA SULLO SCHERMO"
+msgid "TOP LEFT"
+msgstr "IN ALTO A SINISTRA"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "MOSTRA LE CARTELLE PER PRIME"
@@ -4105,6 +4102,9 @@ msgstr "IGNORA GLI ARTICOLI DURANTE L'ORDINAMENTO"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "IGNORA 'The' e 'A' se all'inizio."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDIA DEI GIOCHI DURANTE SCROLLING  VELOCE"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DEL TITOLO NELLE INFO DEL GIOCO"

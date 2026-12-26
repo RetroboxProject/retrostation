@@ -3925,14 +3925,24 @@ msgstr "上(北)ボタン短押(ステートセーブ)、下(南)ボタン長押
 msgid "APPEARANCE"
 msgstr "外観"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "テーマ選択"
+
+msgid "FONT SCALE"
+msgstr "フォントの大きさ"
+
+msgid "THEME FONT SCALE"
+msgstr "テーマフォントの大きさ"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "メニューを全画面表示"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3957,24 +3967,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "テーマ選択"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "フォントの大きさ"
-
-msgid "THEME FONT SCALE"
-msgstr "テーマフォントの大きさ"
-
-msgid "FULL SCREEN MENUS"
-msgstr "メニューを全画面表示"
 
 msgid "LIST TRANSITION"
 msgstr "リスト画面遷移"
@@ -3985,8 +3984,11 @@ msgstr "自動"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ゲーム開始の画面遷移"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "ゲームメディアの高速スクロール表示"
+msgid "ON-SCREEN HELP"
+msgstr "オンスクリーン ヘルプ"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "スクリーンキーボードを使用"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4021,19 +4023,14 @@ msgstr "アイコン"
 msgid "ICON AND TEXT"
 msgstr "アイコンと文字"
 
-msgid "ON-SCREEN HELP"
-msgstr "オンスクリーン ヘルプ"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "スクリーンキーボードを使用"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "サブフォルダを最初に表示"
@@ -4043,6 +4040,9 @@ msgstr "ソート時に「The,a,an」を無視"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "「The」と「A」を無視してソートします"
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "ゲームメディアの高速スクロール表示"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

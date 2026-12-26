@@ -3927,14 +3927,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "APPEARANCE"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "THEME SET"
+
+msgid "FONT SCALE"
+msgstr "FONT SCALE"
+
+msgid "THEME FONT SCALE"
+msgstr "THEME FONT SCALE"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "FULL SCREEN MENUS"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3959,24 +3969,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "THEME SET"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "FONT SCALE"
-
-msgid "THEME FONT SCALE"
-msgstr "THEME FONT SCALE"
-
-msgid "FULL SCREEN MENUS"
-msgstr "FULL SCREEN MENUS"
 
 msgid "LIST TRANSITION"
 msgstr "LIST TRANSITION"
@@ -3987,8 +3986,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "GAME LAUNCH TRANSITION"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "GAME MEDIA DURING FAST SCROLLING"
+msgid "ON-SCREEN HELP"
+msgstr "ON-SCREEN HELP"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "ON-SCREEN KEYBOARD"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4023,19 +4025,14 @@ msgstr "ICON"
 msgid "ICON AND TEXT"
 msgstr "ICON AND TEXT"
 
-msgid "ON-SCREEN HELP"
-msgstr "ON-SCREEN HELP"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "ON-SCREEN KEYBOARD"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "SHOW FOLDERS FIRST"
@@ -4045,6 +4042,9 @@ msgstr "IGNORE LEADING ARTICLES WHEN SORTING"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignore 'The' and 'A' if at the start."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "GAME MEDIA DURING FAST SCROLLING"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

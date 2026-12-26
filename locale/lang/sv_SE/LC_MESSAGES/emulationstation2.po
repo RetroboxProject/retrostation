@@ -3945,14 +3945,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "UTSEENDE"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "TEMAUPPSÄTTNING"
+
+msgid "FONT SCALE"
+msgstr "FONT SKALA"
+
+msgid "THEME FONT SCALE"
+msgstr "TEMA TECKENSNITTSSKALA"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "MENYER I HELSKÄRM"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3977,24 +3987,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "TEMAUPPSÄTTNING"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "FONT SKALA"
-
-msgid "THEME FONT SCALE"
-msgstr "TEMA TECKENSNITTSSKALA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENYER I HELSKÄRM"
 
 msgid "LIST TRANSITION"
 msgstr "LISTÖVERGÅNG"
@@ -4005,8 +4004,11 @@ msgstr "bil"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ÖVERGÅNG TILL SPELSTART"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "SPELMEDIER UNDER SNABB SKROLLNING"
+msgid "ON-SCREEN HELP"
+msgstr "HJÄLP PÅ SKÄRMEN"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "TANGENTBORD PÅ SKÄRMEN"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4041,19 +4043,14 @@ msgstr "IKON"
 msgid "ICON AND TEXT"
 msgstr "IKON OCH TEXT"
 
-msgid "ON-SCREEN HELP"
-msgstr "HJÄLP PÅ SKÄRMEN"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "TANGENTBORD PÅ SKÄRMEN"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "VISA MAPPAR FÖRST"
@@ -4063,6 +4060,9 @@ msgstr "IGNORERA LEDANDE ARTIKLAR VID SORTERING"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorera \\\"The\\\" och \\\"A\\\" om de står i början."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "SPELMEDIER UNDER SNABB SKROLLNING"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

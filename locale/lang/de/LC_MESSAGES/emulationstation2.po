@@ -4018,14 +4018,26 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ERSCHEINUNGSBILD"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "POSITION DER BENACHRICHTIGUNGEN"
+msgid "THEME SET"
+msgstr "THEME-SET"
 
-msgid "TOP RIGHT"
-msgstr "OBEN RECHTS"
+msgid "FONT SCALE"
+msgstr "SCHRIFT SKALIERUNG"
 
-msgid "TOP LEFT"
-msgstr "OBEN LINKS"
+msgid "THEME FONT SCALE"
+msgstr "THEME SCHRIFTGRÖSSE"
+
+msgid "SIZE OF THE MENUS"
+msgstr "GRÖSSE DER MENÜS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Auch die der Fenster und der Benachrichtigungen. Je größer, desto leichter zu"
+" berühren."
+
+msgid "FULL SCREEN MENUS"
+msgstr "VOLLBILDMENÜS"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "SCHALTFLÄCHEN DES DOCKS"
@@ -4052,26 +4064,15 @@ msgstr "HELL MIT BUNTEN SYMBOLEN"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "HELL MIT GRAUEN SYMBOLEN"
 
-msgid "THEME SET"
-msgstr "THEME-SET"
-
-msgid "SIZE OF THE MENUS"
-msgstr "GRÖSSE DER MENÜS"
+msgid "BUTTON ICONS"
+msgstr "TASTENSYMBOLE"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-"Auch die der Fenster und der Benachrichtigungen. Je größer, desto leichter zu"
-" berühren."
-
-msgid "FONT SCALE"
-msgstr "SCHRIFT SKALIERUNG"
-
-msgid "THEME FONT SCALE"
-msgstr "THEME SCHRIFTGRÖSSE"
-
-msgid "FULL SCREEN MENUS"
-msgstr "VOLLBILDMENÜS"
+"Die der Hilfe und überall, wo eine Taste erscheint. Hat das Theme keine, "
+"zeigen sie, wo die Taste liegt."
 
 msgid "LIST TRANSITION"
 msgstr "ÜBERGANG BEI LISTEN"
@@ -4082,8 +4083,11 @@ msgstr "Auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "ÜBERGANG BEI SPIELSTART"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "SPIELEMEDIEN BEI SCHNELLEM SCROLLEN"
+msgid "ON-SCREEN HELP"
+msgstr "BILDSCHIRMHILFE"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "BILDSCHIRMTASTATUR"
 
 msgid "INDICATORS"
 msgstr "ANZEIGEN"
@@ -4120,21 +4124,14 @@ msgstr "ICON"
 msgid "ICON AND TEXT"
 msgstr "ICON UND TEXT"
 
-msgid "ON-SCREEN HELP"
-msgstr "BILDSCHIRMHILFE"
+msgid "NOTIFICATIONS POSITION"
+msgstr "POSITION DER BENACHRICHTIGUNGEN"
 
-msgid "BUTTON ICONS"
-msgstr "TASTENSYMBOLE"
+msgid "TOP RIGHT"
+msgstr "OBEN RECHTS"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"Die der Hilfe und überall, wo eine Taste erscheint. Hat das Theme keine, "
-"zeigen sie, wo die Taste liegt."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "BILDSCHIRMTASTATUR"
+msgid "TOP LEFT"
+msgstr "OBEN LINKS"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ORDNER ZUERST ANZEIGEN"
@@ -4144,6 +4141,9 @@ msgstr "VORANSTEHENDE ARTIKEL BEI DER SORTIERUNG IGNORIEREN"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Prefixe wie 'The' und 'A' bei Titelsortierung ignorieren."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "SPIELEMEDIEN BEI SCHNELLEM SCROLLEN"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITELLEISTE IN DEN SPIELINFOS"

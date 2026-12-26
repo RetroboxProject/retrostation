@@ -3965,14 +3965,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "APARIENCIA"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "TEMA ACTIVO"
+
+msgid "FONT SCALE"
+msgstr "ESCALA DE LA FUENTE"
+
+msgid "THEME FONT SCALE"
+msgstr "ESCALA DE LA FUENTE DEL TEMA"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "MENÚS A PANTALLA COMPLETA"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3997,24 +4007,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "TEMA ACTIVO"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "ESCALA DE LA FUENTE"
-
-msgid "THEME FONT SCALE"
-msgstr "ESCALA DE LA FUENTE DEL TEMA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENÚS A PANTALLA COMPLETA"
 
 msgid "LIST TRANSITION"
 msgstr "TRANSICIÓN DE LISTA"
@@ -4025,8 +4024,11 @@ msgstr "automático"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSICIÓN AL INICIAR EL JUEGO"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDIOS DEL JUEGO DURANTE EL DESPLAZAMIENTO RÁPIDO"
+msgid "ON-SCREEN HELP"
+msgstr "AYUDA EN PANTALLA"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "TECLADO EN PANTALLA"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4061,19 +4063,14 @@ msgstr "ICONO"
 msgid "ICON AND TEXT"
 msgstr "ICONO Y TEXTO"
 
-msgid "ON-SCREEN HELP"
-msgstr "AYUDA EN PANTALLA"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "TECLADO EN PANTALLA"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "MOSTRAR LAS CARPETAS PRIMERO"
@@ -4083,6 +4080,9 @@ msgstr "IGNORAR LOS ARTÍCULOS INICIALES AL ORDENAR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar «The» y «A» si aparecen al principio del título."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDIOS DEL JUEGO DURANTE EL DESPLAZAMIENTO RÁPIDO"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

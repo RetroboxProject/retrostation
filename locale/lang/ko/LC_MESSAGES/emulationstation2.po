@@ -3911,14 +3911,24 @@ msgstr "저장상태를 위해 위쪽 버튼(상태저장)을 짧게 누르고�
 msgid "APPEARANCE"
 msgstr "모양"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "테마 설정"
+
+msgid "FONT SCALE"
+msgstr "글꼴 크기조정"
+
+msgid "THEME FONT SCALE"
+msgstr "테마 글꼴 크기조정"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "전체화면 메뉴"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3943,24 +3953,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "테마 설정"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "글꼴 크기조정"
-
-msgid "THEME FONT SCALE"
-msgstr "테마 글꼴 크기조정"
-
-msgid "FULL SCREEN MENUS"
-msgstr "전체화면 메뉴"
 
 msgid "LIST TRANSITION"
 msgstr "목록 전환"
@@ -3971,8 +3970,11 @@ msgstr "자동"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "게임 실행 전환"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "빠른 스크롤 중 게임 미디어"
+msgid "ON-SCREEN HELP"
+msgstr "도움말 표시"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "화상 키보드"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4007,19 +4009,14 @@ msgstr "아이콘"
 msgid "ICON AND TEXT"
 msgstr "아이콘 및 텍스트"
 
-msgid "ON-SCREEN HELP"
-msgstr "도움말 표시"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "화상 키보드"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "폴더를 먼저 표시"
@@ -4029,6 +4026,9 @@ msgstr "정렬 시 주요 항목 무시"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "'The', 'A' 관사를 무시합니다."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "빠른 스크롤 중 게임 미디어"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

@@ -3937,14 +3937,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "GIAO DIỆN"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "THIẾT ĐẶT GIAO DIỆN"
+
+msgid "FONT SCALE"
+msgstr "TỶ LỆ PHÔNG CHỮ"
+
+msgid "THEME FONT SCALE"
+msgstr "GIAO DIỆN TỶ LỆ PHÔNG CHỮ"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "GIAO DIỆN TOÀN MÀN HÌNH"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -3969,24 +3979,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "THIẾT ĐẶT GIAO DIỆN"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "TỶ LỆ PHÔNG CHỮ"
-
-msgid "THEME FONT SCALE"
-msgstr "GIAO DIỆN TỶ LỆ PHÔNG CHỮ"
-
-msgid "FULL SCREEN MENUS"
-msgstr "GIAO DIỆN TOÀN MÀN HÌNH"
 
 msgid "LIST TRANSITION"
 msgstr "DANH SÁCH HOẠT ẢNH CHUYỂN CẢNH"
@@ -3997,8 +3996,11 @@ msgstr "tự động"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "CHUYỂN CẢNH CHẠY TRÒ CHƠI"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDIA TRÒ CHƠI KHI CUỘN NHANH"
+msgid "ON-SCREEN HELP"
+msgstr "TRỢ GIÚP TRÊN MÀN HÌNH"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "BÀN PHÍM TRÊN MÀN HÌNH"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4033,19 +4035,14 @@ msgstr "BIỂU TƯỢNG"
 msgid "ICON AND TEXT"
 msgstr "BIỂU TƯỢNG VÀ CHỮ"
 
-msgid "ON-SCREEN HELP"
-msgstr "TRỢ GIÚP TRÊN MÀN HÌNH"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "BÀN PHÍM TRÊN MÀN HÌNH"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "HIỂN THỊ THƯ MỤC TRƯỚC"
@@ -4055,6 +4052,9 @@ msgstr "BỎ QUA BÀI VIẾT HÀNG ĐẦU KHI SẮP XẾP"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Bỏ qua 'The' và 'A' nếu ở đầu."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDIA TRÒ CHƠI KHI CUỘN NHANH"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

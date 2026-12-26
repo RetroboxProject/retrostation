@@ -3981,14 +3981,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "GÖRÜNÜM"
 
-msgid "NOTIFICATIONS POSITION"
+msgid "THEME SET"
+msgstr "TEMA AYARLA"
+
+msgid "FONT SCALE"
+msgstr "YAZI TİPİ ÖLÇEĞİ"
+
+msgid "THEME FONT SCALE"
+msgstr "TEMA YAZI TİPİ ÖLÇEĞİ"
+
+msgid "SIZE OF THE MENUS"
 msgstr ""
 
-msgid "TOP RIGHT"
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
 msgstr ""
 
-msgid "TOP LEFT"
-msgstr ""
+msgid "FULL SCREEN MENUS"
+msgstr "TAM EKRAN MENÜLER"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr ""
@@ -4013,24 +4023,13 @@ msgstr ""
 msgid "LIGHT WITH GRAY ICONS"
 msgstr ""
 
-msgid "THEME SET"
-msgstr "TEMA AYARLA"
-
-msgid "SIZE OF THE MENUS"
+msgid "BUTTON ICONS"
 msgstr ""
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-
-msgid "FONT SCALE"
-msgstr "YAZI TİPİ ÖLÇEĞİ"
-
-msgid "THEME FONT SCALE"
-msgstr "TEMA YAZI TİPİ ÖLÇEĞİ"
-
-msgid "FULL SCREEN MENUS"
-msgstr "TAM EKRAN MENÜLER"
 
 msgid "LIST TRANSITION"
 msgstr "GEÇİŞLERİ SIRALA"
@@ -4043,8 +4042,11 @@ msgstr "OTOMATİK"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "OYUN BAŞLATICI GEÇİŞİ"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "HIZLI KAYDIRMA SIRASINDA OYUN MEDYALARI"
+msgid "ON-SCREEN HELP"
+msgstr "YARDIMI GÖSTER"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "EKRAN KLAVYESİ"
 
 msgid "INDICATORS"
 msgstr ""
@@ -4079,19 +4081,14 @@ msgstr "SİMGE"
 msgid "ICON AND TEXT"
 msgstr "SİMGE VE METİN"
 
-msgid "ON-SCREEN HELP"
-msgstr "YARDIMI GÖSTER"
-
-msgid "BUTTON ICONS"
+msgid "NOTIFICATIONS POSITION"
 msgstr ""
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
+msgid "TOP RIGHT"
 msgstr ""
 
-msgid "ON-SCREEN KEYBOARD"
-msgstr "EKRAN KLAVYESİ"
+msgid "TOP LEFT"
+msgstr ""
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "KLASÖRLERİ ÖNCE GÖSTER"
@@ -4101,6 +4098,9 @@ msgstr "SIRALAMADA ÖNCÜ MAKALELERİ YOKSAY"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Açılışta 'The' ve 'A' yı görmezden gel."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "HIZLI KAYDIRMA SIRASINDA OYUN MEDYALARI"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""

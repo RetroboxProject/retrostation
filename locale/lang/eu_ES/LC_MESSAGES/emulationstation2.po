@@ -3995,14 +3995,26 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ITXURA"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "JAKINARAZPENEN KOKAPENA"
+msgid "THEME SET"
+msgstr "GAI-MULTZOA"
 
-msgid "TOP RIGHT"
-msgstr "GOIAN ESKUINEAN"
+msgid "FONT SCALE"
+msgstr "LETRA-TAMAINA"
 
-msgid "TOP LEFT"
-msgstr "GOIAN EZKERREAN"
+msgid "THEME FONT SCALE"
+msgstr "GAIAREN LETRA-TAMAINA"
+
+msgid "SIZE OF THE MENUS"
+msgstr "MENUEN TAMAINA"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"Leihoena eta jakinarazpenena ere bai. Zenbat eta handiagoa, orduan eta "
+"errazago ukitzen da."
+
+msgid "FULL SCREEN MENUS"
+msgstr "PANTAILA OSOKO MENUAK"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "DOCKEKO BOTOIAK"
@@ -4029,26 +4041,15 @@ msgstr "ARGIAK IKONO KOLORETSUEKIN"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "ARGIAK IKONO GRISEKIN"
 
-msgid "THEME SET"
-msgstr "GAI-MULTZOA"
-
-msgid "SIZE OF THE MENUS"
-msgstr "MENUEN TAMAINA"
+msgid "BUTTON ICONS"
+msgstr "BOTOIEN IKONOAK"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-"Leihoena eta jakinarazpenena ere bai. Zenbat eta handiagoa, orduan eta "
-"errazago ukitzen da."
-
-msgid "FONT SCALE"
-msgstr "LETRA-TAMAINA"
-
-msgid "THEME FONT SCALE"
-msgstr "GAIAREN LETRA-TAMAINA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "PANTAILA OSOKO MENUAK"
+"Laguntzakoak eta botoi bat agertzen den edozein lekutakoak. Gaiak ez badu, "
+"botoiaren kokapena erakusten dute."
 
 msgid "LIST TRANSITION"
 msgstr "ZERRENDAREN TRANTSIZIOA"
@@ -4059,8 +4060,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "JOKOA ABIARAZTEKO TRANTSIZIOA"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "JOKOAREN MULTIMEDIA KORRITZE AZKARREAN"
+msgid "ON-SCREEN HELP"
+msgstr "PANTAILAKO LAGUNTZA"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "PANTAILAKO TEKLATUA"
 
 msgid "INDICATORS"
 msgstr "ADIERAZLEAK"
@@ -4096,21 +4100,14 @@ msgstr "IKONOA"
 msgid "ICON AND TEXT"
 msgstr "IKONOA ETA TESTUA"
 
-msgid "ON-SCREEN HELP"
-msgstr "PANTAILAKO LAGUNTZA"
+msgid "NOTIFICATIONS POSITION"
+msgstr "JAKINARAZPENEN KOKAPENA"
 
-msgid "BUTTON ICONS"
-msgstr "BOTOIEN IKONOAK"
+msgid "TOP RIGHT"
+msgstr "GOIAN ESKUINEAN"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"Laguntzakoak eta botoi bat agertzen den edozein lekutakoak. Gaiak ez badu, "
-"botoiaren kokapena erakusten dute."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "PANTAILAKO TEKLATUA"
+msgid "TOP LEFT"
+msgstr "GOIAN EZKERREAN"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "ERAKUTSI KARPETAK LEHENIK"
@@ -4120,6 +4117,9 @@ msgstr "BAZTERTU HASIERAKO ARTIKULUAK ORDENATZEAN"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Baztertu 'The' eta 'A' hasieran badaude."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "JOKOAREN MULTIMEDIA KORRITZE AZKARREAN"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITULU-BARRA JOKOAREN INFORMAZIOAN"

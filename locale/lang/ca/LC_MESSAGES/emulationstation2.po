@@ -3998,14 +3998,26 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "ASPECTE"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "POSICIÓ DE LES NOTIFICACIONS"
+msgid "THEME SET"
+msgstr "TEMA ESTABLERT"
 
-msgid "TOP RIGHT"
-msgstr "A DALT A LA DRETA"
+msgid "FONT SCALE"
+msgstr "MIDA DE FONT"
 
-msgid "TOP LEFT"
-msgstr "A DALT A L'ESQUERRA"
+msgid "THEME FONT SCALE"
+msgstr "MIDA DE FONT DEL TEMA"
+
+msgid "SIZE OF THE MENUS"
+msgstr "MIDA DELS MENÚS"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr ""
+"També la de les finestres i les notificacions. Com més gran, més fàcil de "
+"tocar."
+
+msgid "FULL SCREEN MENUS"
+msgstr "MENÚS DE PANTALLA COMPLETA"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "BOTONS DEL DOCK"
@@ -4032,26 +4044,15 @@ msgstr "CLARS AMB ICONES DE COLORS"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "CLARS AMB ICONES GRISES"
 
-msgid "THEME SET"
-msgstr "TEMA ESTABLERT"
-
-msgid "SIZE OF THE MENUS"
-msgstr "MIDA DELS MENÚS"
+msgid "BUTTON ICONS"
+msgstr "ICONES DELS BOTONS"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
 msgstr ""
-"També la de les finestres i les notificacions. Com més gran, més fàcil de "
-"tocar."
-
-msgid "FONT SCALE"
-msgstr "MIDA DE FONT"
-
-msgid "THEME FONT SCALE"
-msgstr "MIDA DE FONT DEL TEMA"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENÚS DE PANTALLA COMPLETA"
+"Les de l'ajuda i les de qualsevol lloc on surti un botó. Si el tema no en té,"
+" indiquen la posició del botó."
 
 msgid "LIST TRANSITION"
 msgstr "TRANSICIÓ ENTRE LLISTES"
@@ -4062,8 +4063,11 @@ msgstr "automàtic"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "TRANSICIÓ AL INICIAR UN JOC"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "CONTINGUTS DE JOC DURANT EL DESPLAÇAMENT RÀPID"
+msgid "ON-SCREEN HELP"
+msgstr "AJUDA EN PANTALLA"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "TECLAT EN PANTALLA"
 
 msgid "INDICATORS"
 msgstr "INDICADORS"
@@ -4099,21 +4103,14 @@ msgstr "ICONA"
 msgid "ICON AND TEXT"
 msgstr "ICONA I TEXT"
 
-msgid "ON-SCREEN HELP"
-msgstr "AJUDA EN PANTALLA"
+msgid "NOTIFICATIONS POSITION"
+msgstr "POSICIÓ DE LES NOTIFICACIONS"
 
-msgid "BUTTON ICONS"
-msgstr "ICONES DELS BOTONS"
+msgid "TOP RIGHT"
+msgstr "A DALT A LA DRETA"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"Les de l'ajuda i les de qualsevol lloc on surti un botó. Si el tema no en té,"
-" indiquen la posició del botó."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "TECLAT EN PANTALLA"
+msgid "TOP LEFT"
+msgstr "A DALT A L'ESQUERRA"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "MOSTRAR CARPETES PRIMER"
@@ -4123,6 +4120,9 @@ msgstr "IGNORAR ARTICLES DETERMINATS A L'ORDENAR"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Ignorar 'El' i 'Un' al principi del nom."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "CONTINGUTS DE JOC DURANT EL DESPLAÇAMENT RÀPID"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DE TÍTOL A LA INFO DEL JOC"

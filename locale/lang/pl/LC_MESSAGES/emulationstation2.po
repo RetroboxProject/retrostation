@@ -3982,14 +3982,24 @@ msgstr ""
 msgid "APPEARANCE"
 msgstr "WYGLĄD"
 
-msgid "NOTIFICATIONS POSITION"
-msgstr "POŁOŻENIE POWIADOMIEŃ"
+msgid "THEME SET"
+msgstr "WYBRANY MOTYW"
 
-msgid "TOP RIGHT"
-msgstr "W PRAWYM GÓRNYM ROGU"
+msgid "FONT SCALE"
+msgstr "SKALA CZCIONKI"
 
-msgid "TOP LEFT"
-msgstr "W LEWYM GÓRNYM ROGU"
+msgid "THEME FONT SCALE"
+msgstr "SKALA CZCIONKI MOTYWU"
+
+msgid "SIZE OF THE MENUS"
+msgstr "ROZMIAR MENU"
+
+msgid ""
+"With their windows and the notifications. The larger, the easier to touch."
+msgstr "Także okien i powiadomień. Im większy, tym łatwiej dotykać."
+
+msgid "FULL SCREEN MENUS"
+msgstr "MENU PEŁNOEKRANOWE"
 
 msgid "BUTTONS OF THE DOCK"
 msgstr "PRZYCISKI DOKU"
@@ -4016,24 +4026,15 @@ msgstr "JASNE Z KOLOROWYMI IKONAMI"
 msgid "LIGHT WITH GRAY ICONS"
 msgstr "JASNE Z SZARYMI IKONAMI"
 
-msgid "THEME SET"
-msgstr "WYBRANY MOTYW"
-
-msgid "SIZE OF THE MENUS"
-msgstr "ROZMIAR MENU"
+msgid "BUTTON ICONS"
+msgstr "IKONY PRZYCISKÓW"
 
 msgid ""
-"With their windows and the notifications. The larger, the easier to touch."
-msgstr "Także okien i powiadomień. Im większy, tym łatwiej dotykać."
-
-msgid "FONT SCALE"
-msgstr "SKALA CZCIONKI"
-
-msgid "THEME FONT SCALE"
-msgstr "SKALA CZCIONKI MOTYWU"
-
-msgid "FULL SCREEN MENUS"
-msgstr "MENU PEŁNOEKRANOWE"
+"The ones of the help, and wherever a button is shown. If the theme has none, "
+"they show where the button is."
+msgstr ""
+"Te w pomocy i wszędzie, gdzie widać przycisk. Jeśli motyw ich nie ma, "
+"pokazują położenie przycisku."
 
 msgid "LIST TRANSITION"
 msgstr "PRZEJŚCIE LISTY"
@@ -4044,8 +4045,11 @@ msgstr "auto"
 msgid "GAME LAUNCH TRANSITION"
 msgstr "PRZEJŚCIE ROZRUCHU GRY"
 
-msgid "GAME MEDIA DURING FAST SCROLLING"
-msgstr "MEDIA GRY PODCZAS SZYBKIEGO PRZEWIJANIA"
+msgid "ON-SCREEN HELP"
+msgstr "POMOC NA EKRANIE"
+
+msgid "ON-SCREEN KEYBOARD"
+msgstr "KLAWIATURA EKRANOWA"
 
 msgid "INDICATORS"
 msgstr "WSKAŹNIKI"
@@ -4080,21 +4084,14 @@ msgstr "IKONA"
 msgid "ICON AND TEXT"
 msgstr "IKONA I TEKST"
 
-msgid "ON-SCREEN HELP"
-msgstr "POMOC NA EKRANIE"
+msgid "NOTIFICATIONS POSITION"
+msgstr "POŁOŻENIE POWIADOMIEŃ"
 
-msgid "BUTTON ICONS"
-msgstr "IKONY PRZYCISKÓW"
+msgid "TOP RIGHT"
+msgstr "W PRAWYM GÓRNYM ROGU"
 
-msgid ""
-"The ones of the help, and wherever a button is shown. If the theme has none, "
-"they show where the button is."
-msgstr ""
-"Te w pomocy i wszędzie, gdzie widać przycisk. Jeśli motyw ich nie ma, "
-"pokazują położenie przycisku."
-
-msgid "ON-SCREEN KEYBOARD"
-msgstr "KLAWIATURA EKRANOWA"
+msgid "TOP LEFT"
+msgstr "W LEWYM GÓRNYM ROGU"
 
 msgid "SHOW FOLDERS FIRST"
 msgstr "POKAŻ NAJPIERW FOLDERY"
@@ -4104,6 +4101,9 @@ msgstr "IGNORUJ WIODĄCE PRZEDIMKI PODCZAS SORTOWANIA"
 
 msgid "Ignore 'The' and 'A' if at the start."
 msgstr "Zignoruj „The” i „A”, jeśli na początku."
+
+msgid "GAME MEDIA DURING FAST SCROLLING"
+msgstr "MEDIA GRY PODCZAS SZYBKIEGO PRZEWIJANIA"
 
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "PASEK TYTUŁU W INFORMACJACH O GRZE"
