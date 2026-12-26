@@ -354,7 +354,7 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 
 unsigned int WallpaperView::automaticColor()
 {
-	return lightScheme() ? 0xE6E9EEFF : 0x000000FF;
+	return lightScheme() ? 0xE6E9EEFF : 0x0A0D14FF;
 }
 
 bool WallpaperView::lightColor(const std::string& id)
@@ -372,13 +372,13 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0, 0, width, height, color != nullptr ? color->light : base, color != nullptr ? color->dark : base, true);
 
-	// The shapes fade across the screen: the brightest in the middle, darker towards the sides (within limits). They are lighter
-	// than the page, and see-through like the original; over a light color that was chosen, darker, as white would not be seen
+	// The shapes fade across the screen, from the middle to the sides, and they are see-through like the original: lighter than the
+	// page, or darker if it is a light one. Over the automatic color, that has a touch of blue, they are blue
 	unsigned int middleTint = (blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x98, sideTint = (blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x46;
-	if (light && color == nullptr)
+	if (color == nullptr)
 	{
-		middleTint = 0xFFFFFF60;
-		sideTint = 0xFFFFFF90;
+		middleTint = light ? 0x5C7CB010 : 0x7C9CD820;
+		sideTint = light ? 0x5C7CB01C : 0x7C9CD812;
 	}
 	else if (light)
 	{

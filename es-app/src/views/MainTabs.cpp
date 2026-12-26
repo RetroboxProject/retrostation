@@ -293,7 +293,7 @@ std::string sectionTransitionStyle()
 
 void drawEdgeFades(float width, float height, bool light)
 {
-	const unsigned int rgb = light ? 0xE6E9EE00 : 0x00000000;
+	const unsigned int rgb = light ? 0xE6E9EE00 : 0x0A0D1400;
 
 	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
 	const float fade = height * 0.20f;
