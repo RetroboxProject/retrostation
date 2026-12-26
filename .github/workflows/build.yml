@@ -1,10 +1,10 @@
 name: Build packages
 
 # Builds retrostation (.deb and .rpm, amd64 and arm64 each) on the two latest Ubuntu
-# LTS, the two latest stable Debian and the two latest Fedora, and a tarball with an AppImage
-# for the rest of the distributions, smoke-tests each one in a clean container and publishes
-# them. It also builds the Android APKs (arm64 and armhf: arm64-v8a and armeabi-v7a), always
-# release builds, signed.
+# LTS, the two latest stable Debian and the two latest Fedora, smoke-tests each one in a clean
+# container and publishes them. It also builds the Android APKs (arm64 and armhf: arm64-v8a and
+# armeabi-v7a), always release builds, signed. The rest of the distributions have the tarball of
+# retrobox-core, whose workflow builds this too (packaging/build-component.sh).
 #
 # * a push to master publishes the continuous pre-release (tag "continuous", made
 #   again on each push): version <last release>.<UTC timestamp>, which installs
@@ -194,7 +194,6 @@ jobs:
           path: |
             dist/*.deb
             dist/*.rpm
-            dist/*.tar.gz
           if-no-files-found: error
 
   # Install each package in a clean container, which proves that its
@@ -229,11 +228,10 @@ jobs:
       - name: Install and check
         env:
           GLOB: ${{ matrix.glob }}
-          SMOKE: ${{ matrix.kind == 'tarball' && 'smoke-tarball' || 'smoke' }}
           EXPECT_SCREENSCRAPER: ${{ needs.resolve.outputs.screenscraper }}
         run: |
           file="$(find pkg -name "${GLOB}" | head -n1)"
-          bash tests/"${SMOKE}".sh "${file}"
+          bash tests/smoke.sh "${file}"
 
   # The APKs, one per ABI: arm64 (arm64-v8a, the Switch and any current phone) and armhf (armeabi-v7a, 32 bit
   # systems). Always release builds, signed (the key of the repository, or one made for the build).

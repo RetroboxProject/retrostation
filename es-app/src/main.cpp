@@ -107,7 +107,7 @@ bool parseArgs(int argc, char* argv[])
 		{
 			exe[len] = '\0';
 
-			// In an AppImage (packaging/build-tarball.sh) the program is in a mount of its own: its files are next to the image
+			// In an AppImage (packaging/build-component.sh) the program is in a mount of its own: its files are next to the image
 			const char* mount = getenv("APPDIR");
 			const char* image = getenv("APPIMAGE");
 			const bool isImage = mount != nullptr && image != nullptr && Utils::String::startsWith(exe, mount);

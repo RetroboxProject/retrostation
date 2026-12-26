@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# Build the tarball from a built checkout, for the distributions without a
-# package: retrostation-<version>-<amd64|arm64>.tar.gz.
+# Build the component of retrobox-core from a built checkout: DIR/emulationstation/,
+# which goes in its components/ folder (in the tarball it makes of all of Retrobox, for
+# the distributions without a package, or in a checkout).
 #
-#   packaging/build-tarball.sh SRC OUTDIR
+#   packaging/build-component.sh SRC DIR
 #
 # Environment: PKG_VERSION  the version (see build-deb.sh)
 #
-# It is a component of Retrobox (retrobox --install-component), so it holds one
-# folder, emulationstation/: the same files as the packages, but the program is
-# an AppImage with its libraries and the plugins of VLC (the resources are next
-# to it, where retrobox-core and the overlay read them too). It runs with the
-# glibc it was built with or a later one: build it on an old distribution.
+# It has the same files as the packages, but the program is an AppImage with its
+# libraries and the plugins of VLC (the resources are next to it, where retrobox-core
+# and the overlay read them too). It runs with the glibc it was built with or a later
+# one: build it on an old distribution.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd -P)"
 # shellcheck source=packaging/common.sh
 . "${HERE}/common.sh"
 
-SRC="${1:?usage: build-tarball.sh SRC OUTDIR}"
-OUTDIR="${2:?usage: build-tarball.sh SRC OUTDIR}"
+SRC="${1:?usage: build-component.sh SRC DIR}"
+OUTDIR="${2:?usage: build-component.sh SRC DIR}"
 SRC="$(cd "${SRC}" >/dev/null 2>&1 && pwd -P)"
 mkdir -p "${OUTDIR}"
 OUTDIR="$(cd "${OUTDIR}" >/dev/null 2>&1 && pwd -P)"
@@ -41,8 +41,9 @@ VLC_PLUGINS=(
 WORK="$(mktemp -d)"
 trap 'rm -rf "${WORK}"' EXIT
 "${HERE}/stage.sh" "${SRC}" "${WORK}/stage"
-mv "${WORK}/stage${INSTALL_ROOT}" "${WORK}/emulationstation"
-ROOT="${WORK}/emulationstation"
+ROOT="${OUTDIR}/emulationstation"
+rm -rf "${ROOT}"
+mv "${WORK}/stage${INSTALL_ROOT}" "${ROOT}"
 mv "${WORK}/stage/usr/share/doc/${PKG_NAME}" "${ROOT}/doc"
 mkdir "${ROOT}/bin"
 for link in "${BIN_LINKS[@]}"; do ln -s ../emulationstation "${ROOT}/bin/${link##*/}"; done
@@ -80,8 +81,4 @@ chmod +x "${WORK}/linuxdeploy"
         --desktop-file retrostation.desktop --icon-file retrostation.svg --output appimage > linuxdeploy.log 2>&1
 ) || { tail -n 40 "${WORK}/linuxdeploy.log" >&2; exit 1; }
 install -m 755 "${WORK}/program" "${ROOT}/emulationstation"
-
-# --- the tarball --------------------------------------------------------------
-OUT="${OUTDIR}/${PKG_NAME}-${PKG_VERSION}-${ARCH}.tar.gz"
-tar --sort=name --owner=0 --group=0 --numeric-owner -C "${WORK}" -czf "${OUT}" emulationstation
-echo "build-tarball.sh: built ${OUT} ($(du -h "${OUT}" | cut -f1))"
+echo "build-component.sh: built ${ROOT} (version ${PKG_VERSION})"

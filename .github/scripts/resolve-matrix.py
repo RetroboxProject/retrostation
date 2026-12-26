@@ -10,9 +10,7 @@ Releases come from endoflife.date and only count once their release date has
 passed and their container image exists, so a release announced but not yet on
 the registries is skipped and the previous ones are used instead.
 
-Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64). The tarball, for
-the distributions without a package, is built on the older Debian: it runs with its glibc
-or a later one.
+Every distribution gets two targets: amd64 (x86_64) and arm64 (aarch64).
 
 With RELEASED_ASSETS (the names of the files of a release, one per line), only the
 distributions that it has no package for: the ones that came out after it.
@@ -192,8 +190,6 @@ def main():
         include += targets(f"debian-{e['cycle']}", debian_image(e), "deb", end)
     labels.append("Debian " + " / ".join(str(e["cycle"]) for e in reversed(debian)))
 
-    include += targets("tarball", debian_image(debian[-1]), "tarball", "-{arch}.tar.gz")
-
     ubuntu = pick(
         [e for e in released(fetch("ubuntu")) if e.get("lts") is True],
         2,
@@ -212,7 +208,7 @@ def main():
 
     assets = os.environ.get("RELEASED_ASSETS", "").split()
     if assets:
-        include = [t for t in include if t["kind"] != "tarball" and not matching(assets, t["glob"])]
+        include = [t for t in include if not matching(assets, t["glob"])]
         missing = " ".join(t["name"] for t in include)
         labels.append(f"only what the release lacks: {missing or 'nothing'}")
 
