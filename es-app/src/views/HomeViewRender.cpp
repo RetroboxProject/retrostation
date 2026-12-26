@@ -36,7 +36,7 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 
 	hand(hour * PI / 6, radius * 0.5f, std::max(2.0f, radius * 0.07f), color);
 	hand(minute * PI / 30, radius * 0.75f, std::max(1.5f, radius * 0.05f), color);
-	hand(local.tm_sec * PI / 30, radius * 0.85f, std::max(1.0f, radius * 0.02f), (color & 0xFFFFFF00) | 0x90);
+	hand(local.tm_sec * PI / 30, radius * 0.85f, std::max(1.0f, radius * 0.02f), withAlpha(color, 0x90));
 
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(cx - radius * 0.04f, cy - radius * 0.04f, radius * 0.08f, radius * 0.08f, color);
@@ -53,7 +53,7 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	if (view.initial)
 	{
 		Renderer::setMatrix(tileTrans);
-		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), faint(0x18), radius);
+		drawPanel(view.initial->getPosition().x(), view.initial->getPosition().y(), view.initial->getSize().x(), view.initial->getSize().y(), faintText(0x18), radius);
 		view.initial->setColor(textColor);
 		view.initial->render(tileTrans);
 	}
@@ -66,7 +66,7 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	{
 		Renderer::setMatrix(tileTrans);
 		Renderer::enableRoundCornerStencil(inset, inset, w - 2 * inset, h - 2 * inset, radius);
-		const unsigned int dark = 0x101010F0;
+		const unsigned int dark = withAlpha(Palette::NIGHT, 0xF0);
 		if (name)
 			Renderer::drawRect(inset, titleY - edge * 0.5f, w - 2 * inset, h - inset - titleY + edge * 0.5f, dark, dark);
 		if (view.mark) // (it begins outside of the tile, which cuts it: only its last corner is its own)
@@ -165,7 +165,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	// (a clear widget has no fill: only its volume is seen, over the wallpaper)
 	drawShadow(inset, inset, w - 2 * inset, h - 2 * inset, radius);
 	if (!tileIsClear(tile))
-		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faint(lightScheme() ? 0x1C : 0x14), radius);
+		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faintText(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
 	const bool showsRunning = !view.idle && (tile.kind == HomeLayout::Kind::NowPlaying || tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue);
@@ -234,7 +234,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	{
 		bool strong = marked || (editing && selected);
 		Renderer::setMatrix(tileTrans);
-		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : faint(0x60), uiLine(), radius);
+		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : faintText(0x60), uiLine(), radius);
 	}
 
 	// a tile that was just chosen (touched) lights up and fades
@@ -282,7 +282,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 				slotTrans.translate(Vector3f(x, y, 0));
 				Renderer::setMatrix(slotTrans);
 				const float inset = cell * 0.03f;
-				drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, faint(lightScheme() ? 0x18 : 0x20), uiRadius());
+				drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, faintText(lightScheme() ? 0x18 : 0x20), uiRadius());
 			}
 			continue;
 		}
@@ -320,7 +320,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		Transform4x4f cellTrans = trans;
 		cellTrans.translate(Vector3f(x, y, 0));
 		Renderer::setMatrix(cellTrans);
-		drawPanel(inset, inset, cell - 2 * inset, cell - 2 * inset, faint(lightScheme() ? 0x0C : 0x0A), uiRadius());
+		drawPanel(inset, inset, cell - 2 * inset, cell - 2 * inset, faintText(lightScheme() ? 0x0C : 0x0A), uiRadius());
 		drawOutline(inset, inset, cell - 2 * inset, cell - 2 * inset, theme->Text.color, uiLine(), uiRadius());
 	}
 
@@ -389,7 +389,7 @@ void HomeView::render(const Transform4x4f& parentTrans)
 
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
+	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::NIGHT);
 
 	// the wallpaper chosen for Home (by default, a composition of the colors of the menu)
 	mWallpaper->render(trans);
@@ -452,28 +452,23 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 	mTrashIcon->render(trans);
 }
 
-static const unsigned int DOCK_DARK = 0x2A2B32C0, DOCK_LIGHT = 0xFCFCFEC0;
-
 // The colors of a button of the dock: the one of its circle and the one of its icon. Each has its own of the palette, in the same
 // tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "dark-color", or "light-color" in a light theme)
 static std::pair<unsigned int, unsigned int> dockColors(int dock, const std::string& style)
 {
-	// (with the one that it is over a dark circle, where all of them have the same lightness)
-	static const std::pair<const char*, unsigned int> colors[] = {
-		{ "royal-blue", 0x5BA3FEFF }, { "spring-green", 0x4CC76CFF }, { "neon-magenta", 0xDE72ECFF },
-		{ "electric-violet", 0xA685FEFF }, { "vivid-orange", 0xFD9330FF }, { "vivid-red", 0xFB6061FF } };
-	const unsigned int color = imagoColor(colors[dock % 6].first)->dark;
+	static const char* const colors[] = { "royal-blue", "spring-green", "neon-magenta", "electric-violet", "vivid-orange", "vivid-red" };
+	const ImagoColor* color = imagoColor(colors[dock % 6]);
 
 	if (style == "light-color")
-		return { DOCK_LIGHT, color };
+		return { Palette::DISC.light, color->ink(true) };
 	if (style == "light-gray")
-		return { DOCK_LIGHT, 0x44474FFF };
+		return { Palette::DISC.light, imagoColor("slate-gray")->ink(true) };
 	if (style == "dark-white")
-		return { DOCK_DARK, 0xFFFFFFFF };
+		return { Palette::DISC.dark, 0xFFFFFFFF };
 	if (style == "dark-color")
-		return { DOCK_DARK, colors[dock % 6].second };
+		return { Palette::DISC.dark, color->ink(false) };
 
-	return { color, 0xFFFFFFFF };
+	return { color->dark, 0xFFFFFFFF };
 }
 
 void HomeView::renderDock(const Transform4x4f& trans)
@@ -513,7 +508,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		// the circle is lighter under the mouse (or darker, if it is a light one), and more when it is pressed
 		const auto colors = dockColors(i, style);
 		mDockDisc[variant]->setPosition(cx, cy);
-		mDockDisc[variant]->setColorShift(colors.first == DOCK_LIGHT ? Renderer::mixColors(DOCK_LIGHT, 0x000000FF, 0.2f * mDockLight[i]) : lighter(colors.first, 0.4f * mDockLight[i]));
+		mDockDisc[variant]->setColorShift(colors.first == Palette::DISC.light ? Renderer::mixColors(colors.first, 0x000000FF, 0.2f * mDockLight[i]) : lighter(colors.first, 0.4f * mDockLight[i]));
 		mDockDisc[variant]->render(trans);
 
 		// light and shade over the circle

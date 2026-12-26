@@ -1,5 +1,5 @@
 #include "views/Wallpaper.h"
-#include "views/ImagoPalette.h"
+#include "views/Palette.h"
 #include "views/MainTabs.h"
 #ifdef __ANDROID__
 #include "AndroidApps.h"
@@ -354,7 +354,7 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 
 unsigned int WallpaperView::automaticColor()
 {
-	return lightScheme() ? 0xE6E9EEFF : 0x0A0D14FF;
+	return Palette::BACKGROUND.of(lightScheme());
 }
 
 bool WallpaperView::lightColor(const std::string& id)
@@ -374,16 +374,16 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 
 	// The shapes fade across the screen, from the middle to the sides, and they are see-through like the original: lighter than the
 	// page, or darker if it is a light one. Over the automatic color, that has a touch of blue, they are blue
-	unsigned int middleTint = (blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x98, sideTint = (blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x46;
+	unsigned int middleTint = withAlpha(blendRgb(base, 255, 0.19f), 0x98), sideTint = withAlpha(blendRgb(base, 255, 0.19f), 0x46);
 	if (color == nullptr)
 	{
-		middleTint = light ? 0x5C7CB010 : 0x7C9CD820;
-		sideTint = light ? 0x5C7CB01C : 0x7C9CD812;
+		middleTint = Palette::SHAPES_MIDDLE.of(light);
+		sideTint = Palette::SHAPES_SIDE.of(light);
 	}
 	else if (light)
 	{
-		middleTint = (blendRgb(base, 0, 0.05f) & 0xFFFFFF00) | 0x52;
-		sideTint = (blendRgb(base, 0, 0.10f) & 0xFFFFFF00) | 0x76;
+		middleTint = withAlpha(blendRgb(base, 0, 0.05f), 0x52);
+		sideTint = withAlpha(blendRgb(base, 0, 0.10f), 0x76);
 	}
 
 	WallpaperPatterns::render(trans, Settings::getInstance()->getString("WallpaperPattern"), width, height, middleTint, sideTint);

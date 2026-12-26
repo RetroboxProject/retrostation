@@ -1,5 +1,6 @@
 #include "views/StatusBar.h"
 #include "views/MainTabs.h"
+#include "views/Palette.h"
 
 #include "Settings.h"
 #include "UiMetrics.h"
@@ -21,8 +22,6 @@ namespace
 {
 	// the same whatever the theme: light text on dark menus and dark on light ones
 	unsigned int statusColor(bool light) { return statusTextColor(light); }
-	unsigned int activityColor(bool light) { return light ? 0x2563D8FF : 0x8DB4FFFF; }
-	unsigned int hotkeyColor(bool light) { return light ? 0xC83C3CFF : 0xFF9B9BFF; }
 
 	// The overlay's status line (retrobox-overlay, src/ui/panel.rs), in the fractions of its unit
 	const float OVERLAY_FONT = 0.0183f;   // FONT_SIZE_SMALL
@@ -133,8 +132,8 @@ void StatusBar::update(int deltaTime)
 		mBatteryIcon->setBaseColor(color);
 		mNetwork->setColorShift(color);
 		mPads->setColorShift(color);
-		mPads->setActivityColor(activityColor(light));
-		mPads->setHotkeyColor(hotkeyColor(light));
+		mPads->setActivityColor(Palette::PAD_ACTIVE.of(light));
+		mPads->setHotkeyColor(Palette::PAD_HOTKEY.of(light));
 		mElapsed = 1000;
 		mLayoutKey = -1;
 	}

@@ -1,5 +1,6 @@
 #include <chrono>
 #include "views/MainTabs.h"
+#include "views/Palette.h"
 #include "views/ViewController.h"
 
 #include "renderers/Renderer.h"
@@ -38,10 +39,10 @@ unsigned int menuSelectionTextColor()
 	unsigned int text = (background & 0xFF) >= 0x80 ? theme->Text.selectedColor : theme->Text.color;
 
 	// over the dark base the views are drawn on
-	if (fabsf(luma(background, 0x101010FF) - luma(text, 0x101010FF)) >= 0.35f)
+	if (fabsf(luma(background, Palette::NIGHT) - luma(text, Palette::NIGHT)) >= 0.35f)
 		return text;
 
-	return luma(background, 0x101010FF) > 0.5f ? 0x000000FF : 0xFFFFFFFF;
+	return luma(background, Palette::NIGHT) > 0.5f ? 0x000000FF : 0xFFFFFFFF;
 }
 
 unsigned int menuPanelColor()
@@ -51,7 +52,7 @@ unsigned int menuPanelColor()
 
 unsigned int faintText(unsigned int alpha)
 {
-	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
+	return withAlpha(ThemeData::getMenuTheme()->Text.color, alpha);
 }
 
 // Light when the background of the menus is lighter than the text drawn on it. Going by the text alone was wrong for a theme
@@ -68,7 +69,7 @@ bool lightScreen()
 
 unsigned int statusTextColor(bool light)
 {
-	return light ? 0x2E2E2EFF : 0xF0F0F0FF;
+	return Palette::STATUS.of(light);
 }
 
 // a part of the height, but never sharper than what a panel of that height can have
@@ -293,7 +294,7 @@ std::string sectionTransitionStyle()
 
 void drawEdgeFades(float width, float height, bool light)
 {
-	const unsigned int rgb = light ? 0xE6E9EE00 : 0x0A0D1400;
+	const unsigned int rgb = withAlpha(Palette::BACKGROUND.of(light), 0);
 
 	// the same at both edges: a soft ramp (it eases out) that never gets to opaque
 	const float fade = height * 0.20f;

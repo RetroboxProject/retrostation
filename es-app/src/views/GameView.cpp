@@ -14,6 +14,7 @@
 #include "resources/TextureResource.h"
 #include <cstdlib>
 #include "views/MainTabs.h"
+#include "views/Palette.h"
 #include "guis/GuiAchievementsPage.h"
 #include "views/SystemView.h"
 #include "views/ViewController.h"
@@ -62,11 +63,6 @@ namespace
 
 		std::string year = date.substr(0, 4);
 		return year == "0000" || date.compare(0, 8, "19700101") == 0 ? "" : year; // (the editor writes that day when there is none)
-	}
-
-	unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
-	{
-		return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
 	}
 }
 
@@ -904,7 +900,7 @@ void GameView::renderActions(const Transform4x4f& trans)
 	// it has when it is not
 	// green to play, orange to go on with the game that is open (it is the same button)
 	const bool resuming = !mInfo || isOpenGame();
-	const unsigned int color = resuming ? 0xE0820AFF : 0x2E9E4AFF;
+	const unsigned int color = imagoColor(resuming ? "vivid-orange" : "spring-green")->dark;
 	drawButton(mWindow, trans, resumeRect(), focus ? color : withAlpha(color, 0xC0), focus);
 
 	mResumeText->setColor(0xFFFFFFFF);
@@ -924,8 +920,8 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		bool focus = enabled && mFocus == Focus::Icons && mIcon == i;
 		const bool marked = i == 1 && favorite;
 
-		// a favorite is all of dark yellow, with a white glyph
-		const unsigned int color = marked ? (focus ? 0xF0A820FF : 0xE09A18FF) : enabled ? buttonFill(focus ? 1.0f : 0.0f) : faintText(0x14);
+		// a favorite is all of yellow, with a white glyph
+		const unsigned int color = marked ? imagoColor("sun-yellow")->dark : enabled ? buttonFill(focus ? 1.0f : 0.0f) : faintText(0x14);
 		drawButton(mWindow, trans, r, color, focus, true);
 
 		// the icons are pictures (white, tinted), centered on the circle by their own shape: the glyphs of a font
@@ -1075,7 +1071,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 	if (mBlur != nullptr)
 	{
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010FF);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::NIGHT);
 		mBlur->render(trans);
 		Renderer::setMatrix(trans);
 		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000070);

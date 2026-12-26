@@ -3,7 +3,7 @@
 
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
-#include "views/ImagoPalette.h"
+#include "views/Palette.h"
 #include "views/MainTabs.h"
 #include "UiMetrics.h"
 #include "views/ViewController.h"
@@ -320,7 +320,7 @@ void StatsView::rebuild()
 
 	panel(0, _("MOST PLAYED"));
 	for (int r = 0; r < rows && r < (int)byTime.size(); r++)
-		line(0, r, byTime[r].game->getName(), duration(byTime[r].seconds), (float)byTime[r].seconds / (float)byTime[0].seconds, imagoColor("aquamarine")->dark);
+		line(0, r, byTime[r].game->getName(), duration(byTime[r].seconds), (float)byTime[r].seconds / (float)byTime[0].seconds, imagoColor("aquamarine")->ink(lightScheme()));
 
 	panel(1, _("RECENTLY PLAYED"));
 	for (int r = 0; r < rows && r < (int)byDate.size(); r++)
@@ -330,13 +330,13 @@ void StatsView::rebuild()
 	{
 		panel(2, _("TIME BY SYSTEM"));
 		for (int r = 0; r < rows && r < (int)bySystem.size(); r++)
-			line(2, r, bySystem[r].system->getFullName(), duration(bySystem[r].seconds), (float)bySystem[r].seconds / (float)bySystem[0].seconds, imagoColor("neon-magenta")->dark);
+			line(2, r, bySystem[r].system->getFullName(), duration(bySystem[r].seconds), (float)bySystem[r].seconds / (float)bySystem[0].seconds, imagoColor("neon-magenta")->ink(lightScheme()));
 	}
 	else
 	{
 		panel(2, _("MOST LAUNCHED"));
 		for (int r = 0; r < rows && r < (int)byPlays.size(); r++)
-			line(2, r, byPlays[r].game->getName(), std::to_string(byPlays[r].plays) + "x", (float)byPlays[r].plays / (float)byPlays[0].plays, imagoColor("neon-magenta")->dark);
+			line(2, r, byPlays[r].game->getName(), std::to_string(byPlays[r].plays) + "x", (float)byPlays[r].plays / (float)byPlays[0].plays, imagoColor("neon-magenta")->ink(lightScheme()));
 	}
 
 	if (games.empty())

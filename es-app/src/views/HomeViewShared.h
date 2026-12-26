@@ -23,7 +23,7 @@
 #include "guis/GuiTileArtPicker.h"
 #include "guis/GuiSideMenu.h"
 #include "scrapers/TileArtScrape.h"
-#include "views/ImagoPalette.h"
+#include "views/Palette.h"
 #include "views/WallpaperPatterns.h"
 #include "Paths.h"
 #include "views/UIModeController.h"
@@ -56,18 +56,6 @@
 #include <string>
 
 static const float PI = 3.14159265f;
-
-// What is laid over the page to make a surface: the color of the text, faint (so white over a dark page, and
-// dark over a light one)
-inline unsigned int faint(unsigned int alpha)
-{
-	return (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (alpha & 0xFF);
-}
-
-inline unsigned int withAlpha(unsigned int rgba, unsigned int alpha)
-{
-	return (rgba & 0xFFFFFF00) | (alpha & 0xFF);
-}
 
 // A finger on a tile for this long lifts it; on an empty place for this long, it begins the editing of the tiles
 static const int LIFT_MS = 280;

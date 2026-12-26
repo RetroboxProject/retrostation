@@ -155,7 +155,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		const int extra = mColorMode ? WALLPAPER_EXTRA : TILE_EXTRA;
 		const bool check = mColorMode && i == count + WALLPAPER_EXTRA;
 		const bool clear = !mColorMode && i == 1; // (none: a glass that shows the wallpaper)
-		unsigned int color = i < extra ? (mColorMode ? WallpaperView::automaticColor() : clear ? 0xFFFFFF38 : (widgetColor(kind) != 0 ? widgetColor(kind) : 0x2A2F3AFF)) : check ? menuSelectionColor() : mColorMode ? colors[i - extra].middle() : colors[i - extra].dark; // (the background is the whole gradient)
+		unsigned int color = i < extra ? (mColorMode ? WallpaperView::automaticColor() : clear ? 0xFFFFFF38 : (widgetColor(kind) != 0 ? widgetColor(kind) : imagoColor("black")->light)) : check ? menuSelectionColor() : mColorMode ? colors[i - extra].middle() : colors[i - extra].dark; // (the background is the whole gradient)
 
 		Renderer::setMatrix(up);
 		drawShadow(x, y, w, h, radius);

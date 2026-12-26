@@ -14,6 +14,7 @@
 #include "utils/Platform.h"
 #include "utils/StringUtil.h"
 #include "views/MainTabs.h"
+#include "views/Palette.h"
 
 #include <SDL_keyboard.h>
 #include <SDL_keycode.h>
@@ -154,7 +155,7 @@ public:
 	{
 		Transform4x4f trans = parentTrans * getTransform();
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x101010F0);
+		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), withAlpha(Palette::NIGHT, 0xF0));
 
 		GuiComponent::renderChildren(trans);
 	}
