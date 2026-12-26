@@ -23,6 +23,11 @@ static bool hasController()
 	return InputManager::getInstance()->getNumJoysticks() > 0;
 }
 
+static bool hasBluetooth()
+{
+	return ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH);
+}
+
 void GuiControllerWait::openIfNeeded(Window* window)
 {
 	if (hasController() || !Settings::getInstance()->getBool("AskForController"))
@@ -48,7 +53,7 @@ void GuiControllerWait::openIfLost(Window* window)
 }
 
 GuiControllerWait::GuiControllerWait(Window* window, bool atStart)
-	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/controller_setup.svg", _("Connect a controller")), mSinceScan(SCAN_TIME)
+	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/controller_setup.svg", _("Connect a controller")), mBluetooth(hasBluetooth()), mSinceScan(SCAN_TIME)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	addChild(&mMessage);
@@ -58,19 +63,17 @@ GuiControllerWait::GuiControllerWait(Window* window, bool atStart)
 // What there is to go on with instead of a controller: it may be connected while this is on the screen
 void GuiControllerWait::updateHint()
 {
-	const int others = (InputManager::hasKeyboard() ? 1 : 0) | (SDL_GetNumTouchDevices() > 0 ? 2 : 0);
-	if (others == mOthers)
+	const int offered = (InputManager::hasKeyboard() ? 1 : 0) | (SDL_GetNumTouchDevices() > 0 ? 2 : 0) | (mBluetooth ? 4 : 0);
+	if (offered == mOffered)
 		return;
 
-	mOthers = others;
+	mOffered = offered;
 
 	std::string hint;
-#ifndef __ANDROID__
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
+	if (offered & 4)
 		hint = _("The Bluetooth ones are paired by themselves: put them in pairing mode");
-#endif
-	if (others != 0)
-		hint += (hint.empty() ? "" : "\n") + (others & 2 ? _("Or touch the screen to go on without one") : _("Or press any key to go on without one"));
+	if (offered & 3)
+		hint += (hint.empty() ? "" : "\n") + (offered & 2 ? _("Or touch the screen to go on without one") : _("Or press any key to go on without one"));
 	mMessage.setHint(hint);
 }
 
@@ -88,14 +91,15 @@ bool GuiControllerWait::onMouseClick(int button, bool pressed, int x, int y)
 }
 
 // The same search as the one of the menu, again and again while someone may be looking. The bluetooth of the system may take a
-// while to be there
+// while to be there, and its adapter may come and go
 void GuiControllerWait::pairControllers()
 {
 	if (mSinceScan < SCAN_TIME || ThreadedBluetooth::isRunning() || mWindow->isScreenSaverRendering())
 		return;
 
 	mSinceScan = 0;
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BLUETOOTH))
+	mBluetooth = hasBluetooth();
+	if (mBluetooth)
 		ThreadedBluetooth::start(mWindow);
 }
 
@@ -127,8 +131,8 @@ void GuiControllerWait::update(int deltaTime)
 	mClosing = hasController();
 	if (!mClosing)
 	{
-		updateHint();
 		pairControllers();
+		updateHint();
 	}
 }
 

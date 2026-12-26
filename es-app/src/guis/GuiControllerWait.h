@@ -34,7 +34,8 @@ private:
 	const bool mAtStart;
 
 	PageMessage mMessage;
-	int mOthers = -1; // what there is instead: 1 a keyboard, 2 a touch screen
+	bool mBluetooth; // there is an adapter, and BlueZ to use it
+	int mOffered = -1; // what the hint talks about: 1 a keyboard, 2 a touch screen, 4 the bluetooth
 
 	int mSinceCheck = 0;
 	int mSinceScan;

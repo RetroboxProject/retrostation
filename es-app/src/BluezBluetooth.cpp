@@ -8,8 +8,8 @@
 #include <cctype>
 #include <cstdint>
 #include <cstdlib>
+#include <filesystem>
 #include <thread>
-#include <unistd.h>
 
 namespace Bluez
 {
@@ -612,8 +612,10 @@ namespace Bluez
 
 	bool isAvailable()
 	{
-		// (without it bluetoothd does not even start, and asking for it takes a while to fail)
-		if (access("/sys/class/bluetooth", F_OK) != 0)
+		// (the kernel has the folder with no adapter too, and it is empty then: asking BlueZ would only start it, or take a while
+		// to fail)
+		std::error_code error;
+		if (std::filesystem::directory_iterator("/sys/class/bluetooth", error) == std::filesystem::directory_iterator())
 			return false;
 
 		Bus bus;
