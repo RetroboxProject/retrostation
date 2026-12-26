@@ -263,7 +263,7 @@ void HomeView::relayoutDock()
 	// (menuIcons, the same element that carries the icons of the main menu: the names are the ones of
 	// themeNames); they are drawn in white, to be tinted
 	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/settings-3-fill.svg", ":/icons/retrobox-shut-down.svg" };
+	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/retrobox-settings.svg", ":/icons/retrobox-shut-down.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
@@ -644,7 +644,7 @@ void HomeView::relayoutTiles(bool reuse)
 				break;
 			}
 
-			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), ":/icons/play-large-line.svg", app);
+			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), ":/icons/play-large-fill.svg", app);
 
 			mMarqueeMs = 0;
 			break;

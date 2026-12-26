@@ -1906,7 +1906,7 @@ void GuiMenu::openSystemSettings()
 	addSystemSoundSettings(s, true);
 
 	s->addGroup(_("TIME AND LANGUAGE"));
-	s->addEntry(_("DATE AND TIME"), true, [window] { openDateSettings(window); }, ":/icons/calendar-fill.svg");
+	s->addEntry(_("DATE AND TIME"), true, [window] { openDateSettings(window); }, ":/icons/retrobox-calendar.svg");
 	addSystemLanguageSettings(s);
 
 	s->addGroup(_("HARDWARE"));

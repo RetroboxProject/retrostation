@@ -118,13 +118,13 @@ void GuiSaveState::loadGrid()
 		});
 
 
-	mGrid->add(_("START NEW GAME"), ":/icons/add-circle-line.svg", SaveStateItem(mRepository->getDefaultNewGameSaveState()));
+	mGrid->add(_("START NEW GAME"), ":/icons/add-circle-fill.svg", SaveStateItem(mRepository->getDefaultNewGameSaveState()));
 
 	if (mRepository->supportsAutoSave() && mGame->getCurrentGameSetting("autosave") == "1")
 	{
 		auto autoSave = std::find_if(states.cbegin(), states.cend(), [](SaveState* x) { return x->slot == -1; });
 		if (autoSave == states.cend())
-			mGrid->add(_("START NEW AUTO SAVE"), ":/icons/add-circle-line.svg", SaveStateItem(mRepository->getDefaultAutoSaveSaveState()));
+			mGrid->add(_("START NEW AUTO SAVE"), ":/icons/add-circle-fill.svg", SaveStateItem(mRepository->getDefaultAutoSaveSaveState()));
 	}
 
 	for (auto item : states)

@@ -6,7 +6,7 @@
 #include "watchers/NetworkStateWatcher.h"
 
 // (read at once: what is on the screen all the time cannot be gone while another picture is read)
-NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mDirty(true), mPlanemodeIcon(":/icons/signal-wifi-off-line.svg")
+NetworkIconComponent::NetworkIconComponent(Window* window) : ImageComponent(window, true), mDirty(true), mPlanemodeIcon(":/icons/signal-wifi-off-fill.svg")
 {	
 	setVisible(false);
 

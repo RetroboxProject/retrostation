@@ -95,7 +95,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				GuiImageViewer::showPdf(window, game->getMetadata(MetaDataId::Manual));
 				close();
-			}, ":/icons/book-open-line.svg");
+			}, ":/icons/book-2-fill.svg");
 		}
 
 		if (hasMagazine)
@@ -104,7 +104,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				GuiImageViewer::showPdf(window, game->getMetadata(MetaDataId::Magazine));
 				close();
-			}, ":/icons/newspaper-line.svg");
+			}, ":/icons/newspaper-fill.svg");
 		}
 
 		if (hasMap)
@@ -114,7 +114,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				auto imagePath = game->getMetadata(MetaDataId::Map);
 				GuiImageViewer::showImage(window, imagePath, Utils::FileSystem::getLowerExtension(imagePath) != ".pdf");
 				close();
-			}, ":/icons/map-2-line.svg");
+			}, ":/icons/map-2-fill.svg");
 		}
 
 		if (hasVideo)
@@ -124,7 +124,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				auto imagePath = game->getMetadata(MetaDataId::Video);
 				GuiVideoViewer::playVideo(mWindow, imagePath);
 				close();
-			}, ":/icons/film-line.svg");
+			}, ":/icons/film-fill.svg");
 		}
 
 		if (hasAlternateMedias)
@@ -134,7 +134,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				auto imageList = game->getSourceFileData()->getFileMedias();
 				GuiImageViewer::showImages(mWindow, imageList);
 				close();
-			}, ":/icons/multi-image-line.svg");
+			}, ":/icons/image-fill.svg");
 		}
 
 		if (hasCheevos)
@@ -154,7 +154,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				{
 					GuiAchievementsPage::show(window, game);
 					close();
-				}, ":/icons/trophy-line.svg", false, true);
+				}, ":/icons/trophy-fill.svg", false, true);
 			}
 			else
 			{
@@ -162,7 +162,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				{
 					GuiAchievementsPage::show(window, game);
 					close();
-				}, ":/icons/trophy-line.svg");
+				}, ":/icons/trophy-fill.svg");
 			}
 		}
 	}
@@ -194,7 +194,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				close();
 			},
 				_("NO"), nullptr));
-		}, isMarkedApp ? ":/icons/arrow-go-back-line.svg" : ":/icons/delete-bin-line.svg");
+		}, isMarkedApp ? ":/icons/arrow-go-back-line.svg" : ":/icons/delete-bin-fill.svg");
 	};
 
 	if (game->getType() == GAME)
@@ -208,7 +208,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				FileData* g = game;
 				this->close();
 				ViewController::get()->showGameInfo(g);
-			}, ":/icons/information-line.svg");
+			}, ":/icons/information-fill.svg");
 		}
 
 		if (!isApp && SaveStateRepository::isEnabled(game))
@@ -233,7 +233,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				// RomM: sync first
 				if (!GuiRommSaves::syncBeforeChoice(w, g, open))
 					open();
-			}, ":/icons/save-3-line.svg");
+			}, ":/icons/save-3-fill.svg");
 		}
 		else if (!hasInfo)
 		{
@@ -241,7 +241,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				ViewController::get()->launch(game);
 				this->close();
-			}, ":/icons/play-large-line.svg");
+			}, ":/icons/play-large-fill.svg");
 		}
 
 		if (!isApp && game->isNetplaySupported())
@@ -275,7 +275,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					msgBox->addInputTextConfigRow(_("VIEWER PASSWORD"), "global.netplay.spectatepassword", false);
 					mWindow->pushGui(msgBox);
 					close();
-				}, ":/icons/team-line.svg");
+				}, ":/icons/team-fill.svg");
 		}
 
 		SystemData* all = SystemData::getSystem("all");
@@ -311,7 +311,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				Window* window = mWindow;
 				close();
 				GuiRommDownload::downloadThenRun(window, game, [window] { window->displayNotificationMessage(_("GAME DOWNLOADED")); });
-			}, ":/icons/download-2-line.svg");
+			}, ":/icons/download-2-fill.svg");
 		}
 		else if (!isApp)
 			addDeletion();
@@ -381,7 +381,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			for (const bool isIn : { false, true })
 			{
 				if (game->getFavorite() == isIn)
-					addToggle("Favorites", _("FAVORITES"), isIn, isIn ? ":/icons/star-off-line.svg" : ":/icons/star-line.svg");
+					addToggle("Favorites", _("FAVORITES"), isIn, isIn ? ":/icons/star-off-line.svg" : ":/icons/star-fill.svg");
 
 				if (!isIn && addToCollectionCount > 1)
 				{
@@ -413,7 +413,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 						mWindow->pushGui(msgBox);
 					//	close();
-					}, ":/icons/folder-add-line.svg");
+					}, ":/icons/folder-add-fill.svg");
 				}
 
 				for (auto customCollection : CollectionSystemManager::get()->getCustomCollectionSystems())
@@ -423,13 +423,13 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 					const std::string name = customCollection.first;
 					if (CollectionSystemManager::get()->inInCustomCollection(game, name) == isIn && (isIn || addToCollectionCount <= 1))
-						addToggle(name, Utils::String::toUpper(name), isIn, isIn ? ":/icons/folder-reduce-line.svg" : ":/icons/folder-add-line.svg");
+						addToggle(name, Utils::String::toUpper(name), isIn, isIn ? ":/icons/folder-reduce-fill.svg" : ":/icons/folder-add-fill.svg");
 				}
 			}
 		}
 
 		if (isCustomCollection)
-			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGameOptions::deleteCollection, this), ":/icons/delete-bin-line.svg");
+			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGameOptions::deleteCollection, this), ":/icons/delete-bin-fill.svg");
 	}
 
 	bool fromPlaceholder = game->isPlaceHolder();
@@ -450,7 +450,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				HomeView::pinShortcut(mWindow, game->getSourceFileData());
 				close();
-			}, ":/icons/pushpin-line.svg");
+			}, ":/icons/pushpin-fill.svg");
 
 		// (the apps have no game to find: they are given an icon and a banner)
 		if (isApp)
@@ -461,7 +461,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				FileData* target = game;
 				close();
 				TileArtScrape::scrapeApp(window, target, [target] { ViewController::get()->onFileChanged(target, FILE_METADATA_CHANGED); });
-			}, ":/icons/camera-line.svg");
+			}, ":/icons/camera-fill.svg");
 		else
 			mMenu.addEntry(_("SCRAPE"), false, [this, game]
 			{
@@ -486,12 +486,12 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				});
 
 				close();
-			}, ":/icons/camera-line.svg");
+			}, ":/icons/camera-fill.svg");
 
 		if (game->getType() == FOLDER)
-			mMenu.addEntry(_("EDIT FOLDER METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-line.svg");
+			mMenu.addEntry(_("EDIT FOLDER METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-fill.svg");
 		else
-			mMenu.addEntry(_("EDIT THIS GAME'S METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-line.svg");
+			mMenu.addEntry(_("EDIT THIS GAME'S METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-fill.svg");
 
 		if (game->getType() != FOLDER && game->getSourceFileData()->getSystem()->hasConfiguration())
 		{
@@ -500,7 +500,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			{
 				GuiMenu::popGameConfigurationGui(mWindow, game);
 				close();
-			}, ":/icons/equalizer-line.svg");
+			}, ":/icons/equalizer-fill.svg");
 		}
 
 		if (!isApp && ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
@@ -511,7 +511,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				{
 					GuiMenu::editKeyboardMappings(mWindow, game, true);
 					close();
-				}, ":/icons/keyboard-box-line.svg");
+				}, ":/icons/keyboard-box-fill.svg");
 			}
 			else if (game->isFeatureSupported(EmulatorFeatures::Features::padTokeyboard))
 			{
@@ -519,7 +519,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				{
 					GuiMenu::editKeyboardMappings(mWindow, game, true);
 					close();
-				}, ":/icons/keyboard-box-line.svg");
+				}, ":/icons/keyboard-box-fill.svg");
 			}
 		}
 
@@ -535,7 +535,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE INFO OF THE APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 					else
 						close();
-				}, ":/icons/information-line.svg");
+				}, ":/icons/information-fill.svg");
 
 				// the app becomes a game of the library (system "androidapps") and leaves the drawer; to bring it back, the
 				// game is deleted from its list (that does not uninstall it)
@@ -557,7 +557,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				target->setMetadata(MetaDataId::Hidden, target->getHidden() ? "false" : "true");
 				updateGamelist(target->getSystem());
 				close();
-			}, game->getHidden() ? ":/icons/eye-line.svg" : ":/icons/eye-off-line.svg");
+			}, game->getHidden() ? ":/icons/eye-fill.svg" : ":/icons/eye-off-fill.svg");
 
 #ifdef __ANDROID__
 			if (isInstalledApp)
@@ -576,7 +576,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE UNINSTALLED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 					else
 						close();
-				}, ":/icons/delete-bin-line.svg");
+				}, ":/icons/delete-bin-fill.svg");
 			}
 #endif
 			addDeletion();
@@ -588,7 +588,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		{
 			GuiMenu::editKeyboardMappings(mWindow, game, false);
 			close();
-		}, ":/icons/keyboard-box-line.svg");
+		}, ":/icons/keyboard-box-fill.svg");
 	}
 
 	layout();

@@ -88,7 +88,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			{
 				simpleView->moveToRandomGame();
 				delete this;
-			}, ":/icons/dice-line.svg");
+			}, ":/icons/dice-fill.svg");
 		}
 		
 		if (!fromPlaceholder)
@@ -163,7 +163,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 		if (sysOptions->hasConfiguration())
 		{
 			mMenu.addGroup(Utils::String::toUpper(sysOptions->getFullName()));
-			mMenu.addEntry(_("EMULATOR AND OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); }, ":/icons/equalizer-line.svg");
+			mMenu.addEntry(_("EMULATOR AND OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); }, ":/icons/equalizer-fill.svg");
 
 			const bool ofGame = file->hasKeyboardMapping();
 			if (ApiSystem::hasLauncherSettings() && (ofGame || srcSystem->getKeyboardMapping().isValid()))
@@ -173,7 +173,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 						GuiMenu::editKeyboardMappings(mWindow, file, false);
 					else
 						GuiMenu::editKeyboardMappings(mWindow, srcSystem, false);
-				}, ":/icons/keyboard-box-line.svg");
+				}, ":/icons/keyboard-box-fill.svg");
 		}
 	}
 
@@ -197,12 +197,12 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			else 
 				mMenu.addGroup(_("CUSTOM COLLECTION"));
 
-			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGamelistOptions::deleteCollection, this), ":/icons/delete-bin-line.svg");
+			mMenu.addEntry(_("DELETE COLLECTION"), false, std::bind(&GuiGamelistOptions::deleteCollection, this), ":/icons/delete-bin-fill.svg");
 		}
 		else if ((!mSystem->isCollection() || mSystem->getName() == "all") && mSystem->getIndex(false) != nullptr)
 		{
 			mMenu.addGroup(_("COLLECTION"));
-			mMenu.addEntry(_("CREATE NEW DYNAMIC COLLECTION"), false, std::bind(&GuiGamelistOptions::createNewCollectionFilter, this), ":/icons/folder-add-line.svg");
+			mMenu.addEntry(_("CREATE NEW DYNAMIC COLLECTION"), false, std::bind(&GuiGamelistOptions::createNewCollectionFilter, this), ":/icons/folder-add-fill.svg");
 		}
 	}
 
@@ -248,12 +248,12 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			mMenu.addGroup(_("VIEW OPTIONS"));
 
 			if (showViewStyle)
-				mMenu.addWithLabel(_("GAMELIST VIEW STYLE"), mViewMode, nullptr, ":/icons/layout-grid-line.svg");
+				mMenu.addWithLabel(_("GAMELIST VIEW STYLE"), mViewMode, nullptr, ":/icons/layout-grid-fill.svg");
 
 			mMenu.addEntry(_("VIEW CUSTOMIZATION"), true, [this, system]()
 			{
 				GuiMenu::openThemeConfiguration(mWindow, this, nullptr, system);
-			}, ":/icons/palette-line.svg");
+			}, ":/icons/palette-fill.svg");
 		}
 	}
 
@@ -282,7 +282,7 @@ void GuiGamelistOptions::addTextFilterToMenu()
 			mSystem->deleteIndex();
 			mFiltersChanged = true;
 			delete this;
-		}, ":/icons/filter-off-line.svg");
+		}, ":/icons/filter-off-fill.svg");
 	}
 
 	ComponentListRow row;

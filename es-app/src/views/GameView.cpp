@@ -632,7 +632,7 @@ void GameView::openOptions()
 			GameView* self = this;
 			s->close();
 			self->editMetadata();
-		}, ":/icons/edit-line.svg");
+		}, ":/icons/edit-fill.svg");
 
 	if (!mInfo || isOpenGame())
 		s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
@@ -640,7 +640,7 @@ void GameView::openOptions()
 			GameView* self = this;
 			s->close();
 			self->askClose();
-		}, ":/icons/close-circle-line.svg");
+		}, ":/icons/close-circle-fill.svg");
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
@@ -928,7 +928,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 		// have their own space above and below and never sit at the center of it
 		if (mIconImages[i] == nullptr)
 		{
-			static const char* const files[] = { ":/icons/book-open-fill.svg", ":/icons/star-fill.svg", ":/icons/trophy-fill.svg" };
+			static const char* const files[] = { ":/icons/book-2-fill.svg", ":/icons/star-fill.svg", ":/icons/trophy-fill.svg" };
 
 			mIconImages[i].reset(new ImageComponent(mWindow));
 			mIconImages[i]->setImage(files[i]);

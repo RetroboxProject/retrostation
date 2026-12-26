@@ -44,7 +44,7 @@ GuiSystemSetup::GuiSystemSetup(Window* window, const std::string& language) : Gu
 		});
 	});
 
-	if (const auto zones = GuiMenu::addTimezones(window, this, ":/icons/global-line.svg"))
+	if (const auto zones = GuiMenu::addTimezones(window, this, ":/icons/global-fill.svg"))
 		zones->setSelectedChangedCallback([window](const std::string& zone)
 		{
 			const auto result = ApiSystem::getInstance()->setSystemTimezone(zone);
@@ -53,7 +53,7 @@ GuiSystemSetup::GuiSystemSetup(Window* window, const std::string& language) : Gu
 		});
 
 	mDate = newValue();
-	addWithLabel(_("DATE AND TIME"), mDate, false, [window] { GuiMenu::openDateSettings(window, false); }, ":/icons/calendar-fill.svg");
+	addWithLabel(_("DATE AND TIME"), mDate, false, [window] { GuiMenu::openDateSettings(window, false); }, ":/icons/retrobox-calendar.svg");
 
 #if defined(HAVE_NETWORKMANAGER)
 	if (NetworkManager::isAvailable())

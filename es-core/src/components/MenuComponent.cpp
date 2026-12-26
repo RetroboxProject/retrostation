@@ -24,10 +24,10 @@ static std::string defaultMenuIcon(const std::string& name)
 {
 	static const std::map<std::string, std::string> icons =
 	{
-		{ "iconGame", ":/icons/play-large-line.svg" }, { "iconGames", ":/icons/dice-line.svg" },
-		{ "iconControllers", ":/icons/retrobox-gamepad.svg" }, { "iconUI", ":/icons/palette-line.svg" }, { "iconSound", ":/icons/volume-up-line.svg" },
-		{ "iconNetwork", ":/icons/signal-wifi-fill.svg" }, { "iconAdvanced", ":/icons/book-open-line.svg" }, { "iconScraper", ":/icons/camera-line.svg" },
-		{ "iconAccounts", ":/icons/at-line.svg" }, { "iconUpdates", ":/icons/loop-right-line.svg" }, { "iconSystem", ":/icons/settings-3-fill.svg" }, { "iconDevice", ":/icons/computer-fill.svg" },
+		{ "iconGame", ":/icons/play-large-fill.svg" }, { "iconGames", ":/icons/dice-fill.svg" },
+		{ "iconControllers", ":/icons/retrobox-gamepad.svg" }, { "iconUI", ":/icons/palette-fill.svg" }, { "iconSound", ":/icons/volume-up-fill.svg" },
+		{ "iconNetwork", ":/icons/signal-wifi-fill.svg" }, { "iconAdvanced", ":/icons/book-2-fill.svg" }, { "iconScraper", ":/icons/camera-fill.svg" },
+		{ "iconAccounts", ":/icons/at-line.svg" }, { "iconUpdates", ":/icons/loop-right-line.svg" }, { "iconSystem", ":/icons/retrobox-settings.svg" }, { "iconDevice", ":/icons/computer-line.svg" },
 		{ "iconQuit", ":/icons/retrobox-log-out.svg" }, { "iconShutdown", ":/icons/retrobox-shut-down.svg" }, { "iconFastShutdown", ":/icons/retrobox-shut-down.svg" }, { "iconRestart", ":/icons/restart-line.svg" },
 		{ "iconAndroid", ":/icons/simpleicons-android.svg" }
 	};

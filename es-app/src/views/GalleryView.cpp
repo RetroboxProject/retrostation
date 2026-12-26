@@ -487,8 +487,8 @@ void GalleryView::openMenu()
 		return;
 
 	auto menu = new GuiSideMenu(mWindow, mEntries[mSelected].name);
-	menu->addEntry(_("OPEN"), [this] { open(); }, ":/icons/image-line.svg");
-	menu->addEntry(_("DELETE"), [this] { confirmDelete(); }, ":/icons/delete-bin-line.svg");
+	menu->addEntry(_("OPEN"), [this] { open(); }, ":/icons/image-fill.svg");
+	menu->addEntry(_("DELETE"), [this] { confirmDelete(); }, ":/icons/delete-bin-fill.svg");
 	menu->open();
 }
 
@@ -580,7 +580,7 @@ void GalleryView::openOptions()
 	auto s = new GuiSettings(mWindow, _("SCREENSHOTS"), "", nullptr, true);
 
 	s->addGroup(_("LOOK"));
-	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true, nullptr, ":/icons/stack-line.svg");
+	s->addOptionList(_("GROUP BY"), { { _("NONE"), "none" }, { _("GAME"), "game" }, { _("DATE"), "date" } }, "GalleryGroup", true, nullptr, ":/icons/stack-fill.svg");
 
 	s->onFinalize([this]
 	{
@@ -595,7 +595,7 @@ void GalleryView::openOptions()
 			GalleryView* self = this;
 			s->close();
 			self->openCalendar();
-		}, ":/icons/calendar-line.svg");
+		}, ":/icons/retrobox-calendar.svg");
 	}
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);

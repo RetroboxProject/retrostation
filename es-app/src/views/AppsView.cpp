@@ -578,14 +578,14 @@ void AppsView::openOptions()
 		if (runner->hasConfiguration())
 		{
 			s->addGroup(_("OPTIONS"));
-			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); }, ":/icons/equalizer-line.svg");
+			s->addEntry(_("RUNNER OPTIONS"), true, [this, runner] { GuiMenu::popSystemConfigurationGui(mWindow, runner); }, ":/icons/equalizer-fill.svg");
 		}
 	}
 
 	s->addGroup(_("LOOK"));
 
 	// the apps that were hidden from the drawer (each one is hidden or shown in its own menu, holding A)
-	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); }, ":/icons/eye-line.svg");
+	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); }, ":/icons/eye-fill.svg");
 
 	// the order of the drawer (on Android the starts of an app are not counted yet, so those two orders are not offered there)
 	{
@@ -610,7 +610,7 @@ void AppsView::openOptions()
 		Settings::getInstance()->saveFile();
 		self->relayout();
 		self->scrollTo(0, true);
-	}, mList ? ":/icons/grid-line.svg" : ":/icons/list-unordered.svg");
+	}, mList ? ":/icons/grid-fill.svg" : ":/icons/list-unordered.svg");
 
 	// how many apps are in a row of the grid
 	std::vector<std::pair<std::string, std::string>> columnValues;
@@ -618,7 +618,7 @@ void AppsView::openOptions()
 	for (int n = 2; n <= 10; n++)
 		columnValues.push_back(std::make_pair(std::to_string(n), std::to_string(n)));
 
-	s->addOptionList(_("COLUMNS OF THE GRID"), columnValues, "AppsColumns", true, nullptr, ":/icons/layout-column-line.svg");
+	s->addOptionList(_("COLUMNS OF THE GRID"), columnValues, "AppsColumns", true, nullptr, ":/icons/layout-column-fill.svg");
 
 	s->onFinalize([this]
 	{

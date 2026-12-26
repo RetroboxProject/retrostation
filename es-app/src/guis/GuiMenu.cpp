@@ -520,7 +520,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
                                               delete s;
                                               reopen();
                                           },
-                                          ":/icons/skip-forward-line.svg");
+                                          ":/icons/skip-forward-fill.svg");
 
                     // A streamed track has no file to keep in the favorites
                     if (!AudioManager::getInstance()->isStreaming())
@@ -573,7 +573,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
                                                       reopen();
                                                   }
                                               },
-                                              ":/icons/star-line.svg");
+                                              ":/icons/star-fill.svg");
                         }
                     }
                 }
@@ -592,7 +592,7 @@ void GuiMenu::addQuickAccessEntries(GuiSettings* s, Window* window, const std::f
 					});
 				delete s;
 
-			}, ":/icons/slideshow-line.svg", true);
+			}, ":/icons/slideshow-fill.svg", true);
 #endif
 }
 
