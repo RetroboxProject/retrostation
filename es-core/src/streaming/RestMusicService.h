@@ -6,7 +6,7 @@
 
 // A batocera service serving a local REST API on 127.0.0.1, the subset of go-librespot's that ES needs :
 // /status, /auth/code, /library/playlists and /player/{play,pause,resume,next,prev,volume},
-// plus /player/queue and /player/skipto for the control center.
+// plus /player/queue and /player/skipto.
 // batocera-musicd (radio, plex) serves it.
 class RestMusicService : public MusicService
 {

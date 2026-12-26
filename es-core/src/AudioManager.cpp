@@ -705,7 +705,7 @@ void AudioManager::playSong(const std::string& song)
 			setSongName(artist.empty() ? title : title + " - " + artist, title, artist);
 
 #ifdef BATOCERA
-			// The album cover goes in the popup and the control center
+			// The album cover goes in the popup
 			ID3v2_ApicFrame* cover = ID3v2_Tag_get_album_cover_frame(tag);
 			if (cover != nullptr && cover->data != nullptr && cover->data->data != nullptr && cover->data->picture_size > 0)
 			{

@@ -194,8 +194,6 @@ namespace Renderer
 	bool		isVerticalScreen();
 
 	void		setWindowResizable(bool resizable);
-	void		setInitialWindowPosition(int x, int y);
-	bool		isTransparentWindow();
 	bool		onScreenSizeChanged(int width, int height);
 
 	// A strip along the top that the library leaves to the bar of the system: its themes are laid out in what is left

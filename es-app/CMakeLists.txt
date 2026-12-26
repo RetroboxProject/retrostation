@@ -448,22 +448,6 @@ if(NO_ROMM)
 	list(FILTER ES_SOURCES EXCLUDE REGEX "/(romm/|guis/GuiRomm)")
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/romm/RommStub.cpp)
 endif()
-if(BATOCERA)
-	LIST(APPEND ES_HEADERS
-		${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControlCenter.h
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/CcShell.h
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/CcSpectrum.h
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/ControlCenterApp.h
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/GuiTextViewer.h
-	)
-	LIST(APPEND ES_SOURCES
-		${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControlCenter.cpp
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/CcShell.cpp
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/CcSpectrum.cpp
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/ControlCenterApp.cpp
-		${CMAKE_CURRENT_SOURCE_DIR}/src/controlcenter/GuiTextViewer.cpp
-	)
-endif()
 
 if(ANDROID)
 	# The installed apps, as the "apps" system

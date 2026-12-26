@@ -32,7 +32,7 @@ private:
 	std::string mSystemName;			// Per system music folder
 	std::weak_ptr<ThemeData> mPlaylistTheme;	// the one the music was last chosen with
 	std::string mCurrentSong;			// Song name displayed in pop-ups
-	std::string mCurrentSongTitle;		// The same, split for the control center
+	std::string mCurrentSongTitle;		// The same, split
 	std::string mCurrentSongArtist;
 	std::string mCurrentThemeMusicDirectory;
 	std::string mCurrentMusicPath;                  //  Stores the full path of the currently playing song
@@ -60,7 +60,7 @@ public:
 	inline const std::string getSongName() const { return mCurrentSong; }
 	inline const std::string getSongImage() const { return mCurrentSongImage; }
 
-	// What plays, for the control center : read from the web server thread
+	// What plays: read from the web server thread
 	struct MusicInfo
 	{
 		std::string source;		// the service id, empty for local files

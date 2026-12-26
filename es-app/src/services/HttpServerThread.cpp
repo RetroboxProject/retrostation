@@ -27,7 +27,6 @@
 #include "scrapers/ThreadedScraper.h"
 #include "guis/GuiUpdate.h"
 #ifdef BATOCERA
-#include "controlcenter/ControlCenterApp.h"
 #endif
 #include "ContentInstaller.h"
 #include "InputManager.h"
@@ -64,7 +63,7 @@ POST /music/playlist											-> body : a playlist id
 POST /music/volume												-> body : 0 to 100, +5 or -5
 POST /music/ingamevolume										-> body : the same, for the streams that keep playing in games
 POST /music/ingames												-> body : 1 or 0, keep the streams playing in games
-GET  /music/queue												-> the tracks that follow, as a control center gallery
+GET  /music/queue												-> the tracks that follow
 POST /music/skipto												-> body : an index of /music/queue
 
 System/Games APIS
@@ -297,25 +296,6 @@ void HttpServerThread::run()
 		res.set_content(HttpApi::getSystemList(), "application/json");
 	});
 
-#ifdef BATOCERA
-	mHttpServer->Get("/controlcenter", [this](const httplib::Request& req, httplib::Response& res)
-	{
-		if (!isAllowed(req, res))
-			return;
-
-		if (FileData::GetRunningGame() != nullptr || !canShowControlCenterInProcess())
-		{
-			res.set_content("{\"msg\":\"NOT IN FRONT\"}", "application/json");
-			res.status = 409;
-			return;
-		}
-
-		Window* window = mWindow;
-		mWindow->postToUiThread([window]() { toggleControlCenterInProcess(window); });
-		res.set_content("{\"msg\":\"OK\"}", "application/json");
-	});
-#endif
-
 	mHttpServer->Get("/runningGame", [](const httplib::Request& req, httplib::Response& res)
 	{
 		if (!isAllowed(req, res))
@@ -372,7 +352,7 @@ void HttpServerThread::run()
 		res.set_content("{\"msg\":\"OK\"}", "application/json");
 	});
 
-	// The music the control center drives. While a game runs the UI thread waits for it :
+	// The music. While a game runs the UI thread waits for it :
 	// the streams are driven from here then, the local music has stopped anyway
 	auto onAudio = [this](const std::function<void()>& func)
 	{

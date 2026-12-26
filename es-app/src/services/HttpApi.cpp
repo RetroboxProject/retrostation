@@ -350,7 +350,7 @@ static bool isHardcoreActive(FileData* game)
 	return isCheevosActive(game) && game->getCurrentGameSetting("retroachievements.hardcore") == "1";
 }
 
-// the control center polls, so keep the RA web API to one request a minute per game
+// a client may poll, so keep the RA web API to one request a minute per game
 static bool getRunningGameProgress(FileData*& game, GameInfoAndUserProgress& progress)
 {
 	static std::mutex lock;
@@ -384,7 +384,7 @@ static bool getRunningGameProgress(FileData*& game, GameInfoAndUserProgress& pro
 	return true;
 }
 
-// for the control center: id, title, subtitle and image of each state, newest first
+// id, title, subtitle and image of each state, newest first
 std::string HttpApi::getRunningGameSaveStates()
 {
 	rapidjson::StringBuffer s;
@@ -423,7 +423,7 @@ std::string HttpApi::getRunningGameSaveStates()
 	return s.GetString();
 }
 
-// for the control center: the running game's achievements, unlocked first
+// the running game's achievements, unlocked first
 std::string HttpApi::getRunningGameAchievements()
 {
 	rapidjson::StringBuffer s;
@@ -500,7 +500,7 @@ std::string HttpApi::getCaps()
 	return s.GetString();
 }
 
-// The music the control center shows : what plays, the source, the volumes
+// The music: what plays, the source, the volumes
 #ifdef BATOCERA // retrobox: declared (and served) only on batocera, as in HttpApi.h
 std::string HttpApi::getMusicInfo()
 {

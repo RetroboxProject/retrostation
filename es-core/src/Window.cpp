@@ -485,7 +485,7 @@ void Window::stopNotificationPopups()
 
 void Window::processSongTitleNotifications()
 {
-	// getInstance() opens the audio device, the control center has none
+	// (getInstance() opens the audio device)
 	if (AudioManager::isInitialized())
 	{
 		std::string streamError = AudioManager::getInstance()->takeStreamError();

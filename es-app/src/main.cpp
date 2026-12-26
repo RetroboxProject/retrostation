@@ -4,7 +4,6 @@
 #include "romm/RommPlaySessions.h"
 #include "romm/RommMediaCache.h"
 #ifdef BATOCERA
-#include "controlcenter/ControlCenterApp.h"
 #endif
 #include "tasks/TaskApp.h"
 #if defined(__linux__)
@@ -94,12 +93,6 @@ static std::string gPlayVideo;
 static int gPlayVideoDuration = 0;
 static bool enable_startup_game = true;
 static bool gTask = false;
-#ifdef BATOCERA
-static bool gControlCenter = false;
-static bool gControlCenterHidden = false;
-static std::string gControlCenterXml;
-static std::string gControlCenterScreen;
-#endif
 
 bool parseArgs(int argc, char* argv[])
 {
@@ -243,21 +236,6 @@ bool parseArgs(int argc, char* argv[])
 		}else if(strcmp(argv[i], "--exit-on-reboot-required") == 0)
 		{
 			Settings::getInstance()->setBool("ExitOnRebootRequired", true);
-#ifdef BATOCERA
-		}else if(strcmp(argv[i], "--controlcenter") == 0)
-		{
-			gControlCenter = true;
-			enable_startup_game = false;
-		}else if(strcmp(argv[i], "--controlcenter-hidden") == 0)
-		{
-			gControlCenterHidden = true;
-		}else if(strcmp(argv[i], "--controlcenter-xml") == 0 && i < argc - 1)
-		{
-			gControlCenterXml = argv[++i];
-		}else if(strcmp(argv[i], "--controlcenter-screen") == 0 && i < argc - 1)
-		{
-			gControlCenterScreen = argv[++i];
-#endif
 		}else if(strcmp(argv[i], "--no-startup-game") == 0)
 		{
 		        enable_startup_game = false;
@@ -802,9 +780,9 @@ int main(int argc, char* argv[])
 		return 0;
 	}
 
-	//start the logger, the control center keeps its own log
+	//start the logger
 #ifdef BATOCERA
-	Log::init(gControlCenter ? "es_controlcenter" : (gTask ? "es_task" : "es_log"));
+	Log::init(gTask ? "es_task" : "es_log");
 #else
 	Log::init();
 #endif
@@ -819,11 +797,6 @@ int main(int argc, char* argv[])
 
 #ifdef __ANDROID__
 	GuiAndroidSetup::useDataFolder(Settings::getInstance()->getString("DataFolder"));
-#endif
-
-#ifdef BATOCERA
-	if (gControlCenter)
-		return runControlCenter(argc, argv, gControlCenterXml, gControlCenterScreen, gControlCenterHidden);
 #endif
 
 	if (gTask)
@@ -998,10 +971,6 @@ int main(int argc, char* argv[])
 	// Create a flag in  temporary directory to signal READY state
 	ApiSystem::getInstance()->setReadyFlag();
 
-#ifdef BATOCERA
-	bool hotkeyPressed = false;
-#endif
-
 #ifdef __ANDROID__
 	Settings::setSystemAnimationsOff(AndroidBridge::animationsOff()); // (and with every way back, as they may have been changed)
 #endif
@@ -1045,44 +1014,6 @@ int main(int argc, char* argv[])
 
 			do
 			{
-#ifdef BATOCERA
-			  // global hotkeys
-			  bool eventTaken = false;
-			  if(event.type == SDL_JOYBUTTONDOWN || event.type == SDL_JOYBUTTONUP)
-			    {
-			      InputConfig* config = InputManager::getInstance()->getInputConfigByDevice(event.jbutton.which);
-			      if(config)
-				{
-				  // Find first player controller info
-				  auto playerDevices = InputManager::getInstance()->lastKnownPlayersDeviceIndexes();
-				  auto playerDevice = playerDevices.find(0);
-				  if (playerDevice != playerDevices.cend())
-				    {
-				      if (config->getDeviceIndex() == playerDevice->second.index)
-					{
-					  Input input = Input(event.jbutton.which, TYPE_BUTTON, event.jbutton.button, event.jbutton.state == SDL_PRESSED, false);
-					  if (config->isMappedTo("hotkey", input))
-					    hotkeyPressed = input.value != 0;
-
-					  if(hotkeyPressed && input.value != 0)
-					    {
-					      std::string hotkey_controlcenter = Settings::getInstance()->getString("HOTKEY_CONTROLCENTER");
-					      if (config->isMappedTo(hotkey_controlcenter, input))
-						{
-						  hotkeyPressed = false;
-						  if (!toggleControlCenterInProcess(&window))
-							  ApiSystem::getInstance()->launchControlcenter();
-						  eventTaken = true;
-						}
-					    }
-					}
-				    }
-				}
-			    }
-			  //
-			  if(eventTaken)
-			    continue;
-#endif
 				// Retrobox: the hotkey's shortcuts are not the menus' (it has to see every event, the hotkey's
 				// release among them, which a shortcut below takes: else the buttons would be dropped for 2 s)
 				const bool hotkeyShortcutKey = isHotkeyShortcut(event);

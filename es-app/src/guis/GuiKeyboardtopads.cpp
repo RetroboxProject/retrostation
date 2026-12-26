@@ -235,7 +235,6 @@ void GuiKeyboardtopads::loadHotkeysPage(const std::string& device_path)
 	std::vector<hotkeyTargetDefinition> targets_labels = {
 		{ "bezels",           _("OVERLAYS") },
 		{ "brightness-cycle", _("BRIGHTNESS CYCLE") },
-		{ "controlcenter",    _("CONTROL CENTER") },
 		{ "exit",             _("EXIT") },
 		{ "pause",            _("PAUSE") },
 		{ "menu",             _("MENU") },

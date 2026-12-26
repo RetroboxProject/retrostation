@@ -612,12 +612,6 @@ void ApiSystem::launchExternalWindow_after(Window *window)
 	LOG(LogDebug) << "ApiSystem::launchExternalWindow_after OK";
 }
 
-#ifdef BATOCERA
-void ApiSystem::launchControlcenter() {
-  system("batocera-controlcenter");
-}
-#endif
-
 bool ApiSystem::hasFileManager()
 {
 	static const bool found = Utils::Platform::isRetroboxSession() && Utils::Platform::executeCommand("retrobox-files --check > /dev/null 2>&1");

@@ -243,10 +243,6 @@ public:
     static bool hasFileManager();
     static void launchFileManager();
 
-#ifdef BATOCERA
-    virtual void launchControlcenter();
-#endif
-
     // Gets a list of drives that are safe to unmount.
     // Returns a vector of strings, each formatted as "DisplayName:MountPath"
     std::vector<std::string> getEjectableDrives();
