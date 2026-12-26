@@ -4,8 +4,8 @@
 `.rpm` (Fedora) packages for amd64 and arm64, with the same mechanism as
 [retrobox-core](https://github.com/RetroboxProject/retrobox-core), and as Android APKs
 for arm64 (`arm64-v8a`) and armhf (`armeabi-v7a`). Every release and every continuous
-pre-release carries the packages and the two APKs: nothing is published unless all of
-them were built.
+pre-release carries the packages, the AppImages and the two APKs: nothing is published
+unless all of them were built.
 
 | What | When | Result |
 | --- | --- | --- |
@@ -22,9 +22,9 @@ the two latest Ubuntu LTS, the two latest stable Debian and the two latest Fedor
 `amd64`/`x86_64` and `arm64`/`aarch64` runners. The packages that are missing from a release are
 built from its tag, with its version: nobody who has it installed gets an update for that.
 
-The rest of the distributions (Bazzite, Arch...) have the tarball of all of Retrobox, which
-[retrobox-core](https://github.com/RetroboxProject/retrobox-core) builds with the `master` of this repository:
-`packaging/build-component.sh` makes the part of retrostation, where the program is an AppImage.
+The rest of the distributions (Bazzite, Arch...) have an AppImage, `retrostation-<x86_64|aarch64>.AppImage`, built on
+the older Debian, so that it runs with its glibc or any later one. It is a component of
+[retrobox-core](https://github.com/RetroboxProject/retrobox-core), whose `install.sh` installs it.
 
 The packages and the APKs go through the same jobs (`build (...)`, `test (...)`, `publish`) and steps, and what
 a step does is in a script, which can be run by hand:
@@ -34,8 +34,8 @@ a step does is in a script, which can be run by hand:
 | Install build dependencies | `packaging/install-build-deps.sh` | `.github/scripts/install-android-deps.sh` |
 | Mask the ScreenScraper login | `.github/scripts/mask-screenscraper.sh` | the same |
 | Prepare the signing key | | `.github/scripts/android-signing-key.sh` |
-| Build, package | `packaging/build.sh`, `packaging/build-deb.sh` or `build-rpm.sh` | `packaging/build-apk.sh` |
-| Test | `tests/smoke.sh` | `tests/smoke-apk.sh` |
+| Build, package | `packaging/build.sh`, `packaging/build-deb.sh`, `build-rpm.sh` or `build-appimage.sh` | `packaging/build-apk.sh` |
+| Test | `tests/smoke.sh`, `tests/smoke-appimage.sh` | `tests/smoke-apk.sh` |
 
 ### Images of the distributions
 

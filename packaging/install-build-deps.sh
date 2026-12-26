@@ -12,7 +12,7 @@ if command -v apt-get >/dev/null 2>&1; then
     apt-get update
     apt-get install -y --no-install-recommends \
         ca-certificates curl git cmake ninja-build build-essential binutils dpkg-dev \
-        pkg-config python3 \
+        pkg-config python3 file \
         libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype-dev \
         libcurl4-openssl-dev libgl1-mesa-dev \
         libpugixml-dev rapidjson-dev libvlc-dev libvlccore-dev vlc-plugin-base libasound2-dev \

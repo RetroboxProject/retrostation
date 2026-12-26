@@ -27,7 +27,6 @@
 #include "MameNames.h"
 #include "Genres.h"
 #include "utils/Platform.h"
-#include "utils/StringUtil.h"
 #include "PowerSaver.h"
 #include "Settings.h"
 #include "SystemData.h"
@@ -106,16 +105,7 @@ bool parseArgs(int argc, char* argv[])
 		if (len > 0)
 		{
 			exe[len] = '\0';
-
-			// In an AppImage (packaging/build-component.sh) the program is in a mount of its own: its files are next to the image
-			const char* mount = getenv("APPDIR");
-			const char* image = getenv("APPIMAGE");
-			const bool isImage = mount != nullptr && image != nullptr && Utils::String::startsWith(exe, mount);
-			Paths::setExePath(isImage ? image : exe);
-
-			// (they are about this program, not about the ones that it starts)
-			for (auto name : { "APPDIR", "APPIMAGE", "ARGV0", "OWD" })
-				unsetenv(name);
+			Paths::setExePath(exe);
 		}
 		else
 			Paths::setExePath(argv[0]);
