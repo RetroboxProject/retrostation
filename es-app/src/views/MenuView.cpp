@@ -1,8 +1,11 @@
 #include "views/MenuView.h"
 
+#include "Window.h"
 #include "guis/GuiMenu.h"
 #include "renderers/Renderer.h"
 #include "views/ViewController.h"
+
+#include <vector>
 
 MenuView::MenuView(Window* window) : GuiComponent(window), mRebuild(false)
 {
@@ -11,12 +14,31 @@ MenuView::MenuView(Window* window) : GuiComponent(window), mRebuild(false)
 
 MenuView::~MenuView()
 {
+	releaseMenu();
+}
+
+// The pages that the menu opened call it: with one of them still open, as the one that asked for another theme, it is kept until
+// a menu is made with none
+void MenuView::releaseMenu()
+{
+	static auto& kept = *new std::vector<std::unique_ptr<GuiMenu>>(); // (never destroyed: the end of the program has nothing to draw with)
+
+	const GuiComponent* top = mWindow->peekGui();
+	if (top != nullptr && !(ViewController::hasInstance() && top == ViewController::get()))
+	{
+		if (mMenu != nullptr)
+			kept.push_back(std::move(mMenu));
+		return;
+	}
+
+	kept.clear();
+	mMenu.reset();
 }
 
 void MenuView::build()
 {
 	mRebuild = false;
-	mMenu.reset();
+	releaseMenu();
 	mMenu.reset(new GuiMenu(mWindow, false, true));
 }
 

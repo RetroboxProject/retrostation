@@ -31,6 +31,7 @@ public:
 
 private:
 	void build();
+	void releaseMenu();
 
 	std::unique_ptr<GuiMenu> mMenu;
 	bool mRebuild;

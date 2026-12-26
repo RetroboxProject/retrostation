@@ -950,16 +950,17 @@ void SystemView::openOptions()
 	if (system == nullptr)
 		return;
 
-	auto s = new GuiSettings(mWindow, _("OPTIONS"), "", nullptr, true);
+	Window* window = mWindow; // (this view may be made again with the options open)
+	auto s = new GuiSettings(window, _("OPTIONS"), "", nullptr, true);
 
 	if (UIModeController::getInstance()->isUIModeFull())
 	{
 		s->addGroup(Utils::String::toUpper(system->getFullName()));
 
 		if (system->isGameSystem() && system->hasConfiguration())
-			s->addEntry(_("EMULATOR AND OPTIONS"), true, [this, system] { GuiMenu::popSystemConfigurationGui(mWindow, system); }, ":/icons/equalizer-line.svg");
+			s->addEntry(_("EMULATOR AND OPTIONS"), true, [window, system] { GuiMenu::popSystemConfigurationGui(window, system); }, ":/icons/equalizer-line.svg");
 
-		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); }, ":/icons/palette-line.svg");
+		s->addEntry(_("VIEW CUSTOMIZATION"), true, [window, s, system] { GuiMenu::openThemeConfiguration(window, s, nullptr, system); }, ":/icons/palette-line.svg");
 	}
 
 	GuiPlayers::addEntry(s->getMenu(), mWindow, true);
