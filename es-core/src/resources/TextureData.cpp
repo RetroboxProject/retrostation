@@ -45,18 +45,21 @@ TextureData::~TextureData()
 }
 
 #if defined(USE_OPENGLES_30)
+// Mipmaps make the large artwork that is drawn much smaller cheaper and cleaner, for a third more of VRAM. What OptimizeVRAM already
+// reduced to the size it is drawn at has nothing to gain from them, nor has what changes at every frame (videos)
+bool TextureData::needsMipmaps() const
+{
+	return mReloadable && !mIsExternalDataRGBA && mLinear && !mTile && (mSize.x() >= 256 || mSize.y() >= 256) &&
+		(mMaxSize.empty() || !OPTIMIZEVRAM) && !Utils::FileSystem::isVideo(mPath);
+}
+
 size_t TextureData::getMemoryUsage(MemoryUsageType type)
 {
 	const size_t width = mSize.x() > 0 ? static_cast<size_t>(mSize.x()) : 0;
 	const size_t height = mSize.y() > 0 ? static_cast<size_t>(mSize.y()) : 0;
 	const size_t baseSize = width * height * 4;
 
-	bool accountForMipmaps = mMipmapped;
-	if (type == MemoryUsageType::Estimated && !accountForMipmaps)
-	{
-		accountForMipmaps = mReloadable && !mIsExternalDataRGBA && mLinear && !mTile &&
-			!Utils::FileSystem::isVideo(mPath) && (mSize.x() >= 256 || mSize.y() >= 256);
-	}
+	const bool accountForMipmaps = mMipmapped || (type == MemoryUsageType::Estimated && needsMipmaps());
 
 	size_t textureSize = baseSize;
 	if (accountForMipmaps && width > 0 && height > 0)
@@ -602,11 +605,7 @@ bool TextureData::uploadAndBind()
 		}
 
 #if defined(USE_OPENGLES_30)
-		// Mipmaps reduce 4K artwork minification cost and aliasing, but add about 33%
-		// VRAM. Restrict them to stable, path-backed linear artwork that will not be
-		// updated every frame (video/external pixels, fonts, and render targets never enter here).
-		const bool useMipmaps = mReloadable && !mIsExternalDataRGBA && mLinear && !mTile &&
-			!Utils::FileSystem::isVideo(mPath) && (mSize.x() >= 256 || mSize.y() >= 256);
+		const bool useMipmaps = needsMipmaps();
 		mTextureID = useMipmaps
 			? Renderer::createMipmappedTexture(Renderer::Texture::RGBA, mLinear, mTile, mSize.x(), mSize.y(), mDataRGBA)
 			: Renderer::createTexture(Renderer::Texture::RGBA, mLinear, mTile, mSize.x(), mSize.y(), mDataRGBA);

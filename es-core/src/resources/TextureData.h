@@ -58,6 +58,7 @@ public:
 	// Get the amount of memory used by this texture.
 #if defined(USE_OPENGLES_30)
 	size_t getMemoryUsage(MemoryUsageType type = MemoryUsageType::Allocated);
+	bool needsMipmaps() const;
 #else
 	size_t getMemoryUsage(MemoryUsageType type = MemoryUsageType::Allocated)
 	{
