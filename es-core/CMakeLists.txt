@@ -171,6 +171,7 @@ set(CORE_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/MathExpr.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/Delegate.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/Randomizer.h
+	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/SdBus.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/VectorEx.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/HtmlColor.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/utils/stb_image.h

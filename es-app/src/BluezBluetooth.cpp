@@ -2,7 +2,7 @@
 
 #include "BluezBluetooth.h"
 
-#include <systemd/sd-bus.h>
+#include "utils/SdBus.h"
 
 #include <algorithm>
 #include <cctype>
@@ -15,6 +15,8 @@ namespace Bluez
 {
 	namespace
 	{
+		using namespace SdBus;
+
 		const char* const BLUEZ_SERVICE = "org.bluez";
 		const char* const ADAPTER_IFACE = "org.bluez.Adapter1";
 		const char* const DEVICE_IFACE = "org.bluez.Device1";
@@ -24,70 +26,9 @@ namespace Bluez
 		const char* const HID_UUID = "00001124-0000-1000-8000-00805f9b34fb";
 		const char* const HOG_UUID = "00001812-0000-1000-8000-00805f9b34fb";
 
-		constexpr uint64_t USEC = 1000000ULL;
-		constexpr uint64_t PROBE_TIMEOUT = 5 * USEC;      // is bluetoothd there?
-		constexpr uint64_t CALL_TIMEOUT = 30 * USEC;      // Connect, Disconnect...
 		constexpr uint64_t PAIR_TIMEOUT = 60 * USEC;
 
 		// ---------------------------------------------------------------- helpers
-
-		class Bus
-		{
-		public:
-			Bus() { if (sd_bus_open_system(&mBus) < 0) mBus = nullptr; }
-			~Bus() { if (mBus != nullptr) sd_bus_flush_close_unref(mBus); }
-			Bus(const Bus&) = delete;
-			Bus& operator=(const Bus&) = delete;
-
-			sd_bus* get() const { return mBus; }
-			explicit operator bool() const { return mBus != nullptr; }
-
-		private:
-			sd_bus* mBus = nullptr;
-		};
-
-		class Error
-		{
-		public:
-			Error() = default;
-			~Error() { sd_bus_error_free(&mError); }
-			Error(const Error&) = delete;
-			Error& operator=(const Error&) = delete;
-
-			sd_bus_error* get() { return &mError; }
-			bool is(const char* name) const { return sd_bus_error_has_name(&mError, name) != 0; }
-			std::string text(int code) const
-			{
-				if (sd_bus_error_is_set(&mError))
-					return std::string(mError.name != nullptr ? mError.name : "error") + ": " + (mError.message != nullptr ? mError.message : "");
-
-				return std::string("error ") + std::to_string(code);
-			}
-
-		private:
-			sd_bus_error mError = SD_BUS_ERROR_NULL;
-		};
-
-		class Message
-		{
-		public:
-			Message() = default;
-			~Message() { sd_bus_message_unref(mMessage); }
-			Message(const Message&) = delete;
-			Message& operator=(const Message&) = delete;
-
-			sd_bus_message** out() { return &mMessage; }
-			sd_bus_message* get() const { return mMessage; }
-
-		private:
-			sd_bus_message* mMessage = nullptr;
-		};
-
-		void setError(std::string* target, const std::string& text)
-		{
-			if (target != nullptr)
-				*target = text;
-		}
 
 		std::string upper(std::string text)
 		{
