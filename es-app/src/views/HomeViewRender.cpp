@@ -455,7 +455,7 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 static const unsigned int DOCK_DARK = 0x2A2B32FF, DOCK_LIGHT = 0xF2F2F5FF;
 
 // The colors of a button of the dock: the one of its circle and the one of its icon. Each has its own of the palette, in the same
-// tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "color", or "light-color" in a light theme)
+// tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "dark-color", or "light-color" in a light theme)
 static std::pair<unsigned int, unsigned int> dockColors(int dock, const std::string& style)
 {
 	// (with the one that it is over a dark circle, where all of them have the same lightness)
@@ -492,7 +492,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 	std::string style = Settings::getInstance()->getString("DockStyle");
 	if (style.empty())
-		style = lightScheme() ? "light-color" : "color";
+		style = lightScheme() ? "light-color" : "dark-color";
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{

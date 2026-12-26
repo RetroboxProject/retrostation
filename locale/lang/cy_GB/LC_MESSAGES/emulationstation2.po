@@ -3940,8 +3940,8 @@ msgid "BUTTONS OF THE DOCK"
 msgstr ""
 
 msgid ""
-"The ones at the bottom of Home. In automatic they are colorful, or light with"
-" colored icons if the theme is light."
+"The ones at the bottom of Home. In automatic they are dark or light, as the "
+"theme, with colored icons."
 msgstr ""
 
 msgid "COLORFUL"
