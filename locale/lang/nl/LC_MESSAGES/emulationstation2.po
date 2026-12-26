@@ -1276,14 +1276,6 @@ msgstr "Of raak het scherm aan om zonder verder te gaan"
 msgid "Or press any key to go on without one"
 msgstr "Of druk op een toets om zonder verder te gaan"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "CONTROLLER #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "P%i'S CONTROLLER"
-
 msgid "RED"
 msgstr "ROOD"
 
@@ -1511,12 +1503,6 @@ msgstr "AANGEPAST"
 msgid "LED BRIGHTNESS"
 msgstr "LED HELDERHEID"
 
-msgid "default"
-msgstr "standaard"
-
-msgid "NOT CONNECTED"
-msgstr "NIET VERBONDEN"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "INSTELLINGEN CONTROLLER"
 
@@ -1537,15 +1523,6 @@ msgstr ""
 "gebruik dan de selecteerknop. Sla alle knoppen/sticks die je niet hebt over "
 "door een knop ingedrukt te houden. Druk op de zuid-knop om te bevestigen "
 "wanneer je klaar bent."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "CONTROLLERS PRIORITEIT"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "SPELER TOEWIJZINGEN"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NIET BESCHIKBAAR TERWIJL ER EEN SPEL OPEN IS"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3182,6 +3159,9 @@ msgstr "INFORMATIE"
 msgid "IP ADDRESS"
 msgstr "IP ADRES"
 
+msgid "NOT CONNECTED"
+msgstr "NIET VERBONDEN"
+
 msgid "INTERNET STATUS"
 msgstr "INTERNET STATUS"
 
@@ -4396,6 +4376,22 @@ msgstr "KON DE VERBINDING NIET VERBREKEN."
 msgid "COULD NOT FORGET '%s'."
 msgstr "KON '%s' NIET VERGETEN."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NIET BESCHIKBAAR TERWIJL ER EEN SPEL OPEN IS"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "SPELER TOEWIJZINGEN"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Druk op een knop van een controller om te zien welke het is."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "SPELER %i"
+
+msgid "DONE"
+msgstr "KLAAR"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d van %d softcore punten"
@@ -5544,9 +5540,6 @@ msgstr "ACCEPTEREN"
 
 msgid "RESIZE"
 msgstr "FORMAAT WIJZIGEN"
-
-msgid "DONE"
-msgstr "KLAAR"
 
 msgid "ADD"
 msgstr "TOEVOEGEN"

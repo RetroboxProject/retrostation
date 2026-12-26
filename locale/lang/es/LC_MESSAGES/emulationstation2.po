@@ -1271,14 +1271,6 @@ msgstr "O toca la pantalla para seguir sin él"
 msgid "Or press any key to go on without one"
 msgstr "O pulsa cualquier tecla para seguir sin él"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "MANDO #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "MANDO DE JUGADOR %i"
-
 msgid "RED"
 msgstr "ROJO"
 
@@ -1506,12 +1498,6 @@ msgstr "PERSONALIZADO"
 msgid "LED BRIGHTNESS"
 msgstr "BRILLO DE LOS LEDS"
 
-msgid "default"
-msgstr "por defecto"
-
-msgid "NOT CONNECTED"
-msgstr "NO CONECTADO"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTES DE MANDOS"
 
@@ -1531,15 +1517,6 @@ msgstr ""
 "etiqueta. Si no tienes un botón especial para Hotkey, usa Select. Para saltar"
 " los botones o sticks que no tengas, mantén pulsado cualquier botón. Cuando "
 "acabes, pulsa el botón sur para confirmar."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORIDAD DE MANDOS"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ASIGNACIÓN DE MANDOS"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NO DISPONIBLE CON UN JUEGO ABIERTO"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3177,6 +3154,9 @@ msgstr "INFORMACIÓN"
 msgid "IP ADDRESS"
 msgstr "DIRECCIÓN IP"
 
+msgid "NOT CONNECTED"
+msgstr "NO CONECTADO"
+
 msgid "INTERNET STATUS"
 msgstr "CONEXIÓN A INTERNET"
 
@@ -4384,6 +4364,22 @@ msgstr "NO SE HA PODIDO DESCONECTAR."
 msgid "COULD NOT FORGET '%s'."
 msgstr "NO SE HA PODIDO OLVIDAR '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NO DISPONIBLE CON UN JUEGO ABIERTO"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ASIGNACIÓN DE MANDOS"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Pulsa cualquier botón de un mando para saber cuál es."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "JUGADOR %i"
+
+msgid "DONE"
+msgstr "HECHO"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d de %d puntos (normal)"
@@ -5530,9 +5526,6 @@ msgstr "ACEPTAR"
 
 msgid "RESIZE"
 msgstr "TAMAÑO"
-
-msgid "DONE"
-msgstr "HECHO"
 
 msgid "ADD"
 msgstr "AÑADIR"

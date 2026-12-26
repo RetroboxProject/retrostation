@@ -1258,14 +1258,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "BỘ ĐIỀU KHIỂN #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "BỘ ĐIỀU KHIỂN CỦA P%i"
-
 msgid "RED"
 msgstr "ĐỎ"
 
@@ -1491,12 +1483,6 @@ msgstr "TÙY CHỈNH"
 msgid "LED BRIGHTNESS"
 msgstr "ĐỘ SÁNG LED"
 
-msgid "default"
-msgstr "mặc định"
-
-msgid "NOT CONNECTED"
-msgstr "KHÔNG KẾT NỐI"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "CÀI ĐẶT BỘ ĐIỀU KHIỂN"
 
@@ -1516,15 +1502,6 @@ msgstr ""
 "lý của nó. Nếu bạn không có phím đặc biệt cho phím nóng, hãy sử dụng phím "
 "chọn. Bỏ qua tất cả các phím/sticks bạn không có bằng cách giữ phím bất kỳ. "
 "Nhấn phím hướng nam để xác nhận khi hoàn tất."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ƯU TIÊN BỘ ĐIỀU KHIỂN"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "NHIỆM VỤ CỦA NGƯỜI CHƠI"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3144,6 +3121,9 @@ msgstr "THÔNG TIN"
 msgid "IP ADDRESS"
 msgstr "ĐỊA CHỈ IP"
 
+msgid "NOT CONNECTED"
+msgstr "KHÔNG KẾT NỐI"
+
 msgid "INTERNET STATUS"
 msgstr "TRẠNG THÁI MẠNG"
 
@@ -4315,6 +4295,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "NHIỆM VỤ CỦA NGƯỜI CHƠI"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d của %d điểm độ khó thấp"
@@ -5439,9 +5435,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

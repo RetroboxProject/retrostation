@@ -1270,14 +1270,6 @@ msgstr "Lub dotknij ekranu, aby kontynuować bez niego"
 msgid "Or press any key to go on without one"
 msgstr "Lub naciśnij dowolny klawisz, aby kontynuować bez niego"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "KONTROLER #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "KONTROLER P%i"
-
 msgid "RED"
 msgstr "CZERWONY"
 
@@ -1504,12 +1496,6 @@ msgstr "WŁASNY"
 msgid "LED BRIGHTNESS"
 msgstr "JASNOŚĆ DIODY"
 
-msgid "default"
-msgstr "domyślnie"
-
-msgid "NOT CONNECTED"
-msgstr "NIE POŁĄCZONO"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "USTAWIENIA KONTROLERÓW"
 
@@ -1529,15 +1515,6 @@ msgstr ""
 "położenia, a nie jego opisu. Jeżeli nie masz specjalnego przycisku \"hotkey\""
 " wybierz przycisk \"Select\". Pomiń wszystkie przyciski, których nie masz "
 "przytrzymując dowolny przycisk. Naciśnij dolny przycisk gdy skończysz."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORYTET KONTROLERÓW"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "PRZYPISANIE GRACZY"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NIEDOSTĘPNE, GDY GRA JEST OTWARTA"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3166,6 +3143,9 @@ msgstr "INFORMACJA"
 msgid "IP ADDRESS"
 msgstr "ADRES IP"
 
+msgid "NOT CONNECTED"
+msgstr "NIE POŁĄCZONO"
+
 msgid "INTERNET STATUS"
 msgstr "STATUS INTERNETU"
 
@@ -4366,6 +4346,22 @@ msgstr "NIE UDAŁO SIĘ ROZŁĄCZYĆ."
 msgid "COULD NOT FORGET '%s'."
 msgstr "NIE UDAŁO SIĘ ZAPOMNIEĆ '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NIEDOSTĘPNE, GDY GRA JEST OTWARTA"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "PRZYPISANIE GRACZY"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Naciśnij dowolny przycisk na kontrolerze, aby sprawdzić, który to."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "GRACZ %i"
+
+msgid "DONE"
+msgstr "GOTOWE"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d z %d punktów softcore"
@@ -5505,9 +5501,6 @@ msgstr "AKCEPTUJ"
 
 msgid "RESIZE"
 msgstr "ZMIEŃ ROZMIAR"
-
-msgid "DONE"
-msgstr "GOTOWE"
 
 msgid "ADD"
 msgstr "DODAJ"

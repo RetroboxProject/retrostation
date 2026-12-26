@@ -23,6 +23,7 @@
 #include "views/SystemView.h"
 #include "GuiAchievementsPage.h"
 #include "guis/GuiGameOptions.h"
+#include "guis/GuiPlayers.h"
 #include "views/gamelist/ISimpleGameListView.h"
 
 std::vector<std::string> GuiGamelistOptions::gridSizes {
@@ -257,6 +258,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 		}
 	}
 
+	GuiPlayers::addEntry(mMenu, mWindow, true);
 	GuiMenu::addHomeEntry(mMenu, mWindow);
 
 	mMenu.setMaxHeight(Renderer::getScreenHeight() * 0.85f);

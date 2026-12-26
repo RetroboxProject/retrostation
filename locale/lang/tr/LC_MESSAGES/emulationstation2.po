@@ -1272,14 +1272,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "KONTROLCÜ #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "P%i KONTROLCÜ"
-
 msgid "RED"
 msgstr "KIRMIZI"
 
@@ -1507,12 +1499,6 @@ msgstr "ÖZEL"
 msgid "LED BRIGHTNESS"
 msgstr "LED PARLAKLIĞI"
 
-msgid "default"
-msgstr "varsayılan"
-
-msgid "NOT CONNECTED"
-msgstr "BAĞLI DEĞİL"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLCÜ AYARLARI"
 
@@ -1532,15 +1518,6 @@ msgstr ""
 "eşleme yapın. Kısayol tuşu için özel tuşunuz yoksa Select tuşunu kullanın. "
 "Elinizde bulunmayan tüm tuşları/çubukları herhangi tuşa basılı tutarak "
 "atlayın. İşlemin yapıldığını onaylamak için güney tuşuna basın."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ÖNCELİKLİ KONTROLCÜ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "OYUNCU GÖREVLERİ"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr "SEVİYE SAYISI"
@@ -3178,6 +3155,9 @@ msgstr "BİLGİ"
 msgid "IP ADDRESS"
 msgstr "IP ADRESİ"
 
+msgid "NOT CONNECTED"
+msgstr "BAĞLI DEĞİL"
+
 msgid "INTERNET STATUS"
 msgstr "İNTERNET DURUMU"
 
@@ -4361,6 +4341,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "OYUNCU GÖREVLERİ"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d - %d softcore puanı"
@@ -5504,9 +5500,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

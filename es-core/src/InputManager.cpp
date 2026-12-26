@@ -1376,6 +1376,20 @@ void InputManager::computeLastKnownPlayersDeviceIndexes()
 	}
 }
 
+void InputManager::assignPlayers(const std::vector<InputConfig*>& players)
+{
+	for (int player = 0; player < (int)players.size(); player++)
+	{
+		const std::string key = Utils::String::format("INPUT P%i", player + 1);
+		Settings::getInstance()->setString(key + "NAME", players[player]->getDeviceName());
+		Settings::getInstance()->setString(key + "GUID", players[player]->getDeviceGUIDString());
+		Settings::getInstance()->setString(key + "PATH", players[player]->getSortDevicePath());
+	}
+
+	Settings::getInstance()->saveFile();
+	computeLastKnownPlayersDeviceIndexes();
+}
+
 std::map<int, InputConfig*> InputManager::computePlayersConfigs()
 {
 	std::unique_lock<std::mutex> lock(mJoysticksLock);

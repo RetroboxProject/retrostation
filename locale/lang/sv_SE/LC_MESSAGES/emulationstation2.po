@@ -1254,14 +1254,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "HANDKONTROLL #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "P%i'S handkontroll"
-
 msgid "RED"
 msgstr "RÖD"
 
@@ -1488,12 +1480,6 @@ msgstr "ANPASSAD"
 msgid "LED BRIGHTNESS"
 msgstr "LED-LJUSSTYRKA"
 
-msgid "default"
-msgstr "standard"
-
-msgid "NOT CONNECTED"
-msgstr "INTE ANSLUTEN"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "INSTÄLLNINGAR FÖR STYRENHET"
 
@@ -1513,15 +1499,6 @@ msgstr ""
 "fysiska etikett. Om du inte har en speciell knapp för snabbknapp, använd "
 "Select-knappen. Hoppa över alla knappar/spakar som du inte har genom att "
 "hålla in valfri knapp. Tryck på sydknappen för att bekräfta när du är klar."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITET FÖR STYRENHETER"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "SPELARNAS UPPGIFTER"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3147,6 +3124,9 @@ msgstr "INFORMATION"
 msgid "IP ADDRESS"
 msgstr "IP-ADRESS"
 
+msgid "NOT CONNECTED"
+msgstr "INTE ANSLUTEN"
+
 msgid "INTERNET STATUS"
 msgstr "INTERNETSTATUS"
 
@@ -4323,6 +4303,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "SPELARNAS UPPGIFTER"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d av %d softcore-poäng"
@@ -5446,9 +5442,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

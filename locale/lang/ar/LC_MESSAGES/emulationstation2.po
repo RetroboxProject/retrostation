@@ -1291,14 +1291,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "#%i وحدة التحكم"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "%i وحدة تحكم اللاعب"
-
 msgid "RED"
 msgstr "أحمر"
 
@@ -1524,12 +1516,6 @@ msgstr "مخصص"
 msgid "LED BRIGHTNESS"
 msgstr "سطوع LED"
 
-msgid "default"
-msgstr "افتراضي"
-
-msgid "NOT CONNECTED"
-msgstr "غير متصل"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "خصائص وحدة التحكم"
 
@@ -1549,15 +1535,6 @@ msgstr ""
 "المكتوب عليه. إن لم يكن لديك زر خاص بزر الاختصار، استعمل الزر (Select). لتخطي"
 " (الأزرار) / (عصيان اللعب) التي ليست لديك اضغط مطولاً على اي زر. اضغط على زر "
 "الأسفل (الجنوب) للتأكيد عندما تنتهي من التعديل."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "اولوية وحدات التحكم"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "مهام اللاعب"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3179,6 +3156,9 @@ msgstr "المعلومات"
 msgid "IP ADDRESS"
 msgstr "عنوان بروتوكول الإنترنت"
 
+msgid "NOT CONNECTED"
+msgstr "غير متصل"
+
 msgid "INTERNET STATUS"
 msgstr "حالة الإنترنت"
 
@@ -4349,6 +4329,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "مهام اللاعب"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d من %d نقاط سوفت كور"
@@ -5469,9 +5465,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

@@ -99,6 +99,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiCalendar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiClock.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDetectDevice.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiPlayers.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiInputConfig.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.h		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.h
@@ -286,6 +287,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiCalendar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiClock.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDetectDevice.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiPlayers.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiInputConfig.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiScraperStart.cpp		
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiHashStart.cpp	

@@ -1258,14 +1258,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "Ovládač #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "Ovládač P%i"
-
 msgid "RED"
 msgstr "červená"
 
@@ -1491,12 +1483,6 @@ msgstr "Vlastné"
 msgid "LED BRIGHTNESS"
 msgstr "LED jasnosť"
 
-msgid "default"
-msgstr "predvolené"
-
-msgid "NOT CONNECTED"
-msgstr "Nepripojené"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "Nastavenia ovládača"
 
@@ -1516,15 +1502,6 @@ msgstr ""
 "popisu. Ak nemáte osobitné tlačidlo pre HotKey, použite tlačidlo Select. "
 "Preskočte všetky tlačidlá a páčky, ktoré nemáte podržadním nejakého tlačidla."
 " Stlačte južné tlačidlo na potvrdenie, až skončíte."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "Priorita ovládačov"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "Priradenia hráčov"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3146,6 +3123,9 @@ msgstr "Informácia"
 msgid "IP ADDRESS"
 msgstr "IP adresa"
 
+msgid "NOT CONNECTED"
+msgstr "Nepripojené"
+
 msgid "INTERNET STATUS"
 msgstr "Stav internetu"
 
@@ -4314,6 +4294,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "Priradenia hráčov"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d z %d softcore bodov"
@@ -5434,9 +5430,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

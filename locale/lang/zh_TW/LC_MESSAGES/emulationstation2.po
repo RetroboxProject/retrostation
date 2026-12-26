@@ -1253,14 +1253,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "控制器 #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "玩家 %i 的控制器"
-
 msgid "RED"
 msgstr "紅色"
 
@@ -1486,12 +1478,6 @@ msgstr "自訂"
 msgid "LED BRIGHTNESS"
 msgstr "LED亮度"
 
-msgid "default"
-msgstr "預設值"
-
-msgid "NOT CONNECTED"
-msgstr "尚未連線"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "控制器設定"
 
@@ -1509,15 +1495,6 @@ msgid ""
 msgstr ""
 "您即將要設定控制器按鍵對映。 按鍵對映將以超任遊戲控制器的按鈕位置做為參照，而並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， "
 "請將它指派給「選擇鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "控制器優先權"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "玩家分配"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3126,6 +3103,9 @@ msgstr "系統資訊"
 msgid "IP ADDRESS"
 msgstr "IP 位址"
 
+msgid "NOT CONNECTED"
+msgstr "尚未連線"
+
 msgid "INTERNET STATUS"
 msgstr "網路狀態"
 
@@ -4284,6 +4264,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "玩家分配"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d 的 %d 軟派點數"
@@ -5404,9 +5400,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

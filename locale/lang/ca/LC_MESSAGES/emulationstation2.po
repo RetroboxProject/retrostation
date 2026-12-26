@@ -1274,14 +1274,6 @@ msgstr "O toca la pantalla per continuar sense comandament"
 msgid "Or press any key to go on without one"
 msgstr "O prem qualsevol tecla per continuar sense comandament"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "COMANDAMENT #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "COMANDAMENT DEL J%i"
-
 msgid "RED"
 msgstr "VERMELL"
 
@@ -1507,12 +1499,6 @@ msgstr "PERSONALITZAT"
 msgid "LED BRIGHTNESS"
 msgstr "BRILLANTOR DEL LED"
 
-msgid "default"
-msgstr "per defecte"
-
-msgid "NOT CONNECTED"
-msgstr "NO CONNECTAT"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTOS DE COMADAMENT"
 
@@ -1532,15 +1518,6 @@ msgstr ""
 "seva etiqueta. Si no tens un botó especial per a hotkey, fes servir Select. "
 "Per saltar els botons o palanques que no tinguis, mantén premut qualsevol "
 "botó. Quan acabis, prem el botó sud per confirmar."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITAT DEL COMANDAMENT"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ASSIGNACIONS DE JUGADOR"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NO DISPONIBLE AMB UN JOC OBERT"
 
 msgid "NUMBER OF LEVELS"
 msgstr "NOMBRE DE NIVELLS"
@@ -3178,6 +3155,9 @@ msgstr "INFORMACIÓ"
 msgid "IP ADDRESS"
 msgstr "ADREÇA IP"
 
+msgid "NOT CONNECTED"
+msgstr "NO CONNECTAT"
+
 msgid "INTERNET STATUS"
 msgstr "ESTAT D'INTERNET"
 
@@ -4387,6 +4367,22 @@ msgstr "NO S'HA POGUT DESCONNECTAR."
 msgid "COULD NOT FORGET '%s'."
 msgstr "NO S'HA POGUT OBLIDAR '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NO DISPONIBLE AMB UN JOC OBERT"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ASSIGNACIONS DE JUGADOR"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Prem qualsevol botó d’un comandament per saber quin és."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "JUGADOR %i"
+
+msgid "DONE"
+msgstr "FET"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d de %d punts (softcore)"
@@ -5530,9 +5526,6 @@ msgstr "ACCEPTAR"
 
 msgid "RESIZE"
 msgstr "CANVIAR LA MIDA"
-
-msgid "DONE"
-msgstr "FET"
 
 msgid "ADD"
 msgstr "AFEGIR"

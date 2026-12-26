@@ -1255,14 +1255,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "KONTROLER #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "KONTROLER P%i"
-
 msgid "RED"
 msgstr "MERAH"
 
@@ -1490,12 +1482,6 @@ msgstr "KUSTOM"
 msgid "LED BRIGHTNESS"
 msgstr "KECERAHAN LED"
 
-msgid "default"
-msgstr "standar"
-
-msgid "NOT CONNECTED"
-msgstr "TIDAK TERHUBUNG"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "PENGATURAN CONTROLLER"
 
@@ -1515,15 +1501,6 @@ msgstr ""
 "labelnya. Bila tidak ada tombol khusus (hotkey), gunakan tombol 'Select'. "
 "Lewati tombol/sticks yang tidak tersedia dengan menahan tombol apapun. Tekan "
 "tombol selatan(bawah) untuk konfirmasi ketika selesai."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITAS KONTROLER"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "TUGAS PEMAIN"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3144,6 +3121,9 @@ msgstr "INFORMASI"
 msgid "IP ADDRESS"
 msgstr "ALAMAT IP"
 
+msgid "NOT CONNECTED"
+msgstr "TIDAK TERHUBUNG"
+
 msgid "INTERNET STATUS"
 msgstr "STATUS INTERNET"
 
@@ -4318,6 +4298,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "TUGAS PEMAIN"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d dari %d poin softcore"
@@ -5441,9 +5437,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

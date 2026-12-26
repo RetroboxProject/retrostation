@@ -1270,14 +1270,6 @@ msgstr "Или коснись экрана, чтобы продолжить бе
 msgid "Or press any key to go on without one"
 msgstr "Или нажми любую клавишу, чтобы продолжить без него"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "КОНТРОЛЛЕР #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "P%i КОНТРОЛЛЕР"
-
 msgid "RED"
 msgstr "КРАСНЫЙ"
 
@@ -1504,12 +1496,6 @@ msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ"
 msgid "LED BRIGHTNESS"
 msgstr "LED ЯРКОСТЬ"
 
-msgid "default"
-msgstr "по умолчанию"
-
-msgid "NOT CONNECTED"
-msgstr "НЕ ПОДКЛЮЧЕНО"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "НАСТРОЙКИ КОНТРОЛЛЕРА"
 
@@ -1529,15 +1515,6 @@ msgstr ""
 "надписи. Если нет отдельной кнопки для хоткея, используй Select. Чтобы "
 "пропустить кнопки/стики, которых нет, удерживай любую кнопку. Когда "
 "закончишь, нажми нижнюю кнопку для подтверждения."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ПРИОРИТЕТ КОНТРОЛЛЕРОВ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "НАЗНАЧЕНИЯ ИГРОКА"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "НЕДОСТУПНО, ПОКА ОТКРЫТА ИГРА"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3167,6 +3144,9 @@ msgstr "ХАРАКТЕРИСТИКИ"
 msgid "IP ADDRESS"
 msgstr "IP АДРЕС"
 
+msgid "NOT CONNECTED"
+msgstr "НЕ ПОДКЛЮЧЕНО"
+
 msgid "INTERNET STATUS"
 msgstr "СТАТУС СЕТИ"
 
@@ -4360,6 +4340,22 @@ msgstr "НЕ УДАЛОСЬ ОТКЛЮЧИТЬСЯ."
 msgid "COULD NOT FORGET '%s'."
 msgstr "НЕ УДАЛОСЬ ЗАБЫТЬ '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "НЕДОСТУПНО, ПОКА ОТКРЫТА ИГРА"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "НАЗНАЧЕНИЯ ИГРОКА"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Нажми любую кнопку на геймпаде, чтобы узнать, какой это."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "ИГРОК %i"
+
+msgid "DONE"
+msgstr "ГОТОВО"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d из %d очков софткора"
@@ -5502,9 +5498,6 @@ msgstr "ПРИНЯТЬ"
 
 msgid "RESIZE"
 msgstr "ИЗМЕНИТЬ РАЗМЕР"
-
-msgid "DONE"
-msgstr "ГОТОВО"
 
 msgid "ADD"
 msgstr "ДОБАВИТЬ"

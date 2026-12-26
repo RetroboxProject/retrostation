@@ -5,21 +5,6 @@
 
 class Window;
 
-class InputConfigInfo
-{
-public:
-	InputConfigInfo(const std::string& ideviceName, const std::string& ideviceGUIDString, const std::string& idevicePath)
-	{
-		name = ideviceName;
-		guid = ideviceGUIDString;
-		path = idevicePath;
-	}
-
-	std::string name;
-	std::string guid;
-	std::string path;
-};
-
 class GuiControllersSettings : public GuiSettings
 {
 public:
@@ -27,7 +12,6 @@ public:
 	static void openBluetoothSettings(Window* window);
 	
 	GuiControllersSettings(Window* wnd, int autosel = 0);
-	~GuiControllersSettings();
 
 private:
 	void openControllersSpecificSettings_sindengun();
@@ -42,7 +26,6 @@ private:
 	void addBehaviorSettings();
 	void addLedSettings(int autoSel);
 #endif
-	void addPlayerSettings();
 
 	void openControllersHotkeys();
   	void openGlobalHotkeys();
@@ -53,7 +36,4 @@ private:
   	void declareGlobalHotkey(Window* window, GuiSettings* s);
   	void initializeTrackballSpinners(Window* window, GuiSettings* s);
   	void declareTrackballSpinners(Window* window, GuiSettings* s, const std::string& type);
-
-	std::vector<InputConfigInfo*> mLoadedInput;
-	void clearLoadedInput();
 };

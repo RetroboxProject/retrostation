@@ -1251,14 +1251,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "控制器 #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "玩家%i 控制器"
-
 msgid "RED"
 msgstr "红色"
 
@@ -1484,12 +1476,6 @@ msgstr "定制"
 msgid "LED BRIGHTNESS"
 msgstr "LED亮度"
 
-msgid "default"
-msgstr "默认"
-
-msgid "NOT CONNECTED"
-msgstr "未连接"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "手柄按键设置"
 
@@ -1508,15 +1494,6 @@ msgstr ""
 "即将开始映射一个手柄。请您基于按键的位置而不是其物理标签进行映射。\n"
 "如果没有专门用于热键的按键，请使用Select按键。\n"
 "遇到没有的按钮或摇杆时可以通过长按任意键来跳过。完成后请按南方向按键确认。"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "控制器优先级"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "玩家分配"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3128,6 +3105,9 @@ msgstr "信息"
 msgid "IP ADDRESS"
 msgstr "IP地址"
 
+msgid "NOT CONNECTED"
+msgstr "未连接"
+
 msgid "INTERNET STATUS"
 msgstr "网络状态"
 
@@ -4286,6 +4266,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "玩家分配"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d / %d 软核分数"
@@ -5406,9 +5402,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

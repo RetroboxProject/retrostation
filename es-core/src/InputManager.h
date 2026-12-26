@@ -66,6 +66,7 @@ public:
 	// information about last association players/pads 
 	std::map<int, PlayerDeviceInfo>& lastKnownPlayersDeviceIndexes() { return m_lastKnownPlayersDeviceIndexes; }
 	void computeLastKnownPlayersDeviceIndexes();
+	void assignPlayers(const std::vector<InputConfig*>& players); // the controller of each player, from the first one: it is saved
 
 	void updateBatteryLevel(int id, const std::string& device, const std::string& devicePath, int level);
 

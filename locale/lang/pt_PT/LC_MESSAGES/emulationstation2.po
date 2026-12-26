@@ -1270,14 +1270,6 @@ msgstr "Ou toca no ecrã para continuar sem comando"
 msgid "Or press any key to go on without one"
 msgstr "Ou carrega em qualquer tecla para continuar sem comando"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "COMANDO #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "COMANDO DO JOGADOR %i"
-
 msgid "RED"
 msgstr "VERMELHO"
 
@@ -1505,12 +1497,6 @@ msgstr "PERSONALIZADO"
 msgid "LED BRIGHTNESS"
 msgstr "BRILHO DO LED"
 
-msgid "default"
-msgstr "predefinição"
-
-msgid "NOT CONNECTED"
-msgstr "DESCONECTADO"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "DEFINIÇÕES DO COMANDO"
 
@@ -1530,15 +1516,6 @@ msgstr ""
 "rótulo. Se não tiveres um botão especial para hotkey, usa o Select. Para "
 "saltar os botões ou analógicos que não tens, mantém qualquer botão "
 "pressionado. Quando acabares, carrega no botão sul para confirmar."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORIDADE DOS COMANDOS"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ATRIBUIÇÕES DO JOGADOR"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NÃO DISPONÍVEL COM UM JOGO ABERTO"
 
 msgid "NUMBER OF LEVELS"
 msgstr "NÚMERO DE NÍVEIS"
@@ -3181,6 +3158,9 @@ msgstr "INFORMAÇÃO"
 msgid "IP ADDRESS"
 msgstr "ENDEREÇO IP"
 
+msgid "NOT CONNECTED"
+msgstr "DESCONECTADO"
+
 msgid "INTERNET STATUS"
 msgstr "ESTADO DA INTERNET"
 
@@ -4383,6 +4363,22 @@ msgstr "NÃO FOI POSSÍVEL DESLIGAR."
 msgid "COULD NOT FORGET '%s'."
 msgstr "NÃO FOI POSSÍVEL ESQUECER '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NÃO DISPONÍVEL COM UM JOGO ABERTO"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ATRIBUIÇÕES DO JOGADOR"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Prime qualquer botão de um comando para saber qual é."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "JOGADOR %i"
+
+msgid "DONE"
+msgstr "FEITO"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d de %d pontos softcore"
@@ -5533,9 +5529,6 @@ msgstr "ACEITAR"
 
 msgid "RESIZE"
 msgstr "MUDAR O TAMANHO"
-
-msgid "DONE"
-msgstr "FEITO"
 
 msgid "ADD"
 msgstr "ADICIONAR"

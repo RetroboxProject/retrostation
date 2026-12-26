@@ -20,6 +20,7 @@
 #include "components/VideoComponent.h"
 #include "components/VideoVlcComponent.h"
 #include "guis/GuiNetPlay.h"
+#include "guis/GuiPlayers.h"
 #include "SystemRandomPlaylist.h"
 #include "playlists/M3uPlaylist.h"
 #include "CollectionSystemManager.h"
@@ -960,6 +961,8 @@ void SystemView::openOptions()
 
 		s->addEntry(_("VIEW CUSTOMIZATION"), true, [this, s, system] { GuiMenu::openThemeConfiguration(mWindow, s, nullptr, system); }, ":/icons/palette-line.svg");
 	}
+
+	GuiPlayers::addEntry(s->getMenu(), mWindow, true);
 
 	if (!ViewController::homeEnabled())
 		GuiMenu::addQuickAccessEntries(s, mWindow, [this] { openOptions(); });

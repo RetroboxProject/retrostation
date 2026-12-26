@@ -6,6 +6,7 @@
 #include "views/ViewController.h"
 
 #include "guis/GuiDetectDevice.h"
+#include "guis/GuiPlayers.h"
 #include "guis/GuiBluetoothPair.h"
 #include "ThreadedBluetooth.h"
 #include "guis/GuiBluetoothDevices.h"
@@ -29,9 +30,6 @@
 
 #include <sstream>
 #include <algorithm>
-
-#define gettext_controllerid _("CONTROLLER #%i")
-#define gettext_playerid _("P%i'S CONTROLLER")
 
 struct hotkeyInputDefinition
 {
@@ -521,193 +519,6 @@ void GuiControllersSettings::addLedSettings(int autoSel)
 }
 #endif
 
-void GuiControllersSettings::addPlayerSettings()
-{
-	Window* window = mWindow;
-
-	// Here we go; for each player
-	std::list<int> alreadyTaken = std::list<int>();
-
-	// clear the current loaded inputs
-	clearLoadedInput();
-
-	std::vector<std::shared_ptr<OptionListComponent<InputConfigInfo*>>> options;
-
-	auto configList = InputManager::getInstance()->getInputConfigs();
-
-#if WIN32
-	for (int player = 0; player < MAX_PLAYERS; player++)
-	{
-		std::string label = Utils::String::format(gettext_controllerid.c_str(), player + 1);
-
-		auto inputOptionList = std::make_shared<OptionListComponent<InputConfigInfo*> >(mWindow, label, false);
-		inputOptionList->add(_("default"), nullptr, false);
-		options.push_back(inputOptionList);
-
-		// Checking if a setting has been saved, else setting to default
-		std::string configuratedName = Settings::getInstance()->getString(Utils::String::format("INPUT P%iNAME", player + 1));
-		std::string configuratedGuid = Settings::getInstance()->getString(Utils::String::format("INPUT P%iGUID", player + 1));
-		std::string configuratedPath = Settings::getInstance()->getString(Utils::String::format("INPUT P%iPATH", player + 1));
-
-		bool found = false;
-
-		// Add configurated controller even if it's disconnected
-		InputConfigInfo* defaultInputConfig = nullptr;
-
-		if (!configuratedPath.empty())
-		{
-			InputConfigInfo* newInputConfig = new InputConfigInfo(configuratedName, configuratedGuid, configuratedPath);
-			mLoadedInput.push_back(newInputConfig);
-
-			auto it = std::find_if(configList.cbegin(), configList.cend(), [&configuratedPath, &alreadyTaken](InputConfig* x)
-			{
-				return x->getSortDevicePath() == configuratedPath
-					&& std::find(alreadyTaken.begin(), alreadyTaken.end(), x->getDeviceId()) == alreadyTaken.end();
-			});
-			
-			if (it != configList.cend())
-			{
-				inputOptionList->addEx(configuratedName, configuratedPath, newInputConfig, true, false, false);
-				alreadyTaken.push_back((*it)->getDeviceId());
-				defaultInputConfig = newInputConfig;
-			}
-			else if (std::find_if(configList.cbegin(), configList.cend(), [&configuratedPath](InputConfig* x) { return x->getSortDevicePath() == configuratedPath; }) == configList.cend())
-			{
-				inputOptionList->addEx(configuratedName + " (" + _("NOT CONNECTED") + ")", configuratedPath, newInputConfig, true, false, false);
-			}
-
-			found = true;
-		}
-
-		// for each available and configured input
-		for (auto config : configList)
-		{
-			if (defaultInputConfig != nullptr && defaultInputConfig->name == config->getDeviceName() && defaultInputConfig->guid == config->getDeviceGUIDString() && defaultInputConfig->path == config->getSortDevicePath())
-				continue;
-
-			// Prefix with the device index, like the non Windows branch does: two boards of the
-			// same model, or the two halves of a 2-players arcade encoder, are otherwise shown
-			// as two strictly identical lines and cannot be told apart.
-			std::string displayName = "#" + std::to_string(config->getDeviceIndex()) + " " + config->getDeviceName();
-
-			bool foundFromConfig = !configuratedPath.empty() ? config->getSortDevicePath() == configuratedPath : configuratedName == config->getDeviceName() && configuratedGuid == config->getDeviceGUIDString();
-			int deviceID = config->getDeviceId();
-
-			InputConfigInfo* newInputConfig = new InputConfigInfo(config->getDeviceName(), config->getDeviceGUIDString(), config->getSortDevicePath());
-			mLoadedInput.push_back(newInputConfig);
-
-			if (foundFromConfig && std::find(alreadyTaken.begin(), alreadyTaken.end(), deviceID) == alreadyTaken.end() && !found)
-			{
-				found = true;
-				alreadyTaken.push_back(deviceID);
-
-				LOG(LogWarning) << "adding entry for player" << player << " (selected): " << config->getDeviceName() << "  " << config->getDeviceGUIDString() << "  " << config->getDevicePath();
-				inputOptionList->addEx(displayName, config->getDevicePath(), newInputConfig, true, false, false);
-			}
-			else
-			{
-				LOG(LogInfo) << "adding entry for player" << player << " (not selected): " << config->getDeviceName() << "  " << config->getDeviceGUIDString() << "  " << config->getDevicePath();
-				inputOptionList->addEx(displayName, config->getDevicePath(), newInputConfig, false, false, false);
-			}
-		}
-
-		if (!inputOptionList->hasSelection())
-			inputOptionList->selectFirstItem();
-
-		// Populate controllers list
-		addWithLabel(label, inputOptionList);
-	}
-#else
-	for (int player = 0; player < MAX_PLAYERS; player++)
-	{
-		std::string confName = Utils::String::format("INPUT P%iNAME", player + 1);
-		std::string confGuid = Utils::String::format("INPUT P%iGUID", player + 1);
-		std::string confPath = Utils::String::format("INPUT P%iPATH", player + 1);
-
-		std::string label = Utils::String::format(gettext_playerid.c_str(), player + 1);
-
-		auto inputOptionList = std::make_shared<OptionListComponent<InputConfigInfo*> >(mWindow, label, false);
-		inputOptionList->add(_("default"), nullptr, false);
-		options.push_back(inputOptionList);
-
-		// Checking if a setting has been saved, else setting to default
-		std::string configuratedName = Settings::getInstance()->getString(confName);
-		std::string configuratedGuid = Settings::getInstance()->getString(confGuid);
-		std::string configuratedPath = Settings::getInstance()->getString(confPath);
-
-		bool found = false;
-
-		// For each available and configured input
-		for (auto config : configList)
-		{
-			std::string displayName = "#" + std::to_string(config->getDeviceIndex()) + " " + config->getDeviceName();
-			bool foundFromConfig = !configuratedPath.empty() ? config->getSortDevicePath() == configuratedPath : configuratedName == config->getDeviceName() && configuratedGuid == config->getDeviceGUIDString();
-
-			int deviceID = config->getDeviceId();
-
-			InputConfigInfo* newInputConfig = new InputConfigInfo(config->getDeviceName(), config->getDeviceGUIDString(), config->getSortDevicePath());
-			mLoadedInput.push_back(newInputConfig);
-
-			if (foundFromConfig && std::find(alreadyTaken.begin(), alreadyTaken.end(), deviceID) == alreadyTaken.end() && !found)
-			{
-				found = true;
-				alreadyTaken.push_back(deviceID);
-
-				LOG(LogWarning) << "adding entry for player" << player << " (selected): " << config->getDeviceName() << "  " << config->getDeviceGUIDString() << "  " << config->getDevicePath();
-				inputOptionList->add(displayName, newInputConfig, true);
-			}
-			else
-			{
-				LOG(LogInfo) << "adding entry for player" << player << " (not selected): " << config->getDeviceName() << "  " << config->getDeviceGUIDString() << "  " << config->getDevicePath();
-				inputOptionList->add(displayName, newInputConfig, false);
-			}
-		}
-
-		if (!inputOptionList->hasSelection())
-			inputOptionList->selectFirstItem();
-
-		// Populate controllers list
-		addWithLabel(label, inputOptionList);
-	}
-#endif
-
-	addSaveFunc([this, options, window]
-	{
-		bool changed = false;
-
-		for (int player = 0; player < MAX_PLAYERS; player++)
-		{
-			std::string confName = Utils::String::format("INPUT P%iNAME", player + 1);
-			std::string confGuid = Utils::String::format("INPUT P%iGUID", player + 1);
-			std::string confPath = Utils::String::format("INPUT P%iPATH", player + 1);
-
-			auto input = options.at(player);
-
-			InputConfigInfo* selected = input->getSelected();
-			if (selected == nullptr)
-			{
-				changed |= Settings::getInstance()->setString(confName, "DEFAULT");
-				changed |= Settings::getInstance()->setString(confGuid, "");
-				changed |= Settings::getInstance()->setString(confPath, "");
-			}
-			else if (input->changed())
-			{
-				LOG(LogInfo) << "Found the selected controller : " << input->getSelectedName() << ", " << selected->guid << ", " << selected->path;
-
-				changed |= Settings::getInstance()->setString(confName, selected->name);
-				changed |= Settings::getInstance()->setString(confGuid, selected->guid);
-				changed |= Settings::getInstance()->setString(confPath, selected->path);
-			}
-		}
-
-		if (changed)
-			Settings::getInstance()->saveFile();
-
-		// this is dependant of this configuration, thus update it
-		InputManager::getInstance()->computeLastKnownPlayersDeviceIndexes();
-	});
-}
-
 GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSettings(wnd, _("CONTROLLER SETTINGS"))
 {
 	Window* window = mWindow;
@@ -726,6 +537,8 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 			_("CANCEL"), nullptr,
 			GuiMsgBoxIcon::ICON_INFORMATION));
 	});
+
+	GuiPlayers::addEntry(mMenu, window, false);
 
 	addGunSettings();
 
@@ -748,27 +561,8 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	addBehaviorSettings();
 	addLedSettings(autoSel);
 #endif
-
-	// (which controller is of each player is for the launcher to tell the emulators)
-	if (!ApiSystem::hasLauncherSettings())
-		return;
-
-#if WIN32 || defined(__ANDROID__) // (the players are not assigned there)
-	addGroup(_("CONTROLLERS PRIORITY"));
-#else
-	addGroup(_("PLAYER ASSIGNMENTS"));
-#endif
-
-	// The running game keeps the order it was launched with (Home mode), so it cannot be changed
-	// until it is over. This has to stay the last group: nothing after it would be added.
-	if (GameSession::isActive())
-	{
-		addEntry(_("NOT AVAILABLE WHILE A GAME IS RUNNING"));
-		return;
-	}
-
-	addPlayerSettings();
 }
+
 // battery led mode levels: how many, from which battery level, colour and effect of each, and while charging
 void GuiControllersSettings::openLEDBatteryLevels()
 {
@@ -1358,17 +1152,4 @@ void GuiControllersSettings::openControllersSpecificSettings_steamdeckgun()
 	});
 
 	mWindow->pushGui(s);
-}
-
-void GuiControllersSettings::clearLoadedInput() 
-{
-	for (int i = 0; i < mLoadedInput.size(); i++) 
-		delete mLoadedInput[i];
-
-	mLoadedInput.clear();
-}
-
-GuiControllersSettings::~GuiControllersSettings() 
-{
-	clearLoadedInput();
 }

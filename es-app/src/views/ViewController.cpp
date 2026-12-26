@@ -36,6 +36,7 @@
 #include "SystemData.h"
 #include "Window.h"
 #include "guis/GuiDetectDevice.h"
+#include "guis/GuiPlayers.h"
 #include "SystemConf.h"
 #include "AudioManager.h"
 
@@ -1837,6 +1838,13 @@ bool ViewController::input(InputConfig* config, Input input)
 			Settings::getInstance()->setBool("TTS", TextToSpeech::getInstance()->toogle());
 			Settings::getInstance()->saveFile();
 		}
+
+	// (Ctrl+Shift+G)
+	if (config->getDeviceId() == DEVICE_KEYBOARD && input.value && input.id == SDLK_g && SDL_GetModState() & KMOD_CTRL && SDL_GetModState() & KMOD_SHIFT && GuiPlayers::isAvailable())
+	{
+		GuiPlayers::open(mWindow);
+		return true;
+	}
 
 	auto view = getTabView(mTab);
 

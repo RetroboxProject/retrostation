@@ -1275,14 +1275,6 @@ msgstr "Oder tippe auf den Bildschirm, um ohne fortzufahren"
 msgid "Or press any key to go on without one"
 msgstr "Oder drücke eine beliebige Taste, um ohne fortzufahren"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "CONTROLLER #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "P%i'S CONTROLLER"
-
 msgid "RED"
 msgstr "ROT"
 
@@ -1510,12 +1502,6 @@ msgstr "BENUTZERDEFINIERT"
 msgid "LED BRIGHTNESS"
 msgstr "LED-HELLIGKEIT"
 
-msgid "default"
-msgstr "Standard"
-
-msgid "NOT CONNECTED"
-msgstr "NICHT VERBUNDEN"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "CONTROLLER EINSTELLUNGEN"
 
@@ -1536,15 +1522,6 @@ msgstr ""
 "Taste für den Hotkey hast, nimm die Select-Taste. Tasten/Sticks, die du nicht"
 " hast, überspringst du durch Halten einer beliebigen Taste. Drücke zum "
 "Abschluss die Süd-Taste."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "CONTROLLER PRIORITÄT"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "SPIELERZUWEISUNGEN"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NICHT VERFÜGBAR, SOLANGE EIN SPIEL OFFEN IST"
 
 msgid "NUMBER OF LEVELS"
 msgstr "ANZAHL DER STUFEN"
@@ -3195,6 +3172,9 @@ msgstr "INFORMATIONEN"
 msgid "IP ADDRESS"
 msgstr "IP-ADDRESSE"
 
+msgid "NOT CONNECTED"
+msgstr "NICHT VERBUNDEN"
+
 msgid "INTERNET STATUS"
 msgstr "INTERNET STATUS"
 
@@ -4411,6 +4391,24 @@ msgstr "TRENNEN NICHT MÖGLICH."
 msgid "COULD NOT FORGET '%s'."
 msgstr "'%s' KONNTE NICHT ENTFERNT WERDEN."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NICHT VERFÜGBAR, SOLANGE EIN SPIEL OFFEN IST"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "SPIELERZUWEISUNGEN"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+"Drücke eine beliebige Taste auf einem Controller, um herauszufinden, welcher "
+"es ist."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "SPIELER %i"
+
+msgid "DONE"
+msgstr "FERTIG"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d of %d Softcore-Punkte"
@@ -5568,9 +5566,6 @@ msgstr "ÜBERNEHMEN"
 
 msgid "RESIZE"
 msgstr "GRÖSSE ÄNDERN"
-
-msgid "DONE"
-msgstr "FERTIG"
 
 msgid "ADD"
 msgstr "HINZUFÜGEN"

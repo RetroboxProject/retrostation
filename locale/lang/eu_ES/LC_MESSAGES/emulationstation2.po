@@ -1270,14 +1270,6 @@ msgstr "Edo ukitu pantaila aginterik gabe jarraitzeko"
 msgid "Or press any key to go on without one"
 msgstr "Edo sakatu edozein tekla aginterik gabe jarraitzeko"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "%i. AGINTE-KONTROLA"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "%i. JOKALARIAREN AGINTE-KONTROLA"
-
 msgid "RED"
 msgstr "GORRIA"
 
@@ -1503,12 +1495,6 @@ msgstr "PERTSONALIZATUA"
 msgid "LED BRIGHTNESS"
 msgstr "LEDAREN DISTIRA"
 
-msgid "default"
-msgstr "lehenetsia"
-
-msgid "NOT CONNECTED"
-msgstr "KONEKTATU GABE"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "AGINTE-KONTROLEN EZARPENAK"
 
@@ -1529,15 +1515,6 @@ msgstr ""
 "berezirik ez baduzu, erabili Select botoia. Ez dituzun botoi/palankak "
 "saltatzeko, eutsi edozein botoi sakatuta. Amaitzean, sakatu hegoaldeko botoia"
 " berresteko."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "AGINTE-KONTROLEN LEHENTASUNA"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "JOKALARIEN ESLEIPENAK"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "EZ DAGO ERABILGARRI JOKO BAT IREKITA DAGOELA"
 
 msgid "NUMBER OF LEVELS"
 msgstr "MAILA KOPURUA"
@@ -3174,6 +3151,9 @@ msgstr "INFORMAZIOA"
 msgid "IP ADDRESS"
 msgstr "IP HELBIDEA"
 
+msgid "NOT CONNECTED"
+msgstr "KONEKTATU GABE"
+
 msgid "INTERNET STATUS"
 msgstr "INTERNETEN EGOERA"
 
@@ -4383,6 +4363,22 @@ msgstr "EZIN IZAN DA DESKONEKTATU."
 msgid "COULD NOT FORGET '%s'."
 msgstr "EZIN IZAN DA '%s' AHAZTU."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "EZ DAGO ERABILGARRI JOKO BAT IREKITA DAGOELA"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "JOKALARIEN ESLEIPENAK"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Sakatu aginte baten edozein botoi zein den jakiteko."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "%i. JOKALARIA"
+
+msgid "DONE"
+msgstr "EGINA"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d / %d softcore puntu"
@@ -5533,9 +5529,6 @@ msgstr "ONARTU"
 
 msgid "RESIZE"
 msgstr "ALDATU TAMAINA"
-
-msgid "DONE"
-msgstr "EGINA"
 
 msgid "ADD"
 msgstr "GEHITU"

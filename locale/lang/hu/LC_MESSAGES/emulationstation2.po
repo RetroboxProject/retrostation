@@ -1255,14 +1255,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "VEZÉRLŐ #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "P%i VEZÉRLŐ"
-
 msgid "RED"
 msgstr "PIROS"
 
@@ -1488,12 +1480,6 @@ msgstr "EGYEDI"
 msgid "LED BRIGHTNESS"
 msgstr "LED FÉNYERŐ"
 
-msgid "default"
-msgstr "alap"
-
-msgid "NOT CONNECTED"
-msgstr "NINCS CSATLAKOZVA"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "VEZÉRLŐ BEÁLLÍTÁSAI"
 
@@ -1514,15 +1500,6 @@ msgstr ""
 "használja a kiválasztás gombot. Hagyja ki az összes nem használt gombot / "
 "kart bármelyik gomb nyomva tartásával. Nyomja meg a dél gombot a "
 "megerősítéshez, ha kész."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "A VEZÉRLŐK PRIORITÁSA"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "JÁTÉKOS FELADATOK"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3153,6 +3130,9 @@ msgstr "INFORMÁCIÓ"
 msgid "IP ADDRESS"
 msgstr "IP CÍM"
 
+msgid "NOT CONNECTED"
+msgstr "NINCS CSATLAKOZVA"
+
 msgid "INTERNET STATUS"
 msgstr "INTERNET ÁLLAPOTA"
 
@@ -4330,6 +4310,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "JÁTÉKOS FELADATOK"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d a %d softcore pontból"
@@ -5455,9 +5451,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

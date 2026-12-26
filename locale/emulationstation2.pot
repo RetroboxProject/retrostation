@@ -1255,14 +1255,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr ""
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr ""
-
 msgid "RED"
 msgstr ""
 
@@ -1488,12 +1480,6 @@ msgstr ""
 msgid "LED BRIGHTNESS"
 msgstr ""
 
-msgid "default"
-msgstr ""
-
-msgid "NOT CONNECTED"
-msgstr ""
-
 msgid "CONTROLLER SETTINGS"
 msgstr ""
 
@@ -1508,15 +1494,6 @@ msgid ""
 "its physical label. If you do not have a special button for Hotkey, use the "
 "Select button. Skip all buttons/sticks you do not have by holding any "
 "button. Press the south button to confirm when done."
-msgstr ""
-
-msgid "CONTROLLERS PRIORITY"
-msgstr ""
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr ""
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
 msgstr ""
 
 msgid "NUMBER OF LEVELS"
@@ -3125,6 +3102,9 @@ msgstr ""
 msgid "IP ADDRESS"
 msgstr ""
 
+msgid "NOT CONNECTED"
+msgstr ""
+
 msgid "INTERNET STATUS"
 msgstr ""
 
@@ -4278,6 +4258,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr ""
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr ""
@@ -5392,9 +5388,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

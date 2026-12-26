@@ -1255,14 +1255,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "CONTROLER #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "CONTROLERUL JUCĂTORULUI %i"
-
 msgid "RED"
 msgstr "ROȘU"
 
@@ -1489,12 +1481,6 @@ msgstr "PERSONALIZAT"
 msgid "LED BRIGHTNESS"
 msgstr "LUMINOZITATE LED"
 
-msgid "default"
-msgstr "implicit"
-
-msgid "NOT CONNECTED"
-msgstr "DECONECTAT"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "SETĂRI CONTROLER"
 
@@ -1515,15 +1501,6 @@ msgstr ""
 "dedicat pentru tasta rapidă, folosește butonul Select. Omite toate "
 "butoanele/manetele pe care nu le ai ținând apăsat orice buton. Apasă buntonul"
 " din sud pentru a confirma după ce ai terminat."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITĂȚI CONTROLERE"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ASOCIERI JUCĂTORI"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3150,6 +3127,9 @@ msgstr "INFORMAȚII"
 msgid "IP ADDRESS"
 msgstr "ADRESĂ IP"
 
+msgid "NOT CONNECTED"
+msgstr "DECONECTAT"
+
 msgid "INTERNET STATUS"
 msgstr "STARE INTERNET"
 
@@ -4337,6 +4317,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ASOCIERI JUCĂTORI"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d din %d puncte softcore"
@@ -5464,9 +5460,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

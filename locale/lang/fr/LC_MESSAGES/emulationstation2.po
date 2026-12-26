@@ -1275,14 +1275,6 @@ msgstr "Ou touche l’écran pour continuer sans manette"
 msgid "Or press any key to go on without one"
 msgstr "Ou appuie sur une touche pour continuer sans manette"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "MANETTE %i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "MANETTE J%i"
-
 msgid "RED"
 msgstr "ROUGE"
 
@@ -1509,12 +1501,6 @@ msgstr "PERSONNALISÉ"
 msgid "LED BRIGHTNESS"
 msgstr "LUMINOSITÉ DES LEDS"
 
-msgid "default"
-msgstr "par défaut"
-
-msgid "NOT CONNECTED"
-msgstr "DÉCONNECTÉ"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "PARAMÈTRES DES MANETTES"
 
@@ -1535,15 +1521,6 @@ msgstr ""
 "bouton Select. Pour ignorer les boutons/sticks que tu n’as pas, maintiens "
 "n’importe quel bouton. Appuie sur le bouton sud pour confirmer une fois "
 "terminé."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ORDRE DES MANETTES"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "AFFECTATION DES JOUEURS"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "INDISPONIBLE QUAND UN JEU EST OUVERT"
 
 msgid "NUMBER OF LEVELS"
 msgstr "NOMBRE DE NIVEAUX"
@@ -3178,6 +3155,9 @@ msgstr "INFORMATIONS"
 msgid "IP ADDRESS"
 msgstr "ADRESSE IP"
 
+msgid "NOT CONNECTED"
+msgstr "DÉCONNECTÉ"
+
 msgid "INTERNET STATUS"
 msgstr "STATUT INTERNET"
 
@@ -4387,6 +4367,23 @@ msgstr "IMPOSSIBLE DE SE DÉCONNECTER."
 msgid "COULD NOT FORGET '%s'."
 msgstr "IMPOSSIBLE D’OUBLIER '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "INDISPONIBLE QUAND UN JEU EST OUVERT"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "AFFECTATION DES JOUEURS"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+"Appuie sur n’importe quel bouton d’une manette pour savoir laquelle c’est."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "JOUEUR %i"
+
+msgid "DONE"
+msgstr "TERMINÉ"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d sur %d points (mode facile)"
@@ -5540,9 +5537,6 @@ msgstr "ACCEPTER"
 
 msgid "RESIZE"
 msgstr "REDIMENSIONNER"
-
-msgid "DONE"
-msgstr "TERMINÉ"
 
 msgid "ADD"
 msgstr "AJOUTER"

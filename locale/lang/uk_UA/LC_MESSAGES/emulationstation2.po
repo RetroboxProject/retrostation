@@ -1255,14 +1255,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "КОНТРОЛЕР №%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "КОНТРОЛЕР ГРАВЦЯ P%i"
-
 msgid "RED"
 msgstr "ЧЕРВОНИЙ"
 
@@ -1488,12 +1480,6 @@ msgstr "ВЛАСНИЙ"
 msgid "LED BRIGHTNESS"
 msgstr "ЯСКРАВІСТЬ LED"
 
-msgid "default"
-msgstr "типово"
-
-msgid "NOT CONNECTED"
-msgstr "НЕ ПІДКЛЮЧЕНО"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ"
 
@@ -1514,15 +1500,6 @@ msgstr ""
 "використайте кнопку Select. Пропустіть усі кнопки/стіки, яких у вас немає, "
 "утримуючи будь-яку кнопку. По завершенні натисніть південну кнопку для "
 "підтвердження."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "ПРІОРИТЕТ КОНТРОЛЕРІВ"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ПРИЗНАЧЕННЯ ГРАВЦІВ"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3151,6 +3128,9 @@ msgstr "ІНФОРМАЦІЯ"
 msgid "IP ADDRESS"
 msgstr "IP-АДРЕСА"
 
+msgid "NOT CONNECTED"
+msgstr "НЕ ПІДКЛЮЧЕНО"
+
 msgid "INTERNET STATUS"
 msgstr "СТАН ІНТЕРНЕТУ"
 
@@ -4332,6 +4312,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ПРИЗНАЧЕННЯ ГРАВЦІВ"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d із %d очок softcore"
@@ -5459,9 +5455,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

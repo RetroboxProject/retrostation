@@ -1253,14 +1253,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "コントローラー #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "プレイヤー %i コントローラー"
-
 msgid "RED"
 msgstr "赤"
 
@@ -1486,12 +1478,6 @@ msgstr "カスタム"
 msgid "LED BRIGHTNESS"
 msgstr "LED 輝度"
 
-msgid "default"
-msgstr "標準"
-
-msgid "NOT CONNECTED"
-msgstr "未接続"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "コントローラー 設定"
 
@@ -1510,15 +1496,6 @@ msgstr ""
 "コントローラーのボタン設定を行います。 このコントローラのボタンのラベル通りでは なく、システムで使用するボタン位置に "
 "基づいて設定します。（A,B,X,Yの位置） ホットキー用の特別なボタン(PSやHome)が ない場合は、「セレクト」ボタンを使用して "
 "ください。ボタンを長押しで、割り当てられない ボタン/スティックをスキップします。 完了したら、決定（南）ボタンを押して確認してください。"
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "コントローラーの優先順位"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "プレイヤーの割当"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr "残量段階数"
@@ -3134,6 +3111,9 @@ msgstr "情報"
 msgid "IP ADDRESS"
 msgstr "IP アドレス"
 
+msgid "NOT CONNECTED"
+msgstr "未接続"
+
 msgid "INTERNET STATUS"
 msgstr "接続状態"
 
@@ -4304,6 +4284,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "プレイヤーの割当"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d / %d ソフトコア ポイント"
@@ -5429,9 +5425,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"

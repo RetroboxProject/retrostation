@@ -1271,14 +1271,6 @@ msgstr "O tocca lo schermo per continuare senza"
 msgid "Or press any key to go on without one"
 msgstr "O premi un tasto qualsiasi per continuare senza"
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "CONTROLLER #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "CONTROLLER P%i"
-
 msgid "RED"
 msgstr "ROSSO"
 
@@ -1504,12 +1496,6 @@ msgstr "PERSONALIZZATO"
 msgid "LED BRIGHTNESS"
 msgstr "LUMINOSITA' LED"
 
-msgid "default"
-msgstr "default"
-
-msgid "NOT CONNECTED"
-msgstr "NON CONNESSO"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "IMPOSTAZIONI CONTROLLER"
 
@@ -1529,15 +1515,6 @@ msgstr ""
 "nonsecondo le descrizioni. Se non hai un bottone dedicato per hotkey, usa "
 "ilbottone di selezione. Salta tutti i bottoni che non hai premendo un "
 "qualunquebottone. Premi il bottone sud per confermare quando hai finito."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORITÀ CONTROLLERS"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ASSEGNAZIONE GIOCATORI"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NON DISPONIBILE CON UN GIOCO APERTO"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3168,6 +3145,9 @@ msgstr "INFORMAZIONI"
 msgid "IP ADDRESS"
 msgstr "INDIRIZZO IP"
 
+msgid "NOT CONNECTED"
+msgstr "NON CONNESSO"
+
 msgid "INTERNET STATUS"
 msgstr "STATO DI RETE"
 
@@ -4370,6 +4350,22 @@ msgstr "IMPOSSIBILE DISCONNETTERSI."
 msgid "COULD NOT FORGET '%s'."
 msgstr "IMPOSSIBILE DIMENTICARE '%s'."
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr "NON DISPONIBILE CON UN GIOCO APERTO"
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ASSEGNAZIONE GIOCATORI"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr "Premi un pulsante qualsiasi di un controller per sapere qual è."
+
+#, c-format
+msgid "PLAYER %i"
+msgstr "GIOCATORE %i"
+
+msgid "DONE"
+msgstr "FATTO"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d di %d punti softcore"
@@ -5510,9 +5506,6 @@ msgstr "ACCETTA"
 
 msgid "RESIZE"
 msgstr "RIDIMENSIONA"
-
-msgid "DONE"
-msgstr "FATTO"
 
 msgid "ADD"
 msgstr "AGGIUNGI"

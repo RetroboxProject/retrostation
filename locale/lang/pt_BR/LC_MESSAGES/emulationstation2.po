@@ -1258,14 +1258,6 @@ msgstr ""
 msgid "Or press any key to go on without one"
 msgstr ""
 
-#, c-format
-msgid "CONTROLLER #%i"
-msgstr "CONTROLE #%i"
-
-#, c-format
-msgid "P%i'S CONTROLLER"
-msgstr "CONTROLE DO JOGADOR %i"
-
 msgid "RED"
 msgstr "VERMELHO"
 
@@ -1493,12 +1485,6 @@ msgstr "PERSONALIZAR"
 msgid "LED BRIGHTNESS"
 msgstr "BRILHO LED"
 
-msgid "default"
-msgstr "padrão"
-
-msgid "NOT CONNECTED"
-msgstr "DESCONECTADO"
-
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTES DE CONTROLE"
 
@@ -1520,15 +1506,6 @@ msgstr ""
 "botões/analógicos/alavancas que seu controle não possui, pressione e segure "
 "qualquer botão. Pressione o botão sul para confirmar quando estiver "
 "concluído."
-
-msgid "CONTROLLERS PRIORITY"
-msgstr "PRIORIDADE DOS CONTROLADORES"
-
-msgid "PLAYER ASSIGNMENTS"
-msgstr "ATRIBUIÇÕES DO JOGADOR"
-
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr ""
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -3159,6 +3136,9 @@ msgstr "INFORMAÇÃO"
 msgid "IP ADDRESS"
 msgstr "ENDEREÇO IP"
 
+msgid "NOT CONNECTED"
+msgstr "DESCONECTADO"
+
 msgid "INTERNET STATUS"
 msgstr "ESTADO DA CONEXÃO COM A INTERNET"
 
@@ -4337,6 +4317,22 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
+msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgstr ""
+
+msgid "PLAYER ASSIGNMENTS"
+msgstr "ATRIBUIÇÕES DO JOGADOR"
+
+msgid "Press any button on a controller to find out which one it is."
+msgstr ""
+
+#, c-format
+msgid "PLAYER %i"
+msgstr ""
+
+msgid "DONE"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d de %d pontos livres"
@@ -5466,9 +5462,6 @@ msgid "ACCEPT"
 msgstr ""
 
 msgid "RESIZE"
-msgstr ""
-
-msgid "DONE"
 msgstr ""
 
 msgid "ADD"
