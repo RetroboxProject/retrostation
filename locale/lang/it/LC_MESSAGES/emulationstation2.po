@@ -5351,15 +5351,9 @@ msgstr "Retrobox non ha un installatore per %s, quindi non si può aggiornare."
 msgid "%s packages"
 msgstr "%s pacchetti"
 
-msgid "UPDATING RETROBOX..."
-msgstr "AGGIORNAMENTO DI RETROBOX…"
-
 #, c-format
 msgid "COULD NOT UPDATE %s"
 msgstr "IMPOSSIBILE AGGIORNARE %s"
-
-msgid "Retrobox is up to date. Open it again to use what changed."
-msgstr "Retrobox è aggiornato. Riaprilo per usare le novità."
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "CI SONO AGGIORNAMENTI DEL SISTEMA"

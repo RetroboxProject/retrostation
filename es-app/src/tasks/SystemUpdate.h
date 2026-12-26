@@ -6,18 +6,15 @@ class Window;
 
 // Updating from the menus, and knowing whether there is something to update.
 //
-// It says it of retrostation everywhere, of retrobox-core where it is, and of the packages of the system, with the channel they
-// come from, only in the sessions where Retrobox is all there is.
-//
-// On Android the app updates itself (see ContentInstaller). In a session of Retrobox the task screen (see TaskView) updates all
-// of the machine: how, is for retrobox-system-settings. On a desktop it runs `retrobox --update` (retrobox-core), which only
-// brings the packages of Retrobox, and the desktop asks for the password.
+// On Android the app updates itself (see ContentInstaller), from the releases of GitHub. In a session of Retrobox, where it is all
+// there is of the machine, retrobox-console-settings says what is pending, and the task screen (see TaskView) updates it. On a
+// desktop there is nothing here: Retrobox's packages come with the updates of the system.
 namespace SystemUpdate
 {
 	// Whether new versions are looked for here
 	bool available();
 
-	// Reads the releases of GitHub, says whether there is a new version and offers it
+	// Looks for something new, says it and offers it
 	void check(Window* window);
 
 	// The same when the program starts, unless it was turned off in the menu: it only says something when there is one

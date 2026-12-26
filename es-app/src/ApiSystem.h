@@ -409,9 +409,9 @@ public:
 	std::vector<std::string> getSystemLanguages();
 	std::string getSystemLanguage();
 	std::pair<std::string, int> setSystemLanguage(const std::string& language);
-	// retrobox: console mode's updates, of all of the machine: what is pending ("<from> <channel> <how many packages>" lines) and
-	// the command that updates (none when it cannot)
-	std::vector<std::string> getPendingPackages();
+	// retrobox: console mode's updates, of all of the machine: what is pending (see retrobox-update --pending), asking for it now or
+	// with what it knew today, and the command that updates (none when it cannot)
+	std::vector<std::string> getPendingPackages(bool refresh);
 	std::vector<std::string> getSystemUpdateCommand();
 	// retrobox: whether the updates bring the pre-releases too. On a console the machine knows it (Retrobox's apt repository of the
 	// pre-releases is there or not); elsewhere it is a setting

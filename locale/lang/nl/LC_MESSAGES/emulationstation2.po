@@ -5386,16 +5386,9 @@ msgstr ""
 msgid "%s packages"
 msgstr "%s pakketten"
 
-msgid "UPDATING RETROBOX..."
-msgstr "RETROBOX WORDT BIJGEWERKT…"
-
 #, c-format
 msgid "COULD NOT UPDATE %s"
 msgstr "KON %s NIET BIJWERKEN"
-
-msgid "Retrobox is up to date. Open it again to use what changed."
-msgstr ""
-"Retrobox is bijgewerkt. Open het opnieuw om de wijzigingen te gebruiken."
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "ER ZIJN UPDATES VAN HET SYSTEEM"

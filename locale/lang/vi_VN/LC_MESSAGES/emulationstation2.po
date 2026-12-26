@@ -5279,14 +5279,8 @@ msgstr ""
 msgid "%s packages"
 msgstr ""
 
-msgid "UPDATING RETROBOX..."
-msgstr ""
-
 #, c-format
 msgid "COULD NOT UPDATE %s"
-msgstr ""
-
-msgid "Retrobox is up to date. Open it again to use what changed."
 msgstr ""
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"

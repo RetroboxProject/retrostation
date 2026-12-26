@@ -2754,18 +2754,22 @@ std::pair<std::string, int> ApiSystem::setSystemKeyboard(const std::string& layo
 	return executeScript(getRetroboxSystemCommand() + " keyboard set \"" + layout + "\" \"" + variant + "\"", nullptr);
 }
 
-std::vector<std::string> ApiSystem::getPendingPackages()
+std::vector<std::string> ApiSystem::getPendingPackages(bool refresh)
 {
 	if (!hasConsoleSettings())
 		return {};
-	return executeEnumerationScript(getRetroboxSystemCommand() + " update pending 2>/dev/null");
+	return executeEnumerationScript(getRetroboxSystemCommand() + " update pending" + (refresh ? " --refresh" : "") + " 2>/dev/null");
 }
 
 std::vector<std::string> ApiSystem::getSystemUpdateCommand()
 {
 	if (!hasConsoleSettings() || executeScript(getRetroboxSystemCommand() + " update available", nullptr).second != 0)
 		return {};
-	return { Settings::getInstance()->getString("RetroboxSystemSettings"), "update", "run" };
+
+	std::vector<std::string> command = { Settings::getInstance()->getString("RetroboxSystemSettings"), "update", "run" };
+	if (allowsPrereleases()) // (the machine's own updater needs to know it: nx-debian's)
+		command.push_back("--allow-prereleases");
+	return command;
 }
 
 bool ApiSystem::allowsPrereleases()

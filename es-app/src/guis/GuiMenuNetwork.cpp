@@ -92,9 +92,10 @@
 
 void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 {
-	GuiSettings *updateGui = new GuiSettings(mWindow, _("UPDATES & DOWNLOADS").c_str());
+	const bool updates = SystemUpdate::available();
+	GuiSettings *updateGui = new GuiSettings(mWindow, updates ? _("UPDATES & DOWNLOADS") : _("DOWNLOADS"));
 
-	if (SystemUpdate::available())
+	if (updates)
 	{
 		updateGui->addGroup(_("UPDATES"));
 
@@ -123,9 +124,9 @@ void GuiMenu::openUpdatesSettings(bool selectTorrentService)
 				mWindow->pushGui(new GuiMsgBox(mWindow, result.first, _("OK"), nullptr));
 			}
 		});
-	}
 
-	updateGui->addGroup(_("DOWNLOADS"));
+		updateGui->addGroup(_("DOWNLOADS"));
+	}
 
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE))
 	{

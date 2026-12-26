@@ -4,20 +4,21 @@
 #include "ContentInstaller.h"
 #include "EmulationStation.h"
 #include "GameSession.h"
-#include "HttpReq.h"
 #include "LocaleES.h"
 #include "Log.h"
 #include "Settings.h"
-#include "SystemInfo.h"
 #include "Window.h"
 #include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
-#include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "views/TaskView.h"
 #include "views/ViewController.h"
 
+#ifdef __ANDROID__
+#include "HttpReq.h"
+
 #include <rapidjson/document.h>
+#endif
 
 #include <cstdlib>
 #include <thread>
@@ -29,25 +30,12 @@ namespace
 
 	struct News
 	{
-		bool read = false;     // false: GitHub could not be asked
+		bool read = false;     // false: whoever knows could not be asked
 		std::string versions;  // a line for each package that has a new version, with the old one and the new one
 		std::string system;    // and the one of the system: its channel, and how many of its packages have one
 	};
 
-	// What the machine has to update, where Retrobox is all there is of it (see retrobox-system-settings): a desktop says it by itself
-	std::string systemNews()
-	{
-		std::string news;
-		for (const std::string& line : ApiSystem::getInstance()->getPendingPackages()) // Debian trixie 12
-		{
-			LOG(LogInfo) << "SystemUpdate: pending: " << line;
-			const std::vector<std::string> words = Utils::String::split(line, ' ');
-			if (words.size() == 3 && atoi(words[2].c_str()) > 0)
-				news += "\n" + words[0] + " (" + words[1] + "): " + Utils::String::replace(_("%s packages"), "%s", words[2]);
-		}
-		return news;
-	}
-
+#ifdef __ANDROID__
 	// Compares versions number by number (0.1 is 0.1.0, and 0.1.0.20261222204902 is above both)
 	bool isNewer(const std::string& version, const std::string& than)
 	{
@@ -61,25 +49,21 @@ namespace
 		return false;
 	}
 
-	// The highest version of a package in the releases of its repository: its files are <package>_<version>_<...><suffix>.
-	// A .deb has the revision of its distribution too (0.1-1deb13), which is the same version for every one of them
-	bool latestVersion(const std::string& package, bool prereleases, std::string& latest)
+	// The highest version of the app in the releases of its repository: its files are retrostation_<version>_android_<...>.apk
+	bool latestVersion(bool prereleases, std::string& latest)
 	{
-#if defined(__ANDROID__) && defined(__aarch64__)
+#ifdef __aarch64__
 		const std::string suffix = "_android_arm64.apk";
-#elif defined(__ANDROID__)
-		const std::string suffix = "_android_armhf.apk";
 #else
-		const std::string suffix = ".deb";
+		const std::string suffix = "_android_armhf.apk";
 #endif
-		const char* api = getenv("RETROBOX_GITHUB_API"); // (as in retrobox-update)
 
 		HttpReqOptions options;
 		options.verifySsl = true;
-		HttpReq request(std::string(api != nullptr ? api : "https://api.github.com") + "/repos/RetroboxProject/" + package + "/releases?per_page=30", &options);
+		HttpReq request("https://api.github.com/repos/RetroboxProject/retrostation/releases?per_page=30", &options);
 		if (!request.wait())
 		{
-			LOG(LogWarning) << "SystemUpdate: cannot read the releases of " << package << ": " << request.getErrorMsg();
+			LOG(LogWarning) << "SystemUpdate: cannot read the releases: " << request.getErrorMsg();
 			return false;
 		}
 
@@ -88,7 +72,7 @@ namespace
 		if (releases.HasParseError() || !releases.IsArray())
 			return false;
 
-		const std::string prefix = package + "_";
+		const std::string prefix = "retrostation_";
 		for (const auto& release : releases.GetArray())
 		{
 			if (!release.IsObject() || !release.HasMember("assets") || !release["assets"].IsArray())
@@ -106,7 +90,7 @@ namespace
 				if (!Utils::String::startsWith(name, prefix) || !Utils::String::endsWith(name, suffix))
 					continue;
 
-				const std::string version = name.substr(prefix.size(), name.find_first_of("_-", prefix.size()) - prefix.size());
+				const std::string version = name.substr(prefix.size(), name.find('_', prefix.size()) - prefix.size());
 				if (latest.empty() || isNewer(version, latest))
 					latest = version;
 			}
@@ -115,44 +99,38 @@ namespace
 		return true;
 	}
 
-	News readNews(bool prereleases)
+	News readNews(bool)
 	{
-		std::vector<std::pair<std::string, std::string>> installed = { { "retrostation", PROGRAM_VERSION_STRING } };
-		if (!SystemInfo::retroboxVersion().empty())
-			installed.insert(installed.begin(), std::make_pair("retrobox-core", SystemInfo::retroboxVersion()));
-
+		std::string latest;
 		News news;
-		for (const auto& package : installed)
-		{
-			std::string latest;
-			if (!latestVersion(package.first, prereleases, latest))
-				return News();
-
-			LOG(LogInfo) << "SystemUpdate: " << package.first << " " << package.second << ", the last one is " << (latest.empty() ? "none" : latest);
-			if (!latest.empty() && isNewer(latest, package.second))
-				news.versions += "\n" + package.first + ": " + package.second + " > " + latest;
-		}
-
-		news.system = systemNews();
-		news.read = true;
+		news.read = latestVersion(ApiSystem::getInstance()->allowsPrereleases(), latest);
+		if (news.read && !latest.empty() && isNewer(latest, PROGRAM_VERSION_STRING))
+			news.versions = std::string("\nretrostation: ") + PROGRAM_VERSION_STRING + " > " + latest;
 		return news;
 	}
+#else
+	// All of it is of the machine, Retrobox's packages too (see retrobox-console-settings). With refresh it is what there is right
+	// now, else what it knew today
+	News readNews(bool refresh)
+	{
+		News news;
+		for (const std::string& line : ApiSystem::getInstance()->getPendingPackages(refresh))
+		{
+			LOG(LogInfo) << "SystemUpdate: pending: " << line;
+			news.read = true;
+
+			const std::vector<std::string> words = Utils::String::split(line, ' ');
+			if (words.size() == 4 && words[2] == ">") // retrobox-core 0.10 > 0.11
+				news.versions += "\n" + words[0] + ": " + words[1] + " > " + words[3];
+			else if (words.size() == 3 && atoi(words[2].c_str()) > 0) // Debian trixie 12
+				news.system += "\n" + words[0] + " (" + words[1] + "): " + Utils::String::replace(_("%s packages"), "%s", words[2]);
+		}
+		return news;
+	}
+#endif
 
 	// ---------------------------------------------------------------------------------------------
 	// the update
-
-	// The command that updates: all of the machine with the program of its settings, and only the packages of Retrobox on a desktop,
-	// that asks for the password with its own window. None when it cannot be done here
-	std::vector<std::string> command()
-	{
-		std::vector<std::string> result = ApiSystem::getInstance()->getSystemUpdateCommand();
-		if (result.empty() && !ApiSystem::getInstance()->hasConsoleSettings() && Utils::FileSystem::isRegularFile(retroboxScript("retrobox")))
-			result = { retroboxScript("retrobox"), "--update" };
-
-		if (!result.empty() && ApiSystem::getInstance()->allowsPrereleases())
-			result.push_back("--allow-prereleases");
-		return result;
-	}
 
 	void start(Window* window)
 	{
@@ -161,37 +139,29 @@ namespace
 #else
 		TaskView::Options options;
 		options.label = "Retrobox";
-		options.command = command();
+		options.command = ApiSystem::getInstance()->getSystemUpdateCommand();
 		options.log = TaskProcess::logPath("update");
 		options.confirmed = true;
-		if (ApiSystem::getInstance()->hasConsoleSettings())
-			options.update = true;
-		else
-		{
-			options.doing = _("UPDATING RETROBOX...");
-			options.failed = Utils::String::replace(_("COULD NOT UPDATE %s"), "%s", "RETROBOX");
-			options.onClose = [window](int status)
-			{
-				if (status == TaskView::EXIT_INSTALLED)
-					window->pushGui(new GuiMsgBox(window, _("Retrobox is up to date. Open it again to use what changed."), _("OK"), nullptr, ICON_INFORMATION));
-			};
-		}
+		options.update = true;
 		ViewController::get()->openTask(options);
 #endif
 	}
 
-	// (without Retrobox, this program is all there is of it)
 	std::string newVersionText(const News& news)
 	{
 		if (news.versions.empty())
 			return _("THERE ARE UPDATES OF THE SYSTEM");
-		return SystemInfo::retroboxVersion().empty() ? _("THERE IS A NEW VERSION OF RETROSTATION") : _("THERE IS A NEW VERSION OF RETROBOX");
+#ifdef __ANDROID__
+		return _("THERE IS A NEW VERSION OF RETROSTATION");
+#else
+		return _("THERE IS A NEW VERSION OF RETROBOX");
+#endif
 	}
 
 	void offer(Window* window, const std::string& text, const std::string& yes)
 	{
 #ifndef __ANDROID__
-		if (command().empty()) // (it was installed in some other way, and is updated in the same one)
+		if (ApiSystem::getInstance()->getSystemUpdateCommand().empty()) // (it was installed in some other way, and is updated in the same one)
 		{
 			window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, ICON_INFORMATION));
 			return;
@@ -203,28 +173,30 @@ namespace
 
 bool SystemUpdate::available()
 {
-#if WIN32 || defined(BATOCERA)
-	return false;
-#else
+#ifdef __ANDROID__
 	return true;
+#else
+	return ApiSystem::getInstance()->hasConsoleSettings();
 #endif
 }
 
 void SystemUpdate::check(Window* window)
 {
-	const bool prereleases = ApiSystem::getInstance()->allowsPrereleases();
 	window->pushGui(new GuiLoading<News>(window, _("LOOKING FOR UPDATES"),
-		[prereleases](auto gui) { return readNews(prereleases); },
+		[](auto gui) { return readNews(true); },
 		[window](News news)
 		{
 			if (!news.versions.empty() || !news.system.empty())
 				offer(window, newVersionText(news) + "\n" + news.versions + news.system, _("UPDATE"));
 			else if (!news.read)
 				window->pushGui(new GuiMsgBox(window, _("THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"), _("OK"), nullptr, ICON_ERROR));
-			else if (ApiSystem::getInstance()->hasConsoleSettings()) // (the updater also brings what is not looked at here, such as the overlay)
-				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
 			else
+#ifdef __ANDROID__
 				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
+#else
+				// (the machine's own updater can bring something else: nx-debian's)
+				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
+#endif
 		}));
 }
 
@@ -233,15 +205,14 @@ void SystemUpdate::checkAtStart(Window* window)
 	if (!Settings::getInstance()->getBool("CheckUpdatesAtStart") || !available())
 		return;
 
-	// Not with the watchers of NetworkThread: the interface waits for them, and GitHub can take a while to answer
-	const bool prereleases = ApiSystem::getInstance()->allowsPrereleases();
-	std::thread([window, prereleases]
+	// Not with the watchers of NetworkThread: the interface waits for them, and this can take a while to answer
+	std::thread([window]
 	{
 		News news;
 		for (int i = 0; i < 5 && !news.read; i++)
 		{
 			std::this_thread::sleep_for(std::chrono::seconds(i == 0 ? 5 : 60)); // (the network may not be there yet)
-			news = readNews(prereleases);
+			news = readNews(false);
 		}
 
 		if (news.versions.empty() && news.system.empty())

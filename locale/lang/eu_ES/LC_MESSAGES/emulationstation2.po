@@ -5375,15 +5375,9 @@ msgstr ""
 msgid "%s packages"
 msgstr "%s pakete"
 
-msgid "UPDATING RETROBOX..."
-msgstr "RETROBOX EGUNERATZEN…"
-
 #, c-format
 msgid "COULD NOT UPDATE %s"
 msgstr "EZIN IZAN DA %s EGUNERATU"
-
-msgid "Retrobox is up to date. Open it again to use what changed."
-msgstr "Retrobox eguneratuta dago. Ireki berriro aldatutakoa erabiltzeko."
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "SISTEMAREN EGUNERATZEAK DAUDE"

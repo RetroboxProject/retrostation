@@ -210,7 +210,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : PageView(window, _
 		if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BATOCERASTORE) || ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEMESDOWNLOADER) ||
 			(ApiSystem::getInstance()->isScriptingSupported(ApiSystem::THEBEZELPROJECT) && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::DECORATIONS)) ||
 			ApiSystem::getInstance()->isScriptingSupported(ApiSystem::UPGRADE))
-			addEntry(_("UPDATES & DOWNLOADS"), true, [this] { openUpdatesSettings(); }, "iconUpdates");
+			addEntry(SystemUpdate::available() ? _("UPDATES & DOWNLOADS") : _("DOWNLOADS"), true, [this] { openUpdatesSettings(); }, "iconUpdates");
 
 		addEntry(_("GENERAL SETTINGS"), true, [this] { openGeneralSettings(); }, "iconSystem");
 

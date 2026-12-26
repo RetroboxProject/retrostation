@@ -5380,15 +5380,9 @@ msgstr ""
 msgid "%s packages"
 msgstr "%s paquets"
 
-msgid "UPDATING RETROBOX..."
-msgstr "MISE À JOUR DE RETROBOX…"
-
 #, c-format
 msgid "COULD NOT UPDATE %s"
 msgstr "IMPOSSIBLE DE METTRE À JOUR %s"
-
-msgid "Retrobox is up to date. Open it again to use what changed."
-msgstr "Retrobox est à jour. Rouvre-le pour utiliser ce qui a changé."
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "DES MISES À JOUR DU SYSTÈME SONT DISPONIBLES"
