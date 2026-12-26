@@ -452,7 +452,7 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 	mTrashIcon->render(trans);
 }
 
-static const unsigned int DOCK_DARK = 0x2A2B32FF, DOCK_LIGHT = 0xFCFCFEFF;
+static const unsigned int DOCK_DARK = 0x2A2B32C0, DOCK_LIGHT = 0xFCFCFEC0;
 
 // The colors of a button of the dock: the one of its circle and the one of its icon. Each has its own of the palette, in the same
 // tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "dark-color", or "light-color" in a light theme)
