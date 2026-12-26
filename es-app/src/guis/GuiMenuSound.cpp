@@ -247,6 +247,13 @@ void GuiMenu::addSystemSoundSettings(GuiSettings* s, bool icons)
 		if (now.profiles.empty())
 			list->add(_("NONE"), "", true);
 	};
+	auto fillInputs = [](List* list, const AudioSetup& now)
+	{
+		for (const auto& input : now.inputs)
+			list->add(input.second, input.first, input.first == now.input, false);
+		if (now.inputs.empty())
+			list->add(_("NONE"), "", true);
+	};
 
 	auto outputs = std::make_shared<List>(mWindow, _("AUDIO OUTPUT"), false);
 	fillOutputs(outputs.get(), setup);
@@ -256,8 +263,32 @@ void GuiMenu::addSystemSoundSettings(GuiSettings* s, bool icons)
 	fillProfiles(profiles.get(), setup);
 	s->addWithDescription(_("AUDIO PROFILE"), _("Available options can change depending on current audio output."), profiles, nullptr, icons ? ":/icons/equalizer-fill.svg" : "", false, true);
 
-	// They change at once, and with one of them what there is in the other (the three are of this menu, and go with it)
-	auto changed = [volume = volume.get(), outputs = outputs.get(), profiles = profiles.get(), fillOutputs, fillProfiles]
+	std::shared_ptr<List> inputs;
+	std::function<void(const AudioSetup&)> showInput;
+	if (setup.canRecord())
+	{
+		inputs = std::make_shared<List>(mWindow, _("MICROPHONE"), false);
+		fillInputs(inputs.get(), setup);
+		s->addWithLabel(_("MICROPHONE"), inputs, false, nullptr, icons ? ":/icons/mic-fill.svg" : "");
+
+		auto level = std::make_shared<SliderComponent>(mWindow, 0.f, 100.f, 1.f, "%");
+		auto shown = std::make_shared<float>();
+		showInput = [level = level.get(), shown](const AudioSetup& now)
+		{
+			level->setValue((float)now.inputVolume);
+			*shown = level->getValue();
+		};
+		showInput(setup);
+		s->addWithLabel(_("MICROPHONE VOLUME"), level, false, nullptr, icons ? ":/icons/volume-up-fill.svg" : "");
+		s->addSaveFunc([level, shown, inputs]
+		{
+			if (level->getValue() != *shown && !inputs->getSelected().empty())
+				AudioSetup::setInputVolume(inputs->getSelected(), (int)Math::round(level->getValue()));
+		});
+	}
+
+	// They change at once, and with one of them what there is in the others (all of them are of this menu, and go with it)
+	auto changed = [volume = volume.get(), outputs = outputs.get(), profiles = profiles.get(), inputs = inputs.get(), fillOutputs, fillProfiles, fillInputs, showInput]
 	{
 		VolumeControl::getInstance()->deinit(); // (it is the one of the output)
 		VolumeControl::getInstance()->init();
@@ -275,9 +306,13 @@ void GuiMenu::addSystemSoundSettings(GuiSettings* s, bool icons)
 				volume->setValue((float)VolumeControl::getInstance()->getVolume());
 		});
 		profiles->populateAsync<AudioSetup>(read, fillProfiles);
+		if (inputs != nullptr)
+			inputs->populateAsync<AudioSetup>(read, [fillInputs, showInput](List* list, const AudioSetup& now) { fillInputs(list, now); showInput(now); });
 	};
 	outputs->setSelectedChangedCallback([changed](const std::string& name) { AudioSetup::setOutput(name); changed(); });
 	profiles->setSelectedChangedCallback([changed](const std::string& name) { AudioSetup::read().setProfile(name); changed(); });
+	if (inputs != nullptr)
+		inputs->setSelectedChangedCallback([showInput](const std::string& name) { AudioSetup::setInput(name); showInput(AudioSetup::read()); });
 }
 
 void GuiMenu::openMusicServiceSettings(Window* window, MusicService* service)
