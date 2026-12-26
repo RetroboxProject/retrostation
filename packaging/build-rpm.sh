@@ -72,6 +72,7 @@ cp -a %{stage}/. %{buildroot}/
 /opt/retrobox/frontend
 /usr/bin/retrostation
 /usr/bin/retrobox-emulationstation
+/usr/share/retrobox/components/emulationstation
 %license /usr/share/doc/retrostation/copyright
 %license /usr/share/doc/retrostation/licenses
 /usr/share/doc/retrostation/BUILDINFO

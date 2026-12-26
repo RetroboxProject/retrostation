@@ -7,6 +7,9 @@
 #   /opt/retrobox/frontend/emulationstation   the binary
 #   /opt/retrobox/frontend/resources/         fonts, images, default data
 #   /opt/retrobox/frontend/locale/            translations
+#   /opt/retrobox/frontend/component.ini      what it is for retrobox-core
+#   /usr/share/retrobox/components/emulationstation   symlink to frontend/, where
+#                                             retrobox-core looks for it
 #   /usr/bin/retrostation                     symlink to the binary
 #   /usr/bin/retrobox-emulationstation        symlink too (the name retrobox-core knows)
 #   /usr/share/doc/retrostation/copyright, licenses/, BUILDINFO
@@ -43,6 +46,15 @@ find "${ROOT}/resources" -maxdepth 1 -type f -name '*.ttf' ! -name 'NotoSans-Con
 cp -a "${SRC}/locale" "${ROOT}/locale"
 find "${ROOT}/locale" -type f ! -name '*.po' ! -name '*.tsv' -delete
 find "${ROOT}/locale" -type d -empty -delete
+
+case "$(uname -m)" in
+    x86_64) arch=amd64 ;;
+    aarch64) arch=arm64 ;;
+    *) arch="$(uname -m)" ;;
+esac
+sed -e "s/@VERSION@/$(pkg_version)/" -e "s/@ARCH@/${arch}/" "${HERE}/component.ini" > "${ROOT}/component.ini"
+mkdir -p "${DESTDIR}${COMPONENT_LINK%/*}"
+ln -s "${INSTALL_ROOT}" "${DESTDIR}${COMPONENT_LINK}"
 
 # Modes: directories 755, everything else 644 (the binary stays 755).
 find "${ROOT}" -type d -exec chmod 755 {} +

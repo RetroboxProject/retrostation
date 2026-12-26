@@ -66,6 +66,9 @@ for link in /usr/bin/retrostation /usr/bin/retrobox-emulationstation; do
     [[ "$(readlink "${link}")" == "${BIN}" ]] || fail "${link} does not point to ${BIN}"
 done
 [[ -n "$(ls -A /opt/retrobox/frontend/resources 2>/dev/null)" ]] || fail "resources/ is empty"
+# Where retrobox-core looks for its components
+grep -qx "version = [0-9.]*" /usr/share/retrobox/components/emulationstation/component.ini \
+    || fail "it is not a component of retrobox-core"
 # The translations are read as they are (es-core/src/LocaleES.cpp): the texts, and the names of the days and months.
 for f in lang/es/LC_MESSAGES/emulationstation2.po calendar.tsv; do
     [[ -s "/opt/retrobox/frontend/locale/${f}" ]] || fail "locale/${f} is missing"

@@ -48,8 +48,6 @@ mv "${WORK}/stage${INSTALL_ROOT}" "${APPDIR}/usr/bin"
 for file in "${APPDIR}"/usr/bin/*; do ln -s "usr/bin/${file##*/}" "${APPDIR}/"; done
 for link in "${BIN_LINKS[@]}"; do ln -s ../usr/bin/emulationstation "${APPDIR}/bin/${link##*/}"; done
 mv "${WORK}/stage/usr/share/doc/${PKG_NAME}" "${APPDIR}/usr/share/doc/"
-sed -e "s/@VERSION@/${PKG_VERSION}/" -e "s/@ARCH@/$(dpkg --print-architecture)/" "${HERE}/component.ini" \
-    > "${APPDIR}/component.ini"
 
 # linuxdeploy leaves out what the system has to have (OpenGL, X11, Wayland, fonts, ALSA...). These two are on its
 # list, but a system can lack them, and SDL_mixer needs them to load (through FluidSynth), not to work
