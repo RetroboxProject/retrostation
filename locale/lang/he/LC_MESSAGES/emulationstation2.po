@@ -11,7 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? "
+"2 : 3);\n"
 "X-Generator: Poedit 3.0\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
@@ -704,8 +705,8 @@ msgid "INVALID CONTENT"
 msgstr "תוכן שגוי"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
@@ -827,12 +828,6 @@ msgstr ""
 msgid "ACCEPT RESULT"
 msgstr ""
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr ""
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -842,10 +837,7 @@ msgstr ""
 msgid "PLEASE WAIT"
 msgstr "נא להמתין"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr ""
 
 msgid "HARDCORE MODE"
@@ -858,13 +850,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% הושלם"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr ""
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1212,30 +1207,6 @@ msgstr "אוספים דינמיים"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "אוספי משחקים בהתאמה אישית"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "פעיל"
-
-msgid "OFF"
-msgstr "לא פעיל"
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr ""
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1528,8 +1499,8 @@ msgstr "מיפוי תצורת שלט"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 
 msgid "NUMBER OF LEVELS"
@@ -2235,6 +2206,9 @@ msgstr ""
 msgid "MOVE"
 msgstr ""
 
+msgid "ZOOM"
+msgstr ""
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr ""
@@ -2350,8 +2324,8 @@ msgid "GAMEPAD %i"
 msgstr ""
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
 
 msgid "SET SELECT AS HOTKEY"
@@ -2800,6 +2774,12 @@ msgstr ""
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr ""
+
+msgid "ON"
+msgstr "פעיל"
+
+msgid "OFF"
+msgstr "לא פעיל"
 
 msgid "Can prevent audio skips on button presses."
 msgstr ""
@@ -4296,6 +4276,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr ""
+
+msgid "Points (hardcore)"
+msgstr ""
+
+msgid "Rank"
+msgstr "דירוג"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr ""
@@ -4307,15 +4296,6 @@ msgstr ""
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%% (%d מתוך %d)"
-
-msgid "Softcore points"
-msgstr ""
-
-msgid "Points (hardcore)"
-msgstr ""
-
-msgid "Rank"
-msgstr "דירוג"
 
 msgid "VIEW DETAILS"
 msgstr "צפייה בפרטים"
@@ -4866,7 +4846,8 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
 
@@ -5717,12 +5698,14 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 
@@ -6339,10 +6322,12 @@ msgstr[3] ""
 #~ msgstr "הפעלת SCRAPE על מערכות אלו"
 
 #~ msgid ""
-#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
+#~ "WARNING: SOME OF YOUR SELECTED SYSTEMS DO NOT HAVE A PLATFORM SET. "
+#~ "RESULTS MAY BE EVEN MORE INACCURATE THAN USUAL!\n"
 #~ "CONTINUE ANYWAY?"
 #~ msgstr ""
-#~ "אזהרה! לחלק מהמערכות שנבחרו אין ערכת פלטפורמה. התוצאות עלולות להיות פחות מדויקות מבדרך כלל!\n"
+#~ "אזהרה! לחלק מהמערכות שנבחרו אין ערכת פלטפורמה. התוצאות עלולות להיות פחות "
+#~ "מדויקות מבדרך כלל!\n"
 #~ "להמשיך בכל זאת?"
 
 #~ msgid "SELECT BEZELS TO INSTALL / REMOVE"
@@ -6570,15 +6555,15 @@ msgstr[3] ""
 
 #~ msgid ""
 #~ "YOU ARE GOING TO CONFIGURE A CONTROLLER. IF YOU HAVE ONLY ONE JOYSTICK, "
-#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A BUTTON. "
-#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT BUTTON. SKIP "
-#~ "ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES ARE BASED ON THE "
-#~ "SNES CONTROLLER."
+#~ "CONFIGURE THE DIRECTIONS KEYS AND SKIP JOYSTICK CONFIG BY HOLDING A "
+#~ "BUTTON. IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, CHOOSE THE SELECT "
+#~ "BUTTON. SKIP ALL BUTTONS YOU DO NOT HAVE BY HOLDING A KEY. BUTTONS NAMES "
+#~ "ARE BASED ON THE SNES CONTROLLER."
 #~ msgstr ""
-#~ "קביעת תצורת בקר תתבצע. במידה והבקר בו נעשה שימוש בעל ג'ויסטיק אחד, יש להגדיר "
-#~ "את חצי הכיוונים ולדלג על הגדרת הג'ויסטיק באמצעות לחיצה על A. במידה ואין בבדר "
-#~ "לחצן מיוחד ל - HOTKEY, בחר בלחצן SELECT. יש לדלג על המקשים שאין בבקר באמצעות "
-#~ "לחיצה על A. שמות הלחצנים מבוססים ע בקר SNES המקורי."
+#~ "קביעת תצורת בקר תתבצע. במידה והבקר בו נעשה שימוש בעל ג'ויסטיק אחד, יש "
+#~ "להגדיר את חצי הכיוונים ולדלג על הגדרת הג'ויסטיק באמצעות לחיצה על A. במידה "
+#~ "ואין בבדר לחצן מיוחד ל - HOTKEY, בחר בלחצן SELECT. יש לדלג על המקשים שאין "
+#~ "בבקר באמצעות לחיצה על A. שמות הלחצנים מבוססים ע בקר SNES המקורי."
 
 #~ msgid "SHOW LANGUAGE FLAG IN LISTS"
 #~ msgstr "הצגת דגל שפה ברשימות"

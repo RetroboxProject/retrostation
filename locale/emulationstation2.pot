@@ -828,12 +828,6 @@ msgstr ""
 msgid "ACCEPT RESULT"
 msgstr ""
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr ""
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -843,10 +837,7 @@ msgstr ""
 msgid "PLEASE WAIT"
 msgstr ""
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
 msgstr ""
 
 msgid "HARDCORE MODE"
@@ -859,13 +850,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr ""
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr ""
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1211,30 +1205,6 @@ msgid "DYNAMIC COLLECTIONS"
 msgstr ""
 
 msgid "CUSTOM GAME COLLECTIONS"
-msgstr ""
-
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr ""
-
-msgid "OFF"
-msgstr ""
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
 msgstr ""
 
 msgid "Connect a controller"
@@ -2234,6 +2204,9 @@ msgstr ""
 msgid "MOVE"
 msgstr ""
 
+msgid "ZOOM"
+msgstr ""
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr ""
@@ -2798,6 +2771,12 @@ msgid "High numbers can result in visible jitter."
 msgstr ""
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
+msgstr ""
+
+msgid "ON"
+msgstr ""
+
+msgid "OFF"
 msgstr ""
 
 msgid "Can prevent audio skips on button presses."
@@ -4295,6 +4274,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr ""
+
+msgid "Points (hardcore)"
+msgstr ""
+
+msgid "Rank"
+msgstr ""
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr ""
@@ -4305,15 +4293,6 @@ msgstr ""
 
 #, c-format
 msgid "%d%% (%d of %d)"
-msgstr ""
-
-msgid "Softcore points"
-msgstr ""
-
-msgid "Points (hardcore)"
-msgstr ""
-
-msgid "Rank"
 msgstr ""
 
 msgid "VIEW DETAILS"

@@ -703,11 +703,11 @@ msgid "INVALID CONTENT"
 msgstr "KONTEN TIDAK VALID"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"Diperlukan akun yang valid. Silahkan daftarkan akun di "
-"https://retroachievements.org"
+"Diperlukan akun yang valid. Silahkan daftarkan akun di https://"
+"retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -828,12 +828,6 @@ msgstr "PENCARIAN UNTUK"
 msgid "ACCEPT RESULT"
 msgstr "DAPATKAN HASIL"
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr "PERBESAR"
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -843,11 +837,8 @@ msgstr "PENGATURAN RETROACHIEVEMENTS"
 msgid "PLEASE WAIT"
 msgstr "MOHON TUNGGU"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "GAME INI BELUM MEMILIKI PRESTASI"
 
 msgid "HARDCORE MODE"
 msgstr "MODE HARDCORE"
@@ -859,13 +850,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% selesai"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "GAME INI BELUM MEMILIKI PRESTASI"
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1213,30 +1207,6 @@ msgstr "KOLEKSI DINAMIS"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "KOLEKSI GAME KOSTUM"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "NYALA"
-
-msgid "OFF"
-msgstr "MATI"
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr "PUSAT KONTROL"
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1533,8 +1503,8 @@ msgstr "PEMETAAN KONTROLER"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 "Anda akan memetakan tombol kontroller. Sesuaikan dengan posisi tombol, bukan "
 "labelnya. Bila tidak ada tombol khusus (hotkey), gunakan tombol 'Select'. "
@@ -2246,6 +2216,9 @@ msgstr "SISTEM TERMASUK"
 msgid "MOVE"
 msgstr "PINDAH"
 
+msgid "ZOOM"
+msgstr "PERBESAR"
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr "UTARA / ATAS"
@@ -2361,8 +2334,8 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
 "Tidak ada tombol hotkey yang dipilih. Hotkey diperlukan untuk keluar game "
 "dengan kontroler. Gunakan tombol Select sebagai hotkey?"
@@ -2813,6 +2786,12 @@ msgstr "Angka yang tinggi dapat menyebabkan jitter yang terlihat."
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr "GUNAKAN INSTANCE KEDUA UNTUK MAJUKAN"
+
+msgid "ON"
+msgstr "NYALA"
+
+msgid "OFF"
+msgstr "MATI"
 
 msgid "Can prevent audio skips on button presses."
 msgstr "Dapat mencegah lompatan audio saat menekan tombol."
@@ -3600,8 +3579,8 @@ msgid ""
 "Select the physical keyboard layout. A reboot may be required for changes to "
 "take full effect."
 msgstr ""
-"Pilih tata letak fisik keyboard. Mulai ulang (reboot) mungkin diperlukan agar"
-" perubahan diterapkan sepenuhnya."
+"Pilih tata letak fisik keyboard. Mulai ulang (reboot) mungkin diperlukan "
+"agar perubahan diterapkan sepenuhnya."
 
 msgid "SELECT YOUR TIME ZONE"
 msgstr "PILIH ZONA WAKTU ANDA"
@@ -4335,6 +4314,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr "Poin softcore"
+
+msgid "Points (hardcore)"
+msgstr "Poin (hardcore)"
+
+msgid "Rank"
+msgstr "Peringkat"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d dari %d poin softcore"
@@ -4346,15 +4334,6 @@ msgstr "%d dari %d poin hardcore"
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%% (%d dari %d)"
-
-msgid "Softcore points"
-msgstr "Poin softcore"
-
-msgid "Points (hardcore)"
-msgstr "Poin (hardcore)"
-
-msgid "Rank"
-msgstr "Peringkat"
 
 msgid "VIEW DETAILS"
 msgstr "LIHAT RINCIAN"
@@ -4908,10 +4887,12 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
-"Peringatan: beberapa sistem yang Anda pilih tidak memiliki set platform. Hasil mungkin untuk sistem yang berbeda!\n"
+"Peringatan: beberapa sistem yang Anda pilih tidak memiliki set platform. "
+"Hasil mungkin untuk sistem yang berbeda!\n"
 "Ingin lanjutkan?"
 
 msgid "Scraping is running. Do you want to stop it?"
@@ -5757,17 +5738,20 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 "Peringatan: emulator/core yang dipakai tidak support format file game ini.\n"
 "Apakah Anda ingin tetap menjalankan - nya?"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Peringatan: file sistem memiliki file BIOS yang hilang, dan mungkin game tidak akan berjalan gabener.\n"
+"Peringatan: file sistem memiliki file BIOS yang hilang, dan mungkin game "
+"tidak akan berjalan gabener.\n"
 "Apakah tetap ingin coba jalankan?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -6002,6 +5986,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d detik lalu"
 
+#~ msgid "CONTROL CENTER"
+#~ msgstr "PUSAT KONTROL"
+
 #~ msgid "QUIT EMULATIONSTATION"
 #~ msgstr "KELUAR EMULATIONSTATION"
 
@@ -6047,7 +6034,8 @@ msgstr[0] "%d detik lalu"
 #~ msgstr "MENU UTAMA"
 
 #~ msgid "Switches the South and East buttons' functionality"
-#~ msgstr "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
+#~ msgstr ""
+#~ "GANTI TOMBOL UTARA ( ATAS ) ATAS DAN DAN TIMUR ( KIRI )' functionality"
 
 #~ msgid "MENU FONT SCALE"
 #~ msgstr "SKALA FONT MENU"
@@ -6083,10 +6071,11 @@ msgstr[0] "%d detik lalu"
 #~ msgstr "PRAMUAT ELEMEN UI SAAT BOOT"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr ""
-#~ "Mengurangi lag saat memasukkan daftar game dari menu sistem, menambah waktu "
-#~ "boot"
+#~ "Mengurangi lag saat memasukkan daftar game dari menu sistem, menambah "
+#~ "waktu boot"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "MEMUAT THREAD"
@@ -6193,7 +6182,8 @@ msgstr[0] "%d detik lalu"
 #~ msgid "up/down"
 #~ msgstr "atas/bawah"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr "Muat kondisi terbaru ketika mulai dan simpan status ketika keluar."
 
 #~ msgid "FANART"

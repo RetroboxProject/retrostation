@@ -702,11 +702,11 @@ msgid "INVALID CONTENT"
 msgstr "OGILTIGT INNEHÅLL"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"Ett giltigt konto krävs. Registrera ett konto på "
-"https://retroachievements.org"
+"Ett giltigt konto krävs. Registrera ett konto på https://retroachievements."
+"org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -827,12 +827,6 @@ msgstr "SÖK EFTER"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPTERA RESULTAT"
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr "ZOOM"
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -842,11 +836,8 @@ msgstr "INSTÄLLNINGAR FÖR RETROACHIEVEMENTS"
 msgid "PLEASE WAIT"
 msgstr "VÄNTA"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "DETTA SPEL HAR INGA PRESTATIONER ÄNNU"
 
 msgid "HARDCORE MODE"
 msgstr "HARDCORE-LÄGE"
@@ -858,13 +849,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% slutförd"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "DETTA SPEL HAR INGA PRESTATIONER ÄNNU"
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1212,30 +1206,6 @@ msgstr "DYNAMISKA SAMLINGAR"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "ANPASSADE SPELSAMLINGAR"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "PÅ"
-
-msgid "OFF"
-msgstr "AV"
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr "KONTROLLCENTER"
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1531,8 +1501,8 @@ msgstr "MAPPNING AV STYRENHET"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 "Du ska mappa en handkontroll. Mappa baserat på knappens position, inte dess "
 "fysiska etikett. Om du inte har en speciell knapp för snabbknapp, använd "
@@ -2247,6 +2217,9 @@ msgstr "SYSTEM INGÅR"
 msgid "MOVE"
 msgstr "FÖRFLYTNING"
 
+msgid "ZOOM"
+msgstr "ZOOM"
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr "NORD"
@@ -2362,8 +2335,8 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
 "Ingen snabbknapp har tilldelats. Detta krävs för att avsluta spel med en "
 "handkontroll. Vill du använda Select-knappen som snabbknapp?"
@@ -2814,6 +2787,12 @@ msgstr "Höga tal kan leda till synligt jitter."
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr "ANVÄNDA ANDRA INSTANS FÖR RUN-AHEAD"
+
+msgid "ON"
+msgstr "PÅ"
+
+msgid "OFF"
+msgstr "AV"
 
 msgid "Can prevent audio skips on button presses."
 msgstr "Kan förhindra att ljudet hoppar över när du trycker på en knapp."
@@ -3655,7 +3634,8 @@ msgid ""
 msgstr ""
 "Du ändrar användargränssnittet till ett begränsat läge:\n"
 "Då döljs de flesta menyalternativen för att förhindra ändringar i systemet.\n"
-" Ange den här koden för att låsa upp och återgå till det fullständiga användargränssnittet:"
+" Ange den här koden för att låsa upp och återgå till det fullständiga "
+"användargränssnittet:"
 
 msgid "Do you want to proceed?"
 msgstr "Vill du gå vidare?"
@@ -4340,6 +4320,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr "Softcore-poäng"
+
+msgid "Points (hardcore)"
+msgstr "Poäng (hardcore)"
+
+msgid "Rank"
+msgstr "Rank"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d av %d softcore-poäng"
@@ -4351,15 +4340,6 @@ msgstr "%d av %d hardcore-punkter"
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%% (%d av %d)"
-
-msgid "Softcore points"
-msgstr "Softcore-poäng"
-
-msgid "Points (hardcore)"
-msgstr "Poäng (hardcore)"
-
-msgid "Rank"
-msgstr "Rank"
 
 msgid "VIEW DETAILS"
 msgstr "VISA DETALJER"
@@ -4913,10 +4893,12 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
-"Varning: vissa av dina valda system har inte en plattform inställd. Resultatet kan vara för olika system!\n"
+"Varning: vissa av dina valda system har inte en plattform inställd. "
+"Resultatet kan vara för olika system!\n"
 "Kontinuerar du ändå?"
 
 msgid "Scraping is running. Do you want to stop it?"
@@ -5765,17 +5747,21 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"VARNING: DEN emulator/CORE som för närvarande är inställd stöder inte det här spelets filformat.\n"
+"VARNING: DEN emulator/CORE som för närvarande är inställd stöder inte det "
+"här spelets filformat.\n"
 "Vill du starta det ändå?"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Varning: systemet har saknat BIOS-fil(er) och spelet kanske inte fungerar korrekt.\n"
+"Varning: systemet har saknat BIOS-fil(er) och spelet kanske inte fungerar "
+"korrekt.\n"
 "Vill du starta det ändå?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -6017,6 +6003,9 @@ msgid_plural "%d seconds ago"
 msgstr[0] "%d sekund sedan"
 msgstr[1] "%d sekunder sedan"
 
+#~ msgid "CONTROL CENTER"
+#~ msgstr "KONTROLLCENTER"
+
 #~ msgid "QUIT EMULATIONSTATION"
 #~ msgstr "AVSLUTA EMULATIONSTATION"
 
@@ -6099,7 +6088,8 @@ msgstr[1] "%d sekunder sedan"
 #~ msgstr "FÖRLADDA UI-ELEMENT VID START"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr ""
 #~ "Minskar fördröjningen vid inmatning av spellistor från systemmenyn, ökar "
 #~ "starttiden"
@@ -6209,9 +6199,11 @@ msgstr[1] "%d sekunder sedan"
 #~ msgid "up/down"
 #~ msgstr "upp/ned"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
-#~ "Ladda senaste savestate vid spelstart och savestate när du avslutar spelet."
+#~ "Ladda senaste savestate vid spelstart och savestate när du avslutar "
+#~ "spelet."
 
 #~ msgid "BUILD IMAGE CACHE"
 #~ msgstr "BYGGA UPP EN BILDCACHE"

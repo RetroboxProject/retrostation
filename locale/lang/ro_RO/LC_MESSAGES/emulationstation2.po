@@ -11,7 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==0 || (n!=1 && n%100>=1 && n%100<=19) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==0 || (n!=1 && n%100>=1 && "
+"n%100<=19) ? 1 : 2);\n"
 "X-Generator: Poedit 3.10\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
@@ -703,11 +704,11 @@ msgid "INVALID CONTENT"
 msgstr "CONȚINUT INVALID"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"Un cont valid este necesar. Te rog creează-ți un cont pe "
-"https://retroachievements.org"
+"Un cont valid este necesar. Te rog creează-ți un cont pe https://"
+"retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -828,12 +829,6 @@ msgstr "CAUTĂ DUPĂ"
 msgid "ACCEPT RESULT"
 msgstr "ACCEPTĂ REZULTATUL"
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr "MĂRIRE"
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -843,11 +838,8 @@ msgstr "SETĂRI RETROREALIZĂRI"
 msgid "PLEASE WAIT"
 msgstr "TE ROG AȘTEAPTĂ"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "ACEST JOC ÎNCĂ NU ARE REALIZĂRI"
 
 msgid "HARDCORE MODE"
 msgstr "MOD HARDCORE"
@@ -859,13 +851,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% complet"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "ACEST JOC ÎNCĂ NU ARE REALIZĂRI"
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1213,30 +1208,6 @@ msgstr "COLECȚII DINAMICE"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "COLECȚII DE JOCURI PERSONALIZATE"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "PORNIT"
-
-msgid "OFF"
-msgstr "OPRIT"
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr "CENTRU DE CONTROL"
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1532,14 +1503,14 @@ msgstr "ASOCIAZĂ BUTOANELE CONTROLERULUI"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 "Ești pe cale de a crea asocierile pentru un controler. Realizează asocierea "
 "pe baza poziției butoanelor, nu a etichetelor fizice. Dacă nu ai un buton "
-"dedicat pentru tasta rapidă, folosește butonul Select. Omite toate "
-"butoanele/manetele pe care nu le ai ținând apăsat orice buton. Apasă buntonul"
-" din sud pentru a confirma după ce ai terminat."
+"dedicat pentru tasta rapidă, folosește butonul Select. Omite toate butoanele/"
+"manetele pe care nu le ai ținând apăsat orice buton. Apasă buntonul din sud "
+"pentru a confirma după ce ai terminat."
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -2248,6 +2219,9 @@ msgstr "SISTEME INCLUSE"
 msgid "MOVE"
 msgstr "MUTĂ"
 
+msgid "ZOOM"
+msgstr "MĂRIRE"
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr "NORD"
@@ -2363,8 +2337,8 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
 "Nu s-a definit niciun buton rapid. Acest lucru este necesar pentru a putea "
 "închide jocurile cu un controler. Dorești să folosești butonul Select ca "
@@ -2816,6 +2790,12 @@ msgstr "Valorile ridicate pot duce la fluctuații."
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr "FOLOSEȘTE A DOUA INSTANȚĂ DE PRE-RULARE"
+
+msgid "ON"
+msgstr "PORNIT"
+
+msgid "OFF"
+msgstr "OPRIT"
 
 msgid "Can prevent audio skips on button presses."
 msgstr "Poate preveni omiterile de sunet la apăsarea pe butoane."
@@ -3664,7 +3644,8 @@ msgid ""
 "To unlock and return to the full user interface, enter this code:"
 msgstr ""
 "Vei schimba interfața cu un mod restricționat:\n"
-"Acest lucru va ascunde majoritatea opțiunilor din meniu pentru a preveni modificări ale sistemului.\n"
+"Acest lucru va ascunde majoritatea opțiunilor din meniu pentru a preveni "
+"modificări ale sistemului.\n"
 "Pentru a debloca și a te întoarce la interfața completă, introdu acest cod:"
 
 msgid "Do you want to proceed?"
@@ -4354,6 +4335,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr "Puncte (softcore)"
+
+msgid "Points (hardcore)"
+msgstr "Puncte (hardcore)"
+
+msgid "Rank"
+msgstr "Rang"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d din %d puncte softcore"
@@ -4365,15 +4355,6 @@ msgstr "%d din %d puncte hardcore"
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%% (%d din %d)"
-
-msgid "Softcore points"
-msgstr "Puncte (softcore)"
-
-msgid "Points (hardcore)"
-msgstr "Puncte (hardcore)"
-
-msgid "Rank"
-msgstr "Rang"
 
 msgid "VIEW DETAILS"
 msgstr "VEZI DETALII"
@@ -4429,8 +4410,8 @@ msgid ""
 "Shows icons in the bottom right corner when eligible achievements can be "
 "earned."
 msgstr ""
-"Afișează pictograme in colțul din dreapta jos când realizări eligibile pot fi"
-" dobândite."
+"Afișează pictograme in colțul din dreapta jos când realizări eligibile pot "
+"fi dobândite."
 
 msgid "UNOFFICIAL ACHIEVEMENTS"
 msgstr "REALIZĂRI NEOFICIALE"
@@ -4931,10 +4912,12 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
-"Atenție: unele din sistemele selectate nu au setată o platformă. Rezultatele pot fi pentru sisteme diferite!\n"
+"Atenție: unele din sistemele selectate nu au setată o platformă. Rezultatele "
+"pot fi pentru sisteme diferite!\n"
 "Continui oricum?"
 
 msgid "Scraping is running. Do you want to stop it?"
@@ -5786,17 +5769,21 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Atenție: emulatorul/nucleul setat nu suportă formatul fișierului acestui joc.\n"
+"Atenție: emulatorul/nucleul setat nu suportă formatul fișierului acestui "
+"joc.\n"
 "Dorești să-l lansezi oricum?"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Atenție: sistemul are fișiere BIOS lipsă și jocul poate să nu funcționeze corect.\n"
+"Atenție: sistemul are fișiere BIOS lipsă și jocul poate să nu funcționeze "
+"corect.\n"
 "Dorești să-l lansezi oricum?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -6045,6 +6032,9 @@ msgstr[0] "acum %d secundă"
 msgstr[1] "acum %d secunde"
 msgstr[2] "acum %d de secunde"
 
+#~ msgid "CONTROL CENTER"
+#~ msgstr "CENTRU DE CONTROL"
+
 #~ msgid "QUIT EMULATIONSTATION"
 #~ msgstr "ÎNCHIDE EMULATIONSTATION"
 
@@ -6128,10 +6118,11 @@ msgstr[2] "acum %d de secunde"
 #~ msgstr "ÎNCARCĂ ÎN AVANS ELEMENTE INTERFAȚĂ LA PORNIRE"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr ""
-#~ "Micșorează latența când se intră în listele de jocuri din meniul de sistem, "
-#~ "dar mărește timpul de boot"
+#~ "Micșorează latența când se intră în listele de jocuri din meniul de "
+#~ "sistem, dar mărește timpul de boot"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "ÎNCĂRCARE PE FIRE DE EXECUȚIE"
@@ -6238,7 +6229,8 @@ msgstr[2] "acum %d de secunde"
 #~ msgid "up/down"
 #~ msgstr "sus/jos"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr ""
 #~ "Încarcă ultima stare salvată la lansarea jocului și salvează starea la "
 #~ "închiderea lui."
@@ -6290,8 +6282,8 @@ msgstr[2] "acum %d de secunde"
 
 #~ msgid "Reset values of GameTime, PlayCount and LastPlayed metadatas."
 #~ msgstr ""
-#~ "Resetează valorile pentru metadatele timpului de joc, numărul de jocuri și "
-#~ "jucat ultima dată."
+#~ "Resetează valorile pentru metadatele timpului de joc, numărul de jocuri "
+#~ "și jucat ultima dată."
 
 #~ msgid "SAVING METADATAS. PLEASE WAIT..."
 #~ msgstr "SE SALVEAZĂ METADATELE. TE ROG AȘTEAPTĂ…"

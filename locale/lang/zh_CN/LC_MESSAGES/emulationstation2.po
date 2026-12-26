@@ -701,9 +701,10 @@ msgid "INVALID CONTENT"
 msgstr "无效内容"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
-msgstr "需要一个有效的帐户，请访问 https://retroachievements.org 来注册一个帐户"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
+msgstr ""
+"需要一个有效的帐户，请访问 https://retroachievements.org 来注册一个帐户"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -824,12 +825,6 @@ msgstr "搜索方式按"
 msgid "ACCEPT RESULT"
 msgstr "接受结果"
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr "縮放"
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -839,11 +834,8 @@ msgstr "RetroAchievements设置"
 msgid "PLEASE WAIT"
 msgstr "请稍候"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "这个游戏还没有取得任何成就"
 
 msgid "HARDCORE MODE"
 msgstr "硬核模式"
@@ -855,13 +847,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% 已完成"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "这个游戏还没有取得任何成就"
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1209,30 +1204,6 @@ msgstr "动态合辑"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "自定游戏合辑"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "开启"
-
-msgid "OFF"
-msgstr "关闭"
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr "控制中心"
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1525,8 +1496,8 @@ msgstr "手柄按键映射"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 "即将开始映射一个手柄。请您基于按键的位置而不是其物理标签进行映射。\n"
 "如果没有专门用于热键的按键，请使用Select按键。\n"
@@ -2237,6 +2208,9 @@ msgstr "包含的游戏系统"
 msgid "MOVE"
 msgstr "移动"
 
+msgid "ZOOM"
+msgstr "縮放"
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr "北按钮"
@@ -2352,9 +2326,11 @@ msgid "GAMEPAD %i"
 msgstr "游戏手柄 %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
-msgstr "温馨提示：您没有为热键分配按钮。如果不分配热键，您将无法使用手柄退出游戏。是否要使用“选择”按钮作为热键？"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
+msgstr ""
+"温馨提示：您没有为热键分配按钮。如果不分配热键，您将无法使用手柄退出游戏。是"
+"否要使用“选择”按钮作为热键？"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "设置选择键为热键"
@@ -2803,6 +2779,12 @@ msgstr "若设成一个较大的数字可能会导致可见抖动（闪屏）"
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr "为RUN-AHEAD使用第二个实例"
 
+msgid "ON"
+msgstr "开启"
+
+msgid "OFF"
+msgstr "关闭"
+
 msgid "Can prevent audio skips on button presses."
 msgstr "可以防止按键时的音频卡顿。"
 
@@ -2825,7 +2807,8 @@ msgstr "可变刷新率"
 
 msgid ""
 "Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."
-msgstr "不要设置过高的响应时间（分辨率及刷新率），G-Sync、FreeSync、HDMI 2.1 VRR。"
+msgstr ""
+"不要设置过高的响应时间（分辨率及刷新率），G-Sync、FreeSync、HDMI 2.1 VRR。"
 
 msgid "DECORATION SET"
 msgstr "装饰框设置"
@@ -3754,7 +3737,9 @@ msgstr "CPU安全缓解措施"
 msgid ""
 "Disabling mitigations may improve performance on some systems at the cost of "
 "reduced protection against certain CPU vulnerabilities."
-msgstr "禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护能力。"
+msgstr ""
+"禁用缓解措施可能会在某些系统上提升性能， 但代价是降低了对某些 CPU 漏洞的防护"
+"能力。"
 
 msgid "VIEW USER MANUAL"
 msgstr "查看用户手册"
@@ -4303,6 +4288,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr "软核分数"
+
+msgid "Points (hardcore)"
+msgstr "分数（硬核模式）"
+
+msgid "Rank"
+msgstr "评价等级"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d / %d 软核分数"
@@ -4314,15 +4308,6 @@ msgstr "%d / %d 硬核分数"
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%%（%d / %d）"
-
-msgid "Softcore points"
-msgstr "软核分数"
-
-msgid "Points (hardcore)"
-msgstr "分数（硬核模式）"
-
-msgid "Rank"
-msgstr "评价等级"
 
 msgid "VIEW DETAILS"
 msgstr "查看详细信息"
@@ -4873,7 +4858,8 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
 "警告：您选择的某些系统没有平台集。结果可能是提供给其他系统的！\n"
@@ -5722,14 +5708,16 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 "警告：当前设置的模拟器或核心不支持此游戏的文件格式。\n"
 "仍要启动它吗？"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 "警告：系统缺少BIOS文件，游戏可能无法正常运行。\n"
@@ -5967,6 +5955,9 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] "%d 秒前"
 
+#~ msgid "CONTROL CENTER"
+#~ msgstr "控制中心"
+
 #~ msgid "QUIT EMULATIONSTATION"
 #~ msgstr "退出EmulationStation"
 
@@ -6048,7 +6039,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "在启动时预加载UI元素"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr "减少从系统菜单输入游戏列表时的延迟，增加启动时间"
 
 #~ msgid "THREADED LOADING"
@@ -6156,7 +6148,8 @@ msgstr[0] "%d 秒前"
 #~ msgid "up/down"
 #~ msgstr "上/下"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr "在游戏启动时加载最新的存档，在退出游戏时保存存档。"
 
 #~ msgid "FANART"
@@ -6347,12 +6340,14 @@ msgstr[0] "%d 秒前"
 
 #~ msgid ""
 #~ "YOU ARE GOING TO MAP A CONTROLLER. MAP BASED ON THE BUTTON'S POSITION "
-#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. IF "
-#~ "YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP ALL "
-#~ "BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH BUTTON TO "
-#~ "CONFIRM WHEN DONE."
+#~ "RELATIVE TO ITS EQUIVALENT ON A SNES CONTROLLER, NOT ITS PHYSICAL LABEL. "
+#~ "IF YOU DO NOT HAVE A SPECIAL KEY FOR HOTKEY, USE THE SELECT BUTTON. SKIP "
+#~ "ALL BUTTONS/STICKS YOU DO NOT HAVE BY HOLDING ANY KEY. PRESS THE SOUTH "
+#~ "BUTTON TO CONFIRM WHEN DONE."
 #~ msgstr ""
-#~ "认真看谢谢：你正在设置一个控制器，按钮基于任天堂控制器上等效按钮的位置进行设置，而不是按键上的图标。如果没有热键专用键，请使用“选择”按钮。按住任何键，跳过所有您没有的按钮/摇杆。按下“A”按钮确认完成。"
+#~ "认真看谢谢：你正在设置一个控制器，按钮基于任天堂控制器上等效按钮的位置进行"
+#~ "设置，而不是按键上的图标。如果没有热键专用键，请使用“选择”按钮。按住任何"
+#~ "键，跳过所有您没有的按钮/摇杆。按下“A”按钮确认完成。"
 
 #~ msgid ""
 #~ "You are changing the UI to a restricted mode:\n"
@@ -7301,8 +7296,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Automatically decrease frame delay temporarily to prevent frame drops. Can "
-#~ "introduce stuttering."
+#~ "Automatically decrease frame delay temporarily to prevent frame drops. "
+#~ "Can introduce stuttering."
 #~ msgstr "自动暂时减少帧延迟以防止帧丢失导致卡卡顿"
 
 #~ msgctxt "game_options"
@@ -7825,8 +7820,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Change behaviour when emulating GB games. Auto uses SGB for GB and GBC for "
-#~ "GBC."
+#~ "Change behaviour when emulating GB games. Auto uses SGB for GB and GBC "
+#~ "for GBC."
 #~ msgstr "在模拟GB游戏时，自动为GB和GBC使用SGB"
 
 #~ msgctxt "game_options"
@@ -7908,12 +7903,14 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Choose which graphics API library to use. Vulkan is better, when supported."
+#~ "Choose which graphics API library to use. Vulkan is better, when "
+#~ "supported."
 #~ msgstr "选择图形API，对支持VULKAN模式较好"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Choose which graphics API library to use. Vulkan may not work for every core."
+#~ "Choose which graphics API library to use. Vulkan may not work for every "
+#~ "core."
 #~ msgstr "选择图形API，VULKAN可能不支持所有核心"
 
 #~ msgctxt "game_options"
@@ -8461,7 +8458,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "在控制器扩展端口中模拟一个PAK"
 
 #~ msgctxt "game_options"
-#~ msgid "Emulate the Super Game Boy 2 for SGB. Runs games at the correct speed."
+#~ msgid ""
+#~ "Emulate the Super Game Boy 2 for SGB. Runs games at the correct speed."
 #~ msgstr "用SGB2模拟SGB,让游戏运行正常速度"
 
 #~ msgctxt "game_options"
@@ -8541,7 +8539,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "启用DEBUG调试菜单和穿插按键"
 
 #~ msgctxt "game_options"
-#~ msgid "Enable the legacy or the new 3D engine (choose legacy for older GPUs)."
+#~ msgid ""
+#~ "Enable the legacy or the new 3D engine (choose legacy for older GPUs)."
 #~ msgstr "启用传统或者新的3D引擎（选择传统或者旧GPU）"
 
 #~ msgctxt "game_options"
@@ -8585,7 +8584,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enables mipmap usage and trilinear filtering. Doesn't work with some games."
+#~ "Enables mipmap usage and trilinear filtering. Doesn't work with some "
+#~ "games."
 #~ msgstr "启用贴图缩小和三线性过滤。但某些游戏可能不适用."
 
 #~ msgctxt "game_options"
@@ -8615,7 +8615,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "改善.N64 3精确重点，更好的标准"
 
 #~ msgctxt "game_options"
-#~ msgid "Enhancement. Double the rendering resolution. Makes 3D objects clearer."
+#~ msgid ""
+#~ "Enhancement. Double the rendering resolution. Makes 3D objects clearer."
 #~ msgstr "改善.将渲染分辨率提高一倍,使3D对象更清晰。"
 
 #~ msgctxt "game_options"
@@ -8630,8 +8631,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enhancement. Increase the rendering resolution when in 16:9 ratio. Makes 3D "
-#~ "objects clearer."
+#~ "Enhancement. Increase the rendering resolution when in 16:9 ratio. Makes "
+#~ "3D objects clearer."
 #~ msgstr "改善.以16:9的比例增加渲染分辨率。使3D对象更清晰"
 
 #~ msgctxt "game_options"
@@ -8677,8 +8678,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enhancement. Remove the thirty-two sprites per line limit. Crashes certain "
-#~ "games."
+#~ "Enhancement. Remove the thirty-two sprites per line limit. Crashes "
+#~ "certain games."
 #~ msgstr "改善.移除32 sprites限制"
 
 #~ msgctxt "game_options"
@@ -8707,8 +8708,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "Enhancement. Swap from SNES' guassian interpolation to cubic. Improves sound "
-#~ "quality."
+#~ "Enhancement. Swap from SNES' guassian interpolation to cubic. Improves "
+#~ "sound quality."
 #~ msgstr "改善.把SNES的高斯转换为立体声，提高音质"
 
 #~ msgctxt "game_options"
@@ -9175,7 +9176,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "德国"
 
 #~ msgctxt "game_options"
-#~ msgid "Good speedup and high compatibility; recommended but may cause issues."
+#~ msgid ""
+#~ "Good speedup and high compatibility; recommended but may cause issues."
 #~ msgstr "加速性能好，兼容性强；建议使用但可能会导致问题"
 
 #~ msgctxt "game_options"
@@ -9267,7 +9269,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "高分辨率720P"
 
 #~ msgctxt "game_options"
-#~ msgid "Higher number for higher picture quality, but requires more bandwidth."
+#~ msgid ""
+#~ "Higher number for higher picture quality, but requires more bandwidth."
 #~ msgstr "数字越大，图像质量越高，但需要更多带宽"
 
 #~ msgctxt "game_options"
@@ -9276,7 +9279,8 @@ msgstr[0] "%d 秒前"
 
 #~ msgctxt "game_options"
 #~ msgid ""
-#~ "How much RAM the emulated Mac will have installed (Mac IIx & Mac LC 3 only)"
+#~ "How much RAM the emulated Mac will have installed (Mac IIx & Mac LC 3 "
+#~ "only)"
 #~ msgstr "模拟Mac安装多少RAM（仅限Mac IIx和Mac LC 3）"
 
 #~ msgctxt "game_options"
@@ -9332,7 +9336,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "冰岛"
 
 #~ msgctxt "game_options"
-#~ msgid "If game crashes, try ASMJIT. If still crashing, try Fast Interpreter."
+#~ msgid ""
+#~ "If game crashes, try ASMJIT. If still crashing, try Fast Interpreter."
 #~ msgstr "若游戏崩溃，尝试用ASMJIT，如果不行，可以试试FAST INTERPRETER"
 
 #~ msgctxt "game_options"
@@ -9370,7 +9375,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "提高远景纹理清晰度"
 
 #~ msgctxt "game_options"
-#~ msgid "Improves performance at the cost of latency and more video stuttering."
+#~ msgid ""
+#~ "Improves performance at the cost of latency and more video stuttering."
 #~ msgstr "启用高延迟和视频卡顿来提升性能"
 
 #~ msgctxt "game_options"
@@ -9394,7 +9400,8 @@ msgstr[0] "%d 秒前"
 #~ msgstr "在启动画面时插入CD，防止加载失败"
 
 #~ msgctxt "game_options"
-#~ msgid "Install the image reader card to read idks image files (Mac IIx only)"
+#~ msgid ""
+#~ "Install the image reader card to read idks image files (Mac IIx only)"
 #~ msgstr "安装镜像读取器以读取idks文件（仅限Mac IIx）"
 
 #~ msgctxt "game_options"

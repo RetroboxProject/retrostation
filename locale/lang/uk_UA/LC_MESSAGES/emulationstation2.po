@@ -12,7 +12,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "CHOOSE THE FOLDER OF THE ROMS FIRST"
 msgstr ""
@@ -703,11 +704,11 @@ msgid "INVALID CONTENT"
 msgstr "НЕДІЙСНИЙ ВМІСТ"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"Потрібен дійсний обліковий запис. Зареєструйтеся на "
-"https://retroachievements.org"
+"Потрібен дійсний обліковий запис. Зареєструйтеся на https://"
+"retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -828,12 +829,6 @@ msgstr "ШУКАТИ"
 msgid "ACCEPT RESULT"
 msgstr "ПРИЙНЯТИ РЕЗУЛЬТАТ"
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr "МАСШТАБ"
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -843,11 +838,8 @@ msgstr "НАЛАШТУВАННЯ RETROACHIEVEMENTS"
 msgid "PLEASE WAIT"
 msgstr "ЗАЧЕКАЙТЕ"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "У ЦІЙ ГРІ ПОКИ НЕМАЄ ДОСЯГНЕНЬ"
 
 msgid "HARDCORE MODE"
 msgstr "РЕЖИМ HARDCORE"
@@ -859,13 +851,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "%d%% виконано"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "У ЦІЙ ГРІ ПОКИ НЕМАЄ ДОСЯГНЕНЬ"
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1213,30 +1208,6 @@ msgstr "ДИНАМІЧНІ КОЛЕКЦІЇ"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "КОРИСТУВАЦЬКІ КОЛЕКЦІЇ ІГОР"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "УВІМК."
-
-msgid "OFF"
-msgstr "ВИМК."
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr "ЦЕНТР КЕРУВАННЯ"
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1401,8 +1372,8 @@ msgid ""
 "Switches to short-press North for Savestates & long-press South button for "
 "Game Options"
 msgstr ""
-"Перемикає на коротке натискання північної кнопки для збережень стану та довге"
-" утримання південної кнопки для параметрів гри"
+"Перемикає на коротке натискання північної кнопки для збережень стану та "
+"довге утримання південної кнопки для параметрів гри"
 
 msgid "OPEN THE GAME INFO WITH A"
 msgstr ""
@@ -1531,8 +1502,8 @@ msgstr "ПРИВ'ЯЗКА КНОПОК КОНТРОЛЕРА"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 "Ви збираєтесь налаштувати контролер. Призначайте за положенням кнопки, а не "
 "за її фізичним написом. Якщо у вас немає окремої кнопки для hotkey, "
@@ -2247,6 +2218,9 @@ msgstr "ВКЛЮЧЕНІ СИСТЕМИ"
 msgid "MOVE"
 msgstr "ПЕРЕМІСТИТИ"
 
+msgid "ZOOM"
+msgstr "МАСШТАБ"
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr "ПІВНІЧ"
@@ -2362,8 +2336,8 @@ msgid "GAMEPAD %i"
 msgstr "ГЕЙМПАД %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
 "Кнопку hotkey не призначено. Вона потрібна для виходу з ігор за допомогою "
 "контролера. Використовувати кнопку Select як hotkey?"
@@ -2814,6 +2788,12 @@ msgstr "Великі значення можуть призводити до п�
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr "ВИКОРИСТОВУВАТИ ДРУГИЙ ЕКЗЕМПЛЯР ДЛЯ RUN-AHEAD"
+
+msgid "ON"
+msgstr "УВІМК."
+
+msgid "OFF"
+msgstr "ВИМК."
 
 msgid "Can prevent audio skips on button presses."
 msgstr "Може запобігти пропаданню звуку під час натискань кнопок."
@@ -4349,6 +4329,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr "Очки softcore"
+
+msgid "Points (hardcore)"
+msgstr "Очки (hardcore)"
+
+msgid "Rank"
+msgstr "Ранг"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d із %d очок softcore"
@@ -4360,15 +4349,6 @@ msgstr "%d із %d очок hardcore"
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%% (%d із %d)"
-
-msgid "Softcore points"
-msgstr "Очки softcore"
-
-msgid "Points (hardcore)"
-msgstr "Очки (hardcore)"
-
-msgid "Rank"
-msgstr "Ранг"
 
 msgid "VIEW DETAILS"
 msgstr "ПЕРЕГЛЯНУТИ ДЕТАЛІ"
@@ -4926,10 +4906,12 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
-"Попередження: для деяких вибраних систем не задано платформу. Результати можуть стосуватися інших систем!\n"
+"Попередження: для деяких вибраних систем не задано платформу. Результати "
+"можуть стосуватися інших систем!\n"
 "Все одно продовжити?"
 
 msgid "Scraping is running. Do you want to stop it?"
@@ -5781,17 +5763,21 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Попередження: встановлений емулятор/ядро не підтримує формат файлу цієї гри.\n"
+"Попередження: встановлений емулятор/ядро не підтримує формат файлу цієї "
+"гри.\n"
 "Все одно запустити?"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Попередження: для цієї системи бракує файлів BIOS, тому гра може працювати некоректно.\n"
+"Попередження: для цієї системи бракує файлів BIOS, тому гра може працювати "
+"некоректно.\n"
 "Все одно запустити?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -6040,6 +6026,9 @@ msgstr[0] "%d секунду тому"
 msgstr[1] "%d секунди тому"
 msgstr[2] "%d секунд тому"
 
+#~ msgid "CONTROL CENTER"
+#~ msgstr "ЦЕНТР КЕРУВАННЯ"
+
 #~ msgid "QUIT EMULATIONSTATION"
 #~ msgstr "ВИЙТИ З EMULATIONSTATION"
 
@@ -6123,7 +6112,8 @@ msgstr[2] "%d секунд тому"
 #~ msgstr "ПОПЕРЕДНЬО ЗАВАНТАЖУВАТИ ЕЛЕМЕНТИ ІНТЕРФЕЙСУ ПРИ СТАРТІ"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr ""
 #~ "Зменшує затримку під час переходу до списків ігор із системного меню, "
 #~ "збільшує час завантаження"
@@ -6153,7 +6143,8 @@ msgstr[2] "%d секунд тому"
 #~ msgstr "ПОКАЗУВАТИ ПУНКТ RETROACHIEVEMENTS У ГОЛОВНОМУ МЕНЮ"
 
 #~ msgid "View your RetroAchievements stats right from the main menu!"
-#~ msgstr "Переглядайте свою статистику RetroAchievements прямо з головного меню!"
+#~ msgstr ""
+#~ "Переглядайте свою статистику RetroAchievements прямо з головного меню!"
 
 #~ msgid "Unlocked on"
 #~ msgstr "Розблоковано"

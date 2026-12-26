@@ -703,8 +703,8 @@ msgid "INVALID CONTENT"
 msgstr "無效的內容"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr "需要提供一個有效的帳號。請在 https://retroachievements.org 註冊帳號"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
@@ -826,12 +826,6 @@ msgstr "要搜尋什麼"
 msgid "ACCEPT RESULT"
 msgstr "確認結果"
 
-msgid "SCROLL"
-msgstr ""
-
-msgid "ZOOM"
-msgstr "縮放"
-
 msgid "THE ACHIEVEMENTS NEED YOUR WEB API KEY"
 msgstr ""
 
@@ -841,11 +835,8 @@ msgstr "RETROACHIEVEMENTS 復古成就設定"
 msgid "PLEASE WAIT"
 msgstr "請耐心等待"
 
-msgid "UNLOCKED"
-msgstr ""
-
-msgid "LOCKED"
-msgstr ""
+msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
+msgstr "這個遊戲還沒有成就"
 
 msgid "HARDCORE MODE"
 msgstr "硬派模式"
@@ -857,13 +848,16 @@ msgstr ""
 msgid "%d%% complete"
 msgstr "已完成 %d%%"
 
+msgid "UNLOCKED"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
 msgid "PTS"
 msgstr ""
 
-msgid "THIS GAME HAS NO ACHIEVEMENTS YET"
-msgstr "這個遊戲還沒有成就"
-
-msgid "SECTION"
+msgid "SCROLL"
 msgstr ""
 
 msgid "LAUNCH"
@@ -1211,30 +1205,6 @@ msgstr "動態合輯"
 msgid "CUSTOM GAME COLLECTIONS"
 msgstr "自定義遊戲合輯"
 
-msgid "Unable to download"
-msgstr ""
-
-msgid "File not found"
-msgstr ""
-
-msgid "Unsupported document"
-msgstr ""
-
-msgid "ON"
-msgstr "開"
-
-msgid "OFF"
-msgstr "關"
-
-msgid "Nothing playing"
-msgstr ""
-
-msgid "LIVE"
-msgstr ""
-
-msgid "CONTROL CENTER"
-msgstr ""
-
 msgid "Connect a controller"
 msgstr ""
 
@@ -1527,11 +1497,12 @@ msgstr "遊戲控制器按鍵對映"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
-"您即將要設定控制器按鍵對映。 按鍵對映將以超任遊戲控制器的按鈕位置做為參照，而並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， "
-"請將它指派給「選擇鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
+"您即將要設定控制器按鍵對映。 按鍵對映將以超任遊戲控制器的按鈕位置做為參照，而"
+"並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， 請將它指派給「選擇"
+"鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -2235,6 +2206,9 @@ msgstr "已包含的遊戲平台"
 msgid "MOVE"
 msgstr "移動"
 
+msgid "ZOOM"
+msgstr "縮放"
+
 msgctxt "joystick"
 msgid "NORTH"
 msgstr "北功能鍵"
@@ -2350,9 +2324,11 @@ msgid "GAMEPAD %i"
 msgstr "手把 %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
-msgstr "您沒有指派任何按鈕為「熱鍵」。 這是使用控制器退出遊戲所必須的按鈕。 您是否要將「選擇鍵」指派為「熱鍵」？"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
+msgstr ""
+"您沒有指派任何按鈕為「熱鍵」。 這是使用控制器退出遊戲所必須的按鈕。 您是否要"
+"將「選擇鍵」指派為「熱鍵」？"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "指派「選擇鍵」為「熱鍵」"
@@ -2800,6 +2776,12 @@ msgstr "較大的數字會造成可見的畫面抖動。"
 
 msgid "USE SECOND INSTANCE FOR RUN-AHEAD"
 msgstr "使用第二個實例處理預先執行"
+
+msgid "ON"
+msgstr "開"
+
+msgid "OFF"
+msgstr "關"
 
 msgid "Can prevent audio skips on button presses."
 msgstr "可避免在按下按鈕時造成音訊斷斷續續。"
@@ -4301,6 +4283,15 @@ msgstr ""
 msgid "NEW CONTROLLER"
 msgstr ""
 
+msgid "Softcore points"
+msgstr "軟派點數"
+
+msgid "Points (hardcore)"
+msgstr "點數（硬派）"
+
+msgid "Rank"
+msgstr "階級"
+
 #, c-format
 msgid "%d of %d softcore points"
 msgstr "%d 的 %d 軟派點數"
@@ -4312,15 +4303,6 @@ msgstr "%d 的 %d 硬派點數"
 #, c-format
 msgid "%d%% (%d of %d)"
 msgstr "%d%% (第 %d 個，共 %d 個)"
-
-msgid "Softcore points"
-msgstr "軟派點數"
-
-msgid "Points (hardcore)"
-msgstr "點數（硬派）"
-
-msgid "Rank"
-msgstr "階級"
 
 msgid "VIEW DETAILS"
 msgstr "檢視詳細資訊"
@@ -4871,7 +4853,8 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
 "警告：您選擇的部分遊戲平台並沒有平台集合。 結果可能會比原來更加不準確！\n"
@@ -5720,14 +5703,16 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 "警告：此遊戲的檔案格式不被目前的模擬器/核心支援。\n"
 "您無論如何都要啟動嗎？"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
 "警告：該遊戲平台有缺少 BIOS 檔案， 並且該遊戲可能無法正常運作。\n"
@@ -6046,7 +6031,8 @@ msgstr[0] "%d 幾秒前"
 #~ msgstr "於啟動期間預先載入 UI 元素"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr "減少從遊戲平台選單進入遊戲清單時的卡頓，會增加啟動時間"
 
 #~ msgid "THREADED LOADING"
@@ -6148,7 +6134,8 @@ msgstr[0] "%d 幾秒前"
 #~ msgid "up/down"
 #~ msgstr "上/下"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 #~ msgstr "在遊戲啟動時載入最後的即時存檔，並在退出遊戲時儲存即時存檔。"
 
 #~ msgid "FANART"
