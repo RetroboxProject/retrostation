@@ -342,6 +342,9 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 
 	Renderer::pushClipRect(Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()));
 
+	// (a picture may not take the whole screen, or let through what is behind it)
+	Renderer::setMatrix(trans);
+	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::NIGHT);
 	renderLayer(trans, mCurrent, 255);
 	if (mFading)
 		renderLayer(trans, mNext, (unsigned char)(255.0f * std::min(1.0f, mFadeElapsed / std::max(1, mFadeMs))));

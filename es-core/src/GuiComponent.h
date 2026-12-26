@@ -133,6 +133,8 @@ public:
 
 	// It is, or has, a page of the menus: it takes the whole screen with the colors of the menus
 	virtual bool	isPage() const;
+	// ...and it is in its place, over all that there is: what is under it does not need to be drawn
+	virtual bool	coversScreen() const { return false; }
 
 	// The small ones of the top of the screen are not seen over it, as it has them itself
 	virtual bool	showsControllers() const { return false; }

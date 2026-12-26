@@ -388,8 +388,6 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	stepSlides();
 
 	Transform4x4f trans = parentTrans * getTransform();
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::NIGHT);
 
 	// the wallpaper chosen for Home (by default, a composition of the colors of the menu)
 	mWallpaper->render(trans);

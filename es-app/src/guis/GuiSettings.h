@@ -116,6 +116,7 @@ public:
 
 	// There is nothing under it yet: closing everything leaves it (see GuiWelcome)
 	virtual bool isFirstScreen() const { return false; }
+	bool coversScreen() const override { return mMenu.isPageStyle() && !mClosing && !isArriving(); }
 
 	// The button that does it: the one that opened what is in front
 	static const char* closeButton();

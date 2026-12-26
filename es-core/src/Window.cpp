@@ -851,8 +851,8 @@ void Window::render()
 
 		auto menuBackground = ThemeData::getMenuTheme()->Background;
 
-		// Don't render bottom if we have a MenuBackgroundShaderTextureCache
-		if (mMenuBackgroundShaderTextureCache == -1)
+		// Don't render bottom if we have a MenuBackgroundShaderTextureCache, nor if it is not seen
+		if (mMenuBackgroundShaderTextureCache == -1 && !(page && top->coversScreen()))
 			bottom->render(transform);
 
 		if (bottom != top)
