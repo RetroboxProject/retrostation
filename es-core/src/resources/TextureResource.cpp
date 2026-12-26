@@ -86,15 +86,16 @@ std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, b
 	std::shared_ptr<ResourceManager>& rm = ResourceManager::getInstance();
 
 	const std::string canonicalPath = Utils::FileSystem::getCanonicalPath(path);
+
+	// (what is drawn from an SVG is never at the exact place or size: without the filter it loses lines of pixels)
+	linear = linear || Settings::getInstance()->getBool("SmoothImages") || Utils::FileSystem::isSVG(canonicalPath);
+
 	if (canonicalPath.empty())
 	{
 		std::shared_ptr<TextureResource> tex = std::make_shared<TextureResource>("", tile, linear, false, false);
 		rm->addReloadable(tex); //make sure we get properly deinitialized even though we do nothing on reinitialization
 		return tex;
 	}
-
-	// (what is drawn from an SVG is never at the exact place or size: without the filter it loses lines of pixels)
-	linear = linear || Utils::FileSystem::isSVG(canonicalPath);
 
 	// internal resources should not be dynamic
 	if (canonicalPath.length() > 0 && canonicalPath[0] == ':')

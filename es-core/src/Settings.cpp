@@ -430,6 +430,7 @@ void Settings::setDefaults()
 	mBoolMap["AsyncImages"] = true;
 	mBoolMap["PreloadMedias"] = Settings::_PreloadMedias;
 	mBoolMap["OptimizeVRAM"] = true;
+	mBoolMap["SmoothImages"] = true;
 	mBoolMap["OptimizeVideo"] = true;
 
 	mBoolMap["ShowFilenames"] = false;

@@ -423,6 +423,8 @@ void GuiMenu::addDeveloperVideoSettings(GuiSettings* s)
 				s->setVariable("reboot", true);
 		});
 
+	s->addSwitch(_("SMOOTH IMAGES (BILINEAR FILTERING)"), _("When this is off, the pictures are drawn with nearest neighbour, unless the theme says otherwise."), "SmoothImages", true, [s] { s->setVariable("reloadAll", true); });
+
 	auto fpsLimit = std::make_shared<OptionListComponent<int>>(mWindow, _("FPS LIMIT"), false);
 	fpsLimit->add(_("NO"), 0, Settings::FpsLimit() == 0);
 	fpsLimit->add("25", 25, Settings::FpsLimit() == 25);
