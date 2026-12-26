@@ -3,14 +3,9 @@
 #define ES_APP_VIEWS_GALLERY_VIEW_H
 
 #include "CacheMaker.h"
-#include "GuiComponent.h"
-#include "components/PageHeader.h"
-#include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
-#include "MultiStateInput.h"
-#include "views/HeldDirection.h"
-#include "views/PointerScroll.h"
+#include "views/PageView.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -27,7 +22,7 @@ class SystemData;
 
 // A photo gallery of the screenshots: thumbnails in a grid, like the tiles of Home, and under them the full
 // name of the file that has the cursor (usually the game and the date and time of the capture)
-class GalleryView : public GuiComponent, public OptionsView
+class GalleryView : public PageView
 {
 public:
 	explicit GalleryView(Window* window);
@@ -40,14 +35,19 @@ public:
 
 	void onShow() override;
 	bool input(InputConfig* config, Input input) override;
-	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	bool flings() const override { return mPointer.dragging; }
-	void onMouseMove(int x, int y) override;
-	bool onMouseWheel(int delta) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	void openOptions() override;
+
+protected:
+	void move(int dx, int dy) override;
+	float maxScroll() const override;
+	float wheelStep() const override { return (mCell + mGap) * 0.5f; }
+	int itemAt(int x, int y) const override;
+	void select(int index) override;
+	void open() override;
+	void openMenu() override;
 
 private:
 	struct Entry
@@ -82,15 +82,9 @@ private:
 	void goToDay(int day);
 	Group group() const;
 	void relayout();
-	void move(int dx, int dy);
 	void refreshName();
-	void openMenu();
-	void openViewer();
-	float maxScroll() const;
-	int itemAt(int x, int y) const;
 	void confirmDelete();
 	void deleteSelected();
-	void close();
 	ImageComponent* thumbnail(int index);
 	void stashThumbs();
 	void restoreThumbs();
@@ -112,9 +106,8 @@ private:
 	std::map<std::string, std::unique_ptr<ImageComponent>> mStash; // the pictures kept while the captures are put in another order
 	std::unique_ptr<TextComponent> mName;
 	std::unique_ptr<TextComponent> mCount;
-	std::unique_ptr<TextComponent> mHeader;      // the title of a group
-	std::unique_ptr<TextComponent> mHeaderCount; // and how many captures it has
-	std::unique_ptr<PageHeader> mPageHeader;
+	std::unique_ptr<TextComponent> mGroupTitle;
+	std::unique_ptr<TextComponent> mGroupCount; // how many captures it has
 	std::unique_ptr<TextComponent> mEmpty;
 
 	int mSelected;
@@ -124,11 +117,6 @@ private:
 	float mGap;
 	float mLeft;
 	float mTop;
-	float mScroll;  // in pixels, it follows mTarget
-	float mTarget;
-	HeldDirection mHeld;
-	MultiStateInput mOKButton;
-	PointerScroll mPointer;
 };
 
 #endif

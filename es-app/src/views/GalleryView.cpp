@@ -50,17 +50,12 @@ bool GalleryView::hasScreenshots()
 }
 
 GalleryView::GalleryView(Window* window)
-	: GuiComponent(window), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0), mScroll(0), mTarget(0),
-	mOKButton("OK")
+	: PageView(window, _("SCREENSHOTS")), mSelected(0), mColumns(1), mRows(1), mCell(100), mGap(10), mLeft(0), mTop(0)
 {
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-
 	mName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mCount = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mHeader = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mHeaderCount = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mPageHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("SCREENSHOTS"), [this] { close(); }));
-	addChild(mPageHeader.get());
+	mGroupTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mGroupCount = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("THERE ARE NO SCREENSHOTS"));
 
@@ -142,14 +137,14 @@ void GalleryView::relayout()
 	mCount->setPosition(margin, H - bottomSpace + H * 0.01f + nameH);
 	mCount->setSize(width, nameH * 0.7f);
 
-	mHeader->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
-	mHeader->setColor(theme->Text.color);
-	mHeader->setHorizontalAlignment(ALIGN_LEFT);
-	mHeader->setVerticalAlignment(ALIGN_CENTER);
-	mHeaderCount->setFont(UiMetrics::smallFont());
-	mHeaderCount->setColor(faintText(0xA0));
-	mHeaderCount->setHorizontalAlignment(ALIGN_RIGHT);
-	mHeaderCount->setVerticalAlignment(ALIGN_CENTER);
+	mGroupTitle->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
+	mGroupTitle->setColor(theme->Text.color);
+	mGroupTitle->setHorizontalAlignment(ALIGN_LEFT);
+	mGroupTitle->setVerticalAlignment(ALIGN_CENTER);
+	mGroupCount->setFont(UiMetrics::smallFont());
+	mGroupCount->setColor(faintText(0xA0));
+	mGroupCount->setHorizontalAlignment(ALIGN_RIGHT);
+	mGroupCount->setVerticalAlignment(ALIGN_CENTER);
 
 	mEmpty->setFont(UiMetrics::uiFont(UiMetrics::TEXT));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
@@ -321,9 +316,7 @@ void GalleryView::regroup(const std::string& keepPath)
 	closeGroup();
 	mContentH = y;
 
-	mTarget = std::min(mTarget, maxScroll());
 	ensureVisible();
-	mScroll = std::min(mScroll, mTarget);
 	refreshName();
 }
 
@@ -332,7 +325,7 @@ void GalleryView::ensureVisible()
 {
 	if (mEntries.empty() || mSelected < 0 || mSelected >= (int)mEntries.size())
 	{
-		mTarget = 0;
+		scrollTo(0);
 		return;
 	}
 
@@ -341,15 +334,7 @@ void GalleryView::ensureVisible()
 	if (index > 0 && mRowList[index - 1].header)
 		top = mRowList[index - 1].y;
 
-	const float bottom = mRowList[index].y + mCell;
-	const float view = mRows * (mCell + mGap) - mGap;
-
-	if (top < mTarget)
-		mTarget = top;
-	else if (bottom > mTarget + view)
-		mTarget = bottom - view;
-
-	mTarget = std::max(0.0f, std::min(mTarget, maxScroll()));
+	scrollToShow(top, mRowList[index].y + mCell, mRows * (mCell + mGap) - mGap);
 }
 
 // How far the rows can go up: the last one ends at the bottom of the band they glide in
@@ -475,18 +460,10 @@ void GalleryView::move(int dx, int dy)
 	refreshName();
 }
 
-// Back to Home, which is where the gallery hangs from
-void GalleryView::close()
-{
-	mHeld.release();
-	ViewController::get()->goToTab(TAB_HOME);
-}
-
 // The screenshots may have changed since it was last shown: the cursor stays on the same one if it is still there
 void GalleryView::onShow()
 {
-	GuiComponent::onShow();
-	mHeld.release();
+	PageView::onShow();
 
 	const std::string current = mEntries.empty() ? "" : mEntries[mSelected].path;
 	stashThumbs();
@@ -497,8 +474,11 @@ void GalleryView::onShow()
 }
 
 // All the captures in the viewer, on the one with the cursor
-void GalleryView::openViewer()
+void GalleryView::open()
 {
+	if (mEntries.empty())
+		return;
+
 	std::vector<std::string> images;
 	for (const Entry& entry : mEntries)
 		images.push_back(entry.path);
@@ -513,7 +493,7 @@ void GalleryView::openMenu()
 		return;
 
 	auto menu = new GuiSideMenu(mWindow, mEntries[mSelected].name);
-	menu->addEntry(_("OPEN"), [this] { openViewer(); }, ":/icons/image-line.svg");
+	menu->addEntry(_("OPEN"), [this] { open(); }, ":/icons/image-line.svg");
 	menu->addEntry(_("DELETE"), [this] { confirmDelete(); }, ":/icons/delete-bin-line.svg");
 	menu->open();
 }
@@ -554,45 +534,13 @@ void GalleryView::deleteSelected()
 
 bool GalleryView::input(InputConfig* config, Input input)
 {
-	if (mOKButton.isShortPressed(config, input) && !mEntries.empty())
-	{
-		openViewer();
-		return true;
-	}
-
-	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
-	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
-
-	if (dx != 0 || dy != 0)
-	{
-		if (input.value != 0)
-		{
-			move(dx, dy);
-			mHeld.press(dx, dy);
-		}
-		else
-			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
-
-		return true;
-	}
-
-	if (input.value == 0)
-		return GuiComponent::input(config, input);
-
-	if (config->isMappedTo(BUTTON_BACK, input))
-	{
-		close();
-		return true;
-	}
-
-
-	if (config->isMappedTo("y", input) && !mEntries.empty())
+	if (input.value != 0 && config->isMappedTo("y", input) && !mEntries.empty())
 	{
 		openCalendar();
 		return true;
 	}
 
-	return GuiComponent::input(config, input);
+	return PageView::input(config, input);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -622,49 +570,10 @@ int GalleryView::itemAt(int x, int y) const
 	return -1;
 }
 
-bool GalleryView::onMouseClick(int button, bool pressed, int x, int y)
+void GalleryView::select(int index)
 {
-	if (button != 1)
-		return false;
-
-	if (pressed)
-	{
-		mPointer.press(x, y);
-		mWindow->setMouseCapture(this);
-		return true;
-	}
-
-	if (!mPointer.pressed)
-		return false;
-
-	mWindow->releaseMouseCapture();
-
-	// a tap opens the capture
-	if (mPointer.release())
-	{
-		const int index = itemAt(x, y);
-		if (index >= 0)
-		{
-			mSelected = index;
-			refreshName();
-			openViewer();
-		}
-	}
-
-	return true;
-}
-
-void GalleryView::onMouseMove(int x, int y)
-{
-	// a press that travels is a scroll, not a tap: the rows go with the finger
-	if (mPointer.drag(x, y, false, mScroll))
-		mTarget = mScroll = std::max(0.0f, std::min(mScroll, maxScroll()));
-}
-
-bool GalleryView::onMouseWheel(int delta)
-{
-	mTarget = std::max(0.0f, std::min(mTarget - delta * (mCell + mGap) * 0.5f, maxScroll()));
-	return true;
+	mSelected = index;
+	refreshName();
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -729,40 +638,7 @@ void GalleryView::goToDay(int day)
 
 void GalleryView::update(int deltaTime)
 {
-	GuiComponent::update(deltaTime);
-
-	// the repeat ends when something else has the input (its release would not come here)
-	if (mWindow->peekGui() != ViewController::get())
-		mHeld.release();
-
-	if (mOKButton.isLongPressed(deltaTime) && mWindow->peekGui() == ViewController::get())
-	{
-		openMenu();
-		return;
-	}
-
-	// the same with a finger that stays on a capture
-	if (mPointer.longPress(deltaTime))
-	{
-		const int index = itemAt(mPointer.pressX, mPointer.pressY);
-		if (index >= 0)
-		{
-			mSelected = index;
-			refreshName();
-			mPointer.cancel();
-			mWindow->releaseMouseCapture();
-			openMenu();
-			return;
-		}
-	}
-
-	mHeld.update(deltaTime, true, [this](int dx, int dy) { move(dx, dy); });
-
-	// the rows glide to where they have to be
-	const float step = std::min(1.0f, deltaTime / 90.0f);
-	mScroll += (mTarget - mScroll) * step;
-	if (fabsf(mTarget - mScroll) < 0.5f)
-		mScroll = mTarget;
+	PageView::update(deltaTime);
 
 	// only what is on screen keeps its picture
 	const float view = mRows * (mCell + mGap);
@@ -803,15 +679,15 @@ void GalleryView::render(const Transform4x4f& parentTrans)
 		if (row.header)
 		{
 			// the title of the group at the left and how many captures it has at the right
-			mHeader->setText(row.text);
-			mHeader->setPosition(mLeft, rowY);
-			mHeader->setSize(gridW * 0.8f, row.h - mGap * 0.4f);
-			mHeader->render(trans);
+			mGroupTitle->setText(row.text);
+			mGroupTitle->setPosition(mLeft, rowY);
+			mGroupTitle->setSize(gridW * 0.8f, row.h - mGap * 0.4f);
+			mGroupTitle->render(trans);
 
-			mHeaderCount->setText(row.total);
-			mHeaderCount->setPosition(mLeft + gridW * 0.8f, rowY);
-			mHeaderCount->setSize(gridW * 0.2f, row.h - mGap * 0.4f);
-			mHeaderCount->render(trans);
+			mGroupCount->setText(row.total);
+			mGroupCount->setPosition(mLeft + gridW * 0.8f, rowY);
+			mGroupCount->setSize(gridW * 0.2f, row.h - mGap * 0.4f);
+			mGroupCount->render(trans);
 			continue;
 		}
 

@@ -74,26 +74,15 @@ namespace
 static const int TOP_STEPS[] = { 5, 10, 25, 50, 100 };
 
 StatsView::StatsView(Window* window)
-	: GuiComponent(window), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0), mScroll(0), mTarget(0)
+	: PageView(window, _("STATISTICS")), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0)
 {
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
-	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("STATISTICS"), [this] { close(); }));
-	addChild(mHeader.get());
 	rebuild();
-}
-
-// Back to Home, which is where the statistics hang from
-void StatsView::close()
-{
-	mHeld.release();
-	ViewController::get()->goToTab(TAB_HOME);
 }
 
 // What was played may have changed since it was last shown
 void StatsView::onShow()
 {
-	GuiComponent::onShow();
-	mHeld.release();
+	PageView::onShow();
 	rebuild();
 }
 
@@ -117,8 +106,8 @@ void StatsView::openOptions()
 
 	s->onFinalize([this]
 	{
-		mTarget = mScroll = 0;
 		rebuild();
+		scrollTo(0, true);
 	});
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
@@ -221,7 +210,7 @@ void StatsView::rebuild()
 
 	// what the numbers are about
 	const std::string scope = mFilter == 0 ? _("ALL SYSTEMS") : Utils::String::toUpper(mSystems[mFilter - 1]->getFullName());
-	mHeader->setDetail(scope + "  -  " + _("TOP") + " " + std::to_string(mTop));
+	mPageHeader->setDetail(scope + "  -  " + _("TOP") + " " + std::to_string(mTop));
 
 	// the big numbers, on solid colors
 	struct Big { unsigned int color; std::string head; std::string value; std::string foot; };
@@ -343,103 +332,27 @@ void StatsView::rebuild()
 		addText(Library::pending() ? _("Loading...") : _("NOTHING PLAYED YET"), margin, headH, W - 2 * margin, mAreaH - headH, H * 0.025f, ALIGN_CENTER, soft);
 
 	mScrolling = false;
-	mTarget = std::min(mTarget, std::max(0.0f, mContentH - mAreaH));
-	mScroll = std::min(mScroll, mTarget);
+	scrollTo(mTarget);
 }
 
-void StatsView::scrollBy(int lines)
+float StatsView::maxScroll() const
 {
-	const float maxScroll = std::max(0.0f, mContentH - mAreaH);
+	return std::max(0.0f, mContentH - mAreaH);
+}
+
+void StatsView::move(int, int dy)
+{
 	const float before = mTarget;
-	mTarget = std::min(std::max(mTarget + lines * mLine, 0.0f), maxScroll);
+	scrollTo(mTarget + dy * mLine);
 	if (mTarget != before)
 		Sound::navigation(Sound::Nav::Scroll);
-}
-
-bool StatsView::input(InputConfig* config, Input input)
-{
-	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
-	if (dy != 0)
-	{
-		if (input.value != 0)
-		{
-			scrollBy(dy);
-			mHeld.press(0, dy);
-		}
-		else
-			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
-
-		return true;
-	}
-
-	if (input.value != 0)
-	{
-
-		if (config->isMappedTo(BUTTON_BACK, input))
-		{
-			close();
-			return true;
-		}
-	}
-
-	return GuiComponent::input(config, input);
-}
-
-bool StatsView::onMouseClick(int button, bool pressed, int x, int y)
-{
-	if (button != 1)
-		return false;
-
-	if (pressed)
-	{
-		mPointer.press(x, y);
-		mWindow->setMouseCapture(this);
-		return true;
-	}
-
-	if (!mPointer.pressed)
-		return false;
-
-	mWindow->releaseMouseCapture();
-	mPointer.release();
-	return true;
-}
-
-void StatsView::onMouseMove(int x, int y)
-{
-	// a press that travels is a scroll
-	float scroll = mScroll;
-	if (mPointer.drag(x, y, false, scroll))
-	{
-		// the lists go with the finger
-		mTarget = mScroll = std::min(std::max(scroll, 0.0f), std::max(0.0f, mContentH - mAreaH));
-	}
-}
-
-bool StatsView::onMouseWheel(int delta)
-{
-	scrollBy(-delta);
-	return true;
-}
-
-void StatsView::update(int deltaTime)
-{
-	GuiComponent::update(deltaTime);
-
-	// the repeat ends when something else has the input (its release would not come here)
-	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int, int dy) { scrollBy(dy); });
-
-	const float step = std::min(1.0f, deltaTime / 90.0f);
-	mScroll += (mTarget - mScroll) * step;
-	if (fabsf(mTarget - mScroll) < 0.5f)
-		mScroll = mTarget;
 }
 
 void StatsView::render(const Transform4x4f& parentTrans)
 {
 	const Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
-	mHeader->render(trans);
+	mPageHeader->render(trans);
 
 	auto drawBox = [&](const Transform4x4f& t, const Box& box)
 	{

@@ -123,18 +123,12 @@ static std::string categoryLabel(int category)
 }
 
 AppsView::AppsView(Window* window)
-	: GuiComponent(window), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0),
-	mScroll(0), mShownScroll(0), mOKButton("OK")
+	: PageView(window, _("APPS")), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0)
 {
-	// before setSize(): the layout it triggers needs them
-	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("APPS"), [] { ViewController::get()->goToTab(TAB_HOME); }));
-	mHeader->setAction(":/icons/search-line.svg", [this] { openSearch(); });
-	addChild(mHeader.get());
+	mPageHeader->setAction(":/icons/search-line.svg", [this] { openSearch(); });
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty->setText(_("NO APPS"));
 	mEmpty->setHorizontalAlignment(ALIGN_CENTER);
-
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	reload();
 }
@@ -175,13 +169,13 @@ Vector2f AppsView::cell() const
 	return Vector2f(w, std::abs(whole - h) < h * 0.05f ? whole : h);
 }
 
-void AppsView::clampScroll()
+float AppsView::maxScroll() const
 {
 	const int cols = columns();
 	const int rows = ((int)mItems.size() + cols - 1) / cols;
 	const float extent = rows * cell().y();
 
-	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, extent - (float)viewport().h));
+	return std::max(0.0f, extent - (float)viewport().h);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -256,7 +250,7 @@ void AppsView::reload(const std::string& keepPath)
 			mSelected = i;
 
 	ensureVisible();
-	mShownScroll = mScroll;
+	mScroll = mTarget;
 }
 
 // The order of the drawer (the setting AppsSort). The apps come by name, and a stable sort keeps that order among equals.
@@ -313,9 +307,9 @@ void AppsView::openSearch()
 	{
 		mSearch = text;
 		mSelected = 0;
-		mScroll = mShownScroll = 0;
 		fillItems();
 		relayout();
+		scrollTo(0, true);
 	};
 
 	// the same box as the search of the lists of games
@@ -390,9 +384,9 @@ void AppsView::selectSection(int index)
 	Sound::navigation(Sound::Nav::SystemBrowse);
 	mSection = index;
 	mSelected = 0;
-	mScroll = mShownScroll = 0;
 	fillItems();
 	relayout();
+	scrollTo(0, true);
 }
 
 // Builds the texts, icons and positions for the current size
@@ -403,7 +397,7 @@ void AppsView::relayout()
 
 	// the title and the row of chips, after it
 	float pad = UiMetrics::titleHeight() * 0.45f;
-	float x = mHeader->right();
+	float x = mPageHeader->right();
 	float y = UiMetrics::titleTop();
 	for (Section& section : mSections)
 	{
@@ -425,7 +419,7 @@ void AppsView::relayout()
 	mEmpty->setSize(mSize.x(), mSize.y() * 0.1f);
 
 	relayoutItems();
-	clampScroll();
+	scrollTo(mTarget);
 	ensureVisible();
 }
 
@@ -507,10 +501,7 @@ void AppsView::onSizeChanged()
 // Coming back costs nothing when nothing changed: the cursor stays on the app it was on
 void AppsView::onShow()
 {
-	GuiComponent::onShow();
-
-	// (a direction that was held when it went away has no release to end it)
-	mHeld.release();
+	PageView::onShow();
 
 	const size_t stamp = sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
@@ -529,15 +520,9 @@ void AppsView::ensureVisible()
 	if (mItems.empty())
 		return;
 
-	float cellH = cell().y();
-	float top = (mSelected / columns()) * cellH;
-
-	if (top < mScroll)
-		mScroll = top;
-	else if (top + cellH > mScroll + viewport().h)
-		mScroll = top + cellH - viewport().h;
-
-	clampScroll();
+	const float cellH = cell().y();
+	const float top = (mSelected / columns()) * cellH;
+	scrollToShow(top, top + cellH, (float)viewport().h);
 }
 
 void AppsView::move(int dx, int dy)
@@ -572,19 +557,14 @@ void AppsView::move(int dx, int dy)
 	}
 }
 
-void AppsView::activate(int index)
+void AppsView::open()
 {
-	if (index < 0 || index >= (int)mItems.size())
+	if (mSelected < 0 || mSelected >= (int)mItems.size())
 		return;
 
 	// (what ends the app leads back to Home: see ViewController::launch)
 	Sound::navigation(Sound::Nav::Launch);
-	ViewController::get()->launch(mItems[index]->game);
-}
-
-void AppsView::close()
-{
-	ViewController::get()->goToTab(TAB_HOME);
+	ViewController::get()->launch(mItems[mSelected]->game);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -635,8 +615,8 @@ void AppsView::openOptions()
 		self->mList = !self->mList;
 		Settings::getInstance()->setBool("HomeAppsList", self->mList);
 		Settings::getInstance()->saveFile();
-		self->mScroll = self->mShownScroll = 0;
 		self->relayout();
+		self->scrollTo(0, true);
 	}, mList ? ":/icons/grid-line.svg" : ":/icons/list-unordered.svg");
 
 	// how many apps are in a row of the grid
@@ -650,7 +630,6 @@ void AppsView::openOptions()
 	s->onFinalize([this]
 	{
 		reload(); // (the order may have changed)
-		mShownScroll = mScroll;
 	});
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
@@ -659,7 +638,7 @@ void AppsView::openOptions()
 
 // What edits the app that has the cursor (its data, its pictures, its own options of the runner, the shortcut on Home):
 // the menu of the lists of games
-void AppsView::openAppMenu()
+void AppsView::openMenu()
 {
 	if (mItems.empty() || mSelected < 0 || mSelected >= (int)mItems.size())
 		return;
@@ -675,71 +654,36 @@ void AppsView::openAppMenu()
 
 bool AppsView::input(InputConfig* config, Input input)
 {
-	// A is short (launch) or long (the menu of the app, from update())
-	if (mOKButton.isShortPressed(config, input))
-	{
-		activate(mSelected);
-		return true;
-	}
-
-	// the directions repeat while they are held, as in the game lists
-	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
-	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
-
-	if (dx != 0 || dy != 0)
-	{
-		if (input.value != 0)
-		{
-			mHeld.press(dx, dy);
-			move(dx, dy);
-		}
-		else
-			mHeld.release(); // (the release of a hat or an axis matches all of its directions)
-
-		return true;
-	}
-
-	if (input.value == 0)
-		return false;
-
-	// anything else that is pressed ends the repeat
-	mHeld.release();
-
-	if (config->isMappedTo(BUTTON_OK, input))
-		return true; // (it is short or long: see above and update())
-
-	if (config->isMappedTo(BUTTON_BACK, input))
-	{
-		// with a search on, B goes back to all the apps first
-		if (!mSearch.empty())
-		{
-			mSearch.clear();
-			mSelected = 0;
-			mScroll = mShownScroll = 0;
-			fillItems();
-			relayout();
-			return true;
-		}
-
-		close();
-		return true;
-	}
-
-	if (config->isMappedTo("y", input))
+	if (input.value != 0 && config->isMappedTo("y", input))
 	{
 		openSearch();
 		return true;
 	}
 
-
-	if (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input))
+	if (input.value != 0 && (config->isMappedTo("pageup", input) || config->isMappedTo("pagedown", input)))
 	{
 		const int step = config->isMappedTo("pagedown", input) ? 1 : -1;
 		selectSection((mSection + step + (int)mSections.size()) % (int)mSections.size());
 		return true;
 	}
 
-	return GuiComponent::input(config, input);
+	return PageView::input(config, input);
+}
+
+// With a search on, it goes back to all the apps first
+void AppsView::back()
+{
+	if (mSearch.empty())
+	{
+		close();
+		return;
+	}
+
+	mSearch.clear();
+	mSelected = 0;
+	fillItems();
+	relayout();
+	scrollTo(0, true);
 }
 
 std::vector<HelpPrompt> AppsView::getHelpPrompts()
@@ -758,10 +702,10 @@ std::vector<HelpPrompt> AppsView::getHelpPrompts()
 
 void AppsView::update(int deltaTime)
 {
-	GuiComponent::update(deltaTime);
+	PageView::update(deltaTime);
 
 	// back from the menu of an app: its name or its pictures may have changed
-	if (mAppMenuOpen && mWindow->peekGui() == ViewController::get())
+	if (mAppMenuOpen && inFront())
 	{
 		mAppMenuOpen = false;
 		const std::string path = mMenuPath;
@@ -771,32 +715,8 @@ void AppsView::update(int deltaTime)
 
 	// a picture changed while the menu was closed or the scrape went on: the apps are made again (the menu of an app
 	// that is open does it when it ends)
-	if (sStale && !mAppMenuOpen && mWindow->peekGui() == ViewController::get())
+	if (sStale && !mAppMenuOpen && inFront())
 		reload();
-
-	// holding A over an app opens its menu
-	if (mOKButton.isLongPressed(deltaTime) && mWindow->peekGui() == ViewController::get())
-	{
-		openAppMenu();
-		return;
-	}
-
-	// the same with a finger that stays on an app
-	if (mPointer.longPress(deltaTime))
-	{
-		const int index = itemAt(mPointer.pressX, mPointer.pressY);
-		if (index >= 0)
-		{
-			mSelected = index;
-			mPointer.cancel();
-			mWindow->releaseMouseCapture();
-			openAppMenu();
-			return;
-		}
-	}
-
-	// a direction that is held: it goes on after a moment (and stops if something else took the input)
-	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { move(dx, dy); });
 
 	// the name of the selected app goes around if there is no room for it
 	TextComponent* label = mSelected >= 0 && mSelected < (int)mItems.size() ? mItems[mSelected]->label.get() : nullptr;
@@ -813,12 +733,6 @@ void AppsView::update(int deltaTime)
 	}
 	if (label != nullptr)
 		label->update(deltaTime);
-
-	// the scroll goes after where it has to be: an exponential approach, the same at any frame rate
-	if (std::fabs(mScroll - mShownScroll) < 0.5f)
-		mShownScroll = mScroll;
-	else
-		mShownScroll += (mScroll - mShownScroll) * (1.0f - std::exp(-(float)deltaTime / 70.0f));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -864,7 +778,7 @@ void AppsView::renderItems(const Transform4x4f& trans)
 	for (int i = 0; i < (int)mItems.size(); i++)
 	{
 		float x = view.x + (float)(i % cols) * size.x();
-		float y = view.y + (float)(i / cols) * size.y() - mShownScroll;
+		float y = view.y + (float)(i / cols) * size.y() - mScroll;
 
 		if (y + size.y() < view.y || y > view.y + view.h)
 			continue;
@@ -912,7 +826,7 @@ void AppsView::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	Renderer::setMatrix(trans);
 
-	mHeader->render(trans);
+	mPageHeader->render(trans);
 
 	renderChips(trans);
 	renderItems(trans);
@@ -949,55 +863,11 @@ int AppsView::itemAt(int x, int y) const
 	return (col < cols && index >= 0 && index < (int)mItems.size()) ? index : -1;
 }
 
-bool AppsView::onMouseClick(int button, bool pressed, int x, int y)
+void AppsView::tap(int x, int y)
 {
-	if (button != 1)
-		return false;
-
-	if (pressed)
-	{
-		mPointer.press(x, y);
-		mWindow->setMouseCapture(this);
-		return true;
-	}
-
-	if (!mPointer.pressed)
-		return false;
-
-	mWindow->releaseMouseCapture();
-
-	if (mPointer.release())
-	{
-		const int section = sectionAt(x, y);
-		if (section >= 0)
-			selectSection(section);
-		else
-		{
-			const int index = itemAt(x, y);
-			if (index >= 0)
-			{
-				mSelected = index;
-				activate(index);
-			}
-		}
-	}
-
-	return true;
-}
-
-void AppsView::onMouseMove(int x, int y)
-{
-	// a press that travels is a scroll, not a tap
-	if (mPointer.drag(x, y, false, mScroll))
-	{
-		clampScroll();
-		mShownScroll = mScroll; // (it goes with the finger)
-	}
-}
-
-bool AppsView::onMouseWheel(int delta)
-{
-	mScroll -= delta * cell().y() * 0.5f;
-	clampScroll();
-	return true;
+	const int section = sectionAt(x, y);
+	if (section >= 0)
+		selectSection(section);
+	else
+		PageView::tap(x, y);
 }

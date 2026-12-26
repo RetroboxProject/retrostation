@@ -2,14 +2,9 @@
 #ifndef ES_APP_VIEWS_APPS_VIEW_H
 #define ES_APP_VIEWS_APPS_VIEW_H
 
-#include "views/HeldDirection.h"
-#include "views/PointerScroll.h"
-#include "GuiComponent.h"
-#include "components/PageHeader.h"
-#include "views/MainTabs.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
-#include "MultiStateInput.h"
+#include "views/PageView.h"
 
 #include <memory>
 #include <string>
@@ -23,7 +18,7 @@ class SystemData;
 // It is a section of its own, below Home, at the level of the statistics and the gallery: B goes back to Home, and
 // so does the end of an app that was opened from here. The background is a plain gradient of grays (dark, or
 // light under a light scheme). The look of the grid is set from its options.
-class AppsView : public GuiComponent, public OptionsView
+class AppsView : public PageView
 {
 public:
 	explicit AppsView(Window* window);
@@ -35,11 +30,6 @@ public:
 	void onSizeChanged() override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	void openOptions() override;
-
-	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	bool flings() const override { return mPointer.dragging; }
-	void onMouseMove(int x, int y) override;
-	bool onMouseWheel(int delta) override;
 
 	// The systems the apps come from
 	static const std::vector<std::string>& appSystems();
@@ -59,6 +49,17 @@ public:
 
 	// Every app, by name
 	static std::vector<FileData*> apps();
+
+protected:
+	void move(int dx, int dy) override;
+	float maxScroll() const override;
+	float wheelStep() const override { return cell().y() * 0.5f; }
+	int itemAt(int x, int y) const override;
+	void select(int index) override { mSelected = index; }
+	void open() override;     // launches it
+	void openMenu() override; // what edits it
+	void tap(int x, int y) override;
+	void back() override;
 
 private:
 	enum class Category { All, Apps, Web, Linux };
@@ -97,19 +98,12 @@ private:
 	// state
 	void selectSection(int index);
 	void ensureVisible();
-	void clampScroll();
-	void move(int dx, int dy);
-	void activate(int index);
-	void close();
 
 	// geometry
 	Renderer::Rect viewport() const;
 	Vector2f cell() const;
 	int columns() const;
-	int itemAt(int x, int y) const;
 	int sectionAt(int x, int y) const;
-
-	// menu
 
 	void renderChips(const Transform4x4f& trans);
 	void renderItems(const Transform4x4f& trans);
@@ -117,7 +111,6 @@ private:
 	std::vector<Item> mAllItems;
 	std::vector<Item*> mItems; // those of the category shown
 	std::vector<Section> mSections;
-	std::unique_ptr<PageHeader> mHeader;
 	std::unique_ptr<TextComponent> mEmpty;
 	int mSection;
 	int mSelected;
@@ -128,18 +121,8 @@ private:
 	bool mLoaded;
 	size_t mSourceStamp;
 
-	float mScroll;
-	float mShownScroll; // the scroll that is drawn: it goes after mScroll, not to jump
-
-	HeldDirection mHeld; // the direction held (it repeats, as in the game lists)
-
-	// touch and mouse: a press that moves is a scroll, one that does not is a tap
-	// holding A (or a finger) over an app opens the menu that edits it
-	void openAppMenu();
-	MultiStateInput mOKButton;
 	bool mAppMenuOpen = false;
 	std::string mMenuPath; // the app of the menu that is open: it may be deleted there
-	PointerScroll mPointer;
 };
 
 #endif // ES_APP_VIEWS_APPS_VIEW_H
