@@ -14,6 +14,7 @@
 #include "guis/GuiAndroidSetup.h"
 #include "guis/GuiControllerWait.h"
 #include "guis/GuiDetectDevice.h"
+#include "guis/GuiDisplayTrial.h"
 #include "guis/GuiMsgBox.h"
 #include "utils/FileSystemUtil.h"
 #include "views/ViewController.h"
@@ -700,6 +701,29 @@ static void installXIOErrorHandler()
 static void installXIOErrorHandler() { }
 #endif
 
+#ifndef __ANDROID__
+// Everything again, as big as the window is now
+static void followWindowSize(Window* window)
+{
+	int width, height;
+	SDL_GetWindowSize(Renderer::getSDLWindow(), &width, &height);
+	if (!Renderer::onScreenSizeChanged(width, height))
+		return;
+
+	Renderer::setWindowResizable(false);
+	window->closeSplashScreen();
+
+	while (window->peekGui() && window->peekGui() != ViewController::get())
+		delete window->peekGui();
+
+	ViewController::get()->reloadAll(window);
+	window->closeSplashScreen();
+	GuiDisplayTrial::openIfNeeded(window); // (it went away with the rest)
+
+	Renderer::setWindowResizable(true);
+}
+#endif
+
 int main(int argc, char* argv[])
 {
 	// Utils::MathExpr::performUnitTests();
@@ -941,34 +965,6 @@ int main(int argc, char* argv[])
 
 		window.closeSplashScreen();
 
-#if !WIN32
-		// retrobox: the session has just started on a new main screen or video mode (console mode's
-		// VIDEO OUTPUT and VIDEO MODE): it is kept only if it is confirmed here, as batocera asks.
-		// Without an answer (a screen that shows nothing) the previous one comes back by itself
-		std::string pendingDisplay = ApiSystem::getInstance()->getPendingSystemDisplay();
-		if (!pendingDisplay.empty())
-		{
-			Window* pWindow = &window;
-			auto msgBox = new GuiMsgBox(pWindow,
-				_("KEEP THIS VIDEO OUTPUT AND MODE?") + "\n" + pendingDisplay + "\n\n" +
-				_("Without an answer, the previous one comes back in a few seconds."),
-				_("KEEP"), [pWindow]
-				{
-					auto result = ApiSystem::getInstance()->confirmSystemDisplay();
-					if (result.second != 0)
-						pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
-				},
-				_("REVERT"), [pWindow]
-				{
-					auto result = ApiSystem::getInstance()->revertSystemDisplay();
-					if (result.second != 0)
-						pWindow->pushGui(new GuiMsgBox(pWindow, result.first, _("OK"), nullptr));
-				}, ICON_QUESTION);
-			msgBox->setDefaultButton(1); // a stray press of the accept button must not keep a mode nobody saw
-			window.pushGui(msgBox);
-		}
-#endif
-
 		// Play music
 		AudioManager::getInstance()->init();
 		ViewController::playMusic();
@@ -1011,6 +1007,7 @@ int main(int argc, char* argv[])
 	Uint32 leftAt = 0; // when ES went behind another app (0: it is in front)
 #endif
 
+	bool resized = false; // the window has another size, that ES does not have yet
 	bool repaint = false; // what the window showed when it lost the focus is not there any more
 
 	while(running)
@@ -1181,23 +1178,7 @@ int main(int argc, char* argv[])
 				else if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_EXPOSED)
 					repaint = true;
 
-				if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_RESIZED && Settings::getInstance()->getBool("Windowed"))
-				{
-					if (Renderer::onScreenSizeChanged(event.window.data1, event.window.data2))
-					{
-						Renderer::setWindowResizable(false);
-
-						window.closeSplashScreen();
-
-						while (window.peekGui() && window.peekGui() != ViewController::get())
-							delete window.peekGui();
-
-						ViewController::get()->reloadAll(&window);
-						window.closeSplashScreen();
-
-						Renderer::setWindowResizable(true);
-					}
-				}				
+				resized |= event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_RESIZED;
 
 				if (event.type == SDL_QUIT)
 					running = false;
@@ -1227,6 +1208,15 @@ int main(int argc, char* argv[])
 		  // timeout as an event
 		  //	ps_time = SDL_GetTicks();
 		}
+
+#ifndef __ANDROID__
+		// (a game may have a video mode of its own: over the whole screen, what matters is how it is once ES is in front again)
+		if (resized && step == steps.size() && (WindowFocus::hasFocus() || Settings::getInstance()->getBool("Windowed")))
+		{
+			resized = false;
+			followWindowSize(&window);
+		}
+#endif
 
 		if (window.isSleeping())
 		{

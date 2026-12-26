@@ -41,6 +41,7 @@
 #ifdef __ANDROID__
 #include "guis/GuiAndroidSetup.h"
 #endif
+#include "guis/GuiDisplayTrial.h"
 
 #include "SystemConf.h"
 #include "ApiSystem.h"
@@ -1300,9 +1301,8 @@ void GuiMenu::addDisplaySettings(GuiSettings* s)
 	Window* window = mWindow;
 
 	// retrobox: console mode's main screen and its resolution, as batocera's VIDEO OUTPUT and
-	// VIDEO MODE. They are saved with the system settings program ("display set"); nothing
-	// changes while the menu is open: when it is left the session starts over and applies them
-	// before Retrobox starts ("display restart"), as batocera does
+	// VIDEO MODE. The system settings program puts them on the running session when the menu is
+	// left ("display set"), on trial: see GuiDisplayTrial
 #if !WIN32
 	if (ApiSystem::getInstance()->hasConsoleDisplaySettings())
 	{
@@ -1362,8 +1362,8 @@ void GuiMenu::addDisplaySettings(GuiSettings* s)
 		});
 
 		s->addWithDescription(_("VIDEO OUTPUT"), _("Sets the main screen. The other screens are turned off."), display_output, nullptr, ":/icons/tv-2-fill.svg", false, true);
-		s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution. The session restarts to apply it."), display_mode, nullptr, ":/icons/aspect-ratio-fill.svg", false, true);
-		s->addSaveFunc([display_output, display_mode, curOutput, curMode, s, window]
+		s->addWithDescription(_("VIDEO MODE"), _("Sets the display's resolution."), display_mode, nullptr, ":/icons/aspect-ratio-fill.svg", false, true);
+		s->addSaveFunc([display_output, display_mode, curOutput, curMode, window]
 		{
 			std::string newOutput = display_output->getSelected();
 			std::string newMode = display_mode->getSelected();
@@ -1375,8 +1375,8 @@ void GuiMenu::addDisplaySettings(GuiSettings* s)
 			auto result = ApiSystem::getInstance()->setSystemDisplay(newOutput, newMode);
 			if (result.second != 0)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
-			else
-				s->setVariable("restartsession", true);
+			else // (once the menu is gone: the window may be another size by then, see main.cpp)
+				window->postToUiThread([window] { GuiDisplayTrial::openIfNeeded(window); });
 		});
 	}
 #endif
@@ -1895,17 +1895,6 @@ void GuiMenu::openSystemSettings()
 
 	s->onFinalize([s, window]
 	{
-		// retrobox: a new main screen or video mode starts the session over, which applies it
-		// before Retrobox starts
-		if (s->getVariable("restartsession"))
-		{
-			auto result = ApiSystem::getInstance()->restartSession();
-			if (result.second == 0)
-				return;
-
-			window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
-		}
-
 		if (s->getVariable("exitreboot") && Settings::getInstance()->getBool("ExitOnRebootRequired"))
 		{
 			Utils::Platform::quitES(Utils::Platform::QuitMode::QUIT);

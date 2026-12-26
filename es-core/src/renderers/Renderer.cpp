@@ -1192,8 +1192,14 @@ namespace Renderer
 
 	void setWindowResizable(bool resizable)
 	{
-		if (sdlWindow == nullptr || !Settings::getInstance()->getBool("Windowed"))
+		if (sdlWindow == nullptr)
 			return;
+
+#if WIN32 || defined(__ANDROID__)
+		// (on Linux, the one that takes the whole screen too: a window manager only makes it follow the screen when it can be resized)
+		if (!Settings::getInstance()->getBool("Windowed"))
+			return;
+#endif
 
 #if WIN32
 		SDL_SysWMinfo wmInfo;

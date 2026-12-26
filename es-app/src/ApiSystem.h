@@ -414,15 +414,14 @@ public:
 	std::string getSystemLanguage();
 	std::pair<std::string, int> setSystemLanguage(const std::string& language);
 	// retrobox: console mode's main screen and its resolution (the system settings program's
-	// "display"): whether the session's outputs can be read and set, saving a choice (an output
-	// and a mode, "auto" for either) and starting the session over, which applies it
+	// "display"): whether the session's outputs can be read and set, putting a choice on it (an
+	// output and a mode, "auto" for either) and starting the session over
 	bool hasConsoleDisplaySettings();
 	std::pair<std::string, int> setSystemDisplay(const std::string& output, const std::string& mode);
 	std::pair<std::string, int> restartSession();
-	// retrobox: a new main screen or mode is only on trial when the session starts on it: what
-	// it is ("<output> <mode>", empty when nothing waits for an answer), keeping it, and
-	// dropping it (the session starts over on the one kept before). Without an answer the
-	// system settings program drops it by itself after a while
+	// retrobox: a new main screen or mode is only on trial: what it is ("<output> <mode>", empty
+	// when nothing waits for an answer), keeping it, and going back to the one kept before.
+	// Without an answer the system settings program does the last by itself after a while
 	std::string getPendingSystemDisplay();
 	std::pair<std::string, int> confirmSystemDisplay();
 	std::pair<std::string, int> revertSystemDisplay();
