@@ -480,6 +480,14 @@ float MenuComponent::getButtonGridHeight() const
 	return mPageStyle || !mFooter ? 0.0f : ThemeData::getMenuTheme()->Text.font->getHeight() + BUTTON_GRID_VERT_PADDING;
 }
 
+float MenuComponent::getTabsHeight() const
+{
+	if (mTabs == nullptr || mTabs->size() == 0)
+		return 0.0f;
+
+	return (mPageStyle ? UiMetrics::titleFont() : mTitle->getFont())->getLetterHeight() * 2;
+}
+
 void MenuComponent::updateSize()
 {
 	if (mPageStyle)
@@ -491,12 +499,11 @@ void MenuComponent::updateSize()
 	const float maxHeight = mMaxHeight <= 0 ? UiMetrics::windowHeight() : std::min(UiMetrics::windowHeight(), mMaxHeight);
 
 	float height = TITLE_HEIGHT + mList->getTotalRowHeight() + getButtonGridHeight() + 2;
-	if (mTabs != nullptr && mTabs->size())
-		height += mTabs->getSize().y();
+	height += getTabsHeight(); // (not the size of the tabs, which they only have once they are laid out)
 
 	if(height > maxHeight)
 	{
-		height = TITLE_HEIGHT + getButtonGridHeight();
+		height = TITLE_HEIGHT + getTabsHeight() + getButtonGridHeight();
 		int i = 0;
 		while(i < mList->size())
 		{
@@ -509,8 +516,10 @@ void MenuComponent::updateSize()
 		}
 	}
 
-	setSize(UiMetrics::windowWidth(), height);
-	
+	// (the buttons are in one row, which can be longer than the window)
+	const float buttons = mButtonGrid != nullptr ? mButtonGrid->getSize().x() : 0.0f;
+	setSize(std::max(UiMetrics::windowWidth(), std::min(buttons, (float)Renderer::getScreenWidth())), height);
+
 	if (mTitleImage != nullptr && mTitle != nullptr && mTitle->isVisible())
 	{
 		mTitle->setHorizontalAlignment(ALIGN_LEFT);
@@ -529,13 +538,7 @@ void MenuComponent::onSizeChanged()
 	mGrid.setRowHeight(0, getTitleHeight(), false);
 	mGrid.setRowHeight(3, getButtonGridHeight(), false);
 
-	if (mTabs == nullptr || mTabs->size() == 0)
-		mGrid.setRowHeight(1, 0.00001f);
-	else
-	{
-		const float titleHeight = (mPageStyle ? UiMetrics::titleFont() : mTitle->getFont())->getLetterHeight();
-		mGrid.setRowHeight(1, titleHeight * 2);
-	}
+	mGrid.setRowHeight(1, std::max(0.00001f, getTabsHeight()));
 
 	if (mPageStyle)
 	{

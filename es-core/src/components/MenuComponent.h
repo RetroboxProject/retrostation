@@ -64,6 +64,7 @@ public:
 	void onShow() override;
 
 	float getButtonGridHeight() const;
+	float getTabsHeight() const;
 
 	// Whether there is room under the list for the buttons, even if there are none (what is not a page has it)
 	void setFooter(bool footer) { mFooter = footer; updateSize(); }
