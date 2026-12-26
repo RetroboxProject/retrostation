@@ -91,7 +91,7 @@ CODES = {
     0xF10C: "checkbox-blank-circle-line",
     0xF111: "checkbox-blank-circle-fill",
     0xF114: "folder-line",
-    0xF11B: "retrobox-controller",
+    0xF11B: "retrobox-gamepad",
     0xF11C: "keyboard-box-fill",
     0xF11E: "flag-fill",
     0xF124: "mouse-fill",

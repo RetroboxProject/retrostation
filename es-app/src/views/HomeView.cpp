@@ -591,7 +591,7 @@ void HomeView::relayoutTiles(bool reuse)
 		{
 			view.idle = true;
 			view.icon = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-			view.icon->setImage(":/icons/retrobox-controller.svg");
+			view.icon->setImage(":/icons/retrobox-gamepad.svg");
 			view.icon->setOrigin(0.5f, 0.5f);
 
 			const float labelH = wordSize * 2.6f; // (two lines)

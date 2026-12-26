@@ -76,7 +76,7 @@ StatusBar::StatusBar(Window* window)
 	mHeight = std::max(22.0f, Renderer::getScreenHeight() * 0.036f);
 	sizes();
 
-	mPads->setTextures(":/icons/retrobox-controller.svg", ":/icons/retrobox-gun.svg", ":/icons/steering-2-fill.svg");
+	mPads->setTextures(":/icons/retrobox-gamepad.svg", ":/icons/retrobox-gun.svg", ":/icons/steering-2-fill.svg");
 	mPads->setSpacing(mHeight * 0.3f);
 	mPads->setSize(Renderer::getScreenWidth() * 0.4f, mHeight);
 

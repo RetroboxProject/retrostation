@@ -25,7 +25,7 @@ static std::string defaultMenuIcon(const std::string& name)
 	static const std::map<std::string, std::string> icons =
 	{
 		{ "iconGame", ":/icons/play-large-line.svg" }, { "iconGames", ":/icons/dice-line.svg" },
-		{ "iconControllers", ":/icons/retrobox-controller.svg" }, { "iconUI", ":/icons/palette-line.svg" }, { "iconSound", ":/icons/volume-up-line.svg" },
+		{ "iconControllers", ":/icons/retrobox-gamepad.svg" }, { "iconUI", ":/icons/palette-line.svg" }, { "iconSound", ":/icons/volume-up-line.svg" },
 		{ "iconNetwork", ":/icons/signal-wifi-fill.svg" }, { "iconAdvanced", ":/icons/book-open-line.svg" }, { "iconScraper", ":/icons/camera-line.svg" },
 		{ "iconAccounts", ":/icons/at-line.svg" }, { "iconUpdates", ":/icons/loop-right-line.svg" }, { "iconSystem", ":/icons/settings-3-fill.svg" }, { "iconDevice", ":/icons/computer-fill.svg" },
 		{ "iconQuit", ":/icons/retrobox-log-out.svg" }, { "iconShutdown", ":/icons/retrobox-shut-down.svg" }, { "iconFastShutdown", ":/icons/retrobox-shut-down.svg" }, { "iconRestart", ":/icons/restart-line.svg" },

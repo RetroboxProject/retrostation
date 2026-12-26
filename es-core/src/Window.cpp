@@ -458,7 +458,7 @@ void Window::processNotificationMessages()
 	std::string image = msg.image;
 	if (image.empty() && icon == _U("\uF11B"))
 	{
-		image = ":/icons/retrobox-controller.svg";
+		image = ":/icons/retrobox-gamepad.svg";
 		icon.clear();
 	}
 

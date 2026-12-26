@@ -548,7 +548,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					if (!AndroidApps::mark(game, window, error))
 						window->pushGui(new GuiMsgBox(window, error, _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 					// (the games are loaded again: this menu is gone with them)
-				}, ":/icons/retrobox-controller.svg");
+				}, ":/icons/retrobox-gamepad.svg");
 			}
 #endif
 
