@@ -933,13 +933,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1757,6 +1751,18 @@ msgstr "ボタンを押し続けると、 コントローラーの設定をし�
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "ESC またはホットキーを押すと、キャンセルします"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "現在ダウンロードキューにあります"
@@ -3515,6 +3521,12 @@ msgid ""
 "take full effect."
 msgstr "物理キーボードレイアウトを選択します。変更を完全に有効にするには再起動が必要になる場合があります"
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "タイムゾーンを選択"
+
+msgid "TIME ZONE"
+msgstr "タイムゾーン"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3526,12 +3538,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "タイムゾーンを選択"
-
-msgid "TIME ZONE"
-msgstr "タイムゾーン"
 
 msgid "POWER SAVING MODE"
 msgstr "省電力モード(小型マシン用)"
@@ -3589,9 +3595,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr "バッテリーの劣化を遅らせるため、80%程度まで充電する長寿命モード"
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4974,6 +4977,12 @@ msgstr "更新準備完了"
 msgid "REBOOT TO APPLY"
 msgstr "再起動すると適用されます"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "手動 入力"
 
@@ -4982,18 +4991,6 @@ msgstr "システム設定を読み込んでいます…"
 
 msgid "Loading theme"
 msgstr "テーマを読み込んでいます"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "メタ情報の保存中。 お待ちください…"

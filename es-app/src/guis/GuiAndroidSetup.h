@@ -2,7 +2,7 @@
 #ifndef ES_APP_GUIS_GUI_ANDROID_SETUP_H
 #define ES_APP_GUIS_GUI_ANDROID_SETUP_H
 
-#include "guis/GuiSettings.h"
+#include "guis/GuiWelcome.h"
 
 #include <string>
 
@@ -11,7 +11,7 @@
 //
 // It is a page of the menu, and the first screen of the first start; it is so again when something is missing that was there,
 // or was not asked for, the last time that it was confirmed.
-class GuiAndroidSetup : public GuiSettings
+class GuiAndroidSetup : public GuiWelcome
 {
 public:
 	// The one of the start, before anything is loaded
@@ -26,16 +26,13 @@ public:
 
 	GuiAndroidSetup(Window* window, bool atStart = false);
 
-	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
-	std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:
 	std::string state() const;
 	void fill();
-	void confirm();
+	void confirm() override;
 
-	const bool mAtStart;
 	std::string mShown; // the state of what is on the screen
 	int mSinceCheck = 0;
 };

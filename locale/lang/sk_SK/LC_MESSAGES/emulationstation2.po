@@ -938,13 +938,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1765,6 +1759,18 @@ msgstr "Stlačte tlačidlo A na nastavenie vášho zariadenia."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Stlačte ESC alebo HOTKEY na zrušenie."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "Práve v sťahovacej fronte"
@@ -3527,6 +3533,12 @@ msgid ""
 "take full effect."
 msgstr "Vyberte fyzické rozloženie klávesnice. Môže byť potrebný reštart."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "Vyberte vaše časové pásmp"
+
+msgid "TIME ZONE"
+msgstr "Časové pásmo"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3538,12 +3550,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "Vyberte vaše časové pásmp"
-
-msgid "TIME ZONE"
-msgstr "Časové pásmo"
 
 msgid "POWER SAVING MODE"
 msgstr "Šetriaci režim"
@@ -3601,9 +3607,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4979,6 +4982,12 @@ msgstr "Aktualizácia je pripradená"
 msgid "REBOOT TO APPLY"
 msgstr "Reštartujte na použitie"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "Zadať ručne"
 
@@ -4987,18 +4996,6 @@ msgstr "Načítavam systémové nastavenie…"
 
 msgid "Loading theme"
 msgstr "Načítavam tému"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "Ukladám metadáta, počkajte prosím…"

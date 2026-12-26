@@ -116,7 +116,11 @@ void GuiSettings::closeAll(Window* window)
 	while (window->peekGui() && window->peekGui() != ViewController::get())
 	{
 		if (GuiSettings* settings = dynamic_cast<GuiSettings*>(window->peekGui()))
+		{
+			if (settings->isFirstScreen())
+				return;
 			settings->close();
+		}
 		else
 			delete window->peekGui();
 	}

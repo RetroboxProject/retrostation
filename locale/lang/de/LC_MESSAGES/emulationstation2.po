@@ -949,14 +949,8 @@ msgstr "BEDIENUNGSHILFEN"
 msgid "APP INFO"
 msgstr "APP-INFO"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "WILLKOMMEN BEI RETROSTATION"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "BERECHTIGUNGEN UND ORDNER"
-
-msgid "CONTINUE"
-msgstr "WEITER"
 
 msgid "PERMISSIONS"
 msgstr "BERECHTIGUNGEN"
@@ -1785,6 +1779,18 @@ msgstr ""
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Drücke ESC oder den Hotkey zum Abbrechen."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "DIESEN VIDEOAUSGANG UND -MODUS BEIBEHALTEN?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Ohne Antwort kommt der vorherige in ein paar Sekunden zurück."
+
+msgid "KEEP"
+msgstr "BEIBEHALTEN"
+
+msgid "REVERT"
+msgstr "ZURÜCKSETZEN"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "AKTUELL IN DOWNLOAD-WARTESCHLANGE"
@@ -3589,6 +3595,12 @@ msgid ""
 msgstr ""
 "Physisches Tastaturlayout auswählen. Ein Neustart kann erforderlich sein."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "WÄHLE DEINE ZEITZONE"
+
+msgid "TIME ZONE"
+msgstr "ZEITZONE"
+
 msgid "DATE AND TIME"
 msgstr "DATUM UND UHRZEIT"
 
@@ -3600,12 +3612,6 @@ msgstr "Aus dem Internet, sobald eine Verbindung besteht."
 
 msgid "DATE"
 msgstr "DATUM"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "WÄHLE DEINE ZEITZONE"
-
-msgid "TIME ZONE"
-msgstr "ZEITZONE"
 
 msgid "POWER SAVING MODE"
 msgstr "ENERGIESPARMODUS"
@@ -3666,10 +3672,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Legt den Hauptbildschirm fest. Die anderen werden ausgeschaltet."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
-"Ändert die Auflösung des Bildschirms. Die Sitzung wird dafür neu gestartet."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Legt die Auflösung für Emulationstation fest."
@@ -5103,6 +5105,12 @@ msgstr "UPDATE IST BEREIT"
 msgid "REBOOT TO APPLY"
 msgstr "NEUSTART FÜR ÜBERNAHME"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "WILLKOMMEN BEI RETROSTATION"
+
+msgid "CONTINUE"
+msgstr "WEITER"
+
 msgid "INPUT MANUALLY"
 msgstr "MANUELL EINGEBEN"
 
@@ -5111,18 +5119,6 @@ msgstr "Lade Systemkonfiguration…"
 
 msgid "Loading theme"
 msgstr "Lade Theme"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "DIESEN VIDEOAUSGANG UND -MODUS BEIBEHALTEN?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Ohne Antwort kommt der vorherige in ein paar Sekunden zurück."
-
-msgid "KEEP"
-msgstr "BEIBEHALTEN"
-
-msgid "REVERT"
-msgstr "ZURÜCKSETZEN"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "METADATEN WERDEN GESPEICHERT. BITTE WARTEN…"

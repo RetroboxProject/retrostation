@@ -16,6 +16,7 @@
 #include "guis/GuiDetectDevice.h"
 #include "guis/GuiDisplayTrial.h"
 #include "guis/GuiMsgBox.h"
+#include "guis/GuiSystemSetup.h"
 #include "utils/FileSystemUtil.h"
 #include "views/ViewController.h"
 #include "views/StatusBar.h"
@@ -981,6 +982,8 @@ int main(int argc, char* argv[])
 		[&] { GuiControllerWait::openIfNeeded(&window); },
 #ifdef __ANDROID__
 		[&] { GuiAndroidSetup::openIfNeeded(&window); },
+#elif !WIN32
+		[&] { GuiSystemSetup::openIfNeeded(&window); },
 #endif
 		load
 	};

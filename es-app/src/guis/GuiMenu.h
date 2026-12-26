@@ -59,6 +59,13 @@ public:
 
         static void openNavigationSettings(Window* window, GuiSettings* parent);
 
+        // The date and the time of the machine, and its time zone
+        static void openDateSettings(Window* window, bool withTimezone = true, int cursor = 0);
+
+        // The rows of the lists of what the machine can be set to, with what it has now (null: it has none, and there is no row)
+        static std::shared_ptr<OptionListComponent<std::string>> addSystemLanguages(Window* window, GuiSettings* s);
+        static std::shared_ptr<OptionListComponent<std::string>> addTimezones(Window* window, GuiSettings* s, const std::string& icon = "");
+
         static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
 
 private:
@@ -76,7 +83,6 @@ private:
         
         void openGeneralSettings();
         void openSystemSettings();
-        static void openDateSettings(Window* window, int cursor = 0);
         void addLanguageSettings(GuiSettings* s);
         void addSystemLanguageSettings(GuiSettings* s);
         static void openKeyboardSettings(Window* window);

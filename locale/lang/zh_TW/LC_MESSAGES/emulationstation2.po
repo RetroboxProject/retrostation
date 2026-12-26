@@ -933,13 +933,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1756,6 +1750,18 @@ msgstr "長按您要設定的控制器上的任一按鈕。"
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "按 ESC鍵 或 熱鍵 來取消"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "目前已在下載隊列中"
@@ -3499,6 +3505,12 @@ msgid ""
 "take full effect."
 msgstr ""
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "選擇您所在的時區"
+
+msgid "TIME ZONE"
+msgstr "時區"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3510,12 +3522,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "選擇您所在的時區"
-
-msgid "TIME ZONE"
-msgstr "時區"
 
 msgid "POWER SAVING MODE"
 msgstr "省電模式"
@@ -3573,9 +3579,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4949,6 +4952,12 @@ msgstr "已準備好可以更新"
 msgid "REBOOT TO APPLY"
 msgstr "重開機套用更新"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "手動輸入"
 
@@ -4957,18 +4966,6 @@ msgstr "正在載入系統設定…"
 
 msgid "Loading theme"
 msgstr "正在載入佈景主題"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "保存中繼資料。請稍等…"

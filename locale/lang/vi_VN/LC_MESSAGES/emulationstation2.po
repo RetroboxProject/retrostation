@@ -938,13 +938,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1763,6 +1757,18 @@ msgstr "Giữ nút A trên thiết bị của bạn để cấu hình nó."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Nhấn ESC hoặc phím nóng A để hủy."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ĐANG TRONG HÀNG CHỜ TẢI XUỐNG"
@@ -3526,6 +3532,12 @@ msgid ""
 "take full effect."
 msgstr ""
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "CHỌN MÚI GIỜ CỦA BẠN"
+
+msgid "TIME ZONE"
+msgstr "MÚI GIỜ"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3537,12 +3549,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "CHỌN MÚI GIỜ CỦA BẠN"
-
-msgid "TIME ZONE"
-msgstr "MÚI GIỜ"
 
 msgid "POWER SAVING MODE"
 msgstr "CHẾ ĐỘ TIẾT KIỆM PIN"
@@ -3602,9 +3608,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4984,6 +4987,12 @@ msgstr "BẢN CẬP NHẬP ĐÃ SẴN SÀNG"
 msgid "REBOOT TO APPLY"
 msgstr "KHỞI ĐỘNG LẠI ĐỂ ÁP DỤNG CÀI ĐẶT"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "NHẬP THỦ CÔNG"
 
@@ -4992,18 +5001,6 @@ msgstr "Đang tải cấu hình hệ thống…"
 
 msgid "Loading theme"
 msgstr "Đang nạp chủ đề"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "ĐANG LƯU METADATA. VUI LÒNG CHÒ…"

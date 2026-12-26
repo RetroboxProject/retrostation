@@ -950,14 +950,8 @@ msgstr "ACCESSIBILITAT"
 msgid "APP INFO"
 msgstr "INFO DE L'APP"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "ET DONEM LA BENVINGUDA A RETROSTATION"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "PERMISOS I CARPETES"
-
-msgid "CONTINUE"
-msgstr "CONTINUAR"
 
 msgid "PERMISSIONS"
 msgstr "PERMISOS"
@@ -1780,6 +1774,18 @@ msgstr "Pressiona i mantingues un botó del teu dispositiu per a configurar-lo."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Pitja ESC o una dreçera per a cancel·lar."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "VOLS MANTENIR AQUESTA SORTIDA I AQUEST MODE DE VÍDEO?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Si no respons, es tornarà a l'anterior d'aquí a uns segons."
+
+msgid "KEEP"
+msgstr "MANTENIR"
+
+msgid "REVERT"
+msgstr "DESFER"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ACTUALMENT A LA CUA DE DESCÀRREGUES"
@@ -3572,6 +3578,12 @@ msgstr ""
 "Selecciona l’esquema del teclat físic. Pot requerir un reinici per a fer "
 "efectius els canvis."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SELECCIONA LA TEVA ZONA HORÀRIA"
+
+msgid "TIME ZONE"
+msgstr "ZONA HORÀRIA"
+
 msgid "DATE AND TIME"
 msgstr "DATA I HORA"
 
@@ -3583,12 +3595,6 @@ msgstr "Des d'internet, sempre que hi hagi connexió."
 
 msgid "DATE"
 msgstr "DATA"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SELECCIONA LA TEVA ZONA HORÀRIA"
-
-msgid "TIME ZONE"
-msgstr "ZONA HORÀRIA"
 
 msgid "POWER SAVING MODE"
 msgstr "MODE D'ESTALVI ENERGÈTIC"
@@ -3652,10 +3658,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Tria la pantalla principal. Les altres s'apaguen."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
-"Canvia la resolució de la pantalla. La sessió es reinicia per aplicar-la."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Estableix la resolució de pantalla per emulestation."
@@ -5072,6 +5074,12 @@ msgstr "L’ACTUALITZACIÓ ESTÀ PREPARADA"
 msgid "REBOOT TO APPLY"
 msgstr "REINICIEU PER APLICAR"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "ET DONEM LA BENVINGUDA A RETROSTATION"
+
+msgid "CONTINUE"
+msgstr "CONTINUAR"
+
 msgid "INPUT MANUALLY"
 msgstr "TECLEJAR MANUALMENT"
 
@@ -5080,18 +5088,6 @@ msgstr "Carregant configuració de sistema…"
 
 msgid "Loading theme"
 msgstr "Carregant tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "VOLS MANTENIR AQUESTA SORTIDA I AQUEST MODE DE VÍDEO?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Si no respons, es tornarà a l'anterior d'aquí a uns segons."
-
-msgid "KEEP"
-msgstr "MANTENIR"
-
-msgid "REVERT"
-msgstr "DESFER"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "DESANT METADADES. SI US PLAU, ESPERA…"

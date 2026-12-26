@@ -971,13 +971,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1801,6 +1795,18 @@ msgstr "اضغط زر ذراع التحكم أو لوحة المفاتيح با�
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "للإلغاءاضغط على (ESC) أو زر اختصار ."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "في انتظار اكتمال التنزيل"
@@ -3560,6 +3566,12 @@ msgstr ""
 "إختر تخطيط لوحة المفاتيح الفعلية. قد يلزم إعادة التشغيل لتطبيق التغييرات "
 "بالكامل."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "قم باختيار منطقتك الزمنية"
+
+msgid "TIME ZONE"
+msgstr "المنطقة الزمنية"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3571,12 +3583,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "قم باختيار منطقتك الزمنية"
-
-msgid "TIME ZONE"
-msgstr "المنطقة الزمنية"
 
 msgid "POWER SAVING MODE"
 msgstr "وضع توفير الطاقة"
@@ -3634,9 +3640,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -5014,6 +5017,12 @@ msgstr "التحديث جاهز"
 msgid "REBOOT TO APPLY"
 msgstr "أعد التشغيل للتطبيق"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "الإدخال اليدوي"
 
@@ -5022,18 +5031,6 @@ msgstr "جار تحميل إعدادات النظام…"
 
 msgid "Loading theme"
 msgstr "تحميل السِّمَة"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "حفظ البيانات الوصفية. الرجاء الانتظار…"

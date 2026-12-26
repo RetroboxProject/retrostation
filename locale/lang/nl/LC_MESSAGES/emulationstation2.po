@@ -952,14 +952,8 @@ msgstr "TOEGANKELIJKHEID"
 msgid "APP INFO"
 msgstr "APP-INFO"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "WELKOM BIJ RETROSTATION"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "MACHTIGINGEN EN MAPPEN"
-
-msgid "CONTINUE"
-msgstr "DOORGAAN"
 
 msgid "PERMISSIONS"
 msgstr "MACHTIGINGEN"
@@ -1786,6 +1780,18 @@ msgstr "Houd een knop ingedrukt op je controller om deze te configureren."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Druk op ESC of een hotkey om te annuleren"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "DEZE VIDEO-UITGANG EN -MODUS HOUDEN?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Zonder antwoord komt de vorige over enkele seconden terug."
+
+msgid "KEEP"
+msgstr "HOUDEN"
+
+msgid "REVERT"
+msgstr "TERUGZETTEN"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "MOMENTEEL IN DOWNLOAD WACHTRIJ"
@@ -3577,6 +3583,12 @@ msgstr ""
 "Selecteer de gewenste toetsenbordindeling. Mogelijk moet de computer opnieuw "
 "worden opgestart om de wijzigingen volledig door te voeren."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SELECTEER JE TIJDZONE"
+
+msgid "TIME ZONE"
+msgstr "TIJD ZONE"
+
 msgid "DATE AND TIME"
 msgstr "DATUM EN TIJD"
 
@@ -3588,12 +3600,6 @@ msgstr "Via internet, zodra er verbinding is."
 
 msgid "DATE"
 msgstr "DATUM"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SELECTEER JE TIJDZONE"
-
-msgid "TIME ZONE"
-msgstr "TIJD ZONE"
 
 msgid "POWER SAVING MODE"
 msgstr "ENERGIEBESPARINGSMODUS"
@@ -3657,11 +3663,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Kiest het hoofdscherm. De andere schermen worden uitgezet."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
-"Wijzigt de resolutie van het scherm. De sessie start opnieuw om dit toe te "
-"passen."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Stelt de schermresolutie voor emulationstation in."
@@ -5082,6 +5083,12 @@ msgstr "DE UPDATE IS KLAAR"
 msgid "REBOOT TO APPLY"
 msgstr "OPNIEUW OPSTARTEN OM DIT TOE TE PASSEN"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "WELKOM BIJ RETROSTATION"
+
+msgid "CONTINUE"
+msgstr "DOORGAAN"
+
 msgid "INPUT MANUALLY"
 msgstr "HANDMATIG INVOEREN"
 
@@ -5090,18 +5097,6 @@ msgstr "Systeemconfiguratie wordt geladen…"
 
 msgid "Loading theme"
 msgstr "Thema wordt geladen"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "DEZE VIDEO-UITGANG EN -MODUS HOUDEN?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Zonder antwoord komt de vorige over enkele seconden terug."
-
-msgid "KEEP"
-msgstr "HOUDEN"
-
-msgid "REVERT"
-msgstr "TERUGZETTEN"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "METADATA OPSLAAN. EVEN WACHTEN…"

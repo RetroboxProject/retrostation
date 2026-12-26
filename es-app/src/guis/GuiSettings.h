@@ -114,6 +114,9 @@ public:
 	// follows from it), as if it was closed with B: deleting it would lose the changes
 	static void closeAll(Window* window);
 
+	// There is nothing under it yet: closing everything leaves it (see GuiWelcome)
+	virtual bool isFirstScreen() const { return false; }
+
 	// The button that does it: the one that opened what is in front
 	static const char* closeButton();
 

@@ -154,6 +154,8 @@ set(ES_HEADERS
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControllersSettings.h # batocera
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControllerWait.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDisplayTrial.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSystemSetup.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiWelcome.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardtopads.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyMappingEditor.h
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardLayout.h	
@@ -342,6 +344,8 @@ set(ES_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControllersSettings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiControllerWait.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiDisplayTrial.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiSystemSetup.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiWelcome.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardtopads.cpp # batocera
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyMappingEditor.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiKeyboardLayout.cpp
@@ -471,6 +475,9 @@ if(ANDROID)
 
 	# There is no Retrobox that installs emulators
 	list(FILTER ES_SOURCES EXCLUDE REGEX "/tasks/EmulatorUpdate.cpp")
+
+	# The machine is not set from here
+	list(FILTER ES_SOURCES EXCLUDE REGEX "/guis/GuiSystemSetup.cpp")
 
 	# The system has its own screensavers
 	list(FILTER ES_SOURCES EXCLUDE REGEX "/(SystemScreenSaver|guis/GuiGeneralScreensaverOptions).cpp")

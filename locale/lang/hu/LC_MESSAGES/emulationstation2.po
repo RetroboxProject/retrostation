@@ -934,13 +934,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1763,6 +1757,18 @@ msgstr "Tarts nyomva egy gombot a konfiguráláshoz."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Nyomja meg az ESC billentyűt vagy a hotkey-t a törléshez."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ÉPPEN A LETÖLTÉSI SORBAN"
@@ -3539,6 +3545,12 @@ msgstr ""
 "Válassza ki a fizikai billentyűzetkiosztást. A módosítások teljes érvénybe "
 "lépéséhez újraindításra lehet szükség."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "VÁLASSZA KI AZ IDŐZÓNÁT"
+
+msgid "TIME ZONE"
+msgstr "IDŐZÓNA"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3550,12 +3562,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "VÁLASSZA KI AZ IDŐZÓNÁT"
-
-msgid "TIME ZONE"
-msgstr "IDŐZÓNA"
 
 msgid "POWER SAVING MODE"
 msgstr "ENERGIATAKARÉKOS MÓD"
@@ -3617,9 +3623,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -5000,6 +5003,12 @@ msgstr "FRISSÍTÉS KÉSZ"
 msgid "REBOOT TO APPLY"
 msgstr "INDÍTSA ÚJRA AZ ALKALMAZÁST"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "KÉZI BEVITEL"
 
@@ -5008,18 +5017,6 @@ msgstr "Rendszer konfiguráció betöltése…"
 
 msgid "Loading theme"
 msgstr "Téma betöltése"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "METAADATOK MENTÉSE. KÉRLEK VÁRJ…"

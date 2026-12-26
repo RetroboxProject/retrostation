@@ -947,14 +947,8 @@ msgstr "ACCESIBILIDAD"
 msgid "APP INFO"
 msgstr "INFO DE LA APP"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "TE DAMOS LA BIENVENIDA A RETROSTATION"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "PERMISOS Y CARPETAS"
-
-msgid "CONTINUE"
-msgstr "CONTINUAR"
 
 msgid "PERMISSIONS"
 msgstr "PERMISOS"
@@ -1781,6 +1775,18 @@ msgstr "Mantén pulsado un botón de tu mando para configurarlo."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Pulsa ESC o Hotkey para cancelar."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "¿MANTENER ESTA SALIDA Y ESTE MODO DE VÍDEO?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Si no respondes, se volverá a lo anterior en unos segundos."
+
+msgid "KEEP"
+msgstr "MANTENER"
+
+msgid "REVERT"
+msgstr "DESHACER"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ACTUALMENTE EN LA COLA DE DESCARGA"
@@ -3573,6 +3579,12 @@ msgstr ""
 "Selecciona la distribución física del teclado. Es posible que sea necesario "
 "reiniciar para que los cambios surtan efecto."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SELECCIONA TU ZONA HORARIA"
+
+msgid "TIME ZONE"
+msgstr "ZONA HORARIA"
+
 msgid "DATE AND TIME"
 msgstr "FECHA Y HORA"
 
@@ -3584,12 +3596,6 @@ msgstr "Desde internet, siempre que haya conexión."
 
 msgid "DATE"
 msgstr "FECHA"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SELECCIONA TU ZONA HORARIA"
-
-msgid "TIME ZONE"
-msgstr "ZONA HORARIA"
 
 msgid "POWER SAVING MODE"
 msgstr "MODO DE AHORRO DE ENERGÍA"
@@ -3652,10 +3658,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Elige la pantalla principal. Las demás se apagan."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
-"Cambia la resolución de la pantalla. La sesión se reinicia para aplicarla."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Establece la resolución de pantalla para EmulationStation."
@@ -5071,6 +5073,12 @@ msgstr "LA ACTUALIZACIÓN ESTÁ LISTA"
 msgid "REBOOT TO APPLY"
 msgstr "REINICIA PARA APLICAR LOS CAMBIOS"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "TE DAMOS LA BIENVENIDA A RETROSTATION"
+
+msgid "CONTINUE"
+msgstr "CONTINUAR"
+
 msgid "INPUT MANUALLY"
 msgstr "ESCRIBIR A MANO"
 
@@ -5079,18 +5087,6 @@ msgstr "Cargando configuración del sistema…"
 
 msgid "Loading theme"
 msgstr "Cargando tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "¿MANTENER ESTA SALIDA Y ESTE MODO DE VÍDEO?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Si no respondes, se volverá a lo anterior en unos segundos."
-
-msgid "KEEP"
-msgstr "MANTENER"
-
-msgid "REVERT"
-msgstr "DESHACER"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "GUARDANDO METADATOS. ESPERA UN MOMENTO..."

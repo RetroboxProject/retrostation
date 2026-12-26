@@ -935,13 +935,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1762,6 +1756,18 @@ msgstr "Tahan tombol di perangkatmu untuk konfigurasi."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Tekan ESC atau hotkey untuk batal."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "SEDANG ANTRI MENGUNDUH"
@@ -3527,6 +3533,12 @@ msgstr ""
 "Pilih tata letak fisik keyboard. Mulai ulang (reboot) mungkin diperlukan agar"
 " perubahan diterapkan sepenuhnya."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "PILIH ZONA WAKTU ANDA"
+
+msgid "TIME ZONE"
+msgstr "ZONA WAKTU"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3538,12 +3550,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "PILIH ZONA WAKTU ANDA"
-
-msgid "TIME ZONE"
-msgstr "ZONA WAKTU"
 
 msgid "POWER SAVING MODE"
 msgstr "MODE HEMAT DAYA"
@@ -3602,9 +3608,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4986,6 +4989,12 @@ msgstr "PEMBARUAN SUDAH SIAP"
 msgid "REBOOT TO APPLY"
 msgstr "MULAI ULANG UNTUK MENERAPKAN"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "INPUT MANUAL"
 
@@ -4994,18 +5003,6 @@ msgstr "Memuat konfigurasi sistem…"
 
 msgid "Loading theme"
 msgstr "Memuat tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "MENYIMPAN METADATA, TUNGGU…"

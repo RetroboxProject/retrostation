@@ -937,14 +937,11 @@ void GuiMenu::addLanguageSettings(GuiSettings* s)
 }
 
 // The one that the session starts with: only the ones that the system has installed are offered
-void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
+std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addSystemLanguages(Window* window, GuiSettings* s)
 {
-#if !WIN32
-	Window* window = mWindow;
-
 	const std::vector<std::string> installed = ApiSystem::getInstance()->getSystemLanguages();
 	if (installed.empty())
-		return;
+		return nullptr;
 
 	const std::string current = ApiSystem::getInstance()->getSystemLanguage();
 	auto system = std::make_shared<OptionListComponent<std::string>>(window, _("LANGUAGE OF THE SYSTEM"), false);
@@ -954,6 +951,17 @@ void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
 		system->add(languageName(current), current, true);
 
 	s->addWithLabel(_("LANGUAGE OF THE SYSTEM"), system, false, nullptr, ":/icons/translate-2.svg");
+	return system;
+}
+
+void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
+{
+#if !WIN32
+	Window* window = mWindow;
+	const auto system = addSystemLanguages(window, s);
+	if (system == nullptr)
+		return;
+
 	s->addSaveFunc([window, system, s]
 	{
 		if (!system->changed())
@@ -1066,20 +1074,37 @@ void GuiMenu::openKeyboardSettings(Window* window)
 #endif
 }
 
+std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addTimezones(Window* window, GuiSettings* s, const std::string& icon)
+{
+	const std::vector<std::string> zones = ApiSystem::getInstance()->getTimezones();
+	if (zones.empty())
+		return nullptr;
+
+	const std::string current = ApiSystem::getInstance()->getCurrentTimezone();
+	auto zone = std::make_shared<OptionListComponent<std::string>>(window, _("SELECT YOUR TIME ZONE"), false);
+	for (const std::string& name : zones)
+		zone->add(_(Utils::String::toUpper(name).c_str()), name, name == current);
+	if (!zone->hasSelection())
+		zone->add(current, current, true);
+
+	s->addWithLabel(_("TIME ZONE"), zone, false, nullptr, icon);
+	return zone;
+}
+
 // The clock and the time zone of the system, which change at once
-void GuiMenu::openDateSettings(Window* window, int cursor)
+void GuiMenu::openDateSettings(Window* window, bool withTimezone, int cursor)
 {
 	auto s = new GuiSettings(window, _("DATE AND TIME"));
 
 #if !WIN32
 	// With what it is now, and with the reason if it could not be changed
-	auto reopen = [window, s](int row, const std::pair<std::string, int>& result)
+	auto reopen = [window, s, withTimezone](int row, const std::pair<std::string, int>& result)
 	{
 		// (when what changed it is done with it, and in its place already)
-		window->postToUiThread([window, s, row, result]
+		window->postToUiThread([window, s, withTimezone, row, result]
 		{
 			s->close();
-			openDateSettings(window, row);
+			openDateSettings(window, withTimezone, row);
 			window->peekGui()->update(1000);
 			if (result.second != 0)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
@@ -1124,17 +1149,8 @@ void GuiMenu::openDateSettings(Window* window, int cursor)
 	}
 #endif
 
-	const std::vector<std::string> zones = ApiSystem::getInstance()->getTimezones();
-	if (!zones.empty())
-	{
-		const std::string current = ApiSystem::getInstance()->getCurrentTimezone();
-		auto zone = std::make_shared<OptionListComponent<std::string>>(window, _("SELECT YOUR TIME ZONE"), false);
-		for (const std::string& name : zones)
-			zone->add(_(Utils::String::toUpper(name).c_str()), name, name == current);
-		if (!zone->hasSelection())
-			zone->add(current, current, true);
-
-		s->addWithLabel(_("TIME ZONE"), zone);
+	const auto zone = withTimezone ? addTimezones(window, s) : nullptr;
+	if (zone != nullptr)
 		s->addSaveFunc([window, zone]
 		{
 			if (!zone->changed())
@@ -1144,7 +1160,6 @@ void GuiMenu::openDateSettings(Window* window, int cursor)
 			if (result.second != 0)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
 		});
-	}
 
 	window->pushGui(s);
 }

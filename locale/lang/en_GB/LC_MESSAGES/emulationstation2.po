@@ -934,13 +934,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1760,6 +1754,18 @@ msgstr "Hold a button on your device to configure it."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Press ESC or a hotkey to cancel."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "CURRENTLY IN DOWNLOAD QUEUE"
@@ -3518,6 +3524,12 @@ msgid ""
 "take full effect."
 msgstr ""
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SELECT YOUR TIME ZONE"
+
+msgid "TIME ZONE"
+msgstr "TIME ZONE"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3529,12 +3541,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SELECT YOUR TIME ZONE"
-
-msgid "TIME ZONE"
-msgstr "TIME ZONE"
 
 msgid "POWER SAVING MODE"
 msgstr "POWER SAVING MODE"
@@ -3592,9 +3598,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4972,6 +4975,12 @@ msgstr "UPDATE IS READY"
 msgid "REBOOT TO APPLY"
 msgstr "REBOOT TO APPLY"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "INPUT MANUALLY"
 
@@ -4980,18 +4989,6 @@ msgstr "Loading system config…"
 
 msgid "Loading theme"
 msgstr "Loading theme"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr ""

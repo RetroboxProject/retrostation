@@ -935,13 +935,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1764,6 +1758,18 @@ msgstr "Ține apăsat un buton pe dispozitivul tău pentru a-l configura."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Apasă ESC sau o tastă rapidă pentru a anula."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ÎN COADA DE DESCĂRCARE"
@@ -3539,6 +3545,12 @@ msgstr ""
 "Alege aspectul fizic al tastaturii. O repornire poate fi necesară ca "
 "schimbările să fie aplicate pe deplin."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "ALEGE FUSUL TĂU ORAR"
+
+msgid "TIME ZONE"
+msgstr "FUS ORAR"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3550,12 +3562,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "ALEGE FUSUL TĂU ORAR"
-
-msgid "TIME ZONE"
-msgstr "FUS ORAR"
 
 msgid "POWER SAVING MODE"
 msgstr "MOD ECONOMIC"
@@ -3617,9 +3623,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -5009,6 +5012,12 @@ msgstr "ACTUALIZAREA ESTE PREGĂTITĂ"
 msgid "REBOOT TO APPLY"
 msgstr "REPORNEȘTE PENTRU A APLICA"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "INTRODU MANUAL"
 
@@ -5017,18 +5026,6 @@ msgstr "Se încarcă configurația de sistem…"
 
 msgid "Loading theme"
 msgstr "Se încarcă tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "SE SALVEAZĂ METADATELE. TE ROG AȘTEAPTĂ…"

@@ -946,14 +946,8 @@ msgstr "ACCESSIBILITÀ"
 msgid "APP INFO"
 msgstr "INFO DELL'APP"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "TI DIAMO IL BENVENUTO IN RETROSTATION"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "PERMESSI E CARTELLE"
-
-msgid "CONTINUE"
-msgstr "CONTINUA"
 
 msgid "PERMISSIONS"
 msgstr "PERMESSI"
@@ -1777,6 +1771,18 @@ msgstr "Tieni premuto un pulsante sul tuo controller per configurarlo."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Premi ESC o un hotkey per cancellare."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "TENERE QUESTA USCITA E QUESTA MODALITÀ VIDEO?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Senza risposta, si torna a quella precedente tra pochi secondi."
+
+msgid "KEEP"
+msgstr "TIENI"
+
+msgid "REVERT"
+msgstr "INVERTI"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ATTUALMENTE IN CODA DOWNLOAD"
@@ -3560,6 +3566,12 @@ msgstr ""
 "Seleziona l'arrangiamento della tastiera. Puo' essere necessario il riavvio "
 "perche' i cambiamenti abbiano effetto."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SELEZIONA IL TUO FUSO ORARIO"
+
+msgid "TIME ZONE"
+msgstr "FUSO ORARIO"
+
 msgid "DATE AND TIME"
 msgstr "DATA E ORA"
 
@@ -3571,12 +3583,6 @@ msgstr "Da internet, quando c'è connessione."
 
 msgid "DATE"
 msgstr "DATA"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SELEZIONA IL TUO FUSO ORARIO"
-
-msgid "TIME ZONE"
-msgstr "FUSO ORARIO"
 
 msgid "POWER SAVING MODE"
 msgstr "MODALITÀ DI SALVATAGGIO ENERGETICO"
@@ -3637,10 +3643,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Sceglie lo schermo principale. Gli altri si spengono."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
-"Cambia la risoluzione dello schermo. La sessione si riavvia per applicarla."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Imposta la risuluzione schermo per emulationstation."
@@ -5051,6 +5053,12 @@ msgstr "AGGIORNAMENTO PRONTO"
 msgid "REBOOT TO APPLY"
 msgstr "RIAVVIA PER APPLICARE"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "TI DIAMO IL BENVENUTO IN RETROSTATION"
+
+msgid "CONTINUE"
+msgstr "CONTINUA"
+
 msgid "INPUT MANUALLY"
 msgstr "INSERISCI MANUALMENTE"
 
@@ -5059,18 +5067,6 @@ msgstr "Caricamento configurazione di sistema…"
 
 msgid "Loading theme"
 msgstr "Caricamento tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "TENERE QUESTA USCITA E QUESTA MODALITÀ VIDEO?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Senza risposta, si torna a quella precedente tra pochi secondi."
-
-msgid "KEEP"
-msgstr "TIENI"
-
-msgid "REVERT"
-msgstr "INVERTI"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "SALVATAGGIO METADATA, ASPETTA…"

@@ -952,13 +952,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1780,6 +1774,18 @@ msgstr "Cihazı yapılandırmak için bir tuşa basılı tut."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "İptal için ESC veya kısayol tuşuna bas."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "ŞU ANDA İNDİRME KUYRUĞUNDA"
@@ -3563,6 +3569,12 @@ msgstr ""
 "Fiziksel klavye düzenini seçin. Değişikliklerin tam olarak etkili olması için"
 " yeniden başlatma gerekebilir."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SAAT DİLİMİNİ SEÇ"
+
+msgid "TIME ZONE"
+msgstr "SAAT DİLİMİ"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3574,12 +3586,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SAAT DİLİMİNİ SEÇ"
-
-msgid "TIME ZONE"
-msgstr "SAAT DİLİMİ"
 
 msgid "POWER SAVING MODE"
 msgstr "GÜÇ KORUMA MODU"
@@ -3641,9 +3647,6 @@ msgstr ""
 "seviyesinde tutar."
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -5049,6 +5052,12 @@ msgstr "GÜNCELLEME HAZIR"
 msgid "REBOOT TO APPLY"
 msgstr "UYGULAMAK İÇİN ÖNYÜKLE"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "EL İLE GİRİŞ"
 
@@ -5057,18 +5066,6 @@ msgstr "Sistem yapılandırması yükleniyor..."
 
 msgid "Loading theme"
 msgstr "Tema yükleniyor"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "ÜST VERİ KAYDEDİLİYOR. LÜTFEN BEKLEYİN..."

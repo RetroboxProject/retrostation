@@ -935,13 +935,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1763,6 +1757,18 @@ msgstr "Утримуйте кнопку на пристрої, щоб налаш
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Натисніть ESC або гарячу клавішу, щоб скасувати."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "УЖЕ В ЧЕРЗІ ЗАВАНТАЖЕННЯ"
@@ -3537,6 +3543,12 @@ msgstr ""
 "Оберіть фізичну розкладку клавіатури. Щоб зміни повністю набрали чинності, "
 "може знадобитися перезавантаження."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "ОБЕРІТЬ СВІЙ ЧАСОВИЙ ПОЯС"
+
+msgid "TIME ZONE"
+msgstr "ЧАСОВИЙ ПОЯС"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3548,12 +3560,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "ОБЕРІТЬ СВІЙ ЧАСОВИЙ ПОЯС"
-
-msgid "TIME ZONE"
-msgstr "ЧАСОВИЙ ПОЯС"
 
 msgid "POWER SAVING MODE"
 msgstr "РЕЖИМ ЕНЕРГОЗБЕРЕЖЕННЯ"
@@ -3613,9 +3619,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -5004,6 +5007,12 @@ msgstr "ОНОВЛЕННЯ ГОТОВЕ"
 msgid "REBOOT TO APPLY"
 msgstr "ПЕРЕЗАВАНТАЖТЕ, ЩОБ ЗАСТОСУВАТИ"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "ВВЕСТИ ВРУЧНУ"
 
@@ -5012,18 +5021,6 @@ msgstr "Завантаження конфігурації систем..."
 
 msgid "Loading theme"
 msgstr "Завантаження теми"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "ЗБЕРЕЖЕННЯ МЕТАДАНИХ. ЗАЧЕКАЙТЕ..."

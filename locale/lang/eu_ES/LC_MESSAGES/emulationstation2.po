@@ -946,14 +946,8 @@ msgstr "IRISGARRITASUNA"
 msgid "APP INFO"
 msgstr "APLIKAZIOAREN INFO"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "ONGI ETORRI RETROSTATIONERA"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "BAIMENAK ETA KARPETAK"
-
-msgid "CONTINUE"
-msgstr "JARRAITU"
 
 msgid "PERMISSIONS"
 msgstr "BAIMENAK"
@@ -1777,6 +1771,18 @@ msgstr "Eutsi sakatuta zure gailuko botoi bat hura konfiguratzeko."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Sakatu ESC edo laster-tekla bat uzteko."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "BIDEO-IRTEERA ETA MODU HAU MANTENDU?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Erantzuten ez baduzu, aurrekora itzuliko da segundo batzuetan."
+
+msgid "KEEP"
+msgstr "MANTENDU"
+
+msgid "REVERT"
+msgstr "DESEGIN"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "DESKARGA-ILARAN DAGO DAGOENEKO"
@@ -3568,6 +3574,12 @@ msgstr ""
 "Hautatu teklatu fisikoaren diseinua. Baliteke berrabiarazi behar izatea "
 "aldaketek guztiz eragina izan dezaten."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "HAUTATU ZURE ORDU-ZONA"
+
+msgid "TIME ZONE"
+msgstr "ORDU-ZONA"
+
 msgid "DATE AND TIME"
 msgstr "DATA ETA ORDUA"
 
@@ -3579,12 +3591,6 @@ msgstr "Internetetik, konexioa dagoenean."
 
 msgid "DATE"
 msgstr "DATA"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "HAUTATU ZURE ORDU-ZONA"
-
-msgid "TIME ZONE"
-msgstr "ORDU-ZONA"
 
 msgid "POWER SAVING MODE"
 msgstr "ENERGIA AURREZTEKO MODUA"
@@ -3647,10 +3653,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Pantaila nagusia aukeratzen du. Gainerakoak itzali egiten dira."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr ""
-"Pantailaren bereizmena aldatzen du. Saioa berrabiarazten da aplikatzeko."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Pantailaren bereizmena ezartzen du EmulationStationerako."
@@ -5072,6 +5074,12 @@ msgstr "EGUNERATZEA PREST DAGO"
 msgid "REBOOT TO APPLY"
 msgstr "BERRABIARAZI APLIKATZEKO"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "ONGI ETORRI RETROSTATIONERA"
+
+msgid "CONTINUE"
+msgstr "JARRAITU"
+
 msgid "INPUT MANUALLY"
 msgstr "SARTU ESKUZ"
 
@@ -5080,18 +5088,6 @@ msgstr "Sistemaren konfigurazioa kargatzen..."
 
 msgid "Loading theme"
 msgstr "Gaia kargatzen"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "BIDEO-IRTEERA ETA MODU HAU MANTENDU?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Erantzuten ez baduzu, aurrekora itzuliko da segundo batzuetan."
-
-msgid "KEEP"
-msgstr "MANTENDU"
-
-msgid "REVERT"
-msgstr "DESEGIN"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "METADATUAK GORDETZEN. ITXARON, MESEDEZ..."

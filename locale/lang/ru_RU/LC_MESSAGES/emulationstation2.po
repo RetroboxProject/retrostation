@@ -946,14 +946,8 @@ msgstr "СПЕЦ. ВОЗМОЖНОСТИ"
 msgid "APP INFO"
 msgstr "О ПРИЛОЖЕНИИ"
 
-msgid "WELCOME TO RETROSTATION"
-msgstr "ДОБРО ПОЖАЛОВАТЬ В RETROSTATION"
-
 msgid "PERMISSIONS AND FOLDERS"
 msgstr "РАЗРЕШЕНИЯ И ПАПКИ"
-
-msgid "CONTINUE"
-msgstr "ПРОДОЛЖИТЬ"
 
 msgid "PERMISSIONS"
 msgstr "РАЗРЕШЕНИЯ"
@@ -1778,6 +1772,18 @@ msgstr "Удерживай кнопку на устройстве для нас�
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Нажми ESC или хоткей для отмены."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr "ОСТАВИТЬ ЭТОТ ВИДЕОВЫХОД И РЕЖИМ?"
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr "Без ответа предыдущий вернётся через несколько секунд."
+
+msgid "KEEP"
+msgstr "ОСТАВИТЬ"
+
+msgid "REVERT"
+msgstr "ВЕРНУТЬ"
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "В ОЧЕРЕДИ ЗАГРУЗКИ"
@@ -3556,6 +3562,12 @@ msgstr ""
 "Выбери раскладку клавиатуры. Для применения изменений может потребоваться "
 "перезагрузка."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "ВЫБЕРИ СВОЙ ЧАСОВОЙ ПОЯС"
+
+msgid "TIME ZONE"
+msgstr "ЧАСОВОЙ ПОЯС"
+
 msgid "DATE AND TIME"
 msgstr "ДАТА И ВРЕМЯ"
 
@@ -3567,12 +3579,6 @@ msgstr "Из интернета, когда есть подключение."
 
 msgid "DATE"
 msgstr "ДАТА"
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "ВЫБЕРИ СВОЙ ЧАСОВОЙ ПОЯС"
-
-msgid "TIME ZONE"
-msgstr "ЧАСОВОЙ ПОЯС"
 
 msgid "POWER SAVING MODE"
 msgstr "РЕЖИМ ЭНЕРГОСБЕРЕЖЕНИЯ"
@@ -3634,9 +3640,6 @@ msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
 msgstr "Выбирает главный экран. Остальные отключаются."
-
-msgid "Sets the display's resolution. The session restarts to apply it."
-msgstr "Меняет разрешение экрана. Для применения сеанс перезапускается."
 
 msgid "Sets the display's resolution for EmulationStation."
 msgstr "Устанавливает разрешение экрана для emulationstation."
@@ -5043,6 +5046,12 @@ msgstr "ОБНОВЛЕНИЕ ГОТОВО"
 msgid "REBOOT TO APPLY"
 msgstr "ПЕРЕЗАГРУЗИ ДЛЯ ПРИМЕНЕНИЯ"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr "ДОБРО ПОЖАЛОВАТЬ В RETROSTATION"
+
+msgid "CONTINUE"
+msgstr "ПРОДОЛЖИТЬ"
+
 msgid "INPUT MANUALLY"
 msgstr "ВВОД ВРУЧНУЮ"
 
@@ -5051,18 +5060,6 @@ msgstr "Загрузка системных настроек…"
 
 msgid "Loading theme"
 msgstr "Загрузка темы"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr "ОСТАВИТЬ ЭТОТ ВИДЕОВЫХОД И РЕЖИМ?"
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr "Без ответа предыдущий вернётся через несколько секунд."
-
-msgid "KEEP"
-msgstr "ОСТАВИТЬ"
-
-msgid "REVERT"
-msgstr "ВЕРНУТЬ"
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "СОХРАНЕНИЕ МЕТАДАННЫХ. ПОДОЖДИ…"

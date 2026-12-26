@@ -931,13 +931,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1755,6 +1749,18 @@ msgstr "请按住控制器上的任意按键以继续配置。"
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "按ESC或热键取消。"
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "当前下载队列"
@@ -3501,6 +3507,12 @@ msgid ""
 "take full effect."
 msgstr "选择物理键盘布局. 为使更改完全生效, 可能需要重新启动."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "选择你的时区"
+
+msgid "TIME ZONE"
+msgstr "时区"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3512,12 +3524,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "选择你的时区"
-
-msgid "TIME ZONE"
-msgstr "时区"
 
 msgid "POWER SAVING MODE"
 msgstr "省电模式"
@@ -3575,9 +3581,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4951,6 +4954,12 @@ msgstr "更新已准备就绪"
 msgid "REBOOT TO APPLY"
 msgstr "重启并应用"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "手动输入"
 
@@ -4959,18 +4968,6 @@ msgstr "正在载入系统配置…"
 
 msgid "Loading theme"
 msgstr "正在加载主题"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "保存元数据中, 请稍候…"

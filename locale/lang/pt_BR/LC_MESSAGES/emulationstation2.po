@@ -938,13 +938,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1770,6 +1764,18 @@ msgstr "Pressione e segure um botão qualquer do controle para configurá-lo."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Pressionar tecla ESC ou tecla de atalho (hotkey) para cancelar."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "NA FILA PARA BAIXAR"
@@ -3545,6 +3551,12 @@ msgstr ""
 "Selecione o layout do teclado físico. Pode ser necessário reiniciar para que "
 "as mudanças tenham efeito."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "SELECIONE SEU FUSO HORÁRIO"
+
+msgid "TIME ZONE"
+msgstr "FUSO HORÁRIO"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3556,12 +3568,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "SELECIONE SEU FUSO HORÁRIO"
-
-msgid "TIME ZONE"
-msgstr "FUSO HORÁRIO"
 
 msgid "POWER SAVING MODE"
 msgstr "MODO DE ECONOMIA DE ENERGIA"
@@ -3621,9 +3627,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -5011,6 +5014,12 @@ msgstr "ATUALIZAÇÃO ESTÁ PRONTA"
 msgid "REBOOT TO APPLY"
 msgstr "REINICIALIZAR PARA APLICAR"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "ENTRAR MANUALMENTE"
 
@@ -5019,18 +5028,6 @@ msgstr "Carregando a configuração do sistema…"
 
 msgid "Loading theme"
 msgstr "Carregando tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "SALVANDO METADADOS. POR FAVOR, AGUARDE…"

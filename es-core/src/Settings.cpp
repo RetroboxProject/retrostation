@@ -238,6 +238,7 @@ void Settings::setDefaults()
 #endif
 #ifdef __ANDROID__
 	mStringMap["DataFolder"] = ""; // the one of Paths::setDataPath, when the user has chosen one
+	mBoolMap["SystemSetup"] = false; // whether the first screen of a console was gone through (see GuiSystemSetup)
 	mStringMap["AndroidSetup"] = ""; // what was missing when the setup was confirmed (see GuiAndroidSetup)
 #endif
 	mStringMap["RomsFolder"] = ""; // without Retrobox: where the folders of the ROMs are (see RomsFolder.h)

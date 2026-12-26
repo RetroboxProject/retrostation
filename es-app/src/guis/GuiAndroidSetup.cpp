@@ -14,7 +14,6 @@
 #include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
 #include "platform/android/AndroidBridge.h"
-#include "renderers/Renderer.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "views/HomeView.h"
@@ -216,22 +215,13 @@ void GuiAndroidSetup::openIfNeeded(Window* window)
 		return;
 
 	LOG(LogInfo) << "Setup: missing " << missing() << ", confirmed " << confirmed;
-	ViewController::loadMenuTheme(); // (nothing of the theme is loaded yet)
-	window->closeSplashScreen();
-	Renderer::ScreenSettings::setFullScreenMenus(true);
+	prepareStart(window);
 	window->pushGui(new GuiAndroidSetup(window, true));
 }
 
 GuiAndroidSetup::GuiAndroidSetup(Window* window, bool atStart)
-	: GuiSettings(window, atStart ? _("WELCOME TO RETROSTATION") : _("PERMISSIONS AND FOLDERS"), "-----"), mAtStart(atStart)
+	: GuiWelcome(window, atStart, _("PERMISSIONS AND FOLDERS"))
 {
-	if (mAtStart)
-	{
-		mMenu.setBackButton(nullptr);
-		onFinalize([] { Renderer::ScreenSettings::setFullScreenMenus(false); });
-	}
-
-	mMenu.addButton(_("CONTINUE"), _("CONTINUE"), [this] { confirm(); });
 	fill();
 }
 
@@ -302,11 +292,6 @@ void GuiAndroidSetup::confirm()
 	close();
 }
 
-bool GuiAndroidSetup::input(InputConfig* config, Input input)
-{
-	return mAtStart ? GuiComponent::input(config, input) : GuiSettings::input(config, input);
-}
-
 void GuiAndroidSetup::update(int deltaTime)
 {
 	mSinceCheck += deltaTime;
@@ -317,12 +302,7 @@ void GuiAndroidSetup::update(int deltaTime)
 			fill();
 	}
 
-	GuiSettings::update(deltaTime); // (it may be the end of it)
-}
-
-std::vector<HelpPrompt> GuiAndroidSetup::getHelpPrompts()
-{
-	return mAtStart ? mMenu.getHelpPrompts() : GuiSettings::getHelpPrompts();
+	GuiWelcome::update(deltaTime); // (it may be the end of it)
 }
 
 #endif // __ANDROID__

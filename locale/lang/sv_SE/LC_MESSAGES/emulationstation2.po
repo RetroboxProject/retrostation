@@ -934,13 +934,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1763,6 +1757,18 @@ msgstr "Håll in en knapp på enheten för att konfigurera den."
 
 msgid "Press ESC or a hotkey to cancel."
 msgstr "Tryck på ESC eller en snabbtangent för att avbryta."
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
+msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
 msgstr "FÖR NÄRVARANDE I NEDLADDNINGSKÖ"
@@ -3532,6 +3538,12 @@ msgstr ""
 "Välj layout för det fysiska tangentbordet. En omstart kan krävas för att "
 "ändringarna ska få full effekt."
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr "VÄLJ DIN TIDSZON"
+
+msgid "TIME ZONE"
+msgstr "TIDSZON"
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3543,12 +3555,6 @@ msgstr ""
 
 msgid "DATE"
 msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr "VÄLJ DIN TIDSZON"
-
-msgid "TIME ZONE"
-msgstr "TIDSZON"
 
 msgid "POWER SAVING MODE"
 msgstr "ENERGISPARLÄGE"
@@ -3607,9 +3613,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4991,6 +4994,12 @@ msgstr "UPPDATERINGEN ÄR KLAR"
 msgid "REBOOT TO APPLY"
 msgstr "STARTA OM FÖR ATT TILLÄMPA"
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr "INPUT MANUELLT"
 
@@ -4999,18 +5008,6 @@ msgstr "Läser in systemkonfiguration…"
 
 msgid "Loading theme"
 msgstr "Laddar tema"
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
-msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
 msgstr "SPARA METADATA. VÄNTA…"

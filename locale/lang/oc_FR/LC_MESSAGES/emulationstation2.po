@@ -937,13 +937,7 @@ msgstr ""
 msgid "APP INFO"
 msgstr ""
 
-msgid "WELCOME TO RETROSTATION"
-msgstr ""
-
 msgid "PERMISSIONS AND FOLDERS"
-msgstr ""
-
-msgid "CONTINUE"
 msgstr ""
 
 msgid "PERMISSIONS"
@@ -1758,6 +1752,18 @@ msgid "Hold a button on your device to configure it."
 msgstr "Quichatz un boton de la maneta per la configurar."
 
 msgid "Press ESC or a hotkey to cancel."
+msgstr ""
+
+msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
+msgstr ""
+
+msgid "Without an answer, the previous one comes back in a few seconds."
+msgstr ""
+
+msgid "KEEP"
+msgstr ""
+
+msgid "REVERT"
 msgstr ""
 
 msgid "CURRENTLY IN DOWNLOAD QUEUE"
@@ -3500,6 +3506,12 @@ msgid ""
 "take full effect."
 msgstr ""
 
+msgid "SELECT YOUR TIME ZONE"
+msgstr ""
+
+msgid "TIME ZONE"
+msgstr ""
+
 msgid "DATE AND TIME"
 msgstr ""
 
@@ -3510,12 +3522,6 @@ msgid "From the internet, whenever there is a connection."
 msgstr ""
 
 msgid "DATE"
-msgstr ""
-
-msgid "SELECT YOUR TIME ZONE"
-msgstr ""
-
-msgid "TIME ZONE"
 msgstr ""
 
 msgid "POWER SAVING MODE"
@@ -3571,9 +3577,6 @@ msgid "Long life charges to about 80% to slow battery wear."
 msgstr ""
 
 msgid "Sets the main screen. The other screens are turned off."
-msgstr ""
-
-msgid "Sets the display's resolution. The session restarts to apply it."
 msgstr ""
 
 msgid "Sets the display's resolution for EmulationStation."
@@ -4938,6 +4941,12 @@ msgstr "MESA A JORN PRÈSTA"
 msgid "REBOOT TO APPLY"
 msgstr ""
 
+msgid "WELCOME TO RETROSTATION"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
 msgid "INPUT MANUALLY"
 msgstr ""
 
@@ -4945,18 +4954,6 @@ msgid "Loading system config..."
 msgstr "Cargament conf. sistma…"
 
 msgid "Loading theme"
-msgstr ""
-
-msgid "KEEP THIS VIDEO OUTPUT AND MODE?"
-msgstr ""
-
-msgid "Without an answer, the previous one comes back in a few seconds."
-msgstr ""
-
-msgid "KEEP"
-msgstr ""
-
-msgid "REVERT"
 msgstr ""
 
 msgid "SAVING METADATA. PLEASE WAIT..."
