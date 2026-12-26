@@ -116,11 +116,10 @@ void GalleryView::relayout()
 	mGap = H * 0.02f;
 	mCell = H * 0.2f;
 
-	mColumns = std::max(1, (int)((width + mGap) / (mCell + mGap)));
+	// (the cells share the width, from margin to margin)
+	mColumns = std::max(1, (int)std::ceil((width + mGap) / (mCell + mGap)));
+	mCell = (width - (mColumns - 1) * mGap) / mColumns;
 	mRows = std::max(1, (int)((H - topSpace - bottomSpace + mGap) / (mCell + mGap)));
-
-	// the cells share the width
-	mCell = std::min(mCell, (width - (mColumns - 1) * mGap) / mColumns);
 	mLeft = margin; // (under the title)
 	mTop = topSpace;
 

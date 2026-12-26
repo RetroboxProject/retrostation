@@ -35,10 +35,10 @@ void BatteryIndicatorComponent::init()
 
 	mBatteryIcons = BatteryIcons::defaults();
 
-	if (ResourceManager::getInstance()->fileExists(":/icons/wifi-line.svg"))
+	if (ResourceManager::getInstance()->fileExists(":/icons/signal-wifi-fill.svg"))
 	{
 		mView |= ActivityView::NETWORK;
-		mNetworkImage = TextureResource::get(ResourceManager::getInstance()->getResourcePath(":/icons/wifi-line.svg"), false, true);
+		mNetworkImage = TextureResource::get(ResourceManager::getInstance()->getResourcePath(":/icons/signal-wifi-fill.svg"), false, true);
 	}
 
 	updateBatteryInfo();
