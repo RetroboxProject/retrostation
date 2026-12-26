@@ -2715,7 +2715,7 @@ std::vector<std::string> ApiSystem::getTimezones()
 
 // retrobox: console mode (no way to quit EmulationStation: ShowExit off) offers the
 // system's time zone and keyboard layout when the machine has a system settings program
-// (retrobox-system-settings, provided by what makes it a console): Retrobox writes its path
+// (retrobox-console-settings, provided by what makes it a console): Retrobox writes its path
 // into RetroboxSystemSettings before EmulationStation starts, empty when there is none
 bool ApiSystem::hasConsoleSettings()
 {
@@ -2824,7 +2824,7 @@ std::pair<std::string, int> ApiSystem::setSystemLanguage(const std::string& lang
 }
 
 // retrobox: XDP's DNS over TLS (dns.xdp.es), a drop-in of systemd-resolved that
-// retrobox-xdp-dns (retrobox-system-settings) writes and removes; NetworkManager is
+// retrobox-xdp-dns (retrobox-console-settings) writes and removes; NetworkManager is
 // left alone. status prints "on" or "off" and exits 0; a machine without
 // retrobox-xdp-dns in the PATH makes the shell exit 127, and the toggle is not offered.
 int ApiSystem::getXdpDnsState()

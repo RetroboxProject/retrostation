@@ -276,7 +276,7 @@ void Settings::setDefaults()
 #ifdef __ANDROID__
 	mBoolMap["SelectOpensMenu"] = true;
 #else
-	mBoolMap["SelectOpensMenu"] = false; // as in Batocera; the sessions of retrobox-system-settings turn it on
+	mBoolMap["SelectOpensMenu"] = false; // as in Batocera; the sessions of retrobox-console-settings turn it on
 #endif
 
 	mBoolMap["GameOptionsAtNorth"] = false;
@@ -506,7 +506,7 @@ void Settings::setDefaults()
 
 	mFloatMap["GunMoveTolerence"] = 2.5;
 
-	// What the machine asks for when the frontend is all its interface, that is, in the sessions of retrobox-system-settings (which
+	// What the machine asks for when the frontend is all its interface, that is, in the sessions of retrobox-console-settings (which
 	// has the file). It is what there is until the user chooses another thing
 	if (Utils::Platform::isRetroboxSession())
 	{

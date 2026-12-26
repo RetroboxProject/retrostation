@@ -126,7 +126,7 @@ GuiNetworkSettings::GuiNetworkSettings(Window* window, int autoSel) : GuiSetting
 	}
 
 	// DNS: XDP's DNS over TLS (dns.xdp.es), a drop-in of systemd-resolved toggled with
-	// retrobox-xdp-dns (retrobox-system-settings); only offered when that command is
+	// retrobox-xdp-dns (retrobox-console-settings); only offered when that command is
 	// there. NetworkManager keeps the links and their DHCP DNS: the two coexist.
 	const int xdpDnsState = ApiSystem::getInstance()->getXdpDnsState();
 	if (xdpDnsState >= 0)

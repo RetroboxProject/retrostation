@@ -39,7 +39,7 @@ public:
         void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
         // Turning the machine off, and leaving the program: each has its entry. On a console (the sessions of
-        // retrobox-system-settings) there is only the first one, and on a desktop only the second
+        // retrobox-console-settings) there is only the first one, and on a desktop only the second
         static bool offersPower();
         static void openPowerMenu(Window* window); // (where it is not offered, it asks whether to quit)
         static void confirmQuit(Window* window);

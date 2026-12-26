@@ -430,7 +430,7 @@ public:
 	std::pair<std::string, int> confirmSystemDisplay();
 	std::pair<std::string, int> revertSystemDisplay();
 	// retrobox: XDP's DNS over TLS (a drop-in of systemd-resolved), toggled from the
-	// network settings through retrobox-xdp-dns (retrobox-system-settings):
+	// network settings through retrobox-xdp-dns (retrobox-console-settings):
 	// 1 on, 0 off, -1 when this machine has no retrobox-xdp-dns
 	int getXdpDnsState();
 	std::pair<std::string, int> setXdpDns(bool enable);

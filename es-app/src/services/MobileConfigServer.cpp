@@ -252,7 +252,7 @@ bool MobileConfigServer::isAvailable()
 	{
 		available = 0;
 
-		std::ifstream file("/usr/share/retrobox/components/system-settings/component.ini");
+		std::ifstream file("/usr/share/retrobox/components/console-settings/component.ini");
 		std::string line;
 		while (std::getline(file, line))
 		{

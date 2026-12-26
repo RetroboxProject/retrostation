@@ -25,10 +25,10 @@ namespace httplib { class Server; }
 class MobileConfigServer
 {
 public:
-	// The port retrobox-system-settings opens in the firewall (retrobox-mobile-firewall)
+	// The port retrobox-console-settings opens in the firewall (retrobox-mobile-firewall)
 	static const int PORT = 28087;
 
-	// Whether this machine can offer it: retrobox-system-settings is installed and says it has the mobile-config capability
+	// Whether this machine can offer it: retrobox-console-settings is installed and says it has the mobile-config capability
 	static bool isAvailable();
 
 	explicit MobileConfigServer(Window* window);

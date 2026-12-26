@@ -184,11 +184,11 @@ As long as ES hasn't frozen, you can always press F4 to close the application.
 
 **The Home view**
 
-The first screen with the tiles, and what its dock opens (the apps, the screenshots, the statistics), is always there on Android. On Linux it is off, and the library is all there is, until it is turned on in the developer options (seven presses on the version, in *General settings > About*). In the sessions of [retrobox-system-settings](https://github.com/RetroboxProject/retrobox-system-settings) it is on by default: `/etc/retrobox/retrostation.cfg`, a file of that package, has the settings that a machine wants in them (with the format of `es_settings.cfg`, which goes before it).
+The first screen with the tiles, and what its dock opens (the apps, the screenshots, the statistics), is always there on Android. On Linux it is off, and the library is all there is, until it is turned on in the developer options (seven presses on the version, in *General settings > About*). In the sessions of [retrobox-console-settings](https://github.com/RetroboxProject/retrobox-console-settings) it is on by default: `/etc/retrobox/retrostation.cfg`, a file of that package, has the settings that a machine wants in them (with the format of `es_settings.cfg`, which goes before it).
 
 **Start and Select**
 
-Start opens the main menu and Select the options of the screen in front, as in Batocera. *Controller and Bluetooth settings > Open the main menu with Select* swaps them (`SelectOpensMenu` in the settings): it is on by default on Android and in the sessions of retrobox-system-settings.
+Start opens the main menu and Select the options of the screen in front, as in Batocera. *Controller and Bluetooth settings > Open the main menu with Select* swaps them (`SelectOpensMenu` in the settings): it is on by default on Android and in the sessions of retrobox-console-settings.
 
 Writing an es_systems.cfg
 =========================
