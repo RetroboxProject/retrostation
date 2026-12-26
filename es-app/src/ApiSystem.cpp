@@ -2197,8 +2197,11 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		executables.push_back("pdfinfo");
 		break;
 	case ApiSystem::BATOCERASTORE:
-		executables.push_back("batocera-store");
-		break;
+#ifdef __ANDROID__
+		return false; // (what it downloads is for Retrobox, which is not there)
+#else
+		return Utils::FileSystem::exists(retroboxScript("retrobox-store"));
+#endif
 	case ApiSystem::THEBEZELPROJECT:
 		executables.push_back("batocera-es-thebezelproject");
 		break;		
@@ -2254,12 +2257,7 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 
 	for (auto executable : executables)
 	{
-		if (executable == "batocera-store")
-		{
-			if (!Utils::FileSystem::exists(retroboxScript("retrobox-store")))
-				return false;
-		}
-		else if (executable == "7zr")
+		if (executable == "7zr")
 		{
 			if (findSevenZip().empty())
 				return false;
