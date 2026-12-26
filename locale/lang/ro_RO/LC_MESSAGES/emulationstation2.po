@@ -3227,6 +3227,12 @@ msgid "Available options can change depending on current audio output."
 msgstr ""
 "Opțiunile disponibile se pot schimba în funcție de ieșirea audio curentă."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "CONT"
 
@@ -3530,6 +3536,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "OPȚIUNI DEZVOLTATOR"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

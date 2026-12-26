@@ -3272,6 +3272,12 @@ msgid "Available options can change depending on current audio output."
 msgstr ""
 "Die verfügbaren Optionen können sich je nach aktueller Audioausgabe ändern."
 
+msgid "MICROPHONE"
+msgstr "MIKROFON"
+
+msgid "MICROPHONE VOLUME"
+msgstr "MIKROFONLAUTSTÄRKE"
+
 msgid "ACCOUNT"
 msgstr "KONTO"
 
@@ -3582,6 +3588,14 @@ msgstr "FRONTEND ENTWICKLEROPTIONEN"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "SPRACHE DES SYSTEMS"
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr "%s WIRD DEM SYSTEM HINZUGEFÜGT…"
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgstr "%s KONNTE DEM SYSTEM NICHT HINZUGEFÜGT WERDEN"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TASTATURLAYOUT"

@@ -186,20 +186,6 @@ namespace
 		return result;
 	}
 
-	// Where the output of the update is saved
-	std::string logFile()
-	{
-		std::string state = environment("RETROBOX_STATEDIR");
-		if (state.empty())
-		{
-			std::string base = environment("XDG_STATE_HOME");
-			if (base.empty())
-				base = environment("HOME") + "/.local/state";
-			state = base + "/retrobox";
-		}
-		return state + "/logs/update.log";
-	}
-
 	void start(Window* window)
 	{
 #ifdef __ANDROID__
@@ -208,7 +194,7 @@ namespace
 		TaskView::Options options;
 		options.label = "Retrobox";
 		options.command = command();
-		options.log = logFile();
+		options.log = TaskProcess::logPath("update");
 		options.update = true;
 		options.confirmed = true;
 		ViewController::get()->openTask(options);

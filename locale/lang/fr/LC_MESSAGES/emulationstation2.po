@@ -3254,6 +3254,12 @@ msgstr "PROFIL AUDIO"
 msgid "Available options can change depending on current audio output."
 msgstr "Les options disponibles dépendent de la sortie audio sélectionnée."
 
+msgid "MICROPHONE"
+msgstr "MICROPHONE"
+
+msgid "MICROPHONE VOLUME"
+msgstr "VOLUME DU MICROPHONE"
+
 msgid "ACCOUNT"
 msgstr "COMPTE"
 
@@ -3563,6 +3569,14 @@ msgstr "OPTIONS DÉVELOPPEUR"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "LANGUE DU SYSTÈME"
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr "AJOUT DE %s AU SYSTÈME…"
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgstr "IMPOSSIBLE D’AJOUTER %s AU SYSTÈME"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "DISPOSITION DU CLAVIER"

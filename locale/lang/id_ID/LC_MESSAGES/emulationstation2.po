@@ -3221,6 +3221,12 @@ msgid "Available options can change depending on current audio output."
 msgstr ""
 "Pilihan yang tersedia dapat berubah tergantung pada output audio saat ini."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "AKUN"
 
@@ -3518,6 +3524,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "OPSI PENGEMBANG DEPAN"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

@@ -3260,6 +3260,12 @@ msgstr ""
 "Beschikbare opties kunnen veranderen afhankelijk van de huidige audio-"
 "uitvoer."
 
+msgid "MICROPHONE"
+msgstr "MICROFOON"
+
+msgid "MICROPHONE VOLUME"
+msgstr "MICROFOONVOLUME"
+
 msgid "ACCOUNT"
 msgstr "ACCOUNT"
 
@@ -3569,6 +3575,14 @@ msgstr "FRONTEND ONTWIKKELAARSOPTIES"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "TAAL VAN HET SYSTEEM"
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr "%s WORDT AAN HET SYSTEEM TOEGEVOEGD…"
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgstr "%s KON NIET AAN HET SYSTEEM WORDEN TOEGEVOEGD"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TOETSENBORDINDELING"

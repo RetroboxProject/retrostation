@@ -3215,6 +3215,12 @@ msgstr "AUDIO PROFILE"
 msgid "Available options can change depending on current audio output."
 msgstr "Available options can change depending on current audio output."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "ACCOUNT"
 
@@ -3511,6 +3517,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "FRONTEND DEVELOPER OPTIONS"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

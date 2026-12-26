@@ -3230,6 +3230,12 @@ msgid "Available options can change depending on current audio output."
 msgstr ""
 "Az elérhető beállítások az aktuális hangkimenettől függően változhatnak."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "FIÓK"
 
@@ -3530,6 +3536,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "FRONTEND FEJLESZTŐI BEÁLLÍTÁSOK"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

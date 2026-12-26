@@ -3254,6 +3254,12 @@ msgstr "SES PROFİLİ"
 msgid "Available options can change depending on current audio output."
 msgstr "Mevcut seçenekler mevcut ses çıkışına bağlı olarak değişebilir."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "HESAP"
 
@@ -3554,6 +3560,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "GELİŞMİŞ SEÇENEKLER"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

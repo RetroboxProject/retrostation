@@ -34,6 +34,9 @@ public:
 	// Stops the command (and what it started) and waits for that
 	~TaskProcess();
 
+	// Where the output of a task is saved, with the rest of the logs of Retrobox
+	static std::string logPath(const std::string& name);
+
 	// Starts `command` in a pty of `columns` x `rows`, saving its output to `logPath`
 	bool start(const std::vector<std::string>& command, const std::string& logPath, int columns, int rows);
 

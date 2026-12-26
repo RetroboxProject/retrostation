@@ -3254,6 +3254,12 @@ msgid "Available options can change depending on current audio output."
 msgstr ""
 "Las opciones disponibles pueden cambiar según la salida de audio actual."
 
+msgid "MICROPHONE"
+msgstr "MICRÓFONO"
+
+msgid "MICROPHONE VOLUME"
+msgstr "VOLUMEN DEL MICRÓFONO"
+
 msgid "ACCOUNT"
 msgstr "CUENTA"
 
@@ -3565,6 +3571,14 @@ msgstr "OPCIONES DE DESARROLLADOR"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "IDIOMA DEL SISTEMA"
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr "AÑADIENDO %s AL SISTEMA…"
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgstr "NO SE HA PODIDO AÑADIR %s AL SISTEMA"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "DISTRIBUCIÓN DE TECLADO"

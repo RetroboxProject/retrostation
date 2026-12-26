@@ -62,9 +62,14 @@ public:
         // The date and the time of the machine, and its time zone
         static void openDateSettings(Window* window, bool withTimezone = true, int cursor = 0);
 
-        // The rows of the lists of what the machine can be set to, with what it has now (null: it has none, and there is no row)
-        static std::shared_ptr<OptionListComponent<std::string>> addSystemLanguages(Window* window, GuiSettings* s);
-        static std::shared_ptr<OptionListComponent<std::string>> addTimezones(Window* window, GuiSettings* s, const std::string& icon = "");
+        // The rows of the lists of what the machine can be set to (null: there is nothing to choose, and no row)
+        static std::shared_ptr<OptionListComponent<std::string>> addSystemLanguages(Window* window, GuiSettings* s, const std::string& current);
+        static std::shared_ptr<OptionListComponent<std::string>> addTimezones(Window* window, GuiSettings* s, const std::string& icon = "", bool setCursorHere = false);
+
+        // The language of the machine, for the sessions that start from then on: `done` is not called when it could not be set
+        static void setSystemLanguage(Window* window, const std::string& language, const std::function<void()>& done);
+        // The session starts over. When it cannot, it calls `failed` and says why
+        static void restartSession(Window* window, const std::function<void()>& failed = nullptr);
 
         static void editKeyboardMappings(Window *window, IKeyboardMapContainer* mapping, bool editable);
 

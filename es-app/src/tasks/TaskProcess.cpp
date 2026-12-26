@@ -71,6 +71,19 @@ TaskProcess::TaskProcess(Window* window, const std::function<void(const std::str
 	mShared->onExit = onExit;
 }
 
+std::string TaskProcess::logPath(const std::string& name)
+{
+	const auto environment = [](const char* variable) { const char* value = getenv(variable); return std::string(value != nullptr ? value : ""); };
+
+	std::string state = environment("RETROBOX_STATEDIR");
+	if (state.empty())
+	{
+		const std::string base = environment("XDG_STATE_HOME");
+		state = (base.empty() ? environment("HOME") + "/.local/state" : base) + "/retrobox";
+	}
+	return state + "/logs/" + name + ".log";
+}
+
 TaskProcess::~TaskProcess()
 {
 	{

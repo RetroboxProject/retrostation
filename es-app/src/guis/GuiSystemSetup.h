@@ -5,8 +5,8 @@
 #include "guis/GuiWelcome.h"
 
 // The first screen of the first start where the frontend is all that there is to set the machine with (see
-// ApiSystem::hasConsoleSettings): its language, its time and its network. Each one is set as soon as it is chosen, and the
-// session starts over after it, for all of it to have them.
+// ApiSystem::hasConsoleSettings): its language, its time and its network. The language is seen at once here, and set when it is left; the rest is set as soon
+// as it is chosen. The session starts over after it, for all of it to have them.
 //
 // Setting: SystemSetup (whether it was done).
 class GuiSystemSetup : public GuiWelcome
@@ -18,12 +18,13 @@ public:
 	void update(int deltaTime) override;
 
 private:
-	GuiSystemSetup(Window* window);
+	GuiSystemSetup(Window* window, const std::string& language);
 
 	void showValues();
-	void setLanguage(const std::string& language);
+	void showIn(const std::string& language);
 	void confirm() override;
 
+	std::string mLanguage; // the chosen one
 	std::shared_ptr<TextComponent> mDate;
 	std::shared_ptr<TextComponent> mNetwork;
 	int mSinceCheck = 0;

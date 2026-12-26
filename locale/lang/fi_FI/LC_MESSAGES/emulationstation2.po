@@ -3212,6 +3212,12 @@ msgstr ""
 "Saatavilla olevat asetukset voivat muuttua riippuen nykyisestä äänen "
 "ulostulosta."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr ""
 
@@ -3505,6 +3511,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "KÄYTTÖLIITTYMÄN KEHITTÄJÄASETUKSET"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

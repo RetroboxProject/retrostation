@@ -3210,6 +3210,12 @@ msgstr "音声プロファイル"
 msgid "Available options can change depending on current audio output."
 msgstr "現在の音声出力設定に応じて設定項目が変わる場合があります"
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "アカウント"
 
@@ -3508,6 +3514,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "開発者オプション"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"

@@ -9,6 +9,7 @@
 #include "components/SwitchComponent.h"
 #include "guis/GuiCollectionSystemsOptions.h"
 #include "guis/GuiDetectDevice.h"
+#include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiScraperStart.h"
 #include "guis/GuiHashStart.h"
@@ -45,6 +46,8 @@
 
 #include "SystemConf.h"
 #include "ApiSystem.h"
+#include "tasks/TaskProcess.h"
+#include "views/TaskView.h"
 #include "views/HomeView.h"
 #include "views/AppsView.h"
 #include "InputManager.h"
@@ -936,17 +939,12 @@ void GuiMenu::addLanguageSettings(GuiSettings* s)
 
 }
 
-// The one that the session starts with: only the ones that the system has installed are offered
-std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addSystemLanguages(Window* window, GuiSettings* s)
+// The one that the session starts with: any that there is a translation for, whether the system has its locale already or not
+std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addSystemLanguages(Window* window, GuiSettings* s, const std::string& current)
 {
-	const std::vector<std::string> installed = ApiSystem::getInstance()->getSystemLanguages();
-	if (installed.empty())
-		return nullptr;
-
-	const std::string current = ApiSystem::getInstance()->getSystemLanguage();
 	auto system = std::make_shared<OptionListComponent<std::string>>(window, _("LANGUAGE OF THE SYSTEM"), false);
-	for (const std::string& code : installed)
-		system->add(languageName(code), code, code == current);
+	for (const auto& language : LANGUAGES)
+		system->add(languageName(language.second), language.second, language.second == current);
 	if (!system->hasSelection())
 		system->add(languageName(current), current, true);
 
@@ -958,23 +956,73 @@ void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
 {
 #if !WIN32
 	Window* window = mWindow;
-	const auto system = addSystemLanguages(window, s);
-	if (system == nullptr)
-		return;
-
-	s->addSaveFunc([window, system, s]
+	const auto system = addSystemLanguages(window, s, ApiSystem::getInstance()->getSystemLanguage());
+	s->addSaveFunc([window, system]
 	{
-		if (!system->changed())
-			return;
-
-		auto result = ApiSystem::getInstance()->setSystemLanguage(system->getSelected());
-		if (result.second == 0)
-			s->setVariable("reboot", true);
-		else
-			window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+		if (system->changed()) // (once the menu is gone)
+			window->postToUiThread([window, language = system->getSelected()] { setSystemLanguage(window, language, [window] { restartSession(window); }); });
 	});
 #endif
 }
+
+#if !WIN32
+void GuiMenu::setSystemLanguage(Window* window, const std::string& language, const std::function<void()>& done)
+{
+	const std::vector<std::string> generated = ApiSystem::getInstance()->getSystemLanguages();
+	if (std::find(generated.cbegin(), generated.cend(), language) != generated.cend())
+	{
+		const auto result = ApiSystem::getInstance()->setSystemLanguage(language);
+		if (result.second == 0)
+			done();
+		else
+			window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+		return;
+	}
+
+	// Its locale has to be made, which takes a while: the same command, where it can be seen
+	TaskView::Options options;
+	options.title = _("LANGUAGE OF THE SYSTEM");
+	options.doing = Utils::String::replace(_("ADDING %s TO THE SYSTEM..."), "%s", languageName(language));
+	options.failed = Utils::String::replace(_("COULD NOT ADD %s TO THE SYSTEM"), "%s", languageName(language));
+	options.command = { Settings::getInstance()->getString("RetroboxSystemSettings"), "locale", "set", language };
+	options.log = TaskProcess::logPath("locale");
+	options.confirmed = true;
+
+	// (it is over what asked for it, which can be there before the main screens are; and it goes away when it is done with itself)
+	auto task = std::make_shared<TaskView*>();
+	options.onClose = [window, task, done](int status)
+	{
+		window->postToUiThread([task, done, status]
+		{
+			delete *task;
+			if (status == TaskView::EXIT_INSTALLED)
+				done();
+		});
+	};
+	*task = new TaskView(window, options);
+	window->pushGui(*task);
+}
+
+void GuiMenu::restartSession(Window* window, const std::function<void()>& failed)
+{
+	const auto restart = [window, failed]
+	{
+		window->pushGui(new GuiLoading<std::pair<std::string, int>>(window, _("PLEASE WAIT"),
+			[](IGuiLoadingHandler*) { return ApiSystem::getInstance()->restartSession(); },
+			[window, failed](const std::pair<std::string, int>& result)
+			{
+				if (result.second == 0) // (the session is ending, and this goes with it)
+					return;
+
+				if (failed)
+					failed();
+				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
+			}));
+	};
+	if (!GameSession::quitThen(restart, nullptr)) // (the game that is open is closed first, to save what it has to)
+		restart();
+}
+#endif
 
 // (in a menu of its own: its lists take a while to be read)
 void GuiMenu::openKeyboardSettings(Window* window)
@@ -1074,7 +1122,7 @@ void GuiMenu::openKeyboardSettings(Window* window)
 #endif
 }
 
-std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addTimezones(Window* window, GuiSettings* s, const std::string& icon)
+std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addTimezones(Window* window, GuiSettings* s, const std::string& icon, bool setCursorHere)
 {
 	const std::vector<std::string> zones = ApiSystem::getInstance()->getTimezones();
 	if (zones.empty())
@@ -1087,7 +1135,7 @@ std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addTimezones(Window* 
 	if (!zone->hasSelection())
 		zone->add(current, current, true);
 
-	s->addWithLabel(_("TIME ZONE"), zone, false, nullptr, icon);
+	s->addWithLabel(_("TIME ZONE"), zone, setCursorHere, nullptr, icon);
 	return zone;
 }
 
@@ -1149,17 +1197,12 @@ void GuiMenu::openDateSettings(Window* window, bool withTimezone, int cursor)
 	}
 #endif
 
-	const auto zone = withTimezone ? addTimezones(window, s) : nullptr;
-	if (zone != nullptr)
-		s->addSaveFunc([window, zone]
-		{
-			if (!zone->changed())
-				return;
-
-			auto result = ApiSystem::getInstance()->setSystemTimezone(zone->getSelected());
-			if (result.second != 0)
-				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
-		});
+	if (withTimezone)
+	{
+		const int row = s->getMenu().size();
+		if (const auto zone = addTimezones(window, s, "", cursor == row))
+			zone->setSelectedChangedCallback([reopen, row](const std::string& name) { reopen(row, ApiSystem::getInstance()->setSystemTimezone(name)); });
+	}
 
 	window->pushGui(s);
 }

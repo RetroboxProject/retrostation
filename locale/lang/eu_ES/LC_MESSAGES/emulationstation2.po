@@ -3250,6 +3250,12 @@ msgstr "AUDIO-PROFILA"
 msgid "Available options can change depending on current audio output."
 msgstr "Aukera erabilgarriak alda daitezke uneko audio-irteeraren arabera."
 
+msgid "MICROPHONE"
+msgstr "MIKROFONOA"
+
+msgid "MICROPHONE VOLUME"
+msgstr "MIKROFONOAREN BOLUMENA"
+
 msgid "ACCOUNT"
 msgstr "KONTUA"
 
@@ -3560,6 +3566,14 @@ msgstr "INTERFAZEAREN GARATZAILE-AUKERAK"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "SISTEMAREN HIZKUNTZA"
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr "%s SISTEMARI GEHITZEN…"
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgstr "EZIN IZAN DA %s SISTEMARI GEHITU"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TEKLATUAREN DISEINUA"

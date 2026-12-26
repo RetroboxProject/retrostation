@@ -3243,6 +3243,12 @@ msgstr "АУДИО ПРОФИЛЬ"
 msgid "Available options can change depending on current audio output."
 msgstr "Доступные опции могут меняться в зависимости от текущего аудио выхода."
 
+msgid "MICROPHONE"
+msgstr "МИКРОФОН"
+
+msgid "MICROPHONE VOLUME"
+msgstr "ГРОМКОСТЬ МИКРОФОНА"
+
 msgid "ACCOUNT"
 msgstr "АККАУНТ"
 
@@ -3548,6 +3554,14 @@ msgstr "НАСТРОЙКИ РАЗРАБОТЧИКА"
 
 msgid "LANGUAGE OF THE SYSTEM"
 msgstr "ЯЗЫК СИСТЕМЫ"
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr "ДОБАВЛЕНИЕ В СИСТЕМУ: %s…"
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgstr "НЕ УДАЛОСЬ ДОБАВИТЬ В СИСТЕМУ: %s"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "РАСКЛАДКА КЛАВИАТУРЫ"

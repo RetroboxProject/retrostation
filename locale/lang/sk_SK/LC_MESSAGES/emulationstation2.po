@@ -3222,6 +3222,12 @@ msgstr "Zvukový profil"
 msgid "Available options can change depending on current audio output."
 msgstr "Dostupné voľby sa môžu zmeniť podľa aktuálneho audio výstupu."
 
+msgid "MICROPHONE"
+msgstr ""
+
+msgid "MICROPHONE VOLUME"
+msgstr ""
+
 msgid "ACCOUNT"
 msgstr "Účet"
 
@@ -3520,6 +3526,14 @@ msgid "FRONTEND DEVELOPER OPTIONS"
 msgstr "Vývojárske voľby frontendu"
 
 msgid "LANGUAGE OF THE SYSTEM"
+msgstr ""
+
+#, c-format
+msgid "ADDING %s TO THE SYSTEM..."
+msgstr ""
+
+#, c-format
+msgid "COULD NOT ADD %s TO THE SYSTEM"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"
