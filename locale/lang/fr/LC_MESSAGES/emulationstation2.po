@@ -5388,6 +5388,23 @@ msgstr ""
 "Retrobox n’a pas d’installateur pour %s, qui ne peut donc pas être mis à "
 "jour."
 
+#, c-format
+msgid "%s packages"
+msgstr "%s paquets"
+
+msgid "UPDATING RETROBOX..."
+msgstr "MISE À JOUR DE RETROBOX…"
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr "IMPOSSIBLE DE METTRE À JOUR %s"
+
+msgid "Retrobox is up to date. Open it again to use what changed."
+msgstr "Retrobox est à jour. Rouvre-le pour utiliser ce qui a changé."
+
+msgid "THERE ARE UPDATES OF THE SYSTEM"
+msgstr "DES MISES À JOUR DU SYSTÈME SONT DISPONIBLES"
+
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
 msgstr "IL Y A UNE NOUVELLE VERSION DE RETROSTATION"
 
@@ -5403,11 +5420,11 @@ msgstr "RECHERCHE DE MISES À JOUR"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "IMPOSSIBLE DE LIRE LES VERSIONS. RÉESSAIE PLUS TARD"
 
-msgid "RETROSTATION IS UP TO DATE"
-msgstr "RETROSTATION EST À JOUR"
-
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox est à jour. Veux-tu mettre à jour le reste du système ?"
+
+msgid "RETROSTATION IS UP TO DATE"
+msgstr "RETROSTATION EST À JOUR"
 
 msgid "APPS"
 msgstr "APPLICATIONS"
@@ -5773,10 +5790,6 @@ msgstr "Réinstaller %s ? Il sera mis à jour."
 #, c-format
 msgid "INSTALLING %s AGAIN..."
 msgstr "RÉINSTALLATION DE %s..."
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "IMPOSSIBLE DE METTRE À JOUR %s"
 
 #, c-format
 msgid "%s IS UP TO DATE"

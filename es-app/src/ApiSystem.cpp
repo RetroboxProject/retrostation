@@ -2760,6 +2760,11 @@ std::pair<std::string, int> ApiSystem::setSystemKeyboard(const std::string& layo
 	return executeScript(getRetroboxSystemCommand() + " keyboard set \"" + layout + "\" \"" + variant + "\"", nullptr);
 }
 
+std::string ApiSystem::getPendingPackages(const std::string& updater)
+{
+	return Utils::String::trim(Utils::String::join(executeEnumerationScript(updater + " --pending 2>/dev/null"), ""));
+}
+
 std::vector<std::string> ApiSystem::getSystemLanguages()
 {
 	std::vector<std::string> languages;

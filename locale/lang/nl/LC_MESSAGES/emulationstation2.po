@@ -5391,6 +5391,24 @@ msgid "Retrobox has no installer for %s, so it can't be updated."
 msgstr ""
 "Retrobox heeft geen installatieprogramma voor %s, dus bijwerken kan niet."
 
+#, c-format
+msgid "%s packages"
+msgstr "%s pakketten"
+
+msgid "UPDATING RETROBOX..."
+msgstr "RETROBOX WORDT BIJGEWERKT…"
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr "KON %s NIET BIJWERKEN"
+
+msgid "Retrobox is up to date. Open it again to use what changed."
+msgstr ""
+"Retrobox is bijgewerkt. Open het opnieuw om de wijzigingen te gebruiken."
+
+msgid "THERE ARE UPDATES OF THE SYSTEM"
+msgstr "ER ZIJN UPDATES VAN HET SYSTEEM"
+
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
 msgstr "ER IS EEN NIEUWE VERSIE VAN RETROSTATION"
 
@@ -5406,11 +5424,11 @@ msgstr "ZOEKEN NAAR UPDATES"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "DE VERSIES KONDEN NIET WORDEN GELEZEN. PROBEER HET LATER OPNIEUW"
 
-msgid "RETROSTATION IS UP TO DATE"
-msgstr "RETROSTATION IS BIJGEWERKT"
-
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox is bijgewerkt. Wil je de rest van het systeem bijwerken?"
+
+msgid "RETROSTATION IS UP TO DATE"
+msgstr "RETROSTATION IS BIJGEWERKT"
 
 msgid "APPS"
 msgstr "APPS"
@@ -5776,10 +5794,6 @@ msgstr "%s opnieuw installeren? Het wordt dan bijgewerkt."
 #, c-format
 msgid "INSTALLING %s AGAIN..."
 msgstr "%s OPNIEUW INSTALLEREN..."
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "KON %s NIET BIJWERKEN"
 
 #, c-format
 msgid "%s IS UP TO DATE"

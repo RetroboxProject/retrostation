@@ -5378,6 +5378,23 @@ msgstr "No se ha podido preguntar a Retrobox por este emulador."
 msgid "Retrobox has no installer for %s, so it can't be updated."
 msgstr "Retrobox no tiene instalador para %s, así que no se puede actualizar."
 
+#, c-format
+msgid "%s packages"
+msgstr "%s paquetes"
+
+msgid "UPDATING RETROBOX..."
+msgstr "ACTUALIZANDO RETROBOX…"
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr "NO SE HA PODIDO ACTUALIZAR %s"
+
+msgid "Retrobox is up to date. Open it again to use what changed."
+msgstr "Retrobox está al día. Vuelve a abrirlo para usar lo que ha cambiado."
+
+msgid "THERE ARE UPDATES OF THE SYSTEM"
+msgstr "HAY ACTUALIZACIONES DEL SISTEMA"
+
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
 msgstr "HAY UNA VERSIÓN NUEVA DE RETROSTATION"
 
@@ -5393,11 +5410,11 @@ msgstr "BUSCANDO ACTUALIZACIONES"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "NO SE HAN PODIDO LEER LAS VERSIONES. INTÉNTALO MÁS TARDE"
 
-msgid "RETROSTATION IS UP TO DATE"
-msgstr "RETROSTATION ESTÁ AL DÍA"
-
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox está al día. ¿Quieres actualizar el resto del sistema?"
+
+msgid "RETROSTATION IS UP TO DATE"
+msgstr "RETROSTATION ESTÁ AL DÍA"
 
 msgid "APPS"
 msgstr "APLICACIONES"
@@ -5761,10 +5778,6 @@ msgstr "¿Reinstalar %s? Se actualizará."
 #, c-format
 msgid "INSTALLING %s AGAIN..."
 msgstr "REINSTALANDO %s..."
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "NO SE HA PODIDO ACTUALIZAR %s"
 
 #, c-format
 msgid "%s IS UP TO DATE"

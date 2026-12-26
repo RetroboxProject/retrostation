@@ -5378,6 +5378,24 @@ msgstr "No s'ha pogut preguntar a Retrobox per aquest emulador."
 msgid "Retrobox has no installer for %s, so it can't be updated."
 msgstr "Retrobox no té instal·lador per a %s, i no es pot actualitzar."
 
+#, c-format
+msgid "%s packages"
+msgstr "%s paquets"
+
+msgid "UPDATING RETROBOX..."
+msgstr "S'ESTÀ ACTUALITZANT RETROBOX…"
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr "NO S'HA POGUT ACTUALITZAR %s"
+
+msgid "Retrobox is up to date. Open it again to use what changed."
+msgstr ""
+"Retrobox està al dia. Torna a obrir-lo per fer servir el que ha canviat."
+
+msgid "THERE ARE UPDATES OF THE SYSTEM"
+msgstr "HI HA ACTUALITZACIONS DEL SISTEMA"
+
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
 msgstr "HI HA UNA VERSIÓ NOVA DE RETROSTATION"
 
@@ -5393,11 +5411,11 @@ msgstr "CERCANT ACTUALITZACIONS"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "NO S'HAN POGUT LLEGIR LES VERSIONS. TORNA-HO A PROVAR MÉS TARD"
 
-msgid "RETROSTATION IS UP TO DATE"
-msgstr "RETROSTATION ESTÀ AL DIA"
-
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox està al dia. Vols actualitzar la resta del sistema?"
+
+msgid "RETROSTATION IS UP TO DATE"
+msgstr "RETROSTATION ESTÀ AL DIA"
 
 msgid "APPS"
 msgstr "APLICACIONS"
@@ -5760,10 +5778,6 @@ msgstr "Vols tornar a instal·lar %s? S'actualitzarà."
 #, c-format
 msgid "INSTALLING %s AGAIN..."
 msgstr "TORNANT A INSTAL·LAR %s..."
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "NO S'HA POGUT ACTUALITZAR %s"
 
 #, c-format
 msgid "%s IS UP TO DATE"

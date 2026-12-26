@@ -5381,6 +5381,23 @@ msgid "Retrobox has no installer for %s, so it can't be updated."
 msgstr ""
 "Retroboxek ez du instalatzailerik honentzat: %s. Beraz, ezin da eguneratu."
 
+#, c-format
+msgid "%s packages"
+msgstr "%s pakete"
+
+msgid "UPDATING RETROBOX..."
+msgstr "RETROBOX EGUNERATZEN…"
+
+#, c-format
+msgid "COULD NOT UPDATE %s"
+msgstr "EZIN IZAN DA %s EGUNERATU"
+
+msgid "Retrobox is up to date. Open it again to use what changed."
+msgstr "Retrobox eguneratuta dago. Ireki berriro aldatutakoa erabiltzeko."
+
+msgid "THERE ARE UPDATES OF THE SYSTEM"
+msgstr "SISTEMAREN EGUNERATZEAK DAUDE"
+
 msgid "THERE IS A NEW VERSION OF RETROSTATION"
 msgstr "RETROSTATIONEN BERTSIO BERRI BAT DAGO"
 
@@ -5396,11 +5413,11 @@ msgstr "EGUNERAKETAK BILATZEN"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "EZIN IZAN DIRA BERTSIOAK IRAKURRI. SAIATU GEROAGO"
 
-msgid "RETROSTATION IS UP TO DATE"
-msgstr "RETROSTATION EGUNERATUTA DAGO"
-
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox eguneratuta dago. Sistemaren gainerakoa eguneratu nahi duzu?"
+
+msgid "RETROSTATION IS UP TO DATE"
+msgstr "RETROSTATION EGUNERATUTA DAGO"
 
 msgid "APPS"
 msgstr "APLIKAZIOAK"
@@ -5765,10 +5782,6 @@ msgstr "%s berriro instalatu? Eguneratu egingo da."
 #, c-format
 msgid "INSTALLING %s AGAIN..."
 msgstr "%s BERRIRO INSTALATZEN..."
-
-#, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "EZIN IZAN DA %s EGUNERATU"
 
 #, c-format
 msgid "%s IS UP TO DATE"

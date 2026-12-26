@@ -38,7 +38,47 @@ namespace
 	{
 		bool read = false;     // false: GitHub could not be asked
 		std::string versions;  // a line for each package that has a new version, with the old one and the new one
+		std::string system;    // and the one of the system: its channel, and how many of its packages have one
 	};
+
+	std::string environment(const char* name)
+	{
+		const char* value = getenv(name);
+		return value == nullptr ? "" : value;
+	}
+
+	std::string inPath(const std::string& name)
+	{
+		std::stringstream paths(environment("PATH"));
+		std::string dir;
+		while (std::getline(paths, dir, ':'))
+		{
+			if (dir.empty())
+				continue;
+
+			const std::string candidate = dir + "/" + name;
+			if (Utils::FileSystem::isRegularFile(candidate))
+				return candidate;
+		}
+		return "";
+	}
+
+	// What the system has to update, in the sessions where Retrobox is all there is: a desktop says it by itself
+	std::string systemNews()
+	{
+#if !WIN32 && !defined(__ANDROID__)
+		const std::string updater = Utils::Platform::isRetroboxSession() ? inPath("retrobox-update") : "";
+		if (updater.empty())
+			return "";
+
+		const std::string answer = ApiSystem::getInstance()->getPendingPackages(updater); // Debian trixie 12
+		const std::vector<std::string> words = Utils::String::split(answer, ' ');
+		LOG(LogInfo) << "SystemUpdate: the system has " << (answer.empty() ? "nothing to say" : answer);
+		if (words.size() == 3 && atoi(words[2].c_str()) > 0)
+			return "\n" + words[0] + " (" + words[1] + "): " + Utils::String::replace(_("%s packages"), "%s", words[2]);
+#endif
+		return "";
+	}
 
 	// Compares versions number by number (0.1 is 0.1.0, and 0.1.0.20261222204902 is above both)
 	bool isNewer(const std::string& version, const std::string& than)
@@ -125,6 +165,7 @@ namespace
 				news.versions += "\n" + package.first + ": " + package.second + " > " + latest;
 		}
 
+		news.system = systemNews();
 		news.read = true;
 		return news;
 	}
@@ -134,37 +175,19 @@ namespace
 
 	const char* const NXD_UPDATE = "/usr/bin/nxd-update";
 
-	std::string environment(const char* name)
-	{
-		const char* value = getenv(name);
-		return value == nullptr ? "" : value;
-	}
-
-	std::string inPath(const std::string& name)
-	{
-		std::stringstream paths(environment("PATH"));
-		std::string dir;
-		while (std::getline(paths, dir, ':'))
-		{
-			if (dir.empty())
-				continue;
-
-			const std::string candidate = dir + "/" + name;
-			if (Utils::FileSystem::isRegularFile(candidate))
-				return candidate;
-		}
-		return "";
-	}
-
-	// The command that updates the system, or none when this machine has no way of doing it here
+	// The command that updates: all of the system in the sessions of Retrobox, and only the packages of Retrobox on a desktop,
+	// that asks for the password with its own window. None when this machine has no way of doing it here
 	std::vector<std::string> command()
 	{
-		// The updater is only offered in Retrobox's system sessions, never on an ordinary Linux desktop.
-		if (!Utils::Platform::isRetroboxSession())
-			return {};
-
 		std::vector<std::string> result;
-		if (Utils::FileSystem::isRegularFile(NXD_UPDATE))
+		if (!Utils::Platform::isRetroboxSession())
+		{
+			const std::string retrobox = retroboxScript("retrobox");
+			if (!Utils::FileSystem::isRegularFile(retrobox) || inPath("pkexec").empty())
+				return {};
+			result = { retrobox, "--update" };
+		}
+		else if (Utils::FileSystem::isRegularFile(NXD_UPDATE))
 		{
 			if (inPath("pkexec").empty())
 			{
@@ -195,33 +218,50 @@ namespace
 		options.label = "Retrobox";
 		options.command = command();
 		options.log = TaskProcess::logPath("update");
-		options.update = true;
 		options.confirmed = true;
+		if (Utils::Platform::isRetroboxSession())
+			options.update = true;
+		else
+		{
+			options.doing = _("UPDATING RETROBOX...");
+			options.failed = Utils::String::replace(_("COULD NOT UPDATE %s"), "%s", "RETROBOX");
+			options.onClose = [window](int status)
+			{
+				if (status == TaskView::EXIT_INSTALLED)
+					window->pushGui(new GuiMsgBox(window, _("Retrobox is up to date. Open it again to use what changed."), _("OK"), nullptr, ICON_INFORMATION));
+			};
+		}
 		ViewController::get()->openTask(options);
 #endif
 	}
 
-	std::string newVersionText()
+	// (without Retrobox, this program is all there is of it)
+	std::string newVersionText(const News& news)
 	{
-#ifdef __ANDROID__
-		return _("THERE IS A NEW VERSION OF RETROSTATION");
-#else
-		return _("THERE IS A NEW VERSION OF RETROBOX");
-#endif
+		if (news.versions.empty())
+			return _("THERE ARE UPDATES OF THE SYSTEM");
+		return SystemInfo::retroboxVersion().empty() ? _("THERE IS A NEW VERSION OF RETROSTATION") : _("THERE IS A NEW VERSION OF RETROBOX");
 	}
 
 	void offer(Window* window, const std::string& text, const std::string& yes)
 	{
+#ifndef __ANDROID__
+		if (command().empty()) // (it was installed in some other way, and is updated in the same one)
+		{
+			window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, ICON_INFORMATION));
+			return;
+		}
+#endif
 		window->pushGui(new GuiMsgBox(window, text, yes, [window] { start(window); }, _("NOT NOW"), nullptr, ICON_INFORMATION));
 	}
 }
 
 bool SystemUpdate::available()
 {
-#ifdef __ANDROID__
-	return true;
+#if WIN32 || defined(BATOCERA)
+	return false;
 #else
-	return !command().empty();
+	return true;
 #endif
 }
 
@@ -232,17 +272,14 @@ void SystemUpdate::check(Window* window)
 		[prereleases](auto gui) { return readNews(prereleases); },
 		[window](News news)
 		{
-			if (!news.versions.empty())
-				offer(window, newVersionText() + "\n" + news.versions, _("UPDATE"));
+			if (!news.versions.empty() || !news.system.empty())
+				offer(window, newVersionText(news) + "\n" + news.versions + news.system, _("UPDATE"));
 			else if (!news.read)
 				window->pushGui(new GuiMsgBox(window, _("THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"), _("OK"), nullptr, ICON_ERROR));
-			else
-#ifdef __ANDROID__
-				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
-#else
-				// (the updater also brings the emulators and the packages of the system, which are not looked at here)
+			else if (Utils::Platform::isRetroboxSession()) // (the updater also brings what is not looked at here, such as the overlay)
 				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
-#endif
+			else
+				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
 		}));
 }
 
@@ -262,16 +299,16 @@ void SystemUpdate::checkAtStart(Window* window)
 			news = readNews(prereleases);
 		}
 
-		if (news.versions.empty())
+		if (news.versions.empty() && news.system.empty())
 			return;
 
 		window->postToUiThread([window, news]
 		{
 			// (never over a game or a menu)
 			if (GameSession::isActive() || window->peekGui() != ViewController::get())
-				window->displayNotificationMessage(_U("\uF019  ") + newVersionText());
+				window->displayNotificationMessage(_U("\uF019  ") + newVersionText(news));
 			else
-				offer(window, newVersionText() + "\n" + news.versions, _("UPDATE"));
+				offer(window, newVersionText(news) + "\n" + news.versions + news.system, _("UPDATE"));
 		});
 	}).detach();
 }

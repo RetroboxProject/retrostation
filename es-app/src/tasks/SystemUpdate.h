@@ -6,12 +6,15 @@ class Window;
 
 // Updating from the menus, and knowing whether there is something to update.
 //
-// On Android the app updates itself (see ContentInstaller). In a Retrobox system session the task screen (see TaskView)
-// runs nx-debian's `nxd-update` through pkexec when present, else `retrobox-update`. It is intentionally not offered on an
-// ordinary Linux desktop.
+// It says it of retrostation everywhere, of retrobox-core where it is, and of the packages of the system, with the channel they
+// come from, only in the sessions where Retrobox is all there is.
+//
+// On Android the app updates itself (see ContentInstaller). In a session of Retrobox the task screen (see TaskView) updates all
+// of the system, with nx-debian's `nxd-update` when it is there, else with `retrobox-update`. On a desktop it runs
+// `retrobox --update`, which only brings the packages of Retrobox, and the desktop asks for the password.
 namespace SystemUpdate
 {
-	// Whether this machine is updated from here
+	// Whether new versions are looked for here
 	bool available();
 
 	// Reads the releases of GitHub, says whether there is a new version and offers it
