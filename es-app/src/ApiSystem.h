@@ -413,8 +413,10 @@ public:
 	std::vector<std::string> getSystemLanguages();
 	std::string getSystemLanguage();
 	std::pair<std::string, int> setSystemLanguage(const std::string& language);
-	// retrobox: where the packages of the system come from, their channel and how many have a newer version, as retrobox-update says
-	std::string getPendingPackages(const std::string& updater);
+	// retrobox: console mode's updates, of all of the machine: what is pending ("<from> <channel> <how many packages>" lines) and
+	// the command that updates (none when it cannot)
+	std::vector<std::string> getPendingPackages();
+	std::vector<std::string> getSystemUpdateCommand();
 	// retrobox: console mode's main screen and its resolution (the system settings program's
 	// "display"): whether the session's outputs can be read and set, putting a choice on it (an
 	// output and a mode, "auto" for either) and starting the session over

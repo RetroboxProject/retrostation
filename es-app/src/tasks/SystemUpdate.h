@@ -10,8 +10,8 @@ class Window;
 // come from, only in the sessions where Retrobox is all there is.
 //
 // On Android the app updates itself (see ContentInstaller). In a session of Retrobox the task screen (see TaskView) updates all
-// of the system, with nx-debian's `nxd-update` when it is there, else with `retrobox-update`. On a desktop it runs
-// `retrobox --update`, which only brings the packages of Retrobox, and the desktop asks for the password.
+// of the machine: how, is for retrobox-system-settings. On a desktop it runs `retrobox --update` (retrobox-core), which only
+// brings the packages of Retrobox, and the desktop asks for the password.
 namespace SystemUpdate
 {
 	// Whether new versions are looked for here

@@ -21,7 +21,6 @@
 #include <rapidjson/document.h>
 
 #include <cstdlib>
-#include <sstream>
 #include <thread>
 
 namespace
@@ -41,43 +40,18 @@ namespace
 		std::string system;    // and the one of the system: its channel, and how many of its packages have one
 	};
 
-	std::string environment(const char* name)
-	{
-		const char* value = getenv(name);
-		return value == nullptr ? "" : value;
-	}
-
-	std::string inPath(const std::string& name)
-	{
-		std::stringstream paths(environment("PATH"));
-		std::string dir;
-		while (std::getline(paths, dir, ':'))
-		{
-			if (dir.empty())
-				continue;
-
-			const std::string candidate = dir + "/" + name;
-			if (Utils::FileSystem::isRegularFile(candidate))
-				return candidate;
-		}
-		return "";
-	}
-
-	// What the system has to update, in the sessions where Retrobox is all there is: a desktop says it by itself
+	// What the machine has to update, where Retrobox is all there is of it (see retrobox-system-settings): a desktop says it by itself
 	std::string systemNews()
 	{
-#if !WIN32 && !defined(__ANDROID__)
-		const std::string updater = Utils::Platform::isRetroboxSession() ? inPath("retrobox-update") : "";
-		if (updater.empty())
-			return "";
-
-		const std::string answer = ApiSystem::getInstance()->getPendingPackages(updater); // Debian trixie 12
-		const std::vector<std::string> words = Utils::String::split(answer, ' ');
-		LOG(LogInfo) << "SystemUpdate: the system has " << (answer.empty() ? "nothing to say" : answer);
-		if (words.size() == 3 && atoi(words[2].c_str()) > 0)
-			return "\n" + words[0] + " (" + words[1] + "): " + Utils::String::replace(_("%s packages"), "%s", words[2]);
-#endif
-		return "";
+		std::string news;
+		for (const std::string& line : ApiSystem::getInstance()->getPendingPackages()) // Debian trixie 12
+		{
+			LOG(LogInfo) << "SystemUpdate: pending: " << line;
+			const std::vector<std::string> words = Utils::String::split(line, ' ');
+			if (words.size() == 3 && atoi(words[2].c_str()) > 0)
+				news += "\n" + words[0] + " (" + words[1] + "): " + Utils::String::replace(_("%s packages"), "%s", words[2]);
+		}
+		return news;
 	}
 
 	// Compares versions number by number (0.1 is 0.1.0, and 0.1.0.20261222204902 is above both)
@@ -173,38 +147,15 @@ namespace
 	// ---------------------------------------------------------------------------------------------
 	// the update
 
-	const char* const NXD_UPDATE = "/usr/bin/nxd-update";
-
-	// The command that updates: all of the system in the sessions of Retrobox, and only the packages of Retrobox on a desktop,
-	// that asks for the password with its own window. None when this machine has no way of doing it here
+	// The command that updates: all of the machine with the program of its settings, and only the packages of Retrobox on a desktop,
+	// that asks for the password with its own window. None when it cannot be done here
 	std::vector<std::string> command()
 	{
-		std::vector<std::string> result;
-		if (!Utils::Platform::isRetroboxSession())
-		{
-			const std::string retrobox = retroboxScript("retrobox");
-			if (!Utils::FileSystem::isRegularFile(retrobox) || inPath("pkexec").empty())
-				return {};
-			result = { retrobox, "--update" };
-		}
-		else if (Utils::FileSystem::isRegularFile(NXD_UPDATE))
-		{
-			if (inPath("pkexec").empty())
-			{
-				LOG(LogInfo) << "SystemUpdate: nxd-update without pkexec: no system update";
-				return {};
-			}
-			result = { "pkexec", "--disable-internal-agent", NXD_UPDATE };
-		}
-		else
-		{
-			const std::string updater = inPath("retrobox-update");
-			if (updater.empty())
-				return {};
-			result = { updater };
-		}
+		std::vector<std::string> result = ApiSystem::getInstance()->getSystemUpdateCommand();
+		if (result.empty() && !ApiSystem::getInstance()->hasConsoleSettings() && Utils::FileSystem::isRegularFile(retroboxScript("retrobox")))
+			result = { retroboxScript("retrobox"), "--update" };
 
-		if (allowPrereleases())
+		if (!result.empty() && allowPrereleases())
 			result.push_back("--allow-prereleases");
 		return result;
 	}
@@ -219,7 +170,7 @@ namespace
 		options.command = command();
 		options.log = TaskProcess::logPath("update");
 		options.confirmed = true;
-		if (Utils::Platform::isRetroboxSession())
+		if (ApiSystem::getInstance()->hasConsoleSettings())
 			options.update = true;
 		else
 		{
@@ -276,7 +227,7 @@ void SystemUpdate::check(Window* window)
 				offer(window, newVersionText(news) + "\n" + news.versions + news.system, _("UPDATE"));
 			else if (!news.read)
 				window->pushGui(new GuiMsgBox(window, _("THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"), _("OK"), nullptr, ICON_ERROR));
-			else if (Utils::Platform::isRetroboxSession()) // (the updater also brings what is not looked at here, such as the overlay)
+			else if (ApiSystem::getInstance()->hasConsoleSettings()) // (the updater also brings what is not looked at here, such as the overlay)
 				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
 			else
 				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
