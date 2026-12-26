@@ -1,0 +1,149 @@
+#include "components/AchievementRow.h"
+
+#include "ThemeData.h"
+#include "UiMetrics.h"
+#include "renderers/Renderer.h"
+
+#include <algorithm>
+#include <map>
+
+static const char* const NAME = R"=====(
+<stackpanel size="1">
+	<separator>8</separator>
+	<text multiline="false" linespacing="1" verticalAlignment="center" size="0 1">
+		<text>${name}</text>
+		<fontPath>${menu.text.font.path}</fontPath>
+		<fontSize>${textSize}</fontSize>
+		<color>${menu.text.color}</color>
+		<opacity>${activeOpacity}</opacity>
+		<storyboard event="activate">
+			<animation property="color" to="${menu.text.selectedcolor}"/>
+		</storyboard>
+		<storyboard event="deactivate">
+			<animation property="color" to="${menu.text.color}"/>
+		</storyboard>
+	</text>
+	<text multiline="false" linespacing="1" verticalAlignment="center" size="0 1">
+		<text>${tag}</text>
+		<fontPath>${menu.textsmall.font.path}</fontPath>
+		<fontSize>${smallSize}</fontSize>
+		<color>${menu.text.color}</color>
+		<opacity>${extraOpacity}</opacity>
+		<padding>0 2 0 0</padding>
+		<storyboard event="activate">
+			<animation property="color" to="${menu.text.selectedcolor}"/>
+		</storyboard>
+		<storyboard event="deactivate">
+			<animation property="color" to="${menu.text.color}"/>
+		</storyboard>
+	</text>
+</stackpanel>
+)=====";
+
+AchievementRow::AchievementRow(Window* window, const std::string& badge, const std::string& name, const std::string& description, const std::string& tag, bool dimmed)
+	: ComponentGrid(window, Vector2i(4, 4)), mBadge(badge.empty() ? ":/cartridge.svg" : badge), mDimmed(dimmed)
+{
+	auto theme = ThemeData::getMenuTheme();
+
+	// the texts are never smaller than the overlay's (the fonts of the menus can be small on a small screen)
+	auto textFont = UiMetrics::atLeast(theme->Text.font, UiMetrics::medium());
+	auto smallFont = UiMetrics::atLeast(theme->TextSmall.font, UiMetrics::small());
+
+	std::map<std::string, std::string> variables;
+	variables["name"] = name;
+	variables["tag"] = tag;
+	variables["activeOpacity"] = dimmed ? "0.6" : "1";
+	variables["extraOpacity"] = dimmed ? "0.3" : "0.7";
+	variables["textSize"] = std::to_string(UiMetrics::asFraction((float)textFont->getSize()));
+	variables["smallSize"] = std::to_string(UiMetrics::asFraction((float)smallFont->getSize()));
+
+	mName = std::make_shared<CarouselItemTemplate>("template", mWindow);
+	mName->loadFromString(NAME, &variables);
+	mName->updateBindings(nullptr);
+
+	mImage = std::make_shared<WebImageComponent>(mWindow);
+	mDescription = std::make_shared<TextComponent>(mWindow, description, smallFont, theme->Text.color);
+	mDescription->setOpacity(dimmed ? 120 : 192);
+
+	setEntry(mImage, Vector2i(0, 0), false, false, Vector2i(1, 4));
+	setEntry(mName, Vector2i(2, 1), false, true);
+	setEntry(mDescription, Vector2i(2, 2), false, true);
+
+	const float gap = Renderer::getScreenHeight() * 10.0f / 720.0f;
+	const float nameH = textFont->getHeight(), descriptionH = mDescription->getSize().y();
+	const float height = std::max(Renderer::getScreenHeight() * 48.0f / 720.0f + gap, nameH + descriptionH);
+	const float padding = (height - nameH - descriptionH) / 2.0f / height;
+
+	setRowHeightPerc(0, padding);
+	setRowHeightPerc(1, nameH / height);
+	setRowHeightPerc(2, descriptionH / height);
+	setRowHeightPerc(3, padding);
+
+	const float width = Renderer::getScreenWidth() - 2.0f * UiMetrics::pageMargin();
+	setColWidthPerc(0, (height - gap) / width);
+	setColWidthPerc(1, gap / width);
+	setColWidthPerc(3, 0.25f);
+
+	mImage->setMaxSize(height - gap, height - gap);
+	if (dimmed)
+	{
+		mImage->setColorShift(0x80808080);
+		mImage->setOpacity(120);
+	}
+
+	setSize(0, height);
+}
+
+void AchievementRow::setRight(const std::shared_ptr<GuiComponent>& component)
+{
+	mRight = component;
+	if (mDimmed)
+		mRight->setOpacity(120);
+	setEntry(mRight, Vector2i(3, 0), false, true, Vector2i(1, 4));
+}
+
+void AchievementRow::setRight(const std::string& text, const std::string& small, unsigned int smallColor)
+{
+	const unsigned int color = ThemeData::getMenuTheme()->Text.color;
+	auto right = std::make_shared<TextComponent>(mWindow, text, UiMetrics::atLeast(ThemeData::getMenuTheme()->Text.font, UiMetrics::medium()), color, ALIGN_RIGHT);
+	right->setOpacity(mDimmed ? 120 : 255);
+	mRight = right;
+	mRightSmall = std::make_shared<TextComponent>(mWindow, small, mDescription->getFont(), color, ALIGN_RIGHT);
+	mSmallColor = smallColor;
+	setEntry(mRight, Vector2i(3, 1), false, true);
+	setEntry(mRightSmall, Vector2i(3, 2), false, true);
+}
+
+void AchievementRow::render(const Transform4x4f& parentTrans)
+{
+	if (!mBadge.empty() && Renderer::isVisibleOnScreen(Renderer::getScreenRect(parentTrans * getTransform(), mSize)))
+	{
+		mImage->setImage(mBadge);
+		mBadge.clear();
+	}
+
+	ComponentGrid::render(parentTrans);
+}
+
+void AchievementRow::onFocusGained()
+{
+	if (!mSelected)
+		mName->playDefaultActivationStoryboard(true);
+	mSelected = true;
+}
+
+void AchievementRow::onFocusLost()
+{
+	if (mSelected)
+		mName->playDefaultActivationStoryboard(false);
+	mSelected = false;
+}
+
+void AchievementRow::setColor(unsigned int color)
+{
+	mDescription->setColor(color);
+	if (mRight != nullptr)
+		mRight->setColor(color);
+	if (mRightSmall != nullptr)
+		mRightSmall->setColor(mSmallColor != 0 && !mSelected ? mSmallColor : color);
+}

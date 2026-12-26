@@ -14,10 +14,10 @@ public:
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
 	static FileData* getFileData(const std::string& cheevosGameId);
+	static void launch(Window* window, FileData* game);
 
 protected:
 	GuiRetroAchievements(Window *window, RetroAchievementInfo ra);    
-	void	centerWindow();
 };
 
 #define RETROACHIEVEMENTS_SOFTCORE_COLOR 0x0B71C1FF

@@ -206,14 +206,6 @@ float viewTop()
 	return UiMetrics::pageTop() + 3 * uiLine();
 }
 
-void drawViewBackground(const Transform4x4f& trans, float width, float height, float header)
-{
-	const auto& theme = ThemeData::getMenuTheme();
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, width, height, theme->getPageEdgeColor());
-	Renderer::drawRect(0.0f, header, width, UiMetrics::pageBottom() - header, theme->getPageColor());
-}
-
 float uiLine()
 {
 	return std::max(4.0f, Renderer::getScreenHeight() * 0.0065f);

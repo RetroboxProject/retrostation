@@ -121,7 +121,6 @@ void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, fl
 
 // Where what a page shows begins, under its title
 float viewTop();
-void drawViewBackground(const Transform4x4f& trans, float width, float height, float header);
 
 // What marks the element that has the cursor, the same everywhere: an outline of `uiLine()` with the corners of
 // `uiRadius()`. The stroke is as thick in the corners as along the sides (a ring, not a rounded box inside another).

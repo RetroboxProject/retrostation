@@ -81,6 +81,7 @@ set(ES_HEADERS
     # GuiComponents    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageHeader.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageMessage.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/AchievementRow.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RoundButton.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.h    
 
@@ -269,6 +270,7 @@ set(ES_SOURCES
     # GuiComponents    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageHeader.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/PageMessage.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/components/AchievementRow.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/RoundButton.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/components/ScraperSearchComponent.cpp	
 
