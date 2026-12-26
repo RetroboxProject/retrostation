@@ -1895,10 +1895,11 @@ bool ViewController::lightScreen() const
 	if (mTab == TAB_GAME && mGameView != nullptr && mWindow->peekGui() == this)
 		return mGameView->lightBackground();
 
-	if (mTab != TAB_HOME || mHomeView == nullptr)
+	GuiComponent* top = mWindow->peekGui();
+	if (mTab != TAB_HOME || mHomeView == nullptr || (top != nullptr && top != this && top->isPage()))
 		return lightScheme();
 
-	return mHomeView->lightBackground() && mWindow->peekGui() == this; // (what comes over Home darkens it)
+	return mHomeView->lightBackground() && top == this; // (what comes over Home and is not a page darkens it)
 }
 
 MainScreen ViewController::getScreen() const
