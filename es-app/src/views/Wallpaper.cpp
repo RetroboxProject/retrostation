@@ -354,7 +354,7 @@ void WallpaperView::render(const Transform4x4f& parentTrans)
 
 unsigned int WallpaperView::automaticColor()
 {
-	return lightScheme() ? 0xE8E8E8FF : 0x000000FF;
+	return lightScheme() ? 0xE6E9EEFF : 0x000000FF;
 }
 
 bool WallpaperView::lightColor(const std::string& id)
@@ -372,11 +372,19 @@ void WallpaperView::renderDefault(const Transform4x4f& trans, float width, float
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0, 0, width, height, color != nullptr ? color->light : base, color != nullptr ? color->dark : base, true);
 
-	// The shapes fade across the screen: the brightest in the middle, darker towards the sides (within
-	// limits). Lighter than the page, and see-through like the original; darker than it on a light page,
-	// where the ones at the sides are not as dark as they were.
-	const unsigned int middleTint = light ? ((blendRgb(base, 0, 0.05f) & 0xFFFFFF00) | 0x52) : ((blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x98);
-	const unsigned int sideTint = light ? ((blendRgb(base, 0, 0.10f) & 0xFFFFFF00) | 0x76) : ((blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x46);
+	// The shapes fade across the screen: the brightest in the middle, darker towards the sides (within limits). They are lighter
+	// than the page, and see-through like the original; over a light color that was chosen, darker, as white would not be seen
+	unsigned int middleTint = (blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x98, sideTint = (blendRgb(base, 255, 0.19f) & 0xFFFFFF00) | 0x46;
+	if (light && color == nullptr)
+	{
+		middleTint = 0xFFFFFF60;
+		sideTint = 0xFFFFFF90;
+	}
+	else if (light)
+	{
+		middleTint = (blendRgb(base, 0, 0.05f) & 0xFFFFFF00) | 0x52;
+		sideTint = (blendRgb(base, 0, 0.10f) & 0xFFFFFF00) | 0x76;
+	}
 
 	WallpaperPatterns::render(trans, Settings::getInstance()->getString("WallpaperPattern"), width, height, middleTint, sideTint);
 }
