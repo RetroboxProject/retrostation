@@ -53,6 +53,11 @@ public:
 		// The command updates the system (the label is not shown)
 		bool update = false;
 
+		// Something else, in its own words: the page, what is being done and what could not be. It closes when it succeeds
+		std::string title;
+		std::string doing;
+		std::string failed;
+
 		// It was already asked before opening this: run it right away
 		bool confirmed = false;
 

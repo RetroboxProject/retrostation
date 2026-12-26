@@ -7,6 +7,7 @@
 #include "Window.h"
 #include "components/ButtonComponent.h"
 #include "components/MenuComponent.h"
+#include "components/ScrollbarComponent.h"
 #include "guis/GuiTextEditPopupKeyboard.h"
 #include "renderers/Renderer.h"
 #include "resources/Font.h"
@@ -62,14 +63,19 @@ class TaskOutputComponent : public GuiComponent
 {
 public:
 	TaskOutputComponent(Window* window, const TaskTerminal& terminal)
-		: GuiComponent(window), mTerminal(terminal), mText(window)
+		: GuiComponent(window), mTerminal(terminal), mText(window), mScrollbar(window)
 	{
 		mText.setHorizontalAlignment(ALIGN_LEFT);
 		mText.setVerticalAlignment(ALIGN_TOP);
 		mText.setLineSpacing(LINE_SPACING);
 		mText.setUppercase(false);
-		mText.setColor(0xE8E8E8FF);
+		mText.setColor(Palette::CHALK);
+		mText.setSize(0, 0); // (as large as the text is: the rows are made here, and must not be wrapped again)
 		addChild(&mText);
+
+		mScrollbar.loadFromMenuTheme();
+		mScrollbar.setColor(withAlpha(Palette::CHALK, 0x70));
+		addChild(&mScrollbar);
 	}
 
 	// Rows the output is scrolled up from its end (0: following it)
@@ -106,7 +112,10 @@ public:
 		auto probeFont = Font::get(probe, path);
 		const float advance = std::max(1.0f, probeFont->sizeText("MMMMMMMMMM").x() / 10.0f);
 
-		const float usable = mSize.x() - 2.0f * padding();
+		const float inside = mSize.y() - 2.0f * padding();
+		mScrollbar.setContainerBounds(Vector3f(padding(), padding(), 0), Vector2f(mSize.x() - 2.0f * padding(), inside));
+
+		const float usable = mScrollbar.getPosition().x() - 2.0f * padding();
 		float size = (float)probe * usable / ((float)(MIN_COLUMNS + 2) * advance);
 		size = std::min(size, menuTheme->Text.font->getHeight() * 0.9f);
 		size = std::max(size, 8.0f);
@@ -117,11 +126,10 @@ public:
 		mColumns = std::max<size_t>(MIN_COLUMNS, (size_t)(usable / cell));
 
 		const float lineHeight = mFont->getHeight(LINE_SPACING);
-		mRows = std::max<size_t>(1, (size_t)((mSize.y() - 2.0f * padding()) / lineHeight));
+		mRows = std::max<size_t>(1, (size_t)(inside / lineHeight));
 
 		mText.setFont(mFont);
 		mText.setPosition(padding(), padding());
-		mText.setSize(usable, mSize.y() - 2.0f * padding());
 		mDirty = true;
 	}
 
@@ -149,22 +157,32 @@ public:
 		}
 
 		mText.setText(text);
+		mScrollbar.setRange(0, (float)total, (float)mRows);
+		mScrollbar.setScrollPosition((float)first);
 	}
 
 	void render(const Transform4x4f& parentTrans) override
 	{
 		Transform4x4f trans = parentTrans * getTransform();
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), withAlpha(Palette::NIGHT, 0xF0));
 
+		// (a line around it, over a dark page too)
+		const float line = std::max(1.0f, std::round(uiLine() / 2.0f));
+		drawPanel(0, 0, mSize.x(), mSize.y(), withAlpha(ThemeData::getMenuTheme()->Text.color, 0x70), uiRadius());
+		drawPanel(line, line, mSize.x() - 2.0f * line, mSize.y() - 2.0f * line, Palette::NIGHT, uiRadius() - line);
+
+		// (a letter that the font does not have comes from another one, which can be wider)
+		Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)trans.translation().y(), (int)mSize.x(), (int)mSize.y()));
 		GuiComponent::renderChildren(trans);
+		Renderer::popClipRect();
 	}
 
 private:
-	float padding() const { return Renderer::getScreenWidth() * 0.006f; }
+	float padding() const { return std::round(std::max(Renderer::getScreenWidth() * 0.009f, uiRadius() * 0.75f)); }
 
 	const TaskTerminal& mTerminal;
 	TextComponent mText;
+	ScrollbarComponent mScrollbar;
 	std::shared_ptr<Font> mFont;
 	size_t mColumns = MIN_COLUMNS;
 	size_t mRows = 10;
@@ -177,7 +195,7 @@ TaskView::TaskView(Window* window, const Options& options)
 {
 	auto theme = ThemeData::getMenuTheme();
 
-	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, _("UPDATES & DOWNLOADS")));
+	mHeader = std::unique_ptr<PageHeader>(new PageHeader(window, mOptions.title.empty() ? _("UPDATES & DOWNLOADS") : mOptions.title));
 
 	// (read from afar, and alone in the page: larger than the entries of a menu)
 	const auto font = UiMetrics::inPixels(theme->Text.font->getPath(), theme->Text.font->getSize() * 1.35f);
@@ -209,6 +227,9 @@ TaskView::~TaskView()
 std::string TaskView::message() const
 {
 	const std::string& label = mOptions.label;
+
+	if (!mOptions.doing.empty())
+		return mPhase == Phase::Failed ? mOptions.failed : mOptions.doing;
 
 	if (mOptions.update)
 	{
@@ -378,7 +399,7 @@ void TaskView::onExit(int status)
 		return;
 	}
 
-	if (mOptions.download)
+	if (mOptions.download || !mOptions.doing.empty())
 	{
 		finish(EXIT_INSTALLED);
 		return;
