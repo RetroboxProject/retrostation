@@ -19,6 +19,7 @@ private:
 	void openControllersSpecificSettings_steamdeckgun();
 	void addGunSettings();
 	void addBluetoothSettings();
+	void addButtonSettings();
 	void addFrontendSettings();
 	void addDisplaySettings(int autoSel);
 	void reopen(int autoSel);

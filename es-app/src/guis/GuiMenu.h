@@ -57,8 +57,6 @@ public:
 
         static void updateGameLists(Window* window, bool confirm = true);
 
-        static void openNavigationSettings(Window* window, GuiSettings* parent);
-
         // The date and the time of the machine, and its time zone
         static void openDateSettings(Window* window, bool withTimezone = true, int cursor = 0);
 
@@ -84,6 +82,7 @@ private:
         void openSoundSettings();
 	static void openMusicServiceSettings(Window* window, MusicService* service);
         void openUISettings();
+        void addNavigationSettings(GuiSettings* s);
         void openUpdatesSettings(bool selectTorrentService = false);
         
         void openGeneralSettings();

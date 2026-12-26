@@ -702,11 +702,11 @@ msgid "INVALID CONTENT"
 msgstr "INVALID CONTENT"
 
 msgid ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 msgstr ""
-"A valid account is required. Please register an account on "
-"https://retroachievements.org"
+"A valid account is required. Please register an account on https://"
+"retroachievements.org"
 
 msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
 msgstr ""
@@ -1374,10 +1374,61 @@ msgstr "ENABLE BLUETOOTH"
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr "PAIR A BLUETOOTH DEVICE MANUALLY"
 
-msgid "NAVIGATION"
-msgstr "NAVIGATION"
+msgid "BUTTONS"
+msgstr ""
 
-msgid "What the buttons do in the frontend, and where it starts."
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
@@ -1387,12 +1438,6 @@ msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
 msgstr ""
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
-
-msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr ""
-
-msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
 msgid "GUN MOVE TOLERANCE"
@@ -1485,13 +1530,13 @@ msgstr "CONTROLLER MAPPING"
 msgid ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 msgstr ""
 "You are going to map a controller. Map based on the button's position, not "
 "its physical label. If you do not have a special button for Hotkey, use the "
-"Select button. Skip all buttons/sticks you do not have by holding any button."
-" Press the south button to confirm when done."
+"Select button. Skip all buttons/sticks you do not have by holding any "
+"button. Press the south button to confirm when done."
 
 msgid "NUMBER OF LEVELS"
 msgstr ""
@@ -2025,6 +2070,9 @@ msgstr "VIEW OPTIONS"
 msgid "go back"
 msgstr "go back"
 
+msgid "NAVIGATION"
+msgstr "NAVIGATION"
+
 msgid "OTHER FILTERS"
 msgstr "OTHER FILTERS"
 
@@ -2311,11 +2359,11 @@ msgid "GAMEPAD %i"
 msgstr "GAMEPAD %i"
 
 msgid ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 msgstr ""
-"No Hotkey button has been assigned. This is required for exiting games with a"
-" controller. Do you want to use the Select button as your Hotkey?"
+"No Hotkey button has been assigned. This is required for exiting games with "
+"a controller. Do you want to use the Select button as your Hotkey?"
 
 msgid "SET SELECT AS HOTKEY"
 msgstr "SET SELECT AS HOTKEY"
@@ -3866,18 +3914,6 @@ msgstr ""
 msgid "library"
 msgstr ""
 
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
-
-msgid "LIBRARY"
-msgstr ""
-
 msgid "START ON SYSTEM"
 msgstr "START ON SYSTEM"
 
@@ -3887,56 +3923,14 @@ msgstr "RESTORE LAST SELECTED"
 msgid "START ON GAMELIST"
 msgstr "START ON GAMELIST"
 
-msgid "OPEN THE GAME INFO WITH A"
+msgid "WHEN MINIMIZING, GO TO"
 msgstr ""
 
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
+msgid "What is seen when you leave a game or an app without closing it."
 msgstr ""
 
-msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgid "now playing"
 msgstr ""
-
-msgid ""
-"In the lists of games, without going back to the consoles. L2 and R2 do it "
-"too."
-msgstr ""
-
-msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
-msgstr ""
-
-msgid "In the lists of games, instead of changing console."
-msgstr ""
-
-msgid "BUTTONS"
-msgstr ""
-
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
-msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
-msgstr ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
 
 msgid "APPEARANCE"
 msgstr "APPEARANCE"
@@ -4556,6 +4550,9 @@ msgstr ""
 msgid "ENTER A PAIRING CODE"
 msgstr ""
 
+msgid "LIBRARY"
+msgstr ""
+
 msgid "PAUSED"
 msgstr ""
 
@@ -4889,10 +4886,12 @@ msgid "API KEY"
 msgstr ""
 
 msgid ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 msgstr ""
-"Warning: some of your selected systems do not have a platform set. Results may be for different systems!\n"
+"Warning: some of your selected systems do not have a platform set. Results "
+"may be for different systems!\n"
 "Continue anyway?"
 
 msgid "Scraping is running. Do you want to stop it?"
@@ -5741,17 +5740,21 @@ msgid "THE RUNNING APP DID NOT QUIT"
 msgstr ""
 
 msgid ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Warning: the emulator/core currently set does not support this game's file format.\n"
+"Warning: the emulator/core currently set does not support this game's file "
+"format.\n"
 "Do you want to launch it anyway?"
 
 msgid ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 msgstr ""
-"Warning: the system has missing BIOS file(s) and the game may not work correctly.\n"
+"Warning: the system has missing BIOS file(s) and the game may not work "
+"correctly.\n"
 "Do you want to launch it anyway?"
 
 msgid "THE APP COULD NOT BE STARTED"
@@ -6072,9 +6075,11 @@ msgstr[1] "%d seconds ago"
 #~ msgstr "PRELOAD UI ELEMENTS ON BOOT"
 
 #~ msgid ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 #~ msgstr ""
-#~ "Reduces lag when entering gamelists from the system menu, increases boot time"
+#~ "Reduces lag when entering gamelists from the system menu, increases boot "
+#~ "time"
 
 #~ msgid "THREADED LOADING"
 #~ msgstr "THREADED LOADING"
@@ -6172,8 +6177,10 @@ msgstr[1] "%d seconds ago"
 #~ msgid "up/down"
 #~ msgstr "up/down"
 
-#~ msgid "Load latest savestate on game launch and savestate when exiting game."
-#~ msgstr "Load latest savestate on game launch and savestate when exiting game."
+#~ msgid ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
+#~ msgstr ""
+#~ "Load latest savestate on game launch and savestate when exiting game."
 
 #~ msgid "FANART"
 #~ msgstr "FAN ART"

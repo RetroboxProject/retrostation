@@ -272,18 +272,38 @@ void GuiControllersSettings::reopen(int autoSel)
 	openControllersSettings(window, autoSel);
 }
 
+// What the buttons do in the frontend (the games have theirs)
+void GuiControllersSettings::addButtonSettings()
+{
+	addGroup(_("BUTTONS"));
+
+	const auto reload = [this] { setVariable("reloadAll", true); };
+	const auto buttonsChanged = [reload]
+	{
+		InputConfig::AssignActionButtons();
+		reload();
+	};
+	addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons in the frontend only: the games keep theirs."), "InvertButtons", true, buttonsChanged);
+	addSwitch(_("OPEN THE SETTINGS WITH SELECT"), _("Start opens the options of the screen. When this is off, it is the other way around, as in Batocera."), "SelectOpensMenu", true, buttonsChanged);
+	addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, reload);
+	if (ViewController::homeEnabled())
+		addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
+	addSwitch(_("CHANGE CONSOLE WITH LEFT AND RIGHT"), _("In the lists of games, without going back to the consoles. L2 and R2 do it too."), "QuickSystemSelect", true, nullptr);
+	addSwitch(_("JUMP TO ANOTHER LETTER WITH L2 AND R2"), _("In the lists of games, instead of changing console."), "QuickJumpLetter", true, nullptr);
+#ifndef __ANDROID__ // (there the volume is of the system)
+	addSwitch(_("RIGHT ANALOG STICK CHANGES VOLUME"), _("Move the right stick up/down to raise or lower the audio volume."), "RightStickVolume", true, nullptr);
+#endif
+}
+
 // How the controllers are used in the frontend itself
 void GuiControllersSettings::addFrontendSettings()
 {
 	addGroup(_("OPTIONS"));
 
-	addWithDescription(_("NAVIGATION"), _("What the buttons do in the frontend, and where it starts."), makeArrow(mWindow), [this] { GuiMenu::openNavigationSettings(mWindow, this); });
 	addSwitch(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), "FirstJoystickOnly", true);
 	addSwitch(_("ASK FOR A CONTROLLER WHEN THERE IS NONE"), _("Turn it off to use a keyboard, a mouse or the touch screen instead"), "AskForController", true, nullptr);
 
-#ifndef __ANDROID__ // (there the volume is of the system, and there are no guns)
-	addSwitch(_("RIGHT ANALOG STICK CHANGES VOLUME"), _("Move the right stick up/down to raise or lower the audio volume."), "RightStickVolume", true, nullptr);
-
+#ifndef __ANDROID__ // (there are no guns)
 	auto gunTolerance = std::make_shared<SliderComponent>(mWindow, 0.f, 10.f, 0.1f, "%");
 	gunTolerance->setValue(Settings::getInstance()->getFloat("GunMoveTolerence"));
 	addWithLabel(_("GUN MOVE TOLERANCE"), gunTolerance);
@@ -543,6 +563,8 @@ GuiControllersSettings::GuiControllersSettings(Window* wnd, int autoSel) : GuiSe
 	addGunSettings();
 
 	addBluetoothSettings();
+
+	addButtonSettings();
 
 	addFrontendSettings();
 

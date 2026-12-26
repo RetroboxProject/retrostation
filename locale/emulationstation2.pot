@@ -1375,10 +1375,59 @@ msgstr ""
 msgid "PAIR A BLUETOOTH DEVICE MANUALLY"
 msgstr ""
 
-msgid "NAVIGATION"
+msgid "BUTTONS"
 msgstr ""
 
-msgid "What the buttons do in the frontend, and where it starts."
+msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
+msgstr ""
+
+msgid ""
+"Switches the South and East buttons in the frontend only: the games keep "
+"theirs."
+msgstr ""
+
+msgid "OPEN THE SETTINGS WITH SELECT"
+msgstr ""
+
+msgid ""
+"Start opens the options of the screen. When this is off, it is the other way "
+"around, as in Batocera."
+msgstr ""
+
+msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
+msgstr ""
+
+msgid ""
+"Switches to short-press North for Savestates & long-press South button for "
+"Game Options"
+msgstr ""
+
+msgid "OPEN THE GAME INFO WITH A"
+msgstr ""
+
+msgid ""
+"A shows the info of a game, with its play button, instead of launching it. "
+"Hold A for the options"
+msgstr ""
+
+msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
+msgstr ""
+
+msgid ""
+"In the lists of games, without going back to the consoles. L2 and R2 do it "
+"too."
+msgstr ""
+
+msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
+msgstr ""
+
+msgid "In the lists of games, instead of changing console."
+msgstr ""
+
+msgid "RIGHT ANALOG STICK CHANGES VOLUME"
+msgstr ""
+
+msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
 msgid "CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"
@@ -1388,12 +1437,6 @@ msgid "ASK FOR A CONTROLLER WHEN THERE IS NONE"
 msgstr ""
 
 msgid "Turn it off to use a keyboard, a mouse or the touch screen instead"
-msgstr ""
-
-msgid "RIGHT ANALOG STICK CHANGES VOLUME"
-msgstr ""
-
-msgid "Move the right stick up/down to raise or lower the audio volume."
 msgstr ""
 
 msgid "GUN MOVE TOLERANCE"
@@ -2015,6 +2058,9 @@ msgid "VIEW OPTIONS"
 msgstr ""
 
 msgid "go back"
+msgstr ""
+
+msgid "NAVIGATION"
 msgstr ""
 
 msgid "OTHER FILTERS"
@@ -3843,18 +3889,6 @@ msgstr ""
 msgid "library"
 msgstr ""
 
-msgid "WHEN MINIMIZING, GO TO"
-msgstr ""
-
-msgid "What is seen when you leave a game or an app without closing it."
-msgstr ""
-
-msgid "now playing"
-msgstr ""
-
-msgid "LIBRARY"
-msgstr ""
-
 msgid "START ON SYSTEM"
 msgstr ""
 
@@ -3864,53 +3898,13 @@ msgstr ""
 msgid "START ON GAMELIST"
 msgstr ""
 
-msgid "OPEN THE GAME INFO WITH A"
+msgid "WHEN MINIMIZING, GO TO"
 msgstr ""
 
-msgid ""
-"A shows the info of a game, with its play button, instead of launching it. "
-"Hold A for the options"
+msgid "What is seen when you leave a game or an app without closing it."
 msgstr ""
 
-msgid "CHANGE CONSOLE WITH LEFT AND RIGHT"
-msgstr ""
-
-msgid ""
-"In the lists of games, without going back to the consoles. L2 and R2 do it "
-"too."
-msgstr ""
-
-msgid "JUMP TO ANOTHER LETTER WITH L2 AND R2"
-msgstr ""
-
-msgid "In the lists of games, instead of changing console."
-msgstr ""
-
-msgid "BUTTONS"
-msgstr ""
-
-msgid "SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"
-msgstr ""
-
-msgid ""
-"Switches the South and East buttons in the frontend only: the games keep "
-"theirs."
-msgstr ""
-
-msgid "OPEN THE SETTINGS WITH SELECT"
-msgstr ""
-
-msgid ""
-"Start opens the options of the screen. When this is off, it is the other way "
-"around, as in Batocera."
-msgstr ""
-
-msgid "ACCESS GAME OPTIONS WITH NORTH BUTTON"
-msgstr ""
-
-msgid ""
-"Switches to short-press North for Savestates & long-press South button for "
-"Game Options"
+msgid "now playing"
 msgstr ""
 
 msgid "APPEARANCE"
@@ -4525,6 +4519,9 @@ msgid "PAIR THIS DEVICE"
 msgstr ""
 
 msgid "ENTER A PAIRING CODE"
+msgstr ""
+
+msgid "LIBRARY"
 msgstr ""
 
 msgid "PAUSED"

@@ -849,24 +849,17 @@ void GuiMenu::openIconsSettings(GuiSettings* parent)
 	mWindow->pushGui(s);
 }
 
-// How one moves around the frontend: the screens, the library and the buttons. `parent`, the menu that it is opened from, loads the
-// views again when it closes
-void GuiMenu::openNavigationSettings(Window* window, GuiSettings* parent)
+// Where the frontend starts, and where it goes by itself (what the buttons do is in the settings of the controllers)
+void GuiMenu::addNavigationSettings(GuiSettings* s)
 {
-	auto s = new GuiSettings(window, _("NAVIGATION").c_str());
+	Window* window = mWindow;
 
-	if (ViewController::homeEnabled())
-	{
-		s->addGroup(_("HOME"));
+	s->addGroup(_("NAVIGATION"));
+
 #ifndef __ANDROID__ // (the home app starts in Home)
+	if (ViewController::homeEnabled())
 		s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
 #endif
-		if (GameSession::canMinimize())
-			s->addOptionList(_("WHEN MINIMIZING, GO TO"), _("What is seen when you leave a game or an app without closing it."), { { _("home"), "home" },{ _("now playing"), "now-playing" } }, "MinimizedSection", true, nullptr);
-		s->removeLastRowIfGroup(); // (on Android without root there is nothing to choose)
-	}
-
-	s->addGroup(_("LIBRARY"));
 
 	// (the consoles are not known until the library is read)
 	if (!SystemData::sSystemVector.empty())
@@ -906,25 +899,8 @@ void GuiMenu::openNavigationSettings(Window* window, GuiSettings* parent)
 	}
 
 	s->addSwitch(_("START ON GAMELIST"), "StartupOnGameList", true);
-	if (ViewController::homeEnabled())
-		s->addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
-
-	s->addSwitch(_("CHANGE CONSOLE WITH LEFT AND RIGHT"), _("In the lists of games, without going back to the consoles. L2 and R2 do it too."), "QuickSystemSelect", true, nullptr);
-	s->addSwitch(_("JUMP TO ANOTHER LETTER WITH L2 AND R2"), _("In the lists of games, instead of changing console."), "QuickJumpLetter", true, nullptr);
-
-	s->addGroup(_("BUTTONS"));
-
-	const auto reload = [parent] { parent->setVariable("reloadAll", true); };
-	const auto buttonsChanged = [reload]
-	{
-		InputConfig::AssignActionButtons();
-		reload();
-	};
-	s->addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons in the frontend only: the games keep theirs."), "InvertButtons", true, buttonsChanged);
-	s->addSwitch(_("OPEN THE SETTINGS WITH SELECT"), _("Start opens the options of the screen. When this is off, it is the other way around, as in Batocera."), "SelectOpensMenu", true, buttonsChanged);
-	s->addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, reload);
-
-	window->pushGui(s);
+	if (ViewController::homeEnabled() && GameSession::canMinimize())
+		s->addOptionList(_("WHEN MINIMIZING, GO TO"), _("What is seen when you leave a game or an app without closing it."), { { _("home"), "home" },{ _("now playing"), "now-playing" } }, "MinimizedSection", true, nullptr);
 }
 
 void GuiMenu::openUISettings()
@@ -937,8 +913,6 @@ void GuiMenu::openUISettings()
 	// theme set
 	auto themeSets = ThemeData::getThemeSets();
 	auto theme = themeToConfigure();
-
-	s->addWithDescription(_("NAVIGATION"), _("What the buttons do in the frontend, and where it starts."), makeArrow(mWindow), [window, s] { openNavigationSettings(window, s); });
 
 	s->addGroup(_("APPEARANCE"));
 
@@ -1045,6 +1019,8 @@ void GuiMenu::openUISettings()
 		Settings::getInstance()->setString("ButtonGlyphs", set);
 		s->updateHelpPrompts();
 	});
+
+	addNavigationSettings(s);
 
 	s->addGroup(_("DISPLAY OPTIONS"));
 #ifndef __ANDROID__ // (the system has its own)
