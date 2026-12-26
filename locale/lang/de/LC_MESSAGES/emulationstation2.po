@@ -4397,17 +4397,18 @@ msgstr "NICHT VERFÜGBAR, SOLANGE EIN SPIEL OFFEN IST"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "SPIELERZUWEISUNGEN"
 
-msgid "Press any button on a controller to find out which one it is."
+msgid "Press L or R on a controller to find out which one it is."
 msgstr ""
-"Drücke eine beliebige Taste auf einem Controller, um herauszufinden, welcher "
-"es ist."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "SPIELER %i"
+"Drücke L oder R auf einem Controller, um herauszufinden, welcher es ist."
 
 msgid "DONE"
 msgstr "FERTIG"
+
+msgid "CONFIGURE"
+msgstr "KONFIGURIEREN"
+
+msgid "NEW CONTROLLER"
+msgstr "NEUER CONTROLLER"
 
 #, c-format
 msgid "%d of %d softcore points"

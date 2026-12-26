@@ -4279,14 +4279,16 @@ msgstr ""
 msgid "PLAYER ASSIGNMENTS"
 msgstr ""
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr ""
-
-#, c-format
-msgid "PLAYER %i"
+msgid "Press L or R on a controller to find out which one it is."
 msgstr ""
 
 msgid "DONE"
+msgstr ""
+
+msgid "CONFIGURE"
+msgstr ""
+
+msgid "NEW CONTROLLER"
 msgstr ""
 
 #, c-format

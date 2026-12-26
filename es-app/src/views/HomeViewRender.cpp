@@ -69,10 +69,10 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 		const unsigned int dark = withAlpha(Palette::NIGHT, 0xF0);
 		if (name)
 			Renderer::drawRect(inset, titleY - edge * 0.5f, w - 2 * inset, h - inset - titleY + edge * 0.5f, dark, dark);
-		if (view.mark) // (it begins outside of the tile, which cuts it: only its last corner is its own)
+		if (view.mark)
 		{
 			const GuiComponent* last = view.small ? (GuiComponent*)view.small.get() : view.mark.get();
-			drawPanel(inset - radius, inset - radius, radius - inset + last->getPosition().x() + last->getSize().x() + edge, radius + edge + last->getSize().y(), dark, radius);
+			drawTag(inset, inset, last->getPosition().x() + last->getSize().x() + edge - inset, edge + last->getSize().y(), dark, radius);
 		}
 		Renderer::disableStencil();
 	}

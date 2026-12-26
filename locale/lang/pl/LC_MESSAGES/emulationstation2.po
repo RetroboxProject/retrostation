@@ -4352,15 +4352,17 @@ msgstr "NIEDOSTĘPNE, GDY GRA JEST OTWARTA"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "PRZYPISANIE GRACZY"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Naciśnij dowolny przycisk na kontrolerze, aby sprawdzić, który to."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "GRACZ %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Naciśnij L lub R na kontrolerze, aby sprawdzić, który to."
 
 msgid "DONE"
 msgstr "GOTOWE"
+
+msgid "CONFIGURE"
+msgstr "KONFIGURUJ"
+
+msgid "NEW CONTROLLER"
+msgstr "NOWY KONTROLER"
 
 #, c-format
 msgid "%d of %d softcore points"

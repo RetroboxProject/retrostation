@@ -4369,15 +4369,17 @@ msgstr "EZ DAGO ERABILGARRI JOKO BAT IREKITA DAGOELA"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "JOKALARIEN ESLEIPENAK"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Sakatu aginte baten edozein botoi zein den jakiteko."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "%i. JOKALARIA"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Sakatu L edo R aginte batean zein den jakiteko."
 
 msgid "DONE"
 msgstr "EGINA"
+
+msgid "CONFIGURE"
+msgstr "KONFIGURATU"
+
+msgid "NEW CONTROLLER"
+msgstr "AGINTE BERRIA"
 
 #, c-format
 msgid "%d of %d softcore points"

@@ -8,7 +8,8 @@
 #include "UiMetrics.h"
 #include "Window.h"
 #include "components/MenuComponent.h"
-#include "utils/StringUtil.h"
+#include "guis/GuiDetectDevice.h"
+#include "guis/GuiInputConfig.h"
 #include "views/MainTabs.h"
 #include "views/Palette.h"
 #include "views/UIModeController.h"
@@ -45,7 +46,7 @@ void GuiPlayers::addEntry(MenuComponent& menu, Window* window, bool ownGroup)
 
 GuiPlayers::GuiPlayers(Window* window)
 	: GuiComponent(window), mHeader(window, _("PLAYER ASSIGNMENTS"), [this] { delete this; }),
-	mNone(window, ICON, _("No gamepads detected")), mHint(window), mPlayer(window), mIcon(window)
+	mNone(window, ICON, _("No gamepads detected")), mHint(window), mNumber(window), mIcon(window), mColored(InputManager::getInstance()->isHeld({ "r2" }))
 {
 	const auto theme = ThemeData::getMenuTheme();
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
@@ -54,11 +55,12 @@ GuiPlayers::GuiPlayers(Window* window)
 	mHint.setColor(theme->Text.color);
 	mHint.setHorizontalAlignment(ALIGN_CENTER);
 	mHint.setSize(mSize.x() - 2.0f * UiMetrics::pageMargin(), 0);
-	mHint.setText(_("Press any button on a controller to find out which one it is."));
+	mHint.setText(_("Press L or R on a controller to find out which one it is."));
 	mHint.setPosition(UiMetrics::pageMargin(), UiMetrics::pageBottom() - 1.5f * mHint.getSize().y());
 
-	mPlayer.setColor(theme->Text.color);
-	mPlayer.setHorizontalAlignment(ALIGN_CENTER);
+	mNumber.setColor(pagePanelColor(0));
+	mNumber.setHorizontalAlignment(ALIGN_CENTER);
+	mNumber.setVerticalAlignment(ALIGN_CENTER);
 
 	mIcon.setOrigin(0.5f, 0.5f);
 	mIcon.setImage(ICON);
@@ -105,9 +107,9 @@ void GuiPlayers::load()
 	mSide = std::floor(std::min(UiMetrics::unit() * 0.4f, std::min(width, height)));
 
 	const auto font = UiMetrics::inPixels(FONT_PATH_CONDENSED, mSide * 0.072f);
-	mPlayer.setFont(UiMetrics::inPixels(FONT_PATH_BOLD, mSide * 0.09f));
-	mPlayer.setSize(mSide, 0);
-	mIcon.setMaxSize(mSide * 0.5f, mSide * 0.5f);
+	mNumber.setFont(UiMetrics::inPixels(ThemeData::getMenuTheme()->Text.font->getPath(), mSide * 0.08f));
+	mNumber.setSize(mSide * 0.19f, mSide * 0.14f);
+	mIcon.setMaxSize(mSide * 0.56f, mSide * 0.56f);
 
 	for (InputConfig* config : configs)
 	{
@@ -117,7 +119,7 @@ void GuiPlayers::load()
 		name->setPosition(mSide * 0.08f, mSide * 0.67f);
 		name->setSize(mSide * 0.84f, mSide * 0.29f);
 
-		mCards.push_back({ config, imagoColorFor(config->getDeviceGUIDString()).ink(lightScheme()), std::move(name), Vector2f::Zero(), 0.0f });
+		mCards.push_back({ config, mColored ? imagoColorFor(config->getDeviceGUIDString()).ink(lightScheme()) : ThemeData::getMenuTheme()->Text.color, std::move(name), Vector2f::Zero(), 0.0f });
 	}
 
 	for (int i = 0; i < count; i++)
@@ -219,6 +221,10 @@ bool GuiPlayers::input(InputConfig* config, Input input)
 			take();
 		Sound::navigation(Sound::Nav::Select);
 	}
+	else if (config->isMappedTo("x", input) && !taken() && !mCards.empty())
+		mWindow->pushGui(new GuiInputConfig(mWindow, mCards[mCursor].config, [this] { load(); }));
+	else if (config->isMappedTo("y", input) && !taken())
+		mWindow->pushGui(new GuiDetectDevice(mWindow, [this] { load(); }));
 	else if (config->isMappedTo(BUTTON_BACK, input))
 	{
 		Sound::navigation(Sound::Nav::Back);
@@ -296,7 +302,7 @@ void GuiPlayers::update(int deltaTime)
 
 void GuiPlayers::renderIcon(const Transform4x4f& trans, float offset, unsigned int top, unsigned int bottom)
 {
-	mIcon.setPosition(mSide / 2.0f, mSide * 0.45f + offset);
+	mIcon.setPosition(mSide / 2.0f, mSide * 0.42f + offset);
 	mIcon.setColorShift(top);
 	mIcon.setColorShiftEnd(bottom);
 	mIcon.render(trans);
@@ -314,22 +320,23 @@ void GuiPlayers::renderCard(const Transform4x4f& trans, int player)
 
 	drawRaised(mWindow, cardTrans, 0, 0, mSide, mSide, pagePanelColor(selected ? 1.7f : 1.0f), uiRadius());
 	Renderer::setMatrix(cardTrans);
-	drawPanel(0, 0, mSide, mSide, withAlpha(card.color, (unsigned int)(card.light * 0xA0)), uiRadius());
 
 	// a dot for each player that there can be, lit up to this one
 	const float dot = std::round(mSide * 0.036f);
 	for (int i = 0; i < MAX_PLAYERS; i++)
-		drawPanel(mSide / 2.0f + (2 * i - MAX_PLAYERS + 0.5f) * dot, mSide * 0.07f, dot, dot, i <= player ? ThemeData::getMenuTheme()->Text.selectorColor : faintText(0x30), dot / 2.0f);
+		drawPanel(mSide * 0.96f - (2 * (MAX_PLAYERS - i) - 1) * dot, mSide * 0.07f - dot / 2.0f, dot, dot, i <= player ? ThemeData::getMenuTheme()->Text.selectorColor : faintText(0x30), dot / 2.0f);
 
-	mPlayer.setText(Utils::String::format(_("PLAYER %i").c_str(), player + 1));
-	mPlayer.setPosition(0, mSide * 0.13f);
-	mPlayer.render(cardTrans);
+	Renderer::enableRoundCornerStencil(0, 0, mSide, mSide, uiRadius());
+	drawTag(0, 0, mNumber.getSize().x(), mNumber.getSize().y(), ThemeData::getMenuTheme()->Text.color, uiRadius());
+	Renderer::disableStencil();
+	mNumber.setText("#" + std::to_string(player + 1));
+	mNumber.render(cardTrans);
 
-	// lit from above, as the tiles: its shadow, the light on its upper edge, and itself
-	const float edge = mSide * 0.006f;
-	renderIcon(cardTrans, 2.0f * edge, 0x00000040, 0x00000040);
-	renderIcon(cardTrans, -edge, Renderer::mixColors(card.color, 0xFFFFFFFF, 0.6f), card.color);
-	renderIcon(cardTrans, 0.0f, Renderer::mixColors(card.color, 0xFFFFFFFF, 0.12f), Renderer::mixColors(card.color, 0x000000FF, 0.28f));
+	// lit from above, as the tiles: the light on its upper edge, and itself. With something pressed, it beats in the color of that
+	const unsigned int color = Renderer::mixColors(card.color, Palette::PAD_ACTIVE.of(lightScheme()), card.light);
+	mIcon.setScale(1.0f + 0.12f * card.light);
+	renderIcon(cardTrans, -mSide * 0.006f, Renderer::mixColors(color, 0xFFFFFFFF, 0.6f), color);
+	renderIcon(cardTrans, 0.0f, Renderer::mixColors(color, 0xFFFFFFFF, 0.12f), Renderer::mixColors(color, 0x000000FF, 0.28f));
 
 	card.name->render(cardTrans);
 
@@ -366,8 +373,12 @@ std::vector<HelpPrompt> GuiPlayers::getHelpPrompts()
 	if (taken())
 		return { HelpPrompt("up/down/left/right", _("MOVE")), HelpPrompt(BUTTON_OK, _("DONE")) };
 
-	if (mCards.size() < 2)
-		return { HelpPrompt(BUTTON_BACK, _("BACK")) };
-
-	return { HelpPrompt("up/down/left/right", _("CHOOSE")), HelpPrompt(BUTTON_OK, _("MOVE")), HelpPrompt(BUTTON_BACK, _("BACK")) };
+	std::vector<HelpPrompt> prompts;
+	if (mCards.size() > 1)
+		prompts = { HelpPrompt("up/down/left/right", _("CHOOSE")), HelpPrompt(BUTTON_OK, _("MOVE")) };
+	if (!mCards.empty())
+		prompts.push_back(HelpPrompt("x", _("CONFIGURE")));
+	prompts.push_back(HelpPrompt("y", _("NEW CONTROLLER")));
+	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
+	return prompts;
 }

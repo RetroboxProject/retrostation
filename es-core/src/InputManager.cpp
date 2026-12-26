@@ -1641,16 +1641,18 @@ static bool isNamedInputDown(SDL_Joystick* joystick, InputConfig* config, const 
 bool InputManager::isReinstallChordHeld()
 {
 	const SDL_Keymod modifiers = SDL_GetModState();
-	if ((modifiers & KMOD_CTRL) && (modifiers & KMOD_SHIFT))
-		return true;
+	return ((modifiers & KMOD_CTRL) && (modifiers & KMOD_SHIFT)) || isHeld({ "pageup", "pagedown" });
+}
 
+bool InputManager::isHeld(const std::vector<const char*>& names)
+{
 	for (const auto& joystick : mJoysticks)
 	{
 		auto config = mInputConfigs.find(joystick.first);
 		if (config == mInputConfigs.end())
 			continue;
 
-		if (isNamedInputDown(joystick.second, config->second, "pageup", DEADZONE) && isNamedInputDown(joystick.second, config->second, "pagedown", DEADZONE))
+		if (std::all_of(names.cbegin(), names.cend(), [&](const char* name) { return isNamedInputDown(joystick.second, config->second, name, DEADZONE); }))
 			return true;
 	}
 

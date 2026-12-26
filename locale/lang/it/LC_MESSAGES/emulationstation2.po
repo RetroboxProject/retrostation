@@ -4356,15 +4356,17 @@ msgstr "NON DISPONIBILE CON UN GIOCO APERTO"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "ASSEGNAZIONE GIOCATORI"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Premi un pulsante qualsiasi di un controller per sapere qual è."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "GIOCATORE %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Premi L o R su un controller per sapere qual è."
 
 msgid "DONE"
 msgstr "FATTO"
+
+msgid "CONFIGURE"
+msgstr "CONFIGURA"
+
+msgid "NEW CONTROLLER"
+msgstr "NUOVO CONTROLLER"
 
 #, c-format
 msgid "%d of %d softcore points"

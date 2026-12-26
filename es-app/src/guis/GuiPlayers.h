@@ -17,7 +17,8 @@
 class MenuComponent;
 
 // Which controller is of each player: a card for each one, in the order of the players. A card is taken with A, or dragged, to change
-// its place with another one. The card of a controller lights up when anything is pressed on it, to know which one it is.
+// its place with another one. The picture of a controller lights up when anything is pressed on it, to know which one it is. The
+// one with the cursor can be mapped again, and one that is not here yet too.
 class GuiPlayers : public GuiComponent, public IJoystickChangedEvent
 {
 public:
@@ -65,8 +66,9 @@ private:
 	PageHeader mHeader;
 	PageMessage mNone; // when there are no controllers
 	TextComponent mHint;
-	TextComponent mPlayer;
+	TextComponent mNumber;
 	ImageComponent mIcon;
+	const bool mColored; // each controller has a color of its own: when it is opened with R2 held
 
 	std::vector<Card> mCards; // by player
 	int mColumns = 1;

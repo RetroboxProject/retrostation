@@ -4373,15 +4373,17 @@ msgstr "NO DISPONIBLE AMB UN JOC OBERT"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "ASSIGNACIONS DE JUGADOR"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Prem qualsevol botó d’un comandament per saber quin és."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "JUGADOR %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Prem L o R en un comandament per saber quin és."
 
 msgid "DONE"
 msgstr "FET"
+
+msgid "CONFIGURE"
+msgstr "CONFIGURAR"
+
+msgid "NEW CONTROLLER"
+msgstr "COMANDAMENT NOU"
 
 #, c-format
 msgid "%d of %d softcore points"

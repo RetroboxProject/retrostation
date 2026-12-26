@@ -4354,15 +4354,17 @@ msgstr "NON DISPOÑIBLE CUN XOGO ABERTO"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "ASIGNACIONS DE XOGADOR"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Preme calquera botón dun mando para saber cal é."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "XOGADOR %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Preme L ou R nun mando para saber cal é."
 
 msgid "DONE"
 msgstr "FEITO"
+
+msgid "CONFIGURE"
+msgstr "CONFIGURAR"
+
+msgid "NEW CONTROLLER"
+msgstr "NOVO MANDO"
 
 #, c-format
 msgid "%d of %d softcore points"

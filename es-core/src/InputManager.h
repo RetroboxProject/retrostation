@@ -81,6 +81,9 @@ public:
 	// what asks for an emulator to be updated instead of launching it (see EmulatorUpdate)
 	bool isReinstallChordHeld();
 
+	// One controller that has everything that is mapped to these names down right now
+	bool isHeld(const std::vector<const char*>& names);
+
 private:
 	InputManager();
 

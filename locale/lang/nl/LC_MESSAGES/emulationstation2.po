@@ -4382,15 +4382,17 @@ msgstr "NIET BESCHIKBAAR TERWIJL ER EEN SPEL OPEN IS"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "SPELER TOEWIJZINGEN"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Druk op een knop van een controller om te zien welke het is."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "SPELER %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Druk op L of R op een controller om te zien welke het is."
 
 msgid "DONE"
 msgstr "KLAAR"
+
+msgid "CONFIGURE"
+msgstr "CONFIGUREREN"
+
+msgid "NEW CONTROLLER"
+msgstr "NIEUWE CONTROLLER"
 
 #, c-format
 msgid "%d of %d softcore points"

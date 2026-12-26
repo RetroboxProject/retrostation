@@ -4373,16 +4373,17 @@ msgstr "INDISPONIBLE QUAND UN JEU EST OUVERT"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "AFFECTATION DES JOUEURS"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr ""
-"Appuie sur n’importe quel bouton d’une manette pour savoir laquelle c’est."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "JOUEUR %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Appuie sur L ou R d’une manette pour savoir laquelle c’est."
 
 msgid "DONE"
 msgstr "TERMINÉ"
+
+msgid "CONFIGURE"
+msgstr "CONFIGURER"
+
+msgid "NEW CONTROLLER"
+msgstr "NOUVELLE MANETTE"
 
 #, c-format
 msgid "%d of %d softcore points"

@@ -4370,15 +4370,17 @@ msgstr "NO DISPONIBLE CON UN JUEGO ABIERTO"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "ASIGNACIÓN DE MANDOS"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Pulsa cualquier botón de un mando para saber cuál es."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "JUGADOR %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Pulsa L o R en un mando para saber cuál es."
 
 msgid "DONE"
 msgstr "HECHO"
+
+msgid "CONFIGURE"
+msgstr "CONFIGURAR"
+
+msgid "NEW CONTROLLER"
+msgstr "NUEVO MANDO"
 
 #, c-format
 msgid "%d of %d softcore points"

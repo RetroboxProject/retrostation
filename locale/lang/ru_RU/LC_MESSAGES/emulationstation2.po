@@ -4346,15 +4346,17 @@ msgstr "НЕДОСТУПНО, ПОКА ОТКРЫТА ИГРА"
 msgid "PLAYER ASSIGNMENTS"
 msgstr "НАЗНАЧЕНИЯ ИГРОКА"
 
-msgid "Press any button on a controller to find out which one it is."
-msgstr "Нажми любую кнопку на геймпаде, чтобы узнать, какой это."
-
-#, c-format
-msgid "PLAYER %i"
-msgstr "ИГРОК %i"
+msgid "Press L or R on a controller to find out which one it is."
+msgstr "Нажми L или R на геймпаде, чтобы узнать, какой это."
 
 msgid "DONE"
 msgstr "ГОТОВО"
+
+msgid "CONFIGURE"
+msgstr "НАСТРОИТЬ"
+
+msgid "NEW CONTROLLER"
+msgstr "НОВЫЙ ГЕЙМПАД"
 
 #, c-format
 msgid "%d of %d softcore points"

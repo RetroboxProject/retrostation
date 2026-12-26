@@ -150,6 +150,11 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		drawContours(x, y, w, h, radius, { { -0.5f, 0.0f, color }, { 0.5f, 0.0f, color & 0xFFFFFF00 } }, true);
 }
 
+void drawTag(float x, float y, float w, float h, unsigned int color, float radius)
+{
+	drawPanel(x - radius, y - radius, radius + w, radius + h, color, radius);
+}
+
 void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius)
 {
 	Renderer::setMatrix(trans);
