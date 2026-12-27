@@ -9,7 +9,6 @@ import android.graphics.Color
 import android.os.Build
 import android.util.Log
 import android.view.KeyEvent
-import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -26,9 +25,6 @@ class StationActivity : SDLActivity() {
 
     private companion object {
         const val TAG = "RetroStation"
-
-        /** How long after a change of the bar the window is drawn again (see applyStatusBarNow). */
-        const val REDRAW_MS = 500L
 
         /** The instance that is alive (to tell a second one from a recreation, see onCreate). */
         var alive: StationActivity? = null
@@ -86,11 +82,11 @@ class StationActivity : SDLActivity() {
 
         super.onCreate(savedInstanceState)
 
-        // The surface is kept, with its last picture, while another app is in front: the way back begins with it and not with
-        // black. Before Android 14 the system always takes it away
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            mSurface?.setSurfaceLifecycle(SurfaceView.SURFACE_LIFECYCLE_FOLLOWS_ATTACHMENT)
-        }
+        // The surface has the size of the screen whatever the one of the window is. The window is smaller for a moment on the way
+        // back (the lock screen and the other apps have their bars), and Android throws away the frames that do not have the size
+        // that it expects then ("rejecting buffer", in the log of BLASTBufferQueue): the screen could stay black.
+        val screen = windowManager.maximumWindowMetrics.bounds
+        mSurface?.holder?.setFixedSize(maxOf(screen.width(), screen.height()), minOf(screen.width(), screen.height()))
         KeepAliveService.start(this)
         Bridge.attachActivity(this)
         WidgetHost.attach(this)
@@ -127,11 +123,6 @@ class StationActivity : SDLActivity() {
 
     private fun applyStatusBarNow() {
         val w = window ?: return
-
-        // Android shows the surface that SDL draws on with a frame of this window. The window itself never changes, so if that
-        // frame is lost when the app comes back there is no other one and the screen stays black. This is called on every way
-        // back (see StatusBar::onForeground): one more frame is asked for once all has settled.
-        w.decorView.postInvalidateDelayed(REDRAW_MS)
 
         if (barVisible) {
             // SDL hides the bars again some seconds after they show up while it thinks it is in fullscreen mode: it is told not

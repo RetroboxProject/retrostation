@@ -1080,15 +1080,13 @@ int main(int argc, char* argv[])
 				if (event.type == SDL_APP_DIDENTERFOREGROUND)
 				{
 					leftAt = 0;
+					LOG(LogInfo) << "ES is in front again";
 
 					// The window of ES draws only black while it has no focus. The system tells it when the focus comes
 					// back, but not when the app that had it dies while this one comes forward (an emulator that is
 					// closed from itself): the screen would stay black. Being in front, ES has the focus.
 					if (!WindowFocus::hasFocus())
-					{
-						LOG(LogInfo) << "ES is in front again but its window never got the focus back: taking it";
 						WindowFocus::setFocus(true);
-					}
 
 					StatusBar::onForeground();
 					Settings::setSystemAnimationsOff(AndroidBridge::animationsOff());
