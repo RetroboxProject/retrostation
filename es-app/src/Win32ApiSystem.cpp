@@ -666,13 +666,6 @@ std::string Win32ApiSystem::getFreeSpaceUserInfo()
   return getFreeSpaceInfo(Paths::getUserEmulationStationPath()[0] + std::string(":"));
 }
 
-std::string Win32ApiSystem::getFreeSpaceSystemInfo() 
-{	
-	TCHAR winDir[MAX_PATH];
-	GetWindowsDirectory(winDir, MAX_PATH);
-	return getFreeSpaceInfo(winDir[0] + std::string(":"));
-}
-
 std::string Win32ApiSystem::getFreeSpaceInfo(const std::string drive)
 {
 	LOG(LogDebug) << "ApiSystem::getFreeSpaceInfo";

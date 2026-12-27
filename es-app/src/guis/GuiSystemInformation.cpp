@@ -38,18 +38,11 @@ GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<Sys
 #endif
 	addWithLabel(_("USER DISK USAGE"), std::make_shared<TextComponent>(window, ApiSystem::getInstance()->getFreeSpaceUserInfo(), font, warning ? 0xFF0000FF : color));
 
-	const std::string systemDisk = ApiSystem::getInstance()->getFreeSpaceSystemInfo();
-	if (!systemDisk.empty())
-		addWithLabel(_("SYSTEM DISK USAGE"), std::make_shared<TextComponent>(window, systemDisk, font, color));
-
-	#ifndef WIN32
-		std::string path = "/media";
-		for (const auto & entry : Utils::FileSystem::getDirContent(path)) {
-			if (entry != "/media/SHARE" && entry != "/media/BATOCERA") {
-				addWithLabel(_("DISK USAGE") + " " + entry, std::make_shared<TextComponent>(window, ApiSystem::getInstance()->getFreeSpaceInfo(entry), font, warning ? 0xFF0000FF : color));
-			}
-		}
-	#endif
+	for (const std::string& disk : ApiSystem::getOtherDisks())
+	{
+		const std::string label = disk == "/" ? _("SYSTEM DISK USAGE") : _("DISK USAGE") + " " + Utils::FileSystem::getFileName(disk);
+		addWithLabel(label, std::make_shared<TextComponent>(window, ApiSystem::getInstance()->getFreeSpaceInfo(disk), font, color));
+	}
 
 	std::vector<std::string> infos = ApiSystem::getInstance()->getSystemInformations();
 	if (infos.size() > 0)

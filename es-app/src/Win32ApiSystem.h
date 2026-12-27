@@ -18,7 +18,6 @@ public:
 	unsigned long getFreeSpaceGB(std::string mountpoint) override;
 	std::string getFreeSpaceInfo(const std::string dir);
 	std::string getFreeSpaceUserInfo() override;
-	std::string getFreeSpaceSystemInfo() override;	
 	std::vector<std::string> getVideoModes(const std::string output = "") override;
 
 	void setReadyFlag(bool ready = true) override;

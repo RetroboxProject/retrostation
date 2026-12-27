@@ -40,6 +40,10 @@
 #include <rapidjson/rapidjson.h>
 #include <rapidjson/pointer.h>
 
+#if defined(__linux__) && !defined(__ANDROID__)
+#include <mntent.h>
+#endif
+
 #if WIN32
 #include <Windows.h>
 #define popen _popen
@@ -142,9 +146,49 @@ std::string ApiSystem::getFreeSpaceUserInfo()
 	return getFreeSpaceInfo(Paths::getRootPath());
 }
 
-std::string ApiSystem::getFreeSpaceSystemInfo()
+std::vector<std::string> ApiSystem::getOtherDisks()
 {
-	return getFreeSpaceInfo("/boot");
+	std::vector<std::string> disks;
+
+#if defined(__linux__) && !defined(__ANDROID__)
+	FILE* mounts = setmntent("/proc/self/mounts", "r");
+	if (mounts == nullptr)
+		return disks;
+
+	const std::string games = Utils::FileSystem::getCanonicalPath(Paths::getRootPath()) + "/";
+	std::string gamesDevice;
+	size_t closest = 0;
+	std::vector<std::pair<std::string, std::string>> found; // the device, and where it is
+
+	while (const mntent* mount = getmntent(mounts))
+	{
+		const std::string device = mount->mnt_fsname, path = mount->mnt_dir;
+
+		// the one with the games is the innermost that has their folder
+		if (path.size() >= closest && Utils::String::startsWith(games, path == "/" ? path : path + "/"))
+		{
+			closest = path.size();
+			gamesDevice = device;
+		}
+
+		// not the ones of the startup, nor the images of snap
+		if (!Utils::String::startsWith(device, "/dev/") || Utils::String::startsWith(device, "/dev/loop") ||
+			Utils::String::startsWith(path, "/boot") || Utils::String::startsWith(path, "/efi"))
+			continue;
+
+		// (the parts of a btrfs disk are mounted one by one, and so are the folders of a container)
+		if (std::none_of(found.begin(), found.end(), [&device](const std::pair<std::string, std::string>& other) { return other.first == device; }))
+			found.push_back({ device, path });
+	}
+
+	endmntent(mounts);
+
+	for (const auto& disk : found)
+		if (disk.first != gamesDevice)
+			disks.push_back(disk.second);
+#endif
+
+	return disks;
 }
 
 std::string ApiSystem::getFreeSpaceInfo(const std::string mountpoint)

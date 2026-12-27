@@ -200,7 +200,8 @@ public:
     virtual unsigned long getFreeSpaceGB(std::string mountpoint);
 
     virtual std::string getFreeSpaceUserInfo();
-    virtual std::string getFreeSpaceSystemInfo();
+    // Where the other disks that are mounted are, each once: "/" (when the games are not in it) and the ones of the user
+    static std::vector<std::string> getOtherDisks();
     std::string getFreeSpaceInfo(const std::string mountpoint);
 
     bool isFreeSpaceLimit();
