@@ -8,7 +8,7 @@ class Window;
 //
 // On Android the app updates itself (see ContentInstaller), from the releases of GitHub. In a session of Retrobox, where it is all
 // there is of the machine, retrobox-console-settings says what is pending, and the task screen (see TaskView) updates it. On a
-// desktop there is nothing here: Retrobox's packages come with the updates of the system.
+// desktop it is the same with Retrobox alone, and `retrobox --update`.
 namespace SystemUpdate
 {
 	// Whether new versions are looked for here

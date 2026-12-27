@@ -63,10 +63,15 @@
 
 // Retrobox keeps its scripts in its own tree, not in /usr/bin: retrobox-core
 // exports RETROBOX_ROOTDIR (and installs to /opt/retrobox by default).
-std::string retroboxScript(const std::string& name)
+static std::string retroboxRoot()
 {
 	const char* root = getenv("RETROBOX_ROOTDIR");
-	return std::string(root != nullptr && *root != '\0' ? root : "/opt/retrobox") + "/bin/" + name;
+	return root != nullptr && *root != '\0' ? root : "/opt/retrobox";
+}
+
+std::string retroboxScript(const std::string& name)
+{
+	return retroboxRoot() + "/bin/" + name;
 }
 
 // The 7-Zip command line tool goes by different names: 7zr (p7zip, 7zip in Debian),
@@ -2172,7 +2177,7 @@ std::pair<std::string, int> ApiSystem::executeScript(const std::string command, 
 		return std::pair<std::string, int>("Error starting command : " + command, -1);
 	}
 
-	char line[1024];
+	char line[1024] = "";
 	while (fgets(line, 1024, pipe))
 	{
 		strtok(line, "\n");
@@ -2798,16 +2803,32 @@ std::pair<std::string, int> ApiSystem::setSystemKeyboard(const std::string& layo
 	return executeScript(getRetroboxSystemCommand() + " keyboard set \"" + layout + "\" \"" + variant + "\"", nullptr);
 }
 
-std::vector<std::string> ApiSystem::getPendingPackages(bool refresh)
+// (what install.sh leaves: a checkout, or what comes in a package, has none)
+bool ApiSystem::hasRetroboxInstaller()
 {
-	if (!hasConsoleSettings())
-		return {};
-	return executeEnumerationScript(getRetroboxSystemCommand() + " update pending" + (refresh ? " --refresh" : "") + " 2>/dev/null");
+	return Utils::FileSystem::exists(retroboxRoot() + "/.install-manifest");
 }
 
-std::vector<std::string> ApiSystem::getSystemUpdateCommand()
+bool ApiSystem::getPendingPackages(std::vector<std::string>& pending, bool refresh)
 {
-	if (!hasConsoleSettings() || executeScript(getRetroboxSystemCommand() + " update available", nullptr).second != 0)
+	const std::string command = hasConsoleSettings() ?
+		getRetroboxSystemCommand() + " update pending" + (refresh ? " --refresh" : "") :
+		"\"" + retroboxScript("retrobox") + "\" --update check" + (allowsPrereleases() ? " prerelease" : "");
+
+	return executeScript(command + " 2>/dev/null", [&pending](const std::string line) { pending.push_back(line); }).second == 0;
+}
+
+std::vector<std::string> ApiSystem::getUpdateCommand()
+{
+	if (!hasConsoleSettings())
+	{
+		std::vector<std::string> command = { retroboxScript("retrobox"), "--update" };
+		if (allowsPrereleases())
+			command.push_back("prerelease");
+		return command;
+	}
+
+	if (executeScript(getRetroboxSystemCommand() + " update available", nullptr).second != 0)
 		return {};
 
 	std::vector<std::string> command = { Settings::getInstance()->getString("RetroboxSystemSettings"), "update", "run" };

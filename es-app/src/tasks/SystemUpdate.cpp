@@ -10,6 +10,7 @@
 #include "Window.h"
 #include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
+#include "utils/Platform.h"
 #include "utils/StringUtil.h"
 #include "views/TaskView.h"
 #include "views/ViewController.h"
@@ -109,15 +110,16 @@ namespace
 		return news;
 	}
 #else
-	// All of it is of the machine, Retrobox's packages too (see retrobox-console-settings). With refresh it is what there is right
-	// now, else what it knew today
+	// Retrobox's parts and, on a console, the packages of the machine. With refresh it is what there is right now, else what it knew
+	// today
 	News readNews(bool refresh)
 	{
 		News news;
-		for (const std::string& line : ApiSystem::getInstance()->getPendingPackages(refresh))
+		std::vector<std::string> pending;
+		news.read = ApiSystem::getInstance()->getPendingPackages(pending, refresh);
+		for (const std::string& line : pending)
 		{
 			LOG(LogInfo) << "SystemUpdate: pending: " << line;
-			news.read = true;
 
 			const std::vector<std::string> words = Utils::String::split(line, ' ');
 			if (words.size() == 4 && words[2] == ">") // retrobox-core 0.10 > 0.11
@@ -132,6 +134,10 @@ namespace
 	// ---------------------------------------------------------------------------------------------
 	// the update
 
+#ifndef __ANDROID__
+	std::string withRetrobox(const std::string& text) { return Utils::String::replace(text, "%s", "RETROBOX"); }
+#endif
+
 	void start(Window* window)
 	{
 #ifdef __ANDROID__
@@ -139,10 +145,22 @@ namespace
 #else
 		TaskView::Options options;
 		options.label = "Retrobox";
-		options.command = ApiSystem::getInstance()->getSystemUpdateCommand();
+		options.command = ApiSystem::getInstance()->getUpdateCommand();
 		options.log = TaskProcess::logPath("update");
 		options.confirmed = true;
-		options.update = true;
+		options.update = ApiSystem::getInstance()->hasConsoleSettings();
+		if (!options.update)
+		{
+			options.title = _("UPDATES");
+			options.doing = withRetrobox(_("UPDATING %s"));
+			options.failed = withRetrobox(_("COULD NOT UPDATE %s"));
+			options.onClose = [window](int status)
+			{
+				if (status == TaskView::EXIT_INSTALLED)
+					window->pushGui(new GuiMsgBox(window, _("Retrobox is up to date. Do you want to restart it now, to use what changed?"),
+						_("YES"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::RESTART); }, _("NOT NOW"), nullptr, ICON_INFORMATION));
+			};
+		}
 		ViewController::get()->openTask(options);
 #endif
 	}
@@ -161,7 +179,7 @@ namespace
 	void offer(Window* window, const std::string& text, const std::string& yes)
 	{
 #ifndef __ANDROID__
-		if (ApiSystem::getInstance()->getSystemUpdateCommand().empty()) // (it was installed in some other way, and is updated in the same one)
+		if (ApiSystem::getInstance()->getUpdateCommand().empty()) // (it was installed in some other way, and is updated in the same one)
 		{
 			window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, ICON_INFORMATION));
 			return;
@@ -176,7 +194,7 @@ bool SystemUpdate::available()
 #ifdef __ANDROID__
 	return true;
 #else
-	return ApiSystem::getInstance()->hasConsoleSettings();
+	return ApiSystem::getInstance()->hasConsoleSettings() || ApiSystem::getInstance()->hasRetroboxInstaller();
 #endif
 }
 
@@ -194,7 +212,9 @@ void SystemUpdate::check(Window* window)
 #ifdef __ANDROID__
 				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
 #else
-				// (the machine's own updater can bring something else: nx-debian's)
+			if (!ApiSystem::getInstance()->hasConsoleSettings())
+				window->pushGui(new GuiMsgBox(window, withRetrobox(_("%s IS UP TO DATE")), _("OK"), nullptr, ICON_INFORMATION));
+			else // (the machine's own updater can bring something else: nx-debian's)
 				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
 #endif
 		}));

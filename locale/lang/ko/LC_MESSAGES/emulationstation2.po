@@ -5288,6 +5288,9 @@ msgstr ""
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr ""
 
+msgid "Retrobox is up to date. Do you want to restart it now, to use what changed?"
+msgstr ""
+
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr ""
 

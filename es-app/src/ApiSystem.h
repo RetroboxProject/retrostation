@@ -410,10 +410,13 @@ public:
 	std::vector<std::string> getSystemLanguages();
 	std::string getSystemLanguage();
 	std::pair<std::string, int> setSystemLanguage(const std::string& language);
-	// retrobox: console mode's updates, of all of the machine: what is pending (see retrobox-update --pending), asking for it now or
-	// with what it knew today, and the command that updates (none when it cannot)
-	std::vector<std::string> getPendingPackages(bool refresh);
-	std::vector<std::string> getSystemUpdateCommand();
+	// retrobox: whether it was installed with its installer, which can update it
+	bool hasRetroboxInstaller();
+	// retrobox: the updates. In console mode they are of all of the machine (see retrobox-update --pending; without refresh it is
+	// what it knew today); on a desktop, Retrobox's. What is pending (false if it could not be asked), and the command that updates
+	// (none when it cannot)
+	bool getPendingPackages(std::vector<std::string>& pending, bool refresh);
+	std::vector<std::string> getUpdateCommand();
 	// retrobox: whether the updates bring the pre-releases too. On a console the machine knows it (Retrobox's apt repository of the
 	// pre-releases is there or not); elsewhere it is a setting
 	bool allowsPrereleases();

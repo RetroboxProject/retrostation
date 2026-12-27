@@ -5394,6 +5394,9 @@ msgstr "EGUNERAKETAK BILATZEN"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "EZIN IZAN DIRA BERTSIOAK IRAKURRI. SAIATU GEROAGO"
 
+msgid "Retrobox is up to date. Do you want to restart it now, to use what changed?"
+msgstr "Retrobox eguneratuta dago. Orain berrabiarazi nahi duzu, aldatu dena erabiltzeko?"
+
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox eguneratuta dago. Sistemaren gainerakoa eguneratu nahi duzu?"
 

@@ -5399,6 +5399,9 @@ msgstr "RECHERCHE DE MISES À JOUR"
 msgid "THE RELEASES COULD NOT BE READ. TRY AGAIN LATER"
 msgstr "IMPOSSIBLE DE LIRE LES VERSIONS. RÉESSAIE PLUS TARD"
 
+msgid "Retrobox is up to date. Do you want to restart it now, to use what changed?"
+msgstr "Retrobox est à jour. Veux-tu le redémarrer maintenant, pour utiliser ce qui a changé ?"
+
 msgid "Retrobox is up to date. Do you want to update the rest of the system?"
 msgstr "Retrobox est à jour. Veux-tu mettre à jour le reste du système ?"
 
