@@ -47,12 +47,6 @@ namespace
 	std::set<std::string> sForgotten; // the components whose pictures and tile were taken away (once is enough)
 	std::set<std::string> sKnown; // the components of the last run that were installed: what is not there now is looked for
 
-	// "com.example/.Main" -> "com.example"
-	std::string packageOf(const std::string& component)
-	{
-		return component.substr(0, component.find('/'));
-	}
-
 	// "com.example/.Main" -> "/android-apps/com.example~.Main": a path is not allowed a slash inside a name
 	std::string pathOf(const std::string& component)
 	{
@@ -268,10 +262,11 @@ namespace AndroidApps
 
 	void update()
 	{
-		if (sSystem == nullptr || sIcons.finished() == sIconsSeen)
+		const int current = version();
+		if (sSystem == nullptr || current == -1 || (current == sVersion && sIcons.finished() == sIconsSeen))
 			return;
 
-		// icons were made: the apps get them, and what shows the apps draws them again
+		// icons were made, or the apps are not the same: what shows them draws them again
 		refresh();
 		HomeView::invalidate(false);
 		AppsView::invalidate();
@@ -485,20 +480,27 @@ namespace AndroidApps
 		AppsView::invalidate();
 	}
 
+	// A screen of Android about an app, that is in the drawer or is a game
+	static bool openScreen(const std::string& command, const FileData* file)
+	{
+		const std::string component = isMarkedGame(file) ? componentOfMarked(file) : componentOf(file);
+		if (component.empty())
+			return false;
+
+		system(); // (from now on the apps are watched, even if the drawer was never open: this one may be uninstalled there)
+
+		LOG(LogInfo) << "AndroidApps: " << command << " " << component;
+		return AndroidBridge::run(command + " " + component) == 0;
+	}
+
 	bool showInfo(const FileData* file)
 	{
-		const std::string component = componentOf(file);
-		return !component.empty() && AndroidBridge::run("android-app-info " + component) == 0;
+		return openScreen("android-app-info", file);
 	}
 
 	bool uninstall(const FileData* file)
 	{
-		const std::string component = componentOf(file);
-		if (component.empty())
-			return false;
-
-		LOG(LogInfo) << "AndroidApps: asking to uninstall " << packageOf(component);
-		return AndroidBridge::run("android-uninstall " + component) == 0;
+		return openScreen("android-uninstall", file);
 	}
 }
 

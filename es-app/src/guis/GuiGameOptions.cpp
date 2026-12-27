@@ -72,10 +72,13 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	const bool isApp = AppsView::isApp(game);
 
 	// an app of the phone is not a file that can be deleted: it is uninstalled (below)
+	// (and one that is marked as a game is taken out of the games, or uninstalled)
 #ifdef __ANDROID__
 	const bool isInstalledApp = isApp && !AndroidApps::componentOf(game).empty();
+	const bool isMarkedApp = AndroidApps::isMarkedGame(game);
 #else
 	const bool isInstalledApp = false;
+	const bool isMarkedApp = false;
 #endif
 	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::homeEnabled();
 	if (hasInfo)
@@ -174,18 +177,10 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		if (!UIModeController::getInstance()->isUIModeFull() || isInstalledApp)
 			return;
 
-#ifdef __ANDROID__
-		const bool isMarkedApp = AndroidApps::isMarkedGame(game);
-#else
-		const bool isMarkedApp = false;
-#endif
 		mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp, isMarkedApp]
 		{
-			if (GameSession::isRunningGame(game))
-			{
-				mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
+			if (warnIfRunning(game))
 				return;
-			}
 
 			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : isApp ? _("This will delete the app and its pictures!\nAre you sure?") : _("This will delete the actual game file(s)!\nAre you sure?"), _("YES"),
 				[this, game]
@@ -195,6 +190,44 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			},
 				_("NO"), nullptr));
 		}, isMarkedApp ? ":/icons/arrow-go-back-line.svg" : ":/icons/delete-bin-fill.svg");
+	};
+
+	// The settings of Android about the app
+	const auto addAppInfo = [&]
+	{
+#ifdef __ANDROID__
+		if (!UIModeController::getInstance()->isUIModeFull() || (!isInstalledApp && !isMarkedApp))
+			return;
+
+		mMenu.addEntry(_("APP INFO"), false, [this, game]
+		{
+			if (!AndroidApps::showInfo(game))
+				mWindow->pushGui(new GuiMsgBox(mWindow, _("THE INFO OF THE APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+			else
+				close();
+		}, isMarkedApp ? ":/icons/smartphone-fill.svg" : ":/icons/information-fill.svg"); // (a game has its own info too)
+#endif
+	};
+
+	// Android asks the user in its own dialog; when the app is gone the list of apps changes, and its pictures, its tile and
+	// the game made of it are taken away (see AndroidApps::refresh)
+	const auto addUninstall = [&]
+	{
+#ifdef __ANDROID__
+		if (!UIModeController::getInstance()->isUIModeFull() || (!isInstalledApp && !isMarkedApp))
+			return;
+
+		mMenu.addEntry(_("UNINSTALL APP"), false, [this, game]
+		{
+			if (warnIfRunning(game))
+				return;
+
+			if (!AndroidApps::uninstall(game))
+				mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE UNINSTALLED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
+			else
+				close();
+		}, ":/icons/delete-bin-fill.svg");
+#endif
 	};
 
 	if (game->getType() == GAME)
@@ -314,7 +347,11 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			}, ":/icons/download-2-fill.svg");
 		}
 		else if (!isApp)
+		{
+			addAppInfo();
 			addDeletion();
+			addUninstall();
+		}
 	}
 
 	if (hasZaparoo || (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::NFC) && ApiSystem::getInstance()->nfc_is_available())) {
@@ -525,18 +562,11 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 		if (isApp)
 		{
+			addAppInfo();
+
 #ifdef __ANDROID__
 			if (isInstalledApp)
 			{
-				// the settings of the system about the app
-				mMenu.addEntry(_("APP INFO"), false, [this, game]
-				{
-					if (!AndroidApps::showInfo(game))
-						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE INFO OF THE APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
-					else
-						close();
-				}, ":/icons/information-fill.svg");
-
 				// the app becomes a game of the library (system "androidapps") and leaves the drawer; to bring it back, the
 				// game is deleted from its list (that does not uninstall it)
 				mMenu.addEntry(_("MARK AS GAME"), false, [this, game]
@@ -559,26 +589,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				close();
 			}, game->getHidden() ? ":/icons/eye-fill.svg" : ":/icons/eye-off-fill.svg");
 
-#ifdef __ANDROID__
-			if (isInstalledApp)
-			{
-				// Android asks the user in its own dialog; when the app is gone the list of apps changes and its
-				// pictures and its tile are taken away (see AndroidApps::refresh)
-				mMenu.addEntry(_("UNINSTALL APP"), false, [this, game]
-				{
-					if (GameSession::isRunningGame(game))
-					{
-						mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS APP IS RUNNING"), _("OK"), nullptr));
-						return;
-					}
-
-					if (!AndroidApps::uninstall(game))
-						mWindow->pushGui(new GuiMsgBox(mWindow, _("THE APP COULD NOT BE UNINSTALLED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
-					else
-						close();
-				}, ":/icons/delete-bin-fill.svg");
-			}
-#endif
+			addUninstall();
 			addDeletion();
 		}
 	}
@@ -619,6 +630,15 @@ std::string GuiGameOptions::getCustomCollectionName()
 	}
 
 	return editingSystem;
+}
+
+bool GuiGameOptions::warnIfRunning(FileData* file)
+{
+	if (!GameSession::isRunningGame(file))
+		return false;
+
+	mWindow->pushGui(new GuiMsgBox(mWindow, GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+	return true;
 }
 
 void GuiGameOptions::deleteGame(FileData* file)
@@ -690,13 +710,8 @@ void GuiGameOptions::openMetaDataEd()
 		auto sourceFile = file->getSourceFileData();
 		deleteBtnFunc = [this, sourceFile]
 		{
-			if (GameSession::isRunningGame(sourceFile))
-			{
-				mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
-				return;
-			}
-
-			GuiGameOptions::deleteGame(sourceFile);
+			if (!warnIfRunning(sourceFile))
+				deleteGame(sourceFile);
 		};
 	}
 

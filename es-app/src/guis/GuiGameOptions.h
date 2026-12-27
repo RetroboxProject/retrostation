@@ -29,6 +29,9 @@ private:
 	inline void addSaveFunc(const std::function<void()>& func) { mSaveFuncs.push_back(func); };		
 	void openMetaDataEd();
 
+	// The game is open: it says so, and returns true
+	bool warnIfRunning(FileData* file);
+
 	std::string getCustomCollectionName();
 	void deleteCollection();
 

@@ -33,8 +33,8 @@ namespace AndroidApps
 	// Changes when an app is installed, removed or changed
 	int version();
 
-	// Every frame: the icons are made in the background, and when some are ready the views that show them are
-	// told to draw them
+	// Every frame: the icons are made in the background, and when some are ready, or an app was installed or removed, the
+	// views that show them are told to draw them
 	void update();
 
 	// The wallpaper of the system, as an image file: empty until it has been exported (it is asked for in the
@@ -78,12 +78,14 @@ namespace AndroidApps
 	// A game of the system was taken out of the list: its icon goes, and the app is in the drawer again
 	void onMarkedDeleted(FileData* game);
 
+	// ---- both the apps of the drawer and the ones that are games ----
+
 	// The settings of the system about the app (permissions, storage, force stop...). False when they did not open.
 	bool showInfo(const FileData* file);
 
 	// Asks the system to uninstall the app: its own dialog asks the user, and what happens is known when the list of
-	// apps changes (refresh() then takes away the pictures and the tile of an app that is gone). False when the
-	// dialog did not open.
+	// apps changes (refresh() then takes away the pictures, the tile and the game of an app that is gone). False when
+	// the dialog did not open.
 	bool uninstall(const FileData* file);
 }
 
