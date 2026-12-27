@@ -51,9 +51,11 @@ XBOX = {
     "north": ("Y", "#f2b92c"),
 }
 XBOX_BUTTON, XBOX_LIGHT = "#979ca3", "#8ee02a"  # as the one of the Xbox 360
+XBOX_ONE = {"south": "#6ed04a", "east": "#f5564f", "west": "#4fa3ff", "north": "#ffc935"}
+XBOX_ONE_LOGO, XBOX_ONE_PRESSED = "#16ab2a", "#1fd834"
 PLAYSTATION = {"south": "#86a9ee", "east": "#f0625d", "west": "#e58fc6", "north": "#45c9ae"}
-PLAYSTATION_BUTTON = "#3e3f46"
 PLAYSTATION_PRESSED = "#1f8fff"  # read over the button, and over light and dark screens
+DARK_BUTTON = "#3e3f46"  # of the sets in color that have every glyph
 ON_COLOR, ON_LIGHT_COLOR = "#ffffff", "#2b2b2b"  # the letter over a color
 
 
@@ -270,11 +272,11 @@ def button(name, body, symbol, width=SIZE, color=None, ink=ON_COLOR):
         write(name, (body, color), (symbol, ink), width=width)
 
 
-def pressed(name, shapes, which, width=SIZE, color=None):
+def pressed(name, shapes, which, width=SIZE, color=None, lit_color=PLAYSTATION_PRESSED):
     """Some shapes, of which the ones that are pressed stand out from the rest."""
     rest = [shape for i, shape in enumerate(shapes) if i not in which]
     lit = union(*[shapes[i] for i in which])
-    layers = [lit if color is None else (lit, PLAYSTATION_PRESSED)]
+    layers = [lit if color is None else (lit, lit_color)]
     if rest:
         layers.insert(0, (union(*rest), "#fff", FAINT) if color is None else (union(*rest), color))
     write(name, *layers, width=width)
@@ -294,26 +296,27 @@ DIRECTIONS = {
 }  # clockwise from the top
 
 
-def directions():
-    """One solid cross, that is not taken for four buttons when it is small. It has a line sunk
-    along each arm, as the ones of a Nintendo DS or a Wii."""
+def directions(folder, mark, color=None, lit_color=None):
+    """One solid cross, that is not taken for four buttons when it is small, with a mark sunk in
+    each arm."""
     width = 8.2
     left = MIDDLE - width / 2
-    groove = box(MIDDLE - 0.8, 2.3, 1.6, 4.0, (0.8,) * 4)
     upright = box(left, 0, width, SIZE, (2.0,) * 4)
     cross = union(upright, turned(upright, 90))
-    cross = cut(cross, *[turned(groove, 90 * i) for i in range(4)])
-    arm = cut(upright, box(0, left, SIZE, SIZE, (0,) * 4), groove)
+    cross = cut(cross, *[turned(mark, 90 * i) for i in range(4)])
+    arm = cut(upright, box(0, left, SIZE, SIZE, (0,) * 4), mark)
     middle = box(left, left, width, width, (0,) * 4)
     for name, which in DIRECTIONS.items():
         lit = union(*[turned(arm, 90 * i) for i in which])
         if len(which) == 4:
-            write(f"dpad_{name}", cut(cross, circle(radius=1.9)))
+            whole = cut(cross, circle(radius=1.9))
+            write(f"{folder}dpad_{name}", (whole, lit_color or "#fff"))
             continue
 
         if len(which) == 2:
             lit = union(lit, middle)
-        write(f"dpad_{name}", (cut(cross, lit), "#fff", FAINT), lit)
+        rest = (cut(cross, lit), "#fff", FAINT) if color is None else (cross, color)
+        write(f"{folder}dpad_{name}", rest, (lit, lit_color or "#fff"))
 
 
 def playstation_directions(folder, color=None):
@@ -393,7 +396,8 @@ def keys(folder, nunito, color=None):
 
 def common(nunito):
     """The glyphs that no set has, or that every set shares."""
-    directions()
+    # (a line along each arm, as the ones of a Nintendo DS or a Wii)
+    directions("", box(MIDDLE - 0.8, 2.3, 1.6, 4.0, (0.8,) * 4))
     positions()
     sticks()
     shoulders("", nunito, ("L", "R", "L2", "R2"))
@@ -405,7 +409,9 @@ def common(nunito):
 
 
 def letter_sets(nunito, sans):
-    """The controllers that have letters: Super Nintendo and Xbox."""
+    """The controllers that have letters: Super Nintendo and Xbox. The one of the Xbox One has every
+    glyph, over a dark grey."""
+    one = "xbox_one_color/"
     for face in FACES:
         char, color = SNES[face]
         write(f"snes_mono/buttons_{face}", cut(circle(), nunito.text(char, 11.4)[0]))
@@ -414,21 +420,32 @@ def letter_sets(nunito, sans):
         char, color = XBOX[face]
         write(f"xbox_mono/buttons_{face}", cut(circle(), sans.text(char, 11.4)[0]))
         colored_letter(f"xbox_color/buttons_{face}", sans, char, color)
+        letter, _ = sans.text(char, 11.4)
+        button(f"{one}buttons_{face}", circle(), letter, SIZE, DARK_BUTTON, XBOX_ONE[face])
 
     # (the logo is the whole button, that is lit through it)
     logo = picture(LOGOS / "xbox.svg")
     write("xbox_mono/button_hotkey", logo)
     write("xbox_color/button_hotkey", (circle(radius=11.6), XBOX_LIGHT), (logo, XBOX_BUTTON))
-    shoulders("xbox_mono/", sans, ("LB", "RB", "LT", "RT"))
-    write(
-        "xbox_mono/button_start",
-        cut(circle(), *(line((7.2, y), (16.8, y)) for y in (7.6, 12, 16.4))),
-    )
+    write(f"{one}button_hotkey", (circle(radius=11.6), ON_COLOR), (logo, XBOX_ONE_LOGO))
+
+    lines = union(*(line((7.2, y), (16.8, y)) for y in (7.6, 12, 16.4)))
     front = box(9.6, 9.6, 8.4, 8.4, (2,) * 4)
     back = cut(
         outline(box(6.9, 6.9, 6.6, 6.6, (1.2,) * 4), 1.8), box(8.2, 8.2, 11.2, 11.2, (3,) * 4)
     )
-    write("xbox_mono/button_select", cut(circle(), front, back))
+    point = polygon([(MIDDLE, 2.2), (MIDDLE + 2.5, 6.2), (MIDDLE - 2.5, 6.2)], 0.4)
+    for folder, color, lit_color in (
+        ("xbox_mono/", None, None),
+        (one, DARK_BUTTON, XBOX_ONE_PRESSED),
+    ):
+        shoulders(folder, sans, ("LB", "RB", "LT", "RT"), color)
+        button(f"{folder}button_start", circle(), lines, color=color)
+        button(f"{folder}button_select", circle(), union(front, back), color=color)
+        directions(folder, point, color, lit_color)
+
+    sticks(one, DARK_BUTTON)
+    keys(one, sans, DARK_BUTTON)
 
 
 def colored_letter(name, font, char, color):
@@ -458,7 +475,7 @@ def playstation(nunito):
         ("start", polygon(start, 1.7), 20),
         ("select", box(0, 5.4, 24, 13.2, (2.8,) * 4), SIZE),
     )
-    for folder, color in (("playstation_mono/", None), ("playstation_color/", PLAYSTATION_BUTTON)):
+    for folder, color in (("playstation_mono/", None), ("playstation_color/", DARK_BUTTON)):
         for face, symbol in symbols.items():
             button(f"{folder}buttons_{face}", circle(), symbol, SIZE, color, PLAYSTATION[face])
         logo = picture(LOGOS / "playstation.svg", 0.7)
@@ -468,8 +485,8 @@ def playstation(nunito):
         for name, body, width in menu_buttons:
             write(f"{folder}button_{name}", (body, color or "#fff"), width=width)
 
-    sticks("playstation_color/", PLAYSTATION_BUTTON)
-    keys("playstation_color/", nunito, PLAYSTATION_BUTTON)
+    sticks("playstation_color/", DARK_BUTTON)
+    keys("playstation_color/", nunito, DARK_BUTTON)
 
 
 def arcade():
