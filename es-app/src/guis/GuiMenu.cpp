@@ -482,7 +482,7 @@ void GuiMenu::addHomeEntry(MenuComponent& menu, Window* window)
 
 	// (when the menu that has it is not running it any more, as it goes away)
 	menu.addGroup(_("HOME"));
-	menu.addEntry(_("GO TO HOME"), false, [window] { window->postToUiThread([] { ViewController::get()->goHomeFromSystem(false); }); }, ":/icons/home-4-fill.svg");
+	menu.addEntry(_("GO TO HOME"), false, [window] { window->postToUiThread([] { ViewController::get()->goHomeFromSystem(false); }); }, ":/icons/retrobox-home.svg");
 }
 
 // `reopen` shows the menu again when one of them changes it (the song)

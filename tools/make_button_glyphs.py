@@ -409,12 +409,13 @@ def common(nunito):
 
 
 def letter_sets(nunito, sans):
-    """The controllers that have letters: Super Nintendo and Xbox. The one of the Xbox One has every
-    glyph, over a dark grey."""
+    """The controllers that have letters: Super Nintendo, Switch and Xbox. The one of the Switch only
+    has other Start and Select, and the one of the Xbox One has every glyph, over a dark grey."""
     one = "xbox_one_color/"
     for face in FACES:
         char, color = SNES[face]
-        write(f"snes_mono/buttons_{face}", cut(circle(), nunito.text(char, 11.4)[0]))
+        for folder in ("snes_mono", "switch_mono"):
+            write(f"{folder}/buttons_{face}", cut(circle(), nunito.text(char, 11.4)[0]))
         colored_letter(f"snes_color/buttons_{face}", nunito, char, color)
         colored_letter(f"snes_usa_color/buttons_{face}", nunito, char, SNES_USA[face])
         char, color = XBOX[face]
@@ -422,6 +423,10 @@ def letter_sets(nunito, sans):
         colored_letter(f"xbox_color/buttons_{face}", sans, char, color)
         letter, _ = sans.text(char, 11.4)
         button(f"{one}buttons_{face}", circle(), letter, SIZE, DARK_BUTTON, XBOX_ONE[face])
+
+    minus = line((6.4, MIDDLE), (17.6, MIDDLE))
+    button("switch_mono/button_select", circle(), minus)
+    button("switch_mono/button_start", circle(), union(minus, turned(minus, 90)))
 
     # (the logo is the whole button, that is lit through it)
     logo = picture(LOGOS / "xbox.svg")
