@@ -1532,6 +1532,10 @@ std::string InputManager::configureEmulators() {
       command << " -p" << player+1 << "guid "       << playerInputConfig->getDeviceGUIDString();
 #if WIN32
 	  command << " -p" << player+1 << "path \""     << playerInputConfig->getDevicePath() << "\"";
+#else
+      // (the launcher has another version of SDL, which can give the same controller another GUID)
+      if (Utils::String::startsWith(playerInputConfig->getDevicePath(), "/dev/input/"))
+        command << " -p" << player+1 << "devicepath " << playerInputConfig->getDevicePath();
 #endif
       command << " -p" << player+1 << "name \""     << playerInputConfig->getDeviceName() << "\"";
       command << " -p" << player+1 << "nbbuttons "  << playerInputConfig->getDeviceNbButtons();
