@@ -26,7 +26,7 @@ namespace Palette
 	constexpr SchemeColor BACKGROUND { 0xE6E9EEFF, 0x0A0D14FF };    // of Home, with a touch of blue
 	constexpr SchemeColor SHAPES_MIDDLE { 0x5C7CB010, 0x7C9CD820 }; // of the drawing over it: in the middle of the screen,
 	constexpr SchemeColor SHAPES_SIDE { 0x5C7CB01C, 0x7C9CD812 };   // and at its sides
-	constexpr SchemeColor DISC { 0xFCFCFEC0, 0x2A2B32C0 };          // the circles of the dock
+	constexpr SchemeColor DISC { 0xFCFCFED8, 0x2A2B32D8 };          // the circles of the dock
 
 	constexpr SchemeColor STATUS { 0x2E2E2EFF, 0xF0F0F0FF };        // the indicators and the help
 	constexpr SchemeColor PAD_ACTIVE { 0x2563D8FF, 0x8DB4FFFF };    // the indicator of a controller, with a button pressed
