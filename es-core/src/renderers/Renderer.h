@@ -200,6 +200,7 @@ namespace Renderer
 	// (getThemeHeight()), moved down by it. For everything else the screen is still the whole one.
 	void		setTopInset(int height);
 	int			getTopInset();
+	int			getThemeTop();
 	int			getThemeHeight();
 
 	// While there is one, the elements of the theme are for the whole screen too (what the themes have out of the library)

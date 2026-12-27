@@ -117,15 +117,15 @@ void GuiComponent::render(const Transform4x4f& parentTrans)
 
 	if (mClipChildren)
 		Renderer::pushClipRect(rect);
-	else if (!mClipRect.empty() && !GuiComponent::isLaunchTransitionRunning)
-		Renderer::pushClipRect(mClipRect.x(), mClipRect.y(), mClipRect.z(), mClipRect.w());
+	else
+		beginCustomClipRect();
 	
 	renderChildren(trans);
 
 	if (mClipChildren)
 		Renderer::popClipRect();
-	else if (!mClipRect.empty() && !GuiComponent::isLaunchTransitionRunning)
-		Renderer::popClipRect();
+	else
+		endCustomClipRect();
 }
 
 void GuiComponent::renderChildren(const Transform4x4f& transform) const
@@ -1099,7 +1099,7 @@ ThemeData::ThemeElement::Property GuiComponent::getProperty(const std::string na
 		return mScreenOffset.y() / screenScale.y();
 
 	if (name == "clipRect")
-		return Vector4f(mClipRect.x() / screenScale.x(), mClipRect.y() / screenScale.y(), mClipRect.z() /screenScale.x(), mClipRect.w() / screenScale.y());
+		return Vector4f(mClipRect.x() / screenScale.x(), (mClipRect.y() - Renderer::getThemeTop()) / screenScale.y(), mClipRect.z() / screenScale.x(), mClipRect.w() / screenScale.y());
 
 	if (name == "sound")
 		return mStoryBoardSound;
@@ -1222,6 +1222,8 @@ void GuiComponent::setProperty(const std::string name, const ThemeData::ThemeEle
 void GuiComponent::setClipRect(const Vector4f& vec)
 {
 	mClipRect = vec;
+	if (!mClipRect.empty()) // (it is of the screen, and the theme starts lower in it when there is a bar at the top)
+		mClipRect[1] += Renderer::getThemeTop();
 }
 
 void GuiComponent::beginCustomClipRect()

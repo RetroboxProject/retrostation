@@ -1236,7 +1236,9 @@ namespace Renderer
 
 	int getTopInset() { return screenRotate == 0 ? topInset : 0; }
 
-	int getThemeHeight() { return screenHeight - (wholeScreen > 0 ? 0 : getTopInset()); }
+	int getThemeTop() { return wholeScreen > 0 ? 0 : getTopInset(); }
+
+	int getThemeHeight() { return screenHeight - getThemeTop(); }
 
 	WholeScreen::WholeScreen() { ++wholeScreen; }
 	WholeScreen::~WholeScreen() { --wholeScreen; }
