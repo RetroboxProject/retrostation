@@ -39,7 +39,7 @@ else()
     # stand-in that keeps the code compiling.
     set(GLES3 ON CACHE BOOL "" FORCE)
     set(CEC OFF CACHE BOOL "" FORCE)
-    set(NO_FREEIMAGE ON CACHE BOOL "" FORCE) # stb decodes the images
+    set(NO_FREEIMAGE ON CACHE BOOL "" FORCE) # stb and Android decode the images (see ImageIO.cpp)
     set(NO_VLC ON CACHE BOOL "" FORCE)       # no libVLC: videos use MediaCodec (see es-core/CMakeLists.txt)
     set(NO_CURL ON CACHE BOOL "" FORCE)      # no libcurl: HttpReqAndroid.cpp (HttpURLConnection through the bridge)
     set(NO_OPENSSL ON CACHE BOOL "" FORCE)   # no phone configuration page

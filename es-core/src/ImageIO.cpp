@@ -29,7 +29,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_NO_STDIO
 #ifdef ES_NO_FREEIMAGE
-// stb is the only decoder: keep the formats that matter for themes and scraped media
+// stb is the decoder (Android helps with the rest, see decodeRGBA): keep the formats that matter for themes and scraped media
 #define STBI_NO_PSD
 #define STBI_NO_HDR
 #define STBI_NO_PIC
@@ -47,10 +47,54 @@
 #include "utils/stb_image_write.h"
 #endif
 
+#ifdef __ANDROID__
+#include <android/bitmap.h>
+#include <android/imagedecoder.h>
+#endif
+
 const MaxSizeInfo MaxSizeInfo::Empty;
 
 namespace
 {
+	using Pixels = std::unique_ptr<unsigned char, decltype(&stbi_image_free)>;
+
+#ifdef __ANDROID__
+	Pixels decodeWithAndroid(const unsigned char* data, size_t size, int& width, int& height)
+	{
+		Pixels pixels(nullptr, &stbi_image_free);
+
+		AImageDecoder* created = nullptr;
+		if (AImageDecoder_createFromBuffer(data, size, &created) != ANDROID_IMAGE_DECODER_SUCCESS)
+			return pixels;
+
+		std::unique_ptr<AImageDecoder, decltype(&AImageDecoder_delete)> decoder(created, &AImageDecoder_delete);
+		AImageDecoder_setAndroidBitmapFormat(decoder.get(), ANDROID_BITMAP_FORMAT_RGBA_8888);
+		AImageDecoder_setUnpremultipliedRequired(decoder.get(), true); // (as stb gives them)
+
+		const AImageDecoderHeaderInfo* info = AImageDecoder_getHeaderInfo(decoder.get());
+		width = AImageDecoderHeaderInfo_getWidth(info);
+		height = AImageDecoderHeaderInfo_getHeight(info);
+
+		const size_t stride = size_t(width) * 4;
+		pixels.reset(static_cast<unsigned char*>(STBI_MALLOC(stride * height)));
+		if (pixels && AImageDecoder_decodeImage(decoder.get(), pixels.get(), stride, stride * height) != ANDROID_IMAGE_DECODER_SUCCESS)
+			pixels.reset();
+
+		return pixels;
+	}
+#endif
+
+	// Tightly packed RGBA rows, top row first. What stb does not know (WebP) is decoded by Android, where there is no FreeImage
+	Pixels decodeRGBA(const unsigned char* data, size_t size, int& width, int& height)
+	{
+		Pixels pixels(stbi_load_from_memory(data, static_cast<int>(size), &width, &height, nullptr, STBI_rgb_alpha), &stbi_image_free);
+#ifdef __ANDROID__
+		if (!pixels)
+			return decodeWithAndroid(data, size, width, height);
+#endif
+		return pixels;
+	}
+
 	Vector2i getRasterOutputSize(
 		const Vector2i& sourceSize, const MaxSizeInfo* maxSize, const Vector2i& screenSize)
 	{
@@ -226,13 +270,7 @@ namespace
 		int sourceWidth = 0;
 		int sourceHeight = 0;
 
-		std::unique_ptr<unsigned char, decltype(&stbi_image_free)>
-			pixels(nullptr, &stbi_image_free);
-
-		pixels.reset(stbi_load_from_memory(
-			data, static_cast<int>(size),
-			&sourceWidth, &sourceHeight, nullptr, STBI_rgb_alpha));
-
+		const Pixels pixels = decodeRGBA(data, size, sourceWidth, sourceHeight);
 		if (!pixels)
 			return nullptr;
 
@@ -782,10 +820,7 @@ bool ImageIO::resizeFile(const std::string& path, int maxWidth, int maxHeight)
 	}
 
 	int w = 0, h = 0;
-	std::unique_ptr<unsigned char, decltype(&stbi_image_free)> pixels(
-		stbi_load_from_memory(bytes.data(), static_cast<int>(bytes.size()), &w, &h, nullptr, STBI_rgb_alpha),
-		&stbi_image_free);
-
+	const Pixels pixels = decodeRGBA(bytes.data(), bytes.size(), w, h);
 	if (!pixels || w <= 0 || h <= 0)
 		return true; // same as an empty picture: leave it alone
 
@@ -846,10 +881,7 @@ bool ImageIO::makeJpegThumbnail(const std::string& source, const std::string& de
 		return false;
 
 	int w = 0, h = 0;
-	std::unique_ptr<unsigned char, decltype(&stbi_image_free)> pixels(
-		stbi_load_from_memory(bytes.data(), static_cast<int>(bytes.size()), &w, &h, nullptr, STBI_rgb_alpha),
-		&stbi_image_free);
-
+	const Pixels pixels = decodeRGBA(bytes.data(), bytes.size(), w, h);
 	if (!pixels || w <= 0 || h <= 0)
 		return false;
 
