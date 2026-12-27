@@ -1,5 +1,22 @@
 # Building Retrostation
 
+## The AppImage and the APK, with Docker
+
+It is how they are made for the releases. It needs nothing but Docker, as everything goes in a container of Debian 12
+([`Dockerfile`](../Dockerfile), [`android/Dockerfile`](../android/Dockerfile)), and leaves them in `dist/`:
+
+```bash
+./build.sh                         # the AppImage for this computer; or for amd64 or arm64
+./build.sh android                 # the APK of arm64-v8a
+./build.sh android armeabi-v7a     # the one of 32 bits
+```
+
+- It takes what is in the folder, committed or not. The version is the last tag and the date, or `PKG_VERSION`.
+- The APK is not signed without a [key](#android). `SCREENSCRAPER_DEV_LOGIN` works as [below](#screenscraper).
+- In Debian: `sudo apt install docker.io docker-buildx`, and `sudo adduser $USER docker` to use it without `sudo`.
+- To make the AppImage of the other architecture, also `qemu-user-binfmt`. It is emulated, and so very slow: better in the
+  workflow, or in a computer of that architecture.
+
 ## Linux
 
 In Debian, Ubuntu or Fedora:
@@ -14,7 +31,7 @@ It is a CMake project: for another distribution, the names in `install-build-dep
 packages:
 
 ```bash
-packaging/build-deb.sh . dist           # or build-rpm.sh, or build-appimage.sh
+packaging/build-deb.sh . dist           # or build-rpm.sh
 ```
 
 ### Trying it

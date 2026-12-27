@@ -13,9 +13,11 @@ AppImage for the other distributions, and as APKs for Android.
 `release.sh`, in [RetroboxProject/apt](https://github.com/RetroboxProject/apt), does it together with the rest of Retrobox.
 
 - **The distributions** are the two latest Ubuntu LTS, Debian and Fedora. They are looked for in each run, so nothing has to
-  be changed when a new one comes out. The AppImage is built on the older Debian, to run in as many as possible.
-- **Each step is a script** that can be run by hand: the ones of `packaging/`, the ones of `tests/` (`smoke*.sh`) and
-  `.github/scripts/`. Nothing is published unless all of them went well.
+  be changed when a new one comes out.
+- **The AppImage and the APKs** are made by [`build.sh`](building.md#the-appimage-and-the-apk-with-docker), as in any
+  computer: in Debian 12, so that the AppImage runs in as many distributions as possible.
+- **Each step is a script** that can be run by hand: `build.sh`, the ones of `packaging/`, the ones of `tests/` (`smoke*.sh`)
+  and `.github/scripts/`. Nothing is published unless all of them went well.
 - **The images** of the distributions are copied first to the registry of this repository (`ghcr.io`), and the jobs take
   them from there, because Docker Hub limits how many can be downloaded.
 
