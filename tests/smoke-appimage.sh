@@ -20,7 +20,8 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
     libgl1 libgbm1 libdrm2 libx11-6 libx11-xcb1 libxcb-dri3-0 libwayland-client0 \
-    libasound2t64 libfontconfig1 libfreetype6 libharfbuzz0b libfribidi0
+    libasound2t64 libfontconfig1 libfreetype6 libharfbuzz0b libfribidi0 \
+    libcom-err2 libgpg-error0
 
 chmod +x "${APPIMAGE}" # (an artifact of the workflow loses it)
 # (a container has no FUSE)
