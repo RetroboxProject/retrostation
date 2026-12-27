@@ -2638,9 +2638,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA SCALING"
 
-msgid "VENDOR"
-msgstr "NHÀ CUNG CẤP"
-
 msgid "RENDERER"
 msgstr "BỘ XỬ LÝ ĐỒ HỌA"
 
@@ -4916,9 +4913,6 @@ msgstr ""
 
 msgid "SYSTEM"
 msgstr "HỆ THỐNG"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEO DRIVER"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

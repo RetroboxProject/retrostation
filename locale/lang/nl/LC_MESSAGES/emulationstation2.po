@@ -2676,9 +2676,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA SCHALING"
 
-msgid "VENDOR"
-msgstr "LEVERANCIER"
-
 msgid "RENDERER"
 msgstr "RENDERAAR"
 
@@ -5017,9 +5014,6 @@ msgstr "SCHIJFGEBRUIK"
 
 msgid "SYSTEM"
 msgstr "SYSTEEM"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEO DRIVER"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr "DRUK NOG 3 KEER OM DE ONTWIKKELAARSOPTIES TE VERBERGEN"

@@ -2667,9 +2667,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA МАСШТАБИРОВАНИЕ"
 
-msgid "VENDOR"
-msgstr "ПРОИЗВОДИТЕЛЬ"
-
 msgid "RENDERER"
 msgstr "РЕНДЕР"
 
@@ -4978,9 +4975,6 @@ msgstr "ИСПОЛЬЗОВАНИЕ ДИСКА"
 
 msgid "SYSTEM"
 msgstr "СИСТЕМА"
-
-msgid "VIDEO DRIVER"
-msgstr "ВИДЕО ДРАЙВЕР"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr "НАЖМИ ЕЩЁ 3 РАЗА, ЧТОБЫ СКРЫТЬ НАСТРОЙКИ РАЗРАБОТЧИКА"

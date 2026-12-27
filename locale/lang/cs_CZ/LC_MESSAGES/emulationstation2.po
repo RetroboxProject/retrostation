@@ -2636,9 +2636,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "ŠKÁLOVÁNÍ RGA"
 
-msgid "VENDOR"
-msgstr "PRODEJCE"
-
 msgid "RENDERER"
 msgstr "VYKRESLOVAČ"
 
@@ -4913,9 +4910,6 @@ msgstr ""
 
 msgid "SYSTEM"
 msgstr "SYSTÉM"
-
-msgid "VIDEO DRIVER"
-msgstr "OVLADAČ VIDEA"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

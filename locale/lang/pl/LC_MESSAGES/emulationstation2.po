@@ -2667,9 +2667,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "SKALOWANIE RGA"
 
-msgid "VENDOR"
-msgstr "DOSTAWCA"
-
 msgid "RENDERER"
 msgstr "RENDER"
 
@@ -4986,9 +4983,6 @@ msgstr "UŻYCIE DYSKU"
 
 msgid "SYSTEM"
 msgstr "SYSTEM"
-
-msgid "VIDEO DRIVER"
-msgstr "STEROWNIK WIDEO"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr "NACIŚNIJ JESZCZE 3 RAZY, ABY UKRYĆ OPCJE PROGRAMISTYCZNE"

@@ -2643,9 +2643,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA méretezés"
 
-msgid "VENDOR"
-msgstr "FORGALMAZÓ"
-
 msgid "RENDERER"
 msgstr "RENDERER"
 
@@ -4936,9 +4933,6 @@ msgstr "LEMEZ HASZNÁLAT"
 
 msgid "SYSTEM"
 msgstr "RENDSZER"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEÓ ILLESZTŐPROGRAM"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

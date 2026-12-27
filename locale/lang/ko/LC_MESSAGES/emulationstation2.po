@@ -2636,9 +2636,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA 크기조정"
 
-msgid "VENDOR"
-msgstr "벤더"
-
 msgid "RENDERER"
 msgstr "렌더러"
 
@@ -4906,9 +4903,6 @@ msgstr "디스크 사용량"
 
 msgid "SYSTEM"
 msgstr "시스템"
-
-msgid "VIDEO DRIVER"
-msgstr "비디오 드라이버"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

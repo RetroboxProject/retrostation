@@ -2680,9 +2680,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "تحجيم RGA"
 
-msgid "VENDOR"
-msgstr "المُوَرد"
-
 msgid "RENDERER"
 msgstr "المُصَيِّر RENDERER"
 
@@ -4946,9 +4943,6 @@ msgstr "استخدام القرص"
 
 msgid "SYSTEM"
 msgstr "النظام"
-
-msgid "VIDEO DRIVER"
-msgstr "برنامج تشغيل الرسوميات"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

@@ -79,10 +79,6 @@ GuiSystemInformation::GuiSystemInformation(Window* window, const std::vector<Sys
 			}
 		}
 	}
-
-	addGroup(_("VIDEO DRIVER"));
-	for (auto info : Renderer::getDriverInformation())
-		addWithLabel(_(info.first.c_str()), std::make_shared<TextComponent>(window, info.second, font, color));
 }
 
 void GuiSystemInformation::versionPressed()

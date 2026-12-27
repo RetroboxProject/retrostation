@@ -2629,9 +2629,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA-SKAALAUS"
 
-msgid "VENDOR"
-msgstr "MYYJÄ"
-
 msgid "RENDERER"
 msgstr "RENDERÖIJÄ"
 
@@ -4896,9 +4893,6 @@ msgstr ""
 
 msgid "SYSTEM"
 msgstr "JÄRJESTELMÄ"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEOAJURI"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

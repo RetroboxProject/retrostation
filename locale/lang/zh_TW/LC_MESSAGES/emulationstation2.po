@@ -2630,9 +2630,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA SCALING"
 
-msgid "VENDOR"
-msgstr "提供者"
-
 msgid "RENDERER"
 msgstr "渲染器"
 
@@ -4883,9 +4880,6 @@ msgstr ""
 
 msgid "SYSTEM"
 msgstr "系統"
-
-msgid "VIDEO DRIVER"
-msgstr "影像驅動程式"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

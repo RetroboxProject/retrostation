@@ -2641,9 +2641,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGA-SKALNING"
 
-msgid "VENDOR"
-msgstr "ANBUDSGIVARE"
-
 msgid "RENDERER"
 msgstr "RENDERING"
 
@@ -4924,9 +4921,6 @@ msgstr "DISKANVÄNDNING"
 
 msgid "SYSTEM"
 msgstr "SYSTEM"
-
-msgid "VIDEO DRIVER"
-msgstr "VIDEODRIVRUTIN"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""

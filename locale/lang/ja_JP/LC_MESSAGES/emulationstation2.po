@@ -2646,9 +2646,6 @@ msgctxt "game_options"
 msgid "RGA SCALING"
 msgstr "RGAスケーリング"
 
-msgid "VENDOR"
-msgstr "ベンダー"
-
 msgid "RENDERER"
 msgstr "レンダラー"
 
@@ -4944,9 +4941,6 @@ msgstr "データ使用量/容量"
 
 msgid "SYSTEM"
 msgstr "システム"
-
-msgid "VIDEO DRIVER"
-msgstr "ビデオ ドライバ"
 
 msgid "PRESS 3 MORE TIMES TO HIDE THE DEVELOPER OPTIONS"
 msgstr ""
