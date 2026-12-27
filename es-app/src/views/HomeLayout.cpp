@@ -135,11 +135,6 @@ namespace HomeLayout
 		tile.h = std::min(std::max(tile.h, 1), std::min(MAX_SIZE, ROWS));
 	}
 
-	bool validShape(const Tile& tile)
-	{
-		return tile.w <= 2 * tile.h && tile.h <= 2 * tile.w;
-	}
-
 	std::vector<Tile> parse(const std::string& text)
 	{
 		std::vector<Tile> tiles;
@@ -536,12 +531,6 @@ namespace HomeLayout
 			tile.col < 0 || tile.row < 0 || tile.row + tile.h > ROWS || tile.col + tile.w > MAX_COLUMNS)
 		{
 			error = "orig is missing or outside the grid";
-			return false;
-		}
-
-		if (tile.kind == Kind::NowPlaying && !validShape(tile))
-		{
-			error = "the shape is not one the now playing tile can have";
 			return false;
 		}
 

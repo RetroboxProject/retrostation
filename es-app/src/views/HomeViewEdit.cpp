@@ -696,9 +696,6 @@ bool HomeView::tryRect(int index, int col, int row, int w, int h)
 
 	bool valid = tile.w == w && tile.h == h && col >= 0 && row >= 0 && col + w <= HomeLayout::MAX_COLUMNS && row + h <= HomeLayout::ROWS;
 
-	if (valid && tile.kind == HomeLayout::Kind::NowPlaying && !HomeLayout::validShape(tile))
-		valid = false;
-
 	if (valid)
 	{
 		const std::vector<HomeLayout::Cell> cells = HomeLayout::place(mTiles);

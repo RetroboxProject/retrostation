@@ -84,9 +84,6 @@ namespace HomeLayout
 	// Size limits: a tile is between 1x1 and MAX_SIZE x min(MAX_SIZE, ROWS)
 	void clampSize(Tile& tile);
 
-	// The now playing tile is at most twice as wide as tall, or the other way round
-	bool validShape(const Tile& tile);
-
 	// Places the tiles: where they say they are (if that is inside the grid and free), the others in the first
 	// free spot scanning column by column, in order
 	std::vector<Cell> place(const std::vector<Tile>& tiles);
