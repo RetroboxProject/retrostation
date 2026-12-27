@@ -91,6 +91,8 @@ private:
 	float dockHeight() const;
 	Renderer::Rect dockRect() const;
 	int dockAt(int x, int y) const;
+	// a press on an icon shows the cursor of the keyboard and the pad, as if it was chosen with them
+	bool dockSelected(int index) const { return (mDockFocus && index == mDock) || index == mDockPressed; }
 	void activateDock(int index);
 	void refreshRunning();
 	void relayoutDock();
@@ -267,6 +269,8 @@ private:
 	int mDockHover = -1;
 	int mDockPressed = -1;
 	float mDockLight[DOCK_COUNT] = {};
+	float mDockRise[DOCK_COUNT] = {}; // how much each circle has grown for the cursor: from 0 to 1
+	static constexpr float DOCK_LIFT = 1.1f; // the size of the one that has it
 	bool mColorMode = false;
 	bool mColorPressed = false; // a touch began while the color is chosen (the end of one that began outside does nothing)
 	long long mSlideTick = -1;

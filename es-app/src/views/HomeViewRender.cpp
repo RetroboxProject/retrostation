@@ -489,35 +489,36 @@ void HomeView::renderDock(const Transform4x4f& trans)
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
-		// a press on an icon shows the cursor of the keyboard and the pad, as if it was chosen with them
-		bool selected = (mDockFocus && i == mDock) || i == mDockPressed;
+		// the one under the cursor grows and goes up a little
+		const float t = mDockRise[i];
+		const float rise = t * t * (3.0f - 2.0f * t);
+		const float cx = dock.x + (i + 0.5f) * cell;
+		const float cy = dock.y + dock.h / 2.0f - rise * dock.h * 0.04f;
 
-		// the one under the cursor rises a little
-		const bool raised = selected;
-		float cx = dock.x + (i + 0.5f) * cell;
-		float cy = dock.y + dock.h / 2.0f - (raised ? dock.h * 0.04f : 0.0f);
+		// all the circle is drawn around its center, in one of its two sizes; on its way it is the big one, smaller
+		const int variant = rise > 0.0f ? 1 : 0;
+		const float d = (float)std::round(variant == 1 ? diameter * DOCK_LIFT : diameter);
+		Transform4x4f circle = trans;
+		circle.translate(Vector3f(cx, cy, 0.0f));
+		if (variant == 1)
+			circle.scale(1.0f - (1.0f - rise) * (1.0f - 1.0f / DOCK_LIFT));
 
-		const int variant = raised ? 1 : 0;
-		const float d = (float)std::round(variant == 1 ? diameter * 1.1f : diameter);
-
-		Renderer::setMatrix(trans);
-		drawShadow(cx - d / 2, cy - d / 2, d, d, d / 2);
+		Renderer::setMatrix(circle);
+		drawShadow(-d / 2, -d / 2, d, d, d / 2);
 
 		// the circle is lighter under the mouse (or darker, if it is a light one), and more when it is pressed
 		const auto colors = dockColors(i, style);
-		mDockDisc[variant]->setPosition(cx, cy);
 		mDockDisc[variant]->setColorShift(colors.first == Palette::DISC.light ? Renderer::mixColors(colors.first, 0x000000FF, 0.2f * mDockLight[i]) : lighter(colors.first, 0.4f * mDockLight[i]));
-		mDockDisc[variant]->render(trans);
+		mDockDisc[variant]->render(circle);
 
 		// light and shade over the circle
-		drawVolume(mWindow, trans, cx - d / 2, cy - d / 2, d, d, d / 2);
+		drawVolume(mWindow, circle, -d / 2, -d / 2, d, d, d / 2);
 
 		// the outline every cursor has
-		if (selected)
+		if (variant == 1)
 		{
-			mDockRing->setPosition(cx, cy);
-			mDockRing->setColorShift((shade << 24) | (shade << 16) | (shade << 8) | 0xFF);
-			mDockRing->render(trans);
+			mDockRing->setColorShift((shade << 24) | (shade << 16) | (shade << 8) | (unsigned int)(255.0f * rise));
+			mDockRing->render(circle);
 		}
 
 		mDockIcon[i]->setPosition(cx, cy);

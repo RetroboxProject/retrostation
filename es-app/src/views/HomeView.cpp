@@ -275,7 +275,6 @@ void HomeView::relayoutDock()
 	const float line = uiLine();
 	const float halo = std::max(1.5f, line * 0.4f);
 	const float outer = 2 * halo + line;
-	const float lift = 1.1f;
 
 	const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
 	Utils::FileSystem::createDirectory(folder);
@@ -307,7 +306,7 @@ void HomeView::relayoutDock()
 
 	for (int i = 0; i < 2; i++)
 	{
-		const float d = i == 1 ? diameter * lift : diameter;
+		const float d = i == 1 ? diameter * DOCK_LIFT : diameter;
 
 		// the circle, white so that the color of each icon tints it
 		mDockDisc[i]->setImage(write("disc_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d) + "\" height=\"" + px(d) + "\" viewBox=\"0 0 1000 1000\"><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"#ffffff\"/></svg>"));
@@ -317,7 +316,7 @@ void HomeView::relayoutDock()
 
 	// the ring of the cursor: a dark halo on each side of a white stroke, all of it outside of the circle (units: 1000 = the diameter)
 	{
-		const float d = diameter * lift;
+		const float d = diameter * DOCK_LIFT;
 		const float u = 1000.0f / d; // units for one pixel
 		const float h = halo * u, l = line * u, o = outer * u;
 		const float size = 1000.0f + 2 * o;
@@ -1194,8 +1193,12 @@ void HomeView::update(int deltaTime)
 
 	updateWidgets(deltaTime);
 
+	const float grow = sectionTransitionStyle() == "instant" ? 1.0f : deltaTime / 140.0f;
 	for (int i = 0; i < DOCK_COUNT; i++)
+	{
 		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);
+		mDockRise[i] = std::min(1.0f, std::max(0.0f, mDockRise[i] + (dockSelected(i) ? grow : -grow)));
+	}
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { stepDirection(dx, dy); });
