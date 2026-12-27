@@ -490,17 +490,6 @@ void Settings::setDefaults()
 
 #if WIN32
 	mBoolMap["updates.enabled"] = true;
-	mBoolMap["global.retroachievements"] = false;
-	mBoolMap["global.retroachievements.hardcore"] = false;
-	mBoolMap["global.retroachievements.leaderboards"] = false;
-	mBoolMap["global.retroachievements.verbose"] = false;
-	mBoolMap["global.retroachievements.screenshot"] = false;
-	mBoolMap["global.retroachievements.encore"] = false;
-	mBoolMap["global.retroachievements.richpresence"] = false;
-
-	mBoolMap["global.netplay_public_announce"] = true;
-	mBoolMap["global.netplay"] = false;
-
 	mBoolMap["kodi.enabled"] = false;
 	mBoolMap["wifi.enabled"] = false;
 #endif
@@ -508,12 +497,10 @@ void Settings::setDefaults()
 	mFloatMap["GunMoveTolerence"] = 2.5;
 
 	// What the machine asks for when the frontend is all its interface, that is, in the sessions of retrobox-console-settings (which
-	// has the file). It is what there is until the user chooses another thing
+	// has the file; others can be in retrostation.cfg.d). It is what there is until the user chooses another thing
 	if (Utils::Platform::isRetroboxSession())
-	{
-		const char* directory = getenv("RETROBOX_SYSCONFDIR");
-		readFile(std::string(directory != nullptr ? directory : "/etc/retrobox") + "/retrostation.cfg");
-	}
+		for (const std::string& path : Paths::getConfigFiles(Paths::getSystemConfigPath() + "/retrostation.cfg"))
+			readFile(path);
 
 	mWasChanged = false;
 	mDefaultBoolMap = mBoolMap;
@@ -722,6 +709,37 @@ void Settings::clearStrings(const std::string& prefix, const std::string& suffix
 	for (const auto& setting : mStringMap)
 		if (!setting.second.empty() && Utils::String::startsWith(setting.first, prefix) && Utils::String::endsWith(setting.first, suffix))
 			setString(setting.first, "");
+}
+
+std::map<std::string, std::string> Settings::take(const std::function<bool(const std::string&)>& isTaken)
+{
+	std::unique_lock<std::shared_mutex> lock(mMapsLock);
+	std::map<std::string, std::string> taken;
+
+	for (auto it = mStringMap.cbegin(); it != mStringMap.cend(); )
+	{
+		const auto setting = it++;
+		if (isTaken(setting->first))
+		{
+			taken.insert(*setting);
+			mStringMap.erase(setting);
+		}
+	}
+
+	for (auto it = mBoolMap.cbegin(); it != mBoolMap.cend(); )
+	{
+		const auto setting = it++;
+		if (isTaken(setting->first))
+		{
+			taken[setting->first] = setting->second ? "1" : "0";
+			mBoolMap.erase(setting);
+		}
+	}
+
+	if (!taken.empty())
+		mWasChanged = true;
+
+	return taken;
 }
 
 SettingType Settings::getSettingType(const std::string& name)

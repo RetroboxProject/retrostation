@@ -57,7 +57,7 @@ SHLIBS="$(cd "${WORK}" && dpkg-shlibdeps -O -e"${PKGDIR}${INSTALL_ROOT}/emulatio
 # vlc-plugin-base: libvlc loads its codecs/demuxers as plugins at run time,
 # which no library dependency expresses.
 # fonts-noto-core: Noto Sans, the fallback of the fonts of retrobox-core and of their missing glyphs.
-DEPENDS="retrobox-core, vlc-plugin-base, fonts-noto-core, ${SHLIBS}"
+DEPENDS="retrobox-core (>= ${CORE_MIN}), vlc-plugin-base, fonts-noto-core, ${SHLIBS}"
 
 mkdir -p "${PKGDIR}/DEBIAN"
 cat > "${PKGDIR}/DEBIAN/control" <<EOF2

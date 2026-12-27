@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 class Paths
 {
@@ -10,9 +11,16 @@ public:
 	// Root storage
 	static std::string& getRootPath() { return getInstance()->mRootPath; }
 
-	// config storage
-	static std::string& getSystemConfFilePath() { return getInstance()->mSystemConfFilePath; }
-	
+	// The options of the games
+	static std::string& getGamesConfigPath() { return getInstance()->mGamesConfigPath; }
+
+	// The folder of the configuration for all the users of the computer
+	static std::string getSystemConfigPath();
+
+	// A file of configuration and the ones of its folder ("<file>.d", with the same extension), in the order in which they are
+	// read: the ones that there are
+	static std::vector<std::string> getConfigFiles(const std::string& path);
+
 	// Logs
 	static std::string& getLogPath() { return getInstance()->mLogPath; }
 
@@ -97,7 +105,7 @@ private:
 	void loadCustomConfiguration(bool overridesOnly);
 
 	std::string mRootPath;
-	std::string mSystemConfFilePath;
+	std::string mGamesConfigPath;
 	std::string mLogPath;
 	std::string mScreenShotsPath;
 	std::string mSaveStatesPath;

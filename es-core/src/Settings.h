@@ -66,6 +66,9 @@ public:
 	// called after each save (Retrobox: the overlay's menu theme)
 	void setSavedCallback(std::function<void()> callback) { mSavedCallback = callback; }
 
+	// Takes out the texts and the switches that are chosen by their names (the switches, as "1" or "0")
+	std::map<std::string, std::string> take(const std::function<bool(const std::string&)>& isTaken);
+
 	SettingType getSettingType(const std::string& name);
 	std::vector<std::string> getSettingsNames();
 

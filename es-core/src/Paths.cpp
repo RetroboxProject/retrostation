@@ -40,9 +40,7 @@ Paths::Paths()
 	mUserManualPath = mUserEmulationStationPath + "/notice.pdf";
 	mTimeZonesPath = "/usr/share/zoneinfo";
 
-#if defined(WIN32) && defined(_DEBUG)
-	mSystemConfFilePath = mUserEmulationStationPath + "/batocera.conf";
-#endif
+	mGamesConfigPath = mUserEmulationStationPath + "/games.ini";
 
 	loadCustomConfiguration(false); // Try to detect alternate paths ( Decorations, Shaders... ) without loading overrides
 
@@ -69,7 +67,6 @@ Paths::Paths()
 	mRetroachivementSounds = "/usr/share/libretro/assets/sounds";
 	mUserRetroachivementSounds = "/userdata/sounds/retroachievements";
 	
-	mSystemConfFilePath = "/userdata/system/batocera.conf";
 	mUserManualPath = "/usr/share/batocera/doc/notice.pdf";
 	mVersionInfoPath = "/usr/share/batocera/batocera.version";
 	mKodiPath = "/usr/bin/kodi";
@@ -88,7 +85,6 @@ Paths::Paths()
 	mDecorationsPath = "/storage/roms/bezels";
 	mUserDecorationsPath = "/tmp/overlays/bezels";
 	mVersionInfoPath = "/usr/config/EE_VERSION";
-	mSystemConfFilePath = "/storage/.config/emuelec/configs/emuelec.conf";
 #endif
 */
 	loadCustomConfiguration(true); // Load paths overrides from emulationstation.ini file
@@ -99,7 +95,7 @@ void Paths::loadCustomConfiguration(bool overridesOnly)
 	// Files
 	std::map<std::string, std::string*> files =
 	{
-		{ "config", &mSystemConfFilePath },
+		{ "config", &mGamesConfigPath },
 		{ "manual", &mUserManualPath },
 		{ "versioninfo", &mVersionInfoPath },
 		{ "kodi", &mKodiPath }
@@ -244,7 +240,9 @@ void Paths::loadCustomConfiguration(bool overridesOnly)
 				if (!key.empty() && !value.empty())
 				{
 					auto dir = Utils::FileSystem::resolveRelativePath(value, relativeTo, true);
-					if (Utils::FileSystem::isDirectory(dir))
+					// (a file may not be there yet)
+					const bool isFile = files.find(key) != files.cend();
+					if (isFile != Utils::FileSystem::isDirectory(dir))
 						ret[key] = dir;
 				}
 			}
@@ -279,6 +277,27 @@ void Paths::loadCustomConfiguration(bool overridesOnly)
 
 		(*vv.second) = it->second;
 	}
+}
+
+std::string Paths::getSystemConfigPath()
+{
+	const char* path = getenv("RETROBOX_SYSCONFDIR");
+	return path != nullptr ? path : "/etc/retrobox";
+}
+
+std::vector<std::string> Paths::getConfigFiles(const std::string& path)
+{
+	std::vector<std::string> files;
+	if (Utils::FileSystem::isRegularFile(path))
+		files.push_back(path);
+
+	auto others = Utils::FileSystem::getDirContent(path + ".d");
+	others.sort();
+	for (const std::string& other : others)
+		if (Utils::FileSystem::getExtension(other) == Utils::FileSystem::getExtension(path) && Utils::FileSystem::isRegularFile(other))
+			files.push_back(other);
+
+	return files;
 }
 
 static std::string homePath;

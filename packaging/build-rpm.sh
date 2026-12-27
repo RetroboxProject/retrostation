@@ -45,7 +45,7 @@ Summary:        Retrostation, the EmulationStation frontend of Retrobox
 License:        MIT AND BSD-2-Clause AND Zlib AND Unlicense AND RSA-MD AND Apache-2.0 AND OFL-1.1
 URL:            https://github.com/RetroboxProject/retrostation
 ExclusiveArch:  x86_64 aarch64
-Requires:       retrobox-core
+Requires:       retrobox-core >= %{core_min}
 Requires:       font(notosans)
 Recommends:     bluez
 Recommends:     NetworkManager
@@ -82,6 +82,7 @@ rpmbuild -bb "${WORK}/${PKG_NAME}.spec" \
     --define "_topdir ${WORK}/rpmbuild" \
     --define "_rpmdir ${WORK}/rpms" \
     --define "pkg_version ${PKG_VERSION}" \
+    --define "core_min ${CORE_MIN}" \
     --define "stage ${WORK}/stage"
 
 find "${WORK}/rpms" -name '*.rpm' -exec mv -t "${OUTDIR}" {} +

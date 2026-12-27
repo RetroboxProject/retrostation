@@ -9,6 +9,8 @@ INSTALL_ROOT="${INSTALL_ROOT:-/opt/retrobox/frontend}"
 BIN_LINKS=(/usr/bin/retrostation /usr/bin/retrobox-emulationstation)
 COMPONENT_LINK=/usr/share/retrobox/components/emulationstation
 REPLACES_PKG="retrobox-emulationstation"
+# The first retrobox-core that reads the options of the games in games.ini
+CORE_MIN="0.12.0.20261227121800"
 HOMEPAGE="https://github.com/RetroboxProject/retrostation"
 
 # Absolute path of the repository root.

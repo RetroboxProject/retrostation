@@ -25,7 +25,7 @@ case "${PKG}" in
         [[ "$(dpkg-deb -f "${PKG}" Architecture)" == "${host}" ]] || fail "Architecture is not ${host}"
         export DEBIAN_FRONTEND=noninteractive
         mkdir -p "${STUB_DIR}/stub/DEBIAN"
-        printf 'Package: retrobox-core\nVersion: 0\nArchitecture: all\nMaintainer: stub\nDescription: stub\n' \
+        printf 'Package: retrobox-core\nVersion: 99\nArchitecture: all\nMaintainer: stub\nDescription: stub\n' \
             > "${STUB_DIR}/stub/DEBIAN/control"
         dpkg-deb --build "${STUB_DIR}/stub" "${STUB_DIR}/retrobox-core.deb" >/dev/null
         apt-get update
@@ -42,7 +42,7 @@ case "${PKG}" in
             "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
         cat > "${STUB_DIR}/stub.spec" <<'SPEC'
 Name: retrobox-core
-Version: 0
+Version: 99
 Release: 1
 Summary: stub
 License: MIT
