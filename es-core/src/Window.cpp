@@ -1707,7 +1707,21 @@ void Window::choose(GuiComponent* component)
 		}
 }
 
+// What opens or closes something sounds, as it does with the buttons, if what was clicked had no sound of its own
 bool Window::processMouseButton(int button, bool down, int x, int y, unsigned int time)
+{
+	const size_t open = mGuiStack.size();
+	const unsigned int sounds = Sound::navigations();
+
+	const bool handled = click(button, down, x, y, time);
+
+	if (mGuiStack.size() != open && Sound::navigations() == sounds)
+		Sound::navigation(mGuiStack.size() > open ? Sound::Nav::Select : Sound::Nav::Back);
+
+	return handled;
+}
+
+bool Window::click(int button, bool down, int x, int y, unsigned int time)
 {
 	// (the button of the help goes up wherever the pointer is now, and whatever its press did)
 	if (button == 1 && mHelp->release() && !down)

@@ -1,5 +1,6 @@
 #include "components/ComponentTab.h"
 #include "components/TextComponent.h"
+#include "Sound.h"
 #include "Window.h"
 #include "LocaleES.h"
 
@@ -398,6 +399,9 @@ bool ComponentTab::onMouseClick(int button, bool pressed, int x, int y)
 		{
 			if (mHotTab >= 0)
 			{
+				if (mHotTab != mCursor)
+					Sound::navigation(Sound::Nav::Scroll);
+
 				float camOffset = mCameraOffset;
 				mCursor = mHotTab;
 				onCursorChanged(CURSOR_STOPPED);

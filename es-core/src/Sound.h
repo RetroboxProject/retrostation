@@ -17,10 +17,11 @@ class Sound
 
 public:
 	static std::shared_ptr<Sound> get(const std::string& path);
-	// The sounds of moving through the frontend, the defaults of ES-DE (resources/sounds): the same ones in every
+	// The sounds of moving through the frontend, the ones of a theme of ES-DE (resources/sounds): the same ones in every
 	// view and menu, so that every move, step forward and step back has its own
 	enum class Nav { SystemBrowse, QuickSysSelect, Select, Back, Scroll, Favorite, Launch };
 	static void navigation(Nav sound);
+	static unsigned int navigations(); // how many there have been: whether something had its own
 
 	static std::shared_ptr<Sound> getFromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& elem);
 

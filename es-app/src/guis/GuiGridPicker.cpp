@@ -1,6 +1,7 @@
 #include "guis/GuiGridPicker.h"
 
 #include <algorithm>
+#include "Sound.h"
 
 #include "ThemeData.h"
 #include "renderers/Renderer.h"
@@ -225,9 +226,13 @@ bool GuiGridPicker::onMouseClick(int button, bool pressed, int x, int y)
 		return true;
 
 	if (cell == mCursor)
+	{
+		Sound::navigation(Sound::Nav::Select);
 		activate();
+	}
 	else
 	{
+		Sound::navigation(Sound::Nav::Scroll);
 		mCursor = cell;
 		cursorChanged();
 	}

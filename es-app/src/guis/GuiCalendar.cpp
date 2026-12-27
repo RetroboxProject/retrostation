@@ -213,7 +213,6 @@ bool GuiCalendar::accept()
 	}
 
 	mLevel = (Level)(mLevel - 1);
-	Sound::navigation(Sound::Nav::Select);
 	return true;
 }
 
@@ -315,7 +314,7 @@ bool GuiCalendar::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (cell != grid.selected)
 		move(cell - grid.selected);
-	accept();
+	mWindow->choose(this);
 	return true;
 }
 

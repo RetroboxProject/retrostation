@@ -1,6 +1,7 @@
 #include "views/PageView.h"
 
 #include "InputConfig.h"
+#include "Sound.h"
 #include "Window.h"
 #include "renderers/Renderer.h"
 #include "views/ViewController.h"
@@ -16,7 +17,12 @@ PageView::PageView(Window* window, const std::string& title, Kind kind) : GuiCom
 	if (kind == Kind::WINDOW)
 		return;
 
-	mPageHeader.reset(new PageHeader(window, title, [this] { back(); }));
+	mPageHeader.reset(new PageHeader(window, title, [this]
+	{
+		if (mKind == Kind::PAGE) // (between the sections, ViewController does it)
+			Sound::navigation(Sound::Nav::Back);
+		back();
+	}));
 	addChild(mPageHeader.get());
 
 	// (the first screens have nothing under them)

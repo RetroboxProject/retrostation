@@ -27,8 +27,17 @@ std::shared_ptr<Sound> Sound::get(const std::string& path)
 	return sound;
 }
 
+static unsigned int sNavigations = 0;
+
+unsigned int Sound::navigations()
+{
+	return sNavigations;
+}
+
 void Sound::navigation(Nav sound)
 {
+	sNavigations++;
+
 	static const char* const files[] = { ":/sounds/systembrowse.wav", ":/sounds/quicksysselect.wav", ":/sounds/select.wav", ":/sounds/back.wav",
 		":/sounds/scroll.wav", ":/sounds/favorite.wav", ":/sounds/launch.wav" };
 

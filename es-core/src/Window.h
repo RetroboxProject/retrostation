@@ -145,6 +145,8 @@ public:
 	void processPostedFunctions();
 
 private:
+	bool click(int button, bool down, int x, int y, unsigned int time);
+
 	// What the buttons do may be another thing after an input or a click: a click on the help has to do what it says
 	void refreshHelp();
 
