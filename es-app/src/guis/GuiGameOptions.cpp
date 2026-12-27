@@ -540,7 +540,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 			}, ":/icons/equalizer-fill.svg");
 		}
 
-		if (!isApp && ApiSystem::hasLauncherSettings() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
+		if (!isApp && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && game->getType() != FOLDER)
 		{
 			if (game->hasKeyboardMapping())
 			{

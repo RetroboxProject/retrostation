@@ -2047,7 +2047,7 @@ bool FileData::hasP2kFile()
 
 void FileData::importP2k(const std::string& p2k)
 {
-	if (p2k.empty())
+	if (p2k.empty() || !ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY))
 		return;
 
 	std::string p2kPath = getSourceFileData()->getPath() + ".p2k.cfg";
@@ -2086,10 +2086,7 @@ std::string FileData::convertP2kFile()
 
 bool FileData::hasKeyboardMapping()
 {
-	if (!Utils::FileSystem::exists(getKeyboardMappingFilePath()))
-		return hasP2kFile();
-
-	return true;
+	return ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && (Utils::FileSystem::exists(getKeyboardMappingFilePath()) || hasP2kFile());
 }
 
 KeyMappingFile FileData::getKeyboardMapping()

@@ -1990,10 +1990,7 @@ std::string SystemData::getKeyboardMappingFilePath()
 
 bool SystemData::hasKeyboardMapping()
 {
-	if (isCollection())
-		return false;
-
-	return Utils::FileSystem::exists(getKeyboardMappingFilePath());
+	return !isCollection() && ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && Utils::FileSystem::exists(getKeyboardMappingFilePath());
 }
 
 KeyMappingFile SystemData::getKeyboardMapping()

@@ -2209,9 +2209,11 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 		executables.push_back("batocera-padsinfo");
 		break;
 	case ApiSystem::EVMAPY:
-		//executables.push_back("evmapy");
+#ifdef __ANDROID__
+		return false; // (nothing maps the pads to keys there: it is a service of Retrobox)
+#else
 		return true;
-		break;
+#endif
 	case ApiSystem::BATOCERAPREGAMELISTSHOOK:
 		executables.push_back("batocera-preupdate-gamelists-hook");
 		break;

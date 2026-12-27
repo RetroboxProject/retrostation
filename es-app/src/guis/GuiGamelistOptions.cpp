@@ -166,7 +166,7 @@ GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, 
 			mMenu.addEntry(_("EMULATOR AND OPTIONS"), true, [this, sysOptions] { GuiMenu::popSystemConfigurationGui(mWindow, sysOptions); }, ":/icons/equalizer-fill.svg");
 
 			const bool ofGame = file->hasKeyboardMapping();
-			if (ApiSystem::hasLauncherSettings() && (ofGame || srcSystem->getKeyboardMapping().isValid()))
+			if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::ScriptId::EVMAPY) && (ofGame || srcSystem->getKeyboardMapping().isValid()))
 				mMenu.addEntry(_("VIEW PAD TO KEYBOARD INFORMATION"), true, [this, file, srcSystem, ofGame]
 				{
 					if (ofGame)
