@@ -1088,7 +1088,6 @@ int main(int argc, char* argv[])
 					if (!WindowFocus::hasFocus())
 						WindowFocus::setFocus(true);
 
-					StatusBar::onForeground();
 					Settings::setSystemAnimationsOff(AndroidBridge::animationsOff());
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)

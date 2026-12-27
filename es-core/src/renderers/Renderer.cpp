@@ -254,7 +254,13 @@ namespace Renderer
 		
 		setupWindow();
 
+#ifdef __ANDROID__
+		// The activity hides the bars of the system (see StationActivity.kt). SDL would do it for a fullscreen window, but it shows
+		// them again when the app leaves and hides them when it is back, and waits there half a second with the screen black
+		unsigned int windowFlags = getWindowFlags();
+#else
 		unsigned int windowFlags = (Settings::getInstance()->getBool("Windowed") ? 0 : (Settings::getInstance()->getBool("FullscreenBorderless") ? SDL_WINDOW_BORDERLESS : SDL_WINDOW_FULLSCREEN)) | getWindowFlags();
+#endif
 
 #if WIN32
 		if (Settings::getInstance()->getBool("AlwaysOnTop"))

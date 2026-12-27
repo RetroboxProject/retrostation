@@ -7,6 +7,8 @@ import android.os.Process
 import android.os.StrictMode
 import android.graphics.Color
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
@@ -82,9 +84,13 @@ class StationActivity : SDLActivity() {
 
         super.onCreate(savedInstanceState)
 
-        // The surface has the size of the screen whatever the one of the window is. The window is smaller for a moment on the way
-        // back (the lock screen and the other apps have their bars), and Android throws away the frames that do not have the size
-        // that it expects then ("rejecting buffer", in the log of BLASTBufferQueue): the screen could stay black.
+        // The bars are hidden here, and not by SDL (see createWindow in Renderer.cpp). SDL shows them when it starts, with a
+        // message that is before this one
+        Handler(Looper.getMainLooper()).post { applyStatusBarNow() }
+
+        // The surface has the size of the screen whatever the one of the window is. The window is smaller while the bars are
+        // shown, and Android throws away the frames that do not have the size that it expects then ("rejecting buffer", in the
+        // log of BLASTBufferQueue): the screen could stay black.
         val screen = windowManager.maximumWindowMetrics.bounds
         mSurface?.holder?.setFixedSize(maxOf(screen.width(), screen.height()), minOf(screen.width(), screen.height()))
         KeepAliveService.start(this)
@@ -140,7 +146,7 @@ class StationActivity : SDLActivity() {
             }
             w.decorView.systemUiVisibility = flags
         } else {
-            // what SDL does for a fullscreen window
+            // what SDL would do for a fullscreen window
             mFullscreenModeActive = true
             w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
             w.clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN)
@@ -153,7 +159,7 @@ class StationActivity : SDLActivity() {
         }
     }
 
-    /** SDL hides the bars when it makes its window (again, after a game) and the system can do it too: the bar comes back. */
+    /** The system can hide the bar: it comes back. */
     @Suppress("DEPRECATION")
     override fun onSystemUiVisibilityChange(visibility: Int) {
         if (barVisible && (visibility and View.SYSTEM_UI_FLAG_FULLSCREEN) != 0) {
