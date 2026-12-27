@@ -81,6 +81,9 @@ protected:
 	
 	bool cursorHasSaveStatesEnabled();
 
+	// A held, or a long click: the options of the game, or its save states when the two are swapped
+	void showHoldOptions();
+
 	TextComponent mHeaderText;
 	ImageComponent mHeaderImage;
 	ImageComponent mBackground;

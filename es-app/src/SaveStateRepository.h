@@ -16,6 +16,9 @@ public:
 	SaveStateRepository(SystemData* system);
 	~SaveStateRepository();
 
+	// Not on Android: the emulators are other apps, that keep their states to themselves
+	static bool isSupported();
+
 	static bool isEnabled(FileData* game);
 	static int	getNextFreeSlot(FileData* game, std::shared_ptr<SaveStateConfig> config);
 	static void renumberSlots(FileData* game, std::shared_ptr<SaveStateConfig> config);

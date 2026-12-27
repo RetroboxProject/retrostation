@@ -230,10 +230,7 @@ void BasicGameListView::onLongMouseClick(GuiComponent* component)
 	if (component != &mList)
 		return;
 
-	if (Settings::getInstance()->getBool("GameOptionsAtNorth"))
-		showSelectedGameSaveSnapshots();
-	else
-		showSelectedGameOptions();
+	showHoldOptions();
 }
 
 bool BasicGameListView::onMouseWheel(int delta)

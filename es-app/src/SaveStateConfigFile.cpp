@@ -1,4 +1,5 @@
 #include "SaveStateConfigFile.h"
+#include "SaveStateRepository.h"
 #include "SystemData.h"
 #include "FileData.h"
 #include "utils/StringUtil.h"
@@ -265,6 +266,9 @@ static std::map<std::string, std::vector<std::shared_ptr<SaveStateConfig>>> _cac
 
 std::vector<std::shared_ptr<SaveStateConfig>> SaveStateConfigFile::getSaveStateConfigs(SystemData* system)
 {
+	if (!SaveStateRepository::isSupported())
+		return {};
+
 	auto it = _cache.find(system->getName());
 	if (it != _cache.cend())
 		return it->second;

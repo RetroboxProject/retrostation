@@ -56,7 +56,7 @@ static std::map<std::string, std::function<BindableProperty(SystemData*)>> prope
 	{ "group",				[] (SystemData* sys) { return sys->getSystemEnvData()->mGroup; } },		
 	{ "collection",			[] (SystemData* sys) { return sys->isCollection(); } },		
 	{ "showManual",         [] (SystemData* sys) { return sys->getBoolSetting("ShowManualIcon"); } },
-	{ "showSaveStates",     [] (SystemData* sys) { return sys->getBoolSetting("ShowSaveStates"); } },
+	{ "showSaveStates",     [] (SystemData* sys) { return SaveStateRepository::isSupported() && sys->getBoolSetting("ShowSaveStates"); } },
 	{ "showCheevos",        [] (SystemData* sys) { return sys->getShowCheevosIcon() && sys->getBoolSetting("ShowCheevosIcon"); } },
 	{ "showFlags",          [] (SystemData* sys) { return sys->getShowFlags(); } },
 	{ "showFavorites",      [] (SystemData* sys) { return sys->getShowFavoritesIcon(); } },
@@ -1550,7 +1550,7 @@ void SystemData::loadTheme()
 		// System variables
 		sysData["system.cheevos"] = SystemConf::getInstance()->getBool("global.retroachievements") && (isCheevosSupported() || isCollection()) ? "true" : "false";
 		sysData["system.netplay"] = SystemConf::getInstance()->getBool("global.netplay") && isNetplaySupported() ? "true" : "false";
-		sysData["system.savestates"] = isCurrentFeatureSupported(EmulatorFeatures::autosave) ? "true" : "false";
+		sysData["system.savestates"] = SaveStateRepository::isSupported() && isCurrentFeatureSupported(EmulatorFeatures::autosave) ? "true" : "false";
 
 		if (Settings::getInstance()->getString("SortSystems") == "hardware" || Settings::getInstance()->getString("SortSystems") == "hardware-year")
 			sysData["system.sortedBy"] = Utils::String::proper(getSystemMetadata().hardwareType);

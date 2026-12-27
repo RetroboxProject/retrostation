@@ -169,11 +169,7 @@ void ISimpleGameListView::update(const int deltaTime)
 
 	if (mOKButton.isLongPressed(deltaTime))
 	{
-		if (Settings::getInstance()->getBool("GameOptionsAtNorth"))
-			showSelectedGameSaveSnapshots();
-		else
-			showSelectedGameOptions();
-
+		showHoldOptions();
 		return;
 	}
 
@@ -354,6 +350,14 @@ void ISimpleGameListView::showSelectedGameOptions()
 
 	Sound::getFromTheme(mTheme, getName(), "menuOpen")->play();
 	mWindow->pushGui(new GuiGameOptions(mWindow, cursor));
+}
+
+void ISimpleGameListView::showHoldOptions()
+{
+	if (Settings::getInstance()->getBool("GameOptionsAtNorth") && cursorHasSaveStatesEnabled())
+		showSelectedGameSaveSnapshots();
+	else
+		showSelectedGameOptions();
 }
 
 bool ISimpleGameListView::cursorHasSaveStatesEnabled()
@@ -693,7 +697,8 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 		prompts.push_back(HelpPrompt("up/down", _("CHOOSE")));
 	}
 
-	bool invertNorthButton = Settings::getInstance()->getBool("GameOptionsAtNorth");
+	const bool hasSaveStates = cursorHasSaveStatesEnabled();
+	const bool invertNorthButton = hasSaveStates && Settings::getInstance()->getBool("GameOptionsAtNorth");
 
 	prompts.push_back(HelpPrompt(BUTTON_BACK, _("BACK")));
 
@@ -705,7 +710,7 @@ std::vector<HelpPrompt> ISimpleGameListView::getHelpPrompts()
 	if (!UIModeController::getInstance()->isUIModeKid())
 		prompts.push_back(HelpPrompt(BUTTON_OPTIONS, _("OPTIONS")));
 
-	if (cursorHasSaveStatesEnabled())
+	if (hasSaveStates)
 	{
 		if (invertNorthButton)
 		{

@@ -363,10 +363,7 @@ void GridGameListView::onLongMouseClick(GuiComponent* component)
 	if (component != &mGrid)
 		return;
 
-	if (Settings::getInstance()->getBool("GameOptionsAtNorth"))
-		showSelectedGameSaveSnapshots();
-	else
-		showSelectedGameOptions();
+	showHoldOptions();
 }
 
 bool GridGameListView::onMouseWheel(int delta)

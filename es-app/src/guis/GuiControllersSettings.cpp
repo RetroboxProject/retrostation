@@ -17,6 +17,7 @@
 #include "guis/GuiMsgBox.h"
 #include "GuiLoading.h"
 #include "InputManager.h"
+#include "SaveStateRepository.h"
 #include "SystemConf.h"
 #include "ApiSystem.h"
 #include "math/Misc.h"
@@ -284,7 +285,8 @@ void GuiControllersSettings::addButtonSettings()
 	};
 	addSwitch(_("SWITCH CONFIRM & CANCEL BUTTONS IN EMULATIONSTATION"), _("Switches the South and East buttons in the frontend only: the games keep theirs."), "InvertButtons", true, buttonsChanged);
 	addSwitch(_("OPEN THE SETTINGS WITH SELECT"), _("Start opens the options of the screen. When this is off, it is the other way around, as in Batocera."), "SelectOpensMenu", true, buttonsChanged);
-	addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, reload);
+	if (SaveStateRepository::isSupported())
+		addSwitch(_("ACCESS GAME OPTIONS WITH NORTH BUTTON"), _("Switches to short-press North for Savestates & long-press South button for Game Options"), "GameOptionsAtNorth", true, reload);
 	if (ViewController::homeEnabled())
 		addSwitch(_("OPEN THE GAME INFO WITH A"), _("A shows the info of a game, with its play button, instead of launching it. Hold A for the options"), "GameInfoOnPress", true, nullptr);
 	addSwitch(_("CHANGE CONSOLE WITH LEFT AND RIGHT"), _("In the lists of games, without going back to the consoles. L2 and R2 do it too."), "QuickSystemSelect", true, nullptr);

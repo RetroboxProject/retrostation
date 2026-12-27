@@ -187,6 +187,15 @@ std::vector<SaveState*> SaveStateRepository::getSaveStates(FileData* game, std::
 	return std::vector<SaveState*>();
 }
 
+bool SaveStateRepository::isSupported()
+{
+#ifdef __ANDROID__
+	return false;
+#else
+	return true;
+#endif
+}
+
 bool SaveStateRepository::isEnabled(FileData* game)
 {
 	auto system = game->getSourceFileData()->getSystem();

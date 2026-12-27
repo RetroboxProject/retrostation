@@ -29,6 +29,7 @@
 #include "CollectionSystemManager.h"
 #include "EmulationStation.h"
 #include "Scripting.h"
+#include "SaveStateRepository.h"
 #include "SystemData.h"
 #include "VolumeControl.h"
 #include <SDL_events.h>
@@ -506,18 +507,21 @@ static void addSystemGamelistOptions(Window* mWindow, GuiSettings* themeconfig, 
 		});
 
 		// Show SaveStates
-		auto defSS = Settings::getInstance()->getBool("ShowSaveStates") ? _("YES") : _("NO");
-		auto curSS = Settings::getInstance()->getString(system->getName() + ".ShowSaveStates");
-		auto showSaveStates = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SHOW SAVESTATE ICON"), false);
-		showSaveStates->add(_("AUTO"), "", curSS == "" || curSS == "auto");
-		showSaveStates->add(_("YES"), "1", curSS == "1");
-		showSaveStates->add(_("NO"), "0", curSS == "0");
-		themeconfig->addWithDescription(_("SHOW SAVESTATE ICON"), _("DEFAULT VALUE") + " : " + defSS, showSaveStates);
-		themeconfig->addSaveFunc([themeconfig, showSaveStates, system]
+		if (SaveStateRepository::isSupported())
 		{
-			if (Settings::getInstance()->setString(system->getName() + ".ShowSaveStates", showSaveStates->getSelected()))
-				themeconfig->setVariable("reloadAll", true);
-		});
+			auto defSS = Settings::getInstance()->getBool("ShowSaveStates") ? _("YES") : _("NO");
+			auto curSS = Settings::getInstance()->getString(system->getName() + ".ShowSaveStates");
+			auto showSaveStates = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SHOW SAVESTATE ICON"), false);
+			showSaveStates->add(_("AUTO"), "", curSS == "" || curSS == "auto");
+			showSaveStates->add(_("YES"), "1", curSS == "1");
+			showSaveStates->add(_("NO"), "0", curSS == "0");
+			themeconfig->addWithDescription(_("SHOW SAVESTATE ICON"), _("DEFAULT VALUE") + " : " + defSS, showSaveStates);
+			themeconfig->addSaveFunc([themeconfig, showSaveStates, system]
+			{
+				if (Settings::getInstance()->setString(system->getName() + ".ShowSaveStates", showSaveStates->getSelected()))
+					themeconfig->setVariable("reloadAll", true);
+			});
+		}
 
 		// Show Manual
 		auto defMM = Settings::getInstance()->getBool("ShowManualIcon") ? _("YES") : _("NO");
@@ -836,7 +840,8 @@ void GuiMenu::openIconsSettings(GuiSettings* parent)
 
 	s->addOptionList(_("SHOW TAGS ICONS"), { { _("BEFORE NAME"), "auto" },{ _("AFTER NAME") , "1" },{ _("NO"), "2" } }, "ShowTags", true, reload);
 	s->addOptionList(_("SHOW REGION FLAG"), { { _("NO"), "auto" },{ _("BEFORE NAME") , "1" },{ _("AFTER NAME"), "2" } }, "ShowFlags", true, reload);
-	s->addSwitch(_("SHOW SAVESTATE ICON"), "ShowSaveStates", true, reload);
+	if (SaveStateRepository::isSupported())
+		s->addSwitch(_("SHOW SAVESTATE ICON"), "ShowSaveStates", true, reload);
 	s->addSwitch(_("SHOW MANUAL ICON"), "ShowManualIcon", true, reload);
 	s->addSwitch(_("SHOW RETROACHIEVEMENTS ICON"), "ShowCheevosIcon", true, reload);
 	s->addSwitch(_("SHOW GUN ICON"), "ShowGunIconOnGames", true, reload);
