@@ -44,6 +44,9 @@ Lucide (the icon of the wired network, changed; ISC License)
 ES-DE
 	https://es-de.org (MIT) - the intents to start the emulators on Android
 
+iconic-es-de, a theme for ES-DE by Siddy212 (the sounds of the interface, resources/sounds, with their license)
+	https://github.com/Siddy212/iconic-es-de
+
 Twemoji (the flags, resources/flags; CC-BY 4.0; what was changed is in resources/flags/NOTICE)
 	https://github.com/twitter/twemoji
 	The ones of the autonomous communities of Spain are by Liggliluff:
