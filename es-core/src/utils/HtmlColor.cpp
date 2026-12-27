@@ -204,30 +204,18 @@ namespace Utils
 				if (htmlColor != htmlColors.cend())
 					return (htmlColor->second << 8) | 0xFF;
 			}
-			else if (str[0] == '#')
-			{
-				size_t len = str.length();
-				if (len != 7 && len != 9)
-				{
-					LOG(LogWarning) << "Invalid color (bad length, \"" << str << "\" - must be 6 or 8)";
-					return 0;
-				}
 
-				unsigned int val = Utils::String::fromHexString(str.substr(1));
-				if (len == 6)
-					val = (val << 8) | 0xFF;
+			// (the # is optional)
+			const std::string digits = str[0] == '#' ? str.substr(1) : str;
 
-				return val;
-			}
-
-			size_t len = str.length();
+			const size_t len = digits.length();
 			if (len != 6 && len != 8)
 			{
 				LOG(LogWarning) << "Invalid color (bad length, \"" << str << "\" - must be 6 or 8)";
 				return 0;
 			}
 
-			unsigned int val = Utils::String::fromHexString(str);
+			unsigned int val = Utils::String::fromHexString(digits);
 			if (len == 6)
 				val = (val << 8) | 0xFF;
 
