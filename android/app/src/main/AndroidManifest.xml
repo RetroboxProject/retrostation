@@ -100,7 +100,8 @@
 
         <!-- HOME + DEFAULT is what makes Android offer this activity as a home app
              (Settings > Apps > Default apps > Home app). It takes every change of the configuration itself:
-             the ones that are not here would make Android start it again. -->
+             the ones that are not here would make Android start it again. "assetsPaths" is a new wallpaper, icons,
+             colors or font of the system. -->
         <activity
             android:name=".StationActivity"
             android:exported="true"
@@ -109,7 +110,7 @@
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="false"
             android:theme="@style/StationTheme"
-            android:configChanges="keyboardHidden|keyboard|orientation|screenSize|screenLayout|uiMode|navigation|density|smallestScreenSize|layoutDirection|colorMode|locale|fontScale|fontWeightAdjustment|grammaticalGender|touchscreen|mcc|mnc">
+            android:configChanges="keyboardHidden|keyboard|orientation|screenSize|screenLayout|uiMode|navigation|density|smallestScreenSize|layoutDirection|colorMode|locale|fontScale|fontWeightAdjustment|grammaticalGender|touchscreen|mcc|mnc|assetsPaths">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />

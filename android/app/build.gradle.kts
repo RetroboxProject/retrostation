@@ -68,7 +68,8 @@ val rsKeystore: String? = providers.environmentVariable("RS_KEYSTORE").orNull
 
 android {
     namespace = "org.retrobox.retrostation"
-    compileSdk = 35
+    // The first one that has "assetsPaths" (see AndroidManifest.xml)
+    compileSdk = 36
 
     // The one the project is built with: the CI installs exactly this
     ndkVersion = "28.2.13676358"

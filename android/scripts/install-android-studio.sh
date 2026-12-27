@@ -97,5 +97,5 @@ cat <<EOF
 Done. Start it with: android-studio
 First run: choose "Standard" in the setup wizard. It downloads the SDK into ~/Android/Sdk.
 The RetroStation project also needs (Studio offers them on the first sync):
-  SDK Platform 35, NDK (Side by side), CMake 3.22.1
+  SDK Platform 36, NDK (Side by side), CMake 3.22.1
 EOF
