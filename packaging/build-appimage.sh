@@ -7,7 +7,7 @@
 #
 # It runs by itself, but it is a component of retrobox-core: component.ini is at its root,
 # and `retrobox --install-component` (which install.sh of retrobox-core uses) unpacks it in
-# components/emulationstation, so that it needs no FUSE. It has the program, its libraries
+# components/retrostation, so that it needs no FUSE. It has the program, its libraries
 # and the plugins of VLC. It runs with the glibc it was built with or a later one: build it
 # on an old distribution.
 set -euo pipefail
