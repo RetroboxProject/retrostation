@@ -433,11 +433,9 @@ void InputManager::rebuildAllJoysticks(bool deinit)
 			
 	SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, Settings::getInstance()->getBool("BackgroundJoystickInput") ? "1" : "0");
 
-#ifdef __ANDROID__
-	// SDL lists the accelerometer of the phone as a joystick: it is not a controller, and it would count as one
-	// that is not configured
+	// SDL lists the accelerometer of a phone (and the old ones, as the one of the AppImage, the one of a controller
+	// too) as a joystick: it is not a controller, and it would count as one that is not configured
 	SDL_SetHint(SDL_HINT_ACCELEROMETER_AS_JOYSTICK, "0");
-#endif
 
 	SDL_InitSubSystem(SDL_INIT_JOYSTICK);
 
