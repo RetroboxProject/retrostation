@@ -178,8 +178,8 @@ bool Font::unload()
 	return false;
 }
 
-// Where a font of the interface really is: retrobox-core puts them in the folder of the packages, in the one of install.sh or
-// in its own tree. Without Retrobox, the same style of Noto Sans. Any other path is returned as it is.
+// Where a font of the interface really is: retrobox-core has them in its tree, and links them in the folder of the paths.
+// Without Retrobox, the same style of Noto Sans. Any other path is returned as it is.
 static std::string interfaceFont(const std::string& path)
 {
 #ifndef __ANDROID__
@@ -189,13 +189,12 @@ static std::string interfaceFont(const std::string& path)
 
 	const std::string name = path.substr(dir.size());
 
-	std::vector<std::string> dirs = { "/usr/local/share/retrobox/fonts/" };
 	if (const char* root = getenv("RETROBOX_ROOTDIR"))
-		dirs.insert(dirs.begin(), std::string(root) + "/share/fonts/");
-
-	for (const auto& other : dirs)
-		if (Utils::FileSystem::exists(other + name))
-			return other + name;
+	{
+		const std::string own = std::string(root) + "/share/fonts/" + name;
+		if (Utils::FileSystem::exists(own))
+			return own;
+	}
 
 	if (path == FONT_PATH_CONDENSED)
 		return FONT_PATH_FALLBACK;

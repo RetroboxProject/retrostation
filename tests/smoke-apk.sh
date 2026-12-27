@@ -3,7 +3,7 @@
 #
 #   tests/smoke-apk.sh FILE ABI
 #
-# EXPECT_SCREENSCRAPER=1 requires the ScreenScraper scraper in it, as in smoke.sh. It needs the build tools of the SDK
+# EXPECT_SCREENSCRAPER=1 requires the ScreenScraper scraper in it, as in smoke-appimage.sh. It needs the build tools of the SDK
 # (ANDROID_HOME).
 set -euo pipefail
 
@@ -28,7 +28,7 @@ others="$(grep '^lib/' <<<"${listing}" | grep -v "^lib/${abi}/" || true)"
 [[ -z "${others}" ]] || { echo "Libraries of another ABI are in the APK:" >&2; echo "${others}" >&2; exit 1; }
 
 # ScreenScraper: the scraper only exists in libmain.so when the login was compiled in (the
-# repository secret SCREENSCRAPER_DEV_LOGIN): the same proof that tests/smoke.sh asks of the packages
+# repository secret SCREENSCRAPER_DEV_LOGIN): the same proof that tests/smoke-appimage.sh asks for
 if [[ "${EXPECT_SCREENSCRAPER:-0}" == 1 ]]; then
     unzip -p "${apk}" "lib/${abi}/libmain.so" | grep -ac 'jeuInfos.php' > /dev/null \
         || { echo "The ScreenScraper login was configured but libmain.so has no ScreenScraper support" >&2; exit 1; }

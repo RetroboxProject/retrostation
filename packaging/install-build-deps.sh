@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the build dependencies for the distro family we are running on.
 #
-#   packaging/install-build-deps.sh        (as root, inside a build container)
+#   packaging/install-build-deps.sh        (as root)
 #
 # Debian/Ubuntu: apt. Fedora: dnf, after enabling RPM Fusion (free), which is
 # where libvlc lives.
@@ -11,7 +11,7 @@ if command -v apt-get >/dev/null 2>&1; then
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
     apt-get install -y --no-install-recommends \
-        ca-certificates curl git cmake ninja-build build-essential binutils dpkg-dev \
+        ca-certificates curl git cmake ninja-build build-essential binutils \
         pkg-config python3 file \
         libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype-dev \
         libcurl4-openssl-dev libgl1-mesa-dev \
@@ -23,7 +23,7 @@ elif command -v dnf >/dev/null 2>&1; then
             "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm"
     fi
     dnf install -y \
-        git cmake ninja-build gcc-c++ binutils rpm-build pkgconf-pkg-config python3 \
+        git cmake ninja-build gcc-c++ binutils pkgconf-pkg-config python3 \
         SDL2-devel SDL2_mixer-devel freeimage-devel freetype-devel libcurl-devel \
         mesa-libGL-devel pugixml-devel rapidjson-devel vlc-devel \
         alsa-lib-devel openssl-devel fribidi-devel systemd-devel

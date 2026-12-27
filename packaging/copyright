@@ -7,9 +7,9 @@ EmulationStation by Alec Lofquist. It is distributed under the MIT licence
 under the same terms.
 
 The source tree contains third-party code and font assets under their own licences.
-Desktop packages ship only Noto Sans Condensed, the font of the icons and the Font Awesome
+The AppImage has only Noto Sans Condensed, the font of the icons and the Font Awesome
 icon font, for the themes that ask for its icons; Nunito
-and Retrobox Condensed are provided by retrobox-core. Notices are in /usr/share/doc/retrostation/licenses/:
+and Retrobox Condensed are provided by retrobox-core. Notices are in licenses/, next to this file:
 
   id3v2lib   BSD-2-Clause      id3v2lib.LICENSE
   nanosvg    Zlib              nanosvg.NOTICE

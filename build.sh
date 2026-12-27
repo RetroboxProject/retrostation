@@ -9,8 +9,6 @@
 # the image.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-# shellcheck source=packaging/common.sh
-. packaging/common.sh
 
 target="${1:-$(docker version --format '{{.Server.Arch}}')}"
 case "${target}" in
@@ -32,6 +30,6 @@ if [[ -n "${RS_KEYSTORE:-}" ]]; then
 fi
 export SECRETS
 
-version="$(pkg_version)"
+version="${PKG_VERSION:-$(.github/scripts/continuous-version.sh)}"
 docker buildx build "${options[@]}" --build-arg "PKG_VERSION=${version}" --secret id=env,env=SECRETS --output dist .
 echo "build.sh: version ${version} in dist/"

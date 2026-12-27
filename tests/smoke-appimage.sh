@@ -6,7 +6,8 @@
 # The only libraries that are installed are the ones that any desktop has, which the
 # AppImage leaves out: the rest must be in it.
 #
-# EXPECT_SCREENSCRAPER=1: as in smoke.sh.
+# EXPECT_SCREENSCRAPER=1 (set by the workflow when the login secret exists) makes a
+# binary without ScreenScraper support a failure.
 set -euo pipefail
 
 APPIMAGE="$(realpath "${1:?usage: smoke-appimage.sh APPIMAGE}")"

@@ -25,7 +25,7 @@ class TextureResource;
 #ifdef __ANDROID__
 #define UI_FONT_DIR ":/"
 #else
-#define UI_FONT_DIR "/usr/share/retrobox/fonts/"
+#define UI_FONT_DIR "/usr/local/share/retrobox/fonts/"
 #endif
 #define FONT_PATH_REGULAR UI_FONT_DIR "Nunito-Regular.ttf" // the small texts, that are under the others
 #define FONT_PATH_MEDIUM UI_FONT_DIR "Nunito-Medium.ttf"

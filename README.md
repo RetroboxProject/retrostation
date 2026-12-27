@@ -61,7 +61,7 @@ A controller that it does not know is set up the first time, by pressing the but
 - [Making themes](docs/themes.md), and [showing data in them](docs/themes-bindings.md)
 - [The lists of games](docs/gamelists.md): `gamelist.xml` and `es_systems.cfg`
 - [Building it](docs/building.md): on Linux and Android, and its translations
-- [Releases](docs/ci.md): how the packages are made
+- [Releases](docs/ci.md): how they are made
 
 ## License and credits
 

@@ -1,26 +1,17 @@
-name: Build packages
+name: Build and publish
 
-# Builds retrostation (.deb and .rpm, amd64 and arm64 each) on the two latest Ubuntu
-# LTS, the two latest stable Debian and the two latest Fedora, smoke-tests each one in a clean
-# container and publishes them. It also builds, with build.sh, what does not depend on the
-# distribution: the AppImage and the Android APKs (arm64 and armhf: arm64-v8a and armeabi-v7a),
-# always release builds, signed.
+# Builds Retrostation with build.sh, as in any computer: the AppImage of Linux (amd64 and arm64) and
+# the APKs of Android (arm64 and armhf: arm64-v8a and armeabi-v7a), always release builds, signed. It
+# tries them and publishes them.
 #
 # * a push to master publishes the continuous pre-release (tag "continuous", made
 #   again on each push): version <last release>.<UTC timestamp>, which installs
 #   over the last release and over the previous build (.github/scripts);
 # * this workflow run by hand with a version (e.g. v0.3 or v0.3.1) publishes a
-#   release of that tag (tick "prerelease" for a pre-release). If it is already published, it
-#   gets the packages of the distributions that came out after it, built from its tag;
-# * once a month, that is done with the last release: a new distribution needs no new version;
+#   release of that tag (tick "prerelease" for a pre-release);
 # * run by hand with no version, it only builds and tests.
 #
 # What each step does is in a script (build.sh, .github/scripts, packaging, tests).
-#
-# The distributions are resolved on every run (.github/scripts/resolve-matrix.py), so
-# the workflow never needs editing when a new one is released. Their images are copied to
-# the registry of the repository (ghcr.io/<owner>/<repository>-ci), which is where the jobs
-# pull them from: Docker Hub and its mirrors refuse the runners from time to time.
 #
 # APK signature: the repository secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
 # ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see docs/ci.md). Without them each build signs with a
@@ -45,8 +36,6 @@ on:
         required: false
         type: boolean
         default: false
-  schedule:
-    - cron: '41 4 14 * *'
 
 permissions:
   contents: read
@@ -60,17 +49,11 @@ defaults:
     shell: bash
 
 jobs:
-  # What to build: the distributions (and their images), the version and whether ScreenScraper is on.
+  # What to build: the version and whether ScreenScraper is on.
   resolve:
     name: resolve
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     outputs:
-      tag: ${{ steps.release.outputs.tag }}
-      released: ${{ steps.release.outputs.released }}
-      matrix: ${{ steps.matrix.outputs.matrix }}
       version: ${{ steps.version.outputs.version }}
       versioncode: ${{ steps.version.outputs.versioncode }}
       screenscraper: ${{ steps.screenscraper.outputs.screenscraper }}
@@ -80,41 +63,17 @@ jobs:
         with:
           fetch-depth: 0 # (the version comes from the tags)
 
-      # The release to publish, and the commit of the packages: its tag, when it is published already
-      - name: Choose the release
-        id: release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.version }}
-        run: |
-          [[ "${GITHUB_EVENT_NAME}" != schedule ]] || TAG="$(gh release view --json tagName --jq .tagName)"
-          if [[ -n "${TAG}" && ! "${TAG}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
-            echo "Invalid version: ${TAG}" >&2
-            exit 1
-          fi
-          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
-          if [[ -n "${TAG}" ]] && assets="$(gh release view "${TAG}" --json assets --jq '.assets[].name')"; then
-            echo "released=${TAG}" >> "${GITHUB_OUTPUT}"
-            printf 'RELEASED_ASSETS<<END\n%s\nEND\n' "${assets}" >> "${GITHUB_ENV}"
-          fi
-
-      - name: Resolve the distributions and copy their images
-        id: matrix
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          IMAGE_MIRROR: ghcr.io/${{ github.repository }}-ci
-        run: |
-          command -v skopeo > /dev/null || { sudo apt-get update && sudo apt-get install -y skopeo; }
-          skopeo login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin <<< "${GITHUB_TOKEN}"
-          .github/scripts/resolve-matrix.py
-
       # The version is passed to every builder: the one asked for by hand, else
       # the continuous one (the last release's number plus the UTC timestamp).
       - name: Choose the version
         id: version
         env:
-          TAG: ${{ steps.release.outputs.tag }}
+          TAG: ${{ inputs.version }}
         run: |
+          if [[ -n "${TAG}" && ! "${TAG}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "Invalid version: ${TAG}" >&2
+            exit 1
+          fi
           version="${TAG#v}"
           version="${version:-$(.github/scripts/continuous-version.sh)}"
           echo "version=${version}" >> "${GITHUB_OUTPUT}"
@@ -135,134 +94,36 @@ jobs:
           echo "screenscraper=${screenscraper}" >> "${GITHUB_OUTPUT}"
           echo "ScreenScraper support: ${screenscraper}"
 
-  build-linux:
-    name: build (${{ matrix.name }})
-    needs: resolve
-    if: needs.resolve.outputs.matrix != ''
-    runs-on: ${{ matrix.runner }}
-    permissions:
-      contents: read
-      packages: read
-    container:
-      image: ${{ matrix.image }}
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ github.token }}
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
-    steps:
-      - name: Bootstrap (git)
-        run: |
-          if command -v apt-get >/dev/null 2>&1; then
-            echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-retries
-            apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git ca-certificates
-          else
-            dnf install -y git
-          fi
-
-      - name: Check out
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.resolve.outputs.released }}
-
-      - name: Install build dependencies
-        run: packaging/install-build-deps.sh
-
-      - name: Mask the ScreenScraper login
-        env:
-          SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
-        run: .github/scripts/mask-screenscraper.sh
-
-      - name: Build
-        env:
-          PKG_VERSION: ${{ needs.resolve.outputs.version }}
-          SCREENSCRAPER_DEV_LOGIN: ${{ secrets.SCREENSCRAPER_DEV_LOGIN }}
-        run: packaging/build.sh
-
-      - name: Package
-        env:
-          PKG_VERSION: ${{ needs.resolve.outputs.version }}
-          KIND: ${{ matrix.kind }}
-        run: packaging/build-"${KIND}".sh . dist
-
-      - name: Upload the package
-        uses: actions/upload-artifact@v7
-        with:
-          name: pkg-${{ matrix.name }}
-          path: |
-            dist/*.deb
-            dist/*.rpm
-          if-no-files-found: error
-
-  # Install each package in a clean container, which proves that its
-  # dependencies resolve from the distro repositories alone.
-  test-linux:
-    name: test (${{ matrix.name }})
-    needs: [resolve, build-linux]
-    runs-on: ${{ matrix.runner }}
-    permissions:
-      contents: read
-      packages: read
-    container:
-      image: ${{ matrix.image }}
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ github.token }}
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.resolve.outputs.matrix) }}
-    steps:
-      - name: Check out
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.resolve.outputs.released }}
-
-      - name: Download the package
-        uses: actions/download-artifact@v8
-        with:
-          name: pkg-${{ matrix.name }}
-          path: pkg
-
-      - name: Install and check
-        env:
-          GLOB: ${{ matrix.glob }}
-          EXPECT_SCREENSCRAPER: ${{ needs.resolve.outputs.screenscraper }}
-        run: |
-          file="$(find pkg -name "${GLOB}" | head -n1)"
-          bash tests/smoke.sh "${file}"
-
   # The AppImage and the APKs, one per ABI: arm64 (arm64-v8a, the Switch and any current phone) and armhf
-  # (armeabi-v7a, 32 bit systems). build.sh makes them in its own container, as it does in any computer.
-  build-portable:
+  # (armeabi-v7a, 32 bit systems)
+  build:
     name: build and test (${{ matrix.name }})
     needs: resolve
-    if: needs.resolve.outputs.released == ''
     runs-on: ${{ matrix.runner }}
-    permissions:
-      contents: read
-      packages: read
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: appimage-amd64, target: amd64, image: amd64, runner: ubuntu-latest }
-          - { name: appimage-arm64, target: arm64, image: arm64, runner: ubuntu-24.04-arm }
-          - { name: android-arm64, target: android, abi: arm64-v8a, image: amd64, runner: ubuntu-latest }
-          - { name: android-armhf, target: android, abi: armeabi-v7a, image: amd64, runner: ubuntu-latest }
+          - { name: appimage-amd64, target: amd64, runner: ubuntu-latest }
+          - { name: appimage-arm64, target: arm64, runner: ubuntu-24.04-arm }
+          - { name: android-arm64, target: android, abi: arm64-v8a, runner: ubuntu-latest }
+          - { name: android-armhf, target: android, abi: armeabi-v7a, runner: ubuntu-latest }
     steps:
       - name: Check out
         uses: actions/checkout@v7
 
-      # (with the name that the Dockerfiles ask for)
-      - name: Pull the copy of the image of Debian 12
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          IMAGE: ghcr.io/${{ github.repository }}-ci:debian-bookworm-${{ matrix.image }}
+      # Docker Hub refuses the runners now and then: its mirrors have the same image, with the name that the
+      # Dockerfiles ask for
+      - name: Pull the image of Debian 12
         run: |
-          docker login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin <<< "${GITHUB_TOKEN}"
-          docker pull "${IMAGE,,}"
-          docker tag "${IMAGE,,}" debian:bookworm
+          for registry in docker.io public.ecr.aws/docker mirror.gcr.io docker.io; do
+            if docker pull "${registry}/library/debian:bookworm"; then
+              docker tag "${registry}/library/debian:bookworm" debian:bookworm
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
 
       - name: Mask the ScreenScraper login
         env:
@@ -310,10 +171,8 @@ jobs:
   # The continuous pre-release of a push, or the release asked for by hand.
   publish:
     name: publish
-    if: >-
-      !failure() && !cancelled() && needs.test-linux.result == 'success' &&
-      (github.event_name == 'push' || needs.resolve.outputs.tag != '')
-    needs: [resolve, test-linux, build-portable]
+    if: github.event_name == 'push' || inputs.version != ''
+    needs: [resolve, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -335,24 +194,16 @@ jobs:
           merge-multiple: true
 
       - name: Publish the continuous pre-release
-        if: needs.resolve.outputs.tag == ''
+        if: inputs.version == ''
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.resolve.outputs.version }}
         run: .github/scripts/publish-release.sh continuous dist "${VERSION}"
 
-      # (for its SHA256SUMS, which is made again)
-      - name: Get what the release has already
-        if: needs.resolve.outputs.released != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.resolve.outputs.released }}
-        run: gh release download "${TAG}" --repo "${GITHUB_REPOSITORY}" --dir dist --skip-existing
-
       - name: Publish the GitHub Release
-        if: needs.resolve.outputs.tag != ''
+        if: inputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.resolve.outputs.tag }}
+          TAG: ${{ inputs.version }}
           PRERELEASE: ${{ inputs.prerelease && '--prerelease' || '' }}
         run: .github/scripts/publish-release.sh tag "${TAG}" dist ${PRERELEASE}

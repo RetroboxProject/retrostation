@@ -27,19 +27,14 @@ sudo packaging/install-build-deps.sh    # the libraries and the compiler
 packaging/build.sh                      # leaves ./emulationstation
 ```
 
-It is a CMake project: for another distribution, the names in `install-build-deps.sh` say what it needs. To make the
-packages:
-
-```bash
-packaging/build-deb.sh . dist           # or build-rpm.sh
-```
+It is a CMake project: for another distribution, the names in `install-build-deps.sh` say what it needs.
 
 ### Trying it
 
-Over an installed Retrobox, with its games and settings:
+In the place of the one of an installed Retrobox, with its games and settings:
 
 ```bash
-sudo apt install ./dist/retrostation_*.deb
+./build.sh && sudo retrobox --install-component dist/retrostation-*.AppImage
 retrobox -- --windowed --resolution 1280 720 --debug
 ```
 
