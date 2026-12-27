@@ -55,9 +55,9 @@ namespace
 		return true;
 	}
 
-	void say(Window* window, const std::string& text)
+	void say(Window* window, const std::string& text, const std::function<void(bool)>& finished)
 	{
-		window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr, ICON_ERROR));
+		window->pushGui(new GuiMsgBox(window, text, _("OK"), [finished] { finished(false); }, ICON_ERROR));
 	}
 
 	// The emulators there was nothing to offer for, with their executable (none: Retrobox has no installer for it).
@@ -75,13 +75,13 @@ namespace
 	}
 
 	// L1+R1 held: the emulator is offered to be updated, and the game is not started
-	bool updateEmulator(Window* window, const std::string& retrobox, const std::string& emulator)
+	bool updateEmulator(Window* window, const std::string& retrobox, const std::string& emulator, const std::function<void(bool)>& finished)
 	{
 		LOG(LogInfo) << "The update chord is held: updating the emulator '" << emulator << "' instead of launching";
 
 		if (!isPlainName(emulator))
 		{
-			say(window, _("The emulator of this game is unknown, so it can't be updated."));
+			say(window, _("The emulator of this game is unknown, so it can't be updated."), finished);
 			return true;
 		}
 
@@ -90,20 +90,20 @@ namespace
 		const std::string quoted = Utils::FileSystem::getEscapedPath(retrobox);
 		if (!runCommand(quoted + " --update-emulator-info " + emulator + " 2>/dev/null", lines, status))
 		{
-			say(window, _("Retrobox could not be asked about this emulator."));
+			say(window, _("Retrobox could not be asked about this emulator."), finished);
 			return true;
 		}
 
 		if (status == EXIT_NO_INSTALLER)
 		{
-			say(window, Utils::String::replace(_("Retrobox has no installer for %s, so it can't be updated."), "%s", emulator));
+			say(window, Utils::String::replace(_("Retrobox has no installer for %s, so it can't be updated."), "%s", emulator), finished);
 			return true;
 		}
 
 		if (status != 0 || lines.size() < 2 || lines[0].empty() || lines[1].empty())
 		{
 			LOG(LogError) << "'retrobox --update-emulator-info " << emulator << "' ended with status " << status;
-			say(window, _("Retrobox could not be asked about this emulator."));
+			say(window, _("Retrobox could not be asked about this emulator."), finished);
 			return true;
 		}
 
@@ -112,12 +112,13 @@ namespace
 		options.log = lines[1];
 		options.reinstall = true;
 		options.command = { retrobox, "--update-emulator", emulator };
+		options.onClose = [finished](int) { finished(false); };
 		ViewController::get()->openTask(options);
 		return true;
 	}
 
-	// The emulator is missing: it is offered to be installed, and `proceed` starts the game once it is
-	bool installEmulator(Window* window, const std::string& retrobox, const std::string& emulator, const std::function<void()>& proceed)
+	// The emulator is missing: it is offered to be installed, and the game starts once it is
+	bool installEmulator(Window* window, const std::string& retrobox, const std::string& emulator, const std::function<void(bool)>& finished)
 	{
 		// anything odd means there is nothing to offer: the launch goes on, and fails its usual way
 		if (!isPlainName(emulator) || nothingToOffer(emulator))
@@ -149,12 +150,7 @@ namespace
 		options.label = lines[0];
 		options.log = lines[1];
 		options.command = { retrobox, "--install-emulator", lines[2] };
-		options.onClose = [proceed](int result)
-		{
-			if (result == TaskView::EXIT_INSTALLED && proceed)
-				proceed();
-		};
-
+		options.onClose = [finished](int result) { finished(result == TaskView::EXIT_INSTALLED); };
 		ViewController::get()->openTask(options);
 		return true;
 	}
@@ -162,7 +158,7 @@ namespace
 
 namespace EmulatorUpdate
 {
-	bool handleLaunch(Window* window, const std::string& emulator, const std::function<void()>& proceed)
+	bool handleLaunch(Window* window, const std::string& emulator, const std::function<void(bool)>& finished)
 	{
 		if (window == nullptr)
 			return false;
@@ -173,8 +169,8 @@ namespace EmulatorUpdate
 			return false;
 
 		if (InputManager::getInstance()->isReinstallChordHeld())
-			return updateEmulator(window, retrobox, emulator);
+			return updateEmulator(window, retrobox, emulator, finished);
 
-		return installEmulator(window, retrobox, emulator, proceed);
+		return installEmulator(window, retrobox, emulator, finished);
 	}
 }

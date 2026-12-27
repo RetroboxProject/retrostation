@@ -1319,12 +1319,25 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			emulator = emulator.substr(0, emulator.find('_'));
 		}
 
-		return EmulatorUpdate::handleLaunch(mWindow, emulator, [this, game, options, center, targetSize, allowCheckLaunchOptions]
+		const bool taken = EmulatorUpdate::handleLaunch(mWindow, emulator, [this, game, options, center, targetSize, allowCheckLaunchOptions](bool installed)
 		{
+			if (!installed)
+			{
+				resumeMusic();
+				return;
+			}
+
+			if (AudioManager::isInitialized())
+				AudioManager::getInstance()->allowMusic(true); // (nothing plays until the launch stops it again)
 			offered = true;
 			launch(game, options, center, targetSize, allowCheckLaunchOptions);
 			offered = false;
 		});
+
+		// The music is off from when a game is opened to when it is over, also while its emulator is installed
+		if (taken && AudioManager::isInitialized())
+			AudioManager::getInstance()->fadeOutAndHold(MUSIC_FADE_OUT_MS);
+		return taken;
 	};
 
 	// RomM game not downloaded yet : download it, then launch it the same way
@@ -1487,7 +1500,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			// there is something to do first (an install, an update): ES comes back from the black
 			if (offerEmulator())
 			{
-				resumeMusic();
 				GuiComponent::isLaunchTransitionRunning = false;
 				mLockInput = false;
 				mWindow->fadeFromBlack(sectionTransitionStyle() == "instant" ? 1.0f : 0.0f);

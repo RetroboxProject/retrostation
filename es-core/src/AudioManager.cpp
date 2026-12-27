@@ -477,6 +477,9 @@ void AudioManager::allowMusic(bool allowed)
 
 void AudioManager::fadeOutAndHold(int ms)
 {
+	if (!mMusicAllowed) // (it is off, or on its way)
+		return;
+
 	mMusicAllowed = false;
 
 	// a stream the user wants through the games goes on, at its volume of the games
