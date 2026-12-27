@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Retrostation in a container of Debian 12, with Docker, and leaves it in dist/.
+# Builds Retrostation in a container of Debian, with Docker, and leaves it in dist/.
 #
 #   ./build.sh [amd64|arm64]                       the AppImage (default: for this machine)
 #   ./build.sh android [arm64-v8a|armeabi-v7a]     the APK (default: arm64-v8a)

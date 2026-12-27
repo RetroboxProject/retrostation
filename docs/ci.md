@@ -12,8 +12,8 @@ brings, and the APKs for Android.
 [`release.sh`](https://github.com/RetroboxProject/retrobox-core/blob/main/dev/release.sh), in retrobox-core, does it together
 with the rest of Retrobox.
 
-- **Both** are made by [`build.sh`](building.md#the-appimage-and-the-apk-with-docker), as in any computer: in Debian 12, so
-  that the AppImage runs in as many distributions as possible.
+- **Both** are made by [`build.sh`](building.md#the-appimage-and-the-apk-with-docker), as in any computer: the AppImage
+  in the current stable Debian (13), and it runs in the distributions that are as recent.
 - **Each step is a script** that can be run by hand: `build.sh`, the ones of `packaging/`, the ones of `tests/` (`smoke-*.sh`)
   and `.github/scripts/`. Nothing is published unless all of them went well.
 

@@ -2,7 +2,7 @@
 
 ## The AppImage and the APK, with Docker
 
-It is how they are made for the releases. It needs nothing but Docker, as everything goes in a container of Debian 12
+It is how they are made for the releases. It needs nothing but Docker, as everything goes in a container of Debian
 ([`Dockerfile`](../Dockerfile), [`android/Dockerfile`](../android/Dockerfile)), and leaves them in `dist/`:
 
 ```bash

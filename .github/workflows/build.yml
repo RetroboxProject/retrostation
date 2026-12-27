@@ -114,11 +114,15 @@ jobs:
 
       # Docker Hub refuses the runners now and then: its mirrors have the same image, with the name that the
       # Dockerfiles ask for
-      - name: Pull the image of Debian 12
+      - name: Pull the image of Debian
+        env:
+          DOCKERFILE: ${{ matrix.abi && 'android/Dockerfile' || 'Dockerfile' }}
         run: |
+          image="$(sed -n 's/^FROM \(.*\) AS build$/\1/p' "${DOCKERFILE}")"
+          echo "IMAGE=${image}" >> "${GITHUB_ENV}"
           for registry in docker.io public.ecr.aws/docker mirror.gcr.io docker.io; do
-            if docker pull "${registry}/library/debian:bookworm"; then
-              docker tag "${registry}/library/debian:bookworm" debian:bookworm
+            if docker pull "${registry}/library/${image}"; then
+              docker tag "${registry}/library/${image}" "${image}"
               exit 0
             fi
             sleep 10
@@ -157,7 +161,7 @@ jobs:
           if [[ -n "${ABI}" ]]; then
             tests/smoke-apk.sh dist/*.apk "${ABI}"
           else
-            docker run --rm -e EXPECT_SCREENSCRAPER -v "${PWD}:/src" -w /src debian:bookworm \
+            docker run --rm -e EXPECT_SCREENSCRAPER -v "${PWD}:/src" -w /src "${IMAGE}" \
               bash -c 'tests/smoke-appimage.sh dist/*.AppImage'
           fi
 
