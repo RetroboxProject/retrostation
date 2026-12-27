@@ -3908,6 +3908,9 @@ msgstr "ПОКАЗАТЬ ИКОНКУ СОХРАНЕНИЙ В СПИСКАХ"
 msgid "SHOW MANUAL ICON"
 msgstr "ПОКАЗАТЬ ИКОНКУ РУКОВОДСТВА В СПИСКАХ"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr "ПОКАЗАТЬ ИКОНКУ НЕСКОЛЬКИХ ДИСКОВ"
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "ПОКАЗАТЬ ИКОНКУ РЕТРОДОСТИЖЕНИЙ"
 

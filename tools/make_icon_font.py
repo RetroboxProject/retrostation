@@ -111,6 +111,7 @@ CODES = {
     0xF177: "delete-back-2-fill",
     0xF1B9: "steering-2-fill",
     0xF1DE: "equalizer-fill",
+    0xF51F: "retrobox-discs",
 }
 
 

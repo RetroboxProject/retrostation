@@ -3859,6 +3859,9 @@ msgstr "목록에 상태저장 아이콘 표시"
 msgid "SHOW MANUAL ICON"
 msgstr "목록에 매뉴얼 아이콘 표시"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "레트로도전과제 아이콘 표시"
 

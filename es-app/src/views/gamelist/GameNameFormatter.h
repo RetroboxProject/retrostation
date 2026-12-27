@@ -30,6 +30,7 @@ private:
   	bool mShowWheelIcon;
     	bool mShowTrackballIcon;
       	bool mShowSpinnerIcon;
+	bool mShowMultiDiscIcon;
 
 	int mShowFlags;
 	int mShowTags;

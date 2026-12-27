@@ -134,6 +134,7 @@ public:
 	const bool isVerticalArcadeGame();
 	const bool isLightGunGame();
   	const bool isWheelGame();
+	bool isMultiDiscGame(); // (a playlist of discs: .m3u)
     	const bool isTrackballGame();
       	const bool isSpinnerGame();
 	inline std::string getFullPath() { return getPath(); };

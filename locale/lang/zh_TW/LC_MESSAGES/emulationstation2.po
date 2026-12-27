@@ -3838,6 +3838,9 @@ msgstr "在清單中顯示存檔狀態旗幟"
 msgid "SHOW MANUAL ICON"
 msgstr "在清單中顯示手冊圖示"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "顯示RETROACHIEVEMENTS復古成就圖示"
 

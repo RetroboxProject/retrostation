@@ -3900,6 +3900,9 @@ msgstr "عرض أيقونة حالة الحفظ"
 msgid "SHOW MANUAL ICON"
 msgstr "إظهار أيقونة دليل الاستخدام"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "إظهار أيقونة RETROACHIEVEMENTS"
 

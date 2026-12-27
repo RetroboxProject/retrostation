@@ -3866,6 +3866,9 @@ msgstr "Zobraziť ikonu uloženej pozície"
 msgid "SHOW MANUAL ICON"
 msgstr "Zobraziť ručnú ikonu"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "Zobraziť ikonu retroachievements"
 

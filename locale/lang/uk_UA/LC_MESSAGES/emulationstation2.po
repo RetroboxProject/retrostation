@@ -3883,6 +3883,9 @@ msgstr "ПОКАЗУВАТИ ЗНАЧОК ЗБЕРЕЖЕННЯ СТАНУ"
 msgid "SHOW MANUAL ICON"
 msgstr "ПОКАЗУВАТИ ЗНАЧОК ПОСІБНИКА"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "ПОКАЗУВАТИ ЗНАЧОК RETROACHIEVEMENTS"
 

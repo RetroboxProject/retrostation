@@ -25,6 +25,7 @@
 #define WHEEL			_U("\uF1B9")
 #define TRACKBALL		_U("\uF111")
 #define SPINNER 		_U("\uF10C")
+#define DISCS			_U("\uF51F")
 
 #define RATINGSTAR _U("\uF005")
 #define REMOTEICON _U("\uF0C2") // cloud : RomM game not downloaded yet
@@ -45,6 +46,8 @@ GameNameFormatter::GameNameFormatter(SystemData* system)
 	mShowWheelIcon = system->getName() != "wheel" && system->getBoolSetting("ShowWheelIconOnGames");
 	mShowTrackballIcon = system->getName() != "trackball" && system->getBoolSetting("ShowTrackballIconOnGames");
 	mShowSpinnerIcon = system->getName() != "spinner" && system->getBoolSetting("ShowSpinnerIconOnGames");
+
+	mShowMultiDiscIcon = system->getBoolSetting("ShowMultiDiscIcon");
 
 	mShowFlags = system->getShowFlags();
 	mShowTags = system->getShowTags();
@@ -195,6 +198,9 @@ std::string GameNameFormatter::getDisplayName(FileData* fd, bool showFolderIcon,
 
 	if (mShowSpinnerIcon && fd->getSourceFileData()->isSpinnerGame())
 		after.push_back(SPINNER);
+
+	if (mShowMultiDiscIcon && fd->isMultiDiscGame())
+		after.push_back(DISCS);
 
 	if (mShowCheevosIcon && fd->hasCheevos())
 		after.push_back(CHEEVOSICON);

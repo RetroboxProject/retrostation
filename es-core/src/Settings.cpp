@@ -358,6 +358,7 @@ void Settings::setDefaults()
 	mBoolMap["ShowGunIconOnGames"] = true;
 	mBoolMap["ShowTrackballIconOnGames"] = true;
 	mBoolMap["ShowSpinnerIconOnGames"] = true;
+	mBoolMap["ShowMultiDiscIcon"] = true;
 
 	mBoolMap["SlideshowScreenSaverCustomVideoSource"] = false;
 	mStringMap["SlideshowScreenSaverVideoFilter"] = ".mp4,.avi";

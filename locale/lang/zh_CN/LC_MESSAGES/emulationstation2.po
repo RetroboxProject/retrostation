@@ -3843,6 +3843,9 @@ msgstr "显示存档图标"
 msgid "SHOW MANUAL ICON"
 msgstr "显示手册图标"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "显示RetroAchievements图标"
 

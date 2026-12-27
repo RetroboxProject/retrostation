@@ -507,6 +507,11 @@ const bool FileData::isWheelGame()
 	//return Genres::genreExists(&getMetadata(), GENRE_WHEEL);
 }
 
+bool FileData::isMultiDiscGame()
+{
+	return getType() == GAME && Utils::FileSystem::getLowerExtension(getPath()) == ".m3u";
+}
+
 const bool FileData::isTrackballGame()
 {
 	return MameNames::getInstance()->isTrackball(Utils::FileSystem::getStem(getPath()), mSystem->getName(), mSystem && mSystem->hasPlatformId(PlatformIds::ARCADE));

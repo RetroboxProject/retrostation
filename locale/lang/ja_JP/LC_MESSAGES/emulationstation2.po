@@ -3878,6 +3878,9 @@ msgstr "ステートセーブアイコンを表示"
 msgid "SHOW MANUAL ICON"
 msgstr "マニュアルアイコンを表示"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "RetroAchievements アイコンを表示"
 

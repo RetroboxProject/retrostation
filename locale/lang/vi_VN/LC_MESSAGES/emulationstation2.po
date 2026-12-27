@@ -3866,6 +3866,9 @@ msgstr "HIỂN THỊ BIỂU TƯỢNG ĐIỂM LƯU"
 msgid "SHOW MANUAL ICON"
 msgstr "HIỂN THỊ BIỂU TƯỢNG THỦ CÔNG"
 
+msgid "SHOW MULTI-DISC ICON"
+msgstr ""
+
 msgid "SHOW RETROACHIEVEMENTS ICON"
 msgstr "HIỂN THỊ BIỂU TƯỢNG RETROACHIEVEMENTS"
 
