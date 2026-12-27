@@ -183,11 +183,19 @@ void ImageComponent::resize()
 		}
 	}
 
-	//mSize[0] = Math::round(mSize.x());
-	//mSize[1] = Math::round(mSize.y());	
-	//mTexture->rasterizeAt((size_t)mSize.x(), (size_t)mSize.y());
+	if (mTexture->isTiled()) // (its size is the one of the pattern)
+		mTexture->rasterizeAt((size_t)Math::round(mSize.x()), (size_t)Math::round(mSize.y()));
+	else
+	{
+		auto sized = TextureResource::atSize(mTexture, mSize.x(), mSize.y());
+		if (sized != mTexture)
+		{
+			mTexture->setRequired(false);
+			mTexture = sized;
+			mTexture->setRequired(isShowing());
+		}
+	}
 
-	mTexture->rasterizeAt((size_t)Math::round(mSize.x()), (size_t)Math::round(mSize.y()));
 	onSizeChanged();
 }
 

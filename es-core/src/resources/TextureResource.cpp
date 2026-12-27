@@ -141,6 +141,7 @@ std::shared_ptr<TextureResource> TextureResource::get(const std::string& path, b
 	// need to create it
 	std::shared_ptr<TextureResource> tex;
 	tex = std::make_shared<TextureResource>(std::get<0>(key), tile, linear, dynamic, !forceLoad, maxSize);
+	tex->mKey = key;
 
 	auto loadMode = forceLoad ? TextureLoadMode::STANDARD: TextureLoadMode::NOLOAD;
 	std::shared_ptr<TextureData> data = sTextureDataManager.get(tex.get(), loadMode);
@@ -256,6 +257,34 @@ void TextureResource::rasterizeAt(size_t width, size_t height)
 	auto data = mTextureData ? mTextureData : sTextureDataManager.get(this, TextureLoadMode::NOLOAD);
 	if (data != nullptr)
 		data->rasterizeAt((float)width, (float)height);
+}
+
+std::shared_ptr<TextureResource> TextureResource::atSize(const std::shared_ptr<TextureResource>& texture, float width, float height)
+{
+	const int wanted = (int)Math::round(height);
+	const std::string size = std::to_string(wanted);
+	const std::string& path = std::get<0>(texture->mKey);
+
+	if (wanted <= 0)
+		return texture;
+
+	if (path.empty() || !texture->isScalable())
+	{
+		texture->rasterizeAt((size_t)Math::round(width), (size_t)wanted);
+		return texture;
+	}
+
+	// (one that is hardly bigger will do: what changes its size little by little does not need one for each step)
+	const int drawn = texture->getSize().y();
+	if (drawn == 0 || (drawn >= wanted && drawn * 10 <= wanted * 11) || std::get<3>(texture->mKey) == size)
+		return texture;
+
+	const bool dynamic = texture->mTextureData == nullptr;
+	const MaxSizeInfo maxSize((float)Renderer::getScreenWidth(), (float)wanted, false);
+	auto sized = get(path, std::get<1>(texture->mKey), std::get<2>(texture->mKey), true, dynamic, true, &maxSize, size);
+
+	auto data = sized->mTextureData ? sized->mTextureData : sTextureDataManager.get(sized.get(), TextureLoadMode::NOLOAD);
+	return data != nullptr && (data->isLoaded() || data->load()) ? sized : texture;
 }
 
 bool TextureResource::isLoaded() const

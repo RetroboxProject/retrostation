@@ -65,15 +65,6 @@ void RatingComponent::onSizeChanged()
 	else if (mSize.x() == 0)
 		mSize[0] = ((mSize.y() - mPadding.y() - mPadding.w()) * NUM_RATING_STARS) + mPadding.x() + mPadding.z();
 
-	if (mSize.y() > 0)
-	{
-		size_t heightPx = (size_t)Math::round(mSize.y());
-		if (mFilledTexture)
-			mFilledTexture->rasterizeAt(heightPx, heightPx);
-		if (mUnfilledTexture)
-			mUnfilledTexture->rasterizeAt(heightPx, heightPx);
-	}
-
 	updateVertices();
 }
 
@@ -162,6 +153,10 @@ void RatingComponent::render(const Transform4x4f& parentTrans)
 
 	if (!isVisible() || mFilledTexture == nullptr || mUnfilledTexture == nullptr)
 		return;
+
+	const float star = mSize.y() - mPadding.y() - mPadding.w();
+	mFilledTexture = TextureResource::atSize(mFilledTexture, star, star);
+	mUnfilledTexture = TextureResource::atSize(mUnfilledTexture, star, star);
 
 	Transform4x4f trans = parentTrans * getTransform();
 

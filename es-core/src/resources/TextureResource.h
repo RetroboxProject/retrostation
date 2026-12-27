@@ -31,6 +31,10 @@ public:
 	// For scalable source images in textures we want to set the resolution to rasterize at
 	void rasterizeAt(size_t width, size_t height);
 
+	// The texture to draw `texture` at that size with. A vector image has one for each size, shared by all that draw it at that size:
+	// with a single one, as big as the biggest needs, the small ones skip pixels of it (the filter only reads the four around a point)
+	static std::shared_ptr<TextureResource> atSize(const std::shared_ptr<TextureResource>& texture, float width, float height);
+
 	const Vector2i getSize() const;
 	const Vector2f getPhysicalSize() const;
 
@@ -66,6 +70,7 @@ private:
 	bool							mForceLoad;
 
 	typedef std::tuple<std::string, bool, bool, std::string> TextureKeyType;
+	TextureKeyType					mKey; // the one it has in the map
 	static std::map< TextureKeyType, std::weak_ptr<TextureResource> > sTextureMap; // map of textures, used to prevent duplicate textures
 	static std::set<TextureResource*> 	sNonDynamicTextureResources;
 };

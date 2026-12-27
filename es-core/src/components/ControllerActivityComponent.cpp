@@ -112,24 +112,6 @@ void ControllerActivityComponent::onSizeChanged()
 
 	for (int idx = 0; idx < MAX_PLAYERS; idx++)
 		mPads[idx].batteryText = nullptr;
-
-	if (mSize.y() > 0 && mPadTexture)
-	{
-		size_t heightPx = (size_t)Math::round(mSize.y());
-		mPadTexture->rasterizeAt(heightPx, heightPx);
-	}	
-
-	if (mSize.y() > 0 && mGunTexture)
-	{
-		size_t heightPx = (size_t)Math::round(mSize.y());
-		mGunTexture->rasterizeAt(heightPx, heightPx);
-	}
-
-	if (mSize.y() > 0 && mWheelTexture)
-	{
-		size_t heightPx = (size_t)Math::round(mSize.y());
-		mWheelTexture->rasterizeAt(heightPx, heightPx);
-	}
 }
 
 bool ControllerActivityComponent::input(InputConfig* config, Input input)
@@ -560,8 +542,9 @@ Vector2f ControllerActivityComponent::getTextureSize(std::shared_ptr<TextureReso
 	return imageSize;
 }
 
-int ControllerActivityComponent::renderTexture(float x, float w, std::shared_ptr<TextureResource> texture, unsigned int color)
+int ControllerActivityComponent::renderTexture(float x, float w, std::shared_ptr<TextureResource>& texture, unsigned int color)
 {
+	texture = TextureResource::atSize(texture, w, mSize.y());
 	if (!texture->bind())
 		return 0;
 
