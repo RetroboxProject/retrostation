@@ -34,21 +34,16 @@ If that file doesn't exist, ES will try to find the theme in the current **theme
 
 The theme set system makes it easy for users to try different themes and allows distributions to include multiple theme options.  Users can change the currently active theme set in the "UI Settings" menu.  The option is only visible if at least one theme set exists.
 
-There are places where ES can load theme sets from:
+In the folder of the themes, these are looked for:
 
-Windows :
+* `[THEMES]/[CURRENT_THEME_SET]/[SYSTEM_THEME]/theme.xml`
+* `[THEMES]/[CURRENT_THEME_SET]/theme.xml`
 
-* `[HOME]/.emulationstation/themes/[CURRENT_THEME_SET]/[SYSTEM_THEME]/theme.xml`
-* `[HOME]/.emulationstation/themes/[CURRENT_THEME_SET]/theme.xml`
-
-Linux :
-
-* `/userdata/themes/[CURRENT_THEME_SET]/[SYSTEM_THEME]/theme.xml`
-* `/userdata/themes/[CURRENT_THEME_SET]/theme.xml`
+`[THEMES]` is `~/.local/share/retrobox/themes` with Retrobox, `~/.emulationstation/themes` without it, and `themes` in the data folder on Android.
 
 `[SYSTEM_THEME]` is the `<theme>` tag for the system, as defined in `es_systems.cfg`.  If the `<theme>` tag is not set, ES will use the system's `<name>`.
 
-If both files happen to exist, ES will pick the first one (the one located in the home directory).
+If both files happen to exist, ES will pick the first one.
 
 Again, the `[CURRENT_THEME_SET]` value is set in the "UI Settings" menu.  If it has not been set yet or the previously selected theme set is missing, the first available theme set will be used as the default.
 
@@ -80,7 +75,7 @@ How it works
 Everything must be inside a `<theme>` tag.
 
 **The `<formatVersion>` tag *must* be specified**.  This is the version of the theming system the theme was designed for.  
-The current version is 7 for batocera-emulationstation.  
+The current version is 7, the one of the themes of Batocera.  
 
 Version 4 themes are Retropie & Recalbox themes - see their documentations for version 4 themes.
 
@@ -508,7 +503,7 @@ or to specify only a portion of the value of a theme property:
 
 ### Theme dynamic variables
 
-See THEMES_BINDINGS.md for dynamic variables documentation
+See [themes-bindings.md](themes-bindings.md).
 
 Reference
 =========
@@ -1479,7 +1474,7 @@ This element is designed to set a list of properties to transform, given a timin
 Resource overrides
 ==================
 
-EmulationStation uses a few elements from its [resources](https://github.com/batocera-linux/batocera-emulationstation/tree/master/resources) folder (by default, `/etc/emulationstation/resources`) in order to draw on-screen elements. These include the little trophy/region/save file icons that appear next to a game's title and the "no boxart available" cartridge. If you would like to override these elements in your theme, simply include a `resources` folder in the root of your theme, and any files in there will take priority over files with the same filename in EmulationStation's resources folder.
+EmulationStation uses a few elements from its [resources](../resources) folder in order to draw on-screen elements. These include the little trophy/region/save file icons that appear next to a game's title and the "no boxart available" cartridge. If you would like to override these elements in your theme, simply include a `resources` folder in the root of your theme, and any files in there will take priority over files with the same filename in EmulationStation's resources folder.
 
 Example:
 ```

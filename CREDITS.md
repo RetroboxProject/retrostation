@@ -43,3 +43,8 @@ Lucide (the icon of the wired network, changed; ISC License)
 
 ES-DE
 	https://es-de.org (MIT) - the intents to start the emulators on Android
+
+Twemoji (the flags, resources/flags; CC-BY 4.0; what was changed is in resources/flags/NOTICE)
+	https://github.com/twitter/twemoji
+	The ones of the autonomous communities of Spain are by Liggliluff:
+	https://github.com/twitter/twemoji/pull/233

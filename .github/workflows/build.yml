@@ -23,7 +23,7 @@ name: Build packages
 # pull them from: Docker Hub and its mirrors refuse the runners from time to time.
 #
 # APK signature: the repository secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
-# ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see CI.md). Without them each build signs with a
+# ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD (see docs/ci.md). Without them each build signs with a
 # key made on the spot: the APK installs, but not over the one of another build.
 #
 # ScreenScraper: when the repository secret SCREENSCRAPER_DEV_LOGIN

@@ -51,7 +51,7 @@ val rsVersionName = providers.gradleProperty("rs.versionName").orElse("0.1.0").g
 val rsVersionCode = providers.gradleProperty("rs.versionCode").map { it.toInt() }.orElse(1).get()
 
 // The ScreenScraper developer login, from the environment as in the CI (the secret
-// SCREENSCRAPER_DEV_LOGIN, "devid=<ID>&devpassword=<PASSWORD>"; see CI.md). It is handed to the
+// SCREENSCRAPER_DEV_LOGIN, "devid=<ID>&devpassword=<PASSWORD>"; see docs/ci.md). It is handed to the
 // CMake project, which compiles it into the scraper (es-app/src/scrapers/ScreenScraper.cpp);
 // without it the APK has no ScreenScraper scraper. SCREENSCRAPER_SOFTNAME is optional.
 val rsScreenScraperLogin: String? = providers.environmentVariable("SCREENSCRAPER_DEV_LOGIN").orNull
@@ -62,7 +62,7 @@ val rsScreenScraperSoftname: String = providers.environmentVariable("SCREENSCRAP
     ?.takeIf { it.isNotEmpty() }
     ?: "Retrobox-Emulationstation"
 
-// The signature of the release builds, from the environment (the CI puts it there; see CI.md). Without it
+// The signature of the release builds, from the environment (the CI puts it there; see docs/ci.md). Without it
 // the release APK is not signed, and Android does not install an APK that is not.
 val rsKeystore: String? = providers.environmentVariable("RS_KEYSTORE").orNull
 

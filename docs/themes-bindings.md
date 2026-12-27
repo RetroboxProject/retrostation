@@ -225,7 +225,7 @@ Static variables in Theme elements
 ==================================
 
 Static variables are evaluated when the theme loads. Values can't change at runtime.
-They are documented in THEMES.md
+They are documented in [themes.md](themes.md)
 
 They can be used in every element or condition, and custom static variables can be created in the <variables> element.
 They are used with the syntax ${XXX} ( ex : ${global.clock} )

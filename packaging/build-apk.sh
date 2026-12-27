@@ -5,7 +5,7 @@
 #
 # PKG_VERSION              the version (required)
 # VERSION_CODE             the number that Android compares to install it over another (default: the time, in seconds)
-# RS_KEYSTORE...           what it is signed with (see CI.md); without them it is not signed
+# RS_KEYSTORE...           what it is signed with (see docs/ci.md); without them it is not signed
 # SCREENSCRAPER_DEV_LOGIN  as in build.sh: it is compiled into libmain.so
 #
 # Maven Central answers "429 Too Many Requests" now and then to the shared addresses of the runners. That (and the other

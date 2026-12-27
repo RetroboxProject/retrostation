@@ -19,7 +19,7 @@ if [[ -n "${KEYSTORE_BASE64//[[:space:]]/}" ]]; then
     printf '%s' "${KEYSTORE_BASE64}" | tr -d '[:space:]' | base64 -d > "${keystore}" \
         || { echo "ANDROID_KEYSTORE_BASE64 is not valid base64 (use: base64 -w0 retrostation.jks)" >&2; exit 1; }
     keytool -list -keystore "${keystore}" -storepass "${KEYSTORE_PASSWORD}" -alias "${KEY_ALIAS}" > /dev/null \
-        || { echo "The keystore does not open with ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS (see CI.md, Signing key)" >&2; exit 1; }
+        || { echo "The keystore does not open with ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS (see docs/ci.md, Secrets)" >&2; exit 1; }
     # A PKCS12 keystore has one password: keytool ignores -keypass with a warning, so the
     # key password is asked for the same way the APK will be signed with it
     keytool -certreq -keystore "${keystore}" -storepass "${KEYSTORE_PASSWORD}" -keypass "${KEY_PASSWORD}" \
@@ -34,7 +34,7 @@ else
     echo "::add-mask::${KEYSTORE_PASSWORD}"
     keytool -genkeypair -keystore "${keystore}" -storetype PKCS12 -storepass "${KEYSTORE_PASSWORD}" \
         -alias "${KEY_ALIAS}" -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=RetroStation (CI build)"
-    echo "::warning title=APK signature::The secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD do not exist: the APK is signed with a key made for this build, and Android will not install it over an APK of another build (see CI.md)."
+    echo "::warning title=APK signature::The secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD do not exist: the APK is signed with a key made for this build, and Android will not install it over an APK of another build (see docs/ci.md)."
 fi
 {
     echo "RS_KEYSTORE=${keystore}"

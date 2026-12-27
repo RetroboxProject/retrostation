@@ -11,7 +11,7 @@
 //   * the app is launched and forgotten: while it is not in front, the textures are released, and
 //     they come back, lazily, when it is.
 //
-// When the real sources are linked into libmain.so, this file goes away (see android/README.md).
+// When the real sources are linked into libmain.so, this file goes away.
 
 #include <SDL.h>
 

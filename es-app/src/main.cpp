@@ -349,7 +349,7 @@ bool parseArgs(int argc, char* argv[])
 				"			show the task screen: run a command (an installer) and its output\n"
 				"--help, -h			summon a sentient, angry tuba\n\n"
 				"--monitor [index]			monitor index\n\n"				
-				"More information available in README.md.\n";
+				"More information in https://github.com/RetroboxProject/retrostation\n";
 			return false; //exit after printing help
 		}
 	}
