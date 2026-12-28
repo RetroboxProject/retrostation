@@ -836,15 +836,16 @@ void HomeView::refreshClock()
 	mNow = time(nullptr);
 	mLocal = *localtime(&mNow);
 	const struct tm& local = mLocal;
+	const auto theme = ThemeData::getMenuTheme();
+	const bool clock12 = Settings::getInstance()->getBool("ClockMode12");
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
 	{
 		TileView& view = mTileViews[i];
-		auto theme = ThemeData::getMenuTheme();
 
 		if (mTiles[i].kind == HomeLayout::Kind::DigitalClock)
 		{
-			view.big->setText(EsLocale::formatTime(Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", local));
+			view.big->setText(EsLocale::formatTime(clock12 ? "%I:%M %p" : "%H:%M", local));
 			view.small->setText(Utils::String::toUpper(EsLocale::formatTime(mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", local))); // (the whole words do not fit in one cell)
 		}
 		else if (mTiles[i].kind == HomeLayout::Kind::Date)
@@ -863,10 +864,9 @@ void HomeView::refreshClock()
 // What the now playing tile shows follows what is running: it is built again when that changes
 void HomeView::refreshRunning()
 {
-	mRunning = GameSession::runningGame();
-
 	if (!GameSession::isActive())
 	{
+		mRunning = nullptr;
 		if (mRunningKey == "0")
 			return;
 
@@ -874,6 +874,8 @@ void HomeView::refreshRunning()
 		relayoutTiles();
 		return;
 	}
+
+	mRunning = GameSession::runningGame();
 
 	std::string key = "1|" + GameSession::runningGameName() + "|" + (mRunning ? mRunning->getPath() : "");
 	if (key == mRunningKey)
