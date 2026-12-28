@@ -1,5 +1,6 @@
 #include <chrono>
 #include "views/MainTabs.h"
+#include "resources/TextureResource.h"
 #include "views/Palette.h"
 #include "views/ViewController.h"
 
@@ -353,10 +354,6 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 	if (volumes.size() >= 24)
 		volumes.clear();
 
-	const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
-	Utils::FileSystem::createDirectory(folder);
-	const std::string path = folder + "/volume_" + key + ".svg";
-
 	// Lit from above: a faint light that goes down to the middle, and a little shade in the last part
 	const std::string top = lightScheme() ? "0.1" : "0.065";
 	const std::string size = std::to_string(pw) + "\" height=\"" + std::to_string(ph);
@@ -371,19 +368,11 @@ static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
 		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.14\"/></linearGradient></defs>"
 		"<rect " + rect + " fill=\"url(#v)\"/><rect " + rect + " fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/></svg>";
 
-	if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)
-	{
-		FILE* file = fopen(path.c_str(), "wb");
-		if (file != nullptr)
-		{
-			fwrite(svg.data(), 1, svg.size(), file);
-			fclose(file);
-			Utils::FileSystem::forgetFile(path);
-		}
-	}
+	auto texture = TextureResource::get("", false, true);
+	texture->initSVGFromMemory(svg.data(), svg.size());
 
 	auto image = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-	image->setImage(path);
+	image->setImage(texture);
 	image->setResize(w, h);
 	image->setOrigin(0.0f, 0.0f);
 	return (volumes[key] = std::move(image)).get();

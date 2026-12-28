@@ -294,35 +294,18 @@ void HomeView::relayoutDock()
 	float cell = (float)dock.w / DOCK_COUNT;
 	float side = dock.h * 0.56f;
 
-	// the pictures of the circles, sized for this dock (the SVGs are written once for each size)
+	// the pictures of the circles, rasterized directly in memory (no temporary SVG files on disk)
 	const float diameter = dock.h * 0.92f;
 	const float line = uiLine();
 	const float halo = std::max(1.5f, line * 0.4f);
 	const float outer = 2 * halo + line;
 
-	const std::string folder = Paths::getUserEmulationStationPath() + "/cache/dock";
-	Utils::FileSystem::createDirectory(folder);
-
-	// (a file that is missing, damaged or left by an older version is written again)
-	const auto write = [&folder](const std::string& name, const std::string& svg)
+	const auto makeSvg = [](const std::string& svg)
 	{
-		const std::string path = folder + "/" + name + ".svg";
-		if (!Utils::FileSystem::exists(path) || Utils::FileSystem::readAllText(path) != svg)
-		{
-			FILE* file = fopen(path.c_str(), "wb");
-			if (file != nullptr)
-			{
-				fwrite(svg.data(), 1, svg.size(), file);
-				fclose(file);
-				Utils::FileSystem::forgetFile(path); // (it was asked for before it existed: the first start did not draw them)
-			}
-			else
-				LOG(LogError) << "Cannot write the dock picture " << path;
-		}
-		return path;
+		auto texture = TextureResource::get("", false, true);
+		texture->initSVGFromMemory(svg.data(), svg.size());
+		return texture;
 	};
-
-	const std::string tag = std::to_string((int)std::round(diameter * 10)) + "_" + std::to_string((int)std::round(line * 10));
 
 	// everything is drawn in a box whose side is 1000 units, the circle in the middle
 	const auto px = [](float value) { return std::to_string((int)std::round(value)); };
@@ -333,7 +316,7 @@ void HomeView::relayoutDock()
 		const float d = i == 1 ? diameter * DOCK_LIFT : diameter;
 
 		// the circle, white so that the color of each icon tints it
-		mDockDisc[i]->setImage(write("disc_" + px(d), "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d) + "\" height=\"" + px(d) + "\" viewBox=\"0 0 1000 1000\"><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"#ffffff\"/></svg>"));
+		mDockDisc[i]->setImage(makeSvg("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d) + "\" height=\"" + px(d) + "\" viewBox=\"0 0 1000 1000\"><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"#ffffff\"/></svg>"));
 		mDockDisc[i]->setResize((float)std::round(d), (float)std::round(d));
 		mDockDisc[i]->setOrigin(0.5f, 0.5f);
 	}
@@ -356,7 +339,7 @@ void HomeView::relayoutDock()
 		ring(500.0f + h + l + h / 2, h, "#000000");
 		svg += "</svg>";
 
-		mDockRing->setImage(write("ring2_" + tag, svg));
+		mDockRing->setImage(makeSvg(svg));
 		mDockRing->setResize((float)std::round(size / u), (float)std::round(size / u));
 		mDockRing->setOrigin(0.5f, 0.5f);
 	}
