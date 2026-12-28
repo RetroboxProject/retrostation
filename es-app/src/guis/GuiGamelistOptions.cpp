@@ -39,7 +39,6 @@ std::vector<std::string> GuiGamelistOptions::gridSizes {
 GuiGamelistOptions::GuiGamelistOptions(Window* window, IGameListView* gamelist, SystemData* system, bool showGridFeatures) : GuiComponent(window),
 	mSystem(system), mMenu(window, _("VIEW OPTIONS")), fromPlaceholder(false), mFiltersChanged(false), mReloadAll(false), mGamelist(nullptr)
 {
-	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	auto idx = system->getIndex(false);
 
 	bool isInRelevancyMode = (idx != nullptr && idx->hasRelevency());
@@ -656,12 +655,4 @@ bool GuiGamelistOptions::onMouseClick(int button, bool pressed, int x, int y)
 	}
 
 	return (button == 1);
-}
-
-// (the main menu and the options show the indicators of the system over the library)
-void GuiGamelistOptions::render(const Transform4x4f& parentTrans)
-{
-	GuiComponent::render(parentTrans);
-	if (getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans);
 }

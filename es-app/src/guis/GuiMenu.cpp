@@ -170,7 +170,6 @@ void GuiMenu::reopen(GuiMenu* menu, Window* window)
 GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : PageView(window, _("SETTINGS"), hosted ? Kind::SECTION : Kind::WINDOW), mMenu(window, _("SETTINGS")), mHosted(hosted)
 {
 	mMenu.setPageStyle(isPage());
-	setTag("statusmenu"); // (the indicators of the system show over the library only with this menu in front)
 	if (!mHosted)
 		ViewController::menuOpened();
 	// MAIN MENU
@@ -628,7 +627,7 @@ void GuiMenu::openPowerMenu(Window* window)
 			window->pushGui(new GuiMsgBox(window, _("Really suspend?"),
 				_("YES"), [s] { s->close(); ApiSystem::getInstance()->suspend(); },
 				_("NO"), nullptr));
-		}, "iconFastShutdown");
+		}, ":/icons/moon-fill.svg");
 	}
 
 	s->addEntry(_("SHUTDOWN SYSTEM"), false, [window] {
@@ -667,13 +666,4 @@ bool GuiMenu::onMouseClick(int button, bool pressed, int x, int y)
 	}
 
 	return (button == 1);
-}
-
-// (the main menu and the options show the indicators of the system over the library)
-void GuiMenu::render(const Transform4x4f& parentTrans)
-{
-	PageView::render(parentTrans);
-
-	if (!mHosted && getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans);
 }

@@ -36,7 +36,6 @@ public:
 
         bool input(InputConfig* config, Input input) override;
 
-        void render(const Transform4x4f& parentTrans) override;        
         std::vector<HelpPrompt> getHelpPrompts() override;      
         // Turning the machine off, and leaving the program: each has its entry. On a console (the sessions of
         // retrobox-console-settings) there is only the first one, and on a desktop only the second

@@ -470,13 +470,9 @@ bool GuiSettings::onMouseClick(int button, bool pressed, int x, int y)
 	return (button == 1);
 }
 
-// (the main menu and the options show the indicators of the system over the library)
 void GuiSettings::render(const Transform4x4f& parentTrans)
 {
 	if (mPageHeader != nullptr)
 		mPageHeader->setBand(mMenu.getTitleHeight());
 	PageView::render(parentTrans);
-
-	if (getTag() == "statusmenu" && ViewController::hasInstance())
-		ViewController::get()->renderStatusBar(parentTrans);
 }

@@ -132,9 +132,10 @@ ViewController::ViewController(Window* window)
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
 		if (GuiSideMenu::isOpen())
 			return true;
-		if (!homeEnabled() || (getScreen() == SCREEN_LIBRARY && mTab != TAB_MENU)) // (the pages show them wherever they were opened)
+		if (!homeEnabled())
 			return false;
-		renderStatusBar(transform, true);
+		if (mStatusBar != nullptr) // (over the library too, which has none of its own)
+			mStatusBar->render(transform);
 		return true;
 	});
 }
@@ -1936,13 +1937,6 @@ MainScreen ViewController::getScreen() const
 	}
 
 	return SCREEN_HOME;
-}
-
-void ViewController::renderStatusBar(const Transform4x4f& trans, bool force)
-{
-	// (forced: a menu that covers the whole screen draws them over itself, whatever the section is)
-	if (homeEnabled() && mStatusBar != nullptr && !GuiSideMenu::isOpen() && (mTab == TAB_LIBRARY || force))
-		mStatusBar->render(trans, true);
 }
 
 // (what hangs below Home just goes back to it: nothing else to close)

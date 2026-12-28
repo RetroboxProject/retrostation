@@ -128,9 +128,6 @@ public:
 	bool isPage() const override { return overTabs(mTab); }
 	void closeScreen(); // the apps give way to the tiles of Home
 
-	// The main menu and the options draw the controllers, clock and indicators over the library, which has none
-	void renderStatusBar(const Transform4x4f& trans, bool force = false);
-
 	void finishTabTransition(); // no animation: the tab is there already (coming back from a game)
 	void explainLibrary(const std::string& button, const std::function<void()>& func);
 	void ReloadAndGoToStart();
