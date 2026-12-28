@@ -428,7 +428,7 @@ void ComponentList::render(const Transform4x4f& parentTrans)
 				if (element.component->isKindOf<TextComponent>())
 				{
 					auto text = static_cast<TextComponent*>(element.component.get());
-					const bool overflows = text->getFont()->sizeText(text->getValue()).x() > text->getSize().x();
+					const bool overflows = text->getTextWidth() > text->getSize().x();
 					text->setAutoScroll(overflows && i == mCursor ? TextComponent::AutoScrollType::HORIZONTAL : TextComponent::AutoScrollType::NONE);
 				}
 

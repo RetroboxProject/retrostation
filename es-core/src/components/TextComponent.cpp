@@ -320,9 +320,28 @@ void TextComponent::render(const Transform4x4f& parentTrans)
 		Renderer::popClipRect();
 }
 
+const std::string& TextComponent::upperText()
+{
+	if (!mTextUpperValid)
+	{
+		mTextUpper = Utils::String::toUpper(mText);
+		mTextUpperValid = true;
+	}
+	return mTextUpper;
+}
+
+float TextComponent::getTextWidth()
+{
+	if (mTextLength < 0)
+		mTextLength = mFont ? (int)mFont->sizeText(mUppercase ? upperText() : mText).x() : 0;
+	return (float)mTextLength;
+}
+
 void TextComponent::onTextChanged()
 {
 	mTextLength = -1;
+	mTextUpperValid = false;
+	mTextUpper.clear();
 	mTextCache = nullptr;
 
 	if (mAutoCalcExtent.x())
@@ -450,7 +469,7 @@ void TextComponent::update(int deltaTime)
 		mMarqueeOffset = 0;
 		mMarqueeOffset2 = 0;
 
-		std::string text = mUppercase ? Utils::String::toUpper(mText) : mText;
+		const std::string& text = mUppercase ? upperText() : mText;
 
 		// if we're not scrolling and this object's text goes outside our size, marquee it!
 
@@ -488,12 +507,12 @@ void TextComponent::update(int deltaTime)
 	}
 	else if(mAutoScroll == AutoScrollType::VERTICAL && mSize.y() > 0)
 	{
-		std::string text = mUppercase ? Utils::String::toUpper(mText) : mText;
+		const std::string& text = mUppercase ? upperText() : mText;
 
 		// if we're not scrolling and this object's text goes outside our size, marquee it!
 
 		if (mTextLength < 0)
-			mTextLength = mFont->sizeWrappedText(mUppercase ? Utils::String::toUpper(mText) : mText, getSize().x(), mLineSpacing).y();
+			mTextLength = mFont->sizeWrappedText(text, getSize().x(), mLineSpacing).y();
 
 		int textLength = mTextLength;
 		int limit = mSize.y() - mPadding.y() - mPadding.y();

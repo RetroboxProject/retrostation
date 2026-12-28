@@ -45,6 +45,7 @@ public:
 	void onPaddingChanged() override;
 
 	inline std::shared_ptr<Font> getFont() const { return mFont; }
+	float getTextWidth();
 
 	virtual void applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, unsigned int properties) override;
 
@@ -130,7 +131,11 @@ private:
 	int mMarqueeOffset2;
 	int mMarqueeTime;
 
+	const std::string& upperText();
+
 	int mTextLength;
+	std::string mTextUpper;
+	bool mTextUpperValid = false;
 
 	int mAutoScrollDelay;
 	int mAutoScrollSpeed;
