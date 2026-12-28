@@ -509,7 +509,8 @@ const bool FileData::isWheelGame()
 
 bool FileData::isMultiDiscGame()
 {
-	return getType() == GAME && Utils::FileSystem::getLowerExtension(getPath()) == ".m3u";
+	static const std::unordered_set<std::string> EXTENSIONS = { ".m3u", ".dcx", ".ps2x", ".gcx", ".wiix" };
+	return getType() == GAME && EXTENSIONS.count(Utils::FileSystem::getLowerExtension(getPath())) != 0;
 }
 
 const bool FileData::isTrackballGame()
