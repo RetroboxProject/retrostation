@@ -896,8 +896,7 @@ void HomeView::onHide()
 	mDockPressed = -1;
 	if (mWidgetTouch >= 0)
 	{
-		if (mWidgetTouch < (int)mTileViews.size() && mTileViews[mWidgetTouch].widget != nullptr)
-			mTileViews[mWidgetTouch].widget->touch(0, 0, 3);
+		sendWidgetTouch(mWidgetTouch, 3, mPointer.pressX, mPointer.pressY);
 		mWidgetTouch = -1;
 	}
 	endEdit();
