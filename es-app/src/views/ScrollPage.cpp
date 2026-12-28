@@ -42,6 +42,9 @@ bool ScrollPage::input(InputConfig* config, Input input)
 		return true;
 	}
 
+	if (config->isMappedTo(BUTTON_OK, input)) // (what is in the page would take the press before it is known how long it is)
+		return true;
+
 	const int dx = config->isMappedLike("right", input) ? 1 : config->isMappedLike("left", input) ? -1 : 0;
 	const int dy = config->isMappedLike("down", input) ? 1 : config->isMappedLike("up", input) ? -1 : 0;
 	if (dx != 0 || dy != 0)
