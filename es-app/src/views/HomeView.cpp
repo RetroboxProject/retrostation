@@ -861,7 +861,17 @@ void HomeView::refreshRunning()
 {
 	mRunning = GameSession::runningGame();
 
-	std::string key = GameSession::isActive() ? ("1|" + GameSession::runningGameName() + "|" + (mRunning ? mRunning->getPath() : "")) : "0";
+	if (!GameSession::isActive())
+	{
+		if (mRunningKey == "0")
+			return;
+
+		mRunningKey = "0";
+		relayoutTiles();
+		return;
+	}
+
+	std::string key = "1|" + GameSession::runningGameName() + "|" + (mRunning ? mRunning->getPath() : "");
 	if (key == mRunningKey)
 		return;
 

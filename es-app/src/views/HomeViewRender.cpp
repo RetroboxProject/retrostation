@@ -327,10 +327,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 	Renderer::popClipRect();
 
 	if (mTiles.empty())
-	{
-		mEmpty->setText(_("NO TILES: PRESS START TO ADD SOME"));
 		mEmpty->render(trans);
-	}
 }
 
 // What is drawn over the tiles while they are edited: the handles of the selected one, and the button +
@@ -422,19 +419,18 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 	// a soft ramp that eases out (like the ones at the top and the bottom of the screen): columns of vertices, black, that go from
 	// the most opaque at the edge of the screen to nothing
 	const int steps = 12;
-	std::vector<Renderer::Vertex> strip;
-	strip.reserve(2 * (steps + 1));
+	Renderer::Vertex strip[2 * (steps + 1)];
 	for (int i = 0; i <= steps; i++)
 	{
 		const float t = (float)i / steps;
 		const unsigned int c = Renderer::convertColor((unsigned int)(strongest * (1.0f - t) * (1.0f - t) * 255.0f));
-		strip.push_back(Renderer::Vertex(Vector2f(t * reach, 0.0f), Vector2f(0, 0), c));
-		strip.push_back(Renderer::Vertex(Vector2f(t * reach, mSize.y()), Vector2f(0, 0), c));
+		strip[i * 2] = Renderer::Vertex(Vector2f(t * reach, 0.0f), Vector2f(0, 0), c);
+		strip[i * 2 + 1] = Renderer::Vertex(Vector2f(t * reach, mSize.y()), Vector2f(0, 0), c);
 	}
 
 	Renderer::setMatrix(trans);
 	Renderer::bindTexture(0);
-	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
+	Renderer::drawTriangleStrips(strip, (unsigned int)(2 * (steps + 1)));
 
 	if (!mTrashIcon)
 	{
