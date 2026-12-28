@@ -1,5 +1,6 @@
 #include "Sound.h"
 #include "views/GameView.h"
+#include <thread>
 #include "components/PageHeader.h"
 #include "scrapers/TileArtScrape.h"
 
@@ -81,6 +82,7 @@ GameView::GameView(Window* window)
 
 GameView::~GameView()
 {
+	mBlurAlive->store(false);
 }
 
 void GameView::setInfoGame(FileData* game)
@@ -512,6 +514,7 @@ void GameView::buildBackground()
 {
 	if (mGame == nullptr)
 	{
+		mBlurGen++;
 		mBlur.reset();
 		mBlurPath.clear();
 		return;
@@ -520,6 +523,7 @@ void GameView::buildBackground()
 	std::string path = mGame->getImagePath();
 	if (path.empty() || !Utils::FileSystem::exists(path))
 	{
+		mBlurGen++;
 		mBlur.reset();
 		mBlurPath.clear();
 		return;
@@ -534,60 +538,78 @@ void GameView::buildBackground()
 	}
 
 	mBlur.reset();
-	mBlurPath.clear();
+	mBlurPath = path;
+	mBlurSize = Vector2f::Zero();
 
-	ResourceData data = ResourceManager::getInstance()->getFileData(path);
-	if (data.ptr == nullptr || data.length == 0)
-		return;
+	const uint64_t gen = ++mBlurGen;
+	const auto alive = mBlurAlive;
+	Window* window = mWindow;
 
-	size_t width = 0, height = 0;
-	MaxSizeInfo maxSize(256, 256);
-	unsigned char* pixels = ImageIO::loadFromMemoryRGBA32(data.ptr.get(), data.length, width, height, &maxSize);
-	if (pixels == nullptr || width == 0 || height == 0)
+	std::thread([this, alive, window, gen, path]()
 	{
-		delete[] pixels;
-		return;
-	}
+		ResourceData data = ResourceManager::getInstance()->getFileData(path);
+		if (data.ptr == nullptr || data.length == 0)
+			return;
 
-	// down to about 24 pixels wide, by averaging the boxes
-	size_t block = std::max<size_t>(1, width / 24);
-	size_t w = std::max<size_t>(1, width / block), h = std::max<size_t>(1, height / block);
-	std::vector<unsigned char> small(w * h * 4);
-
-	for (size_t y = 0; y < h; y++)
-		for (size_t x = 0; x < w; x++)
+		size_t width = 0, height = 0;
+		MaxSizeInfo maxSize(256, 256);
+		unsigned char* pixels = ImageIO::loadFromMemoryRGBA32(data.ptr.get(), data.length, width, height, &maxSize);
+		if (pixels == nullptr || width == 0 || height == 0)
 		{
-			unsigned long sum[4] = { 0, 0, 0, 0 };
-			unsigned long count = 0;
-			for (size_t dy = 0; dy < block && y * block + dy < height; dy++)
-				for (size_t dx = 0; dx < block && x * block + dx < width; dx++)
-				{
-					const unsigned char* p = pixels + ((y * block + dy) * width + x * block + dx) * 4;
-					for (int c = 0; c < 4; c++)
-						sum[c] += p[c];
-					count++;
-				}
-
-			for (int c = 0; c < 4; c++)
-				small[(y * w + x) * 4 + c] = (unsigned char)(sum[c] / std::max(1ul, count));
+			delete[] pixels;
+			return;
 		}
 
-	delete[] pixels;
+		// down to about 24 pixels wide, by averaging the boxes
+		size_t block = std::max<size_t>(1, width / 24);
+		size_t w = std::max<size_t>(1, width / block), h = std::max<size_t>(1, height / block);
+		auto small = std::make_shared<std::vector<unsigned char>>(w * h * 4);
 
-	auto texture = TextureResource::get("", false, true);
-	texture->initFromPixels(small.data(), w, h);
+		for (size_t y = 0; y < h; y++)
+			for (size_t x = 0; x < w; x++)
+			{
+				unsigned long sum[4] = { 0, 0, 0, 0 };
+				unsigned long count = 0;
+				for (size_t dy = 0; dy < block && y * block + dy < height; dy++)
+					for (size_t dx = 0; dx < block && x * block + dx < width; dx++)
+					{
+						const unsigned char* p = pixels + ((y * block + dy) * width + x * block + dx) * 4;
+						for (int c = 0; c < 4; c++)
+							sum[c] += p[c];
+						count++;
+					}
 
-	mBlur = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
-	mBlur->setImage(texture);
-	mBlurPath = path;
-	mBlurSize = Vector2f((float)w, (float)h);
+				for (int c = 0; c < 4; c++)
+					(*small)[(y * w + x) * 4 + c] = (unsigned char)(sum[c] / std::max(1ul, count));
+			}
 
-	// covers the screen
-	// (a good deal bigger than that: only the middle of the picture, and softer)
-	float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h) * 1.6f;
-	mBlur->setOrigin(0.5f, 0.5f);
-	mBlur->setResize((float)w * cover, (float)h * cover);
-	mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
+		delete[] pixels;
+
+		if (!alive->load())
+			return;
+
+		window->postToUiThread([this, alive, gen, path, w, h, small]()
+		{
+			if (!alive->load() || gen != mBlurGen)
+				return;
+
+			auto texture = TextureResource::get("", false, true);
+			texture->initFromPixels(small->data(), w, h);
+
+			mBlur = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
+			mBlur->setImage(texture);
+			mBlurPath = path;
+			mBlurSize = Vector2f((float)w, (float)h);
+
+			float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h) * 1.6f;
+			mBlur->setOrigin(0.5f, 0.5f);
+			mBlur->setResize((float)w * cover, (float)h * cover);
+			mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
+
+			if (mHeader != nullptr)
+				mHeader->setOverPicture(true);
+		});
+	}).detach();
 }
 
 void GameView::onShow()

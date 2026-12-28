@@ -7,6 +7,8 @@
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 
+#include <atomic>
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -105,6 +107,8 @@ private:
 	std::unique_ptr<ImageComponent> mBlur; // the background: the main image blurred (none: the color of the menus)
 	std::string mBlurPath;
 	Vector2f mBlurSize = Vector2f::Zero();
+	std::shared_ptr<std::atomic<bool>> mBlurAlive = std::make_shared<std::atomic<bool>>(true);
+	uint64_t mBlurGen = 0;
 
 	std::unique_ptr<PageHeader> mHeader; // only with the setting GameInfoHeader
 	std::unique_ptr<ImageComponent> mLogo;
