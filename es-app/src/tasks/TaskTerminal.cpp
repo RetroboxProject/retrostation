@@ -1,304 +1,235 @@
 #include "tasks/TaskTerminal.h"
 
+#include "views/Palette.h"
+
+#include <SDL_keyboard.h>
 #include <algorithm>
+#include <map>
+#include <vterm.h>
 
 namespace
 {
-	const std::u32string NO_CHARS;
+	// The usual size, until the one of the screen is known
+	const int COLUMNS = 80;
+	const int ROWS = 24;
+
+	VTermColor fromRgba(unsigned int rgba)
+	{
+		VTermColor color;
+		vterm_color_rgb(&color, rgba >> 24, rgba >> 16, rgba >> 8);
+		return color;
+	}
+
+	unsigned int toRgba(const VTermScreen* screen, VTermColor color)
+	{
+		vterm_screen_convert_color_to_rgb(screen, &color);
+		return ((unsigned int)color.rgb.red << 24) | (color.rgb.green << 16) | (color.rgb.blue << 8) | 0xFF;
+	}
+
+	TaskTerminal::Cell toCell(const VTermScreen* screen, const VTermScreenCell& from)
+	{
+		TaskTerminal::Cell cell;
+		if (from.chars[0] != (uint32_t)-1 && !from.attrs.conceal)
+			cell.character = from.chars[0];
+
+		cell.color = toRgba(screen, from.fg);
+		if (from.attrs.reverse)
+		{
+			cell.background = cell.color;
+			cell.color = toRgba(screen, from.bg);
+		}
+		else if (!VTERM_COLOR_IS_DEFAULT_BG(&from.bg))
+			cell.background = toRgba(screen, from.bg);
+
+		cell.bold = from.attrs.bold;
+		cell.underline = from.attrs.underline != VTERM_UNDERLINE_OFF;
+		cell.strike = from.attrs.strike;
+		return cell;
+	}
+
+	void trim(TaskTerminal::Line& line)
+	{
+		while (!line.empty() && line.back().empty())
+			line.pop_back();
+	}
+
+	const std::map<int, VTermKey> KEYS =
+	{
+		{ SDLK_RETURN, VTERM_KEY_ENTER }, { SDLK_KP_ENTER, VTERM_KEY_ENTER }, { SDLK_TAB, VTERM_KEY_TAB },
+		{ SDLK_BACKSPACE, VTERM_KEY_BACKSPACE }, { SDLK_ESCAPE, VTERM_KEY_ESCAPE },
+		{ SDLK_UP, VTERM_KEY_UP }, { SDLK_DOWN, VTERM_KEY_DOWN }, { SDLK_LEFT, VTERM_KEY_LEFT }, { SDLK_RIGHT, VTERM_KEY_RIGHT },
+		{ SDLK_INSERT, VTERM_KEY_INS }, { SDLK_DELETE, VTERM_KEY_DEL }, { SDLK_HOME, VTERM_KEY_HOME }, { SDLK_END, VTERM_KEY_END },
+		{ SDLK_PAGEUP, VTERM_KEY_PAGEUP }, { SDLK_PAGEDOWN, VTERM_KEY_PAGEDOWN }
+	};
 }
 
-bool TaskTerminal::filterEscape(char32_t ch)
+// What libvterm calls, with the terminal in `user`
+struct TaskTerminalCallbacks
 {
-	switch (mEscape)
+	static void output(const char* bytes, size_t length, void* user)
 	{
-	case Escape::None:
-		if (ch != 0x1b)
-			return false;
+		((TaskTerminal*)user)->mSend(std::string(bytes, length));
+	}
 
-		mEscape = Escape::Started;
+	static int moveCursor(VTermPos position, VTermPos, int, void* user)
+	{
+		TaskTerminal::Cursor& cursor = ((TaskTerminal*)user)->mCursor;
+		cursor.line = position.row;
+		cursor.column = position.col;
+		return 1;
+	}
+
+	static int setProperty(VTermProp property, VTermValue* value, void* user)
+	{
+		TaskTerminal::Cursor& cursor = ((TaskTerminal*)user)->mCursor;
+		if (property == VTERM_PROP_CURSORVISIBLE)
+			cursor.visible = value->boolean;
+		else if (property == VTERM_PROP_CURSORBLINK)
+			cursor.blinks = value->boolean;
+		return 1;
+	}
+
+	static int pushLine(int columns, const VTermScreenCell* cells, void* user)
+	{
+		TaskTerminal* terminal = (TaskTerminal*)user;
+
+		TaskTerminal::Line line;
+		for (int column = 0; column < columns; column++)
+			line.push_back(toCell(terminal->mScreen, cells[column]));
+		trim(line);
+		line.shrink_to_fit();
+
+		if (terminal->mScrollback.size() == TaskTerminal::MAX_LINES)
+			terminal->mScrollback.pop_front();
+		terminal->mScrollback.push_back(std::move(line));
+		return 1;
+	}
+
+	static int clearScrollback(void* user)
+	{
+		((TaskTerminal*)user)->mScrollback.clear();
+		return 1;
+	}
+};
+
+bool TaskTerminal::Cell::sameStyle(const Cell& other) const
+{
+	return color == other.color && background == other.background && bold == other.bold && underline == other.underline && strike == other.strike;
+}
+
+bool TaskTerminal::Cell::empty() const
+{
+	return (character == 0 || character == U' ') && background == 0 && !underline && !strike;
+}
+
+TaskTerminal::TaskTerminal(const std::function<void(const std::string&)>& send)
+	: mSend(send), mTerm(vterm_new(ROWS, COLUMNS)), mScreen(vterm_obtain_screen(mTerm))
+{
+	static const VTermScreenCallbacks callbacks = []
+	{
+		VTermScreenCallbacks result = {};
+		result.movecursor = TaskTerminalCallbacks::moveCursor;
+		result.settermprop = TaskTerminalCallbacks::setProperty;
+		result.sb_pushline = TaskTerminalCallbacks::pushLine;
+		result.sb_clear = TaskTerminalCallbacks::clearScrollback;
+		return result;
+	}();
+
+	vterm_set_utf8(mTerm, 1);
+	vterm_output_set_callback(mTerm, TaskTerminalCallbacks::output, this);
+	vterm_screen_set_callbacks(mScreen, &callbacks, this);
+	vterm_screen_enable_altscreen(mScreen, 1);
+
+	const VTermColor color = fromRgba(Palette::CHALK), background = fromRgba(Palette::NIGHT);
+	vterm_screen_set_default_colors(mScreen, &color, &background);
+	const VTermColor blue = fromRgba(Palette::BLUE), brightBlue = fromRgba(Palette::BRIGHT_BLUE);
+	vterm_state_set_palette_color(vterm_obtain_state(mTerm), 4, &blue);
+	vterm_state_set_palette_color(vterm_obtain_state(mTerm), 12, &brightBlue);
+	vterm_screen_reset(mScreen, 1);
+}
+
+TaskTerminal::~TaskTerminal()
+{
+	vterm_free(mTerm);
+}
+
+void TaskTerminal::feed(const std::string& bytes)
+{
+	vterm_input_write(mTerm, bytes.data(), bytes.size());
+}
+
+void TaskTerminal::resize(int columns, int rows)
+{
+	vterm_set_size(mTerm, rows, columns);
+}
+
+int TaskTerminal::columns() const
+{
+	int columns = 0;
+	vterm_get_size(mTerm, nullptr, &columns);
+	return columns;
+}
+
+int TaskTerminal::rows() const
+{
+	int rows = 0;
+	vterm_get_size(mTerm, &rows, nullptr);
+	return rows;
+}
+
+bool TaskTerminal::key(int code, int modifiers)
+{
+	const bool control = modifiers & KMOD_CTRL;
+	const bool alt = modifiers & KMOD_LALT; // (the right one writes symbols)
+
+	VTermKey key = VTERM_KEY_NONE;
+	const auto it = KEYS.find(code);
+	if (it != KEYS.cend())
+		key = it->second;
+	else if (code >= SDLK_F1 && code <= SDLK_F12)
+		key = (VTermKey)VTERM_KEY_FUNCTION(code - SDLK_F1 + 1);
+
+	if (key != VTERM_KEY_NONE)
+	{
+		int with = alt ? VTERM_MOD_ALT : VTERM_MOD_NONE;
+		// (with these ones, the keys that are a control character are something that few programs understand)
+		if (key > VTERM_KEY_ESCAPE || key == VTERM_KEY_TAB)
+			with |= modifiers & KMOD_SHIFT ? VTERM_MOD_SHIFT : VTERM_MOD_NONE;
+		if (key > VTERM_KEY_ESCAPE)
+			with |= control ? VTERM_MOD_CTRL : VTERM_MOD_NONE;
+
+		vterm_keyboard_key(mTerm, key, (VTermModifier)with);
 		return true;
+	}
 
-	case Escape::Started:
-		// a two-byte escape (or a stray one) ends right here
-		mEscape = ch == U'[' ? Escape::Csi : (ch == U']' ? Escape::Osc : Escape::None);
-		return true;
-
-	case Escape::Csi:
-		// up to the final byte of the sequence
-		if (ch >= 0x40 && ch <= 0x7e)
-			mEscape = Escape::None;
-
-		return true;
-
-	case Escape::Osc:
-		// up to BEL, or ST (ESC \)
-		if (ch == 0x07)
-			mEscape = Escape::None;
-		else if (ch == 0x1b)
-			mEscape = Escape::OscEnd;
-
-		return true;
-
-	case Escape::OscEnd:
-		mEscape = Escape::None;
+	const bool letter = code == SDLK_SPACE || (code >= '[' && code <= 'z');
+	if ((control && letter) || (alt && code >= ' ' && code < 0x7f))
+	{
+		mSend((alt ? "\x1b" : "") + std::string(1, (char)(control ? code & 0x1f : code)));
 		return true;
 	}
 
 	return false;
 }
 
-// Writes a character at the cursor: past the end it extends the line, before it (after a
-// carriage return) it overwrites, as progress bars rewrite their line
-void TaskTerminal::put(char32_t ch)
+TaskTerminal::Line TaskTerminal::line(size_t number) const
 {
-	if (mCursor < mPartial.size())
-		mPartial[mCursor] = ch;
-	else
-		mPartial.push_back(ch);
+	if (number < mScrollback.size())
+		return mScrollback[number];
 
-	mCursor++;
+	Line line;
+	VTermPos position { (int)(number - mScrollback.size()), 0 };
+	VTermScreenCell cell;
+	for (; vterm_screen_get_cell(mScreen, position, &cell); position.col++)
+		line.push_back(toCell(mScreen, cell));
+
+	trim(line);
+	return line;
 }
 
-void TaskTerminal::backspace()
+TaskTerminal::Cursor TaskTerminal::cursor() const
 {
-	if (mCursor >= mPartial.size())
-	{
-		// erasing what was just typed ("\b \b")
-		if (!mPartial.empty())
-			mPartial.pop_back();
-
-		mCursor = mPartial.size();
-	}
-	else if (mCursor > 0)
-		mCursor--;
-}
-
-void TaskTerminal::commit()
-{
-	if (mLines.size() == MAX_LINES)
-	{
-		mLines.pop_front();
-		mDropped++;
-	}
-
-	mLines.push_back(std::move(mPartial));
-	mPartial.clear();
-	mCursor = 0;
-}
-
-void TaskTerminal::character(char32_t ch)
-{
-	if (filterEscape(ch))
-		return;
-
-	switch (ch)
-	{
-	case U'\n':
-		commit();
-		break;
-
-	case U'\r':
-		mCursor = 0;
-		break;
-
-	case 0x08:
-		backspace();
-		break;
-
-	case U'\t':
-	{
-		const size_t stop = (mCursor / TAB + 1) * TAB;
-		while (mCursor < stop)
-			put(U' ');
-		break;
-	}
-
-	default:
-		// the other control characters draw nothing
-		if (ch < 0x20 || ch == 0x7f)
-			break;
-
-		put(ch);
-		break;
-	}
-}
-
-void TaskTerminal::feed(const std::string& bytes)
-{
-	std::string data = mPending + bytes;
-	mPending.clear();
-
-	size_t i = 0;
-	while (i < data.size())
-	{
-		const unsigned char lead = (unsigned char)data[i];
-
-		size_t length = 1;
-		char32_t ch = lead;
-
-		if (lead >= 0xf0)
-		{
-			length = 4;
-			ch = lead & 0x07;
-		}
-		else if (lead >= 0xe0)
-		{
-			length = 3;
-			ch = lead & 0x0f;
-		}
-		else if (lead >= 0xc0)
-		{
-			length = 2;
-			ch = lead & 0x1f;
-		}
-		else if (lead >= 0x80)
-		{
-			// a stray continuation byte
-			character(0xfffd);
-			i++;
-			continue;
-		}
-
-		if (i + length > data.size())
-		{
-			// the sequence goes on in the next chunk
-			mPending = data.substr(i);
-			break;
-		}
-
-		bool valid = true;
-		for (size_t k = 1; k < length; k++)
-		{
-			const unsigned char next = (unsigned char)data[i + k];
-			if ((next & 0xc0) != 0x80)
-			{
-				valid = false;
-				break;
-			}
-
-			ch = (ch << 6) | (next & 0x3f);
-		}
-
-		if (!valid)
-		{
-			character(0xfffd);
-			i++;
-			continue;
-		}
-
-		character(ch);
-		i += length;
-	}
-}
-
-const std::u32string& TaskTerminal::line(size_t number) const
-{
-	if (number < mDropped)
-		return NO_CHARS;
-
-	const size_t index = number - mDropped;
-	if (index < mLines.size())
-		return mLines[index];
-
-	if (index == mLines.size())
-		return mPartial;
-
-	return NO_CHARS;
-}
-
-size_t TaskTerminal::rowsOf(size_t length, size_t columns)
-{
-	columns = std::max<size_t>(columns, 1);
-	return std::max<size_t>((length + columns - 1) / columns, 1);
-}
-
-size_t TaskTerminal::rowCount(size_t columns) const
-{
-	size_t total = rowsOf(mPartial.size(), columns);
-	for (const std::u32string& line : mLines)
-		total += rowsOf(line.size(), columns);
-
-	return total;
-}
-
-std::vector<TaskTerminal::Row> TaskTerminal::rows(size_t columns, size_t first, size_t count, size_t total) const
-{
-	columns = std::max<size_t>(columns, 1);
-
-	const size_t wantedEnd = std::min(first + count, total);
-
-	std::vector<Row> result;
-	size_t row = total;
-	size_t number = cursorLine();
-
-	while (row > first)
-	{
-		const size_t length = line(number).size();
-		const size_t spans = rowsOf(length, columns);
-		row = row > spans ? row - spans : 0;
-
-		for (size_t span = spans; span-- > 0;)
-		{
-			const size_t visual = row + span;
-			if (visual >= first && visual < wantedEnd)
-			{
-				const size_t start = span * columns;
-				result.push_back({ number, start, std::min(start + columns, length) });
-			}
-		}
-
-		if (number == mDropped)
-			break;
-
-		number--;
-	}
-
-	std::reverse(result.begin(), result.end());
-	return result;
-}
-
-std::string TaskTerminal::toUtf8(const std::u32string& chars, size_t start, size_t end)
-{
-	std::string out;
-	end = std::min(end, chars.size());
-
-	for (size_t i = start; i < end; i++)
-	{
-		const char32_t ch = chars[i];
-		if (ch < 0x80)
-			out += (char)ch;
-		else if (ch < 0x800)
-		{
-			out += (char)(0xc0 | (ch >> 6));
-			out += (char)(0x80 | (ch & 0x3f));
-		}
-		else if (ch < 0x10000)
-		{
-			out += (char)(0xe0 | (ch >> 12));
-			out += (char)(0x80 | ((ch >> 6) & 0x3f));
-			out += (char)(0x80 | (ch & 0x3f));
-		}
-		else
-		{
-			out += (char)(0xf0 | (ch >> 18));
-			out += (char)(0x80 | ((ch >> 12) & 0x3f));
-			out += (char)(0x80 | ((ch >> 6) & 0x3f));
-			out += (char)(0x80 | (ch & 0x3f));
-		}
-	}
-
-	return out;
-}
-
-std::string TaskTerminal::text() const
-{
-	std::string out;
-	for (const std::u32string& line : mLines)
-	{
-		out += toUtf8(line, 0, line.size());
-		out += '\n';
-	}
-
-	out += toUtf8(mPartial, 0, mPartial.size());
-	return out;
+	Cursor cursor = mCursor;
+	cursor.line += mScrollback.size();
+	return cursor;
 }

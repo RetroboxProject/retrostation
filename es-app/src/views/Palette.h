@@ -33,7 +33,9 @@ namespace Palette
 	constexpr SchemeColor PAD_HOTKEY { 0xC83C3CFF, 0xFF9B9BFF };    // and with the hotkey
 
 	constexpr unsigned int NIGHT = 0x101010FF;                      // what is behind a picture, the tags over one, and a terminal
-	constexpr unsigned int CHALK = 0xE8E8E8FF;                      // the text of a terminal
+	constexpr unsigned int CHALK = 0xE8E8E8FF;                      // the text of a terminal,
+	constexpr unsigned int BLUE = 0x4C78E8FF;                       // its blue, and its bright one: the usual ones can
+	constexpr unsigned int BRIGHT_BLUE = 0x7C9CFFFF;                // hardly be read over it
 }
 
 // The colors of the folders of the imago theme (tools/colors.yml, there), and black: the light and the dark stop of the gradient of

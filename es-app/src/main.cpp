@@ -799,8 +799,10 @@ int main(int argc, char* argv[])
 	GuiAndroidSetup::useDataFolder(Settings::getInstance()->getString("DataFolder"));
 #endif
 
+#ifndef __ANDROID__
 	if (gTask)
 		return runTask(argc, argv);
+#endif
 
 #if !WIN32
 	if(enable_startup_game) {

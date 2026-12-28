@@ -21,11 +21,12 @@ extern char** environ;
 
 namespace
 {
-	// No colours or cursor tricks (the output box only understands plain text); apt's debconf
-	// questions cannot be drawn either, so they take their defaults
+	// The terminal (see TaskTerminal). There may be only a controller: apt's debconf questions take their
+	// defaults, and nothing is left waiting in a pager
 	const char* const ENVIRONMENT[][2] = {
-		{ "NO_COLOR", "1" },
-		{ "TERM", "dumb" },
+		{ "TERM", "xterm-256color" },
+		{ "COLORTERM", "truecolor" },
+		{ "PAGER", "cat" },
 		{ "PYTHONUNBUFFERED", "1" },
 		{ "DEBIAN_FRONTEND", "noninteractive" },
 	};
@@ -61,6 +62,14 @@ namespace
 			result.push_back(std::string(pair[0]) + "=" + pair[1]);
 
 		return result;
+	}
+
+	void setSize(int master, int columns, int rows)
+	{
+		struct winsize size = {};
+		size.ws_col = (unsigned short)columns;
+		size.ws_row = (unsigned short)rows;
+		ioctl(master, TIOCSWINSZ, &size);
 	}
 }
 
@@ -122,11 +131,15 @@ bool TaskProcess::start(const std::vector<std::string>& command, const std::stri
 		return false;
 	}
 
-	struct winsize size;
-	memset(&size, 0, sizeof(size));
-	size.ws_col = (unsigned short)columns;
-	size.ws_row = (unsigned short)rows;
-	ioctl(master, TIOCSWINSZ, &size);
+	setSize(master, columns, rows);
+
+	// what is typed is UTF-8: a backspace takes a whole letter
+	struct termios settings;
+	if (tcgetattr(master, &settings) == 0)
+	{
+		settings.c_iflag |= IUTF8;
+		tcsetattr(master, TCSANOW, &settings);
+	}
 
 	// all that the child needs is prepared before the fork: it only calls what is safe there
 	std::vector<std::string> environment = childEnvironment();
@@ -168,11 +181,12 @@ bool TaskProcess::start(const std::vector<std::string>& command, const std::stri
 		for (int fd = 3; fd < 1024; fd++)
 			close(fd);
 
-		// ES blocks nothing of the sort, but a command that cannot be told to stop would be killed
+		// ES may have been started with some of them blocked or ignored: Ctrl+C has to work
 		sigset_t all;
 		sigfillset(&all);
 		sigprocmask(SIG_UNBLOCK, &all, nullptr);
-		signal(SIGPIPE, SIG_DFL);
+		for (int number = 1; number < NSIG; number++)
+			signal(number, SIG_DFL);
 
 		execvpe(argv[0], argv.data(), envp.data());
 		_exit(127);
@@ -192,6 +206,12 @@ bool TaskProcess::start(const std::vector<std::string>& command, const std::stri
 
 	mThread = std::thread([this, master, log, pid] { pump(master, log, (int)pid); });
 	return true;
+}
+
+void TaskProcess::resize(int columns, int rows)
+{
+	if (mMaster >= 0)
+		setSize(mMaster, columns, rows);
 }
 
 void TaskProcess::write(const std::string& data)

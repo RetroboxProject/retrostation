@@ -918,7 +918,7 @@ std::shared_ptr<OptionListComponent<std::string>> GuiMenu::addSystemLanguages(Wi
 
 void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
 {
-#if !WIN32
+#if !WIN32 && !defined(__ANDROID__)
 	Window* window = mWindow;
 	const auto system = addSystemLanguages(window, s, ApiSystem::getInstance()->getSystemLanguage());
 	s->addSaveFunc([window, system]
@@ -929,7 +929,7 @@ void GuiMenu::addSystemLanguageSettings(GuiSettings* s)
 #endif
 }
 
-#if !WIN32
+#if !WIN32 && !defined(__ANDROID__)
 void GuiMenu::setSystemLanguage(Window* window, const std::string& language, const std::function<void()>& done)
 {
 	const std::vector<std::string> generated = ApiSystem::getInstance()->getSystemLanguages();

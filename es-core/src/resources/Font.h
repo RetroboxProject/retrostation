@@ -58,14 +58,15 @@ public:
 	// The character of a flag, by its code ("" if there is none)
 	static std::string flag(const std::string& code);
 
-	// The bold of the family of a font, if it is beside it (Nunito-Regular.ttf, Nunito-Bold.ttf): otherwise, the same one
+	// The bold of the family of a font, if it is beside it (Nunito-Regular.ttf or Nunito.ttf, Nunito-Bold.ttf): otherwise, the same one
 	static std::string boldOf(const std::string& path);
 
 	virtual ~Font();
 
 	Vector2f sizeText(const std::string& text, float lineSpacing = 1.5f); // Returns the expected size of a string when rendered.  Extra spacing is applied to the Y axis.
 	TextCache* buildTextCache(const std::string& text, float offsetX, float offsetY, unsigned int color);
-	TextCache* buildTextCache(const std::string& text, Vector2f offset, unsigned int color, float xLen, Alignment alignment = ALIGN_LEFT, float lineSpacing = 1.5f);
+	// `cell`: the width that every character takes, as in a terminal (0: its own)
+	TextCache* buildTextCache(const std::string& text, Vector2f offset, unsigned int color, float xLen, Alignment alignment = ALIGN_LEFT, float lineSpacing = 1.5f, float cell = 0.0f);
 	
 	void renderTextCache(TextCache* cache, bool verticesChanged = true);
 	void renderTextCacheEx(TextCache* cache, const Transform4x4f& parentTrans, unsigned int mGlowSize, unsigned int mGlowColor, Vector2f& mGlowOffset, unsigned char mOpacity = 255);

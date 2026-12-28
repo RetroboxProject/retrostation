@@ -40,6 +40,8 @@ public:
 	// Starts `command` in a pty of `columns` x `rows`, saving its output to `logPath`
 	bool start(const std::vector<std::string>& command, const std::string& logPath, int columns, int rows);
 
+	void resize(int columns, int rows);
+
 	// Keyboard input for the command (ignored once it is gone)
 	void write(const std::string& data);
 

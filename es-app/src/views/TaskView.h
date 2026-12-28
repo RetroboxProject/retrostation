@@ -100,7 +100,7 @@ private:
 	std::shared_ptr<TaskOutputComponent> mOutput;
 	std::shared_ptr<ComponentGrid> mButtonGrid;
 
-	TaskTerminal mTerminal;
+	TaskTerminal mTerminal { [this](const std::string& bytes) { if (mProcess != nullptr) mProcess->write(bytes); } };
 	std::unique_ptr<TaskProcess> mProcess;
 	bool mClosing = false;
 };

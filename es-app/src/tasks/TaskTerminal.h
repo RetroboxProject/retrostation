@@ -2,74 +2,79 @@
 #ifndef ES_APP_TASKS_TASK_TERMINAL_H
 #define ES_APP_TASKS_TASK_TERMINAL_H
 
+#include <cstdint>
 #include <deque>
+#include <functional>
 #include <string>
 #include <vector>
 
-// Text model of the output box of a task: a bounded scrollback with wrapping.
+struct VTerm;
+struct VTermScreen;
+
+// The terminal of a task: what xterm understands (TERM=xterm-256color), done by libvterm, with the lines that go off its
+// top kept to be scrolled back to.
 //
-// It knows nothing about fonts or the screen: it turns the raw output of a process into
-// lines (dropping colours and control codes, honouring carriage returns and backspaces),
-// and wraps them to a number of columns. The last line is the one being written, where the
-// cursor is, and always exists (empty or not). Memory is bounded by MAX_LINES: the oldest
-// lines are dropped first.
+// It knows nothing about fonts or the screen: TaskProcess gives it the output of the command, and TaskView draws it.
 class TaskTerminal
 {
 public:
-	// A visual row: the slice [start, end) of the absolute line `line`
-	struct Row
+	struct Cell
 	{
-		size_t line;
-		size_t start;
-		size_t end;
+		char32_t character = 0; // (none: it is empty, or the second half of a wide one)
+		unsigned int color = 0;
+		unsigned int background = 0; // (transparent: the one of the terminal)
+		bool bold = false;
+		bool underline = false;
+		bool strike = false;
+
+		bool sameStyle(const Cell& other) const;
+		bool empty() const;
 	};
 
-	// Lines kept above the one being written
-	static const size_t MAX_LINES = 4000;
-	// Tab stops, in columns
-	static const size_t TAB = 8;
+	// The cells of a line, without the empty ones at its end
+	using Line = std::vector<Cell>;
 
-	// Appends raw process output (UTF-8, which may be cut anywhere between two chunks)
+	struct Cursor
+	{
+		size_t line = 0;
+		int column = 0;
+		bool visible = true;
+		bool blinks = true;
+	};
+
+	// Lines kept above the screen
+	static const size_t MAX_LINES = 4000;
+
+	// `send` takes what goes to the command: the keys, and what the terminal answers when it is asked something
+	explicit TaskTerminal(const std::function<void(const std::string&)>& send);
+	~TaskTerminal();
+
+	TaskTerminal(const TaskTerminal&) = delete;
+	TaskTerminal& operator=(const TaskTerminal&) = delete;
+
+	// The output of the command, cut anywhere
 	void feed(const std::string& bytes);
 
-	// The characters of an absolute line (empty if it is gone)
-	const std::u32string& line(size_t number) const;
+	void resize(int columns, int rows);
+	int columns() const;
+	int rows() const;
 
-	// Absolute number of the line being written (where the cursor is)
-	size_t cursorLine() const { return mDropped + mLines.size(); }
+	// A key of the keyboard, by its SDL code and modifiers. False if it sends nothing: the letters come as text
+	bool key(int code, int modifiers);
 
-	// Number of visual rows once wrapped to `columns`
-	size_t rowCount(size_t columns) const;
-
-	// The visual rows [first, first + count), walking back from the end: looking at the bottom
-	// of a long log stays cheap
-	std::vector<Row> rows(size_t columns, size_t first, size_t count, size_t total) const;
-
-	// The whole scrollback as UTF-8 text
-	std::string text() const;
-
-	// A line (or a slice of it) as UTF-8
-	static std::string toUtf8(const std::u32string& chars, size_t start, size_t end);
+	// The lines above the screen, and then the ones of the screen
+	size_t lineCount() const { return mScrollback.size() + rows(); }
+	Line line(size_t number) const;
+	Cursor cursor() const;
 
 private:
-	enum class Escape { None, Started, Csi, Osc, OscEnd };
+	std::function<void(const std::string&)> mSend;
+	std::deque<Line> mScrollback;
+	Cursor mCursor; // (its line is the one of the screen)
+	VTerm* mTerm;
+	VTermScreen* mScreen;
 
-	bool filterEscape(char32_t ch);
-	void put(char32_t ch);
-	void backspace();
-	void commit();
-	void character(char32_t ch);
-
-	static size_t rowsOf(size_t length, size_t columns);
-
-	std::deque<std::u32string> mLines;
-	std::u32string mPartial;
-	size_t mCursor = 0;
-	Escape mEscape = Escape::None;
-	size_t mDropped = 0; // lines dropped from the start
-
-	// The bytes of a UTF-8 sequence that came cut
-	std::string mPending;
+	friend struct TaskTerminalCallbacks;
 };
 
 #endif // ES_APP_TASKS_TASK_TERMINAL_H

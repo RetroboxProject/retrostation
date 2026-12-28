@@ -463,8 +463,8 @@ if(ANDROID)
 	# What the user has to give the app
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAndroidSetup.cpp)
 
-	# There is no Retrobox that installs emulators
-	list(FILTER ES_SOURCES EXCLUDE REGEX "/tasks/EmulatorUpdate.cpp")
+	# There is no Retrobox that installs emulators, nor commands to run in a terminal
+	list(FILTER ES_SOURCES EXCLUDE REGEX "/(tasks/(EmulatorUpdate|Task[A-Za-z]+)|views/TaskView).cpp")
 
 	# The machine is not set from here
 	list(FILTER ES_SOURCES EXCLUDE REGEX "/guis/GuiSystemSetup.cpp")

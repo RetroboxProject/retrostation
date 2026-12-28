@@ -264,6 +264,10 @@ else()
 endif()
 
 if(NOT WIN32 AND NOT ANDROID)
+	# The terminal of the installers (es-app/src/tasks/TaskTerminal)
+	find_package(PkgConfig REQUIRED)
+	pkg_check_modules(VTERM REQUIRED vterm)
+
 	if(ENABLE_PULSE)
 	  MESSAGE("pulse audio enabled")
 	  find_package(PulseAudio REQUIRED)
@@ -486,6 +490,7 @@ set(COMMON_LIBRARIES
     ${FREETYPE_LIBRARIES}
     ${FreeImage_LIBRARIES}
     ${FRIBIDI_LIBRARIES}
+    ${VTERM_LIBRARIES}
     ${SDL2_LIBRARY}
     # batocera / background musics
     ${SDLMIXER_LIBRARY}

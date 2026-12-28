@@ -21,17 +21,21 @@
 #include <SDL_keycode.h>
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 
 namespace
 {
 	// The least letters per row of the output box: the font shrinks to fit them, so what
 	// installers print rarely wraps
-	const size_t MIN_COLUMNS = 100;
+	const int MIN_COLUMNS = 100;
 
 	// Line height, relative to the font's
 	const float LINE_SPACING = 1.1f;
 
-	// The output of a task is plain text: a fixed-width font keeps its columns
+	// How long the cursor shows, and then hides, in milliseconds
+	const int BLINK_TIME = 500;
+
+	// The font of the terminal
 	std::string monospaceFont()
 	{
 		static const char* const candidates[] = {
@@ -58,43 +62,48 @@ namespace
 	}
 }
 
-// The output box: the last rows of the scrollback, or the ones above them when scrolled
+// The output box: the terminal, and the lines above its screen when it is scrolled
 class TaskOutputComponent : public GuiComponent
 {
 public:
 	TaskOutputComponent(Window* window, const TaskTerminal& terminal)
-		: GuiComponent(window), mTerminal(terminal), mText(window), mScrollbar(window)
+		: GuiComponent(window), mTerminal(terminal), mScrollbar(window)
 	{
-		mText.setHorizontalAlignment(ALIGN_LEFT);
-		mText.setVerticalAlignment(ALIGN_TOP);
-		mText.setLineSpacing(LINE_SPACING);
-		mText.setUppercase(false);
-		mText.setColor(Palette::CHALK);
-		mText.setSize(0, 0); // (as large as the text is: the rows are made here, and must not be wrapped again)
-		addChild(&mText);
-
 		mScrollbar.loadFromMenuTheme();
 		mScrollbar.setColor(withAlpha(Palette::CHALK, 0x70));
 		addChild(&mScrollbar);
 	}
 
-	// Rows the output is scrolled up from its end (0: following it)
+	int columns() const { return mColumns; }
+	int rows() const { return mRows; }
+
+	// Rows that it is scrolled up from its end (0: following it)
 	void scrollBy(int rows)
 	{
-		const size_t total = mTerminal.rowCount(mColumns);
-		const size_t most = total > mRows ? total - mRows : 0;
-		const long next = (long)mScroll + rows;
-		mScroll = (size_t)std::max<long>(0, std::min<long>(next, (long)most));
+		mScroll = std::max(0, std::min(mScroll + rows, above()));
 		mDirty = true;
 	}
 
-	int page() const { return (int)std::max<size_t>(mRows, 2) - 1; }
+	void scrollToEnd() { scrollBy(-mScroll); }
 
-	// The output grew
+	int page() const { return std::max(mRows, 2) - 1; }
+
+	// The output grew: what is being read stays where it is
 	void changed()
 	{
-		// following the end unless the user scrolled up
-		mDirty = true;
+		const int lines = above();
+		scrollBy(mScroll > 0 ? lines - mAbove : 0);
+		mAbove = lines;
+		mBlinkTime = 0;
+	}
+
+	// The cursor is there while there is a command
+	void setCursorVisible(bool visible) { mCursorVisible = visible; }
+
+	bool onMouseWheel(int delta) override
+	{
+		scrollBy(delta * 3);
+		return true;
 	}
 
 	void onSizeChanged() override
@@ -121,44 +130,30 @@ public:
 		size = std::max(size, 8.0f);
 
 		mFont = Font::get((int)std::floor(size), path);
+		mBoldFont = Font::get((int)std::floor(size), Font::boldOf(path));
 
-		const float cell = std::max(1.0f, mFont->sizeText("MMMMMMMMMM").x() / 10.0f);
-		mColumns = std::max<size_t>(MIN_COLUMNS, (size_t)(usable / cell));
-
-		const float lineHeight = mFont->getHeight(LINE_SPACING);
-		mRows = std::max<size_t>(1, (size_t)(inside / lineHeight));
-
-		mText.setFont(mFont);
-		mText.setPosition(padding(), padding());
+		mCell = Vector2f(std::max(1.0f, mFont->sizeText("MMMMMMMMMM").x() / 10.0f), mFont->getHeight(LINE_SPACING));
+		mColumns = std::max(MIN_COLUMNS, (int)(usable / mCell.x()));
+		mRows = std::max(1, (int)(inside / mCell.y()));
 		mDirty = true;
 	}
 
 	void update(int deltaTime) override
 	{
 		GuiComponent::update(deltaTime);
+		mBlinkTime = (mBlinkTime + deltaTime) % (2 * BLINK_TIME);
 
 		if (!mDirty || mFont == nullptr)
 			return;
 
 		mDirty = false;
+		mFills.clear();
+		mTexts.clear();
+		for (int row = 0; row < mRows; row++)
+			addLine(row);
 
-		const size_t total = mTerminal.rowCount(mColumns);
-		const size_t most = total > mRows ? total - mRows : 0;
-		mScroll = std::min(mScroll, most);
-
-		const size_t first = most - mScroll;
-		std::string text;
-		for (const TaskTerminal::Row& row : mTerminal.rows(mColumns, first, mRows, total))
-		{
-			if (!text.empty())
-				text += '\n';
-
-			text += TaskTerminal::toUtf8(mTerminal.line(row.line), row.start, row.end);
-		}
-
-		mText.setText(text);
-		mScrollbar.setRange(0, (float)total, (float)mRows);
-		mScrollbar.setScrollPosition((float)first);
+		mScrollbar.setRange(0, (float)mTerminal.lineCount(), (float)mRows);
+		mScrollbar.setScrollPosition((float)first());
 	}
 
 	void render(const Transform4x4f& parentTrans) override
@@ -173,20 +168,91 @@ public:
 
 		// (a letter that the font does not have comes from another one, which can be wider)
 		Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)trans.translation().y(), (int)mSize.x(), (int)mSize.y()));
+		for (const Fill& fill : mFills)
+			Renderer::drawRect(fill.position.x(), fill.position.y(), fill.size.x(), fill.size.y(), fill.color);
+		for (const Text& text : mTexts)
+			text.font->renderTextCache(text.cache.get());
+		renderCursor();
 		GuiComponent::renderChildren(trans);
 		Renderer::popClipRect();
 	}
 
 private:
+	struct Fill
+	{
+		Vector2f position;
+		Vector2f size;
+		unsigned int color;
+	};
+
+	struct Text
+	{
+		std::shared_ptr<Font> font;
+		std::unique_ptr<TextCache> cache;
+	};
+
 	float padding() const { return std::round(std::max(Renderer::getScreenWidth() * 0.009f, uiRadius() * 0.75f)); }
 
+	// The lines above the ones that show when it is at its end, and the first one that shows
+	int above() const { return std::max(0, (int)mTerminal.lineCount() - mRows); }
+	int first() const { return above() - mScroll; }
+
+	Vector2f cellPosition(int row, int column) const { return Vector2f(padding() + column * mCell.x(), padding() + row * mCell.y()); }
+	float lineWidth() const { return std::max(1.0f, std::round(mCell.y() / 12.0f)); }
+
+	// The cells of a line that look the same are drawn together
+	void addLine(int row)
+	{
+		const TaskTerminal::Line line = mTerminal.line(first() + row);
+		for (size_t start = 0, end = 0; start < line.size(); start = end)
+		{
+			const TaskTerminal::Cell& style = line[start];
+			std::string text;
+			for (; end < line.size() && line[end].sameStyle(style); end++)
+				text += line[end].character == 0 ? " " : Utils::String::unicode2Chars(line[end].character);
+
+			const Vector2f position = cellPosition(row, (int)start);
+			const float width = (end - start) * mCell.x();
+			if (style.background != 0)
+				mFills.push_back({ position, Vector2f(width, mCell.y()), style.background });
+			if (style.underline)
+				mFills.push_back({ position + Vector2f(0, mCell.y() - lineWidth()), Vector2f(width, lineWidth()), style.color });
+			if (style.strike)
+				mFills.push_back({ position + Vector2f(0, std::round(mCell.y() / 2.0f)), Vector2f(width, lineWidth()), style.color });
+
+			const auto& font = style.bold ? mBoldFont : mFont;
+			mTexts.push_back({ font, std::unique_ptr<TextCache>(font->buildTextCache(text, position, style.color, 0, ALIGN_LEFT, LINE_SPACING, mCell.x())) });
+		}
+	}
+
+	void renderCursor() const
+	{
+		const TaskTerminal::Cursor cursor = mTerminal.cursor();
+		if (!mCursorVisible || !cursor.visible || (cursor.blinks && mBlinkTime >= BLINK_TIME))
+			return;
+
+		const int row = (int)cursor.line - first();
+		if (row < 0 || row >= mRows)
+			return;
+
+		const float height = 2.0f * lineWidth();
+		const Vector2f position = cellPosition(row, cursor.column);
+		Renderer::drawRect(position.x(), position.y() + mCell.y() - height, mCell.x(), height, Palette::CHALK);
+	}
+
 	const TaskTerminal& mTerminal;
-	TextComponent mText;
 	ScrollbarComponent mScrollbar;
 	std::shared_ptr<Font> mFont;
-	size_t mColumns = MIN_COLUMNS;
-	size_t mRows = 10;
-	size_t mScroll = 0;
+	std::shared_ptr<Font> mBoldFont;
+	std::vector<Fill> mFills;
+	std::vector<Text> mTexts;
+	Vector2f mCell;
+	int mColumns = MIN_COLUMNS;
+	int mRows = 1;
+	int mScroll = 0;
+	int mAbove = 0;
+	int mBlinkTime = 0;
+	bool mCursorVisible = false;
 	bool mDirty = true;
 };
 
@@ -279,6 +345,7 @@ void TaskView::setPhase(Phase phase)
 {
 	mPhase = phase;
 	mMessage->setText(message());
+	mOutput->setCursorVisible(phase == Phase::Running);
 
 	// what the command asks for (a password) is typed
 	if (phase == Phase::Running)
@@ -357,6 +424,14 @@ void TaskView::layout()
 	mGrid.setRowHeight(0, showOutput ? messageHeight : freeHeight, false);
 	mGrid.setRowHeight(1, showOutput ? freeHeight - messageHeight : 0.0f, false);
 	mGrid.setRowHeight(2, buttonsHeight, true);
+
+	if (showOutput)
+	{
+		mTerminal.resize(mOutput->columns(), mOutput->rows());
+		if (mProcess != nullptr)
+			mProcess->resize(mOutput->columns(), mOutput->rows());
+		mOutput->changed();
+	}
 }
 
 void TaskView::start()
@@ -367,7 +442,7 @@ void TaskView::start()
 		[this](const std::string& text) { onOutput(text); },
 		[this](int status) { onExit(status); }));
 
-	if (!mProcess->start(mOptions.command, mOptions.log, 100, 24))
+	if (!mProcess->start(mOptions.command, mOptions.log, mTerminal.columns(), mTerminal.rows()))
 	{
 		mProcess.reset();
 		fail(_("THE INSTALLER COULD NOT BE RUN."));
@@ -415,7 +490,8 @@ void TaskView::onExit(int status)
 
 void TaskView::fail(const std::string& line)
 {
-	mTerminal.feed("\r\n" + line + "\r\n" + withLabel(_("LOG: %s"), mOptions.log) + "\r\n");
+	// (out of whatever a program that was cut short left it in)
+	mTerminal.feed("\x1b[?1047l\x1b[!p\r\n" + line + "\r\n" + withLabel(_("LOG: %s"), mOptions.log) + "\r\n");
 	mOutput->changed();
 	setPhase(Phase::Failed);
 }
@@ -472,69 +548,34 @@ void TaskView::typeLine()
 
 void TaskView::textInput(const char* text)
 {
-	if (mPhase == Phase::Running && mProcess != nullptr && text != nullptr)
+	if (mPhase != Phase::Running || mProcess == nullptr || text == nullptr)
+		return;
+
+	const int modifiers = SDL_GetModState();
+	if (strcmp(text, "\b") == 0)
+		mTerminal.key(SDLK_BACKSPACE, modifiers);
+	else if ((modifiers & KMOD_LALT) == 0) // (with it, it is a key: see input)
 		mProcess->write(text);
+	mOutput->scrollToEnd();
 }
 
 bool TaskView::input(InputConfig* config, Input input)
 {
 	const bool pressed = input.value != 0;
 
-	// the keyboard goes to the command, as in a terminal
+	// the keyboard goes to the command, as in a terminal: the keys of the frontend's own mapping are not for it now
 	if (mPhase == Phase::Running && mProcess != nullptr && config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY)
 	{
-		if (pressed)
-		{
-			const SDL_Keymod modifiers = SDL_GetModState();
-			const int key = input.id;
+		const int modifiers = SDL_GetModState();
+		if (!pressed || input.id == SDLK_BACKSPACE) // (this one comes as text, which repeats it)
+			return true;
 
-			if ((modifiers & KMOD_CTRL) && key >= 'a' && key <= 'z')
-			{
-				mProcess->write(std::string(1, (char)(key & 0x1f)));
-				return true;
-			}
-
-			switch (key)
-			{
-			case SDLK_RETURN:
-			case SDLK_KP_ENTER:
-				mProcess->write("\r");
-				return true;
-
-			case SDLK_BACKSPACE:
-				mProcess->write("\x7f");
-				return true;
-
-			case SDLK_TAB:
-				mProcess->write("\t");
-				return true;
-
-			case SDLK_PAGEUP:
-				mOutput->scrollBy(mOutput->page());
-				return true;
-
-			case SDLK_PAGEDOWN:
-				mOutput->scrollBy(-mOutput->page());
-				return true;
-
-			case SDLK_UP:
-				mOutput->scrollBy(1);
-				return true;
-
-			case SDLK_DOWN:
-				mOutput->scrollBy(-1);
-				return true;
-
-			case SDLK_ESCAPE:
-				back();
-				return true;
-
-			default:
-				break;
-			}
-		}
-
-		// letters arrive as text input; the keys of the frontend's own mapping are not for it now
+		if ((modifiers & KMOD_SHIFT) && (input.id == SDLK_PAGEUP || input.id == SDLK_PAGEDOWN))
+			mOutput->scrollBy(input.id == SDLK_PAGEUP ? mOutput->page() : -mOutput->page());
+		else if (input.id == SDLK_ESCAPE && mOptions.download)
+			back();
+		else if (mTerminal.key(input.id, modifiers))
+			mOutput->scrollToEnd();
 		return true;
 	}
 

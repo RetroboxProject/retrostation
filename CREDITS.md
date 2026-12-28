@@ -26,6 +26,9 @@ cURL
 nanosvg
 	https://github.com/memononen/nanosvg
 
+libvterm
+	https://www.leonerd.org.uk/code/libvterm/
+
 Resources
 =========
 

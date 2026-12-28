@@ -210,11 +210,13 @@ static std::string interfaceFont(const std::string& path)
 
 std::string Font::boldOf(const std::string& path)
 {
-	const size_t dash = path.rfind('-'), dot = path.rfind('.');
-	if (dash == std::string::npos || dot == std::string::npos || dot < dash || path.find('/', dash) != std::string::npos)
+	const size_t dot = path.rfind('.');
+	if (dot == std::string::npos || path.find('/', dot) != std::string::npos)
 		return path;
 
-	const std::string bold = path.substr(0, dash + 1) + "Bold" + path.substr(dot);
+	const size_t dash = path.rfind('-', dot);
+	const bool named = dash != std::string::npos && path.find('/', dash) == std::string::npos;
+	const std::string bold = path.substr(0, named ? dash : dot) + "-Bold" + path.substr(dot);
 	return ResourceManager::getInstance()->fileExists(bold) ? bold : path;
 }
 
@@ -1019,12 +1021,13 @@ float Font::getNewlineStartOffset(const std::string& text, const unsigned int& c
 	}
 }
 
-TextCache* Font::buildTextCache(const std::string& _text, Vector2f offset, unsigned int color, float xLen, Alignment alignment, float lineSpacing)
+TextCache* Font::buildTextCache(const std::string& _text, Vector2f offset, unsigned int color, float xLen, Alignment alignment, float lineSpacing, float cell)
 {
+	const bool rightToLeft = cell == 0.0f && EsLocale::isRTL();
 #ifdef HAVE_FRIBIDI
-	std::string text = EsLocale::isRTL() ? processRTLText(_text) : _text;
+	std::string text = rightToLeft ? processRTLText(_text) : _text;
 #else
-	std::string text = EsLocale::isRTL() ? tryFastBidi(_text) : _text;
+	std::string text = rightToLeft ? tryFastBidi(_text) : _text;
 #endif
 	float x = offset[0] + (xLen != 0 ? getNewlineStartOffset(text, 0, xLen, alignment) : 0);
 	
@@ -1200,7 +1203,7 @@ TextCache* Font::buildTextCache(const std::string& _text, Vector2f offset, unsig
 		{
 			vertices[i].pos.round();
 
-			if (inParenthesis || inBlock || character == ']' || character == ')')
+			if (cell == 0.0f && (inParenthesis || inBlock || character == ']' || character == ')'))
 				vertices[i].saturation = 0.0f;
 			else
 				vertices[i].saturation = 1.0f;
@@ -1211,7 +1214,7 @@ TextCache* Font::buildTextCache(const std::string& _text, Vector2f offset, unsig
 		vertices[5] = vertices[4];
 
 		// advance
-		x += glyph->advance.x();
+		x += cell != 0.0f ? cell : glyph->advance.x();
 	}
 
 	//TextCache::CacheMetrics metrics = { sizeText(text, lineSpacing) };
