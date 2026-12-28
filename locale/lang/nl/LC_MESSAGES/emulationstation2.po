@@ -5767,9 +5767,6 @@ msgstr ""
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "KON %s NIET DOWNLOADEN"
 
-msgid "STARTING THE GAME..."
-msgstr "SPEL STARTEN..."
-
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "%s DOWNLOADEN..."

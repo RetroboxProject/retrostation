@@ -5652,9 +5652,6 @@ msgstr ""
 msgid "COULD NOT DOWNLOAD %s"
 msgstr ""
 
-msgid "STARTING THE GAME..."
-msgstr ""
-
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr ""

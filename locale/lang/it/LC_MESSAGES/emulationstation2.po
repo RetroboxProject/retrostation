@@ -5730,9 +5730,6 @@ msgstr "Il sistema è aggiornato. Riavvia per usare ciò che è cambiato."
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "IMPOSSIBILE SCARICARE %s"
 
-msgid "STARTING THE GAME..."
-msgstr "AVVIO DEL GIOCO..."
-
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "DOWNLOAD DI %s..."

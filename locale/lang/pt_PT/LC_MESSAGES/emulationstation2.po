@@ -5755,9 +5755,6 @@ msgstr "O sistema está atualizado. Reinicia para usares o que mudou."
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "NÃO FOI POSSÍVEL TRANSFERIR %s"
 
-msgid "STARTING THE GAME..."
-msgstr "A INICIAR O JOGO..."
-
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "A TRANSFERIR %s..."

@@ -5796,9 +5796,6 @@ msgstr ""
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "%s KONNTE NICHT HERUNTERGELADEN WERDEN"
 
-msgid "STARTING THE GAME..."
-msgstr "DAS SPIEL WIRD GESTARTET..."
-
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "%s WIRD HERUNTERGELADEN..."

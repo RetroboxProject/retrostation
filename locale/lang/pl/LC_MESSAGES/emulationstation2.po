@@ -5732,9 +5732,6 @@ msgstr "System jest aktualny. Uruchom ponownie, aby korzystać ze zmian."
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "NIE UDAŁO SIĘ POBRAĆ %s"
 
-msgid "STARTING THE GAME..."
-msgstr "URUCHAMIANIE GRY..."
-
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "POBIERANIE %s..."
