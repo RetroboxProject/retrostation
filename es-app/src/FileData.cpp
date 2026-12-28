@@ -849,7 +849,7 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 		return false;
 
 	// Home mode: ES stays alive behind the game (see GameSession)
-	const bool home = GameSession::homeModeEnabled();
+	const bool home = GameSession::homeModeFor(gameToUpdate);
 
 	// setupSaveState() stores the restoration information on the selected state.
 	// Keep a private copy for this launch: refreshing the repository destroys its

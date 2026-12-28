@@ -42,6 +42,10 @@ public:
 	// The setting is on and this is a session of Retrobox, which can do it
 	static bool homeModeEnabled();
 
+	// Whether this game is one of Home mode: Windows games and Kodi may be left out (setting HomeModeWindows).
+	// They block ES then, as every game without Home mode: its window stays black, and Home does nothing
+	static bool homeModeFor(FileData* game);
+
 	// Whether a game can be left open behind the frontend (Android: with root, or it cannot be known whether it is open)
 	static bool canMinimize();
 

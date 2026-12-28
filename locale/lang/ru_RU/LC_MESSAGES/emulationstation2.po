@@ -3538,6 +3538,9 @@ msgstr "СКРЫТЬ EMULATIONSTATION ПРИ ЗАПУСКЕ ИГРЫ"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "ОСТАВЛЯТЬ EMULATIONSTATION ОТКРЫТЫМ ЗА ИГРОЙ"
 
+msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
+msgstr "ОСТАВЛЯТЬ ОТКРЫТЫМ ТАКЖЕ С ИГРАМИ WINDOWS И KODI"
+
 msgid "COMPLETE QUIT MENU"
 msgstr "ПОДРОБНОЕ МЕНЮ ВЫХОДА"
 

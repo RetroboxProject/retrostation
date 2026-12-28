@@ -3474,6 +3474,9 @@ msgstr ""
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr ""
 
+msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
+msgstr ""
+
 msgid "COMPLETE QUIT MENU"
 msgstr ""
 

@@ -428,6 +428,15 @@ bool GameSession::homeModeEnabled()
 	return Utils::Platform::isRetroboxSession() && Settings::getInstance()->getBool("HomeMode");
 }
 
+bool GameSession::homeModeFor(FileData* game)
+{
+	if (!homeModeEnabled() || game == nullptr || Settings::getInstance()->getBool("HomeModeWindows"))
+		return homeModeEnabled();
+
+	const std::string system = game->getSourceFileData()->getSystem()->getName();
+	return system != "windows" && system != "windows_installers" && game->getEmulator() != "kodi";
+}
+
 bool GameSession::canMinimize()
 {
 #ifdef __ANDROID__
@@ -969,6 +978,7 @@ void GameSession::shutdown(Window* window)
 #else // WIN32: a game always blocks ES there
 
 bool GameSession::homeModeEnabled() { return false; }
+bool GameSession::homeModeFor(FileData*) { return false; }
 bool GameSession::canMinimize() { return false; }
 bool GameSession::isActive() { return false; }
 bool GameSession::isProcessSession() { return false; }

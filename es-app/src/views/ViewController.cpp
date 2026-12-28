@@ -1486,7 +1486,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		const std::string popupStyle = Settings::GameTransitionStyle();
 
 		// Home mode always uses the popup: the other styles are built around a game that blocks ES
-		const bool home = GameSession::homeModeEnabled();
+		const bool home = GameSession::homeModeFor(game);
 		if (home || popupStyle.empty() || popupStyle == "auto" || popupStyle == "popup")
 		{
 			mLockInput = true;
