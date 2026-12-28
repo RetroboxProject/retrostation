@@ -67,6 +67,9 @@ void HomeView::stepDirection(int dx, int dy)
 // to do what a finger does: grab a tile (A), choose a side to pull (L1, R1), the picture of the tile (BUTTON_OPTIONS, a tap on it)
 bool HomeView::tileModeInput(InputConfig* config, Input input)
 {
+	if (input.value == 0)
+		return true;
+
 	if (config->isMappedTo(BUTTON_OK, input))
 	{
 		if (mTileSelected < 0)

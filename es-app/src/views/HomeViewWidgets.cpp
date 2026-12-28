@@ -198,8 +198,9 @@ void HomeView::updateWidgets(int deltaTime)
 		for (int row = 0; row < h / 2; row++)
 			std::swap_ranges(rgba.begin() + (size_t)row * w * 4, rgba.begin() + (size_t)(row + 1) * w * 4, rgba.begin() + (size_t)(h - 1 - row) * w * 4);
 
-		auto texture = TextureResource::get("", false, true);
-		texture->initFromPixels(rgba.data(), w, h);
+		if (!view.widgetTexture)
+			view.widgetTexture = TextureResource::get("", false, true);
+		view.widgetTexture->initFromPixels(rgba.data(), w, h);
 
 		if (!view.icon)
 		{
@@ -211,7 +212,7 @@ void HomeView::updateWidgets(int deltaTime)
 		view.icon->setOrigin(0.0f, 0.0f);
 		view.icon->setPosition(inset, inset);
 		view.icon->setResize((float)w, (float)h);
-		view.icon->setImage(texture);
+		view.icon->setImage(view.widgetTexture);
 		view.widgetVersion = version;
 
 		Picture& kept = sPictures[mTiles[i].widgetId];

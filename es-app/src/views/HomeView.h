@@ -84,6 +84,7 @@ private:
 		int widgetW = 0, widgetH = 0; // Android widgets: the size in pixels it was shown with (0: not yet)
 		int widgetVersion = 0;        // and the version of the picture that `icon` has
 		int widgetFade = 1000;        // ms since its first picture came (it appears little by little, it does not blink in)
+		std::shared_ptr<TextureResource> widgetTexture;
 	};
 
 	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_STATS, DOCK_START, DOCK_POWER, DOCK_COUNT };

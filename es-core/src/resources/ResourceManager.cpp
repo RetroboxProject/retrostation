@@ -231,6 +231,10 @@ void ResourceManager::reloadAll()
 
 void ResourceManager::addReloadable(std::weak_ptr<IReloadable> reloadable)
 {
+	mReloadables.erase(std::remove_if(mReloadables.begin(), mReloadables.end(),
+		[](const std::shared_ptr<ReloadableInfo>& info) { return info->data.expired(); }),
+		mReloadables.end());
+
 	std::shared_ptr<ReloadableInfo> info = std::make_shared<ReloadableInfo>();
 	info->data = reloadable;
 	info->reload = false;
