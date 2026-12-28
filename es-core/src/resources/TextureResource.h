@@ -27,6 +27,7 @@ public:
 	void initFromPixels(unsigned char* dataRGBA, size_t width, size_t height);
 	void updateFromExternalPixels(unsigned char* dataRGBA, size_t width, size_t height);
 	void initFromMemory(const char* file, size_t length);
+	void initSVGFromMemory(const char* data, size_t length);
 
 	// For scalable source images in textures we want to set the resolution to rasterize at
 	void rasterizeAt(size_t width, size_t height);

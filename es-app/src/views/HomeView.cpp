@@ -176,7 +176,26 @@ std::vector<HomeLayout::Tile> loadSavedTiles(std::vector<std::string>* removed)
 		}
 	}
 
-	std::vector<HomeLayout::Tile> tiles = HomeLayout::load(dir, pathOfFile, removed);
+	std::unordered_map<std::string, std::unordered_map<std::string, std::string>> filesBySystem;
+	auto lookupPath = [&filesBySystem](const std::string& platform, const std::string& filename) -> std::string
+	{
+		auto it = filesBySystem.find(platform);
+		if (it == filesBySystem.end())
+		{
+			std::unordered_map<std::string, std::string> index;
+			SystemData* system = SystemData::getSystem(platform);
+			if (system != nullptr)
+			{
+				for (FileData* game : system->getRootFolder()->getFilesRecursive(GAME))
+					index.emplace(Utils::FileSystem::getFileName(game->getPath()), game->getPath());
+			}
+			it = filesBySystem.emplace(platform, std::move(index)).first;
+		}
+		auto found = it->second.find(filename);
+		return found != it->second.end() ? found->second : "";
+	};
+
+	std::vector<HomeLayout::Tile> tiles = HomeLayout::load(dir, lookupPath, removed);
 	if (!HomeView::knowsWhatRuns())
 		tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [](const HomeLayout::Tile& tile) { return tile.kind == HomeLayout::Kind::NowPlaying; }), tiles.end());
 

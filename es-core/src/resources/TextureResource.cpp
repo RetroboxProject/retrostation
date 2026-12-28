@@ -208,6 +208,17 @@ void TextureResource::initFromMemory(const char* data, size_t length)
 	mTextureData->initImageFromMemory((const unsigned char*)data, length);
 }
 
+void TextureResource::initSVGFromMemory(const char* data, size_t length)
+{
+	// This is only valid if we have a local texture data object
+	if (mTextureData == nullptr)
+		return;
+
+	mTextureData->releaseVRAM();
+	mTextureData->releaseRAM();
+	mTextureData->initSVGFromMemory((const unsigned char*)data, length);
+}
+
 bool TextureResource::isTiled() const
 {
 	auto data = mTextureData ? mTextureData : sTextureDataManager.get(this, TextureLoadMode::NOLOAD);
