@@ -178,7 +178,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 		mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : _("DELETE"), false, [this, game, isMarkedApp]
 		{
-			if (warnIfRunning(game))
+			if (warnIfRunning(mWindow, game))
 				return;
 
 			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : _("This will delete its files!\nAre you sure?"), _("YES"),
@@ -218,7 +218,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 		mMenu.addEntry(_("UNINSTALL APP"), false, [this, game]
 		{
-			if (warnIfRunning(game))
+			if (warnIfRunning(mWindow, game))
 				return;
 
 			if (!AndroidApps::uninstall(game))
@@ -631,12 +631,12 @@ std::string GuiGameOptions::getCustomCollectionName()
 	return editingSystem;
 }
 
-bool GuiGameOptions::warnIfRunning(FileData* file)
+bool GuiGameOptions::warnIfRunning(Window* window, FileData* file)
 {
 	if (!GameSession::isRunningGame(file))
 		return false;
 
-	mWindow->pushGui(new GuiMsgBox(mWindow, _("CLOSE WHAT IS OPEN FIRST"), _("OK"), nullptr));
+	window->pushGui(new GuiMsgBox(window, _("CLOSE WHAT IS OPEN FIRST"), _("OK"), nullptr));
 	return true;
 }
 
@@ -662,12 +662,9 @@ void GuiGameOptions::deleteGame(FileData* file)
 		AndroidApps::onMarkedDeleted(sourceFile);
 #endif
 
-	// an app takes with it its pictures and its tile of Home
+	// an app takes with it its pictures; any deleted game unpins its Home tile
 	if (AppsView::isApp(sourceFile))
-	{
 		TileArtScrape::removePictures(sourceFile);
-		HomeView::unpinShortcut(sourceFile);
-	}
 
 	CollectionSystemManager::get()->deleteCollectionFiles(sourceFile);
 	Romm::onGameDeleting(sourceFile);
@@ -676,6 +673,9 @@ void GuiGameOptions::deleteGame(FileData* file)
 	// Still in RomM: stays in the list, as a cloud game
 	if (Romm::onGameDeleted(sourceFile))
 		return;
+
+	HomeView::unpinShortcut(sourceFile);
+	HomeView::invalidate(false);
 
 	auto view = ViewController::get()->getGameListView(sys, false);
 	if (view != nullptr)
@@ -706,10 +706,11 @@ void GuiGameOptions::openMetaDataEd()
 
 	if (file->getType() == GAME)
 	{
-		auto sourceFile = file->getSourceFileData();
-		deleteBtnFunc = [this, sourceFile]
+		Window* window = mWindow;
+		FileData* sourceFile = file->getSourceFileData();
+		deleteBtnFunc = [window, sourceFile]
 		{
-			if (!warnIfRunning(sourceFile))
+			if (!warnIfRunning(window, sourceFile))
 				deleteGame(sourceFile);
 		};
 	}

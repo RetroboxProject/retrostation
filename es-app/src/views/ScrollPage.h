@@ -18,6 +18,7 @@ class ScrollPage : public PageView, public OptionsView
 {
 public:
 	void onShow() override;
+	void onHide() override;
 	bool input(InputConfig* config, Input input) override;
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;

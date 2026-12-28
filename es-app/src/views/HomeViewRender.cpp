@@ -379,6 +379,7 @@ void HomeView::renderEditing(const Transform4x4f& trans, const std::shared_ptr<T
 
 void HomeView::render(const Transform4x4f& parentTrans)
 {
+	applyStale();
 	stepSlides();
 
 	Transform4x4f trans = parentTrans * getTransform();

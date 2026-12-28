@@ -9,7 +9,21 @@ void HomeView::openOptions()
 	// (the information of the game under the cursor)
 	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
 	if (ViewController::gameInfoEnabled() && game != nullptr && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying && !AppsView::isApp(game))
-		s->addEntry(_("INFO"), true, [this, game] { closeMenusThen([game] { ViewController::get()->showGameInfo(game); }); }, ":/icons/information-fill.svg");
+	{
+		const auto& tile = mTiles[mTileSelected];
+		const bool isContinue = tile.kind == HomeLayout::Kind::Continue;
+		const std::string system = tile.system;
+		const std::string path = tile.path;
+		s->addEntry(_("INFO"), true, [this, isContinue, system, path]
+		{
+			closeMenusThen([isContinue, system, path]
+			{
+				FileData* target = isContinue ? lastPlayedGame() : findGame(system, path);
+				if (target != nullptr)
+					ViewController::get()->showGameInfo(target);
+			});
+		}, ":/icons/information-fill.svg");
+	}
 
 	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
 	// the submenus open over this one: B in them comes back here (what they add closes this one too)

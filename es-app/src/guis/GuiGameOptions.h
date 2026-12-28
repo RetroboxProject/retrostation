@@ -30,7 +30,7 @@ private:
 	void openMetaDataEd();
 
 	// The game is open: it says so, and returns true
-	bool warnIfRunning(FileData* file);
+	static bool warnIfRunning(Window* window, FileData* file);
 
 	std::string getCustomCollectionName();
 	void deleteCollection();

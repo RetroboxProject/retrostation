@@ -141,3 +141,12 @@ bool ScrollPage::onMouseWheel(int delta)
 	scrollTo(mTarget - delta * wheelStep());
 	return true;
 }
+
+void ScrollPage::onHide()
+{
+	PageView::onHide();
+	mHeld.release();
+	mPointer.cancel();
+	if (mWindow->hasMouseCapture(this))
+		mWindow->releaseMouseCapture();
+}

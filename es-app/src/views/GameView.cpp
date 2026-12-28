@@ -97,7 +97,8 @@ void GameView::setInfoGame(FileData* game)
 	mDescPhase = 0;
 	mDescTimer = DESC_PAUSE;
 	mDescIdle = 0;
-	reload();
+	if (game != nullptr && isVisible())
+		reload();
 }
 
 // the game of this view is the one that is running (the info of a game is not always)

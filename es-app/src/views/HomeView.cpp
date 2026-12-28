@@ -885,6 +885,24 @@ void HomeView::refreshRunning()
 	relayoutTiles();
 }
 
+void HomeView::onHide()
+{
+	GuiComponent::onHide();
+	mHeld.release();
+	mPointer.cancel();
+	mBarDrag = false;
+	mDockPressed = -1;
+	if (mWidgetTouch >= 0)
+	{
+		if (mWidgetTouch < (int)mTileViews.size() && mTileViews[mWidgetTouch].widget != nullptr)
+			mTileViews[mWidgetTouch].widget->touch(0, 0, 3);
+		mWidgetTouch = -1;
+	}
+	endEdit();
+	if (mWindow->hasMouseCapture(this))
+		mWindow->releaseMouseCapture();
+}
+
 // Coming back to Home costs nothing when nothing changed (the running game is followed by refreshRunning)
 void HomeView::onShow()
 {
