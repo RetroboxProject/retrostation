@@ -9,7 +9,8 @@ retrobox-battery-*: of batocera-emulationstation (MIT License).
 retrobox-discs: two of album-fill, one behind the other.
 retrobox-gun: the one that Retrostation already had.
 retrobox-gamepad, retrobox-shut-down, retrobox-log-out: drawn for Retrostation.
-retrobox-home: button_hotkey of ../help, drawn by Retrobox's author, at the size of the others.
+retrobox-home: the house of button_hotkey of ../help, drawn by Retrobox's author, without its circle and
+with the corners of Nunito.
 simpleicons-android: of Simple Icons (https://simpleicons.org), CC0 1.0. Android is a trademark of Google LLC.
 
 The later versions of Remix Icon have another license, with restrictions of use: this is the last one with the Apache License.
