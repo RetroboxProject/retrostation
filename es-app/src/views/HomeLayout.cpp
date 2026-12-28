@@ -613,7 +613,7 @@ namespace HomeLayout
 
 			for (int c = 0; c < tile.w; c++)
 				for (int r = 0; r < tile.h; r++)
-					used.insert({ tile.col + c, tile.row + r });
+					used[tile.col + c][tile.row + r] = 1;
 
 			tiles.push_back(tile);
 		}
