@@ -607,7 +607,8 @@ bool ViewController::gameInfoEnabled()
 
 bool ViewController::pressShowsInfo()
 {
-	return gameInfoEnabled() && Settings::getInstance()->getBool("GameInfoOnPress");
+	// with the chord that updates its emulator, a game is started
+	return gameInfoEnabled() && Settings::getInstance()->getBool("GameInfoOnPress") && !InputManager::getInstance()->isReinstallChordHeld();
 }
 
 void ViewController::showGameInfo(FileData* game)

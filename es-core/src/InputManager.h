@@ -77,15 +77,20 @@ public:
 	InputConfig* getInputConfigByDevice(int deviceId);
 	void restoreDeviceConfig(InputConfig* config); // what it was the last time that it was saved
 
-	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now:
-	// what asks for an emulator to be updated instead of launching it (see EmulatorUpdate)
-	bool isReinstallChordHeld();
+	// L1 and R1 of one controller (ES's pageup and pagedown), or Ctrl and Shift, held right now or at the
+	// last press (a game of a list starts when A is let go, and they can be let go with it): what asks for
+	// an emulator to be updated instead of launching it (see EmulatorUpdate)
+	bool isReinstallChordHeld() { return mReinstallChord || isReinstallChordDown(); }
+	void onPress() { mReinstallChord = isReinstallChordDown(); }
 
 	// One controller that has everything that is mapped to these names down right now
 	bool isHeld(const std::vector<const char*>& names);
 
 private:
 	InputManager();
+
+	bool isReinstallChordDown();
+	bool mReinstallChord = false;
 
 	GunManager* mGunManager;
 

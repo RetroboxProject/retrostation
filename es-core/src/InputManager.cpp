@@ -1640,7 +1640,7 @@ static bool isNamedInputDown(SDL_Joystick* joystick, InputConfig* config, const 
 	}
 }
 
-bool InputManager::isReinstallChordHeld()
+bool InputManager::isReinstallChordDown()
 {
 	const SDL_Keymod modifiers = SDL_GetModState();
 	return ((modifiers & KMOD_CTRL) && (modifiers & KMOD_SHIFT)) || isHeld({ "pageup", "pagedown" });

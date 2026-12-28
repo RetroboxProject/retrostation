@@ -254,7 +254,10 @@ void Window::input(InputConfig* config, Input input)
 		return;
 
 	if (input.value != 0)
+	{
 		endFling();
+		InputManager::getInstance()->onPress();
+	}
 
 	if (config->getDeviceIndex() >= 0 && Settings::getInstance()->getBool("FirstJoystickOnly"))
 	{
