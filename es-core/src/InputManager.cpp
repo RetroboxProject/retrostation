@@ -1640,10 +1640,22 @@ static bool isNamedInputDown(SDL_Joystick* joystick, InputConfig* config, const 
 	}
 }
 
-bool InputManager::isReinstallChordDown()
+bool InputManager::waitReinstallChord(int milliseconds)
 {
-	const SDL_Keymod modifiers = SDL_GetModState();
-	return ((modifiers & KMOD_CTRL) && (modifiers & KMOD_SHIFT)) || isHeld({ "pageup", "pagedown" });
+	const Uint32 start = SDL_GetTicks();
+	while (true)
+	{
+		SDL_PumpEvents(); // (the main loop, which reads the controllers, is waiting for this)
+
+		const SDL_Keymod modifiers = SDL_GetModState();
+		if (((modifiers & KMOD_CTRL) && (modifiers & KMOD_SHIFT)) || isHeld({ "pageup", "pagedown" }))
+			return true;
+
+		if ((int)(SDL_GetTicks() - start) >= milliseconds)
+			return false;
+
+		SDL_Delay(10);
+	}
 }
 
 bool InputManager::isHeld(const std::vector<const char*>& names)

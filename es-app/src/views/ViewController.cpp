@@ -607,8 +607,7 @@ bool ViewController::gameInfoEnabled()
 
 bool ViewController::pressShowsInfo()
 {
-	// with the chord that updates its emulator, a game is started
-	return gameInfoEnabled() && Settings::getInstance()->getBool("GameInfoOnPress") && !InputManager::getInstance()->isReinstallChordHeld();
+	return gameInfoEnabled() && Settings::getInstance()->getBool("GameInfoOnPress");
 }
 
 void ViewController::showGameInfo(FileData* game)
@@ -1316,9 +1315,9 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	}
 
 	// The game's emulator is offered to be installed when it is missing, or to be updated (L1+R1, or
-	// Ctrl+Shift, held): the game is not launched now, and it is once the emulator got installed.
+	// Ctrl+Shift, held within chordTime): the game is not launched now, and it is once the emulator got installed.
 	// Asked once the screen is already going black: asking takes a moment
-	auto offerEmulator = [&]() -> bool
+	auto offerEmulator = [&](int chordTime) -> bool
 	{
 		static bool offered = false;
 		if (offered || game == nullptr || game->getType() != GAME || game->isRemote())
@@ -1332,7 +1331,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			emulator = emulator.substr(0, emulator.find('_'));
 		}
 
-		const bool taken = EmulatorUpdate::handleLaunch(mWindow, emulator, [this, game, options, center, targetSize, allowCheckLaunchOptions](bool installed)
+		const bool taken = EmulatorUpdate::handleLaunch(mWindow, emulator, chordTime, [this, game, options, center, targetSize, allowCheckLaunchOptions](bool installed)
 		{
 			if (!installed)
 			{
@@ -1511,7 +1510,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			mWindow->fadeToBlackNow(home ? LAUNCH_BLACK_TIMEOUT : 0);
 
 			// there is something to do first (an install, an update): ES comes back from the black
-			if (offerEmulator())
+			if (offerEmulator(Settings::getInstance()->getInt("UpdateChordTime")))
 			{
 				GuiComponent::isLaunchTransitionRunning = false;
 				mLockInput = false;
@@ -1551,7 +1550,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		}
 	}
 
-	if (offerEmulator())
+	if (offerEmulator(0))
 		return;
 
 	mLockInput = true;

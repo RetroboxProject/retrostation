@@ -158,7 +158,7 @@ namespace
 
 namespace EmulatorUpdate
 {
-	bool handleLaunch(Window* window, const std::string& emulator, const std::function<void(bool)>& finished)
+	bool handleLaunch(Window* window, const std::string& emulator, int chordTime, const std::function<void(bool)>& finished)
 	{
 		if (window == nullptr)
 			return false;
@@ -168,7 +168,7 @@ namespace EmulatorUpdate
 		if (!Utils::FileSystem::isRegularFile(retrobox))
 			return false;
 
-		if (InputManager::getInstance()->isReinstallChordHeld())
+		if (InputManager::getInstance()->waitReinstallChord(chordTime))
 			return updateEmulator(window, retrobox, emulator, finished);
 
 		return installEmulator(window, retrobox, emulator, finished);
