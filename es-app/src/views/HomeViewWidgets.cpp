@@ -219,7 +219,7 @@ void HomeView::updateWidgets(int deltaTime)
 		kept.w = w;
 		kept.h = h;
 		kept.version = version;
-		kept.texture = texture;
+		kept.texture = view.widgetTexture;
 	}
 }
 
