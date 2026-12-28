@@ -39,6 +39,7 @@ protected:
 
 private:
 	static int sOpen;
+	bool mClosing = false;
 };
 
 #endif // ES_APP_GUIS_GUI_SIDE_MENU_H

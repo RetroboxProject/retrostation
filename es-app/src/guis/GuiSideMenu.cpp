@@ -55,6 +55,9 @@ void GuiSideMenu::open()
 
 void GuiSideMenu::close()
 {
+	if (mClosing)
+		return;
+	mClosing = true;
 	delete this;
 }
 
