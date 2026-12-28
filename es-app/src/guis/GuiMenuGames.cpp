@@ -797,11 +797,9 @@ void GuiMenu::openGamesSettings()
 	s->addWithLabel(_("INCREMENTAL SAVESTATES"), incrementalSaveStates);
 	s->addSaveFunc([incrementalSaveStates] { SystemConf::getInstance()->set("global.incrementalsavestates", incrementalSaveStates->getSelected()); });
 
-	// SHOW SAVE STATES
-	auto showSaveStates = std::make_shared<OptionListComponent<std::string>>(mWindow, _("SHOW SAVESTATE MANAGER"));
-	showSaveStates->addRange({ { _("NO"), "auto" },{ _("ALWAYS") , "1" },{ _("IF NOT EMPTY") , "2" } }, SystemConf::getInstance()->get("global.savestates"));
-	s->addWithDescription(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."), showSaveStates);
-	s->addSaveFunc([showSaveStates] { SystemConf::getInstance()->set("global.savestates", showSaveStates->getSelected()); });
+	s->addOptionList(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."),
+		{ { _("NO"), "auto" }, { _("ALWAYS"), "1" }, { _("IF NOT EMPTY"), "2" } },
+		"global.savestates", false);
 
 	s->addGroup(_("DEFAULT GLOBAL SETTINGS"));
 
