@@ -5723,6 +5723,9 @@ msgstr "Система обновлена. Перезагрузи её, чтоб
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "НЕ УДАЛОСЬ ЗАГРУЗИТЬ %s"
 
+msgid "STARTING THE GAME..."
+msgstr "ЗАПУСК ИГРЫ..."
+
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "ЗАГРУЗКА %s..."

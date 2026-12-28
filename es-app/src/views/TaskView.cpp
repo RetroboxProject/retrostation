@@ -225,6 +225,9 @@ std::string TaskView::message() const
 {
 	const std::string& label = mOptions.label;
 
+	if (mPhase == Phase::Starting)
+		return _("STARTING THE GAME...");
+
 	if (!mOptions.doing.empty())
 		return mPhase == Phase::Failed ? mOptions.failed : mOptions.doing;
 
@@ -236,6 +239,7 @@ std::string TaskView::message() const
 		case Phase::Running: return _("UPDATING THE SYSTEM...");
 		case Phase::Failed: return _("COULD NOT UPDATE THE SYSTEM");
 		case Phase::Done: return _("The system is up to date. Restart to use what changed.");
+		default: break;
 		}
 	}
 
@@ -255,6 +259,7 @@ std::string TaskView::message() const
 		case Phase::Running: return withLabel(_("INSTALLING %s AGAIN..."), label);
 		case Phase::Failed: return withLabel(_("COULD NOT UPDATE %s"), label);
 		case Phase::Done: return withLabel(_("%s IS UP TO DATE"), label);
+		default: break;
 		}
 	}
 
@@ -264,6 +269,7 @@ std::string TaskView::message() const
 	case Phase::Running: return withLabel(_("INSTALLING %s..."), label);
 	case Phase::Failed: return withLabel(_("COULD NOT INSTALL %s"), label);
 	case Phase::Done: return withLabel(_("%s IS INSTALLED"), label);
+	default: break;
 	}
 
 	return "";
@@ -306,6 +312,7 @@ void TaskView::setPhase(Phase phase)
 		break;
 
 	case Phase::Running:
+	case Phase::Starting:
 		break;
 	}
 
@@ -390,6 +397,13 @@ void TaskView::onExit(int status)
 		return;
 	}
 
+	if (mOptions.download && mOptions.onHold)
+	{
+		setPhase(Phase::Starting);
+		mOptions.onHold();
+		return;
+	}
+
 	if (mOptions.download || !mOptions.doing.empty())
 	{
 		finish(EXIT_INSTALLED);
@@ -426,7 +440,8 @@ int TaskView::quitStatus() const
 {
 	switch (mPhase)
 	{
-	case Phase::Done: return EXIT_INSTALLED;
+	case Phase::Done:
+	case Phase::Starting: return EXIT_INSTALLED;
 	case Phase::Ask: return EXIT_DECLINED;
 	default: return EXIT_FAILED;
 	}
@@ -568,7 +583,7 @@ std::vector<HelpPrompt> TaskView::getHelpPrompts()
 
 	if (mPhase == Phase::Running)
 		prompts.push_back(HelpPrompt("x", _("TYPE")));
-	else
+	else if (mPhase != Phase::Starting)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
 
 	if (mPhase == Phase::Ask || (mPhase == Phase::Running && mOptions.download))

@@ -5748,6 +5748,9 @@ msgstr "El sistema està al dia. Reinicia per fer servir el que ha canviat."
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "NO S'HA POGUT BAIXAR %s"
 
+msgid "STARTING THE GAME..."
+msgstr "INICIANT EL JOC..."
+
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "BAIXANT %s..."

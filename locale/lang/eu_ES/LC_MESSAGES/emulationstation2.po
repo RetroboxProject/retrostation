@@ -5755,6 +5755,9 @@ msgstr "Sistema eguneratuta dago. Berrabiarazi aldatu dena erabiltzeko."
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "EZIN IZAN DA %s DESKARGATU"
 
+msgid "STARTING THE GAME..."
+msgstr "JOKOA ABIARAZTEN..."
+
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "%s DESKARGATZEN..."

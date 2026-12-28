@@ -5761,6 +5761,9 @@ msgstr "Le système est à jour. Redémarre pour utiliser ce qui a changé."
 msgid "COULD NOT DOWNLOAD %s"
 msgstr "IMPOSSIBLE DE TÉLÉCHARGER %s"
 
+msgid "STARTING THE GAME..."
+msgstr "LANCEMENT DU JEU..."
+
 #, c-format
 msgid "DOWNLOADING %s..."
 msgstr "TÉLÉCHARGEMENT DE %s..."

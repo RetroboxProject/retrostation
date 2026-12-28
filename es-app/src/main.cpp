@@ -345,7 +345,7 @@ bool parseArgs(int argc, char* argv[])
 				"--home [path]		Directory to use as home path\n"
 				"--resources [path]	Extra directory to look for resources (fonts, images...)\n"
 				"--data [path]		Directory of the music, the themes and the wallpapers\n"
-				"--task --label [name] --log [file] [--check [file]] [--download|--reinstall|--update] -- [command...]\n"
+				"--task --label [name] --log [file] [--check [file]] [--download [--hold]|--reinstall|--update] -- [command...]\n"
 				"			show the task screen: run a command (an installer) and its output\n"
 				"--help, -h			summon a sentient, angry tuba\n\n"
 				"--monitor [index]			monitor index\n\n"				

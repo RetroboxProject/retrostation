@@ -16,12 +16,19 @@
 #include <SDL.h>
 #include <algorithm>
 #include <csignal>
+#include <cstdio>
 #include <memory>
 #include <cstring>
 
 namespace
 {
 	const int EXIT_UNAVAILABLE = 12;
+
+	// How long another window has to have the focus to be the game's (Wine opens and closes some before it)
+	const int GAME_FOCUS_MS = 1000;
+
+	// A game that never shows does not leave the screen there forever
+	const int HOLD_MOST_MS = 120000;
 
 	volatile sig_atomic_t sQuitRequested = 0;
 
@@ -31,7 +38,7 @@ namespace
 	}
 
 	// The arguments that follow --task: flags, then -- and the command
-	bool parseOptions(int argc, char* argv[], TaskView::Options& options)
+	bool parseOptions(int argc, char* argv[], TaskView::Options& options, bool& hold)
 	{
 		int i = 1;
 		while (i < argc && strcmp(argv[i], "--task") != 0)
@@ -66,6 +73,8 @@ namespace
 			}
 			else if (argument == "--download")
 				options.download = true;
+			else if (argument == "--hold")
+				hold = true;
 			else if (argument == "--reinstall")
 				options.reinstall = true;
 			else if (argument == "--update")
@@ -99,7 +108,8 @@ namespace
 int runTask(int argc, char* argv[])
 {
 	TaskView::Options options;
-	if (!parseOptions(argc, argv, options))
+	bool hold = false;
+	if (!parseOptions(argc, argv, options, hold))
 	{
 		LOG(LogError) << "Task: missing or wrong arguments (--label, --log and a command after -- are needed)";
 		return EXIT_UNAVAILABLE;
@@ -139,6 +149,20 @@ int runTask(int argc, char* argv[])
 		done = true;
 	};
 
+	// since when it waits for the game to show, and when it had the focus for the last time
+	bool holding = false;
+	int holdStart = 0;
+	int lastFocus = 0;
+
+	if (hold)
+		options.onHold = [&holding, &holdStart, &lastFocus]
+		{
+			holding = true;
+			holdStart = lastFocus = SDL_GetTicks();
+			puts("ready");
+			fflush(stdout);
+		};
+
 	TaskView* task = new TaskView(&window, options);
 	window.pushGui(task);
 
@@ -177,6 +201,18 @@ int runTask(int argc, char* argv[])
 		const int now = SDL_GetTicks();
 		const int deltaTime = std::max(0, now - lastTime);
 		lastTime = now;
+
+		if (holding)
+		{
+			if (SDL_GetKeyboardFocus() != nullptr)
+				lastFocus = now;
+
+			if (now - lastFocus >= GAME_FOCUS_MS || now - holdStart >= HOLD_MOST_MS)
+			{
+				status = task->quitStatus();
+				break;
+			}
+		}
 
 		window.update(deltaTime);
 		statusBar->update(deltaTime);

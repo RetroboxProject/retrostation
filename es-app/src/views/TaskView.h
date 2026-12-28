@@ -60,6 +60,9 @@ public:
 		// It was already asked before opening this: run it right away
 		bool confirmed = false;
 
+		// With download: when it succeeds, stay on screen until the game shows (see TaskApp) instead of closing
+		std::function<void()> onHold;
+
 		// Runs when the screen is done, with the exit status: who opened it takes it away
 		std::function<void(int)> onClose;
 	};
@@ -76,7 +79,7 @@ public:
 	int quitStatus() const;
 
 private:
-	enum class Phase { Ask, Running, Failed, Done };
+	enum class Phase { Ask, Running, Failed, Done, Starting };
 
 	void setPhase(Phase phase);
 	void layout();
