@@ -296,6 +296,7 @@ private:
 	int mLastClockMinute = -1;
 	int mLastClockDay = -1;
 	bool mLastClock12 = false;
+	std::string mDockStyle;
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
 	PointerScroll mPointer;

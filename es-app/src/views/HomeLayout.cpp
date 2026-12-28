@@ -1,6 +1,7 @@
 #include "views/HomeLayout.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <cstdio>
 #include <cctype>
 #include <cmath>
@@ -173,29 +174,29 @@ namespace HomeLayout
 		return tiles;
 	}
 
-	static bool fits(const std::set<std::pair<int, int>>& used, int col, int row, int w, int h)
+	static bool fits(const uint8_t used[MAX_COLUMNS][ROWS], int col, int row, int w, int h)
 	{
 		if (col < 0 || row < 0 || row + h > ROWS || col + w > MAX_COLUMNS)
 			return false;
 
 		for (int dx = 0; dx < w; dx++)
 			for (int dy = 0; dy < h; dy++)
-				if (used.count(std::make_pair(col + dx, row + dy)) != 0)
+				if (used[col + dx][row + dy] != 0)
 					return false;
 
 		return true;
 	}
 
-	static void take(std::set<std::pair<int, int>>& used, int col, int row, int w, int h)
+	static void take(uint8_t used[MAX_COLUMNS][ROWS], int col, int row, int w, int h)
 	{
 		for (int dx = 0; dx < w; dx++)
 			for (int dy = 0; dy < h; dy++)
-				used.insert(std::make_pair(col + dx, row + dy));
+				used[col + dx][row + dy] = 1;
 	}
 
 	std::vector<Cell> place(const std::vector<Tile>& tiles)
 	{
-		std::set<std::pair<int, int>> used;
+		uint8_t used[MAX_COLUMNS][ROWS] = {};
 		std::vector<Cell> cells(tiles.size(), Cell{ -1, -1, 1, 1 });
 
 		auto size = [](const Tile& tile, int& w, int& h)
@@ -267,7 +268,7 @@ namespace HomeLayout
 			return false;
 
 		// what stays where it is, and what is in the way
-		std::set<std::pair<int, int>> used;
+		uint8_t used[MAX_COLUMNS][ROWS] = {};
 		std::vector<int> displaced;
 		for (int i = 0; i < (int)cells.size(); i++)
 		{
@@ -590,7 +591,7 @@ namespace HomeLayout
 		});
 
 		std::vector<Tile> tiles;
-		std::set<std::pair<int, int>> used;
+		uint8_t used[MAX_COLUMNS][ROWS] = {};
 		std::set<std::string> seen;
 
 		for (Entry& entry : valid)

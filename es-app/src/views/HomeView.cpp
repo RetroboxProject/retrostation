@@ -283,6 +283,7 @@ void HomeView::relayout()
 
 void HomeView::relayoutDock()
 {
+	mDockStyle = Settings::getInstance()->getString("DockStyle");
 	// Remix Icon's (and a gamepad of Retrobox's), which a theme can replace with the icons of its menu
 	// (menuIcons, the same element that carries the icons of the main menu: the names are the ones of
 	// themeNames); they are drawn in white, to be tinted
@@ -930,6 +931,7 @@ void HomeView::onShow()
 	mHeld.release();
 
 	// (the editing of the tiles is not kept for when Home comes back)
+	mDockStyle = Settings::getInstance()->getString("DockStyle");
 	endEdit();
 	applyStale();
 
@@ -1204,12 +1206,10 @@ void HomeView::closeMenusThen(const std::function<void()>& then)
 
 void HomeView::animate(int deltaTime)
 {
-	const float follow = 1.0f - std::exp(-(float)deltaTime / 70.0f);
-
 	if (std::fabs(mScroll - mShownScroll) < 0.5f)
 		mShownScroll = mScroll;
 	else
-		mShownScroll += (mScroll - mShownScroll) * follow;
+		mShownScroll += (mScroll - mShownScroll) * (1.0f - std::exp(-(float)deltaTime / 70.0f));
 
 	// (the tiles are new, or they are not the same ones: they are where they go)
 	if (mTileAnim.size() != mCells.size())
@@ -1220,6 +1220,21 @@ void HomeView::animate(int deltaTime)
 
 		return;
 	}
+
+	bool anyMoving = false;
+	for (int i = 0; i < (int)mCells.size(); i++)
+	{
+		if (std::fabs((float)mCells[i].col - mTileAnim[i].col) >= 0.002f ||
+			std::fabs((float)mCells[i].row - mTileAnim[i].row) >= 0.002f ||
+			std::fabs((float)mCells[i].w - mTileAnim[i].w) >= 0.002f ||
+			std::fabs((float)mCells[i].h - mTileAnim[i].h) >= 0.002f)
+		{
+			anyMoving = true;
+			break;
+		}
+	}
+	if (!anyMoving)
+		return;
 
 	const float tileFollow = 1.0f - std::exp(-(float)deltaTime / 55.0f);
 	auto approach = [&](float& value, float target)
