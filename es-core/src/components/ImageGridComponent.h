@@ -1613,7 +1613,7 @@ void ImageGridComponent<T>::update(int deltaTime)
 template<typename T>
 void ImageGridComponent<T>::topWindow(bool isTop)
 {
-	GuiComponent::topWindow(isTop);
+	IList<ImageGridData, T>::topWindow(isTop); // (it ends the scroll that a menu over it would leave stuck)
 
 	for (auto entry : mEntries)
 		if (entry.data.tile != nullptr)

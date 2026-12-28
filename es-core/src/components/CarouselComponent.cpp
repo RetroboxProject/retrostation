@@ -710,6 +710,7 @@ void CarouselComponent::onScreenSaverDeactivate()
 
 void CarouselComponent::topWindow(bool isTop)
 {
+	IList<CarouselComponentData, IBindable*>::topWindow(isTop); // (it ends the scroll that a menu over it would leave stuck)
 	mDisable = !isTop;
 }
 

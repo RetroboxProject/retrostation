@@ -134,7 +134,18 @@ public:
 		if (mScrollVelocity != 0 && mScrollTier > 0)
 			stopScrolling();
 	}
-	
+
+	// A menu or window that comes over does not send the release of the direction that is held (it goes to what is on top),
+	// and the list is not updated while it is covered: if the scroll goes on here, it would keep going when the menu goes
+	// away, with the direction stuck. What covers it ends the scroll.
+	virtual void topWindow(bool isTop) override
+	{
+		GuiComponent::topWindow(isTop);
+
+		if (!isTop && mScrollVelocity != 0)
+			stopScrolling();
+	}
+
 	virtual void setCursorIndex(int index, bool force = false)
 	{
 		if (mCursor == index && !force)
