@@ -181,10 +181,7 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 	// over a clear one, whichever reads better over the wallpaper)
 	unsigned int textColor = theme->Text.color;
 	if (widget != 0)
-	{
-		const float luma = 0.299f * ((widget >> 24) & 0xFF) + 0.587f * ((widget >> 16) & 0xFF) + 0.114f * ((widget >> 8) & 0xFF);
-		textColor = luma > 150.0f ? 0x000000FF : 0xFFFFFFFF;
-	}
+		textColor = ThemeData::ThemeMenu::luminance(widget) > 0.588f ? 0x000000FF : 0xFFFFFFFF;
 	else if (tileIsClear(tile))
 		textColor = lightBackground() ? 0x000000FF : 0xFFFFFFFF;
 
