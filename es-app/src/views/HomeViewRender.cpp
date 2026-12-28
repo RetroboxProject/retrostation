@@ -132,14 +132,20 @@ unsigned int tileColor(const HomeLayout::Tile& tile)
 // The color of each widget while none is chosen for it: one of the palette, as those that can be chosen
 unsigned int widgetColor(HomeLayout::Kind kind)
 {
+	const auto darkOf = [](const char* id) -> unsigned int
+	{
+		const ImagoColor* c = imagoColor(id);
+		return c != nullptr ? c->dark : 0;
+	};
+
 	switch (kind)
 	{
-	case HomeLayout::Kind::NowPlaying: return imagoColor("royal-blue")->dark;
+	case HomeLayout::Kind::NowPlaying: return darkOf("royal-blue");
 	case HomeLayout::Kind::DigitalClock:
-	case HomeLayout::Kind::AnalogClock: return imagoColor("electric-violet")->dark;
-	case HomeLayout::Kind::Date: return imagoColor("neon-magenta")->dark;
-	case HomeLayout::Kind::Continue: return imagoColor("aquamarine")->dark;
-	case HomeLayout::Kind::AndroidWidget: return imagoColor("slate-gray")->dark;
+	case HomeLayout::Kind::AnalogClock: return darkOf("electric-violet");
+	case HomeLayout::Kind::Date: return darkOf("neon-magenta");
+	case HomeLayout::Kind::Continue: return darkOf("aquamarine");
+	case HomeLayout::Kind::AndroidWidget: return darkOf("slate-gray");
 	default: return 0;
 	}
 }
@@ -451,17 +457,18 @@ static std::pair<unsigned int, unsigned int> dockColors(int dock, const std::str
 {
 	static const char* const colors[] = { "royal-blue", "spring-green", "neon-magenta", "electric-violet", "vivid-orange", "vivid-red" };
 	const ImagoColor* color = imagoColor(colors[dock % 6]);
+	const ImagoColor* gray = imagoColor("slate-gray");
 
 	if (style == "light-color")
-		return { Palette::DISC.light, color->ink(true) };
+		return { Palette::DISC.light, color != nullptr ? color->ink(true) : Palette::DISC.dark };
 	if (style == "light-gray")
-		return { Palette::DISC.light, imagoColor("slate-gray")->ink(true) };
+		return { Palette::DISC.light, gray != nullptr ? gray->ink(true) : Palette::DISC.dark };
 	if (style == "dark-white")
 		return { Palette::DISC.dark, 0xFFFFFFFF };
 	if (style == "dark-color")
-		return { Palette::DISC.dark, color->ink(false) };
+		return { Palette::DISC.dark, color != nullptr ? color->ink(false) : 0xFFFFFFFF };
 
-	return { color->dark, 0xFFFFFFFF };
+	return { color != nullptr ? color->dark : Palette::DISC.dark, 0xFFFFFFFF };
 }
 
 void HomeView::renderDock(const Transform4x4f& trans)

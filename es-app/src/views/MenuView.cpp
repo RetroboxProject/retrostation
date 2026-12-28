@@ -28,17 +28,18 @@ void MenuView::releaseMenu()
 	mMenu.reset();
 }
 
-void MenuView::build()
+bool MenuView::build()
 {
 	mRebuild = false;
 	const GuiComponent* top = mWindow->peekGui();
 	if (top != nullptr && !(ViewController::hasInstance() && top == ViewController::get()) && mMenu != nullptr)
 	{
 		mRebuild = true;
-		return;
+		return false;
 	}
 
 	mMenu.reset(new GuiMenu(mWindow, false, true));
+	return true;
 }
 
 void MenuView::onShow()
@@ -58,13 +59,11 @@ void MenuView::onHide()
 
 void MenuView::update(int deltaTime)
 {
-	if (mRebuild || mMenu == nullptr)
-	{
-		build();
+	if ((mRebuild || mMenu == nullptr) && build())
 		ViewController::get()->updateHelpPrompts();
-	}
 
-	mMenu->update(deltaTime);
+	if (mMenu != nullptr)
+		mMenu->update(deltaTime);
 }
 
 void MenuView::render(const Transform4x4f& parentTrans)

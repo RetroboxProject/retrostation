@@ -30,7 +30,7 @@ public:
 	GuiMenu* menu() const { return mMenu.get(); }
 
 private:
-	void build();
+	bool build();
 	void releaseMenu();
 
 	std::unique_ptr<GuiMenu> mMenu;

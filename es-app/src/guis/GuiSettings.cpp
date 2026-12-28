@@ -243,29 +243,23 @@ void GuiSettings::addInputTextRow(const std::string& title, const std::string& v
 
 	row.addElement(bracket, false);
 
-	auto updateVal = [this, font, ed, password, onsave](const std::string &newVal)
+	auto currentValue = std::make_shared<std::string>(value);
+	auto updateVal = [this, font, ed, password, onsave, currentValue](const std::string &newVal)
 	{
-		if (!password)
-		{
-			ed->setValue(newVal);
-			ed->setSize(font->sizeText(newVal + "  ").x(), 0);
+		*currentValue = newVal;
+		const std::string shown = (password && !newVal.empty()) ? "*********" : newVal;
+		ed->setValue(shown);
+		ed->setSize(font->sizeText(shown + "  ").x(), 0);
+		mMenu.updateSize();
 
-			mMenu.updateSize();
-		}
-		else
-		{
-			ed->setValue("*********");
-			ed->setSize(font->sizeText("*********  ").x(), 0);
-			mMenu.updateSize();
-		}
-
-		onsave(newVal);
+		if (onsave)
+			onsave(newVal);
 
 	}; // ok callback (apply new value to ed)
 
-	row.makeAcceptInputHandler([this, title, updateVal, customEditor, value, password]
+	row.makeAcceptInputHandler([this, title, updateVal, customEditor, currentValue, password]
 	{
-	  std::string data = value;
+		std::string data = *currentValue;
 #ifdef BATOCERA
 		if (password && (SystemConf::getInstance()->get("system.security.enabled") == "1"))
 			data.clear();
