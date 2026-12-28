@@ -65,7 +65,8 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	if (view.mark || name)
 	{
 		Renderer::setMatrix(tileTrans);
-		Renderer::enableRoundCornerStencil(inset, inset, w - 2 * inset, h - 2 * inset, radius);
+		if (name)
+			Renderer::enableRoundCornerStencil(inset, inset, w - 2 * inset, h - 2 * inset, radius);
 		const unsigned int dark = withAlpha(Palette::NIGHT, 0xF0);
 		if (name)
 			Renderer::drawRect(inset, titleY - edge * 0.5f, w - 2 * inset, h - inset - titleY + edge * 0.5f, dark, dark);
@@ -74,7 +75,8 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 			const GuiComponent* last = view.small ? (GuiComponent*)view.small.get() : view.mark.get();
 			drawTag(inset, inset, last->getPosition().x() + last->getSize().x() + edge - inset, edge + last->getSize().y(), dark, radius);
 		}
-		Renderer::disableStencil();
+		if (name)
+			Renderer::disableStencil();
 	}
 
 	// the light and shade of the tile go over what it shows (a picture, an icon), never under it, and under the words
