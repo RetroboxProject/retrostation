@@ -240,9 +240,8 @@ void Paths::loadCustomConfiguration(bool overridesOnly)
 				if (!key.empty() && !value.empty())
 				{
 					auto dir = Utils::FileSystem::resolveRelativePath(value, relativeTo, true);
-					// (a file may not be there yet)
-					const bool isFile = files.find(key) != files.cend();
-					if (isFile != Utils::FileSystem::isDirectory(dir))
+					// (it may not be there yet: what is downloaded, or the filters of an emulator that is not installed)
+					if (files.find(key) == files.cend() || !Utils::FileSystem::isDirectory(dir))
 						ret[key] = dir;
 				}
 			}
