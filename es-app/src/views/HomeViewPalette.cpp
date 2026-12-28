@@ -142,7 +142,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 	const int chosen = mColorMode ? wallpaperColorIndex() : mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? tileColorIndex() : -1;
 	const HomeLayout::Kind kind = mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? mTiles[mTileSelected].kind : HomeLayout::Kind::DigitalClock;
 
-	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	const double seconds = mPulseTime;
 	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 
 	for (int i = 0; i < swatchTotal(); i++)

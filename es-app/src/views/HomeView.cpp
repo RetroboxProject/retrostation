@@ -1275,6 +1275,7 @@ void HomeView::update(int deltaTime)
 	updateWidgets(deltaTime);
 
 	const float grow = mInstantTransition ? 1.0f : deltaTime / 140.0f;
+	mPulseTime += deltaTime * 0.001f;
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);

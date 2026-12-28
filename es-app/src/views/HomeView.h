@@ -298,6 +298,7 @@ private:
 	bool mLastClock12 = false;
 	std::string mDockStyle;
 	bool mInstantTransition = false;
+	float mPulseTime = 0.0f;
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
 	PointerScroll mPointer;
