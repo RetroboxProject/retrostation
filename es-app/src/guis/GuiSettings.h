@@ -37,7 +37,7 @@ public:
 	GuiSettings(Window* window, const std::string& title, bool tabbedUI);
 	GuiSettings(Window* window, const std::string& title, const char* customButton) : GuiSettings(window, title, std::string(customButton)) { } // (it would be taken as the bool)
 
-	virtual ~GuiSettings(); // just calls save();
+	virtual ~GuiSettings(); // saving happens in close() / back()
 
 	void save();
 	void close();

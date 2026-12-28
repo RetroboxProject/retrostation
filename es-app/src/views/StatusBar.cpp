@@ -166,18 +166,25 @@ void StatusBar::update(int deltaTime)
 
 	if (mElapsed >= 1000)
 	{
-		mElapsed = 0;
+		mElapsed -= 1000;
 		time_t now = time(nullptr);
-		struct tm local = *localtime(&now);
-		char buffer[32];
-		const bool twelve = Settings::getInstance()->getBool("ClockMode12");
-		const bool seconds = Settings::getInstance()->getBool("ClockSeconds");
-		strftime(buffer, sizeof(buffer), twelve ? (seconds ? "%I:%M:%S" : "%I:%M") : (seconds ? "%H:%M:%S" : "%H:%M"), &local);
-		mClock->setText(buffer);
-		if (twelve)
+		struct tm local = {};
+#ifdef _WIN32
+		if (localtime_s(&local, &now) == 0)
+#else
+		if (localtime_r(&now, &local) != nullptr)
+#endif
 		{
-			strftime(buffer, sizeof(buffer), "%p", &local);
-			mMeridiem->setText(buffer);
+			char buffer[32];
+			const bool twelve = Settings::getInstance()->getBool("ClockMode12");
+			const bool seconds = Settings::getInstance()->getBool("ClockSeconds");
+			strftime(buffer, sizeof(buffer), twelve ? (seconds ? "%I:%M:%S" : "%I:%M") : (seconds ? "%H:%M:%S" : "%H:%M"), &local);
+			mClock->setText(buffer);
+			if (twelve)
+			{
+				strftime(buffer, sizeof(buffer), "%p", &local);
+				mMeridiem->setText(buffer);
+			}
 		}
 	}
 
@@ -185,11 +192,15 @@ void StatusBar::update(int deltaTime)
 	const int key = (mBatteryIcon->isVisible() ? 1 : 0) | (mBatteryText->isVisible() ? 2 : 0) | (mNetwork->isVisible() ? 4 : 0) |
 		(Settings::getInstance()->getBool("ClockMode12") ? 8 : 0) | (Settings::getInstance()->getBool("DrawClock") ? 16 : 0) |
 		(Settings::getInstance()->getBool("ClockSeconds") ? 32 : 0);
-	const std::string values = mClock->getValue() + "|" + mMeridiem->getValue() + "|" + mBatteryText->getValue();
-	if (key != mLayoutKey || values != mLayoutValues)
+	const std::string clockVal = mClock->getValue();
+	const std::string meridiemVal = mMeridiem->getValue();
+	const std::string batteryVal = mBatteryText->getValue();
+	if (key != mLayoutKey || clockVal != mLastClock || meridiemVal != mLastMeridiem || batteryVal != mLastBattery)
 	{
 		mLayoutKey = key;
-		mLayoutValues = values;
+		mLastClock = clockVal;
+		mLastMeridiem = meridiemVal;
+		mLastBattery = batteryVal;
 		layout();
 	}
 }

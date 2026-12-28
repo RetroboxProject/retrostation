@@ -12,7 +12,7 @@ static const char* const CLEAR_COLOR = "transparent";
 // Only a widget has a color to choose (not the shortcut of a game or an app), while the tiles are edited
 bool HomeView::paletteAvailable() const
 {
-	return mColorMode || mTileMode == TileMode::Edit && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::Shortcut;
+	return mColorMode || (mTileMode == TileMode::Edit && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTiles[mTileSelected].kind != HomeLayout::Kind::Shortcut);
 }
 
 float HomeView::dockTravel() const

@@ -59,7 +59,9 @@ private:
 	bool mLight; // the colors are the ones of this scheme
 	bool mStyled = false;
 	int mLayoutKey = -1;
-	std::string mLayoutValues;
+	std::string mLastClock;
+	std::string mLastMeridiem;
+	std::string mLastBattery;
 	// Android: what is at the top (0 the indicators of the frontend, 1 nothing, 2 the bar of Android made transparent, with the controllers small under it)
 	int mMode = 0;
 	static int sAppliedKey; // what the bar of Android (there is only one) was last set for
