@@ -5,7 +5,7 @@
 What is known of the games of a system: name, description, pictures... It is in the folder of its games
 (`<games>/gamelist.xml`), else in `.emulationstation/gamelists/<system>/gamelist.xml`.
 
-Nobody has to write it: *Game settings > Scraper* fills it, and the options of a game have *Edit this game's metadata*.
+Nobody has to write it: *Game settings > Scraper* fills it, and the options of a game have *Edit metadata*.
 This is for the programs that read or make it.
 
 ```xml

@@ -419,19 +419,14 @@ msgstr "محبوب"
 msgid "DISLIKED"
 msgstr "غير محبوب"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -464,20 +459,11 @@ msgstr ""
 msgid "Name"
 msgstr "الاسم"
 
-msgid "this game's name"
-msgstr "اسم اللعبة"
-
 msgid "Description"
 msgstr "الوصف"
 
-msgid "this game's description"
-msgstr "وصف هذه اللعبة"
-
 msgid "Genre"
 msgstr "النوع"
-
-msgid "enter game genre"
-msgstr "أدخل نوع اللعبة"
 
 msgid "Tags"
 msgstr "أوسمة"
@@ -487,9 +473,6 @@ msgstr "أوسمة"
 
 msgid "Sort name"
 msgstr "اسم الترتيب"
-
-msgid "enter game sort name"
-msgstr "أدخل اسم ترتيب اللعبة"
 
 msgid "Emulator"
 msgstr "المحاكي"
@@ -506,224 +489,113 @@ msgstr "النواة"
 msgid "Image"
 msgstr "الصورة"
 
-msgid "enter path to image"
-msgstr "أدخل مسار الصورة"
-
 msgid "Video"
 msgstr "فيديو المعاينة"
-
-msgid "enter path to video"
-msgstr "أدخل مسار فيديو المعاينة"
 
 msgid "Logo"
 msgstr "الشعار"
 
-msgid "enter path to logo"
-msgstr "أدخل مسار الشعار"
-
 msgid "Box"
 msgstr "الغلاف"
 
-msgid "enter path to box"
-msgstr "أدخل مسار الغلاف"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "تصاميم هواة"
 
-msgid "enter path to fan art"
-msgstr "أدخل مسار تصاميم الهواة"
-
 msgid "Title shot"
 msgstr "لقطة العنوان"
-
-msgid "enter path to title shot"
-msgstr "ادخل المسار للقطة العنوان"
 
 msgid "Manual"
 msgstr "دليل الإستخدام"
 
-msgid "enter path to manual"
-msgstr "أدخل مسار دليل الإستخدام"
-
 msgid "Magazine"
 msgstr "المجلة"
-
-msgid "enter path to magazine"
-msgstr "أدخل مسار المجلة"
 
 msgid "Map"
 msgstr "الخريطة"
 
-msgid "enter path to map"
-msgstr "أدخل مسار الخريطة"
-
 msgid "Bezel (16:9)"
 msgstr "الإطار المحيط (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "أدخل مسار الاطار المحيط (16:9)"
 
 msgid "Cartridge"
 msgstr "خرطوشة"
 
-msgid "enter path to cartridge"
-msgstr "أدخل مسار الخرطوشة"
-
 msgid "Alt BoxArt"
 msgstr "الغلاف البديل"
-
-msgid "enter path to alt boxart"
-msgstr "أدخل مسار الغلاف البديل"
 
 msgid "Box backside"
 msgstr "الغلاف الخلفي"
 
-msgid "enter path to box background"
-msgstr "أدخل مسار الغلاف الخلفي"
-
 msgid "Wheel"
 msgstr "عجلة"
-
-msgid "enter path to wheel"
-msgstr "أدخل مسار العجلة"
 
 msgid "Mix"
 msgstr "خلط"
 
-msgid "enter path to mix"
-msgstr "ادخل المسار للدمج"
-
 msgid "Rating"
 msgstr "التقييم"
-
-msgid "enter rating"
-msgstr "أدخل التقييم"
 
 msgid "Release date"
 msgstr "تاريخ الإصدار"
 
-msgid "enter release date"
-msgstr "أدخل تاريخ الإصدار"
-
 msgid "Developer"
 msgstr "المطوِّر"
-
-msgid "this game's developer"
-msgstr "مطور اللعبة"
 
 msgid "Publisher"
 msgstr "الناشر"
 
-msgid "this game's publisher"
-msgstr "ناشر اللعبة"
-
 msgid "Game family"
-msgstr "لعبة العائلة"
-
-msgid "this game's game family"
 msgstr "لعبة العائلة"
 
 msgid "Genres"
 msgstr "الأنواع"
 
-msgid "enter game genres"
-msgstr "أدخل أنواع اللعبة"
-
 msgid "Arcade system"
-msgstr "نظام الأركيد"
-
-msgid "this game's arcade system"
 msgstr "نظام الأركيد"
 
 msgid "Players"
 msgstr "اللاعبين"
 
-msgid "this game's number of players"
-msgstr "عدد اللاعبين"
-
 msgid "Favorite"
 msgstr "المفضلة"
-
-msgid "enter favorite"
-msgstr "أدخل المفضلة"
 
 msgid "Hidden"
 msgstr "المخفية"
 
-msgid "enter hidden"
-msgstr "ادخل المخفي"
-
 msgid "Kidgame"
 msgstr "العاب أطفال"
-
-msgid "enter kidgame"
-msgstr "أدخل العاب الأطفال"
 
 msgid "Play count"
 msgstr "مرات اللعب"
 
-msgid "enter number of times played"
-msgstr "ادخل عدد مرات اللعب"
-
 msgid "Last played"
 msgstr "آخر ما لعب"
-
-msgid "enter last played date"
-msgstr "ادخل تاريخ آخر مرة لعب"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "مجموع تحقق Crc32 (checksum)"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "مجموع تحقق Md5 (checksum)"
 
 msgid "Game time"
 msgstr "وقت اللعب"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "إجمالي المدة التي استُغرقت في لعب اللعبة (بالثواني)"
-
 msgid "Languages"
 msgstr "اللغات"
-
-msgid "this game's languages"
-msgstr "لغة هذه اللعبة"
 
 msgid "Region"
 msgstr "المنطقة"
 
-msgid "this game's region"
-msgstr "منطقة هذه اللعبة"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "مجموع تحقق Cheevos (checksum)"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos معرف اللعبة"
@@ -1855,9 +1727,6 @@ msgstr "المجلد الأصل"
 msgid "SCREENSHOTS FOLDER"
 msgstr "مجلد لقطات الشاشة"
 
-msgid "GAME MEDIA"
-msgstr "وسائط اللعبة"
-
 msgid "VIEW GAME MANUAL"
 msgstr "قراءة دليل اللعبة"
 
@@ -1885,37 +1754,15 @@ msgstr "عرض إنجازات اللعبة"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "حذف العنصر"
-
-msgid "DELETE GAME"
-msgstr "حذف اللعبة"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"سيؤدي هذا إلى حذف ملف (ملفات) اللعبة الفعلية!\n"
-"هل أنت متأكد؟"
 
 msgid "APP"
 msgstr ""
@@ -2018,9 +1865,6 @@ msgstr "جلب"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "تعديل مجلد البيانات الوصفية"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "تعديل البيانات الوصفية لهذه اللعبة"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2704,7 +2548,7 @@ msgstr "الحد الأقصى 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3070,8 +2914,8 @@ msgstr "جنبا إلى جنب"
 msgid "INTERNAL RESOLUTION"
 msgstr "دقة الشاشة الداخلية"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "تشغيل هذه اللعبة عند بداية التشغيل"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3433,8 +3277,8 @@ msgstr "استعمال قارئ OMX (مُسرَّع بالأجهزة)"
 msgid "TOOLS"
 msgstr "الأدوات"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "إيقاف تشغيل هذه اللعبة حين بدئ تشغيل النظام"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "تفعيل واجهة برمجة التطبيقات للعامة عبر الويب"
@@ -4327,7 +4171,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5134,10 +4978,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5292,7 +5136,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5406,19 +5250,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "المفضلة"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5759,19 +5594,11 @@ msgstr "أطفال"
 msgid "Basic"
 msgstr "أساسي"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

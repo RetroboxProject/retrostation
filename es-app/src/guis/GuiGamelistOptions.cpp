@@ -454,7 +454,7 @@ void GuiGamelistOptions::openMetaDataEd()
 			// the running game is still in use, and its entry is needed to end the session
 			if (GameSession::isRunningGame(file))
 			{
-				mWindow->pushGui(new GuiMsgBox(mWindow, (GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING")), _("OK"), nullptr));
+				mWindow->pushGui(new GuiMsgBox(mWindow, _("CLOSE WHAT IS OPEN FIRST"), _("OK"), nullptr));
 				return;
 			}
 

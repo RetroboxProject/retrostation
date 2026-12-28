@@ -381,19 +381,14 @@ msgstr "高評価"
 msgid "DISLIKED"
 msgstr "低評価"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -426,20 +421,11 @@ msgstr ""
 msgid "Name"
 msgstr "ゲーム名"
 
-msgid "this game's name"
-msgstr "このゲーム名を入力"
-
 msgid "Description"
 msgstr "説明"
 
-msgid "this game's description"
-msgstr "このゲームの説明を入力"
-
 msgid "Genre"
 msgstr "ジャンル"
-
-msgid "enter game genre"
-msgstr "ジャンルを入力"
 
 msgid "Tags"
 msgstr "タグ"
@@ -449,9 +435,6 @@ msgstr "タグ"
 
 msgid "Sort name"
 msgstr "ソート名"
-
-msgid "enter game sort name"
-msgstr "ゲームのソート名を入力してください"
 
 msgid "Emulator"
 msgstr "エミュレータ"
@@ -468,224 +451,113 @@ msgstr "コア"
 msgid "Image"
 msgstr "イメージ画像"
 
-msgid "enter path to image"
-msgstr "イメージ画像のパスを入力"
-
 msgid "Video"
 msgstr "デモ動画"
-
-msgid "enter path to video"
-msgstr "デモ動画のパスを入力"
 
 msgid "Logo"
 msgstr "ロゴ(マーキー)"
 
-msgid "enter path to logo"
-msgstr "ロゴ(マーキー)のパスを入力"
-
 msgid "Box"
 msgstr "サムネイル画像(ボックス)"
 
-msgid "enter path to box"
-msgstr "サムネイル画像のパスを入力"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "ファンアート"
 
-msgid "enter path to fan art"
-msgstr "ファンアートのパスを入力"
-
 msgid "Title shot"
 msgstr "タイトルショット"
-
-msgid "enter path to title shot"
-msgstr "タイトルショットのパスを入力"
 
 msgid "Manual"
 msgstr "マニュアル"
 
-msgid "enter path to manual"
-msgstr "マニュアルのパスを入力"
-
 msgid "Magazine"
 msgstr "雑誌"
-
-msgid "enter path to magazine"
-msgstr "雑誌のパスを入力"
 
 msgid "Map"
 msgstr "マップ"
 
-msgid "enter path to map"
-msgstr "マップのパスを入力"
-
 msgid "Bezel (16:9)"
 msgstr "ベゼル(16:9)(確認のみ)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "ベゼル(16:9)のパスを入力"
 
 msgid "Cartridge"
 msgstr "カートリッジ画"
 
-msgid "enter path to cartridge"
-msgstr "カートリッジ画のパスを入力"
-
 msgid "Alt BoxArt"
 msgstr "代替ボックスアート画像"
-
-msgid "enter path to alt boxart"
-msgstr "代替ボックスアート画像のパスを入力"
 
 msgid "Box backside"
 msgstr "ボックス背景"
 
-msgid "enter path to box background"
-msgstr "ボックス背景のパスを入力"
-
 msgid "Wheel"
 msgstr "ホイール"
-
-msgid "enter path to wheel"
-msgstr "ホイールのパスを入力"
 
 msgid "Mix"
 msgstr "ミクス"
 
-msgid "enter path to mix"
-msgstr "ミクスのパスを入力"
-
 msgid "Rating"
 msgstr "評価"
-
-msgid "enter rating"
-msgstr "評価を入力"
 
 msgid "Release date"
 msgstr "発売日"
 
-msgid "enter release date"
-msgstr "発売日を入力"
-
 msgid "Developer"
 msgstr "開発"
-
-msgid "this game's developer"
-msgstr "このゲームの開発元"
 
 msgid "Publisher"
 msgstr "販売"
 
-msgid "this game's publisher"
-msgstr "このゲームの販売元"
-
 msgid "Game family"
 msgstr "ゲームシリーズ"
-
-msgid "this game's game family"
-msgstr "このゲームのシリーズ"
 
 msgid "Genres"
 msgstr "ジャンル"
 
-msgid "enter game genres"
-msgstr "ジャンルを入力"
-
 msgid "Arcade system"
 msgstr "アーケードシステム"
-
-msgid "this game's arcade system"
-msgstr "このゲームのアーケードシステム"
 
 msgid "Players"
 msgstr "プレイヤー"
 
-msgid "this game's number of players"
-msgstr "このゲームのプレイヤー人数"
-
 msgid "Favorite"
 msgstr "お気に入り"
-
-msgid "enter favorite"
-msgstr "お気に入りを入力"
 
 msgid "Hidden"
 msgstr "ゲームリストに表示しない"
 
-msgid "enter hidden"
-msgstr "非表示項目を入力"
-
 msgid "Kidgame"
 msgstr "子供向け"
-
-msgid "enter kidgame"
-msgstr "子供向けを入力"
 
 msgid "Play count"
 msgstr "プレイ回数"
 
-msgid "enter number of times played"
-msgstr "プレイ回数を入力"
-
 msgid "Last played"
 msgstr "最後にプレイした日時"
-
-msgid "enter last played date"
-msgstr "最後にプレイした日時を入力"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Crc32 チェックサム"
-
 msgid "MD5"
 msgstr "MD5"
-
-msgid "MD5 checksum"
-msgstr "Md5チェックサム"
 
 msgid "Game time"
 msgstr "プレイ時間"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "ゲームの合計プレイ時間（秒）"
-
 msgid "Languages"
 msgstr "使用言語"
-
-msgid "this game's languages"
-msgstr "このゲームの使用言語"
 
 msgid "Region"
 msgstr "リージョン"
 
-msgid "this game's region"
-msgstr "このゲームのリージョン"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos ハッシュ"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos チェックサム"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos ゲーム ID"
@@ -1813,9 +1685,6 @@ msgstr "親フォルダ"
 msgid "SCREENSHOTS FOLDER"
 msgstr "スクリーンショットフォルダ"
 
-msgid "GAME MEDIA"
-msgstr "ゲームメディア"
-
 msgid "VIEW GAME MANUAL"
 msgstr "ゲームマニュアルを表示"
 
@@ -1843,37 +1712,15 @@ msgstr "このゲームのアチーブメントを表示"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ファイルを削除"
-
-msgid "DELETE GAME"
-msgstr "ゲームを削除"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"これは実際にファイルを削除します！\n"
-"実行しますか？"
 
 msgid "APP"
 msgstr ""
@@ -1976,9 +1823,6 @@ msgstr "スクレイプ"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "フォルダのメタ情報を編集"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "このゲームのメタ情報を編集"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2670,7 +2514,7 @@ msgstr "(推奨最小) 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3036,8 +2880,8 @@ msgstr "横に並べる"
 msgid "INTERNAL RESOLUTION"
 msgstr "解像度"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "起動時にこのゲームを開始する"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3399,8 +3243,8 @@ msgstr "OMX PLAYERを使用(ハードウェア)"
 msgid "TOOLS"
 msgstr "ツール"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "起動時のゲーム開始を解除"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "パブリック WEB API アクセスを有効"
@@ -4306,7 +4150,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5135,10 +4979,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5293,7 +5137,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5407,19 +5251,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "お気に入り"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5745,19 +5580,11 @@ msgstr "子供用モード"
 msgid "Basic"
 msgstr "基本"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

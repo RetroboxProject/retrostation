@@ -385,20 +385,15 @@ msgstr "GUSTUKOA"
 msgid "DISLIKED"
 msgstr "EZ GUSTUKOA"
 
-msgid "CLOSING PREVIOUS GAME..."
-msgstr "AURREKO JOKOA IXTEN..."
+msgid "CLOSING..."
+msgstr "IXTEN..."
 
-msgid "CLOSING GAME..."
-msgstr "JOKOA IXTEN..."
+msgid "IT COULD NOT BE CLOSED"
+msgstr "EZIN IZAN DA ITXI"
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "IREKITA ZEGOEN JOKOA EZ DA ITXI"
-
-msgid "Close the running app?"
-msgstr "Irekita dagoen aplikazioa itxi?"
-
-msgid "Close the running game?"
-msgstr "Irekita dagoen jokoa itxi?"
+#, c-format
+msgid "Close %s?"
+msgstr "%s itxi?"
 
 msgid "YES"
 msgstr "BAI"
@@ -431,20 +426,11 @@ msgstr ""
 msgid "Name"
 msgstr "Izena"
 
-msgid "this game's name"
-msgstr "joko honen izena"
-
 msgid "Description"
 msgstr "Deskribapena"
 
-msgid "this game's description"
-msgstr "joko honen deskribapena"
-
 msgid "Genre"
 msgstr "Generoa"
-
-msgid "enter game genre"
-msgstr "idatzi jokoaren generoa"
 
 msgid "Tags"
 msgstr "Etiketak"
@@ -454,9 +440,6 @@ msgstr "etiketak"
 
 msgid "Sort name"
 msgstr "Ordenatzeko izena"
-
-msgid "enter game sort name"
-msgstr "idatzi jokoa ordenatzeko izena"
 
 msgid "Emulator"
 msgstr "Emuladorea"
@@ -473,224 +456,113 @@ msgstr "nukleoa"
 msgid "Image"
 msgstr "Irudia"
 
-msgid "enter path to image"
-msgstr "idatzi irudiaren bidea"
-
 msgid "Video"
 msgstr "Bideoa"
-
-msgid "enter path to video"
-msgstr "idatzi bideoaren bidea"
 
 msgid "Logo"
 msgstr "Logoa"
 
-msgid "enter path to logo"
-msgstr "idatzi logoaren bidea"
-
 msgid "Box"
 msgstr "Kaxa"
-
-msgid "enter path to box"
-msgstr "idatzi kaxaren bidea"
 
 msgid "Icon"
 msgstr "Ikonoa"
 
-msgid "enter path to icon"
-msgstr "idatzi ikonoaren bidea"
-
 msgid "Screenshot"
 msgstr "Pantaila-argazkia"
-
-msgid "enter path to screenshot"
-msgstr "idatzi pantaila-argazkiaren bidea"
 
 msgid "Physical media"
 msgstr "Euskarri fisikoa"
 
-msgid "enter path to physical media"
-msgstr "idatzi euskarri fisikoaren bidea"
-
 msgid "Fan art"
 msgstr "Zaleen artea"
-
-msgid "enter path to fan art"
-msgstr "idatzi zaleen artearen bidea"
 
 msgid "Title shot"
 msgstr "Izenburu-pantaila"
 
-msgid "enter path to title shot"
-msgstr "idatzi izenburu-pantailaren bidea"
-
 msgid "Manual"
 msgstr "Eskuliburua"
-
-msgid "enter path to manual"
-msgstr "idatzi eskuliburuaren bidea"
 
 msgid "Magazine"
 msgstr "Aldizkaria"
 
-msgid "enter path to magazine"
-msgstr "idatzi aldizkariaren bidea"
-
 msgid "Map"
 msgstr "Mapa"
-
-msgid "enter path to map"
-msgstr "idatzi maparen bidea"
 
 msgid "Bezel (16:9)"
 msgstr "Markoa (16:9)"
 
-msgid "enter path to bezel (16:9)"
-msgstr "idatzi markoaren bidea (16:9)"
-
 msgid "Cartridge"
 msgstr "Kartutxoa"
-
-msgid "enter path to cartridge"
-msgstr "idatzi kartutxoaren bidea"
 
 msgid "Alt BoxArt"
 msgstr "Kaxaren ordezko irudia"
 
-msgid "enter path to alt boxart"
-msgstr "idatzi kaxaren ordezko irudiaren bidea"
-
 msgid "Box backside"
 msgstr "Kaxaren atzealdea"
-
-msgid "enter path to box background"
-msgstr "idatzi kaxaren atzealdearen bidea"
 
 msgid "Wheel"
 msgstr "Wheel (logoa)"
 
-msgid "enter path to wheel"
-msgstr "idatzi wheel irudiaren bidea"
-
 msgid "Mix"
 msgstr "Nahasketa"
-
-msgid "enter path to mix"
-msgstr "idatzi nahasketaren bidea"
 
 msgid "Rating"
 msgstr "Balorazioa"
 
-msgid "enter rating"
-msgstr "idatzi balorazioa"
-
 msgid "Release date"
 msgstr "Argitaratze-data"
-
-msgid "enter release date"
-msgstr "idatzi argitaratze-data"
 
 msgid "Developer"
 msgstr "Garatzailea"
 
-msgid "this game's developer"
-msgstr "joko honen garatzailea"
-
 msgid "Publisher"
 msgstr "Argitaratzailea"
-
-msgid "this game's publisher"
-msgstr "joko honen argitaratzailea"
 
 msgid "Game family"
 msgstr "Joko-familia"
 
-msgid "this game's game family"
-msgstr "joko honen familia"
-
 msgid "Genres"
 msgstr "Generoak"
-
-msgid "enter game genres"
-msgstr "idatzi jokoaren generoak"
 
 msgid "Arcade system"
 msgstr "Arcade sistema"
 
-msgid "this game's arcade system"
-msgstr "joko honen arcade sistema"
-
 msgid "Players"
 msgstr "Jokalariak"
-
-msgid "this game's number of players"
-msgstr "joko honen jokalari kopurua"
 
 msgid "Favorite"
 msgstr "Gogokoa"
 
-msgid "enter favorite"
-msgstr "idatzi gogokoa"
-
 msgid "Hidden"
 msgstr "Ezkutatuta"
-
-msgid "enter hidden"
-msgstr "idatzi ezkutatuta"
 
 msgid "Kidgame"
 msgstr "Haurrentzako jokoa"
 
-msgid "enter kidgame"
-msgstr "idatzi haurrentzako jokoa"
-
 msgid "Play count"
 msgstr "Partida kopurua"
-
-msgid "enter number of times played"
-msgstr "idatzi zenbat aldiz jokatu den"
 
 msgid "Last played"
 msgstr "Azken aldiz jokatua"
 
-msgid "enter last played date"
-msgstr "idatzi azken partidaren data"
-
 msgid "CRC32"
 msgstr "Crc32"
-
-msgid "CRC32 checksum"
-msgstr "Crc32 kontrol-batura"
 
 msgid "MD5"
 msgstr "Md5"
 
-msgid "MD5 checksum"
-msgstr "Md5 kontrol-batura"
-
 msgid "Game time"
 msgstr "Joko-denbora"
-
-msgid "how long the game has been played in total (seconds)"
-msgstr "jokoan guztira jokatutako denbora (segundotan)"
 
 msgid "Languages"
 msgstr "Hizkuntzak"
 
-msgid "this game's languages"
-msgstr "joko honen hizkuntzak"
-
 msgid "Region"
 msgstr "Eskualdea"
 
-msgid "this game's region"
-msgstr "joko honen eskualdea"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos hasha"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos kontrol-batura"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos joko-IDa"
@@ -1838,9 +1710,6 @@ msgstr "KARPETA GURASOA"
 msgid "SCREENSHOTS FOLDER"
 msgstr "PANTAILA-ARGAZKIEN KARPETA"
 
-msgid "GAME MEDIA"
-msgstr "JOKOAREN MULTIMEDIA"
-
 msgid "VIEW GAME MANUAL"
 msgstr "IKUSI JOKOAREN ESKULIBURUA"
 
@@ -1868,21 +1737,6 @@ msgstr "IKUSI JOKO HONEN LORPENAK"
 msgid "TAKE OUT OF THE GAMES"
 msgstr "KENDU JOKOETATIK"
 
-msgid "DELETE APP"
-msgstr "EZABATU APLIKAZIOA"
-
-msgid "DELETE ITEM"
-msgstr "EZABATU ELEMENTUA"
-
-msgid "DELETE GAME"
-msgstr "EZABATU JOKOA"
-
-msgid "THIS APP IS RUNNING"
-msgstr "APLIKAZIO HAU IREKITA DAGO"
-
-msgid "THIS GAME IS RUNNING"
-msgstr "JOKO HAU IREKITA DAGO"
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
@@ -1891,17 +1745,10 @@ msgstr ""
 "Ez da desinstalatzen."
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-"Aplikazioa eta haren irudiak ezabatuko dira!\n"
-"Ziur zaude?"
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Honek jokoaren fitxategia(k) benetan ezabatuko d(it)u!\n"
+"Bere fitxategiak ezabatuko dira!\n"
 "Ziur zaude?"
 
 msgid "APP"
@@ -2005,9 +1852,6 @@ msgstr "BILDU DATUAK"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITATU KARPETAREN METADATUAK"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "EDITATU JOKO HONEN METADATUAK"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr "EMULADOREA ETA AUKERAK"
@@ -2691,8 +2535,8 @@ msgstr "gehienez 640x480"
 msgid "ANDROID SETTINGS"
 msgstr "ANDROIDEN EZARPENAK"
 
-msgid "OPEN GAME"
-msgstr "IREKITAKO JOKOA"
+msgid "NOW OPEN"
+msgstr "ORAIN IREKITA"
 
 msgid "GAME SETTINGS"
 msgstr "JOKOEN EZARPENAK"
@@ -3070,8 +2914,8 @@ msgstr "ALBOZ ALBO"
 msgid "INTERNAL RESOLUTION"
 msgstr "BARNE-BEREIZMENA"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "ABIARAZI JOKO HAU SISTEMA PIZTEAN"
+msgid "LAUNCH AT STARTUP"
+msgstr "ABIARAZI SISTEMA PIZTEAN"
 
 msgid "Runner"
 msgstr "Runner"
@@ -3442,8 +3286,8 @@ msgstr "ERABILI OMX PLAYER (HARDWARE BIDEZKO AZELERAZIOA)"
 msgid "TOOLS"
 msgstr "TRESNAK"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "EZ ABIARAZI JOKO HAU SISTEMA PIZTEAN"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr "EZ ABIARAZI SISTEMA PIZTEAN"
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "GAITU WEB API PUBLIKORAKO SARBIDEA"
@@ -4367,8 +4211,8 @@ msgstr "EZIN IZAN DA DESKONEKTATU."
 msgid "COULD NOT FORGET '%s'."
 msgstr "EZIN IZAN DA '%s' AHAZTU."
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "EZ DAGO ERABILGARRI JOKO BAT IREKITA DAGOELA"
+msgid "CLOSE WHAT IS OPEN FIRST"
+msgstr "ITXI LEHENENGO IREKITA DAUKAZUNA"
 
 msgid "PLAYER ASSIGNMENTS"
 msgstr "JOKALARIEN ESLEIPENAK"
@@ -5198,11 +5042,11 @@ msgstr "BILATZEN"
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr "SteamGridDBren API gakoa falta da. Jarri hemen: Scraper -> Kontuak."
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr "EZ DAGO JOKORIK STEAMGRIDDBN HONENTZAT:"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
+msgstr "STEAMGRIDDBN EZ DAGO EZER HONENTZAT:"
 
-msgid "SELECT THE GAME"
-msgstr "AUKERATU JOKOA"
+msgid "WHICH ONE IS IT?"
+msgstr "ZEIN DA?"
 
 msgid "Nothing to scrape: choose a source for at least one resource"
 msgstr ""
@@ -5359,9 +5203,8 @@ msgstr "Aldaketak ez dira aplikatu"
 msgid "This menu has nothing to set from here."
 msgstr "Menu honek ez du hemendik doitzeko ezer."
 
-msgid "The emulator of this game is unknown, so it can't be updated."
-msgstr ""
-"Ez dakigu zein emuladore erabiltzen duen joko honek, beraz ezin da eguneratu."
+msgid "Its emulator is unknown, so it can't be updated."
+msgstr "Ez dakigu zein emuladore erabiltzen duen; beraz, ezin da eguneratu."
 
 msgid "Retrobox could not be asked about this emulator."
 msgstr "Ezin izan zaio Retroboxi emuladore honetaz galdetu."
@@ -5475,20 +5318,11 @@ msgstr "JOAN DATARA"
 msgid "RESUME"
 msgstr "BERRIRO EKIN"
 
-msgid "CLOSE APP"
-msgstr "ITXI APLIKAZIOA"
-
-msgid "CLOSE GAME"
-msgstr "ITXI JOKOA"
-
 msgid "FAVORITE"
 msgstr "GOGOKOA"
 
 msgid "ACHIEVEMENTS"
 msgstr "LORPENAK"
-
-msgid "RETURN TO THE APP"
-msgstr "ITZULI APLIKAZIORA"
 
 msgid "SCROLL TEXT"
 msgstr "KORRITU TESTUA"
@@ -5820,20 +5654,12 @@ msgstr "Haurrak"
 msgid "Basic"
 msgstr "Oinarrizkoa"
 
-msgid "AN APP IS ALREADY RUNNING"
-msgstr "APLIKAZIO BAT IREKITA DAGO DAGOENEKO"
+#, c-format
+msgid "Close %s and start %s?"
+msgstr "%s itxi eta %s ireki?"
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr "JOKO BAT IREKITA DAGO DAGOENEKO"
-
-msgid "Quit it and start the new one?"
-msgstr "Itxi eta berria ireki?"
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr "JOKOA EZ DAGO ERABILGARRI"
-
-msgid "THE RUNNING APP DID NOT QUIT"
-msgstr "IREKITA ZEGOEN APLIKAZIOA EZ DA ITXI"
+msgid "IT IS NOT AVAILABLE"
+msgstr "EZ DAGO ERABILGARRI"
 
 msgid ""
 "Warning: the emulator/core currently set does not support this game's file "

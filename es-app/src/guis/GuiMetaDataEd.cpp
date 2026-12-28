@@ -316,7 +316,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 				row.addElement(bracket, false);
 
 				bool multiLine = iter->type == MD_MULTILINE_STRING;
-				const std::string title = iter->displayPrompt;
+				const std::string title = iter->displayName;
 				auto updateVal = [ed](const std::string& newVal) { ed->setValue(newVal); }; // ok callback (apply new value to ed)
 				row.makeAcceptInputHandler([this, title, ed, updateVal, multiLine] 
 				{				    
@@ -343,7 +343,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 	if (mDeleteFunc && !(file != nullptr && GameSession::isRunningGame(file)))
 	{
 		auto deleteFileAndSelf = [&] { mDeleteFunc(); delete this; };
-		auto deleteBtnFunc = [this, deleteFileAndSelf] { mWindow->pushGui(new GuiMsgBox(mWindow, _("This will delete the actual game file(s)!\nAre you sure?"), _("YES"), deleteFileAndSelf, _("NO"), nullptr)); };
+		auto deleteBtnFunc = [this, deleteFileAndSelf] { mWindow->pushGui(new GuiMsgBox(mWindow, _("This will delete its files!\nAre you sure?"), _("YES"), deleteFileAndSelf, _("NO"), nullptr)); };
 		mMenu.addButton(_("DELETE"), _("DELETE"), deleteBtnFunc);
 	}
 

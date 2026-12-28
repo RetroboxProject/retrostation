@@ -39,7 +39,7 @@ private:
 	SystemData* mSystem;
 	IGameListView* getGamelist();
 
-	bool mHasAdvancedGameOptions;
+	std::string mRunnerOptions; // what the entry of its emulator, or of the runner of an app, is called (empty: it has none)
 
 
 	std::vector<std::function<void()>> mSaveFuncs;

@@ -390,20 +390,15 @@ msgstr "VOND HET LEUK"
 msgid "DISLIKED"
 msgstr "VOND NIET LEUK"
 
-msgid "CLOSING PREVIOUS GAME..."
-msgstr "VORIG SPEL SLUITEN..."
+msgid "CLOSING..."
+msgstr "SLUITEN..."
 
-msgid "CLOSING GAME..."
-msgstr "SPEL SLUITEN..."
+msgid "IT COULD NOT BE CLOSED"
+msgstr "SLUITEN IS NIET GELUKT"
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "HET GEOPENDE SPEL IS NIET GESLOTEN"
-
-msgid "Close the running app?"
-msgstr "De geopende app sluiten?"
-
-msgid "Close the running game?"
-msgstr "Het geopende spel sluiten?"
+#, c-format
+msgid "Close %s?"
+msgstr "%s sluiten?"
 
 msgid "YES"
 msgstr "JA"
@@ -437,20 +432,11 @@ msgstr ""
 msgid "Name"
 msgstr "Naam"
 
-msgid "this game's name"
-msgstr "naam van dit spel"
-
 msgid "Description"
 msgstr "Omschrijving"
 
-msgid "this game's description"
-msgstr "omschrijving van dit spel"
-
 msgid "Genre"
 msgstr "Genre"
-
-msgid "enter game genre"
-msgstr "voer genre van spel in"
 
 msgid "Tags"
 msgstr "Tags"
@@ -460,9 +446,6 @@ msgstr "tags"
 
 msgid "Sort name"
 msgstr "Sorteer naam"
-
-msgid "enter game sort name"
-msgstr "Voer de spelnaam in"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -479,224 +462,113 @@ msgstr "core"
 msgid "Image"
 msgstr "Afbeelding"
 
-msgid "enter path to image"
-msgstr "voer pad naar image in"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "voer pad naar video in"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "voer pad naar logo in"
-
 msgid "Box"
 msgstr "Doos"
-
-msgid "enter path to box"
-msgstr "voer pad naar doos in"
 
 msgid "Icon"
 msgstr "Pictogram"
 
-msgid "enter path to icon"
-msgstr "voer het pad naar het pictogram in"
-
 msgid "Screenshot"
 msgstr "Schermafbeelding"
-
-msgid "enter path to screenshot"
-msgstr "voer het pad naar de schermafbeelding in"
 
 msgid "Physical media"
 msgstr "Fysiek medium"
 
-msgid "enter path to physical media"
-msgstr "voer het pad naar het fysieke medium in"
-
 msgid "Fan art"
 msgstr "Fanart"
-
-msgid "enter path to fan art"
-msgstr "voer pad naar fanart in"
 
 msgid "Title shot"
 msgstr "Titel afbeelding"
 
-msgid "enter path to title shot"
-msgstr "voer pad naar titel afbeelding in"
-
 msgid "Manual"
 msgstr "Handleiding"
-
-msgid "enter path to manual"
-msgstr "voer pad naar handleiding in"
 
 msgid "Magazine"
 msgstr "Magazine"
 
-msgid "enter path to magazine"
-msgstr "voer pad naar magazine in"
-
 msgid "Map"
 msgstr "Map"
-
-msgid "enter path to map"
-msgstr "voer pad naar map in"
 
 msgid "Bezel (16:9)"
 msgstr "Schermrand (16:9)"
 
-msgid "enter path to bezel (16:9)"
-msgstr "voer pad naar schermrand (16:9) in"
-
 msgid "Cartridge"
 msgstr "Cartridge"
-
-msgid "enter path to cartridge"
-msgstr "voer pad naar cartridge in"
 
 msgid "Alt BoxArt"
 msgstr "Doos Alternatief"
 
-msgid "enter path to alt boxart"
-msgstr "voer pad naar alternatieve boxart in"
-
 msgid "Box backside"
 msgstr "Doos achterkant"
-
-msgid "enter path to box background"
-msgstr "voer pad naar achterkant doos in"
 
 msgid "Wheel"
 msgstr "Stuurwiel"
 
-msgid "enter path to wheel"
-msgstr "voer pad naar stuurwiel in"
-
 msgid "Mix"
 msgstr "Mix"
-
-msgid "enter path to mix"
-msgstr "voer pad naar mix in"
 
 msgid "Rating"
 msgstr "Beoordeling"
 
-msgid "enter rating"
-msgstr "voer beoordeling in"
-
 msgid "Release date"
 msgstr "Releasedatum"
-
-msgid "enter release date"
-msgstr "voer pad naar releasedatum in"
 
 msgid "Developer"
 msgstr "Ontwikkelaar"
 
-msgid "this game's developer"
-msgstr "ontwikkelaar van dit spel"
-
 msgid "Publisher"
 msgstr "Uitgever"
-
-msgid "this game's publisher"
-msgstr "uitgever van dit spel"
 
 msgid "Game family"
 msgstr "Spel Familie"
 
-msgid "this game's game family"
-msgstr "spel familie van dit spel"
-
 msgid "Genres"
 msgstr "Genres"
-
-msgid "enter game genres"
-msgstr "voer genres van spel in"
 
 msgid "Arcade system"
 msgstr "Arcade systeem"
 
-msgid "this game's arcade system"
-msgstr "arcade systeem van dit spel"
-
 msgid "Players"
 msgstr "Spelers"
-
-msgid "this game's number of players"
-msgstr "aantal spelers van dit spel"
 
 msgid "Favorite"
 msgstr "Favoriet"
 
-msgid "enter favorite"
-msgstr "voer favoriet in"
-
 msgid "Hidden"
 msgstr "Verborgen"
-
-msgid "enter hidden"
-msgstr "voer verborgen in"
 
 msgid "Kidgame"
 msgstr "Spel voor kinderen"
 
-msgid "enter kidgame"
-msgstr "voer spel voor kinderen in"
-
 msgid "Play count"
 msgstr "Aantal keer gespeeld"
-
-msgid "enter number of times played"
-msgstr "voer aantal keer gespeeld in"
 
 msgid "Last played"
 msgstr "Laatst gespeeld"
 
-msgid "enter last played date"
-msgstr "voer laatst gespeelde datum in"
-
 msgid "CRC32"
 msgstr "CRC32"
-
-msgid "CRC32 checksum"
-msgstr "CRC32 checksum"
 
 msgid "MD5"
 msgstr "Md5"
 
-msgid "MD5 checksum"
-msgstr "Md5 checksum"
-
 msgid "Game time"
 msgstr "Speeltijd"
-
-msgid "how long the game has been played in total (seconds)"
-msgstr "hoe lang het spel in totaal gespeeld is (seconden)"
 
 msgid "Languages"
 msgstr "Talen"
 
-msgid "this game's languages"
-msgstr "talen van dit spel"
-
 msgid "Region"
 msgstr "Regio"
 
-msgid "this game's region"
-msgstr "regio van dit spel"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos checksum"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Spel ID"
@@ -1847,9 +1719,6 @@ msgstr "BOVENLIGGENDE MAP"
 msgid "SCREENSHOTS FOLDER"
 msgstr "SCREENSHOTS MAP"
 
-msgid "GAME MEDIA"
-msgstr "SPELMEDIA"
-
 msgid "VIEW GAME MANUAL"
 msgstr "BEKIJK SPEL HANDLEIDING"
 
@@ -1877,21 +1746,6 @@ msgstr "LAAT DE PRESTATIES VAN DIT SPEL ZIEN"
 msgid "TAKE OUT OF THE GAMES"
 msgstr "UIT DE SPELLEN HALEN"
 
-msgid "DELETE APP"
-msgstr "APP VERWIJDEREN"
-
-msgid "DELETE ITEM"
-msgstr "VERWIJDER ITEM"
-
-msgid "DELETE GAME"
-msgstr "VERWIJDER SPEL"
-
-msgid "THIS APP IS RUNNING"
-msgstr "DEZE APP IS OPEN"
-
-msgid "THIS GAME IS RUNNING"
-msgstr "DIT SPEL IS OPEN"
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
@@ -1900,16 +1754,11 @@ msgstr ""
 "Hij wordt niet verwijderd."
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-"De app en de afbeeldingen ervan worden verwijderd!\n"
+"De bijbehorende bestanden worden verwijderd!\n"
 "Weet je het zeker?"
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr "Dit zal de bestanden van het spel verwijderen! Weet je het zeker?"
 
 msgid "APP"
 msgstr "APP"
@@ -2012,9 +1861,6 @@ msgstr "SCRAPEN"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "BEWERK MAP METADATA"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "BEWERK DE METADATA VAN DIT SPEL"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr "EMULATOR EN OPTIES"
@@ -2700,8 +2546,8 @@ msgstr "maximaal 640x480"
 msgid "ANDROID SETTINGS"
 msgstr "INSTELLINGEN VAN ANDROID"
 
-msgid "OPEN GAME"
-msgstr "GEOPEND SPEL"
+msgid "NOW OPEN"
+msgstr "NU GEOPEND"
 
 msgid "GAME SETTINGS"
 msgstr "SPELINSTELLINGEN"
@@ -3080,8 +2926,8 @@ msgstr "ZIJ AAN ZIJ"
 msgid "INTERNAL RESOLUTION"
 msgstr "INTERNE RESOLUTIE"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "START DIT SPEL BIJ HET OPSTARTEN"
+msgid "LAUNCH AT STARTUP"
+msgstr "STARTEN BIJ HET OPSTARTEN"
 
 msgid "Runner"
 msgstr "Runner"
@@ -3452,8 +3298,8 @@ msgstr "GEBRUIK OMX SPELER (HARDWARE VERSNELD)"
 msgid "TOOLS"
 msgstr "HULPMIDDELEN"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "STOP HET STARTEN VAN DIT SPEL BIJ OPSTARTEN"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr "NIET STARTEN BIJ HET OPSTARTEN"
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "SCHAKEL TOEGANG TOT OPENBARE WEB-API IN"
@@ -4380,8 +4226,8 @@ msgstr "KON DE VERBINDING NIET VERBREKEN."
 msgid "COULD NOT FORGET '%s'."
 msgstr "KON '%s' NIET VERGETEN."
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NIET BESCHIKBAAR TERWIJL ER EEN SPEL OPEN IS"
+msgid "CLOSE WHAT IS OPEN FIRST"
+msgstr "SLUIT EERST WAT ER OPEN IS"
 
 msgid "PLAYER ASSIGNMENTS"
 msgstr "SPELER TOEWIJZINGEN"
@@ -5210,11 +5056,11 @@ msgstr ""
 "De API-sleutel van SteamGridDB ontbreekt. Vul deze in bij Scraper -> "
 "Accounts."
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr "GEEN SPEL GEVONDEN OP STEAMGRIDDB VOOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
+msgstr "NIETS GEVONDEN IN STEAMGRIDDB VOOR"
 
-msgid "SELECT THE GAME"
-msgstr "KIES HET SPEL"
+msgid "WHICH ONE IS IT?"
+msgstr "WELKE IS HET?"
 
 msgid "Nothing to scrape: choose a source for at least one resource"
 msgstr "Niets te scrapen: kies een bron voor minstens één onderdeel"
@@ -5370,9 +5216,8 @@ msgstr "De wijzigingen zijn niet toegepast"
 msgid "This menu has nothing to set from here."
 msgstr "In dit menu valt vanaf hier niets in te stellen."
 
-msgid "The emulator of this game is unknown, so it can't be updated."
-msgstr ""
-"De emulator van dit spel is onbekend en kan dus niet worden bijgewerkt."
+msgid "Its emulator is unknown, so it can't be updated."
+msgstr "De bijbehorende emulator is onbekend en kan dus niet worden bijgewerkt."
 
 msgid "Retrobox could not be asked about this emulator."
 msgstr "Retrobox kon niet naar deze emulator worden gevraagd."
@@ -5486,20 +5331,11 @@ msgstr "GA NAAR DATUM"
 msgid "RESUME"
 msgstr "HERVATTEN"
 
-msgid "CLOSE APP"
-msgstr "APP SLUITEN"
-
-msgid "CLOSE GAME"
-msgstr "SPEL SLUITEN"
-
 msgid "FAVORITE"
 msgstr "FAVORIET"
 
 msgid "ACHIEVEMENTS"
 msgstr "PRESTATIES"
-
-msgid "RETURN TO THE APP"
-msgstr "TERUG NAAR DE APP"
 
 msgid "SCROLL TEXT"
 msgstr "TEKST SCROLLEN"
@@ -5832,20 +5668,12 @@ msgstr "Kind"
 msgid "Basic"
 msgstr "Basis"
 
-msgid "AN APP IS ALREADY RUNNING"
-msgstr "ER IS AL EEN APP OPEN"
+#, c-format
+msgid "Close %s and start %s?"
+msgstr "%s sluiten en %s starten?"
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr "ER IS AL EEN SPEL OPEN"
-
-msgid "Quit it and start the new one?"
-msgstr "Dit sluiten en het nieuwe starten?"
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr "HET SPEL IS NIET BESCHIKBAAR"
-
-msgid "THE RUNNING APP DID NOT QUIT"
-msgstr "DE GEOPENDE APP IS NIET GESLOTEN"
+msgid "IT IS NOT AVAILABLE"
+msgstr "NIET BESCHIKBAAR"
 
 msgid ""
 "Warning: the emulator/core currently set does not support this game's file "

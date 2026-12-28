@@ -185,7 +185,7 @@ GuiMenu::GuiMenu(Window *window, bool animate, bool hosted) : PageView(window, _
 #endif
 
 	if (GameSession::isActive() && ViewController::homeEnabled() && ViewController::get()->getContextTab() != TAB_GAME)
-		addEntry(_("OPEN GAME"), false, [this]
+		addEntry(_("NOW OPEN"), false, [this]
 		{
 			if (!mHosted) { delete this; ViewController::menuNavigated(); }
 			ViewController::get()->goToTab(TAB_GAME);

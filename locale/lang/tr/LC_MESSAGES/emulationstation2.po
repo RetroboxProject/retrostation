@@ -398,19 +398,14 @@ msgstr "BEĞENİLDİ"
 msgid "DISLIKED"
 msgstr "BEĞENİLMEDİ"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -443,20 +438,11 @@ msgstr ""
 msgid "Name"
 msgstr "İsim"
 
-msgid "this game's name"
-msgstr "bu oyunun adı"
-
 msgid "Description"
 msgstr "Açıklama"
 
-msgid "this game's description"
-msgstr "bu oyunun açıklaması"
-
 msgid "Genre"
 msgstr "Tür"
-
-msgid "enter game genre"
-msgstr "oyun türünü girin"
 
 msgid "Tags"
 msgstr "Etiketler"
@@ -466,9 +452,6 @@ msgstr "etiketler"
 
 msgid "Sort name"
 msgstr "Adı sırala"
-
-msgid "enter game sort name"
-msgstr "oyun sıralama adını girin"
 
 msgid "Emulator"
 msgstr "Emülatör"
@@ -485,224 +468,113 @@ msgstr "çekirdek"
 msgid "Image"
 msgstr "Görüntü"
 
-msgid "enter path to image"
-msgstr "görüntü adresini girin"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "videonun yolunu girin"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "logonun yolunu girin"
-
 msgid "Box"
 msgstr "Kutucuk"
 
-msgid "enter path to box"
-msgstr "kutucuğun yolunu girin"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan görseli"
 
-msgid "enter path to fan art"
-msgstr "fan görseli yolunu girin"
-
 msgid "Title shot"
 msgstr "Kısa başlık"
-
-msgid "enter path to title shot"
-msgstr "kısa başlığın yolunu girin"
 
 msgid "Manual"
 msgstr "Kılavuz"
 
-msgid "enter path to manual"
-msgstr "kılavuz yolunu girin"
-
 msgid "Magazine"
 msgstr "Magazin"
-
-msgid "enter path to magazine"
-msgstr "magazinin yolunu girin"
 
 msgid "Map"
 msgstr "Harita"
 
-msgid "enter path to map"
-msgstr "harita yolunu girin"
-
 msgid "Bezel (16:9)"
 msgstr "Çerçeve (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "çerçeve yolunu girin (16:9)"
 
 msgid "Cartridge"
 msgstr "Kartuş"
 
-msgid "enter path to cartridge"
-msgstr "kartuşun yolunu girin"
-
 msgid "Alt BoxArt"
 msgstr "Alternatif Kutu Görseli"
-
-msgid "enter path to alt boxart"
-msgstr "alternatif kutu görselinin yolunu girin"
 
 msgid "Box backside"
 msgstr "Kutu arkası"
 
-msgid "enter path to box background"
-msgstr "kutu arkasının yolunu girin"
-
 msgid "Wheel"
 msgstr "Direksiyon"
-
-msgid "enter path to wheel"
-msgstr "direksiyon yolunu girin"
 
 msgid "Mix"
 msgstr "Karışık"
 
-msgid "enter path to mix"
-msgstr "karıştırılacak yolu girin"
-
 msgid "Rating"
 msgstr "Değerlendirme"
-
-msgid "enter rating"
-msgstr "değerlendirme girin"
 
 msgid "Release date"
 msgstr "Yayın tarihi"
 
-msgid "enter release date"
-msgstr "yayınlanma tarihi girin"
-
 msgid "Developer"
 msgstr "Geliştirici"
-
-msgid "this game's developer"
-msgstr "bu oyunun geliştiricisi"
 
 msgid "Publisher"
 msgstr "Yayıncı"
 
-msgid "this game's publisher"
-msgstr "bu oyunun yayıncısı"
-
 msgid "Game family"
 msgstr "Oyun ailesi"
-
-msgid "this game's game family"
-msgstr "bu oyunun ailesi"
 
 msgid "Genres"
 msgstr "Türler"
 
-msgid "enter game genres"
-msgstr "oyun türlerine giriş"
-
 msgid "Arcade system"
 msgstr "Arcade sistem"
-
-msgid "this game's arcade system"
-msgstr "bu oyunun oyun makinesi sistemi"
 
 msgid "Players"
 msgstr "Oyuncular"
 
-msgid "this game's number of players"
-msgstr "bu oyunun oyuncu sayısı"
-
 msgid "Favorite"
 msgstr "Favori"
-
-msgid "enter favorite"
-msgstr "favori girin"
 
 msgid "Hidden"
 msgstr "Gizli"
 
-msgid "enter hidden"
-msgstr "gizli girin"
-
 msgid "Kidgame"
 msgstr "Çocuk oyunu"
-
-msgid "enter kidgame"
-msgstr "çocuk oyununu girin"
 
 msgid "Play count"
 msgstr "Oynama sayısı"
 
-msgid "enter number of times played"
-msgstr "kaç kez oynandığını girin"
-
 msgid "Last played"
 msgstr "Son oynanma"
-
-msgid "enter last played date"
-msgstr "son oynanma tarihini girin"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Crc32 sağlaması"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "Md5 sağlaması"
 
 msgid "Game time"
 msgstr "Oyun zamanı"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "toplamda oyunun oynanış süresini belirtin (saniye)"
-
 msgid "Languages"
 msgstr "Diller"
-
-msgid "this game's languages"
-msgstr "bu oyunun dilleri"
 
 msgid "Region"
 msgstr "Bölge"
 
-msgid "this game's region"
-msgstr "bu oyunun bölgesi"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Sağlaması"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos sağlaması"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Oyun ID"
@@ -1833,9 +1705,6 @@ msgstr "ÜST KLASÖR"
 msgid "SCREENSHOTS FOLDER"
 msgstr "EKRAN GÖRÜNTÜSÜ KLASÖRÜ"
 
-msgid "GAME MEDIA"
-msgstr "OYUN MEDYASI"
-
 msgid "VIEW GAME MANUAL"
 msgstr "OYUN KILAVUZUNU GÖR"
 
@@ -1863,37 +1732,15 @@ msgstr "BU OYUNUN BAŞARIMLARINI GÖSTER"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ÖĞEYİ SİL"
-
-msgid "DELETE GAME"
-msgstr "OYUNU SİL"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Bu, gerçek oyun dosyalarını silecektir!\n"
-"Emin misin?"
 
 msgid "APP"
 msgstr ""
@@ -1996,9 +1843,6 @@ msgstr "BİLGİ GETİRİCİ"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "KLASÖR ÜST VERİLERİNİ DÜZENLE"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "OYUN ÜST VERİLERİNİ DÜZENLE"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2696,7 +2540,7 @@ msgstr "en fazla 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3069,8 +2913,8 @@ msgstr "YAN YANA"
 msgid "INTERNAL RESOLUTION"
 msgstr "DAHİLİ ÇÖZÜNÜRLÜK"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "BU OYUNU AÇILIŞTA ÇALIŞTIR"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3432,8 +3276,8 @@ msgstr "OMX PLAYER KULLAN (DONANIM HIZLANDIRMALI)"
 msgid "TOOLS"
 msgstr "ARAÇLAR"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "AÇILIŞTA BU OYUNUN YÜKLENMESİNİ DURDUR"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "GENEL WEB API ERİŞİMİNİ AÇ"
@@ -4341,7 +4185,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5171,10 +5015,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5329,7 +5173,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5443,19 +5287,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "FAVORİ"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5784,19 +5619,11 @@ msgstr "Çocuk"
 msgid "Basic"
 msgstr "Basit"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

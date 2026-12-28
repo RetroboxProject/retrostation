@@ -384,19 +384,14 @@ msgstr ""
 msgid "DISLIKED"
 msgstr ""
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -429,20 +424,11 @@ msgstr ""
 msgid "Name"
 msgstr "Tên"
 
-msgid "this game's name"
-msgstr "tên của trò chơi này"
-
 msgid "Description"
 msgstr "Mô tả"
 
-msgid "this game's description"
-msgstr "mô tả của trò chơi này"
-
 msgid "Genre"
 msgstr "Thể loại"
-
-msgid "enter game genre"
-msgstr "nhập thể loại trò chơi"
 
 msgid "Tags"
 msgstr ""
@@ -451,9 +437,6 @@ msgid "tags"
 msgstr ""
 
 msgid "Sort name"
-msgstr ""
-
-msgid "enter game sort name"
 msgstr ""
 
 msgid "Emulator"
@@ -471,224 +454,113 @@ msgstr "nhân"
 msgid "Image"
 msgstr "Hình ảnh"
 
-msgid "enter path to image"
-msgstr "nhập đường dẫn tới Hình ảnh"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "nhập đường dẫn đến Video"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "nhập đường dẫn đến Logo"
-
 msgid "Box"
 msgstr "Hộp"
 
-msgid "enter path to box"
-msgstr "nhập đường dẫn đến Hộp"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fan art"
-msgstr "nhập đường dẫn đến Fan art"
-
 msgid "Title shot"
 msgstr "Hình tiêu đề"
-
-msgid "enter path to title shot"
-msgstr "nhập đường dẫn đến Hình tiêu đề"
 
 msgid "Manual"
 msgstr "Hướng dẫn sử dụng"
 
-msgid "enter path to manual"
-msgstr "nhập đường dẫn đến hướng dẫn sử dụng"
-
 msgid "Magazine"
 msgstr "Tạp chí"
-
-msgid "enter path to magazine"
-msgstr "nhập đường dẫn đến tạp chí"
 
 msgid "Map"
 msgstr "Bản đồ"
 
-msgid "enter path to map"
-msgstr "nhập đường dẫn đến bản đồ"
-
 msgid "Bezel (16:9)"
 msgstr "Viền (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "nhập đường dẫn đến viền (16:9)"
 
 msgid "Cartridge"
 msgstr "Băng trò chơi"
 
-msgid "enter path to cartridge"
-msgstr "nhập đường dẫn đến băng trò chơi"
-
 msgid "Alt BoxArt"
 msgstr "Hình hộp thay thế"
-
-msgid "enter path to alt boxart"
-msgstr "nhập đường dẫn đến hình hộp thay thế"
 
 msgid "Box backside"
 msgstr "Mặt sau hộp"
 
-msgid "enter path to box background"
-msgstr "nhập đường dẫn đến mặt sau hộp"
-
 msgid "Wheel"
 msgstr "Vòng quay"
-
-msgid "enter path to wheel"
-msgstr "nhập đường dẫn đến vòng quay"
 
 msgid "Mix"
 msgstr "Kết hợp"
 
-msgid "enter path to mix"
-msgstr "nhập đường dẫn đến kết hợp"
-
 msgid "Rating"
 msgstr "Đánh giá"
-
-msgid "enter rating"
-msgstr "nhập đánh giá"
 
 msgid "Release date"
 msgstr "Ngày phát hành"
 
-msgid "enter release date"
-msgstr "nhập ngày phát hành"
-
 msgid "Developer"
 msgstr "Nhà phát triển"
-
-msgid "this game's developer"
-msgstr "nhà phát triển trò chơi này"
 
 msgid "Publisher"
 msgstr "Nhà xuất bản"
 
-msgid "this game's publisher"
-msgstr "nhà xuất bản trò chơi này"
-
 msgid "Game family"
 msgstr "Trò chơi cho gia đình"
-
-msgid "this game's game family"
-msgstr "trò chơi cho gia đình này"
 
 msgid "Genres"
 msgstr "Thể loại"
 
-msgid "enter game genres"
-msgstr "nhập thể loại trò chơi"
-
 msgid "Arcade system"
 msgstr "Hệ thống Arcade"
-
-msgid "this game's arcade system"
-msgstr "hệ thống arcade của trò chơi này"
 
 msgid "Players"
 msgstr "Người chơi"
 
-msgid "this game's number of players"
-msgstr "số người chơi của trò chơi này"
-
 msgid "Favorite"
 msgstr "Ưa thích"
-
-msgid "enter favorite"
-msgstr "nhập ưa thích"
 
 msgid "Hidden"
 msgstr "Ẩn"
 
-msgid "enter hidden"
-msgstr "nhập ẩn"
-
 msgid "Kidgame"
 msgstr "Trò chơi cho trẻ em"
-
-msgid "enter kidgame"
-msgstr "nhập trò chơi cho trẻ em"
 
 msgid "Play count"
 msgstr "Lượt chơi"
 
-msgid "enter number of times played"
-msgstr "nhập số lần chơi"
-
 msgid "Last played"
 msgstr "Lần chơi gần nhất"
-
-msgid "enter last played date"
-msgstr "nhập ngày chơi mới nhất"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Kiểm tra Crc32"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "Kiểm tra Md5"
 
 msgid "Game time"
 msgstr "Thời gian chơi"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "tổng thời gian chơi (giây)"
-
 msgid "Languages"
 msgstr "Ngôn ngữ"
-
-msgid "this game's languages"
-msgstr "ngôn ngữ của trò chơi này"
 
 msgid "Region"
 msgstr "Khu vực"
 
-msgid "this game's region"
-msgstr "khu vực của trò chơi này"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Kiểm tra Cheevos"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Game ID"
@@ -1816,9 +1688,6 @@ msgstr "THƯ MỤC CHÍNH"
 msgid "SCREENSHOTS FOLDER"
 msgstr "THƯ MỤC ẢNH CHỤP MÀN HÌNH"
 
-msgid "GAME MEDIA"
-msgstr "GAME MEDIA"
-
 msgid "VIEW GAME MANUAL"
 msgstr "XEM HƯỚNG DẪN TRÒ CHƠI"
 
@@ -1846,37 +1715,15 @@ msgstr "XEM THÀNH TÍCH CỦA TRÒ CHƠI NÀY"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "XÓA MỤC"
-
-msgid "DELETE GAME"
-msgstr "XÓA TRÒ CHƠI"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Xóa hết các tệp trò chơi!\n"
-"Bạn có chắc chắn không?"
 
 msgid "APP"
 msgstr ""
@@ -1976,9 +1823,6 @@ msgstr "LẤY DỮ LIỆU TRÒ CHƠI"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "CHỈNH SỬA THƯ MỤC METADATA"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "CHỈNH METADATA CỦA TRÒ CHƠI NÀY"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2662,7 +2506,7 @@ msgstr "tối đa 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3035,8 +2879,8 @@ msgstr "BÊN CẠNH"
 msgid "INTERNAL RESOLUTION"
 msgstr "INTERNAL RESOLUTION"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "KHỞI CHẠY TRÒ CHƠI NÀY KHI KHỞI ĐỘNG"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3399,8 +3243,8 @@ msgstr "SỬ DỤNG OMX PLAYER (TĂNG TỐC ĐỘ PHẦN CỨNG)"
 msgid "TOOLS"
 msgstr "CÔNG CỤ"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "DỪNG CHẠY TRÒ CHƠI NÀY KHI KHỞI ĐỘNG"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "BẬT TRUY CẬP API WEB PUBLIC"
@@ -4294,7 +4138,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5104,10 +4948,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5262,7 +5106,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5376,19 +5220,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "ƯA THÍCH"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5714,19 +5549,11 @@ msgstr "Trẻ em"
 msgid "Basic"
 msgstr "Cơ bản"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

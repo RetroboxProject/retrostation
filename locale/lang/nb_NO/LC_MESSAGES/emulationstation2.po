@@ -382,19 +382,14 @@ msgstr ""
 msgid "DISLIKED"
 msgstr ""
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -427,20 +422,11 @@ msgstr ""
 msgid "Name"
 msgstr "Navn"
 
-msgid "this game's name"
-msgstr "dette spillets navn"
-
 msgid "Description"
 msgstr "Beskrivelse"
 
-msgid "this game's description"
-msgstr "dette spillets beskrivelse"
-
 msgid "Genre"
 msgstr "Sjanger"
-
-msgid "enter game genre"
-msgstr "skriv inn spill sjanger"
 
 msgid "Tags"
 msgstr ""
@@ -449,9 +435,6 @@ msgid "tags"
 msgstr ""
 
 msgid "Sort name"
-msgstr ""
-
-msgid "enter game sort name"
 msgstr ""
 
 msgid "Emulator"
@@ -469,224 +452,113 @@ msgstr "kjerne"
 msgid "Image"
 msgstr "Bilde"
 
-msgid "enter path to image"
-msgstr "skriv inn bildets sti"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "skriv inn sti til video"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "skriv inn sti til logo"
-
 msgid "Box"
 msgstr "Boks"
 
-msgid "enter path to box"
-msgstr "skriv inn sti til boks"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan kunst"
 
-msgid "enter path to fan art"
-msgstr "skriv inn sti til fankunst"
-
 msgid "Title shot"
 msgstr "Tittel bilde"
-
-msgid "enter path to title shot"
-msgstr "skriv inn sti til tittelbildet"
 
 msgid "Manual"
 msgstr "Manual"
 
-msgid "enter path to manual"
-msgstr "skriv inn sti til manual"
-
 msgid "Magazine"
 msgstr "Magasin"
-
-msgid "enter path to magazine"
-msgstr "skriv inn sti til magasin"
 
 msgid "Map"
 msgstr "Kart"
 
-msgid "enter path to map"
-msgstr "skriv inn sti til kart"
-
 msgid "Bezel (16:9)"
 msgstr "Ramme (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "skriv inn sti til ramme (16:9)"
 
 msgid "Cartridge"
 msgstr "Kassett"
 
-msgid "enter path to cartridge"
-msgstr "skriv inn sti til kassett"
-
 msgid "Alt BoxArt"
 msgstr "Alt BoxArt"
-
-msgid "enter path to alt boxart"
-msgstr "skriv inn sti til alt bokskunst"
 
 msgid "Box backside"
 msgstr "Boks bakside"
 
-msgid "enter path to box background"
-msgstr "skriv inn sti til boks bakgrunn"
-
 msgid "Wheel"
 msgstr "Hjul"
-
-msgid "enter path to wheel"
-msgstr "skriv inn sti til hjul"
 
 msgid "Mix"
 msgstr "Miks"
 
-msgid "enter path to mix"
-msgstr "skriv inn sti til miks"
-
 msgid "Rating"
 msgstr "Rangering"
-
-msgid "enter rating"
-msgstr "skriv inn rangering"
 
 msgid "Release date"
 msgstr "Utgivelsesdato"
 
-msgid "enter release date"
-msgstr "skriv inn utgivelsesdato"
-
 msgid "Developer"
 msgstr "Utvikler"
-
-msgid "this game's developer"
-msgstr "dette spillets utvikler"
 
 msgid "Publisher"
 msgstr "Utgiver"
 
-msgid "this game's publisher"
-msgstr "dette spillets utgiver"
-
 msgid "Game family"
 msgstr "Spill familie"
-
-msgid "this game's game family"
-msgstr "dette spillets spillfamilie"
 
 msgid "Genres"
 msgstr "Sjangre"
 
-msgid "enter game genres"
-msgstr "skriv inn spillsjangre"
-
 msgid "Arcade system"
 msgstr "Arkade system"
-
-msgid "this game's arcade system"
-msgstr "dette spillets arkade system"
 
 msgid "Players"
 msgstr "Spillere"
 
-msgid "this game's number of players"
-msgstr "dette spillets antall spillere"
-
 msgid "Favorite"
 msgstr "Favoritt"
-
-msgid "enter favorite"
-msgstr "skriv inn favoritt"
 
 msgid "Hidden"
 msgstr "Skjult"
 
-msgid "enter hidden"
-msgstr "velg skult"
-
 msgid "Kidgame"
 msgstr "Barnespill"
-
-msgid "enter kidgame"
-msgstr "velg barnespill"
 
 msgid "Play count"
 msgstr "Ganger spilt"
 
-msgid "enter number of times played"
-msgstr "skriv inn antall ganger spilt"
-
 msgid "Last played"
 msgstr "Sist spilt"
-
-msgid "enter last played date"
-msgstr "skriv inn siste gang spilt"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Crc32 sjekksum"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "Md5 sjekksum"
 
 msgid "Game time"
 msgstr "Spilletid"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "hvor lenge spillet har blitt spilt totalt (sekunder)"
-
 msgid "Languages"
 msgstr "SPRÅK"
-
-msgid "this game's languages"
-msgstr "dette spillets språk"
 
 msgid "Region"
 msgstr "Region"
 
-msgid "this game's region"
-msgstr "dette spillets region"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos sjekksum"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Spill ID"
@@ -1814,9 +1686,6 @@ msgstr "FORELDREMAPPE"
 msgid "SCREENSHOTS FOLDER"
 msgstr "SKJERMBILDEMAPPE"
 
-msgid "GAME MEDIA"
-msgstr "SPILL MEDIA"
-
 msgid "VIEW GAME MANUAL"
 msgstr "SE SPILLHÅNDBOK"
 
@@ -1844,37 +1713,15 @@ msgstr "SE DETTE SPILLETS PRESTASJONER"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "SLETT ELEMENT"
-
-msgid "DELETE GAME"
-msgstr "SLETT SPILL"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Dette vil slette den faktiske spillfilen(e)!\n"
-"Er du sikker?"
 
 msgid "APP"
 msgstr ""
@@ -1974,9 +1821,6 @@ msgstr "SØK"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "REDIGER MAPPE METADATA"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "ENDRE DETTE SPILLETS METADATA"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2660,7 +2504,7 @@ msgstr "maksimum 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3032,8 +2876,8 @@ msgstr "SIDE VED SIDE"
 msgid "INTERNAL RESOLUTION"
 msgstr "INTERN OPPLØSNING"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "START DETTE SPILLET VED OPPSTART"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3395,8 +3239,8 @@ msgstr "BRUK OMX PLAYER (HARDWARE ACCELERATED)"
 msgid "TOOLS"
 msgstr "VERKTØY"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "SLUTT Å KJØRE DETTE SPILLET VED OPPSTART"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "AKTIVER OFFENTLIG WEB-API-ADGANG"
@@ -4287,7 +4131,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5095,10 +4939,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5253,7 +5097,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5367,19 +5211,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "FAVORITT"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5708,19 +5543,11 @@ msgstr "Barn"
 msgid "Basic"
 msgstr "Grunnleggende"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

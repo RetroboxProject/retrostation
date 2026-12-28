@@ -1119,8 +1119,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 
 	options.saveStateInfo = nullptr;
 
-	const std::string text = (GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING")) + ":\r\n" + GameSession::runningGameName() + "\r\n\r\n" +
-		_("Quit it and start the new one?") + "\r\n" + newName;
+	const std::string text = Utils::String::format(_("Close %s and start %s?").c_str(), GameSession::runningGameName().c_str(), newName.c_str());
 
 	mWindow->pushGui(new GuiMsgBox(mWindow, text,
 		_("YES"), [this, systemName, path, options, state, center, targetSize, allowCheckLaunchOptions]() mutable
@@ -1136,7 +1135,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 				FileData* found = GameSession::findGame(systemName, path);
 				if (found == nullptr)
 				{
-					controller->mWindow->pushGui(new GuiMsgBox(controller->mWindow, _("THE GAME IS NOT AVAILABLE"), _("OK"), nullptr, ICON_ERROR));
+					controller->mWindow->pushGui(new GuiMsgBox(controller->mWindow, _("IT IS NOT AVAILABLE"), _("OK"), nullptr, ICON_ERROR));
 					return;
 				}
 
@@ -1146,7 +1145,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 
 			auto failed = [window]
 			{
-				window->pushGui(new GuiMsgBox(window, (GameSession::runningIsApp() ? _("THE RUNNING APP DID NOT QUIT") : _("THE RUNNING GAME DID NOT QUIT")), _("OK"), nullptr, ICON_ERROR));
+				window->pushGui(new GuiMsgBox(window, _("IT COULD NOT BE CLOSED"), _("OK"), nullptr, ICON_ERROR));
 			};
 
 			if (!GameSession::quitThen(next, failed))
@@ -1300,7 +1299,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 
 	if (FileData::GetRunningGame() != nullptr)
 	{
-		mWindow->pushGui(new GuiMsgBox(mWindow, GameSession::runningIsApp() ? _("AN APP IS ALREADY RUNNING") : _("A GAME IS ALREADY RUNNING"), _("OK"), nullptr));
+		mWindow->pushGui(new GuiMsgBox(mWindow, _("CLOSE WHAT IS OPEN FIRST"), _("OK"), nullptr));
 		return;
 	}
 

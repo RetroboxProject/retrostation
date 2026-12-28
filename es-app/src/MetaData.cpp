@@ -30,81 +30,81 @@ void MetaDataList::initMetadata()
 {
 	MetaDataDecl gameDecls[] = 
 	{
-		// key,             type,                   default,            statistic,  name in GuiMetaDataEd,  prompt in GuiMetaDataEd
-		{ Name,             "name",        MD_STRING,              "",                 false,      _("Name"),                 _("this game's name"),			true },
-		{ Desc,             "desc",        MD_MULTILINE_STRING,    "",                 false,      _("Description"),          _("this game's description"),		true },
+		// key,             type,                   default,            statistic,  name in GuiMetaDataEd,  of folders too
+		{ Name,             "name",        MD_STRING,              "",                 false,      _("Name"),			true },
+		{ Desc,             "desc",        MD_MULTILINE_STRING,    "",                 false,      _("Description"),		true },
 
-		{ Genre,            "genre",       MD_STRING,              "",                 false,      _("Genre"),                _("enter game genre"),		false },
+		{ Genre,            "genre",       MD_STRING,              "",                 false,      _("Genre"),		false },
 
-		{ Tags,             "tags",        MD_STRING,              "",                 false,      _("Tags"),                 _("tags"),		true },
-		{ SortName,         "sortname",    MD_STRING,              "",                 false,      _("Sort name"),             _("enter game sort name"),	true },
+		{ Tags,             "tags",        MD_STRING,              "",                 false,      _("Tags"),		true },
+		{ SortName,         "sortname",    MD_STRING,              "",                 false,      _("Sort name"),	true },
 
 #if WIN32 && !_DEBUG
-		{ Emulator,         "emulator",    MD_LIST,				 "",                 false,       _("Emulator"),			 _("emulator"),					false },
-		{ Core,             "core",	      MD_LIST,				 "",                 false,       _("Core"),				 _("core"),						false },
+		{ Emulator,         "emulator",    MD_LIST,				 "",                 false,       _("Emulator"),					false },
+		{ Core,             "core",	      MD_LIST,				 "",                 false,       _("Core"),						false },
 #else
 		// Windows & recalbox gamelist.xml compatiblity -> Set as statistic to hide it from metadata editor
-		{ Emulator,         "emulator",    MD_LIST,				 "",                 true,        _("Emulator"),			 _("emulator"),					false },
-		{ Core,             "core",	     MD_LIST,				 "",                 true,        _("Core"),				 _("core"),						false },
+		{ Emulator,         "emulator",    MD_LIST,				 "",                 true,        _("Emulator"),					false },
+		{ Core,             "core",	     MD_LIST,				 "",                 true,        _("Core"),						false },
 #endif
 
-		{ Image,            "image",       MD_PATH,                "",                 false,      _("Image"),                _("enter path to image"),		 true },
-		{ Video,            "video",       MD_PATH,                "",                 false,      _("Video"),                _("enter path to video"),		 false },
-		{ Marquee,          "marquee",     MD_PATH,                "",                 false,      _("Logo"),                 _("enter path to logo"),	     true },
-		{ Thumbnail,        "thumbnail",   MD_PATH,                "",                 false,      _("Box"),				  _("enter path to box"),		 false },
-		{ Icon,             "icon",        MD_PATH,                "",                 false,      _("Icon"),                 _("enter path to icon"),		 true },
+		{ Image,            "image",       MD_PATH,                "",                 false,      _("Image"),		 true },
+		{ Video,            "video",       MD_PATH,                "",                 false,      _("Video"),		 false },
+		{ Marquee,          "marquee",     MD_PATH,                "",                 false,      _("Logo"),	     true },
+		{ Thumbnail,        "thumbnail",   MD_PATH,                "",                 false,      _("Box"),		 false },
+		{ Icon,             "icon",        MD_PATH,                "",                 false,      _("Icon"),		 true },
 
 		// Not serialized, not editable and not imported: their files are in the media folder of the frontend (a scrape puts them there)
-		{ FrontScreenshot,  "frontscreenshot", MD_PATH,            "",                 true,       _("Screenshot"),           _("enter path to screenshot"), false },
-		{ FrontMedia,       "frontmedia",  MD_PATH,                "",                 true,       _("Physical media"),       _("enter path to physical media"), false },
+		{ FrontScreenshot,  "frontscreenshot", MD_PATH,            "",                 true,       _("Screenshot"), false },
+		{ FrontMedia,       "frontmedia",  MD_PATH,                "",                 true,       _("Physical media"), false },
 
-		{ FanArt,           "fanart",      MD_PATH,                "",                 false,      _("Fan art"),              _("enter path to fan art"),	 true },
-		{ TitleShot,        "titleshot",   MD_PATH,                "",                 false,      _("Title shot"),           _("enter path to title shot"), true },
-		{ Manual,			"manual",	   MD_PATH,                "",                 false,      _("Manual"),               _("enter path to manual"),     true },
-		{ Magazine,			"magazine",	   MD_PATH,                "",                 false,      _("Magazine"),             _("enter path to magazine"),     true },
-		{ Map,			    "map",	       MD_PATH,                "",                 false,      _("Map"),                  _("enter path to map"),		 true },
-		{ Bezel,            "bezel",       MD_PATH,                "",                 false,      _("Bezel (16:9)"),         _("enter path to bezel (16:9)"),	 true },
+		{ FanArt,           "fanart",      MD_PATH,                "",                 false,      _("Fan art"),	 true },
+		{ TitleShot,        "titleshot",   MD_PATH,                "",                 false,      _("Title shot"), true },
+		{ Manual,			"manual",	   MD_PATH,                "",                 false,      _("Manual"),     true },
+		{ Magazine,			"magazine",	   MD_PATH,                "",                 false,      _("Magazine"),     true },
+		{ Map,			    "map",	       MD_PATH,                "",                 false,      _("Map"),		 true },
+		{ Bezel,            "bezel",       MD_PATH,                "",                 false,      _("Bezel (16:9)"),	 true },
 
 		// Non scrappable /editable medias
-		{ Cartridge,        "cartridge",   MD_PATH,                "",                 true,       _("Cartridge"),            _("enter path to cartridge"),  true },
-		{ BoxArt,			"boxart",	   MD_PATH,                "",                 true,       _("Alt BoxArt"),		      _("enter path to alt boxart"), true },
-		{ BoxBack,			"boxback",	   MD_PATH,                "",                 false,      _("Box backside"),		  _("enter path to box background"), true },
-		{ Wheel,			"wheel",	   MD_PATH,                "",                 true,       _("Wheel"),		          _("enter path to wheel"),      true },
-		{ Mix,			    "mix",	       MD_PATH,                "",                 true,       _("Mix"),                  _("enter path to mix"),		 true },
+		{ Cartridge,        "cartridge",   MD_PATH,                "",                 true,       _("Cartridge"),  true },
+		{ BoxArt,			"boxart",	   MD_PATH,                "",                 true,       _("Alt BoxArt"), true },
+		{ BoxBack,			"boxback",	   MD_PATH,                "",                 false,      _("Box backside"), true },
+		{ Wheel,			"wheel",	   MD_PATH,                "",                 true,       _("Wheel"),      true },
+		{ Mix,			    "mix",	       MD_PATH,                "",                 true,       _("Mix"),		 true },
 		
-		{ Rating,           "rating",      MD_RATING,              "0.000000",         false,      _("Rating"),               _("enter rating"),			false },
-		{ ReleaseDate,      "releasedate", MD_DATE,                "not-a-date-time",  false,      _("Release date"),         _("enter release date"),		false },
-		{ Developer,        "developer",   MD_STRING,              "",                 false,      _("Developer"),            _("this game's developer"),	false },
-		{ Publisher,        "publisher",   MD_STRING,              "",                 false,      _("Publisher"),            _("this game's publisher"),	false },
+		{ Rating,           "rating",      MD_RATING,              "0.000000",         false,      _("Rating"),			false },
+		{ ReleaseDate,      "releasedate", MD_DATE,                "not-a-date-time",  false,      _("Release date"),		false },
+		{ Developer,        "developer",   MD_STRING,              "",                 false,      _("Developer"),	false },
+		{ Publisher,        "publisher",   MD_STRING,              "",                 false,      _("Publisher"),	false },
 
-		{ Family,           "family",      MD_STRING,              "",                 false,      _("Game family"),		  _("this game's game family"),		false },
+		{ Family,           "family",      MD_STRING,              "",                 false,      _("Game family"),		false },
 
 		// GenreIds is not serialized
-		{ GenreIds,         "genres",      MD_STRING,              "",                 false,      _("Genres"),				  _("enter game genres"),		false },
+		{ GenreIds,         "genres",      MD_STRING,              "",                 false,      _("Genres"),		false },
 
-		{ ArcadeSystemName, "arcadesystemname",  MD_STRING,        "",                 false,      _("Arcade system"),        _("this game's arcade system"), false },
+		{ ArcadeSystemName, "arcadesystemname",  MD_STRING,        "",                 false,      _("Arcade system"), false },
 
-		{ Players,          "players",     MD_STRING,              "",                false,       _("Players"),              _("this game's number of players"),	false },
-		{ Favorite,         "favorite",    MD_BOOL,                "false",            false,      _("Favorite"),             _("enter favorite"),			false },
-		{ Hidden,           "hidden",      MD_BOOL,                "false",            false,      _("Hidden"),               _("enter hidden"),			true },
-		{ KidGame,          "kidgame",     MD_BOOL,                "false",            false,      _("Kidgame"),              _("enter kidgame"),			false },
-		{ PlayCount,        "playcount",   MD_INT,                 "0",                true,       _("Play count"),           _("enter number of times played"), false },
-		{ LastPlayed,       "lastplayed",  MD_TIME,                "0",                true,       _("Last played"),          _("enter last played date"), false },
+		{ Players,          "players",     MD_STRING,              "",                false,       _("Players"),	false },
+		{ Favorite,         "favorite",    MD_BOOL,                "false",            false,      _("Favorite"),			false },
+		{ Hidden,           "hidden",      MD_BOOL,                "false",            false,      _("Hidden"),			true },
+		{ KidGame,          "kidgame",     MD_BOOL,                "false",            false,      _("Kidgame"),			false },
+		{ PlayCount,        "playcount",   MD_INT,                 "0",                true,       _("Play count"), false },
+		{ LastPlayed,       "lastplayed",  MD_TIME,                "0",                true,       _("Last played"), false },
 
-		{ Crc32,            "crc32",       MD_STRING,              "",                 true,       _("CRC32"),                _("CRC32 checksum"),			false },
-		{ Md5,              "md5",		   MD_STRING,              "",                 true,       _("MD5"),                  _("MD5 checksum"),			false },
+		{ Crc32,            "crc32",       MD_STRING,              "",                 true,       _("CRC32"),			false },
+		{ Md5,              "md5",		   MD_STRING,              "",                 true,       _("MD5"),			false },
 
-		{ GameTime,         "gametime",    MD_INT,                 "0",                true,       _("Game time"),            _("how long the game has been played in total (seconds)"), false },
+		{ GameTime,         "gametime",    MD_INT,                 "0",                true,       _("Game time"), false },
 
-		{ Language,         "lang",        MD_STRING,              "",                 false,      _("Languages"),            _("this game's languages"),				false },
-		{ Region,           "region",      MD_STRING,              "",                 false,      _("Region"),               _("this game's region"),					false },
+		{ Language,         "lang",        MD_STRING,              "",                 false,      _("Languages"),				false },
+		{ Region,           "region",      MD_STRING,              "",                 false,      _("Region"),					false },
 
-		{ CheevosHash,      "cheevosHash", MD_STRING,              "",                 true,       _("Cheevos Hash"),          _("Cheevos checksum"),	    false },
-		{ CheevosId,        "cheevosId",   MD_INT,                 "",				   true,       _("Cheevos Game ID"),       _("Cheevos Game ID"),		false },
+		{ CheevosHash,      "cheevosHash", MD_STRING,              "",                 true,       _("Cheevos Hash"),	    false },
+		{ CheevosId,        "cheevosId",   MD_INT,                 "",				   true,       _("Cheevos Game ID"),		false },
 
-		{ ScraperId,        "id",		   MD_INT,                 "",				   true,       _("Screenscraper Game ID"), _("Screenscraper Game ID"),	false, true },
+		{ ScraperId,        "id",		   MD_INT,                 "",				   true,       _("Screenscraper Game ID"),	false, true },
 
-		{ MultiDisk,        "multidisk",   MD_STRING,              "",				   true,       _("Multi-disk"),             _("Multi-disk"),	false }
+		{ MultiDisk,        "multidisk",   MD_STRING,              "",				   true,       _("Multi-disk"),	false }
 	};
 	
 	mMetaDataDecls = std::vector<MetaDataDecl>(gameDecls, gameDecls + sizeof(gameDecls) / sizeof(gameDecls[0]));

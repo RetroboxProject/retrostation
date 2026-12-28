@@ -382,19 +382,14 @@ msgstr "СПОДОБАЛОСЬ"
 msgid "DISLIKED"
 msgstr "НЕ СПОДОБАЛОСЬ"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -427,20 +422,11 @@ msgstr ""
 msgid "Name"
 msgstr "Назва"
 
-msgid "this game's name"
-msgstr "назва цієї гри"
-
 msgid "Description"
 msgstr "Опис"
 
-msgid "this game's description"
-msgstr "опис цієї гри"
-
 msgid "Genre"
 msgstr "Жанр"
-
-msgid "enter game genre"
-msgstr "введіть жанр гри"
 
 msgid "Tags"
 msgstr "Теги"
@@ -450,9 +436,6 @@ msgstr "теги"
 
 msgid "Sort name"
 msgstr "Назва для сортування"
-
-msgid "enter game sort name"
-msgstr "введіть назву гри для сортування"
 
 msgid "Emulator"
 msgstr "Емулятор"
@@ -469,224 +452,113 @@ msgstr "ядро"
 msgid "Image"
 msgstr "Зображення"
 
-msgid "enter path to image"
-msgstr "введіть шлях до зображення"
-
 msgid "Video"
 msgstr "Відео"
-
-msgid "enter path to video"
-msgstr "введіть шлях до відео"
 
 msgid "Logo"
 msgstr "Логотип"
 
-msgid "enter path to logo"
-msgstr "введіть шлях до логотипу"
-
 msgid "Box"
 msgstr "Коробка"
 
-msgid "enter path to box"
-msgstr "введіть шлях до коробки"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Фанатський арт"
 
-msgid "enter path to fan art"
-msgstr "введіть шлях до фанатського арту"
-
 msgid "Title shot"
 msgstr "Титульний кадр"
-
-msgid "enter path to title shot"
-msgstr "введіть шлях до титульного кадру"
 
 msgid "Manual"
 msgstr "Посібник"
 
-msgid "enter path to manual"
-msgstr "введіть шлях до посібника"
-
 msgid "Magazine"
 msgstr "Журнал"
-
-msgid "enter path to magazine"
-msgstr "введіть шлях до журналу"
 
 msgid "Map"
 msgstr "Карта"
 
-msgid "enter path to map"
-msgstr "введіть шлях до карти"
-
 msgid "Bezel (16:9)"
 msgstr "Безель (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "введіть шлях до безеля (16:9)"
 
 msgid "Cartridge"
 msgstr "Картридж"
 
-msgid "enter path to cartridge"
-msgstr "введіть шлях до картриджа"
-
 msgid "Alt BoxArt"
 msgstr "Альтернативна обкладинка"
-
-msgid "enter path to alt boxart"
-msgstr "введіть шлях до альтернативної обкладинки"
 
 msgid "Box backside"
 msgstr "Задня сторона коробки"
 
-msgid "enter path to box background"
-msgstr "введіть шлях до заднього фону коробки"
-
 msgid "Wheel"
 msgstr "Wheel"
-
-msgid "enter path to wheel"
-msgstr "введіть шлях до wheel"
 
 msgid "Mix"
 msgstr "Mix"
 
-msgid "enter path to mix"
-msgstr "введіть шлях до mix"
-
 msgid "Rating"
 msgstr "Рейтинг"
-
-msgid "enter rating"
-msgstr "введіть рейтинг"
 
 msgid "Release date"
 msgstr "Дата випуску"
 
-msgid "enter release date"
-msgstr "введіть дату випуску"
-
 msgid "Developer"
 msgstr "Розробник"
-
-msgid "this game's developer"
-msgstr "розробник цієї гри"
 
 msgid "Publisher"
 msgstr "Видавець"
 
-msgid "this game's publisher"
-msgstr "видавець цієї гри"
-
 msgid "Game family"
 msgstr "Сімейство ігор"
-
-msgid "this game's game family"
-msgstr "сімейство цієї гри"
 
 msgid "Genres"
 msgstr "Жанри"
 
-msgid "enter game genres"
-msgstr "введіть жанри гри"
-
 msgid "Arcade system"
 msgstr "Аркадна система"
-
-msgid "this game's arcade system"
-msgstr "аркадна система цієї гри"
 
 msgid "Players"
 msgstr "Гравці"
 
-msgid "this game's number of players"
-msgstr "кількість гравців цієї гри"
-
 msgid "Favorite"
 msgstr "Улюблене"
-
-msgid "enter favorite"
-msgstr "введіть улюблене"
 
 msgid "Hidden"
 msgstr "Приховано"
 
-msgid "enter hidden"
-msgstr "введіть прихованість"
-
 msgid "Kidgame"
 msgstr "Дитяча гра"
-
-msgid "enter kidgame"
-msgstr "введіть значення «дитяча гра»"
 
 msgid "Play count"
 msgstr "Кількість запусків"
 
-msgid "enter number of times played"
-msgstr "введіть кількість запусків"
-
 msgid "Last played"
 msgstr "Востаннє грали"
-
-msgid "enter last played date"
-msgstr "введіть дату останнього запуску"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Контрольна сума Crc32"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "Контрольна сума Md5"
 
 msgid "Game time"
 msgstr "Час гри"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "скільки загалом часу в цю гру грали (секунди)"
-
 msgid "Languages"
 msgstr "Мови"
-
-msgid "this game's languages"
-msgstr "мови цієї гри"
 
 msgid "Region"
 msgstr "Регіон"
 
-msgid "this game's region"
-msgstr "регіон цієї гри"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Контрольна сума Cheevos"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Game ID"
@@ -1817,9 +1689,6 @@ msgstr "БАТЬКІВСЬКА ТЕКА"
 msgid "SCREENSHOTS FOLDER"
 msgstr "ТЕКА СКРІНШОТІВ"
 
-msgid "GAME MEDIA"
-msgstr "МЕДІА ГРИ"
-
 msgid "VIEW GAME MANUAL"
 msgstr "ПЕРЕГЛЯНУТИ ПОСІБНИК ДО ГРИ"
 
@@ -1847,37 +1716,15 @@ msgstr "ПЕРЕГЛЯНУТИ ДОСЯГНЕННЯ ЦІЄЇ ГРИ"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ВИДАЛИТИ ЕЛЕМЕНТ"
-
-msgid "DELETE GAME"
-msgstr "ВИДАЛИТИ ГРУ"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Це видалить самі файли гри!\n"
-"Ви впевнені?"
 
 msgid "APP"
 msgstr ""
@@ -1980,9 +1827,6 @@ msgstr "СКРЕЙПИТИ"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "РЕДАГУВАТИ МЕТАДАНІ ТЕКИ"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "РЕДАГУВАТИ МЕТАДАНІ ЦІЄЇ ГРИ"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2666,7 +2510,7 @@ msgstr "максимум 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3043,8 +2887,8 @@ msgstr "ПОРУЧ"
 msgid "INTERNAL RESOLUTION"
 msgstr "ВНУТРІШНЯ РОЗДІЛЬНА ЗДАТНІСТЬ"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "ЗАПУСКАТИ ЦЮ ГРУ ПРИ СТАРТІ"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3407,8 +3251,8 @@ msgstr "ВИКОРИСТОВУВАТИ OMX PLAYER (АПАРАТНЕ ПРИСКО
 msgid "TOOLS"
 msgstr "ІНСТРУМЕНТИ"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "БІЛЬШЕ НЕ ЗАПУСКАТИ ЦЮ ГРУ ПРИ СТАРТІ"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "УВІМКНУТИ ПУБЛІЧНИЙ ДОСТУП ДО ВЕБ-API"
@@ -4311,7 +4155,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5125,10 +4969,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5283,7 +5127,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5397,19 +5241,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "УЛЮБЛЕНЕ"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5741,19 +5576,11 @@ msgstr "Дитячий"
 msgid "Basic"
 msgstr "Базовий"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

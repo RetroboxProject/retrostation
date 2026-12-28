@@ -390,20 +390,15 @@ msgstr "AGRADAT"
 msgid "DISLIKED"
 msgstr "NO AGRADAT"
 
-msgid "CLOSING PREVIOUS GAME..."
-msgstr "TANCANT EL JOC ANTERIOR..."
+msgid "CLOSING..."
+msgstr "TANCANT..."
 
-msgid "CLOSING GAME..."
-msgstr "TANCANT EL JOC..."
+msgid "IT COULD NOT BE CLOSED"
+msgstr "NO S'HA POGUT TANCAR"
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "EL JOC OBERT NO S'HA TANCAT"
-
-msgid "Close the running app?"
-msgstr "Vols tancar l'aplicació oberta?"
-
-msgid "Close the running game?"
-msgstr "Vols tancar el joc obert?"
+#, c-format
+msgid "Close %s?"
+msgstr "Vols tancar %s?"
 
 msgid "YES"
 msgstr "SÍ"
@@ -435,20 +430,11 @@ msgstr "Cap sistema té jocs: comprova les carpetes de la llista de sistemes"
 msgid "Name"
 msgstr "Nom"
 
-msgid "this game's name"
-msgstr "nom del joc"
-
 msgid "Description"
 msgstr "Descripció"
 
-msgid "this game's description"
-msgstr "descripció del joc"
-
 msgid "Genre"
 msgstr "Gènere"
-
-msgid "enter game genre"
-msgstr "escriu el gènere"
 
 msgid "Tags"
 msgstr "Etiquetes"
@@ -458,9 +444,6 @@ msgstr "etiquetes"
 
 msgid "Sort name"
 msgstr "Nom d’ordenació"
-
-msgid "enter game sort name"
-msgstr "introduïr nom d’ordenació de joc"
 
 msgid "Emulator"
 msgstr "Emulador"
@@ -477,224 +460,113 @@ msgstr "nucli"
 msgid "Image"
 msgstr "Imatge"
 
-msgid "enter path to image"
-msgstr "introdueix la ruta de la imatge"
-
 msgid "Video"
 msgstr "Vídeo"
-
-msgid "enter path to video"
-msgstr "introdueix la ruta del video"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "introdueix la ruta del logo"
-
 msgid "Box"
 msgstr "Capsa"
-
-msgid "enter path to box"
-msgstr "introdueix la ruta de la capsa"
 
 msgid "Icon"
 msgstr "Icona"
 
-msgid "enter path to icon"
-msgstr "escriu la ruta de la icona"
-
 msgid "Screenshot"
 msgstr "Captura"
-
-msgid "enter path to screenshot"
-msgstr "escriu la ruta de la captura"
 
 msgid "Physical media"
 msgstr "Suport físic"
 
-msgid "enter path to physical media"
-msgstr "escriu la ruta del suport físic"
-
 msgid "Fan art"
 msgstr "Fan art"
-
-msgid "enter path to fan art"
-msgstr "introdueix la ruta del fanart"
 
 msgid "Title shot"
 msgstr "Captura del títol"
 
-msgid "enter path to title shot"
-msgstr "introdueix la ruta de la captura del títol"
-
 msgid "Manual"
 msgstr "Manual"
-
-msgid "enter path to manual"
-msgstr "introdueix la ruta del manual"
 
 msgid "Magazine"
 msgstr "Magazine"
 
-msgid "enter path to magazine"
-msgstr "introdueix la ruta del magazine"
-
 msgid "Map"
 msgstr "Mapa"
-
-msgid "enter path to map"
-msgstr "introdueix la ruta del mapa"
 
 msgid "Bezel (16:9)"
 msgstr "Motllura (16:9)"
 
-msgid "enter path to bezel (16:9)"
-msgstr "introduir ruta a la motllura (16:9)"
-
 msgid "Cartridge"
 msgstr "Cartutx"
-
-msgid "enter path to cartridge"
-msgstr "introdueix la ruta del cartutx"
 
 msgid "Alt BoxArt"
 msgstr "Capsa alternativa"
 
-msgid "enter path to alt boxart"
-msgstr "introdueix la ruta de la capsa alternativa"
-
 msgid "Box backside"
 msgstr "Part posterior de la capsa"
-
-msgid "enter path to box background"
-msgstr "introdueix la ruta de la part posterior de la capsa"
 
 msgid "Wheel"
 msgstr "Wheel"
 
-msgid "enter path to wheel"
-msgstr "introdueix la ruta del wheel"
-
 msgid "Mix"
 msgstr "Mix"
-
-msgid "enter path to mix"
-msgstr "introdueix la ruta del mix"
 
 msgid "Rating"
 msgstr "Valoració"
 
-msgid "enter rating"
-msgstr "escriu la valoració"
-
 msgid "Release date"
 msgstr "Data de publicació"
-
-msgid "enter release date"
-msgstr "escriu la data de publicació"
 
 msgid "Developer"
 msgstr "Desenvolupador"
 
-msgid "this game's developer"
-msgstr "desenvolupador del joc"
-
 msgid "Publisher"
 msgstr "Distribuïdor"
-
-msgid "this game's publisher"
-msgstr "distribuïdor del joc"
 
 msgid "Game family"
 msgstr "Família de joc"
 
-msgid "this game's game family"
-msgstr "família de joc del joc"
-
 msgid "Genres"
 msgstr "Gèneres"
-
-msgid "enter game genres"
-msgstr "introdueix els gèneres del joc"
 
 msgid "Arcade system"
 msgstr "Sistema arcade"
 
-msgid "this game's arcade system"
-msgstr "sistema arcade del joc"
-
 msgid "Players"
 msgstr "Jugadors"
-
-msgid "this game's number of players"
-msgstr "nombre de jugadors del joc"
 
 msgid "Favorite"
 msgstr "Preferit"
 
-msgid "enter favorite"
-msgstr "escriu el preferit"
-
 msgid "Hidden"
 msgstr "Ocult"
-
-msgid "enter hidden"
-msgstr "marcar com ocult"
 
 msgid "Kidgame"
 msgstr "Per a nens"
 
-msgid "enter kidgame"
-msgstr "marcar com a joc per a nens"
-
 msgid "Play count"
 msgstr "Contador de jugades"
-
-msgid "enter number of times played"
-msgstr "escriu el nombre de vegades que s'ha jugat"
 
 msgid "Last played"
 msgstr "Jugat per últim cop"
 
-msgid "enter last played date"
-msgstr "escriu quan vas jugar per última vegada"
-
 msgid "CRC32"
 msgstr "Crc32"
-
-msgid "CRC32 checksum"
-msgstr "Validació de CRC32"
 
 msgid "MD5"
 msgstr "Md5"
 
-msgid "MD5 checksum"
-msgstr "Validació de MD5"
-
 msgid "Game time"
 msgstr "Temps jugat"
-
-msgid "how long the game has been played in total (seconds)"
-msgstr "temps que has jugat en total (SEGONS)"
 
 msgid "Languages"
 msgstr "Idiomes"
 
-msgid "this game's languages"
-msgstr "idiomes del joc"
-
 msgid "Region"
 msgstr "Regió"
 
-msgid "this game's region"
-msgstr "regió del joc"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos checksum"
 
 msgid "Cheevos Game ID"
 msgstr "ID de joc cheevos"
@@ -1840,9 +1712,6 @@ msgstr "CARPETA PRINCIPAL"
 msgid "SCREENSHOTS FOLDER"
 msgstr "CARPETA DE CAPTURES DE PANTALLA"
 
-msgid "GAME MEDIA"
-msgstr "CONTINGUTS DE JOC"
-
 msgid "VIEW GAME MANUAL"
 msgstr "VEURE MANUAL DEL JOC"
 
@@ -1870,21 +1739,6 @@ msgstr "VEURE ELS TROFEUS DEL JOC"
 msgid "TAKE OUT OF THE GAMES"
 msgstr "TREURE DELS JOCS"
 
-msgid "DELETE APP"
-msgstr "ESBORRAR APLICACIÓ"
-
-msgid "DELETE ITEM"
-msgstr "ESBORRAR ELEMENT"
-
-msgid "DELETE GAME"
-msgstr "ESBORRAR JOC"
-
-msgid "THIS APP IS RUNNING"
-msgstr "AQUESTA APLICACIÓ ÉS OBERTA"
-
-msgid "THIS GAME IS RUNNING"
-msgstr "AQUEST JOC ÉS OBERT"
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
@@ -1893,18 +1747,11 @@ msgstr ""
 "No es desinstal·la."
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-"S'esborraran l'aplicació i les seves imatges!\n"
+"S'esborraran els seus fitxers!\n"
 "N'estàs segur?"
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Això eliminarà l’arxiu(s) del joc actual!\n"
-"Estàs segur?"
 
 msgid "APP"
 msgstr "APLICACIÓ"
@@ -2007,9 +1854,6 @@ msgstr "OBTENIR INFORMACIÓ"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITAR LA CARPETA DE METADADES"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "EDITAR LES METADADES DEL JOC"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr "EMULADOR I OPCIONS"
@@ -2698,8 +2542,8 @@ msgstr "màxim 640x480"
 msgid "ANDROID SETTINGS"
 msgstr "AJUSTOS D'ANDROID"
 
-msgid "OPEN GAME"
-msgstr "JOC OBERT"
+msgid "NOW OPEN"
+msgstr "OBERT ARA"
 
 msgid "GAME SETTINGS"
 msgstr "AJUSTOS DE JOC"
@@ -3076,8 +2920,8 @@ msgstr "CANTÓ A CANTÓ"
 msgid "INTERNAL RESOLUTION"
 msgstr "RESOLUCIÓ INTERNA"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
+msgid "LAUNCH AT STARTUP"
+msgstr "INICIAR EN ARRENCAR EL SISTEMA"
 
 msgid "Runner"
 msgstr "Runner"
@@ -3444,8 +3288,8 @@ msgstr "USAR REPRODUCTOR OMX (ACCELERAT PER MAQUINARI)"
 msgid "TOOLS"
 msgstr "EINES"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "NO INICIAR AQUEST JOC EN INICIAR EL SISTEMA"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr "NO INICIAR EN ARRENCAR EL SISTEMA"
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "HABILITAR L'ACCÉS WEB A L'API PÚBLICA"
@@ -4370,8 +4214,8 @@ msgstr "NO S'HA POGUT DESCONNECTAR."
 msgid "COULD NOT FORGET '%s'."
 msgstr "NO S'HA POGUT OBLIDAR '%s'."
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NO DISPONIBLE AMB UN JOC OBERT"
+msgid "CLOSE WHAT IS OPEN FIRST"
+msgstr "TANCA ABANS EL QUE TENS OBERT"
 
 msgid "PLAYER ASSIGNMENTS"
 msgstr "ASSIGNACIONS DE JUGADOR"
@@ -5196,11 +5040,11 @@ msgstr "CERCANT"
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr "Falta la clau d'API de SteamGridDB. Posa-la a Scraper -> Comptes."
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr "NO HI HA CAP JOC A STEAMGRIDDB PER A"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
+msgstr "NO HI HA RES A STEAMGRIDDB PER A"
 
-msgid "SELECT THE GAME"
-msgstr "TRIA EL JOC"
+msgid "WHICH ONE IS IT?"
+msgstr "QUIN ÉS?"
 
 msgid "Nothing to scrape: choose a source for at least one resource"
 msgstr "No hi ha res per obtenir: tria una font per a almenys un recurs"
@@ -5356,8 +5200,8 @@ msgstr "Els canvis no s'han aplicat"
 msgid "This menu has nothing to set from here."
 msgstr "Aquest menú no té res per ajustar des d'aquí."
 
-msgid "The emulator of this game is unknown, so it can't be updated."
-msgstr "No se sap quin emulador fa servir aquest joc, i no es pot actualitzar."
+msgid "Its emulator is unknown, so it can't be updated."
+msgstr "No se sap quin emulador fa servir, i no es pot actualitzar."
 
 msgid "Retrobox could not be asked about this emulator."
 msgstr "No s'ha pogut preguntar a Retrobox per aquest emulador."
@@ -5470,20 +5314,11 @@ msgstr "ANAR A LA DATA"
 msgid "RESUME"
 msgstr "REPRENDRE"
 
-msgid "CLOSE APP"
-msgstr "TANCAR APLICACIÓ"
-
-msgid "CLOSE GAME"
-msgstr "TANCAR JOC"
-
 msgid "FAVORITE"
 msgstr "FAVORIT"
 
 msgid "ACHIEVEMENTS"
 msgstr "ASSOLIMENTS"
-
-msgid "RETURN TO THE APP"
-msgstr "TORNAR A L'APLICACIÓ"
 
 msgid "SCROLL TEXT"
 msgstr "DESPLAÇAR TEXT"
@@ -5813,20 +5648,12 @@ msgstr "Per a nens"
 msgid "Basic"
 msgstr "Bàsic"
 
-msgid "AN APP IS ALREADY RUNNING"
-msgstr "JA HI HA UNA APLICACIÓ OBERTA"
+#, c-format
+msgid "Close %s and start %s?"
+msgstr "Vols tancar %s i obrir %s?"
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr "JA HI HA UN JOC OBERT"
-
-msgid "Quit it and start the new one?"
-msgstr "Vols tancar-lo i obrir el nou?"
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr "EL JOC NO ESTÀ DISPONIBLE"
-
-msgid "THE RUNNING APP DID NOT QUIT"
-msgstr "L'APLICACIÓ OBERTA NO S'HA TANCAT"
+msgid "IT IS NOT AVAILABLE"
+msgstr "NO ESTÀ DISPONIBLE"
 
 msgid ""
 "Warning: the emulator/core currently set does not support this game's file "

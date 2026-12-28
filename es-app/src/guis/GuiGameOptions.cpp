@@ -40,8 +40,6 @@
 
 GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(window, game->getName()), mReloadAll(false)
 {
-	mHasAdvancedGameOptions = false;
-
 	mGame = game;
 	mSystem = game->getSystem();
 
@@ -90,7 +88,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 	if (hasManual || hasMap || hasCheevos || hasMagazine || hasVideo || hasAlternateMedias)
 	{
-		mMenu.addGroup(_("GAME MEDIA"));
+		mMenu.addGroup(_("MEDIA"));
 
 		if (hasManual)
 		{
@@ -177,12 +175,12 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		if (!UIModeController::getInstance()->isUIModeFull() || isInstalledApp)
 			return;
 
-		mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : isApp ? _("DELETE APP") : isImageViewer ? _("DELETE ITEM") : _("DELETE GAME"), false, [this, game, isApp, isMarkedApp]
+		mMenu.addEntry(isMarkedApp ? _("TAKE OUT OF THE GAMES") : _("DELETE"), false, [this, game, isMarkedApp]
 		{
 			if (warnIfRunning(game))
 				return;
 
-			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : isApp ? _("This will delete the app and its pictures!\nAre you sure?") : _("This will delete the actual game file(s)!\nAre you sure?"), _("YES"),
+			mWindow->pushGui(new GuiMsgBox(mWindow, isMarkedApp ? _("The app will stop being a game and go back to the drawer.\nIt is not uninstalled.") : _("This will delete its files!\nAre you sure?"), _("YES"),
 				[this, game]
 			{
 				deleteGame(game);
@@ -232,7 +230,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 
 	if (game->getType() == GAME)
 	{
-		mMenu.addGroup(isApp ? _("APP") : _("GAME"));
+		mMenu.addGroup(isApp ? _("APP") : isImageViewer ? _("SCREENSHOT") : _("GAME"));
 
 		if (hasInfo)
 		{
@@ -528,12 +526,12 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		if (game->getType() == FOLDER)
 			mMenu.addEntry(_("EDIT FOLDER METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-fill.svg");
 		else
-			mMenu.addEntry(_("EDIT THIS GAME'S METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-fill.svg");
+			mMenu.addEntry(_("EDIT METADATA"), false, std::bind(&GuiGameOptions::openMetaDataEd, this), ":/icons/edit-fill.svg");
 
 		if (game->getType() != FOLDER && game->getSourceFileData()->getSystem()->hasConfiguration())
 		{
-			mHasAdvancedGameOptions = true;
-			mMenu.addEntry(_("EMULATOR AND OPTIONS"), false, [this, game]
+			mRunnerOptions = isApp ? _("RUNNER OPTIONS") : _("EMULATOR AND OPTIONS");
+			mMenu.addEntry(mRunnerOptions, false, [this, game]
 			{
 				GuiMenu::popGameConfigurationGui(mWindow, game);
 				close();
@@ -637,7 +635,7 @@ bool GuiGameOptions::warnIfRunning(FileData* file)
 	if (!GameSession::isRunningGame(file))
 		return false;
 
-	mWindow->pushGui(new GuiMsgBox(mWindow, GameSession::runningIsApp() ? _("THIS APP IS RUNNING") : _("THIS GAME IS RUNNING"), _("OK"), nullptr));
+	mWindow->pushGui(new GuiMsgBox(mWindow, _("CLOSE WHAT IS OPEN FIRST"), _("OK"), nullptr));
 	return true;
 }
 
@@ -727,7 +725,7 @@ void GuiGameOptions::openMetaDataEd()
 
 bool GuiGameOptions::input(InputConfig* config, Input input)
 {
-	if (mHasAdvancedGameOptions && config->isMappedTo("x", input) && input.value)
+	if (!mRunnerOptions.empty() && config->isMappedTo("x", input) && input.value)
 	{
 		GuiMenu::popGameConfigurationGui(mWindow, mGame);
 		close();
@@ -741,8 +739,8 @@ std::vector<HelpPrompt> GuiGameOptions::getHelpPrompts()
 {
 	auto prompts = GuiSideMenu::getHelpPrompts();
 
-	if (mHasAdvancedGameOptions)
-		prompts.push_back(HelpPrompt("x", _("EMULATOR AND OPTIONS")));
+	if (!mRunnerOptions.empty())
+		prompts.push_back(HelpPrompt("x", mRunnerOptions));
 
 	return prompts;
 }

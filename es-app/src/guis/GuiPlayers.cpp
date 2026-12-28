@@ -29,7 +29,7 @@ void GuiPlayers::open(Window* window)
 {
 	// (the game that is open keeps the order that it was launched with)
 	if (GameSession::isActive())
-		window->displayNotificationMessage(_("NOT AVAILABLE WHILE A GAME IS RUNNING"));
+		window->displayNotificationMessage(_("CLOSE WHAT IS OPEN FIRST"));
 	else
 		window->pushGui(new GuiPlayers(window));
 }

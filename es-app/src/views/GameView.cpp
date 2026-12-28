@@ -624,7 +624,7 @@ void GameView::editMetadata()
 // The options of the view: what the metadata editor is, as it is in the game lists
 void GameView::openOptions()
 {
-	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW PLAYING"), "", nullptr, true);
+	auto s = new GuiSettings(mWindow, mInfo ? _("INFO") : _("NOW OPEN"), "", nullptr, true);
 
 	if (mGame != nullptr)
 		s->addEntry(_("EDIT METADATA"), false, [this, s]
@@ -635,7 +635,7 @@ void GameView::openOptions()
 		}, ":/icons/edit-fill.svg");
 
 	if (!mInfo || isOpenGame())
-		s->addEntry(GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME"), false, [this, s]
+		s->addEntry(_("CLOSE"), false, [this, s]
 		{
 			GameView* self = this;
 			s->close();
@@ -815,13 +815,13 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	else if (mFocus == Focus::Icons)
 		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 1 ? _("FAVORITE") : mIcon == 2 ? _("ACHIEVEMENTS") : _("MANUAL")));
 	else
-		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : (GameSession::runningIsApp() ? _("RETURN TO THE APP") : _("RESUME"))));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : _("RESUME")));
 
 	if (descriptionMax() > 0)
 		prompts.push_back(HelpPrompt("lr", _("SCROLL TEXT")));
 
 	if (!mInfo || isOpenGame())
-		prompts.push_back(HelpPrompt("x", GameSession::runningIsApp() ? _("CLOSE APP") : _("CLOSE GAME")));
+		prompts.push_back(HelpPrompt("x", _("CLOSE")));
 
 	prompts.push_back(HelpPrompt(BUTTON_BACK, mInfo ? _("BACK") : _("HOME")));
 

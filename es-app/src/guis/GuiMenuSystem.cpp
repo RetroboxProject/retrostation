@@ -520,7 +520,7 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 		std::string gamelabel = SystemConf::getInstance()->get("global.bootgame.path");
 		gamelabel = Utils::FileSystem::getStem(gamelabel) + " [" + Utils::FileSystem::getStem(Utils::FileSystem::getParent(gamelabel)) + "]";
 
-		s->addWithDescription(_("STOP LAUNCHING THIS GAME AT STARTUP"), gamelabel, nullptr, [s]
+		s->addWithDescription(_("DO NOT LAUNCH AT STARTUP"), gamelabel, nullptr, [s]
 		{
 			SystemConf::getInstance()->set("global.bootgame.path", "");
 			SystemConf::getInstance()->set("global.bootgame.cmd", "");

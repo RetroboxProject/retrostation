@@ -381,19 +381,14 @@ msgstr ""
 msgid "DISLIKED"
 msgstr ""
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -426,20 +421,11 @@ msgstr ""
 msgid "Name"
 msgstr "名稱"
 
-msgid "this game's name"
-msgstr "這個遊戲的名稱"
-
 msgid "Description"
 msgstr "簡介"
 
-msgid "this game's description"
-msgstr "這個遊戲的簡介"
-
 msgid "Genre"
 msgstr "類型"
-
-msgid "enter game genre"
-msgstr "輸入遊戲類型"
 
 msgid "Tags"
 msgstr ""
@@ -448,9 +434,6 @@ msgid "tags"
 msgstr ""
 
 msgid "Sort name"
-msgstr ""
-
-msgid "enter game sort name"
 msgstr ""
 
 msgid "Emulator"
@@ -468,224 +451,113 @@ msgstr "核心"
 msgid "Image"
 msgstr "圖片"
 
-msgid "enter path to image"
-msgstr "輸入圖片的路徑"
-
 msgid "Video"
 msgstr "影片"
-
-msgid "enter path to video"
-msgstr "輸入影片的路徑"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "輸入 Logo 路徑"
-
 msgid "Box"
 msgstr "包裝盒"
 
-msgid "enter path to box"
-msgstr "輸入包裝盒路徑"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "粉絲繪圖"
 
-msgid "enter path to fan art"
-msgstr "輸入粉絲繪圖路徑"
-
 msgid "Title shot"
 msgstr "標題畫面"
-
-msgid "enter path to title shot"
-msgstr "輸入標題畫面路徑"
 
 msgid "Manual"
 msgstr "使用手冊"
 
-msgid "enter path to manual"
-msgstr "輸入使用手冊路徑"
-
 msgid "Magazine"
 msgstr "雜誌"
-
-msgid "enter path to magazine"
-msgstr "輸入雜誌路徑"
 
 msgid "Map"
 msgstr "地圖"
 
-msgid "enter path to map"
-msgstr "輸入地圖路徑"
-
 msgid "Bezel (16:9)"
 msgstr "框體 (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "輸入框體的路徑 (16:9)"
 
 msgid "Cartridge"
 msgstr "卡匣"
 
-msgid "enter path to cartridge"
-msgstr "輸入卡匣路徑"
-
 msgid "Alt BoxArt"
 msgstr "替選包裝盒封面"
-
-msgid "enter path to alt boxart"
-msgstr "輸入替選包裝盒封面路徑"
 
 msgid "Box backside"
 msgstr "包裝盒背面"
 
-msgid "enter path to box background"
-msgstr "輸入包裝盒背景路徑"
-
 msgid "Wheel"
 msgstr "商標"
-
-msgid "enter path to wheel"
-msgstr "輸入商標路徑"
 
 msgid "Mix"
 msgstr "混合圖"
 
-msgid "enter path to mix"
-msgstr "輸入混合圖路徑"
-
 msgid "Rating"
 msgstr "評分"
-
-msgid "enter rating"
-msgstr "輸入評分"
 
 msgid "Release date"
 msgstr "發行日期"
 
-msgid "enter release date"
-msgstr "輸入發行日期"
-
 msgid "Developer"
 msgstr "開發商"
-
-msgid "this game's developer"
-msgstr "這個遊戲的開發商"
 
 msgid "Publisher"
 msgstr "發行商"
 
-msgid "this game's publisher"
-msgstr "這個遊戲的發行商"
-
 msgid "Game family"
 msgstr "遊戲家族"
-
-msgid "this game's game family"
-msgstr "這個遊戲的所屬遊戲系列"
 
 msgid "Genres"
 msgstr "類型"
 
-msgid "enter game genres"
-msgstr "輸入遊戲類型"
-
 msgid "Arcade system"
 msgstr "街機系統"
-
-msgid "this game's arcade system"
-msgstr "這個遊戲的所屬街機系統"
 
 msgid "Players"
 msgstr "遊戲人數"
 
-msgid "this game's number of players"
-msgstr "這個遊戲的遊戲人數"
-
 msgid "Favorite"
 msgstr "我的最愛"
-
-msgid "enter favorite"
-msgstr "加入我的最愛"
 
 msgid "Hidden"
 msgstr "隱藏"
 
-msgid "enter hidden"
-msgstr "加入隱藏"
-
 msgid "Kidgame"
 msgstr "兒童遊戲"
-
-msgid "enter kidgame"
-msgstr "加入兒童遊戲"
 
 msgid "Play count"
 msgstr "遊玩次數"
 
-msgid "enter number of times played"
-msgstr "輸入遊玩次數"
-
 msgid "Last played"
 msgstr "上次遊玩日期"
-
-msgid "enter last played date"
-msgstr "輸入上次遊玩日期"
 
 msgid "CRC32"
 msgstr "CRC32"
 
-msgid "CRC32 checksum"
-msgstr "CRC32 校驗值"
-
 msgid "MD5"
 msgstr "MD5"
-
-msgid "MD5 checksum"
-msgstr "MD5 校驗值"
 
 msgid "Game time"
 msgstr "遊戲時間"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "總共花了多少時間遊玩該遊戲（秒）"
-
 msgid "Languages"
 msgstr "語言"
-
-msgid "this game's languages"
-msgstr "這個遊戲的語言"
 
 msgid "Region"
 msgstr "地區"
 
-msgid "this game's region"
-msgstr "這個遊戲的所屬地區"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos 雜湊值"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos 校驗值"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos 遊戲 ID"
@@ -1808,9 +1680,6 @@ msgstr "上層資料夾"
 msgid "SCREENSHOTS FOLDER"
 msgstr "螢幕截圖資料夾"
 
-msgid "GAME MEDIA"
-msgstr "遊戲媒體"
-
 msgid "VIEW GAME MANUAL"
 msgstr "檢視遊戲使用手冊"
 
@@ -1838,37 +1707,15 @@ msgstr "檢視這個遊戲的成就"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "刪除項目"
-
-msgid "DELETE GAME"
-msgstr "刪除遊戲"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"這將會刪除實際的遊戲檔案！\n"
-"您確定要刪除嗎？"
 
 msgid "APP"
 msgstr ""
@@ -1968,9 +1815,6 @@ msgstr "資料搜刮"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "編輯資料夾中繼資料"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "編輯此遊戲的中繼資料"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2654,7 +2498,7 @@ msgstr "最大 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3018,8 +2862,8 @@ msgstr "並排"
 msgid "INTERNAL RESOLUTION"
 msgstr "內部解析度"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "在啟動期間執行這個遊戲"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3381,8 +3225,8 @@ msgstr "使用 OMX 播放器（硬體加速）"
 msgid "TOOLS"
 msgstr "工具"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "不要在啟動期間執行這個遊戲"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "啟用公開的網站 API 存取"
@@ -4265,7 +4109,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5071,10 +4915,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5229,7 +5073,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5343,19 +5187,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "我的最愛"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5681,19 +5516,11 @@ msgstr "兒童"
 msgid "Basic"
 msgstr "基本"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

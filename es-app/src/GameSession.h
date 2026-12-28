@@ -103,9 +103,6 @@ public:
 	// The game of the active session, in the lists as they are now (null without a session or if it is gone)
 	static FileData* runningGame();
 
-	// What runs is an app (web or Linux), not a game
-	static bool runningIsApp();
-
 	// Its name for messages; empty without a session
 	static std::string runningGameName();
 

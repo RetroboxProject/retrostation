@@ -2,7 +2,6 @@
 
 #include "views/ViewController.h"
 #include "views/HomeView.h"
-#include "views/AppsView.h"
 #include "ApiSystem.h"
 #include "InputManager.h"
 #include "Log.h"
@@ -197,12 +196,12 @@ namespace
 		return name.rfind("retrobox-overl", 0) == 0;
 	}
 
-	void showClosingPopup(Window* window, const std::string& text)
+	void showClosingPopup(Window* window)
 	{
 		if (sClosingPopup || WindowFocus::isLaunchScreenShown() || !WindowFocus::hasFocus())
 			return;
 
-		auto* popup = new GuiLaunchScreen(window, text);
+		auto* popup = new GuiLaunchScreen(window, _("CLOSING..."));
 		popup->setAutoClose(END_POPUP_TIMEOUT_MS);
 		window->pushGui(popup);
 		sClosingPopup = true;
@@ -310,7 +309,7 @@ namespace
 				// game in front and not ES): the popup is up again, as it would be had ES closed it
 				window->reactivateGui();
 				sGuiSuspended = false;
-				showClosingPopup(window, sCurrent->then ? _("CLOSING PREVIOUS GAME...") : _("CLOSING GAME..."));
+				showClosingPopup(window);
 			}
 			else if (section.empty())
 			{
@@ -733,7 +732,7 @@ void GameSession::pollLauncher()
 			LOG(LogInfo) << "The launcher says the game is ending";
 			window->reactivateGui();
 			sGuiSuspended = false;
-			showClosingPopup(window, _("CLOSING GAME..."));
+			showClosingPopup(window);
 		}
 		else if (SDL_GetTicks() - sFocusGraceStart >= FOCUS_GRACE_MS)
 		{
@@ -759,12 +758,12 @@ void GameSession::pollLauncher()
 	// the emulator quit by itself, or something else closed it: ES knows as the launcher does
 	sLauncherEnding = true;
 	LOG(LogInfo) << "The launcher says the game is ending";
-	showClosingPopup(sCurrent->data.window, _("CLOSING GAME..."));
+	showClosingPopup(sCurrent->data.window);
 }
 
 void GameSession::closeGame(Window* window)
 {
-	const auto failed = [window] { window->pushGui(new GuiMsgBox(window, _("THE RUNNING GAME DID NOT QUIT"), _("OK"), nullptr, ICON_ERROR)); };
+	const auto failed = [window] { window->pushGui(new GuiMsgBox(window, _("IT COULD NOT BE CLOSED"), _("OK"), nullptr, ICON_ERROR)); };
 
 #ifdef __ANDROID__
 	if (AndroidEmulators::isOpen())
@@ -802,7 +801,7 @@ void GameSession::confirmClose(Window* window)
 		return;
 
 	asking = true;
-	window->pushGui(new GuiMsgBox(window, (runningIsApp() ? _("Close the running app?") : _("Close the running game?")) + "\r\n" + runningGameName(),
+	window->pushGui(new GuiMsgBox(window, Utils::String::format(_("Close %s?").c_str(), runningGameName().c_str()),
 		_("YES"), [window] { asking = false; closeGame(window); },
 		_("NO"), [] { asking = false; }));
 }
@@ -853,18 +852,6 @@ FileData* GameSession::runningGame()
 		return nullptr;
 
 	return resolveGame(sCurrent->data.systemName, sCurrent->data.path);
-}
-
-bool GameSession::runningIsApp()
-{
-	if (!sCurrent)
-		return false;
-
-	for (const std::string& name : AppsView::appSystems())
-		if (sCurrent->data.systemName == name)
-			return true;
-
-	return false;
 }
 
 std::string GameSession::runningGameName()
@@ -918,7 +905,7 @@ bool GameSession::quitThen(std::function<void()> then, std::function<void()> fai
 
 	// the popup of a game that is closing: it goes when ES has the focus back (unless another
 	// game waits for this one to be gone), or when the game is over, or when it did not quit
-	showClosingPopup(sCurrent->data.window, sCurrent->then ? _("CLOSING PREVIOUS GAME...") : _("CLOSING GAME..."));
+	showClosingPopup(sCurrent->data.window);
 
 	// emuKill waits for the game to be gone: not on the UI thread. The end itself is
 	// seen by the thread that waits for the process; this one only reports a game that stays.
@@ -994,7 +981,6 @@ bool GameSession::focusGraceActive() { return false; }
 bool GameSession::resume() { return false; }
 FileData* GameSession::findGame(const std::string&, const std::string&) { return nullptr; }
 FileData* GameSession::runningGame() { return nullptr; }
-bool GameSession::runningIsApp() { return false; }
 std::string GameSession::runningGameName() { return ""; }
 bool GameSession::isEnding() { return false; }
 bool GameSession::quitThen(std::function<void()>, std::function<void()>) { return false; }

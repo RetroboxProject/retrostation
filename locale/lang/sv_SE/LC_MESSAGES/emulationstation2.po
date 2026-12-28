@@ -380,19 +380,14 @@ msgstr "GILLAR"
 msgid "DISLIKED"
 msgstr "OGILLAR"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -425,20 +420,11 @@ msgstr ""
 msgid "Name"
 msgstr "Namn"
 
-msgid "this game's name"
-msgstr "det här spelets namn"
-
 msgid "Description"
 msgstr "Beskrivning"
 
-msgid "this game's description"
-msgstr "detta spels beskrivning"
-
 msgid "Genre"
 msgstr "Genre"
-
-msgid "enter game genre"
-msgstr "ange spelgenre"
 
 msgid "Tags"
 msgstr "Etiketter"
@@ -448,9 +434,6 @@ msgstr "taggar"
 
 msgid "Sort name"
 msgstr "Sortera namn"
-
-msgid "enter game sort name"
-msgstr "ange namn på spelsortering"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -467,224 +450,113 @@ msgstr "kärna"
 msgid "Image"
 msgstr "Bild"
 
-msgid "enter path to image"
-msgstr "ange sökväg till bilden"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "ange sökväg till video"
 
 msgid "Logo"
 msgstr "Logotyp"
 
-msgid "enter path to logo"
-msgstr "ange sökväg till logotyp"
-
 msgid "Box"
 msgstr "Låda"
 
-msgid "enter path to box"
-msgstr "ange sökväg till box"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan-konst"
 
-msgid "enter path to fan art"
-msgstr "ange väg till fanart"
-
 msgid "Title shot"
 msgstr "Titelbild"
-
-msgid "enter path to title shot"
-msgstr "gå vidare till titelmatch"
 
 msgid "Manual"
 msgstr "Manual"
 
-msgid "enter path to manual"
-msgstr "ange sökväg till manual"
-
 msgid "Magazine"
 msgstr "Tidning"
-
-msgid "enter path to magazine"
-msgstr "ange väg till tidningen"
 
 msgid "Map"
 msgstr "Mappa"
 
-msgid "enter path to map"
-msgstr "ange sökväg till mappa"
-
 msgid "Bezel (16:9)"
 msgstr "Bezel (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "gå in på vägen till bezel (16:9)"
 
 msgid "Cartridge"
 msgstr "Cartridge"
 
-msgid "enter path to cartridge"
-msgstr "ange väg till cartridge"
-
 msgid "Alt BoxArt"
 msgstr "Alt BoxArt"
-
-msgid "enter path to alt boxart"
-msgstr "ange väg till alt boxart"
 
 msgid "Box backside"
 msgstr "Boxens baksida"
 
-msgid "enter path to box background"
-msgstr "ange sökväg till boxens bakgrund"
-
 msgid "Wheel"
 msgstr "Ratt"
-
-msgid "enter path to wheel"
-msgstr "ange sökväg till ratt"
 
 msgid "Mix"
 msgstr "Blanda"
 
-msgid "enter path to mix"
-msgstr "ange sökväg till blanda"
-
 msgid "Rating"
 msgstr "Betyg"
-
-msgid "enter rating"
-msgstr "ange betyg"
 
 msgid "Release date"
 msgstr "Utgivningsdatum"
 
-msgid "enter release date"
-msgstr "ange utgivningsdatum"
-
 msgid "Developer"
 msgstr "Utvecklare"
-
-msgid "this game's developer"
-msgstr "detta spels utvecklare"
 
 msgid "Publisher"
 msgstr "Utgivare"
 
-msgid "this game's publisher"
-msgstr "detta spels utgivare"
-
 msgid "Game family"
 msgstr "Spelfamilj"
-
-msgid "this game's game family"
-msgstr "det här spelets spelfamilj"
 
 msgid "Genres"
 msgstr "Genrer"
 
-msgid "enter game genres"
-msgstr "ange spelgenrer"
-
 msgid "Arcade system"
 msgstr "Arkad-system"
-
-msgid "this game's arcade system"
-msgstr "detta spels arkadsystem"
 
 msgid "Players"
 msgstr "Spelare"
 
-msgid "this game's number of players"
-msgstr "detta spels antal spelare"
-
 msgid "Favorite"
 msgstr "Favorit"
-
-msgid "enter favorite"
-msgstr "gå in i favorit"
 
 msgid "Hidden"
 msgstr "Dolda"
 
-msgid "enter hidden"
-msgstr "gå in i dolda"
-
 msgid "Kidgame"
 msgstr "Barnspel"
-
-msgid "enter kidgame"
-msgstr "gå in i barnspel"
 
 msgid "Play count"
 msgstr "Antal spelningar"
 
-msgid "enter number of times played"
-msgstr "ange antal spelade gånger"
-
 msgid "Last played"
 msgstr "Senast spelat"
-
-msgid "enter last played date"
-msgstr "ange senast spelat datum"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Crc32-kontrollsumma"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "Md5-kontrollsumma"
 
 msgid "Game time"
 msgstr "Speltid"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "hur länge spelet har spelats totalt (sekunder)"
-
 msgid "Languages"
 msgstr "Språk"
-
-msgid "this game's languages"
-msgstr "detta spels språk"
 
 msgid "Region"
 msgstr "Region"
 
-msgid "this game's region"
-msgstr "detta spels region"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos kontrollsumma"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Spel-ID"
@@ -1816,9 +1688,6 @@ msgstr "FÖRÄLDRAMAPP"
 msgid "SCREENSHOTS FOLDER"
 msgstr "MAPP FÖR SKÄRMDUMPAR"
 
-msgid "GAME MEDIA"
-msgstr "SPELMEDIA"
-
 msgid "VIEW GAME MANUAL"
 msgstr "VISA SPELMANUAL"
 
@@ -1846,37 +1715,15 @@ msgstr "VISA DETTA SPELS PRESTATIONER"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "RADERA ITEM"
-
-msgid "DELETE GAME"
-msgstr "RADERA SPEL"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Detta kommer att radera den aktuella spelfilen/spelfilerna!\n"
-"Är du säker?"
 
 msgid "APP"
 msgstr ""
@@ -1979,9 +1826,6 @@ msgstr "SKRAPA"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "REDIGERA MAPPENS METADATA"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "REDIGERA METADATA FÖR DETTA SPEL"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2665,7 +2509,7 @@ msgstr "max 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3038,8 +2882,8 @@ msgstr "SIDA VID SIDA"
 msgid "INTERNAL RESOLUTION"
 msgstr "INTERN UPPLÖSNING"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "STARTA DETTA SPEL VID UPPSTART"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3401,8 +3245,8 @@ msgstr "ANVÄND OMX-SPELARE (HÅRDVARUACCELERERAD)"
 msgid "TOOLS"
 msgstr "VERKTYG"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "SLUTA STARTA DETTA SPEL VID UPPSTART"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "AKTIVERA OFFENTLIG WEBBAPI-ÅTKOMST"
@@ -4302,7 +4146,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5112,10 +4956,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5270,7 +5114,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5384,19 +5228,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "FAVORIT"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5725,19 +5560,11 @@ msgstr "Barn"
 msgid "Basic"
 msgstr "Grundläggande"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

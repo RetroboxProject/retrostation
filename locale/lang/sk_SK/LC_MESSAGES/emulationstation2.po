@@ -385,19 +385,14 @@ msgstr "Obľúbené"
 msgid "DISLIKED"
 msgstr "Neobľúbené"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -430,20 +425,11 @@ msgstr ""
 msgid "Name"
 msgstr "Názov"
 
-msgid "this game's name"
-msgstr "názov tejto hry"
-
 msgid "Description"
 msgstr "Popis"
 
-msgid "this game's description"
-msgstr "popis tejto hry"
-
 msgid "Genre"
 msgstr "Žáner"
-
-msgid "enter game genre"
-msgstr "zadajte žáner hry"
 
 msgid "Tags"
 msgstr "Značky"
@@ -453,9 +439,6 @@ msgstr "značky"
 
 msgid "Sort name"
 msgstr "Triediť meno"
-
-msgid "enter game sort name"
-msgstr "zadajte názov hry na triedenie"
 
 msgid "Emulator"
 msgstr "Emulátor"
@@ -472,224 +455,113 @@ msgstr "jadro"
 msgid "Image"
 msgstr "Obrázok"
 
-msgid "enter path to image"
-msgstr "zadajte cestu k obrázku"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "zadajte cestu k videu"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "zadajte cestu k logu"
-
 msgid "Box"
 msgstr "Krabica"
 
-msgid "enter path to box"
-msgstr "zadajte cestu ku kabici"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fan art"
-msgstr "zadajte cestu k fanartu"
-
 msgid "Title shot"
 msgstr "Titulná snímka"
-
-msgid "enter path to title shot"
-msgstr "zadajte cestu k titulnej snímke"
 
 msgid "Manual"
 msgstr "Manuál"
 
-msgid "enter path to manual"
-msgstr "zadajte cestu k manuálu"
-
 msgid "Magazine"
 msgstr "Časopis"
-
-msgid "enter path to magazine"
-msgstr "zadajte cestu k časopisu"
 
 msgid "Map"
 msgstr "Mapa"
 
-msgid "enter path to map"
-msgstr "zadajte cestu k mape"
-
 msgid "Bezel (16:9)"
 msgstr "Okraj (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "zadajte cestu k okraju (16:9)"
 
 msgid "Cartridge"
 msgstr "Kartridž"
 
-msgid "enter path to cartridge"
-msgstr "zadajte cestu ku kartridžu"
-
 msgid "Alt BoxArt"
 msgstr "Alt BoxArt"
-
-msgid "enter path to alt boxart"
-msgstr "zadajte cestu k alt boxartu"
 
 msgid "Box backside"
 msgstr "Krabica zadná strana"
 
-msgid "enter path to box background"
-msgstr "zadajte cestu k pozadiu krabice"
-
 msgid "Wheel"
 msgstr "Koliesko"
-
-msgid "enter path to wheel"
-msgstr "zadajte cestu ku koliesku"
 
 msgid "Mix"
 msgstr "Mix"
 
-msgid "enter path to mix"
-msgstr "zadajte cestu k mixu"
-
 msgid "Rating"
 msgstr "Hodnotenie"
-
-msgid "enter rating"
-msgstr "zadajte hodnotenie"
 
 msgid "Release date"
 msgstr "Dátum vydania"
 
-msgid "enter release date"
-msgstr "zadajte dátum vydania"
-
 msgid "Developer"
 msgstr "Vývojár"
-
-msgid "this game's developer"
-msgstr "zadajte vývojára hry"
 
 msgid "Publisher"
 msgstr "Vydavateľ"
 
-msgid "this game's publisher"
-msgstr "zadajte vydavateľa hry"
-
 msgid "Game family"
 msgstr "Rodina hier"
-
-msgid "this game's game family"
-msgstr "rodina tejto hry"
 
 msgid "Genres"
 msgstr "Žánre"
 
-msgid "enter game genres"
-msgstr "zadajte žánre hier"
-
 msgid "Arcade system"
 msgstr "Arkádový systém"
-
-msgid "this game's arcade system"
-msgstr "arkádový systém tejto hry"
 
 msgid "Players"
 msgstr "Hráčov"
 
-msgid "this game's number of players"
-msgstr "počet hráčov tejto hry"
-
 msgid "Favorite"
 msgstr "Obľúbené"
-
-msgid "enter favorite"
-msgstr "zadajte obľúbené"
 
 msgid "Hidden"
 msgstr "Skryté"
 
-msgid "enter hidden"
-msgstr "zadať skryté"
-
 msgid "Kidgame"
 msgstr "Detská hra"
-
-msgid "enter kidgame"
-msgstr "zadajte detskú hru"
 
 msgid "Play count"
 msgstr "Počet hraní"
 
-msgid "enter number of times played"
-msgstr "zadajte počet hraní"
-
 msgid "Last played"
 msgstr "Naposledy hrané"
-
-msgid "enter last played date"
-msgstr "zadajte dátum poslednej hry"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "Crc32 kontrolný súčet"
-
 msgid "MD5"
 msgstr "MD5"
-
-msgid "MD5 checksum"
-msgstr "Kontrolný súčet md5"
 
 msgid "Game time"
 msgstr "Čas hry"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "ako dlho sa táto hra celkovo hrala (v sekundách)"
-
 msgid "Languages"
 msgstr "Jazyky"
-
-msgid "this game's languages"
-msgstr "jazyk tejto hry"
 
 msgid "Region"
 msgstr "Región"
 
-msgid "this game's region"
-msgstr "región tejto hry"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos hash"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos kontrolný súčet"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos ID hry"
@@ -1819,9 +1691,6 @@ msgstr "Priečinok vyššie"
 msgid "SCREENSHOTS FOLDER"
 msgstr "Priečinok snímok"
 
-msgid "GAME MEDIA"
-msgstr "Herné médiá"
-
 msgid "VIEW GAME MANUAL"
 msgstr "Zobraziť manuál hry"
 
@@ -1849,37 +1718,15 @@ msgstr "Zobraziť úspechy tejto hry"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "Vymazať položku"
-
-msgid "DELETE GAME"
-msgstr "Vymazať hru"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Toto vymaže herné súbory!\n"
-"Chcete pokračovať?"
 
 msgid "APP"
 msgstr ""
@@ -1982,9 +1829,6 @@ msgstr "Vyhľadať"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "Upraviť metadáta priečinka"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "Upraviť metadáta tejto hry"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2668,7 +2512,7 @@ msgstr "maximum 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3038,8 +2882,8 @@ msgstr "Strana po strane"
 msgid "INTERNAL RESOLUTION"
 msgstr "Vnútorné rozlíšenie"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "Spustiť túto hru pri spustení"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3401,8 +3245,8 @@ msgstr "Použiť OMX prehrávač (hardvérovo akcelerovaný)"
 msgid "TOOLS"
 msgstr "Nástroje"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "Nespúšťať túto hru pri spustení"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "Povoliť verejný prístup cez webové API"
@@ -4294,7 +4138,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5101,10 +4945,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5259,7 +5103,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5373,19 +5217,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "Obľúbené"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5717,19 +5552,11 @@ msgstr "Dieťa"
 msgid "Basic"
 msgstr "Základné"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

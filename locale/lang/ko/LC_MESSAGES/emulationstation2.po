@@ -381,19 +381,14 @@ msgstr "좋아요"
 msgid "DISLIKED"
 msgstr "싫어요"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -426,20 +421,11 @@ msgstr ""
 msgid "Name"
 msgstr "이름"
 
-msgid "this game's name"
-msgstr "현재 게임 이름"
-
 msgid "Description"
 msgstr "설명"
 
-msgid "this game's description"
-msgstr "현재 게임 설명"
-
 msgid "Genre"
 msgstr "장르"
-
-msgid "enter game genre"
-msgstr "장르 입력"
 
 msgid "Tags"
 msgstr "태그"
@@ -449,9 +435,6 @@ msgstr "태그"
 
 msgid "Sort name"
 msgstr "이름 정렬"
-
-msgid "enter game sort name"
-msgstr "게임 종류 이름 입력"
 
 msgid "Emulator"
 msgstr "에뮬레이터"
@@ -468,224 +451,113 @@ msgstr "코어"
 msgid "Image"
 msgstr "이미지"
 
-msgid "enter path to image"
-msgstr "이미지 경로 입력"
-
 msgid "Video"
 msgstr "비디오"
-
-msgid "enter path to video"
-msgstr "비디오 경로 입력"
 
 msgid "Logo"
 msgstr "로고"
 
-msgid "enter path to logo"
-msgstr "로고 경로 입력"
-
 msgid "Box"
 msgstr "박스"
 
-msgid "enter path to box"
-msgstr "박스 경로 입력"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "팬아트"
 
-msgid "enter path to fan art"
-msgstr "팬아트 경로 입력"
-
 msgid "Title shot"
 msgstr "타이틀 샷"
-
-msgid "enter path to title shot"
-msgstr "타이틀 샷 경로 입력"
 
 msgid "Manual"
 msgstr "매뉴얼"
 
-msgid "enter path to manual"
-msgstr "매뉴얼 경로 입력"
-
 msgid "Magazine"
 msgstr "매거진"
-
-msgid "enter path to magazine"
-msgstr "매거진 경로 입력"
 
 msgid "Map"
 msgstr "맵"
 
-msgid "enter path to map"
-msgstr "맵 경로 입력"
-
 msgid "Bezel (16:9)"
 msgstr "베젤 (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "베젤 경로 입력 (16:9)"
 
 msgid "Cartridge"
 msgstr "카트리지"
 
-msgid "enter path to cartridge"
-msgstr "카트리지 경로 입력"
-
 msgid "Alt BoxArt"
 msgstr "대체 박스아트"
-
-msgid "enter path to alt boxart"
-msgstr "대체 박스아트 경로 입력"
 
 msgid "Box backside"
 msgstr "박스 뒷면"
 
-msgid "enter path to box background"
-msgstr "박스 뒷면 경로 입력"
-
 msgid "Wheel"
 msgstr "휠"
-
-msgid "enter path to wheel"
-msgstr "휠 경로 입력"
 
 msgid "Mix"
 msgstr "혼합"
 
-msgid "enter path to mix"
-msgstr "혼합 경로 입력"
-
 msgid "Rating"
 msgstr "평점"
-
-msgid "enter rating"
-msgstr "평점 입력"
 
 msgid "Release date"
 msgstr "발매일"
 
-msgid "enter release date"
-msgstr "발매일 입력"
-
 msgid "Developer"
 msgstr "개발사"
-
-msgid "this game's developer"
-msgstr "현재 게임 개발사"
 
 msgid "Publisher"
 msgstr "공급사"
 
-msgid "this game's publisher"
-msgstr "현재 게임 공급사"
-
 msgid "Game family"
 msgstr "게임 패밀리"
-
-msgid "this game's game family"
-msgstr "현재 게임의 게임 패밀리"
 
 msgid "Genres"
 msgstr "장르"
 
-msgid "enter game genres"
-msgstr "장르 입력"
-
 msgid "Arcade system"
 msgstr "아케이드 시스템"
-
-msgid "this game's arcade system"
-msgstr "현재 게임 아케이드 시스템"
 
 msgid "Players"
 msgstr "플레이어"
 
-msgid "this game's number of players"
-msgstr "현재 게임 플레이어 수"
-
 msgid "Favorite"
 msgstr "즐겨찾기"
-
-msgid "enter favorite"
-msgstr "즐겨찾기 입력"
 
 msgid "Hidden"
 msgstr "숨김"
 
-msgid "enter hidden"
-msgstr "숨김 입력"
-
 msgid "Kidgame"
 msgstr "아동용 게임"
-
-msgid "enter kidgame"
-msgstr "아동용 게임 입력"
 
 msgid "Play count"
 msgstr "플레이 횟수"
 
-msgid "enter number of times played"
-msgstr "플레이 횟수 입력"
-
 msgid "Last played"
 msgstr "최근 실행"
-
-msgid "enter last played date"
-msgstr "최근 실행 일시 입력"
 
 msgid "CRC32"
 msgstr "Crc32"
 
-msgid "CRC32 checksum"
-msgstr "CRC32 체크섬"
-
 msgid "MD5"
 msgstr "Md5"
-
-msgid "MD5 checksum"
-msgstr "MD5 체크섬"
 
 msgid "Game time"
 msgstr "게임 시간"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "게임이 진행된 전체 시간(초)"
-
 msgid "Languages"
 msgstr "언어"
-
-msgid "this game's languages"
-msgstr "현재 게임 언어"
 
 msgid "Region"
 msgstr "지역"
 
-msgid "this game's region"
-msgstr "현재 게임 지역"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos 해시"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos 체크섬"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos 게임 아이디"
@@ -1811,9 +1683,6 @@ msgstr "상위 폴더"
 msgid "SCREENSHOTS FOLDER"
 msgstr "스크린샷 폴더"
 
-msgid "GAME MEDIA"
-msgstr "게임 미디어"
-
 msgid "VIEW GAME MANUAL"
 msgstr "게임 매뉴얼 보기"
 
@@ -1841,37 +1710,15 @@ msgstr "현제 개임 업적 보기"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "아이템 삭제"
-
-msgid "DELETE GAME"
-msgstr "게임 삭제"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"실제 게임 파일이 삭제됩니다!\n"
-"확실합니까?"
 
 msgid "APP"
 msgstr ""
@@ -1974,9 +1821,6 @@ msgstr "스크랩"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "폴더 메타데이터 편집"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "게임 메타데이터 편집"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2660,7 +2504,7 @@ msgstr "최대 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3026,8 +2870,8 @@ msgstr "나란히"
 msgid "INTERNAL RESOLUTION"
 msgstr "내부 해상도"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "시작 시 현재 게임을 실행"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3389,8 +3233,8 @@ msgstr "OMX 플레이어 사용 (하드웨어 가속)"
 msgid "TOOLS"
 msgstr "도구"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "시작 시 현재 게임 실행 중지"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "공용 웹 API 접근 활성화"
@@ -4286,7 +4130,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5094,10 +4938,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5252,7 +5096,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5366,19 +5210,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "즐겨찾기"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5704,19 +5539,11 @@ msgstr "아동용"
 msgid "Basic"
 msgstr "기본"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

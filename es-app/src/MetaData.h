@@ -117,11 +117,10 @@ struct MetaDataDecl
 	std::string  defaultValue;
 	bool         isStatistic; //if true, ignore scraper values for this metadata
 	std::string  displayName; // displayed as this in editors
-	std::string  displayPrompt; // phrase displayed in editors when prompted to enter value (currently only for strings)
 	bool		 visibleForFolder;
 	bool		 isAttribute;
 
-	MetaDataDecl(MetaDataId id, std::string key, MetaDataType type, std::string defaultValue, bool isStatistic, std::string displayName, std::string displayPrompt, bool folderMetadata, bool isAttribute = false)
+	MetaDataDecl(MetaDataId id, std::string key, MetaDataType type, std::string defaultValue, bool isStatistic, std::string displayName, bool folderMetadata, bool isAttribute = false)
 	{
 		this->id = id;
 		this->key = key;
@@ -129,7 +128,6 @@ struct MetaDataDecl
 		this->defaultValue = defaultValue;
 		this->isStatistic = isStatistic;
 		this->displayName = displayName;
-		this->displayPrompt = displayPrompt;
 		this->visibleForFolder = folderMetadata;
 		this->isAttribute = isAttribute;
 	}

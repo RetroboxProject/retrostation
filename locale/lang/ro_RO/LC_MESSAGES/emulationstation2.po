@@ -382,19 +382,14 @@ msgstr "PLĂCUT"
 msgid "DISLIKED"
 msgstr "NEPLĂCUT"
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -427,20 +422,11 @@ msgstr ""
 msgid "Name"
 msgstr "Nume"
 
-msgid "this game's name"
-msgstr "numele jocului"
-
 msgid "Description"
 msgstr "Descriere"
 
-msgid "this game's description"
-msgstr "descrierea jocului"
-
 msgid "Genre"
 msgstr "Gen"
-
-msgid "enter game genre"
-msgstr "introdu genul jocului"
 
 msgid "Tags"
 msgstr "Etichete"
@@ -450,9 +436,6 @@ msgstr "etichete"
 
 msgid "Sort name"
 msgstr "Nume sortare"
-
-msgid "enter game sort name"
-msgstr "introdu numele pentru sortare"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -469,224 +452,113 @@ msgstr "nucleu"
 msgid "Image"
 msgstr "Imagine"
 
-msgid "enter path to image"
-msgstr "introdu calea către imagine"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "introdu calea către video"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "introdu calea către logo"
-
 msgid "Box"
 msgstr "Cutie"
 
-msgid "enter path to box"
-msgstr "introdu calea către cutie"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fan art"
-msgstr "introdu calea către fanart"
-
 msgid "Title shot"
 msgstr "Captură meniu"
-
-msgid "enter path to title shot"
-msgstr "introdu calea către captura de meniu"
 
 msgid "Manual"
 msgstr "Manual"
 
-msgid "enter path to manual"
-msgstr "introdu calea către manual"
-
 msgid "Magazine"
 msgstr "Revistă"
-
-msgid "enter path to magazine"
-msgstr "introdu calea către revistă"
 
 msgid "Map"
 msgstr "Hartă"
 
-msgid "enter path to map"
-msgstr "introdu calea către hartă"
-
 msgid "Bezel (16:9)"
 msgstr "Ramă (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "introdu calea către ramă (16:9)"
 
 msgid "Cartridge"
 msgstr "Cartelă"
 
-msgid "enter path to cartridge"
-msgstr "introdu calea către cartelă"
-
 msgid "Alt BoxArt"
 msgstr "Cutie alternativă"
-
-msgid "enter path to alt boxart"
-msgstr "introdu calea către cutia alternativă"
 
 msgid "Box backside"
 msgstr "Spatele cutiei"
 
-msgid "enter path to box background"
-msgstr "introdu calea către spatele cutiei"
-
 msgid "Wheel"
 msgstr "Roată"
-
-msgid "enter path to wheel"
-msgstr "introdu calea către roată"
 
 msgid "Mix"
 msgstr "Mix"
 
-msgid "enter path to mix"
-msgstr "introdu calea către mix"
-
 msgid "Rating"
 msgstr "Scor"
-
-msgid "enter rating"
-msgstr "introdu scor"
 
 msgid "Release date"
 msgstr "Data lansării"
 
-msgid "enter release date"
-msgstr "introdu data lansării"
-
 msgid "Developer"
 msgstr "Dezvoltator"
-
-msgid "this game's developer"
-msgstr "dezvoltatorul jocului"
 
 msgid "Publisher"
 msgstr "Editor"
 
-msgid "this game's publisher"
-msgstr "editorul jocului"
-
 msgid "Game family"
 msgstr "Familia jocului"
-
-msgid "this game's game family"
-msgstr "familia acestui joc"
 
 msgid "Genres"
 msgstr "Genuri"
 
-msgid "enter game genres"
-msgstr "introdu genurile jocului"
-
 msgid "Arcade system"
 msgstr "Sistem arcade"
-
-msgid "this game's arcade system"
-msgstr "sistemul arcade al acestui joc"
 
 msgid "Players"
 msgstr "Jucători"
 
-msgid "this game's number of players"
-msgstr "numărul de jucători al acestui joc"
-
 msgid "Favorite"
 msgstr "Favorite"
-
-msgid "enter favorite"
-msgstr "introdu favorite"
 
 msgid "Hidden"
 msgstr "Ascuns"
 
-msgid "enter hidden"
-msgstr "introdu ascuns"
-
 msgid "Kidgame"
 msgstr "Joc pentru copii"
-
-msgid "enter kidgame"
-msgstr "introdu joc pentru copii"
 
 msgid "Play count"
 msgstr "Număr de partide jucate"
 
-msgid "enter number of times played"
-msgstr "introdu număr de partide"
-
 msgid "Last played"
 msgstr "Jucat ultima dată"
-
-msgid "enter last played date"
-msgstr "introdu data ultimei partide"
 
 msgid "CRC32"
 msgstr "CRC32"
 
-msgid "CRC32 checksum"
-msgstr "Suma de control CRC32"
-
 msgid "MD5"
 msgstr "MD5"
-
-msgid "MD5 checksum"
-msgstr "Suma de control MD5"
 
 msgid "Game time"
 msgstr "Timpul în joc"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "cât de mult a fost jucat jocul în total (în secunde)"
-
 msgid "Languages"
 msgstr "Limbi"
-
-msgid "this game's languages"
-msgstr "limbile acestui joc"
 
 msgid "Region"
 msgstr "Regiune"
 
-msgid "this game's region"
-msgstr "regiunea acestui joc"
-
 msgid "Cheevos Hash"
 msgstr "Hash Cheevos"
-
-msgid "Cheevos checksum"
-msgstr "Sumă de control Cheevos"
 
 msgid "Cheevos Game ID"
 msgstr "ID joc Cheevos"
@@ -1818,9 +1690,6 @@ msgstr "DOSAR PĂRINTE"
 msgid "SCREENSHOTS FOLDER"
 msgstr "DOSAR CAPTURI DE ECRAN"
 
-msgid "GAME MEDIA"
-msgstr "FIȘIERE MEDIA JOCURI"
-
 msgid "VIEW GAME MANUAL"
 msgstr "VEZI MANUALUL JOCULUI"
 
@@ -1848,37 +1717,15 @@ msgstr "VEZI REALIZĂRILE ACESTUI JOC"
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ȘTERGE ELEMENT"
-
-msgid "DELETE GAME"
-msgstr "ȘTERGE JOCUL"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Acest lucru va șterge fișierul jocului!\n"
-"Ești sigur?"
 
 msgid "APP"
 msgstr ""
@@ -1981,9 +1828,6 @@ msgstr "PREIA DATE"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "EDITEAZĂ METADATELE DOSARULUI"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "EDITEAZĂ METADATELE ACESTUI JOC"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2668,7 +2512,7 @@ msgstr "maximum 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3042,8 +2886,8 @@ msgstr "UNUL LÂNGĂ ALTUL"
 msgid "INTERNAL RESOLUTION"
 msgstr "REZOLUȚIA INTERNĂ"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "LANSEAZĂ ACEST JOC LA PORNIRE"
+msgid "LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "Runner"
 msgstr ""
@@ -3408,8 +3252,8 @@ msgstr "FOLOSEȘTE OMX PLAYER (CU ACCELERARE HARDWARE)"
 msgid "TOOLS"
 msgstr "UNELTE"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "NU MAI LANSA ACEST JOC LA PORNIRE"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "ACTIVEAZĂ ACCES API WEB PUBLIC"
@@ -4317,7 +4161,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5131,10 +4975,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5289,7 +5133,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5403,19 +5247,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "FAVORITE"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5747,19 +5582,11 @@ msgstr "Copil"
 msgid "Basic"
 msgstr "De bază"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""

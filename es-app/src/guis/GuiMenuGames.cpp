@@ -1590,7 +1590,7 @@ void GuiMenu::addEmulatorControlOptions(Window* mWindow, GuiSettings* systemConf
 
 		auto bootgame = std::make_shared<SwitchComponent>(mWindow);
 		bootgame->setState(SystemConf::getInstance()->get("global.bootgame.path") == gamePath);
-		systemConfiguration->addWithLabel(_("LAUNCH THIS GAME AT STARTUP"), bootgame);
+		systemConfiguration->addWithLabel(_("LAUNCH AT STARTUP"), bootgame);
 		systemConfiguration->addSaveFunc([bootgame, fileData, gamePath]
 		{
 			if (bootgame->changed())

@@ -275,7 +275,7 @@ namespace
 
 				if (found.games.empty())
 				{
-					showError(window, _("NO GAME FOUND IN STEAMGRIDDB FOR") + " \"" + term + "\"");
+					showError(window, _("NOTHING FOUND IN STEAMGRIDDB FOR") + " \"" + term + "\"");
 					return;
 				}
 
@@ -293,7 +293,7 @@ namespace
 				for (size_t i = 0; i < games->size(); i++)
 					choices.push_back({ std::to_string(i), Utils::String::toUpper((*games)[i].name), SteamGridDB::describeGame((*games)[i]) });
 
-				showChoices(window, _("SELECT THE GAME"), choices, "0", [flow, games](const std::string& id)
+				showChoices(window, _("WHICH ONE IS IT?"), choices, "0", [flow, games](const std::string& id)
 				{
 					startPicking(flow, (*games)[std::stoi(id)]);
 				});

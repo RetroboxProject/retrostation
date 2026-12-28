@@ -389,20 +389,15 @@ msgstr "MOCHTE ICH"
 msgid "DISLIKED"
 msgstr "MOCHTE ICH NICHT"
 
-msgid "CLOSING PREVIOUS GAME..."
-msgstr "VORHERIGES SPIEL WIRD GESCHLOSSEN..."
+msgid "CLOSING..."
+msgstr "WIRD GESCHLOSSEN..."
 
-msgid "CLOSING GAME..."
-msgstr "SPIEL WIRD GESCHLOSSEN..."
+msgid "IT COULD NOT BE CLOSED"
+msgstr "SCHLIESSEN NICHT MÖGLICH"
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr "DAS GEÖFFNETE SPIEL WURDE NICHT BEENDET"
-
-msgid "Close the running app?"
-msgstr "Geöffnete App schließen?"
-
-msgid "Close the running game?"
-msgstr "Geöffnetes Spiel schließen?"
+#, c-format
+msgid "Close %s?"
+msgstr "%s schließen?"
 
 msgid "YES"
 msgstr "JA"
@@ -434,20 +429,11 @@ msgstr "Kein System hat Spiele: prüfe die Ordner der Systemliste"
 msgid "Name"
 msgstr "Name"
 
-msgid "this game's name"
-msgstr "Name dieses Spiels"
-
 msgid "Description"
 msgstr "Beschreibung"
 
-msgid "this game's description"
-msgstr "Beschreibung dieses Spiels"
-
 msgid "Genre"
 msgstr "Genre"
-
-msgid "enter game genre"
-msgstr "Spiele-Genre eingeben"
 
 msgid "Tags"
 msgstr "Tags"
@@ -457,9 +443,6 @@ msgstr "tag"
 
 msgid "Sort name"
 msgstr "Sortiername"
-
-msgid "enter game sort name"
-msgstr "Sortiername für Spiel eingeben"
 
 msgid "Emulator"
 msgstr "Emulator"
@@ -476,224 +459,113 @@ msgstr "Core"
 msgid "Image"
 msgstr "Bild"
 
-msgid "enter path to image"
-msgstr "Pfad zu Bild eingeben"
-
 msgid "Video"
 msgstr "Video"
-
-msgid "enter path to video"
-msgstr "Pfad zu Video eingeben"
 
 msgid "Logo"
 msgstr "Logo"
 
-msgid "enter path to logo"
-msgstr "Pfad zu Logo eingeben"
-
 msgid "Box"
 msgstr "Box"
-
-msgid "enter path to box"
-msgstr "Pfad zu Box eingeben"
 
 msgid "Icon"
 msgstr "Symbol"
 
-msgid "enter path to icon"
-msgstr "Pfad zum Symbol eingeben"
-
 msgid "Screenshot"
 msgstr "Screenshot"
-
-msgid "enter path to screenshot"
-msgstr "Pfad zum Screenshot eingeben"
 
 msgid "Physical media"
 msgstr "Datenträger"
 
-msgid "enter path to physical media"
-msgstr "Pfad zum Bild des Datenträgers eingeben"
-
 msgid "Fan art"
 msgstr "Fan-Art"
-
-msgid "enter path to fan art"
-msgstr "Pfad zu Fan-Art eingeben"
 
 msgid "Title shot"
 msgstr "Titelbild"
 
-msgid "enter path to title shot"
-msgstr "Pfad zu Titelbild eingeben"
-
 msgid "Manual"
 msgstr "Handbuch"
-
-msgid "enter path to manual"
-msgstr "Pfad zu Handbuch eingeben"
 
 msgid "Magazine"
 msgstr "Magazin"
 
-msgid "enter path to magazine"
-msgstr "Pfad zu Magazin eingeben"
-
 msgid "Map"
 msgstr "Karte"
-
-msgid "enter path to map"
-msgstr "Pfad zu Karte eingeben"
 
 msgid "Bezel (16:9)"
 msgstr "Bezel (16:9)"
 
-msgid "enter path to bezel (16:9)"
-msgstr "Pfad zu Bezel (16:9) eingeben"
-
 msgid "Cartridge"
 msgstr "Cartridge"
-
-msgid "enter path to cartridge"
-msgstr "Pfad zum Cartridge eingeben"
 
 msgid "Alt BoxArt"
 msgstr "Alt BoxArt"
 
-msgid "enter path to alt boxart"
-msgstr "Pfad zu Alt BoxArt eingeben"
-
 msgid "Box backside"
 msgstr "Box-Rückseite"
-
-msgid "enter path to box background"
-msgstr "Pfad zu Box-Rückseite eingeben"
 
 msgid "Wheel"
 msgstr "Wheel"
 
-msgid "enter path to wheel"
-msgstr "Pfad zu Wheel eingeben"
-
 msgid "Mix"
 msgstr "Mix"
-
-msgid "enter path to mix"
-msgstr "Pfad zu Mix eingeben"
 
 msgid "Rating"
 msgstr "Bewertung"
 
-msgid "enter rating"
-msgstr "Bewertung eingeben"
-
 msgid "Release date"
 msgstr "Erscheinungsdatum"
-
-msgid "enter release date"
-msgstr "Erscheinungsdatum eingeben"
 
 msgid "Developer"
 msgstr "Entwickler"
 
-msgid "this game's developer"
-msgstr "Entwickler dieses Spiels"
-
 msgid "Publisher"
 msgstr "Herausgeber"
-
-msgid "this game's publisher"
-msgstr "Herausgeber dieses Spiels"
 
 msgid "Game family"
 msgstr "Spiele-Familie"
 
-msgid "this game's game family"
-msgstr "Spiele-Familie dieses Spiels"
-
 msgid "Genres"
 msgstr "Genres"
-
-msgid "enter game genres"
-msgstr "Spiele-Genres eingeben"
 
 msgid "Arcade system"
 msgstr "Arcade System"
 
-msgid "this game's arcade system"
-msgstr "Arcade System dieses Spiels"
-
 msgid "Players"
 msgstr "Spieler"
-
-msgid "this game's number of players"
-msgstr "Spieleranzahl des Spiels"
 
 msgid "Favorite"
 msgstr "Favorit"
 
-msgid "enter favorite"
-msgstr "Als Favorit eintragen"
-
 msgid "Hidden"
 msgstr "Versteckt"
-
-msgid "enter hidden"
-msgstr "Als Versteckt eintragen"
 
 msgid "Kidgame"
 msgstr "Kinderspiel"
 
-msgid "enter kidgame"
-msgstr "Kinderspiel eintragen"
-
 msgid "Play count"
 msgstr "Spielaufrufe"
-
-msgid "enter number of times played"
-msgstr "Anzahl der Spielaufrufe eintragen"
 
 msgid "Last played"
 msgstr "Zuletzt gespielt"
 
-msgid "enter last played date"
-msgstr "Datum des letzten Spielaufrufs eintragen"
-
 msgid "CRC32"
 msgstr "CRC32"
-
-msgid "CRC32 checksum"
-msgstr "CRC32-Prüfsumme"
 
 msgid "MD5"
 msgstr "MD5"
 
-msgid "MD5 checksum"
-msgstr "MD5-Prüfsumme"
-
 msgid "Game time"
 msgstr "Spielzeit"
-
-msgid "how long the game has been played in total (seconds)"
-msgstr "Zeitangabe, wie lange das Spiel insgesamt gespielt wurde (in Sekunden)"
 
 msgid "Languages"
 msgstr "Sprachen"
 
-msgid "this game's languages"
-msgstr "Sprachen dieses Spiels"
-
 msgid "Region"
 msgstr "Region"
 
-msgid "this game's region"
-msgstr "Region dieses Spiels"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos-Hash"
-
-msgid "Cheevos checksum"
-msgstr "Cheevos-Prüfsumme"
 
 msgid "Cheevos Game ID"
 msgstr "Cheevos Spiel-ID"
@@ -1846,9 +1718,6 @@ msgstr "ÜBERGEORDNETER ORDNER"
 msgid "SCREENSHOTS FOLDER"
 msgstr "SCREENSHOT-ORDNER"
 
-msgid "GAME MEDIA"
-msgstr "SPIELEMEDIEN"
-
 msgid "VIEW GAME MANUAL"
 msgstr "SPIELANLEITUNG ANSEHEN"
 
@@ -1876,21 +1745,6 @@ msgstr "ERRUNGENSCHAFTEN DIESES SPIELS ANSEHEN"
 msgid "TAKE OUT OF THE GAMES"
 msgstr "AUS DEN SPIELEN ENTFERNEN"
 
-msgid "DELETE APP"
-msgstr "APP LÖSCHEN"
-
-msgid "DELETE ITEM"
-msgstr "ITEM LÖSCHEN"
-
-msgid "DELETE GAME"
-msgstr "SPIEL LÖSCHEN"
-
-msgid "THIS APP IS RUNNING"
-msgstr "DIESE APP IST GEÖFFNET"
-
-msgid "THIS GAME IS RUNNING"
-msgstr "DIESES SPIEL IST GEÖFFNET"
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
@@ -1899,17 +1753,10 @@ msgstr ""
 "Sie wird nicht deinstalliert."
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-"Die App und ihre Bilder werden gelöscht!\n"
-"Bist du sicher?"
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Dies wird die aktuelle(n) Spiele-Datei(en) löschen!\n"
+"Die zugehörigen Dateien werden gelöscht!\n"
 "Bist du sicher?"
 
 msgid "APP"
@@ -2014,9 +1861,6 @@ msgstr "SCRAPEN"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "ORDNER-METADATEN BEARBEITEN"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "METADATEN DIESES SPIELS BEARBEITEN"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr "EMULATOR UND OPTIONEN"
@@ -2710,8 +2554,8 @@ msgstr "maximum 640x480"
 msgid "ANDROID SETTINGS"
 msgstr "ANDROID-EINSTELLUNGEN"
 
-msgid "OPEN GAME"
-msgstr "GEÖFFNETES SPIEL"
+msgid "NOW OPEN"
+msgstr "JETZT GEÖFFNET"
 
 msgid "GAME SETTINGS"
 msgstr "SPIELEINSTELLUNGEN"
@@ -3091,8 +2935,8 @@ msgstr "SEITE AN SEITE"
 msgid "INTERNAL RESOLUTION"
 msgstr "INTERNE AUFLÖSUNG"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
-msgstr "DIESES SPIEL BEIM START STARTEN"
+msgid "LAUNCH AT STARTUP"
+msgstr "BEIM SYSTEMSTART STARTEN"
 
 msgid "Runner"
 msgstr "Runner"
@@ -3464,8 +3308,8 @@ msgstr "OMX PLAYER VERWENDEN (HARDWARE-BESCHLEUNIGT)"
 msgid "TOOLS"
 msgstr "WERKZEUGE"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "DIESES SPIEL BEIM START NICHT MEHR STARTEN"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr "BEIM SYSTEMSTART NICHT STARTEN"
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "ÖFFENTLICHEN WEB-API-ZUGRIFF AKTIVIEREN"
@@ -4397,8 +4241,8 @@ msgstr "TRENNEN NICHT MÖGLICH."
 msgid "COULD NOT FORGET '%s'."
 msgstr "'%s' KONNTE NICHT ENTFERNT WERDEN."
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
-msgstr "NICHT VERFÜGBAR, SOLANGE EIN SPIEL OFFEN IST"
+msgid "CLOSE WHAT IS OPEN FIRST"
+msgstr "SCHLIESSE ZUERST, WAS GEÖFFNET IST"
 
 msgid "PLAYER ASSIGNMENTS"
 msgstr "SPIELERZUWEISUNGEN"
@@ -5233,11 +5077,11 @@ msgstr ""
 "Der API-Schlüssel von SteamGridDB fehlt. Trage ihn unter Scraper -> Konten "
 "ein."
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
-msgstr "KEIN SPIEL BEI STEAMGRIDDB GEFUNDEN FÜR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
+msgstr "NICHTS IN STEAMGRIDDB GEFUNDEN FÜR"
 
-msgid "SELECT THE GAME"
-msgstr "WÄHLE DAS SPIEL"
+msgid "WHICH ONE IS IT?"
+msgstr "WELCHES IST ES?"
 
 msgid "Nothing to scrape: choose a source for at least one resource"
 msgstr "Nichts zu scrapen: wähle für mindestens eine Ressource eine Quelle"
@@ -5393,10 +5237,8 @@ msgstr "Die Änderungen wurden nicht übernommen"
 msgid "This menu has nothing to set from here."
 msgstr "In diesem Menü gibt es von hier aus nichts einzustellen."
 
-msgid "The emulator of this game is unknown, so it can't be updated."
-msgstr ""
-"Der Emulator dieses Spiels ist unbekannt und kann daher nicht aktualisiert "
-"werden."
+msgid "Its emulator is unknown, so it can't be updated."
+msgstr "Der zugehörige Emulator ist unbekannt und kann daher nicht aktualisiert werden."
 
 msgid "Retrobox could not be asked about this emulator."
 msgstr "Retrobox konnte nicht nach diesem Emulator gefragt werden."
@@ -5513,20 +5355,11 @@ msgstr "ZUM DATUM GEHEN"
 msgid "RESUME"
 msgstr "FORTSETZEN"
 
-msgid "CLOSE APP"
-msgstr "APP SCHLIESSEN"
-
-msgid "CLOSE GAME"
-msgstr "SPIEL SCHLIESSEN"
-
 msgid "FAVORITE"
 msgstr "FAVORIT"
 
 msgid "ACHIEVEMENTS"
 msgstr "ERFOLGE"
-
-msgid "RETURN TO THE APP"
-msgstr "ZURÜCK ZUR APP"
 
 msgid "SCROLL TEXT"
 msgstr "TEXT SCROLLEN"
@@ -5861,20 +5694,12 @@ msgstr "Kind"
 msgid "Basic"
 msgstr "Einfach"
 
-msgid "AN APP IS ALREADY RUNNING"
-msgstr "ES IST SCHON EINE APP GEÖFFNET"
+#, c-format
+msgid "Close %s and start %s?"
+msgstr "%s schließen und %s starten?"
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr "ES IST SCHON EIN SPIEL GEÖFFNET"
-
-msgid "Quit it and start the new one?"
-msgstr "Schließen und das neue starten?"
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr "DAS SPIEL IST NICHT VERFÜGBAR"
-
-msgid "THE RUNNING APP DID NOT QUIT"
-msgstr "DIE GEÖFFNETE APP WURDE NICHT BEENDET"
+msgid "IT IS NOT AVAILABLE"
+msgstr "NICHT VERFÜGBAR"
 
 msgid ""
 "Warning: the emulator/core currently set does not support this game's file "

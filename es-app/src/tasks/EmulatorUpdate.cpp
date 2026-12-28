@@ -81,7 +81,7 @@ namespace
 
 		if (!isPlainName(emulator))
 		{
-			say(window, _("The emulator of this game is unknown, so it can't be updated."), finished);
+			say(window, _("Its emulator is unknown, so it can't be updated."), finished);
 			return true;
 		}
 

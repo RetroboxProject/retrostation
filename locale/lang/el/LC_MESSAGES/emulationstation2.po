@@ -380,19 +380,14 @@ msgstr ""
 msgid "DISLIKED"
 msgstr ""
 
-msgid "CLOSING PREVIOUS GAME..."
+msgid "CLOSING..."
 msgstr ""
 
-msgid "CLOSING GAME..."
+msgid "IT COULD NOT BE CLOSED"
 msgstr ""
 
-msgid "THE RUNNING GAME DID NOT QUIT"
-msgstr ""
-
-msgid "Close the running app?"
-msgstr ""
-
-msgid "Close the running game?"
+#, c-format
+msgid "Close %s?"
 msgstr ""
 
 msgid "YES"
@@ -425,20 +420,11 @@ msgstr ""
 msgid "Name"
 msgstr "Ονομα"
 
-msgid "this game's name"
-msgstr "το ονομα αυτου του παιχνιδιου"
-
 msgid "Description"
 msgstr "Περιγραφη"
 
-msgid "this game's description"
-msgstr "η περιγραφη αυτου του παιχνιδιου"
-
 msgid "Genre"
 msgstr "Ειδος"
-
-msgid "enter game genre"
-msgstr "προσθηκη ειδους παιχνιδιου"
 
 msgid "Tags"
 msgstr ""
@@ -447,9 +433,6 @@ msgid "tags"
 msgstr ""
 
 msgid "Sort name"
-msgstr ""
-
-msgid "enter game sort name"
 msgstr ""
 
 msgid "Emulator"
@@ -467,224 +450,113 @@ msgstr "πυρηνας"
 msgid "Image"
 msgstr "Εικονα"
 
-msgid "enter path to image"
-msgstr "προσθηκη διαδρομης εικονας"
-
 msgid "Video"
 msgstr "Βιντεο"
-
-msgid "enter path to video"
-msgstr "προσθηκη διαδρομης βιντεο"
 
 msgid "Logo"
 msgstr "Λογοτυπο"
 
-msgid "enter path to logo"
-msgstr "προσθηκη διαδρομης λογοτυπου"
-
 msgid "Box"
 msgstr "Κουτι"
 
-msgid "enter path to box"
-msgstr "προσθηκη διαδρομης κουτιου"
-
 msgid "Icon"
-msgstr ""
-
-msgid "enter path to icon"
 msgstr ""
 
 msgid "Screenshot"
 msgstr ""
 
-msgid "enter path to screenshot"
-msgstr ""
-
 msgid "Physical media"
-msgstr ""
-
-msgid "enter path to physical media"
 msgstr ""
 
 msgid "Fan art"
 msgstr "Fan art"
 
-msgid "enter path to fan art"
-msgstr "επιλογη διαδρομης για fanart"
-
 msgid "Title shot"
 msgstr "Στιγμιοτυπο τιτλου"
-
-msgid "enter path to title shot"
-msgstr "επιλογη διαδρομης στιγμιοτυπου τιτλου"
 
 msgid "Manual"
 msgstr "Eγχειριδιο"
 
-msgid "enter path to manual"
-msgstr "επιλογη διαδρομης για εγχειριδιο"
-
 msgid "Magazine"
 msgstr "Περιοδικο"
-
-msgid "enter path to magazine"
-msgstr "προσθηκη διαδρομης για περιοδικο"
 
 msgid "Map"
 msgstr "Χαρτης"
 
-msgid "enter path to map"
-msgstr "επιλογη διαδρομης χαρτη"
-
 msgid "Bezel (16:9)"
 msgstr "Bezel (16:9)"
-
-msgid "enter path to bezel (16:9)"
-msgstr "επιλογη διαδρομης bezel (16:9)"
 
 msgid "Cartridge"
 msgstr "Κασετα"
 
-msgid "enter path to cartridge"
-msgstr "επιλογη διαδρομης κασετας"
-
 msgid "Alt BoxArt"
 msgstr "Εναλλακτικο boxart"
-
-msgid "enter path to alt boxart"
-msgstr "επιλογη διαδρομης εναλλακτικου boxart"
 
 msgid "Box backside"
 msgstr "Πισω πλευρα box"
 
-msgid "enter path to box background"
-msgstr "επιλογη διαδρομης πισω πλευρας box"
-
 msgid "Wheel"
 msgstr "Τροχος"
-
-msgid "enter path to wheel"
-msgstr "επιλογη διαδρομης τροχου"
 
 msgid "Mix"
 msgstr "Μιξη"
 
-msgid "enter path to mix"
-msgstr "επιλογη διαδρομης για μιξη"
-
 msgid "Rating"
 msgstr "Βαθμολογια"
-
-msgid "enter rating"
-msgstr "προσθηκη βαθμολογιας"
 
 msgid "Release date"
 msgstr "Ημερομηνια κυκλοφοριας"
 
-msgid "enter release date"
-msgstr "προσθηκη ημερομηνιας κυκλοφοριας"
-
 msgid "Developer"
 msgstr "Δημιουργος"
-
-msgid "this game's developer"
-msgstr "δημιουργος παιχνιδιου"
 
 msgid "Publisher"
 msgstr "Εκδοτης"
 
-msgid "this game's publisher"
-msgstr "εκδοτης παιχνιδιου"
-
 msgid "Game family"
 msgstr "Οικογενεια παιχνιδιου"
-
-msgid "this game's game family"
-msgstr "οικογενεια παιχνιδιου"
 
 msgid "Genres"
 msgstr "Ειδη"
 
-msgid "enter game genres"
-msgstr "προσθηκη ειδων παιχνιδιων"
-
 msgid "Arcade system"
 msgstr "Συστημα arcade"
-
-msgid "this game's arcade system"
-msgstr "συστημα arcade παιχνιδιου"
 
 msgid "Players"
 msgstr "Παικτες"
 
-msgid "this game's number of players"
-msgstr "αριθμος παικτων παιχνιδιου"
-
 msgid "Favorite"
 msgstr "Αγαπημενο"
-
-msgid "enter favorite"
-msgstr "προσθηκη αγαπημενου"
 
 msgid "Hidden"
 msgstr "Κρυμμενο"
 
-msgid "enter hidden"
-msgstr "προσθηκη κρυμμενου"
-
 msgid "Kidgame"
 msgstr "Παιδικο παιχνιδι"
-
-msgid "enter kidgame"
-msgstr "προσθηκη παιδικου παιχνιδιου"
 
 msgid "Play count"
 msgstr "Φορες που παιχτηκε"
 
-msgid "enter number of times played"
-msgstr "προσθηκη αριθμου φορων που παιχτηκε"
-
 msgid "Last played"
 msgstr "Παιχτηκε τελευταια φορα"
-
-msgid "enter last played date"
-msgstr "προσθηκη τελευταιας φορας παιχνιδιου"
 
 msgid "CRC32"
 msgstr "CRC32"
 
-msgid "CRC32 checksum"
-msgstr "Επαληθευση CRC32"
-
 msgid "MD5"
 msgstr "MD5"
-
-msgid "MD5 checksum"
-msgstr "Επαληθευση MD5"
 
 msgid "Game time"
 msgstr "Χρονος παιχνιδιου"
 
-msgid "how long the game has been played in total (seconds)"
-msgstr "ποση ωρα παιχτηκε το παιχνιδι συνολικα (δευτερολεπτα)"
-
 msgid "Languages"
 msgstr "Γλωσσες"
-
-msgid "this game's languages"
-msgstr "γλωσσες παιχνιδιου"
 
 msgid "Region"
 msgstr "Περιοχη"
 
-msgid "this game's region"
-msgstr "περιοχη παιχνιδιου"
-
 msgid "Cheevos Hash"
 msgstr "Cheevos Hash"
-
-msgid "Cheevos checksum"
-msgstr "Επαληθευση Cheevos"
 
 msgid "Cheevos Game ID"
 msgstr "Κωδικος παιχνιδιου Cheevos"
@@ -1809,9 +1681,6 @@ msgstr "ΓΟΝΙΚΟΣ ΦΑΚΕΛΟΣ"
 msgid "SCREENSHOTS FOLDER"
 msgstr "ΦΑΚΕΛΟΣ ΣΤΙΓΜΙΟΤΥΠΩΝ"
 
-msgid "GAME MEDIA"
-msgstr "ΜΕΣΑ ΠΑΙΧΝΙΔΙΟΥ"
-
 msgid "VIEW GAME MANUAL"
 msgstr "ΠΡΟΒΟΛΗ ΕΓΧΕΙΡΙΔΙΟΥ ΠΑΙΧΝΙΔΙΟΥ"
 
@@ -1839,37 +1708,15 @@ msgstr ""
 msgid "TAKE OUT OF THE GAMES"
 msgstr ""
 
-msgid "DELETE APP"
-msgstr ""
-
-msgid "DELETE ITEM"
-msgstr "ΔΙΑΓΡΑΦΗ ΑΝΤΙΚΕΙΜΕΝΟΥ"
-
-msgid "DELETE GAME"
-msgstr "ΔΙΑΓΡΑΦΗ ΠΑΙΧΝΙΔΙΟΥ"
-
-msgid "THIS APP IS RUNNING"
-msgstr ""
-
-msgid "THIS GAME IS RUNNING"
-msgstr ""
-
 msgid ""
 "The app will stop being a game and go back to the drawer.\n"
 "It is not uninstalled."
 msgstr ""
 
 msgid ""
-"This will delete the app and its pictures!\n"
+"This will delete its files!\n"
 "Are you sure?"
 msgstr ""
-
-msgid ""
-"This will delete the actual game file(s)!\n"
-"Are you sure?"
-msgstr ""
-"Αυτο θα διαγραψει το/α πραγματικο/α αρχειο/α παιχνιδιου/ων!\n"
-"Ειστε σιγουρος;"
 
 msgid "APP"
 msgstr ""
@@ -1969,9 +1816,6 @@ msgstr "SCRAPE"
 
 msgid "EDIT FOLDER METADATA"
 msgstr "ΕΠΕΞΕΡΓΑΣΙΑ ΜΕΤΑΔΕΔΟΜΕΝΩΝ ΦΑΚΕΛΟΥ"
-
-msgid "EDIT THIS GAME'S METADATA"
-msgstr "ΕΠΕΞΕΡΓΑΣΙΑ ΜΕΤΑΔΕΔΟΜΕΝΩΝ ΑΥΤΟΥ ΤΟΥ ΠΑΙΧΝΙΔΙΟΥ"
 
 msgid "EMULATOR AND OPTIONS"
 msgstr ""
@@ -2656,7 +2500,7 @@ msgstr "το πολυ 640x480"
 msgid "ANDROID SETTINGS"
 msgstr ""
 
-msgid "OPEN GAME"
+msgid "NOW OPEN"
 msgstr ""
 
 msgid "GAME SETTINGS"
@@ -3022,7 +2866,7 @@ msgstr "ΔιΠΛΑ-ΔιΠΛΑ"
 msgid "INTERNAL RESOLUTION"
 msgstr "ΕΣΩΤΕΡΙΚΗ ΑΝΑΛΥΣΗ"
 
-msgid "LAUNCH THIS GAME AT STARTUP"
+msgid "LAUNCH AT STARTUP"
 msgstr ""
 
 msgid "Runner"
@@ -3385,8 +3229,8 @@ msgstr ""
 msgid "TOOLS"
 msgstr "ΕΡΓΑΛΕΙΑ"
 
-msgid "STOP LAUNCHING THIS GAME AT STARTUP"
-msgstr "ΜΗ ΕΝΑΡΞΗ ΠΑΙΧΝΙΔΙΟΥ ΣΤΗΝ ΕΚΚΙΝΗΣΗ"
+msgid "DO NOT LAUNCH AT STARTUP"
+msgstr ""
 
 msgid "ENABLE PUBLIC WEB API ACCESS"
 msgstr "ΕΝΕΡΓΟΠΟΙΗΣΗ ΔΗΜΟΣΙΑΣ ΠΡΟΣΒΑΣΗΣ WEB API"
@@ -4272,7 +4116,7 @@ msgstr ""
 msgid "COULD NOT FORGET '%s'."
 msgstr ""
 
-msgid "NOT AVAILABLE WHILE A GAME IS RUNNING"
+msgid "CLOSE WHAT IS OPEN FIRST"
 msgstr ""
 
 msgid "PLAYER ASSIGNMENTS"
@@ -5083,10 +4927,10 @@ msgstr ""
 msgid "SteamGridDB API key is missing. Set it in Scraper -> Accounts."
 msgstr ""
 
-msgid "NO GAME FOUND IN STEAMGRIDDB FOR"
+msgid "NOTHING FOUND IN STEAMGRIDDB FOR"
 msgstr ""
 
-msgid "SELECT THE GAME"
+msgid "WHICH ONE IS IT?"
 msgstr ""
 
 msgid "Nothing to scrape: choose a source for at least one resource"
@@ -5241,7 +5085,7 @@ msgstr ""
 msgid "This menu has nothing to set from here."
 msgstr ""
 
-msgid "The emulator of this game is unknown, so it can't be updated."
+msgid "Its emulator is unknown, so it can't be updated."
 msgstr ""
 
 msgid "Retrobox could not be asked about this emulator."
@@ -5355,19 +5199,10 @@ msgstr ""
 msgid "RESUME"
 msgstr ""
 
-msgid "CLOSE APP"
-msgstr ""
-
-msgid "CLOSE GAME"
-msgstr ""
-
 msgid "FAVORITE"
 msgstr "ΑΓΑΠΗΜΕΝΟ"
 
 msgid "ACHIEVEMENTS"
-msgstr ""
-
-msgid "RETURN TO THE APP"
 msgstr ""
 
 msgid "SCROLL TEXT"
@@ -5696,19 +5531,11 @@ msgstr "Παιδικο"
 msgid "Basic"
 msgstr "Βασικο"
 
-msgid "AN APP IS ALREADY RUNNING"
+#, c-format
+msgid "Close %s and start %s?"
 msgstr ""
 
-msgid "A GAME IS ALREADY RUNNING"
-msgstr ""
-
-msgid "Quit it and start the new one?"
-msgstr ""
-
-msgid "THE GAME IS NOT AVAILABLE"
-msgstr ""
-
-msgid "THE RUNNING APP DID NOT QUIT"
+msgid "IT IS NOT AVAILABLE"
 msgstr ""
 
 msgid ""
