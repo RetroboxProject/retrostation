@@ -945,6 +945,7 @@ void HomeView::onShow()
 
 	// (the editing of the tiles is not kept for when Home comes back)
 	mDockStyle = Settings::getInstance()->getString("DockStyle");
+	mInstantTransition = sectionTransitionStyle() == "instant";
 	endEdit();
 	applyStale();
 
@@ -1273,7 +1274,7 @@ void HomeView::update(int deltaTime)
 
 	updateWidgets(deltaTime);
 
-	const float grow = sectionTransitionStyle() == "instant" ? 1.0f : deltaTime / 140.0f;
+	const float grow = mInstantTransition ? 1.0f : deltaTime / 140.0f;
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);
