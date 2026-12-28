@@ -1097,8 +1097,9 @@ void HomeView::move(int dx, int dy)
 // the views again
 void HomeView::openTile(Window* window, const HomeLayout::Tile& tile)
 {
-	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() :
-		findGame(tile.system, pathOfFile(tile.system, Utils::FileSystem::getFileName(tile.path)));
+	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() : findGame(tile.system, tile.path);
+	if (game == nullptr && tile.kind != HomeLayout::Kind::Continue)
+		game = findGame(tile.system, pathOfFile(tile.system, Utils::FileSystem::getFileName(tile.path)));
 
 	if (game == nullptr)
 		window->displayNotificationMessage(tile.kind == HomeLayout::Kind::Continue ? _("NOTHING PLAYED YET") : _("THIS SHORTCUT IS NOT AVAILABLE"));
