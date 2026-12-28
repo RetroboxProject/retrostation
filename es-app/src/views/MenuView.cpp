@@ -5,8 +5,6 @@
 #include "renderers/Renderer.h"
 #include "views/ViewController.h"
 
-#include <vector>
-
 MenuView::MenuView(Window* window) : GuiComponent(window), mRebuild(false)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
@@ -14,31 +12,32 @@ MenuView::MenuView(Window* window) : GuiComponent(window), mRebuild(false)
 
 MenuView::~MenuView()
 {
-	releaseMenu();
+	mMenu.reset();
 }
 
-// The pages that the menu opened call it: with one of them still open, as the one that asked for another theme, it is kept until
-// a menu is made with none
+// Rebuilding while a page opened by the menu is still on top defers replacing mMenu instead of leaking old trees
 void MenuView::releaseMenu()
 {
-	static auto& kept = *new std::vector<std::unique_ptr<GuiMenu>>(); // (never destroyed: the end of the program has nothing to draw with)
-
 	const GuiComponent* top = mWindow->peekGui();
 	if (top != nullptr && !(ViewController::hasInstance() && top == ViewController::get()))
 	{
-		if (mMenu != nullptr)
-			kept.push_back(std::move(mMenu));
+		mRebuild = true;
 		return;
 	}
 
-	kept.clear();
 	mMenu.reset();
 }
 
 void MenuView::build()
 {
 	mRebuild = false;
-	releaseMenu();
+	const GuiComponent* top = mWindow->peekGui();
+	if (top != nullptr && !(ViewController::hasInstance() && top == ViewController::get()) && mMenu != nullptr)
+	{
+		mRebuild = true;
+		return;
+	}
+
 	mMenu.reset(new GuiMenu(mWindow, false, true));
 }
 
