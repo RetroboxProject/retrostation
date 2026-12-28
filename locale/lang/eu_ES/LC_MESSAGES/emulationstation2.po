@@ -3394,8 +3394,8 @@ msgstr "EZKUTATU EMULATIONSTATION JOKO BAT EXEKUTATZEAN"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "MANTENDU EMULATIONSTATION IREKITA JOKOAREN ATZEAN"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "MANTENDU IREKITA WINDOWS JOKOEKIN ETA KODIREKIN ERE"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Itzuli Home-ra itxi gabe. Desaktibatuta badago, pantaila beltz geratzen da atzean."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "IRTETEKO MENU OSOA"

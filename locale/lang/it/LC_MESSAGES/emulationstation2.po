@@ -3386,8 +3386,8 @@ msgstr "NASCONDI IMMAGINE SPLASH ES ALL'AVVIO DEL GIOCO"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "TIENI EMULATIONSTATION APERTO DIETRO AL GIOCO"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "TIENILO APERTO ANCHE CON I GIOCHI WINDOWS E KODI"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Torna alla Home senza chiuderlo. Se disattivato, lo schermo resta nero dietro."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "ESCI DEFINITIVAMENTE DAL MENU"

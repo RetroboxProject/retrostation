@@ -1672,6 +1672,15 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		systemConfiguration->addWithLabel(runnerLabel, emulChoice);
 	}
 
+	// only with Home mode on: without it there is no Home to go back to
+	if (GameSession::homeModeEnabled())
+	{
+		auto homeMode = std::make_shared<OptionListComponent<std::string>>(mWindow, _("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"));
+		homeMode->addRange({ { _("AUTO"), "auto" }, { _("ON") , "1" }, { _("OFF"), "0" } }, SystemConf::getInstance()->get(configName + ".home_mode"));
+		systemConfiguration->addWithDescription(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), _("Go back to Home without closing it. When off, the screen stays black behind it."), homeMode);
+		systemConfiguration->addSaveFunc([configName, homeMode] { SystemConf::getInstance()->set(configName + ".home_mode", homeMode->getSelected()); });
+	}
+
 	// (the rest is what the launcher passes on to the emulators)
 	if (!ApiSystem::hasLauncherSettings())
 	{

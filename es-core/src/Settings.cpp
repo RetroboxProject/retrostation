@@ -447,8 +447,8 @@ void Settings::setDefaults()
 
 	// Home mode: ES stays alive behind the running game and can be brought back to the front
 	// (see GameSession). Off: the game blocks ES, as it always did.
+	// With it on, home_mode = 0 in games.ini leaves a game or a system out
 	mBoolMap["HomeMode"] = false;
-	mBoolMap["HomeModeWindows"] = true; // also with Windows games and Kodi (see GameSession::homeModeFor)
 	mStringMap["HomeHomeButton"] = "a"; // with the hotkey, to go to Home from ES
 	mStringMap["GalleryGroup"] = "none"; // how the screenshots are grouped: none, game or date
 	mStringMap["OsdPosition"] = "topright"; // corner of the screen for notifications: topright or topleft

@@ -3397,8 +3397,8 @@ msgstr "CACHER EMULATIONSTATION AU LANCEMENT D’UN JEU"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "GARDER EMULATIONSTATION OUVERT DERRIÈRE LE JEU"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "LE GARDER OUVERT AUSSI AVEC LES JEUX WINDOWS ET KODI"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Reviens à Home sans le fermer. Si désactivé, l'écran reste noir derrière."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "AFFICHER LE MENU QUITTER COMPLET"

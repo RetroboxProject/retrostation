@@ -683,7 +683,6 @@ void GuiMenu::addDeveloperInterfaceSettings(GuiSettings* s)
 	if (Utils::Platform::isRetroboxSession())
 	{
 		s->addSwitch(_("KEEP EMULATIONSTATION OPEN BEHIND THE GAME"), "HomeMode", true);
-		s->addSwitch(_("KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"), "HomeModeWindows", true);
 	}
 #endif
 

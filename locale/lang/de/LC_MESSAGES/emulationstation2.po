@@ -3417,8 +3417,8 @@ msgstr "BEIM STARTEN EINES SPIELS EMULATIONSTATION AUSBLENDEN"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "EMULATIONSTATION HINTER DEM SPIEL GEÖFFNET LASSEN"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "AUCH BEI WINDOWS-SPIELEN UND KODI GEÖFFNET LASSEN"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Kehre zu Home zurück, ohne es zu schließen. Wenn aus, bleibt der Bildschirm dahinter schwarz."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "VOLLSTÄNDIGES EXIT-MENÜ ANZEIGEN"

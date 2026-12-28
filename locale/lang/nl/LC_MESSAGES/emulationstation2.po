@@ -3406,8 +3406,8 @@ msgstr "EMULATIONSTATION VERBERGEN TIJDENS EEN SPEL"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "EMULATIONSTATION OPEN HOUDEN ACHTER HET SPEL"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "OOK OPEN HOUDEN BIJ WINDOWS-SPELLEN EN KODI"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Ga terug naar Home zonder het te sluiten. Indien uit, blijft het scherm erachter zwart."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "COMPLEET AFSLUITEN MENU"

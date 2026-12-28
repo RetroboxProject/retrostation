@@ -3397,8 +3397,8 @@ msgstr "AMAGAR EMULATIONSTATION MENTRE S’EXECUTA UN JOC"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "MANTENIR EMULATIONSTATION OBERT DARRERE EL JOC"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "MANTENIR-LO OBERT TAMBÉ AMB JOCS DE WINDOWS I KODI"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Torna a Home sense tancar-lo. Si està desactivat, la pantalla queda en negre al darrere."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "MENÚ SORTIR COMPLET"

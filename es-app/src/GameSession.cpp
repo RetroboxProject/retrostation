@@ -429,11 +429,7 @@ bool GameSession::homeModeEnabled()
 
 bool GameSession::homeModeFor(FileData* game)
 {
-	if (!homeModeEnabled() || game == nullptr || Settings::getInstance()->getBool("HomeModeWindows"))
-		return homeModeEnabled();
-
-	const std::string system = game->getSourceFileData()->getSystem()->getName();
-	return system != "windows" && system != "windows_installers" && game->getEmulator() != "kodi";
+	return homeModeEnabled() && (game == nullptr || game->getCurrentGameSetting("home_mode") != "0");
 }
 
 bool GameSession::canMinimize()

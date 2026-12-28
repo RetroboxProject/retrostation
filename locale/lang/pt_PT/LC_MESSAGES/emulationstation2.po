@@ -3394,8 +3394,8 @@ msgstr "OCULTAR EMULATIONSTATION AO EXECUTAR UM JOGO"
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr "MANTER O EMULATIONSTATION ABERTO POR TRÁS DO JOGO"
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
-msgstr "MANTÊ-LO ABERTO TAMBÉM COM JOGOS DO WINDOWS E O KODI"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
+msgstr "Volta ao Home sem o fechar. Se desativado, o ecrã fica preto por trás."
 
 msgid "COMPLETE QUIT MENU"
 msgstr "MENU DE SAÍDA COMPLETO"

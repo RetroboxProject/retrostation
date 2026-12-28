@@ -3320,7 +3320,7 @@ msgstr ""
 msgid "KEEP EMULATIONSTATION OPEN BEHIND THE GAME"
 msgstr ""
 
-msgid "KEEP IT OPEN BEHIND WINDOWS GAMES AND KODI TOO"
+msgid "Go back to Home without closing it. When off, the screen stays black behind it."
 msgstr ""
 
 msgid "COMPLETE QUIT MENU"
