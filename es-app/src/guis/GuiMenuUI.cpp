@@ -921,11 +921,8 @@ void GuiMenu::openUISettings()
 		}
 	}
 
-	auto fontScale = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FONT SCALE"), false);
-	fontScale->addRange({ { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" } ,{ "50%", "0.5" } },
-		Settings::getInstance()->getString("FontScale"));
-	s->addWithLabel(_("THEME FONT SCALE"), fontScale);
-	s->addSaveFunc([s, fontScale] { if (Settings::getInstance()->setString("FontScale", fontScale->getSelected())) s->setVariable("reboot", true); });
+	s->addOptionList(_("THEME FONT SCALE"), { { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" },{ "50%", "0.5" } },
+		"FontScale", true, [s] { s->setVariable("reboot", true); });
 
 	s->addOptionList(_("SIZE OF THE MENUS"), _("With their windows and the notifications. The larger, the easier to touch."),
 		{ { "75%", "0.75" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" } }, "MenuFontScale", true, [s]
@@ -934,10 +931,8 @@ void GuiMenu::openUISettings()
 		s->setVariable("reloadGuiMenu", true);
 	});
 
-	auto fullScreenMenus = std::make_shared< OptionListComponent<std::string> >(mWindow, _("FULL SCREEN MENUS"), false);
-	fullScreenMenus->addRange({ { _("AUTO"), "" },{ _("YES"), "true" },{ _("NO"), "false" } }, Settings::getInstance()->getString("FullScreenMenu"));
-	s->addWithLabel(_("FULL SCREEN MENUS"), fullScreenMenus);
-	s->addSaveFunc([s, fullScreenMenus] { if (Settings::getInstance()->setString("FullScreenMenu", fullScreenMenus->getSelected())) s->setVariable("reboot", true); });
+	s->addOptionList(_("FULL SCREEN MENUS"), { { _("AUTO"), "" },{ _("YES"), "true" },{ _("NO"), "false" } },
+		"FullScreenMenu", true, [s] { s->setVariable("reboot", true); });
 
 	if (ViewController::homeEnabled())
 		s->addOptionList(_("BUTTONS OF THE DOCK"), _("The ones at the bottom of Home. In automatic they are dark or light, as the theme, with colored icons."),
