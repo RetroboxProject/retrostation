@@ -98,19 +98,19 @@ void GuiMenu::openLatencyReductionConfiguration(Window* mWindow, std::string con
 
 	guiLatency->addOptionList(_("RUN-AHEAD FRAMES"), _("High numbers can result in visible jitter."),
 		{ { _("AUTO"), "" }, { _("NONE"), "0" }, { "1", "1" }, { "2", "2" }, { "3", "3" }, { "4", "4" }, { "5", "5" }, { "6", "6" } },
-		configName + ".runahead", false);
+		configName + ".runahead", false, nullptr);
 
 	guiLatency->addOptionList(_("USE SECOND INSTANCE FOR RUN-AHEAD"), _("Can prevent audio skips on button presses."),
 		{ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } },
-		configName + ".secondinstance", false);
+		configName + ".secondinstance", false, nullptr);
 
 	guiLatency->addOptionList(_("AUTO FRAME DELAY"), _("Automatically decrease frame delay temporarily to prevent frame drops. Can introduce stuttering."),
 		{ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } },
-		configName + ".video_frame_delay_auto", false);
+		configName + ".video_frame_delay_auto", false, nullptr);
 
 	guiLatency->addOptionList(_("VARIABLE REFRESH RATE"), _("Don't deviate from core requested timing. G-Sync, FreeSync, HDMI 2.1 VRR."),
 		{ { _("AUTO"), "" }, { _("ON"), "1" }, { _("OFF"), "0" } },
-		configName + ".vrr_runloop_enable", false);
+		configName + ".vrr_runloop_enable", false, nullptr);
 
 	mWindow->pushGui(guiLatency);
 }
@@ -799,7 +799,7 @@ void GuiMenu::openGamesSettings()
 
 	s->addOptionList(_("SHOW SAVESTATE MANAGER"), _("Display savestate manager before launching a game."),
 		{ { _("NO"), "auto" }, { _("ALWAYS"), "1" }, { _("IF NOT EMPTY"), "2" } },
-		"global.savestates", false);
+		"global.savestates", false, nullptr);
 
 	s->addGroup(_("DEFAULT GLOBAL SETTINGS"));
 
