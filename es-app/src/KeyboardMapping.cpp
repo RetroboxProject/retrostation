@@ -1,6 +1,7 @@
 #include "KeyboardMapping.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+#include "InputConfig.h"
 #include "Log.h"
 #include <rapidjson/rapidjson.h>
 #include <rapidjson/pointer.h>
@@ -187,15 +188,6 @@ bool KeyMappingFile::checkTriggerExists(const std::string& target, const std::st
 	return false;
 }
 
-bool KeyMappingFile::checkTargetExists(const std::string& target)
-{
-	for (auto map : keyMap)
-		if (map.key == target)
-			return true;
-
-	return false;
-}
-
 std::string KeyMappingFile::getTriggerFromP2k(const std::string& target)
 {
 	for (auto map : triggerNames)
@@ -222,7 +214,10 @@ KeyMappingFile KeyMappingFile::load(const std::string& fileName)
 	if (!Utils::FileSystem::exists(fileName))
 		return ret;
 
+	// (the buttons that confirm and go back, whichever they are now: see launcher/pad_profile.py in retrobox-core)
 	std::string json = Utils::FileSystem::readAllText(fileName);
+	json = Utils::String::replace(json, "${CONFIRM}", BUTTON_OK);
+	json = Utils::String::replace(json, "${BACK}", BUTTON_BACK);
 
 	rapidjson::Document doc;
 	doc.Parse(json.c_str());
@@ -278,19 +273,27 @@ KeyMappingFile KeyMappingFile::load(const std::string& fileName)
 					if (action["target"].IsArray())
 					{
 						for (auto& target : action["target"].GetArray())
-						{
-							if (map.type != "key" || checkTargetExists(target.GetString()))
-								map.targets.insert(target.GetString());
-						}
+							map.targets.insert(target.GetString());
 					}
 					else
 					{
-						if (map.type != "key" || checkTargetExists(action["target"].GetString()))
-							map.targets.insert(action["target"].GetString());
+						map.targets.insert(action["target"].GetString());
 					}				
 				}
 
-				if ((map.targets.size() > 0 || map.type == "mouse") && map.triggers.size() > 0)
+				static const std::set<std::string> edited = { "type", "mode", "description", "trigger", "target" };
+				for (const auto& member : action.GetObject())
+				{
+					if (edited.count(member.name.GetString()) != 0)
+						continue;
+
+					rapidjson::StringBuffer text;
+					rapidjson::Writer<rapidjson::StringBuffer> writer(text);
+					member.value.Accept(writer);
+					map.options[member.name.GetString()] = text.GetString();
+				}
+
+				if (map.isComplete())
 					pm.mappings.push_back(map);
 			}
 
@@ -348,7 +351,7 @@ void KeyMappingFile::save(const std::string& fileName)
 		{
 			auto mapping = player.mappings[m];
 
-			if (mapping.triggers.size() == 0 || (mapping.targets.size() == 0 && mapping.type != "mouse"))
+			if (!mapping.isComplete())
 				continue;
 
 			writer.StartObject();
@@ -404,6 +407,12 @@ void KeyMappingFile::save(const std::string& fileName)
 			{
 				writer.Key("description");
 				writer.String(mapping.description.c_str());
+			}
+
+			for (const auto& option : mapping.options)
+			{
+				writer.Key(option.first.c_str());
+				writer.RawValue(option.second.c_str(), option.second.size(), rapidjson::kObjectType);
 			}
 
 			writer.EndObject();
@@ -503,10 +512,16 @@ bool KeyMappingFile::isValid()
 
 	for (auto p : players)
 		for (auto m : p.mappings)
-			if (m.targets.size() > 0 && m.triggers.size() > 0)
+			if (m.isComplete())
 				return true;
 
 	return false;
+}
+
+// (what moves the pointer or the wheel has no target)
+bool KeyMappingFile::KeyMapping::isComplete() const
+{
+	return !triggers.empty() && (!targets.empty() || type == "mouse" || type == "scroll");
 }
 
 bool KeyMappingFile::KeyMapping::triggerEquals(const std::string& names)

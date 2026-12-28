@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <set>
+#include <map>
 
 class KeyMappingFile
 {
@@ -11,7 +12,6 @@ public:
 	static KeyMappingFile fromP2k(const std::string& fileName);
 
 	static bool checkTriggerExists(const std::string& target, const std::string& type);
-	static bool checkTargetExists(const std::string& target);
 
 	static std::string getTriggerFromP2k(const std::string& target);
 	static std::string getTargetFromP2k(const std::string& target);
@@ -40,6 +40,12 @@ public:
 		std::set<std::string> targets;		
 
 		std::string			  description;
+
+		bool isComplete() const; // it has all that it needs to do something
+
+		// The rest of what the file says of it (the speed of the mouse, what has to be held...), as it is there: it is not edited,
+		// and is written back
+		std::map<std::string, std::string> options;
 	};
 
 	struct PlayerMapping
