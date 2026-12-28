@@ -52,7 +52,12 @@ void GuiSettings::addBackButton()
 void GuiSettings::update(int deltaTime)
 {
 	if (!mKeepMenuPosition)
-		mMenu.setPosition((mSize.x() - mMenu.getSize().x()) / 2.0f, (mSize.y() - mMenu.getSize().y()) / 2.0f);
+	{
+		const float targetX = (mSize.x() - mMenu.getSize().x()) / 2.0f;
+		const float targetY = (mSize.y() - mMenu.getSize().y()) / 2.0f;
+		if (mMenu.getPosition().x() != targetX || mMenu.getPosition().y() != targetY)
+			mMenu.setPosition(targetX, targetY);
+	}
 
 	PageView::update(deltaTime); // (last: it may take this away)
 }
@@ -183,86 +188,18 @@ void GuiSettings::addSubMenu(const std::string& label, const std::function<void(
 void GuiSettings::addInputTextConfigRow(const std::string& title, const std::string& settingsID, bool password, bool storeInSettings
 	, const std::function<void(Window*, std::string/*title*/, std::string /*value*/, const std::function<void(std::string)>& onsave)>& customEditor)
 {
-	auto theme = ThemeData::getMenuTheme();
-	std::shared_ptr<Font> font = theme->Text.font;
-	unsigned int color = theme->Text.color;
-
-	// LABEL
-	Window *window = mWindow;
-	ComponentListRow row;
-
-	auto lbl = std::make_shared<TextComponent>(window, title, font, color);
-	if (EsLocale::isRTL())
-		lbl->setHorizontalAlignment(Alignment::ALIGN_RIGHT);
-
-	row.addElement(lbl, true); // label
-
-	std::string value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
-
-	std::string text = ((password && value != "") ? "*********" : value);
-	std::shared_ptr<TextComponent> ed = std::make_shared<TextComponent>(window, text, font, color, ALIGN_RIGHT);
-	if (EsLocale::isRTL())
-		ed->setHorizontalAlignment(Alignment::ALIGN_LEFT);
-		
-	// ed->setRenderBackground(true); ed->setBackgroundColor(0xFFFF00FF); // Debug only
-	
-	ed->setSize(font->sizeText(text+"  ").x(), 0);
-	row.addElement(ed, false);
-
-	auto spacer = std::make_shared<GuiComponent>(mWindow);
-	spacer->setSize(Renderer::getScreenWidth() * 0.005f, 0);
-	row.addElement(spacer, false);
-
-	auto bracket = std::make_shared<ImageComponent>(mWindow);
-	bracket->setImage(theme->Icons.arrow);
-	bracket->setResize(Vector2f(0, lbl->getFont()->getLetterHeight()));
-
-	if (EsLocale::isRTL())
-		bracket->setFlipX(true);
-
-	row.addElement(bracket, false);
-
-	// it needs a local copy for the lambdas
 	std::string localSettingsID = settingsID;
+	bool localStoreInSettings = storeInSettings;
+	auto valuePtr = std::make_shared<std::string>(localStoreInSettings ? Settings::getInstance()->getString(localSettingsID) : SystemConf::getInstance()->get(localSettingsID));
 
-	auto updateVal = [this, font, ed, localSettingsID, password, storeInSettings](const std::string &newVal)
+	addInputTextRow(title, *valuePtr, password, customEditor, [localSettingsID, localStoreInSettings, valuePtr](const std::string& newVal)
 	{
-		if (!password)
-		{
-			ed->setValue(newVal);
-			ed->setSize(font->sizeText(newVal + "  ").x(), 0);
-
-			mMenu.updateSize();
-		}
-		else
-		{
-			ed->setValue("*********");
-			ed->setSize(font->sizeText("*********  ").x(), 0);
-			mMenu.updateSize();
-		}
-
-		if (storeInSettings)
+		*valuePtr = newVal;
+		if (localStoreInSettings)
 			Settings::getInstance()->setString(localSettingsID, newVal);
 		else
 			SystemConf::getInstance()->set(localSettingsID, newVal);
-	}; // ok callback (apply new value to ed)
-
-	bool localStoreInSettings = storeInSettings;
-	row.makeAcceptInputHandler([this, title, updateVal, localSettingsID, localStoreInSettings, customEditor, password]
-	{
-		std::string data = localStoreInSettings ? Settings::getInstance()->getString(localSettingsID) : SystemConf::getInstance()->get(localSettingsID);
-
-#ifdef BATOCERA
-		if (password && (SystemConf::getInstance()->get("system.security.enabled") == "1"))
-			data.clear();
-#endif
-		if (customEditor != nullptr)
-			customEditor(mWindow, title, data, updateVal);
-		else
-			GuiTextEditPopup::open(mWindow, title, data, updateVal);
 	});
-
-	addRow(row);
 }
 
 void GuiSettings::addInputTextRow(const std::string& title, const std::string& value, bool password
@@ -396,8 +333,6 @@ void GuiSettings::addFileBrowser(const std::string& title, const std::string& se
 
 std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title, const std::string& description, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged, const std::string& iconName)
 {
-	Window* window = mWindow;
-
 	bool value = storeInSettings ? Settings::getInstance()->getBool(settingsID) : SystemConf::getInstance()->getBool(settingsID);
 
 	auto comp = std::make_shared<SwitchComponent>(mWindow);
@@ -423,8 +358,6 @@ std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title
 
 std::shared_ptr<OptionListComponent<std::string>> GuiSettings::addOptionList(const std::string& title, const std::string& description, const std::vector<std::pair<std::string, std::string>>& values, const std::string& settingsID, bool storeInSettings, const std::function<void()>& onChanged, const std::string& iconName)
 {
-	Window* window = mWindow;
-
 	std::string value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
 
 	auto comp = std::make_shared<OptionListComponent<std::string>>(mWindow, title, false);
