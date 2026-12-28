@@ -846,8 +846,21 @@ void HomeView::refreshClock()
 #endif
 	const struct tm& local = mLocal;
 	const bool clock12 = Settings::getInstance()->getBool("ClockMode12");
-	const bool minuteChanged = (local.tm_min != mLastClockMinute) || (local.tm_hour != 0 && mLastClockMinute < 0) || (clock12 != mLastClock12);
-	const bool dayChanged = (local.tm_yday != mLastClockDay) || (mLastClockDay < 0);
+	bool anyClockEmpty = false;
+	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
+	{
+		if (mTiles[i].kind == HomeLayout::Kind::DigitalClock || mTiles[i].kind == HomeLayout::Kind::Date)
+		{
+			if ((mTileViews[i].big && mTileViews[i].big->getValue().empty()) ||
+				(mTileViews[i].small && mTileViews[i].small->getValue().empty()))
+			{
+				anyClockEmpty = true;
+				break;
+			}
+		}
+	}
+	const bool minuteChanged = anyClockEmpty || (local.tm_min != mLastClockMinute) || (local.tm_hour != 0 && mLastClockMinute < 0) || (clock12 != mLastClock12);
+	const bool dayChanged = anyClockEmpty || (local.tm_yday != mLastClockDay) || (mLastClockDay < 0);
 	if (!minuteChanged && !dayChanged)
 		return;
 
