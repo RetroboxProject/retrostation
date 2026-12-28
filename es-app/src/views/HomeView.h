@@ -124,6 +124,7 @@ private:
 	// geometry
 	static float editRowHeight() { return UiMetrics::titleTop() * 0.727f; } // the row over the tiles: what to do in the edit mode
 	Renderer::Rect viewport() const;
+	mutable Renderer::Rect mViewport;
 	float cellSize() const;          // dashboard: one cell
 	float contentExtent() const;     // the scrolled dimension
 	int tileAt(int x, int y) const;  // dashboard

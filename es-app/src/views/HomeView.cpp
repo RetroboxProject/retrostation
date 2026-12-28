@@ -45,10 +45,14 @@ HomeView::HomeView(Window* window)
 // The area under the row of sections and over the help bar
 Renderer::Rect HomeView::viewport() const
 {
-	int top = (int)(UiMetrics::titleTop() * 1.227f + editRowHeight());
-	int bottom = (int)(mSize.y() * 0.08f + dockHeight() + mSize.y() * 0.025f);
-	int margin = (int)UiMetrics::pageMargin();
-	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
+	if (mViewport.w <= 0)
+	{
+		int top = (int)(UiMetrics::titleTop() * 1.227f + editRowHeight());
+		int bottom = (int)(mSize.y() * 0.08f + dockHeight() + mSize.y() * 0.025f);
+		int margin = (int)UiMetrics::pageMargin();
+		mViewport = Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
+	}
+	return mViewport;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -233,6 +237,7 @@ void HomeView::reload()
 // Builds the texts, icons and positions for the current size
 void HomeView::relayout()
 {
+	mViewport = Renderer::Rect(0, 0, 0, 0);
 	auto theme = ThemeData::getMenuTheme();
 
 	float y = UiMetrics::titleTop();
