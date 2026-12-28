@@ -364,7 +364,7 @@ void GuiSettings::addFileBrowser(const std::string& title, const std::string& se
 	row.addElement(spacer, false);
 
 	auto bracket = std::make_shared<ImageComponent>(window);
-	bracket->setImage(ThemeData::getMenuTheme()->Icons.arrow);
+	bracket->setImage(theme->Icons.arrow);
 	bracket->setResize(Vector2f(0, lbl->getFont()->getLetterHeight()));
 	row.addElement(bracket, false);
 

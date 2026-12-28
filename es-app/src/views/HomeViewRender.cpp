@@ -144,9 +144,8 @@ unsigned int widgetColor(HomeLayout::Kind kind)
 	}
 }
 
-void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h, float scaleX, float scaleY)
+void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<ThemeData::ThemeMenu>& theme, int index, float x, float y, float w, float h, float scaleX, float scaleY)
 {
-	auto theme = ThemeData::getMenuTheme();
 	const HomeLayout::Tile& tile = mTiles[index];
 	TileView& view = mTileViews[index];
 	bool selected = index == mTileSelected;
@@ -245,7 +244,7 @@ void HomeView::renderTile(const Transform4x4f& trans, int index, float x, float 
 	}
 }
 
-void HomeView::renderDashboard(const Transform4x4f& trans)
+void HomeView::renderDashboard(const Transform4x4f& trans, const std::shared_ptr<ThemeData::ThemeMenu>& theme)
 {
 	Renderer::Rect view = viewport();
 	float cell = cellSize();
@@ -287,7 +286,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 			continue;
 		}
 
-		renderTile(trans, i, x, y, w, h, scaleX, scaleY);
+		renderTile(trans, theme, i, x, y, w, h, scaleX, scaleY);
 	}
 
 	if (floating >= 0 && floating < (int)mTiles.size() && floating < (int)mCells.size() && floating < (int)mTileViews.size())
@@ -304,15 +303,14 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 		y -= h * (lift - 1.0f) / 2.0f;
 
 		// (no shadow under it: it only grows)
-		renderTile(trans, floating, x, y, w, h, lift, lift);
+		renderTile(trans, theme, floating, x, y, w, h, lift, lift);
 	}
 
-	renderEditing(trans);
+	renderEditing(trans, theme);
 
 	// the cursor on an empty cell: the same outline as on a tile, over a faint cell
 	if (mTileSelected < 0 && !mDockFocus)
 	{
-		auto theme = ThemeData::getMenuTheme();
 		float inset = cell * 0.03f;
 		float x = view.x + mCursorCol * cell - scroll;
 		float y = view.y + mCursorRow * cell;
@@ -331,12 +329,11 @@ void HomeView::renderDashboard(const Transform4x4f& trans)
 }
 
 // What is drawn over the tiles while they are edited: the handles of the selected one, and the button +
-void HomeView::renderEditing(const Transform4x4f& trans)
+void HomeView::renderEditing(const Transform4x4f& trans, const std::shared_ptr<ThemeData::ThemeMenu>& theme)
 {
 	if (mTileMode != TileMode::Edit)
 		return;
 
-	auto theme = ThemeData::getMenuTheme();
 	const float cell = cellSize();
 	const Renderer::Rect view = viewport();
 
@@ -391,7 +388,8 @@ void HomeView::render(const Transform4x4f& parentTrans)
 	Renderer::setMatrix(trans);
 	drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
 
-	renderDashboard(trans);
+	const auto theme = ThemeData::getMenuTheme();
+	renderDashboard(trans, theme);
 	renderScrollbar(trans);
 	renderTrash(trans);
 	if (mDockSlide < 1.0f)

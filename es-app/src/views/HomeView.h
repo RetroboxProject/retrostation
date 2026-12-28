@@ -184,7 +184,7 @@ private:
 	void touchTile(int tile);
 	Renderer::Rect plusRect() const;
 	bool inPanelAt(int x, int y) const;
-	void renderEditing(const Transform4x4f& trans);
+	void renderEditing(const Transform4x4f& trans, const std::shared_ptr<ThemeData::ThemeMenu>& theme);
 
 	// the colors of a widget, where the dock is while the tiles are edited: the one of the widget, and each of the palette
 	bool paletteAvailable() const;
@@ -223,8 +223,8 @@ private:
 	static FileData* findGame(const std::string& system, const std::string& path);
 
 	// drawing
-	void renderDashboard(const Transform4x4f& trans);
-	void renderTile(const Transform4x4f& trans, int index, float x, float y, float w, float h, float scaleX = 1.0f, float scaleY = 1.0f);
+	void renderDashboard(const Transform4x4f& trans, const std::shared_ptr<ThemeData::ThemeMenu>& theme);
+	void renderTile(const Transform4x4f& trans, const std::shared_ptr<ThemeData::ThemeMenu>& theme, int index, float x, float y, float w, float h, float scaleX = 1.0f, float scaleY = 1.0f);
 	void renderAnalogClock(const Transform4x4f& trans, float cx, float cy, float radius, unsigned int color);
 
 	std::unique_ptr<TextComponent> mEmpty;

@@ -703,7 +703,6 @@ static std::string fitText(const std::shared_ptr<Font>& font, const std::string&
 
 void HomeView::relayoutInfo()
 {
-	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
 	float pad = dock.h * 0.12f;
 
