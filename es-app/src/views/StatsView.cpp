@@ -76,7 +76,6 @@ static const int TOP_STEPS[] = { 5, 10, 25, 50, 100 };
 StatsView::StatsView(Window* window)
 	: ScrollPage(window, _("STATISTICS")), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0)
 {
-	rebuild();
 }
 
 // What was played may have changed since it was last shown

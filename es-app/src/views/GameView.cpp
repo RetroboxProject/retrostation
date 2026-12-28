@@ -510,14 +510,31 @@ void GameView::relayout()
 // smoothing). Without one there is none, and it is the background of the menus.
 void GameView::buildBackground()
 {
-	mBlur.reset();
-
 	if (mGame == nullptr)
+	{
+		mBlur.reset();
+		mBlurPath.clear();
 		return;
+	}
 
 	std::string path = mGame->getImagePath();
 	if (path.empty() || !Utils::FileSystem::exists(path))
+	{
+		mBlur.reset();
+		mBlurPath.clear();
 		return;
+	}
+
+	if (mBlur != nullptr && path == mBlurPath && mBlurSize.x() > 0 && mBlurSize.y() > 0)
+	{
+		float cover = std::max(mSize.x() / mBlurSize.x(), mSize.y() / mBlurSize.y()) * 1.6f;
+		mBlur->setResize(mBlurSize.x() * cover, mBlurSize.y() * cover);
+		mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
+		return;
+	}
+
+	mBlur.reset();
+	mBlurPath.clear();
 
 	ResourceData data = ResourceManager::getInstance()->getFileData(path);
 	if (data.ptr == nullptr || data.length == 0)
@@ -562,6 +579,8 @@ void GameView::buildBackground()
 
 	mBlur = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 	mBlur->setImage(texture);
+	mBlurPath = path;
+	mBlurSize = Vector2f((float)w, (float)h);
 
 	// covers the screen
 	// (a good deal bigger than that: only the middle of the picture, and softer)

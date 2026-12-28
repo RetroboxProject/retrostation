@@ -49,10 +49,70 @@ GuiMobileConfig::GuiMobileConfig(Window* window, std::unique_ptr<MobileConfigSer
 	mStatus = _("Waiting for your phone...");
 	mServer->setOnApplied([this](int changed)
 	{
+		std::lock_guard<std::mutex> lock(mStatusMutex);
 		mStatus = changed > 0 ? _("Applied") + " (" + std::to_string(changed) + ")" : _("There is nothing to apply.");
+		mStatusDirty.store(true, std::memory_order_release);
 	});
 
 	buildCode();
+	layoutTexts();
+}
+
+void GuiMobileConfig::layoutTexts()
+{
+	auto theme = ThemeData::getMenuTheme();
+	const float W = mSize.x(), H = mSize.y();
+	if (W <= 0.0f || H <= 0.0f)
+		return;
+
+	const unsigned int color = theme->Text.color;
+	const std::string fontPath = theme->Text.font->getPath();
+	auto textFont = Font::get((int)(H * 0.03f), fontPath);
+	auto smallFont = Font::get((int)(H * 0.022f), fontPath);
+
+	if (!mHintText)
+		mHintText.reset(new TextComponent(mWindow, _("Scan the code with your phone, connected to the same network as this one."), textFont, faintText(0xC0), ALIGN_CENTER));
+	else
+	{
+		mHintText->setFont(textFont);
+		mHintText->setColor(faintText(0xC0));
+	}
+	mHintText->setPosition(W * 0.1f, H * 0.175f);
+	mHintText->setSize(W * 0.8f, 0);
+
+	std::string status;
+	{
+		std::lock_guard<std::mutex> lock(mStatusMutex);
+		status = mStatus;
+		mStatusDirty.store(false, std::memory_order_release);
+	}
+	if (!mStatusText)
+		mStatusText.reset(new TextComponent(mWindow, status, textFont, color, ALIGN_CENTER));
+	else
+	{
+		mStatusText->setValue(status);
+		mStatusText->setFont(textFont);
+		mStatusText->setColor(color);
+	}
+	mStatusText->setPosition(0, H * 0.80f);
+	mStatusText->setSize(W, H * 0.05f);
+	mStatusText->setVerticalAlignment(ALIGN_CENTER);
+
+	if (!mAddressText)
+		mAddressText.reset(new TextComponent(mWindow, mServer->url(), smallFont, faintText(0xB0), ALIGN_CENTER));
+	else
+	{
+		mAddressText->setFont(smallFont);
+		mAddressText->setColor(faintText(0xB0));
+	}
+	mAddressText->setPosition(W * 0.05f, H * 0.855f);
+	mAddressText->setSize(W * 0.9f, 0);
+}
+
+void GuiMobileConfig::onSizeChanged()
+{
+	PageView::onSizeChanged();
+	layoutTexts();
 }
 
 void GuiMobileConfig::buildCode()
@@ -92,18 +152,17 @@ bool GuiMobileConfig::input(InputConfig* config, Input input)
 
 void GuiMobileConfig::renderPage(const Transform4x4f& trans)
 {
-	auto theme = ThemeData::getMenuTheme();
 	const float W = mSize.x(), H = mSize.y();
-	const unsigned int color = theme->Text.color;
-	const std::string fontPath = theme->Text.font->getPath();
+	if (!mHintText || !mStatusText || !mAddressText)
+		layoutTexts();
 
-	auto textFont = Font::get((int)(H * 0.03f), fontPath);
-	auto smallFont = Font::get((int)(H * 0.022f), fontPath);
+	if (mStatusDirty.exchange(false, std::memory_order_acq_rel))
+	{
+		std::lock_guard<std::mutex> lock(mStatusMutex);
+		mStatusText->setValue(mStatus);
+	}
 
-	TextComponent hint(mWindow, _("Scan the code with your phone, connected to the same network as this one."), textFont, faintText(0xC0), ALIGN_CENTER);
-	hint.setPosition(W * 0.1f, H * 0.175f);
-	hint.setSize(W * 0.8f, 0);
-	hint.render(trans);
+	mHintText->render(trans);
 
 	// the code, black on white with its quiet border, so every phone reads it
 	if (mCodeSize > 0)
@@ -139,17 +198,10 @@ void GuiMobileConfig::renderPage(const Transform4x4f& trans)
 		}
 	}
 
-	TextComponent status(mWindow, mStatus, textFont, color, ALIGN_CENTER);
-	status.setPosition(0, H * 0.80f);
-	status.setSize(W, H * 0.05f);
-	status.setVerticalAlignment(ALIGN_CENTER);
-	status.render(trans);
+	mStatusText->render(trans);
 
 	// the whole address, token included, to type or copy it in a computer: the one without the token is refused
-	TextComponent address(mWindow, mServer->url(), smallFont, faintText(0xB0), ALIGN_CENTER);
-	address.setPosition(W * 0.05f, H * 0.855f);
-	address.setSize(W * 0.9f, 0);
-	address.render(trans);
+	mAddressText->render(trans);
 }
 
 std::vector<HelpPrompt> GuiMobileConfig::getHelpPrompts()

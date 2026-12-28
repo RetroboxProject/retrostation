@@ -103,6 +103,8 @@ private:
 	FileData* mGame;
 	std::string mGameName;
 	std::unique_ptr<ImageComponent> mBlur; // the background: the main image blurred (none: the color of the menus)
+	std::string mBlurPath;
+	Vector2f mBlurSize = Vector2f::Zero();
 
 	std::unique_ptr<PageHeader> mHeader; // only with the setting GameInfoHeader
 	std::unique_ptr<ImageComponent> mLogo;
