@@ -28,7 +28,8 @@ from fontTools.ttLib import TTFont
 
 TOOLS = Path(__file__).resolve().parent
 OUT = TOOLS.parent / "resources" / "help"
-LOGOS = TOOLS / "logos"  # what a button is of: a system, or Home
+LOGOS = TOOLS / "logos"  # the system that a button is of
+HOUSE = TOOLS / "icons" / "retrobox-home.svg"  # the one of the menus
 SIZE = 24.0
 MIDDLE = SIZE / 2
 FAINT = 0.38  # what is not pressed
@@ -404,13 +405,16 @@ def common(nunito):
     for name, text in (("button_start", "START"), ("button_select", "SELECT")):
         _, ink = nunito.text(text, 7.6)
         pill(name, nunito.text(text, 7.6, ink / 2 + 5)[0], ink + 10)
-    write("button_hotkey", picture(LOGOS / "home.svg"))
+    write("button_hotkey", cut(circle(), picture(HOUSE)))
     keys("", nunito)
 
 
 def letter_sets(nunito, sans):
-    """The controllers that have letters: Super Nintendo, Switch and Xbox. The one of the Switch only
-    has other Start and Select, and the one of the Xbox One has every glyph, over a dark grey."""
+    """The controllers that have letters: Super Nintendo, Switch and Xbox.
+
+    The one of the Switch only has other Start and Select, and the one of the Xbox One has every
+    glyph, over a dark grey.
+    """
     one = "xbox_one_color/"
     for face in FACES:
         char, color = SNES[face]
