@@ -836,10 +836,24 @@ void HomeView::renderScrollbar(const Transform4x4f& trans)
 void HomeView::refreshClock()
 {
 	mNow = time(nullptr);
-	mLocal = *localtime(&mNow);
+#ifdef _WIN32
+	if (localtime_s(&mLocal, &mNow) != 0)
+		return;
+#else
+	if (localtime_r(&mNow, &mLocal) == nullptr)
+		return;
+#endif
 	const struct tm& local = mLocal;
-	const auto theme = ThemeData::getMenuTheme();
 	const bool clock12 = Settings::getInstance()->getBool("ClockMode12");
+	const bool minuteChanged = (local.tm_min != mLastClockMinute) || (local.tm_hour != 0 && mLastClockMinute < 0) || (clock12 != mLastClock12);
+	const bool dayChanged = (local.tm_yday != mLastClockDay) || (mLastClockDay < 0);
+	if (!minuteChanged && !dayChanged)
+		return;
+
+	mLastClockMinute = local.tm_min;
+	mLastClockDay = local.tm_yday;
+	mLastClock12 = clock12;
+	const auto theme = ThemeData::getMenuTheme();
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
 	{
@@ -847,10 +861,12 @@ void HomeView::refreshClock()
 
 		if (mTiles[i].kind == HomeLayout::Kind::DigitalClock)
 		{
-			view.big->setText(EsLocale::formatTime(clock12 ? "%I:%M %p" : "%H:%M", local));
-			view.small->setText(Utils::String::toUpper(EsLocale::formatTime(mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", local))); // (the whole words do not fit in one cell)
+			if (minuteChanged)
+				view.big->setText(EsLocale::formatTime(clock12 ? "%I:%M %p" : "%H:%M", local));
+			if (dayChanged)
+				view.small->setText(Utils::String::toUpper(EsLocale::formatTime(mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", local))); // (the whole words do not fit in one cell)
 		}
-		else if (mTiles[i].kind == HomeLayout::Kind::Date)
+		else if (mTiles[i].kind == HomeLayout::Kind::Date && dayChanged)
 		{
 			view.big->setText(EsLocale::formatTime("%d", local));
 			view.small->setText(Utils::String::toUpper(EsLocale::formatTime("%a %b", local)));
@@ -873,7 +889,7 @@ void HomeView::refreshRunning()
 			return;
 
 		mRunningKey = "0";
-		relayoutTiles();
+		relayoutTiles(true);
 		return;
 	}
 
@@ -884,7 +900,7 @@ void HomeView::refreshRunning()
 		return;
 
 	mRunningKey = key;
-	relayoutTiles();
+	relayoutTiles(true);
 }
 
 void HomeView::onHide()

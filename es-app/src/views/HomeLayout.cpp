@@ -1,6 +1,7 @@
 #include "views/HomeLayout.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -665,15 +666,34 @@ namespace HomeLayout
 				if (!tile.picture.empty())
 					out << "picture: " << tile.picture << "\n";
 				if (!tile.art.empty())
-					out << "art: \"" << tile.art << "\"\n";
+				{
+					std::string escaped;
+					escaped.reserve(tile.art.size());
+					for (char c : tile.art)
+					{
+						if (c == '\\' || c == '"')
+							escaped.push_back('\\');
+						escaped.push_back(c);
+					}
+					out << "art: \"" << escaped << "\"\n";
+				}
 			}
 
 			if (!written.insert(name).second)
 				continue;
 
-			std::ofstream file(dir + "/" + name, std::ios::trunc);
+			const std::string finalPath = dir + "/" + name;
+			const std::string tmpPath = finalPath + ".tmp";
+			std::ofstream file(tmpPath, std::ios::trunc);
 			file << out.str();
-			ok = file.good() && ok;
+			file.close();
+			if (file.good())
+				ok = (std::rename(tmpPath.c_str(), finalPath.c_str()) == 0) && ok;
+			else
+			{
+				Utils::FileSystem::removeFile(tmpPath);
+				ok = false;
+			}
 		}
 
 		// the files of tiles that are no more
