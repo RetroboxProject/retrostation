@@ -136,7 +136,7 @@ std::vector<HelpPrompt> HomeView::getHelpPrompts()
 
 	{
 		const bool freeCell = !mDockFocus && mTileSelected < 0;
-		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (Settings::getInstance()->getBool("GameInfoOnPress") ? _("INFO") : _("LAUNCH"))));
+		prompts.push_back(HelpPrompt(BUTTON_OK, mDockFocus ? _("SELECT") : freeCell ? _("ADD") : (ViewController::pressShowsInfo() ? _("INFO") : _("LAUNCH"))));
 		if (!mDockFocus && !freeCell)
 			prompts.push_back(HelpPrompt(BUTTON_OK, _("EDIT (HOLD)")));
 	}

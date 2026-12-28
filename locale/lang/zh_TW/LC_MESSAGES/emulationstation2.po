@@ -3867,6 +3867,12 @@ msgstr "如果 'The' 和 'A' 在最前面則忽略它們。"
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "快速滾動時的遊戲媒體"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

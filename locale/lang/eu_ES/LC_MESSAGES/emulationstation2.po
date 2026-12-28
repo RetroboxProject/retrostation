@@ -3966,6 +3966,12 @@ msgstr "Baztertu 'The' eta 'A' hasieran badaude."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "JOKOAREN MULTIMEDIA KORRITZE AZKARREAN"
 
+msgid "GAME INFO SCREEN"
+msgstr "JOKOAREN INFORMAZIO-PANTAILA"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Jokoa zer den, bere multimedia, lorpenak eta jokatzeko botoi batekin. Desaktibatuz gero, jokoaren menuan daude (eduki A sakatuta)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITULU-BARRA JOKOAREN INFORMAZIOAN"
 

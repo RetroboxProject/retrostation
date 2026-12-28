@@ -3897,6 +3897,12 @@ msgstr "Abaikan 'The' dan 'A' jika di awal."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIA GAME SELAMA GULIR SCROLL CEPAT"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

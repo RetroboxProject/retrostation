@@ -3912,6 +3912,12 @@ msgstr "Ігнорувати 'The' та 'A' на початку."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "МЕДІА ІГОР ПІД ЧАС ШВИДКОЇ ПРОКРУТКИ"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

@@ -64,8 +64,6 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	bool hasCheevos = game->hasCheevos();
 	bool hasZaparoo = Zaparoo::isZaparooEnabled();
 
-	// the info of a game has its manual, its video and its pictures, and a button to play it: the menu
-	// does not need those entries (what it keeps is not in the info)
 	// an app is not a game: it is edited here (its data, its pictures, its options), and not much else
 	const bool isApp = AppsView::isApp(game);
 
@@ -78,12 +76,15 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	const bool isInstalledApp = false;
 	const bool isMarkedApp = false;
 #endif
-	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::homeEnabled();
+	const bool hasInfo = game->getType() == GAME && !isImageViewer && !isApp && ViewController::gameInfoEnabled();
 	if (hasInfo)
 	{
+		// the info of a game has its manual, its video, its pictures and its achievements, and a button to play it: the menu
+		// does not need those entries (what it keeps is not in the info)
 		hasManual = false;
 		hasVideo = false;
 		hasAlternateMedias = false;
+		hasCheevos = hasCheevos && !GuiAchievementsPage::isAvailable(game);
 	}
 
 	if (hasManual || hasMap || hasCheevos || hasMagazine || hasVideo || hasAlternateMedias)

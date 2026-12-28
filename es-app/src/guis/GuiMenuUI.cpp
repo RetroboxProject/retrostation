@@ -1018,7 +1018,10 @@ void GuiMenu::openUISettings()
 	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
 	s->addSwitch(_("GAME MEDIA DURING FAST SCROLLING"), "ScrollLoadMedias", true);
 	if (ViewController::homeEnabled())
+	{
+		s->addSwitch(_("GAME INFO SCREEN"), _("What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."), "GameInfo", true, nullptr);
 		s->addSwitch(_("TITLE BAR IN THE GAME INFO"), _("The name of the game and the button to go back at the top, as in the menus"), "GameInfoHeader", true, nullptr);
+	}
 	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });
 
 	s->onFinalize([s, menu, window]

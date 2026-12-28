@@ -3907,6 +3907,12 @@ msgstr "「The」と「A」を無視してソートします"
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "ゲームメディアの高速スクロール表示"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

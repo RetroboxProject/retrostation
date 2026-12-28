@@ -1036,7 +1036,7 @@ void HomeView::openTile(Window* window, const HomeLayout::Tile& tile)
 
 	if (game == nullptr)
 		window->displayNotificationMessage(tile.kind == HomeLayout::Kind::Continue ? _("NOTHING PLAYED YET") : _("THIS SHORTCUT IS NOT AVAILABLE"));
-	else if (Settings::getInstance()->getBool("GameInfoOnPress") && !AppsView::isApp(game) && !GameSession::isRunningGame(game)) // (one that is open is gone back to)
+	else if (ViewController::pressShowsInfo() && !AppsView::isApp(game) && !GameSession::isRunningGame(game)) // (one that is open is gone back to)
 		ViewController::get()->showGameInfo(game);
 	else
 	{

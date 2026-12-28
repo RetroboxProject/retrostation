@@ -600,9 +600,19 @@ void ViewController::updateTabs()
 		goToTab(mLaunchOrigin == TAB_HOME ? TAB_HOME : TAB_LIBRARY);
 }
 
+bool ViewController::gameInfoEnabled()
+{
+	return homeEnabled() && Settings::getInstance()->getBool("GameInfo");
+}
+
+bool ViewController::pressShowsInfo()
+{
+	return gameInfoEnabled() && Settings::getInstance()->getBool("GameInfoOnPress");
+}
+
 void ViewController::showGameInfo(FileData* game)
 {
-	if (game == nullptr || !homeEnabled())
+	if (game == nullptr || !gameInfoEnabled())
 		return;
 
 	auto view = std::static_pointer_cast<GameView>(getTabView(TAB_GAME));

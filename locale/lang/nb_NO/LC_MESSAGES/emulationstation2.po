@@ -3889,6 +3889,12 @@ msgstr "Ignorer 'The' og 'A' på starten."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "SPILLEMEDIER UNDER RASK RULLING"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

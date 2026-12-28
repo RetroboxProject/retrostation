@@ -3904,6 +3904,12 @@ msgstr "Ignorera \\\"The\\\" och \\\"A\\\" om de står i början."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "SPELMEDIER UNDER SNABB SKROLLNING"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

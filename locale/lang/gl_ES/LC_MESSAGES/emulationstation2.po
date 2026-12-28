@@ -3953,6 +3953,12 @@ msgstr "Ignora \"O\" e \"A\" se están no principio."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIOS DO XOGO DURANTE O DESPRAZAMENTO RÁPIDO"
 
+msgid "GAME INFO SCREEN"
+msgstr "PANTALLA DE INFO DO XOGO"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Que é o xogo, cos seus medios, os seus logros e un botón para xogar. Se a desactivas, están no menú do xogo (mantén A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DE TÍTULO NA INFO DO XOGO"
 

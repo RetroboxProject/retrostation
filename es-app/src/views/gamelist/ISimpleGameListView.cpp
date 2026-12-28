@@ -241,7 +241,7 @@ bool ISimpleGameListView::accept()
 {
 	// a game: its info, if that is what A does (a folder is opened as ever)
 	FileData* cursor = getCursor();
-	if (cursor != nullptr && cursor->getType() == GAME && Settings::getInstance()->getBool("GameInfoOnPress") && ViewController::homeEnabled() &&
+	if (cursor != nullptr && cursor->getType() == GAME && ViewController::pressShowsInfo() &&
 		!cursor->isPlaceHolder() && !cursor->getSourceFileData()->getSystem()->hasPlatformId(PlatformIds::IMAGEVIEWER))
 		ViewController::get()->showGameInfo(cursor);
 	else

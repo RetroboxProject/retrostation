@@ -8,6 +8,8 @@
 #include "components/SliderComponent.h"
 #include "components/OptionListComponent.h"
 
+static const int HOLD_TIME = 500; // ms that a press stays still to be more than a tap
+
 ComponentList::ComponentList(Window* window) : IList<ComponentListRow, std::string>(window, LIST_SCROLL_STYLE_SLOW, LIST_NEVER_LOOP), mScrollbar(window)
 {
 	mHotRow = -1;
@@ -207,6 +209,16 @@ void ComponentList::update(int deltaTime)
 	mScrollbar.update(deltaTime);
 
 	listUpdate(deltaTime);
+
+	if (mPressedRow >= 0 && !mSlopPassed && (mPressedTime += deltaTime) >= HOLD_TIME && mEntries.at(mPressedRow).data.held)
+	{
+		const auto held = mEntries.at(mPressedRow).data.held; // (the row may be gone before it ends)
+		mPressedRow = -1;
+		mPressedPoint = Vector2i(-1, -1);
+		mWindow->releaseMouseCapture();
+		held();
+		return;
+	}
 
 	if(size())
 	{
@@ -706,6 +718,7 @@ bool ComponentList::onMouseClick(int button, bool pressed, int x, int y)
 				onCursorChanged(CURSOR_STOPPED);
 				mCameraOffset = camOffset;
 				mPressedRow = mHotRow;
+				mPressedTime = 0;
 			}
 
 			mIsDragging = false;

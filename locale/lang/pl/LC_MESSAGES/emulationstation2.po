@@ -3953,6 +3953,12 @@ msgstr "Zignoruj „The” i „A”, jeśli na początku."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIA GRY PODCZAS SZYBKIEGO PRZEWIJANIA"
 
+msgid "GAME INFO SCREEN"
+msgstr "EKRAN INFORMACJI O GRZE"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Czym jest gra, z jej mediami, osiągnięciami i przyciskiem do grania. Po wyłączeniu znajdziesz je w menu gry (przytrzymaj A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "PASEK TYTUŁU W INFORMACJACH O GRZE"
 

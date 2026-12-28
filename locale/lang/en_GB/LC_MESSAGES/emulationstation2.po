@@ -3885,6 +3885,12 @@ msgstr "Ignore 'The' and 'A' if at the start."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "GAME MEDIA DURING FAST SCROLLING"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

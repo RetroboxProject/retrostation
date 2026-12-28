@@ -5,7 +5,7 @@
 #include "SystemConf.h"
 #include "SystemData.h"
 #include "Window.h"
-#include "components/AchievementRow.h"
+#include "components/PictureRow.h"
 #include "guis/GuiLoading.h"
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiRetroAchievements.h"
@@ -114,7 +114,7 @@ void GuiAchievementsPage::addSection(const std::string& name, const std::vector<
 	for (Achievement achievement : achievements)
 	{
 		const std::string& date = dateEarned(achievement);
-		auto entry = std::make_shared<AchievementRow>(mWindow, achievement.getBadgeUrl(), achievement.Title, achievement.Description, "", date.empty());
+		auto entry = std::make_shared<PictureRow>(mWindow, achievement.getBadgeUrl(), achievement.Title, achievement.Description, "", date.empty());
 		entry->setRight(achievement.Points + " " + _("PTS"), date.substr(0, 10), achievement.DateEarnedHardcore.empty() ? RETROACHIEVEMENTS_SOFTCORE_COLOR : RETROACHIEVEMENTS_HARDCORE_COLOR);
 
 		ComponentListRow row;

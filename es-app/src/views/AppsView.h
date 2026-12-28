@@ -2,6 +2,7 @@
 #ifndef ES_APP_VIEWS_APPS_VIEW_H
 #define ES_APP_VIEWS_APPS_VIEW_H
 
+#include "components/ComponentList.h"
 #include "components/ImageComponent.h"
 #include "components/TextComponent.h"
 #include "views/ScrollPage.h"
@@ -54,7 +55,7 @@ protected:
 	void move(int dx, int dy) override;
 	float scrollTop() const override { return (float)viewport().y; }
 	float scrollRoom() const override { return (float)viewport().h; }
-	float contentHeight() const override;
+	float contentHeight() const override; // (of the grid: the list scrolls by itself)
 	float wheelStep() const override { return cell().y() * 0.5f; }
 	int itemAt(int x, int y) const override;
 	void select(int index) override { mSelected = index; }
@@ -72,6 +73,7 @@ private:
 		std::string name;
 		Category category;
 		bool hidden = false;
+		// in the grid
 		std::unique_ptr<ImageComponent> icon;
 		std::unique_ptr<TextComponent> label;
 		std::unique_ptr<TextComponent> initial; // stands for the icon when there is none
@@ -96,6 +98,7 @@ private:
 	void openSearch();
 	void relayout();
 	void relayoutItems();
+	void buildList();
 
 	// state
 	void selectSection(int index);
@@ -118,7 +121,7 @@ private:
 	int mSelected;
 	TextComponent* mMovingLabel = nullptr; // the name of the selected one, that moves if it is too long
 	std::string mSearch; // what the apps shown have to contain in their name ("" shows them all; commas: any of the words)
-	bool mList;
+	std::unique_ptr<ComponentList> mList; // the apps shown, unless they are in a grid
 
 	bool mLoaded;
 	size_t mSourceStamp;

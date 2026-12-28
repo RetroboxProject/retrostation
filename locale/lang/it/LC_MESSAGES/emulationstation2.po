@@ -3951,6 +3951,12 @@ msgstr "IGNORA 'The' e 'A' se all'inizio."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIA DEI GIOCHI DURANTE SCROLLING  VELOCE"
 
+msgid "GAME INFO SCREEN"
+msgstr "SCHERMATA INFO DEL GIOCO"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Che cos'è il gioco, con i suoi media, i suoi obiettivi e un pulsante per giocare. Se la disattivi, sono nel menu del gioco (tieni premuto A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DEL TITOLO NELLE INFO DEL GIOCO"
 

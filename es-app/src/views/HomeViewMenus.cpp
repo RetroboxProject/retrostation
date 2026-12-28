@@ -8,7 +8,7 @@ void HomeView::openOptions()
 
 	// (the information of the game under the cursor)
 	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
-	if (game != nullptr && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying && !AppsView::isApp(game))
+	if (ViewController::gameInfoEnabled() && game != nullptr && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying && !AppsView::isApp(game))
 		s->addEntry(_("INFO"), true, [this, game] { closeMenusThen([game] { ViewController::get()->showGameInfo(game); }); }, ":/icons/information-fill.svg");
 
 	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after

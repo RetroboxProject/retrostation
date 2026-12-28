@@ -3945,6 +3945,12 @@ msgstr "Игнорует 'The' и 'A', если они находятся в н�
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "ИГРОВЫЕ МЕДИА ВО ВРЕМЯ БЫСТРОЙ ПРОКРУТКИ"
 
+msgid "GAME INFO SCREEN"
+msgstr "ЭКРАН СВЕДЕНИЙ ОБ ИГРЕ"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Что это за игра, её медиа, достижения и кнопка запуска. Если отключить, они будут в меню игры (удерживай A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "СТРОКА ЗАГОЛОВКА В СВЕДЕНИЯХ ОБ ИГРЕ"
 

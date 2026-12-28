@@ -3967,6 +3967,12 @@ msgstr "Ignora «El», «La», «Un», «The»... al principio del título."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIOS DEL JUEGO DURANTE EL DESPLAZAMIENTO RÁPIDO"
 
+msgid "GAME INFO SCREEN"
+msgstr "PANTALLA DE INFO DEL JUEGO"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Qué es el juego, con sus medios, sus logros y un botón para jugar. Si la desactivas, están en el menú del juego (mantén A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DE TÍTULO EN LA INFO DEL JUEGO"
 

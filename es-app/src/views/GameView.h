@@ -18,7 +18,7 @@ class PageHeader;
 // The Game view, shown while a game is open (it is where ES goes when the game is minimized). Over the
 // background its game list has, it shows what the game is, in order of weight: the logo and the
 // description (it scrolls by itself when it does not fit, and by hand), the data of the game at a side,
-// shortcuts to the manual, the video and the favorites, a button to resume it (and one to close it) and,
+// a button to resume it with shortcuts to the manual, the favorites and the achievements at its side and,
 // along the bottom, a gallery with all its media: the video and the manual, if it has them, and every
 // image, which open in the viewers of the game menu. Its options have the metadata editor.
 class GameView : public GuiComponent, public OptionsView
@@ -49,7 +49,8 @@ public:
 	bool onMouseWheel(int delta) override;
 
 private:
-	enum class Focus { Icons, Actions, Gallery };
+	enum class Focus { Buttons, Gallery };
+	enum Button { PLAY, MANUAL, FAVORITE, ACHIEVEMENTS }; // in the order that they have in their row
 	enum class Kind { Image, Video };
 
 	struct Thumb
@@ -73,29 +74,28 @@ private:
 
 	// geometry (screen coordinates)
 	Renderer::Rect galleryRect() const;
-	Renderer::Rect resumeRect() const;
-	Renderer::Rect iconRect(int index) const;
+	Renderer::Rect playRect() const;
+	Renderer::Rect buttonRect(int button) const;
 	Renderer::Rect descriptionRect() const;
 	float panelTop() const;
 	bool isCompact() const;
 	float headHeight() const;
-	bool iconEnabled(int index) const;
-	int iconCount() const;   // the achievements are only there when RetroAchievements is on and signed in
-	void openAchievements();
+	bool buttonEnabled(int button) const;
+	int buttonCount() const;   // the achievements are only there when RetroAchievements is on and signed in
+	void press(int button);
 	float thumbWidth() const;
 	int thumbAt(int x, int y) const;
 
 	void resume();
 	void askClose();
 	void editMetadata();
-	void toggleFavorite();
 	void scrollDescription(float delta, bool byHand);
 	float descriptionMax() const;
 	void buildBackground();
 	void openThumb(int index);
 
 	void renderPanels(const Transform4x4f& trans);
-	void renderActions(const Transform4x4f& trans);
+	void renderPlay(const Transform4x4f& trans);
 	void renderGallery(const Transform4x4f& trans);
 	void renderIcons(const Transform4x4f& trans);
 	void renderDescription(const Transform4x4f& trans);
@@ -113,15 +113,13 @@ private:
 	Vector4f mFactsPanel = Vector4f::Zero(); // (empty without data)
 	std::unique_ptr<TextComponent> mResumeText;
 	std::unique_ptr<TextComponent> mEmpty;
-	std::unique_ptr<ImageComponent> mIconImages[3]; // the pictures of the icons: manual, favorite (the star of the imago theme), achievements
+	std::unique_ptr<ImageComponent> mIconImages[3]; // the pictures of the buttons after the one to play
 
 	std::vector<Thumb> mThumbs;
 
 	Focus mFocus;
-	int mAction; // 0 resume (the only one)
-	int mIcon;   // 0 manual, 1 favorite, 2 achievements
+	int mButton; // the one of the row that has the cursor, or had it
 	std::string mManual; // the manual of the game, if it has one: a button of its own, not part of the gallery
-	void openManual();
 	int mThumb;
 	float mScroll;
 	float mClockElapsed;

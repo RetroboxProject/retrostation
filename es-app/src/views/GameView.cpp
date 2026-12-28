@@ -39,9 +39,6 @@ namespace
 {
 	// glyphs of the icon font of the app
 	const char* GLYPH_PLAY = "\xef\x81\x8b";
-	const char* GLYPH_FILM = "\xef\x80\x88";
-
-
 
 	// automatic scroll of the description (pixels per second at 720 lines), and its pauses
 	const float DESC_SPEED = 22.0f;
@@ -67,7 +64,7 @@ namespace
 }
 
 GameView::GameView(Window* window)
-	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Actions), mAction(0), mIcon(1), mThumb(0), mScroll(0), mClockElapsed(0),
+	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Buttons), mButton(PLAY), mThumb(0), mScroll(0), mClockElapsed(0),
 	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0),
 	mInfo(false), mPressed(false), mDragging(false), mPressX(0)
 {
@@ -94,7 +91,8 @@ void GameView::setInfoGame(FileData* game)
 	mInfo = game != nullptr;
 	mGame = game;
 	mGameName = game != nullptr ? game->getName() : "";
-	mFocus = Focus::Actions;
+	mFocus = Focus::Buttons;
+	mButton = PLAY;
 	mDescScroll = 0;
 	mDescPhase = 0;
 	mDescTimer = DESC_PAUSE;
@@ -118,7 +116,7 @@ Renderer::Rect GameView::galleryRect() const
 	return Renderer::Rect(margin, (int)(mSize.y() * 0.91f) - h, (int)mSize.x() - 2 * margin, h);
 }
 
-Renderer::Rect GameView::resumeRect() const
+Renderer::Rect GameView::playRect() const
 {
 	int h = (int)(mSize.y() * 0.08f);
 	int w = (int)std::min(mSize.y() * 0.36f, mSize.x() * 0.3f);
@@ -126,9 +124,8 @@ Renderer::Rect GameView::resumeRect() const
 	int pad = (int)(mSize.x() * 0.015f);
 	if (isCompact())
 	{
-		// (with nothing over it, it is by the shortcuts)
-		const bool alone = mHeader != nullptr && !mLogo->hasImage();
-		return Renderer::Rect(margin + pad, (int)(panelTop() + pad + (alone ? 0.0f : headHeight() + mSize.y() * 0.03f)), w, h);
+		const float head = headHeight();
+		return Renderer::Rect(margin + pad, (int)(panelTop() + pad + (head > 0.0f ? head + mSize.y() * 0.03f : 0.0f)), w, h);
 	}
 
 	int bottom = galleryRect().y - (int)(mSize.y() * 0.03f);
@@ -144,18 +141,17 @@ bool GameView::isCompact() const
 	return mThumbs.empty() && mDescription->getValue().empty();
 }
 
-// What is at the top of the panel, by the shortcuts: the logo or, without one, the name (unless the header has it)
+// What is at the top of the panel: the logo or, without one, the name (unless the header has it: nothing then)
 float GameView::headHeight() const
 {
-	const float shortcuts = (float)iconRect(0).h;
 	if (!mLogo->hasImage() && mHeader != nullptr)
-		return shortcuts;
+		return 0.0f;
 
-	const float name = mLogo->hasImage() ? 0.0f : std::max(shortcuts, mTitle->getSize().y());
+	const float name = mLogo->hasImage() ? 0.0f : mTitle->getSize().y();
 	if (isCompact())
 		return mLogo->hasImage() ? mSize.y() * 0.16f : name;
 
-	return std::max(name, (resumeRect().y - mSize.y() * 0.02f - panelTop()) * 0.34f);
+	return std::max(name, (playRect().y - mSize.y() * 0.02f - panelTop()) * 0.34f);
 }
 
 // a little lower than the status indicators, which are at the top of the screen, or than the header
@@ -164,14 +160,18 @@ float GameView::panelTop() const
 	return (mHeader != nullptr ? UiMetrics::pageTop() : UiMetrics::titleTop()) + mSize.y() * 0.025f;
 }
 
-// the shortcuts (manual, favorite): at the top right of the panel of the logo
-Renderer::Rect GameView::iconRect(int index) const
+// The row at the bottom of the panel: the button to play at its left, and the shortcuts at the right end
+Renderer::Rect GameView::buttonRect(int button) const
 {
+	const Renderer::Rect play = playRect();
+	if (button == PLAY)
+		return play;
+
 	int side = (int)(mSize.y() * 0.065f);
 	int gap = (int)(side * 0.25f);
 	int right = (int)(UiMetrics::pageMargin() + mSize.x() * 0.55f - mSize.x() * 0.015f);
-	const int last = iconCount() - 1;
-	return Renderer::Rect(right - (last - index) * (side + gap) - side, (int)(panelTop() + mSize.x() * 0.015f), side, side);
+	const int last = buttonCount() - 1;
+	return Renderer::Rect(right - (last - button) * (side + gap) - side, play.y + (play.h - side) / 2, side, side);
 }
 
 // what the description has: the box under the logo, up to the buttons
@@ -180,42 +180,50 @@ Renderer::Rect GameView::descriptionRect() const
 	float W = mSize.x(), H = mSize.y();
 	float pad = W * 0.015f;
 	float top = panelTop();
-	float y = top + pad + headHeight() + H * 0.02f;
-	float bottom = resumeRect().y - H * 0.02f - pad;
+	const float head = headHeight();
+	float y = top + pad + (head > 0.0f ? head + H * 0.02f : 0.0f);
+	float bottom = playRect().y - H * 0.02f - pad;
 	return Renderer::Rect((int)(UiMetrics::pageMargin() + pad), (int)y, (int)(W * 0.55f - 2 * pad), (int)std::max(10.0f, bottom - y));
 }
 
-int GameView::iconCount() const
+int GameView::buttonCount() const
 {
-	return mGame != nullptr && GuiAchievementsPage::isAvailable(mGame) ? 3 : 2;
+	return mGame != nullptr && GuiAchievementsPage::isAvailable(mGame) ? ACHIEVEMENTS + 1 : ACHIEVEMENTS;
 }
 
-bool GameView::iconEnabled(int index) const
+bool GameView::buttonEnabled(int button) const
 {
-	if (mGame == nullptr || index >= iconCount())
+	if (button == PLAY)
+		return true;
+
+	if (mGame == nullptr || button >= buttonCount())
 		return false;
 
-	if (index == 0)
+	if (button == MANUAL)
 		return !mManual.empty();
-
-	if (index == 2)
-		return true;
 
 	// only games go to the favorites, not the apps
 	SystemData* system = mGame->getSourceFileData()->getSystem();
-	return system != nullptr && system->isGameSystem();
+	return button == ACHIEVEMENTS || (system != nullptr && system->isGameSystem());
 }
 
-void GameView::openAchievements()
+void GameView::press(int button)
 {
-	if (iconEnabled(2))
-		GuiAchievementsPage::show(mWindow, mGame);
-}
-
-void GameView::openManual()
-{
-	if (!mManual.empty())
+	switch (button)
+	{
+	case MANUAL:
 		GuiImageViewer::showPdf(mWindow, mManual);
+		break;
+	case FAVORITE:
+		CollectionSystemManager::get()->toggleGameInCollection(mGame->getSourceFileData(), "Favorites");
+		break;
+	case ACHIEVEMENTS:
+		GuiAchievementsPage::show(mWindow, mGame);
+		break;
+	default:
+		Sound::navigation(Sound::Nav::Launch);
+		resume();
+	}
 }
 
 float GameView::thumbWidth() const
@@ -320,10 +328,10 @@ void GameView::reload()
 	}
 
 	mThumb = std::min(mThumb, std::max(0, (int)mThumbs.size() - 1));
-	if (mThumbs.empty() && mFocus == Focus::Gallery)
-		mFocus = Focus::Actions;
-	if (mFocus == Focus::Icons && !iconEnabled(mIcon))
-		mFocus = Focus::Actions;
+	if (mThumbs.empty())
+		mFocus = Focus::Buttons;
+	if (!buttonEnabled(mButton))
+		mButton = PLAY;
 
 	relayout();
 }
@@ -339,8 +347,6 @@ void GameView::relayout()
 	float leftW = W * 0.55f;
 	float rightX = margin + leftW + W * 0.03f;
 	float rightW = W - margin - rightX;
-	// what the shortcuts take at the right of the logo
-	float iconsW = (margin + leftW - pad) - iconRect(0).x + pad;
 
 	// (the information of a game can have the header of the menus, with its name)
 	mHeader.reset();
@@ -361,7 +367,7 @@ void GameView::relayout()
 			logo = mGame->getMarqueePath();
 	}
 
-	const float headW = leftW - 2 * pad - iconsW;
+	const float headW = leftW - 2 * pad;
 	mLogo->setImage(logo);
 
 	mTitle->setFont(UiMetrics::uiFont(UiMetrics::TITLE * 1.35f));
@@ -380,7 +386,7 @@ void GameView::relayout()
 	mLogo->setPosition(margin + pad, top + pad);
 	mLogo->setMaxSize(headW, headH);
 
-	const Renderer::Rect resume = resumeRect();
+	const Renderer::Rect play = playRect();
 
 	// the description follows what the logo takes: its text is as long as it needs, and the view
 	// scrolls it inside its box
@@ -425,7 +431,7 @@ void GameView::relayout()
 		if (pairs(i))
 			rows--;
 
-	const float available = (isCompact() ? H * 0.915f : resume.y + resume.h + H * 0.02f) - pad - y; // (their panel ends with the other one)
+	const float available = (isCompact() ? H * 0.915f : play.y + play.h + H * 0.02f) - pad - y; // (their panel ends with the other one)
 	// (a label is all capitals: it needs less than a line, and is closer to its value for it)
 	const float labelLine = 0.85f, valueLine = 1.1f, gap = H * 0.012f;
 	const int reading = readingFont->getSize();
@@ -460,7 +466,7 @@ void GameView::relayout()
 		mFacts.push_back(std::move(entry));
 	}
 
-	mMainPanel = Vector4f(margin, top, leftW, resume.y + resume.h + H * 0.02f - top);
+	mMainPanel = Vector4f(margin, top, leftW, play.y + play.h + H * 0.02f - top);
 	mFactsPanel = Vector4f::Zero();
 	if (!mFacts.empty())
 		mFactsPanel = Vector4f(rightX, top, rightW, y - gap + pad - top); // (without what is left after the last one)
@@ -470,8 +476,8 @@ void GameView::relayout()
 	mResumeText->setText(std::string(GLYPH_PLAY) + "   " + (!mInfo || isOpenGame() ? _("RESUME") : _("PLAY")));
 	mResumeText->setHorizontalAlignment(ALIGN_CENTER);
 	mResumeText->setVerticalAlignment(ALIGN_CENTER);
-	mResumeText->setPosition((float)resume.x, (float)resume.y);
-	mResumeText->setSize((float)resume.w, (float)resume.h);
+	mResumeText->setPosition((float)play.x, (float)play.y);
+	mResumeText->setSize((float)play.w, (float)play.h);
 
 	// the gallery: the images are fitted into boxes of the same size
 	Renderer::Rect gallery = galleryRect();
@@ -567,8 +573,8 @@ void GameView::buildBackground()
 void GameView::onShow()
 {
 	GuiComponent::onShow();
-	mFocus = Focus::Actions;
-	mAction = 0;
+	mFocus = Focus::Buttons;
+	mButton = PLAY;
 	mEntering = ENTERING;
 	mDescScroll = 0;
 	mDescPhase = 0;
@@ -644,14 +650,6 @@ void GameView::openOptions()
 
 	GuiMenu::addHomeEntry(s->getMenu(), mWindow);
 	mWindow->pushGui(s);
-}
-
-void GameView::toggleFavorite()
-{
-	if (!iconEnabled(1))
-		return;
-
-	CollectionSystemManager::get()->toggleGameInCollection(mGame->getSourceFileData(), "Favorites");
 }
 
 // How much of the text is below the box
@@ -732,15 +730,13 @@ bool GameView::input(InputConfig* config, Input input)
 	{
 		int d = config->isMappedLike("left", input) ? -1 : 1;
 
-		if (mFocus == Focus::Actions)
-			(void)d; // (the only action is to resume)
-		else if (mFocus == Focus::Icons)
+		if (mFocus == Focus::Buttons)
 		{
 			// the ones that are not there are skipped
-			for (int i = mIcon + d; i >= 0 && i < iconCount(); i += d)
-				if (iconEnabled(i))
+			for (int i = mButton + d; i >= 0 && i < buttonCount(); i += d)
+				if (buttonEnabled(i))
 				{
-					mIcon = i;
+					mButton = i;
 					break;
 				}
 		}
@@ -755,9 +751,7 @@ bool GameView::input(InputConfig* config, Input input)
 
 	if (config->isMappedLike("down", input))
 	{
-		if (mFocus == Focus::Icons)
-			mFocus = Focus::Actions;
-		else if (mFocus == Focus::Actions && !mThumbs.empty())
+		if (!mThumbs.empty())
 			mFocus = Focus::Gallery;
 		Sound::navigation(Sound::Nav::Scroll);
 		return true;
@@ -765,18 +759,7 @@ bool GameView::input(InputConfig* config, Input input)
 
 	if (config->isMappedLike("up", input))
 	{
-		if (mFocus == Focus::Gallery)
-			mFocus = Focus::Actions;
-		else if (mFocus == Focus::Actions)
-		{
-			for (int i = iconCount() - 1; i >= 0; i--)
-				if (iconEnabled(i))
-				{
-					mIcon = iconEnabled(mIcon) ? mIcon : i;
-					mFocus = Focus::Icons;
-					break;
-				}
-		}
+		mFocus = Focus::Buttons;
 		Sound::navigation(Sound::Nav::Scroll);
 		return true;
 	}
@@ -785,20 +768,8 @@ bool GameView::input(InputConfig* config, Input input)
 	{
 		if (mFocus == Focus::Gallery)
 			openThumb(mThumb);
-		else if (mFocus == Focus::Icons)
-		{
-			if (mIcon == 1)
-				toggleFavorite();
-			else if (mIcon == 2)
-				openAchievements();
-			else
-				openManual();
-		}
 		else
-		{
-			Sound::navigation(Sound::Nav::Launch);
-			resume();
-		}
+			press(mButton);
 		return true;
 	}
 
@@ -812,8 +783,8 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 
 	if (mFocus == Focus::Gallery)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("OPEN")));
-	else if (mFocus == Focus::Icons)
-		prompts.push_back(HelpPrompt(BUTTON_OK, mIcon == 1 ? _("FAVORITE") : mIcon == 2 ? _("ACHIEVEMENTS") : _("MANUAL")));
+	else if (mButton != PLAY)
+		prompts.push_back(HelpPrompt(BUTTON_OK, mButton == MANUAL ? _("MANUAL") : mButton == FAVORITE ? _("FAVORITE") : _("ACHIEVEMENTS")));
 	else
 		prompts.push_back(HelpPrompt(BUTTON_OK, mInfo && !isOpenGame() ? _("PLAY") : _("RESUME")));
 
@@ -892,33 +863,33 @@ void GameView::renderPanels(const Transform4x4f& trans)
 			drawRaised(mWindow, trans, panel.x(), panel.y(), panel.z(), panel.w(), color, mSize.y() * 0.02f);
 }
 
-void GameView::renderActions(const Transform4x4f& trans)
+void GameView::renderPlay(const Transform4x4f& trans)
 {
-	bool focus = mFocus == Focus::Actions;
+	bool focus = mFocus == Focus::Buttons && mButton == PLAY;
 
 	// the selected one has a frame of the color of the text, and its fill is a stronger shade of the one
 	// it has when it is not
 	// green to play, orange to go on with the game that is open (it is the same button)
 	const bool resuming = !mInfo || isOpenGame();
 	const unsigned int color = imagoColor(resuming ? "vivid-orange" : "spring-green")->dark;
-	drawButton(mWindow, trans, resumeRect(), focus ? color : withAlpha(color, 0xC0), focus);
+	drawButton(mWindow, trans, playRect(), focus ? color : withAlpha(color, 0xC0), focus);
 
 	mResumeText->setColor(0xFFFFFFFF);
 	mResumeText->render(trans);
 }
 
-// the shortcuts: manual and favorite
+// the shortcuts: the manual, the favorites and the achievements
 void GameView::renderIcons(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
 	bool favorite = mGame != nullptr && mGame->getSourceFileData()->getFavorite();
 
-	for (int i = 0; i < iconCount(); i++)
+	for (int i = MANUAL; i < buttonCount(); i++)
 	{
-		Renderer::Rect r = iconRect(i);
-		bool enabled = iconEnabled(i);
-		bool focus = enabled && mFocus == Focus::Icons && mIcon == i;
-		const bool marked = i == 1 && favorite;
+		Renderer::Rect r = buttonRect(i);
+		bool enabled = buttonEnabled(i);
+		bool focus = enabled && mFocus == Focus::Buttons && mButton == i;
+		const bool marked = i == FAVORITE && favorite;
 
 		// a favorite is all of yellow, with a white glyph
 		const unsigned int color = marked ? imagoColor("sun-yellow")->dark : enabled ? buttonFill(focus ? 1.0f : 0.0f) : faintText(0x14);
@@ -926,22 +897,23 @@ void GameView::renderIcons(const Transform4x4f& trans)
 
 		// the icons are pictures (white, tinted), centered on the circle by their own shape: the glyphs of a font
 		// have their own space above and below and never sit at the center of it
-		if (mIconImages[i] == nullptr)
+		std::unique_ptr<ImageComponent>& image = mIconImages[i - MANUAL];
+		if (image == nullptr)
 		{
 			static const char* const files[] = { ":/icons/book-2-fill.svg", ":/icons/star-fill.svg", ":/icons/trophy-fill.svg" };
 
-			mIconImages[i].reset(new ImageComponent(mWindow));
-			mIconImages[i]->setImage(files[i]);
-			mIconImages[i]->setOrigin(0.5f, 0.5f);
+			image.reset(new ImageComponent(mWindow));
+			image->setImage(files[i - MANUAL]);
+			image->setOrigin(0.5f, 0.5f);
 		}
 
 		// (the star is drawn larger: its shape is lighter than the others')
-		const float fill = i == 1 ? 0.62f : 0.52f;
-		mIconImages[i]->setResize(r.w * fill, r.h * fill);
+		const float fill = i == FAVORITE ? 0.62f : 0.52f;
+		image->setResize(r.w * fill, r.h * fill);
 		// (the book spans a little lower than the middle of its picture: it is moved up to the center of the circle)
-		mIconImages[i]->setPosition(r.x + r.w / 2.0f, r.y + r.h / 2.0f - (i == 0 ? r.h * fill / 24.0f : 0.0f));
-		mIconImages[i]->setColorShift(marked ? 0xFFFFFFFF : withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
-		mIconImages[i]->render(trans);
+		image->setPosition(r.x + r.w / 2.0f, r.y + r.h / 2.0f - (i == MANUAL ? r.h * fill / 24.0f : 0.0f));
+		image->setColorShift(marked ? 0xFFFFFFFF : withAlpha(theme->Text.color, enabled ? 0xFF : 0x50));
+		image->render(trans);
 	}
 }
 
@@ -1110,7 +1082,7 @@ void GameView::render(const Transform4x4f& parentTrans)
 	}
 
 	renderIcons(trans);
-	renderActions(trans);
+	renderPlay(trans);
 	renderGallery(trans);
 }
 
@@ -1151,37 +1123,21 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 
 	if (!mDragging)
 	{
-		for (int i = 0; i < iconCount(); i++)
-			if (iconEnabled(i) && inside(iconRect(i), x, y))
+		for (int i = PLAY; i < buttonCount(); i++)
+			if (buttonEnabled(i) && inside(buttonRect(i), x, y))
 			{
-				mFocus = Focus::Icons;
-				mIcon = i;
-				if (i == 1)
-					toggleFavorite();
-				else if (i == 2)
-					openAchievements();
-				else
-					openManual();
-
-				mDragging = false;
+				mFocus = Focus::Buttons;
+				mButton = i;
+				press(i);
 				return true;
 			}
 
-		if (inside(resumeRect(), x, y))
+		int thumb = thumbAt(x, y);
+		if (thumb >= 0)
 		{
-			mFocus = Focus::Actions;
-			mAction = 0;
-			resume();
-		}
-		else
-		{
-			int thumb = thumbAt(x, y);
-			if (thumb >= 0)
-			{
-				mFocus = Focus::Gallery;
-				mThumb = thumb;
-				openThumb(thumb);
-			}
+			mFocus = Focus::Gallery;
+			mThumb = thumb;
+			openThumb(thumb);
 		}
 	}
 

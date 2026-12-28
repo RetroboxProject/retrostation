@@ -3967,6 +3967,12 @@ msgstr "Ignore 'The' et 'A' en début de titre."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MÉDIAS DU JEU LORS DES DÉFILEMENTS RAPIDES"
 
+msgid "GAME INFO SCREEN"
+msgstr "ÉCRAN D'INFOS DU JEU"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Ce qu'est le jeu, avec ses médias, ses succès et un bouton pour y jouer. Si tu le désactives, ils sont dans le menu du jeu (maintiens A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRE DE TITRE DANS LES INFOS DU JEU"
 

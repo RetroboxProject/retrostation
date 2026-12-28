@@ -3888,6 +3888,12 @@ msgstr "'The', 'A' 관사를 무시합니다."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "빠른 스크롤 중 게임 미디어"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

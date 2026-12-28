@@ -3895,6 +3895,12 @@ msgstr "Bỏ qua 'The' và 'A' nếu ở đầu."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "MEDIA TRÒ CHƠI KHI CUỘN NHANH"
 
+msgid "GAME INFO SCREEN"
+msgstr ""
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr ""
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr ""
 

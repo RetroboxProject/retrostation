@@ -13,6 +13,7 @@
 #include "ThemeData.h"
 #include "Window.h"
 #include "components/OptionListComponent.h"
+#include "components/PictureRow.h"
 #include "guis/GuiGameOptions.h"
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
@@ -122,7 +123,7 @@ static std::string categoryLabel(int category)
 }
 
 AppsView::AppsView(Window* window)
-	: ScrollPage(window, _("APPS")), mSection(0), mSelected(0), mList(Settings::getInstance()->getBool("HomeAppsList")), mLoaded(false), mSourceStamp(0)
+	: ScrollPage(window, _("APPS")), mSection(0), mSelected(0), mLoaded(false), mSourceStamp(0)
 {
 	mPageHeader->setAction(":/icons/search-line.svg", [this] { openSearch(); });
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -147,9 +148,6 @@ Renderer::Rect AppsView::viewport() const
 // How many apps are in a row: what the options say, or as many as fit
 int AppsView::columns() const
 {
-	if (mList)
-		return 1;
-
 	const int wanted = atoi(Settings::getInstance()->getString("AppsColumns").c_str());
 	if (wanted >= 2)
 		return wanted;
@@ -159,9 +157,6 @@ int AppsView::columns() const
 
 Vector2f AppsView::cell() const
 {
-	if (mList)
-		return Vector2f((float)viewport().w, std::max(48.0f, mSize.y() * 0.09f));
-
 	// a little taller or shorter if that makes whole rows
 	const float w = (float)viewport().w / (float)columns(), h = w * 0.95f, room = (float)viewport().h;
 	const float whole = room / std::max(1.0f, std::round(room / h));
@@ -170,6 +165,9 @@ Vector2f AppsView::cell() const
 
 float AppsView::contentHeight() const
 {
+	if (mList != nullptr)
+		return 0.0f;
+
 	const int cols = columns();
 	return ((int)mItems.size() + cols - 1) / cols * cell().y();
 }
@@ -411,19 +409,49 @@ void AppsView::relayout()
 	mEmpty->setPosition(0, mSize.y() * 0.45f);
 	mEmpty->setSize(mSize.x(), mSize.y() * 0.1f);
 
-	relayoutItems();
+	mMovingLabel = nullptr; // (the labels are about to be made again)
+	if (Settings::getInstance()->getBool("HomeAppsList"))
+		buildList();
+	else
+	{
+		mList.reset();
+		relayoutItems();
+	}
 	scrollTo(mTarget);
 	ensureVisible();
+}
+
+// The list is one of the menus, with the rows of whatever has a picture
+void AppsView::buildList()
+{
+	mList.reset(new ComponentList(mWindow));
+	addChild(mList.get());
+	mList->setPosition(UiMetrics::pageMargin(), UiMetrics::pageTop());
+	mList->setSize(mSize.x() - 2.0f * UiMetrics::pageMargin(), UiMetrics::pageBottom() - UiMetrics::pageTop());
+
+	for (const Item* item : mItems)
+	{
+		const std::string icon = iconOf(item->game);
+
+		ComponentListRow row;
+		row.addElement(std::make_shared<PictureRow>(mWindow, icon.empty() ? ":/icons/apps-2-fill.svg" : icon, item->name, categoryLabel((int)item->category), "", item->hidden), true);
+		row.makeAcceptInputHandler([this] { open(); });
+		row.held = [this] { openMenu(); };
+		mList->addRow(row, false, false);
+	}
+
+	mList->setRowMetrics(UiMetrics::rowPadding(), UiMetrics::rowHeight(), UiMetrics::pageMargin());
+	mList->onFocusGained();
+	mList->setCursorChangedCallback([this](const CursorState&) { mSelected = mList->getCursorId(); });
 }
 
 void AppsView::relayoutItems()
 {
 	auto theme = ThemeData::getMenuTheme();
 	Vector2f size = cell();
-	mMovingLabel = nullptr; // (its label is about to be made again)
 
 	// the names are a little larger than the titles, or as large as what a grid of many columns has for them
-	const float labelH = mList ? size.y() : size.y() * 0.24f;
+	const float labelH = size.y() * 0.24f;
 	const auto labelFont = UiMetrics::uiFont(std::min(UiMetrics::TITLE * 1.1f, UiMetrics::asFraction(labelH * 0.66f)), FONT_PATH_CONDENSED);
 
 	for (Item& item : mAllItems)
@@ -433,29 +461,15 @@ void AppsView::relayoutItems()
 		item.initial.reset();
 
 		std::string image = iconOf(item.game);
-		float pad = size.y() * 0.08f;
-		float side;
+		const float pad = size.y() * 0.08f;
+		const float side = std::min(size.x(), size.y() - labelH) - 2.5f * pad;
 
-		if (mList)
-		{
-			side = size.y() - 2 * pad;
-			item.icon->setPosition(pad + side / 2, size.y() / 2);
+		item.icon->setPosition(size.x() / 2, pad + side / 2);
 
-			item.label->setHorizontalAlignment(ALIGN_LEFT);
-			item.label->setVerticalAlignment(ALIGN_CENTER);
-			item.label->setPosition(pad * 3 + side, 0);
-			item.label->setSize(size.x() - side - pad * 4, size.y());
-		}
-		else
-		{
-			side = std::min(size.x(), size.y() - labelH) - 2.5f * pad;
-			item.icon->setPosition(size.x() / 2, pad + side / 2);
-
-			item.label->setHorizontalAlignment(ALIGN_CENTER);
-			item.label->setVerticalAlignment(ALIGN_CENTER);
-			item.label->setPosition(pad, size.y() - labelH - pad * 0.5f);
-			item.label->setSize(size.x() - 2 * pad, labelH);
-		}
+		item.label->setHorizontalAlignment(ALIGN_CENTER);
+		item.label->setVerticalAlignment(ALIGN_CENTER);
+		item.label->setPosition(pad, size.y() - labelH - pad * 0.5f);
+		item.label->setSize(size.x() - 2 * pad, labelH);
 
 		if (!image.empty())
 			item.icon->setImage(image);
@@ -479,7 +493,7 @@ void AppsView::relayoutItems()
 			item.initial->setText(item.name.empty() ? "?" : item.name.substr(0, 1));
 			item.initial->setHorizontalAlignment(ALIGN_CENTER);
 			item.initial->setVerticalAlignment(ALIGN_CENTER);
-			item.initial->setPosition(mList ? pad : (size.x() - side) / 2, pad);
+			item.initial->setPosition((size.x() - side) / 2, pad);
 			item.initial->setSize(side, side);
 		}
 	}
@@ -513,6 +527,12 @@ void AppsView::ensureVisible()
 	if (mItems.empty())
 		return;
 
+	if (mList != nullptr)
+	{
+		mList->setCursorIndex(mSelected);
+		return;
+	}
+
 	const float cellH = cell().y();
 	const float top = (mSelected / columns()) * cellH;
 	scrollToShow(top, top + cellH);
@@ -522,6 +542,12 @@ void AppsView::move(int dx, int dy)
 {
 	if (mItems.empty())
 		return;
+
+	if (mList != nullptr)
+	{
+		mList->moveCursor(dy);
+		return;
+	}
 
 	const int cols = columns();
 	const int count = (int)mItems.size();
@@ -601,16 +627,13 @@ void AppsView::openOptions()
 		s->addOptionList(_("SORT BY"), sorts, "AppsSort", true, nullptr, ":/icons/sort-asc.svg");
 	}
 
-	s->addEntry(mList ? _("SHOW AS GRID") : _("SHOW AS LIST"), false, [this, s]
+	const bool list = mList != nullptr;
+	s->addEntry(list ? _("SHOW AS GRID") : _("SHOW AS LIST"), false, [s, list]
 	{
-		AppsView* self = this;
-		s->close();
-		self->mList = !self->mList;
-		Settings::getInstance()->setBool("HomeAppsList", self->mList);
+		Settings::getInstance()->setBool("HomeAppsList", !list);
 		Settings::getInstance()->saveFile();
-		self->relayout();
-		self->scrollTo(0, true);
-	}, mList ? ":/icons/grid-fill.svg" : ":/icons/list-unordered.svg");
+		s->close(); // (what it ends with loads the apps again)
+	}, list ? ":/icons/grid-fill.svg" : ":/icons/list-unordered.svg");
 
 	// how many apps are in a row of the grid
 	std::vector<std::pair<std::string, std::string>> columnValues;
@@ -712,7 +735,7 @@ void AppsView::updatePage(int deltaTime)
 		reload();
 
 	// the name of the selected app goes around if there is no room for it
-	TextComponent* label = mSelected >= 0 && mSelected < (int)mItems.size() ? mItems[mSelected]->label.get() : nullptr;
+	TextComponent* label = mList == nullptr && mSelected >= 0 && mSelected < (int)mItems.size() ? mItems[mSelected]->label.get() : nullptr;
 	if (label != mMovingLabel)
 	{
 		if (mMovingLabel != nullptr)
@@ -761,6 +784,9 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		mEmpty->render(trans);
 		return;
 	}
+
+	if (mList != nullptr) // (it is drawn with the page)
+		return;
 
 	Renderer::Rect view = viewport();
 	Vector2f size = cell();
@@ -839,7 +865,7 @@ int AppsView::sectionAt(int x, int y) const
 int AppsView::itemAt(int x, int y) const
 {
 	Renderer::Rect view = viewport();
-	if (x < view.x || x >= view.x + view.w || y < view.y || y >= view.y + view.h)
+	if (mList != nullptr || x < view.x || x >= view.x + view.w || y < view.y || y >= view.y + view.h)
 		return -1;
 
 	Vector2f size = cell();

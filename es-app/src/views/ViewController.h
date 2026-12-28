@@ -119,6 +119,9 @@ public:
 
 	// What a game is: the Game view shows it, with a button to play it, and back returns to where it was
 	// asked from (Home or the library)
+	// The view of what a game is: whether there is one, and whether pressing a game opens it (or launches the game)
+	static bool gameInfoEnabled();
+	static bool pressShowsInfo();
 	void showGameInfo(FileData* game);
 	void closeGameInfo();
 

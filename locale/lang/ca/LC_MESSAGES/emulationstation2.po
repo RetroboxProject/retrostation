@@ -3968,6 +3968,12 @@ msgstr "Ignorar 'El' i 'Un' al principi del nom."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "CONTINGUTS DE JOC DURANT EL DESPLAÇAMENT RÀPID"
 
+msgid "GAME INFO SCREEN"
+msgstr "PANTALLA D'INFO DEL JOC"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Què és el joc, amb els seus mitjans, els seus assoliments i un botó per jugar. Si la desactives, són al menú del joc (mantén A)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "BARRA DE TÍTOL A LA INFO DEL JOC"
 

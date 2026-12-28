@@ -3979,6 +3979,12 @@ msgstr "Negeer 'De' en 'Een' aan het begin."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "SPELMEDIA TIJDENS SNEL SCROLLEN"
 
+msgid "GAME INFO SCREEN"
+msgstr "GAME-INFOSCHERM"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Wat de game is, met de media, de prestaties en een knop om te spelen. Als je dit uitzet, staan ze in het menu van de game (houd A ingedrukt)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITELBALK IN DE GAME-INFO"
 

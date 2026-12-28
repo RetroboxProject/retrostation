@@ -3992,6 +3992,12 @@ msgstr "Prefixe wie 'The' und 'A' bei Titelsortierung ignorieren."
 msgid "GAME MEDIA DURING FAST SCROLLING"
 msgstr "SPIELEMEDIEN BEI SCHNELLEM SCROLLEN"
 
+msgid "GAME INFO SCREEN"
+msgstr "SPIELINFO-BILDSCHIRM"
+
+msgid "What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."
+msgstr "Worum es im Spiel geht, mit seinen Medien, Erfolgen und einer Taste zum Spielen. Ausgeschaltet findest du sie im Menü des Spiels (A gedrückt halten)."
+
 msgid "TITLE BAR IN THE GAME INFO"
 msgstr "TITELLEISTE IN DEN SPIELINFOS"
 

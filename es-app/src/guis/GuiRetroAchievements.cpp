@@ -3,7 +3,7 @@
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiRetroAchievements.h"
 #include "guis/GuiSettings.h"
-#include "components/AchievementRow.h"
+#include "components/PictureRow.h"
 #include "components/WebImageComponent.h"
 #include "Window.h"
 #include "Log.h"
@@ -143,7 +143,7 @@ GuiRetroAchievements::GuiRetroAchievements(Window* window, RetroAchievementInfo 
 			points += (points.empty() ? "" : " - ") + Utils::String::format(_("%d of %d hardcore points").c_str(), game.scoreHardcore, game.possibleScore);
 
 		// (the ones that are not in the library are dimmed)
-		auto entry = std::make_shared<AchievementRow>(mWindow, game.badge, file != nullptr ? file->getName() : game.name, points, "[" + console + "]", file == nullptr);
+		auto entry = std::make_shared<PictureRow>(mWindow, game.badge, file != nullptr ? file->getName() : game.name, points, "[" + console + "]", file == nullptr);
 
 		const int percent = game.totalAchievements == 0 ? 0 : (int)std::round(game.wonAchievementsSoftcore * 100.0f / game.totalAchievements);
 		entry->setRight(std::make_shared<RetroAchievementProgress>(mWindow, game.wonAchievementsSoftcore, game.wonAchievementsHardcore, game.totalAchievements,

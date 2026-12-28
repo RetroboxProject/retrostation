@@ -48,6 +48,9 @@ struct ComponentListRow
 	// when it is let go for what its release would stop (the screensaver)
 	std::function<void()> accept;
 	bool acceptOnRelease = false;
+
+	// What keeping the finger, or the button of the mouse, on the row does
+	std::function<void()> held;
 	
 	inline void addElement(const std::shared_ptr<GuiComponent>& component, bool resize_width)
 	{
@@ -154,6 +157,7 @@ private:
 	ScrollbarComponent mScrollbar;
 	int		  mHotRow;
 	int		  mPressedRow;
+	int		  mPressedTime = 0; // (ms)
 	Vector2i  mPressedPoint;
 	Vector2i  mPressOrigin;      // where the press began
 	bool      mSlopPassed = false; // it has travelled enough to be a drag and not a tap

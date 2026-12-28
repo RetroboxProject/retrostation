@@ -1,8 +1,9 @@
-#include "components/AchievementRow.h"
+#include "components/PictureRow.h"
 
 #include "ThemeData.h"
 #include "UiMetrics.h"
 #include "renderers/Renderer.h"
+#include "utils/StringUtil.h"
 
 #include <algorithm>
 #include <map>
@@ -40,8 +41,8 @@ static const char* const NAME = R"=====(
 </stackpanel>
 )=====";
 
-AchievementRow::AchievementRow(Window* window, const std::string& badge, const std::string& name, const std::string& description, const std::string& tag, bool dimmed)
-	: ComponentGrid(window, Vector2i(4, 4)), mBadge(badge.empty() ? ":/cartridge.svg" : badge), mDimmed(dimmed)
+PictureRow::PictureRow(Window* window, const std::string& picture, const std::string& name, const std::string& description, const std::string& tag, bool dimmed)
+	: ComponentGrid(window, Vector2i(4, 4)), mPicture(picture.empty() ? ":/cartridge.svg" : picture), mIsIcon(Utils::String::startsWith(picture, ":/icons/")), mDimmed(dimmed)
 {
 	auto theme = ThemeData::getMenuTheme();
 
@@ -94,7 +95,7 @@ AchievementRow::AchievementRow(Window* window, const std::string& badge, const s
 	setSize(0, height);
 }
 
-void AchievementRow::setRight(const std::shared_ptr<GuiComponent>& component)
+void PictureRow::setRight(const std::shared_ptr<GuiComponent>& component)
 {
 	mRight = component;
 	if (mDimmed)
@@ -102,7 +103,7 @@ void AchievementRow::setRight(const std::shared_ptr<GuiComponent>& component)
 	setEntry(mRight, Vector2i(3, 0), false, true, Vector2i(1, 4));
 }
 
-void AchievementRow::setRight(const std::string& text, const std::string& small, unsigned int smallColor)
+void PictureRow::setRight(const std::string& text, const std::string& small, unsigned int smallColor)
 {
 	const unsigned int color = ThemeData::getMenuTheme()->Text.color;
 	auto right = std::make_shared<TextComponent>(mWindow, text, UiMetrics::atLeast(ThemeData::getMenuTheme()->Text.font, UiMetrics::medium()), color, ALIGN_RIGHT);
@@ -114,34 +115,36 @@ void AchievementRow::setRight(const std::string& text, const std::string& small,
 	setEntry(mRightSmall, Vector2i(3, 2), false, true);
 }
 
-void AchievementRow::render(const Transform4x4f& parentTrans)
+void PictureRow::render(const Transform4x4f& parentTrans)
 {
-	if (!mBadge.empty() && Renderer::isVisibleOnScreen(Renderer::getScreenRect(parentTrans * getTransform(), mSize)))
+	if (!mPicture.empty() && Renderer::isVisibleOnScreen(Renderer::getScreenRect(parentTrans * getTransform(), mSize)))
 	{
-		mImage->setImage(mBadge);
-		mBadge.clear();
+		mImage->setImage(mPicture);
+		mPicture.clear();
 	}
 
 	ComponentGrid::render(parentTrans);
 }
 
-void AchievementRow::onFocusGained()
+void PictureRow::onFocusGained()
 {
 	if (!mSelected)
 		mName->playDefaultActivationStoryboard(true);
 	mSelected = true;
 }
 
-void AchievementRow::onFocusLost()
+void PictureRow::onFocusLost()
 {
 	if (mSelected)
 		mName->playDefaultActivationStoryboard(false);
 	mSelected = false;
 }
 
-void AchievementRow::setColor(unsigned int color)
+void PictureRow::setColor(unsigned int color)
 {
 	mDescription->setColor(color);
+	if (mIsIcon)
+		mImage->setColorShift(color);
 	if (mRight != nullptr)
 		mRight->setColor(color);
 	if (mRightSmall != nullptr)
