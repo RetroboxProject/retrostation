@@ -424,11 +424,19 @@ GuiKeyMappingEditorEntry::GuiKeyMappingEditorEntry(Window* window, MappingInfo& 
 
 	auto theme = ThemeData::getMenuTheme();
 
-	const float h = theme->Text.font->getHeight(1.5f);
-	mImage = std::make_shared<ButtonGlyph>(mWindow, mMappingInfo.icon, h * 0.52f, theme->Text.color);
+	const float glyphHeight = theme->Text.font->getHeight(1.5f) * 0.62f;
+	const auto glyph = [&](const std::string& icon)
+	{
+		// (the house has more in it than a letter)
+		const float scale = icon == "button_hotkey" ? 1.2f : 1.0f;
+		auto image = std::make_shared<ButtonGlyph>(mWindow, icon, glyphHeight * scale, theme->Text.color);
+		image->setOrigin(0.5f, 0.5f); // in the middle of its cell
+		return image;
+	};
 
+	mImage = glyph(mMappingInfo.icon);
 	if (!trigger.combination.empty())
-		mImageCombi = std::make_shared<ButtonGlyph>(mWindow, mMappingInfo.combination, h * 0.52f, theme->Text.color);
+		mImageCombi = glyph(mMappingInfo.combination);
 
 	mText = std::make_shared<TextComponent>(mWindow, _(Utils::String::toUpper(mMappingInfo.dispName).c_str()), theme->Text.font, theme->Text.color);
 	mText->setLineSpacing(1.5);
@@ -460,11 +468,12 @@ GuiKeyMappingEditorEntry::GuiKeyMappingEditorEntry(Window* window, MappingInfo& 
 
 	int titleCol = 2;
 	const float gap = Renderer::getScreenHeight() * 0.015f;
-	setColWidth(0, h * 1.15f, false);
+	const float glyphWidth = glyphHeight * ButtonGlyph::WIDEST;
+	setColWidth(0, glyphWidth, false);
 
 	if (mImageCombi != nullptr)
 	{
-		setColWidth(1, h * 1.15f, false);
+		setColWidth(1, glyphWidth, false);
 		titleCol++;
 	}
 
