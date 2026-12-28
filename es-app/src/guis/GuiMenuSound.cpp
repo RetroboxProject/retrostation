@@ -169,23 +169,19 @@ void GuiMenu::openSoundSettings()
         auto favorites = FavoriteMusicManager::loadFavoriteSongs(favoritesFile);
         hasFavorites = !favorites.empty();
     }
-    bool shouldUseFavorites = Settings::getInstance()->getBool("audio.useFavoriteMusic") && hasFavorites;
     if (Settings::getInstance()->getBool("audio.useFavoriteMusic") && !hasFavorites)
     {
         Settings::getInstance()->setBool("audio.useFavoriteMusic", false);
         Settings::getInstance()->saveFile();
     }
-    favoriteSwitch->setState(shouldUseFavorites);
-    s->addWithDescription(_("PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"), "", favoriteSwitch, nullptr);
-    s->addSaveFunc([favoriteSwitch, hasFavorites]()
+    s->addSwitch(_("PLAY ONLY SONGS FROM YOUR FAVORITES PLAYLIST"), "audio.useFavoriteMusic", true, [hasFavorites]
     {
-        bool useFavorite = favoriteSwitch->getState();
-        if (useFavorite && !hasFavorites)
+        bool useFavorite = Settings::getInstance()->getBool("audio.useFavoriteMusic") && hasFavorites;
+        if (!hasFavorites && Settings::getInstance()->getBool("audio.useFavoriteMusic"))
         {
-            useFavorite = false;
+            Settings::getInstance()->setBool("audio.useFavoriteMusic", false);
+            Settings::getInstance()->saveFile();
         }
-        Settings::getInstance()->setBool("audio.useFavoriteMusic", useFavorite);
-        Settings::getInstance()->saveFile();
         AudioManager::getInstance()->playRandomMusic(useFavorite);
     });
 

@@ -214,27 +214,17 @@ void GuiMenu::openMultiScreensSettings()
 	        if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BACKGLASS)) {
 			// theme
 			auto themes = ApiSystem::getInstance()->backglassThemes();
-			auto selectedTheme = SystemConf::getInstance()->get("backglass.theme");
-			auto theme = std::make_shared<OptionListComponent<std::string> >(mWindow, _("THEME"), false);
-
-			std::vector<std::string> themeList;
-			for (auto it = themes.begin(); it != themes.end(); it++)
-			  themeList.push_back(*it);
+			std::vector<std::string> themeList(themes.begin(), themes.end());
 			std::sort(themeList.begin(), themeList.end(), [](const std::string& a, const std::string& b) -> bool { return Utils::String::toLower(a).compare(Utils::String::toLower(b)) < 0; });
 
-			theme->add(_("AUTO"), "auto", selectedTheme == "" || selectedTheme == "auto");
-			for (auto themeName : themeList)
-			  theme->add(themeName, themeName, themeName == selectedTheme);
+			std::vector<std::pair<std::string, std::string>> themeOptions;
+			themeOptions.push_back(std::make_pair(_("AUTO"), "auto"));
+			for (const auto& themeName : themeList)
+				themeOptions.push_back(std::make_pair(themeName, themeName));
 
-			s->addWithLabel(_("THEME"), theme);
-			s->addSaveFunc([theme]
+			s->addOptionList(_("THEME"), themeOptions, "backglass.theme", false, []
 			{
-			  std::string oldTheme = SystemConf::getInstance()->get("backglass.theme");
-			  if (oldTheme != theme->getSelected()) {
-			    SystemConf::getInstance()->set("backglass.theme", theme->getSelected());
-			    SystemConf::getInstance()->saveSystemConf();
-			    ApiSystem::getInstance()->restartBackglass();
-			  }
+				ApiSystem::getInstance()->restartBackglass();
 			});
 		}
 
