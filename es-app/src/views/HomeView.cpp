@@ -116,6 +116,9 @@ namespace
 	};
 
 	GameIndex* sIndex = nullptr;
+	FileData* sLastPlayed = nullptr;
+	bool sLastPlayedKnown = false;
+	size_t sLastPlayedStamp = 0;
 }
 
 FileData* HomeView::findGame(const std::string& systemName, const std::string& path)
@@ -249,6 +252,7 @@ void HomeView::saveTiles()
 
 void HomeView::reload()
 {
+	sLastPlayedKnown = false;
 	reloadTiles();
 	relayout();
 }
@@ -431,6 +435,10 @@ FileData* HomeView::lastPlayedGame()
 	if (sIndex != nullptr && sIndex->lastKnown)
 		return sIndex->last;
 
+	const size_t stamp = AppsView::sourceStamp();
+	if (sLastPlayedKnown && sLastPlayedStamp == stamp)
+		return sLastPlayed;
+
 	FileData* last = nullptr;
 	std::string lastTime;
 
@@ -450,6 +458,10 @@ FileData* HomeView::lastPlayedGame()
 			}
 		}
 	}
+
+	sLastPlayed = last;
+	sLastPlayedKnown = true;
+	sLastPlayedStamp = stamp;
 
 	if (sIndex != nullptr)
 	{
