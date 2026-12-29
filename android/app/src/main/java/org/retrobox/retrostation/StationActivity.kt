@@ -46,6 +46,7 @@ class StationActivity : SDLActivity() {
     override fun getArguments(): Array<String> {
         val args = mutableListOf(
             "--home", Storage.home(this).absolutePath,
+            "--root", Storage.root(this).absolutePath,
             "--data", Storage.data(this).absolutePath,
             "--resources", resourcesDir.absolutePath,
         )

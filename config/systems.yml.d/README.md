@@ -1,8 +1,8 @@
 # Drop-ins
 
-On Android the app writes the base file in its own configuration folder, and writes it again when it is not there (a new
-installation, a file that was deleted, one that was left empty): that is why the changes of your own go here, in a
-drop-in, and not in the base file.
+On Android the app writes the base file in `config/`, inside its folder of the storage of the device (`retrostation/config`),
+and writes it again when it is not there (a new installation, a file that was deleted, one that was left empty): that is why
+the changes of your own go here, in a drop-in, and not in the base file.
 
 Every `.yml` of this folder is read over `config/<the base file>`, and the tree of a console or of an
 emulator that is in one of them and in the base file is the one of the drop-in, whole.

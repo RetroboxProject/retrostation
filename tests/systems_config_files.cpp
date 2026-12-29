@@ -67,11 +67,11 @@ void Log::close() { }
 
 Paths* Paths::_instance = nullptr;
 
-// (of all the paths of the frontend there is only one here: the folder of the configuration of the user)
+// (of all the paths of the frontend there is only one here: the folder of the app, where config/ is)
 Paths::Paths()
 {
 	const char* home = getenv("RS_TEST_HOME");
-	mUserEmulationStationPath = std::string(home == nullptr ? "/tmp" : home) + "/.emulationstation";
+	mFrontendPath = std::string(home == nullptr ? "/tmp" : home) + "/retrostation";
 }
 
 namespace Utils
@@ -206,7 +206,7 @@ namespace
 
 	std::string configurationFolder()
 	{
-		return Paths::getUserEmulationStationPath() + "/config";
+		return Paths::getFrontendPath() + "/config";
 	}
 
 	std::string file(const char* name)
@@ -236,7 +236,7 @@ namespace
 
 	void removeEverything()
 	{
-		const std::string command = "rm -rf '" + Paths::getUserEmulationStationPath() + "'";
+		const std::string command = "rm -rf '" + Paths::getFrontendPath() + "'";
 		if (system(command.c_str()) != 0)
 			printf("(the folder of the test cannot be removed)\n");
 	}
@@ -446,7 +446,7 @@ snes:
 
 		// (the folder cannot be written and the files are not there: the ones of stock are used as they are)
 		removeEverything();
-		Utils::FileSystem::createDirectory(Paths::getUserEmulationStationPath());
+		Utils::FileSystem::createDirectory(Paths::getFrontendPath());
 		::mkdir(configurationFolder().c_str(), 0555);
 		start();
 

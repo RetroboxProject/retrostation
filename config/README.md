@@ -20,9 +20,9 @@ frontend saves when the emulator of a console or of a game is changed.
 
 ## Where the files are read from
 
-The app writes these two files in the folder of its configuration (`.emulationstation/config`) when they
-are not there, from the ones of this folder, which travel compiled into it: that is what a new installation
-finds, and what comes back when the files are deleted, when they are left older than the app (an update)
+The app writes these two files in `config/`, inside its folder of the storage of the device (the root of
+the app: `retrostation/config`), when they are not there, from the ones of this folder, which travel
+compiled into it: that is what a new installation finds, and what comes back when the files are deleted, when they are left older than the app (an update)
 or when they are left without a single console or a single emulator. Nothing is said about it: it is done,
 and it is written in the log.
 
@@ -31,8 +31,8 @@ From the first one to the last one, what is read later says more than what was r
 1. the ones of stock (compiled into the app from this folder), which are only used as they are when the
    folder of the configuration cannot be written: they are the last resort, so that the frontend never
    ends without its consoles
-2. `systems.yml` (or `consoles.yml`) and `emulators.yml` of the configuration folder, and the `.yml` of
-   their `.d` folders there
+2. `systems.yml` (or `consoles.yml`) and `emulators.yml` of that `config/`, and the `.yml` of their `.d`
+   folders there
 
 So the files of the configuration win over the ones of stock, and a drop-in wins over the base file that it
 goes with. The base file is written by the app, and it is written again when it is not there: the changes

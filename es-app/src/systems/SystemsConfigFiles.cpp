@@ -24,10 +24,15 @@ namespace
 	const char* const SYSTEMS_DROPINS_ALIAS = "consoles.yml.d";
 	const char* const EMULATORS_DROPINS = "emulators.yml.d";
 
-	// The folder of the files (they are created when they are not there)
+	// The folder of the files (they are created when they are not there). It is the one of the app in the storage of the
+	// device (--root, see Storage.kt), beside what the frontend makes for itself: it is where they are edited, and not
+	// the private folder of the settings
 	std::string folder()
 	{
-		return Paths::getUserEmulationStationPath() + "/" + FOLDER;
+		const std::string& root = Paths::getFrontendPath();
+
+		// (an app that came without --root: the files are then with the settings, which is where they were before)
+		return (root.empty() ? Paths::getUserEmulationStationPath() : root) + "/" + FOLDER;
 	}
 
 	// What the files that are written by the app say in their first lines: the ones that are not marked are of the

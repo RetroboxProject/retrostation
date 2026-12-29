@@ -141,6 +141,10 @@ bool parseArgs(int argc, char* argv[])
 			Paths::setResourcesPath(argv[i + 1]);
 		else if (strcmp(argv[i], "--data") == 0)
 			Paths::setDataPath(argv[i + 1]);
+#ifdef __ANDROID__
+		else if (strcmp(argv[i], "--root") == 0) // (the folder of the app: what the frontend makes and config/ are there)
+			Paths::setFrontendPath(argv[i + 1]);
+#endif
 	}
 
 	for(int i = 1; i < argc; i++)

@@ -33,6 +33,14 @@ Paths::Paths()
 
 	mDataPath = getHomePath() + "/.local/share/retrobox";
 	mFrontendPath = mDataPath + "/frontend";
+
+#ifdef __ANDROID__
+	// (Android keeps the frontend in its folder of the storage of the device, which comes with --root (see Storage.kt):
+	// what it makes for itself and the consoles of config/ hang directly from it, with no other name in between. Until
+	// that one arrives, this one, which is in the private storage of the app)
+	mDataPath = getHomePath();
+	mFrontendPath = mDataPath;
+#endif
 	mLogPath = mUserEmulationStationPath;
 	mThemesPath = mUserEmulationStationPath + "/themes";
 	mMusicPath = mUserEmulationStationPath + "/music";
@@ -351,6 +359,17 @@ void Paths::setHomePath(const std::string& _path)
 {
 	homePath = Utils::FileSystem::getGenericPath(_path);
 }
+
+#ifdef __ANDROID__
+void Paths::setFrontendPath(const std::string& path)
+{
+	if (path.empty())
+		return;
+
+	Paths* paths = getInstance();
+	paths->mFrontendPath = Utils::FileSystem::getGenericPath(path);
+}
+#endif
 
 void Paths::setDataPath(const std::string& path)
 {

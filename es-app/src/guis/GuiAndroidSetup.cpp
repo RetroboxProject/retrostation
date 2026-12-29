@@ -167,17 +167,9 @@ void GuiAndroidSetup::useDataFolder(const std::string& folder)
 	if (!folder.empty())
 		Paths::setDataPath(folder);
 
+	// (what the frontend makes for itself is not where the data is: it is in the folder of the app, --root, which does not
+	// change from here)
 	const std::string& data = Paths::getDataPath();
-	const std::string old = data + "/frontend", now = Paths::getFrontendPath();
-	std::error_code error;
-	if (old != now && Utils::FileSystem::isDirectory(old) && !Utils::FileSystem::exists(now))
-	{
-		// (they are in different storages: it is not a rename)
-		std::filesystem::create_directories(now, error);
-		std::filesystem::copy(old, now, std::filesystem::copy_options::recursive, error);
-		LOG(LogInfo) << "Setup: " << old << " goes to " << now << (error ? ": " + error.message() : "");
-		std::filesystem::remove_all(error ? now : old, error);
-	}
 
 	const std::string mark = data + "/.nomedia";
 	if (Utils::FileSystem::isDirectory(data) && !Utils::FileSystem::exists(mark))

@@ -8,7 +8,8 @@
 
 // The files of the consoles and of the emulators: where they are, what they say, and how they come back.
 //
-// They live in the folder of the configuration of the frontend (".emulationstation/config"): systems.yml
+// They live in config/, in the folder of the app in the storage of the device ("retrostation/config", the one of
+// Paths::getFrontendPath): systems.yml
 // (or consoles.yml) and emulators.yml, each one with a folder of drop-ins beside it (systems.yml.d,
 // consoles.yml.d, emulators.yml.d) where the changes of your own go.
 //

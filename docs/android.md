@@ -50,15 +50,23 @@ drop-ins beside each one ([`config/README.md`](../config/README.md) has the whol
 compiled into `libmain.so`, and they are the only thing that has to be edited to add, change or take out a console or an
 emulator.
 
-The app writes them in the configuration folder, which can only be seen with root:
+The app writes them in `config/`, inside its own folder of the storage of the device: `retrostation`, which is
+`/sdcard/retrostation` for the versions that were given access to all the files and, otherwise, inside the external
+folder of the app (`Android/data/org.retrobox.retrostation/files/retrostation`). No root is needed: it is a folder like
+the one of the games.
 
-    /data/data/org.retrobox.retrostation/files/home/.emulationstation/config/
+    retrostation/
+        config/systems.yml            written by the app, from the ones of stock
+        config/systems.yml.d/*.yml    over it (and over the base file)
+        config/consoles.yml.d/*.yml   the same, with the other name
+        config/emulators.yml          written by the app
+        config/emulators.yml.d/*.yml
+        tiles/, home/                 what the frontend makes for itself
+        themes/, music/, wallpapers/  the data (or the folder that is chosen for it)
 
-    config/systems.yml            written by the app, from the ones of stock
-    config/systems.yml.d/*.yml    over it (and over the base file)
-    config/consoles.yml.d/*.yml   the same, with the other name
-    config/emulators.yml          written by the app
-    config/emulators.yml.d/*.yml
+The settings stay out of it: `es_settings.cfg`, `es_systems.cfg` (the one that is made from the files above), the log and
+the saves are in the private storage of the app (`/data/data/<package>/files/home/.emulationstation`), where no file
+manager gets. They are the ones of the frontend, not the ones of the person.
 
 They are written when they are not there (a new installation, or a file that was deleted), when the one that is there is
 of an older version of the app, and when what is there does not give a single console or a single emulator. Nothing is
@@ -93,6 +101,7 @@ is in Kotlin:
 | `UsageAccess.kt`, `RootShell.kt` | When an emulator is in front, and which one is open |
 | `KeepAliveService.kt` | The notification that keeps it in memory |
 | `ResourceInstaller.kt` | Unpacks the pictures, sounds and fonts of the APK |
+| `Storage.kt` | The folders of the app: the private one of the settings, and `retrostation` in the storage |
 
 **The systems and the emulators** are the ones of [`config/`](../config/README.md): `systems.yml` has one tree for each
 console, with the name of its folder in Batocera, and `emulators.yml` one for each emulator, with what is needed to start
