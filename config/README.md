@@ -10,8 +10,8 @@ emulator is started on Android.
 
 Both have a folder for drop-ins beside them, `systems.yml.d` (or `consoles.yml.d`) and `emulators.yml.d`,
 and every file of those folders is read over the base file. That way a console or an emulator can be
-changed, added or taken out without touching the file that ships with the app (which the next update
-replaces).
+changed, added or taken out without touching the base file (which the app writes again from the ones of
+stock when it is not there, or when it is left empty).
 
 The key of a tree is what names it: the name of the folder of the console in Batocera (`snes`,
 `megadrive`, `psx`), and the operational name of the emulator (`libretro`, `ppsspp`, `dolphin`). The
@@ -20,14 +20,30 @@ frontend saves when the emulator of a console or of a game is changed.
 
 ## Where the files are read from
 
+The app writes these two files in the folder of its configuration (`.emulationstation/config`) when they
+are not there, from the ones of this folder, which travel compiled into it: that is what a new installation
+finds, and what comes back when the files are deleted, when they are left older than the app (an update)
+or when they are left without a single console or a single emulator. Nothing is said about it: it is done,
+and it is written in the log.
+
 From the first one to the last one, what is read later says more than what was read before:
 
-1. `config/systems.yml` and `config/emulators.yml`, the ones that ship with the app
-2. the `.yml` of `config/systems.yml.d`, `config/consoles.yml.d` and `config/emulators.yml.d`
-3. `config/systems.yml`, `config/consoles.yml`, `config/emulators.yml` **in the configuration folder**
-   (`.emulationstation/config`) and the `.yml` of their `.d` folders there
+1. the ones of stock (compiled into the app from this folder), which are only used as they are when the
+   folder of the configuration cannot be written: they are the last resort, so that the frontend never
+   ends without its consoles
+2. `systems.yml` (or `consoles.yml`) and `emulators.yml` of the configuration folder, and the `.yml` of
+   their `.d` folders there
 
-So a file of the user wins over one of the app, and a drop-in wins over the base file that it goes with.
+So the files of the configuration win over the ones of stock, and a drop-in wins over the base file that it
+goes with. The base file is written by the app, and it is written again when it is not there: the changes
+of your own go in a drop-in.
+
+## How a change applies
+
+The files are read when the frontend starts, and again every time the lists of games are read again:
+**UPDATE GAMELISTS** in the menu is enough for an addition, a deletion or an edit of these files to be
+there, the same way an edit of `es_systems.cfg` applies on the desktop. `es_systems.cfg` is made again
+from them when what they say changed (its `db` line says which version of the files it was made with).
 
 Between two drop-ins that write the same tree, the one whose file name comes **first** in alphabetical
 order is the one that counts: `a-hbmame.yml` wins over `z-mine.yml`. The base file is under all of them.

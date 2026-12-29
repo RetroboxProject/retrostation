@@ -1,0 +1,32 @@
+#pragma once
+#ifndef ES_APP_SYSTEMS_STOCK_CONFIG_H
+#define ES_APP_SYSTEMS_STOCK_CONFIG_H
+
+// The consoles and the emulators of stock, compiled into the app.
+//
+// They are config/systems.yml and config/emulators.yml of the repository, which are the source of truth of
+// the systems: they are read at build time (see es-app/CMakeLists.txt) and travel inside the binary, so a
+// file that is deleted in the device cannot lose them. SystemsConfigFiles writes them in the folder of the
+// configuration when there is nothing there, and they are used as they are when that folder cannot be
+// written.
+namespace SystemsConfig
+{
+	namespace Stock
+	{
+		inline const char* const systems()
+		{
+			return R"STOCK_CONFIG(
+@RS_STOCK_SYSTEMS@
+)STOCK_CONFIG";
+		}
+
+		inline const char* const emulators()
+		{
+			return R"STOCK_CONFIG(
+@RS_STOCK_EMULATORS@
+)STOCK_CONFIG";
+		}
+	}
+}
+
+#endif // ES_APP_SYSTEMS_STOCK_CONFIG_H

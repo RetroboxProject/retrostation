@@ -276,10 +276,55 @@ one:
 		check(config.consoles.empty(), "the console that is left without emulators is left out");
 		check(config.warnings.size() >= 1, "it is said in the warnings");
 
-		// (a file that cannot be read is an error, with the file and the line)
-		std::vector<SystemsConfig::Layer> broken = { layer("0-broken.yml", "nes:\n  name: x\n   bad: indent\n", 0, true) };
-		check(!SystemsConfig::load(broken, emulators, config, error), "a file that cannot be read is an error");
-		check(error.find("0-broken.yml") != std::string::npos, "the error says which file: " + error);
+		// (a file that cannot be read is left out, with its name and its line in the warnings: what is half written is
+		// not a reason to be left without the consoles of the other files)
+		std::vector<SystemsConfig::Layer> broken =
+		{
+			layer("systems.yml", BASE, 1, false),
+			layer("0-broken.yml", "nes:\n  name: x\n   bad: indent\n", 1, true)
+		};
+
+		check(SystemsConfig::load(broken, emulators, config, error), "a file that cannot be read does not stop the others: " + error);
+		check(config.consoles.size() == 2, "the consoles of the file that can be read are there");
+
+		bool said = false;
+		for (const std::string& warning : config.warnings)
+			if (warning.find("0-broken.yml") != std::string::npos && warning.find("left out") != std::string::npos)
+				said = true;
+
+		check(said, "the warnings say which file was left out");
+	}
+
+	// What happens when files are missing: nothing is made up. What is there is what is read, and the base
+	// file is not needed for the drop-ins to be a list of consoles (or of emulators) by themselves.
+	void testMissingFiles()
+	{
+		std::vector<SystemsConfig::Layer> emulators = { layer("emulators.yml", EMULATORS, 0, false) };
+
+		// (nothing at all: no consoles, no emulators, and it is not an error of the files)
+		SystemsConfig::Config none;
+		std::string error;
+		check(SystemsConfig::load({}, {}, none, error), "no file at all is not an error of a file: " + error);
+		check(none.consoles.empty() && none.emulators.empty(), "with no file there is nothing detected");
+		check(none.warnings.empty(), "with no file there is nothing to warn about");
+
+		// (the base file deleted, the drop-ins of the consoles left: they are the list, and nothing is made up)
+		std::vector<SystemsConfig::Layer> dropInOnly =
+		{
+			layer("systems.yml.d/10-mine.yml", "snes:\n  name: Super Nintendo\n  manufacturer: Nintendo\n  release: 1990\n  type: console\n  extensions: .smc\n  emulators:\n    libretro:\n      default: snes9x\n      cores: snes9x\n", 0, true)
+		};
+
+		SystemsConfig::Config only;
+		check(SystemsConfig::load(dropInOnly, emulators, only, error), "the drop-ins alone are read: " + error);
+		check(only.consoles.size() == 1 && only.consoles[0].name == "snes", "the drop-ins alone are the list of consoles");
+		check(only.warnings.empty(), "and nothing is wrong with them");
+
+		// (the emulators deleted: a console cannot be played, so there is no console)
+		std::vector<SystemsConfig::Layer> consoles = { layer("systems.yml", BASE, 0, false) };
+		SystemsConfig::Config withoutEmulators;
+		check(SystemsConfig::load(consoles, {}, withoutEmulators, error), "no emulator at all is not an error of a file: " + error);
+		check(withoutEmulators.consoles.empty(), "without emulators there are no consoles");
+		check(!withoutEmulators.warnings.empty(), "and it is said why");
 	}
 
 	// The files that ship with the app, read as they are
@@ -375,6 +420,7 @@ int main(int argc, char** argv)
 	testConfig();
 	testDropIns();
 	testBroken();
+	testMissingFiles();
 	testShipped(argc > 1 ? argv[1] : "config");
 
 	std::cout << (sFailed == 0 ? "ok" : "FAILED") << ": " << (sChecked - sFailed) << " of " << sChecked << std::endl;

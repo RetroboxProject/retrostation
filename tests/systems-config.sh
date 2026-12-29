@@ -15,3 +15,30 @@ trap 'rm -rf "${out}"' EXIT
     tests/systems_config.cpp es-app/src/systems/Yaml.cpp es-app/src/systems/SystemsConfig.cpp
 
 "${out}/systems_config" config
+
+# What the app does with those files: the ones that are not there are written from the ones of stock, and
+# what is deleted, left empty or half written never leaves the frontend without its consoles. The files of
+# stock are compiled in by CMake (the same step than es-app/CMakeLists.txt does), so that is done here first.
+if command -v cmake > /dev/null 2>&1; then
+    mkdir -p "${out}/stock"
+    cat > "${out}/stock/CMakeLists.txt" <<CMAKE
+cmake_minimum_required(VERSION 3.10)
+project(stock CXX)
+file(READ "${PWD}/config/systems.yml" RS_STOCK_SYSTEMS)
+file(READ "${PWD}/config/emulators.yml" RS_STOCK_EMULATORS)
+configure_file("${PWD}/es-app/src/systems/StockConfig.h.in"
+    "\${CMAKE_CURRENT_BINARY_DIR}/StockConfig.h" @ONLY)
+CMAKE
+
+    cmake -S "${out}/stock" -B "${out}/stock/build" > /dev/null \
+        || { echo "the consoles of stock cannot be compiled in (cmake)" >&2; exit 1; }
+
+    "${CXX:-g++}" -std=c++17 -o "${out}/systems_config_files" \
+        -I "${out}/stock/build" -I es-app/src -I es-core/src -I external/pugixml/src \
+        tests/systems_config_files.cpp es-app/src/systems/SystemsConfigFiles.cpp \
+        es-app/src/systems/SystemsConfig.cpp es-app/src/systems/Yaml.cpp
+
+    RS_TEST_HOME="${out}/home" "${out}/systems_config_files"
+else
+    echo "(cmake is not here: the test of the files of stock is skipped)" >&2
+fi

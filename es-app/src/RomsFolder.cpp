@@ -273,7 +273,8 @@ namespace RomsFolder
 		pugi::xml_document doc;
 
 #ifdef __ANDROID__
-		// (the consoles and the emulators are the ones of the files of the configuration)
+		// (the consoles and the emulators are the ones of the files of the configuration: SystemsConfigFiles always
+		// has some, the ones of stock as the last resort, so this is only the last of the stops)
 		if (SystemsConfigFiles::config().consoles.empty())
 		{
 			error = "The consoles and the emulators cannot be read (config/systems.yml, config/emulators.yml)";
@@ -347,6 +348,11 @@ namespace RomsFolder
 
 	void ensureGenerated()
 	{
+#ifdef __ANDROID__
+		// (the files of the consoles and of the emulators are read here, before anything is made from them: the ones
+		// that are not there are written from the ones of stock, and the ones of an older version of the app too)
+		SystemsConfigFiles::config();
+#endif
 		const std::string folder = current();
 		if (!available() || folder.empty())
 			return;
@@ -370,6 +376,17 @@ namespace RomsFolder
 			if (!generate(folder, error))
 				LOG(LogError) << "RomsFolder: " << error;
 		}
+	}
+
+	void refreshConfig()
+	{
+		// (see RomsFolder.h: it is what makes the changes of the files apply when the lists of games are read again.
+		// Elsewhere the systems are the ones of retrobox-core, es_systems.cfg is the file of the person, and nothing
+		// is made again here)
+#ifdef __ANDROID__
+		SystemsConfigFiles::reload();
+		ensureGenerated();
+#endif
 	}
 
 	void choose(Window* window, const std::function<void()>& onChosen)

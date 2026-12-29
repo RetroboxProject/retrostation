@@ -16,6 +16,10 @@
 # Dependency makefiles
 *.d
 
+# ...but not the folders of drop-ins of the consoles and of the emulators (config/*.yml.d)
+!config/*.yml.d/
+!config/*.yml.d/**
+
 # Compiled executable
 emulationstation
 

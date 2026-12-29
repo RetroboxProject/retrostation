@@ -119,21 +119,22 @@ namespace SystemsConfig
 		bool supports(const std::string& name) const;
 	};
 
-	// A file of the configuration. They are applied in this order: the family (the ones that ship with
-	// the app before the ones of the user), then the base file before its drop-ins, and between the
-	// drop-ins the one that comes last in `name` is the one that applies first (so that the one that
+	// A file of the configuration. They are applied in this order: the family (the ones of stock, 0, before
+	// the ones of the folder of the configuration, 1), then the base file before its drop-ins, and between
+	// the drop-ins the one that comes last in `name` is the one that applies first (so that the one that
 	// comes first in alphabetical order is the one that wins).
 	struct Layer
 	{
 		std::string path;    // for the log and the errors
 		std::string text;
-		int family = 0;
+		int family = 0;      // 0: of stock (what the app brings, it never wins); 1: the files of the folder
 		bool dropIn = false;
 		std::string name;    // the name of the file, to tell the drop-ins apart
 	};
 
-	// Reads the consoles and the emulators. False, with what failed in `error`, when a file cannot be read
-	// (the console or the emulator that names something that is not there is only a warning: it is left out)
+	// Reads the consoles and the emulators. `error` is kept for what stops the reading altogether (today,
+	// nothing does); a file that cannot be read is left out with a warning, and so is a console or an
+	// emulator that names something that is not there
 	bool load(const std::vector<Layer>& consoleLayers, const std::vector<Layer>& emulatorLayers, Config& out, std::string& error);
 
 	// The command that starts one of the launches, for the Kotlin side (see IntentLauncher): the

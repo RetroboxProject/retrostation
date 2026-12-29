@@ -27,10 +27,18 @@ grep -qx "lib/${abi}/libSDL2.so" <<<"${listing}" || { echo "lib/${abi}/libSDL2.s
 others="$(grep '^lib/' <<<"${listing}" | grep -v "^lib/${abi}/" || true)"
 [[ -z "${others}" ]] || { echo "Libraries of another ABI are in the APK:" >&2; echo "${others}" >&2; exit 1; }
 
-# The consoles and the emulators travel in the APK: without them, the app starts with no system at all
-for f in assets/resources/config/systems.yml assets/resources/config/emulators.yml; do
-    grep -qx "${f}" <<<"${listing}" || { echo "${f} is not in the APK" >&2; exit 1; }
-done
+# The consoles and the emulators travel inside libmain.so: they are compiled in from config/ (see
+# es-app/CMakeLists.txt), not copied to assets/. They are what the app writes in the folder of its
+# configuration when they are not there, so without them a deleted file would never come back
+in_library() { unzip -p "${apk}" "lib/${abi}/libmain.so" | grep -aq "$1"; }
+in_library "Super Nintendo Entertainment System" \
+    || { echo "lib/${abi}/libmain.so has no consoles of stock (config/systems.yml)" >&2; exit 1; }
+in_library "com.retroarch.browser.retroactivity" \
+    || { echo "lib/${abi}/libmain.so has no emulators of stock (config/emulators.yml)" >&2; exit 1; }
+if grep -qx "assets/resources/config/systems.yml" <<<"${listing}"; then
+    echo "assets/resources/config/ is not used any more: the consoles are compiled into libmain.so" >&2
+    exit 1
+fi
 
 # ScreenScraper: the scraper only exists in libmain.so when the login was compiled in (the
 # repository secret SCREENSCRAPER_DEV_LOGIN): the same proof that tests/smoke-appimage.sh asks for

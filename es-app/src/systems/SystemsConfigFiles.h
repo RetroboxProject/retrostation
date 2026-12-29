@@ -5,33 +5,37 @@
 #include "SystemsConfig.h"
 
 #include <string>
-#include <vector>
 
-// Where the files of the consoles and of the emulators are, and what they say.
+// The files of the consoles and of the emulators: where they are, what they say, and how they come back.
 //
-// The ones that ship with the app are in its resources (config/systems.yml, config/emulators.yml and
-// their folders of drop-ins: systems.yml.d, consoles.yml.d, emulators.yml.d). The ones of the user go
-// in a folder with the same shape in the configuration folder (".emulationstation/config"), and they
-// are read over the ones of the app: a drop-in of the user wins over a drop-in of the app, and both
-// over the base file.
+// They live in the folder of the configuration of the frontend (".emulationstation/config"): systems.yml
+// (or consoles.yml) and emulators.yml, each one with a folder of drop-ins beside it (systems.yml.d,
+// consoles.yml.d, emulators.yml.d) where the changes of your own go.
 //
-// They are read once (at the start, and again when something asks for `reload`), and what is wrong with
-// them is written in the log: a console that names an emulator that is not there is left out, but the
-// rest is used.
+// The two base files are written by the app from the ones of stock, which are compiled into the binary
+// (config/systems.yml and config/emulators.yml of the repository, see StockConfig.h): at the start when
+// they are not there (a new installation, or a file that was deleted), when the one that is there is of an
+// older stock (the app was updated), and when what is there does not give a single console or a single
+// emulator (the file was left empty, or half written). Nothing of this is told to the person: it is done,
+// and it is written in the log. The drop-ins are never touched.
+//
+// When even that fails (the folder cannot be written), the ones of stock are used as they are, in memory,
+// so the frontend always has its consoles.
+//
+// The files are read at the start, and again when the lists of games are read again (see
+// RomsFolder::refreshConfig): an edit, an addition or a deletion applies there, as an edit of
+// es_systems.cfg does on the desktop.
 namespace SystemsConfigFiles
 {
-	// The consoles and the emulators (an empty list when the files cannot be read)
+	// The consoles and the emulators (an empty list only when nothing can be read at all)
 	const SystemsConfig::Config& config();
 
 	// The text that says what the files say: it changes when one of them does, which is what makes
 	// es_systems.cfg be written again
 	const std::string& version();
 
-	// The files that were read, in the order in which they applied (the base one first, then the drop-ins,
-	// the ones of the app before the ones of the user)
-	const std::vector<std::string>& files();
-
-	// Forgets what was read: the next `config` reads the files again
+	// Forgets what was read: the next one that asks reads the files again, and writes the ones of stock that
+	// are not there
 	void reload();
 }
 

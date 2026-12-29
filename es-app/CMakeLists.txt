@@ -466,6 +466,27 @@ if(ANDROID)
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfig.cpp)
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfigFiles.cpp)
 
+	# The ones of stock, compiled in: what a new installation writes, and what is written again when the files
+	# are deleted or left without consoles. ../config is the source of truth, and it is not read from the APK:
+	# a file that is deleted in the device cannot lose them.
+	set(RS_STOCK_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../config)
+	set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+		${RS_STOCK_DIR}/systems.yml
+		${RS_STOCK_DIR}/emulators.yml)
+	file(READ ${RS_STOCK_DIR}/systems.yml RS_STOCK_SYSTEMS)
+	file(READ ${RS_STOCK_DIR}/emulators.yml RS_STOCK_EMULATORS)
+	foreach(stock in ITEMS RS_STOCK_SYSTEMS RS_STOCK_EMULATORS)
+		string(FIND "${${stock}}" "@" at)
+		if (NOT at EQUAL -1)
+			message(FATAL_ERROR "config/: no @ in the files of the consoles (they are compiled in with configure_file, which takes it for a variable)")
+		endif()
+	endforeach()
+	configure_file(
+		${CMAKE_CURRENT_SOURCE_DIR}/src/systems/StockConfig.h.in
+		${CMAKE_CURRENT_BINARY_DIR}/StockConfig.h
+		@ONLY)
+	include_directories(${CMAKE_CURRENT_BINARY_DIR})
+
 	# What the user has to give the app
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAndroidSetup.cpp)
 

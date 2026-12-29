@@ -47,22 +47,29 @@ The other apps of the device are in the drawer of Home, and any of them can be a
 Which consoles are detected, and how each emulator is started, is in two files of the repository,
 [`config/systems.yml`](../config/systems.yml) and [`config/emulators.yml`](../config/emulators.yml), with a folder of
 drop-ins beside each one ([`config/README.md`](../config/README.md) has the whole format and the precedence). They travel
-in the APK, and they are the only thing that has to be edited to add, change or take out a console or an emulator.
+compiled into `libmain.so`, and they are the only thing that has to be edited to add, change or take out a console or an
+emulator.
 
-To change them in a device, without building the app again, put the same files (or a file of one of their `.d` folders)
-in the configuration folder, which can only be seen with root:
+The app writes them in the configuration folder, which can only be seen with root:
 
     /data/data/org.retrobox.retrostation/files/home/.emulationstation/config/
 
-    config/systems.yml            over the one of the app
+    config/systems.yml            written by the app, from the ones of stock
     config/systems.yml.d/*.yml    over it (and over the base file)
     config/consoles.yml.d/*.yml   the same, with the other name
-    config/emulators.yml
+    config/emulators.yml          written by the app
     config/emulators.yml.d/*.yml
 
+They are written when they are not there (a new installation, or a file that was deleted), when the one that is there is
+of an older version of the app, and when what is there does not give a single console or a single emulator. Nothing is
+shown about it: the frontend always starts with the consoles of stock. That is why the changes of your own go in a `.d`
+folder, and not in the base file: the base file is the one that the app writes.
+
 The drop-in whose file name comes first in alphabetical order is the one that wins, and a tree written as `null` takes
-that console or that emulator out. `es_systems.cfg` is made again from them at the start when they changed: it is not
-edited by hand (the changes of your own go in `es_systems_<name>.cfg`, which is added over it).
+that console or that emulator out. The files are read at the start and every time the lists of games are read again, so
+**Update gamelists** in the menu is what applies an edit, an addition or a deletion; `es_systems.cfg` is made again from
+them when they changed, and it is not edited by hand (the changes of your own go in `es_systems_<name>.cfg`, which is
+added over it).
 
 Which emulator plays a console, and which one plays one of its games, is still chosen in the frontend (*Game settings >
 Consoles and emulators*, and the options of a game): what the files say is the default, and the choice is saved where it
@@ -94,12 +101,12 @@ it (the package and the activity, how the game is given to it, the extras). The 
 default of each console marked.
 
 They are read by `es-app/src/systems/` (`Yaml.cpp` is the reader, `SystemsConfig.cpp` the merge of the layers and the
-commands, `SystemsConfigFiles.cpp` where the files are), and `tests/systems_config.cpp` checks them:
+commands, `SystemsConfigFiles.cpp` where the files are, and what writes the ones of stock that are not there). The two
+files of `config/` travel compiled into `libmain.so` (CMake reads them into `StockConfig.h` when the app is built), which
+is what a device that lost them gets back. `tests/systems-config.sh` checks the files and that regeneration:
 
 ```bash
-g++ -std=c++17 -o /tmp/systems_config tests/systems_config.cpp \
-    es-app/src/systems/Yaml.cpp es-app/src/systems/SystemsConfig.cpp
-/tmp/systems_config config
+tests/systems-config.sh
 ```
 
 The desktop build still makes `es_systems.cfg` from the systems of retrobox-core, which is what

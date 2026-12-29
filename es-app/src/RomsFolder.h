@@ -38,8 +38,15 @@ namespace RomsFolder
 	bool generate(const std::string& folder, std::string& error);
 
 	// At startup, before the systems are loaded: with a folder chosen, it makes the file if it is not there
-	// or if it was made with older data of the systems (the update of the app brings newer ones)
+	// or if it was made with older data of the systems (the update of the app brings newer ones). It also reads
+	// the files of the consoles and of the emulators, and writes the ones of stock that are not there
 	void ensureGenerated();
+
+	// (Android) The files of the consoles and of the emulators are read again, and es_systems.cfg is made again
+	// from them when they changed. It is what makes an edit, an addition or a deletion of config/*.yml apply the
+	// next time the lists of games are read, which is what an edit of es_systems.cfg does on the desktop. Anywhere
+	// else it does nothing: there the list of systems is the file of the person
+	void refreshConfig();
 
 	// Asks for the folder, asks to confirm it, generates es_systems.cfg and loads the lists of games again. With `onChosen`
 	// there is nothing loaded to ask about: it is called instead

@@ -136,7 +136,7 @@ namespace
 		return left.name > right.name;
 	}
 
-	bool gather(const std::vector<SystemsConfig::Layer>& layers, Trees& trees, std::string& error)
+	bool gather(const std::vector<SystemsConfig::Layer>& layers, Trees& trees, std::vector<std::string>& warnings)
 	{
 		std::vector<SystemsConfig::Layer> sorted = layers;
 		std::stable_sort(sorted.begin(), sorted.end(), ordered);
@@ -145,16 +145,18 @@ namespace
 		{
 			Yaml::Node root;
 			std::string readError;
+			// (a file that cannot be read is left out, with the reason: one that is half written is not a reason
+			// to be left without the consoles of the others)
 			if (!Yaml::parse(layer.text, root, readError))
 			{
-				error = problemOf(layer, 0, readError);
-				return false;
+				warnings.push_back(problemOf(layer, 0, readError) + ": it is left out");
+				continue;
 			}
 
 			if (!root.isMapping() && !root.isNull())
 			{
-				error = problemOf(layer, root.line, "the file is not a list of consoles (or of emulators)");
-				return false;
+				warnings.push_back(problemOf(layer, root.line, "it is not a list of consoles (or of emulators)") + ": it is left out");
+				continue;
 			}
 
 			trees.apply(layer, root);
@@ -347,8 +349,10 @@ namespace SystemsConfig
 		out = Config();
 
 		Trees consoles, emulators;
-		if (!gather(emulatorLayers, emulators, error) || !gather(consoleLayers, consoles, error))
-			return false;
+		gather(emulatorLayers, emulators, out.warnings);
+		gather(consoleLayers, consoles, out.warnings);
+
+		error.clear();
 
 		// ---- the emulators ----
 		for (const std::string& name : emulators.order)

@@ -38,11 +38,6 @@ val syncResources = tasks.register<Sync>("syncResources") {
         include("lang/**/*.po", "*.tsv")
         into("locale")
     }
-    // The consoles and the emulators (config/systems.yml, config/emulators.yml and their .d folders): it
-    // is what the list of systems is made from, and what is edited to add, change or take one out
-    from(rootProject.file("../config")) {
-        into("config")
-    }
     into(bundledResources.map { it.dir("resources") })
 }
 
