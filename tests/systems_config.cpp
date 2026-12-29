@@ -5,7 +5,8 @@
 //   ./systems_config config
 //
 // (with the submodules cloned, external/pugixml/src/pugixml.cpp can be given instead of the pugixml of
-// the machine; tests/systems-config.sh picks whichever is there)
+// the machine; tests/systems-config.sh takes whichever is there, and brings the submodule if the machine
+// has none)
 //
 // The second argument is the config folder of the repository (it is where the files that ship with the
 // app are), and the test reads them as they are: a console added without its emulator, or a file that
