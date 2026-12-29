@@ -619,10 +619,16 @@ bool TextureData::uploadAndBind()
 		mMipmapped = useMipmaps;
 #endif
 
-		if (mDataRGBA != nullptr && !mIsExternalDataRGBA)
-			delete[] mDataRGBA;
+		// A texture made from memory has no file to reload from: keep its pixels in RAM
+		// so an unload/reload cycle (launching a game) can upload them again. File
+		// textures free the RAM, because load() re-reads the file.
+		if (!mPath.empty())
+		{
+			if (mDataRGBA != nullptr && !mIsExternalDataRGBA)
+				delete[] mDataRGBA;
 
-		mDataRGBA = nullptr;
+			mDataRGBA = nullptr;
+		}
 	}
 
 	return true;
