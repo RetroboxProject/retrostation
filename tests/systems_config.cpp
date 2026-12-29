@@ -1,8 +1,11 @@
 // What config/systems.xml, config/emulators.xml and their .d folders are read as.
 //
 //   g++ -std=c++17 -o systems_config tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp
-//       external/pugixml/src/pugixml.cpp
+//       $(pkg-config --cflags --libs pugixml)
 //   ./systems_config config
+//
+// (with the submodules cloned, external/pugixml/src/pugixml.cpp can be given instead of the pugixml of
+// the machine; tests/systems-config.sh picks whichever is there)
 //
 // The second argument is the config folder of the repository (it is where the files that ship with the
 // app are), and the test reads them as they are: a console added without its emulator, or a file that

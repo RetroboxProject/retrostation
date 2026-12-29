@@ -12,8 +12,20 @@ cd "$(dirname "$0")/.."
 out="$(mktemp -d)"
 trap 'rm -rf "${out}"' EXIT
 
-"${CXX:-g++}" -std=c++17 -I external/pugixml/src -o "${out}/systems_config" \
-    tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp external/pugixml/src/pugixml.cpp
+# pugixml: the one of the repository (external/pugixml, a submodule) when it was cloned, and the one of the
+# machine otherwise (the APK and the AppImage are built against it: it is the same library, and the CI checks
+# out the repository without the submodules)
+pugixml=()
+if [[ -f external/pugixml/src/pugixml.cpp ]]; then
+    pugixml=(-I external/pugixml/src external/pugixml/src/pugixml.cpp)
+elif pkg-config --exists pugixml; then
+    read -r -a pugixml <<< "$(pkg-config --cflags --libs pugixml)"
+else
+    pugixml=(-lpugixml)
+fi
+
+"${CXX:-g++}" -std=c++17 -Wall -o "${out}/systems_config" \
+    tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}"
 
 "${out}/systems_config" config
 
@@ -36,9 +48,9 @@ CMAKE
         || { echo "the consoles of stock cannot be compiled in (cmake)" >&2; exit 1; }
 
     "${CXX:-g++}" -std=c++17 -o "${out}/systems_config_files" \
-        -I "${out}/stock/build" -I es-app/src -I es-core/src -I external/pugixml/src \
+        -I "${out}/stock/build" -I es-app/src -I es-core/src \
         tests/systems_config_files.cpp es-app/src/systems/SystemsConfigFiles.cpp \
-        es-app/src/systems/SystemsConfig.cpp external/pugixml/src/pugixml.cpp
+        es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}"
 
     RS_TEST_HOME="${out}/home" "${out}/systems_config_files"
 else
