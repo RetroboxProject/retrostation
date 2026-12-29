@@ -57,7 +57,7 @@ namespace HomeLayout
 		case Kind::Shortcut: return "shortcut";
 		case Kind::AnalogClock: return "analog";
 		case Kind::Date: return "date";
-		case Kind::NowPlaying: return "playing";
+		case Kind::RandomGame: return "random";
 		case Kind::Continue: return "continue";
 		default: return "digital";
 		}
@@ -69,7 +69,7 @@ namespace HomeLayout
 		else if (name == "digital") kind = Kind::DigitalClock;
 		else if (name == "analog") kind = Kind::AnalogClock;
 		else if (name == "date") kind = Kind::Date;
-		else if (name == "playing") kind = Kind::NowPlaying;
+		else if (name == "random") kind = Kind::RandomGame;
 		else if (name == "continue") kind = Kind::Continue;
 		else return false;
 
@@ -107,9 +107,6 @@ namespace HomeLayout
 		};
 
 		add(Kind::DigitalClock, 3, 1);
-#ifndef __ANDROID__
-		add(Kind::NowPlaying, 2, 1);
-#endif
 		add(Kind::Continue, 2, 1);
 		return tiles;
 	}
@@ -381,7 +378,7 @@ namespace HomeLayout
 		case Kind::DigitalClock: return "digital-clock";
 		case Kind::AnalogClock: return "analog-clock";
 		case Kind::Date: return "date";
-		case Kind::NowPlaying: return "now-playing";
+		case Kind::RandomGame: return "random-game";
 		case Kind::Continue: return "continue";
 		case Kind::AndroidWidget: return "android-widget";
 		default: return "";
@@ -390,7 +387,7 @@ namespace HomeLayout
 
 	static bool widgetFromName(const std::string& name, Kind& kind)
 	{
-		for (Kind candidate : { Kind::DigitalClock, Kind::AnalogClock, Kind::Date, Kind::NowPlaying, Kind::Continue, Kind::AndroidWidget })
+		for (Kind candidate : { Kind::DigitalClock, Kind::AnalogClock, Kind::Date, Kind::RandomGame, Kind::Continue, Kind::AndroidWidget })
 			if (name == widgetName(candidate))
 			{
 				kind = candidate;

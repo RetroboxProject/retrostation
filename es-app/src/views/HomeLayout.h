@@ -17,7 +17,7 @@ namespace HomeLayout
 		DigitalClock,
 		AnalogClock,
 		Date,
-		NowPlaying,   // what is running (on Android, only with root: see HomeView::knowsWhatRuns)
+		RandomGame,   // a game picked at random (Home chooses which one: see HomeView::rollRandomGame)
 		Continue,     // the game that was played last, to go on with it
 		AndroidWidget // a widget of an app of Android (Android only): `provider` and `widgetId` tell which
 	};

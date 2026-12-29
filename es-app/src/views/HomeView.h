@@ -22,8 +22,8 @@
 class FileData;
 class GuiSettings;
 
-// The Home view: the dashboard (tiles: widgets and shortcuts to games and apps, and a fixed card
-// that goes to the game that is open). A dock along the bottom opens the apps (a section of their own,
+// The Home view: the dashboard (tiles: widgets and shortcuts to games and apps). A dock along the bottom
+// goes to the game that is open while there is one, and opens the apps (a section of their own,
 // see AppsView), the library, the main menu and the power options. It is drawn
 // over the background of the systems' view, with the menu style of the theme, so any theme gets
 // something that fits. The tiles are edited from the menu that holding A opens over one.
@@ -63,9 +63,6 @@ public:
 	// it is read again, or drawn again, the next time Home is in front
 	static void invalidate(bool tilesChanged);
 
-	// Whether it is known what is open, for the tile of it (on Android it takes root)
-	static bool knowsWhatRuns();
-
 private:
 	// What a tile of the dashboard draws
 	struct TileView
@@ -87,16 +84,19 @@ private:
 		std::shared_ptr<TextureResource> widgetTexture;
 	};
 
-	enum { DOCK_APPS = 0, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_STATS, DOCK_START, DOCK_POWER, DOCK_COUNT };
+	enum { DOCK_NOW_PLAYING = 0, DOCK_APPS, DOCK_LIBRARY, DOCK_SCREENSHOTS, DOCK_STATS, DOCK_START, DOCK_POWER, DOCK_COUNT };
 
-	// the dock and the card of the running game
+	// the dock and the icon of what is open
 	float dockHeight() const;
 	Renderer::Rect dockRect() const;
+	// how many icons the dock has, and where each one is: the one of what is open leads it only while there
+	// is one, and the others take its place when it is not there (the slot of the hidden one is off the dock)
+	int dockCount() const;
+	int dockSlot(int index) const;
 	int dockAt(int x, int y) const;
 	// a press on an icon shows the cursor of the keyboard and the pad, as if it was chosen with them
 	bool dockSelected(int index) const { return (mDockFocus && index == mDock) || index == mDockPressed; }
 	void activateDock(int index);
-	void refreshRunning();
 	void relayoutDock();
 	void renderDock(const Transform4x4f& trans);
 	void renderInfo(const Transform4x4f& trans);
@@ -154,6 +154,8 @@ private:
 	void removeSelectedTile();
 	void openFreeCellMenu();
 	static FileData* lastPlayedGame();
+	void pickRandomGame();           // chooses the game the random widget suggests
+	void rollRandomGame(bool sound); // another one (back on Home with nothing open, or the Y button)
 	void stepDirection(int dx, int dy);
 	int tileAtCell(int col, int row) const;
 	bool freeCellAt(int x, int y);
@@ -258,7 +260,7 @@ private:
 	std::vector<TileAnim> mTileAnim;
 	void animate(int deltaTime);
 
-	// the dock, and the card of the game that is open (focus is on one of them, or on the content)
+	// the dock (focus is on one of its icons, or on the content)
 	std::unique_ptr<ImageComponent> mDockIcon[DOCK_COUNT];
 	// The shapes behind the icons are pictures drawn with smooth edges (the geometry of the renderer has jagged ones);
 	// index 0 is the circle at rest, 1 the one under the cursor (which has the ring)
@@ -280,8 +282,10 @@ private:
 	std::string mColorBackup;
 	float mDockSlide = 0;    // 0: the dock is in its place, 1: it is out of the screen (while the tiles are edited)
 	float mPaletteSlide = 0; // the same for the colors that take its place
-	FileData* mRunning;
-	std::string mRunningKey;
+	// the game the random widget suggests: kept by system and path, not by pointer (the lists are made
+	// again at any moment, and it has to go on suggesting it until it is time for another one)
+	bool mRandomKnown = false;
+	std::string mRandomSystem, mRandomPath;
 	std::unique_ptr<WallpaperView> mWallpaper;
 	bool mLight = false; // (the help follows it: see update)
 	bool mDockFocus;

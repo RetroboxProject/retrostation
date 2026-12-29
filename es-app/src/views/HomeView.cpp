@@ -1,12 +1,13 @@
 #include "views/HomeViewShared.h"
 #include "UiMetrics.h"
+#include "utils/Randomizer.h"
 #ifdef __ANDROID__
 #include "guis/GuiAndroidSetup.h"
 #endif
 
 HomeView::HomeView(Window* window)
 	: GuiComponent(window),
-	mTileSelected(0), mOKButton("OK"), mRunning(nullptr), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr))
+	mTileSelected(0), mOKButton("OK"), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr))
 {
 	mLocal = *localtime(&mNow);
 
@@ -67,8 +68,20 @@ float HomeView::dockHeight() const
 Renderer::Rect HomeView::dockRect() const
 {
 	float h = dockHeight();
-	float w = h * 1.5f * DOCK_COUNT;
+	float w = h * 1.5f * dockCount();
 	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.92f - h), (int)w, (int)h);
+}
+
+// The icon of what is open leads the dock only while there is one: without it the dock has a cell less and
+// the others take its place
+int HomeView::dockCount() const
+{
+	return GameSession::isActive() ? (int)DOCK_COUNT : (int)DOCK_COUNT - 1;
+}
+
+int HomeView::dockSlot(int index) const
+{
+	return GameSession::isActive() ? index : index - 1;
 }
 
 int HomeView::dockAt(int x, int y) const
@@ -81,7 +94,9 @@ int HomeView::dockAt(int x, int y) const
 	if (x < dock.x || x >= dock.x + dock.w || y < dock.y || y >= dock.y + dock.h)
 		return -1;
 
-	return std::min(DOCK_COUNT - 1, (x - dock.x) * DOCK_COUNT / dock.w);
+	// (what is on the screen are the slots: the icon that is missing shifts the ones that follow it)
+	const int slot = std::min(dockCount() - 1, (x - dock.x) * dockCount() / dock.w);
+	return GameSession::isActive() ? slot : slot + 1;
 }
 
 float HomeView::cellSize() const
@@ -198,20 +213,7 @@ std::vector<HomeLayout::Tile> loadSavedTiles(std::vector<std::string>* removed)
 		return found != it->second.end() ? found->second : "";
 	};
 
-	std::vector<HomeLayout::Tile> tiles = HomeLayout::load(dir, lookupPath, removed);
-	if (!HomeView::knowsWhatRuns())
-		tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [](const HomeLayout::Tile& tile) { return tile.kind == HomeLayout::Kind::NowPlaying; }), tiles.end());
-
-	return tiles;
-}
-
-bool HomeView::knowsWhatRuns()
-{
-#ifdef __ANDROID__
-	return GameSession::canMinimize();
-#else
-	return true;
-#endif
+	return HomeLayout::load(dir, lookupPath, removed);
 }
 
 void HomeView::reloadTiles()
@@ -253,6 +255,8 @@ void HomeView::saveTiles()
 void HomeView::reload()
 {
 	sLastPlayedKnown = false;
+	if (mRandomPath.empty())
+		mRandomKnown = false; // (it never got a game to suggest: it is chosen when the tiles are built)
 	reloadTiles();
 	relayout();
 }
@@ -290,13 +294,13 @@ void HomeView::relayoutDock()
 	mDockStyle = Settings::getInstance()->getString("DockStyle");
 	// Remix Icon's (and a gamepad of Retrobox's), which a theme can replace with the icons of its menu
 	// (menuIcons, the same element that carries the icons of the main menu: the names are the ones of
-	// themeNames); they are drawn in white, to be tinted
-	static const char* themeNames[DOCK_COUNT] = { "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
-	static const char* defaults[DOCK_COUNT] = { ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/retrobox-settings.svg", ":/icons/retrobox-shut-down.svg" };
+	// themeNames); they are drawn in white, to be tinted. The first one is the play glyph of what is open
+	static const char* themeNames[DOCK_COUNT] = { "iconDockNowPlaying", "iconDockApps", "iconDockLibrary", "iconDockScreenshots", "iconDockStats", "iconDockSettings", "iconDockPower" };
+	static const char* defaults[DOCK_COUNT] = { ":/icons/play-large-fill.svg", ":/icons/apps-2-fill.svg", ":/icons/retrobox-gamepad.svg", ":/icons/image-fill.svg", ":/icons/bar-chart-2-fill.svg", ":/icons/retrobox-settings.svg", ":/icons/retrobox-shut-down.svg" };
 
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
-	float cell = (float)dock.w / DOCK_COUNT;
+	float cell = (float)dock.w / dockCount();
 	float side = dock.h * 0.56f;
 
 	// the pictures of the circles, rasterized directly in memory (no temporary SVG files on disk)
@@ -356,7 +360,8 @@ void HomeView::relayoutDock()
 		mDockIcon[i]->setImage(!path.empty() ? path : quit ? ":/icons/retrobox-log-out.svg" : defaults[i]);
 		mDockIcon[i]->setMaxSize(side, side);
 		mDockIcon[i]->setOrigin(0.5f, 0.5f);
-		mDockIcon[i]->setPosition(dock.x + (i + 0.5f) * cell, dock.y + dock.h / 2.0f);
+		// (the icon that is not there, when nothing is open, is left out of the dock: it is not drawn)
+		mDockIcon[i]->setPosition(dock.x + (dockSlot(i) + 0.5f) * cell, dock.y + dock.h / 2.0f);
 	}
 }
 
@@ -470,6 +475,60 @@ FileData* HomeView::lastPlayedGame()
 	}
 
 	return last;
+}
+
+// The game the random widget suggests: one among all the games there are (the ones shown), another one each
+// time it is asked for. It is kept by system and path, not by pointer: the lists are made again at any moment
+void HomeView::pickRandomGame()
+{
+	mRandomKnown = true;
+	mRandomSystem.clear();
+	mRandomPath.clear();
+
+	// (the same systems the tile that continues looks at: no collections, no home)
+	int total = 0;
+	for (SystemData* system : SystemData::sSystemVector)
+		if (!system->isCollection() && !system->isHomeOnly())
+			total += (int)system->getRootFolder()->getFilesRecursive(GAME, true).size();
+
+	if (total == 0)
+		return;
+
+	int target = Randomizer::random(total);
+	for (SystemData* system : SystemData::sSystemVector)
+	{
+		if (system->isCollection() || system->isHomeOnly())
+			continue;
+
+		const std::vector<FileData*> games = system->getRootFolder()->getFilesRecursive(GAME, true);
+		if (target < (int)games.size())
+		{
+			mRandomSystem = system->getName();
+			mRandomPath = games[target]->getPath();
+			return;
+		}
+
+		target -= (int)games.size();
+	}
+}
+
+// Another suggestion (back on Home with nothing open, or the Y button): a different one, and the tiles are
+// built again to show it (sound: someone asked for it with a button)
+void HomeView::rollRandomGame(bool sound)
+{
+	if (Library::pending())
+		return;
+
+	const std::string before = mRandomPath;
+	pickRandomGame();
+	for (int tries = 0; tries < 3 && !mRandomPath.empty() && mRandomPath == before; tries++)
+		pickRandomGame();
+
+	if (sound)
+		Sound::navigation(Sound::Nav::Scroll);
+
+	if (mRandomPath != before)
+		relayoutTiles();
 }
 
 void HomeView::relayoutTiles(bool reuse)
@@ -593,7 +652,7 @@ void HomeView::relayoutTiles(bool reuse)
 			}
 			else
 			{
-				float side = tile.kind == HomeLayout::Kind::NowPlaying ? std::max(8.0f, std::min(w - 2 * pad, h - 2 * wordH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
+				float side = tile.kind == HomeLayout::Kind::RandomGame ? std::max(8.0f, std::min(w - 2 * pad, h - 2 * wordH - 4 * edge)) : std::max(8.0f, std::min(w, h) - 2 * inset); // (an icon that is a whole square fills the tile)
 				view.icon->setMaxSize(side, side);
 				view.icon->setPosition(w / 2, h / 2);
 
@@ -647,25 +706,23 @@ void HomeView::relayoutTiles(bool reuse)
 			break;
 		}
 
-		case HomeLayout::Kind::NowPlaying:
+		case HomeLayout::Kind::RandomGame:
 		{
-			// an app, a game or nothing
-			bool active = GameSession::isActive();
-			FileData* running = active ? GameSession::runningGame() : nullptr;
-			bool app = running != nullptr && AppsView::isApp(running);
+			// the game Home suggested, resolved like a shortcut (the lists may have been made again since it was picked)
+			view.game = mRandomKnown && !Library::pending() ? findGame(mRandomSystem, mRandomPath) : nullptr;
+			view.name = view.game != nullptr ? view.game->getName()
+					  : Library::pending() ? _("Loading...")
+					  : mRandomKnown && !mRandomPath.empty() ? Utils::FileSystem::getStem(mRandomPath)
+					  : _("NO GAMES TO SUGGEST");
 
-			view.game = running;
-			view.name = active ? GameSession::runningGameName() : _("NOTHING RUNNING");
-
-			if (!active)
-			{
+			if (view.game == nullptr)
 				idleTile();
-				break;
+			else
+			{
+				cover(_("RANDOM GAME"), ":/icons/dice-fill.svg", false);
+
+				mMarqueeMs = 0;
 			}
-
-			cover(app ? pgettext("a running application", "NOW RUNNING") : pgettext("a running game", "NOW PLAYING"), ":/icons/play-large-fill.svg", app);
-
-			mMarqueeMs = 0;
 			break;
 		}
 
@@ -755,7 +812,8 @@ void HomeView::refreshInfo()
 {
 	FileData* game = nullptr;
 	if (!mDockFocus && mTileSelected >= 0 && mTileSelected < (int)mTiles.size() && mTileSelected < (int)mTileViews.size() &&
-		(mTiles[mTileSelected].kind == HomeLayout::Kind::Shortcut || mTiles[mTileSelected].kind == HomeLayout::Kind::Continue))
+		(mTiles[mTileSelected].kind == HomeLayout::Kind::Shortcut || mTiles[mTileSelected].kind == HomeLayout::Kind::Continue ||
+			mTiles[mTileSelected].kind == HomeLayout::Kind::RandomGame))
 		game = mTileViews[mTileSelected].game;
 
 	std::string key = game ? game->getSystemName() + "|" + game->getPath() : "";
@@ -905,30 +963,6 @@ void HomeView::refreshClock()
 	}
 }
 
-// What the now playing tile shows follows what is running: it is built again when that changes
-void HomeView::refreshRunning()
-{
-	if (!GameSession::isActive())
-	{
-		mRunning = nullptr;
-		if (mRunningKey == "0")
-			return;
-
-		mRunningKey = "0";
-		relayoutTiles(true);
-		return;
-	}
-
-	mRunning = GameSession::runningGame();
-
-	std::string key = "1|" + GameSession::runningGameName() + "|" + (mRunning ? mRunning->getPath() : "");
-	if (key == mRunningKey)
-		return;
-
-	mRunningKey = key;
-	relayoutTiles(true);
-}
-
 void HomeView::onHide()
 {
 	GuiComponent::onHide();
@@ -946,7 +980,7 @@ void HomeView::onHide()
 		mWindow->releaseMouseCapture();
 }
 
-// Coming back to Home costs nothing when nothing changed (the running game is followed by refreshRunning)
+// Coming back to Home costs nothing when nothing changed
 void HomeView::onShow()
 {
 	GuiComponent::onShow();
@@ -979,6 +1013,10 @@ void HomeView::onShow()
 
 			break;
 		}
+
+	// back on Home with nothing open: another game is suggested
+	if (!GameSession::isActive())
+		rollRandomGame(false);
 }
 
 void HomeView::activateDock(int index)
@@ -987,6 +1025,11 @@ void HomeView::activateDock(int index)
 
 	switch (index)
 	{
+	case DOCK_NOW_PLAYING:
+		if (GameSession::isActive()) // (it may have closed while the cursor stayed on it)
+			ViewController::get()->goToTab(TAB_GAME);
+		break;
+
 	case DOCK_APPS:
 		ViewController::get()->goToTab(TAB_APPS);
 		break;
@@ -1061,8 +1104,10 @@ void HomeView::move(int dx, int dy)
 	// the dock is under the content
 	if (mDockFocus)
 	{
+		// (the icon of what is open is the first one only while there is one)
+		const int first = GameSession::isActive() ? 0 : 1;
 		if (dx != 0)
-			mDock = std::min(std::max(mDock + dx, 0), (int)DOCK_COUNT - 1);
+			mDock = std::min(std::max(mDock + dx, first), (int)DOCK_COUNT - 1);
 		else if (dy < 0)
 			mDockFocus = false;
 		return;
@@ -1090,7 +1135,10 @@ void HomeView::move(int dx, int dy)
 	if (nextRow >= HomeLayout::ROWS)
 	{
 		if (dockAllowed)
+		{
 			mDockFocus = true;
+			mDock = std::min(std::max(mDock, GameSession::isActive() ? 0 : 1), (int)DOCK_COUNT - 1);
+		}
 		return;
 	}
 
@@ -1115,7 +1163,9 @@ void HomeView::openTile(Window* window, const HomeLayout::Tile& tile)
 		game = findGame(tile.system, pathOfFile(tile.system, Utils::FileSystem::getFileName(tile.path)));
 
 	if (game == nullptr)
-		window->displayNotificationMessage(tile.kind == HomeLayout::Kind::Continue ? _("NOTHING PLAYED YET") : _("THIS SHORTCUT IS NOT AVAILABLE"));
+		window->displayNotificationMessage(tile.kind == HomeLayout::Kind::Continue ? _("NOTHING PLAYED YET")
+										: tile.kind == HomeLayout::Kind::RandomGame ? (tile.path.empty() ? _("NO GAMES TO SUGGEST") : _("THIS GAME IS NOT AVAILABLE"))
+										: _("THIS SHORTCUT IS NOT AVAILABLE"));
 	else if (ViewController::pressShowsInfo() && !AppsView::isApp(game) && !GameSession::isRunningGame(game)) // (one that is open is gone back to)
 		ViewController::get()->showGameInfo(game);
 	else
@@ -1137,11 +1187,17 @@ void HomeView::activate(int index)
 	if (index >= (int)mTiles.size())
 		return;
 
-	if (mTiles[index].kind == HomeLayout::Kind::Shortcut || mTiles[index].kind == HomeLayout::Kind::Continue)
+	if (mTiles[index].kind == HomeLayout::Kind::Shortcut || mTiles[index].kind == HomeLayout::Kind::Continue || mTiles[index].kind == HomeLayout::Kind::RandomGame)
 	{
 		// (what is there already, as the apps of Android, does not wait for the games)
 		Window* window = mWindow;
-		const HomeLayout::Tile tile = mTiles[index];
+		HomeLayout::Tile tile = mTiles[index];
+		if (tile.kind == HomeLayout::Kind::RandomGame)
+		{
+			// (the game it goes to is the one Home suggested, not one of the tile)
+			tile.system = mRandomSystem;
+			tile.path = mRandomPath;
+		}
 		if (mTileViews[index].game != nullptr)
 			openTile(window, tile);
 		else
@@ -1151,10 +1207,6 @@ void HomeView::activate(int index)
 	{
 		// (with the buttons: the middle of the widget)
 		touchWidget(index, mCells[index].w * cellSize() / 2, mCells[index].h * cellSize() / 2);
-	}
-	else if (mTiles[index].kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
-	{
-		ViewController::get()->goToTab(TAB_GAME);
 	}
 }
 
@@ -1180,11 +1232,8 @@ FileData* HomeView::gameOfTile(int index) const
 	if (tile.kind == HomeLayout::Kind::Shortcut)
 		return findGame(tile.system, tile.path);
 
-	if (tile.kind == HomeLayout::Kind::Continue && index < (int)mTileViews.size())
+	if ((tile.kind == HomeLayout::Kind::Continue || tile.kind == HomeLayout::Kind::RandomGame) && index < (int)mTileViews.size())
 		return mTileViews[index].game;
-
-	if (tile.kind == HomeLayout::Kind::NowPlaying && GameSession::isActive())
-		return GameSession::runningGame();
 
 	return nullptr;
 }
@@ -1376,7 +1425,6 @@ void HomeView::update(int deltaTime)
 	{
 		mClockElapsed = 0;
 		refreshClock();
-		refreshRunning();
 	}
 
 }

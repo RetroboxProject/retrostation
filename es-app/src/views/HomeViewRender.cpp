@@ -142,7 +142,7 @@ unsigned int widgetColor(HomeLayout::Kind kind)
 
 	switch (kind)
 	{
-	case HomeLayout::Kind::NowPlaying: return darkOf("royal-blue");
+	case HomeLayout::Kind::RandomGame: return darkOf("vivid-orange");
 	case HomeLayout::Kind::DigitalClock:
 	case HomeLayout::Kind::AnalogClock: return darkOf("electric-violet");
 	case HomeLayout::Kind::Date: return darkOf("neon-magenta");
@@ -175,7 +175,7 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faintText(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
-	const bool showsRunning = !view.idle && (tile.kind == HomeLayout::Kind::NowPlaying || tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue);
+	const bool showsRunning = !view.idle && (tile.kind == HomeLayout::Kind::RandomGame || tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue);
 	if (!showsRunning)
 		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
@@ -189,7 +189,7 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 
 	switch (tile.kind)
 	{
-	case HomeLayout::Kind::NowPlaying:
+	case HomeLayout::Kind::RandomGame:
 	case HomeLayout::Kind::Shortcut:
 	case HomeLayout::Kind::Continue:
 		if (view.idle)
@@ -200,8 +200,8 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 			view.label->setColor(textColor);
 			view.label->render(tileTrans);
 		}
-		else // (only what is running has its name: the ones of the others are at the foot of the screen)
-			renderRunning(tileTrans, view, x, y, w, h, textColor, tile.kind == HomeLayout::Kind::NowPlaying, radius);
+		else // (only the random game has its name on the tile: the ones of the shortcuts are at the foot of the screen)
+			renderRunning(tileTrans, view, x, y, w, h, textColor, tile.kind == HomeLayout::Kind::RandomGame, radius);
 		break;
 
 	case HomeLayout::Kind::AnalogClock:
@@ -451,11 +451,12 @@ void HomeView::renderTrash(const Transform4x4f& trans)
 }
 
 // The colors of a button of the dock: the one of its circle and the one of its icon. Each has its own of the palette, in the same
-// tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "dark-color", or "light-color" in a light theme)
+// tone as the tiles, and DockStyle says where it goes ("circle-icon"; empty: "dark-color", or "light-color" in a light theme).
+// The first one is the icon of what is open: yellow, the one the program already has (the star of the favorites, tools/colors.yml)
 static std::pair<unsigned int, unsigned int> dockColors(int dock, const std::string& style)
 {
-	static const char* const colors[] = { "royal-blue", "spring-green", "neon-magenta", "electric-violet", "vivid-orange", "vivid-red" };
-	const ImagoColor* color = imagoColor(colors[dock % 6]);
+	static const char* const colors[] = { "sun-yellow", "royal-blue", "spring-green", "neon-magenta", "electric-violet", "vivid-orange", "vivid-red" };
+	const ImagoColor* color = imagoColor(colors[dock % 7]);
 	const ImagoColor* gray = imagoColor("slate-gray");
 
 	if (style == "light-color")
@@ -474,7 +475,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 {
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect dock = dockRect();
-	float cell = (float)dock.w / DOCK_COUNT;
+	float cell = (float)dock.w / dockCount();
 
 	// the icons float over the wallpaper, each in a circle of its own with a soft shadow (all of it pictures with smooth edges)
 	const float diameter = dock.h * 0.92f;
@@ -488,12 +489,13 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	if (style.empty())
 		style = lightScheme() ? "light-color" : "dark-color";
 
-	for (int i = 0; i < DOCK_COUNT; i++)
+	// (the icon of what is open leads the dock only while there is one: without it the others shift to its place)
+	for (int i = GameSession::isActive() ? 0 : 1; i < DOCK_COUNT; i++)
 	{
 		// the one under the cursor grows and goes up a little
 		const float t = mDockRise[i];
 		const float rise = t * t * (3.0f - 2.0f * t);
-		const float cx = dock.x + (i + 0.5f) * cell;
+		const float cx = dock.x + (dockSlot(i) + 0.5f) * cell;
 		const float cy = dock.y + dock.h / 2.0f - rise * dock.h * 0.04f;
 
 		// all the circle is drawn around its center, in one of its two sizes; on its way it is the big one, smaller

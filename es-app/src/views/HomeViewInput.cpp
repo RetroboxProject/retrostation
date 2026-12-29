@@ -79,6 +79,13 @@ bool HomeView::input(InputConfig* config, Input input)
 	if (mTileMode == TileMode::Edit)
 		return tileModeInput(config, input);
 
+	// Y asks the widget of the random game for another suggestion
+	if (config->isMappedTo("y", input) && input.value != 0)
+	{
+		rollRandomGame(true);
+		return true;
+	}
+
 	if (config->isMappedTo(BUTTON_OK, input))
 		return true;
 

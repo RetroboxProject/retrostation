@@ -8,12 +8,13 @@ void HomeView::openOptions()
 
 	// (the information of the game under the cursor)
 	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
-	if (ViewController::gameInfoEnabled() && game != nullptr && mTiles[mTileSelected].kind != HomeLayout::Kind::NowPlaying && !AppsView::isApp(game))
+	if (ViewController::gameInfoEnabled() && game != nullptr && !AppsView::isApp(game))
 	{
 		const auto& tile = mTiles[mTileSelected];
 		const bool isContinue = tile.kind == HomeLayout::Kind::Continue;
-		const std::string system = tile.system;
-		const std::string path = tile.path;
+		// (the game of the random widget is not in the tile: it is the one Home suggested)
+		const std::string system = tile.kind == HomeLayout::Kind::RandomGame ? mRandomSystem : tile.system;
+		const std::string path = tile.kind == HomeLayout::Kind::RandomGame ? mRandomPath : tile.path;
 		s->addEntry(_("INFO"), true, [this, isContinue, system, path]
 		{
 			closeMenusThen([isContinue, system, path]
@@ -205,10 +206,7 @@ void HomeView::openWidgetPicker(GuiSettings* parent)
 	add(_("DATE"), HomeLayout::Kind::Date, 1, 1);
 	// (with the names that the tiles have on them)
 	add(_("PLAY AGAIN"), HomeLayout::Kind::Continue, 2, 2);
-	if (knowsWhatRuns())
-		add(pgettext("a running game", "NOW PLAYING"), HomeLayout::Kind::NowPlaying, 2, 1);
-	else
-		s->addEntry(pgettext("a running game", "NOW PLAYING"), false, [this] { mWindow->displayNotificationMessage(_("IT NEEDS THE ROOT MODE: WITHOUT IT ANDROID DOES NOT SAY WHICH GAME IS OPEN")); });
+	add(_("RANDOM GAME"), HomeLayout::Kind::RandomGame, 2, 1);
 
 #ifdef __ANDROID__
 	s->addEntry(_("WIDGETS OF ANDROID"), true, [this, s, parent] { openAndroidWidgetPicker(s, parent); });
