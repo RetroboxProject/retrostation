@@ -244,10 +244,7 @@ void TextureResource::setRequired(bool value) const
 bool TextureResource::bind()
 {
 	if (mTextureData != nullptr)
-	{
-		mTextureData->uploadAndBind();
-		return true;
-	}
+		return mTextureData->uploadAndBind();
 
 	return sTextureDataManager.bind(this);	
 }
@@ -337,7 +334,12 @@ bool TextureResource::unload()
 	if (data != nullptr && data->isLoaded())
 	{
 		data->releaseVRAM();
-		data->releaseRAM();
+
+		// A texture made from memory has no file to reload from: its pixels are kept in RAM
+		// so it can be uploaded again when we come back from a game. File textures free the
+		// RAM, because load() re-reads the file.
+		if (!data->getPath().empty())
+			data->releaseRAM();
 
 		return true;
 	}
