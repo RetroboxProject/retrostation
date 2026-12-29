@@ -6040,3 +6040,66 @@ msgstr[1] "%d seconds ago"
 
 #~ msgid "GROUP UNTHEMED CUSTOM COLLECTIONS"
 #~ msgstr "GROUP UNTHEMED CUSTOM COLLECTIONS"
+
+msgid "CONSOLES"
+msgstr "CONSOLES"
+
+msgid "EMULATORS"
+msgstr "EMULATORS"
+
+msgid "CONSOLE"
+msgstr "CONSOLE"
+
+msgid "NEW CONSOLE"
+msgstr "NEW CONSOLE"
+
+msgid "NEW EMULATOR"
+msgstr "NEW EMULATOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "THE FOLDER OF THE GAMES"
+
+msgid "MANUFACTURER"
+msgstr "MANUFACTURER"
+
+msgid "EXTENSIONS"
+msgstr "EXTENSIONS"
+
+msgid "PLATFORM"
+msgstr "PLATFORM"
+
+msgid "DEFAULT EMULATOR"
+msgstr "DEFAULT EMULATOR"
+
+msgid "LABEL"
+msgstr "LABEL"
+
+msgid "COMMAND"
+msgstr "COMMAND"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "COMMAND WHEN IT STAYS BEHIND"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "THE FOLDER OF THE GAMES IS MISSING"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "THERE IS NO EMULATOR CALLED"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "A CONSOLE NEEDS ITS EXTENSIONS"
+
+msgid "THE NAME IS MISSING"
+msgstr "THE NAME IS MISSING"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "THE COMMAND IS MISSING"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "It is what starts it, with the words of am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "IT COULD NOT BE SAVED:"

@@ -78,7 +78,7 @@ public:
 	static void setDataPath(const std::string& path);
 
 	// What the frontend makes for itself: the tiles of Home, the pictures it scrapes for them, and the consoles of config/
-	// (systems.yml, emulators.yml and their drop-ins). It stays where it is whatever the data path is.
+	// (the drop-ins of systems.xml and emulators.xml). It stays where it is whatever the data path is.
 	static std::string& getFrontendPath() { return getInstance()->mFrontendPath; }
 #ifdef __ANDROID__
 	// (Android) The folder of the app in the storage of the device ("retrostation", see Storage.kt), from --root: what the

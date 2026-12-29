@@ -1,0 +1,1220 @@
+<systemList>
+	<!-- The consoles that the frontend detects, and who plays them.
+
+     This file is compiled into the app and it is what the frontend uses when nothing of the folder of the
+     configuration says otherwise (a new installation, a file that was deleted). It is not written on the
+     device: what is added, changed or taken out from the app goes to the drop-ins of systems.xml.d, and
+     that is what wins.
+
+     A console is:
+
+       <name>          the folder of its games, with the names that Batocera uses (snes, megadrive, psx...).
+                       It is what tells one console from another: two entries with the same name are the same
+                       console, and the one of a drop-in is the one that counts, whole.
+       <fullname>      the pretty name (the folder name when it is not there)
+       <manufacturer>  Nintendo
+       <release>       the year of its launch
+       <type>          console, portable, computer or arcade
+       <platform>      for the scrapers (the folder name when it is not there)
+       <theme>         the folder of its theme (the folder name when it is not there)
+       <group>         the systems that are shown together
+       <extension>     what its games can be, one line or one per line: only the files that end like this
+                       are games
+       <emulators>     who plays it, in the order they are offered: the one that is marked default is the
+                       one that is used when nothing was chosen. Each one is the name of an emulator of
+                       emulators.xml.
+       <deleted>true</deleted>   takes the console out (a drop-in can take out one of stock that way)
+
+     The consoles that are not here are not detected.
+     -->
+
+	<system>
+		<name>3do</name>
+		<fullname>3DO Interactive Multiplayer</fullname>
+		<manufacturer>Panasonic - Sanyo - Goldstar</manufacturer>
+		<release>1993</release>
+		<type>console</type>
+		<extension>.iso .chd .cue</extension>
+		<emulators>
+			<emulator name="opera_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>3ds</name>
+		<fullname>3DS</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2011</release>
+		<type>portable</type>
+		<extension>.3ds .cci .cxi .cia .axf .elf .app .squashfs .zcci .zcia .zcxi</extension>
+		<emulators>
+			<emulator name="azahar" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>advision</name>
+		<fullname>Adventure Vision</fullname>
+		<manufacturer>Entex</manufacturer>
+		<release>1982</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>amigacd32</name>
+		<fullname>Amiga CD32</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<extension>.bin .cue .iso .chd</extension>
+		<emulators>
+			<emulator name="puae_libretro" default="true"/>
+			<emulator name="puae2021_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>amigacdtv</name>
+		<fullname>Amiga CDTV</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1991</release>
+		<type>console</type>
+		<extension>.bin .cue .iso .chd .m3u</extension>
+		<emulators>
+			<emulator name="puae_libretro" default="true"/>
+			<emulator name="puae2021_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>apfm1000</name>
+		<fullname>M-1000</fullname>
+		<manufacturer>APF Electronics</manufacturer>
+		<release>1978</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>arcadia</name>
+		<fullname>Arcadia 2001</fullname>
+		<manufacturer>Emerson</manufacturer>
+		<release>1982</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>arduboy</name>
+		<fullname>Arduboy</fullname>
+		<manufacturer>Kevin Bates</manufacturer>
+		<release>2015</release>
+		<type>portable</type>
+		<extension>.hex .zip .7z</extension>
+		<emulators>
+			<emulator name="arduous_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>astrocade</name>
+		<fullname>Astrocade</fullname>
+		<manufacturer>Bally</manufacturer>
+		<release>1978</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>atari2600</name>
+		<fullname>Atari 2600</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1977</release>
+		<type>console</type>
+		<extension>.a26 .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="stella_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>atari5200</name>
+		<fullname>Atari 5200</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1982</release>
+		<type>console</type>
+		<extension>.rom .xfd .atr .atx .cdm .cas .car .bin .a52 .xex .zip .7z</extension>
+		<emulators>
+			<emulator name="a5200_libretro" default="true"/>
+			<emulator name="atari800_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>atari7800</name>
+		<fullname>Atari 7800</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1986</release>
+		<type>console</type>
+		<extension>.a78 .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="prosystem_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>beena</name>
+		<fullname>Advanced Pico Beena</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>2005</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>cassettevision</name>
+		<fullname>Cassette Vision</fullname>
+		<manufacturer>Epoch</manufacturer>
+		<release>1981</release>
+		<type>console</type>
+		<extension>.zip .bin777</extension>
+		<emulators>
+			<emulator name="pd777_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>cdi</name>
+		<fullname>CD-i</fullname>
+		<manufacturer>Philips</manufacturer>
+		<release>1990</release>
+		<type>console</type>
+		<extension>.chd .cue .toc .nrg .gdi .iso .cdr</extension>
+		<emulators>
+			<emulator name="same_cdi_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>channelf</name>
+		<fullname>Channel-F</fullname>
+		<manufacturer>Fairchild</manufacturer>
+		<release>1976</release>
+		<type>console</type>
+		<extension>.zip .rom .bin .chf</extension>
+		<emulators>
+			<emulator name="freechaf_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>colecovision</name>
+		<fullname>ColecoVision</fullname>
+		<manufacturer>Coleco</manufacturer>
+		<release>1982</release>
+		<type>console</type>
+		<extension>.bin .col .rom .zip .7z</extension>
+		<emulators>
+			<emulator name="bluemsx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>crvision</name>
+		<fullname>CreatiVision</fullname>
+		<manufacturer>VTech</manufacturer>
+		<release>1982</release>
+		<type>console</type>
+		<extension>.bin .rom .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ctvboy</name>
+		<fullname>Compact Vision TV Boy</fullname>
+		<manufacturer>Gakken</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>dreamcast</name>
+		<fullname>Dreamcast</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1998</release>
+		<type>console</type>
+		<extension>.cdi .cue .gdi .chd .m3u .dcx</extension>
+		<emulators>
+			<emulator name="flycast" default="true"/>
+			<emulator name="flycast_libretro"/>
+			<emulator name="redream"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>fds</name>
+		<fullname>Family Computer Disk System</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1986</release>
+		<type>console</type>
+		<group>nes</group>
+		<extension>.fds .zip .7z</extension>
+		<emulators>
+			<emulator name="fceumm_libretro" default="true"/>
+			<emulator name="mesen_libretro"/>
+			<emulator name="nestopia_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gamate</name>
+		<fullname>Gamate</fullname>
+		<manufacturer>Bitcorp</manufacturer>
+		<release>1990</release>
+		<type>portable</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gameandwatch</name>
+		<fullname>Game and Watch</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1980</release>
+		<type>portable</type>
+		<extension>.mgw .zip .7z</extension>
+		<emulators>
+			<emulator name="gw_libretro" default="true"/>
+			<emulator name="mamemess_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gamecom</name>
+		<fullname>Game.com</fullname>
+		<manufacturer>Tiger Electronics</manufacturer>
+		<release>1997</release>
+		<type>portable</type>
+		<extension>.bin .tgc .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gamecube</name>
+		<fullname>GameCube</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2001</release>
+		<type>console</type>
+		<platform>gc</platform>
+		<theme>gc</theme>
+		<extension>.gcm .iso .gcz .ciso .wbfs .rvz .elf .dol .m3u .json</extension>
+		<emulators>
+			<emulator name="dolphin" default="true"/>
+			<emulator name="dolphin_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gamegear</name>
+		<fullname>Game Gear</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1990</release>
+		<type>portable</type>
+		<extension>.bin .gg .zip .7z</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="gearsystem_libretro"/>
+			<emulator name="picodrive_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gamepock</name>
+		<fullname>Game Pocket Computer</fullname>
+		<manufacturer>Epoch</manufacturer>
+		<release>1984</release>
+		<type>portable</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gb</name>
+		<fullname>Game Boy</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1989</release>
+		<type>portable</type>
+		<extension>.gb .zip .7z</extension>
+		<emulators>
+			<emulator name="gambatte_libretro" default="true"/>
+			<emulator name="mgba_libretro"/>
+			<emulator name="mesen-s_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gb2players</name>
+		<fullname>Game Boy (2 players)</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1989</release>
+		<type>portable</type>
+		<platform>gb</platform>
+		<extension>.gb .gb2 .gbc2 .zip .7z</extension>
+		<emulators>
+			<emulator name="tgbdual_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gba</name>
+		<fullname>Game Boy Advance</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2001</release>
+		<type>portable</type>
+		<extension>.gba .zip .7z</extension>
+		<emulators>
+			<emulator name="mgba_libretro" default="true"/>
+			<emulator name="vba-m_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gbc</name>
+		<fullname>Game Boy Color</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1998</release>
+		<type>portable</type>
+		<extension>.gbc .zip .7z</extension>
+		<emulators>
+			<emulator name="gambatte_libretro" default="true"/>
+			<emulator name="mgba_libretro"/>
+			<emulator name="mesen-s_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gbc2players</name>
+		<fullname>Game Boy Color (2 players)</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1998</release>
+		<type>portable</type>
+		<platform>gbc</platform>
+		<extension>.gbc .gb2 .gbc2 .zip .7z</extension>
+		<emulators>
+			<emulator name="tgbdual_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gmaster</name>
+		<fullname>Game Master</fullname>
+		<manufacturer>Hartung</manufacturer>
+		<release>1990</release>
+		<type>portable</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gp32</name>
+		<fullname>GP32</fullname>
+		<manufacturer>GamePark</manufacturer>
+		<release>2001</release>
+		<type>portable</type>
+		<extension>.smc .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>gx4000</name>
+		<fullname>GX4000</fullname>
+		<manufacturer>Amstrad</manufacturer>
+		<release>1991</release>
+		<type>console</type>
+		<extension>.dsk .m3u .cpr .zip .7z</extension>
+		<emulators>
+			<emulator name="cap32_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>intellivision</name>
+		<fullname>Mattel Intellivision</fullname>
+		<manufacturer>Mattel</manufacturer>
+		<release>1979</release>
+		<type>console</type>
+		<extension>.int .bin .rom .zip .7z</extension>
+		<emulators>
+			<emulator name="freeintv_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>jaguar</name>
+		<fullname>Jaguar</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1993</release>
+		<type>console</type>
+		<theme>atarijaguar</theme>
+		<group>jaguar</group>
+		<extension>.j64 .jag .cof .abs .rom .zip .7z</extension>
+		<emulators>
+			<emulator name="virtualjaguar_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>jaguarcd</name>
+		<fullname>Jaguar CD</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1995</release>
+		<type>console</type>
+		<theme>atarijaguarcd</theme>
+		<group>jaguar</group>
+		<extension>.cue .cdi .bigpimg</extension>
+		<emulators>
+			<emulator name="virtualjaguar_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>loopy</name>
+		<fullname>Casio Loopy</fullname>
+		<manufacturer>Casio</manufacturer>
+		<release>1995</release>
+		<type>console</type>
+		<extension>.bin .ic1 .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>lynx</name>
+		<fullname>Atari Lynx</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1989</release>
+		<type>portable</type>
+		<platform>atarilynx</platform>
+		<theme>atarilynx</theme>
+		<extension>.bll .lnx .lyx .o .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_lynx_libretro" default="true"/>
+			<emulator name="handy_libretro"/>
+			<emulator name="holani_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mastersystem</name>
+		<fullname>Master System</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1985</release>
+		<type>console</type>
+		<extension>.bin .sms .zip .7z</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="gearsystem_libretro"/>
+			<emulator name="picodrive_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>megacd</name>
+		<fullname>Mega CD</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1991</release>
+		<type>console</type>
+		<extension>.cue .iso .chd .m3u</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="picodrive_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>megadrive</name>
+		<fullname>Mega Drive</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1988</release>
+		<type>console</type>
+		<platform>genesis megadrive</platform>
+		<extension>.bin .gen .md .sg .smd .zip .7z</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="picodrive_libretro"/>
+			<emulator name="blastem_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>megadrive-msu</name>
+		<fullname>MSU-MD</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>2020</release>
+		<type>console</type>
+		<platform>genesis megadrive</platform>
+		<theme>megadrive-msu</theme>
+		<group>megadrive</group>
+		<extension>.md .zip .7z .squashfs</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>megaduck</name>
+		<fullname>Mega Duck / Cougar Boy</fullname>
+		<manufacturer>Welback Holdings</manufacturer>
+		<release>1993</release>
+		<type>portable</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="sameduck_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>multivision</name>
+		<fullname>Othello Multivision</fullname>
+		<manufacturer>Tsukuda Original</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<platform>sg-1000</platform>
+		<extension>.bin .sg .zip .7z</extension>
+		<emulators>
+			<emulator name="gearsystem_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>n64</name>
+		<fullname>Nintendo 64</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1996</release>
+		<type>console</type>
+		<extension>.z64 .n64 .v64 .zip .7z</extension>
+		<emulators>
+			<emulator name="joey64" default="true"/>
+			<emulator name="mupen64plus_next_libretro"/>
+			<emulator name="parallel_n64_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>n64dd</name>
+		<fullname>Nintendo 64 Disk Drive</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1999</release>
+		<type>console</type>
+		<extension>.z64 .n64 .ndd .zip .7z</extension>
+		<emulators>
+			<emulator name="mupen64plus_next_libretro" default="true"/>
+			<emulator name="parallel_n64_libretro"/>
+			<emulator name="joey64"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>nds</name>
+		<fullname>Nintendo DS</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2004</release>
+		<type>portable</type>
+		<extension>.nds .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="melonds" default="true"/>
+			<emulator name="melonds_libretro"/>
+			<emulator name="desmume_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>neogeocd</name>
+		<fullname>Neo-Geo CD</fullname>
+		<manufacturer>SNK</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<extension>.cue .iso .chd</extension>
+		<emulators>
+			<emulator name="neocd_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>nes</name>
+		<fullname>Nintendo Entertainment System</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<group>nes</group>
+		<extension>.nes .unif .unf .zip .7z</extension>
+		<emulators>
+			<emulator name="fceumm_libretro" default="true"/>
+			<emulator name="mesen_libretro"/>
+			<emulator name="nestopia_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ngp</name>
+		<fullname>Neo-Geo Pocket</fullname>
+		<manufacturer>SNK</manufacturer>
+		<release>1998</release>
+		<type>portable</type>
+		<extension>.ngp .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_ngp_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ngpc</name>
+		<fullname>Neo-Geo Pocket Color</fullname>
+		<manufacturer>SNK</manufacturer>
+		<release>1999</release>
+		<type>portable</type>
+		<extension>.ngc .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_ngp_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>odyssey2</name>
+		<fullname>Odyssey2</fullname>
+		<manufacturer>Magnavox - Philips</manufacturer>
+		<release>1978</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="o2em_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pcengine</name>
+		<fullname>PC Engine</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1987</release>
+		<type>console</type>
+		<extension>.pce .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_pce_libretro" default="true"/>
+			<emulator name="mednafen_pce_fast_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pcenginecd</name>
+		<fullname>PC Engine CD</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1988</release>
+		<type>console</type>
+		<theme>pce-cd</theme>
+		<extension>.pce .cue .ccd .iso .img .chd</extension>
+		<emulators>
+			<emulator name="mednafen_pce_libretro" default="true"/>
+			<emulator name="mednafen_pce_fast_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pcfx</name>
+		<fullname>PC-FX</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<extension>.cue .ccd .toc .chd .zip .7z .m3u</extension>
+		<emulators>
+			<emulator name="pcfx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pico</name>
+		<fullname>Sega Pico</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1993</release>
+		<type>console</type>
+		<group>megadrive</group>
+		<extension>.bin .md .zip .7z</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="picodrive_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pokemini</name>
+		<fullname>Pokemon Mini</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2001</release>
+		<type>portable</type>
+		<extension>.min .zip .7z</extension>
+		<emulators>
+			<emulator name="pokemini_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ps2</name>
+		<fullname>PlayStation 2</fullname>
+		<manufacturer>Sony</manufacturer>
+		<release>2000</release>
+		<type>console</type>
+		<extension>.iso .mdf .nrg .bin .img .dump .gz .cso .chd .m3u .elf</extension>
+		<emulators>
+			<emulator name="pcsx2" default="true"/>
+			<emulator name="pcsx2_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ps3</name>
+		<fullname>PlayStation 3</fullname>
+		<manufacturer>Sony</manufacturer>
+		<release>2006</release>
+		<type>console</type>
+		<extension>.ps3 .psn .iso .squashfs .pkg</extension>
+		<emulators>
+			<emulator name="rpcs3" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>psp</name>
+		<fullname>PlayStation Portable</fullname>
+		<manufacturer>Sony</manufacturer>
+		<release>2004</release>
+		<type>portable</type>
+		<extension>.iso .cso .pbp .chd</extension>
+		<emulators>
+			<emulator name="ppsspp" default="true"/>
+			<emulator name="ppsspp_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>psvita</name>
+		<fullname>PlayStation Vita</fullname>
+		<manufacturer>Sony</manufacturer>
+		<release>2012</release>
+		<type>portable</type>
+		<extension>.zip .psvita</extension>
+		<emulators>
+			<emulator name="vita3k" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>psx</name>
+		<fullname>PlayStation</fullname>
+		<manufacturer>Sony</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<extension>.cue .img .mdf .pbp .toc .cbn .m3u .ccd .chd .iso</extension>
+		<emulators>
+			<emulator name="pcsx_rearmed_libretro" default="true"/>
+			<emulator name="mednafen_psx_libretro"/>
+			<emulator name="swanstation_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pv1000</name>
+		<fullname>PV-1000</fullname>
+		<manufacturer>Casio</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pv2000</name>
+		<fullname>PV-2000</fullname>
+		<manufacturer>Casio</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<extension>.bin .cas .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>satellaview</name>
+		<fullname>Satellaview</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1995</release>
+		<type>console</type>
+		<group>snes</group>
+		<extension>.bs .smc .sfc .zip .7z .squashfs</extension>
+		<emulators>
+			<emulator name="snes9x_libretro" default="true"/>
+			<emulator name="mesen-s_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>saturn</name>
+		<fullname>Saturn</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<extension>.cue .ccd .m3u .chd .iso .zip .mds</extension>
+		<emulators>
+			<emulator name="mednafen_saturn_libretro" default="true"/>
+			<emulator name="kronos_libretro"/>
+			<emulator name="yabasanshiro_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>scv</name>
+		<fullname>Super Cassette Vision</fullname>
+		<manufacturer>Epoch</manufacturer>
+		<release>1984</release>
+		<type>console</type>
+		<extension>.bin .zip .0</extension>
+		<emulators>
+			<emulator name="emuscv_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>sega32x</name>
+		<fullname>32x</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<group>megadrive</group>
+		<extension>.32x .chd .smd .bin .md .zip .7z</extension>
+		<emulators>
+			<emulator name="picodrive_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>sg1000</name>
+		<fullname>SG-1000</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<platform>sg-1000</platform>
+		<theme>sg-1000</theme>
+		<extension>.bin .sg .zip .7z</extension>
+		<emulators>
+			<emulator name="genesis_plus_gx_libretro" default="true"/>
+			<emulator name="gearsystem_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>sgb</name>
+		<fullname>Super Game Boy</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<group>snes</group>
+		<extension>.gb .gbc .zip .7z</extension>
+		<emulators>
+			<emulator name="mesen-s_libretro" default="true"/>
+			<emulator name="mgba_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>sgb-msu1</name>
+		<fullname>Super Game Boy MSU1</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1994</release>
+		<type>console</type>
+		<group>snes</group>
+		<extension>.gb .gbc .zip .7z .squashfs</extension>
+		<emulators>
+			<emulator name="bsnes_libretro" default="true"/>
+			<emulator name="bsnes_hd_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>snes</name>
+		<fullname>Super Nintendo Entertainment System</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1990</release>
+		<type>console</type>
+		<group>snes</group>
+		<extension>.smc .fig .sfc .gd3 .gd7 .dx2 .bsx .swc .zip .7z</extension>
+		<emulators>
+			<emulator name="snes9x_libretro" default="true"/>
+			<emulator name="bsnes_libretro"/>
+			<emulator name="mesen-s_libretro"/>
+			<emulator name="snes9x2005_libretro"/>
+			<emulator name="snes9x2010_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>snes-msu1</name>
+		<fullname>Super Disc System (MSU1)</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1991</release>
+		<type>console</type>
+		<group>snes</group>
+		<extension>.smc .sfc .squashfs</extension>
+		<emulators>
+			<emulator name="snes9x_libretro" default="true"/>
+			<emulator name="bsnes_libretro"/>
+			<emulator name="bsnes_hd_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>socrates</name>
+		<fullname>Socrates</fullname>
+		<manufacturer>VTech</manufacturer>
+		<release>1988</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>sufami</name>
+		<fullname>SuFami Turbo</fullname>
+		<manufacturer>Bandai</manufacturer>
+		<release>1996</release>
+		<type>console</type>
+		<group>snes</group>
+		<extension>.st .fig .bs .smc .sfc .zip .7z</extension>
+		<emulators>
+			<emulator name="snes9x_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>supergrafx</name>
+		<fullname>Supergrafx</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1989</release>
+		<type>console</type>
+		<extension>.pce .sgx .cue .ccd .chd .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_supergrafx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>supervision</name>
+		<fullname>Supervision</fullname>
+		<manufacturer>Watara</manufacturer>
+		<release>1992</release>
+		<type>portable</type>
+		<extension>.sv .zip .7z</extension>
+		<emulators>
+			<emulator name="potator_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>supracan</name>
+		<fullname>Super ACan</fullname>
+		<manufacturer>Funtech Entertainment</manufacturer>
+		<release>1995</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>sv8000</name>
+		<fullname>Super Vision 8000</fullname>
+		<manufacturer>Bandai</manufacturer>
+		<release>1979</release>
+		<type>console</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>switch</name>
+		<fullname>Nintendo Switch</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2017</release>
+		<type>console</type>
+		<extension>.nro .xci .xcz .nsp .nsz</extension>
+		<emulators>
+			<emulator name="eden-emu" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>uzebox</name>
+		<fullname>Uzebox</fullname>
+		<manufacturer>Atmel</manufacturer>
+		<release>2008</release>
+		<type>console</type>
+		<extension>.uze .bin .zip</extension>
+		<emulators>
+			<emulator name="uzem_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>vc4000</name>
+		<fullname>VC 4000</fullname>
+		<manufacturer>Interton</manufacturer>
+		<release>1978</release>
+		<type>console</type>
+		<extension>.bin .rom .pgm .tvc .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>vectrex</name>
+		<fullname>Vectrex</fullname>
+		<manufacturer>MB</manufacturer>
+		<release>1982</release>
+		<type>console</type>
+		<extension>.bin .gam .vec .zip .7z</extension>
+		<emulators>
+			<emulator name="vecx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>videopacplus</name>
+		<fullname>Videopac+ G7400</fullname>
+		<manufacturer>Philips</manufacturer>
+		<release>1983</release>
+		<type>console</type>
+		<platform>videopac</platform>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="o2em_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>virtualboy</name>
+		<fullname>Virtual Boy</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>1995</release>
+		<type>console</type>
+		<extension>.vb .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_vb_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>vsmile</name>
+		<fullname>V.Smile</fullname>
+		<manufacturer>VTech</manufacturer>
+		<release>2005</release>
+		<type>console</type>
+		<extension>.u1 .u3 .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>wii</name>
+		<fullname>Wii</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2006</release>
+		<type>console</type>
+		<extension>.gcm .iso .gcz .ciso .wbfs .wad .rvz .elf .dol .m3u .json</extension>
+		<emulators>
+			<emulator name="dolphin" default="true"/>
+			<emulator name="dolphin_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>wiiu</name>
+		<fullname>Wii U</fullname>
+		<manufacturer>Nintendo</manufacturer>
+		<release>2012</release>
+		<type>console</type>
+		<extension>.wua .wup .wud .wux .rpx .squashfs .wuhb</extension>
+		<emulators>
+			<emulator name="cemu" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>wswan</name>
+		<fullname>WonderSwan</fullname>
+		<manufacturer>Bandai</manufacturer>
+		<release>1999</release>
+		<type>portable</type>
+		<platform>wonderswan</platform>
+		<theme>wonderswan</theme>
+		<extension>.ws .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_wswan_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>wswanc</name>
+		<fullname>WonderSwan Color</fullname>
+		<manufacturer>Bandai</manufacturer>
+		<release>2000</release>
+		<type>portable</type>
+		<platform>wonderswancolor</platform>
+		<theme>wonderswancolor</theme>
+		<extension>.wsc .zip .7z</extension>
+		<emulators>
+			<emulator name="mednafen_wswan_libretro" default="true"/>
+		</emulators>
+	</system>
+
+</systemList>

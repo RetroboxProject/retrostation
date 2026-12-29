@@ -14,7 +14,7 @@ class Window;
 // configuration folder, and the lists of games are loaded again.
 //
 // What the systems are is different on each side: on Android it is the files of the configuration
-// (config/systems.yml and config/emulators.yml, see config/README.md), which is what says the consoles
+// (config/systems.xml and config/emulators.xml, see config/README.md), which is what says the consoles
 // that the frontend detects and how their emulators are started; anywhere else it is the data of the
 // systems of retrobox-core (resources/systems_db.xml, made by tools/make_systems_db.py).
 //
@@ -43,7 +43,7 @@ namespace RomsFolder
 	void ensureGenerated();
 
 	// (Android) The files of the consoles and of the emulators are read again, and es_systems.cfg is made again
-	// from them when they changed. It is what makes an edit, an addition or a deletion of config/*.yml apply the
+	// from them when they changed. It is what makes an edit, an addition or a deletion of config/*.xml apply the
 	// next time the lists of games are read, which is what an edit of es_systems.cfg does on the desktop. Anywhere
 	// else it does nothing: there the list of systems is the file of the person
 	void refreshConfig();

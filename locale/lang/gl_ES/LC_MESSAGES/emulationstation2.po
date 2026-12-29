@@ -6212,3 +6212,66 @@ msgstr[1] "hai %d segundos"
 #~ msgstr ""
 #~ "PARA ESCRIBIR O COMANDO DE INICIO PARA '%s' PREME O BOTÓN DE ESCRIBIR E "
 #~ "DESPOIS COLOCA UNHA ETIQUETA NFC NO GRAVADOR"
+
+msgid "CONSOLES"
+msgstr "CONSOLAS"
+
+msgid "EMULATORS"
+msgstr "EMULADORES"
+
+msgid "CONSOLE"
+msgstr "CONSOLA"
+
+msgid "NEW CONSOLE"
+msgstr "NOVA CONSOLA"
+
+msgid "NEW EMULATOR"
+msgstr "NOVO EMULADOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "A CARPETA DOS XOGOS"
+
+msgid "MANUFACTURER"
+msgstr "FABRICANTE"
+
+msgid "EXTENSIONS"
+msgstr "EXTENSIÓNS"
+
+msgid "PLATFORM"
+msgstr "PLATAFORMA"
+
+msgid "DEFAULT EMULATOR"
+msgstr "EMULADOR POR DEFECTO"
+
+msgid "LABEL"
+msgstr "NOME A AMOSAR"
+
+msgid "COMMAND"
+msgstr "COMANDO"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "COMANDO CANDO SE QUEDA DETRÁS"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "FALTA A CARPETA DOS XOGOS"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "NON HAI NINGÚN EMULADOR CHAMADO"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "UNHA CONSOLA NECESITA POLO MENOS UN EMULADOR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "UNHA CONSOLA NECESITA AS SÚAS EXTENSIÓNS"
+
+msgid "THE NAME IS MISSING"
+msgstr "FALTA O NOME"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "FALTA O COMANDO"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "É o que o arranca, coas palabras de am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "NON SE PUIDO GARDAR:"

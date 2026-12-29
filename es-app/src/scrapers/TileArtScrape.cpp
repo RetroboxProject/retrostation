@@ -257,7 +257,14 @@ namespace
 
 std::string TileArtScrape::mediaDir(const std::string& systemName)
 {
+	// (what is scraped is in the folder of the data, which is the one of the person: where the themes and the music
+	// are, and what a file manager gets at. On Android it is not the folder of the app: it is in the storage, and it
+	// goes with the games when it is copied)
+#ifdef __ANDROID__
+	const std::string base = Paths::getDataPath() + "/";
+#else
 	const std::string base = Paths::getFrontendPath() + "/";
+#endif
 
 	// (what was kept in "pictures" is where the media are now, once)
 	static bool moved = false;

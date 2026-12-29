@@ -28,14 +28,14 @@ others="$(grep '^lib/' <<<"${listing}" | grep -v "^lib/${abi}/" || true)"
 [[ -z "${others}" ]] || { echo "Libraries of another ABI are in the APK:" >&2; echo "${others}" >&2; exit 1; }
 
 # The consoles and the emulators travel inside libmain.so: they are compiled in from config/ (see
-# es-app/CMakeLists.txt), not copied to assets/. They are what the app writes in the folder of its
-# configuration when they are not there, so without them a deleted file would never come back
+# es-app/CMakeLists.txt), not copied to assets/. They are the default of the frontend, and they are never
+# written on the device, so without them there would be no consoles at all
 in_library() { unzip -p "${apk}" "lib/${abi}/libmain.so" | grep -aq "$1"; }
 in_library "Super Nintendo Entertainment System" \
-    || { echo "lib/${abi}/libmain.so has no consoles of stock (config/systems.yml)" >&2; exit 1; }
+    || { echo "lib/${abi}/libmain.so has no consoles of stock (config/systems.xml)" >&2; exit 1; }
 in_library "com.retroarch.browser.retroactivity" \
-    || { echo "lib/${abi}/libmain.so has no emulators of stock (config/emulators.yml)" >&2; exit 1; }
-if grep -qx "assets/resources/config/systems.yml" <<<"${listing}"; then
+    || { echo "lib/${abi}/libmain.so has no emulators of stock (config/emulators.xml)" >&2; exit 1; }
+if grep -qx "assets/resources/config/systems.xml" <<<"${listing}"; then
     echo "assets/resources/config/ is not used any more: the consoles are compiled into libmain.so" >&2
     exit 1
 fi

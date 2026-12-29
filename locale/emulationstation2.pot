@@ -5769,3 +5769,66 @@ msgid "%d second ago"
 msgid_plural "%d seconds ago"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "CONSOLES"
+msgstr ""
+
+msgid "EMULATORS"
+msgstr ""
+
+msgid "CONSOLE"
+msgstr ""
+
+msgid "NEW CONSOLE"
+msgstr ""
+
+msgid "NEW EMULATOR"
+msgstr ""
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr ""
+
+msgid "MANUFACTURER"
+msgstr ""
+
+msgid "EXTENSIONS"
+msgstr ""
+
+msgid "PLATFORM"
+msgstr ""
+
+msgid "DEFAULT EMULATOR"
+msgstr ""
+
+msgid "LABEL"
+msgstr ""
+
+msgid "COMMAND"
+msgstr ""
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr ""
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr ""
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr ""
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr ""
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr ""
+
+msgid "THE NAME IS MISSING"
+msgstr ""
+
+msgid "THE COMMAND IS MISSING"
+msgstr ""
+
+msgid "It is what starts it, with the words of am start"
+msgstr ""
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr ""

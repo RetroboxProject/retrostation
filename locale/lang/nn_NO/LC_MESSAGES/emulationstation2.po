@@ -6081,3 +6081,66 @@ msgstr[1] ""
 
 #~ msgid "UPDATE FAILED, THE SYSTEM WILL NOW REBOOT"
 #~ msgstr "OPPDATERING FEILET, SYSTEMET VIL STARTES PÅ NYTT"
+
+msgid "CONSOLES"
+msgstr "KONSOLLAR"
+
+msgid "EMULATORS"
+msgstr "EMULATORAR"
+
+msgid "CONSOLE"
+msgstr "KONSOLL"
+
+msgid "NEW CONSOLE"
+msgstr "NY KONSOLL"
+
+msgid "NEW EMULATOR"
+msgstr "NY EMULATOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "MAPPA FOR SPELA"
+
+msgid "MANUFACTURER"
+msgstr "PRODUSENT"
+
+msgid "EXTENSIONS"
+msgstr "FILENDINGAR"
+
+msgid "PLATFORM"
+msgstr "PLATTFORM"
+
+msgid "DEFAULT EMULATOR"
+msgstr "STANDARDEMULATOR"
+
+msgid "LABEL"
+msgstr "VISINGSNANN"
+
+msgid "COMMAND"
+msgstr "KOMMANDO"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "KOMMANDO NÅR HAN BLIR VERANDE BAK"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "MAPPA FOR SPELA MANGLAR"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "DET FINST INGEN EMULATOR SOM HEITER"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "EIN KONSOLL TRENG MINST ÉIN EMULATOR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "EIN KONSOLL TRENG FILENDINGANE SINE"
+
+msgid "THE NAME IS MISSING"
+msgstr "NAMNET MANGLAR"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "KOMMANDOET MANGLAR"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "Det er det som startar han, med orda frå am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "DET KUNNE IKKJE LAGRAST:"

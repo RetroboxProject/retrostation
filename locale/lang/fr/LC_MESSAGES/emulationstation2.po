@@ -6186,3 +6186,66 @@ msgstr[1] "Il y a %d secondes"
 
 #~ msgid "Building image cache"
 #~ msgstr "Génération du cache d’images"
+
+msgid "CONSOLES"
+msgstr "CONSOLES"
+
+msgid "EMULATORS"
+msgstr "ÉMULATEURS"
+
+msgid "CONSOLE"
+msgstr "CONSOLE"
+
+msgid "NEW CONSOLE"
+msgstr "NOUVELLE CONSOLE"
+
+msgid "NEW EMULATOR"
+msgstr "NOUVEL ÉMULATEUR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "LE DOSSIER DES JEUX"
+
+msgid "MANUFACTURER"
+msgstr "FABRICANT"
+
+msgid "EXTENSIONS"
+msgstr "EXTENSIONS"
+
+msgid "PLATFORM"
+msgstr "PLATEFORME"
+
+msgid "DEFAULT EMULATOR"
+msgstr "ÉMULATEUR PAR DÉFAUT"
+
+msgid "LABEL"
+msgstr "NOM AFFICHÉ"
+
+msgid "COMMAND"
+msgstr "COMMANDE"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "COMMANDE QUAND IL RESTE DERRIÈRE"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "LE DOSSIER DES JEUX MANQUE"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "IL N'Y A AUCUN ÉMULATEUR NOMMÉ"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "UNE CONSOLE A BESOIN D'AU MOINS UN ÉMULATEUR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "UNE CONSOLE A BESOIN DE SES EXTENSIONS"
+
+msgid "THE NAME IS MISSING"
+msgstr "LE NOM MANQUE"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "LA COMMANDE MANQUE"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "C'est ce qui le démarre, avec les mots de am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "IL N'A PAS PU ÊTRE ENREGISTRÉ :"

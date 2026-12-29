@@ -109,8 +109,8 @@ namespace
 
 #ifdef __ANDROID__
 	// The list of systems that the frontend uses on Android, made from the files of the configuration
-	// (config/systems.yml and config/emulators.yml, with their .d): a console with the emulators that can be
-	// started on Android, with the default one of the file marked, and the games started by AndroidEmulators.
+	// (config/systems.xml and config/emulators.xml, with the drop-ins of their .d folders): a console with the
+	// emulators that can be started on Android, the default one first, and the games started by AndroidEmulators.
 	//
 	// The consoles of the files that have no emulator here (Windows, an arcade board: there is no app for
 	// them) are not in the list.
@@ -146,40 +146,26 @@ namespace
 			if (!console.group.empty() && config.findConsole(console.group) != nullptr)
 				text(system, "group", console.group);
 
+			// (the one of the console first: it is the one that is used when nothing was chosen, and the first that
+			// remains when the chosen one cannot be started. There is no core: the libretro cores are one emulator each)
 			pugi::xml_node emulators = system.append_child("emulators");
 
-			// (the one of the console first: it is the one that is used when nothing was chosen, and the first that
-			// remains when the chosen one cannot be started)
-			std::vector<const SystemsConfig::EmulatorChoice*> order;
-			for (const SystemsConfig::EmulatorChoice& choice : console.emulators)
-				if (choice.isDefault)
-					order.push_back(&choice);
+			std::vector<std::string> order;
+			order.push_back(console.preferred());
 
-			for (const SystemsConfig::EmulatorChoice& choice : console.emulators)
-				if (!choice.isDefault)
-					order.push_back(&choice);
+			for (const std::string& emulator : console.emulators)
+				if (emulator != console.preferred())
+					order.push_back(emulator);
 
-			for (const SystemsConfig::EmulatorChoice* choice : order)
-			{
-				pugi::xml_node emulator = emulators.append_child("emulator");
-				emulator.append_attribute("name").set_value(choice->emulator.c_str());
-
-				for (const std::string& core : choice->cores)
-				{
-					pugi::xml_node node = emulator.append_child("core");
-					node.text().set(core.c_str());
-
-					if (core == choice->defaultCore)
-						node.append_attribute("default").set_value("true");
-				}
-			}
+			for (const std::string& emulator : order)
+				emulators.append_child("emulator").append_attribute("name").set_value(emulator.c_str());
 		}
 
 		return list;
 	}
 
 	// The system of the apps that are marked as games: one small file for each (see AndroidApps::mark), started like the
-	// games of the emulators (AndroidEmulators::launch knows these). It is not a console of config/systems.yml: what it
+	// games of the emulators (AndroidEmulators::launch knows these). It is not a console of config/systems.xml: what it
 	// has is what the person marked, and there is nothing to configure about it.
 	void addMarkedApps(pugi::xml_node list, const std::string& roms)
 	{
@@ -274,10 +260,10 @@ namespace RomsFolder
 
 #ifdef __ANDROID__
 		// (the consoles and the emulators are the ones of the files of the configuration: SystemsConfigFiles always
-		// has some, the ones of stock as the last resort, so this is only the last of the stops)
+		// has some, the ones of stock, so this is only the last of the stops)
 		if (SystemsConfigFiles::config().consoles.empty())
 		{
-			error = "The consoles and the emulators cannot be read (config/systems.yml, config/emulators.yml)";
+			error = "The consoles and the emulators cannot be read (config/systems.xml, config/emulators.xml)";
 			return false;
 		}
 
@@ -350,7 +336,7 @@ namespace RomsFolder
 	{
 #ifdef __ANDROID__
 		// (the files of the consoles and of the emulators are read here, before anything is made from them: the ones
-		// that are not there are written from the ones of stock, and the ones of an older version of the app too)
+		// of stock, with what the drop-ins say over them)
 		SystemsConfigFiles::config();
 #endif
 		const std::string folder = current();

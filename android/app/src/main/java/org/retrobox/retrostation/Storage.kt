@@ -13,11 +13,14 @@ import java.io.IOException
  *
  *  - The settings (the home of the frontend, `--home`): the private storage of the app, and nothing else. No other app sees
  *    them, a file manager neither, and nothing of the app is read from anywhere else.
- *  - The folder of the app in the storage of the device (`--root`), `retrostation`: what the frontend makes for itself and
- *    config/ (systems.yml, emulators.yml and their grow-ins) hang directly from it. It is what is seen from a file manager,
- *    and where the consoles are edited.
+ *  - The folder of the app in the storage of the device (`--root`): the external folder of the app, under the name
+ *    `retrostation` (Android/data/org.retrobox.retrostation/files/retrostation). What the frontend makes for itself and
+ *    config/ (the drop-ins of systems.xml and emulators.xml) hang from it, and they are never anywhere else: it is not the
+ *    shared folder of the device, so nothing of the app is left in /sdcard/retrostation.
  *
- * The data (the themes, the music, the wallpapers) is that same folder until another one is chosen in the frontend (see
+ * The data (the themes, the music, the wallpapers, and the pictures that are scraped) is the shared folder of the device,
+ * `retrostation` in /sdcard, while the app has the access to all the files (it is where the person puts things: a file
+ * manager gets there), and the folder of the app otherwise; another one can be chosen in the frontend (see
  * GuiAndroidSetup).
  *
  * The first versions had the settings in the external folder, or in /sdcard/RetroStation if they had access to all the files,
@@ -67,15 +70,11 @@ object Storage {
 
     /**
      * The folder of the app in the storage of the device: what the frontend makes for itself and config/ hang from it.
-     * It is /sdcard/retrostation for the versions that were given access to all the files, and inside the external folder of
-     * the app otherwise.
+     * It is always the external folder of the app, and not the shared one: the drop-ins of the consoles are read from
+     * there, and they are not left anywhere of /sdcard.
      */
     fun root(context: Context): File {
-        val root = if (isShared(context) && Environment.isExternalStorageManager()) {
-            sharedFolder(Environment.getExternalStorageDirectory())
-        } else {
-            File(context.getExternalFilesDir(null) ?: context.filesDir, FOLDER)
-        }
+        val root = File(context.getExternalFilesDir(null) ?: context.filesDir, FOLDER)
 
         // The versions before this one kept all of it (the data and what the frontend made for itself) under
         // .local/share/retrobox, in the folder of the app or in the private storage. It comes to the root itself, over
@@ -93,11 +92,22 @@ object Storage {
 
         root.mkdirs()
 
-        // (the consoles were in the private folder in the version before this one, where nobody could see them: they come
-        // over with what was added in their .d folders)
+        // (the consoles were in the private folder in the version before this one: they come over with what was added in
+        // their .d folders)
         val oldConfig = File(home(context), "$SETTINGS/config")
         if (oldConfig.isDirectory && !File(root, "config").exists())
             merge(oldConfig, File(root, "config"))
+
+        // (what the frontend made for itself in the shared folder, in the versions that had it there: the tiles of Home and
+        // the pictures that were scraped. The themes, the music and the wallpapers stay where they are: that is the folder
+        // of the data)
+        if (Environment.isExternalStorageManager()) {
+            val shared = sharedFolder(Environment.getExternalStorageDirectory())
+            merge(File(shared, "home"), File(root, "home"))
+            merge(File(shared, "media"), File(root, "media"))
+            merge(File(shared, "pictures"), File(root, "pictures"))
+            merge(File(shared, "tiles"), File(root, "home/tiles"))
+        }
 
         return root
     }
@@ -129,8 +139,16 @@ object Storage {
         from.deleteRecursively()
     }
 
-    /** The data folder while the user has not chosen one: the folder of the app. */
-    fun data(context: Context): File = root(context)
+    /**
+     * The data folder while the user has not chosen one: the shared folder of the device (what the person puts in, and
+     * what the pictures that are scraped are kept in), while the app has the access to all the files, and the folder of
+     * the app otherwise.
+     */
+    fun data(context: Context): File = if (Environment.isExternalStorageManager()) {
+        sharedFolder(Environment.getExternalStorageDirectory())
+    } else {
+        root(context)
+    }
 
     /** Whether the first versions used the shared folder (decided once: nothing changes place for a permission given later). */
     private fun isShared(context: Context): Boolean {

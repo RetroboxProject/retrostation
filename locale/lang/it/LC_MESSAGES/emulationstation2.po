@@ -7383,3 +7383,66 @@ msgstr[1] "%d secondi fa"
 
 #~ msgid "UPDATE FAILED, THE SYSTEM WILL NOW REBOOT"
 #~ msgstr "AGGIORNAMENTO FALLITO, IL SISTEMA VERRÀ RIAVVIATO"
+
+msgid "CONSOLES"
+msgstr "CONSOLE"
+
+msgid "EMULATORS"
+msgstr "EMULATORI"
+
+msgid "CONSOLE"
+msgstr "CONSOLE"
+
+msgid "NEW CONSOLE"
+msgstr "NUOVA CONSOLE"
+
+msgid "NEW EMULATOR"
+msgstr "NUOVO EMULATORE"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "LA CARTELLA DEI GIOCHI"
+
+msgid "MANUFACTURER"
+msgstr "PRODUTTORE"
+
+msgid "EXTENSIONS"
+msgstr "ESTENSIONI"
+
+msgid "PLATFORM"
+msgstr "PIATTAFORMA"
+
+msgid "DEFAULT EMULATOR"
+msgstr "EMULATORE PREDEFINITO"
+
+msgid "LABEL"
+msgstr "NOME MOSTRATO"
+
+msgid "COMMAND"
+msgstr "COMANDO"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "COMANDO QUANDO RESTA DIETRO"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "MANCA LA CARTELLA DEI GIOCHI"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "NON C'È NESSUN EMULATORE CHIAMATO"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "UNA CONSOLE HA BISOGNO DI ALMENO UN EMULATORE"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "UNA CONSOLE HA BISOGNO DELLE SUE ESTENSIONI"
+
+msgid "THE NAME IS MISSING"
+msgstr "MANCA IL NOME"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "MANCA IL COMANDO"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "È ciò che lo avvia, con le parole di am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "NON È STATO POSSIBILE SALVARLO:"

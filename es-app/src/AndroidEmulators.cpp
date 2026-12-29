@@ -37,7 +37,7 @@ namespace
 	const char* const COMMAND = "android-emulator";
 	const char* const ALTERNATIVE_SEPARATOR = " ;; ";
 
-	// The consoles and the emulators are the ones of config/systems.yml and config/emulators.yml (see
+	// The consoles and the emulators are the ones of config/systems.xml and config/emulators.xml (see
 	// SystemsConfigFiles): what each emulator is started with, and which ones exist, is not written here.
 	const SystemsConfig::Config& catalog()
 	{
@@ -392,23 +392,18 @@ namespace AndroidEmulators
 			return begin(source, "android-launch " + component, source->getName(), error);
 		}
 
-		// The emulator and the core that are used are the ones that the person chose for the game or for its system, and
-		// the default of the system when there is none (that is what getEmulator and getCore hand out, see FileData).
-		// Both are checked against the emulators that the system offers: one that is not there any more (the files of the
-		// configuration were edited, or the game came from another machine) does not keep a game from starting.
+		// The emulator is the one that the person chose for the game or for its system, and the default of the system
+		// when there is none (that is what getEmulator hands out, see FileData). It is checked against the emulators
+		// that the system offers: one that is not there any more (the files of the configuration were edited, or the
+		// game came from another machine) does not keep a game from starting.
 		const std::string chosen = source->getEmulator();
 		std::string emulatorName = chosen;
-		std::string core = source->getCore();
 
 		if (!catalog().supports(emulatorName))
 		{
 			for (const EmulatorData& offered : system->getEmulators())
 				if (catalog().supports(offered.name))
 				{
-					// (the core of the one that was chosen says nothing of this one: it takes its own default)
-					if (emulatorName != offered.name)
-						core = system->getDefaultCore(offered.name);
-
 					emulatorName = offered.name;
 					break;
 				}
@@ -428,32 +423,25 @@ namespace AndroidEmulators
 			return false;
 		}
 
-		// an alias plays with the launches of another emulator, and with its own core
-		if (!emulator->aliasOf.empty())
-		{
-			core = emulator->aliasCore;
-			emulator = catalog().findEmulator(emulator->aliasOf);
-		}
-
-		const std::string hardware = system->getSystemMetadata().hardwareType;
-		const std::string file = emulator->coreFile(core, hardware);
 		const std::string rom = escaped(source->getPath());
 
-		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, see config/emulators.yml): it is how a game
+		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, see config/emulators.xml): it is how a game
 		// ends without root, as the frontend cannot close it. With root the frontend closes it itself, and it must be able
-		// to stay behind to be resumed (see resume).
+		// to stay behind to be resumed (see resume): that is the other command of the emulator.
 		const bool keepsRunningBehind = rootForLaunch();
 
-		std::string chain;
-		for (const SystemsConfig::Launch& launch : emulator->launches)
-		{
-			std::string one = SystemsConfig::command(*emulator, launch, keepsRunningBehind);
+		// The command of the emulator is the one that starts it: what the game is given with is in it (%ROM%, %ROMURI%,
+		// %TITLEID% and %SYSTEM%), and the alternatives are separated by the separator of the launcher (the 32 bit build
+		// and the 64 bit one have different packages, and the one that is installed is the one that starts)
+		std::vector<std::string> alternatives = Utils::String::splitAny(emulator->launch(keepsRunningBehind), ALTERNATIVE_SEPARATOR);
 
+		std::string chain;
+		for (std::string one : alternatives)
+		{
 			one = Utils::String::replace(one, "%ROMURI%", "rom-uri:" + rom);
 			one = Utils::String::replace(one, "%ROM%", rom);
-			one = Utils::String::replace(one, "%COREFILE%", file);
-			one = Utils::String::replace(one, "%CORE%", core);
 			one = Utils::String::replace(one, "%SYSTEM%", system->getName());
+
 			if (one.find("%TITLEID%") != std::string::npos)
 			{
 				const std::string id = titleId(source->getPath());
@@ -462,6 +450,7 @@ namespace AndroidEmulators
 					error = _("The title ID of the game is missing. It goes in the name of its file:") + "\n" + "Game [PCSE00000].psvita";
 					return false;
 				}
+
 				one = Utils::String::replace(one, "%TITLEID%", id);
 			}
 
@@ -472,10 +461,11 @@ namespace AndroidEmulators
 
 			if (!chain.empty())
 				chain += ALTERNATIVE_SEPARATOR;
+
 			chain += one;
 		}
 
-		LOG(LogInfo) << "AndroidEmulators: " << emulator->label << " for " << source->getPath() << " (" << emulatorName << "/" << core << ")";
+		LOG(LogInfo) << "AndroidEmulators: " << emulator->label << " for " << source->getPath() << " (" << emulatorName << ")";
 
 		return begin(source, chain, emulator->label, error);
 	}

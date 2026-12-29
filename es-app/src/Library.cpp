@@ -131,8 +131,8 @@ void Library::read(Window* window, bool showProgress)
 	sPending = false;
 
 	// (Android) The files of the consoles and of the emulators are read again, and es_systems.cfg is made again from
-	// them when they changed: it is what makes an edit, an addition or a deletion of config/systems.yml and
-	// config/emulators.yml apply the next time the lists of games are read, as an edit of es_systems.cfg applies on
+	// them when they changed: it is what makes an edit, an addition or a deletion of config/systems.xml and
+	// config/emulators.xml apply the next time the lists of games are read, as an edit of es_systems.cfg applies on
 	// the desktop. The ones that are not there are written from the ones of stock first, without saying anything
 	RomsFolder::refreshConfig();
 

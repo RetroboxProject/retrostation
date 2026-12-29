@@ -4,11 +4,10 @@
 
 // The consoles and the emulators of stock, compiled into the app.
 //
-// They are config/systems.yml and config/emulators.yml of the repository, which are the source of truth of
+// They are config/systems.xml and config/emulators.xml of the repository, which are the source of truth of
 // the systems: they are read at build time (see es-app/CMakeLists.txt) and travel inside the binary, so a
-// file that is deleted in the device cannot lose them. SystemsConfigFiles writes them in the folder of the
-// configuration when there is nothing there, and they are used as they are when that folder cannot be
-// written.
+// file that is deleted in the device cannot lose them. They are the default that the drop-ins of the folder
+// of the configuration are read over, and they are never written on the device.
 namespace SystemsConfig
 {
 	namespace Stock

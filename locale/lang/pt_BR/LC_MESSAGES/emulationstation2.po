@@ -6086,3 +6086,66 @@ msgstr[1] "%d segundos atrás"
 
 #~ msgid "RESTRICT HOTKEYS TO EXIT"
 #~ msgstr "RESTRINGIR ATALHOS PARA SAIR"
+
+msgid "CONSOLES"
+msgstr "CONSOLES"
+
+msgid "EMULATORS"
+msgstr "EMULADORES"
+
+msgid "CONSOLE"
+msgstr "CONSOLE"
+
+msgid "NEW CONSOLE"
+msgstr "NOVO CONSOLE"
+
+msgid "NEW EMULATOR"
+msgstr "NOVO EMULADOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "A PASTA DOS JOGOS"
+
+msgid "MANUFACTURER"
+msgstr "FABRICANTE"
+
+msgid "EXTENSIONS"
+msgstr "EXTENSÕES"
+
+msgid "PLATFORM"
+msgstr "PLATAFORMA"
+
+msgid "DEFAULT EMULATOR"
+msgstr "EMULADOR PADRÃO"
+
+msgid "LABEL"
+msgstr "NOME A EXIBIR"
+
+msgid "COMMAND"
+msgstr "COMANDO"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "COMANDO QUANDO FICA ATRÁS"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "FALTA A PASTA DOS JOGOS"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "NÃO HÁ NENHUM EMULADOR CHAMADO"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "UM CONSOLE PRECISA DE PELO MENOS UM EMULADOR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "UM CONSOLE PRECISA DAS SUAS EXTENSÕES"
+
+msgid "THE NAME IS MISSING"
+msgstr "FALTA O NOME"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "FALTA O COMANDO"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "É o que o inicia, com as palavras de am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "NÃO FOI POSSÍVEL SALVAR:"

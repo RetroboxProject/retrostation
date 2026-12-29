@@ -71,6 +71,10 @@
 #include "GuiLoading.h"
 #include "guis/GuiBios.h"
 #include "guis/GuiKeyMappingEditor.h"
+
+#ifdef __ANDROID__
+#include "guis/GuiConsolesAndEmulators.h"
+#endif
 #include "Gamelist.h"
 #include "TextToSpeech.h"
 #include "Paths.h"
@@ -738,7 +742,12 @@ void GuiMenu::openGamesSettings()
 
 	// the lists of games are read again from the folders, and every view (Home, the library, the apps) is made again
 	s->addEntry(_("UPDATE GAMELISTS"), false, [window] { updateGameLists(window); });
+#ifdef __ANDROID__
+	// (on Android the consoles and the emulators are the files of the configuration, and they are changed here)
+	s->addEntry(_("CONSOLES AND EMULATORS"), true, [this] { GuiConsolesAndEmulators::show(mWindow); });
+#else
 	s->addEntry(_("CONSOLES AND EMULATORS"), true, [this] { openEmulatorsSettings(); });
+#endif
 	s->addEntry(_("GAME COLLECTION SETTINGS"), true, [this] { openCollectionSystemSettings(); });
 	s->addEntry(_("SCRAPER"), true, [this] { openScraperSettings(); });
 

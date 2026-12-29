@@ -6203,3 +6203,66 @@ msgstr[1] "%d Sekunden her"
 
 #~ msgid "LAUNCH KODI AT BOOT"
 #~ msgstr "KODI BEIM BOOTVORGANG STARTEN"
+
+msgid "CONSOLES"
+msgstr "KONSOLEN"
+
+msgid "EMULATORS"
+msgstr "EMULATOREN"
+
+msgid "CONSOLE"
+msgstr "KONSOLE"
+
+msgid "NEW CONSOLE"
+msgstr "NEUE KONSOLE"
+
+msgid "NEW EMULATOR"
+msgstr "NEUER EMULATOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "DER ORDNER DER SPIELE"
+
+msgid "MANUFACTURER"
+msgstr "HERSTELLER"
+
+msgid "EXTENSIONS"
+msgstr "ERWEITERUNGEN"
+
+msgid "PLATFORM"
+msgstr "PLATTFORM"
+
+msgid "DEFAULT EMULATOR"
+msgstr "STANDARD-EMULATOR"
+
+msgid "LABEL"
+msgstr "ANZEIGENAME"
+
+msgid "COMMAND"
+msgstr "BEFEHL"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "BEFEHL, WENN ES IM HINTERGRUND BLEIBT"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "DER ORDNER DER SPIELE FEHLT"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "ES GIBT KEINEN EMULATOR MIT DEM NAMEN"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "EINE KONSOLE BRAUCHT MINDESTENS EINEN EMULATOR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "EINE KONSOLE BRAUCHT IHRE ERWEITERUNGEN"
+
+msgid "THE NAME IS MISSING"
+msgstr "DER NAME FEHLT"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "DER BEFEHL FEHLT"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "Es ist das, was ihn startet, mit den Worten von am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "ES KONNTE NICHT GESPEICHERT WERDEN:"

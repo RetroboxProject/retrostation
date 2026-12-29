@@ -457,24 +457,24 @@ if(ANDROID)
 	# The installed apps, as the "apps" system
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidApps.cpp)
 
-	# The emulators of Android, started with an intent (config/emulators.yml)
+	# The emulators of Android, started with an intent (config/emulators.xml)
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidEmulators.cpp)
 
-	# The consoles and the emulators, as the files of the configuration say (config/systems.yml,
-	# config/emulators.yml and their .d folders): it is what the list of systems is made from on Android
-	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/Yaml.cpp)
+	# The consoles and the emulators, as the files of the configuration say (config/systems.xml,
+	# config/emulators.xml and the drop-ins of their .d folders): it is what the list of systems is made
+	# from on Android
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfig.cpp)
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfigFiles.cpp)
 
-	# The ones of stock, compiled in: what a new installation writes, and what is written again when the files
-	# are deleted or left without consoles. ../config is the source of truth, and it is not read from the APK:
-	# a file that is deleted in the device cannot lose them.
+	# The ones of stock, compiled in: they are the default (they are not written on the device, the drop-ins go
+	# over them). ../config is the source of truth, and it is not read from the APK: a file that is deleted in
+	# the device cannot lose them.
 	set(RS_STOCK_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../config)
 	set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-		${RS_STOCK_DIR}/systems.yml
-		${RS_STOCK_DIR}/emulators.yml)
-	file(READ ${RS_STOCK_DIR}/systems.yml RS_STOCK_SYSTEMS)
-	file(READ ${RS_STOCK_DIR}/emulators.yml RS_STOCK_EMULATORS)
+		${RS_STOCK_DIR}/systems.xml
+		${RS_STOCK_DIR}/emulators.xml)
+	file(READ ${RS_STOCK_DIR}/systems.xml RS_STOCK_SYSTEMS)
+	file(READ ${RS_STOCK_DIR}/emulators.xml RS_STOCK_EMULATORS)
 	foreach(stock in ITEMS RS_STOCK_SYSTEMS RS_STOCK_EMULATORS)
 		string(FIND "${${stock}}" "@" at)
 		if (NOT at EQUAL -1)
@@ -489,6 +489,9 @@ if(ANDROID)
 
 	# What the user has to give the app
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAndroidSetup.cpp)
+
+	# The consoles and the emulators of the files of the configuration, to add, change and take out
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiConsolesAndEmulators.cpp)
 
 	# There is no Retrobox that installs emulators, nor commands to run in a terminal
 	list(FILTER ES_SOURCES EXCLUDE REGEX "/(tasks/(EmulatorUpdate|Task[A-Za-z]+)|views/TaskView).cpp")

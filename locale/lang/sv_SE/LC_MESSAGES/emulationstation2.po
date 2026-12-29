@@ -6085,3 +6085,66 @@ msgstr[1] "%d sekunder sedan"
 
 #~ msgid "ZFAST"
 #~ msgstr "ZFAST"
+
+msgid "CONSOLES"
+msgstr "KONSOLER"
+
+msgid "EMULATORS"
+msgstr "EMULATORER"
+
+msgid "CONSOLE"
+msgstr "KONSOL"
+
+msgid "NEW CONSOLE"
+msgstr "NY KONSOL"
+
+msgid "NEW EMULATOR"
+msgstr "NY EMULATOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "MAPPEN FÖR SPELEN"
+
+msgid "MANUFACTURER"
+msgstr "TILLVERKARE"
+
+msgid "EXTENSIONS"
+msgstr "FILÄNDELSER"
+
+msgid "PLATFORM"
+msgstr "PLATTFORM"
+
+msgid "DEFAULT EMULATOR"
+msgstr "STANDARDEMULATOR"
+
+msgid "LABEL"
+msgstr "VISAT NAMN"
+
+msgid "COMMAND"
+msgstr "KOMMANDO"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "KOMMANDO NÄR DEN STANNAR BAKOM"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "MAPPEN FÖR SPELEN SAKNAS"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "DET FINNS INGEN EMULATOR SOM HETER"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "EN KONSOL BEHÖVER MINST EN EMULATOR"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "EN KONSOL BEHÖVER SINA FILÄNDELSER"
+
+msgid "THE NAME IS MISSING"
+msgstr "NAMMET SAKNAS"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "KOMMANDOT SAKNAS"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "Det är det som startar den, med orden från am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "DET KUNDE INTE SPARAS:"

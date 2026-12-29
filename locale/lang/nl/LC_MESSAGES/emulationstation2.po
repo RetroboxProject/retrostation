@@ -6184,3 +6184,66 @@ msgstr[1] "%d secondes geleden"
 #~ msgstr ""
 #~ "Laad de nieuwste savestate bij het starten van het spel en de savestate "
 #~ "bij het afsluiten van het spel."
+
+msgid "CONSOLES"
+msgstr "CONSOLES"
+
+msgid "EMULATORS"
+msgstr "EMULATORS"
+
+msgid "CONSOLE"
+msgstr "CONSOLE"
+
+msgid "NEW CONSOLE"
+msgstr "NIEUWE CONSOLE"
+
+msgid "NEW EMULATOR"
+msgstr "NIEUWE EMULATOR"
+
+msgid "THE FOLDER OF THE GAMES"
+msgstr "DE MAP VAN DE SPELLEN"
+
+msgid "MANUFACTURER"
+msgstr "FABRIKANT"
+
+msgid "EXTENSIONS"
+msgstr "EXTENSIES"
+
+msgid "PLATFORM"
+msgstr "PLATFORM"
+
+msgid "DEFAULT EMULATOR"
+msgstr "STANDAARD-EMULATOR"
+
+msgid "LABEL"
+msgstr "WEERGAVENAAM"
+
+msgid "COMMAND"
+msgstr "COMMANDO"
+
+msgid "COMMAND WHEN IT STAYS BEHIND"
+msgstr "COMMANDO ALS HET OP DE ACHTERGROND BLIJFT"
+
+msgid "THE FOLDER OF THE GAMES IS MISSING"
+msgstr "DE MAP VAN DE SPELLEN ONTBREEKT"
+
+msgid "THERE IS NO EMULATOR CALLED"
+msgstr "ER IS GEEN EMULATOR MET DE NAAM"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "EEN CONSOLE HEEFT MINSTENS ÉÉN EMULATOR NODIG"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "EEN CONSOLE HEEFT ZIJN EXTENSIES NODIG"
+
+msgid "THE NAME IS MISSING"
+msgstr "DE NAAM ONTBREEKT"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "HET COMMANDO ONTBREEKT"
+
+msgid "It is what starts it, with the words of am start"
+msgstr "Het is wat hem start, met de woorden van am start"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "HET KON NIET WORDEN OPGESLAGEN:"

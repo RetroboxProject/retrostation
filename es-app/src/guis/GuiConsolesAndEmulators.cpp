@@ -1,0 +1,486 @@
+#include "guis/GuiConsolesAndEmulators.h"
+
+#include "LocaleES.h"
+#include "RomsFolder.h"
+#include "guis/GuiMsgBox.h"
+#include "systems/SystemsConfigFiles.h"
+#include "views/ViewController.h"
+
+#include "ThemeData.h"
+#include "Window.h"
+#include "components/TextComponent.h"
+#include "renderers/Renderer.h"
+#include "utils/StringUtil.h"
+
+#include <algorithm>
+#include <cctype>
+#include <sstream>
+#include <string>
+#include <vector>
+
+namespace
+{
+	// The words of a field, separated by commas, spaces or semicolons
+	std::vector<std::string> words(const std::string& text)
+	{
+		std::vector<std::string> found;
+
+		std::string one;
+		for (char c : text + " ")
+		{
+			if (c == ',' || c == ';' || isspace(static_cast<unsigned char>(c)))
+			{
+				if (!one.empty())
+					found.push_back(one);
+
+				one.clear();
+				continue;
+			}
+
+			one += c;
+		}
+
+		return found;
+	}
+
+	std::string joined(const std::vector<std::string>& values)
+	{
+		std::string text;
+		for (const std::string& value : values)
+			text += (text.empty() ? "" : " ") + value;
+
+		return text;
+	}
+
+	// What a console offers, as one text ("snes9x_libretro bsnes_libretro")
+	std::string emulatorsOf(const SystemsConfig::Console& console)
+	{
+		std::vector<std::string> names;
+
+		for (const std::string& name : console.emulators)
+			names.push_back(name);
+
+		return joined(names);
+	}
+
+	void nothingSaid(Window* window, const std::string& text)
+	{
+		window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr));
+	}
+
+	// ---------------------------------------------------------------------------------------------
+	// The window of one console: its fields, and what to do with it
+
+	class GuiConsoleForm : public GuiSettings
+	{
+	public:
+		GuiConsoleForm(Window* window, const SystemsConfig::Console& console, bool isNew,
+			const std::function<void(const SystemsConfig::Console&)>& onSave, const std::function<void()>& onDelete)
+			: GuiSettings(window, isNew ? _("NEW CONSOLE") : _("CONSOLE"), "-----", nullptr, true), mConsole(console), mIsNew(isNew),
+				mOnSave(onSave), mOnDelete(onDelete)
+		{
+			setSubTitle(mConsole.name);
+
+			// (the name of a console of the app is the folder of its games: it cannot be changed, it would be another one)
+			if (mIsNew)
+				addInputTextRow(_("THE FOLDER OF THE GAMES"), mConsole.name, false, nullptr,
+					[this](const std::string& value) { mConsole.name = value; });
+
+			addInputTextRow(_("NAME"), mConsole.fullName, false, nullptr,
+				[this](const std::string& value) { mConsole.fullName = value; });
+
+			addInputTextRow(_("MANUFACTURER"), mConsole.manufacturer, false, nullptr,
+				[this](const std::string& value) { mConsole.manufacturer = value; });
+
+			addInputTextRow(_("YEAR"), mConsole.release > 0 ? std::to_string(mConsole.release) : "", false, nullptr,
+				[this](const std::string& value) { mConsole.release = atoi(value.c_str()); });
+
+			addInputTextRow(_("TYPE"), mConsole.type, false, nullptr,
+				[this](const std::string& value) { mConsole.type = value; });
+
+			addInputTextRow(_("EXTENSIONS"), joined(mConsole.extensions), false, nullptr,
+				[this](const std::string& value) { mConsole.extensions = words(value); });
+
+			addInputTextRow(_("PLATFORM"), mConsole.platform, false, nullptr,
+				[this](const std::string& value) { mConsole.platform = value; });
+
+			addInputTextRow(_("THEME"), mConsole.theme, false, nullptr,
+				[this](const std::string& value) { mConsole.theme = value; });
+
+			addInputTextRow(_("EMULATORS"), emulatorsOf(mConsole), false, nullptr,
+				[this](const std::string& value) { mConsole.emulators = words(value); });
+
+			addInputTextRow(_("DEFAULT EMULATOR"), mConsole.defaultEmulator, false, nullptr,
+				[this](const std::string& value) { mConsole.defaultEmulator = value; });
+
+			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
+			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });
+
+			if (!mIsNew)
+				mMenu.addButton(_("DELETE"), _("delete"), [this] { takeOut(); });
+		}
+
+		bool input(InputConfig* config, Input input) override
+		{
+			// (the X of the gamepad takes it out, as in the list)
+			if (!mIsNew && input.value != 0 && config->isMappedTo("x", input))
+			{
+				takeOut();
+				return true;
+			}
+
+			return GuiSettings::input(config, input);
+		}
+
+		std::vector<HelpPrompt> getHelpPrompts() override
+		{
+			std::vector<HelpPrompt> prompts = GuiSettings::getHelpPrompts();
+
+			if (!mIsNew)
+				prompts.push_back(HelpPrompt("x", _("DELETE")));
+
+			return prompts;
+		}
+
+	private:
+		void saveEntry()
+		{
+			// (it is read when it is saved: a console that names an emulator that is not there does nothing)
+			if (mConsole.name.empty())
+			{
+				nothingSaid(mWindow, _("THE FOLDER OF THE GAMES IS MISSING"));
+				return;
+			}
+
+			if (mConsole.fullName.empty())
+				mConsole.fullName = mConsole.name;
+
+			std::vector<std::string> offered;
+			for (const std::string& name : mConsole.emulators)
+			{
+				if (SystemsConfigFiles::config().findEmulator(name) == nullptr)
+				{
+					nothingSaid(mWindow, _("THERE IS NO EMULATOR CALLED") + " " + name);
+					return;
+				}
+
+				offered.push_back(name);
+			}
+
+			if (offered.empty())
+			{
+				nothingSaid(mWindow, _("A CONSOLE NEEDS AT LEAST ONE EMULATOR"));
+				return;
+			}
+
+			mConsole.emulators = offered;
+
+			if (mConsole.defaultEmulator.empty() || std::find(offered.cbegin(), offered.cend(), mConsole.defaultEmulator) == offered.cend())
+				mConsole.defaultEmulator = offered.front();
+
+			if (mConsole.extensions.empty())
+			{
+				nothingSaid(mWindow, _("A CONSOLE NEEDS ITS EXTENSIONS"));
+				return;
+			}
+
+			mOnSave(mConsole);
+			delete this;
+		}
+
+		void takeOut()
+		{
+			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", mConsole.name),
+				_("YES"), [this] { mOnDelete(); delete this; }, _("NO"), nullptr));
+		}
+
+		SystemsConfig::Console mConsole;
+		bool mIsNew;
+		std::function<void(const SystemsConfig::Console&)> mOnSave;
+		std::function<void()> mOnDelete;
+	};
+
+	// ---------------------------------------------------------------------------------------------
+	// The window of one emulator: its fields, and what to do with it
+
+	class GuiEmulatorForm : public GuiSettings
+	{
+	public:
+		GuiEmulatorForm(Window* window, const SystemsConfig::Emulator& emulator, bool isNew,
+			const std::function<void(const SystemsConfig::Emulator&)>& onSave, const std::function<void()>& onDelete)
+			: GuiSettings(window, isNew ? _("NEW EMULATOR") : _("EMULATOR"), "-----", nullptr, true), mEmulator(emulator), mIsNew(isNew),
+				mOnSave(onSave), mOnDelete(onDelete)
+		{
+			setSubTitle(mEmulator.name);
+
+			if (mIsNew)
+				addInputTextRow(_("NAME"), mEmulator.name, false, nullptr,
+					[this](const std::string& value) { mEmulator.name = value; });
+
+			addInputTextRow(_("LABEL"), mEmulator.label, false, nullptr,
+				[this](const std::string& value) { mEmulator.label = value; });
+
+			addInputTextRow(_("COMMAND"), mEmulator.command, false, nullptr,
+				[this](const std::string& value) { mEmulator.command = value; });
+
+			addInputTextRow(_("COMMAND WHEN IT STAYS BEHIND"), mEmulator.behindCommand, false, nullptr,
+				[this](const std::string& value) { mEmulator.behindCommand = value; });
+
+			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
+			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });
+
+			if (!mIsNew)
+				mMenu.addButton(_("DELETE"), _("delete"), [this] { takeOut(); });
+		}
+
+		bool input(InputConfig* config, Input input) override
+		{
+			if (!mIsNew && input.value != 0 && config->isMappedTo("x", input))
+			{
+				takeOut();
+				return true;
+			}
+
+			return GuiSettings::input(config, input);
+		}
+
+		std::vector<HelpPrompt> getHelpPrompts() override
+		{
+			std::vector<HelpPrompt> prompts = GuiSettings::getHelpPrompts();
+
+			if (!mIsNew)
+				prompts.push_back(HelpPrompt("x", _("DELETE")));
+
+			return prompts;
+		}
+
+	private:
+		void saveEntry()
+		{
+			if (mEmulator.name.empty())
+			{
+				nothingSaid(mWindow, _("THE NAME IS MISSING"));
+				return;
+			}
+
+			if (mEmulator.label.empty())
+				mEmulator.label = mEmulator.name;
+
+			if (mEmulator.command.empty())
+			{
+				nothingSaid(mWindow, _("THE COMMAND IS MISSING") + std::string("\n\n") + _("It is what starts it, with the words of am start"));
+				return;
+			}
+
+			mOnSave(mEmulator);
+			delete this;
+		}
+
+		void takeOut()
+		{
+			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", mEmulator.name),
+				_("YES"), [this] { mOnDelete(); delete this; }, _("NO"), nullptr));
+		}
+
+		SystemsConfig::Emulator mEmulator;
+		bool mIsNew;
+		std::function<void(const SystemsConfig::Emulator&)> mOnSave;
+		std::function<void()> mOnDelete;
+	};
+}
+
+// ------------------------------------------------------------------------------------------------
+
+GuiConsolesAndEmulators::GuiConsolesAndEmulators(Window* window)
+	: GuiSettings(window, _("CONSOLES AND EMULATORS"), "-----", nullptr, false, true)
+{
+	mMenu.setUpdateType(ComponentListFlags::UpdateType::UPDATE_ALWAYS);
+
+	addTab(_("CONSOLES"));
+	addTab(_("EMULATORS"));
+
+	mMenu.addButton(_("ADD"), _("add"), [this] { addEntry(); });
+
+	// (what makes the tab of the emulators show the emulators)
+	setOnTabIndexChanged([this] { loadList(); });
+
+	loadList();
+}
+
+void GuiConsolesAndEmulators::show(Window* window)
+{
+	window->pushGui(new GuiConsolesAndEmulators(window));
+}
+
+void GuiConsolesAndEmulators::loadList()
+{
+	mTab = getTabIndex();
+	if (mTab < 0)
+		mTab = 0;
+
+	auto theme = ThemeData::getMenuTheme();
+	const std::shared_ptr<Font>& font = theme->Text.font;
+	const unsigned int color = theme->Text.color;
+
+	mMenu.clear();
+
+	const SystemsConfig::Config& config = SystemsConfigFiles::config();
+
+	if (mTab == 0)
+	{
+		// (in the order of the files: the consoles of the app first, the ones that were added after them)
+		for (const SystemsConfig::Console& console : config.consoles)
+		{
+			std::string emulator = console.defaultEmulator;
+			if (emulator.empty())
+				emulator = console.emulators.empty() ? "" : console.emulators.front();
+
+			auto right = std::make_shared<TextComponent>(mWindow, emulator, theme->TextSmall.font, theme->Text.color, ALIGN_RIGHT);
+			right->setSize(Renderer::getScreenWidth() * 0.4f, theme->Text.font->getHeight());
+
+			ComponentListRow row;
+			row.addElement(std::make_shared<TextComponent>(mWindow, Utils::String::toUpper(console.fullName), font, color), true);
+			row.addElement(right, false);
+			row.makeAcceptInputHandler([this, console] { editConsole(console); });
+
+			mMenu.addRow(row, false, true, console.name);
+		}
+	}
+	else
+	{
+		for (const SystemsConfig::Emulator& emulator : config.emulators)
+		{
+			auto right = std::make_shared<TextComponent>(mWindow, emulator.name, theme->TextSmall.font, theme->Text.color, ALIGN_RIGHT);
+			right->setSize(Renderer::getScreenWidth() * 0.4f, theme->Text.font->getHeight());
+
+			ComponentListRow row;
+			row.addElement(std::make_shared<TextComponent>(mWindow, Utils::String::toUpper(emulator.label), font, color), true);
+			row.addElement(right, false);
+			row.makeAcceptInputHandler([this, emulator] { editEmulator(emulator); });
+
+			mMenu.addRow(row, false, true, emulator.name);
+		}
+	}
+
+	updateSize();
+}
+
+void GuiConsolesAndEmulators::addEntry()
+{
+	if (mTab == 0)
+	{
+		SystemsConfig::Console console;
+		console.type = "console";
+		editConsole(console);
+
+		return;
+	}
+
+	SystemsConfig::Emulator emulator;
+	editEmulator(emulator);
+}
+
+void GuiConsolesAndEmulators::editConsole(const SystemsConfig::Console& console)
+{
+	const bool isNew = console.name.empty();
+
+	mWindow->pushGui(new GuiConsoleForm(mWindow, console, isNew,
+		[this](const SystemsConfig::Console& saved) { save(saved); },
+		[this, name = console.name] { takeOut(name, true); }));
+}
+
+void GuiConsolesAndEmulators::editEmulator(const SystemsConfig::Emulator& emulator)
+{
+	const bool isNew = emulator.name.empty();
+
+	mWindow->pushGui(new GuiEmulatorForm(mWindow, emulator, isNew,
+		[this](const SystemsConfig::Emulator& saved) { save(saved); },
+		[this, name = emulator.name] { takeOut(name, false); }));
+}
+
+void GuiConsolesAndEmulators::save(const SystemsConfig::Console& console)
+{
+	std::string error;
+	if (!SystemsConfigFiles::save(console, error))
+	{
+		nothingSaid(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error);
+		return;
+	}
+
+	mChanged = true;
+	loadList();
+}
+
+void GuiConsolesAndEmulators::save(const SystemsConfig::Emulator& emulator)
+{
+	std::string error;
+	if (!SystemsConfigFiles::save(emulator, error))
+	{
+		nothingSaid(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error);
+		return;
+	}
+
+	mChanged = true;
+	loadList();
+}
+
+void GuiConsolesAndEmulators::takeOut(const std::string& name, bool console)
+{
+	if (name.empty())
+		return;
+
+	mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", name),
+		_("YES"), [this, name, console]
+		{
+			std::string error;
+			if (!SystemsConfigFiles::remove(name, console, error))
+			{
+				nothingSaid(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error);
+				return;
+			}
+
+			mChanged = true;
+			loadList();
+		},
+		_("NO"), nullptr));
+}
+
+void GuiConsolesAndEmulators::back()
+{
+	// (the list of games is made again when the page is left, not on every entry: it is what makes the changes
+	// apply, and it closes what is over the view)
+	const bool changed = mChanged;
+
+	GuiSettings::back();
+
+	if (changed)
+	{
+		Window* window = mWindow;
+		window->postToUiThread([window] { RomsFolder::refreshConfig(); ViewController::reloadAllGames(window, false); });
+	}
+}
+
+bool GuiConsolesAndEmulators::input(InputConfig* config, Input input)
+{
+	// (the X of the gamepad takes out what is selected: it asks first)
+	if (input.value != 0 && config->isMappedTo("x", input) && !mMenu.isCursorToButtons())
+	{
+		const std::string selected = mMenu.getSelected();
+		if (!selected.empty())
+		{
+			takeOut(selected, mTab == 0);
+			return true;
+		}
+	}
+
+	return GuiSettings::input(config, input);
+}
+
+std::vector<HelpPrompt> GuiConsolesAndEmulators::getHelpPrompts()
+{
+	std::vector<HelpPrompt> prompts = GuiSettings::getHelpPrompts();
+	prompts.push_back(HelpPrompt("x", _("DELETE")));
+	prompts.push_back(HelpPrompt("a", _("EDIT")));
+
+	return prompts;
+}
