@@ -44,12 +44,29 @@ The other apps of the device are in the drawer of Home, and any of them can be a
 
 ## Changing the systems and the emulators
 
-In the folder of its settings, which can only be seen with root (`/data/data/org.retrobox.retrostation/files/home/.emulationstation`):
+Which consoles are detected, and how each emulator is started, is in two files of the repository,
+[`config/systems.yml`](../config/systems.yml) and [`config/emulators.yml`](../config/emulators.yml), with a folder of
+drop-ins beside each one ([`config/README.md`](../config/README.md) has the whole format and the precedence). They travel
+in the APK, and they are the only thing that has to be edited to add, change or take out a console or an emulator.
 
-- `es_systems_<name>.cfg` adds systems or changes them. `es_systems.cfg` is written again when the folder of the games
-  changes, so do not edit that one.
-- `android_emulators.xml` replaces [the list of emulators](../resources/android_emulators.xml), which says how each app is
-  started.
+To change them in a device, without building the app again, put the same files (or a file of one of their `.d` folders)
+in the configuration folder, which can only be seen with root:
+
+    /data/data/org.retrobox.retrostation/files/home/.emulationstation/config/
+
+    config/systems.yml            over the one of the app
+    config/systems.yml.d/*.yml    over it (and over the base file)
+    config/consoles.yml.d/*.yml   the same, with the other name
+    config/emulators.yml
+    config/emulators.yml.d/*.yml
+
+The drop-in whose file name comes first in alphabetical order is the one that wins, and a tree written as `null` takes
+that console or that emulator out. `es_systems.cfg` is made again from them at the start when they changed: it is not
+edited by hand (the changes of your own go in `es_systems_<name>.cfg`, which is added over it).
+
+Which emulator plays a console, and which one plays one of its games, is still chosen in the frontend (*Game settings >
+Consoles and emulators*, and the options of a game): what the files say is the default, and the choice is saved where it
+always was.
 
 ## Inside
 
@@ -70,15 +87,24 @@ is in Kotlin:
 | `KeepAliveService.kt` | The notification that keeps it in memory |
 | `ResourceInstaller.kt` | Unpacks the pictures, sounds and fonts of the APK |
 
-**The systems** are the ones of retrobox-core, which this turns into `resources/systems_db.xml`:
+**The systems and the emulators** are the ones of [`config/`](../config/README.md): `systems.yml` has one tree for each
+console, with the name of its folder in Batocera, and `emulators.yml` one for each emulator, with what is needed to start
+it (the package and the activity, how the game is given to it, the extras). The list of systems of the frontend
+(`es_systems.cfg`) is made from them at the start (`RomsFolder.cpp`), with the emulators that can be started here and the
+default of each console marked.
+
+They are read by `es-app/src/systems/` (`Yaml.cpp` is the reader, `SystemsConfig.cpp` the merge of the layers and the
+commands, `SystemsConfigFiles.cpp` where the files are), and `tests/systems_config.cpp` checks them:
 
 ```bash
-python3 tools/make_systems_db.py <checkout of retrobox-core>
+g++ -std=c++17 -o /tmp/systems_config tests/systems_config.cpp \
+    es-app/src/systems/Yaml.cpp es-app/src/systems/SystemsConfig.cpp
+/tmp/systems_config config
 ```
 
-**The emulators** are in `resources/android_emulators.xml`, by their name in Retrobox. Each `<launch>` has the options of
-`am start`, so what the page of an emulator says for it can be copied. When an emulator has several, the first one whose
-app is installed is used. The file explains the rest.
+The desktop build still makes `es_systems.cfg` from the systems of retrobox-core, which is what
+`resources/systems_db.xml` is (`tools/make_systems_db.py` writes it); on Android there is no retrobox-core, and the
+files of `config/` are what says what a system is.
 
 **With root**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. An emulator
 that was already open is closed before it gets another game, because RetroArch hangs if not. The open game is written in
@@ -88,3 +114,7 @@ that was already open is closed before it gets another game, because RetroArch h
 a phone, and RomM.
 
 How each emulator is started was taken from [ES-DE](https://gitlab.com/es-de/emulationstation-de) (MIT license).
+
+The consoles of `config/systems.yml` were taken from the definitions of retrobox-core, without the ones that are not a
+console: the arcade boards, the computers, Windows, ScummVM and the systems of Android itself (which have their own page:
+the apps, and the ones that are marked as games).

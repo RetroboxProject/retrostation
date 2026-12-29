@@ -18,8 +18,8 @@
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "Library.h"
-
-#include <pugixml.hpp>
+#include "systems/SystemsConfig.h"
+#include "systems/SystemsConfigFiles.h"
 
 #include <atomic>
 #include <chrono>
@@ -37,121 +37,11 @@ namespace
 	const char* const COMMAND = "android-emulator";
 	const char* const ALTERNATIVE_SEPARATOR = " ;; ";
 
-	struct Rename
+	// The consoles and the emulators are the ones of config/systems.yml and config/emulators.yml (see
+	// SystemsConfigFiles): what each emulator is started with, and which ones exist, is not written here.
+	const SystemsConfig::Config& catalog()
 	{
-		std::string core;
-		std::string hardware; // empty: any
-		std::string file;
-	};
-
-	struct AndroidEmulator
-	{
-		std::string name;
-		std::string label;
-		std::vector<std::string> launches;
-		std::vector<Rename> renames;
-
-		// an alias: it plays with the launches of another emulator, with this core
-		std::string aliasOf;
-		std::string aliasCore;
-	};
-
-	struct Preference
-	{
-		std::string system;
-		std::string emulator;
-		std::string core;
-		std::string extension; // empty: the ones the system has
-	};
-
-	struct Catalog
-	{
-		std::string version;
-		std::vector<AndroidEmulator> emulators;
-		std::vector<Preference> preferences;
-
-		const AndroidEmulator* find(const std::string& name) const
-		{
-			for (const AndroidEmulator& emulator : emulators)
-				if (emulator.name == name)
-					return &emulator;
-
-			return nullptr;
-		}
-	};
-
-	// The one in the configuration folder, if there is, or the one that ships with the app
-	std::string catalogPath()
-	{
-		const std::string user = Paths::getUserEmulationStationPath() + "/android_emulators.xml";
-		if (Utils::FileSystem::exists(user))
-			return user;
-
-		return ResourceManager::getInstance()->getResourcePath(":/android_emulators.xml");
-	}
-
-	const Catalog& catalog()
-	{
-		static Catalog sCatalog;
-		static bool sLoaded = false;
-		if (sLoaded)
-			return sCatalog;
-
-		sLoaded = true;
-
-		const std::string path = catalogPath();
-		pugi::xml_document doc;
-		if (path.empty() || !doc.load_file(path.c_str()))
-		{
-			LOG(LogError) << "AndroidEmulators: cannot read " << path;
-			return sCatalog;
-		}
-
-		pugi::xml_node root = doc.child("androidEmulators");
-		sCatalog.version = root.attribute("version").as_string();
-
-		for (pugi::xml_node node = root.child("emulator"); node; node = node.next_sibling("emulator"))
-		{
-			AndroidEmulator emulator;
-			emulator.name = node.attribute("name").as_string();
-			emulator.label = node.attribute("label").as_string(emulator.name.c_str());
-
-			for (pugi::xml_node launch = node.child("launch"); launch; launch = launch.next_sibling("launch"))
-				emulator.launches.push_back(Utils::String::trim(launch.text().get()));
-
-			for (pugi::xml_node rename = node.child("rename"); rename; rename = rename.next_sibling("rename"))
-				emulator.renames.push_back({ rename.attribute("core").as_string(), rename.attribute("hardware").as_string(), rename.attribute("file").as_string() });
-
-			if (!emulator.name.empty() && !emulator.launches.empty())
-				sCatalog.emulators.push_back(emulator);
-		}
-
-		for (pugi::xml_node node = root.child("alias"); node; node = node.next_sibling("alias"))
-		{
-			AndroidEmulator alias;
-			alias.name = node.attribute("name").as_string();
-			alias.aliasOf = node.attribute("emulator").as_string();
-			alias.aliasCore = node.attribute("core").as_string();
-
-			if (!alias.name.empty() && sCatalog.find(alias.aliasOf) != nullptr)
-				sCatalog.emulators.push_back(alias);
-		}
-
-		for (pugi::xml_node node = root.child("prefer"); node; node = node.next_sibling("prefer"))
-			sCatalog.preferences.push_back({ node.attribute("system").as_string(), node.attribute("emulator").as_string(), node.attribute("core").as_string(), node.attribute("extension").as_string() });
-
-		LOG(LogInfo) << "AndroidEmulators: " << sCatalog.emulators.size() << " emulators from " << path;
-		return sCatalog;
-	}
-
-	// The file of the core in the Android build of the emulator that plays libretro cores
-	std::string coreFile(const AndroidEmulator& emulator, const std::string& core, const std::string& hardware)
-	{
-		for (const Rename& rename : emulator.renames)
-			if (rename.core == core && (rename.hardware.empty() || rename.hardware == hardware))
-				return rename.file;
-
-		return core;
+		return SystemsConfigFiles::config();
 	}
 
 	// The path in the form that the commands of the launcher take (a shell would take it the same way)
@@ -160,7 +50,6 @@ namespace
 		return Utils::FileSystem::getEscapedPath(path);
 	}
 
-	// The text as one word of a command line (ShellWords on the Kotlin side takes it back)
 	// The title ID of a game of PS Vita (PCSE00000), which is what its emulator starts: in the name, as Retrobox has it, or
 	// written in the file, as ES-DE has it. Empty without one.
 	std::string titleId(const std::string& path)
@@ -416,34 +305,18 @@ namespace AndroidEmulators
 
 	bool supports(const std::string& emulator, const std::string& /*core*/)
 	{
-		return catalog().find(emulator) != nullptr;
+		return catalog().supports(emulator);
 	}
 
 	std::string label(const std::string& emulator)
 	{
-		const AndroidEmulator* found = catalog().find(emulator);
+		const SystemsConfig::Emulator* found = catalog().findEmulator(emulator);
 		return found == nullptr || found->label.empty() ? emulator : found->label;
-	}
-
-	bool preferred(const std::string& system, std::string& emulator, std::string& core, std::string& extension)
-	{
-		for (const Preference& preference : catalog().preferences)
-		{
-			if (preference.system == system)
-			{
-				emulator = preference.emulator;
-				core = preference.core;
-				extension = preference.extension;
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	std::string version()
 	{
-		return catalog().version;
+		return SystemsConfigFiles::version();
 	}
 
 	// What both kinds of game have in common: the one that is open is closed, the chain of commands is run and the
@@ -519,13 +392,39 @@ namespace AndroidEmulators
 			return begin(source, "android-launch " + component, source->getName(), error);
 		}
 
-		const std::string emulatorName = source->getEmulator();
+		// The emulator and the core that are used are the ones that the person chose for the game or for its system, and
+		// the default of the system when there is none (that is what getEmulator and getCore hand out, see FileData).
+		// Both are checked against the emulators that the system offers: one that is not there any more (the files of the
+		// configuration were edited, or the game came from another machine) does not keep a game from starting.
+		const std::string chosen = source->getEmulator();
+		std::string emulatorName = chosen;
 		std::string core = source->getCore();
-		const AndroidEmulator* emulator = catalog().find(emulatorName);
 
+		if (!catalog().supports(emulatorName))
+		{
+			for (const EmulatorData& offered : system->getEmulators())
+				if (catalog().supports(offered.name))
+				{
+					// (the core of the one that was chosen says nothing of this one: it takes its own default)
+					if (emulatorName != offered.name)
+						core = system->getDefaultCore(offered.name);
+
+					emulatorName = offered.name;
+					break;
+				}
+
+			if (!chosen.empty() && !emulatorName.empty())
+				LOG(LogWarning) << "AndroidEmulators: " << chosen << " is not one of the emulators of " << system->getName()
+					<< " here, " << emulatorName << " is used instead";
+		}
+
+		const SystemsConfig::Emulator* emulator = catalog().findEmulator(emulatorName);
 		if (emulator == nullptr)
 		{
-			error = _("THERE IS NO WAY TO START THIS EMULATOR ON ANDROID") + ":\n" + emulatorName + "\n\n" + _("Choose another one in the options of the game or of the system");
+			error = chosen.empty() ? _("THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID") :
+				_("THERE IS NO WAY TO START THIS EMULATOR ON ANDROID") + ":\n" + chosen;
+
+			error += "\n\n" + _("Choose another one in the options of the game or of the system");
 			return false;
 		}
 
@@ -533,24 +432,23 @@ namespace AndroidEmulators
 		if (!emulator->aliasOf.empty())
 		{
 			core = emulator->aliasCore;
-			emulator = catalog().find(emulator->aliasOf);
+			emulator = catalog().findEmulator(emulator->aliasOf);
 		}
 
 		const std::string hardware = system->getSystemMetadata().hardwareType;
-		const std::string file = coreFile(*emulator, core, hardware);
+		const std::string file = emulator->coreFile(core, hardware);
 		const std::string rom = escaped(source->getPath());
 
-		// RetroArch can be told to quit when it loses the focus (QUITFOCUS): it is how a game ends without root, as the
-		// frontend cannot close it. With root the frontend closes it itself, and it must be able to stay behind to be
-		// resumed (see resume).
+		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, see config/emulators.yml): it is how a game
+		// ends without root, as the frontend cannot close it. With root the frontend closes it itself, and it must be able
+		// to stay behind to be resumed (see resume).
 		const bool keepsRunningBehind = rootForLaunch();
 
 		std::string chain;
-		for (const std::string& launch : emulator->launches)
+		for (const SystemsConfig::Launch& launch : emulator->launches)
 		{
-			std::string one = launch;
-			if (keepsRunningBehind)
-				one = Utils::String::replace(one, " -e QUITFOCUS true", "");
+			std::string one = SystemsConfig::command(*emulator, launch, keepsRunningBehind);
+
 			one = Utils::String::replace(one, "%ROMURI%", "rom-uri:" + rom);
 			one = Utils::String::replace(one, "%ROM%", rom);
 			one = Utils::String::replace(one, "%COREFILE%", file);

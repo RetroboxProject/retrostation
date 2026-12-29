@@ -10,9 +10,13 @@ class Window;
 // The folder of the ROMs, for when the frontend runs without Retrobox (which makes its own es_systems.cfg).
 //
 // The user picks the folder where the ROMs are, one subfolder for each system with the names of Batocera
-// (snes, megadrive, psx...). From that and the data of the systems (resources/systems_db.xml, made from
-// the definitions of retrobox-core by tools/make_systems_db.py) es_systems.cfg is generated in the
+// (snes, megadrive, psx...). From that and what the systems are, es_systems.cfg is generated in the
 // configuration folder, and the lists of games are loaded again.
+//
+// What the systems are is different on each side: on Android it is the files of the configuration
+// (config/systems.yml and config/emulators.yml, see config/README.md), which is what says the consoles
+// that the frontend detects and how their emulators are started; anywhere else it is the data of the
+// systems of retrobox-core (resources/systems_db.xml, made by tools/make_systems_db.py).
 //
 // es_systems.cfg is written again every time the folder changes, so the changes by hand go in another
 // file (es_systems_<anything>.cfg, which is added over it: see SystemData::loadAdditionnalConfig).

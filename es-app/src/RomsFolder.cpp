@@ -25,6 +25,8 @@
 #include "AndroidApps.h"
 #include "AndroidEmulators.h"
 #include "platform/android/AndroidBridge.h"
+#include "systems/SystemsConfig.h"
+#include "systems/SystemsConfigFiles.h"
 #endif
 
 namespace
@@ -48,6 +50,7 @@ namespace
 		return path;
 	}
 
+#ifndef __ANDROID__
 	// The data of the systems: the one in the configuration folder (a newer one) or the one that ships with the app
 	std::string databasePath()
 	{
@@ -67,6 +70,18 @@ namespace
 
 		return doc.child("systemList").attribute("version").as_string();
 	}
+#endif
+
+	// What the systems and the emulators are read from: the files of the configuration on Android (there is no
+	// retrobox-core there), the data of the systems of retrobox-core anywhere else
+	std::string dataVersion()
+	{
+#ifdef __ANDROID__
+		return SystemsConfigFiles::version();
+#else
+		return databaseVersion(databasePath());
+#endif
+	}
 
 	// The value of a key="..." in the first lines of a file that was generated
 	std::string headerValue(const std::string& text, const std::string& key)
@@ -81,121 +96,91 @@ namespace
 		return to == std::string::npos ? "" : text.substr(from, to - from);
 	}
 
-	// What the generated file says it was made from: the data of the systems and, on Android, the way
-	// the emulators are started (the list of emulators of each system depends on it)
-	std::string generationStamp(const std::string& databaseVersion)
+	// What the generated file says it was made from: the data of the systems and, on Android, the files of
+	// the configuration (the list of emulators of each system depends on how they are started)
+	std::string generationStamp(const std::string& version)
 	{
 #ifdef __ANDROID__
-		return databaseVersion + "+android" + AndroidEmulators::version() + "+apps3";
+		return version + "+apps3";
 #else
-		return databaseVersion;
+		return version;
 #endif
 	}
 
 #ifdef __ANDROID__
-	// The systems as Android can play them: the emulators it has no version of are not offered, the one that
-	// was the default is replaced by the first that remains, and the games are started by AndroidEmulators
-	void adaptToAndroid(pugi::xml_node system)
+	// The list of systems that the frontend uses on Android, made from the files of the configuration
+	// (config/systems.yml and config/emulators.yml, with their .d): a console with the emulators that can be
+	// started on Android, with the default one of the file marked, and the games started by AndroidEmulators.
+	//
+	// The consoles of the files that have no emulator here (Windows, an arcade board: there is no app for
+	// them) are not in the list.
+	pugi::xml_node buildFromConfig(pugi::xml_document& doc, const std::string& romsPlaceholder)
 	{
-		pugi::xml_node command = system.child("command");
-		if (!command)
-			command = system.append_child("command");
-		command.text().set(AndroidEmulators::command());
+		const SystemsConfig::Config& config = SystemsConfigFiles::config();
 
-		pugi::xml_node emulators = system.child("emulators");
-		if (!emulators)
-			return;
+		pugi::xml_node list = doc.append_child("systemList");
+		list.append_attribute("version").set_value(SystemsConfigFiles::version().c_str());
 
-		std::vector<pugi::xml_node> toRemove;
-		bool defaultRemoved = false;
-		for (pugi::xml_node emulator = emulators.child("emulator"); emulator; emulator = emulator.next_sibling("emulator"))
+		auto text = [](pugi::xml_node parent, const char* name, const std::string& value)
 		{
-			const std::string name = emulator.attribute("name").as_string();
+			if (!value.empty())
+				parent.append_child(name).text().set(value.c_str());
+		};
 
-			for (pugi::xml_node core = emulator.child("core"); core; core = core.next_sibling("core"))
+		for (const SystemsConfig::Console& console : config.consoles)
+		{
+			pugi::xml_node system = list.append_child("system");
+
+			text(system, "name", console.name);
+			text(system, "path", romsPlaceholder + "/" + console.name);
+			text(system, "command", AndroidEmulators::command());
+			text(system, "fullname", console.fullName);
+			text(system, "manufacturer", console.manufacturer);
+			text(system, "release", console.release > 0 ? std::to_string(console.release) : "");
+			text(system, "hardware", console.type);
+			text(system, "extension", Utils::String::join(console.extensions, " "));
+			text(system, "platform", console.platform);
+			text(system, "theme", console.theme);
+
+			// (what was grouped with a console that is not in the list any more stays by itself)
+			if (!console.group.empty() && config.findConsole(console.group) != nullptr)
+				text(system, "group", console.group);
+
+			pugi::xml_node emulators = system.append_child("emulators");
+
+			// (the one of the console first: it is the one that is used when nothing was chosen, and the first that
+			// remains when the chosen one cannot be started)
+			std::vector<const SystemsConfig::EmulatorChoice*> order;
+			for (const SystemsConfig::EmulatorChoice& choice : console.emulators)
+				if (choice.isDefault)
+					order.push_back(&choice);
+
+			for (const SystemsConfig::EmulatorChoice& choice : console.emulators)
+				if (!choice.isDefault)
+					order.push_back(&choice);
+
+			for (const SystemsConfig::EmulatorChoice* choice : order)
 			{
-				if (!AndroidEmulators::supports(name, core.text().as_string()))
+				pugi::xml_node emulator = emulators.append_child("emulator");
+				emulator.append_attribute("name").set_value(choice->emulator.c_str());
+
+				for (const std::string& core : choice->cores)
 				{
-					toRemove.push_back(core);
-					defaultRemoved = defaultRemoved || core.attribute("default").as_bool();
+					pugi::xml_node node = emulator.append_child("core");
+					node.text().set(core.c_str());
+
+					if (core == choice->defaultCore)
+						node.append_attribute("default").set_value("true");
 				}
 			}
-
-			bool left = false;
-			for (pugi::xml_node core = emulator.child("core"); core && !left; core = core.next_sibling("core"))
-				left = std::find(toRemove.begin(), toRemove.end(), core) == toRemove.end();
-
-			if (!left)
-				toRemove.push_back(emulator);
 		}
 
-		for (pugi::xml_node node : toRemove)
-			node.parent().remove_child(node);
-
-		// The default: the one of retrobox if it is still there; else the one the catalog prefers for this
-		// system, if it is there; else the first
-		std::string preferredEmulator, preferredCore, extension;
-		const bool hasPreference = defaultRemoved && AndroidEmulators::preferred(system.child("name").text().as_string(), preferredEmulator, preferredCore, extension);
-
-		// (retrobox does not have the ones that are only for Android)
-		if (hasPreference && !emulators.find_child_by_attribute("emulator", "name", preferredEmulator.c_str()) &&
-			AndroidEmulators::supports(preferredEmulator, preferredCore))
-		{
-			pugi::xml_node added = emulators.prepend_child("emulator");
-			added.append_attribute("name").set_value(preferredEmulator.c_str());
-			added.append_child("core").text().set(preferredCore.c_str());
-			if (!extension.empty())
-				system.child("extension").text().set(extension.c_str());
-		}
-
-		bool hasDefault = false;
-		pugi::xml_node first;
-		for (pugi::xml_node emulator = emulators.child("emulator"); emulator; emulator = emulator.next_sibling("emulator"))
-		{
-			for (pugi::xml_node core = emulator.child("core"); core; core = core.next_sibling("core"))
-			{
-				if (hasPreference && !first && preferredEmulator == emulator.attribute("name").as_string() && preferredCore == core.text().as_string())
-					first = core;
-				if (core.attribute("default").as_bool())
-					hasDefault = true;
-			}
-		}
-
-		// (when nothing was preferred, the first core that remains)
-		if (!first)
-			first = emulators.child("emulator").child("core");
-
-		if (!hasDefault && first)
-		{
-			pugi::xml_attribute attribute = first.attribute("default");
-			if (!attribute)
-				attribute = first.append_attribute("default");
-			attribute.set_value("true");
-		}
-	}
-
-	// The systems that nothing on Android plays (ports, ps4...) are not in the list. What was in the group of one of them
-	// stands by itself
-	void removeUnplayable(pugi::xml_node list)
-	{
-		std::set<std::string> removed;
-		for (pugi::xml_node system = list.child("system"), next; system; system = next)
-		{
-			next = system.next_sibling("system");
-			if (system.child("emulators") && !system.child("emulators").child("emulator"))
-			{
-				removed.insert(system.child("name").text().as_string());
-				list.remove_child(system);
-			}
-		}
-
-		for (pugi::xml_node system : list.children("system"))
-			if (removed.count(system.child("group").text().as_string()) != 0)
-				system.remove_child("group");
+		return list;
 	}
 
 	// The system of the apps that are marked as games: one small file for each (see AndroidApps::mark), started like the
-	// games of the emulators (AndroidEmulators::launch knows these)
+	// games of the emulators (AndroidEmulators::launch knows these). It is not a console of config/systems.yml: what it
+	// has is what the person marked, and there is nothing to configure about it.
 	void addMarkedApps(pugi::xml_node list, const std::string& roms)
 	{
 		pugi::xml_node system = list.append_child("system");
@@ -285,8 +270,19 @@ namespace RomsFolder
 			return false;
 		}
 
-		const std::string databaseFile = databasePath();
 		pugi::xml_document doc;
+
+#ifdef __ANDROID__
+		// (the consoles and the emulators are the ones of the files of the configuration)
+		if (SystemsConfigFiles::config().consoles.empty())
+		{
+			error = "The consoles and the emulators cannot be read (config/systems.yml, config/emulators.yml)";
+			return false;
+		}
+
+		pugi::xml_node list = buildFromConfig(doc, ROMS_PLACEHOLDER);
+#else
+		const std::string databaseFile = databasePath();
 		if (databaseFile.empty() || !doc.load_file(databaseFile.c_str()))
 		{
 			error = "The data of the systems cannot be read (" + databaseFile + ")";
@@ -299,22 +295,16 @@ namespace RomsFolder
 			error = "The data of the systems has no systemList";
 			return false;
 		}
+#endif
 
-		for (pugi::xml_node system = list.child("system"); system; system = system.next_sibling("system"))
+		for (pugi::xml_node system : list.children("system"))
 		{
 			pugi::xml_node path = system.child("path");
-			if (!path)
-				continue;
-
-			path.text().set(Utils::String::replace(path.text().get(), ROMS_PLACEHOLDER, roms).c_str());
-
-#ifdef __ANDROID__
-			adaptToAndroid(system);
-#endif
+			if (path)
+				path.text().set(Utils::String::replace(path.text().get(), ROMS_PLACEHOLDER, roms).c_str());
 		}
 
 #ifdef __ANDROID__
-		removeUnplayable(list);
 		addMarkedApps(list, roms);
 #endif
 
@@ -370,7 +360,7 @@ namespace RomsFolder
 			if (content.find(MARKER) != std::string::npos)
 			{
 				// ours: it is older than the data of the systems that came with the app?
-				generateIt = headerValue(content, "db") != generationStamp(databaseVersion(databasePath()));
+				generateIt = headerValue(content, "db") != generationStamp(dataVersion());
 			}
 		}
 

@@ -27,6 +27,11 @@ grep -qx "lib/${abi}/libSDL2.so" <<<"${listing}" || { echo "lib/${abi}/libSDL2.s
 others="$(grep '^lib/' <<<"${listing}" | grep -v "^lib/${abi}/" || true)"
 [[ -z "${others}" ]] || { echo "Libraries of another ABI are in the APK:" >&2; echo "${others}" >&2; exit 1; }
 
+# The consoles and the emulators travel in the APK: without them, the app starts with no system at all
+for f in assets/resources/config/systems.yml assets/resources/config/emulators.yml; do
+    grep -qx "${f}" <<<"${listing}" || { echo "${f} is not in the APK" >&2; exit 1; }
+done
+
 # ScreenScraper: the scraper only exists in libmain.so when the login was compiled in (the
 # repository secret SCREENSCRAPER_DEV_LOGIN): the same proof that tests/smoke-appimage.sh asks for
 if [[ "${EXPECT_SCREENSCRAPER:-0}" == 1 ]]; then

@@ -1,0 +1,1211 @@
+# The consoles that the frontend detects, and who plays them.
+#
+# The key of each tree is the name of its folder in the folder of the games, with the names that
+# Batocera uses (snes, megadrive, psx...). Music, videos and pictures of a console go beside it, in the
+# same folder (downloaded, or music/, videos/ and images/ inside it).
+#
+# ---------------------------------------------------------------------------------------------
+# A tree
+# ---------------------------------------------------------------------------------------------
+#
+#   name: Super Nintendo Entertainment System   the pretty name (the name of the folder when empty)
+#   manufacturer: Nintendo
+#   release: 1990                              the year of its launch
+#   type: console                              console, portable (or handheld), computer, arcade
+#   extensions: .smc .sfc .zip .7z             what its games can be, in lower case, one line or one
+#                                              per line: only the files that end like this are games
+#   platform: snes                             optional, for the scrapers (the key when empty)
+#   theme: snes                                optional, the folder of its theme (the key when empty)
+#   group: ...                                 optional, the systems that are shown together
+#   default: libretro                          optional, the emulator it uses (the first one when
+#                                              it is not there, of the ones that can be started)
+#   emulators:
+#     libretro:                                the operational name of an emulator: the key of its
+#       default: snes9x                        tree in config/emulators.yml
+#       cores: bsnes mesen-s                   the libretro cores that are offered for it, the
+#                                              default one first (an emulator that takes no core,
+#                                              like PPSSPP, has none)
+#
+# The consoles that are not here are not detected. What is here but has no emulator that Android can
+# start is left out when the list is built.
+#
+# What is not here, on purpose:
+#
+#   - the arcade boards (arcade, fbneo, naomi, atomiswave, daphne, the ones of Model 1, 2 and 3,
+#     triforce, chihiro...) and Neo-Geo, which Batocera plays as one of them
+#   - the computers, old and new (amiga, c64, dos, msx, apple2, atarist, zxspectrum, x68000, pc98...)
+#   - Windows, and its installers
+#   - ScummVM
+#   - PS4 and Switch 2 (there is no emulator that plays them on Android)
+#   - the systems of Android itself: its apps (android, androidapps) and the apps that are marked as
+#     games are a page of their own, with nothing to configure here, and the ports and the game
+#     engines (ports, prboom, lutro, pico8, solarus, easyrpg...) are not consoles
+#
+# They can be added back in a drop-in (see config/README.md), as long as their emulator is in
+# config/emulators.yml: the ones of the computers and the arcade boards are not, there is no app for
+# them on Android.
+#
+# Emulators and cores are offered as they are written here: the ones that Android has no app for are
+# not shown, and the default of the console becomes the first one that remains.
+#
+# ---------------------------------------------------------------------------------------------
+# Changing which emulator plays a console, or one of its games
+# ---------------------------------------------------------------------------------------------
+#
+# What is here is the default, not a lock. In the frontend: the options of a system (GAME SETTINGS >
+# CONSOLES AND EMULATORS, or the menu of the system) and the options of a game choose another emulator
+# or another core for it, and that is what is used from then on. It is saved where it always was
+# (SystemConf, and the emulator and core of the game in its gamelist), so nothing of this changes it.
+#
+# Only the emulators that can be started on Android are offered there, with the default core of each
+# one. An emulator of the system that is not listed here is not offered for it.
+#
+# ---------------------------------------------------------------------------------------------
+# Adding or removing a console, or changing one
+# ---------------------------------------------------------------------------------------------
+#
+# Edit this file, or better, add a file of systems.yml.d (config/README.md says how the drop-ins work
+# and which one wins). A tree written as "name: null" in a drop-in takes the console out.
+#
+# The emulators that a console lists have to exist in config/emulators.yml: the ones that do not are
+# left out, with a line in the log.
+#
+
+3do:
+  name: 3DO Interactive Multiplayer
+  manufacturer: Panasonic - Sanyo - Goldstar
+  release: 1993
+  type: console
+  extensions: .iso .chd .cue
+  default: libretro
+  emulators:
+    libretro:
+      default: opera
+      cores: opera
+
+3ds:
+  name: 3DS
+  manufacturer: Nintendo
+  release: 2011
+  type: portable
+  extensions: .3ds .cci .cxi .cia .axf .elf .app .squashfs .zcci .zcia .zcxi
+  default: azahar
+  emulators:
+    azahar:
+
+advision:
+  name: Adventure Vision
+  manufacturer: Entex
+  release: 1982
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+amigacd32:
+  name: Amiga CD32
+  manufacturer: Commodore
+  release: 1994
+  type: console
+  extensions: .bin .cue .iso .chd
+  default: libretro
+  emulators:
+    libretro:
+      default: puae
+      cores: puae puae2021
+
+amigacdtv:
+  name: Amiga CDTV
+  manufacturer: Commodore
+  release: 1991
+  type: console
+  extensions: .bin .cue .iso .chd .m3u
+  default: libretro
+  emulators:
+    libretro:
+      default: puae
+      cores: puae puae2021
+
+apfm1000:
+  name: M-1000
+  manufacturer: APF Electronics
+  release: 1978
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+arcadia:
+  name: Arcadia 2001
+  manufacturer: Emerson
+  release: 1982
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+arduboy:
+  name: Arduboy
+  manufacturer: Kevin Bates
+  release: 2015
+  type: portable
+  extensions: .hex .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: arduous
+      cores: arduous
+
+astrocade:
+  name: Astrocade
+  manufacturer: Bally
+  release: 1978
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+atari2600:
+  name: Atari 2600
+  manufacturer: Atari
+  release: 1977
+  type: console
+  extensions: .a26 .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: stella
+      cores: stella
+
+atari5200:
+  name: Atari 5200
+  manufacturer: Atari
+  release: 1982
+  type: console
+  extensions: .rom .xfd .atr .atx .cdm .cas .car .bin .a52 .xex .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: a5200
+      cores: a5200 atari800
+
+atari7800:
+  name: Atari 7800
+  manufacturer: Atari
+  release: 1986
+  type: console
+  extensions: .a78 .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: prosystem
+      cores: prosystem
+
+beena:
+  name: Advanced Pico Beena
+  manufacturer: Sega
+  release: 2005
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+cassettevision:
+  name: Cassette Vision
+  manufacturer: Epoch
+  release: 1981
+  type: console
+  extensions: .zip .bin777
+  default: libretro
+  emulators:
+    libretro:
+      default: pd777
+      cores: pd777
+
+cdi:
+  name: CD-i
+  manufacturer: Philips
+  release: 1990
+  type: console
+  extensions: .chd .cue .toc .nrg .gdi .iso .cdr
+  default: libretro
+  emulators:
+    libretro:
+      default: same_cdi
+      cores: same_cdi
+
+channelf:
+  name: Channel-F
+  manufacturer: Fairchild
+  release: 1976
+  type: console
+  extensions: .zip .rom .bin .chf
+  default: libretro
+  emulators:
+    libretro:
+      default: freechaf
+      cores: freechaf
+
+colecovision:
+  name: ColecoVision
+  manufacturer: Coleco
+  release: 1982
+  type: console
+  extensions: .bin .col .rom .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: bluemsx
+      cores: bluemsx
+
+crvision:
+  name: CreatiVision
+  manufacturer: VTech
+  release: 1982
+  type: console
+  extensions: .bin .rom .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+ctvboy:
+  name: Compact Vision TV Boy
+  manufacturer: Gakken
+  release: 1983
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+dreamcast:
+  name: Dreamcast
+  manufacturer: Sega
+  release: 1998
+  type: console
+  extensions: .cdi .cue .gdi .chd .m3u .dcx
+  default: flycast
+  emulators:
+    flycast:
+    libretro:
+      default: flycast
+      cores: flycast
+    redream:
+
+fds:
+  name: Family Computer Disk System
+  manufacturer: Nintendo
+  release: 1986
+  type: console
+  group: nes
+  extensions: .fds .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: fceumm
+      cores: fceumm mesen nestopia
+
+gamate:
+  name: Gamate
+  manufacturer: Bitcorp
+  release: 1990
+  type: portable
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+gameandwatch:
+  name: Game and Watch
+  manufacturer: Nintendo
+  release: 1980
+  type: portable
+  extensions: .mgw .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: gw
+      cores: gw mame
+
+gamecom:
+  name: Game.com
+  manufacturer: Tiger Electronics
+  release: 1997
+  type: portable
+  extensions: .bin .tgc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+gamecube:
+  name: GameCube
+  manufacturer: Nintendo
+  release: 2001
+  type: console
+  platform: gc
+  theme: gc
+  extensions: .gcm .iso .gcz .ciso .wbfs .rvz .elf .dol .m3u .json
+  default: dolphin
+  emulators:
+    dolphin:
+    libretro:
+      default: dolphin
+      cores: dolphin
+
+gamegear:
+  name: Game Gear
+  manufacturer: Sega
+  release: 1990
+  type: portable
+  extensions: .bin .gg .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx gearsystem picodrive
+
+gamepock:
+  name: Game Pocket Computer
+  manufacturer: Epoch
+  release: 1984
+  type: portable
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+gb:
+  name: Game Boy
+  manufacturer: Nintendo
+  release: 1989
+  type: portable
+  extensions: .gb .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: gambatte
+      cores: gambatte mgba mesen-s
+
+gb2players:
+  name: Game Boy (2 players)
+  manufacturer: Nintendo
+  release: 1989
+  type: portable
+  platform: gb
+  extensions: .gb .gb2 .gbc2 .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: tgbdual
+      cores: tgbdual
+
+gba:
+  name: Game Boy Advance
+  manufacturer: Nintendo
+  release: 2001
+  type: portable
+  extensions: .gba .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mgba
+      cores: mgba vba-m
+
+gbc:
+  name: Game Boy Color
+  manufacturer: Nintendo
+  release: 1998
+  type: portable
+  extensions: .gbc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: gambatte
+      cores: gambatte mgba mesen-s
+
+gbc2players:
+  name: Game Boy Color (2 players)
+  manufacturer: Nintendo
+  release: 1998
+  type: portable
+  platform: gbc
+  extensions: .gbc .gb2 .gbc2 .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: tgbdual
+      cores: tgbdual
+
+gmaster:
+  name: Game Master
+  manufacturer: Hartung
+  release: 1990
+  type: portable
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+gp32:
+  name: GP32
+  manufacturer: GamePark
+  release: 2001
+  type: portable
+  extensions: .smc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+gx4000:
+  name: GX4000
+  manufacturer: Amstrad
+  release: 1991
+  type: console
+  extensions: .dsk .m3u .cpr .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: cap32
+      cores: cap32
+
+intellivision:
+  name: Mattel Intellivision
+  manufacturer: Mattel
+  release: 1979
+  type: console
+  extensions: .int .bin .rom .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: freeintv
+      cores: freeintv
+
+jaguar:
+  name: Jaguar
+  manufacturer: Atari
+  release: 1993
+  type: console
+  theme: atarijaguar
+  group: jaguar
+  extensions: .j64 .jag .cof .abs .rom .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: virtualjaguar
+      cores: virtualjaguar
+
+jaguarcd:
+  name: Jaguar CD
+  manufacturer: Atari
+  release: 1995
+  type: console
+  theme: atarijaguarcd
+  group: jaguar
+  extensions: .cue .cdi .bigpimg
+  default: libretro
+  emulators:
+    libretro:
+      default: virtualjaguar
+      cores: virtualjaguar
+
+loopy:
+  name: Casio Loopy
+  manufacturer: Casio
+  release: 1995
+  type: console
+  extensions: .bin .ic1 .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+lynx:
+  name: Atari Lynx
+  manufacturer: Atari
+  release: 1989
+  type: portable
+  platform: atarilynx
+  theme: atarilynx
+  extensions: .bll .lnx .lyx .o .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_lynx
+      cores: mednafen_lynx handy holani
+
+mastersystem:
+  name: Master System
+  manufacturer: Sega
+  release: 1985
+  type: console
+  extensions: .bin .sms .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx gearsystem picodrive
+
+megacd:
+  name: Mega CD
+  manufacturer: Sega
+  release: 1991
+  type: console
+  extensions: .cue .iso .chd .m3u
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx picodrive
+
+megadrive:
+  name: Mega Drive
+  manufacturer: Sega
+  release: 1988
+  type: console
+  platform: genesis megadrive
+  extensions: .bin .gen .md .sg .smd .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx picodrive blastem
+
+megadrive-msu:
+  name: MSU-MD
+  manufacturer: Sega
+  release: 2020
+  type: console
+  platform: genesis megadrive
+  theme: megadrive-msu
+  group: megadrive
+  extensions: .md .zip .7z .squashfs
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx genesis_plus_gx-wide
+
+megaduck:
+  name: Mega Duck / Cougar Boy
+  manufacturer: Welback Holdings
+  release: 1993
+  type: portable
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: sameduck
+      cores: sameduck
+
+multivision:
+  name: Othello Multivision
+  manufacturer: Tsukuda Original
+  release: 1983
+  type: console
+  platform: sg-1000
+  extensions: .bin .sg .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: gearsystem
+      cores: gearsystem
+
+n64:
+  name: Nintendo 64
+  manufacturer: Nintendo
+  release: 1996
+  type: console
+  extensions: .z64 .n64 .v64 .zip .7z
+  default: joey64
+  emulators:
+    joey64:
+    libretro:
+      default: mupen64plus_next
+      cores: mupen64plus_next parallel_n64
+    mupen64plus:
+      default: gliden64
+      cores: gliden64 rice
+
+n64dd:
+  name: Nintendo 64 Disk Drive
+  manufacturer: Nintendo
+  release: 1999
+  type: console
+  extensions: .z64 .n64 .ndd .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mupen64plus_next
+      cores: mupen64plus_next parallel_n64
+    joey64:
+
+nds:
+  name: Nintendo DS
+  manufacturer: Nintendo
+  release: 2004
+  type: portable
+  extensions: .nds .bin .zip .7z
+  default: melonds
+  emulators:
+    melonds:
+    libretro:
+      default: melonds
+      cores: melonds desmume
+
+neogeocd:
+  name: Neo-Geo CD
+  manufacturer: SNK
+  release: 1994
+  type: console
+  extensions: .cue .iso .chd
+  default: libretro
+  emulators:
+    libretro:
+      default: neocd
+      cores: neocd
+
+nes:
+  name: Nintendo Entertainment System
+  manufacturer: Nintendo
+  release: 1983
+  type: console
+  group: nes
+  extensions: .nes .unif .unf .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: fceumm
+      cores: fceumm mesen nestopia
+
+ngp:
+  name: Neo-Geo Pocket
+  manufacturer: SNK
+  release: 1998
+  type: portable
+  extensions: .ngp .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_ngp
+      cores: mednafen_ngp
+
+ngpc:
+  name: Neo-Geo Pocket Color
+  manufacturer: SNK
+  release: 1999
+  type: portable
+  extensions: .ngc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_ngp
+      cores: mednafen_ngp
+
+odyssey2:
+  name: Odyssey2
+  manufacturer: Magnavox - Philips
+  release: 1978
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: o2em
+      cores: o2em
+
+pcengine:
+  name: PC Engine
+  manufacturer: NEC
+  release: 1987
+  type: console
+  extensions: .pce .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_pce
+      cores: mednafen_pce mednafen_pce_fast
+
+pcenginecd:
+  name: PC Engine CD
+  manufacturer: NEC
+  release: 1988
+  type: console
+  theme: pce-cd
+  extensions: .pce .cue .ccd .iso .img .chd
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_pce
+      cores: mednafen_pce mednafen_pce_fast
+
+pcfx:
+  name: PC-FX
+  manufacturer: NEC
+  release: 1994
+  type: console
+  extensions: .cue .ccd .toc .chd .zip .7z .m3u
+  default: libretro
+  emulators:
+    libretro:
+      default: pcfx
+      cores: pcfx
+
+pico:
+  name: Sega Pico
+  manufacturer: Sega
+  release: 1993
+  type: console
+  group: megadrive
+  extensions: .bin .md .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx picodrive
+
+pokemini:
+  name: Pokemon Mini
+  manufacturer: Nintendo
+  release: 2001
+  type: portable
+  extensions: .min .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: pokemini
+      cores: pokemini
+
+ps2:
+  name: PlayStation 2
+  manufacturer: Sony
+  release: 2000
+  type: console
+  extensions: .iso .mdf .nrg .bin .img .dump .gz .cso .chd .m3u .elf
+  default: pcsx2
+  emulators:
+    pcsx2:
+    libretro:
+      default: pcsx2
+      cores: pcsx2
+
+ps3:
+  name: PlayStation 3
+  manufacturer: Sony
+  release: 2006
+  type: console
+  extensions: .ps3 .psn .iso .squashfs .pkg
+  default: rpcs3
+  emulators:
+    rpcs3:
+
+psp:
+  name: PlayStation Portable
+  manufacturer: Sony
+  release: 2004
+  type: portable
+  extensions: .iso .cso .pbp .chd
+  default: ppsspp
+  emulators:
+    ppsspp:
+    libretro:
+      default: ppsspp
+      cores: ppsspp
+
+psvita:
+  name: PlayStation Vita
+  manufacturer: Sony
+  release: 2012
+  type: portable
+  extensions: .zip .psvita
+  default: vita3k
+  emulators:
+    vita3k:
+
+psx:
+  name: PlayStation
+  manufacturer: Sony
+  release: 1994
+  type: console
+  extensions: .cue .img .mdf .pbp .toc .cbn .m3u .ccd .chd .iso
+  default: libretro
+  emulators:
+    libretro:
+      default: pcsx_rearmed
+      cores: pcsx_rearmed mednafen_psx swanstation
+
+pv1000:
+  name: PV-1000
+  manufacturer: Casio
+  release: 1983
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+pv2000:
+  name: PV-2000
+  manufacturer: Casio
+  release: 1983
+  type: console
+  extensions: .bin .cas .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+satellaview:
+  name: Satellaview
+  manufacturer: Nintendo
+  release: 1995
+  type: console
+  group: snes
+  extensions: .bs .smc .sfc .zip .7z .squashfs
+  default: libretro
+  emulators:
+    libretro:
+      default: snes9x
+      cores: snes9x mesen-s
+
+saturn:
+  name: Saturn
+  manufacturer: Sega
+  release: 1994
+  type: console
+  extensions: .cue .ccd .m3u .chd .iso .zip .mds
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_saturn
+      cores: mednafen_saturn kronos yabasanshiro
+
+scv:
+  name: Super Cassette Vision
+  manufacturer: Epoch
+  release: 1984
+  type: console
+  extensions: .bin .zip .0
+  default: libretro
+  emulators:
+    libretro:
+      default: emuscv
+      cores: emuscv
+
+sega32x:
+  name: 32x
+  manufacturer: Sega
+  release: 1994
+  type: console
+  group: megadrive
+  extensions: .32x .chd .smd .bin .md .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: picodrive
+      cores: picodrive
+
+sg1000:
+  name: SG-1000
+  manufacturer: Sega
+  release: 1983
+  type: console
+  platform: sg-1000
+  theme: sg-1000
+  extensions: .bin .sg .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: genesis_plus_gx
+      cores: genesis_plus_gx gearsystem
+
+sgb:
+  name: Super Game Boy
+  manufacturer: Nintendo
+  release: 1994
+  type: console
+  group: snes
+  extensions: .gb .gbc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mesen-s
+      cores: mesen-s mgba
+
+sgb-msu1:
+  name: Super Game Boy MSU1
+  manufacturer: Nintendo
+  release: 1994
+  type: console
+  group: snes
+  extensions: .gb .gbc .zip .7z .squashfs
+  default: libretro
+  emulators:
+    libretro:
+      default: bsnes
+      cores: bsnes bsnes_hd
+
+snes:
+  name: Super Nintendo Entertainment System
+  manufacturer: Nintendo
+  release: 1990
+  type: console
+  group: snes
+  extensions: .smc .fig .sfc .gd3 .gd7 .dx2 .bsx .swc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: snes9x
+      cores: snes9x bsnes mesen-s snes9x2005 snes9x2010
+
+snes-msu1:
+  name: Super Disc System (MSU1)
+  manufacturer: Nintendo
+  release: 1991
+  type: console
+  group: snes
+  extensions: .smc .sfc .squashfs
+  default: libretro
+  emulators:
+    libretro:
+      default: snes9x
+      cores: snes9x bsnes bsnes_hd
+
+socrates:
+  name: Socrates
+  manufacturer: VTech
+  release: 1988
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+sufami:
+  name: SuFami Turbo
+  manufacturer: Bandai
+  release: 1996
+  type: console
+  group: snes
+  extensions: .st .fig .bs .smc .sfc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: snes9x
+      cores: snes9x
+
+supergrafx:
+  name: Supergrafx
+  manufacturer: NEC
+  release: 1989
+  type: console
+  extensions: .pce .sgx .cue .ccd .chd .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_supergrafx
+      cores: mednafen_supergrafx
+
+supervision:
+  name: Supervision
+  manufacturer: Watara
+  release: 1992
+  type: portable
+  extensions: .sv .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: potator
+      cores: potator
+
+supracan:
+  name: Super ACan
+  manufacturer: Funtech Entertainment
+  release: 1995
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+sv8000:
+  name: Super Vision 8000
+  manufacturer: Bandai
+  release: 1979
+  type: console
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+switch:
+  name: Nintendo Switch
+  manufacturer: Nintendo
+  release: 2017
+  type: console
+  extensions: .nro .xci .xcz .nsp .nsz
+  default: eden-emu
+  emulators:
+    eden-emu:
+
+uzebox:
+  name: Uzebox
+  manufacturer: Atmel
+  release: 2008
+  type: console
+  extensions: .uze .bin .zip
+  default: libretro
+  emulators:
+    libretro:
+      default: uzem
+      cores: uzem
+
+vc4000:
+  name: VC 4000
+  manufacturer: Interton
+  release: 1978
+  type: console
+  extensions: .bin .rom .pgm .tvc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+vectrex:
+  name: Vectrex
+  manufacturer: MB
+  release: 1982
+  type: console
+  extensions: .bin .gam .vec .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: vecx
+      cores: vecx
+
+videopacplus:
+  name: Videopac+ G7400
+  manufacturer: Philips
+  release: 1983
+  type: console
+  platform: videopac
+  extensions: .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: o2em
+      cores: o2em
+
+virtualboy:
+  name: Virtual Boy
+  manufacturer: Nintendo
+  release: 1995
+  type: console
+  extensions: .vb .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_vb
+      cores: mednafen_vb
+
+vsmile:
+  name: V.Smile
+  manufacturer: VTech
+  release: 2005
+  type: console
+  extensions: .u1 .u3 .bin .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mame
+      cores: mame
+
+wii:
+  name: Wii
+  manufacturer: Nintendo
+  release: 2006
+  type: console
+  extensions: .gcm .iso .gcz .ciso .wbfs .wad .rvz .elf .dol .m3u .json
+  default: dolphin
+  emulators:
+    dolphin:
+    libretro:
+      default: dolphin
+      cores: dolphin
+
+wiiu:
+  name: Wii U
+  manufacturer: Nintendo
+  release: 2012
+  type: console
+  extensions: .wua .wup .wud .wux .rpx .squashfs .wuhb
+  default: cemu
+  emulators:
+    cemu:
+
+wswan:
+  name: WonderSwan
+  manufacturer: Bandai
+  release: 1999
+  type: portable
+  platform: wonderswan
+  theme: wonderswan
+  extensions: .ws .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_wswan
+      cores: mednafen_wswan
+
+wswanc:
+  name: WonderSwan Color
+  manufacturer: Bandai
+  release: 2000
+  type: portable
+  platform: wonderswancolor
+  theme: wonderswancolor
+  extensions: .wsc .zip .7z
+  default: libretro
+  emulators:
+    libretro:
+      default: mednafen_wswan
+      cores: mednafen_wswan

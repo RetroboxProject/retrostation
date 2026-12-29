@@ -457,8 +457,14 @@ if(ANDROID)
 	# The installed apps, as the "apps" system
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidApps.cpp)
 
-	# The emulators of Android, started with an intent (resources/android_emulators.xml)
+	# The emulators of Android, started with an intent (config/emulators.yml)
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidEmulators.cpp)
+
+	# The consoles and the emulators, as the files of the configuration say (config/systems.yml,
+	# config/emulators.yml and their .d folders): it is what the list of systems is made from on Android
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/Yaml.cpp)
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfig.cpp)
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfigFiles.cpp)
 
 	# What the user has to give the app
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAndroidSetup.cpp)

@@ -11,11 +11,15 @@ class SystemData;
 
 // Starts the games with the emulators of Android.
 //
-// The systems say which emulator plays them with the names of retrobox-core (libretro, ppsspp, dolphin...).
-// resources/android_emulators.xml says how each of those is started on Android: the intents, and which
-// emulators there is no Android version of (those are left out of the list of emulators of the system).
-// Nothing runs inside this app: the emulator is started and forgotten, and Android brings the frontend
-// back when it is closed.
+// The systems say which emulator plays them with its operational name (libretro, ppsspp, dolphin...),
+// and config/emulators.yml says how each of those is started on Android: the intents, and the emulators
+// that Android has no app for (those are left out of the list of emulators of the system, so they are
+// never offered). Nothing runs inside this app: the emulator is started and forgotten, and Android
+// brings the frontend back when it is closed.
+//
+// Which one plays a console, and which one plays one of its games, is chosen in the frontend as it always
+// was (the settings of the system and the gamelist of the game): what is done here is start the one that
+// the game says, and use the default of its system when it says none.
 namespace AndroidEmulators
 {
 	// The command of the systems (es_systems.cfg) that is started by launch(): what is written there is
@@ -29,11 +33,7 @@ namespace AndroidEmulators
 	// How it is called (its name when it is not in the catalog)
 	std::string label(const std::string& emulator);
 
-	// When the default of a system (the one retrobox says) is not available on Android: the one to use
-	// instead, if the catalog says it, and the extensions of its games if they are others. False when it does not.
-	bool preferred(const std::string& system, std::string& emulator, std::string& core, std::string& extension);
-
-	// Changes when the catalog does (the generated list of systems depends on it)
+	// Changes when the files of the configuration do (the list of systems that is generated depends on them)
 	std::string version();
 
 	// Starts the game. On false, error says why in words for the person.

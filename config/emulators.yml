@@ -1,0 +1,341 @@
+# The emulators of Android, with what is needed to start them.
+#
+# The key of each tree is its operational name: the one that config/systems.yml uses to say who plays
+# each console (`emulators: libretro: ...`), and the one that is saved in the settings of the frontend
+# when the emulator of a console or of a game is changed.
+#
+# Nothing runs inside the app: an emulator is an app of Android, and it is started with an intent and
+# left alone. What is written here is turned into the command of the launcher of the app (`am start`,
+# see android/app/src/main/java/org/retrobox/retrostation/IntentLauncher.kt), so what the page of an
+# emulator says for it can be copied here as it is.
+#
+# ---------------------------------------------------------------------------------------------
+# A tree
+# ---------------------------------------------------------------------------------------------
+#
+#   label: RetroArch            what is shown ("RetroArch"). The name when there is none.
+#   game: path                  how the game is given to this emulator: path, uri, title_id or none.
+#                               (it says the shape of the launch: %ROM% is a path, %ROMURI% is the
+#                               game as a content:// address of the frontend for the emulators that
+#                               cannot read the folder, %TITLEID% is the ID of a game of PS Vita)
+#   launches:                   the ways it is started, tried in order: the first whose app is
+#                               installed is the one that starts (the 64 bit, the 32 bit and the
+#                               build of a store have different packages). A launch that cannot
+#                               start is not an error until all of them fail.
+#     - package: com.retroarch.aarch64
+#       activity: com.retroarch.browser.retroactivity.RetroActivityFuture
+#       action: android.intent.action.VIEW        (optional, the -a of am start)
+#       categories: android.intent.category.DEFAULT   (optional, the -c)
+#       data: "%ROMURI%"                          (optional, the -d)
+#       flags: clear_task clear_top               (optional: clear_task, clear_top, single_top,
+#                                                 new_task; they are the --activity-* of am start)
+#       extras:                                   (optional, the -e / --ez / --esa)
+#         ROM: "%ROM%"                             a text
+#         QUITFOCUS: true                          a boolean (--ez)
+#         QUITFOCUS:                               ...or a text that says "true", which is -e
+#           type: text
+#           value: true
+#         AppStartParameters:                      a list of texts (--esa)
+#           type: string_array
+#           value: -r,%TITLEID%
+#   rename:                     the libretro core with the name of its Android build
+#     mupen64plus_next: mupen64plus_next_gles3
+#   rename_by_type:             (the same, for one type of system: mame is two cores on Android)
+#     mame:
+#       arcade: mamearcade
+#       default: mamemess
+#   behind:                     what changes when the emulator stays open behind the frontend
+#     drop_extras: QUITFOCUS    (with root mode it is resumed instead of started again, and it
+#                               cannot close itself on losing the focus, so these extras are left out)
+#   alias_of: libretro          an emulator that another one plays, with this core (mame is RetroArch
+#   core: mame                  with the core mame): it is started as that one, with this core
+#
+# What a launch can use, wherever a text goes:
+#
+#   %ROM%       the path of the game
+#   %ROMURI%    the game as a content:// address of this app: the access is given to the emulator that
+#               is started, for that file only (most emulators cannot read the whole folder)
+#   %COREFILE%  the libretro core, with the name of its Android build (see `rename`)
+#   %CORE%      the libretro core, as it is called in the system
+#   %SYSTEM%    the name of the system (its folder)
+#   %TITLEID%   the title ID of a game of PS Vita (PCSE00000): in the name of the file, or in it
+#
+# ---------------------------------------------------------------------------------------------
+# Adding one, and changing one
+# ---------------------------------------------------------------------------------------------
+#
+# Add the tree here, and name it in the emulators of the consoles that it plays in config/systems.yml.
+# The app says which of them are installed when a game is started: nothing else has to be done.
+#
+# To change or add one without touching this file, use a file of emulators.yml.d (config/README.md
+# says how the drop-ins and the precedence work).
+#
+# What each emulator is started with was taken from ES-DE (Android), which is MIT licensed.
+#
+# ---------------------------------------------------------------------------------------------
+
+libretro:
+  label: RetroArch
+  game: path
+  launches:
+    - package: com.retroarch.aarch64
+      activity: com.retroarch.browser.retroactivity.RetroActivityFuture
+      flags: clear_task clear_top
+      extras:
+        ROM: "%ROM%"
+        QUITFOCUS:
+          type: text
+          value: true
+        LIBRETRO: /data/data/com.retroarch.aarch64/cores/%COREFILE%_libretro_android.so
+        CONFIGFILE: /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg
+    - package: com.retroarch.ra32
+      activity: com.retroarch.browser.retroactivity.RetroActivityFuture
+      flags: clear_task clear_top
+      extras:
+        ROM: "%ROM%"
+        QUITFOCUS:
+          type: text
+          value: true
+        LIBRETRO: /data/data/com.retroarch.ra32/cores/%COREFILE%_libretro_android.so
+        CONFIGFILE: /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg
+    - package: com.retroarch
+      activity: com.retroarch.browser.retroactivity.RetroActivityFuture
+      flags: clear_task clear_top
+      extras:
+        ROM: "%ROM%"
+        QUITFOCUS:
+          type: text
+          value: true
+        LIBRETRO: /data/data/com.retroarch/cores/%COREFILE%_libretro_android.so
+        CONFIGFILE: /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg
+  behind:
+    drop_extras: QUITFOCUS
+  # the cores whose Android build has another name
+  rename:
+    mupen64plus_next: mupen64plus_next_gles3
+    vba-m: vbam
+    genesis_plus_gx-wide: genesis_plus_gx_wide
+    bsnes_hd: bsnes_hd_beta
+    pcfx: mednafen_pcfx
+  # MAME is two cores on Android: the arcade one, and the one of the consoles and the computers
+  rename_by_type:
+    mame:
+      arcade: mamearcade
+      default: mamemess
+
+ppsspp:
+  label: PPSSPP
+  game: uri
+  launches:
+    - package: org.ppsspp.ppsspp
+      activity: .PpssppActivity
+      action: android.intent.action.VIEW
+      categories: android.intent.category.DEFAULT
+      data: "%ROMURI%"
+    - package: org.ppsspp.ppssppgold
+      activity: org.ppsspp.ppsspp.PpssppActivity
+      action: android.intent.action.VIEW
+      categories: android.intent.category.DEFAULT
+      data: "%ROMURI%"
+
+dolphin:
+  label: Dolphin
+  game: uri
+  launches:
+    - package: org.dolphinemu.dolphinemu
+      activity: .ui.main.TvMainActivity
+      action: android.intent.action.MAIN
+      categories: android.intent.category.LEANBACK_LAUNCHER
+      extras:
+        AutoStartFile: "%ROMURI%"
+
+flycast:
+  label: Flycast
+  game: uri
+  launches:
+    - package: com.flycast.emulator
+      activity: com.flycast.emulator.MainActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+    - package: com.flycast.emulator
+      activity: com.reicast.emulator.MainActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+
+redream:
+  label: Redream
+  game: uri
+  launches:
+    - package: io.recompiled.redream
+      activity: .MainActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+
+azahar:
+  label: Azahar
+  game: uri
+  launches:
+    - package: org.azahar_emu.azahar
+      activity: org.citra.citra_emu.activities.EmulationActivity
+      flags: clear_task clear_top
+      data: "%ROMURI%"
+    - package: io.github.lime3ds.android
+      activity: org.citra.citra_emu.activities.EmulationActivity
+      flags: clear_task clear_top
+      data: "%ROMURI%"
+
+melonds:
+  label: melonDS
+  game: uri
+  launches:
+    - package: me.magnum.melonds
+      activity: .ui.emulator.EmulatorActivity
+      action: me.magnum.melonds.LAUNCH_ROM
+      extras:
+        uri: "%ROMURI%"
+    - package: me.magnum.melondualds
+      activity: me.magnum.melonds.ui.emulator.EmulatorActivity
+      action: me.magnum.melonds.LAUNCH_ROM
+      extras:
+        uri: "%ROMURI%"
+
+# Only for Android: a fork of Mupen64Plus-Next for 64 bit ARM, which reads the games only by their address
+joey64:
+  label: Joey64
+  game: uri
+  launches:
+    - package: com.joeysretro.joey64
+      activity: .MainActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+
+mupen64plus:
+  label: M64Plus FZ
+  game: uri
+  launches:
+    - package: org.mupen64plusae.v3.fzurita
+      activity: paulscode.android.mupen64plusae.SplashActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+    - package: org.mupen64plusae.v3.fzurita.pro
+      activity: paulscode.android.mupen64plusae.SplashActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+    - package: org.mupen64plusae.v3.fzurita.amazon
+      activity: paulscode.android.mupen64plusae.SplashActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+
+pcsx2:
+  label: NetherSX2 / ARMSX2
+  game: uri
+  launches:
+    - package: xyz.aethersx2.android
+      activity: .EmulationActivity
+      action: android.intent.action.MAIN
+      flags: clear_task clear_top
+      extras:
+        bootPath: "%ROMURI%"
+    - package: com.armsx2
+      activity: .MainActivity
+      action: android.intent.action.VIEW
+      data: "%ROMURI%"
+
+rpcs3:
+  label: aPS3e
+  game: uri
+  launches:
+    - package: aenu.aps3e.premium
+      activity: aenu.aps3e.EmulatorActivity
+      action: aenu.intent.action.APS3E
+      extras:
+        iso_uri: "%ROMURI%"
+    - package: aenu.aps3e
+      activity: aenu.aps3e.EmulatorActivity
+      action: aenu.intent.action.APS3E
+      extras:
+        iso_uri: "%ROMURI%"
+
+eden-emu:
+  label: Eden
+  game: uri
+  launches:
+    - package: dev.eden.eden_emulator
+      activity: org.yuzu.yuzu_emu.activities.EmulationActivity
+      action: android.nfc.action.TECH_DISCOVERED
+      data: "%ROMURI%"
+    - package: dev.legacy.eden_emulator
+      activity: org.yuzu.yuzu_emu.activities.EmulationActivity
+      action: android.nfc.action.TECH_DISCOVERED
+      data: "%ROMURI%"
+
+cemu:
+  label: Cemu
+  game: uri
+  launches:
+    - package: info.cemu.cemu
+      activity: info.cemu.cemu.emulation.EmulationActivity
+      data: "%ROMURI%"
+    - package: info.cemu.Cemu
+      activity: info.cemu.Cemu.emulation.EmulationActivity
+      data: "%ROMURI%"
+
+# What is started is the game as it is installed in it: the file only says which one, by its title ID
+vita3k:
+  label: Vita3K
+  game: title_id
+  launches:
+    - package: org.vita3k.emulator
+      activity: .Emulator
+      extras:
+        AppStartParameters:
+          type: string_array
+          value: -r,%TITLEID%
+    - package: org.vita3k.emulator.ikhoeyZX
+      activity: org.vita3k.emulator.Emulator
+      extras:
+        AppStartParameters:
+          type: string_array
+          value: -r,%TITLEID%
+
+# Only for Android: the games are the shortcuts (.desktop) that these forks of Winlator export for a
+# frontend; the original one cannot be started with a game. (Some builds have the package of a
+# benchmark, for the speed.) No console of systems.yml uses it (Windows is not one of them), it is
+# here for the ones that are added.
+winlator:
+  label: Winlator Cmod / WinNative
+  game: path
+  launches:
+    - package: com.winlator.cmod
+      activity: .XServerDisplayActivity
+      flags: clear_task clear_top
+      extras:
+        shortcut_path: "%ROM%"
+    - package: com.ludashi.benchmark
+      activity: com.winlator.cmod.XServerDisplayActivity
+      flags: clear_task clear_top
+      extras:
+        shortcut_path: "%ROM%"
+    - package: com.winlator.vanilla
+      activity: com.winlator.cmod.XServerDisplayActivity
+      flags: clear_task clear_top
+      extras:
+        shortcut_path: "%ROM%"
+    - package: com.winnative.cmod
+      activity: com.winlator.cmod.runtime.display.XServerDisplayActivity
+      flags: clear_task clear_top
+      extras:
+        shortcut_path: "%ROM%"
+
+# Emulators of Retrobox that have no app on Android, but that can be played with another one: the
+# consoles that name them work as if they named the emulator with that core. They are left out when
+# the emulator they are an alias of is not here (or has no launch).
+mame:
+  label: MAME
+  alias_of: libretro
+  core: mame
+
+supermodel:
+  label: Supermodel
+  alias_of: libretro
+  core: supermodel
