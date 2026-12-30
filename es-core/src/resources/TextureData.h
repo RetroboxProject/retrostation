@@ -89,6 +89,10 @@ public:
 
 	inline const std::string& getPath() { return mPath; };
 
+	// Made from memory: there is no file to read it from again, so its pixels stay in RAM to be uploaded after a game
+	// (not the ones of a frame of a video, which are the player's and go with it)
+	bool keepsPixels() const { return mPath.empty() && !mIsExternalDataRGBA; }
+
 	bool updateFromExternalRGBA(unsigned char* dataRGBA, size_t width, size_t height);
 
 	inline bool isRequired() { return mRequired; };

@@ -74,14 +74,9 @@ Renderer::Rect HomeView::dockRect() const
 
 // The icon of what is open leads the dock only while there is one: without it the dock has a cell less and
 // the others take its place
-int HomeView::dockCount() const
+int HomeView::firstDock() const
 {
-	return GameSession::isActive() ? (int)DOCK_COUNT : (int)DOCK_COUNT - 1;
-}
-
-int HomeView::dockSlot(int index) const
-{
-	return GameSession::isActive() ? index : index - 1;
+	return GameSession::isActive() ? DOCK_NOW_PLAYING : DOCK_NOW_PLAYING + 1;
 }
 
 int HomeView::dockAt(int x, int y) const
@@ -95,8 +90,7 @@ int HomeView::dockAt(int x, int y) const
 		return -1;
 
 	// (what is on the screen are the slots: the icon that is missing shifts the ones that follow it)
-	const int slot = std::min(dockCount() - 1, (x - dock.x) * dockCount() / dock.w);
-	return GameSession::isActive() ? slot : slot + 1;
+	return firstDock() + std::min(dockCount() - 1, (x - dock.x) * dockCount() / dock.w);
 }
 
 float HomeView::cellSize() const
@@ -521,7 +515,7 @@ void HomeView::pickRandomGame()
 // built again to show it (sound: someone asked for it with a button)
 void HomeView::rollRandomGame(bool sound)
 {
-	if (Library::pending())
+	if (Library::pending() || std::none_of(mTiles.cbegin(), mTiles.cend(), [](const HomeLayout::Tile& tile) { return tile.kind == HomeLayout::Kind::RandomGame; }))
 		return;
 
 	const std::string before = mRandomPath;
@@ -1109,10 +1103,8 @@ void HomeView::move(int dx, int dy)
 	// the dock is under the content
 	if (mDockFocus)
 	{
-		// (the icon of what is open is the first one only while there is one)
-		const int first = GameSession::isActive() ? 0 : 1;
 		if (dx != 0)
-			mDock = std::min(std::max(mDock + dx, first), (int)DOCK_COUNT - 1);
+			mDock = std::min(std::max(mDock + dx, firstDock()), (int)DOCK_COUNT - 1);
 		else if (dy < 0)
 			mDockFocus = false;
 		return;
@@ -1140,10 +1132,7 @@ void HomeView::move(int dx, int dy)
 	if (nextRow >= HomeLayout::ROWS)
 	{
 		if (dockAllowed)
-		{
 			mDockFocus = true;
-			mDock = std::min(std::max(mDock, GameSession::isActive() ? 0 : 1), (int)DOCK_COUNT - 1);
-		}
 		return;
 	}
 
@@ -1342,6 +1331,7 @@ void HomeView::update(int deltaTime)
 
 	const float grow = mInstantTransition ? 1.0f : deltaTime / 140.0f;
 	mPulseTime += deltaTime * 0.001f;
+	mDock = std::max(mDock, firstDock()); // (what was open may have closed with the cursor on its icon)
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);

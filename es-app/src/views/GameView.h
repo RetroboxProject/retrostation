@@ -105,7 +105,7 @@ private:
 	FileData* mGame;
 	std::string mGameName;
 	std::unique_ptr<ImageComponent> mBlur; // the background: the main image blurred (none: the color of the menus)
-	std::string mBlurPath;
+	std::string mBlurKey; // its file and its date
 	Vector2f mBlurSize = Vector2f::Zero();
 	std::shared_ptr<std::atomic<bool>> mBlurAlive = std::make_shared<std::atomic<bool>>(true);
 	uint64_t mBlurGen = 0;

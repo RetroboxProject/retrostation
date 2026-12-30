@@ -490,7 +490,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		style = lightScheme() ? "light-color" : "dark-color";
 
 	// (the icon of what is open leads the dock only while there is one: without it the others shift to its place)
-	for (int i = GameSession::isActive() ? 0 : 1; i < DOCK_COUNT; i++)
+	for (int i = firstDock(); i < DOCK_COUNT; i++)
 	{
 		// the one under the cursor grows and goes up a little
 		const float t = mDockRise[i];

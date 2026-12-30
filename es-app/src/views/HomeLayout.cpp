@@ -431,6 +431,9 @@ namespace HomeLayout
 		return true;
 	}
 
+	// A widget that there is no more (what is open is in the dock): its file was right, and it goes without a word
+	static const char* const RETIRED = "retired widget";
+
 	// The file is a list of "key: value" lines (comments with #, values may be quoted). The error is empty when it is right.
 	static bool parseTile(const std::string& content, Tile& tile, std::string& error)
 	{
@@ -472,7 +475,7 @@ namespace HomeLayout
 		{
 			if (!widgetFromName(get("name"), tile.kind))
 			{
-				error = "unknown widget";
+				error = get("name") == "now-playing" ? RETIRED : "unknown widget";
 				return false;
 			}
 
@@ -572,7 +575,10 @@ namespace HomeLayout
 			std::string error;
 			if (!in || !parseTile(content.str(), entry.tile, error))
 			{
-				drop(file);
+				if (error == RETIRED)
+					Utils::FileSystem::removeFile(file);
+				else
+					drop(file);
 				continue;
 			}
 
@@ -664,17 +670,7 @@ namespace HomeLayout
 				if (!tile.picture.empty())
 					out << "picture: " << tile.picture << "\n";
 				if (!tile.art.empty())
-				{
-					std::string escaped;
-					escaped.reserve(tile.art.size());
-					for (char c : tile.art)
-					{
-						if (c == '\\' || c == '"')
-							escaped.push_back('\\');
-						escaped.push_back(c);
-					}
-					out << "art: \"" << escaped << "\"\n";
-				}
+					out << "art: \"" << tile.art << "\"\n"; // (read as it is: only the quotes around it are taken out)
 			}
 
 			if (!written.insert(name).second)

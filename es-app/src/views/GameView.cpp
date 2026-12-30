@@ -516,7 +516,7 @@ void GameView::buildBackground()
 	{
 		mBlurGen++;
 		mBlur.reset();
-		mBlurPath.clear();
+		mBlurKey.clear();
 		return;
 	}
 
@@ -525,11 +525,13 @@ void GameView::buildBackground()
 	{
 		mBlurGen++;
 		mBlur.reset();
-		mBlurPath.clear();
+		mBlurKey.clear();
 		return;
 	}
 
-	if (mBlur != nullptr && path == mBlurPath && mBlurSize.x() > 0 && mBlurSize.y() > 0)
+	// (a new scrape can leave another picture with the same name)
+	const std::string key = path + "|" + std::to_string(Utils::FileSystem::getFileModificationDate(path).getTime());
+	if (mBlur != nullptr && key == mBlurKey && mBlurSize.x() > 0 && mBlurSize.y() > 0)
 	{
 		float cover = std::max(mSize.x() / mBlurSize.x(), mSize.y() / mBlurSize.y()) * 1.6f;
 		mBlur->setResize(mBlurSize.x() * cover, mBlurSize.y() * cover);
@@ -538,7 +540,7 @@ void GameView::buildBackground()
 	}
 
 	mBlur.reset();
-	mBlurPath = path;
+	mBlurKey = key;
 	mBlurSize = Vector2f::Zero();
 
 	const uint64_t gen = ++mBlurGen;
@@ -588,7 +590,7 @@ void GameView::buildBackground()
 		if (!alive->load())
 			return;
 
-		window->postToUiThread([this, alive, gen, path, w, h, small]()
+		window->postToUiThread([this, alive, gen, w, h, small]()
 		{
 			if (!alive->load() || gen != mBlurGen)
 				return;
@@ -598,7 +600,6 @@ void GameView::buildBackground()
 
 			mBlur = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 			mBlur->setImage(texture);
-			mBlurPath = path;
 			mBlurSize = Vector2f((float)w, (float)h);
 
 			float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h) * 1.6f;
