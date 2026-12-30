@@ -6,18 +6,18 @@
 class ThreadedBluetooth
 {
 public:
-	static void start(Window* window);
+	static void start(Window* window, bool notify = true); // notify: with a notification that says what it does
 	static bool isRunning() { return mInstance != nullptr; }
 
 private:
 	void run();
 	void updateNotificationComponentContent(const std::string info);
 
-	ThreadedBluetooth(Window* window);
+	ThreadedBluetooth(Window* window, bool notify);
 	~ThreadedBluetooth();
 
 	Window*						mWindow;
-	AsyncNotificationComponent* mWndNotification;
+	AsyncNotificationComponent* mWndNotification = nullptr;
 
 	std::thread*				mHandle;
 	static ThreadedBluetooth*	mInstance;

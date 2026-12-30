@@ -9,27 +9,30 @@
 
 ThreadedBluetooth* ThreadedBluetooth::mInstance = nullptr;
 
-ThreadedBluetooth::ThreadedBluetooth(Window* window)
+ThreadedBluetooth::ThreadedBluetooth(Window* window, bool notify)
 	: mWindow(window)
 {
-	mWndNotification = mWindow->createAsyncNotificationComponent();
-	mWndNotification->updateTitle(ICONINDEX + _("SCANNING BLUETOOTH"));	
-	mWndNotification->updateText(_("Searching for devices..."));
+	if (notify)
+	{
+		mWndNotification = mWindow->createAsyncNotificationComponent();
+		mWndNotification->updateTitle(ICONINDEX + _("SCANNING BLUETOOTH"));
+		mWndNotification->updateText(_("Searching for devices..."));
+	}
 
 	mHandle = new std::thread(&ThreadedBluetooth::run, this);
 }
 
 ThreadedBluetooth::~ThreadedBluetooth()
 {
-	mWndNotification->close();
-	mWndNotification = nullptr;
+	if (mWndNotification != nullptr)
+		mWndNotification->close();
 
 	ThreadedBluetooth::mInstance = nullptr;
 }
 
 void ThreadedBluetooth::updateNotificationComponentContent(const std::string info)
 {
-	if (info.empty())
+	if (info.empty() || mWndNotification == nullptr)
 		return;
 
 	mWndNotification->updatePercent(-1);
@@ -47,7 +50,7 @@ void ThreadedBluetooth::run()
 	ThreadedBluetooth::mInstance = nullptr;
 }
 
-void ThreadedBluetooth::start(Window* window)
+void ThreadedBluetooth::start(Window* window, bool notify)
 {
 	if (ThreadedBluetooth::mInstance != nullptr)
 	{
@@ -55,7 +58,7 @@ void ThreadedBluetooth::start(Window* window)
 		return;
 	}
 	
-	ThreadedBluetooth::mInstance = new ThreadedBluetooth(window);
+	ThreadedBluetooth::mInstance = new ThreadedBluetooth(window, notify);
 }
 
 

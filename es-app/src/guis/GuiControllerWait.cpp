@@ -10,7 +10,6 @@
 #include "Window.h"
 #include "WindowFocus.h"
 #include "renderers/Renderer.h"
-#include "views/ViewController.h"
 
 #include <algorithm>
 
@@ -30,30 +29,22 @@ static bool hasBluetooth()
 
 void GuiControllerWait::openIfNeeded(Window* window)
 {
-	if (hasController() || !Settings::getInstance()->getBool("AskForController"))
-		return;
-
-	LOG(LogInfo) << "No controllers: waiting for one, or for what is used instead";
-	ViewController::loadMenuTheme(); // (nothing of the theme is loaded yet)
-	window->closeSplashScreen();
-	window->pushGui(new GuiControllerWait(window, true));
-}
-
-void GuiControllerWait::openIfLost(Window* window)
-{
-	static bool had = false;
+	static bool asked = false; // once for each time that there is none
 	if (hasController())
-		had = true;
-	else if (had && WindowFocus::hasFocus())
+		asked = false;
+	else if (!asked && WindowFocus::hasFocus())
 	{
-		had = false;
-		if (Settings::getInstance()->getBool("AskForController"))
-			window->pushGui(new GuiControllerWait(window, false));
+		asked = true;
+		if (!Settings::getInstance()->getBool("AskForController"))
+			return;
+
+		LOG(LogInfo) << "No controllers: waiting for one, or for what is used instead";
+		window->pushGui(new GuiControllerWait(window));
 	}
 }
 
-GuiControllerWait::GuiControllerWait(Window* window, bool atStart)
-	: GuiComponent(window), mAtStart(atStart), mMessage(window, ":/controller_setup.svg", _("Connect a controller")), mBluetooth(hasBluetooth()), mSinceScan(SCAN_TIME)
+GuiControllerWait::GuiControllerWait(Window* window)
+	: GuiComponent(window), mMessage(window, ":/controller_setup.svg", _("Connect a controller")), mBluetooth(hasBluetooth()), mSinceScan(SCAN_TIME)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	addChild(&mMessage);
@@ -100,7 +91,7 @@ void GuiControllerWait::pairControllers()
 	mSinceScan = 0;
 	mBluetooth = hasBluetooth();
 	if (mBluetooth)
-		ThreadedBluetooth::start(mWindow);
+		ThreadedBluetooth::start(mWindow, false); // (the page says it already)
 }
 
 void GuiControllerWait::update(int deltaTime)
@@ -116,8 +107,7 @@ void GuiControllerWait::update(int deltaTime)
 		}
 
 		// (once the last of the black was seen)
-		if (!mAtStart)
-			mWindow->fadeFromBlack();
+		mWindow->fadeFromBlack();
 		delete this;
 		return;
 	}

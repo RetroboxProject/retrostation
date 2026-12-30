@@ -958,7 +958,6 @@ int main(int argc, char* argv[])
 	// The start, step by step: what a step leaves on the screen has to be gone before the next one
 	const std::vector<std::function<void()>> steps =
 	{
-		[&] { GuiControllerWait::openIfNeeded(&window); },
 #ifdef __ANDROID__
 		[&] { GuiAndroidSetup::openIfNeeded(&window); },
 #elif !WIN32
@@ -1191,11 +1190,9 @@ int main(int argc, char* argv[])
 
 		GameSession::pollLauncher();
 		SystemPicker::update();
+		GuiControllerWait::openIfNeeded(&window);
 		if (step == steps.size())
-		{
 			Library::update(&window);
-			GuiControllerWait::openIfLost(&window);
-		}
 #ifdef __ANDROID__
 		AndroidEmulators::update(); // (the emulator of the open game may have closed)
 #endif
