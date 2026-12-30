@@ -1638,6 +1638,8 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 
 		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice, onEmulatorChanged](std::string s)
 		{
+			systemConfiguration->save(); // (the menu is made again: what was set in it is kept)
+
 			std::string newEmul;
 			std::string newCore;
 

@@ -12,6 +12,7 @@ public:
 	GuiGeneralScreensaverOptions(Window* window, int selectItem = -1);
 
 private:
+	void reopen(int selectItem);
 	void addVideoScreensaverOptions(int selectItem);
 	void addSlideShowScreensaverOptions(int selectItem);	
 

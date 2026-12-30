@@ -177,6 +177,8 @@ void GuiNetPlaySettings::addRelayServerOptions(int selectItem)
 			SystemConf::getInstance()->set("global.netplay.relay", newRelayServer);
 		}
 		
+		save(); // (the menu is made again: what was set in it is kept)
+
 		Window* pw = mWindow;
 		delete this;
 		pw->pushGui(new GuiNetPlaySettings(pw, 1));

@@ -54,10 +54,7 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 		if (Settings::getInstance()->setString("ScreenSaverBehavior", name))
 		{
 			PowerSaver::updateTimeouts();
-
-			Window* pw = mWindow;
-			delete this;
-			pw->pushGui(new GuiGeneralScreensaverOptions(pw, 1));
+			reopen(1);
 		}
 	});
 
@@ -71,6 +68,16 @@ GuiGeneralScreensaverOptions::GuiGeneralScreensaverOptions(Window* window, int s
 		addVideoScreensaverOptions(selectItem);
 	else if (ssBehavior == "slideshow")
 		addSlideShowScreensaverOptions(selectItem);
+}
+
+// The options that are shown depend on what was changed: the menu is made again, with what was set in it kept
+void GuiGeneralScreensaverOptions::reopen(int selectItem)
+{
+	save();
+
+	Window* window = mWindow;
+	delete this;
+	window->pushGui(new GuiGeneralScreensaverOptions(window, selectItem));
 }
 
 void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
@@ -100,9 +107,7 @@ void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
 	{
 		if (Settings::getInstance()->setBool("ScreenSaverOmxPlayer", ss_omx->getState()))
 		{
-			Window* pw = mWindow;
-			delete this;
-			pw->pushGui(new GuiGeneralScreensaverOptions(pw, 4));
+			reopen(4);
 		}
 	});
 #endif
@@ -126,9 +131,7 @@ void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
 			{
 				if (Settings::getInstance()->setBool("ScreenSaverDateTime", datetime_screensaver->getState()))
 				{
-					Window* pw = mWindow;
-					delete this;
-					pw->pushGui(new GuiGeneralScreensaverOptions(pw, 5));
+					reopen(5);
 				}
 			});
 
@@ -180,9 +183,7 @@ void GuiGeneralScreensaverOptions::addVideoScreensaverOptions(int selectItem)
 	{
 		if (Settings::getInstance()->setBool("SlideshowScreenSaverCustomVideoSource", sss_custom_source->getState()))
 		{
-			Window* pw = mWindow;
-			delete this;
-			pw->pushGui(new GuiGeneralScreensaverOptions(pw, 2));
+			reopen(2);
 		}
 	});
 
@@ -234,9 +235,7 @@ void GuiGeneralScreensaverOptions::addSlideShowScreensaverOptions(int selectItem
 			{
 				if (Settings::getInstance()->setBool("ScreenSaverDateTime", datetime_screensaver->getState()))
 				{
-					Window* pw = mWindow;
-					delete this;
-					pw->pushGui(new GuiGeneralScreensaverOptions(pw, 6));
+					reopen(6);
 				}
 			});
 
@@ -291,9 +290,7 @@ void GuiGeneralScreensaverOptions::addSlideShowScreensaverOptions(int selectItem
 	{
 		if (Settings::getInstance()->setBool("SlideshowScreenSaverCustomImageSource", sss_custom_source->getState()))
 		{
-			Window* pw = mWindow;
-			delete this;
-			pw->pushGui(new GuiGeneralScreensaverOptions(pw, 3));
+			reopen(3);
 		}
 	});
 
