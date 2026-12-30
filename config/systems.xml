@@ -53,6 +53,18 @@
 	</system>
 
 	<system>
+		<name>adam</name>
+		<fullname>ADAM</fullname>
+		<manufacturer>Coleco</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.wav .ddp .mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .rom .col .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>advision</name>
 		<fullname>Adventure Vision</fullname>
 		<manufacturer>Entex</manufacturer>
@@ -61,6 +73,36 @@
 		<extension>.bin .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>amiga1200</name>
+		<fullname>Amiga AGA</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1992</release>
+		<type>computer</type>
+		<group>amiga</group>
+		<platform>amiga</platform>
+		<extension>.adf .uae .ipf .dms .dmz .adz .lha .hdf .exe .m3u .zip .raw .scp</extension>
+		<emulators>
+			<emulator name="puae_libretro" default="true"/>
+			<emulator name="puae2021_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>amiga500</name>
+		<fullname>Amiga OCS/ECS</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1987</release>
+		<type>computer</type>
+		<group>amiga</group>
+		<platform>amiga</platform>
+		<extension>.adf .uae .ipf .dms .dmz .adz .lha .hdf .exe .m3u .zip .raw .scp</extension>
+		<emulators>
+			<emulator name="puae_libretro" default="true"/>
+			<emulator name="puae2021_libretro"/>
 		</emulators>
 	</system>
 
@@ -91,6 +133,18 @@
 	</system>
 
 	<system>
+		<name>amstradcpc</name>
+		<fullname>Amstrad CPC</fullname>
+		<manufacturer>Amstrad</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<extension>.dsk .sna .tap .cdt .voc .m3u .zip .7z</extension>
+		<emulators>
+			<emulator name="cap32_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>apfm1000</name>
 		<fullname>M-1000</fullname>
 		<manufacturer>APF Electronics</manufacturer>
@@ -103,12 +157,48 @@
 	</system>
 
 	<system>
+		<name>apple2</name>
+		<fullname>Apple II</fullname>
+		<manufacturer>Apple</manufacturer>
+		<release>1977</release>
+		<type>computer</type>
+		<extension>.nib .do .po .dsk .mfi .dfi .rti .edd .woz .wav .zip .7z .chd .hdv .2mg</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>apple2gs</name>
+		<fullname>Apple IIGS</fullname>
+		<manufacturer>Apple</manufacturer>
+		<release>1986</release>
+		<type>computer</type>
+		<extension>.2mg .do .nib .po .dsk .mfi .dfi .rti .edd .woz .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqui .ima .img .ufi .360 .ipf .dc42 .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>arcadia</name>
 		<fullname>Arcadia 2001</fullname>
 		<manufacturer>Emerson</manufacturer>
 		<release>1982</release>
 		<type>console</type>
 		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>archimedes</name>
+		<fullname>Archimedes</fullname>
+		<manufacturer>Acorn Computers</manufacturer>
+		<release>1987</release>
+		<type>computer</type>
+		<extension>.mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .ima .img .ufi .360 .ipf .adf .apd .jfd .ads .adm .adl .ssd .bbc .dsd .st .msa .chd .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
@@ -176,12 +266,128 @@
 	</system>
 
 	<system>
+		<name>atari800</name>
+		<fullname>Atari 800</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1979</release>
+		<type>computer</type>
+		<group>atari8bit</group>
+		<extension>.rom .xfd .atr .atx .cdm .cas .car .bin .a52 .xex .zip .7z .m3u</extension>
+		<emulators>
+			<emulator name="atari800_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>atarist</name>
+		<fullname>Atari ST</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1985</release>
+		<type>computer</type>
+		<extension>.st .msa .stx .dim .ipf .m3u .zip .7z .hd .gemdos</extension>
+		<emulators>
+			<emulator name="hatari_libretro" default="true"/>
+			<emulator name="hatarib_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>atom</name>
+		<fullname>Atom</fullname>
+		<manufacturer>Acorn Computers</manufacturer>
+		<release>1979</release>
+		<type>computer</type>
+		<extension>.wav .tap .csw .uef .mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .40t .atm .bin .rom .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>atomiswave</name>
+		<fullname>Atomiswave</fullname>
+		<manufacturer>Sammy</manufacturer>
+		<release>2003</release>
+		<type>arcade</type>
+		<platform>atomiswave arcade</platform>
+		<extension>.lst .bin .dat .zip .7z</extension>
+		<emulators>
+			<emulator name="flycast_libretro" default="true"/>
+			<emulator name="flycast"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>bbcmicro</name>
+		<fullname>BBC Micro</fullname>
+		<manufacturer>Acorn Computers</manufacturer>
+		<release>1981</release>
+		<type>computer</type>
+		<extension>.mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .ima .img .ufi .360 .ipf .ssd .bbc .dsd .adf .ads .adm .adl .fsd .wav .tap .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>beena</name>
 		<fullname>Advanced Pico Beena</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>2005</release>
 		<type>console</type>
 		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>c128</name>
+		<fullname>Commodore 128</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1985</release>
+		<type>computer</type>
+		<platform>c64</platform>
+		<extension>.d64 .d81 .prg .lnx .m3u .zip .7z</extension>
+		<emulators>
+			<emulator name="vice_x128_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>c20</name>
+		<fullname>Commodore VIC-20</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1980</release>
+		<type>computer</type>
+		<extension>.20 .40 .60 .rom .a0 .b0 .crt .d64 .d81 .prg .tap .t64 .m3u .zip .7z</extension>
+		<emulators>
+			<emulator name="vice_xvic_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>c64</name>
+		<fullname>Commodore 64</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<group>c64</group>
+		<extension>.d64 .d71 .d81 .crt .prg .tap .t64 .m3u .zip .7z .nib .g64</extension>
+		<emulators>
+			<emulator name="vice_x64_libretro" default="true"/>
+			<emulator name="vice_x64sc_libretro"/>
+			<emulator name="vice_xscpu64_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>camplynx</name>
+		<fullname>Camputers Lynx</fullname>
+		<manufacturer>Camputers</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.wav .tap .ldf .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
@@ -212,6 +418,18 @@
 	</system>
 
 	<system>
+		<name>cgenie</name>
+		<fullname>Colour Genie</fullname>
+		<manufacturer>EACA</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.cas .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>channelf</name>
 		<fullname>Channel-F</fullname>
 		<manufacturer>Fairchild</manufacturer>
@@ -220,6 +438,18 @@
 		<extension>.zip .rom .bin .chf</extension>
 		<emulators>
 			<emulator name="freechaf_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>coco</name>
+		<fullname>Color Computer</fullname>
+		<manufacturer>Tandy Radio Shack</manufacturer>
+		<release>1980</release>
+		<type>computer</type>
+		<extension>.wav .cas .dsk .ccc .rom .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -236,11 +466,25 @@
 	</system>
 
 	<system>
+		<name>cplus4</name>
+		<fullname>Commodore Plus4</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<group>c64</group>
+		<extension>.d64 .prg .tap .m3u .zip .7z</extension>
+		<emulators>
+			<emulator name="vice_xplus4_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>crvision</name>
 		<fullname>CreatiVision</fullname>
 		<manufacturer>VTech</manufacturer>
 		<release>1982</release>
 		<type>console</type>
+		<theme>creativision</theme>
 		<extension>.bin .rom .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
@@ -254,6 +498,44 @@
 		<release>1983</release>
 		<type>console</type>
 		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>dice</name>
+		<fullname>DICE</fullname>
+		<manufacturer>Arcade</manufacturer>
+		<release>1972</release>
+		<type>arcade</type>
+		<platform>dice arcade</platform>
+		<extension>.zip .dmy</extension>
+		<emulators>
+			<emulator name="dice_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>dos</name>
+		<fullname>Dos (x86)</fullname>
+		<manufacturer>Microslop</manufacturer>
+		<release>1981</release>
+		<type>computer</type>
+		<platform>pc</platform>
+		<extension>.pc .dos .zip .squashfs .dosz .m3u .iso .cue</extension>
+		<emulators>
+			<emulator name="dosbox_pure_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>dragon64</name>
+		<fullname>Dragon 64</fullname>
+		<manufacturer>Dragon Data</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.wav .cas .dsk .dmk .ccc .rom .bin .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
@@ -274,6 +556,43 @@
 	</system>
 
 	<system>
+		<name>electron</name>
+		<fullname>Electron</fullname>
+		<manufacturer>Acorn Computers</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.wav .csw .uef .mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .ssd .bbc .img .dsd .adf .ads .adm .adl .rom .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>enterprise</name>
+		<fullname>Enterprise</fullname>
+		<manufacturer>Enterprise Computers</manufacturer>
+		<release>1985</release>
+		<type>computer</type>
+		<extension>.bas .com .zip .img .dsk .tap .dtf .trn .128 .cas .cdt .tzx</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>fbneo</name>
+		<fullname>Final Burn Neo</fullname>
+		<manufacturer>Arcade</manufacturer>
+		<release>2019</release>
+		<type>arcade</type>
+		<platform>arcade</platform>
+		<extension>.zip .7z</extension>
+		<emulators>
+			<emulator name="fbneo_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>fds</name>
 		<fullname>Family Computer Disk System</fullname>
 		<manufacturer>Nintendo</manufacturer>
@@ -285,6 +604,30 @@
 			<emulator name="fceumm_libretro" default="true"/>
 			<emulator name="mesen_libretro"/>
 			<emulator name="nestopia_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>fm7</name>
+		<fullname>FM-7</fullname>
+		<manufacturer>Fujitsu</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.wav .t77 .mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>fmtowns</name>
+		<fullname>FM-TOWNS</fullname>
+		<manufacturer>Fujitsu</manufacturer>
+		<release>1987</release>
+		<type>computer</type>
+		<extension>.bin .m3u .cue .d88 .d77 .xdf .iso .chd .toc .nrg .gdi .cdr .mfi .dfi .hfe .mfm .td0 .imd .1dd .cqm .cqi .dsk .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -482,6 +825,18 @@
 	</system>
 
 	<system>
+		<name>j2me</name>
+		<fullname>J2ME</fullname>
+		<manufacturer>Sun Microsystems</manufacturer>
+		<release>1998</release>
+		<type>portable</type>
+		<extension>.jar .kjx</extension>
+		<emulators>
+			<emulator name="j2me-loader" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>jaguar</name>
 		<fullname>Jaguar</fullname>
 		<manufacturer>Atari</manufacturer>
@@ -503,9 +858,22 @@
 		<type>console</type>
 		<theme>atarijaguarcd</theme>
 		<group>jaguar</group>
+		<platform>jaguar</platform>
 		<extension>.cue .cdi .bigpimg</extension>
 		<emulators>
 			<emulator name="virtualjaguar_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>laser310</name>
+		<fullname>Laser 310</fullname>
+		<manufacturer>VTech</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<extension>.vz .wav .cas .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -538,6 +906,66 @@
 	</system>
 
 	<system>
+		<name>macintosh</name>
+		<fullname>Macintosh</fullname>
+		<manufacturer>Apple</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<extension>.dsk .zip .7z .mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .ima .img .ufi .ipf .dc42 .woz .2mg .360 .chd .cue .toc .nrg .gdi .iso .cdr .hd .hdv .hdi</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="minivmac_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mame</name>
+		<fullname>Mame</fullname>
+		<manufacturer>Arcade</manufacturer>
+		<release>1997</release>
+		<type>arcade</type>
+		<group>mame</group>
+		<platform>arcade</platform>
+		<extension>.zip .7z</extension>
+		<emulators>
+			<emulator name="mamearcade_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mame2003</name>
+		<fullname>Mame 0.78</fullname>
+		<manufacturer>Arcade</manufacturer>
+		<release>2003</release>
+		<type>arcade</type>
+		<group>mame</group>
+		<platform>arcade</platform>
+		<theme>mame</theme>
+		<extension>.zip .7z</extension>
+		<emulators>
+			<emulator name="mame2003_plus_libretro" default="true"/>
+			<emulator name="mame2000_libretro"/>
+			<emulator name="mame2003_libretro"/>
+			<emulator name="mame2003_midway_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mame2010</name>
+		<fullname>Mame 0.139</fullname>
+		<manufacturer>Arcade</manufacturer>
+		<release>2010</release>
+		<type>arcade</type>
+		<group>mame</group>
+		<platform>arcade</platform>
+		<theme>mame</theme>
+		<extension>.zip .7z</extension>
+		<emulators>
+			<emulator name="mame2010_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>mastersystem</name>
 		<fullname>Master System</fullname>
 		<manufacturer>Sega</manufacturer>
@@ -548,6 +976,18 @@
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="gearsystem_libretro"/>
 			<emulator name="picodrive_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mc10</name>
+		<fullname>MC-10</fullname>
+		<manufacturer>Tandy Radio Shack</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.wav .cas .rom .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -608,6 +1048,98 @@
 	</system>
 
 	<system>
+		<name>model1</name>
+		<fullname>Model 1</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1992</release>
+		<type>arcade</type>
+		<platform>model1 arcade</platform>
+		<extension>.zip .7z</extension>
+		<emulators>
+			<emulator name="mamearcade_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>model2</name>
+		<fullname>Model 2</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1993</release>
+		<type>arcade</type>
+		<platform>model2 arcade</platform>
+		<extension>.zip</extension>
+		<emulators>
+			<emulator name="mamearcade_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>model3</name>
+		<fullname>Model 3</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1996</release>
+		<type>arcade</type>
+		<platform>model3 arcade</platform>
+		<extension>.zip</extension>
+		<emulators>
+			<emulator name="supermodel_libretro" default="true"/>
+			<emulator name="mamearcade_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>msx1</name>
+		<fullname>MSX1</fullname>
+		<manufacturer>Microslop</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<platform>msx</platform>
+		<extension>.dsk .mx1 .rom .zip .7z .cas .m3u .ogv .openmsx</extension>
+		<emulators>
+			<emulator name="bluemsx_libretro" default="true"/>
+			<emulator name="fmsx_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>msx2</name>
+		<fullname>MSX2</fullname>
+		<manufacturer>Microslop</manufacturer>
+		<release>1985</release>
+		<type>computer</type>
+		<extension>.dsk .mx2 .rom .zip .7z .cas .m3u .ogv .openmsx</extension>
+		<emulators>
+			<emulator name="bluemsx_libretro" default="true"/>
+			<emulator name="fmsx_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>msx2+</name>
+		<fullname>MSX2+</fullname>
+		<manufacturer>Microslop</manufacturer>
+		<release>1988</release>
+		<type>computer</type>
+		<extension>.dsk .mx2 .rom .zip .7z .cas .m3u .openmsx</extension>
+		<emulators>
+			<emulator name="bluemsx_libretro" default="true"/>
+			<emulator name="fmsx_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>msxturbor</name>
+		<fullname>MSX Turbo-R</fullname>
+		<manufacturer>Microslop</manufacturer>
+		<release>1990</release>
+		<type>computer</type>
+		<extension>.dsk .mx2 .rom .zip .7z .openmsx .m3u</extension>
+		<emulators>
+			<emulator name="bluemsx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>multivision</name>
 		<fullname>Othello Multivision</fullname>
 		<manufacturer>Tsukuda Original</manufacturer>
@@ -617,6 +1149,66 @@
 		<extension>.bin .sg .zip .7z</extension>
 		<emulators>
 			<emulator name="gearsystem_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mz2000</name>
+		<fullname>Sharp MZ-2000</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.mzf .mzt .m12 .wav .d88 .dsk .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mz2500</name>
+		<fullname>Sharp MZ-2500</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1985</release>
+		<type>computer</type>
+		<extension>.d88 .dsk .mfi .dfi .hfe .mfm .td0 .imd .d77 .1dd .cqm .cqi .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mz700</name>
+		<fullname>Sharp MZ-700</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.mzf .mzt .m12 .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mz800</name>
+		<fullname>Sharp MZ-800</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<extension>.mzf .mzt .m12 .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>mz80k</name>
+		<fullname>Sharp MZ-80K</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1978</release>
+		<type>computer</type>
+		<extension>.mzf .mzt .m12 .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -649,6 +1241,20 @@
 	</system>
 
 	<system>
+		<name>naomi</name>
+		<fullname>Naomi</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1998</release>
+		<type>arcade</type>
+		<platform>naomi arcade</platform>
+		<extension>.lst .bin .dat .zip .7z</extension>
+		<emulators>
+			<emulator name="flycast_libretro" default="true"/>
+			<emulator name="flycast"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>nds</name>
 		<fullname>Nintendo DS</fullname>
 		<manufacturer>Nintendo</manufacturer>
@@ -659,6 +1265,21 @@
 			<emulator name="melonds" default="true"/>
 			<emulator name="melonds_libretro"/>
 			<emulator name="desmume_libretro"/>
+			<emulator name="drastic"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>neogeo</name>
+		<fullname>Neo-Geo</fullname>
+		<manufacturer>SNK</manufacturer>
+		<release>1990</release>
+		<type>console</type>
+		<platform>neogeo arcade</platform>
+		<extension>.7z .zip</extension>
+		<emulators>
+			<emulator name="fbneo_libretro" default="true"/>
+			<emulator name="mamearcade_libretro"/>
 		</emulators>
 	</system>
 
@@ -686,6 +1307,18 @@
 			<emulator name="fceumm_libretro" default="true"/>
 			<emulator name="mesen_libretro"/>
 			<emulator name="nestopia_libretro"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ngage</name>
+		<fullname>N-Gage</fullname>
+		<manufacturer>Nokia</manufacturer>
+		<release>2003</release>
+		<type>portable</type>
+		<extension>.json</extension>
+		<emulators>
+			<emulator name="eka2l1" default="true"/>
 		</emulators>
 	</system>
 
@@ -726,6 +1359,67 @@
 	</system>
 
 	<system>
+		<name>oricatmos</name>
+		<fullname>Oric Atmos</fullname>
+		<manufacturer>Tangerine Computer Systems</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<theme>oric</theme>
+		<extension>.tap .dsk .zip</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pc60</name>
+		<fullname>PC-6000</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1981</release>
+		<type>computer</type>
+		<extension>.bin .cas .p6 .d77 .d88 .dsk .1dd .mfi .dfi .mfm .td0 .imd .cqm .cqi .xdf .hdm .2hd .fdi .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pc80</name>
+		<fullname>PC-8001</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1979</release>
+		<type>computer</type>
+		<extension>.d77 .d88 .1dd .dsk .n80 .bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pc88</name>
+		<fullname>PC-8800</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1981</release>
+		<type>computer</type>
+		<extension>.cmt .d88 .u88 .m3u</extension>
+		<emulators>
+			<emulator name="quasi88_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pc98</name>
+		<fullname>PC-9800</fullname>
+		<manufacturer>NEC</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.d98 .zip .98d .fdi .fdd .2hd .tfd .d88 .88d .hdm .xdf .dup .cmd .hdi .thd .nhd .hdd .hdn .m3u</extension>
+		<emulators>
+			<emulator name="np2kai_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>pcengine</name>
 		<fullname>PC Engine</fullname>
 		<manufacturer>NEC</manufacturer>
@@ -761,6 +1455,42 @@
 		<extension>.cue .ccd .toc .chd .zip .7z .m3u</extension>
 		<emulators>
 			<emulator name="pcfx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pcw</name>
+		<fullname>Amstrad PCW</fullname>
+		<manufacturer>Amstrad</manufacturer>
+		<release>1985</release>
+		<type>computer</type>
+		<extension>.mfi .dfi .mfm .td0 .imd .86f .d77 .d88 .1dd .cqm .cqi .dsk .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pdp1</name>
+		<fullname>PDP-1</fullname>
+		<manufacturer>Digital Equipment Corporation</manufacturer>
+		<release>1961</release>
+		<type>computer</type>
+		<extension>.zip .7z .tap .rim .drm</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>pet</name>
+		<fullname>Commodore PET</fullname>
+		<manufacturer>Commodore</manufacturer>
+		<release>1977</release>
+		<type>computer</type>
+		<extension>.a0 .b0 .crt .d64 .d81 .prg .tap .t64 .m3u .zip .7z</extension>
+		<emulators>
+			<emulator name="vice_xpet_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -879,6 +1609,30 @@
 	</system>
 
 	<system>
+		<name>rx78</name>
+		<fullname>RX-78</fullname>
+		<manufacturer>Bandai</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.bin .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>samcoupe</name>
+		<fullname>SAM Coupé</fullname>
+		<manufacturer>Miles Gordon Technology</manufacturer>
+		<release>1989</release>
+		<type>computer</type>
+		<extension>.cpm .dsk .sad .mgt .sdf .td0 .sbt .zip</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>satellaview</name>
 		<fullname>Satellaview</fullname>
 		<manufacturer>Nintendo</manufacturer>
@@ -918,6 +1672,20 @@
 	</system>
 
 	<system>
+		<name>sc3000</name>
+		<fullname>SC-3000</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<platform>sc-3000</platform>
+		<theme>sc-3000</theme>
+		<extension>.bin .sg .wav .cas .bit .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>scummvm</name>
 		<fullname>ScummVM</fullname>
 		<manufacturer>LucasArts</manufacturer>
@@ -942,6 +1710,18 @@
 		<extension>.32x .chd .smd .bin .md .zip .7z</extension>
 		<emulators>
 			<emulator name="picodrive_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>segaai</name>
+		<fullname>Sega AI Computer</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>1986</release>
+		<type>computer</type>
+		<extension>.bin .wav .flac .cas .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
 		</emulators>
 	</system>
 
@@ -1033,6 +1813,18 @@
 	</system>
 
 	<system>
+		<name>spectravideo</name>
+		<fullname>Spectravideo SV-328</fullname>
+		<manufacturer>Spectravideo</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.zip .7z .cas</extension>
+		<emulators>
+			<emulator name="bluemsx_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>sufami</name>
 		<fullname>SuFami Turbo</fullname>
 		<manufacturer>Bandai</manufacturer>
@@ -1106,6 +1898,94 @@
 	</system>
 
 	<system>
+		<name>symbian</name>
+		<fullname>Symbian</fullname>
+		<manufacturer>Symbian Ltd.</manufacturer>
+		<release>1997</release>
+		<type>portable</type>
+		<platform>ngage</platform>
+		<extension>.json</extension>
+		<emulators>
+			<emulator name="eka2l1" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>systemsp</name>
+		<fullname>Sega System SP</fullname>
+		<manufacturer>Sega</manufacturer>
+		<release>2004</release>
+		<type>arcade</type>
+		<platform>systemsp arcade</platform>
+		<extension>.lst .bin .dat .zip .7z</extension>
+		<emulators>
+			<emulator name="flycast_libretro" default="true"/>
+			<emulator name="flycast"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>thomson</name>
+		<fullname>Thomson - MO/TO (Theodore)</fullname>
+		<manufacturer>Thomson</manufacturer>
+		<release>1984</release>
+		<type>computer</type>
+		<extension>.fd .sap .k7 .m7 .m5 .rom .zip</extension>
+		<emulators>
+			<emulator name="theodore_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>ti99</name>
+		<fullname>TI-99</fullname>
+		<manufacturer>Texas Instruments</manufacturer>
+		<release>1981</release>
+		<type>computer</type>
+		<extension>.rpk .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>triforce</name>
+		<fullname>Triforce</fullname>
+		<manufacturer>Namco, Sega, Nintendo</manufacturer>
+		<release>2003</release>
+		<type>arcade</type>
+		<platform>triforce arcade</platform>
+		<extension>.gcm .iso .gcz .ciso .wbfs .elf .dol .m3u</extension>
+		<emulators>
+			<emulator name="dolphin" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>trs80</name>
+		<fullname>TRS-80</fullname>
+		<manufacturer>Tandy Radio Shack</manufacturer>
+		<release>1977</release>
+		<type>computer</type>
+		<extension>.cmd .cas .dsk .dmk .bas .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>tutor</name>
+		<fullname>Tutor</fullname>
+		<manufacturer>Tomy</manufacturer>
+		<release>1983</release>
+		<type>computer</type>
+		<extension>.bin .wav .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>uzebox</name>
 		<fullname>Uzebox</fullname>
 		<manufacturer>Atmel</manufacturer>
@@ -1167,6 +2047,18 @@
 	</system>
 
 	<system>
+		<name>vis</name>
+		<fullname>Tandy Video Information System</fullname>
+		<manufacturer>Tandy / Memorex</manufacturer>
+		<release>1992</release>
+		<type>computer</type>
+		<extension>.chd .cue .toc .nrg .gdi .iso .cdr</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>vsmile</name>
 		<fullname>V.Smile</fullname>
 		<manufacturer>VTech</manufacturer>
@@ -1204,6 +2096,19 @@
 	</system>
 
 	<system>
+		<name>windows</name>
+		<fullname>Windows</fullname>
+		<manufacturer>Microsoft</manufacturer>
+		<release>1992</release>
+		<type>computer</type>
+		<group>pcgames</group>
+		<extension>.desktop</extension>
+		<emulators>
+			<emulator name="winlator" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>wswan</name>
 		<fullname>WonderSwan</fullname>
 		<manufacturer>Bandai</manufacturer>
@@ -1231,4 +2136,64 @@
 		</emulators>
 	</system>
 
+	<system>
+		<name>x1</name>
+		<fullname>Sharp X1</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.dx1 .zip .2d .2hd .tfd .d88 .88d .hdm .xdf .dup .cmd .7z</extension>
+		<emulators>
+			<emulator name="x1_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>x68000</name>
+		<fullname>Sharp X68000</fullname>
+		<manufacturer>Sharp</manufacturer>
+		<release>1987</release>
+		<type>computer</type>
+		<extension>.dim .img .d88 .88d .hdm .dup .2hd .xdf .hdf .cmd .m3u .zip .7z</extension>
+		<emulators>
+			<emulator name="px68k_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>xegs</name>
+		<fullname>Atari XE Game System</fullname>
+		<manufacturer>Atari</manufacturer>
+		<release>1987</release>
+		<type>computer</type>
+		<group>atari8bit</group>
+		<extension>.atr .dsk .xfd .bin .rom .car .zip .7z</extension>
+		<emulators>
+			<emulator name="mamemess_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>zx81</name>
+		<fullname>ZX81</fullname>
+		<manufacturer>Sinclair</manufacturer>
+		<release>1981</release>
+		<type>computer</type>
+		<extension>.tzx .p .zip .7z</extension>
+		<emulators>
+			<emulator name="81_libretro" default="true"/>
+		</emulators>
+	</system>
+
+	<system>
+		<name>zxspectrum</name>
+		<fullname>ZX Spectrum</fullname>
+		<manufacturer>Sinclair</manufacturer>
+		<release>1982</release>
+		<type>computer</type>
+		<extension>.tzx .tap .z80 .rzx .scl .trd .dsk .zip .7z</extension>
+		<emulators>
+			<emulator name="fuse_libretro" default="true"/>
+		</emulators>
+	</system>
 </systemList>

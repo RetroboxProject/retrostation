@@ -348,14 +348,15 @@ namespace
 		check(!config.emulators.empty(), "there are emulators");
 
 		// (no console is left out: what is in the file is what the frontend detects)
-		check(config.consoles.size() == 93, "the consoles of the file are the ones that are detected: " + std::to_string(config.consoles.size()));
+		check(config.consoles.size() == 169, "the consoles of the file are the ones that are detected: " + std::to_string(config.consoles.size()));
 
-		// the ones that are not consoles are not there
-		for (const char* gone : { "ps4", "switch2", "windows", "android", "androidapps", "androidgames", "arcade", "fbneo", "neogeo", "amiga500", "dos", "c64", "ports" })
+		// the ports, the engines, the apps and what has no emulator on Android are not there
+		for (const char* gone : { "ps4", "switch2", "windows_installers", "android", "androidapps", "androidgames", "ports", "prboom", "bennugd" })
 			check(config.findConsole(gone) == nullptr, std::string("there is no ") + gone);
 
 		// the ones that are, with what Batocera calls them
-		for (const char* there : { "nes", "snes", "megadrive", "mastersystem", "gamegear", "gb", "gbc", "gba", "nds", "n64", "psx", "psp", "saturn", "dreamcast", "atari2600", "pcengine", "neogeocd", "wswan", "wswanc", "virtualboy", "switch", "gamecube", "wii" })
+		for (const char* there : { "nes", "snes", "megadrive", "mastersystem", "gamegear", "gb", "gbc", "gba", "nds", "n64", "psx", "psp", "saturn", "dreamcast", "atari2600", "pcengine", "neogeocd", "wswan", "wswanc", "virtualboy", "switch", "gamecube", "wii",
+			"mame", "fbneo", "neogeo", "naomi", "model3", "amiga500", "dos", "c64", "zxspectrum", "windows", "j2me", "ngage", "symbian" })
 			check(config.findConsole(there) != nullptr, std::string("there is ") + there);
 
 		// (dreamcast takes .dcx, which is one of its formats: the games of Redream)

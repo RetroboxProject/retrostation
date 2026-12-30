@@ -139,26 +139,28 @@ and leaving the screen of the consoles and of the emulators): a change applies t
 
 The consoles that are not in `systems.xml` are not detected. What is out, on purpose:
 
-- the arcade boards (`arcade`, `fbneo`, `naomi`, `atomiswave`, `daphne`, the ones of Model 1, 2 and 3,
-  `triforce`, `chihiro`...) and Neo-Geo, which Batocera plays as one of them
-- the computers, old and new (`amiga`, `c64`, `dos`, `msx`, `apple2`, `atarist`, `zxspectrum`, `x68000`,
-  `pc98`...)
-- Windows, and its installers
-- PS4 and Switch 2 (there is no emulator that plays them on Android)
+- the ports and the game engines (`ports`, `prboom`, `bennugd`, `lutro`, `pico8`, `solarus`, `easyrpg`...), except for
+  ScummVM
+- PS4, Switch 2 and the installers of Windows (no emulator plays them on Android)
 - the systems of Android itself: its apps (`android`, `androidapps`) and the apps that are marked as games are a
-  page of their own, with nothing to configure here, and the ports and the game engines (`ports`, `prboom`,
-  `lutro`, `pico8`, `solarus`, `easyrpg`...) are not consoles
+  page of their own, with nothing to configure here
 
-ScummVM is the exception among the engines: it is there (as `computer`, which is what the data of the systems says)
-because there are apps for it on Android. The core of RetroArch plays its games, and the app of ScummVM is the other
-emulator of the console: it is told the game with `%ROMTARGET%`, which is the first line of its `.scummvm` file.
+They can be added in a drop-in, as long as their emulator is in `emulators.xml` (or in another drop-in).
 
-They can be added back in a drop-in, as long as their emulator is in `emulators.xml`: the ones of the computers
-and of the arcade boards are not there, as there is no app for them on Android.
+`mupen64plus` (M64Plus FZ) is out too: it hands the address of the game from one of its windows to another, and the
+permission to read it ends with the first one.
 
-Also out: `mupen64plus` (M64Plus FZ) was taken out with the cores (an emulator is one thing now), and so were the
-aliases of RetroArch that existed only for that (`mame`, `supermodel`): they are the cores themselves
-(`mamemess_libretro`, `mamearcade_libretro`, `supermodel_libretro`).
+## The ones that start in their own way
+
+| console | its games |
+|---|---|
+| `scummvm` | `.scummvm` files. The app is told the game with `%ROMTARGET%`, the first line of the file; the core reads the file |
+| `windows` | the shortcuts (`.desktop`) that the forks of Winlator export for a frontend |
+| `psvita` | the game is installed in Vita3K, and the file only says which one it is (`%TITLEID%`) |
+| `j2me` | `.jar` files. The app installs the game the first time. After that JL-Mod starts it, and J2ME Loader asks before |
+| `ngage`, `symbian` | the game is installed in EKA2L1. The file is the `.json` that it makes: hold the game, *Create launch file* |
+
+DraStic does not open compressed games: the ones of `nds` have to be `.nds` for it.
 
 ## Changing which emulator plays a console, or one of its games
 

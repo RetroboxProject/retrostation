@@ -43,6 +43,12 @@
 	</libretro>
 
 	<emulator>
+		<name>81_libretro</name>
+		<label>RetroArch (81)</label>
+		<core>81</core>
+	</emulator>
+
+	<emulator>
 		<name>a5200_libretro</name>
 		<label>RetroArch (a5200)</label>
 		<core>a5200</core>
@@ -97,15 +103,33 @@
 	</emulator>
 
 	<emulator>
+		<name>dice_libretro</name>
+		<label>RetroArch (dice)</label>
+		<core>dice</core>
+	</emulator>
+
+	<emulator>
 		<name>dolphin_libretro</name>
 		<label>RetroArch (dolphin)</label>
 		<core>dolphin</core>
 	</emulator>
 
 	<emulator>
+		<name>dosbox_pure_libretro</name>
+		<label>RetroArch (dosbox_pure)</label>
+		<core>dosbox_pure</core>
+	</emulator>
+
+	<emulator>
 		<name>emuscv_libretro</name>
 		<label>RetroArch (emuscv)</label>
 		<core>emuscv</core>
+	</emulator>
+
+	<emulator>
+		<name>fbneo_libretro</name>
+		<label>RetroArch (fbneo)</label>
+		<core>fbneo</core>
 	</emulator>
 
 	<emulator>
@@ -121,6 +145,12 @@
 	</emulator>
 
 	<emulator>
+		<name>fmsx_libretro</name>
+		<label>RetroArch (fmsx)</label>
+		<core>fmsx</core>
+	</emulator>
+
+	<emulator>
 		<name>freechaf_libretro</name>
 		<label>RetroArch (freechaf)</label>
 		<core>freechaf</core>
@@ -130,6 +160,12 @@
 		<name>freeintv_libretro</name>
 		<label>RetroArch (freeintv)</label>
 		<core>freeintv</core>
+	</emulator>
+
+	<emulator>
+		<name>fuse_libretro</name>
+		<label>RetroArch (fuse)</label>
+		<core>fuse</core>
 	</emulator>
 
 	<emulator>
@@ -169,9 +205,51 @@
 	</emulator>
 
 	<emulator>
+		<name>hatari_libretro</name>
+		<label>RetroArch (hatari)</label>
+		<core>hatari</core>
+	</emulator>
+
+	<emulator>
+		<name>hatarib_libretro</name>
+		<label>RetroArch (hatarib)</label>
+		<core>hatarib</core>
+	</emulator>
+
+	<emulator>
 		<name>holani_libretro</name>
 		<label>RetroArch (holani)</label>
 		<core>holani</core>
+	</emulator>
+
+	<emulator>
+		<name>mame2000_libretro</name>
+		<label>RetroArch (mame2000)</label>
+		<core>mame2000</core>
+	</emulator>
+
+	<emulator>
+		<name>mame2003_libretro</name>
+		<label>RetroArch (mame2003)</label>
+		<core>mame2003</core>
+	</emulator>
+
+	<emulator>
+		<name>mame2003_midway_libretro</name>
+		<label>RetroArch (mame2003_midway)</label>
+		<core>mame2003_midway</core>
+	</emulator>
+
+	<emulator>
+		<name>mame2003_plus_libretro</name>
+		<label>RetroArch (mame2003_plus)</label>
+		<core>mame2003_plus</core>
+	</emulator>
+
+	<emulator>
+		<name>mame2010_libretro</name>
+		<label>RetroArch (mame2010)</label>
+		<core>mame2010</core>
 	</emulator>
 
 	<emulator>
@@ -265,6 +343,12 @@
 	</emulator>
 
 	<emulator>
+		<name>minivmac_libretro</name>
+		<label>RetroArch (minivmac)</label>
+		<core>minivmac</core>
+	</emulator>
+
+	<emulator>
 		<name>mupen64plus_next_libretro</name>
 		<label>RetroArch (mupen64plus_next)</label>
 		<core>mupen64plus_next_gles3</core>
@@ -280,6 +364,12 @@
 		<name>nestopia_libretro</name>
 		<label>RetroArch (nestopia)</label>
 		<core>nestopia</core>
+	</emulator>
+
+	<emulator>
+		<name>np2kai_libretro</name>
+		<label>RetroArch (np2kai)</label>
+		<core>np2kai</core>
 	</emulator>
 
 	<emulator>
@@ -367,6 +457,18 @@
 	</emulator>
 
 	<emulator>
+		<name>px68k_libretro</name>
+		<label>RetroArch (px68k)</label>
+		<core>px68k</core>
+	</emulator>
+
+	<emulator>
+		<name>quasi88_libretro</name>
+		<label>RetroArch (quasi88)</label>
+		<core>quasi88</core>
+	</emulator>
+
+	<emulator>
 		<name>same_cdi_libretro</name>
 		<label>RetroArch (same_cdi)</label>
 		<core>same_cdi</core>
@@ -409,6 +511,12 @@
 	</emulator>
 
 	<emulator>
+		<name>supermodel_libretro</name>
+		<label>RetroArch (supermodel)</label>
+		<core>supermodel</core>
+	</emulator>
+
+	<emulator>
 		<name>swanstation_libretro</name>
 		<label>RetroArch (swanstation)</label>
 		<core>swanstation</core>
@@ -418,6 +526,12 @@
 		<name>tgbdual_libretro</name>
 		<label>RetroArch (tgbdual)</label>
 		<core>tgbdual</core>
+	</emulator>
+
+	<emulator>
+		<name>theodore_libretro</name>
+		<label>RetroArch (theodore)</label>
+		<core>theodore</core>
 	</emulator>
 
 	<emulator>
@@ -439,9 +553,57 @@
 	</emulator>
 
 	<emulator>
+		<name>vice_x128_libretro</name>
+		<label>RetroArch (vice_x128)</label>
+		<core>vice_x128</core>
+	</emulator>
+
+	<emulator>
+		<name>vice_x64_libretro</name>
+		<label>RetroArch (vice_x64)</label>
+		<core>vice_x64</core>
+	</emulator>
+
+	<emulator>
+		<name>vice_x64sc_libretro</name>
+		<label>RetroArch (vice_x64sc)</label>
+		<core>vice_x64sc</core>
+	</emulator>
+
+	<emulator>
+		<name>vice_xpet_libretro</name>
+		<label>RetroArch (vice_xpet)</label>
+		<core>vice_xpet</core>
+	</emulator>
+
+	<emulator>
+		<name>vice_xplus4_libretro</name>
+		<label>RetroArch (vice_xplus4)</label>
+		<core>vice_xplus4</core>
+	</emulator>
+
+	<emulator>
+		<name>vice_xscpu64_libretro</name>
+		<label>RetroArch (vice_xscpu64)</label>
+		<core>vice_xscpu64</core>
+	</emulator>
+
+	<emulator>
+		<name>vice_xvic_libretro</name>
+		<label>RetroArch (vice_xvic)</label>
+		<core>vice_xvic</core>
+	</emulator>
+
+	<emulator>
 		<name>virtualjaguar_libretro</name>
 		<label>RetroArch (virtualjaguar)</label>
 		<core>virtualjaguar</core>
+	</emulator>
+
+	<emulator>
+		<name>x1_libretro</name>
+		<label>RetroArch (x1)</label>
+		<core>x1</core>
 	</emulator>
 
 	<emulator>
@@ -487,6 +649,12 @@
 	</emulator>
 
 	<emulator>
+		<name>drastic</name>
+		<label>DraStic</label>
+		<command>android-am start -n com.dsemu.drastic/.DraSticActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+
+	<emulator>
 		<name>joey64</name>
 		<label>Joey64</label>
 		<command>android-am start -n com.joeysretro.joey64/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
@@ -520,6 +688,20 @@
 		<name>vita3k</name>
 		<label>Vita3K</label>
 		<command>android-am start -n org.vita3k.emulator/.Emulator --esa AppStartParameters -r,%TITLEID% ;; android-am start -n org.vita3k.emulator.ikhoeyZX/org.vita3k.emulator.Emulator --esa AppStartParameters -r,%TITLEID%</command>
+	</emulator>
+
+	<!-- The first is the fork that starts a game that it has already without asking -->
+	<emulator>
+		<name>j2me-loader</name>
+		<label>JL-Mod / J2ME Loader</label>
+		<command>android-am start -n ru.woesss.j2meloader/ru.playsoftware.j2meloader.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI% ;; android-am start -n ru.playsoftware.j2meloader/.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+
+	<!-- It starts the games that are installed in it: the .json is its launch file -->
+	<emulator>
+		<name>eka2l1</name>
+		<label>EKA2L1</label>
+		<command>android-am start -n com.github.eka2l1/.emu.EmulatorActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
 	</emulator>
 
 	<emulator>

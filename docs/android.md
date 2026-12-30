@@ -17,13 +17,16 @@ All of this is later in *General settings > Permissions and folders*. The update
 The folder has a folder for each system, with the names that Batocera uses: `snes`, `megadrive`, `psx`...
 
 The emulators are apps, and you install them. Retrostation knows RetroArch, PPSSPP, Dolphin, Flycast, Redream, Azahar,
-melonDS, Joey64, Mupen64Plus FZ, NetherSX2, ARMSX2, aPS3e, Eden, Cemu, Vita3K and the forks of Winlator. *Game settings >
-Consoles and emulators* says which one plays each system, and changes it.
+melonDS, DraStic, Joey64, NetherSX2, ARMSX2, aPS3e, Eden, Cemu, Vita3K, ScummVM, JL-Mod, J2ME Loader, EKA2L1 and the
+forks of Winlator. *Game settings > Consoles and emulators* says which one plays each system, and changes it.
 
 - **RetroArch's cores** are downloaded in RetroArch itself. Retrostation cannot know which ones it has.
 - **PS Vita:** the game has to be installed in Vita3K. The file only says which one it is, by its name:
   `Game [PCSE00000].psvita`.
 - **Windows:** the games are the shortcuts (`.desktop`) that Winlator Cmod or WinNative export for a frontend.
+- **N-Gage and Symbian:** the game has to be installed in EKA2L1. Hold it there, choose *Create launch file*, and save the
+  `.json` in `ngage` or `symbian`.
+- **J2ME:** the `.jar` is installed in the emulator the first time. JL-Mod starts it by itself after that; J2ME Loader asks.
 
 The other apps of the device are in the drawer of Home, and any of them can be a tile, as well as Android's widgets.
 
@@ -133,7 +136,5 @@ a phone, and RomM.
 
 How each emulator is started was taken from [ES-DE](https://gitlab.com/es-de/emulationstation-de) (MIT license).
 
-The consoles of `config/systems.xml` were taken from the definitions of retrobox-core, without the ones that are not a
-console: the arcade boards, the computers, Windows and the systems of Android itself (which have their own page: the
-apps, and the ones that are marked as games). ScummVM is one of them (the core of RetroArch plays its games, and the app of
-ScummVM is its other emulator: it is told the game with `%ROMTARGET%`).
+The consoles of `config/systems.xml` were taken from the definitions of retrobox-core, without the ports, the game engines
+(except for ScummVM) and the systems of Android itself, which have their own page. J2ME, N-Gage and Symbian are only here.
