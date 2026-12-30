@@ -351,6 +351,24 @@ namespace AndroidEmulators
 		return SystemsConfigFiles::version();
 	}
 
+	// What was played until now is added, and the emulator is ended (or asked to, without root). False if it is known that it is not
+	static bool askToClose()
+	{
+		if (sSession.usage)
+			refresh();
+
+		const std::string package = sSession.package;
+		if (package.empty())
+			return true;
+
+		LOG(LogInfo) << "AndroidEmulators: closing " << package << ", the game is over: " << sSession.path;
+		if (canClose())
+			return AndroidBridge::run("android-stop " + package) == 0;
+
+		AndroidBridge::run("android-kill " + package);
+		return true;
+	}
+
 	// What both kinds of game have in common: the one that is open is closed, the chain of commands is run and the
 	// session of the new one starts. "label" is what the person is told when it cannot be started.
 	static bool begin(FileData* source, const std::string& chain, const std::string& label, std::string& error)
@@ -359,7 +377,7 @@ namespace AndroidEmulators
 		if (sSession.active)
 		{
 			LOG(LogInfo) << "AndroidEmulators: a game is open, it is asked to close before the next one starts";
-			close();
+			askToClose();
 		}
 
 		const long long launchedMillis = nowMillis(); // (what the emulator does from here on is of this game)
@@ -629,27 +647,13 @@ namespace AndroidEmulators
 		if (!sSession.active)
 			return false;
 
-		const std::string package = sSession.package;
+		const std::string package = sSession.package; // (the session may end as what was played is added)
+		if (!askToClose())
+			return false;
 
-		// What was played until now counts
-		if (sSession.usage)
-			refresh();
-
-		if (!package.empty())
-		{
-			LOG(LogInfo) << "AndroidEmulators: closing " << package << ", the game is over: " << sSession.path;
-			if (canClose())
-			{
-				if (AndroidBridge::run("android-stop " + package) != 0)
-					return false;
-			}
-			else
-			{
-				AndroidBridge::run("android-kill " + package);
-				if (canSee() && AndroidBridge::run("android-alive " + package) == 0)
-					return false;
-			}
-		}
+		// Without root the system may not have done it
+		if (!canClose() && canSee() && AndroidBridge::run("android-alive " + package) == 0)
+			return false;
 
 		endSession();
 		return true;

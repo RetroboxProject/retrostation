@@ -19,6 +19,8 @@ object RunningApps {
 
     /** The task of the game that was started, once it is seen, and its package: the emulator may be opened again without the game. */
     private var game: Pair<String, Int>? = null
+    @Volatile
+    private var games = 0 // how many were started: what was asked before the last one says nothing of it
 
     fun canSee(context: Context): Boolean =
         listOf(Manifest.permission.DUMP, Manifest.permission.PACKAGE_USAGE_STATS).all {
@@ -29,19 +31,24 @@ object RunningApps {
     @Synchronized
     fun forgetGame() {
         game = null
+        games++
     }
 
     /** The task of the game that was started in [packageName], [CLOSED] when it is not there, or null when the system does not say. */
-    @Synchronized
     fun taskOf(packageName: String): Int? {
-        val open = openTasks(packageName) ?: return null
-        val known = game?.takeIf { it.first == packageName }?.second ?: open.firstOrNull() ?: return CLOSED
-        game = packageName to known
-        return if (known in open) known else CLOSED
+        val asked = games
+        val open = openTasks(packageName) ?: return null // (it takes a moment, and a game that starts does not wait for it)
+        synchronized(this) {
+            if (asked != games) return null
+            val known = game?.takeIf { it.first == packageName }?.second ?: open.firstOrNull() ?: return CLOSED
+            game = packageName to known
+            return if (known in open) known else CLOSED
+        }
     }
 
+    /** (of all the apps: with "-p" and the package the system asks the app too, and waits seconds for one that is asleep behind) */
     private fun openTasks(packageName: String): List<Int>? = try {
-        val process = ProcessBuilder("dumpsys", "activity", "-p", packageName, "activities").redirectErrorStream(true).start()
+        val process = ProcessBuilder("dumpsys", "activity", "activities").redirectErrorStream(true).start()
         process.inputStream.bufferedReader().useLines { openTasks(it, packageName) }
     } catch (e: IOException) {
         Log.e(TAG, "What is open cannot be read", e)
