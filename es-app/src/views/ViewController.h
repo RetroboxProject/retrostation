@@ -225,6 +225,7 @@ private:
 	void updateTabs();
 	void showLibrary();
 	void settleLibrary();
+	Vector3f libraryPosition() const;
 	void makeLibrary();
 	void warmLibrary(const Transform4x4f& parentTrans);
 	static SystemData* startSystem();

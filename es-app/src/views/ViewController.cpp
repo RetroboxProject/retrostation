@@ -690,6 +690,12 @@ void ViewController::settleLibrary()
 	mFadeOpacity = 0;
 }
 
+// Where the camera of the library looks (there is no view of it when there are no games, and an app can still be started)
+Vector3f ViewController::libraryPosition() const
+{
+	return mCurrentView != nullptr ? mCurrentView->getPosition() : Vector3f::Zero();
+}
+
 // The library goes back to its first screen (the systems it has changed) behind what is in front, which stays
 void ViewController::restartLibrary()
 {
@@ -1185,8 +1191,8 @@ void ViewController::onGameSessionFinished(FileData* game, bool reshow)
 	GuiComponent::isLaunchTransitionRunning = false;
 	mLockInput = false;
 
-	if (mCurrentView && reshow)
-		mCurrentView->onShow();
+	if (reshow)
+		onShow();
 
 	if (game != nullptr)
 		onFileChanged(game, FILE_METADATA_CHANGED);
@@ -1211,8 +1217,7 @@ void ViewController::finishLaunchTransition(FileData* game, bool reloadGames, La
 		mWindow->releaseBlack();
 		GuiComponent::isLaunchTransitionRunning = false;
 		mLockInput = false;
-		if (mCurrentView)
-			mCurrentView->onShow();
+		onShow();
 	}
 	else
 	{
@@ -1275,7 +1280,7 @@ bool ViewController::hasMissingBios(FileData* game)
 void ViewController::promptMissingBios(FileData* game, LaunchGameOptions options, Vector3f center, Vector2f targetSize)
 {
 	// Reset local coordinates before retrying the launch.
-	center -= mCurrentView->getPosition();
+	center -= libraryPosition();
 
 	mWindow->pushGui(new GuiMsgBox(mWindow, _("Warning: the system has missing BIOS file(s) and the game may not work correctly.\nDo you want to launch it anyway?"),
 		_("YES"), [this, game, options, center, targetSize] { launch(game, options, center, targetSize, false); },
@@ -1472,9 +1477,9 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	makeLibrary(); // (a tile of Home can be started before the library was ever in front)
 
 	Transform4x4f origCamera = mCamera;
-	origCamera.translation() = -mCurrentView->getPosition();
+	origCamera.translation() = -libraryPosition();
 
-	center += mCurrentView->getPosition();
+	center += libraryPosition();
 
 	// Ask before starting the transition; accepting then launches it exactly once.
 	if (allowCheckLaunchOptions && hasMissingBios(game))
@@ -1969,25 +1974,16 @@ void ViewController::update(int deltaTime)
 	AndroidApps::update();
 #endif
 
-	if (mCurrentView)
-		mCurrentView->update(deltaTime);
-
-	if (mTab != TAB_LIBRARY)
-	{
-		auto view = getTabView(mTab);
-		if (view)
-			view->update(deltaTime);
-	}
+	// only what is seen moves (the library behind another section stays as it was left)
+	if (auto view = getTabView(mTab))
+		view->update(deltaTime);
 
 	if (mTabAnimating)
 	{
 		// the one that goes out keeps moving while it does
-		if (mFromTab != TAB_LIBRARY && mFromTab != mTab)
-		{
-			auto view = getTabView(mFromTab);
-			if (view)
+		if (mFromTab != mTab)
+			if (auto view = getTabView(mFromTab))
 				view->update(deltaTime);
-		}
 
 		// (the time that has gone)
 		mTabProgress += std::min(deltaTime, SECTION_FRAME_MAX);
@@ -2461,9 +2457,10 @@ void ViewController::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 }
 
 
+// (behind another section the library stays hidden, or it would play its music and its videos there)
 void ViewController::onShow()
 {
-	if (mCurrentView)
+	if (mTab == TAB_LIBRARY && mCurrentView)
 		mCurrentView->onShow();
 }
 
