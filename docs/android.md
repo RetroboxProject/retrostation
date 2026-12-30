@@ -35,6 +35,13 @@ The other apps of the device are in the drawer of Home, and any of them can be a
 ## The optional permissions
 
 - **Usage access** counts how long you play each game. Without it, what counts is the time that Retrostation is behind.
+- **See what is open** knows when a game is open, and Home shows it to resume it. It does not need root, but Android has no
+  screen to give it: connect the device to a computer with adb and run this once (it stays until the app is uninstalled).
+  It needs the usage access too.
+
+  ```bash
+  adb shell pm grant org.retrobox.retrostation android.permission.DUMP
+  ```
 - **Root mode**, for the devices that have root, knows when a game is open: Home shows it, and it can be resumed or
   closed from there, as in Linux. Without it, a game is started and forgotten.
 - **Power menu**, to turn the device off or restart it from Home. Android calls it an accessibility service.
@@ -103,15 +110,15 @@ is in Kotlin:
 | `Bridge.kt` | What C++ calls. Its other side is `es-core/src/platform/android/AndroidBridge.cpp` |
 | `AppCatalog.kt`, `WidgetHost.kt` | The installed apps with their icons, and the widgets |
 | `IntentLauncher.kt` | Starts apps and emulators |
-| `RomProvider.kt` | Gives an emulator access to one game, when it cannot read the folder |
-| `UsageAccess.kt`, `RootShell.kt` | When an emulator is in front, and which one is open |
+| `RomProvider.kt`, `RomDocuments.kt` | Give an emulator access to one game, when it cannot read the folder: as an address, or as a document |
+| `UsageAccess.kt`, `RunningApps.kt`, `RootShell.kt` | When an emulator is in front, and which one is open |
 | `KeepAliveService.kt` | The notification that keeps it in memory |
 | `ResourceInstaller.kt` | Unpacks the pictures, sounds and fonts of the APK |
 | `Storage.kt` | The folders of the app: the private one of the settings, and `retrostation` in the storage |
 
 **The systems and the emulators** are the ones of [`config/`](../config/README.md): `systems.xml` has one entry for each
 console, with the name of its folder in Batocera, and `emulators.xml` one for each emulator, with the command that starts
-it (an `am start` line, with `%ROM%`, `%ROMURI%`, `%TITLEID%`, `%ROMTARGET%` and `%SYSTEM%`, and the alternatives of the 32 and 64 bit
+it (an `am start` line, with `%ROM%`, `%ROMURI%`, `%ROMDOCUMENT%`, `%TITLEID%`, `%ROMTARGET%` and `%SYSTEM%`, and the alternatives of the 32 and 64 bit
 builds separated by ` ;; `). There is no emulator and core: each libretro core is an emulator of its own, with the name of
 the core (`snes9x_libretro`). The list of systems of the frontend (`es_systems.cfg`) is made from them at the start
 (`RomsFolder.cpp`), with the emulators of each console and its default first.
@@ -129,7 +136,7 @@ The desktop build still makes `es_systems.cfg` from the systems of retrobox-core
 `resources/systems_db.xml` is (`tools/make_systems_db.py` writes it); on Android there is no retrobox-core, and the
 files of `config/` are what says what a system is.
 
-**With root**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. An emulator
+**With root, or the permission to see what is open**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. With root, an emulator
 that was already open is closed before it gets another game, because RetroArch hangs if not. The open game is written in
 `android_session.txt`, in case Android closes Retrostation meanwhile.
 

@@ -828,13 +828,6 @@ msgstr ""
 "Zein joko dagoen irekita jakiteko, eta hari berriro ekiteko edo ixteko. "
 "Hasierako pantaila hurrengo abiaraztean aldatzen da"
 
-msgid ""
-"This device has no root access. It is not needed, but the open games cannot "
-"be resumed nor closed from here"
-msgstr ""
-"Gailu honek ez du root sarbiderik. Ez da beharrezkoa, baina irekitako jokoei "
-"ezin zaie hemendik berriro ekin, ezta itxi ere"
-
 msgid "FOLDERS"
 msgstr "KARPETAK"
 
@@ -6575,3 +6568,15 @@ msgstr "Instalatuta dagoen %s beste denda batetik dator, beraz ezin da hemendik 
 
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Ireki eta deskargatu zure jokoen nukleoak: Main menu > Online updater > Core downloader"
+
+msgid "SEE WHAT IS OPEN"
+msgstr "IREKITA DAGOENA IKUSI"
+
+msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgstr "Zein joko dagoen irekita jakiteko eta berrekiteko, root gabe. Ordenagailu batetik ematen da, eta erabilera-datuetarako sarbidea ere behar du"
+
+msgid "Connect the device to a computer with adb and run this there, only once:"
+msgstr "Konektatu gailua adb duen ordenagailu batera eta exekutatu hau bertan, behin bakarrik:"
+
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "Gailu honek ez du root sarbiderik. Ez da beharrezkoa: irekita dauden jokoak hemendik ixteko bakarrik balio du"

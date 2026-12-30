@@ -258,11 +258,26 @@ namespace
 	// How long a launch waits for the answer of the root manager
 	const int ROOT_WAIT_MILLIS = 3000;
 
-	// The emulators are seen with root, or they will be as soon as the root manager answers: it is their processes that say
+	// The permission to see what is open, without root (it can be given at any time)
+	bool runningGiven()
+	{
+		static time_t checkedAt = 0;
+		static bool given = false;
+
+		const time_t now = time(nullptr);
+		if (difftime(now, checkedAt) >= CHECK_EVERY_SECONDS)
+		{
+			checkedAt = now;
+			given = AndroidBridge::run("android-permission running") == 0;
+		}
+		return given;
+	}
+
+	// The emulators are seen, or they will be as soon as the root manager answers: it is their processes that say
 	// whether the game is over (see probeProcess), and nothing else
 	bool followsProcesses()
 	{
-		return AndroidEmulators::canClose() || (Settings::getInstance()->getBool("AndroidRootMode") && sRoot.load() == ROOT_ASKING);
+		return AndroidEmulators::canSee() || (Settings::getInstance()->getBool("AndroidRootMode") && sRoot.load() == ROOT_ASKING);
 	}
 
 	void endSession()
@@ -340,10 +355,10 @@ namespace AndroidEmulators
 	// session of the new one starts. "label" is what the person is told when it cannot be started.
 	static bool begin(FileData* source, const std::string& chain, const std::string& label, std::string& error)
 	{
-		// Another game is open: it is closed first (what was played is added)
+		// Another game is open: it is closed first, if it can be (what was played is added)
 		if (sSession.active)
 		{
-			LOG(LogInfo) << "AndroidEmulators: a game is open, it is closed before the next one starts";
+			LOG(LogInfo) << "AndroidEmulators: a game is open, it is asked to close before the next one starts";
 			close();
 		}
 
@@ -549,11 +564,11 @@ namespace AndroidEmulators
 		addPlayTime(session, seconds, start, end);
 	}
 
-	// With root the emulator can be seen: its process is asked for every few seconds (off the main thread: "su"
+	// When the emulator can be seen its process is asked for every few seconds (off the main thread: it
 	// takes a moment). When it is gone the game is over, whatever the way it was closed.
 	void probeProcess()
 	{
-		if (!sSession.active || sSession.package.empty() || !canClose())
+		if (!sSession.active || sSession.package.empty() || !canSee())
 			return;
 
 		// The answer of the last probe
@@ -622,14 +637,26 @@ namespace AndroidEmulators
 		if (!package.empty())
 		{
 			LOG(LogInfo) << "AndroidEmulators: closing " << package << ", the game is over: " << sSession.path;
-			if (!canClose())
+			if (canClose())
+			{
+				if (AndroidBridge::run("android-stop " + package) != 0)
+					return false;
+			}
+			else
+			{
 				AndroidBridge::run("android-kill " + package);
-			else if (AndroidBridge::run("android-stop " + package) != 0)
-				return false;
+				if (canSee() && AndroidBridge::run("android-alive " + package) == 0)
+					return false;
+			}
 		}
 
 		endSession();
 		return true;
+	}
+
+	bool canSee()
+	{
+		return canClose() || runningGiven();
 	}
 
 	bool canClose()
@@ -661,7 +688,7 @@ namespace AndroidEmulators
 
 	bool isOpen()
 	{
-		return sSession.active && sSession.confirmed && canClose();
+		return sSession.active && sSession.confirmed && canSee();
 	}
 
 	bool current(std::string& systemName, std::string& path)
@@ -701,7 +728,7 @@ namespace AndroidEmulators
 
 	void restore()
 	{
-		const bool root = followsProcesses(); // (root is asked for now: the answer is there for the first launch)
+		const bool seen = followsProcesses(); // (root is asked for now: the answer is there for the first launch)
 
 		std::ifstream in(sessionFile());
 		if (!in)
@@ -717,7 +744,7 @@ namespace AndroidEmulators
 		in.close();
 
 		session.usage = AndroidBridge::hasUsageAccess();
-		if (!complete || (!root && (!session.usage || nowMillis() - session.launchedMillis > RESTORE_MAX_AGE_MILLIS)))
+		if (!complete || (!seen && (!session.usage || nowMillis() - session.launchedMillis > RESTORE_MAX_AGE_MILLIS)))
 		{
 			LOG(LogInfo) << "AndroidEmulators: the game that was open is not picked up again: " << session.path;
 			endSession();

@@ -834,13 +834,6 @@ msgstr ""
 "Om te weten welk spel open is, het te hervatten en te sluiten. Het "
 "startscherm verandert bij de volgende start"
 
-msgid ""
-"This device has no root access. It is not needed, but the open games cannot "
-"be resumed nor closed from here"
-msgstr ""
-"Dit apparaat heeft geen roottoegang. Het is niet nodig, maar geopende "
-"spellen kunnen hier niet worden hervat of gesloten"
-
 msgid "FOLDERS"
 msgstr "MAPPEN"
 
@@ -6254,3 +6247,15 @@ msgstr "De geïnstalleerde %s komt uit een andere winkel en kan hier niet worden
 
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Open het en download de cores van je spellen: Hoofdmenu > Online updater > Core-downloader"
+
+msgid "SEE WHAT IS OPEN"
+msgstr "ZIEN WAT ER OPEN IS"
+
+msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgstr "Om te weten welk spel open is en het te hervatten, zonder root. Je geeft het vanaf een computer, en de toegang tot gebruiksgegevens is ook nodig"
+
+msgid "Connect the device to a computer with adb and run this there, only once:"
+msgstr "Verbind het apparaat met een computer met adb en voer dit daar één keer uit:"
+
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "Dit apparaat heeft geen roottoegang. Dat is niet nodig: het dient alleen om open spellen van hieruit te sluiten"

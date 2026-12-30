@@ -829,13 +829,6 @@ msgstr ""
 "Чтобы знать, какая игра открыта, возвращаться в неё и закрывать её. Главный "
 "экран изменится при следующем запуске"
 
-msgid ""
-"This device has no root access. It is not needed, but the open games cannot "
-"be resumed nor closed from here"
-msgstr ""
-"На этом устройстве нет root-доступа. Он не обязателен, но отсюда нельзя "
-"вернуться в открытую игру или закрыть её"
-
 msgid "FOLDERS"
 msgstr "ПАПКИ"
 
@@ -7262,3 +7255,15 @@ msgstr "Установленный %s взят из другого магази�
 
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Открой его и скачай ядра для своих игр: Главное меню > Онлайн-обновления > Загрузчик ядер"
+
+msgid "SEE WHAT IS OPEN"
+msgstr "ВИДЕТЬ, ЧТО ОТКРЫТО"
+
+msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgstr "Чтобы знать, какая игра открыта, и возвращаться к ней без root. Выдаётся с компьютера, и нужен также доступ к истории использования"
+
+msgid "Connect the device to a computer with adb and run this there, only once:"
+msgstr "Подключи устройство к компьютеру с adb и выполни на нём эту команду, один раз:"
+
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "На этом устройстве нет root-доступа. Он не обязателен: он нужен только для того, чтобы закрывать отсюда открытые игры"

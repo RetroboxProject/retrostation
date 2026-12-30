@@ -829,13 +829,6 @@ msgstr ""
 "Aby wiedzieć, która gra jest otwarta, wznawiać ją i zamykać. Ekran główny "
 "zmieni się przy następnym uruchomieniu"
 
-msgid ""
-"This device has no root access. It is not needed, but the open games cannot "
-"be resumed nor closed from here"
-msgstr ""
-"To urządzenie nie ma dostępu root. Nie jest potrzebny, ale otwartych gier "
-"nie można stąd wznowić ani zamknąć"
-
 msgid "FOLDERS"
 msgstr "FOLDERY"
 
@@ -6553,3 +6546,15 @@ msgstr "Zainstalowany %s pochodzi z innego sklepu, więc nie można go stąd zak
 
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Otwórz go i pobierz rdzenie do swoich gier: Menu główne > Aktualizator online > Pobieranie rdzenia"
+
+msgid "SEE WHAT IS OPEN"
+msgstr "PODGLĄD OTWARTYCH APLIKACJI"
+
+msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgstr "Aby wiedzieć, która gra jest otwarta, i ją wznowić, bez roota. Nadaje się je z komputera i wymaga też dostępu do danych o użyciu"
+
+msgid "Connect the device to a computer with adb and run this there, only once:"
+msgstr "Podłącz urządzenie do komputera z adb i uruchom na nim to polecenie, tylko raz:"
+
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "To urządzenie nie ma dostępu root. Nie jest on potrzebny: służy tylko do zamykania stąd otwartych gier"

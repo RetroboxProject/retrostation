@@ -435,16 +435,25 @@ bool GameSession::homeModeFor(FileData* game)
 bool GameSession::canMinimize()
 {
 #ifdef __ANDROID__
-	return Settings::getInstance()->getBool("AndroidRootMode");
+	return AndroidEmulators::canSee();
 #else
 	return homeModeEnabled();
+#endif
+}
+
+bool GameSession::canClose()
+{
+#ifdef __ANDROID__
+	return AndroidEmulators::canClose();
+#else
+	return true;
 #endif
 }
 
 bool GameSession::isActive()
 {
 #ifdef __ANDROID__
-	// (with root, the game of the emulator that is open: what shows it - Now playing - wants that)
+	// (the game of the emulator that is open, if it is seen: what shows it - Now playing - wants that)
 	if (AndroidEmulators::isOpen())
 		return true;
 #endif
@@ -963,6 +972,7 @@ void GameSession::shutdown(Window* window)
 bool GameSession::homeModeEnabled() { return false; }
 bool GameSession::homeModeFor(FileData*) { return false; }
 bool GameSession::canMinimize() { return false; }
+bool GameSession::canClose() { return true; }
 bool GameSession::isActive() { return false; }
 bool GameSession::isProcessSession() { return false; }
 bool GameSession::isRunningGame(FileData*) { return false; }

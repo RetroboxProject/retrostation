@@ -1,10 +1,12 @@
 package org.retrobox.retrostation
 
+import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
 import android.provider.Settings
@@ -17,6 +19,7 @@ import android.util.Log
  *   home      to be the home app
  *   power     the accessibility service of the power menu
  *   usage     the usage access (how long the emulators are in front)
+ *   running   to see the apps that are open (see RunningApps). It has no screen: it is given with adb
  *   updates   to install the updates of the app
  *   info      (only to open) the info of the app, where Android has what it restricts
  */
@@ -28,6 +31,8 @@ object Permissions {
         "home" -> HomeApp.isDefault(context)
         "power" -> isPowerMenuOn(context)
         "usage" -> UsageAccess.hasAccess(context)
+        "running" -> UsageAccess.hasAccess(context) &&
+            context.checkSelfPermission(Manifest.permission.DUMP) == PackageManager.PERMISSION_GRANTED
         "updates" -> context.packageManager.canRequestPackageInstalls()
         else -> false
     }

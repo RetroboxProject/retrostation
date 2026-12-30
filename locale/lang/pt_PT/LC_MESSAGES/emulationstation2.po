@@ -828,13 +828,6 @@ msgstr ""
 "Para saber que jogo está aberto, retomá-lo e fechá-lo. O ecrã inicial muda "
 "no próximo arranque"
 
-msgid ""
-"This device has no root access. It is not needed, but the open games cannot "
-"be resumed nor closed from here"
-msgstr ""
-"Este dispositivo não tem acesso root. Não é necessário, mas os jogos abertos "
-"não podem ser retomados nem fechados a partir daqui"
-
 msgid "FOLDERS"
 msgstr "PASTAS"
 
@@ -6247,3 +6240,15 @@ msgstr "O %s que tens instalado vem de outra loja, por isso não pode ser atuali
 
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Abre-o e transfere os núcleos dos teus jogos: Menu principal > Atualizador online > Transferidor de núcleos"
+
+msgid "SEE WHAT IS OPEN"
+msgstr "VER O QUE ESTÁ ABERTO"
+
+msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgstr "Para saber que jogo está aberto e retomá-lo, sem root. Dá-se a partir de um computador, e precisa também do acesso aos dados de utilização"
+
+msgid "Connect the device to a computer with adb and run this there, only once:"
+msgstr "Liga o dispositivo a um computador com adb e executa isto nele, uma só vez:"
+
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "Este dispositivo não tem acesso root. Não é necessário: serve apenas para fechar daqui os jogos abertos"

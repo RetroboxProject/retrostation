@@ -1313,7 +1313,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		return;
 
 	// The active session must finish before another launch starts.
-	if (game != nullptr && GameSession::isActive())
+	if (game != nullptr && GameSession::isActive() && GameSession::canClose())
 	{
 		askToReplaceRunningGame(game, options, center, targetSize, allowCheckLaunchOptions);
 		return;

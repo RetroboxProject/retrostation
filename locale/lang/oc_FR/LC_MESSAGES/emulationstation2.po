@@ -818,11 +818,6 @@ msgid ""
 "follows on the next start"
 msgstr ""
 
-msgid ""
-"This device has no root access. It is not needed, but the open games cannot "
-"be resumed nor closed from here"
-msgstr ""
-
 msgid "FOLDERS"
 msgstr ""
 
@@ -6052,3 +6047,15 @@ msgstr[1] "Fa %d segondas"
 
 #~ msgid "UNINSTALL BEZELS"
 #~ msgstr "DESINSTALLAR BEZELS"
+
+msgid "SEE WHAT IS OPEN"
+msgstr ""
+
+msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgstr ""
+
+msgid "Connect the device to a computer with adb and run this there, only once:"
+msgstr ""
+
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr ""

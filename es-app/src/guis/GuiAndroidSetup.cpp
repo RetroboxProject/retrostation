@@ -45,6 +45,7 @@ namespace
 			{ "home", _("HOME APP"), _("The home button of the device comes back here, from any emulator") },
 			{ "power", _("POWER MENU"), _("The power button of the dock shows the power menu of Android. It is in the accessibility settings") },
 			{ "usage", _("USAGE ACCESS"), _("To know how long each game was played") },
+			{ "running", _("SEE WHAT IS OPEN"), _("To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too") },
 			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
 		};
 	}
@@ -56,6 +57,13 @@ namespace
 
 	void askFor(Window* window, const std::string& permission)
 	{
+		if (permission == "running") // (Android has no screen for it)
+		{
+			window->pushGui(new GuiMsgBox(window, _("Connect the device to a computer with adb and run this there, only once:") +
+				"\n\nadb shell pm grant org.retrobox.retrostation android.permission.DUMP", _("OK"), nullptr, ICON_INFORMATION));
+			return;
+		}
+
 		if (AndroidBridge::run("android-permission " + permission + " ask") != 0)
 			window->pushGui(new GuiMsgBox(window, _("THE SETTINGS OF THE SYSTEM COULD NOT BE OPENED"), _("OK"), nullptr, ICON_ERROR));
 	}
@@ -89,7 +97,7 @@ namespace
 
 		Settings::getInstance()->saveFile();
 		AndroidEmulators::rootModeChanged();
-		HomeView::invalidate(true); // (the tile of what is open is only there with root)
+		HomeView::invalidate(true); // (the tile of what is open is only there if it is seen)
 	}
 
 	void toggleRootMode(Window* window)
@@ -259,7 +267,7 @@ void GuiAndroidSetup::fill()
 		addRow(_("ROOT MODE"), _("To know which game is open, to resume it and to close it. The home screen follows on the next start"),
 			std::make_shared<SwitchComponent>(window, Settings::getInstance()->getBool("AndroidRootMode")), [window] { toggleRootMode(window); });
 	else
-		addRow(_("ROOT MODE"), _("This device has no root access. It is not needed, but the open games cannot be resumed nor closed from here"), nullptr, nullptr);
+		addRow(_("ROOT MODE"), _("This device has no root access. It is not needed: it is only to close the open games from here"), nullptr, nullptr);
 
 	mMenu.addGroup(_("FOLDERS"));
 

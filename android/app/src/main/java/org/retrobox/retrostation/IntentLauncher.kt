@@ -296,13 +296,16 @@ class IntentLauncher(private val context: Context) {
     }
 
     /**
-     * The task in which an app is open, the one used last (as root); [CLOSED] when it is not, null when it cannot be known.
+     * The task in which an app is open, the one used last; CLOSED when it is not, null when it cannot be known.
      *
      * It is open when it has a process and a task. A process alone is one that Android keeps for a while after the app was
      * closed, and a task alone is one whose app was ended. The process may have a name of its own ("package:something").
-     * "am stack list" has a line for each task, as "taskId=12: package/.Activity bounds=..."
      */
-    private fun openTaskOf(packageName: String): Int? {
+    private fun openTaskOf(packageName: String): Int? =
+        if (Permissions.given(context, "running")) RunningApps.taskOf(packageName) else openTaskAsRoot(packageName)
+
+    /** "am stack list" has a line for each task, as "taskId=12: package/.Activity bounds=..." */
+    private fun openTaskAsRoot(packageName: String): Int? {
         val output = asRoot(packageName) { "if ${hasProcess(it)}; then am stack list; else echo $NO_PROCESS; fi" }?.second ?: return null
         if (output.contains(NO_PROCESS)) {
             return CLOSED
@@ -460,7 +463,7 @@ class IntentLauncher(private val context: Context) {
         const val CONFLICT = 6
 
         private const val TAG = "RetroStation"
-        private const val CLOSED = -1
+        private const val CLOSED = RunningApps.CLOSED
         private const val NO_PROCESS = "NO_PROCESS"
         private const val STOP_CHECKS = 40 // (some 3 seconds)
         private const val ROOT_TIMEOUT_SECONDS = 10L

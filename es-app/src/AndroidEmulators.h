@@ -49,31 +49,34 @@ namespace AndroidEmulators
 	//    game (and sent to RomM), now and each time this is called; the game stays open until the system says
 	//    that the emulator closed. A session under 10 seconds in front is a launch that did not work.
 	//  - Without it, the time away from this app is what counts (also from 10 seconds).
-	// With root (see canClose) the game is over when its emulator is not open. Without it, when the usage access says that the
+	// If the emulators are seen (see canSee) the game is over when its emulator is not open. If not, when the usage access says that the
 	// emulator closed, or here if there is none.
 	void onForeground();
 
 	// At the start of this app, once the games are loaded: a game that was open when it ended (the emulator is
 	// another app and goes on) is open again, and the time that the emulator was in front meanwhile is added.
-	// Only with the usage access or the root mode. It is also where root is asked for, if the mode is on.
+	// Only with the usage access or if the emulators are seen. It is also where root is asked for, if the mode is on.
 	void restore();
 
 	// Asks the system now and then while a game is open (with the usage access), so the end of the emulator
 	// is noticed while the frontend is in front. Called by the main loop.
 	void update();
 
-	// The root mode is on (the setting AndroidRootMode) and root was given. It is what makes an emulator something
-	// the frontend can follow: its process is seen (see update) and it can be ended for good. Otherwise the frontend
-	// starts the game and forgets it: nothing marks a game as open, there is no Now playing, and the next game is
-	// just started (the system ignores a request to end another app, so the process stays).
+	// The processes of the emulators are seen (see update): with root, or with the permission that adb gives (see
+	// RunningApps.kt). It is what makes an emulator something the frontend can follow. Otherwise it starts the game and
+	// forgets it: nothing marks a game as open and there is no Now playing.
+	bool canSee();
+
+	// The root mode is on (the setting AndroidRootMode) and root was given: an emulator can be ended for good. Without it the
+	// next game is just started (the system may ignore a request to end another app, so the process stays).
 	// Root is asked for the first time this is called with the mode on (the root manager asks the user).
 	bool canClose();
 
 	// The mode was switched: root is asked again
 	void rootModeChanged();
 
-	// With root: the game that was started has an emulator with a process (the same game, whichever it is, and which:
-	// the name of its system and its path). Without root nothing is open as far as the frontend knows.
+	// If the emulators are seen: the game that was started has an emulator with a process (the same game, whichever it is, and
+	// which: the name of its system and its path). If not, nothing is open as far as the frontend knows.
 	bool isRunning(FileData* game);
 	bool isOpen();
 	bool current(std::string& systemName, std::string& path);
