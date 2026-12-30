@@ -152,6 +152,7 @@ namespace
 	const long long EVENT_PAUSED = 2;
 	const long long EVENT_STOPPED = 23;
 	const long long EVENT_DESTROYED = 24; // not in the public list of constants
+	const long long EVENT_SHUTDOWN = 26; // of the device: nothing else says that what was in front ended (the battery was over)
 
 	long long nowMillis()
 	{
@@ -195,6 +196,13 @@ namespace
 					result.millis += time - resumedAt;
 				if (type == EVENT_DESTROYED)
 					alive.erase(activity);
+			}
+			else if (type == EVENT_SHUTDOWN)
+			{
+				if (!resumed.empty())
+					result.millis += time - resumedAt;
+				resumed.clear();
+				alive.clear();
 			}
 		}
 

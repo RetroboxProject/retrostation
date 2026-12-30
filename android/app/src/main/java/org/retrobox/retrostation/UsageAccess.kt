@@ -35,7 +35,7 @@ object UsageAccess {
     /**
      * What happened to the activities of [packageName] since [sinceMillis] (wall clock), oldest first, in
      * threes: the type of the event (the numbers of UsageEvents.Event, those that have no constant included),
-     * its time and which activity it was (a number for each one). Empty without the access.
+     * its time and which activity it was (a number for each one). The device being turned off is there too. Empty without the access.
      */
     fun events(context: Context, packageName: String, sinceMillis: Long): LongArray {
         if (!hasAccess(context)) {
@@ -50,7 +50,7 @@ object UsageAccess {
             val event = UsageEvents.Event()
             while (events.hasNextEvent()) {
                 events.getNextEvent(event)
-                if (event.packageName == packageName) {
+                if (event.packageName == packageName || event.eventType == UsageEvents.Event.DEVICE_SHUTDOWN) {
                     val activity = event.className ?: ""
                     if (activity !in activities) {
                         activities += activity
