@@ -50,6 +50,9 @@ object WidgetHost {
     /** A widget that changed, or was touched, is looked at fast for this long after. */
     private const val HOT_MS = 1500L
 
+    /** Home asks for the pictures all the time while it is seen: after this long without it, nobody sees them and none is drawn. */
+    private const val UNSEEN_MS = 1000L
+
     const val IDLE = 0
     const val WAITING = 1
     const val DONE = 2
@@ -93,16 +96,22 @@ object WidgetHost {
 
     private var capturing = false
 
+    /** When Home asked for a picture for the last time (uptime). */
+    @Volatile
+    private var askedAt = 0L
+
     private val capture = object : Runnable {
         override fun run() {
             val now = SystemClock.uptimeMillis()
+            // (another section, or a game, is in front: what is drawn takes from the thread of the touches, and from the game)
+            val seen = now - askedAt < UNSEEN_MS
             for (entry in entries.values) {
-                if (now >= entry.nextAt) {
+                if (seen && now >= entry.nextAt) {
                     captureNow(entry)
                 }
             }
             if (entries.isNotEmpty()) {
-                main.postDelayed(this, FAST_MS)
+                main.postDelayed(this, if (seen) FAST_MS else CAPTURE_MS)
             } else {
                 capturing = false
             }
@@ -346,7 +355,10 @@ object WidgetHost {
     }
 
     /** Changes when what the widget shows has changed (0 until it was drawn the first time). */
-    fun version(id: Int): Int = synchronized(entries) { entries[id]?.version ?: 0 }
+    fun version(id: Int): Int {
+        askedAt = SystemClock.uptimeMillis()
+        return synchronized(entries) { entries[id]?.version ?: 0 }
+    }
 
     /** width x height x 4 RGBA bytes of the last drawing, or null. */
     fun pixels(id: Int): ByteArray? = synchronized(entries) { entries[id]?.pixels }
