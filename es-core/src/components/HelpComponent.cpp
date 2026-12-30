@@ -14,7 +14,7 @@
 #define ICON_TEXT_SPACING Renderer::getScreenWidth() * 0.0042f
 
 // space between [text] and next [icon] (px), with a thin line in its middle
-#define ENTRY_SPACING (ICON_TEXT_SPACING * 5.0f)
+#define ENTRY_SPACING (ICON_TEXT_SPACING * 3.5f)
 
 HelpComponent::HelpComponent(Window* window) : GuiComponent(window), mHotPoint(Vector2f::Zero())
 {
@@ -59,20 +59,7 @@ void HelpComponent::updateGrid()
 
 	// [icon] [spacer1] [text] [spacer2]
 
-	int maxWidth = Renderer::getScreenWidth() - ENTRY_SPACING;
-	
-	if (Settings::DrawClock())
-	{
-		std::string clockBuf;
-		if (Settings::ClockMode12())
-			clockBuf = Settings::getInstance()->getBool("ClockSeconds") ? "__00:00:00_AM_" : "__00:00_AM_";
-		else
-			clockBuf = Settings::getInstance()->getBool("ClockSeconds") ? "__00:00:00_" : "__00:00_";
-
-		auto size = mStyle.font->sizeText(clockBuf);
-		maxWidth = Renderer::getScreenWidth() - size.x();
-	}
-
+	const float maxWidth = Renderer::getScreenWidth() - ENTRY_SPACING;
 	bool is43screen = Renderer::getScreenProportion() < 1.4;
 
 	float width = 0;
