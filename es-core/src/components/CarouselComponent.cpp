@@ -871,6 +871,8 @@ bool CarouselComponent::onMouseClick(int button, bool pressed, int x, int y)
 	
 	if (pressed)
 	{
+		mSlopPassed = false;
+		mPressOrigin = Vector2i(x, y);
 		mPressedPoint = Vector2i(x, y);
 		mPressedCursor = mCursor;
 		mWindow->setMouseCapture(this);
@@ -901,6 +903,16 @@ void CarouselComponent::onMouseMove(int x, int y)
 {
 	if (mPressedPoint.x() != -1 && mPressedPoint.y() != -1 && mWindow->hasMouseCapture(this))
 	{
+		// a finger shakes: a press is a tap until it has travelled more than the touch slop (then the scroll goes on from there)
+		if (!mSlopPassed)
+		{
+			if (std::hypot((float)(x - mPressOrigin.x()), (float)(y - mPressOrigin.y())) <= Renderer::getTouchSlop())
+				return;
+
+			mSlopPassed = true;
+			mPressedPoint = Vector2i(x, y);
+		}
+
 		mPressedCursor = -1;
 
 		if (isHorizontalCarousel())

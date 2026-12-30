@@ -172,6 +172,8 @@ private:
 	// Mouse support
 	int				mPressedCursor;
 	Vector2i		mPressedPoint;	
+	Vector2i		mPressOrigin; // where the press began
+	bool			mSlopPassed = false; // it has travelled enough to be a drag and not a tap
 
 	unsigned int	mColor;
 	unsigned int    mColorEnd;

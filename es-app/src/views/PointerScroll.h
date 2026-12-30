@@ -36,17 +36,16 @@ struct PointerScroll
 			return false;
 
 		const float travelled = (float)(horizontal ? x - pressX : y - pressY);
-		if (!dragging && std::fabs(travelled) > Renderer::getTouchSlop())
-			dragging = true;
-
 		if (dragging)
-		{
 			scroll -= travelled;
-			pressX = x;
-			pressY = y;
-		}
+		else if (std::fabs(travelled) > Renderer::getTouchSlop())
+			dragging = true; // (the scroll goes on from there: what it took to be a drag would be a jump)
+		else
+			return false;
 
-		return dragging;
+		pressX = x;
+		pressY = y;
+		return true;
 	}
 
 	// The press is over: true when it was a tap

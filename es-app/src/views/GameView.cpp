@@ -1199,7 +1199,11 @@ void GameView::onMouseMove(int x, int y)
 
 	float threshold = Renderer::getTouchSlop();
 	if (!mDragging && ((mDragTarget == 1 && std::fabs((float)(x - mPressX)) > threshold) || (mDragTarget == 2 && std::fabs((float)(y - mPressY)) > threshold)))
+	{
 		mDragging = true;
+		mPressX = x; // (the scroll goes on from there: what it took to be a drag would be a jump)
+		mPressY = y;
+	}
 
 	if (mDragging && mDragTarget == 1)
 	{

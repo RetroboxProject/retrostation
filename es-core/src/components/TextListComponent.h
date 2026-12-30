@@ -179,6 +179,8 @@ private:
 	int		  mHotRow;
 	int		  mPressedRow;
 	Vector2i  mPressedPoint;
+	Vector2i  mPressOrigin;      // where the press began
+	bool      mSlopPassed = false; // it has travelled enough to be a drag and not a tap
 	int		  mTimeHoldingButton;
 
 	// Handle pointer types derived from IBindable
@@ -867,6 +869,8 @@ bool TextListComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 				mTimeHoldingButton = 0;
 			}
 
+			mSlopPassed = false;
+			mPressOrigin = Vector2i(x, y);
 			mPressedPoint = Vector2i(x, y);
 			mWindow->setMouseCapture(this);
 		}
@@ -894,6 +898,16 @@ void TextListComponent<T>::onMouseMove(int x, int y)
 {
 	if (mPressedPoint.x() != -1 && mPressedPoint.y() != -1 && mWindow->hasMouseCapture(this))
 	{
+		// a finger shakes: a press is a tap until it has travelled more than the touch slop (then the scroll goes on from there)
+		if (!mSlopPassed)
+		{
+			if (std::hypot((float)(x - mPressOrigin.x()), (float)(y - mPressOrigin.y())) <= Renderer::getTouchSlop())
+				return;
+
+			mSlopPassed = true;
+			mPressedPoint = Vector2i(x, y);
+		}
+
 		mTimeHoldingButton = -1;
 		mHotRow = -1;
 
