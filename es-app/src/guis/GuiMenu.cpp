@@ -410,7 +410,7 @@ void GuiMenu::openAccountsSettings(Window* window, bool onRomm)
 
 			delete s;
 			openAccountsSettings(window, true);
-		});
+		}, s);
 	});
 
 	if (rommEnabled)

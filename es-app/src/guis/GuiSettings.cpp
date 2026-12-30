@@ -81,7 +81,7 @@ int GuiSettings::getTabIndex()
 
 GuiSettings::~GuiSettings()
 {
-	
+	mWindow->unregisterPostedFunctions(this);
 }
 
 const char* GuiSettings::closeButton()

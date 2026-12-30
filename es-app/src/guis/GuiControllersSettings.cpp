@@ -245,7 +245,7 @@ void GuiControllersSettings::openBluetoothSettings(Window* window)
 			ApiSystem::getInstance()->enableBluetooth();
 
 		// (when the switch is done with it)
-		window->postToUiThread([window, s] { delete s; openBluetoothSettings(window); });
+		window->postToUiThread([window, s] { delete s; openBluetoothSettings(window); }, s);
 	});
 
 	if (enabled)
@@ -417,7 +417,7 @@ void GuiControllersSettings::addLedSettings(int autoSel)
 					save();
 					delete this;
 					openControllersSettings(window, 3);
-				});
+				}, this);
 			});
 
 			if (currentMode == "battery")
@@ -665,7 +665,7 @@ void GuiControllersSettings::openLEDBatteryLevels()
 			s->setSave(false);
 			delete s;
 			openLEDBatteryLevels();
-		});
+		}, s);
 	});
 
 	for (size_t i = 0; i < levels->size(); i++)
@@ -732,7 +732,7 @@ void GuiControllersSettings::openLEDBatteryLevels()
 			s->setSave(false);
 			delete s;
 			openLEDBatteryLevels();
-		});
+		}, s);
 	});
 
 	s->addSaveFunc(saveLevels);
@@ -745,7 +745,7 @@ void GuiControllersSettings::openLEDBatteryLevels()
 			save();
 			delete this;
 			openControllersSettings(window, 3);
-		});
+		}, this);
 	});
 
 	window->pushGui(s);

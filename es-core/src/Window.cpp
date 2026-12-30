@@ -1504,19 +1504,20 @@ void Window::postToUiThread(const std::function<void()>& func, void* data)
 
 void Window::processPostedFunctions()
 {
-	std::vector<PostedFunction> functions;
+	std::unique_lock<std::mutex> lock(mNotificationMessagesLock);
 
-	mNotificationMessagesLock.lock();
+	// One at a time, so what one of them deletes can still take out the ones that wait (see unregisterPostedFunctions).
+	// The ones that are posted meanwhile are left for the next time
+	for (size_t left = mFunctions.size(); left > 0 && !mFunctions.empty(); left--)
+	{
+		std::function<void()> func = std::move(mFunctions.front().func);
+		mFunctions.erase(mFunctions.begin());
 
-	for (auto func : mFunctions)
-		functions.push_back(func);
-
-	mFunctions.clear();
-
-	mNotificationMessagesLock.unlock();
-
-	for (auto func : functions)
-		TRYCATCH("processPostedFunction", func.func())
+		lock.unlock();
+		TRYCATCH("processPostedFunction", func())
+		func = nullptr; // (what it holds may ask for the lock when it goes away)
+		lock.lock();
+	}
 }
 
 void Window::onThemeChanged(const std::shared_ptr<ThemeData>& theme)

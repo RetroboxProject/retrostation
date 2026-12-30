@@ -1110,7 +1110,7 @@ void GuiMenu::openDateSettings(Window* window, bool withTimezone, int cursor)
 			window->peekGui()->update(1000);
 			if (result.second != 0)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
-		});
+		}, s);
 	};
 
 	// (an older system settings program says nothing)
