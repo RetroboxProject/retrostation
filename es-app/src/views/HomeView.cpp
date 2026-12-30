@@ -290,7 +290,6 @@ void HomeView::relayout()
 
 void HomeView::relayoutDock()
 {
-	mDockStyle = Settings::getInstance()->getString("DockStyle");
 	// Remix Icon's (and a gamepad of Retrobox's), which a theme can replace with the icons of its menu
 	// (menuIcons, the same element that carries the icons of the main menu: the names are the ones of
 	// themeNames); they are drawn in white, to be tinted. The first one is the play glyph of what is open
@@ -989,8 +988,6 @@ void HomeView::onShow()
 	mHeld.release();
 
 	// (the editing of the tiles is not kept for when Home comes back)
-	mDockStyle = Settings::getInstance()->getString("DockStyle");
-	mInstantTransition = sectionTransitionStyle() == "instant";
 	endEdit();
 	applyStale();
 
@@ -1329,7 +1326,7 @@ void HomeView::update(int deltaTime)
 
 	updateWidgets(deltaTime);
 
-	const float grow = mInstantTransition ? 1.0f : deltaTime / 140.0f;
+	const float grow = sectionTransitionStyle() == "instant" ? 1.0f : deltaTime / 140.0f;
 	mPulseTime += deltaTime * 0.001f;
 	mDock = std::max(mDock, firstDock()); // (what was open may have closed with the cursor on its icon)
 	for (int i = 0; i < DOCK_COUNT; i++)
