@@ -880,8 +880,10 @@ void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, 
 {
 	if (!keepHelpStyle())
 	{
-		style.iconColor = statusTextColor(lightScreen());
-		style.textColor = (style.iconColor & 0xFFFFFF00) | (unsigned int)(255.0f * 0.95f);
+		// (grays: it is there to be found, not to be read all the time)
+		const bool light = lightScreen();
+		style.iconColor = light ? 0x5C5C60FF : 0xBEBEC2FF;
+		style.textColor = light ? 0x6C6C70FF : 0xA0A0A5FF;
 		style.position = Vector2f(Renderer::getScreenWidth() * 0.012f, (UiMetrics::pageBottom() + Renderer::getScreenHeight()) / 2.0f);
 		style.origin = Vector2f(0.0f, 0.5f);
 	}

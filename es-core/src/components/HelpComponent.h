@@ -30,6 +30,7 @@ public:
 
 private:
 	std::string getHotButton() const;
+	void renderSeparators(const Transform4x4f& trans);
 
 	std::shared_ptr<ComponentGrid> mGrid;
 	void updateGrid();

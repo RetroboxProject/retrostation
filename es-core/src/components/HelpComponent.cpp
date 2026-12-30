@@ -13,8 +13,8 @@
 // space between [icon] and [text] (px)
 #define ICON_TEXT_SPACING Renderer::getScreenWidth() * 0.0042f
 
-// space between [text] and next [icon] (px)
-#define ENTRY_SPACING (ICON_TEXT_SPACING * 2.0f)
+// space between [text] and next [icon] (px), with a thin line in its middle
+#define ENTRY_SPACING (ICON_TEXT_SPACING * 5.0f)
 
 HelpComponent::HelpComponent(Window* window) : GuiComponent(window), mHotPoint(Vector2f::Zero())
 {
@@ -131,9 +131,9 @@ void HelpComponent::updateGrid()
 
 		if(EsLocale::isRTL()) {
 		  mGrid->setColWidthPerc(col, item.label->getSize().x() / width);
-		  mGrid->setColWidthPerc(col + 1, ENTRY_SPACING / width);
+		  mGrid->setColWidthPerc(col + 1, ICON_TEXT_SPACING / width);
 		  mGrid->setColWidthPerc(col + 2, item.icon->getSize().x() / width);
-		  mGrid->setColWidthPerc(col + 3, ICON_TEXT_SPACING / width);
+		  mGrid->setColWidthPerc(col + 3, ENTRY_SPACING / width);
 		  mGrid->setEntry(item.icon, Vector2i(col + 2, 0), false, false);
 		  mGrid->setEntry(item.label, Vector2i(col, 0), false, false);
 		} else {
@@ -212,6 +212,28 @@ void HelpComponent::render(const Transform4x4f& parentTrans)
 
 		for (auto child : textComponents)
 			child->render(trans);
+
+		renderSeparators(trans);
+	}
+}
+
+// A thin line between each one and the next
+void HelpComponent::renderSeparators(const Transform4x4f& trans)
+{
+	const float thickness = Math::max(1.0f, Math::round(Renderer::getScreenHeight() / 720.0f));
+	const float height = Math::round(mGrid->getSize().y() * 0.7f);
+	const unsigned int color = (mStyle.textColor & 0xFFFFFF00) | (unsigned int)((mStyle.textColor & 0xFF) * 0.4f * getOpacity() / 255.0f);
+
+	Renderer::setMatrix(trans);
+
+	float x = 0.0f;
+	for (size_t i = 0; i + 1 < mItems.size(); i++)
+	{
+		for (int col = 0; col < 4; col++)
+			x += mGrid->getColWidth((int)i * 4 + col);
+
+		const float middle = x - mGrid->getColWidth((int)i * 4 + 3) / 2.0f;
+		Renderer::drawRect(Math::round(middle), Math::round((mGrid->getSize().y() - height) / 2.0f), thickness, height, color, color);
 	}
 }
 
