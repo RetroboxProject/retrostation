@@ -99,7 +99,7 @@ void GameView::setInfoGame(FileData* game)
 	mDescPhase = 0;
 	mDescTimer = DESC_PAUSE;
 	mDescIdle = 0;
-	if (game != nullptr && isVisible())
+	if (game != nullptr && isShowing()) // (if not, it is read when it is shown)
 		reload();
 }
 
@@ -508,6 +508,17 @@ void GameView::relayout()
 	ensureThumbVisible();
 }
 
+// The background covers the screen (a good deal bigger than that: only the middle of the picture, and softer)
+void GameView::placeBackground()
+{
+	if (mBlur == nullptr)
+		return;
+
+	const float cover = std::max(mSize.x() / mBlurSize.x(), mSize.y() / mBlurSize.y()) * 1.6f;
+	mBlur->setResize(mBlurSize.x() * cover, mBlurSize.y() * cover);
+	mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
+}
+
 // The background: the main image blurred (a tiny copy of it, stretched with
 // smoothing). Without one there is none, and it is the background of the menus.
 void GameView::buildBackground()
@@ -531,17 +542,14 @@ void GameView::buildBackground()
 
 	// (a new scrape can leave another picture with the same name)
 	const std::string key = path + "|" + std::to_string(Utils::FileSystem::getFileModificationDate(path).getTime());
-	if (mBlur != nullptr && key == mBlurKey && mBlurSize.x() > 0 && mBlurSize.y() > 0)
+	if (key == mBlurKey) // (it is there, or on its way)
 	{
-		float cover = std::max(mSize.x() / mBlurSize.x(), mSize.y() / mBlurSize.y()) * 1.6f;
-		mBlur->setResize(mBlurSize.x() * cover, mBlurSize.y() * cover);
-		mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
+		placeBackground();
 		return;
 	}
 
 	mBlur.reset();
 	mBlurKey = key;
-	mBlurSize = Vector2f::Zero();
 
 	const uint64_t gen = ++mBlurGen;
 	const auto alive = mBlurAlive;
@@ -600,12 +608,9 @@ void GameView::buildBackground()
 
 			mBlur = std::unique_ptr<ImageComponent>(new ImageComponent(mWindow));
 			mBlur->setImage(texture);
-			mBlurSize = Vector2f((float)w, (float)h);
-
-			float cover = std::max(mSize.x() / (float)w, mSize.y() / (float)h) * 1.6f;
 			mBlur->setOrigin(0.5f, 0.5f);
-			mBlur->setResize((float)w * cover, (float)h * cover);
-			mBlur->setPosition(mSize.x() / 2, mSize.y() / 2);
+			mBlurSize = Vector2f((float)w, (float)h);
+			placeBackground();
 
 			if (mHeader != nullptr)
 				mHeader->setOverPicture(true);

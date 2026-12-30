@@ -94,6 +94,7 @@ private:
 	void scrollDescription(float delta, bool byHand);
 	float descriptionMax() const;
 	void buildBackground();
+	void placeBackground();
 	void openThumb(int index);
 
 	void renderPanels(const Transform4x4f& trans);

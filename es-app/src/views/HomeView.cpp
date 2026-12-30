@@ -130,14 +130,6 @@ namespace
 	};
 
 	GameIndex* sIndex = nullptr;
-	FileData* sLastPlayed = nullptr;
-	bool sLastPlayedKnown = false;
-	size_t sLastPlayedStamp = 0;
-}
-
-void forgetLastPlayed()
-{
-	sLastPlayedKnown = false;
 }
 
 FileData* HomeView::findGame(const std::string& systemName, const std::string& path)
@@ -258,7 +250,6 @@ void HomeView::saveTiles()
 
 void HomeView::reload()
 {
-	forgetLastPlayed();
 	if (mRandomPath.empty())
 		mRandomKnown = false; // (it never got a game to suggest: it is chosen when the tiles are built)
 	reloadTiles();
@@ -443,10 +434,6 @@ FileData* HomeView::lastPlayedGame()
 	if (sIndex != nullptr && sIndex->lastKnown)
 		return sIndex->last;
 
-	const size_t stamp = AppsView::sourceStamp();
-	if (sLastPlayedKnown && sLastPlayedStamp == stamp)
-		return sLastPlayed;
-
 	FileData* last = nullptr;
 	std::string lastTime;
 
@@ -466,10 +453,6 @@ FileData* HomeView::lastPlayedGame()
 			}
 		}
 	}
-
-	sLastPlayed = last;
-	sLastPlayedKnown = true;
-	sLastPlayedStamp = stamp;
 
 	if (sIndex != nullptr)
 	{
@@ -910,36 +893,8 @@ void HomeView::renderScrollbar(const Transform4x4f& trans)
 void HomeView::refreshClock()
 {
 	mNow = time(nullptr);
-#ifdef _WIN32
-	if (localtime_s(&mLocal, &mNow) != 0)
-		return;
-#else
-	if (localtime_r(&mNow, &mLocal) == nullptr)
-		return;
-#endif
+	mLocal = *localtime(&mNow);
 	const struct tm& local = mLocal;
-	const bool clock12 = Settings::getInstance()->getBool("ClockMode12");
-	bool anyClockEmpty = false;
-	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
-	{
-		if (mTiles[i].kind == HomeLayout::Kind::DigitalClock || mTiles[i].kind == HomeLayout::Kind::Date)
-		{
-			if ((mTileViews[i].big && mTileViews[i].big->getValue().empty()) ||
-				(mTileViews[i].small && mTileViews[i].small->getValue().empty()))
-			{
-				anyClockEmpty = true;
-				break;
-			}
-		}
-	}
-	const bool minuteChanged = anyClockEmpty || (local.tm_min != mLastClockMinute) || (local.tm_hour != 0 && mLastClockMinute < 0) || (clock12 != mLastClock12);
-	const bool dayChanged = anyClockEmpty || (local.tm_yday != mLastClockDay) || (mLastClockDay < 0);
-	if (!minuteChanged && !dayChanged)
-		return;
-
-	mLastClockMinute = local.tm_min;
-	mLastClockDay = local.tm_yday;
-	mLastClock12 = clock12;
 	const auto theme = ThemeData::getMenuTheme();
 
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
@@ -948,12 +903,10 @@ void HomeView::refreshClock()
 
 		if (mTiles[i].kind == HomeLayout::Kind::DigitalClock)
 		{
-			if (minuteChanged)
-				view.big->setText(EsLocale::formatTime(clock12 ? "%I:%M %p" : "%H:%M", local));
-			if (dayChanged)
-				view.small->setText(Utils::String::toUpper(EsLocale::formatTime(mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", local))); // (the whole words do not fit in one cell)
+			view.big->setText(EsLocale::formatTime(Settings::getInstance()->getBool("ClockMode12") ? "%I:%M %p" : "%H:%M", local));
+			view.small->setText(Utils::String::toUpper(EsLocale::formatTime(mCells[i].w > 1 ? "%A %d %B" : "%a %d %b", local))); // (the whole words do not fit in one cell)
 		}
-		else if (mTiles[i].kind == HomeLayout::Kind::Date && dayChanged)
+		else if (mTiles[i].kind == HomeLayout::Kind::Date)
 		{
 			view.big->setText(EsLocale::formatTime("%d", local));
 			view.small->setText(Utils::String::toUpper(EsLocale::formatTime("%a %b", local)));

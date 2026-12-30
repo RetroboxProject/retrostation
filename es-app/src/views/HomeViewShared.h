@@ -69,6 +69,3 @@ unsigned int widgetColor(HomeLayout::Kind kind);
 
 // The tiles that are saved (HomeView.cpp); the names of the ones that could not be read are put in removed, if it is given
 std::vector<HomeLayout::Tile> loadSavedTiles(std::vector<std::string>* removed);
-
-// The game that was played last is looked for again the next time it is asked for (HomeView.cpp)
-void forgetLastPlayed();
