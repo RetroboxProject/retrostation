@@ -301,7 +301,9 @@ void GuiControllersSettings::addFrontendSettings()
 {
 	addGroup(_("OPTIONS"));
 
+#ifndef __ANDROID__ // (the players are not assigned there, so which one is the first is not known)
 	addSwitch(_("CONTROL EMULATIONSTATION WITH FIRST JOYSTICK ONLY"), "FirstJoystickOnly", true);
+#endif
 	addSwitch(_("ASK FOR A CONTROLLER WHEN THERE IS NONE"), _("Turn it off to use a keyboard, a mouse or the touch screen instead"), "AskForController", true, nullptr);
 
 #ifndef __ANDROID__ // (there are no guns)
@@ -333,10 +335,10 @@ void GuiControllersSettings::addDisplaySettings(int autoSel)
 		}
 	});
 
+#ifndef __ANDROID__ // (nothing says the battery of a controller there, and there are no guns)
 	if (Settings::getInstance()->getBool("ShowControllerActivity"))
 		addSwitch(_("SHOW CONTROLLER BATTERY LEVEL"), "ShowControllerBattery", true);
 
-#ifndef __ANDROID__
 	addSwitch(_("SHOW GUN NOTIFICATIONS"), "ShowGunsNotifications", true);
 	addSwitch(_("DRAW GUN CROSSHAIR"), "DrawGunCrosshair", true);
 #endif

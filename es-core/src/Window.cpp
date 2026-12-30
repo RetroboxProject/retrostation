@@ -256,6 +256,7 @@ void Window::input(InputConfig* config, Input input)
 	if (input.value != 0)
 		endFling();
 
+#ifndef __ANDROID__ // (see GuiControllersSettings::addFrontendSettings)
 	if (config->getDeviceIndex() >= 0 && Settings::getInstance()->getBool("FirstJoystickOnly"))
 	{
 		// Find first player controller info
@@ -269,6 +270,7 @@ void Window::input(InputConfig* config, Input input)
 		else if (config->getDeviceIndex() > 0) // Not found ? Use SDL device index
 			return;
 	}
+#endif
 
 	if (mScreenSaver) 
 	{
