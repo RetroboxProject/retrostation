@@ -151,7 +151,10 @@ class IntentLauncher(private val context: Context) {
         val romUris = ArrayList<Uri>()
         val intent: Intent? = when (command.firstOrNull()) {
             COMMAND_LAUNCH -> intentForComponent(command.drop(1))
-            COMMAND_AM -> AmArguments.parse(command.drop(1), romUris)
+            COMMAND_AM -> {
+                RunningApps.forgetGame()
+                AmArguments.parse(command.drop(1), romUris)
+            }
             else -> {
                 Log.e(TAG, "Unknown command: $command")
                 null
@@ -265,8 +268,8 @@ class IntentLauncher(private val context: Context) {
 
     /**
      * Brings an app that is open to the front as it was left. Its task is moved: opening the app by its icon puts its
-     * first screen over the game in the emulators whose game is another activity. The icon is for when the task cannot be
-     * known. NOT_FOUND when the app is not open any more: there is no game to go back to.
+     * first screen over the game in the emulators whose game is another activity. NOT_FOUND when the app is not open any more:
+     * there is no game to go back to.
      */
     private fun resume(packageName: String?): Int {
         if (packageName.isNullOrEmpty()) {
@@ -274,21 +277,13 @@ class IntentLauncher(private val context: Context) {
         }
 
         return try {
-            val task = openTaskOf(packageName)
+            val task = openTaskOf(packageName) ?: return FAILED
             if (task == CLOSED) {
                 return NOT_FOUND
             }
-            if (task != null) {
-                (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).moveTaskToFront(task, 0)
-            } else {
-                val intent = context.packageManager.getLaunchIntentForPackage(packageName) ?: return NOT_FOUND
-                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
-            Log.i(TAG, "Brought $packageName back to the front (${if (task != null) "task $task" else "by its icon"})")
+            (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).moveTaskToFront(task, 0)
+            Log.i(TAG, "Brought $packageName back to the front (task $task)")
             OK
-        } catch (e: ActivityNotFoundException) {
-            Log.e(TAG, "$packageName cannot be opened", e)
-            NOT_FOUND
         } catch (e: SecurityException) {
             Log.e(TAG, "Not allowed to bring $packageName back", e)
             DENIED

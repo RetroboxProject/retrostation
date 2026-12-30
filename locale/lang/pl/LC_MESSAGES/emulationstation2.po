@@ -6550,11 +6550,14 @@ msgstr "Otwórz go i pobierz rdzenie do swoich gier: Menu główne > Aktualizato
 msgid "SEE WHAT IS OPEN"
 msgstr "PODGLĄD OTWARTYCH APLIKACJI"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
-msgstr "Aby wiedzieć, która gra jest otwarta, i ją wznowić, bez roota. Nadaje się je z komputera i wymaga też dostępu do danych o użyciu"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Aby wiedzieć, która gra jest otwarta, i ją wznowić, bez roota. Nadaje się je z komputera"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Podłącz urządzenie do komputera z adb i uruchom na nim to polecenie, tylko raz:"
 
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr "To urządzenie nie ma dostępu root. Nie jest on potrzebny: służy tylko do zamykania stąd otwartych gier"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Android nie pozwala zamknąć stąd gry bez roota. Możesz to zrobić w informacjach o jej emulatorze, przyciskiem Wymuś zatrzymanie."

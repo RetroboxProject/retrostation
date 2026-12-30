@@ -6126,11 +6126,14 @@ msgstr ""
 msgid "SEE WHAT IS OPEN"
 msgstr ""
 
-msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
 msgstr ""
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr ""
 
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr ""
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
 msgstr ""

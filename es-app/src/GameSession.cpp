@@ -775,8 +775,11 @@ void GameSession::closeGame(Window* window)
 	{
 		if (AndroidEmulators::close())
 			ViewController::get()->resumeMusic();
-		else
+		else if (AndroidEmulators::canClose())
 			failed();
+		else
+			window->pushGui(new GuiMsgBox(window, _("Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."),
+				_("APP INFO"), [] { AndroidEmulators::openInfo(); }, _("CANCEL"), nullptr, ICON_INFORMATION));
 		return;
 	}
 #endif

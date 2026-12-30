@@ -6251,11 +6251,14 @@ msgstr "Open het en download de cores van je spellen: Hoofdmenu > Online updater
 msgid "SEE WHAT IS OPEN"
 msgstr "ZIEN WAT ER OPEN IS"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
-msgstr "Om te weten welk spel open is en het te hervatten, zonder root. Je geeft het vanaf een computer, en de toegang tot gebruiksgegevens is ook nodig"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Om te weten welk spel open is en het te hervatten, zonder root. Je geeft het vanaf een computer"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Verbind het apparaat met een computer met adb en voer dit daar één keer uit:"
 
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr "Dit apparaat heeft geen roottoegang. Dat is niet nodig: het dient alleen om open spellen van hieruit te sluiten"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Android laat je zonder root geen spel van hieruit sluiten. Je kunt het doen in de app-info van de emulator, met Gedwongen stoppen."

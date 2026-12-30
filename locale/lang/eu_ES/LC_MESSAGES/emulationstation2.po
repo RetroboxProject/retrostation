@@ -6572,11 +6572,14 @@ msgstr "Ireki eta deskargatu zure jokoen nukleoak: Main menu > Online updater > 
 msgid "SEE WHAT IS OPEN"
 msgstr "IREKITA DAGOENA IKUSI"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
-msgstr "Zein joko dagoen irekita jakiteko eta berrekiteko, root gabe. Ordenagailu batetik ematen da, eta erabilera-datuetarako sarbidea ere behar du"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Zein joko dagoen irekita jakiteko eta berrekiteko, root gabe. Ordenagailu batetik ematen da"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Konektatu gailua adb duen ordenagailu batera eta exekutatu hau bertan, behin bakarrik:"
 
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr "Gailu honek ez du root sarbiderik. Ez da beharrezkoa: irekita dauden jokoak hemendik ixteko bakarrik balio du"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Androidek ez du uzten joko bat hemendik ixten root gabe. Bere emuladorearen informazioan egin dezakezu, Behartu gelditzera aukerarekin."

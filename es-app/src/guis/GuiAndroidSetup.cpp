@@ -45,7 +45,7 @@ namespace
 			{ "home", _("HOME APP"), _("The home button of the device comes back here, from any emulator") },
 			{ "power", _("POWER MENU"), _("The power button of the dock shows the power menu of Android. It is in the accessibility settings") },
 			{ "usage", _("USAGE ACCESS"), _("To know how long each game was played") },
-			{ "running", _("SEE WHAT IS OPEN"), _("To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too") },
+			{ "running", _("SEE WHAT IS OPEN"), _("To know which game is open and resume it, without root. It is given from a computer") },
 			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
 		};
 	}
@@ -60,7 +60,8 @@ namespace
 		if (permission == "running") // (Android has no screen for it)
 		{
 			window->pushGui(new GuiMsgBox(window, _("Connect the device to a computer with adb and run this there, only once:") +
-				"\n\nadb shell pm grant org.retrobox.retrostation android.permission.DUMP", _("OK"), nullptr, ICON_INFORMATION));
+				"\n\nadb shell pm grant org.retrobox.retrostation android.permission.DUMP"
+				"\nadb shell pm grant org.retrobox.retrostation android.permission.PACKAGE_USAGE_STATS", _("OK"), nullptr, ICON_INFORMATION));
 			return;
 		}
 

@@ -6274,11 +6274,14 @@ msgstr "Obre'l i descarrega els nuclis dels teus jocs: Menú principal > Actuali
 msgid "SEE WHAT IS OPEN"
 msgstr "VEURE EL QUE ESTÀ OBERT"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
-msgstr "Per saber quin joc està obert i reprendre'l, sense root. Es dona des d'un ordinador, i també necessita l'accés a les dades d'ús"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Per saber quin joc està obert i reprendre'l, sense root. Es dona des d'un ordinador"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Connecta el dispositiu a un ordinador amb adb i executa-hi això, una sola vegada:"
 
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr "Aquest dispositiu no té accés root. No cal: només serveix per tancar els jocs oberts des d'aquí"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Android no deixa tancar un joc des d'aquí sense root. Ho pots fer a la informació del seu emulador, amb Força l'aturada."

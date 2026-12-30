@@ -91,8 +91,8 @@ namespace
 		std::string systemName;
 		std::string path;
 
-		// Whether it is known that it is open: it was started now, or its process was seen (see probeProcess)
-		bool confirmed = true;
+		// It is known that it is open (see probeProcess)
+		bool confirmed = false;
 
 		// With the usage access: when the emulator was in front and whether it is still there is read
 		// from the system, by the package of the emulator
@@ -377,6 +377,7 @@ namespace AndroidEmulators
 			sSession.launchedMillis = launchedMillis;
 			sSession.checkedAt = time(nullptr);
 			sSession.active = true;
+			sSession.confirmed = canClose(); // (with root it is taken for granted; without it, only what is seen counts)
 			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
 
 			// (without them the game does not outlive the return to the frontend)
@@ -654,6 +655,12 @@ namespace AndroidEmulators
 		return true;
 	}
 
+	void openInfo()
+	{
+		if (sSession.active)
+			AndroidBridge::run("android-app-info " + sSession.package);
+	}
+
 	bool canSee()
 	{
 		return canClose() || runningGiven();
@@ -752,7 +759,6 @@ namespace AndroidEmulators
 		}
 
 		session.active = true;
-		session.confirmed = false; // (its process says it: the emulator may have ended too)
 		session.goingToGame = false;
 		session.checkedAt = time(nullptr);
 		sSession = session;

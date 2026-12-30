@@ -1,12 +1,10 @@
 package org.retrobox.retrostation
 
-import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
 import android.provider.Settings
@@ -31,8 +29,7 @@ object Permissions {
         "home" -> HomeApp.isDefault(context)
         "power" -> isPowerMenuOn(context)
         "usage" -> UsageAccess.hasAccess(context)
-        "running" -> UsageAccess.hasAccess(context) &&
-            context.checkSelfPermission(Manifest.permission.DUMP) == PackageManager.PERMISSION_GRANTED
+        "running" -> RunningApps.canSee(context)
         "updates" -> context.packageManager.canRequestPackageInstalls()
         else -> false
     }

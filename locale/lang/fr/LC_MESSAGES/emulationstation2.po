@@ -6253,11 +6253,14 @@ msgstr "Ouvre-le et télécharge les cœurs de tes jeux : Menu principal > Mise 
 msgid "SEE WHAT IS OPEN"
 msgstr "VOIR CE QUI EST OUVERT"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer, and needs the usage access too"
-msgstr "Pour savoir quel jeu est ouvert et le reprendre, sans root. Il se donne depuis un ordinateur, et il faut aussi l’accès aux données d’utilisation"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Pour savoir quel jeu est ouvert et le reprendre, sans root. Il se donne depuis un ordinateur"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Connecte l’appareil à un ordinateur avec adb et exécute ceci dessus, une seule fois :"
 
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr "Cet appareil n’a pas d’accès root. Il n’est pas nécessaire : il sert seulement à fermer d’ici les jeux ouverts"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Android ne laisse pas fermer un jeu d’ici sans root. Tu peux le faire dans les infos de son émulateur, avec Forcer l’arrêt."
