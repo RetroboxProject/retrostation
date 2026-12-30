@@ -1300,14 +1300,6 @@ bool Window::cancelScreenSaver()
 
 void Window::fadeFromBlack(float milliseconds)
 {
-#ifdef __ANDROID__
-	// No fades on Android: what the screen shows when the frontend comes back is what it showed when it went away
-	mHoldBlack = false;
-	mFadeToBlack = 0.0f;
-	mFadeFromBlack = 0.0f;
-	(void)milliseconds;
-	return;
-#endif
 	mFadeFromBlackTime = milliseconds > 0 ? milliseconds : FADE_FROM_BLACK_TIME;
 	mHoldBlack = false;
 	mFadeToBlack = 0.0f;
@@ -1316,14 +1308,6 @@ void Window::fadeFromBlack(float milliseconds)
 
 void Window::fadeToBlackNow(int timeoutMs)
 {
-#ifdef __ANDROID__
-	// (see fadeFromBlack: the screen is not taken to black before a game starts)
-	(void)timeoutMs;
-	mHoldBlack = false;
-	mFadeToBlack = 0.0f;
-	mFadeFromBlack = 0.0f;
-	return;
-#endif
 	mHoldBlack = true;
 	mFadeToBlack = 0.0f;
 	mHoldBlackElapsed = 0;

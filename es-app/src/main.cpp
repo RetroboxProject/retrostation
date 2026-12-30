@@ -1092,6 +1092,7 @@ int main(int argc, char* argv[])
 					// closed from itself): the screen would stay black. Being in front, ES has the focus.
 					if (!WindowFocus::hasFocus())
 						WindowFocus::setFocus(true);
+					window.releaseBlack(); // (the one of the game that was started, if it left before a frame saw it go)
 
 					Settings::setSystemAnimationsOff(AndroidBridge::animationsOff());
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it

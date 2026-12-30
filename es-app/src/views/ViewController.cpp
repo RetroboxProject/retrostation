@@ -1112,9 +1112,13 @@ bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 
 	const bool launched = game->launchGame(mWindow, options);
 
-	// it did not start: the music is back
-	if (!launched && !AudioManager::getInstance()->isMusicAllowed())
-		resumeMusic();
+	// it did not start: the screen and the music are back
+	if (!launched)
+	{
+		mWindow->releaseBlack();
+		if (!AudioManager::getInstance()->isMusicAllowed())
+			resumeMusic();
+	}
 
 	return launched && game->getSourceFileData()->getSystemName() == "windows_installers";
 }
@@ -1173,7 +1177,7 @@ void ViewController::askToReplaceRunningGame(FileData* game, LaunchGameOptions o
 		_("NO"), nullptr));
 }
 
-// In Home mode, how long the screen stays black if the game's window does not take the focus
+// How long the screen stays black if the game's window does not take the focus
 static const int LAUNCH_BLACK_TIMEOUT = 10000;
 
 // The music of ES plays again (it was off while a game was open)
@@ -1216,7 +1220,9 @@ void ViewController::finishLaunchTransition(FileData* game, bool reloadGames, La
 
 	if (style == LaunchReturnStyle::Popup)
 	{
+#ifndef __ANDROID__ // (the game is not over but on its way: it is black until it takes the screen)
 		mWindow->releaseBlack();
+#endif
 		GuiComponent::isLaunchTransitionRunning = false;
 		mLockInput = false;
 		onShow();
@@ -1510,7 +1516,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			GuiComponent::isLaunchTransitionRunning = true;
 
 			// the launch may block the UI thread until the game is over: the fade is drawn first
-			mWindow->fadeToBlackNow(home ? LAUNCH_BLACK_TIMEOUT : 0);
+			mWindow->fadeToBlackNow(LAUNCH_BLACK_TIMEOUT);
 
 			// there is something to do first (an install, an update): ES comes back from the black
 			if (offerEmulator(Settings::getInstance()->getInt("UpdateChordTime")))
