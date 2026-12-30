@@ -104,6 +104,11 @@ void GameView::setInfoGame(FileData* game)
 }
 
 // the game of this view is the one that is running (the info of a game is not always)
+bool GameView::canBeClosed() const
+{
+	return (!mInfo || isOpenGame()) && GameSession::canClose();
+}
+
 bool GameView::isOpenGame() const
 {
 	return mGame != nullptr && GameSession::isRunningGame(mGame);
@@ -651,8 +656,7 @@ void GameView::resume()
 
 void GameView::askClose()
 {
-	// the info of a game that is not open has nothing to close
-	if (!mInfo || isOpenGame())
+	if (canBeClosed())
 		GameSession::confirmClose(mWindow);
 }
 
@@ -688,7 +692,7 @@ void GameView::openOptions()
 			self->editMetadata();
 		}, ":/icons/edit-fill.svg");
 
-	if (!mInfo || isOpenGame())
+	if (canBeClosed())
 		s->addEntry(_("CLOSE"), false, [this, s]
 		{
 			GameView* self = this;
@@ -839,7 +843,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 	if (descriptionMax() > 0)
 		prompts.push_back(HelpPrompt("lr", _("SCROLL TEXT")));
 
-	if (!mInfo || isOpenGame())
+	if (canBeClosed())
 		prompts.push_back(HelpPrompt("x", _("CLOSE")));
 
 	prompts.push_back(HelpPrompt(BUTTON_BACK, mInfo ? _("BACK") : _("HOME")));

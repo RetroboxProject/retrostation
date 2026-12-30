@@ -41,7 +41,7 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
 - **See what is open** is for *Game settings > Detect the open game*, which is experimental and off: Home shows the game that
   is open, to go back to it. It does not need root, but Android has no screen to give the permission: connect the device to a
   computer with adb and run this once (it stays until the app is uninstalled).
-  Without root Android does not let a game be closed from Home: it opens the info of the emulator, that has *Force stop*.
+  Without root Android does not let a game be closed from here, so there is no way to in the frontend.
 
   ```bash
   adb shell pm grant org.retrobox.retrostation android.permission.DUMP

@@ -671,25 +671,11 @@ namespace AndroidEmulators
 
 	bool close()
 	{
-		if (!sSession.active)
-			return false;
-
-		const std::string package = sSession.package; // (the session may end as what was played is added)
-		if (!askToClose())
-			return false;
-
-		// Without root the system may not have done it
-		if (!canClose() && canSee() && AndroidBridge::run("android-alive " + package) == 0)
+		if (!sSession.active || !canClose() || !askToClose())
 			return false;
 
 		endSession();
 		return true;
-	}
-
-	void openInfo()
-	{
-		if (sSession.active)
-			AndroidBridge::run("android-app-info " + sSession.package);
 	}
 
 	bool canSee()

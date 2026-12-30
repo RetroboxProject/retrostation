@@ -84,12 +84,9 @@ namespace AndroidEmulators
 	// Brings the emulator of the open game to the front. If it cannot be done the game is over, and it is false
 	bool resume();
 
-	// Ends the emulator of the open game (what was played is added first). With root it is gone when this returns, or it is false
-	// and the game is still open; without it the system is asked to, and it may not do it. False too when no game is open.
+	// Ends the emulator of the open game (what was played is added first). It is gone when this returns, or it is false and the game
+	// is still open: there is no way without root (see canClose). False too when no game is open.
 	bool close();
-
-	// The screen of Android about the emulator of the open game, where the user can force it to stop
-	void openInfo();
 }
 
 #endif // __ANDROID__

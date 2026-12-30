@@ -6331,9 +6331,6 @@ msgstr "Conecta el dispositivo a un ordenador con adb y ejecuta esto en él, una
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr "Este dispositivo no tiene acceso root. No hace falta: solo sirve para cerrar los juegos abiertos desde aquí"
 
-msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
-msgstr "Android no deja cerrar un juego desde aquí sin root. Puedes hacerlo en la información de su emulador, con Forzar detención."
-
 msgid "EXPERIMENTAL"
 msgstr "EXPERIMENTAL"
 

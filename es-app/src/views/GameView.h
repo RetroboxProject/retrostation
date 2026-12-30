@@ -71,6 +71,7 @@ private:
 
 	void reload();
 	bool isOpenGame() const;
+	bool canBeClosed() const; // the game is open, and it can be ended from here
 	void relayout();
 	void ensureThumbVisible();
 	void clampScroll();

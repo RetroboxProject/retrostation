@@ -6060,9 +6060,6 @@ msgstr ""
 msgid "This device has no root access. It is not needed: it is only to close the open games from here"
 msgstr ""
 
-msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
-msgstr ""
-
 msgid "EXPERIMENTAL"
 msgstr ""
 
