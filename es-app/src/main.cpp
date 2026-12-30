@@ -1097,6 +1097,8 @@ int main(int argc, char* argv[])
 					Settings::setSystemAnimationsOff(AndroidBridge::animationsOff());
 					AndroidApps::refreshSystemWallpaper(); // the user may have changed it
 					AndroidEmulators::onForeground(); // (the time played of the game that was started)
+					if (!AudioManager::getInstance()->isMusicAllowed()) // (it was stopped for that game)
+						ViewController::get()->resumeMusic();
 					WatchersManager::resume();
 					continue;
 				}

@@ -1048,11 +1048,12 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 		saveToGamelistRecovery(gameToUpdate);
 	}
 
-	// ES kept alive behind the game has its GUI shown by the session, when the focus is back
+	// ES kept alive behind the game has its GUI shown by the session, and its music back, when the focus is
 	if (!windowKept)
+	{
 		window->reactivateGui();
-
-	ViewController::playMusic(true);
+		ViewController::get()->resumeMusic();
+	}
 
 	if (exitCode >= 200 && exitCode <= 300)
 		showLaunchError(window, exitCode);

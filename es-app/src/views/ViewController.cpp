@@ -41,7 +41,7 @@
 #include "AudioManager.h"
 
 // how long the music takes to fade to silence when a game is chosen
-static const int MUSIC_FADE_OUT_MS = 350;
+static const int MUSIC_FADE_OUT_MS = 100; // as the screen (see Window::fadeToBlackNow)
 #include "FileSorts.h"
 #include "CollectionSystemManager.h"
 #include "guis/GuiImageViewer.h"
@@ -1110,11 +1110,13 @@ bool ViewController::doLaunchGame(FileData* game, LaunchGameOptions options)
 	// Silence TTS when launching a game
 	TextToSpeech::getInstance()->say(" ");
 
-	if (game->launchGame(mWindow, options))
-		if (game->getSourceFileData()->getSystemName() == "windows_installers")
-			return true;
+	const bool launched = game->launchGame(mWindow, options);
 
-	return false;
+	// it did not start: the music is back
+	if (!launched && !AudioManager::getInstance()->isMusicAllowed())
+		resumeMusic();
+
+	return launched && game->getSourceFileData()->getSystemName() == "windows_installers";
 }
 
 static const int RETURN_HOLD = 250;
@@ -1336,7 +1338,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			emulator = emulator.substr(0, emulator.find('_'));
 		}
 
-		const bool taken = EmulatorUpdate::handleLaunch(mWindow, emulator, chordTime, [this, game, options, center, targetSize, allowCheckLaunchOptions](bool installed)
+		return EmulatorUpdate::handleLaunch(mWindow, emulator, chordTime, [this, game, options, center, targetSize, allowCheckLaunchOptions](bool installed)
 		{
 			if (!installed)
 			{
@@ -1351,10 +1353,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			offered = false;
 		});
 
-		// The music is off from when a game is opened to when it is over, also while its emulator is installed
-		if (taken && AudioManager::isInitialized())
-			AudioManager::getInstance()->fadeOutAndHold(MUSIC_FADE_OUT_MS);
-		return taken;
 	};
 
 	// RomM game not downloaded yet : download it, then launch it the same way
@@ -1494,6 +1492,10 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	stopAnimation(1); // make sure the fade in isn't still playing
 	mWindow->stopNotificationPopups(); // make sure we disable any existing info popup
 
+	// The music is off from when a game is opened to when it is over, whatever is done first (its emulator is installed)
+	if (AudioManager::isInitialized())
+		AudioManager::getInstance()->fadeOutAndHold(MUSIC_FADE_OUT_MS);
+
 	// The screen fades to black and waits there, instead of zooming into the game art or
 	// fading out. ES shows up from black when the window gets the focus back (see Window).
 	// Picking one of the old styles as the game transition explicitly keeps them working.
@@ -1506,10 +1508,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 		{
 			mLockInput = true;
 			GuiComponent::isLaunchTransitionRunning = true;
-
-			// the music fades to silence while the screen goes black, and stops for good
-			if (home && AudioManager::isInitialized())
-				AudioManager::getInstance()->fadeOutAndHold(MUSIC_FADE_OUT_MS);
 
 			// the launch may block the UI thread until the game is over: the fade is drawn first
 			mWindow->fadeToBlackNow(home ? LAUNCH_BLACK_TIMEOUT : 0);
@@ -1525,10 +1523,6 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 			}
 
 			const bool reloadGames = doLaunchGame(game, options);
-
-			// the game did not start: the music is back
-			if (home && !GameSession::isProcessSession())
-				resumeMusic();
 
 			// (the game of an emulator of Android is not a process of this app: the launch ends as any other)
 			if (GameSession::isProcessSession())
