@@ -136,6 +136,11 @@ namespace
 	size_t sLastPlayedStamp = 0;
 }
 
+void forgetLastPlayed()
+{
+	sLastPlayedKnown = false;
+}
+
 FileData* HomeView::findGame(const std::string& systemName, const std::string& path)
 {
 	SystemData* system = SystemData::getSystem(systemName);
@@ -254,7 +259,7 @@ void HomeView::saveTiles()
 
 void HomeView::reload()
 {
-	sLastPlayedKnown = false;
+	forgetLastPlayed();
 	if (mRandomPath.empty())
 		mRandomKnown = false; // (it never got a game to suggest: it is chosen when the tiles are built)
 	reloadTiles();

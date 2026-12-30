@@ -363,6 +363,8 @@ static bool sArtStale = false;
 
 void HomeView::invalidate(bool tilesChanged)
 {
+	forgetLastPlayed(); // (a game that was played changes its data, not the number of games)
+
 	if (tilesChanged)
 		sTilesStale = true;
 	else
