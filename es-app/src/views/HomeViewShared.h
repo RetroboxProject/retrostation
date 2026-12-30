@@ -57,9 +57,10 @@
 
 static const float PI = 3.14159265f;
 
-// A finger on a tile for this long lifts it; on an empty place for this long, it begins the editing of the tiles
+// A finger that stays for this long begins the editing of the tiles (less, and a slow scroll would do it); once they are
+// being edited, a tile is lifted sooner
+static const int HOLD_MS = 450;
 static const int LIFT_MS = 280;
-static const int EMPTY_HOLD_MS = 450;
 
 // The colors of the tiles (HomeViewRender.cpp): a widget has its own, or none (clear: only its volume is seen)
 bool tileIsClear(const HomeLayout::Tile& tile);

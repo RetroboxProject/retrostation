@@ -1361,7 +1361,7 @@ void HomeView::update(int deltaTime)
 
 		if (tile >= 0)
 		{
-			if (mLiftTile < 0 && mPressMs >= LIFT_MS)
+			if (mLiftTile < 0 && mPressMs >= (mTileMode == TileMode::Edit ? LIFT_MS : HOLD_MS))
 			{
 				// (held: it is the tile that is edited, not a press for the widget)
 				if (mWidgetTouch >= 0)
@@ -1375,7 +1375,7 @@ void HomeView::update(int deltaTime)
 			}
 
 		}
-		else if (mPressMs >= EMPTY_HOLD_MS && mTileMode == TileMode::None && inPanelAt(mPointer.pressX, mPointer.pressY))
+		else if (mPressMs >= HOLD_MS && mTileMode == TileMode::None && inPanelAt(mPointer.pressX, mPointer.pressY))
 		{
 			mPointer.cancel();
 			mWindow->releaseMouseCapture();
