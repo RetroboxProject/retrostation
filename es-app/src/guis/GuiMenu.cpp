@@ -422,7 +422,6 @@ void GuiMenu::openAccountsSettings(Window* window, bool onRomm)
 			s->addEntry(Utils::String::toUpper(service->getName()), true, [window, service] { openMusicServiceSettings(window, service); });
 
 	GuiScraperStart::addAccounts(s);
-	s->onFinalize([] { Settings::getInstance()->saveFile(); });
 
 	window->pushGui(s);
 }

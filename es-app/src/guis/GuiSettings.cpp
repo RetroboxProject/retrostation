@@ -130,9 +130,6 @@ void GuiSettings::save()
 	if (!mDoSave)
 		return;
 
-	if(!mSaveFuncs.size())
-		return;
-
 	for(auto it = mSaveFuncs.cbegin(); it != mSaveFuncs.cend(); it++)
 		(*it)();
 

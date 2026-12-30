@@ -23,8 +23,6 @@ GuiScraperStart::GuiScraperStart(Window* window)
 	setOnTabIndexChanged([&] { loadActivePage(); });
 
 	loadActivePage();
-
-	onFinalize([] { Settings::getInstance()->saveFile(); });
 }
 
 void GuiScraperStart::loadActivePage()
