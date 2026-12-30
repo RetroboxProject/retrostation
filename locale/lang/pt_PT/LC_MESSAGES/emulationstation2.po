@@ -6240,3 +6240,10 @@ msgstr "NÃO FOI POSSÍVEL GUARDAR:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Falta o destino do jogo de ScummVM. Vai escrito no seu ficheiro:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "O %s que tens instalado vem de outra loja, por isso não pode ser atualizado daqui. Primeiro é preciso desinstalá-lo, e as suas definições vão com ele."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Abre-o e transfere os núcleos dos teus jogos: Menu principal > Atualizador online > Transferidor de núcleos"

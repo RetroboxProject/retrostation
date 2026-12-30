@@ -6146,3 +6146,10 @@ msgstr[2] "Pred %d sekundami"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Chýba cieľ hry ScummVM. Je zapísaný v jeho súbore:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr ""
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr ""

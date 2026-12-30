@@ -1,14 +1,79 @@
 #include "tasks/EmulatorUpdate.h"
 
-#include "ApiSystem.h"
 #include "InputManager.h"
 #include "LocaleES.h"
-#include "Log.h"
 #include "Window.h"
 #include "guis/GuiMsgBox.h"
+#include "utils/StringUtil.h"
+
+#ifdef __ANDROID__
+#include "ContentInstaller.h"
+#include "platform/android/AndroidBridge.h"
+#include "systems/SystemsConfigFiles.h"
+
+namespace
+{
+#ifdef __aarch64__
+	const char* const ABI = "arm64-v8a";
+#else
+	const char* const ABI = "armeabi-v7a";
+#endif
+
+	// The app of an emulator: the one that is installed, or else the first one that is for this device. Its command says which
+	// ones it can be ("-n package/activity"). Without an url there is nothing to install it from
+	SystemsConfig::Apk apkOf(const std::string& emulator, bool& installed)
+	{
+		const SystemsConfig::Config& config = SystemsConfigFiles::config();
+		const SystemsConfig::Emulator* found = config.findEmulator(emulator);
+
+		SystemsConfig::Apk first;
+		installed = false;
+		for (const std::string& command : found != nullptr ? found->alternatives() : std::vector<std::string>())
+		{
+			const std::string package = Utils::String::extractString(command, " -n ", "/", false);
+			const auto it = config.apks.find(package);
+			const SystemsConfig::Apk apk = it != config.apks.cend() ? it->second : SystemsConfig::Apk();
+
+			installed = AndroidBridge::run("android-installed " + package) == 0;
+			if (installed)
+				return apk;
+
+			if (first.url.empty() && (apk.abi.empty() || apk.abi == ABI))
+				first = apk;
+		}
+
+		return first;
+	}
+}
+
+bool EmulatorUpdate::handleLaunch(Window* window, const std::string& emulator, int chordTime, const std::function<void(bool)>& finished)
+{
+	bool installed;
+	const SystemsConfig::Apk apk = apkOf(emulator, installed);
+	if (window == nullptr || apk.url.empty() || (installed && !InputManager::getInstance()->waitReinstallChord(chordTime)))
+		return false;
+
+	const auto say = [&apk](const std::string& text) { return Utils::String::replace(text, "%s", apk.name); };
+	const auto close = [finished] { finished(false); };
+
+	const std::string content = apk.package + " " + apk.url + " " + apk.name;
+	if (ContentInstaller::IsInQueue(ContentInstaller::CONTENT_APK_INSTALL, content))
+	{
+		window->pushGui(new GuiMsgBox(window, say(_("DOWNLOADING %s...")), _("OK"), close, ICON_INFORMATION));
+		return true;
+	}
+
+	window->pushGui(new GuiMsgBox(window, say(installed ? _("Install %s again? It will be updated.") : _("%s is not installed. Install it now?")),
+		_("YES"), [window, content, close] { ContentInstaller::Enqueue(window, ContentInstaller::CONTENT_APK_INSTALL, content); close(); },
+		_("NO"), close));
+	return true;
+}
+#else
+
+#include "ApiSystem.h"
+#include "Log.h"
 #include "views/ViewController.h"
 #include "utils/FileSystemUtil.h"
-#include "utils/StringUtil.h"
 
 #include <cstdio>
 #include <cstring>
@@ -174,3 +239,4 @@ namespace EmulatorUpdate
 		return installEmulator(window, retrobox, emulator, finished);
 	}
 }
+#endif

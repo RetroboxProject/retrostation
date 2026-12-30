@@ -6270,3 +6270,10 @@ msgstr "NO S'HA POGUT DESAR:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Falta el destí del joc de ScummVM. Va escrit al seu fitxer:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "El %s que tens instal·lat ve d'una altra botiga, així que no es pot actualitzar des d'aquí. Abans cal desinstal·lar-lo, i la seva configuració se'n va amb ell."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Obre'l i descarrega els nuclis dels teus jocs: Menú principal > Actualitzador en línia > Descarregador de nuclis"

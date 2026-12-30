@@ -2,6 +2,7 @@
 #ifndef ES_APP_SYSTEMS_SYSTEMS_CONFIG_H
 #define ES_APP_SYSTEMS_SYSTEMS_CONFIG_H
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -64,10 +65,20 @@ namespace SystemsConfig
 		const std::string& preferred() const { return defaultEmulator.empty() ? emulators.front() : defaultEmulator; }
 	};
 
+	// Where an app is installed from, and updated (see EmulatorUpdate)
+	struct Apk
+	{
+		std::string package;
+		std::string name; // what is shown
+		std::string abi;  // the devices it is for, as Android calls them (all of them when empty)
+		std::string url;
+	};
+
 	struct Config
 	{
 		std::vector<Console> consoles;
 		std::vector<Emulator> emulators;
+		std::map<std::string, Apk> apks; // by their package
 
 		// What was wrong in the files but did not stop them from being read (an entry without a name, a
 		// console that names an emulator that is not there...): it is written in the log

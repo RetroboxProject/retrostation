@@ -35,6 +35,12 @@
 		</command>
 	</libretro>
 
+	<!-- What can be installed from the frontend when it is missing, and updated with L1+R1 as a game starts: the app of each
+	     package that the commands start -->
+	<apk package="com.retroarch.aarch64" name="RetroArch" abi="arm64-v8a">https://buildbot.libretro.com/nightly/android/RetroArch_aarch64.apk</apk>
+	<apk package="com.retroarch.ra32" name="RetroArch" abi="armeabi-v7a">https://buildbot.libretro.com/nightly/android/RetroArch_ra32.apk</apk>
+	<apk package="com.retroarch" name="RetroArch">https://buildbot.libretro.com/nightly/android/RetroArch.apk</apk>
+
 	<emulator>
 		<name>81_libretro</name>
 		<label>RetroArch (81)</label>

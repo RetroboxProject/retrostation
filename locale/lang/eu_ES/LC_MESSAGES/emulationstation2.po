@@ -6568,3 +6568,10 @@ msgstr[1] "duela %d segundo"
 
 #~ msgid "UPDATE FAILED, THE SYSTEM WILL NOW REBOOT"
 #~ msgstr "EGUNERAKETAK HUTS EGIN DU. SISTEMA BERRABIARAZIKO DA ORAIN"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "Instalatuta dagoen %s beste denda batetik dator, beraz ezin da hemendik eguneratu. Lehenik desinstalatu egin behar da, eta bere ezarpenak galduko dira."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Ireki eta deskargatu zure jokoen nukleoak: Main menu > Online updater > Core downloader"

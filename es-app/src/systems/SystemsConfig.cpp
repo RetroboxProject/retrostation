@@ -115,6 +115,7 @@ namespace
 		std::map<std::string, bool> consoleDeleted;
 
 		std::string libretro; // the command of the cores of RetroArch
+		std::map<std::string, SystemsConfig::Apk> apks;
 		std::map<std::string, Emulator> emulators;
 		std::vector<std::string> emulatorOrder;
 		std::map<std::string, bool> emulatorDeleted;
@@ -174,6 +175,12 @@ namespace
 
 		for (pugi::xml_node entry : entriesOf(doc, "libretro"))
 			read.libretro = childText(entry, "command");
+
+		for (pugi::xml_node entry : entriesOf(doc, "apk"))
+		{
+			const std::string package = entry.attribute("package").as_string();
+			read.apks[package] = { package, entry.attribute("name").as_string(package.c_str()), entry.attribute("abi").as_string(), trim(entry.text().as_string()) };
+		}
 
 		for (pugi::xml_node entry : entriesOf(doc, "emulator"))
 		{
@@ -391,6 +398,8 @@ namespace SystemsConfig
 
 		for (const Emulator& emulator : known.emulators)
 			out.emulators.push_back(emulator);
+
+		out.apks = read.apks;
 
 		// ---- the consoles ----
 		for (const Layer& layer : consoleSorted)

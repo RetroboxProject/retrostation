@@ -20,6 +20,9 @@ class Window;
 //     the installer, or its executable and status 3 when it is there): it is offered to be
 //     installed (`--install-emulator INSTALLER`), and the game starts once it is.
 // Without that command nothing is offered and the launch goes on.
+//
+// On Android an emulator is an app: the ones that have an <apk> in the configuration (config/emulators.xml) are offered in the
+// same way, and they are downloaded and handed to Android as the updates of the frontend are (see ContentInstaller).
 namespace EmulatorUpdate
 {
 	// Takes over the launch of a game or Kodi when there is something to offer: the update (the
@@ -27,11 +30,7 @@ namespace EmulatorUpdate
 	// that the caller launches nothing for now. `finished` is called when that is over: with true
 	// if the emulator got installed, to launch it (never after an update). `emulator` is the
 	// emulator's name, as in the systems' yaml, and `chordTime` the milliseconds to wait for the chord.
-#ifdef __ANDROID__
-	inline bool handleLaunch(Window*, const std::string&, int, const std::function<void(bool)>&) { return false; } // (there is no Retrobox)
-#else
 	bool handleLaunch(Window* window, const std::string& emulator, int chordTime, const std::function<void(bool)>& finished);
-#endif
 }
 
 #endif // ES_APP_TASKS_EMULATOR_UPDATE_H

@@ -6247,3 +6247,10 @@ msgstr "HET KON NIET WORDEN OPGESLAGEN:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Het doel van het spel van ScummVM ontbreekt. Het staat in het bestand:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "De geïnstalleerde %s komt uit een andere winkel en kan hier niet worden bijgewerkt. Verwijder hem eerst; de instellingen gaan dan ook weg."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Open het en download de cores van je spellen: Hoofdmenu > Online updater > Core-downloader"

@@ -7255,3 +7255,10 @@ msgstr[2] "%d секунд назад"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Не хватает цели игры ScummVM. Она записана в её файле:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "Установленный %s взят из другого магазина, поэтому обновить его отсюда нельзя. Сначала его нужно удалить, и его настройки удалятся вместе с ним."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Открой его и скачай ядра для своих игр: Главное меню > Онлайн-обновления > Загрузчик ядер"

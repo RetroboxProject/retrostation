@@ -7446,3 +7446,10 @@ msgstr "NON È STATO POSSIBILE SALVARLO:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Manca la destinazione del gioco di ScummVM. È scritta nel suo file:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "Il %s installato viene da un altro store, quindi non può essere aggiornato da qui. Prima va disinstallato, e le sue impostazioni se ne vanno con lui."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Aprilo e scarica i core dei tuoi giochi: Menu principale > Aggiornamenti online > Scarica core"

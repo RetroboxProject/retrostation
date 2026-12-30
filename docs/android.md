@@ -20,6 +20,8 @@ The emulators are apps, and you install them. Retrostation knows RetroArch, PPSS
 melonDS, DraStic, Joey64, M64Plus FZ, NetherSX2, ARMSX2, aPS3e, Eden, Cemu, Vita3K, ScummVM, JL-Mod, J2ME Loader,
 EKA2L1 and the forks of Winlator. *Game settings > Consoles and emulators* says which one plays each system, and changes it.
 
+- **RetroArch** is offered to be installed when it is missing. Hold L1+R1 as one of its games starts to update it. It is the
+  nightly build of libretro: the one of another store has to be uninstalled first.
 - **RetroArch's cores** are downloaded in RetroArch itself. Retrostation cannot know which ones it has.
 - **PS Vita:** the game has to be installed in Vita3K. The file only says which one it is, by its name:
   `Game [PCSE00000].psvita`.

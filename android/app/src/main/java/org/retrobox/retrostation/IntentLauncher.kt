@@ -16,7 +16,7 @@ import android.view.InputDevice
 /**
  * Runs the commands that the systems' `<command>` templates produce on Android.
  *
- *   android-launch <component>   starts an app by its component, "package/Activity" (see AppCatalog)
+ *   android-launch <component>   starts an app by its component, "package/Activity" (see AppCatalog), or by its package alone
  *   android-am start <options>   starts an activity, with the options of the `am start` shell tool
  *   android-resume <package>     brings the app that is behind to the front (the emulator of the open game)
  *   android-fresh <command>      one of the two above, as root and with the app closed first if it was open: most emulators do not take
@@ -32,6 +32,8 @@ import android.view.InputDevice
  *   android-gallery              opens the default gallery of the system, as any app that is started (nothing is tracked)
  *   android-wallpaper            asks for a picture (with the app that the user chooses) for the wallpaper of the system
  *   android-app-info <component> opens the settings of the system about the app ("App info")
+ *   android-update <0|1>         downloads and installs the new version of this app, with the prereleases or not (see AndroidUpdater)
+ *   android-install <package> <url> the same with another app. Both wait for the user to answer Android
  *   android-uninstall <component> asks the system to uninstall the app (the user answers in a dialog of Android)
  *   android-scan <folder>        tells the gallery (the media of Android) to look at a folder again
  *   android-installed <component> OK while the app is installed, NOT_FOUND when it is gone
@@ -82,10 +84,11 @@ class IntentLauncher(private val context: Context) {
         }
 
         val args = words.drop(1)
-        if (words[0] == "android-update") {
-            val allowPrereleases = args.firstOrNull() == "1"
-            val activity = Bridge.currentActivity() ?: return FAILED
-            return AndroidUpdater.run(activity, allowPrereleases)
+        if (words[0] == COMMAND_UPDATE) {
+            return AndroidUpdater.update(context, args.firstOrNull() == "1")
+        }
+        if (words[0] == COMMAND_INSTALL) {
+            return AndroidUpdater.install(context, packageOf(args) ?: return FAILED, args.getOrNull(1) ?: return FAILED)
         }
         if (words[0] == COMMAND_PERMISSION) {
             return permission(args)
@@ -369,6 +372,10 @@ class IntentLauncher(private val context: Context) {
             return null
         }
 
+        if ('/' !in flat) {
+            return context.packageManager.getLaunchIntentForPackage(flat)
+        }
+
         val component = ComponentName.unflattenFromString(flat)
         if (component == null) {
             Log.e(TAG, "$COMMAND_LAUNCH: '$flat' is not a component (package/Activity)")
@@ -430,6 +437,8 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_WALLPAPER = "android-wallpaper"
         const val COMMAND_SCAN = "android-scan"
         const val COMMAND_APP_INFO = "android-app-info"
+        const val COMMAND_UPDATE = "android-update"
+        const val COMMAND_INSTALL = "android-install"
         const val COMMAND_UNINSTALL = "android-uninstall"
         const val COMMAND_INSTALLED = "android-installed"
         private const val REBOOTER_PACKAGE = "org.switchroot.rebooter"
@@ -441,6 +450,8 @@ class IntentLauncher(private val context: Context) {
         const val NOT_FOUND = 2
         const val DENIED = 3
         const val UP_TO_DATE = 4
+        const val CANCELLED = 5
+        const val CONFLICT = 6
 
         private const val TAG = "RetroStation"
         private const val CLOSED = -1

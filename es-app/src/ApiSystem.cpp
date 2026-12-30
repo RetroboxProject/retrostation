@@ -2341,20 +2341,23 @@ bool ApiSystem::downloadFile(const std::string url, const std::string fileName, 
 }
 
 #ifdef __ANDROID__
-std::pair<std::string, int> ApiSystem::installAppUpdate(bool allowPrereleases, const std::function<void(const std::string)>& func)
+std::pair<std::string, int> ApiSystem::installApk(const std::string& command, const std::string& name, const std::function<void(const std::string)>& func)
 {
-	if (func != nullptr)
-		func(_("CHECKING FOR UPDATES"));
+	const auto say = [&name](const std::string& text) { return Utils::String::replace(text, "%s", name); };
 
-	auto update = std::async(std::launch::async, [allowPrereleases] { return AndroidBridge::run(std::string("android-update ") + (allowPrereleases ? "1" : "0")); });
-	while (update.wait_for(std::chrono::milliseconds(100)) != std::future_status::ready)
+	func(_("CHECKING FOR UPDATES"));
+
+	auto install = std::async(std::launch::async, [command] { return AndroidBridge::run(command); });
+	while (install.wait_for(std::chrono::milliseconds(100)) != std::future_status::ready)
 	{
 		const int percent = AndroidBridge::updateProgress();
-		if (func != nullptr && percent >= 0)
-			func("Downloading RetroStation >>> " + std::to_string(percent) + " %");
+		if (percent == 100)
+			func(say(_("INSTALLING %s..."))); // (Android asks)
+		else if (percent >= 0)
+			func(say(_("DOWNLOADING %s...")) + " >>> " + std::to_string(percent) + " %");
 	}
 
-	const int result = update.get();
+	const int result = install.get();
 	switch (result)
 	{
 	case 0:
@@ -2363,6 +2366,10 @@ std::pair<std::string, int> ApiSystem::installAppUpdate(bool allowPrereleases, c
 		return { _("retrostation needs permission to install updates. Open Android settings to allow installation from this source, then try again."), result };
 	case AndroidBridge::RESULT_UP_TO_DATE:
 		return { _("THERE IS NO NEW VERSION OF RETROSTATION."), result };
+	case AndroidBridge::RESULT_CANCELLED:
+		return { "", result };
+	case AndroidBridge::RESULT_CONFLICT:
+		return { say(_("The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it.")), result };
 	default:
 		return { _("Could not download or start the update. Check the network and try again."), result };
 	}

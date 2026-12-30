@@ -6546,3 +6546,10 @@ msgstr[2] "%d sekund temu"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Brakuje celu gry ScummVM. Jest on zapisany w jej pliku:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "Zainstalowany %s pochodzi z innego sklepu, więc nie można go stąd zaktualizować. Najpierw trzeba go odinstalować, a jego ustawienia znikną razem z nim."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Otwórz go i pobierz rdzenie do swoich gier: Menu główne > Aktualizator online > Pobieranie rdzenia"

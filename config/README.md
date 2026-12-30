@@ -103,6 +103,18 @@ that starts: that is how the 64 bit, the 32 bit and the store build of the same 
 `-e QUITFOCUS true` tells RetroArch to close itself when it loses the focus, which is how a game ends without root. With
 root it is taken out of the command: RetroArch stays open behind the frontend, and it is resumed.
 
+### Installing it
+
+An emulator is offered to be installed when it is missing, and to be updated when L1+R1 are held as one of its games starts, if
+the app that its command starts has an `<apk>`:
+
+```xml
+<apk package="com.retroarch.aarch64" name="RetroArch" abi="arm64-v8a">https://buildbot.libretro.com/nightly/android/RetroArch_aarch64.apk</apk>
+```
+
+`name` is what is shown, and `abi` the devices that it is for (all of them without it). For now only RetroArch has them, from its
+nightly builds. Android checks that the APK is of that app, and signed by the same people than the one that is installed.
+
 ## What is taken out
 
 An entry that is taken out from the frontend is **not deleted from the file**: it is left with its name and

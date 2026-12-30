@@ -6266,3 +6266,10 @@ msgstr "ES KONNTE NICHT GESPEICHERT WERDEN:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Das Ziel des Spiels von ScummVM fehlt. Es steht in seiner Datei:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "Das installierte %s stammt aus einem anderen Store und kann von hier aus nicht aktualisiert werden. Es muss zuerst deinstalliert werden, und seine Einstellungen gehen dabei verloren."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Öffne es und lade die Cores für deine Spiele herunter: Hauptmenü > Online-Updater > Core-Downloader"

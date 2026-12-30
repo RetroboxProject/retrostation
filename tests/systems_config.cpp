@@ -129,6 +129,22 @@ namespace
 		check(config.findEmulator("one_libretro")->command == "start c/one.so", "a drop-in can change the command of all of them");
 	}
 
+	// What an app is installed from: it is of its package, and a drop-in can change it
+	void testApks()
+	{
+		const std::string stock = "<emulatorList><apk package=\"a.b\" name=\"App\" abi=\"arm64-v8a\">\n https://one \n</apk><apk package=\"c.d\">https://two</apk></emulatorList>";
+		const std::string other = "<apk package=\"a.b\">https://mine</apk>";
+
+		SystemsConfig::Config config;
+		std::string error;
+		SystemsConfig::load({}, { layer("emulators.xml", stock, 0) }, config, error);
+		check(config.apks.size() == 2 && config.apks["a.b"].url == "https://one" && config.apks["a.b"].name == "App" && config.apks["a.b"].abi == "arm64-v8a", "the apps are read");
+		check(config.apks["c.d"].name == "c.d" && config.apks["c.d"].abi.empty(), "without a name it is the package, and without an abi it is for all of them");
+
+		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("mine.xml", other, 1) }, config, error);
+		check(config.apks["a.b"].url == "https://mine" && config.apks["c.d"].url == "https://two", "a drop-in changes the one that it says");
+	}
+
 	std::vector<SystemsConfig::Layer> emulatorsLayer()
 	{
 		return { layer("emulators.xml", EMULATORS, 0) };
@@ -415,6 +431,8 @@ namespace
 		const std::string command = alternatives.empty() ? "" : alternatives.front();
 		check(command == expected, "the command of RetroArch is the one it always was: " + command);
 
+		check(config.apks.size() == 3, "each build of RetroArch can be installed");
+
 		// (the alternatives: the 64 bit build, the 32 bit one and the one of the store, tried in order)
 		check(alternatives.size() == 3, "RetroArch has its three builds");
 		check(alternatives.size() == 3 && alternatives[1].find("android-am start -n com.retroarch.ra32/") == 0, "the 32 bit one is the second");
@@ -433,6 +451,7 @@ int main(int argc, char** argv)
 {
 	testConfig();
 	testCores();
+	testApks();
 	testDropIns();
 	testProblems();
 	testWritten();

@@ -6249,3 +6249,10 @@ msgstr "IL N'A PAS PU ÊTRE ENREGISTRÉ :"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "La cible du jeu de ScummVM manque. Elle est écrite dans son fichier :"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr "Le %s installé vient d’une autre boutique et ne peut pas être mis à jour d’ici. Il faut d’abord le désinstaller, et ses réglages partent avec lui."
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr "Ouvre-le et télécharge les cœurs de tes jeux : Menu principal > Mise à jour en ligne > Téléchargement de cœurs"

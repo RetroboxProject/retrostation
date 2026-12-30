@@ -1,6 +1,5 @@
 package org.retrobox.retrostation
 
-import android.app.Activity
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -9,52 +8,41 @@ import android.content.pm.PackageInstaller
 import android.os.Build
 import android.util.Log
 import org.json.JSONArray
-import java.io.File
+import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
 
-/** Downloads the matching APK and gives it to Android's package installer. UI stays in ES. */
+/** Downloads APKs (the updates of this app, and the emulators) and gives them to Android's package installer. UI stays in ES. */
 object AndroidUpdater {
     private const val TAG = "RetroStation"
     private const val RELEASES = "https://api.github.com/repos/RetroboxProject/retrostation/releases?per_page=30"
     private const val ACTION_INSTALL = "org.retrobox.retrostation.INSTALL_RESULT"
+    private const val ANSWER_MINUTES = 10L // that the user has to answer Android
 
-    /** How much of the APK is downloaded, 0 to 100; -1 before the download. ES asks for it while [run] works. */
+    /** How much of the APK is downloaded, 0 to 100; -1 before the download. ES asks for it while [update] or [install] work. */
     @Volatile
     var progress = -1
         private set
 
-    /**
-     * Called on a worker thread of ES. Returns OK when the installer session was started, UP_TO_DATE when no release
-     * is newer than what is installed, DENIED when there is one but Android does not let this app install it, or FAILED.
-     */
-    fun run(activity: Activity, allowPrereleases: Boolean): Int {
+    private val results = LinkedBlockingQueue<Int>()
+
+    /** Called on a worker thread of ES. UP_TO_DATE when no release is newer than what is installed, else as [install]. */
+    fun update(context: Context, allowPrereleases: Boolean): Int {
         progress = -1
-        return try {
-            val installed = activity.packageManager.getPackageInfo(activity.packageName, 0)
-            val release = latestApk(allowPrereleases)
-            if (release == null || compareVersions(release.version, installed.versionName.orEmpty()) <= 0) {
-                Log.i(TAG, "No update: installed ${installed.versionName}, latest release ${release?.version}")
-                return IntentLauncher.UP_TO_DATE
-            }
-            if (!activity.packageManager.canRequestPackageInstalls()) return IntentLauncher.DENIED
-
-            val apk = File(activity.cacheDir, "retrostation-update.apk")
-            download(release.url, apk)
-
-            val archive = activity.packageManager.getPackageArchiveInfo(apk.absolutePath, 0)
-                ?: throw IllegalStateException("The downloaded file is not a valid APK")
-            if (archive.packageName != activity.packageName)
-                throw IllegalStateException("The release APK is for ${archive.packageName}, not ${activity.packageName}")
-            if (archive.longVersionCode <= installed.longVersionCode)
-                throw IllegalStateException("Android would not install ${archive.versionName} over ${installed.versionName}: its version code is not above")
-
-            install(activity, apk)
-            IntentLauncher.OK
+        val release = try {
+            latestApk(allowPrereleases)
         } catch (e: Exception) {
-            Log.e(TAG, "Update failed", e)
-            IntentLauncher.FAILED
+            Log.e(TAG, "The releases cannot be read", e)
+            return IntentLauncher.FAILED
         }
+        val installed = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+        if (release == null || compareVersions(release.version, installed) <= 0) {
+            Log.i(TAG, "No update: installed $installed, latest release ${release?.version}")
+            return IntentLauncher.UP_TO_DATE
+        }
+        return install(context, context.packageName, release.url)
     }
 
     private class Release(val version: String, val url: String)
@@ -113,7 +101,8 @@ object AndroidUpdater {
         }
     }
 
-    private fun download(url: String, file: File) {
+    /** Writes the APK of [url] to [output]. */
+    private fun download(url: String, output: OutputStream) {
         val connection = URL(url).openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = 15000
@@ -121,40 +110,65 @@ object AndroidUpdater {
             connection.setRequestProperty("User-Agent", "RetroStation-Android")
             if (connection.responseCode !in 200..299)
                 throw IllegalStateException("APK download returned HTTP ${connection.responseCode}")
+            val total = connection.contentLengthLong
+            val buffer = ByteArray(64 * 1024)
+            var done = 0L
             connection.inputStream.use { input ->
-                file.outputStream().use { output ->
-                    val total = connection.contentLengthLong
-                    val buffer = ByteArray(64 * 1024)
-                    var done = 0L
-                    while (true) {
-                        val count = input.read(buffer)
-                        if (count < 0) break
-                        output.write(buffer, 0, count)
-                        done += count
-                        if (total > 0) progress = (done * 100 / total).toInt()
-                    }
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    output.write(buffer, 0, count)
+                    done += count
+                    if (total > 0) progress = (done * 100 / total).toInt()
                 }
             }
-            if (file.length() == 0L) throw IllegalStateException("The downloaded APK is empty")
+            if (done == 0L) throw IllegalStateException("The downloaded APK is empty")
         } finally {
             connection.disconnect()
         }
     }
 
-    private fun install(context: Context, apk: File) {
+    /**
+     * Installs the APK of [url], or updates the app [packageName] with it, and waits for how it ends: OK, CANCELLED when the user
+     * said no to Android, CONFLICT when the app that is installed is signed by someone else, DENIED when Android does not let this
+     * app install anything, or FAILED. Android checks the rest (that it is that app, and that it is not older).
+     */
+    fun install(context: Context, packageName: String, url: String): Int {
+        progress = -1
+        if (!context.packageManager.canRequestPackageInstalls()) return IntentLauncher.DENIED
+
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
+        params.setAppPackageName(packageName)
         val sessionId = installer.createSession(params)
-        installer.openSession(sessionId).use { session ->
-            session.openWrite("base.apk", 0, apk.length()).use { output ->
-                apk.inputStream().use { it.copyTo(output) }
-                session.fsync(output)
+        return try {
+            installer.openSession(sessionId).use { session ->
+                session.openWrite("base.apk", 0, -1).use { output ->
+                    download(url, output)
+                    session.fsync(output)
+                }
+                results.clear()
+                val intent = Intent(context, InstallResultReceiver::class.java).setAction(ACTION_INSTALL)
+                val pending = PendingIntent.getBroadcast(context, sessionId, intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
+                session.commit(pending.intentSender)
             }
-            val intent = Intent(context, InstallResultReceiver::class.java).setAction(ACTION_INSTALL)
-            val pending = PendingIntent.getBroadcast(context, sessionId, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
-            session.commit(pending.intentSender)
+            results.poll(ANSWER_MINUTES, TimeUnit.MINUTES) ?: IntentLauncher.CANCELLED
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not install $packageName from $url", e)
+            runCatching { installer.abandonSession(sessionId) }
+            IntentLauncher.FAILED
         }
+    }
+
+    /** How the installation that [install] waits for has ended (a PackageInstaller.STATUS_*). */
+    fun finished(status: Int) {
+        results.offer(when (status) {
+            PackageInstaller.STATUS_SUCCESS -> IntentLauncher.OK
+            PackageInstaller.STATUS_FAILURE_ABORTED -> IntentLauncher.CANCELLED
+            PackageInstaller.STATUS_FAILURE_CONFLICT -> IntentLauncher.CONFLICT
+            else -> IntentLauncher.FAILED
+        })
     }
 }
 
@@ -167,9 +181,9 @@ class InstallResultReceiver : BroadcastReceiver() {
                 intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
             else intent.getParcelableExtra(Intent.EXTRA_INTENT)
             confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let(context::startActivity)
-        } else if (status != PackageInstaller.STATUS_SUCCESS) {
-            Log.e("RetroStation", "APK installation failed: " +
-                (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "unknown error"))
+            return
         }
+        Log.i("RetroStation", "APK installation ended with status $status: " + intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE))
+        AndroidUpdater.finished(status)
     }
 }

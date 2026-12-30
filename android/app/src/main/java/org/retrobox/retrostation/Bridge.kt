@@ -54,7 +54,7 @@ object Bridge {
         return current.run(command)
     }
 
-    /** How much of the update of the app is downloaded, 0 to 100; -1 before the download. */
+    /** How much of the app that is being installed is downloaded, 0 to 100; -1 before the download. */
     @JvmStatic
     fun updateProgress(): Int = AndroidUpdater.progress
 

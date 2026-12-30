@@ -6054,3 +6054,10 @@ msgstr[0] "%d giây trước"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "Thiếu mục tiêu của trò chơi ScummVM. Nó được ghi trong tệp của nó:"
+
+#, c-format
+msgid "The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it."
+msgstr ""
+
+msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
+msgstr ""

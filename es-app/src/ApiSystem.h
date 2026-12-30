@@ -376,8 +376,8 @@ public:
 	std::string getConnectedWifiSsid();
 
 #ifdef __ANDROID__
-	// Downloads the new version of the app, if any, and hands it to Android. The code is the one of AndroidBridge::run
-	std::pair<std::string, int> installAppUpdate(bool allowPrereleases, const std::function<void(const std::string)>& func = nullptr);
+	// Runs what downloads an app and hands it to Android ("android-update", "android-install"). The code is the one of AndroidBridge::run
+	std::pair<std::string, int> installApk(const std::string& command, const std::string& name, const std::function<void(const std::string)>& func);
 #endif
 
 	bool downloadFile(const std::string url, const std::string fileName, const std::string label = "", const std::function<void(const std::string)>& func = nullptr);
