@@ -52,6 +52,7 @@ namespace
 	jmethodID sPickStateMethod = nullptr;
 	jmethodID sPickResultMethod = nullptr;
 	jmethodID sUpdateProgressMethod = nullptr;
+	jmethodID sUpdateErrorMethod = nullptr;
 	jmethodID sPickResetMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
 	jmethodID sHttpPollMethod = nullptr;
@@ -236,6 +237,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sPickStateMethod = findStatic(env, "pickState", "()I");
 	sPickResultMethod = findStatic(env, "pickResult", "()Ljava/lang/String;");
 	sUpdateProgressMethod = findStatic(env, "updateProgress", "()I");
+	sUpdateErrorMethod = findStatic(env, "updateError", "()Ljava/lang/String;");
 	sPickResetMethod = findStatic(env, "pickReset", "()V");
 
 	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
@@ -249,14 +251,14 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sUpdateProgressMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sUpdateErrorMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sDarkThemeMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
 {
 	bool isAndroidCommand(const std::string& command)
 	{
-		return startsWith(command, "android-update ") || command == "android-update-settings" || startsWith(command, "android-launch ") || startsWith(command, "android-am ") ||
+		return startsWith(command, "android-update ") || startsWith(command, "android-launch ") || startsWith(command, "android-am ") ||
 			startsWith(command, "android-resume ") || startsWith(command, "android-kill ") ||
 			startsWith(command, "android-alive ") || command == "android-root-test";
 	}
@@ -295,6 +297,22 @@ namespace AndroidBridge
 
 		const jint progress = env->CallStaticIntMethod(sBridgeClass, sUpdateProgressMethod);
 		return failed(env) ? -1 : static_cast<int>(progress);
+	}
+
+	std::string updateError()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return "";
+
+		jstring error = static_cast<jstring>(env->CallStaticObjectMethod(sBridgeClass, sUpdateErrorMethod));
+		if (failed(env) || error == nullptr)
+			return "";
+
+		const std::string text = toString(env, error);
+		env->DeleteLocalRef(error);
+		return text;
 	}
 
 	std::vector<AppInfo> listApps()

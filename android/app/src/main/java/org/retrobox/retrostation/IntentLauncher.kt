@@ -90,6 +90,10 @@ class IntentLauncher(private val context: Context) {
         if (words[0] == COMMAND_INSTALL) {
             return AndroidUpdater.install(context, packageOf(args) ?: return FAILED, args.getOrNull(1) ?: return FAILED)
         }
+        if (words[0] == COMMAND_INSTALL_CANCEL) {
+            AndroidUpdater.cancel()
+            return OK
+        }
         if (words[0] == COMMAND_PERMISSION) {
             return permission(args)
         }
@@ -439,6 +443,7 @@ class IntentLauncher(private val context: Context) {
         const val COMMAND_APP_INFO = "android-app-info"
         const val COMMAND_UPDATE = "android-update"
         const val COMMAND_INSTALL = "android-install"
+        const val COMMAND_INSTALL_CANCEL = "android-install-cancel"
         const val COMMAND_UNINSTALL = "android-uninstall"
         const val COMMAND_INSTALLED = "android-installed"
         private const val REBOOTER_PACKAGE = "org.switchroot.rebooter"

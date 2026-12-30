@@ -59,6 +59,9 @@ object Bridge {
     fun updateProgress(): Int = AndroidUpdater.progress
 
     @JvmStatic
+    fun updateError(): String = AndroidUpdater.error
+
+    @JvmStatic
     fun currentActivity(): Activity? = activity
 
     /** The launcher apps, one "component<TAB>stamp<TAB>label" line each, sorted by label. */

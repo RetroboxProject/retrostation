@@ -2347,10 +2347,15 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 
 	func(_("CHECKING FOR UPDATES"));
 
+	int last = -1;
 	auto install = std::async(std::launch::async, [command] { return AndroidBridge::run(command); });
 	while (install.wait_for(std::chrono::milliseconds(100)) != std::future_status::ready)
 	{
 		const int percent = AndroidBridge::updateProgress();
+		if (percent == last)
+			continue;
+
+		last = percent;
 		if (percent == 100)
 			func(say(_("INSTALLING %s..."))); // (Android asks)
 		else if (percent >= 0)
@@ -2371,7 +2376,7 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 	case AndroidBridge::RESULT_CONFLICT:
 		return { say(_("The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it.")), result };
 	default:
-		return { _("Could not download or start the update. Check the network and try again."), result };
+		return { _("Could not download or start the update. Check the network and try again.") + "\n(" + AndroidBridge::updateError() + ")", result };
 	}
 }
 #endif

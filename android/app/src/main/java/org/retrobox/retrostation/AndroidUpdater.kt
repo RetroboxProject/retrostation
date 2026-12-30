@@ -8,7 +8,6 @@ import android.content.pm.PackageInstaller
 import android.os.Build
 import android.util.Log
 import org.json.JSONArray
-import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.LinkedBlockingQueue
@@ -26,6 +25,13 @@ object AndroidUpdater {
     var progress = -1
         private set
 
+    /** Why the last one FAILED, as the system says it. */
+    @Volatile
+    var error = ""
+        private set
+
+    @Volatile
+    private var download: Download? = null
     private val results = LinkedBlockingQueue<Int>()
 
     /** Called on a worker thread of ES. UP_TO_DATE when no release is newer than what is installed, else as [install]. */
@@ -35,6 +41,7 @@ object AndroidUpdater {
             latestApk(allowPrereleases)
         } catch (e: Exception) {
             Log.e(TAG, "The releases cannot be read", e)
+            error = e.message ?: e.toString()
             return IntentLauncher.FAILED
         }
         val installed = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
@@ -101,33 +108,6 @@ object AndroidUpdater {
         }
     }
 
-    /** Writes the APK of [url] to [output]. */
-    private fun download(url: String, output: OutputStream) {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        try {
-            connection.connectTimeout = 15000
-            connection.readTimeout = 60000
-            connection.setRequestProperty("User-Agent", "RetroStation-Android")
-            if (connection.responseCode !in 200..299)
-                throw IllegalStateException("APK download returned HTTP ${connection.responseCode}")
-            val total = connection.contentLengthLong
-            val buffer = ByteArray(64 * 1024)
-            var done = 0L
-            connection.inputStream.use { input ->
-                while (true) {
-                    val count = input.read(buffer)
-                    if (count < 0) break
-                    output.write(buffer, 0, count)
-                    done += count
-                    if (total > 0) progress = (done * 100 / total).toInt()
-                }
-            }
-            if (done == 0L) throw IllegalStateException("The downloaded APK is empty")
-        } finally {
-            connection.disconnect()
-        }
-    }
-
     /**
      * Installs the APK of [url], or updates the app [packageName] with it, and waits for how it ends: OK, CANCELLED when the user
      * said no to Android, CONFLICT when the app that is installed is signed by someone else, DENIED when Android does not let this
@@ -141,10 +121,12 @@ object AndroidUpdater {
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
         params.setAppPackageName(packageName)
         val sessionId = installer.createSession(params)
+        val apk = Download(url) { progress = it }
+        download = apk
         return try {
             installer.openSession(sessionId).use { session ->
                 session.openWrite("base.apk", 0, -1).use { output ->
-                    download(url, output)
+                    apk.writeTo(output)
                     session.fsync(output)
                 }
                 results.clear()
@@ -157,12 +139,20 @@ object AndroidUpdater {
         } catch (e: Exception) {
             Log.e(TAG, "Could not install $packageName from $url", e)
             runCatching { installer.abandonSession(sessionId) }
-            IntentLauncher.FAILED
+            error = e.message ?: e.toString()
+            if (apk.cancelled) IntentLauncher.CANCELLED else IntentLauncher.FAILED
         }
     }
 
-    /** How the installation that [install] waits for has ended (a PackageInstaller.STATUS_*). */
-    fun finished(status: Int) {
+    /** Nobody waits for [install] any more. */
+    fun cancel() {
+        download?.cancelled = true
+        results.offer(IntentLauncher.CANCELLED)
+    }
+
+    /** How the installation that [install] waits for has ended (a PackageInstaller.STATUS_*), and what Android says about it. */
+    fun finished(status: Int, message: String) {
+        error = message
         results.offer(when (status) {
             PackageInstaller.STATUS_SUCCESS -> IntentLauncher.OK
             PackageInstaller.STATUS_FAILURE_ABORTED -> IntentLauncher.CANCELLED
@@ -183,7 +173,8 @@ class InstallResultReceiver : BroadcastReceiver() {
             confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let(context::startActivity)
             return
         }
-        Log.i("RetroStation", "APK installation ended with status $status: " + intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE))
-        AndroidUpdater.finished(status)
+        val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()
+        Log.i("RetroStation", "APK installation ended with status $status: $message")
+        AndroidUpdater.finished(status, message)
     }
 }
