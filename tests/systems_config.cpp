@@ -383,7 +383,7 @@ namespace
 		// (there is no emulator and core: the libretro ones are one emulator each, with the name of the core)
 		check(config.findEmulator("snes9x_libretro") != nullptr, "snes9x is an emulator of its own");
 		check(config.findEmulator("libretro") == nullptr, "there is no emulator called libretro");
-		check(config.findEmulator("mupen64plus") == nullptr, "mupen64plus (M64Plus FZ) is gone");
+		check(config.findEmulator("mupen64plus") != nullptr, "M64Plus FZ is an app of its own");
 		check(config.findEmulator("mupen64plus_next_libretro") != nullptr, "mupen64plus_next is an emulator, as a core");
 
 		for (const SystemsConfig::Console& console : config.consoles)

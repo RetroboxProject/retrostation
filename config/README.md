@@ -147,8 +147,9 @@ The consoles that are not in `systems.xml` are not detected. What is out, on pur
 
 They can be added in a drop-in, as long as their emulator is in `emulators.xml` (or in another drop-in).
 
-`mupen64plus` (M64Plus FZ) is out too: it hands the address of the game from one of its windows to another, and the
-permission to read it ends with the first one.
+A console offers every core that RetroArch has for Android (64 bits) and that says that it plays it. The default is the
+one that is marked: the others are there for who prefers them. The ones that libretro marks as experimental are out,
+except for `play` and `bsnes_cplusplus98`.
 
 ## The ones that start in their own way
 

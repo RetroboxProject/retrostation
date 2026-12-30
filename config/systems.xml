@@ -49,6 +49,9 @@
 		<extension>.3ds .cci .cxi .cia .axf .elf .app .squashfs .zcci .zcia .zcxi</extension>
 		<emulators>
 			<emulator name="azahar" default="true"/>
+			<emulator name="azahar_libretro"/>
+			<emulator name="citra_libretro"/>
+			<emulator name="citra2018_libretro"/>
 		</emulators>
 	</system>
 
@@ -61,6 +64,7 @@
 		<extension>.wav .ddp .mfi .dfi .hfe .mfm .td0 .imd .d77 .d88 .1dd .cqm .cqi .dsk .rom .col .bin .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="gearcoleco_libretro"/>
 		</emulators>
 	</system>
 
@@ -88,6 +92,7 @@
 		<emulators>
 			<emulator name="puae_libretro" default="true"/>
 			<emulator name="puae2021_libretro"/>
+			<emulator name="amiberry_libretro"/>
 		</emulators>
 	</system>
 
@@ -103,6 +108,7 @@
 		<emulators>
 			<emulator name="puae_libretro" default="true"/>
 			<emulator name="puae2021_libretro"/>
+			<emulator name="amiberry_libretro"/>
 		</emulators>
 	</system>
 
@@ -116,6 +122,7 @@
 		<emulators>
 			<emulator name="puae_libretro" default="true"/>
 			<emulator name="puae2021_libretro"/>
+			<emulator name="amiberry_libretro"/>
 		</emulators>
 	</system>
 
@@ -129,6 +136,7 @@
 		<emulators>
 			<emulator name="puae_libretro" default="true"/>
 			<emulator name="puae2021_libretro"/>
+			<emulator name="amiberry_libretro"/>
 		</emulators>
 	</system>
 
@@ -141,6 +149,8 @@
 		<extension>.dsk .sna .tap .cdt .voc .m3u .zip .7z</extension>
 		<emulators>
 			<emulator name="cap32_libretro" default="true"/>
+			<emulator name="crocods_libretro"/>
+			<emulator name="ep128emu_core_libretro"/>
 		</emulators>
 	</system>
 
@@ -165,6 +175,7 @@
 		<extension>.nib .do .po .dsk .mfi .dfi .rti .edd .woz .wav .zip .7z .chd .hdv .2mg</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="applewin_libretro"/>
 		</emulators>
 	</system>
 
@@ -189,6 +200,7 @@
 		<extension>.bin .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="amiarcadia_libretro"/>
 		</emulators>
 	</system>
 
@@ -213,6 +225,7 @@
 		<extension>.hex .zip .7z</extension>
 		<emulators>
 			<emulator name="arduous_libretro" default="true"/>
+			<emulator name="ardens_libretro"/>
 		</emulators>
 	</system>
 
@@ -237,6 +250,9 @@
 		<extension>.a26 .bin .zip .7z</extension>
 		<emulators>
 			<emulator name="stella_libretro" default="true"/>
+			<emulator name="stella2014_libretro"/>
+			<emulator name="stella2023_libretro"/>
+			<emulator name="tia_libretro"/>
 		</emulators>
 	</system>
 
@@ -288,6 +304,7 @@
 		<emulators>
 			<emulator name="hatari_libretro" default="true"/>
 			<emulator name="hatarib_libretro"/>
+			<emulator name="hatari2014_libretro"/>
 		</emulators>
 	</system>
 
@@ -314,6 +331,7 @@
 		<emulators>
 			<emulator name="flycast_libretro" default="true"/>
 			<emulator name="flycast"/>
+			<emulator name="parallel_dc_libretro"/>
 		</emulators>
 	</system>
 
@@ -414,6 +432,7 @@
 		<extension>.chd .cue .toc .nrg .gdi .iso .cdr</extension>
 		<emulators>
 			<emulator name="same_cdi_libretro" default="true"/>
+			<emulator name="mamemess_libretro"/>
 		</emulators>
 	</system>
 
@@ -462,6 +481,8 @@
 		<extension>.bin .col .rom .zip .7z</extension>
 		<emulators>
 			<emulator name="bluemsx_libretro" default="true"/>
+			<emulator name="gearcoleco_libretro"/>
+			<emulator name="jollycv_libretro"/>
 		</emulators>
 	</system>
 
@@ -488,6 +509,7 @@
 		<extension>.bin .rom .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="jollycv_libretro"/>
 		</emulators>
 	</system>
 
@@ -526,6 +548,9 @@
 		<extension>.pc .dos .zip .squashfs .dosz .m3u .iso .cue</extension>
 		<emulators>
 			<emulator name="dosbox_pure_libretro" default="true"/>
+			<emulator name="dosbox_libretro"/>
+			<emulator name="dosbox_core_libretro"/>
+			<emulator name="dosbox_svn_libretro"/>
 		</emulators>
 	</system>
 
@@ -552,6 +577,7 @@
 			<emulator name="flycast" default="true"/>
 			<emulator name="flycast_libretro"/>
 			<emulator name="redream"/>
+			<emulator name="parallel_dc_libretro"/>
 		</emulators>
 	</system>
 
@@ -576,6 +602,7 @@
 		<extension>.bas .com .zip .img .dsk .tap .dtf .trn .128 .cas .cdt .tzx</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="ep128emu_core_libretro"/>
 		</emulators>
 	</system>
 
@@ -589,6 +616,7 @@
 		<extension>.zip .7z</extension>
 		<emulators>
 			<emulator name="fbneo_libretro" default="true"/>
+			<emulator name="fbalpha2012_libretro"/>
 		</emulators>
 	</system>
 
@@ -604,6 +632,8 @@
 			<emulator name="fceumm_libretro" default="true"/>
 			<emulator name="mesen_libretro"/>
 			<emulator name="nestopia_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="rustynes_libretro"/>
 		</emulators>
 	</system>
 
@@ -628,6 +658,7 @@
 		<extension>.bin .m3u .cue .d88 .d77 .xdf .iso .chd .toc .nrg .gdi .cdr .mfi .dfi .hfe .mfm .td0 .imd .1dd .cqm .cqi .dsk .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="geartowns_libretro"/>
 		</emulators>
 	</system>
 
@@ -694,6 +725,10 @@
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="gearsystem_libretro"/>
 			<emulator name="picodrive_libretro"/>
+			<emulator name="blastem_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="smsplus_libretro"/>
 		</emulators>
 	</system>
 
@@ -720,6 +755,15 @@
 			<emulator name="gambatte_libretro" default="true"/>
 			<emulator name="mgba_libretro"/>
 			<emulator name="mesen-s_libretro"/>
+			<emulator name="boytacean_libretro"/>
+			<emulator name="DoubleCherryGB_libretro"/>
+			<emulator name="gearboy_libretro"/>
+			<emulator name="irogb_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="sameboy_libretro"/>
+			<emulator name="skyemu_libretro"/>
+			<emulator name="tgbdual_libretro"/>
+			<emulator name="vba-m_libretro"/>
 		</emulators>
 	</system>
 
@@ -733,6 +777,7 @@
 		<extension>.gb .gb2 .gbc2 .zip .7z</extension>
 		<emulators>
 			<emulator name="tgbdual_libretro" default="true"/>
+			<emulator name="DoubleCherryGB_libretro"/>
 		</emulators>
 	</system>
 
@@ -746,6 +791,12 @@
 		<emulators>
 			<emulator name="mgba_libretro" default="true"/>
 			<emulator name="vba-m_libretro"/>
+			<emulator name="boytacean_libretro"/>
+			<emulator name="gpsp_libretro"/>
+			<emulator name="mednafen_gba_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="skyemu_libretro"/>
+			<emulator name="vba_next_libretro"/>
 		</emulators>
 	</system>
 
@@ -760,6 +811,14 @@
 			<emulator name="gambatte_libretro" default="true"/>
 			<emulator name="mgba_libretro"/>
 			<emulator name="mesen-s_libretro"/>
+			<emulator name="boytacean_libretro"/>
+			<emulator name="DoubleCherryGB_libretro"/>
+			<emulator name="gearboy_libretro"/>
+			<emulator name="irogb_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="sameboy_libretro"/>
+			<emulator name="tgbdual_libretro"/>
+			<emulator name="vba-m_libretro"/>
 		</emulators>
 	</system>
 
@@ -773,6 +832,7 @@
 		<extension>.gbc .gb2 .gbc2 .zip .7z</extension>
 		<emulators>
 			<emulator name="tgbdual_libretro" default="true"/>
+			<emulator name="DoubleCherryGB_libretro"/>
 		</emulators>
 	</system>
 
@@ -833,6 +893,7 @@
 		<extension>.jar .kjx</extension>
 		<emulators>
 			<emulator name="j2me-loader" default="true"/>
+			<emulator name="squirreljme_libretro"/>
 		</emulators>
 	</system>
 
@@ -902,6 +963,7 @@
 			<emulator name="mednafen_lynx_libretro" default="true"/>
 			<emulator name="handy_libretro"/>
 			<emulator name="holani_libretro"/>
+			<emulator name="gearlynx_libretro"/>
 		</emulators>
 	</system>
 
@@ -929,6 +991,10 @@
 		<extension>.zip .7z</extension>
 		<emulators>
 			<emulator name="mamearcade_libretro" default="true"/>
+			<emulator name="hbmame_libretro"/>
+			<emulator name="mame_libretro"/>
+			<emulator name="mame2015_libretro"/>
+			<emulator name="mame2016_libretro"/>
 		</emulators>
 	</system>
 
@@ -976,6 +1042,10 @@
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="gearsystem_libretro"/>
 			<emulator name="picodrive_libretro"/>
+			<emulator name="blastem_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="smsplus_libretro"/>
 		</emulators>
 	</system>
 
@@ -1001,6 +1071,9 @@
 		<emulators>
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="picodrive_libretro"/>
+			<emulator name="blastem_libretro"/>
+			<emulator name="clownmdemu_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
 		</emulators>
 	</system>
 
@@ -1016,6 +1089,8 @@
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="picodrive_libretro"/>
 			<emulator name="blastem_libretro"/>
+			<emulator name="clownmdemu_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
 		</emulators>
 	</system>
 
@@ -1044,6 +1119,7 @@
 		<extension>.bin .zip .7z</extension>
 		<emulators>
 			<emulator name="sameduck_libretro" default="true"/>
+			<emulator name="mamemess_libretro"/>
 		</emulators>
 	</system>
 
@@ -1149,6 +1225,11 @@
 		<extension>.bin .sg .zip .7z</extension>
 		<emulators>
 			<emulator name="gearsystem_libretro" default="true"/>
+			<emulator name="blastem_libretro"/>
+			<emulator name="bluemsx_libretro"/>
+			<emulator name="genesis_plus_gx_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1221,8 +1302,10 @@
 		<extension>.z64 .n64 .v64 .zip .7z</extension>
 		<emulators>
 			<emulator name="joey64" default="true"/>
+			<emulator name="mupen64plus"/>
 			<emulator name="mupen64plus_next_libretro"/>
 			<emulator name="parallel_n64_libretro"/>
+			<emulator name="mupen64plus_next_gles2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1237,6 +1320,8 @@
 			<emulator name="mupen64plus_next_libretro" default="true"/>
 			<emulator name="parallel_n64_libretro"/>
 			<emulator name="joey64"/>
+			<emulator name="mupen64plus"/>
+			<emulator name="mupen64plus_next_gles2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1251,6 +1336,7 @@
 		<emulators>
 			<emulator name="flycast_libretro" default="true"/>
 			<emulator name="flycast"/>
+			<emulator name="parallel_dc_libretro"/>
 		</emulators>
 	</system>
 
@@ -1266,6 +1352,10 @@
 			<emulator name="melonds_libretro"/>
 			<emulator name="desmume_libretro"/>
 			<emulator name="drastic"/>
+			<emulator name="desmume2015_libretro"/>
+			<emulator name="melondsds_libretro"/>
+			<emulator name="noods_libretro"/>
+			<emulator name="skyemu_libretro"/>
 		</emulators>
 	</system>
 
@@ -1280,6 +1370,7 @@
 		<emulators>
 			<emulator name="fbneo_libretro" default="true"/>
 			<emulator name="mamearcade_libretro"/>
+			<emulator name="fbalpha2012_neogeo_libretro"/>
 		</emulators>
 	</system>
 
@@ -1292,6 +1383,7 @@
 		<extension>.cue .iso .chd</extension>
 		<emulators>
 			<emulator name="neocd_libretro" default="true"/>
+			<emulator name="geolith_libretro"/>
 		</emulators>
 	</system>
 
@@ -1307,6 +1399,9 @@
 			<emulator name="fceumm_libretro" default="true"/>
 			<emulator name="mesen_libretro"/>
 			<emulator name="nestopia_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="quicknes_libretro"/>
+			<emulator name="rustynes_libretro"/>
 		</emulators>
 	</system>
 
@@ -1331,6 +1426,7 @@
 		<extension>.ngp .zip .7z</extension>
 		<emulators>
 			<emulator name="mednafen_ngp_libretro" default="true"/>
+			<emulator name="race_libretro"/>
 		</emulators>
 	</system>
 
@@ -1343,6 +1439,7 @@
 		<extension>.ngc .zip .7z</extension>
 		<emulators>
 			<emulator name="mednafen_ngp_libretro" default="true"/>
+			<emulator name="race_libretro"/>
 		</emulators>
 	</system>
 
@@ -1416,6 +1513,7 @@
 		<extension>.d98 .zip .98d .fdi .fdd .2hd .tfd .d88 .88d .hdm .xdf .dup .cmd .hdi .thd .nhd .hdd .hdn .m3u</extension>
 		<emulators>
 			<emulator name="np2kai_libretro" default="true"/>
+			<emulator name="nekop2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1429,6 +1527,9 @@
 		<emulators>
 			<emulator name="mednafen_pce_libretro" default="true"/>
 			<emulator name="mednafen_pce_fast_libretro"/>
+			<emulator name="geargrafx_libretro"/>
+			<emulator name="mednafen_supergrafx_libretro"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1443,6 +1544,9 @@
 		<emulators>
 			<emulator name="mednafen_pce_libretro" default="true"/>
 			<emulator name="mednafen_pce_fast_libretro"/>
+			<emulator name="geargrafx_libretro"/>
+			<emulator name="mednafen_supergrafx_libretro"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1505,6 +1609,8 @@
 		<emulators>
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="picodrive_libretro"/>
+			<emulator name="blastem_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
 		</emulators>
 	</system>
 
@@ -1530,6 +1636,9 @@
 		<emulators>
 			<emulator name="pcsx2" default="true"/>
 			<emulator name="pcsx2_libretro"/>
+			<emulator name="armsx2_libretro"/>
+			<emulator name="pcee2_libretro"/>
+			<emulator name="play_libretro"/>
 		</emulators>
 	</system>
 
@@ -1542,6 +1651,7 @@
 		<extension>.ps3 .psn .iso .squashfs .pkg</extension>
 		<emulators>
 			<emulator name="rpcs3" default="true"/>
+			<emulator name="rpcs3_libretro"/>
 		</emulators>
 	</system>
 
@@ -1581,6 +1691,8 @@
 			<emulator name="pcsx_rearmed_libretro" default="true"/>
 			<emulator name="mednafen_psx_libretro"/>
 			<emulator name="swanstation_libretro"/>
+			<emulator name="mednafen_psx_hw_libretro"/>
+			<emulator name="riverhorse_libretro"/>
 		</emulators>
 	</system>
 
@@ -1643,6 +1755,16 @@
 		<emulators>
 			<emulator name="snes9x_libretro" default="true"/>
 			<emulator name="mesen-s_libretro"/>
+			<emulator name="bsnes_libretro"/>
+			<emulator name="bsnes-jg_libretro"/>
+			<emulator name="bsnes2014_accuracy_libretro"/>
+			<emulator name="bsnes2014_balanced_libretro"/>
+			<emulator name="bsnes2014_performance_libretro"/>
+			<emulator name="bsnes_hd_libretro"/>
+			<emulator name="bsnes_mercury_accuracy_libretro"/>
+			<emulator name="bsnes_mercury_balanced_libretro"/>
+			<emulator name="bsnes_mercury_performance_libretro"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1656,6 +1778,7 @@
 		<emulators>
 			<emulator name="mednafen_saturn_libretro" default="true"/>
 			<emulator name="yabasanshiro_libretro"/>
+			<emulator name="yabause_libretro"/>
 		</emulators>
 	</system>
 
@@ -1710,6 +1833,7 @@
 		<extension>.32x .chd .smd .bin .md .zip .7z</extension>
 		<emulators>
 			<emulator name="picodrive_libretro" default="true"/>
+			<emulator name="blastem_libretro"/>
 		</emulators>
 	</system>
 
@@ -1737,6 +1861,10 @@
 		<emulators>
 			<emulator name="genesis_plus_gx_libretro" default="true"/>
 			<emulator name="gearsystem_libretro"/>
+			<emulator name="blastem_libretro"/>
+			<emulator name="bluemsx_libretro"/>
+			<emulator name="genesis_plus_gx-wide_libretro"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1751,6 +1879,10 @@
 		<emulators>
 			<emulator name="mesen-s_libretro" default="true"/>
 			<emulator name="mgba_libretro"/>
+			<emulator name="gearboy_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="sameboy_libretro"/>
+			<emulator name="vba-m_libretro"/>
 		</emulators>
 	</system>
 
@@ -1782,6 +1914,20 @@
 			<emulator name="mesen-s_libretro"/>
 			<emulator name="snes9x2005_libretro"/>
 			<emulator name="snes9x2010_libretro"/>
+			<emulator name="bsnes-jg_libretro"/>
+			<emulator name="bsnes2014_accuracy_libretro"/>
+			<emulator name="bsnes2014_balanced_libretro"/>
+			<emulator name="bsnes2014_performance_libretro"/>
+			<emulator name="bsnes_cplusplus98_libretro"/>
+			<emulator name="bsnes_hd_libretro"/>
+			<emulator name="bsnes_mercury_accuracy_libretro"/>
+			<emulator name="bsnes_mercury_balanced_libretro"/>
+			<emulator name="bsnes_mercury_performance_libretro"/>
+			<emulator name="mednafen_snes_libretro"/>
+			<emulator name="mednafen_supafaust_libretro"/>
+			<emulator name="mesen2_libretro"/>
+			<emulator name="snes9x2002_libretro"/>
+			<emulator name="snes9x2005_plus_libretro"/>
 		</emulators>
 	</system>
 
@@ -1834,6 +1980,14 @@
 		<extension>.st .fig .bs .smc .sfc .zip .7z</extension>
 		<emulators>
 			<emulator name="snes9x_libretro" default="true"/>
+			<emulator name="bsnes-jg_libretro"/>
+			<emulator name="bsnes2014_accuracy_libretro"/>
+			<emulator name="bsnes2014_balanced_libretro"/>
+			<emulator name="bsnes2014_performance_libretro"/>
+			<emulator name="bsnes_mercury_accuracy_libretro"/>
+			<emulator name="bsnes_mercury_balanced_libretro"/>
+			<emulator name="bsnes_mercury_performance_libretro"/>
+			<emulator name="mednafen_snes_libretro"/>
 		</emulators>
 	</system>
 
@@ -1846,6 +2000,9 @@
 		<extension>.pce .sgx .cue .ccd .chd .zip .7z</extension>
 		<emulators>
 			<emulator name="mednafen_supergrafx_libretro" default="true"/>
+			<emulator name="geargrafx_libretro"/>
+			<emulator name="mednafen_pce_libretro"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -1870,6 +2027,7 @@
 		<extension>.bin .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="funacan_libretro"/>
 		</emulators>
 	</system>
 
@@ -1994,6 +2152,7 @@
 		<extension>.uze .bin .zip</extension>
 		<emulators>
 			<emulator name="uzem_libretro" default="true"/>
+			<emulator name="mamemess_libretro"/>
 		</emulators>
 	</system>
 
@@ -2006,6 +2165,7 @@
 		<extension>.bin .rom .pgm .tvc .zip .7z</extension>
 		<emulators>
 			<emulator name="mamemess_libretro" default="true"/>
+			<emulator name="amiarcadia_libretro"/>
 		</emulators>
 	</system>
 
@@ -2018,6 +2178,7 @@
 		<extension>.bin .gam .vec .zip .7z</extension>
 		<emulators>
 			<emulator name="vecx_libretro" default="true"/>
+			<emulator name="mamemess_libretro"/>
 		</emulators>
 	</system>
 
@@ -2092,6 +2253,7 @@
 		<extension>.wua .wup .wud .wux .rpx .squashfs .wuhb</extension>
 		<emulators>
 			<emulator name="cemu" default="true"/>
+			<emulator name="cemu_libretro"/>
 		</emulators>
 	</system>
 
@@ -2119,6 +2281,7 @@
 		<extension>.ws .zip .7z</extension>
 		<emulators>
 			<emulator name="mednafen_wswan_libretro" default="true"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -2133,6 +2296,7 @@
 		<extension>.wsc .zip .7z</extension>
 		<emulators>
 			<emulator name="mednafen_wswan_libretro" default="true"/>
+			<emulator name="mesen2_libretro"/>
 		</emulators>
 	</system>
 
@@ -2194,6 +2358,7 @@
 		<extension>.tzx .tap .z80 .rzx .scl .trd .dsk .zip .7z</extension>
 		<emulators>
 			<emulator name="fuse_libretro" default="true"/>
+			<emulator name="ep128emu_core_libretro"/>
 		</emulators>
 	</system>
 </systemList>

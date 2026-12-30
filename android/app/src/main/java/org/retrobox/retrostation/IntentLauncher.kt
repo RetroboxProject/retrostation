@@ -388,7 +388,7 @@ class IntentLauncher(private val context: Context) {
         if (romUris.isNotEmpty()) {
             // The emulator that starts may read these games, and nobody else (the provider is not exported).
             // The permission goes with the addresses in the clip, wherever the emulator reads them from (the
-            // data of the intent, or an extra), and ends with its task.
+            // data of the intent, or an extra).
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             val clip = ClipData.newRawUri("rom", romUris.first())
             romUris.drop(1).forEach { clip.addItem(ClipData.Item(it)) }
@@ -398,6 +398,11 @@ class IntentLauncher(private val context: Context) {
         return try {
             context.startActivity(intent)
             lastPackage = intent.component?.packageName ?: intent.`package` ?: ""
+            // The permission of the intent ends with the window that got it, and some emulators (M64Plus FZ) close
+            // that one before they read the game: the app has it too, until the device restarts
+            if (lastPackage.isNotEmpty()) {
+                romUris.forEach { context.grantUriPermission(lastPackage, it, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+            }
             OK
         } catch (e: ActivityNotFoundException) {
             Log.e(TAG, "Nothing handles $intent", e)
