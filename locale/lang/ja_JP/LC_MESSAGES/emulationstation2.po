@@ -6076,3 +6076,6 @@ msgstr[0] "%d 秒前"
 #~ msgstr ""
 #~ "ゲーム リストが更新されると、新しいドライブ コンテンツが利用できるようにな"
 #~ "ります…"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "ScummVM のゲームのターゲットがありません。ファイルに書かれています:"

@@ -6047,3 +6047,6 @@ msgstr[2] "%d секунд тому"
 
 #~ msgid "LAUNCH KODI AT BOOT"
 #~ msgstr "ЗАПУСКАТИ KODI ПРИ ЗАВАНТАЖЕННІ"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Бракує цілі гри ScummVM. Вона записана в її файлі:"

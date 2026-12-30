@@ -6133,3 +6133,6 @@ msgstr[1] "%d másodperce"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "RENDELKEZIK MÉDIÁVAL"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Hiányzik a ScummVM játék célpontja. A fájljában van írva:"

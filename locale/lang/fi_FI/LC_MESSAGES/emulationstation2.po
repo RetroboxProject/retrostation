@@ -5939,3 +5939,6 @@ msgstr[1] "%d sekunttia sitten"
 
 #~ msgid "SWITCH A & B BUTTONS IN EMULATIONSTATION"
 #~ msgstr "VAIHDA A JA B NÄPPÄIMIÄ EMULATIONSTATIONISSA"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "ScummVM-pelin kohde puuttuu. Se on kirjoitettu sen tiedostoon:"

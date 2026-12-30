@@ -69,9 +69,10 @@ of stock are never written: nothing that is deleted in the device can lose the c
 "this file is of the app" (there is no file of the app).
 
 The easy way to change them is the frontend: **Game settings > Consoles and emulators** is a page with the two lists (a tab
-for the consoles and one for the emulators) and opens a window with the fields of an entry. It asks before taking anything
-out, and what is taken out is left with `<deleted>true</deleted>` and its name, so it can be brought back by writing it
-again. It writes one file for each entry, in the folder of its drop-ins.
+for the consoles and one for the emulators) and opens a window with the fields of an entry. The emulators that a console
+offers are marked in a list of all of them, and the one that plays it by default is chosen from those that are marked. It
+asks before taking anything out, and what is taken out is left with `<deleted>true</deleted>` and its name, so it can be
+brought back by writing it again. It writes one file for each entry, in the folder of its drop-ins.
 
 A file written by hand is read the same way: the drop-in whose file name comes first in alphabetical order is the one that
 wins, and what it writes is the entry whole (it is not joined with the one it replaces). The files are read at the start and
@@ -105,7 +106,7 @@ is in Kotlin:
 
 **The systems and the emulators** are the ones of [`config/`](../config/README.md): `systems.xml` has one entry for each
 console, with the name of its folder in Batocera, and `emulators.xml` one for each emulator, with the command that starts
-it (an `am start` line, with `%ROM%`, `%ROMURI%`, `%TITLEID%` and `%SYSTEM%`, and the alternatives of the 32 and 64 bit
+it (an `am start` line, with `%ROM%`, `%ROMURI%`, `%TITLEID%`, `%ROMTARGET%` and `%SYSTEM%`, and the alternatives of the 32 and 64 bit
 builds separated by ` ;; `). There is no emulator and core: each libretro core is an emulator of its own, with the name of
 the core (`snes9x_libretro`). The list of systems of the frontend (`es_systems.cfg`) is made from them at the start
 (`RomsFolder.cpp`), with the emulators of each console and its default first.
@@ -133,5 +134,6 @@ a phone, and RomM.
 How each emulator is started was taken from [ES-DE](https://gitlab.com/es-de/emulationstation-de) (MIT license).
 
 The consoles of `config/systems.xml` were taken from the definitions of retrobox-core, without the ones that are not a
-console: the arcade boards, the computers, Windows, ScummVM and the systems of Android itself (which have their own page:
-the apps, and the ones that are marked as games).
+console: the arcade boards, the computers, Windows and the systems of Android itself (which have their own page: the
+apps, and the ones that are marked as games). ScummVM is one of them (the core of RetroArch plays its games, and the app of
+ScummVM is its other emulator: it is told the game with `%ROMTARGET%`).

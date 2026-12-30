@@ -6120,3 +6120,6 @@ msgstr "Det er det som starter den, med ordene fra am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "DET KUNNE IKKE LAGRES:"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Målet for spillet i ScummVM mangler. Det står i filen:"

@@ -6270,3 +6270,6 @@ msgstr "És el que l'arrenca, amb les paraules de am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "NO S'HA POGUT DESAR:"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Falta el destí del joc de ScummVM. Va escrit al seu fitxer:"

@@ -13,9 +13,10 @@
 	       <command>    what starts it, with the words of `am start` (the page of an emulator says them, they
 	                    can be copied as they are). The game is given with %ROM% (its path), %ROMURI% (its
 	                    address as a content:// of the frontend, for the emulators that cannot read the
-	                    folder) or %TITLEID% (the ID of an installed game of PS Vita), and %SYSTEM% is the
-	                    folder of the console. Several commands separated by " ;; " are tried in order: the
-	                    first one whose app is installed is the one that starts.
+	                    folder), %TITLEID% (the ID of an installed game of PS Vita) or %ROMTARGET% (the target
+	                    of a game of ScummVM: the first line of its file), and %SYSTEM% is the folder of
+	                    the console. Several commands separated by " ;; " are tried in order: the first
+	                    one whose app is installed is the one that starts.
 	       <command-behind>  the same, for when the emulator stays open behind the frontend (root mode, it is
 	                    resumed instead of started again): what makes RetroArch close itself when it loses
 	                    the focus is not there.
@@ -424,6 +425,13 @@
 	</emulator>
 
 	<emulator>
+		<name>scummvm_libretro</name>
+		<label>RetroArch (scummvm)</label>
+		<command>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/scummvm_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;; android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.ra32/cores/scummvm_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;; android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch/cores/scummvm_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</command>
+		<command-behind>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.aarch64/cores/scummvm_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;; android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.ra32/cores/scummvm_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;; android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch/cores/scummvm_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</command-behind>
+	</emulator>
+
+	<emulator>
 		<name>snes9x_libretro</name>
 		<label>RetroArch (snes9x)</label>
 		<command>android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/snes9x_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;; android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.ra32/cores/snes9x_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;; android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch/cores/snes9x_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</command>
@@ -570,6 +578,12 @@
 		<name>vita3k</name>
 		<label>Vita3K</label>
 		<command>android-am start -n org.vita3k.emulator/.Emulator --esa AppStartParameters -r,%TITLEID% ;; android-am start -n org.vita3k.emulator.ikhoeyZX/org.vita3k.emulator.Emulator --esa AppStartParameters -r,%TITLEID%</command>
+	</emulator>
+
+	<emulator>
+		<name>scummvm</name>
+		<label>ScummVM</label>
+		<command>android-am start -n org.scummvm.scummvm/.SplashActivity -a android.intent.action.MAIN -d scummvm:%ROMTARGET% --activity-clear-task --activity-clear-top</command>
 	</emulator>
 
 	<emulator>

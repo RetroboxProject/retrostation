@@ -6247,3 +6247,6 @@ msgstr "Het is wat hem start, met de woorden van am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "HET KON NIET WORDEN OPGESLAGEN:"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Het doel van het spel van ScummVM ontbreekt. Het staat in het bestand:"

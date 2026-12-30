@@ -6452,3 +6452,6 @@ msgstr[2] "%d před sekundami"
 
 #~ msgid "JUMP ON B"
 #~ msgstr "TLAČÍTKO B = NAHORU"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Chybí cíl hry ScummVM. Je zapsán v jejím souboru:"

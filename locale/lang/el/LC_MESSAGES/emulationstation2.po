@@ -6433,3 +6433,6 @@ msgstr[1] "%d δευτερολεπτα πριν"
 
 #~ msgid "AN UPDATE IS AVAILABLE FOR BATOCERA.LINUX"
 #~ msgstr "ΜΙΑ ΑΝΑΒΑΘΜΙΣΗ ΕΙΝΑΙ ΔΙΑΘΕΣΙΜΗ ΓΙΑ ΤΟ BATOCERA.LINUX"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Λείπει ο στόχος του παιχνιδιού ScummVM. Είναι γραμμένος στο αρχείο του:"

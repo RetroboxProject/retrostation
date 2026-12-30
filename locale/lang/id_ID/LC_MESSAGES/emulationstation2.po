@@ -6078,3 +6078,6 @@ msgstr[0] "%d detik lalu"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "MEMILIKI MEDIA"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Target permainan ScummVM tidak ada. Itu tertulis di berkasnya:"

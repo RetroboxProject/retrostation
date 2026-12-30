@@ -6240,3 +6240,6 @@ msgstr "É o que o arranca, com as palavras de am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "NÃO FOI POSSÍVEL GUARDAR:"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Falta o destino do jogo de ScummVM. Vai escrito no seu ficheiro:"

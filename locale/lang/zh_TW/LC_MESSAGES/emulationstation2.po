@@ -6006,3 +6006,6 @@ msgstr[0] "%d 幾秒前"
 
 #~ msgid "HAS MEDIAS"
 #~ msgstr "含有媒體"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "缺少 ScummVM 遊戲的目標。它寫在它的檔案中："

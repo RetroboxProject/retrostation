@@ -919,6 +919,21 @@
 	</system>
 
 	<system>
+		<name>scummvm</name>
+		<fullname>ScummVM</fullname>
+		<manufacturer>LucasArts</manufacturer>
+		<release>1987</release>
+		<type>computer</type>
+		<platform>scummvm</platform>
+		<theme>scummvm</theme>
+		<extension>.scummvm .svm .squashfs</extension>
+		<emulators>
+			<emulator name="scummvm_libretro" default="true"/>
+			<emulator name="scummvm"/>
+		</emulators>
+	</system>
+
+	<system>
 		<name>sega32x</name>
 		<fullname>32x</fullname>
 		<manufacturer>Sega</manufacturer>

@@ -8,6 +8,7 @@
 
 #include "ThemeData.h"
 #include "Window.h"
+#include "components/OptionListComponent.h"
 #include "components/TextComponent.h"
 #include "renderers/Renderer.h"
 #include "utils/StringUtil.h"
@@ -52,16 +53,33 @@ namespace
 		return text;
 	}
 
-	// What a console offers, as one text ("snes9x_libretro bsnes_libretro")
-	std::string emulatorsOf(const SystemsConfig::Console& console)
+	// The list of the emulator that is used when nothing was chosen: the ones that the console offers, which are
+	// the ones marked in the list below it. What is marked changes while the window is open, so the list is
+	// filled again from them before it is used (see GuiConsoleForm::refreshDefault)
+	class DefaultEmulatorList : public OptionListComponent<std::string>
 	{
-		std::vector<std::string> names;
+	public:
+		DefaultEmulatorList(Window* window, const std::function<void()>& refresh)
+			: OptionListComponent<std::string>(window, _("DEFAULT EMULATOR"), false), mRefresh(refresh) { }
 
-		for (const std::string& name : console.emulators)
-			names.push_back(name);
+		bool accept() override
+		{
+			mRefresh();
+			return OptionListComponent<std::string>::accept();
+		}
 
-		return joined(names);
-	}
+		bool input(InputConfig* config, Input input) override
+		{
+			// (the arrows go through the list: it has to be the one of what is marked now)
+			if (input.value != 0)
+				mRefresh();
+
+			return OptionListComponent<std::string>::input(config, input);
+		}
+
+	private:
+		std::function<void()> mRefresh;
+	};
 
 	void nothingSaid(Window* window, const std::string& text)
 	{
@@ -107,11 +125,22 @@ namespace
 			addInputTextRow(_("THEME"), mConsole.theme, false, nullptr,
 				[this](const std::string& value) { mConsole.theme = value; });
 
-			addInputTextRow(_("EMULATORS"), emulatorsOf(mConsole), false, nullptr,
-				[this](const std::string& value) { mConsole.emulators = words(value); });
+			// (the emulators that the console offers are the ones marked in this list, and the default one is chosen
+			// from those: it goes first, and it is filled again from them when it is used)
+			mEmulators = std::make_shared<OptionListComponent<std::string>>(mWindow, _("EMULATORS"), true, true);
+			for (const SystemsConfig::Emulator& emulator : SystemsConfigFiles::config().emulators)
+			{
+				const bool marked = std::find(mConsole.emulators.cbegin(), mConsole.emulators.cend(), emulator.name) != mConsole.emulators.cend();
+				mEmulators->add(emulator.name, emulator.name, marked);
+			}
 
-			addInputTextRow(_("DEFAULT EMULATOR"), mConsole.defaultEmulator, false, nullptr,
-				[this](const std::string& value) { mConsole.defaultEmulator = value; });
+			mOffered = mConsole.emulators;
+
+			mDefault = std::make_shared<DefaultEmulatorList>(mWindow, [this] { refreshDefault(); });
+			refreshDefault(true);
+
+			addWithLabel(_("DEFAULT EMULATOR"), mDefault);
+			addWithLabel(_("EMULATORS"), mEmulators);
 
 			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
 			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });
@@ -143,6 +172,33 @@ namespace
 		}
 
 	private:
+		// What the console offers now: the emulators that are marked
+		std::vector<std::string> marked()
+		{
+			return mEmulators->getSelectedObjects();
+		}
+
+		// The list of the default one: the ones that are marked, with the one that is chosen now (the first of them
+		// when there is none marked any more, and the one of the console when it is filled for the first time)
+		void refreshDefault(bool force = false)
+		{
+			const std::vector<std::string> offered = marked();
+
+			if (!force && offered == mOffered && mDefault->size() > 0)
+				return;
+
+			const std::string wanted = mDefault->hasSelection() ? mDefault->getSelected() : mConsole.defaultEmulator;
+
+			mDefault->clear();
+			for (const std::string& name : offered)
+				mDefault->add(name, name, name == wanted);
+
+			if (!mDefault->hasSelection() && !offered.empty())
+				mDefault->selectFirstItem();
+
+			mOffered = offered;
+		}
+
 		void saveEntry()
 		{
 			// (it is read when it is saved: a console that names an emulator that is not there does nothing)
@@ -155,28 +211,31 @@ namespace
 			if (mConsole.fullName.empty())
 				mConsole.fullName = mConsole.name;
 
+			// (the ones that are marked in the list are the ones that the console offers: the order that the console
+			// had is kept, and the ones that are added go after them)
+			const std::vector<std::string> checked = marked();
+
 			std::vector<std::string> offered;
 			for (const std::string& name : mConsole.emulators)
-			{
-				if (SystemsConfigFiles::config().findEmulator(name) == nullptr)
-				{
-					nothingSaid(mWindow, _("THERE IS NO EMULATOR CALLED") + " " + name);
-					return;
-				}
+				if (std::find(checked.cbegin(), checked.cend(), name) != checked.cend())
+					offered.push_back(name);
 
-				offered.push_back(name);
-			}
+			for (const std::string& name : checked)
+				if (std::find(offered.cbegin(), offered.cend(), name) == offered.cend())
+					offered.push_back(name);
 
-			if (offered.empty())
+			mConsole.emulators = offered;
+
+			if (mConsole.emulators.empty())
 			{
 				nothingSaid(mWindow, _("A CONSOLE NEEDS AT LEAST ONE EMULATOR"));
 				return;
 			}
 
-			mConsole.emulators = offered;
-
-			if (mConsole.defaultEmulator.empty() || std::find(offered.cbegin(), offered.cend(), mConsole.defaultEmulator) == offered.cend())
-				mConsole.defaultEmulator = offered.front();
+			// (the default one is one of them: the first when none was chosen)
+			const std::string chosen = mDefault->hasSelection() ? mDefault->getSelected() : "";
+			const bool known = std::find(mConsole.emulators.cbegin(), mConsole.emulators.cend(), chosen) != mConsole.emulators.cend();
+			mConsole.defaultEmulator = known ? chosen : mConsole.emulators.front();
 
 			if (mConsole.extensions.empty())
 			{
@@ -196,6 +255,9 @@ namespace
 
 		SystemsConfig::Console mConsole;
 		bool mIsNew;
+		std::shared_ptr<OptionListComponent<std::string>> mEmulators;
+		std::shared_ptr<DefaultEmulatorList> mDefault;
+		std::vector<std::string> mOffered; // (the ones that the list of the default one has now)
 		std::function<void(const SystemsConfig::Console&)> mOnSave;
 		std::function<void()> mOnDelete;
 	};

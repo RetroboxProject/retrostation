@@ -6143,3 +6143,6 @@ msgstr[2] "Pred %d sekundami"
 #~ "nemáte osobitné tlačidlo pre Hotkey, použite tlačidlo Select. Preskočte "
 #~ "všetky tlačidlá/páčky, ktoré nemáte držaním nejakého tlačidla. Stlačte "
 #~ "južné tlačidlo na potvrdenie, ak ste hotoví."
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Chýba cieľ hry ScummVM. Je zapísaný v jeho súbore:"

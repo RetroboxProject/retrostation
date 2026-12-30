@@ -313,10 +313,10 @@ namespace
 		check(!config.emulators.empty(), "there are emulators");
 
 		// (no console is left out: what is in the file is what the frontend detects)
-		check(config.consoles.size() == 92, "the consoles of the file are the ones that are detected: " + std::to_string(config.consoles.size()));
+		check(config.consoles.size() == 93, "the consoles of the file are the ones that are detected: " + std::to_string(config.consoles.size()));
 
 		// the ones that are not consoles are not there
-		for (const char* gone : { "ps4", "switch2", "scummvm", "windows", "android", "androidapps", "androidgames", "arcade", "fbneo", "neogeo", "amiga500", "dos", "c64", "ports" })
+		for (const char* gone : { "ps4", "switch2", "windows", "android", "androidapps", "androidgames", "arcade", "fbneo", "neogeo", "amiga500", "dos", "c64", "ports" })
 			check(config.findConsole(gone) == nullptr, std::string("there is no ") + gone);
 
 		// the ones that are, with what Batocera calls them
@@ -330,6 +330,19 @@ namespace
 
 		check(config.findConsole("nes")->preferred() == "fceumm_libretro", "nes is played with fceumm by default");
 		check(config.findConsole("switch")->preferred() == "eden-emu", "switch is played with Eden by default");
+
+		// (scummvm is an engine: the core of RetroArch plays the game, and the app of ScummVM is told which one it is)
+		const SystemsConfig::Console* scummvm = config.findConsole("scummvm");
+		check(scummvm != nullptr, "there is scummvm");
+		check(scummvm != nullptr && scummvm->preferred() == "scummvm_libretro", "scummvm is played with the core of RetroArch by default");
+		check(scummvm != nullptr && std::find(scummvm->emulators.cbegin(), scummvm->emulators.cend(), "scummvm") != scummvm->emulators.cend(),
+			"the app of ScummVM is one of its emulators");
+		check(scummvm != nullptr && std::find(scummvm->extensions.cbegin(), scummvm->extensions.cend(), ".scummvm") != scummvm->extensions.cend(),
+			"scummvm takes the .scummvm files of its games");
+
+		const SystemsConfig::Emulator* scummvmApp = config.findEmulator("scummvm");
+		check(scummvmApp != nullptr && scummvmApp->command.find("%ROMTARGET%") != std::string::npos,
+			"the app of ScummVM is told the target of the game");
 
 		// (there is no emulator and core: the libretro ones are one emulator each, with the name of the core)
 		check(config.findEmulator("snes9x_libretro") != nullptr, "snes9x is an emulator of its own");

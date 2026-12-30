@@ -22,6 +22,10 @@ The easy way to write them is the frontend itself: **GAME SETTINGS > CONSOLES AN
 which has the two lists (a tab for the consoles and one for the emulators) and writes one file for each entry
 that is added, changed or taken out. A file written by hand is read the same way.
 
+In the window of a console, the emulators that it offers are marked in a list of all of them (the ones of the
+app, the ones of the drop-ins and the ones that were added there), and the default one is chosen from the ones
+that are marked. A console that offers none cannot be saved: it would have nothing to start its games with.
+
 ## A console
 
 ```xml
@@ -79,6 +83,7 @@ and it can be copied from there. What a command can use:
 | `%ROM%` | the path of the game |
 | `%ROMURI%` | the game as a `content://` address of this app: the access is given to the emulator that is started, for that file only (most emulators cannot read the whole folder) |
 | `%TITLEID%` | the title ID of a game of PS Vita (`PCSE00000`), which its emulator starts |
+| `%ROMTARGET%` | the target of a game of ScummVM: the first line of its file, which is how the app of ScummVM knows it |
 | `%SYSTEM%` | the folder of the console (for the emulators that take one) |
 
 Several commands separated by ` ;; ` are tried in order, and the first one whose app is installed is the one
@@ -128,11 +133,14 @@ The consoles that are not in `systems.xml` are not detected. What is out, on pur
 - the computers, old and new (`amiga`, `c64`, `dos`, `msx`, `apple2`, `atarist`, `zxspectrum`, `x68000`,
   `pc98`...)
 - Windows, and its installers
-- ScummVM
 - PS4 and Switch 2 (there is no emulator that plays them on Android)
 - the systems of Android itself: its apps (`android`, `androidapps`) and the apps that are marked as games are a
   page of their own, with nothing to configure here, and the ports and the game engines (`ports`, `prboom`,
   `lutro`, `pico8`, `solarus`, `easyrpg`...) are not consoles
+
+ScummVM is the exception among the engines: it is there (as `computer`, which is what the data of the systems says)
+because there are apps for it on Android. The core of RetroArch plays its games, and the app of ScummVM is the other
+emulator of the console: it is told the game with `%ROMTARGET%`, which is the first line of its `.scummvm` file.
 
 They can be added back in a drop-in, as long as their emulator is in `emulators.xml`: the ones of the computers
 and of the arcade boards are not there, as there is no app for them on Android.

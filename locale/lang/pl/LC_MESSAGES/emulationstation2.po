@@ -6543,3 +6543,6 @@ msgstr[2] "%d sekund temu"
 
 #~ msgid "LISTENING NOW"
 #~ msgstr "TERAZ SŁUCHA"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Brakuje celu gry ScummVM. Jest on zapisany w jej pliku:"

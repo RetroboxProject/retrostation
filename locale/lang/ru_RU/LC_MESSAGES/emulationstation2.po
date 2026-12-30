@@ -7252,3 +7252,6 @@ msgstr[2] "%d секунд назад"
 
 #~ msgid "sortname"
 #~ msgstr "название для сортировки"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "Не хватает цели игры ScummVM. Она записана в её файле:"

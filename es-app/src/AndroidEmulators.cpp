@@ -67,6 +67,23 @@ namespace
 		return "";
 	}
 
+	// The target of a game of ScummVM, which is what its app starts: it is written in the file of the game (a
+	// .scummvm file with the short name that ScummVM knows it by, one per line). Empty without one.
+	std::string scummvmTarget(const std::string& path)
+	{
+		std::ifstream file(path);
+		std::string line;
+
+		while (std::getline(file, line))
+		{
+			line = Utils::String::trim(line);
+			if (!line.empty())
+				return line;
+		}
+
+		return "";
+	}
+
 	// The game that was started and whose end has not been seen
 	struct Session
 	{
@@ -452,6 +469,18 @@ namespace AndroidEmulators
 				}
 
 				one = Utils::String::replace(one, "%TITLEID%", id);
+			}
+
+			if (one.find("%ROMTARGET%") != std::string::npos)
+			{
+				const std::string target = scummvmTarget(source->getPath());
+				if (target.empty())
+				{
+					error = _("The target of the game of ScummVM is missing. It goes written in its file:") + "\n" + "sky.scummvm";
+					return false;
+				}
+
+				one = Utils::String::replace(one, "%ROMTARGET%", escaped(target));
 			}
 
 			// Whether or not the frontend started it, an emulator that is open does not take the new game: RetroArch closes
