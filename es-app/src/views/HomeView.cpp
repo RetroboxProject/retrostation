@@ -50,7 +50,7 @@ Renderer::Rect HomeView::viewport() const
 	if (mViewport.w <= 0)
 	{
 		int top = (int)(UiMetrics::titleTop() * 1.227f + editRowHeight());
-		int bottom = (int)(mSize.y() * 0.08f + dockHeight() + mSize.y() * 0.025f);
+		int bottom = (int)(mSize.y() * 1.025f) - dockRect().y;
 		int margin = (int)UiMetrics::pageMargin();
 		mViewport = Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
 	}
@@ -62,15 +62,15 @@ Renderer::Rect HomeView::viewport() const
 
 float HomeView::dockHeight() const
 {
-	return std::max(48.0f, mSize.y() * 0.09f);
+	return std::max(48.0f, mSize.y() * 0.097f);
 }
 
 // The bar of icons, over the help bar
 Renderer::Rect HomeView::dockRect() const
 {
 	float h = dockHeight();
-	float w = h * 1.5f * dockCount();
-	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.92f - h), (int)w, (int)h);
+	float w = std::min(h * 1.5f * dockCount(), mSize.x());
+	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.934f - h), (int)w, (int)h);
 }
 
 // The icon of what is open leads the dock only while there is one: without it the dock has a cell less and
