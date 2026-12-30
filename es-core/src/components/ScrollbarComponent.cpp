@@ -2,6 +2,7 @@
 #include "ThemeData.h"
 #include "Window.h"
 
+#include <SDL_timer.h>
 #include <algorithm>
 
 namespace
@@ -49,9 +50,12 @@ void ScrollbarComponent::setScrollPosition(float position)
 		mTouchedTime = HOLD_TIME;
 }
 
-void ScrollbarComponent::update(int deltaTime)
+// (as it is drawn: what is behind a menu is not updated, and it would stay half way)
+void ScrollbarComponent::animate()
 {
-	GuiComponent::update(deltaTime);
+	const unsigned int now = SDL_GetTicks();
+	const int deltaTime = (int)(now - mDrawnAt);
+	mDrawnAt = now;
 
 	mMovedTime = std::max(0, mMovedTime - deltaTime);
 	if (mTouchedTime > 0)
@@ -75,6 +79,7 @@ float ScrollbarComponent::scrollAt(float point) const
 
 void ScrollbarComponent::render(const Transform4x4f& parentTrans)
 {
+	animate();
 	if (!isEnabled() || !isShown())
 		return;
 
@@ -91,13 +96,21 @@ void ScrollbarComponent::render(const Transform4x4f& parentTrans)
 	const float side = mVertical && mReversed != mOuter ? 0.0f : thickness() - thick;
 
 	const float opacity = getOpacity() / 255.0f * (mAutoHide ? mShown : 1.0f);
-	const unsigned int color = (mColor & 0xFFFFFF00) | (unsigned char)((mColor & 0xFF) * opacity);
+	const auto draw = [&](float around, unsigned int rgba)
+	{
+		const float x = (mVertical ? side : start) - around, y = (mVertical ? start : side) - around;
+		const float w = (mVertical ? thick : thumb) + 2.0f * around, h = (mVertical ? thumb : thick) + 2.0f * around;
+		Renderer::drawRoundRect(x, y, w, h, (thick + 2.0f * around) * mCornerSize, (rgba & 0xFFFFFF00) | (unsigned char)((rgba & 0xFF) * opacity));
+	};
 
 	Renderer::setMatrix(trans);
-	if (mVertical)
-		Renderer::drawRoundRect(side, start, thick, thumb, thick * mCornerSize, color);
-	else
-		Renderer::drawRoundRect(start, side, thumb, thick, thick * mCornerSize, color);
+	if (mShadow)
+	{
+		const float pixel = std::max(1.0f, Renderer::getScreenWidth() / 1280.0f);
+		draw(2.0f * pixel, 0x00000020);
+		draw(pixel, 0x00000030);
+	}
+	draw(0.0f, mColor);
 }
 
 void ScrollbarComponent::setAlignment(const std::string& alignment)
@@ -107,15 +120,18 @@ void ScrollbarComponent::setAlignment(const std::string& alignment)
 	mOuter = has("outer");
 }
 
-// The bar of a list of the theme is as the one of the menus, but for what the theme says. It has none if it gives no color
+// The lists of a theme have the bar that it says, or none if it gives no color
 void ScrollbarComponent::fromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, const std::string& containerType)
 {
+	mShadow = false;
+	mColor = 0;
+
 	const ThemeData::ThemeElement* elem = theme->getElement(view, element, containerType);
 	if (!elem)
 		return;
 
-	loadFromMenuTheme();
-	mColor = elem->has("scrollbarColor") ? elem->get<unsigned int>("scrollbarColor") : 0;
+	if (elem->has("scrollbarColor"))
+		mColor = elem->get<unsigned int>("scrollbarColor");
 
 	if (elem->has("scrollbarSize"))
 		mScrollSize = elem->get<float>("scrollbarSize");
@@ -125,17 +141,4 @@ void ScrollbarComponent::fromTheme(const std::shared_ptr<ThemeData>& theme, cons
 
 	if (elem->has("scrollbarAlignment"))
 		setAlignment(elem->get<std::string>("scrollbarAlignment"));
-}
-
-void ScrollbarComponent::loadFromMenuTheme()
-{
-	const auto theme = ThemeData::getMenuTheme();
-	if (theme->Background.scrollbarColor <= 1) // None or auto
-		mColor = (theme->Text.color & 0xFFFFFF00) | 0x70;
-	else
-		mColor = theme->Background.scrollbarColor;
-
-	mScrollSize = theme->Background.scrollbarSize;
-	mCornerSize = theme->Background.scrollbarCorner;
-	setAlignment(theme->Background.scrollbarAlignment);
 }

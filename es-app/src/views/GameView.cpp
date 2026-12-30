@@ -850,7 +850,6 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
-	mScrollbar.update(deltaTime);
 	mEntering = std::max(0, mEntering - deltaTime);
 
 	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
@@ -1070,7 +1069,6 @@ void GameView::renderGallery(const Transform4x4f& trans)
 	Renderer::popClipRect();
 
 	// the bar of the gallery, under it, when the media does not fit
-	mScrollbar.loadFromMenuTheme();
 	mScrollbar.setContainerBounds(Vector3f((float)gallery.x, (float)gallery.y, 0), Vector2f((float)gallery.w, gallery.h + mSize.y() * 0.024f), false);
 	mScrollbar.setRange(mThumbs.size() * step, (float)gallery.w);
 	mScrollbar.setScrollPosition(mScroll);

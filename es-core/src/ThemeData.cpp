@@ -642,10 +642,10 @@ std::map<std::string, std::map<std::string, ThemeData::ElementPropertyType>> The
 		{ "color", COLOR },
 		{ "centerColor", COLOR },
 		{ "cornerSize", NORMALIZED_PAIR },
-		{ "scrollbarColor", COLOR },
+		{ "scrollbarColor", COLOR },				// (these are taken but not used: the bar of the menus is always the same)
 		{ "scrollbarSize", FLOAT },
 		{ "scrollbarCorner", FLOAT },
-		{ "scrollbarAlignment", STRING } } },		// left, right, outer left, outer right
+		{ "scrollbarAlignment", STRING } } },
 	{ "menuIcons", { 		
 		{ "iconSystem", PATH },
 		{ "iconUpdates", PATH },
@@ -2522,18 +2522,6 @@ ThemeData::ThemeMenu::ThemeMenu(ThemeData* theme)
 
 		if (elem->has("cornerSize"))
 			Background.cornerSize = elem->get<Vector2f>("cornerSize");
-
-		if (elem->has("scrollbarColor"))
-			Background.scrollbarColor = elem->get<unsigned int>("scrollbarColor");
-
-		if (elem->has("scrollbarSize"))
-			Background.scrollbarSize = elem->get<float>("scrollbarSize");
-
-		if (elem->has("scrollbarCorner"))
-			Background.scrollbarCorner = elem->get<float>("scrollbarCorner");		
-
-		if (elem->has("scrollbarAlignment"))
-			Background.scrollbarAlignment = elem->get<std::string>("scrollbarAlignment");
 
 		ThemeData::parseCustomShader(elem, &Background.shader, "fadeShader");
 		ThemeData::parseCustomShader(elem, &Background.menuShader, "menuShader");

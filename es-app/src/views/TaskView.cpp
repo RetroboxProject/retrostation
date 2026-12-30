@@ -70,8 +70,6 @@ public:
 	TaskOutputComponent(Window* window, const TaskTerminal& terminal)
 		: GuiComponent(window), mTerminal(terminal), mScrollbar(window)
 	{
-		mScrollbar.loadFromMenuTheme();
-		mScrollbar.setColor(withAlpha(Palette::CHALK, 0x70));
 		addChild(&mScrollbar);
 	}
 

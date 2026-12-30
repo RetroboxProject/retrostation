@@ -91,7 +91,6 @@ void ScrollPage::updatePage(int deltaTime)
 	else
 		mScroll += (mTarget - mScroll) * (1.0f - std::exp(-(float)deltaTime / 70.0f));
 
-	mScrollbar.loadFromMenuTheme(); // (it may have changed, and with it what its place depends on)
 	mScrollbar.setContainerBounds(Vector3f(0, scrollTop(), 0), Vector2f(mSize.x(), scrollRoom()));
 	mScrollbar.setRange(contentHeight(), scrollRoom());
 	mScrollbar.setScrollPosition(mScroll);

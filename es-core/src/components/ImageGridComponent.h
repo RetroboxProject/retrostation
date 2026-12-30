@@ -1594,8 +1594,6 @@ void ImageGridComponent<T>::update(int deltaTime)
 		}
 	}
 
-	mScrollbar.update(deltaTime);
-
 	listUpdate(deltaTime);
 
 	if (mEntriesDirty)

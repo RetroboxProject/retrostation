@@ -92,7 +92,6 @@ public:
 	// The room at each side of a row, the least that a row is tall, and what the colors and the lines of the rows go on for at
 	// each side of the list (a page has them from edge to edge of the screen)
 	void setRowMetrics(float padding, float minHeight, float bleed = 0.0f);
-	void followTheme() { mScrollbar.loadFromMenuTheme(); }
 
 	bool moveCursor(int amt);
 	inline int getCursorId() const { return mCursor; }

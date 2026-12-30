@@ -849,8 +849,6 @@ void HomeView::renderInfo(const Transform4x4f& trans)
 void HomeView::renderScrollbar(const Transform4x4f& trans)
 {
 	const Renderer::Rect view = viewport();
-	mScrollbar.loadFromMenuTheme();
-	mScrollbar.setColor(withAlpha(statusTextColor(lightBackground()), 0xB0)); // (it is over the wallpaper)
 	mScrollbar.setContainerBounds(Vector3f((float)view.x, (float)view.y, 0), Vector2f((float)view.w, view.h + mSize.y() * 0.018f), false);
 	mScrollbar.setRange(contentExtent(), (float)view.w);
 	mScrollbar.setScrollPosition(mShownScroll);
@@ -1262,7 +1260,6 @@ void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 	animate(deltaTime);
-	mScrollbar.update(deltaTime);
 	mSelectFlash = std::max(0.0f, mSelectFlash - (float)deltaTime / 350.0f);
 
 	updateWidgets(deltaTime);

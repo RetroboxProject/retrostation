@@ -213,7 +213,6 @@ void MenuComponent::followTheme()
 	mTitle->setColor(theme->Title.color);
 	if (mSubtitle != nullptr)
 		mSubtitle->setColor(theme->TextSmall.color);
-	mList->followTheme();
 }
 
 void MenuComponent::render(const Transform4x4f& parentTrans)

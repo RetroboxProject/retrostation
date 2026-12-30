@@ -7,6 +7,8 @@
 
 // The bar of everything that scrolls. It is there whenever the content does not fit (unless it hides itself: see setAutoHide),
 // and it is thicker while the content is dragged with a finger or the mouse, and for a while since the last touch.
+// It looks the same everywhere, whatever the theme (a gray with a faint shadow, that is seen over anything), but in the lists that
+// are of the theme (see fromTheme).
 class ScrollbarComponent : public GuiComponent
 {
 public:
@@ -14,7 +16,6 @@ public:
 
 	bool isEnabled() const { return mColor != 0; }
 
-	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 
 	// What scrolls: the bar goes along its right side, or its bottom
@@ -36,13 +37,11 @@ public:
 	void setAutoHide(bool autoHide) { mAutoHide = autoHide; }
 	bool isShown() const { return fits() && (!mAutoHide || mShown > 0.0f); }
 
-	void setColor(unsigned int color) override { mColor = color; }
-
-	void loadFromMenuTheme();
 	void fromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, const std::string& containerType);
 
 private:
 	void setAlignment(const std::string& alignment);
+	void animate();
 
 	bool fits() const { return mContent - mPage >= 1.0f; } // (there is something to scroll)
 	float length() const { return mVertical ? mSize.y() : mSize.x(); }
@@ -55,8 +54,10 @@ private:
 
 	float mCornerSize = 0.5f;   // (of its thickness)
 	float mScrollSize = 0.006f; // (of the width of the screen)
-	unsigned int mColor = 0;
+	unsigned int mColor = 0x9A9A9AC0;
+	bool mShadow = true;
 
+	unsigned int mDrawnAt = 0;
 	int mMovedTime = 0;   // what is left of the time since the content moved
 	int mTouchedTime = 0; // ...and since it was touched, once it is dragged
 	float mShown = 0.0f;  // from hidden to shown, and from its usual thickness to the one of the touch

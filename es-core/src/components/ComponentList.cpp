@@ -22,8 +22,6 @@ ComponentList::ComponentList(Window* window) : IList<ComponentListRow, std::stri
 	mFocused = false;
 	mOldCursor = -1; 
 	mReadOnly = false;
-
-	mScrollbar.loadFromMenuTheme();	
 }
 
 void ComponentList::addRow(const ComponentListRow& row, bool setCursorHere, bool updateSize, const std::string& userData)
@@ -206,8 +204,6 @@ bool ComponentList::input(InputConfig* config, Input input)
 
 void ComponentList::update(int deltaTime)
 {
-	mScrollbar.update(deltaTime);
-
 	listUpdate(deltaTime);
 
 	if (mPressedRow >= 0 && !mSlopPassed && (mPressedTime += deltaTime) >= HOLD_TIME && mEntries.at(mPressedRow).data.held)

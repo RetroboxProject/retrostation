@@ -139,11 +139,6 @@ struct MenuBackground
 	std::string		fadePath;	
 	Vector2f		cornerSize;	
 
-	unsigned int	scrollbarColor;
-	float			scrollbarSize;
-	float			scrollbarCorner;
-	std::string		scrollbarAlignment;
-
 	Renderer::ShaderInfo shader;
 	Renderer::ShaderInfo menuShader;
 };
@@ -189,7 +184,7 @@ public:
 	public:
 		ThemeMenu(ThemeData* theme);
 
-		MenuBackground Background{ 0xFFFFFFFF, 0xFFFFFFFF, ":/frame.png", ":/scroll_gradient.png", Vector2f(16, 16), 0, 0.006f, 0.5f, "innerright" };
+		MenuBackground Background{ 0xFFFFFFFF, 0xFFFFFFFF, ":/frame.png", ":/scroll_gradient.png", Vector2f(16, 16) };
 		MenuElement Title{ 0x555555FF, 0x555555FF, 0x555555FF, 0xFFFFFFFF, 0x555555FF, true, "", nullptr };
 		MenuElement Text{ 0x777777FF, 0xFFFFFFFF, 0x878787FF, 0xC6C7C6FF, 0x878787FF, true, "", nullptr };
 		MenuElement TextSmall{ 0x777777FF, 0xFFFFFFFF, 0x878787FF, 0xC6C7C6FF, 0x878787FF, true, "", nullptr };

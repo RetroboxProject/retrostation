@@ -516,8 +516,6 @@ void TextListComponent<T>::update(int deltaTime)
 		}
 	}
 
-	mScrollbar.update(deltaTime);
-
 	if (!mItemTemplate.type.empty())
 	{
 		for (unsigned int i = 0; i < mEntries.size(); i++)
