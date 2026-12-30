@@ -878,7 +878,8 @@ void GuiComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std
 
 void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, HelpStyle style)
 {
-	if (!keepHelpStyle())
+	// (a theme that says nothing of the help has the one of the other screens)
+	if (!keepHelpStyle() || !style.fromTheme)
 	{
 		// (grays: it is there to be found, not to be read all the time)
 		const bool light = lightScreen();

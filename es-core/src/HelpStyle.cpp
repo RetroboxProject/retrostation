@@ -29,6 +29,8 @@ void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::s
 	auto elem = theme->getElement(view, "help", "helpsystem");
 	if (elem)
 	{
+		fromTheme = true;
+
 		if (elem->has("pos"))
 			position = Vector2f(0.0f, (float)Renderer::getTopInset()) + elem->get<Vector2f>("pos") * Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
 

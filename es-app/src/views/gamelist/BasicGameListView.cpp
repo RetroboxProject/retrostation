@@ -49,6 +49,7 @@ void BasicGameListView::onThemeChanged(const std::shared_ptr<ThemeData>& theme)
 	mList.applyTheme(theme, getName(), "gamelist", ALL);
 
 	sortChildren();
+	updateThemeExtrasBindings(); // (the cursor has not moved yet)
 }
 
 void BasicGameListView::onFileChanged(FileData* file, FileChangeType change)

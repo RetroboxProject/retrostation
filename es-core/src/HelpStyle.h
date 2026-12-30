@@ -23,6 +23,7 @@ struct HelpStyle
 	
 	std::shared_ptr<Font> font;
 	std::map<std::string, std::string> iconMap;
+	bool fromTheme = false; // the theme has a style for it
 	
 	HelpStyle(); // default values
 	void applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view);

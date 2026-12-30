@@ -99,13 +99,13 @@ void PageHeader::render(const Transform4x4f& parentTrans)
 
 	Renderer::setMatrix(parentTrans * getTransform());
 	Renderer::drawRect(0.0f, 0.0f, width, mBand, mOverPicture ? (edge & 0xFFFFFF00) | 0xD0 : edge);
-	Renderer::drawRect(0.0f, mBand, width, line, faintText(0x40));
 	if (!mOverPicture)
 	{
-		Renderer::drawRect(0.0f, mBand + line, width, bottom - mBand - line, theme->getPageColor());
+		Renderer::drawRect(0.0f, mBand, width, bottom - mBand, theme->getPageColor());
 		Renderer::drawRect(0.0f, bottom, width, mSize.y() - bottom, edge);
 		Renderer::drawRect(0.0f, bottom, width, line, faintText(0x40));
 	}
+	Renderer::drawRect(0.0f, mBand, width, line, faintText(0x40)); // (it is see-through: over the panel)
 
 	GuiComponent::render(parentTrans);
 
