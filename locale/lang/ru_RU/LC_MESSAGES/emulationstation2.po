@@ -7256,14 +7256,29 @@ msgstr "Установленный %s взят из другого магази�
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Открой его и скачай ядра для своих игр: Главное меню > Онлайн-обновления > Загрузчик ядер"
 
-msgid "SEE AND CLOSE WHAT IS OPEN"
-msgstr "ВИДЕТЬ И ЗАКРЫВАТЬ ТО, ЧТО ОТКРЫТО"
+msgid "SEE WHAT IS OPEN"
+msgstr "ВИДЕТЬ, ЧТО ОТКРЫТО"
 
-msgid "To know which game is open, to resume it and to close it, without root. It is given from a computer"
-msgstr "Чтобы знать, какая игра открыта, возвращаться к ней и закрывать её без root. Выдаётся с компьютера"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Чтобы знать, какая игра открыта, и возвращаться к ней без root. Выдаётся с компьютера"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Подключи устройство к компьютеру с adb и выполни на нём эту команду, один раз:"
 
-msgid "This device has no root access. It is not needed: the permission to see and close what is open does the same with the games"
-msgstr "На этом устройстве нет root-доступа. Он не обязателен: разрешение видеть и закрывать то, что открыто, делает с играми то же самое"
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "На этом устройстве нет root-доступа. Он не обязателен: он нужен только для того, чтобы закрывать отсюда открытые игры"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Android не даёт закрыть игру отсюда без root. Это можно сделать в сведениях о её эмуляторе кнопкой «Остановить»."
+
+msgid "EXPERIMENTAL"
+msgstr "ЭКСПЕРИМЕНТАЛЬНОЕ"
+
+msgid "DETECT THE OPEN GAME"
+msgstr "ОПРЕДЕЛЯТЬ ОТКРЫТУЮ ИГРУ"
+
+msgid "Home shows the game that is open, to go back to it. It needs the permission to see what is open"
+msgstr "Home показывает открытую игру, чтобы вернуться к ней. Нужно разрешение видеть, что открыто"
+
+msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
+msgstr "Открытая игра не определяется: нет разрешения видеть, что открыто. Оно в разделе «Разрешения и папки»"

@@ -98,6 +98,11 @@ and it can be copied from there. What a command can use:
 | `%ROMTARGET%` | the target of a game of ScummVM: the first line of its file, which is how the app of ScummVM knows it |
 | `%SYSTEM%` | the folder of the console (for the emulators that take one) |
 
+`--min-version N` is not of `am`: the command is only for an app whose version code is that one or later.
+
+When the game that is started is the same as the last time, `--activity-clear-task` and `--activity-clear-top` are left out: if
+the emulator still has it open, it goes on with it.
+
 Several commands separated by ` ;; ` are tried in order, and the first one whose app is installed is the one
 that starts: that is how the 64 bit, the 32 bit and the store build of the same emulator are written.
 

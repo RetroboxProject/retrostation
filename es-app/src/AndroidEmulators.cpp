@@ -266,9 +266,12 @@ namespace
 	// How long a launch waits for the answer of the root manager
 	const int ROOT_WAIT_MILLIS = 3000;
 
-	// The permission to see and close what is open, without root (it can be given at any time)
-	bool runningGiven()
+	// What is open is seen without root: it is a setting, and a permission that can be given or taken at any time
+	bool seesRunning()
 	{
+		if (!Settings::getInstance()->getBool("AndroidDetectOpenGame"))
+			return false;
+
 		static time_t checkedAt = 0;
 		static bool given = false;
 
@@ -281,11 +284,17 @@ namespace
 		return given;
 	}
 
+	// The root manager was asked and has not answered yet
+	bool rootAsked()
+	{
+		return Settings::getInstance()->getBool("AndroidRootMode") && sRoot.load() == ROOT_ASKING;
+	}
+
 	// The emulators are seen, or they will be as soon as the root manager answers: it is their processes that say
 	// whether the game is over (see probeProcess), and nothing else
 	bool followsProcesses()
 	{
-		return AndroidEmulators::canClose() || (Settings::getInstance()->getBool("AndroidRootMode") && sRoot.load() == ROOT_ASKING);
+		return AndroidEmulators::canSee() || rootAsked();
 	}
 
 	void endSession()
@@ -359,7 +368,7 @@ namespace AndroidEmulators
 		return SystemsConfigFiles::version();
 	}
 
-	// What was played until now is added, and the emulator is ended (or asked to, if it cannot be: see canClose). False if it is not
+	// What was played until now is added, and the emulator is ended (or asked to, without root). False if it is known that it is not
 	static bool askToClose()
 	{
 		if (sSession.usage)
@@ -396,6 +405,8 @@ namespace AndroidEmulators
 			sSession = Session();
 			sSession.systemName = source->getSystem()->getName();
 			sSession.path = source->getPath();
+			if (Settings::getInstance()->setString("AndroidLastGame", sSession.path))
+				Settings::getInstance()->saveFile();
 			sSession.package = AndroidBridge::lastLaunchedPackage();
 			const bool access = AndroidBridge::hasUsageAccess();
 			sSession.usage = !sSession.package.empty() && access;
@@ -403,7 +414,7 @@ namespace AndroidEmulators
 			sSession.launchedMillis = launchedMillis;
 			sSession.checkedAt = time(nullptr);
 			sSession.active = true;
-			sSession.confirmed = true; // (it was started now)
+			sSession.confirmed = canClose(); // (with root it is taken for granted; without it, only what is seen counts)
 			LOG(LogInfo) << "AndroidEmulators: play time from " << (sSession.usage ? "the usage of " + sSession.package : std::string("the time away from the frontend"));
 
 			// (without them the game does not outlive the return to the frontend)
@@ -427,7 +438,7 @@ namespace AndroidEmulators
 		int refused = ROOT_REFUSED;
 		sRoot.compare_exchange_strong(refused, ROOT_UNKNOWN);
 
-		for (int waited = 0; !canClose() && followsProcesses() && waited < ROOT_WAIT_MILLIS; waited += 50)
+		for (int waited = 0; !canClose() && rootAsked() && waited < ROOT_WAIT_MILLIS; waited += 50)
 			std::this_thread::sleep_for(std::chrono::milliseconds(50));
 
 		return canClose();
@@ -485,8 +496,13 @@ namespace AndroidEmulators
 		const std::string rom = escaped(source->getPath());
 
 		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, see config/emulators.xml): it is how a game
-		// ends when the frontend cannot close it. If it can, it must be able to stay behind to be resumed (see resume).
+		// ends without root, as the frontend cannot close it. With root the frontend closes it itself, and it must be able
+		// to stay behind to be resumed (see resume).
 		const bool keepsRunningBehind = rootForLaunch();
+
+		// The game that was started the last time may still be open. It is not known, but an emulator that gets the game it has goes on
+		// with it, unless it is told to start again
+		const bool again = Settings::getInstance()->getString("AndroidLastGame") == source->getPath();
 
 		// The command of the emulator is the one that starts it: what the game is given with is in it (%ROM%, %ROMURI%,
 		// %TITLEID% and %SYSTEM%), and the alternatives are separated by the separator of the launcher (the 32 bit build
@@ -496,6 +512,10 @@ namespace AndroidEmulators
 		{
 			if (keepsRunningBehind)
 				one = Utils::String::replace(one, " -e QUITFOCUS true", "");
+
+			if (again)
+				for (const char* option : { " --activity-clear-task", " --activity-clear-top" })
+					one = Utils::String::replace(one, option, "");
 
 			one = Utils::String::replace(one, "%ROMURI%", "rom-uri:" + rom);
 			one = Utils::String::replace(one, "%ROMDOCUMENT%", "rom-document:" + rom);
@@ -594,7 +614,7 @@ namespace AndroidEmulators
 	// takes a moment). When it is gone the game is over, whatever the way it was closed.
 	void probeProcess()
 	{
-		if (!sSession.active || sSession.package.empty() || !canClose())
+		if (!sSession.active || sSession.package.empty() || !canSee())
 			return;
 
 		// The answer of the last probe
@@ -654,18 +674,31 @@ namespace AndroidEmulators
 		if (!sSession.active)
 			return false;
 
+		const std::string package = sSession.package; // (the session may end as what was played is added)
 		if (!askToClose())
+			return false;
+
+		// Without root the system may not have done it
+		if (!canClose() && canSee() && AndroidBridge::run("android-alive " + package) == 0)
 			return false;
 
 		endSession();
 		return true;
 	}
 
+	void openInfo()
+	{
+		if (sSession.active)
+			AndroidBridge::run("android-app-info " + sSession.package);
+	}
+
+	bool canSee()
+	{
+		return canClose() || seesRunning();
+	}
+
 	bool canClose()
 	{
-		if (runningGiven())
-			return true;
-
 		if (!Settings::getInstance()->getBool("AndroidRootMode"))
 			return false;
 
@@ -693,7 +726,7 @@ namespace AndroidEmulators
 
 	bool isOpen()
 	{
-		return sSession.active && sSession.confirmed && canClose();
+		return sSession.active && sSession.confirmed && canSee();
 	}
 
 	bool current(std::string& systemName, std::string& path)

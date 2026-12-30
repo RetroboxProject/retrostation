@@ -21,6 +21,9 @@ public:
 	// Android, and without what the frontend keeps for itself, which the first versions had there
 	static void useDataFolder(const std::string& folder);
 
+	// Whether the open game can be detected as the setting says: it is told if the permission is missing
+	static bool checkDetection(Window* window);
+
 	// How to turn on the power menu of Android (it is an accessibility service, see PowerMenuService.kt)
 	static void askForPowerMenu(Window* window);
 

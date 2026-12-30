@@ -923,6 +923,8 @@ int main(int argc, char* argv[])
 
 #ifdef __ANDROID__
 		AndroidEmulators::restore(); // (a game that was open before this start: what was played waits for the library if it is deferred)
+		if (Settings::getInstance()->getBool("AndroidDetectOpenGame"))
+			GuiAndroidSetup::checkDetection(&window);
 #endif
 
 		SystemConf* systemConf = SystemConf::getInstance();

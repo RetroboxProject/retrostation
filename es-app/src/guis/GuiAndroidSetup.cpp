@@ -45,7 +45,7 @@ namespace
 			{ "home", _("HOME APP"), _("The home button of the device comes back here, from any emulator") },
 			{ "power", _("POWER MENU"), _("The power button of the dock shows the power menu of Android. It is in the accessibility settings") },
 			{ "usage", _("USAGE ACCESS"), _("To know how long each game was played") },
-			{ "running", _("SEE AND CLOSE WHAT IS OPEN"), _("To know which game is open, to resume it and to close it, without root. It is given from a computer") },
+			{ "running", _("SEE WHAT IS OPEN"), _("To know which game is open and resume it, without root. It is given from a computer") },
 			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
 		};
 	}
@@ -61,8 +61,7 @@ namespace
 		{
 			window->pushGui(new GuiMsgBox(window, _("Connect the device to a computer with adb and run this there, only once:") +
 				"\n\nadb shell pm grant org.retrobox.retrostation android.permission.DUMP"
-				"\nadb shell pm grant org.retrobox.retrostation android.permission.PACKAGE_USAGE_STATS"
-				"\nadb shell pm grant org.retrobox.retrostation android.permission.SET_DEBUG_APP", _("OK"), nullptr, ICON_INFORMATION));
+				"\nadb shell pm grant org.retrobox.retrostation android.permission.PACKAGE_USAGE_STATS", _("OK"), nullptr, ICON_INFORMATION));
 			return;
 		}
 
@@ -194,6 +193,15 @@ void GuiAndroidSetup::useDataFolder(const std::string& folder)
 	}
 }
 
+bool GuiAndroidSetup::checkDetection(Window* window)
+{
+	if (isGiven("running"))
+		return true;
+
+	window->displayNotificationMessage(_("The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"));
+	return false;
+}
+
 // Since Android 13 the accessibility of an app that does not come from a store cannot be turned on until the user allows it in the
 // info of the app, where the option only shows up after the first refusal. Root can allow it
 void GuiAndroidSetup::askForPowerMenu(Window* window)
@@ -269,7 +277,7 @@ void GuiAndroidSetup::fill()
 		addRow(_("ROOT MODE"), _("To know which game is open, to resume it and to close it. The home screen follows on the next start"),
 			std::make_shared<SwitchComponent>(window, Settings::getInstance()->getBool("AndroidRootMode")), [window] { toggleRootMode(window); });
 	else
-		addRow(_("ROOT MODE"), _("This device has no root access. It is not needed: the permission to see and close what is open does the same with the games"), nullptr, nullptr);
+		addRow(_("ROOT MODE"), _("This device has no root access. It is not needed: it is only to close the open games from here"), nullptr, nullptr);
 
 	mMenu.addGroup(_("FOLDERS"));
 

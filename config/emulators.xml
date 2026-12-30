@@ -16,7 +16,9 @@
 	                    folder), %ROMDOCUMENT% (the same as the document that the picker of Android gives, for
 	                    the emulators that only take those), %TITLEID% (the ID of an installed game of PS Vita) or %ROMTARGET% (the target
 	                    of a game of ScummVM: the first line of its file), and %SYSTEM% is the folder of
-	                    the console. Several commands separated by " ;; " are tried in order: the first
+	                    the console. With "--min-version N" it is only for the app from that version (its code)
+	                    on. When the game that is started is the one of the last time, the options that clear
+	                    what the emulator has open are left out, so that it goes on with it. Several commands separated by " ;; " are tried in order: the first
 	                    one whose app is installed is the one that starts.
 	       <core>       instead of <command>, for a core of RetroArch: the name of its file
 	                    (<core>_libretro_android.so). It is started with the command of <libretro>, where
@@ -27,10 +29,14 @@
 	  -->
 
 	<!-- What starts RetroArch, for all its cores: the 64 bit build, the 32 bit one and the one of the store.
-	     (With root, QUITFOCUS is taken out: RetroArch stays behind, to be resumed.) -->
+	     The builds of libretro since 2026-01-07 (their version is the time of the build) stay behind: they go on with the game
+	     that they have if it is started again, and change to another one by themselves. The older ones do not, so they quit when they
+	     are left (QUITFOCUS, that is taken out with root). -->
 	<libretro>
 		<command>
+			android-am start --min-version 1767744000 -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;;
 			android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;;
+			android-am start --min-version 1767744000 -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.ra32/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;;
 			android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.ra32/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;;
 			android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg
 		</command>
@@ -1047,7 +1053,7 @@
 	<emulator>
 		<name>dolphin</name>
 		<label>Dolphin</label>
-		<command>android-am start -n org.dolphinemu.dolphinemu/.ui.main.TvMainActivity -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -e AutoStartFile %ROMURI%</command>
+		<command>android-am start -n org.dolphinemu.dolphinemu/.ui.main.TvMainActivity --activity-clear-task -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -e AutoStartFile %ROMURI%</command>
 	</emulator>
 
 	<emulator>

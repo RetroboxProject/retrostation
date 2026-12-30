@@ -7447,14 +7447,29 @@ msgstr "Il %s installato viene da un altro store, quindi non può essere aggiorn
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Aprilo e scarica i core dei tuoi giochi: Menu principale > Aggiornamenti online > Scarica core"
 
-msgid "SEE AND CLOSE WHAT IS OPEN"
-msgstr "VEDERE E CHIUDERE CIÒ CHE È APERTO"
+msgid "SEE WHAT IS OPEN"
+msgstr "VEDERE CIÒ CHE È APERTO"
 
-msgid "To know which game is open, to resume it and to close it, without root. It is given from a computer"
-msgstr "Per sapere quale gioco è aperto, riprenderlo e chiuderlo, senza root. Si concede da un computer"
+msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgstr "Per sapere quale gioco è aperto e riprenderlo, senza root. Si concede da un computer"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Collega il dispositivo a un computer con adb ed esegui lì questo, una sola volta:"
 
-msgid "This device has no root access. It is not needed: the permission to see and close what is open does the same with the games"
-msgstr "Questo dispositivo non ha accesso root. Non è necessario: il permesso di vedere e chiudere ciò che è aperto fa lo stesso con i giochi"
+msgid "This device has no root access. It is not needed: it is only to close the open games from here"
+msgstr "Questo dispositivo non ha accesso root. Non è necessario: serve solo a chiudere da qui i giochi aperti"
+
+msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgstr "Android non permette di chiudere un gioco da qui senza root. Puoi farlo nelle informazioni del suo emulatore, con Termina."
+
+msgid "EXPERIMENTAL"
+msgstr "SPERIMENTALE"
+
+msgid "DETECT THE OPEN GAME"
+msgstr "RILEVARE IL GIOCO APERTO"
+
+msgid "Home shows the game that is open, to go back to it. It needs the permission to see what is open"
+msgstr "Home mostra il gioco aperto, per tornarci. Serve il permesso di vedere ciò che è aperto"
+
+msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
+msgstr "Il gioco aperto non viene rilevato: manca il permesso di vedere ciò che è aperto. È in Permessi e cartelle"

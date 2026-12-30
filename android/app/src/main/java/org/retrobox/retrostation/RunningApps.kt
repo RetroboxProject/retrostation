@@ -7,10 +7,9 @@ import android.util.Log
 import java.io.IOException
 
 /**
- * Which apps are open, and the end of them, without root. It needs permissions that only adb gives, one by one:
- * "adb shell pm grant org.retrobox.retrostation android.permission.DUMP", and the same with PACKAGE_USAGE_STATS (the usage access of
- * the settings of the system is not enough for this) to read what the system says of its activities, and with SET_DEBUG_APP to
- * end an app.
+ * Which apps are open, without root: what the system says of its activities. It needs two permissions that only adb gives
+ * ("adb shell pm grant org.retrobox.retrostation android.permission.DUMP", and the same with PACKAGE_USAGE_STATS: the usage
+ * access of the settings of the system is not enough for this).
  */
 object RunningApps {
     const val CLOSED = -1
@@ -23,8 +22,8 @@ object RunningApps {
     @Volatile
     private var games = 0 // how many were started: what was asked before the last one says nothing of it
 
-    fun isAllowed(context: Context): Boolean =
-        listOf(Manifest.permission.DUMP, Manifest.permission.PACKAGE_USAGE_STATS, Manifest.permission.SET_DEBUG_APP).all {
+    fun canSee(context: Context): Boolean =
+        listOf(Manifest.permission.DUMP, Manifest.permission.PACKAGE_USAGE_STATS).all {
             context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
         }
 
@@ -45,28 +44,6 @@ object RunningApps {
             game = packageName to known
             return if (known in open) known else CLOSED
         }
-    }
-
-    /**
-     * Forces an app to stop. The system does it to the one that is chosen to be debugged, as it has to start again for that. It is not
-     * chosen any more right after.
-     */
-    fun stop(packageName: String): Boolean {
-        val stopped = activityCommand("set-debug-app", packageName)
-        activityCommand("clear-debug-app")
-        return stopped
-    }
-
-    private fun activityCommand(vararg words: String): Boolean = try {
-        val process = ProcessBuilder("cmd", "activity", *words).redirectErrorStream(true).start()
-        process.outputStream.close()
-        val answer = process.inputStream.bufferedReader().use { it.readText() }.trim()
-        val done = process.waitFor() == 0
-        if (!done) Log.e(TAG, "${words.joinToString(" ")} failed: $answer")
-        done
-    } catch (e: IOException) {
-        Log.e(TAG, "${words.joinToString(" ")} cannot be run", e)
-        false
     }
 
     /** (of all the apps: with "-p" and the package the system asks the app too, and waits seconds for one that is asleep behind) */

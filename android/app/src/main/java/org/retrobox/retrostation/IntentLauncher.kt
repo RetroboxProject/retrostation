@@ -152,6 +152,7 @@ class IntentLauncher(private val context: Context) {
         val intent: Intent? = when (command.firstOrNull()) {
             COMMAND_LAUNCH -> intentForComponent(command.drop(1))
             COMMAND_AM -> {
+                if (!hasMinVersion(command)) return NOT_FOUND
                 RunningApps.forgetGame()
                 AmArguments.parse(command.drop(1), romUris)
             }
@@ -230,6 +231,17 @@ class IntentLauncher(private val context: Context) {
             OK
         } catch (e: PackageManager.NameNotFoundException) {
             NOT_FOUND
+        }
+    }
+
+    /** What "--min-version" asks for, if it is there: the version (the code of it) of the app that the command starts. */
+    private fun hasMinVersion(command: List<String>): Boolean {
+        val valueOf = { option: String -> command.getOrNull(command.indexOf(option).takeIf { it >= 0 }?.plus(1) ?: -1) }
+        val version = valueOf(AmArguments.MIN_VERSION)?.toLongOrNull() ?: return true
+        return try {
+            context.packageManager.getPackageInfo(valueOf("-n").orEmpty().substringBefore('/'), 0).longVersionCode >= version
+        } catch (e: PackageManager.NameNotFoundException) {
+            false
         }
     }
 
@@ -331,27 +343,17 @@ class IntentLauncher(private val context: Context) {
         }
     }
 
-    /** Ends an app: OK when it is gone, FAILED if it is still there. */
-    private fun stop(packageName: String?): Int {
-        val stopped = when {
-            packageName == null -> false
-            Permissions.given(context, "running") -> RunningApps.stop(packageName)
-            else -> stopAsRoot(packageName)
-        }
-        Log.i(TAG, "Stop $packageName: ${if (stopped) "gone" else "failed"}")
-        return if (stopped) OK else FAILED
-    }
-
     /**
      * Ends an app as root ("am force-stop") and waits until it has no process: what is started while the old one is on its
-     * way out goes to it, and is lost with it. True at once when it was not running, false if it is still there at the end.
+     * way out goes to it, and is lost with it. OK at once when it was not running, FAILED if it is still there at the end.
      */
-    private fun stopAsRoot(packageName: String): Boolean {
-        val result = asRoot(packageName) {
+    private fun stop(packageName: String?): Int {
+        val result = asRoot(packageName ?: return FAILED) {
             "if ${hasProcess(it)}; then am force-stop $it; i=0; " +
                 "while ${hasProcess(it)} && [ \$i -lt $STOP_CHECKS ]; do sleep 0.05; i=\$((i+1)); done; fi; ! { ${hasProcess(it)}; }"
         }
-        return result?.first == 0
+        Log.i(TAG, "Stop $packageName as root: ${if (result?.first == 0) "gone" else "failed $result"}")
+        return if (result?.first == 0) OK else FAILED
     }
 
     /** OK when this app can run commands as root: it asks the root manager, which may show its question to the user. */
@@ -575,6 +577,9 @@ internal object AmArguments {
     // Options of the shell tool that mean nothing to an Intent
     private val IGNORED_OPTIONS = setOf("-W", "-D")
 
+    /** (not of the shell tool: see IntentLauncher.hasMinVersion) */
+    const val MIN_VERSION = "--min-version"
+
     private const val ROM_URI_PREFIX = "rom-uri:"
     private const val ROM_DOCUMENT_PREFIX = "rom-document:"
 
@@ -609,6 +614,7 @@ internal object AmArguments {
             val option = options[i]
             when {
                 option in IGNORED_OPTIONS -> Unit
+                option == MIN_VERSION -> next()
                 option in FLAG_OPTIONS -> intent.addFlags(FLAG_OPTIONS.getValue(option))
                 option == "-a" -> action = next() ?: return missing(option)
                 option == "-d" -> data = Uri.parse(value(next() ?: return missing(option), romUris))

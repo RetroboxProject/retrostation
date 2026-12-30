@@ -428,14 +428,18 @@ namespace
 			" -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg";
 
 		const std::vector<std::string> alternatives = snes9x != nullptr ? snes9x->alternatives() : std::vector<std::string>();
-		const std::string command = alternatives.empty() ? "" : alternatives.front();
+		const std::string command = alternatives.size() > 1 ? alternatives[1] : "";
 		check(command == expected, "the command of RetroArch is the one it always was: " + command);
 
 		check(config.apks.size() == 3, "each build of RetroArch can be installed");
 
-		// (the alternatives: the 64 bit build, the 32 bit one and the one of the store, tried in order)
-		check(alternatives.size() == 3, "RetroArch has its three builds");
-		check(alternatives.size() == 3 && alternatives[1].find("android-am start -n com.retroarch.ra32/") == 0, "the 32 bit one is the second");
+		// (the alternatives: the 64 bit build, the 32 bit one and the one of the store, tried in order; the new ones of the first two
+		// go before, and stay behind)
+		check(alternatives.size() == 5, "RetroArch has its three builds, two of them in two ways");
+		check(alternatives.size() == 5 && alternatives[3].find("android-am start -n com.retroarch.ra32/") == 0, "the 32 bit one is the second");
+		for (size_t i = 0; i < alternatives.size() && i < 3; i += 2)
+			check(alternatives[i].find("--min-version") != std::string::npos && alternatives[i].find("QUITFOCUS") == std::string::npos &&
+				alternatives[i].find("--activity-clear") == std::string::npos, "a new build is left open: " + alternatives[i]);
 
 		const SystemsConfig::Emulator* vita = config.findEmulator("vita3k");
 		check(vita != nullptr && vita->command.find("--esa AppStartParameters -r,%TITLEID%") != std::string::npos,

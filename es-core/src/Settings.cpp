@@ -286,6 +286,7 @@ void Settings::setDefaults()
 	// (the game that is open is managed from its info: resume, close; and the game is not started by a slip of the thumb)
 	mBoolMap["GameInfoOnPress"] = true;
 	mBoolMap["AndroidRootMode"] = false;
+	mBoolMap["AndroidDetectOpenGame"] = false; // (without root)
 #else
 	mBoolMap["GameInfoOnPress"] = false;
 #endif
