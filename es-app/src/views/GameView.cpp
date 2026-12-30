@@ -65,7 +65,7 @@ namespace
 }
 
 GameView::GameView(Window* window)
-	: GuiComponent(window), mGame(nullptr), mFocus(Focus::Buttons), mButton(PLAY), mThumb(0), mScroll(0), mClockElapsed(0),
+	: GuiComponent(window), mScrollbar(window), mGame(nullptr), mFocus(Focus::Buttons), mButton(PLAY), mThumb(0), mScroll(0), mClockElapsed(0),
 	mDescScroll(0), mDescPhase(0), mDescTimer(DESC_PAUSE), mDescIdle(0), mMouseX(0), mMouseY(0), mDragTarget(0), mPressY(0),
 	mInfo(false), mPressed(false), mDragging(false), mPressX(0)
 {
@@ -850,6 +850,7 @@ std::vector<HelpPrompt> GameView::getHelpPrompts()
 void GameView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
+	mScrollbar.update(deltaTime);
 	mEntering = std::max(0, mEntering - deltaTime);
 
 	// the description scrolls by itself when it does not fit: waits, goes down slowly, waits, and again
@@ -1069,18 +1070,11 @@ void GameView::renderGallery(const Transform4x4f& trans)
 	Renderer::popClipRect();
 
 	// the bar of the gallery, under it, when the media does not fit
-	float content = mThumbs.size() * step - mSize.x() * 0.012f;
-	if (content > gallery.w)
-	{
-		float barH = std::max(3.0f, mSize.y() * 0.008f);
-		float barY = gallery.y + gallery.h + mSize.y() * 0.012f;
-		float thumb = std::max(gallery.w * 0.1f, gallery.w * gallery.w / content);
-		float max = content - gallery.w;
-
-		Renderer::setMatrix(trans);
-		drawPanel((float)gallery.x, barY, (float)gallery.w, barH, withAlpha(theme->Text.color, 0x28), barH / 2);
-		drawPanel(gallery.x + (gallery.w - thumb) * (mScroll / max), barY, thumb, barH, withAlpha(theme->Text.color, 0xB0), barH / 2);
-	}
+	mScrollbar.loadFromMenuTheme();
+	mScrollbar.setContainerBounds(Vector3f((float)gallery.x, (float)gallery.y, 0), Vector2f((float)gallery.w, gallery.h + mSize.y() * 0.024f), false);
+	mScrollbar.setRange(mThumbs.size() * step, (float)gallery.w);
+	mScrollbar.setScrollPosition(mScroll);
+	mScrollbar.render(trans);
 }
 
 void GameView::render(const Transform4x4f& parentTrans)

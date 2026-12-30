@@ -10,6 +10,7 @@
 #include "views/MainTabs.h"
 #include "MultiStateInput.h"
 #include "components/ImageComponent.h"
+#include "components/ScrollbarComponent.h"
 #include "views/Wallpaper.h"
 #include "components/TextComponent.h"
 #include "views/HomeLayout.h"
@@ -102,7 +103,6 @@ private:
 	void renderDock(const Transform4x4f& trans);
 	void renderInfo(const Transform4x4f& trans);
 	void renderScrollbar(const Transform4x4f& trans);
-	Renderer::Rect scrollbarRect() const;
 	bool scrollbarAt(int x, int y) const;
 	void scrollbarTo(int x);
 	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool name, float radius);
@@ -255,6 +255,7 @@ private:
 	std::unique_ptr<TextComponent> mInfoName;   // what the selected shortcut is, at the foot of the screen
 	std::unique_ptr<TextComponent> mInfoDetail;
 	std::string mInfoKey;
+	ScrollbarComponent mScrollbar;
 	bool mBarDrag = false;
 	float mShownScroll = 0;  // the scroll that is drawn: it goes after mScroll, not to jump
 	// where each tile is drawn (in cells): it goes after its place, so one that moves or changes its size does it smoothly

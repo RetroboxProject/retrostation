@@ -495,6 +495,7 @@ private:
 	int		  mTimeHoldingButton;
 
 	float mTotalHeight;
+	float mContentHeight = 0.0f; // (to the end of the last row; as mTotalHeight, it is a width when the grid is horizontal)
 	float mCameraOffset;
 
 	std::map<int, std::shared_ptr<GridTileComponent>> mScrollLoopTiles;
@@ -846,6 +847,7 @@ void ImageGridComponent<T>::computeLayout()
 
 	// Same semantics as the historical calculation: top of the second-to-last row
 	mTotalHeight = mRowTop.empty() ? 0.0f : Math::max(0.0f, mRowTop.back() - tileDistance.y());
+	mContentHeight = mRowTop.empty() ? 0.0f : mRowTop.back() + mTileSize.y();
 
 	if (bands)
 	{
@@ -1264,6 +1266,7 @@ void ImageGridComponent<T>::ensureVisibleTileExist()
 	{
 		int totalCols = Math::max(0, mEntries.size() - 1) / dimOpposite;
 		mTotalHeight = Math::max(0.0f, (float) (isVertical() ? tileDistance.y() : tileDistance.x()) * (totalCols - 1));
+		mContentHeight = isVertical() ? tileDistance.y() * totalCols + mTileSize.y() : tileDistance.x() * totalCols + mTileSize.x();
 	}
 
 	Vector2f startPosition = mTileSize / 2;
@@ -1817,13 +1820,10 @@ void ImageGridComponent<T>::render(const Transform4x4f& parentTrans)
 			sz.x() -= mPadding.x() + mPadding.z();
 		}
 
-		auto scrollableSize = mTileSize + mMargin;
-
 		mScrollbar.setContainerBounds(pos, sz, isVertical());
-
-		float ss = isVertical() ? scrollableSize.y() : scrollableSize.x();
-		mScrollbar.setRange(0, mTotalHeight + ss, ss);
+		mScrollbar.setRange(mContentHeight, isVertical() ? sz.y() : sz.x());
 		mScrollbar.setScrollPosition(mCameraOffset);
+		mScrollbar.setOpacity(GuiComponent::getOpacity());
 		mScrollbar.render(parentTrans);
 	}
 }
@@ -2133,8 +2133,6 @@ void ImageGridComponent<T>::onCursorChanged(const CursorState& state)
 
 		return;
 	}
-
-	mScrollbar.onCursorChanged();
 
 	bool direction = mCursor >= mLastCursor;
 	bool isScrollLooping = false;

@@ -6,10 +6,11 @@
 #endif
 
 HomeView::HomeView(Window* window)
-	: GuiComponent(window),
+	: GuiComponent(window), mScrollbar(window),
 	mTileSelected(0), mOKButton("OK"), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr))
 {
 	mLocal = *localtime(&mNow);
+	mScrollbar.setAutoHide(true);
 
 	// before setSize(): the layout it triggers needs them
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
@@ -844,50 +845,31 @@ void HomeView::renderInfo(const Transform4x4f& trans)
 	mInfoDetail->render(trans);
 }
 
-// Under the tiles, over the dock: only when the dashboard is wider than the screen
-Renderer::Rect HomeView::scrollbarRect() const
+// Under the tiles, over the dock: it is seen for a while when the dashboard moves to what is out of the screen
+void HomeView::renderScrollbar(const Transform4x4f& trans)
 {
-	Renderer::Rect view = viewport();
-	int height = (int)std::max(4.0f, mSize.y() * 0.008f);
-	return Renderer::Rect(view.x, view.y + view.h + (int)(mSize.y() * 0.009f), view.w, height);
+	const Renderer::Rect view = viewport();
+	mScrollbar.loadFromMenuTheme();
+	mScrollbar.setColor(withAlpha(statusTextColor(lightBackground()), 0xB0)); // (it is over the wallpaper)
+	mScrollbar.setContainerBounds(Vector3f((float)view.x, (float)view.y, 0), Vector2f((float)view.w, view.h + mSize.y() * 0.018f), false);
+	mScrollbar.setRange(contentExtent(), (float)view.w);
+	mScrollbar.setScrollPosition(mShownScroll);
+	mScrollbar.render(trans);
 }
 
 bool HomeView::scrollbarAt(int x, int y) const
 {
-	if (contentExtent() <= (float)viewport().w)
-		return false;
-
 	// (generous: it is touched with a finger)
-	Renderer::Rect bar = scrollbarRect();
-	int slack = (int)(mSize.y() * 0.02f);
-	return x >= bar.x && x < bar.x + bar.w && y >= bar.y - slack && y < bar.y + bar.h + slack;
+	const Vector3f place = mScrollbar.getPosition();
+	const Vector2f size = mScrollbar.getSize();
+	const float slack = mSize.y() * 0.02f;
+	return mScrollbar.isShown() && x >= place.x() && x < place.x() + size.x() && y >= place.y() - slack && y < place.y() + size.y() + slack;
 }
 
 void HomeView::scrollbarTo(int x)
 {
-	Renderer::Rect bar = scrollbarRect();
-	float visible = (float)viewport().w, extent = contentExtent();
-	float thumb = std::max((float)bar.h * 3.0f, bar.w * visible / extent);
-	float t = (x - bar.x - thumb / 2.0f) / std::max(1.0f, bar.w - thumb);
-
-	mScroll = std::min(std::max(t, 0.0f), 1.0f) * (extent - visible);
+	mScroll = mScrollbar.scrollAt(x - mScrollbar.getPosition().x());
 	clampScroll();
-}
-
-void HomeView::renderScrollbar(const Transform4x4f& trans)
-{
-	float visible = (float)viewport().w, extent = contentExtent();
-	if (extent <= visible)
-		return;
-
-	const unsigned int color = statusTextColor(lightBackground());
-	Renderer::Rect bar = scrollbarRect();
-	float thumb = std::max((float)bar.h * 3.0f, bar.w * visible / extent);
-	float position = (mScroll / (extent - visible)) * (bar.w - thumb);
-
-	Renderer::setMatrix(trans);
-	drawPanel((float)bar.x, (float)bar.y, (float)bar.w, (float)bar.h, withAlpha(color, 0x28), bar.h / 2.0f);
-	drawPanel(bar.x + position, (float)bar.y, thumb, (float)bar.h, withAlpha(color, mBarDrag ? 0xE0 : 0xB0), bar.h / 2.0f);
 }
 
 void HomeView::refreshClock()
@@ -1280,6 +1262,7 @@ void HomeView::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 	animate(deltaTime);
+	mScrollbar.update(deltaTime);
 	mSelectFlash = std::max(0.0f, mSelectFlash - (float)deltaTime / 350.0f);
 
 	updateWidgets(deltaTime);

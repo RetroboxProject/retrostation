@@ -4,62 +4,68 @@
 #define ES_CORE_COMPONENTS_SCROLLBAR_COMPONENT_H
 
 #include "GuiComponent.h"
-#include "components/NinePatchComponent.h"
 
-#define SB_ALIGN_NORMAL		0
-#define SB_ALIGN_REVERSED	1
-#define SB_ALIGN_OUTER		2
-
+// The bar of everything that scrolls. It is there whenever the content does not fit (unless it hides itself: see setAutoHide),
+// and it is thicker while the content is dragged with a finger or the mouse, and for a while since the last touch.
 class ScrollbarComponent : public GuiComponent
 {
 public:
 	ScrollbarComponent(Window* window);
 
-	bool isEnabled() { return mEnabled; }
+	bool isEnabled() const { return mColor != 0; }
 
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
 
+	// What scrolls: the bar goes along its right side, or its bottom
 	void setContainerBounds(Vector3f position, Vector2f size, bool vertical = true);
 
-	void setRange(float min, float max, float pageSize)
+	// How long the content is, and how much of it is seen
+	void setRange(float content, float page)
 	{
-		mMin = min;
-		mMax = max;
-		mPage = pageSize;
+		mContent = content;
+		mPage = page;
 	}
 
 	void setScrollPosition(float position);
-	void onCursorChanged();
 
-	void setColor(unsigned int color) override { mColor = color; };
+	// Where the content is when the bar is held at a point (from the start of the bar)
+	float scrollAt(float point) const;
 
-	void setCornerSize(float corner) { mCornerSize = corner; }
-	void setScrollSize(float size) { mScrollSize = size; }
+	// It is only seen for a while after the content moves
+	void setAutoHide(bool autoHide) { mAutoHide = autoHide; }
+	bool isShown() const { return fits() && (!mAutoHide || mShown > 0.0f); }
 
-	void loadFromMenuTheme(); // (always there, whatever the theme, when the list does not fit)
+	void setColor(unsigned int color) override { mColor = color; }
+
+	void loadFromMenuTheme();
 	void fromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, const std::string& containerType);
 
 private:
+	void setAlignment(const std::string& alignment);
 
-	float mMin;
-	float mMax;
-	float mPage;
-	float mPosition;
+	bool fits() const { return mContent - mPage >= 1.0f; } // (there is something to scroll)
+	float length() const { return mVertical ? mSize.y() : mSize.x(); }
+	float thickness() const { return mVertical ? mSize.x() : mSize.y(); }
+	float thumbLength() const;
 
-	float mCornerSize;
-	float mScrollSize;
+	float mContent = 0.0f;
+	float mPage = 1.0f;
+	float mPosition = 0.0f;
 
-	int	  mVisibleTime;
-	int	  mFadeOutTime;
+	float mCornerSize = 0.5f;   // (of its thickness)
+	float mScrollSize = 0.006f; // (of the width of the screen)
+	unsigned int mColor = 0;
 
-	unsigned int mColor;
+	int mMovedTime = 0;   // what is left of the time since the content moved
+	int mTouchedTime = 0; // ...and since it was touched, once it is dragged
+	float mShown = 0.0f;  // from hidden to shown, and from its usual thickness to the one of the touch
+	float mThick = 0.0f;
 
-	int mAlignment;
-
-	bool mVertical;
-	bool mEnabled;
-	bool mAutoHide = true;
+	bool mReversed = false;
+	bool mOuter = false;
+	bool mVertical = true;
+	bool mAutoHide = false;
 };
 
 #endif // ES_CORE_COMPONENTS_SCROLLBAR_COMPONENT_H

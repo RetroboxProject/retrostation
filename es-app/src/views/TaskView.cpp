@@ -153,7 +153,7 @@ public:
 		for (int row = 0; row < mRows; row++)
 			addLine(row);
 
-		mScrollbar.setRange(0, (float)mTerminal.lineCount(), (float)mRows);
+		mScrollbar.setRange((float)mTerminal.lineCount(), (float)mRows);
 		mScrollbar.setScrollPosition((float)first());
 	}
 

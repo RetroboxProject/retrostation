@@ -450,8 +450,9 @@ void TextListComponent<T>::render(const Transform4x4f& parentTrans)
 	if (mScrollbar.isEnabled())
 	{
 		mScrollbar.setContainerBounds(GuiComponent::getPosition(), GuiComponent::getSize());
-		mScrollbar.setRange(0, entrySize * mEntries.size(), mSize.y());
-		mScrollbar.setScrollPosition(startEntry * entrySize);
+		mScrollbar.setRange(entrySize * mEntries.size(), mSize.y());
+		mScrollbar.setScrollPosition(mCameraOffset);
+		mScrollbar.setOpacity(GuiComponent::getOpacity());
 		mScrollbar.render(parentTrans);
 	}
 }
@@ -627,8 +628,6 @@ void TextListComponent<T>::onCursorChanged(const CursorState& state)
 	mMarqueeOffset = 0;
 	mMarqueeOffset2 = 0;
 	mMarqueeTime = 0;
-
-	mScrollbar.onCursorChanged();
 
 	updateCameraOffset();
 
@@ -972,8 +971,6 @@ void TextListComponent<T>::onShow()
 	mMarqueeOffset = 0;
 	mMarqueeOffset2 = 0;
 	mMarqueeTime = 0;
-
-	mScrollbar.onCursorChanged();
 }
 
 template<typename T>

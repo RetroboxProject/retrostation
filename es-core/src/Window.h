@@ -137,6 +137,7 @@ public:
 	void releaseMouseCapture() { mMouseCapture = nullptr; }
 	void setMouseCapture(GuiComponent* mouseCapture) { mMouseCapture = mouseCapture; }
 	bool hasMouseCapture(GuiComponent* mouseCapture) { return mMouseCapture == mouseCapture; }
+	bool hasMouseCapture() const { return mMouseCapture != nullptr; } // (something is pressed, or goes on from a drag)
 
 	void processStorageRequest(std::string line);
 	void setReloadGamelistsCallback(const std::function<void()>& func);

@@ -5,6 +5,7 @@
 #include "GuiComponent.h"
 #include "views/MainTabs.h"
 #include "components/ImageComponent.h"
+#include "components/ScrollbarComponent.h"
 #include "components/TextComponent.h"
 
 #include <atomic>
@@ -129,6 +130,7 @@ private:
 	std::string mManual; // the manual of the game, if it has one: a button of its own, not part of the gallery
 	int mThumb;
 	float mScroll;
+	ScrollbarComponent mScrollbar; // (of the gallery)
 	float mClockElapsed;
 
 	// the description: how far it is scrolled, and the automatic scroll (a pause at each end, and one

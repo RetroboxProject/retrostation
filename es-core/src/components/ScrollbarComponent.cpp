@@ -1,59 +1,41 @@
 #include "components/ScrollbarComponent.h"
 #include "ThemeData.h"
+#include "Window.h"
 
-#define VISIBLE_TIME 1500
-#define FADEOUT_TIME 350
+#include <algorithm>
 
-ScrollbarComponent::ScrollbarComponent(Window* window) : GuiComponent(window), mAlignment(SB_ALIGN_NORMAL),
-	mMin(0), mMax(0), mPage(1), mPosition(0), mVisibleTime(0), mFadeOutTime(0), mCornerSize(0.01), mScrollSize(0.008), mColor(0), mVertical(true), mEnabled(false)
+namespace
 {
-	
+	const int HOLD_TIME = 2000; // ms that it stays shown, or thick, after what made it so
+	const float CHANGE_TIME = 150.0f; // ms to get there, and back
+	const float TOUCH_THICKNESS = 1.6f;
+
+	float approach(float value, bool on, int deltaTime)
+	{
+		const float step = deltaTime / CHANGE_TIME;
+		return on ? std::min(1.0f, value + step) : std::max(0.0f, value - step);
+	}
+}
+
+ScrollbarComponent::ScrollbarComponent(Window* window) : GuiComponent(window)
+{
 }
 
 void ScrollbarComponent::setContainerBounds(Vector3f position, Vector2f size, bool vertical)
 {
 	mVertical = vertical;
 
-	if (mVertical)
-	{		
-		int width = Renderer::getScreenWidth() * mScrollSize;
-
-		if ((mAlignment & SB_ALIGN_REVERSED)== SB_ALIGN_REVERSED)
-		{
-			if ((mAlignment & SB_ALIGN_OUTER) == SB_ALIGN_OUTER)
-				setPosition(position.x() - width - 2, position.y());
-			else
-				setPosition(position.x(), position.y());
-
-			setSize(width, size.y());
-		}
-		else
-		{
-			if ((mAlignment & SB_ALIGN_OUTER) == SB_ALIGN_OUTER)
-				setPosition(position.x() + size.x() + 2, position.y());
-			else
-				setPosition(position.x() + size.x() - width, position.y());
-
-			setSize(width, size.y());
-		}
-	}
-	else
+	const float thickness = (float)(int)(Renderer::getScreenWidth() * mScrollSize);
+	if (!mVertical)
 	{
-		int height = Renderer::getScreenHeight() * mScrollSize;
-
-		setPosition(position.x(), position.y() + size.y() - height);
-		setSize(size.x(), height);
-	}
-}
-
-void ScrollbarComponent::onCursorChanged()
-{
-	if (!mEnabled)
+		setPosition(position.x(), position.y() + size.y() - thickness);
+		setSize(size.x(), thickness);
 		return;
+	}
 
-	mVisible = true;	
-	mVisibleTime = VISIBLE_TIME;
-	mFadeOutTime = 0;
+	const float outside = mOuter ? thickness + 2.0f : 0.0f;
+	setPosition(mReversed ? position.x() - outside : position.x() + size.x() - thickness + outside, position.y());
+	setSize(thickness, size.y());
 }
 
 void ScrollbarComponent::setScrollPosition(float position)
@@ -62,149 +44,98 @@ void ScrollbarComponent::setScrollPosition(float position)
 		return;
 
 	mPosition = position;
-	onCursorChanged();
+	mMovedTime = HOLD_TIME;
+	if (mWindow->hasMouseCapture())
+		mTouchedTime = HOLD_TIME;
 }
 
 void ScrollbarComponent::update(int deltaTime)
 {
 	GuiComponent::update(deltaTime);
 
-	if (!mEnabled || !mAutoHide)
-		return;
+	mMovedTime = std::max(0, mMovedTime - deltaTime);
+	if (mTouchedTime > 0)
+		mTouchedTime = mWindow->hasMouseCapture() ? HOLD_TIME : std::max(0, mTouchedTime - deltaTime);
 
-	if (mFadeOutTime > 0)
-	{
-		mFadeOutTime -= deltaTime;
-		if (mFadeOutTime <= 0)
-		{
-			mVisible = false;
-			mFadeOutTime = 0;
-		}
-	}
+	mThick = approach(mThick, mTouchedTime > 0, deltaTime);
+	mShown = approach(mShown, mMovedTime > 0 || mTouchedTime > 0, deltaTime);
+}
 
-	if (mVisibleTime > 0)
-	{
-		mVisibleTime -= deltaTime;
+float ScrollbarComponent::thumbLength() const
+{
+	return std::min(length(), std::max(4.0f * thickness(), length() * mPage / mContent));
+}
 
-		if (mVisibleTime <= 0)
-		{
-			mFadeOutTime = FADEOUT_TIME;
-			mVisibleTime = 0;
-		}
-	}
+float ScrollbarComponent::scrollAt(float point) const
+{
+	const float thumb = thumbLength();
+	const float part = (point - thumb / 2.0f) / std::max(1.0f, length() - thumb);
+	return std::min(std::max(part, 0.0f), 1.0f) * (mContent - mPage);
 }
 
 void ScrollbarComponent::render(const Transform4x4f& parentTrans)
 {
-	if (!mEnabled || !mVisible || mMin == mMax || mColor == 0)
-		return;
-
-	if (mPage >= mMax)
+	if (!isEnabled() || !isShown())
 		return;
 
 	Transform4x4f trans = parentTrans * getTransform();
-
-	auto rect = Renderer::getScreenRect(trans, mSize);
-	if (!Renderer::isVisibleOnScreen(rect))
+	if (!Renderer::isVisibleOnScreen(Renderer::getScreenRect(trans, mSize)))
 		return;
 
-	Renderer::setMatrix(trans);
+	const float end = mContent - mPage;
+	const float thumb = thumbLength();
+	const float start = (length() - thumb) * std::min(std::max(mPosition, 0.0f), end) / end;
 
-	GuiComponent::renderChildren(trans);
+	// (it grows towards the content, or away from it when it is out of it)
+	const float thick = thickness() * (1.0f + (TOUCH_THICKNESS - 1.0f) * mThick);
+	const float side = mVertical && mReversed != mOuter ? 0.0f : thickness() - thick;
 
-	int minHeight = (mVertical ? Renderer::getScreenWidth() * 0.01 : Renderer::getScreenHeight() * 0.01);
-
-
-	int reference = mVertical ? getSize().y() : getSize().x();
-	int thumbHeight = (reference * mPage) / (mMax + 1);
-	if (thumbHeight < minHeight)
-		thumbHeight = minHeight;
-
-	float radius = (mVertical ? mSize.x() : mSize.y()) * mCornerSize;
-	
-	float top = 0;	
-	if (((mMax - mPage) + 1) > 0)
-		top = ((reference - thumbHeight) * mPosition) / ((mMax - mPage) + 1);
-	
-	int bottom = Math::min( mVertical ? getSize().y() : getSize().x(), top + thumbHeight);
-
-	float opacity = mFadeOutTime == 0 ? 1.0 : (float)mFadeOutTime / (float)FADEOUT_TIME;
-	
+	const float opacity = getOpacity() / 255.0f * (mAutoHide ? mShown : 1.0f);
 	const unsigned int color = (mColor & 0xFFFFFF00) | (unsigned char)((mColor & 0xFF) * opacity);
 
-	// Renderer::drawRect(0, 0, mSize.x(), mSize.y(), 0xFF0000FF);
-
+	Renderer::setMatrix(trans);
 	if (mVertical)
-	{
-		if (mCornerSize == 0 || mSize.x() < radius / 2.0)
-			Renderer::drawRect(0, top, mSize.x(), bottom - top, color);
-		else
-			Renderer::drawRoundRect(0, top, mSize.x(), bottom - top, radius, color);
-	}
+		Renderer::drawRoundRect(side, start, thick, thumb, thick * mCornerSize, color);
 	else
-	{
-		if (mCornerSize == 0 || mSize.x() < radius / 2.0)
-			Renderer::drawRect(top, 0, bottom - top, mSize.y(), color);
-		else
-			Renderer::drawRoundRect(top, 0, bottom - top, mSize.y(), radius, color);
-	}
+		Renderer::drawRoundRect(start, side, thumb, thick, thick * mCornerSize, color);
 }
 
+void ScrollbarComponent::setAlignment(const std::string& alignment)
+{
+	const auto has = [&alignment](const char* word) { return alignment.find(word) != std::string::npos; };
+	mReversed = has("left") || has("top") || has("reversed");
+	mOuter = has("outer");
+}
+
+// The bar of a list of the theme is as the one of the menus, but for what the theme says. It has none if it gives no color
 void ScrollbarComponent::fromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element, const std::string& containerType)
 {
 	const ThemeData::ThemeElement* elem = theme->getElement(view, element, containerType);
 	if (!elem)
 		return;
-	
-	if (elem->has("scrollbarColor"))
-	{
-		mEnabled = true;
-		setColor(elem->get<unsigned int>("scrollbarColor"));
-	}
+
+	loadFromMenuTheme();
+	mColor = elem->has("scrollbarColor") ? elem->get<unsigned int>("scrollbarColor") : 0;
 
 	if (elem->has("scrollbarSize"))
-		setScrollSize(elem->get<float>("scrollbarSize"));
+		mScrollSize = elem->get<float>("scrollbarSize");
 
 	if (elem->has("scrollbarCorner"))
-		setCornerSize(elem->get<float>("scrollbarCorner"));
-
-	mAlignment = SB_ALIGN_NORMAL;
+		mCornerSize = elem->get<float>("scrollbarCorner");
 
 	if (elem->has("scrollbarAlignment"))
-	{
-		const std::string& str = elem->get<std::string>("scrollbarAlignment");
-
-		if (str.find("left") != std::string::npos || str.find("top") != std::string::npos || str.find("reversed") != std::string::npos)
-			mAlignment = SB_ALIGN_REVERSED;
-		
-		if (str.find("outer") != std::string::npos)
-			mAlignment = mAlignment | SB_ALIGN_OUTER;
-	}
-
+		setAlignment(elem->get<std::string>("scrollbarAlignment"));
 }
 
 void ScrollbarComponent::loadFromMenuTheme()
-{ 
-	auto theme = ThemeData::getMenuTheme();
+{
+	const auto theme = ThemeData::getMenuTheme();
 	if (theme->Background.scrollbarColor <= 1) // None or auto
-		setColor((theme->Text.color & 0xFFFFFF00) | 0x70);
+		mColor = (theme->Text.color & 0xFFFFFF00) | 0x70;
 	else
-		setColor(theme->Background.scrollbarColor);
+		mColor = theme->Background.scrollbarColor;
 
 	mScrollSize = theme->Background.scrollbarSize;
 	mCornerSize = theme->Background.scrollbarCorner;
-
-	const std::string& str = theme->Background.scrollbarAlignment;
-
-	mAlignment = SB_ALIGN_NORMAL;
-
-	if (str.find("left") != std::string::npos || str.find("top") != std::string::npos || str.find("reversed") != std::string::npos)
-		mAlignment = SB_ALIGN_REVERSED;
-
-	if (str.find("outer") != std::string::npos)
-		mAlignment = mAlignment | SB_ALIGN_OUTER;
-	
-	mEnabled = true;
-	mVisible = true;
-	mAutoHide = false;
+	setAlignment(theme->Background.scrollbarAlignment);
 }
