@@ -130,6 +130,7 @@ namespace
 		check(retroarch != nullptr && retroarch->label == "RetroArch", "the emulator is read");
 		check(retroarch->launch(false).find("QUITFOCUS") == std::string::npos, "the command is read as it is");
 		check(retroarch->launch(true) == retroarch->behindCommand, "the one that is used when it stays open is read");
+		check(retroarch->alternatives(false).size() == 1 && retroarch->alternatives(false)[0] == retroarch->command, "one command is one alternative");
 		check(config.findEmulator("ppsspp")->launch(true) == config.findEmulator("ppsspp")->command, "without one, it stays with the command");
 
 		check(config.supports("retroarch_test"), "an emulator that is there can be started");
@@ -381,7 +382,8 @@ namespace
 			" -e LIBRETRO /data/data/com.retroarch.aarch64/cores/snes9x_libretro_android.so"
 			" -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg";
 
-		const std::string command = snes9x != nullptr ? snes9x->command.substr(0, snes9x->command.find(" ;; ")) : "";
+		const std::vector<std::string> alternatives = snes9x != nullptr ? snes9x->alternatives(false) : std::vector<std::string>();
+		const std::string command = alternatives.empty() ? "" : alternatives.front();
 		check(command == expected, "the command of RetroArch is the one it always was: " + command);
 
 		const std::string behind = snes9x != nullptr ? snes9x->launch(true) : "";
@@ -389,8 +391,8 @@ namespace
 			"with root, RetroArch is started without QUITFOCUS: " + behind);
 
 		// (the alternatives: the 64 bit build, the 32 bit one and the one of the store, tried in order)
-		check(snes9x != nullptr && snes9x->command.find(" ;; ") != std::string::npos, "RetroArch has its three builds");
-		check(snes9x != nullptr && snes9x->command.find("com.retroarch.ra32") != std::string::npos, "the 32 bit one is the second");
+		check(alternatives.size() == 3, "RetroArch has its three builds");
+		check(alternatives.size() == 3 && alternatives[1].find("android-am start -n com.retroarch.ra32/") == 0, "the 32 bit one is the second");
 
 		const SystemsConfig::Emulator* vita = config.findEmulator("vita3k");
 		check(vita != nullptr && vita->command.find("--esa AppStartParameters -r,%TITLEID%") != std::string::npos,

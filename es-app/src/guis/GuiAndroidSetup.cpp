@@ -168,8 +168,13 @@ void GuiAndroidSetup::useDataFolder(const std::string& folder)
 		Paths::setDataPath(folder);
 
 	// (what the frontend makes for itself is not where the data is: it is in the folder of the app, --root, which does not
-	// change from here)
+	// change from here. What the versions that had it all together left there comes to the data)
 	const std::string& data = Paths::getDataPath();
+	const std::string& root = Paths::getFrontendPath();
+	if (root != data)
+		for (const auto& folder : { std::make_pair("media", "media"), std::make_pair("pictures", "media"), std::make_pair("themes", "themes"),
+			std::make_pair("music", "music"), std::make_pair("wallpapers", "wallpapers") })
+			Utils::FileSystem::moveInto(root + "/" + folder.first, data + "/" + folder.second);
 
 	const std::string mark = data + "/.nomedia";
 	if (Utils::FileSystem::isDirectory(data) && !Utils::FileSystem::exists(mark))

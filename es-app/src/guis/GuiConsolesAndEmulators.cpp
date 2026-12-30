@@ -1,7 +1,6 @@
 #include "guis/GuiConsolesAndEmulators.h"
 
 #include "LocaleES.h"
-#include "RomsFolder.h"
 #include "guis/GuiMsgBox.h"
 #include "systems/SystemsConfigFiles.h"
 #include "views/ViewController.h"
@@ -84,6 +83,12 @@ namespace
 	void nothingSaid(Window* window, const std::string& text)
 	{
 		window->pushGui(new GuiMsgBox(window, text, _("OK"), nullptr));
+	}
+
+	void askToRemove(Window* window, const std::string& name, const std::function<void()>& remove)
+	{
+		window->pushGui(new GuiMsgBox(window, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", name),
+			_("YES"), remove, _("NO"), nullptr));
 	}
 
 	// ---------------------------------------------------------------------------------------------
@@ -249,8 +254,7 @@ namespace
 
 		void takeOut()
 		{
-			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", mConsole.name),
-				_("YES"), [this] { mOnDelete(); delete this; }, _("NO"), nullptr));
+			askToRemove(mWindow, mConsole.name, [this] { mOnDelete(); delete this; });
 		}
 
 		SystemsConfig::Console mConsole;
@@ -340,8 +344,7 @@ namespace
 
 		void takeOut()
 		{
-			mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", mEmulator.name),
-				_("YES"), [this] { mOnDelete(); delete this; }, _("NO"), nullptr));
+			askToRemove(mWindow, mEmulator.name, [this] { mOnDelete(); delete this; });
 		}
 
 		SystemsConfig::Emulator mEmulator;
@@ -365,6 +368,14 @@ GuiConsolesAndEmulators::GuiConsolesAndEmulators(Window* window)
 
 	// (what makes the tab of the emulators show the emulators)
 	setOnTabIndexChanged([this] { loadList(); });
+
+	// (the lists of games are made again when it is left, in any way, and not on every entry: it is what makes the
+	// changes apply)
+	onFinalize([this, window]
+	{
+		if (mChanged)
+			window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+	});
 
 	loadList();
 }
@@ -448,7 +459,7 @@ void GuiConsolesAndEmulators::editConsole(const SystemsConfig::Console& console)
 
 	mWindow->pushGui(new GuiConsoleForm(mWindow, console, isNew,
 		[this](const SystemsConfig::Console& saved) { save(saved); },
-		[this, name = console.name] { takeOut(name, true); }));
+		[this, name = console.name] { remove(name, true); }));
 }
 
 void GuiConsolesAndEmulators::editEmulator(const SystemsConfig::Emulator& emulator)
@@ -457,7 +468,7 @@ void GuiConsolesAndEmulators::editEmulator(const SystemsConfig::Emulator& emulat
 
 	mWindow->pushGui(new GuiEmulatorForm(mWindow, emulator, isNew,
 		[this](const SystemsConfig::Emulator& saved) { save(saved); },
-		[this, name = emulator.name] { takeOut(name, false); }));
+		[this, name = emulator.name] { remove(name, false); }));
 }
 
 void GuiConsolesAndEmulators::save(const SystemsConfig::Console& console)
@@ -486,40 +497,17 @@ void GuiConsolesAndEmulators::save(const SystemsConfig::Emulator& emulator)
 	loadList();
 }
 
-void GuiConsolesAndEmulators::takeOut(const std::string& name, bool console)
+void GuiConsolesAndEmulators::remove(const std::string& name, bool console)
 {
-	if (name.empty())
-		return;
-
-	mWindow->pushGui(new GuiMsgBox(mWindow, Utils::String::replace(_("Are you sure you want to remove '%s'?"), "%s", name),
-		_("YES"), [this, name, console]
-		{
-			std::string error;
-			if (!SystemsConfigFiles::remove(name, console, error))
-			{
-				nothingSaid(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error);
-				return;
-			}
-
-			mChanged = true;
-			loadList();
-		},
-		_("NO"), nullptr));
-}
-
-void GuiConsolesAndEmulators::back()
-{
-	// (the list of games is made again when the page is left, not on every entry: it is what makes the changes
-	// apply, and it closes what is over the view)
-	const bool changed = mChanged;
-
-	GuiSettings::back();
-
-	if (changed)
+	std::string error;
+	if (!SystemsConfigFiles::remove(name, console, error))
 	{
-		Window* window = mWindow;
-		window->postToUiThread([window] { RomsFolder::refreshConfig(); ViewController::reloadAllGames(window, false); });
+		nothingSaid(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error);
+		return;
 	}
+
+	mChanged = true;
+	loadList();
 }
 
 bool GuiConsolesAndEmulators::input(InputConfig* config, Input input)
@@ -530,7 +518,7 @@ bool GuiConsolesAndEmulators::input(InputConfig* config, Input input)
 		const std::string selected = mMenu.getSelected();
 		if (!selected.empty())
 		{
-			takeOut(selected, mTab == 0);
+			askToRemove(mWindow, selected, [this, selected] { remove(selected, mTab == 0); });
 			return true;
 		}
 	}

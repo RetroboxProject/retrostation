@@ -126,7 +126,7 @@ namespace
 		if (!result)
 		{
 			// (a file that is half written is not a reason to be left without the entries of the others)
-			warnings.push_back(layer.path + ": it cannot be read as XML at line " + std::to_string(result.offset)
+			warnings.push_back(layer.path + ": it cannot be read as XML at line " + std::to_string(1 + std::count(layer.text.cbegin(), layer.text.cbegin() + result.offset, '\n'))
 				+ " (" + result.description() + "): it is left out");
 			return false;
 		}
@@ -305,6 +305,23 @@ namespace
 
 namespace SystemsConfig
 {
+	std::vector<std::string> Emulator::alternatives(bool keepBehind) const
+	{
+		static const std::string SEPARATOR = ";;";
+
+		std::vector<std::string> found;
+		const std::string& text = launch(keepBehind);
+		for (size_t from = 0, to = 0; to != std::string::npos; from = to + SEPARATOR.size())
+		{
+			to = text.find(SEPARATOR, from);
+			const std::string one = trim(text.substr(from, to == std::string::npos ? to : to - from));
+			if (!one.empty())
+				found.push_back(one);
+		}
+
+		return found;
+	}
+
 	const Console* Config::findConsole(const std::string& name) const
 	{
 		for (const Console& console : consoles)

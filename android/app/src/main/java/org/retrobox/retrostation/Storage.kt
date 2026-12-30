@@ -87,7 +87,6 @@ object Storage {
 
             merge(File(old, "frontend"), root)
             merge(old, root, setOf("frontend"))
-            old.deleteRecursively()
         }
 
         root.mkdirs()
@@ -98,14 +97,12 @@ object Storage {
         if (oldConfig.isDirectory && !File(root, "config").exists())
             merge(oldConfig, File(root, "config"))
 
-        // (what the frontend made for itself in the shared folder, in the versions that had it there: the tiles of Home and
-        // the pictures that were scraped. The themes, the music and the wallpapers stay where they are: that is the folder
-        // of the data)
+        // (what the frontend made for itself in the shared folder, in the versions that had it there: the tiles of Home. The
+        // pictures that are scraped, the themes, the music and the wallpapers stay where they are: that is the folder of the
+        // data, and what there is of them here goes to it when it is known, see GuiAndroidSetup::useDataFolder)
         if (Environment.isExternalStorageManager()) {
             val shared = sharedFolder(Environment.getExternalStorageDirectory())
             merge(File(shared, "home"), File(root, "home"))
-            merge(File(shared, "media"), File(root, "media"))
-            merge(File(shared, "pictures"), File(root, "pictures"))
             merge(File(shared, "tiles"), File(root, "home/tiles"))
         }
 
@@ -113,8 +110,8 @@ object Storage {
     }
 
     /**
-     * What is in `from` goes into `to`, and what is already in `to` is left as it is. `from` is taken out at the end: it
-     * is done once.
+     * What is in `from` goes into `to`, over nothing: what cannot go, or is there already, stays where it was. `from` is
+     * taken out when nothing is left in it.
      */
     private fun merge(from: File, to: File, skip: Set<String> = emptySet()) {
         if (!from.isDirectory)
@@ -122,21 +119,25 @@ object Storage {
 
         to.mkdirs()
         for (child in from.listFiles().orEmpty()) {
-            if (child.name in skip)
-                continue
-
             val target = File(to, child.name)
-            if (target.exists())
+            if (child.name in skip || (!target.exists() && child.renameTo(target)))
                 continue
 
-            try {
-                child.copyRecursively(target, overwrite = false)
-            } catch (e: IOException) {
-                Log.e(TAG, "The files of $child cannot be moved to $to", e)
+            // (another storage, or a folder that is in both)
+            if (child.isDirectory) {
+                merge(child, target)
+            } else if (!target.exists()) {
+                try {
+                    child.copyTo(target)
+                    child.delete()
+                } catch (e: IOException) {
+                    Log.e(TAG, "$child cannot be moved to $to", e)
+                    target.delete()
+                }
             }
         }
 
-        from.deleteRecursively()
+        from.delete()
     }
 
     /**

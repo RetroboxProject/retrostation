@@ -73,6 +73,9 @@ namespace Utils
 		void		forgetFile(const std::string& fileName);
 		void		writeAllText(const std::string& fileName, const std::string& text);
 		bool		copyFile(const std::string& src, const std::string& dst);
+
+		// What is in a folder goes into another, over nothing: what cannot go, or is there already, stays where it was
+		void		moveInto(const std::string& from, const std::string& to);
 		void		deleteDirectoryFiles(const std::string& path, bool deleteDirectory = false);
 		bool		renameFile(const std::string& src, const std::string& dst, bool overWrite = true);
 

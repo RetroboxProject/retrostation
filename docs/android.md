@@ -57,8 +57,8 @@ that live in the folder of the app, inside the external folder of it, and nowher
         config/systems.xml.d/*.xml      the consoles added, changed or taken out
         config/emulators.xml.d/*.xml    the emulators
         home/tiles/                     what the frontend makes for itself
-        media/<console>/                the pictures it scrapes
-    /sdcard/retrostation/               the data: themes/, music/, wallpapers/ (or the folder that is chosen for it)
+    /sdcard/retrostation/               the data: themes/, music/, wallpapers/ and media/<console>/, the pictures it
+                                        scrapes (or the folder that is chosen for it)
 
 The settings stay out of it: `es_settings.cfg`, `es_systems.cfg` (the one that is made from the files above), the log and
 the saves are in the private storage of the app (`/data/data/<package>/files/home/.emulationstation`), where no file

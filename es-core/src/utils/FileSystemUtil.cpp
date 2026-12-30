@@ -6,6 +6,7 @@
 #include "utils/md5.h"
 #include "utils/Platform.h"
 
+#include "Log.h"
 #include "Settings.h"
 #include <sys/stat.h>
 #include <string.h>
@@ -33,6 +34,7 @@
 #include <mutex>
 #endif // _WIN32
 
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
@@ -1475,6 +1477,46 @@ namespace Utils
 #else
 			return std::rename(src.c_str(), dst.c_str()) == 0;
 #endif
+		}
+
+		void moveInto(const std::string& from, const std::string& to)
+		{
+			namespace fs = std::filesystem;
+
+			std::error_code error;
+			if (!fs::is_directory(from, error))
+				return;
+
+			fs::create_directories(to, error);
+			std::vector<fs::path> paths; // (they go away meanwhile)
+			for (const auto& entry : fs::directory_iterator(from, error))
+				paths.push_back(entry.path());
+
+			for (const fs::path& path : paths)
+			{
+				const fs::path target = to / path.filename();
+				const bool there = fs::exists(target, error);
+				if (!there)
+				{
+					fs::rename(path, target, error);
+					if (!error)
+						continue;
+				}
+
+				// (another storage, or a folder that is in both)
+				if (fs::is_directory(path, error))
+					moveInto(path.string(), target.string());
+				else if (!there)
+				{
+					// (what was half copied, if it could not be whole, goes, and not what it was copied from)
+					fs::copy_file(path, target, error);
+					if (error)
+						LOG(LogError) << "FileSystemUtil: " << path << " cannot be moved to " << target << ": " << error.message();
+					fs::remove(error ? target : path, error);
+				}
+			}
+
+			fs::remove(from, error); // (only when nothing is left in it)
 		}
 
 		bool copyFile(const std::string& src, const std::string& dst)

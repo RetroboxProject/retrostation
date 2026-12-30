@@ -33,7 +33,7 @@ namespace SystemsConfig
 		// What starts it, with the words of `am start`: %ROM% (the path of the game), %ROMURI% (its address
 		// as a content:// of the frontend), %TITLEID% (the ID of an installed game of PS Vita) and %SYSTEM%
 		// (the folder of the console) are replaced when a game is started. Several commands separated by
-		// " ;; " are tried in order.
+		// ";;" are tried in order.
 		std::string command;
 
 		// The same when the emulator stays open behind the frontend (root mode: it is resumed instead of
@@ -42,6 +42,9 @@ namespace SystemsConfig
 		std::string behindCommand;
 
 		const std::string& launch(bool keepBehind) const { return keepBehind && !behindCommand.empty() ? behindCommand : command; }
+
+		// The commands that are tried in order, each one whole
+		std::vector<std::string> alternatives(bool keepBehind) const;
 	};
 
 	struct Console

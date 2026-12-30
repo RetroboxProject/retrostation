@@ -25,9 +25,6 @@ public:
 	bool input(InputConfig* config, Input input) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
-protected:
-	void back() override;
-
 private:
 	void loadList();
 
@@ -35,13 +32,11 @@ private:
 	void editConsole(const SystemsConfig::Console& console);
 	void editEmulator(const SystemsConfig::Emulator& emulator);
 
-	// (it asks first: it is what the X of the gamepad does)
-	void takeOut(const std::string& name, bool console);
-
 	// What is added, changed or taken out is saved here: it is written in the folder of the configuration, and
 	// the files are read again
 	void save(const SystemsConfig::Console& console);
 	void save(const SystemsConfig::Emulator& emulator);
+	void remove(const std::string& name, bool console);
 
 	int mTab = 0;          // 0: the consoles, 1: the emulators
 	bool mChanged = false;
