@@ -444,15 +444,18 @@ namespace AndroidEmulators
 
 		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, see config/emulators.xml): it is how a game
 		// ends without root, as the frontend cannot close it. With root the frontend closes it itself, and it must be able
-		// to stay behind to be resumed (see resume): that is the other command of the emulator.
+		// to stay behind to be resumed (see resume).
 		const bool keepsRunningBehind = rootForLaunch();
 
 		// The command of the emulator is the one that starts it: what the game is given with is in it (%ROM%, %ROMURI%,
 		// %TITLEID% and %SYSTEM%), and the alternatives are separated by the separator of the launcher (the 32 bit build
 		// and the 64 bit one have different packages, and the one that is installed is the one that starts)
 		std::string chain;
-		for (std::string one : emulator->alternatives(keepsRunningBehind))
+		for (std::string one : emulator->alternatives())
 		{
+			if (keepsRunningBehind)
+				one = Utils::String::replace(one, " -e QUITFOCUS true", "");
+
 			one = Utils::String::replace(one, "%ROMURI%", "rom-uri:" + rom);
 			one = Utils::String::replace(one, "%ROM%", rom);
 			one = Utils::String::replace(one, "%SYSTEM%", system->getName());

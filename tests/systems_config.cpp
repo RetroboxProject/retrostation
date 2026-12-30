@@ -60,7 +60,6 @@ namespace
 		<name>retroarch_test</name>
 		<label>RetroArch</label>
 		<command>android-am start -n a.b/a.b.C -e ROM %ROM%</command>
-		<command-behind>android-am start -n a.b/a.b.C -e ROM %ROM%</command-behind>
 	</emulator>
 	<emulator>
 		<name>ppsspp</name>
@@ -107,7 +106,6 @@ namespace
 			start a/%CORE%.so -e QUITFOCUS true ;;
 			start b/%CORE%.so -e QUITFOCUS true
 		</command>
-		<command-behind>start a/%CORE%.so</command-behind>
 	</libretro>
 	<emulator><name>one_libretro</name><core>one</core></emulator>
 	<emulator><name>own_libretro</name><core>own</core><command>start mine</command></emulator>
@@ -118,10 +116,9 @@ namespace
 		SystemsConfig::load({}, { layer("emulators.xml", stock, 0) }, config, error);
 		check(config.warnings.empty() && config.emulators.size() == 2, "a core needs no command");
 
-		const std::vector<std::string> commands = config.findEmulator("one_libretro")->alternatives(false);
+		const std::vector<std::string> commands = config.findEmulator("one_libretro")->alternatives();
 		check(commands.size() == 2 && commands[0] == "start a/one.so -e QUITFOCUS true" && commands[1] == "start b/one.so -e QUITFOCUS true", "it is started with the one of all of them");
-		check(config.findEmulator("one_libretro")->launch(true) == "start a/one.so", "and when it stays behind too");
-		check(config.findEmulator("own_libretro")->launch(false) == "start mine", "a command of its own goes before");
+		check(config.findEmulator("own_libretro")->command == "start mine", "a command of its own goes before");
 
 		// (what the screen saves is the name of the core, so a change of the command of all of them gets to it)
 		const std::string written = SystemsConfig::toXml(*config.findEmulator("one_libretro"));
@@ -129,7 +126,7 @@ namespace
 
 		const std::string other = "<libretro><command>start c/%CORE%.so</command></libretro>";
 		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("one.xml", written, 1), layer("retroarch.xml", other, 1) }, config, error);
-		check(config.findEmulator("one_libretro")->launch(false) == "start c/one.so", "a drop-in can change the command of all of them");
+		check(config.findEmulator("one_libretro")->command == "start c/one.so", "a drop-in can change the command of all of them");
 	}
 
 	std::vector<SystemsConfig::Layer> emulatorsLayer()
@@ -162,10 +159,7 @@ namespace
 
 		const SystemsConfig::Emulator* retroarch = config.findEmulator("retroarch_test");
 		check(retroarch != nullptr && retroarch->label == "RetroArch", "the emulator is read");
-		check(retroarch->launch(false).find("QUITFOCUS") == std::string::npos, "the command is read as it is");
-		check(retroarch->launch(true) == retroarch->behindCommand, "the one that is used when it stays open is read");
-		check(retroarch->alternatives(false).size() == 1 && retroarch->alternatives(false)[0] == retroarch->command, "one command is one alternative");
-		check(config.findEmulator("ppsspp")->launch(true) == config.findEmulator("ppsspp")->command, "without one, it stays with the command");
+		check(retroarch->alternatives().size() == 1 && retroarch->alternatives()[0] == retroarch->command, "one command is one alternative");
 
 		check(config.supports("retroarch_test"), "an emulator that is there can be started");
 		check(!config.supports("nothing"), "an emulator that is not there cannot");
@@ -417,13 +411,9 @@ namespace
 			" -e LIBRETRO /data/data/com.retroarch.aarch64/cores/snes9x_libretro_android.so"
 			" -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg";
 
-		const std::vector<std::string> alternatives = snes9x != nullptr ? snes9x->alternatives(false) : std::vector<std::string>();
+		const std::vector<std::string> alternatives = snes9x != nullptr ? snes9x->alternatives() : std::vector<std::string>();
 		const std::string command = alternatives.empty() ? "" : alternatives.front();
 		check(command == expected, "the command of RetroArch is the one it always was: " + command);
-
-		const std::string behind = snes9x != nullptr ? snes9x->launch(true) : "";
-		check(behind.find("QUITFOCUS") == std::string::npos && behind.find("-e ROM %ROM%") != std::string::npos,
-			"with root, RetroArch is started without QUITFOCUS: " + behind);
 
 		// (the alternatives: the 64 bit build, the 32 bit one and the one of the store, tried in order)
 		check(alternatives.size() == 3, "RetroArch has its three builds");

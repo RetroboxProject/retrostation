@@ -292,13 +292,8 @@ namespace
 					[this](const std::string& value) { mEmulator.core = value; });
 
 			if (mEmulator.core.empty())
-			{
 				addInputTextRow(_("COMMAND"), mEmulator.command, false, nullptr,
 					[this](const std::string& value) { mEmulator.command = value; });
-
-				addInputTextRow(_("COMMAND WHEN IT STAYS BEHIND"), mEmulator.behindCommand, false, nullptr,
-					[this](const std::string& value) { mEmulator.behindCommand = value; });
-			}
 
 			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
 			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });

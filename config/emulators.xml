@@ -20,26 +20,19 @@
 	       <core>       instead of <command>, for a core of RetroArch: the name of its file
 	                    (<core>_libretro_android.so). It is started with the command of <libretro>, where
 	                    %CORE% is that name.
-	       <command-behind>  the same, for when the emulator stays open behind the frontend (root mode, it is
-	                    resumed instead of started again): what makes RetroArch close itself when it loses
-	                    the focus is not there.
 	       <deleted>true</deleted>   takes it out (the consoles that only had it are left out too)
 
 	     Nothing runs inside the app: an emulator is an app of Android, and it is started and left alone.
 	  -->
 
-	<!-- What starts RetroArch, for all its cores: the 64 bit build, the 32 bit one and the one of the store -->
+	<!-- What starts RetroArch, for all its cores: the 64 bit build, the 32 bit one and the one of the store.
+	     (With root, QUITFOCUS is taken out: RetroArch stays behind, to be resumed.) -->
 	<libretro>
 		<command>
 			android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;;
 			android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.ra32/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;;
 			android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg
 		</command>
-		<command-behind>
-			android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;;
-			android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.ra32/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;;
-			android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg
-		</command-behind>
 	</libretro>
 
 	<emulator>

@@ -114,7 +114,7 @@ namespace
 		std::vector<std::string> consoleOrder;
 		std::map<std::string, bool> consoleDeleted;
 
-		Emulator libretro; // the commands of the cores of RetroArch
+		std::string libretro; // the command of the cores of RetroArch
 		std::map<std::string, Emulator> emulators;
 		std::vector<std::string> emulatorOrder;
 		std::map<std::string, bool> emulatorDeleted;
@@ -156,13 +156,7 @@ namespace
 		return entries;
 	}
 
-	void readCommands(pugi::xml_node entry, Emulator& emulator)
-	{
-		emulator.command = childText(entry, "command");
-		emulator.behindCommand = childText(entry, "command-behind", "commandBehind");
-	}
-
-	// A command of <libretro>, for a core
+	// The command of <libretro>, for a core
 	std::string withCore(std::string command, const std::string& core)
 	{
 		static const std::string CORE = "%CORE%";
@@ -179,7 +173,7 @@ namespace
 			return;
 
 		for (pugi::xml_node entry : entriesOf(doc, "libretro"))
-			readCommands(entry, read.libretro);
+			read.libretro = childText(entry, "command");
 
 		for (pugi::xml_node entry : entriesOf(doc, "emulator"))
 		{
@@ -199,7 +193,7 @@ namespace
 			Emulator emulator;
 			emulator.name = name;
 			emulator.label = childText(entry, "label");
-			readCommands(entry, emulator);
+			emulator.command = childText(entry, "command");
 			if (emulator.command.empty()) // (a command of its own goes before the one of the cores)
 				emulator.core = childText(entry, "core");
 
@@ -326,16 +320,15 @@ namespace
 
 namespace SystemsConfig
 {
-	std::vector<std::string> Emulator::alternatives(bool keepBehind) const
+	std::vector<std::string> Emulator::alternatives() const
 	{
 		static const std::string SEPARATOR = ";;";
 
 		std::vector<std::string> found;
-		const std::string& text = launch(keepBehind);
 		for (size_t from = 0, to = 0; to != std::string::npos; from = to + SEPARATOR.size())
 		{
-			to = text.find(SEPARATOR, from);
-			const std::string one = trim(text.substr(from, to == std::string::npos ? to : to - from));
+			to = command.find(SEPARATOR, from);
+			const std::string one = trim(command.substr(from, to == std::string::npos ? to : to - from));
 			if (!one.empty())
 				found.push_back(one);
 		}
@@ -391,10 +384,7 @@ namespace SystemsConfig
 
 			Emulator& emulator = read.emulators[name];
 			if (!emulator.core.empty())
-			{
-				emulator.command = withCore(read.libretro.command, emulator.core);
-				emulator.behindCommand = withCore(read.libretro.behindCommand, emulator.core);
-			}
+				emulator.command = withCore(read.libretro, emulator.core);
 
 			known.emulators.push_back(emulator);
 		}
@@ -478,10 +468,7 @@ namespace SystemsConfig
 		set(entry, "label", emulator.label);
 		set(entry, "core", emulator.core);
 		if (emulator.core.empty())
-		{
 			set(entry, "command", emulator.command);
-			set(entry, "command-behind", emulator.behindCommand);
-		}
 
 		return saved(doc);
 	}
@@ -530,7 +517,7 @@ namespace SystemsConfig
 
 		for (const Emulator& emulator : config.emulators)
 		{
-			add(emulator.name); add(emulator.label); add(emulator.command); add(emulator.behindCommand);
+			add(emulator.name); add(emulator.label); add(emulator.command);
 		}
 
 		char text[17] = {};

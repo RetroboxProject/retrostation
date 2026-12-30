@@ -100,9 +100,8 @@ and it can be copied from there. What a command can use:
 Several commands separated by ` ;; ` are tried in order, and the first one whose app is installed is the one
 that starts: that is how the 64 bit, the 32 bit and the store build of the same emulator are written.
 
-`<command-behind>` is optional: it is the same when the emulator stays open behind the frontend (with root it is
-resumed instead of started again, and RetroArch cannot be told to close itself when it loses the focus, so that
-extra is not in there).
+`-e QUITFOCUS true` tells RetroArch to close itself when it loses the focus, which is how a game ends without root. With
+root it is taken out of the command: RetroArch stays open behind the frontend, and it is resumed.
 
 ## What is taken out
 

@@ -39,15 +39,8 @@ namespace SystemsConfig
 		// ";;" are tried in order.
 		std::string command;
 
-		// The same when the emulator stays open behind the frontend (root mode: it is resumed instead of
-		// started again, and RetroArch cannot be told to close itself when it loses the focus). Empty: the
-		// command is used as it is.
-		std::string behindCommand;
-
-		const std::string& launch(bool keepBehind) const { return keepBehind && !behindCommand.empty() ? behindCommand : command; }
-
 		// The commands that are tried in order, each one whole
-		std::vector<std::string> alternatives(bool keepBehind) const;
+		std::vector<std::string> alternatives() const;
 	};
 
 	struct Console
