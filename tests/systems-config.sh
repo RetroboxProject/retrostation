@@ -64,7 +64,7 @@ CMAKE
 
     "${CXX:-g++}" -std=c++17 -o "${out}/systems_config_files" \
         -I "${out}/stock/build" -I es-app/src -I es-core/src \
-        tests/systems_config_files.cpp es-app/src/systems/SystemsConfigFiles.cpp \
+        tests/systems_config_files.cpp tests/file_system.cpp es-app/src/systems/SystemsConfigFiles.cpp \
         es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}"
 
     RS_TEST_HOME="${out}/home" "${out}/systems_config_files"

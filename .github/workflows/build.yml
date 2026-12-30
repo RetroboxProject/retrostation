@@ -156,6 +156,9 @@ jobs:
       - name: Test the configuration of the systems
         run: tests/systems-config.sh
 
+      - name: Test the tiles of Home
+        run: tests/home-layout.sh
+
       # The AppImage, in a clean container; the APK, only that it has what it has to have (there is no device)
       - name: Test
         env:
