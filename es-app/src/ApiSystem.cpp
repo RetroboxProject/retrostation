@@ -2347,19 +2347,19 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 
 	func(_("Checking for updates"));
 
-	int last = -1;
+	std::string last;
 	auto install = std::async(std::launch::async, [command] { return AndroidBridge::run(command); });
 	while (install.wait_for(std::chrono::milliseconds(100)) != std::future_status::ready)
 	{
 		const int percent = AndroidBridge::updateProgress();
-		if (percent == last)
+		if (percent < 0)
 			continue;
 
-		last = percent;
-		if (percent == 100)
-			func(say(_("Installing %s..."))); // (Android asks)
-		else if (percent >= 0)
-			func(say(_("Downloading %s...")) + " >>> " + std::to_string(percent) + " %");
+		const std::string text = percent == 100 ? say(_("Installing %s...")) : // (Android asks)
+			say(_("Downloading %s...")) + " >>> " + std::to_string(percent) + " % (" + AndroidBridge::updateDetail() + ")";
+		if (text != last)
+			func(text);
+		last = text;
 	}
 
 	const int result = install.get();
@@ -2376,7 +2376,7 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 	case AndroidBridge::RESULT_CONFLICT:
 		return { say(_("The %s that is installed comes from another store, so it can't be updated from here. It has to be uninstalled first, and its settings go with it.")), result };
 	default:
-		return { _("Could not download or start the update. Check the network and try again.") + "\n(" + AndroidBridge::updateError() + ")", result };
+		return { _("Could not download or start the update. Check the network and try again.") + "\n(" + AndroidBridge::updateDetail() + ")", result };
 	}
 }
 #endif

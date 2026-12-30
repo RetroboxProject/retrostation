@@ -59,7 +59,7 @@ object Bridge {
     fun updateProgress(): Int = AndroidUpdater.progress
 
     @JvmStatic
-    fun updateError(): String = AndroidUpdater.error
+    fun updateDetail(): String = AndroidUpdater.detail
 
     @JvmStatic
     fun currentActivity(): Activity? = activity

@@ -8,6 +8,7 @@ import android.content.pm.PackageInstaller
 import android.os.Build
 import android.util.Log
 import org.json.JSONArray
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.LinkedBlockingQueue
@@ -25,9 +26,9 @@ object AndroidUpdater {
     var progress = -1
         private set
 
-    /** Why the last one FAILED, as the system says it. */
+    /** How the download goes, or why the last one FAILED, as the system says it. */
     @Volatile
-    var error = ""
+    var detail = ""
         private set
 
     @Volatile
@@ -41,7 +42,7 @@ object AndroidUpdater {
             latestApk(allowPrereleases)
         } catch (e: Exception) {
             Log.e(TAG, "The releases cannot be read", e)
-            error = e.message ?: e.toString()
+            detail = e.message ?: e.toString()
             return IntentLauncher.FAILED
         }
         val installed = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
@@ -113,20 +114,45 @@ object AndroidUpdater {
      * said no to Android, CONFLICT when the app that is installed is signed by someone else, DENIED when Android does not let this
      * app install anything, or FAILED. Android checks the rest (that it is that app, and that it is not older).
      */
+    @Synchronized
     fun install(context: Context, packageName: String, url: String): Int {
         progress = -1
         if (!context.packageManager.canRequestPackageInstalls()) return IntentLauncher.DENIED
 
+        // (one at a time: what was left of another one is not needed any more)
+        val folder = File(context.cacheDir, "apk")
+        val file = File(folder, "${url.hashCode().toUInt()}.apk")
+        folder.mkdirs()
+        folder.listFiles()?.filter { it != file }?.forEach { it.delete() }
+
+        val apk = Download(url, file) { percent, how ->
+            detail = how
+            progress = percent
+        }
+        download = apk
+        try {
+            apk.run()
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not download $url", e)
+            detail = e.message ?: e.toString()
+            return if (apk.cancelled) IntentLauncher.CANCELLED else IntentLauncher.FAILED
+        }
+
+        progress = 100
+        val result = install(context, packageName, file)
+        if (result != IntentLauncher.CANCELLED) file.delete() // (who says no may say yes later)
+        return result
+    }
+
+    private fun install(context: Context, packageName: String, apk: File): Int {
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
         params.setAppPackageName(packageName)
         val sessionId = installer.createSession(params)
-        val apk = Download(url) { progress = it }
-        download = apk
         return try {
             installer.openSession(sessionId).use { session ->
-                session.openWrite("base.apk", 0, -1).use { output ->
-                    apk.writeTo(output)
+                session.openWrite("base.apk", 0, apk.length()).use { output ->
+                    apk.inputStream().use { it.copyTo(output) }
                     session.fsync(output)
                 }
                 results.clear()
@@ -137,22 +163,22 @@ object AndroidUpdater {
             }
             results.poll(ANSWER_MINUTES, TimeUnit.MINUTES) ?: IntentLauncher.CANCELLED
         } catch (e: Exception) {
-            Log.e(TAG, "Could not install $packageName from $url", e)
+            Log.e(TAG, "Could not install $packageName", e)
             runCatching { installer.abandonSession(sessionId) }
-            error = e.message ?: e.toString()
-            if (apk.cancelled) IntentLauncher.CANCELLED else IntentLauncher.FAILED
+            detail = e.message ?: e.toString()
+            IntentLauncher.FAILED
         }
     }
 
     /** Nobody waits for [install] any more. */
     fun cancel() {
-        download?.cancelled = true
+        download?.cancel()
         results.offer(IntentLauncher.CANCELLED)
     }
 
     /** How the installation that [install] waits for has ended (a PackageInstaller.STATUS_*), and what Android says about it. */
     fun finished(status: Int, message: String) {
-        error = message
+        detail = message
         results.offer(when (status) {
             PackageInstaller.STATUS_SUCCESS -> IntentLauncher.OK
             PackageInstaller.STATUS_FAILURE_ABORTED -> IntentLauncher.CANCELLED

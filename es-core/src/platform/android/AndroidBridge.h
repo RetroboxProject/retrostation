@@ -34,8 +34,8 @@ namespace AndroidBridge
 	// How much of the app of "android-update" or "android-install" (which wait for it) is downloaded, 0 to 100; -1 before that
 	int updateProgress();
 
-	// Why the last one of them failed, as the system says it
-	std::string updateError();
+	// How its download goes, or why the last one of them failed, as the system says it
+	std::string updateDetail();
 
 	// ---- Installed apps (asked to PackageManager each time, nothing is stored) ----
 
