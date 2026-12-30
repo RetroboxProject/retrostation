@@ -882,7 +882,8 @@ void GuiComponent::setWindowHelpPrompts(const std::vector<HelpPrompt>& prompts, 
 	if (!keepHelpStyle() || !style.fromTheme)
 	{
 		// (grays: it is there to be found, not to be read all the time)
-		const bool light = lightScreen();
+		const bool dimmed = mWindow->getGuiStackSize() > 1 && !isPage(); // (a window darkens what is under it, where the help is)
+		const bool light = lightScreen() && !dimmed;
 		style.iconColor = light ? 0x5C5C60FF : 0xBEBEC2FF;
 		style.textColor = light ? 0x6C6C70FF : 0xA0A0A5FF;
 		style.position = Vector2f(HelpStyle().position.x(), (UiMetrics::pageBottom() + Renderer::getScreenHeight()) / 2.0f);
