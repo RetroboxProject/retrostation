@@ -30,6 +30,9 @@ namespace SystemsConfig
 		std::string name;            // the operational name (snes9x_libretro, dolphin, ppsspp...)
 		std::string label;           // what is shown ("RetroArch (snes9x)"), the name when empty
 
+		// The core of RetroArch that it is, if it is one: it is started with the command of <libretro>
+		std::string core;
+
 		// What starts it, with the words of `am start`: %ROM% (the path of the game), %ROMURI% (its address
 		// as a content:// of the frontend), %TITLEID% (the ID of an installed game of PS Vita) and %SYSTEM%
 		// (the folder of the console) are replaced when a game is started. Several commands separated by

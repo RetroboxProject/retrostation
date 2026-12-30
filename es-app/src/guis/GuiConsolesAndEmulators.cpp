@@ -286,11 +286,19 @@ namespace
 			addInputTextRow(_("LABEL"), mEmulator.label, false, nullptr,
 				[this](const std::string& value) { mEmulator.label = value; });
 
-			addInputTextRow(_("COMMAND"), mEmulator.command, false, nullptr,
-				[this](const std::string& value) { mEmulator.command = value; });
+			// (a core of RetroArch is only its name: the command is the one of all of them)
+			if (mIsNew || !mEmulator.core.empty())
+				addInputTextRow(Utils::String::toUpper(_("Core")), mEmulator.core, false, nullptr,
+					[this](const std::string& value) { mEmulator.core = value; });
 
-			addInputTextRow(_("COMMAND WHEN IT STAYS BEHIND"), mEmulator.behindCommand, false, nullptr,
-				[this](const std::string& value) { mEmulator.behindCommand = value; });
+			if (mEmulator.core.empty())
+			{
+				addInputTextRow(_("COMMAND"), mEmulator.command, false, nullptr,
+					[this](const std::string& value) { mEmulator.command = value; });
+
+				addInputTextRow(_("COMMAND WHEN IT STAYS BEHIND"), mEmulator.behindCommand, false, nullptr,
+					[this](const std::string& value) { mEmulator.behindCommand = value; });
+			}
 
 			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
 			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });
@@ -332,7 +340,7 @@ namespace
 			if (mEmulator.label.empty())
 				mEmulator.label = mEmulator.name;
 
-			if (mEmulator.command.empty())
+			if (mEmulator.command.empty() && mEmulator.core.empty())
 			{
 				nothingSaid(mWindow, _("THE COMMAND IS MISSING") + std::string("\n\n") + _("It is what starts it, with the words of am start"));
 				return;

@@ -901,7 +901,6 @@
 		<extension>.cue .ccd .m3u .chd .iso .zip .mds</extension>
 		<emulators>
 			<emulator name="mednafen_saturn_libretro" default="true"/>
-			<emulator name="kronos_libretro"/>
 			<emulator name="yabasanshiro_libretro"/>
 		</emulators>
 	</system>

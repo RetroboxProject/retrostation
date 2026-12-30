@@ -72,8 +72,19 @@ and `images/` inside it).
 ```
 
 **There is no emulator and core**: an emulator is one thing, and each libretro core is an emulator of its own,
-with the name of the core (`snes9x_libretro`, `genesis_plus_gx_libretro`, `mupen64plus_next_libretro`...). The
-command says everything that is needed to start it, and it is what is shown when it is edited.
+with the name of the core (`snes9x_libretro`, `genesis_plus_gx_libretro`, `mupen64plus_next_libretro`...). A core
+says only the name of its file, as RetroArch is started the same way with all of them:
+
+```xml
+<emulator>
+	<name>snes9x_libretro</name>
+	<label>RetroArch (snes9x)</label>
+	<core>snes9x</core>
+</emulator>
+```
+
+The command is the one of `<libretro>`, once at the top of `emulators.xml`, where `%CORE%` is that name. A drop-in can
+have a `<libretro>` too, to start RetroArch in another way, and a core with a `<command>` of its own uses that one.
 
 `<command>` is a command of the shell tool `am` (`am start ...`): the page of an emulator says what to write,
 and it can be copied from there. What a command can use:

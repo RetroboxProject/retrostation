@@ -114,6 +114,7 @@ namespace
 		std::vector<std::string> consoleOrder;
 		std::map<std::string, bool> consoleDeleted;
 
+		Emulator libretro; // the commands of the cores of RetroArch
 		std::map<std::string, Emulator> emulators;
 		std::vector<std::string> emulatorOrder;
 		std::map<std::string, bool> emulatorDeleted;
@@ -155,11 +156,30 @@ namespace
 		return entries;
 	}
 
+	void readCommands(pugi::xml_node entry, Emulator& emulator)
+	{
+		emulator.command = childText(entry, "command");
+		emulator.behindCommand = childText(entry, "command-behind", "commandBehind");
+	}
+
+	// A command of <libretro>, for a core
+	std::string withCore(std::string command, const std::string& core)
+	{
+		static const std::string CORE = "%CORE%";
+		for (size_t at = command.find(CORE); at != std::string::npos; at = command.find(CORE, at + core.size()))
+			command.replace(at, CORE.size(), core);
+
+		return command;
+	}
+
 	void readEmulators(const Layer& layer, Read& read, std::vector<std::string>& warnings)
 	{
 		pugi::xml_document doc;
 		if (!parse(doc, layer, warnings))
 			return;
+
+		for (pugi::xml_node entry : entriesOf(doc, "libretro"))
+			readCommands(entry, read.libretro);
 
 		for (pugi::xml_node entry : entriesOf(doc, "emulator"))
 		{
@@ -179,16 +199,17 @@ namespace
 			Emulator emulator;
 			emulator.name = name;
 			emulator.label = childText(entry, "label");
-			emulator.command = childText(entry, "command");
-			emulator.behindCommand = childText(entry, "command-behind", "commandBehind");
+			readCommands(entry, emulator);
+			if (emulator.command.empty()) // (a command of its own goes before the one of the cores)
+				emulator.core = childText(entry, "core");
 
 			if (emulator.label.empty())
 				emulator.label = name;
 
 			// (what starts it is the command, not a package and an activity: an entry without one is of no use)
-			if (emulator.command.empty())
+			if (emulator.command.empty() && emulator.core.empty())
 			{
-				warnings.push_back(layer.path + ": the emulator " + name + " has no <command>: it is left out");
+				warnings.push_back(layer.path + ": the emulator " + name + " has no <command> or <core>: it is left out");
 				continue;
 			}
 
@@ -364,8 +385,19 @@ namespace SystemsConfig
 
 		Config known;
 		for (const std::string& name : read.emulatorOrder)
-			if (!read.emulatorDeleted[name])
-				known.emulators.push_back(read.emulators[name]);
+		{
+			if (read.emulatorDeleted[name])
+				continue;
+
+			Emulator& emulator = read.emulators[name];
+			if (!emulator.core.empty())
+			{
+				emulator.command = withCore(read.libretro.command, emulator.core);
+				emulator.behindCommand = withCore(read.libretro.behindCommand, emulator.core);
+			}
+
+			known.emulators.push_back(emulator);
+		}
 
 		for (const Emulator& emulator : known.emulators)
 			out.emulators.push_back(emulator);
@@ -444,8 +476,12 @@ namespace SystemsConfig
 		pugi::xml_node entry = doc.append_child("emulator");
 		set(entry, "name", emulator.name);
 		set(entry, "label", emulator.label);
-		set(entry, "command", emulator.command);
-		set(entry, "command-behind", emulator.behindCommand);
+		set(entry, "core", emulator.core);
+		if (emulator.core.empty())
+		{
+			set(entry, "command", emulator.command);
+			set(entry, "command-behind", emulator.behindCommand);
+		}
 
 		return saved(doc);
 	}

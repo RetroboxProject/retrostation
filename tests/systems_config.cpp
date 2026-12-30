@@ -98,6 +98,40 @@ namespace
 </systemList>
 )";
 
+	// The cores of RetroArch: their command is written once
+	void testCores()
+	{
+		const std::string stock = R"(<emulatorList>
+	<libretro>
+		<command>
+			start a/%CORE%.so -e QUITFOCUS true ;;
+			start b/%CORE%.so -e QUITFOCUS true
+		</command>
+		<command-behind>start a/%CORE%.so</command-behind>
+	</libretro>
+	<emulator><name>one_libretro</name><core>one</core></emulator>
+	<emulator><name>own_libretro</name><core>own</core><command>start mine</command></emulator>
+</emulatorList>)";
+
+		SystemsConfig::Config config;
+		std::string error;
+		SystemsConfig::load({}, { layer("emulators.xml", stock, 0) }, config, error);
+		check(config.warnings.empty() && config.emulators.size() == 2, "a core needs no command");
+
+		const std::vector<std::string> commands = config.findEmulator("one_libretro")->alternatives(false);
+		check(commands.size() == 2 && commands[0] == "start a/one.so -e QUITFOCUS true" && commands[1] == "start b/one.so -e QUITFOCUS true", "it is started with the one of all of them");
+		check(config.findEmulator("one_libretro")->launch(true) == "start a/one.so", "and when it stays behind too");
+		check(config.findEmulator("own_libretro")->launch(false) == "start mine", "a command of its own goes before");
+
+		// (what the screen saves is the name of the core, so a change of the command of all of them gets to it)
+		const std::string written = SystemsConfig::toXml(*config.findEmulator("one_libretro"));
+		check(written.find("<core>one</core>") != std::string::npos && written.find("<command") == std::string::npos, "a core is written as a core: " + written);
+
+		const std::string other = "<libretro><command>start c/%CORE%.so</command></libretro>";
+		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("one.xml", written, 1), layer("retroarch.xml", other, 1) }, config, error);
+		check(config.findEmulator("one_libretro")->launch(false) == "start c/one.so", "a drop-in can change the command of all of them");
+	}
+
 	std::vector<SystemsConfig::Layer> emulatorsLayer()
 	{
 		return { layer("emulators.xml", EMULATORS, 0) };
@@ -407,6 +441,7 @@ namespace
 int main(int argc, char** argv)
 {
 	testConfig();
+	testCores();
 	testDropIns();
 	testProblems();
 	testWritten();
