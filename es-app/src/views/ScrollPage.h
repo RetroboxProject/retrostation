@@ -23,7 +23,7 @@ public:
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
-	bool flings() const override { return mPointer.dragging; }
+	bool flings() const override { return mPointer.dragging && !mPointer.atEnd; }
 
 protected:
 	ScrollPage(Window* window, const std::string& title);

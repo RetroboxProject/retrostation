@@ -58,6 +58,14 @@ public:
 	}
 
 	bool running() const { return mRunning; }
+
+	// It goes on, but so slowly that a pointer let go at that speed would have stayed where it was
+	bool fading() const
+	{
+		const float speed = std::hypot(mSpeed.x(), mSpeed.y()) / (float)Renderer::getScreenHeight();
+		return speed * std::exp(-(float)(SDL_GetTicks() - mStart) / SLOWDOWN_MS) < MIN_SPEED;
+	}
+
 	bool grabbed() const { return mOffset != Vector2i(0, 0); }
 	const Vector2i& point() const { return mPoint; }
 

@@ -105,9 +105,14 @@ float HomeView::contentExtent() const
 	return std::max(HomeLayout::columnCount(mCells) + (mTileMode == TileMode::Edit ? 2 : 0), mTileSelected < 0 ? mCursorCol + 1 : 0) * cellSize();
 }
 
+float HomeView::maxScroll() const
+{
+	return std::max(0.0f, contentExtent() - (float)viewport().w);
+}
+
 void HomeView::clampScroll()
 {
-	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, contentExtent() - (float)viewport().w));
+	mScroll = std::min(std::max(mScroll, 0.0f), maxScroll());
 }
 
 // ---------------------------------------------------------------------------------------------

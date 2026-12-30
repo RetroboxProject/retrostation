@@ -15,6 +15,7 @@ struct PointerScroll
 
 	bool pressed = false;
 	bool dragging = false;
+	bool atEnd = false; // the drag pushes against a limit of the scroll: nothing moves
 	int pressX = 0;
 	int pressY = 0;
 	int holdMs = 0;
@@ -23,21 +24,27 @@ struct PointerScroll
 	{
 		pressed = true;
 		dragging = false;
+		atEnd = false;
 		pressX = x;
 		pressY = y;
 		holdMs = 0;
 	}
 
 	// The press followed to (x, y), along one axis: a press that travels is a scroll, not a tap. When it is a scroll
-	// `scroll` goes with the pointer (the view keeps it inside its limits, and what the pointer travels past them is not kept).
-	bool drag(int x, int y, bool horizontal, float& scroll)
+	// `scroll` goes with the pointer, from 0 to `maxScroll` (what the pointer travels past them is not kept).
+	bool drag(int x, int y, bool horizontal, float& scroll, float maxScroll)
 	{
 		if (!pressed)
 			return false;
 
 		const float travelled = (float)(horizontal ? x - pressX : y - pressY);
 		if (dragging)
-			scroll -= travelled;
+		{
+			const float before = scroll;
+			scroll = std::min(std::max(scroll - travelled, 0.0f), maxScroll);
+			if (travelled != 0.0f)
+				atEnd = scroll == before;
+		}
 		else if (std::fabs(travelled) > Renderer::getTouchSlop())
 			dragging = true; // (the scroll goes on from there: what it took to be a drag would be a jump)
 		else

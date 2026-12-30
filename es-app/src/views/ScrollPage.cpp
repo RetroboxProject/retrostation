@@ -132,7 +132,7 @@ bool ScrollPage::onMouseClick(int button, bool pressed, int x, int y)
 void ScrollPage::onMouseMove(int x, int y)
 {
 	float position = mScroll;
-	if (mPointer.drag(x, y, false, position))
+	if (mPointer.drag(x, y, false, position, maxScroll()))
 		scrollTo(position, true); // (it goes with the finger)
 }
 

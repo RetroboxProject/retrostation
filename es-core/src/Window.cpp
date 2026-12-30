@@ -523,7 +523,7 @@ void Window::updateFling()
 	if (mMouseCapture != nullptr)
 		mMouseCapture->onMouseMove(mFling.point().x(), mFling.point().y());
 
-	if (!goesOn || mMouseCapture == nullptr || isInputBlocked())
+	if (!goesOn || mMouseCapture == nullptr || !mMouseCapture->flings() || isInputBlocked())
 		endFling();
 }
 
@@ -1738,7 +1738,8 @@ bool Window::click(int button, bool down, int x, int y, unsigned int time)
 
 	mLastMousePoint.x() = point.x(); mLastMousePoint.y() = point.y();
 
-	if (down && button == 1 && mFling.running())
+	// (what has all but stopped is not taken: the press is a new one, and it can be a tap)
+	if (down && button == 1 && mFling.running() && !mFling.fading())
 	{
 		PowerSaver::resume();
 		mFling.grab(point, time);

@@ -45,7 +45,7 @@ public:
 	bool lightBackground() const { return mWallpaper->light(); }
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	bool flings() const override { return mPointer.dragging && !mBarDrag && !mWidgetGrab && mHandle < 0 && mDragTile < 0; }
+	bool flings() const override { return mPointer.dragging && !mPointer.atEnd && !mBarDrag && !mWidgetGrab && mHandle < 0 && mDragTile < 0; }
 	void onMouseMove(int x, int y) override;
 	void onMouseLeave() override;
 	bool onMouseWheel(int delta) override;
@@ -121,6 +121,7 @@ private:
 
 	// state
 	void ensureVisible();
+	float maxScroll() const;
 	void clampScroll();
 	void move(int dx, int dy);
 
