@@ -45,8 +45,8 @@ msgstr "Sprawdzanie najnowszego skryptu aktualizacji…"
 msgid "Extracting"
 msgstr "Rozpakowywanie"
 
-msgid "CHECKING FOR UPDATES"
-msgstr "SPRAWDZANIE AKTUALIZACJI"
+msgid "Checking for updates"
+msgstr "Sprawdzanie aktualizacji"
 
 msgid ""
 "retrostation needs permission to install updates. Open Android settings to "
@@ -55,8 +55,8 @@ msgstr ""
 "retrostation potrzebuje zgody na instalowanie aktualizacji. Otwórz "
 "ustawienia Androida, zezwól na instalację z tego źródła i spróbuj ponownie."
 
-msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr "NIE MA NOWEJ WERSJI RETROSTATION."
+msgid "There is no new version of RetroStation."
+msgstr "Nie ma nowej wersji RetroStation."
 
 msgid ""
 "Could not download or start the update. Check the network and try again."
@@ -3448,12 +3448,12 @@ msgid "LANGUAGE OF THE SYSTEM"
 msgstr "JĘZYK SYSTEMU"
 
 #, c-format
-msgid "ADDING %s TO THE SYSTEM..."
-msgstr "DODAWANIE DO SYSTEMU: %s…"
+msgid "Adding %s to the system..."
+msgstr "Dodawanie do systemu: %s…"
 
 #, c-format
-msgid "COULD NOT ADD %s TO THE SYSTEM"
-msgstr "NIE UDAŁO SIĘ DODAĆ DO SYSTEMU: %s"
+msgid "Could not add %s to the system"
+msgstr "Nie udało się dodać do systemu: %s"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "UKŁAD KLAWIATURY"
@@ -4898,8 +4898,8 @@ msgid "NO UPDATE AVAILABLE"
 msgstr "BRAK NOWYCH AKTUALIZACJI"
 
 #, c-format
-msgid "UPDATING %s"
-msgstr "AKTUALIZUJĘ %s"
+msgid "Updating %s"
+msgstr "Aktualizuję %s"
 
 msgid "UPDATE IS READY"
 msgstr "AKTUALIZACJA JEST GOTOWA"
@@ -5200,8 +5200,8 @@ msgid "%s packages"
 msgstr "pakiety: %s"
 
 #, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "NIE UDAŁO SIĘ ZAKTUALIZOWAĆ %s"
+msgid "Could not update %s"
+msgstr "Nie udało się zaktualizować %s"
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "SĄ AKTUALIZACJE SYSTEMU"
@@ -5562,65 +5562,65 @@ msgid ""
 msgstr ""
 "Zaktualizować system? Retrobox i programy systemu zostaną zaktualizowane."
 
-msgid "UPDATING THE SYSTEM..."
-msgstr "AKTUALIZOWANIE SYSTEMU..."
+msgid "Updating the system..."
+msgstr "Aktualizowanie systemu..."
 
-msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr "NIE UDAŁO SIĘ ZAKTUALIZOWAĆ SYSTEMU"
+msgid "Could not update the system"
+msgstr "Nie udało się zaktualizować systemu"
 
 msgid "The system is up to date. Restart to use what changed."
 msgstr "System jest aktualny. Uruchom ponownie, aby korzystać ze zmian."
 
 #, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr "NIE UDAŁO SIĘ POBRAĆ %s"
+msgid "Could not download %s"
+msgstr "Nie udało się pobrać %s"
 
 #, c-format
-msgid "DOWNLOADING %s..."
-msgstr "POBIERANIE %s..."
+msgid "Downloading %s..."
+msgstr "Pobieranie %s..."
 
 #, c-format
 msgid "Install %s again? It will be updated."
 msgstr "Zainstalować %s ponownie? Program zostanie zaktualizowany."
 
 #, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr "PONOWNE INSTALOWANIE %s..."
+msgid "Installing %s again..."
+msgstr "Ponowne instalowanie %s..."
 
 #, c-format
-msgid "%s IS UP TO DATE"
-msgstr "%s: WERSJA JEST AKTUALNA"
+msgid "%s is up to date"
+msgstr "%s: wersja jest aktualna"
 
 #, c-format
 msgid "%s is not installed. Install it now?"
 msgstr "%s: program nie jest zainstalowany. Zainstalować teraz?"
 
 #, c-format
-msgid "INSTALLING %s..."
-msgstr "INSTALOWANIE %s..."
+msgid "Installing %s..."
+msgstr "Instalowanie %s..."
 
 #, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr "NIE UDAŁO SIĘ ZAINSTALOWAĆ %s"
+msgid "Could not install %s"
+msgstr "Nie udało się zainstalować %s"
 
 #, c-format
-msgid "%s IS INSTALLED"
-msgstr "%s: ZAINSTALOWANO"
+msgid "%s is installed"
+msgstr "%s: zainstalowano"
 
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr "NIE UDAŁO SIĘ URUCHOMIĆ INSTALATORA."
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr "INSTALATOR SKOŃCZYŁ, ALE NIE MA %s."
+msgid "The installer could not be run."
+msgstr "Nie udało się uruchomić instalatora."
 
 #, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr "INSTALATOR ZAKOŃCZYŁ SIĘ ZE STATUSEM %s."
+msgid "The installer finished, but %s is not there."
+msgstr "Instalator skończył, ale nie ma %s."
 
 #, c-format
-msgid "LOG: %s"
-msgstr "LOG: %s"
+msgid "The installer ended with status %s."
+msgstr "Instalator zakończył się ze statusem %s."
+
+#, c-format
+msgid "Log: %s"
+msgstr "Log: %s"
 
 msgid "TYPE FOR THE INSTALLER"
 msgstr "WPISZ TEKST DLA INSTALATORA"

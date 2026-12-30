@@ -2345,7 +2345,7 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 {
 	const auto say = [&name](const std::string& text) { return Utils::String::replace(text, "%s", name); };
 
-	func(_("CHECKING FOR UPDATES"));
+	func(_("Checking for updates"));
 
 	int last = -1;
 	auto install = std::async(std::launch::async, [command] { return AndroidBridge::run(command); });
@@ -2357,9 +2357,9 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 
 		last = percent;
 		if (percent == 100)
-			func(say(_("INSTALLING %s..."))); // (Android asks)
+			func(say(_("Installing %s..."))); // (Android asks)
 		else if (percent >= 0)
-			func(say(_("DOWNLOADING %s...")) + " >>> " + std::to_string(percent) + " %");
+			func(say(_("Downloading %s...")) + " >>> " + std::to_string(percent) + " %");
 	}
 
 	const int result = install.get();
@@ -2370,7 +2370,7 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 	case AndroidBridge::RESULT_DENIED:
 		return { _("retrostation needs permission to install updates. Open Android settings to allow installation from this source, then try again."), result };
 	case AndroidBridge::RESULT_UP_TO_DATE:
-		return { _("THERE IS NO NEW VERSION OF RETROSTATION."), result };
+		return { _("There is no new version of RetroStation."), result };
 	case AndroidBridge::RESULT_CANCELLED:
 		return { "", result };
 	case AndroidBridge::RESULT_CONFLICT:

@@ -161,7 +161,7 @@ ThreadedUpdater::ThreadedUpdater(Window* window, const std::string source) : mWi
 
   mWndNotification = mWindow->createAsyncNotificationComponent();
 
-  auto label = Utils::String::format(_("UPDATING %s").c_str(), ApiSystem::getInstance()->getApplicationName().c_str());
+  auto label = Utils::String::format(_("Updating %s").c_str(), ApiSystem::getInstance()->getApplicationName().c_str());
   mWndNotification->updateTitle(_U("\uF019 ") + label);
 
   if(source == "LOCAL") {

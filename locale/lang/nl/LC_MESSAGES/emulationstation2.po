@@ -47,8 +47,8 @@ msgstr "Controleren op het nieuwste upgradescript..."
 msgid "Extracting"
 msgstr "Uitpakken"
 
-msgid "CHECKING FOR UPDATES"
-msgstr "ZOEKEN NAAR UPDATES"
+msgid "Checking for updates"
+msgstr "Zoeken naar updates"
 
 msgid ""
 "retrostation needs permission to install updates. Open Android settings to "
@@ -58,8 +58,8 @@ msgstr ""
 "instellingen van Android, sta installatie van deze bron toe en probeer het "
 "opnieuw."
 
-msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr "ER IS GEEN NIEUWE VERSIE VAN RETROSTATION."
+msgid "There is no new version of RetroStation."
+msgstr "Er is geen nieuwe versie van RetroStation."
 
 msgid ""
 "Could not download or start the update. Check the network and try again."
@@ -3469,12 +3469,12 @@ msgid "LANGUAGE OF THE SYSTEM"
 msgstr "TAAL VAN HET SYSTEEM"
 
 #, c-format
-msgid "ADDING %s TO THE SYSTEM..."
-msgstr "%s WORDT AAN HET SYSTEEM TOEGEVOEGD…"
+msgid "Adding %s to the system..."
+msgstr "%s wordt aan het systeem toegevoegd…"
 
 #, c-format
-msgid "COULD NOT ADD %s TO THE SYSTEM"
-msgstr "%s KON NIET AAN HET SYSTEEM WORDEN TOEGEVOEGD"
+msgid "Could not add %s to the system"
+msgstr "%s kon niet aan het systeem worden toegevoegd"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TOETSENBORDINDELING"
@@ -4931,8 +4931,8 @@ msgid "NO UPDATE AVAILABLE"
 msgstr "ER IS GEEN UPDATE BESCHIKBAAR"
 
 #, c-format
-msgid "UPDATING %s"
-msgstr "UPDATEN %s"
+msgid "Updating %s"
+msgstr "Updaten %s"
 
 msgid "UPDATE IS READY"
 msgstr "DE UPDATE IS KLAAR"
@@ -5238,8 +5238,8 @@ msgid "%s packages"
 msgstr "%s pakketten"
 
 #, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "KON %s NIET BIJWERKEN"
+msgid "Could not update %s"
+msgstr "Kon %s niet bijwerken"
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "ER ZIJN UPDATES VAN HET SYSTEEM"
@@ -5598,66 +5598,66 @@ msgstr ""
 "Het systeem bijwerken? Retrobox en de programma's van het systeem worden "
 "bijgewerkt."
 
-msgid "UPDATING THE SYSTEM..."
-msgstr "SYSTEEM BIJWERKEN..."
+msgid "Updating the system..."
+msgstr "Systeem bijwerken..."
 
-msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr "HET SYSTEEM KON NIET WORDEN BIJGEWERKT"
+msgid "Could not update the system"
+msgstr "Het systeem kon niet worden bijgewerkt"
 
 msgid "The system is up to date. Restart to use what changed."
 msgstr ""
 "Het systeem is bijgewerkt. Start opnieuw op om de wijzigingen te gebruiken."
 
 #, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr "KON %s NIET DOWNLOADEN"
+msgid "Could not download %s"
+msgstr "Kon %s niet downloaden"
 
 #, c-format
-msgid "DOWNLOADING %s..."
-msgstr "%s DOWNLOADEN..."
+msgid "Downloading %s..."
+msgstr "%s downloaden..."
 
 #, c-format
 msgid "Install %s again? It will be updated."
 msgstr "%s opnieuw installeren? Het wordt dan bijgewerkt."
 
 #, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr "%s OPNIEUW INSTALLEREN..."
+msgid "Installing %s again..."
+msgstr "%s opnieuw installeren..."
 
 #, c-format
-msgid "%s IS UP TO DATE"
-msgstr "%s IS BIJGEWERKT"
+msgid "%s is up to date"
+msgstr "%s is bijgewerkt"
 
 #, c-format
 msgid "%s is not installed. Install it now?"
 msgstr "%s is niet geïnstalleerd. Nu installeren?"
 
 #, c-format
-msgid "INSTALLING %s..."
-msgstr "%s INSTALLEREN..."
+msgid "Installing %s..."
+msgstr "%s installeren..."
 
 #, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr "KON %s NIET INSTALLEREN"
+msgid "Could not install %s"
+msgstr "Kon %s niet installeren"
 
 #, c-format
-msgid "%s IS INSTALLED"
-msgstr "%s IS GEÏNSTALLEERD"
+msgid "%s is installed"
+msgstr "%s is geïnstalleerd"
 
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr "HET INSTALLATIEPROGRAMMA KON NIET WORDEN UITGEVOERD."
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr "HET INSTALLATIEPROGRAMMA IS KLAAR, MAAR %s IS ER NIET."
+msgid "The installer could not be run."
+msgstr "Het installatieprogramma kon niet worden uitgevoerd."
 
 #, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr "HET INSTALLATIEPROGRAMMA EINDIGDE MET STATUS %s."
+msgid "The installer finished, but %s is not there."
+msgstr "Het installatieprogramma is klaar, maar %s is er niet."
 
 #, c-format
-msgid "LOG: %s"
-msgstr "LOGBOEK: %s"
+msgid "The installer ended with status %s."
+msgstr "Het installatieprogramma eindigde met status %s."
+
+#, c-format
+msgid "Log: %s"
+msgstr "Logboek: %s"
 
 msgid "TYPE FOR THE INSTALLER"
 msgstr "TYP VOOR HET INSTALLATIEPROGRAMMA"

@@ -47,7 +47,7 @@ msgstr ""
 msgid "Extracting"
 msgstr ""
 
-msgid "CHECKING FOR UPDATES"
+msgid "Checking for updates"
 msgstr ""
 
 msgid ""
@@ -55,7 +55,7 @@ msgid ""
 "allow installation from this source, then try again."
 msgstr ""
 
-msgid "THERE IS NO NEW VERSION OF RETROSTATION."
+msgid "There is no new version of RetroStation."
 msgstr ""
 
 msgid ""
@@ -3379,11 +3379,11 @@ msgid "LANGUAGE OF THE SYSTEM"
 msgstr ""
 
 #, c-format
-msgid "ADDING %s TO THE SYSTEM..."
+msgid "Adding %s to the system..."
 msgstr ""
 
 #, c-format
-msgid "COULD NOT ADD %s TO THE SYSTEM"
+msgid "Could not add %s to the system"
 msgstr ""
 
 msgid "KEYBOARD LAYOUT"
@@ -4781,7 +4781,7 @@ msgid "NO UPDATE AVAILABLE"
 msgstr ""
 
 #, c-format
-msgid "UPDATING %s"
+msgid "Updating %s"
 msgstr ""
 
 msgid "UPDATE IS READY"
@@ -5083,7 +5083,7 @@ msgid "%s packages"
 msgstr ""
 
 #, c-format
-msgid "COULD NOT UPDATE %s"
+msgid "Could not update %s"
 msgstr ""
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
@@ -5439,21 +5439,21 @@ msgid ""
 "date."
 msgstr ""
 
-msgid "UPDATING THE SYSTEM..."
+msgid "Updating the system..."
 msgstr ""
 
-msgid "COULD NOT UPDATE THE SYSTEM"
+msgid "Could not update the system"
 msgstr ""
 
 msgid "The system is up to date. Restart to use what changed."
 msgstr ""
 
 #, c-format
-msgid "COULD NOT DOWNLOAD %s"
+msgid "Could not download %s"
 msgstr ""
 
 #, c-format
-msgid "DOWNLOADING %s..."
+msgid "Downloading %s..."
 msgstr ""
 
 #, c-format
@@ -5461,11 +5461,11 @@ msgid "Install %s again? It will be updated."
 msgstr ""
 
 #, c-format
-msgid "INSTALLING %s AGAIN..."
+msgid "Installing %s again..."
 msgstr ""
 
 #, c-format
-msgid "%s IS UP TO DATE"
+msgid "%s is up to date"
 msgstr ""
 
 #, c-format
@@ -5473,30 +5473,30 @@ msgid "%s is not installed. Install it now?"
 msgstr ""
 
 #, c-format
-msgid "INSTALLING %s..."
+msgid "Installing %s..."
 msgstr ""
 
 #, c-format
-msgid "COULD NOT INSTALL %s"
+msgid "Could not install %s"
 msgstr ""
 
 #, c-format
-msgid "%s IS INSTALLED"
+msgid "%s is installed"
 msgstr ""
 
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr ""
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
+msgid "The installer could not be run."
 msgstr ""
 
 #, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
+msgid "The installer finished, but %s is not there."
 msgstr ""
 
 #, c-format
-msgid "LOG: %s"
+msgid "The installer ended with status %s."
+msgstr ""
+
+#, c-format
+msgid "Log: %s"
 msgstr ""
 
 msgid "TYPE FOR THE INSTALLER"

@@ -300,8 +300,8 @@ std::string TaskView::message() const
 		switch (mPhase)
 		{
 		case Phase::Ask: return _("Update the system? Retrobox and the system's programs will be brought up to date.");
-		case Phase::Running: return _("UPDATING THE SYSTEM...");
-		case Phase::Failed: return _("COULD NOT UPDATE THE SYSTEM");
+		case Phase::Running: return _("Updating the system...");
+		case Phase::Failed: return _("Could not update the system");
 		case Phase::Done: return _("The system is up to date. Restart to use what changed.");
 		}
 	}
@@ -309,9 +309,9 @@ std::string TaskView::message() const
 	if (mOptions.download)
 	{
 		if (mPhase == Phase::Failed)
-			return withLabel(_("COULD NOT DOWNLOAD %s"), label);
+			return withLabel(_("Could not download %s"), label);
 
-		return withLabel(_("DOWNLOADING %s..."), label);
+		return withLabel(_("Downloading %s..."), label);
 	}
 
 	if (mOptions.reinstall)
@@ -319,18 +319,18 @@ std::string TaskView::message() const
 		switch (mPhase)
 		{
 		case Phase::Ask: return withLabel(_("Install %s again? It will be updated."), label);
-		case Phase::Running: return withLabel(_("INSTALLING %s AGAIN..."), label);
-		case Phase::Failed: return withLabel(_("COULD NOT UPDATE %s"), label);
-		case Phase::Done: return withLabel(_("%s IS UP TO DATE"), label);
+		case Phase::Running: return withLabel(_("Installing %s again..."), label);
+		case Phase::Failed: return withLabel(_("Could not update %s"), label);
+		case Phase::Done: return withLabel(_("%s is up to date"), label);
 		}
 	}
 
 	switch (mPhase)
 	{
 	case Phase::Ask: return withLabel(_("%s is not installed. Install it now?"), label);
-	case Phase::Running: return withLabel(_("INSTALLING %s..."), label);
-	case Phase::Failed: return withLabel(_("COULD NOT INSTALL %s"), label);
-	case Phase::Done: return withLabel(_("%s IS INSTALLED"), label) + (mOptions.next.empty() ? "" : "\n" + mOptions.next);
+	case Phase::Running: return withLabel(_("Installing %s..."), label);
+	case Phase::Failed: return withLabel(_("Could not install %s"), label);
+	case Phase::Done: return withLabel(_("%s is installed"), label) + (mOptions.next.empty() ? "" : "\n" + mOptions.next);
 	}
 
 	return "";
@@ -441,7 +441,7 @@ void TaskView::start()
 	if (!mProcess->start(mOptions.command, mOptions.log, mTerminal.columns(), mTerminal.rows()))
 	{
 		mProcess.reset();
-		fail(_("THE INSTALLER COULD NOT BE RUN."));
+		fail(_("The installer could not be run."));
 	}
 }
 
@@ -464,13 +464,13 @@ void TaskView::onExit(int status)
 
 	if (status == 0 && !mOptions.check.empty() && !Utils::FileSystem::exists(mOptions.check))
 	{
-		fail(withLabel(_("THE INSTALLER FINISHED, BUT %s IS NOT THERE."), mOptions.check));
+		fail(withLabel(_("The installer finished, but %s is not there."), mOptions.check));
 		return;
 	}
 
 	if (status != 0)
 	{
-		fail(Utils::String::replace(_("THE INSTALLER ENDED WITH STATUS %s."), "%s", std::to_string(status)));
+		fail(Utils::String::replace(_("The installer ended with status %s."), "%s", std::to_string(status)));
 		return;
 	}
 
@@ -486,7 +486,7 @@ void TaskView::onExit(int status)
 void TaskView::fail(const std::string& line)
 {
 	// (out of whatever a program that was cut short left it in)
-	mTerminal.feed("\x1b[?1047l\x1b[!p\r\n" + line + "\r\n" + (mOptions.log.empty() ? "" : withLabel(_("LOG: %s"), mOptions.log) + "\r\n"));
+	mTerminal.feed("\x1b[?1047l\x1b[!p\r\n" + line + "\r\n" + (mOptions.log.empty() ? "" : withLabel(_("Log: %s"), mOptions.log) + "\r\n"));
 	mOutput->changed();
 	setPhase(Phase::Failed);
 }

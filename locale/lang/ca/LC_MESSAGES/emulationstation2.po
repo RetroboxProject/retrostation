@@ -46,8 +46,8 @@ msgstr "Comprovant l’últim script d’actualització…"
 msgid "Extracting"
 msgstr "Extraient"
 
-msgid "CHECKING FOR UPDATES"
-msgstr "CERCANT ACTUALITZACIONS"
+msgid "Checking for updates"
+msgstr "Cercant actualitzacions"
 
 msgid ""
 "retrostation needs permission to install updates. Open Android settings to "
@@ -57,8 +57,8 @@ msgstr ""
 "ajustos d'Android per permetre la instal·lació des d'aquesta font i torna-ho "
 "a provar."
 
-msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr "NO HI HA CAP VERSIÓ NOVA DE RETROSTATION."
+msgid "There is no new version of RetroStation."
+msgstr "No hi ha cap versió nova de RetroStation."
 
 msgid ""
 "Could not download or start the update. Check the network and try again."
@@ -3460,12 +3460,12 @@ msgid "LANGUAGE OF THE SYSTEM"
 msgstr "IDIOMA DEL SISTEMA"
 
 #, c-format
-msgid "ADDING %s TO THE SYSTEM..."
-msgstr "S'ESTÀ AFEGINT %s AL SISTEMA…"
+msgid "Adding %s to the system..."
+msgstr "S'està afegint %s al sistema…"
 
 #, c-format
-msgid "COULD NOT ADD %s TO THE SYSTEM"
-msgstr "NO S'HA POGUT AFEGIR %s AL SISTEMA"
+msgid "Could not add %s to the system"
+msgstr "No s'ha pogut afegir %s al sistema"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "ESQUEMA DE TECLAT"
@@ -4917,8 +4917,8 @@ msgid "NO UPDATE AVAILABLE"
 msgstr "NO S'HA TROBAT CAP ACTUALITZACIÓ"
 
 #, c-format
-msgid "UPDATING %s"
-msgstr "ACTUALITZANT %s"
+msgid "Updating %s"
+msgstr "Actualitzant %s"
 
 msgid "UPDATE IS READY"
 msgstr "L’ACTUALITZACIÓ ESTÀ PREPARADA"
@@ -5221,8 +5221,8 @@ msgid "%s packages"
 msgstr "%s paquets"
 
 #, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "NO S'HA POGUT ACTUALITZAR %s"
+msgid "Could not update %s"
+msgstr "No s'ha pogut actualitzar %s"
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "HI HA ACTUALITZACIONS DEL SISTEMA"
@@ -5579,65 +5579,65 @@ msgstr ""
 "Vols actualitzar el sistema? Es posaran al dia Retrobox i els programes del "
 "sistema."
 
-msgid "UPDATING THE SYSTEM..."
-msgstr "ACTUALITZANT EL SISTEMA..."
+msgid "Updating the system..."
+msgstr "Actualitzant el sistema..."
 
-msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr "NO S'HA POGUT ACTUALITZAR EL SISTEMA"
+msgid "Could not update the system"
+msgstr "No s'ha pogut actualitzar el sistema"
 
 msgid "The system is up to date. Restart to use what changed."
 msgstr "El sistema està al dia. Reinicia per fer servir el que ha canviat."
 
 #, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr "NO S'HA POGUT BAIXAR %s"
+msgid "Could not download %s"
+msgstr "No s'ha pogut baixar %s"
 
 #, c-format
-msgid "DOWNLOADING %s..."
-msgstr "BAIXANT %s..."
+msgid "Downloading %s..."
+msgstr "Baixant %s..."
 
 #, c-format
 msgid "Install %s again? It will be updated."
 msgstr "Vols tornar a instal·lar %s? S'actualitzarà."
 
 #, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr "TORNANT A INSTAL·LAR %s..."
+msgid "Installing %s again..."
+msgstr "Tornant a instal·lar %s..."
 
 #, c-format
-msgid "%s IS UP TO DATE"
-msgstr "%s ESTÀ AL DIA"
+msgid "%s is up to date"
+msgstr "%s està al dia"
 
 #, c-format
 msgid "%s is not installed. Install it now?"
 msgstr "%s no està instal·lat. Vols instal·lar-lo ara?"
 
 #, c-format
-msgid "INSTALLING %s..."
-msgstr "INSTAL·LANT %s..."
+msgid "Installing %s..."
+msgstr "Instal·lant %s..."
 
 #, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr "NO S'HA POGUT INSTAL·LAR %s"
+msgid "Could not install %s"
+msgstr "No s'ha pogut instal·lar %s"
 
 #, c-format
-msgid "%s IS INSTALLED"
-msgstr "%s ESTÀ INSTAL·LAT"
+msgid "%s is installed"
+msgstr "%s està instal·lat"
 
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr "NO S'HA POGUT EXECUTAR L'INSTAL·LADOR."
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr "L'INSTAL·LADOR HA ACABAT, PERÒ %s NO HI ÉS."
+msgid "The installer could not be run."
+msgstr "No s'ha pogut executar l'instal·lador."
 
 #, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr "L'INSTAL·LADOR HA ACABAT AMB L'ESTAT %s."
+msgid "The installer finished, but %s is not there."
+msgstr "L'instal·lador ha acabat, però %s no hi és."
 
 #, c-format
-msgid "LOG: %s"
-msgstr "REGISTRE: %s"
+msgid "The installer ended with status %s."
+msgstr "L'instal·lador ha acabat amb l'estat %s."
+
+#, c-format
+msgid "Log: %s"
+msgstr "Registre: %s"
 
 msgid "TYPE FOR THE INSTALLER"
 msgstr "ESCRIU PER A L'INSTAL·LADOR"

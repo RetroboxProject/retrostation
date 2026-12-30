@@ -43,8 +43,8 @@ msgstr "Bertsio-berritze script berriena bilatzen..."
 msgid "Extracting"
 msgstr "Erauzten"
 
-msgid "CHECKING FOR UPDATES"
-msgstr "EGUNERAKETAK BILATZEN"
+msgid "Checking for updates"
+msgstr "Eguneraketak bilatzen"
 
 msgid ""
 "retrostation needs permission to install updates. Open Android settings to "
@@ -53,8 +53,8 @@ msgstr ""
 "retrostationek baimena behar du eguneraketak instalatzeko. Ireki Androiden "
 "ezarpenak iturburu honetatik instalatzea baimentzeko, eta saiatu berriro."
 
-msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr "EZ DAGO RETROSTATIONEN BERTSIO BERRIRIK."
+msgid "There is no new version of RetroStation."
+msgstr "Ez dago RetroStationen bertsio berririk."
 
 msgid ""
 "Could not download or start the update. Check the network and try again."
@@ -3457,12 +3457,12 @@ msgid "LANGUAGE OF THE SYSTEM"
 msgstr "SISTEMAREN HIZKUNTZA"
 
 #, c-format
-msgid "ADDING %s TO THE SYSTEM..."
-msgstr "%s SISTEMARI GEHITZEN…"
+msgid "Adding %s to the system..."
+msgstr "%s sistemari gehitzen…"
 
 #, c-format
-msgid "COULD NOT ADD %s TO THE SYSTEM"
-msgstr "EZIN IZAN DA %s SISTEMARI GEHITU"
+msgid "Could not add %s to the system"
+msgstr "Ezin izan da %s sistemari gehitu"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "TEKLATUAREN DISEINUA"
@@ -4919,8 +4919,8 @@ msgid "NO UPDATE AVAILABLE"
 msgstr "EZ DAGO EGUNERATZERIK ESKURAGARRI"
 
 #, c-format
-msgid "UPDATING %s"
-msgstr "%s EGUNERATZEN"
+msgid "Updating %s"
+msgstr "%s eguneratzen"
 
 msgid "UPDATE IS READY"
 msgstr "EGUNERATZEA PREST DAGO"
@@ -5225,8 +5225,8 @@ msgid "%s packages"
 msgstr "%s pakete"
 
 #, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "EZIN IZAN DA %s EGUNERATU"
+msgid "Could not update %s"
+msgstr "Ezin izan da %s eguneratu"
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "SISTEMAREN EGUNERATZEAK DAUDE"
@@ -5585,65 +5585,65 @@ msgid ""
 "date."
 msgstr "Sistema eguneratu? Retrobox eta sistemaren programak eguneratuko dira."
 
-msgid "UPDATING THE SYSTEM..."
-msgstr "SISTEMA EGUNERATZEN..."
+msgid "Updating the system..."
+msgstr "Sistema eguneratzen..."
 
-msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr "EZIN IZAN DA SISTEMA EGUNERATU"
+msgid "Could not update the system"
+msgstr "Ezin izan da sistema eguneratu"
 
 msgid "The system is up to date. Restart to use what changed."
 msgstr "Sistema eguneratuta dago. Berrabiarazi aldatu dena erabiltzeko."
 
 #, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr "EZIN IZAN DA %s DESKARGATU"
+msgid "Could not download %s"
+msgstr "Ezin izan da %s deskargatu"
 
 #, c-format
-msgid "DOWNLOADING %s..."
-msgstr "%s DESKARGATZEN..."
+msgid "Downloading %s..."
+msgstr "%s deskargatzen..."
 
 #, c-format
 msgid "Install %s again? It will be updated."
 msgstr "%s berriro instalatu? Eguneratu egingo da."
 
 #, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr "%s BERRIRO INSTALATZEN..."
+msgid "Installing %s again..."
+msgstr "%s berriro instalatzen..."
 
 #, c-format
-msgid "%s IS UP TO DATE"
-msgstr "%s EGUNERATUTA DAGO"
+msgid "%s is up to date"
+msgstr "%s eguneratuta dago"
 
 #, c-format
 msgid "%s is not installed. Install it now?"
 msgstr "%s ez dago instalatuta. Orain instalatu?"
 
 #, c-format
-msgid "INSTALLING %s..."
-msgstr "%s INSTALATZEN..."
+msgid "Installing %s..."
+msgstr "%s instalatzen..."
 
 #, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr "EZIN IZAN DA %s INSTALATU"
+msgid "Could not install %s"
+msgstr "Ezin izan da %s instalatu"
 
 #, c-format
-msgid "%s IS INSTALLED"
-msgstr "%s INSTALATUTA DAGO"
+msgid "%s is installed"
+msgstr "%s instalatuta dago"
 
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr "EZIN IZAN DA INSTALATZAILEA EXEKUTATU."
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr "INSTALATZAILEA AMAITU DA, BAINA %s EZ DAGO."
+msgid "The installer could not be run."
+msgstr "Ezin izan da instalatzailea exekutatu."
 
 #, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr "INSTALATZAILEA EGOERA HONEKIN AMAITU DA: %s."
+msgid "The installer finished, but %s is not there."
+msgstr "Instalatzailea amaitu da, baina %s ez dago."
 
 #, c-format
-msgid "LOG: %s"
-msgstr "ERREGISTROA: %s"
+msgid "The installer ended with status %s."
+msgstr "Instalatzailea egoera honekin amaitu da: %s."
+
+#, c-format
+msgid "Log: %s"
+msgstr "Erregistroa: %s"
 
 msgid "TYPE FOR THE INSTALLER"
 msgstr "IDATZI INSTALATZAILEARENTZAT"

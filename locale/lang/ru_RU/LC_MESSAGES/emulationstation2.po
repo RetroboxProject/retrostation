@@ -45,8 +45,8 @@ msgstr "Проверка последнего скрипта обновлени�
 msgid "Extracting"
 msgstr "Распаковка"
 
-msgid "CHECKING FOR UPDATES"
-msgstr "ПРОВЕРКА ОБНОВЛЕНИЙ"
+msgid "Checking for updates"
+msgstr "Проверка обновлений"
 
 msgid ""
 "retrostation needs permission to install updates. Open Android settings to "
@@ -55,8 +55,8 @@ msgstr ""
 "retrostation нужно разрешение на установку обновлений. Открой настройки "
 "Android, разреши установку из этого источника и попробуй снова."
 
-msgid "THERE IS NO NEW VERSION OF RETROSTATION."
-msgstr "НОВОЙ ВЕРСИИ RETROSTATION НЕТ."
+msgid "There is no new version of RetroStation."
+msgstr "Новой версии RetroStation нет."
 
 msgid ""
 "Could not download or start the update. Check the network and try again."
@@ -3444,12 +3444,12 @@ msgid "LANGUAGE OF THE SYSTEM"
 msgstr "ЯЗЫК СИСТЕМЫ"
 
 #, c-format
-msgid "ADDING %s TO THE SYSTEM..."
-msgstr "ДОБАВЛЕНИЕ В СИСТЕМУ: %s…"
+msgid "Adding %s to the system..."
+msgstr "Добавление в систему: %s…"
 
 #, c-format
-msgid "COULD NOT ADD %s TO THE SYSTEM"
-msgstr "НЕ УДАЛОСЬ ДОБАВИТЬ В СИСТЕМУ: %s"
+msgid "Could not add %s to the system"
+msgstr "Не удалось добавить в систему: %s"
 
 msgid "KEYBOARD LAYOUT"
 msgstr "РАСКЛАДКА КЛАВИАТУРЫ"
@@ -4890,8 +4890,8 @@ msgid "NO UPDATE AVAILABLE"
 msgstr "ОБНОВЛЕНИЙ НЕТ"
 
 #, c-format
-msgid "UPDATING %s"
-msgstr "ОБНОВЛЕНИЕ %s"
+msgid "Updating %s"
+msgstr "Обновление %s"
 
 msgid "UPDATE IS READY"
 msgstr "ОБНОВЛЕНИЕ ГОТОВО"
@@ -5193,8 +5193,8 @@ msgid "%s packages"
 msgstr "пакетов: %s"
 
 #, c-format
-msgid "COULD NOT UPDATE %s"
-msgstr "НЕ УДАЛОСЬ ОБНОВИТЬ %s"
+msgid "Could not update %s"
+msgstr "Не удалось обновить %s"
 
 msgid "THERE ARE UPDATES OF THE SYSTEM"
 msgstr "ЕСТЬ ОБНОВЛЕНИЯ СИСТЕМЫ"
@@ -5553,65 +5553,65 @@ msgid ""
 "date."
 msgstr "Обновить систему? Будут обновлены Retrobox и программы системы."
 
-msgid "UPDATING THE SYSTEM..."
-msgstr "ОБНОВЛЕНИЕ СИСТЕМЫ..."
+msgid "Updating the system..."
+msgstr "Обновление системы..."
 
-msgid "COULD NOT UPDATE THE SYSTEM"
-msgstr "НЕ УДАЛОСЬ ОБНОВИТЬ СИСТЕМУ"
+msgid "Could not update the system"
+msgstr "Не удалось обновить систему"
 
 msgid "The system is up to date. Restart to use what changed."
 msgstr "Система обновлена. Перезагрузи её, чтобы изменения вступили в силу."
 
 #, c-format
-msgid "COULD NOT DOWNLOAD %s"
-msgstr "НЕ УДАЛОСЬ ЗАГРУЗИТЬ %s"
+msgid "Could not download %s"
+msgstr "Не удалось загрузить %s"
 
 #, c-format
-msgid "DOWNLOADING %s..."
-msgstr "ЗАГРУЗКА %s..."
+msgid "Downloading %s..."
+msgstr "Загрузка %s..."
 
 #, c-format
 msgid "Install %s again? It will be updated."
 msgstr "Установить %s заново? Программа будет обновлена."
 
 #, c-format
-msgid "INSTALLING %s AGAIN..."
-msgstr "ПОВТОРНАЯ УСТАНОВКА %s..."
+msgid "Installing %s again..."
+msgstr "Повторная установка %s..."
 
 #, c-format
-msgid "%s IS UP TO DATE"
-msgstr "%s: УСТАНОВЛЕНА ПОСЛЕДНЯЯ ВЕРСИЯ"
+msgid "%s is up to date"
+msgstr "%s: установлена последняя версия"
 
 #, c-format
 msgid "%s is not installed. Install it now?"
 msgstr "%s: не установлено. Установить сейчас?"
 
 #, c-format
-msgid "INSTALLING %s..."
-msgstr "УСТАНОВКА %s..."
+msgid "Installing %s..."
+msgstr "Установка %s..."
 
 #, c-format
-msgid "COULD NOT INSTALL %s"
-msgstr "НЕ УДАЛОСЬ УСТАНОВИТЬ %s"
+msgid "Could not install %s"
+msgstr "Не удалось установить %s"
 
 #, c-format
-msgid "%s IS INSTALLED"
-msgstr "%s: УСТАНОВЛЕНО"
+msgid "%s is installed"
+msgstr "%s: установлено"
 
-msgid "THE INSTALLER COULD NOT BE RUN."
-msgstr "НЕ УДАЛОСЬ ЗАПУСТИТЬ УСТАНОВЩИК."
-
-#, c-format
-msgid "THE INSTALLER FINISHED, BUT %s IS NOT THERE."
-msgstr "УСТАНОВЩИК ЗАВЕРШИЛ РАБОТУ, НО %s НЕТ НА МЕСТЕ."
+msgid "The installer could not be run."
+msgstr "Не удалось запустить установщик."
 
 #, c-format
-msgid "THE INSTALLER ENDED WITH STATUS %s."
-msgstr "УСТАНОВЩИК ЗАВЕРШИЛСЯ СО СТАТУСОМ %s."
+msgid "The installer finished, but %s is not there."
+msgstr "Установщик завершил работу, но %s нет на месте."
 
 #, c-format
-msgid "LOG: %s"
-msgstr "ЖУРНАЛ: %s"
+msgid "The installer ended with status %s."
+msgstr "Установщик завершился со статусом %s."
+
+#, c-format
+msgid "Log: %s"
+msgstr "Журнал: %s"
 
 msgid "TYPE FOR THE INSTALLER"
 msgstr "ВВОД ДЛЯ УСТАНОВЩИКА"

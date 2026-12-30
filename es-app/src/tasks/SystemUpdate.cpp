@@ -135,7 +135,7 @@ namespace
 	// the update
 
 #ifndef __ANDROID__
-	std::string withRetrobox(const std::string& text) { return Utils::String::replace(text, "%s", "RETROBOX"); }
+	std::string withRetrobox(const std::string& text) { return Utils::String::replace(text, "%s", "Retrobox"); }
 #endif
 
 	void start(Window* window)
@@ -152,8 +152,8 @@ namespace
 		if (!options.update)
 		{
 			options.title = _("UPDATES");
-			options.doing = withRetrobox(_("UPDATING %s"));
-			options.failed = withRetrobox(_("COULD NOT UPDATE %s"));
+			options.doing = withRetrobox(_("Updating %s"));
+			options.failed = withRetrobox(_("Could not update %s"));
 			options.onClose = [window](int status)
 			{
 				if (status == TaskView::EXIT_INSTALLED)
@@ -213,7 +213,7 @@ void SystemUpdate::check(Window* window)
 				window->pushGui(new GuiMsgBox(window, _("RETROSTATION IS UP TO DATE"), _("OK"), nullptr, ICON_INFORMATION));
 #else
 			if (!ApiSystem::getInstance()->hasConsoleSettings())
-				window->pushGui(new GuiMsgBox(window, withRetrobox(_("%s IS UP TO DATE")), _("OK"), nullptr, ICON_INFORMATION));
+				window->pushGui(new GuiMsgBox(window, withRetrobox(_("%s is up to date")), _("OK"), nullptr, ICON_INFORMATION));
 			else // (the machine's own updater can bring something else: nx-debian's)
 				offer(window, _("Retrobox is up to date. Do you want to update the rest of the system?"), _("UPDATE"));
 #endif

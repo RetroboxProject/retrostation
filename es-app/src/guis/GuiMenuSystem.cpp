@@ -936,8 +936,8 @@ void GuiMenu::setSystemLanguage(Window* window, const std::string& language, con
 	// Its locale has to be made, which takes a while: the same command, where it can be seen
 	TaskView::Options options;
 	options.title = _("LANGUAGE OF THE SYSTEM");
-	options.doing = Utils::String::replace(_("ADDING %s TO THE SYSTEM..."), "%s", languageName(language));
-	options.failed = Utils::String::replace(_("COULD NOT ADD %s TO THE SYSTEM"), "%s", languageName(language));
+	options.doing = Utils::String::replace(_("Adding %s to the system..."), "%s", languageName(language));
+	options.failed = Utils::String::replace(_("Could not add %s to the system"), "%s", languageName(language));
 	options.command = { Settings::getInstance()->getString("RetroboxSystemSettings"), "locale", "set", language };
 	options.log = TaskProcess::logPath("locale");
 	options.confirmed = true;
