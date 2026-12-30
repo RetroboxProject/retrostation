@@ -37,7 +37,7 @@ public:
 		// The installer, or the downloader
 		std::vector<std::string> command;
 
-		// Where the output of the command is saved
+		// Where the output of the command is saved (nowhere when it is empty)
 		std::string log;
 
 		// A file that must exist after a successful run
@@ -59,6 +59,14 @@ public:
 
 		// It was already asked before opening this: run it right away
 		bool confirmed = false;
+
+		// It can be left half way, as a download
+		bool cancellable = false;
+
+		// What is left to do once the label is installed: it is said, and it has a button
+		std::string next;
+		std::string nextButton;
+		std::function<void()> onNext;
 
 		// Runs when the screen is done, with the exit status: who opened it takes it away
 		std::function<void(int)> onClose;
@@ -86,6 +94,8 @@ private:
 	void fail(const std::string& line);
 	void finish(int status);
 	void back() override;
+	bool canCancel() const { return mPhase == Phase::Running && (mOptions.download || mOptions.cancellable); }
+	bool takesKeys() const;
 	void typeLine();
 	std::string message() const;
 

@@ -47,6 +47,7 @@ namespace
 			"/usr/share/fonts/truetype/freefont/FreeMono.ttf",
 			"/usr/share/fonts/dejavu-sans-mono-fonts/DejaVuSansMono.ttf",
 			"/usr/share/fonts/TTF/DejaVuSansMono.ttf",
+			"/system/fonts/DroidSansMono.ttf",
 		};
 
 		for (const char* path : candidates)
@@ -329,7 +330,7 @@ std::string TaskView::message() const
 	case Phase::Ask: return withLabel(_("%s is not installed. Install it now?"), label);
 	case Phase::Running: return withLabel(_("INSTALLING %s..."), label);
 	case Phase::Failed: return withLabel(_("COULD NOT INSTALL %s"), label);
-	case Phase::Done: return withLabel(_("%s IS INSTALLED"), label);
+	case Phase::Done: return withLabel(_("%s IS INSTALLED"), label) + (mOptions.next.empty() ? "" : "\n" + mOptions.next);
 	}
 
 	return "";
@@ -342,7 +343,7 @@ void TaskView::setPhase(Phase phase)
 	mOutput->setCursorVisible(phase == Phase::Running);
 
 	// what the command asks for (a password) is typed
-	if (phase == Phase::Running)
+	if (takesKeys())
 		SDL_StartTextInput();
 	else
 		SDL_StopTextInput();
@@ -370,6 +371,8 @@ void TaskView::setPhase(Phase phase)
 		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("OK"), _("OK"), [this] { finish(EXIT_INSTALLED); }));
 		if (mOptions.update)
 			buttons.push_back(std::make_shared<ButtonComponent>(mWindow, _("RESTART SYSTEM"), _("RESTART SYSTEM"), [] { Utils::Platform::quitES(Utils::Platform::QuitMode::REBOOT); }));
+		if (mOptions.onNext)
+			buttons.push_back(std::make_shared<ButtonComponent>(mWindow, mOptions.nextButton, mOptions.nextButton, [this] { mOptions.onNext(); finish(EXIT_INSTALLED); }));
 		break;
 
 	case Phase::Running:
@@ -453,6 +456,12 @@ void TaskView::onExit(int status)
 {
 	mProcess.reset();
 
+	if (mOptions.cancellable && status == EXIT_DECLINED)
+	{
+		finish(EXIT_DECLINED);
+		return;
+	}
+
 	if (status == 0 && !mOptions.check.empty() && !Utils::FileSystem::exists(mOptions.check))
 	{
 		fail(withLabel(_("THE INSTALLER FINISHED, BUT %s IS NOT THERE."), mOptions.check));
@@ -477,7 +486,7 @@ void TaskView::onExit(int status)
 void TaskView::fail(const std::string& line)
 {
 	// (out of whatever a program that was cut short left it in)
-	mTerminal.feed("\x1b[?1047l\x1b[!p\r\n" + line + "\r\n" + withLabel(_("LOG: %s"), mOptions.log) + "\r\n");
+	mTerminal.feed("\x1b[?1047l\x1b[!p\r\n" + line + "\r\n" + (mOptions.log.empty() ? "" : withLabel(_("LOG: %s"), mOptions.log) + "\r\n"));
 	mOutput->changed();
 	setPhase(Phase::Failed);
 }
@@ -511,16 +520,24 @@ int TaskView::quitStatus() const
 // Back says no to the question and cancels a download
 void TaskView::back()
 {
-	if (mPhase == Phase::Ask)
+	if (mPhase == Phase::Ask || canCancel())
 		finish(EXIT_DECLINED);
-	else if (mPhase == Phase::Running && mOptions.download)
-		finish(EXIT_DECLINED);
+}
+
+// The command reads what is typed
+bool TaskView::takesKeys() const
+{
+#ifdef __ANDROID__
+	return false; // (it installs an app: there is nobody to type for, and the keyboard would come up)
+#else
+	return mPhase == Phase::Running;
+#endif
 }
 
 // A line for the command, typed on the on-screen keyboard (a password, an answer)
 void TaskView::typeLine()
 {
-	if (mPhase != Phase::Running || mProcess == nullptr)
+	if (!takesKeys() || mProcess == nullptr)
 		return;
 
 	mWindow->pushGui(new GuiTextEditPopupKeyboard(mWindow, _("TYPE FOR THE INSTALLER"), "",
@@ -533,7 +550,7 @@ void TaskView::typeLine()
 
 void TaskView::textInput(const char* text)
 {
-	if (mPhase != Phase::Running || mProcess == nullptr || text == nullptr)
+	if (!takesKeys() || mProcess == nullptr || text == nullptr)
 		return;
 
 	const int modifiers = SDL_GetModState();
@@ -549,7 +566,7 @@ bool TaskView::input(InputConfig* config, Input input)
 	const bool pressed = input.value != 0;
 
 	// the keyboard goes to the command, as in a terminal: the keys of the frontend's own mapping are not for it now
-	if (mPhase == Phase::Running && mProcess != nullptr && config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY)
+	if (takesKeys() && mProcess != nullptr && config->getDeviceId() == DEVICE_KEYBOARD && input.type == TYPE_KEY)
 	{
 		const int modifiers = SDL_GetModState();
 		if (!pressed || input.id == SDLK_BACKSPACE) // (this one comes as text, which repeats it)
@@ -557,7 +574,7 @@ bool TaskView::input(InputConfig* config, Input input)
 
 		if ((modifiers & KMOD_SHIFT) && (input.id == SDLK_PAGEUP || input.id == SDLK_PAGEDOWN))
 			mOutput->scrollBy(input.id == SDLK_PAGEUP ? mOutput->page() : -mOutput->page());
-		else if (input.id == SDLK_ESCAPE && mOptions.download)
+		else if (input.id == SDLK_ESCAPE && canCancel())
 			back();
 		else if (mTerminal.key(input.id, modifiers))
 			mOutput->scrollToEnd();
@@ -590,7 +607,7 @@ bool TaskView::input(InputConfig* config, Input input)
 			return true;
 		}
 
-		if (config->isMappedTo("x", input) && mPhase == Phase::Running)
+		if (config->isMappedTo("x", input) && takesKeys())
 		{
 			typeLine();
 			return true;
@@ -607,12 +624,12 @@ std::vector<HelpPrompt> TaskView::getHelpPrompts()
 	if (mPhase != Phase::Ask)
 		prompts.push_back(HelpPrompt("up/down", _("SCROLL")));
 
-	if (mPhase == Phase::Running)
+	if (takesKeys())
 		prompts.push_back(HelpPrompt("x", _("TYPE")));
-	else
+	else if (mPhase != Phase::Running)
 		prompts.push_back(HelpPrompt(BUTTON_OK, _("SELECT")));
 
-	if (mPhase == Phase::Ask || (mPhase == Phase::Running && mOptions.download))
+	if (mPhase == Phase::Ask || canCancel())
 		prompts.push_back(HelpPrompt(BUTTON_BACK, mPhase == Phase::Ask ? _("BACK") : _("CANCEL")));
 
 	return prompts;

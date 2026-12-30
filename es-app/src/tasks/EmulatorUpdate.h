@@ -22,7 +22,8 @@ class Window;
 // Without that command nothing is offered and the launch goes on.
 //
 // On Android an emulator is an app: the ones that have an <apk> in the configuration (config/emulators.xml) are offered in the
-// same way, and they are downloaded and handed to Android as the updates of the frontend are (see ContentInstaller).
+// same way, on the same screen, and they are downloaded and handed to Android as the updates of the frontend are (see
+// ApiSystem::installApk). A new one is not started: it has no cores yet.
 namespace EmulatorUpdate
 {
 	// Takes over the launch of a game or Kodi when there is something to offer: the update (the

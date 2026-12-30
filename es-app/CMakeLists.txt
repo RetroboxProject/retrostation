@@ -493,8 +493,9 @@ if(ANDROID)
 	# The consoles and the emulators of the files of the configuration, to add, change and take out
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiConsolesAndEmulators.cpp)
 
-	# There are no commands to run in a terminal
-	list(FILTER ES_SOURCES EXCLUDE REGEX "/(tasks/Task[A-Za-z]+|views/TaskView).cpp")
+	# There are no programs to run in the task screen, but apps to install
+	list(FILTER ES_SOURCES EXCLUDE REGEX "/tasks/Task(App|Process).cpp")
+	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/tasks/TaskProcessAndroid.cpp)
 
 	# The machine is not set from here
 	list(FILTER ES_SOURCES EXCLUDE REGEX "/guis/GuiSystemSetup.cpp")

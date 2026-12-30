@@ -80,5 +80,16 @@ FetchContent_Declare(rapidjson
 FetchContent_MakeAvailable(rapidjson)
 set(RAPIDJSON_INCLUDE_DIRS "${rapidjson_SOURCE_DIR}/include")
 
+# libvterm, the terminal of the task screen. It has no CMake, and its tags lack the tables that this branch has made already
+FetchContent_Declare(vterm
+    GIT_REPOSITORY https://github.com/neovim/libvterm.git
+    GIT_TAG 934bc2fbf21800ac3458a499df8820ca5fb45fd3
+    SOURCE_SUBDIR does-not-exist)
+FetchContent_MakeAvailable(vterm)
+file(GLOB VTERM_SOURCES "${vterm_SOURCE_DIR}/src/*.c")
+add_library(vterm STATIC ${VTERM_SOURCES})
+target_include_directories(vterm PUBLIC "${vterm_SOURCE_DIR}/include")
+set(VTERM_LIBRARIES vterm)
+
 # What the Android sources link against besides the above
 set(ANDROID_EXTRA_LIBRARIES log android)

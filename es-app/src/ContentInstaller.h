@@ -27,7 +27,6 @@ public:
 		CONTENT_STORE_INSTALL = 4,
 		CONTENT_STORE_UNINSTALL = 5,
 		CONTENT_APP_UPDATE = 6, // the app itself (Android); its name is what "android-update" takes: "1" with prereleases
-		CONTENT_APK_INSTALL = 7, // another app (Android); its name is its package, its address and what it is called
 	};
 
 	static void Enqueue(Window* window, ContentType type, const std::string contentName);

@@ -465,7 +465,6 @@ void ViewController::closeMenus(Window* window)
 	get()->closeMenu(); // (what the menus save may have made the view again)
 }
 
-#ifndef __ANDROID__ // (there are no commands to run)
 void ViewController::openTask(TaskView::Options options)
 {
 	// (after what asked for it, which can be one of the menus that go away)
@@ -494,7 +493,6 @@ void ViewController::openTask(TaskView::Options options)
 			finishTabTransition(); // (the screen is black already, for the game that needs an emulator: that is the fade)
 	});
 }
-#endif
 
 void ViewController::textInput(const char* text)
 {

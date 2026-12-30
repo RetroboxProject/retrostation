@@ -242,16 +242,9 @@ void ContentInstaller::threadUpdate()
 			}
 		}
 #ifdef __ANDROID__
-		else if (data.first == ContentType::CONTENT_APP_UPDATE || data.first == ContentType::CONTENT_APK_INSTALL)
+		else if (data.first == ContentType::CONTENT_APP_UPDATE)
 		{
-			const bool itself = data.first == ContentType::CONTENT_APP_UPDATE;
-			const size_t url = data.second.find(' ') + 1, label = data.second.find(' ', url) + 1;
-			const std::string package = itself ? "" : data.second.substr(0, url - 1);
-			const std::string name = itself ? "RetroStation" : data.second.substr(label);
-			const bool update = itself || AndroidBridge::run("android-installed " + package) == 0;
-
-			updateStatus = ApiSystem::getInstance()->installApk(
-				itself ? "android-update " + data.second : "android-install " + data.second.substr(0, label - 1), name, [this](const std::string info)
+			updateStatus = ApiSystem::getInstance()->installApk("android-update " + data.second, "RetroStation", [this](const std::string info)
 			{
 				updateNotificationComponentContent(info);
 			});
@@ -266,20 +259,8 @@ void ContentInstaller::threadUpdate()
 						_("OPEN SETTINGS"), [] { AndroidBridge::run("android-permission updates ask"); },
 						_("CANCEL"), nullptr, ICON_INFORMATION));
 				});
-			else if (updateStatus.second == AndroidBridge::RESULT_CONFLICT)
-				window->postToUiThread([window, updateStatus] { window->pushGui(new GuiMsgBox(window, updateStatus.first, _("OK"), nullptr, ICON_ERROR)); });
 			else if (!success && !updateStatus.first.empty())
 				window->displayNotificationMessage(ICONINDEX + updateStatus.first);
-			else if (success && update)
-				window->displayNotificationMessage(ICONINDEX + Utils::String::replace(_("%s IS UP TO DATE"), "%s", name));
-			else if (success) // (RetroArch: it comes without cores)
-				window->postToUiThread([window, package, name]
-				{
-					window->pushGui(new GuiMsgBox(window, Utils::String::replace(_("%s IS INSTALLED"), "%s", name) + "\n\n" +
-						_("Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"),
-						_("OPEN RETROARCH"), [package] { AndroidBridge::run("android-launch " + package); },
-						_("CLOSE"), nullptr, ICON_INFORMATION));
-				});
 		}
 #endif
 
