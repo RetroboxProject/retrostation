@@ -6267,17 +6267,14 @@ msgstr "Das installierte %s stammt aus einem anderen Store und kann von hier aus
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Öffne es und lade die Cores für deine Spiele herunter: Hauptmenü > Online-Updater > Core-Downloader"
 
-msgid "SEE WHAT IS OPEN"
-msgstr "SEHEN, WAS GEÖFFNET IST"
+msgid "SEE AND CLOSE WHAT IS OPEN"
+msgstr "SEHEN UND SCHLIESSEN, WAS GEÖFFNET IST"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer"
-msgstr "Um zu wissen, welches Spiel geöffnet ist, und es fortzusetzen, ohne Root. Wird von einem Computer aus erteilt"
+msgid "To know which game is open, to resume it and to close it, without root. It is given from a computer"
+msgstr "Um zu wissen, welches Spiel geöffnet ist, es fortzusetzen und zu schließen, ohne Root. Wird von einem Computer aus erteilt"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Verbinde das Gerät mit einem Computer mit adb und führe dort einmalig Folgendes aus:"
 
-msgid "This device has no root access. It is not needed: it is only to close the open games from here"
-msgstr "Dieses Gerät hat keinen Root-Zugriff. Er ist nicht nötig: Er dient nur dazu, geöffnete Spiele von hier aus zu schließen"
-
-msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
-msgstr "Android lässt es ohne Root nicht zu, ein Spiel von hier aus zu schließen. Du kannst es in den App-Infos seines Emulators mit „Stopp erzwingen“ tun."
+msgid "This device has no root access. It is not needed: the permission to see and close what is open does the same with the games"
+msgstr "Dieses Gerät hat keinen Root-Zugriff. Er ist nicht nötig: Die Berechtigung, zu sehen und zu schließen, was geöffnet ist, leistet bei den Spielen dasselbe"

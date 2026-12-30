@@ -331,17 +331,27 @@ class IntentLauncher(private val context: Context) {
         }
     }
 
+    /** Ends an app: OK when it is gone, FAILED if it is still there. */
+    private fun stop(packageName: String?): Int {
+        val stopped = when {
+            packageName == null -> false
+            Permissions.given(context, "running") -> RunningApps.stop(packageName)
+            else -> stopAsRoot(packageName)
+        }
+        Log.i(TAG, "Stop $packageName: ${if (stopped) "gone" else "failed"}")
+        return if (stopped) OK else FAILED
+    }
+
     /**
      * Ends an app as root ("am force-stop") and waits until it has no process: what is started while the old one is on its
-     * way out goes to it, and is lost with it. OK at once when it was not running, FAILED if it is still there at the end.
+     * way out goes to it, and is lost with it. True at once when it was not running, false if it is still there at the end.
      */
-    private fun stop(packageName: String?): Int {
-        val result = asRoot(packageName ?: return FAILED) {
+    private fun stopAsRoot(packageName: String): Boolean {
+        val result = asRoot(packageName) {
             "if ${hasProcess(it)}; then am force-stop $it; i=0; " +
                 "while ${hasProcess(it)} && [ \$i -lt $STOP_CHECKS ]; do sleep 0.05; i=\$((i+1)); done; fi; ! { ${hasProcess(it)}; }"
         }
-        Log.i(TAG, "Stop $packageName as root: ${if (result?.first == 0) "gone" else "failed $result"}")
-        return if (result?.first == 0) OK else FAILED
+        return result?.first == 0
     }
 
     /** OK when this app can run commands as root: it asks the root manager, which may show its question to the user. */

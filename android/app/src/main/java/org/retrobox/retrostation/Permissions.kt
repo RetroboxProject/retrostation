@@ -17,7 +17,7 @@ import android.util.Log
  *   home      to be the home app
  *   power     the accessibility service of the power menu
  *   usage     the usage access (how long the emulators are in front)
- *   running   to see the apps that are open (see RunningApps). It has no screen: it is given with adb
+ *   running   to see and close the apps that are open (see RunningApps). It has no screen: it is given with adb
  *   updates   to install the updates of the app
  *   info      (only to open) the info of the app, where Android has what it restricts
  */
@@ -29,7 +29,7 @@ object Permissions {
         "home" -> HomeApp.isDefault(context)
         "power" -> isPowerMenuOn(context)
         "usage" -> UsageAccess.hasAccess(context)
-        "running" -> RunningApps.canSee(context)
+        "running" -> RunningApps.isAllowed(context)
         "updates" -> context.packageManager.canRequestPackageInstalls()
         else -> false
     }

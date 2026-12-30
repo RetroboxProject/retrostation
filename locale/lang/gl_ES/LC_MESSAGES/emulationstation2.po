@@ -6276,17 +6276,14 @@ msgstr "O %s que tes instalado vén doutra tenda, así que non se pode actualiza
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr "Ábreo e descarga os núcleos dos teus xogos: Menú principal > Actualizador en liña > Descargador de núcleos"
 
-msgid "SEE WHAT IS OPEN"
-msgstr "VER O QUE ESTÁ ABERTO"
+msgid "SEE AND CLOSE WHAT IS OPEN"
+msgstr "VER E PECHAR O QUE ESTÁ ABERTO"
 
-msgid "To know which game is open and resume it, without root. It is given from a computer"
-msgstr "Para saber que xogo está aberto e retomalo, sen root. Dáse desde un ordenador"
+msgid "To know which game is open, to resume it and to close it, without root. It is given from a computer"
+msgstr "Para saber que xogo está aberto, retomalo e pechalo, sen root. Dáse desde un ordenador"
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr "Conecta o dispositivo a un ordenador con adb e executa isto nel, unha soa vez:"
 
-msgid "This device has no root access. It is not needed: it is only to close the open games from here"
-msgstr "Este dispositivo non ten acceso root. Non fai falta: só serve para pechar os xogos abertos desde aquí"
-
-msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
-msgstr "Android non deixa pechar un xogo desde aquí sen root. Podes facelo na información do seu emulador, con Forzar a detención."
+msgid "This device has no root access. It is not needed: the permission to see and close what is open does the same with the games"
+msgstr "Este dispositivo non ten acceso root. Non fai falta: o permiso de ver e pechar o que está aberto fai o mesmo cos xogos"

@@ -6147,17 +6147,14 @@ msgstr ""
 msgid "Open it and download the cores of your games: Main Menu > Online Updater > Core Downloader"
 msgstr ""
 
-msgid "SEE WHAT IS OPEN"
+msgid "SEE AND CLOSE WHAT IS OPEN"
 msgstr ""
 
-msgid "To know which game is open and resume it, without root. It is given from a computer"
+msgid "To know which game is open, to resume it and to close it, without root. It is given from a computer"
 msgstr ""
 
 msgid "Connect the device to a computer with adb and run this there, only once:"
 msgstr ""
 
-msgid "This device has no root access. It is not needed: it is only to close the open games from here"
-msgstr ""
-
-msgid "Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."
+msgid "This device has no root access. It is not needed: the permission to see and close what is open does the same with the games"
 msgstr ""

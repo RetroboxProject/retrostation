@@ -35,16 +35,16 @@ The other apps of the device are in the drawer of Home, and any of them can be a
 ## The optional permissions
 
 - **Usage access** counts how long you play each game. Without it, what counts is the time that Retrostation is behind.
-- **See what is open** knows when a game is open, and Home shows it to resume it. It does not need root, but Android has no
-  screen to give it: connect the device to a computer with adb and run this once (it stays until the app is uninstalled).
-  Without root Android does not let a game be closed from Home: it opens the info of the emulator, that has *Force stop*.
+- **See and close what is open** knows when a game is open: Home shows it, and it can be resumed or closed from there, as in
+  Linux. It does not need root, but Android has no screen to give it: connect the device to a computer with adb and run this
+  once (it stays until the app is uninstalled). Without it, a game is started and forgotten.
 
   ```bash
   adb shell pm grant org.retrobox.retrostation android.permission.DUMP
   adb shell pm grant org.retrobox.retrostation android.permission.PACKAGE_USAGE_STATS
+  adb shell pm grant org.retrobox.retrostation android.permission.SET_DEBUG_APP
   ```
-- **Root mode**, for the devices that have root, knows when a game is open: Home shows it, and it can be resumed or
-  closed from there, as in Linux. Without it, a game is started and forgotten.
+- **Root mode**, for the devices that have root, does the same without a computer.
 - **Power menu**, to turn the device off or restart it from Home. Android calls it an accessibility service.
 
 ## If something fails
@@ -137,7 +137,7 @@ The desktop build still makes `es_systems.cfg` from the systems of retrobox-core
 `resources/systems_db.xml` is (`tools/make_systems_db.py` writes it); on Android there is no retrobox-core, and the
 files of `config/` are what says what a system is.
 
-**With root, or the permission to see what is open**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. With root, an emulator
+**With root, or the permissions of adb**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. An emulator
 that was already open is closed before it gets another game, because RetroArch hangs if not. The open game is written in
 `android_session.txt`, in case Android closes Retrostation meanwhile.
 

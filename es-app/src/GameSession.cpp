@@ -435,18 +435,9 @@ bool GameSession::homeModeFor(FileData* game)
 bool GameSession::canMinimize()
 {
 #ifdef __ANDROID__
-	return AndroidEmulators::canSee();
-#else
-	return homeModeEnabled();
-#endif
-}
-
-bool GameSession::canClose()
-{
-#ifdef __ANDROID__
 	return AndroidEmulators::canClose();
 #else
-	return true;
+	return homeModeEnabled();
 #endif
 }
 
@@ -775,11 +766,8 @@ void GameSession::closeGame(Window* window)
 	{
 		if (AndroidEmulators::close())
 			ViewController::get()->resumeMusic();
-		else if (AndroidEmulators::canClose())
-			failed();
 		else
-			window->pushGui(new GuiMsgBox(window, _("Android does not let a game be closed from here without root. It can be done in the info of its emulator, with Force stop."),
-				_("APP INFO"), [] { AndroidEmulators::openInfo(); }, _("CANCEL"), nullptr, ICON_INFORMATION));
+			failed();
 		return;
 	}
 #endif
@@ -975,7 +963,6 @@ void GameSession::shutdown(Window* window)
 bool GameSession::homeModeEnabled() { return false; }
 bool GameSession::homeModeFor(FileData*) { return false; }
 bool GameSession::canMinimize() { return false; }
-bool GameSession::canClose() { return true; }
 bool GameSession::isActive() { return false; }
 bool GameSession::isProcessSession() { return false; }
 bool GameSession::isRunningGame(FileData*) { return false; }
