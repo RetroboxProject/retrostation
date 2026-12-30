@@ -93,6 +93,7 @@ and it can be copied from there. What a command can use:
 |---|---|
 | `%ROM%` | the path of the game |
 | `%ROMURI%` | the game as a `content://` address of this app: the access is given to the emulator that is started, for that file only (most emulators cannot read the whole folder) |
+| `%ROMDOCUMENT%` | the same, but as the document that the file picker of Android gives, with access to the other files of its folder (for the emulators that only take those, as Flycast, or if the games of several files do not start) |
 | `%TITLEID%` | the title ID of a game of PS Vita (`PCSE00000`), which its emulator starts |
 | `%ROMTARGET%` | the target of a game of ScummVM: the first line of its file, which is how the app of ScummVM knows it |
 | `%SYSTEM%` | the folder of the console (for the emulators that take one) |

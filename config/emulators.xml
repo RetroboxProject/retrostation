@@ -13,7 +13,8 @@
 	       <command>    what starts it, with the words of `am start` (the page of an emulator says them, they
 	                    can be copied as they are). The game is given with %ROM% (its path), %ROMURI% (its
 	                    address as a content:// of the frontend, for the emulators that cannot read the
-	                    folder), %TITLEID% (the ID of an installed game of PS Vita) or %ROMTARGET% (the target
+	                    folder), %ROMDOCUMENT% (the same as the document that the picker of Android gives, for
+	                    the emulators that only take those), %TITLEID% (the ID of an installed game of PS Vita) or %ROMTARGET% (the target
 	                    of a game of ScummVM: the first line of its file), and %SYSTEM% is the folder of
 	                    the console. Several commands separated by " ;; " are tried in order: the first
 	                    one whose app is installed is the one that starts.
@@ -1052,7 +1053,7 @@
 	<emulator>
 		<name>flycast</name>
 		<label>Flycast</label>
-		<command>android-am start -n com.flycast.emulator/com.flycast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMURI% ;; android-am start -n com.flycast.emulator/com.reicast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+		<command>android-am start -n com.flycast.emulator/com.flycast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMDOCUMENT% ;; android-am start -n com.flycast.emulator/com.reicast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMDOCUMENT%</command>
 	</emulator>
 
 	<emulator>

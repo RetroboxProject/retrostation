@@ -457,6 +457,7 @@ namespace AndroidEmulators
 				one = Utils::String::replace(one, " -e QUITFOCUS true", "");
 
 			one = Utils::String::replace(one, "%ROMURI%", "rom-uri:" + rom);
+			one = Utils::String::replace(one, "%ROMDOCUMENT%", "rom-document:" + rom);
 			one = Utils::String::replace(one, "%ROM%", rom);
 			one = Utils::String::replace(one, "%SYSTEM%", system->getName());
 

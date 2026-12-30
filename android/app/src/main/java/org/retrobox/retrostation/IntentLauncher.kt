@@ -412,7 +412,8 @@ class IntentLauncher(private val context: Context) {
             // The permission of the intent ends with the window that got it, and some emulators (M64Plus FZ) close
             // that one before they read the game: the app has it too, until the device restarts
             if (lastPackage.isNotEmpty()) {
-                romUris.forEach { context.grantUriPermission(lastPackage, it, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                val access = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+                romUris.forEach { context.grantUriPermission(lastPackage, RomDocuments.accessOf(it), access) }
             }
             OK
         } catch (e: ActivityNotFoundException) {
@@ -567,13 +568,15 @@ internal object AmArguments {
     private val IGNORED_OPTIONS = setOf("-W", "-D")
 
     private const val ROM_URI_PREFIX = "rom-uri:"
+    private const val ROM_DOCUMENT_PREFIX = "rom-document:"
 
-    /** The value as it is given: the path of a game with "rom-uri:" in front becomes its address (and is noted in [romUris]). */
+    /** The value as it is given: the path of a game with one of the prefixes in front becomes its address (and is noted in [romUris]). */
     private fun value(text: String, romUris: MutableList<Uri>): String {
-        if (!text.startsWith(ROM_URI_PREFIX)) {
-            return text
+        val uri = when {
+            text.startsWith(ROM_URI_PREFIX) -> RomProvider.uriFor(text.removePrefix(ROM_URI_PREFIX))
+            text.startsWith(ROM_DOCUMENT_PREFIX) -> RomDocuments.uriFor(text.removePrefix(ROM_DOCUMENT_PREFIX))
+            else -> return text
         }
-        val uri = RomProvider.uriFor(text.removePrefix(ROM_URI_PREFIX))
         romUris += uri
         return uri.toString()
     }

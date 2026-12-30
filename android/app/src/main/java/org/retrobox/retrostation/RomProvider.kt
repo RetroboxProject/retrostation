@@ -24,9 +24,7 @@ class RomProvider : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     override fun getType(uri: Uri): String? {
-        val file = fileOf(uri) ?: return null
-        val extension = file.extension.lowercase()
-        return MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension) ?: DEFAULT_TYPE
+        return typeOf(fileOf(uri) ?: return null)
     }
 
     override fun query(
@@ -67,17 +65,19 @@ class RomProvider : ContentProvider() {
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?): Int =
         throw UnsupportedOperationException()
 
-    /** The file an address is for: only a plain file of the shared storage (a ".." or a link cannot lead out of it). */
-    private fun fileOf(uri: Uri): File? {
-        val path = uri.path ?: return null
-        val file = File(path)
-        return if (file.isFile && file.canonicalPath.startsWith(STORAGE_ROOT)) file else null
-    }
+    /** The file an address is for: only a plain one. */
+    private fun fileOf(uri: Uri): File? = uri.path?.let { shared(it) }?.takeIf { it.isFile }
 
     companion object {
         const val AUTHORITY = "org.retrobox.retrostation.rom"
         private const val STORAGE_ROOT = "/storage/"
         private const val DEFAULT_TYPE = "application/octet-stream"
+
+        /** The file or folder of a path, if it is there and in the shared storage (a ".." or a link cannot lead out of it). */
+        fun shared(path: String): File? = File(path).takeIf { it.exists() && it.canonicalPath.startsWith(STORAGE_ROOT) }
+
+        fun typeOf(file: File): String =
+            MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()) ?: DEFAULT_TYPE
 
         /** The address of a game: the path is in the address, so the last part is the name of the file. */
         fun uriFor(path: String): Uri =
