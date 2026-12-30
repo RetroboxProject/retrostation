@@ -226,16 +226,10 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 			scrollbarTo(x);
 		}
 
-		// a handle of the tile that is selected: it is pulled, it is not a tap or a scroll
+		// a handle of the tile that is selected: a press that travels pulls it, it is not a scroll. One that does not is a tap
+		// on what is there (what a handle takes is larger than what is drawn, and it goes over the tiles around)
 		if (!mBarDrag)
-		{
 			mHandle = handleAt(x, y);
-			if (mHandle >= 0)
-			{
-				HomeLayout::fix(mTiles);
-				mPointer.dragging = true;
-			}
-		}
 
 		// a press on a widget of Android is for it from the first moment (a button is seen pressed, a list takes the finger);
 		// it stops being for it if the finger goes sideways (it is the dashboard that scrolls) or stays (the tile is lifted)
@@ -280,7 +274,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 	if (widgetGrabbed)
 		return true;
 
-	if (wasHandle)
+	if (wasHandle && !tap)
 	{
 		saveTiles();
 		return true;
@@ -295,8 +289,8 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		return true;
 	}
 
-	// held and let go: this is the tile that is edited now
-	if (wasLifted >= 0 && wasLifted < (int)mTiles.size())
+	// held and let go: this is the tile that is edited now (if they were being edited already, it is only a slow tap)
+	if (wasLifted >= 0 && wasLifted < (int)mTiles.size() && mTileMode == TileMode::None)
 	{
 		editTile(wasLifted);
 		return true;
@@ -364,7 +358,14 @@ void HomeView::onMouseMove(int x, int y)
 
 	if (mHandle >= 0)
 	{
-		updateHandleDrag(x, y);
+		if (!mPointer.dragging && std::hypot((float)(x - mPointer.pressX), (float)(y - mPointer.pressY)) > Renderer::getTouchSlop())
+		{
+			HomeLayout::fix(mTiles);
+			mPointer.dragging = true;
+		}
+
+		if (mPointer.dragging)
+			updateHandleDrag(x, y);
 		return;
 	}
 
