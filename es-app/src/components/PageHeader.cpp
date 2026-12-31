@@ -115,7 +115,7 @@ void PageHeader::renderEdges(const Transform4x4f& parentTrans)
 {
 	const auto theme = ThemeData::getMenuTheme();
 	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 540.0f));
-	const unsigned int color = Renderer::mixColors(theme->getPageEdgeColor() | 0xFF, theme->Text.color | 0xFF, 0.25f);
+	const unsigned int color = Renderer::mixColors(theme->getPageEdgeColor() | 0xFF, theme->Text.color | 0xFF, theme->isLight() ? 0.12f : 0.25f); // (dark over light is seen more)
 
 	Renderer::setMatrix(parentTrans * getTransform());
 	Renderer::drawRect(0.0f, mBand, mSize.x(), line, color);
