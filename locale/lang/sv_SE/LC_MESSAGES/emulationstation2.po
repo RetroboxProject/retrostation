@@ -6192,3 +6192,12 @@ msgstr ""
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr ""
+
+msgid "RANDOM GAME"
+msgstr ""
+
+msgid "NO GAMES TO SUGGEST"
+msgstr ""
+
+msgid "THIS GAME IS NOT AVAILABLE"
+msgstr ""

@@ -7297,3 +7297,12 @@ msgstr "ЭТА НАСТРОЙКА ТОЛЬКО ДЛЯ ПАНЕЛИ УВЕДОМ�
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "МЕНЮ, ПОДСКАЗКИ И УВЕДОМЛЕНИЯ"
+
+msgid "RANDOM GAME"
+msgstr "СЛУЧАЙНАЯ ИГРА"
+
+msgid "NO GAMES TO SUGGEST"
+msgstr "НЕТ ИГР ДЛЯ ПРЕДЛОЖЕНИЯ"
+
+msgid "THIS GAME IS NOT AVAILABLE"
+msgstr "ЭТА ИГРА НЕДОСТУПНА"
