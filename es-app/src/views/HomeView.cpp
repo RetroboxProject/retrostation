@@ -21,6 +21,8 @@ HomeView::HomeView(Window* window)
 
 	mInfoName = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mInfoDetail = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mInfoName->onShow(); // (a text only moves while it is shown)
+	mInfoDetail->onShow();
 
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
@@ -778,19 +780,6 @@ static std::string yearOf(FileData* game)
 	return date.substr(0, 4) == "0000" ? "" : date.substr(0, 4);
 }
 
-// Fits a text to a width: what does not fit is cut, with an ellipsis
-static std::string fitText(const std::shared_ptr<Font>& font, const std::string& text, float width)
-{
-	if (font->sizeText(text).x() <= width)
-		return text;
-
-	std::string cut = text;
-	while (!cut.empty() && font->sizeText(cut + "...").x() > width)
-		cut = Utils::String::trim(cut.substr(0, Utils::String::prevCursor(cut, cut.size())));
-
-	return cut + "...";
-}
-
 void HomeView::relayoutInfo()
 {
 	Renderer::Rect dock = dockRect();
@@ -854,8 +843,11 @@ void HomeView::refreshInfo()
 			detail += (detail.empty() ? "" : "  -  ") + year;
 	}
 
-	mInfoName->setText(fitText(mInfoName->getFont(), game->getName(), mInfoName->getSize().x()));
-	mInfoDetail->setText(fitText(mInfoDetail->getFont(), detail, mInfoDetail->getSize().x()));
+	// (a line that does not fit goes around, as the titles of the pages do)
+	mInfoName->setText(game->getName());
+	mInfoName->scrollIfLong();
+	mInfoDetail->setText(detail);
+	mInfoDetail->scrollIfLong();
 }
 
 void HomeView::renderInfo(const Transform4x4f& trans)
@@ -1291,6 +1283,8 @@ void HomeView::update(int deltaTime)
 	mSelectFlash = std::max(0.0f, mSelectFlash - (float)deltaTime / 350.0f);
 
 	updateWidgets(deltaTime);
+	mInfoName->update(deltaTime);
+	mInfoDetail->update(deltaTime);
 
 	const float grow = sectionTransitionStyle() == "instant" ? 1.0f : deltaTime / 140.0f;
 	mPulseTime += deltaTime * 0.001f;
