@@ -646,11 +646,8 @@ void ViewController::showGameInfo(FileData* game)
 void ViewController::closeGameInfo()
 {
 	// the open game is a Game view of its own: back to where the info was asked from
-	const MainTab back = mInfoReturn == TAB_GAME ? TAB_HOME : mInfoReturn;
-	if (mGameView != nullptr)
-		mGameView->setInfoGame(nullptr);
-
-	goToTab(back);
+	// (the view is left as it is, it is still seen while it goes: goToTab() makes it the open game again on the way in)
+	goToTab(mInfoReturn == TAB_GAME ? TAB_HOME : mInfoReturn);
 }
 
 // StartupSection "library" starts where the library is, but not on Android: the home app starts in Home
