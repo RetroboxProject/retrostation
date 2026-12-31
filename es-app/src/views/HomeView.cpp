@@ -695,6 +695,9 @@ void HomeView::relayoutTiles(bool reuse)
 
 		case HomeLayout::Kind::RandomGame:
 		{
+			if (!mRandomKnown && !Library::pending())
+				pickRandomGame();
+
 			// the game Home suggested, resolved like a shortcut (the lists may have been made again since it was picked)
 			view.game = mRandomKnown && !Library::pending() ? findGame(mRandomSystem, mRandomPath) : nullptr;
 			view.name = view.game != nullptr ? view.game->getName()
