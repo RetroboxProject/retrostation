@@ -59,7 +59,6 @@
 
 #include <LibretroRatio.h>
 #include "guis/GuiUpdate.h"
-#include "guis/GuiInstallStart.h"
 #include "guis/GuiBackupStart.h"
 #include "guis/GuiWifi.h"
 #include "guis/GuiBluetoothPair.h"
@@ -1740,9 +1739,6 @@ void GuiMenu::addStorageAndAdvancedSettings(GuiSettings* s)
 	// backup
 	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::BACKUP))
 		s->addEntry(_("BACKUP USER DATA"), true, [this] { mWindow->pushGui(new GuiBackupStart(mWindow)); });
-
-	if (ApiSystem::getInstance()->isScriptingSupported(ApiSystem::INSTALL))
-		s->addEntry(_("INSTALL ON A NEW DISK"), true, [this] { mWindow->pushGui(new GuiInstallStart(mWindow)); });
 
 	s->addEntry(_("EJECT AN EXTRA DISK"), true, [this] { openUnmountDriveSettings(); });
 

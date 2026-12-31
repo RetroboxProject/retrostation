@@ -2232,54 +2232,11 @@ msgstr "-NICHT DEFINIERT-"
 msgid "ALREADY TAKEN"
 msgstr "BEREITS VERGEBEN"
 
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr "AUF INTERNEM SPEICHER INSTALLIEREN"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr "DIESES GERÄT NICHT AUSSCHALTEN"
-
-msgid "MIGRATION IN PROGRESS"
-msgstr "MIGRATION LÄUFT"
-
-msgid "STARTING..."
-msgstr "WIRD GESTARTET..."
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr "BATOCERA WURDE AUF DEM INTERNEN SPEICHER INSTALLIERT."
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr ""
-"FAHRE DAS GERÄT HERUNTER UND ENTFERNE DIE SD-KARTE VOR DEM ERNEUTEN START."
-
 msgid "SHUT DOWN"
 msgstr "HERUNTERFAHREN"
 
-msgid "LATER"
-msgstr "SPÄTER"
-
-msgid "check the system/logs directory"
-msgstr "Verzeichnis system/logs überprüfen"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "AUF EINEM NEUEN DATENTRÄGER INSTALLIEREN"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "ZIELARCHITEKTUR"
-
 msgid "Are you sure?"
 msgstr "Bist du sicher?"
-
-msgid "NETWORK REQUIRED"
-msgstr "NETZWERK BENÖTIGT"
-
-msgid "INVALID PARAMETERS"
-msgstr "UNGÜLTIGE PARAMETER"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr "INSTALLATION AUF DEM INTERNEN SPEICHER NICHT MÖGLICH"
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr "DIESES LAUFWERK ENTHÄLT ANDROID"
 
 msgid ""
 "Batocera will be installed alongside Android, not replace it. The Android "
@@ -2293,47 +2250,11 @@ msgstr ""
 "selbst bleibt installiert und startet wie ein auf Werkseinstellungen "
 "zurückgesetztes Gerät."
 
-msgid "Back up anything you want to keep before continuing."
-msgstr "Sichere alle Daten, die du behalten möchtest, bevor du fortfährst."
-
-msgid "Continue?"
-msgstr "Fortfahren?"
-
 msgid "ANDROID"
 msgstr "ANDROID"
 
-msgid "ANDROID STORAGE SIZE"
-msgstr "ANDROID-SPEICHERGRÖSSE"
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr ""
-"Android-Benutzerdaten werden gelöscht. Batocera verwendet den verbleibenden "
-"Speicherplatz."
-
-msgid "DATA"
-msgstr "DATEN"
-
-msgid "COPY FROM THE SD CARD"
-msgstr "VON SD-KARTE KOPIEREN"
-
-msgid "EVERYTHING"
-msgstr "ALLES"
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr "NUR EINSTELLUNGEN UND BIOS-DATEIEN"
-
 msgid "NOTHING"
 msgstr "NICHTS"
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr ""
-"SCHLIESSE DAS LADEGERÄT AN, BEVOR DU AUF DEM INTERNEN SPEICHER INSTALLIERST."
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr "NICHT GENÜGEND PLATZ FÜR DIE AUSGEWÄHLTEN DATEN IM INTERNEN SPEICHER."
-
-msgid "Start the install?"
-msgstr "Installation starten?"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "PAD TO KEYBOARD KONFIGURATION"

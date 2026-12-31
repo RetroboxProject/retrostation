@@ -2195,53 +2195,11 @@ msgstr "-未割当-"
 msgid "ALREADY TAKEN"
 msgstr "既に割り当て済み"
 
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr "内部ストレージにインストール"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr "機器の電源を切らないでください"
-
-msgid "MIGRATION IN PROGRESS"
-msgstr "移行処理が進行中"
-
-msgid "STARTING..."
-msgstr "起動..."
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr "Batoceraを内部ストレージにインストールしました"
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr "シャットダウンしてからSDカードを取り外し、再度起動してください"
-
 msgid "SHUT DOWN"
 msgstr "シャットダウン"
 
-msgid "LATER"
-msgstr "後で"
-
-msgid "check the system/logs directory"
-msgstr "system/logs ディレクトリを確認してください"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "新規ストレージにインストール"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "対象アーキテクチャ"
-
 msgid "Are you sure?"
 msgstr "確認チェック"
-
-msgid "NETWORK REQUIRED"
-msgstr "ネットワーク接続が必要です"
-
-msgid "INVALID PARAMETERS"
-msgstr "無効なパラメーター"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr "内部ストレージにはインストールできません"
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr "このディスクには ANDROID が含まれています"
 
 msgid ""
 "Batocera will be installed alongside Android, not replace it. The Android "
@@ -2255,45 +2213,11 @@ msgstr ""
 "Android自体はインストールされたままで、新規にリセットされたデバイスとして起動"
 "します"
 
-msgid "Back up anything you want to keep before continuing."
-msgstr ""
-"作業を続ける前に、保存しておきたいデータはすべてバックアップしてください"
-
-msgid "Continue?"
-msgstr "続行しますか？"
-
 msgid "ANDROID"
 msgstr "ANDROID"
 
-msgid "ANDROID STORAGE SIZE"
-msgstr "ANDROID ストレージ容量"
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr "ANDROIDのユーザーデータは消去され、残りはBATOCERAが使用します"
-
-msgid "DATA"
-msgstr "データ"
-
-msgid "COPY FROM THE SD CARD"
-msgstr "SDカードからコピー"
-
-msgid "EVERYTHING"
-msgstr "すべて"
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr "設定とBIOSのみ"
-
 msgid "NOTHING"
 msgstr "なし"
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr "内部ストレージに取り付ける前に、充電器を接続してください"
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr "選択されたデータは内部ストレージに収まりません"
-
-msgid "Start the install?"
-msgstr "インストールを開始しますか？"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "パッドキー設定(キーボードをパッドに割り当てる)"

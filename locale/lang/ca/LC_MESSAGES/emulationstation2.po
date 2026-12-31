@@ -2224,53 +2224,11 @@ msgstr "NO S'HA DEFINIT"
 msgid "ALREADY TAKEN"
 msgstr "JA ESTÀ ASSIGNAT"
 
-msgid "INSTALL TO INTERNAL STORAGE"
-msgstr "INSTAL·LAR EN L’EMMAGATZEMATGE INTERN"
-
-msgid "DO NOT TURN OFF THIS DEVICE"
-msgstr "NO APAGUIS AQUEST DISPOSITIU"
-
-msgid "MIGRATION IN PROGRESS"
-msgstr "MIGRACIÓ EN PROGRÈS"
-
-msgid "STARTING..."
-msgstr "COMENÇANT…"
-
-msgid "BATOCERA HAS BEEN INSTALLED TO THE INTERNAL STORAGE."
-msgstr "S’HA INSTAL·LAT BATOCERA EN L’EMMAGATZEMATGE INTERN."
-
-msgid "SHUT DOWN, THEN REMOVE THE SD CARD BEFORE STARTING AGAIN."
-msgstr "APAGAR. EXTREURE LA TARGETA SD ABANS DE TORNAR A INICIAR."
-
 msgid "SHUT DOWN"
 msgstr "APAGAR"
 
-msgid "LATER"
-msgstr "DESPRÉS"
-
-msgid "check the system/logs directory"
-msgstr "comprova la carpeta system/logs"
-
-msgid "INSTALL ON A NEW DISK"
-msgstr "INSTAL·LACIÓ EN UN NOU DISC"
-
-msgid "TARGET ARCHITECTURE"
-msgstr "ARQUITECTURA DE DESTINACIÓ"
-
 msgid "Are you sure?"
 msgstr "Estàs segur?"
-
-msgid "NETWORK REQUIRED"
-msgstr "ES REQUEREIX CONNEXIÓ A INTERNET"
-
-msgid "INVALID PARAMETERS"
-msgstr "VALORS NO VÀLIDS"
-
-msgid "THE INTERNAL STORAGE CANNOT BE INSTALLED TO"
-msgstr "NO ES POT INSTAL·LAR EN L’EMMAGATZEMATGE INTERN"
-
-msgid "THIS DISK CONTAINS ANDROID"
-msgstr "EL DISC CONTÉ ANDROID"
 
 msgid ""
 "Batocera will be installed alongside Android, not replace it. The Android "
@@ -2283,45 +2241,11 @@ msgstr ""
 "fotos i qualsevol altre fitxer emmagatzemat a Android. Android com a tal es "
 "mantindrà instal·lat i començarà com un nou dispositiu resetejat."
 
-msgid "Back up anything you want to keep before continuing."
-msgstr ""
-"Fes còpia de seguretat de tot el que vulguis conservar abans de continuar."
-
-msgid "Continue?"
-msgstr "Continuar?"
-
 msgid "ANDROID"
 msgstr "ANDROID"
 
-msgid "ANDROID STORAGE SIZE"
-msgstr "MIDA DE L’EMMAGATZEMATGE ANDROID"
-
-msgid "Android user data is erased, Batocera uses the rest."
-msgstr "Dades d’usuari Android esborrat; Batocera usa la resta."
-
-msgid "DATA"
-msgstr "DADES"
-
-msgid "COPY FROM THE SD CARD"
-msgstr "COPIAR DES DE LA TARGETA SD"
-
-msgid "EVERYTHING"
-msgstr "QUALSEVOL"
-
-msgid "SETTINGS AND BIOS ONLY"
-msgstr "NOMÉS CONFIGURACIÓ I BIOS"
-
 msgid "NOTHING"
 msgstr "RES"
-
-msgid "PLUG IN THE CHARGER BEFORE INSTALLING TO THE INTERNAL STORAGE."
-msgstr "ENDOLLA EL CARREGADOR ABANS D’INSTAL·LAR EN L’EMMAGATZEMATGE INTERN."
-
-msgid "THE SELECTED DATA DOES NOT FIT ON THE INTERNAL STORAGE."
-msgstr "LA SELECCIÓ NO HI CAP EN L’EMMAGATZEMATGE INTERN."
-
-msgid "Start the install?"
-msgstr "Començar la instal·lació?"
 
 msgid "PAD TO KEYBOARD CONFIGURATION"
 msgstr "CONFIGURACIÓ DE COMANDAMENT A TECLAT"

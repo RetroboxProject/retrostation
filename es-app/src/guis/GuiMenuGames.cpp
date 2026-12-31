@@ -52,7 +52,6 @@
 
 #include <LibretroRatio.h>
 #include "guis/GuiUpdate.h"
-#include "guis/GuiInstallStart.h"
 #include "guis/GuiBackupStart.h"
 #include "guis/GuiWifi.h"
 #include "guis/GuiBluetoothPair.h"

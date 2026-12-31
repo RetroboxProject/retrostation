@@ -173,7 +173,6 @@ public:
 		BATOCERAPREGAMELISTSHOOK = 18,
 		TIMEZONES = 19,
 		BACKUP = 21,
-		INSTALL = 22,
 		SUPPORTFILE = 23,
 		UPGRADE = 24,
 		SUSPEND = 25,
@@ -223,9 +222,6 @@ public:
     virtual std::pair<std::string, int> updateSystem(const std::function<void(const std::string)>& func = nullptr, bool fromlocalmedia = false);
 
     std::pair<std::string, int> backupSystem(BusyComponent* ui, std::string device);
-    std::pair<std::string, int> installSystem(const std::function<void(const std::string)>& func, std::string device, std::string architecture, std::string options = "");
-    std::map<std::string, std::string> getInstallDiskInfo(const std::string& device);
-    bool isInstallPowerConnected();
     std::pair<std::string, int> scrape(BusyComponent* ui);
 
     virtual bool ping();
@@ -287,8 +283,6 @@ public:
     virtual bool scanNewBluetooth(const std::function<void(const std::string)>& func = nullptr); // Obsolete
 
     std::vector<std::string> getAvailableBackupDevices();
-    std::vector<std::string> getAvailableInstallDevices();
-    std::vector<std::string> getAvailableInstallArchitectures();
     std::vector<std::string> getAvailableOverclocking();
     std::vector<BiosSystem> getBiosInformations(const std::string system = "");
     virtual std::vector<std::string> getVideoModes(const std::string output = "");
@@ -340,7 +334,6 @@ public:
 	virtual std::vector<std::string> extractPdfImages(const std::string& fileName, int pageIndex = -1, int pageCount = 1, int quality = 0);
 
 	virtual std::string getRunningArchitecture();
-	virtual std::string getRunningBoard();
 
 	std::vector<PacmanPackage> getBatoceraStorePackages(std::vector<std::string>* errors = nullptr);
 	std::pair<std::string, int> installBatoceraStorePackage(std::string name, const std::function<void(const std::string)>& func = nullptr);

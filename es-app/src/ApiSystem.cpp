@@ -90,7 +90,6 @@ static std::string findSevenZip()
 #define script_overclock "batocera-overclock"; // list, set X
 #define script_upgrade "batocera-upgrade";
 #define script_sync "batocera-sync"; // sync
-#define script_install "batocera-install"; // listDisks, listArchs, install X Y
 #define script_scraper "batocera-scraper";
 #define script_wifi "batocera-wifi"; // scanlist, list, enable X Y, disable
 #define script_bluetooth "batocera-bluetooth"; // trust, list, remove 
@@ -419,42 +418,6 @@ std::pair<std::string, int> ApiSystem::backupSystem(BusyComponent* ui, std::stri
 		fclose(flog);
 
 	int exitCode = WEXITSTATUS(pclose(pipe));
-	return std::pair<std::string, int>(std::string(line), exitCode);
-}
-
-std::pair<std::string, int> ApiSystem::installSystem(const std::function<void(const std::string)>& func, std::string device, std::string architecture, std::string options) 
-{
-	LOG(LogDebug) << "ApiSystem::installSystem";
-
-	std::string updatecommand = "batocera-install install " + device + " " + architecture;
-	if (!options.empty())
-		updatecommand += " " + options;
-	FILE *pipe = popen(updatecommand.c_str(), "r");
-	if (pipe == NULL)
-		return std::pair<std::string, int>(std::string("Cannot call install command"), -1);
-
-	char line[1024] = "";
-
-	FILE *flog = fopen(Utils::FileSystem::combine(Paths::getLogPath(), "batocera-install.log").c_str(), "w");
-	while (fgets(line, 1024, pipe)) 
-	{
-		strtok(line, "\n");
-		if (flog != NULL)
-		{
-			fprintf(flog, "%s\n", line);
-			fflush(flog);
-		}
-		func(std::string(line));
-	}
-
-	int exitCode = WEXITSTATUS(pclose(pipe));
-
-	if (flog != NULL)
-	{
-		fprintf(flog, "Exit code : %d\n", exitCode);
-		fclose(flog);
-	}
-
 	return std::pair<std::string, int>(std::string(line), exitCode);
 }
 
@@ -820,39 +783,6 @@ std::vector<std::string> ApiSystem::getCustomRunners()
 std::vector<std::string> ApiSystem::getAvailableBackupDevices() 
 {
 	return executeEnumerationScript("batocera-sync list");
-}
-
-std::vector<std::string> ApiSystem::getAvailableInstallDevices() 
-{
-	return executeEnumerationScript("batocera-install listDisks");
-}
-
-std::map<std::string, std::string> ApiSystem::getInstallDiskInfo(const std::string& device)
-{
-	std::map<std::string, std::string> info;
-
-	for (auto line : executeEnumerationScript("batocera-install checkDisk " + device))
-	{
-		auto pos = line.find('=');
-		if (pos != std::string::npos)
-			info[line.substr(0, pos)] = line.substr(pos + 1);
-	}
-
-	return info;
-}
-
-bool ApiSystem::isInstallPowerConnected()
-{
-	for (auto line : executeEnumerationScript("batocera-install checkPower"))
-		if (line == "POWER_CONNECTED=1")
-			return true;
-
-	return false;
-}
-
-std::vector<std::string> ApiSystem::getAvailableInstallArchitectures() 
-{
-	return executeEnumerationScript("batocera-install listArchs");
 }
 
 std::vector<std::string> ApiSystem::getAvailableOverclocking() 
@@ -2271,9 +2201,6 @@ bool ApiSystem::isScriptingSupported(ScriptId script)
 	case ApiSystem::BACKUP:
 		executables.push_back("batocera-sync");
 		break;
-	case ApiSystem::INSTALL:
-		executables.push_back("batocera-install");
-		break;	
 	case ApiSystem::SUPPORTFILE:
 		executables.push_back("batocera-support");
 		break;
@@ -3032,15 +2959,6 @@ std::vector<PadInfo> ApiSystem::getPadsInfo()
 std::string ApiSystem::getRunningArchitecture()
 {
 	auto res = executeEnumerationScript("uname -m");
-	if (res.size() > 0)
-		return res[0];
-
-	return "";
-}
-
-std::string ApiSystem::getRunningBoard()
-{
-	auto res = executeEnumerationScript("cat /boot/boot/batocera.board");
 	if (res.size() > 0)
 		return res[0];
 
