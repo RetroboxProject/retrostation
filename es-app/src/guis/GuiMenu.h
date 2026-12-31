@@ -81,7 +81,10 @@ private:
         void openSoundSettings();
 	static void openMusicServiceSettings(Window* window, MusicService* service);
         void openUISettings();
-        void addNavigationSettings(GuiSettings* s);
+        void addMenuSettings(GuiSettings* s);
+        void addIndicatorSettings(GuiSettings* s);
+        void addHomeSettings(GuiSettings* s);
+        void addLibrarySettings(GuiSettings* s);
         void openUpdatesSettings(bool selectTorrentService = false);
         
         void openGeneralSettings();

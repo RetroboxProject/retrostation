@@ -7279,3 +7279,6 @@ msgstr "Home показывает открытую игру, чтобы верн
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Открытая игра не определяется: нет разрешения видеть, что открыто. Оно в разделе «Разрешения и папки»"
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr "МЕНЮ, ПОДСКАЗКИ И УВЕДОМЛЕНИЯ"

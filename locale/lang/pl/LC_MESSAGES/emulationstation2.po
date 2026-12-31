@@ -6570,3 +6570,6 @@ msgstr "Home pokazuje otwartą grę, aby można było do niej wrócić. Wymaga u
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Otwarta gra nie jest wykrywana: brakuje uprawnienia do podglądu otwartych aplikacji. Jest w Uprawnienia i foldery"
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr "MENU, POMOC I POWIADOMIENIA"

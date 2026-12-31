@@ -6299,3 +6299,6 @@ msgstr "Home mostra o xogo que está aberto, para volver a el. Necesita o permis
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Non se detecta o xogo aberto: falta o permiso de ver o que está aberto. Está en Permisos e cartafoles"
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr "MENÚS, AXUDA E NOTIFICACIÓNS"

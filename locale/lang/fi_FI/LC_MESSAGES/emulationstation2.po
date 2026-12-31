@@ -5968,3 +5968,6 @@ msgstr ""
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr ""
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr ""

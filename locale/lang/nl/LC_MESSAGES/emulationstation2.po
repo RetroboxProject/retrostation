@@ -6271,3 +6271,6 @@ msgstr "Home toont het spel dat open is, om ernaar terug te keren. De toestemmin
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Het open spel wordt niet gedetecteerd: de toestemming om te zien wat er open is ontbreekt. Die staat in Machtigingen en mappen"
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr "MENU'S, HULP EN MELDINGEN"

@@ -780,17 +780,93 @@ void GuiMenu::openIconsSettings(GuiSettings* parent)
 	mWindow->pushGui(s);
 }
 
-// Where the frontend starts, and where it goes by itself (what the buttons do is in the settings of the controllers)
-void GuiMenu::addNavigationSettings(GuiSettings* s)
+// The menus and what goes with them on every screen: the help, the keyboard and the notifications
+void GuiMenu::addMenuSettings(GuiSettings* s)
+{
+	s->addGroup(_("MENUS, HELP AND NOTIFICATIONS"));
+
+	s->addOptionList(_("SIZE OF THE MENUS"), _("With their windows and the notifications. The larger, the easier to touch."),
+		{ { "75%", "0.75" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" } }, "MenuFontScale", true, [s]
+	{
+		s->setVariable("reloadAll", true);
+		s->setVariable("reloadGuiMenu", true);
+	});
+
+	s->addOptionList(_("FULL SCREEN MENUS"), { { _("AUTO"), "" },{ _("YES"), "true" },{ _("NO"), "false" } },
+		"FullScreenMenu", true, [s] { s->setVariable("reboot", true); });
+
+	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
+
+	// (seen at once in the help of this menu)
+	auto glyphs = s->addOptionList(_("BUTTON ICONS"), _("The ones of the help, and wherever a button is shown. If the theme has none, they show where the button is."), ButtonGlyph::sets(), "ButtonGlyphs", true, nullptr);
+	glyphs->setSelectedChangedCallback([s](const std::string& set)
+	{
+		Settings::getInstance()->setString("ButtonGlyphs", set);
+		s->updateHelpPrompts();
+	});
+
+	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
+	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
+}
+
+// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
+// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
+// The clock and the battery are of the indicators: with the other two the rows say so when they are used. Without Home there is
+// no such bar: the clock and the battery are the ones of the lists
+void GuiMenu::addIndicatorSettings(GuiSettings* s)
+{
+	s->addGroup(_("INDICATORS"));
+
+	std::shared_ptr<OptionListComponent<std::string>> top;
+	std::vector<std::pair<std::string, std::string>> tops = { { _("INDICATORS"), "indicators" }, { _("NOTHING"), "none" } };
+#ifdef __ANDROID__
+	tops.push_back(std::make_pair(_("TRANSPARENT BAR OF ANDROID"), std::string("system")));
+#endif
+	// (the bar of Android takes its strip from the screen: everything is laid out again)
+	const std::string before = Settings::getInstance()->getString("TopBarMode");
+	if (ViewController::homeEnabled())
+		top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true, [s, before]
+		{
+			if (before == "system" || Settings::getInstance()->getString("TopBarMode") == "system")
+				s->setVariable("reloadAll", true);
+		});
+
+	Window* window = mWindow;
+	const std::function<bool()> onlyIndicators = [window, top]
+	{
+		if (top == nullptr || top->getSelected() == "indicators")
+			return false;
+
+		window->displayNotificationMessage(top->getSelected() == "none" ? _("NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY") : _("THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"));
+		return true;
+	};
+
+	s->addSwitch(_("SHOW CLOCK"), "DrawClock", true)->setBlocked(onlyIndicators);
+	s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true)->setBlocked(onlyIndicators);
+	s->addSwitch(_("SHOW SECONDS ON CLOCK"), "ClockSeconds", true)->setBlocked(onlyIndicators);
+
+	if (BatteryLevelWatcher::current().hasBattery)
+		s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
+}
+
+void GuiMenu::addHomeSettings(GuiSettings* s)
+{
+	s->addGroup(_("HOME"));
+
+#ifndef __ANDROID__ // (the home app starts in Home)
+	s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
+#endif
+	if (GameSession::canMinimize())
+		s->addOptionList(_("WHEN MINIMIZING, GO TO"), _("What is seen when you leave a game or an app without closing it."), { { _("home"), "home" },{ _("now playing"), "now-playing" } }, "MinimizedSection", true, nullptr);
+	s->addOptionList(_("BUTTONS OF THE DOCK"), _("The ones at the bottom of Home. In automatic they are dark or light, as the theme, with colored icons."),
+		{ { _("AUTO"), "" },{ _("COLORFUL"), "color" },{ _("DARK WITH COLORED ICONS"), "dark-color" },{ _("DARK WITH WHITE ICONS"), "dark-white" },{ _("LIGHT WITH COLORED ICONS"), "light-color" },{ _("LIGHT WITH GRAY ICONS"), "light-gray" } }, "DockStyle", true, nullptr);
+}
+
+void GuiMenu::addLibrarySettings(GuiSettings* s)
 {
 	Window* window = mWindow;
 
-	s->addGroup(_("NAVIGATION"));
-
-#ifndef __ANDROID__ // (the home app starts in Home)
-	if (ViewController::homeEnabled())
-		s->addOptionList(_("START IN"), { { _("home"), "home" },{ _("library"), "library" } }, "StartupSection", true);
-#endif
+	s->addGroup(_("LIBRARY"));
 
 	// (the consoles are not known until the library is read)
 	if (!SystemData::sSystemVector.empty())
@@ -830,8 +906,27 @@ void GuiMenu::addNavigationSettings(GuiSettings* s)
 	}
 
 	s->addSwitch(_("START ON GAMELIST"), "StartupOnGameList", true);
-	if (ViewController::homeEnabled() && GameSession::canMinimize())
-		s->addOptionList(_("WHEN MINIMIZING, GO TO"), _("What is seen when you leave a game or an app without closing it."), { { _("home"), "home" },{ _("now playing"), "now-playing" } }, "MinimizedSection", true, nullptr);
+	s->addSwitch(_("SHOW FAVORITES ON TOP"), "FavoritesFirst", true, [s] { s->setVariable("reloadAll", true); });
+	s->addOptionList(_("SHOW FOLDERS"), { { _("always"), "always" },{ _("never") , "never" },{ _("having multiple games"), "having multiple games" } }, "FolderViewMode", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW FOLDERS FIRST"), "ShowFoldersFirst", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW '..' PARENT FOLDER"), "ShowParentFolder", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW HIDDEN FILES"), "ShowHiddenFiles", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("SHOW FILENAMES INSTEAD"), "ShowFilenames", true, [s]
+	{
+		SystemData::resetSettings();
+		FileData::resetSettings();
+
+		s->setVariable("reloadCollections", true);
+		s->setVariable("reloadAll", true);
+	});
+	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
+	s->addSwitch(_("GAME MEDIA DURING FAST SCROLLING"), "ScrollLoadMedias", true);
+	if (ViewController::homeEnabled())
+	{
+		s->addSwitch(_("GAME INFO SCREEN"), _("What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."), "GameInfo", true, nullptr);
+		s->addSwitch(_("TITLE BAR IN THE GAME INFO"), _("The name of the game and the button to go back at the top, as in the menus"), "GameInfoHeader", true, nullptr);
+	}
+	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });
 }
 
 void GuiMenu::openUISettings()
@@ -924,100 +1019,17 @@ void GuiMenu::openUISettings()
 	s->addOptionList(_("THEME FONT SCALE"), { { _("AUTO"), "" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" },{ "75%", "0.75" },{ "50%", "0.5" } },
 		"FontScale", true, [s] { s->setVariable("reboot", true); });
 
-	s->addOptionList(_("SIZE OF THE MENUS"), _("With their windows and the notifications. The larger, the easier to touch."),
-		{ { "75%", "0.75" },{ "100%", "1.0" },{ "110%", "1.1" },{ "125%", "1.25" },{ "133%", "1.31" },{ "150%", "1.5" },{ "175%", "1.75" },{ "200%", "2" } }, "MenuFontScale", true, [s]
-	{
-		s->setVariable("reloadAll", true);
-		s->setVariable("reloadGuiMenu", true);
-	});
-
-	s->addOptionList(_("FULL SCREEN MENUS"), { { _("AUTO"), "" },{ _("YES"), "true" },{ _("NO"), "false" } },
-		"FullScreenMenu", true, [s] { s->setVariable("reboot", true); });
-
-	if (ViewController::homeEnabled())
-		s->addOptionList(_("BUTTONS OF THE DOCK"), _("The ones at the bottom of Home. In automatic they are dark or light, as the theme, with colored icons."),
-			{ { _("AUTO"), "" },{ _("COLORFUL"), "color" },{ _("DARK WITH COLORED ICONS"), "dark-color" },{ _("DARK WITH WHITE ICONS"), "dark-white" },{ _("LIGHT WITH COLORED ICONS"), "light-color" },{ _("LIGHT WITH GRAY ICONS"), "light-gray" } }, "DockStyle", true, nullptr);
-
-	// (seen at once in the help of this menu)
-	auto glyphs = s->addOptionList(_("BUTTON ICONS"), _("The ones of the help, and wherever a button is shown. If the theme has none, they show where the button is."), ButtonGlyph::sets(), "ButtonGlyphs", true, nullptr);
-	glyphs->setSelectedChangedCallback([s](const std::string& set)
-	{
-		Settings::getInstance()->setString("ButtonGlyphs", set);
-		s->updateHelpPrompts();
-	});
-
-	addNavigationSettings(s);
-
-	s->addGroup(_("DISPLAY OPTIONS"));
+	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
+	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
 #ifndef __ANDROID__ // (the system has its own)
 	s->addEntry(_("SCREENSAVER SETTINGS"), true, [this] { mWindow->pushGui(new GuiGeneralScreensaverOptions(mWindow)); });
 #endif
-	s->addOptionList(_("LIST TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("slide"), "slide" },{ _("fade & slide"), "fade & slide" },{ _("instant"), "instant" } }, "TransitionStyle", true);
-	s->addOptionList(_("GAME LAUNCH TRANSITION"), { { _("auto"), "auto" },{ _("fade"), "fade" },{ _("fast fade"), "fast fade" },{ _("slide"), "slide" },{ _("fast slide"), "fast slide" },{ _("instant"), "instant" } }, "GameTransitionStyle", true);
-	s->addSwitch(_("ON-SCREEN HELP"), "ShowHelpPrompts", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
 
-	s->addGroup(_("INDICATORS"));
-	// What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
-	// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
-	// The clock and the battery are of the indicators: with the other two the rows say so when they are used. Without Home there is
-	// no such bar: the clock and the battery are the ones of the lists
-	{
-		std::shared_ptr<OptionListComponent<std::string>> top;
-		std::vector<std::pair<std::string, std::string>> tops = { { _("INDICATORS"), "indicators" }, { _("NOTHING"), "none" } };
-#ifdef __ANDROID__
-		tops.push_back(std::make_pair(_("TRANSPARENT BAR OF ANDROID"), std::string("system")));
-#endif
-		// (the bar of Android takes its strip from the screen: everything is laid out again)
-		const std::string before = Settings::getInstance()->getString("TopBarMode");
-		if (ViewController::homeEnabled())
-			top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true, [s, before]
-			{
-				if (before == "system" || Settings::getInstance()->getString("TopBarMode") == "system")
-					s->setVariable("reloadAll", true);
-			});
-
-		Window* window = mWindow;
-		const std::function<bool()> onlyIndicators = [window, top]
-		{
-			if (top == nullptr || top->getSelected() == "indicators")
-				return false;
-
-			window->displayNotificationMessage(top->getSelected() == "none" ? _("NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY") : _("THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"));
-			return true;
-		};
-
-		s->addSwitch(_("SHOW CLOCK"), "DrawClock", true)->setBlocked(onlyIndicators);
-		s->addSwitch(_("SHOW CLOCK IN 12-HOUR FORMAT"), "ClockMode12", true)->setBlocked(onlyIndicators);
-		s->addSwitch(_("SHOW SECONDS ON CLOCK"), "ClockSeconds", true)->setBlocked(onlyIndicators);
-
-		if (BatteryLevelWatcher::current().hasBattery)
-			s->addOptionList(_("SHOW BATTERY STATUS"), { { _("NO"), "" },{ _("ICON"), "icon" },{ _("ICON AND TEXT"), "text" } }, "ShowBattery", true)->setBlocked(onlyIndicators);
-	}
-	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
-
-	s->addGroup(_("GAMELIST OPTIONS"));
-	s->addSwitch(_("SHOW FAVORITES ON TOP"), "FavoritesFirst", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("SHOW HIDDEN FILES"), "ShowHiddenFiles", true, [s] { s->setVariable("reloadAll", true); });
-	s->addOptionList(_("SHOW FOLDERS"), { { _("always"), "always" },{ _("never") , "never" },{ _("having multiple games"), "having multiple games" } }, "FolderViewMode", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("SHOW FOLDERS FIRST"), "ShowFoldersFirst", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("SHOW '..' PARENT FOLDER"), "ShowParentFolder", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("SHOW FILENAMES INSTEAD"), "ShowFilenames", true, [s]
-		{
-			SystemData::resetSettings();
-			FileData::resetSettings();
-
-			s->setVariable("reloadCollections", true);
-			s->setVariable("reloadAll", true);
-		});
-	s->addSwitch(_("IGNORE LEADING ARTICLES WHEN SORTING"), _("Ignore 'The' and 'A' if at the start."), "IgnoreLeadingArticles", true, [s] { s->setVariable("reloadAll", true); });
-	s->addSwitch(_("GAME MEDIA DURING FAST SCROLLING"), "ScrollLoadMedias", true);
+	addMenuSettings(s);
+	addIndicatorSettings(s);
 	if (ViewController::homeEnabled())
-	{
-		s->addSwitch(_("GAME INFO SCREEN"), _("What a game is, with its media, its achievements and a button to play it. When it is off, they are in the menu of the game (hold A)."), "GameInfo", true, nullptr);
-		s->addSwitch(_("TITLE BAR IN THE GAME INFO"), _("The name of the game and the button to go back at the top, as in the menus"), "GameInfoHeader", true, nullptr);
-	}
-	s->addEntry(_("ICONS"), true, [this, s] { openIconsSettings(s); });
+		addHomeSettings(s);
+	addLibrarySettings(s);
 
 	s->onFinalize([s, menu, window]
 	{

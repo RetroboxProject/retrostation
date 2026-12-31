@@ -6342,3 +6342,6 @@ msgstr "Home muestra el juego que está abierto, para volver a él. Necesita el 
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "No se detecta el juego abierto: falta el permiso de ver lo que está abierto. Está en Permisos y carpetas"
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr "MENÚS, AYUDA Y NOTIFICACIONES"

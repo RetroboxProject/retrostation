@@ -6592,3 +6592,6 @@ msgstr "Home-k irekita dagoen jokoa erakusten du, bertara itzultzeko. Irekita da
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Ez da irekita dagoen jokoa detektatzen: irekita dagoena ikusteko baimena falta da. Baimenak eta karpetak atalean dago"
+
+msgid "MENUS, HELP AND NOTIFICATIONS"
+msgstr "MENUAK, LAGUNTZA ETA JAKINARAZPENAK"
