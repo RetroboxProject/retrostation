@@ -157,6 +157,18 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 		drawContours(x, y, w, h, radius, { { -0.5f, 0.0f, color }, { 0.5f, 0.0f, color & 0xFFFFFF00 } }, true);
 }
 
+void drawCard(float x, float y, float w, float h, unsigned int color, float radius)
+{
+	radius = std::min(radius < 0 ? uiRadius() : radius, std::min(w, h) / 2);
+	drawShadow(x, y, w, h, radius);
+	drawPanel(x, y, w, h, color, radius);
+
+	// the hairline, inside: the color of the text, very faint, so it is seen on light and on dark
+	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 720.0f));
+	const unsigned int edge = faintText(0x2A), none = edge & 0xFFFFFF00;
+	drawContours(x, y, w, h, radius, { { -line - 0.5f, 0.0f, none }, { -line + 0.5f, 0.0f, edge }, { -0.5f, 0.0f, edge }, { 0.5f, 0.0f, none } });
+}
+
 void drawTag(float x, float y, float w, float h, unsigned int color, float radius)
 {
 	drawPanel(x - radius, y - radius, radius + w, radius + h, color, radius);
@@ -173,7 +185,7 @@ void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, fl
 unsigned int pagePanelColor(float strength)
 {
 	const auto& theme = ThemeData::getMenuTheme();
-	return theme->getSteppedPageColor((theme->isLight() ? 0.07f : 0.06f) * strength);
+	return theme->getSteppedPageColor((theme->isLight() ? -0.07f : 0.06f) * strength); // (a card is lighter than what it is on)
 }
 
 unsigned int lighter(unsigned int rgba, float amount)

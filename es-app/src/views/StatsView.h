@@ -33,16 +33,19 @@ protected:
 	float wheelStep() const override { return mLine; }
 
 private:
+	// a bar or a line, a card with content, or one with a color of its own
+	enum class Look { Flat, Card, Raised };
+
 	struct Box
 	{
 		float x, y, w, h;
 		unsigned int color;
 		float radius;
-		bool volume;
+		Look look;
 	};
 
 	void rebuild();
-	void addBox(float x, float y, float w, float h, unsigned int color, bool volume = false);
+	void addBox(float x, float y, float w, float h, unsigned int color, Look look = Look::Flat);
 	void addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color);
 
 	std::vector<SystemData*> mSystems; // those with games

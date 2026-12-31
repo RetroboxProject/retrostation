@@ -95,6 +95,10 @@ unsigned int statusTextColor(bool light);
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
+// A card, what holds content: flat, with a shadow and a hairline, as the ones of a theme (what is pressed or has a color of its
+// own is drawn with drawRaised)
+void drawCard(float x, float y, float w, float h, unsigned int color, float radius = -1);
+
 // A panel that stands out of what is behind it: its shadow, the fill and the volume. Whatever goes on it is drawn after
 void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius);
 
@@ -102,7 +106,7 @@ void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, fl
 // other ones are cut by the panel, with a stencil
 void drawTag(float x, float y, float w, float h, unsigned int color, float radius);
 
-// The fill of the panels that are over a page of the menus: the color of the page, a little lighter (darker in a light scheme). The
+// The fill of the panels that are over a page of the menus: the color of the page, a little lighter, in a light scheme too. The
 // ones that are selected or marked have a larger `strength`
 unsigned int pagePanelColor(float strength = 1.0f);
 

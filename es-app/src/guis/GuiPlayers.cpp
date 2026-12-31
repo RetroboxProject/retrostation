@@ -316,8 +316,8 @@ void GuiPlayers::renderCard(const Transform4x4f& trans, int player)
 	cardTrans.translate(Vector3f(card.position.x() - mSide * (scale - 1.0f) / 2.0f, card.position.y() - mSide * (scale - 1.0f) / 2.0f, 0));
 	cardTrans.scale(Vector3f(scale, scale, 1.0f));
 
-	drawRaised(mWindow, cardTrans, 0, 0, mSide, mSide, pagePanelColor(selected ? 1.7f : 1.0f), uiRadius());
 	Renderer::setMatrix(cardTrans);
+	drawCard(0, 0, mSide, mSide, pagePanelColor(selected ? 1.7f : 1.0f));
 
 	// a dot for each player that there can be, lit up to this one
 	const float dot = std::round(mSide * 0.036f);

@@ -690,8 +690,7 @@ void GalleryView::renderPage(const Transform4x4f& trans)
 			cellTrans.translate(Vector3f(x, y, 0));
 			Renderer::setMatrix(cellTrans);
 
-			drawShadow(0, 0, mCell, mCell, radius);
-			drawPanel(0, 0, mCell, mCell, pagePanelColor(), radius);
+			drawCard(0, 0, mCell, mCell, pagePanelColor(), radius);
 
 			ImageComponent* image = thumbnail(index);
 			if (image != nullptr)

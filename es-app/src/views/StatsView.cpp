@@ -113,9 +113,9 @@ void StatsView::openOptions()
 	mWindow->pushGui(s);
 }
 
-void StatsView::addBox(float x, float y, float w, float h, unsigned int color, bool volume)
+void StatsView::addBox(float x, float y, float w, float h, unsigned int color, Look look)
 {
-	(mScrolling ? mScrollBoxes : mBoxes).push_back({ x, y, w, h, color, uiRadius(), volume });
+	(mScrolling ? mScrollBoxes : mBoxes).push_back({ x, y, w, h, color, uiRadius(), look });
 }
 
 void StatsView::addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color)
@@ -225,7 +225,7 @@ void StatsView::rebuild()
 	for (int i = 0; i < 3; i++)
 	{
 		const float x = col(i);
-		addBox(x, rowOneY, colW, rowOneH, bigs[i].color, true);
+		addBox(x, rowOneY, colW, rowOneH, bigs[i].color, Look::Raised);
 		addText(bigs[i].head, x + colW * 0.06f, rowOneY + rowOneH * 0.08f, colW * 0.88f, rowOneH * 0.2f, rowOneH * 0.14f, ALIGN_LEFT, white);
 		addText(bigs[i].value, x + colW * 0.06f, rowOneY + rowOneH * 0.28f, colW * 0.88f, rowOneH * 0.42f, rowOneH * 0.34f, ALIGN_LEFT, white);
 		addText(bigs[i].foot, x + colW * 0.06f, rowOneY + rowOneH * 0.72f, colW * 0.88f, rowOneH * 0.18f, rowOneH * 0.12f, ALIGN_LEFT, 0xFFFFFFC8);
@@ -285,7 +285,7 @@ void StatsView::rebuild()
 
 	auto panel = [&](int i, const std::string& head)
 	{
-		addBox(col(i), 0, colW, panelH, pagePanelColor(), true);
+		addBox(col(i), 0, colW, panelH, pagePanelColor(), Look::Card);
 		addText(head, col(i) + colW * 0.05f, H * 0.005f, colW * 0.9f, headH, rowOneH * 0.14f, ALIGN_LEFT, text);
 	};
 
@@ -347,8 +347,10 @@ void StatsView::renderPage(const Transform4x4f& trans)
 	auto drawBox = [&](const Transform4x4f& t, const Box& box)
 	{
 		Renderer::setMatrix(t);
-		if (box.volume)
+		if (box.look == Look::Raised)
 			drawRaised(mWindow, t, box.x, box.y, box.w, box.h, box.color, box.radius);
+		else if (box.look == Look::Card)
+			drawCard(box.x, box.y, box.w, box.h, box.color, box.radius);
 		else if (box.h > uiLine() * 3 && box.w > uiLine() * 3 && box.radius > 0 && box.h > box.radius * 1.5f)
 			drawPanel(box.x, box.y, box.w, box.h, box.color, box.radius);
 		else

@@ -910,9 +910,10 @@ void GameView::renderPanels(const Transform4x4f& trans)
 {
 	// over a picture, the color the menus have behind their text, so the text is as readable as in them
 	const unsigned int color = mBlur != nullptr ? menuPanelColor() : pagePanelColor();
+	Renderer::setMatrix(trans);
 	for (const Vector4f& panel : { mMainPanel, mFactsPanel })
 		if (panel.w() > 0)
-			drawRaised(mWindow, trans, panel.x(), panel.y(), panel.z(), panel.w(), color, mSize.y() * 0.02f);
+			drawCard(panel.x(), panel.y(), panel.z(), panel.w(), color);
 }
 
 void GameView::renderPlay(const Transform4x4f& trans)
@@ -1026,8 +1027,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 		bool selected = mFocus == Focus::Gallery && i == mThumb;
 
 		Renderer::setMatrix(trans);
-		drawShadow(x, y, boxW, boxH, uiRadius());
-		drawPanel(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8), uiRadius());
+		drawCard(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8));
 
 		if (thumb.image)
 		{

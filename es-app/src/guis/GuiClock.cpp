@@ -255,7 +255,7 @@ void GuiClock::render(const Transform4x4f& parentTrans)
 
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x000000A0); // what is behind goes dark
-	drawRaised(mWindow, trans, mX, mY, mW, mH, menuPanelColor(), radius);
+	drawCard(mX, mY, mW, mH, menuPanelColor(), radius);
 
 	const Vector3f at = mColumns[mPart].text->getPosition();
 	const Vector2f size = mColumns[mPart].text->getSize();

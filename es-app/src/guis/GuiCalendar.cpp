@@ -331,7 +331,8 @@ void GuiCalendar::render(const Transform4x4f& parentTrans)
 
 	// what is behind goes dark
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x000000A0);
-	drawRaised(mWindow, trans, at.x, at.y, at.w, at.h, menuPanelColor(), radius);
+	Renderer::setMatrix(trans);
+	drawCard(at.x, at.y, at.w, at.h, menuPanelColor(), radius);
 
 	size_t used = 0;
 	auto draw = [&](const std::string& value, const std::shared_ptr<Font>& font, unsigned int color, float x, float y, float w, float h)
