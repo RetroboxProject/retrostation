@@ -278,16 +278,6 @@ void AppsView::sortItems()
 }
 
 // As the text filter of the lists of games: the name has the text, in any case; with commas, any of the words
-bool AppsView::hasApps()
-{
-	const std::vector<FileData*> all = apps();
-#ifdef __ANDROID__
-	return std::any_of(all.cbegin(), all.cend(), [](FileData* app) { return !AndroidApps::isSystemTool(app); });
-#else
-	return !all.empty();
-#endif
-}
-
 bool AppsView::matchesSearch(const Item& item) const
 {
 	if (mSearch.empty())

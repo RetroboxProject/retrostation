@@ -50,9 +50,6 @@ namespace AndroidApps
 	// "package/Activity", what "android-launch" takes. Empty when file is not one of these apps.
 	std::string componentOf(const FileData* file);
 
-	// The settings of Android, or the rebooter of Switchroot
-	bool isSystemTool(const FileData* file);
-
 	// Launches and forgets. False when the activity could not be started.
 	bool launch(const FileData* file);
 

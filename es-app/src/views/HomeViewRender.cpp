@@ -489,11 +489,9 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	if (style.empty())
 		style = lightScheme() ? "light-color" : "dark-color";
 
-	for (int i = 0; i < DOCK_COUNT; i++)
+	// (the icon of what is open leads the dock only while there is one: without it the others shift to its place)
+	for (int i = firstDock(); i < DOCK_COUNT; i++)
 	{
-		if (!dockShown(i))
-			continue;
-
 		// the one under the cursor grows and goes up a little
 		const float t = mDockRise[i];
 		const float rise = t * t * (3.0f - 2.0f * t);
@@ -531,7 +529,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		mDockIcon[i]->render(trans);
 	}
 
-	if (mDockHint >= 0 && mDockHintMs > DOCK_HINT_MS && dockShown(mDockHint))
+	if (mDockHint >= firstDock() && mDockHintMs > DOCK_HINT_MS)
 		renderDockHint(trans);
 }
 
