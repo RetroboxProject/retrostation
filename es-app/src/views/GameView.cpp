@@ -994,8 +994,8 @@ void GameView::renderDescription(const Transform4x4f& trans)
 		float thumb = std::max(box.h * 0.12f, box.h * box.h / total);
 
 		Renderer::setMatrix(trans);
-		Renderer::drawRect(x, (float)box.y, bar, (float)box.h, withAlpha(theme->Text.color, 0x28));
-		Renderer::drawRect(x, box.y + (box.h - thumb) * (mDescScroll / max), bar, thumb, withAlpha(theme->Text.color, 0xB0));
+		drawPanel(x, (float)box.y, bar, (float)box.h, withAlpha(theme->Text.color, 0x28), bar / 2);
+		drawPanel(x, box.y + (box.h - thumb) * (mDescScroll / max), bar, thumb, withAlpha(theme->Text.color, 0xB0), bar / 2);
 	}
 }
 
@@ -1008,13 +1008,11 @@ void GameView::renderGallery(const Transform4x4f& trans)
 	Renderer::Rect gallery = galleryRect();
 	float boxW = thumbWidth(), boxH = gallery.h * 0.92f;
 	float step = boxW + mSize.x() * 0.012f;
-	float line = std::max(2.0f, mSize.y() * 0.005f);
-
-	// (the clip is in the screen: what the view is moved by while it slides goes in it; the room at
-	// the sides is for the frame of the selected one)
+	// (the clip is in the screen: what the view is moved by while it slides goes in it; the room around
+	// it is for the cursor)
 	Vector3f move = trans.translation();
-	int room = (int)(line * 2);
-	Renderer::pushClipRect(Renderer::Rect(gallery.x - room + (int)move.x(), gallery.y + (int)move.y(), gallery.w + 2 * room, gallery.h));
+	const int room = (int)std::ceil(uiLine() * 2.0f);
+	Renderer::pushClipRect(Renderer::Rect(gallery.x - room + (int)move.x(), gallery.y - room + (int)move.y(), gallery.w + 2 * room, gallery.h + 2 * room));
 
 	for (int i = 0; i < (int)mThumbs.size(); i++)
 	{
@@ -1028,10 +1026,8 @@ void GameView::renderGallery(const Transform4x4f& trans)
 		bool selected = mFocus == Focus::Gallery && i == mThumb;
 
 		Renderer::setMatrix(trans);
-		drawShadow(x, y, boxW, boxH, 0.0f);
-		if (selected)
-			Renderer::drawRect(x - line, y - line, boxW + 2 * line, boxH + 2 * line, menuSelectionColor());
-		Renderer::drawRect(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8));
+		drawShadow(x, y, boxW, boxH, uiRadius());
+		drawPanel(x, y, boxW, boxH, withAlpha(theme->Background.color, 0xC8), uiRadius());
 
 		if (thumb.image)
 		{
@@ -1044,7 +1040,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 		{
 			Renderer::setMatrix(trans);
 			float badge = boxH * 0.42f;
-			Renderer::drawRect(x + (boxW - badge) / 2, y + (boxH - badge) / 2, badge, badge, 0x000000A0);
+			drawPanel(x + (boxW - badge) / 2, y + (boxH - badge) / 2, badge, badge, 0x000000A0, badge / 2);
 
 			TextComponent glyph(mWindow);
 			glyph.setFont(Font::get((int)(badge * 0.55f), ":/icons/icons.ttf"));
@@ -1065,8 +1061,16 @@ void GameView::renderGallery(const Transform4x4f& trans)
 			label.setPosition(x, y + boxH - labelFont->getHeight() * 1.2f);
 			label.setSize(boxW, labelFont->getHeight());
 			Renderer::setMatrix(trans);
+			Renderer::enableRoundCornerStencil(x, y, boxW, boxH, uiRadius()); // (the strip keeps the corners of the box)
 			Renderer::drawRect(x, y + boxH - labelFont->getHeight() * 1.3f, boxW, labelFont->getHeight() * 1.3f, 0x000000A0);
+			Renderer::disableStencil();
 			label.render(trans);
+		}
+
+		if (selected)
+		{
+			Renderer::setMatrix(trans);
+			drawOutline(x, y, boxW, boxH, cursorColor(), uiLine(), uiRadius());
 		}
 	}
 
