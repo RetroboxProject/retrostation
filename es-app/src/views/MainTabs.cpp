@@ -236,6 +236,12 @@ float uiRadius()
 	return UiMetrics::radius();
 }
 
+float cursorPulse()
+{
+	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+	return 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
+}
+
 // The ring of the cursor, around the shape without covering it, in two tones: the color given, between two thin
 // rings of the opposite one, so it is seen over anything, light or dark (a picture, a panel, the page). It breathes between the color and a
 // dimmer shade of it.
@@ -248,9 +254,7 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 
 	radius = std::min(radius, std::min(w, h) / 2);
 
-	const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
-	const float mix = 0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1);
-	const float keep = 1.0f - 0.38f * mix;
+	const float keep = cursorPulse();
 	const unsigned int shaded = (((unsigned int)((color >> 24 & 0xFF) * keep)) << 24) | (((unsigned int)((color >> 16 & 0xFF) * keep)) << 16) |
 		(((unsigned int)((color >> 8 & 0xFF) * keep)) << 8) | (color & 0xFF);
 

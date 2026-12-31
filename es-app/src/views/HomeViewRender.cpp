@@ -479,9 +479,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	const float diameter = dock.h * 0.92f;
 
 	// the pulse of the ring (the same as the other cursors)
-	const double seconds = mPulseTime;
-	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
-	const unsigned int shade = (unsigned int)(255.0f * keep);
+	const unsigned int shade = (unsigned int)(255.0f * cursorPulse());
 
 	std::string style = Settings::getInstance()->getString("DockStyle");
 	if (style.empty())

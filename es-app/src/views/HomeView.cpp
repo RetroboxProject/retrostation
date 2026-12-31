@@ -1287,7 +1287,6 @@ void HomeView::update(int deltaTime)
 	mInfoDetail->update(deltaTime);
 
 	const float grow = sectionTransitionStyle() == "instant" ? 1.0f : deltaTime / 140.0f;
-	mPulseTime += deltaTime * 0.001f;
 	mDock = std::max(mDock, firstDock()); // (what was open may have closed with the cursor on its icon)
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{

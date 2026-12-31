@@ -310,7 +310,6 @@ private:
 	float mClockElapsed;
 	time_t mNow;
 	struct tm mLocal; // mNow in local time, worked out once a second
-	float mPulseTime = 0.0f;
 
 	// touch and mouse: a press that moves is a scroll, one that does not is a tap
 	PointerScroll mPointer;
