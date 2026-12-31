@@ -1,6 +1,7 @@
 #include "HelpStyle.h"
 
 #include "resources/Font.h"
+#include "UiMetrics.h"
 #include "renderers/Renderer.h"
 #include <algorithm>
 #include <cmath>
@@ -17,7 +18,7 @@ HelpStyle::HelpStyle()
 	font = nullptr;
 
 	if (FONT_SIZE_SMALL != 0)
-		font = Font::get((int)std::round(FONT_SIZE_SMALL * 0.8f), FONT_PATH_CONDENSED);
+		font = UiMetrics::textFont((int)std::round(FONT_SIZE_SMALL * 0.8f), FONT_PATH_CONDENSED);
 }
 
 void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view)

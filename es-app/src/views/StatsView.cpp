@@ -121,7 +121,7 @@ void StatsView::addBox(float x, float y, float w, float h, unsigned int color, L
 void StatsView::addText(const std::string& text, float x, float y, float w, float h, float size, int align, unsigned int color)
 {
 	std::unique_ptr<TextComponent> t(new TextComponent(mWindow));
-	t->setFont(Font::get((int)std::max(8.0f, size)));
+	t->setFont(UiMetrics::textFont((int)std::max(8.0f, size)));
 	t->setHorizontalAlignment((Alignment)align);
 	t->setVerticalAlignment(ALIGN_CENTER);
 	t->setColor(color);
@@ -301,7 +301,7 @@ void StatsView::rebuild()
 			addBox(x, y + mLine * 0.78f, w * fraction, mLine * 0.1f, bar);
 		}
 		// (the value is always whole: the name has what is left)
-		const float valueW = std::ceil(Font::get((int)lineText)->sizeText(value).x()) + 1.0f;
+		const float valueW = std::ceil(UiMetrics::textFont((int)std::max(8.0f, lineText))->sizeText(value).x()) + 1.0f;
 		addText(name, x, y, w - valueW - w * 0.04f, mLine * 0.74f, lineText, ALIGN_LEFT, text);
 		addText(value, x + w - valueW, y, valueW, mLine * 0.74f, lineText, ALIGN_RIGHT, soft);
 	};

@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <map>
 #include <memory>
 
 // The proportions of retrobox-overlay's menu (src/ui/panel.rs): every size is a fraction of a unit, the height of a screen of
@@ -29,9 +30,8 @@ namespace UiMetrics
 	// `size` as a fraction of the screen, as the fonts of the themes take it
 	inline float asFraction(float pixels) { return pixels / (float)std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()); }
 
-	// The font of what is not a menu nor the library, whose fonts are the ones of the theme: the main screens, the help and the
-	// notifications are always in Nunito (condensed for the help and the small texts that are short of room). The sizes, as a
-	// fraction of the screen, are the ones of the menus of the default theme
+	// The sizes of the fonts of what is not a menu nor the library, as a fraction of the screen: the ones of the menus of the
+	// default theme
 	constexpr float TITLE = 0.034f, TEXT = 0.026f, TEXT_SMALL = 0.022f;
 	inline float shortSide() { return (float)std::min(Renderer::getScreenHeight(), Renderer::getScreenWidth()); }
 
@@ -39,17 +39,37 @@ namespace UiMetrics
 	// proportion to it: the letters, and with them the rows, the buttons and the switches, that are larger for a finger too
 	inline float scale() { return Renderer::ScreenSettings::menuScale(); }
 
-	// A font in a size in pixels (they are scaled when they are made, which is taken back here)
-	inline std::shared_ptr<Font> inPixels(const std::string& path, float pixels)
+	// What Font::get takes for a size in pixels (fonts are scaled when they are made, which is taken back here)
+	inline int sizeOf(float pixels) { return (int)std::ceil(pixels / std::max(0.01f, Renderer::ScreenSettings::fontScale())); }
+
+	inline std::shared_ptr<Font> inPixels(const std::string& path, float pixels) { return Font::get(sizeOf(pixels), path); }
+
+	// The font of the contents of the screens and of their help: the one that the theme has for the text of its menus, or the Nunito
+	// of `path` when it has none. A font that is wider than that Nunito is made smaller, up to a fifth and never under the small size
+	inline std::shared_ptr<Font> textFont(int size, const std::string& path = Font::getDefaultPath())
 	{
-		return Font::get((int)std::ceil(pixels / std::max(0.01f, Renderer::ScreenSettings::fontScale())), path);
+		const std::string own = ThemeData::getMenuTheme()->Text.font->getPath();
+		if (own == Font::getDefaultPath())
+			return Font::get(size, path);
+
+		static std::map<std::string, float> fits; // (each pair of fonts is measured once)
+		float& fit = fits[own + path];
+		if (fit == 0.0f)
+		{
+			const char* sample = "Retrobox 0123456789";
+			const float wanted = Font::get(100, path)->sizeText(sample).x() / std::max(1.0f, Font::get(100, own)->sizeText(sample).x());
+			fit = std::min(1.0f, std::max(0.8f, wanted));
+		}
+
+		return Font::get(std::max((int)std::round(size * fit), std::min(size, sizeOf(small()))), own);
 	}
 
+	inline std::shared_ptr<Font> textInPixels(const std::string& path, float pixels) { return textFont(sizeOf(pixels), path); }
+
 	// (what is not a menu does not follow the size of the menus)
-	inline std::shared_ptr<Font> uiFont(float size, const std::string& path = Font::getDefaultPath())
-	{
-		return inPixels(path, std::floor(std::floor(size * shortSide()) * Renderer::ScreenSettings::menuFontScale() / scale()));
-	}
+	inline float uiPixels(float size) { return std::floor(std::floor(size * shortSide()) * Renderer::ScreenSettings::menuFontScale() / scale()); }
+
+	inline std::shared_ptr<Font> uiFont(float size, const std::string& path = Font::getDefaultPath()) { return textInPixels(path, uiPixels(size)); }
 
 	inline std::shared_ptr<Font> smallFont() { return uiFont(TEXT_SMALL, FONT_PATH_REGULAR); }
 

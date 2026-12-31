@@ -402,7 +402,8 @@ void GameView::relayout()
 	float bar = W * 0.006f;
 	// for a screen seen from the couch: the description is a little larger than the text of the menus, and the data
 	// (labels and values) are as large as it is
-	auto readingFont = Font::get((int)std::max(UiMetrics::uiFont(UiMetrics::TEXT)->getSize() * 1.2f, UiMetrics::medium()));
+	const int reading = (int)std::max(UiMetrics::uiPixels(UiMetrics::TEXT) * 1.2f, UiMetrics::medium());
+	auto readingFont = UiMetrics::textFont(reading);
 	mDescription->setFont(readingFont);
 	mDescription->setHorizontalAlignment(ALIGN_LEFT);
 	mDescription->setVerticalAlignment(ALIGN_TOP);
@@ -442,9 +443,9 @@ void GameView::relayout()
 	const float available = (isCompact() ? H * 0.915f : play.y + play.h + H * 0.02f) - pad - y; // (their panel ends with the other one)
 	// (a label is all capitals: it needs less than a line, and is closer to its value for it)
 	const float labelLine = 0.85f, valueLine = 1.1f, gap = H * 0.012f;
-	const int reading = readingFont->getSize();
-	const float fits = rows > 0 ? ((available + gap) / rows - gap) / ((labelLine + valueLine) * Font::get(reading, FONT_PATH_CONDENSED)->getHeight()) : 1.0f;
-	auto factFont = Font::get((int)std::max(reading * std::min(0.95f, fits), std::min((float)reading, UiMetrics::small())), FONT_PATH_CONDENSED);
+	const int factSize = (int)(reading * Renderer::ScreenSettings::fontScale()); // (scaled, as the description is)
+	const float fits = rows > 0 ? ((available + gap) / rows - gap) / ((labelLine + valueLine) * UiMetrics::textFont(factSize, FONT_PATH_CONDENSED)->getHeight()) : 1.0f;
+	auto factFont = UiMetrics::textFont((int)std::max(factSize * std::min(0.95f, fits), std::min((float)factSize, UiMetrics::small())), FONT_PATH_CONDENSED);
 
 	const float labelH = factFont->getHeight() * labelLine;
 	const float valueH = factFont->getHeight() * valueLine;

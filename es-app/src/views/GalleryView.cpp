@@ -124,7 +124,7 @@ void GalleryView::relayout()
 	mTop = topSpace;
 
 	float nameH = std::max(16.0f, H * 0.045f);
-	mName->setFont(Font::get((int)(nameH * 0.7f)));
+	mName->setFont(UiMetrics::textFont((int)(nameH * 0.7f)));
 	mName->setHorizontalAlignment(ALIGN_CENTER);
 	mName->setVerticalAlignment(ALIGN_CENTER);
 	mName->setPosition(margin, H - bottomSpace + H * 0.01f);

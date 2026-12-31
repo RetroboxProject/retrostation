@@ -584,7 +584,7 @@ void HomeView::relayoutTiles(bool reuse)
 		auto text = [&](float size, float tx, float ty, float tw, float th, Alignment horizontal)
 		{
 			std::unique_ptr<TextComponent> t(new TextComponent(mWindow));
-			t->setFont(Font::get((int)std::max(8.0f, size)));
+			t->setFont(UiMetrics::textFont((int)std::max(8.0f, size)));
 			t->setHorizontalAlignment(horizontal);
 			t->setVerticalAlignment(ALIGN_CENTER);
 			t->setPosition(tx, ty);
@@ -595,7 +595,7 @@ void HomeView::relayoutTiles(bool reuse)
 		const auto words = [&](float tx, float ty, float tw, float th, Alignment horizontal)
 		{
 			auto t = text(wordSize, tx, ty, tw, th, horizontal);
-			t->setFont(UiMetrics::inPixels(FONT_PATH_CONDENSED, wordSize));
+			t->setFont(UiMetrics::textInPixels(FONT_PATH_CONDENSED, wordSize));
 			return t;
 		};
 
@@ -630,10 +630,19 @@ void HomeView::relayoutTiles(bool reuse)
 				view.mark->setPosition(headX, headY);
 
 				const float wordsX = headX + wordH + edge * 0.5f;
-				const float wordsW = UiMetrics::inPixels(FONT_PATH_CONDENSED, wordSize)->sizeText(head).x() + 1;
-				if (wordsX + wordsW <= w * 0.8f)
+				const float room = w * 0.8f - wordsX;
+				auto font = UiMetrics::textInPixels(FONT_PATH_CONDENSED, wordSize);
+				float wordsW = font->sizeText(head).x() + 1;
+				if (wordsW > room && wordsW * 0.75f <= room) // (smaller letters before leaving the words out: some themes have wide ones)
+				{
+					font = UiMetrics::inPixels(font->getPath(), std::floor(font->getSize() * 0.98f * room / wordsW));
+					wordsW = font->sizeText(head).x() + 1;
+				}
+
+				if (wordsW <= room)
 				{
 					view.small = words(wordsX, headY, wordsW, wordH, ALIGN_LEFT);
+					view.small->setFont(font);
 					view.small->setText(head);
 					view.small->setColor(0xFFFFFFFF);
 				}
@@ -795,7 +804,7 @@ void HomeView::relayoutInfo()
 	float detailH = std::max(10.0f, mSize.y() * 0.026f);
 	float top = dock.y + dock.h / 2.0f - (nameH + detailH) / 2.0f;
 
-	mInfoName->setFont(Font::get((int)(nameH * 0.78f)));
+	mInfoName->setFont(UiMetrics::textFont((int)(nameH * 0.78f)));
 	mInfoName->setHorizontalAlignment(ALIGN_LEFT);
 	mInfoName->setVerticalAlignment(ALIGN_CENTER);
 	mInfoName->setPosition(x, top);

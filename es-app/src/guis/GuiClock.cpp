@@ -31,7 +31,7 @@ GuiClock::GuiClock(Window* window, const std::function<void(const std::string&)>
 	const auto theme = ThemeData::getMenuTheme();
 	const float gap = std::round(mSize.y() * 0.025f);
 	const float arrow = UiMetrics::backButtonSide();
-	const auto font = UiMetrics::inPixels(Font::getDefaultPath(), std::round(mSize.y() * 0.1f));
+	const auto font = UiMetrics::textInPixels(Font::getDefaultPath(), std::round(mSize.y() * 0.1f));
 	const float figures = std::round(font->getHeight());
 	const float title = std::round(theme->Title.font->getHeight() * 1.4f);
 	const int parts = mOf12 ? 4 : 3;

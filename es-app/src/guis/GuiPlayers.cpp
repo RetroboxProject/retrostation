@@ -103,8 +103,8 @@ void GuiPlayers::load()
 	const float height = (mHint.getPosition().y() - UiMetrics::pageTop() - (rows + 1) * gap) / rows;
 	mSide = std::floor(std::min(UiMetrics::unit() * 0.4f, std::min(width, height)));
 
-	const auto font = UiMetrics::inPixels(FONT_PATH_CONDENSED, mSide * 0.072f);
-	mNumber.setFont(UiMetrics::inPixels(ThemeData::getMenuTheme()->Text.font->getPath(), mSide * 0.08f));
+	const auto font = UiMetrics::textInPixels(FONT_PATH_CONDENSED, mSide * 0.072f);
+	mNumber.setFont(UiMetrics::textInPixels(Font::getDefaultPath(), mSide * 0.08f));
 	mNumber.setSize(mSide * 0.19f, mSide * 0.14f);
 	mIcon.setMaxSize(mSide * 0.56f, mSide * 0.56f);
 

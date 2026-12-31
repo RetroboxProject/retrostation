@@ -31,14 +31,14 @@ AsyncNotificationComponent::AsyncNotificationComponent(Window* window, bool acti
 
 	auto theme = ThemeData::getMenuTheme();
 
-	// (the same everywhere, whatever the theme and wherever it comes up)
+	// (the same size wherever it comes up)
 	const std::shared_ptr<Font> bodyFont = UiMetrics::uiFont(UiMetrics::NOTIFICATION * UiMetrics::scale());
 
 	// Note : Don't localize this text -> It is only used to guess width calculation for the component.
 	mMinTextWidth = bodyFont->sizeText("TEXT FOR SIZE CALCULATION TEST").x();
 	mStdTextWidth = mMinTextWidth;
 
-	const std::shared_ptr<Font> titleFont = UiMetrics::inPixels(FONT_PATH_BOLD, bodyFont->getSize());
+	const std::shared_ptr<Font> titleFont = UiMetrics::inPixels(Font::boldOf(bodyFont->getPath()), bodyFont->getSize());
 
 	mLines[0] = new TextComponent(mWindow, "", titleFont, theme->TextSmall.color, ALIGN_LEFT);
 	mLines[1] = new TextComponent(mWindow, "", bodyFont, theme->Text.color, ALIGN_LEFT);

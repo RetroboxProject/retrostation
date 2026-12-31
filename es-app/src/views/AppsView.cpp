@@ -489,7 +489,7 @@ void AppsView::relayoutItems()
 		if (image.empty())
 		{
 			item.initial = std::unique_ptr<TextComponent>(new TextComponent(mWindow));
-			item.initial->setFont(Font::get((int)(side * 0.5f)));
+			item.initial->setFont(UiMetrics::textFont((int)(side * 0.5f)));
 			item.initial->setText(item.name.empty() ? "?" : item.name.substr(0, 1));
 			item.initial->setHorizontalAlignment(ALIGN_CENTER);
 			item.initial->setVerticalAlignment(ALIGN_CENTER);
