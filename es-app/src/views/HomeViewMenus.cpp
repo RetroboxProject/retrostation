@@ -6,26 +6,6 @@ void HomeView::openOptions()
 
 	auto s = new GuiSettings(mWindow, _("HOME"), "", nullptr, true);
 
-	// (the information of the game under the cursor)
-	FileData* game = mDockFocus ? nullptr : gameOfTile(mTileSelected);
-	if (ViewController::gameInfoEnabled() && game != nullptr && !AppsView::isApp(game))
-	{
-		const auto& tile = mTiles[mTileSelected];
-		const bool isContinue = tile.kind == HomeLayout::Kind::Continue;
-		// (the game of the random widget is not in the tile: it is the one Home suggested)
-		const std::string system = tile.kind == HomeLayout::Kind::RandomGame ? mRandomSystem : tile.system;
-		const std::string path = tile.kind == HomeLayout::Kind::RandomGame ? mRandomPath : tile.path;
-		s->addEntry(_("INFO"), true, [this, isContinue, system, path]
-		{
-			closeMenusThen([isContinue, system, path]
-			{
-				FileData* target = isContinue ? lastPlayedGame() : findGame(system, path);
-				if (target != nullptr)
-					ViewController::get()->showGameInfo(target);
-			});
-		}, ":/icons/information-fill.svg");
-	}
-
 	// an entry that closes its menu does it last, and does not touch what the menu owned (the entry itself) after
 	// the submenus open over this one: B in them comes back here (what they add closes this one too)
 	s->addEntry(_("ADD WIDGET"), true, [this, s] { openWidgetPicker(s); }, ":/icons/function-add-fill.svg");
