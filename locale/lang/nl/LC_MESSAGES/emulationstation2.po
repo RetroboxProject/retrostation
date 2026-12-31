@@ -6223,3 +6223,15 @@ msgstr "GEEN SPELLEN OM VOOR TE STELLEN"
 
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "DIT SPEL IS NIET BESCHIKBAAR"
+
+msgid "CUT"
+msgstr "KNIPPEN"
+
+msgid "COPY"
+msgstr "KOPIËREN"
+
+msgid "PASTE"
+msgstr "PLAKKEN"
+
+msgid "SELECT ALL THE TEXT"
+msgstr "ALLES SELECTEREN"

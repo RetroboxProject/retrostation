@@ -6251,3 +6251,15 @@ msgstr "NON HAI XOGOS QUE SUXERIR"
 
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "ESTE XOGO NON ESTÁ DISPOÑIBLE"
+
+msgid "CUT"
+msgstr "CORTAR"
+
+msgid "COPY"
+msgstr "COPIAR"
+
+msgid "PASTE"
+msgstr "PEGAR"
+
+msgid "SELECT ALL THE TEXT"
+msgstr "SELECCIONAR TODO"

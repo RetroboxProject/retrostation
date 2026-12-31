@@ -6225,3 +6225,15 @@ msgstr "AUCUN JEU À SUGGÉRER"
 
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "CE JEU N’EST PAS DISPONIBLE"
+
+msgid "CUT"
+msgstr "COUPER"
+
+msgid "COPY"
+msgstr "COPIER"
+
+msgid "PASTE"
+msgstr "COLLER"
+
+msgid "SELECT ALL THE TEXT"
+msgstr "TOUT SÉLECTIONNER"

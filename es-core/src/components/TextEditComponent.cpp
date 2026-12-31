@@ -1,9 +1,14 @@
 #include "components/TextEditComponent.h"
 
+#include "components/ButtonComponent.h"
+#include "components/ComponentGrid.h"
+#include "components/MenuComponent.h"
 #include "resources/Font.h"
 #include "utils/StringUtil.h"
 #include "LocaleES.h"
 #include "Window.h"
+
+#include <SDL_clipboard.h>
 
 #define TEXT_PADDING_HORIZ 10
 #define TEXT_PADDING_VERT 2
@@ -12,6 +17,8 @@
 #define CURSOR_REPEAT_SPEED 28 // lower is faster
 
 #define BLINKTIME	1000
+
+#define LONG_PRESS_MS 500
 
 TextEditComponent::TextEditComponent(Window* window) : GuiComponent(window),
 	mBox(window, ":/textinput_ninepatch.png"), mFocused(false), 
@@ -65,6 +72,9 @@ void TextEditComponent::onSizeChanged()
 void TextEditComponent::setValue(const std::string& val)
 {
 	mText = val;
+	mMark = mCursor;
+	mUndo.clear();
+	mRedo.clear();
 	onTextChanged();
 }
 
@@ -75,31 +85,173 @@ std::string TextEditComponent::getValue() const
 
 void TextEditComponent::textInput(const char* text)
 {
-	if (mEditing)
+	if (!mEditing)
+		return;
+
+	mCursorRepeatDir = 0;
+	if (text[0] == '\b')
 	{
-		mCursorRepeatDir = 0;
-		if (text[0] == '\b')
-		{
-			if (mCursor > 0)
-			{
-				size_t newCursor = Utils::String::prevCursor(mText, mCursor);
-				mText.erase(mText.begin() + newCursor, mText.begin() + mCursor);
-				mCursor = (unsigned int)newCursor;
-			}
-		}
-		else if (mCursor > 2 && Utils::String::isKorean(text) && Utils::String::isKorean(mText.substr(mCursor - 3, 3).c_str()))
-		{
-			Utils::String::koreanTextInput(text, mText, mCursor);
-		}
-		else {
-			mText.insert(mCursor, text);
-			size_t newCursor = Utils::String::nextCursor(mText, mCursor);
-			mCursor = (unsigned int)newCursor;
-		}
+		if (!hasSelection())
+			mMark = (unsigned int)Utils::String::prevCursor(mText, mCursor);
+
+		replaceSelection("", true);
 	}
+	else if (!hasSelection() && mCursor > 2 && Utils::String::isKorean(text) && Utils::String::isKorean(mText.substr(mCursor - 3, 3).c_str()))
+	{
+		saveStep(true);
+		Utils::String::koreanTextInput(text, mText, mCursor);
+		mMark = mCursor;
+		onTextChanged();
+		onCursorChanged();
+	}
+	else
+		replaceSelection(text, true);
+}
+
+void TextEditComponent::saveStep(bool typing)
+{
+	if (!typing || !mTyping)
+		mUndo.push_back({ mText, mCursor });
+
+	mRedo.clear();
+	mTyping = typing;
+}
+
+void TextEditComponent::goToStep(std::vector<Step>& from, std::vector<Step>& to)
+{
+	if (from.empty())
+		return;
+
+	to.push_back({ mText, mCursor });
+	mText = from.back().text;
+	mCursor = mMark = from.back().cursor;
+	from.pop_back();
+
+	mTyping = false;
+	onTextChanged();
+	onCursorChanged();
+}
+
+void TextEditComponent::replaceSelection(const std::string& text, bool typing)
+{
+	if (text.empty() && !hasSelection())
+		return;
+
+	saveStep(typing);
+
+	const size_t start = std::min(mCursor, mMark);
+	mText.replace(start, std::max(mCursor, mMark) - start, text);
+	mCursor = mMark = (unsigned int)(start + text.length());
 
 	onTextChanged();
 	onCursorChanged();
+}
+
+void TextEditComponent::selectAll()
+{
+	mMark = 0;
+	mCursor = (unsigned int)mText.length();
+	mTyping = false;
+	onCursorChanged();
+}
+
+void TextEditComponent::copy()
+{
+	if (hasSelection())
+		SDL_SetClipboardText(mText.substr(std::min(mCursor, mMark), std::max(mCursor, mMark) - std::min(mCursor, mMark)).c_str());
+}
+
+void TextEditComponent::cut()
+{
+	copy();
+	replaceSelection("");
+}
+
+void TextEditComponent::paste()
+{
+	char* clipboard = SDL_GetClipboardText();
+	std::string text = clipboard != nullptr ? clipboard : "";
+	SDL_free(clipboard);
+
+	// (a key is often copied with the end of its line)
+	text = Utils::String::replace(text, "\r", "");
+	if (!isMultiline())
+		text = Utils::String::replace(text, "\n", "");
+
+	if (!text.empty())
+		replaceSelection(text);
+}
+
+void TextEditComponent::shortcut(int key)
+{
+	switch (key)
+	{
+	case SDLK_a: selectAll(); break;
+	case SDLK_c: copy(); break;
+	case SDLK_x: cut(); break;
+	case SDLK_v: paste(); break;
+	case SDLK_z:
+		if (SDL_GetModState() & KMOD_SHIFT)
+			goToStep(mRedo, mUndo);
+		else
+			goToStep(mUndo, mRedo);
+		break;
+	}
+}
+
+// The press goes on to the window, that writes in the field; the buttons are shown if it is a long one (see update)
+bool TextEditComponent::onMouseClick(int button, bool pressed, int, int)
+{
+	if (button == 1)
+		mPressMs = pressed ? 0 : -1;
+
+	if (pressed)
+		hideActions();
+
+	return false;
+}
+
+void TextEditComponent::onMouseLeave()
+{
+	GuiComponent::onMouseLeave();
+	mPressMs = -1;
+}
+
+void TextEditComponent::showActions()
+{
+	hideActions();
+
+	std::vector<std::shared_ptr<ButtonComponent>> buttons;
+	const auto add = [this, &buttons](const std::string& label, const std::function<void()>& action)
+	{
+		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, label, label, action));
+	};
+
+	if (hasSelection())
+	{
+		add(_("CUT"), [this] { cut(); });
+		add(_("COPY"), [this] { copy(); hideActions(); });
+	}
+	if (SDL_HasClipboardText())
+		add(_("PASTE"), [this] { paste(); });
+	if (std::max(mCursor, mMark) - std::min(mCursor, mMark) < mText.length())
+		add(_("SELECT ALL THE TEXT"), [this] { selectAll(); showActions(); });
+
+	if (buttons.empty())
+		return;
+
+	mActions = makeButtonGrid(mWindow, buttons);
+	mActions->setPosition((mSize.x() - mActions->getSize().x()) / 2.0f, -mActions->getSize().y());
+	addChild(mActions.get());
+}
+
+void TextEditComponent::hideActions()
+{
+	if (mActions == nullptr)
+		return;
+
+	removeChild(mActions.get());
+	mActions.reset();
 }
 
 bool TextEditComponent::hasAnyKeyPressed()
@@ -142,6 +294,7 @@ void TextEditComponent::stopEditing()
 	SDL_StopTextInput();
 	mEditing = false;
 	mDeferTextInputStart = false;
+	hideActions();
 	updateHelpPrompts();
 }
 
@@ -167,6 +320,13 @@ bool TextEditComponent::input(InputConfig* config, Input input)
 
 	if (cursor_up || cursor_down)
 	{
+		// (from the cursor to the start or to the end)
+		if (mEditing && config->getDeviceId() == DEVICE_KEYBOARD && (SDL_GetModState() & KMOD_SHIFT))
+		{
+			setCursor(cursor_up ? 0 : std::string::npos);
+			return true;
+		}
+
 		if (mEditing)
 			stopEditing();
 
@@ -212,6 +372,13 @@ bool TextEditComponent::input(InputConfig* config, Input input)
 		} 
 		else if(config->getDeviceId() == DEVICE_KEYBOARD)
 		{
+			// (control and alt are the AltGr of some keyboards)
+			if ((SDL_GetModState() & KMOD_CTRL) && !(SDL_GetModState() & KMOD_ALT))
+			{
+				shortcut(input.id);
+				return true;
+			}
+
 			switch(input.id)
 			{
 				case SDLK_HOME:
@@ -223,12 +390,10 @@ bool TextEditComponent::input(InputConfig* config, Input input)
 					return true;
 
 				case SDLK_DELETE:
-					if(mCursor < mText.length())
-					{
-						// Fake as Backspace one char to the right
-						moveCursor(1);
-						textInput("\b");
-					}
+					if (!hasSelection())
+						mMark = (unsigned int)Utils::String::nextCursor(mText, mCursor);
+
+					replaceSelection("", true);
 					return true;
 			}
 
@@ -258,6 +423,13 @@ void TextEditComponent::update(int deltaTime)
 		mBlinkTime = 0;
 
 	updateCursorRepeat(deltaTime);
+
+	if (mPressMs >= 0 && (mPressMs += deltaTime) >= LONG_PRESS_MS)
+	{
+		mPressMs = -1;
+		showActions();
+	}
+
 	GuiComponent::update(deltaTime);
 }
 
@@ -276,7 +448,18 @@ void TextEditComponent::updateCursorRepeat(int deltaTime)
 
 void TextEditComponent::moveCursor(int amt)
 {
-	mCursor = (unsigned int)Utils::String::moveCursor(mText, mCursor, amt);
+	const bool selecting = (SDL_GetModState() & KMOD_SHIFT) != 0;
+
+	// (what was selected is left by the side it goes to)
+	if (hasSelection() && !selecting && amt != 0)
+		mCursor = amt < 0 ? std::min(mCursor, mMark) : std::max(mCursor, mMark);
+	else
+		mCursor = (unsigned int)Utils::String::moveCursor(mText, mCursor, amt);
+
+	if (!selecting)
+		mMark = mCursor;
+
+	mTyping = false;
 	onCursorChanged();
 }
 
@@ -295,15 +478,25 @@ void TextEditComponent::onTextChanged()
 	std::string wrappedText = (isMultiline() ? mFont->wrapText(mText, getTextAreaSize().x()) : mText);
 	mTextCache = std::unique_ptr<TextCache>(mFont->buildTextCache(wrappedText, 0, 0, (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | getOpacity()));
 	
-	if(mCursor > (int)mText.length())
-		mCursor = (unsigned int)mText.length();
+	mCursor = std::min(mCursor, (unsigned int)mText.length());
+	mMark = std::min(mMark, (unsigned int)mText.length());
+}
+
+Vector2f TextEditComponent::getCursorOffset(size_t pos)
+{
+	if (isMultiline())
+		return mFont->getWrappedTextCursorOffset(mText, getTextAreaSize().x(), pos);
+
+	return Vector2f(mFont->sizeText(mText.substr(0, pos)).x(), 0.0f);
 }
 
 void TextEditComponent::onCursorChanged()
 {
+	hideActions();
+
 	if(isMultiline())
 	{
-		Vector2f textSize = mFont->getWrappedTextCursorOffset(mText, getTextAreaSize().x(), mCursor); 
+		Vector2f textSize = getCursorOffset(mCursor);
 
 		if(mScrollOffset.y() + getTextAreaSize().y() < textSize.y() + mFont->getHeight()) //need to scroll down?
 		{
@@ -313,7 +506,7 @@ void TextEditComponent::onCursorChanged()
 			mScrollOffset[1] = textSize.y();
 		}
 	}else{
-		Vector2f cursorPos = mFont->sizeText(mText.substr(0, mCursor));
+		Vector2f cursorPos = getCursorOffset(mCursor);
 
 		if(mScrollOffset.x() + getTextAreaSize().x() < cursorPos.x())
 		{
@@ -333,7 +526,8 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 	if (!Renderer::isVisibleOnScreen(rect))
 		return;
 
-	renderChildren(trans);
+	const Transform4x4f fieldTrans = trans;
+	mBox.render(trans);
 
 	// text + cursor rendering
 	// offset into our "text area" (padding)
@@ -347,6 +541,9 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 	trans.translate(Vector3f(-mScrollOffset.x(), -mScrollOffset.y(), 0));
 	Renderer::setMatrix(trans);
 
+	if (hasSelection())
+		renderSelection();
+
 	if(mTextCache)
 	{
 		mFont->renderTextCache(mTextCache.get());
@@ -358,16 +555,7 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 	// draw cursor
 	//if(mEditing)
 	{
-		Vector2f cursorPos;
-		if(isMultiline())
-		{
-			cursorPos = mFont->getWrappedTextCursorOffset(mText, getTextAreaSize().x(), mCursor);
-		}
-		else
-		{
-			cursorPos = mFont->sizeText(mText.substr(0, mCursor));
-			cursorPos[1] = 0;
-		}
+		const Vector2f cursorPos = getCursorOffset(mCursor);
 
 		if (!mEditing || mBlinkTime < BLINKTIME / 2 || mCursorRepeatDir != 0)
 		{
@@ -379,6 +567,33 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 
 			Renderer::drawRect(cursorPos.x(), cursorPos.y() + (mFont->getHeight() - cursorHeight) / 2, 2.0f, cursorHeight, cursorColor, cursorColor); // 0x000000FF
 		}
+	}
+
+	if (mActions != nullptr)
+	{
+		// (as wide as the field at least: it covers the title of the window)
+		const float width = std::max(mSize.x(), mActions->getSize().x());
+		const float height = mActions->getSize().y();
+
+		Renderer::setMatrix(fieldTrans);
+		Renderer::drawRoundRect((mSize.x() - width) / 2.0f, -height, width, height, height * 0.2f, ThemeData::getMenuTheme()->getPageEdgeColor() | 0xFF);
+		mActions->render(fieldTrans);
+	}
+}
+
+// Under the text: from one end to the other, and the whole width of the lines between them
+void TextEditComponent::renderSelection()
+{
+	const Vector2f start = getCursorOffset(std::min(mCursor, mMark));
+	const Vector2f end = getCursorOffset(std::max(mCursor, mMark));
+	const unsigned int color = (ThemeData::getMenuTheme()->Text.color & 0xFFFFFF00) | (unsigned int)(getOpacity() * 0.3f);
+	const float height = mFont->getHeight();
+
+	for (float y = start.y(); y <= end.y(); y += height)
+	{
+		const float left = y == start.y() ? start.x() : 0.0f;
+		const float right = y == end.y() ? end.x() : getTextAreaSize().x();
+		Renderer::drawRect(left, y, right - left, height, color, color);
 	}
 }
 

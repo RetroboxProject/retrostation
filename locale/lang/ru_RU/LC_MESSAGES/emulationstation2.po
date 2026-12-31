@@ -7231,3 +7231,15 @@ msgstr "НЕТ ИГР ДЛЯ ПРЕДЛОЖЕНИЯ"
 
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "ЭТА ИГРА НЕДОСТУПНА"
+
+msgid "CUT"
+msgstr "ВЫРЕЗАТЬ"
+
+msgid "COPY"
+msgstr "КОПИРОВАТЬ"
+
+msgid "PASTE"
+msgstr "ВСТАВИТЬ"
+
+msgid "SELECT ALL THE TEXT"
+msgstr "ВЫБРАТЬ ВСЁ"
