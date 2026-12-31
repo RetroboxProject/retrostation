@@ -206,8 +206,9 @@ public:
 		// That color a step (of the whole range of light) apart: lighter, or darker if the menus are light
 		unsigned int getSteppedPageColor(float step) const;
 
-		// The one of the title and the help of those menus, a 7 % darker, and the one of the names of their groups, almost a 5 %
-		unsigned int getPageEdgeColor() const { return darkerPageColor(18); }
+		// The one of the title and the help of those menus, a 7 % darker (12 % if they are light), and the one of the names of their
+		// groups, almost a 5 %
+		unsigned int getPageEdgeColor() const { return darkerPageColor(isLight() ? 31 : 18); }
 		unsigned int getPageGroupColor() const { return darkerPageColor(12); }
 
 		// The color of the panels of the main screens: the same, as see-through as the theme has its menus
