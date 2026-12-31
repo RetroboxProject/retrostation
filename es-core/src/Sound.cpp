@@ -5,6 +5,7 @@
 #include "Settings.h"
 #include "ThemeData.h"
 #include "resources/ResourceManager.h"
+#include "utils/FileSystemUtil.h"
 
 std::map< std::string, std::shared_ptr<Sound> > Sound::sMap;
 
@@ -34,6 +35,35 @@ unsigned int Sound::navigations()
 	return sNavigations;
 }
 
+// The sound that the theme has for a move, if it has one: the themes give their lists one for when they move, and their views
+// sounds by name
+static std::string themeSound(Sound::Nav sound)
+{
+	struct Source { const char* view; const char* element; const char* type; const char* property; };
+	static const Source sources[] = { // (in the order of Sound::Nav)
+		{ "system", "systemcarousel", "carousel", "scrollSound" }, { "basic", "quicksysselect", "sound", "path" }, { "basic", "menuOpen", "sound", "path" },
+		{ "basic", "back", "sound", "path" }, { "basic", "gamelist", "textlist", "scrollSound" }, { "basic", "favorite", "sound", "path" },
+		{ "basic", "launch", "sound", "path" } };
+
+	const ThemeData* theme = ThemeData::getDefaultTheme();
+	if (theme == nullptr)
+		return "";
+
+	const Source& source = sources[(int)sound];
+	for (const char* view : { source.view, "detailed" })
+	{
+		const ThemeData::ThemeElement* elem = theme->getElement(view, source.element, source.type);
+		if (elem != nullptr && elem->has(source.property))
+		{
+			const std::string path = elem->get<std::string>(source.property);
+			if (Utils::FileSystem::exists(path))
+				return path;
+		}
+	}
+
+	return "";
+}
+
 void Sound::navigation(Nav sound)
 {
 	sNavigations++;
@@ -41,7 +71,8 @@ void Sound::navigation(Nav sound)
 	static const char* const files[] = { ":/sounds/systembrowse.wav", ":/sounds/quicksysselect.wav", ":/sounds/select.wav", ":/sounds/back.wav",
 		":/sounds/scroll.wav", ":/sounds/favorite.wav", ":/sounds/launch.wav" };
 
-	Sound::get(files[(int)sound])->play();
+	const std::string themed = themeSound(sound);
+	Sound::get(themed.empty() ? files[(int)sound] : themed)->play();
 }
 
 std::shared_ptr<Sound> Sound::getFromTheme(const std::shared_ptr<ThemeData>& theme, const std::string& view, const std::string& element)
