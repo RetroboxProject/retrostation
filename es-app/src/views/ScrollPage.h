@@ -28,6 +28,7 @@ public:
 protected:
 	ScrollPage(Window* window, const std::string& title);
 
+	void renderBackdrop(const Transform4x4f& trans) override;
 	void updatePage(int deltaTime) override;
 
 	virtual void move(int dx, int dy) = 0;

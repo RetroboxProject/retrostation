@@ -2,6 +2,8 @@
 
 #include "InputConfig.h"
 #include "Window.h"
+#include "renderers/Renderer.h"
+#include "views/Palette.h"
 
 #include <algorithm>
 #include <cmath>
@@ -9,6 +11,15 @@
 ScrollPage::ScrollPage(Window* window, const std::string& title) : PageView(window, title, Kind::SECTION), mScrollbar(window), mOKButton("OK")
 {
 	addChild(&mScrollbar);
+	mPageHeader->setOverPicture(true);
+}
+
+// As behind a menu in a window: the theme's fade, over the color that contrasts with its text
+void ScrollPage::renderBackdrop(const Transform4x4f& trans)
+{
+	Renderer::setMatrix(trans);
+	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::BACKGROUND.of(lightScheme()));
+	mWindow->renderMenuFade(trans);
 }
 
 void ScrollPage::onShow()

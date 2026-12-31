@@ -3,7 +3,6 @@
 
 #include "guis/GuiMenu.h"
 #include "guis/GuiSettings.h"
-#include "views/Palette.h"
 #include "views/MainTabs.h"
 #include "UiMetrics.h"
 #include "views/ViewController.h"
@@ -76,15 +75,6 @@ static const int TOP_STEPS[] = { 5, 10, 25, 50, 100 };
 StatsView::StatsView(Window* window)
 	: ScrollPage(window, _("STATISTICS")), mFilter(0), mTop(5), mScrolling(false), mAreaY(0), mAreaH(0), mContentH(0), mLine(0)
 {
-	mPageHeader->setOverPicture(true);
-}
-
-// As behind a menu in a window: the theme's fade, over the color that contrasts with its text
-void StatsView::renderBackdrop(const Transform4x4f& trans)
-{
-	Renderer::setMatrix(trans);
-	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::BACKGROUND.of(lightScheme()));
-	mWindow->renderMenuFade(trans);
 }
 
 // What was played may have changed since it was last shown
