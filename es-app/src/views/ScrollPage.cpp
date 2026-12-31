@@ -1,6 +1,7 @@
 #include "views/ScrollPage.h"
 
 #include "InputConfig.h"
+#include "ThemeData.h"
 #include "Window.h"
 #include "renderers/Renderer.h"
 #include "views/Palette.h"
@@ -19,7 +20,10 @@ void ScrollPage::renderBackdrop(const Transform4x4f& trans)
 {
 	Renderer::setMatrix(trans);
 	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::BACKGROUND.of(lightScheme()));
-	mWindow->renderMenuFade(trans);
+
+	// (the default fade would only turn a light color gray)
+	if (!lightScheme() || ThemeData::getMenuTheme()->Background.fadePath != MenuBackground::DEFAULT_FADE)
+		mWindow->renderMenuFade(trans);
 }
 
 void ScrollPage::onShow()

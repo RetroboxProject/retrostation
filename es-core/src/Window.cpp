@@ -48,7 +48,7 @@ Window::Window() : mNormalizeNextUpdate(false), mFrameTimeElapsed(0), mFrameCoun
 
 	mHelp = new HelpComponent(this);
 	mBackgroundOverlay = new ImageComponent(this);
-	mBackgroundOverlay->setImage(":/scroll_gradient.png"); 
+	mBackgroundOverlay->setImage(MenuBackground::DEFAULT_FADE);
 
 	mSplash = nullptr;
 	mLastShowCursor = -2;
@@ -150,7 +150,7 @@ bool Window::init(bool initRenderer, bool initInputManager)
 		mDefaultFonts.push_back(Font::get(FONT_SIZE_MINI));
 	}
 
-	mBackgroundOverlay->setImage(":/scroll_gradient.png");
+	mBackgroundOverlay->setImage(MenuBackground::DEFAULT_FADE);
 	mBackgroundOverlay->setResize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	if (mClock == nullptr)
