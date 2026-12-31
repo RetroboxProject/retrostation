@@ -140,6 +140,7 @@ float uiRadius();
 // The top and the bottom of Home and Game fade to white over a light background, and to black over any other: drawn over the background and under everything else
 void drawEdgeFades(float width, float height, bool light);
 void drawOutline(float x, float y, float w, float h, unsigned int color, float line = -1, float radius = -1);
+float outlineReach(); // how far outside of the shape the one with the default line goes
 
 // A soft shadow around a panel that is lit from above, so it falls a little below it: `reach` is how far it spreads at the sides
 // (half of that above, and once and a half below) and `strength` (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.

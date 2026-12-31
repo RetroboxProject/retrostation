@@ -242,6 +242,17 @@ float cursorPulse()
 	return 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 }
 
+// The thin rings at each side of the main one of an outline
+static float outlineHalo(float line)
+{
+	return std::max(1.5f, line * 0.4f);
+}
+
+float outlineReach()
+{
+	return uiLine() + 2.0f * outlineHalo(uiLine()) + 0.5f;
+}
+
 // The ring of the cursor, around the shape without covering it, in two tones: the color given, between two thin
 // rings of the opposite one, so it is seen over anything, light or dark (a picture, a panel, the page). It breathes between the color and a
 // dimmer shade of it.
@@ -261,7 +272,7 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 	// the opposite of the color: dark for a light one, light for a dark one
 	const float luminance = (0.299f * (color >> 24 & 0xFF) + 0.587f * (color >> 16 & 0xFF) + 0.114f * (color >> 8 & 0xFF)) / 255.0f;
 	const unsigned int contrast = (luminance < 0.5f ? 0xFFFFFF00 : 0x00000000) | (color & 0xFF);
-	const float halo = std::max(1.5f, line * 0.4f);
+	const float halo = outlineHalo(line);
 
 	// the main ring is `line` thick, with a thin one on each side; all of it is outside of the shape, which is
 	// not covered. Each edge takes a pixel to fade into what is next to it, so the curves have no steps

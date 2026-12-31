@@ -136,13 +136,12 @@ AppsView::AppsView(Window* window)
 // ---------------------------------------------------------------------------------------------
 // geometry
 
-// The area under the row of chips and over the help bar
+// The whole band between the header (under its line) and the help
 Renderer::Rect AppsView::viewport() const
 {
-	int top = (int)viewTop();
-	int bottom = (int)(mSize.y() - UiMetrics::pageBottom());
-	int margin = (int)UiMetrics::pageMargin();
-	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)mSize.y() - top - bottom));
+	const int top = (int)(UiMetrics::pageTop() + uiLine());
+	const int margin = (int)UiMetrics::pageMargin();
+	return Renderer::Rect(margin, top, std::max(1, (int)mSize.x() - 2 * margin), std::max(1, (int)UiMetrics::pageBottom() - top));
 }
 
 // How many apps are in a row: what the options say, or as many as fit
@@ -809,7 +808,8 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		Renderer::setMatrix(cellTrans);
 
 		const bool selected = i == mSelected;
-		const float inset = size.y() * 0.04f;
+		// (inside its cell by no less than what the cursor goes out: it is seen whole in the first and the last rows)
+		const float inset = std::max(size.y() * 0.04f, std::ceil(outlineReach()));
 
 		drawCard(inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, pagePanelColor(selected ? 1.7f : 1.0f));
 
