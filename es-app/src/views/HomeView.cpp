@@ -73,11 +73,19 @@ Renderer::Rect HomeView::dockRect() const
 	return Renderer::Rect((int)((mSize.x() - w) / 2), (int)(mSize.y() * 0.934f - h), (int)w, (int)h);
 }
 
-// The icon of what is open leads the dock only while there is one: without it the dock has a cell less and
-// the others take its place
-int HomeView::firstDock() const
+bool HomeView::dockShown(int index) const
 {
-	return GameSession::isActive() ? DOCK_NOW_PLAYING : DOCK_NOW_PLAYING + 1;
+	return index == DOCK_NOW_PLAYING ? GameSession::isActive() : index != DOCK_APPS || mHasApps;
+}
+
+int HomeView::dockSlot(int index) const
+{
+	int slot = 0;
+	for (int i = 0; i < index; i++)
+		if (dockShown(i))
+			slot++;
+
+	return slot;
 }
 
 int HomeView::dockAt(int x, int y) const
@@ -90,8 +98,12 @@ int HomeView::dockAt(int x, int y) const
 	if (x < dock.x || x >= dock.x + dock.w || y < dock.y || y >= dock.y + dock.h)
 		return -1;
 
-	// (what is on the screen are the slots: the icon that is missing shifts the ones that follow it)
-	return firstDock() + std::min(dockCount() - 1, (x - dock.x) * dockCount() / dock.w);
+	const int slot = std::min(dockCount() - 1, (x - dock.x) * dockCount() / dock.w);
+	int index = 0;
+	while (!dockShown(index) || dockSlot(index) != slot)
+		index++;
+
+	return index;
 }
 
 float HomeView::cellSize() const
@@ -261,6 +273,7 @@ void HomeView::reload()
 void HomeView::relayout()
 {
 	mViewport = Renderer::Rect(0, 0, 0, 0);
+	mHasApps = Library::pending() || AppsView::hasApps(); // (not known yet: the icon does not come and go at every start)
 	auto theme = ThemeData::getMenuTheme();
 
 	float y = UiMetrics::titleTop();
@@ -355,7 +368,7 @@ void HomeView::relayoutDock()
 		mDockIcon[i]->setImage(!path.empty() ? path : quit ? ":/icons/retrobox-log-out.svg" : defaults[i]);
 		mDockIcon[i]->setMaxSize(side, side);
 		mDockIcon[i]->setOrigin(0.5f, 0.5f);
-		// (the icon that is not there, when nothing is open, is left out of the dock: it is not drawn)
+		// (the ones that are not there are not drawn)
 		mDockIcon[i]->setPosition(dock.x + (dockSlot(i) + 0.5f) * cell, dock.y + dock.h / 2.0f);
 	}
 }
@@ -1042,7 +1055,14 @@ void HomeView::move(int dx, int dy)
 	if (mDockFocus)
 	{
 		if (dx != 0)
-			mDock = std::min(std::max(mDock + dx, firstDock()), (int)DOCK_COUNT - 1);
+		{
+			int next = mDock + dx;
+			while (next >= 0 && next < DOCK_COUNT && !dockShown(next))
+				next += dx;
+
+			if (next >= 0 && next < DOCK_COUNT)
+				mDock = next;
+		}
 		else if (dy < 0)
 			mDockFocus = false;
 		return;
@@ -1269,7 +1289,8 @@ void HomeView::update(int deltaTime)
 
 	const float grow = sectionTransitionStyle() == "instant" ? 1.0f : deltaTime / 140.0f;
 	mPulseTime += deltaTime * 0.001f;
-	mDock = std::max(mDock, firstDock()); // (what was open may have closed with the cursor on its icon)
+	while (!dockShown(mDock)) // (what was open may have closed with the cursor on its icon)
+		mDock++;
 	for (int i = 0; i < DOCK_COUNT; i++)
 	{
 		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);

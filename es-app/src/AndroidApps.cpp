@@ -267,8 +267,9 @@ namespace AndroidApps
 			return;
 
 		// icons were made, or the apps are not the same: what shows them draws them again
+		const bool changed = current != sVersion;
 		refresh();
-		HomeView::invalidate(false);
+		HomeView::invalidate(changed);
 		AppsView::invalidate();
 	}
 
@@ -337,6 +338,13 @@ namespace AndroidApps
 				return entry.first;
 
 		return "";
+	}
+
+	bool isSystemTool(const FileData* file)
+	{
+		const std::string component = componentOf(file);
+		const std::string package = component.substr(0, component.find('/'));
+		return package == "com.android.settings" || package == "org.switchroot.rebooter";
 	}
 
 	bool launch(const FileData* file)

@@ -90,11 +90,11 @@ private:
 	// the dock and the icon of what is open
 	float dockHeight() const;
 	Renderer::Rect dockRect() const;
-	// how many icons the dock has, and where each one is: the one of what is open leads it only while there
-	// is one, and the others take its place when it is not there (the slot of the hidden one is off the dock)
-	int firstDock() const;
-	int dockCount() const { return DOCK_COUNT - firstDock(); }
-	int dockSlot(int index) const { return index - firstDock(); }
+	// the icon of what is open is there only while there is one, and the one of the apps only if there are apps: the others take
+	// their place (the slot of an icon is how many there are before it)
+	bool dockShown(int index) const;
+	int dockSlot(int index) const;
+	int dockCount() const { return dockSlot(DOCK_COUNT); }
 	int dockAt(int x, int y) const;
 	// a press on an icon shows the cursor of the keyboard and the pad, as if it was chosen with them
 	bool dockSelected(int index) const { return (mDockFocus && index == mDock) || index == mDockPressed; }
@@ -274,6 +274,7 @@ private:
 	float trashEdge() const;                    // where its zone ends (a tile whose middle is before this goes to the bin)
 	void renderTrash(const Transform4x4f& trans);
 	// feedback of the pointer: the icon under the mouse, the one that is pressed, and how light each one is (it eases to its target)
+	bool mHasApps = true;
 	int mDockHover = -1;
 	int mDockPressed = -1;
 	float mDockLight[DOCK_COUNT] = {};

@@ -49,6 +49,9 @@ public:
 	// Every app, by name
 	static std::vector<FileData*> apps();
 
+	// There is some (on Android the settings and the rebooter of Switchroot do not count: they are always there)
+	static bool hasApps();
+
 protected:
 	void renderPage(const Transform4x4f& trans) override;
 	void updatePage(int deltaTime) override;
