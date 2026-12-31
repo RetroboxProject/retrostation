@@ -33,9 +33,9 @@ public:
 	// be before the views are made.
 	static void reserveTop();
 
-	// The strip of the bar of Android over the library, in the color of the theme of Android
-	void renderStrip(const Transform4x4f& parentTrans);
-	void setOverStrip(bool over) { mOverStrip = over; }
+	// What is under the bar of Android, in the color chosen for it. In automatic it is the one of the menus, and only `overLibrary`:
+	// the bar is transparent over the other screens
+	static void renderStrip(const Transform4x4f& parentTrans, bool overLibrary = false);
 
 private:
 	void layout();
@@ -62,11 +62,9 @@ private:
 	std::string mLastClock;
 	std::string mLastMeridiem;
 	std::string mLastBattery;
-	// Android: what is at the top (0 the indicators of the frontend, 1 nothing, 2 the bar of Android made transparent, with the controllers small under it)
+	// Android: what is at the top (0 the indicators of the frontend, 1 nothing, 2 the bar of Android, with the controllers small under it)
 	int mMode = 0;
 	static int sAppliedKey; // what the bar of Android (there is only one) was last set for
-	bool mAndroidDark = true; // the theme of Android
-	bool mOverStrip = false; // the strip is what is seen under the bar of Android
 };
 
 #endif // ES_APP_VIEWS_STATUS_BAR_H

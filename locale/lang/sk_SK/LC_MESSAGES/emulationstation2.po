@@ -3839,9 +3839,6 @@ msgstr "Klávesnica na obrazovke"
 msgid "INDICATORS"
 msgstr ""
 
-msgid "TRANSPARENT BAR OF ANDROID"
-msgstr ""
-
 msgid "TOP OF THE SCREEN"
 msgstr ""
 
@@ -6171,6 +6168,24 @@ msgid "Home shows the game that is open, to go back to it. It needs the permissi
 msgstr ""
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
+msgstr ""
+
+msgid "NOTIFICATION BAR OF ANDROID"
+msgstr ""
+
+msgid "COLOR OF THE NOTIFICATION BAR"
+msgstr ""
+
+msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
+msgstr ""
+
+msgid "LIGHT"
+msgstr ""
+
+msgid "DARK"
+msgstr ""
+
+msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
 msgstr ""
 
 msgid "MENUS, HELP AND NOTIFICATIONS"

@@ -138,16 +138,13 @@ void StatusBar::update(int deltaTime)
 		mLayoutKey = -1;
 	}
 
-	// what is at the top: the indicators, nothing or (Android) its bar, transparent
+	// what is at the top: the indicators, nothing or (Android) its bar
 	{
 		const int mode = topMode();
 #ifdef __ANDROID__
-		// the bar of Android is shown (transparent) or hidden to match. Its icons are read over its strip, that only the library
-		// has, or over the screen
-		if (mode == 2 && mElapsed >= 1000)
-			mAndroidDark = AndroidBridge::darkTheme();
-
-		const bool darkIcons = mOverStrip ? !mAndroidDark : light;
+		// the bar of Android is shown or hidden to match. Its icons are read over the color chosen for it, or over the screen
+		const std::string color = Settings::getInstance()->getString("AndroidBarColor");
+		const bool darkIcons = color.empty() ? light : color == "light";
 		const int key = mode | (darkIcons ? 4 : 0);
 		if (key != sAppliedKey && AndroidBridge::statusBar(mode == 2, darkIcons) >= 0) // (not ready yet: it is asked again)
 			sAppliedKey = key;
@@ -302,10 +299,15 @@ void StatusBar::layout()
 	}
 }
 
-void StatusBar::renderStrip(const Transform4x4f& parentTrans)
+void StatusBar::renderStrip(const Transform4x4f& parentTrans, bool overLibrary)
 {
+	const std::string chosen = Settings::getInstance()->getString("AndroidBarColor");
+	if (Renderer::getTopInset() <= 0 || (chosen.empty() && !overLibrary))
+		return;
+
+	const unsigned int color = chosen == "light" ? 0xF0F0F0FF : chosen == "dark" ? 0x000000FF : ThemeData::getMenuTheme()->getPageEdgeColor() | 0xFF;
 	Renderer::setMatrix(parentTrans);
-	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getTopInset(), mAndroidDark ? 0x000000FF : 0xF0F0F0FF);
+	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getTopInset(), color);
 }
 
 void StatusBar::render(const Transform4x4f& parentTrans)

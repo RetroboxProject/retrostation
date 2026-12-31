@@ -126,10 +126,11 @@ ViewController::ViewController(Window* window)
 		if (mStatusBar == nullptr) // (here: a page of the menus may be in front when it has to be made again)
 			mStatusBar.reset(new StatusBar(mWindow));
 
-		mStatusBar->setOverStrip(mTab == TAB_LIBRARY && !mWindow->isPageInFront());
 		mStatusBar->update(deltaTime);
 	});
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
+		if (homeEnabled())
+			StatusBar::renderStrip(transform);
 		if (GuiSideMenu::isOpen())
 			return true;
 		if (!homeEnabled())
@@ -2063,8 +2064,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 		}
 	}
 
-	if (mStatusBar != nullptr && Renderer::getTopInset() > 0)
-		mStatusBar->renderStrip(parentTrans);
+	StatusBar::renderStrip(parentTrans, true);
 }
 
 // Between two sections only those two are drawn (the one that is between Home and the Game view is not):
@@ -2118,6 +2118,7 @@ void ViewController::render(const Transform4x4f& parentTrans)
 		// Menus pushed over this view are drawn later by Window, which renders the status line on top of them.
 		// The library has no clock or system indicators; Home and the other tabs do.
 		const bool indicators = mTab != TAB_LIBRARY;
+		StatusBar::renderStrip(parentTrans);
 		mStatusBar->render(parentTrans, indicators);
 	}
 

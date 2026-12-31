@@ -113,11 +113,6 @@ void Window::removeGui(GuiComponent* gui)
 	}
 }
 
-bool Window::isPageInFront()
-{
-	return std::any_of(mGuiStack.cbegin(), mGuiStack.cend(), [](const GuiComponent* gui) { return gui->isPage(); });
-}
-
 GuiComponent* Window::peekGui()
 {
 	if(mGuiStack.size() == 0)

@@ -3907,9 +3907,6 @@ msgstr "PANTAILAKO TEKLATUA"
 msgid "INDICATORS"
 msgstr "ADIERAZLEAK"
 
-msgid "TRANSPARENT BAR OF ANDROID"
-msgstr "ANDROIDEN BARRA GARDENA"
-
 msgid "TOP OF THE SCREEN"
 msgstr "PANTAILAREN GOIALDEA"
 
@@ -3917,7 +3914,7 @@ msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
 msgstr "GOIAN EZ DA EZER ERAKUSTEN: AUKERA HAU EZ DA APLIKATZEN"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "ANDROIDEN BARRAK BERE ADIERAZLEAK ERAKUSTEN DITU: AUKERA HAU EZ DA APLIKATZEN"
 "ANDROIDEN BARRAK BERE ADIERAZLEAK ERAKUSTEN DITU: AUKERA HAU EZ DA APLIKATZEN"
 
 msgid "SHOW CLOCK"
@@ -6592,6 +6589,24 @@ msgstr "Home-k irekita dagoen jokoa erakusten du, bertara itzultzeko. Irekita da
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Ez da irekita dagoen jokoa detektatzen: irekita dagoena ikusteko baimena falta da. Baimenak eta karpetak atalean dago"
+
+msgid "NOTIFICATION BAR OF ANDROID"
+msgstr "ANDROIDEN JAKINARAZPEN-BARRA"
+
+msgid "COLOR OF THE NOTIFICATION BAR"
+msgstr "JAKINARAZPEN-BARRAREN KOLOREA"
+
+msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
+msgstr "Automatikoan gaiaren menuen kolorea du, eta Home gainean gardena da."
+
+msgid "LIGHT"
+msgstr "ARGIA"
+
+msgid "DARK"
+msgstr "ILUNA"
+
+msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
+msgstr "AUKERA HAU ANDROIDEN JAKINARAZPEN-BARRARAKO BAKARRIK DA"
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENUAK, LAGUNTZA ETA JAKINARAZPENAK"

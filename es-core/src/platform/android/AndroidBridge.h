@@ -81,9 +81,6 @@ namespace AndroidBridge
 	// mode the frontend always had). Returns its height in pixels, or -1 when the bridge is not ready.
 	int statusBar(bool visible, bool darkIcons);
 
-	// Whether Android has its dark theme on
-	bool darkTheme();
-
 	// How strong the signal of the network in use is (Wi-Fi or mobile data), 0 to 100, or one of these
 	const int NETWORK_NONE = -1;
 	const int NETWORK_WIRED = -2;

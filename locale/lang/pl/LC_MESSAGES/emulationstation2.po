@@ -3895,9 +3895,6 @@ msgstr "KLAWIATURA EKRANOWA"
 msgid "INDICATORS"
 msgstr "WSKAŹNIKI"
 
-msgid "TRANSPARENT BAR OF ANDROID"
-msgstr "PRZEZROCZYSTY PASEK ANDROIDA"
-
 msgid "TOP OF THE SCREEN"
 msgstr "GÓRA EKRANU"
 
@@ -6570,6 +6567,24 @@ msgstr "Home pokazuje otwartą grę, aby można było do niej wrócić. Wymaga u
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Otwarta gra nie jest wykrywana: brakuje uprawnienia do podglądu otwartych aplikacji. Jest w Uprawnienia i foldery"
+
+msgid "NOTIFICATION BAR OF ANDROID"
+msgstr "PASEK POWIADOMIEŃ ANDROIDA"
+
+msgid "COLOR OF THE NOTIFICATION BAR"
+msgstr "KOLOR PASKA POWIADOMIEŃ"
+
+msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
+msgstr "W trybie automatycznym ma kolor menu motywu, a nad Home jest przezroczysty."
+
+msgid "LIGHT"
+msgstr "JASNY"
+
+msgid "DARK"
+msgstr "CIEMNY"
+
+msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
+msgstr "TA OPCJA DOTYCZY TYLKO PASKA POWIADOMIEŃ ANDROIDA"
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENU, POMOC I POWIADOMIENIA"

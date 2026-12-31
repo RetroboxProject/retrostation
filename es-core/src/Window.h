@@ -57,7 +57,6 @@ public:
 	void displayNotificationMessage(std::string message, int duration = -1, const std::string& image = "");
 	void removeGui(GuiComponent* gui);
 	GuiComponent* peekGui();
-	bool isPageInFront(); // a page of the menus is what is seen, with a dialog over it or not
 	inline int getGuiStackSize() { return (int)mGuiStack.size(); }
 
 	void textInput(const char* text);

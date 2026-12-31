@@ -3919,9 +3919,6 @@ msgstr "ON-SCREEN TOETSENBORD"
 msgid "INDICATORS"
 msgstr "INDICATOREN"
 
-msgid "TRANSPARENT BAR OF ANDROID"
-msgstr "TRANSPARANTE BALK VAN ANDROID"
-
 msgid "TOP OF THE SCREEN"
 msgstr "BOVENKANT VAN HET SCHERM"
 
@@ -3929,7 +3926,7 @@ msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
 msgstr "BOVENAAN WORDT NIETS GETOOND: DEZE OPTIE IS NIET VAN TOEPASSING"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "DE BALK VAN ANDROID TOONT ZIJN EIGEN INDICATOREN: DEZE OPTIE IS NIET VAN TOEPASSING"
 "DE BALK VAN ANDROID TOONT ZIJN EIGEN INDICATOREN: DEZE OPTIE IS NIET VAN "
 "TOEPASSING"
 
@@ -6271,6 +6268,24 @@ msgstr "Home toont het spel dat open is, om ernaar terug te keren. De toestemmin
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Het open spel wordt niet gedetecteerd: de toestemming om te zien wat er open is ontbreekt. Die staat in Machtigingen en mappen"
+
+msgid "NOTIFICATION BAR OF ANDROID"
+msgstr "MELDINGENBALK VAN ANDROID"
+
+msgid "COLOR OF THE NOTIFICATION BAR"
+msgstr "KLEUR VAN DE MELDINGENBALK"
+
+msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
+msgstr "Automatisch heeft hij de kleur van de menu's van het thema en is hij boven Home transparant."
+
+msgid "LIGHT"
+msgstr "LICHT"
+
+msgid "DARK"
+msgstr "DONKER"
+
+msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
+msgstr "DEZE OPTIE IS ALLEEN VOOR DE MELDINGENBALK VAN ANDROID"
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENU'S, HULP EN MELDINGEN"

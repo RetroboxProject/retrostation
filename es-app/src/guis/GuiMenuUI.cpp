@@ -810,7 +810,7 @@ void GuiMenu::addMenuSettings(GuiSettings* s)
 }
 
 // What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the
-// network, the battery), nothing, or (Android) the bar of the system made transparent, with the controllers small under it.
+// network, the battery), nothing, or (Android) the bar of the system, with the controllers small under it.
 // The clock and the battery are of the indicators: with the other two the rows say so when they are used. Without Home there is
 // no such bar: the clock and the battery are the ones of the lists
 void GuiMenu::addIndicatorSettings(GuiSettings* s)
@@ -820,7 +820,7 @@ void GuiMenu::addIndicatorSettings(GuiSettings* s)
 	std::shared_ptr<OptionListComponent<std::string>> top;
 	std::vector<std::pair<std::string, std::string>> tops = { { _("INDICATORS"), "indicators" }, { _("NOTHING"), "none" } };
 #ifdef __ANDROID__
-	tops.push_back(std::make_pair(_("TRANSPARENT BAR OF ANDROID"), std::string("system")));
+	tops.push_back(std::make_pair(_("NOTIFICATION BAR OF ANDROID"), std::string("system")));
 #endif
 	// (the bar of Android takes its strip from the screen: everything is laid out again)
 	const std::string before = Settings::getInstance()->getString("TopBarMode");
@@ -832,6 +832,19 @@ void GuiMenu::addIndicatorSettings(GuiSettings* s)
 		});
 
 	Window* window = mWindow;
+#ifdef __ANDROID__
+	if (top != nullptr)
+		s->addOptionList(_("COLOR OF THE NOTIFICATION BAR"), _("In automatic it has the color of the menus of the theme, and over Home it is transparent."),
+			{ { _("AUTO"), "" },{ _("LIGHT"), "light" },{ _("DARK"), "dark" } }, "AndroidBarColor", true, nullptr)->setBlocked([window, top]
+		{
+			if (top->getSelected() == "system")
+				return false;
+
+			window->displayNotificationMessage(_("THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"));
+			return true;
+		});
+#endif
+
 	const std::function<bool()> onlyIndicators = [window, top]
 	{
 		if (top == nullptr || top->getSelected() == "indicators")

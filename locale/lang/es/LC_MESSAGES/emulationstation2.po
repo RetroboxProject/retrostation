@@ -3908,9 +3908,6 @@ msgstr "TECLADO EN PANTALLA"
 msgid "INDICATORS"
 msgstr "INDICADORES"
 
-msgid "TRANSPARENT BAR OF ANDROID"
-msgstr "BARRA TRANSPARENTE DE ANDROID"
-
 msgid "TOP OF THE SCREEN"
 msgstr "PARTE DE ARRIBA DE LA PANTALLA"
 
@@ -3918,7 +3915,7 @@ msgid "NOTHING IS SHOWN AT THE TOP: THIS OPTION DOES NOT APPLY"
 msgstr "ARRIBA NO SE MUESTRA NADA: ESTA OPCIÓN NO SE APLICA"
 
 msgid "THE BAR OF ANDROID SHOWS ITS OWN INDICATORS: THIS OPTION DOES NOT APPLY"
-msgstr ""
+msgstr "LA BARRA DE ANDROID MUESTRA SUS PROPIOS INDICADORES: ESTA OPCIÓN NO SE APLICA"
 "LA BARRA DE ANDROID MUESTRA SUS PROPIOS INDICADORES: ESTA OPCIÓN NO SE APLICA"
 
 msgid "SHOW CLOCK"
@@ -6342,6 +6339,24 @@ msgstr "Home muestra el juego que está abierto, para volver a él. Necesita el 
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "No se detecta el juego abierto: falta el permiso de ver lo que está abierto. Está en Permisos y carpetas"
+
+msgid "NOTIFICATION BAR OF ANDROID"
+msgstr "BARRA DE NOTIFICACIONES DE ANDROID"
+
+msgid "COLOR OF THE NOTIFICATION BAR"
+msgstr "COLOR DE LA BARRA DE NOTIFICACIONES"
+
+msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
+msgstr "En automático tiene el color de los menús del tema, y sobre Home es transparente."
+
+msgid "LIGHT"
+msgstr "CLARA"
+
+msgid "DARK"
+msgstr "OSCURA"
+
+msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
+msgstr "ESTA OPCIÓN ES SOLO PARA LA BARRA DE NOTIFICACIONES DE ANDROID"
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENÚS, AYUDA Y NOTIFICACIONES"

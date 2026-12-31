@@ -3887,9 +3887,6 @@ msgstr "ЭКРАННАЯ КЛАВИАТУРА"
 msgid "INDICATORS"
 msgstr "ИНДИКАТОРЫ"
 
-msgid "TRANSPARENT BAR OF ANDROID"
-msgstr "ПРОЗРАЧНАЯ ПАНЕЛЬ ANDROID"
-
 msgid "TOP OF THE SCREEN"
 msgstr "ВЕРХ ЭКРАНА"
 
@@ -7279,6 +7276,24 @@ msgstr "Home показывает открытую игру, чтобы верн
 
 msgid "The open game is not detected: the permission to see what is open is missing. It is in Permissions and folders"
 msgstr "Открытая игра не определяется: нет разрешения видеть, что открыто. Оно в разделе «Разрешения и папки»"
+
+msgid "NOTIFICATION BAR OF ANDROID"
+msgstr "ПАНЕЛЬ УВЕДОМЛЕНИЙ ANDROID"
+
+msgid "COLOR OF THE NOTIFICATION BAR"
+msgstr "ЦВЕТ ПАНЕЛИ УВЕДОМЛЕНИЙ"
+
+msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
+msgstr "В автоматическом режиме у неё цвет меню темы, а над Home она прозрачная."
+
+msgid "LIGHT"
+msgstr "СВЕТЛАЯ"
+
+msgid "DARK"
+msgstr "ТЁМНАЯ"
+
+msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
+msgstr "ЭТА НАСТРОЙКА ТОЛЬКО ДЛЯ ПАНЕЛИ УВЕДОМЛЕНИЙ ANDROID"
 
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "МЕНЮ, ПОДСКАЗКИ И УВЕДОМЛЕНИЯ"
