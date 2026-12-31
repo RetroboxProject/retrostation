@@ -5,15 +5,12 @@
 #include "components/NinePatchComponent.h"
 #include "GuiComponent.h"
 
-#include <functional>
 #include <vector>
 
-class ComponentGrid;
 class Font;
 class TextCache;
 
-// Used to enter text. It has the selection, the clipboard and the undo that any text field has: with the keys of a keyboard, and
-// with the buttons that a long press shows over it.
+// Used to enter text. It has the selection, the clipboard and the undo that any text field has, with the keys of a keyboard.
 class TextEditComponent : public GuiComponent
 {
 public:
@@ -30,9 +27,6 @@ public:
 
 	void onSizeChanged() override;
 
-	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	void onMouseLeave() override;
-
 	void setValue(const std::string& val) override;
 	std::string getValue() const override;
 
@@ -45,6 +39,11 @@ public:
 
 	void startEditing(); 
 	void stopEditing(); 
+
+#ifdef __ANDROID__
+	// While it is written in, the text field of Android is over it (see AndroidBridge): it does all that is done with the text
+	void setSystemField(bool value) { mSystemField = value; }
+#endif
 
 private:
 	bool hasAnyKeyPressed();
@@ -73,9 +72,6 @@ private:
 	void goToStep(std::vector<Step>& from, std::vector<Step>& to);
 	void shortcut(int key); // the ones with control
 
-	void showActions(); // the buttons of the long press
-	void hideActions();
-
 	Vector2f getCursorOffset(size_t pos);
 	void renderSelection();
 
@@ -92,8 +88,14 @@ private:
 	std::vector<Step> mUndo, mRedo;
 	bool mTyping = false; // what is typed now goes in the last step
 
-	int mPressMs = -1; // how long the press on it lasts (-1: there is none)
-	std::shared_ptr<ComponentGrid> mActions;
+	void openInput(); // the keyboard
+	void closeInput();
+	bool isInputClosed() const; // (by the user)
+
+#ifdef __ANDROID__
+	bool mSystemField = false;
+	Renderer::Rect mSystemFieldPlace; // where it was told to be
+#endif
 
 	int mCursorRepeatTimer;
 	int mCursorRepeatDir;

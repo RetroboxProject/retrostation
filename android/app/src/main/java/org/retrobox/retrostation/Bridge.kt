@@ -154,6 +154,26 @@ object Bridge {
     @JvmStatic
     fun widgetHide(id: Int) = WidgetHost.hide(id)
 
+    // ---- The text field of Android (the details are in TextField) ----
+    // (the texts go as UTF-8 bytes: the strings of JNI have another encoding for some characters)
+
+    @JvmStatic
+    fun textFieldShow(text: ByteArray, multiline: Boolean, font: String, color: Int) =
+        TextField.show(activity as? StationActivity, String(text), multiline, font, color)
+
+    @JvmStatic
+    fun textFieldPlace(x: Float, y: Float, width: Float, height: Float, letters: Float) =
+        TextField.place(activity as? StationActivity, x, y, width, height, letters)
+
+    @JvmStatic
+    fun textFieldState(): Int = TextField.state()
+
+    @JvmStatic
+    fun textFieldText(): ByteArray = TextField.text().toByteArray()
+
+    @JvmStatic
+    fun textFieldHide() = TextField.hide(activity as? StationActivity)
+
     // ---- The system ----
 
     /**

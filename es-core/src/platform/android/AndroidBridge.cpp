@@ -39,6 +39,11 @@ namespace
 	jmethodID sWidgetTouchMethod = nullptr;
 	jmethodID sWidgetReleaseMethod = nullptr;
 	jmethodID sWidgetHideMethod = nullptr;
+	jmethodID sTextFieldShowMethod = nullptr;
+	jmethodID sTextFieldPlaceMethod = nullptr;
+	jmethodID sTextFieldStateMethod = nullptr;
+	jmethodID sTextFieldTextMethod = nullptr;
+	jmethodID sTextFieldHideMethod = nullptr;
 	jmethodID sSystemWallpaperMethod = nullptr;
 	jmethodID sUsageHasAccessMethod = nullptr;
 	jmethodID sUsageEventsMethod = nullptr;
@@ -223,6 +228,11 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sWidgetTouchMethod = findStatic(env, "widgetTouch", "(IIFF)V");
 	sWidgetReleaseMethod = findStatic(env, "widgetRelease", "(I)V");
 	sWidgetHideMethod = findStatic(env, "widgetHide", "(I)V");
+	sTextFieldShowMethod = findStatic(env, "textFieldShow", "([BZLjava/lang/String;I)V");
+	sTextFieldPlaceMethod = findStatic(env, "textFieldPlace", "(FFFFF)V");
+	sTextFieldStateMethod = findStatic(env, "textFieldState", "()I");
+	sTextFieldTextMethod = findStatic(env, "textFieldText", "()[B");
+	sTextFieldHideMethod = findStatic(env, "textFieldHide", "()V");
 	sSystemWallpaperMethod = findStatic(env, "systemWallpaper", "(Ljava/lang/String;)Ljava/lang/String;");
 	sUsageHasAccessMethod = findStatic(env, "usageHasAccess", "()Z");
 	sUsageEventsMethod = findStatic(env, "usageEvents", "(Ljava/lang/String;J)[J");
@@ -249,7 +259,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sUpdateProgressMethod && sUpdateDetailMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sUpdateDetailMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && sTextFieldShowMethod && sTextFieldPlaceMethod && sTextFieldStateMethod && sTextFieldTextMethod && sTextFieldHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -674,6 +684,76 @@ namespace AndroidBridge
 		const std::string name = toString(env, result);
 		env->DeleteLocalRef(result);
 		return name;
+	}
+
+	void textFieldShow(const std::string& text, bool multiline, const std::string& font, unsigned int color)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		jbyteArray jtext = env->NewByteArray((jsize)text.size());
+		jstring jfont = env->NewStringUTF(font.c_str());
+		if (jtext != nullptr && jfont != nullptr)
+		{
+			env->SetByteArrayRegion(jtext, 0, (jsize)text.size(), reinterpret_cast<const jbyte*>(text.data()));
+			env->CallStaticVoidMethod(sBridgeClass, sTextFieldShowMethod, jtext, multiline ? JNI_TRUE : JNI_FALSE, jfont, (jint)((color >> 8) | (color << 24)));
+		}
+
+		failed(env);
+		env->DeleteLocalRef(jtext);
+		env->DeleteLocalRef(jfont);
+	}
+
+	void textFieldPlace(float x, float y, float width, float height, float letters)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sTextFieldPlaceMethod, x, y, width, height, letters);
+		failed(env);
+	}
+
+	int textFieldState()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return TEXT_FIELD_CLOSED;
+
+		const jint state = env->CallStaticIntMethod(sBridgeClass, sTextFieldStateMethod);
+		return failed(env) ? TEXT_FIELD_CLOSED : static_cast<int>(state);
+	}
+
+	std::string textFieldText()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return "";
+
+		jbyteArray bytes = static_cast<jbyteArray>(env->CallStaticObjectMethod(sBridgeClass, sTextFieldTextMethod));
+		if (failed(env) || bytes == nullptr)
+			return "";
+
+		std::string text((size_t)env->GetArrayLength(bytes), '\0');
+		env->GetByteArrayRegion(bytes, 0, (jsize)text.size(), reinterpret_cast<jbyte*>(&text[0]));
+		env->DeleteLocalRef(bytes);
+		return text;
+	}
+
+	void textFieldHide()
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sTextFieldHideMethod);
+		failed(env);
 	}
 
 	int statusBar(bool visible, bool darkIcons)

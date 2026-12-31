@@ -7423,17 +7423,5 @@ msgstr "NESSUN GIOCO DA SUGGERIRE"
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "QUESTO GIOCO NON È DISPONIBILE"
 
-msgid "CUT"
-msgstr "TAGLIA"
-
-msgid "COPY"
-msgstr "COPIA"
-
-msgid "PASTE"
-msgstr "INCOLLA"
-
-msgid "SELECT ALL THE TEXT"
-msgstr "SELEZIONA TUTTO"
-
 msgid "GALLERY"
 msgstr "GALLERIA"

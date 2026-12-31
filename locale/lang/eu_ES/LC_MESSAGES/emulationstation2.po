@@ -6545,17 +6545,5 @@ msgstr "EZ DAGO JOKORIK PROPOSATZEKO"
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "JOKO HAU EZ DAGO ERABILGARRI"
 
-msgid "CUT"
-msgstr "EBAKI"
-
-msgid "COPY"
-msgstr "KOPIATU"
-
-msgid "PASTE"
-msgstr "ITSATSI"
-
-msgid "SELECT ALL THE TEXT"
-msgstr "HAUTATU DENA"
-
 msgid "GALLERY"
 msgstr "GALERIA"

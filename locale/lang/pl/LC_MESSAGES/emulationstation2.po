@@ -6523,17 +6523,5 @@ msgstr "BRAK GIER DO ZAPROPONOWANIA"
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "TA GRA NIE JEST DOSTĘPNA"
 
-msgid "CUT"
-msgstr "WYTNIJ"
-
-msgid "COPY"
-msgstr "KOPIUJ"
-
-msgid "PASTE"
-msgstr "WKLEJ"
-
-msgid "SELECT ALL THE TEXT"
-msgstr "ZAZNACZ WSZYSTKO"
-
 msgid "GALLERY"
 msgstr "GALERIA"

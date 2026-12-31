@@ -9,8 +9,6 @@
 #include "components/TextEditComponent.h"
 #include "UiMetrics.h"
 
-#include <SDL_keyboard.h>
-
 // Whether it is written with a keyboard that comes over the screen
 #ifdef __ANDROID__
 static const bool SOFT_KEYBOARD = true;
@@ -74,7 +72,7 @@ void GuiTextEditPopup::update(int deltaTime)
 		return;
 
 	const float center = (Renderer::getScreenHeight() - mSize.y()) / 2.0f;
-	const float target = SDL_IsTextInputActive() ? std::min(center, UiMetrics::titleTop()) : center;
+	const float target = mText->isEditing() ? std::min(center, UiMetrics::titleTop()) : center;
 	const float distance = target - mPosition.y();
 	if (distance != 0.0f)
 		setPosition(mPosition.x(), std::fabs(distance) < 0.5f ? target : mPosition.y() + distance * (1.0f - std::exp(-(float)deltaTime / 60.0f)));
@@ -95,8 +93,8 @@ bool GuiTextEditPopup::onMouseClick(int button, bool pressed, int x, int y)
 	if (!SOFT_KEYBOARD || button != 1 || !pressed || mText->isMouseOver())
 		return GuiTextEditPopupBase::onMouseClick(button, pressed, x, y);
 
-	if (SDL_IsTextInputActive())
-		SDL_StopTextInput();
+	if (mText->isEditing())
+		mText->stopEditing();
 	else if (!mIsMouseOver)
 		delete this;
 

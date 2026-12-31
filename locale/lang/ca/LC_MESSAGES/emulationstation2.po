@@ -6246,17 +6246,5 @@ msgstr "NO HI HA JOCS PER SUGGERIR"
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "AQUEST JOC NO ESTÀ DISPONIBLE"
 
-msgid "CUT"
-msgstr "RETALLA"
-
-msgid "COPY"
-msgstr "COPIA"
-
-msgid "PASTE"
-msgstr "ENGANXA"
-
-msgid "SELECT ALL THE TEXT"
-msgstr "SELECCIONA-HO TOT"
-
 msgid "GALLERY"
 msgstr "GALERIA"

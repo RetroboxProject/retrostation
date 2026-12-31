@@ -12,7 +12,7 @@ GuiTextEditPopupBase::GuiTextEditPopupBase(Window* window, const std::string& ti
 	setTag("popup");
 
 #ifdef __ANDROID__
-	// The keyboard of the system opens unless the window has its own (the SDL of some Linux distributions does not have this yet)
+	// The keyboard of the system is not for a window that has its own (the SDL of some Linux distributions does not have this yet)
 	SDL_SetHint(SDL_HINT_ENABLE_SCREEN_KEYBOARD, ownKeyboard ? "0" : "1");
 #endif
 
@@ -25,6 +25,9 @@ GuiTextEditPopupBase::GuiTextEditPopupBase(Window* window, const std::string& ti
 	mTitle = std::make_shared<TextComponent>(mWindow, Utils::String::toUpper(title), theme->Title.font, theme->Title.color, ALIGN_CENTER);
 
 	mText = std::make_shared<TextEditComponent>(mWindow);
+#ifdef __ANDROID__
+	mText->setSystemField(!ownKeyboard);
+#endif
 	mText->setValue(initValue);
 
 	if (!multiLine)
@@ -37,7 +40,10 @@ bool GuiTextEditPopupBase::onMouseClick(int button, bool pressed, int, int)
 	if (button != 1 || !pressed || !mText->isMouseOver())
 		return false;
 
-	mGrid.setCursorTo(mText);
+	// (the cursor that goes where it is would close the keyboard, and open it again)
+	if (mGrid.getSelectedComponent() != mText)
+		mGrid.setCursorTo(mText);
+
 	mText->startEditing();
 	return true;
 }

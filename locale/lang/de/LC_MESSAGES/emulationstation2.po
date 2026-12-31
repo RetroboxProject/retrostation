@@ -6239,17 +6239,5 @@ msgstr "KEINE SPIELE ZUM VORSCHLAGEN"
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr "DIESES SPIEL IST NICHT VERFÜGBAR"
 
-msgid "CUT"
-msgstr "AUSSCHNEIDEN"
-
-msgid "COPY"
-msgstr "KOPIEREN"
-
-msgid "PASTE"
-msgstr "EINFÜGEN"
-
-msgid "SELECT ALL THE TEXT"
-msgstr "ALLES AUSWÄHLEN"
-
 msgid "GALLERY"
 msgstr "GALERIE"

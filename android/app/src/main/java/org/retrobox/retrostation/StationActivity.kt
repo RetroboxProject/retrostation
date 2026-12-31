@@ -32,8 +32,13 @@ class StationActivity : SDLActivity() {
         var alive: StationActivity? = null
     }
 
-    /** The layout of the activity, where the (hidden) views of the widgets live. */
+    /** The layout of the activity, where the (hidden) views of the widgets and the text field live. */
     fun widgetContainer(): ViewGroup? = mLayout
+
+    /** The keys go to the frontend (after a view that had them). */
+    fun focusFrontend() {
+        mSurface?.requestFocus()
+    }
 
     /** Short name of this instance for the log. */
     private val id: String

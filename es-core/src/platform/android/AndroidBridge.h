@@ -142,6 +142,21 @@ namespace AndroidBridge
 	void widgetRelease(int id);
 	void widgetHide(int id);
 
+	// ---- The text field of Android (see TextField.kt), over the one of the frontend while it is written in ----
+
+	const int TEXT_FIELD_CLOSED = 0; // there is none, or the user is done with it
+	const int TEXT_FIELD_COMING = 1;
+	const int TEXT_FIELD_SHOWN = 2;
+
+	// `font` is the path of a file, and `color` 0xRRGGBBAA
+	void textFieldShow(const std::string& text, bool multiline, const std::string& font, unsigned int color);
+
+	// Where it goes and the size of its letters, as parts of the width and the height of the screen (0 to 1)
+	void textFieldPlace(float x, float y, float width, float height, float letters);
+	int textFieldState();
+	std::string textFieldText(); // (it is there after it was closed, too)
+	void textFieldHide();
+
 	// Changes whenever an app is installed, removed or changed: compare it with the value taken
 	// along with the list, do not interpret it. -1 when the bridge is not ready.
 	int appsVersion();

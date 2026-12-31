@@ -5811,17 +5811,5 @@ msgstr ""
 msgid "THIS GAME IS NOT AVAILABLE"
 msgstr ""
 
-msgid "CUT"
-msgstr ""
-
-msgid "COPY"
-msgstr ""
-
-msgid "PASTE"
-msgstr ""
-
-msgid "SELECT ALL THE TEXT"
-msgstr ""
-
 msgid "GALLERY"
 msgstr ""

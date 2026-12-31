@@ -1,14 +1,16 @@
 #include "components/TextEditComponent.h"
 
-#include "components/ButtonComponent.h"
-#include "components/ComponentGrid.h"
-#include "components/MenuComponent.h"
 #include "resources/Font.h"
 #include "utils/StringUtil.h"
 #include "LocaleES.h"
 #include "Window.h"
 
 #include <SDL_clipboard.h>
+
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#include "resources/ResourceManager.h"
+#endif
 
 #define TEXT_PADDING_HORIZ 10
 #define TEXT_PADDING_VERT 2
@@ -17,8 +19,6 @@
 #define CURSOR_REPEAT_SPEED 28 // lower is faster
 
 #define BLINKTIME	1000
-
-#define LONG_PRESS_MS 500
 
 TextEditComponent::TextEditComponent(Window* window) : GuiComponent(window),
 	mBox(window, ":/textinput_ninepatch.png"), mFocused(false), 
@@ -43,7 +43,7 @@ TextEditComponent::~TextEditComponent()
 {
 	mWindow->unregisterPostedFunctions(this);
 	if (mEditing)
-		SDL_StopTextInput();
+		closeInput();
 }
 
 void TextEditComponent::onFocusGained()
@@ -80,6 +80,11 @@ void TextEditComponent::setValue(const std::string& val)
 
 std::string TextEditComponent::getValue() const
 {
+#ifdef __ANDROID__
+	if (mSystemField && mEditing)
+		return AndroidBridge::textFieldText();
+#endif
+
 	return mText;
 }
 
@@ -199,61 +204,6 @@ void TextEditComponent::shortcut(int key)
 	}
 }
 
-// The press goes on to the window, that writes in the field; the buttons are shown if it is a long one (see update)
-bool TextEditComponent::onMouseClick(int button, bool pressed, int, int)
-{
-	if (button == 1)
-		mPressMs = pressed ? 0 : -1;
-
-	if (pressed)
-		hideActions();
-
-	return false;
-}
-
-void TextEditComponent::onMouseLeave()
-{
-	GuiComponent::onMouseLeave();
-	mPressMs = -1;
-}
-
-void TextEditComponent::showActions()
-{
-	hideActions();
-
-	std::vector<std::shared_ptr<ButtonComponent>> buttons;
-	const auto add = [this, &buttons](const std::string& label, const std::function<void()>& action)
-	{
-		buttons.push_back(std::make_shared<ButtonComponent>(mWindow, label, label, action));
-	};
-
-	if (hasSelection())
-	{
-		add(_("CUT"), [this] { cut(); });
-		add(_("COPY"), [this] { copy(); hideActions(); });
-	}
-	if (SDL_HasClipboardText())
-		add(_("PASTE"), [this] { paste(); });
-	if (std::max(mCursor, mMark) - std::min(mCursor, mMark) < mText.length())
-		add(_("SELECT ALL THE TEXT"), [this] { selectAll(); showActions(); });
-
-	if (buttons.empty())
-		return;
-
-	mActions = makeButtonGrid(mWindow, buttons);
-	mActions->setPosition((mSize.x() - mActions->getSize().x()) / 2.0f, -mActions->getSize().y());
-	addChild(mActions.get());
-}
-
-void TextEditComponent::hideActions()
-{
-	if (mActions == nullptr)
-		return;
-
-	removeChild(mActions.get());
-	mActions.reset();
-}
-
 bool TextEditComponent::hasAnyKeyPressed()
 {
 	bool anyKeyPressed = false;
@@ -270,18 +220,8 @@ void TextEditComponent::startEditing()
 {
 	if (mEditing)
 		return;
-	
-	if (hasAnyKeyPressed())
-	{
-		// Defer if a key is pressed to avoid repeat behaviour if a TextEditComponent is opened with a keypress
-		mDeferTextInputStart = true;
-	}
-	else
-	{
-		mDeferTextInputStart = false;
-		SDL_StartTextInput();
-	}
 
+	openInput();
 	mEditing = true;
 	updateHelpPrompts();
 }
@@ -291,11 +231,58 @@ void TextEditComponent::stopEditing()
 	if (!mEditing)
 		return;
 
-	SDL_StopTextInput();
+	const std::string text = getValue();
+	closeInput();
 	mEditing = false;
 	mDeferTextInputStart = false;
-	hideActions();
+
+	if (text != mText) // (it was written in the field of the system)
+	{
+		setValue(text);
+		setCursor(std::string::npos);
+	}
+
 	updateHelpPrompts();
+}
+
+void TextEditComponent::openInput()
+{
+#ifdef __ANDROID__
+	if (mSystemField)
+	{
+		mSystemFieldPlace = Renderer::Rect(0, 0, 0, 0);
+		AndroidBridge::textFieldShow(mText, isMultiline(), ResourceManager::getInstance()->getResourcePath(mFont->getPath()), ThemeData::getMenuTheme()->Text.color);
+		return;
+	}
+#endif
+
+	// Defer if a key is pressed to avoid repeat behaviour if a TextEditComponent is opened with a keypress
+	mDeferTextInputStart = hasAnyKeyPressed();
+	if (!mDeferTextInputStart)
+		SDL_StartTextInput();
+}
+
+void TextEditComponent::closeInput()
+{
+#ifdef __ANDROID__
+	if (mSystemField)
+	{
+		AndroidBridge::textFieldHide();
+		return;
+	}
+#endif
+
+	SDL_StopTextInput();
+}
+
+bool TextEditComponent::isInputClosed() const
+{
+#ifdef __ANDROID__
+	if (mSystemField)
+		return AndroidBridge::textFieldState() == AndroidBridge::TEXT_FIELD_CLOSED;
+#endif
+
+	return !SDL_IsTextInputActive();
 }
 
 bool TextEditComponent::input(InputConfig* config, Input input)
@@ -338,6 +325,11 @@ bool TextEditComponent::input(InputConfig* config, Input input)
 		startEditing();
 		return true;
 	}
+
+#ifdef __ANDROID__
+	if (mSystemField && mEditing)
+		return cursor_left || cursor_right; // (the keys of a keyboard are for the field of the system: these are of a pad)
+#endif
 
 	if(mEditing)
 	{
@@ -415,7 +407,7 @@ void TextEditComponent::update(int deltaTime)
 			mDeferTextInputStart = false;
 		}
 	}
-	else if (mEditing && !SDL_IsTextInputActive())
+	else if (mEditing && isInputClosed())
 		stopEditing(); // (the keyboard of the system went away: its back button, or a touch out of the field)
 
 	mBlinkTime += deltaTime;
@@ -423,12 +415,6 @@ void TextEditComponent::update(int deltaTime)
 		mBlinkTime = 0;
 
 	updateCursorRepeat(deltaTime);
-
-	if (mPressMs >= 0 && (mPressMs += deltaTime) >= LONG_PRESS_MS)
-	{
-		mPressMs = -1;
-		showActions();
-	}
 
 	GuiComponent::update(deltaTime);
 }
@@ -492,8 +478,6 @@ Vector2f TextEditComponent::getCursorOffset(size_t pos)
 
 void TextEditComponent::onCursorChanged()
 {
-	hideActions();
-
 	if(isMultiline())
 	{
 		Vector2f textSize = getCursorOffset(mCursor);
@@ -526,12 +510,27 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 	if (!Renderer::isVisibleOnScreen(rect))
 		return;
 
-	const Transform4x4f fieldTrans = trans;
-	mBox.render(trans);
+	renderChildren(trans);
 
 	// text + cursor rendering
 	// offset into our "text area" (padding)
 	trans.translation() += Vector3f(getTextAreaPos().x(), getTextAreaPos().y(), 0);
+
+#ifdef __ANDROID__
+	if (mSystemField && mEditing)
+	{
+		const Renderer::Rect place = Renderer::getScreenRect(trans, getTextAreaSize());
+		if (place.x != mSystemFieldPlace.x || place.y != mSystemFieldPlace.y || place.w != mSystemFieldPlace.w || place.h != mSystemFieldPlace.h)
+		{
+			mSystemFieldPlace = place;
+			const float width = (float)Renderer::getScreenWidth(), height = (float)Renderer::getScreenHeight();
+			AndroidBridge::textFieldPlace(place.x / width, place.y / height, place.w / width, place.h / height, mFont->getSize() / height);
+		}
+
+		if (AndroidBridge::textFieldState() == AndroidBridge::TEXT_FIELD_SHOWN)
+			return; // (the text is there)
+	}
+#endif
 
 	Vector2i clipPos((int)trans.translation().x(), (int)trans.translation().y());
 	Vector3f dimScaled = trans * Vector3f(getTextAreaSize().x(), getTextAreaSize().y(), 0); // use "text area" size for clipping
@@ -567,17 +566,6 @@ void TextEditComponent::render(const Transform4x4f& parentTrans)
 
 			Renderer::drawRect(cursorPos.x(), cursorPos.y() + (mFont->getHeight() - cursorHeight) / 2, 2.0f, cursorHeight, cursorColor, cursorColor); // 0x000000FF
 		}
-	}
-
-	if (mActions != nullptr)
-	{
-		// (as wide as the field at least: it covers the title of the window)
-		const float width = std::max(mSize.x(), mActions->getSize().x());
-		const float height = mActions->getSize().y();
-
-		Renderer::setMatrix(fieldTrans);
-		Renderer::drawRoundRect((mSize.x() - width) / 2.0f, -height, width, height, height * 0.2f, ThemeData::getMenuTheme()->getPageEdgeColor() | 0xFF);
-		mActions->render(fieldTrans);
 	}
 }
 
