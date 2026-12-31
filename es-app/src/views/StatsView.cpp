@@ -211,15 +211,24 @@ void StatsView::rebuild()
 	const std::string scope = mFilter == 0 ? _("ALL SYSTEMS") : Utils::String::toUpper(mSystems[mFilter - 1]->getFullName());
 	mPageHeader->setDetail(scope + "  -  " + _("TOP") + " " + std::to_string(mTop));
 
-	// the big numbers, on solid colors
+	// the big numbers, on solid colors: the accent of the theme and the color of the titles of its subsections, dark enough for
+	// white letters (each box a shade darker than the one before, as a theme may have only one color)
+	const unsigned int accent = cursorColor(), group = theme->Group.color;
+	const auto shade = [](unsigned int color, float amount)
+	{
+		const float bright = ThemeData::ThemeMenu::luminance(color);
+		const float factor = amount * (bright > 0.35f ? 0.35f / bright : 1.0f);
+		const auto part = [&](int shift) { return (unsigned int)(((color >> shift) & 0xFF) * factor) << shift; };
+		return part(24) | part(16) | part(8) | 0xFF;
+	};
 	struct Big { unsigned int color; std::string head; std::string value; std::string foot; };
 	const int percent = count > 0 ? played * 100 / count : 0;
 	const int tenths = played > 0 ? launches * 10 / played : 0;
 	const Big bigs[3] =
 	{
-		{ imagoColor("royal-blue")->dark, _("PLAY TIME"), duration(total), played > 0 ? _("AVERAGE") + " " + duration(total / played) : "" },
-		{ imagoColor("electric-violet")->dark, _("LAUNCHES"), std::to_string(launches), played > 0 ? _("AVERAGE") + " " + std::to_string(tenths / 10) + "." + std::to_string(tenths % 10) : "" },
-		{ imagoColor("aquamarine")->dark, _("GAMES PLAYED"), std::to_string(played) + " / " + std::to_string(count), "" }
+		{ shade(accent, 1.0f), _("PLAY TIME"), duration(total), played > 0 ? _("AVERAGE") + " " + duration(total / played) : "" },
+		{ shade(group, 0.85f), _("LAUNCHES"), std::to_string(launches), played > 0 ? _("AVERAGE") + " " + std::to_string(tenths / 10) + "." + std::to_string(tenths % 10) : "" },
+		{ shade(accent, 0.7f), _("GAMES PLAYED"), std::to_string(played) + " / " + std::to_string(count), "" }
 	};
 
 	for (int i = 0; i < 3; i++)
@@ -308,7 +317,7 @@ void StatsView::rebuild()
 
 	panel(0, _("MOST PLAYED"));
 	for (int r = 0; r < rows && r < (int)byTime.size(); r++)
-		line(0, r, byTime[r].game->getName(), duration(byTime[r].seconds), (float)byTime[r].seconds / (float)byTime[0].seconds, imagoColor("aquamarine")->ink(lightScheme()));
+		line(0, r, byTime[r].game->getName(), duration(byTime[r].seconds), (float)byTime[r].seconds / (float)byTime[0].seconds, accent | 0xFF);
 
 	panel(1, _("RECENTLY PLAYED"));
 	for (int r = 0; r < rows && r < (int)byDate.size(); r++)
@@ -318,13 +327,13 @@ void StatsView::rebuild()
 	{
 		panel(2, _("TIME BY SYSTEM"));
 		for (int r = 0; r < rows && r < (int)bySystem.size(); r++)
-			line(2, r, bySystem[r].system->getFullName(), duration(bySystem[r].seconds), (float)bySystem[r].seconds / (float)bySystem[0].seconds, imagoColor("neon-magenta")->ink(lightScheme()));
+			line(2, r, bySystem[r].system->getFullName(), duration(bySystem[r].seconds), (float)bySystem[r].seconds / (float)bySystem[0].seconds, group | 0xFF);
 	}
 	else
 	{
 		panel(2, _("MOST LAUNCHED"));
 		for (int r = 0; r < rows && r < (int)byPlays.size(); r++)
-			line(2, r, byPlays[r].game->getName(), std::to_string(byPlays[r].plays) + "x", (float)byPlays[r].plays / (float)byPlays[0].plays, imagoColor("neon-magenta")->ink(lightScheme()));
+			line(2, r, byPlays[r].game->getName(), std::to_string(byPlays[r].plays) + "x", (float)byPlays[r].plays / (float)byPlays[0].plays, group | 0xFF);
 	}
 
 	if (games.empty())
