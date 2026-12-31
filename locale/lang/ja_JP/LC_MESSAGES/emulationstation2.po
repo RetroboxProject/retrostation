@@ -1089,26 +1089,11 @@ msgstr ""
 msgid "RED"
 msgstr "赤"
 
-msgid "ORANGE"
-msgstr "オレンジ"
-
-msgid "YELLOW"
-msgstr "黄色"
-
 msgid "GREEN"
 msgstr "緑"
 
-msgid "CYAN"
-msgstr "シアン"
-
 msgid "BLUE"
 msgstr "青"
-
-msgid "PURPLE"
-msgstr "紫"
-
-msgid "PINK"
-msgstr "ピンク"
 
 msgid "WHITE"
 msgstr "白"
@@ -1313,47 +1298,8 @@ msgstr "グローバルホットキー"
 msgid "KEYBOARD TO PADS"
 msgstr "キーボード-＞パッド"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr "トラックボールとスピナー"
-
-msgid "LED HARDWARE"
-msgstr "LED ハードウェア"
-
-msgid "ENABLE LED"
-msgstr "LED 有効"
-
-msgid "LED MODE"
-msgstr "LEDモード"
-
-msgid "STATIC"
-msgstr "スタティック"
-
-msgid "RAINBOW"
-msgstr "レインボー"
-
-msgid "CHROMA"
-msgstr "彩度"
-
-msgid "PULSE"
-msgstr "パルス"
-
-msgid "BATTERY"
-msgstr "バッテリー"
-
-msgid "BATTERY LEVELS"
-msgstr "バッテリー残量"
-
-msgid "EDIT BATTERY LEVELS"
-msgstr "バッテリー残量の編集"
-
-msgid "COLOR PRESET"
-msgstr "カラープリセット"
-
 msgid "CUSTOM"
 msgstr "カスタム"
-
-msgid "LED BRIGHTNESS"
-msgstr "LED 輝度"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "コントローラー 設定"
@@ -1376,51 +1322,8 @@ msgstr ""
 "使用して ください。ボタンを長押しで、割り当てられない ボタン/スティックをス"
 "キップします。 完了したら、決定（南）ボタンを押して確認してください。"
 
-msgid "NUMBER OF LEVELS"
-msgstr "残量段階数"
-
-#, c-format
-msgid "LEVEL %i"
-msgstr "残量 %i"
-
-msgid "FROM BATTERY LEVEL"
-msgstr "バッテリー残量から"
-
 msgid "COLOR"
 msgstr "色"
-
-msgid "EFFECT"
-msgstr "効果"
-
-msgid "FIXED"
-msgstr "固定"
-
-msgid "BLINK"
-msgstr "点滅"
-
-msgid "CHARGER PLUGGED IN"
-msgstr "充電器、接続"
-
-msgid "PULSE LEVEL COLOR"
-msgstr "色の変化や演出"
-
-msgid "LEVEL COLOR"
-msgstr "残量の色"
-
-msgid "BLINKING GREEN"
-msgstr "点滅する緑"
-
-msgid "PULSING GREEN"
-msgstr "ゆっくり点滅する緑"
-
-msgid "WHILE CHARGING"
-msgstr "充電中"
-
-msgid "WHEN FULL"
-msgstr "容量に達したとき"
-
-msgid "RESET TO DEFAULT"
-msgstr "標準に戻す"
 
 msgid "SOUTH"
 msgstr "S ボタン / 下位置"
@@ -1487,30 +1390,6 @@ msgstr "グローバルホットキーが認識できません"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "重複したグローバルホットキーです"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr "新しいトラックボールを登録"
-
-msgid "DECLARE A NEW SPINNER"
-msgstr "新しいスピナーを登録"
-
-msgid "TRACKBALLS"
-msgstr "トラックボール"
-
-msgid "USER DEFINED"
-msgstr "ユーザー定義"
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr "このトラックボールを削除しますか？"
-
-msgid "SPINNERS"
-msgstr "スピナー"
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr "このスピナーを削除しますか？"
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr "8秒間にできるだけデバイスを動かしてください"
 
 msgid "BORDER SIZE"
 msgstr "境界サイズ"
@@ -2200,18 +2079,6 @@ msgstr "シャットダウン"
 
 msgid "Are you sure?"
 msgstr "確認チェック"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
-"BatoceraはAndroidと並行してインストールされ、 Android を置き換えません。"
-"Android のユーザーデータパーティションは縮小され、データが消去されます。アプ"
-"リ、ゲーム、写真、その他Androidに保存されているファイルはすべて失われます。"
-"Android自体はインストールされたままで、新規にリセットされたデバイスとして起動"
-"します"
 
 msgid "ANDROID"
 msgstr "ANDROID"

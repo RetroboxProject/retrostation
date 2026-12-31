@@ -1102,26 +1102,11 @@ msgstr "Edo sakatu edozein tekla aginterik gabe jarraitzeko"
 msgid "RED"
 msgstr "GORRIA"
 
-msgid "ORANGE"
-msgstr "LARANJA"
-
-msgid "YELLOW"
-msgstr "HORIA"
-
 msgid "GREEN"
 msgstr "BERDEA"
 
-msgid "CYAN"
-msgstr "ZIANA"
-
 msgid "BLUE"
 msgstr "URDINA"
-
-msgid "PURPLE"
-msgstr "MOREA"
-
-msgid "PINK"
-msgstr "ARROSA"
 
 msgid "WHITE"
 msgstr "ZURIA"
@@ -1335,47 +1320,8 @@ msgstr "LASTER-TEKLA OROKORRAK"
 msgid "KEYBOARD TO PADS"
 msgstr "TEKLATUTIK AGINTE-KONTROLETARA"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr "TRACKBALLAK ETA SPINNERRAK"
-
-msgid "LED HARDWARE"
-msgstr "LED HARDWAREA"
-
-msgid "ENABLE LED"
-msgstr "GAITU LEDA"
-
-msgid "LED MODE"
-msgstr "LED MODUA"
-
-msgid "STATIC"
-msgstr "FINKOA"
-
-msgid "RAINBOW"
-msgstr "ORTZADARRA"
-
-msgid "CHROMA"
-msgstr "CHROMA"
-
-msgid "PULSE"
-msgstr "PULTSUA"
-
-msgid "BATTERY"
-msgstr "BATERIA"
-
-msgid "BATTERY LEVELS"
-msgstr "BATERIA-MAILAK"
-
-msgid "EDIT BATTERY LEVELS"
-msgstr "EDITATU BATERIA-MAILAK"
-
-msgid "COLOR PRESET"
-msgstr "KOLORE-AURREZARPENA"
-
 msgid "CUSTOM"
 msgstr "PERTSONALIZATUA"
-
-msgid "LED BRIGHTNESS"
-msgstr "LEDAREN DISTIRA"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AGINTE-KONTROLEN EZARPENAK"
@@ -1398,51 +1344,8 @@ msgstr ""
 "saltatzeko, eutsi edozein botoi sakatuta. Amaitzean, sakatu hegoaldeko "
 "botoia berresteko."
 
-msgid "NUMBER OF LEVELS"
-msgstr "MAILA KOPURUA"
-
-#, c-format
-msgid "LEVEL %i"
-msgstr "%i. MAILA"
-
-msgid "FROM BATTERY LEVEL"
-msgstr "BATERIA-MAILA HONETATIK"
-
 msgid "COLOR"
 msgstr "KOLOREA"
-
-msgid "EFFECT"
-msgstr "EFEKTUA"
-
-msgid "FIXED"
-msgstr "FINKOA"
-
-msgid "BLINK"
-msgstr "KEINUKA"
-
-msgid "CHARGER PLUGGED IN"
-msgstr "KARGAGAILUA KONEKTATUTA"
-
-msgid "PULSE LEVEL COLOR"
-msgstr "MAILAREN KOLOREA PULTSUKA"
-
-msgid "LEVEL COLOR"
-msgstr "MAILAREN KOLOREA"
-
-msgid "BLINKING GREEN"
-msgstr "BERDEA KEINUKA"
-
-msgid "PULSING GREEN"
-msgstr "BERDEA PULTSUKA"
-
-msgid "WHILE CHARGING"
-msgstr "KARGATZEN ARI DELA"
-
-msgid "WHEN FULL"
-msgstr "BETETA DAGOENEAN"
-
-msgid "RESET TO DEFAULT"
-msgstr "BERREZARRI BALIO LEHENETSIAK"
 
 msgid "SOUTH"
 msgstr "HEGOA"
@@ -1509,30 +1412,6 @@ msgstr "EZ DA LASTER-TEKLA OROKORRIK HAUTEMAN"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "LASTER-TEKLA OROKOR BAT BAINO GEHIAGO HAUTEMAN DA"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr "ERREGISTRATU TRACKBALL BERRI BAT"
-
-msgid "DECLARE A NEW SPINNER"
-msgstr "ERREGISTRATU SPINNER BERRI BAT"
-
-msgid "TRACKBALLS"
-msgstr "TRACKBALLAK"
-
-msgid "USER DEFINED"
-msgstr "ERABILTZAILEAK DEFINITUA"
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr "TRACKBALL HAU KENDU NAHI DUZU"
-
-msgid "SPINNERS"
-msgstr "SPINNERRAK"
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr "SPINNER HAU KENDU NAHI DUZU"
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr "8 segundo dituzu gailua ahalik eta gehien mugitzeko"
 
 msgid "BORDER SIZE"
 msgstr "ERTZAREN TAMAINA"
@@ -2227,13 +2106,6 @@ msgstr "ITZALI"
 
 msgid "Are you sure?"
 msgstr "Ziur zaude?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
 
 msgid "ANDROID"
 msgstr "ANDROID"

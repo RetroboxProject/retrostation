@@ -1087,26 +1087,11 @@ msgstr ""
 msgid "RED"
 msgstr "紅色"
 
-msgid "ORANGE"
-msgstr ""
-
-msgid "YELLOW"
-msgstr ""
-
 msgid "GREEN"
 msgstr "綠色"
 
-msgid "CYAN"
-msgstr ""
-
 msgid "BLUE"
 msgstr "藍色"
-
-msgid "PURPLE"
-msgstr ""
-
-msgid "PINK"
-msgstr ""
 
 msgid "WHITE"
 msgstr "白色"
@@ -1310,47 +1295,8 @@ msgstr ""
 msgid "KEYBOARD TO PADS"
 msgstr ""
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
-
-msgid "LED HARDWARE"
-msgstr "LED硬體"
-
-msgid "ENABLE LED"
-msgstr ""
-
-msgid "LED MODE"
-msgstr ""
-
-msgid "STATIC"
-msgstr ""
-
-msgid "RAINBOW"
-msgstr ""
-
-msgid "CHROMA"
-msgstr ""
-
-msgid "PULSE"
-msgstr ""
-
-msgid "BATTERY"
-msgstr ""
-
-msgid "BATTERY LEVELS"
-msgstr ""
-
-msgid "EDIT BATTERY LEVELS"
-msgstr ""
-
-msgid "COLOR PRESET"
-msgstr ""
-
 msgid "CUSTOM"
 msgstr "自訂"
-
-msgid "LED BRIGHTNESS"
-msgstr "LED亮度"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "控制器設定"
@@ -1371,50 +1317,7 @@ msgstr ""
 "並非它的實體標示。 如果您沒有專門的按鈕可指派為「熱鍵」， 請將它指派給「選擇"
 "鍵」。 長按任意按鈕可跳過您無法指派的按鍵。 完成時按南功能鍵確認。"
 
-msgid "NUMBER OF LEVELS"
-msgstr ""
-
-#, c-format
-msgid "LEVEL %i"
-msgstr ""
-
-msgid "FROM BATTERY LEVEL"
-msgstr ""
-
 msgid "COLOR"
-msgstr ""
-
-msgid "EFFECT"
-msgstr ""
-
-msgid "FIXED"
-msgstr ""
-
-msgid "BLINK"
-msgstr ""
-
-msgid "CHARGER PLUGGED IN"
-msgstr ""
-
-msgid "PULSE LEVEL COLOR"
-msgstr ""
-
-msgid "LEVEL COLOR"
-msgstr ""
-
-msgid "BLINKING GREEN"
-msgstr ""
-
-msgid "PULSING GREEN"
-msgstr ""
-
-msgid "WHILE CHARGING"
-msgstr ""
-
-msgid "WHEN FULL"
-msgstr ""
-
-msgid "RESET TO DEFAULT"
 msgstr ""
 
 msgid "SOUTH"
@@ -1481,30 +1384,6 @@ msgid "NO GLOBAL HOTKEY DETECTED"
 msgstr ""
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
-msgstr ""
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
-
-msgid "DECLARE A NEW SPINNER"
-msgstr ""
-
-msgid "TRACKBALLS"
-msgstr ""
-
-msgid "USER DEFINED"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
-
-msgid "SPINNERS"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
-
-msgid "You've 8 seconds to move the device as much as possible"
 msgstr ""
 
 msgid "BORDER SIZE"
@@ -2192,13 +2071,6 @@ msgstr ""
 
 msgid "Are you sure?"
 msgstr "您確定嗎？"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
 
 msgid "ANDROID"
 msgstr ""

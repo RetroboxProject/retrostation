@@ -1106,26 +1106,11 @@ msgstr ""
 msgid "RED"
 msgstr "KIRMIZI"
 
-msgid "ORANGE"
-msgstr "TURUNCU"
-
-msgid "YELLOW"
-msgstr "SARI"
-
 msgid "GREEN"
 msgstr "YEŞİL"
 
-msgid "CYAN"
-msgstr "CAM GÖBEĞİ"
-
 msgid "BLUE"
 msgstr "MAVİ"
-
-msgid "PURPLE"
-msgstr "MOR"
-
-msgid "PINK"
-msgstr "PEMBE"
 
 msgid "WHITE"
 msgstr "BEYAZ"
@@ -1333,47 +1318,8 @@ msgstr "GENEL KISAYOL TUŞLARI"
 msgid "KEYBOARD TO PADS"
 msgstr "KLAVYE ÜST PANELİ"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr "İZ TOPLARI VE KAYDIRMA TEKERLEKLERİ"
-
-msgid "LED HARDWARE"
-msgstr "LED DONANIM"
-
-msgid "ENABLE LED"
-msgstr "LED'İ ETKİNLEŞTİR"
-
-msgid "LED MODE"
-msgstr "LED MODU"
-
-msgid "STATIC"
-msgstr "STATİK"
-
-msgid "RAINBOW"
-msgstr "GÖKKUŞAĞI"
-
-msgid "CHROMA"
-msgstr "KROMA"
-
-msgid "PULSE"
-msgstr "NABIZ"
-
-msgid "BATTERY"
-msgstr "PİL"
-
-msgid "BATTERY LEVELS"
-msgstr "PİL SEVİYELERİ"
-
-msgid "EDIT BATTERY LEVELS"
-msgstr "PİL SEVİYELERİNİ DÜZENLE"
-
-msgid "COLOR PRESET"
-msgstr "RENK ÖN AYARI"
-
 msgid "CUSTOM"
 msgstr "ÖZEL"
-
-msgid "LED BRIGHTNESS"
-msgstr "LED PARLAKLIĞI"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "KONTROLCÜ AYARLARI"
@@ -1395,51 +1341,8 @@ msgstr ""
 "Elinizde bulunmayan tüm tuşları/çubukları herhangi tuşa basılı tutarak "
 "atlayın. İşlemin yapıldığını onaylamak için güney tuşuna basın."
 
-msgid "NUMBER OF LEVELS"
-msgstr "SEVİYE SAYISI"
-
-#, c-format
-msgid "LEVEL %i"
-msgstr "SEVİYE %i"
-
-msgid "FROM BATTERY LEVEL"
-msgstr "PİL SEVİYESİNE GÖRE"
-
 msgid "COLOR"
 msgstr "RENK"
-
-msgid "EFFECT"
-msgstr "ETKİ"
-
-msgid "FIXED"
-msgstr "SABİT"
-
-msgid "BLINK"
-msgstr "YANIP SÖNME"
-
-msgid "CHARGER PLUGGED IN"
-msgstr "ŞARJ CİHAZI TAKILI"
-
-msgid "PULSE LEVEL COLOR"
-msgstr "DARBE SEVİYESİ RENGİ"
-
-msgid "LEVEL COLOR"
-msgstr "SEVİYE RENGİ"
-
-msgid "BLINKING GREEN"
-msgstr "YANIP SÖNEN YEŞİL"
-
-msgid "PULSING GREEN"
-msgstr "DARBELİ YEŞİL"
-
-msgid "WHILE CHARGING"
-msgstr "ŞARJ OLURKEN"
-
-msgid "WHEN FULL"
-msgstr "DOLU OLDUĞUNDA"
-
-msgid "RESET TO DEFAULT"
-msgstr "VARSAYILANA SIFIRLA"
 
 msgid "SOUTH"
 msgstr "GÜNEY"
@@ -1506,30 +1409,6 @@ msgstr "GENEL KISAYOL TUŞU ALGILANMADI"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "BİRDEN FAZLA GENEL KISAYOL ALGILANDI"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr "YENİ BİR İZ TOPU TANIMLA"
-
-msgid "DECLARE A NEW SPINNER"
-msgstr "YENİ BİR KAYDIRMA TEKERLEĞİ TANIMLA"
-
-msgid "TRACKBALLS"
-msgstr "İZ TOPLARI"
-
-msgid "USER DEFINED"
-msgstr "KULLANICI TANIMLI"
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr "BU İZ TOPUNU KALDIRMAK İSTİYOR MUSUN"
-
-msgid "SPINNERS"
-msgstr "KAYDIRMA TEKERLEKLERİ"
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr "BU KAYDIRMA TEKERLEĞİNİ KALDIRMAK İSTİYOR MUSUN"
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr "Cihazı mümkün olduğunca fazla hareket ettirmek için 8 saniyeniz var"
 
 msgid "BORDER SIZE"
 msgstr "KENAR BOYUTU"
@@ -2228,18 +2107,6 @@ msgstr "CİHAZI KAPAT"
 
 msgid "Are you sure?"
 msgstr "Emin misin?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
-"Batocera, Android'in yerini almayacak, onun yanına kurulacaktır. Android "
-"kullanıcı verileri bölümü küçültülecek ve silinecektir: Android'de depolanan "
-"uygulamalar, oyunlar, fotoğraflar ve diğer tüm dosyalar kaybolacaktır. "
-"Android'in kendisi kurulu kalacak ve yeniden sıfırlanmış bir cihaz gibi "
-"başlayacaktır."
 
 msgid "ANDROID"
 msgstr "ANDROİD"

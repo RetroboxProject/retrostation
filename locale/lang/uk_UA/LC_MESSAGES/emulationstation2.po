@@ -1090,26 +1090,11 @@ msgstr ""
 msgid "RED"
 msgstr "ЧЕРВОНИЙ"
 
-msgid "ORANGE"
-msgstr ""
-
-msgid "YELLOW"
-msgstr ""
-
 msgid "GREEN"
 msgstr "ЗЕЛЕНИЙ"
 
-msgid "CYAN"
-msgstr ""
-
 msgid "BLUE"
 msgstr "СИНІЙ"
-
-msgid "PURPLE"
-msgstr ""
-
-msgid "PINK"
-msgstr ""
 
 msgid "WHITE"
 msgstr "БІЛИЙ"
@@ -1315,47 +1300,8 @@ msgstr "ГЛОБАЛЬНІ ГАРЯЧІ КЛАВІШІ"
 msgid "KEYBOARD TO PADS"
 msgstr "KEYBOARDTOPADS"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
-
-msgid "LED HARDWARE"
-msgstr "СВІТЛОДІОДИ (LED)"
-
-msgid "ENABLE LED"
-msgstr "УВІМКНУТИ LED"
-
-msgid "LED MODE"
-msgstr "РЕЖИМ LED"
-
-msgid "STATIC"
-msgstr "СТАТИЧНИЙ"
-
-msgid "RAINBOW"
-msgstr "ВЕСЕЛКА"
-
-msgid "CHROMA"
-msgstr "CHROMA"
-
-msgid "PULSE"
-msgstr "ПУЛЬСАЦІЯ"
-
-msgid "BATTERY"
-msgstr ""
-
-msgid "BATTERY LEVELS"
-msgstr ""
-
-msgid "EDIT BATTERY LEVELS"
-msgstr ""
-
-msgid "COLOR PRESET"
-msgstr ""
-
 msgid "CUSTOM"
 msgstr "ВЛАСНИЙ"
-
-msgid "LED BRIGHTNESS"
-msgstr "ЯСКРАВІСТЬ LED"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "НАЛАШТУВАННЯ КОНТРОЛЕРІВ"
@@ -1378,50 +1324,7 @@ msgstr ""
 "утримуючи будь-яку кнопку. По завершенні натисніть південну кнопку для "
 "підтвердження."
 
-msgid "NUMBER OF LEVELS"
-msgstr ""
-
-#, c-format
-msgid "LEVEL %i"
-msgstr ""
-
-msgid "FROM BATTERY LEVEL"
-msgstr ""
-
 msgid "COLOR"
-msgstr ""
-
-msgid "EFFECT"
-msgstr ""
-
-msgid "FIXED"
-msgstr ""
-
-msgid "BLINK"
-msgstr ""
-
-msgid "CHARGER PLUGGED IN"
-msgstr ""
-
-msgid "PULSE LEVEL COLOR"
-msgstr ""
-
-msgid "LEVEL COLOR"
-msgstr ""
-
-msgid "BLINKING GREEN"
-msgstr ""
-
-msgid "PULSING GREEN"
-msgstr ""
-
-msgid "WHILE CHARGING"
-msgstr ""
-
-msgid "WHEN FULL"
-msgstr ""
-
-msgid "RESET TO DEFAULT"
 msgstr ""
 
 msgid "SOUTH"
@@ -1489,30 +1392,6 @@ msgstr "ГЛОБАЛЬНУ ГАРЯЧУ КЛАВІШУ НЕ ВИЯВЛЕНО"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "ВИЯВЛЕНО БІЛЬШЕ ОДНІЄЇ ГЛОБАЛЬНОЇ ГАРЯЧОЇ КЛАВІШІ"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
-
-msgid "DECLARE A NEW SPINNER"
-msgstr ""
-
-msgid "TRACKBALLS"
-msgstr ""
-
-msgid "USER DEFINED"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
-
-msgid "SPINNERS"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "ТОВЩИНА РАМКИ"
@@ -2204,13 +2083,6 @@ msgstr ""
 
 msgid "Are you sure?"
 msgstr "Ви впевнені?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
 
 msgid "ANDROID"
 msgstr ""

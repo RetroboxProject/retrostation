@@ -1103,26 +1103,11 @@ msgstr "O pulsa cualquier tecla para seguir sin él"
 msgid "RED"
 msgstr "ROJO"
 
-msgid "ORANGE"
-msgstr ""
-
-msgid "YELLOW"
-msgstr ""
-
 msgid "GREEN"
 msgstr "VERDE"
 
-msgid "CYAN"
-msgstr ""
-
 msgid "BLUE"
 msgstr "AZUL"
-
-msgid "PURPLE"
-msgstr ""
-
-msgid "PINK"
-msgstr ""
 
 msgid "WHITE"
 msgstr "BLANCO"
@@ -1337,47 +1322,8 @@ msgstr "TECLAS DE ACCESO RÁPIDO GLOBALES"
 msgid "KEYBOARD TO PADS"
 msgstr "TECLADO A MANDOS"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
-
-msgid "LED HARDWARE"
-msgstr "LEDS"
-
-msgid "ENABLE LED"
-msgstr "ACTIVAR LED"
-
-msgid "LED MODE"
-msgstr "MODO DE LED"
-
-msgid "STATIC"
-msgstr "ESTÁTICO"
-
-msgid "RAINBOW"
-msgstr "MULTICOLOR"
-
-msgid "CHROMA"
-msgstr "CROMA"
-
-msgid "PULSE"
-msgstr "PULSO"
-
-msgid "BATTERY"
-msgstr ""
-
-msgid "BATTERY LEVELS"
-msgstr ""
-
-msgid "EDIT BATTERY LEVELS"
-msgstr ""
-
-msgid "COLOR PRESET"
-msgstr ""
-
 msgid "CUSTOM"
 msgstr "PERSONALIZADO"
-
-msgid "LED BRIGHTNESS"
-msgstr "BRILLO DE LOS LEDS"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTES DE MANDOS"
@@ -1399,51 +1345,8 @@ msgstr ""
 "saltar los botones o sticks que no tengas, mantén pulsado cualquier botón. "
 "Cuando acabes, pulsa el botón sur para confirmar."
 
-msgid "NUMBER OF LEVELS"
-msgstr ""
-
-#, c-format
-msgid "LEVEL %i"
-msgstr ""
-
-msgid "FROM BATTERY LEVEL"
-msgstr ""
-
 msgid "COLOR"
 msgstr "COLOR"
-
-msgid "EFFECT"
-msgstr ""
-
-msgid "FIXED"
-msgstr ""
-
-msgid "BLINK"
-msgstr ""
-
-msgid "CHARGER PLUGGED IN"
-msgstr ""
-
-msgid "PULSE LEVEL COLOR"
-msgstr ""
-
-msgid "LEVEL COLOR"
-msgstr ""
-
-msgid "BLINKING GREEN"
-msgstr ""
-
-msgid "PULSING GREEN"
-msgstr ""
-
-msgid "WHILE CHARGING"
-msgstr ""
-
-msgid "WHEN FULL"
-msgstr ""
-
-msgid "RESET TO DEFAULT"
-msgstr ""
 
 msgid "SOUTH"
 msgstr "SUR"
@@ -1512,30 +1415,6 @@ msgstr "NO SE DETECTÓ NINGUNA TECLA DE ACCESO RÁPIDO GLOBAL"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "SE DETECTÓ MÁS DE UNA TECLA DE ACCESO RÁPIDO GLOBAL"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
-
-msgid "DECLARE A NEW SPINNER"
-msgstr ""
-
-msgid "TRACKBALLS"
-msgstr ""
-
-msgid "USER DEFINED"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
-
-msgid "SPINNERS"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "TAMAÑO DEL BORDE"
@@ -2230,13 +2109,6 @@ msgstr "APAGAR"
 
 msgid "Are you sure?"
 msgstr "¿Seguro?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
 
 msgid "ANDROID"
 msgstr "ANDROID"

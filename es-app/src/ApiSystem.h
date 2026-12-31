@@ -111,14 +111,6 @@ struct GlobalHotkey
   std::string action;
 };
 
-struct TrackballSpinner
-{
-  std::string name;
-  std::string type;
-  std::string source;
-  std::string key;
-};
-
 struct Keyboardtopad
 {
   std::string name;
@@ -145,12 +137,6 @@ std::string retroboxScript(const std::string& name);
 class ApiSystem : public IPdfHandler, public IExternalActivity
 {
 public:
-	enum LED_TYPE {
-		LED_TYPE_NONE,
-		LED_TYPE_UNIFIED,
-		LED_TYPE_ADDRESSABLE
-	};
-
 	enum ScriptId : unsigned int
 	{
 		WIFI = 0,
@@ -346,25 +332,6 @@ public:
 	bool	getBrightness(std::vector<BrightnessDevice>& value);
 	void	setBrightness(BrightnessDevice value);
 
-	// LED RGB sliders
-	bool getLED(int& red, int& green, int& blue);
-	void getLEDColours(int& red, int& green, int& blue);
-	void setLEDColours(int red, int green, int blue);
-
-	// LED Enabled?
-	bool isLEDEnabled();
-	void setLEDEnabled(bool enabled);
-
-	// LED Brightness
-	bool getLEDBrightness(int& value);
-	void setLEDBrightness(int value);
-
-	bool isLEDMonochrome();
-
-	// LED Mode
-	void setLEDMode(const std::string& mode);
-	std::vector<std::string> getLEDBatteryProfile();
-
 	std::vector<std::string> getWifiNetworks(bool scan = false);
 	std::string getConnectedWifiSsid();
 
@@ -458,10 +425,6 @@ public:
       	virtual void removeGlobalHotkey(const std::string& config, const std::string& key);
     	virtual void setGlobalHotkey(const std::string& config, const std::string& key, const std::string& action);
 
-    	virtual void detectTrackballSpinners(const std::string& type);
-    	virtual std::vector<TrackballSpinner> getTrackballSpinners();
-    	virtual void removeTrackballSpinners(const std::string& key);
-
       	virtual std::vector<Keyboardtopad> getKeyboardtopads();
       	virtual std::vector<KeyboardtopadDevice> getKeyboardtopadDevices(std::string config);
       	virtual std::vector<KeyboardtopadKey> getKeyboardtopadKeyValues();
@@ -492,7 +455,6 @@ protected:
     void launchExternalWindow_after(Window *window);
 
 private:
-	static LED_TYPE mSystemLedType;
 };
 
 #endif

@@ -1103,26 +1103,11 @@ msgstr "Или нажми любую клавишу, чтобы продолжи
 msgid "RED"
 msgstr "КРАСНЫЙ"
 
-msgid "ORANGE"
-msgstr ""
-
-msgid "YELLOW"
-msgstr ""
-
 msgid "GREEN"
 msgstr "ЗЕЛЁНЫЙ"
 
-msgid "CYAN"
-msgstr ""
-
 msgid "BLUE"
 msgstr "СИНИЙ"
-
-msgid "PURPLE"
-msgstr ""
-
-msgid "PINK"
-msgstr ""
 
 msgid "WHITE"
 msgstr "БЕЛЫЙ"
@@ -1335,47 +1320,8 @@ msgstr "ГЛОБАЛЬНЫЕ ХОТКЕИ"
 msgid "KEYBOARD TO PADS"
 msgstr "KEYBOARDTOPADS"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
-
-msgid "LED HARDWARE"
-msgstr "LED HARDWARE"
-
-msgid "ENABLE LED"
-msgstr "ВКЛЮЧИТЬ LED"
-
-msgid "LED MODE"
-msgstr "РЕЖИМ LED"
-
-msgid "STATIC"
-msgstr "СТАТИЧЕСКИЙ"
-
-msgid "RAINBOW"
-msgstr "РАДУГА"
-
-msgid "CHROMA"
-msgstr "ХРОМА"
-
-msgid "PULSE"
-msgstr "ПУЛЬСАЦИЯ"
-
-msgid "BATTERY"
-msgstr ""
-
-msgid "BATTERY LEVELS"
-msgstr ""
-
-msgid "EDIT BATTERY LEVELS"
-msgstr ""
-
-msgid "COLOR PRESET"
-msgstr ""
-
 msgid "CUSTOM"
 msgstr "ПОЛЬЗОВАТЕЛЬСКИЙ"
-
-msgid "LED BRIGHTNESS"
-msgstr "LED ЯРКОСТЬ"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "НАСТРОЙКИ КОНТРОЛЛЕРА"
@@ -1397,51 +1343,8 @@ msgstr ""
 "пропустить кнопки/стики, которых нет, удерживай любую кнопку. Когда "
 "закончишь, нажми нижнюю кнопку для подтверждения."
 
-msgid "NUMBER OF LEVELS"
-msgstr ""
-
-#, c-format
-msgid "LEVEL %i"
-msgstr ""
-
-msgid "FROM BATTERY LEVEL"
-msgstr ""
-
 msgid "COLOR"
 msgstr "ЦВЕТ"
-
-msgid "EFFECT"
-msgstr ""
-
-msgid "FIXED"
-msgstr ""
-
-msgid "BLINK"
-msgstr ""
-
-msgid "CHARGER PLUGGED IN"
-msgstr ""
-
-msgid "PULSE LEVEL COLOR"
-msgstr ""
-
-msgid "LEVEL COLOR"
-msgstr ""
-
-msgid "BLINKING GREEN"
-msgstr ""
-
-msgid "PULSING GREEN"
-msgstr ""
-
-msgid "WHILE CHARGING"
-msgstr ""
-
-msgid "WHEN FULL"
-msgstr ""
-
-msgid "RESET TO DEFAULT"
-msgstr ""
 
 msgid "SOUTH"
 msgstr "ЮГ"
@@ -1508,30 +1411,6 @@ msgstr "ГЛОБАЛЬНЫЙ ХОТКЕЙ НЕ ОБНАРУЖЕН"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "ОБНАРУЖЕНО БОЛЕЕ ОДНОГО ГЛОБАЛЬНОГО ХОТКЕЯ"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
-
-msgid "DECLARE A NEW SPINNER"
-msgstr ""
-
-msgid "TRACKBALLS"
-msgstr ""
-
-msgid "USER DEFINED"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
-
-msgid "SPINNERS"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "РАЗМЕР РАМКИ"
@@ -2227,13 +2106,6 @@ msgstr "ВЫКЛЮЧИТЬ"
 
 msgid "Are you sure?"
 msgstr "Точно?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
 
 msgid "ANDROID"
 msgstr "ANDROID"

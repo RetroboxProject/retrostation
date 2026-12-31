@@ -160,7 +160,6 @@ void GuiMenu::openSoundSettings()
 	s->addSwitch(_("LOWER MUSIC WHEN PLAYING VIDEO"), "VideoLowersMusic", true);
 
 
-    auto favoriteSwitch = std::make_shared<SwitchComponent>(mWindow);
     std::string favoritesFile = FavoriteMusicManager::getFavoriteMusicFilePath();
     bool hasFavorites = false;
     if (Utils::FileSystem::exists(favoritesFile))

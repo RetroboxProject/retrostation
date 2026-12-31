@@ -1106,26 +1106,11 @@ msgstr "O prem qualsevol tecla per continuar sense comandament"
 msgid "RED"
 msgstr "VERMELL"
 
-msgid "ORANGE"
-msgstr "TARONJA"
-
-msgid "YELLOW"
-msgstr "GROC"
-
 msgid "GREEN"
 msgstr "VERD"
 
-msgid "CYAN"
-msgstr "CIAN"
-
 msgid "BLUE"
 msgstr "BLAU"
-
-msgid "PURPLE"
-msgstr "PORPRA"
-
-msgid "PINK"
-msgstr "ROSA"
 
 msgid "WHITE"
 msgstr "BLANC"
@@ -1338,47 +1323,8 @@ msgstr "DRECERES GLOBALS"
 msgid "KEYBOARD TO PADS"
 msgstr "TECLATS"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr "TRACKBALLS I SPINNERS"
-
-msgid "LED HARDWARE"
-msgstr "LED DE MAQUINARI"
-
-msgid "ENABLE LED"
-msgstr "HABILITAR LED"
-
-msgid "LED MODE"
-msgstr "MODE LED"
-
-msgid "STATIC"
-msgstr "ESTÀTIC"
-
-msgid "RAINBOW"
-msgstr "ARC DE SANT MARTÍ"
-
-msgid "CHROMA"
-msgstr "CHROMA"
-
-msgid "PULSE"
-msgstr "PULSE"
-
-msgid "BATTERY"
-msgstr "BATERIA"
-
-msgid "BATTERY LEVELS"
-msgstr "NIVELLS DE BATERIA"
-
-msgid "EDIT BATTERY LEVELS"
-msgstr "EDITAR ELS NIVELLS DE BATERIA"
-
-msgid "COLOR PRESET"
-msgstr "PRESELECCIÓ DE COLOR"
-
 msgid "CUSTOM"
 msgstr "PERSONALITZAT"
-
-msgid "LED BRIGHTNESS"
-msgstr "BRILLANTOR DEL LED"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "AJUSTOS DE COMADAMENT"
@@ -1400,51 +1346,8 @@ msgstr ""
 "Per saltar els botons o palanques que no tinguis, mantén premut qualsevol "
 "botó. Quan acabis, prem el botó sud per confirmar."
 
-msgid "NUMBER OF LEVELS"
-msgstr "NOMBRE DE NIVELLS"
-
-#, c-format
-msgid "LEVEL %i"
-msgstr "NIVELL %i"
-
-msgid "FROM BATTERY LEVEL"
-msgstr "DES DE NIVELL DE BATERIA"
-
 msgid "COLOR"
 msgstr "COLOR"
-
-msgid "EFFECT"
-msgstr "EFECTE"
-
-msgid "FIXED"
-msgstr "FIX"
-
-msgid "BLINK"
-msgstr "PARPELLEIG"
-
-msgid "CHARGER PLUGGED IN"
-msgstr "CARREGADOR ENDOLLAT"
-
-msgid "PULSE LEVEL COLOR"
-msgstr "NIVELL DE COLOR DEL POLS"
-
-msgid "LEVEL COLOR"
-msgstr "NIVELL DE COLOR"
-
-msgid "BLINKING GREEN"
-msgstr "VERD PARPELLEJANT"
-
-msgid "PULSING GREEN"
-msgstr "VERD POLSANT"
-
-msgid "WHILE CHARGING"
-msgstr "MENTRE ES CARREGA"
-
-msgid "WHEN FULL"
-msgstr "QUAN ESTIGUI CARREGADA"
-
-msgid "RESET TO DEFAULT"
-msgstr "RESTABLIR PER DEFECTE"
 
 msgid "SOUTH"
 msgstr "SUD"
@@ -1511,30 +1414,6 @@ msgstr "DREÇERA GLOBAL NO DETECTADA"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "S’HA DETECTAT MÉS D’UNA DREÇERA GLOBAL"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr "DECLARAR UN NOU TRACKBALL"
-
-msgid "DECLARE A NEW SPINNER"
-msgstr "DECLARAR UN NOU SPINNER"
-
-msgid "TRACKBALLS"
-msgstr "TRACKBALLS"
-
-msgid "USER DEFINED"
-msgstr "PERSONALITZAT"
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr "VOLS ELIMINAR AQUEST TRACKBALL"
-
-msgid "SPINNERS"
-msgstr "SPINNERS"
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr "VOLS ELIMINAR AQUEST SPINNER"
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr "Tens 8 segons per a moure el dispositiu tant com puguis"
 
 msgid "BORDER SIZE"
 msgstr "MIDA DE LA VORA"
@@ -2229,17 +2108,6 @@ msgstr "APAGAR"
 
 msgid "Are you sure?"
 msgstr "Estàs segur?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
-"Batocera s'instal·larà després d’Android, no el sobreescriurà. La partició "
-"d'usuari d'Android es reduirà i s'esborrarà: es perdran aplicacions, jocs, "
-"fotos i qualsevol altre fitxer emmagatzemat a Android. Android com a tal es "
-"mantindrà instal·lat i començarà com un nou dispositiu resetejat."
 
 msgid "ANDROID"
 msgstr "ANDROID"

@@ -1107,26 +1107,11 @@ msgstr "Oder drücke eine beliebige Taste, um ohne fortzufahren"
 msgid "RED"
 msgstr "ROT"
 
-msgid "ORANGE"
-msgstr "ORANGE"
-
-msgid "YELLOW"
-msgstr "GELB"
-
 msgid "GREEN"
 msgstr "GRÜN"
 
-msgid "CYAN"
-msgstr "CYAN"
-
 msgid "BLUE"
 msgstr "BLAU"
-
-msgid "PURPLE"
-msgstr "VIOLETT"
-
-msgid "PINK"
-msgstr "PINK"
 
 msgid "WHITE"
 msgstr "WEISS"
@@ -1342,47 +1327,8 @@ msgstr "GLOBALE HOTKEYS"
 msgid "KEYBOARD TO PADS"
 msgstr "TASTATUR-ZU-PADS"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr "TRACKBALLS UND SPINNER"
-
-msgid "LED HARDWARE"
-msgstr "LED-HARDWARE"
-
-msgid "ENABLE LED"
-msgstr "LED AKTIVIEREN"
-
-msgid "LED MODE"
-msgstr "LED-MODUS"
-
-msgid "STATIC"
-msgstr "STATISCH"
-
-msgid "RAINBOW"
-msgstr "REGENBOGEN"
-
-msgid "CHROMA"
-msgstr "CHROMA"
-
-msgid "PULSE"
-msgstr "PULSIEREND"
-
-msgid "BATTERY"
-msgstr "AKKU"
-
-msgid "BATTERY LEVELS"
-msgstr "AKKULADESTUFEN"
-
-msgid "EDIT BATTERY LEVELS"
-msgstr "AKKULADESTUFEN"
-
-msgid "COLOR PRESET"
-msgstr "FARBVOREINSTELLUNG"
-
 msgid "CUSTOM"
 msgstr "BENUTZERDEFINIERT"
-
-msgid "LED BRIGHTNESS"
-msgstr "LED-HELLIGKEIT"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "CONTROLLER EINSTELLUNGEN"
@@ -1405,51 +1351,8 @@ msgstr ""
 "nicht hast, überspringst du durch Halten einer beliebigen Taste. Drücke zum "
 "Abschluss die Süd-Taste."
 
-msgid "NUMBER OF LEVELS"
-msgstr "ANZAHL DER STUFEN"
-
-#, c-format
-msgid "LEVEL %i"
-msgstr "STUFE %i"
-
-msgid "FROM BATTERY LEVEL"
-msgstr "AB AKKULADESTAND"
-
 msgid "COLOR"
 msgstr "FARBE"
-
-msgid "EFFECT"
-msgstr "EFFEKT"
-
-msgid "FIXED"
-msgstr "KONSTANT"
-
-msgid "BLINK"
-msgstr "BLINKEND"
-
-msgid "CHARGER PLUGGED IN"
-msgstr "LADEGERÄT ANGESCHLOSSEN"
-
-msgid "PULSE LEVEL COLOR"
-msgstr "LADESTANDSFARBE PULSIEREND"
-
-msgid "LEVEL COLOR"
-msgstr "LADESTANDSFARBE"
-
-msgid "BLINKING GREEN"
-msgstr "GRÜN BLINKEND"
-
-msgid "PULSING GREEN"
-msgstr "GRÜN PULSIEREND"
-
-msgid "WHILE CHARGING"
-msgstr "WÄHREND DES LADEVORGANGS"
-
-msgid "WHEN FULL"
-msgstr "BEI VOLLSTÄNDIGER LADUNG"
-
-msgid "RESET TO DEFAULT"
-msgstr "AUF STANDARDEINSTELLUNGEN ZURÜCKSETZEN"
 
 msgid "SOUTH"
 msgstr "SÜD"
@@ -1516,30 +1419,6 @@ msgstr "KEIN GLOBALER HOTKEY ERKANNT"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "MEHR ALS EIN GLOBALER HOTKEY ERKANNT"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr "NEUEN TRACKBALL HINZUFÜGEN"
-
-msgid "DECLARE A NEW SPINNER"
-msgstr "NEUEN SPINNER HINZUFÜGEN"
-
-msgid "TRACKBALLS"
-msgstr "TRACKBALLS"
-
-msgid "USER DEFINED"
-msgstr "BENUTZERDEFINIERT"
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr "MÖCHTEST DU DIESEN TRACKBALL ENTFERNEN?"
-
-msgid "SPINNERS"
-msgstr "SPINNER"
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr "MÖCHTEST DU DIESEN SPINNER ENTFERNEN?"
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr "Du hast 8 Sekunden, um das Gerät so viel wie möglich zu bewegen"
 
 msgid "BORDER SIZE"
 msgstr "RAHMENGRÖSSE"
@@ -2237,18 +2116,6 @@ msgstr "HERUNTERFAHREN"
 
 msgid "Are you sure?"
 msgstr "Bist du sicher?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
-"Batocera wird neben Android installiert und ersetzt es nicht. Die Android-"
-"Benutzerdatenpartition wird verkleinert und gelöscht: Apps, Spiele, Fotos "
-"und alle anderen in Android gespeicherten Dateien gehen verloren. Android "
-"selbst bleibt installiert und startet wie ein auf Werkseinstellungen "
-"zurückgesetztes Gerät."
 
 msgid "ANDROID"
 msgstr "ANDROID"

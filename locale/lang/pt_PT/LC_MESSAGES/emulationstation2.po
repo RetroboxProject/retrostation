@@ -1102,26 +1102,11 @@ msgstr "Ou carrega em qualquer tecla para continuar sem comando"
 msgid "RED"
 msgstr "VERMELHO"
 
-msgid "ORANGE"
-msgstr "LARANJA"
-
-msgid "YELLOW"
-msgstr "AMARELO"
-
 msgid "GREEN"
 msgstr "VERDE"
 
-msgid "CYAN"
-msgstr "CIANO"
-
 msgid "BLUE"
 msgstr "AZUL"
-
-msgid "PURPLE"
-msgstr "ROXO"
-
-msgid "PINK"
-msgstr "ROSA"
 
 msgid "WHITE"
 msgstr "BRANCO"
@@ -1334,47 +1319,8 @@ msgstr "TECLAS DE ATALHO GLOBAIS"
 msgid "KEYBOARD TO PADS"
 msgstr "TECLADO PARA COMANDOS (KEYBOARDTOPADS)"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr "TRACKBALLS E SPINNERS"
-
-msgid "LED HARDWARE"
-msgstr "LED HARDWARE"
-
-msgid "ENABLE LED"
-msgstr "ATIVAR LED"
-
-msgid "LED MODE"
-msgstr "MODO LED"
-
-msgid "STATIC"
-msgstr "ESTÁTICO"
-
-msgid "RAINBOW"
-msgstr "ARCO-ÍRIS"
-
-msgid "CHROMA"
-msgstr "CROMÁTICO"
-
-msgid "PULSE"
-msgstr "PULSAÇÃO"
-
-msgid "BATTERY"
-msgstr "BATERIA"
-
-msgid "BATTERY LEVELS"
-msgstr "NÍVEIS DA BATERIA"
-
-msgid "EDIT BATTERY LEVELS"
-msgstr "EDITAR NÍVEIS DA BATERIA"
-
-msgid "COLOR PRESET"
-msgstr "PREDEFINIÇÃO DE COR"
-
 msgid "CUSTOM"
 msgstr "PERSONALIZADO"
-
-msgid "LED BRIGHTNESS"
-msgstr "BRILHO DO LED"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "DEFINIÇÕES DO COMANDO"
@@ -1396,51 +1342,8 @@ msgstr ""
 "saltar os botões ou analógicos que não tens, mantém qualquer botão "
 "pressionado. Quando acabares, carrega no botão sul para confirmar."
 
-msgid "NUMBER OF LEVELS"
-msgstr "NÚMERO DE NÍVEIS"
-
-#, c-format
-msgid "LEVEL %i"
-msgstr "NÍVEL %i"
-
-msgid "FROM BATTERY LEVEL"
-msgstr "A PARTIR DO NÍVEL DA BATERIA"
-
 msgid "COLOR"
 msgstr "COR"
-
-msgid "EFFECT"
-msgstr "EFEITO"
-
-msgid "FIXED"
-msgstr "FIXO"
-
-msgid "BLINK"
-msgstr "INTERMITENTE"
-
-msgid "CHARGER PLUGGED IN"
-msgstr "CARREGADOR LIGADO"
-
-msgid "PULSE LEVEL COLOR"
-msgstr "NÍVEL DA COR PULSANTE"
-
-msgid "LEVEL COLOR"
-msgstr "NÍVEL DA COR"
-
-msgid "BLINKING GREEN"
-msgstr "VERDE INTERMITENTE"
-
-msgid "PULSING GREEN"
-msgstr "VERDE PULSANTE"
-
-msgid "WHILE CHARGING"
-msgstr "DURANTE O CARREGAMENTO"
-
-msgid "WHEN FULL"
-msgstr "QUANDO ESTIVER TOTALMENTE CARREGADA"
-
-msgid "RESET TO DEFAULT"
-msgstr "REPOR PREDEFINIÇÕES"
 
 msgid "SOUTH"
 msgstr "SUL"
@@ -1507,30 +1410,6 @@ msgstr "NENHUMA TECLA DE ATALHO GLOBAL DETECTADA"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "MAIS DE UMA TECLA DE ATALHO GLOBAL DETECTADA"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr "DEFINIR UM NOVO TRACKBALL"
-
-msgid "DECLARE A NEW SPINNER"
-msgstr "DEFINIR UM NOVO SPINNER"
-
-msgid "TRACKBALLS"
-msgstr "TRACKBALLS"
-
-msgid "USER DEFINED"
-msgstr "DEFINIDO PELO UTILIZADOR"
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr "QUERES REMOVER ESTE TRACKBALL?"
-
-msgid "SPINNERS"
-msgstr "SPINNERS"
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr "QUERES REMOVER ESTE SPINNER?"
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr "Tem 8 segundos para mover o dispositivo o máximo possível"
 
 msgid "BORDER SIZE"
 msgstr "TAMANHO DA BORDA"
@@ -2227,18 +2106,6 @@ msgstr "DESLIGAR"
 
 msgid "Are you sure?"
 msgstr "Tens a certeza?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
-"O Batocera será instalado em conjunto com o Android, não o substituirá. O "
-"Android a partição de dados do utilizador será reduzida e apagada: "
-"aplicações, jogos, fotografias e quaisquer outros ficheiros armazenados no "
-"Android serão perdidos. O próprio Android permanecerá instalado e iniciará "
-"como um dispositivo reposto de fábrica."
 
 msgid "ANDROID"
 msgstr "ANDROID"

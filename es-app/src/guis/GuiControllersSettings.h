@@ -25,16 +25,11 @@ private:
 	void reopen(int autoSel);
 #ifdef BATOCERA
 	void addBehaviorSettings();
-	void addLedSettings(int autoSel);
 #endif
 
 	void openControllersHotkeys();
   	void openGlobalHotkeys();
   	void openKeyboardtopads();
-    	void openTrackballSpinners();
-  	void openLEDBatteryLevels();
   	void initializeGlobalHotkeys(Window* window, GuiSettings* s);
   	void declareGlobalHotkey(Window* window, GuiSettings* s);
-  	void initializeTrackballSpinners(Window* window, GuiSettings* s);
-  	void declareTrackballSpinners(Window* window, GuiSettings* s, const std::string& type);
 };

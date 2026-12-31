@@ -1089,26 +1089,11 @@ msgstr ""
 msgid "RED"
 msgstr "MERAH"
 
-msgid "ORANGE"
-msgstr ""
-
-msgid "YELLOW"
-msgstr ""
-
 msgid "GREEN"
 msgstr "HIJAU"
 
-msgid "CYAN"
-msgstr ""
-
 msgid "BLUE"
 msgstr "BIRU"
-
-msgid "PURPLE"
-msgstr ""
-
-msgid "PINK"
-msgstr ""
 
 msgid "WHITE"
 msgstr "PUTIH"
@@ -1316,47 +1301,8 @@ msgstr "TOMBOL PINTAS GLOBAL"
 msgid "KEYBOARD TO PADS"
 msgstr "KEYBOARD KE PAD"
 
-msgid "TRACKBALLS AND SPINNERS"
-msgstr ""
-
-msgid "LED HARDWARE"
-msgstr "PERANGKAT LED"
-
-msgid "ENABLE LED"
-msgstr "AKTIFKAN LED"
-
-msgid "LED MODE"
-msgstr "MODE LED"
-
-msgid "STATIC"
-msgstr "STATIS"
-
-msgid "RAINBOW"
-msgstr "PELANGI"
-
-msgid "CHROMA"
-msgstr "CHROMA"
-
-msgid "PULSE"
-msgstr "DENYUT (PULSE)"
-
-msgid "BATTERY"
-msgstr ""
-
-msgid "BATTERY LEVELS"
-msgstr ""
-
-msgid "EDIT BATTERY LEVELS"
-msgstr ""
-
-msgid "COLOR PRESET"
-msgstr ""
-
 msgid "CUSTOM"
 msgstr "KUSTOM"
-
-msgid "LED BRIGHTNESS"
-msgstr "KECERAHAN LED"
 
 msgid "CONTROLLER SETTINGS"
 msgstr "PENGATURAN CONTROLLER"
@@ -1378,50 +1324,7 @@ msgstr ""
 "Lewati tombol/sticks yang tidak tersedia dengan menahan tombol apapun. Tekan "
 "tombol selatan(bawah) untuk konfirmasi ketika selesai."
 
-msgid "NUMBER OF LEVELS"
-msgstr ""
-
-#, c-format
-msgid "LEVEL %i"
-msgstr ""
-
-msgid "FROM BATTERY LEVEL"
-msgstr ""
-
 msgid "COLOR"
-msgstr ""
-
-msgid "EFFECT"
-msgstr ""
-
-msgid "FIXED"
-msgstr ""
-
-msgid "BLINK"
-msgstr ""
-
-msgid "CHARGER PLUGGED IN"
-msgstr ""
-
-msgid "PULSE LEVEL COLOR"
-msgstr ""
-
-msgid "LEVEL COLOR"
-msgstr ""
-
-msgid "BLINKING GREEN"
-msgstr ""
-
-msgid "PULSING GREEN"
-msgstr ""
-
-msgid "WHILE CHARGING"
-msgstr ""
-
-msgid "WHEN FULL"
-msgstr ""
-
-msgid "RESET TO DEFAULT"
 msgstr ""
 
 msgid "SOUTH"
@@ -1489,30 +1392,6 @@ msgstr "TIDAK ADA TOMBOL PINTAS GLOBAL TERDETEKSI"
 
 msgid "MORE THAN ONE GLOBAL HOTKEY DETECTED"
 msgstr "LEBIH DARI SATU TOMBOL PINTAS GLOBAL TERDETEKSI"
-
-msgid "DECLARE A NEW TRACKBALL"
-msgstr ""
-
-msgid "DECLARE A NEW SPINNER"
-msgstr ""
-
-msgid "TRACKBALLS"
-msgstr ""
-
-msgid "USER DEFINED"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS TRACKBALL"
-msgstr ""
-
-msgid "SPINNERS"
-msgstr ""
-
-msgid "DO YOU WANT TO REMOVE THIS SPINNER"
-msgstr ""
-
-msgid "You've 8 seconds to move the device as much as possible"
-msgstr ""
 
 msgid "BORDER SIZE"
 msgstr "UKURAN"
@@ -2202,13 +2081,6 @@ msgstr ""
 
 msgid "Are you sure?"
 msgstr "Yakin?"
-
-msgid ""
-"Batocera will be installed alongside Android, not replace it. The Android "
-"userdata partition will be shrunk and wiped: apps, games, photos and any "
-"other files stored in Android will be lost. Android itself stays installed "
-"and will start as a newly reset device."
-msgstr ""
 
 msgid "ANDROID"
 msgstr ""
