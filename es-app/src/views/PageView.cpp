@@ -109,4 +109,7 @@ void PageView::render(const Transform4x4f& parentTrans)
 	trans = trans * getTransform();
 	Renderer::setMatrix(trans);
 	renderPage(trans);
+
+	if (mPageHeader != nullptr)
+		mPageHeader->renderEdges(trans);
 }

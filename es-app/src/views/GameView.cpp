@@ -1102,7 +1102,10 @@ void GameView::render(const Transform4x4f& parentTrans)
 	if (mBlur != nullptr || mHeader == nullptr)
 		drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
 	if (mHeader != nullptr)
+	{
 		mHeader->render(trans);
+		mHeader->renderEdges(trans);
+	}
 
 	renderPanels(trans);
 

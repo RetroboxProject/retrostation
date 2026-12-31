@@ -41,6 +41,9 @@ public:
 
 	void render(const Transform4x4f& parentTrans) override;
 
+	// The lines between its bands and the page, once what is in the page is drawn: they are the same whatever is next to them
+	void renderEdges(const Transform4x4f& parentTrans);
+
 private:
 	void layoutTitle();
 	std::unique_ptr<RoundButton> makeButton(const std::string& icon, const std::function<void()>& action, float x);

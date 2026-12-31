@@ -91,10 +91,9 @@ void PageHeader::render(const Transform4x4f& parentTrans)
 {
 	mTitle.setColor(ThemeData::getMenuTheme()->Title.color); // (the theme may change with the page open: its options are in one)
 
-	// the panel, with the title and the help over darker bands that have a line at the edge
+	// the panel, with the title and the help over darker bands (see renderEdges)
 	const auto theme = ThemeData::getMenuTheme();
 	const float width = mSize.x(), bottom = UiMetrics::pageBottom();
-	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 540.0f));
 	const unsigned int edge = theme->getPageEdgeColor();
 
 	Renderer::setMatrix(parentTrans * getTransform());
@@ -103,13 +102,23 @@ void PageHeader::render(const Transform4x4f& parentTrans)
 	{
 		Renderer::drawRect(0.0f, mBand, width, bottom - mBand, theme->getPageColor());
 		Renderer::drawRect(0.0f, bottom, width, mSize.y() - bottom, edge);
-		Renderer::drawRect(0.0f, bottom, width, line, faintText(0x40));
 	}
-	Renderer::drawRect(0.0f, mBand, width, line, faintText(0x40)); // (it is see-through: over the panel)
 
 	GuiComponent::render(parentTrans);
 
 	// (as the pages of the menus: the help is under what is pushed over the main view)
 	if (mWindow->peekGui() == getParent())
 		mWindow->renderHelpPromptsEarly(parentTrans);
+}
+
+void PageHeader::renderEdges(const Transform4x4f& parentTrans)
+{
+	const auto theme = ThemeData::getMenuTheme();
+	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 540.0f));
+	const unsigned int color = Renderer::mixColors(theme->getPageEdgeColor() | 0xFF, theme->Text.color | 0xFF, 0.25f);
+
+	Renderer::setMatrix(parentTrans * getTransform());
+	Renderer::drawRect(0.0f, mBand, mSize.x(), line, color);
+	if (!mOverPicture)
+		Renderer::drawRect(0.0f, UiMetrics::pageBottom(), mSize.x(), line, color);
 }
