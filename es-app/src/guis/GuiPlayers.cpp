@@ -341,7 +341,7 @@ void GuiPlayers::renderCard(const Transform4x4f& trans, int player)
 	if (selected)
 	{
 		Renderer::setMatrix(cardTrans);
-		drawOutline(0, 0, mSide, mSide, ThemeData::getMenuTheme()->Text.color);
+		drawOutline(0, 0, mSide, mSide, cursorColor());
 	}
 }
 

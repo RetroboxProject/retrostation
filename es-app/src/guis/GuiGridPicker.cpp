@@ -260,8 +260,6 @@ void GuiGridPicker::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	renderChildren(trans);
 
-	auto theme = ThemeData::getMenuTheme();
-
 	// Each picture on a cell of its own, all the same; the cursor is the outline of the cell
 	for (int i = 0; i < cellsInPage(); i++)
 	{
@@ -276,7 +274,7 @@ void GuiGridPicker::render(const Transform4x4f& parentTrans)
 		if (selected)
 		{
 			Renderer::setMatrix(trans);
-			drawOutline(rect.x(), rect.y(), rect.z(), rect.w(), theme->Text.color);
+			drawOutline(rect.x(), rect.y(), rect.z(), rect.w(), cursorColor());
 		}
 	}
 }

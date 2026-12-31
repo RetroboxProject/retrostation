@@ -136,14 +136,10 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 	up.translate(Vector3f(0.0f, (1.0f - s * s * (3.0f - 2.0f * s)) * dockTravel(), 0.0f));
 	Renderer::setMatrix(up);
 
-	auto theme = ThemeData::getMenuTheme();
 	int count = 0;
 	const ImagoColor* colors = imagoColors(count);
 	const int chosen = mColorMode ? wallpaperColorIndex() : mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? tileColorIndex() : -1;
 	const HomeLayout::Kind kind = mTileSelected >= 0 && mTileSelected < (int)mTiles.size() ? mTiles[mTileSelected].kind : HomeLayout::Kind::DigitalClock;
-
-	const double seconds = mPulseTime;
-	const float keep = 1.0f - 0.38f * (0.5f + 0.5f * (float)std::sin(seconds * 2.0 * M_PI / 1.1));
 
 	for (int i = 0; i < swatchTotal(); i++)
 	{
@@ -185,12 +181,9 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 
 		drawVolume(mWindow, up, x, y, w, h, radius);
 
-		// the one that is chosen has the outline of every cursor, which pulses
+		// the one that is chosen has the outline of every cursor
 		if (on)
-		{
-			const unsigned int shade = (unsigned int)(255.0f * keep);
-			drawOutline(x - 3, y - 3, w + 6, h + 6, (shade << 24) | (shade << 16) | (shade << 8) | 0xFF, uiLine(), radius + 3);
-		}
+			drawOutline(x - 3, y - 3, w + 6, h + 6, cursorColor(), uiLine(), radius + 3);
 
 		// the check: two strokes
 		if (check)
@@ -216,7 +209,6 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		if (i == 0)
 			drawPanel(x + w * 0.4f, y + h * 0.4f, w * 0.2f, h * 0.2f, ThemeData::ThemeMenu::luminance(color) > 0.5f ? 0x000000A0 : 0xFFFFFFC0, w * 0.1f);
 	}
-	(void) theme;
 }
 
 // It is seen at once (whoever calls keeps the settings)

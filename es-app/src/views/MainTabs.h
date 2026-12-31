@@ -58,6 +58,9 @@ public:
 unsigned int menuSelectionColor();
 unsigned int menuSelectionTextColor();
 
+// The color of the cursor of what is not a menu: the selector of the theme, so it is the same as in the library and the menus
+unsigned int cursorColor();
+
 // The times of the move between sections (ms). A fade goes to dark and comes back
 constexpr float SECTION_SLIDE_TIME = 280.0f;
 constexpr int SECTION_FRAME_MAX = 50; // a frame that takes longer (a view that is made, its pictures) delays the move, it does not skip it

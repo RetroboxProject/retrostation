@@ -262,7 +262,7 @@ void GuiClock::render(const Transform4x4f& parentTrans)
 	const float margin = std::round(size.x() * 0.13f);
 	Renderer::setMatrix(trans);
 	drawPanel(at.x() + margin, at.y(), size.x() - 2.0f * margin, size.y(), faintText(0x28), radius);
-	drawOutline(at.x() + margin, at.y(), size.x() - 2.0f * margin, size.y(), ThemeData::getMenuTheme()->Text.color, uiLine(), radius);
+	drawOutline(at.x() + margin, at.y(), size.x() - 2.0f * margin, size.y(), cursorColor(), uiLine(), radius);
 
 	for (int i = 0; i < (int)mColumns.size(); i++)
 		mColumns[i].text->setText(i == HALF ? (mTime[HOURS] < 12 ? "AM" : "PM") : Utils::String::format("%02d", shown(i)));

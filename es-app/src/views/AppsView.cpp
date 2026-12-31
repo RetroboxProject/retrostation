@@ -833,7 +833,7 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		if (selected)
 		{
 			Renderer::setMatrix(cellTrans);
-			drawOutline(inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, theme->Text.color, uiLine(), uiRadius());
+			drawOutline(inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, cursorColor(), uiLine(), uiRadius());
 		}
 	}
 

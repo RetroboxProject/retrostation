@@ -364,7 +364,7 @@ void GuiCalendar::render(const Transform4x4f& parentTrans)
 		if ((int)i == grid.selected)
 		{
 			drawPanel(x + at.cellW * 0.06f, y + at.cellH * 0.06f, at.cellW * 0.88f, at.cellH * 0.88f, faintText(0x28), radius);
-			drawOutline(x + at.cellW * 0.06f, y + at.cellH * 0.06f, at.cellW * 0.88f, at.cellH * 0.88f, theme->Text.color, uiLine(), radius);
+			drawOutline(x + at.cellW * 0.06f, y + at.cellH * 0.06f, at.cellW * 0.88f, at.cellH * 0.88f, cursorColor(), uiLine(), radius);
 		}
 
 		if (cell.text.empty())

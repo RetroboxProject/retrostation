@@ -238,7 +238,7 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 	{
 		bool strong = marked || (editing && selected);
 		Renderer::setMatrix(tileTrans);
-		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? theme->Text.color : faintText(0x60), uiLine(), radius);
+		drawOutline(inset, inset, w - 2 * inset, h - 2 * inset, strong ? cursorColor() : faintText(0x60), uiLine(), radius);
 	}
 
 	// a tile that was just chosen (touched) lights up and fades
@@ -324,7 +324,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans, const std::shared_ptr
 		cellTrans.translate(Vector3f(x, y, 0));
 		Renderer::setMatrix(cellTrans);
 		drawPanel(inset, inset, cell - 2 * inset, cell - 2 * inset, faintText(lightScheme() ? 0x0C : 0x0A), uiRadius());
-		drawOutline(inset, inset, cell - 2 * inset, cell - 2 * inset, theme->Text.color, uiLine(), uiRadius());
+		drawOutline(inset, inset, cell - 2 * inset, cell - 2 * inset, cursorColor(), uiLine(), uiRadius());
 	}
 
 	Renderer::popClipRect();

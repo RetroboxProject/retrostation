@@ -704,7 +704,7 @@ void GalleryView::renderPage(const Transform4x4f& trans)
 			if (index == mSelected)
 			{
 				Renderer::setMatrix(cellTrans);
-				drawOutline(0, 0, mCell, mCell, theme->Text.color, uiLine(), radius);
+				drawOutline(0, 0, mCell, mCell, cursorColor(), uiLine(), radius);
 			}
 		}
 	}

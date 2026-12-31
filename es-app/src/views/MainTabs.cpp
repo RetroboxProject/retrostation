@@ -32,6 +32,13 @@ unsigned int menuSelectionColor()
 	return (color & 0xFF) >= 0x80 ? color : 0xFFFFFF30;
 }
 
+unsigned int cursorColor()
+{
+	const auto& theme = ThemeData::getMenuTheme();
+	const unsigned int selector = theme->Text.selectorColor;
+	return ((selector & 0xFF) >= 0x80 ? selector : theme->Text.color) | 0xFF; // (a theme may have it see-through: then the text)
+}
+
 unsigned int menuSelectionTextColor()
 {
 	auto theme = ThemeData::getMenuTheme();
@@ -199,7 +206,7 @@ void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect
 
 	drawRaised(window, trans, x, y, w, h, fill, radius);
 	if (selected)
-		drawOutline(x, y, w, h, ThemeData::getMenuTheme()->Text.color, uiLine(), radius);
+		drawOutline(x, y, w, h, cursorColor(), uiLine(), radius);
 }
 
 float viewTop()
