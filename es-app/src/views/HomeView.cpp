@@ -32,6 +32,8 @@ HomeView::HomeView(Window* window)
 		mDockDisc[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 
 	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
+	mDockHintText = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mDockHintTip = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 
 	mWallpaper = std::unique_ptr<WallpaperView>(new WallpaperView(window));
 
@@ -359,6 +361,18 @@ void HomeView::relayoutDock()
 		mDockRing->setImage(makeSvg(svg));
 		mDockRing->setResize((float)std::round(size / u), (float)std::round(size / u));
 		mDockRing->setOrigin(0.5f, 0.5f);
+	}
+
+	// the tip of the bubble
+	{
+		const float width = std::round(dock.h * 0.24f), height = std::round(dock.h * 0.12f);
+		mDockHintTip->setImage(makeSvg("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(width) + "\" height=\"" + px(height) + "\" viewBox=\"0 0 1000 500\"><path d=\"M0 0H1000L500 500Z\" fill=\"#ffffff\"/></svg>"));
+		mDockHintTip->setResize(width, height);
+		mDockHintTip->setOrigin(0.5f, 0.0f);
+
+		mDockHintText->setFont(UiMetrics::uiFont(UiMetrics::TEXT, FONT_PATH_CONDENSED));
+		mDockHintText->setHorizontalAlignment(ALIGN_CENTER);
+		mDockHintText->setVerticalAlignment(ALIGN_CENTER);
 	}
 
 	for (int i = 0; i < DOCK_COUNT; i++)
@@ -972,6 +986,7 @@ void HomeView::onShow()
 void HomeView::activateDock(int index)
 {
 	Window* window = mWindow;
+	mDockHintMs = 0;
 
 	switch (index)
 	{
@@ -1054,6 +1069,7 @@ void HomeView::move(int dx, int dy)
 	// the dock is under the content
 	if (mDockFocus)
 	{
+		mDockHover = -1; // (the mouse may have been left on another one)
 		if (dx != 0)
 		{
 			int next = mDock + dx;
@@ -1296,6 +1312,10 @@ void HomeView::update(int deltaTime)
 		mDockLight[i] = buttonLight(mDockLight[i], i == mDockPressed, i == mDockHover, deltaTime);
 		mDockRise[i] = std::min(1.0f, std::max(0.0f, mDockRise[i] + (dockSelected(i) ? grow : -grow)));
 	}
+
+	const int pointed = mDockPressed >= 0 ? -1 : mDockHover >= 0 ? mDockHover : mDockFocus ? mDock : -1;
+	mDockHintMs = pointed == mDockHint ? mDockHintMs + deltaTime : 0;
+	mDockHint = pointed;
 
 	// a direction that is held: it goes on after a moment (and stops if something else took the input)
 	mHeld.update(deltaTime, mWindow->peekGui() == ViewController::get(), [this](int dx, int dy) { stepDirection(dx, dy); });

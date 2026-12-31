@@ -6071,3 +6071,6 @@ msgstr ""
 
 msgid "SELECT ALL THE TEXT"
 msgstr ""
+
+msgid "GALLERY"
+msgstr ""

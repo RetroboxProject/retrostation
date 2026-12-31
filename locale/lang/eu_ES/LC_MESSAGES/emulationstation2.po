@@ -6556,3 +6556,6 @@ msgstr "ITSATSI"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "HAUTATU DENA"
+
+msgid "GALLERY"
+msgstr "GALERIA"

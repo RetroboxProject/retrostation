@@ -6257,3 +6257,6 @@ msgstr "ENGANXA"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "SELECCIONA-HO TOT"
+
+msgid "GALLERY"
+msgstr "GALERIA"

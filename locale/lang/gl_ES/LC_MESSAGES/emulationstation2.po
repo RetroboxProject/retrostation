@@ -6263,3 +6263,6 @@ msgstr "PEGAR"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "SELECCIONAR TODO"
+
+msgid "GALLERY"
+msgstr "GALERÍA"

@@ -7243,3 +7243,6 @@ msgstr "ВСТАВИТЬ"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "ВЫБРАТЬ ВСЁ"
+
+msgid "GALLERY"
+msgstr "ГАЛЕРЕЯ"

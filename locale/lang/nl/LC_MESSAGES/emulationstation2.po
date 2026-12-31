@@ -6235,3 +6235,6 @@ msgstr "PLAKKEN"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "ALLES SELECTEREN"
+
+msgid "GALLERY"
+msgstr "GALERIJ"

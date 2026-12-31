@@ -104,6 +104,7 @@ private:
 	void activateDock(int index);
 	void relayoutDock();
 	void renderDock(const Transform4x4f& trans);
+	void renderDockHint(const Transform4x4f& trans);
 	void renderInfo(const Transform4x4f& trans);
 	void renderScrollbar(const Transform4x4f& trans);
 	bool scrollbarAt(int x, int y) const;
@@ -280,6 +281,12 @@ private:
 	bool mHasApps = true;
 	int mDockHover = -1;
 	int mDockPressed = -1;
+	// what an icon is, in a bubble over it: the icon that is pointed at, and for how long (it takes a while to come)
+	static constexpr int DOCK_HINT_MS = 1500;
+	int mDockHint = -1;
+	int mDockHintMs = 0;
+	std::unique_ptr<TextComponent> mDockHintText;
+	std::unique_ptr<ImageComponent> mDockHintTip;
 	float mDockLight[DOCK_COUNT] = {};
 	float mDockRise[DOCK_COUNT] = {}; // how much each circle has grown for the cursor: from 0 to 1
 	static constexpr float DOCK_LIFT = 1.1f; // the size of the one that has it

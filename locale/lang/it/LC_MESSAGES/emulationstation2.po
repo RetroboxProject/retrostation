@@ -7434,3 +7434,6 @@ msgstr "INCOLLA"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "SELEZIONA TUTTO"
+
+msgid "GALLERY"
+msgstr "GALLERIA"

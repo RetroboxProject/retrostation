@@ -6534,3 +6534,6 @@ msgstr "WKLEJ"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "ZAZNACZ WSZYSTKO"
+
+msgid "GALLERY"
+msgstr "GALERIA"

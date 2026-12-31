@@ -530,5 +530,46 @@ void HomeView::renderDock(const Transform4x4f& trans)
 		mDockIcon[i]->setColorShift(colors.second);
 		mDockIcon[i]->render(trans);
 	}
+
+	if (mDockHint >= 0 && mDockHintMs > DOCK_HINT_MS && dockShown(mDockHint))
+		renderDockHint(trans);
+}
+
+void HomeView::renderDockHint(const Transform4x4f& trans)
+{
+	const std::string names[DOCK_COUNT] = { _("NOW PLAYING"), _("APPS"), _("LIBRARY"),
+#ifdef __ANDROID__
+		_("GALLERY"), // (the one of the system)
+#else
+		_("SCREENSHOTS"),
+#endif
+		_("STATISTICS"), _("SETTINGS"), GuiMenu::offersPower() ? _("POWER MENU") : _("QUIT") };
+
+	const auto theme = ThemeData::getMenuTheme();
+	const auto font = mDockHintText->getFont();
+	const Renderer::Rect dock = dockRect();
+	const float opacity = std::min(1.0f, (float)(mDockHintMs - DOCK_HINT_MS) / 140.0f);
+	const auto faded = [opacity](unsigned int color) { return (color & 0xFFFFFF00) | (unsigned int)(255.0f * opacity); };
+
+	const float w = std::ceil(font->sizeText(names[mDockHint]).x()) + dock.h * 0.5f;
+	const float h = std::round(dock.h * 0.56f);
+	const float cx = dock.x + (dockSlot(mDockHint) + 0.5f) * dock.w / dockCount();
+	const float x = std::round(std::max(0.0f, std::min(cx - w / 2, mSize.x() - w)));
+	const float y = std::round(dock.y - dock.h * 0.28f - h);
+	const unsigned int color = faded(theme->getPageColor());
+
+	Renderer::setMatrix(trans);
+	drawShadow(x, y, w, h, h * 0.3f, -1, 0.2f * opacity);
+	drawPanel(x, y, w, h, color, h * 0.3f);
+
+	mDockHintTip->setPosition(cx, y + h);
+	mDockHintTip->setColorShift(color);
+	mDockHintTip->render(trans);
+
+	mDockHintText->setText(names[mDockHint]);
+	mDockHintText->setColor(faded(theme->Text.color));
+	mDockHintText->setPosition(x, y);
+	mDockHintText->setSize(w, h);
+	mDockHintText->render(trans);
 }
 

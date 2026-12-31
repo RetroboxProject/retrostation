@@ -6237,3 +6237,6 @@ msgstr "COLLER"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "TOUT SÉLECTIONNER"
+
+msgid "GALLERY"
+msgstr "GALERIE"

@@ -6250,3 +6250,6 @@ msgstr "EINFÜGEN"
 
 msgid "SELECT ALL THE TEXT"
 msgstr "ALLES AUSWÄHLEN"
+
+msgid "GALLERY"
+msgstr "GALERIE"
