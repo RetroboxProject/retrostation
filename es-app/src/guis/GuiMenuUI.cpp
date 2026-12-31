@@ -821,7 +821,7 @@ void GuiMenu::addIndicatorSettings(GuiSettings* s)
 #ifdef __ANDROID__
 	tops.push_back(std::make_pair(_("NOTIFICATION BAR OF ANDROID"), std::string("system")));
 #endif
-	// (the bar of Android takes its strip from the screen: everything is laid out again)
+	// (what keeps clear of the bar of Android is made again)
 	const std::string before = Settings::getInstance()->getString("TopBarMode");
 	if (ViewController::homeEnabled())
 		top = s->addOptionList(_("TOP OF THE SCREEN"), tops, "TopBarMode", true, [s, before]
@@ -831,19 +831,6 @@ void GuiMenu::addIndicatorSettings(GuiSettings* s)
 		});
 
 	Window* window = mWindow;
-#ifdef __ANDROID__
-	if (top != nullptr)
-		s->addOptionList(_("COLOR OF THE NOTIFICATION BAR"), _("In automatic it has the color of the menus of the theme, and over Home it is transparent."),
-			{ { _("AUTO"), "" },{ _("LIGHT"), "light" },{ _("DARK"), "dark" } }, "AndroidBarColor", true, nullptr)->setBlocked([window, top]
-		{
-			if (top->getSelected() == "system")
-				return false;
-
-			window->displayNotificationMessage(_("THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"));
-			return true;
-		});
-#endif
-
 	const std::function<bool()> onlyIndicators = [window, top]
 	{
 		if (top == nullptr || top->getSelected() == "indicators")

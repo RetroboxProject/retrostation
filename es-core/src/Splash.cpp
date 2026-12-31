@@ -18,7 +18,6 @@ Splash::Splash(Window* window, const std::string image, bool fullScreenBackGroun
 	mPercent = -1;
 
 	// Theme
-	Renderer::WholeScreen whole;
 	auto theme = std::make_shared<ThemeData>();
 
 	std::string themeFilePath = fullScreenBackGround ? ":/splash.xml" : ":/gamesplash.xml";

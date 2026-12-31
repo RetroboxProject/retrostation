@@ -6069,21 +6069,6 @@ msgstr "Het open spel wordt niet gedetecteerd: de toestemming om te zien wat er 
 msgid "NOTIFICATION BAR OF ANDROID"
 msgstr "MELDINGENBALK VAN ANDROID"
 
-msgid "COLOR OF THE NOTIFICATION BAR"
-msgstr "KLEUR VAN DE MELDINGENBALK"
-
-msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
-msgstr "Automatisch heeft hij de kleur van de menu's van het thema en is hij boven Home transparant."
-
-msgid "LIGHT"
-msgstr "LICHT"
-
-msgid "DARK"
-msgstr "DONKER"
-
-msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
-msgstr "DEZE OPTIE IS ALLEEN VOOR DE MELDINGENBALK VAN ANDROID"
-
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENU'S, HULP EN MELDINGEN"
 

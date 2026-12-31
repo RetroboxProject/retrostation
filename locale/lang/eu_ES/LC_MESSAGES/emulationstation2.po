@@ -6390,21 +6390,6 @@ msgstr "Ez da irekita dagoen jokoa detektatzen: irekita dagoena ikusteko baimena
 msgid "NOTIFICATION BAR OF ANDROID"
 msgstr "ANDROIDEN JAKINARAZPEN-BARRA"
 
-msgid "COLOR OF THE NOTIFICATION BAR"
-msgstr "JAKINARAZPEN-BARRAREN KOLOREA"
-
-msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
-msgstr "Automatikoan gaiaren menuen kolorea du, eta Home gainean gardena da."
-
-msgid "LIGHT"
-msgstr "ARGIA"
-
-msgid "DARK"
-msgstr "ILUNA"
-
-msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
-msgstr "AUKERA HAU ANDROIDEN JAKINARAZPEN-BARRARAKO BAKARRIK DA"
-
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENUAK, LAGUNTZA ETA JAKINARAZPENAK"
 

@@ -36,7 +36,7 @@ CarouselComponent::CarouselComponent(Window* window) :
 	mPressedPoint = Vector2i(-1, -1);
 	mPressedCursor = -1;
 	
-	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 	mType = CarouselType::VERTICAL;
 	mLogoAlignment = ALIGN_CENTER;
@@ -549,7 +549,7 @@ void CarouselComponent::getCarouselFromTheme(const ThemeData::ThemeElement* elem
 {
 	Vector2f size = mThemeViewName == "gamecarousel" ? 
 		mSize :
-		Vector2f(Renderer::getScreenWidth(), Renderer::getThemeHeight());
+		Vector2f(Renderer::getScreenWidth(), Renderer::getScreenHeight());
 
 	if (elem->has("type"))
 	{

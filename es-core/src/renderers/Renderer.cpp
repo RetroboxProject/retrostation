@@ -40,7 +40,6 @@ namespace Renderer
 	static int              screenOffsetX      = 0;
 	static int              screenOffsetY      = 0;
 	static int              topInset           = 0;
-	static thread_local int wholeScreen        = 0; // (the themes are read in several threads)
 	static int              screenRotate       = 0;
 	static bool             initialCursorState = 1;
 	static Vector2i         screenMargin;
@@ -1235,13 +1234,6 @@ namespace Renderer
 	void setTopInset(int height) { topInset = height; }
 
 	int getTopInset() { return screenRotate == 0 ? topInset : 0; }
-
-	int getThemeTop() { return wholeScreen > 0 ? 0 : getTopInset(); }
-
-	int getThemeHeight() { return screenHeight - getThemeTop(); }
-
-	WholeScreen::WholeScreen() { ++wholeScreen; }
-	WholeScreen::~WholeScreen() { --wholeScreen; }
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 

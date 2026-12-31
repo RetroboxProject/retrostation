@@ -748,8 +748,8 @@ void GuiComponent::applyTheme(const std::shared_ptr<ThemeData>& theme, const std
 	if (!elem)
 		return;
 
-	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
-	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 	Vector2f offset = Vector2f(clientRectangle.x(), clientRectangle.y());
 
@@ -1050,8 +1050,8 @@ ThemeData::ThemeElement::Property GuiComponent::getProperty(const std::string na
 			return getParent()->getProperty(name);
 	}
 
-	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
-	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 	// Vector2f offset = Vector2f(clientRectangle.x(), clientRectangle.y());
 
@@ -1107,7 +1107,7 @@ ThemeData::ThemeElement::Property GuiComponent::getProperty(const std::string na
 		return mScreenOffset.y() / screenScale.y();
 
 	if (name == "clipRect")
-		return Vector4f(mClipRect.x() / screenScale.x(), (mClipRect.y() - Renderer::getThemeTop()) / screenScale.y(), mClipRect.z() / screenScale.x(), mClipRect.w() / screenScale.y());
+		return Vector4f(mClipRect.x() / screenScale.x(), mClipRect.y() / screenScale.y(), mClipRect.z() / screenScale.x(), mClipRect.w() / screenScale.y());
 
 	if (name == "sound")
 		return mStoryBoardSound;
@@ -1122,8 +1122,8 @@ ThemeData::ThemeElement::Property GuiComponent::getProperty(const std::string na
 
 void GuiComponent::setProperty(const std::string name, const ThemeData::ThemeElement::Property& value)
 {
-	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
-	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+	Vector2f screenScale = Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
+	Vector4f clientRectangle = getParent() ? getParent()->getClientRect() : Vector4f(0, 0, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	Vector2f scale = Vector2f(clientRectangle.z(), clientRectangle.w());
 	Vector2f offset = Vector2f(clientRectangle.x(), clientRectangle.y());
 
@@ -1230,8 +1230,6 @@ void GuiComponent::setProperty(const std::string name, const ThemeData::ThemeEle
 void GuiComponent::setClipRect(const Vector4f& vec)
 {
 	mClipRect = vec;
-	if (!mClipRect.empty()) // (it is of the screen, and the theme starts lower in it when there is a bar at the top)
-		mClipRect[1] += Renderer::getThemeTop();
 }
 
 void GuiComponent::beginCustomClipRect()

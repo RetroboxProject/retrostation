@@ -764,11 +764,11 @@ void TextListComponent<T>::applyTheme(const std::shared_ptr<ThemeData>& theme, c
 			setLineSpacing(elem->get<float>("lineSpacing"));
 
 		if (elem->has("selectorHeight"))
-			setSelectorHeight(elem->get<float>("selectorHeight") * Renderer::getThemeHeight());
+			setSelectorHeight(elem->get<float>("selectorHeight") * Renderer::getScreenHeight());
 
 		if (elem->has("selectorOffsetY"))
 		{
-			float scale = this->mParent ? this->mParent->getSize().y() : (float)Renderer::getThemeHeight();
+			float scale = this->mParent ? this->mParent->getSize().y() : (float)Renderer::getScreenHeight();
 			setSelectorOffsetY(elem->get<float>("selectorOffsetY") * scale);
 		}
 		else

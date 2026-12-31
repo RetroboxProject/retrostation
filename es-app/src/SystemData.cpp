@@ -1540,7 +1540,7 @@ void SystemData::loadTheme()
 
 		// Screen
 		sysData["screen.width"] = std::to_string(Renderer::getScreenWidth());
-		sysData["screen.height"] = std::to_string(Renderer::getThemeHeight());
+		sysData["screen.height"] = std::to_string(Renderer::getScreenHeight());
 		sysData["screen.ratio"] = Renderer::getAspectRatio();
 		sysData["screen.vertical"] = Renderer::isVerticalScreen() ? "true" : "false";
 

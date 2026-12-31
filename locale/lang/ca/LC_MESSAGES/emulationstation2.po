@@ -6087,21 +6087,6 @@ msgstr "No es detecta el joc obert: falta el permís de veure el que està obert
 msgid "NOTIFICATION BAR OF ANDROID"
 msgstr "BARRA DE NOTIFICACIONS D'ANDROID"
 
-msgid "COLOR OF THE NOTIFICATION BAR"
-msgstr "COLOR DE LA BARRA DE NOTIFICACIONS"
-
-msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
-msgstr "En automàtic té el color dels menús del tema, i sobre Home és transparent."
-
-msgid "LIGHT"
-msgstr "CLARA"
-
-msgid "DARK"
-msgstr "FOSCA"
-
-msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
-msgstr "AQUESTA OPCIÓ ÉS NOMÉS PER A LA BARRA DE NOTIFICACIONS D'ANDROID"
-
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENÚS, AJUDA I NOTIFICACIONS"
 

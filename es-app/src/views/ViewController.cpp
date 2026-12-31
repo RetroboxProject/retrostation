@@ -126,11 +126,12 @@ ViewController::ViewController(Window* window)
 		if (mStatusBar == nullptr) // (here: a page of the menus may be in front when it has to be made again)
 			mStatusBar.reset(new StatusBar(mWindow));
 
+		// (the library is the one that has a shade under the bar of Android: what comes over it and is not a page leaves it there)
+		GuiComponent* top = mWindow->peekGui();
+		mStatusBar->setShaded(mTab == TAB_LIBRARY && (top == nullptr || top == this || !top->isPage()));
 		mStatusBar->update(deltaTime);
 	});
 	window->setStatusBarOverlayCallback([this](const Transform4x4f& transform) {
-		if (homeEnabled())
-			StatusBar::renderStrip(transform);
 		if (GuiSideMenu::isOpen())
 			return true;
 		if (!homeEnabled())
@@ -831,7 +832,7 @@ void ViewController::goToSystemView(SystemData* system, bool forceImmediate)
 	for (auto gameList : mGameListViews)
 	{
 		int id = getSystemId(gameList.first);
-		gameList.second->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight() * 2);
+		gameList.second->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight() * 2);
 	}
 
 	// Realign translation
@@ -953,7 +954,7 @@ void ViewController::goToGameList(SystemData* system, bool forceImmediate)
 						{
 							if (gameList.first == ids[idx].second)
 							{
-								gameList.second->setPosition(idx * (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight() * 2);
+								gameList.second->setPosition(idx * (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight() * 2);
 								break;
 							}
 						}
@@ -1492,7 +1493,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 	// stop zooming once the game art fills the screen, keeping its aspect ratio
 	float zoom = 1.0f;
 	if (targetSize.x() > 0 && targetSize.y() > 0)
-		zoom = Math::clamp(Math::min(Renderer::getScreenWidth() / targetSize.x(), Renderer::getThemeHeight() / targetSize.y()), 1.0f, 4.25f);
+		zoom = Math::clamp(Math::min(Renderer::getScreenWidth() / targetSize.x(), Renderer::getScreenHeight() / targetSize.y()), 1.0f, 4.25f);
 
 	makeLibrary(); // (a tile of Home can be started before the library was ever in front)
 
@@ -1804,7 +1805,7 @@ std::shared_ptr<IGameListView> ViewController::getGameListView(SystemData* syste
 	else
 	{
 		int id = getSystemId(system);
-		view->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight() * 2);
+		view->setPosition(id * (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight() * 2);
 
 		addChild(view.get());
 		mGameListViews[system] = view;
@@ -1821,7 +1822,7 @@ std::shared_ptr<SystemView> ViewController::getSystemListView()
 
 	mSystemListView = std::shared_ptr<SystemView>(new SystemView(mWindow));
 	addChild(mSystemListView.get());
-	mSystemListView->setPosition(0, (float)Renderer::getThemeHeight());
+	mSystemListView->setPosition(0, (float)Renderer::getScreenHeight());
 	return mSystemListView;
 }
 
@@ -2033,12 +2034,6 @@ void ViewController::update(int deltaTime)
 	}
 }
 
-// The library is the only section that leaves its strip to the bar of Android (see Renderer::setTopInset)
-static Transform4x4f libraryTransform(Transform4x4f trans)
-{
-	return trans.translate(Vector3f(0.0f, (float)Renderer::getTopInset(), 0.0f));
-}
-
 // One of the sections, as the main screen draws it
 void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans)
 {
@@ -2050,7 +2045,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 		return;
 	}
 
-	Transform4x4f trans = mCamera * libraryTransform(parentTrans);
+	Transform4x4f trans = mCamera * parentTrans;
 	Transform4x4f transInverse;
 	transInverse.invert(trans);
 
@@ -2081,7 +2076,7 @@ void ViewController::renderTabView(MainTab tab, const Transform4x4f& parentTrans
 		}
 	}
 
-	StatusBar::renderStrip(parentTrans, true);
+	StatusBar::renderShade(parentTrans);
 }
 
 // Between two sections only those two are drawn (the one that is between Home and the Game view is not):
@@ -2135,7 +2130,6 @@ void ViewController::render(const Transform4x4f& parentTrans)
 		// Menus pushed over this view are drawn later by Window, which renders the status line on top of them.
 		// The library has no clock or system indicators; Home and the other tabs do.
 		const bool indicators = mTab != TAB_LIBRARY;
-		StatusBar::renderStrip(parentTrans);
 		mStatusBar->render(parentTrans, indicators);
 	}
 
@@ -2253,7 +2247,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 {
 	const bool inMenu = mTab == TAB_MENU;
 
-	StatusBar::reserveTop();
+	StatusBar::measureTop();
 	mStatusBar.reset(); // (it is made again with the size of the screen)
 
 	if (reloadTheme)
@@ -2634,7 +2628,7 @@ bool ViewController::hitTest(int x, int y, Transform4x4f& parentTransform, std::
 	}
 	else
 	{
-		Transform4x4f trans = mCamera * libraryTransform(parentTransform);
+		Transform4x4f trans = mCamera * parentTransform;
 
 //		Skip ViewController rect
 

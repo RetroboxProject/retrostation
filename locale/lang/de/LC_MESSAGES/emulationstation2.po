@@ -6079,21 +6079,6 @@ msgstr "Das geöffnete Spiel wird nicht erkannt: Die Berechtigung, zu sehen, was
 msgid "NOTIFICATION BAR OF ANDROID"
 msgstr "BENACHRICHTIGUNGSLEISTE VON ANDROID"
 
-msgid "COLOR OF THE NOTIFICATION BAR"
-msgstr "FARBE DER BENACHRICHTIGUNGSLEISTE"
-
-msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
-msgstr "Automatisch hat sie die Farbe der Menüs des Themes und ist über Home transparent."
-
-msgid "LIGHT"
-msgstr "HELL"
-
-msgid "DARK"
-msgstr "DUNKEL"
-
-msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
-msgstr "DIESE OPTION GILT NUR FÜR DIE BENACHRICHTIGUNGSLEISTE VON ANDROID"
-
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENÜS, HILFE UND BENACHRICHTIGUNGEN"
 

@@ -836,7 +836,7 @@ int main(int argc, char* argv[])
 
 	window.setReloadGamelistsCallback([&window] { ViewController::reloadAllGames(&window, true, true); });	
 	window.pushGui(ViewController::get());
-	StatusBar::reserveTop();
+	StatusBar::measureTop();
 	if (!window.init(true, false))
 	{
 		LOG(LogError) << "Window failed to initialize!";

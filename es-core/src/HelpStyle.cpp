@@ -33,7 +33,7 @@ void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::s
 		fromTheme = true;
 
 		if (elem->has("pos"))
-			position = Vector2f(0.0f, (float)Renderer::getTopInset()) + elem->get<Vector2f>("pos") * Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getThemeHeight());
+			position = elem->get<Vector2f>("pos") * Vector2f((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
 		if (elem->has("origin"))
 			origin = elem->get<Vector2f>("origin");
@@ -57,7 +57,6 @@ void HelpStyle::applyTheme(const std::shared_ptr<ThemeData>& theme, const std::s
 
 		if (elem->has("fontPath") || elem->has("fontSize"))
 		{
-			Renderer::WholeScreen whole; // (the size is a fraction of it, also with a strip at the top)
 			font = Font::getFromTheme(elem, ThemeFlags::ALL, font);
 		}
 

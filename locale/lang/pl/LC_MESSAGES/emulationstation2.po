@@ -6368,21 +6368,6 @@ msgstr "Otwarta gra nie jest wykrywana: brakuje uprawnienia do podglądu otwarty
 msgid "NOTIFICATION BAR OF ANDROID"
 msgstr "PASEK POWIADOMIEŃ ANDROIDA"
 
-msgid "COLOR OF THE NOTIFICATION BAR"
-msgstr "KOLOR PASKA POWIADOMIEŃ"
-
-msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
-msgstr "W trybie automatycznym ma kolor menu motywu, a nad Home jest przezroczysty."
-
-msgid "LIGHT"
-msgstr "JASNY"
-
-msgid "DARK"
-msgstr "CIEMNY"
-
-msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
-msgstr "TA OPCJA DOTYCZY TYLKO PASKA POWIADOMIEŃ ANDROIDA"
-
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENU, POMOC I POWIADOMIENIA"
 

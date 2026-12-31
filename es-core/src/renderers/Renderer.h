@@ -196,19 +196,10 @@ namespace Renderer
 	void		setWindowResizable(bool resizable);
 	bool		onScreenSizeChanged(int width, int height);
 
-	// A strip along the top that the library leaves to the bar of the system: its themes are laid out in what is left
-	// (getThemeHeight()), moved down by it. For everything else the screen is still the whole one.
+	// How much of the top of the screen the bar of the system is over (it is transparent): what has to keep clear of it
+	// is told here
 	void		setTopInset(int height);
 	int			getTopInset();
-	int			getThemeTop();
-	int			getThemeHeight();
-
-	// While there is one, the elements of the theme are for the whole screen too (what the themes have out of the library)
-	struct WholeScreen
-	{
-		WholeScreen();
-		~WholeScreen();
-	};
 
 	Vector2i    physicalScreenToRotatedScreen(int x, int y);
 

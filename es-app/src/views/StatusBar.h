@@ -29,13 +29,13 @@ public:
 	// With `indicators` false only the controllers are drawn (no clock, network or battery)
 	void render(const Transform4x4f& parentTrans, bool indicators);
 
-	// Leaves the bar of Android out of the library while it is what is at the top (see Renderer::setTopInset). It has to
-	// be before the views are made.
-	static void reserveTop();
+	// Notes how much of the screen the bar of Android is over, while it is what is at the top (see Renderer::setTopInset).
+	// It has to be before the views are made.
+	static void measureTop();
 
-	// What is under the bar of Android, in the color chosen for it. In automatic it is the one of the menus, and only `overLibrary`:
-	// the bar is transparent over the other screens
-	static void renderStrip(const Transform4x4f& parentTrans, bool overLibrary = false);
+	// A fade to black under that bar, for what is over a theme: whatever its colors, the bar is read on it in white
+	static void renderShade(const Transform4x4f& parentTrans);
+	void setShaded(bool shaded) { mShaded = shaded; } // it is what is seen at the top: written in white
 
 private:
 	void layout();
@@ -58,6 +58,7 @@ private:
 	float mCenterY = 0; // the middle of the digits, where the icons are centered too
 	bool mLight; // the colors are the ones of this scheme
 	bool mStyled = false;
+	bool mShaded = false;
 	int mLayoutKey = -1;
 	std::string mLastClock;
 	std::string mLastMeridiem;

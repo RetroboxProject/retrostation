@@ -7268,21 +7268,6 @@ msgstr "Il gioco aperto non viene rilevato: manca il permesso di vedere ciò che
 msgid "NOTIFICATION BAR OF ANDROID"
 msgstr "BARRA DELLE NOTIFICHE DI ANDROID"
 
-msgid "COLOR OF THE NOTIFICATION BAR"
-msgstr "COLORE DELLA BARRA DELLE NOTIFICHE"
-
-msgid "In automatic it has the color of the menus of the theme, and over Home it is transparent."
-msgstr "In automatico ha il colore dei menu del tema e su Home è trasparente."
-
-msgid "LIGHT"
-msgstr "CHIARA"
-
-msgid "DARK"
-msgstr "SCURA"
-
-msgid "THIS OPTION IS ONLY FOR THE NOTIFICATION BAR OF ANDROID"
-msgstr "QUESTA OPZIONE È SOLO PER LA BARRA DELLE NOTIFICHE DI ANDROID"
-
 msgid "MENUS, HELP AND NOTIFICATIONS"
 msgstr "MENU, AIUTO E NOTIFICHE"
 
