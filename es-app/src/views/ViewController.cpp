@@ -154,6 +154,26 @@ ViewController::~ViewController()
 
 static std::shared_ptr<ThemeData> sMenuTheme; // (see loadMenuTheme)
 
+// The file of the current theme that says how the menus look: the one of "home" or the one at the root. Old themes only have the
+// ones of their systems, which all include that look: then it is the first of them
+static std::string menuThemePath()
+{
+	const std::string home = ThemeData::getThemeFromCurrentSet("home");
+	if (home.empty() || Utils::FileSystem::exists(home))
+		return home;
+
+	const std::string set = Utils::FileSystem::getParent(Utils::FileSystem::getParent(home));
+	auto folders = Utils::FileSystem::getDirContent(set);
+	folders.sort();
+	folders.push_front(set);
+
+	for (const std::string& folder : folders)
+		if (Utils::FileSystem::exists(folder + "/theme.xml"))
+			return folder + "/theme.xml";
+
+	return "";
+}
+
 void ViewController::loadMenuTheme()
 {
 	// The menus keep the fonts they were made with: if they were asked for before the screen was known (sizes of 1 to 3 pixels), they
@@ -164,13 +184,10 @@ void ViewController::loadMenuTheme()
 	LOG(LogInfo) << "ViewController: menu theme, screen " << Renderer::getScreenWidth() << "x" << Renderer::getScreenHeight()
 		<< ", large font " << (unsigned int)FONT_SIZE_LARGE << ", menu font scale " << Renderer::ScreenSettings::menuFontScale();
 
-	std::string path = ThemeData::getThemeFromCurrentSet("home");
-	if (!path.empty() && !Utils::FileSystem::exists(path))
-		path = Utils::FileSystem::getParent(Utils::FileSystem::getParent(path)) + "/theme.xml";
-
-	if (path.empty() || !Utils::FileSystem::exists(path))
+	const std::string path = menuThemePath();
+	if (path.empty())
 	{
-		LOG(LogInfo) << "ViewController: menu theme: no theme file (" << path << ")";
+		LOG(LogInfo) << "ViewController: menu theme: no theme file";
 		return;
 	}
 
