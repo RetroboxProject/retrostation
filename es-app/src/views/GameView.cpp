@@ -361,7 +361,7 @@ void GameView::relayout()
 	if (mInfo && Settings::getInstance()->getBool("GameInfoHeader"))
 	{
 		mHeader = std::unique_ptr<PageHeader>(new PageHeader(mWindow, mGameName, [] { ViewController::get()->closeGameInfo(); }));
-		mHeader->setOverPicture(mBlur != nullptr);
+		mHeader->setOverPicture(true);
 		addChild(mHeader.get());
 		top = panelTop();
 	}
@@ -617,9 +617,6 @@ void GameView::buildBackground()
 			mBlur->setOrigin(0.5f, 0.5f);
 			mBlurSize = Vector2f((float)w, (float)h);
 			placeBackground();
-
-			if (mHeader != nullptr)
-				mHeader->setOverPicture(true);
 		});
 	}).detach();
 }
@@ -910,7 +907,7 @@ void GameView::update(int deltaTime)
 void GameView::renderPanels(const Transform4x4f& trans)
 {
 	// over a picture, the color the menus have behind their text, so the text is as readable as in them
-	const unsigned int color = mBlur != nullptr ? menuPanelColor() : pagePanelColor();
+	const unsigned int color = menuPanelColor();
 	Renderer::setMatrix(trans);
 	for (const Vector4f& panel : { mMainPanel, mFactsPanel })
 		if (panel.w() > 0)
@@ -1089,23 +1086,17 @@ void GameView::render(const Transform4x4f& parentTrans)
 	Transform4x4f trans = parentTrans * getTransform();
 	auto theme = ThemeData::getMenuTheme();
 
+	// black, the picture of the game if it has one, and what the theme puts behind its menus
+	Renderer::setMatrix(trans);
+	Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::NIGHT);
 	if (mBlur != nullptr)
 	{
-		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), Palette::NIGHT);
 		mBlur->render(trans);
 		Renderer::setMatrix(trans);
 		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), 0x00000070);
 	}
-	else
-	{
-		Renderer::setMatrix(trans);
-		Renderer::drawRect(0.0f, 0.0f, mSize.x(), mSize.y(), theme->getPageColor());
-	}
+	mWindow->renderMenuFade(trans);
 
-	// (the bands are of the menus: here the edges fade, with a picture or without it)
-	if (mBlur != nullptr || mHeader == nullptr)
-		drawEdgeFades(mSize.x(), mSize.y(), lightBackground());
 	if (mHeader != nullptr)
 	{
 		mHeader->render(trans);

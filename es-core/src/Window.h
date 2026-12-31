@@ -82,6 +82,7 @@ public:
 	void closeSplashScreen();
 
 	void renderHelpPromptsEarly(const Transform4x4f& transform, unsigned char opacity = 255); // used to render HelpPrompts before a fade
+	void renderMenuFade(const Transform4x4f& transform); // what the theme puts behind its menus, over what is drawn
 	void setHelpPrompts(const std::vector<HelpPrompt>& prompts, const HelpStyle& style);
 
 	void setScreenSaver(ScreenSaver* screenSaver) { mScreenSaver = screenSaver; }

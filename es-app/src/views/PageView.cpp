@@ -104,6 +104,7 @@ void PageView::render(const Transform4x4f& parentTrans)
 	if (mSlide > 0.0f)
 		trans.translate(Vector3f(std::round(mSlide * mSize.x()), 0, 0));
 
+	renderBackdrop(trans * getTransform());
 	GuiComponent::render(trans);
 
 	trans = trans * getTransform();

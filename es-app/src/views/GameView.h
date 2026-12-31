@@ -38,7 +38,7 @@ public:
 
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
-	bool lightBackground() const { return (mBlur == nullptr || mHeader != nullptr) && lightScheme(); } // (the picture is always darkened)
+	bool lightBackground() const { return mHeader != nullptr && lightScheme(); } // (dark, but for the bands of a header)
 	void render(const Transform4x4f& parentTrans) override;
 	void onShow() override;
 	void onSizeChanged() override;

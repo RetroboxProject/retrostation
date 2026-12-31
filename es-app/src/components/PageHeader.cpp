@@ -97,12 +97,11 @@ void PageHeader::render(const Transform4x4f& parentTrans)
 	const unsigned int edge = theme->getPageEdgeColor();
 
 	Renderer::setMatrix(parentTrans * getTransform());
-	Renderer::drawRect(0.0f, 0.0f, width, mBand, mOverPicture ? (edge & 0xFFFFFF00) | 0xD0 : edge);
+	const unsigned int band = mOverPicture ? (edge & 0xFFFFFF00) | 0xD0 : edge;
+	Renderer::drawRect(0.0f, 0.0f, width, mBand, band);
 	if (!mOverPicture)
-	{
 		Renderer::drawRect(0.0f, mBand, width, bottom - mBand, theme->getPageColor());
-		Renderer::drawRect(0.0f, bottom, width, mSize.y() - bottom, edge);
-	}
+	Renderer::drawRect(0.0f, bottom, width, mSize.y() - bottom, band);
 
 	GuiComponent::render(parentTrans);
 
@@ -119,6 +118,5 @@ void PageHeader::renderEdges(const Transform4x4f& parentTrans)
 
 	Renderer::setMatrix(parentTrans * getTransform());
 	Renderer::drawRect(0.0f, mBand, mSize.x(), line, color);
-	if (!mOverPicture)
-		Renderer::drawRect(0.0f, UiMetrics::pageBottom(), mSize.x(), line, color);
+	Renderer::drawRect(0.0f, UiMetrics::pageBottom(), mSize.x(), line, color);
 }

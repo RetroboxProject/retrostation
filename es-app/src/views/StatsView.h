@@ -25,6 +25,7 @@ public:
 	void openOptions() override;
 
 protected:
+	void renderBackdrop(const Transform4x4f& trans) override;
 	void renderPage(const Transform4x4f& trans) override;
 	void move(int dx, int dy) override;
 	float scrollTop() const override { return mAreaY; }

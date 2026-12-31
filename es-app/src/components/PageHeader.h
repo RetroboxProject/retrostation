@@ -33,7 +33,7 @@ public:
 	// controller (a search)
 	void setAction(const std::string& icon, const std::function<void()>& action);
 
-	// Only its band is drawn, and what is behind it is seen a little (the screen has a picture)
+	// Only its bands are drawn, and what is behind them is seen a little (the screen has a background of its own)
 	void setOverPicture(bool over) { mOverPicture = over; }
 
 	// Where what goes in the row of the title can begin

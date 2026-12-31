@@ -1144,6 +1144,11 @@ void Window::closeSplashScreen()
 	mSplash = nullptr;
 }
 
+void Window::renderMenuFade(const Transform4x4f& transform)
+{
+	mBackgroundOverlay->render(transform);
+}
+
 void Window::renderHelpPromptsEarly(const Transform4x4f& transform, unsigned char opacity)
 {
 	if (opacity == 255)

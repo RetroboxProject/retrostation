@@ -35,6 +35,9 @@ protected:
 	// B, and the arrow by the title
 	virtual void back() { leave(); }
 
+	// What is under the page and its header (a header that is over it lets it be seen)
+	virtual void renderBackdrop(const Transform4x4f& trans) { }
+
 	// What the page has, over its background, and what it does with time (not when it is leaving)
 	virtual void renderPage(const Transform4x4f& trans) { }
 	virtual void updatePage(int deltaTime) { }
