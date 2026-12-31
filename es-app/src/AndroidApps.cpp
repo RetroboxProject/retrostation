@@ -44,7 +44,7 @@ namespace
 	std::set<std::string> sInstalled;              // the components that are there now
 	std::vector<FileData*> sList;                  // the entries of those, sorted by name
 
-	std::set<std::string> sForgotten; // the components whose pictures and tile were taken away (once is enough)
+	std::set<std::string> sForgotten; // the components whose pictures were taken away (once is enough)
 	std::set<std::string> sKnown; // the components of the last run that were installed: what is not there now is looked for
 
 	// "com.example/.Main" -> "/android-apps/com.example~.Main": a path is not allowed a slash inside a name
@@ -111,6 +111,28 @@ namespace
 		return Utils::String::replace(stem, "~", "/");
 	}
 
+	// It was uninstalled. A name that is not in the list may be an app that is only being updated (or one that has no launcher
+	// for a moment, or that only has widgets), so the system is asked
+	bool isGone(const std::string& component)
+	{
+		return sInstalled.count(component) == 0 && AndroidBridge::run("android-installed " + component) == AndroidBridge::RESULT_NOT_FOUND;
+	}
+
+	// The app of a tile of Home: a shortcut to it (from the drawer, or as a game) or one of its widgets. Empty when it is of no app
+	std::string componentOfTile(const HomeLayout::Tile& tile)
+	{
+		if (tile.kind == HomeLayout::Kind::AndroidWidget)
+			return tile.provider;
+
+		if (tile.kind == HomeLayout::Kind::Shortcut && tile.system == sSystem->getName())
+			return componentOfStem(Utils::FileSystem::getFileName(tile.path));
+
+		if (tile.kind == HomeLayout::Kind::Shortcut && tile.system == MARKED_SYSTEM)
+			return componentOfStem(Utils::FileSystem::getStem(tile.path));
+
+		return "";
+	}
+
 	void saveKnown()
 	{
 		Utils::FileSystem::createDirectory(iconCacheDir());
@@ -159,6 +181,7 @@ namespace AndroidApps
 		SystemData* apps = system();
 		FolderData* root = apps->getRootFolder();
 
+		const bool changed = version != sVersion;
 		const bool firstTime = sVersion == -2;
 		if (firstTime)
 			loadKnown();
@@ -204,8 +227,7 @@ namespace AndroidApps
 		sVersion = version;
 		LOG(LogInfo) << "AndroidApps: " << sList.size() << " apps";
 
-		// An app that is gone takes with it its pictures and its tile of Home. A name that is not in the list may be an
-		// app that is only being updated (or one that has no launcher for a moment), so the system is asked before.
+		// An app that is gone takes with it its pictures, and all the tiles of Home that are of it
 		if (!sInstalled.empty())
 		{
 			std::set<std::string> candidates = sKnown;
@@ -214,10 +236,7 @@ namespace AndroidApps
 
 			for (const std::string& component : candidates)
 			{
-				if (sInstalled.count(component) != 0 || sForgotten.count(component) != 0)
-					continue;
-
-				if (AndroidBridge::run("android-installed " + component) != 0)
+				if (sForgotten.count(component) == 0 && isGone(component))
 				{
 					FileData*& entry = sByComponent[component];
 					if (entry == nullptr)
@@ -226,9 +245,8 @@ namespace AndroidApps
 						root->addChild(entry);
 					}
 
-					LOG(LogInfo) << "AndroidApps: " << component << " is gone: its pictures and its tile are taken away";
+					LOG(LogInfo) << "AndroidApps: " << component << " is gone: its pictures are taken away";
 					TileArtScrape::removePictures(entry);
-					HomeView::unpinShortcut(entry);
 					sForgotten.insert(component);
 
 					// a game made of it goes too (taking it out of the list does not uninstall anything: it is gone already)
@@ -246,6 +264,13 @@ namespace AndroidApps
 
 			sKnown = sInstalled;
 			saveKnown();
+
+			if (changed)
+				HomeView::removeTiles([](const HomeLayout::Tile& tile)
+				{
+					const std::string component = componentOfTile(tile);
+					return !component.empty() && isGone(component);
+				});
 		}
 	}
 

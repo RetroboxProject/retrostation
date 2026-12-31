@@ -57,6 +57,9 @@ public:
 	// Takes the shortcuts of a game off the dashboard (the game is going to be deleted)
 	static void unpinShortcut(FileData* game);
 
+	// Takes the tiles that are `gone` off the dashboard
+	static void removeTiles(const std::function<bool(const HomeLayout::Tile&)>& gone);
+
 	// The tiles go back to the initial ones
 	static void resetTiles();
 

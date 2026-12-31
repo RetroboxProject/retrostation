@@ -386,19 +386,25 @@ void HomeView::applyStale()
 
 void HomeView::unpinShortcut(FileData* game)
 {
+	removeTiles([game](const HomeLayout::Tile& tile) { return tile.sameShortcut(game->getSystemName(), game->getPath()); });
+}
+
+void HomeView::removeTiles(const std::function<bool(const HomeLayout::Tile&)>& gone)
+{
 	std::vector<HomeLayout::Tile> tiles = loadSavedTiles(nullptr);
+	const auto removed = std::stable_partition(tiles.begin(), tiles.end(), [&gone](const HomeLayout::Tile& tile) { return !gone(tile); });
+	if (removed == tiles.end())
+		return;
 
-	const size_t before = tiles.size();
-	tiles.erase(std::remove_if(tiles.begin(), tiles.end(), [game](const HomeLayout::Tile& tile)
-	{
-		return tile.sameShortcut(game->getSystemName(), game->getPath());
-	}), tiles.end());
+#ifdef __ANDROID__
+	for (auto tile = removed; tile != tiles.end(); ++tile)
+		if (tile->kind == HomeLayout::Kind::AndroidWidget)
+			AndroidBridge::widgetRelease(tile->widgetId);
+#endif
 
-	if (tiles.size() != before)
-	{
-		HomeLayout::save(HomeLayout::tilesDir(), tiles);
-		invalidate(true);
-	}
+	tiles.erase(removed, tiles.end());
+	HomeLayout::save(HomeLayout::tilesDir(), tiles);
+	invalidate(true);
 }
 
 // ---------------------------------------------------------------------------------------------
