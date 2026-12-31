@@ -35,10 +35,14 @@ void RoundButton::render(const Transform4x4f& parentTrans)
 	if (!isVisible())
 		return;
 
-	const Transform4x4f trans = parentTrans * getTransform();
-	drawButton(mWindow, trans, Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()), buttonFill(mLight), pressed(), true);
+	// (over light menus it is lighter than what is around it, and not darker as their other buttons)
+	const auto theme = ThemeData::getMenuTheme();
+	const unsigned int fill = theme->isLight() ? lighter(theme->getPageColor() | 0xFF, 0.5f + 0.5f * mLight) : buttonFill(mLight);
 
-	mIcon.setColorShift(ThemeData::getMenuTheme()->Title.color); // (it is by the title)
+	const Transform4x4f trans = parentTrans * getTransform();
+	drawButton(mWindow, trans, Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()), fill, pressed(), true);
+
+	mIcon.setColorShift(theme->Title.color); // (it is by the title)
 	mIcon.render(trans);
 }
 
