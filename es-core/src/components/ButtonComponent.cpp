@@ -35,6 +35,8 @@ void ButtonComponent::onSizeChanged()
 {
 	GuiComponent::onSizeChanged();
 
+	buildText();
+
 	auto sz = mBox.getCornerSize();
 
 	mBox.fitTo(
@@ -82,13 +84,22 @@ void ButtonComponent::setText(const std::string& text, const std::string& helpTe
 	mText = upperCase ? Utils::String::toUpper(text) : text;
 	mHelpText = helpText;
 	
-	mTextCache = std::unique_ptr<TextCache>(mFont->buildTextCache(mText, 0, 0, getCurTextColor()));
-
-	float padding = TEXT_PADDING;
-	float minWidth = mFont->sizeText("DELETE").x() + padding;
-	setSize(Math::max(mTextCache->metrics.size.x() + padding, minWidth), Math::max(mTextCache->metrics.size.y(), UiMetrics::rowHeight())); // (as tall as an entry of the menus)
+	const Vector2f text_size = mFont->sizeText(mText);
+	const float padding = TEXT_PADDING;
+	const float minWidth = mFont->sizeText("DELETE").x() + padding;
+	setSize(Math::max(text_size.x() + padding, minWidth), Math::max(text_size.y(), UiMetrics::rowHeight())); // (as tall as an entry of the menus)
+	buildText(); // (the size may be the one it had)
 
 	updateHelpPrompts();
+}
+
+// In the letters of the menus, or smaller when the button is narrower than what they need (the keys of a keyboard)
+void ButtonComponent::buildText()
+{
+	const float room = mSize.x() - mPadding.x() - mPadding.z() - TEXT_PADDING * 0.25f;
+	const float wide = mFont->sizeText(mText).x();
+	mTextFont = wide > room && room > 0 ? UiMetrics::inPixels(mFont->getPath(), std::floor(mFont->getSize() * room / wide)) : mFont;
+	mTextCache = std::unique_ptr<TextCache>(mTextFont->buildTextCache(mText, 0, 0, getCurTextColor()));
 }
 
 void ButtonComponent::onFocusGained()
@@ -169,7 +180,7 @@ void ButtonComponent::render(const Transform4x4f& parentTrans)
 
 		Renderer::setMatrix(trans);
 		mTextCache->setColor(getCurTextColor());
-		mFont->renderTextCache(mTextCache.get());
+		mTextFont->renderTextCache(mTextCache.get());
 		trans = trans.translate(-centerOffset);
 	}
 

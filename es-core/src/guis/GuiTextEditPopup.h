@@ -22,6 +22,7 @@ public:
 	std::vector<HelpPrompt> getHelpPrompts() override;
 
 private:
+	float titleHeight() const;
 	std::shared_ptr<ComponentGrid> mButtonGrid;
 };
 

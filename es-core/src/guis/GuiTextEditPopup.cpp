@@ -45,8 +45,16 @@ GuiTextEditPopup::GuiTextEditPopup(Window* window, const std::string& title, con
 		textHeight *= 6;
 	mText->setSize(0, textHeight);
 
-	setSize(Renderer::getScreenWidth() * 0.5f, mTitle->getFont()->getHeight() + textHeight + mButtonGrid->getSize().y() + 40);
+	// half of the screen, or as wide as its buttons need
+	const float screen = (float)Renderer::getScreenWidth();
+	const float width = std::min(screen, std::max(screen * 0.5f, mButtonGrid->getSize().x() + 40));
+	setSize(width, titleHeight() + textHeight + mButtonGrid->getSize().y() + 40);
 	setPosition((Renderer::getScreenWidth() - mSize.x()) / 2, (Renderer::getScreenHeight() - mSize.y()) / 2);
+}
+
+float GuiTextEditPopup::titleHeight() const
+{
+	return std::round(mTitle->getFont()->getHeight() * 1.5f); // (the title does not touch the edge)
 }
 
 void GuiTextEditPopup::onSizeChanged()
@@ -58,7 +66,7 @@ void GuiTextEditPopup::onSizeChanged()
 	mText->setSize(mSize.x() - 40, mText->getSize().y());
 
 	// update grid
-	mGrid.setRowHeightPerc(0, mTitle->getFont()->getHeight() / mSize.y());
+	mGrid.setRowHeightPerc(0, titleHeight() / mSize.y());
 	mGrid.setRowHeightPerc(2, mButtonGrid->getSize().y() / mSize.y());
 	mGrid.setSize(mSize);
 }

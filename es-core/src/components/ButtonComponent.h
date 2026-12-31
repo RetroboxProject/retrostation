@@ -57,10 +57,12 @@ private:
 	unsigned int getCurBackColor()  const;
 
 	void updateImage();
+	void buildText();
 
 	std::string mText;
 	std::string mHelpText;
 	std::unique_ptr<TextCache> mTextCache;
+	std::shared_ptr<Font> mTextFont; // the one the text was built with
 	NinePatchComponent mBox;
 
 	unsigned int mColor;

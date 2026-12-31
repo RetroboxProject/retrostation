@@ -8,7 +8,7 @@
 
 // (it takes the whole screen from 150 % on)
 #define OSK_WIDTH (Renderer::getScreenWidth() * std::min(1.0f, 0.34f + 0.44f * UiMetrics::scale()))
-#define OSK_HEIGHT (Renderer::getScreenHeight() * std::min(1.0f, 0.8f * UiMetrics::scale() - 0.2f))
+#define OSK_HEIGHT std::min(2.0f * UiMetrics::pageBottom() - Renderer::getScreenHeight(), Renderer::getScreenHeight() * (0.8f * UiMetrics::scale() - 0.2f)) // (the help stays below)
 
 #define OSK_PADDINGX (Renderer::getScreenWidth() * 0.02f)
 #define OSK_PADDINGY (Renderer::getScreenWidth() * 0.01f)
