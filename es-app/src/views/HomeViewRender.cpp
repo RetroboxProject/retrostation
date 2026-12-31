@@ -563,7 +563,7 @@ void HomeView::renderDockHint(const Transform4x4f& trans)
 	mDockHintTip->render(trans);
 
 	mDockHintText->setText(names[mDockHint]);
-	mDockHintText->setColor(faded(theme->Text.color));
+	mDockHintText->setColor(faded(theme->Group.color)); // (as the titles of the subsections of the menus)
 	mDockHintText->setPosition(x, y);
 	mDockHintText->setSize(w, h);
 	mDockHintText->render(trans);
