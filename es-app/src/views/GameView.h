@@ -125,7 +125,6 @@ private:
 	Vector4f mMainPanel = Vector4f::Zero();
 	Vector4f mFactsPanel = Vector4f::Zero(); // (empty without data)
 	std::unique_ptr<TextComponent> mResumeText;
-	std::unique_ptr<TextComponent> mEmpty;
 	std::unique_ptr<ImageComponent> mIconImages[3]; // the pictures of the buttons after the one to play
 
 	std::vector<Thumb> mThumbs;

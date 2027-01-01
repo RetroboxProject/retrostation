@@ -75,7 +75,6 @@ GameView::GameView(Window* window)
 	mTitle = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mDescription = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mResumeText = std::unique_ptr<TextComponent>(new TextComponent(window));
-	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mScrollbar.setAutoHide(true); // (as the one of Home)
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
@@ -291,15 +290,17 @@ void GameView::reload()
 {
 	if (!mInfo)
 	{
-		if (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName)
+		FileData* running = GameSession::runningGame();
+		const std::string name = running != nullptr ? running->getName() : GameSession::runningGameName();
+		if (running != mGame || name != mGameName)
 		{
 			mDescScroll = 0;
 			mDescPhase = 0;
 			mDescTimer = DESC_PAUSE;
 		}
 
-		mGame = GameSession::runningGame();
-		mGameName = GameSession::runningGameName();
+		mGame = running;
+		mGameName = name;
 	}
 
 	mThumbs.clear();
@@ -520,8 +521,6 @@ void GameView::relayout()
 			thumb.image->setMaxSize(boxW * 0.92f, boxH * 0.92f);
 		}
 	}
-
-	mEmpty->setFont(UiMetrics::atLeast(UiMetrics::smallFont(), UiMetrics::small()));
 
 	clampScroll();
 	ensureThumbVisible();
@@ -910,10 +909,16 @@ void GameView::update(int deltaTime)
 
 		// the game of the info is now the one that is open: this is the view of that game
 		if (mInfo && isOpenGame())
+		{
 			mInfo = false;
-
-		if (!mInfo && (GameSession::runningGame() != mGame || GameSession::runningGameName() != mGameName))
-			reload();
+			reload(); // (what it says is for a game that is not open)
+		}
+		else if (!mInfo)
+		{
+			FileData* running = GameSession::runningGame();
+			if (running != mGame || (running != nullptr ? running->getName() : GameSession::runningGameName()) != mGameName)
+				reload();
+		}
 	}
 }
 
