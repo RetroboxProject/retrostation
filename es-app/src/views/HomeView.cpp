@@ -5,6 +5,10 @@
 #include "guis/GuiAndroidSetup.h"
 #endif
 
+// The game the random widget suggests. It is kept by system and path, not by pointer, as the lists are made again at any
+// moment; and not in the view, as a press on the tile can make that again too, and opens what the tile shows after
+static std::string sRandomSystem, sRandomPath;
+
 HomeView::HomeView(Window* window)
 	: GuiComponent(window), mScrollbar(window),
 	mTileSelected(0), mOKButton("OK"), mDockFocus(false), mDock(0), mScroll(0), mClockElapsed(0), mNow(time(nullptr))
@@ -38,6 +42,7 @@ HomeView::HomeView(Window* window)
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 
+	sRandomPath.clear(); // (it is chosen from the games that are shown now)
 	reload();
 }
 
@@ -252,8 +257,6 @@ void HomeView::saveTiles()
 
 void HomeView::reload()
 {
-	if (mRandomPath.empty())
-		mRandomKnown = false; // (it never got a game to suggest: it is chosen when the tiles are built)
 	reloadTiles();
 	relayout();
 }
@@ -489,14 +492,20 @@ static FileData* randomGame(const std::string& previous)
 	return games[picked]->getPath() != previous ? games[picked] : games[(picked + 1) % games.size()];
 }
 
-// The game the random widget suggests, another one each time it is asked for. It is kept by system and path, not by
-// pointer: the lists are made again at any moment
-void HomeView::pickRandomGame()
+// Another one for the random widget to suggest
+static FileData* pickRandomGame()
 {
-	const FileData* game = randomGame(mRandomPath);
-	mRandomKnown = true;
-	mRandomSystem = game != nullptr ? game->getSystemName() : "";
-	mRandomPath = game != nullptr ? game->getPath() : "";
+	FileData* game = randomGame(sRandomPath);
+	sRandomSystem = game != nullptr ? game->getSystemName() : "";
+	sRandomPath = game != nullptr ? game->getPath() : "";
+	return game;
+}
+
+// The one there is, or another one if there is none yet or it is gone; null without games
+FileData* HomeView::suggestedGame()
+{
+	FileData* game = sRandomPath.empty() ? nullptr : findGame(sRandomSystem, sRandomPath);
+	return game != nullptr ? game : pickRandomGame();
 }
 
 // Another suggestion (back on Home with nothing open, or the Y button): a different one, and the tiles are
@@ -506,13 +515,13 @@ void HomeView::rollRandomGame(bool sound)
 	if (Library::pending() || std::none_of(mTiles.cbegin(), mTiles.cend(), [](const HomeLayout::Tile& tile) { return tile.kind == HomeLayout::Kind::RandomGame; }))
 		return;
 
-	const std::string before = mRandomPath;
+	const std::string before = sRandomPath;
 	pickRandomGame();
 
 	if (sound)
 		Sound::navigation(Sound::Nav::Scroll);
 
-	if (mRandomPath != before)
+	if (sRandomPath != before)
 		invalidate(false);
 }
 
@@ -695,15 +704,8 @@ void HomeView::relayoutTiles(bool reuse)
 
 		case HomeLayout::Kind::RandomGame:
 		{
-			if (!mRandomKnown && !Library::pending())
-				pickRandomGame();
-
-			// the game Home suggested, resolved like a shortcut (the lists may have been made again since it was picked)
-			view.game = mRandomKnown && !Library::pending() ? findGame(mRandomSystem, mRandomPath) : nullptr;
-			view.name = view.game != nullptr ? view.game->getName()
-					  : Library::pending() ? _("Loading...")
-					  : mRandomKnown && !mRandomPath.empty() ? Utils::FileSystem::getStem(mRandomPath)
-					  : _("NO GAMES TO SUGGEST");
+			view.game = Library::pending() ? nullptr : suggestedGame();
+			view.name = view.game != nullptr ? view.game->getName() : Library::pending() ? _("Loading...") : _("NO GAMES TO SUGGEST");
 
 			if (view.game == nullptr)
 				idleTile();
@@ -1081,15 +1083,13 @@ void HomeView::move(int dx, int dy)
 // the views again
 void HomeView::openTile(Window* window, const HomeLayout::Tile& tile)
 {
-	// (a random tile that was pressed before the games were read has none yet: it is chosen now)
-	const bool unpicked = tile.kind == HomeLayout::Kind::RandomGame && tile.path.empty();
-	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() : unpicked ? randomGame("") : findGame(tile.system, tile.path);
-	if (game == nullptr && tile.kind != HomeLayout::Kind::Continue && !unpicked)
+	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() : tile.kind == HomeLayout::Kind::RandomGame ? suggestedGame() : findGame(tile.system, tile.path);
+	if (game == nullptr && tile.kind == HomeLayout::Kind::Shortcut)
 		game = findGame(tile.system, pathOfFile(tile.system, Utils::FileSystem::getFileName(tile.path)));
 
 	if (game == nullptr)
 		window->displayNotificationMessage(tile.kind == HomeLayout::Kind::Continue ? _("NOTHING PLAYED YET")
-										: tile.kind == HomeLayout::Kind::RandomGame ? (tile.path.empty() ? _("NO GAMES TO SUGGEST") : _("THIS GAME IS NOT AVAILABLE"))
+										: tile.kind == HomeLayout::Kind::RandomGame ? _("NO GAMES TO SUGGEST")
 										: _("THIS SHORTCUT IS NOT AVAILABLE"));
 	else if (ViewController::pressShowsInfo() && !AppsView::isApp(game) && !GameSession::isRunningGame(game)) // (one that is open is gone back to)
 		ViewController::get()->showGameInfo(game);
@@ -1116,13 +1116,7 @@ void HomeView::activate(int index)
 	{
 		// (what is there already, as the apps of Android, does not wait for the games)
 		Window* window = mWindow;
-		HomeLayout::Tile tile = mTiles[index];
-		if (tile.kind == HomeLayout::Kind::RandomGame)
-		{
-			// (the game it goes to is the one Home suggested, not one of the tile)
-			tile.system = mRandomSystem;
-			tile.path = mRandomPath;
-		}
+		const HomeLayout::Tile tile = mTiles[index];
 		if (mTileViews[index].game != nullptr)
 			openTile(window, tile);
 		else

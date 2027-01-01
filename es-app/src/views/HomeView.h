@@ -159,8 +159,8 @@ private:
 	void removeSelectedTile();
 	void openFreeCellMenu();
 	static FileData* lastPlayedGame();
-	void pickRandomGame();           // chooses the game the random widget suggests
-	void rollRandomGame(bool sound); // another one (back on Home with nothing open, or the Y button)
+	static FileData* suggestedGame(); // the game the random widget suggests
+	void rollRandomGame(bool sound);  // another one (back on Home with nothing open, or the Y button)
 	void stepDirection(int dx, int dy);
 	int tileAtCell(int col, int row) const;
 	bool freeCellAt(int x, int y);
@@ -296,10 +296,6 @@ private:
 	std::string mColorBackup;
 	float mDockSlide = 0;    // 0: the dock is in its place, 1: it is out of the screen (while the tiles are edited)
 	float mPaletteSlide = 0; // the same for the colors that take its place
-	// the game the random widget suggests: kept by system and path, not by pointer (the lists are made
-	// again at any moment, and it has to go on suggesting it until it is time for another one)
-	bool mRandomKnown = false;
-	std::string mRandomSystem, mRandomPath;
 	std::unique_ptr<WallpaperView> mWallpaper;
 	bool mLight = false; // (the help follows it: see update)
 	bool mDockFocus;
