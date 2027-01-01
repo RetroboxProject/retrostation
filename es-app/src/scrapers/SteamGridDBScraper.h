@@ -8,8 +8,9 @@
 // Media-only scraper: banners, covers, icons and logos from SteamGridDB.
 //
 // It never provides text metadata. This class is the automatic path, used by the multi-game scrape: the
-// best matching game is picked and so is its best rated picture of every kind the scrape plan takes from
-// SteamGridDB. The single-game scrape lets the user choose the game and the pictures instead (see ManualScrape).
+// best matching game is picked and, of every kind the scrape plan takes from SteamGridDB, its best rated
+// picture (the newest among equals). The single-game scrape lets the user choose the game and the pictures
+// instead (see ManualScrape).
 class SteamGridDBScraper : public Scraper
 {
 public:
