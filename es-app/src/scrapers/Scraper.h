@@ -70,11 +70,17 @@ struct ScraperSearchResult
 	std::string		p2k;
 	std::string		scraper;
 
+	// There was more than one candidate and the first one was taken
+	bool conflict = false;
+
 	// The fields of the result that are imported into the game. Everything else the scraper
 	// returned is ignored, so that each resource comes only from the source the user chose.
 	std::set<MetaDataId> importIds;
 
 	std::map<MetaDataId, ScraperSearchItem> urls;
+
+	// Puts what was scraped into the game (it is not saved)
+	void importInto(FileData* game) const;
 
 	bool hasMedia()
 	{

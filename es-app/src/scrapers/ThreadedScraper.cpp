@@ -6,6 +6,7 @@
 #include "guis/GuiMsgBox.h"
 #include "Gamelist.h"
 #include "Log.h"
+#include "Settings.h"
 
 #ifndef WIN32
 #include <sys/resource.h>
@@ -17,7 +18,7 @@ ThreadedScraper* ThreadedScraper::mInstance = nullptr;
 bool ThreadedScraper::mPaused = false;
 
 ThreadedScraper::ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, int threadCount)
-	: mSearchQueue(searches), mWindow(window)
+	: mSearchQueue(searches), mWindow(window), mQuestions(std::make_shared<std::vector<ManualScrape::Question>>())
 {
 	mExitCode = ASYNC_IN_PROGRESS;
 	mTotal = (int) mSearchQueue.size();
@@ -94,6 +95,7 @@ void ScraperThread::run(const ScraperSearchParams& params)
 
 	mFound = false;
 	mNextProvider = 0;
+	mDoubts.clear();
 	mProviders = ScrapePlan::getProviders(params.system);
 
 	startNextSearch();
@@ -147,7 +149,13 @@ int ScraperThread::updateState()
 		else if (status == ASYNC_DONE)
 		{
 			// What this scraper is in charge of is added to what the previous ones found
-			if (!results.empty())
+			if (!results.empty() && (results.size() > 1 || results[0].conflict) && Settings::getInstance()->getBool("ScrapeAskOnConflict"))
+			{
+				// Left for the person, who is asked when the scrape ends
+				mDoubts.push_back(mProviders[--mNextProvider]);
+				mProviders.erase(mProviders.begin() + mNextProvider);
+			}
+			else if (!results.empty())
 			{
 				ScraperSearchResult found = results[0];
 				found.restrictTo(mSearch.ownedIds);
@@ -256,7 +264,17 @@ void ThreadedScraper::run()
 	}
 	
 	if (mExitCode == ASYNC_DONE)
+	{
 		mWindow->displayNotificationMessage(GUIICON + _("SCRAPING FINISHED") + std::string(". ") + _("UPDATE GAMELISTS TO APPLY CHANGES."));
+
+		// (no questions if the person stopped it: there are threads left then)
+		if (mScraperThreads.empty() && !mQuestions->empty())
+		{
+			Window* window = mWindow;
+			ManualScrape::Questions questions = mQuestions;
+			window->postToUiThread([window, questions] { ManualScrape::ask(window, questions); });
+		}
+	}
 
 	delete this;
 	ThreadedScraper::mInstance = nullptr;
@@ -285,6 +303,9 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 	auto game = search.game;
 	const std::vector<std::string> providers = thread.getProviders();
 
+	if (!thread.getDoubts().empty())
+		mQuestions->push_back({ search, thread.getDoubts() });
+
 	// Nothing was found: remember that the game was looked for
 	if (!thread.wasFound())
 	{
@@ -297,12 +318,7 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 	mWindow->postToUiThread([game, result, providers]()
 	{
 		LOG(LogDebug) << "ThreadedScraper::importScrappedMetadata";
-		game->importP2k(result.p2k);
-		game->getMetadata().importScrappedMetadata(result.mdl, result.importIds);
-
-		// The language and region come from the name of the game: only if the name was scraped
-		if (result.importIds.count(MetaDataId::Name) != 0)
-			game->detectLanguageAndRegion(true);
+		result.importInto(game);
 
 		for (const auto& provider : providers)
 			game->getMetadata().setScrapeDate(provider);

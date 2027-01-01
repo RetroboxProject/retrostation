@@ -5,6 +5,7 @@
 #include <thread>
 
 #include "FileData.h"
+#include "Gamelist.h"
 #include "LocaleES.h"
 #include "Settings.h"
 #include "Window.h"
@@ -13,8 +14,10 @@
 #include "guis/GuiMsgBox.h"
 #include "guis/GuiSettings.h"
 #include "guis/GuiSteamGridDbPicker.h"
+#include "views/ViewController.h"
 #include "scrapers/ScrapePlan.h"
 #include "scrapers/SteamGridDBApi.h"
+#include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
 namespace
@@ -54,11 +57,6 @@ namespace
 		window->pushGui(menu);
 	}
 
-	void showError(Window* window, const std::string& message)
-	{
-		window->pushGui(new GuiMsgBox(window, message));
-	}
-
 	std::string getKindTitle(AssetKind kind)
 	{
 		switch (kind)
@@ -82,9 +80,23 @@ namespace
 		std::string identifiedName; // name the game has in the scraper that identified it
 		ScraperSearchResult result;
 		ManualScrape::DoneFunc onDone;
+		std::function<void()> onEnd;
+
+		// Every screen of the scrape holds the chain: when it goes away, the scrape is over, whatever way it ended
+		~Chain()
+		{
+			if (onEnd)
+				window->postToUiThread(onEnd);
+		}
 	};
 
 	typedef std::shared_ptr<Chain> ChainPtr;
+
+	// (the message box holds the chain too: the scrape is over when it is closed)
+	void showError(const ChainPtr& chain, const std::string& message)
+	{
+		chain->window->pushGui(new GuiMsgBox(chain->window, message, _("OK"), [chain] { }));
+	}
 
 	void runNextProvider(ChainPtr chain);
 
@@ -116,6 +128,13 @@ namespace
 
 	void askNextImage(FlowPtr flow);
 
+	void pickImage(const FlowPtr& flow, AssetKind kind, const SteamGridDB::Asset& picked)
+	{
+		flow->picked.urls[SteamGridDB::getMetadataId(kind)] = ScraperSearchItem(picked.url);
+		flow->picked.importIds.insert(SteamGridDB::getMetadataId(kind));
+		askNextImage(flow);
+	}
+
 	// Downloads the picked images, replacing the ones the game had
 	void downloadImages(FlowPtr flow)
 	{
@@ -145,7 +164,7 @@ namespace
 			{
 				if (resolved.importIds.empty())
 				{
-					showError(flow->chain->window, _("THE IMAGES COULD NOT BE DOWNLOADED"));
+					showError(flow->chain, _("THE IMAGES COULD NOT BE DOWNLOADED"));
 					return;
 				}
 
@@ -182,7 +201,7 @@ namespace
 			{
 				if (!fetched.error.empty())
 				{
-					showError(window, fetched.error);
+					showError(flow->chain, fetched.error);
 					return;
 				}
 
@@ -193,6 +212,13 @@ namespace
 					return;
 				}
 
+				// When asking about doubts only, a single picture is none
+				if (fetched.assets.size() == 1 && flow->chain->onEnd)
+				{
+					pickImage(flow, kind, fetched.assets.front());
+					return;
+				}
+
 				window->pushGui(new GuiSteamGridDbPicker(window, getKindTitle(kind), SteamGridDB::describeGame(flow->game),
 					kind, fetched.assets,
 					[flow, kind](GuiSteamGridDbPicker::Result result, const SteamGridDB::Asset& picked)
@@ -200,9 +226,7 @@ namespace
 						switch (result)
 						{
 						case GuiSteamGridDbPicker::Result::Picked:
-							flow->picked.urls[SteamGridDB::getMetadataId(kind)] = ScraperSearchItem(picked.url);
-							flow->picked.importIds.insert(SteamGridDB::getMetadataId(kind));
-							askNextImage(flow);
+							pickImage(flow, kind, picked);
 							break;
 
 						case GuiSteamGridDbPicker::Result::Skipped:
@@ -223,9 +247,16 @@ namespace
 		flow->picked = ScraperSearchResult(STEAMGRIDDB);
 		flow->picked.mdl.set(MetaDataId::Name, game.name);
 
+		// Asked after a multi-game scrape, what the game has is kept unless that scrape was to replace it
+		const ScraperSearchParams& params = flow->chain->params;
+		const bool keep = flow->chain->onEnd && !(params.overWriteMedias && Settings::getInstance()->getBool("ScrapeOverWrite"));
+
 		for (auto kind : SteamGridDB::getAllKinds())
-			if (flow->owned.count(SteamGridDB::getMetadataId(kind)) != 0)
+		{
+			const MetaDataId id = SteamGridDB::getMetadataId(kind);
+			if (flow->owned.count(id) != 0 && !(keep && Utils::FileSystem::exists(params.game->getMetadata(id))))
 				flow->kinds.push_back(kind);
+		}
 
 		askNextImage(flow);
 	}
@@ -236,7 +267,7 @@ namespace
 
 		if (!SteamGridDB::hasApiKey())
 		{
-			showError(window, _("SteamGridDB API key is missing. Set it in Scraper -> Accounts."));
+			showError(chain, _("SteamGridDB API key is missing. Set it in Scraper -> Accounts."));
 			return;
 		}
 
@@ -269,13 +300,13 @@ namespace
 			{
 				if (!found.error.empty())
 				{
-					showError(window, found.error);
+					showError(flow->chain, found.error);
 					return;
 				}
 
 				if (found.games.empty())
 				{
-					showError(window, _("NOTHING FOUND IN STEAMGRIDDB FOR") + " \"" + term + "\"");
+					showError(flow->chain, _("NOTHING FOUND IN STEAMGRIDDB FOR") + " \"" + term + "\"");
 					return;
 				}
 
@@ -335,29 +366,62 @@ namespace
 	}
 }
 
-void ManualScrape::start(Window* window, const ScraperSearchParams& params, const DoneFunc& onDone)
+void ManualScrape::start(Window* window, const ScraperSearchParams& params, const DoneFunc& onDone,
+	const std::vector<std::string>& providers, const std::function<void()>& onEnd)
 {
+	auto chain = std::make_shared<Chain>();
+	chain->window = window;
+	chain->params = params;
+	chain->params.isManualScrape = true;
+	chain->onDone = onDone;
+	chain->onEnd = onEnd;
+
 	if (ScrapePlan::isEmpty())
 	{
-		showError(window, _("Nothing to scrape: choose a source for at least one resource"));
+		showError(chain, _("Nothing to scrape: choose a source for at least one resource"));
 		return;
 	}
 
 	// The scrapers read their options from the settings
 	ScrapePlan::applyLegacySettings();
 
-	auto chain = std::make_shared<Chain>();
-	chain->window = window;
-	chain->params = params;
-	chain->params.isManualScrape = true;
-	chain->providers = ScrapePlan::getProviders(params.system);
-	chain->onDone = onDone;
+	chain->providers = providers.empty() ? ScrapePlan::getProviders(params.system) : providers;
 
 	if (chain->providers.empty())
 	{
-		showError(window, _("NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"));
+		showError(chain, _("NONE OF THE SCRAPERS CHOSEN KNOWS THIS SYSTEM"));
 		return;
 	}
 
 	runNextProvider(chain);
+}
+
+void ManualScrape::save(FileData* game, const ScraperSearchResult& result)
+{
+	result.importInto(game);
+	game->getMetadata().setScrapeDate(result.scraper);
+	updateGamelist(game->getSourceFileData()->getSystem());
+	ViewController::get()->onFileChanged(game, FILE_METADATA_CHANGED);
+}
+
+void ManualScrape::ask(Window* window, const Questions& questions, size_t index)
+{
+	if (index >= questions->size())
+		return;
+
+	const auto next = [window, questions, index] { ask(window, questions, index + 1); };
+
+	ScraperSearchParams params = (*questions)[index].params;
+	const std::string text = _("SEVERAL CANDIDATES FOUND") + " (" + std::to_string(index + 1) + "/" + std::to_string(questions->size()) + ")\n\n" + params.getGameName();
+
+	window->pushGui(new GuiMsgBox(window, text,
+		_("CHOOSE"), [window, questions, index, next]
+		{
+			const Question& question = (*questions)[index];
+			FileData* game = question.params.game;
+
+			start(window, question.params, [game](const ScraperSearchResult& result) { save(game, result); }, question.providers, next);
+		},
+		_("SKIP"), next,
+		_("STOP"), nullptr));
 }

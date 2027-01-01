@@ -6104,3 +6104,15 @@ msgstr "GALERIA"
 
 msgid "PAUSE SCRAPING WHILE PLAYING"
 msgstr "POSAR EN PAUSA L’OBTENCIÓ D’INFORMACIÓ MENTRE JUGUES"
+
+msgid "ASK IN CASE OF CONFLICT"
+msgstr "PREGUNTAR EN CAS DE CONFLICTE"
+
+msgid "When there is more than one candidate, you choose at the end of the scrape."
+msgstr "Quan hi hagi més d'un candidat, tries tu en acabar l'escrapeig."
+
+msgid "SEVERAL CANDIDATES FOUND"
+msgstr "HI HA DIVERSOS CANDIDATS"
+
+msgid "STOP"
+msgstr "ATURAR"

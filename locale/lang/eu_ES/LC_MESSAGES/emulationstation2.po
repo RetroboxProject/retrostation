@@ -6407,3 +6407,12 @@ msgstr "GALERIA"
 
 msgid "PAUSE SCRAPING WHILE PLAYING"
 msgstr "PAUSATU DATU-BILKETA JOLASTEN ARI ZARENEAN"
+
+msgid "ASK IN CASE OF CONFLICT"
+msgstr "GATAZKA IZANEZ GERO GALDETU"
+
+msgid "When there is more than one candidate, you choose at the end of the scrape."
+msgstr "Hautagai bat baino gehiago dagoenean, zuk aukeratzen duzu scraping-a amaitzean."
+
+msgid "SEVERAL CANDIDATES FOUND"
+msgstr "HAINBAT HAUTAGAI DAUDE"

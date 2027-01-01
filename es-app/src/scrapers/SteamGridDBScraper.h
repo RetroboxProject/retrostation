@@ -48,7 +48,7 @@ class SteamGridDBAssetsRequest : public ScraperHttpRequest
 public:
 	// "kinds" must not be empty
 	SteamGridDBAssetsRequest(std::vector<ScraperSearchResult>& resultsWrite, const SteamGridDB::Game& game,
-		const std::vector<SteamGridDB::AssetKind>& kinds, HttpReqOptions options = SteamGridDB::requestOptions());
+		const std::vector<SteamGridDB::AssetKind>& kinds, bool severalGames, HttpReqOptions options = SteamGridDB::requestOptions());
 
 protected:
 	bool process(const std::string& response, std::vector<ScraperSearchResult>& results) override;
@@ -58,6 +58,7 @@ private:
 
 	SteamGridDB::Game mGame;
 	std::vector<SteamGridDB::AssetKind> mKinds;
+	bool mSeveralGames; // the search found others: the one of the pictures was a guess
 };
 
 #endif // ES_APP_SCRAPERS_STEAMGRIDDB_SCRAPER_H

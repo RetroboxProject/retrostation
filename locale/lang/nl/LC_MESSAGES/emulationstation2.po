@@ -6086,3 +6086,15 @@ msgstr "GALERIJ"
 
 msgid "PAUSE SCRAPING WHILE PLAYING"
 msgstr "SCRAPEN PAUZEREN TIJDENS HET SPELEN"
+
+msgid "ASK IN CASE OF CONFLICT"
+msgstr "VRAGEN BIJ CONFLICT"
+
+msgid "When there is more than one candidate, you choose at the end of the scrape."
+msgstr "Is er meer dan één kandidaat, dan kies je aan het einde van het scrapen."
+
+msgid "SEVERAL CANDIDATES FOUND"
+msgstr "MEERDERE KANDIDATEN GEVONDEN"
+
+msgid "STOP"
+msgstr "STOPPEN"

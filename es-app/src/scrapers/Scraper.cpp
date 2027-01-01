@@ -265,6 +265,16 @@ std::unique_ptr<MDResolveHandle> ScraperSearchResult::resolveMetaDataAssets(cons
 	return std::unique_ptr<MDResolveHandle>(new MDResolveHandle(*this, search));
 }
 
+void ScraperSearchResult::importInto(FileData* game) const
+{
+	game->importP2k(p2k);
+	game->getMetadata().importScrappedMetadata(mdl, importIds);
+
+	// The language and region come from the name of the game: only if the name was scraped
+	if (importIds.count(MetaDataId::Name) != 0)
+		game->detectLanguageAndRegion(true);
+}
+
 void ScraperSearchResult::restrictTo(const std::set<MetaDataId>& ids)
 {
 	importIds = ids;

@@ -7285,3 +7285,12 @@ msgstr "GALLERIA"
 
 msgid "PAUSE SCRAPING WHILE PLAYING"
 msgstr "METTI IN PAUSA LO SCRAPING MENTRE GIOCHI"
+
+msgid "ASK IN CASE OF CONFLICT"
+msgstr "CHIEDI IN CASO DI CONFLITTO"
+
+msgid "When there is more than one candidate, you choose at the end of the scrape."
+msgstr "Se c'è più di un candidato, scegli tu al termine dello scraping."
+
+msgid "SEVERAL CANDIDATES FOUND"
+msgstr "TROVATI PIÙ CANDIDATI"

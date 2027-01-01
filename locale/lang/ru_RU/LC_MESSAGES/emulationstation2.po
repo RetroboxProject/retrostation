@@ -7094,3 +7094,12 @@ msgstr "ГАЛЕРЕЯ"
 
 msgid "PAUSE SCRAPING WHILE PLAYING"
 msgstr "ПРИОСТАНАВЛИВАТЬ ЗАГРУЗКУ ВО ВРЕМЯ ИГРЫ"
+
+msgid "ASK IN CASE OF CONFLICT"
+msgstr "СПРАШИВАТЬ ПРИ КОНФЛИКТЕ"
+
+msgid "When there is more than one candidate, you choose at the end of the scrape."
+msgstr "Если кандидатов несколько, ты выбираешь по окончании скрапинга."
+
+msgid "SEVERAL CANDIDATES FOUND"
+msgstr "НАЙДЕНО НЕСКОЛЬКО КАНДИДАТОВ"

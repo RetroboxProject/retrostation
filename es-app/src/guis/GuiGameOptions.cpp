@@ -505,21 +505,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				scraperParams.game = game;
 				scraperParams.system = game->getSourceFileData()->getSystem();
 
-				ManualScrape::start(mWindow, scraperParams, [game, scraperParams](const ScraperSearchResult& result)
-				{
-					game->importP2k(result.p2k);
-					game->getMetadata().importScrappedMetadata(result.mdl, result.importIds);
-
-					// The language and region come from the name of the game: only if the name was scraped
-					if (result.importIds.count(MetaDataId::Name) != 0)
-						game->detectLanguageAndRegion(true);
-
-					game->getMetadata().setScrapeDate(result.scraper);
-
-					updateGamelist(scraperParams.system);
-
-					ViewController::get()->onFileChanged(game, FILE_METADATA_CHANGED);
-				});
+				ManualScrape::start(mWindow, scraperParams, [game](const ScraperSearchResult& result) { ManualScrape::save(game, result); });
 
 				close();
 			}, ":/icons/camera-fill.svg");

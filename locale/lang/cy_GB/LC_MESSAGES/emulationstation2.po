@@ -6292,3 +6292,12 @@ msgstr ""
 
 msgid "PAUSE SCRAPING WHILE PLAYING"
 msgstr ""
+
+msgid "ASK IN CASE OF CONFLICT"
+msgstr ""
+
+msgid "When there is more than one candidate, you choose at the end of the scrape."
+msgstr ""
+
+msgid "SEVERAL CANDIDATES FOUND"
+msgstr ""

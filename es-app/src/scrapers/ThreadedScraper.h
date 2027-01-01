@@ -3,6 +3,7 @@
 #include <thread>
 #include "Scraper.h"
 #include "ScrapePlan.h"
+#include "ManualScrape.h"
 #include "components/AsyncNotificationComponent.h"
 
 // Scrapes one game at a time following the scrape plan: each scraper of the plan runs in turn and
@@ -20,6 +21,9 @@ public:
 	// True when at least one scraper identified the game
 	bool wasFound() const { return mFound; }
 	const std::vector<std::string>& getProviders() const { return mProviders; }
+
+	// The scrapers that had more than one candidate: nothing was taken from them (see ManualScrape::ask)
+	const std::vector<std::string>& getDoubts() const { return mDoubts; }
 
 	int getError() { return mErrorStatus; }
 	std::string getErrorString() { return mStatusString; }
@@ -45,6 +49,7 @@ private:
 	}
 
 	std::vector<std::string> mProviders; // scrapers of the plan that know the system of the game
+	std::vector<std::string> mDoubts;
 	size_t mNextProvider;
 	bool mFound;
 
@@ -84,6 +89,7 @@ private:
 	std::string		mCurrentGame;
 
 	std::vector<std::string> mErrors;
+	ManualScrape::Questions mQuestions;
 
 	void run();
 

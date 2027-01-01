@@ -77,7 +77,7 @@ bool SteamGridDBSearchRequest::process(const std::string& response, std::vector<
 			kinds.push_back(kind);
 
 	if (!kinds.empty())
-		mRequestQueue->push(std::unique_ptr<ScraperRequest>(new SteamGridDBAssetsRequest(results, games.front(), kinds)));
+		mRequestQueue->push(std::unique_ptr<ScraperRequest>(new SteamGridDBAssetsRequest(results, games.front(), kinds, games.size() > 1)));
 
 	return true;
 }
@@ -90,8 +90,8 @@ std::string SteamGridDBAssetsRequest::getDependencyId(AssetKind kind)
 }
 
 SteamGridDBAssetsRequest::SteamGridDBAssetsRequest(std::vector<ScraperSearchResult>& resultsWrite, const Game& game,
-	const std::vector<AssetKind>& kinds, HttpReqOptions options)
-	: ScraperHttpRequest(resultsWrite, assetsUrl(kinds.front(), game.id), &options), mGame(game), mKinds(kinds)
+	const std::vector<AssetKind>& kinds, bool severalGames, HttpReqOptions options)
+	: ScraperHttpRequest(resultsWrite, assetsUrl(kinds.front(), game.id), &options), mGame(game), mKinds(kinds), mSeveralGames(severalGames)
 {
 	// The first kind is the main request; the others are fetched right after it, with the same headers
 	for (size_t i = 1; i < kinds.size(); i++)
@@ -102,6 +102,7 @@ bool SteamGridDBAssetsRequest::process(const std::string& response, std::vector<
 {
 	ScraperSearchResult result("SteamGridDB");
 	result.mdl.set(MetaDataId::Name, mGame.name);
+	result.conflict = mSeveralGames;
 
 	for (size_t i = 0; i < mKinds.size(); i++)
 	{
@@ -118,6 +119,7 @@ bool SteamGridDBAssetsRequest::process(const std::string& response, std::vector<
 		}
 
 		// parseAssets sorts by score: the first one is the best rated
+		result.conflict |= assets.size() > 1;
 		if (!assets.empty())
 			result.urls[getMetadataId(mKinds[i])] = ScraperSearchItem(assets.front().url);
 	}
