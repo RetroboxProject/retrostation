@@ -71,7 +71,8 @@ namespace HomeLayout
 	// The tiles in the folder. A file that is not right (not valid YAML of the kind, a field missing or out of
 	// range) is deleted; so is every tile that takes cells another one has, or that is a second one for the
 	// same thing (a widget, or a game or an app), keeping the one that begins first (leftmost, then topmost), or
-	// else the last one by file name. `removed` gets the names of the files deleted.
+	// else the last one by file name. `removed` gets the names of the files deleted. One that cannot be read is left
+	// where it is, by save() too: it may be right.
 	std::vector<Tile> load(const std::string& dir, const Resolver& resolve, std::vector<std::string>* removed = nullptr);
 
 	// Writes the tiles (a file each, the old files of tiles that are no more are deleted); false if it failed

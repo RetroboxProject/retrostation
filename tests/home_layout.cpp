@@ -6,6 +6,9 @@
 #include "Paths.h"
 #include "utils/FileSystemUtil.h"
 
+#include <sys/stat.h>
+#include <unistd.h>
+
 #include <cstdio>
 #include <fstream>
 #include <string>
@@ -120,6 +123,19 @@ namespace
 		check(Utils::FileSystem::getDirContent(dir()).size() == 1, "and the files of all of them are gone");
 	}
 
+	void testUnreadFiles()
+	{
+		roundTrips({ widget(Kind::DigitalClock, 0, 0) });
+		check(symlink("/nowhere/tile.yml", (dir() + "/not-there.yml").c_str()) == 0, "a file that cannot be opened is made");
+		check(mkdir((dir() + "/not-read.yml").c_str(), 0755) == 0, "and one that cannot be read");
+
+		std::vector<std::string> removed;
+		const std::vector<Tile> tiles = HomeLayout::load(dir(), inRoms, &removed);
+		check(tiles.size() == 1 && removed.empty(), "a file that cannot be read is not taken for a wrong one");
+		HomeLayout::save(dir(), tiles);
+		check(Utils::FileSystem::getDirContent(dir()).size() == 3, "and it stays when the tiles are saved");
+	}
+
 	void testPlaces()
 	{
 		std::vector<Tile> tiles = { widget(Kind::DigitalClock, 0, 0, 2, 2), widget(Kind::Date, -1, -1), widget(Kind::Continue, 1, 1) };
@@ -143,6 +159,7 @@ int main()
 	testRoundTrip();
 	testRemoved();
 	testWrongFiles();
+	testUnreadFiles();
 	testPlaces();
 
 	printf("%s: %d of %d\n", sFailures == 0 ? "ok" : "FAILED", sChecks - sFailures, sChecks);

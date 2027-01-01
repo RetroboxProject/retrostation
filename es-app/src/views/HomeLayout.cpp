@@ -532,8 +532,13 @@ namespace HomeLayout
 		return true;
 	}
 
+	// The files that the last load() could not read: they may be right, so nobody deletes them
+	static std::set<std::string> sUnread;
+
 	std::vector<Tile> load(const std::string& dir, const Resolver& resolve, std::vector<std::string>* removed)
 	{
+		sUnread.clear();
+
 		struct Entry
 		{
 			Tile tile;
@@ -560,13 +565,18 @@ namespace HomeLayout
 		for (const std::string& file : files)
 		{
 			std::ifstream in(file);
-			std::stringstream content;
-			content << in.rdbuf();
+			std::string content;
+			std::getline(in, content, '\0');
+			if (!in.is_open() || in.bad())
+			{
+				sUnread.insert(file);
+				continue;
+			}
 
 			Entry entry;
 			entry.file = file;
 			std::string error;
-			if (!in || !parseTile(content.str(), entry.tile, error))
+			if (!parseTile(content, entry.tile, error))
 			{
 				if (error == RETIRED)
 					Utils::FileSystem::removeFile(file);
@@ -683,7 +693,7 @@ namespace HomeLayout
 
 		// the files of tiles that are no more
 		for (const std::string& file : Utils::FileSystem::getDirContent(dir))
-			if (file.size() > 4 && file.compare(file.size() - 4, 4, ".yml") == 0 && !written.count(Utils::FileSystem::getFileName(file)))
+			if (file.size() > 4 && file.compare(file.size() - 4, 4, ".yml") == 0 && !written.count(Utils::FileSystem::getFileName(file)) && !sUnread.count(file))
 				Utils::FileSystem::removeFile(file);
 
 		return ok;
