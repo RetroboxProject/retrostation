@@ -513,7 +513,7 @@ void HomeView::rollRandomGame(bool sound)
 		Sound::navigation(Sound::Nav::Scroll);
 
 	if (mRandomPath != before)
-		relayoutTiles();
+		invalidate(false);
 }
 
 void HomeView::relayoutTiles(bool reuse)
@@ -922,30 +922,32 @@ void HomeView::onShow()
 
 	// (the editing of the tiles is not kept for when Home comes back)
 	endEdit();
-	applyStale();
 
 	const size_t stamp = AppsView::sourceStamp();
 	if (!mLoaded || stamp != mSourceStamp)
 	{
 		mLoaded = true;
 		mSourceStamp = stamp;
-		reload();
-		return;
+		invalidate(true);
+	}
+	else
+	{
+		// a game was played meanwhile: the tile that continues it shows the new one
+		for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
+			if (mTiles[i].kind == HomeLayout::Kind::Continue)
+			{
+				if (mTileViews[i].game != lastPlayedGame())
+					invalidate(false);
+
+				break;
+			}
+
+		// back on Home with nothing open: another game is suggested
+		if (!GameSession::isActive())
+			rollRandomGame(false);
 	}
 
-	// a game was played meanwhile: the tile that continues it shows the new one
-	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
-		if (mTiles[i].kind == HomeLayout::Kind::Continue)
-		{
-			if (mTileViews[i].game != lastPlayedGame())
-				relayoutTiles();
-
-			break;
-		}
-
-	// back on Home with nothing open: another game is suggested
-	if (!GameSession::isActive())
-		rollRandomGame(false);
+	applyStale(); // (the tiles are made again once, whatever changed)
 }
 
 void HomeView::activateDock(int index)
