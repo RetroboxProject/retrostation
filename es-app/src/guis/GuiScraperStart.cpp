@@ -210,10 +210,7 @@ void GuiScraperStart::addScraperOptions()
 	addSwitch(_("OVERWRITE MEDIA"), "ScrapeOverWrite", true);
 	addSwitch(_("ASK IN CASE OF CONFLICT"), _("When there is more than one candidate, you choose at the end of the scrape."), "ScrapeAskOnConflict", true, nullptr);
 
-#ifndef __ANDROID__
-	// (on Android a game is another app: the frontend is not told when it ends)
 	addSwitch(_("PAUSE SCRAPING WHILE PLAYING"), "ScrapePauseInGame", true);
-#endif
 }
 
 void GuiScraperStart::addAccounts(GuiSettings* s)

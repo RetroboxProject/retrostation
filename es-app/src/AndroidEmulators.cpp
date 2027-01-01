@@ -18,6 +18,7 @@
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "Library.h"
+#include "scrapers/ThreadedScraper.h"
 #include "systems/SystemsConfig.h"
 #include "systems/SystemsConfigFiles.h"
 
@@ -564,6 +565,9 @@ namespace AndroidEmulators
 
 	void onBackground()
 	{
+		// (whatever took the screen: with a game open, also if gone back to it by the system, it comes first)
+		ThreadedScraper::setGameRunning(sSession.active);
+
 		if (sSession.active && sSession.goingToGame)
 		{
 			sSession.goingToGame = false;
@@ -574,6 +578,8 @@ namespace AndroidEmulators
 
 	void onForeground()
 	{
+		ThreadedScraper::setGameRunning(false); // (what is seen is the frontend)
+
 		if (!sSession.active)
 			return;
 

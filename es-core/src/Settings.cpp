@@ -216,6 +216,7 @@ void Settings::setDefaults()
 	mBoolMap["ScrapePadToKey"] = true;
 	mBoolMap["ScrapeOverWrite"] = true;	
 	mBoolMap["ScrapePauseInGame"] = false;
+	mIntMap["ScrapeInGameRest"] = 1000; // ms between two games of the scraper while one is being played
 	mBoolMap["ScrapeAskOnConflict"] = false;
 	mBoolMap["IgnoreGamelist"] = false;
 	mBoolMap["HideConsole"] = true;

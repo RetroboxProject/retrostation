@@ -8,14 +8,21 @@
 #include "Log.h"
 #include "Settings.h"
 
-#ifndef WIN32
-#include <sys/resource.h>
+#ifdef __linux__
+#include <sched.h>
 #endif
 
 #define GUIICON _U("\uF03E ")
 
 ThreadedScraper* ThreadedScraper::mInstance = nullptr;
+bool ThreadedScraper::mGameRunning = false;
 bool ThreadedScraper::mPaused = false;
+
+void ThreadedScraper::setGameRunning(bool running)
+{
+	mGameRunning = running;
+	mPaused = running && Settings::getInstance()->getBool("ScrapePauseInGame");
+}
 
 ThreadedScraper::ThreadedScraper(Window* window, const std::queue<ScraperSearchParams>& searches, int threadCount)
 	: mSearchQueue(searches), mWindow(window), mQuestions(std::make_shared<std::vector<ManualScrape::Question>>())
@@ -206,10 +213,12 @@ void ThreadedScraper::processError(int status, const std::string statusString)
 
 void ThreadedScraper::run()
 {
-#ifndef WIN32
-	// Background work: whatever else wants the processor (a game, above all) goes first (on Linux: this thread only)
-	setpriority(PRIO_PROCESS, 0, 10);
+#ifdef __linux__
+	// Background work: it only takes the processor when nothing else wants it, a game above all (this thread only)
+	const sched_param idle = {};
+	sched_setscheduler(0, SCHED_IDLE, &idle);
 #endif
+	const std::chrono::milliseconds rest(Settings::getInstance()->getInt("ScrapeInGameRest"));
 
 	while (mExitCode == ASYNC_IN_PROGRESS)
 	{
@@ -224,7 +233,8 @@ void ThreadedScraper::run()
 		
 		for (auto iter = mScraperThreads.cbegin(); iter != mScraperThreads.cend(); ++iter)
 		{
-			if (mExitCode != ASYNC_IN_PROGRESS)
+			// (one at a time while a game is open: the others wait)
+			if (mExitCode != ASYNC_IN_PROGRESS || (mGameRunning && iter != mScraperThreads.cbegin()))
 				break;
 
 			auto mScraperThread = *iter;
@@ -247,7 +257,11 @@ void ThreadedScraper::run()
 			if (mExitCode == ASYNC_IN_PROGRESS && state != ASYNC_IN_PROGRESS)
 			{
 				if (!mSearchQueue.empty())
+				{
+					if (mGameRunning)
+						std::this_thread::sleep_for(rest); // (what was written gets to the disk little by little)
 					ProcessNextGame(mScraperThread);
+				}
 				else
 				{					
 					mScraperThreads.erase(iter);

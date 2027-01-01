@@ -903,8 +903,7 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	
 	Romm::setGameRunning(true); // RomM background work waits while the game runs
 
-	if (Settings::getInstance()->getBool("ScrapePauseInGame"))
-		ThreadedScraper::pause();
+	ThreadedScraper::setGameRunning(true);
 
 	if (home)
 	{
@@ -942,6 +941,7 @@ bool FileData::finishAsyncSession(Window* window, LaunchGameOptions options, int
 void FileData::finishOrphanedSession(Window* window, int exitCode, const std::string& p2kConv)
 {
 	Romm::setGameRunning(false);
+	ThreadedScraper::setGameRunning(false);
 	WatchersManager::resume();
 
 	mRunningGame = nullptr;
@@ -972,7 +972,7 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 	SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode, bool windowKept)
 {
 	Romm::setGameRunning(false);
-	ThreadedScraper::resume();
+	ThreadedScraper::setGameRunning(false);
 	
 	// Resume watchers when returning to ES
 	WatchersManager::resume();

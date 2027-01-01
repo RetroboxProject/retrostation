@@ -1,5 +1,6 @@
 package org.retrobox.retrostation
 
+import android.os.Process
 import android.util.Log
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -62,7 +63,13 @@ object HttpClient {
 
     private val requests = ConcurrentHashMap<Int, Request>()
     private val nextId = AtomicInteger(1)
-    private val pool = Executors.newFixedThreadPool(4) { task -> Thread(task, "http").apply { isDaemon = true } }
+    // (in the background: what is downloaded behind a game takes little from it)
+    private val pool = Executors.newFixedThreadPool(4) { task ->
+        Thread({
+            Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
+            task.run()
+        }, "http").apply { isDaemon = true }
+    }
 
     // One for the whole process, in memory: what a server sets in one answer comes back in the next
     private val cookies = CookieManager(null, CookiePolicy.ACCEPT_ORIGINAL_SERVER)

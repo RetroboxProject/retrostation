@@ -71,8 +71,9 @@ public:
 	static void stop();
 	static bool isRunning() { return mInstance != nullptr; }
 	
-	static void pause() { mPaused = true; }
-	static void resume() { mPaused = false; }
+	// While a game is open the scraper stays out of its way: one game at a time with a rest between two, or nothing at all
+	// (setting "ScrapePauseInGame")
+	static void setGameRunning(bool running);
 
 	static std::string formatGameName(FileData* game);
 
@@ -106,6 +107,7 @@ private:
 	int mThreadCount;
 	int mExitCode;
 
+	static bool mGameRunning;
 	static bool mPaused;
 	static ThreadedScraper* mInstance;
 };
