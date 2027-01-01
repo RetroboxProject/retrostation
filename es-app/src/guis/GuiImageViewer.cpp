@@ -15,6 +15,40 @@
 #include "utils/ZipFile.h"
 #include "components/HelpComponent.h"
 
+#include <SDL_touch.h>
+#include <SDL_video.h>
+
+// The two fingers that are on a touch screen, as the point between them and how far apart they are, in the coordinates of
+// the screen. False if there are not two.
+static bool twoFingers(Vector2f& middle, float& apart)
+{
+	for (int i = 0; i < SDL_GetNumTouchDevices(); i++)
+	{
+		const SDL_TouchID touch = SDL_GetTouchDevice(i);
+		if (SDL_GetTouchDeviceType(touch) != SDL_TOUCH_DEVICE_DIRECT || SDL_GetNumTouchFingers(touch) < 2) // (not a touchpad)
+			continue;
+
+		int width = 0, height = 0;
+		SDL_GetWindowSize(Renderer::getSDLWindow(), &width, &height);
+
+		Vector2i points[2];
+		for (int f = 0; f < 2; f++)
+		{
+			const SDL_Finger* finger = SDL_GetTouchFinger(touch, f);
+			if (finger == nullptr)
+				return false;
+
+			points[f] = Renderer::physicalScreenToRotatedScreen((int)(finger->x * width), (int)(finger->y * height));
+		}
+
+		middle = Vector2f((points[0].x() + points[1].x()) / 2.0f, (points[0].y() + points[1].y()) / 2.0f);
+		apart = std::hypot((float)(points[0].x() - points[1].x()), (float)(points[0].y() - points[1].y()));
+		return apart > 0;
+	}
+
+	return false;
+}
+
 class ZoomableImageComponent : public ImageComponent
 {
 public:
@@ -24,6 +58,7 @@ public:
 		mFirstShow = true;
 		mZooming = 0;
 		mMoving = Vector2f::Zero();
+		mPinchApart = 0;
 
 		mCheckClipping = false;
 
@@ -88,6 +123,8 @@ public:
 			runAnimation();
 		}
 
+		pinch();
+
 		if (mZooming != 0)
 		{
 			float zoomSpeed = deltaTime * 0.0015f;
@@ -109,6 +146,38 @@ public:
 			org.y() = org.y() + mMoving.y() * moveSpeed;
 			setOrigin(org);
 		}
+	}
+
+	// Two fingers: what is between them stays between them, and it grows and shrinks as they move apart and together
+	void pinch()
+	{
+		Vector2f middle;
+		float apart = 0;
+		if (!twoFingers(middle, apart))
+		{
+			mPinchApart = 0;
+			return;
+		}
+
+		cancelAnimation(0); // (the one that fits the picture as it opens)
+
+		const Vector2f size = getSize();
+		if (mPinchApart > 0 && size.x() > 0 && size.y() > 0)
+		{
+			// (not smaller than the whole picture, unless the buttons had already taken it there)
+			const float from = getScale();
+			const float to = Math::max(Math::min(1.0f, from), from * apart / mPinchApart);
+
+			const Vector3f position = getPosition();
+			const Vector2f origin = getOrigin();
+			setOrigin(
+				origin.x() + (mPinchMiddle.x() - position.x()) / (size.x() * from) - (middle.x() - position.x()) / (size.x() * to),
+				origin.y() + (mPinchMiddle.y() - position.y()) / (size.y() * from) - (middle.y() - position.y()) / (size.y() * to));
+			setScale(to);
+		}
+
+		mPinchMiddle = middle;
+		mPinchApart = apart;
 	}
 
 	bool input(InputConfig* config, Input input)
@@ -221,6 +290,12 @@ public:
 
 	void onMouseMove(int x, int y)
 	{
+		if (mPinchApart > 0) // (the first finger of a pinch is the pointer too: it does not drag by itself)
+		{
+			mPressedPoint = Vector2i(x, y);
+			return;
+		}
+
 		if (mPressedPoint.x() != -1 && mPressedPoint.y() != -1 && mWindow->hasMouseCapture(this))
 		{
 			auto org = getOrigin();
@@ -266,12 +341,14 @@ private:
 	float	 mZooming;
 	bool	 mFirstShow;
 	bool	 mLocked;
+	Vector2f mPinchMiddle;
+	float	 mPinchApart;	// 0 when there is no pinch
 };
 
 static bool g_isGuiImageViewerRunning = false;
 
 GuiImageViewer::GuiImageViewer(Window* window, bool linearSmooth) :
-	GuiComponent(window), mGrid(window), mPdfThreads(nullptr)
+	GuiComponent(window), mGrid(window), mPdfThreads(nullptr), mPinchApart(0)
 {
 	g_isGuiImageViewerRunning = true;
 
@@ -597,6 +674,28 @@ bool GuiImageViewer::accept()
 	}
 
 	return true;
+}
+
+// Two fingers that spread over a page open it, and the zoom goes on with them (see ZoomableImageComponent)
+void GuiImageViewer::update(int deltaTime)
+{
+	GuiComponent::update(deltaTime);
+
+	Vector2f middle;
+	float apart = 0;
+	if (!twoFingers(middle, apart))
+		mPinchApart = 0;
+	else if (mPinchApart == 0)
+		mPinchApart = apart;
+	else if (mPinchApart > 0 && apart - mPinchApart > Renderer::getTouchSlop())
+	{
+		mPinchApart = -1;
+
+		// the first finger was dragging the pages: they go back to their place
+		mWindow->releaseMouseCapture();
+		mGrid.recenter();
+		accept();
+	}
 }
 
 bool GuiImageViewer::input(InputConfig* config, Input input)

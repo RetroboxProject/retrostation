@@ -23,6 +23,7 @@ public:
 
 	bool input(InputConfig* config, Input input) override;
 	bool accept() override;
+	void update(int deltaTime) override;
 	virtual std::vector<HelpPrompt> getHelpPrompts() override;
 
 	void add(const std::string imagePath);
@@ -39,6 +40,7 @@ protected:
 
 	Utils::ThreadPool* mPdfThreads;
 	std::string mInitialImage;
+	float mPinchApart; // how far apart two fingers were put on it; 0 without them, -1 once they have opened a page
 };
 
 class GuiVideoViewer : public GuiComponent

@@ -218,6 +218,14 @@ public:
 	void resetLastCursor() { mLastCursor = -1; mLastCursorState = CursorState::CURSOR_STOPPED; }
 	int getLastCursor() { return mLastCursor; }
 
+	// Back to where its cursor is, from wherever a drag left it
+	void recenter()
+	{
+		mLastCursor = -9999;
+		mStartPosition = -9999;
+		onCursorChanged(CURSOR_STOPPED);
+	}
+
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
 	bool flings() const override { return true; }
 	virtual void onMouseMove(int x, int y) override;
@@ -2693,11 +2701,7 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 					onCursorChanged(CURSOR_STOPPED);
 				}
 				else
-				{
-					mLastCursor = -9999;
-					mStartPosition = -9999;
-					onCursorChanged(CURSOR_STOPPED);
-				}
+					recenter();
 			}
 
 			auto dragging = mIsDragging;
