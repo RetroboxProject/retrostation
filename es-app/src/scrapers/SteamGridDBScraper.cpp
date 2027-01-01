@@ -5,9 +5,6 @@
 #include "Log.h"
 #include "SystemData.h"
 
-#include <algorithm>
-#include <tuple>
-
 using namespace SteamGridDB;
 
 const std::set<Scraper::ScraperMediaSource>& SteamGridDBScraper::getSupportedMedias()
@@ -120,12 +117,9 @@ bool SteamGridDBAssetsRequest::process(const std::string& response, std::vector<
 			continue;
 		}
 
-		// Nobody to ask: the best rated one, and the newest among equals
-		const auto best = std::max_element(assets.begin(), assets.end(),
-			[](const Asset& a, const Asset& b) { return std::tie(a.score, a.id) < std::tie(b.score, b.id); });
-
-		if (best != assets.end())
-			result.urls[getMetadataId(mKinds[i])] = ScraperSearchItem(best->url);
+		// parseAssets sorts by score: the first one is the best rated
+		if (!assets.empty())
+			result.urls[getMetadataId(mKinds[i])] = ScraperSearchItem(assets.front().url);
 	}
 
 	if (result.hasMedia())

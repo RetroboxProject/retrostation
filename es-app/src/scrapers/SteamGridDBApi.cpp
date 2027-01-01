@@ -240,7 +240,7 @@ namespace SteamGridDB
 			if (asset.thumbUrl.empty())
 				asset.thumbUrl = asset.url;
 
-			asset.id = getInt(item, "id");
+			asset.id = std::to_string(getInt(item, "id"));
 			asset.width = getInt(item, "width");
 			asset.height = getInt(item, "height");
 			asset.score = getInt(item, "upvotes") - getInt(item, "downvotes");

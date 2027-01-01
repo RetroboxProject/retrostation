@@ -38,7 +38,7 @@ namespace SteamGridDB
 
 	struct Asset
 	{
-		int id = 0; // grows with every upload: the higher, the newer
+		std::string id;
 		std::string url;        // full size image
 		std::string thumbUrl;   // small preview
 		std::string author;
