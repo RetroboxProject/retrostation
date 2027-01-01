@@ -6023,3 +6023,15 @@ msgstr ""
 
 msgid "Hero"
 msgstr ""
+
+msgid "BEZEL PRIORITY"
+msgstr ""
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr ""
+
+msgid "Downloaded for the game (Default)"
+msgstr ""
+
+msgid "Decoration set"
+msgstr ""

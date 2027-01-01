@@ -7318,3 +7318,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "PRIORITÀ DELLE CORNICI"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Quale cornice va per prima nei giochi che ne hanno una scaricata dallo scraper. Richiede un set di cornici."
+
+msgid "Downloaded for the game (Default)"
+msgstr "Quella scaricata per il gioco (predefinita)"
+
+msgid "Decoration set"
+msgstr "Il set di cornici"

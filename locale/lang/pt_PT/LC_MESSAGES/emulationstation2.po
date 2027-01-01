@@ -6104,3 +6104,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "PRIORIDADE DAS MOLDURAS"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Que moldura vai primeiro nos jogos que têm uma transferida pelo scraper. Precisa de um conjunto de molduras."
+
+msgid "Downloaded for the game (Default)"
+msgstr "A transferida para o jogo (predefinição)"
+
+msgid "Decoration set"
+msgstr "O conjunto de molduras"

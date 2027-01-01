@@ -7127,3 +7127,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "ПРИОРИТЕТ РАМОК"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Какая рамка важнее в играх, для которых скрапер скачал свою. Нужен набор декораций."
+
+msgid "Downloaded for the game (Default)"
+msgstr "Скачанная для игры (по умолчанию)"
+
+msgid "Decoration set"
+msgstr "Набор декораций"

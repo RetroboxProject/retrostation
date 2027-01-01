@@ -6150,3 +6150,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "PRIORIDADE DOS MARCOS"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Que marco vai antes nos xogos que teñen un descargado polo scraper. Precisa un estilo de decoración."
+
+msgid "Downloaded for the game (Default)"
+msgstr "O descargado para o xogo (por defecto)"
+
+msgid "Decoration set"
+msgstr "O estilo de decoración"

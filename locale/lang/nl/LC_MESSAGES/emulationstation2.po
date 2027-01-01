@@ -6122,3 +6122,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "PRIORITEIT VAN SCHERMRANDEN"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Welke schermrand voorgaat bij spellen waarvoor de scraper er een heeft gedownload. Vereist een decoratieset."
+
+msgid "Downloaded for the game (Default)"
+msgstr "Gedownload voor het spel (standaard)"
+
+msgid "Decoration set"
+msgstr "Decoratieset"

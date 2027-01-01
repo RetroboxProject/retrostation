@@ -6124,3 +6124,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "PRIORITÉ DES DÉCORATIONS"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Quelle décoration passe en premier dans les jeux qui en ont une téléchargée par le scraper. Nécessite un pack de décorations."
+
+msgid "Downloaded for the game (Default)"
+msgstr "Celle téléchargée pour le jeu (par défaut)"
+
+msgid "Decoration set"
+msgstr "Le pack de décorations"

@@ -6440,3 +6440,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "MARKOEN LEHENTASUNA"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Zein marko doan lehenago scraperrak deskargatutako bat duten jokoetan. Dekorazio multzo bat behar du."
+
+msgid "Downloaded for the game (Default)"
+msgstr "Jokorako deskargatutakoa (lehenetsia)"
+
+msgid "Decoration set"
+msgstr "Dekorazio multzoa"

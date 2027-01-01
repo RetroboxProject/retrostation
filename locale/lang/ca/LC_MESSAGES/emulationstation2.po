@@ -6140,3 +6140,15 @@ msgstr "HERO"
 
 msgid "Hero"
 msgstr "Hero"
+
+msgid "BEZEL PRIORITY"
+msgstr "PRIORITAT DE LES MOTLLURES"
+
+msgid "Which bezel goes first in the games that have one downloaded by the scraper. It needs a decoration set."
+msgstr "Quina motllura va primer als jocs que en tenen una de descarregada per l'scraper. Necessita un conjunt de decoracions."
+
+msgid "Downloaded for the game (Default)"
+msgstr "La descarregada per al joc (per defecte)"
+
+msgid "Decoration set"
+msgstr "El conjunt de decoracions"
