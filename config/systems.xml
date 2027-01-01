@@ -49,6 +49,7 @@
 		<extension>.3ds .cci .cxi .cia .axf .elf .app .squashfs .zcci .zcia .zcxi</extension>
 		<emulators>
 			<emulator name="azahar" default="true"/>
+			<emulator name="lime3ds"/>
 			<emulator name="azahar_libretro"/>
 			<emulator name="citra_libretro"/>
 			<emulator name="citra2018_libretro"/>
@@ -893,6 +894,7 @@
 		<extension>.jar .kjx</extension>
 		<emulators>
 			<emulator name="j2me-loader" default="true"/>
+			<emulator name="jl-mod"/>
 			<emulator name="squirreljme_libretro"/>
 		</emulators>
 	</system>
@@ -1349,6 +1351,7 @@
 		<extension>.nds .bin .zip .7z</extension>
 		<emulators>
 			<emulator name="melonds" default="true"/>
+			<emulator name="melondualds"/>
 			<emulator name="melonds_libretro"/>
 			<emulator name="desmume_libretro"/>
 			<emulator name="drastic"/>
@@ -1635,6 +1638,7 @@
 		<extension>.iso .mdf .nrg .bin .img .dump .gz .cso .chd .m3u .elf</extension>
 		<emulators>
 			<emulator name="pcsx2" default="true"/>
+			<emulator name="armsx2"/>
 			<emulator name="pcsx2_libretro"/>
 			<emulator name="armsx2_libretro"/>
 			<emulator name="pcee2_libretro"/>
@@ -1677,6 +1681,7 @@
 		<extension>.zip .psvita</extension>
 		<emulators>
 			<emulator name="vita3k" default="true"/>
+			<emulator name="vita3k-zx"/>
 		</emulators>
 	</system>
 
@@ -2267,6 +2272,7 @@
 		<extension>.desktop</extension>
 		<emulators>
 			<emulator name="winlator" default="true"/>
+			<emulator name="winnative"/>
 		</emulators>
 	</system>
 

@@ -18,7 +18,8 @@
 	                    of a game of ScummVM: the first line of its file), and %SYSTEM% is the folder of
 	                    the console. With "--min-version N" it is only for the app from that version (its code)
 	                    on. When the game that is started is the one of the last time, the options that clear
-	                    what the emulator has open are left out, so that it goes on with it. Several commands separated by " ;; " are tried in order: the first
+	                    what the emulator has open are left out, so that it goes on with it. Several commands separated by " ;; " (the builds of one emulator: each
+	                    emulator has its own entry) are tried in order: the first
 	                    one whose app is installed is the one that starts.
 	       <core>       instead of <command>, for a core of RetroArch: the name of its file
 	                    (<core>_libretro_android.so). It is started with the command of <libretro>, where
@@ -1071,13 +1072,25 @@
 	<emulator>
 		<name>azahar</name>
 		<label>Azahar</label>
-		<command>android-am start -n org.azahar_emu.azahar/org.citra.citra_emu.activities.EmulationActivity -d %ROMURI% --activity-clear-task --activity-clear-top ;; android-am start -n io.github.lime3ds.android/org.citra.citra_emu.activities.EmulationActivity -d %ROMURI% --activity-clear-task --activity-clear-top</command>
+		<command>android-am start -n org.azahar_emu.azahar/org.citra.citra_emu.activities.EmulationActivity -d %ROMURI% --activity-clear-task --activity-clear-top</command>
+	</emulator>
+
+	<emulator>
+		<name>lime3ds</name>
+		<label>Lime3DS</label>
+		<command>android-am start -n io.github.lime3ds.android/org.citra.citra_emu.activities.EmulationActivity -d %ROMURI% --activity-clear-task --activity-clear-top</command>
 	</emulator>
 
 	<emulator>
 		<name>melonds</name>
 		<label>melonDS</label>
-		<command>android-am start -n me.magnum.melonds/.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI% ;; android-am start -n me.magnum.melondualds/me.magnum.melonds.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</command>
+		<command>android-am start -n me.magnum.melonds/.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>melondualds</name>
+		<label>melonDualDS</label>
+		<command>android-am start -n me.magnum.melondualds/me.magnum.melonds.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</command>
 	</emulator>
 
 	<emulator>
@@ -1100,8 +1113,14 @@
 
 	<emulator>
 		<name>pcsx2</name>
-		<label>NetherSX2 / ARMSX2</label>
-		<command>android-am start -n xyz.aethersx2.android/.EmulationActivity -a android.intent.action.MAIN --activity-clear-task --activity-clear-top -e bootPath %ROMURI% ;; android-am start -n com.armsx2/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+		<label>NetherSX2</label>
+		<command>android-am start -n xyz.aethersx2.android/.EmulationActivity -a android.intent.action.MAIN --activity-clear-task --activity-clear-top -e bootPath %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>armsx2</name>
+		<label>ARMSX2</label>
+		<command>android-am start -n com.armsx2/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
 	</emulator>
 
 	<emulator>
@@ -1125,14 +1144,26 @@
 	<emulator>
 		<name>vita3k</name>
 		<label>Vita3K</label>
-		<command>android-am start -n org.vita3k.emulator/.Emulator --esa AppStartParameters -r,%TITLEID% ;; android-am start -n org.vita3k.emulator.ikhoeyZX/org.vita3k.emulator.Emulator --esa AppStartParameters -r,%TITLEID%</command>
+		<command>android-am start -n org.vita3k.emulator/.Emulator --esa AppStartParameters -r,%TITLEID%</command>
 	</emulator>
 
-	<!-- The first is the fork that starts a game that it has already without asking -->
+	<emulator>
+		<name>vita3k-zx</name>
+		<label>Vita3K ZX</label>
+		<command>android-am start -n org.vita3k.emulator.ikhoeyZX/org.vita3k.emulator.Emulator --esa AppStartParameters -r,%TITLEID%</command>
+	</emulator>
+
 	<emulator>
 		<name>j2me-loader</name>
-		<label>JL-Mod / J2ME Loader</label>
-		<command>android-am start -n ru.woesss.j2meloader/ru.playsoftware.j2meloader.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI% ;; android-am start -n ru.playsoftware.j2meloader/.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+		<label>J2ME Loader</label>
+		<command>android-am start -n ru.playsoftware.j2meloader/.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+
+	<!-- A fork of J2ME Loader, that starts a game that it has already without asking -->
+	<emulator>
+		<name>jl-mod</name>
+		<label>JL-Mod</label>
+		<command>android-am start -n ru.woesss.j2meloader/ru.playsoftware.j2meloader.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
 	</emulator>
 
 	<!-- It starts the games that are installed in it: the .json is its launch file -->
@@ -1150,8 +1181,14 @@
 
 	<emulator>
 		<name>winlator</name>
-		<label>Winlator Cmod / WinNative</label>
-		<command>android-am start -n com.winlator.cmod/.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.ludashi.benchmark/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.winlator.vanilla/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.winnative.cmod/com.winlator.cmod.runtime.display.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+		<label>Winlator Cmod</label>
+		<command>android-am start -n com.winlator.cmod/.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.ludashi.benchmark/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.winlator.vanilla/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
+
+	<emulator>
+		<name>winnative</name>
+		<label>WinNative</label>
+		<command>android-am start -n com.winnative.cmod/com.winlator.cmod.runtime.display.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
 	</emulator>
 
 </emulatorList>
