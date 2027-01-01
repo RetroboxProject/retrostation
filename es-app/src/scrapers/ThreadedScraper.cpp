@@ -7,6 +7,8 @@
 #include "Gamelist.h"
 #include "Log.h"
 #include "Settings.h"
+#include "views/HomeView.h"
+#include "views/AppsView.h"
 
 #ifdef __linux__
 #include <sched.h>
@@ -341,6 +343,10 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 
 		LOG(LogDebug) << "ThreadedScraper::saveToGamelistRecovery";
 		saveToGamelistRecovery(game);
+
+		// (Home and the apps draw the pictures of the games)
+		HomeView::invalidate(false);
+		AppsView::invalidate();
 	});
 
 	LOG(LogDebug) << "ThreadedScraper::acceptResult <<";
