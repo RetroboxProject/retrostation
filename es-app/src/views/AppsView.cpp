@@ -202,6 +202,12 @@ void AppsView::reload(const std::string& keepPath)
 	const std::string selectedPath = !keepPath.empty() ? keepPath : (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
 	const bool showHidden = Settings::getInstance()->getBool("AppsShowHidden");
 
+	// the previous items stay alive until the new ones are made, so the icons that stay are not read (and seen blank) again;
+	// not after a picture changed, which may be in the same file
+	std::vector<Item> previous;
+	if (!sStale)
+		previous.swap(mAllItems);
+
 	sStale = false;
 	mItems.clear();
 	mAllItems.clear();
