@@ -61,6 +61,11 @@ void GuiSideMenu::close()
 	delete this;
 }
 
+float GuiSideMenu::getRightPanelWidth() const
+{
+	return Renderer::getScreenWidth() - mMenu.getPosition().x();
+}
+
 bool GuiSideMenu::input(InputConfig* config, Input input)
 {
 	if (input.value != 0 && (config->isMappedTo(BUTTON_BACK, input) || config->isMappedTo(BUTTON_OPTIONS, input)))

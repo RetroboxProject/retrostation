@@ -1373,6 +1373,11 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 	float cornerY = Renderer::getScreenHeight() * 0.07f;
 	float centerY = side;
 
+	// a side menu takes the right edge: what is in that corner goes beside it
+	float panel = 0;
+	for (auto gui : mGuiStack)
+		panel = Math::max(panel, gui->getRightPanelWidth());
+
 	bool firstCorner = true, firstCenter = true;
 	for (auto child : mAsyncNotificationComponent)
 	{
@@ -1380,7 +1385,7 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 		const bool center = child->isCentered();
 		float& posY = center ? centerY : cornerY;
 		bool& first = center ? firstCenter : firstCorner;
-		const float posX = center ? (Renderer::getScreenWidth() - width) / 2.0f : (left ? side : Renderer::getScreenWidth() - side - width);
+		const float posX = center ? (Renderer::getScreenWidth() - width) / 2.0f : (left ? side : Math::max(side, Renderer::getScreenWidth() - panel - side - width));
 
 		float offset = child->getSize().y() + PADDING_H;
 

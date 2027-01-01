@@ -26,6 +26,9 @@ public:
 	void open();
 	void close();
 
+	// (it follows the entrance of the menu, and with it the notifications that make way)
+	float getRightPanelWidth() const override;
+
 	bool input(InputConfig* config, Input input) override;
 	std::vector<HelpPrompt> getHelpPrompts() override;
 	bool hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr) override;

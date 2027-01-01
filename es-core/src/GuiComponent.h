@@ -196,6 +196,9 @@ public:
 	Vector4f&		getClipRect() { return mClipRect; }
 	virtual void	setClipRect(const Vector4f& vec);
 
+	// How much of the right edge of the screen a panel of this one covers: the notifications there go beside it
+	virtual float	getRightPanelWidth() const { return 0; }
+
 	// Mouse
 	bool			isMouseOver() { return mIsMouseOver; }
 	virtual bool	hitTest(int x, int y, Transform4x4f& parentTransform, std::vector<GuiComponent*>* pResult = nullptr);	
