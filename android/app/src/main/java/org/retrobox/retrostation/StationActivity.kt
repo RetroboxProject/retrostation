@@ -119,6 +119,7 @@ class StationActivity : SDLActivity() {
     override fun onResume() {
         Log.i(TAG, "onResume #$id")
         super.onResume()
+        AndroidUpdater.askWaiting(this)
     }
 
     /** What the frontend asked for the bar of notifications (see applyStatusBar). */

@@ -1,5 +1,6 @@
 package org.retrobox.retrostation
 
+import android.app.Activity
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -38,6 +39,10 @@ object AndroidUpdater {
     @Volatile
     private var download: Download? = null
     private val results = LinkedBlockingQueue<Int>()
+
+    /** What Android wants answered, while the app is not seen. */
+    @Volatile
+    private var waiting: Intent? = null
 
     /** Called on a worker thread of ES. UP_TO_DATE when no release is newer than what is installed, else as [install]. */
     fun update(context: Context, allowPrereleases: Boolean): Int {
@@ -166,6 +171,7 @@ object AndroidUpdater {
                 session.commit(pending.intentSender)
             }
             val answer = results.poll(ANSWER_MINUTES, TimeUnit.MINUTES) ?: IntentLauncher.CANCELLED
+            waiting = null
             Notices.answered(context)
             answer
         } catch (e: Exception) {
@@ -174,6 +180,25 @@ object AndroidUpdater {
             detail = e.message ?: e.toString()
             IntentLauncher.FAILED
         }
+    }
+
+    /** Android asks about the installation: at once if it can be seen, else in a notification. */
+    fun ask(context: Context, confirmation: Intent) {
+        // (Android lets nothing be opened by an app that is not seen)
+        if (StationActivity.visible) {
+            context.startActivity(confirmation)
+            return
+        }
+        waiting = confirmation
+        Notices.ask(context, question, confirmation)
+    }
+
+    /** The app is seen again: what was left to the notification is asked now, whatever brought it back. */
+    fun askWaiting(activity: Activity) {
+        val confirmation = waiting ?: return
+        waiting = null
+        Notices.answered(activity)
+        activity.startActivity(confirmation)
     }
 
     /** Nobody waits for [install] any more. */
@@ -202,11 +227,7 @@ class InstallResultReceiver : BroadcastReceiver() {
             val confirmation = if (Build.VERSION.SDK_INT >= 33)
                 intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
             else intent.getParcelableExtra(Intent.EXTRA_INTENT)
-            confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let {
-                // (Android lets nothing be opened by an app that is not seen: with its progress in the notifications, it asks there)
-                if (!StationActivity.visible && Notices.hasTasks) Notices.ask(context, AndroidUpdater.question, it)
-                else context.startActivity(it)
-            }
+            confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let { AndroidUpdater.ask(context, it) }
             return
         }
         val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()

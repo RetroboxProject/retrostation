@@ -17,7 +17,7 @@ object Notices {
     /** The extra of the intent of a tap: the frontend comes to the front as it was (see StationActivity.onNewIntent). */
     const val AS_IT_WAS = "org.retrobox.retrostation.AS_IT_WAS"
 
-    private const val TASK = "task" // (the tags of the notifications, and the ids of the channels)
+    private const val TASK = "tasks" // (the tags of the notifications, and the ids of the channels)
     private const val DONE = "done"
     private const val QUESTION = "question"
     private const val EVERY = 500L // ms between two posts of a task: Android drops the ones that come faster
@@ -25,18 +25,12 @@ object Notices {
 
     private class Progress(val title: String, val text: String, val percent: Int)
 
-    private val tasks = HashSet<Int>()
     private val pending = HashMap<Int, Progress>() // what is not posted yet
     private val handler = Handler(Looper.getMainLooper())
-
-    @get:Synchronized
-    val hasTasks: Boolean
-        get() = tasks.isNotEmpty()
 
     /** How the task [id] goes; [percent] is -1 when it is not known. */
     @Synchronized
     fun progress(context: Context, id: Int, title: String, text: String, percent: Int) {
-        tasks.add(id)
         if (pending.put(id, Progress(title, text, percent)) == null)
             handler.postDelayed({ post(context, id) }, EVERY)
     }
@@ -44,7 +38,7 @@ object Notices {
     @Synchronized
     private fun post(context: Context, id: Int) {
         val state = pending.remove(id) ?: return
-        show(context, TASK, id, NotificationManager.IMPORTANCE_LOW, R.string.tasks_channel,
+        show(context, TASK, id, NotificationManager.IMPORTANCE_DEFAULT, R.string.tasks_channel,
             builder(context, TASK, plain(state.title), plain(state.text))
                 .setProgress(100, state.percent, state.percent < 0)
                 .setOnlyAlertOnce(true)
@@ -53,7 +47,6 @@ object Notices {
 
     @Synchronized
     fun end(context: Context, id: Int) {
-        tasks.remove(id)
         pending.remove(id)
         manager(context).cancel(TASK, id)
     }
@@ -61,6 +54,7 @@ object Notices {
     /** Takes away what is no longer going on when the process ends (or what an ended one left). */
     fun clear(context: Context) {
         val manager = manager(context)
+        manager.deleteNotificationChannel("task") // (the silent one of before: Android does not let it be raised)
         manager.activeNotifications.filter { it.tag == TASK || it.tag == QUESTION }.forEach { manager.cancel(it.tag, it.id) }
     }
 

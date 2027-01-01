@@ -248,6 +248,8 @@ void ContentInstaller::threadUpdate()
 			updateStatus = ApiSystem::getInstance()->installApk("android-update " + data.second, "RetroStation", [this](const std::string info)
 			{
 				updateNotificationComponentContent(info);
+				if (AndroidBridge::updateProgress() == 100)
+					mWndNotification->clearTask(); // (downloaded: what is left is the question of Android)
 			});
 
 			success = updateStatus.second == 0;

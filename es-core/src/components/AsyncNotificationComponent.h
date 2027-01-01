@@ -32,6 +32,8 @@ public:
 	// notifications (setting "AndroidNotifications"), and then nothing of it is drawn here
 	void setTask();
 	bool isInSystem() const { return mTaskId != 0; }
+	// takes that notification away, until there is something new to tell of the task
+	void clearTask();
 	// what came of it: a message here (`say`), and a notification of Android when the app is not what is seen
 	void report(const std::string& message, bool say = true);
 

@@ -46,8 +46,14 @@ bool TaskProcess::start(const std::vector<std::string>& command, const std::stri
 		const auto result = ApiSystem::getInstance()->installApk(command[0], command[1], [&say, &command, task](const std::string& text)
 		{
 			say("\r\x1b[K" + text);
-			if (task != 0)
-				AndroidBridge::taskProgress(task, command[1], Utils::String::replace(text, " >>>", ""), AndroidBridge::updateProgress());
+			if (task == 0)
+				return;
+
+			const int percent = AndroidBridge::updateProgress();
+			if (percent < 100)
+				AndroidBridge::taskProgress(task, command[1], Utils::String::replace(text, " >>>", ""), percent);
+			else
+				AndroidBridge::taskEnd(task); // (downloaded: what is left is the question of Android and what comes of it)
 		});
 		say("\r\n" + Utils::String::replace(result.first, "\n", "\r\n") + "\r\n");
 

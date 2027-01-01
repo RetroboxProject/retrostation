@@ -76,9 +76,14 @@ void AsyncNotificationComponent::close()
 {
 	mClosing = true;
 	mFadeTime = -1;
+	clearTask(); // (here: the fade does not run behind another app)
+}
+
+void AsyncNotificationComponent::clearTask()
+{
 #ifdef __ANDROID__
 	if (mTaskId != 0)
-		AndroidBridge::taskEnd(mTaskId); // (the fade does not run behind another app)
+		AndroidBridge::taskEnd(mTaskId);
 #endif
 }
 
