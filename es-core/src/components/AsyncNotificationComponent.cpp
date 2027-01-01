@@ -7,6 +7,9 @@
 #include "Window.h"
 #include "resources/ResourceManager.h"
 #include "utils/FileSystemUtil.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 #include <algorithm>
 #include <cmath>
 
@@ -73,6 +76,45 @@ void AsyncNotificationComponent::close()
 {
 	mClosing = true;
 	mFadeTime = -1;
+#ifdef __ANDROID__
+	if (mTaskId != 0)
+		AndroidBridge::taskEnd(mTaskId); // (the fade does not run behind another app)
+#endif
+}
+
+void AsyncNotificationComponent::setTask()
+{
+#ifdef __ANDROID__
+	if (mTaskId == 0)
+	{
+		if (!AndroidBridge::noticesOn())
+			return;
+
+		std::unique_lock<std::mutex> lock(mMutex);
+		mTaskId = AndroidBridge::newTaskId();
+		post();
+	}
+	mWindow->displayNotificationMessage(_("SEE THE PROGRESS IN THE NOTIFICATIONS"));
+#endif
+}
+
+// How the task goes, to Android. Called with the lock held.
+void AsyncNotificationComponent::post()
+{
+#ifdef __ANDROID__
+	if (mTaskId != 0)
+		AndroidBridge::taskProgress(mTaskId, mNextLines[0], mNextLines[1], mPercent);
+#endif
+}
+
+void AsyncNotificationComponent::report(const std::string& message, bool say)
+{
+	if (say)
+		mWindow->displayNotificationMessage(message);
+#ifdef __ANDROID__
+	if (mTaskId != 0)
+		AndroidBridge::notice(message);
+#endif
 }
 
 void AsyncNotificationComponent::setToast(int duration)
@@ -108,6 +150,7 @@ void AsyncNotificationComponent::updateText(const std::string text, const std::s
 
 	mNextLines[1] = text;
 	mNextLines[2] = action;
+	post();
 }
 
 void AsyncNotificationComponent::updatePercent(int percent)
@@ -118,6 +161,7 @@ void AsyncNotificationComponent::updatePercent(int percent)
 		mDirty = true;
 
 	mPercent = percent;
+	post();
 }
 
 void AsyncNotificationComponent::updateTitle(const std::string text)
@@ -125,6 +169,7 @@ void AsyncNotificationComponent::updateTitle(const std::string text)
 	std::unique_lock<std::mutex> lock(mMutex);
 
 	mNextLines[0] = text;
+	post();
 }
 
 void AsyncNotificationComponent::setIcon(const std::string& glyph)

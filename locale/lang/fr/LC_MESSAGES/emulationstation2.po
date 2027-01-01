@@ -6100,3 +6100,21 @@ msgstr "PLUSIEURS CANDIDATS TROUVÉS"
 
 msgid "STOP"
 msgstr "ARRÊTER"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "SUIS LA PROGRESSION DANS LES NOTIFICATIONS"
+
+msgid "Tap to install %s"
+msgstr "Touche pour installer %s"
+
+msgid "NOTIFICATIONS"
+msgstr "NOTIFICATIONS"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Pour suivre les téléchargements depuis Android et savoir quand ils se terminent"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "TÉLÉCHARGEMENTS DANS LES NOTIFICATIONS D'ANDROID"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android montre où en sont les téléchargements et le scraping, et prévient quand ils se terminent. Il faut l'autorisation des notifications."

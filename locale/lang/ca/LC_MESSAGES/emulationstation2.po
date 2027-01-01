@@ -6116,3 +6116,21 @@ msgstr "HI HA DIVERSOS CANDIDATS"
 
 msgid "STOP"
 msgstr "ATURAR"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "SEGUEIX EL PROGRÉS A LES NOTIFICACIONS"
+
+msgid "Tap to install %s"
+msgstr "Toca per instal·lar %s"
+
+msgid "NOTIFICATIONS"
+msgstr "NOTIFICACIONS"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Per seguir les baixades des d'Android i saber quan acaben"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "BAIXADES A LES NOTIFICACIONS D'ANDROID"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android mostra com van les baixades i l'escrapeig, i avisa quan acaben. Necessita el permís de notificacions."

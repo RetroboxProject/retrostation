@@ -1,6 +1,7 @@
 #include "tasks/TaskProcess.h"
 
 #include "ApiSystem.h"
+#include "LocaleES.h"
 #include "Window.h"
 #include "platform/android/AndroidBridge.h"
 #include "utils/StringUtil.h"
@@ -38,9 +39,26 @@ bool TaskProcess::start(const std::vector<std::string>& command, const std::stri
 			window->postToUiThread([shared, text] { if (shared->alive) shared->onOutput(text); });
 		};
 
+		// (in the notifications of Android too: this screen can be left behind)
+		const int task = AndroidBridge::noticesOn() ? AndroidBridge::newTaskId() : 0;
+
 		// (each one goes over the last one)
-		const auto result = ApiSystem::getInstance()->installApk(command[0], command[1], [&say](const std::string& text) { say("\r\x1b[K" + text); });
+		const auto result = ApiSystem::getInstance()->installApk(command[0], command[1], [&say, &command, task](const std::string& text)
+		{
+			say("\r\x1b[K" + text);
+			if (task != 0)
+				AndroidBridge::taskProgress(task, command[1], Utils::String::replace(text, " >>>", ""), AndroidBridge::updateProgress());
+		});
 		say("\r\n" + Utils::String::replace(result.first, "\n", "\r\n") + "\r\n");
+
+		if (task != 0)
+		{
+			AndroidBridge::taskEnd(task);
+
+			const std::string outcome = result.second == 0 ? Utils::String::replace(_("%s is installed"), "%s", command[1]) : result.first;
+			if (!outcome.empty()) // (nothing to tell of what was cancelled)
+				AndroidBridge::notice(outcome);
+		}
 
 		if (result.second == AndroidBridge::RESULT_DENIED)
 			AndroidBridge::run("android-permission updates ask");

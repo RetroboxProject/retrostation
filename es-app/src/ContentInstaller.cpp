@@ -35,6 +35,7 @@ void ContentInstaller::Enqueue(Window* window, ContentType type, const std::stri
 		mInstance = new ContentInstaller(window);
 
 	mInstance->updateNotificationComponentTitle(true);
+	mInstance->mWndNotification->setTask();
 }
 
 bool ContentInstaller::IsInQueue(ContentType type, const std::string contentName)
@@ -141,12 +142,12 @@ void ContentInstaller::threadUpdate()
 			if (updateStatus.second == 0)
 			{
 				success = true;
-				mWindow->displayNotificationMessage(ICONINDEX + data.second + " : " + _("THEME INSTALLED SUCCESSFULLY"));
+				mWndNotification->report(ICONINDEX + data.second + " : " + _("THEME INSTALLED SUCCESSFULLY"));
 			}
 			else
 			{
 				std::string error = _("AN ERROR OCCURRED") + std::string(": ") + updateStatus.first;
-				mWindow->displayNotificationMessage(ICONINDEX + error);
+				mWndNotification->report(ICONINDEX + error);
 			}
 
 		}
@@ -160,12 +161,12 @@ void ContentInstaller::threadUpdate()
 			if (updateStatus.second == 0)
 			{
 				success = true;
-				mWindow->displayNotificationMessage(ICONINDEX + data.second + " : " + _("THEME UNINSTALLED SUCCESSFULLY"));
+				mWndNotification->report(ICONINDEX + data.second + " : " + _("THEME UNINSTALLED SUCCESSFULLY"));
 			}
 			else
 			{
 				std::string error = _("AN ERROR OCCURRED") + std::string(": ") + updateStatus.first;
-				mWindow->displayNotificationMessage(ICONINDEX + error);
+				mWndNotification->report(ICONINDEX + error);
 			}
 
 		}
@@ -179,12 +180,12 @@ void ContentInstaller::threadUpdate()
 			if (updateStatus.second == 0)
 			{
 				success = true;
-				mWindow->displayNotificationMessage(ICONINDEX + data.second + " : " + _("BEZELS INSTALLED SUCCESSFULLY"));
+				mWndNotification->report(ICONINDEX + data.second + " : " + _("BEZELS INSTALLED SUCCESSFULLY"));
 			}
 			else
 			{
 				std::string error = _("AN ERROR OCCURRED") + std::string(": ") + updateStatus.first;
-				mWindow->displayNotificationMessage(ICONINDEX + error);
+				mWndNotification->report(ICONINDEX + error);
 			}
 		}
 		else if (data.first == ContentType::CONTENT_BEZEL_UNINSTALL)
@@ -197,12 +198,12 @@ void ContentInstaller::threadUpdate()
 			if (updateStatus.second == 0)
 			{
 				success = true;
-				mWindow->displayNotificationMessage(ICONINDEX + data.second + " : " + _("BEZELS UNINSTALLED SUCCESSFULLY"));
+				mWndNotification->report(ICONINDEX + data.second + " : " + _("BEZELS UNINSTALLED SUCCESSFULLY"));
 			}
 			else
 			{
 				std::string error = _("AN ERROR OCCURRED") + std::string(": ") + updateStatus.first;
-				mWindow->displayNotificationMessage(ICONINDEX + error);
+				mWndNotification->report(ICONINDEX + error);
 			}
 		}
 		else if (data.first == ContentType::CONTENT_STORE_INSTALL)
@@ -215,12 +216,12 @@ void ContentInstaller::threadUpdate()
 			if (updateStatus.second == 0)
 			{
 				success = true;
-				mWindow->displayNotificationMessage(ICONINDEX + data.second + " : " + _("PACKAGE INSTALLED SUCCESSFULLY"));
+				mWndNotification->report(ICONINDEX + data.second + " : " + _("PACKAGE INSTALLED SUCCESSFULLY"));
 			}
 			else
 			{
 				std::string error = _("AN ERROR OCCURRED") + std::string(": ") + updateStatus.first;
-				mWindow->displayNotificationMessage(ICONINDEX + error);
+				mWndNotification->report(ICONINDEX + error);
 			}
 		}
 		else if (data.first == ContentType::CONTENT_STORE_UNINSTALL)
@@ -233,12 +234,12 @@ void ContentInstaller::threadUpdate()
 			if (updateStatus.second == 0)
 			{
 				success = true;
-				mWindow->displayNotificationMessage(ICONINDEX + data.second + " : " + _("PACKAGE REMOVED SUCCESSFULLY"));
+				mWndNotification->report(ICONINDEX + data.second + " : " + _("PACKAGE REMOVED SUCCESSFULLY"));
 			}
 			else
 			{
 				std::string error = _("AN ERROR OCCURRED") + std::string(": ") + updateStatus.first;
-				mWindow->displayNotificationMessage(ICONINDEX + error);
+				mWndNotification->report(ICONINDEX + error);
 			}
 		}
 #ifdef __ANDROID__
@@ -253,14 +254,17 @@ void ContentInstaller::threadUpdate()
 
 			Window* window = mWindow;
 			if (updateStatus.second == AndroidBridge::RESULT_DENIED)
+			{
+				mWndNotification->report(ICONINDEX + updateStatus.first, false);
 				window->postToUiThread([window, updateStatus]
 				{
 					window->pushGui(new GuiMsgBox(window, updateStatus.first,
 						_("OPEN SETTINGS"), [] { AndroidBridge::run("android-permission updates ask"); },
 						_("CANCEL"), nullptr, ICON_INFORMATION));
 				});
+			}
 			else if (!success && !updateStatus.first.empty())
-				window->displayNotificationMessage(ICONINDEX + updateStatus.first);
+				mWndNotification->report(ICONINDEX + updateStatus.first);
 		}
 #endif
 

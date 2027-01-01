@@ -1381,6 +1381,9 @@ void Window::renderAsyncNotifications(const Transform4x4f& trans)
 	bool firstCorner = true, firstCenter = true;
 	for (auto child : mAsyncNotificationComponent)
 	{
+		if (child->isInSystem())
+			continue;
+
 		const float width = child->getSize().x();
 		const bool center = child->isCentered();
 		float& posY = center ? centerY : cornerY;

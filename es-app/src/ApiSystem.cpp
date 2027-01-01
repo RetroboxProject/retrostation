@@ -1710,6 +1710,7 @@ std::pair<std::string, int> ApiSystem::installApk(const std::string& command, co
 	const auto say = [&name](const std::string& text) { return Utils::String::replace(text, "%s", name); };
 
 	func(_("Checking for updates"));
+	AndroidBridge::setInstallQuestion(say(_("Tap to install %s"))); // (if Android asks with the app behind)
 
 	std::string last;
 	auto install = std::async(std::launch::async, [command] { return AndroidBridge::run(command); });

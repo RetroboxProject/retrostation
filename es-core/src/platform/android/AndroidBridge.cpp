@@ -2,10 +2,13 @@
 
 #include "platform/android/AndroidBridge.h"
 
+#include "Settings.h"
+
 #include <android/log.h>
 #include <jni.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <string>
@@ -57,6 +60,10 @@ namespace
 	jmethodID sPickResultMethod = nullptr;
 	jmethodID sUpdateProgressMethod = nullptr;
 	jmethodID sUpdateDetailMethod = nullptr;
+	jmethodID sSetInstallQuestionMethod = nullptr;
+	jmethodID sTaskProgressMethod = nullptr;
+	jmethodID sTaskEndMethod = nullptr;
+	jmethodID sNoticeMethod = nullptr;
 	jmethodID sPickResetMethod = nullptr;
 	jmethodID sHttpStartMethod = nullptr;
 	jmethodID sHttpPollMethod = nullptr;
@@ -132,6 +139,16 @@ namespace
 		return true;
 	}
 
+	// A text as UTF-8 bytes (the strings of JNI have another encoding for some characters)
+	jbyteArray toBytes(JNIEnv* env, const std::string& text)
+	{
+		jbyteArray bytes = env->NewByteArray((jsize)text.size());
+		if (bytes != nullptr)
+			env->SetByteArrayRegion(bytes, 0, (jsize)text.size(), reinterpret_cast<const jbyte*>(text.data()));
+
+		return bytes;
+	}
+
 	std::string toString(JNIEnv* env, jstring text)
 	{
 		if (text == nullptr)
@@ -188,6 +205,21 @@ namespace
 				}
 			}
 		}).detach();
+	}
+
+	void callWithText(jmethodID method, const std::string& text)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		jbyteArray jtext = toBytes(env, text);
+		if (jtext != nullptr)
+			env->CallStaticVoidMethod(sBridgeClass, method, jtext);
+
+		failed(env);
+		env->DeleteLocalRef(jtext);
 	}
 }
 
@@ -247,6 +279,10 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	sUpdateProgressMethod = findStatic(env, "updateProgress", "()I");
 	sUpdateDetailMethod = findStatic(env, "updateDetail", "()Ljava/lang/String;");
 	sPickResetMethod = findStatic(env, "pickReset", "()V");
+	sSetInstallQuestionMethod = findStatic(env, "setInstallQuestion", "([B)V");
+	sTaskProgressMethod = findStatic(env, "taskProgress", "(I[B[BI)V");
+	sTaskEndMethod = findStatic(env, "taskEnd", "(I)V");
+	sNoticeMethod = findStatic(env, "notice", "([B)V");
 
 	sHttpStartMethod = findStatic(env, "httpStart", "(Ljava/lang/String;[B[Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;)I");
 	sHttpPollMethod = findStatic(env, "httpPoll", "(I)[J");
@@ -259,7 +295,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 	const bool http = sHttpStartMethod && sHttpPollMethod && sHttpErrorMethod && sHttpHeadersMethod && sHttpBodyMethod &&
 		sHttpReleaseMethod && sHttpResetCookiesMethod;
 
-	return (sRunMethod && sUpdateProgressMethod && sUpdateDetailMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && sTextFieldShowMethod && sTextFieldPlaceMethod && sTextFieldStateMethod && sTextFieldTextMethod && sTextFieldHideMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
+	return (sRunMethod && sUpdateProgressMethod && sUpdateDetailMethod && sListAppsMethod && sAppIconMethod && sAppsVersionMethod && sSystemWallpaperMethod && sUsageHasAccessMethod && sUsageEventsMethod && sLastPackageMethod && sMediaReadyMethod && sStatusBarMethod && sAnimationsOffMethod && sNetworkStrengthMethod && sPickStartMethod && sPickStateMethod && sPickResultMethod && sPickResetMethod && sWidgetProvidersMethod && sWidgetPreviewMethod && sWidgetAddStartMethod && sWidgetAddStateMethod && sWidgetAddResultMethod && sWidgetAddResetMethod && sWidgetShowMethod && sWidgetVersionMethod && sWidgetPixelsMethod && sWidgetTouchMethod && sWidgetReleaseMethod && sWidgetHideMethod && sTextFieldShowMethod && sTextFieldPlaceMethod && sTextFieldStateMethod && sTextFieldTextMethod && sTextFieldHideMethod && sSetInstallQuestionMethod && sTaskProgressMethod && sTaskEndMethod && sNoticeMethod && http) ? JNI_VERSION_1_6 : JNI_ERR;
 }
 
 namespace AndroidBridge
@@ -321,6 +357,55 @@ namespace AndroidBridge
 		const std::string text = toString(env, detail);
 		env->DeleteLocalRef(detail);
 		return text;
+	}
+
+	void setInstallQuestion(const std::string& text)
+	{
+		callWithText(sSetInstallQuestionMethod, text);
+	}
+
+	bool noticesOn()
+	{
+		return Settings::getInstance()->getBool("AndroidNotifications") && run("android-permission notifications") == 0;
+	}
+
+	int newTaskId()
+	{
+		static std::atomic<int> last{ 0 };
+		return ++last;
+	}
+
+	void taskProgress(int id, const std::string& title, const std::string& text, int percent)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		jbyteArray jtitle = toBytes(env, title);
+		jbyteArray jtext = toBytes(env, text);
+		if (jtitle != nullptr && jtext != nullptr)
+			env->CallStaticVoidMethod(sBridgeClass, sTaskProgressMethod, (jint)id, jtitle, jtext, (jint)percent);
+
+		failed(env);
+		env->DeleteLocalRef(jtitle);
+		env->DeleteLocalRef(jtext);
+	}
+
+	void taskEnd(int id)
+	{
+		ScopedEnv scoped;
+		JNIEnv* env = scoped.get();
+		if (!isReady(env))
+			return;
+
+		env->CallStaticVoidMethod(sBridgeClass, sTaskEndMethod, (jint)id);
+		failed(env);
+	}
+
+	void notice(const std::string& message)
+	{
+		callWithText(sNoticeMethod, message);
 	}
 
 	std::vector<AppInfo> listApps()
@@ -693,11 +778,10 @@ namespace AndroidBridge
 		if (!isReady(env))
 			return;
 
-		jbyteArray jtext = env->NewByteArray((jsize)text.size());
+		jbyteArray jtext = toBytes(env, text);
 		jstring jfont = env->NewStringUTF(font.c_str());
 		if (jtext != nullptr && jfont != nullptr)
 		{
-			env->SetByteArrayRegion(jtext, 0, (jsize)text.size(), reinterpret_cast<const jbyte*>(text.data()));
 			env->CallStaticVoidMethod(sBridgeClass, sTextFieldShowMethod, jtext, multiline ? JNI_TRUE : JNI_FALSE, jfont, (jint)((color >> 8) | (color << 24)));
 		}
 

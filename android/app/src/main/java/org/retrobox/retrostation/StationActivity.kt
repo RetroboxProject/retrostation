@@ -25,11 +25,16 @@ import java.io.File
  */
 class StationActivity : SDLActivity() {
 
-    private companion object {
-        const val TAG = "RetroStation"
+    companion object {
+        private const val TAG = "RetroStation"
 
         /** The instance that is alive (to tell a second one from a recreation, see onCreate). */
-        var alive: StationActivity? = null
+        private var alive: StationActivity? = null
+
+        /** Whether the frontend is what is seen (a dialog of the system over it does not change it). */
+        @Volatile
+        var visible = false
+            private set
     }
 
     /** The layout of the activity, where the (hidden) views of the widgets and the text field live. */
@@ -108,6 +113,7 @@ class StationActivity : SDLActivity() {
     override fun onStart() {
         Log.i(TAG, "onStart #$id")
         super.onStart()
+        visible = true
     }
 
     override fun onResume() {
@@ -183,6 +189,7 @@ class StationActivity : SDLActivity() {
     override fun onStop() {
         Log.i(TAG, "onStop #$id")
         super.onStop()
+        visible = false
     }
 
     override fun onRestart() {
@@ -211,6 +218,7 @@ class StationActivity : SDLActivity() {
         }
         WidgetHost.stop()
         if (!changing) {
+            Notices.clear(this)
             Process.killProcess(Process.myPid())
         }
     }
@@ -242,7 +250,7 @@ class StationActivity : SDLActivity() {
     override fun onNewIntent(intent: Intent) {
         Log.i(TAG, "onNewIntent #$id: $intent")
         super.onNewIntent(intent)
-        if (intent.hasCategory(Intent.CATEGORY_HOME)) {
+        if (intent.hasCategory(Intent.CATEGORY_HOME) && !intent.hasExtra(Notices.AS_IT_WAS)) {
             pressKey(KeyEvent.KEYCODE_HOME)
         }
     }

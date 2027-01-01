@@ -37,6 +37,22 @@ namespace AndroidBridge
 	// How its download goes, or why the last one of them failed, as the system says it
 	std::string updateDetail();
 
+	// What the notification of an installation says when Android asks about it with the app behind
+	void setInstallQuestion(const std::string& text);
+
+	// ---- The notifications of Android (see Notices.kt) ----
+
+	// Whether the tasks are shown in them: the setting "AndroidNotifications" is on and Android lets the app
+	bool noticesOn();
+
+	// How a task goes (`percent` -1 when it is not known), until its end. Each one has its own number
+	int newTaskId();
+	void taskProgress(int id, const std::string& title, const std::string& text, int percent);
+	void taskEnd(int id);
+
+	// What came of a task: it is told only when the app is not what is seen
+	void notice(const std::string& message);
+
 	// ---- Installed apps (asked to PackageManager each time, nothing is stored) ----
 
 	struct AppInfo

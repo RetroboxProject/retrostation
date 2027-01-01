@@ -242,6 +242,7 @@ void Settings::setDefaults()
 	mStringMap["DataFolder"] = ""; // the one of Paths::setDataPath, when the user has chosen one
 	mBoolMap["SystemSetup"] = false; // whether the first screen of a console was gone through (see GuiSystemSetup)
 	mStringMap["AndroidSetup"] = ""; // what was missing when the setup was confirmed (see GuiAndroidSetup)
+	mBoolMap["AndroidNotifications"] = true; // the downloads and the other tasks, in the notifications of Android
 #endif
 	mStringMap["RomsFolder"] = ""; // without Retrobox: where the folders of the ROMs are (see RomsFolder.h)
 	mStringMap["WallpaperColor"] = "auto"; // white or black, as the menu, or the id of a color of ImagoPalette.h

@@ -37,6 +37,9 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
 
 ## The optional permissions
 
+- **Notifications** shows how downloads, scraping and indexing go among the ones of Android, and tells when they end if
+  another app is in front. Without it, or with *Downloads in the notifications of Android* off (in the settings of the
+  interface), the progress is drawn on the screen.
 - **Usage access** counts how long you play each game. Without it, what counts is the time that Retrostation is behind.
 - **See what is open** is for *Game settings > Detect the open game*, which is experimental and off: Home shows the game that
   is open, to go back to it. It does not need root, but Android has no screen to give the permission: connect the device to a
@@ -118,6 +121,7 @@ is in Kotlin:
 | `RomProvider.kt`, `RomDocuments.kt` | Give an emulator access to one game, when it cannot read the folder: as an address, or as a document |
 | `UsageAccess.kt`, `RunningApps.kt`, `RootShell.kt` | When an emulator is in front, and which one is open |
 | `KeepAliveService.kt` | The notification that keeps it in memory |
+| `Notices.kt` | The notifications of the downloads and the other tasks |
 | `ResourceInstaller.kt` | Unpacks the pictures, sounds and fonts of the APK |
 | `Storage.kt` | The folders of the app: the private one of the settings, and `retrostation` in the storage |
 

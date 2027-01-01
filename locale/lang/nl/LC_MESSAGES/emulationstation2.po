@@ -6098,3 +6098,21 @@ msgstr "MEERDERE KANDIDATEN GEVONDEN"
 
 msgid "STOP"
 msgstr "STOPPEN"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "VOLG DE VOORTGANG IN DE MELDINGEN"
+
+msgid "Tap to install %s"
+msgstr "Tik om %s te installeren"
+
+msgid "NOTIFICATIONS"
+msgstr "MELDINGEN"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Om de downloads vanuit Android te volgen en te weten wanneer ze klaar zijn"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "DOWNLOADS IN DE MELDINGEN VAN ANDROID"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android toont hoe downloads en scraping verlopen en meldt wanneer ze klaar zijn. Hiervoor is toestemming voor meldingen nodig."

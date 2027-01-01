@@ -7103,3 +7103,21 @@ msgstr "Если кандидатов несколько, ты выбираеш�
 
 msgid "SEVERAL CANDIDATES FOUND"
 msgstr "НАЙДЕНО НЕСКОЛЬКО КАНДИДАТОВ"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "СЛЕДИ ЗА ХОДОМ В УВЕДОМЛЕНИЯХ"
+
+msgid "Tap to install %s"
+msgstr "Нажми, чтобы установить %s"
+
+msgid "NOTIFICATIONS"
+msgstr "УВЕДОМЛЕНИЯ"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Чтобы следить за загрузками из Android и знать, когда они закончатся"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "ЗАГРУЗКИ В УВЕДОМЛЕНИЯХ ANDROID"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android показывает, как идут загрузки и скрапинг, и сообщает, когда они закончатся. Нужно разрешение на уведомления."

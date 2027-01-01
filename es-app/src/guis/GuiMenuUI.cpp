@@ -2,6 +2,9 @@
 #include "guis/GuiGeneralScreensaverOptions.h"
 #endif
 #include "guis/GuiMenu.h"
+#ifdef __ANDROID__
+#include "platform/android/AndroidBridge.h"
+#endif
 #include "GameSession.h"
 
 #include "components/ButtonGlyph.h"
@@ -806,6 +809,14 @@ void GuiMenu::addMenuSettings(GuiSettings* s)
 
 	s->addSwitch(_("ON-SCREEN KEYBOARD"), "UseOSK", true);
 	s->addOptionList(_("NOTIFICATIONS POSITION"), { { _("TOP RIGHT"), "topright" },{ _("TOP LEFT"), "topleft" } }, "OsdPosition", true);
+#ifdef __ANDROID__
+	s->addSwitch(_("DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"), _("Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."),
+		"AndroidNotifications", true, []
+		{
+			if (Settings::getInstance()->getBool("AndroidNotifications") && !AndroidBridge::noticesOn())
+				AndroidBridge::run("android-permission notifications ask");
+		});
+#endif
 }
 
 // What is at the top of the main screens, and what is in it: the indicators of the frontend (the controllers, the clock, the

@@ -6416,3 +6416,21 @@ msgstr "Hautagai bat baino gehiago dagoenean, zuk aukeratzen duzu scraping-a ama
 
 msgid "SEVERAL CANDIDATES FOUND"
 msgstr "HAINBAT HAUTAGAI DAUDE"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "JARRAITU AURRERAPENA JAKINARAZPENETAN"
+
+msgid "Tap to install %s"
+msgstr "Ukitu %s instalatzeko"
+
+msgid "NOTIFICATIONS"
+msgstr "JAKINARAZPENAK"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Deskargak Androidetik jarraitzeko eta noiz amaitzen diren jakiteko"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "DESKARGAK ANDROIDEN JAKINARAZPENETAN"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Androidek deskargak eta scraping-a nola doazen erakusten du, eta amaitzean abisatzen du. Jakinarazpenen baimena behar du."

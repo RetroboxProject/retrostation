@@ -6108,3 +6108,21 @@ msgstr "MEHRERE TREFFER GEFUNDEN"
 
 msgid "STOP"
 msgstr "BEENDEN"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "VERFOLGE DEN FORTSCHRITT IN DEN BENACHRICHTIGUNGEN"
+
+msgid "Tap to install %s"
+msgstr "Tippe, um %s zu installieren"
+
+msgid "NOTIFICATIONS"
+msgstr "BENACHRICHTIGUNGEN"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Um die Downloads über Android zu verfolgen und zu erfahren, wann sie fertig sind"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "DOWNLOADS IN DEN ANDROID-BENACHRICHTIGUNGEN"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android zeigt, wie Downloads und Scraping laufen, und meldet, wenn sie fertig sind. Dafür wird die Berechtigung für Benachrichtigungen benötigt."

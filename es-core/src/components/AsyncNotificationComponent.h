@@ -28,6 +28,13 @@ public:
 	void updateText(const std::string text, const std::string action = "");
 	void updatePercent(int percent);
 
+	// A task that goes on in the background (a download, the scraper, the indexing): on Android the system can show it in its
+	// notifications (setting "AndroidNotifications"), and then nothing of it is drawn here
+	void setTask();
+	bool isInSystem() const { return mTaskId != 0; }
+	// what came of it: a message here (`say`), and a notification of Android when the app is not what is seen
+	void report(const std::string& message, bool say = true);
+
 	// glyph of the icon font shown on the left, or an image that takes its place
 	void setIcon(const std::string& glyph);
 	void setImage(const std::string& path);
@@ -51,6 +58,7 @@ public:
 
 private:
 	void layout();
+	void post();
 
 	static const int LINES = 3;
 
@@ -67,6 +75,7 @@ private:
 	std::mutex mMutex;
 
 	int mPercent;
+	int mTaskId = 0; // of its notification of Android (0: it is drawn here)
 	bool mDirty;
 	float mMinTextWidth;
 	float mStdTextWidth;

@@ -1,6 +1,7 @@
 package org.retrobox.retrostation
 
 import android.app.Activity
+import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -19,6 +20,7 @@ import android.util.Log
  *   usage     the usage access (how long the emulators are in front)
  *   running   to see the apps that are open (see RunningApps). It has no screen: it is given with adb
  *   updates   to install the updates of the app
+ *   notifications  to show the downloads and the other tasks (see Notices)
  *   info      (only to open) the info of the app, where Android has what it restricts
  */
 object Permissions {
@@ -31,6 +33,7 @@ object Permissions {
         "usage" -> UsageAccess.hasAccess(context)
         "running" -> RunningApps.canSee(context)
         "updates" -> context.packageManager.canRequestPackageInstalls()
+        "notifications" -> context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
         else -> false
     }
 
@@ -43,6 +46,7 @@ object Permissions {
         "usage" -> open(activity, Settings.ACTION_USAGE_ACCESS_SETTINGS, true) || open(activity, Settings.ACTION_USAGE_ACCESS_SETTINGS, false)
         "updates" -> open(activity, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, true)
         "info" -> open(activity, Settings.ACTION_APPLICATION_DETAILS_SETTINGS, true)
+        "notifications" -> open(activity, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName))
         else -> false
     }
 
@@ -54,14 +58,15 @@ object Permissions {
     }
 
     /** Some systems have a page for each app, some only the list of all of them. */
-    private fun open(activity: Activity, action: String, ofThisApp: Boolean): Boolean {
-        val intent = if (ofThisApp) Intent(action, Uri.parse("package:" + activity.packageName)) else Intent(action)
-        return try {
+    private fun open(activity: Activity, action: String, ofThisApp: Boolean): Boolean =
+        open(activity, if (ofThisApp) Intent(action, Uri.parse("package:" + activity.packageName)) else Intent(action))
+
+    private fun open(activity: Activity, intent: Intent): Boolean =
+        try {
             activity.startActivity(intent)
             true
         } catch (e: ActivityNotFoundException) {
-            Log.w(TAG, "Nothing opens $action: " + e.message)
+            Log.w(TAG, "Nothing opens ${intent.action}: " + e.message)
             false
         }
-    }
 }

@@ -31,6 +31,10 @@ object AndroidUpdater {
     var detail = ""
         private set
 
+    /** What the notification says when Android asks about the installation with the app behind (ES sets it). */
+    @Volatile
+    var question = ""
+
     @Volatile
     private var download: Download? = null
     private val results = LinkedBlockingQueue<Int>()
@@ -161,7 +165,9 @@ object AndroidUpdater {
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
                 session.commit(pending.intentSender)
             }
-            results.poll(ANSWER_MINUTES, TimeUnit.MINUTES) ?: IntentLauncher.CANCELLED
+            val answer = results.poll(ANSWER_MINUTES, TimeUnit.MINUTES) ?: IntentLauncher.CANCELLED
+            Notices.answered(context)
+            answer
         } catch (e: Exception) {
             Log.e(TAG, "Could not install $packageName", e)
             runCatching { installer.abandonSession(sessionId) }
@@ -196,7 +202,11 @@ class InstallResultReceiver : BroadcastReceiver() {
             val confirmation = if (Build.VERSION.SDK_INT >= 33)
                 intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
             else intent.getParcelableExtra(Intent.EXTRA_INTENT)
-            confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let(context::startActivity)
+            confirmation?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)?.let {
+                // (Android lets nothing be opened by an app that is not seen: with its progress in the notifications, it asks there)
+                if (!StationActivity.visible && Notices.hasTasks) Notices.ask(context, AndroidUpdater.question, it)
+                else context.startActivity(it)
+            }
             return
         }
         val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE).orEmpty()

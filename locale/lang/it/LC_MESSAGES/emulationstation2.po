@@ -7294,3 +7294,21 @@ msgstr "Se c'è più di un candidato, scegli tu al termine dello scraping."
 
 msgid "SEVERAL CANDIDATES FOUND"
 msgstr "TROVATI PIÙ CANDIDATI"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "SEGUI L'AVANZAMENTO NELLE NOTIFICHE"
+
+msgid "Tap to install %s"
+msgstr "Tocca per installare %s"
+
+msgid "NOTIFICATIONS"
+msgstr "NOTIFICHE"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Per seguire i download da Android e sapere quando finiscono"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "DOWNLOAD NELLE NOTIFICHE DI ANDROID"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android mostra come vanno i download e lo scraping e avvisa quando finiscono. Serve il permesso per le notifiche."

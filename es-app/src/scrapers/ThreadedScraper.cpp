@@ -29,6 +29,7 @@ void ThreadedScraper::Process()
 {
 	mWndNotification = mWindow->createAsyncNotificationComponent();
 	mWndNotification->updateTitle(GUIICON + _("SCRAPING"));
+	mWndNotification->setTask();
 
 	for (int i = 0; i < mThreadCount; i++)
 	{
@@ -195,6 +196,7 @@ void ThreadedScraper::processError(int status, const std::string statusString)
 		status == HttpReq::REQ_403_BADLOGIN || status == HttpReq::REQ_401_FORBIDDEN)
 	{
 		mExitCode = ASYNC_ERROR;
+		mWndNotification->report(GUIICON + _("SCRAPE FAILED") + " : " + statusString, false);
 		Window* w = mWindow;
 		mWindow->postToUiThread([statusString, w]() { w->pushGui(new GuiMsgBox(w, _("SCRAPE FAILED") + " : " + statusString)); });
 	}
@@ -265,7 +267,7 @@ void ThreadedScraper::run()
 	
 	if (mExitCode == ASYNC_DONE)
 	{
-		mWindow->displayNotificationMessage(GUIICON + _("SCRAPING FINISHED") + std::string(". ") + _("UPDATE GAMELISTS TO APPLY CHANGES."));
+		mWndNotification->report(GUIICON + _("SCRAPING FINISHED") + std::string(". ") + _("UPDATE GAMELISTS TO APPLY CHANGES."));
 
 		// (no questions if the person stopped it: there are threads left then)
 		if (mScraperThreads.empty() && !mQuestions->empty())

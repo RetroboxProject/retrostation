@@ -22,7 +22,7 @@ class LaunchActivity : Activity() {
         } else {
             Intent(this, StationActivity::class.java)
         }
-        startActivity(station.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        startActivity(station.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtras(intent)) // (see Notices.AS_IT_WAS)
         finish()
     }
 }

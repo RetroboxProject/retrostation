@@ -13,8 +13,8 @@ import android.util.Log
  * Keeps the frontend while an app is in front of it. It does nothing: that it is there is what tells Android not to end the
  * process, which is among the first to go when a game asks for memory (the way back would then be a whole start).
  *
- * Android wants a notification for it. It is the most silent one, and from Android 13 on it is not even seen, as the app does not
- * ask for the permission of the notifications.
+ * Android wants a notification for it. It is the most silent one: from Android 13 on it is only seen if the user lets the app
+ * show notifications (for its tasks, see Notices).
  */
 class KeepAliveService : Service() {
 

@@ -30,6 +30,7 @@ object Bridge {
     fun attach(applicationContext: Context) {
         context = applicationContext
         launcher = IntentLauncher(applicationContext)
+        Notices.clear(applicationContext)
     }
 
     /** The activity (for what needs a screen of the system, like the folder picker). */
@@ -61,7 +62,29 @@ object Bridge {
     fun updateDetail(): String = AndroidUpdater.detail
 
     @JvmStatic
+    fun setInstallQuestion(text: ByteArray) {
+        AndroidUpdater.question = String(text)
+    }
+
+    @JvmStatic
     fun currentActivity(): Activity? = activity
+
+    // ---- The notifications (the details are in Notices; texts as UTF-8 bytes too) ----
+
+    @JvmStatic
+    fun taskProgress(id: Int, title: ByteArray, text: ByteArray, percent: Int) {
+        Notices.progress(context ?: return, id, String(title), String(text), percent)
+    }
+
+    @JvmStatic
+    fun taskEnd(id: Int) {
+        Notices.end(context ?: return, id)
+    }
+
+    @JvmStatic
+    fun notice(message: ByteArray) {
+        Notices.done(context ?: return, String(message))
+    }
 
     /** The launcher apps, one "component<TAB>stamp<TAB>label" line each, sorted by label. */
     @JvmStatic

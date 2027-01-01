@@ -6397,3 +6397,21 @@ msgstr "ZNALEZIONO KILKU KANDYDATÓW"
 
 msgid "STOP"
 msgstr "PRZERWIJ"
+
+msgid "SEE THE PROGRESS IN THE NOTIFICATIONS"
+msgstr "ŚLEDŹ POSTĘP W POWIADOMIENIACH"
+
+msgid "Tap to install %s"
+msgstr "Dotknij, aby zainstalować %s"
+
+msgid "NOTIFICATIONS"
+msgstr "POWIADOMIENIA"
+
+msgid "To follow the downloads from Android, and to know when they end"
+msgstr "Aby śledzić pobieranie z poziomu Androida i wiedzieć, kiedy się kończy"
+
+msgid "DOWNLOADS IN THE NOTIFICATIONS OF ANDROID"
+msgstr "POBIERANIE W POWIADOMIENIACH ANDROIDA"
+
+msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
+msgstr "Android pokazuje, jak idzie pobieranie i scrapowanie, i daje znać, gdy się skończą. Potrzebne jest uprawnienie do powiadomień."

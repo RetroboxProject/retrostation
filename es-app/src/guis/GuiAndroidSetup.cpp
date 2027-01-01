@@ -47,6 +47,7 @@ namespace
 			{ "usage", _("USAGE ACCESS"), _("To know how long each game was played") },
 			{ "running", _("SEE WHAT IS OPEN"), _("To know which game is open and resume it, without root. It is given from a computer") },
 			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
+			{ "notifications", _("NOTIFICATIONS"), _("To follow the downloads from Android, and to know when they end") },
 		};
 	}
 
@@ -225,7 +226,8 @@ void GuiAndroidSetup::openIfNeeded(Window* window)
 	const auto names = Utils::String::split(missing(), ',', true);
 	// Once it was set up, only for what the frontend cannot do without. The rest comes and goes: Android takes the accessibility (the
 	// power menu) away from an app that is forced to stop
-	const auto isNeeded = [&known](const std::string& name) { return (name == "files" || name == "roms") && std::find(known.cbegin(), known.cend(), name) == known.cend(); };
+	// (the notifications are asked once too to who set it up before they were there)
+	const auto isNeeded = [&known](const std::string& name) { return (name == "files" || name == "roms" || name == "notifications") && std::find(known.cbegin(), known.cend(), name) == known.cend(); };
 	if (!confirmed.empty() && std::none_of(names.cbegin(), names.cend(), isNeeded))
 		return;
 
