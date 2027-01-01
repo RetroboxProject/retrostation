@@ -2205,6 +2205,45 @@ void ViewController::reloadGameListView(IGameListView* view)
 	}
 }
 
+void ViewController::systemChanged(SystemData* system, bool isNew)
+{
+	auto it = mGameListViews.find(system);
+	if (it != mGameListViews.cend())
+		reloadGameListView(it->second.get());
+	else
+		system->updateDisplayedGameCount();
+
+	// a system more: the carousel is made again, and what was placed by the number of each system is placed again
+	if (isNew && mSystemListView != nullptr)
+	{
+		SystemData* selected = getSelectedSystem();
+		const bool current = mCurrentView == mSystemListView;
+		const float y = mSystemListView->getPosition().y();
+		if (selected == nullptr)
+			selected = SystemData::getFirstVisibleSystem();
+
+		if (current)
+			mCurrentView.reset();
+
+		mSystemListView.reset();
+		getSystemListView()->goToSystem(selected, false);
+		mSystemListView->setPosition(getSystemId(selected) * (float)Renderer::getScreenWidth(), y);
+
+		for (auto gameList : mGameListViews)
+			gameList.second->setPosition(getSystemId(gameList.first) * (float)Renderer::getScreenWidth(), gameList.second->getPosition().y());
+
+		if (mState.getSystem() != nullptr)
+			mCamera.translation().x() = -(getSystemId(mState.getSystem()) * (float)Renderer::getScreenWidth());
+
+		if (current)
+			mCurrentView = mSystemListView;
+	}
+
+	GalleryView::libraryChanged();
+	HomeView::invalidate(false);
+	AppsView::invalidate();
+}
+
 SystemData* ViewController::getSelectedSystem()
 {
 	if (mState.viewing == SYSTEM_SELECT && mSystemListView != nullptr)

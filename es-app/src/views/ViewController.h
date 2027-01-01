@@ -69,6 +69,9 @@ public:
 
 	// The games were read behind Home (see Library)
 	void libraryLoaded();
+
+	// A system has new games, or is a new one: only what shows it is made again
+	void systemChanged(SystemData* system, bool isNew);
 	// The theme is what the menus take their look from (the default theme is the one of the first system that was loaded): without
 	// systems there is none, and the menus come out without letters and squeezed. This loads the theme of the set by itself.
 	static void loadMenuTheme();

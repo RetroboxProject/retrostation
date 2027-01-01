@@ -74,9 +74,9 @@ namespace AndroidApps
 	// The components of the apps that are games
 	std::set<std::string> markedComponents();
 
-	// Makes a game of the app (its icon is copied next to it, the lists are loaded again). False, with the reason in
+	// Makes a game of the app (its icon is copied next to it, and it is added to the lists). False, with the reason in
 	// "error", when it could not be done.
-	bool mark(FileData* app, Window* window, std::string& error);
+	bool mark(FileData* app, std::string& error);
 
 	// A game of the system was taken out of the list: its icon goes, and the app is in the drawer again
 	void onMarkedDeleted(FileData* game);

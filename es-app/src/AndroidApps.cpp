@@ -3,8 +3,10 @@
 #include "AndroidApps.h"
 
 #include "CacheMaker.h"
+#include "CollectionSystemManager.h"
 #include "FileData.h"
 #include "ImageIO.h"
+#include "Library.h"
 #include "LocaleES.h"
 #include "Log.h"
 #include "MetaData.h"
@@ -434,7 +436,47 @@ namespace AndroidApps
 		return components;
 	}
 
-	bool mark(FileData* app, Window* window, std::string& error)
+	// Only the new game is read: the other systems and what is on the screen stay as they are
+	static void addToLibrary(const std::string& path, const FileData* app, const std::string& image)
+	{
+		if (Library::pending())
+			return; // (they are still to be read, or being read behind: it begins again by itself)
+
+		SystemData* games = SystemData::getSystem(MARKED_SYSTEM);
+		const bool isNew = games == nullptr;
+		FileData* game = nullptr;
+
+		if (isNew)
+		{
+			// the first one: its system is read, from the file and the entry just written
+			games = SystemData::loadSystem(MARKED_SYSTEM);
+			if (games == nullptr)
+				return;
+
+			SystemData::sSystemVector.push_back(games);
+			CollectionSystemManager::get()->updateSystemsList();
+			game = games->getRootFolder()->FindByPath(path);
+		}
+		else
+		{
+			game = new FileData(GAME, path, games);
+			game->setMetadata(MetaDataId::Name, app->getName());
+			game->setMetadata(MetaDataId::Hidden, app->getHidden() ? "true" : "false");
+			if (!image.empty())
+			{
+				game->setMetadata(MetaDataId::Image, image);
+				game->setMetadata(MetaDataId::Thumbnail, image);
+			}
+			games->getRootFolder()->addChild(game);
+		}
+
+		if (game != nullptr)
+			CollectionSystemManager::get()->refreshCollectionSystems(game);
+
+		ViewController::get()->systemChanged(games, isNew);
+	}
+
+	bool mark(FileData* app, std::string& error)
 	{
 		const std::string component = componentOf(app);
 		if (component.empty())
@@ -498,6 +540,8 @@ namespace AndroidApps
 		pugi::xml_node entry = root.append_child("game");
 		entry.append_child("path").text().set(path.c_str());
 		entry.append_child("name").text().set(app->getName().c_str());
+		if (app->getHidden()) // (from now on the game is what is hidden or not)
+			entry.append_child("hidden").text().set("true");
 		if (!image.empty())
 		{
 			entry.append_child("image").text().set(image.c_str());
@@ -510,11 +554,10 @@ namespace AndroidApps
 			return false;
 		}
 
-		Utils::FileSystem::forgetFile(listFile);
+		Utils::FileSystem::FileSystemCache::reset();
 		LOG(LogInfo) << "AndroidApps: " << component << " is a game now (" << listFile << ")";
 
-		ViewController::reloadAllGames(window, false);
-		AppsView::invalidate();
+		addToLibrary(directory + "/" + fileName, app, image);
 		return true;
 	}
 
