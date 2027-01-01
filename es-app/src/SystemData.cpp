@@ -1503,9 +1503,18 @@ void SystemData::loadTheme()
 	mTheme = std::make_shared<ThemeData>();
 
 	std::string path = getThemePath();
+	std::string source;
 
-	if(!Utils::FileSystem::exists(path)) // no theme available for this platform
-		return;
+	// A theme without a file for this system nor for all of them: it is drawn like the rest, from the common file, read as if it were
+	// its own (the pictures it lacks are then missing, instead of being the ones of another system)
+	if (!Utils::FileSystem::exists(path))
+	{
+		source = ThemeData::getCommonThemeFile();
+		if (source.empty())
+			return;
+
+		path = ThemeData::getThemeFromCurrentSet(getThemeFolder());
+	}
 
 	try
 	{
@@ -1595,7 +1604,7 @@ void SystemData::loadTheme()
 		cheevos.username		-> retrocompat
 		*/
 
-		mTheme->loadFile(getThemeFolder(), sysData, path);
+		mTheme->loadFile(getThemeFolder(), sysData, path, true, source);
 	}
 	catch(ThemeException& e)
 	{

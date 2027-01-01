@@ -367,7 +367,8 @@ public:
 	ThemeData(bool temporary = false);
 
 	// throws ThemeException
-	void loadFile(const std::string& system, const std::map<std::string, std::string>& sysDataMap, const std::string& path, bool fromFile = true);
+	// source: the file to read when it is not the one at path, which is still where the relative paths start from
+	void loadFile(const std::string& system, const std::map<std::string, std::string>& sysDataMap, const std::string& path, bool fromFile = true, const std::string& source = "");
 
 	enum ElementPropertyType
 	{
@@ -412,6 +413,9 @@ public:
 
 	static std::map<std::string, ThemeSet> getThemeSets();
 	static std::string getThemeFromCurrentSet(const std::string& system);
+	// The file of the current theme that says how things look when nothing more precise does: the one of "home" or the one at the
+	// root. Old themes only have the ones of their systems, which all include that look: then it is the first of them
+	static std::string getCommonThemeFile();
 
 	bool hasSubsets() { return mSubsets.size() > 0; }
 	static const std::shared_ptr<ThemeData::ThemeMenu>& getMenuTheme();

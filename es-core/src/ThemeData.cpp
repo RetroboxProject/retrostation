@@ -754,14 +754,15 @@ void ThemeFileCache::clear()
 	_cache.clear();
 }
 
-void ThemeData::loadFile(const std::string& system, const std::map<std::string, std::string>& sysDataMap, const std::string& path, bool fromFile)
+void ThemeData::loadFile(const std::string& system, const std::map<std::string, std::string>& sysDataMap, const std::string& path, bool fromFile, const std::string& source)
 {
 	mPaths.push_back(path);
 
 	ThemeException error;
 	error.setFiles(mPaths);
 
-	if (fromFile && !Utils::FileSystem::exists(path))
+	const std::string& file = source.empty() ? path : source;
+	if (fromFile && !Utils::FileSystem::exists(file))
 		throw error << "File does not exist!";
 	
 	mVersion = 0;
@@ -818,7 +819,7 @@ void ThemeData::loadFile(const std::string& system, const std::map<std::string, 
 	
 	if (fromFile)
 	{
-		const std::string& xmlData = ThemeFileCache::getInstance().getXmlDocument(path);
+		const std::string& xmlData = ThemeFileCache::getInstance().getXmlDocument(file);
 		doc.load_buffer(xmlData.c_str(), xmlData.size());
 	}
 	else
@@ -2475,6 +2476,24 @@ std::string ThemeData::getThemeFromCurrentSet(const std::string& system)
 	}
 
 	return set->second.getThemePath(system);
+}
+
+std::string ThemeData::getCommonThemeFile()
+{
+	const std::string home = getThemeFromCurrentSet("home");
+	if (home.empty() || Utils::FileSystem::exists(home))
+		return home;
+
+	const std::string set = Utils::FileSystem::getParent(Utils::FileSystem::getParent(home));
+	auto folders = Utils::FileSystem::getDirContent(set);
+	folders.sort();
+	folders.push_front(set);
+
+	for (const std::string& folder : folders)
+		if (Utils::FileSystem::exists(folder + "/theme.xml"))
+			return folder + "/theme.xml";
+
+	return "";
 }
 
 // The pixel in the middle of an image (white when it cannot be read)
