@@ -260,7 +260,7 @@ bool HomeView::moveTileTo(int index, int col, int row, const std::vector<HomeLay
 // The ones that show the picture of a game or an app that is always the same
 bool HomeView::tileHasPictures(int index) const
 {
-	return gameOfTile(index) != nullptr && mTiles[index].kind != HomeLayout::Kind::Continue;
+	return gameOfTile(index) != nullptr && mTiles[index].kind == HomeLayout::Kind::Shortcut;
 }
 
 // The picture of the tile: a preview of each one the game has (the usual one, those of its media, those scraped
