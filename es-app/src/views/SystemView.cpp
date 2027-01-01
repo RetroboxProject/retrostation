@@ -260,7 +260,7 @@ void SystemView::populate()
 void SystemView::goToSystem(SystemData* system, bool animate)
 {
 	mLastCursor = -1;
-	mCarousel.setCursor(system);
+	mCarousel.setCursor(system, !animate); // (a jump is not heard)
 
 	if (mLastCursor == -1)
 		onCursorChanged(CURSOR_STOPPED);

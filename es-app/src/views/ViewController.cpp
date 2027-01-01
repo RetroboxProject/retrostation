@@ -15,6 +15,7 @@
 #include "animations/LaunchAnimation.h"
 #include "animations/MoveCameraAnimation.h"
 #include "guis/GuiMenu.h"
+#include "guis/GuiSettings.h"
 #include "views/gamelist/DetailedGameListView.h"
 #include "views/gamelist/IGameListView.h"
 #include "views/gamelist/GridGameListView.h"
@@ -349,7 +350,14 @@ std::shared_ptr<GuiComponent> ViewController::getTabView(MainTab tab)
 	}
 }
 
-static bool sQuietTabs = false; // (the views come back to where they were after a reload: nothing to sound)
+static bool sQuietTabs = false; // (the views change with nothing pressed: nothing to sound)
+
+void ViewController::jumpToTab(MainTab tab)
+{
+	sQuietTabs = true;
+	goToTab(tab);
+	sQuietTabs = false;
+}
 
 void ViewController::startTabTransition(MainTab from, MainTab to)
 {
@@ -578,9 +586,7 @@ void ViewController::returnFromMenu()
 
 	if (origin != TAB_GAME && origin != mTab)
 	{
-		sQuietTabs = true;
-		goToTab(origin);
-		sQuietTabs = false;
+		jumpToTab(origin);
 	}
 }
 
@@ -671,7 +677,7 @@ void ViewController::goToStart(bool forceImmediate)
 		// Nothing to put in the library: the start is Home, and the library explains itself when asked for
 		if (homeEnabled())
 		{
-			goToTab(TAB_HOME);
+			jumpToTab(TAB_HOME);
 			mTabAnimating = false;
 			mFadeOpacity = 0;
 		}
@@ -688,7 +694,7 @@ void ViewController::goToStart(bool forceImmediate)
 	if (home)
 	{
 		settleLibrary();
-		goToTab(TAB_HOME);
+		jumpToTab(TAB_HOME);
 		mTabAnimating = false; // no move at the start
 		mFadeOpacity = 0;
 	}
@@ -719,9 +725,7 @@ void ViewController::restartLibrary()
 	if (mTab != tab)
 	{
 		settleLibrary();
-		sQuietTabs = true;
-		goToTab(tab);
-		sQuietTabs = false;
+		jumpToTab(tab);
 		finishTabTransition();
 	}
 }
@@ -1904,6 +1908,8 @@ bool ViewController::input(InputConfig* config, Input input)
 		if (options != nullptr && options->hasOptions())
 		{
 			options->openOptions();
+			if (auto menu = dynamic_cast<GuiSettings*>(mWindow->peekGui()))
+				menu->animateIn();
 			return true;
 		}
 	}
@@ -2410,9 +2416,7 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	// The library was brought back to where it was: the page of the menus that asked for this is still the one in front
 	if (inMenu && mTab != TAB_MENU)
 	{
-		sQuietTabs = true;
-		goToTab(TAB_MENU);
-		sQuietTabs = false;
+		jumpToTab(TAB_MENU);
 		finishTabTransition();
 	}
 }

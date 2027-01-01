@@ -118,9 +118,14 @@ public:
 		return mCarousel->getCursorIndex();
 	}
 
-	void setCursor(SystemData* system)
+	void setCursor(SystemData* system, bool silent = false)
 	{
-		if (mCarousel) mCarousel->setCursor(system);
+		if (mCarousel)
+		{
+			mCarousel->setSilent(silent); // (the only one of them that sounds)
+			mCarousel->setCursor(system);
+			mCarousel->setSilent(false);
+		}
 		else if (mText) mText->setCursor(system);
 		else if (mGrid) mGrid->setCursor(system);
 	}

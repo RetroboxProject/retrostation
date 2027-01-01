@@ -10,6 +10,7 @@
 #include <cmath>
 
 static const int SLIDE_TIME = 220; // ms that a page takes to come in
+static const int SLIDE_STEP = 33;  // ms of it that a frame counts at most: a slow one does not skip it
 
 PageView::PageView(Window* window, const std::string& title, Kind kind) : GuiComponent(window), mKind(kind)
 {
@@ -64,7 +65,7 @@ bool PageView::input(InputConfig* config, Input input)
 
 void PageView::update(int deltaTime)
 {
-	mSlideTime += deltaTime;
+	mSlideTime += std::min(deltaTime, SLIDE_STEP);
 	if (mLeaving)
 	{
 		// (gone as soon as it is out: drawn once more it would be back in its place)

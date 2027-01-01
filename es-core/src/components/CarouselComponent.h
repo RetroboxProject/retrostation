@@ -98,6 +98,7 @@ public:
 
 	int getLastCursor() { return mLastCursor; }
 	void resetLastCursor() { mLastCursor = -1; }
+	void setSilent(bool silent) { mSilent = silent; }
 
 	virtual bool onMouseClick(int button, bool pressed, int x, int y) override;
 	bool flings() const override { return true; }
@@ -148,6 +149,7 @@ private:
 
 	int mLastCursor;	
 	CursorState mLastCursorState;
+	bool mSilent = false;
 
 	CarouselType			mType;
 	CarouselImageSource		mImageSource;

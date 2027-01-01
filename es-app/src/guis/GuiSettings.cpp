@@ -40,7 +40,23 @@ GuiSettings::GuiSettings(Window* window,
 	if (customButton != "-----")
 		addBackButton();
 
-	mMenu.setPosition((Renderer::getScreenWidth() - mMenu.getSize().x()) / 2, (Renderer::getScreenHeight() - mMenu.getSize().y()) / 2);
+	const Vector2f center = centeredPosition();
+	mMenu.setPosition(center.x(), center.y());
+}
+
+Vector2f GuiSettings::centeredPosition() const
+{
+	return Vector2f((mSize.x() - mMenu.getSize().x()) / 2.0f, (mSize.y() - mMenu.getSize().y()) / 2.0f);
+}
+
+// As the main menu does (a page already slides in)
+void GuiSettings::animateIn()
+{
+	if (isPage())
+		return;
+
+	mWindow->normalizeNextUpdate(); // (the start of it is seen also when the menu took long to build)
+	mMenu.animateTo(centeredPosition());
 }
 
 void GuiSettings::addBackButton()
@@ -53,10 +69,9 @@ void GuiSettings::update(int deltaTime)
 {
 	if (!mKeepMenuPosition)
 	{
-		const float targetX = (mSize.x() - mMenu.getSize().x()) / 2.0f;
-		const float targetY = (mSize.y() - mMenu.getSize().y()) / 2.0f;
-		if (mMenu.getPosition().x() != targetX || mMenu.getPosition().y() != targetY)
-			mMenu.setPosition(targetX, targetY);
+		const Vector2f center = centeredPosition();
+		if (mMenu.getPosition().x() != center.x() || mMenu.getPosition().y() != center.y())
+			mMenu.setPosition(center.x(), center.y());
 	}
 
 	PageView::update(deltaTime); // (last: it may take this away)

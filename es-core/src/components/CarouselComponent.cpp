@@ -227,7 +227,8 @@ void CarouselComponent::onCursorChanged(const CursorState& state)
 		return;
 
 	// the theme's sound, or the default one of the frontend (see Sound::getFromTheme)
-	Sound::get(mScrollSound.empty() ? ":/sounds/systembrowse.wav" : mScrollSound)->play();
+	if (!mSilent)
+		Sound::get(mScrollSound.empty() ? ":/sounds/systembrowse.wav" : mScrollSound)->play();
 
 	ensureLogos();
 

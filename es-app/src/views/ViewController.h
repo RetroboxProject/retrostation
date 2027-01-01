@@ -224,6 +224,7 @@ private:
 
 	void updateTabs();
 	void showLibrary();
+	void jumpToTab(MainTab tab); // goToTab without its sound
 	void settleLibrary();
 	Vector3f libraryPosition() const;
 	void makeLibrary();

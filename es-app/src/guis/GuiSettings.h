@@ -127,6 +127,9 @@ public:
 
 	MenuComponent& getMenu() { return mMenu; }
 
+	// For a menu opened straight from a view: the ones opened from another menu just appear
+	void animateIn();
+
 	inline void onFinalize(const std::function<void()>& func) { mOnFinalizeFunc = func; };
 
 	bool getVariable(const std::string name) 
@@ -172,6 +175,8 @@ protected:
 	MenuComponent mMenu;
 
 private:
+	Vector2f centeredPosition() const;
+
 	bool mDoSave = true;
 
 	std::vector< std::function<void()> > mSaveFuncs;
