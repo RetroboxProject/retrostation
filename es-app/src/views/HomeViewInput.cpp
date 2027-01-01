@@ -218,7 +218,7 @@ bool HomeView::onMouseClick(int button, bool pressed, int x, int y)
 		mLiftTile = mDragTile = mHandle = -1;
 		mWidgetTouch = -1;
 		mWidgetGrab = false;
-		mBarDrag = scrollbarAt(x, y);
+		mBarDrag = mScrollbar.touches(x, y);
 		mDockPressed = mBarDrag ? -1 : dockAt(x, y);
 		if (mBarDrag)
 		{

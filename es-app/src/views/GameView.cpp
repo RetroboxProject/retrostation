@@ -2,6 +2,7 @@
 #include "views/GameView.h"
 #include <thread>
 #include "components/PageHeader.h"
+#include "components/RatingComponent.h"
 #include "scrapers/TileArtScrape.h"
 
 #include "guis/GuiImageViewer.h"
@@ -75,6 +76,7 @@ GameView::GameView(Window* window)
 	mDescription = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mResumeText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mEmpty = std::unique_ptr<TextComponent>(new TextComponent(window));
+	mScrollbar.setAutoHide(true); // (as the one of Home)
 
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	reload();
@@ -153,7 +155,7 @@ bool GameView::isCompact() const
 float GameView::headHeight() const
 {
 	if (!mLogo->hasImage() && mHeader != nullptr)
-		return 0.0f;
+		return mStars ? mStars->getSize().y() : 0.0f;
 
 	const float name = mLogo->hasImage() ? 0.0f : mTitle->getSize().y();
 	if (isCompact())
@@ -239,22 +241,30 @@ float GameView::thumbWidth() const
 	return galleryRect().h * 0.92f * 1.35f;
 }
 
+float GameView::thumbStep() const
+{
+	return thumbWidth() + mSize.x() * 0.012f;
+}
+
+float GameView::galleryContent() const
+{
+	return mThumbs.size() * thumbStep() - mSize.x() * 0.012f;
+}
+
 int GameView::thumbAt(int x, int y) const
 {
 	Renderer::Rect gallery = galleryRect();
-	if (x < gallery.x || x >= gallery.x + gallery.w || y < gallery.y || y >= gallery.y + gallery.h)
+	const float along = x - gallery.x + mScroll;
+	if (along < 0 || y < gallery.y || y >= gallery.y + gallery.h)
 		return -1;
 
-	float step = thumbWidth() + mSize.x() * 0.012f;
-	int index = (int)((x - gallery.x + mScroll) / step);
-	return (index >= 0 && index < (int)mThumbs.size()) ? index : -1;
+	const int index = (int)(along / thumbStep());
+	return index < (int)mThumbs.size() ? index : -1;
 }
 
 void GameView::clampScroll()
 {
-	float step = thumbWidth() + mSize.x() * 0.012f;
-	float content = mThumbs.size() * step;
-	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, content - galleryRect().w));
+	mScroll = std::min(std::max(mScroll, 0.0f), std::max(0.0f, galleryContent() - galleryRect().w));
 }
 
 void GameView::ensureThumbVisible()
@@ -262,8 +272,7 @@ void GameView::ensureThumbVisible()
 	if (mThumb < 0 || mThumb >= (int)mThumbs.size())
 		return;
 
-	float step = thumbWidth() + mSize.x() * 0.012f;
-	float left = mThumb * step;
+	float left = mThumb * thumbStep();
 	float right = left + thumbWidth();
 
 	if (left < mScroll)
@@ -365,7 +374,19 @@ void GameView::relayout()
 			logo = mGame->getMarqueePath();
 	}
 
-	const float headW = leftW - 2 * pad;
+	// the rating, at the top right of the panel: what is at the top leaves it its room
+	mStars.reset();
+	if (mGame != nullptr && mGame->getMetadata().getFloat(MetaDataId::Rating) > 0)
+	{
+		mStars = std::unique_ptr<RatingComponent>(new RatingComponent(mWindow));
+		mStars->setValue(mGame->getMetadata(MetaDataId::Rating));
+		mStars->setColorShift(theme->Text.color);
+		mStars->setUnfilledColor(theme->Text.color);
+		mStars->setSize(0, H * 0.04f); // (as wide as its five stars)
+		mStars->setPosition(margin + leftW - pad - mStars->getSize().x(), top + pad);
+	}
+
+	const float headW = leftW - 2 * pad - (mStars ? mStars->getSize().x() + pad : 0.0f);
 	mLogo->setImage(logo);
 
 	mTitle->setFont(UiMetrics::uiFont(UiMetrics::TITLE * 1.35f));
@@ -459,6 +480,8 @@ void GameView::relayout()
 		entry.value->setText(fact.second);
 		entry.value->setPosition(factX, y + labelH);
 		entry.value->setSize(width, valueH);
+		entry.value->scrollIfLong(); // (a long name of a system goes around, which it only does while shown)
+		entry.value->onShow();
 
 		if (!pairs(i))
 			y += labelH + valueH + gap;
@@ -876,6 +899,9 @@ void GameView::update(int deltaTime)
 		}
 	}
 
+	for (Fact& fact : mFacts)
+		fact.value->update(deltaTime);
+
 	// another game, or the same one found again after the lists were rebuilt
 	mClockElapsed += deltaTime;
 	if (mClockElapsed >= 1000)
@@ -996,19 +1022,18 @@ void GameView::renderGallery(const Transform4x4f& trans)
 	auto theme = ThemeData::getMenuTheme();
 	Renderer::Rect gallery = galleryRect();
 	float boxW = thumbWidth(), boxH = gallery.h * 0.92f;
-	float step = boxW + mSize.x() * 0.012f;
-	// (the clip is in the screen: what the view is moved by while it slides goes in it; the room around
-	// it is for the cursor)
+	// (the row is seen across the whole screen. The clip is in the screen: what the view is moved by while
+	// it slides goes in it; the room above and below is for the cursor)
 	Vector3f move = trans.translation();
 	const int room = (int)std::ceil(uiLine() * 2.0f);
-	Renderer::pushClipRect(Renderer::Rect(gallery.x - room + (int)move.x(), gallery.y - room + (int)move.y(), gallery.w + 2 * room, gallery.h + 2 * room));
+	Renderer::pushClipRect(Renderer::Rect((int)move.x(), gallery.y - room + (int)move.y(), (int)mSize.x(), gallery.h + 2 * room));
 
 	for (int i = 0; i < (int)mThumbs.size(); i++)
 	{
-		float x = gallery.x + i * step - mScroll;
+		float x = gallery.x + i * thumbStep() - mScroll;
 		float y = gallery.y + (gallery.h - boxH) / 2;
 
-		if (x + boxW < gallery.x || x > gallery.x + gallery.w)
+		if (x + boxW < 0.0f || x > mSize.x())
 			continue;
 
 		Thumb& thumb = mThumbs[i];
@@ -1066,7 +1091,7 @@ void GameView::renderGallery(const Transform4x4f& trans)
 
 	// the bar of the gallery, under it, when the media does not fit
 	mScrollbar.setContainerBounds(Vector3f((float)gallery.x, (float)gallery.y, 0), Vector2f((float)gallery.w, gallery.h + mSize.y() * 0.024f), false);
-	mScrollbar.setRange(mThumbs.size() * step, (float)gallery.w);
+	mScrollbar.setRange(galleryContent(), (float)gallery.w);
 	mScrollbar.setScrollPosition(mScroll);
 	mScrollbar.render(trans);
 }
@@ -1104,6 +1129,9 @@ void GameView::render(const Transform4x4f& parentTrans)
 		mTitle->render(trans);
 	}
 
+	if (mStars)
+		mStars->render(trans);
+
 	renderDescription(trans);
 
 	for (Fact& fact : mFacts)
@@ -1139,7 +1167,15 @@ bool GameView::onMouseClick(int button, bool pressed, int x, int y)
 		// what moves with the drag: the gallery sideways, the description up and down
 		mDragTarget = 0;
 		Renderer::Rect gallery = galleryRect();
-		if (inside(Renderer::Rect(gallery.x, gallery.y, gallery.w, gallery.h + (int)(mSize.y() * 0.04f)), x, y))
+		if (mScrollbar.touches(x, y))
+		{
+			mDragTarget = 3;
+			mDragging = true;
+			mWindow->setMouseCapture(this);
+			onMouseMove(x, y); // (the content goes where the bar is touched)
+			return true;
+		}
+		else if (inside(Renderer::Rect(0, gallery.y, (int)mSize.x(), gallery.h + (int)(mSize.y() * 0.04f)), x, y))
 			mDragTarget = 1;
 		else if (inside(descriptionRect(), x, y))
 			mDragTarget = 2;
@@ -1198,6 +1234,11 @@ void GameView::onMouseMove(int x, int y)
 	if (mDragging && mDragTarget == 1)
 	{
 		mScroll -= (float)(x - mPressX);
+		clampScroll();
+	}
+	else if (mDragging && mDragTarget == 3)
+	{
+		mScroll = mScrollbar.scrollAt(x - mScrollbar.getPosition().x());
 		clampScroll();
 	}
 	else if (mDragging && mDragTarget == 2)

@@ -865,15 +865,6 @@ void HomeView::renderScrollbar(const Transform4x4f& trans)
 	mScrollbar.render(trans);
 }
 
-bool HomeView::scrollbarAt(int x, int y) const
-{
-	// (generous: it is touched with a finger)
-	const Vector3f place = mScrollbar.getPosition();
-	const Vector2f size = mScrollbar.getSize();
-	const float slack = mSize.y() * 0.02f;
-	return mScrollbar.isShown() && x >= place.x() && x < place.x() + size.x() && y >= place.y() - slack && y < place.y() + size.y() + slack;
-}
-
 void HomeView::scrollbarTo(int x)
 {
 	mScroll = mScrollbar.scrollAt(x - mScrollbar.getPosition().x());

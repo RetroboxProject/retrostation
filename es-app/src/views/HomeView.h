@@ -107,7 +107,6 @@ private:
 	void renderDockHint(const Transform4x4f& trans);
 	void renderInfo(const Transform4x4f& trans);
 	void renderScrollbar(const Transform4x4f& trans);
-	bool scrollbarAt(int x, int y) const;
 	void scrollbarTo(int x);
 	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, float radius);
 

@@ -77,6 +77,15 @@ float ScrollbarComponent::scrollAt(float point) const
 	return std::min(std::max(part, 0.0f), 1.0f) * (mContent - mPage);
 }
 
+bool ScrollbarComponent::touches(int x, int y) const
+{
+	// (generous across: it is touched with a finger)
+	const float slack = Renderer::getScreenHeight() * 0.02f;
+	const float across = mVertical ? slack : 0.0f, along = mVertical ? 0.0f : slack;
+	const Vector3f place = getPosition();
+	return isShown() && x >= place.x() - across && x < place.x() + mSize.x() + across && y >= place.y() - along && y < place.y() + mSize.y() + along;
+}
+
 void ScrollbarComponent::render(const Transform4x4f& parentTrans)
 {
 	animate();

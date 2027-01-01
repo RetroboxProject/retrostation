@@ -17,6 +17,7 @@
 class FileData;
 class ISimpleGameListView;
 class PageHeader;
+class RatingComponent;
 
 // The Game view, shown while a game is open (it is where ES goes when the game is minimized). Over the
 // background its game list has, it shows what the game is, in order of weight: the logo and the
@@ -47,7 +48,7 @@ public:
 	void openOptions() override;
 
 	bool onMouseClick(int button, bool pressed, int x, int y) override;
-	bool flings() const override { return mDragging; }
+	bool flings() const override { return mDragging && mDragTarget != 3; }
 	void onMouseMove(int x, int y) override;
 	bool onMouseWheel(int delta) override;
 
@@ -88,6 +89,8 @@ private:
 	int buttonCount() const;   // the achievements are only there when RetroAchievements is on and signed in
 	void press(int button);
 	float thumbWidth() const;
+	float thumbStep() const;
+	float galleryContent() const; // how long the row of all the media is
 	int thumbAt(int x, int y) const;
 
 	void resume();
@@ -116,6 +119,7 @@ private:
 	std::unique_ptr<PageHeader> mHeader; // only with the setting GameInfoHeader
 	std::unique_ptr<ImageComponent> mLogo;
 	std::unique_ptr<TextComponent> mTitle;     // stands for the logo when there is none
+	std::unique_ptr<RatingComponent> mStars;   // the rating (none for a game that is not rated)
 	std::unique_ptr<TextComponent> mDescription;
 	std::vector<Fact> mFacts;
 	Vector4f mMainPanel = Vector4f::Zero();
@@ -143,7 +147,7 @@ private:
 	int mEntering = 0; // the time left of ENTERING
 	int mMouseX;
 	int mMouseY;
-	int mDragTarget; // 0 nothing, 1 the gallery, 2 the description
+	int mDragTarget; // 0 nothing, 1 the gallery, 2 the description, 3 the bar of the gallery
 	int mPressY;
 
 	// the info of a game that is not the open one

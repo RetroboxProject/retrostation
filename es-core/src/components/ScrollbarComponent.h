@@ -33,6 +33,9 @@ public:
 	// Where the content is when the bar is held at a point (from the start of the bar)
 	float scrollAt(float point) const;
 
+	// Is a finger or the mouse, at a point of the screen, on the bar?
+	bool touches(int x, int y) const;
+
 	// It is only seen for a while after the content moves
 	void setAutoHide(bool autoHide) { mAutoHide = autoHide; }
 	bool isShown() const { return fits() && (!mAutoHide || mShown > 0.0f); }
