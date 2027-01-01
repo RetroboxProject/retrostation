@@ -1,14 +1,13 @@
 #include "scrapers/TileArtScrape.h"
 
 #include <algorithm>
-#include <set>
-#include <cstdio>
 #include <chrono>
 #include <memory>
 #include <thread>
 
 #include "FileData.h"
 #include "LocaleES.h"
+#include "MediaLibrary.h"
 #include "Paths.h"
 #include "SystemPicker.h"
 #include "Window.h"
@@ -20,6 +19,35 @@
 #include "scrapers/SteamGridDBApi.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
+
+// What the name of a picture of the person for a tile starts with, and then when it was saved: a new one is not taken
+// for the one that was read before
+static const std::string OWN_PICTURE = "custom";
+
+// What a file of the media of a game is: the name after the prefix of the game, without the extension
+static std::string kindOf(const std::string& file, const std::string& prefix)
+{
+	const std::string name = file.substr(prefix.size());
+	return name.substr(0, name.rfind('.'));
+}
+
+// The pictures of a game whose kind "wanted" says so
+static std::vector<std::string> pictures(const std::string& prefix, const std::function<bool(const std::string&)>& wanted)
+{
+	std::vector<std::string> ret;
+	for (const std::string& file : MediaLibrary::files(prefix))
+		if (Utils::FileSystem::isImage(file) && wanted(kindOf(file, prefix)))
+			ret.push_back(file);
+
+	return ret;
+}
+
+// (the other pictures of a game are the ones of its gamelist)
+static bool isOwnKind(const std::string& kind)
+{
+	return kind == "icon" || kind == "banner" || kind == "hero" || kind == "cover" || kind == "screenshot" || kind == "media" ||
+		Utils::String::startsWith(kind, OWN_PICTURE);
+}
 
 namespace
 {
@@ -105,28 +133,20 @@ namespace
 		std::string error;
 	};
 
-	// The file the picture is saved in (without the extension, which the download settles)
-	std::string targetOf(FileData* game, AssetKind kind)
-	{
-		return TileArtScrape::mediaDir(game->getSystemName()) + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + suffixOf(kind);
-	}
-
 	void download(const FlowPtr& flow, AssetKind kind, const SteamGridDB::Asset& asset)
 	{
-		const std::string base = targetOf(flow->game, kind);
+		const std::string prefix = MediaLibrary::prefix(flow->game);
+		const std::string suffix = suffixOf(kind);
 		std::string extension = Utils::FileSystem::getLowerExtension(asset.url);
 		if (extension.size() < 2 || extension.size() > 5)
 			extension = ".png";
 
 		// the one it replaces, whatever its extension
-		const std::string dir = Utils::FileSystem::getParent(base);
-		const std::string stem = Utils::FileSystem::getStem(base);
-		Utils::FileSystem::createDirectory(dir);
-		for (const std::string& file : Utils::FileSystem::getDirContent(dir))
-			if (Utils::FileSystem::getStem(file) == stem && Utils::FileSystem::isImage(file))
-				Utils::FileSystem::removeFile(file);
+		Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(prefix + "x"));
+		for (const std::string& file : pictures(prefix, [&suffix](const std::string& name) { return name == suffix; }))
+			Utils::FileSystem::removeFile(file);
 
-		const std::string url = asset.url, target = base + extension;
+		const std::string url = asset.url, target = prefix + suffix + extension;
 
 		flow->window->pushGui(new GuiLoading<std::string>(flow->window, _("DOWNLOADING"),
 			[url, target](IGuiLoadingHandler*)
@@ -280,43 +300,38 @@ std::string TileArtScrape::mediaDir(const std::string& systemName)
 }
 
 // The first file of the game with one of the suffixes, in the order given
-static std::string findPicture(const std::string& systemName, const std::string& gamePath, const std::vector<std::string>& suffixes)
+static std::string findPicture(const std::string& prefix, const std::vector<std::string>& suffixes)
 {
-	const std::string dir = TileArtScrape::mediaDir(systemName);
-	if (!Utils::FileSystem::isDirectory(dir))
-		return "";
-
-	const std::string stem = Utils::FileSystem::getStem(gamePath);
-	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
-	std::vector<std::string> files(list.begin(), list.end());
-	std::sort(files.begin(), files.end());
-
 	for (const std::string& suffix : suffixes)
-		for (const std::string& file : files)
-			if (Utils::FileSystem::getStem(file) == stem + "_" + suffix && Utils::FileSystem::isImage(file))
-				return file;
+		for (const std::string& file : pictures(prefix, [&suffix](const std::string& kind) { return kind == suffix; }))
+			return file;
+
+	return "";
+}
+
+static std::string findKind(const std::string& prefix, const std::string& kind)
+{
+	if (kind == "icon")
+		return findPicture(prefix, { "icon" });
+
+	if (kind == "banner")
+		return findPicture(prefix, { "banner", "hero" });
+
+	// what the scrapers of games leave: a screenshot, the physical media (the cartridge, the disc) and the hero
+	if (kind == "screenshot" || kind == "media" || kind == "hero")
+		return findPicture(prefix, { kind });
 
 	return "";
 }
 
 std::string TileArtScrape::picturePath(FileData* game, const std::string& kind)
 {
-	return game == nullptr ? "" : picturePath(game->getSystemName(), game->getPath(), kind);
+	return game == nullptr ? "" : findKind(MediaLibrary::prefix(game), kind);
 }
 
 std::string TileArtScrape::picturePath(const std::string& systemName, const std::string& gamePath, const std::string& kind)
 {
-	if (kind == "icon")
-		return findPicture(systemName, gamePath, { "icon" });
-
-	if (kind == "banner")
-		return findPicture(systemName, gamePath, { "banner", "hero" });
-
-	// what the scrapers of games leave: a screenshot, the physical media (the cartridge, the disc) and the hero
-	if (kind == "screenshot" || kind == "media" || kind == "hero")
-		return findPicture(systemName, gamePath, { kind });
-
-	return "";
+	return findKind(MediaLibrary::prefix(systemName, gamePath), kind);
 }
 
 std::string TileArtScrape::currentMedia(FileData* game, MetaDataId id)
@@ -325,113 +340,49 @@ std::string TileArtScrape::currentMedia(FileData* game, MetaDataId id)
 	return kind.empty() ? game->getMetadata(id) : picturePath(game, kind);
 }
 
-// The picture of the person for the tile: <name>_image-<when>, so that a new one is not taken for the one that was read before
-static const std::string OWN_PICTURE = "image-";
-
-static void removeOwnPicture(const std::string& dir, const std::string& stem, const std::string& except = "")
-{
-	for (const std::string& file : Utils::FileSystem::getDirContent(dir))
-		if (file != except && Utils::String::startsWith(Utils::FileSystem::getStem(file), stem + "_" + OWN_PICTURE))
-			Utils::FileSystem::removeFile(file);
-}
-
 // Where a picture that comes from "source" goes in the media of a game, with what its name says of it
 static std::string copyPicture(FileData* game, const std::string& suffix, const std::string& source)
 {
-	const std::string dir = TileArtScrape::mediaDir(game->getSystemName());
-	const std::string target = dir + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + suffix + Utils::FileSystem::getLowerExtension(source);
+	const std::string target = MediaLibrary::prefix(game) + suffix + Utils::FileSystem::getLowerExtension(source);
 
-	Utils::FileSystem::createDirectory(dir);
+	Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(target));
 	return target == source || Utils::FileSystem::copyFile(source, target) ? target : "";
 }
 
 std::string TileArtScrape::savePicture(FileData* game, const std::string& source)
 {
 	const std::string saved = copyPicture(game, OWN_PICTURE + std::to_string(time(nullptr)), source);
-	if (!saved.empty())
-		removeOwnPicture(Utils::FileSystem::getParent(saved), Utils::FileSystem::getStem(game->getPath()), saved);
+	if (!saved.empty()) // (the one that was there goes)
+		for (const std::string& file : pictures(MediaLibrary::prefix(game), [](const std::string& kind) { return Utils::String::startsWith(kind, OWN_PICTURE); }))
+			if (file != saved)
+				Utils::FileSystem::removeFile(file);
 
 	return saved;
 }
 
-// The game a file of the media of a system is the picture of (<name>_<kind>), or "" if it is another file
-static std::string pictureOwner(const std::string& file)
-{
-	const std::string name = Utils::FileSystem::getStem(file);
-	const size_t mark = name.rfind('_');
-	if (mark == std::string::npos || !Utils::FileSystem::isImage(file))
-		return "";
-
-	static const std::set<std::string> kinds = { "icon", "banner", "hero", "cover", "screenshot", "media" };
-
-	const std::string kind = name.substr(mark + 1);
-	if (kinds.count(kind) == 0 && !Utils::String::startsWith(kind, OWN_PICTURE))
-		return "";
-
-	return name.substr(0, mark);
-}
-
-// Deletes the pictures of the games of a system that "unwanted" says so
-static void removePicturesIf(const std::string& systemName, const std::function<bool(const std::string&)>& unwanted)
-{
-	const std::string dir = TileArtScrape::mediaDir(systemName);
-	if (!Utils::FileSystem::isDirectory(dir))
-		return;
-
-	for (const std::string& file : Utils::FileSystem::getDirContent(dir))
-	{
-		const std::string owner = pictureOwner(file);
-		if (!owner.empty() && unwanted(owner))
-			Utils::FileSystem::removeFile(file);
-	}
-}
-
 void TileArtScrape::removePictures(FileData* game)
 {
-	if (game == nullptr)
-		return;
-
-	// other names that start the same ("App" and "App_2") are not touched
-	const std::string stem = Utils::FileSystem::getStem(game->getPath());
-	removePicturesIf(game->getSystemName(), [stem](const std::string& owner) { return owner == stem; });
-}
-
-void TileArtScrape::removeOrphans(const std::string& systemName, const std::set<std::string>& games)
-{
-	removePicturesIf(systemName, [&games](const std::string& owner) { return games.count(owner) == 0; });
+	if (game != nullptr)
+		MediaLibrary::removeFiles(pictures(MediaLibrary::prefix(game), isOwnKind));
 }
 
 std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 {
-	std::vector<Picture> pictures;
+	std::vector<Picture> ret;
 	if (game == nullptr)
-		return pictures;
+		return ret;
 
-	const std::string dir = mediaDir(game->getSystemName());
-	if (!Utils::FileSystem::isDirectory(dir))
-		return pictures;
+	const std::string prefix = MediaLibrary::prefix(game);
 
-	const std::string prefix = Utils::FileSystem::getStem(game->getPath()) + "_";
-	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
-	std::vector<std::string> files(list.begin(), list.end());
-	std::sort(files.begin(), files.end());
-
-	for (const std::string& file : files)
+	// (the pictures of the scrapers of games are not for the tiles)
+	for (const std::string& file : ::pictures(prefix, [](const std::string& kind) { return isOwnKind(kind) && kind != "screenshot" && kind != "media"; }))
 	{
-		const std::string stem = Utils::FileSystem::getStem(file);
-		if (stem.compare(0, prefix.size(), prefix) != 0 || !Utils::FileSystem::isImage(file))
-			continue;
-
-		// (the pictures of the scrapers of games are not for the tiles)
-		const std::string suffix = stem.substr(prefix.size());
-		if (suffix == "screenshot" || suffix == "media")
-			continue;
-
-		const bool own = Utils::String::startsWith(suffix, OWN_PICTURE);
-		pictures.push_back({ own ? _("YOUR PICTURE") : Utils::String::toUpper(suffix) + " (STEAMGRIDDB)", file });
+		const std::string kind = kindOf(file, prefix);
+		const bool own = Utils::String::startsWith(kind, OWN_PICTURE);
+		ret.push_back({ own ? _("YOUR PICTURE") : Utils::String::toUpper(kind) + " (STEAMGRIDDB)", file });
 	}
 
-	return pictures;
+	return ret;
 }
 
 void TileArtScrape::start(Window* window, FileData* game, const std::function<void(const std::string& path)>& onSaved, const std::string& only)
@@ -516,13 +467,9 @@ namespace
 			return "";
 
 		// whatever else there was for it (another extension, or a hero downloaded for the tiles)
-		const std::string stem = Utils::FileSystem::getStem(target);
-		for (const std::string& file : Utils::FileSystem::getDirContent(Utils::FileSystem::getParent(target)))
-		{
-			const std::string name = Utils::FileSystem::getStem(file);
-			if (file != target && Utils::FileSystem::isImage(file) && (name == stem || (kind == "banner" && name == Utils::FileSystem::getStem(app->getPath()) + "_hero")))
+		for (const std::string& file : pictures(MediaLibrary::prefix(app), [&kind](const std::string& name) { return name == kind || (kind == "banner" && name == "hero"); }))
+			if (file != target)
 				Utils::FileSystem::removeFile(file);
-		}
 
 		return target;
 	}

@@ -1,4 +1,6 @@
 #include "FileData.h"
+
+#include "MediaLibrary.h"
 #ifdef __ANDROID__
 #include "AndroidApps.h"
 #include "AndroidEmulators.h"
@@ -1280,7 +1282,7 @@ void FileData::deleteGameFiles()
 
 		const std::string media = TileArtScrape::currentMedia(this, mdd.id);
 		if (Utils::FileSystem::exists(media) && !Utils::FileSystem::isDirectory(media))
-			Utils::FileSystem::removeFile(media);
+			MediaLibrary::removeFiles({ media });
 	}
 
 	if (Utils::FileSystem::isDirectory(path))

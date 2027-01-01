@@ -409,6 +409,7 @@ void Settings::setDefaults()
 	mBoolMap["FavoritesFirst"] = false;
 
 	mBoolMap["LocalArt"] = false;
+	mBoolMap["OwnLibrary"] = true; // (see MediaLibrary)
 	mBoolMap["WebServices"] = false;
 
 	// Audio out device for volume control

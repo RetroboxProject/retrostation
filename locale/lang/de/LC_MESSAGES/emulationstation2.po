@@ -6153,3 +6153,15 @@ msgstr "Das Frontend bleibt hinter einem Spiel geöffnet, und die Ein/Aus-Taste 
 
 msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
 msgstr "SCHALTE DEN DIENST VON RETROSTATION IN DEN BEDIENUNGSHILFEN EIN"
+
+msgid "LIBRARY IN THE FRONTEND FOLDER"
+msgstr "BIBLIOTHEK IM FRONTEND-ORDNER"
+
+msgid "Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"
+msgstr "Spielelisten und Medien der Spiele liegen im Ordner media. Aus: neben den Spielen, wie bei Batocera. Nichts wird verschoben"
+
+msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
+msgstr "MEDIENDATEIEN NEBEN DEN SPIELEN, DIE GELÖSCHT WERDEN:"
+
+msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr "MEDIENDATEIEN IM FRONTEND-ORDNER, DIE GELÖSCHT WERDEN:"

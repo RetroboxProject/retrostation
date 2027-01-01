@@ -8,6 +8,7 @@
 #include "ImageIO.h"
 #include "Library.h"
 #include "LocaleES.h"
+#include "MediaLibrary.h"
 #include "Log.h"
 #include "MetaData.h"
 #include "Paths.h"
@@ -513,14 +514,15 @@ namespace AndroidApps
 		const std::string icon = AppsView::iconOf(app);
 		if (!icon.empty() && Utils::FileSystem::exists(icon))
 		{
-			Utils::FileSystem::createDirectory(directory + "/images");
-			const std::string copy = directory + "/images/" + stem + Utils::FileSystem::getExtension(icon);
+			const std::string copy = (MediaLibrary::own() ? MediaLibrary::prefix(MARKED_SYSTEM, directory + "/" + fileName) + "image" :
+				directory + "/images/" + stem) + Utils::FileSystem::getExtension(icon);
+			Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(copy));
 			if (Utils::FileSystem::copyFile(icon, copy))
 				image = copy;
 		}
 
 		// its entry in the gamelist, written here: the games are loaded again after, and read it
-		const std::string listFile = directory + "/gamelist.xml";
+		const std::string listFile = MediaLibrary::gamelistPath(MARKED_SYSTEM, directory, true);
 		pugi::xml_document doc;
 		doc.load_file(listFile.c_str());
 
@@ -542,7 +544,7 @@ namespace AndroidApps
 		entry.append_child("name").text().set(app->getName().c_str());
 		if (app->getHidden()) // (from now on the game is what is hidden or not)
 			entry.append_child("hidden").text().set("true");
-		if (!image.empty())
+		if (!image.empty() && !MediaLibrary::own()) // (the own library finds it)
 		{
 			entry.append_child("image").text().set(image.c_str());
 			entry.append_child("thumbnail").text().set(image.c_str());

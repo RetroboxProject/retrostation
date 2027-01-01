@@ -20,6 +20,7 @@
 #include "HttpReq.h"
 #include "LocaleES.h"
 #include "Log.h"
+#include "MediaLibrary.h"
 #include "scrapers/Scraper.h"
 #include "views/ViewController.h"
 #include "views/gamelist/IGameListView.h"
@@ -844,14 +845,9 @@ namespace Romm
 			std::string ext = Utils::FileSystem::getExtension(cached);
 			std::string target = Scraper::getSaveAsPath(source, field, ext);
 
-			// A name of its own (<name>-mix, -mixv2, -screenshot...): the ES scraper's would be another media's
+			// A name of its own (mix, mixv2, screenshot...): the ES scraper's would be another media's
 			if (m.saveSuffix[0] != '\0')
-			{
-				std::string stem = target.substr(0, target.size() - ext.size());
-				size_t dash = stem.rfind('-');
-				if (dash != std::string::npos)
-					target = stem.substr(0, dash) + "-" + m.saveSuffix + ext;
-			}
+				target = MediaLibrary::prefix(source) + m.saveSuffix + ext;
 
 			Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(target));
 

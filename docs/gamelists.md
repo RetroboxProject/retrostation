@@ -2,8 +2,26 @@
 
 ## `gamelist.xml`
 
-What is known of the games of a system: name, description, pictures... It is in the folder of its games
-(`<games>/gamelist.xml`), else in `.emulationstation/gamelists/<system>/gamelist.xml`.
+What is known of the games of a system: name, description, pictures... It is kept with their media in the folder of
+the frontend (`~/.local/share/retrobox/frontend` with Retrobox, `~/.local/share/retrostation` without it, and the data
+folder on Android):
+
+```
+media/<system>/gamelist.xml
+media/<system>/<folders of the game>/<name of the game>/<kind>.<extension>
+```
+
+The media are found by their folder and their name, so the gamelist does not name them. The kinds are `image`, `thumb`,
+`marquee`, `video`, `fanart`, `boxback`, `box`, `wheel`, `mix`, `titleshot`, `manual`, `magazine`, `map`, `cartridge`,
+`bezel`, `icon`, `screenshot`, `media` and `hero`.
+
+The systems of `<hardware>system</hardware>`, which are no games (the emulators, the screenshots...), keep what they
+bring in their folder.
+
+Without *Developer options > Library in the frontend folder* it is kept as Batocera does: `gamelist.xml` in the folder
+of the games (else in `.emulationstation/gamelists/<system>/gamelist.xml`), which names the media, and these in
+`images`, `videos`, `manuals` and `magazines` under it, as `<name of the game>-<kind>.<extension>`. Nothing is moved when
+the option changes.
 
 Nobody has to write it: *Game settings > Scraper* fills it, and the options of a game have *Edit metadata*.
 This is for the programs that read or make it.
@@ -20,7 +38,7 @@ This is for the programs that read or make it.
 </gameList>
 ```
 
-- The paths can be absolute, start with `./` (the folder of the games) or with `~/`.
+- The paths can be absolute, start with `./` (the folder of the games, which the example uses) or with `~/`.
 - A `<folder>` is described as a `<game>`, and it is only used if there are games in it.
 - What has its default value is not written.
 - The games of the list whose file is gone are kept.

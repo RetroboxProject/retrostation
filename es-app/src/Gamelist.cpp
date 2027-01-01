@@ -11,7 +11,7 @@
 #include "Genres.h"
 #include "Paths.h"
 #include "utils/ThreadPool.h"
-#include "scrapers/TileArtScrape.h"
+#include "MediaLibrary.h"
 
 #ifdef WIN32
 #include <Windows.h>
@@ -662,7 +662,8 @@ void cleanupGamelist(SystemData* system)
 		gameNames.insert(file->getDisplayName());
 	}
 
-	TileArtScrape::removeOrphans(system->getName(), gameNames);
+	MediaLibrary::removeFiles(MediaLibrary::otherSide(system));
+	MediaLibrary::removeOrphans(system);
 
 	std::string xmlReadPath = system->getGamelistPath(false);
 	if (!Utils::FileSystem::exists(xmlReadPath))
@@ -745,7 +746,7 @@ void cleanupGamelist(SystemData* system)
 				case MetaDataId::Cartridge: suffix = "cartridge"; break;
 				}
 
-				if (!suffix.empty())
+				if (!suffix.empty() && !MediaLibrary::own(system)) // (the own library finds them by its folders)
 				{					
 					std::string mediaPath;
 					for (const std::string& name : { file->second->getDisplayName(), Utils::FileSystem::getStem(file->second->getPath()) })
@@ -834,19 +835,7 @@ void cleanupGamelist(SystemData* system)
 		if (dirFile.empty())
 			continue;
 
-		if (Utils::FileSystem::isDirectory(dirFile))
-			continue;
-
-		std::string parent = Utils::String::toLower(Utils::FileSystem::getFileName(Utils::FileSystem::getParent(dirFile)));
-		if (parent != "images" && parent != "videos" && parent != "manuals" && parent != "magazines" && parent != "downloaded_images" && parent != "downloaded_videos")
-			continue;
-
-		if (Utils::FileSystem::getParent(Utils::FileSystem::getParent(dirFile)) != system->getStartPath())
-			if (Utils::FileSystem::getFileName(Utils::FileSystem::getParent(Utils::FileSystem::getParent(dirFile))) != "media")
-				continue;
-
-		std::string ext = Utils::FileSystem::getLowerExtension(dirFile);
-		if (ext == ".txt" || ext == ".xml" || ext == ".old")
+		if (!MediaLibrary::isRomMedia(dirFile, system->getStartPath()))
 			continue;
 
 		// A file named after a game that is there is kept, whether its entry says so or not: "<game>" or "<game>-<kind>"

@@ -1,5 +1,7 @@
 #include "MetaData.h"
 
+#include "MediaLibrary.h"
+
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "Log.h"
@@ -331,6 +333,9 @@ void MetaDataList::appendToXML(pugi::xml_node& parent, bool ignoreDefaults, cons
 			std::string value = mValues[idx]; // mapIter->second;
 			if (mddIter->type == MD_PATH)
 			{
+				if (!fullPaths && MediaLibrary::isImplicit(Utils::FileSystem::resolveRelativePath(value, relativeTo, true), mddIter->id))
+					continue;
+
 				if (fullPaths && mRelativeTo != nullptr)
 					value = Utils::FileSystem::resolveRelativePath(value, mRelativeTo->getStartPath(), true);
 				else

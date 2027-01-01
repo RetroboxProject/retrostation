@@ -1,5 +1,6 @@
 #include "scrapers/Scraper.h"
 
+#include "MediaLibrary.h"
 #include "FileData.h"
 #include "ArcadeDBJSONScraper.h"
 #include "GamesDBJSONScraper.h"
@@ -641,46 +642,10 @@ bool resizeImage(const std::string& path, int maxWidth, int maxHeight)
 
 std::string Scraper::getSaveAsPath(FileData* game, const MetaDataId metadataId, const std::string& extension)
 {
-	std::string suffix = "image";
-	std::string folder = "images";
+	const std::string folder = metadataId == MetaDataId::Video ? "videos" :
+		metadataId == MetaDataId::Manual ? "manuals" : metadataId == MetaDataId::Magazine ? "magazines" : "images";
 
-	switch (metadataId)
-	{
-	case MetaDataId::Thumbnail: suffix = "thumb"; break;
-	case MetaDataId::Marquee: suffix = "marquee"; break;
-	case MetaDataId::Video: suffix = "video"; folder = "videos"; break;
-	case MetaDataId::FanArt: suffix = "fanart"; break;
-	case MetaDataId::BoxBack: suffix = "boxback"; break;
-	case MetaDataId::BoxArt: suffix = "box"; break;
-	case MetaDataId::Wheel: suffix = "wheel"; break;
-	case MetaDataId::TitleShot: suffix = "titleshot"; break;
-	case MetaDataId::Manual: suffix = "manual"; folder = "manuals";  break;
-	case MetaDataId::Magazine: suffix = "magazine"; folder = "magazines"; break;
-	case MetaDataId::Map: suffix = "map"; break;
-	case MetaDataId::Cartridge: suffix = "cartridge"; break;
-	case MetaDataId::Bezel: suffix = "bezel"; break;
-	}
-
-	// What the frontend keeps in its own media folder: ~/.local/share/retrobox/frontend/media/<system>/<game>_<kind>
-	const std::string kind = frontendMediaKind(metadataId);
-	if (!kind.empty())
-	{
-		const std::string folder = TileArtScrape::mediaDir(game->getSystemName());
-		Utils::FileSystem::createDirectory(folder);
-
-		return folder + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + kind + extension;
-	}
-
-	auto system = game->getSourceFileData()->getSystem();
-
-	const std::string subdirectory = system->getName();
-	const std::string name = Utils::FileSystem::getStem(game->getPath()) + "-" + suffix;
-
-	std::string path = system->getRootFolder()->getPath() + "/" + folder + "/";
-
-	if(!Utils::FileSystem::exists(path))
-		Utils::FileSystem::createDirectory(path);
-
-	path += name + extension;
+	const std::string path = MediaLibrary::prefix(game, folder) + mediaFileName(metadataId) + extension;
+	Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(path));
 	return path;
 }

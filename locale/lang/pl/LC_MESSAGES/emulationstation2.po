@@ -6442,3 +6442,15 @@ msgstr "Frontend pozostaje otwarty za grą, a przycisk zasilania w docku pokazuj
 
 msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
 msgstr "WŁĄCZ USŁUGĘ RETROSTATION W UŁATWIENIACH DOSTĘPU"
+
+msgid "LIBRARY IN THE FRONTEND FOLDER"
+msgstr "BIBLIOTEKA W FOLDERZE FRONTENDU"
+
+msgid "Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"
+msgstr "Listy gier i ich multimedia są w folderze media. Wyłączone: obok gier, jak w Batocera. Nic nie jest przenoszone"
+
+msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
+msgstr "PLIKI MULTIMEDIALNE OBOK GIER, KTÓRE ZOSTANĄ USUNIĘTE:"
+
+msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr "PLIKI MULTIMEDIALNE W FOLDERZE FRONTENDU, KTÓRE ZOSTANĄ USUNIĘTE:"

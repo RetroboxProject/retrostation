@@ -7148,3 +7148,15 @@ msgstr "Фронтенд остаётся открытым за игрой, а �
 
 msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
 msgstr "ВКЛЮЧИ СЛУЖБУ RETROSTATION В СПЕЦИАЛЬНЫХ ВОЗМОЖНОСТЯХ"
+
+msgid "LIBRARY IN THE FRONTEND FOLDER"
+msgstr "БИБЛИОТЕКА В ПАПКЕ ОБОЛОЧКИ"
+
+msgid "Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"
+msgstr "Списки и медиафайлы игр лежат в папке media. Выключено: рядом с играми, как в Batocera. Ничего не перемещается"
+
+msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
+msgstr "МЕДИАФАЙЛЫ РЯДОМ С ИГРАМИ, КОТОРЫЕ БУДУТ УДАЛЕНЫ:"
+
+msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr "МЕДИАФАЙЛЫ В ПАПКЕ ОБОЛОЧКИ, КОТОРЫЕ БУДУТ УДАЛЕНЫ:"

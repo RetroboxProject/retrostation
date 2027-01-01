@@ -6461,3 +6461,15 @@ msgstr "Frontend-a irekita geratzen da joko baten atzean, eta dock-eko itzaltze-
 
 msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
 msgstr "AKTIBATU RETROSTATIONEN ZERBITZUA IRISGARRITASUNEAN"
+
+msgid "LIBRARY IN THE FRONTEND FOLDER"
+msgstr "LIBURUTEGIA FRONTENDAREN KARPETAN"
+
+msgid "Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"
+msgstr "Jokoen zerrendak eta multimedia media karpetan daude. Desgaituta: jokoen ondoan, Batoceran bezala. Ez da ezer mugitzen"
+
+msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
+msgstr "EZABATUKO DIREN JOKOEN ONDOKO MULTIMEDIA FITXATEGIAK:"
+
+msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr "EZABATUKO DIREN FRONTENDAREN KARPETAKO MULTIMEDIA FITXATEGIAK:"

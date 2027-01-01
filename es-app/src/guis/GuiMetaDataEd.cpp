@@ -24,6 +24,7 @@
 #include "SystemData.h"
 #include "Window.h"
 #include "LocaleES.h"
+#include "MediaLibrary.h"
 #include "Gamelist.h"
 #include "components/OptionListComponent.h"
 #include "ApiSystem.h"
@@ -414,6 +415,14 @@ bool GuiMetaDataEd::save()
 
 				if (Utils::FileSystem::copyFile(sourceFile, destFile))
 					val = destFile;
+			}
+
+			// a file that is found by its name would come back: it goes when the game has no longer that one
+			if (mMetaData->getType(key) == MD_PATH)
+			{
+				const std::string old = mMetaData->get(key);
+				if (MediaLibrary::isImplicit(old, mMetaData->getId(key)) && old != Utils::FileSystem::resolveRelativePath(val, mMetaData->getRelativeRootPath(), true))
+					Utils::FileSystem::removeFile(old);
 			}
 
 			mMetaData->set(key, val);

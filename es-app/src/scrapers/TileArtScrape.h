@@ -3,7 +3,6 @@
 #define ES_APP_SCRAPERS_TILE_ART_SCRAPE_H
 
 #include <functional>
-#include <set>
 #include <string>
 #include <vector>
 
@@ -12,9 +11,9 @@
 class FileData;
 class Window;
 
-// The pictures of the tiles of Home that come from SteamGridDB (scraped on demand) or from a file, kept in
-// ~/.local/share/retrobox/frontend/media/<system>/<name of the game>_<icon|hero|cover|image-...>.<extension>,
-// and offered again (with what the game has scraped) the next time a picture is chosen for a tile.
+// The pictures of the tiles of Home that come from SteamGridDB (scraped on demand) or from a file, kept with the media
+// of the game (see MediaLibrary) as <icon|banner|cover|custom...>, and offered again (with what the game has scraped)
+// the next time a picture is chosen for a tile.
 namespace TileArtScrape
 {
 	struct Picture
@@ -23,7 +22,7 @@ namespace TileArtScrape
 		std::string path;
 	};
 
-	// Where the media of a system are kept (what was in "pictures" before is moved here)
+	// The media folder of the frontend for a system
 	std::string mediaDir(const std::string& systemName);
 
 	// The file of a kind of picture of a game ("icon" or "banner", a banner may be a hero; "screenshot", "media" or
@@ -34,11 +33,8 @@ namespace TileArtScrape
 	// The file a game has for a resource of the scrapers, be it in its gamelist or in the media folder
 	std::string currentMedia(FileData* game, MetaDataId id);
 
-	// Deletes the pictures of a game that are in the media folder (an app that is deleted leaves none)
+	// Deletes the pictures of a game that are not in its gamelist (an app that is deleted leaves none)
 	void removePictures(FileData* game);
-
-	// Deletes the pictures of the games of a system that are not among "games" (names of their files)
-	void removeOrphans(const std::string& systemName, const std::set<std::string>& games);
 
 	// The pictures already downloaded for a game
 	std::vector<Picture> savedPictures(FileData* game);

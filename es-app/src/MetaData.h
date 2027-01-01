@@ -90,10 +90,37 @@ enum MetaDataId
 	MetaDataIdCount
 };
 
-// The end of the name of the files of the media that are in the folder of the frontend; "" for those of the gamelist
+// What the name of the file of a kind of media says (see MediaLibrary)
+inline const char* mediaFileName(MetaDataId id)
+{
+	switch (id)
+	{
+	case Thumbnail: return "thumb";
+	case Marquee: return "marquee";
+	case Video: return "video";
+	case FanArt: return "fanart";
+	case BoxBack: return "boxback";
+	case BoxArt: return "box";
+	case Wheel: return "wheel";
+	case Mix: return "mix";
+	case TitleShot: return "titleshot";
+	case Manual: return "manual";
+	case Magazine: return "magazine";
+	case Map: return "map";
+	case Cartridge: return "cartridge";
+	case Bezel: return "bezel";
+	case Icon: return "icon";
+	case FrontScreenshot: return "screenshot";
+	case FrontMedia: return "media";
+	case FrontHero: return "hero";
+	default: return "image";
+	}
+}
+
+// That name for the media that are never in the gamelist, whatever the library is; "" for the others
 inline const char* frontendMediaKind(MetaDataId id)
 {
-	return id == FrontScreenshot ? "screenshot" : id == FrontMedia ? "media" : id == FrontHero ? "hero" : id == Icon ? "icon" : "";
+	return id == FrontScreenshot || id == FrontMedia || id == FrontHero || id == Icon ? mediaFileName(id) : "";
 }
 
 namespace MetaDataImportType

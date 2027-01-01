@@ -13,6 +13,7 @@
 #include "FileFilterIndex.h"
 #include "FileSorts.h"
 #include "Gamelist.h"
+#include "MediaLibrary.h"
 #include "Log.h"
 #include "utils/Platform.h"
 #include "Settings.h"
@@ -159,6 +160,8 @@ SystemData::SystemData(const SystemMetadata& meta, SystemEnvironmentData* envDat
 
 			parseGamelist(this, fileMap);
 		}
+
+		MediaLibrary::load(this, fileMap);
 
 		// ParseGamelistOnly mode : the disk is not scanned, add RomM games once gamelist.xml is known
 		if (Settings::ParseGamelistOnly() && Romm::RommCatalog::isActive())
@@ -1332,20 +1335,7 @@ SystemData* SystemData::getPrev() const
 
 std::string SystemData::getGamelistPath(bool forWrite) const
 {
-	std::string filePath;
-
-	filePath = mRootFolder->getPath() + "/gamelist.xml";
-	if(Utils::FileSystem::exists(filePath))
-		return filePath;
-
-	std::string localPath = Paths::getUserEmulationStationPath() + "/gamelists/" + mMetadata.name + "/gamelist.xml";
-	if (Utils::FileSystem::exists(localPath))
-		return localPath;
-
-	if (forWrite)
-		Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(filePath));
-	
-	return filePath;
+	return MediaLibrary::gamelistPath(mMetadata.name, mRootFolder->getPath(), forWrite, this);
 }
 
 std::string SystemData::getThemePath() const

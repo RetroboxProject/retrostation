@@ -758,10 +758,13 @@ void GuiMenu::openDeveloperSettings()
 	addDeveloperOptimizationSettings(s);
 
 	// everything that is experimental goes here
+	s->addGroup(_("EXPERIMENTAL"));
+	auto library = s->addSwitch(_("LIBRARY IN THE FRONTEND FOLDER"), _("Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"), "OwnLibrary", true, nullptr);
+	library->setOnChangedCallback([window] { askForReboot(window); });
+
 #ifdef __ANDROID__
 	if (!Settings::getInstance()->getBool("AndroidRootMode")) // (it does it, and closes the games too)
 	{
-		s->addGroup(_("EXPERIMENTAL"));
 		auto detect = s->addSwitch(_("DETECT THE OPEN GAME"), _("Home shows the game that is open, to go back to it. It needs the permission to see what is open"), "AndroidDetectOpenGame", true, [] { HomeView::invalidate(true); });
 		detect->setOnChangedCallback([window, state = detect.get()]
 		{

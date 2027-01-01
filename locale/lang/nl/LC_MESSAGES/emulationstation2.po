@@ -6143,3 +6143,15 @@ msgstr "De frontend blijft open achter een spel, en de aan/uit-knop van het dock
 
 msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
 msgstr "ZET DE DIENST VAN RETROSTATION AAN BIJ TOEGANKELIJKHEID"
+
+msgid "LIBRARY IN THE FRONTEND FOLDER"
+msgstr "BIBLIOTHEEK IN DE FRONTEND-MAP"
+
+msgid "Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"
+msgstr "Spellijsten en media van de spellen staan in de map media. Uit: naast de spellen, zoals Batocera. Er wordt niets verplaatst"
+
+msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
+msgstr "MEDIABESTANDEN NAAST DE SPELLEN DIE WORDEN VERWIJDERD:"
+
+msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr "MEDIABESTANDEN IN DE FRONTEND-MAP DIE WORDEN VERWIJDERD:"

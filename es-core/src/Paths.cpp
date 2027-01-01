@@ -31,15 +31,15 @@ Paths::Paths()
 	mUserEmulationStationPath = Utils::FileSystem::getCanonicalPath(getHomePath() + "/.emulationstation");
 	mRootPath = Utils::FileSystem::getParent(getHomePath());
 
-	mDataPath = getHomePath() + "/.local/share/retrobox";
-	mFrontendPath = mDataPath + "/frontend";
+	// (Retrobox starts the frontend with a home of its own, for its settings: the data are in the one of the person)
+	const char* userHome = isRetrobox() ? getenv("HOME") : nullptr;
+	mDataPath = (userHome != nullptr ? std::string(userHome) : getHomePath()) + "/.local/share/" + getFolderName();
 
 #ifdef __ANDROID__
 	// (Android keeps the frontend in its folder of the storage of the device, which comes with --root (see Storage.kt):
 	// what it makes for itself and the consoles of config/ hang directly from it, with no other name in between. Until
 	// that one arrives, this one, which is in the private storage of the app)
 	mDataPath = getHomePath();
-	mFrontendPath = mDataPath;
 #endif
 	mLogPath = mUserEmulationStationPath;
 	mThemesPath = mUserEmulationStationPath + "/themes";
@@ -96,6 +96,13 @@ Paths::Paths()
 #endif
 */
 	loadCustomConfiguration(true); // Load paths overrides from emulationstation.ini file
+
+	// (the frontend has a folder of its own among the data that it shares with the rest of Retrobox)
+	mFrontendPath = mDataPath;
+#ifndef __ANDROID__
+	if (isRetrobox())
+		mFrontendPath += "/frontend";
+#endif
 }
 
 void Paths::loadCustomConfiguration(bool overridesOnly)
@@ -113,6 +120,7 @@ void Paths::loadCustomConfiguration(bool overridesOnly)
 	{
 		// Folders
 		{ "root", &mRootPath },
+		{ "userdata", &mDataPath },
 		{ "log", &mLogPath },
 		{ "screenshots", &mScreenShotsPath },
 		{ "saves", &mSaveStatesPath },
@@ -286,10 +294,26 @@ void Paths::loadCustomConfiguration(bool overridesOnly)
 	}
 }
 
+bool Paths::isRetrobox()
+{
+#ifdef __ANDROID__
+	return false;
+#else
+	// Retrobox exports its folder, and installs to /opt/retrobox by default
+	const char* root = getenv("RETROBOX_ROOTDIR");
+	return (root != nullptr && *root != '\0') || Utils::FileSystem::exists("/opt/retrobox/bin");
+#endif
+}
+
+std::string Paths::getFolderName()
+{
+	return isRetrobox() ? "retrobox" : "retrostation";
+}
+
 std::string Paths::getSystemConfigPath()
 {
 	const char* path = getenv("RETROBOX_SYSCONFDIR");
-	return path != nullptr ? path : "/etc/retrobox";
+	return path != nullptr ? path : "/etc/" + getFolderName();
 }
 
 std::vector<std::string> Paths::getConfigFiles(const std::string& path)

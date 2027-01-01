@@ -1,6 +1,7 @@
 #include "tasks/TaskProcess.h"
 
 #include "Log.h"
+#include "Paths.h"
 #include "Window.h"
 #include "utils/FileSystemUtil.h"
 
@@ -88,7 +89,7 @@ std::string TaskProcess::logPath(const std::string& name)
 	if (state.empty())
 	{
 		const std::string base = environment("XDG_STATE_HOME");
-		state = (base.empty() ? environment("HOME") + "/.local/state" : base) + "/retrobox";
+		state = (base.empty() ? environment("HOME") + "/.local/state" : base) + "/" + Paths::getFolderName();
 	}
 	return state + "/logs/" + name + ".log";
 }

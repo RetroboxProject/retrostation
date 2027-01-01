@@ -14,6 +14,11 @@ public:
 	// The options of the games
 	static std::string& getGamesConfigPath() { return getInstance()->mGamesConfigPath; }
 
+	// Whether the frontend is the one of Retrobox, and the name of the folders it uses: "retrobox" then, "retrostation"
+	// on its own
+	static bool isRetrobox();
+	static std::string getFolderName();
+
 	// The folder of the configuration for all the users of the computer
 	static std::string getSystemConfigPath();
 
@@ -72,8 +77,8 @@ public:
 	static std::string& getHomePath();
 	static void setHomePath(const std::string& _path);
 
-	// What the user puts in: the wallpapers... It is ~/.local/share/retrobox while no other is set; one that is set has the
-	// themes and the music too
+	// What the user puts in: the wallpapers... It is ~/.local/share/<getFolderName()> while no other is set; one that is set
+	// has the themes and the music too
 	static std::string& getDataPath() { return getInstance()->mDataPath; }
 	static void setDataPath(const std::string& path);
 

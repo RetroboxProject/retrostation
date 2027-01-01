@@ -6125,3 +6125,15 @@ msgstr "O frontend continua aberto atrás de um jogo, e o botão de energia da d
 
 msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
 msgstr "ATIVA O SERVIÇO DO RETROSTATION NA ACESSIBILIDADE"
+
+msgid "LIBRARY IN THE FRONTEND FOLDER"
+msgstr "BIBLIOTECA NA PASTA DO FRONTEND"
+
+msgid "Gamelists and media of the games in the media folder. Off: next to the games, as Batocera does. Nothing is moved"
+msgstr "As listas e os ficheiros multimédia dos jogos ficam na pasta media. Desativado: junto aos jogos, como no Batocera. Nada é movido"
+
+msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
+msgstr "FICHEIROS MULTIMÉDIA JUNTO AOS JOGOS QUE SERÃO APAGADOS:"
+
+msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr "FICHEIROS MULTIMÉDIA DA PASTA DO FRONTEND QUE SERÃO APAGADOS:"

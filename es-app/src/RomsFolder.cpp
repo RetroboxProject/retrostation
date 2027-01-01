@@ -225,16 +225,7 @@ namespace RomsFolder
 {
 	bool available()
 	{
-#ifdef __ANDROID__
-		return true;
-#else
-		// Retrobox exports its folder, and installs to /opt/retrobox by default
-		const char* root = getenv("RETROBOX_ROOTDIR");
-		if (root != nullptr && *root != '\0')
-			return false;
-
-		return !Utils::FileSystem::exists("/opt/retrobox/bin");
-#endif
+		return !Paths::isRetrobox(); // (Retrobox has its own)
 	}
 
 	std::string current()

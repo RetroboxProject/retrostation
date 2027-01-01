@@ -5,6 +5,7 @@
 #include "ApiSystem.h"
 #include "InputManager.h"
 #include "Log.h"
+#include "Paths.h"
 #include "Settings.h"
 #include "SystemData.h"
 #include "Window.h"
@@ -98,9 +99,9 @@ namespace
 
 		const char* xdg = getenv("XDG_RUNTIME_DIR");
 		if (xdg != nullptr && xdg[0] == '/')
-			return std::string(xdg) + "/retrobox";
+			return std::string(xdg) + "/" + Paths::getFolderName();
 
-		return "/tmp/retrobox-" + std::to_string((long)getuid());
+		return "/tmp/" + Paths::getFolderName() + "-" + std::to_string((long)getuid());
 	}
 
 	std::string homeFile()

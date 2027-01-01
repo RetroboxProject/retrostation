@@ -77,6 +77,7 @@
 #include "views/HomeView.h"
 #endif
 #include "Gamelist.h"
+#include "MediaLibrary.h"
 #include "TextToSpeech.h"
 #include "Paths.h"
 #include <set>
@@ -661,7 +662,17 @@ void GuiMenu::openGamesMaintenance()
 			return;
 		}
 
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("Are you sure?"), _("YES"), [&]
+		// what was left by keeping the library the other way goes: it is said before
+		size_t count = 0;
+		for (auto system : SystemData::sSystemVector)
+			count += MediaLibrary::otherSide(system).size();
+
+		std::string question = _("Are you sure?");
+		if (count > 0)
+			question = (MediaLibrary::own() ? _("MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:") : _("MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:")) +
+				" " + std::to_string(count) + "\n\n" + question;
+
+		mWindow->pushGui(new GuiMsgBox(mWindow, question, _("YES"), [&]
 		{
 			int idx = 0;
 			for (auto system : SystemData::sSystemVector)
