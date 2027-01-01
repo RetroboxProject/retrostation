@@ -215,8 +215,9 @@ void ThreadedScraper::processError(int status, const std::string statusString)
 
 void ThreadedScraper::run()
 {
-#ifdef __linux__
-	// Background work: it only takes the processor when nothing else wants it, a game above all (this thread only)
+#if defined(__linux__) && !defined(__ANDROID__)
+	// Background work: it only takes the processor when nothing else wants it, a game above all (this thread only).
+	// Not on Android, which keeps such a thread on a slow core even with nothing else to do
 	const sched_param idle = {};
 	sched_setscheduler(0, SCHED_IDLE, &idle);
 #endif
