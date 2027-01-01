@@ -145,7 +145,10 @@ public:
 	// Returns our best guess at the "real" name for this file (will attempt to perform MAME name translation)
 	virtual std::string& getDisplayName();
 
-	// As above, but also remove parenthesis
+	// Its file says nothing of what it is called (an app, or a game that is one: it has the name of its package)
+	bool isNamedByMetadata();
+
+	// The name it is searched by: as above (or the one of its metadata), without parenthesis
 	std::string getCleanName();
 
 	std::string getlaunchCommand(bool includeControllers = true) { LaunchGameOptions options; return getlaunchCommand(options, includeControllers); };

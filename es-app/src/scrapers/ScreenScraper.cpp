@@ -253,8 +253,11 @@ void ScreenScraperScraper::generateRequests(const ScraperSearchParams& params,
 
 	ScreenScraperRequest::ScreenScraperConfig ssConfig;
 
+	// (a file that says nothing of what it is: its name is searched as one that is typed by hand)
+	const std::string typed = params.nameOverride.empty() && params.game->isNamedByMetadata() ? params.game->getCleanName() : params.nameOverride;
+
 	// FCA Fix for names override not working on Retropie
-	if (params.nameOverride.length() == 0)
+	if (typed.length() == 0)
 	{
 		if (Utils::FileSystem::isDirectory(params.game->getPath()))
 			path = ssConfig.getGameSearchUrl(params.game->getDisplayName());
@@ -305,7 +308,7 @@ void ScreenScraperScraper::generateRequests(const ScraperSearchParams& params,
 	}
 	else
 	{
-		std::string name = Utils::String::replace(params.nameOverride, "_", " ");
+		std::string name = Utils::String::replace(typed, "_", " ");
 		name = Utils::String::replace(name, "-", " ");		
 
 		path = ssConfig.getGameSearchUrl(name, true);

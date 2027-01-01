@@ -63,7 +63,8 @@ std::string TokenScraper::searchName(const ScraperSearchParams& params)
 	if (!params.nameOverride.empty())
 		return params.nameOverride;
 
-	return Utils::String::removeParenthesis(Utils::FileSystem::getStem(params.game->getPath()));
+	// (a file that says nothing of what it is, see FileData::isNamedByMetadata)
+	return params.game->isNamedByMetadata() ? params.game->getCleanName() : Utils::String::removeParenthesis(Utils::FileSystem::getStem(params.game->getPath()));
 }
 
 bool TokenScraperRequest::parseResponse(const std::string& response, rapidjson::Document& doc, const char* who)

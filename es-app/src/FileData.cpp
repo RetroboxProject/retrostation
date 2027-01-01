@@ -42,6 +42,7 @@
 #include "guis/GuiMsgBox.h"
 #include "Paths.h"
 #include "views/gamelist/GameNameFormatter.h"
+#include "views/AppsView.h"
 #include "views/ViewController.h"
 #include "watchers/WatchersManager.h"
 #ifdef BATOCERA
@@ -222,9 +223,15 @@ std::string& FileData::getDisplayName()
 	return *mDisplayName;
 }
 
+bool FileData::isNamedByMetadata()
+{
+	FileData* source = getSourceFileData();
+	return AppsView::isApp(source) || source->getSystem()->hasPlatformId(PlatformIds::GOOGLE_ANDROID);
+}
+
 std::string FileData::getCleanName()
 {
-	return Utils::String::removeParenthesis(getDisplayName());
+	return Utils::String::removeParenthesis(isNamedByMetadata() ? getSourceFileData()->getMetadata().getName() : getDisplayName());
 }
 
 std::string FileData::findLocalArt(const std::string& type, std::vector<std::string> exts)
