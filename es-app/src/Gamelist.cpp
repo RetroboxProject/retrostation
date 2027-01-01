@@ -381,6 +381,17 @@ bool hasDirtyFile(SystemData* system)
 	return false;
 }
 
+// pugixml writes behind the back of the file cache, which may remember that there was no gamelist: it is told
+static void saveGamelist(const pugi::xml_document& doc, const std::string& path, SystemData* system)
+{
+	if (!doc.save_file(WINSTRINGW(path).c_str()))
+		LOG(LogError) << "Error saving gamelist.xml to \"" << path << "\" (for system " << system->getName() << ")!";
+	else
+		clearTemporaryGamelistRecovery(system);
+
+	Utils::FileSystem::FileSystemCache::reset(path);
+}
+
 void updateGamelist(SystemData* system)
 {
 	// We do this by reading the XML again, adding changes and then writing it back,
@@ -481,10 +492,7 @@ void updateGamelist(SystemData* system)
 
 		LOG(LogInfo) << "Added/Updated " << numUpdated << " entities in '" << xmlReadPath << "'";
 
-		if (!doc.save_file(WINSTRINGW(xmlWritePath).c_str()))
-			LOG(LogError) << "Error saving gamelist.xml to \"" << xmlWritePath << "\" (for system " << system->getName() << ")!";
-		else
-			clearTemporaryGamelistRecovery(system);
+		saveGamelist(doc, xmlWritePath, system);
 	}
 	else
 		clearTemporaryGamelistRecovery(system);
@@ -629,10 +637,7 @@ void packGamelist(SystemData* system)
 		Utils::FileSystem::removeFile(oldXml);
 		Utils::FileSystem::copyFile(xmlWritePath, oldXml);
 
-		if (!doc.save_file(WINSTRINGW(xmlWritePath).c_str()))
-			LOG(LogError) << "Error saving gamelist.xml to \"" << xmlWritePath << "\" (for system " << system->getName() << ")!";
-		else
-			clearTemporaryGamelistRecovery(system);
+		saveGamelist(doc, xmlWritePath, system);
 	}
 	else
 		clearTemporaryGamelistRecovery(system);
@@ -859,10 +864,7 @@ void cleanupGamelist(SystemData* system)
 		Utils::FileSystem::removeFile(oldXml);
 		Utils::FileSystem::copyFile(xmlWritePath, oldXml);
 
-		if (!doc.save_file(WINSTRINGW(xmlWritePath).c_str()))
-			LOG(LogError) << "Error saving gamelist.xml to \"" << xmlWritePath << "\" (for system " << system->getName() << ")!";
-		else
-			clearTemporaryGamelistRecovery(system);
+		saveGamelist(doc, xmlWritePath, system);
 	}
 	else
 		clearTemporaryGamelistRecovery(system);
