@@ -104,7 +104,6 @@ class StationActivity : SDLActivity() {
         // log of BLASTBufferQueue): the screen could stay black.
         val screen = windowManager.maximumWindowMetrics.bounds
         mSurface?.holder?.setFixedSize(maxOf(screen.width(), screen.height()), minOf(screen.width(), screen.height()))
-        KeepAliveService.start(this)
         Bridge.attachActivity(this)
         WidgetHost.attach(this)
         MediaGate.start(this)
@@ -114,6 +113,7 @@ class StationActivity : SDLActivity() {
         Log.i(TAG, "onStart #$id")
         super.onStart()
         visible = true
+        KeepAliveService.stop(this)
     }
 
     override fun onResume() {
@@ -190,6 +190,7 @@ class StationActivity : SDLActivity() {
         Log.i(TAG, "onStop #$id")
         super.onStop()
         visible = false
+        if (!isFinishing) KeepAliveService.start(this)
     }
 
     override fun onRestart() {

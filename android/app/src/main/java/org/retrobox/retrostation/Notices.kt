@@ -46,7 +46,6 @@ object Notices {
         val state = pending.remove(id) ?: return
         show(context, TASK, id, NotificationManager.IMPORTANCE_LOW, R.string.tasks_channel,
             builder(context, TASK, plain(state.title), plain(state.text))
-                .setSmallIcon(android.R.drawable.stat_sys_download)
                 .setProgress(100, state.percent, state.percent < 0)
                 .setOnlyAlertOnce(true)
                 .setOngoing(true))
@@ -71,7 +70,6 @@ object Notices {
         val text = plain(message)
         show(context, DONE, System.currentTimeMillis().toInt(), NotificationManager.IMPORTANCE_HIGH, R.string.done_channel,
             builder(context, DONE, context.getString(R.string.app_name), text)
-                .setSmallIcon(android.R.drawable.stat_sys_download_done)
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setAutoCancel(true))
     }
@@ -80,7 +78,6 @@ object Notices {
     fun ask(context: Context, message: String, question: Intent) {
         show(context, QUESTION, 0, NotificationManager.IMPORTANCE_HIGH, R.string.done_channel,
             builder(context, DONE, context.getString(R.string.app_name), message)
-                .setSmallIcon(android.R.drawable.stat_sys_download_done)
                 .setContentIntent(PendingIntent.getActivity(context, 0, question,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
                 .setAutoCancel(true))
@@ -96,6 +93,7 @@ object Notices {
     private fun builder(context: Context, channel: String, title: String, text: String): Notification.Builder {
         val open = Intent(context, LaunchActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(AS_IT_WAS, true)
         return Notification.Builder(context, channel)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(text)
             .setContentIntent(PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE))

@@ -52,12 +52,14 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
   ```
 - **Root mode**, for the devices that have root, knows when a game is open: Home shows it, and it can be resumed or
   closed from there, as in Linux. Without it, a game is started and forgotten.
-- **Power menu**, to turn the device off or restart it from Home. Android calls it an accessibility service.
+- **Power menu**, to turn the device off or restart it from Home. Android calls it an accessibility service. While it is on,
+  Android also keeps Retrostation in memory, so no notification is needed for that.
 
 ## If something fails
 
-- **It starts again when you come back from a game:** Android closed it to have more memory for the game. Its
-  notification is there to avoid it: do not turn it off.
+- **It starts again when you come back from a game:** Android closed it to have more memory for the game. Turn the power
+  menu on (see above) or, without it, leave its *Home screen* notifications allowed: one is shown while another app is in
+  front.
 - **A game does not start:** start the emulator by itself first; most of them ask something the first time.
 - `adb logcat -s RetroStation` shows the log, and
   `adb shell dumpsys activity exit-info org.retrobox.retrostation` why Android closed it.
@@ -120,7 +122,7 @@ is in Kotlin:
 | `IntentLauncher.kt` | Starts apps and emulators |
 | `RomProvider.kt`, `RomDocuments.kt` | Give an emulator access to one game, when it cannot read the folder: as an address, or as a document |
 | `UsageAccess.kt`, `RunningApps.kt`, `RootShell.kt` | When an emulator is in front, and which one is open |
-| `KeepAliveService.kt` | The notification that keeps it in memory |
+| `KeepAliveService.kt` | What keeps it in memory while another app is in front |
 | `Notices.kt` | The notifications of the downloads and the other tasks |
 | `ResourceInstaller.kt` | Unpacks the pictures, sounds and fonts of the APK |
 | `Storage.kt` | The folders of the app: the private one of the settings, and `retrostation` in the storage |

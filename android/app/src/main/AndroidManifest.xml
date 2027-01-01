@@ -29,10 +29,10 @@
     <!-- Bringing it back to the front (its task is moved, see IntentLauncher) -->
     <uses-permission android:name="android.permission.REORDER_TASKS" />
 
-    <!-- Staying there while a game is in front (see KeepAliveService) -->
     <!-- The downloads and the other tasks, as notifications (see Notices) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Staying there while a game is in front (see KeepAliveService) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
