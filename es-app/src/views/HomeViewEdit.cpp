@@ -473,6 +473,13 @@ void HomeView::endEdit()
 	if (mTileMode != TileMode::Edit)
 		return;
 
+	// (a drag that is cut short is not a drop: the tiles go back to where they were)
+	if (mDragTile >= 0)
+	{
+		mDragOverTrash = mDragDropValid = false;
+		endTileDrag();
+	}
+
 	mTileMode = TileMode::None;
 	mLiftTile = mDragTile = mHandle = -1;
 	mPadGrab = false;
