@@ -778,19 +778,6 @@ void GuiMenu::openGamesSettings()
 		});
 	}
 
-#ifdef __ANDROID__
-	if (!Settings::getInstance()->getBool("AndroidRootMode")) // (it does it, and closes the games too)
-	{
-		s->addGroup(_("EXPERIMENTAL"));
-		auto detect = s->addSwitch(_("DETECT THE OPEN GAME"), _("Home shows the game that is open, to go back to it. It needs the permission to see what is open"), "AndroidDetectOpenGame", true, [] { HomeView::invalidate(true); });
-		detect->setOnChangedCallback([window, state = detect.get()]
-		{
-			if (state->getState() && !GuiAndroidSetup::checkDetection(window))
-				state->setState(false);
-		});
-	}
-#endif
-
 	// the rest is what the launcher passes on to the emulators
 	if (!ApiSystem::hasLauncherSettings())
 	{

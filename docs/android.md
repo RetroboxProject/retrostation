@@ -41,8 +41,9 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
   starts), and tells when they end if another app is in front. Without it, or with *Downloads in the notifications of
   Android* off (in the settings of the interface), the progress is drawn on the screen.
 - **Usage access** counts how long you play each game. Without it, what counts is the time that Retrostation is behind.
-- **See what is open** is for *Game settings > Detect the open game*, which is experimental and off: Home shows the game that
-  is open, to go back to it. It does not need root, but Android has no screen to give the permission: connect the device to a
+- **See what is open** is for *Detect the open game*, which is experimental and off: it is in *General settings > Frontend
+  developer options* (they appear after pressing seven times the version in *About*). With it, Home shows the game that is
+  open, to go back to it. It does not need root, but Android has no screen to give the permission: connect the device to a
   computer with adb and run this once (it stays until the app is uninstalled).
   Without root Android does not let a game be closed from here, so there is no way to in the frontend.
 
