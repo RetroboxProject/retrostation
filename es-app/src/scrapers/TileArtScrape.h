@@ -3,6 +3,7 @@
 #define ES_APP_SCRAPERS_TILE_ART_SCRAPE_H
 
 #include <functional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -33,6 +34,9 @@ namespace TileArtScrape
 
 	// Deletes the pictures of a game that are in the media folder (an app that is deleted leaves none)
 	void removePictures(FileData* game);
+
+	// Deletes the pictures of the games of a system that are not among "games" (names of their files)
+	void removeOrphans(const std::string& systemName, const std::set<std::string>& games);
 
 	// The pictures already downloaded for a game
 	std::vector<Picture> savedPictures(FileData* game);

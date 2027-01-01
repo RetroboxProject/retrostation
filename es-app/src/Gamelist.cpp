@@ -11,6 +11,7 @@
 #include "Genres.h"
 #include "Paths.h"
 #include "utils/ThreadPool.h"
+#include "scrapers/TileArtScrape.h"
 
 #ifdef WIN32
 #include <Windows.h>
@@ -649,6 +650,20 @@ void cleanupGamelist(SystemData* system)
 		return;
 	}
 
+	// What is only in memory (just scraped) goes to the list first: what is not in it counts as unused
+	updateGamelist(system);
+
+	std::map<std::string, FileData*> fileMap;
+	std::set<std::string> gameNames; // a media file of a game is named after its file or, in arcade, its title
+	for (auto file : rootFolder->getFilesRecursive(GAME | FOLDER, false, nullptr, false))
+	{
+		fileMap[Utils::FileSystem::getCanonicalPath(file->getPath())] = file;
+		gameNames.insert(Utils::FileSystem::getStem(file->getPath()));
+		gameNames.insert(file->getDisplayName());
+	}
+
+	TileArtScrape::removeOrphans(system->getName(), gameNames);
+
 	std::string xmlReadPath = system->getGamelistPath(false);
 	if (!Utils::FileSystem::exists(xmlReadPath))
 		return;
@@ -667,10 +682,6 @@ void cleanupGamelist(SystemData* system)
 		LOG(LogError) << "CleanupGamelist : Could not find <gameList> node in gamelist \"" << xmlReadPath << "\"!";
 		return;
 	}
-
-	std::map<std::string, FileData*> fileMap;
-	for (auto file : rootFolder->getFilesRecursive(GAME | FOLDER, false, nullptr, false))
-		fileMap[Utils::FileSystem::getCanonicalPath(file->getPath())] = file;
 
 	bool dirty = false;
 
@@ -737,23 +748,30 @@ void cleanupGamelist(SystemData* system)
 
 				if (!suffix.empty())
 				{					
-					std::string mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + "-"+ suffix + ext;
-
-					if (ext == ".pdf" && !Utils::FileSystem::exists(mediaPath))
+					std::string mediaPath;
+					for (const std::string& name : { file->second->getDisplayName(), Utils::FileSystem::getStem(file->second->getPath()) })
 					{
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".pdf";
-						if (!Utils::FileSystem::exists(mediaPath))
-							mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".cbz";
-					}
-					else if (ext != ".jpg" && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ext;
-					else if (ext == ".jpg" && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + "-" + suffix + ".png";
+						mediaPath = system->getStartPath() + folder + name + "-"+ suffix + ext;
 
-					if (mdd.id == MetaDataId::Image && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".jpg";
-					if (mdd.id == MetaDataId::Image && !Utils::FileSystem::exists(mediaPath))
-						mediaPath = system->getStartPath() + folder + file->second->getDisplayName() + ".png";
+						if (ext == ".pdf" && !Utils::FileSystem::exists(mediaPath))
+						{
+							mediaPath = system->getStartPath() + folder + name + ".pdf";
+							if (!Utils::FileSystem::exists(mediaPath))
+								mediaPath = system->getStartPath() + folder + name + ".cbz";
+						}
+						else if (ext != ".jpg" && !Utils::FileSystem::exists(mediaPath))
+							mediaPath = system->getStartPath() + folder + name + ext;
+						else if (ext == ".jpg" && !Utils::FileSystem::exists(mediaPath))
+							mediaPath = system->getStartPath() + folder + name + "-" + suffix + ".png";
+
+						if (mdd.id == MetaDataId::Image && !Utils::FileSystem::exists(mediaPath))
+							mediaPath = system->getStartPath() + folder + name + ".jpg";
+						if (mdd.id == MetaDataId::Image && !Utils::FileSystem::exists(mediaPath))
+							mediaPath = system->getStartPath() + folder + name + ".png";
+
+						if (Utils::FileSystem::exists(mediaPath))
+							break;
+					}
 
 					if (Utils::FileSystem::exists(mediaPath))
 					{
@@ -821,7 +839,7 @@ void cleanupGamelist(SystemData* system)
 			continue;
 
 		std::string parent = Utils::String::toLower(Utils::FileSystem::getFileName(Utils::FileSystem::getParent(dirFile)));
-		if (parent != "images" && parent != "videos" && parent != "manuals" && parent != "downloaded_images" && parent != "downloaded_videos")
+		if (parent != "images" && parent != "videos" && parent != "manuals" && parent != "magazines" && parent != "downloaded_images" && parent != "downloaded_videos")
 			continue;
 
 		if (Utils::FileSystem::getParent(Utils::FileSystem::getParent(dirFile)) != system->getStartPath())
@@ -830,6 +848,11 @@ void cleanupGamelist(SystemData* system)
 
 		std::string ext = Utils::FileSystem::getLowerExtension(dirFile);
 		if (ext == ".txt" || ext == ".xml" || ext == ".old")
+			continue;
+
+		// A file named after a game that is there is kept, whether its entry says so or not: "<game>" or "<game>-<kind>"
+		const std::string name = Utils::FileSystem::getStem(dirFile);
+		if (gameNames.count(name) != 0 || gameNames.count(name.substr(0, name.rfind('-'))) != 0)
 			continue;
 		
 		LOG(LogInfo) << "CleanupGamelist : Remove unknown file " << dirFile << " to system " << system->getName();

@@ -654,6 +654,13 @@ void GuiMenu::openGamesMaintenance()
 		if (!Library::ready(mWindow))
 			return;
 
+		// (what is being downloaded is not in any list yet)
+		if (ThreadedScraper::isRunning())
+		{
+			mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+			return;
+		}
+
 		mWindow->pushGui(new GuiMsgBox(mWindow, _("Are you sure?"), _("YES"), [&]
 		{
 			int idx = 0;

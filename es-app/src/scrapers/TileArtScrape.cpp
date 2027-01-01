@@ -1,6 +1,7 @@
 #include "scrapers/TileArtScrape.h"
 
 #include <algorithm>
+#include <set>
 #include <cstdio>
 #include <chrono>
 #include <memory>
@@ -359,27 +360,51 @@ std::string TileArtScrape::savePicture(FileData* game, const std::string& source
 	return saved;
 }
 
+// The game a file of the media of a system is the picture of (<name>_<kind>), or "" if it is another file
+static std::string pictureOwner(const std::string& file)
+{
+	const std::string name = Utils::FileSystem::getStem(file);
+	const size_t mark = name.rfind('_');
+	if (mark == std::string::npos || !Utils::FileSystem::isImage(file))
+		return "";
+
+	static const std::set<std::string> kinds = { "icon", "banner", "hero", "cover", "screenshot", "media" };
+
+	const std::string kind = name.substr(mark + 1);
+	if (kinds.count(kind) == 0 && !Utils::String::startsWith(kind, OWN_PICTURE))
+		return "";
+
+	return name.substr(0, mark);
+}
+
+// Deletes the pictures of the games of a system that "unwanted" says so
+static void removePicturesIf(const std::string& systemName, const std::function<bool(const std::string&)>& unwanted)
+{
+	const std::string dir = TileArtScrape::mediaDir(systemName);
+	if (!Utils::FileSystem::isDirectory(dir))
+		return;
+
+	for (const std::string& file : Utils::FileSystem::getDirContent(dir))
+	{
+		const std::string owner = pictureOwner(file);
+		if (!owner.empty() && unwanted(owner))
+			Utils::FileSystem::removeFile(file);
+	}
+}
+
 void TileArtScrape::removePictures(FileData* game)
 {
 	if (game == nullptr)
 		return;
 
-	const std::string dir = mediaDir(game->getSystemName());
-	if (!Utils::FileSystem::isDirectory(dir))
-		return;
-
-	// <name>_<kind>: other names that start the same ("App" and "App_2") are not touched
+	// other names that start the same ("App" and "App_2") are not touched
 	const std::string stem = Utils::FileSystem::getStem(game->getPath());
-	removeOwnPicture(dir, stem);
+	removePicturesIf(game->getSystemName(), [stem](const std::string& owner) { return owner == stem; });
+}
 
-	Utils::FileSystem::stringList list = Utils::FileSystem::getDirContent(dir);
-	for (const std::string& file : list)
-	{
-		const std::string name = Utils::FileSystem::getStem(file);
-		for (const char* kind : { "icon", "banner", "hero", "cover", "screenshot", "media" })
-			if (name == stem + "_" + kind && Utils::FileSystem::isImage(file))
-				Utils::FileSystem::removeFile(file);
-	}
+void TileArtScrape::removeOrphans(const std::string& systemName, const std::set<std::string>& games)
+{
+	removePicturesIf(systemName, [&games](const std::string& owner) { return games.count(owner) == 0; });
 }
 
 std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
