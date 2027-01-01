@@ -58,9 +58,6 @@
         <receiver
             android:name=".InstallResultReceiver"
             android:exported="false" />
-        <receiver
-            android:name=".NoticeSwipedReceiver"
-            android:exported="false" />
 
         <!-- The games, for the emulators that are started with one (see RomProvider) -->
         <provider
