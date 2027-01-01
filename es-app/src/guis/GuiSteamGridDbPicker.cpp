@@ -22,6 +22,7 @@ GuiSteamGridDbPicker::GuiSteamGridDbPicker(Window* window, const std::string& ti
 		mColumns = 4; mRows = 2; aspect = 2.0f / 3.0f;
 		break;
 	case SteamGridDB::AssetKind::Hero:
+	case SteamGridDB::AssetKind::FrontHero:
 		mColumns = 2; mRows = 4; aspect = 3.1f;
 		break;
 	case SteamGridDB::AssetKind::Icon:

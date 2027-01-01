@@ -334,9 +334,11 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 		if (url.second.url.empty())
 			continue;
 
-		if (!overWriteMedias && Utils::FileSystem::exists(search.game->getMetadata(url.first)))
+		const std::string previousFile = TileArtScrape::currentMedia(search.game, url.first);
+
+		if (!overWriteMedias && Utils::FileSystem::exists(previousFile))
 		{
-			mResult.mdl.set(url.first, search.game->getMetadata(url.first));
+			mResult.mdl.set(url.first, previousFile);
 			if (mResult.urls.find(url.first) != mResult.urls.cend())
 				mResult.urls[url.first].url = "";
 
@@ -361,6 +363,7 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 		case MetaDataId::Cartridge: suffix = "cartridge"; break;
 		case MetaDataId::FrontScreenshot: suffix = "screenshot"; break;
 		case MetaDataId::FrontMedia: suffix = "media"; break;
+		case MetaDataId::FrontHero: suffix = "hero"; resize = false; break;
 		case MetaDataId::Bezel: suffix = "bezel"; resize = false; break;
 		}
 
@@ -379,8 +382,6 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 			continue;
 		}
 
-		std::string previousFile = search.game->getMetadata(url.first);
-
 		mFuncs.push_back(new ResolvePair(
 			[this, url, resourcePath, resize] 
 			{ 
@@ -396,7 +397,7 @@ MDResolveHandle::MDResolveHandle(const ScraperSearchResult& result, const Scrape
 					removeReplacedMedia(previousFile, finalFile);
 
 					// (the media folder of the frontend has no gamelist that says which file is the one: only one is left)
-					if (url.first == MetaDataId::FrontScreenshot || url.first == MetaDataId::FrontMedia)
+					if (*frontendMediaKind(url.first))
 						for (const std::string& file : Utils::FileSystem::getDirContent(Utils::FileSystem::getParent(finalFile)))
 							if (file != finalFile && Utils::FileSystem::getStem(file) == Utils::FileSystem::getStem(finalFile))
 								Utils::FileSystem::removeFile(file);
@@ -662,12 +663,12 @@ std::string Scraper::getSaveAsPath(FileData* game, const MetaDataId metadataId, 
 	}
 
 	// What the frontend keeps in its own media folder: ~/.local/share/retrobox/frontend/media/<system>/<game>_<kind>
-	if (metadataId == MetaDataId::FrontScreenshot || metadataId == MetaDataId::FrontMedia)
+	const std::string kind = frontendMediaKind(metadataId);
+	if (!kind.empty())
 	{
 		const std::string folder = TileArtScrape::mediaDir(game->getSystemName());
 		Utils::FileSystem::createDirectory(folder);
 
-		const std::string kind = metadataId == MetaDataId::FrontScreenshot ? "screenshot" : "media";
 		return folder + "/" + Utils::FileSystem::getStem(game->getPath()) + "_" + kind + extension;
 	}
 

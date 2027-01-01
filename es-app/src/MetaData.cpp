@@ -57,6 +57,7 @@ void MetaDataList::initMetadata()
 		// Not serialized, not editable and not imported: their files are in the media folder of the frontend (a scrape puts them there)
 		{ FrontScreenshot,  "frontscreenshot", MD_PATH,            "",                 true,       _("Screenshot"), false },
 		{ FrontMedia,       "frontmedia",  MD_PATH,                "",                 true,       _("Physical media"), false },
+		{ FrontHero,        "fronthero",   MD_PATH,                "",                 true,       _("Hero"), false },
 
 		{ FanArt,           "fanart",      MD_PATH,                "",                 false,      _("Fan art"),	 true },
 		{ TitleShot,        "titleshot",   MD_PATH,                "",                 false,      _("Title shot"), true },
@@ -217,7 +218,7 @@ void MetaDataList::loadFromXML(MetaDataListType type, pugi::xml_node& node, Syst
 			continue;
 		}
 
-		if (mdd.id == MetaDataId::GenreIds || mdd.id == MetaDataId::FrontScreenshot || mdd.id == MetaDataId::FrontMedia)
+		if (mdd.id == MetaDataId::GenreIds || *frontendMediaKind(mdd.id))
 			continue;
 
 		if (value == mdd.defaultValue)
@@ -297,7 +298,7 @@ void MetaDataList::appendToXML(pugi::xml_node& parent, bool ignoreDefaults, cons
 		}
 
 		// Don't save GenreIds, nor the media of the frontend
-		if (mddIter->id == MetaDataId::GenreIds || mddIter->id == MetaDataId::FrontScreenshot || mddIter->id == MetaDataId::FrontMedia)
+		if (mddIter->id == MetaDataId::GenreIds || *frontendMediaKind(mddIter->id))
 			continue;
 
 		auto idx = mIndices[mddIter->id];

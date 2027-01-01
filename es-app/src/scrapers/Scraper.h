@@ -271,6 +271,7 @@ public:
 		Region = 19,
 		WheelHD = 20,
 		Icon = 21,
+		Hero = 22,
 	};
 
 	static std::vector<std::pair<std::string, Scraper*>> scrapers;

@@ -312,11 +312,17 @@ std::string TileArtScrape::picturePath(const std::string& systemName, const std:
 	if (kind == "banner")
 		return findPicture(systemName, gamePath, { "banner", "hero" });
 
-	// what a scrape of ScreenScraper or libretro leaves: a screenshot and the physical media (the cartridge, the disc)
-	if (kind == "screenshot" || kind == "media")
+	// what the scrapers of games leave: a screenshot, the physical media (the cartridge, the disc) and the hero
+	if (kind == "screenshot" || kind == "media" || kind == "hero")
 		return findPicture(systemName, gamePath, { kind });
 
 	return "";
+}
+
+std::string TileArtScrape::currentMedia(FileData* game, MetaDataId id)
+{
+	const std::string kind = frontendMediaKind(id);
+	return kind.empty() ? game->getMetadata(id) : picturePath(game, kind);
 }
 
 std::string TileArtScrape::pictureKind(FileData* game, const std::string& path)

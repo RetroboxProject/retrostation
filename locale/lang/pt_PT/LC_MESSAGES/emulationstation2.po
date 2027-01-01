@@ -6098,3 +6098,9 @@ msgstr "TRANSFERÊNCIAS NAS NOTIFICAÇÕES DO ANDROID"
 
 msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
 msgstr "O Android mostra como vão as transferências e o scraping, e avisa quando terminam. Precisa da permissão de notificações."
+
+msgid "HERO"
+msgstr "HERO"
+
+msgid "Hero"
+msgstr "Hero"

@@ -395,14 +395,18 @@ std::vector<HomeView::Art> HomeView::artworkOf(FileData* game)
 	return choices;
 }
 
-// The picture a tile of a game or an app shows: the one chosen for it if the game still has it, else the usual one
+// The picture a tile of a game or an app shows: the one chosen for it if the game still has it; else the art of
+// SteamGridDB that fits its shape (the icon in a square one, the hero in a wide one); else the usual one
 std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, bool app, bool& custom)
 {
 	custom = false;
+	// the kind of picture the tile asks for, among those of the media of the frontend, or the one that fits its shape
+	const std::string kind = !tile.picture.empty() ? tile.picture : tile.w == tile.h ? "icon" : tile.w > tile.h ? "banner" : "";
+
 	if (game == nullptr)
 	{
 		// (the library may not have been read yet: the picture chosen for the tile does not depend on it)
-		const std::string image = Utils::FileSystem::exists(tile.art) ? tile.art : TileArtScrape::picturePath(tile.system, tile.path, tile.picture);
+		const std::string image = Utils::FileSystem::exists(tile.art) ? tile.art : TileArtScrape::picturePath(tile.system, tile.path, kind);
 		custom = !image.empty();
 		return image;
 	}
@@ -415,15 +419,20 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 				return art.path;
 			}
 
-	// the kind of picture the tile asks for, among those of the media of the frontend
-	if (!tile.picture.empty())
+	std::string picture = TileArtScrape::picturePath(game, kind);
+
+	// (the icon may also be the one that a scrape left with the game; the own icon of an app is not such a picture)
+	if (picture.empty() && !app && kind == "icon")
 	{
-		std::string picture = TileArtScrape::picturePath(game, tile.picture);
-		if (!picture.empty())
-		{
-			custom = true;
-			return picture;
-		}
+		const std::string icon = game->getMetadata(MetaDataId::Icon);
+		if (Utils::FileSystem::exists(icon))
+			picture = icon;
+	}
+
+	if (!picture.empty())
+	{
+		custom = true;
+		return picture;
 	}
 
 	if (app)

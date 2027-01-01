@@ -33,7 +33,7 @@ namespace HomeLayout
 		std::string provider; // Android widgets only: "package/Class" of the widget
 		int widgetId = -1;    // Android widgets only: the id the system gave it when it was added
 		std::string color;  // widgets only: the color of its background (an id of the imago palette); empty: its own
-		std::string picture; // or the kind of picture of its media to show: "icon" or "banner" (empty: the usual one)
+		std::string picture; // or the kind of picture of its media to show: "icon" or "banner" (empty: the one that fits its shape, if there is one)
 		int w, h;
 		int col = -1;       // where it is (its top left cell); -1: wherever there is room
 		int row = -1;

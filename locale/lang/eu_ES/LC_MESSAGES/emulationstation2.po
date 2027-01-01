@@ -6434,3 +6434,9 @@ msgstr "DESKARGAK ANDROIDEN JAKINARAZPENETAN"
 
 msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
 msgstr "Androidek deskargak eta scraping-a nola doazen erakusten du, eta amaitzean abisatzen du. Jakinarazpenen baimena behar du."
+
+msgid "HERO"
+msgstr "HERO"
+
+msgid "Hero"
+msgstr "Hero"

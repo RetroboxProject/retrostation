@@ -84,10 +84,17 @@ enum MetaDataId
 	// Media that the scrapers save in the folder of the media of the frontend, not in the gamelist (see TileArtScrape)
 	FrontScreenshot = 45,
 	FrontMedia = 46,
+	FrontHero = 47,
 
 	// Important : Control value
 	MetaDataIdCount
 };
+
+// The end of the name of the files of the media that are in the folder of the frontend; "" for those of the gamelist
+inline const char* frontendMediaKind(MetaDataId id)
+{
+	return id == FrontScreenshot ? "screenshot" : id == FrontMedia ? "media" : id == FrontHero ? "hero" : "";
+}
 
 namespace MetaDataImportType
 {

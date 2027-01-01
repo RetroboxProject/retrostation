@@ -6187,3 +6187,9 @@ msgstr "DESCARGAS EN LAS NOTIFICACIONES DE ANDROID"
 
 msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
 msgstr "Android muestra cómo van las descargas y el escrapeo, y avisa cuando terminan. Necesita el permiso de notificaciones."
+
+msgid "HERO"
+msgstr "HERO"
+
+msgid "Hero"
+msgstr "Hero"

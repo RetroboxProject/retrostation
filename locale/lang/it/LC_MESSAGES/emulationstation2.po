@@ -7312,3 +7312,9 @@ msgstr "DOWNLOAD NELLE NOTIFICHE DI ANDROID"
 
 msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
 msgstr "Android mostra come vanno i download e lo scraping e avvisa quando finiscono. Serve il permesso per le notifiche."
+
+msgid "HERO"
+msgstr "HERO"
+
+msgid "Hero"
+msgstr "Hero"

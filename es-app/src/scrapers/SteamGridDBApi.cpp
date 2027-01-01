@@ -32,7 +32,8 @@ namespace SteamGridDB
 		{
 			switch (kind)
 			{
-			case AssetKind::Hero: return "heroes";
+			case AssetKind::Hero:
+			case AssetKind::FrontHero: return "heroes";
 			case AssetKind::Logo: return "logos";
 			case AssetKind::Icon: return "icons";
 			default: return "grids";
@@ -120,7 +121,7 @@ namespace SteamGridDB
 
 	const std::vector<AssetKind>& getAllKinds()
 	{
-		static const std::vector<AssetKind> kinds = { AssetKind::Grid, AssetKind::Hero, AssetKind::Icon, AssetKind::Logo };
+		static const std::vector<AssetKind> kinds = { AssetKind::Grid, AssetKind::Hero, AssetKind::FrontHero, AssetKind::Icon, AssetKind::Logo };
 		return kinds;
 	}
 
@@ -129,6 +130,7 @@ namespace SteamGridDB
 		switch (kind)
 		{
 		case AssetKind::Hero: return MetaDataId::Image;
+		case AssetKind::FrontHero: return MetaDataId::FrontHero;
 		case AssetKind::Logo: return MetaDataId::Marquee;
 		case AssetKind::Icon: return MetaDataId::Icon;
 		default: return MetaDataId::Thumbnail;

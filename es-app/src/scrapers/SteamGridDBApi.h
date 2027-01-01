@@ -23,6 +23,7 @@ namespace SteamGridDB
 	{
 		Grid, // game cover (vertical grid)  -> <thumbnail>, "-thumb"
 		Hero, // wide banner                 -> <image>,     "-image"
+		FrontHero, // the same art           -> media folder of the frontend, "_hero"
 		Logo, // transparent game logo       -> <marquee>,   "-marquee"
 		Icon  // square game icon            -> <icon>,      "-icon"
 	};

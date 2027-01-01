@@ -1,5 +1,7 @@
 #include "scrapers/ScrapePlan.h"
 
+#include "scrapers/TileArtScrape.h"
+
 #include <algorithm>
 
 #include "FileData.h"
@@ -72,6 +74,8 @@ namespace
 			{ { MetaDataId::Marquee,   "Marquee",   _("LOGO"),     Group::Pictures }, { Media::Marquee, Media::Wheel, Media::WheelHD },
 				{ { "wheel-hd", Media::WheelHD, "HD WHEEL" }, { "wheel", Media::Wheel, "WHEEL" }, { "marquee", Media::Marquee, "MARQUEE" } }, "ScrapperLogoSrc" },
 			{ { MetaDataId::Icon,      "Icon",      _("ICON"),     Group::Pictures }, { Media::Icon }, {}, nullptr },
+			// (in the media folder of the frontend, for the wide tiles of Home)
+			{ { MetaDataId::FrontHero, "Hero",      _("HERO"),     Group::Pictures }, { Media::Hero }, {}, nullptr },
 
 			{ { MetaDataId::Video,     "Video",     _("VIDEO"),        Group::Extras }, { Media::Video },      {}, "ScrapeVideos" },
 			{ { MetaDataId::FanArt,    "FanArt",    _("FAN ART"),      Group::Extras }, { Media::FanArt },     {}, "ScrapeFanart" },
@@ -102,7 +106,7 @@ namespace
 		return id == MetaDataId::Image || id == MetaDataId::Thumbnail || id == MetaDataId::Marquee || id == MetaDataId::Icon ||
 			id == MetaDataId::Video || id == MetaDataId::FanArt || id == MetaDataId::BoxBack || id == MetaDataId::Manual ||
 			id == MetaDataId::Map || id == MetaDataId::TitleShot || id == MetaDataId::Cartridge || id == MetaDataId::Bezel ||
-			id == MetaDataId::FrontScreenshot || id == MetaDataId::FrontMedia;
+			*frontendMediaKind(id);
 	}
 
 	// IGDB, SteamGridDB and libretro return what they have; the other scrapers look for the picture the settings ask for
@@ -368,7 +372,7 @@ namespace ScrapePlan
 	{
 		bool isMissing(FileData* game, MetaDataId media)
 		{
-			const std::string path = game->getMetadata(media);
+			const std::string path = TileArtScrape::currentMedia(game, media);
 			return path.empty() || !Utils::FileSystem::exists(path);
 		}
 	}

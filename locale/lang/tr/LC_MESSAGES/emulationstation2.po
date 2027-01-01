@@ -5998,3 +5998,9 @@ msgstr ""
 
 msgid "Android shows how downloads and scraping go, and tells when they end. It needs the permission of the notifications."
 msgstr ""
+
+msgid "HERO"
+msgstr ""
+
+msgid "Hero"
+msgstr ""

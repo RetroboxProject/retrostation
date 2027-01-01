@@ -12,6 +12,7 @@ const std::set<Scraper::ScraperMediaSource>& SteamGridDBScraper::getSupportedMed
 	static std::set<ScraperMediaSource> mdds =
 	{
 		ScraperMediaSource::Screenshot, // heroes -> image
+		ScraperMediaSource::Hero,       // heroes -> media of the frontend
 		ScraperMediaSource::Box2d,      // grids  -> box
 		ScraperMediaSource::Marquee,    // logos  -> logo
 		ScraperMediaSource::Icon        // icons  -> icon

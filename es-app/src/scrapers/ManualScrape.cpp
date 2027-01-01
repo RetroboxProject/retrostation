@@ -1,5 +1,7 @@
 #include "scrapers/ManualScrape.h"
 
+#include "scrapers/TileArtScrape.h"
+
 #include <chrono>
 #include <memory>
 #include <thread>
@@ -63,6 +65,7 @@ namespace
 		{
 		case AssetKind::Grid: return _("BOX ART");
 		case AssetKind::Hero: return _("IMAGE");
+		case AssetKind::FrontHero: return _("HERO");
 		case AssetKind::Logo: return _("LOGO");
 		case AssetKind::Icon: return _("ICON");
 		}
@@ -254,7 +257,7 @@ namespace
 		for (auto kind : SteamGridDB::getAllKinds())
 		{
 			const MetaDataId id = SteamGridDB::getMetadataId(kind);
-			if (flow->owned.count(id) != 0 && !(keep && Utils::FileSystem::exists(params.game->getMetadata(id))))
+			if (flow->owned.count(id) != 0 && !(keep && Utils::FileSystem::exists(TileArtScrape::currentMedia(params.game, id))))
 				flow->kinds.push_back(kind);
 		}
 
