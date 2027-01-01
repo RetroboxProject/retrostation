@@ -93,7 +93,7 @@ enum MetaDataId
 // The end of the name of the files of the media that are in the folder of the frontend; "" for those of the gamelist
 inline const char* frontendMediaKind(MetaDataId id)
 {
-	return id == FrontScreenshot ? "screenshot" : id == FrontMedia ? "media" : id == FrontHero ? "hero" : "";
+	return id == FrontScreenshot ? "screenshot" : id == FrontMedia ? "media" : id == FrontHero ? "hero" : id == Icon ? "icon" : "";
 }
 
 namespace MetaDataImportType

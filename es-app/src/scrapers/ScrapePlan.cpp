@@ -103,7 +103,7 @@ namespace
 
 	bool isMediaResource(MetaDataId id)
 	{
-		return id == MetaDataId::Image || id == MetaDataId::Thumbnail || id == MetaDataId::Marquee || id == MetaDataId::Icon ||
+		return id == MetaDataId::Image || id == MetaDataId::Thumbnail || id == MetaDataId::Marquee ||
 			id == MetaDataId::Video || id == MetaDataId::FanArt || id == MetaDataId::BoxBack || id == MetaDataId::Manual ||
 			id == MetaDataId::Map || id == MetaDataId::TitleShot || id == MetaDataId::Cartridge || id == MetaDataId::Bezel ||
 			*frontendMediaKind(id);

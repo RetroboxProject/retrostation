@@ -228,7 +228,7 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 
 			Genres::convertGenreToGenreIds(&mdl);
 
-			if (checkSize != SIZE_MAX)
+			if (checkSize != SIZE_MAX || fileNode.child("icon")) // (written again without the icon, see migrate)
 				mdl.setDirty();
 			else
 				mdl.resetChangedFlag();
@@ -716,7 +716,7 @@ void cleanupGamelist(SystemData* system)
 		
 		for (auto mdd : MetaDataList::getMDD())
 		{
-			if (mdd.type != MetaDataType::MD_PATH)
+			if (mdd.type != MetaDataType::MD_PATH || *frontendMediaKind(mdd.id)) // (those are not in the gamelist)
 				continue;
 
 			pugi::xml_node mddPath = fileNode.child(mdd.key.c_str());
@@ -733,7 +733,6 @@ void cleanupGamelist(SystemData* system)
 				case MetaDataId::Image: suffix = "image"; break;
 				case MetaDataId::Thumbnail: suffix = "thumb"; break;
 				case MetaDataId::Marquee: suffix = "marquee"; break;
-				case MetaDataId::Icon: suffix = "icon"; break;
 				case MetaDataId::Video: suffix = "video"; folder = "/videos/"; ext = ".mp4"; break;
 				case MetaDataId::FanArt: suffix = "fanart"; break;
 				case MetaDataId::BoxBack: suffix = "boxback"; break;

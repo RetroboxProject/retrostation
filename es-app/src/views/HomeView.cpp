@@ -421,14 +421,6 @@ std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, 
 
 	std::string picture = TileArtScrape::picturePath(game, kind);
 
-	// (the icon may also be the one that a scrape left with the game; the own icon of an app is not such a picture)
-	if (picture.empty() && !app && kind == "icon")
-	{
-		const std::string icon = game->getMetadata(MetaDataId::Icon);
-		if (Utils::FileSystem::exists(icon))
-			picture = icon;
-	}
-
 	if (!picture.empty())
 	{
 		custom = true;

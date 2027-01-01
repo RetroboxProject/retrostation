@@ -9,6 +9,8 @@
 #include "Settings.h"
 #include "FileData.h"
 #include "ImageIO.h"
+#include "scrapers/Scraper.h"
+#include "scrapers/TileArtScrape.h"
 
 std::vector<MetaDataDecl> MetaDataList::mMetaDataDecls;
 
@@ -52,12 +54,12 @@ void MetaDataList::initMetadata()
 		{ Video,            "video",       MD_PATH,                "",                 false,      _("Video"),		 false },
 		{ Marquee,          "marquee",     MD_PATH,                "",                 false,      _("Logo"),	     true },
 		{ Thumbnail,        "thumbnail",   MD_PATH,                "",                 false,      _("Box"),		 false },
-		{ Icon,             "icon",        MD_PATH,                "",                 false,      _("Icon"),		 true },
 
 		// Not serialized, not editable and not imported: their files are in the media folder of the frontend (a scrape puts them there)
 		{ FrontScreenshot,  "frontscreenshot", MD_PATH,            "",                 true,       _("Screenshot"), false },
 		{ FrontMedia,       "frontmedia",  MD_PATH,                "",                 true,       _("Physical media"), false },
 		{ FrontHero,        "fronthero",   MD_PATH,                "",                 true,       _("Hero"), false },
+		{ Icon,             "icon",        MD_PATH,                "",                 true,       _("Icon"), false },
 
 		{ FanArt,           "fanart",      MD_PATH,                "",                 false,      _("Fan art"),	 true },
 		{ TitleShot,        "titleshot",   MD_PATH,                "",                 false,      _("Title shot"), true },
@@ -283,6 +285,20 @@ void MetaDataList::migrate(FileData* file, pugi::xml_node& node)
 		if (xelement)
 			set(MetaDataId::Crc32, xelement.text().get());
 	}
+
+	// The icon was written in the gamelist, where Batocera has none: it is a file of the media folder of the frontend now,
+	// as the hero is. (One that a scrape left with the games is taken from there; any other picture stays where it is)
+	const std::string icon = node.child("icon").text().get();
+	if (icon.empty() || !TileArtScrape::picturePath(file, "icon").empty())
+		return;
+
+	const std::string from = Utils::FileSystem::resolveRelativePath(icon, mRelativeTo->getStartPath(), true);
+	if (!Utils::FileSystem::exists(from))
+		return;
+
+	const std::string to = Scraper::getSaveAsPath(file, MetaDataId::Icon, Utils::FileSystem::getExtension(from));
+	if (Utils::FileSystem::copyFile(from, to) && Utils::String::endsWith(Utils::FileSystem::getStem(from), "-icon"))
+		Utils::FileSystem::removeFile(from);
 }
 
 void MetaDataList::appendToXML(pugi::xml_node& parent, bool ignoreDefaults, const std::string& relativeTo, bool fullPaths) const
