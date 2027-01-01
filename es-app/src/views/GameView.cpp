@@ -908,16 +908,19 @@ void GameView::update(int deltaTime)
 		mClockElapsed = 0;
 
 		// the game of the info is now the one that is open: this is the view of that game
-		if (mInfo && isOpenGame())
-		{
+		bool changed = mInfo && isOpenGame();
+		if (changed)
 			mInfo = false;
-			reload(); // (what it says is for a game that is not open)
-		}
 		else if (!mInfo)
 		{
 			FileData* running = GameSession::runningGame();
-			if (running != mGame || (running != nullptr ? running->getName() : GameSession::runningGameName()) != mGameName)
-				reload();
+			changed = running != mGame || (running != nullptr ? running->getName() : GameSession::runningGameName()) != mGameName;
+		}
+
+		if (changed)
+		{
+			reload();
+			ViewController::get()->updateHelpPrompts(); // (what the buttons do is not the same for a game that is open)
 		}
 	}
 }
