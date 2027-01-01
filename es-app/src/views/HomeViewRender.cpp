@@ -43,8 +43,8 @@ void HomeView::renderAnalogClock(const Transform4x4f& trans, float cx, float cy,
 }
 
 // What the tile of a game or an app shows: the picture covers it, cropped; up on the left, in a dark tag that is a part of
-// the tile, what it is; at the bottom, if it has it, the name in a band like the tag (it moves when it does not fit)
-void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool name, float radius)
+// the tile, what it is (if it says)
+void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, float radius)
 {
 	float cell = cellSize();
 	float inset = cell * 0.03f;
@@ -60,20 +60,12 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 	else
 		view.icon->render(tileTrans);
 
-	const float titleH = view.label->getSize().y();
-	const float titleY = h - inset - edge * 0.5f - titleH;
-	if (view.mark || name)
+	if (view.mark)
 	{
 		Renderer::setMatrix(tileTrans);
-		Renderer::enableRoundCornerStencil(inset, inset, w - 2 * inset, h - 2 * inset, radius); // (both are cut by the tile's corners)
-		const unsigned int dark = withAlpha(Palette::NIGHT, 0xF0);
-		if (name)
-			Renderer::drawRect(inset, titleY - edge * 0.5f, w - 2 * inset, h - inset - titleY + edge * 0.5f, dark, dark);
-		if (view.mark)
-		{
-			const GuiComponent* last = view.small ? (GuiComponent*)view.small.get() : view.mark.get();
-			drawTag(inset, inset, last->getPosition().x() + last->getSize().x() + edge - inset, edge + last->getSize().y(), dark, radius);
-		}
+		Renderer::enableRoundCornerStencil(inset, inset, w - 2 * inset, h - 2 * inset, radius); // (it is cut by the tile's corners)
+		const GuiComponent* last = view.small ? (GuiComponent*)view.small.get() : view.mark.get();
+		drawTag(inset, inset, last->getPosition().x() + last->getSize().x() + edge - inset, edge + last->getSize().y(), withAlpha(Palette::NIGHT, 0xF0), radius);
 		Renderer::disableStencil();
 	}
 
@@ -85,31 +77,6 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 		view.mark->render(tileTrans);
 	if (view.small)
 		view.small->render(tileTrans);
-
-	if (!name)
-		return;
-
-	// the name: still if it fits; if not, it waits, moves until its end is seen, waits and starts again
-	float availW = w - 2 * (inset + edge);
-	float textW = view.label->getSize().x() - 4;
-	float offset = 0;
-
-	if (textW > availW)
-	{
-		const float pause = 1500.0f;
-		float distance = textW - availW + edge;
-		float speed = std::max(30.0f, cell * 0.5f) / 1000.0f; // px per ms
-		float travel = distance / speed;
-		float t = std::fmod(mMarqueeMs, pause + travel + pause);
-		offset = t <= pause ? 0 : std::min(distance, (t - pause) * speed);
-	}
-
-	view.label->setPosition(inset + edge - offset, titleY);
-	view.label->setColor(0xFFFFFFFF);
-
-	Renderer::pushClipRect(Renderer::Rect((int)(tileTrans.translation().x() + inset + edge), (int)(tileTrans.translation().y() + titleY), (int)availW, (int)titleH));
-	view.label->render(tileTrans);
-	Renderer::popClipRect();
 }
 
 // The background of a tile that is not a shortcut: the one it was given from the palette, or its own
@@ -198,8 +165,8 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 			view.label->setColor(textColor);
 			view.label->render(tileTrans);
 		}
-		else // (only the random game has its name on the tile: the ones of the shortcuts are at the foot of the screen)
-			renderRunning(tileTrans, view, x, y, w, h, textColor, tile.kind == HomeLayout::Kind::RandomGame, radius);
+		else
+			renderRunning(tileTrans, view, x, y, w, h, textColor, radius);
 		break;
 
 	case HomeLayout::Kind::AnalogClock:

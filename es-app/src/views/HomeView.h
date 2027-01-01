@@ -109,7 +109,7 @@ private:
 	void renderScrollbar(const Transform4x4f& trans);
 	bool scrollbarAt(int x, int y) const;
 	void scrollbarTo(int x);
-	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, bool name, float radius);
+	void renderRunning(const Transform4x4f& tileTrans, TileView& view, float x, float y, float w, float h, unsigned int textColor, float radius);
 
 	// loading
 	void reload();
@@ -259,6 +259,8 @@ private:
 	std::unique_ptr<TextComponent> mInfoName;   // what the selected shortcut is, at the foot of the screen
 	std::unique_ptr<TextComponent> mInfoDetail;
 	std::string mInfoKey;
+	int mInfoDock = 0;         // the icons the dock had when they were placed
+	bool mInfoOnTop = false;   // there is no room for them at the foot (a narrow screen)
 	ScrollbarComponent mScrollbar;
 	bool mBarDrag = false;
 	float mShownScroll = 0;  // the scroll that is drawn: it goes after mScroll, not to jump
@@ -305,7 +307,6 @@ private:
 	int mDock;
 
 	float mScroll;
-	float mMarqueeMs = 0;
 
 	float mClockElapsed;
 	time_t mNow;

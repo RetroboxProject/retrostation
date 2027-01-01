@@ -601,8 +601,8 @@ void HomeView::relayoutTiles(bool reuse)
 		view.cover = false;
 
 		// A game or an app in the way of the one that is running: its picture covers the tile (an app's
-		// icon stays whole, unless a picture was chosen for it), with what it is up on the left and the
-		// name down on the left (it moves when it does not fit, see renderRunning)
+		// icon stays whole, unless a picture was chosen for it), with what it is up on the left. Its name
+		// is not on the tile (see refreshInfo)
 		auto cover = [&](const std::string& head, const std::string& headIcon, bool app)
 		{
 			float inset = cell * 0.03f;
@@ -645,12 +645,6 @@ void HomeView::relayoutTiles(bool reuse)
 					view.small->setColor(0xFFFFFFFF);
 				}
 			}
-
-			// at the bottom: the name; if it does not fit, it moves
-			view.label = words(0, 0, 10, wordH, ALIGN_LEFT);
-			view.label->setText(view.name);
-			float textWidth = view.label->getFont()->sizeText(view.name).x();
-			view.label->setSize(textWidth + 4, wordH);
 
 			if (view.cover)
 			{
@@ -709,7 +703,6 @@ void HomeView::relayoutTiles(bool reuse)
 			view.game = findGame(tile.system, tile.path);
 			view.name = view.game ? view.game->getName() : Utils::FileSystem::getStem(tile.path);
 
-			// (what a shortcut is goes at the foot of the screen, see refreshInfo, not over the tile)
 			cover("", "", view.game != nullptr && AppsView::isApp(view.game));
 			break;
 		}
@@ -729,11 +722,7 @@ void HomeView::relayoutTiles(bool reuse)
 			if (view.game == nullptr)
 				idleTile();
 			else
-			{
 				cover(_("RANDOM GAME"), ":/icons/dice-fill.svg", false);
-
-				mMarqueeMs = 0;
-			}
 			break;
 		}
 
@@ -776,27 +765,38 @@ static std::string yearOf(FileData* game)
 	return date.substr(0, 4) == "0000" ? "" : date.substr(0, 4);
 }
 
+// What has the cursor is named at the foot of the screen, left of the dock; if the screen is too narrow for that (4:3),
+// over the tiles, in the middle
 void HomeView::relayoutInfo()
 {
-	Renderer::Rect dock = dockRect();
-	float pad = dock.h * 0.12f;
+	const Renderer::Rect dock = dockRect();
+	const float nameH = std::max(16.0f, mSize.y() * 0.05f);
+	const float detailH = std::max(12.0f, mSize.y() * 0.033f);
+	mInfoDock = dockCount();
 
-	// the room left of the dock
+	// up to the circle of the first icon (when it is lifted), not just to the edge of its cell
 	float x = (float)viewport().x + mSize.y() * 0.01f;
-	float w = std::max(10.0f, (float)dock.x - pad - x - mSize.x() * 0.02f);
-
-	float nameH = std::max(14.0f, mSize.y() * 0.04f);
-	float detailH = std::max(10.0f, mSize.y() * 0.026f);
+	float w = dock.x + ((float)dock.w / mInfoDock - dock.h * 0.92f * DOCK_LIFT) / 2.0f - mSize.x() * 0.012f - x;
 	float top = dock.y + dock.h / 2.0f - (nameH + detailH) / 2.0f;
+	Alignment align = ALIGN_LEFT;
+
+	mInfoOnTop = w < nameH * 6.0f;
+	if (mInfoOnTop)
+	{
+		x = mSize.x() * 0.2f;
+		w = mSize.x() * 0.6f;
+		top = std::max(0.0f, (viewport().y - nameH - detailH) / 2.0f - cellSize() * 0.04f); // (the outline of the cursor goes up a little)
+		align = ALIGN_CENTER;
+	}
 
 	mInfoName->setFont(UiMetrics::textFont((int)(nameH * 0.78f)));
-	mInfoName->setHorizontalAlignment(ALIGN_LEFT);
+	mInfoName->setHorizontalAlignment(align);
 	mInfoName->setVerticalAlignment(ALIGN_CENTER);
 	mInfoName->setPosition(x, top);
 	mInfoName->setSize(w, nameH);
 
-	mInfoDetail->setFont(UiMetrics::uiFont(UiMetrics::TEXT_SMALL, FONT_PATH_CONDENSED));
-	mInfoDetail->setHorizontalAlignment(ALIGN_LEFT);
+	mInfoDetail->setFont(UiMetrics::uiFont(UiMetrics::TEXT, FONT_PATH_CONDENSED));
+	mInfoDetail->setHorizontalAlignment(align);
 	mInfoDetail->setVerticalAlignment(ALIGN_CENTER);
 	mInfoDetail->setPosition(x, top + nameH);
 	mInfoDetail->setSize(w, detailH);
@@ -848,8 +848,12 @@ void HomeView::refreshInfo()
 
 void HomeView::renderInfo(const Transform4x4f& trans)
 {
+	if (mInfoDock != dockCount()) // (the icon of what is open came or went)
+		relayoutInfo();
+
 	refreshInfo();
-	if (mInfoKey.empty() || mPaletteSlide > 0.0f) // (the colors take the whole row)
+	// (the colors take the whole row of the dock, and the buttons of the edit mode the one over the tiles)
+	if (mInfoKey.empty() || (mInfoOnTop ? mTileMode != TileMode::None : mPaletteSlide > 0.0f))
 		return;
 
 	const unsigned int color = statusTextColor(lightBackground());
@@ -1368,8 +1372,6 @@ void HomeView::update(int deltaTime)
 		mLight = lightBackground();
 		ViewController::get()->updateHelpPrompts();
 	}
-
-	mMarqueeMs += deltaTime;
 
 	mClockElapsed += deltaTime;
 	if (mClockElapsed >= 1000)
