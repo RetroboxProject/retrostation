@@ -208,6 +208,11 @@ void GuiScraperStart::addScraperOptions()
 	addSwitch(_("OVERWRITE NAMES"), "ScrapeNames", true);
 	addSwitch(_("OVERWRITE DESCRIPTIONS"), "ScrapeDescription", true);
 	addSwitch(_("OVERWRITE MEDIA"), "ScrapeOverWrite", true);
+
+#ifndef __ANDROID__
+	// (on Android a game is another app: the frontend is not told when it ends)
+	addSwitch(_("PAUSE SCRAPING WHILE PLAYING"), "ScrapePauseInGame", true);
+#endif
 }
 
 void GuiScraperStart::addAccounts(GuiSettings* s)

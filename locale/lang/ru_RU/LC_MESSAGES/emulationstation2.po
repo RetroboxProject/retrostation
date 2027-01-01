@@ -7091,3 +7091,6 @@ msgstr "ЭТА ИГРА НЕДОСТУПНА"
 
 msgid "GALLERY"
 msgstr "ГАЛЕРЕЯ"
+
+msgid "PAUSE SCRAPING WHILE PLAYING"
+msgstr "ПРИОСТАНАВЛИВАТЬ ЗАГРУЗКУ ВО ВРЕМЯ ИГРЫ"

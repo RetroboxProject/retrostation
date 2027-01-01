@@ -5987,3 +5987,6 @@ msgstr ""
 
 msgid "GALLERY"
 msgstr ""
+
+msgid "PAUSE SCRAPING WHILE PLAYING"
+msgstr ""

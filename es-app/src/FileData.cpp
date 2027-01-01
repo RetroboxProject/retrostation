@@ -903,6 +903,9 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 	
 	Romm::setGameRunning(true); // RomM background work waits while the game runs
 
+	if (Settings::getInstance()->getBool("ScrapePauseInGame"))
+		ThreadedScraper::pause();
+
 	if (home)
 	{
 		// Nothing here is borrowed from the lists: the session identifies the game by its
@@ -969,6 +972,7 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 	SystemData* system, bool hideWindow, time_t tstart, const std::string& p2kConv, int exitCode, bool windowKept)
 {
 	Romm::setGameRunning(false);
+	ThreadedScraper::resume();
 	
 	// Resume watchers when returning to ES
 	WatchersManager::resume();

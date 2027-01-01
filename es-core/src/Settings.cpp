@@ -215,6 +215,7 @@ void Settings::setDefaults()
 	mBoolMap["ScrapeDescription"] = true;
 	mBoolMap["ScrapePadToKey"] = true;
 	mBoolMap["ScrapeOverWrite"] = true;	
+	mBoolMap["ScrapePauseInGame"] = false;
 	mBoolMap["IgnoreGamelist"] = false;
 	mBoolMap["HideConsole"] = true;
 	mBoolMap["QuickSystemSelect"] = false;

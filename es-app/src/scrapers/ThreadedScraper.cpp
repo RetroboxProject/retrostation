@@ -7,6 +7,10 @@
 #include "Gamelist.h"
 #include "Log.h"
 
+#ifndef WIN32
+#include <sys/resource.h>
+#endif
+
 #define GUIICON _U("\uF03E ")
 
 ThreadedScraper* ThreadedScraper::mInstance = nullptr;
@@ -192,6 +196,11 @@ void ThreadedScraper::processError(int status, const std::string statusString)
 
 void ThreadedScraper::run()
 {
+#ifndef WIN32
+	// Background work: whatever else wants the processor (a game, above all) goes first (on Linux: this thread only)
+	setpriority(PRIO_PROCESS, 0, 10);
+#endif
+
 	while (mExitCode == ASYNC_IN_PROGRESS)
 	{
 		if (mPaused)
@@ -222,8 +231,6 @@ void ThreadedScraper::run()
 				break;
 
 			default:
-				//std::this_thread::yield();
-				// std::this_thread::sleep_for(std::chrono::milliseconds(10));
 				break;
 			}
 
@@ -243,6 +250,9 @@ void ThreadedScraper::run()
 				}
 			}
 		}
+
+		// The requests are only polled: no need to do it without rest
+		std::this_thread::sleep_for(std::chrono::milliseconds(10));
 	}
 	
 	if (mExitCode == ASYNC_DONE)
