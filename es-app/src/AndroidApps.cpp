@@ -437,7 +437,7 @@ namespace AndroidApps
 	}
 
 	// Only the new game is read: the other systems and what is on the screen stay as they are
-	static void addToLibrary(const std::string& path, const FileData* app, const std::string& image)
+	static void addToLibrary(const std::string& path, FileData* app, const std::string& image)
 	{
 		if (Library::pending())
 			return; // (they are still to be read, or being read behind: it begins again by itself)
