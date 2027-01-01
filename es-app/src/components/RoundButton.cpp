@@ -40,7 +40,7 @@ void RoundButton::render(const Transform4x4f& parentTrans)
 	const unsigned int fill = theme->isLight() ? lighter(theme->getPageColor() | 0xFF, 0.5f + 0.5f * mLight) : buttonFill(mLight);
 
 	const Transform4x4f trans = parentTrans * getTransform();
-	drawButton(mWindow, trans, Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()), fill, pressed(), true);
+	drawButton(trans, Renderer::Rect(0, 0, (int)mSize.x(), (int)mSize.y()), fill, pressed(), true);
 
 	mIcon.setColorShift(theme->Title.color); // (it is by the title)
 	mIcon.render(trans);

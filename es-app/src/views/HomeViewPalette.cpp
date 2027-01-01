@@ -156,7 +156,6 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 		unsigned int color = i < extra ? (mColorMode ? WallpaperView::automaticColor() : clear ? 0xFFFFFF38 : defaultWidgetColor) : check ? menuSelectionColor() : mColorMode ? colors[i - extra].middle() : colors[i - extra].dark; // (the background is the whole gradient)
 
 		Renderer::setMatrix(up);
-		drawShadow(x, y, w, h, radius);
 		drawPanel(x, y, w, h, clear ? 0xEEEEEEFF : color, radius);
 
 		// the clear one: the checkerboard that means "nothing" (inside the corners, so that it does not poke out of them)
@@ -179,7 +178,7 @@ void HomeView::renderPalette(const Transform4x4f& trans)
 					}
 		}
 
-		drawVolume(mWindow, up, x, y, w, h, radius);
+		drawEdge(x, y, w, h, radius);
 
 		// the one that is chosen has the outline of every cursor
 		if (on)

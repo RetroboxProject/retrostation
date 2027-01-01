@@ -98,12 +98,13 @@ unsigned int statusTextColor(bool light);
 float panelRadius(float height);
 void drawPanel(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
-// A card, what holds content: flat, with a shadow and a hairline, as the ones of a theme (what is pressed or has a color of its
-// own is drawn with drawRaised)
-void drawCard(float x, float y, float w, float h, unsigned int color, float radius = -1);
+// The hairline just inside of a shape: what goes over a fill, or over a picture, so that the shape is told from what is behind it
+float edgeLine(); // how thick it is
+// (by default the color of the text, very faint, so it is seen on light and on dark)
+void drawEdge(float x, float y, float w, float h, float radius, unsigned int color = faintText(0x2A));
 
-// A panel that stands out of what is behind it: its shadow, the fill and the volume. Whatever goes on it is drawn after
-void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius);
+// A flat panel with its edge: the cards, the tiles, the buttons and the discs
+void drawCard(float x, float y, float w, float h, unsigned int color, float radius = -1);
 
 // What goes behind a few words in the upper left corner of a panel. It begins outside of it: only its last corner is its own, and the
 // other ones are cut by the panel, with a stencil
@@ -122,12 +123,8 @@ float buttonLight(float light, bool pressed, bool hover, int deltaTime);
 // The fill of a button that has no color of its own: the one of the text, faint, and stronger the more lit it is
 unsigned int buttonFill(float light);
 
-// A rounded button (or a disc): the shadow, the fill and the volume; the one that is selected or pressed has the outline every cursor has
-void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect& rect, unsigned int fill, bool selected, bool round = false);
-
-// Light and shade over a shape that was drawn with drawPanel (a highlight along the top, a shadow along the bottom and a
-// thin rim), so that it looks a little solid. Drawn with `trans`, over the fill and under whatever goes on the shape.
-void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius);
+// A rounded button (or a disc): a card; the one that is selected or pressed has the outline every cursor has
+void drawButton(const Transform4x4f& trans, const Renderer::Rect& rect, unsigned int fill, bool selected, bool round = false);
 
 // Where what a page shows begins, under its title
 float viewTop();
@@ -141,9 +138,5 @@ float uiRadius();
 void drawEdgeFades(float width, float height, bool light);
 void drawOutline(float x, float y, float w, float h, unsigned int color, float line = -1, float radius = -1);
 float outlineReach(); // how far outside of the shape the one with the default line goes
-
-// A soft shadow around a panel that is lit from above, so it falls a little below it: `reach` is how far it spreads at the sides
-// (half of that above, and once and a half below) and `strength` (0 to 1) how dark it is at the edge of the panel. Draw it before the panel.
-void drawShadow(float x, float y, float w, float h, float radius, float reach = -1, float strength = 0.2f);
 
 #endif // ES_APP_VIEWS_MAIN_TABS_H

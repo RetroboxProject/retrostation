@@ -34,7 +34,7 @@ protected:
 
 private:
 	// a bar or a line, a card with content, or one with a color of its own
-	enum class Look { Flat, Card, Raised };
+	enum class Look { Flat, Card };
 
 	struct Box
 	{

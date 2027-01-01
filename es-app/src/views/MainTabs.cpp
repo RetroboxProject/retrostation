@@ -1,6 +1,5 @@
 #include <chrono>
 #include "views/MainTabs.h"
-#include "resources/TextureResource.h"
 #include "views/Palette.h"
 #include "views/ViewController.h"
 
@@ -8,12 +7,6 @@
 #include "ThemeData.h"
 #include "UiMetrics.h"
 #include "LocaleES.h"
-#include "Window.h"
-#include "components/ImageComponent.h"
-#include "Paths.h"
-#include "utils/FileSystemUtil.h"
-#include <map>
-#include <memory>
 
 #include <algorithm>
 #include <cmath>
@@ -85,10 +78,10 @@ float panelRadius(float height)
 	return std::max(4.0f, std::min(height * 0.3f, Renderer::getScreenHeight() * 0.022f));
 }
 
-// The contour of a rounded shape that is `grow` bigger at each side and `drop` lower, in the color it has there
+// The contour of a rounded shape that is `grow` bigger at each side, in the color it has there
 struct Contour
 {
-	float grow, drop;
+	float grow;
 	unsigned int color;
 };
 
@@ -114,7 +107,7 @@ static void drawContours(float x, float y, float w, float h, float radius, const
 	{
 		const int corner = i % count / (steps + 1);
 		const float distance = std::max(0.0f, radius + contour.grow);
-		return Renderer::Vertex(Vector2f(cx[corner] + around[i % count].x() * distance, cy[corner] + around[i % count].y() * distance + contour.drop),
+		return Renderer::Vertex(Vector2f(cx[corner] + around[i % count].x() * distance, cy[corner] + around[i % count].y() * distance),
 			Vector2f(0, 0), Renderer::convertColor(contour.color));
 	};
 
@@ -154,32 +147,35 @@ void drawPanel(float x, float y, float w, float h, unsigned int color, float rad
 	if (radius < 1.0f)
 		Renderer::drawRect(x, y, w, h, color);
 	else // (the edge takes a pixel to fade, so the curves have no steps)
-		drawContours(x, y, w, h, radius, { { -0.5f, 0.0f, color }, { 0.5f, 0.0f, color & 0xFFFFFF00 } }, true);
+		drawContours(x, y, w, h, radius, { { -0.5f, color }, { 0.5f, color & 0xFFFFFF00 } }, true);
+}
+
+float edgeLine()
+{
+	return std::max(1.0f, std::round(UiMetrics::unit() / 720.0f));
+}
+
+void drawEdge(float x, float y, float w, float h, float radius, unsigned int color)
+{
+	radius = std::min(radius, std::min(w, h) / 2);
+
+	const float line = edgeLine();
+	const unsigned int none = color & 0xFFFFFF00;
+	drawContours(x, y, w, h, radius, { { -line - 0.5f, none }, { -line + 0.5f, color }, { -0.5f, color }, { 0.5f, none } });
 }
 
 void drawCard(float x, float y, float w, float h, unsigned int color, float radius)
 {
-	radius = std::min(radius < 0 ? uiRadius() : radius, std::min(w, h) / 2);
-	drawShadow(x, y, w, h, radius);
-	drawPanel(x, y, w, h, color, radius);
+	if (radius < 0)
+		radius = uiRadius();
 
-	// the hairline, inside: the color of the text, very faint, so it is seen on light and on dark
-	const float line = std::max(1.0f, std::round(UiMetrics::unit() / 720.0f));
-	const unsigned int edge = faintText(0x2A), none = edge & 0xFFFFFF00;
-	drawContours(x, y, w, h, radius, { { -line - 0.5f, 0.0f, none }, { -line + 0.5f, 0.0f, edge }, { -0.5f, 0.0f, edge }, { 0.5f, 0.0f, none } });
+	drawPanel(x, y, w, h, color, radius);
+	drawEdge(x, y, w, h, radius);
 }
 
 void drawTag(float x, float y, float w, float h, unsigned int color, float radius)
 {
 	drawPanel(x - radius, y - radius, radius + w, radius + h, color, radius);
-}
-
-void drawRaised(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, unsigned int color, float radius)
-{
-	Renderer::setMatrix(trans);
-	drawShadow(x, y, w, h, radius);
-	drawPanel(x, y, w, h, color, radius);
-	drawVolume(window, trans, x, y, w, h, radius);
 }
 
 unsigned int pagePanelColor(float strength)
@@ -211,12 +207,13 @@ unsigned int buttonFill(float light)
 	return faintText((unsigned int)(0x30 + 0x48 * light));
 }
 
-void drawButton(Window* window, const Transform4x4f& trans, const Renderer::Rect& rect, unsigned int fill, bool selected, bool round)
+void drawButton(const Transform4x4f& trans, const Renderer::Rect& rect, unsigned int fill, bool selected, bool round)
 {
 	const float x = (float)rect.x, y = (float)rect.y, w = (float)rect.w, h = (float)rect.h;
 	const float radius = round ? std::min(w, h) / 2.0f : uiRadius();
 
-	drawRaised(window, trans, x, y, w, h, fill, radius);
+	Renderer::setMatrix(trans);
+	drawCard(x, y, w, h, fill, radius);
 	if (selected)
 		drawOutline(x, y, w, h, cursorColor(), uiLine(), radius);
 }
@@ -279,27 +276,10 @@ void drawOutline(float x, float y, float w, float h, unsigned int color, float l
 	const float inner = halo, main = halo + line, outer = halo + line + halo;
 	const unsigned int none = contrast & 0xFFFFFF00;
 	drawContours(x, y, w, h, radius, {
-		{ outer + 0.5f, 0.0f, none }, { outer - 0.5f, 0.0f, contrast },
-		{ main + 0.5f, 0.0f, contrast }, { main - 0.5f, 0.0f, shaded },
-		{ inner + 0.5f, 0.0f, shaded }, { inner - 0.5f, 0.0f, contrast },
-		{ 0.5f, 0.0f, contrast }, { -0.5f, 0.0f, none } });
-}
-
-// Only outside of the shape, so a panel that is see-through is not darker for it
-void drawShadow(float x, float y, float w, float h, float radius, float reach, float strength)
-{
-	if (reach < 0)
-		reach = std::min(h * 0.3f, uiRadius());
-
-	// always dark; fainter under a light theme, where a shadow is only a hint, and around a disc, where it is seen all at once
-	if (lightScheme())
-		strength *= 0.6f;
-	if (radius >= std::min(w, h) / 2)
-		strength *= 0.6f;
-
-	// (two bands: it loses most of its strength close to the shape)
-	const auto at = [&](float distance, float fall) { return Contour { reach * distance, reach * distance * 0.5f, (unsigned int)(255.0f * std::min(1.0f, strength) * fall) }; };
-	drawContours(x, y, w, h, std::min(radius, std::min(w, h) / 2), { at(1.0f, 0.0f), at(0.45f, 0.35f), at(0.0f, 1.0f) });
+		{ outer + 0.5f, none }, { outer - 0.5f, contrast },
+		{ main + 0.5f, contrast }, { main - 0.5f, shaded },
+		{ inner + 0.5f, shaded }, { inner - 0.5f, contrast },
+		{ 0.5f, contrast }, { -0.5f, none } });
 }
 
 float sectionFadeOpacity(float elapsed)
@@ -362,60 +342,4 @@ void drawEdgeFades(float width, float height, bool light)
 
 	Renderer::bindTexture(0);
 	Renderer::drawTriangleStrips(strip.data(), (unsigned int)strip.size());
-}
-
-// (one window, so one set of pictures) A picture of light and shade for a shape of this size: a faint light from the top, a little shade at the bottom and a thin
-// rim that is light above and dark below. It goes over the fill of the shape, under what is drawn on it.
-static std::map<std::string, std::unique_ptr<ImageComponent>>& volumes = *new std::map<std::string, std::unique_ptr<ImageComponent>>(); // (never deleted: the window goes before)
-
-static ImageComponent* volumeFor(Window* window, float w, float h, float radius)
-{
-	// Sizes are rounded up to a multiple of 4 so that many shapes share one picture; the picture is then resized to the real size
-	const auto quantize = [](float v) { return std::max(4, ((int)std::ceil(v) + 3) / 4 * 4); };
-	const int pw = quantize(w), ph = quantize(h);
-	const int pr = std::max(0, (int)std::round(std::min(radius * pw / std::max(w, 1.0f), std::min(pw, ph) / 2.0f)));
-	const std::string key = std::to_string(pw) + "x" + std::to_string(ph) + "_" + std::to_string(pr) + (lightScheme() ? "l" : "d");
-
-	auto found = volumes.find(key);
-	if (found != volumes.end())
-	{
-		found->second->setResize(w, h);
-		return found->second.get();
-	}
-
-	// Only a few shapes are in use at any time; when the sizes change a lot (editing the tiles, say) start again
-	// instead of keeping every picture. The caller uses the picture straight away, so none is in use here.
-	if (volumes.size() >= 24)
-		volumes.clear();
-
-	// Lit from above: a faint light that goes down to the middle, and a little shade in the last part
-	const std::string top = lightScheme() ? "0.1" : "0.065";
-	const std::string size = std::to_string(pw) + "\" height=\"" + std::to_string(ph);
-	const std::string rect = "x=\"0.75\" y=\"0.75\" width=\"" + std::to_string(pw - 1.5f) + "\" height=\"" + std::to_string(ph - 1.5f) + "\" rx=\"" + std::to_string(std::max(0.0f, pr - 0.75f)) + "\"";
-
-	const std::string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + size + "\" viewBox=\"0 0 " + std::to_string(pw) + " " + std::to_string(ph) + "\">"
-		"<defs><linearGradient id=\"v\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
-		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"" + top + "\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>"
-		"<stop offset=\"0.6\" stop-color=\"#000000\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.07\"/></linearGradient>"
-		"<linearGradient id=\"r\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"" + std::to_string(ph) + "\">"
-		"<stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.2\"/><stop offset=\"0.5\" stop-color=\"#ffffff\" stop-opacity=\"0.0\"/>"
-		"<stop offset=\"1\" stop-color=\"#000000\" stop-opacity=\"0.14\"/></linearGradient></defs>"
-		"<rect " + rect + " fill=\"url(#v)\"/><rect " + rect + " fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/></svg>";
-
-	auto texture = TextureResource::get("", false, true);
-	texture->initSVGFromMemory(svg.data(), svg.size());
-
-	auto image = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-	image->setImage(texture);
-	image->setResize(w, h);
-	image->setOrigin(0.0f, 0.0f);
-	return (volumes[key] = std::move(image)).get();
-}
-
-void drawVolume(Window* window, const Transform4x4f& trans, float x, float y, float w, float h, float radius)
-{
-	ImageComponent* volume = volumeFor(window, w, h, std::min(radius, std::min(w, h) / 2));
-	volume->setPosition(x, y);
-	volume->render(trans);
-	Renderer::setMatrix(trans);
 }

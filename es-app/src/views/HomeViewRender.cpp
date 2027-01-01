@@ -77,8 +77,9 @@ void HomeView::renderRunning(const Transform4x4f& tileTrans, TileView& view, flo
 		Renderer::disableStencil();
 	}
 
-	// the light and shade of the tile go over what it shows (a picture, an icon), never under it, and under the words
-	drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
+	// the edge of the tile goes over what it shows (a picture, an icon), never under it, and under the words
+	Renderer::setMatrix(tileTrans); // (a picture leaves its own)
+	drawEdge(inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
 	if (view.mark)
 		view.mark->render(tileTrans);
@@ -167,15 +168,14 @@ void HomeView::renderTile(const Transform4x4f& trans, const std::shared_ptr<Them
 	bool marked = selected && !mDockFocus;
 	// the widgets are solid colors, from the sets of the imago theme; the shortcuts are a faint panel
 	const unsigned int widget = tileColor(tile);
-	// (a clear widget has no fill: only its volume is seen, over the wallpaper)
-	drawShadow(inset, inset, w - 2 * inset, h - 2 * inset, radius);
+	// (a clear widget has no fill: only its edge is seen, over the wallpaper)
 	if (!tileIsClear(tile))
 		drawPanel(inset, inset, w - 2 * inset, h - 2 * inset, widget != 0 ? widget : faintText(lightScheme() ? 0x1C : 0x14), radius);
 
 	// (the tiles that show a picture have it over what they show: see renderRunning)
 	const bool showsRunning = !view.idle && (tile.kind == HomeLayout::Kind::RandomGame || tile.kind == HomeLayout::Kind::Shortcut || tile.kind == HomeLayout::Kind::Continue);
 	if (!showsRunning)
-		drawVolume(mWindow, tileTrans, inset, inset, w - 2 * inset, h - 2 * inset, radius);
+		drawEdge(inset, inset, w - 2 * inset, h - 2 * inset, radius);
 
 	// (the text and the glyphs of a widget are white or black, never in between: whichever reads better over its color;
 	// over a clear one, whichever reads better over the wallpaper)
@@ -305,7 +305,7 @@ void HomeView::renderDashboard(const Transform4x4f& trans, const std::shared_ptr
 		x -= w * (lift - 1.0f) / 2.0f;
 		y -= h * (lift - 1.0f) / 2.0f;
 
-		// (no shadow under it: it only grows)
+		// (it only grows)
 		renderTile(trans, theme, floating, x, y, w, h, lift, lift);
 	}
 
@@ -475,7 +475,7 @@ void HomeView::renderDock(const Transform4x4f& trans)
 	Renderer::Rect dock = dockRect();
 	float cell = (float)dock.w / dockCount();
 
-	// the icons float over the wallpaper, each in a circle of its own with a soft shadow (all of it pictures with smooth edges)
+	// the icons float over the wallpaper, each in a circle of its own
 	const float diameter = dock.h * 0.92f;
 
 	// the pulse of the ring (the same as the other cursors)
@@ -503,15 +503,10 @@ void HomeView::renderDock(const Transform4x4f& trans)
 			circle.scale(1.0f - (1.0f - rise) * (1.0f - 1.0f / DOCK_LIFT));
 
 		Renderer::setMatrix(circle);
-		drawShadow(-d / 2, -d / 2, d, d, d / 2);
-
 		// the circle is lighter under the mouse (or darker, if it is a light one), and more when it is pressed
 		const auto colors = dockColors(i, style);
-		mDockDisc[variant]->setColorShift(colors.first == Palette::DISC.light ? Renderer::mixColors(colors.first, 0x000000FF, 0.2f * mDockLight[i]) : lighter(colors.first, 0.4f * mDockLight[i]));
-		mDockDisc[variant]->render(circle);
-
-		// light and shade over the circle
-		drawVolume(mWindow, circle, -d / 2, -d / 2, d, d, d / 2);
+		const unsigned int fill = colors.first == Palette::DISC.light ? Renderer::mixColors(colors.first, 0x000000FF, 0.2f * mDockLight[i]) : lighter(colors.first, 0.4f * mDockLight[i]);
+		drawCard(-d / 2, -d / 2, d, d, fill, d / 2);
 
 		// the outline every cursor has
 		if (variant == 1)
@@ -553,12 +548,20 @@ void HomeView::renderDockHint(const Transform4x4f& trans)
 	const unsigned int color = faded(theme->getPageColor());
 
 	Renderer::setMatrix(trans);
-	drawShadow(x, y, w, h, h * 0.3f, -1, 0.2f * opacity);
+	// (its edge is fainter than the one of the panels, and a color of its own, not see-through: the one of the tip is not over the fill)
+	const unsigned int edge = faded(Renderer::mixColors(theme->getPageColor(), theme->Text.color, 0.12f));
 	drawPanel(x, y, w, h, color, h * 0.3f);
+	drawEdge(x, y, w, h, h * 0.3f, edge);
 
-	mDockHintTip->setPosition(cx, y + h);
-	mDockHintTip->setColorShift(color);
-	mDockHintTip->render(trans);
+	// the tip twice: in the color of the edge a little lower, which is its edge, and then its fill, which also takes
+	// away the edge of the bubble between the two
+	const float tip = y + h - 2.0f * edgeLine();
+	for (const auto& layer : { std::make_pair(tip + 1.4f * edgeLine(), edge), std::make_pair(tip, color) })
+	{
+		mDockHintTip->setPosition(cx, layer.first);
+		mDockHintTip->setColorShift(layer.second);
+		mDockHintTip->render(trans);
+	}
 
 	mDockHintText->setText(names[mDockHint]);
 	mDockHintText->setColor(faded(theme->Group.color)); // (as the titles of the subsections of the menus)

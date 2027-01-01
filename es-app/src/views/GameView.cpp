@@ -923,7 +923,7 @@ void GameView::renderPlay(const Transform4x4f& trans)
 	// green to play, orange to go on with the game that is open (it is the same button)
 	const bool resuming = !mInfo || isOpenGame();
 	const unsigned int color = imagoColor(resuming ? "vivid-orange" : "spring-green")->dark;
-	drawButton(mWindow, trans, playRect(), focus ? color : withAlpha(color, 0xC0), focus);
+	drawButton(trans, playRect(), focus ? color : withAlpha(color, 0xC0), focus);
 
 	mResumeText->setColor(0xFFFFFFFF);
 	mResumeText->render(trans);
@@ -944,7 +944,7 @@ void GameView::renderIcons(const Transform4x4f& trans)
 
 		// a favorite is all of yellow, with a white glyph
 		const unsigned int color = marked ? imagoColor("sun-yellow")->dark : enabled ? buttonFill(focus ? 1.0f : 0.0f) : faintText(0x14);
-		drawButton(mWindow, trans, r, color, focus, true);
+		drawButton(trans, r, color, focus, true);
 
 		// the icons are pictures (white, tinted), centered on the circle by their own shape: the glyphs of a font
 		// have their own space above and below and never sit at the center of it

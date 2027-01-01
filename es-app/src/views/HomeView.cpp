@@ -30,9 +30,6 @@ HomeView::HomeView(Window* window)
 		mDockIcon[i]->setIsLinear(true);
 	}
 
-	for (int i = 0; i < 2; i++)
-		mDockDisc[i] = std::unique_ptr<ImageComponent>(new ImageComponent(window));
-
 	mDockRing = std::unique_ptr<ImageComponent>(new ImageComponent(window));
 	mDockHintText = std::unique_ptr<TextComponent>(new TextComponent(window));
 	mDockHintTip = std::unique_ptr<ImageComponent>(new ImageComponent(window));
@@ -302,7 +299,7 @@ void HomeView::relayoutDock()
 	float cell = (float)dock.w / dockCount();
 	float side = dock.h * 0.56f;
 
-	// the pictures of the circles, rasterized directly in memory (no temporary SVG files on disk)
+	// the pictures of the ring and of the tip, rasterized directly in memory (no temporary SVG files on disk)
 	const float diameter = dock.h * 0.92f;
 	const float line = uiLine();
 	const float halo = std::max(1.5f, line * 0.4f);
@@ -318,16 +315,6 @@ void HomeView::relayoutDock()
 	// everything is drawn in a box whose side is 1000 units, the circle in the middle
 	const auto px = [](float value) { return std::to_string((int)std::round(value)); };
 	const auto num = [](float value) { return std::to_string((int)std::round(value)); };
-
-	for (int i = 0; i < 2; i++)
-	{
-		const float d = i == 1 ? diameter * DOCK_LIFT : diameter;
-
-		// the circle, white so that the color of each icon tints it
-		mDockDisc[i]->setImage(makeSvg("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + px(d) + "\" height=\"" + px(d) + "\" viewBox=\"0 0 1000 1000\"><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"#ffffff\"/></svg>"));
-		mDockDisc[i]->setResize((float)std::round(d), (float)std::round(d));
-		mDockDisc[i]->setOrigin(0.5f, 0.5f);
-	}
 
 	// the ring of the cursor: a dark halo on each side of a white stroke, all of it outside of the circle (units: 1000 = the diameter)
 	{

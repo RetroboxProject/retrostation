@@ -233,7 +233,7 @@ void StatsView::rebuild()
 	for (int i = 0; i < 3; i++)
 	{
 		const float x = col(i);
-		addBox(x, rowOneY, colW, rowOneH, bigs[i].color, Look::Raised);
+		addBox(x, rowOneY, colW, rowOneH, bigs[i].color, Look::Card);
 		addText(bigs[i].head, x + colW * 0.06f, rowOneY + rowOneH * 0.08f, colW * 0.88f, rowOneH * 0.2f, rowOneH * 0.14f, ALIGN_LEFT, white);
 		addText(bigs[i].value, x + colW * 0.06f, rowOneY + rowOneH * 0.28f, colW * 0.88f, rowOneH * 0.42f, rowOneH * 0.34f, ALIGN_LEFT, white);
 		addText(bigs[i].foot, x + colW * 0.06f, rowOneY + rowOneH * 0.72f, colW * 0.88f, rowOneH * 0.18f, rowOneH * 0.12f, ALIGN_LEFT, 0xFFFFFFC8);
@@ -355,9 +355,7 @@ void StatsView::renderPage(const Transform4x4f& trans)
 	auto drawBox = [&](const Transform4x4f& t, const Box& box)
 	{
 		Renderer::setMatrix(t);
-		if (box.look == Look::Raised)
-			drawRaised(mWindow, t, box.x, box.y, box.w, box.h, box.color, box.radius);
-		else if (box.look == Look::Card)
+		if (box.look == Look::Card)
 			drawCard(box.x, box.y, box.w, box.h, box.color, box.radius);
 		else if (box.h > uiLine() * 3 && box.w > uiLine() * 3 && box.radius > 0 && box.h > box.radius * 1.5f)
 			drawPanel(box.x, box.y, box.w, box.h, box.color, box.radius);
@@ -374,7 +372,7 @@ void StatsView::renderPage(const Transform4x4f& trans)
 	// the lists, cut at the room they scroll in
 	Transform4x4f area = trans;
 	area.translate(Vector3f(0.0f, mAreaY - mScroll, 0.0f));
-	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)(trans.translation().y() + mAreaY - uiLine()), (int)mSize.x(), (int)(mAreaH + uiLine()))); // (with the edge of the shadows)
+	Renderer::pushClipRect(Renderer::Rect((int)trans.translation().x(), (int)(trans.translation().y() + mAreaY - uiLine()), (int)mSize.x(), (int)(mAreaH + uiLine()))); // (with a margin above for the edges)
 
 	for (const Box& box : mScrollBoxes)
 		drawBox(area, box);
