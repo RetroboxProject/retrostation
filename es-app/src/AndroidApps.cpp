@@ -46,6 +46,7 @@ namespace
 
 	std::set<std::string> sForgotten; // the components whose pictures were taken away (once is enough)
 	std::set<std::string> sKnown; // the components of the last run that were installed: what is not there now is looked for
+	std::set<std::string> sHidden; // the apps hidden from the drawer: they have no gamelist that keeps it
 
 	// "com.example/.Main" -> "/android-apps/com.example~.Main": a path is not allowed a slash inside a name
 	std::string pathOf(const std::string& component)
@@ -93,13 +94,29 @@ namespace
 		return iconCacheDir() + "/installed.txt";
 	}
 
-	void loadKnown()
+	// (it is something the person chose: not in the cache)
+	std::string hiddenFile()
 	{
-		std::ifstream file(knownFile());
+		return Paths::getUserEmulationStationPath() + "/android-hidden-apps.txt";
+	}
+
+	// A set of components in a file, one a line
+	void loadSet(const std::string& path, std::set<std::string>& components)
+	{
+		std::ifstream file(path);
 		std::string line;
 		while (std::getline(file, line))
 			if (!line.empty())
-				sKnown.insert(line);
+				components.insert(line);
+	}
+
+	void saveSet(const std::string& path, const std::set<std::string>& components)
+	{
+		Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(path));
+
+		std::ofstream file(path, std::ios::trunc);
+		for (const std::string& component : components)
+			file << component << "\n";
 	}
 
 	const char* const MARKED_SYSTEM = "androidapps";
@@ -131,15 +148,6 @@ namespace
 			return componentOfStem(Utils::FileSystem::getStem(tile.path));
 
 		return "";
-	}
-
-	void saveKnown()
-	{
-		Utils::FileSystem::createDirectory(iconCacheDir());
-
-		std::ofstream file(knownFile(), std::ios::trunc);
-		for (const std::string& component : sInstalled)
-			file << component << "\n";
 	}
 }
 
@@ -184,7 +192,10 @@ namespace AndroidApps
 		const bool changed = version != sVersion;
 		const bool firstTime = sVersion == -2;
 		if (firstTime)
-			loadKnown();
+		{
+			loadSet(knownFile(), sKnown);
+			loadSet(hiddenFile(), sHidden);
+		}
 
 		sInstalled.clear();
 		sList.clear();
@@ -198,6 +209,9 @@ namespace AndroidApps
 			{
 				entry = new FileData(GAME, pathOf(app.component), apps);
 				root->addChild(entry);
+
+				if (sHidden.count(app.component) != 0)
+					entry->setMetadata(MetaDataId::Hidden, "true");
 			}
 
 			entry->setMetadata(MetaDataId::Name, app.label);
@@ -263,7 +277,7 @@ namespace AndroidApps
 				sForgotten.erase(component);
 
 			sKnown = sInstalled;
-			saveKnown();
+			saveSet(knownFile(), sKnown);
 
 			if (changed)
 				HomeView::removeTiles([](const HomeLayout::Tile& tile)
@@ -372,6 +386,20 @@ namespace AndroidApps
 
 		LOG(LogInfo) << "AndroidApps: launching " << component;
 		return AndroidBridge::run("android-launch " + component) == 0;
+	}
+
+	void saveHidden(const FileData* app)
+	{
+		const std::string component = componentOf(app);
+		if (component.empty())
+			return;
+
+		if (app->getHidden())
+			sHidden.insert(component);
+		else
+			sHidden.erase(component);
+
+		saveSet(hiddenFile(), sHidden);
 	}
 
 	const char* markedSystemName()

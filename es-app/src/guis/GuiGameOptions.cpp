@@ -566,11 +566,16 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 #endif
 
 			// hidden from the drawer of apps (the tile of Home stays)
-			mMenu.addEntry(game->getHidden() ? _("SHOW IN THE APPS") : _("HIDE FROM THE APPS"), false, [this, game]
+			mMenu.addEntry(game->getHidden() ? _("SHOW IN THE APPS") : _("HIDE FROM THE APPS"), false, [this, game, isInstalledApp]
 			{
 				FileData* target = game->getSourceFileData();
 				target->setMetadata(MetaDataId::Hidden, target->getHidden() ? "false" : "true");
-				updateGamelist(target->getSystem());
+#ifdef __ANDROID__
+				if (isInstalledApp)
+					AndroidApps::saveHidden(target);
+				else
+#endif
+					updateGamelist(target->getSystem());
 				close();
 			}, game->getHidden() ? ":/icons/eye-fill.svg" : ":/icons/eye-off-fill.svg");
 

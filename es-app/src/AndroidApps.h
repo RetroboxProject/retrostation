@@ -53,6 +53,9 @@ namespace AndroidApps
 	// Launches and forgets. False when the activity could not be started.
 	bool launch(const FileData* file);
 
+	// Keeps whether the app is hidden from the drawer (what its metadata says now)
+	void saveHidden(const FileData* app);
+
 	// ---- the apps that are marked as games ----
 	// A game is a small file in the folder of the system "androidapps" (<roms>/androidapps/<component>.androidapp, with
 	// the "/" of the component as "~"), and an entry of its gamelist: the system is a library system like the others
