@@ -2,6 +2,7 @@
 #ifndef ES_APP_SCRAPERS_SCRAPER_H
 #define ES_APP_SCRAPERS_SCRAPER_H
 
+#include <SDL_stdinc.h>
 #include "AsyncHandle.h"
 #include "HttpReq.h"
 #include "MetaData.h"
@@ -178,12 +179,16 @@ public:
 	std::string getImageFileName() { return mSavePath; }
 
 private:
-	HttpReq* mRequest;
+	void request(const std::string& url);
+	void retryIn(int milliseconds);
+
+	HttpReq* mRequest = nullptr;
 
 	int	mRetryCount;
-	int mOverQuotaPendingTime;
 	int mOverQuotaRetryDelay;
 	int mOverQuotaRetryCount;
+	int mFailureCount = 0;
+	Uint32 mRetryTime = 0; // when it is asked for again (0: it is not waiting)
 
 	std::string mSavePath;
 	int mMaxWidth;

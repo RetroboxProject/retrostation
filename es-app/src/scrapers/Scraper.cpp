@@ -23,6 +23,8 @@
 
 #define OVERQUOTA_RETRY_DELAY 15000
 #define OVERQUOTA_RETRY_COUNT 5
+#define FAILURE_RETRY_DELAY 3000
+#define FAILURE_RETRY_COUNT 3
 
 std::vector<std::pair<std::string, Scraper*>> Scraper::scrapers
 {
@@ -478,19 +480,8 @@ ImageDownloadHandle::ImageDownloadHandle(const std::string& url, const std::stri
 	mSavePath(path), mMaxWidth(maxWidth), mMaxHeight(maxHeight)
 {
 	mRetryCount = 0;
-	mOverQuotaPendingTime = 0;
 	mOverQuotaRetryDelay = OVERQUOTA_RETRY_DELAY;
 	mOverQuotaRetryCount = OVERQUOTA_RETRY_COUNT;
-
-	HttpReqOptions options;
-	options.outputFilename = path;
-
-	if (url.find("screenscraper") != std::string::npos && url.find("/medias/") != std::string::npos)
-	{
-		auto splits = Utils::String::split(url, '/', true);
-		if (splits.size() > 1)
-			options.customHeaders.push_back("Referer: https://" + splits[1] + "/gameinfos.php?gameid=" + splits[splits.size() - 2] + "&action=onglet&zone=gameinfosmedias");
-	}
 
 	if (url.find("screenscraper") != std::string::npos && (path.find(".jpg") != std::string::npos || path.find(".png") != std::string::npos) && url.find("media=map") == std::string::npos)
 	{
@@ -507,10 +498,32 @@ ImageDownloadHandle::ImageDownloadHandle(const std::string& url, const std::stri
 			uri.arguments.set("maxheight", std::to_string(maxHeight));
 		}
 
-		mRequest = new HttpReq(uri.toString(), &options);
+		request(uri.toString());
 	}
 	else
-		mRequest = new HttpReq(url, &options);
+		request(url);
+}
+
+// For the first time and for the ones after, with the same headers
+void ImageDownloadHandle::request(const std::string& url)
+{
+	HttpReqOptions options;
+	options.outputFilename = mSavePath;
+
+	if (url.find("screenscraper") != std::string::npos && url.find("/medias/") != std::string::npos)
+	{
+		auto splits = Utils::String::split(url, '/', true);
+		if (splits.size() > 1)
+			options.customHeaders.push_back("Referer: https://" + splits[1] + "/gameinfos.php?gameid=" + splits[splits.size() - 2] + "&action=onglet&zone=gameinfosmedias");
+	}
+
+	delete mRequest;
+	mRequest = new HttpReq(url, &options);
+}
+
+void ImageDownloadHandle::retryIn(int milliseconds)
+{
+	mRetryTime = SDL_GetTicks() + milliseconds;
 }
 
 ImageDownloadHandle::~ImageDownloadHandle()
@@ -528,18 +541,12 @@ int ImageDownloadHandle::getPercent()
 
 void ImageDownloadHandle::update()
 {
-	if (mOverQuotaPendingTime > 0)
+	if (mRetryTime > 0)
 	{
-		int lastTime = SDL_GetTicks();
-		if (lastTime - mOverQuotaPendingTime > mOverQuotaRetryDelay)
+		if (SDL_TICKS_PASSED(SDL_GetTicks(), mRetryTime))
 		{
-			mOverQuotaPendingTime = 0;
-
-			LOG(LogDebug) << "REQ_429_TOOMANYREQUESTS : Retrying";
-
-			std::string url = mRequest->getUrl();
-			delete mRequest;
-			mRequest = new HttpReq(url, mSavePath);
+			mRetryTime = 0;
+			request(std::string(mRequest->getUrl())); // (a copy: the request that has it goes)
 		}
 
 		return;
@@ -568,8 +575,16 @@ void ImageDownloadHandle::update()
 			mOverQuotaRetryDelay = Utils::String::toInteger(retryDelay) * 1000;
 		}
 
-		mOverQuotaPendingTime = SDL_GetTicks();
+		retryIn(mOverQuotaRetryDelay);
 		LOG(LogDebug) << "REQ_429_TOOMANYREQUESTS : Retrying in " << mOverQuotaRetryDelay << " seconds";
+		return;
+	}
+
+	// A failed connection (or a server too busy to answer) does not mean there is no picture: it is asked again
+	if (status == HttpReq::REQ_IO_ERROR && mFailureCount < FAILURE_RETRY_COUNT)
+	{
+		mFailureCount++;
+		retryIn(FAILURE_RETRY_DELAY);
 		return;
 	}
 
