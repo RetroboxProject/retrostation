@@ -288,11 +288,8 @@ void GuiMenu::openCollectionSystemSettings()
 	if (!Library::ready(mWindow))
 		return;
 
-	if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning())
-	{
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+	if (ThreadedScraper::blocks(mWindow))
 		return;
-	}
 
 	mWindow->pushGui(new GuiCollectionSystemsOptions(mWindow));
 }

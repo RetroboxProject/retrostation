@@ -17,6 +17,7 @@
 #include "guis/GuiSteamGridDbPicker.h"
 #include "scrapers/Scraper.h"
 #include "scrapers/SteamGridDBApi.h"
+#include "scrapers/ThreadedScraper.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
@@ -387,7 +388,7 @@ std::vector<TileArtScrape::Picture> TileArtScrape::savedPictures(FileData* game)
 
 void TileArtScrape::start(Window* window, FileData* game, const std::function<void(const std::string& path)>& onSaved, const std::string& only)
 {
-	if (game == nullptr)
+	if (game == nullptr || ThreadedScraper::blocks(window))
 		return;
 
 	if (!SteamGridDB::hasApiKey())

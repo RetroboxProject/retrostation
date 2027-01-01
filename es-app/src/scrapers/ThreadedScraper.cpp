@@ -1,4 +1,5 @@
 #include "ThreadedScraper.h"
+#include "ThreadedHasher.h"
 #include "Window.h"
 #include "FileData.h"
 #include "components/AsyncNotificationComponent.h"
@@ -351,6 +352,15 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 	});
 
 	LOG(LogDebug) << "ThreadedScraper::acceptResult <<";
+}
+
+bool ThreadedScraper::blocks(Window* window)
+{
+	if (!isRunning() && !ThreadedHasher::isRunning())
+		return false;
+
+	window->pushGui(new GuiMsgBox(window, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+	return true;
 }
 
 void ThreadedScraper::start(Window* window, const std::queue<ScraperSearchParams>& searches)

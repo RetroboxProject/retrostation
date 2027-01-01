@@ -656,11 +656,8 @@ void GuiMenu::openGamesMaintenance()
 			return;
 
 		// (what is being downloaded is not in any list yet)
-		if (ThreadedScraper::isRunning())
-		{
-			mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+		if (ThreadedScraper::blocks(mWindow))
 			return;
-		}
 
 		// what was left by keeping the library the other way goes: it is said before
 		size_t count = 0;

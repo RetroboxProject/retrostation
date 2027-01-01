@@ -689,11 +689,8 @@ void GuiGameOptions::deleteGame(FileData* file)
 
 void GuiGameOptions::openMetaDataEd()
 {
-	if (ThreadedScraper::isRunning() || ThreadedHasher::isRunning())
-	{
-		mWindow->pushGui(new GuiMsgBox(mWindow, _("THIS FUNCTION IS DISABLED WHILE THE SCRAPER IS RUNNING")));
+	if (ThreadedScraper::blocks(mWindow))
 		return;
-	}
 
 	// open metadata editor
 	// get the FileData that hosts the original metadata

@@ -70,6 +70,8 @@ public:
 	static void start(Window* window, const std::queue<ScraperSearchParams>& searches);
 	static void stop();
 	static bool isRunning() { return mInstance != nullptr; }
+	// While games are scraped or hashed, what works on a single one has to wait: says so and returns true
+	static bool blocks(Window* window);
 	
 	// While a game is open the scraper stays out of its way: one game at a time with a rest between two, or nothing at all
 	// (setting "ScrapePauseInGame")

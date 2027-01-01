@@ -19,6 +19,7 @@
 #include "views/ViewController.h"
 #include "scrapers/ScrapePlan.h"
 #include "scrapers/SteamGridDBApi.h"
+#include "scrapers/ThreadedScraper.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 
@@ -378,6 +379,9 @@ void ManualScrape::start(Window* window, const ScraperSearchParams& params, cons
 	chain->params.isManualScrape = true;
 	chain->onDone = onDone;
 	chain->onEnd = onEnd;
+
+	if (ThreadedScraper::blocks(window))
+		return;
 
 	if (ScrapePlan::isEmpty())
 	{
