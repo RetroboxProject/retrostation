@@ -316,17 +316,7 @@ void GameView::reload()
 		if (!manual.empty() && Utils::FileSystem::exists(manual))
 			mManual = manual;
 
-		std::vector<std::string> pictures = source->getFileMedias();
-
-		// and what the scrapers keep in the media folder of the frontend: a screenshot, and the cartridge or the disc
-		for (const char* kind : { "screenshot", "media" })
-		{
-			const std::string path = TileArtScrape::picturePath(source, kind);
-			if (!path.empty() && std::find(pictures.begin(), pictures.end(), path) == pictures.end())
-				pictures.push_back(path);
-		}
-
-		for (const std::string& path : pictures)
+		for (const std::string& path : source->getFileMedias())
 		{
 			Thumb thumb;
 			thumb.kind = Kind::Image;

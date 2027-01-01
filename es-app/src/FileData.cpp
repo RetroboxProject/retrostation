@@ -28,6 +28,7 @@
 #include "SystemConf.h"
 #include "InputManager.h"
 #include "scrapers/ThreadedScraper.h"
+#include "scrapers/TileArtScrape.h"
 #include "Gamelist.h" 
 #include "ApiSystem.h"
 #include <time.h>
@@ -365,14 +366,15 @@ std::vector<std::string> FileData::getFileMedias()
 		if (mdd.id == MetaDataId::Video || mdd.id == MetaDataId::Manual || mdd.id == MetaDataId::Magazine)
 			continue;
 
-		std::string path = mMetadata.get(mdd.key);
+		// (a screenshot, the physical media and the hero are not in the gamelist: they are in the media folder of the frontend)
+		const std::string path = TileArtScrape::currentMedia(this, mdd.id);
 		if (path.empty())
 			continue;
 
 		if (!Utils::FileSystem::isImage(path))
 			continue;
 		
-		if (Utils::FileSystem::exists(path))
+		if (Utils::FileSystem::exists(path) && std::find(ret.cbegin(), ret.cend(), path) == ret.cend())
 			ret.push_back(path);
 	}
 
