@@ -6116,3 +6116,6 @@ msgstr "A transferida para o jogo (predefinição)"
 
 msgid "Decoration set"
 msgstr "O conjunto de molduras"
+
+msgid "SHOW GAMES TOO"
+msgstr "MOSTRAR TAMBÉM OS JOGOS"

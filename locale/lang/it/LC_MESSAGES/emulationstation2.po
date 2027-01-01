@@ -7330,3 +7330,6 @@ msgstr "Quella scaricata per il gioco (predefinita)"
 
 msgid "Decoration set"
 msgstr "Il set di cornici"
+
+msgid "SHOW GAMES TOO"
+msgstr "MOSTRA ANCHE I GIOCHI"

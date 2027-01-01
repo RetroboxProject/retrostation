@@ -5962,3 +5962,6 @@ msgstr ""
 
 msgid "Decoration set"
 msgstr ""
+
+msgid "SHOW GAMES TOO"
+msgstr ""

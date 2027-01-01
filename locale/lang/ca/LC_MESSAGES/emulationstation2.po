@@ -6152,3 +6152,6 @@ msgstr "La descarregada per al joc (per defecte)"
 
 msgid "Decoration set"
 msgstr "El conjunt de decoracions"
+
+msgid "SHOW GAMES TOO"
+msgstr "MOSTRA TAMBÉ ELS JOCS"

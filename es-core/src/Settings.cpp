@@ -226,6 +226,7 @@ void Settings::setDefaults()
 	mBoolMap["HomeAppsList"] = false;
 	mStringMap["DockStyle"] = ""; // the colors of the buttons of the dock: empty, as the theme (see HomeViewRender)
 	mBoolMap["AppsShowHidden"] = false;
+	mBoolMap["AppsShowGames"] = false;
 	mStringMap["TopBarMode"] = "indicators"; // what is at the top of the main screens: indicators (of the frontend), none, or (Android) system: its bar
 	mStringMap["AppsSort"] = "name"; // order of the drawer: name, name-desc, category, last, most
 	mStringMap["AppsColumns"] = "0"; // apps in a row of the grid of the apps ("0": as many as fit)

@@ -6205,3 +6205,6 @@ msgstr "El descargado para el juego (por defecto)"
 
 msgid "Decoration set"
 msgstr "El conjunto de decoraciones"
+
+msgid "SHOW GAMES TOO"
+msgstr "MOSTRAR TAMBIÉN LOS JUEGOS"

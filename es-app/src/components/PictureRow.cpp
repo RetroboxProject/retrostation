@@ -41,8 +41,9 @@ static const char* const NAME = R"=====(
 </stackpanel>
 )=====";
 
-PictureRow::PictureRow(Window* window, const std::string& picture, const std::string& name, const std::string& description, const std::string& tag, bool dimmed)
-	: ComponentGrid(window, Vector2i(4, 4)), mPicture(picture.empty() ? ":/cartridge.svg" : picture), mIsIcon(Utils::String::startsWith(picture, ":/icons/")), mDimmed(dimmed)
+PictureRow::PictureRow(Window* window, const std::string& picture, const std::string& name, const std::string& description, const std::string& tag, bool dimmed,
+	const std::vector<std::string>& badges)
+	: ComponentGrid(window, Vector2i(badges.empty() ? 4 : 5, 4)), mPicture(picture.empty() ? ":/cartridge.svg" : picture), mIsIcon(Utils::String::startsWith(picture, ":/icons/")), mDimmed(dimmed)
 {
 	auto theme = ThemeData::getMenuTheme();
 
@@ -66,9 +67,10 @@ PictureRow::PictureRow(Window* window, const std::string& picture, const std::st
 	mDescription = std::make_shared<TextComponent>(mWindow, description, smallFont, theme->Text.color);
 	mDescription->setOpacity(dimmed ? 120 : 192);
 
+	const int extra = badges.empty() ? 0 : 1; // the column of the icons, before the one of the name
 	setEntry(mImage, Vector2i(0, 0), false, false, Vector2i(1, 4));
-	setEntry(mName, Vector2i(2, 1), false, true);
-	setEntry(mDescription, Vector2i(2, 2), false, true);
+	setEntry(mName, Vector2i(2 + extra, 1), false, true);
+	setEntry(mDescription, Vector2i(2, 2), false, true, Vector2i(1 + extra, 1));
 
 	const float gap = Renderer::getScreenHeight() * 10.0f / 720.0f;
 	const float nameH = textFont->getHeight(), descriptionH = mDescription->getSize().y();
@@ -83,7 +85,29 @@ PictureRow::PictureRow(Window* window, const std::string& picture, const std::st
 	const float width = Renderer::getScreenWidth() - 2.0f * UiMetrics::pageMargin();
 	setColWidthPerc(0, (height - gap) / width);
 	setColWidthPerc(1, gap / width);
-	setColWidthPerc(3, 0.25f);
+	setColWidthPerc(3 + extra, 0.25f);
+
+	if (!badges.empty())
+	{
+		const float side = std::round(nameH * 0.7f), step = side + gap * 0.6f;
+		mBadges = std::make_shared<GuiComponent>(mWindow);
+		mBadges->setSize(step * badges.size(), nameH);
+
+		for (size_t i = 0; i < badges.size(); i++)
+		{
+			auto badge = std::make_shared<ImageComponent>(mWindow);
+			badge->setImage(badges[i]);
+			badge->setMaxSize(side, side);
+			badge->setOrigin(0.0f, 0.5f);
+			badge->setPosition(step * i, nameH / 2.0f);
+			badge->setColorShift(theme->Text.color);
+			mBadgeImages.push_back(badge);
+			mBadges->addChild(badge.get());
+		}
+
+		setColWidthPerc(2, mBadges->getSize().x() / width);
+		setEntry(mBadges, Vector2i(2, 1), false, false);
+	}
 
 	mImage->setMaxSize(height - gap, height - gap);
 	if (dimmed)
@@ -100,7 +124,7 @@ void PictureRow::setRight(const std::shared_ptr<GuiComponent>& component)
 	mRight = component;
 	if (mDimmed)
 		mRight->setOpacity(120);
-	setEntry(mRight, Vector2i(3, 0), false, true, Vector2i(1, 4));
+	setEntry(mRight, Vector2i(getGridSize().x() - 1, 0), false, true, Vector2i(1, 4));
 }
 
 void PictureRow::setRight(const std::string& text, const std::string& small, unsigned int smallColor)
@@ -111,8 +135,8 @@ void PictureRow::setRight(const std::string& text, const std::string& small, uns
 	mRight = right;
 	mRightSmall = std::make_shared<TextComponent>(mWindow, small, mDescription->getFont(), color, ALIGN_RIGHT);
 	mSmallColor = smallColor;
-	setEntry(mRight, Vector2i(3, 1), false, true);
-	setEntry(mRightSmall, Vector2i(3, 2), false, true);
+	setEntry(mRight, Vector2i(getGridSize().x() - 1, 1), false, true);
+	setEntry(mRightSmall, Vector2i(getGridSize().x() - 1, 2), false, true);
 }
 
 void PictureRow::render(const Transform4x4f& parentTrans)
@@ -143,6 +167,8 @@ void PictureRow::onFocusLost()
 void PictureRow::setColor(unsigned int color)
 {
 	mDescription->setColor(color);
+	for (auto& badge : mBadgeImages)
+		badge->setColorShift(color);
 	if (mIsIcon)
 		mImage->setColorShift(color);
 	if (mRight != nullptr)

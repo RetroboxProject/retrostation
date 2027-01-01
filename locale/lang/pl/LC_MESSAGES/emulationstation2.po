@@ -6433,3 +6433,6 @@ msgstr "Pobrana dla gry (domyślnie)"
 
 msgid "Decoration set"
 msgstr "Zestaw dekoracji"
+
+msgid "SHOW GAMES TOO"
+msgstr "POKAŻ TAKŻE GRY"

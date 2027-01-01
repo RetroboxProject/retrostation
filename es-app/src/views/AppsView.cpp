@@ -70,6 +70,8 @@ std::string AppsView::iconOf(FileData* game)
 	return image;
 }
 
+static void sortByName(std::vector<FileData*>& list);
+
 std::vector<FileData*> AppsView::apps()
 {
 #ifdef __ANDROID__
@@ -94,6 +96,12 @@ std::vector<FileData*> AppsView::apps()
 			list.push_back(game);
 	}
 
+	sortByName(list);
+	return list;
+}
+
+static void sortByName(std::vector<FileData*>& list)
+{
 	// (the names in lowercase are made once, not in every comparison)
 	std::vector<std::pair<std::string, FileData*>> keyed;
 	keyed.reserve(list.size());
@@ -107,8 +115,6 @@ std::vector<FileData*> AppsView::apps()
 
 	for (size_t i = 0; i < keyed.size(); i++)
 		list[i] = keyed[i].second;
-
-	return list;
 }
 
 static std::string categoryLabel(int category)
@@ -174,11 +180,32 @@ float AppsView::contentHeight() const
 // ---------------------------------------------------------------------------------------------
 // loading
 
+// What the drawer lists: the apps and, on Android if its options say so, the ones that are games
+static std::vector<FileData*> drawerApps()
+{
+	std::vector<FileData*> list = AppsView::apps();
+
+#ifdef __ANDROID__
+	SystemData* games = Settings::getInstance()->getBool("AppsShowGames") ? SystemData::getSystem(AndroidApps::markedSystemName()) : nullptr;
+	if (games != nullptr)
+	{
+		for (FileData* game : games->getRootFolder()->getFilesRecursive(GAME))
+			list.push_back(game);
+
+		sortByName(list);
+	}
+#endif
+
+	return list;
+}
+
 size_t AppsView::sourceStamp()
 {
 	size_t stamp = SystemData::sSystemVector.size();
 #ifdef __ANDROID__
 	stamp = stamp * 31 + (size_t)(AndroidApps::version() + 2);
+	if (SystemData* games = SystemData::getSystem(AndroidApps::markedSystemName()))
+		stamp = stamp * 31 + games->getRootFolder()->getChildren().size() + 1;
 #endif
 	for (const std::string& name : appSystems())
 	{
@@ -199,7 +226,7 @@ void AppsView::invalidate()
 
 void AppsView::reload(const std::string& keepPath)
 {
-	const std::string selectedPath = !keepPath.empty() ? keepPath : (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->game->getPath() : "";
+	const std::string selectedPath = !keepPath.empty() ? keepPath : (mSelected >= 0 && mSelected < (int)mItems.size()) ? mItems[mSelected]->path : "";
 	const bool showHidden = Settings::getInstance()->getBool("AppsShowHidden");
 
 	// the previous items stay alive until the new ones are made, so the icons that stay are not read (and seen blank) again;
@@ -212,7 +239,7 @@ void AppsView::reload(const std::string& keepPath)
 	mItems.clear();
 	mAllItems.clear();
 
-	for (FileData* game : apps())
+	for (FileData* game : drawerApps())
 	{
 		// hidden from the drawer (the tiles of Home keep them), unless its options show them
 		if (game->getHidden() && !showHidden)
@@ -228,6 +255,10 @@ void AppsView::reload(const std::string& keepPath)
 		item.game = game;
 		item.hidden = game->getHidden();
 		item.name = game->getName();
+		item.path = game->getPath();
+#ifdef __ANDROID__
+		item.marked = AndroidApps::isMarkedGame(game);
+#endif
 
 		// by the system, and the .webapp files of any of them are web apps
 		if (game->getSystemName() == "linuxapps")
@@ -245,7 +276,7 @@ void AppsView::reload(const std::string& keepPath)
 	relayout();
 
 	for (int i = 0; i < (int)mItems.size(); i++)
-		if (mItems[i]->game->getPath() == selectedPath)
+		if (mItems[i]->path == selectedPath)
 			mSelected = i;
 
 	ensureVisible();
@@ -426,6 +457,24 @@ void AppsView::relayout()
 	ensureVisible();
 }
 
+// The icons that say what else an app is
+static std::vector<std::string> badgesOf(bool marked, bool hidden)
+{
+	std::vector<std::string> icons;
+	if (marked)
+		icons.push_back(":/icons/retrobox-gamepad.svg");
+	if (hidden)
+		icons.push_back(":/icons/eye-off-fill.svg");
+
+	return icons;
+}
+
+// The inside of a cell of the grid: by no less than what the cursor goes out, so that it is seen whole in every row
+static float cardInset(float cellH, float outline)
+{
+	return std::max(cellH * 0.04f, std::ceil(outline));
+}
+
 // The list is one of the menus, with the rows of whatever has a picture
 void AppsView::buildList()
 {
@@ -439,7 +488,7 @@ void AppsView::buildList()
 		const std::string icon = iconOf(item->game);
 
 		ComponentListRow row;
-		row.addElement(std::make_shared<PictureRow>(mWindow, icon.empty() ? ":/icons/apps-2-fill.svg" : icon, item->name, categoryLabel((int)item->category), "", item->hidden), true);
+		row.addElement(std::make_shared<PictureRow>(mWindow, icon.empty() ? ":/icons/apps-2-fill.svg" : icon, item->name, categoryLabel((int)item->category), "", item->hidden, badgesOf(item->marked, item->hidden)), true);
 		row.makeAcceptInputHandler([this] { open(); });
 		row.held = [this] { openMenu(); };
 		mList->addRow(row, false, false);
@@ -500,6 +549,21 @@ void AppsView::relayoutItems()
 			item.initial->setVerticalAlignment(ALIGN_CENTER);
 			item.initial->setPosition((size.x() - side) / 2, pad);
 			item.initial->setSize(side, side);
+		}
+
+		// in the top left corner
+		item.badges.clear();
+		const float badge = std::round(size.y() * 0.12f);
+		float x = cardInset(size.y(), outlineReach()) + pad * 0.5f;
+		const float y = x;
+		for (const std::string& path : badgesOf(item.marked, item.hidden))
+		{
+			std::unique_ptr<ImageComponent> mark(new ImageComponent(mWindow));
+			mark->setImage(path);
+			mark->setMaxSize(badge, badge);
+			mark->setPosition(x, y);
+			x += badge + pad * 0.75f;
+			item.badges.push_back(std::move(mark));
 		}
 	}
 }
@@ -617,6 +681,9 @@ void AppsView::openOptions()
 
 	// the apps that were hidden from the drawer (each one is hidden or shown in its own menu, holding A)
 	s->addSwitch(_("SHOW HIDDEN APPS"), "AppsShowHidden", true, [this] { reload(); }, ":/icons/eye-fill.svg");
+#ifdef __ANDROID__
+	s->addSwitch(_("SHOW GAMES TOO"), "AppsShowGames", true, [this] { reload(); }, ":/icons/retrobox-gamepad.svg");
+#endif
 
 	// the order of the drawer (on Android the starts of an app are not counted yet, so those two orders are not offered there)
 	{
@@ -814,8 +881,7 @@ void AppsView::renderItems(const Transform4x4f& trans)
 		Renderer::setMatrix(cellTrans);
 
 		const bool selected = i == mSelected;
-		// (inside its cell by no less than what the cursor goes out: it is seen whole in the first and the last rows)
-		const float inset = std::max(size.y() * 0.04f, std::ceil(outlineReach()));
+		const float inset = cardInset(size.y(), outlineReach());
 
 		drawCard(inset, inset, size.x() - 2 * inset, size.y() - 2 * inset, pagePanelColor(selected ? 1.7f : 1.0f));
 
@@ -834,6 +900,17 @@ void AppsView::renderItems(const Transform4x4f& trans)
 			item.icon->render(cellTrans);
 
 		item.label->render(cellTrans);
+
+		// (each on its own square: it may be over the picture)
+		for (auto& mark : item.badges)
+		{
+			const float pad = size.y() * 0.015f;
+			Renderer::setMatrix(cellTrans);
+			drawPanel(mark->getPosition().x() - pad, mark->getPosition().y() - pad, mark->getSize().x() + 2 * pad, mark->getSize().y() + 2 * pad,
+				lightScheme() ? 0xFFFFFFD0 : 0x000000B0, uiRadius());
+			mark->setColorShift(theme->Text.color);
+			mark->render(cellTrans);
+		}
 
 		// the cursor goes around the app, without covering it
 		if (selected)

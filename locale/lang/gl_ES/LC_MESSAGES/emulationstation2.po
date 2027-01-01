@@ -6162,3 +6162,6 @@ msgstr "O descargado para o xogo (por defecto)"
 
 msgid "Decoration set"
 msgstr "O estilo de decoración"
+
+msgid "SHOW GAMES TOO"
+msgstr "AMOSAR TAMÉN OS XOGOS"

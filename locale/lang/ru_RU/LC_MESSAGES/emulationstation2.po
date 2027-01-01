@@ -7139,3 +7139,6 @@ msgstr "Скачанная для игры (по умолчанию)"
 
 msgid "Decoration set"
 msgstr "Набор декораций"
+
+msgid "SHOW GAMES TOO"
+msgstr "ПОКАЗЫВАТЬ И ИГРЫ"

@@ -6134,3 +6134,6 @@ msgstr "Gedownload voor het spel (standaard)"
 
 msgid "Decoration set"
 msgstr "Decoratieset"
+
+msgid "SHOW GAMES TOO"
+msgstr "OOK SPELLEN TONEN"

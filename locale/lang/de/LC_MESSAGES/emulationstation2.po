@@ -6144,3 +6144,6 @@ msgstr "Für das Spiel heruntergeladen (Standard)"
 
 msgid "Decoration set"
 msgstr "Dekorations-Set"
+
+msgid "SHOW GAMES TOO"
+msgstr "AUCH SPIELE ANZEIGEN"

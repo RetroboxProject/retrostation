@@ -73,6 +73,10 @@ private:
 		std::string name;
 		Category category;
 		bool hidden = false;
+		bool marked = false; // an app that is marked as a game (Android)
+		std::string path;   // of the file: it may be gone by the time the apps are read again
+		// what marks it in its corner, in the grid
+		std::vector<std::unique_ptr<ImageComponent>> badges;
 		// in the grid
 		std::unique_ptr<ImageComponent> icon;
 		std::unique_ptr<TextComponent> label;

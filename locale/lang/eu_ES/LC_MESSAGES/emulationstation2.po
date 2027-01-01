@@ -6452,3 +6452,6 @@ msgstr "Jokorako deskargatutakoa (lehenetsia)"
 
 msgid "Decoration set"
 msgstr "Dekorazio multzoa"
+
+msgid "SHOW GAMES TOO"
+msgstr "ERAKUTSI JOKOAK ERE"
