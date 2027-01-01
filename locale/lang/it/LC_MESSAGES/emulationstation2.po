@@ -796,9 +796,6 @@ msgstr "PREPARAZIONE DELLA CARTELLA DEI DATI..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "PRIMA SERVE L'ACCESSO A TUTTI I FILE"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "ATTIVA IL MENU DI SPEGNIMENTO DI RETROSTATION IN ACCESSIBILITÀ"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -7333,3 +7330,12 @@ msgstr "Il set di cornici"
 
 msgid "SHOW GAMES TOO"
 msgstr "MOSTRA ANCHE I GIOCHI"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "RESTARE APERTO E MENU DI SPEGNIMENTO"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "Il frontend resta aperto dietro un gioco, e il pulsante di spegnimento del dock mostra il menu di spegnimento di Android. È nelle impostazioni di accessibilità"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "ATTIVA IL SERVIZIO DI RETROSTATION IN ACCESSIBILITÀ"

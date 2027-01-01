@@ -800,9 +800,6 @@ msgstr "PREPARANT LA CARPETA DE DADES..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "PRIMER CAL L'ACCÉS A TOTS ELS FITXERS"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "ACTIVA EL MENÚ D'APAGADA DE RETROSTATION A ACCESSIBILITAT"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -6155,3 +6152,12 @@ msgstr "El conjunt de decoracions"
 
 msgid "SHOW GAMES TOO"
 msgstr "MOSTRA TAMBÉ ELS JOCS"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "CONTINUAR OBERT I MENÚ D'APAGADA"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "El frontend continua obert darrere d'un joc, i el botó d'apagada del dock mostra el menú d'apagada d'Android. És a la configuració d'accessibilitat"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "ACTIVA EL SERVEI DE RETROSTATION A ACCESSIBILITAT"

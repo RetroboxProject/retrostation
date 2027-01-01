@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RetroStation</string>
-    <string name="power_menu_service_label">RetroStation power menu</string>
-    <string name="power_menu_service_description">Lets the power button of the home screen show the power menu of Android (power off, restart). It does not read the screen or anything you do.</string>
+    <string name="power_menu_service_label">RetroStation: stay open and power menu</string>
+    <string name="power_menu_service_description">Keeps the home screen open while a game is in front of it, and lets its power button show the power menu of Android (power off, restart). It does not read the screen or anything you do.</string>
     <string name="keep_alive_channel">Home screen</string>
     <string name="keep_alive_notification">RetroStation is waiting for you</string>
     <string name="tasks_channel">Downloads and tasks</string>

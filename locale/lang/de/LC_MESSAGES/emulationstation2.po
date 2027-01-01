@@ -799,9 +799,6 @@ msgstr "DATENORDNER WIRD VORBEREITET..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "ZUERST IST DER ZUGRIFF AUF ALLE DATEIEN NÖTIG"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "SCHALTE DAS EIN/AUS-MENÜ VON RETROSTATION IN DEN BEDIENUNGSHILFEN EIN"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -6147,3 +6144,12 @@ msgstr "Dekorations-Set"
 
 msgid "SHOW GAMES TOO"
 msgstr "AUCH SPIELE ANZEIGEN"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "OFFEN BLEIBEN UND EIN/AUS-MENÜ"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "Das Frontend bleibt hinter einem Spiel geöffnet, und die Ein/Aus-Taste des Docks zeigt das Ein/Aus-Menü von Android. Es ist in den Einstellungen der Bedienungshilfen"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "SCHALTE DEN DIENST VON RETROSTATION IN DEN BEDIENUNGSHILFEN EIN"

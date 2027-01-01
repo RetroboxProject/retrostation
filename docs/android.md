@@ -53,13 +53,13 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
   ```
 - **Root mode**, for the devices that have root, knows when a game is open: Home shows it, and it can be resumed or
   closed from there, as in Linux. Without it, a game is started and forgotten.
-- **Power menu**, to turn the device off or restart it from Home. Android calls it an accessibility service. While it is on,
-  Android also keeps Retrostation in memory, so no notification is needed for that.
+- **Stay open and power menu**: Android keeps Retrostation in memory behind a game, with no notification, and Home can turn
+  the device off or restart it. Android calls it an accessibility service.
 
 ## If something fails
 
-- **It starts again when you come back from a game:** Android closed it to have more memory for the game. Turn the power
-  menu on (see above) or, without it, leave its *Home screen* notifications allowed: one is shown while another app is in
+- **It starts again when you come back from a game:** Android closed it to have more memory for the game. Turn *Stay open and
+  power menu* on (see above) or, without it, leave its *Home screen* notifications allowed: one is shown while another app is in
   front.
 - **A game does not start:** start the emulator by itself first; most of them ask something the first time.
 - `adb logcat -s RetroStation` shows the log, and

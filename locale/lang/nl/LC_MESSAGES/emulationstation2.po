@@ -802,9 +802,6 @@ msgstr "DATAMAP VOORBEREIDEN..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "EERST IS TOEGANG TOT ALLE BESTANDEN NODIG"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "ZET HET AAN/UIT-MENU VAN RETROSTATION AAN BIJ TOEGANKELIJKHEID"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -6137,3 +6134,12 @@ msgstr "Decoratieset"
 
 msgid "SHOW GAMES TOO"
 msgstr "OOK SPELLEN TONEN"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "OPEN BLIJVEN EN AAN/UIT-MENU"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "De frontend blijft open achter een spel, en de aan/uit-knop van het dock toont het aan/uit-menu van Android. Het staat bij de toegankelijkheidsinstellingen"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "ZET DE DIENST VAN RETROSTATION AAN BIJ TOEGANKELIJKHEID"

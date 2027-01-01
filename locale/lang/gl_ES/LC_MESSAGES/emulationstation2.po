@@ -796,9 +796,6 @@ msgstr "PREPARANDO O CARTAFOL DE DATOS..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "PRIMEIRO FAI FALTA O ACCESO A TODOS OS FICHEIROS"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "ACTIVA O MENÚ DE APAGADO DE RETROSTATION EN ACCESIBILIDADE"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -6165,3 +6162,12 @@ msgstr "O estilo de decoración"
 
 msgid "SHOW GAMES TOO"
 msgstr "AMOSAR TAMÉN OS XOGOS"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "SEGUIR ABERTO E MENÚ DE APAGADO"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "O frontend segue aberto detrás dun xogo, e o botón de apagado do dock mostra o menú de apagado de Android. Está nos axustes de accesibilidade"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "ACTIVA O SERVIZO DE RETROSTATION EN ACCESIBILIDADE"

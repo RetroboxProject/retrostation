@@ -800,9 +800,6 @@ msgstr "PRÉPARATION DU DOSSIER DE DONNÉES..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "IL FAUT D’ABORD L’ACCÈS À TOUS LES FICHIERS"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "ACTIVE LE MENU D’ALIMENTATION DE RETROSTATION DANS L’ACCESSIBILITÉ"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -6139,3 +6136,12 @@ msgstr "Le pack de décorations"
 
 msgid "SHOW GAMES TOO"
 msgstr "AFFICHER AUSSI LES JEUX"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "RESTER OUVERT ET MENU D’ALIMENTATION"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "Le frontend reste ouvert derrière un jeu, et le bouton d’alimentation du dock affiche le menu d’alimentation d’Android. Il est dans les paramètres d’accessibilité"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "ACTIVE LE SERVICE DE RETROSTATION DANS L’ACCESSIBILITÉ"

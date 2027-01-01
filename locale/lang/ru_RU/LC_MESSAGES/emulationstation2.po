@@ -797,9 +797,6 @@ msgstr "ПОДГОТОВКА ПАПКИ ДАННЫХ..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "СНАЧАЛА НУЖЕН ДОСТУП КО ВСЕМ ФАЙЛАМ"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "ВКЛЮЧИ МЕНЮ ПИТАНИЯ RETROSTATION В СПЕЦИАЛЬНЫХ ВОЗМОЖНОСТЯХ"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -7142,3 +7139,12 @@ msgstr "Набор декораций"
 
 msgid "SHOW GAMES TOO"
 msgstr "ПОКАЗЫВАТЬ И ИГРЫ"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "НЕ ЗАКРЫВАТЬСЯ И МЕНЮ ПИТАНИЯ"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "Фронтенд остаётся открытым за игрой, а кнопка питания в доке показывает меню питания Android. Это в настройках специальных возможностей"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "ВКЛЮЧИ СЛУЖБУ RETROSTATION В СПЕЦИАЛЬНЫХ ВОЗМОЖНОСТЯХ"

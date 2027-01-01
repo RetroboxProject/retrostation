@@ -43,7 +43,7 @@ namespace
 		{
 			{ "files", _("ACCESS TO ALL THE FILES"), _("Android only lets the two folders below be read with it") },
 			{ "home", _("HOME APP"), _("The home button of the device comes back here, from any emulator") },
-			{ "power", _("POWER MENU"), _("The power button of the dock shows the power menu of Android. It is in the accessibility settings") },
+			{ "power", _("STAY OPEN AND POWER MENU"), _("The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings") },
 			{ "usage", _("USAGE ACCESS"), _("To know how long each game was played") },
 			{ "running", _("SEE WHAT IS OPEN"), _("To know which game is open and resume it, without root. It is given from a computer") },
 			{ "updates", _("INSTALL UPDATES"), _("The new versions are installed from the frontend itself") },
@@ -210,7 +210,7 @@ void GuiAndroidSetup::askForPowerMenu(Window* window)
 	const bool allowed = SDL_GetAndroidSDKVersion() < 33 ||
 		(Settings::getInstance()->getBool("AndroidRootMode") && AndroidBridge::run("android-allow-restricted") == 0);
 
-	const std::string text = _("TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY");
+	const std::string text = _("TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY");
 	const auto open = [window] { askFor(window, "power"); };
 	if (allowed)
 		window->pushGui(new GuiMsgBox(window, text, _("OK"), open, _("CANCEL"), nullptr));

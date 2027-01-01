@@ -796,9 +796,6 @@ msgstr "DATUEN KARPETA PRESTATZEN..."
 msgid "THE ACCESS TO ALL THE FILES IS NEEDED FIRST"
 msgstr "LEHENENGO FITXATEGI GUZTIETARAKO SARBIDEA BEHAR DA"
 
-msgid "TURN ON THE RETROSTATION POWER MENU IN ACCESSIBILITY"
-msgstr "AKTIBATU RETROSTATIONEN ITZALTZE-MENUA IRISGARRITASUNEAN"
-
 msgid ""
 "If Android refuses it, go to the info of the app, press the three dots and "
 "allow the restricted settings. Then try again."
@@ -6455,3 +6452,12 @@ msgstr "Dekorazio multzoa"
 
 msgid "SHOW GAMES TOO"
 msgstr "ERAKUTSI JOKOAK ERE"
+
+msgid "STAY OPEN AND POWER MENU"
+msgstr "IREKITA JARRAITU ETA ITZALTZE-MENUA"
+
+msgid "The frontend stays open behind a game, and the power button of the dock shows the power menu of Android. It is in the accessibility settings"
+msgstr "Frontend-a irekita geratzen da joko baten atzean, eta dock-eko itzaltze-botoiak Androiden itzaltze-menua erakusten du. Irisgarritasun-ezarpenetan dago"
+
+msgid "TURN ON THE RETROSTATION SERVICE IN ACCESSIBILITY"
+msgstr "AKTIBATU RETROSTATIONEN ZERBITZUA IRISGARRITASUNEAN"
