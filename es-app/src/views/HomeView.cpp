@@ -870,8 +870,8 @@ void HomeView::refreshClock()
 	mNow = time(nullptr);
 	mLocal = *localtime(&mNow);
 	const struct tm& local = mLocal;
-	const auto theme = ThemeData::getMenuTheme();
 
+	// (the colors are set when they are drawn: see renderTile)
 	for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
 	{
 		TileView& view = mTileViews[i];
@@ -886,11 +886,6 @@ void HomeView::refreshClock()
 			view.big->setText(EsLocale::formatTime("%d", local));
 			view.small->setText(Utils::String::toUpper(EsLocale::formatTime("%a %b", local)));
 		}
-		else
-			continue;
-
-		view.big->setColor(theme->Text.color);
-		view.small->setColor(theme->Text.color);
 	}
 }
 
