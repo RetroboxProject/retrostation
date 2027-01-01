@@ -200,17 +200,14 @@ void GuiSettings::addSubMenu(const std::string& label, const std::function<void(
 void GuiSettings::addInputTextConfigRow(const std::string& title, const std::string& settingsID, bool password, bool storeInSettings
 	, const std::function<void(Window*, std::string/*title*/, std::string /*value*/, const std::function<void(std::string)>& onsave)>& customEditor)
 {
-	std::string localSettingsID = settingsID;
-	bool localStoreInSettings = storeInSettings;
-	auto valuePtr = std::make_shared<std::string>(localStoreInSettings ? Settings::getInstance()->getString(localSettingsID) : SystemConf::getInstance()->get(localSettingsID));
+	const std::string value = storeInSettings ? Settings::getInstance()->getString(settingsID) : SystemConf::getInstance()->get(settingsID);
 
-	addInputTextRow(title, *valuePtr, password, customEditor, [localSettingsID, localStoreInSettings, valuePtr](const std::string& newVal)
+	addInputTextRow(title, value, password, customEditor, [settingsID, storeInSettings](const std::string& newVal)
 	{
-		*valuePtr = newVal;
-		if (localStoreInSettings)
-			Settings::getInstance()->setString(localSettingsID, newVal);
+		if (storeInSettings)
+			Settings::getInstance()->setString(settingsID, newVal);
 		else
-			SystemConf::getInstance()->set(localSettingsID, newVal);
+			SystemConf::getInstance()->set(settingsID, newVal);
 	});
 }
 
@@ -311,18 +308,15 @@ void GuiSettings::addFileBrowser(const std::string& title, const std::string& se
 	bracket->setResize(Vector2f(0, lbl->getFont()->getLetterHeight()));
 	row.addElement(bracket, false);
 
-	std::string localSettingsID = settingsID;
-	bool localStoreInSettings = storeInSettings;
-
-	auto updateVal = [this, ed, localSettingsID, localStoreInSettings](const std::string &newVal)
+	auto updateVal = [this, ed, settingsID, storeInSettings](const std::string &newVal)
 	{
 		ed->setValue(newVal);			
 		mMenu.updateSize();
 
-		if (localStoreInSettings)
-			Settings::getInstance()->setString(localSettingsID, newVal);
+		if (storeInSettings)
+			Settings::getInstance()->setString(settingsID, newVal);
 		else
-			SystemConf::getInstance()->set(localSettingsID, newVal);
+			SystemConf::getInstance()->set(settingsID, newVal);
 	};
 
 	row.makeAcceptInputHandler([window, title, type, ed, updateVal]
@@ -349,12 +343,9 @@ std::shared_ptr<SwitchComponent> GuiSettings::addSwitch(const std::string& title
 	else 
 		addWithLabel(title, comp, false, nullptr, iconName);
 
-	std::string localSettingsID = settingsID;
-	bool localStoreInSettings = storeInSettings;
-
-	addSaveFunc([comp, localStoreInSettings, localSettingsID, onChanged]
+	addSaveFunc([comp, storeInSettings, settingsID, onChanged]
 	{
-		bool changed = localStoreInSettings ? Settings::getInstance()->setBool(localSettingsID, comp->getState()) : SystemConf::getInstance()->setBool(localSettingsID, comp->getState());
+		bool changed = storeInSettings ? Settings::getInstance()->setBool(settingsID, comp->getState()) : SystemConf::getInstance()->setBool(settingsID, comp->getState());
 		if (changed && onChanged != nullptr)
 			onChanged();
 	});
@@ -374,12 +365,9 @@ std::shared_ptr<OptionListComponent<std::string>> GuiSettings::addOptionList(con
 	else 
 		addWithLabel(title, comp, false, nullptr, iconName);
 
-	std::string localSettingsID = settingsID;
-	bool localStoreInSettings = storeInSettings;
-
-	addSaveFunc([comp, localStoreInSettings, localSettingsID, onChanged]
+	addSaveFunc([comp, storeInSettings, settingsID, onChanged]
 	{
-		bool changed = localStoreInSettings ? Settings::getInstance()->setString(localSettingsID, comp->getSelected()) : SystemConf::getInstance()->set(localSettingsID, comp->getSelected());
+		bool changed = storeInSettings ? Settings::getInstance()->setString(settingsID, comp->getSelected()) : SystemConf::getInstance()->set(settingsID, comp->getSelected());
 		if (changed && onChanged != nullptr)
 			onChanged();
 	});
