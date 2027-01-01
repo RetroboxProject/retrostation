@@ -49,11 +49,29 @@ static bool twoFingers(Vector2f& middle, float& apart)
 	return false;
 }
 
+// A tap that follows another closely, in time (300 ms, as in Android) and in place, makes a double one
+static bool doubleTap(int x, int y)
+{
+	static unsigned int time = 0;
+	static Vector2i point;
+
+	const unsigned int now = SDL_GetTicks();
+	const bool second = time != 0 && now - time <= 300 &&
+		std::hypot((float)(x - point.x()), (float)(y - point.y())) <= 4 * Renderer::getTouchSlop();
+
+	time = second ? 0 : now;
+	point = Vector2i(x, y);
+	return second;
+}
+
 class ZoomableImageComponent : public ImageComponent
 {
 public:
-	ZoomableImageComponent(Window* window, const std::string& image) : ImageComponent(window, true, false)
+	// "viewer" has the pages that it was opened from, if any
+	ZoomableImageComponent(Window* window, const std::string& image, GuiImageViewer* viewer = nullptr) : ImageComponent(window, true, false)
 	{
+		mViewer = viewer;
+		mTapPoint = Vector2i(-1, -1);
 		mLocked = false;
 		mFirstShow = true;
 		mZooming = 0;
@@ -70,15 +88,14 @@ public:
 		setMaxSize(Renderer::getScreenWidth(), Renderer::getScreenHeight());	
 	}
 
-	void runAnimation()
+	// It fills the screen. "always": even if it does already, as a picture with the shape of the screen
+	void enlarge(bool always)
 	{
 		auto sz = getSize();
 		if (sz.x() > 0 && sz.y() > 0)
 		{
-			auto fromOrigin = getOrigin();
-			auto fromScale = getScale();
 			auto toScale = Renderer::getScreenWidth() / sz.x();
-			auto toOrigin = fromOrigin;
+			auto toOrigin = getOrigin();
 
 			auto imgHeight = sz.y() * toScale;
 			if (imgHeight > Renderer::getScreenHeight())
@@ -86,20 +103,47 @@ public:
 			else
 				toScale = Renderer::getScreenHeight() / sz.y();
 
-			Animation* infoFadeIn = new LambdaAnimation([this, fromScale, toScale, fromOrigin, toOrigin](float t)
-			{
-				auto cubic = Math::easeOutCubic(t);
-				auto scale = fromScale * (1.0f - cubic) + toScale * cubic;
-
-				auto originX = fromOrigin.x() * (1.0f - cubic) + toOrigin.x() * cubic;
-				auto originY = fromOrigin.y() * (1.0f - cubic) + toOrigin.y() * cubic;
-
-				setScale(scale);
-				setOrigin(originX, originY);
-			}, 350);
-
-			setAnimation(infoFadeIn);
+			zoomTo(always && toScale < 1.05f ? 2.0f : toScale, toOrigin);
 		}
+	}
+
+	void zoomTo(float toScale, const Vector2f& toOrigin)
+	{
+		auto fromOrigin = getOrigin();
+		auto fromScale = getScale();
+
+		Animation* infoFadeIn = new LambdaAnimation([this, fromScale, toScale, fromOrigin, toOrigin](float t)
+		{
+			auto cubic = Math::easeOutCubic(t);
+			auto scale = fromScale * (1.0f - cubic) + toScale * cubic;
+
+			auto originX = fromOrigin.x() * (1.0f - cubic) + toOrigin.x() * cubic;
+			auto originY = fromOrigin.y() * (1.0f - cubic) + toOrigin.y() * cubic;
+
+			setScale(scale);
+			setOrigin(originX, originY);
+		}, 350);
+
+		setAnimation(infoFadeIn);
+	}
+
+	// A tap off the picture leaves the viewer; a double one on it makes it bigger or takes it back
+	void tap(int x, int y)
+	{
+		if (!Renderer::getScreenRect(getTransform(), getSize(), true).contains(x, y))
+		{
+			GuiImageViewer* viewer = mViewer;
+			delete this;
+			delete viewer;
+		}
+		else if (!doubleTap(x, y))
+			return;
+		else if (mViewer != nullptr) // (back to the pages)
+			delete this;
+		else if (getScale() > 1.01f)
+			zoomTo(1.0f, Vector2f(0.5f, 0.5f));
+		else
+			enlarge(true);
 	}
 
 	std::vector<HelpPrompt> getHelpPrompts()
@@ -120,7 +164,7 @@ public:
 		if (mFirstShow)
 		{
 			mFirstShow = false;
-			runAnimation();
+			enlarge(mViewer != nullptr); // (from the pages, which show it whole)
 		}
 
 		pinch();
@@ -160,6 +204,7 @@ public:
 		}
 
 		cancelAnimation(0); // (the one that fits the picture as it opens)
+		mTapPoint = Vector2i(-1, -1);
 
 		const Vector2f size = getSize();
 		if (mPinchApart > 0 && size.x() > 0 && size.y() > 0)
@@ -290,6 +335,9 @@ public:
 
 	void onMouseMove(int x, int y)
 	{
+		if (std::hypot((float)(x - mTapPoint.x()), (float)(y - mTapPoint.y())) > Renderer::getTouchSlop())
+			mTapPoint = Vector2i(-1, -1); // (it is a drag)
+
 		if (mPinchApart > 0) // (the first finger of a pinch is the pointer too: it does not drag by itself)
 		{
 			mPressedPoint = Vector2i(x, y);
@@ -323,11 +371,16 @@ public:
 		{
 			if (pressed)
 			{
-				mPressedPoint = Vector2i(x, y);
+				mPressedPoint = mTapPoint = Vector2i(x, y);
 				mWindow->setMouseCapture(this);
 			}
 			else if (mWindow->hasMouseCapture(this))
+			{
 				mWindow->releaseMouseCapture();
+
+				if (mTapPoint.x() != -1)
+					tap(x, y); // (the last thing: it may delete this)
+			}
 
 			return true;
 		}
@@ -336,7 +389,9 @@ public:
 	}
 
 private:
+	GuiImageViewer* mViewer;
 	Vector2i mPressedPoint;
+	Vector2i mTapPoint;		// where the press was, while it can be a tap
 	Vector2f mMoving;
 	float	 mZooming;
 	bool	 mFirstShow;
@@ -400,6 +455,7 @@ GuiImageViewer::GuiImageViewer(Window* window, bool linearSmooth) :
 	mTheme->loadFile("imageviewer", emptyMap, xml, false);
 
 	mGrid.applyTheme(mTheme, "grid", "gamegrid", 0);
+	mGrid.setTapCallback([this](int x, int y) { tap(x, y); });
 
 	animateTo(Vector2f(0, Renderer::getScreenHeight()), Vector2f(0, 0));
 }
@@ -631,6 +687,19 @@ GuiImageViewer::~GuiImageViewer()
 	Utils::FileSystem::deleteDirectoryFiles(pdfFolder, true);
 }
 
+// A tap off the page closes the viewer; a double one on it opens it bigger
+void GuiImageViewer::tap(int x, int y)
+{
+	auto tile = mGrid.getSelectedTile();
+	const Vector2f size = tile == nullptr ? Vector2f::Zero() : tile->getLaunchTargetSize();
+
+	// (the page that is shown is in the middle)
+	if (!Renderer::Rect((mSize.x() - size.x()) / 2, (mSize.y() - size.y()) / 2, size.x(), size.y()).contains(x, y))
+		delete this;
+	else if (doubleTap(x, y))
+		accept();
+}
+
 bool GuiImageViewer::accept()
 {
 	std::string path = mGrid.getSelected();
@@ -641,7 +710,7 @@ bool GuiImageViewer::accept()
 			if (Utils::FileSystem::getLowerExtension(mPdf) != ".pdf")
 			{
 				path = mGrid.getImage(path);
-				mWindow->pushGui(new ZoomableImageComponent(mWindow, path));
+				mWindow->pushGui(new ZoomableImageComponent(mWindow, path, this));
 			}
 			else
 			{
@@ -658,9 +727,9 @@ bool GuiImageViewer::accept()
 
 						return path;
 					},
-					[window](std::string file)
+					[this, window](std::string file)
 					{
-						window->pushGui(new ZoomableImageComponent(window, file));
+						window->pushGui(new ZoomableImageComponent(window, file, this));
 					})
 				);
 			}
@@ -669,7 +738,7 @@ bool GuiImageViewer::accept()
 		{
 			// (the images of the grid are known by a key, not by their path)
 			const std::string image = mGrid.getImage(path);
-			mWindow->pushGui(new ZoomableImageComponent(mWindow, image.empty() ? path : image));
+			mWindow->pushGui(new ZoomableImageComponent(mWindow, image.empty() ? path : image, this));
 		}
 	}
 

@@ -33,6 +33,7 @@ protected:
 	void loadPdf(const std::string& imagePath);
 	void loadCbz(const std::string& imagePath);
 	void loadImages(std::vector<std::string>& images);
+	void tap(int x, int y);
 
 	ImageGridComponent<std::string> mGrid;
 	std::shared_ptr<ThemeData> mTheme;

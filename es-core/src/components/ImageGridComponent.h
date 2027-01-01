@@ -198,6 +198,8 @@ public:
 
 	void onSizeChanged() override;
 	inline void setCursorChangedCallback(const std::function<void(CursorState state)>& func) { mCursorChangedCallback = func; }
+	// what a tap on the selected one does, instead of choosing it
+	inline void setTapCallback(const std::function<void(int x, int y)>& func) { mTapCallback = func; }
 
 	void setThemeName(std::string name) { mName = name; };
 
@@ -493,6 +495,7 @@ private:
 	ScrollbarComponent mScrollbar;
 
 	std::function<void(CursorState state)> mCursorChangedCallback;
+	std::function<void(int x, int y)> mTapCallback;
 
 	// Mouse
 	int		  mPressedCursor;
@@ -2708,7 +2711,12 @@ bool ImageGridComponent<T>::onMouseClick(int button, bool pressed, int x, int y)
 			mIsDragging = false;
 
 			if (!dragging && btnDownCursor == mCursor)
-				mWindow->choose(this);
+			{
+				if (mTapCallback)
+					mTapCallback(x, y); // (the last thing: it may take the grid away)
+				else
+					mWindow->choose(this);
+			}
 		}
 
 		return true;
