@@ -13,7 +13,8 @@ class SystemData;
 class GuiGameOptions : public GuiSideMenu
 {
 public:
-	GuiGameOptions(Window* window, FileData* game);
+	// asApp: opened from the drawer of apps, where what is a game too is one more app
+	GuiGameOptions(Window* window, FileData* game, bool asApp = false);
 	virtual ~GuiGameOptions();
 
 	bool input(InputConfig* config, Input input) override;

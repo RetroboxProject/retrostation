@@ -734,7 +734,7 @@ void AppsView::openMenu()
 	mHeld.release();
 	mAppMenuOpen = true;
 	mMenuPath = mItems[mSelected]->game->getPath();
-	mWindow->pushGui(new GuiGameOptions(mWindow, mItems[mSelected]->game));
+	mWindow->pushGui(new GuiGameOptions(mWindow, mItems[mSelected]->game, true));
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -573,6 +573,14 @@ namespace AndroidApps
 			if (Utils::FileSystem::getStem(file) == stem)
 				Utils::FileSystem::removeFile(file);
 
+		// (hidden or shown as a game, it stays so in the drawer)
+		const auto app = sByComponent.find(componentOfMarked(game));
+		if (app != sByComponent.end())
+		{
+			app->second->setMetadata(MetaDataId::Hidden, game->getHidden() ? "true" : "false");
+			saveHidden(app->second);
+		}
+
 		AppsView::invalidate();
 	}
 

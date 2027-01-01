@@ -9,6 +9,7 @@ retrobox-battery-*: of batocera-emulationstation (MIT License).
 retrobox-discs: two of album-fill, one behind the other.
 retrobox-gun: the one that Retrostation already had.
 retrobox-gamepad, retrobox-shut-down, retrobox-log-out: drawn for Retrostation.
+retrobox-gamepad-off: retrobox-gamepad with the stroke of eye-off-fill.
 retrobox-home: drawn by Retrobox's author. It is in button_hotkey of ../help too.
 simpleicons-android: of Simple Icons (https://simpleicons.org), CC0 1.0. Android is a trademark of Google LLC.
 

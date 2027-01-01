@@ -38,7 +38,7 @@
 #include "guis/GuiRommSaves.h"
 #include "SystemConf.h"
 
-GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(window, game->getName()), mReloadAll(false)
+GuiGameOptions::GuiGameOptions(Window* window, FileData* game, bool asApp) : GuiSideMenu(window, game->getName()), mReloadAll(false)
 {
 	mGame = game;
 	mSystem = game->getSystem();
@@ -65,7 +65,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 	bool hasZaparoo = Zaparoo::isZaparooEnabled();
 
 	// an app is not a game: it is edited here (its data, its pictures, its options), and not much else
-	const bool isApp = AppsView::isApp(game);
+	const bool isApp = asApp || AppsView::isApp(game);
 
 	// an app of the phone is not a file that can be deleted: it is uninstalled (below)
 	// (and one that is marked as a game is taken out of the games, or uninstalled)
@@ -87,7 +87,8 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		hasCheevos = hasCheevos && !GuiAchievementsPage::isAvailable(game);
 	}
 
-	if (hasManual || hasMap || hasCheevos || hasMagazine || hasVideo || hasAlternateMedias)
+	// (an app has its icon and its banner, not media to look at)
+	if (!isApp && (hasManual || hasMap || hasCheevos || hasMagazine || hasVideo || hasAlternateMedias))
 	{
 		mMenu.addGroup(_("MEDIA"));
 
@@ -188,7 +189,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				close();
 			},
 				_("NO"), nullptr));
-		}, isMarkedApp ? ":/icons/arrow-go-back-line.svg" : ":/icons/delete-bin-fill.svg");
+		}, isMarkedApp ? ":/icons/retrobox-gamepad-off.svg" : ":/icons/delete-bin-fill.svg");
 	};
 
 	// The settings of Android about the app
@@ -204,7 +205,7 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 				mWindow->pushGui(new GuiMsgBox(mWindow, _("THE INFO OF THE APP COULD NOT BE OPENED"), _("OK"), nullptr, GuiMsgBoxIcon::ICON_ERROR));
 			else
 				close();
-		}, isMarkedApp ? ":/icons/smartphone-fill.svg" : ":/icons/information-fill.svg"); // (a game has its own info too)
+		}, ":/icons/information-fill.svg");
 #endif
 	};
 
@@ -549,11 +550,14 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 		{
 			addAppInfo();
 
+			// what makes it a game or stops it from being one goes in the same place
+			if (isMarkedApp)
+				addDeletion();
 #ifdef __ANDROID__
-			if (isInstalledApp)
+			else if (isInstalledApp)
 			{
-				// the app becomes a game of the library (system "androidapps") and leaves the drawer; to bring it back, the
-				// game is deleted from its list (that does not uninstall it)
+				// the app becomes a game of the library (system "androidapps") and leaves the drawer (unless it shows the
+				// games too)
 				mMenu.addEntry(_("MARK AS GAME"), false, [this, game]
 				{
 					Window* window = mWindow;
@@ -576,12 +580,16 @@ GuiGameOptions::GuiGameOptions(Window* window, FileData* game) : GuiSideMenu(win
 					AndroidApps::saveHidden(target);
 				else
 #endif
+				{
 					updateGamelist(target->getSystem());
+					ViewController::get()->onFileChanged(target, FILE_METADATA_CHANGED); // (its list, if it is a game)
+				}
 				close();
 			}, game->getHidden() ? ":/icons/eye-fill.svg" : ":/icons/eye-off-fill.svg");
 
 			addUninstall();
-			addDeletion();
+			if (!isMarkedApp)
+				addDeletion();
 		}
 	}
 	else if (game->hasKeyboardMapping())
