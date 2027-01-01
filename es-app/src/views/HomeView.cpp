@@ -468,39 +468,35 @@ FileData* HomeView::lastPlayedGame()
 	return last;
 }
 
-// The game the random widget suggests: one among all the games there are (the ones shown), another one each
-// time it is asked for. It is kept by system and path, not by pointer: the lists are made again at any moment
-void HomeView::pickRandomGame()
+// One among all the games there are (the ones shown), another one than `previous` if there is another
+static FileData* randomGame(const std::string& previous)
 {
-	mRandomKnown = true;
-	mRandomSystem.clear();
-	mRandomPath.clear();
-
 	// (the same systems the tile that continues looks at: no collections, no home)
-	int total = 0;
-	for (SystemData* system : SystemData::sSystemVector)
-		if (!system->isCollection() && !system->isHomeOnly())
-			total += (int)system->getRootFolder()->getFilesRecursive(GAME, true).size();
-
-	if (total == 0)
-		return;
-
-	int target = Randomizer::random(total);
+	std::vector<FileData*> games;
 	for (SystemData* system : SystemData::sSystemVector)
 	{
 		if (system->isCollection() || system->isHomeOnly())
 			continue;
 
-		const std::vector<FileData*> games = system->getRootFolder()->getFilesRecursive(GAME, true);
-		if (target < (int)games.size())
-		{
-			mRandomSystem = system->getName();
-			mRandomPath = games[target]->getPath();
-			return;
-		}
-
-		target -= (int)games.size();
+		const std::vector<FileData*> shown = system->getRootFolder()->getFilesRecursive(GAME, true);
+		games.insert(games.end(), shown.cbegin(), shown.cend());
 	}
+
+	if (games.empty())
+		return nullptr;
+
+	const size_t picked = Randomizer::random((int)games.size());
+	return games[picked]->getPath() != previous ? games[picked] : games[(picked + 1) % games.size()];
+}
+
+// The game the random widget suggests, another one each time it is asked for. It is kept by system and path, not by
+// pointer: the lists are made again at any moment
+void HomeView::pickRandomGame()
+{
+	const FileData* game = randomGame(mRandomPath);
+	mRandomKnown = true;
+	mRandomSystem = game != nullptr ? game->getSystemName() : "";
+	mRandomPath = game != nullptr ? game->getPath() : "";
 }
 
 // Another suggestion (back on Home with nothing open, or the Y button): a different one, and the tiles are
@@ -512,8 +508,6 @@ void HomeView::rollRandomGame(bool sound)
 
 	const std::string before = mRandomPath;
 	pickRandomGame();
-	for (int tries = 0; tries < 3 && !mRandomPath.empty() && mRandomPath == before; tries++)
-		pickRandomGame();
 
 	if (sound)
 		Sound::navigation(Sound::Nav::Scroll);
@@ -1090,8 +1084,10 @@ void HomeView::move(int dx, int dy)
 // the views again
 void HomeView::openTile(Window* window, const HomeLayout::Tile& tile)
 {
-	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() : findGame(tile.system, tile.path);
-	if (game == nullptr && tile.kind != HomeLayout::Kind::Continue)
+	// (a random tile that was pressed before the games were read has none yet: it is chosen now)
+	const bool unpicked = tile.kind == HomeLayout::Kind::RandomGame && tile.path.empty();
+	FileData* game = tile.kind == HomeLayout::Kind::Continue ? lastPlayedGame() : unpicked ? randomGame("") : findGame(tile.system, tile.path);
+	if (game == nullptr && tile.kind != HomeLayout::Kind::Continue && !unpicked)
 		game = findGame(tile.system, pathOfFile(tile.system, Utils::FileSystem::getFileName(tile.path)));
 
 	if (game == nullptr)
