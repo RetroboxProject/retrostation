@@ -1305,6 +1305,8 @@
 		<emulators>
 			<emulator name="joey64" default="true"/>
 			<emulator name="mupen64plus"/>
+			<emulator name="mupen64plus-pro"/>
+			<emulator name="mupen64plus-amazon"/>
 			<emulator name="mupen64plus_next_libretro"/>
 			<emulator name="parallel_n64_libretro"/>
 			<emulator name="mupen64plus_next_gles2_libretro"/>
@@ -1323,6 +1325,8 @@
 			<emulator name="parallel_n64_libretro"/>
 			<emulator name="joey64"/>
 			<emulator name="mupen64plus"/>
+			<emulator name="mupen64plus-pro"/>
+			<emulator name="mupen64plus-amazon"/>
 			<emulator name="mupen64plus_next_gles2_libretro"/>
 		</emulators>
 	</system>
@@ -1655,6 +1659,7 @@
 		<extension>.ps3 .psn .iso .squashfs .pkg</extension>
 		<emulators>
 			<emulator name="rpcs3" default="true"/>
+			<emulator name="rpcs3-premium"/>
 			<emulator name="rpcs3_libretro"/>
 		</emulators>
 	</system>
@@ -1668,6 +1673,7 @@
 		<extension>.iso .cso .pbp .chd</extension>
 		<emulators>
 			<emulator name="ppsspp" default="true"/>
+			<emulator name="ppsspp-gold"/>
 			<emulator name="ppsspp_libretro"/>
 		</emulators>
 	</system>
@@ -2057,6 +2063,7 @@
 		<extension>.nro .xci .xcz .nsp .nsz</extension>
 		<emulators>
 			<emulator name="eden-emu" default="true"/>
+			<emulator name="eden-legacy"/>
 		</emulators>
 	</system>
 
@@ -2258,6 +2265,7 @@
 		<extension>.wua .wup .wud .wux .rpx .squashfs .wuhb</extension>
 		<emulators>
 			<emulator name="cemu" default="true"/>
+			<emulator name="cemu-alt"/>
 			<emulator name="cemu_libretro"/>
 		</emulators>
 	</system>
@@ -2272,6 +2280,8 @@
 		<extension>.desktop</extension>
 		<emulators>
 			<emulator name="winlator" default="true"/>
+			<emulator name="winlator-ludashi"/>
+			<emulator name="winlator-vanilla"/>
 			<emulator name="winnative"/>
 		</emulators>
 	</system>

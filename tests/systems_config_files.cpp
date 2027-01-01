@@ -284,16 +284,18 @@ namespace
 		check(SystemsConfigFiles::config().findConsole("testsystem") != nullptr, "and the console is played with it");
 		check(emulators() == sStockEmulators + 1, "and only it was added");
 
-		// (an emulator of stock that is taken out takes its consoles with it: they were only played with it)
+		// (the emulators of stock that are taken out take their consoles with them, if they were only played with them)
 		const size_t before = consoles();
-		check(SystemsConfigFiles::remove("eden-emu", false, error), "an emulator can be taken out: " + error);
+		for (const char* name : { "eden-emu", "eden-legacy" })
+			check(SystemsConfigFiles::remove(name, false, error), "an emulator can be taken out: " + error);
 		start();
 
 		check(SystemsConfigFiles::config().findEmulator("eden-emu") == nullptr, "it is gone");
-		check(SystemsConfigFiles::config().findConsole("switch") == nullptr, "and the console that was only played with it too");
+		check(SystemsConfigFiles::config().findConsole("switch") == nullptr, "and the console that was only played with them too");
 		check(consoles() == before - 1, "and only it");
 
 		deleteFile(file("emulators.xml.d/eden-emu.xml"));
+		deleteFile(file("emulators.xml.d/eden-legacy.xml"));
 		deleteFile(file("emulators.xml.d/myemulator.xml"));
 		deleteFile(file("systems.xml.d/testsystem.xml"));
 		start();

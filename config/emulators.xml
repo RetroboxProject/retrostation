@@ -18,9 +18,9 @@
 	                    of a game of ScummVM: the first line of its file), and %SYSTEM% is the folder of
 	                    the console. With "--min-version N" it is only for the app from that version (its code)
 	                    on. When the game that is started is the one of the last time, the options that clear
-	                    what the emulator has open are left out, so that it goes on with it. Several commands separated by " ;; " (the builds of one emulator: each
-	                    emulator has its own entry) are tried in order: the first
-	                    one whose app is installed is the one that starts.
+	                    what the emulator has open are left out, so that it goes on with it. Several commands separated by " ;; " are tried in order: the first one
+	                    whose app is installed is the one that starts. That is only for the builds of RetroArch and for
+	                    the activities of one app: any other package is an emulator of its own.
 	       <core>       instead of <command>, for a core of RetroArch: the name of its file
 	                    (<core>_libretro_android.so). It is started with the command of <libretro>, where
 	                    %CORE% is that name.
@@ -1048,7 +1048,13 @@
 	<emulator>
 		<name>ppsspp</name>
 		<label>PPSSPP</label>
-		<command>android-am start -n org.ppsspp.ppsspp/.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI% ;; android-am start -n org.ppsspp.ppssppgold/org.ppsspp.ppsspp.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</command>
+		<command>android-am start -n org.ppsspp.ppsspp/.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>ppsspp-gold</name>
+		<label>PPSSPP Gold</label>
+		<command>android-am start -n org.ppsspp.ppssppgold/org.ppsspp.ppsspp.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</command>
 	</emulator>
 
 	<emulator>
@@ -1108,7 +1114,19 @@
 	<emulator>
 		<name>mupen64plus</name>
 		<label>M64Plus FZ</label>
-		<command>android-am start -n org.mupen64plusae.v3.fzurita/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI% ;; android-am start -n org.mupen64plusae.v3.fzurita.pro/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI% ;; android-am start -n org.mupen64plusae.v3.fzurita.amazon/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+		<command>android-am start -n org.mupen64plusae.v3.fzurita/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>mupen64plus-pro</name>
+		<label>M64Plus FZ Pro</label>
+		<command>android-am start -n org.mupen64plusae.v3.fzurita.pro/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>mupen64plus-amazon</name>
+		<label>M64Plus FZ Amazon</label>
+		<command>android-am start -n org.mupen64plusae.v3.fzurita.amazon/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
 	</emulator>
 
 	<emulator>
@@ -1126,19 +1144,37 @@
 	<emulator>
 		<name>rpcs3</name>
 		<label>aPS3e</label>
-		<command>android-am start -n aenu.aps3e.premium/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI% ;; android-am start -n aenu.aps3e/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</command>
+		<command>android-am start -n aenu.aps3e/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>rpcs3-premium</name>
+		<label>aPS3e Premium</label>
+		<command>android-am start -n aenu.aps3e.premium/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</command>
 	</emulator>
 
 	<emulator>
 		<name>eden-emu</name>
 		<label>Eden</label>
-		<command>android-am start -n dev.eden.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI% ;; android-am start -n dev.legacy.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</command>
+		<command>android-am start -n dev.eden.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>eden-legacy</name>
+		<label>Eden Legacy</label>
+		<command>android-am start -n dev.legacy.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</command>
 	</emulator>
 
 	<emulator>
 		<name>cemu</name>
 		<label>Cemu</label>
-		<command>android-am start -n info.cemu.cemu/info.cemu.cemu.emulation.EmulationActivity -d %ROMURI% ;; android-am start -n info.cemu.Cemu/info.cemu.Cemu.emulation.EmulationActivity -d %ROMURI%</command>
+		<command>android-am start -n info.cemu.cemu/info.cemu.cemu.emulation.EmulationActivity -d %ROMURI%</command>
+	</emulator>
+
+	<emulator>
+		<name>cemu-alt</name>
+		<label>Cemu (info.cemu.Cemu)</label>
+		<command>android-am start -n info.cemu.Cemu/info.cemu.Cemu.emulation.EmulationActivity -d %ROMURI%</command>
 	</emulator>
 
 	<emulator>
@@ -1182,7 +1218,19 @@
 	<emulator>
 		<name>winlator</name>
 		<label>Winlator Cmod</label>
-		<command>android-am start -n com.winlator.cmod/.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.ludashi.benchmark/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM% ;; android-am start -n com.winlator.vanilla/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+		<command>android-am start -n com.winlator.cmod/.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
+
+	<emulator>
+		<name>winlator-ludashi</name>
+		<label>Winlator Ludashi</label>
+		<command>android-am start -n com.ludashi.benchmark/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
+
+	<emulator>
+		<name>winlator-vanilla</name>
+		<label>Winlator Vanilla</label>
+		<command>android-am start -n com.winlator.vanilla/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
 	</emulator>
 
 	<emulator>

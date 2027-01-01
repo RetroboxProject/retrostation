@@ -104,7 +104,8 @@ When the game that is started is the same as the last time, `--activity-clear-ta
 the emulator still has it open, it goes on with it.
 
 Several commands separated by ` ;; ` are tried in order, and the first one whose app is installed is the one
-that starts: that is how the 64 bit, the 32 bit and the store build of the same emulator are written.
+that starts. That is only for the 64 bit, 32 bit and store builds of RetroArch, and for an app that has more than one
+activity: any other package is an emulator of its own, even a fork or a paid build of another one.
 
 `-e QUITFOCUS true` tells RetroArch to close itself when it loses the focus, which is how a game ends without root. With
 root it is taken out of the command: RetroArch stays open behind the frontend, and it is resumed.
