@@ -277,15 +277,13 @@ void HomeView::openArtworkPicker()
 	std::vector<GuiTileArtPicker::Entry> entries;
 	HomeLayout::Tile usual = tile;
 	usual.art.clear();
-	usual.picture.clear();
 	bool custom = false;
 	entries.push_back({ _("DEFAULT"), tileArtwork(usual, game, app, custom), "" });
 
 	int current = 0;
-	const std::string chosen = !tile.art.empty() ? tile.art : (tile.picture.empty() ? "" : TileArtScrape::picturePath(game, tile.picture));
 	for (const Art& art : artworkOf(game))
 	{
-		if (!chosen.empty() && art.path == chosen)
+		if (art.path == tile.art)
 			current = (int)entries.size();
 
 		entries.push_back({ art.label, art.path, art.path });
@@ -299,14 +297,16 @@ void HomeView::openArtworkPicker()
 	const std::string name = game->getName();
 
 	// the tile is looked for again when the choice is made: the dashboard may have changed meanwhile
-	auto choose = [this, tile, game](const std::string& art)
+	auto choose = [this, tile, game, app](const std::string& art)
 	{
 		for (int i = 0; i < (int)mTiles.size(); i++)
 			if (mTiles[i].kind == tile.kind && mTiles[i].system == tile.system && mTiles[i].path == tile.path)
 			{
-				// a picture of the media of the frontend is kept as its kind; another one, as the file
-				mTiles[i].picture = TileArtScrape::pictureKind(game, art);
-				mTiles[i].art = mTiles[i].picture.empty() ? art : "";
+				// the picture the tile would show by itself is not kept: it goes on following the shape of the tile
+				HomeLayout::Tile usual = mTiles[i];
+				usual.art.clear();
+				bool custom = false;
+				mTiles[i].art = art == tileArtwork(usual, game, app, custom) ? "" : art;
 				saveTiles();
 				relayoutTiles(); // (the view of the tile is not the one it had)
 				return;

@@ -502,13 +502,6 @@ namespace HomeLayout
 				return false;
 			}
 
-			tile.picture = get("picture");
-			if (!tile.picture.empty() && tile.picture != "icon" && tile.picture != "banner")
-			{
-				error = "picture is neither icon nor banner";
-				return false;
-			}
-
 			tile.art = get("art");
 		}
 		else
@@ -667,8 +660,6 @@ namespace HomeLayout
 				out << "color: " << tile.color << "\n";
 			if (tile.kind == Kind::Shortcut)
 			{
-				if (!tile.picture.empty())
-					out << "picture: " << tile.picture << "\n";
 				if (!tile.art.empty())
 					out << "art: \"" << tile.art << "\"\n"; // (read as it is: only the quotes around it are taken out)
 			}

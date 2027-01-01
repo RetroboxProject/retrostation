@@ -83,7 +83,6 @@ namespace
 		Tile clock = widget(Kind::DigitalClock, 0, 0, 3, 1);
 		clock.color = "royal-blue";
 		Tile game = shortcut("/roms/snes/Game: \"One\" (Europe) #1.sfc", 3, 1);
-		game.picture = "banner";
 		game.art = "/media/snes/a \"quoted\" \\ name: 1.png";
 
 		const std::vector<Tile> tiles = roundTrips({ clock, game, widget(Kind::RandomGame, 0, 1, 2, 2) });
@@ -96,7 +95,6 @@ namespace
 		check(tiles[1].kind == Kind::RandomGame && tiles[1].col == 0 && tiles[1].row == 1, "a widget keeps its place");
 		check(tiles[2].sameShortcut(game.system, game.path), "a game keeps its file: " + tiles[2].path);
 		check(tiles[2].art == game.art, "a game keeps its picture: " + tiles[2].art);
-		check(tiles[2].picture == "banner", "and the kind of it");
 	}
 
 	void testRemoved()

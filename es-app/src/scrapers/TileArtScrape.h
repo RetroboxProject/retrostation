@@ -34,9 +34,6 @@ namespace TileArtScrape
 	// The file a game has for a resource of the scrapers, be it in its gamelist or in the media folder
 	std::string currentMedia(FileData* game, MetaDataId id);
 
-	// The kind ("icon" or "banner") of a file of the media of the game; "" if it is another file
-	std::string pictureKind(FileData* game, const std::string& path);
-
 	// Deletes the pictures of a game that are in the media folder (an app that is deleted leaves none)
 	void removePictures(FileData* game);
 

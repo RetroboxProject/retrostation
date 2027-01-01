@@ -400,8 +400,8 @@ std::vector<HomeView::Art> HomeView::artworkOf(FileData* game)
 std::string HomeView::tileArtwork(const HomeLayout::Tile& tile, FileData* game, bool app, bool& custom)
 {
 	custom = false;
-	// the kind of picture the tile asks for, among those of the media of the frontend, or the one that fits its shape
-	const std::string kind = !tile.picture.empty() ? tile.picture : tile.w == tile.h ? "icon" : tile.w > tile.h ? "banner" : "";
+	// the kind of picture of the media of the frontend that fits the shape of the tile
+	const std::string kind = tile.w == tile.h ? "icon" : tile.w > tile.h ? "banner" : "";
 
 	if (game == nullptr)
 	{

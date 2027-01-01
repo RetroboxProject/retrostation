@@ -325,18 +325,6 @@ std::string TileArtScrape::currentMedia(FileData* game, MetaDataId id)
 	return kind.empty() ? game->getMetadata(id) : picturePath(game, kind);
 }
 
-std::string TileArtScrape::pictureKind(FileData* game, const std::string& path)
-{
-	if (path.empty())
-		return "";
-
-	for (const char* kind : { "icon", "banner" })
-		if (picturePath(game, kind) == path)
-			return kind;
-
-	return "";
-}
-
 // The picture of the person for the tile: <name>_image-<when>, so that a new one is not taken for the one that was read before
 static const std::string OWN_PICTURE = "image-";
 
