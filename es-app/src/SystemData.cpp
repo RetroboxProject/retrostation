@@ -922,7 +922,6 @@ void SystemData::loadAdditionnalConfig(pugi::xml_node& srcSystems)
 bool SystemData::loadConfig(Window* window)
 {
 	deleteSystems();
-	ThemeData::setDefaultTheme(nullptr);
 
 	SystemLoader loader;
 	if (!loader.open())
@@ -947,16 +946,6 @@ bool SystemData::loadConfig(Window* window)
 		window->renderSplashScreen(_("Collections"), loader.progress());
 
 	setSystems(loader.take(), window);
-
-	for (auto sys : sSystemVector)
-	{
-		auto theme = sys->getTheme();
-		if (theme != nullptr)
-		{
-			ViewController::get()->onThemeChanged(theme);
-			break;
-		}
-	}
 
 	return true;
 }
@@ -1511,11 +1500,7 @@ void SystemData::updateDisplayedGameCount()
 
 void SystemData::loadTheme()
 {
-	// (the menus take their look from the theme of one of the systems: if it is this one, they follow it)
-	const bool isDefault = mTheme != nullptr && ThemeData::getDefaultTheme() == mTheme.get();
 	mTheme = std::make_shared<ThemeData>();
-	if (isDefault)
-		ThemeData::setDefaultTheme(mTheme.get());
 
 	std::string path = getThemePath();
 
@@ -1616,8 +1601,6 @@ void SystemData::loadTheme()
 	{
 		LOG(LogError) << e.what();
 		mTheme = std::make_shared<ThemeData>(); // reset to empty
-		if (isDefault)
-			ThemeData::setDefaultTheme(mTheme.get());
 	}
 }
 

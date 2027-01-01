@@ -186,13 +186,6 @@ void ViewController::loadMenuTheme()
 	LOG(LogInfo) << "ViewController: menu theme, screen " << Renderer::getScreenWidth() << "x" << Renderer::getScreenHeight()
 		<< ", large font " << (unsigned int)FONT_SIZE_LARGE << ", menu font scale " << Renderer::ScreenSettings::menuFontScale();
 
-	const std::string path = menuThemePath();
-	if (path.empty())
-	{
-		LOG(LogInfo) << "ViewController: menu theme: no theme file";
-		return;
-	}
-
 	std::map<std::string, std::string> variables;
 	variables["screen.width"] = std::to_string(Renderer::getScreenWidth());
 	variables["screen.height"] = std::to_string(Renderer::getScreenHeight());
@@ -214,15 +207,18 @@ void ViewController::loadMenuTheme()
 	variables["system.sortedBy"] = "";
 	variables["system.releaseYear"] = "";
 
+	// (without a file that says it, the menus have their own look)
 	auto theme = std::make_shared<ThemeData>();
+	const std::string path = menuThemePath();
 	try
 	{
-		theme->loadFile("home", variables, path);
+		if (!path.empty())
+			theme->loadFile("home", variables, path);
 	}
 	catch (std::exception& e)
 	{
 		LOG(LogError) << "ViewController: theme " << path << ": " << e.what();
-		return;
+		theme = std::make_shared<ThemeData>();
 	}
 
 	if (hasInstance())
@@ -230,7 +226,7 @@ void ViewController::loadMenuTheme()
 	else
 		ThemeData::setDefaultTheme(theme.get()); // (the screen of a task has no more views)
 	sMenuTheme = theme;
-	LOG(LogInfo) << "ViewController: menu theme loaded from " << path;
+	LOG(LogInfo) << "ViewController: menu theme loaded from " << (path.empty() ? "no file" : path);
 }
 
 void ViewController::playMusic(bool restart)
@@ -2267,13 +2263,8 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 		mCurrentView->onHide();
 	}
 	
-	ThemeData::setDefaultTheme(nullptr);
 	if (SystemData::sSystemVector.empty())
-	{
 		Library::cancel(mWindow); // (the systems it has read are drawn as it was before)
-		loadMenuTheme(); // (no systems to take it from)
-		playMusic();
-	}
 
 	SystemData* system = nullptr;
 
@@ -2338,15 +2329,9 @@ void ViewController::reloadAll(Window* window, bool reloadTheme)
 	}
 
 	// (before the views are made: they are drawn with it)
-	for (auto sys : SystemData::sSystemVector)
-	{
-		auto theme = sys->getTheme();
-		if (theme != nullptr)
-		{
-			onThemeChanged(theme);
-			break;
-		}
-	}
+	loadMenuTheme();
+	if (SystemData::sSystemVector.empty())
+		playMusic(); // (there are no systems to take it from)
 
 	if (gameListCount > 0)
 	{

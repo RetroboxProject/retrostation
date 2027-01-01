@@ -916,10 +916,9 @@ int main(int argc, char* argv[])
 		else
 			Library::read(&window, splashScreen && splashScreenProgress);
 
-		// (without systems, or without them yet, there is none for the menus to take their look from. The rest of the frontend does
-		// not depend on the games: the library tells what is wrong when it is asked for)
-		if (!Library::available())
-			ViewController::loadMenuTheme();
+		// (the menus have a theme of their own, whether there are games or not: the library tells what is wrong with them when it
+		// is asked for)
+		ViewController::loadMenuTheme();
 
 #ifdef __ANDROID__
 		AndroidEmulators::restore(); // (a game that was open before this start: what was played waits for the library if it is deferred)
