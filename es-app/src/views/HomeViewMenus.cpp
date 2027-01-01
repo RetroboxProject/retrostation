@@ -20,6 +20,7 @@ void HomeView::openOptions()
 
 void HomeView::resetTiles()
 {
+	removeTiles([](const HomeLayout::Tile&) { return true; }); // (Android lets go of its widgets)
 	HomeLayout::save(HomeLayout::tilesDir(), HomeLayout::defaults());
 	invalidate(true);
 }
