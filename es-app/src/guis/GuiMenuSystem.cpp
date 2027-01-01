@@ -1101,12 +1101,11 @@ void GuiMenu::openDateSettings(Window* window, bool withTimezone, int cursor)
 	// With what it is now, and with the reason if it could not be changed
 	auto reopen = [window, s, withTimezone](int row, const std::pair<std::string, int>& result)
 	{
-		// (when what changed it is done with it, and in its place already)
+		// (when what changed it is done with it)
 		window->postToUiThread([window, s, withTimezone, row, result]
 		{
 			s->close();
 			openDateSettings(window, withTimezone, row);
-			window->peekGui()->update(1000);
 			if (result.second != 0)
 				window->pushGui(new GuiMsgBox(window, result.first, _("OK"), nullptr));
 		}, s);

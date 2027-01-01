@@ -12,7 +12,10 @@
 static const int SLIDE_TIME = 220; // ms that a page takes to come in
 static const int SLIDE_STEP = 33;  // ms of it that a frame counts at most: a slow one does not skip it
 
-PageView::PageView(Window* window, const std::string& title, Kind kind) : GuiComponent(window), mKind(kind)
+// The page deleted in this frame without sliding out: one made now with its title is the same one, rebuilt
+static std::string sRebuilt;
+
+PageView::PageView(Window* window, const std::string& title, Kind kind) : GuiComponent(window), mKind(kind), mTitle(title)
 {
 	setSize((float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight());
 	if (kind == Kind::WINDOW)
@@ -26,9 +29,18 @@ PageView::PageView(Window* window, const std::string& title, Kind kind) : GuiCom
 	}));
 	addChild(mPageHeader.get());
 
-	// (the first screens have nothing under them)
-	if (kind == Kind::PAGE && ViewController::hasInstance() && sectionTransitionStyle() != "instant")
+	// (the first screens have nothing under them, and a rebuilt one was already there)
+	if (kind == Kind::PAGE && ViewController::hasInstance() && sectionTransitionStyle() != "instant" && title != sRebuilt)
 		mSlide = 1.0f;
+}
+
+PageView::~PageView()
+{
+	if (mKind != Kind::PAGE || mLeaving)
+		return;
+
+	sRebuilt = mTitle;
+	mWindow->postToUiThread([] { sRebuilt.clear(); }); // (on the next frame)
 }
 
 bool PageView::inFront() const

@@ -14,6 +14,8 @@
 class PageView : public GuiComponent
 {
 public:
+	~PageView() override;
+
 	bool input(InputConfig* config, Input input) override;
 	void update(int deltaTime) override;
 	void render(const Transform4x4f& parentTrans) override;
@@ -52,6 +54,7 @@ protected:
 
 private:
 	const Kind mKind;
+	const std::string mTitle;
 	bool mLeaving = false;
 	int mSlideTime = 0;
 	float mSlide = 0.0f; // how much of it is out of the screen
