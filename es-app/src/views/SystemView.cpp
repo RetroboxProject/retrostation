@@ -543,7 +543,7 @@ bool SystemView::showNavigationBar()
 	auto sortMode = Settings::getInstance()->getString("SortSystems");
 	if (sortMode == "alpha")
 	{
-		showNavigationBar(_("GO TO LETTER"), [](SystemData* meta) { if (meta->isCollection()) return _("COLLECTIONS"); return Utils::String::toUpper(meta->getSystemMetadata().fullName.substr(0, 1)); });
+		showNavigationBar(_("GO TO LETTER"), [](SystemData* meta) { if (meta->isCollection()) return _("COLLECTIONS"); const std::string& name = meta->getSystemMetadata().fullName; return Utils::String::toUpper(name.substr(0, Utils::String::nextCursor(name, 0))); });
 		return true;
 	}
 	else if (sortMode == "manufacturer" || sortMode == "subgroup")

@@ -656,7 +656,7 @@ void HomeView::relayoutTiles(bool reuse)
 				if (image.empty())
 				{
 					view.initial = text(side * 0.5f, (w - side) / 2, (h - side) / 2, side, side, ALIGN_CENTER);
-					view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, 1));
+					view.initial->setText(view.name.empty() ? "?" : view.name.substr(0, Utils::String::nextCursor(view.name, 0)));
 				}
 			}
 		};
