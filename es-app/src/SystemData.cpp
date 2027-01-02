@@ -7,6 +7,7 @@
 #include "SystemLoader.h"
 
 #include "RomsFolder.h"
+#include "systems/Catalog.h"
 #include "SystemConf.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/ThreadPool.h"
@@ -576,7 +577,7 @@ void SystemData::createGroupedSystems()
 			md.fullName = item.first;
 			md.themeFolder = item.first;
 
-			// Check if the system is described in es_systems but empty, to import metadata )
+			// Check if the system is in the list but empty, to import metadata )
 			auto sourceSystem = SystemData::loadSystem(item.first, false);
 			if (sourceSystem != nullptr)
 			{
@@ -848,21 +849,18 @@ bool SystemData::isFeatureSupported(std::string emulatorName, std::string coreNa
 	return !CustomFeatures::FeaturesLoaded;
 }
 
-// Without Retrobox the systems are the ones of the folder of the ROMs, if there is one; if not, what says them is a file
+// The ones of the catalog: with Retrobox as it says them, without it in the folder of the ROMs
 pugi::xml_node SystemData::readSystems(pugi::xml_document& doc)
 {
-	if (RomsFolder::available() && !RomsFolder::current().empty())
-		RomsFolder::build(doc);
-	else
+	if (!RomsFolder::available())
 	{
-		std::string path = Paths::getUserEmulationStationPath() + "/es_systems.cfg";
-		if (!Utils::FileSystem::exists(path))
-			path = Paths::getEmulationStationPath() + "/es_systems.cfg";
-
-		const pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
+		const std::string text = Catalog::text();
+		const pugi::xml_parse_result res = doc.load_buffer(text.data(), text.size());
 		if (!res)
-			LOG(LogError) << "The list of systems cannot be read (" << path << "): " << res.description();
+			LOG(LogError) << "The list of systems cannot be read: " << res.description();
 	}
+	else if (!RomsFolder::current().empty())
+		RomsFolder::build(doc);
 
 	return doc.child("systemList");
 }

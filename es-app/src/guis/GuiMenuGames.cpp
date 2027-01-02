@@ -1653,7 +1653,7 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 				emulatorLabel(systemData->getDefaultEmulator(), systemData->getDefaultCore(""));
 			emulChoice->add(_("AUTO") + " (" + standard + ")", "", false);
 		}
-		// (in alphabetical order of what is shown, whatever the order of es_systems.cfg)
+		// (in alphabetical order of what is shown, whatever the order of the catalog)
 		std::vector<std::tuple<std::string, std::string, std::string, bool>> choices; // sort key, label, value, chosen
 		auto offer = [&choices](const std::string& label, const std::string& value, bool chosen)
 		{

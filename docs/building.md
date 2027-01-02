@@ -38,8 +38,8 @@ In the place of the one of an installed Retrobox, with its games and settings:
 retrobox -- --windowed --resolution 1280 720 --debug
 ```
 
-`--debug` writes more in the log. On its own, `./emulationstation` needs an
-[`es_systems.cfg`](gamelists.md#es_systemscfg) that says which systems there are and how to start their games.
+`--debug` writes more in the log. On its own, `./emulationstation` needs
+[to know how to start the games](consoles.md#on-a-desktop-without-retrobox).
 
 ### ScreenScraper
 

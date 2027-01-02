@@ -39,7 +39,7 @@ bool SystemLoader::open()
 		return false;
 	}
 
-	CustomFeatures::loadEsFeaturesFile();
+	CustomFeatures::load(systemList.child("features"));
 	return true;
 }
 

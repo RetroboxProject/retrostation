@@ -39,10 +39,11 @@ fi
 
 includes=(-I es-app/src -I es-core/src)
 "${CXX:-g++}" -std=c++17 -Wall -o "${out}/systems_config" "${includes[@]}" \
-    tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}" -lyaml-cpp
+    tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp \
+    es-app/src/systems/Definitions.cpp tests/file_system.cpp "${pugixml[@]}" -lyaml-cpp
 "${out}/systems_config" resources/catalog.xml
 
 "${CXX:-g++}" -std=c++17 -o "${out}/systems_config_files" "${includes[@]}" \
     tests/systems_config_files.cpp tests/file_system.cpp es-app/src/systems/SystemsConfigFiles.cpp \
-    es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}" -lyaml-cpp
+    es-app/src/systems/SystemsConfig.cpp es-app/src/systems/Definitions.cpp "${pugixml[@]}" -lyaml-cpp
 RS_TEST_HOME="${out}/home" "${out}/systems_config_files" resources/catalog.xml

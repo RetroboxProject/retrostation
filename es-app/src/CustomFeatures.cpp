@@ -1,12 +1,7 @@
 #include "CustomFeatures.h"
-#include "utils/FileSystemUtil.h"
 #include "utils/StringUtil.h"
 #include "watchers/BatteryLevelWatcher.h"
-#include "Log.h"
-#include "Paths.h"
 #include "SystemConf.h"
-
-#include <pugixml.hpp>
 
 bool CustomFeatures::FeaturesLoaded = false;
 
@@ -189,28 +184,12 @@ namespace
 	}
 }
 
-bool CustomFeatures::loadEsFeaturesFile()
+void CustomFeatures::load(pugi::xml_node root)
 {
 	EmulatorFeatures.clear();
 	GlobalFeatures.clear();
 	SharedFeatures.clear();
-	FeaturesLoaded = false;
-
-	std::string path = Paths::getUserEmulationStationPath() + "/es_features.cfg";
-	if (!Utils::FileSystem::exists(path))
-		path = Paths::getEmulationStationPath() + "/es_features.cfg";
-
-	if (!Utils::FileSystem::exists(path))
-		return false;
-
-	pugi::xml_document doc;
-	const pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
-	const pugi::xml_node root = doc.child("features");
-	if (!res || !root)
-	{
-		LOG(LogError) << "The options of the emulators cannot be read (" << path << "): " << (res ? "there is no <features>" : res.description());
-		return false;
-	}
+	FeaturesLoaded = root;
 
 	// (these go first: the rest name them)
 	SharedFeatures = readOptions(root.child("sharedFeatures"));
@@ -235,9 +214,6 @@ bool CustomFeatures::loadEsFeaturesFile()
 				readSystems(coreNode, core.systemFeatures);
 			}
 	}
-
-	FeaturesLoaded = true;
-	return true;
 }
 
 static const std::string REQUIRES_BATTERY = "battery";

@@ -99,17 +99,17 @@ namespace Romm
 		// RomM id of a game ES shows (not downloaded yet, or already on the device), 0 otherwise
 		static int getRomId(const std::string& path);
 
-		// Every system defined in es_systems (loaded or not), for the platform mapping
+		// Every system of the list (loaded or not), for the platform mapping
 		static std::set<std::string> getDefinedSystems();
 
 
 		// Rom folder of a system (normalized like SystemData), "" if unknown
 		static std::string getSystemPath(const std::string& systemName);
 
-		// Extensions a system accepts (lower case, with the dot), from es_systems.cfg
+		// Extensions a system accepts (lower case, with the dot)
 		static std::set<std::string> getSystemExtensions(const std::string& systemName);
 
-		// Full name from es_systems (the system may not be loaded)
+		// Full name from the list (the system may not be loaded)
 		static std::string getSystemFullName(const std::string& systemName);
 
 	private:

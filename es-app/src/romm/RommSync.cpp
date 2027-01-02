@@ -281,7 +281,7 @@ namespace Romm
 	static const std::set<std::string> DESCRIPTOR_EXTENSIONS = { ".cue", ".gdi", ".ccd", ".mds" };
 	static const std::set<std::string> COMPANION_EXTENSIONS = { ".bin", ".raw", ".img", ".sub", ".mdf", ".wav", ".ogg", ".flac", ".mp3" };
 
-	// Systems whose games are folders named <game>.<ext> (Batocera es_systems descriptions).
+	// Systems whose games are folders named <game>.<ext> (as Batocera has them).
 	// Used only when ES accepts that extension for the system.
 	static const std::map<std::string, std::vector<std::string>> FOLDER_EXTENSIONS =
 	{

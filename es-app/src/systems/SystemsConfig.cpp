@@ -54,11 +54,6 @@ namespace
 			value = childText(entry, name);
 	}
 
-	bool isTrue(const std::string& text)
-	{
-		return lower(text) == "true";
-	}
-
 	// The words of a list, separated by spaces or lines
 	std::vector<std::string> words(const std::string& text)
 	{
@@ -115,65 +110,18 @@ namespace
 		std::map<std::string, bool> emulatorDeleted;
 	};
 
-	// The fields of a file of the user, as the ones of the catalog: the lists are words. What is of Android is under
-	// `android` in an emulator, and the rest of the mappings are of the desktop
-	void addFields(const YAML::Node& fields, pugi::xml_node entry)
-	{
-		for (const auto& field : fields)
-		{
-			const std::string name = field.first.Scalar();
-			if (field.second.IsMap())
-			{
-				if (name == "android")
-					addFields(field.second, entry);
-				continue;
-			}
-
-			std::string text;
-			if (field.second.IsScalar())
-				text = field.second.Scalar();
-			else if (field.second.IsSequence())
-				for (const YAML::Node& value : field.second)
-					if (value.IsScalar()) // (the ones of a list of something else, as the BIOS files, are not of here)
-						text += (text.empty() ? "" : name == "command" ? SystemsConfig::SEPARATOR : " ") + value.Scalar();
-
-			entry.append_child(name.c_str()).text().set(text.c_str());
-		}
-	}
-
-	// A file of the user has one entry, as the ones of retrobox-core: what it says under its name
-	void readYaml(const Layer& layer, const char* entryName, pugi::xml_node list)
-	{
-		const YAML::Node fields = YAML::Load(layer.text)[layer.name];
-		if (!fields.IsMap())
-			throw YAML::Exception(YAML::Mark::null_mark(), "it has to be a mapping under '" + layer.name + "'");
-
-		pugi::xml_node entry = list.append_child(entryName);
-		entry.append_child("name").text().set(layer.name.c_str());
-		addFields(fields, entry);
-	}
-
-	// The list of a layer (empty, with a warning, when it cannot be read: it is not a reason to be left without the others)
+	// The entries of a layer: the ones of the catalog, or the one of a file of the user
 	pugi::xml_node listOf(pugi::xml_document& doc, const Layer& layer, const char* entryName, std::vector<std::string>& warnings)
 	{
-		if (layer.name.empty())
+		if (!layer.name.empty())
 		{
-			const pugi::xml_parse_result result = doc.load_buffer(layer.text.data(), layer.text.size());
-			if (!result)
-				warnings.push_back(layer.path + ": " + result.description());
-
+			Definitions::read(layer, entryName, doc.append_child("systemList"), warnings);
 			return doc.document_element();
 		}
 
-		try
-		{
-			readYaml(layer, entryName, doc.append_child("systemList"));
-		}
-		catch (const YAML::Exception& error)
-		{
-			warnings.push_back(layer.path + ": it is left out: " + error.what());
-			doc.reset();
-		}
+		const pugi::xml_parse_result result = doc.load_buffer(layer.text.data(), layer.text.size());
+		if (!result)
+			warnings.push_back(layer.path + ": " + result.description());
 
 		return doc.document_element();
 	}
@@ -222,7 +170,7 @@ namespace
 			readField(entry, "core", emulator.core);
 
 			if (entry.child("deleted"))
-				read.emulatorDeleted[name] = isTrue(childText(entry, "deleted"));
+				read.emulatorDeleted[name] = Definitions::isDeleted(entry);
 		}
 	}
 
@@ -267,7 +215,7 @@ namespace
 			readField(entry, "android_default", console.defaultEmulator);
 
 			if (entry.child("deleted"))
-				read.consoleDeleted[name] = isTrue(childText(entry, "deleted"));
+				read.consoleDeleted[name] = Definitions::isDeleted(entry);
 		}
 	}
 }
@@ -279,9 +227,9 @@ namespace SystemsConfig
 		const std::string text = core.empty() ? command : withCore(command, core);
 
 		std::vector<std::string> found;
-		for (size_t from = 0, to = 0; to != std::string::npos; from = to + SEPARATOR.size())
+		for (size_t from = 0, to = 0; to != std::string::npos; from = to + Definitions::SEPARATOR.size())
 		{
-			to = text.find(SEPARATOR, from);
+			to = text.find(Definitions::SEPARATOR, from);
 			const std::string one = trim(text.substr(from, to == std::string::npos ? to : to - from));
 			if (!one.empty())
 				found.push_back(one);

@@ -268,6 +268,9 @@ if(NOT WIN32 AND NOT ANDROID)
 	find_package(PkgConfig REQUIRED)
 	pkg_check_modules(VTERM REQUIRED vterm)
 
+	# The consoles that the user adds (es-app/src/systems/Definitions)
+	pkg_check_modules(YAMLCPP REQUIRED yaml-cpp)
+
 	if(ENABLE_PULSE)
 	  MESSAGE("pulse audio enabled")
 	  find_package(PulseAudio REQUIRED)
@@ -491,6 +494,7 @@ set(COMMON_LIBRARIES
     ${FreeImage_LIBRARIES}
     ${FRIBIDI_LIBRARIES}
     ${VTERM_LIBRARIES}
+    ${YAMLCPP_LIBRARIES}
     ${SDL2_LIBRARY}
     # batocera / background musics
     ${SDLMIXER_LIBRARY}

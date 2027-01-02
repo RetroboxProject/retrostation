@@ -339,10 +339,10 @@ std::string& Paths::getHomePath()
 		return homePath;
 
 #ifdef WIN32
-	// Is it a portable installation ? Check if ".emulationstation/es_systems.cfg" exists in the exe's path
+	// Is it a portable installation ? Check if ".emulationstation/es_settings.cfg" exists in the exe's path
 	if (!homePath.length())
 	{
-		std::string portableCfg = getExePath() + "/.emulationstation/es_systems.cfg";
+		std::string portableCfg = getExePath() + "/.emulationstation/es_settings.cfg";
 		if (Utils::FileSystem::exists(portableCfg))
 			homePath = getExePath();
 	}

@@ -9,11 +9,12 @@
 
 class Window;
 
-// The folder of the ROMs, for when the frontend runs without Retrobox (which says the systems itself, in es_systems.cfg).
+// The folder of the ROMs, for when the frontend runs without Retrobox (which says where they are).
 //
 // The user picks the folder where the ROMs are, one subfolder for each system with the names of Batocera
 // (snes, megadrive, psx...). The list of systems is made from that and from what the systems are, each time that the
-// games are read: the consoles of SystemsConfigFiles on Android, and the catalog (see Catalog.h) anywhere else.
+// games are read: the consoles of SystemsConfigFiles on Android, and the catalog (see Catalog.h) with the files of the user
+// (see Definitions.h) anywhere else.
 //
 // Settings: RomsFolder (the path).
 namespace RomsFolder
@@ -24,7 +25,7 @@ namespace RomsFolder
 	// The folder that was chosen, empty if none
 	std::string current();
 
-	// The list of systems for that folder, as the one of es_systems.cfg
+	// The list of systems for that folder, as the one of the catalog
 	void build(pugi::xml_document& doc);
 
 	// Asks for the folder, asks to confirm it and loads the lists of games again. With `onChosen`

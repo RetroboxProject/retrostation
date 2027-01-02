@@ -630,7 +630,7 @@ std::string CollectionSystemManager::getValidNewCollectionName(const std::string
 		LOG(LogInfo) << "Had to change name, from: " << inName << " to: " << name;
 	}
 
-	// get used systems in es_systems.cfg
+	// get used systems
 	std::vector<std::string> systemsInUse = getSystemsFromConfig();
 	// get folders assigned to custom collections
 	std::vector<std::string> autoSys = getCollectionThemeFolders(false);
@@ -1387,7 +1387,7 @@ void CollectionSystemManager::updateSystemsFromTheme()
 // returns the unused folders from current theme path
 std::vector<std::string> CollectionSystemManager::getUnusedSystemsFromTheme()
 {
-	// get used systems in es_systems.cfg
+	// get used systems
 	std::vector<std::string> systemsInUse = getSystemsFromConfig();
 	// get available folders in theme
 	std::vector<std::string> themeSys = mSystemsFromTheme;

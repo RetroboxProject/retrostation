@@ -41,7 +41,7 @@ In the folder of the themes, these are looked for:
 
 `[THEMES]` is `~/.local/share/retrobox/themes` with Retrobox, `~/.emulationstation/themes` without it, and `themes` in the data folder on Android.
 
-`[SYSTEM_THEME]` is the `<theme>` tag for the system, as defined in `es_systems.cfg`.  If the `<theme>` tag is not set, ES will use the system's `<name>`.
+`[SYSTEM_THEME]` is the `<theme>` tag for the system, as defined in [the catalog](consoles.md).  If the `<theme>` tag is not set, ES will use the system's `<name>`.
 
 If both files happen to exist, ES will pick the first one.
 

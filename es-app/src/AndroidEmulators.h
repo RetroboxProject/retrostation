@@ -22,7 +22,7 @@ class SystemData;
 // the game says, and use the default of its system when it says none.
 namespace AndroidEmulators
 {
-	// The command of the systems (es_systems.cfg) that is started by launch(): what is written there is
+	// The command of the systems that is started by launch(): what is written there is
 	// only the mark, the emulator and the core of the game are the ones that decide
 	const char* command();
 	bool isCommand(const std::string& launchCommand);

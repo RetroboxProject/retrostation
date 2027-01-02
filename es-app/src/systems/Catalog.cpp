@@ -19,7 +19,8 @@ namespace
 {
 	const int FORMAT = 1; // the one that is known here: one of another is as if it was not there
 
-	std::string downloadedPath()
+	// The one that was downloaded, or that Retrobox wrote
+	std::string herePath()
 	{
 		return Paths::getUserEmulationStationPath() + "/catalog.xml";
 	}
@@ -87,7 +88,7 @@ namespace
 			return;
 		}
 
-		const std::string path = downloadedPath(), temporary = path + ".tmp";
+		const std::string path = herePath(), temporary = path + ".tmp";
 		std::ofstream stream(temporary, std::ios::out | std::ios::trunc | std::ios::binary);
 		stream << text;
 		stream.close();
@@ -101,9 +102,12 @@ namespace
 
 std::string Catalog::text()
 {
+	const std::string here = readFile(herePath());
+	if (Paths::isRetrobox())
+		return here;
+
 	const std::string own = readFile(ResourceManager::getInstance()->getResourcePath(":/catalog.xml"));
-	const std::string downloaded = readFile(downloadedPath());
-	return !downloaded.empty() && versionOf(downloaded) > versionOf(own) ? downloaded : own;
+	return !here.empty() && versionOf(here) > versionOf(own) ? here : own;
 }
 
 void Catalog::update(long timeout, const std::function<void()>& onWait)

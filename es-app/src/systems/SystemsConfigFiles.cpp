@@ -7,7 +7,6 @@
 
 #include <algorithm>
 #include <fstream>
-#include <sstream>
 #include <vector>
 
 namespace
@@ -17,20 +16,10 @@ namespace
 	using SystemsConfig::Emulator;
 	using SystemsConfig::Layer;
 
-	const char* const EXTENSION = ".yaml";
-
 	// The folder of the files of the user
 	std::string folderOf(bool console)
 	{
 		return Paths::getDataPath() + (console ? "/systems" : "/emulator_defs");
-	}
-
-	std::string readFile(const std::string& path)
-	{
-		std::ifstream stream(path, std::ios::in | std::ios::binary);
-		std::stringstream content;
-		content << stream.rdbuf();
-		return content.str();
 	}
 
 	bool writeFile(const std::string& path, const std::string& text)
@@ -59,17 +48,9 @@ namespace
 		return true;
 	}
 
-	// The files of the user, wherever they are in the folder
 	void addFiles(std::vector<Layer>& into, const std::string& folder)
 	{
-		Utils::FileSystem::createDirectory(folder);
-
-		std::vector<Layer> found;
-		for (const std::string& path : Utils::FileSystem::getDirContent(folder, true))
-			if (Utils::FileSystem::getExtension(path) == EXTENSION)
-				found.push_back({ path, readFile(path), Utils::FileSystem::getStem(path) });
-
-		std::sort(found.begin(), found.end(), [](const Layer& left, const Layer& right) { return left.path < right.path; });
+		const std::vector<Layer> found = Definitions::files(folder);
 		into.insert(into.end(), found.cbegin(), found.cend());
 	}
 
@@ -125,7 +106,7 @@ namespace
 		Layers layers = collect();
 		std::vector<Layer>& files = console ? layers.consoles : layers.emulators;
 
-		Own own = { folderOf(console) + "/" + name + EXTENSION };
+		Own own = { folderOf(console) + "/" + name + Definitions::EXTENSION };
 		const auto found = std::find_if(files.cbegin(), files.cend(), [&name](const Layer& layer) { return layer.name == name; });
 		if (!name.empty() && found != files.cend())
 		{

@@ -23,6 +23,7 @@
 #include "systems/SystemsConfigFiles.h"
 #else
 #include "systems/Catalog.h"
+#include "systems/Definitions.h"
 #endif
 
 namespace
@@ -113,21 +114,75 @@ namespace
 		Utils::FileSystem::createDirectory(roms + "/" + AndroidApps::markedSystemName());
 	}
 #else
-	// The one of a desktop: the systems of the catalog that are played on it
+	// A system says what it changes. With a command of its own, that is what plays it, whoever did it before
+	void change(pugi::xml_node system, pugi::xml_node changes)
+	{
+		if (changes.child("command"))
+			system.remove_child("emulators");
+
+		for (pugi::xml_node field : changes.children())
+		{
+			system.remove_child(field.name());
+			if (!field.text().empty())
+				system.append_copy(field);
+		}
+	}
+
+	// The one of a desktop: the systems of the catalog that are played on it, and the ones of the user
 	void addCatalog(pugi::xml_document& doc, const std::string& roms)
 	{
 		const std::string text = Catalog::text();
 		doc.load_buffer(text.data(), text.size());
+		pugi::xml_node list = doc.child("systemList");
+
+		// (the ones that are only of Android have nothing that starts them here, unless the user says it)
+		for (pugi::xml_node system : list.children("system"))
+			if (!system.child("emulators"))
+				system.remove_child("command");
+
+		std::vector<std::string> warnings;
+		for (const Definitions::File& file : Definitions::files(Paths::getDataPath() + "/systems"))
+		{
+			pugi::xml_document own;
+			const pugi::xml_node changes = Definitions::read(file, "system", own, warnings);
+			if (!changes)
+				continue;
+
+			pugi::xml_node system = list.find_child([&file](pugi::xml_node node) { return file.name == node.child("name").text().get(); });
+			if (Definitions::isDeleted(changes))
+			{
+				list.remove_child(system);
+				continue;
+			}
+
+			if (!system)
+			{
+				system = list.append_child("system");
+				system.append_child("path").text().set((std::string(ROMS_PLACEHOLDER) + "/" + file.name).c_str());
+			}
+
+			change(system, changes);
+			if (!system.child("command"))
+				warnings.push_back(file.path + ": it is left out: it has no command");
+		}
+
+		for (const std::string& warning : warnings)
+			LOG(LogWarning) << "Systems: " << warning;
 
 		std::vector<pugi::xml_node> others;
-		for (pugi::xml_node system : doc.child("systemList").children("system"))
-			if (system.child("emulators"))
-				system.child("path").text().set(Utils::String::replace(system.child("path").text().get(), ROMS_PLACEHOLDER, roms).c_str());
-			else
+		for (pugi::xml_node system : list.children("system"))
+		{
+			if (!system.child("command"))
 				others.push_back(system);
 
+			std::string path = system.child("path").text().get();
+			for (const auto& folder : { std::make_pair(ROMS_PLACEHOLDER, roms), std::make_pair("{roms}", roms), std::make_pair("{data}", Paths::getDataPath()) })
+				path = Utils::String::replace(path, folder.first, folder.second);
+			system.child("path").text().set(path.c_str());
+		}
+
 		for (pugi::xml_node system : others)
-			doc.child("systemList").remove_child(system);
+			list.remove_child(system);
 	}
 #endif
 

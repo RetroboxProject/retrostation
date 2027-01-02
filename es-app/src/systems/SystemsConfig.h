@@ -2,6 +2,8 @@
 #ifndef ES_APP_SYSTEMS_SYSTEMS_CONFIG_H
 #define ES_APP_SYSTEMS_SYSTEMS_CONFIG_H
 
+#include "systems/Definitions.h"
+
 #include <map>
 #include <string>
 #include <vector>
@@ -21,8 +23,6 @@
 // that needs to know about the app).
 namespace SystemsConfig
 {
-	const std::string SEPARATOR = ";;"; // between the commands of an emulator
-
 	struct Emulator
 	{
 		std::string name;            // the operational name (snes9x_libretro, dolphin, ppsspp...)
@@ -92,13 +92,8 @@ namespace SystemsConfig
 		bool supports(const std::string& name) const;
 	};
 
-	// A file, in the order in which they are applied
-	struct Layer
-	{
-		std::string path; // for the log
-		std::string text;
-		std::string name; // what it is about; empty for the catalog, which has them all
-	};
+	// A file, in the order in which they are applied. The catalog, which has them all, has no name
+	using Layer = Definitions::File;
 
 	// A file that cannot be read is left out with a warning, and so is a console or an emulator that names something
 	// that is not there

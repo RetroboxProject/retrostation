@@ -5,17 +5,19 @@
 #include <functional>
 #include <string>
 
-// What the consoles are and who plays them, for where there is no Retrobox (Android, or a desktop without it).
+// What the consoles are and who plays them: one XML file, that retrobox-core makes from its definitions (share/systems and
+// share/emulator_defs).
 //
-// It is said in retrobox-core (share/systems and share/emulator_defs), and its CI publishes it in one XML file: the list of
-// systems of es_systems.cfg, where each one also says who plays it on Android, and the emulators of Android (see
-// dev/make_catalog.py there). The app brings a copy (resources/catalog.xml), and downloads the published one when it
-// starts and when the lists of games are updated by hand: the newest of the two is the one that is used.
+// With Retrobox, it writes it each time that it starts, with what the user has changed, the folders of the games and the
+// options of the emulators (see CustomFeatures). Without it (Android, or a desktop) it is the one that its CI publishes,
+// which also says who plays each console on Android. The app brings a copy (resources/catalog.xml), and downloads the
+// published one when it starts and when the lists of games are updated by hand: the newest of the two is the one that is
+// used. What the user changes is then in files of its own (see Definitions.h).
 //
 // Settings: CatalogUrl (where it is downloaded from; empty to not do it).
 namespace Catalog
 {
-	// The newest one that there is
+	// The one that is used
 	std::string text();
 
 	// Looks for a newer one, which is used the next time that the lists of games are read. It does not wait for the network

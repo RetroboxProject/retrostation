@@ -11,7 +11,7 @@ namespace Romm
 {
 	const std::map<std::string, std::vector<std::string>>& getGroutPlatformMap();
 
-	// Picks the ES system for a RomM platform, among the systems defined in es_systems.
+	// Picks the ES system for a RomM platform, among the systems of the list.
 	// Order: Grout's table for the platform slug, the server's platform binding for the
 	// fs_slug, Grout's table for the fs_slug, then fs_slug / slug used as a system name.
 	// Returns "" when nothing matches.

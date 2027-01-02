@@ -65,38 +65,3 @@ This is for the programs that read or make it.
 
 With `--gamelist-only` it shows only the games of the lists, without looking in the folders, and with
 `--ignore-gamelist` it does not read the lists.
-
-## `es_systems.cfg`
-
-It says which systems there are, where their games are and how to start them. Retrobox writes it every time that it starts,
-and with a folder of games chosen in the menu (always on Android) there is no file: [the catalog](consoles.md) says the systems.
-So this is only to use Retrostation in another way.
-
-It is looked for in `~/.emulationstation/es_systems.cfg` and in the folder of the program. A system is not shown if it has no
-games.
-
-```xml
-<systemList>
-	<system>
-		<name>snes</name>
-		<fullname>Super Nintendo</fullname>
-		<path>~/roms/snes</path>
-		<extension>.smc .sfc .zip</extension>
-		<command>retroarch -L /usr/lib/libretro/snes9x_libretro.so %ROM%</command>
-		<platform>snes</platform>
-		<theme>snes</theme>
-	</system>
-</systemList>
-```
-
-`platform` is what the scrapers know it as, and `theme` the folder of its theme.
-
-| In the command | |
-|---|---|
-| `%ROM%` | The game, ready for the shell |
-| `%ROM_RAW%` | The game, as it is |
-| `%BASENAME%` | Its name without folder nor extension |
-| `%SYSTEM%`, `%EMULATOR%`, `%CORE%` | The system, and the emulator and core chosen |
-| `%GAMENAME%`, `%SYSTEMNAME%` | Their names, as they are shown |
-| `%CONTROLLERSCONFIG%` | The controllers of each player |
-| `%HOME%` | The home folder |

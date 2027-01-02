@@ -2,8 +2,11 @@
 
 What each console is, and who plays it, is said once, in
 [retrobox-core](https://github.com/RetroboxProject/retrobox-core): one YAML file for each system (`share/systems`) and
-for each emulator (`share/emulator_defs`). With Retrobox, it reads them. Without it, and on Android,
-Retrostation uses **the catalog**: all of them in one file, which the CI of retrobox-core publishes when something changes.
+for each emulator (`share/emulator_defs`). Retrostation reads **the catalog**, which is all of them in one file.
+
+- **With Retrobox**, it makes it each time that it starts, with your changes in `~/.config/retrobox`. Nothing of this page is
+  needed: see [its own](https://github.com/RetroboxProject/retrobox-core/blob/main/docs/configuration.md).
+- **Without it, and on Android**, it is the one that the CI of retrobox-core publishes when something changes.
 
 The app brings a copy (`resources/catalog.xml`) and looks for a newer one when it starts, which is used from the next time
 that the games are read. **Update gamelists** looks for it too, and uses it there (without waiting for the network more than
@@ -11,14 +14,15 @@ a few seconds). `CatalogUrl`, in `es_settings.cfg`, is where it is downloaded fr
 
 To change something for everyone, change it in retrobox-core. To have it only on your device, use your own files.
 
-## Your own files (Android)
+## Your own files
 
-They go in the data folder (`/sdcard/retrostation`, or the one that you chose), each one with the name of what it is about:
+They go in the data folder (`~/.local/share/retrostation`; on Android `/sdcard/retrostation`, or the one that you chose), each
+one with the name of what it is about:
 
     systems/<console>.yaml
-    emulator_defs/<emulator>.yaml
+    emulator_defs/<emulator>.yaml      (only on Android)
 
-**Game settings > Consoles and emulators** writes these same files, so most of the time you do not need to. The games are
+On Android, **Game settings > Consoles and emulators** writes these same files, so most of the time you do not need to. The games are
 read again once when you leave that page, if you changed something. If you put a file there by hand, use **Update gamelists**.
 
 They are the same ones of retrobox-core, and of `~/.config/retrobox` on a desktop with Retrobox: the same file works in both. A new console:
@@ -32,7 +36,8 @@ sonichacks:
   extension: [.md, .bin, .zip]
   platform: megadrive
   theme: megadrive
-  android: [genesis_plus_gx_libretro, picodrive_libretro]
+  android: [genesis_plus_gx_libretro, picodrive_libretro]                          # on Android
+  command: retroarch -L /usr/lib/libretro/picodrive_libretro.so %ROM%             # on a desktop without Retrobox
 ```
 
 To change one that is there, write only what is different:
@@ -63,11 +68,34 @@ Deleting it from the page does this; one that you added is deleted with its file
 | `platform` | for the scrapers (the name when it is not there) |
 | `theme` | the folder of its theme (the name when it is not there) |
 | `group` | the systems that are shown together |
+| `command` | what opens its games on a desktop without Retrobox ([how](#on-a-desktop-without-retrobox)) |
+| `path` | the folder of its games there, if it is not the one of its name: it can start with `~`, `{roms}` or `{data}` |
 
 `default` and `emulators` are for the desktop. A field with `null` is emptied. A file that cannot be read is left out, and
 the log says why.
 
-## An emulator
+## On a desktop without Retrobox
+
+Choose the folder of your games in **Game settings > ROMs folder**: each console has one inside it, with its name. The
+consoles of the catalog are started with `retrobox-launch`, which is of Retrobox, so each one that you use needs a file with
+its `command`. It opens all its games, in the place of the emulators of the catalog:
+
+```yaml
+snes:
+  command: retroarch -L /usr/lib/libretro/snes9x_libretro.so %ROM%
+```
+
+| In the command | |
+|---|---|
+| `%ROM%` | The game, ready for the shell |
+| `%ROM_RAW%` | The game, as it is |
+| `%BASENAME%` | Its name without folder nor extension |
+| `%SYSTEM%`, `%EMULATOR%`, `%CORE%` | The system, and the emulator and core chosen |
+| `%GAMENAME%`, `%SYSTEMNAME%` | Their names, as they are shown |
+| `%CONTROLLERSCONFIG%` | The controllers of each player |
+| `%HOME%` | The home folder |
+
+## An emulator (Android)
 
 ```yaml
 dolphin:

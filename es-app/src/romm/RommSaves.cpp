@@ -1042,7 +1042,7 @@ namespace Romm
 		if (game == nullptr || game->getType() != GAME || !isEnabled())
 			return false;
 
-		// es_features writes 1 (Batocera) or true (RetroBat)
+		// the options write 1 (Batocera) or true (RetroBat)
 		std::string hardcore = Utils::String::toLower(game->getCurrentGameSetting("retroachievements.hardcore"));
 		return SystemConf::getInstance()->getBool("global.retroachievements") &&
 			(hardcore == "1" || hardcore == "true" || hardcore == "on" || hardcore == "enabled") && game->hasCheevos();

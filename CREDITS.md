@@ -29,6 +29,9 @@ nanosvg
 libvterm
 	https://www.leonerd.org.uk/code/libvterm/
 
+yaml-cpp
+	https://github.com/jbeder/yaml-cpp
+
 Resources
 =========
 

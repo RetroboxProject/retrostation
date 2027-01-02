@@ -3,6 +3,8 @@
 #ifndef ES_CUSTOMFEATURES_H
 #define ES_CUSTOMFEATURES_H
 
+#include <pugixml.hpp>
+
 #include <algorithm>
 #include <memory>
 #include <string>
@@ -43,9 +45,9 @@ struct EmulatorData;
 class CustomFeatures : public VectorEx<CustomFeature>
 {
 public:
-	// Reads es_features.cfg: the options that the games of each emulator have in the menu, which Retrobox makes from its
-	// emulator_defs. False when there is none that can be used
-	static bool loadEsFeaturesFile();
+	// Reads the <features> of the catalog: the options that the games of each emulator have in the menu. Only the one of
+	// Retrobox has them
+	static void load(pugi::xml_node root);
 
 	static bool FeaturesLoaded;
 
