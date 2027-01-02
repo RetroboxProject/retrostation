@@ -1,6 +1,7 @@
 #include "scrapers/TileArtScrape.h"
 
 #include <algorithm>
+#include <mutex>
 #include <chrono>
 #include <memory>
 #include <thread>
@@ -289,13 +290,13 @@ std::string TileArtScrape::mediaDir(const std::string& systemName)
 #endif
 
 	// (what was kept in "pictures" is where the media are now, once)
-	static bool moved = false;
-	if (!moved)
+	// (asked for by several threads: the others wait until it is moved)
+	static std::once_flag moved;
+	std::call_once(moved, [&base]
 	{
-		moved = true;
 		if (Utils::FileSystem::isDirectory(base + "pictures") && !Utils::FileSystem::exists(base + "media"))
 			rename((base + "pictures").c_str(), (base + "media").c_str());
-	}
+	});
 
 	return base + "media/" + systemName;
 }
