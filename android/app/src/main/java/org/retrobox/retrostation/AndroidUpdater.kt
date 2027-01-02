@@ -45,8 +45,10 @@ object AndroidUpdater {
     private var waiting: Intent? = null
 
     /** Called on a worker thread of ES. UP_TO_DATE when no release is newer than what is installed, else as [install]. */
+    @Synchronized
     fun update(context: Context, allowPrereleases: Boolean): Int {
         progress = -1
+        results.clear() // (from here on what is in it is of this one: see cancel)
         val release = try {
             latestApk(allowPrereleases)
         } catch (e: Exception) {
@@ -59,7 +61,7 @@ object AndroidUpdater {
             Log.i(TAG, "No update: installed $installed, latest release ${release?.version}")
             return IntentLauncher.UP_TO_DATE
         }
-        return install(context, context.packageName, release.url)
+        return fetch(context, context.packageName, release.url)
     }
 
     private class Release(val version: String, val url: String)
@@ -125,6 +127,11 @@ object AndroidUpdater {
      */
     @Synchronized
     fun install(context: Context, packageName: String, url: String): Int {
+        results.clear()
+        return fetch(context, packageName, url)
+    }
+
+    private fun fetch(context: Context, packageName: String, url: String): Int {
         progress = -1
         if (!context.packageManager.canRequestPackageInstalls()) return IntentLauncher.DENIED
 
@@ -139,6 +146,7 @@ object AndroidUpdater {
             progress = percent
         }
         download = apk
+        if (results.isNotEmpty()) return IntentLauncher.CANCELLED
         try {
             apk.run()
         } catch (e: Exception) {
@@ -164,7 +172,10 @@ object AndroidUpdater {
                     apk.inputStream().use { it.copyTo(output) }
                     session.fsync(output)
                 }
-                results.clear()
+                if (results.isNotEmpty()) { // cancelled while it was downloaded or copied: Android is not asked
+                    installer.abandonSession(sessionId)
+                    return IntentLauncher.CANCELLED
+                }
                 val intent = Intent(context, InstallResultReceiver::class.java).setAction(ACTION_INSTALL)
                 val pending = PendingIntent.getBroadcast(context, sessionId, intent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
