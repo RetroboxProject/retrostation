@@ -110,6 +110,17 @@ bool TextureDataManager::bind(const TextureResource* key)
 	return bound;
 }
 
+bool TextureDataManager::uploadPending()
+{
+	std::unique_lock<std::recursive_mutex> lock(mMutex);
+
+	for (const auto& tex : mTextures)
+		if (tex->isWaitingForUpload())
+			return tex->uploadAndBind();
+
+	return false;
+}
+
 size_t TextureDataManager::getTotalMemoryUsage(MemoryUsageType type)
 {
 	std::unique_lock<std::recursive_mutex> lock(mMutex);

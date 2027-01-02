@@ -58,6 +58,7 @@ public:
 
 	static void clearQueue();
 	static int getQueueSize();
+	static bool uploadPending(); // see TextureDataManager
 
 	static void cleanupVRAM();
 

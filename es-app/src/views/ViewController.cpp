@@ -219,7 +219,7 @@ void ViewController::playMusic(bool restart)
 		AudioManager::getInstance()->playRandomMusic(!restart);
 }
 
-static const int WARM_FRAMES = 3; // the ones the library is drawn behind Home once nothing is left to read (see warmLibrary)
+static const int WARM_DRAWS = 3; // the times the library is drawn behind Home to have it ready (see warmLibrary)
 
 // The games were read behind Home: the views that show them follow, and nothing else moves. The library goes to its first
 // screen when it is asked for (see makeLibrary), but what it takes to make its view is done here, not while it comes in
@@ -245,17 +245,21 @@ void ViewController::libraryLoaded()
 				mLibraryHelpFont = getSystemListView()->getHelpStyle().font;
 				for (const auto& prompt : getSystemListView()->getHelpPrompts())
 					mLibraryHelpFont->sizeText(prompt.second); // (it makes the letters)
-				mWarmFrames = WARM_FRAMES;
+				mWarmDraws = WARM_DRAWS;
 			}, this);
 		}, this);
 	}, this);
 }
 
-// The first screen of the library is drawn under the view in front until its pictures are ready, one after the other as they are read:
-// they are asked for when they are drawn, so otherwise all of them come while it slides in
+// The pictures of the first screen of the library are asked for when it is drawn, so it is drawn under the view in front:
+// otherwise all of them come while it slides in. Nothing of it is drawn while they are read, they are only given to the GPU,
+// one a frame. It is drawn again then, for what asks for more once it knows their sizes
 void ViewController::warmLibrary(const Transform4x4f& parentTrans)
 {
-	if (mSystemListView == nullptr || mWarmFrames == 0 || mTab == TAB_LIBRARY || mTabAnimating)
+	if (mSystemListView == nullptr || mWarmDraws == 0 || mTab == TAB_LIBRARY || mTabAnimating)
+		return;
+
+	if (mWarmDraws < WARM_DRAWS && (TextureResource::uploadPending() || TextureResource::getQueueSize() != 0))
 		return;
 
 	Transform4x4f trans = parentTrans;
@@ -265,8 +269,7 @@ void ViewController::warmLibrary(const Transform4x4f& parentTrans)
 	Renderer::setMatrix(parentTrans);
 	Renderer::drawRect(0.0f, 0.0f, (float)Renderer::getScreenWidth(), (float)Renderer::getScreenHeight(), 0x000000FF);
 
-	// (what was read since the last frame goes to the GPU when it is drawn once more)
-	mWarmFrames = TextureResource::getQueueSize() == 0 ? mWarmFrames - 1 : WARM_FRAMES;
+	mWarmDraws--;
 }
 
 bool ViewController::homeEnabled()

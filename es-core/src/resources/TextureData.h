@@ -48,6 +48,7 @@ public:
 	// Upload the texture to VRAM if necessary and bind. Returns true if bound ok or
 	// false if either not loaded
 	bool uploadAndBind();
+	bool isWaitingForUpload(); // read, and not given to the GPU yet
 
 	// Release the texture from VRAM
 	void releaseVRAM();

@@ -362,6 +362,11 @@ void TextureResource::clearQueue()
 	sTextureDataManager.clearQueue();
 }
 
+bool TextureResource::uploadPending()
+{
+	return sTextureDataManager.uploadPending();
+}
+
 int TextureResource::getQueueSize()
 {
 	return sTextureDataManager.getQueueSize();

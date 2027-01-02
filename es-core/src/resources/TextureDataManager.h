@@ -91,6 +91,9 @@ public:
 	void clearQueue();
 	int getQueueSize();
 
+	// Gives the GPU one of the textures that are read and were not drawn yet. False when there is none
+	bool uploadPending();
+
 	void cleanupVRAM();
 
 private:

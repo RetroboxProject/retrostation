@@ -588,6 +588,12 @@ bool TextureData::isLoaded()
 	return false;
 }
 
+bool TextureData::isWaitingForUpload()
+{
+	std::unique_lock<std::mutex> lock(mMutex);
+	return mTextureID == 0 && mDataRGBA != nullptr && !mSize.empty();
+}
+
 bool TextureData::uploadAndBind()
 {
 	// See if it's already been uploaded
