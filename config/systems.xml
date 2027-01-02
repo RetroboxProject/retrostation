@@ -14,19 +14,22 @@
        <fullname>      the pretty name (the folder name when it is not there)
        <manufacturer>  Nintendo
        <release>       the year of its launch
-       <type>          console, portable, computer or arcade
+       <type>          one of <types>, the list that is offered when a console is edited
        <platform>      for the scrapers (the folder name when it is not there)
        <theme>         the folder of its theme (the folder name when it is not there)
        <group>         the systems that are shown together
        <extension>     what its games can be, one line or one per line: only the files that end like this
                        are games
-       <emulators>     who plays it, in the order they are offered: the one that is marked default is the
-                       one that is used when nothing was chosen. Each one is the name of an emulator of
-                       emulators.xml.
+       <emulators>     who plays it: the one that is marked default (else the first) is the one that is used
+                       when nothing was chosen. They are offered in alphabetical order. Each one is the name
+                       of an emulator of emulators.xml.
        <deleted>true</deleted>   takes the console out (a drop-in can take out one of stock that way)
 
      The consoles that are not here are not detected.
      -->
+
+	<!-- What a console can be. A drop-in with its own <types> changes the whole list -->
+	<types>console portable computer arcade</types>
 
 	<system>
 		<name>3do</name>

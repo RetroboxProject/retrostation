@@ -6078,3 +6078,12 @@ msgstr ""
 
 msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
 msgstr ""
+
+msgid "PORTABLE"
+msgstr "PORTÁTIL"
+
+msgid "COMPUTER"
+msgstr "COMPUTADORA"
+
+msgid "ARCADE"
+msgstr "ARCADE"

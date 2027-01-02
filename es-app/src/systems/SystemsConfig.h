@@ -81,6 +81,7 @@ namespace SystemsConfig
 	{
 		std::vector<Console> consoles;
 		std::vector<Emulator> emulators;
+		std::vector<std::string> types; // the ones a console can be (<types> of systems.xml)
 		std::map<std::string, Apk> apks; // by their package
 
 		// What was wrong in the files but did not stop them from being read (an entry without a name, a

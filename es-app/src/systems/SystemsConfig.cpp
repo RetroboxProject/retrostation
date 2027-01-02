@@ -114,6 +114,7 @@ namespace
 		std::map<std::string, Console> consoles;
 		std::vector<std::string> consoleOrder;
 		std::map<std::string, bool> consoleDeleted;
+		std::vector<std::string> types;
 
 		std::string libretro; // the command of the cores of RetroArch
 		std::map<std::string, SystemsConfig::Apk> apks;
@@ -227,6 +228,13 @@ namespace
 		pugi::xml_document doc;
 		if (!parse(doc, layer, warnings))
 			return;
+
+		// (the one of the file that applies last is the whole list)
+		for (pugi::xml_node entry : entriesOf(doc, "types"))
+		{
+			std::istringstream text(entry.text().as_string());
+			read.types.assign(std::istream_iterator<std::string>(text), std::istream_iterator<std::string>());
+		}
 
 		for (pugi::xml_node entry : entriesOf(doc, "system"))
 		{
@@ -415,6 +423,8 @@ namespace SystemsConfig
 		// ---- the consoles ----
 		for (const Layer& layer : consoleSorted)
 			readConsoles(layer, read, known, out.warnings);
+
+		out.types = read.types;
 
 		for (const std::string& name : read.consoleOrder)
 		{

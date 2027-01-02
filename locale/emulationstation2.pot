@@ -5748,3 +5748,12 @@ msgstr ""
 
 msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
 msgstr ""
+
+msgid "PORTABLE"
+msgstr ""
+
+msgid "COMPUTER"
+msgstr ""
+
+msgid "ARCADE"
+msgstr ""

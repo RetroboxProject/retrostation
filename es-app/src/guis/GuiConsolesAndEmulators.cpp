@@ -128,8 +128,19 @@ namespace
 			addInputTextRow(_("YEAR"), mConsole.release > 0 ? std::to_string(mConsole.release) : "", false, nullptr,
 				[this](const std::string& value) { mConsole.release = atoi(value.c_str()); });
 
-			addInputTextRow(_("CONSOLE TYPE"), mConsole.type, false, nullptr,
-				[this](const std::string& value) { mConsole.type = value; });
+			// (one of the list; what a file written by hand says and is not in it is offered too, not to lose it)
+			std::vector<std::string> types = SystemsConfigFiles::config().types;
+			if (!mConsole.type.empty() && std::find(types.cbegin(), types.cend(), mConsole.type) == types.cend())
+				types.push_back(mConsole.type);
+
+			mType = std::make_shared<OptionListComponent<std::string>>(mWindow, _("CONSOLE TYPE"), false);
+			for (const std::string& type : types)
+				mType->add(_(Utils::String::toUpper(type)), type, type == mConsole.type);
+
+			if (!mType->hasSelection() && !types.empty())
+				mType->selectFirstItem();
+
+			addWithLabel(_("CONSOLE TYPE"), mType);
 
 			addInputTextRow(_("EXTENSIONS"), joined(mConsole.extensions), false, nullptr,
 				[this](const std::string& value) { mConsole.extensions = words(value); });
@@ -227,6 +238,9 @@ namespace
 			if (mConsole.fullName.empty())
 				mConsole.fullName = mConsole.name;
 
+			if (mType->hasSelection())
+				mConsole.type = mType->getSelected();
+
 			// (the ones that are marked in the list are the ones that the console offers)
 			mConsole.emulators = marked();
 
@@ -260,6 +274,7 @@ namespace
 		bool mIsNew;
 		std::shared_ptr<OptionListComponent<std::string>> mEmulators;
 		std::shared_ptr<DefaultEmulatorList> mDefault;
+		std::shared_ptr<OptionListComponent<std::string>> mType;
 		std::vector<std::string> mOffered; // (the ones that the list of the default one has now)
 		std::function<void(const SystemsConfig::Console&)> mOnSave;
 		std::function<void()> mOnDelete;
