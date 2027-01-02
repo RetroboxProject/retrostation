@@ -13,11 +13,11 @@
 
 Paths* Paths::_instance = nullptr;
 
-// (of all the paths of the frontend there is only one here: the one of the data)
+// (the data and what the frontend makes for itself are in the same folder here)
 Paths::Paths()
 {
 	const char* home = getenv("RS_TEST_HOME");
-	mDataPath = std::string(home == nullptr ? "/tmp" : home) + "/retrostation";
+	mDataPath = mFrontendPath = std::string(home == nullptr ? "/tmp" : home) + "/retrostation";
 }
 
 namespace Utils
