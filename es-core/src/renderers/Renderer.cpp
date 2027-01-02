@@ -51,9 +51,9 @@ namespace Renderer
 
 	int  getCurrentFrame() { return currentFrame; }
 
-	// A finger is wider and less steady than a mouse: Android takes a press as a tap while it travels less than 8 dp, and a little
-	// more than that is taken here (12 dp, from the density of the screen), never less than 8 pixels or the old one-and-a-half
-	// percent of the height
+	// A finger is wider and less steady than a mouse: a press is a tap while it travels less than TouchSlop (in dp, from the
+	// density of the screen; Android itself takes 8), never less than 8 pixels or one-and-a-half percent of the height, and
+	// never more than six percent of it (or 12 pixels)
 	float getTouchSlop()
 	{
 		static float slop = 0;
@@ -74,7 +74,7 @@ namespace Renderer
 			}
 		}
 
-		const float wanted = std::min(std::max(12.0f * dpi / 160.0f, std::max(8.0f, height * 0.015f)), std::max(12.0f, height * 0.06f));
+		const float wanted = std::min(std::max(Settings::getInstance()->getInt("TouchSlop") * dpi / 160.0f, std::max(8.0f, height * 0.015f)), std::max(12.0f, height * 0.06f));
 		if (known) // (before the window exists the answer is not kept)
 			slop = wanted;
 
