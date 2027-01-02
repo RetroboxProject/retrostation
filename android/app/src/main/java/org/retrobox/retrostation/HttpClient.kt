@@ -56,6 +56,7 @@ object HttpClient {
         @Volatile var total = -1L
         @Volatile var error = ""
         @Volatile var cancelled = false
+        @Volatile var connection: HttpURLConnection? = null
         @Volatile var responseHeaders: List<String> = emptyList()
         @Volatile var body: ByteArray? = null
     }
@@ -121,7 +122,9 @@ object HttpClient {
     /** Lets go of the request; it is stopped when it is still running */
     @JvmStatic
     fun release(id: Int) {
-        requests.remove(id)?.cancelled = true
+        val request = requests.remove(id) ?: return
+        request.cancelled = true
+        request.connection?.disconnect() // (a thread that waits for the server is free for the next one)
     }
 
     @JvmStatic
@@ -150,7 +153,9 @@ object HttpClient {
 
         while (true) {
             val connection = url.openConnection() as HttpURLConnection
+            request.connection = connection
             try {
+                if (request.cancelled) return // (while it waited for a thread, or between two redirects)
                 prepare(connection, request, post)
 
                 val code = connection.responseCode
@@ -177,6 +182,7 @@ object HttpClient {
                 read(connection, code, request)
                 return
             } finally {
+                request.connection = null
                 connection.disconnect()
             }
         }
