@@ -74,6 +74,7 @@
 #ifdef __ANDROID__
 #include "guis/GuiAndroidSetup.h"
 #include "guis/GuiConsolesAndEmulators.h"
+#include "systems/SystemsConfigFiles.h"
 #include "views/HomeView.h"
 #endif
 #include "Gamelist.h"
@@ -1637,10 +1638,21 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, runnerLabel, false);
 		emulChoice->setKeepCase();
 
+		// (on Android the emulator of a console is part of its definition: what is chosen here is written there, as in
+		// Consoles and emulators, and there is nothing to follow)
+		bool ofConsole = false;
+#ifdef __ANDROID__
+		ofConsole = fileData == nullptr && SystemsConfigFiles::config().findConsole(systemData->getName()) != nullptr;
+#endif
+		const std::string marked = ofConsole ? systemData->getDefaultEmulator() : currentEmulator;
+
 		// (a game follows its system, and the system its default)
-		const std::string standard = fileData != nullptr ? emulatorLabel(systemData->getEmulator(), systemData->getCore()) :
-			emulatorLabel(systemData->getDefaultEmulator(), systemData->getDefaultCore(""));
-		emulChoice->add(_("AUTO") + " (" + standard + ")", "", false);
+		if (!ofConsole)
+		{
+			const std::string standard = fileData != nullptr ? emulatorLabel(systemData->getEmulator(), systemData->getCore()) :
+				emulatorLabel(systemData->getDefaultEmulator(), systemData->getDefaultCore(""));
+			emulChoice->add(_("AUTO") + " (" + standard + ")", "", false);
+		}
 		// (in alphabetical order of what is shown, whatever the order of es_systems.cfg)
 		std::vector<std::tuple<std::string, std::string, std::string, bool>> choices; // sort key, label, value, chosen
 		auto offer = [&choices](const std::string& label, const std::string& value, bool chosen)
@@ -1651,7 +1663,7 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		for (auto& emul : systemData->getEmulators())
 		{
 			if (emul.cores.size() == 0)
-				offer(emulatorLabel(emul.name, ""), emul.name, emul.name == currentEmulator);
+				offer(emulatorLabel(emul.name, ""), emul.name, emul.name == marked);
 
 			for (auto& core : emul.cores)
 				offer(emulatorLabel(emul.name, core.name), emul.name + "/" + core.name, emul.name == currentEmulator && core.name == currentCore);
@@ -1664,7 +1676,7 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		if (!emulChoice->hasSelection())
 			emulChoice->selectFirstItem();
 
-		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice, onEmulatorChanged](std::string s)
+		emulChoice->setSelectedChangedCallback([mWindow, title, systemConfiguration, systemData, fileData, configName, emulChoice, onEmulatorChanged, ofConsole](std::string s)
 		{
 			systemConfiguration->save(); // (the menu is made again: what was set in it is kept)
 
@@ -1682,6 +1694,16 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 			{
 				fileData->setEmulator(newEmul);
 				fileData->setCore(newCore);
+			}
+			else if (ofConsole)
+			{
+#ifdef __ANDROID__
+				std::string error;
+				if (SystemsConfigFiles::setDefaultEmulator(systemData->getName(), newEmul, error))
+					systemData->setDefaultEmulator(newEmul);
+				else
+					mWindow->pushGui(new GuiMsgBox(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error, _("OK"), nullptr));
+#endif
 			}
 			else
 			{

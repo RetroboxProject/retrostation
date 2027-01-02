@@ -47,11 +47,14 @@ namespace
 		return child ? trim(child.text().as_string()) : "";
 	}
 
-	// The first of these children that is there (the files of the desktop call some of them another way)
-	std::string childText(pugi::xml_node parent, const char* first, const char* second)
+	// A field of a console: an attribute, as it is written here, or a child, as in es_systems.cfg and in the data of
+	// retrobox-core. What the entry does not say is left as it was
+	void readField(pugi::xml_node entry, const char* name, std::string& value)
 	{
-		const std::string found = childText(parent, first);
-		return found.empty() ? childText(parent, second) : found;
+		if (pugi::xml_attribute attribute = entry.attribute(name))
+			value = trim(attribute.as_string());
+		else if (entry.child(name))
+			value = childText(entry, name);
 	}
 
 	bool yes(const std::string& text)
@@ -68,33 +71,44 @@ namespace
 		return yes(childText(entry, "deleted"));
 	}
 
-	// What its games can be: one line, one per line, or separated by commas, with the point
-	std::vector<std::string> extensionsOf(pugi::xml_node entry)
+	// The words of a list, separated by spaces or lines
+	std::vector<std::string> words(const std::string& text)
+	{
+		std::istringstream stream(text);
+		return { std::istream_iterator<std::string>(stream), std::istream_iterator<std::string>() };
+	}
+
+	// What its games can be, with the point
+	std::vector<std::string> extensionsOf(const std::string& text)
 	{
 		std::vector<std::string> extensions;
-
-		for (pugi::xml_node node : entry.children("extension"))
+		for (std::string word : words(lower(text)))
 		{
-			std::string text = node.text().as_string();
-			std::replace(text.begin(), text.end(), ',', ' ');
+			if (word[0] != '.')
+				word.insert(word.begin(), '.');
 
-			std::istringstream words(text);
-			std::string word;
-			while (words >> word)
-			{
-				word = lower(trim(word));
-				if (word.empty() || word == ".")
-					continue;
-
-				if (word[0] != '.')
-					word.insert(word.begin(), '.');
-
-				if (std::find(extensions.cbegin(), extensions.cend(), word) == extensions.cend())
-					extensions.push_back(word);
-			}
+			if (std::find(extensions.cbegin(), extensions.cend(), word) == extensions.cend())
+				extensions.push_back(word);
 		}
 
 		return extensions;
+	}
+
+	// A core of RetroArch needs no entry: its name says it all ("snes9x_libretro")
+	const std::string CORE_SUFFIX = "_libretro";
+
+	bool isCore(const std::string& name)
+	{
+		return name.size() > CORE_SUFFIX.size() && name.compare(name.size() - CORE_SUFFIX.size(), CORE_SUFFIX.size(), CORE_SUFFIX) == 0;
+	}
+
+	Emulator coreNamed(const std::string& name)
+	{
+		Emulator emulator;
+		emulator.name = name;
+		emulator.core = name.substr(0, name.size() - CORE_SUFFIX.size());
+		emulator.label = "RetroArch (" + lower(emulator.core) + ")";
+		return emulator;
 	}
 
 	bool ordered(const Layer& left, const Layer& right)
@@ -223,7 +237,8 @@ namespace
 		}
 	}
 
-	void readConsoles(const Layer& layer, Read& read, const Config& known, std::vector<std::string>& warnings)
+	// A console is joined by its fields: a file only has the ones that it changes
+	void readConsoles(const Layer& layer, Read& read, std::vector<std::string>& warnings)
 	{
 		pugi::xml_document doc;
 		if (!parse(doc, layer, warnings))
@@ -231,14 +246,12 @@ namespace
 
 		// (the one of the file that applies last is the whole list)
 		for (pugi::xml_node entry : entriesOf(doc, "types"))
-		{
-			std::istringstream text(entry.text().as_string());
-			read.types.assign(std::istream_iterator<std::string>(text), std::istream_iterator<std::string>());
-		}
+			read.types = words(entry.text().as_string());
 
 		for (pugi::xml_node entry : entriesOf(doc, "system"))
 		{
-			const std::string name = childText(entry, "name");
+			std::string name;
+			readField(entry, "name", name);
 			if (name.empty())
 			{
 				warnings.push_back(layer.path + ": a console without a name: it is left out");
@@ -251,84 +264,39 @@ namespace
 				continue;
 			}
 
-			Console console;
-			console.name = name;
-			console.fullName = childText(entry, "fullname");
-			console.manufacturer = childText(entry, "manufacturer");
-			console.type = lower(childText(entry, "type", "hardware"));
-			console.platform = childText(entry, "platform");
-			console.theme = childText(entry, "theme");
-			console.group = childText(entry, "group");
-			console.extensions = extensionsOf(entry);
-
-			const std::string release = childText(entry, "release");
-			console.release = release.empty() ? 0 : atoi(release.c_str());
-
-			if (console.fullName.empty())
-				console.fullName = name;
-
-			if (console.platform.empty())
-				console.platform = name;
-
-			if (console.theme.empty())
-				console.theme = name;
-
-			// ("portable" is how the systems have always called the handhelds: handheld is accepted too)
-			if (console.type == "handheld")
-				console.type = "portable";
-
-			// the emulators that play it: <emulators><emulator name="x" default="true"/></emulators>
-			pugi::xml_node list = entry.child("emulators");
-			if (!list)
-				list = entry;
-
-			for (pugi::xml_node node : list.children("emulator"))
-			{
-				std::string emulator = trim(node.attribute("name").as_string());
-				if (emulator.empty())
-					emulator = trim(node.text().as_string());
-
-				if (emulator.empty())
-					continue;
-
-				if (!known.supports(emulator))
-				{
-					warnings.push_back(layer.path + ": " + name + " names the emulator " + emulator
-						+ ", which is not in emulators.xml (or cannot be started): it is left out");
-					continue;
-				}
-
-				if (std::find(console.emulators.cbegin(), console.emulators.cend(), emulator) != console.emulators.cend())
-					continue;
-
-				console.emulators.push_back(emulator);
-
-				if (yes(node.attribute("default").as_string()) || yes(childText(node, "default")))
-					console.defaultEmulator = emulator;
-			}
-
-			// (a console can also say which one is the default apart: <default>x_libretro</default>)
-			const std::string wanted = childText(entry, "default");
-			if (!wanted.empty() && std::find(console.emulators.cbegin(), console.emulators.cend(), wanted) != console.emulators.cend())
-				console.defaultEmulator = wanted;
-
-			if (!console.defaultEmulator.empty() && std::find(console.emulators.cbegin(), console.emulators.cend(), console.defaultEmulator) == console.emulators.cend())
-				console.defaultEmulator.clear();
-
-			if (console.emulators.empty())
-			{
-				warnings.push_back(layer.path + ": " + name + " has no emulator that can be started here: it is left out");
-				continue;
-			}
-
-			if (console.extensions.empty())
-				warnings.push_back(layer.path + ": " + name + " has no <extension>: the games of its folder are not found");
-
 			if (read.consoles.find(name) == read.consoles.end())
 				read.consoleOrder.push_back(name);
 
-			read.consoles[name] = console;
-			read.consoleDeleted[name] = false;
+			Console& console = read.consoles[name];
+			console.name = name;
+			readField(entry, "fullname", console.fullName);
+			readField(entry, "manufacturer", console.manufacturer);
+			readField(entry, "hardware", console.type);
+			readField(entry, "platform", console.platform);
+			readField(entry, "theme", console.theme);
+			readField(entry, "group", console.group);
+
+			std::string release = std::to_string(console.release);
+			readField(entry, "release", release);
+			console.release = atoi(release.c_str());
+
+			std::string extensions;
+			readField(entry, "extension", extensions);
+			if (!extensions.empty())
+				console.extensions = extensionsOf(extensions);
+
+			// (the ones of retrobox-core are the emulators of the desktop)
+			if (layer.family == SystemsConfig::BASE)
+				continue;
+
+			std::string emulators;
+			readField(entry, "emulators", emulators);
+			if (!emulators.empty())
+				console.emulators = words(emulators);
+
+			readField(entry, "default", console.defaultEmulator);
+
+			read.consoleDeleted[name] = false; // (and it is one of the ones to detect)
 		}
 	}
 }
@@ -387,12 +355,17 @@ namespace SystemsConfig
 		std::stable_sort(consoleSorted.begin(), consoleSorted.end(), ordered);
 
 		Read read;
-
-		// ---- the emulators, first: the consoles name them ----
 		for (const Layer& layer : emulatorSorted)
 			readEmulators(layer, read, out.warnings);
+		for (const Layer& layer : consoleSorted)
+			readConsoles(layer, read, out.warnings);
 
-		Config known;
+		// ---- the emulators: the ones that have an entry, and the cores that the consoles name ----
+		for (const std::string& console : read.consoleOrder)
+			for (const std::string& name : read.consoles[console].emulators)
+				if (isCore(name) && read.emulators.emplace(name, coreNamed(name)).second)
+					read.emulatorOrder.push_back(name);
+
 		for (const std::string& name : read.emulatorOrder)
 		{
 			if (read.emulatorDeleted[name])
@@ -406,47 +379,61 @@ namespace SystemsConfig
 					emulator.command = read.libretro;
 			}
 
-			known.emulators.push_back(emulator);
+			out.emulators.push_back(emulator);
 		}
 
 		// (by what is shown, which is the name when there is no label)
-		std::stable_sort(known.emulators.begin(), known.emulators.end(), [](const Emulator& left, const Emulator& right)
+		std::stable_sort(out.emulators.begin(), out.emulators.end(), [](const Emulator& left, const Emulator& right)
 		{
 			const std::string a = lower(left.label), b = lower(right.label);
 			return a == b ? left.name < right.name : a < b;
 		});
 
-		out.emulators = known.emulators;
-
 		out.apks = read.apks;
 
 		// ---- the consoles ----
-		for (const Layer& layer : consoleSorted)
-			readConsoles(layer, read, known, out.warnings);
-
 		out.types = read.types;
 
 		for (const std::string& name : read.consoleOrder)
 		{
-			if (read.consoleDeleted[name])
+			// (one that only retrobox-core has is not for Android)
+			const auto deleted = read.consoleDeleted.find(name);
+			if (deleted == read.consoleDeleted.cend() || deleted->second)
 				continue;
 
-		{
 			Console& console = read.consoles[name];
+			console.type = lower(console.type);
+			for (std::string* text : { &console.fullName, &console.platform, &console.theme })
+				if (text->empty())
+					*text = name;
 
-			// (the one that is used when none was marked is the first that the file says: it is kept)
-			if (console.defaultEmulator.empty())
-				console.defaultEmulator = console.emulators.front();
+			if (console.extensions.empty())
+				out.warnings.push_back(name + " has no extension: the games of its folder are not found");
 
-			// (what a console offers goes in the same order as the emulators)
-			std::vector<std::string> sorted;
+			std::vector<std::string> offered;
+			for (const std::string& emulator : console.emulators)
+				if (out.supports(emulator))
+					offered.push_back(emulator);
+				else
+					out.warnings.push_back(name + " names the emulator " + emulator + ", which is not in emulators.xml (or cannot be started): it is left out");
+
+			if (offered.empty())
+			{
+				out.warnings.push_back(name + " has no emulator that can be started here: it is left out");
+				continue;
+			}
+
+			// (the first one that the file says, when it does not say which one is the default)
+			if (std::find(offered.cbegin(), offered.cend(), console.defaultEmulator) == offered.cend())
+				console.defaultEmulator = offered.front();
+
+			// (they are offered in the order of the emulators)
+			console.emulators.clear();
 			for (const Emulator& emulator : out.emulators)
-				if (std::find(console.emulators.cbegin(), console.emulators.cend(), emulator.name) != console.emulators.cend())
-					sorted.push_back(emulator.name);
+				if (std::find(offered.cbegin(), offered.cend(), emulator.name) != offered.cend())
+					console.emulators.push_back(emulator.name);
 
-			console.emulators = sorted;
 			out.consoles.push_back(console);
-		}
 		}
 
 		out.warnings.shrink_to_fit();
@@ -464,12 +451,6 @@ namespace SystemsConfig
 			return text.str() + "\n";
 		}
 
-		std::vector<std::string> words(const std::string& text)
-		{
-			std::istringstream stream(text);
-			return { std::istream_iterator<std::string>(stream), std::istream_iterator<std::string>() };
-		}
-
 		void set(pugi::xml_node parent, const char* name, const std::string& value)
 		{
 			if (!value.empty())
@@ -477,35 +458,37 @@ namespace SystemsConfig
 		}
 	}
 
-	std::string toXml(const Console& console)
+	std::string toXml(const Console& console, const Console& base)
 	{
-		pugi::xml_document doc;
-
-		pugi::xml_node entry = doc.append_child("system");
-		set(entry, "name", console.name);
-		set(entry, "fullname", console.fullName);
-		set(entry, "manufacturer", console.manufacturer);
-		if (console.release > 0)
-			set(entry, "release", std::to_string(console.release));
-		set(entry, "type", console.type);
-		set(entry, "platform", console.platform);
-		set(entry, "theme", console.theme);
-		set(entry, "group", console.group);
-
-		std::string extensions;
-		for (const std::string& extension : console.extensions)
-			extensions += (extensions.empty() ? "" : " ") + extension;
-		set(entry, "extension", extensions);
-
-		pugi::xml_node emulators = entry.append_child("emulators");
-		for (const std::string& name : console.emulators)
+		auto joined = [](const std::vector<std::string>& values)
 		{
-			pugi::xml_node emulator = emulators.append_child("emulator");
-			emulator.append_attribute("name").set_value(name.c_str());
+			std::string text;
+			for (const std::string& value : values)
+				text += (text.empty() ? "" : " ") + value;
 
-			if (name == console.preferred())
-				emulator.append_attribute("default").set_value("true");
-		}
+			return text;
+		};
+
+		pugi::xml_document doc;
+		pugi::xml_node entry = doc.append_child("system");
+		entry.append_attribute("name").set_value(console.name.c_str());
+
+		auto field = [&](const char* name, const std::string& value, const std::string& before)
+		{
+			if (value != before)
+				entry.append_attribute(name).set_value(value.c_str());
+		};
+
+		field("fullname", console.fullName, base.fullName);
+		field("manufacturer", console.manufacturer, base.manufacturer);
+		field("release", std::to_string(console.release), std::to_string(base.release));
+		field("hardware", console.type, base.type);
+		field("platform", console.platform, base.platform);
+		field("theme", console.theme, base.theme);
+		field("group", console.group, base.group);
+		field("extension", joined(console.extensions), joined(base.extensions));
+		field("emulators", joined(console.emulators), joined(base.emulators));
+		field("default", console.defaultEmulator, base.defaultEmulator);
 
 		return saved(doc);
 	}

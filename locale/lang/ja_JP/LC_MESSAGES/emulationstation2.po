@@ -6049,3 +6049,6 @@ msgstr ""
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr ""
+
+msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr ""

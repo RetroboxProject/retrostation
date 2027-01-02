@@ -6542,3 +6542,6 @@ msgstr "EZIN IZAN DA GORDE:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "ScummVM jokoaren helburua falta da. Fitxategian idazten da:"
+
+msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr "BADAGO IZEN HORI DUEN KONTSOLA BAT"

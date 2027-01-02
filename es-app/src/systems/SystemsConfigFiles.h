@@ -8,23 +8,12 @@
 
 // The files of the consoles and of the emulators: where they are and what they come back from.
 //
-// They are XML, as the systems of the desktop are (es_systems.cfg):
-//
-//   config/systems.xml    one entry for each console
-//   config/emulators.xml  one entry for each emulator, with the command that starts it
-//
-// The two of stock are compiled into the binary (config/systems.xml and config/emulators.xml of the
-// repository, see StockConfig.h) and they are never written on the device: they are the default, and the
-// app works with them as they are. What is added, changed or taken out goes to the folders of the
+// What the consoles and the emulators of stock are is in SystemsConfig.h. They are compiled into the binary (see
+// StockConfig.h) and never written on the device. What is added, changed or taken out goes to the folders of the
 // drop-ins, which are the ones the screen of the consoles and of the emulators writes:
 //
 //   config/systems.xml.d/*.xml      read over the consoles of stock
 //   config/emulators.xml.d/*.xml    read over the emulators of stock
-//
-// Every .xml of a folder of those is read over what is before it, and the entry of a drop-in that has the
-// same <name> is the one that counts, whole. Between two drop-ins that write the same entry, the one whose
-// file name comes first in alphabetical order is the one that counts. An entry with <deleted>true</deleted>
-// takes out the one of stock that has its name; writing it again with its fields brings it back.
 //
 // The folder of the configuration is the one of the app in the storage of the device (retrostation), and
 // not the private one of the settings: it is where a file manager gets, and where they are edited. Nothing
@@ -57,13 +46,16 @@ namespace SystemsConfigFiles
 	bool save(const SystemsConfig::Console& console, std::string& error);
 	bool save(const SystemsConfig::Emulator& emulator, std::string& error);
 
+	// The emulator that plays a console when nothing else was chosen for a game
+	bool setDefaultEmulator(const std::string& console, const std::string& emulator, std::string& error);
+
+	// A console gets another name: it is written with the new one, and the file of the old one goes. When
+	// the old one is still there without it (one of stock), a file that says that it is deleted is left
+	bool rename(const std::string& from, const SystemsConfig::Console& console, std::string& error);
+
 	// Takes an entry out: the file of the entry is left saying that it is deleted (so it can be brought back
 	// by writing it again). All of them ask first, and this is what is done when the answer is yes.
 	bool remove(const std::string& name, bool console, std::string& error);
-
-	// Whether the entry is one of the ones that come with the app (the ones that can only be taken out, not
-	// renamed: the name of one of stock is the folder of its games)
-	bool isStock(const std::string& name, bool console);
 }
 
 #endif // ES_APP_SYSTEMS_SYSTEMS_CONFIG_FILES_H

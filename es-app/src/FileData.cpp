@@ -1771,6 +1771,14 @@ void FolderData::createChildrenByFilenameMap(std::unordered_map<std::string, Fil
 	}	
 }
 
+// What is chosen for the folder of a game: it goes after what is chosen for the game, and before its system
+static std::string folderOption(FileData* game, const std::string& option)
+{
+	const std::string folder = Utils::FileSystem::getParent(game->getPath());
+	const std::string value = SystemConf::getInstance()->get(game->getSystem()->getName() + "[\"" + folder + "\"]." + option);
+	return value == "auto" ? "" : value;
+}
+
 // The emulator and core a file gets when nothing was chosen for it: the system's ones, unless they do not
 // take the file's extension (Apps: Chrome is the default, but Kodi.kodi is Kodi's), then the first pair that does.
 static void pickCompatible(SystemData* system, const std::string& extension, std::string& emulator, std::string& core)
@@ -1864,6 +1872,10 @@ const std::string FileData::getCore(bool resolveDefault)
 		auto system = getSourceFileData()->getSystem();
 		std::string emulator = getEmulator();
 
+		core = folderOption(getSourceFileData(), "core");
+		if (!core.empty())
+			return core;
+
 		core = system->getCore();
 
 		// the system's core belongs to the system's emulator
@@ -1901,6 +1913,10 @@ const std::string FileData::getEmulator(bool resolveDefault)
 
 	if (resolveDefault && emulator.empty())
 	{
+		emulator = folderOption(getSourceFileData(), "emulator");
+		if (!emulator.empty())
+			return emulator;
+
 		auto system = getSourceFileData()->getSystem();
 		std::string core = system->getCore();
 		emulator = system->getEmulator();

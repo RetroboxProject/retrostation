@@ -53,6 +53,7 @@ if command -v cmake > /dev/null 2>&1; then
     cat > "${out}/stock/CMakeLists.txt" <<CMAKE
 cmake_minimum_required(VERSION 3.10)
 project(stock CXX)
+file(READ "${PWD}/resources/systems_db.xml" RS_STOCK_BASE)
 file(READ "${PWD}/config/systems.xml" RS_STOCK_SYSTEMS)
 file(READ "${PWD}/config/emulators.xml" RS_STOCK_EMULATORS)
 configure_file("${PWD}/es-app/src/systems/StockConfig.h.in"

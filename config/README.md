@@ -1,16 +1,16 @@
 # The consoles and the emulators
 
-What the frontend detects, and who plays it, is two files:
+What the frontend detects on Android, and who plays it, is three files:
 
 | file | what it says |
 |---|---|
-| `systems.xml` | one entry for each console: the pretty name, the manufacturer, the year, the type, the extensions of its games and the emulators that play it |
-| `emulators.xml` | one entry for each emulator: the label and the command that starts it on Android |
+| [`resources/systems_db.xml`](../resources/systems_db.xml) | what each console is: the pretty name, the manufacturer, the year, the type, the extensions of its games... It is not written by hand: `tools/make_systems_db.py` takes it from retrobox-core, where a console is described once for the desktop and for Android |
+| `systems.xml` | one entry for each console of Android: who plays it, and what is different here |
+| `emulators.xml` | one entry for each emulator: the label and the command that starts it |
 
-They are XML, as the systems of the desktop are (`es_systems.cfg`), and **they are not written on the device**:
-they travel compiled into the app (`es-app/CMakeLists.txt` reads them at build time, see
-`StockConfig.h.in`) and they are the default, always there. What is added, changed or taken out goes to the
-folders of drop-ins that are beside them, and that is what is read over them:
+**They are not written on the device**: they travel compiled into the app (`es-app/CMakeLists.txt` reads them at
+build time, see `StockConfig.h.in`) and they are the default, always there. What is added, changed or taken out goes
+to the folders of drop-ins, and that is what is read over them:
 
     retrostation/config/systems.xml.d/*.xml
     retrostation/config/emulators.xml.d/*.xml
@@ -29,34 +29,28 @@ that are marked. A console that offers none cannot be saved: it would have nothi
 ## A console
 
 ```xml
-<system>
-	<name>snes</name>
-	<fullname>Super Nintendo Entertainment System</fullname>
-	<manufacturer>Nintendo</manufacturer>
-	<release>1990</release>
-	<type>console</type>
-	<extension>.smc .fig .sfc .zip .7z</extension>
-	<platform>snes</platform>
-	<theme>snes</theme>
-	<emulators>
-		<emulator name="snes9x_libretro" default="true"/>
-		<emulator name="bsnes_libretro"/>
-	</emulators>
-</system>
+<system name="snes" emulators="snes9x_libretro bsnes_libretro"/>
+```
+
+That is all when retrobox-core has the console. One that it does not have says everything:
+
+```xml
+<system name="ngage" fullname="N-Gage" manufacturer="Nokia" release="2003" hardware="portable" extension=".json" emulators="eka2l1"/>
 ```
 
 | field | what it is |
 |---|---|
-| `name` | **the folder of its games**, with the names that Batocera uses (`snes`, `megadrive`, `psx`...). It is what tells one console from another: two entries with the same name are the same console, and the one of a drop-in is the one that counts, whole |
+| `name` | **the folder of its games**, with the names that Batocera uses (`snes`, `megadrive`, `psx`...). It is what tells one console from another |
+| `emulators` | who plays it |
+| `default` | the emulator that is used when nothing was chosen (the first of the list when it is not there) |
 | `fullname` | the pretty name (the folder when it is not there) |
 | `manufacturer` | `Nintendo` |
 | `release` | the year of its launch |
-| `type` | `console`, `portable`, `computer` or `arcade` |
-| `extension` | what its games can be, in lower case, one line or separated by spaces: only the files that end like this are games |
+| `hardware` | `console`, `portable`, `computer` or `arcade` |
+| `extension` | what its games can be: only the files that end like this are games |
 | `platform` | for the scrapers (the folder when it is not there) |
 | `theme` | the folder of its theme (the folder when it is not there) |
 | `group` | the systems that are shown together |
-| `emulators` | who plays it, in the order they are offered. The one with `default="true"` is the one that is used when nothing was chosen; without one, the first |
 
 Music, videos and pictures of a console go beside its folder of games (downloaded, or in `music/`, `videos/`
 and `images/` inside it).
@@ -72,16 +66,8 @@ and `images/` inside it).
 ```
 
 **There is no emulator and core**: an emulator is one thing, and each libretro core is an emulator of its own,
-with the name of the core (`snes9x_libretro`, `genesis_plus_gx_libretro`, `mupen64plus_next_libretro`...). A core
-says only the name of its file, as RetroArch is started the same way with all of them:
-
-```xml
-<emulator>
-	<name>snes9x_libretro</name>
-	<label>RetroArch (snes9x)</label>
-	<core>snes9x</core>
-</emulator>
-```
+with the name of the core (`snes9x_libretro`, `genesis_plus_gx_libretro`, `mgba_libretro`...). A core needs no
+entry: RetroArch is started the same way with all of them, so its name is enough to put it in a console.
 
 The command is the one of `<libretro>`, once at the top of `emulators.xml`, where `%CORE%` is that name. A drop-in can
 have a `<libretro>` too, to start RetroArch in another way. `<core>` is only what `%CORE%` is replaced with, so an
@@ -131,7 +117,7 @@ back (and taking the file away brings back the one of the app).
 
 ```xml
 <system>
-	<name>switch2</name>
+	<name>switch</name>
 	<deleted>true</deleted>
 </system>
 ```
@@ -142,8 +128,21 @@ back (and taking the file away brings back the one of the app).
 2. every `.xml` of `systems.xml.d` and of `emulators.xml.d`, the one whose file name comes first in alphabetical
    order last, so that it is the one that wins (`00-mine.xml` beats `mine.xml`)
 
-So a drop-in wins over the one of the app, and what it writes is the entry **whole**: it is not joined with the
-one it replaces. A console that names an emulator that is not in `emulators.xml` (or one that was taken out) is
+A **console** in a drop-in changes only what it says, so this is enough to choose another default emulator:
+
+```xml
+<system name="snes" default="bsnes_libretro"/>
+```
+
+An `emulators` that is written is the whole list, and a field that is written empty empties it. The frontend writes
+only what is different from what is under its file, so a console gets what a new version of the app brings for the
+rest. An **emulator** in a drop-in is the entry whole.
+
+Changing the folder (`name`) of a console from the frontend writes it under the new name, takes away the file of the
+old one, and marks the old name as deleted when the app has a console with it. The games, their media and their
+settings stay where they were: the folder of the games has to be renamed by hand.
+
+A console that names an emulator that is not in `emulators.xml` (or one that was taken out) is
 left out, and the log says why; a console without emulators does not exist for the frontend.
 
 A file that cannot be read is left out with the line of the log that says it, and the consoles of the others (and
@@ -184,8 +183,7 @@ DraStic does not open compressed games: the ones of `nds` have to be `.nds` for 
 
 ## Changing which emulator plays a console, or one of its games
 
-What is here is the default, not a lock. The options of a game (GAME SETTINGS or the menu of the game) and of a
-system choose another emulator for it, and that is what is used from then on: it is saved where it always was
-(the emulator of the console in the settings, and the one of the game in its gamelist), so nothing of this changes
-it. Only the emulators that the console offers are offered there, with the one of the file as the one that is
-used when nothing was chosen.
+What is here is the default, not a lock. The emulator of a **console** is kept with the console: choosing it in the
+menu of the system is the same as choosing it in the window of the console, and it is written in
+`systems.xml.d/<name>.xml`. One **game** can still use another emulator, from its options (GAME SETTINGS or the menu
+of the game). Only the emulators that the console offers are offered in both places.

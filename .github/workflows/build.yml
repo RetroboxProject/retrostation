@@ -63,6 +63,13 @@ jobs:
         with:
           fetch-depth: 0 # (the version comes from the tags)
 
+      # (only a warning: what is there still works, it just lacks what changed in retrobox-core)
+      - name: Look for changes in the systems of retrobox-core
+        run: |
+          git clone --quiet --depth 1 https://github.com/RetroboxProject/retrobox-core "${RUNNER_TEMP}/retrobox-core"
+          python3 tools/make_systems_db.py --check "${RUNNER_TEMP}/retrobox-core" ||
+            echo "::warning::resources/systems_db.xml is old: run tools/make_systems_db.py"
+
       # The version is passed to every builder: the one asked for by hand, else
       # the continuous one (the last release's number plus the UTC timestamp).
       - name: Choose the version

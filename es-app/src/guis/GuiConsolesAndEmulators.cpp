@@ -110,14 +110,13 @@ namespace
 		GuiConsoleForm(Window* window, const SystemsConfig::Console& console, bool isNew,
 			const std::function<void(const SystemsConfig::Console&)>& onSave, const std::function<void()>& onDelete)
 			: GuiSettings(window, isNew ? _("NEW CONSOLE") : _("CONSOLE"), "-----", nullptr, true), mConsole(console), mIsNew(isNew),
-				mOnSave(onSave), mOnDelete(onDelete)
+				mOriginalName(console.name), mOnSave(onSave), mOnDelete(onDelete)
 		{
 			setSubTitle(mConsole.name);
 
-			// (the name of a console of the app is the folder of its games: it cannot be changed, it would be another one)
-			if (mIsNew)
-				addInputTextRow(_("GAMES FOLDER"), mConsole.name, false, nullptr,
-					[this](const std::string& value) { mConsole.name = value; });
+			// (the name of a console is the folder of its games: with another one they are read from that folder)
+			addInputTextRow(_("GAMES FOLDER"), mConsole.name, false, nullptr,
+				[this](const std::string& value) { mConsole.name = value; });
 
 			addInputTextRow(_("NAME"), mConsole.fullName, false, nullptr,
 				[this](const std::string& value) { mConsole.fullName = value; });
@@ -235,6 +234,12 @@ namespace
 				return;
 			}
 
+			if (mConsole.name != mOriginalName && SystemsConfigFiles::config().findConsole(mConsole.name) != nullptr)
+			{
+				nothingSaid(mWindow, _("THERE IS ALREADY A CONSOLE WITH THAT NAME"));
+				return;
+			}
+
 			if (mConsole.fullName.empty())
 				mConsole.fullName = mConsole.name;
 
@@ -267,11 +272,12 @@ namespace
 
 		void takeOut()
 		{
-			askToRemove(mWindow, mConsole.name, [this] { mOnDelete(); delete this; });
+			askToRemove(mWindow, mOriginalName, [this] { mOnDelete(); delete this; });
 		}
 
 		SystemsConfig::Console mConsole;
 		bool mIsNew;
+		std::string mOriginalName;
 		std::shared_ptr<OptionListComponent<std::string>> mEmulators;
 		std::shared_ptr<DefaultEmulatorList> mDefault;
 		std::shared_ptr<OptionListComponent<std::string>> mType;
@@ -479,7 +485,7 @@ void GuiConsolesAndEmulators::editConsole(const SystemsConfig::Console& console)
 	const bool isNew = console.name.empty();
 
 	mWindow->pushGui(new GuiConsoleForm(mWindow, console, isNew,
-		[this](const SystemsConfig::Console& saved) { save(saved); },
+		[this, name = console.name](const SystemsConfig::Console& saved) { save(saved, name); },
 		[this, name = console.name] { remove(name, true); }));
 }
 
@@ -492,10 +498,11 @@ void GuiConsolesAndEmulators::editEmulator(const SystemsConfig::Emulator& emulat
 		[this, name = emulator.name] { remove(name, false); }));
 }
 
-void GuiConsolesAndEmulators::save(const SystemsConfig::Console& console)
+void GuiConsolesAndEmulators::save(const SystemsConfig::Console& console, const std::string& previousName)
 {
 	std::string error;
-	if (!SystemsConfigFiles::save(console, error))
+	const bool renamed = !previousName.empty() && previousName != console.name;
+	if (renamed ? !SystemsConfigFiles::rename(previousName, console, error) : !SystemsConfigFiles::save(console, error))
 	{
 		nothingSaid(mWindow, _("IT COULD NOT BE SAVED:") + "\n" + error);
 		return;

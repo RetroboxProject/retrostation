@@ -6427,3 +6427,6 @@ msgstr ""
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr ""
+
+msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr ""

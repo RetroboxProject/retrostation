@@ -4,14 +4,21 @@
 
 // The consoles and the emulators of stock, compiled into the app.
 //
-// They are config/systems.xml and config/emulators.xml of the repository, which are the source of truth of
-// the systems: they are read at build time (see es-app/CMakeLists.txt) and travel inside the binary, so a
+// They are resources/systems_db.xml, config/systems.xml and config/emulators.xml of the repository: they are read at build time (see es-app/CMakeLists.txt) and travel inside the binary, so a
 // file that is deleted in the device cannot lose them. They are the default that the drop-ins of the folder
 // of the configuration are read over, and they are never written on the device.
 namespace SystemsConfig
 {
 	namespace Stock
 	{
+		// resources/systems_db.xml: what retrobox-core says of each console
+		inline const char* const base()
+		{
+			return R"STOCK_CONFIG(
+@RS_STOCK_BASE@
+)STOCK_CONFIG";
+		}
+
 		inline const char* const systems()
 		{
 			return R"STOCK_CONFIG(

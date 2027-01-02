@@ -199,6 +199,7 @@ public:
 	std::string getCore(bool resolveDefault = true);
 
 	std::string getDefaultEmulator();
+	void setDefaultEmulator(const std::string& emulatorName); // (the first one: there is no core on Android)
 	std::string getDefaultCore(const std::string emulatorName = "");
 
 	std::string getLaunchCommand(const std::string emulatorName, const std::string coreName);

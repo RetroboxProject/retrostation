@@ -5757,3 +5757,6 @@ msgstr ""
 
 msgid "ARCADE"
 msgstr ""
+
+msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr ""

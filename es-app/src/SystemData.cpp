@@ -1800,11 +1800,13 @@ SystemData* SystemData::getParentGroupSystem()
 
 std::string SystemData::getEmulator(bool resolveDefault)
 {
+#ifndef __ANDROID__ // (there it is part of what the console is: see SystemsConfigFiles::setDefaultEmulator)
 	std::string emulator = SystemConf::getInstance()->get(getName() + ".emulator");
 
 	for (auto emul : mEmulators)
 		if (emul.name == emulator)
 			return emulator;
+#endif
 
 	if (resolveDefault)
 		return getDefaultEmulator();
@@ -1850,6 +1852,13 @@ std::string SystemData::getDefaultEmulator()
 		return emulators.begin()->name;
 
 	return "";
+}
+
+void SystemData::setDefaultEmulator(const std::string& emulatorName)
+{
+	auto found = std::find_if(mEmulators.begin(), mEmulators.end(), [&emulatorName](const EmulatorData& emulator) { return emulator.name == emulatorName; });
+	if (found != mEmulators.end())
+		std::rotate(mEmulators.begin(), found, found + 1);
 }
 
 std::string SystemData::getDefaultCore(const std::string emulatorName)

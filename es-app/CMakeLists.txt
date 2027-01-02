@@ -462,11 +462,13 @@ if(ANDROID)
 	# the device cannot lose them.
 	set(RS_STOCK_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../config)
 	set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+		${RS_STOCK_DIR}/../resources/systems_db.xml
 		${RS_STOCK_DIR}/systems.xml
 		${RS_STOCK_DIR}/emulators.xml)
+	file(READ ${RS_STOCK_DIR}/../resources/systems_db.xml RS_STOCK_BASE)
 	file(READ ${RS_STOCK_DIR}/systems.xml RS_STOCK_SYSTEMS)
 	file(READ ${RS_STOCK_DIR}/emulators.xml RS_STOCK_EMULATORS)
-	foreach(stock in ITEMS RS_STOCK_SYSTEMS RS_STOCK_EMULATORS)
+	foreach(stock in ITEMS RS_STOCK_BASE RS_STOCK_SYSTEMS RS_STOCK_EMULATORS)
 		string(FIND "${${stock}}" "@" at)
 		if (NOT at EQUAL -1)
 			message(FATAL_ERROR "config/: no @ in the files of the consoles (they are compiled in with configure_file, which takes it for a variable)")

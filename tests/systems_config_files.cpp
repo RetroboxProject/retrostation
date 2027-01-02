@@ -144,11 +144,9 @@ namespace
 	<fullname>Test System</fullname>
 	<manufacturer>Test</manufacturer>
 	<release>1990</release>
-	<type>console</type>
+	<hardware>console</hardware>
 	<extension>.test</extension>
-	<emulators>
-		<emulator name="snes9x_libretro" default="true"/>
-	</emulators>
+	<emulators>snes9x_libretro</emulators>
 </system>
 )";
 
@@ -222,7 +220,6 @@ namespace
 		// (what the screen of the consoles and of the emulators does: an entry of stock is taken out, and the
 		// file that is left says so, with its name)
 		std::string error;
-		check(SystemsConfigFiles::isStock("snes", true), "snes is one of the consoles of the app");
 		check(SystemsConfigFiles::remove("snes", true, error), "snes can be taken out: " + error);
 		start();
 
@@ -251,6 +248,48 @@ namespace
 		start();
 
 		check(SystemsConfigFiles::config().findConsole("snes") != nullptr, "without the file, the one of stock is the one");
+	}
+
+	void testRename()
+	{
+		removeEverything();
+		start();
+
+		std::string error;
+		SystemsConfig::Console console = *SystemsConfigFiles::config().findConsole("snes");
+		const std::string stock = console.preferred();
+		for (const std::string& name : console.emulators)
+			if (name != stock)
+				console.defaultEmulator = name;
+
+		check(SystemsConfigFiles::save(console, error), "the emulator of a console can be chosen: " + error);
+		std::string text = readFile(file("systems.xml.d/snes.xml"));
+		check(text.find("default=") != std::string::npos && text.find("fullname") == std::string::npos, "only that is written: " + text);
+
+		check(SystemsConfigFiles::setDefaultEmulator("snes", stock, error), "and set back: " + error);
+		check(SystemsConfigFiles::config().findConsole("snes")->preferred() == stock, "it is the one again");
+		check(!SystemsConfigFiles::setDefaultEmulator("snes", "nothing", error) && !error.empty(), "one that the console does not offer is not taken");
+
+		console.defaultEmulator = stock;
+		console.name = "mine";
+		check(SystemsConfigFiles::rename("snes", console, error), "a console can change its name: " + error);
+		start();
+		check(SystemsConfigFiles::config().findConsole("snes") == nullptr && SystemsConfigFiles::config().findConsole("mine") != nullptr, "it has the new one only");
+		check(consoles() == sStockConsoles, "and there are as many");
+		check(readFile(file("systems.xml.d/snes.xml")).find("<deleted>true</deleted>") != std::string::npos, "the one of stock is marked as deleted");
+
+		console.name = "yours";
+		check(SystemsConfigFiles::rename("mine", console, error), "and again: " + error);
+		check(!Utils::FileSystem::exists(file("systems.xml.d/mine.xml")), "the file of one of your own goes with its name");
+		check(Utils::FileSystem::exists(file("systems.xml.d/yours.xml")), "to the new one");
+
+		console.name = "snes";
+		check(SystemsConfigFiles::rename("yours", console, error), "the one of stock can have its name back: " + error);
+		start();
+		check(consoles() == sStockConsoles && SystemsConfigFiles::config().findConsole("snes") != nullptr, "it is back");
+
+		removeEverything();
+		start();
 	}
 
 	void testEmulatorOfYourOwn()
@@ -310,9 +349,7 @@ namespace
 	<name>testsystem</name>
 	<fullname>First</fullname>
 	<extension>.test</extension>
-	<emulators>
-		<emulator name="snes9x_libretro"/>
-	</emulators>
+	<emulators>snes9x_libretro</emulators>
 </system>
 )");
 
@@ -320,9 +357,7 @@ namespace
 	<name>testsystem</name>
 	<fullname>Last</fullname>
 	<extension>.test</extension>
-	<emulators>
-		<emulator name="snes9x_libretro"/>
-	</emulators>
+	<emulators>snes9x_libretro</emulators>
 </system>
 )");
 
@@ -384,6 +419,7 @@ int main()
 	testSecondStart();
 	testDropIns();
 	testTakeOut();
+	testRename();
 	testEmulatorOfYourOwn();
 	testOrder();
 	testCannotWrite();

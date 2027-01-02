@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<systemList version="2026-12-19-b20e41e">
+<systemList version="2027-01-02-124bd60">
 	<system>
 		<name>3do</name>
 		<path>%ROMS%/3do</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>3DO Interactive Multiplayer</fullname>
 		<manufacturer>Panasonic - Sanyo - Goldstar</manufacturer>
 		<release>1993</release>
@@ -20,7 +20,7 @@
 	<system>
 		<name>3ds</name>
 		<path>%ROMS%/3ds</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>3DS</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2011</release>
@@ -37,7 +37,7 @@
 	<system>
 		<name>adam</name>
 		<path>%ROMS%/adam</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>ADAM</fullname>
 		<manufacturer>Coleco</manufacturer>
 		<release>1983</release>
@@ -57,7 +57,7 @@
 	<system>
 		<name>advision</name>
 		<path>%ROMS%/advision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Adventure Vision</fullname>
 		<manufacturer>Entex</manufacturer>
 		<release>1982</release>
@@ -77,7 +77,7 @@
 	<system>
 		<name>amiga1200</name>
 		<path>%ROMS%/amiga1200</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Amiga AGA</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1992</release>
@@ -96,7 +96,7 @@
 	<system>
 		<name>amiga500</name>
 		<path>%ROMS%/amiga500</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Amiga OCS/ECS</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1987</release>
@@ -115,7 +115,7 @@
 	<system>
 		<name>amigacd32</name>
 		<path>%ROMS%/amigacd32</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Amiga CD32</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1994</release>
@@ -133,7 +133,7 @@
 	<system>
 		<name>amigacdtv</name>
 		<path>%ROMS%/amigacdtv</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Amiga CDTV</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1991</release>
@@ -151,7 +151,7 @@
 	<system>
 		<name>amstradcpc</name>
 		<path>%ROMS%/amstradcpc</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Amstrad CPC</fullname>
 		<manufacturer>Amstrad</manufacturer>
 		<release>1984</release>
@@ -168,7 +168,7 @@
 	<system>
 		<name>apfm1000</name>
 		<path>%ROMS%/apfm1000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>M-1000</fullname>
 		<manufacturer>APF Electronics</manufacturer>
 		<release>1978</release>
@@ -188,7 +188,7 @@
 	<system>
 		<name>apple2</name>
 		<path>%ROMS%/apple2</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Apple II</fullname>
 		<manufacturer>Apple</manufacturer>
 		<release>1977</release>
@@ -208,7 +208,7 @@
 	<system>
 		<name>apple2gs</name>
 		<path>%ROMS%/apple2gs</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Apple IIGS</fullname>
 		<manufacturer>Apple</manufacturer>
 		<release>1986</release>
@@ -228,7 +228,7 @@
 	<system>
 		<name>arcadia</name>
 		<path>%ROMS%/arcadia</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Arcadia 2001</fullname>
 		<manufacturer>Emerson</manufacturer>
 		<release>1982</release>
@@ -248,7 +248,7 @@
 	<system>
 		<name>archimedes</name>
 		<path>%ROMS%/archimedes</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Archimedes</fullname>
 		<manufacturer>Acorn Computers</manufacturer>
 		<release>1987</release>
@@ -268,7 +268,7 @@
 	<system>
 		<name>arduboy</name>
 		<path>%ROMS%/arduboy</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Arduboy</fullname>
 		<manufacturer>Kevin Bates</manufacturer>
 		<release>2015</release>
@@ -285,7 +285,7 @@
 	<system>
 		<name>astrocade</name>
 		<path>%ROMS%/astrocade</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Astrocade</fullname>
 		<manufacturer>Bally</manufacturer>
 		<release>1978</release>
@@ -305,7 +305,7 @@
 	<system>
 		<name>atari2600</name>
 		<path>%ROMS%/atari2600</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari 2600</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1977</release>
@@ -325,7 +325,7 @@
 	<system>
 		<name>atari5200</name>
 		<path>%ROMS%/atari5200</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari 5200</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1982</release>
@@ -346,7 +346,7 @@
 	<system>
 		<name>atari7800</name>
 		<path>%ROMS%/atari7800</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari 7800</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1986</release>
@@ -363,7 +363,7 @@
 	<system>
 		<name>atari800</name>
 		<path>%ROMS%/atari800</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari 800</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1979</release>
@@ -381,7 +381,7 @@
 	<system>
 		<name>atarist</name>
 		<path>%ROMS%/atarist</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari ST</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1985</release>
@@ -399,7 +399,7 @@
 	<system>
 		<name>atom</name>
 		<path>%ROMS%/atom</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atom</fullname>
 		<manufacturer>Acorn Computers</manufacturer>
 		<release>1979</release>
@@ -419,7 +419,7 @@
 	<system>
 		<name>atomiswave</name>
 		<path>%ROMS%/atomiswave</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atomiswave</fullname>
 		<manufacturer>Sammy</manufacturer>
 		<release>2003</release>
@@ -439,7 +439,7 @@
 	<system>
 		<name>bbcmicro</name>
 		<path>%ROMS%/bbcmicro</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>BBC Micro</fullname>
 		<manufacturer>Acorn Computers</manufacturer>
 		<release>1981</release>
@@ -459,7 +459,7 @@
 	<system>
 		<name>beena</name>
 		<path>%ROMS%/beena</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Advanced Pico Beena</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>2005</release>
@@ -477,26 +477,9 @@
 		</emulators>
 	</system>
 	<system>
-		<name>bennugd</name>
-		<path>%ROMS%/bennugd</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
-		<fullname>Bennu Game Development</fullname>
-		<manufacturer>SplinterGU</manufacturer>
-		<release>2008</release>
-		<hardware>computer</hardware>
-		<extension>.dcb .dat</extension>
-		<platform>pc</platform>
-		<theme>bennugd</theme>
-		<emulators>
-			<emulator name="libretro">
-				<core default="true">bennugd</core>
-			</emulator>
-		</emulators>
-	</system>
-	<system>
 		<name>c128</name>
 		<path>%ROMS%/c128</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Commodore 128</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1985</release>
@@ -513,7 +496,7 @@
 	<system>
 		<name>c20</name>
 		<path>%ROMS%/c20</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Commodore VIC-20</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1980</release>
@@ -530,7 +513,7 @@
 	<system>
 		<name>c64</name>
 		<path>%ROMS%/c64</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Commodore 64</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1982</release>
@@ -550,7 +533,7 @@
 	<system>
 		<name>camplynx</name>
 		<path>%ROMS%/camplynx</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Camputers Lynx</fullname>
 		<manufacturer>Camputers</manufacturer>
 		<release>1983</release>
@@ -570,7 +553,7 @@
 	<system>
 		<name>cassettevision</name>
 		<path>%ROMS%/cassettevision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Cassette Vision</fullname>
 		<manufacturer>Epoch</manufacturer>
 		<release>1981</release>
@@ -587,7 +570,7 @@
 	<system>
 		<name>cdi</name>
 		<path>%ROMS%/cdi</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>CD-i</fullname>
 		<manufacturer>Philips</manufacturer>
 		<release>1990</release>
@@ -607,7 +590,7 @@
 	<system>
 		<name>cgenie</name>
 		<path>%ROMS%/cgenie</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Colour Genie</fullname>
 		<manufacturer>EACA</manufacturer>
 		<release>1982</release>
@@ -627,7 +610,7 @@
 	<system>
 		<name>channelf</name>
 		<path>%ROMS%/channelf</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Channel-F</fullname>
 		<manufacturer>Fairchild</manufacturer>
 		<release>1976</release>
@@ -644,7 +627,7 @@
 	<system>
 		<name>coco</name>
 		<path>%ROMS%/coco</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Color Computer</fullname>
 		<manufacturer>Tandy Radio Shack</manufacturer>
 		<release>1980</release>
@@ -664,7 +647,7 @@
 	<system>
 		<name>colecovision</name>
 		<path>%ROMS%/colecovision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>ColecoVision</fullname>
 		<manufacturer>Coleco</manufacturer>
 		<release>1982</release>
@@ -684,7 +667,7 @@
 	<system>
 		<name>cplus4</name>
 		<path>%ROMS%/cplus4</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Commodore Plus4</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1984</release>
@@ -702,7 +685,7 @@
 	<system>
 		<name>crvision</name>
 		<path>%ROMS%/crvision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>CreatiVision</fullname>
 		<manufacturer>VTech</manufacturer>
 		<release>1982</release>
@@ -722,7 +705,7 @@
 	<system>
 		<name>ctvboy</name>
 		<path>%ROMS%/ctvboy</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Compact Vision TV Boy</fullname>
 		<manufacturer>Gakken</manufacturer>
 		<release>1983</release>
@@ -742,7 +725,7 @@
 	<system>
 		<name>dice</name>
 		<path>%ROMS%/dice</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>DICE</fullname>
 		<manufacturer>Arcade</manufacturer>
 		<release>1972</release>
@@ -759,7 +742,7 @@
 	<system>
 		<name>dos</name>
 		<path>%ROMS%/dos</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Dos (x86)</fullname>
 		<manufacturer>Microslop</manufacturer>
 		<release>1981</release>
@@ -779,7 +762,7 @@
 	<system>
 		<name>dragon64</name>
 		<path>%ROMS%/dragon64</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Dragon 64</fullname>
 		<manufacturer>Dragon Data</manufacturer>
 		<release>1983</release>
@@ -799,7 +782,7 @@
 	<system>
 		<name>dreamcast</name>
 		<path>%ROMS%/dreamcast</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Dreamcast</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1998</release>
@@ -822,7 +805,7 @@
 	<system>
 		<name>electron</name>
 		<path>%ROMS%/electron</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Electron</fullname>
 		<manufacturer>Acorn Computers</manufacturer>
 		<release>1983</release>
@@ -842,7 +825,7 @@
 	<system>
 		<name>enterprise</name>
 		<path>%ROMS%/enterprise</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Enterprise</fullname>
 		<manufacturer>Enterprise Computers</manufacturer>
 		<release>1985</release>
@@ -862,7 +845,7 @@
 	<system>
 		<name>fbneo</name>
 		<path>%ROMS%/fbneo</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Final Burn Neo</fullname>
 		<manufacturer>Arcade</manufacturer>
 		<release>2019</release>
@@ -879,7 +862,7 @@
 	<system>
 		<name>fds</name>
 		<path>%ROMS%/fds</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Family Computer Disk System</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1986</release>
@@ -902,7 +885,7 @@
 	<system>
 		<name>fm7</name>
 		<path>%ROMS%/fm7</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>FM-7</fullname>
 		<manufacturer>Fujitsu</manufacturer>
 		<release>1982</release>
@@ -922,7 +905,7 @@
 	<system>
 		<name>fmtowns</name>
 		<path>%ROMS%/fmtowns</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>FM-TOWNS</fullname>
 		<manufacturer>Fujitsu</manufacturer>
 		<release>1987</release>
@@ -942,7 +925,7 @@
 	<system>
 		<name>gamate</name>
 		<path>%ROMS%/gamate</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Gamate</fullname>
 		<manufacturer>Bitcorp</manufacturer>
 		<release>1990</release>
@@ -962,7 +945,7 @@
 	<system>
 		<name>gameandwatch</name>
 		<path>%ROMS%/gameandwatch</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game and Watch</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1980</release>
@@ -983,7 +966,7 @@
 	<system>
 		<name>gamecom</name>
 		<path>%ROMS%/gamecom</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game.com</fullname>
 		<manufacturer>Tiger Electronics</manufacturer>
 		<release>1997</release>
@@ -1003,12 +986,12 @@
 	<system>
 		<name>gamecube</name>
 		<path>%ROMS%/gamecube</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>GameCube</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2001</release>
 		<hardware>console</hardware>
-		<extension>.gcm .iso .gcz .ciso .wbfs .rvz .elf .dol .m3u .json</extension>
+		<extension>.gcm .iso .gcz .ciso .wbfs .rvz .elf .dol .m3u .json .gcx</extension>
 		<platform>gc</platform>
 		<theme>gc</theme>
 		<emulators>
@@ -1023,7 +1006,7 @@
 	<system>
 		<name>gamegear</name>
 		<path>%ROMS%/gamegear</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Gear</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1990</release>
@@ -1046,7 +1029,7 @@
 	<system>
 		<name>gamepock</name>
 		<path>%ROMS%/gamepock</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Pocket Computer</fullname>
 		<manufacturer>Epoch</manufacturer>
 		<release>1984</release>
@@ -1066,7 +1049,7 @@
 	<system>
 		<name>gb</name>
 		<path>%ROMS%/gb</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Boy</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1989</release>
@@ -1079,7 +1062,7 @@
 				<core default="true">gambatte</core>
 				<core>mesen-s</core>
 				<core>mgba</core>
-				<core>vba-m</core>
+				<core>vbam</core>
 			</emulator>
 			<emulator name="ares">
 				<core incompatible_extensions=".7z">gb</core>
@@ -1089,7 +1072,7 @@
 	<system>
 		<name>gb2players</name>
 		<path>%ROMS%/gb2players</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Boy (2 players)</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1989</release>
@@ -1106,7 +1089,7 @@
 	<system>
 		<name>gba</name>
 		<path>%ROMS%/gba</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Boy Advance</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2001</release>
@@ -1117,7 +1100,7 @@
 		<emulators>
 			<emulator name="libretro">
 				<core default="true">mgba</core>
-				<core>vba-m</core>
+				<core>vbam</core>
 			</emulator>
 			<emulator name="ares">
 				<core incompatible_extensions=".7z">gba</core>
@@ -1127,7 +1110,7 @@
 	<system>
 		<name>gbc</name>
 		<path>%ROMS%/gbc</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Boy Color</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1998</release>
@@ -1140,7 +1123,7 @@
 				<core default="true">gambatte</core>
 				<core>mesen-s</core>
 				<core>mgba</core>
-				<core>vba-m</core>
+				<core>vbam</core>
 			</emulator>
 			<emulator name="ares">
 				<core incompatible_extensions=".7z">gb</core>
@@ -1150,7 +1133,7 @@
 	<system>
 		<name>gbc2players</name>
 		<path>%ROMS%/gbc2players</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Boy Color (2 players)</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1998</release>
@@ -1167,7 +1150,7 @@
 	<system>
 		<name>gmaster</name>
 		<path>%ROMS%/gmaster</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Game Master</fullname>
 		<manufacturer>Hartung</manufacturer>
 		<release>1990</release>
@@ -1187,7 +1170,7 @@
 	<system>
 		<name>gp32</name>
 		<path>%ROMS%/gp32</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>GP32</fullname>
 		<manufacturer>GamePark</manufacturer>
 		<release>2001</release>
@@ -1207,7 +1190,7 @@
 	<system>
 		<name>gx4000</name>
 		<path>%ROMS%/gx4000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>GX4000</fullname>
 		<manufacturer>Amstrad</manufacturer>
 		<release>1991</release>
@@ -1224,7 +1207,7 @@
 	<system>
 		<name>intellivision</name>
 		<path>%ROMS%/intellivision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mattel Intellivision</fullname>
 		<manufacturer>Mattel</manufacturer>
 		<release>1979</release>
@@ -1241,7 +1224,7 @@
 	<system>
 		<name>jaguar</name>
 		<path>%ROMS%/jaguar</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Jaguar</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1993</release>
@@ -1259,7 +1242,7 @@
 	<system>
 		<name>jaguarcd</name>
 		<path>%ROMS%/jaguarcd</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Jaguar CD</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1995</release>
@@ -1277,7 +1260,7 @@
 	<system>
 		<name>laser310</name>
 		<path>%ROMS%/laser310</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Laser 310</fullname>
 		<manufacturer>VTech</manufacturer>
 		<release>1984</release>
@@ -1297,7 +1280,7 @@
 	<system>
 		<name>loopy</name>
 		<path>%ROMS%/loopy</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Casio Loopy</fullname>
 		<manufacturer>Casio</manufacturer>
 		<release>1995</release>
@@ -1317,7 +1300,7 @@
 	<system>
 		<name>lynx</name>
 		<path>%ROMS%/lynx</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari Lynx</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1989</release>
@@ -1336,7 +1319,7 @@
 	<system>
 		<name>macintosh</name>
 		<path>%ROMS%/macintosh</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Macintosh</fullname>
 		<manufacturer>Apple</manufacturer>
 		<release>1984</release>
@@ -1357,7 +1340,7 @@
 	<system>
 		<name>mame</name>
 		<path>%ROMS%/mame</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mame</fullname>
 		<group>mame</group>
 		<manufacturer>Arcade</manufacturer>
@@ -1378,7 +1361,7 @@
 	<system>
 		<name>mame2003</name>
 		<path>%ROMS%/mame2003</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mame 0.78</fullname>
 		<group>mame</group>
 		<manufacturer>Arcade</manufacturer>
@@ -1399,7 +1382,7 @@
 	<system>
 		<name>mame2010</name>
 		<path>%ROMS%/mame2010</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mame 0.139</fullname>
 		<group>mame</group>
 		<manufacturer>Arcade</manufacturer>
@@ -1417,7 +1400,7 @@
 	<system>
 		<name>mastersystem</name>
 		<path>%ROMS%/mastersystem</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Master System</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1985</release>
@@ -1440,7 +1423,7 @@
 	<system>
 		<name>mc10</name>
 		<path>%ROMS%/mc10</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>MC-10</fullname>
 		<manufacturer>Tandy Radio Shack</manufacturer>
 		<release>1983</release>
@@ -1460,7 +1443,7 @@
 	<system>
 		<name>megacd</name>
 		<path>%ROMS%/megacd</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mega CD</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1991</release>
@@ -1481,7 +1464,7 @@
 	<system>
 		<name>megadrive</name>
 		<path>%ROMS%/megadrive</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mega Drive</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1988</release>
@@ -1494,7 +1477,7 @@
 			<emulator name="libretro">
 				<core>blastem</core>
 				<core default="true">genesis_plus_gx</core>
-				<core>genesis_plus_gx-wide</core>
+				<core>genesis_plus_gx_wide</core>
 				<core>picodrive</core>
 			</emulator>
 			<emulator name="ares">
@@ -1505,7 +1488,7 @@
 	<system>
 		<name>megadrive-msu</name>
 		<path>%ROMS%/megadrive-msu</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>MSU-MD</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>2020</release>
@@ -1517,14 +1500,14 @@
 		<emulators>
 			<emulator name="libretro">
 				<core default="true">genesis_plus_gx</core>
-				<core>genesis_plus_gx-wide</core>
+				<core>genesis_plus_gx_wide</core>
 			</emulator>
 		</emulators>
 	</system>
 	<system>
 		<name>megaduck</name>
 		<path>%ROMS%/megaduck</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Mega Duck / Cougar Boy</fullname>
 		<manufacturer>Welback Holdings</manufacturer>
 		<release>1993</release>
@@ -1545,7 +1528,7 @@
 	<system>
 		<name>model1</name>
 		<path>%ROMS%/model1</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Model 1</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1992</release>
@@ -1568,7 +1551,7 @@
 	<system>
 		<name>model2</name>
 		<path>%ROMS%/model2</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Model 2</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1993</release>
@@ -1591,7 +1574,7 @@
 	<system>
 		<name>model3</name>
 		<path>%ROMS%/model3</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Model 3</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1996</release>
@@ -1617,7 +1600,7 @@
 	<system>
 		<name>msx1</name>
 		<path>%ROMS%/msx1</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>MSX1</fullname>
 		<manufacturer>Microslop</manufacturer>
 		<release>1983</release>
@@ -1638,7 +1621,7 @@
 	<system>
 		<name>msx2</name>
 		<path>%ROMS%/msx2</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>MSX2</fullname>
 		<manufacturer>Microslop</manufacturer>
 		<release>1985</release>
@@ -1659,7 +1642,7 @@
 	<system>
 		<name>msx2+</name>
 		<path>%ROMS%/msx2+</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>MSX2+</fullname>
 		<manufacturer>Microslop</manufacturer>
 		<release>1988</release>
@@ -1677,7 +1660,7 @@
 	<system>
 		<name>msxturbor</name>
 		<path>%ROMS%/msxturbor</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>MSX Turbo-R</fullname>
 		<manufacturer>Microslop</manufacturer>
 		<release>1990</release>
@@ -1694,7 +1677,7 @@
 	<system>
 		<name>multivision</name>
 		<path>%ROMS%/multivision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Othello Multivision</fullname>
 		<manufacturer>Tsukuda Original</manufacturer>
 		<release>1983</release>
@@ -1711,7 +1694,7 @@
 	<system>
 		<name>mz2000</name>
 		<path>%ROMS%/mz2000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp MZ-2000</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1982</release>
@@ -1731,7 +1714,7 @@
 	<system>
 		<name>mz2500</name>
 		<path>%ROMS%/mz2500</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp MZ-2500</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1985</release>
@@ -1751,7 +1734,7 @@
 	<system>
 		<name>mz700</name>
 		<path>%ROMS%/mz700</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp MZ-700</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1982</release>
@@ -1771,7 +1754,7 @@
 	<system>
 		<name>mz800</name>
 		<path>%ROMS%/mz800</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp MZ-800</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1984</release>
@@ -1791,7 +1774,7 @@
 	<system>
 		<name>mz80k</name>
 		<path>%ROMS%/mz80k</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp MZ-80K</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1978</release>
@@ -1811,7 +1794,7 @@
 	<system>
 		<name>n64</name>
 		<path>%ROMS%/n64</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Nintendo 64</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1996</release>
@@ -1837,7 +1820,7 @@
 	<system>
 		<name>n64dd</name>
 		<path>%ROMS%/n64dd</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Nintendo 64 Disk Drive</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1999</release>
@@ -1858,7 +1841,7 @@
 	<system>
 		<name>naomi</name>
 		<path>%ROMS%/naomi</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Naomi</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1998</release>
@@ -1878,7 +1861,7 @@
 	<system>
 		<name>nds</name>
 		<path>%ROMS%/nds</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Nintendo DS</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2004</release>
@@ -1900,7 +1883,7 @@
 	<system>
 		<name>neogeo</name>
 		<path>%ROMS%/neogeo</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Neo-Geo</fullname>
 		<manufacturer>SNK</manufacturer>
 		<release>1990</release>
@@ -1912,7 +1895,7 @@
 			<emulator name="libretro">
 				<core default="true">fbneo</core>
 				<core>mame</core>
-				<core>mame078plus</core>
+				<core>mame2003_plus</core>
 			</emulator>
 			<emulator name="mame">
 				<core>mame</core>
@@ -1922,7 +1905,7 @@
 	<system>
 		<name>neogeocd</name>
 		<path>%ROMS%/neogeocd</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Neo-Geo CD</fullname>
 		<manufacturer>SNK</manufacturer>
 		<release>1994</release>
@@ -1939,7 +1922,7 @@
 	<system>
 		<name>nes</name>
 		<path>%ROMS%/nes</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Nintendo Entertainment System</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1983</release>
@@ -1962,7 +1945,7 @@
 	<system>
 		<name>ngp</name>
 		<path>%ROMS%/ngp</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Neo-Geo Pocket</fullname>
 		<manufacturer>SNK</manufacturer>
 		<release>1998</release>
@@ -1982,7 +1965,7 @@
 	<system>
 		<name>ngpc</name>
 		<path>%ROMS%/ngpc</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Neo-Geo Pocket Color</fullname>
 		<manufacturer>SNK</manufacturer>
 		<release>1999</release>
@@ -2002,7 +1985,7 @@
 	<system>
 		<name>odyssey2</name>
 		<path>%ROMS%/odyssey2</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Odyssey2</fullname>
 		<manufacturer>Magnavox - Philips</manufacturer>
 		<release>1978</release>
@@ -2019,7 +2002,7 @@
 	<system>
 		<name>oricatmos</name>
 		<path>%ROMS%/oricatmos</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Oric Atmos</fullname>
 		<manufacturer>Tangerine Computer Systems</manufacturer>
 		<release>1984</release>
@@ -2039,7 +2022,7 @@
 	<system>
 		<name>pc60</name>
 		<path>%ROMS%/pc60</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC-6000</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1981</release>
@@ -2059,7 +2042,7 @@
 	<system>
 		<name>pc80</name>
 		<path>%ROMS%/pc80</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC-8001</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1979</release>
@@ -2079,7 +2062,7 @@
 	<system>
 		<name>pc88</name>
 		<path>%ROMS%/pc88</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC-8800</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1981</release>
@@ -2096,7 +2079,7 @@
 	<system>
 		<name>pc98</name>
 		<path>%ROMS%/pc98</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC-9800</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1982</release>
@@ -2113,7 +2096,7 @@
 	<system>
 		<name>pcengine</name>
 		<path>%ROMS%/pcengine</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC Engine</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1987</release>
@@ -2134,7 +2117,7 @@
 	<system>
 		<name>pcenginecd</name>
 		<path>%ROMS%/pcenginecd</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC Engine CD</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1988</release>
@@ -2155,7 +2138,7 @@
 	<system>
 		<name>pcfx</name>
 		<path>%ROMS%/pcfx</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PC-FX</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1994</release>
@@ -2165,14 +2148,14 @@
 		<theme>pcfx</theme>
 		<emulators>
 			<emulator name="libretro">
-				<core default="true">pcfx</core>
+				<core default="true">mednafen_pcfx</core>
 			</emulator>
 		</emulators>
 	</system>
 	<system>
 		<name>pcw</name>
 		<path>%ROMS%/pcw</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Amstrad PCW</fullname>
 		<manufacturer>Amstrad</manufacturer>
 		<release>1985</release>
@@ -2192,7 +2175,7 @@
 	<system>
 		<name>pdp1</name>
 		<path>%ROMS%/pdp1</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PDP-1</fullname>
 		<manufacturer>Digital Equipment Corporation</manufacturer>
 		<release>1961</release>
@@ -2212,7 +2195,7 @@
 	<system>
 		<name>pet</name>
 		<path>%ROMS%/pet</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Commodore PET</fullname>
 		<manufacturer>Commodore</manufacturer>
 		<release>1977</release>
@@ -2229,7 +2212,7 @@
 	<system>
 		<name>pico</name>
 		<path>%ROMS%/pico</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sega Pico</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1993</release>
@@ -2241,7 +2224,7 @@
 		<emulators>
 			<emulator name="libretro">
 				<core default="true">genesis_plus_gx</core>
-				<core>genesis_plus_gx-wide</core>
+				<core>genesis_plus_gx_wide</core>
 				<core>picodrive</core>
 			</emulator>
 		</emulators>
@@ -2249,7 +2232,7 @@
 	<system>
 		<name>pokemini</name>
 		<path>%ROMS%/pokemini</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Pokemon Mini</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2001</release>
@@ -2266,7 +2249,7 @@
 	<system>
 		<name>ports</name>
 		<path>%ROMS%/ports</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Ports</fullname>
 		<manufacturer>Ports</manufacturer>
 		<release>None</release>
@@ -2282,38 +2265,20 @@
 		</emulators>
 	</system>
 	<system>
-		<name>prboom</name>
-		<path>%ROMS%/prboom</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
-		<fullname>PrBoom</fullname>
-		<manufacturer>Ports</manufacturer>
-		<release>None</release>
-		<hardware>port</hardware>
-		<extension>.wad .iwad .pwad</extension>
-		<platform>pc</platform>
-		<theme>prboom</theme>
-		<group>ports</group>
-		<emulators>
-			<emulator name="libretro">
-				<core default="true">prboom</core>
-			</emulator>
-		</emulators>
-	</system>
-	<system>
 		<name>ps2</name>
 		<path>%ROMS%/ps2</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PlayStation 2</fullname>
 		<manufacturer>Sony</manufacturer>
 		<release>2000</release>
 		<hardware>console</hardware>
-		<extension>.iso .mdf .nrg .bin .img .dump .gz .cso .chd .m3u .elf</extension>
+		<extension>.iso .mdf .nrg .bin .img .dump .gz .cso .chd .m3u .elf .ps2x</extension>
 		<platform>ps2</platform>
 		<theme>ps2</theme>
 		<emulators>
 			<emulator name="libretro">
 				<core>pcsx2</core>
-				<core incompatible_extensions=".m3u">play</core>
+				<core incompatible_extensions=".m3u .ps2x">play</core>
 			</emulator>
 			<emulator name="pcsx2">
 				<core default="true" incompatible_extensions=".m3u">pcsx2</core>
@@ -2323,7 +2288,7 @@
 	<system>
 		<name>ps3</name>
 		<path>%ROMS%/ps3</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PlayStation 3</fullname>
 		<manufacturer>Sony</manufacturer>
 		<release>2006</release>
@@ -2340,7 +2305,7 @@
 	<system>
 		<name>ps4</name>
 		<path>%ROMS%/ps4</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PlayStation 4</fullname>
 		<manufacturer>Sony</manufacturer>
 		<release>2013</release>
@@ -2357,7 +2322,7 @@
 	<system>
 		<name>psp</name>
 		<path>%ROMS%/psp</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PlayStation Portable</fullname>
 		<manufacturer>Sony</manufacturer>
 		<release>2004</release>
@@ -2377,7 +2342,7 @@
 	<system>
 		<name>psvita</name>
 		<path>%ROMS%/psvita</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PlayStation Vita</fullname>
 		<manufacturer>Sony</manufacturer>
 		<release>2012</release>
@@ -2394,7 +2359,7 @@
 	<system>
 		<name>psx</name>
 		<path>%ROMS%/psx</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PlayStation</fullname>
 		<manufacturer>Sony</manufacturer>
 		<release>1994</release>
@@ -2416,7 +2381,7 @@
 	<system>
 		<name>pv1000</name>
 		<path>%ROMS%/pv1000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PV-1000</fullname>
 		<manufacturer>Casio</manufacturer>
 		<release>1983</release>
@@ -2436,7 +2401,7 @@
 	<system>
 		<name>pv2000</name>
 		<path>%ROMS%/pv2000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>PV-2000</fullname>
 		<manufacturer>Casio</manufacturer>
 		<release>1983</release>
@@ -2456,7 +2421,7 @@
 	<system>
 		<name>rx78</name>
 		<path>%ROMS%/rx78</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>RX-78</fullname>
 		<manufacturer>Bandai</manufacturer>
 		<release>1983</release>
@@ -2476,7 +2441,7 @@
 	<system>
 		<name>samcoupe</name>
 		<path>%ROMS%/samcoupe</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>SAM Coupé</fullname>
 		<manufacturer>Miles Gordon Technology</manufacturer>
 		<release>1989</release>
@@ -2496,7 +2461,7 @@
 	<system>
 		<name>satellaview</name>
 		<path>%ROMS%/satellaview</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Satellaview</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1995</release>
@@ -2515,7 +2480,7 @@
 	<system>
 		<name>saturn</name>
 		<path>%ROMS%/saturn</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Saturn</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1994</release>
@@ -2537,7 +2502,7 @@
 	<system>
 		<name>sc3000</name>
 		<path>%ROMS%/sc3000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>SC-3000</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1983</release>
@@ -2560,7 +2525,7 @@
 	<system>
 		<name>scummvm</name>
 		<path>%ROMS%/scummvm</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>ScummVM</fullname>
 		<manufacturer>LucasArts</manufacturer>
 		<release>1987</release>
@@ -2580,7 +2545,7 @@
 	<system>
 		<name>scv</name>
 		<path>%ROMS%/scv</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super Cassette Vision</fullname>
 		<manufacturer>Epoch</manufacturer>
 		<release>1984</release>
@@ -2597,7 +2562,7 @@
 	<system>
 		<name>sega32x</name>
 		<path>%ROMS%/sega32x</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>32x</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1994</release>
@@ -2618,7 +2583,7 @@
 	<system>
 		<name>segaai</name>
 		<path>%ROMS%/segaai</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sega AI Computer</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1986</release>
@@ -2638,7 +2603,7 @@
 	<system>
 		<name>sg1000</name>
 		<path>%ROMS%/sg1000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>SG-1000</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>1983</release>
@@ -2659,7 +2624,7 @@
 	<system>
 		<name>sgb</name>
 		<path>%ROMS%/sgb</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super Game Boy</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1994</release>
@@ -2678,7 +2643,7 @@
 	<system>
 		<name>sgb-msu1</name>
 		<path>%ROMS%/sgb-msu1</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super Game Boy MSU1</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1994</release>
@@ -2690,14 +2655,14 @@
 		<emulators>
 			<emulator name="libretro">
 				<core default="true">bsnes</core>
-				<core>bsnes_hd</core>
+				<core>bsnes_hd_beta</core>
 			</emulator>
 		</emulators>
 	</system>
 	<system>
 		<name>snes</name>
 		<path>%ROMS%/snes</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super Nintendo Entertainment System</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1990</release>
@@ -2733,7 +2698,7 @@
 	<system>
 		<name>snes-msu1</name>
 		<path>%ROMS%/snes-msu1</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super Disc System (MSU1)</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1991</release>
@@ -2745,7 +2710,7 @@
 		<emulators>
 			<emulator name="libretro">
 				<core>bsnes</core>
-				<core>bsnes_hd</core>
+				<core>bsnes_hd_beta</core>
 				<core default="true">snes9x</core>
 			</emulator>
 		</emulators>
@@ -2753,7 +2718,7 @@
 	<system>
 		<name>socrates</name>
 		<path>%ROMS%/socrates</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Socrates</fullname>
 		<manufacturer>VTech</manufacturer>
 		<release>1988</release>
@@ -2773,7 +2738,7 @@
 	<system>
 		<name>spectravideo</name>
 		<path>%ROMS%/spectravideo</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Spectravideo SV-328</fullname>
 		<manufacturer>Spectravideo</manufacturer>
 		<release>1983</release>
@@ -2790,7 +2755,7 @@
 	<system>
 		<name>sufami</name>
 		<path>%ROMS%/sufami</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>SuFami Turbo</fullname>
 		<manufacturer>Bandai</manufacturer>
 		<release>1996</release>
@@ -2808,7 +2773,7 @@
 	<system>
 		<name>supergrafx</name>
 		<path>%ROMS%/supergrafx</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Supergrafx</fullname>
 		<manufacturer>NEC</manufacturer>
 		<release>1989</release>
@@ -2828,7 +2793,7 @@
 	<system>
 		<name>supervision</name>
 		<path>%ROMS%/supervision</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Supervision</fullname>
 		<manufacturer>Watara</manufacturer>
 		<release>1992</release>
@@ -2845,7 +2810,7 @@
 	<system>
 		<name>supracan</name>
 		<path>%ROMS%/supracan</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super ACan</fullname>
 		<manufacturer>Funtech Entertainment</manufacturer>
 		<release>1995</release>
@@ -2865,7 +2830,7 @@
 	<system>
 		<name>sv8000</name>
 		<path>%ROMS%/sv8000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Super Vision 8000</fullname>
 		<manufacturer>Bandai</manufacturer>
 		<release>1979</release>
@@ -2885,7 +2850,7 @@
 	<system>
 		<name>switch</name>
 		<path>%ROMS%/switch</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Nintendo Switch</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2017</release>
@@ -2905,7 +2870,7 @@
 	<system>
 		<name>systemsp</name>
 		<path>%ROMS%/systemsp</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sega System SP</fullname>
 		<manufacturer>Sega</manufacturer>
 		<release>2004</release>
@@ -2925,7 +2890,7 @@
 	<system>
 		<name>thomson</name>
 		<path>%ROMS%/thomson</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Thomson - MO/TO (Theodore)</fullname>
 		<manufacturer>Thomson</manufacturer>
 		<release>1984</release>
@@ -2942,7 +2907,7 @@
 	<system>
 		<name>ti99</name>
 		<path>%ROMS%/ti99</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>TI-99</fullname>
 		<manufacturer>Texas Instruments</manufacturer>
 		<release>1981</release>
@@ -2962,7 +2927,7 @@
 	<system>
 		<name>triforce</name>
 		<path>%ROMS%/triforce</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Triforce</fullname>
 		<manufacturer>Namco, Sega, Nintendo</manufacturer>
 		<release>2003</release>
@@ -2979,7 +2944,7 @@
 	<system>
 		<name>trs80</name>
 		<path>%ROMS%/trs80</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>TRS-80</fullname>
 		<manufacturer>Tandy Radio Shack</manufacturer>
 		<release>1977</release>
@@ -2999,7 +2964,7 @@
 	<system>
 		<name>tutor</name>
 		<path>%ROMS%/tutor</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Tutor</fullname>
 		<manufacturer>Tomy</manufacturer>
 		<release>1983</release>
@@ -3019,7 +2984,7 @@
 	<system>
 		<name>uzebox</name>
 		<path>%ROMS%/uzebox</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Uzebox</fullname>
 		<manufacturer>Atmel</manufacturer>
 		<release>2008</release>
@@ -3040,7 +3005,7 @@
 	<system>
 		<name>vc4000</name>
 		<path>%ROMS%/vc4000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>VC 4000</fullname>
 		<manufacturer>Interton</manufacturer>
 		<release>1978</release>
@@ -3060,7 +3025,7 @@
 	<system>
 		<name>vectrex</name>
 		<path>%ROMS%/vectrex</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Vectrex</fullname>
 		<manufacturer>MB</manufacturer>
 		<release>1982</release>
@@ -3080,7 +3045,7 @@
 	<system>
 		<name>videopacplus</name>
 		<path>%ROMS%/videopacplus</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Videopac+ G7400</fullname>
 		<manufacturer>Philips</manufacturer>
 		<release>1983</release>
@@ -3097,7 +3062,7 @@
 	<system>
 		<name>virtualboy</name>
 		<path>%ROMS%/virtualboy</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Virtual Boy</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1995</release>
@@ -3114,7 +3079,7 @@
 	<system>
 		<name>vis</name>
 		<path>%ROMS%/vis</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Tandy Video Information System</fullname>
 		<manufacturer>Tandy / Memorex</manufacturer>
 		<release>1992</release>
@@ -3131,7 +3096,7 @@
 	<system>
 		<name>vsmile</name>
 		<path>%ROMS%/vsmile</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>V.Smile</fullname>
 		<manufacturer>VTech</manufacturer>
 		<release>2005</release>
@@ -3151,12 +3116,12 @@
 	<system>
 		<name>wii</name>
 		<path>%ROMS%/wii</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Wii</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2006</release>
 		<hardware>console</hardware>
-		<extension>.gcm .iso .gcz .ciso .wbfs .wad .rvz .elf .dol .m3u .json</extension>
+		<extension>.gcm .iso .gcz .ciso .wbfs .wad .rvz .elf .dol .m3u .json .wiix</extension>
 		<platform>wii</platform>
 		<theme>wii</theme>
 		<emulators>
@@ -3171,7 +3136,7 @@
 	<system>
 		<name>wiiu</name>
 		<path>%ROMS%/wiiu</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Wii U</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>2012</release>
@@ -3188,7 +3153,7 @@
 	<system>
 		<name>windows</name>
 		<path>%ROMS%/windows</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Windows</fullname>
 		<group>pcgames</group>
 		<manufacturer>Microsoft</manufacturer>
@@ -3206,7 +3171,7 @@
 	<system>
 		<name>windows_installers</name>
 		<path>%ROMS%/windows_installers</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Windows installers</fullname>
 		<group>pcgames</group>
 		<manufacturer>Microsoft</manufacturer>
@@ -3224,7 +3189,7 @@
 	<system>
 		<name>wswan</name>
 		<path>%ROMS%/wswan</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>WonderSwan</fullname>
 		<manufacturer>Bandai</manufacturer>
 		<release>1999</release>
@@ -3244,7 +3209,7 @@
 	<system>
 		<name>wswanc</name>
 		<path>%ROMS%/wswanc</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>WonderSwan Color</fullname>
 		<manufacturer>Bandai</manufacturer>
 		<release>2000</release>
@@ -3264,7 +3229,7 @@
 	<system>
 		<name>x1</name>
 		<path>%ROMS%/x1</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp X1</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1982</release>
@@ -3281,7 +3246,7 @@
 	<system>
 		<name>x68000</name>
 		<path>%ROMS%/x68000</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Sharp X68000</fullname>
 		<manufacturer>Sharp</manufacturer>
 		<release>1987</release>
@@ -3298,7 +3263,7 @@
 	<system>
 		<name>xegs</name>
 		<path>%ROMS%/xegs</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>Atari XE Game System</fullname>
 		<manufacturer>Atari</manufacturer>
 		<release>1987</release>
@@ -3319,7 +3284,7 @@
 	<system>
 		<name>zx81</name>
 		<path>%ROMS%/zx81</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>ZX81</fullname>
 		<manufacturer>Sinclair</manufacturer>
 		<release>1981</release>
@@ -3336,7 +3301,7 @@
 	<system>
 		<name>zxspectrum</name>
 		<path>%ROMS%/zxspectrum</path>
-		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME%</command>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
 		<fullname>ZX Spectrum</fullname>
 		<manufacturer>Sinclair</manufacturer>
 		<release>1982</release>

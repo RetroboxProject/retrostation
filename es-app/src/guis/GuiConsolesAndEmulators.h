@@ -34,7 +34,7 @@ private:
 
 	// What is added, changed or taken out is saved here: it is written in the folder of the configuration, and
 	// the files are read again
-	void save(const SystemsConfig::Console& console);
+	void save(const SystemsConfig::Console& console, const std::string& previousName);
 	void save(const SystemsConfig::Emulator& emulator);
 	void remove(const std::string& name, bool console);
 

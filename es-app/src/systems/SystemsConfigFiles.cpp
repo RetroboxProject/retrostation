@@ -71,13 +71,12 @@ namespace
 	const char* const DROPINS_README =
 		"# Drop-ins\n"
 		"\n"
-		"Every `.xml` of this folder is read over what the app brings, and the entry that has the same `<name>` is\n"
-		"the one that counts, whole (it is not joined with the one it replaces). Between two files that write the\n"
-		"same entry, the one whose name comes first in alphabetical order is the one that wins, so `00-mine.xml`\n"
-		"beats `mine.xml`.\n"
+		"Every `.xml` of this folder is read over what the app brings. An entry of a console that the app has only\n"
+		"needs what it changes; the one of an emulator is whole. Between two files that write the same, the one whose\n"
+		"name comes first in alphabetical order is the one that wins, so `00-mine.xml` beats `mine.xml`.\n"
 		"\n"
-		"An entry with `<deleted>true</deleted>` takes out the one of the app that has its name; writing it again\n"
-		"with its fields brings it back.\n"
+		"An entry with `<deleted>true</deleted>` takes out the one of the app that has its name; taking the file\n"
+		"away brings it back.\n"
 		"\n"
 		"A file can have one entry, or a list of them (`<systemList>` / `<emulatorList>`) with as many as it wants.\n"
 		"\n"
@@ -110,7 +109,7 @@ namespace
 		Layer layer;
 		layer.path = path;
 		layer.text = readFile(path);
-		layer.family = 1; // (over the ones of stock, which are 0)
+		layer.family = SystemsConfig::DROPIN;
 		layer.name = Utils::FileSystem::getFileName(path);
 
 		into.push_back(layer);
@@ -137,12 +136,12 @@ namespace
 			addFile(into, path);
 	}
 
-	Layer stockLayer(const char* stock, const char* name)
+	Layer stockLayer(const char* stock, const char* name, SystemsConfig::Family family = SystemsConfig::STOCK)
 	{
 		Layer layer;
 		layer.path = std::string(name) + " (of stock)";
 		layer.text = stock;
-		layer.family = 0; // (it is the one that says less: the drop-ins go over it)
+		layer.family = family;
 		layer.name = name;
 		return layer;
 	}
@@ -154,23 +153,26 @@ namespace
 		std::vector<std::string> files;
 	};
 
-	Layers collect()
+	Layers stockLayers()
 	{
 		Layers layers;
-
+		layers.consoles.push_back(stockLayer(SystemsConfig::Stock::base(), "systems_db.xml", SystemsConfig::BASE));
 		layers.consoles.push_back(stockLayer(SystemsConfig::Stock::systems(), "systems.xml"));
 		layers.emulators.push_back(stockLayer(SystemsConfig::Stock::emulators(), "emulators.xml"));
+		return layers;
+	}
+
+	Layers collect()
+	{
+		Layers layers = stockLayers();
 
 		addDropIns(layers.consoles, base() + "/" + SYSTEMS_DROPINS);
 		addDropIns(layers.emulators, base() + "/" + EMULATORS_DROPINS);
 
-		for (const Layer& layer : layers.consoles)
-			if (layer.family == 1)
-				layers.files.push_back(layer.path);
-
-		for (const Layer& layer : layers.emulators)
-			if (layer.family == 1)
-				layers.files.push_back(layer.path);
+		for (const auto* kind : { &layers.consoles, &layers.emulators })
+			for (const Layer& layer : *kind)
+				if (layer.family == SystemsConfig::DROPIN)
+					layers.files.push_back(layer.path);
 
 		return layers;
 	}
@@ -272,7 +274,15 @@ namespace SystemsConfigFiles
 		}
 
 		const std::string path = dropInPath(console.name, true);
-		if (!writeFile(path, SystemsConfig::toXml(console)))
+
+		// (what the console is without its file: only what is different from that is written)
+		Layers others = collect();
+		others.consoles.erase(std::remove_if(others.consoles.begin(), others.consoles.end(),
+			[&path](const Layer& layer) { return layer.path == path; }), others.consoles.end());
+		const Config without = readLayers(others);
+		const Console* found = without.findConsole(console.name);
+
+		if (!writeFile(path, SystemsConfig::toXml(console, found == nullptr ? Console() : *found)))
 		{
 			error = "it cannot be written (" + path + ")";
 			return false;
@@ -305,6 +315,39 @@ namespace SystemsConfigFiles
 		return true;
 	}
 
+	bool setDefaultEmulator(const std::string& console, const std::string& emulator, std::string& error)
+	{
+		const Console* found = config().findConsole(console);
+		if (found == nullptr || std::find(found->emulators.cbegin(), found->emulators.cend(), emulator) == found->emulators.cend())
+		{
+			error = console + " is not played with " + emulator;
+			return false;
+		}
+
+		Console changed = *found; // (a copy: saving reads the files again)
+		changed.defaultEmulator = emulator;
+		return save(changed, error);
+	}
+
+	bool rename(const std::string& from, const Console& console, std::string& error)
+	{
+		const std::string old = dropInPath(from, true);
+		if (old == dropInPath(console.name, true))
+		{
+			error = "the two names give the same file (" + old + ")";
+			return false;
+		}
+
+		if (!save(console, error))
+			return false;
+
+		Utils::FileSystem::removeFile(old);
+		Utils::FileSystem::forgetFile(old);
+		reload();
+
+		return config().findConsole(from) == nullptr || remove(from, true, error);
+	}
+
 	bool remove(const std::string& name, bool console, std::string& error)
 	{
 		error.clear();
@@ -325,24 +368,5 @@ namespace SystemsConfigFiles
 		LOG(LogInfo) << "SystemsConfig: " << name << " is taken out in " << path;
 		reload();
 		return true;
-	}
-
-	bool isStock(const std::string& name, bool console)
-	{
-		// (the files of stock, read as they are: it says which entries come with the app)
-		static Config stock;
-		static bool read = false;
-
-		if (!read)
-		{
-			read = true;
-
-			Layers layers;
-			layers.consoles.push_back(stockLayer(SystemsConfig::Stock::systems(), "systems.xml"));
-			layers.emulators.push_back(stockLayer(SystemsConfig::Stock::emulators(), "emulators.xml"));
-			stock = readLayers(layers);
-		}
-
-		return console ? stock.findConsole(name) != nullptr : stock.findEmulator(name) != nullptr;
 	}
 }

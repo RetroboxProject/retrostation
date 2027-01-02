@@ -44,7 +44,7 @@ namespace
 		return content.str();
 	}
 
-	SystemsConfig::Layer layer(const std::string& name, const std::string& text, int family = 0)
+	SystemsConfig::Layer layer(const std::string& name, const std::string& text, int family = SystemsConfig::STOCK)
 	{
 		SystemsConfig::Layer made;
 		made.path = name;
@@ -76,23 +76,18 @@ namespace
 		<fullname>Nintendo Entertainment System</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1983</release>
-		<type>console</type>
+		<hardware>console</hardware>
 		<extension>.nes .unf .zip</extension>
-		<emulators>
-			<emulator name="retroarch_test" default="true"/>
-			<emulator name="ppsspp"/>
-		</emulators>
+		<emulators>retroarch_test ppsspp</emulators>
 	</system>
 	<system>
 		<name>snes</name>
 		<fullname>Super Nintendo</fullname>
 		<manufacturer>Nintendo</manufacturer>
 		<release>1990</release>
-		<type>console</type>
+		<hardware>console</hardware>
 		<extension>.smc .sfc</extension>
-		<emulators>
-			<emulator name="retroarch_test"/>
-		</emulators>
+		<emulators>retroarch_test</emulators>
 	</system>
 </systemList>
 )";
@@ -113,7 +108,7 @@ namespace
 
 		SystemsConfig::Config config;
 		std::string error;
-		SystemsConfig::load({}, { layer("emulators.xml", stock, 0) }, config, error);
+		SystemsConfig::load({}, { layer("emulators.xml", stock, SystemsConfig::STOCK) }, config, error);
 		check(config.warnings.empty() && config.emulators.size() == 2, "a core needs no command");
 
 		const std::vector<std::string> commands = config.findEmulator("one_libretro")->alternatives();
@@ -125,13 +120,13 @@ namespace
 		check(written.find("<core>one</core>") != std::string::npos && written.find("<command") == std::string::npos, "a core is written as a core: " + written);
 
 		const std::string other = "<libretro><command>start c/%CORE%.so</command></libretro>";
-		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("one.xml", written, 1), layer("retroarch.xml", other, 1) }, config, error);
+		SystemsConfig::load({}, { layer("emulators.xml", stock, SystemsConfig::STOCK), layer("one.xml", written, SystemsConfig::DROPIN), layer("retroarch.xml", other, SystemsConfig::DROPIN) }, config, error);
 		check(config.findEmulator("one_libretro")->alternatives() == std::vector<std::string>{ "start c/one.so" }, "a drop-in can change the command of all of them");
 
 		// (the core is only what %CORE% says: a command of its own can use it, and stays without it too)
 		SystemsConfig::Emulator own = *config.findEmulator("one_libretro");
 		own.command = "start mine/%CORE%.so";
-		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("one.xml", SystemsConfig::toXml(own), 1) }, config, error);
+		SystemsConfig::load({}, { layer("emulators.xml", stock, SystemsConfig::STOCK), layer("one.xml", SystemsConfig::toXml(own), SystemsConfig::DROPIN) }, config, error);
 		check(config.findEmulator("one_libretro")->alternatives() == std::vector<std::string>{ "start mine/one.so" }, "a command of its own uses the core");
 
 		own = *config.findEmulator("own_libretro");
@@ -145,16 +140,70 @@ namespace
 		const std::string emulators = "<emulatorList><emulator><name>c</name><command>x</command></emulator>"
 			"<emulator><name>a</name><label>Zeta</label><command>x</command></emulator>"
 			"<emulator><name>z</name><label>beta</label><command>x</command></emulator></emulatorList>";
-		const std::string consoles = "<system><name>one</name><extension>.x</extension><emulators>"
-			"<emulator name=\"a\"/><emulator name=\"c\"/><emulator name=\"z\"/></emulators></system>";
+		const std::string consoles = "<system><name>one</name><extension>.x</extension><emulators>a c z</emulators></system>";
 
 		SystemsConfig::Config config;
 		std::string error;
-		SystemsConfig::load({ layer("systems.xml", consoles, 0) }, { layer("emulators.xml", emulators, 0) }, config, error);
+		SystemsConfig::load({ layer("systems.xml", consoles, SystemsConfig::STOCK) }, { layer("emulators.xml", emulators, SystemsConfig::STOCK) }, config, error);
 
 		check(config.emulators.size() == 3 && config.emulators[0].name == "z" && config.emulators[1].name == "c" && config.emulators[2].name == "a", "the emulators go in alphabetical order");
 		const SystemsConfig::Console* one = config.findConsole("one");
 		check(one != nullptr && one->emulators == std::vector<std::string>{ "z", "c", "a" } && one->preferred() == "a", "and the ones of a console, with its default");
+	}
+
+	// A drop-in of a console changes only what it says
+	void testPartial()
+	{
+		const std::string emulators = "<emulatorList><emulator><name>a</name><command>x</command></emulator>"
+			"<emulator><name>b</name><command>x</command></emulator></emulatorList>";
+		const std::string stock = "<system><name>one</name><fullname>One</fullname><manufacturer>Maker</manufacturer>"
+			"<extension>.x</extension><emulators>a b</emulators></system>";
+
+		auto read = [&](const std::string& dropIn)
+		{
+			SystemsConfig::Config config;
+			std::string error;
+			SystemsConfig::load({ layer("systems.xml", stock, SystemsConfig::STOCK), layer("one.xml", dropIn, SystemsConfig::DROPIN) }, { layer("emulators.xml", emulators, SystemsConfig::STOCK) }, config, error);
+			return *config.findConsole("one");
+		};
+
+		const SystemsConfig::Console chosen = read("<system><name>one</name><default>b</default></system>");
+		check(chosen.preferred() == "b" && chosen.fullName == "One" && chosen.emulators.size() == 2, "a drop-in can only choose the emulator");
+
+		const SystemsConfig::Console emptied = read("<system><name>one</name><manufacturer/></system>");
+		check(emptied.manufacturer.empty() && emptied.fullName == "One" && emptied.preferred() == "a", "and empty one field");
+
+		SystemsConfig::Console base = read("<system><name>one</name></system>");
+		SystemsConfig::Console changed = base;
+		changed.defaultEmulator = "b";
+		const std::string written = SystemsConfig::toXml(changed, base);
+		check(written.find("default=\"b\"") != std::string::npos && written.find("fullname") == std::string::npos && written.find("emulators") == std::string::npos,
+			"only what changes is written: " + written);
+		check(read(written).preferred() == "b", "and it is read back");
+	}
+
+	// What retrobox-core says of a console is what it is read over, without its emulators (they are of the desktop)
+	void testBase()
+	{
+		const std::string base = "<systemList><system><name>one</name><fullname>One</fullname><hardware>console</hardware><extension>.x .y</extension>"
+			"<emulators><emulator name=\"libretro\"><core default=\"true\">a</core></emulator></emulators></system>"
+			"<system><name>desktop</name><extension>.x</extension></system></systemList>";
+		const std::string android = "<systemList><system name=\"one\" emulators=\"some_Core_libretro nothing\" extension=\".x\"/></systemList>";
+
+		SystemsConfig::Config config;
+		std::string error;
+		SystemsConfig::load({ layer("systems_db.xml", base, SystemsConfig::BASE), layer("systems.xml", android) },
+			{ layer("emulators.xml", "<libretro><command>start %CORE%</command></libretro>") }, config, error);
+
+		check(config.consoles.size() == 1, "a console that only the desktop has is not detected");
+		const SystemsConfig::Console* one = config.findConsole("one");
+		check(one != nullptr && one->fullName == "One" && one->type == "console" && one->extensions == std::vector<std::string>{ ".x" }, "a console is what is said of it, with what is different here");
+		check(one != nullptr && one->emulators == std::vector<std::string>{ "some_Core_libretro" }, "its emulators are the ones of here");
+		check(config.warnings.size() == 1 && config.warnings[0].find("nothing") != std::string::npos, "and the one that is not there is said");
+
+		// (a core has no entry: its name says it all)
+		const SystemsConfig::Emulator* core = config.findEmulator("some_Core_libretro");
+		check(core != nullptr && core->label == "RetroArch (some_core)" && core->alternatives() == std::vector<std::string>{ "start some_Core" }, "a core needs no entry");
 	}
 
 	// What an app is installed from: it is of its package, and a drop-in can change it
@@ -165,17 +214,17 @@ namespace
 
 		SystemsConfig::Config config;
 		std::string error;
-		SystemsConfig::load({}, { layer("emulators.xml", stock, 0) }, config, error);
+		SystemsConfig::load({}, { layer("emulators.xml", stock, SystemsConfig::STOCK) }, config, error);
 		check(config.apks.size() == 2 && config.apks["a.b"].url == "https://one" && config.apks["a.b"].name == "App" && config.apks["a.b"].abi == "arm64-v8a", "the apps are read");
 		check(config.apks["c.d"].name == "c.d" && config.apks["c.d"].abi.empty(), "without a name it is the package, and without an abi it is for all of them");
 
-		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("mine.xml", other, 1) }, config, error);
+		SystemsConfig::load({}, { layer("emulators.xml", stock, SystemsConfig::STOCK), layer("mine.xml", other, SystemsConfig::DROPIN) }, config, error);
 		check(config.apks["a.b"].url == "https://mine" && config.apks["c.d"].url == "https://two", "a drop-in changes the one that it says");
 	}
 
 	std::vector<SystemsConfig::Layer> emulatorsLayer()
 	{
-		return { layer("emulators.xml", EMULATORS, 0) };
+		return { layer("emulators.xml", EMULATORS, SystemsConfig::STOCK) };
 	}
 
 	void testConfig()
@@ -183,7 +232,7 @@ namespace
 		SystemsConfig::Config config;
 		std::string error;
 
-		check(SystemsConfig::load({ layer("systems.xml", BASE, 0) }, emulatorsLayer(), config, error), "the configuration of the test is read: " + error);
+		check(SystemsConfig::load({ layer("systems.xml", BASE, SystemsConfig::STOCK) }, emulatorsLayer(), config, error), "the configuration of the test is read: " + error);
 		check(config.warnings.empty(), "nothing is wrong with the configuration of the test");
 		check(config.consoles.size() == 2, "the two consoles are there");
 		check(config.emulators.size() == 2, "the two emulators are there");
@@ -223,9 +272,7 @@ namespace
 		<fullname>NES</fullname>
 		<release>1983</release>
 		<extension>.nes</extension>
-		<emulators>
-			<emulator name="ppsspp" default="true"/>
-		</emulators>
+		<emulators>ppsspp</emulators>
 	</system>
 	<system>
 		<name>snes</name>
@@ -239,16 +286,14 @@ namespace
 	<name>nes</name>
 	<fullname>Nintendo</fullname>
 	<extension>.nes</extension>
-	<emulators>
-		<emulator name="retroarch_test"/>
-	</emulators>
+	<emulators>retroarch_test</emulators>
 </system>
 )";
 
 		std::vector<SystemsConfig::Layer> consoles = {
-			layer("systems.xml", BASE, 0),
-			layer("z.xml", last, 1),
-			layer("00-mine.xml", first, 1)
+			layer("systems.xml", BASE, SystemsConfig::STOCK),
+			layer("z.xml", last, SystemsConfig::DROPIN),
+			layer("00-mine.xml", first, SystemsConfig::DROPIN)
 		};
 
 		check(SystemsConfig::load(consoles, emulatorsLayer(), config, error), "the configuration with drop-ins is read: " + error);
@@ -256,14 +301,15 @@ namespace
 		const SystemsConfig::Console* nes = config.findConsole("nes");
 		check(nes != nullptr, "nes is still there");
 		check(nes != nullptr && nes->fullName == "NES", "the drop-in that comes first in alphabetical order wins: " + (nes ? nes->fullName : "none"));
-		check(nes != nullptr && nes->emulators.size() == 1 && nes->preferred() == "ppsspp", "the entry that wins is the whole one, not a part of it");
+		check(nes != nullptr && nes->emulators.size() == 1 && nes->preferred() == "ppsspp", "and its list of emulators is the one");
+		check(nes != nullptr && nes->manufacturer == "Nintendo", "what it does not say is the one of before");
 		check(config.findConsole("snes") == nullptr, "an entry with <deleted>true</deleted> takes the console out");
 
 		// (a file of stock that is taken out can be brought back by writing it again)
 		std::vector<SystemsConfig::Layer> back = {
-			layer("systems.xml", BASE, 0),
-			layer("snes.xml", SystemsConfig::deleted("snes", true), 1),
-			layer("zz-snes.xml", SystemsConfig::toXml(*config.findConsole("nes")), 1)
+			layer("systems.xml", BASE, SystemsConfig::STOCK),
+			layer("snes.xml", SystemsConfig::deleted("snes", true), SystemsConfig::DROPIN),
+			layer("zz-snes.xml", SystemsConfig::toXml(*config.findConsole("nes")), SystemsConfig::DROPIN)
 		};
 
 		SystemsConfig::Config again;
@@ -283,19 +329,17 @@ namespace
 	<system>
 		<name>nes</name>
 		<extension>.nes</extension>
-		<emulators>
-			<emulator name="nothing"/>
-		</emulators>
+		<emulators>nothing</emulators>
 	</system>
 </systemList>
 )";
 
-		check(SystemsConfig::load({ layer("systems.xml", missing, 0) }, emulatorsLayer(), config, error), "a console with an emulator that is not there is no error");
+		check(SystemsConfig::load({ layer("systems.xml", missing, SystemsConfig::STOCK) }, emulatorsLayer(), config, error), "a console with an emulator that is not there is no error");
 		check(config.consoles.empty(), "the console that is left without emulators is left out");
 		check(!config.warnings.empty(), "it is said in the warnings");
 
 		const std::string broken = "<systemList><system><name>nes</name>";
-		check(SystemsConfig::load({ layer("systems.xml", BASE, 0), layer("broken.xml", broken, 1) }, emulatorsLayer(), config, error), "a file that cannot be read does not stop the others: " + error);
+		check(SystemsConfig::load({ layer("systems.xml", BASE, SystemsConfig::STOCK), layer("broken.xml", broken, SystemsConfig::DROPIN) }, emulatorsLayer(), config, error), "a file that cannot be read does not stop the others: " + error);
 		check(config.consoles.size() == 2, "the consoles of the file that can be read are there");
 
 		bool said = false;
@@ -313,11 +357,9 @@ namespace
 <system>
 	<name>snes</name>
 	<extension>.smc</extension>
-	<emulators>
-		<emulator name="retroarch_test"/>
-	</emulators>
+	<emulators>retroarch_test</emulators>
 </system>
-)", 1) };
+)", SystemsConfig::DROPIN) };
 
 		SystemsConfig::Config only;
 		check(SystemsConfig::load(dropInOnly, emulatorsLayer(), only, error), "the drop-ins alone are read: " + error);
@@ -326,7 +368,7 @@ namespace
 
 		// (the emulators deleted: a console cannot be played, so there is no console)
 		SystemsConfig::Config withoutEmulators;
-		check(SystemsConfig::load({ layer("systems.xml", BASE, 0) }, {}, withoutEmulators, error), "no emulator at all is not an error of a file: " + error);
+		check(SystemsConfig::load({ layer("systems.xml", BASE, SystemsConfig::STOCK) }, {}, withoutEmulators, error), "no emulator at all is not an error of a file: " + error);
 		check(withoutEmulators.consoles.empty(), "without emulators there are no consoles");
 		check(!withoutEmulators.warnings.empty(), "and it is said why");
 	}
@@ -336,15 +378,15 @@ namespace
 	{
 		SystemsConfig::Config config;
 		std::string error;
-		check(SystemsConfig::load({ layer("systems.xml", BASE, 0) }, emulatorsLayer(), config, error), "the configuration of the test is read");
+		check(SystemsConfig::load({ layer("systems.xml", BASE, SystemsConfig::STOCK) }, emulatorsLayer(), config, error), "the configuration of the test is read");
 
 		SystemsConfig::Console console = *config.findConsole("nes");
 		const std::string written = SystemsConfig::toXml(console);
-		check(written.find("<name>nes</name>") != std::string::npos, "the name is written: " + written);
-		check(written.find("<emulator name=\"retroarch_test\" default=\"true\"") != std::string::npos, "the default emulator is written as the default: " + written);
+		check(written.find("name=\"nes\"") != std::string::npos, "the name is written: " + written);
+		check(written.find("default=\"retroarch_test\"") != std::string::npos, "the default emulator is written as the default: " + written);
 
 		SystemsConfig::Config readBack;
-		check(SystemsConfig::load({ layer("nes.xml", written, 1) }, emulatorsLayer(), readBack, error), "what was written is read: " + error);
+		check(SystemsConfig::load({ layer("nes.xml", written, SystemsConfig::DROPIN) }, emulatorsLayer(), readBack, error), "what was written is read: " + error);
 		check(readBack.consoles.size() == 1, "one entry, one console");
 		check(readBack.consoles[0].fullName == console.fullName && readBack.consoles[0].release == console.release, "the fields are the ones of the entry");
 		check(readBack.consoles[0].extensions == console.extensions, "the extensions are the ones of the entry");
@@ -355,7 +397,7 @@ namespace
 		check(writtenEmulator.find("<command>android-am start") != std::string::npos, "the command is written: " + writtenEmulator);
 
 		SystemsConfig::Config readEmulator;
-		check(SystemsConfig::load({}, { layer("emulator.xml", writtenEmulator, 1) }, readEmulator, error), "the emulator that was written is read: " + error);
+		check(SystemsConfig::load({}, { layer("emulator.xml", writtenEmulator, SystemsConfig::DROPIN) }, readEmulator, error), "the emulator that was written is read: " + error);
 		check(readEmulator.emulators.size() == 1 && readEmulator.emulators[0].command == emulator.command, "with the command it had");
 
 		const std::string out = SystemsConfig::deleted("nes", true);
@@ -371,8 +413,9 @@ namespace
 		check(!systemsText.empty(), "systems.xml is there: " + folder);
 		check(!emulatorsText.empty(), "emulators.xml is there: " + folder);
 
-		std::vector<SystemsConfig::Layer> consoles = { layer(folder + "/systems.xml", systemsText, 0) };
-		std::vector<SystemsConfig::Layer> emulators = { layer(folder + "/emulators.xml", emulatorsText, 0) };
+		std::vector<SystemsConfig::Layer> consoles = { layer("systems_db.xml", readFile(folder + "/../resources/systems_db.xml"), SystemsConfig::BASE),
+			layer(folder + "/systems.xml", systemsText) };
+		std::vector<SystemsConfig::Layer> emulators = { layer(folder + "/emulators.xml", emulatorsText, SystemsConfig::STOCK) };
 
 		SystemsConfig::Config config;
 		std::string error;
@@ -422,7 +465,7 @@ namespace
 		check(config.findEmulator("snes9x_libretro") != nullptr, "snes9x is an emulator of its own");
 		check(config.findEmulator("libretro") == nullptr, "there is no emulator called libretro");
 		check(config.findEmulator("mupen64plus") != nullptr, "M64Plus FZ is an app of its own");
-		check(config.findEmulator("mupen64plus_next_libretro") != nullptr, "mupen64plus_next is an emulator, as a core");
+		check(config.findEmulator("mupen64plus_next_gles3_libretro") != nullptr, "mupen64plus_next is an emulator, as a core");
 
 		for (const SystemsConfig::Console& console : config.consoles)
 		{
@@ -484,6 +527,8 @@ int main(int argc, char** argv)
 	testConfig();
 	testCores();
 	testOrder();
+	testPartial();
+	testBase();
 	testApks();
 	testDropIns();
 	testProblems();

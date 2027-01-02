@@ -6036,3 +6036,6 @@ msgstr ""
 
 msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
 msgstr ""
+
+msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr ""

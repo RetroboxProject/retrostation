@@ -67,7 +67,8 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
 
 ## Changing the systems and the emulators
 
-Which consoles are detected, and how each emulator is started, is in two files of the repository,
+Which consoles are detected, and how each emulator is started, is in two files of the repository (what a console is
+comes from retrobox-core, in [`resources/systems_db.xml`](../resources/systems_db.xml)),
 [`config/systems.xml`](../config/systems.xml) and [`config/emulators.xml`](../config/emulators.xml), with a folder of
 drop-ins beside each one ([`config/README.md`](../config/README.md) has the whole format and the precedence). They travel
 compiled into `libmain.so`, and they are the only thing that has to be edited to add, change or take out a console or an
@@ -137,16 +138,16 @@ the core (`snes9x_libretro`). The list of systems of the frontend (`es_systems.c
 
 They are read by `es-app/src/systems/` (`SystemsConfig.cpp` is the reader of the XML and what the layers say over each
 other, `SystemsConfigFiles.cpp` where the files are and what writes the drop-ins, and `GuiConsolesAndEmulators.cpp` the page
-that edits them). The two files of `config/` travel compiled into `libmain.so` (CMake reads them into `StockConfig.h` when
+that edits them). The files travel compiled into `libmain.so` (CMake reads them into `StockConfig.h` when
 the app is built). `tests/systems-config.sh` checks them and what the drop-ins do over them:
 
 ```bash
 tests/systems-config.sh
 ```
 
-The desktop build still makes `es_systems.cfg` from the systems of retrobox-core, which is what
-`resources/systems_db.xml` is (`tools/make_systems_db.py` writes it); on Android there is no retrobox-core, and the
-files of `config/` are what says what a system is.
+What a system is (its name, its maker, its extensions...) is said once, in retrobox-core: `resources/systems_db.xml` is
+written from it by `tools/make_systems_db.py`, which has to be run when a system changes there. The desktop makes
+`es_systems.cfg` from it alone when there is no Retrobox, and on Android `config/systems.xml` adds who plays each one.
 
 **With root, or the permission to see what is open**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. With root, an emulator
 that was already open is closed before it gets another game, because RetroArch hangs if not. The open game is written in
@@ -157,5 +158,5 @@ a phone, and RomM.
 
 How each emulator is started was taken from [ES-DE](https://gitlab.com/es-de/emulationstation-de) (MIT license).
 
-The consoles of `config/systems.xml` were taken from the definitions of retrobox-core, without the ports, the game engines
+The consoles of `config/systems.xml` are the ones of retrobox-core, without the ports, the game engines
 (except for ScummVM) and the systems of Android itself, which have their own page. J2ME, N-Gage and Symbian are only here.

@@ -7226,3 +7226,6 @@ msgstr "КОНСОЛИ"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ:"
+
+msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr "УЖЕ ЕСТЬ КОНСОЛЬ С ТАКИМ НАЗВАНИЕМ"

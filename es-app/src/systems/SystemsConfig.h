@@ -8,19 +8,18 @@
 
 // The consoles and the emulators of the frontend, as the files of the configuration say.
 //
-//   config/systems.xml    one entry for each console, with the name of its folder in Batocera as the key
-//                         (snes, megadrive, psx...): the pretty name, the manufacturer, the year, the type,
-//                         the extensions of its games and the emulators that play it
-//   config/emulators.xml  one entry for each emulator, with the command that starts it on Android
+//   resources/systems_db.xml  what each console is (its name, its maker, its extensions...): it is written from
+//                             retrobox-core, where that is said once for the desktop and for Android
+//   config/systems.xml        the consoles of Android: who plays them, and the fields that are different here
+//   config/emulators.xml      one entry for each emulator, with the command that starts it on Android
 //
 // There is no emulator and core: an emulator is one thing, and the libretro cores are one emulator each,
-// with the name the core has (`<core>_libretro`). The command says everything that is needed to start it.
+// with the name the core has (`<core>_libretro`). They need no entry, as all of them are started alike.
 //
-// Both are XML, as the systems of the desktop are (es_systems.cfg), and both have a folder of drop-ins
-// beside them (systems.xml.d, emulators.xml.d): every .xml there is read over the ones of stock, and the
-// entry of a drop-in that has the same name is the one that counts, whole. Between two drop-ins that write
-// the same entry, the one whose name comes first in alphabetical order is the one that counts (00-mine.xml
-// wins over z.xml). <deleted>true</deleted> takes an entry out.
+// The last two have a folder of drop-ins beside them (systems.xml.d, emulators.xml.d). A console is joined by its
+// fields: a file only has the ones that it changes. An emulator is the whole entry of the file that counts.
+// Between two drop-ins that write the same, the one whose name comes first in alphabetical order is the one that
+// counts (00-mine.xml wins over z.xml). <deleted>true</deleted> takes an entry out.
 //
 // This reads the files and hands out the result; where they are is SystemsConfigFiles (it is the only part
 // that needs to know about the app).
@@ -95,15 +94,21 @@ namespace SystemsConfig
 		bool supports(const std::string& name) const;
 	};
 
-	// A file of the configuration. They are applied in this order: the family (the ones of stock, 0, before
-	// the ones of the folder of the configuration, 1), and between the ones of a family the one that comes
+	enum Family
+	{
+		BASE = -1, // the consoles of retrobox-core (resources/systems_db.xml): all that is not about Android
+		STOCK = 0, // what the app brings
+		DROPIN = 1 // the ones of the folder of the configuration
+	};
+
+	// A file of the configuration. They are applied in this order: the family, and between the ones of a family the one that comes
 	// last in `name` is the one that applies first (so that the one that comes first in alphabetical order
 	// is the one that wins).
 	struct Layer
 	{
 		std::string path;    // for the log and the errors
 		std::string text;
-		int family = 0;      // 0: of stock (what the app brings, it never wins); 1: the drop-ins of the folder
+		int family = STOCK;
 		std::string name;    // the name of the file, to tell the drop-ins apart
 	};
 
@@ -114,7 +119,9 @@ namespace SystemsConfig
 
 	// The text of one entry, to be written in a drop-in (it is what the screen of the consoles and of the
 	// emulators saves when one is added or changed)
-	std::string toXml(const Console& console);
+	// (of a console, only what is different from `base`, which is what it is without that drop-in: the rest goes on
+	// following it)
+	std::string toXml(const Console& console, const Console& base = Console());
 	std::string toXml(const Emulator& emulator);
 
 	// An entry that is taken out: it keeps its name, and says so
