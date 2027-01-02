@@ -341,6 +341,13 @@ namespace
 				return;
 			}
 
+			// (a new one has both fields: the command of one that has a core is not used, it would be lost)
+			if (mIsNew && !mEmulator.command.empty() && !mEmulator.core.empty())
+			{
+				nothingSaid(mWindow, _("FILL IN THE CORE OR THE COMMAND, NOT BOTH") + std::string("\n\n") + _("A core of RetroArch is started with the command of all of them"));
+				return;
+			}
+
 			mOnSave(mEmulator);
 			delete this;
 		}
