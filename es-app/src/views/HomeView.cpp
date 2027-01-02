@@ -927,22 +927,9 @@ void HomeView::onShow()
 		mSourceStamp = stamp;
 		invalidate(true);
 	}
-	else
-	{
-		// a game was played meanwhile: the tile that continues it shows the new one
-		for (int i = 0; i < (int)mTiles.size() && i < (int)mTileViews.size(); i++)
-			if (mTiles[i].kind == HomeLayout::Kind::Continue)
-			{
-				if (mTileViews[i].game != lastPlayedGame())
-					invalidate(false);
-
-				break;
-			}
-
-		// back on Home with nothing open: another game is suggested
-		if (!GameSession::isActive())
-			rollRandomGame(false);
-	}
+	// back on Home with nothing open: another game is suggested
+	else if (!GameSession::isActive())
+		rollRandomGame(false);
 
 	applyStale(); // (the tiles are made again once, whatever changed)
 }

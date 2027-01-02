@@ -47,6 +47,7 @@
 #include "views/gamelist/GameNameFormatter.h"
 #include "views/AppsView.h"
 #include "views/ViewController.h"
+#include "views/HomeView.h"
 #include "watchers/WatchersManager.h"
 #ifdef BATOCERA
 #include <mutex>
@@ -878,6 +879,7 @@ bool FileData::launchGame(Window* window, LaunchGameOptions options)
 		gameToUpdate->setMetadata(MetaDataId::LastPlayed, Utils::Time::DateTime(Utils::Time::now()));
 		CollectionSystemManager::get()->refreshCollectionSystems(gameToUpdate);
 		saveToGamelistRecovery(gameToUpdate);
+		HomeView::invalidate(false); // (the tile that continues shows this one now)
 		return true;
 	}
 #endif
@@ -1087,6 +1089,7 @@ bool FileData::finishGameLaunch(Window* window, LaunchGameOptions options, FileD
 		gameToUpdate->setMetadata(MetaDataId::LastPlayed, Utils::Time::DateTime(Utils::Time::now()));
 		CollectionSystemManager::get()->refreshCollectionSystems(gameToUpdate);
 		saveToGamelistRecovery(gameToUpdate);
+		HomeView::invalidate(false); // (the tile that continues shows this one now)
 	}
 
 	// ES kept alive behind the game has its GUI shown by the session, and its music back, when the focus is
