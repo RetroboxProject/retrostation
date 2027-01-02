@@ -401,8 +401,14 @@ namespace SystemsConfig
 			known.emulators.push_back(emulator);
 		}
 
-		for (const Emulator& emulator : known.emulators)
-			out.emulators.push_back(emulator);
+		// (by what is shown, which is the name when there is no label)
+		std::stable_sort(known.emulators.begin(), known.emulators.end(), [](const Emulator& left, const Emulator& right)
+		{
+			const std::string a = lower(left.label), b = lower(right.label);
+			return a == b ? left.name < right.name : a < b;
+		});
+
+		out.emulators = known.emulators;
 
 		out.apks = read.apks;
 
@@ -415,7 +421,22 @@ namespace SystemsConfig
 			if (read.consoleDeleted[name])
 				continue;
 
-			out.consoles.push_back(read.consoles[name]);
+		{
+			Console& console = read.consoles[name];
+
+			// (the one that is used when none was marked is the first that the file says: it is kept)
+			if (console.defaultEmulator.empty())
+				console.defaultEmulator = console.emulators.front();
+
+			// (what a console offers goes in the same order as the emulators)
+			std::vector<std::string> sorted;
+			for (const Emulator& emulator : out.emulators)
+				if (std::find(console.emulators.cbegin(), console.emulators.cend(), emulator.name) != console.emulators.cend())
+					sorted.push_back(emulator.name);
+
+			console.emulators = sorted;
+			out.consoles.push_back(console);
+		}
 		}
 
 		out.warnings.shrink_to_fit();

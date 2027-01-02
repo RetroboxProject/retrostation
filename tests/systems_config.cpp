@@ -139,6 +139,24 @@ namespace
 		check(SystemsConfig::toXml(own).find("<command>start mine</command>") != std::string::npos, "without a core the command is written");
 	}
 
+	// By what is shown, or by the name when there is no label; the default one does not change
+	void testOrder()
+	{
+		const std::string emulators = "<emulatorList><emulator><name>c</name><command>x</command></emulator>"
+			"<emulator><name>a</name><label>Zeta</label><command>x</command></emulator>"
+			"<emulator><name>z</name><label>beta</label><command>x</command></emulator></emulatorList>";
+		const std::string consoles = "<system><name>one</name><extension>.x</extension><emulators>"
+			"<emulator name=\"a\"/><emulator name=\"c\"/><emulator name=\"z\"/></emulators></system>";
+
+		SystemsConfig::Config config;
+		std::string error;
+		SystemsConfig::load({ layer("systems.xml", consoles, 0) }, { layer("emulators.xml", emulators, 0) }, config, error);
+
+		check(config.emulators.size() == 3 && config.emulators[0].name == "z" && config.emulators[1].name == "c" && config.emulators[2].name == "a", "the emulators go in alphabetical order");
+		const SystemsConfig::Console* one = config.findConsole("one");
+		check(one != nullptr && one->emulators == std::vector<std::string>{ "z", "c", "a" } && one->preferred() == "a", "and the ones of a console, with its default");
+	}
+
 	// What an app is installed from: it is of its package, and a drop-in can change it
 	void testApks()
 	{
@@ -465,6 +483,7 @@ int main(int argc, char** argv)
 {
 	testConfig();
 	testCores();
+	testOrder();
 	testApks();
 	testDropIns();
 	testProblems();

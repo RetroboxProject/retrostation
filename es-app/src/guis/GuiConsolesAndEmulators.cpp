@@ -227,20 +227,8 @@ namespace
 			if (mConsole.fullName.empty())
 				mConsole.fullName = mConsole.name;
 
-			// (the ones that are marked in the list are the ones that the console offers: the order that the console
-			// had is kept, and the ones that are added go after them)
-			const std::vector<std::string> checked = marked();
-
-			std::vector<std::string> offered;
-			for (const std::string& name : mConsole.emulators)
-				if (std::find(checked.cbegin(), checked.cend(), name) != checked.cend())
-					offered.push_back(name);
-
-			for (const std::string& name : checked)
-				if (std::find(offered.cbegin(), offered.cend(), name) == offered.cend())
-					offered.push_back(name);
-
-			mConsole.emulators = offered;
+			// (the ones that are marked in the list are the ones that the console offers)
+			mConsole.emulators = marked();
 
 			if (mConsole.emulators.empty())
 			{

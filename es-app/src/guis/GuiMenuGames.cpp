@@ -1641,14 +1641,25 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 		const std::string standard = fileData != nullptr ? emulatorLabel(systemData->getEmulator(), systemData->getCore()) :
 			emulatorLabel(systemData->getDefaultEmulator(), systemData->getDefaultCore(""));
 		emulChoice->add(_("AUTO") + " (" + standard + ")", "", false);
+		// (in alphabetical order of what is shown, whatever the order of es_systems.cfg)
+		std::vector<std::tuple<std::string, std::string, std::string, bool>> choices; // sort key, label, value, chosen
+		auto offer = [&choices](const std::string& label, const std::string& value, bool chosen)
+		{
+			choices.emplace_back(Utils::String::toLower(label), label, value, chosen);
+		};
+
 		for (auto& emul : systemData->getEmulators())
 		{
 			if (emul.cores.size() == 0)
-				emulChoice->add(emulatorLabel(emul.name, ""), emul.name, emul.name == currentEmulator);
+				offer(emulatorLabel(emul.name, ""), emul.name, emul.name == currentEmulator);
 
 			for (auto& core : emul.cores)
-				emulChoice->add(emulatorLabel(emul.name, core.name), emul.name + "/" + core.name, emul.name == currentEmulator && core.name == currentCore);
+				offer(emulatorLabel(emul.name, core.name), emul.name + "/" + core.name, emul.name == currentEmulator && core.name == currentCore);
 		}
+
+		std::sort(choices.begin(), choices.end());
+		for (const auto& choice : choices)
+			emulChoice->add(std::get<1>(choice), std::get<2>(choice), std::get<3>(choice));
 
 		if (!emulChoice->hasSelection())
 			emulChoice->selectFirstItem();
