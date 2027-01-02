@@ -9,7 +9,6 @@
 #if defined(__linux__)
 #include <unistd.h>
 #endif
-#include "services/HttpServerThread.h"
 #include "guis/GuiAndroidSetup.h"
 #include "guis/GuiControllerWait.h"
 #include "guis/GuiDetectDevice.h"
@@ -897,7 +896,6 @@ int main(int argc, char* argv[])
 	bool running = true;
 
 	// What is left of the start: the systems, the first section, the music. False when there is no way to go on
-	std::unique_ptr<HttpServerThread> httpServer;
 	auto load = [&]
 	{
 		// without Retrobox the list of systems is made from the folder of the ROMs
@@ -930,7 +928,6 @@ int main(int argc, char* argv[])
 
 		NetworkThread* nthread = new NetworkThread(&window);
 		SystemUpdate::checkAtStart(&window);
-		httpServer.reset(new HttpServerThread(&window));
 
 		// tts
 		TextToSpeech::getInstance()->enable(Settings::getInstance()->getBool("TTS"), false);

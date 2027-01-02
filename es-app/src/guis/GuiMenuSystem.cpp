@@ -519,21 +519,6 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 	}
 #endif
 
-	// WEB ACCESS
-	auto hostName = Utils::String::toLower(ApiSystem::getInstance()->getHostsName());
-
-	auto webAccess = std::make_shared<SwitchComponent>(mWindow);
-	webAccess->setState(Settings::getInstance()->getBool("PublicWebAccess"));
-	s->addWithDescription(_("ENABLE PUBLIC WEB API ACCESS"), Utils::String::format(_("Allow public web access API using %s").c_str(), std::string("http://" + hostName + ":1234").c_str()), webAccess);
-	s->addSaveFunc([webAccess, window, s]
-	{
-	  if (Settings::getInstance()->setBool("PublicWebAccess", webAccess->getState()))
-	  {
-		  s->setVariable("reboot", true);
-		  s->setVariable("exitreboot", true);
-	  }
-	});
-
 	// log level
 	auto logLevel = std::make_shared< OptionListComponent<std::string> >(mWindow, _("LOG LEVEL"), false);
 	std::vector<std::string> modes;
