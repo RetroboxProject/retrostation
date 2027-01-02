@@ -69,7 +69,8 @@ With `--gamelist-only` it shows only the games of the lists, without looking in 
 ## `es_systems.cfg`
 
 It says which systems there are, where their games are and how to start them. Retrobox writes it every time that it starts,
-and on Android it is made from the folder of the games, so this is only to use Retrostation without them.
+and with a folder of games chosen in the menu (always on Android) there is no file: [the catalog](consoles.md) says the systems.
+So this is only to use Retrostation in another way.
 
 It is looked for in `~/.emulationstation/es_systems.cfg` and in the folder of the program. A system is not shown if it has no
 games.
@@ -99,5 +100,3 @@ games.
 | `%GAMENAME%`, `%SYSTEMNAME%` | Their names, as they are shown |
 | `%CONTROLLERSCONFIG%` | The controllers of each player |
 | `%HOME%` | The home folder |
-
-Files with the name `es_systems_<anything>.cfg` next to it add systems, or change them.

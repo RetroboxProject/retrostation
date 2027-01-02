@@ -6,7 +6,6 @@
 #include "PowerSaver.h"
 #include "SystemData.h"
 #include "romm/RommCatalog.h"
-#include "utils/FileSystemUtil.h"
 #include "views/UIModeController.h"
 
 SystemLoader::~SystemLoader()
@@ -21,38 +20,7 @@ bool SystemLoader::open()
 {
 	UIModeController::getInstance(); // Init UIModeController before loading systems
 
-	const std::string path = SystemData::getConfigPath();
-	LOG(LogInfo) << "Loading system config file " << path << "...";
-
-	if (!Utils::FileSystem::exists(path))
-	{
-		LOG(LogError) << "es_systems.cfg file does not exist!";
-		return false;
-	}
-
-	mText = Utils::FileSystem::readAllBytes(path);
-	if (mText.empty())
-	{
-		LOG(LogError) << "Could not open es_systems.cfg file!";
-		return false;
-	}
-
-	pugi::xml_parse_result res = mDocument.load_buffer_inplace(mText.data(), mText.size(), pugi::parse_default);
-	if (!res)
-	{
-		LOG(LogError) << "Could not parse es_systems.cfg file!";
-		LOG(LogError) << res.description();
-		return false;
-	}
-
-	pugi::xml_node systemList = mDocument.child("systemList");
-	if (!systemList)
-	{
-		LOG(LogError) << "es_systems.cfg is missing the <systemList> tag!";
-		return false;
-	}
-
-	SystemData::loadAdditionnalConfig(systemList);
+	pugi::xml_node systemList = SystemData::readSystems(mDocument);
 
 	// Reads the RomM settings and library snapshot (no-op unless RomM is enabled)
 	Romm::RommCatalog::prepare(systemList);
@@ -67,7 +35,7 @@ bool SystemLoader::open()
 
 	if (mEntries.empty())
 	{
-		LOG(LogError) << "no system found in es_systems.cfg";
+		LOG(LogError) << "There is no system in the list";
 		return false;
 	}
 

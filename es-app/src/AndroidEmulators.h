@@ -12,7 +12,7 @@ class SystemData;
 // Starts the games with the emulators of Android.
 //
 // The systems say which emulator plays them with its operational name (libretro, ppsspp, dolphin...),
-// and config/emulators.xml says how each of those is started on Android: the commands, and the emulators
+// and SystemsConfigFiles how each of those is started on Android: the commands, and the emulators
 // that Android has no app for (those are left out of the list of emulators of the system, so they are
 // never offered). Nothing runs inside this app: the emulator is started and forgotten, and Android
 // brings the frontend back when it is closed.

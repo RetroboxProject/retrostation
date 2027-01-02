@@ -6,6 +6,7 @@
 #include "romm/RommCatalog.h"
 #include "SystemLoader.h"
 
+#include "RomsFolder.h"
 #include "SystemConf.h"
 #include "utils/FileSystemUtil.h"
 #include "utils/ThreadPool.h"
@@ -847,78 +848,23 @@ bool SystemData::isFeatureSupported(std::string emulatorName, std::string coreNa
 	return !CustomFeatures::FeaturesLoaded;
 }
 
-// Load custom additionnal config from es_systems_*.cfg files
-void SystemData::loadAdditionnalConfig(pugi::xml_node& srcSystems)
-{	
-	std::vector<std::string> rootPaths = { Paths::getUserEmulationStationPath(), Paths::getEmulationStationPath() };
-	for (auto rootPath : VectorHelper::distinct(rootPaths, [](auto x) { return x; }))
+// Without Retrobox the systems are the ones of the folder of the ROMs, if there is one; if not, what says them is a file
+pugi::xml_node SystemData::readSystems(pugi::xml_document& doc)
+{
+	if (RomsFolder::available() && !RomsFolder::current().empty())
+		RomsFolder::build(doc);
+	else
 	{
-		for (auto customPath : Utils::FileSystem::getDirContent(rootPath, false, false))
-		{
-			if (Utils::FileSystem::getExtension(customPath) != ".cfg")
-				continue;
+		std::string path = Paths::getUserEmulationStationPath() + "/es_systems.cfg";
+		if (!Utils::FileSystem::exists(path))
+			path = Paths::getEmulationStationPath() + "/es_systems.cfg";
 
-			if (!Utils::String::startsWith(Utils::FileSystem::getFileName(customPath), "es_systems_"))
-				continue;
-
-			pugi::xml_document doc;
-			pugi::xml_parse_result res = doc.load_file(WINSTRINGW(customPath).c_str());
-			if (!res)
-			{
-				LOG(LogError) << "Could not parse " << Utils::FileSystem::getFileName(customPath) << " file!";
-				return;
-			}
-
-			pugi::xml_node systemList = doc.child("systemList");
-			if (!systemList)
-			{
-				LOG(LogError) << Utils::FileSystem::getFileName(customPath) << " is missing the <systemList> tag !";
-				return;
-			}
-
-			for (pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
-			{
-				if (!system.child("name"))
-					continue;
-
-				std::string name = system.child("name").text().get();
-				if (name.empty())
-					continue;
-
-				bool found = false;
-
-				// Remove existing one
-				for (pugi::xml_node& srcSystem : srcSystems.children())
-				{
-					if (std::string(srcSystem.name()) != "system")
-						continue;
-
-					std::string srcName = srcSystem.child("name").text().get();
-					if (srcName != name)
-						continue;
-
-					found = true;
-
-					for (pugi::xml_node& child : system.children())
-					{
-						std::string tag = child.name();
-						if (tag == "name")
-							continue;
-
-						srcSystem.remove_child(tag.c_str());
-
-						if (tag == "emulators" || !std::string(child.text().get()).empty())
-							srcSystem.append_copy(child);
-					}
-
-					break;
-				}
-
-				if (!found)
-					srcSystems.append_copy(system);
-			}
-		}
+		const pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
+		if (!res)
+			LOG(LogError) << "The list of systems cannot be read (" << path << "): " << res.description();
 	}
+
+	return doc.child("systemList");
 }
 
 //creates systems from information located in a config file
@@ -984,23 +930,8 @@ void SystemData::setSystems(const std::vector<SystemData*>& systems, Window* win
 
 SystemData* SystemData::loadSystem(std::string systemName, bool fullMode)
 {
-	std::string path = getConfigPath();
-	if (!Utils::FileSystem::exists(path))
-		return nullptr;
-
 	pugi::xml_document doc;
-	pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
-	if (!res)
-		return nullptr;
-
-	//actually read the file
-	pugi::xml_node systemList = doc.child("systemList");
-	if (!systemList)
-		return nullptr;
-
-	loadAdditionnalConfig(systemList);
-
-	for (pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
+	for (pugi::xml_node system : readSystems(doc).children("system"))
 	{
 		std::string name = system.child("name").text().get();
 		if (Utils::String::compareIgnoreCase(name, systemName) == 0)
@@ -1014,23 +945,8 @@ std::map<std::string, std::string> SystemData::getKnownSystemNames()
 {
 	std::map<std::string, std::string> ret;
 
-	std::string path = getConfigPath();
-	if (!Utils::FileSystem::exists(path))
-		return ret;
-
 	pugi::xml_document doc;
-	pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
-	if (!res)
-		return ret;
-
-	//actually read the file
-	pugi::xml_node systemList = doc.child("systemList");
-	if (!systemList)
-		return ret;
-
-	loadAdditionnalConfig(systemList);
-
-	for (pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
+	for (pugi::xml_node system : readSystems(doc).children("system"))
 	{
 		std::string name = system.child("name").text().get();
 		if (name.empty())
@@ -1249,23 +1165,6 @@ void SystemData::deleteSystems()
 
 	sSystemVector.clear();
 	IsManufacturerSupported = false;
-}
-
-std::string SystemData::getConfigPath()
-{
-	std::string customPath = Paths::getUserEmulationStationPath() + "/es_systems_custom.cfg";
-	if (Utils::FileSystem::exists(customPath))
-		return customPath;
-
-	std::string userdataPath = Paths::getUserEmulationStationPath() + "/es_systems.cfg";
-	if(Utils::FileSystem::exists(userdataPath))
-		return userdataPath;
-
-	userdataPath = Paths::getEmulationStationPath() + "/es_systems.cfg";
-	if (Utils::FileSystem::exists(userdataPath))
-		return userdataPath;
-
-	return "/etc/emulationstation/es_systems.cfg"; // Backward compatibility with Retropie
 }
 
 // (what the dock of Home has a view of: without Home they are systems like the others)

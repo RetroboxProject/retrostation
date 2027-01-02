@@ -38,8 +38,7 @@ namespace
 	const char* const COMMAND = "android-emulator";
 	const char* const ALTERNATIVE_SEPARATOR = " ;; ";
 
-	// The consoles and the emulators are the ones of config/systems.xml and config/emulators.xml (see
-	// SystemsConfigFiles): what each emulator is started with, and which ones exist, is not written here.
+	// The consoles and the emulators are the ones of SystemsConfigFiles: what each emulator is started with, and which ones exist, is not written here.
 	const SystemsConfig::Config& catalog()
 	{
 		return SystemsConfigFiles::config();
@@ -364,11 +363,6 @@ namespace AndroidEmulators
 		return found == nullptr || found->label.empty() ? emulator : found->label;
 	}
 
-	std::string version()
-	{
-		return SystemsConfigFiles::version();
-	}
-
 	// What was played until now is added, and the emulator is ended (or asked to, without root). False if it is known that it is not
 	static bool askToClose()
 	{
@@ -496,7 +490,7 @@ namespace AndroidEmulators
 
 		const std::string rom = escaped(source->getPath());
 
-		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, see config/emulators.xml): it is how a game
+		// RetroArch can be told to quit when it loses the focus (QUITFOCUS, in its command): it is how a game
 		// ends without root, as the frontend cannot close it. With root the frontend closes it itself, and it must be able
 		// to stay behind to be resumed (see resume).
 		const bool keepsRunningBehind = rootForLaunch();

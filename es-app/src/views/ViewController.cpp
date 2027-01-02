@@ -2507,7 +2507,12 @@ void ViewController::reloadAllGames(Window* window, bool doCallExternalTriggers,
 	});
 }
 
-void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTriggers, bool updateGameLists)
+void ViewController::reloadAllGamesBehind(Window* window)
+{
+	window->postToUiThread([window] { reloadAllGamesNow(window, false, false, homeEnabled() && Library::canDefer()); });
+}
+
+void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTriggers, bool updateGameLists, bool behind)
 {
 	if (sInstance == nullptr)
 		return;
@@ -2538,7 +2543,9 @@ void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTrigge
 	std::string systemName = selectedSystem != nullptr ? selectedSystem->getName() : "";
 
 	// The refresh comes back to where it was: the section, the page of the menus over it and the game of the list
-	const MainTab tab = ViewController::get()->getContextTab();
+	// (the library is not there while it is read behind: Home takes its place)
+	const MainTab context = ViewController::get()->getContextTab();
+	const MainTab tab = behind && context == TAB_LIBRARY ? TAB_HOME : context;
 	const bool inMenu = ViewController::get()->mTab == TAB_MENU;
 	const auto list = viewMode == GAME_LIST && selectedSystem != nullptr ? ViewController::get()->getGameListView(selectedSystem, false) : nullptr;
 	const std::string game = list != nullptr && list->getCursor() != nullptr ? list->getCursor()->getPath() : "";
@@ -2556,6 +2563,9 @@ void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTrigge
 			delete gui;
 	}
 
+	if (tab != context)
+		ViewController::get()->menuNavigated(); // (the menu that was closed does not give it back)
+
 	ViewController::deinit();
 
 	// call external triggers
@@ -2566,7 +2576,9 @@ void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTrigge
 
 	// Games that are not read yet are not read again: what changed is there when they are (see Library). An update of the
 	// lists does read them
-	if (!Library::pending() || doCallExternalTriggers || updateGameLists)
+	if (behind)
+		Library::defer(window);
+	else if (!Library::pending() || doCallExternalTriggers || updateGameLists)
 		Library::read(window);
 
 	ViewController::get()->goToSystemView(systemName, true, viewMode);	

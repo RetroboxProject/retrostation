@@ -70,6 +70,7 @@
 #include "resources/ResourceManager.h"
 #include "Library.h"
 #include "RomsFolder.h"
+#include "systems/Catalog.h"
 #include "SystemPicker.h"
 #include "resources/TextureResource.h"
 #ifdef __ANDROID__
@@ -141,7 +142,7 @@ bool parseArgs(int argc, char* argv[])
 		else if (strcmp(argv[i], "--data") == 0)
 			Paths::setDataPath(argv[i + 1]);
 #ifdef __ANDROID__
-		else if (strcmp(argv[i], "--root") == 0) // (the folder of the app: what the frontend makes and config/ are there)
+		else if (strcmp(argv[i], "--root") == 0) // (the folder of the app: what the frontend makes is there)
 			Paths::setFrontendPath(argv[i + 1]);
 #endif
 	}
@@ -897,9 +898,6 @@ int main(int argc, char* argv[])
 	// What is left of the start: the systems, the first section, the music. False when there is no way to go on
 	auto load = [&]
 	{
-		// without Retrobox the list of systems is made from the folder of the ROMs
-		RomsFolder::ensureGenerated();
-
 		// The games are looked for behind Home (see Library). Not when the frontend starts in the library, or has no sections:
 		// there it is the first thing that is asked for.
 		bool deferLibrary = ViewController::startsInHome();
@@ -909,7 +907,7 @@ int main(int argc, char* argv[])
 #endif
 
 		if (deferLibrary)
-			Library::defer();
+			Library::defer(&window);
 		else
 			Library::read(&window, splashScreen && splashScreenProgress);
 
@@ -927,6 +925,8 @@ int main(int argc, char* argv[])
 
 		NetworkThread* nthread = new NetworkThread(&window);
 		SystemUpdate::checkAtStart(&window);
+		if (RomsFolder::available())
+			Catalog::update();
 
 		// tts
 		TextToSpeech::getInstance()->enable(Settings::getInstance()->getBool("TTS"), false);

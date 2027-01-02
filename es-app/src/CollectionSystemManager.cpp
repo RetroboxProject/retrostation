@@ -1319,30 +1319,9 @@ void CollectionSystemManager::addEnabledCollectionsToDisplayedSystems(std::map<s
 std::vector<std::string> CollectionSystemManager::getSystemsFromConfig()
 {
 	std::vector<std::string> systems;
-	std::string path = SystemData::getConfigPath();
-
-	if(!Utils::FileSystem::exists(path))
-	{
-		return systems;
-	}
 
 	pugi::xml_document doc;
-	pugi::xml_parse_result res = doc.load_file(WINSTRINGW(path).c_str());
-
-	if(!res)
-	{
-		return systems;
-	}
-
-	//actually read the file
-	pugi::xml_node systemList = doc.child("systemList");
-
-	if(!systemList)
-	{
-		return systems;
-	}
-
-	for(pugi::xml_node system = systemList.child("system"); system; system = system.next_sibling("system"))
+	for (pugi::xml_node system : SystemData::readSystems(doc).children("system"))
 	{
 		// theme folder
 		std::string themeFolder = system.child("theme").text().get();

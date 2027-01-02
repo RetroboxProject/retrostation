@@ -582,15 +582,7 @@ msgstr ""
 "En gyldig konto er påkrevd. Vennligst registrer en konto på https://"
 "retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
 msgstr ""
 
 msgid "ROMS FOLDER"
@@ -6038,4 +6030,7 @@ msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
 msgstr ""
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr ""
+
+msgid "The games will be loaded again. Continue?"
 msgstr ""

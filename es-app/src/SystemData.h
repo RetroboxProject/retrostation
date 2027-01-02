@@ -118,9 +118,9 @@ public:
 	static bool IsManufacturerSupported;
 	static bool hasDirtySystems();
 	static void deleteSystems();
-	static bool loadConfig(Window* window = nullptr); //Load the system config file at getConfigPath(). Returns true if no errors were encountered. An example will be written if the file doesn't exist.	
+	static bool loadConfig(Window* window = nullptr); // Reads the systems and their games. False when there is no list of them
 	static void setSystems(const std::vector<SystemData*>& systems, Window* window);
-	static std::string getConfigPath();
+	static pugi::xml_node readSystems(pugi::xml_document& doc); // the list of them (empty, and the log says why, when it cannot be read)
 	
 	int getIndexDirectoryDepth();
 
@@ -268,7 +268,6 @@ private:
 	void removeMultiDiskContent(std::unordered_map<std::string, FileData*>& fileMap);
 
 	static SystemData* loadSystem(pugi::xml_node system, bool fullMode = true);
-	static void loadAdditionnalConfig(pugi::xml_node& srcSystems);
 
 	FileFilterIndex* mFilterIndex;
 

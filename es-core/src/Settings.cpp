@@ -241,6 +241,7 @@ void Settings::setDefaults()
 #endif
 #ifdef __ANDROID__
 	mStringMap["DataFolder"] = ""; // the one of Paths::setDataPath, when the user has chosen one
+	mStringMap["CatalogUrl"] = "https://raw.githubusercontent.com/RetroboxProject/retrobox-core/catalog/catalog.xml"; // (see Catalog.h)
 	mBoolMap["SystemSetup"] = false; // whether the first screen of a console was gone through (see GuiSystemSetup)
 	mStringMap["AndroidSetup"] = ""; // what was missing when the setup was confirmed (see GuiAndroidSetup)
 	mBoolMap["AndroidNotifications"] = true; // the downloads and the other tasks, in the notifications of Android

@@ -2,7 +2,7 @@
 
 #include "Log.h"
 #include "Paths.h"
-#include "StockConfig.h"
+#include "systems/Catalog.h"
 #include "utils/FileSystemUtil.h"
 
 #include <algorithm>
@@ -17,19 +17,12 @@ namespace
 	using SystemsConfig::Emulator;
 	using SystemsConfig::Layer;
 
-	const char* const FOLDER = "config";
-	const char* const SYSTEMS_DROPINS = "systems.xml.d";
-	const char* const EMULATORS_DROPINS = "emulators.xml.d";
-	const char* const README = "README.md";
+	const char* const EXTENSION = ".yaml";
 
-	// The folder of the files: the one of the app in the storage of the device (--root, see Storage.kt), which
-	// is where a file manager gets and where they are edited, and not the private folder of the settings
-	std::string base()
+	// The folder of the files of the user
+	std::string folderOf(bool console)
 	{
-		const std::string& root = Paths::getFrontendPath();
-
-		// (an app that came without --root: they are then with the settings, which is where they were before)
-		return (root.empty() ? Paths::getUserEmulationStationPath() : root) + "/" + FOLDER;
+		return Paths::getDataPath() + (console ? "/systems" : "/emulators");
 	}
 
 	std::string readFile(const std::string& path)
@@ -66,113 +59,36 @@ namespace
 		return true;
 	}
 
-	// What the folders of the drop-ins say they are for (it is written when a folder is made, and not again: it
-	// is a note for the person, not a file of the app)
-	const char* const DROPINS_README =
-		"# Drop-ins\n"
-		"\n"
-		"Every `.xml` of this folder is read over what the app brings. An entry of a console that the app has only\n"
-		"needs what it changes; the one of an emulator is whole. Between two files that write the same, the one whose\n"
-		"name comes first in alphabetical order is the one that wins, so `00-mine.xml` beats `mine.xml`.\n"
-		"\n"
-		"An entry with `<deleted>true</deleted>` takes out the one of the app that has its name; taking the file\n"
-		"away brings it back.\n"
-		"\n"
-		"A file can have one entry, or a list of them (`<systemList>` / `<emulatorList>`) with as many as it wants.\n"
-		"\n"
-		"The screen of the consoles and of the emulators (GAME SETTINGS > CONSOLES AND EMULATORS on Android)\n"
-		"writes here, one file for each entry that is added, changed or taken out, and it is the easy way to do\n"
-		"it: a file written by hand is read the same way.\n";
-
-	void createDropIns()
+	// The files of the user, wherever they are in the folder
+	void addFiles(std::vector<Layer>& into, const std::string& folder)
 	{
-		const std::string f = base();
+		Utils::FileSystem::createDirectory(folder);
 
-		Utils::FileSystem::createDirectory(f);
+		std::vector<Layer> found;
+		for (const std::string& path : Utils::FileSystem::getDirContent(folder, true))
+			if (Utils::FileSystem::getExtension(path) == EXTENSION)
+				found.push_back({ path, readFile(path), Utils::FileSystem::getStem(path) });
 
-		for (const char* dropIns : { SYSTEMS_DROPINS, EMULATORS_DROPINS })
-		{
-			const std::string folder = f + "/" + dropIns;
-			Utils::FileSystem::createDirectory(folder);
-
-			const std::string readme = folder + "/" + README;
-			if (!Utils::FileSystem::exists(readme))
-				writeFile(readme, DROPINS_README);
-		}
-	}
-
-	void addFile(std::vector<Layer>& into, const std::string& path)
-	{
-		if (path.empty() || !Utils::FileSystem::isRegularFile(path))
-			return;
-
-		Layer layer;
-		layer.path = path;
-		layer.text = readFile(path);
-		layer.family = SystemsConfig::DROPIN;
-		layer.name = Utils::FileSystem::getFileName(path);
-
-		into.push_back(layer);
-	}
-
-	// The .xml of a folder of drop-ins
-	void addDropIns(std::vector<Layer>& into, const std::string& folder)
-	{
-		if (!Utils::FileSystem::isDirectory(folder))
-			return;
-
-		std::vector<std::string> found;
-		for (const Utils::FileSystem::FileInfo& file : Utils::FileSystem::getDirectoryFiles(folder))
-		{
-			if (file.directory || file.hidden || Utils::FileSystem::getExtension(file.path) != ".xml")
-				continue;
-
-			found.push_back(file.path);
-		}
-
-		std::sort(found.begin(), found.end());
-
-		for (const std::string& path : found)
-			addFile(into, path);
-	}
-
-	Layer stockLayer(const char* stock, const char* name, SystemsConfig::Family family = SystemsConfig::STOCK)
-	{
-		Layer layer;
-		layer.path = std::string(name) + " (of stock)";
-		layer.text = stock;
-		layer.family = family;
-		layer.name = name;
-		return layer;
+		std::sort(found.begin(), found.end(), [](const Layer& left, const Layer& right) { return left.path < right.path; });
+		into.insert(into.end(), found.cbegin(), found.cend());
 	}
 
 	struct Layers
 	{
 		std::vector<Layer> consoles;
 		std::vector<Layer> emulators;
-		std::vector<std::string> files;
 	};
-
-	Layers stockLayers()
-	{
-		Layers layers;
-		layers.consoles.push_back(stockLayer(SystemsConfig::Stock::base(), "systems_db.xml", SystemsConfig::BASE));
-		layers.consoles.push_back(stockLayer(SystemsConfig::Stock::systems(), "systems.xml"));
-		layers.emulators.push_back(stockLayer(SystemsConfig::Stock::emulators(), "emulators.xml"));
-		return layers;
-	}
 
 	Layers collect()
 	{
-		Layers layers = stockLayers();
+		const Layer catalog = { "the catalog", Catalog::text(), "" };
 
-		addDropIns(layers.consoles, base() + "/" + SYSTEMS_DROPINS);
-		addDropIns(layers.emulators, base() + "/" + EMULATORS_DROPINS);
+		Layers layers;
+		layers.consoles.push_back(catalog);
+		layers.emulators.push_back(catalog);
 
-		for (const auto* kind : { &layers.consoles, &layers.emulators })
-			for (const Layer& layer : *kind)
-				if (layer.family == SystemsConfig::DROPIN)
-					layers.files.push_back(layer.path);
+		addFiles(layers.consoles, folderOf(true));
+		addFiles(layers.emulators, folderOf(false));
 
 		return layers;
 	}
@@ -180,14 +96,7 @@ namespace
 	Config readLayers(const Layers& layers)
 	{
 		Config config;
-		std::string error;
-
-		if (!SystemsConfig::load(layers.consoles, layers.emulators, config, error))
-			LOG(LogWarning) << "SystemsConfig: " << error;
-
-		for (const std::string& warning : config.warnings)
-			LOG(LogWarning) << "SystemsConfig: " << warning;
-
+		SystemsConfig::load(layers.consoles, layers.emulators, config);
 		return config;
 	}
 
@@ -195,8 +104,6 @@ namespace
 	{
 		bool done = false;
 		Config config;
-		std::string version;
-		std::vector<std::string> files;
 	};
 
 	Loaded& loaded()
@@ -205,14 +112,46 @@ namespace
 		return sLoaded;
 	}
 
-	// Where the drop-in of an entry is written: one file for each entry, with its name
-	std::string dropInPath(const std::string& name, bool console)
+	// The file of an entry, and what there is without it
+	struct Own
 	{
-		std::string file;
-		for (char c : name)
-			file += (isalnum(static_cast<unsigned char>(c)) || c == '-' || c == '_' || c == '.') ? c : '_';
+		std::string path;
+		std::string text;
+		Config without;
+	};
 
-		return base() + "/" + (console ? SYSTEMS_DROPINS : EMULATORS_DROPINS) + "/" + file + ".xml";
+	Own ownOf(const std::string& name, bool console)
+	{
+		Layers layers = collect();
+		std::vector<Layer>& files = console ? layers.consoles : layers.emulators;
+
+		Own own = { folderOf(console) + "/" + name + EXTENSION };
+		const auto found = std::find_if(files.cbegin(), files.cend(), [&name](const Layer& layer) { return layer.name == name; });
+		if (!name.empty() && found != files.cend())
+		{
+			own.path = found->path;
+			own.text = found->text;
+			files.erase(found);
+		}
+
+		own.without = readLayers(layers);
+		return own;
+	}
+
+	bool write(const std::string& name, const Own& own, const std::string& text, std::string& error)
+	{
+		error.clear();
+		if (name.empty() || name.find('/') != std::string::npos)
+			error = "the name cannot be used: " + name;
+		else if (!writeFile(own.path, text))
+			error = "it cannot be written (" + own.path + ")";
+
+		if (!error.empty())
+			return false;
+
+		LOG(LogInfo) << "SystemsConfig: " << own.path << " written";
+		SystemsConfigFiles::reload();
+		return true;
 	}
 }
 
@@ -221,98 +160,38 @@ namespace SystemsConfigFiles
 	const Config& config()
 	{
 		Loaded& read = loaded();
-
 		if (read.done)
 			return read.config;
 
+		const Layers layers = collect();
+		read.config = readLayers(layers);
 		read.done = true;
 
-		createDropIns();
-
-		const Layers layers = collect();
-
-		read.config = readLayers(layers);
-		read.files = layers.files;
-		read.version = SystemsConfig::version(read.config);
+		for (const std::string& warning : read.config.warnings)
+			LOG(LogWarning) << "SystemsConfig: " << warning;
 
 		LOG(LogInfo) << "SystemsConfig: " << read.config.consoles.size() << " consoles and " << read.config.emulators.size()
-			<< " emulators, from " << (read.files.size() + 2) << " files of " << base();
+			<< " emulators, with " << (layers.consoles.size() + layers.emulators.size() - 2) << " files of the user";
 
 		return read.config;
 	}
 
-	const std::string& version()
-	{
-		config();
-		return loaded().version;
-	}
-
 	void reload()
 	{
-		// (what was read is thrown away: the next one that asks reads the files again)
 		loaded() = Loaded();
-	}
-
-	std::string folder()
-	{
-		return base();
-	}
-
-	std::string dropInsPath(bool consoles)
-	{
-		return base() + "/" + (consoles ? SYSTEMS_DROPINS : EMULATORS_DROPINS);
 	}
 
 	bool save(const Console& console, std::string& error)
 	{
-		error.clear();
-
-		if (console.name.empty())
-		{
-			error = "a console without a name";
-			return false;
-		}
-
-		const std::string path = dropInPath(console.name, true);
-
-		// (what the console is without its file: only what is different from that is written)
-		Layers others = collect();
-		others.consoles.erase(std::remove_if(others.consoles.begin(), others.consoles.end(),
-			[&path](const Layer& layer) { return layer.path == path; }), others.consoles.end());
-		const Config without = readLayers(others);
-		const Console* found = without.findConsole(console.name);
-
-		if (!writeFile(path, SystemsConfig::toXml(console, found == nullptr ? Console() : *found)))
-		{
-			error = "it cannot be written (" + path + ")";
-			return false;
-		}
-
-		LOG(LogInfo) << "SystemsConfig: " << console.name << " written in " << path;
-		reload();
-		return true;
+		const Own own = ownOf(console.name, true);
+		const Console* base = own.without.findConsole(console.name);
+		return write(console.name, own, SystemsConfig::toYaml(console, base == nullptr ? Console() : *base, own.text), error);
 	}
 
 	bool save(const Emulator& emulator, std::string& error)
 	{
-		error.clear();
-
-		if (emulator.name.empty())
-		{
-			error = "an emulator without a name";
-			return false;
-		}
-
-		const std::string path = dropInPath(emulator.name, false);
-		if (!writeFile(path, SystemsConfig::toXml(emulator)))
-		{
-			error = "it cannot be written (" + path + ")";
-			return false;
-		}
-
-		LOG(LogInfo) << "SystemsConfig: " << emulator.name << " written in " << path;
-		reload();
-		return true;
+		const Own own = ownOf(emulator.name, false);
+		return write(emulator.name, own, SystemsConfig::toYaml(emulator, own.text), error);
 	}
 
 	bool setDefaultEmulator(const std::string& console, const std::string& emulator, std::string& error)
@@ -331,42 +210,20 @@ namespace SystemsConfigFiles
 
 	bool rename(const std::string& from, const Console& console, std::string& error)
 	{
-		const std::string old = dropInPath(from, true);
-		if (old == dropInPath(console.name, true))
-		{
-			error = "the two names give the same file (" + old + ")";
-			return false;
-		}
-
-		if (!save(console, error))
-			return false;
-
-		Utils::FileSystem::removeFile(old);
-		Utils::FileSystem::forgetFile(old);
-		reload();
-
-		return config().findConsole(from) == nullptr || remove(from, true, error);
+		return save(console, error) && remove(from, true, error);
 	}
 
 	bool remove(const std::string& name, bool console, std::string& error)
 	{
+		const Own own = ownOf(name, console);
+		if (console ? own.without.findConsole(name) != nullptr : own.without.findEmulator(name) != nullptr)
+			return write(name, own, SystemsConfig::deleted(name), error);
+
 		error.clear();
+		if (!Utils::FileSystem::removeFile(own.path))
+			error = "it cannot be removed (" + own.path + ")";
 
-		if (name.empty())
-		{
-			error = "no name";
-			return false;
-		}
-
-		const std::string path = dropInPath(name, console);
-		if (!writeFile(path, SystemsConfig::deleted(name, console)))
-		{
-			error = "it cannot be written (" + path + ")";
-			return false;
-		}
-
-		LOG(LogInfo) << "SystemsConfig: " << name << " is taken out in " << path;
 		reload();
-		return true;
+		return error.empty();
 	}
 }

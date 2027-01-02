@@ -586,18 +586,8 @@ msgid ""
 msgstr ""
 "Se requiere una cuenta válida. Regístrate en https://retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr "LA LISTA DE SISTEMAS NO SE HA PODIDO GENERAR:"
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr "LA CARPETA DE LAS ROMS SERÁ:"
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
-msgstr ""
-"Se volverá a generar la lista de sistemas (es_systems.cfg) y se cargarán los "
-"juegos. ¿Continuar?"
 
 msgid "ROMS FOLDER"
 msgstr "CARPETA DE ROMS"
@@ -6244,3 +6234,6 @@ msgstr "ARCADE"
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
 msgstr "YA HAY UNA CONSOLA CON ESE NOMBRE"
+
+msgid "The games will be loaded again. Continue?"
+msgstr "Se volverán a cargar los juegos. ¿Continuar?"

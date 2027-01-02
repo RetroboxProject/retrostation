@@ -590,18 +590,8 @@ msgstr ""
 "Es requereix un compte vàlid. Si us plau enregistri'n un a https://"
 "retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr "NO S'HA POGUT GENERAR LA LLISTA DE SISTEMES:"
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr "LA CARPETA DE LES ROMS SERÀ:"
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
-msgstr ""
-"Es tornarà a generar la llista de sistemes (es_systems.cfg) i es carregaran "
-"els jocs. Vols continuar?"
 
 msgid "ROMS FOLDER"
 msgstr "CARPETA DE ROMS"
@@ -6182,3 +6172,6 @@ msgstr "NO HI HA CAP EMULADOR PER A AQUEST SISTEMA A ANDROID"
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
 msgstr "JA HI HA UNA CONSOLA AMB AQUEST NOM"
+
+msgid "The games will be loaded again. Continue?"
+msgstr "Es tornaran a carregar els jocs. Vols continuar?"

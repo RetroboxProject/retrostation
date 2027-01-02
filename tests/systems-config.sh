@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# The files of the consoles and of the emulators (config/systems.xml, config/emulators.xml and the drop-ins
-# of their .d folders) are read as the frontend reads them, and the files that ship with the app have
-# nothing wrong: no console without an emulator that can be started, no emulator that names something that
-# is not there.
+# The consoles and the emulators of Android are read as the frontend reads them, and nothing is wrong with the ones of
+# resources/catalog.xml: no console without an emulator that can be started. It needs yaml-cpp (libyaml-cpp-dev).
 #
 #   tests/systems-config.sh
 set -euo pipefail
@@ -39,36 +37,12 @@ if [[ -n "${source_dir}" ]]; then
     pugixml=(-I "${source_dir}" "${source_dir}/pugixml.cpp")
 fi
 
-"${CXX:-g++}" -std=c++17 -Wall -o "${out}/systems_config" \
-    tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}"
+includes=(-I es-app/src -I es-core/src)
+"${CXX:-g++}" -std=c++17 -Wall -o "${out}/systems_config" "${includes[@]}" \
+    tests/systems_config.cpp es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}" -lyaml-cpp
+"${out}/systems_config" resources/catalog.xml
 
-"${out}/systems_config" config
-
-# What the app does with those files: the drop-ins are read over the ones of stock, an entry with
-# <deleted> it is taken out, and what the screen of the consoles and of the emulators writes is read back.
-# The files of stock are compiled in by CMake (the same step than es-app/CMakeLists.txt does), so that is
-# done here first.
-if command -v cmake > /dev/null 2>&1; then
-    mkdir -p "${out}/stock"
-    cat > "${out}/stock/CMakeLists.txt" <<CMAKE
-cmake_minimum_required(VERSION 3.10)
-project(stock CXX)
-file(READ "${PWD}/resources/systems_db.xml" RS_STOCK_BASE)
-file(READ "${PWD}/config/systems.xml" RS_STOCK_SYSTEMS)
-file(READ "${PWD}/config/emulators.xml" RS_STOCK_EMULATORS)
-configure_file("${PWD}/es-app/src/systems/StockConfig.h.in"
-    "\${CMAKE_CURRENT_BINARY_DIR}/StockConfig.h" @ONLY)
-CMAKE
-
-    cmake -S "${out}/stock" -B "${out}/stock/build" > /dev/null \
-        || { echo "the consoles of stock cannot be compiled in (cmake)" >&2; exit 1; }
-
-    "${CXX:-g++}" -std=c++17 -o "${out}/systems_config_files" \
-        -I "${out}/stock/build" -I es-app/src -I es-core/src \
-        tests/systems_config_files.cpp tests/file_system.cpp es-app/src/systems/SystemsConfigFiles.cpp \
-        es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}"
-
-    RS_TEST_HOME="${out}/home" "${out}/systems_config_files"
-else
-    echo "(cmake is not here: the test of the files of stock is skipped)" >&2
-fi
+"${CXX:-g++}" -std=c++17 -o "${out}/systems_config_files" "${includes[@]}" \
+    tests/systems_config_files.cpp tests/file_system.cpp es-app/src/systems/SystemsConfigFiles.cpp \
+    es-app/src/systems/SystemsConfig.cpp "${pugixml[@]}" -lyaml-cpp
+RS_TEST_HOME="${out}/home" "${out}/systems_config_files" resources/catalog.xml

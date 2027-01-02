@@ -14,11 +14,10 @@ import java.io.IOException
  *  - The settings (the home of the frontend, `--home`): the private storage of the app, and nothing else. No other app sees
  *    them, a file manager neither, and nothing of the app is read from anywhere else.
  *  - The folder of the app in the storage of the device (`--root`): the external folder of the app, under the name
- *    `retrostation` (Android/data/org.retrobox.retrostation/files/retrostation). What the frontend makes for itself and
- *    config/ (the drop-ins of systems.xml and emulators.xml) hang from it, and they are never anywhere else: it is not the
- *    shared folder of the device, so nothing of the app is left in /sdcard/retrostation.
+ *    `retrostation` (Android/data/org.retrobox.retrostation/files/retrostation). What the frontend makes for itself
+ *    hangs from it, and not from the shared folder of the device.
  *
- * The data (the themes, the music, the wallpapers, and the pictures that are scraped) is the shared folder of the device,
+ * The data (the themes, the music, the wallpapers, the consoles of the user and the pictures that are scraped) is the shared folder of the device,
  * `retrostation` in /sdcard, while the app has the access to all the files (it is where the person puts things: a file
  * manager gets there), and the folder of the app otherwise; another one can be chosen in the frontend (see
  * GuiAndroidSetup).
@@ -69,9 +68,8 @@ object Storage {
     }
 
     /**
-     * The folder of the app in the storage of the device: what the frontend makes for itself and config/ hang from it.
-     * It is always the external folder of the app, and not the shared one: the drop-ins of the consoles are read from
-     * there, and they are not left anywhere of /sdcard.
+     * The folder of the app in the storage of the device: what the frontend makes for itself hangs from it.
+     * It is always the external folder of the app, and not the shared one.
      */
     fun root(context: Context): File {
         val root = File(context.getExternalFilesDir(null) ?: context.filesDir, FOLDER)
@@ -191,11 +189,9 @@ object Storage {
         }
 
         // (the folders that were chosen may be inside it)
-        for (name in listOf("es_settings.cfg", "es_systems.cfg")) {
-            val file = File(folder, "$SETTINGS/$name")
-            if (file.isFile) {
-                file.writeText(file.readText().replace(old.path + "/", folder.path + "/"))
-            }
+        val settings = File(folder, "$SETTINGS/es_settings.cfg")
+        if (settings.isFile) {
+            settings.writeText(settings.readText().replace(old.path + "/", folder.path + "/"))
         }
         return folder
     }

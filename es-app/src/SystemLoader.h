@@ -14,7 +14,7 @@
 
 class SystemData;
 
-// Reads the systems of es_systems.cfg with their games. SystemData::loadConfig waits for it with the picture of loading in
+// Reads the systems of the list with their games. SystemData::loadConfig waits for it with the picture of loading in
 // front; Library lets it work behind Home. SystemData does not change until the systems are taken, on the UI thread.
 class SystemLoader
 {
@@ -44,7 +44,6 @@ public:
 private:
 	void load(int index);
 
-	std::vector<char> mText; // (the document points to it)
 	pugi::xml_document mDocument;
 
 	struct Entry

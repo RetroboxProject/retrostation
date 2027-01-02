@@ -586,18 +586,8 @@ msgstr ""
 "È richiesto un account valido. Per favore registra il tuo account su https://"
 "retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr "IMPOSSIBILE GENERARE L'ELENCO DEI SISTEMI:"
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr "LA CARTELLA DELLE ROM SARÀ:"
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
-msgstr ""
-"L'elenco dei sistemi (es_systems.cfg) sarà rigenerato e i giochi saranno "
-"caricati. Continuare?"
 
 msgid "ROMS FOLDER"
 msgstr "CARTELLA DELLE ROM"
@@ -7360,3 +7350,6 @@ msgstr "NON C'È UN EMULATORE PER QUESTO SISTEMA SU ANDROID"
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
 msgstr "C'È GIÀ UNA CONSOLE CON QUESTO NOME"
+
+msgid "The games will be loaded again. Continue?"
+msgstr "I giochi verranno ricaricati. Continuare?"

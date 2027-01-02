@@ -67,42 +67,17 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
 
 ## Changing the systems and the emulators
 
-Which consoles are detected, and how each emulator is started, is in two files of the repository (what a console is
-comes from retrobox-core, in [`resources/systems_db.xml`](../resources/systems_db.xml)),
-[`config/systems.xml`](../config/systems.xml) and [`config/emulators.xml`](../config/emulators.xml), with a folder of
-drop-ins beside each one ([`config/README.md`](../config/README.md) has the whole format and the precedence). They travel
-compiled into `libmain.so`, and they are the only thing that has to be edited to add, change or take out a console or an
-emulator.
+[The consoles and the emulators](consoles.md) says how. The folders of the app are these:
 
-**They are not written on the device**: they are the default that the drop-ins are read over, and the drop-ins are the ones
-that live in the folder of the app, inside the external folder of it, and nowhere else:
-
+    /sdcard/retrostation/               the data (or the folder that is chosen for it)
+        systems/, emulators/            the consoles and the emulators that were added or changed
+        themes/, music/, wallpapers/
+        media/<console>/                the pictures that it scrapes
     Android/data/org.retrobox.retrostation/files/retrostation/
-        config/systems.xml.d/*.xml      the consoles added, changed or taken out
-        config/emulators.xml.d/*.xml    the emulators
         home/tiles/                     what the frontend makes for itself
-    /sdcard/retrostation/               the data: themes/, music/, wallpapers/ and media/<console>/, the pictures it
-                                        scrapes (or the folder that is chosen for it)
 
-The settings stay out of it: `es_settings.cfg`, `es_systems.cfg` (the one that is made from the files above), the log and
-the saves are in the private storage of the app (`/data/data/<package>/files/home/.emulationstation`), where no file
-manager gets. They are the ones of the frontend, not the ones of the person.
-
-The folders of the drop-ins are made when they are not there, with a `README.md` that says what goes in them, and the files
-of stock are never written: nothing that is deleted in the device can lose the consoles, and there is nothing that says
-"this file is of the app" (there is no file of the app).
-
-The easy way to change them is the frontend: **Game settings > Consoles and emulators** is a page with the two lists (a tab
-for the consoles and one for the emulators) and opens a window with the fields of an entry. The emulators that a console
-offers are marked in a list of all of them, and the one that plays it by default is chosen from those that are marked. It
-asks before taking anything out, and what is taken out is left with `<deleted>true</deleted>` and its name, so it can be
-brought back by writing it again. It writes one file for each entry, in the folder of its drop-ins.
-
-A file written by hand is read the same way: the drop-in whose file name comes first in alphabetical order is the one that
-wins, and what it writes is the entry whole (it is not joined with the one it replaces). The files are read at the start and
-every time the lists of games are read again, so **Update gamelists** in the menu (and leaving that page) is what applies an
-edit, an addition or a deletion; `es_systems.cfg` is made again from them when they changed, and it is not edited by hand
-(the changes of your own go in `es_systems_<name>.cfg`, which is added over it).
+The settings stay out of it: `es_settings.cfg`, the catalog that was downloaded, the log and the saves are in the private
+storage of the app (`/data/data/<package>/files/home/.emulationstation`), where no file manager gets.
 
 Which emulator plays a console, and which one plays one of its games, is still chosen in the frontend (*Game settings >
 Consoles and emulators*, and the options of a game): what the files say is the default, and the choice is saved where it
@@ -129,25 +104,10 @@ is in Kotlin:
 | `ResourceInstaller.kt` | Unpacks the pictures, sounds and fonts of the APK |
 | `Storage.kt` | The folders of the app: the private one of the settings, and `retrostation` in the storage |
 
-**The systems and the emulators** are the ones of [`config/`](../config/README.md): `systems.xml` has one entry for each
-console, with the name of its folder in Batocera, and `emulators.xml` one for each emulator, with the command that starts
-it (an `am start` line, with `%ROM%`, `%ROMURI%`, `%ROMDOCUMENT%`, `%TITLEID%`, `%ROMTARGET%` and `%SYSTEM%`, and the alternatives of the 32 and 64 bit
-builds separated by ` ;; `). There is no emulator and core: each libretro core is an emulator of its own, with the name of
-the core (`snes9x_libretro`). The list of systems of the frontend (`es_systems.cfg`) is made from them at the start
-(`RomsFolder.cpp`), with the emulators of each console and its default first.
-
-They are read by `es-app/src/systems/` (`SystemsConfig.cpp` is the reader of the XML and what the layers say over each
-other, `SystemsConfigFiles.cpp` where the files are and what writes the drop-ins, and `GuiConsolesAndEmulators.cpp` the page
-that edits them). The files travel compiled into `libmain.so` (CMake reads them into `StockConfig.h` when
-the app is built). `tests/systems-config.sh` checks them and what the drop-ins do over them:
-
-```bash
-tests/systems-config.sh
-```
-
-What a system is (its name, its maker, its extensions...) is said once, in retrobox-core: `resources/systems_db.xml` is
-written from it by `tools/make_systems_db.py`, which has to be run when a system changes there. The desktop makes
-`es_systems.cfg` from it alone when there is no Retrobox, and on Android `config/systems.xml` adds who plays each one.
+**[The systems and the emulators](consoles.md)** are read by `es-app/src/systems/`: `Catalog.cpp` has the catalog and downloads
+it, `SystemsConfig.cpp` reads it with the files of the user over it, and `SystemsConfigFiles.cpp` knows where those are and
+writes them. `RomsFolder.cpp` makes the list of systems from that, in memory, each time that the games are read, and
+`GuiConsolesAndEmulators.cpp` is the page. `tests/systems-config.sh` checks it all, the catalog of the repository too.
 
 **With root, or the permission to see what is open**, a game is open while its emulator has a process and a task, which is looked at every 3 seconds. With root, an emulator
 that was already open is closed before it gets another game, because RetroArch hangs if not. The open game is written in
@@ -157,6 +117,3 @@ that was already open is closed before it gets another game, because RetroArch h
 a phone, and RomM.
 
 How each emulator is started was taken from [ES-DE](https://gitlab.com/es-de/emulationstation-de) (MIT license).
-
-The consoles of `config/systems.xml` are the ones of retrobox-core, without the ports, the game engines
-(except for ScummVM) and the systems of Android itself, which have their own page. J2ME, N-Gage and Symbian are only here.

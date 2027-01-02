@@ -401,7 +401,7 @@ GuiConsolesAndEmulators::GuiConsolesAndEmulators(Window* window)
 	onFinalize([this, window]
 	{
 		if (mChanged)
-			ViewController::reloadAllGames(window);
+			ViewController::reloadAllGamesBehind(window);
 	});
 
 	loadList();

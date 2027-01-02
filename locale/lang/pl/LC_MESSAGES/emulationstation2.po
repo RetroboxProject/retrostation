@@ -587,18 +587,8 @@ msgid ""
 msgstr ""
 "Wymagane jest ważne konto. Zarejestruj konto na https://retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr "NIE UDAŁO SIĘ UTWORZYĆ LISTY SYSTEMÓW:"
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr "FOLDEREM ROMÓW BĘDZIE:"
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
-msgstr ""
-"Lista systemów (es_systems.cfg) zostanie utworzona od nowa, a gry wczytane. "
-"Kontynuować?"
 
 msgid "ROMS FOLDER"
 msgstr "FOLDER ROMÓW"
@@ -6523,3 +6513,6 @@ msgstr "NIE UDAŁO SIĘ ZAPISAĆ:"
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
 msgstr "JEST JUŻ KONSOLA O TEJ NAZWIE"
+
+msgid "The games will be loaded again. Continue?"
+msgstr "Gry zostaną wczytane ponownie. Kontynuować?"

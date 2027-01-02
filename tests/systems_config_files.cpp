@@ -1,96 +1,33 @@
-// What the app does with the files of the consoles and of the emulators: where the drop-ins go, what they say
-// over the ones of stock, what an entry that is taken out leaves, and what the screen of the consoles and of
-// the emulators writes.
+// What the screen of the consoles and of the emulators does to the files of the user (see SystemsConfigFiles.h), with the
+// catalog of the repository.
 //
-// SystemsConfigFiles is compiled here against a log of its own and against the file system of the machine the
-// test runs in (file_system.cpp), so that the folder of the configuration can be emptied, a file can be deleted, and the app can
-// be started again: that is where the files of stock come in.
-//
-//   tests/systems-config.sh
-#include "systems/SystemsConfigFiles.h"
-
+//   RS_TEST_HOME=FOLDER systems_config_files CATALOG
 #include "Log.h"
 #include "Paths.h"
+#include "systems/Catalog.h"
+#include "systems/SystemsConfigFiles.h"
 #include "utils/FileSystemUtil.h"
 
-#include <sys/stat.h>
-#include <unistd.h>
-
 #include <cstdio>
-#include <cstdlib>
 #include <fstream>
 #include <sstream>
-#include <string>
-#include <vector>
-
-// ---- the log: what the app would write, kept to be looked at ------------------------------------------------
 
 namespace
 {
-	std::vector<std::string> sLog;
-	std::ostringstream sStream;
+	using SystemsConfig::Console;
 
-	bool logged(const std::string& text)
+	std::string sCatalog;
+	int sFailed = 0;
+	int sChecked = 0;
+
+	void check(bool condition, const std::string& what)
 	{
-		for (const std::string& line : sLog)
-			if (line.find(text) != std::string::npos)
-				return true;
+		sChecked++;
+		if (condition)
+			return;
 
-		return false;
-	}
-}
-
-LogLevel Log::mReportingLevel = LogInfo;
-bool Log::mEnabled = true;
-
-Log::Log(LogLevel level) : mLevel(level)
-{
-}
-
-Log::~Log()
-{
-	sLog.push_back(sStream.str());
-	sStream.str("");
-}
-
-std::ostringstream& Log::stream()
-{
-	return sStream;
-}
-
-void Log::init(const std::string& name) { }
-void Log::flush() { }
-void Log::close() { }
-
-// ---- the test ----------------------------------------------------------------------------------------------
-
-namespace
-{
-	int sChecks = 0;
-	int sFailures = 0;
-
-	size_t sStockConsoles = 0;
-	size_t sStockEmulators = 0;
-
-	void check(bool ok, const std::string& what)
-	{
-		sChecks++;
-
-		if (!ok)
-		{
-			sFailures++;
-			printf("FAILED: %s\n", what.c_str());
-		}
-	}
-
-	std::string configurationFolder()
-	{
-		return Paths::getFrontendPath() + "/config";
-	}
-
-	std::string file(const char* name)
-	{
-		return configurationFolder() + "/" + name;
+		sFailed++;
+		printf("FAILED: %s\n", what.c_str());
 	}
 
 	std::string readFile(const std::string& path)
@@ -101,337 +38,91 @@ namespace
 		return content.str();
 	}
 
-	void writeFile(const std::string& path, const std::string& text)
+	// A file put there by hand, and the lists read again
+	void put(const std::string& path, const std::string& text)
 	{
 		Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(path));
-		std::ofstream stream(path, std::ios::out | std::ios::trunc | std::ios::binary);
-		stream << text;
-	}
-
-	void deleteFile(const std::string& path)
-	{
-		Utils::FileSystem::removeFile(path);
-	}
-
-	void removeEverything()
-	{
-		const std::string command = "rm -rf '" + Paths::getFrontendPath() + "'";
-		if (system(command.c_str()) != 0)
-			printf("(the folder of the test cannot be removed)\n");
-	}
-
-	// A start of the app: what was read is forgotten, the log with it, and the files are read again
-	void start()
-	{
+		std::ofstream(path) << text;
 		SystemsConfigFiles::reload();
-		sLog.clear();
-		SystemsConfigFiles::config(); // (it is what the app does when it starts)
 	}
 
-	size_t consoles()
+	const Console* console(const std::string& name)
 	{
-		return SystemsConfigFiles::config().consoles.size();
-	}
-
-	size_t emulators()
-	{
-		return SystemsConfigFiles::config().emulators.size();
-	}
-
-	// A console added by hand, in a file of the folder of the drop-ins
-	const char* const ONE_CONSOLE = R"(<system>
-	<name>testsystem</name>
-	<fullname>Test System</fullname>
-	<manufacturer>Test</manufacturer>
-	<release>1990</release>
-	<hardware>console</hardware>
-	<extension>.test</extension>
-	<emulators>snes9x_libretro</emulators>
-</system>
-)";
-
-	void testNothingAtAll()
-	{
-		// (the first start of a new installation: there is no folder, and no file)
-		start();
-
-		check(consoles() > 0, "a new installation has its consoles");
-		check(emulators() > 0, "a new installation has its emulators");
-
-		// (the folder of the configuration and the ones of the drop-ins are made, with what they are for)
-		check(Utils::FileSystem::isDirectory(configurationFolder()), "the folder of the configuration is there");
-		check(Utils::FileSystem::isDirectory(file("systems.xml.d")), "systems.xml.d is there");
-		check(Utils::FileSystem::isDirectory(file("emulators.xml.d")), "emulators.xml.d is there");
-		check(Utils::FileSystem::isRegularFile(file("systems.xml.d/README.md")), "systems.xml.d says what it is for");
-		check(Utils::FileSystem::isRegularFile(file("emulators.xml.d/README.md")), "emulators.xml.d says what it is for");
-
-		// (nothing of stock is written on the device: it is compiled in)
-		check(!Utils::FileSystem::exists(file("systems.xml")), "systems.xml is not written");
-		check(!Utils::FileSystem::exists(file("emulators.xml")), "emulators.xml is not written");
-
-		sStockConsoles = consoles();
-		sStockEmulators = emulators();
-	}
-
-	void testSecondStart()
-	{
-		const std::string version = SystemsConfigFiles::version();
-
-		start();
-
-		check(consoles() == sStockConsoles && emulators() == sStockEmulators, "the second start has the same consoles");
-		check(SystemsConfigFiles::version() == version, "what the files say is the same (es_systems.cfg is not made again)");
-		check(!Utils::FileSystem::isRegularFile(file("systems.xml")), "nothing is written on the device on every start");
-	}
-
-	void testDropIns()
-	{
-		// (a console added in a drop-in: it is there, and what the files say changes, which is what makes
-		// es_systems.cfg be made again)
-		const std::string version = SystemsConfigFiles::version();
-
-		writeFile(file("systems.xml.d/10-mine.xml"), ONE_CONSOLE);
-		start();
-
-		check(consoles() == sStockConsoles + 1, "a console added in a drop-in is detected");
-		check(SystemsConfigFiles::config().findConsole("testsystem") != nullptr, "and it is the one the file writes");
-		check(SystemsConfigFiles::version() != version, "the version changes when a drop-in is added");
-
-		// (and it goes away when the drop-in does)
-		deleteFile(file("systems.xml.d/10-mine.xml"));
-		start();
-
-		check(consoles() == sStockConsoles, "the console goes away with its drop-in");
-		check(SystemsConfigFiles::version() == version, "and the version is the one of before");
-
-		// (a drop-in that cannot be read is left out, and the consoles of stock are there)
-		writeFile(file("systems.xml.d/20-broken.xml"), "<systemList><system><name>x</name>");
-		start();
-
-		check(consoles() == sStockConsoles, "a drop-in that cannot be read does not take the consoles away");
-		check(logged("20-broken.xml"), "and the log says which one was left out");
-
-		deleteFile(file("systems.xml.d/20-broken.xml"));
-		start();
-	}
-
-	void testTakeOut()
-	{
-		// (what the screen of the consoles and of the emulators does: an entry of stock is taken out, and the
-		// file that is left says so, with its name)
-		std::string error;
-		check(SystemsConfigFiles::remove("snes", true, error), "snes can be taken out: " + error);
-		start();
-
-		check(SystemsConfigFiles::config().findConsole("snes") == nullptr, "the console is gone");
-		check(consoles() == sStockConsoles - 1, "and only it");
-		check(Utils::FileSystem::isRegularFile(file("systems.xml.d/snes.xml")), "the file of the entry is there");
-		check(readFile(file("systems.xml.d/snes.xml")).find("<deleted>true</deleted>") != std::string::npos, "and it says it is deleted");
-
-		// (an entry that is written again comes back)
-		SystemsConfig::Console console;
-		console.name = "snes";
-		console.fullName = "Super Nintendo";
-		console.type = "console";
-		console.extensions = { ".smc" };
-		console.emulators = { "snes9x_libretro" };
-
-		check(SystemsConfigFiles::save(console, error), "it can be written again: " + error);
-		start();
-
-		const SystemsConfig::Console* back = SystemsConfigFiles::config().findConsole("snes");
-		check(back != nullptr, "the console is back");
-		check(back != nullptr && back->fullName == "Super Nintendo", "with what the file says");
-		check(back != nullptr && back->preferred() == "snes9x_libretro", "and its emulator");
-
-		deleteFile(file("systems.xml.d/snes.xml"));
-		start();
-
-		check(SystemsConfigFiles::config().findConsole("snes") != nullptr, "without the file, the one of stock is the one");
-	}
-
-	void testRename()
-	{
-		removeEverything();
-		start();
-
-		std::string error;
-		SystemsConfig::Console console = *SystemsConfigFiles::config().findConsole("snes");
-		const std::string stock = console.preferred();
-		for (const std::string& name : console.emulators)
-			if (name != stock)
-				console.defaultEmulator = name;
-
-		check(SystemsConfigFiles::save(console, error), "the emulator of a console can be chosen: " + error);
-		std::string text = readFile(file("systems.xml.d/snes.xml"));
-		check(text.find("default=") != std::string::npos && text.find("fullname") == std::string::npos, "only that is written: " + text);
-
-		check(SystemsConfigFiles::setDefaultEmulator("snes", stock, error), "and set back: " + error);
-		check(SystemsConfigFiles::config().findConsole("snes")->preferred() == stock, "it is the one again");
-		check(!SystemsConfigFiles::setDefaultEmulator("snes", "nothing", error) && !error.empty(), "one that the console does not offer is not taken");
-
-		console.defaultEmulator = stock;
-		console.name = "mine";
-		check(SystemsConfigFiles::rename("snes", console, error), "a console can change its name: " + error);
-		start();
-		check(SystemsConfigFiles::config().findConsole("snes") == nullptr && SystemsConfigFiles::config().findConsole("mine") != nullptr, "it has the new one only");
-		check(consoles() == sStockConsoles, "and there are as many");
-		check(readFile(file("systems.xml.d/snes.xml")).find("<deleted>true</deleted>") != std::string::npos, "the one of stock is marked as deleted");
-
-		console.name = "yours";
-		check(SystemsConfigFiles::rename("mine", console, error), "and again: " + error);
-		check(!Utils::FileSystem::exists(file("systems.xml.d/mine.xml")), "the file of one of your own goes with its name");
-		check(Utils::FileSystem::exists(file("systems.xml.d/yours.xml")), "to the new one");
-
-		console.name = "snes";
-		check(SystemsConfigFiles::rename("yours", console, error), "the one of stock can have its name back: " + error);
-		start();
-		check(consoles() == sStockConsoles && SystemsConfigFiles::config().findConsole("snes") != nullptr, "it is back");
-
-		removeEverything();
-		start();
-	}
-
-	void testEmulatorOfYourOwn()
-	{
-		// (an emulator added by the screen, with a console that is played with it: the console is not there
-		// until the emulator is, and it goes away with it)
-		std::string error;
-
-		SystemsConfig::Console console;
-		console.name = "testsystem";
-		console.fullName = "Test System";
-		console.type = "console";
-		console.extensions = { ".test" };
-		console.emulators = { "myemulator" };
-
-		check(SystemsConfigFiles::save(console, error), "the console can be written: " + error);
-		start();
-
-		check(SystemsConfigFiles::config().findConsole("testsystem") == nullptr, "a console that names an emulator that is not there is left out");
-		check(logged("myemulator"), "and the log says why");
-
-		SystemsConfig::Emulator emulator;
-		emulator.name = "myemulator";
-		emulator.label = "My emulator";
-		emulator.command = "android-am start -n a.b/c -d %ROMURI%";
-
-		check(SystemsConfigFiles::save(emulator, error), "the emulator can be written: " + error);
-		start();
-
-		check(SystemsConfigFiles::config().findEmulator("myemulator") != nullptr, "the emulator is there");
-		check(SystemsConfigFiles::config().findConsole("testsystem") != nullptr, "and the console is played with it");
-		check(emulators() == sStockEmulators + 1, "and only it was added");
-
-		// (the emulators of stock that are taken out take their consoles with them, if they were only played with them)
-		const size_t before = consoles();
-		for (const char* name : { "eden-emu", "eden-legacy" })
-			check(SystemsConfigFiles::remove(name, false, error), "an emulator can be taken out: " + error);
-		start();
-
-		check(SystemsConfigFiles::config().findEmulator("eden-emu") == nullptr, "it is gone");
-		check(SystemsConfigFiles::config().findConsole("switch") == nullptr, "and the console that was only played with them too");
-		check(consoles() == before - 1, "and only it");
-
-		deleteFile(file("emulators.xml.d/eden-emu.xml"));
-		deleteFile(file("emulators.xml.d/eden-legacy.xml"));
-		deleteFile(file("emulators.xml.d/myemulator.xml"));
-		deleteFile(file("systems.xml.d/testsystem.xml"));
-		start();
-
-		check(consoles() == sStockConsoles && emulators() == sStockEmulators, "with their files deleted, everything is back");
-	}
-
-	void testOrder()
-	{
-		// (two files that write the same entry: the one that comes first in alphabetical order wins)
-		writeFile(file("systems.xml.d/00-mine.xml"), R"(<system>
-	<name>testsystem</name>
-	<fullname>First</fullname>
-	<extension>.test</extension>
-	<emulators>snes9x_libretro</emulators>
-</system>
-)");
-
-		writeFile(file("systems.xml.d/zz-mine.xml"), R"(<system>
-	<name>testsystem</name>
-	<fullname>Last</fullname>
-	<extension>.test</extension>
-	<emulators>snes9x_libretro</emulators>
-</system>
-)");
-
-		start();
-
-		const SystemsConfig::Console* console = SystemsConfigFiles::config().findConsole("testsystem");
-		check(console != nullptr && console->fullName == "First", "the first file in alphabetical order wins");
-
-		deleteFile(file("systems.xml.d/00-mine.xml"));
-		deleteFile(file("systems.xml.d/zz-mine.xml"));
-		start();
-	}
-
-	void testCannotWrite()
-	{
-		if (geteuid() == 0)
-		{
-			printf("(the test of a folder that cannot be written needs a user that is not root: skipped)\n");
-			return;
-		}
-
-		// (the folder cannot be written: the ones of stock are used as they are, and saving says why)
-		removeEverything();
-		Utils::FileSystem::createDirectory(Paths::getFrontendPath());
-		::mkdir(configurationFolder().c_str(), 0555);
-		start();
-
-		check(consoles() == sStockConsoles, "without a folder to write in, the consoles of stock are still there");
-		check(emulators() == sStockEmulators, "and the emulators too");
-
-		SystemsConfig::Console console;
-		console.name = "testsystem";
-		console.fullName = "Test System";
-		console.emulators = { "snes9x_libretro" };
-
-		std::string error;
-		check(!SystemsConfigFiles::save(console, error), "saving in a folder that cannot be written fails");
-		check(!error.empty(), "and it says why: " + error);
-
-		::chmod(configurationFolder().c_str(), 0755);
-		removeEverything();
-		start();
+		return SystemsConfigFiles::config().findConsole(name);
 	}
 }
 
-int main()
+// (the log of the frontend needs the rest of it)
+LogLevel Log::mReportingLevel = LogError;
+bool Log::mEnabled = false;
+Log::Log(LogLevel level) : mLevel(level) {}
+Log::~Log() {}
+std::ostringstream& Log::stream()
 {
-	// (the folder of the test is thrown away, and made again by the app)
-	removeEverything();
+	static std::ostringstream stream;
+	return stream;
+}
 
-	testNothingAtAll();
+std::string Catalog::text()
+{
+	return sCatalog;
+}
 
-	if (sStockConsoles == 0 || sStockEmulators == 0)
-	{
-		printf("FAILED: the files of stock give nothing\n");
-		return 1;
-	}
+int main(int, char** argv)
+{
+	sCatalog = readFile(argv[1]);
+	const std::string systems = Paths::getDataPath() + "/systems/";
+	const std::string emulators = Paths::getDataPath() + "/emulators/";
+	std::string error;
 
-	testSecondStart();
-	testDropIns();
-	testTakeOut();
-	testRename();
-	testEmulatorOfYourOwn();
-	testOrder();
-	testCannotWrite();
+	const size_t shipped = SystemsConfigFiles::config().consoles.size();
+	check(shipped > 100, "the consoles of the catalog are there");
+	check(Utils::FileSystem::isDirectory(systems), "there is a folder to put them in");
 
-	removeEverything();
+	// by hand, in any folder
+	put(systems + "sega/sonichacks.yaml", "sonichacks:\n  fullname: Sonic hacks\n  extension: [.md]\n  android: [picodrive_libretro]\n");
+	check(console("sonichacks") != nullptr && SystemsConfigFiles::config().consoles.size() == shipped + 1, "a console is added by hand");
 
-	if (sFailures > 0)
-	{
-		printf("FAILED: %d of %d\n", sFailures, sChecks);
-		return 1;
-	}
+	// from the screen
+	check(SystemsConfigFiles::setDefaultEmulator("snes", "bsnes_libretro", error), "the emulator of a console is chosen: " + error);
+	check(readFile(systems + "snes.yaml") == "snes:\n  android_default: bsnes_libretro\n", "and it is all that its file says");
+	check(!SystemsConfigFiles::setDefaultEmulator("snes", "ppsspp", error), "not one that does not play it");
 
-	printf("ok: %d of %d\n", sChecks, sChecks);
-	return 0;
+	Console changed = *console("sonichacks");
+	changed.fullName = "Hacks";
+	check(SystemsConfigFiles::save(changed, error) && console("sonichacks")->fullName == "Hacks", "a console is changed: " + error);
+	check(!Utils::FileSystem::exists(systems + "sonichacks.yaml"), "in the file that it had");
+
+	changed.name = "hacks";
+	check(SystemsConfigFiles::rename("sonichacks", changed, error), "a console of the user gets another name: " + error);
+	check(console("hacks") != nullptr && console("sonichacks") == nullptr && !Utils::FileSystem::exists(systems + "sega/sonichacks.yaml"), "and the old file goes away");
+
+	changed.name = "a/b";
+	check(!SystemsConfigFiles::save(changed, error) && !error.empty(), "a name that is not one of a file");
+
+	// taken out
+	check(SystemsConfigFiles::remove("hacks", true, error) && !Utils::FileSystem::exists(systems + "hacks.yaml"), "one of the user is deleted: " + error);
+	check(SystemsConfigFiles::remove("snes", true, error) && console("snes") == nullptr, "one of the catalog is hidden: " + error);
+	check(readFile(systems + "snes.yaml") == "snes:\n  deleted: true\n", "its file says it");
+	Utils::FileSystem::removeFile(systems + "snes.yaml");
+	SystemsConfigFiles::reload();
+	check(console("snes") != nullptr && console("snes")->preferred() == "snes9x_libretro", "without the file it is as it came");
+
+	SystemsConfigFiles::remove("snes", true, error);
+	Console again;
+	again.name = "snes";
+	again.emulators = { "bsnes_libretro" };
+	check(SystemsConfigFiles::save(again, error) && console("snes") != nullptr, "one that was hidden can be added again: " + error);
+
+	// the emulators
+	SystemsConfig::Emulator mine;
+	mine.name = "mine";
+	mine.label = "Mine";
+	mine.command = "android-am start -n a.b/.C ;; android-am start -n d.e/.F";
+	check(SystemsConfigFiles::save(mine, error) && SystemsConfigFiles::config().findEmulator("mine")->alternatives().size() == 2, "an emulator is added: " + error);
+	check(SystemsConfigFiles::remove("mine", false, error) && !Utils::FileSystem::exists(emulators + "mine.yaml"), "and deleted: " + error);
+	check(SystemsConfigFiles::remove("snes9x_libretro", false, error) && SystemsConfigFiles::config().findEmulator("snes9x_libretro") == nullptr, "a core is hidden: " + error);
+
+	printf("%d/%d checks\n", sChecked - sFailed, sChecked);
+	return sFailed == 0 ? 0 : 1;
 }

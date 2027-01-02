@@ -63,13 +63,6 @@ jobs:
         with:
           fetch-depth: 0 # (the version comes from the tags)
 
-      # (only a warning: what is there still works, it just lacks what changed in retrobox-core)
-      - name: Look for changes in the systems of retrobox-core
-        run: |
-          git clone --quiet --depth 1 https://github.com/RetroboxProject/retrobox-core "${RUNNER_TEMP}/retrobox-core"
-          python3 tools/make_systems_db.py --check "${RUNNER_TEMP}/retrobox-core" ||
-            echo "::warning::resources/systems_db.xml is old: run tools/make_systems_db.py"
-
       # The version is passed to every builder: the one asked for by hand, else
       # the continuous one (the last release's number plus the UTC timestamp).
       - name: Choose the version
@@ -150,6 +143,16 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: PATH="${JAVA_HOME}/bin:${PATH}" .github/scripts/android-signing-key.sh
 
+      # The app brings the last catalog of consoles that retrobox-core has published, if nothing is wrong with it
+      - name: Update the catalog of consoles
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libyaml-cpp-dev
+          url="$(sed -n 's/.*"CatalogUrl".* "\(http[^"]*\)".*/\1/p' es-core/src/Settings.cpp)"
+          if ! curl -fsSL --retry 3 -o resources/catalog.xml "${url}" || ! tests/systems-config.sh; then
+            echo "::warning::The catalog that is published cannot be used: the one of the repository stays"
+            git checkout resources/catalog.xml
+          fi
+
       - name: Build
         env:
           PKG_VERSION: ${{ needs.resolve.outputs.version }}
@@ -159,8 +162,7 @@ jobs:
           ABI: ${{ matrix.abi }}
         run: ./build.sh "${TARGET}" "${ABI}"
 
-      # The files of the consoles and of the emulators are read as the app reads them (it needs no SDK)
-      - name: Test the configuration of the systems
+      - name: Test the consoles and the emulators
         run: tests/systems-config.sh
 
       - name: Test the tiles of Home

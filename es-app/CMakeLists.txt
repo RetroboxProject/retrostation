@@ -53,6 +53,7 @@ set(ES_HEADERS
     ${CMAKE_CURRENT_SOURCE_DIR}/src/PlatformId.h    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemData.h    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemLoader.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/Catalog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Library.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemInfo.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Gamelist.h
@@ -237,6 +238,7 @@ set(ES_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/PlatformId.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemData.cpp    
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemLoader.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/Catalog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Library.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/SystemInfo.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/Gamelist.cpp
@@ -448,42 +450,17 @@ if(ANDROID)
 	# The installed apps, as the "apps" system
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidApps.cpp)
 
-	# The emulators of Android, started with an intent (config/emulators.xml)
+	# The emulators of Android, started with an intent
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/AndroidEmulators.cpp)
 
-	# The consoles and the emulators, as the files of the configuration say (config/systems.xml,
-	# config/emulators.xml and the drop-ins of their .d folders): it is what the list of systems is made
-	# from on Android
+	# The consoles and the emulators: the catalog, with the files of the user over it
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfig.cpp)
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/systems/SystemsConfigFiles.cpp)
-
-	# The ones of stock, compiled in: they are the default (they are not written on the device, the drop-ins go
-	# over them). ../config is the source of truth, and it is not read from the APK: a file that is deleted in
-	# the device cannot lose them.
-	set(RS_STOCK_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../config)
-	set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-		${RS_STOCK_DIR}/../resources/systems_db.xml
-		${RS_STOCK_DIR}/systems.xml
-		${RS_STOCK_DIR}/emulators.xml)
-	file(READ ${RS_STOCK_DIR}/../resources/systems_db.xml RS_STOCK_BASE)
-	file(READ ${RS_STOCK_DIR}/systems.xml RS_STOCK_SYSTEMS)
-	file(READ ${RS_STOCK_DIR}/emulators.xml RS_STOCK_EMULATORS)
-	foreach(stock in ITEMS RS_STOCK_BASE RS_STOCK_SYSTEMS RS_STOCK_EMULATORS)
-		string(FIND "${${stock}}" "@" at)
-		if (NOT at EQUAL -1)
-			message(FATAL_ERROR "config/: no @ in the files of the consoles (they are compiled in with configure_file, which takes it for a variable)")
-		endif()
-	endforeach()
-	configure_file(
-		${CMAKE_CURRENT_SOURCE_DIR}/src/systems/StockConfig.h.in
-		${CMAKE_CURRENT_BINARY_DIR}/StockConfig.h
-		@ONLY)
-	include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
 	# What the user has to give the app
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiAndroidSetup.cpp)
 
-	# The consoles and the emulators of the files of the configuration, to add, change and take out
+	# The screen of the consoles and of the emulators, to add, change and take out
 	list(APPEND ES_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/guis/GuiConsolesAndEmulators.cpp)
 
 	# There are no programs to run in the task screen, but apps to install

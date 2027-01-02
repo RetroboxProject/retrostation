@@ -592,18 +592,8 @@ msgstr ""
 "Een geldig account is vereist. Gelieve een account te registreren op https://"
 "retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr "DE LIJST MET SYSTEMEN KON NIET WORDEN GEMAAKT:"
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr "DE MAP MET ROMS WORDT:"
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
-msgstr ""
-"De lijst met systemen (es_systems.cfg) wordt opnieuw gemaakt en de spellen "
-"worden geladen. Doorgaan?"
 
 msgid "ROMS FOLDER"
 msgstr "MAP MET ROMS"
@@ -6164,3 +6154,6 @@ msgstr "ER IS GEEN EMULATOR VOOR DIT SYSTEEM OP ANDROID"
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
 msgstr "ER IS AL EEN CONSOLE MET DIE NAAM"
+
+msgid "The games will be loaded again. Continue?"
+msgstr "De games worden opnieuw geladen. Doorgaan?"

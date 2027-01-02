@@ -586,18 +586,8 @@ msgstr ""
 "Baliozko kontu bat behar da. Sortu kontu bat https://retroachievements.org "
 "webgunean"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr "EZIN IZAN DA SISTEMEN ZERRENDA SORTU:"
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
 msgstr "ROMEN KARPETA HAU IZANGO DA:"
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
-msgstr ""
-"Sistemen zerrenda (es_systems.cfg) berriro sortuko da eta jokoak kargatuko "
-"dira. Jarraitu?"
 
 msgid "ROMS FOLDER"
 msgstr "ROMEN KARPETA"
@@ -6545,3 +6535,6 @@ msgstr "ScummVM jokoaren helburua falta da. Fitxategian idazten da:"
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
 msgstr "BADAGO IZEN HORI DUEN KONTSOLA BAT"
+
+msgid "The games will be loaded again. Continue?"
+msgstr "Jokoak berriro kargatuko dira. Jarraitu?"

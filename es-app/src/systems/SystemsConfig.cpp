@@ -1,11 +1,11 @@
 #include "SystemsConfig.h"
 
 #include <pugixml.hpp>
+#include <yaml-cpp/yaml.h>
 
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
-#include <cstring>
 #include <cstdlib>
 #include <iterator>
 #include <map>
@@ -47,28 +47,16 @@ namespace
 		return child ? trim(child.text().as_string()) : "";
 	}
 
-	// A field of a console: an attribute, as it is written here, or a child, as in es_systems.cfg and in the data of
-	// retrobox-core. What the entry does not say is left as it was
+	// A field of a console. What the entry does not say is left as it was
 	void readField(pugi::xml_node entry, const char* name, std::string& value)
 	{
-		if (pugi::xml_attribute attribute = entry.attribute(name))
-			value = trim(attribute.as_string());
-		else if (entry.child(name))
+		if (entry.child(name))
 			value = childText(entry, name);
 	}
 
-	bool yes(const std::string& text)
+	bool isTrue(const std::string& text)
 	{
-		const std::string value = lower(trim(text));
-		return value == "true" || value == "yes" || value == "1";
-	}
-
-	bool isDeleted(pugi::xml_node entry)
-	{
-		if (yes(entry.attribute("deleted").as_string()))
-			return true;
-
-		return yes(childText(entry, "deleted"));
+		return lower(text) == "true";
 	}
 
 	// The words of a list, separated by spaces or lines
@@ -111,16 +99,6 @@ namespace
 		return emulator;
 	}
 
-	bool ordered(const Layer& left, const Layer& right)
-	{
-		if (left.family != right.family)
-			return left.family < right.family;
-
-		// (the drop-ins are applied backwards: the one that comes first in alphabetical order applies last,
-		// which is what makes it win; 00-mine.xml beats z.xml)
-		return left.name > right.name;
-	}
-
 	// What is read from the files, in the order in which the entries appeared, with the ones that were taken
 	// out marked (an entry that comes back in a file that applies later is back)
 	struct Read
@@ -137,40 +115,55 @@ namespace
 		std::map<std::string, bool> emulatorDeleted;
 	};
 
-	bool parse(pugi::xml_document& doc, const Layer& layer, std::vector<std::string>& warnings)
+	// A file of the user has one entry, as the systems of retrobox-core: what it says under its name. It is read as the
+	// ones of the catalog: the lists are words, and the emulators of the desktop are not looked at
+	void readYaml(const Layer& layer, const char* entryName, pugi::xml_node list)
 	{
-		const pugi::xml_parse_result result = doc.load_buffer(layer.text.data(), layer.text.size());
+		const YAML::Node fields = YAML::Load(layer.text)[layer.name];
+		if (!fields.IsMap())
+			throw YAML::Exception(YAML::Mark::null_mark(), "it has to be a mapping under '" + layer.name + "'");
 
-		if (!result)
+		pugi::xml_node entry = list.append_child(entryName);
+		entry.append_child("name").text().set(layer.name.c_str());
+
+		for (const auto& field : fields)
 		{
-			// (a file that is half written is not a reason to be left without the entries of the others)
-			warnings.push_back(layer.path + ": it cannot be read as XML at line " + std::to_string(1 + std::count(layer.text.cbegin(), layer.text.cbegin() + result.offset, '\n'))
-				+ " (" + result.description() + "): it is left out");
-			return false;
-		}
+			std::string text;
+			if (field.second.IsScalar())
+				text = field.second.Scalar();
+			else if (field.second.IsSequence())
+				for (const auto& value : field.second)
+					text += (text.empty() ? "" : field.first.Scalar() == "command" ? SystemsConfig::SEPARATOR : " ") + value.as<std::string>();
+			else if (field.second.IsMap())
+				continue;
 
-		return true;
+			entry.append_child(field.first.Scalar().c_str()).text().set(text.c_str());
+		}
 	}
 
-	// The entries of a file: the ones of its list, or the one that the file is
-	std::vector<pugi::xml_node> entriesOf(pugi::xml_document& doc, const char* entryName)
+	// The list of a layer (empty, with a warning, when it cannot be read: it is not a reason to be left without the others)
+	pugi::xml_node listOf(pugi::xml_document& doc, const Layer& layer, const char* entryName, std::vector<std::string>& warnings)
 	{
-		std::vector<pugi::xml_node> entries;
-
-		pugi::xml_node root = doc.document_element();
-		if (!root)
-			return entries;
-
-		if (strcmp(root.name(), entryName) == 0)
+		if (layer.name.empty())
 		{
-			entries.push_back(root);
-			return entries;
+			const pugi::xml_parse_result result = doc.load_buffer(layer.text.data(), layer.text.size());
+			if (!result)
+				warnings.push_back(layer.path + ": " + result.description());
+
+			return doc.document_element();
 		}
 
-		for (pugi::xml_node entry : root.children(entryName))
-			entries.push_back(entry);
+		try
+		{
+			readYaml(layer, entryName, doc.append_child("systemList"));
+		}
+		catch (const YAML::Exception& error)
+		{
+			warnings.push_back(layer.path + ": it is left out: " + error.what());
+			doc.reset();
+		}
 
-		return entries;
+		return doc.document_element();
 	}
 
 	// The command of <libretro>, for a core
@@ -186,28 +179,21 @@ namespace
 	void readEmulators(const Layer& layer, Read& read, std::vector<std::string>& warnings)
 	{
 		pugi::xml_document doc;
-		if (!parse(doc, layer, warnings))
-			return;
+		const pugi::xml_node list = listOf(doc, layer, "emulator", warnings);
 
-		for (pugi::xml_node entry : entriesOf(doc, "libretro"))
+		for (pugi::xml_node entry : list.children("libretro"))
 			read.libretro = childText(entry, "command");
 
-		for (pugi::xml_node entry : entriesOf(doc, "apk"))
+		for (pugi::xml_node entry : list.children("apk"))
 		{
 			const std::string package = entry.attribute("package").as_string();
 			read.apks[package] = { package, entry.attribute("name").as_string(package.c_str()), entry.attribute("abi").as_string(), trim(entry.text().as_string()) };
 		}
 
-		for (pugi::xml_node entry : entriesOf(doc, "emulator"))
+		for (pugi::xml_node entry : list.children("emulator"))
 		{
 			const std::string name = childText(entry, "name");
-			if (name.empty())
-			{
-				warnings.push_back(layer.path + ": an emulator without a name: it is left out");
-				continue;
-			}
-
-			if (isDeleted(entry))
+			if (isTrue(childText(entry, "deleted")))
 			{
 				read.emulatorDeleted[name] = true;
 				continue;
@@ -225,7 +211,7 @@ namespace
 			// (what starts it is the command, not a package and an activity: an entry without one is of no use)
 			if (emulator.command.empty() && emulator.core.empty())
 			{
-				warnings.push_back(layer.path + ": the emulator " + name + " has no <command> or <core>: it is left out");
+				warnings.push_back(layer.path + ": the emulator " + name + " has no command or core: it is left out");
 				continue;
 			}
 
@@ -241,29 +227,15 @@ namespace
 	void readConsoles(const Layer& layer, Read& read, std::vector<std::string>& warnings)
 	{
 		pugi::xml_document doc;
-		if (!parse(doc, layer, warnings))
-			return;
+		const pugi::xml_node list = listOf(doc, layer, "system", warnings);
 
 		// (the one of the file that applies last is the whole list)
-		for (pugi::xml_node entry : entriesOf(doc, "types"))
+		for (pugi::xml_node entry : list.children("types"))
 			read.types = words(entry.text().as_string());
 
-		for (pugi::xml_node entry : entriesOf(doc, "system"))
+		for (pugi::xml_node entry : list.children("system"))
 		{
-			std::string name;
-			readField(entry, "name", name);
-			if (name.empty())
-			{
-				warnings.push_back(layer.path + ": a console without a name: it is left out");
-				continue;
-			}
-
-			if (isDeleted(entry))
-			{
-				read.consoleDeleted[name] = true;
-				continue;
-			}
-
+			const std::string name = childText(entry, "name");
 			if (read.consoles.find(name) == read.consoles.end())
 				read.consoleOrder.push_back(name);
 
@@ -282,21 +254,17 @@ namespace
 
 			std::string extensions;
 			readField(entry, "extension", extensions);
+			readField(entry, "android_extension", extensions);
 			if (!extensions.empty())
 				console.extensions = extensionsOf(extensions);
 
-			// (the ones of retrobox-core are the emulators of the desktop)
-			if (layer.family == SystemsConfig::BASE)
-				continue;
+			if (entry.child("android"))
+				console.emulators = words(childText(entry, "android"));
 
-			std::string emulators;
-			readField(entry, "emulators", emulators);
-			if (!emulators.empty())
-				console.emulators = words(emulators);
+			readField(entry, "android_default", console.defaultEmulator);
 
-			readField(entry, "default", console.defaultEmulator);
-
-			read.consoleDeleted[name] = false; // (and it is one of the ones to detect)
+			if (entry.child("deleted"))
+				read.consoleDeleted[name] = isTrue(childText(entry, "deleted"));
 		}
 	}
 }
@@ -305,7 +273,6 @@ namespace SystemsConfig
 {
 	std::vector<std::string> Emulator::alternatives() const
 	{
-		static const std::string SEPARATOR = ";;";
 		const std::string text = core.empty() ? command : withCore(command, core);
 
 		std::vector<std::string> found;
@@ -344,20 +311,14 @@ namespace SystemsConfig
 		return emulator != nullptr && !emulator->command.empty();
 	}
 
-	bool load(const std::vector<Layer>& consoleLayers, const std::vector<Layer>& emulatorLayers, Config& out, std::string& error)
+	void load(const std::vector<Layer>& consoleLayers, const std::vector<Layer>& emulatorLayers, Config& out)
 	{
 		out = Config();
-		error.clear();
-
-		std::vector<Layer> emulatorSorted = emulatorLayers;
-		std::vector<Layer> consoleSorted = consoleLayers;
-		std::stable_sort(emulatorSorted.begin(), emulatorSorted.end(), ordered);
-		std::stable_sort(consoleSorted.begin(), consoleSorted.end(), ordered);
 
 		Read read;
-		for (const Layer& layer : emulatorSorted)
+		for (const Layer& layer : emulatorLayers)
 			readEmulators(layer, read, out.warnings);
-		for (const Layer& layer : consoleSorted)
+		for (const Layer& layer : consoleLayers)
 			readConsoles(layer, read, out.warnings);
 
 		// ---- the emulators: the ones that have an entry, and the cores that the consoles name ----
@@ -396,12 +357,11 @@ namespace SystemsConfig
 
 		for (const std::string& name : read.consoleOrder)
 		{
-			// (one that only retrobox-core has is not for Android)
-			const auto deleted = read.consoleDeleted.find(name);
-			if (deleted == read.consoleDeleted.cend() || deleted->second)
+			// (one that says nobody that plays it is of the desktop alone)
+			Console& console = read.consoles[name];
+			if (read.consoleDeleted[name] || console.emulators.empty())
 				continue;
 
-			Console& console = read.consoles[name];
 			console.type = lower(console.type);
 			for (std::string* text : { &console.fullName, &console.platform, &console.theme })
 				if (text->empty())
@@ -415,7 +375,7 @@ namespace SystemsConfig
 				if (out.supports(emulator))
 					offered.push_back(emulator);
 				else
-					out.warnings.push_back(name + " names the emulator " + emulator + ", which is not in emulators.xml (or cannot be started): it is left out");
+					out.warnings.push_back(name + " names the emulator " + emulator + ", which is not there (or cannot be started): it is left out");
 
 			if (offered.empty())
 			{
@@ -436,128 +396,75 @@ namespace SystemsConfig
 			out.consoles.push_back(console);
 		}
 
-		out.warnings.shrink_to_fit();
-		return true;
 	}
 
 	namespace
 	{
-		// The entry, as it is written in a drop-in (one entry in a file of its own: the one that the screen
-		// of the consoles and of the emulators saves)
-		std::string saved(pugi::xml_document& doc)
+		using Fields = std::vector<std::pair<std::string, YAML::Node>>;
+
+		// The text of a file with those fields in it, over the ones that it had (the ones that are not of here are left:
+		// the file can be the one of a system of Retrobox). One without a value goes away
+		std::string written(const std::string& name, const Fields& fields, const std::string& before)
 		{
-			std::ostringstream text;
-			doc.save(text, "\t");
-			return text.str() + "\n";
-		}
-
-		void set(pugi::xml_node parent, const char* name, const std::string& value)
-		{
-			if (!value.empty())
-				parent.append_child(name).text().set(value.c_str());
-		}
-	}
-
-	std::string toXml(const Console& console, const Console& base)
-	{
-		auto joined = [](const std::vector<std::string>& values)
-		{
-			std::string text;
-			for (const std::string& value : values)
-				text += (text.empty() ? "" : " ") + value;
-
-			return text;
-		};
-
-		pugi::xml_document doc;
-		pugi::xml_node entry = doc.append_child("system");
-		entry.append_attribute("name").set_value(console.name.c_str());
-
-		auto field = [&](const char* name, const std::string& value, const std::string& before)
-		{
-			if (value != before)
-				entry.append_attribute(name).set_value(value.c_str());
-		};
-
-		field("fullname", console.fullName, base.fullName);
-		field("manufacturer", console.manufacturer, base.manufacturer);
-		field("release", std::to_string(console.release), std::to_string(base.release));
-		field("hardware", console.type, base.type);
-		field("platform", console.platform, base.platform);
-		field("theme", console.theme, base.theme);
-		field("group", console.group, base.group);
-		field("extension", joined(console.extensions), joined(base.extensions));
-		field("emulators", joined(console.emulators), joined(base.emulators));
-		field("default", console.defaultEmulator, base.defaultEmulator);
-
-		return saved(doc);
-	}
-
-	std::string toXml(const Emulator& emulator)
-	{
-		pugi::xml_document doc;
-
-		pugi::xml_node entry = doc.append_child("emulator");
-		set(entry, "name", emulator.name);
-		set(entry, "label", emulator.label);
-		set(entry, "core", emulator.core);
-		// (the shared one is not written, so that what changes in it gets to this emulator too. Its lines are not
-		// compared: a text field can join them. Without a core it is its own, whatever it says)
-		if (emulator.core.empty() || words(emulator.command) != words(emulator.sharedCommand))
-			set(entry, "command", emulator.command);
-
-		return saved(doc);
-	}
-
-	std::string deleted(const std::string& name, bool console)
-	{
-		pugi::xml_document doc;
-
-		pugi::xml_node entry = doc.append_child(console ? "system" : "emulator");
-		set(entry, "name", name);
-		set(entry, "deleted", "true");
-
-		return saved(doc);
-	}
-
-	std::string version(const Config& config)
-	{
-		// FNV-1a over everything that changes what es_systems.cfg says: the files are read at the start,
-		// and a change in one of them has to make it be made again
-		unsigned long long hash = 1469598103934665603ULL;
-
-		auto add = [&hash](const std::string& text)
-		{
-			for (unsigned char c : text)
+			YAML::Node entry(YAML::NodeType::Map);
+			try
 			{
-				hash ^= c;
-				hash *= 1099511628211ULL;
+				const YAML::Node old = YAML::Load(before)[name];
+				if (old.IsMap())
+					entry = old;
 			}
+			catch (const YAML::Exception&) {} // (it was of no use)
 
-			hash ^= 0x1F;
-			hash *= 1099511628211ULL;
-		};
+			entry.remove("deleted");
+			for (const auto& field : fields)
+				if (field.second.IsDefined() && !field.second.IsNull())
+					entry[field.first] = field.second;
+				else
+					entry.remove(field.first);
 
-		for (const Console& console : config.consoles)
-		{
-			add(console.name); add(console.fullName); add(console.manufacturer); add(console.type);
-			add(console.platform); add(console.theme); add(console.group); add(std::to_string(console.release));
-			add(console.preferred());
-
-			for (const std::string& extension : console.extensions)
-				add(extension);
-
-			for (const std::string& emulator : console.emulators)
-				add(emulator);
+			YAML::Node file;
+			file[name] = entry;
+			return YAML::Dump(file) + "\n";
 		}
 
-		for (const Emulator& emulator : config.emulators)
+		template<typename T>
+		YAML::Node changed(const T& value, const T& base)
 		{
-			add(emulator.name); add(emulator.label); add(emulator.core); add(emulator.command);
+			return value == base ? YAML::Node() : YAML::Node(value);
 		}
+	}
 
-		char text[17] = {};
-		snprintf(text, sizeof(text), "%016llx", hash);
-		return std::string(text);
+	std::string toYaml(const Console& console, const Console& base, const std::string& before)
+	{
+		const bool ownExtensions = before.find("android_extension:") != std::string::npos;
+		return written(console.name, {
+			{ "fullname", changed(console.fullName, base.fullName) },
+			{ "manufacturer", changed(console.manufacturer, base.manufacturer) },
+			{ "release", changed(console.release, base.release) },
+			{ "hardware", changed(console.type, base.type) },
+			{ "platform", changed(console.platform, base.platform) },
+			{ "theme", changed(console.theme, base.theme) },
+			{ "group", changed(console.group, base.group) },
+			{ ownExtensions ? "android_extension" : "extension", changed(console.extensions, base.extensions) },
+			{ "android", changed(console.emulators, base.emulators) },
+			{ "android_default", changed(console.defaultEmulator, base.defaultEmulator) },
+		}, before);
+	}
+
+	std::string toYaml(const Emulator& emulator, const std::string& before)
+	{
+		// (the shared command is not written, so that what changes in it gets to this emulator too. Its spaces are not
+		// compared: a text field can change them. Without a core it is its own, whatever it says)
+		const bool shared = !emulator.core.empty() && words(emulator.command) == words(emulator.sharedCommand);
+		return written(emulator.name, {
+			{ "label", YAML::Node(emulator.label) },
+			{ "core", changed(emulator.core, std::string()) },
+			{ "command", shared ? YAML::Node() : YAML::Node(emulator.command) },
+		}, before);
+	}
+
+	std::string deleted(const std::string& name)
+	{
+		return written(name, { { "deleted", YAML::Node(true) } }, "");
 	}
 }

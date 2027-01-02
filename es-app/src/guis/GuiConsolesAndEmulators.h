@@ -5,12 +5,10 @@
 #include "guis/GuiSettings.h"
 #include "systems/SystemsConfig.h"
 
-// The consoles and the emulators, as the files of the configuration say them, to add, change and take out.
+// The consoles and the emulators, to add, change and take out.
 //
 // It is a page (the width of the menus of the settings), with two tabs: the consoles and the emulators. What
-// is changed is written in a drop-in of the folder of the configuration (see SystemsConfigFiles), which is
-// what makes it count over the ones of the app: nothing of stock is touched, and what is taken out is left
-// saying that it is (so it can be brought back).
+// is changed is written in the files of the user (see SystemsConfigFiles), and the games are read again once, when it is left.
 //
 // Only Android: elsewhere the systems are the ones of retrobox-core.
 class GuiConsolesAndEmulators : public GuiSettings

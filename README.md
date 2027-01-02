@@ -60,7 +60,7 @@ A controller that it does not know is set up the first time, by pressing the but
 - [Retrostation on Android](docs/android.md)
 - [Making themes](docs/themes.md), and [showing data in them](docs/themes-bindings.md)
 - [The lists of games](docs/gamelists.md): `gamelist.xml` and `es_systems.cfg`
-- [The consoles and the emulators](config/README.md): `systems.xml` and `emulators.xml`, and their drop-ins
+- [The consoles and the emulators](docs/consoles.md): what they are, and how to add or change one
 - [Building it](docs/building.md): on Linux and Android, and its translations
 - [Releases](docs/ci.md): how they are made
 

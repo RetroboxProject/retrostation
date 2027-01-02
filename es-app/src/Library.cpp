@@ -11,6 +11,7 @@
 #include "components/AsyncNotificationComponent.h"
 #ifdef __ANDROID__
 #include "platform/android/AndroidBridge.h"
+#include "systems/SystemsConfigFiles.h"
 #endif
 #include "romm/RommSaves.h"
 #include "romm/RommSync.h"
@@ -121,22 +122,31 @@ void Library::whenReady(Window* window, const std::function<void()>& then)
 	}
 }
 
-void Library::defer()
+namespace
 {
+	// Nothing of the last time is kept: what the consoles are is read again too, as its files may have changed
+	void restart(Window* window)
+	{
+#ifdef __ANDROID__
+		SystemsConfigFiles::reload();
+#endif
+		CollectionSystemManager::init(window);
+	}
+}
+
+void Library::defer(Window* window)
+{
+	restart(window); // (the collections go before the systems)
+	SystemData::deleteSystems();
+	sFailed = false;
+	sNextTry = 0;
 	sPending = true;
 }
 
 void Library::read(Window* window, bool showProgress)
 {
 	sPending = false;
-
-	// (Android) The files of the consoles and of the emulators are read again, and es_systems.cfg is made again from
-	// them when they changed: it is what makes an edit, an addition or a deletion of config/systems.xml and
-	// config/emulators.xml apply the next time the lists of games are read, as an edit of es_systems.cfg applies on
-	// the desktop. The ones that are not there are written from the ones of stock first, without saying anything
-	RomsFolder::refreshConfig();
-
-	CollectionSystemManager::init(window);
+	restart(window);
 	sFailed = !SystemData::loadConfig(showProgress ? window : nullptr);
 }
 

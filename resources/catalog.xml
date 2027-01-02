@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<systemList version="2027-01-02-124bd60">
+<systemList format="1" version="1798887194">
 	<system>
 		<name>3do</name>
 		<path>%ROMS%/3do</path>
@@ -16,6 +16,7 @@
 				<core default="true">opera</core>
 			</emulator>
 		</emulators>
+		<android>opera_libretro</android>
 	</system>
 	<system>
 		<name>3ds</name>
@@ -33,6 +34,7 @@
 				<core default="true">azahar</core>
 			</emulator>
 		</emulators>
+		<android>azahar lime3ds azahar_libretro citra_libretro citra2018_libretro</android>
 	</system>
 	<system>
 		<name>adam</name>
@@ -53,6 +55,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro gearcoleco_libretro</android>
 	</system>
 	<system>
 		<name>advision</name>
@@ -73,6 +76,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>amiga1200</name>
@@ -92,6 +96,7 @@
 				<core>puae2021</core>
 			</emulator>
 		</emulators>
+		<android>puae_libretro puae2021_libretro amiberry_libretro</android>
 	</system>
 	<system>
 		<name>amiga500</name>
@@ -111,6 +116,7 @@
 				<core>puae2021</core>
 			</emulator>
 		</emulators>
+		<android>puae_libretro puae2021_libretro amiberry_libretro</android>
 	</system>
 	<system>
 		<name>amigacd32</name>
@@ -129,6 +135,7 @@
 				<core>puae2021</core>
 			</emulator>
 		</emulators>
+		<android>puae_libretro puae2021_libretro amiberry_libretro</android>
 	</system>
 	<system>
 		<name>amigacdtv</name>
@@ -147,6 +154,7 @@
 				<core>puae2021</core>
 			</emulator>
 		</emulators>
+		<android>puae_libretro puae2021_libretro amiberry_libretro</android>
 	</system>
 	<system>
 		<name>amstradcpc</name>
@@ -164,6 +172,7 @@
 				<core default="true">cap32</core>
 			</emulator>
 		</emulators>
+		<android>cap32_libretro crocods_libretro ep128emu_core_libretro</android>
 	</system>
 	<system>
 		<name>apfm1000</name>
@@ -184,6 +193,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>apple2</name>
@@ -204,6 +214,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro applewin_libretro</android>
 	</system>
 	<system>
 		<name>apple2gs</name>
@@ -224,6 +235,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>arcadia</name>
@@ -244,6 +256,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro amiarcadia_libretro</android>
 	</system>
 	<system>
 		<name>archimedes</name>
@@ -264,6 +277,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>arduboy</name>
@@ -281,6 +295,7 @@
 				<core default="true">arduous</core>
 			</emulator>
 		</emulators>
+		<android>arduous_libretro ardens_libretro</android>
 	</system>
 	<system>
 		<name>astrocade</name>
@@ -301,6 +316,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>atari2600</name>
@@ -321,6 +337,7 @@
 				<core incompatible_extensions=".7z">atari2600</core>
 			</emulator>
 		</emulators>
+		<android>stella_libretro stella2014_libretro stella2023_libretro tia_libretro</android>
 	</system>
 	<system>
 		<name>atari5200</name>
@@ -342,6 +359,7 @@
 				<core incompatible_extensions=".rom .xfd .atr .atx .cdm .cas .xex .7z">atari5200</core>
 			</emulator>
 		</emulators>
+		<android>a5200_libretro atari800_libretro</android>
 	</system>
 	<system>
 		<name>atari7800</name>
@@ -359,6 +377,7 @@
 				<core default="true">prosystem</core>
 			</emulator>
 		</emulators>
+		<android>prosystem_libretro</android>
 	</system>
 	<system>
 		<name>atari800</name>
@@ -377,6 +396,7 @@
 				<core default="true">atari800</core>
 			</emulator>
 		</emulators>
+		<android>atari800_libretro</android>
 	</system>
 	<system>
 		<name>atarist</name>
@@ -395,6 +415,7 @@
 				<core>hatarib</core>
 			</emulator>
 		</emulators>
+		<android>hatari_libretro hatarib_libretro hatari2014_libretro</android>
 	</system>
 	<system>
 		<name>atom</name>
@@ -415,6 +436,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>atomiswave</name>
@@ -435,6 +457,7 @@
 				<core default="true">flycast</core>
 			</emulator>
 		</emulators>
+		<android>flycast_libretro flycast parallel_dc_libretro</android>
 	</system>
 	<system>
 		<name>bbcmicro</name>
@@ -455,6 +478,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>beena</name>
@@ -475,6 +499,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>c128</name>
@@ -492,6 +517,7 @@
 				<core default="true">vice_x128</core>
 			</emulator>
 		</emulators>
+		<android>vice_x128_libretro</android>
 	</system>
 	<system>
 		<name>c20</name>
@@ -509,6 +535,7 @@
 				<core default="true">vice_xvic</core>
 			</emulator>
 		</emulators>
+		<android>vice_xvic_libretro</android>
 	</system>
 	<system>
 		<name>c64</name>
@@ -529,6 +556,7 @@
 				<core>vice_xscpu64</core>
 			</emulator>
 		</emulators>
+		<android>vice_x64_libretro vice_x64sc_libretro vice_xscpu64_libretro</android>
 	</system>
 	<system>
 		<name>camplynx</name>
@@ -549,6 +577,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>cassettevision</name>
@@ -566,6 +595,7 @@
 				<core default="true">pd777</core>
 			</emulator>
 		</emulators>
+		<android>pd777_libretro</android>
 	</system>
 	<system>
 		<name>cdi</name>
@@ -586,6 +616,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>same_cdi_libretro mamemess_libretro</android>
 	</system>
 	<system>
 		<name>cgenie</name>
@@ -606,6 +637,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>channelf</name>
@@ -623,6 +655,7 @@
 				<core default="true">freechaf</core>
 			</emulator>
 		</emulators>
+		<android>freechaf_libretro</android>
 	</system>
 	<system>
 		<name>coco</name>
@@ -643,6 +676,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>colecovision</name>
@@ -663,6 +697,7 @@
 				<core incompatible_extensions=".bin .rom .7z">colecovision</core>
 			</emulator>
 		</emulators>
+		<android>bluemsx_libretro gearcoleco_libretro jollycv_libretro</android>
 	</system>
 	<system>
 		<name>cplus4</name>
@@ -681,6 +716,7 @@
 				<core default="true">vice_xplus4</core>
 			</emulator>
 		</emulators>
+		<android>vice_xplus4_libretro</android>
 	</system>
 	<system>
 		<name>crvision</name>
@@ -701,6 +737,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro jollycv_libretro</android>
 	</system>
 	<system>
 		<name>ctvboy</name>
@@ -721,6 +758,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>dice</name>
@@ -738,6 +776,7 @@
 				<core default="true">dice</core>
 			</emulator>
 		</emulators>
+		<android>dice_libretro</android>
 	</system>
 	<system>
 		<name>dos</name>
@@ -758,6 +797,7 @@
 				<core default="true">dosbox_pure</core>
 			</emulator>
 		</emulators>
+		<android>dosbox_pure_libretro dosbox_libretro dosbox_core_libretro dosbox_svn_libretro</android>
 	</system>
 	<system>
 		<name>dragon64</name>
@@ -778,6 +818,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>dreamcast</name>
@@ -801,6 +842,7 @@
 				<core>redream</core>
 			</emulator>
 		</emulators>
+		<android>flycast flycast_libretro redream parallel_dc_libretro</android>
 	</system>
 	<system>
 		<name>electron</name>
@@ -821,6 +863,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>enterprise</name>
@@ -841,6 +884,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro ep128emu_core_libretro</android>
 	</system>
 	<system>
 		<name>fbneo</name>
@@ -858,6 +902,7 @@
 				<core default="true">fbneo</core>
 			</emulator>
 		</emulators>
+		<android>fbneo_libretro fbalpha2012_libretro</android>
 	</system>
 	<system>
 		<name>fds</name>
@@ -881,6 +926,7 @@
 				<core incompatible_extensions=".7z">nes</core>
 			</emulator>
 		</emulators>
+		<android>fceumm_libretro mesen_libretro nestopia_libretro mesen2_libretro rustynes_libretro</android>
 	</system>
 	<system>
 		<name>fm7</name>
@@ -901,6 +947,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>fmtowns</name>
@@ -921,6 +968,7 @@
 				<core incompatible_extensions=".xdf .m3u">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro geartowns_libretro</android>
 	</system>
 	<system>
 		<name>gamate</name>
@@ -941,6 +989,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>gameandwatch</name>
@@ -962,6 +1011,7 @@
 				<core incompatible_extensions=".mgw">mame</core>
 			</emulator>
 		</emulators>
+		<android>gw_libretro mamemess_libretro</android>
 	</system>
 	<system>
 		<name>gamecom</name>
@@ -982,6 +1032,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>gamecube</name>
@@ -1002,6 +1053,8 @@
 				<core>dolphin</core>
 			</emulator>
 		</emulators>
+		<android>dolphin dolphin_libretro</android>
+		<android_extension>.gcm .iso .gcz .ciso .wbfs .rvz .elf .dol .m3u .json</android_extension>
 	</system>
 	<system>
 		<name>gamegear</name>
@@ -1025,6 +1078,7 @@
 				<core incompatible_extensions=".bin .7z">mastersystem</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro gearsystem_libretro picodrive_libretro blastem_libretro genesis_plus_gx_wide_libretro mesen2_libretro smsplus_libretro</android>
 	</system>
 	<system>
 		<name>gamepock</name>
@@ -1045,6 +1099,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>gb</name>
@@ -1068,6 +1123,7 @@
 				<core incompatible_extensions=".7z">gb</core>
 			</emulator>
 		</emulators>
+		<android>gambatte_libretro mgba_libretro mesen-s_libretro boytacean_libretro DoubleCherryGB_libretro gearboy_libretro irogb_libretro mesen2_libretro sameboy_libretro skyemu_libretro tgbdual_libretro vbam_libretro</android>
 	</system>
 	<system>
 		<name>gb2players</name>
@@ -1085,6 +1141,7 @@
 				<core default="true">tgbdual</core>
 			</emulator>
 		</emulators>
+		<android>tgbdual_libretro DoubleCherryGB_libretro</android>
 	</system>
 	<system>
 		<name>gba</name>
@@ -1106,6 +1163,7 @@
 				<core incompatible_extensions=".7z">gba</core>
 			</emulator>
 		</emulators>
+		<android>mgba_libretro vbam_libretro boytacean_libretro gpsp_libretro mednafen_gba_libretro mesen2_libretro skyemu_libretro vba_next_libretro</android>
 	</system>
 	<system>
 		<name>gbc</name>
@@ -1129,6 +1187,7 @@
 				<core incompatible_extensions=".7z">gb</core>
 			</emulator>
 		</emulators>
+		<android>gambatte_libretro mgba_libretro mesen-s_libretro boytacean_libretro DoubleCherryGB_libretro gearboy_libretro irogb_libretro mesen2_libretro sameboy_libretro tgbdual_libretro vbam_libretro</android>
 	</system>
 	<system>
 		<name>gbc2players</name>
@@ -1146,6 +1205,7 @@
 				<core default="true">tgbdual</core>
 			</emulator>
 		</emulators>
+		<android>tgbdual_libretro DoubleCherryGB_libretro</android>
 	</system>
 	<system>
 		<name>gmaster</name>
@@ -1166,6 +1226,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>gp32</name>
@@ -1186,6 +1247,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>gx4000</name>
@@ -1203,6 +1265,7 @@
 				<core default="true">cap32</core>
 			</emulator>
 		</emulators>
+		<android>cap32_libretro</android>
 	</system>
 	<system>
 		<name>intellivision</name>
@@ -1220,6 +1283,20 @@
 				<core default="true">freeintv</core>
 			</emulator>
 		</emulators>
+		<android>freeintv_libretro</android>
+	</system>
+	<system>
+		<name>j2me</name>
+		<path>%ROMS%/j2me</path>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
+		<fullname>J2ME</fullname>
+		<manufacturer>Sun Microsystems</manufacturer>
+		<release>1998</release>
+		<hardware>portable</hardware>
+		<extension>.jar .kjx</extension>
+		<platform>j2me</platform>
+		<theme>j2me</theme>
+		<android>j2me-loader jl-mod squirreljme_libretro</android>
 	</system>
 	<system>
 		<name>jaguar</name>
@@ -1238,6 +1315,7 @@
 				<core default="true" incompatible_extensions=".7z">virtualjaguar</core>
 			</emulator>
 		</emulators>
+		<android>virtualjaguar_libretro</android>
 	</system>
 	<system>
 		<name>jaguarcd</name>
@@ -1256,6 +1334,7 @@
 				<core default="true">virtualjaguar</core>
 			</emulator>
 		</emulators>
+		<android>virtualjaguar_libretro</android>
 	</system>
 	<system>
 		<name>laser310</name>
@@ -1276,6 +1355,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>loopy</name>
@@ -1296,6 +1376,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>lynx</name>
@@ -1315,6 +1396,7 @@
 				<core default="true">mednafen_lynx</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_lynx_libretro handy_libretro holani_libretro gearlynx_libretro</android>
 	</system>
 	<system>
 		<name>macintosh</name>
@@ -1336,6 +1418,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro minivmac_libretro</android>
 	</system>
 	<system>
 		<name>mame</name>
@@ -1357,6 +1440,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamearcade_libretro hbmame_libretro mame_libretro mame2015_libretro mame2016_libretro</android>
 	</system>
 	<system>
 		<name>mame2003</name>
@@ -1378,6 +1462,7 @@
 				<core default="true">mame2003_plus</core>
 			</emulator>
 		</emulators>
+		<android>mame2003_plus_libretro mame2000_libretro mame2003_libretro mame2003_midway_libretro</android>
 	</system>
 	<system>
 		<name>mame2010</name>
@@ -1396,6 +1481,7 @@
 				<core default="true">mame2010</core>
 			</emulator>
 		</emulators>
+		<android>mame2010_libretro</android>
 	</system>
 	<system>
 		<name>mastersystem</name>
@@ -1419,6 +1505,7 @@
 				<core incompatible_extensions=".bin .7z">mastersystem</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro gearsystem_libretro picodrive_libretro blastem_libretro genesis_plus_gx_wide_libretro mesen2_libretro smsplus_libretro</android>
 	</system>
 	<system>
 		<name>mc10</name>
@@ -1439,6 +1526,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>megacd</name>
@@ -1460,6 +1548,7 @@
 				<core incompatible_extensions=".iso .m3u">megadrive</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro picodrive_libretro blastem_libretro clownmdemu_libretro genesis_plus_gx_wide_libretro</android>
 	</system>
 	<system>
 		<name>megadrive</name>
@@ -1484,6 +1573,7 @@
 				<core>megadrive</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro picodrive_libretro blastem_libretro clownmdemu_libretro genesis_plus_gx_wide_libretro</android>
 	</system>
 	<system>
 		<name>megadrive-msu</name>
@@ -1503,6 +1593,7 @@
 				<core>genesis_plus_gx_wide</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro genesis_plus_gx_wide_libretro</android>
 	</system>
 	<system>
 		<name>megaduck</name>
@@ -1524,6 +1615,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>sameduck_libretro mamemess_libretro</android>
 	</system>
 	<system>
 		<name>model1</name>
@@ -1547,6 +1639,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamearcade_libretro</android>
 	</system>
 	<system>
 		<name>model2</name>
@@ -1570,6 +1663,7 @@
 				<core default="true">keisho</core>
 			</emulator>
 		</emulators>
+		<android>mamearcade_libretro</android>
 	</system>
 	<system>
 		<name>model3</name>
@@ -1596,6 +1690,7 @@
 				<core>keisho</core>
 			</emulator>
 		</emulators>
+		<android>supermodel_libretro mamearcade_libretro</android>
 	</system>
 	<system>
 		<name>msx1</name>
@@ -1617,6 +1712,7 @@
 				<core incompatible_extensions=".dsk .mx1 .7z .m3u .ogv .openmsx">msx</core>
 			</emulator>
 		</emulators>
+		<android>bluemsx_libretro fmsx_libretro</android>
 	</system>
 	<system>
 		<name>msx2</name>
@@ -1638,6 +1734,7 @@
 				<core incompatible_extensions=".dsk .mx2 .7z .m3u .ogv .openmsx">msx</core>
 			</emulator>
 		</emulators>
+		<android>bluemsx_libretro fmsx_libretro</android>
 	</system>
 	<system>
 		<name>msx2+</name>
@@ -1656,6 +1753,7 @@
 				<core incompatible_extensions=".openmsx">fmsx</core>
 			</emulator>
 		</emulators>
+		<android>bluemsx_libretro fmsx_libretro</android>
 	</system>
 	<system>
 		<name>msxturbor</name>
@@ -1673,6 +1771,7 @@
 				<core default="true" incompatible_extensions=".openmsx">bluemsx</core>
 			</emulator>
 		</emulators>
+		<android>bluemsx_libretro</android>
 	</system>
 	<system>
 		<name>multivision</name>
@@ -1690,6 +1789,7 @@
 				<core default="true">gearsystem</core>
 			</emulator>
 		</emulators>
+		<android>gearsystem_libretro blastem_libretro bluemsx_libretro genesis_plus_gx_libretro genesis_plus_gx_wide_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>mz2000</name>
@@ -1710,6 +1810,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>mz2500</name>
@@ -1730,6 +1831,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>mz700</name>
@@ -1750,6 +1852,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>mz800</name>
@@ -1770,6 +1873,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>mz80k</name>
@@ -1790,6 +1894,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>n64</name>
@@ -1816,6 +1921,7 @@
 				<core>rice</core>
 			</emulator>
 		</emulators>
+		<android>joey64 mupen64plus mupen64plus-pro mupen64plus-amazon mupen64plus_next_gles3_libretro parallel_n64_libretro mupen64plus_next_gles2_libretro</android>
 	</system>
 	<system>
 		<name>n64dd</name>
@@ -1837,6 +1943,7 @@
 				<core incompatible_extensions=".z64 .n64 .7z">n64</core>
 			</emulator>
 		</emulators>
+		<android>mupen64plus_next_gles3_libretro parallel_n64_libretro joey64 mupen64plus mupen64plus-pro mupen64plus-amazon mupen64plus_next_gles2_libretro</android>
 	</system>
 	<system>
 		<name>naomi</name>
@@ -1857,6 +1964,7 @@
 				<core default="true">flycast</core>
 			</emulator>
 		</emulators>
+		<android>flycast_libretro flycast parallel_dc_libretro</android>
 	</system>
 	<system>
 		<name>nds</name>
@@ -1879,6 +1987,7 @@
 				<core>melonds</core>
 			</emulator>
 		</emulators>
+		<android>melonds melondualds melonds_libretro desmume_libretro drastic desmume2015_libretro melondsds_libretro noods_libretro skyemu_libretro</android>
 	</system>
 	<system>
 		<name>neogeo</name>
@@ -1901,6 +2010,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>fbneo_libretro mamearcade_libretro fbalpha2012_neogeo_libretro</android>
 	</system>
 	<system>
 		<name>neogeocd</name>
@@ -1918,6 +2028,7 @@
 				<core default="true">neocd</core>
 			</emulator>
 		</emulators>
+		<android>neocd_libretro geolith_libretro</android>
 	</system>
 	<system>
 		<name>nes</name>
@@ -1941,6 +2052,20 @@
 				<core default="true">nes</core>
 			</emulator>
 		</emulators>
+		<android>fceumm_libretro mesen_libretro nestopia_libretro mesen2_libretro quicknes_libretro rustynes_libretro</android>
+	</system>
+	<system>
+		<name>ngage</name>
+		<path>%ROMS%/ngage</path>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
+		<fullname>N-Gage</fullname>
+		<manufacturer>Nokia</manufacturer>
+		<release>2003</release>
+		<hardware>portable</hardware>
+		<extension>.json</extension>
+		<platform>ngage</platform>
+		<theme>ngage</theme>
+		<android>eka2l1</android>
 	</system>
 	<system>
 		<name>ngp</name>
@@ -1961,6 +2086,7 @@
 				<core incompatible_extensions=".7z">ngp</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_ngp_libretro race_libretro</android>
 	</system>
 	<system>
 		<name>ngpc</name>
@@ -1981,6 +2107,7 @@
 				<core incompatible_extensions=".7z">ngp</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_ngp_libretro race_libretro</android>
 	</system>
 	<system>
 		<name>odyssey2</name>
@@ -1998,6 +2125,7 @@
 				<core default="true">o2em</core>
 			</emulator>
 		</emulators>
+		<android>o2em_libretro</android>
 	</system>
 	<system>
 		<name>oricatmos</name>
@@ -2018,6 +2146,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>pc60</name>
@@ -2038,6 +2167,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>pc80</name>
@@ -2058,6 +2188,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>pc88</name>
@@ -2075,6 +2206,7 @@
 				<core default="true">quasi88</core>
 			</emulator>
 		</emulators>
+		<android>quasi88_libretro</android>
 	</system>
 	<system>
 		<name>pc98</name>
@@ -2092,6 +2224,7 @@
 				<core default="true">np2kai</core>
 			</emulator>
 		</emulators>
+		<android>np2kai_libretro nekop2_libretro</android>
 	</system>
 	<system>
 		<name>pcengine</name>
@@ -2113,6 +2246,7 @@
 				<core incompatible_extensions=".bin .7z">pcengine</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_pce_libretro mednafen_pce_fast_libretro geargrafx_libretro mednafen_supergrafx_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>pcenginecd</name>
@@ -2134,6 +2268,7 @@
 				<core incompatible_extensions=".pce .ccd .iso .img">pcengine</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_pce_libretro mednafen_pce_fast_libretro geargrafx_libretro mednafen_supergrafx_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>pcfx</name>
@@ -2151,6 +2286,7 @@
 				<core default="true">mednafen_pcfx</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_pcfx_libretro</android>
 	</system>
 	<system>
 		<name>pcw</name>
@@ -2171,6 +2307,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>pdp1</name>
@@ -2191,6 +2328,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>pet</name>
@@ -2208,6 +2346,7 @@
 				<core default="true">vice_xpet</core>
 			</emulator>
 		</emulators>
+		<android>vice_xpet_libretro</android>
 	</system>
 	<system>
 		<name>pico</name>
@@ -2228,6 +2367,7 @@
 				<core>picodrive</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro picodrive_libretro blastem_libretro genesis_plus_gx_wide_libretro</android>
 	</system>
 	<system>
 		<name>pokemini</name>
@@ -2245,6 +2385,7 @@
 				<core default="true">pokemini</core>
 			</emulator>
 		</emulators>
+		<android>pokemini_libretro</android>
 	</system>
 	<system>
 		<name>ports</name>
@@ -2284,6 +2425,8 @@
 				<core default="true" incompatible_extensions=".m3u">pcsx2</core>
 			</emulator>
 		</emulators>
+		<android>pcsx2 armsx2 pcsx2_libretro armsx2_libretro pcee2_libretro play_libretro</android>
+		<android_extension>.iso .mdf .nrg .bin .img .dump .gz .cso .chd .m3u .elf</android_extension>
 	</system>
 	<system>
 		<name>ps3</name>
@@ -2301,6 +2444,7 @@
 				<core default="true">rpcs3</core>
 			</emulator>
 		</emulators>
+		<android>rpcs3 rpcs3-premium rpcs3_libretro</android>
 	</system>
 	<system>
 		<name>ps4</name>
@@ -2338,6 +2482,7 @@
 				<core default="true">ppsspp</core>
 			</emulator>
 		</emulators>
+		<android>ppsspp ppsspp-gold ppsspp_libretro</android>
 	</system>
 	<system>
 		<name>psvita</name>
@@ -2355,6 +2500,7 @@
 				<core default="true">vita3k</core>
 			</emulator>
 		</emulators>
+		<android>vita3k vita3k-zx</android>
 	</system>
 	<system>
 		<name>psx</name>
@@ -2377,6 +2523,7 @@
 				<core incompatible_extensions=".img .mdf .pbp .toc .cbn .m3u .ccd .iso">psx</core>
 			</emulator>
 		</emulators>
+		<android>pcsx_rearmed_libretro mednafen_psx_libretro swanstation_libretro mednafen_psx_hw_libretro riverhorse_libretro</android>
 	</system>
 	<system>
 		<name>pv1000</name>
@@ -2397,6 +2544,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>pv2000</name>
@@ -2417,6 +2565,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>rx78</name>
@@ -2437,6 +2586,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>samcoupe</name>
@@ -2457,6 +2607,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>satellaview</name>
@@ -2476,6 +2627,7 @@
 				<core default="true">snes9x</core>
 			</emulator>
 		</emulators>
+		<android>snes9x_libretro mesen-s_libretro bsnes_libretro bsnes-jg_libretro bsnes2014_accuracy_libretro bsnes2014_balanced_libretro bsnes2014_performance_libretro bsnes_hd_beta_libretro bsnes_mercury_accuracy_libretro bsnes_mercury_balanced_libretro bsnes_mercury_performance_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>saturn</name>
@@ -2498,6 +2650,7 @@
 				<core incompatible_extensions=".ccd .m3u .iso .zip .mds">saturn</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_saturn_libretro yabasanshiro_libretro yabause_libretro</android>
 	</system>
 	<system>
 		<name>sc3000</name>
@@ -2521,6 +2674,7 @@
 				<core incompatible_extensions=".bin .wav .cas .bit .7z">sg1000</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>scummvm</name>
@@ -2541,6 +2695,8 @@
 				<core default="true">scummvm</core>
 			</emulator>
 		</emulators>
+		<android>scummvm_libretro scummvm</android>
+		<android_extension>.scummvm .svm .squashfs</android_extension>
 	</system>
 	<system>
 		<name>scv</name>
@@ -2558,6 +2714,7 @@
 				<core default="true">emuscv</core>
 			</emulator>
 		</emulators>
+		<android>emuscv_libretro</android>
 	</system>
 	<system>
 		<name>sega32x</name>
@@ -2579,6 +2736,7 @@
 				<core>megadrive</core>
 			</emulator>
 		</emulators>
+		<android>picodrive_libretro blastem_libretro</android>
 	</system>
 	<system>
 		<name>segaai</name>
@@ -2599,6 +2757,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>sg1000</name>
@@ -2620,6 +2779,7 @@
 				<core incompatible_extensions=".bin .7z">sg1000</core>
 			</emulator>
 		</emulators>
+		<android>genesis_plus_gx_libretro gearsystem_libretro blastem_libretro bluemsx_libretro genesis_plus_gx_wide_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>sgb</name>
@@ -2639,6 +2799,7 @@
 				<core>mgba</core>
 			</emulator>
 		</emulators>
+		<android>mesen-s_libretro mgba_libretro gearboy_libretro mesen2_libretro sameboy_libretro vbam_libretro</android>
 	</system>
 	<system>
 		<name>sgb-msu1</name>
@@ -2658,6 +2819,7 @@
 				<core>bsnes_hd_beta</core>
 			</emulator>
 		</emulators>
+		<android>bsnes_libretro bsnes_hd_beta_libretro</android>
 	</system>
 	<system>
 		<name>snes</name>
@@ -2694,6 +2856,7 @@
 				<core default="true">snes</core>
 			</emulator>
 		</emulators>
+		<android>snes9x_libretro bsnes_libretro mesen-s_libretro snes9x2005_libretro snes9x2010_libretro bsnes-jg_libretro bsnes2014_accuracy_libretro bsnes2014_balanced_libretro bsnes2014_performance_libretro bsnes_cplusplus98_libretro bsnes_hd_beta_libretro bsnes_mercury_accuracy_libretro bsnes_mercury_balanced_libretro bsnes_mercury_performance_libretro mednafen_snes_libretro mednafen_supafaust_libretro mesen2_libretro snes9x2002_libretro snes9x2005_plus_libretro</android>
 	</system>
 	<system>
 		<name>snes-msu1</name>
@@ -2714,6 +2877,7 @@
 				<core default="true">snes9x</core>
 			</emulator>
 		</emulators>
+		<android>snes9x_libretro bsnes_libretro bsnes_hd_beta_libretro</android>
 	</system>
 	<system>
 		<name>socrates</name>
@@ -2734,6 +2898,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>spectravideo</name>
@@ -2751,6 +2916,7 @@
 				<core default="true">bluemsx</core>
 			</emulator>
 		</emulators>
+		<android>bluemsx_libretro</android>
 	</system>
 	<system>
 		<name>sufami</name>
@@ -2769,6 +2935,7 @@
 				<core default="true">snes9x</core>
 			</emulator>
 		</emulators>
+		<android>snes9x_libretro bsnes-jg_libretro bsnes2014_accuracy_libretro bsnes2014_balanced_libretro bsnes2014_performance_libretro bsnes_mercury_accuracy_libretro bsnes_mercury_balanced_libretro bsnes_mercury_performance_libretro mednafen_snes_libretro</android>
 	</system>
 	<system>
 		<name>supergrafx</name>
@@ -2789,6 +2956,7 @@
 				<core incompatible_extensions=".pce .cue .ccd .chd .7z">pcengine</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_supergrafx_libretro geargrafx_libretro mednafen_pce_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>supervision</name>
@@ -2806,6 +2974,7 @@
 				<core default="true">potator</core>
 			</emulator>
 		</emulators>
+		<android>potator_libretro</android>
 	</system>
 	<system>
 		<name>supracan</name>
@@ -2826,6 +2995,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro funacan_libretro</android>
 	</system>
 	<system>
 		<name>sv8000</name>
@@ -2846,6 +3016,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>switch</name>
@@ -2866,6 +3037,20 @@
 				<core>ryujinx-emu</core>
 			</emulator>
 		</emulators>
+		<android>eden-emu eden-legacy</android>
+	</system>
+	<system>
+		<name>symbian</name>
+		<path>%ROMS%/symbian</path>
+		<command>retrobox-launch %CONTROLLERSCONFIG% -system %SYSTEM% -rom %ROM% -gameinfoxml %GAMEINFOXML% -systemname %SYSTEMNAME% -emulator %EMULATOR% -core %CORE%</command>
+		<fullname>Symbian</fullname>
+		<manufacturer>Symbian Ltd.</manufacturer>
+		<release>1997</release>
+		<hardware>portable</hardware>
+		<extension>.json</extension>
+		<platform>ngage</platform>
+		<theme>symbian</theme>
+		<android>eka2l1</android>
 	</system>
 	<system>
 		<name>systemsp</name>
@@ -2886,6 +3071,7 @@
 				<core default="true">flycast</core>
 			</emulator>
 		</emulators>
+		<android>flycast_libretro flycast</android>
 	</system>
 	<system>
 		<name>thomson</name>
@@ -2903,6 +3089,7 @@
 				<core default="true">theodore</core>
 			</emulator>
 		</emulators>
+		<android>theodore_libretro</android>
 	</system>
 	<system>
 		<name>ti99</name>
@@ -2923,6 +3110,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>triforce</name>
@@ -2940,6 +3128,7 @@
 				<core default="true">dolphin</core>
 			</emulator>
 		</emulators>
+		<android>dolphin</android>
 	</system>
 	<system>
 		<name>trs80</name>
@@ -2960,6 +3149,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>tutor</name>
@@ -2980,6 +3170,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>uzebox</name>
@@ -3001,6 +3192,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>uzem_libretro mamemess_libretro</android>
 	</system>
 	<system>
 		<name>vc4000</name>
@@ -3021,6 +3213,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro amiarcadia_libretro</android>
 	</system>
 	<system>
 		<name>vectrex</name>
@@ -3041,6 +3234,7 @@
 				<core>mame</core>
 			</emulator>
 		</emulators>
+		<android>vecx_libretro mamemess_libretro</android>
 	</system>
 	<system>
 		<name>videopacplus</name>
@@ -3058,6 +3252,7 @@
 				<core default="true">o2em</core>
 			</emulator>
 		</emulators>
+		<android>o2em_libretro</android>
 	</system>
 	<system>
 		<name>virtualboy</name>
@@ -3075,6 +3270,7 @@
 				<core default="true">mednafen_vb</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_vb_libretro</android>
 	</system>
 	<system>
 		<name>vis</name>
@@ -3092,6 +3288,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>vsmile</name>
@@ -3112,6 +3309,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>wii</name>
@@ -3132,6 +3330,8 @@
 				<core>dolphin</core>
 			</emulator>
 		</emulators>
+		<android>dolphin dolphin_libretro</android>
+		<android_extension>.gcm .iso .gcz .ciso .wbfs .wad .rvz .elf .dol .m3u .json</android_extension>
 	</system>
 	<system>
 		<name>wiiu</name>
@@ -3149,6 +3349,7 @@
 				<core default="true">cemu</core>
 			</emulator>
 		</emulators>
+		<android>cemu cemu-alt cemu_libretro</android>
 	</system>
 	<system>
 		<name>windows</name>
@@ -3167,6 +3368,8 @@
 				<core default="true">umu</core>
 			</emulator>
 		</emulators>
+		<android>winlator winlator-ludashi winlator-vanilla winnative</android>
+		<android_extension>.desktop</android_extension>
 	</system>
 	<system>
 		<name>windows_installers</name>
@@ -3205,6 +3408,7 @@
 				<core incompatible_extensions=".7z">wonderswan</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_wswan_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>wswanc</name>
@@ -3225,6 +3429,7 @@
 				<core incompatible_extensions=".7z">wonderswan</core>
 			</emulator>
 		</emulators>
+		<android>mednafen_wswan_libretro mesen2_libretro</android>
 	</system>
 	<system>
 		<name>x1</name>
@@ -3242,6 +3447,7 @@
 				<core default="true">x1</core>
 			</emulator>
 		</emulators>
+		<android>x1_libretro</android>
 	</system>
 	<system>
 		<name>x68000</name>
@@ -3259,6 +3465,7 @@
 				<core default="true">px68k</core>
 			</emulator>
 		</emulators>
+		<android>px68k_libretro</android>
 	</system>
 	<system>
 		<name>xegs</name>
@@ -3280,6 +3487,7 @@
 				<core default="true">mame</core>
 			</emulator>
 		</emulators>
+		<android>mamemess_libretro</android>
 	</system>
 	<system>
 		<name>zx81</name>
@@ -3297,6 +3505,7 @@
 				<core default="true">81</core>
 			</emulator>
 		</emulators>
+		<android>81_libretro</android>
 	</system>
 	<system>
 		<name>zxspectrum</name>
@@ -3317,5 +3526,173 @@
 				<core incompatible_extensions=".z80 .rzx .scl .trd .dsk .7z">zxspectrum</core>
 			</emulator>
 		</emulators>
+		<android>fuse_libretro ep128emu_core_libretro</android>
 	</system>
+	<types>console portable computer arcade</types>
+	<libretro>
+		<command>android-am start --min-version 1767744000 -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;; android-am start -n com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.aarch64/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg ;; android-am start --min-version 1767744000 -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture -e ROM %ROM% -e LIBRETRO /data/data/com.retroarch.ra32/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;; android-am start -n com.retroarch.ra32/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch.ra32/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch.ra32/files/retroarch.cfg ;; android-am start -n com.retroarch/com.retroarch.browser.retroactivity.RetroActivityFuture --activity-clear-task --activity-clear-top -e ROM %ROM% -e QUITFOCUS true -e LIBRETRO /data/data/com.retroarch/cores/%CORE%_libretro_android.so -e CONFIGFILE /storage/emulated/0/Android/data/com.retroarch/files/retroarch.cfg</command>
+	</libretro>
+	<apk package="com.retroarch.aarch64" name="RetroArch" abi="arm64-v8a">https://buildbot.libretro.com/nightly/android/RetroArch_aarch64.apk</apk>
+	<apk package="com.retroarch.ra32" name="RetroArch" abi="armeabi-v7a">https://buildbot.libretro.com/nightly/android/RetroArch_ra32.apk</apk>
+	<apk package="com.retroarch" name="RetroArch">https://buildbot.libretro.com/nightly/android/RetroArch.apk</apk>
+	<emulator>
+		<name>rpcs3</name>
+		<label>aPS3e</label>
+		<command>android-am start -n aenu.aps3e/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>rpcs3-premium</name>
+		<label>aPS3e Premium</label>
+		<command>android-am start -n aenu.aps3e.premium/aenu.aps3e.EmulatorActivity -a aenu.intent.action.APS3E -e iso_uri %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>armsx2</name>
+		<label>ARMSX2</label>
+		<command>android-am start -n com.armsx2/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>azahar</name>
+		<label>Azahar</label>
+		<command>android-am start -n org.azahar_emu.azahar/org.citra.citra_emu.activities.EmulationActivity -d %ROMURI% --activity-clear-task --activity-clear-top</command>
+	</emulator>
+	<emulator>
+		<name>cemu</name>
+		<label>Cemu</label>
+		<command>android-am start -n info.cemu.cemu/info.cemu.cemu.emulation.EmulationActivity -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>cemu-alt</name>
+		<label>Cemu (info.cemu.Cemu)</label>
+		<command>android-am start -n info.cemu.Cemu/info.cemu.Cemu.emulation.EmulationActivity -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>dolphin</name>
+		<label>Dolphin</label>
+		<command>android-am start -n org.dolphinemu.dolphinemu/.ui.main.TvMainActivity --activity-clear-task -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -e AutoStartFile %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>drastic</name>
+		<label>DraStic</label>
+		<command>android-am start -n com.dsemu.drastic/.DraSticActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>eden-emu</name>
+		<label>Eden</label>
+		<command>android-am start -n dev.eden.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>eden-legacy</name>
+		<label>Eden Legacy</label>
+		<command>android-am start -n dev.legacy.eden_emulator/org.yuzu.yuzu_emu.activities.EmulationActivity -a android.nfc.action.TECH_DISCOVERED -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>eka2l1</name>
+		<label>EKA2L1</label>
+		<command>android-am start -n com.github.eka2l1/.emu.EmulatorActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>flycast</name>
+		<label>Flycast</label>
+		<command>android-am start -n com.flycast.emulator/com.flycast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMDOCUMENT% ;; android-am start -n com.flycast.emulator/com.reicast.emulator.MainActivity -a android.intent.action.VIEW -d %ROMDOCUMENT%</command>
+	</emulator>
+	<emulator>
+		<name>j2me-loader</name>
+		<label>J2ME Loader</label>
+		<command>android-am start -n ru.playsoftware.j2meloader/.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>jl-mod</name>
+		<label>JL-Mod</label>
+		<command>android-am start -n ru.woesss.j2meloader/ru.playsoftware.j2meloader.MainActivity --activity-clear-task --activity-clear-top -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>joey64</name>
+		<label>Joey64</label>
+		<command>android-am start -n com.joeysretro.joey64/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>lime3ds</name>
+		<label>Lime3DS</label>
+		<command>android-am start -n io.github.lime3ds.android/org.citra.citra_emu.activities.EmulationActivity -d %ROMURI% --activity-clear-task --activity-clear-top</command>
+	</emulator>
+	<emulator>
+		<name>mupen64plus</name>
+		<label>M64Plus FZ</label>
+		<command>android-am start -n org.mupen64plusae.v3.fzurita/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>mupen64plus-amazon</name>
+		<label>M64Plus FZ Amazon</label>
+		<command>android-am start -n org.mupen64plusae.v3.fzurita.amazon/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>mupen64plus-pro</name>
+		<label>M64Plus FZ Pro</label>
+		<command>android-am start -n org.mupen64plusae.v3.fzurita.pro/paulscode.android.mupen64plusae.SplashActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>melonds</name>
+		<label>melonDS</label>
+		<command>android-am start -n me.magnum.melonds/.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>melondualds</name>
+		<label>melonDualDS</label>
+		<command>android-am start -n me.magnum.melondualds/me.magnum.melonds.ui.emulator.EmulatorActivity -a me.magnum.melonds.LAUNCH_ROM -e uri %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>pcsx2</name>
+		<label>NetherSX2</label>
+		<command>android-am start -n xyz.aethersx2.android/.EmulationActivity -a android.intent.action.MAIN --activity-clear-task --activity-clear-top -e bootPath %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>ppsspp</name>
+		<label>PPSSPP</label>
+		<command>android-am start -n org.ppsspp.ppsspp/.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>ppsspp-gold</name>
+		<label>PPSSPP Gold</label>
+		<command>android-am start -n org.ppsspp.ppssppgold/org.ppsspp.ppsspp.PpssppActivity -a android.intent.action.VIEW -c android.intent.category.DEFAULT -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>redream</name>
+		<label>Redream</label>
+		<command>android-am start -n io.recompiled.redream/.MainActivity -a android.intent.action.VIEW -d %ROMURI%</command>
+	</emulator>
+	<emulator>
+		<name>scummvm</name>
+		<label>ScummVM</label>
+		<command>android-am start -n org.scummvm.scummvm/.SplashActivity -a android.intent.action.MAIN -d scummvm:%ROMTARGET% --activity-clear-task --activity-clear-top</command>
+	</emulator>
+	<emulator>
+		<name>vita3k</name>
+		<label>Vita3K</label>
+		<command>android-am start -n org.vita3k.emulator/.Emulator --esa AppStartParameters -r,%TITLEID%</command>
+	</emulator>
+	<emulator>
+		<name>vita3k-zx</name>
+		<label>Vita3K ZX</label>
+		<command>android-am start -n org.vita3k.emulator.ikhoeyZX/org.vita3k.emulator.Emulator --esa AppStartParameters -r,%TITLEID%</command>
+	</emulator>
+	<emulator>
+		<name>winlator</name>
+		<label>Winlator Cmod</label>
+		<command>android-am start -n com.winlator.cmod/.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
+	<emulator>
+		<name>winlator-ludashi</name>
+		<label>Winlator Ludashi</label>
+		<command>android-am start -n com.ludashi.benchmark/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
+	<emulator>
+		<name>winlator-vanilla</name>
+		<label>Winlator Vanilla</label>
+		<command>android-am start -n com.winlator.vanilla/com.winlator.cmod.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
+	<emulator>
+		<name>winnative</name>
+		<label>WinNative</label>
+		<command>android-am start -n com.winnative.cmod/com.winlator.cmod.runtime.display.XServerDisplayActivity --activity-clear-task --activity-clear-top -e shortcut_path %ROM%</command>
+	</emulator>
 </systemList>

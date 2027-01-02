@@ -37,7 +37,7 @@ Paths::Paths()
 
 #ifdef __ANDROID__
 	// (Android keeps the frontend in its folder of the storage of the device, which comes with --root (see Storage.kt):
-	// what it makes for itself and the consoles of config/ hang directly from it, with no other name in between. Until
+	// what it makes for itself hangs directly from it, with no other name in between. Until
 	// that one arrives, this one, which is in the private storage of the app)
 	mDataPath = getHomePath();
 #endif

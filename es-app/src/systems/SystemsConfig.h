@@ -6,25 +6,23 @@
 #include <string>
 #include <vector>
 
-// The consoles and the emulators of the frontend, as the files of the configuration say.
+// The consoles and the emulators of Android: the catalog (see Catalog.h) with the files of the user over it
 //
-//   resources/systems_db.xml  what each console is (its name, its maker, its extensions...): it is written from
-//                             retrobox-core, where that is said once for the desktop and for Android
-//   config/systems.xml        the consoles of Android: who plays them, and the fields that are different here
-//   config/emulators.xml      one entry for each emulator, with the command that starts it on Android
+//   <data folder>/systems/<console>.yaml        they are the ones of retrobox-core: the same file is good for both
+//   <data folder>/emulators/<emulator>.yaml
+//
+// A file says one entry, the one of its name. The one of a console only has the fields that it changes (`null` empties one),
+// and the one of an emulator is whole. `deleted: true` takes the entry out, and without the file it is again as it came.
 //
 // There is no emulator and core: an emulator is one thing, and the libretro cores are one emulator each,
 // with the name the core has (`<core>_libretro`). They need no entry, as all of them are started alike.
-//
-// The last two have a folder of drop-ins beside them (systems.xml.d, emulators.xml.d). A console is joined by its
-// fields: a file only has the ones that it changes. An emulator is the whole entry of the file that counts.
-// Between two drop-ins that write the same, the one whose name comes first in alphabetical order is the one that
-// counts (00-mine.xml wins over z.xml). <deleted>true</deleted> takes an entry out.
 //
 // This reads the files and hands out the result; where they are is SystemsConfigFiles (it is the only part
 // that needs to know about the app).
 namespace SystemsConfig
 {
+	const std::string SEPARATOR = ";;"; // between the commands of an emulator
+
 	struct Emulator
 	{
 		std::string name;            // the operational name (snes9x_libretro, dolphin, ppsspp...)
@@ -80,7 +78,7 @@ namespace SystemsConfig
 	{
 		std::vector<Console> consoles;
 		std::vector<Emulator> emulators;
-		std::vector<std::string> types; // the ones a console can be (<types> of systems.xml)
+		std::vector<std::string> types; // the ones a console can be (<types> of the catalog)
 		std::map<std::string, Apk> apks; // by their package
 
 		// What was wrong in the files but did not stop them from being read (an entry without a name, a
@@ -94,41 +92,23 @@ namespace SystemsConfig
 		bool supports(const std::string& name) const;
 	};
 
-	enum Family
-	{
-		BASE = -1, // the consoles of retrobox-core (resources/systems_db.xml): all that is not about Android
-		STOCK = 0, // what the app brings
-		DROPIN = 1 // the ones of the folder of the configuration
-	};
-
-	// A file of the configuration. They are applied in this order: the family, and between the ones of a family the one that comes
-	// last in `name` is the one that applies first (so that the one that comes first in alphabetical order
-	// is the one that wins).
+	// A file, in the order in which they are applied
 	struct Layer
 	{
-		std::string path;    // for the log and the errors
+		std::string path; // for the log
 		std::string text;
-		int family = STOCK;
-		std::string name;    // the name of the file, to tell the drop-ins apart
+		std::string name; // what it is about; empty for the catalog, which has them all
 	};
 
-	// Reads the consoles and the emulators. `error` is kept for what stops the reading altogether (today,
-	// nothing does); a file that cannot be read is left out with a warning, and so is a console or an
-	// emulator that names something that is not there
-	bool load(const std::vector<Layer>& consoleLayers, const std::vector<Layer>& emulatorLayers, Config& out, std::string& error);
+	// A file that cannot be read is left out with a warning, and so is a console or an emulator that names something
+	// that is not there
+	void load(const std::vector<Layer>& consoleLayers, const std::vector<Layer>& emulatorLayers, Config& out);
 
-	// The text of one entry, to be written in a drop-in (it is what the screen of the consoles and of the
-	// emulators saves when one is added or changed)
-	// (of a console, only what is different from `base`, which is what it is without that drop-in: the rest goes on
-	// following it)
-	std::string toXml(const Console& console, const Console& base = Console());
-	std::string toXml(const Emulator& emulator);
-
-	// An entry that is taken out: it keeps its name, and says so
-	std::string deleted(const std::string& name, bool console);
-
-	// Changes when any of the entries does (it is what makes es_systems.cfg be made again)
-	std::string version(const Config& config);
+	// The text of the file of one entry, over the one that it had. Of a console, only what is different from `base`, which
+	// is what it is without that file: the rest goes on following it
+	std::string toYaml(const Console& console, const Console& base = Console(), const std::string& before = "");
+	std::string toYaml(const Emulator& emulator, const std::string& before = "");
+	std::string deleted(const std::string& name);
 }
 
 #endif // ES_APP_SYSTEMS_SYSTEMS_CONFIG_H

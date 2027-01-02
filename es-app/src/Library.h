@@ -27,7 +27,7 @@ namespace Library
 
 	// Can they be read behind Home? (there is a processor for it)
 	bool canDefer();
-	void defer();
+	void defer(Window* window); // (the ones that there were go away: no view can have them)
 	void update(Window* window); // every frame
 	void cancel(Window* window); // (if they are still to be read, it begins again by itself)
 

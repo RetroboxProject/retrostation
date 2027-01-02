@@ -91,5 +91,13 @@ add_library(vterm STATIC ${VTERM_SOURCES})
 target_include_directories(vterm PUBLIC "${vterm_SOURCE_DIR}/include")
 set(VTERM_LIBRARIES vterm)
 
+# yaml-cpp, for the consoles and the emulators of the user
+set(YAML_CPP_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(yaml-cpp
+    GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
+    GIT_TAG 0.8.0
+    GIT_SHALLOW ON)
+FetchContent_MakeAvailable(yaml-cpp)
+
 # What the Android sources link against besides the above
-set(ANDROID_EXTRA_LIBRARIES log android)
+set(ANDROID_EXTRA_LIBRARIES yaml-cpp::yaml-cpp log android)

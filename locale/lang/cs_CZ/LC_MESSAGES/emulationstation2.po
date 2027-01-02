@@ -581,15 +581,7 @@ msgstr ""
 "Je vyžadován platný účet. Zaregistrujte si prosím účet na https://"
 "retroachievements.org"
 
-msgid "THE LIST OF SYSTEMS COULD NOT BE GENERATED:"
-msgstr ""
-
 msgid "THE FOLDER OF THE ROMS WILL BE:"
-msgstr ""
-
-msgid ""
-"The list of systems (es_systems.cfg) will be generated again and the games "
-"loaded. Continue?"
 msgstr ""
 
 msgid "ROMS FOLDER"
@@ -6433,4 +6425,7 @@ msgid "IT COULD NOT BE SAVED:"
 msgstr ""
 
 msgid "THERE IS ALREADY A CONSOLE WITH THAT NAME"
+msgstr ""
+
+msgid "The games will be loaded again. Continue?"
 msgstr ""

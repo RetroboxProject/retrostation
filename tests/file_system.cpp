@@ -13,11 +13,11 @@
 
 Paths* Paths::_instance = nullptr;
 
-// (of all the paths of the frontend there is only one here: the folder of the app, where config/ is)
+// (of all the paths of the frontend there is only one here: the one of the data)
 Paths::Paths()
 {
 	const char* home = getenv("RS_TEST_HOME");
-	mFrontendPath = std::string(home == nullptr ? "/tmp" : home) + "/retrostation";
+	mDataPath = std::string(home == nullptr ? "/tmp" : home) + "/retrostation";
 }
 
 namespace Utils
@@ -91,6 +91,12 @@ namespace Utils
 			return at == std::string::npos ? path : path.substr(at + 1);
 		}
 
+		std::string getStem(const std::string& path)
+		{
+			const std::string name = getFileName(path);
+			return name.substr(0, name.find_last_of('.'));
+		}
+
 		std::string getExtension(const std::string& path, bool withPoint)
 		{
 			const std::string name = getFileName(path);
@@ -131,8 +137,15 @@ namespace Utils
 		{
 			stringList files;
 			for (const FileInfo& file : getDirectoryFiles(path))
-				if (includeHidden || !file.hidden)
-					files.push_back(file.path);
+			{
+				if (!includeHidden && file.hidden)
+					continue;
+
+				files.push_back(file.path);
+				if (recursive && file.directory)
+					for (const std::string& inside : getDirContent(file.path, true, includeHidden))
+						files.push_back(inside);
+			}
 
 			return files;
 		}
