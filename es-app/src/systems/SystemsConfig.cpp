@@ -115,8 +115,33 @@ namespace
 		std::map<std::string, bool> emulatorDeleted;
 	};
 
-	// A file of the user has one entry, as the systems of retrobox-core: what it says under its name. It is read as the
-	// ones of the catalog: the lists are words, and the emulators of the desktop are not looked at
+	// The fields of a file of the user, as the ones of the catalog: the lists are words. What is of Android is under
+	// `android` in an emulator, and the rest of the mappings are of the desktop
+	void addFields(const YAML::Node& fields, pugi::xml_node entry)
+	{
+		for (const auto& field : fields)
+		{
+			const std::string name = field.first.Scalar();
+			if (field.second.IsMap())
+			{
+				if (name == "android")
+					addFields(field.second, entry);
+				continue;
+			}
+
+			std::string text;
+			if (field.second.IsScalar())
+				text = field.second.Scalar();
+			else if (field.second.IsSequence())
+				for (const YAML::Node& value : field.second)
+					if (value.IsScalar()) // (the ones of a list of something else, as the BIOS files, are not of here)
+						text += (text.empty() ? "" : name == "command" ? SystemsConfig::SEPARATOR : " ") + value.Scalar();
+
+			entry.append_child(name.c_str()).text().set(text.c_str());
+		}
+	}
+
+	// A file of the user has one entry, as the ones of retrobox-core: what it says under its name
 	void readYaml(const Layer& layer, const char* entryName, pugi::xml_node list)
 	{
 		const YAML::Node fields = YAML::Load(layer.text)[layer.name];
@@ -125,20 +150,7 @@ namespace
 
 		pugi::xml_node entry = list.append_child(entryName);
 		entry.append_child("name").text().set(layer.name.c_str());
-
-		for (const auto& field : fields)
-		{
-			std::string text;
-			if (field.second.IsScalar())
-				text = field.second.Scalar();
-			else if (field.second.IsSequence())
-				for (const auto& value : field.second)
-					text += (text.empty() ? "" : field.first.Scalar() == "command" ? SystemsConfig::SEPARATOR : " ") + value.as<std::string>();
-			else if (field.second.IsMap())
-				continue;
-
-			entry.append_child(field.first.Scalar().c_str()).text().set(text.c_str());
-		}
+		addFields(fields, entry);
 	}
 
 	// The list of a layer (empty, with a warning, when it cannot be read: it is not a reason to be left without the others)
@@ -193,33 +205,24 @@ namespace
 		for (pugi::xml_node entry : list.children("emulator"))
 		{
 			const std::string name = childText(entry, "name");
-			if (isTrue(childText(entry, "deleted")))
+
+			// (the one of RetroArch is for all its cores: it is none of them)
+			if (name == "libretro")
 			{
-				read.emulatorDeleted[name] = true;
+				readField(entry, "command", read.libretro);
 				continue;
 			}
 
-			Emulator emulator;
-			emulator.name = name;
-			emulator.label = childText(entry, "label");
-			emulator.command = childText(entry, "command");
-			emulator.core = childText(entry, "core");
-
-			if (emulator.label.empty())
-				emulator.label = name;
-
-			// (what starts it is the command, not a package and an activity: an entry without one is of no use)
-			if (emulator.command.empty() && emulator.core.empty())
-			{
-				warnings.push_back(layer.path + ": the emulator " + name + " has no command or core: it is left out");
-				continue;
-			}
-
-			if (read.emulators.find(name) == read.emulators.end())
+			if (read.emulators.emplace(name, isCore(name) ? coreNamed(name) : Emulator{ name, name }).second)
 				read.emulatorOrder.push_back(name);
 
-			read.emulators[name] = emulator;
-			read.emulatorDeleted[name] = false;
+			Emulator& emulator = read.emulators[name];
+			readField(entry, "label", emulator.label);
+			readField(entry, "command", emulator.command);
+			readField(entry, "core", emulator.core);
+
+			if (entry.child("deleted"))
+				read.emulatorDeleted[name] = isTrue(childText(entry, "deleted"));
 		}
 	}
 
@@ -329,10 +332,11 @@ namespace SystemsConfig
 
 		for (const std::string& name : read.emulatorOrder)
 		{
-			if (read.emulatorDeleted[name])
+			// (one that says nothing that starts it is of the desktop alone)
+			Emulator& emulator = read.emulators[name];
+			if (read.emulatorDeleted[name] || (emulator.command.empty() && emulator.core.empty()))
 				continue;
 
-			Emulator& emulator = read.emulators[name];
 			if (!emulator.core.empty())
 			{
 				emulator.sharedCommand = read.libretro;
@@ -402,9 +406,9 @@ namespace SystemsConfig
 	{
 		using Fields = std::vector<std::pair<std::string, YAML::Node>>;
 
-		// The text of a file with those fields in it, over the ones that it had (the ones that are not of here are left:
-		// the file can be the one of a system of Retrobox). One without a value goes away
-		std::string written(const std::string& name, const Fields& fields, const std::string& before)
+		// The text of a file with those fields in it, under `section` if there is one, over the ones that it had (the ones
+		// that are not of here are left: the file can be one of Retrobox too). One without a value goes away
+		std::string written(const std::string& name, const std::string& section, const Fields& fields, const std::string& before)
 		{
 			YAML::Node entry(YAML::NodeType::Map);
 			try
@@ -416,11 +420,19 @@ namespace SystemsConfig
 			catch (const YAML::Exception&) {} // (it was of no use)
 
 			entry.remove("deleted");
+			YAML::Node into = entry;
+			if (!section.empty())
+			{
+				if (!entry[section].IsMap())
+					entry[section] = YAML::Node(YAML::NodeType::Map);
+				into.reset(entry[section]);
+			}
+
 			for (const auto& field : fields)
 				if (field.second.IsDefined() && !field.second.IsNull())
-					entry[field.first] = field.second;
+					into[field.first] = field.second;
 				else
-					entry.remove(field.first);
+					into.remove(field.first);
 
 			YAML::Node file;
 			file[name] = entry;
@@ -437,7 +449,7 @@ namespace SystemsConfig
 	std::string toYaml(const Console& console, const Console& base, const std::string& before)
 	{
 		const bool ownExtensions = before.find("android_extension:") != std::string::npos;
-		return written(console.name, {
+		return written(console.name, "", {
 			{ "fullname", changed(console.fullName, base.fullName) },
 			{ "manufacturer", changed(console.manufacturer, base.manufacturer) },
 			{ "release", changed(console.release, base.release) },
@@ -451,20 +463,20 @@ namespace SystemsConfig
 		}, before);
 	}
 
-	std::string toYaml(const Emulator& emulator, const std::string& before)
+	std::string toYaml(const Emulator& emulator, const Emulator& base, const std::string& before)
 	{
 		// (the shared command is not written, so that what changes in it gets to this emulator too. Its spaces are not
 		// compared: a text field can change them. Without a core it is its own, whatever it says)
 		const bool shared = !emulator.core.empty() && words(emulator.command) == words(emulator.sharedCommand);
-		return written(emulator.name, {
-			{ "label", YAML::Node(emulator.label) },
-			{ "core", changed(emulator.core, std::string()) },
-			{ "command", shared ? YAML::Node() : YAML::Node(emulator.command) },
+		return written(emulator.name, "android", {
+			{ "label", changed(emulator.label, base.label) },
+			{ "core", changed(emulator.core, base.core) },
+			{ "command", shared ? YAML::Node() : changed(emulator.command, base.command) },
 		}, before);
 	}
 
 	std::string deleted(const std::string& name)
 	{
-		return written(name, { { "deleted", YAML::Node(true) } }, "");
+		return written(name, "", { { "deleted", YAML::Node(true) } }, "");
 	}
 }

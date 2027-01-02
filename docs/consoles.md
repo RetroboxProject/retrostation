@@ -1,8 +1,8 @@
 # The consoles and the emulators
 
 What each console is, and who plays it, is said once, in
-[retrobox-core](https://github.com/RetroboxProject/retrobox-core): one YAML file for each system (`share/systems`), and one
-with the emulators of Android (`share/android/emulators.yaml`). With Retrobox, it reads them. Without it, and on Android,
+[retrobox-core](https://github.com/RetroboxProject/retrobox-core): one YAML file for each system (`share/systems`) and
+for each emulator (`share/emulator_defs`). With Retrobox, it reads them. Without it, and on Android,
 Retrostation uses **the catalog**: all of them in one file, which the CI of retrobox-core publishes when something changes.
 
 The app brings a copy (`resources/catalog.xml`) and looks for a newer one when it starts, which is used from the next time
@@ -15,13 +15,12 @@ To change something for everyone, change it in retrobox-core. To have it only on
 They go in the data folder (`/sdcard/retrostation`, or the one that you chose), each one with the name of what it is about:
 
     systems/<console>.yaml
-    emulators/<emulator>.yaml
+    emulator_defs/<emulator>.yaml
 
 **Game settings > Consoles and emulators** writes these same files, so most of the time you do not need to. The games are
 read again once when you leave that page, if you changed something. If you put a file there by hand, use **Update gamelists**.
 
-The ones of the consoles are the same ones of retrobox-core, and of `~/.config/retrobox/systems` on a desktop with Retrobox:
-the same file works in both. A new console:
+They are the same ones of retrobox-core, and of `~/.config/retrobox` on a desktop with Retrobox: the same file works in both. A new console:
 
 ```yaml
 sonichacks:
@@ -71,12 +70,17 @@ the log says why.
 
 ```yaml
 dolphin:
-  label: Dolphin
-  command: android-am start -n org.dolphinemu.dolphinemu/.ui.main.TvMainActivity -a android.intent.action.MAIN -e AutoStartFile %ROMURI%
+  android:
+    label: Dolphin
+    command: android-am start -n org.dolphinemu.dolphinemu/.ui.main.TvMainActivity -a android.intent.action.MAIN -e AutoStartFile %ROMURI%
 ```
 
+What is out of `android` is for the desktop: the options of its games in the menu of Retrobox. The rest is as in a console:
+write only what changes, and `deleted: true` to hide it.
+
 **There is no emulator and core**: each libretro core is an emulator, with its name and `_libretro` (`snes9x_libretro`), and
-it needs no entry. To start one in another way, write one with `core` (what `%CORE%` is replaced with) and its `command`.
+it needs no entry. To start all of them in another way, write the `command` of `libretro`; for one alone, the one of
+`<core>_libretro`.
 
 What a command can use:
 

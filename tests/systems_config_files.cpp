@@ -72,7 +72,7 @@ int main(int, char** argv)
 {
 	sCatalog = readFile(argv[1]);
 	const std::string systems = Paths::getDataPath() + "/systems/";
-	const std::string emulators = Paths::getDataPath() + "/emulators/";
+	const std::string emulators = Paths::getDataPath() + "/emulator_defs/";
 	std::string error;
 
 	const size_t shipped = SystemsConfigFiles::config().consoles.size();

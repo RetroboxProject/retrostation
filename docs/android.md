@@ -70,7 +70,7 @@ builds of libretro since January 2026), PPSSPP and the ones that take the games 
 [The consoles and the emulators](consoles.md) says how. The folders of the app are these:
 
     /sdcard/retrostation/               the data (or the folder that is chosen for it)
-        systems/, emulators/            the consoles and the emulators that were added or changed
+        systems/, emulator_defs/        the consoles and the emulators that were added or changed
         themes/, music/, wallpapers/
         media/<console>/                the pictures that it scrapes
     Android/data/org.retrobox.retrostation/files/retrostation/

@@ -9,13 +9,13 @@
 // The consoles and the emulators of Android: the catalog (see Catalog.h) with the files of the user over it
 //
 //   <data folder>/systems/<console>.yaml        they are the ones of retrobox-core: the same file is good for both
-//   <data folder>/emulators/<emulator>.yaml
+//   <data folder>/emulator_defs/<emulator>.yaml
 //
-// A file says one entry, the one of its name. The one of a console only has the fields that it changes (`null` empties one),
-// and the one of an emulator is whole. `deleted: true` takes the entry out, and without the file it is again as it came.
+// A file says one entry, the one of its name, and only has the fields that it changes (`null` empties one). The ones of an
+// emulator are under `android`. `deleted: true` takes the entry out, and without the file it is again as it came.
 //
 // There is no emulator and core: an emulator is one thing, and the libretro cores are one emulator each,
-// with the name the core has (`<core>_libretro`). They need no entry, as all of them are started alike.
+// with the name the core has (`<core>_libretro`). They need no entry, as all of them are started alike: as `libretro` says.
 //
 // This reads the files and hands out the result; where they are is SystemsConfigFiles (it is the only part
 // that needs to know about the app).
@@ -104,10 +104,10 @@ namespace SystemsConfig
 	// that is not there
 	void load(const std::vector<Layer>& consoleLayers, const std::vector<Layer>& emulatorLayers, Config& out);
 
-	// The text of the file of one entry, over the one that it had. Of a console, only what is different from `base`, which
-	// is what it is without that file: the rest goes on following it
+	// The text of the file of one entry, over the one that it had: only what is different from `base`, which is what it is
+	// without that file. The rest goes on following it
 	std::string toYaml(const Console& console, const Console& base = Console(), const std::string& before = "");
-	std::string toYaml(const Emulator& emulator, const std::string& before = "");
+	std::string toYaml(const Emulator& emulator, const Emulator& base = Emulator(), const std::string& before = "");
 	std::string deleted(const std::string& name);
 }
 

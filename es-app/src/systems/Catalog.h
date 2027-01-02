@@ -6,7 +6,7 @@
 
 // What the consoles are and who plays them, for where there is no Retrobox (Android, or a desktop without it).
 //
-// It is said in retrobox-core (share/systems and share/android), and its CI publishes it in one XML file: the list of
+// It is said in retrobox-core (share/systems and share/emulator_defs), and its CI publishes it in one XML file: the list of
 // systems of es_systems.cfg, where each one also says who plays it on Android, and the emulators of Android (see
 // dev/make_catalog.py there). The app brings a copy (resources/catalog.xml), and downloads the published one when it
 // starts: the newest of the two is the one that is used.

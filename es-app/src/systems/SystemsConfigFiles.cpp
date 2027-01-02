@@ -22,7 +22,7 @@ namespace
 	// The folder of the files of the user
 	std::string folderOf(bool console)
 	{
-		return Paths::getDataPath() + (console ? "/systems" : "/emulators");
+		return Paths::getDataPath() + (console ? "/systems" : "/emulator_defs");
 	}
 
 	std::string readFile(const std::string& path)
@@ -191,7 +191,8 @@ namespace SystemsConfigFiles
 	bool save(const Emulator& emulator, std::string& error)
 	{
 		const Own own = ownOf(emulator.name, false);
-		return write(emulator.name, own, SystemsConfig::toYaml(emulator, own.text), error);
+		const Emulator* base = own.without.findEmulator(emulator.name);
+		return write(emulator.name, own, SystemsConfig::toYaml(emulator, base == nullptr ? Emulator() : *base, own.text), error);
 	}
 
 	bool setDefaultEmulator(const std::string& console, const std::string& emulator, std::string& error)

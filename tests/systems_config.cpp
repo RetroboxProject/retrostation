@@ -86,7 +86,7 @@ namespace
 		// (as the ones of retrobox-core are)
 		const Config added = read({ { "sonichacks",
 			"# mine\nsonichacks:\n  fullname: \"Sonic: hacks\"\n  extension:\n  - .md\n  - .bin\n  platform: [megadrive, genesis]\n"
-			"  default: libretro/picodrive\n  emulators:\n    libretro:\n      picodrive: {}\n  android: [picodrive_libretro]\n" } });
+			"  default: libretro/picodrive\n  emulators:\n    libretro:\n      picodrive: {}\n  bios:\n  - {file: a.bin, md5: [x]}\n  android: [picodrive_libretro]\n" } });
 		const Console* sonic = added.findConsole("sonichacks");
 		check(sonic != nullptr && sonic->fullName == "Sonic: hacks" && sonic->platform == "megadrive genesis" && sonic->theme == "sonichacks" &&
 			sonic->extensions == Words({ ".md", ".bin" }) && sonic->preferred() == "picodrive_libretro", "a system of retrobox-core is read as it is");
@@ -101,8 +101,15 @@ namespace
 			check(config.warnings.size() == 1 && config.findConsole("nes")->fullName == "Nintendo", std::string("a wrong file changes nothing: ") + wrong);
 		}
 
-		const Config commands = read({}, { { "one", "one:\n  command:\n  - start x\n  - start y\n" } });
+		const Config commands = read({}, { { "one", "one:\n  features: [cheevos]\n  groups: {GENERAL: {}}\n  android:\n    command:\n    - start x\n    - start y\n" } });
 		check(commands.findEmulator("one")->alternatives() == Words({ "start x", "start y" }), "a command can be a list");
+		check(commands.findEmulator("one")->label == "One", "a file of an emulator only changes what it says too");
+
+		const Config cores = read({}, { { "libretro", "libretro:\n  android: {command: 'mine %CORE%'}\n" }, { "two_libretro", "two_libretro:\n  android: {label: Two}\n" },
+			{ "ares", "ares:\n  features: [cheevos]\n" } });
+		check(cores.findEmulator("two_libretro")->alternatives() == Words({ "mine two" }), "all the cores can be started in another way");
+		check(cores.findEmulator("two_libretro")->label == "Two" && cores.findEmulator("libretro") == nullptr, "and one of them can have another name");
+		check(cores.findEmulator("ares") == nullptr && cores.warnings.empty(), "one of the desktop is not here");
 		check(read({}, { { "one", "one:\n  deleted: true\n" } }).findConsole("ps2") == nullptr, "a console goes away with its only emulator");
 		check(read({ { "nes", "nes:\n  android: [nobody, one]\n" } }).findConsole("nes")->emulators == Words({ "one" }), "an emulator that is not there is not offered");
 	}
@@ -124,6 +131,11 @@ namespace
 		// (the file can be the one of Retrobox too)
 		const std::string before = "nes:\n  fullname: Mine\n  deleted: true\n  default: libretro/mesen\n";
 		check(SystemsConfig::toYaml(base, base, before) == "nes:\n  default: libretro/mesen\n", "what is not of here is left: " + SystemsConfig::toYaml(base, base, before));
+
+		Emulator one = *config.findEmulator("one");
+		one.label = "Uno";
+		const std::string file = SystemsConfig::toYaml(one, *config.findEmulator("one"), "one:\n  features: [cheevos]\n");
+		check(file == "one:\n  features: [cheevos]\n  android:\n    label: Uno\n", "only what changes of an emulator: " + file);
 
 		const std::string core = SystemsConfig::toYaml(*config.findEmulator("two_libretro"));
 		check(core.find("command") == std::string::npos && core.find("core: two") != std::string::npos, "the shared command is not written: " + core);
