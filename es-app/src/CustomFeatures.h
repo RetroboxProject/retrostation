@@ -8,7 +8,6 @@
 #include <string>
 #include <vector>
 #include <map>
-#include <pugixml.hpp>
 
 #include "utils/VectorEx.h"
 
@@ -20,11 +19,6 @@ struct CustomFeatureChoice
 
 struct CustomFeature
 {
-	CustomFeature()
-	{
-		order = 0;
-	}
-
 	std::string name;
 	std::string value;
 	std::string description;
@@ -33,7 +27,7 @@ struct CustomFeature
 	std::string preset_parameters;
 
 	std::string group;
-	int order;
+	int order = 0;
 
 	// batocera.conf key written by the system when the feature is supported
 	std::string requiredSetting;
@@ -49,6 +43,8 @@ struct EmulatorData;
 class CustomFeatures : public VectorEx<CustomFeature>
 {
 public:
+	// Reads es_features.cfg: the options that the games of each emulator have in the menu, which Retrobox makes from its
+	// emulator_defs. False when there is none that can be used
 	static bool loadEsFeaturesFile();
 
 	static bool FeaturesLoaded;
@@ -63,12 +59,6 @@ public:
 
 	bool hasFeature(const std::string& name) const;
 	bool hasGlobalFeature(const std::string& name) const;
-	
-private:
-	static CustomFeatures loadCustomFeatures(pugi::xml_node node);
-	static void loadAdditionnalFeatures(pugi::xml_node& srcSystems);
-
-	static void importXmlElements(pugi::xml_node& from, const std::string& elementName, pugi::xml_node& to, const std::string& remplacementKey = "");
 };
 
 class EmulatorFeatures
@@ -101,7 +91,7 @@ public:
 		all = 0x0FFFFFFF
 	};
 
-	static Features parseFeatures(const std::string features);
+	static Features parseFeatures(const std::string& features);
 };
 
 EmulatorFeatures::Features operator|(EmulatorFeatures::Features a, EmulatorFeatures::Features b);
@@ -109,45 +99,28 @@ EmulatorFeatures::Features operator&(EmulatorFeatures::Features a, EmulatorFeatu
 
 struct SystemFeature
 {
-	SystemFeature()
-	{
-		features = EmulatorFeatures::Features::none;
-	}
-
 	std::string name;
-	EmulatorFeatures::Features features;
+	EmulatorFeatures::Features features = EmulatorFeatures::Features::none;
 	CustomFeatures customFeatures;
 };
 
 struct CoreData
 {
-	CoreData() 
-	{ 
-		netplay = false; 
-		isDefault = false;
-		features = EmulatorFeatures::Features::none;
-	}
-
 	std::string name;
-	bool netplay;
-	bool isDefault;
+	bool netplay = false;
+	bool isDefault = false;
 	
 	std::string customCommandLine;
 	CustomFeatures customFeatures;
 	std::vector<std::string> incompatibleExtensions;
 
-	EmulatorFeatures::Features features;
+	EmulatorFeatures::Features features = EmulatorFeatures::Features::none;
 
 	std::vector<SystemFeature> systemFeatures;
 };
 
 struct EmulatorData
 {
-	EmulatorData()
-	{
-		features = EmulatorFeatures::Features::none;
-	}
-
 	std::string name;	
 	std::vector<CoreData> cores;
 
@@ -155,7 +128,7 @@ struct EmulatorData
 	CustomFeatures customFeatures;
 	std::vector<std::string> incompatibleExtensions;
 
-	EmulatorFeatures::Features features;
+	EmulatorFeatures::Features features = EmulatorFeatures::Features::none;
 
 	std::vector<SystemFeature> systemFeatures;
 };
