@@ -62,6 +62,13 @@ std::string AppsView::iconOf(FileData* game)
 	if (!image.empty())
 		return image;
 
+#ifdef __ANDROID__
+	// (a game that is an app is seen here as one: its icon, not its cover)
+	image = AndroidApps::iconOf(game);
+	if (!image.empty())
+		return image;
+#endif
+
 	image = game->getThumbnailPath();
 	if (image.empty())
 		image = game->getImagePath();

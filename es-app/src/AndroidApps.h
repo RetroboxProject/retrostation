@@ -71,14 +71,18 @@ namespace AndroidApps
 	// "package/Activity" of a game of that system, empty when it is not one
 	std::string componentOfMarked(const FileData* file);
 
+	// The icon that the app of one of those games comes with, whatever pictures the game has. Empty when it is not one,
+	// or while the icon is not made. From any thread
+	std::string iconOf(const FileData* game);
+
 	// The components of the apps that are games
 	std::set<std::string> markedComponents();
 
-	// Makes a game of the app (its icon is copied next to it, and it is added to the lists). False, with the reason in
+	// Makes a game of the app (it is added to the lists). False, with the reason in
 	// "error", when it could not be done.
 	bool mark(FileData* app, std::string& error);
 
-	// A game of the system was taken out of the list: its icon goes, and the app is in the drawer again
+	// A game of the system was taken out of the list: the app is in the drawer again
 	void onMarkedDeleted(FileData* game);
 
 	// ---- both the apps of the drawer and the ones that are games ----

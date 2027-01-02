@@ -285,6 +285,11 @@ const std::string FileData::getThumbnailPath(bool fallbackWithImage)
 
 			if (thumbnail.empty())
 				thumbnail = findLocalArt();
+
+#ifdef __ANDROID__
+			if (thumbnail.empty())
+				thumbnail = AndroidApps::iconOf(this);
+#endif
 		}
 
 		if (thumbnail.empty() && getType() == GAME && getSourceFileData()->getSystem()->hasPlatformId(PlatformIds::IMAGEVIEWER))
@@ -477,6 +482,12 @@ const std::string FileData::getImagePath()
 			else if (getType() == GAME)
 				image = getPath();
 		}
+
+#ifdef __ANDROID__
+		// (a game that is an app shows its icon until it has a picture: it is not written as one, or it would not be scraped)
+		if (image.empty())
+			image = AndroidApps::iconOf(this);
+#endif
 	}
 
 	return image;

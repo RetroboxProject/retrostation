@@ -47,6 +47,10 @@ namespace
 	std::set<std::string> sInstalled;              // the components that are there now
 	std::vector<FileData*> sList;                  // the entries of those, sorted by name
 
+	// The icon of each app, by its component. It is asked for from the threads that read the library too
+	std::map<std::string, std::string> sIconFiles;
+	std::mutex sIconFilesLock;
+
 	std::set<std::string> sForgotten; // the components whose pictures were taken away (once is enough)
 	std::set<std::string> sKnown; // the components of the last run that were installed: what is not there now is looked for
 	std::set<std::string> sHidden; // the apps hidden from the drawer: they have no gamelist that keeps it
@@ -224,6 +228,9 @@ namespace AndroidApps
 			{
 				entry->setMetadata(MetaDataId::Image, icon);
 				entry->setMetadata(MetaDataId::Thumbnail, icon);
+
+				std::lock_guard<std::mutex> lock(sIconFilesLock);
+				sIconFiles[app.component] = icon;
 			}
 
 			sList.push_back(entry);
@@ -304,8 +311,9 @@ namespace AndroidApps
 
 	void update()
 	{
+		// (they are of no use until something shows an app, or a game that is one)
 		const int current = version();
-		if (sSystem == nullptr || current == -1 || (current == sVersion && sIcons.finished() == sIconsSeen))
+		if (current == -1 || (sSystem == nullptr && SystemData::getSystem(MARKED_SYSTEM) == nullptr) || (current == sVersion && sIcons.finished() == sIconsSeen))
 			return;
 
 		// icons were made, or the apps are not the same: what shows them draws them again
@@ -423,6 +431,17 @@ namespace AndroidApps
 		return componentOfStem(Utils::FileSystem::getStem(file->getPath()));
 	}
 
+	std::string iconOf(const FileData* game)
+	{
+		const std::string component = componentOfMarked(game);
+		if (component.empty())
+			return "";
+
+		std::lock_guard<std::mutex> lock(sIconFilesLock);
+		const auto icon = sIconFiles.find(component);
+		return icon != sIconFiles.cend() ? icon->second : "";
+	}
+
 	std::set<std::string> markedComponents()
 	{
 		// (by their files: the library may not have been read yet)
@@ -438,7 +457,7 @@ namespace AndroidApps
 	}
 
 	// Only the new game is read: the other systems and what is on the screen stay as they are
-	static void addToLibrary(const std::string& path, FileData* app, const std::string& image)
+	static void addToLibrary(const std::string& path, FileData* app)
 	{
 		if (Library::pending())
 			return; // (they are still to be read, or being read behind: it begins again by itself)
@@ -463,11 +482,6 @@ namespace AndroidApps
 			game = new FileData(GAME, path, games);
 			game->setMetadata(MetaDataId::Name, app->getName());
 			game->setMetadata(MetaDataId::Hidden, app->getHidden() ? "true" : "false");
-			if (!image.empty())
-			{
-				game->setMetadata(MetaDataId::Image, image);
-				game->setMetadata(MetaDataId::Thumbnail, image);
-			}
 			games->getRootFolder()->addChild(game);
 		}
 
@@ -494,8 +508,7 @@ namespace AndroidApps
 		}
 
 		const std::string directory = roms + "/" + MARKED_SYSTEM;
-		const std::string stem = Utils::String::replace(component, "/", "~");
-		const std::string fileName = stem + MARKED_EXTENSION;
+		const std::string fileName = Utils::String::replace(component, "/", "~") + MARKED_EXTENSION;
 		Utils::FileSystem::createDirectory(directory);
 
 		// the file of the game: what is in it is only for whoever looks (the component is in its name)
@@ -509,16 +522,13 @@ namespace AndroidApps
 			}
 		}
 
-		// its icon (the one of the drawer, scraped or not), next to the game
-		std::string image;
-		const std::string icon = AppsView::iconOf(app);
-		if (!icon.empty() && Utils::FileSystem::exists(icon))
+		// the icon that was chosen for the app goes with the game (the one the app comes with needs no copy: see iconOf)
+		const std::string icon = TileArtScrape::picturePath(app, "icon");
+		if (!icon.empty())
 		{
-			const std::string copy = (MediaLibrary::own() ? MediaLibrary::prefix(MARKED_SYSTEM, directory + "/" + fileName) + "image" :
-				directory + "/images/" + stem) + Utils::FileSystem::getExtension(icon);
+			const std::string copy = MediaLibrary::prefix(MARKED_SYSTEM, directory + "/" + fileName) + "icon" + Utils::FileSystem::getExtension(icon);
 			Utils::FileSystem::createDirectory(Utils::FileSystem::getParent(copy));
-			if (Utils::FileSystem::copyFile(icon, copy))
-				image = copy;
+			Utils::FileSystem::copyFile(icon, copy);
 		}
 
 		// its entry in the gamelist, written here: the games are loaded again after, and read it
@@ -544,11 +554,6 @@ namespace AndroidApps
 		entry.append_child("name").text().set(app->getName().c_str());
 		if (app->getHidden()) // (from now on the game is what is hidden or not)
 			entry.append_child("hidden").text().set("true");
-		if (!image.empty() && !MediaLibrary::own()) // (the own library finds it)
-		{
-			entry.append_child("image").text().set(image.c_str());
-			entry.append_child("thumbnail").text().set(image.c_str());
-		}
 
 		if (!doc.save_file(listFile.c_str(), "\t"))
 		{
@@ -559,7 +564,7 @@ namespace AndroidApps
 		Utils::FileSystem::FileSystemCache::reset();
 		LOG(LogInfo) << "AndroidApps: " << component << " is a game now (" << listFile << ")";
 
-		addToLibrary(directory + "/" + fileName, app, image);
+		addToLibrary(directory + "/" + fileName, app);
 		return true;
 	}
 
@@ -567,13 +572,6 @@ namespace AndroidApps
 	{
 		if (!isMarkedGame(game))
 			return;
-
-		// (its icon is a copy that only this game used)
-		const std::string stem = Utils::FileSystem::getStem(game->getPath());
-		const std::string directory = Utils::FileSystem::getParent(game->getPath()) + "/images";
-		for (const std::string& file : Utils::FileSystem::getDirContent(directory))
-			if (Utils::FileSystem::getStem(file) == stem)
-				Utils::FileSystem::removeFile(file);
 
 		// (hidden or shown as a game, it stays so in the drawer)
 		const auto app = sByComponent.find(componentOfMarked(game));
