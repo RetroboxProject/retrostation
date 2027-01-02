@@ -1094,7 +1094,7 @@ void DetailedContainer::updateControls(FileData* file, bool isClearing, int move
 		else 
 			mPlayers.setValue(valueOrUnknown(file->getMetadata(MetaDataId::Players)));
 
-		mName.setValue(file->getMetadata(MetaDataId::Name));
+		mName.setValue(file->getSourceFileData()->getOwnName());
 		mTextFavorite.setText(file->getFavorite()?_("YES"):_("NO"));
 
 		if (file->getType() == GAME)

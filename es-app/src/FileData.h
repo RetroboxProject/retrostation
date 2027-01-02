@@ -87,6 +87,8 @@ public:
 #endif
 
 	virtual const std::string& getName();
+	// The same, whatever the setting of the file names says
+	const std::string& getOwnName();
 
 	inline FileType getType() const { return mType; }
 	

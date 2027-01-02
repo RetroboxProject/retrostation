@@ -234,7 +234,7 @@ bool FileData::isNamedByMetadata()
 
 std::string FileData::getCleanName()
 {
-	return Utils::String::removeParenthesis(isNamedByMetadata() ? getSourceFileData()->getMetadata().getName() : getDisplayName());
+	return Utils::String::removeParenthesis(isNamedByMetadata() ? getSourceFileData()->getOwnName() : getDisplayName());
 }
 
 std::string FileData::findLocalArt(const std::string& type, std::vector<std::string> exts)
@@ -397,6 +397,21 @@ const std::string& FileData::getName()
 {
 	if (mSystem != nullptr && mSystem->getShowFilenames())
 		return getDisplayName();
+
+	return getOwnName();
+}
+
+const std::string& FileData::getOwnName()
+{
+#ifdef __ANDROID__
+	// (a game that is an app is called as the app while it has no name but the one of its file, which is the package)
+	if (mMetadata.getName() == getDisplayName())
+	{
+		const std::string& label = AndroidApps::labelOf(this);
+		if (!label.empty())
+			return label;
+	}
+#endif
 
 	return mMetadata.getName();
 }

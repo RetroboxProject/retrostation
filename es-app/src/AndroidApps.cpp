@@ -47,9 +47,11 @@ namespace
 	std::set<std::string> sInstalled;              // the components that are there now
 	std::vector<FileData*> sList;                  // the entries of those, sorted by name
 
-	// The icon of each app, by its component. It is asked for from the threads that read the library too
+	// The icon and the name of each app, by its component. They are asked for from the threads that read the library too.
+	// A name is not taken out once it is there: what labelOf gave stays valid
 	std::map<std::string, std::string> sIconFiles;
-	std::mutex sIconFilesLock;
+	std::map<std::string, std::string> sLabels;
+	std::mutex sAppDataLock;
 
 	std::set<std::string> sForgotten; // the components whose pictures were taken away (once is enough)
 	std::set<std::string> sKnown; // the components of the last run that were installed: what is not there now is looked for
@@ -222,6 +224,12 @@ namespace AndroidApps
 			}
 
 			entry->setMetadata(MetaDataId::Name, app.label);
+			{
+				std::lock_guard<std::mutex> lock(sAppDataLock);
+				std::string& label = sLabels[app.component];
+				if (label != app.label)
+					label = app.label;
+			}
 
 			const std::string icon = iconFile(app.component, app.stamp);
 			if (!icon.empty())
@@ -229,7 +237,7 @@ namespace AndroidApps
 				entry->setMetadata(MetaDataId::Image, icon);
 				entry->setMetadata(MetaDataId::Thumbnail, icon);
 
-				std::lock_guard<std::mutex> lock(sIconFilesLock);
+				std::lock_guard<std::mutex> lock(sAppDataLock);
 				sIconFiles[app.component] = icon;
 			}
 
@@ -437,9 +445,22 @@ namespace AndroidApps
 		if (component.empty())
 			return "";
 
-		std::lock_guard<std::mutex> lock(sIconFilesLock);
+		std::lock_guard<std::mutex> lock(sAppDataLock);
 		const auto icon = sIconFiles.find(component);
 		return icon != sIconFiles.cend() ? icon->second : "";
+	}
+
+	const std::string& labelOf(const FileData* game)
+	{
+		static const std::string none;
+
+		const std::string component = componentOfMarked(game);
+		if (component.empty())
+			return none;
+
+		std::lock_guard<std::mutex> lock(sAppDataLock);
+		const auto label = sLabels.find(component);
+		return label != sLabels.cend() ? label->second : none;
 	}
 
 	std::set<std::string> markedComponents()

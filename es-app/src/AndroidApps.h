@@ -75,6 +75,9 @@ namespace AndroidApps
 	// or while the icon is not made. From any thread
 	std::string iconOf(const FileData* game);
 
+	// The name of that app, as Android says it. Empty when it is not one, or while the apps are not listed. From any thread
+	const std::string& labelOf(const FileData* game);
+
 	// The components of the apps that are games
 	std::set<std::string> markedComponents();
 
