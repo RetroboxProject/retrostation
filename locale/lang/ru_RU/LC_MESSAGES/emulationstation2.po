@@ -7226,9 +7226,3 @@ msgstr "КОНСОЛИ"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ:"
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr "ЗАПОЛНИ ЯДРО ИЛИ КОМАНДУ, НО НЕ ОБА"
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr "Ядро RetroArch запускается общей для всех командой"

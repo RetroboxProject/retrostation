@@ -6520,9 +6520,3 @@ msgstr "KONSOLE"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "NIE UDAŁO SIĘ ZAPISAĆ:"
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr "WYPEŁNIJ RDZEŃ ALBO POLECENIE, NIE OBA"
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr "Rdzeń RetroArch jest uruchamiany poleceniem wspólnym dla wszystkich"

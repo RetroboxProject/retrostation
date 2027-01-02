@@ -6392,9 +6392,3 @@ msgstr ""
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr ""
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr ""
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr ""

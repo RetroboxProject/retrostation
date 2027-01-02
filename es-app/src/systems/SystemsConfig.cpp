@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
+#include <iterator>
 #include <map>
 #include <sstream>
 
@@ -201,8 +202,7 @@ namespace
 			emulator.name = name;
 			emulator.label = childText(entry, "label");
 			emulator.command = childText(entry, "command");
-			if (emulator.command.empty()) // (a command of its own goes before the one of the cores)
-				emulator.core = childText(entry, "core");
+			emulator.core = childText(entry, "core");
 
 			if (emulator.label.empty())
 				emulator.label = name;
@@ -330,12 +330,13 @@ namespace SystemsConfig
 	std::vector<std::string> Emulator::alternatives() const
 	{
 		static const std::string SEPARATOR = ";;";
+		const std::string text = core.empty() ? command : withCore(command, core);
 
 		std::vector<std::string> found;
 		for (size_t from = 0, to = 0; to != std::string::npos; from = to + SEPARATOR.size())
 		{
-			to = command.find(SEPARATOR, from);
-			const std::string one = trim(command.substr(from, to == std::string::npos ? to : to - from));
+			to = text.find(SEPARATOR, from);
+			const std::string one = trim(text.substr(from, to == std::string::npos ? to : to - from));
 			if (!one.empty())
 				found.push_back(one);
 		}
@@ -391,7 +392,11 @@ namespace SystemsConfig
 
 			Emulator& emulator = read.emulators[name];
 			if (!emulator.core.empty())
-				emulator.command = withCore(read.libretro, emulator.core);
+			{
+				emulator.sharedCommand = read.libretro;
+				if (emulator.command.empty()) // (a command of its own goes before the shared one)
+					emulator.command = read.libretro;
+			}
 
 			known.emulators.push_back(emulator);
 		}
@@ -426,6 +431,12 @@ namespace SystemsConfig
 			std::ostringstream text;
 			doc.save(text, "\t");
 			return text.str() + "\n";
+		}
+
+		std::vector<std::string> words(const std::string& text)
+		{
+			std::istringstream stream(text);
+			return { std::istream_iterator<std::string>(stream), std::istream_iterator<std::string>() };
 		}
 
 		void set(pugi::xml_node parent, const char* name, const std::string& value)
@@ -476,7 +487,9 @@ namespace SystemsConfig
 		set(entry, "name", emulator.name);
 		set(entry, "label", emulator.label);
 		set(entry, "core", emulator.core);
-		if (emulator.core.empty())
+		// (the shared one is not written, so that what changes in it gets to this emulator too. Its lines are not
+		// compared: a text field can join them. Without a core it is its own, whatever it says)
+		if (emulator.core.empty() || words(emulator.command) != words(emulator.sharedCommand))
 			set(entry, "command", emulator.command);
 
 		return saved(doc);
@@ -526,7 +539,7 @@ namespace SystemsConfig
 
 		for (const Emulator& emulator : config.emulators)
 		{
-			add(emulator.name); add(emulator.label); add(emulator.command);
+			add(emulator.name); add(emulator.label); add(emulator.core); add(emulator.command);
 		}
 
 		char text[17] = {};

@@ -84,7 +84,8 @@ says only the name of its file, as RetroArch is started the same way with all of
 ```
 
 The command is the one of `<libretro>`, once at the top of `emulators.xml`, where `%CORE%` is that name. A drop-in can
-have a `<libretro>` too, to start RetroArch in another way, and a core with a `<command>` of its own uses that one.
+have a `<libretro>` too, to start RetroArch in another way. `<core>` is only what `%CORE%` is replaced with, so an
+emulator with a `<command>` of its own can use it too.
 
 `<command>` is a command of the shell tool `am` (`am start ...`): the page of an emulator says what to write,
 and it can be copied from there. What a command can use:

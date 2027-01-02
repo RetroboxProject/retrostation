@@ -9330,9 +9330,3 @@ msgstr ""
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr ""
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr ""
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr ""

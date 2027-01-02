@@ -21,9 +21,9 @@
 	                    what the emulator has open are left out, so that it goes on with it. Several commands separated by " ;; " are tried in order: the first one
 	                    whose app is installed is the one that starts. That is only for the builds of RetroArch and for
 	                    the activities of one app: any other package is an emulator of its own.
-	       <core>       instead of <command>, for a core of RetroArch: the name of its file
-	                    (<core>_libretro_android.so). It is started with the command of <libretro>, where
-	                    %CORE% is that name.
+	       <core>       what %CORE% is replaced with in the command: for a core of RetroArch, the name of its
+	                    file (<core>_libretro_android.so). With a core, <command> can be left out: the command
+	                    of <libretro> is then the one that starts it.
 	       <deleted>true</deleted>   takes it out (the consoles that only had it are left out too)
 
 	     Nothing runs inside the app: an emulator is an app of Android, and it is started and left alone.

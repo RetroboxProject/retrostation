@@ -6542,9 +6542,3 @@ msgstr "EZIN IZAN DA GORDE:"
 
 msgid "The target of the game of ScummVM is missing. It goes written in its file:"
 msgstr "ScummVM jokoaren helburua falta da. Fitxategian idazten da:"
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr "BETE NUKLEOA EDO KOMANDOA, EZ BIAK"
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr "RetroArch-en nukleo bat denek partekatzen duten komandoarekin abiarazten da"

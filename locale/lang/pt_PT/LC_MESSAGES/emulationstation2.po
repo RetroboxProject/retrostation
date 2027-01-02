@@ -6143,9 +6143,3 @@ msgstr "EMULADOR"
 
 msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
 msgstr "NÃO HÁ NENHUM EMULADOR PARA ESTE SISTEMA NO ANDROID"
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr "PREENCHE O CORE OU O COMANDO, NÃO OS DOIS"
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr "Um core do RetroArch é iniciado com o comando comum a todos"

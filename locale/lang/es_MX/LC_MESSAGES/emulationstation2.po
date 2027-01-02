@@ -6078,9 +6078,3 @@ msgstr ""
 
 msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
 msgstr ""
-
-msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
-msgstr ""
-
-msgid "A core of RetroArch is started with the command of all of them"
-msgstr ""

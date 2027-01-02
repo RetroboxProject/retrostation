@@ -126,7 +126,17 @@ namespace
 
 		const std::string other = "<libretro><command>start c/%CORE%.so</command></libretro>";
 		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("one.xml", written, 1), layer("retroarch.xml", other, 1) }, config, error);
-		check(config.findEmulator("one_libretro")->command == "start c/one.so", "a drop-in can change the command of all of them");
+		check(config.findEmulator("one_libretro")->alternatives() == std::vector<std::string>{ "start c/one.so" }, "a drop-in can change the command of all of them");
+
+		// (the core is only what %CORE% says: a command of its own can use it, and stays without it too)
+		SystemsConfig::Emulator own = *config.findEmulator("one_libretro");
+		own.command = "start mine/%CORE%.so";
+		SystemsConfig::load({}, { layer("emulators.xml", stock, 0), layer("one.xml", SystemsConfig::toXml(own), 1) }, config, error);
+		check(config.findEmulator("one_libretro")->alternatives() == std::vector<std::string>{ "start mine/one.so" }, "a command of its own uses the core");
+
+		own = *config.findEmulator("own_libretro");
+		own.core.clear();
+		check(SystemsConfig::toXml(own).find("<command>start mine</command>") != std::string::npos, "without a core the command is written");
 	}
 
 	// What an app is installed from: it is of its package, and a drop-in can change it

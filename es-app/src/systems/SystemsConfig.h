@@ -31,7 +31,7 @@ namespace SystemsConfig
 		std::string name;            // the operational name (snes9x_libretro, dolphin, ppsspp...)
 		std::string label;           // what is shown ("RetroArch (snes9x)"), the name when empty
 
-		// The core of RetroArch that it is, if it is one: it is started with the command of <libretro>
+		// What %CORE% is replaced with in the command (the name of a core of RetroArch, for one)
 		std::string core;
 
 		// What starts it, with the words of `am start`: %ROM% (the path of the game), %ROMURI% (its address
@@ -39,6 +39,9 @@ namespace SystemsConfig
 		// (the folder of the console) are replaced when a game is started. Several commands separated by
 		// ";;" are tried in order.
 		std::string command;
+
+		// The command of <libretro>: the one of an emulator that has a core and no command of its own
+		std::string sharedCommand;
 
 		// The commands that are tried in order, each one whole
 		std::vector<std::string> alternatives() const;

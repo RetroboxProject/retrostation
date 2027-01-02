@@ -297,14 +297,12 @@ namespace
 			addInputTextRow(_("LABEL"), mEmulator.label, false, nullptr,
 				[this](const std::string& value) { mEmulator.label = value; });
 
-			// (a core of RetroArch is only its name: the command is the one of all of them)
-			if (mIsNew || !mEmulator.core.empty())
-				addInputTextRow(Utils::String::toUpper(_("Core")), mEmulator.core, false, nullptr,
-					[this](const std::string& value) { mEmulator.core = value; });
+			// (the core is what %CORE% says in the command: an empty command with a core is the one of RetroArch)
+			addInputTextRow(Utils::String::toUpper(_("Core")), mEmulator.core, false, nullptr,
+				[this](const std::string& value) { mEmulator.core = value; });
 
-			if (mEmulator.core.empty())
-				addInputTextRow(_("COMMAND"), mEmulator.command, false, nullptr,
-					[this](const std::string& value) { mEmulator.command = value; });
+			addInputTextRow(_("COMMAND"), mEmulator.command, false, nullptr,
+				[this](const std::string& value) { mEmulator.command = value; });
 
 			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
 			mMenu.addButton(_("CANCEL"), _("CANCEL"), [this] { delete this; });
@@ -352,10 +350,9 @@ namespace
 				return;
 			}
 
-			// (a new one has both fields: the command of one that has a core is not used, it would be lost)
-			if (mIsNew && !mEmulator.command.empty() && !mEmulator.core.empty())
+			if (mEmulator.core.empty() && mEmulator.command.find("%CORE%") != std::string::npos)
 			{
-				nothingSaid(mWindow, _("FILL IN THE CORE OR THE COMMAND, NOT BOTH") + std::string("\n\n") + _("A core of RetroArch is started with the command of all of them"));
+				nothingSaid(mWindow, _("CORE IS MISSING") + std::string(" (%CORE%)"));
 				return;
 			}
 
