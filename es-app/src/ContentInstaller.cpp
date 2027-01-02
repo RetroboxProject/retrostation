@@ -4,8 +4,9 @@
 #include "utils/StringUtil.h"
 #include "ApiSystem.h"
 #include "LocaleES.h"
-#ifdef __ANDROID__
+#include "guis/GuiMenu.h"
 #include "guis/GuiMsgBox.h"
+#ifdef __ANDROID__
 #include "platform/android/AndroidBridge.h"
 #endif
 
@@ -111,6 +112,7 @@ void ContentInstaller::updateNotificationComponentContent(const std::string info
 void ContentInstaller::threadUpdate()
 {
 	mCurrent = 0;
+	bool games = false; // (the packages of the store are games, mostly)
 
 	// Wait for an event to say there is something in the queue
 	std::unique_lock<std::mutex> lock(mLock);
@@ -270,14 +272,26 @@ void ContentInstaller::threadUpdate()
 		}
 #endif
 
+		games |= success && (data.first == ContentType::CONTENT_STORE_INSTALL || data.first == ContentType::CONTENT_STORE_UNINSTALL);
 		OnContentInstalled(data.first, data.second, success);
 
 		lock.lock();
 		mProcessingQueue.remove(data);
 	}
 
+	Window* window = mWindow;
 	delete this;
 	mInstance = nullptr;
+	lock.unlock();
+
+	// (they are not in the lists until these are read again, which is not done while the person is at something else)
+	if (games)
+		window->postToUiThread([window]
+		{
+			window->pushGui(new GuiMsgBox(window, _("UPDATE GAMELISTS TO APPLY CHANGES."),
+				_("UPDATE GAMELISTS"), [window] { GuiMenu::updateGameLists(window, false); },
+				_("CANCEL"), nullptr));
+		});
 }
 
 void ContentInstaller::OnContentInstalled(int contentType, std::string contentName, bool success)

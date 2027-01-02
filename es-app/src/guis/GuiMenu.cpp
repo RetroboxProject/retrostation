@@ -450,7 +450,7 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 
 	if (!confirm)
 	{
-		ViewController::reloadAllGames(window, true, true);
+		ViewController::reloadAllGames(window, true, true, true);
 		return;
 	}
 
