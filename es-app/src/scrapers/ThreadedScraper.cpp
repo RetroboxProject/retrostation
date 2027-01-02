@@ -326,19 +326,16 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 	if (!thread.getDoubts().empty())
 		mQuestions->push_back({ search, thread.getDoubts() });
 
-	// Nothing was found: remember that the game was looked for
-	if (!thread.wasFound())
+	// Saved at once, also when nothing was found: the date keeps the game from being searched again,
+	// and the app may be killed before the gamelists are written (Android)
+	const bool found = thread.wasFound();
+	mWindow->postToUiThread([game, result, providers, found]()
 	{
-		for (const auto& provider : providers)
-			game->getMetadata().setScrapeDate(provider);
-
-		return;
-	}
-
-	mWindow->postToUiThread([game, result, providers]()
-	{
-		LOG(LogDebug) << "ThreadedScraper::importScrappedMetadata";
-		result.importInto(game);
+		if (found)
+		{
+			LOG(LogDebug) << "ThreadedScraper::importScrappedMetadata";
+			result.importInto(game);
+		}
 
 		for (const auto& provider : providers)
 			game->getMetadata().setScrapeDate(provider);
@@ -347,8 +344,11 @@ void ThreadedScraper::acceptResult(ScraperThread& thread)
 		saveToGamelistRecovery(game);
 
 		// (Home and the apps draw the pictures of the games)
-		HomeView::invalidate(false);
-		AppsView::invalidate();
+		if (found)
+		{
+			HomeView::invalidate(false);
+			AppsView::invalidate();
+		}
 	});
 
 	LOG(LogDebug) << "ThreadedScraper::acceptResult <<";
