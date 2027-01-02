@@ -71,7 +71,7 @@ public:
 
 	// While a session is active the game lists must not be rebuilt: the reload is kept and
 	// done when the session ends. Returns true when it was kept.
-	static bool deferReload(Window* window, bool deleteCurrentGui, bool doCallExternalTriggers, bool updateGameLists);
+	static bool deferReload(Window* window, bool doCallExternalTriggers, bool updateGameLists);
 
 	// While ES is not in front of a running game, the presses of its inputs are dropped
 	// (releases still go through, so nothing stays held).

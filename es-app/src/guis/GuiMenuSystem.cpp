@@ -584,7 +584,7 @@ void GuiMenu::addDeveloperToolSettings(GuiSettings* s)
 			Utils::FileSystem::deleteDirectoryFiles(Utils::FileSystem::getTempPath());
 			Utils::FileSystem::deleteDirectoryFiles(Utils::FileSystem::getPdfTempPath());
 
-			ViewController::reloadAllGames(mWindow, false);
+			ViewController::reloadAllGames(mWindow);
 		});
 }
 
@@ -765,7 +765,7 @@ void GuiMenu::openDeveloperSettings()
 			askForReboot(window);
 
 		if (s->getVariable("reloadGames"))
-			ViewController::reloadAllGames(window, false);
+			ViewController::reloadAllGames(window);
 		else if (s->getVariable("reloadAll"))
 		{
 			ViewController::get()->reloadAll(window);
@@ -2038,7 +2038,7 @@ void GuiMenu::openUnmountDriveSettings()
                                         return;
                                     }
                                     Scripting::fireEvent("update-gamelists");
-                                    ViewController::reloadAllGames(window, true, true);
+                                    ViewController::reloadAllGames(window, true);
                                 }
 							}));
 						} else {

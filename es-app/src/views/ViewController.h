@@ -192,7 +192,12 @@ public:
 	SystemData* getSelectedSystem();
 	ViewMode getViewMode();
 
-	static void reloadAllGames(Window* window, bool deleteCurrentGui = false, bool doCallExternalTriggers = false, bool updateGameLists = false);
+	// Every list and view is made again and every menu is closed, on the next frame: nothing of a menu is running then, so
+	// all of them can be freed. `then` is what goes after it
+	static void reloadAllGames(Window* window, bool doCallExternalTriggers = false, bool updateGameLists = false,
+		const std::function<void()>& then = nullptr);
+	// The same, here and now: only for a posted function, never from inside a menu
+	static void reloadAllGamesNow(Window* window, bool doCallExternalTriggers = false, bool updateGameLists = false);
 	static void languageChanged(Window* window); // the setting, or the language of the system, may be another one
 
 	// Home mode (see GameSession): the game that ran behind ES is over and its end has been handled

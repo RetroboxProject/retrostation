@@ -191,11 +191,6 @@ namespace
 	}
 #endif
 
-	void reloadLibrary(Window* window)
-	{
-		window->postToUiThread([window]() { ViewController::reloadAllGames(window, false); });
-	}
-
 	// Last step: the folder is the one to use
 	void apply(Window* window, const std::string& folder, const std::function<void()>& onChosen)
 	{
@@ -217,7 +212,7 @@ namespace
 		const std::string text = _("THE FOLDER OF THE ROMS WILL BE:") + "\n" + folder + "\n\n" +
 			_("The list of systems (es_systems.cfg) will be generated again and the games loaded. Continue?");
 
-		window->pushGui(new GuiMsgBox(window, text, _("YES"), [window, folder] { apply(window, folder, [window] { reloadLibrary(window); }); }, _("NO"), nullptr));
+		window->pushGui(new GuiMsgBox(window, text, _("YES"), [window, folder] { apply(window, folder, [window] { ViewController::reloadAllGames(window); }); }, _("NO"), nullptr));
 	}
 }
 

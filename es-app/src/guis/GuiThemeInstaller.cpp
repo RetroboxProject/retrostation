@@ -37,7 +37,7 @@ void GuiThemeInstaller::OnContentInstalled(int contentType, std::string contentN
 			window->postToUiThread([window]
 			{
 				GuiSettings::closeAll(window);
-				ViewController::get()->reloadAllGames(window);
+				ViewController::reloadAllGames(window);
 			});
 			break;
 		}

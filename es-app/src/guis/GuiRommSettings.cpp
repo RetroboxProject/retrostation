@@ -71,11 +71,11 @@ bool GuiRommSettings::onIntegrationToggled(Window* window)
 	if (config.isUsable())
 		RommSync::requestSync(false);
 
-	// RomM games appear or disappear : reload the game lists (this also closes the menus)
+	// RomM games appear or disappear : the game lists are loaded again (which also closes the menus)
 	if (hasLibrarySnapshot(config) == RommCatalog::isActive())
 		return false;
 
-	ViewController::reloadAllGames(window, false);
+	ViewController::reloadAllGames(window);
 	return true;
 }
 
@@ -139,7 +139,7 @@ GuiRommSettings::GuiRommSettings(Window* window) : GuiSettings(window, _("ROMM")
 			Window* window = mWindow;
 			close(); // saves the switches
 			RommSync::clearPendingChanges();
-			window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+			ViewController::reloadAllGames(window);
 		});
 		addEntry(_("SYSTEMS"), true, [this] { openSystems(); });
 		addEntry(_("COLLECTIONS"), true, [this] { openCollections(); });
@@ -190,7 +190,7 @@ GuiRommSettings::GuiRommSettings(Window* window) : GuiSettings(window, _("ROMM")
 		if (hasSnapshot != RommCatalog::isActive())
 		{
 			Window* window = mWindow;
-			window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+			ViewController::reloadAllGames(window);
 		}
 	});
 }
@@ -240,7 +240,7 @@ void GuiRommSettings::openLibraryManagement()
 			if (RommConfig::load().isUsable())
 				RommSync::requestSync(false); // fetches the chosen media
 
-			window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+			ViewController::reloadAllGames(window);
 		});
 	}
 
@@ -248,7 +248,7 @@ void GuiRommSettings::openLibraryManagement()
 	// romm.favorites : OFF when absent. Applied when the game lists load.
 	gui->addSwitch(_("SYNC FAVORITES"), _("Games in your RomM favorites are Batocera favorites."), CONF_FAVORITES, false, [window]
 	{
-		window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+		ViewController::reloadAllGames(window);
 	});
 
 	// romm.playsessions : OFF when absent. Needs the roms.user.write scope (granted at pairing).
@@ -326,7 +326,7 @@ void GuiRommSettings::openLibraryManagement()
 					if (result.files > 0)
 					{
 						RommSync::clearPendingChanges();
-						window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+						ViewController::reloadAllGames(window);
 					}
 				}));
 			}));
@@ -532,7 +532,7 @@ void GuiRommSettings::openSystems()
 
 		saveHiddenSystems(hidden);
 		RommSync::clearPendingChanges();
-		window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+		ViewController::reloadAllGames(window);
 	});
 
 	window->pushGui(gui);
@@ -854,7 +854,7 @@ void GuiRommSettings::openCollections()
 			return;
 
 		saveSelectedCollections(selected);
-		window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+		ViewController::reloadAllGames(window);
 	});
 
 	window->pushGui(gui);
@@ -920,7 +920,7 @@ void GuiRommSettings::switchServer()
 		{
 			window->postToUiThread([window]
 			{
-				ViewController::reloadAllGames(window, true);
+				ViewController::reloadAllGamesNow(window);
 
 				auto settings = new GuiRommSettings(window);
 				window->pushGui(settings);

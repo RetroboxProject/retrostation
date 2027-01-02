@@ -16,7 +16,7 @@ public:
 	static void open(Window* window);
 
 	// SYSTEM SETTINGS > ENABLE ROMM INTEGRATION changed (UI thread)
-	static bool onIntegrationToggled(Window* window); // true when the games were loaded again, which closes the menus
+	static bool onIntegrationToggled(Window* window); // true when the games are loaded again, which closes the menus
 
 private:
 	Romm::RommConfig currentConfig();   // saved credentials + values being edited

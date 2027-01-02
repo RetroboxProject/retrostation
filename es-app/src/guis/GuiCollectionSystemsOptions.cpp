@@ -328,7 +328,7 @@ void GuiCollectionSystemsOptions::initializeMenu()
 	onFinalize([this]
 	{
 		if (getVariable("reloadSystems"))
-			ViewController::reloadAllGames(mWindow, false);
+			ViewController::reloadAllGames(mWindow);
 		else if (getVariable("reloadAll"))
 		{			
 			Settings::getInstance()->saveFile();

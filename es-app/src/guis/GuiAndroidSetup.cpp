@@ -158,7 +158,7 @@ namespace
 				Settings::getInstance()->saveFile();
 				GuiAndroidSetup::useDataFolder(folder);
 				if (!atStart) // (nothing is loaded yet then)
-					window->postToUiThread([window] { ViewController::reloadAllGames(window, true); });
+					ViewController::reloadAllGames(window);
 			}));
 	}
 

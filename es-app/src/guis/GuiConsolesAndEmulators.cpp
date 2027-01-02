@@ -377,7 +377,7 @@ GuiConsolesAndEmulators::GuiConsolesAndEmulators(Window* window)
 	onFinalize([this, window]
 	{
 		if (mChanged)
-			window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+			ViewController::reloadAllGames(window);
 	});
 
 	loadList();

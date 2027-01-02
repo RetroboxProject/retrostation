@@ -113,7 +113,7 @@ void Library::whenReady(Window* window, const std::function<void()>& then)
 			if (sPending)
 			{
 				sPending = false;
-				ViewController::reloadAllGames(window, false); // (it shows the picture with the bar while it reads)
+				ViewController::reloadAllGamesNow(window); // (it shows the picture with the bar while it reads)
 			}
 
 			then();

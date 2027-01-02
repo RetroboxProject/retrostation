@@ -215,7 +215,7 @@ void GuiRommBatchDownload::update(int deltaTime)
 	window->pushGui(new GuiMsgBox(window, text, _("OK"), [window, downloaded]
 	{
 		if (downloaded > 0)
-			window->postToUiThread([window] { ViewController::reloadAllGames(window, false); });
+			ViewController::reloadAllGames(window);
 	}));
 }
 

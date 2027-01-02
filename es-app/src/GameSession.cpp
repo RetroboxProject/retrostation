@@ -80,7 +80,6 @@ namespace
 	{
 		bool pending = false;
 		Window* window = nullptr;
-		bool deleteCurrentGui = false;
 		bool doCallExternalTriggers = false;
 		bool updateGameLists = false;
 	};
@@ -397,7 +396,7 @@ namespace
 		{
 			const PendingReload reload = sPending;
 			sPending = PendingReload();
-			ViewController::reloadAllGames(reload.window, reload.deleteCurrentGui, reload.doCallExternalTriggers, reload.updateGameLists);
+			ViewController::reloadAllGamesNow(reload.window, reload.doCallExternalTriggers, reload.updateGameLists);
 		}
 
 		if (then)
@@ -537,14 +536,13 @@ bool GameSession::start(Data&& data, const Utils::Platform::ProcessStartInfo& pr
 	return true;
 }
 
-bool GameSession::deferReload(Window* window, bool deleteCurrentGui, bool doCallExternalTriggers, bool updateGameLists)
+bool GameSession::deferReload(Window* window, bool doCallExternalTriggers, bool updateGameLists)
 {
 	if (!sCurrent)
 		return false;
 
 	sPending.pending = true;
 	sPending.window = window;
-	sPending.deleteCurrentGui |= deleteCurrentGui;
 	sPending.doCallExternalTriggers |= doCallExternalTriggers;
 	sPending.updateGameLists |= updateGameLists;
 
@@ -978,7 +976,7 @@ bool GameSession::isActive() { return false; }
 bool GameSession::isProcessSession() { return false; }
 bool GameSession::isRunningGame(FileData*) { return false; }
 bool GameSession::start(Data&&, const Utils::Platform::ProcessStartInfo&) { return false; }
-bool GameSession::deferReload(Window*, bool, bool, bool) { return false; }
+bool GameSession::deferReload(Window*, bool, bool) { return false; }
 bool GameSession::dropsInputWhileAway(const SDL_Event&) { return false; }
 GameSession::HotkeyShortcut GameSession::hotkeyShortcut(const SDL_Event&) { return HotkeyShortcut::None; }
 void GameSession::closeGame(Window*) {}

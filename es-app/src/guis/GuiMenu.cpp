@@ -402,7 +402,7 @@ void GuiMenu::openAccountsSettings(Window* window, bool onRomm)
 		window->postToUiThread([window, s]
 		{
 			if (GuiRommSettings::onIntegrationToggled(window))
-				return; // (the games were loaded again, which closed the menus)
+				return; // (the games are loaded again, which closes the menus)
 
 			delete s;
 			openAccountsSettings(window, true);
@@ -450,18 +450,19 @@ void GuiMenu::updateGameLists(Window* window, bool confirm)
 
 	if (!confirm)
 	{
-		ViewController::reloadAllGames(window, true, true, true);
+		ViewController::reloadAllGames(window, true, true);
 		return;
 	}
 
 	window->pushGui(new GuiMsgBox(window, _("Really update gamelists?"), _("YES"), [window]
 		{
 			Scripting::fireEvent("update-gamelists");
-			ViewController::reloadAllGames(window, true, true, true);
-
-			// Back in the page this was asked for from (with a game running, it did not go: the lists wait)
-			if (!GameSession::isProcessSession())
-				ViewController::get()->openMenu()->openGamesSettings();
+			ViewController::reloadAllGames(window, true, true, []
+			{
+				// Back in the page this was asked for from (with a game running, it did not go: the lists wait)
+				if (!GameSession::isProcessSession())
+					ViewController::get()->openMenu()->openGamesSettings();
+			});
 		},
 		_("NO"), nullptr));
 }

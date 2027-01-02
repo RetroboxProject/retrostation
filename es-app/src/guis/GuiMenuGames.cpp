@@ -700,7 +700,7 @@ void GuiMenu::openGamesMaintenance()
 
 					mWindow->closeSplashScreen();
 
-					ViewController::reloadAllGames(mWindow, false);
+					ViewController::reloadAllGames(mWindow);
 				}, _("NO"), nullptr));
 		});
 
@@ -708,7 +708,7 @@ void GuiMenu::openGamesMaintenance()
 	{
 		Settings::getInstance()->clearStrings("", ".HiddenExt");
 		Settings::getInstance()->saveFile();
-		ViewController::reloadAllGames(mWindow, false);
+		ViewController::reloadAllGames(mWindow);
 	});
 
 	s->addEntry(_("REDETECT ALL GAMES' LANG/REGION"), false, [this]

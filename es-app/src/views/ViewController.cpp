@@ -747,8 +747,7 @@ void ViewController::goToStartLibrary(bool forceImmediate)
 
 void ViewController::ReloadAndGoToStart()
 {
-	ViewController::reloadAllGames(mWindow, true);
-	ViewController::get()->goToStart(true);
+	ViewController::reloadAllGames(mWindow, false, false, [] { ViewController::get()->goToStart(true); });
 }
 
 int ViewController::getSystemId(SystemData* system)
@@ -1208,7 +1207,7 @@ void ViewController::finishLaunchTransition(FileData* game, bool reloadGames, La
 	{
 		GuiComponent::isLaunchTransitionRunning = false;
 		Window* window = mWindow;
-		window->postToUiThread([window]() { reloadAllGames(window, false); });
+		reloadAllGames(window);
 		return;
 	}
 
@@ -1531,7 +1530,7 @@ void ViewController::launch(FileData* game, LaunchGameOptions options, Vector3f 
 				// until the game takes the focus (or lifts after a while if it does not) and the end
 				// of the launch is handled by onGameSessionFinished.
 				if (reloadGames)
-					GameSession::deferReload(mWindow, false, false, false);
+					GameSession::deferReload(mWindow, false, false);
 
 				// the lists show which game runs
 				onFileChanged(game, FILE_SORTED);
@@ -2495,13 +2494,23 @@ void ViewController::onScreenSaverDeactivate()
 		mCurrentView->onScreenSaverDeactivate();
 }
 
-void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool doCallExternalTriggers, bool updateGameLists)
+void ViewController::reloadAllGames(Window* window, bool doCallExternalTriggers, bool updateGameLists, const std::function<void()>& then)
+{
+	window->postToUiThread([window, doCallExternalTriggers, updateGameLists, then]
+	{
+		reloadAllGamesNow(window, doCallExternalTriggers, updateGameLists);
+		if (then)
+			then();
+	});
+}
+
+void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTriggers, bool updateGameLists)
 {
 	if (sInstance == nullptr)
 		return;
 
 	// The running game belongs to the lists that are about to be rebuilt: wait for it to end
-	if (GameSession::deferReload(window, deleteCurrentGui, doCallExternalTriggers, updateGameLists))
+	if (GameSession::deferReload(window, doCallExternalTriggers, updateGameLists))
 		return;
 
 	bool parseGamelistOnly = Settings::ParseGamelistOnly();
@@ -2534,13 +2543,6 @@ void ViewController::reloadAllGames(Window* window, bool deleteCurrentGui, bool 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
 	Library::cancel(window);
-
-	if (!deleteCurrentGui)
-	{
-		GuiComponent* topGui = window->peekGui();
-		if (topGui != nullptr)
-			window->removeGui(topGui);
-	}
 
 	GuiComponent *gui;
 	while ((gui = window->peekGui()) != NULL)
@@ -2604,7 +2606,7 @@ void ViewController::languageChanged(Window* window)
 
 	FileSorts::reset();
 	MetaDataList::initMetadata();
-	window->postToUiThread([window] { reloadAllGames(window, true); });
+	reloadAllGames(window);
 }
 
 void ViewController::setActiveView(std::shared_ptr<GuiComponent> view)

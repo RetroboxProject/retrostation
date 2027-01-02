@@ -739,7 +739,7 @@ void GuiMenu::openThemeConfiguration(Window* mWindow, GuiComponent* s, std::shar
 		{
 			if (themeconfig->getVariable("forceReloadGames"))
 			{
-				ViewController::reloadAllGames(window, false);
+				ViewController::reloadAllGames(window);
 			}
 			else if (systemTheme.empty())
 			{
