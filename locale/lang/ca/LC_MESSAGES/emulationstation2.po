@@ -6002,9 +6002,6 @@ msgstr "CONSOLA NOVA"
 msgid "NEW EMULATOR"
 msgstr "EMULADOR NOU"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "LA CARPETA DELS JOCS"
-
 msgid "MANUFACTURER"
 msgstr "FABRICANT"
 
@@ -6023,12 +6020,6 @@ msgstr "NOM A MOSTRAR"
 msgid "COMMAND"
 msgstr "COMANDA"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "FALTA LA CARPETA DELS JOCS"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "NO HI HA CAP EMULADOR ANOMENAT"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "UNA CONSOLA NECESSITA COM A MÍNIM UN EMULADOR"
 
@@ -6040,9 +6031,6 @@ msgstr "FALTA EL NOM"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "FALTA LA COMANDA"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "És el que l'arrenca, amb les paraules de am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "NO S'HA POGUT DESAR:"
@@ -6173,3 +6161,27 @@ msgstr "FITXERS DE MITJANS AL COSTAT DELS JOCS QUE S'ESBORRARAN:"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "FITXERS DE MITJANS DE LA CARPETA DEL FRONTEND QUE S'ESBORRARAN:"
+
+msgid "CONSOLE TYPE"
+msgstr "TIPUS DE CONSOLA"
+
+msgid "GAMES FOLDER"
+msgstr "CARPETA DELS JOCS"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "FALTA LA CARPETA DELS JOCS"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Escriu el que am start necessita per obrir l'emulador"
+
+msgid "EMULATOR"
+msgstr "EMULADOR"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "NO HI HA CAP EMULADOR PER A AQUEST SISTEMA A ANDROID"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "OMPLE EL NUCLI O LA COMANDA, NO TOTS DOS"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Un nucli de RetroArch s'arrenca amb la comanda comuna a tots"

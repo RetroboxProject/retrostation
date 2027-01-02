@@ -5842,9 +5842,6 @@ msgstr "NEW CONSOLE"
 msgid "NEW EMULATOR"
 msgstr "NEW EMULATOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "THE FOLDER OF THE GAMES"
-
 msgid "MANUFACTURER"
 msgstr "MANUFACTURER"
 
@@ -5863,12 +5860,6 @@ msgstr "LABEL"
 msgid "COMMAND"
 msgstr "COMMAND"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "THE FOLDER OF THE GAMES IS MISSING"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "THERE IS NO EMULATOR CALLED"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 
@@ -5880,9 +5871,6 @@ msgstr "THE NAME IS MISSING"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "THE COMMAND IS MISSING"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "It is what starts it, with the words of am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "IT COULD NOT BE SAVED:"
@@ -6002,4 +5990,31 @@ msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
 msgstr ""
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr ""
+
+msgid "CONSOLE TYPE"
+msgstr ""
+
+msgid "GAMES FOLDER"
+msgstr ""
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr ""
+
+msgid "Write what am start needs to open the emulator"
+msgstr ""
+
+msgid "EMULATOR"
+msgstr ""
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr ""
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr ""
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr ""
+
+msgid "A core of RetroArch is started with the command of all of them"
 msgstr ""

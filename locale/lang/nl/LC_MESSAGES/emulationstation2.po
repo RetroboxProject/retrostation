@@ -5984,9 +5984,6 @@ msgstr "NIEUWE CONSOLE"
 msgid "NEW EMULATOR"
 msgstr "NIEUWE EMULATOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "DE MAP VAN DE SPELLEN"
-
 msgid "MANUFACTURER"
 msgstr "FABRIKANT"
 
@@ -6005,12 +6002,6 @@ msgstr "WEERGAVENAAM"
 msgid "COMMAND"
 msgstr "COMMANDO"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "DE MAP VAN DE SPELLEN ONTBREEKT"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "ER IS GEEN EMULATOR MET DE NAAM"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "EEN CONSOLE HEEFT MINSTENS ÉÉN EMULATOR NODIG"
 
@@ -6022,9 +6013,6 @@ msgstr "DE NAAM ONTBREEKT"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "HET COMMANDO ONTBREEKT"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "Het is wat hem start, met de woorden van am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "HET KON NIET WORDEN OPGESLAGEN:"
@@ -6155,3 +6143,27 @@ msgstr "MEDIABESTANDEN NAAST DE SPELLEN DIE WORDEN VERWIJDERD:"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "MEDIABESTANDEN IN DE FRONTEND-MAP DIE WORDEN VERWIJDERD:"
+
+msgid "CONSOLE TYPE"
+msgstr "TYPE CONSOLE"
+
+msgid "GAMES FOLDER"
+msgstr "SPELLENMAP"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "DE SPELLENMAP ONTBREEKT"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Schrijf wat am start nodig heeft om de emulator te openen"
+
+msgid "EMULATOR"
+msgstr "EMULATOR"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "ER IS GEEN EMULATOR VOOR DIT SYSTEEM OP ANDROID"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "VUL DE CORE OF HET COMMANDO IN, NIET BEIDE"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Een core van RetroArch wordt gestart met het commando dat voor alle cores geldt"

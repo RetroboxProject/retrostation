@@ -59,7 +59,10 @@ namespace
 	{
 	public:
 		DefaultEmulatorList(Window* window, const std::function<void()>& refresh)
-			: OptionListComponent<std::string>(window, _("DEFAULT EMULATOR"), false), mRefresh(refresh) { }
+			: OptionListComponent<std::string>(window, _("DEFAULT EMULATOR"), false), mRefresh(refresh)
+		{
+			setKeepCase();
+		}
 
 		bool accept() override
 		{
@@ -79,6 +82,13 @@ namespace
 	private:
 		std::function<void()> mRefresh;
 	};
+
+	// What an emulator is called on the screen (its name is only what the files call it)
+	std::string labelOf(const std::string& name)
+	{
+		const SystemsConfig::Emulator* emulator = SystemsConfigFiles::config().findEmulator(name);
+		return emulator == nullptr || emulator->label.empty() ? name : emulator->label;
+	}
 
 	void nothingSaid(Window* window, const std::string& text)
 	{
@@ -106,7 +116,7 @@ namespace
 
 			// (the name of a console of the app is the folder of its games: it cannot be changed, it would be another one)
 			if (mIsNew)
-				addInputTextRow(_("THE FOLDER OF THE GAMES"), mConsole.name, false, nullptr,
+				addInputTextRow(_("GAMES FOLDER"), mConsole.name, false, nullptr,
 					[this](const std::string& value) { mConsole.name = value; });
 
 			addInputTextRow(_("NAME"), mConsole.fullName, false, nullptr,
@@ -118,7 +128,7 @@ namespace
 			addInputTextRow(_("YEAR"), mConsole.release > 0 ? std::to_string(mConsole.release) : "", false, nullptr,
 				[this](const std::string& value) { mConsole.release = atoi(value.c_str()); });
 
-			addInputTextRow(_("TYPE"), mConsole.type, false, nullptr,
+			addInputTextRow(_("CONSOLE TYPE"), mConsole.type, false, nullptr,
 				[this](const std::string& value) { mConsole.type = value; });
 
 			addInputTextRow(_("EXTENSIONS"), joined(mConsole.extensions), false, nullptr,
@@ -133,10 +143,11 @@ namespace
 			// (the emulators that the console offers are the ones marked in this list, and the default one is chosen
 			// from those: it goes first, and it is filled again from them when it is used)
 			mEmulators = std::make_shared<OptionListComponent<std::string>>(mWindow, _("EMULATORS"), true, true);
+			mEmulators->setKeepCase();
 			for (const SystemsConfig::Emulator& emulator : SystemsConfigFiles::config().emulators)
 			{
 				const bool marked = std::find(mConsole.emulators.cbegin(), mConsole.emulators.cend(), emulator.name) != mConsole.emulators.cend();
-				mEmulators->add(emulator.name, emulator.name, marked);
+				mEmulators->add(labelOf(emulator.name), emulator.name, marked);
 			}
 
 			mOffered = mConsole.emulators;
@@ -148,10 +159,10 @@ namespace
 			addWithLabel(_("EMULATORS"), mEmulators);
 
 			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
-			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });
+			mMenu.addButton(_("CANCEL"), _("CANCEL"), [this] { delete this; });
 
 			if (!mIsNew)
-				mMenu.addButton(_("DELETE"), _("delete"), [this] { takeOut(); });
+				mMenu.addButton(_("DELETE"), _("DELETE"), [this] { takeOut(); });
 		}
 
 		bool input(InputConfig* config, Input input) override
@@ -196,7 +207,7 @@ namespace
 
 			mDefault->clear();
 			for (const std::string& name : offered)
-				mDefault->add(name, name, name == wanted);
+				mDefault->add(labelOf(name), name, name == wanted);
 
 			if (!mDefault->hasSelection() && !offered.empty())
 				mDefault->selectFirstItem();
@@ -209,7 +220,7 @@ namespace
 			// (it is read when it is saved: a console that names an emulator that is not there does nothing)
 			if (mConsole.name.empty())
 			{
-				nothingSaid(mWindow, _("THE FOLDER OF THE GAMES IS MISSING"));
+				nothingSaid(mWindow, _("THE GAMES FOLDER IS MISSING"));
 				return;
 			}
 
@@ -296,10 +307,10 @@ namespace
 					[this](const std::string& value) { mEmulator.command = value; });
 
 			mMenu.addButton(_("ACCEPT"), _("accept"), [this] { saveEntry(); });
-			mMenu.addButton(_("CANCEL"), _("cancel"), [this] { delete this; });
+			mMenu.addButton(_("CANCEL"), _("CANCEL"), [this] { delete this; });
 
 			if (!mIsNew)
-				mMenu.addButton(_("DELETE"), _("delete"), [this] { takeOut(); });
+				mMenu.addButton(_("DELETE"), _("DELETE"), [this] { takeOut(); });
 		}
 
 		bool input(InputConfig* config, Input input) override
@@ -337,7 +348,7 @@ namespace
 
 			if (mEmulator.command.empty() && mEmulator.core.empty())
 			{
-				nothingSaid(mWindow, _("THE COMMAND IS MISSING") + std::string("\n\n") + _("It is what starts it, with the words of am start"));
+				nothingSaid(mWindow, _("THE COMMAND IS MISSING") + std::string("\n\n") + _("Write what am start needs to open the emulator"));
 				return;
 			}
 
@@ -354,7 +365,7 @@ namespace
 
 		void takeOut()
 		{
-			askToRemove(mWindow, mEmulator.name, [this] { mOnDelete(); delete this; });
+			askToRemove(mWindow, labelOf(mEmulator.name), [this] { mOnDelete(); delete this; });
 		}
 
 		SystemsConfig::Emulator mEmulator;
@@ -374,7 +385,7 @@ GuiConsolesAndEmulators::GuiConsolesAndEmulators(Window* window)
 	addTab(_("CONSOLES"));
 	addTab(_("EMULATORS"));
 
-	mMenu.addButton(_("ADD"), _("add"), [this] { addEntry(); });
+	mMenu.addButton(_("ADD"), _("ADD"), [this] { addEntry(); });
 
 	// (what makes the tab of the emulators show the emulators)
 	setOnTabIndexChanged([this] { loadList(); });
@@ -418,7 +429,7 @@ void GuiConsolesAndEmulators::loadList()
 			if (emulator.empty())
 				emulator = console.emulators.empty() ? "" : console.emulators.front();
 
-			auto right = std::make_shared<TextComponent>(mWindow, emulator, theme->TextSmall.font, theme->Text.color, ALIGN_RIGHT);
+			auto right = std::make_shared<TextComponent>(mWindow, labelOf(emulator), theme->TextSmall.font, theme->Text.color, ALIGN_RIGHT);
 			right->setSize(Renderer::getScreenWidth() * 0.4f, theme->Text.font->getHeight());
 
 			ComponentListRow row;
@@ -437,7 +448,7 @@ void GuiConsolesAndEmulators::loadList()
 			right->setSize(Renderer::getScreenWidth() * 0.4f, theme->Text.font->getHeight());
 
 			ComponentListRow row;
-			row.addElement(std::make_shared<TextComponent>(mWindow, Utils::String::toUpper(emulator.label), font, color), true);
+			row.addElement(std::make_shared<TextComponent>(mWindow, emulator.label, font, color), true);
 			row.addElement(right, false);
 			row.makeAcceptInputHandler([this, emulator] { editEmulator(emulator); });
 
@@ -528,7 +539,7 @@ bool GuiConsolesAndEmulators::input(InputConfig* config, Input input)
 		const std::string selected = mMenu.getSelected();
 		if (!selected.empty())
 		{
-			askToRemove(mWindow, selected, [this, selected] { remove(selected, mTab == 0); });
+			askToRemove(mWindow, mTab == 0 ? selected : labelOf(selected), [this, selected] { remove(selected, mTab == 0); });
 			return true;
 		}
 	}
@@ -540,7 +551,7 @@ std::vector<HelpPrompt> GuiConsolesAndEmulators::getHelpPrompts()
 {
 	std::vector<HelpPrompt> prompts = GuiSettings::getHelpPrompts();
 	prompts.push_back(HelpPrompt("x", _("DELETE")));
-	prompts.push_back(HelpPrompt("a", _("EDIT")));
+	prompts.push_back(HelpPrompt(BUTTON_OK, _("EDIT")));
 
 	return prompts;
 }

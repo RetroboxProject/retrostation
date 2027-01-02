@@ -7160,3 +7160,75 @@ msgstr "МЕДИАФАЙЛЫ РЯДОМ С ИГРАМИ, КОТОРЫЕ БУДУ
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "МЕДИАФАЙЛЫ В ПАПКЕ ОБОЛОЧКИ, КОТОРЫЕ БУДУТ УДАЛЕНЫ:"
+
+msgid "CONSOLE TYPE"
+msgstr "ТИП КОНСОЛИ"
+
+msgid "GAMES FOLDER"
+msgstr "ПАПКА ИГР"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "НЕ УКАЗАНА ПАПКА ИГР"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Напиши, что нужно am start, чтобы открыть эмулятор"
+
+msgid "EMULATOR"
+msgstr "ЭМУЛЯТОР"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "ДЛЯ ЭТОЙ СИСТЕМЫ НЕТ ЭМУЛЯТОРА НА ANDROID"
+
+msgid "DEFAULT EMULATOR"
+msgstr "ЭМУЛЯТОР ПО УМОЛЧАНИЮ"
+
+msgid "NEW CONSOLE"
+msgstr "НОВАЯ КОНСОЛЬ"
+
+msgid "CONSOLE"
+msgstr "КОНСОЛЬ"
+
+msgid "MANUFACTURER"
+msgstr "ПРОИЗВОДИТЕЛЬ"
+
+msgid "EXTENSIONS"
+msgstr "РАСШИРЕНИЯ"
+
+msgid "PLATFORM"
+msgstr "ПЛАТФОРМА"
+
+msgid "EMULATORS"
+msgstr "ЭМУЛЯТОРЫ"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "КОНСОЛИ НУЖЕН ХОТЯ БЫ ОДИН ЭМУЛЯТОР"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "КОНСОЛИ НУЖНЫ ЕЁ РАСШИРЕНИЯ"
+
+msgid "NEW EMULATOR"
+msgstr "НОВЫЙ ЭМУЛЯТОР"
+
+msgid "LABEL"
+msgstr "ОТОБРАЖАЕМОЕ НАЗВАНИЕ"
+
+msgid "COMMAND"
+msgstr "КОМАНДА"
+
+msgid "THE NAME IS MISSING"
+msgstr "НЕ УКАЗАНО НАЗВАНИЕ"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "НЕ УКАЗАНА КОМАНДА"
+
+msgid "CONSOLES"
+msgstr "КОНСОЛИ"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "НЕ УДАЛОСЬ СОХРАНИТЬ:"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "ЗАПОЛНИ ЯДРО ИЛИ КОМАНДУ, НО НЕ ОБА"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Ядро RetroArch запускается общей для всех командой"

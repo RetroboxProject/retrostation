@@ -5986,9 +5986,6 @@ msgstr "NOUVELLE CONSOLE"
 msgid "NEW EMULATOR"
 msgstr "NOUVEL ÉMULATEUR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "LE DOSSIER DES JEUX"
-
 msgid "MANUFACTURER"
 msgstr "FABRICANT"
 
@@ -6007,12 +6004,6 @@ msgstr "NOM AFFICHÉ"
 msgid "COMMAND"
 msgstr "COMMANDE"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "LE DOSSIER DES JEUX MANQUE"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "IL N'Y A AUCUN ÉMULATEUR NOMMÉ"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "UNE CONSOLE A BESOIN D'AU MOINS UN ÉMULATEUR"
 
@@ -6024,9 +6015,6 @@ msgstr "LE NOM MANQUE"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "LA COMMANDE MANQUE"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "C'est ce qui le démarre, avec les mots de am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "IL N'A PAS PU ÊTRE ENREGISTRÉ :"
@@ -6157,3 +6145,27 @@ msgstr "FICHIERS MÉDIAS À CÔTÉ DES JEUX QUI SERONT SUPPRIMÉS :"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "FICHIERS MÉDIAS DU DOSSIER DU FRONTEND QUI SERONT SUPPRIMÉS :"
+
+msgid "CONSOLE TYPE"
+msgstr "TYPE DE CONSOLE"
+
+msgid "GAMES FOLDER"
+msgstr "DOSSIER DES JEUX"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "IL MANQUE LE DOSSIER DES JEUX"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Écris ce dont am start a besoin pour ouvrir l'émulateur"
+
+msgid "EMULATOR"
+msgstr "ÉMULATEUR"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "IL N'Y A PAS D'ÉMULATEUR POUR CE SYSTÈME SUR ANDROID"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "REMPLIS LE CŒUR OU LA COMMANDE, PAS LES DEUX"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Un cœur de RetroArch est démarré avec la commande commune à tous"

@@ -5859,9 +5859,6 @@ msgstr "NY KONSOLL"
 msgid "NEW EMULATOR"
 msgstr "NY EMULATOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "MAPPEN FOR SPILLENE"
-
 msgid "MANUFACTURER"
 msgstr "PRODUSENT"
 
@@ -5880,12 +5877,6 @@ msgstr "VISNINGSNAVN"
 msgid "COMMAND"
 msgstr "KOMMANDO"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "MAPPEN FOR SPILLENE MANGLER"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "DET FINNES INGEN EMULATOR SOM HETER"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "EN KONSOLL TRENGER MINST ÉN EMULATOR"
 
@@ -5897,9 +5888,6 @@ msgstr "NAVNET MANGLER"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "KOMMANDOET MANGLER"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "Det er det som starter den, med ordene fra am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "DET KUNNE IKKE LAGRES:"
@@ -6029,4 +6017,28 @@ msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
 msgstr ""
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr ""
+
+msgid "CONSOLE TYPE"
+msgstr ""
+
+msgid "GAMES FOLDER"
+msgstr ""
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr ""
+
+msgid "Write what am start needs to open the emulator"
+msgstr ""
+
+msgid "EMULATOR"
+msgstr ""
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr ""
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr ""
+
+msgid "A core of RetroArch is started with the command of all of them"
 msgstr ""

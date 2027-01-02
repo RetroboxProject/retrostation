@@ -111,10 +111,10 @@ private:
 				else
 				{
 					if (!it->description.empty())
-						row.addElement(std::make_shared<MultiLineMenuEntry>(mWindow, Utils::String::toUpper(it->name), it->description), true);
+						row.addElement(std::make_shared<MultiLineMenuEntry>(mWindow, mParent->shown(it->name), it->description), true);
 					else
 					{
-						auto text = std::make_shared<TextComponent>(mWindow, e.treeChild ? "      " + Utils::String::toUpper(it->name) : Utils::String::toUpper(it->name), font, color);
+						auto text = std::make_shared<TextComponent>(mWindow, e.treeChild ? "      " + mParent->shown(it->name) : mParent->shown(it->name), font, color);
 						if (EsLocale::isRTL())
 							text->setHorizontalAlignment(Alignment::ALIGN_RIGHT);
 
@@ -340,6 +340,13 @@ public:
 		GuiComponent::onFocusLost();
 		mFocused = false;
 		fitText();
+	}
+
+	// The options are written in capitals, but not the ones that are names (the cores go in lower case)
+	void setKeepCase()
+	{
+		mKeepCase = true;
+		onSelectedChanged();
 	}
 
 	// A row that does not apply right now: the buttons that would change it ask this first (it tells why and says yes to stop them)
@@ -750,7 +757,7 @@ private:
 			{
 				if(it->selected)
 				{
-					mText.setText(Utils::String::toUpper(it->name));
+					mText.setText(shown(it->name));
 					mText.setSize(0, mText.getSize().y());
 					setSize(mText.getSize().x() + mLeftArrow.getSize().x() + mRightArrow.getSize().x() + 24, mText.getSize().y());
 					onSizeChanged();
@@ -782,7 +789,10 @@ private:
 	std::string mGroup;
 
 	T firstSelected;
+	std::string shown(const std::string& name) const { return mKeepCase ? name : Utils::String::toUpper(name); }
+
 	TextComponent mText;
+	bool mKeepCase = false;
 	ImageComponent mLeftArrow;
 	ImageComponent mRightArrow;
 

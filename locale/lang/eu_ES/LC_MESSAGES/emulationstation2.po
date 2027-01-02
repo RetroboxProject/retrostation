@@ -6473,3 +6473,78 @@ msgstr "EZABATUKO DIREN JOKOEN ONDOKO MULTIMEDIA FITXATEGIAK:"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "EZABATUKO DIREN FRONTENDAREN KARPETAKO MULTIMEDIA FITXATEGIAK:"
+
+msgid "CONSOLE TYPE"
+msgstr "KONTSOLA MOTA"
+
+msgid "GAMES FOLDER"
+msgstr "JOKOEN KARPETA"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "JOKOEN KARPETA FALTA DA"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Idatzi am start-ek emuladorea irekitzeko behar duena"
+
+msgid "EMULATOR"
+msgstr "EMULADOREA"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "EZ DAGO SISTEMA HONETARAKO EMULADORERIK ANDROIDEN"
+
+msgid "DEFAULT EMULATOR"
+msgstr "EMULADORE LEHENETSIA"
+
+msgid "NEW CONSOLE"
+msgstr "KONTSOLA BERRIA"
+
+msgid "CONSOLE"
+msgstr "KONTSOLA"
+
+msgid "MANUFACTURER"
+msgstr "FABRIKATZAILEA"
+
+msgid "EXTENSIONS"
+msgstr "LUZAPENAK"
+
+msgid "PLATFORM"
+msgstr "PLATAFORMA"
+
+msgid "EMULATORS"
+msgstr "EMULADOREAK"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "KONTSOLA BATEK GUTXIENEZ EMULADORE BAT BEHAR DU"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "KONTSOLA BATEK BERE LUZAPENAK BEHAR DITU"
+
+msgid "NEW EMULATOR"
+msgstr "EMULADORE BERRIA"
+
+msgid "LABEL"
+msgstr "BISTARATZEKO IZENA"
+
+msgid "COMMAND"
+msgstr "KOMANDOA"
+
+msgid "THE NAME IS MISSING"
+msgstr "IZENA FALTA DA"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "KOMANDOA FALTA DA"
+
+msgid "CONSOLES"
+msgstr "KONTSOLAK"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "EZIN IZAN DA GORDE:"
+
+msgid "The target of the game of ScummVM is missing. It goes written in its file:"
+msgstr "ScummVM jokoaren helburua falta da. Fitxategian idazten da:"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "BETE NUKLEOA EDO KOMANDOA, EZ BIAK"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "RetroArch-en nukleo bat denek partekatzen duten komandoarekin abiarazten da"

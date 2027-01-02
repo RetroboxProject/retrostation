@@ -6012,9 +6012,6 @@ msgstr "NOVA CONSOLA"
 msgid "NEW EMULATOR"
 msgstr "NOVO EMULADOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "A CARPETA DOS XOGOS"
-
 msgid "MANUFACTURER"
 msgstr "FABRICANTE"
 
@@ -6033,12 +6030,6 @@ msgstr "NOME A AMOSAR"
 msgid "COMMAND"
 msgstr "COMANDO"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "FALTA A CARPETA DOS XOGOS"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "NON HAI NINGÚN EMULADOR CHAMADO"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "UNHA CONSOLA NECESITA POLO MENOS UN EMULADOR"
 
@@ -6050,9 +6041,6 @@ msgstr "FALTA O NOME"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "FALTA O COMANDO"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "É o que o arranca, coas palabras de am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "NON SE PUIDO GARDAR:"
@@ -6183,3 +6171,27 @@ msgstr "FICHEIROS MULTIMEDIA XUNTO AOS XOGOS QUE SE BORRARÁN:"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "FICHEIROS MULTIMEDIA DO CARTAFOL DO FRONTEND QUE SE BORRARÁN:"
+
+msgid "CONSOLE TYPE"
+msgstr "TIPO DE CONSOLA"
+
+msgid "GAMES FOLDER"
+msgstr "CARTAFOL DOS XOGOS"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "FALTA O CARTAFOL DOS XOGOS"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Escribe o que am start necesita para abrir o emulador"
+
+msgid "EMULATOR"
+msgstr "EMULADOR"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "NON HAI NINGÚN EMULADOR PARA ESTE SISTEMA EN ANDROID"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "ENCHE O NÚCLEO OU O COMANDO, NON OS DOUS"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Un núcleo de RetroArch arráncase co comando común a todos"

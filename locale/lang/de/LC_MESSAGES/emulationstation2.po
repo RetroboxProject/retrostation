@@ -5994,9 +5994,6 @@ msgstr "NEUE KONSOLE"
 msgid "NEW EMULATOR"
 msgstr "NEUER EMULATOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "DER ORDNER DER SPIELE"
-
 msgid "MANUFACTURER"
 msgstr "HERSTELLER"
 
@@ -6015,12 +6012,6 @@ msgstr "ANZEIGENAME"
 msgid "COMMAND"
 msgstr "BEFEHL"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "DER ORDNER DER SPIELE FEHLT"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "ES GIBT KEINEN EMULATOR MIT DEM NAMEN"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "EINE KONSOLE BRAUCHT MINDESTENS EINEN EMULATOR"
 
@@ -6032,9 +6023,6 @@ msgstr "DER NAME FEHLT"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "DER BEFEHL FEHLT"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "Es ist das, was ihn startet, mit den Worten von am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "ES KONNTE NICHT GESPEICHERT WERDEN:"
@@ -6165,3 +6153,27 @@ msgstr "MEDIENDATEIEN NEBEN DEN SPIELEN, DIE GELÖSCHT WERDEN:"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "MEDIENDATEIEN IM FRONTEND-ORDNER, DIE GELÖSCHT WERDEN:"
+
+msgid "CONSOLE TYPE"
+msgstr "KONSOLENTYP"
+
+msgid "GAMES FOLDER"
+msgstr "SPIELEORDNER"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "DER SPIELEORDNER FEHLT"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Schreibe, was am start braucht, um den Emulator zu öffnen"
+
+msgid "EMULATOR"
+msgstr "EMULATOR"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "FÜR DIESES SYSTEM GIBT ES UNTER ANDROID KEINEN EMULATOR"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "FÜLLE DEN CORE ODER DEN BEFEHL AUS, NICHT BEIDES"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Ein Core von RetroArch wird mit dem Befehl gestartet, der für alle gilt"

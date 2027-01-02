@@ -5901,9 +5901,6 @@ msgstr "NUEVA CONSOLA"
 msgid "NEW EMULATOR"
 msgstr "NUEVO EMULADOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "LA CARPETA DE LOS JUEGOS"
-
 msgid "MANUFACTURER"
 msgstr "FABRICANTE"
 
@@ -5922,12 +5919,6 @@ msgstr "NOMBRE A MOSTRAR"
 msgid "COMMAND"
 msgstr "COMANDO"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "FALTA LA CARPETA DE LOS JUEGOS"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "NO HAY NINGÚN EMULADOR LLAMADO"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "UNA CONSOLA NECESITA AL MENOS UN EMULADOR"
 
@@ -5939,9 +5930,6 @@ msgstr "FALTA EL NOMBRE"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "FALTA EL COMANDO"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "Es lo que lo arranca, con las palabras de am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "NO SE HA PODIDO GUARDAR:"
@@ -6071,4 +6059,28 @@ msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
 msgstr ""
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr ""
+
+msgid "CONSOLE TYPE"
+msgstr ""
+
+msgid "GAMES FOLDER"
+msgstr ""
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr ""
+
+msgid "Write what am start needs to open the emulator"
+msgstr ""
+
+msgid "EMULATOR"
+msgstr ""
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr ""
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr ""
+
+msgid "A core of RetroArch is started with the command of all of them"
 msgstr ""

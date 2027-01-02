@@ -273,7 +273,7 @@
 
 	<emulator>
 		<name>DoubleCherryGB_libretro</name>
-		<label>RetroArch (DoubleCherryGB)</label>
+		<label>RetroArch (doublecherrygb)</label>
 		<core>DoubleCherryGB</core>
 	</emulator>
 

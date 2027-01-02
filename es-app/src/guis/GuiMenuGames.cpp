@@ -1635,6 +1635,7 @@ void GuiMenu::popSpecificConfigurationGui(Window* mWindow, std::string title, st
 	if (systemData->hasEmulatorSelection())
 	{
 		auto emulChoice = std::make_shared<OptionListComponent<std::string>>(mWindow, runnerLabel, false);
+		emulChoice->setKeepCase();
 
 		// (a game follows its system, and the system its default)
 		const std::string standard = fileData != nullptr ? emulatorLabel(systemData->getEmulator(), systemData->getCore()) :

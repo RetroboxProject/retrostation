@@ -6454,3 +6454,75 @@ msgstr "PLIKI MULTIMEDIALNE OBOK GIER, KTÓRE ZOSTANĄ USUNIĘTE:"
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
 msgstr "PLIKI MULTIMEDIALNE W FOLDERZE FRONTENDU, KTÓRE ZOSTANĄ USUNIĘTE:"
+
+msgid "CONSOLE TYPE"
+msgstr "TYP KONSOLI"
+
+msgid "GAMES FOLDER"
+msgstr "FOLDER GIER"
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr "BRAKUJE FOLDERU GIER"
+
+msgid "Write what am start needs to open the emulator"
+msgstr "Wpisz, czego am start potrzebuje, aby otworzyć emulator"
+
+msgid "EMULATOR"
+msgstr "EMULATOR"
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr "NIE MA EMULATORA DLA TEGO SYSTEMU NA ANDROIDZIE"
+
+msgid "DEFAULT EMULATOR"
+msgstr "DOMYŚLNY EMULATOR"
+
+msgid "NEW CONSOLE"
+msgstr "NOWA KONSOLA"
+
+msgid "CONSOLE"
+msgstr "KONSOLA"
+
+msgid "MANUFACTURER"
+msgstr "PRODUCENT"
+
+msgid "EXTENSIONS"
+msgstr "ROZSZERZENIA"
+
+msgid "PLATFORM"
+msgstr "PLATFORMA"
+
+msgid "EMULATORS"
+msgstr "EMULATORY"
+
+msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
+msgstr "KONSOLA POTRZEBUJE CO NAJMNIEJ JEDNEGO EMULATORA"
+
+msgid "A CONSOLE NEEDS ITS EXTENSIONS"
+msgstr "KONSOLA POTRZEBUJE SWOICH ROZSZERZEŃ"
+
+msgid "NEW EMULATOR"
+msgstr "NOWY EMULATOR"
+
+msgid "LABEL"
+msgstr "NAZWA WYŚWIETLANA"
+
+msgid "COMMAND"
+msgstr "POLECENIE"
+
+msgid "THE NAME IS MISSING"
+msgstr "BRAKUJE NAZWY"
+
+msgid "THE COMMAND IS MISSING"
+msgstr "BRAKUJE POLECENIA"
+
+msgid "CONSOLES"
+msgstr "KONSOLE"
+
+msgid "IT COULD NOT BE SAVED:"
+msgstr "NIE UDAŁO SIĘ ZAPISAĆ:"
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr "WYPEŁNIJ RDZEŃ ALBO POLECENIE, NIE OBA"
+
+msgid "A core of RetroArch is started with the command of all of them"
+msgstr "Rdzeń RetroArch jest uruchamiany poleceniem wspólnym dla wszystkich"

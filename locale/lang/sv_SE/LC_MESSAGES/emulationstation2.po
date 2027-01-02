@@ -5887,9 +5887,6 @@ msgstr "NY KONSOL"
 msgid "NEW EMULATOR"
 msgstr "NY EMULATOR"
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr "MAPPEN FÖR SPELEN"
-
 msgid "MANUFACTURER"
 msgstr "TILLVERKARE"
 
@@ -5908,12 +5905,6 @@ msgstr "VISAT NAMN"
 msgid "COMMAND"
 msgstr "KOMMANDO"
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr "MAPPEN FÖR SPELEN SAKNAS"
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr "DET FINNS INGEN EMULATOR SOM HETER"
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr "EN KONSOL BEHÖVER MINST EN EMULATOR"
 
@@ -5925,9 +5916,6 @@ msgstr "NAMMET SAKNAS"
 
 msgid "THE COMMAND IS MISSING"
 msgstr "KOMMANDOT SAKNAS"
-
-msgid "It is what starts it, with the words of am start"
-msgstr "Det är det som startar den, med orden från am start"
 
 msgid "IT COULD NOT BE SAVED:"
 msgstr "DET KUNDE INTE SPARAS:"
@@ -6057,4 +6045,28 @@ msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
 msgstr ""
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr ""
+
+msgid "CONSOLE TYPE"
+msgstr ""
+
+msgid "GAMES FOLDER"
+msgstr ""
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr ""
+
+msgid "Write what am start needs to open the emulator"
+msgstr ""
+
+msgid "EMULATOR"
+msgstr ""
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr ""
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr ""
+
+msgid "A core of RetroArch is started with the command of all of them"
 msgstr ""

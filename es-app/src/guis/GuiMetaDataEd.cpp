@@ -54,6 +54,7 @@ GuiMetaDataEd::GuiMetaDataEd(Window* window, MetaDataList* md, const std::vector
 
 	auto emul_choice = std::make_shared<OptionListComponent<std::string>>(mWindow, _("Emulator"), false);
 	auto core_choice = std::make_shared<OptionListComponent<std::string>>(mWindow, _("Core"), false);
+	core_choice->setKeepCase();
 	std::string relativePath = mMetaData->getRelativeRootPath();
 
 	// populate list

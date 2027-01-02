@@ -5571,9 +5571,6 @@ msgstr ""
 msgid "NEW EMULATOR"
 msgstr ""
 
-msgid "THE FOLDER OF THE GAMES"
-msgstr ""
-
 msgid "MANUFACTURER"
 msgstr ""
 
@@ -5592,12 +5589,6 @@ msgstr ""
 msgid "COMMAND"
 msgstr ""
 
-msgid "THE FOLDER OF THE GAMES IS MISSING"
-msgstr ""
-
-msgid "THERE IS NO EMULATOR CALLED"
-msgstr ""
-
 msgid "A CONSOLE NEEDS AT LEAST ONE EMULATOR"
 msgstr ""
 
@@ -5608,9 +5599,6 @@ msgid "THE NAME IS MISSING"
 msgstr ""
 
 msgid "THE COMMAND IS MISSING"
-msgstr ""
-
-msgid "It is what starts it, with the words of am start"
 msgstr ""
 
 msgid "IT COULD NOT BE SAVED:"
@@ -5741,4 +5729,28 @@ msgid "MEDIA FILES NEXT TO THE GAMES THAT WILL BE DELETED:"
 msgstr ""
 
 msgid "MEDIA FILES OF THE FRONTEND FOLDER THAT WILL BE DELETED:"
+msgstr ""
+
+msgid "CONSOLE TYPE"
+msgstr ""
+
+msgid "GAMES FOLDER"
+msgstr ""
+
+msgid "THE GAMES FOLDER IS MISSING"
+msgstr ""
+
+msgid "Write what am start needs to open the emulator"
+msgstr ""
+
+msgid "EMULATOR"
+msgstr ""
+
+msgid "THERE IS NO EMULATOR FOR THIS SYSTEM ON ANDROID"
+msgstr ""
+
+msgid "FILL IN THE CORE OR THE COMMAND, NOT BOTH"
+msgstr ""
+
+msgid "A core of RetroArch is started with the command of all of them"
 msgstr ""
