@@ -233,15 +233,6 @@ public:
     // Executes the eject command for a given mount path.
     bool ejectDrive(const std::string& mountPath);
 
-	// Merges the specific drive mount path into the ROMs pool
-    bool mergeDrive(const std::string& mountPath);
-
-    // Prepares the specific device with partition the given filesystem
-    bool prepareDrive(const std::string& device, const std::string& fsType);
-
-	// Ignores a drive from future format requests if used by other OS'
-	bool ignoreDevicePermanently(const std::string& deviceId);
-
 #if !WIN32
 	bool enableWifi(std::string ssid, std::string key, std::string country);
 #else
@@ -400,7 +391,6 @@ public:
 	std::pair<std::string, int> setXdpDns(bool enable);
 
 	virtual std::vector<PadInfo> getPadsInfo();
-	virtual std::string getHostsName();
 	virtual bool emuKill();
 	virtual void suspend();
 

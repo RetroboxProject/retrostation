@@ -833,7 +833,6 @@ int main(int argc, char* argv[])
 	Window window;
 	ViewController::init(&window);
 
-	window.setReloadGamelistsCallback([&window] { ViewController::reloadAllGames(&window, true, true); });	
 	window.pushGui(ViewController::get());
 	StatusBar::measureTop();
 	if (!window.init(true, false))

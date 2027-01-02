@@ -139,9 +139,6 @@ public:
 	bool hasMouseCapture(GuiComponent* mouseCapture) { return mMouseCapture == mouseCapture; }
 	bool hasMouseCapture() const { return mMouseCapture != nullptr; } // (something is pressed, or goes on from a drag)
 
-	void processStorageRequest(std::string line);
-	void setReloadGamelistsCallback(const std::function<void()>& func);
-
 	// Runs what postToUiThread queued; update() does it every frame (see GameSession::shutdown)
 	void processPostedFunctions();
 
@@ -240,7 +237,6 @@ private:
 	void resetMenuBackgroundShader();
 	unsigned int mMenuBackgroundShaderTextureCache;
 
-	std::function<void()> mReloadGamelistsCallback;
 };
 
 #endif // ES_CORE_WINDOW_H

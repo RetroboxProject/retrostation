@@ -39,7 +39,6 @@ public:
 	std::vector<std::string> getShaderList(const std::string& systemName, const std::string& emulator, const std::string& core) override;
 
 	virtual std::string getSevenZipCommand() override;
-	virtual std::string getHostsName() override;
 
 	bool canSuspend();
 	virtual void suspend() override;

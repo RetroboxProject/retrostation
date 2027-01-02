@@ -2403,15 +2403,6 @@ std::string ApiSystem::getRunningArchitecture()
 	return "";
 }
 
-std::string ApiSystem::getHostsName()
-{
-	auto hostName = SystemConf::getInstance()->get("system.hostname");
-	if (!hostName.empty())
-		return hostName;
-
-	return "127.0.0.1";
-}
-
 bool ApiSystem::emuKill()
 {
 	LOG(LogDebug) << "ApiSystem::emuKill";
@@ -2987,24 +2978,6 @@ std::vector<std::string> ApiSystem::getEjectableDrives()
 bool ApiSystem::ejectDrive(const std::string& mountPath)
 {
     std::string cmd = "batocera-storage-manager eject \"" + mountPath + "\"";
-    return executeScript(cmd);
-}
-
-bool ApiSystem::mergeDrive(const std::string& mountPath)
-{
-    std::string cmd = "batocera-storage-manager merge \"" + mountPath + "\"";
-    return executeScript(cmd);
-}
-
-bool ApiSystem::prepareDrive(const std::string& device, const std::string& fsType)
-{
-    std::string cmd = "batocera-storage-manager format \"" + device + "\" \"" + fsType + "\"";
-    return executeScript(cmd);
-}
-
-bool ApiSystem::ignoreDevicePermanently(const std::string& deviceId)
-{
-    std::string cmd = "batocera-storage-manager ignore \"" + deviceId + "\"";
     return executeScript(cmd);
 }
 

@@ -110,45 +110,33 @@ FileData* findOrCreateFile(SystemData* system, const std::string& path, FileType
 
 #include <fstream>
 
-std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* system, std::unordered_map<std::string, FileData*>& fileMap, size_t checkSize, bool fromFile)
-{	
-	std::vector<FileData*> ret;
-
-	if (fromFile && (Utils::FileSystem::getLowerExtension(xmlpath) != ".xml" || !Utils::FileSystem::isRegularFile(xmlpath)))
-		return ret;
+static void loadGamelistFile(const std::string& xmlpath, SystemData* system, std::unordered_map<std::string, FileData*>& fileMap, size_t checkSize)
+{
+	if (Utils::FileSystem::getLowerExtension(xmlpath) != ".xml" || !Utils::FileSystem::isRegularFile(xmlpath))
+		return;
 
 	LOG(LogInfo) << "Parsing XML file \"" << xmlpath << "\"...";
 
-	pugi::xml_document doc;
-
-	pugi::xml_parse_result result;
-	std::vector<char> buffer;
-
-	if (fromFile) 
+	std::vector<char> buffer = Utils::FileSystem::readAllBytes(xmlpath);
+	if (buffer.empty())
 	{
-		buffer = Utils::FileSystem::readAllBytes(xmlpath);
-		if (!buffer.size())
-		{
-			LOG(LogError) << "Error parsing XML file \"" << xmlpath << "\"!\n	" << result.description();
-			return ret;
-		}
-		
-		result = doc.load_buffer_inplace(buffer.data(), buffer.size(), pugi::parse_default);
+		LOG(LogError) << "Error reading XML file \"" << xmlpath << "\"!";
+		return;
 	}
-	else 
-		result = doc.load_string(xmlpath.c_str());
 
+	pugi::xml_document doc;
+	pugi::xml_parse_result result = doc.load_buffer_inplace(buffer.data(), buffer.size(), pugi::parse_default);
 	if (!result)
 	{
 		LOG(LogError) << "Error parsing XML file \"" << xmlpath << "\"!\n	" << result.description();
-		return ret;
+		return;
 	}
 
 	pugi::xml_node root = doc.child("gameList");
 	if (!root)
 	{
 		LOG(LogError) << "Could not find <gameList> node in gamelist \"" << xmlpath << "\"!";
-		return ret;
+		return;
 	}
 
 	if (checkSize != SIZE_MAX)
@@ -157,7 +145,7 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 		if (parentSize != checkSize)
 		{
 			LOG(LogWarning) << "gamelist size don't match !";
-			return ret;
+			return;
 		}
 	}
 
@@ -191,13 +179,13 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 			{
 				bool beyondIndexDepth = false;
 				// Games deeper than the index depth were not scanned: trust gamelist.xml for them
-				if (fromFile && maxDepth > 0)
+				if (maxDepth > 0)
 				{
 					bool contains = false;
 					std::string relative = Utils::FileSystem::removeCommonPath(path, relativeTo, contains);
 					beyondIndexDepth = contains && (int)Utils::FileSystem::getPathList(relative).size() - 1 > maxDepth;
 				}
-				if ((!fromFile || beyondIndexDepth) && system->getSystemEnvData()->isValidExtension(Utils::FileSystem::getLowerExtension(path)) && Utils::FileSystem::exists(path))
+				if (beyondIndexDepth && system->getSystemEnvData()->isValidExtension(Utils::FileSystem::getLowerExtension(path)) && Utils::FileSystem::exists(path))
 					file = findOrCreateFile(system, path, type, fileMap);
 				else
 				{
@@ -232,12 +220,8 @@ std::vector<FileData*> loadGamelistFile(const std::string xmlpath, SystemData* s
 				mdl.setDirty();
 			else
 				mdl.resetChangedFlag();
-
-			ret.push_back(file);
 		}
 	}
-
-	return ret;
 }
 
 void clearTemporaryGamelistRecovery(SystemData* system)
@@ -252,11 +236,11 @@ void parseGamelist(SystemData* system, std::unordered_map<std::string, FileData*
 
 	auto size = Utils::FileSystem::getFileSize(xmlpath);
 	if (size != 0)
-		loadGamelistFile(xmlpath, system, fileMap, SIZE_MAX, true);
+		loadGamelistFile(xmlpath, system, fileMap, SIZE_MAX);
 
 	auto files = Utils::FileSystem::getDirContent(getGamelistRecoveryPath(system), true);
 	for (auto file : files)
-		loadGamelistFile(file, system, fileMap, size, true);
+		loadGamelistFile(file, system, fileMap, size);
 
 	if (size != SIZE_MAX)
 		system->setGamelistHash(size);	
@@ -344,25 +328,6 @@ bool saveToGamelistRecovery(FileData* file)
 	path = Utils::FileSystem::getCanonicalPath(path);
 
 	return saveToXml(file, path);
-}
-
-bool removeFromGamelistRecovery(FileData* file)
-{
-	SystemData* system = file->getSourceFileData()->getSystem();
-	if (system == nullptr)
-		return false;
-
-	std::string fp = file->getFullPath();
-	fp = Utils::FileSystem::createRelativePath(file->getFullPath(), system->getRootFolder()->getFullPath(), true);
-	fp = Utils::FileSystem::getParent(fp) + "/" + Utils::FileSystem::getStem(fp) + ".xml";
-
-	std::string path = Utils::FileSystem::getAbsolutePath(fp, getGamelistRecoveryPath(system));
-	path = Utils::FileSystem::getCanonicalPath(path);
-
-	if (Utils::FileSystem::exists(path))
-		return Utils::FileSystem::removeFile(path);
-
-	return false;
 }
 
 bool hasDirtyFile(SystemData* system)
