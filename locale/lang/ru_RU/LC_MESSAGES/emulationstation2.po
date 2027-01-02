@@ -7222,3 +7222,6 @@ msgstr "УЖЕ ЕСТЬ КОНСОЛЬ С ТАКИМ НАЗВАНИЕМ"
 
 msgid "The games will be loaded again. Continue?"
 msgstr "Игры будут загружены заново. Продолжить?"
+
+msgid "Downloading the catalog of consoles..."
+msgstr "Загрузка каталога консолей..."

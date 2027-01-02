@@ -6157,3 +6157,6 @@ msgstr "ER IS AL EEN CONSOLE MET DIE NAAM"
 
 msgid "The games will be loaded again. Continue?"
 msgstr "De games worden opnieuw geladen. Doorgaan?"
+
+msgid "Downloading the catalog of consoles..."
+msgstr "Consolecatalogus wordt gedownload..."

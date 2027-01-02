@@ -926,7 +926,7 @@ int main(int argc, char* argv[])
 		NetworkThread* nthread = new NetworkThread(&window);
 		SystemUpdate::checkAtStart(&window);
 		if (RomsFolder::available())
-			Catalog::update();
+			Catalog::updateBehind();
 
 		// tts
 		TextToSpeech::getInstance()->enable(Settings::getInstance()->getBool("TTS"), false);

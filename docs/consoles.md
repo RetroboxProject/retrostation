@@ -6,7 +6,8 @@ for each emulator (`share/emulator_defs`). With Retrobox, it reads them. Without
 Retrostation uses **the catalog**: all of them in one file, which the CI of retrobox-core publishes when something changes.
 
 The app brings a copy (`resources/catalog.xml`) and looks for a newer one when it starts, which is used from the next time
-that the games are read. `CatalogUrl`, in `es_settings.cfg`, is where it is downloaded from: empty, to not do it.
+that the games are read. **Update gamelists** looks for it too, and uses it there (without waiting for the network more than
+a few seconds). `CatalogUrl`, in `es_settings.cfg`, is where it is downloaded from: empty, to not do it.
 
 To change something for everyone, change it in retrobox-core. To have it only on your device, use your own files.
 

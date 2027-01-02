@@ -6516,3 +6516,6 @@ msgstr "JEST JUŻ KONSOLA O TEJ NAZWIE"
 
 msgid "The games will be loaded again. Continue?"
 msgstr "Gry zostaną wczytane ponownie. Kontynuować?"
+
+msgid "Downloading the catalog of consoles..."
+msgstr "Pobieranie katalogu konsol..."

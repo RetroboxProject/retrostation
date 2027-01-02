@@ -34,6 +34,7 @@
 #ifdef __ANDROID__
 #include "AndroidApps.h"
 #endif
+#include "systems/Catalog.h"
 #include "SystemData.h"
 #include "Window.h"
 #include "guis/GuiDetectDevice.h"
@@ -2552,6 +2553,8 @@ void ViewController::reloadAllGamesNow(Window* window, bool doCallExternalTrigge
 
 	window->closeSplashScreen();
 	window->renderSplashScreen(_("Loading..."));
+	if (updateGameLists && RomsFolder::available()) // (the lists are read with the last consoles that there are)
+		Catalog::update(4000, [window] { window->renderSplashScreen(_("Downloading the catalog of consoles...")); });
 	Library::cancel(window);
 
 	GuiComponent *gui;

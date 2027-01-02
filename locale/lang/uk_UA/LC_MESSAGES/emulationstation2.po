@@ -6024,3 +6024,6 @@ msgstr ""
 
 msgid "The games will be loaded again. Continue?"
 msgstr ""
+
+msgid "Downloading the catalog of consoles..."
+msgstr ""

@@ -6085,3 +6085,6 @@ msgstr "YA HAY UNA CONSOLA CON ESE NOMBRE"
 
 msgid "The games will be loaded again. Continue?"
 msgstr ""
+
+msgid "Downloading the catalog of consoles..."
+msgstr ""

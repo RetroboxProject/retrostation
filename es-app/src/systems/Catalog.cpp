@@ -9,7 +9,9 @@
 
 #include <pugixml.hpp>
 
+#include <chrono>
 #include <fstream>
+#include <mutex>
 #include <sstream>
 #include <thread>
 
@@ -44,13 +46,33 @@ namespace
 		return list.attribute("version").as_llong();
 	}
 
-	void download(const std::string& url)
+	const long BEHIND_TIMEOUT = 60000;
+	std::mutex sSaving;
+
+	void download(const std::string& url, long timeout, const std::function<void()>& onWait)
 	{
 		HttpReqOptions options;
 		options.verifySsl = true; // (it says what is started)
 		options.acceptCompressed = true;
+		options.connectTimeout = timeout;
 		HttpReq request(url, &options);
-		if (!request.wait())
+
+		const auto limit = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
+		while (request.status() == HttpReq::REQ_IN_PROGRESS && std::chrono::steady_clock::now() < limit)
+		{
+			if (onWait)
+				onWait();
+
+			std::this_thread::sleep_for(std::chrono::milliseconds(20));
+		}
+
+		if (request.status() == HttpReq::REQ_IN_PROGRESS)
+		{
+			LOG(LogWarning) << "Catalog: the network takes too long: the one that there is stays";
+			return;
+		}
+
+		if (request.status() != HttpReq::REQ_SUCCESS)
 		{
 			LOG(LogWarning) << "Catalog: it cannot be downloaded: " << request.getErrorMsg();
 			return;
@@ -58,6 +80,7 @@ namespace
 
 		const std::string text = request.getContent();
 		const long long version = versionOf(text);
+		std::lock_guard<std::mutex> lock(sSaving);
 		if (version <= versionOf(Catalog::text()))
 		{
 			LOG(LogInfo) << "Catalog: " << (version == 0 ? "the one that is published cannot be used here" : "it is the last one");
@@ -83,9 +106,14 @@ std::string Catalog::text()
 	return !downloaded.empty() && versionOf(downloaded) > versionOf(own) ? downloaded : own;
 }
 
-void Catalog::update()
+void Catalog::update(long timeout, const std::function<void()>& onWait)
 {
 	const std::string url = Settings::getInstance()->getString("CatalogUrl");
 	if (!url.empty())
-		std::thread([url] { download(url); }).detach();
+		download(url, timeout, onWait);
+}
+
+void Catalog::updateBehind()
+{
+	std::thread([] { update(BEHIND_TIMEOUT); }).detach();
 }

@@ -6175,3 +6175,6 @@ msgstr "JA HI HA UNA CONSOLA AMB AQUEST NOM"
 
 msgid "The games will be loaded again. Continue?"
 msgstr "Es tornaran a carregar els jocs. Vols continuar?"
+
+msgid "Downloading the catalog of consoles..."
+msgstr "S'està baixant el catàleg de consoles..."
